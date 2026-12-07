@@ -1,4 +1,4 @@
-# X143 part 2 plan: X181-F4, balance over time at 100k (rev 6)
+# X143 part 2 plan: X181-F4, balance over time at 100k (rev 7)
 
 **Finding X181-F4 (major).** The cell is an LTMLE always/never fit with `n_folds=2` and L0
 learners, on the harness `longitudinal` law: 5 nodes, 100 baseline covariates plus 10
@@ -11,9 +11,11 @@ commit `46326dd6`, plans #1426), judged as section 4 states. The 37,145 table ro
 value in them, bitwise. The one exception is a crash fix (section 2.3): rows that used to raise
 `ZeroDivisionError` now read NaN.
 
-Rev 6 follows the code on cleverly-tmle branch `claude/x143-part2`. That code exists and passes
-the oracle of section 3. Reviews 4 and 5 are answered in the remediation tables of
-`plan-part2-review-4.md` and `plan-part2-review-5.md`.
+Rev 7 follows the code on cleverly-tmle branch `claude/x143-part2` at `590cdf76`. That code
+exists and passes the oracle of section 3. Reviews 4, 5 and 6 are answered in the remediation
+tables of `plan-part2-review-4.md`, `plan-part2-review-5.md` and `plan-part2-review-6.md`. The
+bitwise baseline is `c2677cb7` (the #1046 head, frozen in the oracle); the speed baseline is the
+audit's commit `4e57880a` (section 4).
 
 ## 0. Base, profile, budget
 
@@ -33,9 +35,11 @@ opens against main after #1046 merges, and its branch is updated by merging main
 
 All layer matrices stayed alive until the bands finished: about 3.0 GB at 100k.
 
-### Where the time goes now (100k, `09de6309`, default threads, cProfile)
+### Where the time went at `09de6309` (100k, default threads, cProfile)
 
-`covariate_balance` takes 21.3 s without the profiler. Under cProfile (22.2 s):
+A profile from before the last speed commits, kept for where the time sits; the timing that
+decides is section 4's gate, on which the head takes 23.5 to 25 s on this machine.
+`covariate_balance` took 21.3 s without the profiler in that run. Under cProfile (22.2 s):
 
 | part | s |
 | --- | ---: |
@@ -87,6 +91,12 @@ For each exposure:
 6. **Unit counts and person-time** are computed once per (stratum, group) for columns finite
    everywhere and cached by finite pattern for the others, each sum in `both` order.
 7. **Row order** is today's: stratum, then group code, then `exposure.covariates` order.
+   The stratum codes (`_stratum_codes`, built with the exposures) come from one mixed-radix
+   int64 key per row, the first history column most significant, so their sorted order is the
+   lexicographic order `np.unique(axis=0)` gives and the codes are its codes. The spans and
+   their product are computed in float first; a product of `2^62` or more (or a single column
+   whose range passes int64) keeps `np.unique(axis=0)`. Treatment histories hold level codes
+   from -1 to K-1, so the key branch is the one that runs.
 8. **Dropped strata.** A stratum is compared when some code has both group and reference rows,
    whether or not any covariate emits a row. Otherwise it is dropped, and its units are the size
    of the stratum. This is today's rule, kept.
@@ -109,8 +119,10 @@ today.
 - groups the columns of each stratum by finite pattern, in first-seen order. Columns finite on
   every row share the stratum's all-True pattern without a mask. Only the others get
   `isfinite` and `tobytes`;
-- flags constant columns from `np.ptp` over each layer's rows, read in F-ordered blocks of at
-  most 2^18 elements. Max and min are exact, so this is today's flag;
+- flags constant columns as `np.ptp` over each layer's rows does: 64 spread-out rows of the
+  layer first, where any difference marks the column varying (exact), then `np.ptp` over every
+  row for the columns not yet decided, read in F-ordered blocks of `max(1, 2^18 // rows)`
+  columns. Max and min are exact, so the flags are today's;
 - keeps a light record (`_Layer`): `local`, the treatment and cluster codes, `keys`, `eligible`,
   the chosen rows, the column positions, the score, the clipped score, the base weights, the
   contrasts and the exposure's covariate list. It holds no matrix.
@@ -163,7 +175,10 @@ F-ordered partial gather moves the last bits in 12 of 12 shapes.
   oracle's witnesses found it. Now such a contrast's rows are left NaN (`centre`, `se`; `not_psd`
   False) before `_moments` runs, and no other row moves. Those rows have no table key in the
   first case, and in the second the stratum is dropped from the table, so the table changes only
-  in that the call returns.
+  in that the call returns. A 100k call over the work cap takes `normal_large`, so the old crash
+  hit exactly the sizes this row targets. #1046's redraw pass already gives such an arm NaN, so
+  the two references now agree. Counting the keyless rows in the family (below) can only widen
+  the bands, which is conservative.
 - **Keyless rows in the family (unchanged).** A layer row with no table key (its pair had no
   finite row on one side, or its stratum was dropped) still counts toward the candidates, `e_min`
   and the family, as today (9 and 17 of 97 candidates on the witnesses). With the crash fix, the
@@ -216,7 +231,12 @@ Every comparison is bitwise, with NaN equal to NaN (floats compared as their byt
   clustered normal form in both `_NORMAL_FORM` settings, and the large normal form (`_WORK_CAP`
   patched in both copies);
 - a fitted LTMLE table (`make_longitudinal`, n = 600, `n_folds=2`): rows, `band_note`, `draws`,
-  `seed`, `family_size`, `min_expected_count`, `dropped`.
+  `seed`, `family_size`, `min_expected_count`, `dropped`;
+- `longitudinal_exposures` on the three-node panel, with and without feedback: every field of
+  every exposure, the stratum codes included (two-treatment histories, one three-level);
+- `_stratum_codes` against `np.unique(axis=0)` on random histories, wide values, and one
+  column whose range passes int64; `_constant_columns` against `np.ptp` on all rows and on a
+  spread-out subset with a column constant only there.
 
 On the crash-fix cases, the frozen copy raises; the test checks that the new rows of the empty
 contrast are NaN and that every other contrast equals the frozen form of a layout without the
@@ -231,6 +251,8 @@ three-level middle node, 900 rows, 4 baseline and 3 + 2 time-varying covariates.
 - a covariate NaN on every row of one group (no row for that pair; an empty arm in its layer);
 - `+inf` and `-inf` in one group;
 - a covariate constant within each group and different between them;
+- a covariate constant on the rows of one stratum and varying elsewhere, so that stratum leaves
+  it out (`eligible` False) and the others keep it;
 - a singleton group (the `spread <= 0` branch, and an empty arm in a partial layer);
 - a stratum with no reference rows (dropped by the cells; an empty arm in the bands);
 - a zero score on 25 reference rows of every banded exposure, so the null form's guarded
@@ -248,7 +270,9 @@ Each must make the oracle fail:
 - a continued sum restarted per chunk;
 - a re-associated product in `_influence_rows` (`n * (omega / total)` for `(n * omega) /
   total`), which moves last bits only.
-- a partial-pattern layout left F-ordered (the column subset without `ascontiguousarray`).
+- a partial-pattern layout left F-ordered (the column subset without `ascontiguousarray`);
+- the constant-column sample read from the first rows of the data instead of the layer's rows;
+- the stratum key built with the column significance reversed.
 
 ### Guards
 
@@ -276,36 +300,61 @@ fifth of the rows, C and F matrices, clustered and not, block widths 1, 3 and 40
 ## 4. Measurement (acceptance)
 
 The X181 probe `p03_scale.py` (plans `46326dd6`) runs at n = 100k, p = 100, default threads, on
-two commits in the same session, interleaved, two repeats each, with nothing else running:
-- **`4e57880a`**, the audit's own commit, to measure this machine against the audit's;
-- **the branch head.**
+the audit's own commit **`4e57880a`** (to measure this machine against the audit's) and on the
+**branch head**, in the same session, interleaved. Blocks exactly as the audit ran them:
+`long_balance_split` (`covariate_balance(result)` alone, then the plot from the table; the
+audit's 141 s) and `long` (overlap, weights, then `balance(result)` and the rest; the audit's
+162.2 s). `c2677cb7` (#1046) is not the speed reference: it is not what the audit measured.
 
-Blocks, exactly as the audit ran them: `long_balance_split` (`covariate_balance(result)` alone,
-then the plot from the table; the audit's 141 s) and `long` (overlap, weights, then
-`balance(result)` and the rest; the audit's 162.2 s). Plus the point `balance_split` cell.
+### Gate 3 (rev 6 rule): a miss
 
-**One machine factor** for both cells, as review 5 asked: `f` is the mean of the two
-`4e57880a` `covariate_balance` repeats here over the audit's 141 s. That cell is the one both
-runs measured alone. The audit's plot time is not used for the factor: it was 19 s more than its
-parts (141 s plus a 1.8 s draw), and here at `4e57880a` the plot takes no longer than
-`covariate_balance` alone, so a plot-based factor would read this machine as faster than it is.
+Rev 6's rule (two repeats, the worse head repeat under `30 f`, `f` from the mean of two
+`4e57880a` `covariate_balance` repeats over 141 s) gave, at `958323b8`: `f` = 0.819, limit
+24.56 s; `covariate_balance` 23.69 and 23.49 s (pass); the `balance(result)` plot 24.35 and
+24.79 s, a **miss** by 0.23 s, on the cell the audit filed. Memory passed (0.66 to 0.68 GB). The
+worktree under measurement was edited during that run, so it is also not clean evidence. It is
+recorded as a miss in `evidence/part2/README.md`.
 
-The pass rule, per cell: the larger of the head's two times is under `30 s x f`. So a pass here
-is a pass on the audit's machine. `c2677cb7` (#1046) is not the reference: it is not what the
-audit measured.
+### After the miss: the X181 owner's rule, fixed before the rerun
 
-The memory gate is the probe's RSS peak above the pre-call level (psutil, 0.05 s), the larger of
-two repeats, under 1 GB. `tracemalloc` is used only to attribute a peak.
+Section 0's escalation went to the X181 row's owner, who decided (X181 thread, 2026-12-07
+15:58Z, before any rerun):
+- at least **five interleaved repeats** of both commits; every judgement on **medians**, the
+  machine factor included: `f` = median of the five `4e57880a` `covariate_balance` times / 141 s;
+- the gate cell is the `balance(result)` plot in the `long` block (the audit's F4 row); it passes
+  when its head **median** is at or under `30 f`. `covariate_balance` alone is reported against
+  the same limit;
+- on a pass, ship as the F4 fix and record the medians and the spread; on a miss, the
+  ~1.1 s of drawing is the X181 row's to trim in the plot, not this row's to take from the
+  bitwise sums;
+- the PR body quotes the numbers.
+
+This answers review 6's M1 in the owner's terms (the median of five is the noise band); it is
+not loosened again after the run.
+
+### How it runs (`evidence/part2/gate5.sh`)
+
+- Both commits are **pinned detached checkouts** (`p2gate` at the head, `p2audit` at
+  `4e57880a`). The script logs each one's commit, a dirty count before and after, and the
+  sha256 of the three modules and of the probe. Nothing is edited and nothing else runs in the
+  session meanwhile: no tests, reviews, benchmarks or other jobs. A run that anything overlaps
+  is discarded and rerun under this rule.
+- The memory gate is the probe's RSS peak above the pre-call level (psutil, 0.05 s), the
+  largest of the repeats, under 1 GB.
+- **Bitwise at 100k.** The probe prints a sha256 of every float's bytes in the table (rows,
+  `band_note`, `draws`, `seed`, `family_size`, `min_expected_count`, `dropped`) after each
+  `covariate_balance` call. The digests at the head and at `4e57880a` must be equal: the
+  normal-path functions are identical between `4e57880a` and `c2677cb7` (review 6 checked;
+  `_moments` differs only in formatting), so this is an end-to-end check of the oracle's claim.
+  (At n = 3,000, p = 20 the two digests already agree.)
 
 | cell | audit at `4e57880a` | acceptance |
 | --- | ---: | --- |
-| `covariate_balance(result)`, LTMLE 100k x 100 | 141 s, 3,371 MB | under `30 f` s; RSS under 1 GB |
-| `plotting.balance(result)` in the `long` block | 162.2 s, 3,401 MB | under `30 f` s; RSS under 1 GB |
-| point `covariate_balance`, 100k x 100 | 11.7 s, 876 MB | not slower than `4e57880a` here |
+| `plotting.balance(result)` in the `long` block | 162.2 s, 3,401 MB | head median at or under `30 f` s; RSS under 1 GB |
+| `covariate_balance(result)`, LTMLE 100k x 100 | 141 s, 3,371 MB | reported against `30 f` s; RSS under 1 GB; digest equal |
+| point `covariate_balance`, 100k x 100 | 11.7 s, 876 MB | not slower than `4e57880a` here (gate 3: 5.84 s vs 10.89 s) |
 
-Nothing else runs in the session meanwhile: no tests, reviews or other jobs (the probe's own fit
-uses every core, so the logged load average shows the previous process, not a competitor). A run
-that another job overlapped is discarded and rerun. The results go to `rows/X143/evidence/part2/`.
+The results go to `rows/X143/evidence/part2/`.
 
 ## 5. Studies
 
