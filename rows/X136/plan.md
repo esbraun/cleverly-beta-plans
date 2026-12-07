@@ -1,6 +1,6 @@
 # X136 plan: parallel nuisance fits memory, covariate copies, preflight and saved size
 
-Rev 2, 2026-12-07. Base: cleverly-tmle main `b6eec15a`. Harness: plans `3a6d3ab`
+Rev 3, 2026-12-07. Base: cleverly-tmle main `b6eec15a`. Harness: plans `3a6d3ab`
 (`external-review/library-audit-2026-12-06/harness`).
 
 This row is a scaling row. It changes no estimand, influence curve or remainder; every fix in
@@ -193,9 +193,71 @@ Part A: A1 and A3 in one cleverly-tmle PR after the implementation review. X150-
 follows Eric's decision (section 9, question 1). Part B (A4 preflight, the copies on every fit)
 and Part C (saved size) follow in their own PRs with plan rev 3.
 
+## 10. Part A2: the user sets parallel fits and threads per fit (Eric 2026-12-06 8:41 PM PT)
+
+Eric: "let the user decide how many nuisances to train at once and how many cpus each nuisance
+should be trained on. in many cases, the user will want to train one nuisance at a time over all
+available cpus. dont assume any particular config." His answer also closes plan question 1 as
+option (a): X150-F8 closes as a documented cost of a user-chosen setting.
+
+What the code does at `b6eec15a`:
+
+- `n_jobs` (Runtime and 58 estimator constructors) sets how many fits run at once; default 1.
+- Threads per fit are not the user's: `learners/_threads.py` keeps a module global `_LIMIT = 1`,
+  and every fit and predict enters `thread_limit()` (`learners/_fitting.py:553-662`), which
+  applies `_LIMIT` to the BLAS and OpenMP pools (and torch, `learners/torch/_core.py`). So one fit
+  never uses more than one native thread unless the user calls `set_thread_limit`.
+- A user's `with thread_limit(8):` around a fit does not reach the fit: each inner
+  `thread_limit()` re-applies the global `_LIMIT` (`_threads.py:351`), so the block is overridden
+  to 1 (the run-time page promises the opposite).
+- Worker processes never see `set_thread_limit`: each loky worker imports `_threads` with
+  `_LIMIT = 1`. The page says so ("Jobs that `n_jobs` starts as separate processes keep one
+  thread per model").
+- Learners with their own thread argument (CatBoost `thread_count`, LightGBM and XGBoost
+  `n_jobs`, scikit-learn forests `n_jobs`) are the user's already; the default library builds its
+  forests with `n_jobs=1`.
+
+Change:
+
+- A2.1 One setting, `threads_per_fit: int | None`, default `None`: the library sets no limit and
+  every library keeps its own thread setting. An int caps each fit's BLAS, OpenMP and torch pools
+  at that many threads. It lives in a `ContextVar` (process default via `set_thread_limit`, a
+  block via `thread_limit(k)`), and the per-fit blocks read the current value, so an outer block
+  is honoured instead of overridden.
+- A2.2 `map_parallel` hands each task the current setting with its payload, as it hands the
+  keeping frame, and the task applies it, in a worker process or a thread. With `None`, the task
+  applies the parent's current pool sizes (read once per call from the cached controller), so a
+  fit uses the same thread counts at any `n_jobs` and the user's environment variables, not
+  joblib's per-worker cap (`cpu_count // n_jobs`), decide them. Oversubscription is then the
+  user's choice, which the docs say.
+- A2.3 `Runtime(threads_per_fit=...)` and the `estimate(threads_per_fit=...)` keyword on the
+  method route enter `thread_limit(threads_per_fit)` around the whole fit; direct estimator classes
+  take the same `with thread_limit(k):` block (no new keyword on 58 constructors).
+- A2.4 The default library keeps `n_jobs=1` in its forests? Recommended: build them with
+  `n_jobs=threads_per_fit or None`... deferred to the review (question 3 below), since that is a
+  learner's own configuration.
+- A2.5 Docs: "Use more cores" rewritten around the two settings, with the one-fit-on-all-cores
+  case first; `settings.md` gains the row; the Runtime docstring; `_threads.py`'s module
+  docstring (its single-thread default rationale goes).
+
+Results: the default moves from one thread per fit to the libraries' own settings, so BLAS or
+OpenMP reductions may change last digits where a test or a published table relied on one thread.
+Studies run with the BLAS and OpenMP variables at 1 (guide/studies.md), so no study moves. The
+fast suite on CI (4-core runners, no thread variables) is the check; any printed number that
+moves is judged under the rounding policy (tolerate last-digit changes, fail on real changes),
+not by pinning the threads back. Tests that assert equality across `n_jobs` keep holding because
+of A2.2.
+
+Tests: the setting reaches a fit inside an outer block (a spy on the controller's applied
+limits); a worker process and a thread task apply the parent's setting (read back from
+`threadpool_info` inside the task); `None` applies no cap in the parent and the parent's sizes in
+workers; `Runtime(threads_per_fit=2)` reaches every fit; bitwise equality across `n_jobs=1`, loky
+2 and threading 2 with `threads_per_fit` `None` and 2; mutation controls (an inner block that
+re-reads a global; a worker that ignores the handed setting) fail.
+
 ## 9. Open questions
 
-1. How X150-F8 closes (Eric). Its own cell reads 10.6-10.7 designs on the default process pool
+1. Answered (Eric 2026-12-06 8:41 PM PT): (a), documented cost of a user-chosen setting. Was: How X150-F8 closes (Eric). Its own cell reads 10.6-10.7 designs on the default process pool
    after A1 and 7.6-8.0 on threads; the floor is the four fits' own copies. Options: (a) accept
    the documented cost, amending the audit plan's reading for a user-chosen `n_jobs` with a
    learner that holds its own copy; (b) run fold jobs on threads by default when every learner
@@ -203,3 +265,8 @@ and Part C (saved size) follow in their own PRs with plan rev 3.
    (c) keep F8 open. Recommended: (a), with the docs change; the cheaper setting for these
    learners is their own threads at `n_jobs=1` (2 designs, same wall time).
 2. Thread default for every learner: rejected (default library 2.7 to 3.4 times slower).
+3. A2.4: should the default library's forests follow `threads_per_fit` instead of a fixed
+   `n_jobs=1`? Recommended: yes, `n_jobs=None` unless `threads_per_fit` is set, since a fixed one
+   is an assumed configuration; but it changes forest run time, not results (scikit-learn forests
+   are thread-count invariant given `random_state`), so it can follow in Part B if the review
+   prefers.
