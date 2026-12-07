@@ -1,6 +1,6 @@
 # X158-F2 fix plan: one functional for the continuous-dose MSM
 
-Rev 5, 2026-12-07 (plan reviews 1 to 4 folded in). Two PRs: part A fixes the estimand on the
+Rev 5.1, 2026-12-07 (plan reviews 1 to 4 folded in; review 4's re-check: clean for part A). Two PRs: part A fixes the estimand on the
 existing arm path; part B tiles it for scale, proven bit-identical to part A. Finding:
 [X158-F2](../../../../external-review/library-audit-2026-12-06/findings/X158-F2.md).
 Pinned cleverly-tmle `4e57880a`. Depends on X158-F1 (label withheld, cleverly-tmle #1030).
@@ -86,14 +86,19 @@ from the fit's density settings (`density_bins`, phase-two rows) through one hel
 2. **`MSMSet.evaluate`** evaluates the design and weight at the rule's nodes: `weights` = `h x GL
    mass`, `clever_weights` = `h`, `dose_values` = the nodes. The observed-dose arrays are
    unchanged. The fine rule's nodes (`2 x nodes_per_piece` per piece) are further arms, **appended
-   after** the coarse ones; the coarse projection and its IC are computed on the coarse slice of
-   the arms (`solve_projection`, `msm_coefficients`), and the fine projection on the fine slice,
-   so no zero column enters either solve (under logit and log, `_projection_state`'s
+   after** the coarse ones; `MSMSet` records the coarse count and exposes `coarse_design` /
+   `coarse_weights` (and the fine ones); every projection reader uses them: `solve_projection`,
+   `msm_coefficients` through `TargetContext` (`tmle.py:8730-8731`), retarget,
+   `truncation_curve`, `score_check`, bootstrap, the sensitivity sweeps, the per-stratum
+   `msm.subset`, the constant-cell signature and `refute.py:3505`. So no zero column enters any
+   solve (under logit and log, `_projection_state`'s
    `einsum(optimize=True)` would otherwise move `U` by about 3e-14). An arm covariate only moves predictions, never the score
    (`submodel.py:203-209`), and the score scale reads only the observed covariate, so the fine
    nodes follow exactly the coarse fit's path under every solver and scheme. Where fine arms are
    still visible: the linear fluctuation's out-of-range `UserWarning` scans every arm
-   (`iterative.py:1517`; it reads the coarse arms only), and `one_step` moves every arm on every
+   (`iterative.py:1517`; it keeps scanning every arm, which is
+   correct since a fine node's prediction out of range is also worth the warning, and the docs
+   say the warning covers the fine nodes), and `one_step` moves every arm on every
    step and rejected candidate (cost about 3x; documented). Positivity is checked
    at every node of both rules with `h` (`targeting.py:460`), so the fine nodes are checked for
    support too; its `DataError` (`targeting.py:462-468`) names the dose range and the first
@@ -193,7 +198,9 @@ under logit and log, where block accumulation reorders sums. Requirements from r
   - Each case asserts the untargeted fit misses by more than 100 times its tolerance.
 - **Gateaux oracle.** Complex-step derivative of the integral functional along `W`, `A | W` and
   `Y | A, W` scores of the same law, on a nonlinear `theta(a)`: matches the **reported** IC; the
-  inner product of the reported IC with the `A | W` score is zero. (Fills the missing "nonlinear continuous-dose Gateaux
+  inner product of the reported IC with the `A | W` score is zero. Tolerance: 10 times the
+  measured quadrature gap of the unperturbed fit, frozen (the IC comes from the coarse rule, the
+  derivative from the integral). (Fills the missing "nonlinear continuous-dose Gateaux
   oracle" of `msm-projections.md`.)
 - **Deliberate mutations**, run in the identity / `fluctuation="linear"` exact case, and in the
   logit case with the tolerance **frozen from the unmutated fit** (a gap measured on the mutated
@@ -278,6 +285,7 @@ the evidence page's dose rows after regeneration.
 3. The observed and node terms already read the same density (`density_at`, cached knots); the
    tiled pass keeps the node read on that path.
 4. Split: part A fixes the estimand on the arm path (statistically complete; every surface keeps
-   working); part B tiles it for scale and must equal part A bit for bit.
+   working); part B tiles it for scale and must equal part A bit for bit on the identity link and
+   to about 1e-12 relative under logit and log.
 5. A replay cell builds its own rule; the functional is the integral in every cell; the baseline
    guard stays.
