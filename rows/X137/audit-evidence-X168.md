@@ -27,9 +27,12 @@ CatBoost (R1, R2), thread and default cells are with a runner and land in
 | hazard one step | 3.04 GiB | 1.59 GiB |
 | iterated mean, pooled | 1.39 GiB | 7.08 GiB |
 | hazard one step, pooled | 3.04 GiB | 9.80 GiB |
+| hazard one step, 8 intervals (in the calibrated range) | 1.47 GiB | 1.07 GiB |
+| hazard one step, 8 intervals, pooled | 1.47 GiB | 4.30 GiB |
 
-The node-wise iterated-mean prediction sits at the peak with no margin left (1.03); the pooled
-predictions are the node-wise ones, byte for byte (X168-F6).
+Measured peaks are process RSS; against the prediction, compare the peak above the plan-stage
+baseline (interpreter and frame, about 0.5 GB): 0.70 and 0.36 of the prediction node-wise, 4.75
+and 3.02 pooled; at 8 intervals 0.43 node-wise and 2.62 pooled. The pooled predictions are the node-wise ones, byte for byte (X168-F6).
 
 ## Other measurements (not X137 chokepoints)
 

@@ -45,3 +45,12 @@ Read from the refusal at `max_memory_bytes=1` (status `memory_guarded`): iterate
 | --- | --- | --- |
 | iterated mean | 1.20 (1.25, 1.29, 1.00) | 0.89 (0.81, 1.02) |
 | hazard one step | 1.12 (1.22, 1.04, 1.12) | 0.29 (0.20, 0.42) |
+
+## Guard witness inside the calibrated range: 8 intervals, R0, hazard one step
+
+Node-wise, then pooled. Guard prediction 1,582,736,160 bytes for both (no extrapolation note).
+
+| cell | status | n | p | learner | wall s | learner s | overhead s | peak GB | peak above data, designs | fits counted | planned |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| node-wise, R0 | completed | 100000 | 100 | L0 | 57.5 | 4.9 | 52.6 | 1.07 | 8.45 | 160 | 160 |
+| pooled, R0 | completed | 100000 | 100 | L0 | 57.1 | 5.0 | 52.0 | 4.30 | 51.34 | 30 | 30 |

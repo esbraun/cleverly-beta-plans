@@ -24,3 +24,16 @@ witness, rerun; n/a with the registered study as owner for repeated sampling, wo
 covers); X168-F3 rewritten as a nit, since the technical reference and roadmap F41 already state the
 contrast's status and only the user-guide row omits it; the X163-F1 also-seen line now names the
 numeric-string categorical case.
+
+## Review 2 (X168-F5, X168-F6), 2026-12-07
+
+A fresh reviewer (Opus, medium) checked every number against the harness records, the guard
+source at 7fec4e78, the docs and the profiles. F5: confirmed major, not blocker. F6: confirmed
+major, no duplicate. Corrections applied: F5 states the largest warm fit (not the median), 11 to
+15 designs over the three 100k x 100 cells, the C7 source of the pooled chokepoint, exactly n x T
+rows with three stacks held at once, the node-wise wall times, and the per-fit call count. F6
+compares the peak above the plan-stage baseline (not process RSS) with the prediction, quotes
+section 1's guard wording and the user guide's "arrays the fit itself holds", cites `fit_counts`,
+labels extrapolations, and names the section 6 owner rule (module owner X163). The reviewer noted
+the 20-interval refusals are outside the guard's calibrated range; an 8-interval pooled cell inside
+it was added as the witness (2.62 times the prediction).

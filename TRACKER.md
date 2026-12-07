@@ -57,7 +57,7 @@ rule holds: no margin, law, budget or cell changes to pass a test.
 | 8 | X172-F1 | major: continuous NCO crashes a classifier fit (`findings/X172-F1.md`). Owner: X172 | refusal and control learner merged | none |
 | 9 | X149-F1 | major: a band over clustered estimates built without `cluster=` is too narrow (`findings/X149-F1.md`). Owner: X149 thread | refusal with regression witness merged | none |
 | 9b | X150-F8 | major: `n_jobs=4` peaks at 10.5 designs above input at R1 (`findings/X150-F8.md`). Owner: X136 | X136 fix merged | none |
-| 9c | X168-F6 | major: memory guard ignores `hazard_pooling`, predicts 1/3 to 1/5 of the peak (`findings/X168-F6.md`). Owner: X168 | pooled count in the guard, test, merged | none |
+| 9c | X168-F6 | major: memory guard ignores `hazard_pooling`, pooled peaks 2.6-4.8x the prediction (`findings/X168-F6.md`). Owner: X168 | pooled count in the guard, test, merged | none |
 | 9d | X168-F5 | major: survival fits hold 13-15 designs, pooled 7-10 GB at R0 (`findings/X168-F5.md`). Owner: X137 | X137 fix merged | none |
 | 10 | X172-F10 | major: NCO in the adjustment set prints a rounding-error z (`findings/X172-F10.md`). Owner: X172 | refusal merged | none |
 
