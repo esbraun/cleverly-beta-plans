@@ -23,3 +23,4 @@ One dated entry per step, newest last.
 - 2026-12-07 13:4x: ep-outcome-types (A)+(B) design re-review and confirming review clean; code pin f984d290 on cleverly-tmle claude/x159-ep-outcome-types-run; brief cleared (from plans f326c8d). Three Sonnet runners requested from the coordinator.
 - 2026-12-07 14:3x: (C) diagnosis read: no EP code defect (scores solved; true mu at or below oracle; true g changes nothing); excess from the ensemble's slow mu rate (~n^-0.18) through the log contrast's second-order term. (C) stays experimental; recorded in the plan (rev 4.1).
 - 2026-12-07 16:28Z: #1010 and #1027 merged; #1040 retargeted to main (merges clean, CI running).
+- 2026-12-07 16:33Z: #1036 merged (F4, F6, minors). Left: #1040 (F3), the outcome-types runners, F5 with X141.
