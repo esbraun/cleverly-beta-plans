@@ -288,3 +288,14 @@ the comparison to the record directory, excluding `fit_seconds`, `truth_seconds`
 - **Shared-test edits.** The `test_atmle_engine.py` changes are a `_stalled` signature
   passthrough and an added factor count. The selection-equivalence changes add the dense
   dictionary and two frames. No threshold is lowered and no assertion is removed.
+
+## Remediation
+
+| finding | change |
+| --- | --- |
+| J1 | `_DIRECT_FITS` counts 2 direct fits in `estimators/atmle.py` (the dictionary fit and `_fitted_basis`); `test_assessment_cache_budget.py` passes (73). |
+| J2 | `_ROW_VECTORS`: `test_the_row_arrays_of_the_prediction_hold_on_long_narrow_data` (100,000 x 2 at 4 MiB blocks, about 8 s; ratio 0.86, 1.27 with `_ROW_VECTORS = 0`). `_BUILD_SHARE`: `test_building_the_dictionary_holds_at_most_one_block_beside_its_output`, controls-only and not, 60,000 x 20 rare binary at the shipped blocks: `phi`'s and `psi`'s temporaries beside their output stay within one block (16.8 MiB of 32; 66.9 MiB with a share of 1). Both fail with the mutations. |
+| m1 | `test_the_active_factor_is_refactored_after_refresh_updates` (74 single additions; the count never passes `REFRESH` and resets), `test_a_nearly_dependent_block_is_not_factored_from_scratch` (a column `1e-7` off a sum of two: Cholesky succeeds with squared pivot `2.7e-15` relative), `test_the_dense_step_uses_the_curvature_of_the_active_block` (spies the curvature the line search reads on the dense path). Each fails with its mutant. The old test's comment no longer claims a refresh. |
+| m2 | `check_memory_budget` takes an `excess=` sentence; the selection checks state that the prediction is computed at the pre-screen widths, so it may exceed the peak by up to 1.5 times when the screens keep most columns and by more when they drop most. |
+| m3 | Fixed by `9b80f5f7` (C1 design review 1). The hooked-vs-unhooked check is now run in the row thread (plan section 5); the plan says the note goes to `run.log`. |
+| n1 | Accepted: 6% over `_SEGMENT_BYTES` per chunk, within the `_BLOCK_COPIES` margin. |
