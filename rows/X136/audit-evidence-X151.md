@@ -36,13 +36,16 @@ its baseline. `planned_fits` is exact where it says so; on two-phase it reports 
 | --- | --- | --- | --- |
 | cluster | 1.15 (1.05) | 1.00 (1.05) | 3.32 GB, 1.8 GB above baseline (2.1 designs) |
 | replicate JK1 | 1.18 (1.01) | 0.98 (1.01) | 4.03 GB, 1.7 GB above baseline |
-| two-phase, pi fitted | 1.25 (1.39, LOADED) | 1.10 (1.37) | 3.65 GB, 1.8 GB above baseline |
-| weights | 1.25 (1.31, LOADED) | 1.09 (1.35) | 3.31 GB, 1.8 GB above baseline |
+| two-phase, pi fitted | 1.25 (1.23 on the rerun) | 1.10 (1.37) | 3.65 GB, 1.8 GB above baseline |
+| weights | 1.25 (1.19 on the rerun) | 1.09 (1.35) | 3.31 GB, 1.8 GB above baseline |
 
-The p slopes stay under the 1.5 threshold. The fitted n slopes stay under 1.3; the largest-rung
-slopes of two-phase and weights read 1.39 and 1.31, measured while the fuzzer ran on the same
-machine. RETIME: the 100k and 300k rungs of those two designs are rerun on a quiet machine
-before this file is final.
+The p slopes stay under the 1.5 threshold, and every n slope under 1.3. The first ladder read
+largest-rung n slopes of 1.39 (two-phase) and 1.31 (weights) while the composition fuzzer shared
+the machine; a rerun of their 100k and 300k rungs read 1.23 and 1.19 (overhead 13.7 to 53.1 s and
+7.1 to 26.4 s; the 300k cells still marked LOADED, so these are upper bounds). The rerun imported
+cleverly-tmle `7fec4e78` plus the X151-F2 replicate-type check, which touches neither route.
+Peak memory at n = 300k sits about 1.8 GB above baseline (2.1 copies of the 0.85 GB design);
+linear extrapolation gives about 6 GB above baseline at n = 1M, under the 8 GB threshold.
 
 ## Not X136 chokepoints
 
