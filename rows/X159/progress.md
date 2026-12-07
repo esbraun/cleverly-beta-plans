@@ -19,3 +19,4 @@ One dated entry per step, newest last.
 - 2026-12-07: claimed by thread "Audit conditional effects and EP learner (X159)".
 - 2026-12-07: probes p01-p06; heterogeneity test level smoke (R = 200, n = 2,000) clean at q = 1, 2, 10, 30 and binary q = 2; X159-F1 filed (EP label ignores outcome type).
 - 2026-12-07: findings review 1 remediated (probes p03/p05/p06 fixed; p15, p17 added; coverage rewritten). Singular heterogeneity covariance refusal added to #1036. F3 PR #1040 opened.
+- 2026-12-07 12:2x: pilot read (C) complex laws predicted red on the mean (EP vs oracle 0.45 and 0.27 at 4k, assurance 0.004 and 0.54, no R fixes it; T-learner 0.03 and -0.13). Decision (row thread): drop (C) from this run, labels stay experimental; diagnosis pilots (nuisance isolation, floor, sieve size, n ladder, score equations) as the row's fix item. (A) and (B) (R = 2,400) go to the design re-review.
