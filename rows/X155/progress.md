@@ -6,19 +6,17 @@
   F4, F5 (texts of F2 and F5 corrected after it). Row is "fixing".
 - Pinned commit: cleverly-tmle main `4e57880a` (later probes on `bcf54f01`, same riesz code).
 - Scratch: `/tmp/audit-X155` (generated data and outputs; never committed).
-- Fix PRs (cleverly-tmle), each reviewed by Opus medium, waiting on CI, then admin-merge as a
-  merge commit and tell the coordinator:
-  - F1 blocker: #1035 (`claude/project-thread-qmmow1`), fixes/F1/.
-  - F4 blocker: #1050 (`claude/x155-f4`), fixes/F4/.
-  - F5 major: #1051 (`claude/x155-f5`), fixes/F5/. Merge #1051 before or with #1035 (#1035's
-    planned_fits builds every fold dictionary: 11.9 GB at R0 on main's tuple levels).
-  - F3 minor: branch `claude/x155-f3` (seeding only), tests pass, review not yet run.
-- Not started: F2 (major; build on main after #1035 merges, it needs `Tensor.n_terms`), F6 and
-  F7 (minors), and the band_note grammar nit ("the balance tests reads").
-- Plans PR: #1439 (`claude/x155-claim`), plans-check queued.
-- Running jobs: none.
-- Open decisions: none. F7 is information for Eric (default direct fit 11-17 min at n = 600).
-- Next step: merge PRs as CI turns green; review and PR F3; build F2 on main; F6/F7.
+- Merged on cleverly-tmle main (by Eric, 2026-12-07 16:31-16:36Z): F1 #1035, F4 #1050, F5 #1051,
+  F3 #1052 (minor, seeding only).
+- Open, reviewed, CI queued (main merged in after conflicts): F2 major #1054 (`claude/x155-f2`),
+  F6 minor #1055 (`claude/x155-minors`). Main's prose-ledger red (longitudinal-estimators.md:434)
+  is X137's, fixed by its #1059.
+- F7 minor is information for Eric (default direct fit 11-17 min at n = 600); band_note nit is
+  X132's file, dropped.
+- Plans PR: #1439 (`claude/x155-claim`).
+- Running jobs: none. Open decisions: none.
+- Next step: admin-merge #1054 and #1055 on green CI; then close the row (TRACKER, findings) and
+  tell the coordinator (release thread wants the row close).
 
 ## Log
 
@@ -29,3 +27,4 @@ One dated entry per step, newest last.
 - 2026-12-07: F4 #1050 and F5 #1051 opened after reviews (F4 two rounds, F5 one); F3 built; p12
   (689 s at n = 600, p = 1,025) and p14 (no overlap: 837 s, `extreme` silent) filed as F7 and F6;
   findings review 1 done; p15 assessment checks pass.
+- 2026-12-07 16:50Z: #1035, #1050, #1051, #1052 merged; #1054 (F2) and #1055 (F6) open, main merged in.
