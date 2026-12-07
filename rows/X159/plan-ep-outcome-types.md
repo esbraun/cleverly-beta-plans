@@ -1,8 +1,10 @@
 # X159 study plan: the EP learner on the outcome types its studies did not draw
 
-Rev 2, 2026-12-07. Owner: X159 (coordinator 09:57Z: plan it within X159, design review before
-runners). Status: rev 1 reviewed (Opus medium: 1 blocker, 5 majors, 4 minors, all taken below);
-rev 2 awaits the confirming review.
+Rev 3, 2026-12-07. Owner: X159 (coordinator 09:57Z: plan it within X159, design review before
+runners). Status: rev 1 reviewed (Opus medium: 1 blocker, 5 majors, 4 minors); rev 2's confirming
+review found (C)'s law below the signal floor, (C)'s 1/pi witness blind on the intercept-only
+rescue, the d = 20 row ungated and (B)'s rescue learner unspecified; all taken below. Rev 3
+awaits the confirming review.
 
 ## 1. Why
 
@@ -59,25 +61,41 @@ measured one does:
   logit mu(a, w) = -0.3 + 0.3(sum w + sum sin 4w) + a tau(w), with tau = 0.5 + 0.8 sum w (simple)
   and tau = 0.5 + 0.8(sum w + sum sin 4w) (complex); CATE SD about 0.15 and 0.20, Var(CATE) /
   oracle ISE about 4.5 to 5. If the pilot reads the ratio below 4, the multiplier on tau rises
-  until it clears 4, before any run. One binary d = 20 law (a logistic link on `CATEHighDim`'s
-  effect, 200 replicates, ungated as in `ep-cate`'s d = 20 reading) covers the curve claim's d = 20
-  row; otherwise the limits table says d = 3 only. CATE known in closed form. Rescue: complex
+  until it clears 4, before any run. One binary d = 20 law is gated as `ep-cate` gates its d = 20
+  rows (positive role at n = 4,000 and in the growth rows): logit mu(a, w) = -0.3 + 0.3 sum_j w_j /
+  sqrt(20) + a tau(w), with tau `CATEHighDim`'s effect scaled by a multiplier the signal floor
+  sets before any run; it counts in (A)'s family product. CATE known in closed form. Rescue: complex
   limited law with its own `OffsetOutcome` (truth plus 2{(sum w)^2 - 1} on the treated arm's
-  logit); the review's rough check reads the offset T-learner at 1.30 (SD 0.17) at n = 4,000,
-  pinned from the pilot.
+  logit), gated at log 1.5 as `ep-crr`. The review's rough check on this law at n = 4,000: offset
+  T-learner 1.30 (SD 0.17), a DR fit on the offset learner 0.15 (SD 0.14), the unit-weight
+  mutation 0.75 (SD 0.18), so the rescue pair and the 1/pi witness can show their failures at
+  4,000 (the witness is gated at 4,000 only; at 1,000 it reads 0.31). All pinned from the pilot.
 - **(B) continuous outcome, fixed size with `model=`.** conditional-projection's observational
   law with its binary outcome replaced by a continuous one with the same conditional means plus
   truncated normal noise (SD 1, truncated at ±4, as `ep-cate`), `model=Linear(["W1", "W3"])`,
   `q_bounds=(-4, 5)` from the declared support, n = 4,000, its spline GLM learners (Gaussian
-  family), and the `declared_error` rescue learner on the identity scale. The conditional means are
-  unchanged and the noise symmetric, so the projection truth is conditional-projection's
-  quadrature truth.
-- **(C) nonnegative continuous outcome, log ratio.** `ep-crr`'s four laws (the log CRR has signal
-  there: that is the scale `ep-crr` gates) with a nonnegative outcome on [0, 10] with a point mass
-  at 0: Y = 10 B V, B ~ Bernoulli(0.8), V ~ Beta with mean mu(A, W) / 0.8 and precision 5 (mu
-  capped so the mean stays inside (0, 1)), `q_bounds=(0, 10)`, so the `(0, u)` unscale is not the
-  identity (review M1). The log CRR is unchanged and known. Rescue: `ep-crr`'s intercept-only
-  rescue on this outcome.
+  family). The conditional means are unchanged and the noise symmetric, so the projection truth is
+  conditional-projection's quadrature truth. Rescue learner: the truth plus an identity-scale
+  error e(a, W) = 0.25 x `declared_error("missing", W, a)`, that is 0.2 W3 + 0.15 sin(pi W3) on
+  arm 1 and -0.15 W3 on arm 0. It moves the CATE by 0.35 W3 + 0.15 sin(pi W3), so the plug-in's W3
+  coefficient by 0.35 + 0.15 E[W3 sin(pi W3)] / E[W3^2] = 0.35 + 0.45 / pi, about 0.49, and leaves
+  W1 and the intercept unmoved (W3 is independent of W1 and the error has mean 0). The pilot pins
+  the plug-in's W3 standardized bias outside ±0.25 and EP's inside it, with both in the family
+  product; if EP's rescue reads red in the pilot, the multiplier falls (not below 0.1, where the
+  displacement is still about 0.2 and the plug-in still fails) before any run.
+- **(C) nonnegative continuous outcome, log ratio.** `ep-crr`'s laws read 0.5 to 2.3 against the
+  signal floor of 4 (review N1), so (C) declares its own: W and pi as `ep-crr` (moderate and
+  limited), logit mu0(w) = -2.5 + 0.3(sum w + sum sin 4w), log CRR = 0.35(-1 + sum w) (simple) and
+  0.35(-1 + sum w + sum sin 4w) (complex), mu1 = mu0 e^{log CRR}. Y = 10 B V, B ~ Bernoulli(0.95),
+  V ~ Beta with mean mu(A, W) / 0.95 (at most 0.75 on all four laws, so no cap binds) and precision
+  20; `q_bounds=(0, 10)`, so the `(0, u)` unscale is not the identity (review M1), and the point
+  mass at 0 is the realistic nonnegative case. E[Y | A, W] = 10 mu, so the log CRR is known. The
+  review's check reads Var(log CRR) / oracle ISE at n = 4,000 at 7.3 and 5.0 (simple) and 17.9 and
+  10.8 (complex). Rescues: an offset rescue, the truth's log mu on the treated arm plus
+  c{(sum w)^2 - 1} (a regressor version of `OffsetOutcome`), with c set from the pilot so the
+  T-learner reads above log 1.5 at both n, and the unit-weight 1/pi witness computed on this cell
+  (the intercept-only cell does not see the weight: `ep-crr`'s probe read the mutated fit at -0.16
+  against a margin of 0.405); `ep-crr`'s intercept-only rescue is kept as a second rescue.
 
 ## 4. Fits, learners, sizes and replicates
 
@@ -105,7 +123,9 @@ makes its group uninformative, not a pass: the label stays `experimental` and th
 control. A growth gate read from below (the n = 1,000 ratio already above the n = 4,000 one) reads
 as `ep-cate` reads it. A red group's cells are published with this reading, fixed in the
 declaration before the run. No threshold, law or control changes after the pilot, except the
-tau multiplier of (A), which is set by the signal floor before any gated run.
+tau multipliers of (A) and its d = 20 law, the scale of (C)'s log CRR, the offset c of (C)'s
+rescue and the error multiplier of (B)'s rescue, each set from the pilot by the rule above before
+any gated run.
 
 ## 6. Steps
 
