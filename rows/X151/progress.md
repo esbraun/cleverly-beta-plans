@@ -2,26 +2,29 @@
 
 ## Current state
 
-- State: S1 read 2026-12-06: blocker confirmed, filed X151-F1 (fix table rank 1b, owner X151
-  thread), sent to the coordinator. Fix plan comes next for it (needs first-hand theory reads via
-  the local research thread); audit C2-C7 continues in parallel.
-- The X163 dominant-weight crash is X150-F2 (filed, not refiled). X147-F3 is X147's.
-- promises.md first pass and probes p01 to p07 done. Scale route `probes/sampling_route.py`
-  smoked on the X145 harness; R0 specs and `run_r0.sh` in Scratch /tmp/audit-X151 (to run next).
-- Branches: plans `claude/project-thread-04a0pn`. cleverly-tmle: none yet.
-- Open PRs: the plans PR of this branch.
-- Running jobs: none. Scratch: /tmp/claude-0/x151-s1 (S1 outputs; delete once the PR merges), /tmp/audit-X151.
-- Open decisions: none.
-- X151-F2 (blocker) filed 2026-12-06: JK1 columns declared BRR read supported with an SE 5.5x too
-  small (probe p09). Fix not started.
-- X151-F1 fix plan rev 1 at `fixes/F1/plan.md`; plan review 1 (Opus medium) running.
-- R0 cells done (all usable, overhead 2 to 12 s, peak about 1 design copy above data); L0 n and p
-  ladders running (`/tmp/audit-X151/run_ladder.sh`, log `/tmp/audit-X151/ladder.log`, resumable).
-- Candidate minors (for the findings review): string weights silently coerced (p08); a string
-  case-control outcome gives a raw ValueError (check X147-F6); a classifier as `phase_one_learner`
-  gives scikit-learn's raw error (p01); cross-fitted point estimate moves with `replicates=` +
-  `strata=` though docs say "unchanged" (p02, docs).
-- Next step: X151-F1 plan review remediation; X151-F2 fix plan; ladders to evidence file; C2-C7.
+- State (2026-12-07): X151-F2 fix in review-approved PR cleverly-tmle #1012 (branch
+  `claude/x151-f2-replicate-type`), waiting on CI, then admin-merge (merge commit). X151-F1 fix
+  plan rev 3 at `fixes/F1/plan.md` (reviews 1 and 2 with remediation tables); narrow rev-3 check
+  running. A decision card asks Eric to accept three support-label changes (few treated clusters
+  or one dominant cluster lose `supported`; uniform 2-18 sizes at J = 9 to 11 lose it;
+  `simultaneous_bands()` refused below floor(K + 0.5) = 40); working assumption: accept.
+- Next for F1: rev-3 check verdict, then D1 development study (about 13 core-hours: runner brief),
+  then implementation, then the registered `cluster-mass-concentration` study (about 15 core-hours).
+- Audit: C3 (p08), C4 (p10, fuzzer at /tmp/audit-X151/fuzz), C5 (p07, fuzzer labels), C6 (R0,
+  ladders, `rows/X136/audit-evidence-X151.md` draft: RETIME the 100k/300k rungs of weights and
+  two-phase on a quiet machine), C7 (p10), C2 extra (p11: ATT/ATC under case-control and two-phase
+  unbiased, mean z within 0.3, no alarm), tutorials sampling-weights and survey-nonresponse
+  reproduce their stored outputs and their text matches.
+- Routed, not refiled: case-control/two-phase availability mismatch appended to X147-F8; the C-TMLE
+  crash on rr/or/mean1 is X147-F2; point `result.plot()` leaves its figure registered with pyplot
+  (all five designs, p10) is for X181 (tell the coordinator).
+- Candidate minors (findings review): string weights silently coerced (p08); string case-control
+  outcome raw ValueError (check X147-F6); classifier as `phase_one_learner` gives scikit-learn's raw
+  error (p01); cross-fitted point estimate moves with `replicates=` + `strata=` though docs say
+  "unchanged" (p02, docs); case-control + `cluster=` refusal text says "Two-phase sampling" (p10).
+- Branches: plans `claude/project-thread-04a0pn`; cleverly-tmle `claude/x151-f2-replicate-type`.
+- Running jobs: none in the background besides reviews. Scratch: /tmp/audit-X151, /tmp/claude-0/x151-s1,
+  /tmp/claude-0/x151-f1-plan, /tmp/claude-0/x151-f2.
 - Pinned cleverly-tmle commit: 7fec4e78. Venv: `uv venv --python 3.13 && uv pip install -e ".[dev]" catboost psutil`.
 
 ## Log
@@ -31,3 +34,8 @@ One dated entry per step, newest last.
 - 2026-12-06: row opened (roster approved by Eric).
 - 2026-12-06: thread started; S1 declared (alarm X150-F5); X150-F2 reproduced (dominant weight).
 - 2026-12-06: S1 design reviews 1 and 2 (run as is); S1 run, blocker confirmed: X151-F1.
+- 2026-12-06: X151-F2 fixed (structural check per replicate type), impl review approve with fixes,
+  remediated, re-review approve; PR #1012 opened.
+- 2026-12-06: F1 plan rev 2 (Opus high), review 2 approve with fixes; rev 3 written.
+- 2026-12-06: fuzzer on point-cluster, point-weights, point-case-control; p10, p11; ladders done;
+  tutorials re-executed.
