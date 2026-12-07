@@ -1,12 +1,13 @@
 # X151-F1 fix plan: clustered inference that sees how the cluster mass is spread
 
-Rev 5, 2026-12-07. Finding [X151-F1](../../../../external-review/library-audit-2026-12-06/findings/X151-F1.md)
+Rev 5.1, 2026-12-07. Finding [X151-F1](../../../../external-review/library-audit-2026-12-06/findings/X151-F1.md)
 (blocker, fix table 1b). Evidence: study S1 (`rows/X151/studies/S1-cluster-mass/result.md`).
 D1, rev 4.1's development study, ran and selected nothing
 ([d1/result/result.md](d1/result/result.md)). The Fable proposal that followed
 ([plan-fable.md](plan-fable.md)) and its Opus review ([plan-fable-review.md](plan-fable-review.md),
-adopt with fixes) are folded in here; "plan-fable finding n" and "review finding n" refer to those
-files. Sources: [sources-1.md](../../sources-1.md) and the extracted texts in
+adopt with fixes) are folded in here, as is the narrow review of rev 5
+([plan-review-3.md](plan-review-3.md), adopt with fixes); "plan-fable finding n" and "review
+finding n" refer to the first two files. Sources: [sources-1.md](../../sources-1.md) and the extracted texts in
 `/tmp/claude-0/papers/` (line numbers are those files' lines). Screens in `screen/`:
 
 - oracle curve, numpy only: `cand3.py` with `rank3.py` and `show3.py` (rev 3's family), `mut3.py`,
@@ -19,7 +20,10 @@ files. Sources: [sources-1.md](../../sources-1.md) and the extracted texts in
 - the review's oracle simulation of `Tw` and its extension to the lead (`tw/tw.py`, `tw6.py`,
   session scratch, not committed; 20,000 replicates per design).
 
-Code at cleverly-tmle `7fec4e78`; the commits since then (X151-F2) touch no file cited here.
+Code at cleverly-tmle `7fec4e78`, the commit D1, the screens and D2 run at, so that they read one
+library. Main has since moved (`b8768726`: X151-F2, X147-F3, X163-F1 and others); of the files
+section 5 cites only `longitudinal/_summary.py` changed, so its line numbers there are
+`7fec4e78`'s and are re-read when the code step starts.
 
 ## 0. Sources read
 
@@ -277,12 +281,14 @@ cluster count fixes:
 **L3, only under option (ii) of decision (a).** Where Ktest's chi-square itself rejects (not its
 fewer-than-two-clusters fallback), `supported` also needs the arm count to reach the arm-mean
 floor of the fit's family (15 for the stacked point family; the regimen-mean floor 9 for LTMLE),
-for every estimand that reads that arm (plan-fable section 3). Its one effect on a D1 reading is
-`mix6` ATE, which it labels `few_cluster_plugin`; it costs `supported` at `cvp_equal12x15` ATE
-(0.99 to 0.48), `cv_fewlarge` ATE (0.81 to 0), `ct_geom_J50` ATE (0.86 to 0.07) and `ct_equal40`
-ATE (1.00 to 0.91), where the probes at 10 and 12 treated clusters of 40 measure the interval as
-conservative (0.988 and 0.971 at SE ratios 1.29 and 1.12; plan-fable section 3). It does not reach
-`mix30` (arm count 33).
+for every estimand that reads that arm (plan-fable section 3). Its one effect on a D1 reading that
+fails is `mix6` ATE, which it labels `few_cluster_plugin`. On D1's draws it costs the lead's
+`supported` share (lead, then lead with L3) at `cvp_equal12x15` ATE (0.993 to 0.479),
+`cv_fewlarge` ATE (0.812 to 0), `ct_geom_J50` ATE (0.929 to 0.066), `ct_equal40` ATE (1.000 to
+0.913), `ct_lnorm1_J30` ATE (0.125 to 0) and `ct+_lnorm1_J30` ATE (0.101 to 0) (`d1lead.py`'s
+label with L3 applied to D1's stored arm count and Ktest outcome). At 10 and 12 treated clusters
+of 40 plan-fable's probes measure the interval L3 labels out as conservative (0.988 and 0.971 at
+SE ratios 1.29 and 1.12). It does not reach `mix30` (arm count 33).
 
 **Estimand families.** The arm-aware part is defined per family; where a family has no arms it
 falls back to K0 and `I` on the estimate's centring mass. Fallbacks are conventions, labelled in
@@ -323,10 +329,12 @@ interval; half-width in Monte Carlo SDs.
 | `iid_mix6` (ATE) | 4,000 | 0.951 (0.942), 0.918 (0.892, 0.947), 2.1 | red | X151-F5; decision (a) |
 | `iid_mix6` (EY1, EY0; ATT) | 4,000 | `few_cluster_plugin` (arm count 10.8): 0.950, 0.967; ATT (grid) 0.844 | | X151-F4, X151-F5 |
 | `re_lnorm1_J30` (EY1, EY0) | 2,000 | supported 0.48: 0.970, 0.971 | 2(b) pass | today 0.911, 0.921 |
-| `ct_lnorm1_J30`, `ct+_lnorm1_J30` (ATE); `ct_geom_J50` (EY0) | 2,000 | supported 0.13, 0.10, 0.07 (250, 202, 131): 0.972, 0.955, 0.893 | 2(b) pass, under 400 supported | section 4 raises R |
+| `ct_lnorm1_J30`, `ct+_lnorm1_J30` (ATE) | 2,000 | supported 0.13, 0.10 (250, 202): 0.972, 0.955 | 2(b) pass, under 400 supported | section 4 raises R |
+| `ct_geom_J50` (EY1) | 2,000 | supported 0.066 (131): 0.954, SE ratio 1.017 | 2(b) pass, under 400 supported | section 4 raises R |
+| `ct_geom_J50` (EY0) | 2,000 | supported 0.066 (131): **0.893** (99% upper end 0.951), SE ratio 0.946 | 2(b) pass at n = 131 only because the clause has no power there | the lead's likeliest D2 failure (section 4, "Expected outcome") |
 | `ctk4`, `ctk6`, `ct_fewlarge`, `ct+_fewlarge`, `ct+_giant0.3`, giant0.5 to 0.9, `attc`, weighted-10, LTMLE giant0.5, JK1 giant0.5 | | never `supported`; plug-in 0.975 to 1.000 where shown | | G2's list |
 
-Of the 85 readings rules 2(a) and 2(b) make (40 and 45), one fails (`mix6` ATE, on the SE ratio)
+Of the 86 readings rules 2(a) and 2(b) make (41 and 45), one fails (`mix6` ATE, on the SE ratio)
 and two are today's readings under section 4's clause (floor9 and floor10); every 2(b) reading
 passes. The stand-in for `Tw` is the one gap: on the `re` and `re+` laws the ANOVA test rejects
 mostly less often than `Tw` (plan-fable table C), so the lead's df is if anything wider in D2.
@@ -421,25 +429,54 @@ coverage reading under option (i) of decision (a), the cost of L3 under option (
 EY0, and ATT on the `ct`, `ctk`, `mix` and `att` cells, each read as its own cell.
 
 **R.** D1's (4,000 on the 22 calibration cells, 12,000 on `re+_fewlarge`, 2,000 elsewhere), with
-these changes: `re_lnorm1_J30` 8,000, so that the lead's two-stage split there (section 3, C)
-reads about 200 draws where `Tw` does not reject; `ct_lnorm1_J30` 4,000, `ct+_lnorm1_J30` 4,800 and
-`ct_geom_J50` 7,200, so that the lead's expected supported count reaches 480 at D1's supported
-shares (0.125, 0.101, 0.066); `re+_equal100`, `ctk12_equal40` and `iid_mix30` 4,000,
-`ctk36_equal40` 2,000. Seeds `SeedSequence([crc32("d2:" + cell), rep])`, disjoint from `d1:`,
-`fable:`, `pilot2:` and `pre2:`.
+these changes, each sized so that a reading reaches (D-d)'s 400 supported replicates at the lower
+end of its supported share, not at its point estimate: the probability of fewer than 400 is
+computed under a Jeffreys posterior on D1's supported count (or the pre-D2 check's) and a binomial
+draw at the new R.
+
+| cell | R | why | expected supported (P(n < 400)) |
+| --- | --- | --- | --- |
+| `ct_lnorm1_J30` | 4,000 | the lead's ATE, 250 of 2,000 in D1 | 500 (0.002) |
+| `ct+_lnorm1_J30` | 5,600 | the lead's ATE, 202 of 2,000 | 566 (under 0.001; 4,800 gave 0.010) |
+| `ct_geom_J50` | 8,000 | the lead's EY1 and EY0, 131 of 2,000 each | 524 (0.003; 7,200 gave 0.046) |
+| `re_lnorm1_J30` | 16,000 | F3's EY1 and EY0, 128 and 120 of 4,000 on the pre-D2 check: so that D2 measures F3's failure rather than reading it "unmeasured" | 512 and 481 (0.008 and 0.04); the lead's split where `Tw` does not reject reads about 400 draws |
+| `re+_equal100`, `ctk12_equal40`, `iid_mix30` | 4,000 | new calibration cells | |
+| `ctk36_equal40` | 2,000 | new, never `supported` under the lead | |
+
+D2 is 61 cells and 207,600 fits (point fits only beyond D1's 16,000 LTMLE and 4,000 JK1). F3 at
+0.01 (68 of 4,000) stays below 400 at any affordable R and reads "unmeasured". Seeds
+`SeedSequence([crc32("d2:" + cell), rep])`, disjoint from D1's (`crc32(cell)`), `fable:`,
+`pilot2:` and `pre2:`; learners take `random_state=rep`. Library: cleverly-tmle `7fec4e78`, D1's
+commit.
 
 **Stored per replicate and estimand:** D1's fields (`d1.py: SCALARS`, the variances, counts, `I`,
-`rho_hat`, the ANOVA p-value, Ktest's outcome), and what D1 lacked: `Tw`'s p-value, which Ktest
-branch fired (the chi-square or the fallback), and `cand5.py`'s per-cluster sums, so that a later
-reading needs no refit.
+`rho_hat`, the ANOVA p-value, Ktest's outcome), and what D1 lacked: `Tw`'s statistic, its
+Satterthwaite reference and p-value, the number of clusters of two or more rows, and which Ktest
+branch fired (none, the chi-square, or the fallback). Every candidate and every G4 mutation of
+section 8 is a function of these scalars, so a reading of any declared rule needs no refit.
+`cand5.py`'s per-cluster sums are not stored: the giant designs carry up to 1,801 clusters, and at
+207,600 fits the sums would reach one to two gigabytes in the plans repo; a rule outside the
+declared family would need a refit, which a development study does not owe.
 
-**Candidates (7, declared; the list order is the tie order).** Each is a full rule; only the first
-three can be selected.
+**Candidates (7, declared; the list order is the tie order).** Each is a full rule. Candidates 4
+to 7 are controls and are never selected. Candidates 1 to 3 are the three answers of decision (b),
+and Eric's answer fixes which of them may be selected:
+
+- **The lead (recommended).** Only candidate 1 may be selected; candidates 2 and 3 are printed
+  comparators. D2 is then a pass/fail test of the lead, and rules 3 and 4 only rank it against
+  nothing.
+- **lead/W or F3.** The candidate he takes may be selected, and he states before the run whether
+  the lead follows it as a second selectable candidate (in that order) or not at all; the third is
+  a printed comparator. Without his statement the lead is not selectable.
+
+`d2_select.py` applies each answer of (a) and (b) as declared here, so the code is committed
+before the first replicate; `decisions.json`, committed before anyone reads a D2 unit file,
+records Eric's answers, and the script refuses a full (non-smoke) selection while it is unset.
 
 | # | candidate | what it answers |
 | --- | --- | --- |
 | 1 | **the lead** (section 3) | |
-| 2 | lead/W: the lead, withheld where `floor(Kdf + 0.5) < 3` | decision (b)'s giant case: withholding on the df count, which reads the test |
+| 2 | lead/W: the lead, withheld where `floor(Kdf + 0.5) < 3` | decision (b)'s second option: withholding on the df count, which reads the test (at `re+_giant0.3` about 0.8 of the draws) |
 | 3 | F3: plan-fable's rule, label count `min(K, Krho_ik)` where `Tw` rejects at 0.001, reference `t(K - 2)` on that count, withheld below 3 | decision (b)'s alternative: correlation-driven labels |
 | 4 | F3 with `Tw` at 0.01 (control) | a higher level cannot fix selection (review finding 3) |
 | 5 | rev 4's `V3c/Ktest_css@rT` with the ANOVA gate and `t(min(K - 2, Krho_ik - 1))` (control) | the old df convention and gate; expected to fail at `ltmle_re+_ltmle5` |
@@ -449,6 +486,11 @@ three can be selected.
 If Eric takes option (ii) of decision (a), candidates 1 to 3 carry L3 and the list is otherwise
 unchanged.
 
+**A control that does not fail** is printed, and named in rev 6 with its reading; it changes no
+selection, because controls are never selected and no selectable candidate's verdict reads a
+control's. Candidate 5 is the likeliest: at `ltmle_re+_ltmle5` (R = 4,000) it passes G1's coverage
+clause with probability 0.03 at a true coverage of 0.923, 0.12 at 0.926 and 0.42 at 0.93.
+
 **Labels are read per replicate.** Random sizes and treatment move `K` and so the label; under
 F3 the curve moves it too. Coverage and the SE ratio of `supported` are computed over the
 replicates labelled `supported`, so any dependence between label and statistic (CSS l.548-555) is
@@ -457,23 +499,34 @@ inside the measurement, and the supported share is reported per cell.
 **The rule, applied by code (`d2_select.py`).** `d2_select.py`, the cell list and the candidate
 list are committed to the plans repo before the first D2 replicate, and the D2 result records that
 commit. D1's rules, with these declared changes, each stated before any D2 replicate and none
-moving a threshold, floor or coverage floor:
+moving a threshold, floor or coverage floor. Two of them take readings out of the gates: (D-b)
+takes the 16 clustered `att` readings (one per cell that requests `att`; on D1's draws the lead's
+own label would have read four of them, `ct_equal100`, `ct_equal40`, `ct_geom_J50` and
+`ctk20_equal40`), and (D-f) takes four under option (i) of decision (a) (`mix6` ATE, the lead's
+one D1 red, and `iid_mix30` ATE, EY1 and EY0; `mix6`'s arm means are `few_cluster_plugin` under
+the lead and so not read) and three under option (ii) (`iid_mix30`'s).
 
 - **(D-a) The NaN fix.** Bootstrap sums zero-fill the statistic outside the mask (finding 1); a
   reading is NaN only when it has fewer than two supported replicates. The corrected function and
   its test (one NaN outside the mask leaves the interval unchanged) are committed with
   `d2_select.py`.
-- **(D-b) The label users get.** A reading's label is the lower of the candidate's and the library
-  grid's for that estimand requested alone: every clustered `att` reading is "reported, not
-  supported", and its coverage and half-width are printed under X151-F4. The smoke run asserts on
-  50 replicates per `att` cell that the library emits `experimental` for the clustered ATT (the
-  `lib_label` of the request with `att`), and that the ATE and arm-mean estimates and curves are
+- **(D-b) The clustered ATT is reported, not gated.** Every clustered `att` reading is "reported,
+  not supported", and its coverage and half-width are printed under X151-F4. The label this reads
+  is the stored `lib_label` of the `att` estimand in the cell's own request, which is
+  `experimental` in every D1 replicate ("No registered study covers this configuration",
+  `_support.py:2798-2805`). (D-b) applies to `att` only. The library also stores `experimental`
+  for the other estimands of a request that includes `att`, for both JK1 cells, and for the arm
+  means at the floor, `slack10`, `unif2_18`, `cvp` and `ltmle5` cells; those readings keep the
+  candidate's label and gate, because D2 tests the cluster rule and the grid's label there is not
+  a cluster-rule verdict. The smoke run asserts on 50 replicates per `att` cell that the stored
+  `lib_label` of `att` is `experimental`, and that the ATE and arm-mean estimates and curves are
   identical with and without `att` in the request; either assertion failing stops the run.
 - **(D-c) The conservative side.** Where a candidate's variance equals today's to 1e-12 relative
   in every replicate of a (cell, estimand), and G1 fails only because the SE-ratio interval lies
   above the band (its lower end above 1.07) while the coverage clause holds, the reading is
   today's. It is printed as "today's reading, owned by X151-F3" (the floor cells) or "owned by
-  X151-F6" (cluster-level treatment), never as a pass; it neither fails the candidate nor adds to
+  X151-F6" (every other cell: cluster-level treatment, and any other equal-mass cell such as
+  `re+_equal100`), never as a pass; it neither fails the candidate nor adds to
   its score. The coverage clause, the label and the anti-conservative side (lower end at least
   0.93) gate in full, and where the variance differs from today's in any replicate both clauses
   gate. It replaces rev 4.1's skip, which also waived coverage and so hid today's red at `mix6`
@@ -484,14 +537,19 @@ moving a threshold, floor or coverage floor:
   at least 5%, the reading is "unmeasured" and fails the candidate. Below that (fewer than 100
   supported and a share under 5%), the candidate's supported replicates from all such readings are
   pooled into one reading under 2(b)'s coverage clause, which gates when the pool holds at least
-  400 and is reported otherwise. No candidate passes a cell by not being measured there; F3's
-  supported set at `re_lnorm1_J30` (3% of 8,000, about 250) reads "unmeasured". On D1's shares the
-  lead's pool is about 160 replicates (`iid_geom_J20` and `iid_lnorm1_J20` arm means, `mix6` arm
-  means), reported.
+  400 and is reported otherwise. No candidate passes a cell by not being measured there. At
+  `re_lnorm1_J30` (R = 16,000) F3's supported set (3%, about 500) is read, and F3 at 0.01's (1.7%,
+  about 270) reads "unmeasured". On D1's shares the lead's pool is about 160 replicates
+  (`iid_geom_J20` and `iid_lnorm1_J20` arm means), reported; a reading that (D-b) or (D-f) takes
+  out of the gates does not enter the pool.
 - **(D-e) Rule 1's identity is checked for V3 only**, the one variance left.
 - **(D-f) The row-sparse cells.** Under option (i) of decision (a), `mix6` (ATE, EY1, EY0) and
-  `iid_mix30` are read, printed and owned by X151-F5, and do not gate; under option (ii) `mix6`
-  gates under L3 and `iid_mix30` is reported. The choice is Eric's and is fixed before the run.
+  `iid_mix30` are read, printed as red cells with X151-F5 as their owner row, and do not gate.
+  Under option (ii) candidates 1 to 3 carry L3, `mix6` is read under the gates as any cell is
+  (under the lead L3 labels its ATE `few_cluster_plugin`, so no `supported` reading of it is left
+  to gate), and `iid_mix30` is printed under X151-F5. Under option (iii) every `mix6` and
+  `iid_mix30` reading gates, as D1 gated `mix6`. `d2_select.py` prints the selection under each
+  option; Eric's answer says which one selects.
 
 1. **Equal-mass specificity (hard).** In every equal-size cell with row-level treatment (equal100
    `iid`, `re`, `re+` and `cv`; equal201; the floor cells) the label equals today's in at least
@@ -512,32 +570,65 @@ moving a threshold, floor or coverage floor:
    least 95% of replicates that pass G1 (at R = 4,000) or rule 2(b) with a point SE ratio in
    [0.96, 1.09] (below 4,000). Differences of 2 or fewer are ties. A reading under (D-c) adds
    nothing.
-4. **Ties.** The smaller median supported interval width, in units of each cell's Monte Carlo SD,
-   where widths within 2% of the narrowest tied candidate's count as tied; then the list order
-   above. Candidates 4 to 7 are controls and are never selected.
+4. **Ties.** Among the selectable candidates that pass rules 1 and 2 with a score within 2 of the
+   best: the smaller median, over the (cell, estimand) pairs that every tied candidate supports in
+   at least 95% of replicates, of the median supported interval width in units of the cell's Monte
+   Carlo SD (D1's aggregation); widths within 2% of the narrowest tied candidate's count as tied;
+   then the order decision (b) fixes. Candidates 4 to 7 are controls and are never selected. Under
+   the recommended answer to (b) only the lead is selectable, and this rule has nothing to break.
 
 **Printed with the table, not gating:** for every reading that is not `supported`, the coverage
 and median half-width of the plug-in interval (section 6 of plan-fable: the experimental readings
 are measured); for the lead and every gated candidate, `Tw`'s rejection share and the coverage of
 the lead and of candidate 6 split by `Tw`'s outcome; lead/W's relabelled replicates (share,
 coverage, half-width), as rev 4.1's variant was; the ATT readings under X151-F4; `mix6` and
-`mix30` under X151-F5 when option (i) holds.
+`mix30` under X151-F5 when option (i) holds; and each G4 mutation of section 8 as a reading at its
+witness. A mutation is the lead with one component swapped, computed from the stored scalars: raw
+`J` for `K` and the total mass for the arm mass (K0 for Ktest) at `ctk4_equal40` ATE, V0 for V3
+and the df gate removed at `re+_fewlarge` ATE, `Krho_ik - 1` for `Krho_ik - 2` at
+`ltmle_re+_ltmle5` contrast, the label reading `Tw` (F3's label) at `re_lnorm1_J30` EY1 and EY0, no
+condition at `ltmle_iid_giant0.5` contrast (floor 4), and `sum w` for `sum w^2` at
+`iid_w10_equal100` ATE. Each prints its supported share, coverage and SE ratio over the supported
+replicates, G1's reading, and whether it fires as section 8 defines it. Section 8's powers are
+recomputed from these readings.
 
-**Expected outcome** (section 3's readings; no odds are attached).
+**Expected outcome** (section 3's readings; probabilities are exact binomial, with D1's
+uncertainty carried by a Jeffreys posterior where stated).
 
-- The lead passes rules 1 and 2 on D1's own draws re-read with the fixes, except `mix6` ATE (SE
-  ratio 0.918), which gates only under option (ii) of decision (a), where L3 labels it out. The
-  stand-in for `Tw` is the one difference from D2's reading (section 3, A).
+- **`ct_geom_J50` EY0 is the reading most likely to send D2 back to plan review.** On D1's draws
+  the lead supports `ct_geom_J50` EY1 and EY0 in 131 of 2,000 replicates (the draws whose arm
+  counts reach 15) and covers 0.954 and **0.893** there (EY0's 99% upper end 0.951, SE ratio
+  0.946). Both pass 2(b) at n = 131 because its coverage clause has no power there. At R = 8,000
+  (about 524 supported) the clause fails with probability 0.80 at a true coverage of 0.893, 0.62
+  at 0.90 and 0.32 at 0.91; under a Jeffreys posterior on the 117 covered of 131 the predictive
+  probability that EY0 fails is about **0.65**, and EY1's about 0.03. This is coverage of a
+  `supported` label conditional on the design, with no test involved: if it fails, it is a real
+  failure of the lead, and the cell fails. No clause is written for it. If it fails, rev 6 starts
+  from an owner diagnosis of the cluster-level arm means at random sizes (in the manner of X151-F4
+  and X151-F6: the curve's variance against the Monte Carlo SD on those draws), not from a rule
+  written around the cell.
+- Elsewhere the lead passes rules 1 and 2 on D1's own draws re-read with the fixes, except `mix6`
+  ATE (SE ratio 0.918), which (D-f) takes out of the gates under options (i) and (ii) of decision
+  (a) and which fails the lead under option (iii). The stand-in for `Tw` is the one difference
+  from D2's reading (section 3, A).
 - The thinnest 2(a) margin is `iid_giant0.3` ATE: 1.074 (1.041, 1.109) in D1, 1.102 at R = 1,000 in
   the pilot. The SE ratio's SD there is about 0.013 at R = 4,000, so it reads red (lower end above
   1.07) with probability about 0.03 at a true ratio of 1.08, 0.14 at 1.09 and 0.38 at 1.10. V3
   differs from today's there, so (D-c) does not apply. If it reads red, the lead fails there and
   D2 says so; no rule is written around it. `re+_fewlarge` ATE reads 1.052 (1.033, 1.072) at
   R = 12,000 (SD about 0.008), red with probability about 0.01 at the pilot's 1.073.
+- `re+_equal100` has no pilot reading. V3 is today's variance there, and at equal masses
+  `Krho_ik = J` = 100, so every candidate's interval is today's normal interval: candidates 1 to 7
+  read the same. A conservative red goes to (D-c) as today's reading, owned by X151-F6; an
+  anti-conservative one fails every candidate alike, so D2 selects nothing, and its owner row is
+  a new X151 finding filed on the reading (today's equal-mass variance under a correlated
+  treatment slope). Expected: calibrated, as `re_equal100` reads in D1.
 - The controls fail: today (88 readings in D1), candidate 6 at `re+_fewlarge` (0.911),
-  candidate 5 at `ltmle_re+_ltmle5` (0.923; the coverage floor needs an observed 0.931).
-  Candidates 3 and 4 read "unmeasured" at `re_lnorm1_J30` (section 3, C: 0.853 and 0.866 on 3% and
-  2% of 4,000).
+  candidate 5 at `ltmle_re+_ltmle5` (0.923; the coverage floor needs an observed 0.931; it fails to
+  fail with probability up to about 0.4, above). F3 fails at `re_lnorm1_J30` under 2(b): on the
+  pre-D2 check its supported draws cover 0.853 and 0.833 at SE ratios 0.746 and 0.692, and at
+  about 500 supported draws the SE ratio's 99% upper end is about 0.84, below 0.93, with
+  certainty. F3 at 0.01 reads "unmeasured" there.
 - `iid_mix30` reads about 0.92, 0.90, 0.94 for every candidate. `ctk12_equal40` and
   `ctk36_equal40` read `supported` ATE at 12 treated clusters and `few_cluster_plugin` at 4
   controls.
@@ -546,9 +637,11 @@ If no candidate passes, nothing is implemented, the D2 table goes back to plan r
 cell is rerun or rule reread to change the outcome. The chosen candidate, its D2 table and section
 8's derived R go into plan rev 6, which a narrow repeat review reads before implementation.
 
-**Cost.** D1's 168,000 fits (about 13 core-hours) plus 30,000 point fits (about 2.5): about 16
-core-hours, on a runner. The per-cluster sums add storage (about 9 MB per 1,000 fits on
-`cand5.py`'s format), not time.
+**Cost.** 207,600 fits. D1 measured 0.142 CPU-seconds a point replicate, 0.101 an LTMLE and 0.160
+a JK1 one, and 1.11 wall over CPU on four jobs (`d1/declaration.md`, "Cost, restated"); D2 adds
+`Tw` and drops the 165 per-candidate readouts. At D1's rates: 187,600 point fits (7.4 CPU
+core-hours), 16,000 LTMLE (0.45) and 4,000 JK1 (0.18), about 8.0 CPU core-hours and 9 core-hours
+of wall, on two runner threads (`d2/declaration.md` records the smoke's rate).
 
 ## 5. Code
 
@@ -724,7 +817,11 @@ section 3's readings give the lead; the declaration fixes them from D2.
 - **G3 specificity.** giant0.1, giant0.3, fewlarge, tenlarge, `slack10`, `ctk` k = 20, the floor
   cells and `ltmle5` read `supported` (ATE) in at least 99%; Poisson J = 100 and geometric J = 50
   in at least D2's share minus 0.05. `mix6` joins G3 under option (i) of decision (a) (its label
-  is `supported`, its interval is reported under X151-F5) and G2 under option (ii).
+  is `supported`) and G2 under option (ii). Under option (i) the study also reads `mix6` and
+  `mix30` as calibration cells and publishes their red readings as red cells with X151-F5 as the
+  owner row (studies.md "Red cells"), not as G3 label readings only: the shipped library keeps
+  `supported` there (`mix6` ATE at SE ratio 0.918, `mix30` EY1 covering 0.904 on a probe of
+  R = 1,000) while X151-F5, a blocker, is open.
 - **G4 mutation controls, each must fire.** Each mutation swaps one component and keeps the rest.
   It fires when, on its witness, the mutated rule reads `supported` and the reading fails G1, or
   its coverage upper bound is below 0.935. The declaration recomputes each power from D2's
@@ -814,8 +911,9 @@ correlation test, and why ((E8)); that a continuous exposure concentrated in a f
 seen by `K`; and, with their findings, three limits that are not this fix's: the clustered ATT is
 `experimental` and can cover far below nominal (X151-F4), an arm whose inverse-propensity mass
 sits on a few dozen rows gives a short SE with or without clusters (X151-F5), and under
-cluster-level treatment at about 40 clusters the interval is conservative by up to about 14%
-(X151-F6; with X151-F3's small-n conservatism, under decision (c)). No plot, refutation,
+cluster-level treatment at about 40 clusters today's SE is 7% to 14% too large (X151-F6), while
+its coverage does not rise with it (`ct_equal40` EY0 covers 0.925); and, under decision (c),
+X151-F3's SE at about 100 rows, 10% to 18% too large. No plot, refutation,
 validation or sensitivity operation changes its code path: each reads the estimate's interval,
 label and reference, which change, and bands refuse at `floor(K + 0.5) < 40`. No new kind for the
 capability sweep or the plot result matrix.
@@ -826,9 +924,9 @@ capability sweep or the plot result matrix.
 | --- | --- | --- | --- |
 | 1 | oracle and library screens (done: `cand3.py` to `rank6.py`, the pre-D2 check, `d1lead.py`) | section 3's readings | cloud |
 | 2 | D1 (done): no candidate passed | the D1 table | runner, 13 core-hours |
-| 3 | plan rev 5 (this), narrow review; Eric's decisions (a) to (c); file X151-F4 to F6 | the D2 declaration's inputs and owner rows | cloud |
-| 4 | `d2.py` (D1's driver, the stored fields of section 4, four cells, the raised R), `family.py` with `Tw` and the seven candidates, `d2_select.py` with (D-a) to (D-f); smoke with (D-b)'s assertions; commit before the first replicate | the D2 declaration | cloud |
-| 5 | D2 run and selection | the chosen rule and its table | runner, about 16 core-hours |
+| 3 | plan rev 5 and its narrow review (done), rev 5.1 (this); Eric's decisions (a) to (c); X151-F4 to F6 filed | the D2 declaration's inputs and owner rows | cloud |
+| 4 | `d2/` (D1's driver with the stored fields of section 4, four cells and the raised R; `family.py` with `Tw`; `rules.py` with the seven candidates and the G4 mutations; `d2_select.py` with (D-a) to (D-f)); smoke with (D-b)'s assertions; commit before the first replicate; `decisions.json` committed before any D2 unit file is read | the D2 declaration | cloud |
+| 5 | D2 run and selection | the chosen rule and its table | runner, about 9 core-hours |
 | 6 | plan rev 6 from D2's table, narrow repeat review | the decision fixed in the plan | cloud |
 | 7 | inventory (section 9) | the move list | cloud, under an hour |
 | 8 | code and tests (sections 5 to 7) | the implementation branch | cloud |
@@ -848,55 +946,96 @@ capability sweep or the plot result matrix.
 2. **Coverage given the gate's outcome.** Where `Tw` does not reject at a correlated cell, the
    lead's interval is the gate-free one on draws whose V3 is small (0.81 at `re_lnorm1_J30` arm
    means, about 5% of their supported draws). This is not a label's promise ((E6)); D2 prints it,
-   and no rule reads it.
+   decision (b) shows it, and no rule reads it.
 3. **The floor cells' SE ratio** (1.12 to 1.15 on library fits at 90 and 100 rows) is X151-F3, and
    cluster-level treatment's (1.07 to 1.14 at 40 clusters) is X151-F6. D2 reads both under (D-c);
-   the registered study does if Eric adopts decision (c). X151-F3's disposition still names rev
-   4.1's skip, which (D-c) replaces; it takes the same update when X151-F4 to F6 are filed.
+   the registered study does if Eric adopts decision (c).
 4. **If D2 finds no candidate passing**, the D2 table goes back to plan review. Three families have
    now been tried (design counts and leverage-weighted variances; the IK df with an ANOVA pretest;
    correlation-driven labels), and the remaining failures that the readings show are not
-   cluster-mass defects (X151-F4 to F6). No fallback is written in advance.
+   cluster-mass defects (X151-F4 to F6). No fallback is written in advance; section 4's
+   "Expected outcome" names the likeliest failing reading (`ct_geom_J50` EY0) and where rev 6
+   would start from it.
 
 ## Decisions for Eric
 
-Three new decisions, each needed before D2's declaration is committed because each fixes what
-gates, and rev 4.1's three, which stand. Each has a recommendation and the line of evidence
+Three new decisions and rev 4.1's three, which stand. (a) and (b) fix what gates D2 and which
+candidates it may select; `d2_select.py` applies every option as declared, so the D2 code is
+committed before the first replicate, and Eric's answers are committed in `d2/decisions.json`
+before anyone reads a D2 unit file (the script refuses a full selection until then). (c) fixes
+how the registered study reads the conservative side; D2 applies (D-c) under either answer. Each has a recommendation and the line of evidence
 behind it.
 
-**(a) The row-sparse arm: L3, or report `mix6` and `mix30` without gating.** `mix6` (propensity
-0.9 in 6 of 100 clusters) and `mix30` (in 30) fail for one reason: an arm's inverse-propensity
-mass sits on a few dozen rows, and the influence-curve variance is short (X151-F5). (i) Neither
-gates: both are read, printed and owned by X151-F5; no new label rule. (ii) L3, an arm-mean floor
-for contrasts under cluster-varying assignment, labels `mix6` ATE out as an interim rule fitted
-to it, stated as such in the docs; it costs `supported` at `cvp` 12 x 15 (0.99 to 0.48),
-`cv_fewlarge` (0.81 to 0), `ct_geom_J50` (0.86 to 0.07) and `ct_equal40` ATE (1.00 to 0.91), and
-`mix30` (arm count 33) is still only reported. **Recommendation: (i).** Evidence: on the same
-draws `mix6`'s SE ratio is 0.933, 0.940, 0.917 with the cluster id and 0.942, 0.945, 0.913
-without it, so no cluster label reaches the mechanism, while L3's losses fall where the probes
-measure conservative intervals (10 and 12 treated clusters of 40: 0.988 and 0.971).
+**(a) The row-sparse arm: how `mix6` and `mix30` are read.** `mix6` (propensity 0.9 in 6 of 100
+clusters) and `mix30` (in 30) share one mechanism: an arm's inverse-propensity mass sits on a few
+dozen rows, and the influence-curve variance is short (X151-F5, a blocker). On the same draws
+`mix6`'s SE ratio is 0.933, 0.940, 0.917 (ATE, EY1, EY0) with the cluster id and 0.942, 0.945,
+0.913 without it. Under the lead, `mix6` ATE is `supported` and covers 0.951 on its `t(8.8)`
+reference, so its red is on the SE ratio: 0.918 (0.892, 0.947). It is the lead's one D1 red.
+`mix30` is `supported` today and under every arm-aware rule, and covers 0.920, 0.904, 0.941 at SE
+ratios 0.92, 0.91, 0.95 (probe, R = 1,000). Three options:
 
-**(b) Few large clusters with a correlated curve: keep `supported` with the IK df, or move to
-`few_cluster_plugin`.** The lead labels on the design count and puts the correlation into the df
-only; the alternative (F3) lowers the label count to `Krho_ik` where `Tw` rejects, so
-`re+_fewlarge` would read `few_cluster_plugin` and `re+_giant0.3` would be withheld on 82% of
-draws. Rev 4.1's decision 4 (the label at one dominant correlated cluster) is the same question
-and folds in here. **Recommendation: the lead.** Evidence: on the pre-D2 check at
-`re_lnorm1_J30` the draws F3 keeps `supported` (3%) cover 0.853 and 0.833 at SE ratios 0.746 and
-0.692, while the lead's (49%) cover 0.969 and 0.956 at 1.012 and 1.005; at `re+_fewlarge` the lead
-covers 0.987 on D1's draws. Its cost: a `supported` interval that is wide where few large clusters
-carry a correlated curve (3.6 Monte Carlo SDs at `re+_fewlarge`, 10.7 at `re+_giant0.3`), which
-the docs state.
+- (i) Neither gates D2. Both are read and published as red cells with X151-F5 as their owner row;
+  no new label rule. The shipped library keeps `supported` at `mix6` ATE and at `mix30` while
+  X151-F5 is open.
+- (ii) L3, an arm-mean floor for contrasts under cluster-varying assignment, an interim rule fitted
+  to `mix6` and stated as such in the docs. It labels `mix6` ATE `few_cluster_plugin`, so no
+  `supported` `mix6` reading is left to gate. It costs the lead's `supported` share (D1's draws)
+  at `cvp_equal12x15` ATE (0.993 to 0.479), `cv_fewlarge` ATE (0.812 to 0), `ct_geom_J50` ATE
+  (0.929 to 0.066), `ct_equal40` ATE (1.000 to 0.913), `ct_lnorm1_J30` ATE (0.125 to 0) and
+  `ct+_lnorm1_J30` ATE (0.101 to 0); at 10 and 12 treated clusters of 40 the probes measure the
+  interval it labels out as conservative (0.988 and 0.971). `mix30` (arm count 33) is not reached
+  and is printed under X151-F5.
+- (iii) Gate both as D1 did. Every candidate carries V3, and `mix6`'s SE is short with or without
+  the cluster id, so no candidate passes and D2 ends with no selection. This is the reference
+  point for (i) and (ii).
+
+Both (i) and (ii) remove the lead's one D1 red from D2's gates: (i) by not gating it, (ii) by
+relabelling it. **Recommendation: (i).** Evidence: no cluster label reaches the mechanism (the SE
+ratios above with and without the cluster id), while L3's losses fall where the probes measure
+conservative intervals. Its cost is the one stated in (i): `supported` labels on two short
+intervals stay in the release while their blocker is open.
+
+**(b) Few large clusters with a correlated curve: where the correlation goes.** All three options
+carry V3 and the design count `K`; they differ in what `Tw`'s rejection does. Each is a candidate
+of D2 (1 to 3), and the answer fixes which may be selected (section 4, "Candidates").
+
+- (i) **The lead**: the label reads `K` only; where `Tw` rejects, `Krho_ik` lowers the df alone.
+  `re+_fewlarge` is `supported` and covers 0.987 on D1's draws at a half-width of 3.6 Monte Carlo
+  SDs, `re+_giant0.3` 0.993 at 10.7. At `re_lnorm1_J30` (pre-D2 check) its supported draws (49%)
+  cover 0.969 and 0.956 at SE ratios 1.012 and 1.005. On the about 5% of them where `Tw` does not
+  reject (102 and 91 draws) they cover 0.814 and 0.802. That is coverage conditional on a
+  statistic of the data, which no Wald interval promises; it is not a label failure, because the
+  label reads only the design, and in every replicate the lead's interval contains the one
+  without the gate ((E6), "Why a gate on the df alone cannot lower coverage").
+- (ii) **lead/W**: the lead, withheld where `floor(Kdf + 0.5) < 3`. At `re+_giant0.3` it withholds
+  about 0.8 of the draws. Withholding is a status, so its label reads the test and keeps the draws
+  on which `Tw` does not reject, which (E8) argues against.
+- (iii) **F3** (plan-fable's rule): the label count falls to `Krho_ik` where `Tw` rejects, so
+  `re+_fewlarge` reads `few_cluster_plugin` and `re+_giant0.3` is withheld on 82% of draws. At
+  `re_lnorm1_J30` the draws it keeps `supported` (3%) cover 0.853 and 0.833 at SE ratios 0.746 and
+  0.692.
+
+Rev 4.1's decision 4 (the label at one dominant correlated cluster) is the same question and folds
+in here. **Recommendation: (i), the lead alone selectable.** Evidence: the `re_lnorm1_J30`
+readings above, where a label that reads `Tw` keeps `supported` on short intervals ((E8)); D2
+measures F3's failure there at R = 16,000. Its cost: a `supported` interval that is wide where
+few large clusters carry a correlated curve (3.6 and 10.7 Monte Carlo SDs), which the docs state,
+and the 0.81 conditional coverage above, which D2 prints.
 
 **(c) The conservative-side reading.** Where a candidate's variance is today's to 1e-12 in every
 replicate, a conservative SE-ratio failure is read as today's, printed with its owner row (X151-F3
-at the floor cells, X151-F6 under cluster-level treatment) and not gated; coverage and the
-anti-conservative side always gate (section 4, (D-c)). It was written after D1's readings. The
-choice is whether it applies to D2 only or also to the registered study, which would then ship
-`supported` intervals at those designs with a documented conservatism of up to about 14%.
-**Recommendation: both, with the docs line.** Evidence: V3 equals today's variance there to 1e-15
-(D1's rule 1 identity), so the reading cannot tell any fix from today's estimator; floor9 and
-floor10 read 1.120 and 1.128 under V3 and under today's rule alike in D1.
+at the floor cells, X151-F6 elsewhere) and not gated; coverage and the anti-conservative side
+always gate (section 4, (D-c)). It was written after D1's readings. The choice is whether it
+applies to D2 only or also to the registered study, which would then ship `supported` intervals
+at those designs with a documented conservatism: today's SE is 7% to 14% too large under
+cluster-level treatment at 40 clusters (X151-F6) and 10% to 18% too large at about 100 rows
+(X151-F3; 1.12 to 1.15 at floor9 and floor10 in D1 and the pilot). The coverage does not always
+rise with the SE: at `ct_equal40` today's EY0 covers 0.925, whose 99% lower end is below 0.92, and
+that coverage reading gates under (D-c); under the lead the arm-count df lifts the cell to 0.948
+to 0.956. **Recommendation: both, with the docs line.** Evidence: V3 equals today's variance
+there to 1e-15 (D1's rule 1 identity), so the reading cannot tell any fix from today's estimator;
+floor9 and floor10 read 1.120 and 1.128 under V3 and under today's rule alike in D1.
 
 1. **Few treated clusters and one dominant cluster lose `supported`** (rev 4.1). Fits whose
    treated (or control) rows sit in fewer effective clusters than the floor, and fits with one

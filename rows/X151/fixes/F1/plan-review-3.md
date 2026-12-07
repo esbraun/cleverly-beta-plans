@@ -282,3 +282,18 @@ Before `d2_select.py` and the cell list are committed, rev 5 needs three things:
 
 Findings 4 to 10 are declaration and text fixes. No further review round is needed for them. The
 rev 6 narrow review checks them alongside D2's table.
+
+## Remediation (plan rev 5.1)
+
+| finding | adopted or rejected | section changed | note |
+| --- | --- | --- | --- |
+| 1 | adopted | 3 (table A: EY1 and EY0 rows), 4 ("Expected outcome"), 12 (question 4) | `ct_geom_J50` EY0 named the likeliest failure: predictive probability about 0.65 at R = 8,000 (524 supported), EY1 about 0.03; no clause; rev 6 would start from an owner diagnosis |
+| 2 | adopted | 4 ("Candidates", rule 4), decision (b) | Eric's answer to (b) fixes the selectable set (the lead alone under the recommendation); lead/W is option (ii) of (b) with its 0.8 withheld share; rule 4 restates D1's aggregation over the pairs every tied candidate supports in at least 95% |
+| 3 | adopted | decision (a), (D-f), 3 (L3 costs), 8 (G3) | (a) has three options; both (i) and (ii) remove the lead's one red, (iii) ends with no pass; (i) keeps `supported` at `mix6` and `mix30` under blocker X151-F5; L3 costs rebased on the lead's D1 shares (which adds `ct_lnorm1_J30` and `ct+_lnorm1_J30` ATE, both to 0); under (i) the registered study publishes both as red cells |
+| 4 | adopted | (D-b), section 4's count of readings removed | (D-b) is `att` only, reading the stored `lib_label` of `att` in the cell's own request; (D-b) removes 16 readings (four the lead would have read on D1's draws), (D-f) four under (a)(i), three under (a)(ii) |
+| 5 | adopted | 4 ("R", (D-d), "Expected outcome") | raised cells sized at the lower end of the share (P(n < 400) at most 0.008 for the lead's cells): `ct_geom_J50` 8,000, `ct+_lnorm1_J30` 5,600; `re_lnorm1_J30` 16,000 rather than 14,000, because 14,000 reaches 400 for F3's EY0 with probability only 0.69 under a Jeffreys posterior on 120 of 4,000 (16,000: 0.96 and 0.99); F3 at 0.01 stays "unmeasured" |
+| 6 | adopted | 4 ("Candidates", "Printed with the table") | a control that does not fail is printed and named in rev 6 and changes no selection; `d2_select.py` prints each G4 mutation at its witness, from stored scalars rather than per-cluster sums (which rev 5.1 drops: up to 1,801 clusters a fit, one to two gigabytes) |
+| 7 | adopted | decision (c), 10; X151-F6's severity and disposition | both ranges quoted (7% to 14%, X151-F6; 10% to 18%, X151-F3) with `ct_equal40` EY0's 0.925 |
+| 8 | adopted | decision (b) | the lead's 0.814 and 0.802 where `Tw` does not reject, beside F3's 0.853 and 0.833, with the (E6) reason |
+| 9 | adopted | 4 ("Expected outcome"), (D-c) | every candidate reads today's interval at `re+_equal100`; conservative red under (D-c), owned by X151-F6; anti-conservative fails all, owner a new X151 finding |
+| 10 | adopted | 3, 4, decision (a) | 86 readings (41 and 45); the EY1 row; rule 4; (D-f) under (ii); baselines |
