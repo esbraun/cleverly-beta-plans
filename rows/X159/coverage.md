@@ -118,7 +118,8 @@ X141. `planned_fits` is exact on every completed cell. Memory guards: not applic
 refuses `max_memory_bytes`. CatBoost EP cells (runner B): R1 overhead 8.6 s on 187 s of learner, threads
 unchanged, R2 at p = 300 21 s; `n_jobs=4` crosses 3 GB at 10.7 designs, which is X150-F8 (X136's);
 the default library timed out in its first fit, recorded for X138. The projection CatBoost cells
-(runner A) are pending.
+(runner A) read the same: R1 overhead 12.9 s on 213 s, R2 25.5 s, `n_jobs=4` 3.54 GB (X150-F8),
+default library timed out. C6 is complete.
 
 ## C7 API consistency
 

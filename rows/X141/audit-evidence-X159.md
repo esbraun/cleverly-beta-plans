@@ -26,6 +26,19 @@ Every overhead is under the 2 min line. Every peak is under 3 GB except the two 
 100k (k = 9) is refused before any learner, naming `Sieve.default(..., max_size=...)`: a correct
 refusal, not a finding.
 
+## R1 and R2, projection TMLE (L1 CatBoost, `Linear` on 5, n = 100,000; runner A, plans #1469, `rows/X159/scale/ladder-A/`)
+
+| cell | p | wall s | learner s | overhead s | peak GB | above data, designs | fits / planned |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| R1 | 100 | 226.2 | 213.3 | 12.9 | 1.49 | 2.00 | 30 / 30 |
+| 4 threads per learner | 100 | 221.6 | 210.2 | 11.8 | 1.47 | 3.03 | 30 / 30 |
+| `n_jobs=4` | 100 | 198.8 | 190.4 | 8.3 | 3.54 | 10.84 | 30 / 30 |
+| R2 | 300 | 502.8 | 477.3 | 25.5 | 3.54 | 2.78 | 30 / 30 |
+| default library | 100 | timed out at 5 h, in the first fit | - | - | 1.59 | - | - |
+
+The same reading as EP: overhead 5 to 6% of learner time, `n_jobs=4` is X150-F8, and the default
+library is X138's.
+
 ## R1 and R2, EP (L1 CatBoost, n = 100,000; runner B, plans #1467, `rows/X159/scale/ladder-B/`)
 
 | cell | p | wall s | learner s | overhead s | peak GB | above data, designs | fits / planned |
