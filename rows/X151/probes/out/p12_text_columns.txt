@@ -1,0 +1,6 @@
+dtype str
+string weights fit 0.22592285745631058 0.03237051479082034 supported
+string weights fit 0.22864997897859318 0.03673961896669317 supported
+numeric equivalent 0.22864997897859318 0.03673961896669317
+plain ValueError could not convert string to float: 'no' ['cleverly/study.py:881', 'cleverly/_warnings.py:317', 'cleverly/data/causal_data.py:684', 'cleverly/utils/frames.py:183']
+case-control ValueError could not convert string to float: 'no' ['cleverly/study.py:881', 'cleverly/_warnings.py:317', 'cleverly/data/causal_data.py:684', 'cleverly/utils/frames.py:183']

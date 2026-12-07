@@ -1,0 +1,3 @@
+planned_fits OK PlannedFits(fits=at most 7, candidate fits=7, upper bound)
+estimate RAW ValueError Unknown label type: continuous. Maybe you are trying to fit a classifier, which expects discrete classes on a regression target with continuous values. ['cleverly/estimators/_nuisance.py:1422', 'cleverly/estimators/_nuisance.py:1714', 'cleverly/learners/_fitting.py:554']
+weights '1,200': RAW ValueError could not convert string to float: '1,200'

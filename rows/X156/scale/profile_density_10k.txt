@@ -1,0 +1,30 @@
+Mon Dec  7 10:40:07 2026    /tmp/x156/prof.out
+         736872 function calls (728320 primitive calls) in 35.681 seconds
+   Ordered by: cumulative time
+   List reduced from 1849 to 35 due to restriction <35>
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+     26/1    0.001    0.000   35.688   35.688 {built-in method builtins.exec}
+      2/1    0.000    0.000   35.687   35.687 /home/user/cleverly-tmle/src/cleverly/_warnings.py:348(wrapper)
+        1    0.000    0.000   35.687   35.687 /home/user/cleverly-tmle/src/cleverly/study.py:8474(estimate)
+        1    0.000    0.000   35.682   35.682 /home/user/cleverly-tmle/src/cleverly/study.py:8940(_estimate_point)
+        1    0.000    0.000   35.681   35.681 /home/user/cleverly-tmle/src/cleverly/learners/_keeping.py:255(fit)
+        1    0.000    0.000   35.681   35.681 /home/user/cleverly-tmle/src/cleverly/estimators/tmle.py:2181(fit)
+        1    0.000    0.000   35.681   35.681 /home/user/cleverly-tmle/src/cleverly/estimators/tmle.py:2396(_fit_prepared)
+        1    0.000    0.000   35.681   35.681 /home/user/cleverly-tmle/src/cleverly/estimators/tmle.py:4233(_fit_single)
+        1    0.000    0.000   35.541   35.541 /home/user/cleverly-tmle/src/cleverly/estimators/tmle.py:7046(_nuisances)
+        1    0.000    0.000   35.541   35.541 /home/user/cleverly-tmle/src/cleverly/estimators/tmle.py:6719(_fit_nuisances)
+        1    0.000    0.000   35.541   35.541 /home/user/cleverly-tmle/src/cleverly/estimators/_nuisance.py:2590(fit_nuisances)
+        1    0.003    0.003   35.269   35.269 /home/user/cleverly-tmle/src/cleverly/learners/density.py:1992(fit_conditional_density)
+        2    0.000    0.000   34.481   17.240 /home/user/cleverly-tmle/src/cleverly/utils/parallel.py:130(map_parallel)
+       20    0.000    0.000   34.481    1.724 /home/user/cleverly-tmle/src/cleverly/_warnings.py:189(run_recorded)
+       10    0.061    0.006   34.226    3.423 /home/user/cleverly-tmle/src/cleverly/learners/density.py:2172(run_fold)
+       10    0.101    0.010   33.273    3.327 /home/user/cleverly-tmle/src/cleverly/learners/density.py:2100(fit_on)
+       10    2.947    0.295   32.116    3.212 /home/user/cleverly-tmle/src/cleverly/learners/density.py:1544(_long_expansion)
+     5791    0.015    0.000   29.175    0.005 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/numpy/_core/fromnumeric.py:48(_wrapfunc)
+     3550    0.011    0.000   29.148    0.008 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/numpy/_core/fromnumeric.py:106(take)
+     3551   29.122    0.008   29.122    0.008 {method 'take' of 'numpy.ndarray' objects}
+       20    0.001    0.000    1.141    0.057 /home/user/cleverly-tmle/src/cleverly/learners/_fitting.py:488(fit_learner)
+       20    0.000    0.000    1.121    0.056 /home/user/cleverly-beta-plans/external-review/library-audit-2026-12-06/harness/learners.py:86(fit)
+       20    0.000    0.000    1.121    0.056 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/sklearn/base.py:1381(wrapper)
+       20    0.001    0.000    1.111    0.056 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1332(fit)
+        1    0.000    0.000    1.030    1.030 /home/user/cleverly-tmle/src/cleverly/learners/density.py:1200(integrated)
