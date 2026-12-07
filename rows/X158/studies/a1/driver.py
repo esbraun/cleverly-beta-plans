@@ -71,6 +71,9 @@ VALIDITY_TOL = 1e-10
 DENSITY_BOUND = 0.10
 PER_DRAW_BOUND = 0.1
 DENSITY_EVERY = 20
+#: Gated cells first, then the readings; the contrast pilot is listed on its own.
+RUN_ORDER = ("alarm-a-2000", "alarm-a-4000", "dial", "contrast", "alarm-a-1000", "alarm-b",
+             "alarm-a-lin", "twin")
 
 # ------------------------------------------------------------------------ capturing
 
@@ -478,11 +481,19 @@ def main(argv=None) -> int:
     ap.add_argument("--count", type=int)
     ap.add_argument("--out", default=os.path.join(HERE, "results"))
     ap.add_argument("--smoke", action="store_true")
+    ap.add_argument("--list-chunks", type=int, metavar="SIZE",
+                    help="print '<cell> <start> <count>' for every chunk of SIZE replicates")
+    ap.add_argument("--cells", nargs="*", help="with --list-chunks: these cells, in this order")
     ap.add_argument("--no-smoke-guard", action="store_true",
                     help="run a chunk without a passed smoke in <out>/smoke (timing only)")
     args = ap.parse_args(argv)
     if args.smoke:
         return run_smoke(args.out)
+    if args.list_chunks:
+        for name in args.cells or RUN_ORDER:
+            for start in range(0, CELLS[name].R, args.list_chunks):
+                print(name, start, min(args.list_chunks, CELLS[name].R - start))
+        return 0
     if args.cell is None or args.start is None or args.count is None:
         ap.error("--cell, --start and --count are required (or --smoke)")
     marker = os.path.join(args.out, "smoke", "smoke_passed.json")

@@ -120,7 +120,7 @@ def paired(a: np.ndarray, b: np.ndarray) -> tuple[float, float]:
 def fmt(x: float, se: float | None = None, d: int = 3) -> str:
     if x is None or not np.isfinite(x):
         return "n/a"
-    s = f"{x:+.{d}f}" if x < 0 or (se is not None and False) else f"{x:.{d}f}"
+    s = f"{x:.{d}f}"
     return s + (f" ({se:.{d + 1}f})" if se is not None and np.isfinite(se) else "")
 
 
@@ -232,6 +232,39 @@ def g2(cd: CellData, g1: dict) -> str:
     return "both named, reported (no gap at least 0.05, no one-step below 0.93)"
 
 
+def pair_outcome(d: float, ds: float, enough: bool = True) -> str:
+    """One tail pair: ``d`` (0.05 / 0.02) and ``ds`` (0.06 / 0.02), combined (the nine cases)."""
+    if not enough:
+        return "inconclusive"
+    od = classify(d, 0.05, 0.02, "tail-attributed", "not tail-attributed")
+    o_s = classify(ds, 0.06, 0.02, "tail-attributed", "not tail-attributed")
+    return combine_pair(od, o_s)
+
+
+def tail_reading(outs: list[str]) -> str:
+    """Across the pairs: common or mixed outcome, and what it reads as."""
+    s = set(outs)
+    if s <= {"not tail-attributed", "inconclusive"} and "not tail-attributed" in s:
+        return "no tail-specific gap shown"
+    if s == {"inconclusive"}:
+        return "inconclusive"
+    return "finding to diagnose (tail-attributed or conflicting involved)"
+
+
+def band_reading(outs: list[str]) -> str:
+    """G4 general, one Kish band: its pairs' common outcome or "mixed", and what it reads as."""
+    s = set(outs)
+    if s == {"general"}:
+        return "general"
+    if s == {"not general"}:
+        return "not general"
+    if s == {"inconclusive"}:
+        return "inconclusive"
+    if s == {"not general", "inconclusive"}:
+        return "mixed (not general + inconclusive) -> no general defect shown at this Kish"
+    return f"{across(outs)} -> general defect at one pair of this band: finding to diagnose"
+
+
 def g4_tail(alarm: CellData, dial: CellData) -> str:
     def per_pair(pr):
         pa, pd_ = alarm.pair(*pr), dial.pair(*pr)
@@ -247,7 +280,7 @@ def g4_tail(alarm: CellData, dial: CellData) -> str:
             else "inconclusive"
         o_s = classify(ds, 0.06, 0.02, "tail-attributed", "not tail-attributed") if enough \
             else "inconclusive"
-        out = combine_pair(od, o_s)
+        out = pair_outcome(d, ds, enough)
         sup_gap, sup_se = paired(pa["co"][pa["sup"]], pa["ct"][pa["sup"]])
         print(f"  {pr}: alarm gap {fmt(ga, sa)} (supported-conditional {fmt(sup_gap, sup_se)}), "
               f"dial gap {fmt(gd, sd)}; d {fmt(d, dse)} -> {od}; s alarm {s_a:+.3f} dial "
@@ -255,22 +288,14 @@ def g4_tail(alarm: CellData, dial: CellData) -> str:
               + ("" if enough else " (fewer than 3,000 replicates)"))
         return out
 
-    def reading(outs):
-        s = set(outs)
-        if s <= {"not tail-attributed", "inconclusive"} and "not tail-attributed" in s:
-            return "no tail-specific gap shown"
-        if s == {"inconclusive"}:
-            return "inconclusive"
-        return "finding to diagnose (tail-attributed or conflicting involved)"
-
     print("  G4 tail, gated dose-4.0 pairs (all replicates):")
     outs = [per_pair(pr) for pr in TAIL_PAIRS]
     gated = across(outs)
     res = "inconclusive (refusals above 1%)" if too_many_refusals(alarm, dial) else \
-        f"{gated} -> {reading(outs)}"
+        f"{gated} -> {tail_reading(outs)}"
     print("  G4 tail, (x, 3.5) pairs (readings; Kish not matched):")
     outs35 = [per_pair(pr) for pr in TAIL_READING_PAIRS]
-    verdict("G4 tail reading, (x, 3.5) pairs", f"{across(outs35)} -> {reading(outs35)}",
+    verdict("G4 tail reading, (x, 3.5) pairs", f"{across(outs35)} -> {tail_reading(outs35)}",
             "reading")
     return res
 
@@ -294,20 +319,8 @@ def g4_general(contrast: CellData, alarm: CellData | None) -> dict[str, str]:
                     ag, ase = paired(q["co"], q["ct"])
                     print(f"      law-attributed (reading): alarm {apr} gap {fmt(ag)} minus "
                           f"contrast gap = {fmt(ag - gap, float(np.hypot(ase, se)))}")
-        s = set(outs)
-        if too_many_refusals(contrast):
-            r = "inconclusive (refusals above 1%)"
-        elif s == {"general"}:
-            r = "general"
-        elif s == {"not general"}:
-            r = "not general"
-        elif s == {"inconclusive"}:
-            r = "inconclusive"
-        elif s == {"not general", "inconclusive"}:
-            r = "mixed (not general + inconclusive) -> no general defect shown at this Kish"
-        else:
-            r = f"{across(outs)} -> general defect at one pair of this band: finding to diagnose"
-        res[band] = r
+        res[band] = ("inconclusive (refusals above 1%)" if too_many_refusals(contrast)
+                     else band_reading(outs))
     return res
 
 
@@ -405,7 +418,7 @@ def pilot(cd: CellData) -> None:
             p = cd.pair(*pr)
             gap, se = paired(p["co"], p["ct"])
             sd = se * np.sqrt(p["co"].size)
-            s4 = sd / np.sqrt(R)
+            s4 = max(sd / np.sqrt(R), 1e-12)
             pg = 1 - norm.cdf((0.05 - gap) / s4)
             pn = norm.cdf((0.02 - gap) / s4)
             probs.append((pg, pn, 1 - pg - pn))
