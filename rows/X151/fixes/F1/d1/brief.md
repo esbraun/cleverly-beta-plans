@@ -24,8 +24,8 @@ section 5 instead; never end your turn to wait.
 
 ```bash
 I=<1 or 2>
-RUN=<rev 4 run commit>               # plans commit holding the driver, cells, candidates and rule
-                                     # (set when plan rev 4 and its family.py are committed; 13c4b3ea
+RUN=<rev 4.1 run commit>             # plans commit holding the driver, cells, candidates and rule
+                                     # (set when plan rev 4.1 and its d1 code are committed; 13c4b3ea
                                      # holds rev 3.2's 111 candidates and is no longer the run commit)
                                      # (this brief is on plans branch claude/project-thread-04a0pn)
 CLEVERLY=7fec4e78                    # cleverly-tmle commit (main), no library change

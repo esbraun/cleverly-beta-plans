@@ -1,9 +1,9 @@
 # X151-F1 D1 declaration: selecting the clustered variance, count and condition on library fits
 
-Development study D1 of [the fix plan](../plan.md), rev 4, section 4 (step 2 of section 11).
+Development study D1 of [the fix plan](../plan.md), rev 4.1, section 4 (step 2 of section 11).
 Owner: X151. Status: declared, smoked, remediated after [design review 1](design-review-1.md), not
-run. Plans run commit: the commit that holds plan rev 4's family (to be recorded here and in
-the brief; `13c4b3ea` held rev 3.2's 111 candidates) (holds `d1.py`,
+run. Plans run commit: the commit that holds plan rev 4.1's family and rule (to be recorded here
+and in the brief; `13c4b3ea` held rev 3.2's 111 candidates) (holds `d1.py`,
 `cells.py` and `cells.json`, `family.py` with the candidate list, `d1_select.py` with the rule,
 `truths.json`), committed before the first D1 replicate. Library: cleverly-tmle `7fec4e78`
 (main), with no library change. Runner brief: [brief.md](brief.md). Smoke record:
@@ -168,13 +168,20 @@ to plan review (plan section 4).
    as: lower SE-ratio end at least 0.93, exact 99% coverage lower end at least 0.92, and one of
    G1's readings: calibrated (upper end at most 1.07), conservative (lower end in (1, 1.07]), or
    finite-sample red as studies.md defines it (the interval contains 1 and the coverage upper
-   end is at least 0.95).
+   end is at least 0.95). Skip (plan rev 4.1, R4-1): a pair is skipped for a candidate when the
+   candidate's label equals today's control's and its half-width equals the control's to 1e-12
+   relative (both withheld counts as equal) in every replicate. A skipped pair's G1 reading is
+   today's: it is computed and printed in the D1 table as "2a skipped (= today's)", a red one
+   gets an owner row under finding X151-F3 (the small-n cross-fit SE inflation), and it neither
+   fails the candidate nor scores under rule 3. The skip is per candidate; it never covers a pair
+   where the candidate's label or interval differs from today's.
 3. **Rule 2(b)**: every other (cell, estimand) with at least 100 supported replicates, read over
    the supported ones. Fixed sizes: `sqrt(mean se^2) / sd(psi)`; random sizes: `1 / sd(z)`, `z`
    the normal quantile of the studentised error under the replicate's own `t(df)` (the normal at
    `floor(K + 0.5) >= 40`). It fails when the coverage's exact 99% upper end is below 0.935 or the
    SE ratio's 99% bootstrap upper end is below 0.93.
-4. **Rule 3**: an R >= 4,000 pair scores when it passes 2(a); an R < 4,000 pair scores when it is
+4. **Rule 3**: an R >= 4,000 pair scores when it passes 2(a) and is not skipped; an R < 4,000 pair
+   scores when it is
    supported in at least 95%, passes 2(b) and its point SE ratio (over the supported replicates)
    lies in [0.96, 1.09]. JK1 and `cvp` pairs count like the others.
 5. **Rule 4**: the tied set is every candidate passing rules 1 and 2 whose score is at least the
@@ -198,6 +205,17 @@ to plan review (plan section 4).
    with the library label `boundary`, kept in every denominator, and every candidate is read from
    its curve as usual. `d1_select.py` prints the boundary count per (cell, estimand). The smoke
    saw it only in `ltmle_re+_ltmle5` (2.0% of 200 replicates).
+8. **Reported, not selected (plan rev 4.1, R4-3 to R4-5).** For the leader `family.VARIANT_OF`
+   (V3tc/Ktest_css@rT) and for the winner when its mode is `rT`: per (cell, estimand), the
+   pretest's rejection share (stored `fp` below 0.001) and the coverage of the `rT` candidate and
+   of its mode-free counterpart among the replicates where the pretest rejects and where it does
+   not; and the variant `family.variant_label` (the `rT` interval, labelled `few_cluster_plugin`
+   where the pretest rejects and `floor(Krho_ik + 0.5) < 3`) beside `rT` on every pair where it
+   relabels a replicate: supported shares, coverage over all and over the supported replicates,
+   median supported widths, and the relabelled replicates' coverage and width. The variant
+   competes in no rule. Every D1 table states that its 2a coverage counts a withheld replicate as
+   not covering (so `rL`'s includes its withheld draws) and its 2b coverage reads the supported
+   replicates.
 
 ## Smoke (smoke.md)
 
@@ -258,10 +276,12 @@ no threshold, cell or seed moves after the run.
   and 3): under `rT` the oracle covers 0.963 there and a second library pilot (`pilot2:` seeds)
   0.963 (99% interval 0.950 to 0.973), at the same labels. The expected outcome is in plan section
   4; no rule, cell, floor or threshold changed.
-- **The floor cells' SE ratio (plan section 4, "A second risk").** The second library pilot reads
-  the ATE's SE ratio at 1.115 at floor9 and 1.101 at floor10, where every candidate's interval
-  equals today's; at R = 4,000 G1's conservative reading passes there with probability about 0.25
-  and 0.6, so D1 can end in "none passes" through these cells for every candidate. Plan section
-  12, item 5 recommends that plan review settle it before the run.
+- **The floor cells' SE ratio.** The second library pilot reads the ATE's SE ratio at 1.115 at
+  floor9 and 1.101 at floor10, where every candidate's interval equals today's. Settled in plan
+  rev 4.1 (rev 4 review, R4-1) by the skip of reading 2, declared before the run; the inflation is
+  finding X151-F3. The remaining "none passes" risk, on the library's SE ratios at `iid` giant0.3
+  (1.074) and fewlarge (1.070), is in plan section 4.
+- **Rev 4 review** ([plan-review-2.md](../plan-review-2.md), "Rev 4 review") is folded in as plan
+  rev 4.1, with its remediation table.
 - **Design review 1** is on record ([design-review-1.md](design-review-1.md), with its
   remediation table).

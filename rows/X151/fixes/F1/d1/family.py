@@ -8,9 +8,9 @@ adds the reference-df modes (section 3, "Reference df"): a candidate's count str
 `@r`, `@rT` or `@rL`, which reads the Satterthwaite df of V3 under the random-effects working model
 (`Krho_ik - 1`, Imbens and Kolesar's K_IK) for the t reference, always (`r`) or when the one-way
 ANOVA F test of the curve's cluster means rejects at 0.001 (`rT`), and with `rL` also for the
-label. Both
-`d1.py` (per replicate) and `d1_select.py` use them, so the rule the runner records and the rule
-the selection reads are the same code.
+label. Both `d1.py` (per replicate) and `d1_select.py` use them, so the rule the runner records and
+the rule the selection reads are the same code. Plan rev 4.1 adds `variant_label`, a reported,
+non-competing variant of an `rT` candidate (section 3, R4-3), read by `d1_select.py` only.
 
 The count and variance algebra is the oracle screen's (`../screen/cand3.py`: `gstar`, `satt`,
 `icc`, the arm Kish with Bernoulli debiasing, the chi-square of Ktest, V3a's arm form), imported
@@ -56,6 +56,8 @@ assert len(CANDIDATES) == 165
 
 WITHHELD, PLUGIN, SUPPORTED = 0, 1, 2
 LABEL_NAMES = {WITHHELD: "withheld", PLUGIN: "few_cluster_plugin", SUPPORTED: "supported"}
+# plan rev 4.1 (R4-3): the reported variant of the leader; not a candidate, never selected
+VARIANT_OF = ("V3tc", "Ktest_css@rT")
 
 
 def _arm_kish(arm, w, cl, m, J, debias):
@@ -253,3 +255,16 @@ def readout(var, kvec, infl, floor, V, K, jk1=None, fp=1.0):
     sup = kr >= floor and (not cond or infl <= I_MAX)
     crit = stats.t.ppf(0.975, df) if np.isfinite(df) else stats.norm.ppf(0.975)
     return k, (SUPPORTED if sup else PLUGIN), crit * math.sqrt(v)
+
+
+def variant_label(label, kvec, fp):
+    """The reported, non-competing variant of an `rT` candidate (plan rev 4.1 section 3, R4-3).
+
+    The `rT` label, except `few_cluster_plugin` where the pretest rejects and the applied
+    `Krho_ik` rounds below the withholding count 3 (`floor(Krho_ik + 0.5) < TMIN`): the existing
+    withholding count, applied as a label. The interval is the `rT` candidate's, unchanged.
+    """
+    kik = float(kvec[_KIDX["Krho_ik_V3"]])
+    if label == SUPPORTED and fp < DF_TEST_LEVEL and np.isfinite(kik) and math.floor(kik + 0.5) < TMIN:
+        return PLUGIN
+    return label

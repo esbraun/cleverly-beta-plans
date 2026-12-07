@@ -1,6 +1,6 @@
 # X151-F1 fix plan: clustered inference that sees how the cluster mass is spread
 
-Rev 4, 2026-12-07. Finding [X151-F1](../../../../external-review/library-audit-2026-12-06/findings/X151-F1.md)
+Rev 4.1, 2026-12-07. Finding [X151-F1](../../../../external-review/library-audit-2026-12-06/findings/X151-F1.md)
 (blocker, fix table 1b). Evidence: study S1 (`rows/X151/studies/S1-cluster-mass/result.md`).
 Sources: [sources-1.md](../../sources-1.md) and the extracted texts in `/tmp/claude-0/papers/`
 (line numbers are those files' lines). Pilot: the oracle-curve screens in `screen/` (numpy only,
@@ -17,7 +17,7 @@ cleverly-tmle `7fec4e78`; the commits since then (X151-F2) touch no file cited h
 | Hansen and Lee (2019), J. Econometrics 210(2) | Assumption 1 (max n_g/n -> 0), equivalent to eq. (4) `sum n_g^2/n^2 -> 0`, is necessary for the WLLN under unstructured within-cluster dependence; the CLT and the variance (Theorems 2 to 4) need Assumption 2 (6), `max n_g^2/n -> 0`; (11)-(12) "may be stronger than necessary when within-cluster dependence is weak" | l.177-238, l.201-208, l.367-376, l.398-406, l.448-450 |
 | Carter, Schnepel and Steigerwald (2017), REStat 99(4) | the effective number of clusters "governs inference" (l.54); `G* <= G` (l.529-530); heterogeneity at equal sizes from a cluster-level covariate (l.120-123, l.536-541); `gamma_g` = eq. (5) (l.533-535); a residual-built `Omega` makes the critical value depend on the statistic, so `G*_A` sets `Omega_g` to ones and "may be conservative" (l.548-560, l.736-747); size rises "only when the feasible effective number of clusters falls below 10" (l.646-657); "well below 20": up to 30% (l.131-134) | as cited |
 | MacKinnon, Nielsen and Webb (2023), J. Econometrics 232(2) | CV2, CV3, eqs. (9)-(10); CV2 unbiased when each cluster's covariance is proportional to an identity (l.308-327); CV3 is a jackknife, eq. (18) (l.338, l.649-652), "typically yields the most reliable tests" (l.348-353, l.1055-1056); at 53% of rows in one cluster CV3 over-rejects "much less severely" (l.1102-1105); few treated clusters: more clusters do not help, CV3 helps but still over-rejects (l.1085-1088, l.1143-1155); recommendation CV3 with t(G-1) (l.1546-1549); Bell-McCaffrey and Imbens-Kolesar Satterthwaite df (l.1555-1566); `G*(rho)`, rho = 1 as CSS's worst case (l.1747-1767) | as cited |
-| Imbens and Kolesar (2012), NBER WP 18478 (REStat 2016); `ik-nber-w18478.txt`, read first-hand 2026-12-07 | Bell-McCaffrey's df matches two moments of the robust variance to a scaled chi-square under a working covariance (l.616-650); for clusters `K_IK` takes it from a random-effects model with `sigma_nu^2` "the average of the product of the residuals for units with S_i = S_j" (l.820-835); CGM designs at ICC 0.5 with 5 or 10 clusters, one of them half 10 and half 50 rows (l.844-852): CV2 with t(S-1) covers 0.91 to 0.93, with t(K_IK) 0.96 to 0.97 (Table 4, l.1195-1219) | as cited |
+| Imbens and Kolesar (2012), NBER WP 18478 (REStat 2016); `ik-nber-w18478.txt`, read first-hand 2026-12-07 | Bell-McCaffrey's df matches two moments of the robust variance to a scaled chi-square under a working covariance (l.616-650); for clusters `K_IK` takes it from a random-effects model with `sigma_nu^2` "the average of the product of the residuals for units with S_i = S_j" (l.820-835); CGM designs at ICC 0.5 with 5 or 10 clusters, one of them half 10 and half 50 rows (l.844-852): CV2 with t(S-1) covers 0.91 to 0.93, with t(K_IK) 0.96 to 0.97 (Table 4, l.1195-1219). This plan's use at a curve ICC of 0.25 and with V3 rather than CV2 is a convention, (viii) | as cited |
 | Djogbenou, MacKinnon and Nielsen (2019), CREATES RP 2019-05 | half the rows in one cluster (Figure 3, rho = 0.10): rejection rises with G; "With extreme heterogeneity, it may be impossible"; effective count "less than 30" a warning | l.2430-2440 |
 
 ## 1. Scope
@@ -119,7 +119,21 @@ clusters, `v_g = Var(A_g)`, `V = sum v_g` and variance shares `t_g = v_g / V`:
   warn (l.548-555). The labels stay on the design count, and D1 reads the dependence per
   replicate. The approximation is poor at one dominant cluster: there the statistic is
   self-normalised (the giant's own term is in both the error and V3), `df_IK` falls to about 1,
-  and the design df already over-covers (oracle screen: `re+` giant0.3, 0.989).
+  and the design df already over-covers (oracle screen: `re+` giant0.3, 0.989). `Krho_ik` has a
+  structural floor near 2 there (as `rho_hat -> 1` the giant's term dominates; the pilot's `re+`
+  giant0.3 draws read 2.01 to 2.56), so `df_IK` stays at or above about 1 and the cost shows as
+  width (`t(1.01)`'s critical value is about 12.6), not as withholding.
+
+  `rT` is a two-stage procedure: the F pretest decides whether `df_IK` applies. Its interval
+  contains the mode-free one in every replicate (its df is a minimum), so its coverage is bounded
+  below by the mode-free candidate's and above by `r`'s in every cell; the pretest's data
+  dependence cannot lower coverage, only leave it uncorrected where the test does not reject.
+  Its level is not 0.001 where the design is one giant plus singletons: the within-cluster mean
+  square then comes from the giant alone, while the heteroskedastic curve values of the singletons
+  fill the between-cluster mean square. The pilots (oracle and library) read 1% to 3% false
+  rejections for the ATE at `iid` giant0.3, 2% to 6% for the arm means at giant0.1 and 4% to 9% at
+  giant0.3, each one turning a calibrated interval into one with `df_IK` near 1 to 6. D1 prints
+  the rejection share and the coverage split by the pretest's outcome (section 4).
 - **Conventions, labelled as such in code and docs.** (i) Comparing `floor(K + 0.5)` with floors
   measured on counts at equal sizes: no source gives a finite `G*` threshold with a theorem (CSS's
   10 for `G*_A` and DMN's 30 are simulation readings). (ii) `t(K - 2)`: Nugent et al.'s `J - 2`
@@ -130,8 +144,10 @@ clusters, `v_g = Var(A_g)`, `V = sum v_g` and variance shares `t_g = v_g / V`:
   per-arm minimum, and the mass-share leverage of working-model coefficients (MSM, structural,
   blip), whose exact leverage is a matrix. (v) V3a's arm leverage on a TMLE curve. (vi) The 1.07
   of (E5), the band's upper edge. (vii) Ktest's level 0.001. (viii) The reference-df modes of
-  (E6): the cap at `K - 2`, `df_IK` on V3's per-cluster weights for every variance form, the ANOVA
-  pretest's level 0.001, and withholding when a mode's df falls below 1.
+  (E6): the cap at `K - 2`; `df_IK` on V3's per-cluster weights for every variance form, and at
+  curve ICCs (0.25) and a variance (V3) other than those IK measured (ICC 0.5, CV2); the ANOVA
+  pretest's level 0.001, whose real level at giant designs is higher ((E6)); and withholding when
+  a mode's df falls below 1, which the structural floor of `Krho_ik` near 2 keeps from firing.
 
 
 No new limit theorem is needed and no remainder changes (the linear-remainder check does not apply).
@@ -249,9 +265,9 @@ design count and reads the t reference on `min(K - 2, df_IK)`, with `df_IK = Krh
 At equal masses `df_IK = J - 1` for any `rho_hat` ((E4)), so every mode reads today's `t(J - 2)`
 there and rule 1 holds by construction. Where a mode applies, the normal reference at
 `floor(K + 0.5) >= 40` also needs `floor(Krho_ik + 0.5) >= 40`, and a df below 1 withholds
-(convention (viii)). The modes are crossed with the three variances that the pilot above finds
-safe (V3tc, V3ac, V3c) and the six design-only counts (K0 by CSS and IK, Karm, Kcarry, Kclus and
-Ktest by CSS): 3 x 3 x 6 = 54. The choices, on theory:
+(convention (viii); it never fires, (E6)). The modes are crossed with the three variances that the
+pilot above finds safe (V3tc, V3ac, V3c) and the six design-only counts (K0 by CSS and IK, Karm,
+Kcarry, Kclus and Ktest by CSS): 3 x 3 x 6 = 54. The choices, on theory:
 
 - **The IK form, not CSS's `G*(rho_hat)`.** A t reference needs the df of the variance estimator
   itself, which the IK form gives (two moments matched to a scaled chi-square, ik l.616-650, with
@@ -275,7 +291,8 @@ Ktest by CSS): 3 x 3 x 6 = 54. The choices, on theory:
 **Pilot of the modes** (`cand4.py`, R = 6,000 per cell on D1's own laws through `d1.point_draw`,
 the influence curve at the true marginal nuisances; `rank4.py`). V3tc with Ktest under each mode:
 coverage over all replicates (a withheld replicate counts as not covering) and, in brackets, the
-median supported width over the cell's Monte Carlo SD. Every design-only count reads the same here.
+median supported half-width over the cell's Monte Carlo SD. Every design-only count reads the same
+here.
 
 | cell (estimand) | curve ICC | K0 / `Krho_ik` | pretest rejects | no mode | `rT` | `r` | `rL` |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -294,18 +311,49 @@ At the equal-size cells every mode's label and interval equal the mode-free cand
 agreement with today's 0.999 to 1.000). The random-size rows give coverage over the supported
 replicates. A library pilot on disjoint seeds (`d1.py run --smoke --seed-prefix pilot2:`, 2,000
 replicates on 13 cells, read by `rank4.py --pilot` with the pretest recomputed from the stored
-`rho_hat`) agrees: fewlarge `re+` covers 0.913 without a mode and 0.963 under `rT` (width 2.91
-Monte Carlo SDs against 2.24), `re+` giant0.3 0.992 at a width of 10.2, the `iid` cells within
-0.01 of the oracle, and the equal-size cells read the same under every mode.
+`rho_hat`) agrees: fewlarge `re+` covers 0.913 without a mode and 0.963 under `rT` (half-width
+2.91 Monte Carlo SDs against 2.24), `re+` giant0.3 0.992 at a half-width of 10.2, the `iid` cells
+within 0.01 of the oracle, and the equal-size cells read the same under every mode. The `rL`
+column, like every column, counts a withheld replicate as not covering: at `re+` giant0.3 `rL`
+withholds the 61% of draws whose `Krho_ik` rounds to 2, so its 0.383 is the supported 39%
+(covering 0.973) plus the withheld draws; at fewlarge `re+` it labels every draw
+`few_cluster_plugin` (`Krho_ik` 4.5 below the floor 9), and 0.986 is that plug-in interval's
+coverage.
 
 `rT` is the leading mode: it lifts fewlarge `re+` from 0.917 to 0.963 at the same label, changes
-nothing at equal masses, and costs at most about 0.5% of width where the pretest rejects by
-chance. Its price is the single dominant correlated cluster: at `re+` giant0.3 the interval is five
-times wider (9.8 Monte Carlo SDs against 2.0) where the design df already over-covers ((E6)); no
-rule fails there, and section 12 keeps it open. `r` pays up to twice the width at unequal `iid`
-designs (giant0.3: 4.07 against 2.13). `rL` moves labels that are calibrated today (lognormal
-J = 30 EY1 from 0.49 to 0.02 supported, `iid` giant0.1 EY0 to 0.938 agreement) and withholds the
-estimate at `re+` giant0.3 (`Krho_ik` 2.0 < 3).
+nothing at equal masses, and costs at most about 0.5% of width where the pretest rejects by chance.
+Its price is the single dominant correlated cluster: at `re+` giant0.3 the interval is five times
+wider (half-width 9.8 Monte Carlo SDs against 2.0) where the design df already over-covers ((E6));
+no rule fails there, and section 12 keeps it open. `r` pays up to twice the width at unequal `iid`
+designs (giant0.3: 4.07 against 2.13). `rL` moves labels that are calibrated today (lognormal J = 30
+EY1 from 0.49 to 0.02 supported, `iid` giant0.1 EY0 to 0.938 agreement) and withholds the estimate
+at `re+` giant0.3 (`Krho_ik` 2.0 < 3).
+
+**A reported variant, not a candidate.** (E5) withholds `supported` from giant0.5 because a
+`supported` label on an interval about 22% too wide misstates it; `rT` keeps `supported` at
+`re+` giant0.3 on an interval five times wider than the design df's, and G1 cannot see that (the
+SE ratio, which the df does not touch, reads 1.007, and over-coverage alone is no defect). So D1
+also reports, beside the leader V3tc/Ktest_css@rT and beside the winner when its mode is `rT`, a
+variant with the same interval labelled `few_cluster_plugin` where the pretest rejects and the
+applied `Krho_ik` rounds below 3 (`floor(Krho_ik + 0.5) < 3`, the existing withholding count
+applied as a label; `family.variant_label`). It competes in no rule; it is a readout of the
+stored components, declared now, so that Eric's decision 4 is taken on D1 data. On the pilots:
+
+| cell (estimand), source | `rT` supported | `rT` coverage | `rT` half-width | variant supported | variant coverage (supported) | variant half-width | relabelled: coverage, half-width |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `re+` giant0.3 (ATE), oracle | 1.00 | 0.989 | 9.81 | 0.39 | 0.973 | 0.80 | 0.61: 1.000, 14.4 |
+| `re+` giant0.3 (ATE), library | 1.00 | 0.992 | 10.22 | 0.26 | 0.969 | 0.79 | 0.74: 1.000, 13.1 |
+| `re` giant0.3 (ATE), oracle | 1.00 | 0.971 | 2.19 | 0.99 | 0.971 | 2.18 | 0.011: 1.000, 10.9 |
+| `iid` giant0.3 (ATE), oracle / library | 1.00 | 0.969 / 0.977 | 2.14 / 2.20 | 0.99 / 0.97 | 0.969 / 0.976 | 2.13 / 2.18 | 0.011 / 0.033: 1.000, 10.9 / 11.8 |
+| `iid` giant0.1 (EY0), oracle / library | 1.00 | 0.953 / 0.946 | 1.95 / 1.92 | 0.94 / 0.95 | 0.950 / 0.943 | 1.94 / 1.91 | 0.062 / 0.049: 1.000, 7.6 |
+| fewlarge `re+`, `re`, `iid` (ATE) | 1.00 | as section 3's table | | 1.00 | the same | the same | none (`Krho_ik` 4.5 to 9.9) |
+
+The variant moves the label only where one cluster dominates: there it reads `few_cluster_plugin`
+on most correlated draws, whose `rT` interval covers 1.000 at a half-width of 13 to 14 Monte
+Carlo SDs (the design df's interval covers the same draws 0.995 to 1.000 at 2.5 to 2.7), and its
+supported draws are those whose pretest does not reject, at the design df's width. At the `iid`
+giant designs it relabels the pretest's false rejections (1% to 6% of draws), which `rT` widens
+four- to fivefold.
 
 ## 4. Selection: development study D1
 
@@ -370,18 +418,26 @@ commit.
    replicate, and V3t in every replicate where Ktest's test does not reject (V3a does under
    cluster-level assignment; at row-level assignment it differs through the arm shares, and
    rule 2 reads it).
-2. **Calibration and safety (hard), the registered tests.** (a) Every cell run at R = 4,000 or
-   more that the candidate supports in at least 95% of replicates passes G1 (section 8): either
-   reading, the anti-conservative side on the full band (lower end at least 0.93), and the coverage
-   floor. (b) Every other cell with at least 100 supported replicates, including fixed-size cells
-   run at R = 2,000 (where G1 would fail a calibrated cell about 10% of the time and so favour the
-   pilot's leader), has a coverage upper bound (exact 99% Clopper-Pearson) of at least 0.935 and an
-   SE-ratio interval (section 8's `z` reading for random sizes) reaching 0.93. At R = 2,000, (b)
-   flags a true coverage of 0.91 with probability 0.95, 0.92 with 0.51 and 0.935 with 0.005.
+2. **Calibration and safety (hard), the registered tests.** (a) Every cell run at R = 4,000 or more
+   that the candidate supports in at least 95% of replicates passes G1 (section 8): either reading,
+   the anti-conservative side on the full band (lower end at least 0.93), and the coverage floor. A
+   (cell, estimand) is skipped for a candidate when that candidate's label equals today's and its
+   half-width equals today's to 1e-12 relative (both withheld counts as equal) in every replicate:
+   its G1 reading is then today's reading, which cannot tell the candidates apart. The skipped
+   cells' G1 readings are still computed and reported in the D1 table, and a red one gets an owner
+   row; the floor cells' small-n SE inflation is finding X151-F3 (below). The skip is per candidate
+   and mechanical, declared before the run, and never covers a cell where the candidate's interval
+   differs from today's. (b) Every other cell with at least 100 supported replicates, including
+   fixed-size cells run at R = 2,000 (where G1 would fail a calibrated cell about 10% of the time
+   and so favour the pilot's leader), has a coverage upper bound (exact 99% Clopper-Pearson) of at
+   least 0.935 and an SE-ratio interval (section 8's `z` reading for random sizes) reaching 0.93. At
+   R = 2,000, (b) flags a true coverage of 0.91 with probability 0.95, 0.92 with 0.51 and 0.935 with
+   0.005.
 3. **Specificity score (maximise).** The number of estimand cells the candidate supports in at
    least 95% of replicates that pass G1 (at R = 4,000) or rule 2(b) with a point SE ratio in
    [0.96, 1.09] (at R = 2,000). Differences of 2 or fewer are ties: at these R a calibrated
-   cell's reading is noisy at that scale.
+   cell's reading is noisy at that scale. A cell skipped under rule 2(a) adds nothing to the
+   score (it would add the same to every candidate that skips it).
 4. **Ties.** The smaller median supported interval width, in units of each cell's Monte Carlo SD,
    where widths within 2% of the narrowest tied candidate's count as tied (so the declared order
    below decides among them, rather than the least conservative candidate winning by default);
@@ -392,14 +448,13 @@ commit.
    l.1546-1549);
    without the condition before with it.
 
-A calibrated candidate fails rule 2(a) on D1's other fixed-size readings by chance with
-probability about 0.02 (section 8's family probability). fewlarge `re+` decides the family. At
-R = 12,000 its coverage floor needs an observed 0.9264, and D1's disjoint-seed library pilot puts
-every candidate without a reference-df mode that supports the cell at 0.914 to 0.919 (`d1/smoke.md`
-section 6), where the floor passes with probability 0.001 or less. With `rT` the oracle reads 0.963
-and a second library pilot 0.963 (99% interval 0.950 to 0.973; section 3), where it passes with
-probability 1.000; the SE ratio, which the df does not touch, is 1.04 to 1.06 on the two library
-pilots, inside the band.
+**The deciding cell.** fewlarge `re+` decides the family. At R = 12,000 its coverage floor needs
+an observed 0.9264, and D1's disjoint-seed library pilot puts every candidate without a
+reference-df mode that supports the cell at 0.914 to 0.919 (`d1/smoke.md` section 6), where the
+floor passes with probability 0.001 or less. With `rT` the oracle reads 0.963 and a second
+library pilot 0.963 (99% interval 0.950 to 0.973; section 3), where it passes with probability
+1.000; the SE ratio, which the df does not touch, is 1.04 to 1.06 on the two library pilots,
+inside the band.
 
 **Expected outcome.** The candidates without a mode fail rule 2(a) at fewlarge `re+`. `r` and `rT`
 keep the labels, so each one's rule 1 agreement and score equal those of the same variance and
@@ -408,15 +463,30 @@ pilot's leader with the mode, is expected to win, with `r` and the other design-
 it on width or the declared order. Coverage can only rise under `r` and `rT` (the same interval
 with a smaller df), so no rule 2 reading that passes without the mode fails with it.
 
-**A second risk, not in the df.** On the library pilot the floor cells' ATE reads an SE ratio of
-1.115 at floor9 and 1.101 at floor10 (99% bootstrap intervals 1.07 to 1.17 and 1.05 to 1.16; the
-oracle reads 0.99): the library's own finite-sample SE at 90 and 100 rows, which
-`few-cluster-floor-stacked` also shows (SE-ratio intervals reaching 1.09 to 1.11 at J = 6 to 8).
-Every candidate's interval equals today's there, so the cells cannot tell candidates apart, but
-rule 2(a) reads them at R = 4,000, where G1's conservative reading (lower end at most 1.07) passes
-with probability about 0.25 at floor9 and 0.6 at floor10. D1 can therefore end in "none passes"
-through these two cells whatever the reference df does. Section 12, item 5 routes it; this plan
-moves no bound.
+**The remaining "none passes" risk, on the library's own SE ratios.** G1 reads the SE ratio, and
+the library pilot puts the leader's (V3's designed conservativeness plus the library's) at 1.074
+for the `iid` giant0.3 ATE and 1.070 for the `iid` fewlarge ATE, both R = 4,000 rule 2(a) cells;
+the other 13 piloted readings run 0.99 to 1.035. At R = 4,000 the conservative reading fails
+(lower end above 1.07) with probability about 0.02 at a true 1.075 and 0.18 at 1.09. At the
+pilot's point ratios the 15 piloted readings fail together with probability 0.02 (0.013 from
+giant0.3, 0.005 from fewlarge). The pilot's own sampling error in each ratio (SD about 0.017 at
+R = 2,000) allows either end: carried through, the probability that at least one of them reads
+red is about 0.28 (0.10 from giant0.3, 0.07 from fewlarge, 0.06 from `re` tenlarge on the
+anti-conservative side). The other R = 4,000 cells (`mix6`, `ct`, `ctk` k = 20, `ltmle5`, `re`
+giant0.3) are not piloted on library fits. A red there is read as designed, not as a surprise: the
+D1 table goes to plan review as below, and no bound moves. The floor cells, whose library SE ratio
+is 1.115 at floor9 and 1.101 at floor10 (the oracle reads 0.99), are skipped under rule 2(a) for
+every candidate whose interval equals today's there; that inflation belongs to today's estimator
+at about 100 rows (finding
+[X151-F3](../../../../external-review/library-audit-2026-12-06/findings/X151-F3.md): ratio 1.09
+to 1.18 at about 100 rows, 0.99 to 1.03 at 10 clusters of 200, conservative;
+`few-cluster-floor-stacked` carries the same signature), not to this fix.
+
+**Reported with the table (declared now).** For the leader and for an `rT` winner, per (cell,
+estimand): the pretest's rejection share and the coverage of `rT` and of its mode-free counterpart
+split by the pretest's outcome ((E6)); and section 3's variant beside `rT` wherever it relabels a
+replicate. Every 2a coverage in the table counts a withheld replicate as not covering (so `rL`'s
+coverage includes its withheld draws); 2b coverage is over the supported replicates.
 
 If no candidate passes rules 1 and 2, nothing is implemented, the D1 table goes back to plan
 review with section 12's fallback, and no cell is rerun to change the outcome. The chosen
@@ -551,7 +621,11 @@ the pilot gives the leading candidate; the declaration fixes them from D1.
 - **G0 controls.** In the equal-size cells with row-level treatment the label equals the pre-fix
   label in at least 99% of replicates and every reading passes G1; V0 to V3 equal the pre-fix
   variance to 1e-12 in every replicate (V3t where Ktest's test does not reject; V3a under
-  cluster-level assignment). Read by code.
+  cluster-level assignment). Read by code. Declared now, as in D1's rule 2(a): a G0 or G1 reading
+  whose label equals the pre-fix label and whose half-width equals the pre-fix one to 1e-12
+  relative in every replicate is today's reading. It is reported with its G1 verdict, a red one
+  with an owner row under X151-F3, and it is not a gate of this study, which tests the change and
+  not today's estimator at about 100 rows.
 - **G1 calibration.** A calibration reading is an estimand of a fixed-size cell supported by design,
   read over all replicates, or of a random-size cell supported in at least half its replicates, read
   over its supported replicates. Its SE ratio is `sqrt(mean se^2) / sd(estimate)` at a fixed size.
@@ -694,25 +768,21 @@ kind for the capability sweep or the plot result matrix.
    a Red-cell owner row: inside studies.md's conservative reading (Eric, 2026-11-29), and a
    dominant cluster's own variance is unobservable (E3). No new decision.
 3. One dominant cluster with a correlated curve under `rT`: `re+` giant0.3 stays `supported` and
-   covers 0.989, as without the mode, but its interval is five times wider (9.8 Monte Carlo SDs
-   against 2.0), because `df_IK` falls to about 1 where the giant's term dominates V3 and the
-   statistic is self-normalised ((E6)). No rule fails and no source read for this plan gives a df
-   for that case; the docs say so (section 10). Recommendation: accept, and keep the row's width in
-   D1's table so the cost is on record.
+   covers 0.989, as without the mode, but its interval is five times wider (half-width 9.8 Monte
+   Carlo SDs against 2.0), because `df_IK` falls to about 1 where the giant's term dominates V3 and
+   the statistic is self-normalised ((E6)). No rule fails, G1 cannot see the over-width, and no
+   source read for this plan gives a df for that case; the docs say so (section 10). D1 reports
+   section 3's variant beside it; the label is decision 4.
 4. If D1 still finds no candidate passing (the library falls below the oracle under every mode),
    the fallback for few large clusters with a correlated curve is a label, not a df: where the
    pretest rejects and `Krho_ik` rounds below the floor, the fit reads `few_cluster_plugin` (a
    documented experimental reading, the interval `rT`'s `t` plug-in). That is `rL`'s label; it
    moves labels that are calibrated today (section 3), would need its own D1 reading after a
    failed D1, and is a decision for Eric, not for this plan.
-5. The floor cells' SE ratio on library fits (section 4, "A second risk"). Every candidate equals
-   today's interval at floor9 and floor10, so rule 1's identity already reads them and their G1
-   reading carries no information for the choice; a red there is a finding about today's interval
-   at 90 to 100 rows, not about this fix. Recommendation, for plan review before D1 runs: rule
-   2(a) skips the cells where every candidate's interval equals today's to 1e-12 in every
-   replicate, and D1 reports their G1 reading (with an owner row if red). No bound moves; the
-   change is which cells select. If plan review keeps them, the expected outcome above holds only
-   when both cells read conservative.
+5. The floor cells' SE ratio on library fits (1.10 to 1.12 at 90 and 100 rows). Settled in rev
+   4.1: rule 2(a) and the registered study's G0/G1 skip a reading for a candidate whose label and
+   interval equal today's to 1e-12 in every replicate, report it, and give a red one an owner row;
+   the inflation is finding X151-F3. No bound moves.
 
 ## Decisions for Eric
 
@@ -740,11 +810,31 @@ than from a new floor.
    clusters of geometric size (`K` about 26). The 40 was measured at equal sizes, and the same
    defect applies above the floor. Recommendation: accept, with a line in the PR body for the merge
    review.
-4. **Wider intervals, same labels, for unequal-mass fits with a correlated curve** (if D1 selects
-   a reference-df mode, as the pilot expects). Where the pretest finds within-cluster correlation in
-   the influence curve, the interval reads `t(min(K - 2, df_IK))`, the df of the variance under
-   IK's random-effects model; equal-mass fits are unchanged. fewlarge at a curve ICC of 0.25 moves
-   from 0.917 to 0.963 at about 30% more width; one dominant correlated cluster pays five times the
-   width (section 12, item 3). Recommendation: adopt. If D1 still finds no candidate passing, the
-   alternative is that such designs read `experimental` (section 12, item 4); that would be your
-   decision.
+4. **Wider intervals for unequal-mass fits with a correlated curve, and the label at one dominant
+   correlated cluster** (if D1 selects `rT`, as the pilots expect). Where the pretest finds
+   within-cluster correlation in the influence curve, the interval reads `t(min(K - 2, df_IK))`,
+   the df of the variance under IK's random-effects model; equal-mass fits are unchanged. fewlarge
+   at a curve ICC of 0.25 moves from 0.917 to 0.963 (library 0.913 to 0.963) at about 30% more
+   width, with the label unchanged. The open part is one dominant correlated cluster, where the
+   two readings D1 will report differ only in the label (section 3; pilot numbers, half-widths in
+   Monte Carlo SDs):
+
+   | cell (ATE) | `rT`: supported, coverage, half-width | variant: supported, coverage of supported, half-width | relabelled draws: share, coverage, half-width |
+   | --- | --- | --- | --- |
+   | `re+` giant0.3, oracle | 1.00, 0.989, 9.8 | 0.39, 0.973, 0.80 | 0.61, 1.000, 14.4 |
+   | `re+` giant0.3, library | 1.00, 0.992, 10.2 | 0.26, 0.969, 0.79 | 0.74, 1.000, 13.1 |
+   | `iid` giant0.3, library | 1.00, 0.977, 2.20 | 0.97, 0.976, 2.18 | 0.033, 1.000, 11.8 |
+   | mode-free design df, `re+` giant0.3 | 1.00, 0.988 to 0.989, 2.0 | | |
+
+   (a) `rT` as selected: `supported` on an interval five times wider than the design df's, which
+   already over-covers. That sits badly with (E5), which withholds `supported` from giant0.5
+   because a `supported` label on an interval about 22% too wide misstates it; G1 cannot see a
+   width that comes from the df, so D1's rules prefer (a). (b) The variant: the same interval,
+   `few_cluster_plugin` where the pretest rejects and the applied `Krho_ik` rounds below 3, the
+   existing withholding count applied as a label. It also relabels the pretest's false rejections
+   at `iid` giant designs (1% to 6% of draws, each an interval four to five times wider). The
+   df-below-1 withholding of convention (viii) never fires (`Krho_ik` stays near 2 or above), so
+   without (b) nothing marks these fits. Recommendation: adopt the mode, and (b) for the label,
+   which applies (E5)'s argument consistently and changes no interval; decide on D1's variant
+   table. If D1 still finds no candidate passing, the alternative is that such designs read
+   `experimental` (section 12, item 4); that would also be your decision.

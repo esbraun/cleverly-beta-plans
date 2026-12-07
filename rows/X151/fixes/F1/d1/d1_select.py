@@ -1,4 +1,4 @@
-"""X151-F1 D1 selection: plan rev 4 section 4, rules 1 to 4, applied by code to the unit files.
+"""X151-F1 D1 selection: plan rev 4.1 section 4, rules 1 to 4, applied by code to the unit files.
 
   python d1_select.py DIR [--json OUT.json] [--allow-partial]
 
@@ -19,6 +19,10 @@ passes", and the D1 table of the winner and of today's control. Readings (declar
   [lo, hi] (2,000 resamples), coverage with its exact 99% Clopper-Pearson interval. It passes when
   lo >= 0.93 and the coverage lower end >= 0.92, and it reads calibrated (hi <= 1.07), conservative
   (1 < lo <= 1.07) or finite-sample red (lo <= 1 <= hi and coverage upper end >= 0.95).
+  Skip (plan rev 4.1, R4-1): a (cell, estimand) is skipped for a candidate when that candidate's
+  label equals today's (V0, raw J) and its half-width equals today's to 1e-12 relative (both
+  withheld counts as equal) in every replicate. A skipped reading is today's reading: it neither
+  fails the candidate nor adds to its rule 3 score, and the D1 table reports it as skipped.
 - Rule 2(b): every other (cell, estimand) with at least 100 supported replicates: over the
   supported replicates, the coverage's exact 99% upper end >= 0.935 and the SE ratio's 99%
   bootstrap upper end >= 0.93. Fixed sizes read sqrt(mean se^2)/sd(psi); random sizes read
@@ -33,6 +37,15 @@ passes", and the D1 table of the winner and of today's control. Readings (declar
   (plan rev 4: `@rT`, `@r`, `@rL`, then none); then design-only counts, then Krho, then KP; IK before CSS; V3t, V3a, V3, V2, V1; without the
   condition before with. A tie left after every key is broken by the declared list order
   (`family.CANDIDATES`) and printed as such.
+
+Reported, not selected (plan rev 4.1): for the leader `family.VARIANT_OF` and for the winner when
+its mode is `rT`, (R4-4) per (cell, estimand) the pretest's rejection share (stored `fp` below
+0.001) and the coverage of the `rT` candidate and of its mode-free counterpart, split by the
+pretest's outcome; (R4-3) the variant `family.variant_label` (the `rT` interval, labelled
+`few_cluster_plugin` where the pretest rejects and `Krho_ik` rounds below 3) beside `rT` on every
+(cell, estimand) where it relabels a replicate. Coverage in rule 2(a) and in the D1 table's 2a
+rows is over all replicates, so a withheld replicate (as `rL` withholds where `Krho_ik` rounds
+below 3) counts as not covering; 2b rows read the supported replicates.
 
 Errored replicates (a recorded library exception) are left out of every denominator and counted.
 A replicate whose estimate lies on the parameter's boundary (library label "boundary": the library
@@ -64,6 +77,8 @@ ERROR_FLAG = 0.005  # a (cell, estimand) with more errored replicates goes to di
 BOUNDARY = 4       # d1.LABEL_VOCAB.index("boundary")
 VIDX = {v: i for i, v in enumerate(F.VARIANCES)}
 DESIGN_ONLY = ("K0", "KA", "Kcarry", "Kclus", "Ktest", "Karm")
+KRHO_IK = F.KCOLS.index("Krho_ik_V3")
+SAME_TOL = 1e-12   # R4-1: the skip's relative tolerance on the half-width
 
 
 def cp(k, n, a=0.01):
@@ -130,8 +145,10 @@ def main():
     if len(metas) != 1 and not a.allow_partial:
         print("WARNING: the unit files record more than one provenance")
     NC = len(F.CANDIDATES)
-    per = {c: {"r1_agree": 1.0, "r1_ident": True, "r2_fail": [], "score": 0, "widths": {}, "cells": {}}
-           for c in range(NC)}
+    per = {c: {"r1_agree": 1.0, "r1_ident": True, "r2_fail": [], "score": 0, "widths": {}, "cells": {},
+               "two_stage": {}, "variant": {}} for c in range(NC)}
+    free = {c: F.CANDIDATES.index((V, F.split_mode(Kn)[0])) for c, (V, Kn) in enumerate(F.CANDIDATES)
+            if F.split_mode(Kn)[1] == "rT"}
     ident_report = {}
     flagged = []
     boundary = []
@@ -163,6 +180,8 @@ def main():
                 ident_report[(name, est)] = {v: float(np.nanmax(rel[:, VIDX[v]])) for v in F.VARIANCES}
             err = np.abs(psi - truth)
             cache = {}
+            h0 = hw[:, 0]
+            fpv_all = z["fp"][ok, j] if "fp" in z and cell["kind"] != "jk1" else None
             for c, (V, Kn) in enumerate(F.CANDIDATES):
                 base = V[:-1] if (V.endswith("c") and V != "V0") else V
                 sup = lab[:, c] == F.SUPPORTED
@@ -185,6 +204,32 @@ def main():
                     if base in ("V0", "V1", "V2", "V3", "V3t") and not ident[base]:
                         per[c]["r1_ident"] = False
                 kind = "random" if cell["random_size"] else "fixed"
+                same = c > 0 and bool(np.all(lab[:, c] == today)) and bool(np.all(
+                    (np.isnan(hw[:, c]) & np.isnan(h0)) | (np.abs(hw[:, c] - h0) <= SAME_TOL * np.abs(h0))))
+                if c in free and fpv_all is not None:
+                    rejp = fpv_all < F.DF_TEST_LEVEL
+                    c0 = free[c]
+                    cov0 = np.where(np.isfinite(hw[:, c0]), err <= hw[:, c0], False)
+                    per[c]["two_stage"][(name, est)] = dict(
+                        rej=float(rejp.mean()), n_rej=int(rejp.sum()), n_acc=int((~rejp).sum()),
+                        cov_rej=float(cov[rejp].mean()) if rejp.any() else float("nan"),
+                        cov_acc=float(cov[~rejp].mean()) if (~rejp).any() else float("nan"),
+                        free_rej=float(cov0[rejp].mean()) if rejp.any() else float("nan"),
+                        free_acc=float(cov0[~rejp].mean()) if (~rejp).any() else float("nan"))
+                    vlab = np.array([F.variant_label(lab[r, c], K[r], fpv_all[r]) for r in range(R)])
+                    moved = (vlab != lab[:, c])
+                    if moved.any():
+                        vs = vlab == F.SUPPORTED
+
+                        def med_w(m):
+                            return float(np.median(2 * hw[m, c]) / mcsd) if m.any() else float("nan")
+
+                        per[c]["variant"][(name, est)] = dict(
+                            R=R, share_rT=share, share_var=float(vs.mean()), cov_all=float(cov.mean()),
+                            covS_rT=float(cov[sup].mean()) if sup.any() else float("nan"),
+                            covS_var=float(cov[vs].mean()) if vs.any() else float("nan"),
+                            w_rT=med_w(sup), w_var=med_w(vs), n_moved=int(moved.sum()),
+                            cov_moved=float(cov[moved].mean()), w_moved=med_w(moved))
 
                 def reading(mask):
                     # fixed sizes: x = (psi, se) depends on the variance only, not on the count
@@ -209,10 +254,13 @@ def main():
                     conservative = 1 < lo <= 1.07
                     fsred = lo <= 1 <= hi and chi >= 0.95
                     g1 = lo >= 0.93 and clo >= 0.92 and (calibrated or conservative or fsred)
-                    rec.update(rule="2a", ratio=pt, ratio_ci=(lo, hi), cov=float(cov.mean()), cov_ci=(clo, chi),
+                    rec.update(rule="2a skipped (= today's)" if same else "2a", ratio=pt, ratio_ci=(lo, hi),
+                               cov=float(cov.mean()), cov_ci=(clo, chi),
                                reading="calibrated" if calibrated else "conservative" if conservative else
                                "finite-sample red" if fsred else "red", g1=bool(g1))
-                    if not g1:
+                    if same:
+                        pass    # R4-1: today's reading; reported, neither a failure nor a score
+                    elif not g1:
                         per[c]["r2_fail"].append(f"{name}/{est} 2a {rec['reading']} ratio {pt:.3f} ({lo:.3f}, {hi:.3f}) cov {cov.mean():.3f} ({clo:.3f})")
                     else:
                         per[c]["score"] += 1
@@ -291,6 +339,8 @@ def main():
         V, Kn = F.CANDIDATES[c]
         print(f"\nD1 table, {V}/{Kn}:" + (" (on JK1 cells today's control is the raw-J cluster rule at the default"
                                             " floor 10, not the library's label)" if c == 0 else ""))
+        print("(2a rows: coverage over all replicates, a withheld replicate counting as not covering; 2b rows: over the"
+              " supported replicates; a skipped row is today's reading, neither a failure nor a score)")
         print("| cell | estimand | R | errors | supported share | rule | coverage (99% CP) | SE ratio (99% boot) | reading |")
         print("| --- | --- | --- | --- | --- | --- | --- | --- | --- |")
         for (name, est), rec in per[c]["cells"].items():
@@ -300,6 +350,27 @@ def main():
                       f"{rec['ratio_ci'][1]:.3f}) | {rec.get('reading', 'pass' if rec.get('ok') else 'FAIL')} |")
             else:
                 print(f"| {name} | {est} | {rec['R']} | {rec['errors']} | {rec['share']:.3f} | (under 100 supported) | | | |")
+    lead = F.CANDIDATES.index(F.VARIANT_OF)
+    for c in [lead] + ([win] if win is not None and win != lead and win in free else []):
+        V, Kn = F.CANDIDATES[c]
+        V0_, K0_ = F.CANDIDATES[free[c]]
+        print(f"\nTwo-stage reading (R4-4), {V}/{Kn} against {V0_}/{K0_}: pretest rejection share, coverage by outcome")
+        print("| cell | estimand | rejects | n rejects | rT coverage, rejects | mode-free, rejects | n accepts | "
+              "rT coverage, accepts | mode-free, accepts |")
+        print("| --- | --- | --- | --- | --- | --- | --- | --- | --- |")
+        for (name, est), t in per[c]["two_stage"].items():
+            print(f"| {name} | {est} | {t['rej']:.3f} | {t['n_rej']} | {t['cov_rej']:.3f} | {t['free_rej']:.3f} | "
+                  f"{t['n_acc']} | {t['cov_acc']:.3f} | {t['free_acc']:.3f} |")
+        print(f"\nReported variant (R4-3), {V}/{Kn} with few_cluster_plugin where the pretest rejects and Krho_ik"
+              " rounds below 3 (same interval; not a candidate). Cells where it relabels a replicate:")
+        print("| cell | estimand | R | supported, rT | supported, variant | coverage, all | coverage supported, rT | "
+              "coverage supported, variant | width rT | width variant | relabelled | their coverage | their width |")
+        print("| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |")
+        for (name, est), t in per[c]["variant"].items():
+            print(f"| {name} | {est} | {t['R']} | {t['share_rT']:.3f} | {t['share_var']:.3f} | {t['cov_all']:.3f} | "
+                  f"{t['covS_rT']:.3f} | {t['covS_var']:.3f} | {t['w_rT']:.2f} | {t['w_var']:.2f} | {t['n_moved']} | "
+                  f"{t['cov_moved']:.3f} | {t['w_moved']:.2f} |")
+        print("(widths: median interval width over the cell's Monte Carlo SD of psi)")
     if "cvp_equal12x15" in data:   # reported, not a rule 1 cell
         lab = data["cvp_equal12x15"]["label"]
         print("\ncvp label share equal to today's, per candidate (reported):",
@@ -309,6 +380,8 @@ def main():
         out = {"plans_head": head, "provenance": sorted(metas), "winner": None if win is None else F.CANDIDATES[win],
                "candidates": [{"candidate": F.CANDIDATES[c], "r1_agree": per[c]["r1_agree"], "r1_ident": per[c]["r1_ident"],
                                "r2_fail": per[c]["r2_fail"], "score": per[c]["score"], "width": per[c]["width"],
+                               "two_stage": {f"{k[0]}/{k[1]}": v for k, v in per[c]["two_stage"].items()},
+                               "variant": {f"{k[0]}/{k[1]}": v for k, v in per[c]["variant"].items()},
                                "cells": {f"{k[0]}/{k[1]}": v for k, v in per[c]["cells"].items()}} for c in range(NC)]}
         with open(a.json, "w") as fh:
             json.dump(out, fh, indent=1, default=float)

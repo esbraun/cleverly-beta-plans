@@ -642,3 +642,21 @@ R4-5. **Minor.**
   withheld replicates.
 - The IK source row in section 0 cites ICC 0.5 designs. The plan's use at ICC 0.25 with V3 rather
   than CV2 is a convention, (viii); say so in the table.
+
+### Remediation (plan rev 4.1, 2026-12-07)
+
+The row thread adopted every item. Plan rev 4.1 and the D1 code fold them in before any D1
+replicate; the run guard still refuses a dirty tree, and a smoke of four cells (60 replicates,
+`--smoke --seed-prefix sm41:`) ran `d1.py` and `d1_select.py` end to end.
+
+| finding | disposition | where | what changed |
+| --- | --- | --- | --- |
+| R4-1 (a), per-candidate skip | adopted | plan section 4 rule 2(a); `d1_select.py` (`same`, `SAME_TOL`); declaration, readings 2 | A (cell, estimand) is skipped for a candidate only where its label equals today's and its half-width equals today's to 1e-12 relative in every replicate (both withheld counts as equal). On the smoke, V3tc/Ktest_css@rT and @rL skip floor9; V3ac/Ktest_css@rT does not (V3a differs at row-level equal sizes). |
+| R4-1 (b), skipped readings reported | adopted | `d1_select.py` D1 table ("2a skipped (= today's)"); plan section 4 | The G1 reading is computed and printed; a red one gets an owner row. |
+| R4-1 (c), the finding | adopted | plan sections 4 and 8, item 5 of section 12; declaration, open points | References X151-F3 (`external-review/library-audit-2026-12-06/findings/X151-F3.md`, `a8a76dcd`). |
+| R4-1 (d), registered study | adopted | plan section 8, G0 | Equal-size G0/G1 readings whose label and interval equal the pre-fix ones to 1e-12 are reported with their verdict (owner row under X151-F3 if red) and are not gates. |
+| R4-1, score | adopted | plan rule 3; `d1_select.py`; declaration, reading 4 | A skipped cell adds nothing to the score. |
+| R4-2 | adopted | plan section 4, "The remaining 'none passes' risk" | Library SE ratios 1.074 (`iid` giant0.3 ATE) and 1.070 (`iid` fewlarge ATE); about 0.02 at a true 1.075 and 0.18 at 1.09. Over the 15 piloted R >= 4,000 readings: 0.02 at the pilot's point ratios, about 0.28 with the pilot's own sampling error carried. The section 4 sentence that cited section 8's oracle-based 0.02 is replaced. |
+| R4-3 | adopted | plan section 3 ("A reported variant"), Decisions for Eric item 4, section 12 item 3; `family.variant_label`, `family.VARIANT_OF`; `d1_select.py` variant table; declaration, reading 8 | The `rT` interval labelled `few_cluster_plugin` where the pretest rejects and `floor(Krho_ik + 0.5) < 3`, reported beside the leader and an `rT` winner, never selected. Decision 4 now gives the pilot's coverage and half-width for `rT` and the variant (`re+` giant0.3: `rT` supported 1.00 at 0.989 to 0.992 and 9.8 to 10.2; the variant supported 0.26 to 0.39 at 0.97 and 0.8, the relabelled 61% to 74% covering 1.000 at 13 to 14), states the tension with (E5), notes that the df-below-1 withholding never fires, and recommends the variant's label. |
+| R4-4 | adopted | `d1_select.py` two-stage table; plan (E6), section 4; declaration, reading 8 | Per (cell, estimand): the pretest's rejection share and the coverage of `rT` and of its mode-free counterpart by pretest outcome. (E6) states the real false-rejection rate at giant designs (1% to 3% for the ATE at giant0.3, 2% to 6% for the arm means at giant0.1, 4% to 9% at giant0.3) and that `rT`'s coverage is bounded below by the mode-free candidate's and above by `r`'s. |
+| R4-5 | adopted | plan section 3 (pilot reading), section 0's IK row, convention (viii); `d1_select.py` table note | `rL`'s coverage counts withheld draws (at `re+` giant0.3, 0.383 = the supported 39% covering 0.973 plus the withheld 61%); IK's use at ICC 0.25 with V3 is labelled a convention. Section 3's widths are named half-widths. |
