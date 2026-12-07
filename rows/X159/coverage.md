@@ -115,8 +115,10 @@ except `interactions(..., order=2)`: 4.47 GB at 30 modifiers (466 terms, about 9
 basis) and killed past 14 GB at 70 (2,486 terms). That is
 [X159-F5](../../external-review/library-audit-2026-12-06/findings/X159-F5.md) (major), routed to
 X141. `planned_fits` is exact on every completed cell. Memory guards: not applicable, a point fit
-refuses `max_memory_bytes`. CatBoost cells (R1, R2, threads, default;
-[runner brief](brief-scale-L1.md)) are pending with their runners.
+refuses `max_memory_bytes`. CatBoost EP cells (runner B): R1 overhead 8.6 s on 187 s of learner, threads
+unchanged, R2 at p = 300 21 s; `n_jobs=4` crosses 3 GB at 10.7 designs, which is X150-F8 (X136's);
+the default library timed out in its first fit, recorded for X138. The projection CatBoost cells
+(runner A) are pending.
 
 ## C7 API consistency
 

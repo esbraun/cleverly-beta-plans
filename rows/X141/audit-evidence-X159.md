@@ -26,6 +26,20 @@ Every overhead is under the 2 min line. Every peak is under 3 GB except the two 
 100k (k = 9) is refused before any learner, naming `Sieve.default(..., max_size=...)`: a correct
 refusal, not a finding.
 
+## R1 and R2, EP (L1 CatBoost, n = 100,000; runner B, plans #1467, `rows/X159/scale/ladder-B/`)
+
+| cell | p | wall s | learner s | overhead s | peak GB | above data, designs | fits / planned |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| EP, ep-cate schedule, 5 modifiers, R1 | 100 | 195.1 | 186.5 | 8.6 | 1.53 | 3.04 | 30 / 30 |
+| same, 4 threads per learner | 100 | 192.6 | 184.4 | 8.0 | 1.51 | 2.99 | 30 / 30 |
+| same, `n_jobs=4` | 100 | 163.1 | 159.0 | 4.2 | 3.50 | 10.67 | 30 / 30 |
+| same, R2 | 300 | 407.7 | 386.5 | 21.2 | 3.56 | 2.80 | 30 / 30 |
+| same, default library | 100 | timed out at 5 h, in the first fit | - | - | 1.63 | - | - |
+
+Overheads are 2 to 5% of learner time. The `n_jobs=4` cell crosses 3 GB at 10.7 designs above
+data, which is X150-F8 (`n_jobs=4` holds about 10.5 designs; owner X136), not a new finding. The
+default library is recorded and not judged (audit README, "Learners"; X138 owns its cost).
+
 ## Ladders (L0)
 
 | route | axis | points | overhead s | fitted exponent | peak above data GB |
