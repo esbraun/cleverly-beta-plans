@@ -1,0 +1,12 @@
+case-control cf=False: se^2 4.985478e-04 hand 4.988275e-04 rel -5.6e-04; iid var 4.985478e-04; extra ['design', 'n_cases', 'n_controls', 'n_sets', 'prevalence', 'prevalence_se']
+   prevalence_se=0.01: se^2 4.985587e-04; label experimental vs supported
+case-control cf=True: se^2 5.026371e-04 hand 5.029190e-04 rel -5.6e-04; iid var 5.026371e-04; extra ['design', 'n_cases', 'n_controls', 'n_sets', 'prevalence', 'prevalence_se']
+   prevalence_se=0.01: se^2 5.026487e-04; label experimental vs experimental
+two-phase cf=False declared=True: psi 0.2182 se^2 6.7210e-04 var/n 6.7210e-04; IC off phase two nonzero share 1.00; label supported
+    extra keys: ['basis', 'basis_rank', 'basis_residual', 'bound_share', 'first_pass', 'n', 'n_certain', 'n_phase_two', 'phase_one_r2', 'sampling_bounds', 'sampling_diagnostics', 'sampling_range', 'sampling_route', 'tilt_rank', 'tilt_score', 'tilt_scores', 'tilt_steps', 'tilt_tolerances']
+two-phase cf=False declared=False: psi 0.2165 se^2 6.6352e-04 var/n 6.6352e-04; IC off phase two nonzero share 1.00; label supported
+    extra keys: ['basis', 'basis_rank', 'basis_residual', 'bound_share', 'first_pass', 'n', 'n_certain', 'n_phase_two', 'phase_one_r2', 'sampling_bounds', 'sampling_diagnostics', 'sampling_range', 'sampling_route', 'tilt_rank', 'tilt_score', 'tilt_scores', 'tilt_steps', 'tilt_tolerances']
+two-phase cf=True declared=True: psi 0.2164 se^2 6.7495e-04 var/n 6.7495e-04; IC off phase two nonzero share 1.00; label experimental
+    extra keys: ['basis', 'basis_rank', 'basis_residual', 'bound_share', 'first_pass', 'n', 'n_certain', 'n_phase_two', 'phase_one_r2', 'sampling_bounds', 'sampling_diagnostics', 'sampling_range', 'sampling_route', 'tilt_rank', 'tilt_score', 'tilt_scores', 'tilt_steps', 'tilt_tolerances']
+two-phase cf=True declared=False: psi 0.2151 se^2 6.6885e-04 var/n 6.6885e-04; IC off phase two nonzero share 1.00; label experimental
+    extra keys: ['basis', 'basis_rank', 'basis_residual', 'bound_share', 'first_pass', 'n', 'n_certain', 'n_phase_two', 'phase_one_r2', 'sampling_bounds', 'sampling_diagnostics', 'sampling_range', 'sampling_route', 'tilt_rank', 'tilt_score', 'tilt_scores', 'tilt_steps', 'tilt_tolerances']
