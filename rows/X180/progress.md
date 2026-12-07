@@ -2,15 +2,14 @@
 
 ## Current state
 
-- State: audit not started.
-- Branches: none.
-- Open PRs: none.
+- State: auditing. Claimed 2026-12-07 by thread "Audit result plots (X180)".
+- Branches: plans `claude/project-thread-i52n7v`.
+- Pinned cleverly-tmle commit: main 4e57880a.
 - Running jobs: none.
+- Scratch: /tmp/audit-X180 (delete when the row closes).
 - Open decisions: none.
-- Next step: read the plan and write promises.md.
+- Next step: promises.md (C1), then probes.
 
 ## Log
 
-One dated entry per step, newest last.
-
-- 2026-12-06: row opened (roster approved by Eric).
+- 2026-12-07: row claimed.
