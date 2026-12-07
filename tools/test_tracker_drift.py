@@ -63,7 +63,7 @@ class FakeGitHub:
     """Answers the calls tracker_drift makes, from in-memory tables."""
 
     def __init__(self, repo, branches, dates, ahead, open_prs=(), closed_prs=(), prs=None,
-                 activity=(), unrelated=(), issues=()):
+                 activity=(), unrelated=(), issues=(), subjects=None):
         self.repo = repo
         self.token = None
         self._next = None
@@ -77,6 +77,7 @@ class FakeGitHub:
         self.activity = list(activity)  # (branch, iso)
         self.unrelated = set(unrelated)  # names with no common history with main
         self.issues = list(issues)
+        self.subjects = subjects or {}  # name -> subject lines of its own commits
 
     def call(self, method, path, body=None):
         self._next = None
@@ -97,7 +98,9 @@ class FakeGitHub:
             name = next(n for n, s in self.branches.items() if s == sha)
             if name in self.unrelated:
                 raise urllib.error.HTTPError(path, 404, "No common ancestor", {}, None)
-            return {"status": "ahead" if name in self.ahead_set else "behind"}
+            return {"status": "ahead" if name in self.ahead_set else "behind",
+                    "commits": [{"commit": {"message": m + "\n\nbody X6"}}
+                                for m in self.subjects.get(name, [])]}
         if path.startswith("/pulls/"):
             number = int(path.split("/")[2])
             if number not in self.prs:
@@ -129,12 +132,18 @@ class DriftTests(unittest.TestCase):
         (self.root / "TRACKER.md").write_text(TRACKER, encoding="utf-8")
         (self.root / "rows" / "X6").mkdir(parents=True)
         (self.root / "rows" / "X6" / "progress.md").write_text(
-            "Merged #11. Shards on `claude/x6-shard-1`.", encoding="utf-8")
+            "Merged #11. Shards on `claude/x6-shard-1`. Runners push to `claude/x6-sd-run-<k>`;\n"
+            "the early shards were `claude/x6-a2-shard-1..4`. A template that names no row,\n"
+            "`claude/project-thread-<id>`, protects nothing.", encoding="utf-8")
         (self.root / "tools").mkdir()
         (self.root / "archive").mkdir()
         (self.root / "archive" / "INDEX.md").write_text(
             "| date | id | title | PRs | commit |\n| --- | --- | --- | --- | --- |\n"
             "| 2026-11-15 | X70 | Hazard targeting | #638 | ec9823b |\n", encoding="utf-8")
+        # A closed row's record names its run branch; the checkpoint branch goes with it.
+        (self.root / "archive" / "tracker-history.md").write_text(
+            "| 9 | X70 run | `claude/thread-cc` @ 1234567 | done |\n"
+            "| 8 | X6 first time | `claude/x6-old` | done |\n", encoding="utf-8")
 
     def tearDown(self):
         self.tmp.cleanup()
@@ -163,10 +172,22 @@ class DriftTests(unittest.TestCase):
             td.TMLE,
             branches={"main": "0" * 40, "claude/x6-runs": "aaaaaaa9" + "0" * 32,
                       "claude/x6-shard-1": "1" * 40, "claude/loose": "2" * 40,
-                      "claude/old": "3" * 40, "x70/closed-row-run": "4" * 40},
+                      "claude/old": "3" * 40, "x70/closed-row-run": "4" * 40,
+                      "claude/project-thread-aa-run-1": "5" * 40, "claude/project-thread-bb": "6" * 40,
+                      "claude/x6-sd-run-3": "7" * 40, "claude/x6-a2-shard-2": "8" * 40,
+                      "claude/thread-cc-ckpt": "9" * 40, "claude/x6-shard-1-ckpt": "a" * 40,
+                      "claude/x6-old": "b" * 40},
             dates={"aaaaaaa9" + "0" * 32: iso(30), "1" * 40: iso(30), "2" * 40: iso(30),
-                   "3" * 40: iso(24 * 30), "0" * 40: iso(1), "4" * 40: iso(30)},
-            ahead=["claude/x6-shard-1", "claude/loose", "claude/old", "claude/x6-runs", "x70/closed-row-run"],
+                   "3" * 40: iso(24 * 30), "0" * 40: iso(1), "4" * 40: iso(30), "5" * 40: iso(30),
+                   "6" * 40: iso(30), "7" * 40: iso(30), "8" * 40: iso(30), "9" * 40: iso(30),
+                   "a" * 40: iso(30), "b" * 40: iso(30)},
+            ahead=["claude/x6-shard-1", "claude/loose", "claude/old", "claude/x6-runs", "x70/closed-row-run",
+                   "claude/project-thread-aa-run-1", "claude/project-thread-bb", "claude/x6-sd-run-3",
+                   "claude/x6-a2-shard-2", "claude/thread-cc-ckpt", "claude/x6-shard-1-ckpt",
+                   "claude/x6-old"],
+            # A project-thread branch's row is in its commits' subjects: X70 is closed, X6 open.
+            subjects={"claude/project-thread-aa-run-1": ["X70 shard 1 checkpoint", "X70 done"],
+                      "claude/project-thread-bb": ["X70 probe", "X6 part D probe"]},
             open_prs=[pr(12, "claude/x6-d"), pr(13, "claude/untracked"), pr(14, "claude/fresh", created=1)],
             closed_prs=[pr(10, "claude/x6-a", merged=iso(40), title="X6 part A"),
                         pr(11, "claude/x6-b", merged=iso(40)),
@@ -197,6 +218,9 @@ class DriftTests(unittest.TestCase):
         expected = {
             ("unlanded-plans-work", "`claude/thread-a`"),
             ("unrecorded-branch", "`claude/loose`"),
+            ("unrecorded-branch", "`claude/project-thread-bb`"),
+            # Archived for X6's first run, but X6 is open again: new work there must be named.
+            ("unrecorded-branch", "`claude/x6-old`"),
             ("unlanded-plans-work", "`claude/thread-repushed`"),
             ("unlanded-plans-work", "`claude/thread-orphan`"),
             ("unrecorded-merge", "cleverly-tmle #15"),
@@ -218,6 +242,13 @@ class DriftTests(unittest.TestCase):
         got = self.findings(extra)
         self.assertNotIn(("unrecorded-branch", "`claude/loose`"), got)
         self.assertIn(("unrecorded-merge", "cleverly-tmle #15"), got)
+
+    def test_reopened_row_reads_its_archived_prs(self):
+        index = self.root / "archive" / "INDEX.md"
+        index.write_text(index.read_text(encoding="utf-8")
+                         + "| 2026-11-10 | X6 | earlier parts | #15 | abc1234 |\n", encoding="utf-8")
+        self.assertNotIn(("unrecorded-merge", "cleverly-tmle #15"), self.findings())
+        self.assertIn(15, td.tmle_pr_numbers(td.row_text(self.root, TRACKER, "X6")))
 
     def test_queue_running_limit_is_half(self):
         later = (NOW + dt.timedelta(days=2)).date()  # item 1 last checked 2026-11-27: 3 days
@@ -307,7 +338,112 @@ class PlansGitTests(unittest.TestCase):
         self.assertEqual(g.unlanded("feat", since), ["rows/X6/progress.md"])
         self.assertIsNone(g.unlanded("missing", since))
 
+    def test_main_deleted_or_changed_later(self):
+        self.git("checkout", "-q", "feat")
+        self.write("rows/X6/gone.md", "branch copy")
+        self.write("rows/X6/shared.md", "branch version")
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", "more", "--date=2001-01-01T00:00:00Z")
+        self.git("checkout", "-q", "main")
+        self.write("rows/X6/gone.md", "main copy")
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", "add")
+        self.git("rm", "-q", "rows/X6/gone.md")
+        self.git("commit", "-q", "-m", "delete")
+        self.write("rows/X6/shared.md", "main version, later")
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", "change later")
+        self.git("update-ref", "refs/remotes/origin/main", "main")
+        self.git("update-ref", "refs/remotes/origin/feat", "feat")
+        g = td.PlansGit(self.root, {"X6"})
+        since = dt.datetime(2000, 1, 1, tzinfo=dt.timezone.utc)
+        self.assertEqual(g.unlanded("feat", since), ["rows/X6/progress.md"])
+
+    def test_git_calls_do_not_grow_with_files(self):
+        # One git log per file made the workflow overrun its 10-minute timeout once study
+        # branches carried thousands of files; the calls per branch must stay constant.
+        self.git("checkout", "-q", "feat")
+        for i in range(60):
+            self.write(f"rows/X6/diag/cell{i}.csv", f"{i}")
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", "data")
+        self.git("checkout", "-q", "main")
+        self.write("rows/X6/diag/cell0.csv", "main's")
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", "main data")
+        self.git("update-ref", "refs/remotes/origin/main", "main")
+        self.git("update-ref", "refs/remotes/origin/feat", "feat")
+        g = td.PlansGit(self.root, {"X6"})
+        calls = []
+        real = g.git
+
+        def counted(*args):
+            calls.append(args)
+            return real(*args)
+
+        g.git = counted
+        since = dt.datetime(2000, 1, 1, tzinfo=dt.timezone.utc)
+        paths = g.unlanded("feat", since)
+        self.assertEqual(len(paths), 60)  # progress.md and 59 cells; main changed cell0 later
+        self.assertLessEqual(len(calls), 6)
+
+    def test_named_results_branch(self):
+        """A plans results branch a live file names holds row data on purpose; TRACKER must merge."""
+        for name, extra in (("results", None), ("results-state", "rows/X6/diag/notes.md")):
+            self.git("checkout", "-q", "-b", name, "main")
+            self.write("rows/X6/diag/cell.csv", name)
+            if extra:
+                self.write(extra, "tracker edit")
+            self.git("add", "-A")
+            self.git("commit", "-q", "-m", name)
+            self.git("update-ref", f"refs/remotes/origin/{name}", name)
+        self.git("checkout", "-q", "main")
+        fake = FakeGitHub(td.PLANS, branches={"main": "m" * 40, "results": "r" * 40,
+                                              "results-state": "s" * 40, "feat": "f" * 40},
+                          dates={}, ahead=[])
+        g = td.PlansGit(self.root, {"X6"})
+        now = dt.datetime.now(dt.timezone.utc) + dt.timedelta(days=1)
+        args = (td.Repo(fake), "plans", now, dt.timedelta(hours=6), dt.timedelta(days=14))
+        named = td.branch_findings(*args, {"results", "results-state"}, set(), plans_git=g)
+        self.assertEqual({f.subject for f in named}, {"`results-state`", "`feat`"})
+        self.assertIn("rows/X6/diag/notes.md", next(f.message for f in named if f.subject == "`results-state`"))
+        for path in ("rows/X6/run.sh", "rows/X6/decl.toml", "TRACKER.md"):
+            self.assertIsNone(td.DATA_PATH.match(path))
+        self.assertTrue(td.DATA_PATH.match("rows/X6/diag/cells.parquet"))
+        unnamed = td.branch_findings(*args, set(), set(), plans_git=g)
+        self.assertEqual({f.subject for f in unnamed}, {"`results`", "`results-state`", "`feat`"})
+
+    def test_history_keeps_the_newest_change(self):
+        raw = ("\x00200\n\n:100644 100644 a b M\tp\n:100644 000000 c 0 D\tq\n"
+               "\x00100\n\n:100644 100644 d e M\tp\n:000000 100644 0 c A\tq\n")
+        h = td.History.parse(raw)
+        self.assertEqual(h.touched, {"p": 200, "q": 200})
+        self.assertEqual(h.deleted, {"q"})
+        self.assertEqual(h.blobs, {"b", "e", "c"})
+
+    def test_merge_resolution_counts_on_main(self):
+        # A merge that resolves a conflict changes main without any one parent's commit doing so.
+        self.git("checkout", "-q", "-b", "side", "main")
+        self.write("TRACKER.md", "side")
+        self.git("commit", "-q", "-am", "side")
+        self.git("checkout", "-q", "main")
+        self.write("TRACKER.md", "main")
+        self.git("commit", "-q", "-am", "main")
+        with self.assertRaises(Exception):
+            self.git("merge", "-q", "side")  # it conflicts
+        self.write("TRACKER.md", "resolved")
+        self.git("commit", "-q", "-am", "merge")
+        self.git("update-ref", "refs/remotes/origin/main", "main")
+        g = td.PlansGit(self.root, {"X6"})
+        # Only the merge commit ever wrote the resolved blob.
+        self.assertIn(g.git("rev-parse", "main:TRACKER.md"), g.history("origin/main").blobs)
+
     def test_closed_row_branch_names(self):
+        import branches
+
+        self.assertEqual(branches.expand_range("claude/x6-shard-01..03"),
+                         ["claude/x6-shard-01", "claude/x6-shard-02", "claude/x6-shard-03"])
+        self.assertEqual(branches.expand_range("x6-shard-1..2"), [])  # not a branch: no slash
         self.assertEqual(td.branch_row_ids("fix9/declared-p1"), {"fix9"})
         self.assertEqual(td.branch_row_ids("claude/p1-pr4b"), {"p1"})
         self.assertEqual(td.branch_row_ids("claude/x6-e2-shard-1"), {"x6"})
