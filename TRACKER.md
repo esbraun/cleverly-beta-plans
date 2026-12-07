@@ -58,7 +58,6 @@ rule holds: no margin, law, budget or cell changes to pass a test.
 | 8 | X172-F1 | major: continuous NCO crashes a classifier fit (`findings/X172-F1.md`). Owner: X172 | refusal and control learner merged | none |
 | 9 | X149-F1 | major: a band over clustered estimates built without `cluster=` is too narrow (`findings/X149-F1.md`). Owner: X149 thread | refusal with regression witness merged | none |
 | 9b | X150-F8 | major: `n_jobs=4` peaks at 10.5 designs above input at R1 (`findings/X150-F8.md`). Owner: X136 | X136 fix merged | none |
-| 9c | X168-F6 | major: memory guard ignores `hazard_pooling`, pooled peaks 2.6-4.8x the prediction (`findings/X168-F6.md`). Owner: X168 | pooled count in the guard, test, merged | none |
 | 9d | X168-F5 | major: survival fits hold 13-15 designs, pooled 7-10 GB at R0 (`findings/X168-F5.md`). Owner: X137 | X137 fix merged | none |
 | 10 | X172-F10 | major: NCO in the adjustment set prints a rounding-error z (`findings/X172-F10.md`). Owner: X172 | refusal merged | none |
 
@@ -163,7 +162,7 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 146 | X165 Learned regimens, separable effects, blip projections and the SNMM (adversarial audit, wave 4) | approved 2026-12-06; scope `rows/X165/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 147 | X166 Non-TMLE auxiliaries (adversarial audit, wave 5) | approved 2026-12-06; scope `rows/X166/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 148 | X167 Deep LTMLE and the torch layer (adversarial audit, wave 5) | approved 2026-12-06; scope `rows/X167/scope.md` | none | claim in wave order; read the plan, then promises.md |
-| 149 | X168 Discrete-time survival and competing risks (adversarial audit, wave 1) | audit (thread "Audit discrete-time survival and competing risks"): C1-C5, C7, T9 done at 7fec4e78; C6 L0 done; F4-F6 major (fix table), F1, F2 minor, F3 nit | none | CatBoost cells with a runner; F6, then F4 after X163-F4; minors PR |
+| 149 | X168 Discrete-time survival and competing risks (adversarial audit, wave 1) | audit (thread "Audit discrete-time survival and competing risks"): C1-C5, C7, T9 done at 7fec4e78; C6 L0 done; F6 fixed (#1021); F4, F5 major (fix table), F1, F2 minor, F3 nit | none | CatBoost cells with a runner; F4 after X163-F4; minors PR |
 | 150 | X169 Survival C-TMLE, the risk-curve C-TMLE and SurvivalDRTMLE (adversarial audit, wave 5) | approved 2026-12-06; scope `rows/X169/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 151 | X170 Continuous-time survival and competing risks (adversarial audit, wave 4) | approved 2026-12-06; scope `rows/X170/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 152 | X171 Continuous-time longitudinal TMLE (adversarial audit, wave 5) | approved 2026-12-06; scope `rows/X171/scope.md` | none | claim in wave order; read the plan, then promises.md |
