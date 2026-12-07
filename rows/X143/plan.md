@@ -1,6 +1,6 @@
 # X143 part 1 plan: exact fixes for X175-F2 and X176-F2
 
-Rev 2, 2026-12-07
+Rev 3, 2026-12-07
 
 Comparison plan under the [scaling review procedure](../../external-review/scaling-assessment-2026-11-14/review-procedure.md)
 for the two audit fix-table entries X143 owns first. Both fixes are equivalent implementations:
@@ -123,9 +123,15 @@ target rather than once per covariate.
   equal (`==`). Fixtures: three-arm treatment with a missing treatment and a missing outcome
   (multinomial rows on recorded rows), weighted binary treatment and outcome with a categorical
   block and three covariates, and an unconverged fit (`max_iter=1` in both versions) giving
-  `NONCONVERGENCE_METHOD` on every row. Separation `nan` rows are covered by the existing
+  `NONCONVERGENCE_METHOD` on every row. In the weighted fixture the prediction chunk is set to
+  37 rows, so chunk edges fall inside it. Separation `nan` rows are covered by the existing
   separation tests and the verdict witness above. A single-class target raises `ValueError` in
   both versions (the dense copy's `vstack` of nothing; the new code says so explicitly).
+- Longitudinal, survival-panel and continuous-time replays: a one-off comparison
+  (`rows/X143/evidence/part1/calibration_compare.py`) wrote the calibration tables of the test
+  fixtures, two covariates each, at the baseline and the candidate; the files are byte-identical
+  (`calibration-baseline.json`, `calibration-candidate.json`). In the fast suite these replays
+  carry the call-count guards below, which compare one covariate with two.
 - Work guards (deterministic, no wall clock): patch `linprog` to record each restricted
   programme; at n = 20,000, p = 50 overlap the largest holds under 10% of the pairs; on the
   near-separated law (one flipped label) at most 10 rounds, with at most 15% of the pairs at
@@ -172,10 +178,20 @@ designs:
   dual values. The dual agrees with the primal at noise 1e-7 (ratio 1e-7), so the floor keeps a
   factor 10 margin above the last agreeing case and 100 above the first failing one. An exactly
   collinear design (ratio about 1e-16) also takes the primal route.
-- Certificate after the dual solve: `max|Z'd|` at most 1e-10 relative to
-  `max_j ||Z_j||_1 * max|d|`, and the check loss at the read coefficients equal to the dual
-  objective `y'd` to 1e-10 relative (strong duality). A non-success status, missing dual values
-  or a failed certificate takes the primal route.
+- Certificate after the dual solve: the projection of the dual point `d` on the column space of
+  the column-normalized design must have no entry above 1e-8 times the largest row weight (the
+  scale of the bounds on `d`). A feasible dual point satisfies `Z'd = 0` and has no such
+  component, and the component is what moves the coefficients read from the dual. Plan review 2
+  measured at most 5e-10 on solves that agree with the primal fit and 1.8e-2 to 4.1e-2 on the
+  suboptimal ones, so the certificate rejects them on its own when the floor is bypassed (a
+  residual test scaled by a quantity growing with `m`, and a strong-duality comparison, did
+  not: the infeasibility hides in `beta' Z'd`). A non-success status, missing dual values or a
+  failed certificate takes the primal route.
+
+Equivalence is to the exact optimum of the programme. Where the baseline's primal solve is itself
+inexact (plan review 2: an outcome scaled by 1e-4, where the dual's check loss is 4e-7 lower and
+the fits differ by 8e-4 of sd(y)), the candidate is the more exact one; the witnesses run at unit
+outcome scale, and SH1's outcome has unit scale.
 
 Prototype (Gaussian design, t3 errors, tau = 2/3): coefficients equal scikit-learn's to
 1.6e-14 (2,000 x 100) and 2.1e-14 (8,000 x 100); time 0.28 s vs 1.76 s, 1.26 s vs 23.5 s;
@@ -203,6 +219,8 @@ confirmation needs it.
   predictions within 1e-8; the same law without the pair takes the dual route (nonzero witness).
 - Mutation control: with the certificate forced to fail, the primal route runs and equals
   scikit-learn's coefficients.
+- Certificate on its own: with the floor bypassed, the noise-1e-9 pair takes the primal route at
+  tau 0.2, 0.6 and 2/3, and the design without the pair keeps the dual route.
 - Tied law (outcome on 5 values): the dual route ran, pinball objective within 1e-9 relative.
 - Work guard: patch `linprog` and assert the LP the default candidate passes has `p+1` equality
   rows and no `m x m` block.
@@ -226,9 +244,10 @@ and every candidate's held-out pinball risk per side. Pass, for "study moved: no
 - every estimate and every standard error agrees within 1e-8 absolute;
 - the selected quantile candidate is the same on every side;
 - the smallest relative risk gap `|risk(linear) - risk(boosted)| / risk` over all draws and sides
-  is at least 1e6 times the largest observed drift of a risk between the two runs, so no
-  selection can flip in the unreplayed draws unless a draw's gap is a million times narrower
-  than any replayed one.
+  is at least 1e6 times the largest observed drift of a risk between the two runs. The argument
+  is probabilistic: a flip in an unreplayed draw needs a gap a million times narrower than any
+  of the 200 replayed draws' smallest, so the expected number of flips over the 8,600 unreplayed
+  SH1 draws is of order 1e-5, read from the replayed gaps' distribution.
 
 Otherwise SH is regenerated (its own design review and runner first).
 
