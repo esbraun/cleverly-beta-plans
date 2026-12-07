@@ -1,6 +1,0 @@
-share Lc among observed: 0.7409604519774011
-GLM default OK  {'ey_regimen[always]': 0.6874, 'ey_regimen[never]': 0.6784, 'ate_regimen[always vs never]': 0.0089}
-logistic OK  {'ey_regimen[always]': 0.3932, 'ey_regimen[never]': 0.3962, 'ate_regimen[always vs never]': -0.003}
-SL clf OK  {'ey_regimen[always]': 0.3934, 'ey_regimen[never]': 0.3975, 'ate_regimen[always vs never]': -0.0041}
-SL untasked FAIL AttributeError predict_proba is only available for a classification task
-SL classes_ [0. 1. 2.] mean P col1 0.24989879686532 true share label2 0.7409604519774011

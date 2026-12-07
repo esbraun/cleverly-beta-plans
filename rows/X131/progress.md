@@ -2,13 +2,16 @@
 
 ## Current state
 
-- State: Part A complete (#981, #986, #989, #991, #1000). Parts B and C resumed 2026-12-06. Part B plan (`rows/X131/plan-B.md`): a sample-split studentized regression test of the censored PIT contributions on (arm code, baseline), no censoring model needed. Review 1 (5 majors) remediated in rev 2 (plans #1367); review 2 (`plan-B-review-2.md`, amend then implement, 2 majors) remediated in rev 3 (P0 pilot of INT55c, CINT, CINTc before the declaration; arm coding tested through `local_calibration`). Review 3 (`plan-B-review-3.md`, 0 majors, 4 minors, 4 nits) remediated in rev 4; plan loop closed. Implementation in progress on cleverly-tmle `claude/project-thread-a3gr5k` (d8d3c2fa split test, 0168a98d report and function, 9bf60b86 plot path, b02998b3 arm coding and tests, 6d66ad2c recorded seed and docs subsection, then the study and declaration at 4e179ed7). Part C sources: Brown et al. 2002 (sources-4.md), Czado via archived `rows/X130/sources-local.md` sec. 7 (plans 48ba2db^).
+- State (2026-12-07, updated after Part C declared): Fix-21 (thread "Fix continuous-time censoring fit window", code bec76ed1) fits the continuous-time nuisances on the window up to the last target time; every continuous-time X131 study moved, so all three parts build on it and merge after Fix-21.
+  - Part A second rerun DONE: result 400b5dce on cleverly-tmle `claude/x131a-window` (runner report: no red or defect-suspect gates; primary bias -0.00104, coverage 0.947, SE ratio 0.990). Registered on the branch at 09f2c813: O1-O3 reproduced all 27,000 per-draw records exactly; reading sentences, study page, reference, validation grid updated; registry, design and method-evidence tests, docs_impact (against bec76ed1) and sphinx -W pass. PR body `pr-body-a-window.md`. Next: open the PR once Fix-21 is on main.
+  - Part B rerun RUNNING: brief `brief-b-rerun.md`, pin ef741538 on `claude/x131b-rerun` (built on Part A's branch), two runners, checkpoints `claude/x131b-rerun-ckpt`. Then: register (O1-O3, M1 must reproduce), PR.
+  - Part C DECLARED: pin b07f56f7 on `claude/x131c-declared`; brief `brief-c-declared.md` (three cloud runners, 50,000 keys, about 58 CPU-h, checkpoints `claude/x131c-declared-ckpt`); design check `study-C-window-check.md` remediated (oracle cells at 6,000, drift cells at n 4000/8000, primary on 1,000 P0 keys). Waiting for runners.
 - Thread: "Resume X131 Parts B and C" (cmsg_013CscbJrJhves7imeu355zqMXWbTALDQx337NB4mEGL5p).
-- Branches: plans and cleverly-tmle `claude/project-thread-a3gr5k`.
-- Open PRs: none.
-- Running jobs: Part B declared run (`brief-b-declared.md`, pin 4e179ed7 on cleverly-tmle `claude/x131b-declared`), two cloud runners (shard 1/2, shard 2/2 then merge); checkpoints on `claude/x131b-declared-ckpt`. P0 finished (04e8915f on `claude/x131b-p0-ckpt`).
-- Open decisions: none.
-- Next step: read the declared run from its runners; register (VERDICT_EVIDENCE rows, registry, method-evidence page with the global rate beside the local one, evidence.md, grid); docs review; cleverly-tmle PR, CI, merge. Part C plan rev 4 (`plan-C.md`), loop closed; implementation next; Haslinger et al. 2010 requested from the local research thread.
+- Branches: plans `claude/project-thread-a3gr5k`; cleverly-tmle `claude/x131a-window`, `claude/x131b-on21` (pinned as `claude/x131b-rerun`), `claude/x131c-on21`; old: `claude/x131b-declared`, `claude/x131c`, `claude/ct-window-patch`.
+- Open PRs: plans #1414 (briefs and reviews).
+- Running jobs: Part B runners (two) and Part C runners (three, started 07:28 UTC), cloud.
+- Open decisions: Eric's answer to Fix-21's merge-order card.
+- Next step: open Part A's PR after Fix-21 merges; register B and C as their runners report.
 
 ## Log
 
@@ -81,3 +84,8 @@ One dated entry per step, newest last.
 - 2026-12-06: Part C plan review 1 (`plan-C-review.md`: amend then implement; 1 blocker, 6 majors, 5 minors, 4 nits). Blocker: the path PIT is calibrated for any filtration, so it cannot see an omitted covariate after baseline (review run R1). Rev 2 adds a per-step residual split test for omissions, keeps the path PIT for time-shape and functional-form errors, and adopts every other finding.
 - 2026-12-06: Part C plan review 2 (`plan-C-review-2.md`: amend then implement; 0 blockers, 2 majors, 5 minors, 4 nits); per-step test sized 0.042 to 0.048 and power 1.00 on omitted later covariates; all adopted in rev 3 (window restrictions are visible to the global test; full-history regressors; M3 and M4 controls; oracle cells binding).
 - 2026-12-06: Part C plan review 3 (`plan-C-review-3.md`: amend then implement; 0 blockers, 2 majors, 5 minors, 8 nits; the rev 3 per-step design checked at 0.050 size and 1.000 power); all adopted in rev 4; plan loop closed.
+- 2026-12-07: Part C implemented on cleverly-tmle `claude/x131c` (5 commits from 4e179ed7): path intervals, unit-sum Wald, per-step split test; longitudinal and continuous-time clocks; `censored_pit` and `local_calibration` return dicts keyed by clock on every family. Implementation review started.
+- 2026-12-07: Fix-21 found the continuous-time engines fit nuisances past the last target time; all three parts move to its code (bec76ed1). Part B's pre-fix declared run (all gates pass) kept as a pilot. Part A redesign: knots inside the window, sizes re-searched (f437db05). Part C P0 continuous-time cells rerun on the fixed code.
+- 2026-12-07: Part A second rerun designed, reviewed, pinned (8e4cda89) and running. Part B P0 rerun on windowed fits (same sizes), design check, pinned (ef741538) and running. Part C P0 finished on windowed fits; drift cells moved to larger n; CO2 alarm diagnosed as the oracle draw.
+- 2026-12-07: Part A second rerun merged by its runner (400b5dce, all gates pass). Part C declared at b07f56f7 (`claude/x131c-declared`) after the post-window design check (`study-C-window-check.md`); brief `brief-c-declared.md` for three cloud runners.
+- 2026-12-07: Part A registered on `claude/x131a-window` (09f2c813); Part C's three runners started (same lock versions).
