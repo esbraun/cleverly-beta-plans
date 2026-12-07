@@ -58,11 +58,7 @@ rule holds: no margin, law, budget or cell changes to pass a test.
 | 1e | X156-F8 | blocker: `Scale`, `Piecewise` and declared `ModifiedPolicy` read `supported` on T-point-shift-learned-density (and T21), whose evidence covers only additive shifts ([finding](external-review/library-audit-2026-12-06/findings/X156-F8.md)). Owner: X182 | per-row policy-form record and a group-A condition merged, with a witness | none |
 | 2b | X156-F6 | major: a classifier outcome learner on a few-valued continuous outcome is read through `predict()` (class labels); with a wrong ratio the estimate is about 9 SE off and reads experimental ([finding](external-review/library-audit-2026-12-06/findings/X156-F6.md)). Owner: X150 (branch `claude/x150-classifier-outcome`) | refusal before any learner, merged with tests | none |
 | 4b | X156-F1 | major: a one-policy `ModifiedTreatmentPolicyEffect` (and X157-F1's one-tilt `IncrementalEffect`) runs every fit and returns no estimate, then `summary()` raises ([finding](external-review/library-audit-2026-12-06/findings/X156-F1.md)). Owner: X156 | cleverly-tmle #1034 merged | none |
-| 1h | X159-F1 | blocker: the EP learner's `supported` label ignores the outcome type its studies measured ([finding](external-review/library-audit-2026-12-06/findings/X159-F1.md)). Owner: X159 thread, cleverly-tmle #1027 | merged with label witnesses; the outcome types return to `supported` only through the `ep-outcome-types` study (thread "Build EP outcome-type study (X159)") | X182-F5 (#1010) |
-| 1f | X159-F3 | blocker: any declared EP schedule reads `supported`, a constant or zero one included ([finding](external-review/library-audit-2026-12-06/findings/X159-F3.md)). Owner: X159 thread | size below 1 refused, only the measured schedule reads `supported`, witnesses, merged | X159-F1 |
-| 1g | X159-F4 | blocker: a modifier named like a generated term (`a:b`) silently drops a projection coefficient, and on a binary outcome the survivor reads `supported` ([finding](external-review/library-audit-2026-12-06/findings/X159-F4.md)). Owner: X159, minors PR #1036 | duplicate term names refused before any learner, merged | none |
 | 9e | X159-F5 | major: a projection on `interactions(..., order=2)` of 30 modifiers peaks at 4.47 GB at R0 (about 9 copies of its 466-term basis); 70 modifiers passes 14 GB and is killed ([finding](external-review/library-audit-2026-12-06/findings/X159-F5.md)). Owner: X141 (wide dictionaries) | R0 peak under 3 GB, or under 8 basis copies, at 30 and 70 modifiers, merged | none |
-| 9f | X159-F6 | major: a repeated projection whose SE is withheld (DR-TMLE, estimated mechanism, `repeats=2`) raises on `to_frame()` and `summary()` ([finding](external-review/library-audit-2026-12-06/findings/X159-F6.md)). Owner: X159, minors PR #1036 | the frame and summary report the fit, merged | none |
 | 4 | X147-F2 | major: C-TMLE listed for RR, OR and EY crashes at its default `selection_estimand` (`findings/X147-F2.md`) | fix merged (same thread as X147-F1) | none |
 | 5 | X151-F11 | major: `keep_learners` crashes designs, X151; fixed (#1024) | tests, merged | none |
 | 6 | X146-F9 | major, X166 (X146-F1-3, F8 merged) | merged, tests | none |
@@ -216,16 +212,6 @@ this line in the same plans PR.
 Newest last. One dated line per event of an open row; lines of closed rows move to the archive, and open rows' lines older than five days move there when TRACKER nears its byte budget.
 
 
-- 2026-12-03 04:2x: X132 picked up by thread "Deliver roadmap row X132" (nzzhpp); Part A plan rev 1 in progress.
-- 2026-12-03 08:5x: X136 to X143 claimed (rows 117 to 124) by cloud thread "Review scalability to a million rows" for Eric's wide-feature (1M rows x hundreds of features) scaling review; Eric calls them priority. Detail follows in the next plans PR.
-- 2026-12-03 09:xx: scaling review delivered (thread "Review scalability to a million rows"): findings, clean passes and area reports in `external-review/scaling-review-2026-12-03/`; X136 to X143 scoped (`rows/<ID>/scope.md`) and ranked S1 to S8 in the new priority section "Scaling at wide p"; unowned, ready for threads.
-- 2026-12-03 13:xx: X132 Part A plan closed (rev 8), code and implementation reviews done; P0 pilot brief sent to a cloud runner.
-- 2026-12-04 02:1x: X144 (opt-in double cross-fitting for point TMLE) opened as row 125 from the assessment of McGrath and Mukherjee (arXiv 2212.14857v4); Eric chose to queue it until the no-new-rows pause lifts.
-- 2026-12-06 20:2x: X131 Parts B and C resumed after the pause lifted (thread "Resume X131 Parts B and C"); Part B plan rev 1.
-- 2026-12-06 20:xx: adversarial library audit planned (thread "Plan adversarial library audit rows", Eric 19:59Z): IDs X145 to X183 and row order 126 to 164 reserved (plan rev 8 after reviews 1 to 8); plan in `external-review/library-audit-2026-12-06/`; rows join Open rows after Eric approves the roster.
-- 2026-12-06 21:5x: Eric approved the audit roster ("Approve, audits first"); X145 to X183 open as rows 126 to 164 with `rows/<ID>/scope.md`; X136 to X143 next steps point at the audit's evidence.
-- 2026-12-07 03:xx: X136 claimed; Part A (X150-F8) plan rev 1.
-- 2026-12-07 04:4x: RELEASE-0.2.11 opened as row 165 (Eric 04:19Z); plan rev 2.
 - 2026-12-07 09:3x: X159 claimed (thread "Audit conditional effects and EP learner (X159)").
 - 2026-12-07 09:3x: X177 claimed (thread "Audit positivity, truncation and balance (X177)").
 - 2026-12-07 09:3x: X175 claimed by thread "Audit omitted-variable sensitivity (X175)"; audit started.
