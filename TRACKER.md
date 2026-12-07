@@ -23,6 +23,7 @@ below take the audit's 100k x 100 evidence per chokepoint (plan section 7).
 
 | wave | rows |
 | ---: | --- |
+| 1 | X147 study API and data, X148 results and saved artifacts, X149 inference, X150 point TMLE, X163 LTMLE, X168 discrete survival, X172 refutation (row-set and noise), X182 catalog and label cross-check |
 | 2 | X156 MTPs and densities, X158 dose-response and MSM, X159 EP learner, X175 omitted-variable sensitivity, X176 sensitivity bounds, X177 positivity and balance, X178 diagnostics, X180 result plots, X181 diagnostic plots |
 | 3 | X151 sampling designs, X152 estimand extensions, X153 C-TMLE and DR-TMLE, X154 adaptive TMLE, X155 Riesz, X157 incremental, X160 targeting curves and ranking |
 | 4 | X161 learned rules, X162 mediation, X164 SDR, X165 learned regimens and blips, X170 continuous-time survival, X173 generated refutations, X179 nuisance validation tools, X183 datasets |
