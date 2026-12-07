@@ -105,4 +105,7 @@ Summary for X137: [`rows/X137/audit-evidence-X157.md`](../X137/audit-evidence-X1
 
 ## Tutorials
 
-Pending: `schedules-and-intensity.ipynb`, `weekly-outcomes.ipynb`.
+| tutorial | verdict | evidence |
+| --- | --- | --- |
+| `schedules-and-intensity.ipynb` (three-arm tilts, ratio 2) | pass: every cell reproduces its stored output at main `bcaa3232`; the stated estimates sit beside the simulated truth the notebook prints | `scripts/execute_notebook.py --check` |
+| `weekly-outcomes.ipynb` | pass: every cell reproduces its stored output | same |
