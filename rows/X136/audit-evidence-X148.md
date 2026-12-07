@@ -24,7 +24,7 @@ take seconds. At 1M x 500 the file extrapolates linearly to about 2 frames, matc
 8.2 GB; the confirmation at that size stays X136's step 1.
 
 Corroboration from X146 (12-06, cell X146-R1-keep, plans branch `claude/x146-r1-runner`,
-`rows/X146/scale/R1-table.md`): a point TMLE with CatBoost and kept learners at n = 100,000 and
+`rows/X138/X146-scale/R1-table.md`): a point TMLE with CatBoost and kept learners at n = 100,000 and
 p = 100 with categorical columns (355 encoded columns) pickles to 369 MB, about 1.3 times the
 encoded float design (284 MB). Kept learners are a small share (2.5 MB for 20 CatBoost models at
 n = 5,000). This agrees with the reading above: the saved size scales with the stored design and

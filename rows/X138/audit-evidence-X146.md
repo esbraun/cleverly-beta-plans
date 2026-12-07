@@ -5,9 +5,9 @@ Scale cells of audit row X146 (plan section 4), run with the X145 harness agains
 columns; p = 300 gives about 1,065), 10 outer folds, 20 nuisance fits per estimate. Wall and
 overhead are warm medians of 3 repeats unless the row says otherwise. Overhead is wall time
 with no learner call running. Tables and specs:
-[R1](../X146/scale/R1-table.md), [threads](../X146/scale/threads-table.md),
-[R0 and R2](../X146/scale/R0-R2-table.md), [Super Learner pilot](../X146/scale/sl-pilot.md),
-[specs](../X146/scale/specs/), [route](../X146/probes/scale_routes.py).
+[R1](X146-scale/R1-table.md), [threads](X146-scale/threads-table.md),
+[R0 and R2](X146-scale/R0-R2-table.md), [Super Learner pilot](X146-scale/sl-pilot.md),
+[specs](X146-scale/specs/), [route](X146-scale/scale_routes.py).
 
 ## Verdicts against the plan's thresholds
 
@@ -38,7 +38,7 @@ before its fit (440 candidate fits, below).
   1.5 GB), four jobs save at most 17% of the wall time and more than double peak memory. The
   plan's verdict cells run with `n_jobs=1`, so these are read as information, not a memory
   finding. The growth is four concurrent learners, four worker processes' imports and 0.57 GB
-  of joblib memmaps (`/dev/shm`), per the [records](../X146/scale/records/). The CatBoost model
+  of joblib memmaps (`/dev/shm`), per the [records](X146-scale/records/). The CatBoost model
   alone peaks at about 1.1 designs above its input at this size (a bare fit, 90,000 x 355).
   Oversubscription costs no time here, so finding X146-F4 stays a documentation fix
   (cleverly-tmle #1018).

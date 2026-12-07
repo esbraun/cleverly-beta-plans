@@ -1,1 +1,0 @@
-{"cell_id": "X146-R0-bigcat", "route": "../../rows/X146/probes/scale_routes.py:build", "data": {"family": "point", "n": 100000, "p": 100, "outcome": "binary", "big_category": true}, "learner": "L0", "repeats": 3, "route_options": {"learner": "cell"}, "wall_budget_s": 10800}
