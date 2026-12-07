@@ -46,3 +46,10 @@ plumbing, `PlannedFits.peak_bytes`, `check_memory_budget(alternative=)`) and
 Verdict: the guard does what X154-F1 asked (counts the encoded width, runs before any
 learner, names a cheaper choice, takes `max_memory_bytes`, reported by `planned_fits`).
 Fix 1 before merge; 2 and 3 are optional.
+
+## Follow-up (72027013)
+
+X141 fixed all three: `WorkingBasis` is exported as `cleverly.WorkingBasis` with an API entry
+and a docstring example, and the refusal names it; sizes print in GiB above 1 GiB; the additive
+basis is fitted only when the check refuses. Checked the export and the refusal text on the
+branch. Item 4 is now X141's F2 acceptance work (10k and 100k x 100 additive cells).
