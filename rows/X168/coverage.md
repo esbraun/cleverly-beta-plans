@@ -62,7 +62,7 @@ Exact checks hold to numerical tolerance; asymptotic ones use the plan's smoke a
 | `eliminate=`, `DRTMLEMethod` scope refusals (competing causes, three arms, restricted means) | pass: p08 |
 | input refusals | pass: p02 |
 | composition fuzzer output for this surface | pending: X145 |
-| warning counts on the reference workload | pending: C6 cells |
+| warning counts on the reference workload | pass: zero warnings on CatBoost fits, iterated mean and hazard, cross-fitted and in sample (p21; n 5,000, 8 intervals, 22 covariates) |
 
 ## C5 Support-label honesty
 
@@ -71,7 +71,7 @@ Exact checks hold to numerical tolerance; asymptotic ones use the plan's smoke a
 | labels follow the rows on the probed fits | pass: in-sample and cross-fitted, iterated mean and hazard, one and two causes (p01, p02, p05, p11). Note: the documented default (cross-fitted, four grid times) reads experimental because G17 registers five nodes; an in-sample fit with administrative censoring only reads experimental ("differing on missing") while the censored fit reads `supported`. Both under-claim, so neither is a finding |
 | label under a positivity failure | X163-F4 (iterated mean), X168-F4 (hazard) |
 | X145's automated cross-check | pending: X145 and X182 |
-| B2 path with CatBoost | pending: C6 cells (CatBoost is not in the audit venv yet) |
+| B2 path with CatBoost | pass: in-sample CatBoost fits read `experimental` and the summary says so (p21); cross-fitted ones also read `experimental` here, an under-claim from the node count (G17 registers five nodes) |
 
 ## C6 Scale
 
@@ -92,7 +92,7 @@ L0 ladders and pooled cells done in-thread; CatBoost cells (R1, R2, threads, def
 | threads | `thread_limit(4)` 3,600 s, the same as the default; `n_jobs=4` with single-threaded CatBoost 3,922 s and 2.72 GB, no gain over serial. Information for X136 ([evidence](../X136/audit-evidence-X168.md)) |
 | default learners | timed out at 5 h with no fit finished; recorded, not judged (X138's: [evidence](../X138/audit-evidence-X168.md)) |
 | two causes at scale | n/a: the harness family has one cause; two causes are checked exactly at small n (p05, p09, p12) |
-| `SurvivalDRTMLE` at R0 | pending: runner follow-up (its guard is off by design) |
+| `SurvivalDRTMLE` at R0 and ladders | overhead passes: 316.6 s at R0 against about 818 s (hazard one step's R1 learner time for the same 400 fits), n exponent 0.99, p 0.31. Memory: 20.4 designs above data at R0, about 15 GB extrapolated at 1M x 100, unguarded: X168-F7 (draft, in review). `planned_fits` equals counted fits (400) |
 
 ## C7 API consistency
 

@@ -2,7 +2,8 @@
 
 n 30,000, 20 intervals, W1, W2 and 98 extra normal columns, logistic learners, cross-fitted
 (default folds). tracemalloc peak of the whole fit, and per phase (the bytes live at its start and
-its own peak above them): the mechanism fit, ``fit_hazards`` and ``run_drift``.
+its own peak above them): the mechanism fit, ``fit_hazards`` and ``run_drift``, and inside it
+``paper_view`` and ``target_drift`` (one per arm, and per arm and horizon).
 Usage: p22_drift_memory.py
 """
 import functools, gc, time, tracemalloc, warnings
@@ -47,10 +48,11 @@ def wrap(name, owner, attr):
 wrap("mechanism", LTMLE, "_fit_mechanism")
 wrap("fit_hazards", D, "fit_hazards")
 wrap("run_drift", D, "run_drift")
+wrap("  paper_view", D, "paper_view")
+wrap("  target_drift", D, "target_drift")
 design_mb = n * (P + 3) * 8 / 1e6
 print(f"design n x {P + 3} float64: {design_mb:.1f} MB")
-for label, kw in (("hazard LTMLE", dict(outcome_learner=LR, survival_model="hazard", targeting="one_step")),
-                  ("SurvivalDRTMLE", dict(outcome_learner=LR, method=DRTMLEMethod()))):
+for label, kw in (("SurvivalDRTMLE", dict(outcome_learner=LR, method=DRTMLEMethod())),):
     phases.clear()
     study = CausalStudy(frame, design=design)
     gc.collect()
