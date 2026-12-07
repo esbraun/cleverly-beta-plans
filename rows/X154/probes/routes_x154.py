@@ -6,7 +6,9 @@ audit folder) or by absolute path.
 ``atmle`` options: ``population`` ("pooled" default, or "trial"), ``form`` ("cv" default, or
 "pooled"), ``trial_share`` (0.5), ``external_treated`` (None keeps the law's A on external rows;
 0.0 makes them controls only), ``n_folds`` (5, the method default), ``outcome`` binary or not is
-read from the frame.
+read from the frame. ``working_basis`` "additive" passes ``WorkingBasis(interactions=False)``
+(the alternative the memory guard names; the class is private, so it is imported from
+``cleverly.estimators._working_basis``).
 
 ``adaptive_iptw`` options: ``estimand`` ("ate"), ``cross_fit`` (True), ``form`` ("targeted").
 The reduced regression is the cell's regression learner unless ``reduced`` is "spline" (a
@@ -47,11 +49,16 @@ def atmle(ctx: Context) -> Workload:
                                             adjustment=d["adjustment"], source="S")
     study = cleverly.CausalStudy(frame, design=design)
     effect = study.identify(cleverly.TrialATE(population=opts.get("population", "pooled")))
+    extra: dict[str, Any] = {}
+    if opts.get("working_basis") == "additive":
+        from cleverly.estimators._working_basis import WorkingBasis
+        extra["working_basis"] = WorkingBasis(interactions=False)
     method = AdaptiveTMLEMethod(
         models=ModelSpec(outcome_learner=ctx.outcome_learner(binary),
                          treatment_learner=ctx.treatment_learner()),
         cross_fitting=CrossFitting(n_folds=int(opts.get("n_folds", 5))),
         form=opts.get("form", "cv"),
+        **extra,
     ).with_overrides(random_state=ctx.random_state)
     return Workload(plan=lambda: effect.planned_fits(method), fit=lambda: effect.estimate(method),
                     report=_report)
