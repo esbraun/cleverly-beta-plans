@@ -1,6 +1,6 @@
 # X136 plan: parallel nuisance fits memory, covariate copies, preflight and saved size
 
-Rev 5, 2026-12-07. Base: cleverly-tmle main `b6eec15a`. Harness: plans `3a6d3ab`
+Rev 6, 2026-12-07 (section 11, Part B1, base main `6afcef0f`). Base of rev 5: cleverly-tmle main `b6eec15a`. Harness: plans `3a6d3ab`
 (`external-review/library-audit-2026-12-06/harness`).
 
 This row is a scaling row. It changes no estimand, influence curve or remainder; every fix in
@@ -296,6 +296,94 @@ global; a worker ignoring the handed value; a thread task applying pools without
 `ContextVar`; the token not reset; `set_thread_limit` as `ContextVar.set`; torch reading the
 global; a refit outside the setting; forest predict at the fit's `n_jobs`; an estimator entering
 `None` as a block.
+
+## 11. Part B1: the two copies every point fit makes (rev 6; base main `6afcef0f`)
+
+Part B is split. B1 (this section) is the two exact fixes the assessment found to set the peak of
+an ordinary point fit; B2 (memory preflight A4, mediation's per-fold full predictions, exposure
+ranking's kept data, `to_frame` per tuned-policy fit, and the LTMLE `n_jobs` part of X163-F9) is
+assessed and planned after B1 merges.
+
+### 11.1 What was measured
+
+Probe `/tmp/x136b/probe.py` (scratch): X145 harness data, point law, binary outcome, n = 100,000,
+p = 100 (355 encoded columns, one design = 284.8 MB, frame 59 MB), L0 learners, `n_jobs=1`,
+cross-fitted ATE, tracemalloc per stage; a watcher thread snapshots the traced heap at the fit's
+peak.
+
+| stage | peak (designs) | kept after (designs) | what sets the peak |
+| --- | ---: | ---: | --- |
+| `CausalStudy(frame, design)` | 2.13 | 1.01 | `_encode_covariates`' `np.hstack` (1) and `check_covariates`' `matrix[:, keep]` (1), held at once |
+| `effect.estimate(method)` (cold, warm) | 2.04, 2.03 | 0.05 | `provenance.data_fingerprint`: `fingerprint_array` makes `np.ascontiguousarray(covariates)` (1) and then `.tobytes()` of it (1) |
+
+Why each copy exists:
+
+1. **Fingerprint (the whole peak of the fit).** `CausalData.covariates` is Fortran-ordered: it is
+   the result of `matrix[:, keep]`, and numpy returns a boolean column selection in Fortran order
+   (checked for C and F inputs, with and without a dropped column). `fingerprint_array`
+   (`provenance.py:55-71`) makes it C-contiguous, a full copy, then `.tobytes()`, a second one.
+   The point fit's own working set at `n_jobs=1` is one training gather (0.93 designs, section 1),
+   so the digest sets the fit's peak at twice that. It runs once per fit
+   (`provenance.record`, `provenance.py:494`) and per checkpoint.
+2. **Covariates at construction.** `_encode_covariates` (`causal_data.py:3140`) builds the
+   numeric block with `np.column_stack` (`utils/frames.py:234`), the indicator blocks, then
+   `np.hstack` of all of them; `check_covariates` (`validate.py:725`) then copies the whole
+   matrix with `matrix[:, keep]` even when nothing is dropped. This is a construction transient
+   (the data hold one design afterwards), but it is the largest allocation of a study's life when
+   the fit's own peak is lower.
+
+### 11.2 Code
+
+- **B1.1 `fingerprint_array` streams.** Same digest, byte for byte: shape and dtype as now; for a
+  numeric, boolean or datetime array (`dtype.kind in "biufcmM"`), a C-contiguous array is hashed
+  through `memoryview` (no copy), and any other layout is hashed in blocks of rows
+  (`np.ascontiguousarray(values[i:i + b])`, `b` set so a block is about 8 MB). The concatenated
+  block bytes are exactly the C-order bytes `values.tobytes()` gives, so every cache key, study
+  provenance hash and saved fingerprint is unchanged. Other kinds (strings, objects; only small
+  label arrays reach here) keep `tobytes()`. 0-d arrays and arrays with a zero-length axis take
+  the old path.
+- **B1.2 Covariates built once, in their final layout.** `_encode_covariates` allocates one
+  `np.empty((n, width), order="F")` and writes the numeric columns (one `column_array` at a time)
+  and each indicator block into it, in the order and names it produces today.
+  `check_covariates` gains a keyword `owned: bool = False`; when `owned` is true, nothing is
+  dropped and the matrix is already Fortran-contiguous float, it returns the matrix itself.
+  Otherwise it returns `matrix[:, keep]` as today. Only `_encode_covariates`' caller passes
+  `owned=True`, so an array a user passes in is still copied (no aliasing: a user who later
+  writes to their array does not change the data). The result is the same values in the same
+  Fortran layout as today, so every learner sees identical bytes.
+
+Expected: the study's construction peak from 2.13 to about 1.05 designs, and the fit's peak at
+`n_jobs=1` from 2.03 to about 0.95 (the training gather), on this cell. Every route that builds
+`CausalData` from a frame gains the first; every fit that records provenance gains the second
+(longitudinal and survival fingerprints go through the same function).
+
+### 11.3 Tests (new `tests/unit/test_copy_free_construction.py`, library tier)
+
+- Digest equality: `fingerprint_array` against a reference copy of the old implementation (kept
+  in the test) on C, F, sliced (non-contiguous), 1-D, 0-d, empty, boolean, int, datetime and
+  string arrays, several arrays and `None` in one call, and a block boundary that falls mid-array
+  (a size just above and below one block). A mutation witness: hashing the F array's bytes in
+  Fortran order must give a different digest (so the test can see a layout slip).
+- Copy bound: tracemalloc peak of `fingerprint_array` on a 20,000 x 300 Fortran array stays below
+  0.1 of its size (main reads 2.0).
+- Construction: on a frame with numeric, boolean and categorical columns (one constant, one
+  duplicated, and a version with neither), `CausalData`'s covariates, names, encodings, dropped
+  names and twins equal main's (values `array_equal` with signed zeros compared by bytes, and
+  `flags.f_contiguous` true); the construction peak stays under 1.3 designs on a 20,000 x 300
+  frame with nothing dropped (main reads about 2.1).
+- No aliasing: `check_covariates` on a user float array (C and F) returns a new array; writing to
+  the input afterwards leaves the result unchanged.
+- The existing provenance and serialization tests (`test_provenance*.py`,
+  `test_serialization.py`), `test_causal_data*.py` and `test_validate*.py` run unchanged.
+
+### 11.4 Studies, docs
+
+No study moves: every digest and every covariate byte is unchanged, so results, cache keys and
+recorded provenance are bit for bit main's ("Study moved: none"). Docs: the
+`run-time-and-memory.md` memory paragraph names the per-fit peak where it states one; the
+architecture invariant that `fingerprint_array` digests the C-order bytes is stated in its
+docstring. The harness reading on section 1's R0 cell (L0, `n_jobs=1`) before and after goes in
+the PR body.
 
 ## 9. Open questions
 
