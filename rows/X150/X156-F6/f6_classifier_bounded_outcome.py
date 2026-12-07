@@ -1,4 +1,4 @@
-import sys, os, warnings; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "probes")); warnings.simplefilter("ignore")
+import sys, os, warnings; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); warnings.simplefilter("ignore")
 import numpy as np, _law as L
 from cleverly import CausalStudy, ModifiedTreatmentPolicyEffect as MTPE
 from cleverly.interventions import Shift

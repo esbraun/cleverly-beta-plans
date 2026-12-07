@@ -5,7 +5,7 @@ classifier read through predict()), treatment learner DummyClassifier(strategy="
 Compare with the binary outcome (predict_proba path) times 0.4, and with the truth times 0.4.
 """
 import sys, os, warnings
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "probes"))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 warnings.simplefilter("ignore")
 import _law as L
 from cleverly import CausalStudy, ModifiedTreatmentPolicyEffect as MTPE
