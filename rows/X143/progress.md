@@ -2,9 +2,7 @@
 
 ## Current state
 
-- Part 1 (X175-F2 blocker, X176-F2 major): done on cleverly-tmle `claude/project-thread-1qxgmk`
-  @ 50e0494d, PR #1048, all reviews clean; waits on green CI (Actions queued), then merge.
-  Evidence `evidence/part1/acceptance/README.md`. Plans PR #1442 (this branch) merges with it.
+- Part 1 (X175-F2 blocker, X176-F2 major): MERGED, cleverly-tmle #1048 (c62e7d2d) and plans #1442. Evidence `evidence/part1/acceptance/README.md`.
 - Part 2 (X181-F4 major, balance over time at 100k): code on cleverly-tmle `claude/x143-part2`
   @ 590cdf76, built on X177's #1046 (`c2677cb7`). Every table value bitwise (frozen oracle,
   `tests/unit/test_balance_time_scale.py`). Plan rev 7 (`plan-part2.md`), reviews 1-6 answered;
