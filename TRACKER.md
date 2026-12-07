@@ -63,6 +63,7 @@ rule holds: no margin, law, budget or cell changes to pass a test.
 | 9d | X168-F5 | major: survival fits hold 13-15 designs, pooled 7-10 GB at R0 (`findings/X168-F5.md`). Owner: X137 | X137 part 1 merged with residuals (a), (b), (c) recorded in X168-F5's disposition; F5 closes when part 2 settles (a) and (c) and the cross-fitted pooled 1M cell meets the amended line (b) | none |
 | 10 | X172-F10 | major: NCO in the adjustment set prints a rounding-error z (`findings/X172-F10.md`). Owner: X172 | refusal merged | none |
 | 11 | X148-F7 | major: clustered fold-evaluated `covariance()`/`contrast()` disagree with the reported variance (`findings/X148-F7.md`). Owner: X148 | #1025 merged | none |
+| 11c | X177-F4 | major: point `covariate_balance` redraws cost 2x-16x their stated work (6 B n m at 2e9/s); default calls take 60-105 s on one thread, about 700 s at small m near the large-call switch ([finding](external-review/library-audit-2026-12-06/findings/X177-F4.md)). Owner: X177 thread ([plan](rows/X177/fixes/F4/plan.md)) | faster per-arm GEMM pass (result-neutral, E1 witness) and an honest work count, merged; study moved: none expected | none |
 
 Not scheduled as fix work: owners whose reading finds no defect and whose interval errs wide or
 already reads experimental or refused. They close only when their study regenerates for another
@@ -173,7 +174,7 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 155 | X174 Refutation: longitudinal and survival structural tests (adversarial audit, wave 5) | approved 2026-12-06; scope `rows/X174/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 156 | X175 Omitted-variable sensitivity and simulated confounding (adversarial audit, wave 2) | auditing (thread "Audit omitted-variable sensitivity (X175)"); scope `rows/X175/scope.md` | none | promises.md (C1), then probes and findings |
 | 157 | X176 Sensitivity bounds (adversarial audit, wave 2) | approved 2026-12-06; scope `rows/X176/scope.md` | none | claim in wave order; read the plan, then promises.md |
-| 158 | X177 Positivity, truncation and balance (adversarial audit, wave 2) | auditing (thread "Audit positivity, truncation and balance (X177)"); scope `rows/X177/scope.md` | none | promises.md, then probes |
+| 158 | X177 Positivity, truncation and balance (adversarial audit, wave 2) | fixing (thread "Audit positivity, truncation and balance (X177)"); findings X177-F1 to F6 (F4 major, fix table 11c; the rest minor); scale evidence in `rows/X143/audit-evidence-X177.md` | none | F4 plan review, then the F4 PR and the minors PR (F1, F2, F3, F5, F6) |
 | 159 | X178 Diagnostics core (adversarial audit, wave 2) | approved 2026-12-06; scope `rows/X178/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 160 | X179 Nuisance validation tools (adversarial audit, wave 4) | approved 2026-12-06; scope `rows/X179/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 161 | X180 Plots: result displays (adversarial audit, wave 2) | fixing (thread "Audit result plots (X180)"); audit done, findings review 1 clean; X180-F1 to F6 minor, F7 nit, all in the minors PR (cleverly-tmle `claude/x180-minors`) | none | implementation review, open and merge the minors PR, close the row |
@@ -219,3 +220,4 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-12-07 09:3x: X175 claimed by thread "Audit omitted-variable sensitivity (X175)"; audit started.
 - 2026-12-07 09:3x: X158 claimed (thread "Audit dose-response curves (X158)").
 - 2026-12-07 10:4x: X158-F1 (blocker, T16.dose_identity label) and X158-F2 (major, continuous-dose MSM estimand) filed.
+- 2026-12-07 10:2x: X177 audit phase done (findings review 1, remediation); F4 major joins the fix table (11c); minors F1, F2, F3, F5, F6.
