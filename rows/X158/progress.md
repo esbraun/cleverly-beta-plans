@@ -2,17 +2,19 @@
 
 ## Current state
 
-- State: audit plus fixes. F1 label fix on cleverly-tmle `claude/x158-f1` (implementation review running). F2 plan Rev 1 at `fixes/F2/plan.md` (plan review running). Scale ladder L0 n = 10k/30k/100k, p = 100 running in scratch.
-- Branches: plans `claude/project-thread-jed2q1`; cleverly-tmle `claude/project-thread-jed2q1` (no code during the audit).
-- Pinned cleverly-tmle commit: main 4e57880a.
-- Open PRs: the plans PR of this step (F2 plan).
-- Running jobs: F2 part A plan review (round 4), A1 design review 2, L0 scale ladder (/tmp/audit-X158/cells).
-- Scratch: /tmp/audit-X158 (delete when the row closes).
+- State: fixing. F1 label fix is cleverly-tmle #1030 (CI queued; merge when green, merge commit). F2 part A implemented on cleverly-tmle `claude/x158-f2` (integral rule, shift check, memory guard with `TMLE(max_memory_bytes=)`, density-edge check, 31 new tests in `tests/unit/test_continuous_msm_integral.py`, docs); its PR waits on the regenerated study cells. F2 study declaration `fixes/F2/study.md` Rev 1.
+- Branches: plans `claude/x158-f2-plan` (PR #1440, CI queued); cleverly-tmle `claude/x158-f1` (#1030), `claude/x158-f2`.
+- Pinned cleverly-tmle commit for the audit: main 4e57880a.
+- Running jobs: F2 implementation review, F2 study design review 1, A1 design review 4 (all subagents of this thread).
+- Known red on `claude/x158-f2`: `test_method_evidence.py::TestPropertyTruthsAreTheDeclaredLawsOwn[canonical-stratified-incremental-msm]` (committed continuous_logit truths) until the declared regeneration.
+- Scratch: /tmp/audit-X158 (delete when the row closes). The L0 scale cell n = 10k ran loaded; rerun quietly.
 - Open decisions: none.
-- Alarm A1 (not a finding until a declared study confirms it): dose-curve pairs at dose 4 read `supported` (sample Kish about 76) but cover 0.82-0.84, SE ratio 0.75 (`p05_smoke.py sieve`). Design review 1 traced it to the label's sample Kish under heavy-tailed weights (population Kish 29-33, below the floor; `probes/p14_*`). Study plan `studies/A1-plan.md` Rev 2 awaits design review 2.
-- Next step: open F1 PR after review (tell X182 the number); remediate F2 plan review, then implement; read scale cells; coverage.md; minors F3-F5; findings review; A1 study declaration.
+- Alarm A1: under heavy-tailed weights the dose curve's TMLE intervals cover 0.77-0.91 at `supported` pairs (including pairs at population Kish 160-175) while the paired one-step covers 0.91-0.94, at n = 2,000 and 4,000 with oracle nuisances. Study plan `studies/A1-plan.md` Rev 4 awaits design review 4. Expected outcome: a major finding routed to the estimator (and the label).
+- Next step: remediate the three reviews; F2 runner brief to the coordinator after the study review is clean; A1 declaration and runner brief; scale ladder; minors F3-F5; findings review.
 
 ## Log
+
+- 2026-12-07: F2 part A implemented and tested; A1 Rev 3-4 after design reviews 2-3 found the TMLE substitution, not the Kish statistic, drives the shortfall; F2 study declaration Rev 1.
 
 - 2026-12-07: F2 plan Rev 1 written; F2 finding gains the 41-dose-grid control (SE ratio 0.97 to 1.01).
 
