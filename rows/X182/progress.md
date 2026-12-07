@@ -19,7 +19,8 @@
   merges).
 - Running jobs: none outside this thread.
 - Open decisions: none.
-- Inbox: the in-sample case-control item from X145 is the B2 in-sample adaptive shortfall (not a
+- Inbox: X182-F8 (in-sample clustered label not monotone at 40 clusters, from X151) filed
+  2026-12-07; triage after the label fixes. The in-sample case-control item from X145 is the B2 in-sample adaptive shortfall (not a
   wrong label); add a record note in the minors batch. The dose-curve support classification
   record (X145, confirmed by X148 on 2026-12-06) is X182's with X158.
 - Next step: merge #1010 when green; restart the branch from main for F7, PR, merge; then F6
@@ -42,3 +43,6 @@ One dated entry per step, newest last.
 - 2026-12-06: X150-F6 taken from X150; plan rev 2 after review 1 (which also found the band
   doubling every condition sentence, fixed on #1010); implementation on `claude/x182-f6`.
 - 2026-12-07: #1010 CI: two tests moved by F5 fixed (planned-fits parity, G65 held fixture).
+- 2026-12-07: filed X182-F8 from X151's coverage pass. F5: the studied bound became the narrowest
+  any cell of the row ran (C12.greedy's LC1 cell ran (0.025, 0.975)); T02.binary, D12 and
+  C12.greedy gain entries.
