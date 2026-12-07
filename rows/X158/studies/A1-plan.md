@@ -1,6 +1,6 @@
 # X158 alarm A1: dose-curve pairs read `supported` and under-cover under heavy-tailed weights
 
-Rev 6, 2026-12-07 (design reviews 1 to 5 folded in). Status: draft for design review 6
+Rev 7, 2026-12-07 (design reviews 1 to 6 folded in). Status: draft for design review 7
 (guide/studies.md step 2). Pinned cleverly-tmle `192fddd6` (branch `claude/x158-f2`, which adds
 `density_breaks`; review 4 checked that its changes are result-neutral on this path). No verdict
 moves until this study runs and is read. This is an alarm study for a finding and its fix plan,
@@ -120,6 +120,8 @@ survive at n = 4,000?
 | dial (`b = 0.45`) | (a) | 900 | 4,000 | 70,000-73,999 | G4 (tail) |
 
   Arm (b) runs at n = 2,000 only.
+- **Smoke seeds.** 92,000-92,099 for the smoke step's replicates in every cell and its mutation
+  controls; the dial pilot below used 93,000-93,399. Both are outside every cell.
 - **Refusals.** A `DataError` is a failed replicate: counted, reported, and left out of every
   denominator. Above 1% in a gated cell, the gate reads inconclusive.
 - **Arms.**
@@ -139,13 +141,15 @@ survive at n = 4,000?
   (x, 3.5) pairs (163 and 175). The registered (0.5, 0.25) and (0.5, 4.75) (73) and (1.0, 0.1)
   (75) are readings.
 - **Within-law tail dial (gated, G4 tail).** The alarm law with the `W` coefficient in the
-  treatment mean set to `b = 0.45` (`E[H^k]` finite iff `(k - 1) v < 1`; `v = 0.61` here against
-  1.08 on the alarm law, so the dial's `H` has moments through the fifth), with `Q`, `W`, the
-  outcome, the kernels and the pairs unchanged. Population Kish is linear in `n`, so it runs at
-  **n = 900**, where the dial's (0.8, 4.0) and (1.2, 4.0) read 32.9 and 29.7, matching the alarm
-  law's 33 and 29 at n = 2,000 (review 5). At n = 900 its (x, 3.5) pairs read about 127 and 137;
-  the design test tabulates every pair. Its density error at the nodes is reported (n = 1,000
-  already shows a maximum of 4%). Caveat: `n` also differs between the two cells; review 2 found
+  treatment mean set to `b = 0.45` (`E[H^k]` is finite iff `(k - 1) v < 1`, with `v` the treatment
+  mean's variance given `W2`: `v = b^2 = 0.2025` here, so moments exist for `k < 5.9`, against
+  `v = 0.36` and `k < 3.8` on the alarm law), with `Q`, `W`, the outcome, the kernels and the pairs
+  unchanged. Its oracle hazard uses the mean `2.5 + 0.45 W1 - 0.5 W2` (the review-2 `OracleHazard`
+  hardcodes 0.6). Population Kish is linear in `n`, so it runs at
+  **n = 900**, where the dial's (0.8, 4.0) and (1.2, 4.0) read 32.7 and 29.8, matching the alarm
+  law's 32.9 and 29.0 at n = 2,000 (reviews 5 and 6). At n = 900 its (x, 3.5) pairs read 127.5 and
+  137.0;
+  the design test tabulates every pair. Caveat: `n` also differs between the two cells; review 2 found
   the alarm gap does not shrink from n = 2,000 to 4,000, so `n` alone is not expected to drive it.
 
 ### Per-fit records (driver procedure)
@@ -214,7 +218,34 @@ which reads all replicates and needs at least 3,000 non-refused replicates per p
     - tail-attributed if d is at least 0.05;
     - not tail-attributed if d is below 0.02;
     - inconclusive otherwise (0.02 to 0.05 is about 3.5 MCSE).
+    Co-gated with it, per pair, the mean standardised paired difference
+    `s = mean over replicates of (TMLE - one-step) / one-step SE`, and `ds` = alarm `s` minus dial
+    `s` (each mean's MCSE under 0.01 at R = 4,000, from sds of 0.5 and 0.37):
+    - tail-attributed if `ds` is at least 0.06;
+    - not tail-attributed if `ds` is below 0.02;
+    - inconclusive otherwise.
+    A pair reads tail-attributed (or not) only when `d` and `ds` agree or one is inconclusive and
+    the other decides; they disagree outright: "conflicting", reported.
+    **Across the two dose-4.0 pairs:** the tail instrument reads their common outcome, or "mixed".
     The (x, 3.5) pairs are read the same way as readings (their Kish is not matched).
+    **Dial pilot** (400 fits, n = 900, seeds 93,000-93,399, all replicates):
+
+    | pair | TMLE | one-step | gap (MCSE) | `s` mean (sd) | `supported` |
+    | --- | --- | --- | --- | --- | --- |
+    | (0.8, 4.0) | 0.800 | 0.900 | +0.100 (0.016) | +0.18 (0.54) | 54% |
+    | (1.2, 4.0) | 0.782 | 0.902 | +0.120 (0.016) | +0.21 (0.61) | 52% |
+    | (0.8, 3.5) | 0.900 | 0.945 | +0.045 (0.012) | +0.02 (0.22) | 99% |
+    | (1.2, 3.5) | 0.892 | 0.930 | +0.038 (0.012) | +0.07 (0.25) | 98% |
+    | (0.8, 2.5) | 0.950 | 0.948 | -0.002 (0.004) | 0.00 (0.06) | 100% |
+
+    Against the alarm law's dose-4.0 gaps of +0.125 to +0.135 and `s` of +0.21, the expected `d`
+    is 0.01 to 0.03 and the expected `ds` 0.00 to 0.03 (MCSE about 0.012 at R = 4,000). Designed
+    chances: "not tail-attributed" on `ds` about 0.95 at a true 0 and about 0.2 at a true 0.03;
+    "tail-attributed" under 0.01 at either. **The expected tail reading is "not tail-attributed"
+    or inconclusive**: at matched population Kish, a dial with finite fifth moments shows the
+    same substitution gap. The tail's distinct part is then only that the sample Kish overstates
+    support, so the alarm law reads these pairs `supported` in about 88% of fits against 52 to 54%
+    on the dial. The dial's near-oracle density error: median 0.24% over the pilot.
   - **General (the contrast law, a bounded-weight law, at n = 2,000).** Per Kish band (about 32:
     (0.4, 0.1) and (0.4, 4.9); about 175: (1.0, 0.5) and (1.0, 4.5)), on each contrast pair's own
     gap:
@@ -225,8 +256,9 @@ which reads all replicates and needs at least 3,000 non-refused replicates per p
     The difference alarm gap minus contrast gap per matched pair is a reading, named
     "law-attributed" (the laws differ in `Q`, the outcome, the dimension of `W` and the kernels'
     place, so it cannot isolate the tail).
-  - Expected: Kish 32 band "general" (review 4: contrast gaps +0.08 to +0.11), Kish 175 band
-    "not general" or inconclusive (+0.019, +0.025); the tail instrument is new.
+  - Expected: Kish 32 band "general" (review 4: contrast gaps +0.08 to +0.11). The Kish 175 band's
+    gaps (+0.019, +0.025) sit on the 0.02 line, so "mixed" is likely; there "mixed" of "not
+    general" and inconclusive reads as no general defect shown at that Kish, and is reported so.
   - G2's routing to the estimator stands whatever G4 reads.
 
 ### Controls
@@ -237,8 +269,19 @@ which reads all replicates and needs at least 3,000 non-refused replicates per p
   **Per-draw clause:** the median over replicates of |TMLE - one-step| / one-step SE must be below
   0.1. With the oracle `Q` the residual term has mean zero, so a one-step without it, or with its
   sign flipped, still covers about 0.95; only the per-draw clause sees them (review 5, 60 fits:
-  median 0.015 correct, 0.67 without the residual, 1.37 with the sign flipped). **Its control:**
-  in the smoke step, both mutations must fail the per-draw clause.
+  median 0.015 correct, 0.67 without the residual, 1.37 with the sign flipped; review 6: a correct
+  one-step's upper quartile is 0.04 and the median's sampling error at R = 4,000 about 0.001).
+  The denominator is the correct one-step's SE. **Its control (read by code):** both mutated
+  one-steps are computed on every fit of the C-interior cell (they are cheap) and each must fail
+  the per-draw clause.
+- **Oracle density check (read by code, every oracle cell: alarm, dial, contrast, twin).** The
+  captured density at the observed doses and the quadrature nodes is compared with an
+  independently coded closed-form `g` for that law (not the oracle hazard's own code): the
+  `H^2`-weighted median ratio error must be below 1% in every cell; per-fit maxima are
+  reported. A wrong oracle (for example the dial run with the alarm law's 0.6) would pass the
+  validity check, which reads the captured density, so this check carries it. **Its control:** in
+  the smoke step, the dial cell run with `b = 0.6` in its oracle against the `b = 0.45` closed
+  form must fail it.
 - **The validity check and its mutation control** (above).
 
 ### Reported readings
@@ -278,8 +321,9 @@ TMLE. Cells of 1,600 replicates cannot confirm under-coverage under the 3,000-dr
   25 to 28 core-hours in all with the dial; the smoke step (two replicates per cell) confirms.
 - A cloud runner with hourly checkpoints.
 
-## Questions for design review 6
+## Questions for design review 7
 
-1. Do G4's two instruments, with their negative outcomes and the per-band rule, now fail
-   cleanly both ways?
-2. Is the n = 900 dial a sound tail instrument given that `n` also differs?
+1. Does the co-gated tail rule (`d` and `ds`, with "conflicting" and "mixed") fail cleanly, and
+   are the thresholds 0.06 and 0.02 on `ds` well placed given the pilot?
+2. Is the oracle density check's 1% `H^2`-weighted median bound tight enough to catch a wrong
+   oracle and loose enough for the near-oracle bins (pilot median 0.24%)?
