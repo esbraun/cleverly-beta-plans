@@ -18,3 +18,19 @@ check out. Nothing dangles from (C). The major is in the brief.
 | 9 | nit | regenerate.py:29; design test | Name `__t_offset`, not "an `__t_*` row". Optionally pin 0.493 / SD(EP W3) >= 4. The d = 20 complex tau is not exactly centred; this is harmless. |
 
 Cost note: the ~4.5 h per shard assumes physical cores. Treat the 6.5 h two-shard fallback as soft.
+
+## Confirming review (code f984d290, brief 5d584cb)
+
+Code clean at f984d290: 274 tests pass, `design_numbers()` whole study 0.998937 with the primary
+bias rows in it, and the coverage and SE exclusion is stated. All nine findings are fixed in the
+code. Brief: not clean.
+
+| # | sev | where | fix |
+| --- | --- | --- | --- |
+| 1 | major | step 4, 5, 7 | `$O` is unset in a fresh shell. Begin each command with `O=$HOME/x159-shard-<i>;`. |
+| 2 | major | step 4 Monitor | `pgrep -f "shard <i>/3"` matches its own wrapper shell, so it stays alive forever. Use `pgrep -f "[s]hard <i>/3"`, or save `$!` to `$O.pid` and test with `kill -0 $(cat $O.pid)`. |
+| 3 | minor | step 5 | End the first push with `cd <repo root>`. Give exact commands for later pushes: `tar czf ... --exclude='*.tmp' --warning=no-file-changed`, `git add -f`, commit, push, `cd` back. A successor uses `git worktree add ... FETCH_HEAD`, then `git checkout -B ...-ckpt-s<i>`, not `--orphan`. |
+| 4 | minor | step 2 | Write the freeze with `uv pip freeze --exclude-editable`, then append `.venv/bin/python -V`, because the resume key holds the Python patch version. |
+| 5 | nit | step 1 | Give the exact fetch, `checkout -B --track` and `rev-parse HEAD @{u}` commands. |
+| 6 | nit | red-cell reading | A red primary coverage or SE row moves no EP verdict. Say so in the brief, so the code pin stays at f984d290. |
+| 7 | nit | step 5 | Inline the REST fallback instead of pointing at plans `guide/environment.md`. |
