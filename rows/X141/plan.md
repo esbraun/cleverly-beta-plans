@@ -1,27 +1,29 @@
 # X141 plan, part 1: adaptive TMLE at wide dictionaries
 
-Rev 1, 2026-12-07
+Rev 2, 2026-12-07
 
 Part 1 of X141 covers chokepoint 1 of `scope.md` (adaptive TMLE's working dictionary) and the
 audit findings handed to this row: X154-F1 (blocker, memory), X154-F2 (major, time) and X154-F3
-(minor, BLAS threads). Parts 2 (Riesz direct representer) and 3 (`BlipProjection` kron design)
-get their own plans once X155, X159 and X165 file their evidence. This is a comparison plan under
-the [review procedure](../../external-review/scaling-assessment-2026-11-14/review-procedure.md).
+(minor, BLAS threads). Part 2 (Riesz direct representer), part 3 (`BlipProjection` kron design)
+and part 4 (projection TMLE on wide `interactions(...)` bases, X159-F5) get their own plans once
+their audit evidence is filed. This is a comparison plan under the
+[review procedure](../../external-review/scaling-assessment-2026-11-14/review-procedure.md).
 
 Code is cited at cleverly-tmle `bcf54f01` (main, 2026-12-07). Audit evidence:
 `rows/X141/audit-evidence-X154.md` and the three findings in
 `external-review/library-audit-2026-12-06/findings/` (plans branch `claude/project-thread-0lvstd`
-until X154's plans PR merges).
+until X154's plans PR merges). Solver groundwork already on the code branch
+`claude/project-thread-dy0om6` is part of this plan's implementation and goes through its review.
 
 ## 0. Sources read
 
 | source | locator | gives |
 | --- | --- | --- |
 | Efron, Hastie, Johnstone, Tibshirani, "Least angle regression", Ann. Statist. 32 (2004) 407-451, doi:10.1214/009053604000000067 (arXiv math/0406456v2, read) | Section 3.1, (3.1)-(3.6), Theorem 1; Section 5 on ties | the lasso modification of LARS yields every lasso solution along a piecewise linear path under the one-at-a-time condition |
-| Tibshirani, "The lasso problem and uniqueness", EJS 7 (2013) (arXiv 1206.0313, read) | Lemma 1 (i)-(iii); Section 2 | every lasso solution has the same fit `X b` and, for lambda > 0, the same l1 norm; uniqueness with probability one for continuous columns |
+| Tibshirani, "The lasso problem and uniqueness", EJS 7 (2013) (arXiv 1206.0313, read) | Lemma 1 (i)-(iii) | every lasso solution has the same fit `X b` and, for lambda > 0, the same l1 norm |
 | Demmel, Grigori, Hoemmen, Langou, "Communication-optimal parallel and sequential QR and LU factorizations" (arXiv 0808.2664v1, read) | abstract; Section 2.1 (TSQR as a reduction), sequential TSQR | the R factor of a tall matrix from the R factors of its row blocks, as stable as Householder QR |
-| Lee, Battle, Raina, Ng (2007), feature-sign search | as cited at `atmle.py:372` | the current inner solver, kept as the polish step |
-| scikit-learn 1.9.1 `sklearn.linear_model.lars_path_gram` (public API; installed source and the generated API page) | signature `(Xy, Gram, *, n_samples, max_iter, alpha_min, method, copy_Gram, eps, ...)` | the LARS-lasso path from a Gram and `X'y` only |
+| Lee, Battle, Raina, Ng (2007), feature-sign search | as cited at `atmle.py:372` | the current inner solver, kept |
+| scikit-learn 1.9.1 `sklearn.linear_model.lars_path_gram` (public API; installed source and the API page) | signature `(Xy, Gram, *, n_samples, max_iter=500, alpha_min, method, copy_Gram, eps, ...)` | the LARS-lasso path from a Gram and `X'y` only |
 | van der Laan, Qiu, Tarp, van der Laan, arXiv:2405.07186v2 | Algorithm 1; Appendix C | unchanged: the estimator this row must not change |
 
 ## 1. Scope
@@ -31,124 +33,163 @@ Ships, all in one cleverly-tmle PR (Eric 2026-11-26: group natural fixes):
 1. **Streamed dictionary.** No `(n, q)` dictionary is ever held. Columns are produced in row
    blocks from the raw covariates; every quantity the fit reads from the dictionary is an
    accumulation over blocks or a slice to the selected columns.
-2. **Exact R-loss lasso from moments.** Each lasso problem (the full selection rows and each
-   inner fold) is built from fold-additive weighted moments of centered columns instead of a
-   dense `z`. The held-out risk and the final KKT check stream the rows directly.
-3. **Path solver.** The penalty path is computed by the LARS-lasso homotopy on the standardized
-   Gram (`lars_path_gram`), read exactly at each grid penalty, then polished by the current
-   feature-sign search from that point, with the existing coordinate-descent fallback and KKT
-   acceptance kept. Feature-sign itself works on the active columns only and evaluates the
-   objective along a segment in closed form (X154-F2). The solver runs under one BLAS thread
-   (X154-F3).
-4. **Collinearity screen by TSQR.** `independent_columns` runs on the R factor of the
-   streamed columns, which gives the same pivots as the dense pivoted QR (section 2.3). The bias
-   dictionary's R factor is assembled from the effect columns' per-arm R factors.
+2. **Exact R-loss lasso from centered moments.** Each lasso problem (the full selection rows and
+   each inner fold's training rows) is built from weighted moments of its own rows, centered on
+   the span of its unpenalized columns, streamed in two passes over exactly those rows. Nothing
+   is formed by subtracting one fold's moments from another's. The held-out risk and the final
+   KKT check stream the rows directly.
+3. **Path solver.** Feature-sign search (kept, with its acceptance) works on the active columns
+   only and evaluates the objective along a segment in closed form (X154-F2). Each penalty starts
+   from the previous penalty's solution as now; when that start's feature-sign search needs more
+   than a few active-set iterations, the problem's LARS-lasso path (`lars_path_gram`) is
+   computed once and every remaining penalty also tries the path's point, starting from
+   whichever of the two meets the optimality conditions better. Active-set solves use a Cholesky
+   solve, falling back to the current LU and least squares. The solver runs under one BLAS
+   thread (X154-F3).
+4. **Collinearity screen by TSQR.** Exact duplicate columns are dropped first, keeping the first
+   of each group (a deterministic rule; the dense code's choice among duplicates is set by
+   rounding). `independent_columns` then runs on the R factor of the streamed columns, which
+   gives the same pivots as the dense pivoted QR in exact arithmetic (section 2.3). The bias
+   dictionary's R factor and moments are assembled from the effect columns' per-arm factors and
+   moments.
 5. **Byte guard before any learner** (X154-F1's release-gating part, agreed with X154 on
-   2026-12-07): the fit fits the working basis on all rows, computes the dictionary widths and
-   the estimated peak, and refuses before the first learner when the peak exceeds
-   `runtime.max_memory_bytes`, or the memory available when that is `None`. `AdaptiveTMLEMethod`
-   starts reading `runtime.max_memory_bytes`. `planned_fits` states the widths and the peak.
+   2026-12-07): for each selection, the fit fits the working basis on that selection's rows
+   (already known before any learner: `assignment != v`), takes the pre-screen widths, and
+   refuses through `check_memory_budget` (`utils/memory.py:237`) before the first learner when
+   the selection stage's predicted peak exceeds `runtime.max_memory_bytes`, or the memory
+   available when that is `None`. The fitted bases are passed on to `_select`, so nothing is
+   fitted twice. `AdaptiveTMLEMethod` starts reading `runtime.max_memory_bytes`.
+   `planned_fits` reports the same peak in `PlannedFits.peak_bytes` (new optional field) and the
+   widths and the lasso work in `PlannedFits.notes` (existing field).
 
-Refused (new text, `RefusalReason.RESOURCE_LIMIT` if that code exists, otherwise the code the
-other memory guards use; the implementer checks `cleverly.utils.memory` and uses theirs):
+Refused, through `check_memory_budget` (`MethodConfigurationError`, `INVALID_DECLARATION`, the
+shared wording "above the arrays already held" and its `factor`), with `what` naming the stage
+and this appended alternative:
 
-> The adaptive TMLE working dictionary has {q_e} effect and {q_b} bias columns on {n} selection
-> rows, and selecting the working models needs about {peak} of memory, above the {budget}
-> {available now | set by runtime.max_memory_bytes}. The default WorkingBasis adds a product
-> for every pair of covariates, so its width grows with the square of their number.
->
-> Alternative: pass working_basis=WorkingBasis(interactions=False) ({q_b'} bias columns, about
-> {peak'}), or a transformer with fewer columns, or raise runtime.max_memory_bytes.
+> selecting adaptive TMLE's working models on {q_e} effect and {q_b} bias dictionary columns.
+> The default WorkingBasis adds a product for every pair of covariates, so its width grows with
+> the square of their number. Pass working_basis=WorkingBasis(interactions=False) ({q_b'} bias
+> columns, about {peak'}), or a transformer with fewer columns, or raise
+> runtime.max_memory_bytes.
 
-The `{q_b'}` and `{peak'}` figures are computed, not guessed, from a fit of the cheaper basis.
+`{q_b'}` and `{peak'}` are computed from a fit of the cheaper basis on the same rows. A frozen
+`working_models` refit (X130 Part D) is sized from its own dictionaries.
 
 Out of scope: any change of the default dictionary, screening or an additive dictionary. These
 change the working model's projection and so the estimand's approximation; they are an analysis
-choice for Eric (open question 1). Parts 2 and 3. Adaptive IPTW, which runs no R-loss lasso.
+choice for Eric (open question 1). Parts 2 to 4. Adaptive IPTW, which runs no R-loss lasso (no
+other estimator calls `select_working_model` or `WorkingDictionary`).
 
 ## 2. Theory
 
 No estimand, influence function or remainder changes. Every change computes the same
 quantities as `bcf54f01` in exact arithmetic, except the path solver, which returns a solution
-of the same convex problem to the same KKT acceptance. The linear-remainder verdict of the
-estimator is unchanged (not affected by this row).
+of the same convex problem to the same acceptance, and the duplicate rule, which picks a
+deterministic member of an exact-duplicate group with the same span. The linear-remainder
+verdict of the estimator is unchanged (not affected by this row).
 
-### 2.1 The R-loss problem from moments
+### 2.1 The R-loss problem from centered moments
 
 `_RLoss` (`atmle.py:198-330`) builds, on its rows, `x = m phi`, weights `m^2`, total
 `N = sum m^2`, centers `c_j` and scales `s_j` of the penalized columns under `m^2`, the QR
 `(Q, R)` of the `k` unpenalized columns of `x`, `y = r - Q Q' r` and
 `z = (x_u - Q Q' x_u) / s`, then the lasso on `G = z'z / N`, `b = z'y / N`.
 
-Write `phi~ = phi - c0` with `c0` the weighted column means on all selection rows (a global
-constant per column, so `x~ = m phi~` differs from `x` by `c0_j` times the first unpenalized
-column `m`). Projection onto the span of the unpenalized columns removes that difference
-exactly, so for any row subset `F`:
+Projection onto the unpenalized span removes any shift of `phi` that lies in that span. So each
+problem centers its penalized columns on the span of its own unpenalized columns before forming
+moments, which is what keeps the moment form as accurate as the dense one:
 
-- `G_F = D^-1 (S_uu - S_uk S_kk^-1 S_ku) D^-1 / N_F` and
-  `b_F = D^-1 (t_u - S_uk S_kk^-1 t_k) / N_F`, with `S = sum_F x~ x~'`, `t = sum_F x~ r`;
-- `s_j^2 = (sum_F m^2 phi~_j^2 - (sum_F m^2 phi~_j)^2 / N_F) / N_F`, which is the current
-  centered form, and `D = diag(s)`;
-- the constant-column screen (`np.ptp` on informative rows, `atmle.py:230`) is a per-fold
-  running min and max.
+- **k = 1** (the constant, every effect problem and the default bias problem): `phi~ = phi - c`
+  with `c` the problem's own `m^2`-weighted column means. Then `S_uk = 0` up to rounding, the
+  Schur complement is `S = sum m^2 phi~ phi~'` itself, and `s_j^2 = S_jj / N`, the current
+  centered form exactly.
+- **k = 2** (`force_arm`, unpenalized `[1, A]` in the bias model): center each column on its
+  per-arm `m^2`-weighted means, which lie in the span of `[m, mA]`. Global centering is not
+  enough here: review 1 measured a `2.8e-4` relative error on the diagonal entry of an
+  `A * (2026 + 1e-3 noise)` column with global centering against `1.3e-15` with per-arm
+  centering and `4e-10` for the dense code. The scale `s_j` stays the global centered form the
+  current code uses (`atmle.py:226-228`), computed from the per-arm centered moments and arm
+  means by the parallel-axis sum (all terms added, none subtracted).
 
-Every sum is additive over rows, so an inner fold's training moments are the selection rows'
-moments minus the held fold's. Centering at `c0` keeps the subtraction well conditioned: a
-column with mean large against its spread (a user transformer emitting raw calendar years, say)
-would otherwise lose digits in `S_uu - S_uk S_kk^-1 S_ku`. `k` is 1 (the constant) or 2 (with
-`force_arm`), so `S_kk^-1` is a 1 x 1 or 2 x 2 solve.
+Pass 1 over the problem's rows accumulates `N`, the weighted means (per arm for k = 2), the
+running min and max on informative rows (the `np.ptp` screen, `atmle.py:231`; min and max
+decompose over blocks) and `S_kk`. Pass 2 accumulates `S`, `t = sum m^2 phi~ (r/m)` (that is
+`sum x~ r`) and `t_k`. The collinear-unpenalized `ValueError` (`atmle.py:234-236`) is decided from
+`S_kk` by the same relative-diagonal rule on its Cholesky factor. The grid ratio rule
+(`atmle.py:270`) reads the problem's row count and full column count, as now, not `N`. The
+`lambda = 0` branch (`lstsq` of `z` on `y`) is solved from `G` and `b` by least squares on the
+Cholesky or eigen factor of `G`; `b = 0` there, so it gives zero as now.
 
-The original-scale coefficients (`coefficients`, `atmle.py:276`) are
-`b_u = c / s` and `b_k = S_kk^-1 (t_k - S_ku b_u)`, translated back from `phi~` to `phi`
-(the constant absorbs `c0' b_u`).
+Original-scale coefficients (`coefficients`, `atmle.py:276`): `b_u = c_std / s`, and `b_k` from
+`S_kk b_k = t_k - S_ku b_u` in the uncentered unpenalized basis, translated back from `phi~` to
+`phi` (the constant, or the per-arm constants, absorb the centering).
 
-What stays row-wise, streamed: the held-out risk `sum_held (r - m phi'b)^2` for all grid
-coefficients at once (`(rows, q_nz) @ (q_nz, 100)` per block, `q_nz` the union of supports), and
-the final selection's KKT residual `kkt` (`atmle.py:285`) in its current form on the original
-columns, which stays an independent check of the moment algebra. Computing the risk from a
-quadratic form instead would put cancellation into `risk == risk.min()` (`atmle.py:723`), so it
-is not done.
+Each inner fold's problem streams its own training rows (two passes), exactly as the dense code
+builds a new `_RLoss` per fold (`atmle.py:716`). Cost: `K + 1` problems per model, each
+`O(n q^2)`; no fold moments are subtracted, so no cancellation enters through the folds, and one
+problem's buffers are held at a time.
+
+What stays row-wise, streamed:
+
+- **Held-out risk.** For each fold the path's coefficient vectors are deduplicated first
+  (identical vectors are common: at the top of the grid every penalized coefficient is zero and
+  the intercept is the same at every penalty), and each distinct vector's residual sum of squares
+  is accumulated over the held rows with one matrix-vector product per block in a fixed block
+  order. Identical solutions therefore get bit-identical risks, and `risk == risk.min()`
+  (`atmle.py:728`) keeps its "largest penalty among exact ties" rule. A batched
+  `(rows, q) @ (q, 100)` product is not used: review 1 measured unequal risks for identical
+  columns in 3 of 200 trials.
+- **Final KKT.** `kkt` (`atmle.py:285`) in its current form on the original columns, streamed;
+  it stays an independent check of the moment algebra.
 
 ### 2.2 The path solver
 
-The problem at penalty `lambda` is `min c'Gc/2 - b'c + lambda |c|_1`. `lars_path_gram(b, G,
-n_samples=1, method="lasso", alpha_min=grid[-1])` minimizes
-`(1 / (2 n_samples)) |y - X w|^2 + alpha |w|_1` given `Gram = X'X`, `Xy = X'y`; with
-`n_samples = 1` that is the same objective up to the constant `y'y/2`. Theorem 1 of Efron et al.
-(2004) gives every solution along a path that is linear in `lambda` between knots, so the
-solution at a grid penalty is the linear interpolation of the two knots around it. Ties break
-the one-at-a-time condition (Section 5 there); the dictionary's hinges and products can tie.
-The design does not rely on LARS being right: each interpolated point is only a warm start for
-feature-sign search at the same penalty, and the returned point must still meet `_slack`
-(`atmle.py:336`) or fall through to the coordinate descent as now, and the selection must still
-pass the KKT tolerance (`atmle.py:725`). A LARS failure (degenerate active set, `max_iter`) can
-only cost time, never change the acceptance rule.
+Feature-sign (`atmle.py:372`) solves `min c'Gc/2 - b'c + lambda |c|_1`. Changes:
 
-Prototype on the captured effect problem of the X154-F2 cell (n = 1,000, p = 20; inner fold 0:
-640 rows, 799 usable columns): LARS 2.3 s for the whole path (1,516 knots), raw interpolated
-points 1e6 times `_slack`, feature-sign polish 0.01 s for all 100 penalties, after which every
-point meets `_slack`. The current code does not finish this problem in 4 minutes: profiling shows
-186 feature-sign calls in 27 s and one coordinate-descent fallback call running the rest
-(pure-Python `_MAX_SWEEPS = 100,000` sweeps at q = 799, `atmle.py:466`), because with more columns
-than rows the support has several near-null directions and `_support_solution` gives up
-(`atmle.py:540`).
+- The gradient `G c - b` uses `G[:, A] @ c_A`.
+- Along a segment `c + t d` (d on the active set `A`) the quadratic part is
+  `f(c) + t g'd + t^2 d'G_AA d / 2` with `g` the gradient at `c`, so one `G_AA d` product per
+  iteration replaces one full `c'Gc` per crossing (`atmle.py:426`); the l1 term is evaluated at
+  each crossing with the crossing coordinate set to exactly zero, as now. Ties among steps go to
+  the earliest, as now. The step points are processed in chunks of at most 64 MiB.
+- Active-set solves: `scipy.linalg.solve(..., assume_a="pos")`, falling back to
+  `np.linalg.solve` and then `lstsq` as now when the factorization fails.
+
+LARS warm start. `lars_path_gram(b, G, n_samples=1, method="lasso", alpha_min=min(grid > 0),
+max_iter=10 q + 100)` minimizes `(1/(2 n_samples)) |y - X w|^2 + alpha |w|_1` given
+`Gram = X'X`, `Xy = X'y`; with `n_samples = 1` that is the same objective up to `y'y/2`
+(Efron et al. 2004, Theorem 1: the path is linear in `lambda` between knots, so a grid point is
+the interpolation of the knots around it). It is computed lazily: only when feature-sign from
+the previous solution takes more than 8 active-set iterations at some penalty, then reused for
+every later penalty of that problem. For each later penalty both starts are scored by
+`_optimality` and the better one is used. Points above `alpha_max` are zero; points below an
+early-stopped path's last knot start from the previous solution. Ties break the one-at-a-time
+condition (Section 5 there), and rounding moves the path off the exact solutions (review 1
+measured raw points up to `9.6e9` times `_slack` on the X154-F2 problem), so a LARS point is only
+a start: the returned point must still meet `_slack` (`atmle.py:336`) or fall through to the
+coordinate descent as now, and the selection must still pass the KKT tolerance
+(`atmle.py:732`). A LARS failure costs time, never the acceptance rule.
+
+The coordinate-descent fallback (`atmle.py:466`) keeps `_MAX_SWEEPS = 100,000` up to q = 1,000
+and caps the sweeps at `10^8 / q` above (a pure-Python sweep at q = 11,000 is about 10 ms, so the
+uncapped fallback would run for hours). Above q = 1,000 the fallback could only be reached after
+both feature-sign starts stall, and a capped fallback that misses the slack still ends in the
+existing KKT acceptance, which refuses with its current text.
 
 With more columns than rows the solution need not be unique (Tibshirani 2013, Lemma 1): the fit
 and the l1 norm are unique, the coefficients and so the selected columns may not be. The current
-solver then returns one solution its iteration happens to reach, and so will the new one. This is
-not a change of the estimator, but it means selections in that regime can differ between the
-two solvers with both correct; section 4 tests that case by the fit and l1 norm, not by the
-support.
+solver then returns whichever solution its iteration reaches, and so will the new one; tests in
+that regime compare the fit and the l1 norm.
 
-Feature-sign changes (X154-F2): the gradient `G c - b` uses `G[:, active] @ c[active]`; along a
-segment `c + t d` the quadratic is `f(c) + t (G c - b)'d + t^2 d'G d / 2` plus the l1 term
-evaluated at each crossing, so one `G_AA d_A` product per iteration replaces one full `c'Gc` per
-crossing (`atmle.py:426`). Exact up to rounding.
+Threads (X154-F3): the path runs inside `thread_limit(1)` from `cleverly/learners/_threads.py`,
+which avoids the save/restore race that module documents. Moment and TSQR builds outside the
+solver keep the user's setting.
 
-Threads (X154-F3): the whole path runs inside `threadpoolctl.threadpool_limits(1, "blas")`
-through the library's existing wrapper in `cleverly/learners/_threads.py` (which documents a
-save/restore race with ad hoc `threadpool_limits`; the implementer uses its helper). The Gram
-and TSQR builds outside the solver keep the user's thread setting.
+Groundwork measured on the branch (one BLAS thread, harness law "point", L0 learners):
+n = 600, p = 10 went from 13.7 s to 7.6 s with the estimate and SE equal to all printed digits;
+n = 1,000, p = 20 completed in 427 s under cProfile (baseline over 28 min, censored), with the
+time in dense active-set solves (140 s), 60 eager LARS paths (115 s) and the fallback's least
+squares (37 s). The lazy LARS and Cholesky solves above target those three.
 
 ### 2.3 The collinearity screen on an R factor
 
@@ -156,203 +197,251 @@ and TSQR builds outside the solver keep the user's thread setting.
 norm, projects out the fixed columns and runs a pivoted QR with a relative pivot tolerance of
 `1e-10`. For `A = Q R` with `Q` orthonormal, `A` and `R` have the same column norms, the same
 projections onto the span of any column subset and the same residual norms, so a pivoted QR of
-`R` picks the same pivots with the same diagonal in exact arithmetic. `R` of the supported
-columns comes from sequential TSQR over row blocks (Demmel et al., Section 2.1). A pivoted
-Cholesky of the Gram is not used: it squares the condition number, so it cannot resolve the
-`1e-10` relative tolerance.
+`R` picks the same pivots with the same diagonal in exact arithmetic. `R` comes from sequential
+TSQR over row blocks (Demmel et al., Section 2.1). A pivoted Cholesky of the Gram is not used: it
+squares the condition number, so it cannot resolve the `1e-10` relative tolerance.
 
-The bias dictionary with external rows in both arms is `[phi, A phi]` up to a column
-permutation (`bias_columns`, `_working_basis.py`). On the bias rows split by arm,
-`[phi, A phi]` is `[P0, 0]` on the control rows and `[P1, P1]` on the treated rows, so its R
-factor is the R factor of `[[R0, 0], [R1, R1]]` (a `2q x 2q` QR, cost `O(q^3)`) from the per-arm
-R factors of `phi`. With controls only it is `phi` on the control rows. The bias lasso's moments
-are assembled the same way from per-arm moments of `phi`. This avoids ever streaming the
-`2 q_e`-wide bias columns, which cuts the bias work by about 4.
+Exact duplicates. Inside a group of bitwise-equal columns the dense QR's choice is set by
+rounding (review 1: the dense and R-factor screens kept different members in 28 of 300 random
+duplicate trials, with the same span). Before the QR, exact duplicates on the selection rows are
+found from a per-column digest (BLAKE2b of each column's bytes, chained over blocks in row
+order, confirmed by an exact comparison of the candidate pair on a second pass) and every member
+after the first is dropped. Near duplicates are left to the pivoted QR as now. Contract: same
+rank, same span, and the same kept set outside exact-duplicate groups.
+
+Bias dictionary. With external rows in both arms the bias dictionary is `[phi, A phi]` up to a
+column permutation (`bias_columns`). On the bias rows split by arm it is `[P0, 0]` on the control
+rows and `[P1, P1]` on the treated rows, so its R factor is the R factor of
+`[[R0, 0], [R1, R1]]` (a `2q x 2q` QR) from the per-arm R factors of `phi`, and its moments are
+the arm sums assembled the same way. With controls only it is `phi` on the control rows. The
+bias problem thus never streams the `2 q_e`-wide columns.
 
 ## 3. Code
 
 `src/cleverly/estimators/_working_basis.py`
 
-- `WorkingDictionary.fit` (line ~400-485): replace `raw = _with_constant(...)` and the dense
-  `bias` by a streamed pass: support counts per group (`supported_columns` takes counts, not a
-  matrix), per-arm TSQR R factors of the supported `phi` columns, then `independent_columns` on
-  R. `supported_columns` and `independent_columns` keep their signatures for matrix callers (a
-  test calls them, `tests/unit/test_atmle_engine.py:448`) and gain count and R-factor entry
-  points.
-- `phi(covariates, rows=None, columns=None)` and `psi(...)`: generators of row blocks, and a
-  column-sliced form for the selected columns. `WorkingBasis` gets `transform_columns(X, cols)`
-  that builds only the requested columns (linear, hinge, indicator or one product); a user
-  transformer is transformed by row blocks and sliced.
+- `WorkingDictionary.fit` (lines ~400-485): streamed pass for support counts per group
+  (`supported_columns` gains a counts entry point), duplicate digests, per-arm TSQR R factors of
+  the supported `phi` columns, then `independent_columns` on R. It takes an already fitted basis
+  from the guard. `supported_columns` and `independent_columns` keep their matrix signatures
+  (`tests/unit/test_atmle_engine.py:448` calls them).
+- `phi(covariates, columns=None)` / `psi(...)`: row-block generators and column-sliced forms.
+  `WorkingBasis.transform_columns(X, cols)` builds only the requested columns; a user transformer
+  is transformed by row blocks and sliced.
 
 `src/cleverly/estimators/atmle.py`
 
-- New `_Moments` (fold-additive sums of section 2.1, per inner fold, from row blocks) and
-  `_problem(moments, fold)` returning `G`, `b`, `usable`, `scale`, `lambda_max`, `N`,
-  `S_kk`, `t_k`, `S_ku`. `_RLoss` becomes this moment-based problem; `penalty_grid`,
-  `lasso_solutions` and `kkt_residual` keep their public signatures (dense arrays in, one block)
-  and route through it.
-- `select_working_model(source, ...)`: takes a block source (dense arrays remain accepted and
-  wrapped as one block). Builds selection-row moments once, each fold's by subtraction of the
-  held fold's moments computed in the same pass, so all `K + 1` problems cost one pass over the
-  rows plus `K` Gram formations. Held-out risk and final KKT stream rows (section 2.1).
-- `_lasso`/`_feature_sign`: active-column gradient, closed-form segment objective, warm start
-  from the LARS interpolation; `path` calls `lars_path_gram` first.
-- `_select` (line 2439) and `_unit` (line 2523): pass block sources; `_unit` builds only the
-  selected columns.
-- The guard: `_dictionary_budget(checked, basis, inner_folds, form)` called in `_fit_kept`
-  before the first `_nuisances_on` (line 2268), and in `plan_trial_effect`
-  (`atmle_result.py:922`). Peak model:
-  `8 * (a q_b^2 + b q_e^2 + c n_sel q_e_block + d n p) + blocks`, with `a`, `b`, `c`, `d` set from
-  the buffers the code actually holds (selection-row moments, one fold's moments, one Gram, the
-  LARS copy, the R factors) and checked against measured peaks (section 5). Uses
-  `utils.memory.available_memory` and `check_max_memory_bytes`.
-- `methods.py` `AdaptiveTMLEMethod`: read `runtime.max_memory_bytes` (remove it from the refused
-  unread fields), docstring updated.
-- `_planned_fits.py`: `PlannedFits` gains `peak_bytes: int | None = None` and
-  `notes`-style width text if a free-text field exists; otherwise only `peak_bytes` (open
-  question 2).
+- `_RLoss` becomes the moment-based problem of section 2.1 over a block source;
+  `penalty_grid`, `lasso_solutions`, `kkt_residual` keep their public signatures (dense arrays
+  wrapped as one block).
+- `select_working_model(source, ...)`: dense arrays remain accepted. Builds the full problem and
+  each fold's problem in turn, streamed risk with deduplicated coefficients, streamed final KKT.
+- Solver changes of section 2.2 (`_feature_sign`, `_lasso`, `path`, `_coordinate_descent` cap).
+- `_select` (line 2439) and `_unit` (line 2523): block sources; `_unit` builds only the selected
+  columns.
+- The guard: `_selection_budget(checked, basis, split, form, inner_folds, max_memory_bytes)`
+  called in `_fit_kept` before the first `_nuisances_on` (line 2274) and in `plan_trial_effect`
+  (`atmle_result.py:922`), both from the same function so `peak_bytes` equals the guard's figure.
+  The budget reaches `_fit_kept` and `fit_adaptive_tmle` as a `max_memory_bytes` keyword from the
+  method translation.
+- Peak model of the selection stage (bytes above the arrays already held), written from the
+  buffers the code holds, before any run, with `q_e`, `q_b` the pre-screen widths and `B` the
+  block bytes (32 MiB):
+  - dictionary fit: per-arm R factors `2 q_e^2`, the assembled `[[R0,0],[R1,R1]]` and its QR
+    `2 x 4 q_e^2`, digests `O(q)`, block `B`;
+  - lasso of the larger model: one problem's moments `q^2`, its Gram `q^2` (moments are scaled
+    in place where possible; the model counts both), the LARS copy `q^2`, LARS's Cholesky buffer
+    `q^2` at most, the solver's step chunk 64 MiB, the held fold's per-row residual block `B`;
+  - the selected-column arrays of `_unit`: `n x (selected)` times 4, bounded by the KKT-selected
+    width.
+  Predicted peak = the larger of the two phases, with `q = q_b`; `factor = 1.5` in the refusal.
+- `methods.py` `AdaptiveTMLEMethod`: read `runtime.max_memory_bytes` (drop it from the refused
+  unread fields); docstring; `memory_budget_refusal`'s list of guarded fits (`methods.py:1445`)
+  gains adaptive TMLE.
+- `_planned_fits.py`: `PlannedFits.peak_bytes: int | None = None`; adaptive TMLE fills it and
+  adds to `notes` the widths per selection and the lasso work
+  (`selections x 2 x (K + 1)` problems of 100 penalties).
 
 Block size: rows per block `max(1, 32 MiB // (8 q))`, a module constant. A problem that fits one
-block runs as one block.
+block runs as one block (every registered study's problems do: n = 4,000, p up to 3).
 
 ## 4. Tests
 
-Fast suite, new `tests/unit/test_atmle_streamed.py` unless noted:
+Fast suite, new `tests/unit/test_atmle_streamed.py` unless noted. Tolerances on matrices are
+norm-relative (`||A - B||_F / ||B||_F`); review 1 measured an entrywise relative difference of
+`2.5e-11` and a norm-relative one of `1.8e-15` between two correct forms.
 
-1. **Moments equal the dense problem.** On random problems (k = 1 and 2, weights with zeros,
-   a constant column, a column constant only on informative rows) `G`, `b`, `usable`, `scale`,
-   `lambda_max` match a dense reference written out from the `bcf54f01` formulas in the test, to
-   `1e-12` relative, for one block and for `block_rows = 7`.
-2. **Fold subtraction mutation control.** Subtracting the wrong fold's moments, or skipping the
-   subtraction, fails test 1 (run as a parametrized mutation through a monkeypatch).
-3. **Centering witness.** A custom transformer emitting `2026 + small noise` and `1e4 * x`
-   columns: the moment problem matches the dense one to `1e-10`; with centering disabled
-   (mutation) it fails. This is the nonzero witness for the term that vanishes when columns are
-   already centered.
-4. **Unpenalized coefficients witness.** `force_arm=True` (k = 2) and k = 1, with nonzero
-   `c0' b_u`: original-scale coefficients match the dense `coefficients` to `1e-10`.
-5. **Path solver.** On problems with n > q and with q > n (the captured X154-F2 shape, built
-   synthetically): every grid solution meets `_slack`; for n > q the coefficients match the
-   current solver's to `1e-8` and the supports are equal; for q > n the fits `z c` and the l1
-   norms match to `1e-8` (Tibshirani Lemma 1) and the support is not compared. A tie law (two
-   identical columns, hinges at equal knots) exercises the LARS degenerate path and the polish.
-6. **Segment objective.** The closed form equals `_lasso_objective` at every crossing to
-   `1e-12` relative on random segments.
-7. **TSQR screen.** `independent_columns` on R equals it on the dense matrix (same kept set) on
-   matrices with exact duplicates, near duplicates at `1e-9` and `1e-11` relative (either side of
-   the tolerance), and rank-deficient blocks; the per-arm bias R assembly equals the dense
-   bias R up to signs, with a mutation (drop the `R1` in the upper-right block) that fails.
-8. **Selection equivalence.** `tests/unit/test_atmle_selection_equivalence.py` changes contract:
-   it compared bit for bit against a reference from the public helpers, which now share the new
-   path. It keeps the dense `bcf54f01` algorithm written out in the test as the reference and
-   compares selected sets exactly, penalty index exactly, risks to `1e-10` relative and
-   coefficients to `1e-8`, on its existing fixtures plus a near-tie fixture where two penalties'
-   risks differ by `1e-9` relative. The memory bound test there is tightened to the streamed
-   bound.
-9. **End-to-end equivalence.** On the fixtures of `test_atmle_engine.py` and
-   `test_atmle_workflow.py`: estimate, standard error, selected names and diagnostics equal the
-   values recorded from `bcf54f01` to `1e-8` absolute (the values are pinned in the test with
-   the commit they came from).
-10. **Guard.** `max_memory_bytes` below the estimate refuses before any learner (a counting
-    learner records zero fits) with the text of section 1; the alternative's figures match a fit
-    of `WorkingBasis(interactions=False)`; a budget above the estimate fits;
-    `planned_fits(...).peak_bytes` equals the guard's figure. A mutation that drops the
-    `q_b^2` term from the estimate fails a check that the estimate is at least the bytes of the
-    buffers the fit allocates (measured with `tracemalloc` on a small fit).
-11. **Threads.** The solver path runs with BLAS limited to one thread (a probe learner-free
-    check through `threadpoolctl.threadpool_info` inside a patched `_lasso`), and the user's
-    limit is restored after.
+1. **Moments equal the dense problem.** Random problems (k = 1 and 2, weights with zeros, a
+   column constant on informative rows only, a constant column): `G`, `b`, `usable`, `scale`,
+   `lambda_max`, the collinear-unpenalized `ValueError` and the grid match a dense reference
+   written out from the `bcf54f01` formulas in the test, `1e-12` norm-relative, for one block and
+   for `block_rows = 7`.
+2. **Centering witnesses with mutation controls.** (a) k = 1: a transformer emitting
+   `2026 + 1e-4 N(0,1)` and `1e4 x` columns; the moment problem matches a long-double reference
+   to `1e-9` norm-relative; a mutation that skips centering exceeds `1e-6` (noise scale fixed so
+   the gap is several orders). (b) k = 2: an `A * (2026 + 1e-3 N(0,1))` column with
+   `force_arm=True`; per-arm centering matches to `1e-9`, and a mutation using global centering
+   fails with the `2.8e-4` error review 1 measured.
+3. **Unpenalized coefficients.** k = 1 and k = 2 with nonzero centering offsets: original-scale
+   coefficients match the dense `coefficients` to `1e-10` norm-relative.
+4. **Risk ties.** A fixture whose top 20 penalties have identical fold solutions with a nonzero
+   intercept: the chosen penalty index equals the dense reference's exactly, over 3 block sizes;
+   a mutation computing risks by one batched product over undeduplicated coefficients fails the
+   index check on this fixture (the fixture is chosen, and pinned with its seed, so that the
+   batched form breaks the tie).
+5. **Path solver.** (a) n > q, well-conditioned fixtures (condition of `G` below 1e6): every
+   grid solution meets `_slack`, coefficients match the `bcf54f01` solver's to `1e-8`
+   norm-relative, supports equal. (b) q > n: the reference is an independent solver, scikit-learn
+   `Lasso(precompute=True)` on the equivalent least-squares problem at `tol=1e-14`, polished by
+   the current `_feature_sign`; the fits `z c` and the l1 norms match to `1e-8` (Tibshirani,
+   Lemma 1); supports are not compared. (c) A tie law (two identical columns, hinges at equal
+   knots) exercises the LARS degenerate path and the polish. (d) LARS stopped by `max_iter`
+   (forced small through a monkeypatched constant): every penalty still meets `_slack`.
+6. **Segment objective.** The closed form equals `_lasso_objective` at every crossing to `1e-12`
+   relative on random segments; a mutation dropping the `t^2` term fails.
+7. **TSQR screen.** Kept sets equal the dense screen's outside exact-duplicate groups, with the
+   same rank and span (projection residual below `1e-10`), on matrices with exact duplicates,
+   near duplicates at `1e-9` and `1e-11` relative (either side of the tolerance) and rank
+   deficiency; inside an exact-duplicate group the first member is kept every time (100 seeds).
+   The per-arm bias R equals the dense bias R up to row signs; a mutation dropping the `R1` in
+   the upper-right block fails.
+8. **Selection equivalence.** `tests/unit/test_atmle_selection_equivalence.py` changes contract
+   (it compared bit for bit against a reference built from the public helpers, which now share
+   the new path). Its tests whose subject is gone are removed and named in the PR body: the
+   `xu` copied-once test, the slice-count test and the no-column-copy-during-folds test, which
+   check the dense implementation's memory behaviour. It keeps the dense `bcf54f01` algorithm
+   written out in the test as the reference and compares selected sets under the duplicate
+   contract, the penalty index exactly, risks to `1e-10` relative and coefficients to `1e-8`,
+   on its existing fixtures plus the tie fixture of test 4. Its memory bound test becomes the
+   streamed bound.
+9. **End-to-end equivalence, live reference.** On the fixtures of `test_atmle_engine.py` and
+   `test_atmle_workflow.py`, one fit with the new code and one with
+   `monkeypatch.setattr(atmle, "select_working_model", dense_reference)` (and the dense
+   dictionary), on the same nuisances: estimate, SE, selected names and diagnostics equal to
+   `1e-8`. No value is pinned from a past commit.
+10. **Guard.** `max_memory_bytes` below the prediction refuses before any learner (a counting
+    learner records zero fits) with `check_memory_budget`'s text and the alternative, whose
+    figures match a fit of `WorkingBasis(interactions=False)`; a budget above fits;
+    `planned_fits(...).peak_bytes` equals the guard's figure and `notes` names the widths and the
+    lasso work. A fixture where the `q_b^2` terms dominate (p = 30, n = 300, so `q_b^2` bytes are
+    above the row arrays): the tracemalloc peak of the selection stage is at most the prediction
+    and at least 1/1.5 of it; a mutation that drops the `q_b^2` terms makes the prediction fall
+    below the measured peak and fails. A per-selection width witness: a covariate with exactly 9
+    values on all rows and 8 on one selection's rows gives the selection's own width.
+11. **Threads.** Inside a patched `_lasso`, `threadpoolctl.threadpool_info` shows BLAS at one
+    thread; the user's limit is back after the fit.
 
-Existing tests whose exact-equality contracts change are edited, not loosened silently: each
-edit is listed in the PR body with the reason (the summation order of the moment build and the
-LARS warm start change last bits).
+Shared tests whose entries change, noted in the PR body: `test_atmle_refusals.py:381` (adaptive
+TMLE no longer refuses `max_memory_bytes`) and the engine-option table in
+`tests/unit/test_method_engine_options.py`.
 
 ## 5. Studies and comparison
 
-No registered study's law or verdict should move. The two registered adaptive TMLE studies are
-`adaptive_tmle_trial` and `adaptive_tmle_selective` (`tests/canonical/`). The claim "study moved:
-none" is earned by an equivalence comparison, not assumed:
+No registered study's law changes. The two registered adaptive TMLE studies are
+`adaptive_tmle_trial` (2,800 replicates, 17 scenarios, 24,739 s wall in its run log) and
+`adaptive_tmle_selective` (2,400 replicates, 83,323 s wall).
 
-**C1, equivalence on the registered laws.** Baseline `bcf54f01` against the candidate commit, on
-each study's declaration (law, n, learners, folds, seeds), for the first 200 replications of
-every cell (or all, if fewer). Recorded per replication: selected effect and bias columns,
-chosen penalty index, estimate, standard error, interval. Acceptance: identical selections and
-penalty indices in every replication, and estimate and SE within `1e-8` absolute. Any mismatch
-is investigated; a tie flip with both solutions meeting KKT is reported with its replication and
-then the study is regenerated in this PR ("<study> regenerated in #N"). Budget: the studies'
-run logs give per-replication fit times; the runner brief computes the CPU hours from them
-before running and a pilot of 5 replications per cell confirms them. This is a Python
-comparison run by a runner thread per the project rules, after the study-design review.
+**C1, full regeneration run with an in-process equivalence check.** Both studies are run in
+full with the candidate code from their declarations (law, n, learners, folds, seeds). Inside
+each replicate, every call of `select_working_model` and `WorkingDictionary.fit` also runs the
+dense `bcf54f01` reference (the test 8 reference, shipped in the study's comparison harness under
+`rows/X141/comparison/`, not in the library) on the same inputs, and the run records per call:
+kept dictionary columns, selected columns, penalty index, coefficients' max difference, KKT.
+Declared before the run:
+
+- A replicate matches when every call agrees (duplicate contract for kept sets, exact selected
+  sets and penalty indices, coefficients within `1e-8`).
+- All replicates match: "study moved: none". The committed artifacts stay, and the run's own
+  artifacts are discarded (they differ from the committed ones only by library-version drift in
+  the learners, which this row does not own).
+- Any replicate mismatches: the study is regenerated in this PR from this run's artifacts
+  ("<study> regenerated in #N"), and each mismatch is listed with its cause.
+
+Cost: one side of each study, about 110 and 370 CPU hours from the run logs, plus the reference
+selection (seconds per replicate at these sizes). It runs where it finishes soonest per
+`guide/studies.md` ("Where a study runs"), after the study-design review, in run-only threads
+with checkpoints, as the project rules require.
 
 **C2, scaling cells** (harness law "point", L0 learners, default method, `TrialATE("pooled")`,
-4-core 15 GB cloud machine, BLAS at the default and at one thread):
+4-core 15 GB cloud machine; BLAS at the default and at one thread). A noise pilot of 5 paired
+runs at n = 600, p = 10 fixes the repetition count before the paired runs. Memory acceptance is
+on the selection stage's own increment (tracemalloc peak inside selection, and high-water RSS
+minus the RSS at the stage marker); whole-process high-water RSS is recorded beside it. The
+0.8 to 1.5 band applies only where the predicted stage peak is at least half the whole-process
+peak. Thresholds:
 
 | cell | baseline (`bcf54f01`) | candidate acceptance |
 | --- | --- | --- |
-| n = 600, p = 10 | 10.5 s (X154) | wall at most 1.25 x baseline + 2 s; result equal per C1 tolerances |
-| n = 1,000, p = 20 | over 28 min, censored | under 2 min |
-| n = 10,000, p = 20 | over 30 min, censored | under 10 min |
-| n = 10,000, p = 100 | 13 GB stop at 43 s | completes, peak under 6 GB |
-| n = 100,000, p = 100 (R0) | not attempted (8.7 GB a copy) | completes under 13 GB, wall recorded; target under 2 h |
-| n = 100,000, p = 300 | not attempted | refused by the guard before any learner, with the computed alternative |
-| any cell | | measured peak RSS between 0.8 and 1.5 times the guard's estimate |
+| n = 600, p = 10 | 10.5 s (X154) | paired wall at most 1.25 x baseline + 2 s; results equal per test 9 tolerances |
+| n = 1,000, p = 20 | over 28 min, censored | library overhead (wall minus learner time) at most 2 min, X154-F2's bar |
+| n = 10,000, p = 20 | over 30 min, censored | overhead at most 5 min |
+| n = 100,000, p = 20 | not attempted | completes; overhead at most 15 min |
+| n = 300,000, p = 20 | not attempted | completes; overhead at most 45 min |
+| n = 1,000,000, p = 20 | not attempted | completes; overhead at most 2.5 h |
+| n = 10,000, p = 100 | 13 GB stop at 43 s | completes; stage increment at most the prediction (about 4 GB) |
+| n = 100,000, p = 100 (R0) | not attempted (8.7 GB a copy) | completes under 13 GB whole-process; wall recorded |
+| n = 100,000, p = 300 | not attempted | refused before any learner, with the computed alternative |
 
-Paired runs: 3 alternating baseline/candidate repetitions for the cells the baseline completes,
-1 for censored cells (the baseline cannot give a ratio there; the candidate's capacity is the
-result). The first two cells and the guard cells are cheap enough to run in the row thread; the
-100k cells go to a runner brief. Records go under `rows/X141/comparison/` with the procedure's
-fields (CPU, memory, versions, threads, RSS method). The 1M x 500 cell of the scope is reported
-as a guard refusal with its computed peak; no run.
+Paired runs (count from the pilot, at least 3) alternate baseline and candidate for the cells
+the baseline completes; censored cells run once (no ratio; the candidate's capacity is the
+result). The n up to 10,000 cells run in the row thread; the others go to a runner brief. Records
+go under `rows/X141/comparison/` with the procedure's fields. The 1M x 500 scope cell is
+reported as a guard refusal with its computed peak; no run.
 
-**Rollback.** If C1 fails on more than tie flips, the LARS warm start is removed first (the
-feature-sign path with the active-column changes stays) and C1 reruns; the moment build stays
-because its tests 1-4 pin it to `1e-12`.
+**If a cell misses.** n = 1,000, p = 20 and n = 10,000, p = 20 missing their bars: profile, then
+in order (i) a Cholesky factor kept across feature-sign iterations with rank-one updates, (ii)
+LARS only for the penalties below the first stall instead of the whole path; X154-F2 stays open
+until its cell passes, and a remaining miss is reported to Eric with the measured profile. A
+memory cell missing: the peak model is corrected from the measured buffers and the guard
+re-checked. **If C1 mismatches** beyond the study regeneration it already causes: the LARS warm
+start is switched off first and the mismatching replicates are rerun to locate the cause.
 
 ## 6. Plots and assessment
 
 No result class, fitted method, engine, target family, estimand or support key is added. Every
 plot and every refutation, validation and sensitivity operation on an `AdaptiveTMLEResult` reads
-the fit's selections, estimates and influence values, which this row leaves equal to the C1
-tolerances: unchanged. Operations that refit (refutations that rerun the estimator, the
-learner-assessment tools of X130) inherit the guard and the faster solver; their tests run in
-the fast suite. `max_memory_bytes` is now read by this engine, so `KINDS` and the capability
-sweep tests that list which engines accept it (`tests/unit/test_method_*` refusal tables) gain
-it; the implementer updates the route table and notes it in the PR as a shared-test edit.
+the fit's selections, estimates and influence values, which this row leaves equal to the test 9
+and C1 tolerances: unchanged. Operations that refit (refutations that rerun the estimator, the
+X130 learner-assessment tools) inherit the guard and the faster solver, and their fast-suite
+tests run unchanged. `max_memory_bytes` becomes read by this engine: the refusal tables of
+section 4 change.
 
 ## 7. Docs
 
 - `docs/technical-reference/adaptive-tmle.md`: the "Differences" paragraph ("the default stays
-  small") replaced by the widths at p = 10, 20, 100, 300, the memory and time scaling of the
-  streamed fit, the guard and its alternative; the solver section names LARS warm start,
-  feature-sign polish and the unchanged acceptance.
-- `docs/user-guide/trial-with-external-data.md` (path per `tests/docs_map.py`): a short
-  "Wide covariate sets" note with the guard and `WorkingBasis(interactions=False)`.
-- `AdaptiveTMLEMethod` and `Runtime.max_memory_bytes` docstrings.
-- No roadmap item leaves `docs/roadmap.md` (X141 stays open for parts 2 and 3); its section is
-  edited to mark part 1 delivered.
+  small") replaced by the widths at p = 10, 20, 100, 300, the streamed fit's memory and time
+  scaling, the guard and its alternative; the solver paragraph (lines 131-140) names the
+  closed-form segment objective, the lazy LARS start and the unchanged acceptance; the evidence
+  table (about line 577) gains `tests/unit/test_atmle_streamed.py`.
+- `docs/user-guide/trial-with-external-data.md`: a "Wide covariate sets" note with the guard and
+  `WorkingBasis(interactions=False)`.
+- `docs/user-guide/run-time-and-memory.md`: adaptive TMLE joins "Two kinds of fit check their
+  memory" and the table of guarded fits.
+- `docs/user-guide/settings.md` (line 158): adaptive TMLE reads `max_memory_bytes`.
+- `docs/technical-reference/scope-and-refusals.md`: the new refusal.
+- Docstrings: `AdaptiveTMLEMethod`, `Runtime.max_memory_bytes`, `PlannedFits.peak_bytes`,
+  `memory_budget_refusal`'s list (`methods.py:1445`).
+- `docs/roadmap.md` has no X141 section; the delivery is recorded in the technical reference and
+  in the plans TRACKER. `python -m tests.docs_impact` decides any further page.
 
 ## 8. Order of work
 
-1. Solver changes and tests 5, 6, 11 (fixes X154-F2 and F3 on their own; measurable at once).
+1. Solver changes and tests 5, 6, 11 (X154-F2 and F3); C2 cells at n up to 10,000, p = 20.
 2. Moments and streamed selection, tests 1-4, 8.
-3. TSQR screen and per-arm bias assembly, test 7.
+3. TSQR screen, duplicate rule and per-arm bias assembly, test 7.
 4. Guard, `planned_fits`, method field, test 10; then test 9.
-5. C2 small cells in thread; C1 design review, brief, runner; 100k cells by runner.
-6. Docs, docs-impact, PR with "study moved: none" or the regenerated study.
+5. C1 design review, briefs, runners; remaining C2 cells by runner.
+6. Docs, docs-impact, PR with "study moved: none" or the regenerated studies.
 
-Dependencies: none on other rows. X154 reviews the guard's implementation (offered). X155,
-X159, X165 feed parts 2 and 3 only.
+Dependencies: none on other rows. X154 reviews the guard's implementation (offered).
 
 ## 9. Open questions
 
 1. **Default dictionary at wide p.** Even streamed, the default's cost grows as `n p^4` in time
    and `p^4` in memory (the bias Gram), so 100k x 150 is past 16 GB. Screening or an additive
-   default changes the analysis. Recommendation: no default change in this row; the guard's
-   alternative names the additive basis with its computed cost, and after C2 the row reports the
-   measured 100k x 100 time to Eric, who decides whether a wide-p default is wanted (it would be
-   a new analysis choice with its own study).
-2. **Where the solver work is stated.** Recommendation: `PlannedFits.peak_bytes` (a generic
-   optional field other engines can fill), plus the widths in the guard's text; the learner fit
-   counts stay as they are.
-3. **Block size.** Recommendation: 32 MiB per block, which keeps every registered study's
-   problems in one block and the block buffer negligible next to the Gram at wide p.
+   default changes the analysis. Recommendation: no default change in this row (review 1
+   agrees); after C2 the row reports the measured 100k x 100 time to Eric, who decides whether a
+   wide-p default is wanted (a new analysis choice with its own study).
+2. **Where the solver work is stated.** Settled: `PlannedFits.peak_bytes` and the existing
+   `notes` field.
+3. **Block size.** Settled: 32 MiB.
