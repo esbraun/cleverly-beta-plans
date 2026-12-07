@@ -1,9 +1,11 @@
 import json,glob,os
 rows=[]
 for side in ("before","after"):
-    for f in sorted(glob.glob(f'/tmp/x137/ladder/{side}/*/record.json')):
+    for f in sorted(glob.glob(f'rows/X137/ladder/{side}/*/record.json')):
         r=json.load(open(f)); name=f.split('/')[-2]
         fits=r['fits'][1:] or r['fits']
+        if not fits:
+            rows.append((name,side,r['peak_rss']/1e9,0.0,None,'killed:'+r['status'])); continue
         pk=max(x['peak_above_data'] for x in fits)
         rows.append((name,side,pk/1e9,pk/r['design_bytes'],r['warm']['wall']['median'] if r.get('warm') else None, json.dumps(r.get('estimates'),sort_keys=True)))
 by={}

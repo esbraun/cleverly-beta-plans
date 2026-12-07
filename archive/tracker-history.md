@@ -466,6 +466,14 @@ Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, que
 | ---: | --- | --- | --- | --- |
 | 137 | X156 Continuous modified treatment policies and densities (adversarial audit, wave 2) | audit done (thread "Audit learners, then shift policies (X156)"): C1-C7 at 4e57880a, findings review 1; F1 major (fixed in cleverly-tmle #1034 with F2-F4 and X157-F1), F6 major (X150), F8 blocker (X182), F7 minor (X182, X147), F5 nit; scale evidence to X142 | none | merge #1034; close the row when it merges |
 
+### X180 (closed 2026-12-07)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 161 | X180 Plots: result displays (adversarial audit, wave 2) | fixing (thread "Audit result plots (X180)"); audit done, findings review 1 clean; X180-F1 to F6 minor, F7 nit, all in the minors PR cleverly-tmle #1031 | none | merge #1031 on green CI, close the row |
+
+- 2026-12-07 09:3x: X180 claimed (thread "Audit result plots (X180)").
+
 ### X146 (closed 2026-12-07)
 
 | order | row | status | owner | next step |
