@@ -62,6 +62,7 @@ rule holds: no margin, law, budget or cell changes to pass a test.
 | 9b | X150-F8 | major: `n_jobs=4` peaks at 10.5 designs above input at R1 (`findings/X150-F8.md`). Owner: X136 | X136 fix merged | none |
 | 9d | X168-F5 | major: survival fits hold 13-15 designs, pooled 7-10 GB at R0 (`findings/X168-F5.md`). Owner: X137 | X137 part 1 merged with residuals (a), (b), (c) recorded in X168-F5's disposition; F5 closes when part 2 settles (a) and (c) and the cross-fitted pooled 1M cell meets the amended line (b) | none |
 | 10 | X172-F10 | major: NCO in the adjustment set prints a rounding-error z (`findings/X172-F10.md`). Owner: X172 | refusal merged | none |
+| 10b | X172-F11 | major: a refute checkpoint keys a frame or series argument by its repr, so a resume can load another request's draws (`findings/X172-F11.md`). Owner: X172 | value-digest key merged with a regression test | none |
 | 11 | X148-F7 | major: clustered fold-evaluated `covariance()`/`contrast()` disagree with the reported variance (`findings/X148-F7.md`). Owner: X148 | #1025 merged | none |
 
 Not scheduled as fix work: owners whose reading finds no defect and whose interval errs wide or
