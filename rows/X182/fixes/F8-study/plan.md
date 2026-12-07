@@ -1,10 +1,31 @@
 # X182-F8 study plan: in-sample clustered TMLE on the normal reference at 40 or more clusters
 
-Rev 2 (remediated declaration; awaits the second design review of guide/studies.md step 2).
+Rev 3 (remediated declaration; awaits the third design review of guide/studies.md step 2).
 Finding: [X182-F8](../../../../external-review/library-audit-2026-12-06/findings/X182-F8.md) and
-its triage. Declaration: cleverly-tmle branch `claude/x182-f8-study` at `5f74bb8b` (Rev 1 was
-`7ea4b395`; off main `90ae450c`). Runner brief: [brief.md](brief.md). Review 1:
-[review-1.md](review-1.md).
+its triage. Declaration: cleverly-tmle branch `claude/x182-f8-study` at `882bc541` (Rev 1 was
+`7ea4b395`, Rev 2 `5f74bb8b`; off main `90ae450c`). Runner brief: [brief.md](brief.md).
+Reviews: [review-1.md](review-1.md), [review-2.md](review-2.md).
+
+## Rev 3 changes
+
+Each answers one line of [review-2.md](review-2.md).
+
+- **R2-1:** The pilot now covers every law at J = 40, 60 and 100 with 6,000 draws per cell
+  (54,000 keys, about 6 min on 4 workers). Every gated positive is sized at its own pilot
+  reading, J = 60 included. The committed J = 39 readings now size only the primary. R is the
+  smallest multiple of 400 at which the gated rule times the J = 100 band, both at the pilot
+  readings, passes with **predictive** probability of at least 0.95. Predictive means each
+  reading's pilot sampling error (coverage, bias, SE ratio at the cell's kurtosis) is integrated
+  out by Gauss-Hermite quadrature, per guide/studies.md "Calibration budgets". This gives
+  **R = 8,000**. `PLANNING_TABLE` holds the figures.
+- **R2-2:** `unequal_crt` stays gated at J = 40. Its predictive probability of any red is
+  0.00012 at R = 8,000. A red confined to `unequal_crt`, with no defect found and a low
+  `t_reference` arm, now has a declared reading (below, and in the properties docstring). A new
+  `LIMITS` line covers the cluster-randomized design.
+- **R2-3:** brief.md pushes one checkpoint archive per push, split over 90 MB, and restores it
+  with `cat` and `tar xzf`.
+- **R2-4:** The brief's first-checkpoint arithmetic is redone for 74,000 keys. The brief stays
+  NOT READY.
 
 ## Rev 2 changes
 
@@ -12,7 +33,7 @@ Each answers one line of [review-1.md](review-1.md).
 
 - **M1, M2:** G1/G2 (T11's rule) gate every count; the calibration band is also gated at
   J = 100 (two declared `PROPERTY_RULES` clauses and `band_verdicts`). At 40 and 60 the band is
-  reported only, with no route. The design test sizes R from the joint pass of both (R = 6,000).
+  reported only, with no route. The design test sizes R from the joint pass of both (R = 6,000; Rev 3 makes it 8,000).
   The T12 limits quote the measured J = 40/60 readings.
 - **M3:** Each row checks the reported SE against an independent hand computation,
   `sqrt(J var(bincount sums, ddof=1) / n^2)` (rel 1e-9). The design test checks that the hand
@@ -23,7 +44,7 @@ Each answers one line of [review-1.md](review-1.md).
   The study module now carries `LIMITS` for what stays unmeasured.
 - **M5:** Every red is a defect suspect. A red at any count means no row. The finite-sample
   route and the "largest red count" wording are gone.
-- **M6:** A committed pilot (`pilot` stream, 1,500 draws per law at J = 40 and 100) sizes P2
+- **M6:** A committed pilot (`pilot` stream, 1,500 draws per law at J = 40 and 100; Rev 3 extends it) sizes P2
   and the new law.
 - **M7:** The design test computes the primary pass probability: 0.912 at R = 1,000 and
   0.9998 at 2,000, so the primary is now R = 2,000.
@@ -116,60 +137,77 @@ T12 limits quote the measured readings.
 - A red G1, G2 or control at any count, or a red band at 100, means no support row comes from
   this run. X182-F8 stays open.
 - A band red at 100 is then routed by guide/studies.md "Red cells".
+- **Cluster-randomized reading.** Suppose these three things hold together:
+  - every red cell is an `unequal_crt` cell;
+  - the diagnosis finds no defect;
+  - the same cell's `t_reference` arm also reads low (coverage below 0.95).
+
+  Then the shortfall is read as the normal reference's at the number of clusters per arm
+  (about J / 2), not as a defect of the fit. X182-F8 stays open, no row is registered, and a
+  roadmap item covers the reference interval for cluster-randomized arm means (clusters per arm).
 - No resize, redraw, drop or relabel after a verdict is seen.
 
 ## Pilot (committed `pilot-summary.csv`)
 
-1,500 draws per law at J = 40 and 100 on the `pilot` stream; 64 s on 4 workers.
+6,000 draws per law and count on the `pilot` stream, disjoint from the declared stream; about
+6 min on 4 workers. Normal-reference positives:
 
-| law, J | normal coverage | SE ratio | max abs bias (SD) |
+| law, J | coverage | SE ratio | max abs bias (SD) |
 | --- | --- | --- | --- |
-| equal10_arms, 40 | 0.943-0.957 | 1.020-1.029 | 0.016 |
-| equal10_arms, 100 | 0.949-0.957 | 1.003-1.017 | 0.026 |
-| unequal_informative, 40 | 0.937-0.949 | 0.978-0.993 | 0.064 |
-| unequal_informative, 100 | 0.951-0.955 | 1.000-1.017 | 0.034 |
-| unequal_crt, 40 | 0.917-0.940 | 0.950-0.961 | 0.109 |
-| unequal_crt, 100 | 0.940-0.948 | 0.979-0.991 | 0.056 |
+| equal10_arms, 40 | 0.942-0.954 | 1.008-1.012 | 0.030 |
+| equal10_arms, 60 | 0.940-0.949 | 0.980-0.982 | 0.010 |
+| equal10_arms, 100 | 0.949-0.954 | 1.004-1.011 | 0.012 |
+| unequal_informative, 40 | 0.934-0.942 | 0.975-0.977 | 0.063 |
+| unequal_informative, 60 | 0.937-0.945 | 0.978-0.987 | 0.065 |
+| unequal_informative, 100 | 0.943-0.951 | 0.992-1.008 | 0.032 |
+| unequal_crt, 40 | 0.926-0.942 | 0.963-0.968 | 0.119 |
+| unequal_crt, 60 | 0.928-0.941 | 0.972-0.978 | 0.096 |
+| unequal_crt, 100 | 0.940-0.947 | 0.980-0.989 | 0.056 |
 
-- P2 at J = 40 tracks its law's P1 cells: log rr and log or cover 0.937-0.957.
-- The maximum kurtosis is 3.499, below the sizing value 3.5 (tested).
-- At J = 40 the cluster-randomized law reads the weakest coverage (0.917, `ey0`) and the smallest
-  SE ratio (0.950). The band would not gate it there.
+- On `unequal_crt` the weakest cell is `ey0`: coverage 0.926 at 40, 0.928 at 60 and 0.940 at
+  100. Its `t_reference` arm covers 0.934, 0.933 and 0.944. The t(J - 2) reference recovers
+  under one point, so the shortfall at 40 is not the normal quantile alone.
+- The IID arm covers 0.566 to 0.859; unequal `ey0` at 40 covers 0.846, and G1 rejects it
+  (tested).
+- The maximum kurtosis is 3.34, below the sizing value 3.5 (tested).
+- The 1,500-draw readings of Rev 2 are superseded. Draws 0 to 1,499 are the same seeds.
 
 ## Sizing (recomputed in the design test)
 
-R = 6,000 per cell is the smallest multiple of 400 at which the joint gated pass is at least 0.95.
+R = 8,000 per cell. All probabilities treat the cells as independent.
 
-- **Gated family.** 45 positives, G1 x G2, treated as independent. Plug-in readings:
-  - P1 on the two committed laws at 40 and 60: the committed J = 39 reading;
-  - everything else at 40 and 60: the J = 40 pilot;
-  - at 100: the J = 100 pilot.
-- **Band family.** 15 positives at J = 100, at target: SE ratio 1 - 1/(4(J - 1)), coverage 0.95,
-  kurtosis 3.5.
+- **Gated family.** 45 positives, G1 x G2, each at its own pilot reading.
+- **Band family.** 15 positives at J = 100, B1 x B2, each at its own pilot reading. The run's
+  SE-ratio interval is taken at kurtosis 3.5.
 
-| R | 2,000 | 4,000 | 4,800 | 6,000 |
+| R | 4,000 | 6,000 | 7,600 | 8,000 |
 | --- | --- | --- | --- | --- |
-| gated family | 0.243 | 0.781 | 0.882 | 0.961 |
-| band family at target | 0.062 | 0.958 | 0.993 | 1.000 |
-| joint | 0.015 | 0.748 | 0.876 | **0.961** |
+| gated family, predictive | 0.991 | 0.999 | 1.000 | 1.000 |
+| band family, predictive | 0.502 | 0.865 | 0.949 | 0.959 |
+| **joint, predictive (the sizing rule)** | 0.497 | 0.864 | 0.949 | **0.959** |
+| joint, plug-in at the pilot readings | 0.768 | 0.984 | 0.998 | 0.999 |
+| band family at target (information) | 0.958 | 1.000 | 1.000 | 1.000 |
 
-- The band family plugged in at the J = 100 pilot readings passes with probability 0.953 at
-  R = 6,000.
-- C1 at the largest law ratio (0.745) passes with probability > 0.999 at R = 6,000.
-- The primary passes with probability 0.912 at 1,000 and 0.9998 at 2,000.
+- The band binds. Its weakest cell is `unequal_crt` `ey0` at 100, with a predictive pass of
+  0.987 at R = 8,000 (plug-in 0.9994).
+- The predictive probability of any red on `unequal_crt` at J = 40 is 0.00012; any gated
+  G1/G2 red anywhere, 0.00013.
+- C1 at the largest law ratio (0.745) passes with probability > 0.999 at R = 8,000.
+- The primary passes with probability 0.912 at 1,000 and 0.9998 at 2,000, at the committed
+  J = 39 readings.
 
-## Cost (smokes, this branch)
+## Cost (smokes and pilot, this branch)
 
-- `--property-smoke 3` runs end to end in about 6 s: rows, summary with the band, one injected
-  failure and its accounting, and the primary smoke.
-- One draw-and-fit costs 0.016 to 0.019 s on one thread after warm-up.
+- `--property-smoke 3` runs end to end in about 6 s.
 - `--rate-smoke 200 --jobs 4` (1,800 keys, with checkpoints) ran in 14.0 s: **7,700 keys/min on
-  4 workers**, about 1,900 per worker. Each key writes one checkpoint file of about 4 KB.
+  4 workers**. Each checkpoint file is about 0.7 KB, and 1,800 of them archive to 1.3 MB.
+- The pilot (54,000 keys and their summary, no checkpoints) took about 6 min on 4 workers.
 - Declared work:
-  - 54,000 property keys, about 7 min on 4 workers;
+  - 72,000 property keys, about 9.5 min on 4 workers;
   - 2,000 primary keys, under 1 min;
-  - the summary of 810,000 rows, about 3 min (scaled from 90 s at 432,000).
-- **Estimate: about 15 min wall on 4 workers, under 1 CPU-hour.**
+  - the summary of 1,080,000 rows, about 4 min.
+- **Estimate: about 20 min wall on 4 workers, under 1.5 CPU-hours.** The checkpoint archive
+  should be about 55 MB.
 
 ## The support row (registered after the run, never on the declaration branch)
 
@@ -188,10 +226,11 @@ rows.append(
             "estimated GLM propensity.",
             "At 40 and 60 clusters the normal-reference interval covered <measured range> with "
             "SE ratio <measured range>; the calibration band is gated at 100 clusters only.",
-            # and the three LIMITS lines of tests/studies/clustered_in_sample_tmle.py:
+            # and the four LIMITS lines of tests/studies/clustered_in_sample_tmle.py:
             # no observed cluster-level covariate beyond the latent; sizes at most 18 with
             # mild imbalance (a dominant cluster or heavy-tailed sizes unmeasured); binary,
-            # unweighted, estimated GLM propensity only.
+            # unweighted, estimated GLM propensity only; cluster-randomized only at
+            # p = 1/2 with sizes 2 to 18 (stratified or matched CRTs not measured).
         ],
     )
 )
@@ -214,10 +253,8 @@ Out of scope:
 - cross-fitted variants;
 - the known-mechanism configuration.
 
-## Open questions for review 2
+## Open questions for review 3
 
-1. Is a P(joint pass) of 0.961 at R = 6,000 enough, or should R rise to the next multiple of
-   400 at which the band plug-in (0.953) also clears 0.95 by a margin?
-2. `unequal_crt` at J = 40 is the weakest gated cell (pilot coverage 0.917). Its G1 pass
-   probability is in the sizing table. Is a gate at 40 for a cluster-randomized design
-   acceptable, or should the row's limit read it separately?
+1. `unequal_crt` `ey0` reads 0.926 at J = 40 with `t_reference` only 0.934. The gate passes
+   it (G1's floor is 0.90), but it is the cell the declared cluster-randomized reading would
+   cover. Does the row's limit line also need to quote it once measured?

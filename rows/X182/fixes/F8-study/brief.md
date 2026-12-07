@@ -17,25 +17,30 @@ the docstring of `tests/studies/clustered_in_sample_properties.py`.
 
 ## Placement
 
-- **Work.** 2,000 primary keys, then 54,000 property keys (3 laws x 3 counts x 6,000 draws,
-  one in-sample GLM fit of five estimands per key), then a summary of 810,000 rows.
+- **Work.** 2,000 primary keys, then 72,000 property keys (3 laws x 3 counts x 8,000 draws,
+  one in-sample GLM fit of five estimands per key), then a summary of 1,080,000 rows. That is
+  74,000 keys in all.
 - **Rate.** Measured on the declaration branch with `--rate-smoke 200 --jobs 4` (1,800 keys,
   with checkpoints): **7,700 keys per minute on 4 workers**, which is about 1,900 per worker.
-- **Cloud estimate.** About 15 min of wall time on 4 workers:
-  - about 7 min for the property keys;
+  The pilot agrees: 54,000 keys and their summary took about 6 min on 4 workers.
+- **Cloud estimate.** About 20 min of wall time on 4 workers:
+  - about 9.5 min for the property keys (72,000 / 7,700);
   - under 1 min for the primary;
-  - about 3 min for the summary;
+  - about 4 min for the summary;
   - the rest for driver overhead.
 
-  Add about 1 h to set up and push, for about 1.25 h to a pushed result. Under 1 CPU-hour in all.
+  Add about 1 h to set up and push, for about 1.5 h to a pushed result. Under 1.5 CPU-hours in
+  all.
 - **Local estimate.** The same work. The local Study queue's launch wait is unknown: its
   statuses were last checked 2026-11-28, and if a step needs Eric's hands it waits until about
   8 AM Pacific.
 - **Choice: cloud, one runner, no shards.** If the coordinator confirms that the local thread
   can start at once, run the same commands locally, with Windows paths per guide/studies.md.
-- **First checkpoint.** After 5 minutes, the done count should be about 5 x 1,900 x J keys,
-  less the primary. If the run is on track to finish more than 50% later than the rate above,
-  tell the row thread.
+- **First checkpoint.** The keepalive's key count includes the primary's keys. Five minutes
+  after launch it should read about 5 x 1,900 x J keys: 38,000 at J = 4, out of 74,000. At that
+  pace every key is done after about 74,000 / (1,900 x J) minutes (9.7 min at J = 4), and the
+  summary follows. If the count is on track to finish more than 50% later than that (below
+  about 25,300 at J = 4 after 5 minutes, or 6,300 x J in general), tell the row thread.
 
 ## Setup
 
@@ -54,7 +59,7 @@ export J=$(nproc --all)
 export O=/tmp/x182-f8/out
 export PIDFILE=/tmp/x182-f8/run.pid
 export RUNS=$HOME/.cache/cleverly/runs/clustered-in-sample-tmle
-export TOTAL=56000
+export TOTAL=74000
 ENV
 source /tmp/x182-f8/env.sh
 echo "J=$J"
@@ -90,7 +95,7 @@ echo $! > $PIDFILE; cat $PIDFILE
 The run takes these steps:
 
 1. It fits the primary (2,000 keys).
-2. It runs the property phase (54,000 keys).
+2. It runs the property phase (72,000 keys).
 3. It summarizes, and writes the artifacts, `manifest.json` and `run.log` into `$O`.
 4. It copies them into `tests/canonical/clustered_in_sample_tmle/` and prints
    `copied N files ...`.
@@ -113,30 +118,49 @@ nothing.
 
 ## Checkpoints and resume
 
-- **Where checkpoints live.** Each finished key is one file of about 4 KB under
-  `$RUNS/<key>/checkpoints/cleverly-clustered-in-sample-tmle/{primary,properties}/`. That comes
-  to about 56,000 files and 230 MB at the end. The declared run keeps this scratch until the
-  results PR merges.
-- **When to push.** Push the scratch to the checkpoint branch:
+- **Where checkpoints live.** Each finished key is one small file (about 0.7 KB) under
+  `$RUNS/<key>/checkpoints/cleverly-clustered-in-sample-tmle/{primary,properties}/`. The
+  declared run keeps this scratch until the results PR merges.
+- **One archive per push.** Each push commits a single archive, `runs/ckpt.tgz`, holding the
+  scratch and the stdout log, as in `rows/X132/brief-declared.md`. The rate smoke's 1,800
+  checkpoints made a 1.3 MB archive, so the full run's 74,000 should come to about 55 MB, one file. If the
+  archive is over 90 MB, the block splits it (`split -b 90m`) into `runs/ckpt.tgz.part-aa`,
+  `-ab`, and so on.
+- **When to push.**
   - if the run is still going at 30 minutes, and every 30 minutes after that;
   - once when the run finishes.
 
   Push from a second worktree, never the running tree: the running tree's hash is part of the
-  resume key. The block stops at the first failing command:
+  resume key. `tar` exits 1 when a file changes while it reads, which is expected while the run
+  writes; an exit of 2 is an error, and the block stops there. The block also stops at any other
+  failing command:
 
   ```bash
   source /tmp/x182-f8/env.sh
+  C=/tmp/x182-f8-ckpt
   git fetch -q origin; git worktree prune
-  test -d /tmp/x182-f8-ckpt || git worktree add /tmp/x182-f8-ckpt -B claude/x182-f8-study-ckpt \
-    "$(git rev-parse -q --verify origin/claude/x182-f8-study-ckpt || git rev-parse origin/claude/x182-f8-study)"
+  if [ ! -d $C ]; then
+    if git rev-parse -q --verify origin/claude/x182-f8-study-ckpt >/dev/null; then
+      git worktree add $C -B claude/x182-f8-study-ckpt origin/claude/x182-f8-study-ckpt
+    else
+      git worktree add --no-track $C -B claude/x182-f8-study-ckpt origin/claude/x182-f8-study
+    fi
+  fi
   ( set -e
-    cd /tmp/x182-f8-ckpt
+    cd $C
     git pull -q --rebase origin claude/x182-f8-study-ckpt 2>/dev/null || true
     rm -rf runs && mkdir -p runs
-    cp -r $RUNS runs/
-    cp $O.stdout.log runs/stdout.log
-    git add -A runs
-    git commit -qm "X182-F8 declared run checkpoint: $(find runs -path '*checkpoints*' -type f | wc -l) keys"
+    rc=0
+    tar czf runs/ckpt.tgz --exclude='*.tmp' --warning=no-file-changed --warning=no-file-removed \
+      -C $HOME/.cache/cleverly/runs clustered-in-sample-tmle -C /tmp/x182-f8 out.stdout.log || rc=$?
+    echo "tar exit $rc"    # 1 is expected while the run writes; 2 is an error
+    [ $rc -le 1 ] || { echo "tar error: stop"; exit 1; }
+    if [ "$(stat -c %s runs/ckpt.tgz)" -gt 94371840 ]; then
+      split -b 90m runs/ckpt.tgz runs/ckpt.tgz.part- && rm runs/ckpt.tgz
+    fi
+    ls -l runs
+    git add -A -f runs
+    git commit -qm "X182-F8 declared run checkpoint: $(find $RUNS -path '*checkpoints*' -type f | wc -l) keys"
     git push -q origin claude/x182-f8-study-ckpt \
       || (git pull -q --rebase origin claude/x182-f8-study-ckpt && git push -q origin claude/x182-f8-study-ckpt)
     git log --oneline -1 )
@@ -144,15 +168,19 @@ nothing.
 
   Post each push's commit to the row thread.
 - **After a restart** (machine or session): redo Setup, restore the scratch, then relaunch the
-  exact Run block into a new empty `$O`:
+  exact Run block into a new empty `$O`. The `cat` reads either the single archive or its
+  parts, in order:
 
   ```bash
   source /tmp/x182-f8/env.sh
   git fetch origin claude/x182-f8-study-ckpt
-  mkdir -p $HOME/.cache/cleverly/runs /tmp/x182-f8/restore
+  rm -rf /tmp/x182-f8/restore && mkdir -p /tmp/x182-f8/restore $HOME/.cache/cleverly/runs
   git archive origin/claude/x182-f8-study-ckpt runs | tar -x -C /tmp/x182-f8/restore
+  cat /tmp/x182-f8/restore/runs/ckpt.tgz* | tar xzf - -C /tmp/x182-f8/restore
   rm -rf $RUNS
-  mv /tmp/x182-f8/restore/runs/clustered-in-sample-tmle $HOME/.cache/cleverly/runs/
+  mv /tmp/x182-f8/restore/clustered-in-sample-tmle $HOME/.cache/cleverly/runs/
+  mv /tmp/x182-f8/restore/out.stdout.log /tmp/x182-f8/previous.stdout.log
+  find $RUNS -path '*checkpoints*' -type f | wc -l     # keys restored
   rm -rf /tmp/x182-f8/restore $O $O.stdout.log $PIDFILE
   ```
 
