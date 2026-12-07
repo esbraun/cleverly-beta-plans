@@ -14,9 +14,9 @@ Read first: the "Second rerun declaration" in the docstring of
 `tests/studies/survival_calibration_continuous.py`.
 
 - **Switch knots inside the window.** The old knots were the medians of law C's event and
-  censoring times (1.005 and 1.156). They sat at or past the switch laws' target times, where a
-  windowed fit cannot see them, so D1, D3, D4 and D6 would have measured a switch that the fit
-  cannot detect.
+  censoring times (1.005 and 1.156). They sat past the target times of NPHc and CWc and near the end
+  of the window of NPH and CW, so a windowed fit had little or no follow-up after the switch to
+  see. (The driver's declaration says "at or past"; it is left as declared.)
   - In `tests/studies/_survival_calibration_laws.py`, each knot now halves its proportional base
     law's occurrences before `t80`. The base is `Cc` for the competing-cause twins and `C`
     otherwise.
@@ -65,8 +65,10 @@ three readings, 3,000 draws each) match in every recorded column except `record_
 | primary | bias, coverage, SE ratio | -0.00095, 0.947, 0.987 | -0.00104, 0.947, 0.990 |
 
 Every gate passes, and no D cell's size run is a defect suspect: each reads 0.010 to 0.015. The
-blind spot INT now reads 0.046 (Wilson 0.035 to 0.061). That is still no more than the nominal 5%,
+blind spot INT now reads 0.046 (Wilson 0.035 to 0.061). That is at about the nominal 5%,
 and the page and the row sentence say so.
+
+Implementation review (Opus): no blockers or majors; four prose minors and a nit, fixed in 565451ae.
 
 ## Evidence
 
