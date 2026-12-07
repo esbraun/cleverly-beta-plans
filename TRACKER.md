@@ -190,8 +190,8 @@ A finished item leaves this table in the PR that registers its result.
 
 | # | row / study | branch @ commit | command | budget | reading | status |
 | ---: | --- | --- | --- | --- | --- | --- |
-| 69 | X141 C1 / `adaptive-tmle-trial` with the equivalence hook | cleverly-tmle `claude/x141-c1-run` @ `f05b5fe5` | [rows/X141/brief-c1.md](rows/X141/brief-c1.md) steps 1-4 | about 7.5 h on 16 cores | X141 thread | ready |
-| 70 | X141 C1 / `adaptive-tmle-selective` with the equivalence hook | cleverly-tmle `claude/x141-c1-run` @ `f05b5fe5` | [rows/X141/brief-c1.md](rows/X141/brief-c1.md) steps 5-6 (after 69) | about 25 h on 16 cores | X141 thread | ready |
+| 80 | X141 C1 / `adaptive-tmle-trial` with the equivalence hook | cleverly-tmle `claude/x141-c1-run` @ `f05b5fe5` | [rows/X141/brief-c1.md](rows/X141/brief-c1.md) steps 1-4 | about 7.5 h on 16 cores | X141 thread | ready |
+| 81 | X141 C1 / `adaptive-tmle-selective` with the equivalence hook | cleverly-tmle `claude/x141-c1-run` @ `f05b5fe5` | [rows/X141/brief-c1.md](rows/X141/brief-c1.md) steps 5-6 (after 80) | about 25 h on 16 cores | X141 thread | ready |
 
 Statuses were checked on the local machine on 2026-11-28 (read only). Every other local run since
 2026-11-10 is already committed and pushed. Items 54 (band wave 2, installed #629) and 61

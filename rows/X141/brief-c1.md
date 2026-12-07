@@ -11,7 +11,7 @@ design ready.
 | cloud | no `--shard` in these drivers, so one runner per study on 4 cores: about 28 h (trial) and 92 h (selective) from the run logs' 110 and 370 CPU hours plus the reference (about 10%). Both exceed the 24 h runner limit. |
 | local (16 cores) | trial about 7.5 h, selective about 25 h (the studies' own last local runs, 24,739 s and 83,323 s, plus the reference), run one after the other. |
 
-Choice: **local**, queue items 69 (trial) and 70 (selective), trial first.
+Choice: **local**, queue items 80 (trial) and 81 (selective), trial first.
 
 ## What runs
 

@@ -12,7 +12,7 @@
   at `f05b5fe5`, frozen for C1 as `claude/x141-c1-run` (never moved).
 - Open PRs: plans #1445.
 - Running jobs: C2 cells in this thread's cloud session (n 10,000 x 20, then 10,000 x 100
-  default and additive); C1 items 69 and 70 queued for the local thread.
+  default and additive); C1 items 80 and 81 queued (after X148-F11, about 2026-12-08 17:30Z) for the local thread.
 - Open decisions: Eric, ship part 1 now with X154-F2 still over its 2 min bar (n 1,000 x 20
   at about 290 s, from over 28 min) or hold until it passes (decision card, 2026-12-07).
 - Next step: C1 locally; C2 records under `rows/X141/comparison/`; C2 runner brief for the
