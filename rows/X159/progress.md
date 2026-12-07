@@ -2,13 +2,14 @@
 
 ## Current state
 
-- State: audit at cleverly-tmle main 4e57880a. promises.md (P1-P22), probes p01-p12, coverage.md draft. F1 (blocker, EP label ignores outcome type) fixed in cleverly-tmle #1027 (reviewed clean, based on #1010's branch, merges after #1010). F2 (minor, band below pointwise) filed. EP outcome-types study plan (plan-ep-outcome-types.md) rev 4: design review clean after three rounds. C6 R0 cells done (rerun of LOADED cells in /tmp/audit-X159/cells/*-R0c).
-- Scratch: /tmp/audit-X159 (cells, fuzz, smoke results); delete at row end.
-- Branches: plans `claude/project-thread-txmphh` (plans PR #1423); cleverly-tmle `claude/project-thread-txmphh` (#1027, worktree /home/user/x159-fix).
-- Open PRs: cleverly-tmle #1027, plans #1423.
-- Running jobs: R0 reruns (/tmp/audit-X159/run_r0b.sh).
+- State: audit at cleverly-tmle main 4e57880a. promises.md (P1-P22), probes p01-p17, coverage.md rewritten after findings review 1. F1 (blocker, EP outcome-type label) in #1027; F2 (minor) carried by X149's #1017; F3 (blocker, EP schedule label) in #1040 (on #1027's branch); F4 (major, duplicate terms) plus minors (alpha, empty predict, dropped modifier, arm naming, singular heterogeneity covariance) in #1036. EP outcome-types study plan rev 4 (design review clean); study build and CatBoost scale cells (brief-scale-L1.md) are with their threads.
+- Scratch: /tmp/audit-X159 (cells, fuzz, fuzz2, specs); delete at row end.
+- Branches: plans `claude/project-thread-txmphh` (plans #1423); cleverly-tmle `claude/project-thread-txmphh` (#1027, worktree /home/user/x159-fix holds claude/x159-f3 for #1040), `claude/x159-minors` (#1036, worktree /home/user/x159-minors).
+- Open PRs: cleverly-tmle #1027, #1036, #1040; plans #1423.
+- Running jobs: fuzz2 (point-weights, /tmp/audit-X159/fuzz2), then interactions R0 cells (run_wide.sh -> wide.log).
 - Open decisions: none.
-- Next step: merge #1027 after #1010; ep-outcome-types declaration + design test + pilot on a cleverly-tmle branch; EP fuzz rerun on pinned main; n/p ladders and R1 cells; findings review; minors PR.
+- Merge order: #1010 (X182) -> retarget #1027 to main, merge -> retarget #1040 to main, merge. #1036 is independent (base main).
+- Next step: harness crosscheck on fuzz2; read interactions cells; findings review 2; register the EP outcome-types study results and flip labels on evidence.
 
 ## Log
 
@@ -17,3 +18,4 @@ One dated entry per step, newest last.
 - 2026-12-06: row opened (roster approved by Eric).
 - 2026-12-07: claimed by thread "Audit conditional effects and EP learner (X159)".
 - 2026-12-07: probes p01-p06; heterogeneity test level smoke (R = 200, n = 2,000) clean at q = 1, 2, 10, 30 and binary q = 2; X159-F1 filed (EP label ignores outcome type).
+- 2026-12-07: findings review 1 remediated (probes p03/p05/p06 fixed; p15, p17 added; coverage rewritten). Singular heterogeneity covariance refusal added to #1036. F3 PR #1040 opened.

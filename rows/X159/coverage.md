@@ -78,7 +78,7 @@ and counts 30 fits for 30 made.
 | item | verdict |
 | --- | --- |
 | EP label against the studies' outcome types | X159-F1 (blocker, label): fixed in cleverly-tmle #1027 |
-| EP label against the studies' schedule | X159-F3 (blocker, label): a declared schedule read supported whatever its sizes; fixed on cleverly-tmle claude/x159-f3 (the measured `3 + floor(log2(n / 1000))` rule only) |
+| EP label against the studies' schedule | X159-F3 (blocker, label): a declared schedule read supported whatever its sizes; fixed in cleverly-tmle #1040 (the measured `3 + floor(log2(n / 1000))` rule only) |
 | projection labels key outcome type, per-arm regression, compositions | pass (p01, p03, p12) |
 | band label, own row | pass (p08: experimental with its reason on a continuous outcome) |
 | EP fixed size `model=None` experimental, declared schedule supported | X159-F3: `size=5` read experimental and `size=lambda n: 5` supported for the same computation; after the fix both read experimental (p13) |
