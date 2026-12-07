@@ -18,6 +18,9 @@ warnings.simplefilter("ignore")
 block = sys.argv[1]; n = int(sys.argv[2]) if len(sys.argv) > 2 else 100_000
 p = int(sys.argv[3]) if len(sys.argv) > 3 else 100
 proc = psutil.Process()
+only_balance_split = block == "long_balance_split"
+if only_balance_split:
+    block = "long"
 
 def measure(tag, fn):
     plt.close("all")
@@ -75,6 +78,14 @@ elif block == "long":
     for tag, fn in [("overlap", lambda: P.overlap(res)), ("weights", lambda: P.weights(res)),
                     ("balance", lambda: P.balance(res)), ("calibration", lambda: P.calibration(res)),
                     ("influence", lambda: P.influence(res)), ("result.plot", lambda: res.plot())]:
+        if only_balance_split and tag != "balance":
+            continue
+        if only_balance_split:
+            from cleverly.sensitivity import covariate_balance
+            holder = {}
+            measure("covariate_balance_only", lambda: (holder.setdefault("t", covariate_balance(res)), plt.figure())[1])
+            measure("balance_from_table", lambda: P.balance(holder["t"]))
+            continue
         measure(tag, fn)
 elif block == "balance_split":
     from cleverly.sensitivity import covariate_balance
@@ -89,7 +100,7 @@ elif block == "balance_flagged":
     import pandas as pd
     from scipy.special import expit
     rng = np.random.default_rng(0)
-    X = rng.normal(size=(n, p)); a = rng.binomial(1, expit(X @ np.full(p, 0.6 / np.sqrt(p) * 3)))
+    X = rng.normal(size=(n, p)); a = rng.binomial(1, expit(X @ np.full(p, 0.15)))
     y = rng.binomial(1, expit(0.3 * a + X[:, 0]))
     cols = [f"w{j:03d}" for j in range(p)]
     frame = pd.DataFrame(X, columns=cols); frame["A"] = a; frame["Y"] = y
