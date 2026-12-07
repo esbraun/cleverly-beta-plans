@@ -19,4 +19,4 @@ r=st.identify(ATE()).estimate(method=m, outcome_learner=cb(), treatment_learner=
 print("folds", getattr(r,'folds',None) and len(set(np.asarray(r.folds.assignment if hasattr(r.folds,'assignment') else []))))
 print("fit", collections.Counter((a,b[1]) for a,b in log)); 
 print("fit row sizes", sorted(collections.Counter(b[0] for a,b in log).items())[:8])
-log.clear(); r.sensitivity.evalue(); print("evalue", collections.Counter((a,b[1]) for a,b in log)); print(sorted(collections.Counter(b[0] for a,b in log).items())[:8])
+log.clear(); r.assess(); print("no-flag assess()", collections.Counter((a,b[1]) for a,b in log)); print(sorted(collections.Counter(b[0] for a,b in log).items())[:8])

@@ -19,3 +19,12 @@ Summary of the reviewer's report and its remediation.
 | gap (minor): C4 fuzzer, warnings, planned_refits | | added |
 | gap (minor): C5 too quick | | the nuisance note against the fit's status |
 | nit: autosummary omissions | | nit for the minors PR |
+
+## Repeat review (Opus, fresh subagent, 2026-12-07)
+
+Every remediation row fixed; no blocker or major, so the loop ends after its minors and nits:
+p12 printed only the rows that scale (now prints all), p14 lacked three of F7's facts (added;
+F7 corrected to `ValueError`/`TypeError` and the cached-`validate` condition), the memory
+verdict now says RSS growth and quotes the cells' peaks (raw numbers in `cells/`), the X143
+evidence sentence on default reduced slots corrected, `p17` prints the near-constant outcome's
+score, `p15` now counts a no-flag `assess()` and `p16` holds the CatBoost timings.

@@ -11,4 +11,4 @@ for c in (1e-3, 1.0, 1e3):
     st = CausalStudy(f, design=PointTreatment(outcome="Y", treatment="A", adjustment=("W1", "W2")))
     r = st.identify(ATE()).estimate(method=DRTMLEMethod(targeting=__import__("cleverly").Targeting(q_bounds=(float(f.Y.min())-abs(c), float(f.Y.max())+abs(c))), reduced_outcome_learner=LinearRegression(), reduced_mechanism_residual_learner=LinearRegression()), outcome_learner=LinearRegression(), treatment_learner=LogisticRegression(), random_state=0)
     for row in score_check(r).rows:
-        if row.kind != "fluctuation": print(f"c={c:g} {row.name:22s} score={row.score:.3e} thr={row.threshold:.3e} init={row.score_initial:.3e}")
+        print(f"c={c:g} {row.name:22s} score={row.score:.3e} thr={row.threshold:.3e} init={row.score_initial:.3e}")

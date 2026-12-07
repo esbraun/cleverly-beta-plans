@@ -42,7 +42,7 @@ family rows that own their fits.
 | item | verdict |
 | --- | --- |
 | pandas `Series` and NumPy arguments to cached operations | X178-F1 |
-| sampling weights; 150 clusters of 10; 1 % treated; perfect separation; a near-constant binary outcome (3 events in 1,500); string arm labels; dotted and spaced column names | pass (`p10`): every check runs and summarizes; 1 % treated and separation read `overlap: warning`, separation also `models: warning`; the near-constant outcome reads `equations solved: failed`, a true failure (the fluctuation stopped on `separation_suspected`, score 5.0e-4 against a bar of 5.1e-8); no warning raised by `assess()` in any case |
+| sampling weights; 150 clusters of 10; 1 % treated; perfect separation; a near-constant binary outcome (3 events in 1,500); string arm labels; dotted and spaced column names | pass (`p10`): every check runs and summarizes; 1 % treated and separation read `overlap: warning`, separation also `models: warning`; the near-constant outcome reads `equations solved: failed`, a true failure (the fluctuation stopped on `separation_suspected`, score 5.0e-4 against a bar of 5.1e-8, `p17`); no warning raised by `assess()` in any case |
 | outcome units far from 1 (span 1.4e-5 to 1.4e6) | X178-F3 |
 | a coverage study with failing draws; a checkpoint holding another object | X178-F5, X178-F6 |
 | unknown operation, non-mapping `arguments`, unknown refute test, an argument to an argument-free check | pass (named `KeyError`, `TypeError`, `ValueError`, `p07`) |
@@ -74,9 +74,9 @@ cost of the DR-TMLE E-value is wrong (X178-F2).
 | R0 (100k x 100, L0): `support` 0.06 s, `nuisance_models` 5.4 s, `score_equations` 0.002 s, `influence` 0.01 s, `validate` 5.6 s, `run_all` 5.5 s, `assess()` 5.5 s, `assess(include_retargets=True)` 6.0 s; fit 7.8 s wall | pass (threshold max(60 s, 0.5 x fit)) |
 | R1 (100k x 100, CatBoost): `support` 0.07 s, `nuisance_models` 5.2 s, `score_equations` 0.003 s, `influence` 0.01 s, `validate` 5.0 s, `run_all` 5.6 s, `assess()` 5.9 s, `assess(include_retargets=True)` 6.3 s; fit 175 s wall (169 s learner, 6 s overhead) | pass. The DR-TMLE E-value refits are outside this route (X178-F2) |
 | `assess()` with no flags fits no learner, every harness composition | X178-F2 (DR-TMLE: about 65 min of CatBoost refits at n = 100,000 by the findings review's timing); pass elsewhere (`p03`) |
-| n ladder, L0, p = 100, warm median of 3 (`p11`): `nuisance_models` 0.64, 1.6, 5.2, 15.6 s at 10k, 30k, 100k, 300k; `validate` and `assess()` the same within 0.3 s; `support` 0.007 to 0.17 s | pass: local slopes 0.84 to 1.0 (bar 1.3); extrapolated to 1M about 52 s |
+| n ladder, L0, p = 100, warm median of 3 (`p11`): `nuisance_models` 0.64, 1.6, 5.2, 15.6 s at 10k, 30k, 100k, 300k; `validate` and `assess()` the same within 0.3 s; `support` 0.007 to 0.17 s | pass: local slopes 0.84 to 1.0 (bar 1.3); extrapolated to 1M about 52 s (output in `cells/p11-ladder.txt`) |
 | p ladder | not applicable: the checks read stored predictions (one column per model), so their cost does not grow with p; R0 and R1 at p = 100 agree |
-| peak memory | pass: RSS growth of each check at R0 and R1 at most 16 MB (`ops-L*.json` in the cells; the evidence file) |
+| memory | pass on RSS growth, not peak: the process RSS after each check exceeds the RSS before it by at most 15.6 MB at R0 and R1 (`cells/ops-R0.json`, `cells/ops-R1.json`); the cells' whole-run peak, fit included, is 1.19 GB at R0 and 1.46 GB at R1, below 3 GB. A check's own transient peak was not sampled |
 | R2 | not applicable: no check grows with p |
 
 ## C7 API consistency
