@@ -1,0 +1,3 @@
+no replicates   psi 0.231666 n_folds (10, None) warnings []
+BRR strata=     psi 0.232508 n_folds (2, None) warnings []
+BRR no strata   psi 0.231666 n_folds (10, None) warnings []

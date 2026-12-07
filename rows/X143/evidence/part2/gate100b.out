@@ -1,0 +1,60 @@
+4
+7c7b1b15 X181-F4: stratum codes from one mixed-radix key per row
+4e57880a Merge pull request #1020 from esbraun/claude/x163-minors
+== rep 1 audit long_balance_split load 1.86 1.55 2.27
+{"block": "long", "fit_s": 49.1}
+{"block": "long", "n": 100000, "p": 100, "plot": "covariate_balance_only", "draw_s": 115.61, "figsize_in": [6.4, 4.8], "png_s": 0.01, "png_MB": 0.0, "svg_s": 0.0, "svg_MB": 0.0, "peak_above_MB": 3380}
+{"block": "long", "n": 100000, "p": 100, "plot": "balance_from_table", "draw_s": 1.65, "figsize_in": [12.2, 19.6], "png_s": 0.72, "png_MB": 0.29, "svg_s": 0.67, "svg_MB": 0.27, "peak_above_MB": 1}
+== rep 1 audit long load 1.87 1.56 2.14
+{"block": "long", "fit_s": 43.6}
+{"block": "long", "n": 100000, "p": 100, "plot": "overlap", "draw_s": 0.32, "figsize_in": [10.5, 12.7], "png_s": 0.88, "png_MB": 0.21, "svg_s": 0.68, "svg_MB": 0.42, "peak_above_MB": 2}
+{"block": "long", "n": 100000, "p": 100, "plot": "weights", "draw_s": 0.17, "figsize_in": [7.0, 6.4], "png_s": 0.2, "png_MB": 0.09, "svg_s": 0.22, "svg_MB": 0.09, "peak_above_MB": 1}
+{"block": "long", "n": 100000, "p": 100, "plot": "balance", "draw_s": 115.26, "figsize_in": [12.2, 19.6], "png_s": 0.56, "png_MB": 0.29, "svg_s": 0.53, "svg_MB": 0.27, "peak_above_MB": 3399}
+{"block": "long", "n": 100000, "p": 100, "plot": "calibration", "draw_s": 1.47, "figsize_in": [13.0, 17.1], "png_s": 0.59, "png_MB": 0.17, "svg_s": 0.52, "svg_MB": 0.28, "peak_above_MB": 0}
+{"block": "long", "n": 100000, "p": 100, "plot": "influence", "draw_s": 0.01, "figsize_in": [5.2, 5.6], "png_s": 0.07, "png_MB": 0.06, "svg_s": 0.06, "svg_MB": 0.05, "peak_above_MB": 0}
+{"block": "long", "n": 100000, "p": 100, "plot": "result.plot", "draw_s": 0.03, "figsize_in": [7.0, 5.0], "png_s": 0.09, "png_MB": 0.05, "svg_s": 0.09, "svg_MB": 0.06, "peak_above_MB": 0}
+== rep 1 new long_balance_split load 1.95 1.58 2.03
+{"block": "long", "fit_s": 40.9}
+{"block": "long", "n": 100000, "p": 100, "plot": "covariate_balance_only", "draw_s": 25.17, "figsize_in": [6.4, 4.8], "png_s": 0.01, "png_MB": 0.0, "svg_s": 0.0, "svg_MB": 0.0, "peak_above_MB": 654}
+{"block": "long", "n": 100000, "p": 100, "plot": "balance_from_table", "draw_s": 1.42, "figsize_in": [12.2, 19.6], "png_s": 0.64, "png_MB": 0.29, "svg_s": 0.57, "svg_MB": 0.27, "peak_above_MB": 77}
+== rep 1 new long load 1.87 1.60 2.00
+{"block": "long", "fit_s": 43.0}
+{"block": "long", "n": 100000, "p": 100, "plot": "overlap", "draw_s": 0.3, "figsize_in": [10.5, 12.7], "png_s": 0.77, "png_MB": 0.21, "svg_s": 0.59, "svg_MB": 0.42, "peak_above_MB": 3}
+{"block": "long", "n": 100000, "p": 100, "plot": "weights", "draw_s": 0.15, "figsize_in": [7.0, 6.4], "png_s": 0.18, "png_MB": 0.09, "svg_s": 0.17, "svg_MB": 0.09, "peak_above_MB": 2}
+{"block": "long", "n": 100000, "p": 100, "plot": "balance", "draw_s": 23.9, "figsize_in": [12.2, 19.6], "png_s": 0.67, "png_MB": 0.29, "svg_s": 0.56, "svg_MB": 0.27, "peak_above_MB": 684}
+{"block": "long", "n": 100000, "p": 100, "plot": "calibration", "draw_s": 1.51, "figsize_in": [13.0, 17.1], "png_s": 0.63, "png_MB": 0.17, "svg_s": 0.48, "svg_MB": 0.28, "peak_above_MB": 0}
+{"block": "long", "n": 100000, "p": 100, "plot": "influence", "draw_s": 0.01, "figsize_in": [5.2, 5.6], "png_s": 0.06, "png_MB": 0.06, "svg_s": 0.06, "svg_MB": 0.05, "peak_above_MB": 0}
+{"block": "long", "n": 100000, "p": 100, "plot": "result.plot", "draw_s": 0.03, "figsize_in": [7.0, 5.0], "png_s": 0.09, "png_MB": 0.05, "svg_s": 0.08, "svg_MB": 0.06, "peak_above_MB": 0}
+== rep 2 audit long_balance_split load 1.77 1.59 1.96
+{"block": "long", "fit_s": 40.9}
+{"block": "long", "n": 100000, "p": 100, "plot": "covariate_balance_only", "draw_s": 113.9, "figsize_in": [6.4, 4.8], "png_s": 0.01, "png_MB": 0.0, "svg_s": 0.0, "svg_MB": 0.0, "peak_above_MB": 3381}
+{"block": "long", "n": 100000, "p": 100, "plot": "balance_from_table", "draw_s": 1.56, "figsize_in": [12.2, 19.6], "png_s": 0.67, "png_MB": 0.29, "svg_s": 0.68, "svg_MB": 0.27, "peak_above_MB": 1}
+== rep 2 audit long load 1.71 1.54 1.87
+{"block": "long", "fit_s": 46.3}
+{"block": "long", "n": 100000, "p": 100, "plot": "overlap", "draw_s": 0.3, "figsize_in": [10.5, 12.7], "png_s": 0.7, "png_MB": 0.21, "svg_s": 0.6, "svg_MB": 0.42, "peak_above_MB": 2}
+{"block": "long", "n": 100000, "p": 100, "plot": "weights", "draw_s": 0.14, "figsize_in": [7.0, 6.4], "png_s": 0.16, "png_MB": 0.09, "svg_s": 0.16, "svg_MB": 0.09, "peak_above_MB": 2}
+{"block": "long", "n": 100000, "p": 100, "plot": "balance", "draw_s": 111.57, "figsize_in": [12.2, 19.6], "png_s": 0.73, "png_MB": 0.29, "svg_s": 0.66, "svg_MB": 0.27, "peak_above_MB": 3366}
+{"block": "long", "n": 100000, "p": 100, "plot": "calibration", "draw_s": 1.84, "figsize_in": [13.0, 17.1], "png_s": 0.7, "png_MB": 0.17, "svg_s": 0.63, "svg_MB": 0.28, "peak_above_MB": 0}
+{"block": "long", "n": 100000, "p": 100, "plot": "influence", "draw_s": 0.01, "figsize_in": [5.2, 5.6], "png_s": 0.09, "png_MB": 0.06, "svg_s": 0.07, "svg_MB": 0.05, "peak_above_MB": 0}
+{"block": "long", "n": 100000, "p": 100, "plot": "result.plot", "draw_s": 0.03, "figsize_in": [7.0, 5.0], "png_s": 0.1, "png_MB": 0.05, "svg_s": 0.13, "svg_MB": 0.06, "peak_above_MB": 0}
+== rep 2 new long_balance_split load 1.68 1.49 1.79
+{"block": "long", "fit_s": 39.3}
+{"block": "long", "n": 100000, "p": 100, "plot": "covariate_balance_only", "draw_s": 20.22, "figsize_in": [6.4, 4.8], "png_s": 0.01, "png_MB": 0.0, "svg_s": 0.0, "svg_MB": 0.0, "peak_above_MB": 641}
+{"block": "long", "n": 100000, "p": 100, "plot": "balance_from_table", "draw_s": 1.43, "figsize_in": [12.2, 19.6], "png_s": 0.63, "png_MB": 0.29, "svg_s": 0.64, "svg_MB": 0.27, "peak_above_MB": 77}
+== rep 2 new long load 1.52 1.46 1.76
+{"block": "long", "fit_s": 39.9}
+{"block": "long", "n": 100000, "p": 100, "plot": "overlap", "draw_s": 0.29, "figsize_in": [10.5, 12.7], "png_s": 0.74, "png_MB": 0.21, "svg_s": 0.63, "svg_MB": 0.42, "peak_above_MB": 2}
+{"block": "long", "n": 100000, "p": 100, "plot": "weights", "draw_s": 0.16, "figsize_in": [7.0, 6.4], "png_s": 0.17, "png_MB": 0.09, "svg_s": 0.17, "svg_MB": 0.09, "peak_above_MB": 1}
+{"block": "long", "n": 100000, "p": 100, "plot": "balance", "draw_s": 22.74, "figsize_in": [12.2, 19.6], "png_s": 0.63, "png_MB": 0.29, "svg_s": 0.59, "svg_MB": 0.27, "peak_above_MB": 678}
+{"block": "long", "n": 100000, "p": 100, "plot": "calibration", "draw_s": 1.51, "figsize_in": [13.0, 17.1], "png_s": 0.61, "png_MB": 0.17, "svg_s": 0.5, "svg_MB": 0.28, "peak_above_MB": 0}
+{"block": "long", "n": 100000, "p": 100, "plot": "influence", "draw_s": 0.01, "figsize_in": [5.2, 5.6], "png_s": 0.07, "png_MB": 0.06, "svg_s": 0.06, "svg_MB": 0.05, "peak_above_MB": 0}
+{"block": "long", "n": 100000, "p": 100, "plot": "result.plot", "draw_s": 0.03, "figsize_in": [7.0, 5.0], "png_s": 0.09, "png_MB": 0.05, "svg_s": 0.09, "svg_MB": 0.06, "peak_above_MB": 0}
+== audit point balance_split load 1.33 1.40 1.71
+{"block": "balance_split", "fit_s": 6.8}
+{"block": "balance_split", "n": 100000, "p": 100, "plot": "covariate_balance_only", "draw_s": 9.29, "figsize_in": [6.4, 4.8], "png_s": 0.01, "png_MB": 0.0, "svg_s": 0.0, "svg_MB": 0.0, "peak_above_MB": 906}
+{"block": "balance_split", "n": 100000, "p": 100, "plot": "balance_from_table", "draw_s": 0.37, "figsize_in": [6.4, 9.9], "png_s": 0.16, "png_MB": 0.09, "svg_s": 0.16, "svg_MB": 0.11, "peak_above_MB": 19}
+== new point balance_split load 1.24 1.38 1.69
+{"block": "balance_split", "fit_s": 7.4}
+{"block": "balance_split", "n": 100000, "p": 100, "plot": "covariate_balance_only", "draw_s": 6.15, "figsize_in": [6.4, 4.8], "png_s": 0.01, "png_MB": 0.0, "svg_s": 0.0, "svg_MB": 0.0, "peak_above_MB": 896}
+{"block": "balance_split", "n": 100000, "p": 100, "plot": "balance_from_table", "draw_s": 0.35, "figsize_in": [6.4, 9.9], "png_s": 0.17, "png_MB": 0.09, "svg_s": 0.18, "svg_MB": 0.11, "peak_above_MB": 1}
+DONE
