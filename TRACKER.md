@@ -57,6 +57,7 @@ rule holds: no margin, law, budget or cell changes to pass a test.
 | 8 | X172-F1 | major: continuous NCO crashes a classifier fit (`findings/X172-F1.md`). Owner: X172 | refusal and control learner merged | none |
 | 9 | X149-F1 | major: a band over clustered estimates built without `cluster=` is too narrow (`findings/X149-F1.md`). Owner: X149 thread | refusal with regression witness merged | none |
 | 10 | X172-F10 | major: NCO in the adjustment set prints a rounding-error z (`findings/X172-F10.md`). Owner: X172 | refusal merged | none |
+| 11 | X148-F7 | major (clustered part): on a clustered fold-evaluated CV-TMLE fit `covariance()` and `contrast()` use a rule other than the reported variance (diagonal off -2 % to +19 %; a contrast's variance 1.133 times the equal estimate's); repeated point fits refuse covariance and contrasts with a false reason ([finding](external-review/library-audit-2026-12-06/findings/X148-F7.md), plan `rows/X148/fixes/F7/plan.md`). Owner: X148 thread | fix with clustered witness and study-impact measurement merged | none |
 
 Not scheduled as fix work: owners whose reading finds no defect and whose interval errs wide or
 already reads experimental or refused. They close only when their study regenerates for another
