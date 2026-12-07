@@ -460,6 +460,12 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### X172 (closed 2026-12-07)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 153 | X172 Refutation: row-set and noise tests (adversarial audit, wave 1) | audit non-scale done, review 1 clean; F1, F2 major, F3-F9 minor | X145 (scale only) | fix F2, F1; scale cells after X145; minors PR |
+
 ### X180 (closed 2026-12-07)
 
 | order | row | status | owner | next step |

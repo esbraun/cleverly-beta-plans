@@ -1,3 +1,7 @@
+> Archived copy of X172's R1 runner brief (X172 closed 2026-12-07). Its output paths under
+> `rows/X172/scale/` name the run as it happened, on plans branch `claude/x172-r1-runner`;
+> the row folder itself is at plans commit 366f4a39.
+
 # X172 runner brief: refute() at R1 (CatBoost, 100k x 100)
 
 Run-only. Model: Sonnet 5.5, medium effort. Report back to the X172 thread ("Audit refutation
@@ -10,8 +14,8 @@ Two harness cells (X145 harness, `external-review/library-audit-2026-12-06/harne
 
 | cell | spec | what it measures |
 | --- | --- | --- |
-| `R1-default` | `rows/X172/scale/specs/R1-default.json` | `refute()` defaults (placebo, random_common_cause, subset; 20 draws each: 60 cross-fitted refits) on a CatBoost point TMLE fit |
-| `R1-sampled` | `rows/X172/scale/specs/R1-sampled.json` | the same with `sample_limit=20000` |
+| `R1-default` | `rows/X143/x172/specs/R1-default.json` | `refute()` defaults (placebo, random_common_cause, subset; 20 draws each: 60 cross-fitted refits) on a CatBoost point TMLE fit |
+| `R1-sampled` | `rows/X143/x172/specs/R1-sampled.json` | the same with `sample_limit=20000` |
 
 Each cell fits the base point TMLE once (build stage), then times `refute()` cold, and three warm
 repeats only if the cold call takes under 1800 s. Wall budget 5 h per cell. Expected: R1-default
@@ -33,7 +37,7 @@ SCRATCH=/tmp/audit-X172-R1
 ```bash
 cd /home/user/cleverly-beta-plans/external-review/library-audit-2026-12-06
 for c in R1-sampled R1-default; do
-  $PY -m harness cell ../../rows/X172/scale/specs/$c.json --out $SCRATCH/$c
+  $PY -m harness cell ../../rows/X143/x172/specs/$c.json --out $SCRATCH/$c
 done > $SCRATCH.log 2>&1
 ```
 
