@@ -212,4 +212,4 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-12-06 20:xx: adversarial library audit planned (thread "Plan adversarial library audit rows", Eric 19:59Z): IDs X145 to X183 and row order 126 to 164 reserved (plan rev 8 after reviews 1 to 8); plan in `external-review/library-audit-2026-12-06/`; rows join Open rows after Eric approves the roster.
 - 2026-12-06 21:5x: Eric approved the audit roster ("Approve, audits first"); X145 to X183 open as rows 126 to 164 with `rows/<ID>/scope.md`; X136 to X143 next steps point at the audit's evidence.
 - 2026-12-07 03:xx: X136 claimed; Part A (X150-F8) plan rev 1.
-- 2026-12-07 04:4x: RELEASE-0.2.11 opened as row 165 (thread "Plan release after audit work", Eric 04:19Z): next PyPI release after every audit row and its blocker and major fixes have merged; plan rev 1.
+- 2026-12-07 04:4x: RELEASE-0.2.11 opened as row 165 (Eric 04:19Z); plan rev 2.
