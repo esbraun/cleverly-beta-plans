@@ -39,7 +39,7 @@ names, `float32`, boolean, string, pandas categorical and nullable `Int64` covar
 duplicated covariates (screened out of the table), string, boolean and integer treatment labels,
 sampling weights, clusters (120, 30 below the floor, size one), 1% treated, near separation,
 three arms (numeric and string), ATT-only and ATC-only, RR and OR, in-sample, polars, a
-`pyarrow.Table` and Arrow-backed pandas. NaN covariates and a 1,000-level categorical are refused
+`pyarrow.Table` and Arrow-backed pandas; an iterator and an unsorted explicit curve grid (findings review 1, pass). NaN covariates and a 1,000-level categorical are refused
 at the data layer (owned by X147). Finding: an empty curve grid (X177-F2).
 
 ## C4 Errors and refusals
@@ -68,8 +68,8 @@ See [audit-evidence-X177.md](../X143/audit-evidence-X177.md). Verdicts against p
 | item | verdict |
 | --- | --- |
 | point positivity report, curve, balance at 100k x 100 (R0) and 100k x 300 (p ladder top) | pass: at most 35 s and +1.8 GB (2.1 designs) |
-| point balance redraws at the work cap | X177-F4 (60.3 s one-thread median at the 60 s line; documented 30 s) |
-| balance over time at 100k, 5 nodes | over the line when cross-fitted (62 s against a 55 s fit): X181-F4, not refiled |
+| point balance redraws at the work cap | X177-F4 (real cost 2x to 16x the counted work; 60.3 s at n = 100k, m = 11; 105 s at n = 300k, m = 6, against a documented 25.9 s) |
+| balance over time at 100k, 5 nodes | over the line when cross-fitted (62 s against a 55 s fit): pending X181-F4 (X181's commit 46326dd6, plans PR #1426, unmerged); not refiled. If #1426 does not merge, X177 files it |
 | longitudinal curve (refits), node weights, support | pass |
 | `sensitivity.run_all()` default | pass (0.3 s) |
 | R1 | not run: no diagnostic here calls a learner, so its cost does not depend on the learner (the longitudinal curve's outcome refits belong to X137 and X163) |
@@ -82,8 +82,8 @@ See [audit-evidence-X177.md](../X143/audit-evidence-X177.md). Verdicts against p
 | --- | --- |
 | `DEFAULT_GAMMA_GRID` | X177-F6 |
 | `LINEAR_ESTIMANDS` | nit, not filed: its comment omits the regime, shift and MSM targets the omitted-variable bound also covers; X175 owns that bound |
-| `BalanceRow`, `TimeBalanceRow` | pass through `to_frame()` (p01, p03); the field docstrings are read against the frame columns in F3's minors PR |
-| `_positivity_summary.py` grading | pass: one grade (`PositivityReport._grade`) feeds the verdict and the combined row; it reads the larger of the marginal and the group clipped share (p06 ATT summary) |
+| `BalanceRow`, `TimeBalanceRow` | pass: every field is a `to_frame()` column and has a docstring entry (`probes/review2/grade_edges.py`) |
+| `_positivity_summary.py` grading | pass: at the band edges 0.01 and 0.05 the tier and the summary's result line agree (`at most 1%`, `1% to 5%`, `over 5%`; strict `>` at each edge), `probes/review2/grade_edges.py`; the grade reads the larger of the marginal and the group clipped share (p06 ATT summary) |
 | `_summaries.py`, `_objects.py` | not applicable here: their contours, robustness values and tilts belong to X175 and X176; this row reads only the balance and positivity summaries they share |
 
 ## C7 API consistency
