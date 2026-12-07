@@ -9,13 +9,13 @@
   TRACKER fix row 9e; evidence in `rows/X141/audit-evidence-X159.md` via plans #1423) was routed
   here on 2026-12-07 and is planned after part 1.
 - Branches: plans `claude/project-thread-dy0om6`; cleverly-tmle `claude/project-thread-dy0om6`
-  (WIP: streamed dictionary, moment R-loss, solver, guard, planned_fits; tests 1-12 not yet
-  written; rev 5 code changes (gate `W`, in-place bias factor) not yet made).
+  (WIP: streamed dictionary, moment R-loss, solver, guard, planned_fits, gate `W`, in-place
+  bias factor, LARS capped at q steps; tests 1-7, 10-12 drafted; tests 8, 9 not yet).
 - Open PRs: plans #1445.
 - Running jobs: none.
 - Open decisions: none.
-- Next step: repeat plan review of `plan.md` rev 5 (narrow, fresh subagent); meanwhile the rev 5
-  code changes and the tests.
+- Next step: repeat plan review of `plan.md` rev 6 (narrow, fresh subagent); meanwhile the tests
+  (`tests/unit/test_atmle_streamed.py` on the code branch).
 - Audit evidence: X154's `audit-evidence-X154.md` and findings X154-F1/F2/F3 (plans branch
   `claude/project-thread-0lvstd` until X154's plans PR merges).
 
@@ -31,3 +31,4 @@ One dated entry per step, newest last.
 - 2026-12-07: plan review 2 (amend: 1 blocker, 7 majors); plan rev 3 remediates them.
 - 2026-12-07: plan review 3 (amend: 0 blockers, 2 majors); plan rev 4 remediates them.
 - 2026-12-07: plan review 4 (amend: 0 blockers, 5 majors); plan rev 5 remediates them.
+- 2026-12-07: plan review 5 (amend: 0 blockers, 1 major on LARS memory); plan rev 6 caps LARS at q steps.
