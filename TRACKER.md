@@ -56,6 +56,7 @@ rule holds: no margin, law, budget or cell changes to pass a test.
 | 7 | X172-F2 | major: case-control placebo keeps the A-Y link ([finding](external-review/library-audit-2026-12-06/findings/X172-F2.md)). Owner: X172 thread | fix with exact-law witness merged | none |
 | 8 | X172-F1 | major: continuous negative control crashes a classifier fit ([finding](external-review/library-audit-2026-12-06/findings/X172-F1.md)). Owner: X172 thread | preflight refusal or regression learner, merged | none |
 | 9 | X149-F1 | major: a band over clustered estimates built without `cluster=` is too narrow (`findings/X149-F1.md`). Owner: X149 thread | refusal with regression witness merged | none |
+| 9b | X150-F8 | major: `n_jobs=4` peaks at 10.5 designs above input at R1 ([finding](external-review/library-audit-2026-12-06/findings/X150-F8.md)). Owner: X136 | X136 fix merged | none |
 
 Not scheduled as fix work: owners whose reading finds no defect and whose interval errs wide or
 already reads experimental or refused. They close only when their study regenerates for another
@@ -141,7 +142,7 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 128 | X147 Study API and data ingestion (adversarial audit, wave 1) | fixing (thread "Audit Study API and data ingestion"); C1-C3, C6, C7 done at 7fec4e78; F3 fixed (cleverly-tmle #1004); minors F4-F12 in #1013; F1-F2 with the fix thread; X136 evidence filed | none | merge #1013; read C4/C5 when the X145 fuzzer lands |
 | 129 | X148 Result surfaces, summaries and saved artifacts (adversarial audit, wave 1) | audit phase (thread "Audit result surfaces and saved artifacts"); C1-C5 and C7 done on main 7fec4e78, findings X148-F1 to F9 (8 minor, 1 nit, no blocker or major) | none | scale cells on the X145 harness and `rows/X136/audit-evidence-X148.md`; fuzzer and cross-check readings; findings review; minors PR |
 | 130 | X149 Inference plumbing (adversarial audit, wave 1) | audit filed (thread "Audit inference plumbing"): F1 major, F2-F4 minor; C4-C6 wait for X145 | none | fix X149-F1; minors batch PR |
-| 131 | X150 Point TMLE: core targets and targeting options (adversarial audit, wave 1) | audit phase ("Audit point TMLE core targets"); findings X150-F1 to F6, review clean, no blocker or major | none | C6 on X145 harness; X136 evidence; minors PR |
+| 131 | X150 Point TMLE: core targets and targeting options (adversarial audit, wave 1) | fixing ("Audit point TMLE core targets"); F1-F7 minor/nit, F8 major (fix table); C6 done | X182 (F6) | minors PR (F1-F4, F7) |
 | 132 | X151 Point sampling designs (adversarial audit, wave 3) | auditing | X151 thread | F1, F2; C2-C7 |
 | 133 | X152 Point estimand extensions (adversarial audit, wave 3) | approved 2026-12-06; scope `rows/X152/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 134 | X153 Collaborative TMLE and DR-TMLE (adversarial audit, wave 3) | approved 2026-12-06; scope `rows/X153/scope.md` | none | claim in wave order; read the plan, then promises.md |

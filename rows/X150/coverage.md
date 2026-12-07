@@ -99,6 +99,8 @@ the input major above 8 designs or 3 GB at R0/R1.
 | R0 default ATE, 100k x 100 | L0 | 7.2 | 1.0 | 6.1 | 0.63 GB (2.2 designs) | 20 (20) | pass |
 | R1 default ATE, 100k x 100 | L1 | 191.0 | 183.8 | 7.2 | 0.57 GB (2.0) | 20 (20) | pass: usable, overhead 4% of learner time |
 | R2 default ATE, 100k x 300 | L1 | 456.6 | 436.0 | 20.6 | 2.36 GB (2.8) | 20 (20) | pass |
+| R1 thread limit 4 | L1 | 193.4 | 186.4 | 7.0 | 0.54 GB (1.9) | 20 (20) | pass: the same as the default (CatBoost keeps 4 threads) |
+| R1 `n_jobs=4`, CatBoost 1 thread each | L1 | 183.5 | 179.4 | 3.6 | 2.98 GB (10.5), PSS | 20 (20) | major: [X150-F8](../../external-review/library-audit-2026-12-06/findings/X150-F8.md), 4% faster for five times the memory |
 | R0 three arms ATE | L0 | 14.4 | 1.9 | 12.5 | 0.35 GB (1.2) | 20 (20) | pass |
 | R0 `ey` (two arm means and their band) | L0 | 14.5 | 1.1 | 13.4 | 0.32 GB (1.1) | 20 (20) | pass |
 | R0 ATT | L0 | 8.7 | 1.0 | 7.6 | 0.32 GB (1.1) | 20 (20) | pass |
@@ -120,7 +122,7 @@ largest rungs), which puts 1M x 100 near 100 s and about 6 GB above data, inside
 p = 20, 100, 300 at n = 100k gives 1.3, 7.1, 23.7 s (exponent 1.08) and 1.0 to 2.0 designs.
 `planned_fits` equals the counted learner fits on every cell (`planned_vs_counted` 1.0).
 
-Pending in this thread: the thread-limit cells at R1 and the R1 three-arm and continuous cells.
+Pending in this thread: the R1 three-arm and continuous cells.
 Evidence for the scaling row: [audit-evidence-X150.md](../X136/audit-evidence-X150.md).
 
 ## C7 API consistency

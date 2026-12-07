@@ -13,7 +13,8 @@ iterations, depth 6). Route and specs: `rows/X150/probes/scale/`; the full table
 | --- | --- | --- | --- |
 | point TMLE holds several copies of X (`check_covariates`, `_encode_covariates`, the `[A, W]` hstack, per-fold gathers) | peak above data 0.63 GB (2.2 designs) at L0, 0.57 GB (2.0) at L1 | n 10k to 300k: 2.0 to 2.2 designs, flat; p 20 to 300: 1.0 to 2.0 designs at L0, 2.8 at R2 (L1, 100k x 300) | reproduced at about 2 designs above the input (plus the frame), against X136's 3.1 copies with no-op learners at 1e6 x 500; under the plan's 8-design and 3 GB thresholds, and an extrapolated 6 GB at 1M x 100, so no audit finding on memory |
 | no byte preflight on point estimators | `Runtime(max_memory_bytes=)` is refused on a point fit (`methods.py`, `memory_budget_refusal`) | not run | reproduced (by reading); no cell came near memory limits |
-| `n_jobs > 1` copies, `fingerprint_array` copies, `result.save()` size | not measured here | not run | covered by X147 (n_jobs) and X148 (saved size) |
+| `n_jobs > 1` memmaps designs to `/dev/shm` and adds copies | R1 (CatBoost, 1 thread per job) at `n_jobs=4`: 2.98 GB above data (10.5 designs, PSS), `/dev/shm` growth 0.57 GB, wall 183.5 s against 191.0 s at `n_jobs=1` (0.57 GB, 2.0 designs) | not run | worse than at L0 (X147: 5.8 designs at R0); breaches the 8-design threshold, filed as major [X150-F8](../../external-review/library-audit-2026-12-06/findings/X150-F8.md) with this row as owner |
+| `fingerprint_array` copies, `result.save()` size | not measured here | not run | X148 covers the saved size |
 
 ## Other measurements (not X136 chokepoints)
 
