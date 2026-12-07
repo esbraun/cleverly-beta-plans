@@ -3,7 +3,7 @@
 ## Current state
 
 - State (2026-12-07, updated after Part C registered): Fix-21 (thread "Fix continuous-time censoring fit window", code bec76ed1) fits the continuous-time nuisances on the window up to the last target time; every continuous-time X131 study moved, so all three parts build on it and merge after Fix-21.
-  - Part A second rerun DONE: result 400b5dce on cleverly-tmle `claude/x131a-window` (runner report: no red or defect-suspect gates; primary bias -0.00104, coverage 0.947, SE ratio 0.990). Registered on the branch at 09f2c813: O1-O3 reproduced all 27,000 per-draw records exactly; reading sentences, study page, reference, validation grid updated; registry, design and method-evidence tests, docs_impact (against bec76ed1) and sphinx -W pass. PR body `pr-body-a-window.md`. Next: open the PR once Fix-21 is on main.
+  - Part A second rerun DONE: result 400b5dce on cleverly-tmle `claude/x131a-window` (runner report: no red or defect-suspect gates; primary bias -0.00104, coverage 0.947, SE ratio 0.990). Registered on the branch at 09f2c813: O1-O3 reproduced all 27,000 per-draw records exactly; reading sentences, study page, reference, validation grid updated; registry, design and method-evidence tests, docs_impact (against bec76ed1) and sphinx -W pass. PR body `pr-body-a-window.md`. Next: none. On 12-07 the Fix-21 thread merged `claude/x131a-window` (ca9e94c4) into Fix-21's branch (d7ac2022), so Part A lands with Fix-21's PR.
   - Part B rerun DONE and REGISTERED: result 73ea0236 (two runners, every gate green; O1-O3 and M1 reproduce the pre-fix run's 28,000 rows exactly). Registration on cleverly-tmle `claude/x131b-on21` (27c2de8c, contains Part A's branch): VERDICT_EVIDENCE rows `censored_pit_local/*`, registry test, evidence wiring, study page, grid row, docs; Opus implementation review: minors fixed. PR body `pr-body-b.md`. Next: open after Part A merges.
   - Part C DONE and REGISTERED: declared run b07f56f7, merge f31e6f09, all 62 gated cells pass. Registration on cleverly-tmle `claude/x131c-on21` (110a351e, contains Part B's branch): nine L2 rows `path_pit`/`path_step` (design `registration-C.md` rev 2, Opus review remediated), evidence wiring, study page, grid row, docs, X131 moved to `roadmap-delivered.md`. Opus implementation review `impl-review-registration-C.md`: all findings remediated (c8c972fd, 110a351e). Registry test 71 passed; docs_impact against Part B's branch PASS; sphinx -W passes. PR body `pr-body-c.md`. Next: open after Part B merges.
 - Thread: "Resume X131 Parts B and C" (cmsg_013CscbJrJhves7imeu355zqMXWbTALDQx337NB4mEGL5p).
@@ -11,7 +11,7 @@
 - Open PRs: plans #1447 (Part C registration design, reviews, PR body).
 - Running jobs: none.
 - Open decisions: Eric's answer to Fix-21's merge-order card.
-- Next step: when Fix-21 merges (no PR yet on 12-07), open Part A's PR, then B's (contains A), then C's (contains B); admin-merge each after green CI.
+- Next step: Fix-21's PR carries Part A, and its thread messages this one when it merges. Then open B's PR (contains A), then C's (contains B), and admin-merge each after green CI.
 
 ## Log
 
