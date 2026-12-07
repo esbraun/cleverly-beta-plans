@@ -2,33 +2,22 @@
 
 ## Current state
 
-- State (2026-12-07 10:15 UTC): label fixes in flight on cleverly-tmle.
-  - X182-F5 (g_bounds truncation, blocker): #1010 on `claude/project-thread-luuit9`, reviewed;
-    CI rerunning after a HEAVY entry for an unrelated study's memory check (1 MiB over). Merge
-    when green. Do not reset that branch after the merge while X159's #1027 is based on it.
-  - X151-F12 (two-phase user weights key as unweighted, blocker): merged #1023 (bcf54f01).
-  - X156-F8 (shift-only rows license Scale/Piecewise/ModifiedPolicy, blocker): #1044 on
-    `claude/x156-f8`, based on #1010's branch; plan rev 2 and implementation reviewed and
-    remediated (fixes/F8-X156/). Retarget to main after #1010 merges, then merge when green.
-  - X182-F9 (CDE reason names missing data): #1029 on `claude/x182-f9`; implementation review
-    running.
-  - X182-F7 (nuisance_bound floor): branch `claude/x182-f7` (builds on F5), reviewed. PR after
-    #1010 merges.
-  - X150-F6 (unsolved score equation reads experimental): `claude/x182-f6` (builds on F7),
-    reviewed. PR after F7.
-- Coordination: X158-F1 (`claude/x158-f1`) edits only the T16 block of `_support_rows.py` and
-  SHORTFALLS; X159-F1 (#1027) edits EP paths only and is based on #1010. Whichever lands second
-  takes main in.
-- Probe p03 now counts only cells that measured coverage, and has an opt-in row-cell filter
-  (`P03_OWN_CELLS=1`). It is still a study-level check: X158-F1 showed a row whose own cells
-  never measured its interval passing on another design's cells. A row-level version needs
-  p01's cell resolution; it is in the minors batch.
-- Running jobs: none outside this thread.
+- State (2026-12-07 19:10 UTC): every label fix is merged on cleverly-tmle: X182-F5 (#1010),
+  X151-F12 (#1023), X182-F9 (#1029), X156-F8 (#1044), X182-F7 (#1060), X150-F6 (#1072) and the
+  minors batch (#1074: F2 citations, F4, kinds_of/T_REFERENCE_SLUGS/T_REFERENCE_CELLS,
+  disposition tests, scope-and-refusals memory row). Study moved: none for all.
+- X182-F8 (no in-sample clustered row at 40+ clusters): study `clustered-in-sample-tmle`
+  declared on cleverly-tmle `claude/x182-f8-study` at 0778311f; plan rev 3 passed design
+  reviews 1-3 (`fixes/F8-study/`); brief Ready; Sonnet medium cloud runner requested from the
+  coordinator (about 20 min wall). Checkpoints go to `claude/x182-f8-study-ckpt`.
+- Running jobs: the F8 runner once started (reports to this thread).
 - Open decisions: none.
-- Next: merge #1010, #1023, #1029 when green; open F7, then F6; then X182-F8 triage, the
-  dose-curve support record (with X158), the minors batch (F2 citations, F4,
-  kinds_of/T_REFERENCE_SLUGS, row-level p03, in-sample B2 record note), refusal-table cross-check
-  against X145, A7 horizons.
+- Next: read the F8 run; register row T12 in a cleverly-tmle PR on `claude/x182-f8-study`
+  (limits per plan.md Registration: one line per law at 40 and 60 clusters, lowest coverage and
+  SE ratio with the weakest cell, plus any 100-cluster cell under 0.94). Then the refusal-table
+  cross-check against X145's output (dose-response fits write no record by design,
+  `DOSE_RESPONSE_MEASURED`: exempt them), and A7 horizons. Row-level p03 still needs p01's cell
+  resolution.
 
 ## Log
 
@@ -48,3 +37,5 @@ One dated entry per step, newest last.
 - 2026-12-07: filed X182-F8 from X151's coverage pass. F5: the studied bound became the narrowest
   any cell of the row ran (C12.greedy's LC1 cell ran (0.025, 0.975)); T02.binary, D12 and
   C12.greedy gain entries.
+- 2026-12-07: merged #1010 (F5), #1029 (F9), #1044 (X156-F8), #1060 (F7), #1072 (X150-F6), #1074
+  (minors). F8 study planned, reviewed three times, declared at 0778311f; brief Ready.
