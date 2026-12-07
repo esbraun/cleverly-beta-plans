@@ -58,7 +58,7 @@ P40 in [promises.md](promises.md).
 | String treatment labels | pass (p01) |
 | String class labels (public SuperLearner) | [X146-F2](../../external-review/library-audit-2026-12-06/findings/X146-F2.md) |
 | Weights; clusters (60 teams) | pass (p01, rerun with the SE column read): every learner set fits with finite SE; labels as the design rules give |
-| A 1,000-level categorical | not attempted: one-hot gives about 999 dense columns to every learner; a C6 cell (below) |
+| A 1,000-level categorical | refused at ingestion above 50 levels (C6 cell X146-R1-bigcat); the message is X147-F6 |
 | polars and Arrow inputs; the other C3 data cases | X147 |
 
 ## C4 Errors and refusals
@@ -84,14 +84,21 @@ P40 in [promises.md](promises.md).
 
 ## C6 Scale
 
-Open: waits for X145's harness (plan section 4). Cells owed by this row, recorded as not attempted:
-R0 and R1 for the default library and a CatBoost and a LightGBM learner set on the point ATE; the
-n and p ladders of the default stack's per-candidate cost; `planned_fits` against counted calls at
-R0 (exact at small n, p08); `n_jobs=4` with CatBoost `thread_count` default and 1 (X146-F4);
-`keep_learners=True` pickled size at R1 (23 MB at n = 1,000 with the default library, p03);
-`GLM`, `screen_treatment=True` and the L1 path at R0 and R2; the 1,000-level category stress
-variant (one-hot width); kept-learner memory, which no guard counts (NL). Evidence goes to
-`rows/X138/audit-evidence-X146.md`.
+X145 harness cells at n = 100,000, p = 100 (and p = 300 for GLM), cleverly-tmle `7fec4e78`;
+evidence and readings in [`rows/X138/audit-evidence-X146.md`](../X138/audit-evidence-X146.md).
+
+| item | verdict |
+| --- | --- |
+| R1 CatBoost and LightGBM, library overhead | pass: 5.9 s of 148 s and 146 s |
+| R1 peak memory, n_jobs = 1 | pass: 1.3 to 1.7 GB, at most 3.2 designs above data |
+| `planned_fits` against counted fits | pass: exact in every cell (20), and 440 candidate fits for an explicit Super Learner |
+| `keep_learners=True` at R1 | pass for the learners (0.6 MB per CatBoost model); the result's own 369 MB pickle is passed to X148 |
+| `GLM` and `screen_treatment=True` at R0 and R2 | pass at R0 (overhead 5.5 to 7.7 s, peak under 6 designs); R2 information (GLM exponent about 1.8 in width, X138's listed chokepoint) |
+| `n_jobs=4` with CatBoost on 1 and on 4 threads (X146-F4) | information: 133.8 s and 123.3 s against 142.7 s, peak 3.8 GB (11 designs); not a verdict cell (plan section 4) |
+| Explicit Super Learner of CatBoost and LightGBM | information: 440 fits, library overhead about 4 s at n = 5,000; R1 extrapolated at about 50 min |
+| 1,000-level category | refused at ingestion (over 50 levels); message owned by X147-F6 |
+| Default library at R0 | not run here: the point route's default cell belongs to X147 and its cost to X138 |
+| L1 path at R0 and R2 | not attempted: no point route takes `L1Logistic` as a nuisance by default; X138 holds its source arithmetic |
 
 ## C7 API consistency
 
