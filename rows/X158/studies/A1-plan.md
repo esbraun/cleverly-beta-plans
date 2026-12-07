@@ -1,7 +1,8 @@
 # X158 alarm A1: dose-curve pairs read `supported` and under-cover under heavy-tailed weights
 
-Rev 8, 2026-12-07 (design reviews 1 to 7 folded in). Status: draft for design review 8
-(guide/studies.md step 2). Pinned cleverly-tmle `192fddd6` (branch `claude/x158-f2`, which adds
+Rev 9, 2026-12-07 (design reviews 1 to 8 folded in). Status: **declared**. Design review 8 read
+Rev 8 "clean with minors"; Rev 9 makes those wording fixes, which change no cell, seed, R,
+threshold or routing (guide/studies.md step 2). Pinned cleverly-tmle `192fddd6` (branch `claude/x158-f2`, which adds
 `density_breaks`; review 4 checked that its changes are result-neutral on this path). No verdict
 moves until this study runs and is read. This is an alarm study for a finding and its fix plan,
 and it seeks no grid row, so its control pair reads from the gated fits (`guide/studies.md`
@@ -121,7 +122,8 @@ survive at n = 4,000?
 
   Arm (b) runs at n = 2,000 only.
 - **Smoke seeds.** 92,000-92,099 for the smoke step's replicates in every cell and its mutation
-  controls (two replicates per cell, and 10 fits for the density mutation); the dial pilot below
+  controls (two replicates per cell, each also read under the validity mutation, the density
+  one bin off; and 10 dial fits with the `b = 0.6` oracle for the oracle density control); the dial pilot below
   used 93,000-93,399; review probes used 90,000-90,159, 95,000-95,059 and 97,000-98,041. All are
   outside every cell.
 - **Refusals.** A `DataError` is a failed replicate: counted, reported, and left out of every
@@ -136,7 +138,8 @@ survive at n = 4,000?
   - Twin: arm (a), n = 2,000, support `[0.5, 5.5]`; its truths and population Kish (a different
     equivalent kernel) come from the design test.
 - **Contrast law: the registered `dose_response_law`** (bounded weights, support `[0, 5]`), arm
-  (a)-equivalent (oracle `Q`, true bin hazards), n = 2,000, one curve
+  (a)-equivalent (oracle `Q`, true bin hazards), n = 2,000, truths from
+  `tests/studies/dose_response_law.py`, recomputed by the design test, one curve
   `DoseResponse(doses=(0.1, 0.25, 0.5, 4.5, 4.75, 4.9), bandwidths=(0.4, 0.5, 1.0),
   support=(0.0, 5.0))`. Matched pairs, by population Kish: (0.4, 0.1) and (0.4, 4.9) (about 32)
   against the (x, 4.0) pairs (29 and 33); (1.0, 0.5) and (1.0, 4.5) (about 175) against the
@@ -178,8 +181,12 @@ masses, `g_hat` the fit's density).
 estimate to 1e-10 at every pair. A failing fit stops the run. **Its control:** in the smoke
 step, a deliberate mutation (the density read one bin off at the observed dose) must break it.
 Review 4 verified both on two fits: the re-target matches with |diff| = 0.0 at all eight
-pairs, and the mutation moves the estimate by 3e-4 to 4e-2 (0.02 to 1.0 SE). `target_pair` is
-`src/cleverly/dose_response.py:579`.
+pairs, and the mutation moves the estimate by 3e-4 to 4e-2 (0.02 to 1.0 SE).
+
+**Controls that do not fail.** Every mutation control here (the validity mutation, the oracle
+density control, and C-interior's two mutated one-steps) must fail. A smoke-step control that
+does not fail stops the run before the cells start; a C-interior mutation that does not fail
+invalidates the study.
 
 ### Gated readings (declared now)
 
@@ -187,7 +194,8 @@ A pair's coverage in one cell is one indicator per replicate, so its MCSE is bin
 `supported` count as denominator (about 0.0075 at 0.78 and 0.004 near 0.95, at 3,000).
 Replicate clustering applies to pooled readings and to paired contrasts across arms. Every gate
 needs at least 3,000 `supported` replicates per pair and reads the point estimate, except G4,
-which reads all replicates and needs at least 3,000 non-refused replicates per pair.
+which reads all replicates and needs at least 3,000 non-refused replicates per pair. Fewer than
+that at a pair reads inconclusive there.
 
 - **G1: do supported pairs cover?** Arm (a), n = 2,000, pairs (0.8, 3.5), (1.2, 3.5),
   (0.8, 4.0), (1.2, 4.0). TMLE coverage among `supported` replicates, per pair.
@@ -195,15 +203,15 @@ which reads all replicates and needs at least 3,000 non-refused replicates per p
   - At least 0.93 at all four: alarm cleared.
   - Otherwise inconclusive.
   - Current evidence (370 fits): 0.91, 0.86, 0.79, 0.77. A finding is expected.
-- **G2: what drives it?** Same cells. Paired gap = one-step coverage minus TMLE coverage among
+- **G2: what drives it?** Same cells, read at every pair where G1 finds a shortfall. Paired gap = one-step coverage minus TMLE coverage among
   `supported` replicates (per-replicate paired MCSE, about 0.0066 at 3,000).
   - Gap at least 0.05 and one-step at least 0.93: the TMLE substitution; the fix goes to the
     estimator.
   - Gap at least 0.05 and one-step below 0.93: both; the fix goes to the estimator, and the
     label must also answer the influence-curve shortfall.
-  - Gap below 0.02: the influence curve; the fix goes to the label.
+  - Gap below 0.02 and one-step below 0.93: the influence curve; the fix goes to the label.
   - Otherwise: both named, reported.
-  - **Combining pairs:** the fix goes to the estimator if any gated pair's gap is at least 0.05,
+  - **Combining pairs (this rule governs the routing):** the fix goes to the estimator if any gated pair's gap is at least 0.05,
     and the label clause applies if any gated pair's one-step is below 0.93. The estimator branch
     is robust (several pairs have gaps well above 0.05). The label clause is not: (1.2, 3.5)'s
     one-step at 0.935 and the dose-4.0 one-steps at 0.927 and 0.922 (MCSE 0.013 on 370 fits) all
@@ -229,12 +237,13 @@ which reads all replicates and needs at least 3,000 non-refused replicates per p
     - inconclusive otherwise.
     Per pair: when `d` and `ds` agree, that outcome; when one is inconclusive, the other's
     outcome; both inconclusive, inconclusive; one tail-attributed and the other not,
-    "conflicting". In the pilot `ds` is about 1.8 times the gap, so its 0.06 and 0.02 sit near
+    "conflicting". In the pilot `s` is about 1.8 times the gap (so `ds` is about 1.8 `d`), so its 0.06 and 0.02 sit near
     `d` of 0.033 and 0.011: `ds` is the more sensitive detector, and conflict is near impossible
     by design.
-    **Across the two dose-4.0 pairs:** their common outcome, or "mixed". "Mixed" of not
-    tail-attributed and inconclusive reads as no tail-specific gap shown. "Mixed" involving
-    tail-attributed or conflicting is reported as a finding to diagnose.
+    **Across the two dose-4.0 pairs:** their common outcome, or "mixed". Readings: common "not
+    tail-attributed", or "mixed" of not tail-attributed and inconclusive, reads as no
+    tail-specific gap shown; common inconclusive reads inconclusive; any outcome involving
+    tail-attributed or conflicting (common or mixed) is reported as a finding to diagnose.
     The (x, 3.5) pairs are read the same way as readings (their Kish is not matched).
     **Dial pilot** (400 fits, n = 900, seeds 93,000-93,399, all replicates):
 
@@ -252,8 +261,8 @@ which reads all replicates and needs at least 3,000 non-refused replicates per p
     Designed chances across the two pairs, conditional on the pilot's truths ((0.8, 4.0) `d` about
     0.025, `ds` about 0.03; (1.2, 4.0) `d` about 0.015, `ds` about 0.00; each carries about +-0.02
     to 0.03 pilot uncertainty): "mixed" of not tail-attributed and inconclusive about 0.56,
-    common "not tail-attributed" about 0.41, anything involving tail-attributed or conflicting
-    about 0.015. **The expected tail reading is no tail-specific gap shown**: at matched
+    common "not tail-attributed" about 0.41, common inconclusive about 0.01, anything involving
+    tail-attributed or conflicting about 0.015. **The expected tail reading is no tail-specific gap shown**: at matched
     population Kish, a dial with finite fifth moments shows the same substitution gap. The tail's distinct part is then only that the sample Kish overstates
     support, so the alarm law reads these pairs `supported` in about 88% of fits against 52 to 54%
     on the dial.
@@ -268,14 +277,17 @@ which reads all replicates and needs at least 3,000 non-refused replicates per p
     "law-attributed" (the laws differ in `Q`, the outcome, the dimension of `W` and the kernels'
     place, so it cannot isolate the tail).
   - Expected: Kish 32 band "general" (review 4: contrast gaps +0.08 to +0.11). The Kish 175 band's
-    gaps (+0.019, +0.025) sit on the 0.02 line, so "mixed" is likely; there "mixed" of "not
-    general" and inconclusive reads as no general defect shown at that Kish, and is reported so.
+    gaps (+0.019, +0.025) sit on the 0.02 line, so "mixed" is likely. At either band, "mixed" of
+    "not general" and inconclusive reads as no general defect shown at that Kish; any "mixed"
+    involving "general" reads as a general defect at one pair of that band, reported as a
+    finding to diagnose.
   - G2's routing to the estimator stands whatever G4 reads.
 
 ### Controls
 
-- **C-interior (validity).** Pair (0.8, 2.5), arm (a), n = 2,000: TMLE coverage at least 0.93
-  and an absolute paired gap below 0.02. If either fails, the study is invalid (a mis-built
+- **C-interior (validity).** Pair (0.8, 2.5), arm (a), n = 2,000, read over all replicates (the
+  pair is `supported` in every pilot fit): TMLE coverage at least 0.93 and an absolute paired gap
+  below 0.02; at R = 4,000 both pass with probability near 1 (about 8 and 5.5 MCSE clear). If either fails, the study is invalid (a mis-built
   one-step fails it). Review 3: 0.957, gap +0.008; review 4: paired MCSE about 0.0022.
   **Per-draw clause:** the median over replicates of |TMLE - one-step| / one-step SE must be below
   0.1. With the oracle `Q` the residual term has mean zero, so a one-step without it, or with its
@@ -290,8 +302,8 @@ which reads all replicates and needs at least 3,000 non-refused replicates per p
   independently coded closed-form `g` for that law (not the oracle hazard's own code). The
   statistic, per fit: the median of `|g_hat / g - 1|` over all pairs, observed doses and nodes,
   weighted by `(w(A_i) / g(A_i | W_i))^2` at the observed doses and `(m_k w_k / g(a_k | W_i))^2`
-  at the nodes. The cell reads the median over its fits, which must be below 10%; a failing cell
-  stops the run (the smoke step reads it first). Review 7 (22 fits, correct oracle): 0.06 to
+  at the nodes. The cell reads the median over its fits, which must be below 10%; it is read in
+  the smoke step, at every checkpoint and at cell end, and a failing reading stops the run. Review 7 (22 fits, correct oracle): 0.06 to
   0.09% (contrast), 0.15 to 0.43% (alarm, n = 2,000), 0.15 to 0.89% (dial, n = 2,000), 1.25 to
   3.3% (dial, n = 900), 1.8 to 3.3% (twin); the n = 1,000 reading cell is expected near the
   dial's n = 900 figures. The bin-constant near-oracle errs most at the 4.25 pairs and the nodes
@@ -300,7 +312,6 @@ which reads all replicates and needs at least 3,000 non-refused replicates per p
   validity check, which reads the captured density, so this check carries it. **Its control:** in
   the smoke step, the dial cell run with `b = 0.6` in its oracle against the `b = 0.45` closed
   form must fail it.
-- **The validity check and its mutation control** (above).
 
 ### Reported readings
 
@@ -317,7 +328,7 @@ TMLE. Cells of 1,600 replicates cannot confirm under-coverage under the 3,000-dr
   replicates the node-based Kish reads at or above 50: TMLE coverage at least 0.93 among them.
   Expected to fail ((1.2, 3.5) reads node Kish 177 and covers 0.86 at n = 2,000), so a
   label-statistic fix is not expected to be accepted. Fewer than 1,000 such replicates at a
-  pair reads inconclusive.
+  pair reads inconclusive. The fix is accepted only if all four pairs reach 0.93.
 - **An estimator fix** (for example a fluctuation that moves `1/g` into the regression weights)
   is out of scope; its fix plan declares acceptance on these cells and seeds.
 
@@ -339,6 +350,6 @@ TMLE. Cells of 1,600 replicates cannot confirm under-coverage under the 3,000-dr
   25 to 28 core-hours in all with the dial; the smoke step (two replicates per cell) confirms.
 - A cloud runner with hourly checkpoints.
 
-## Questions for design review 8
+## Design review record
 
-1. Is anything left that cannot fail cleanly both ways, or that has nothing to measure?
+Reviews 1 to 8 (2026-12-06 to 12-07). Review 8: "clean with minors", all folded in Rev 9.
