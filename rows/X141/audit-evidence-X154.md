@@ -7,21 +7,26 @@ machine, harness "point" law, L0 learners, default `AdaptiveTMLEMethod` (`form="
 
 ## Chokepoint 1: dictionary width and dense copies (scope bullet 1). Worse than scoped at 100k x 100
 
-| p | effect columns (phi) | bias columns (psi, about 2 phi + 2) | one dense psi copy at n = 100k | psi Gram |
-| --- | --- | --- | --- | --- |
-| 10 | 93 | 188 | 0.15 GB | 0.3 MB |
-| 20 | 288 | 578 | 0.46 GB | 2.7 MB |
-| 40 | 978 | 1,958 | 1.6 GB | 31 MB |
-| 100 | 5,448 | 10,898 | 8.7 GB | 0.95 GB |
-| 300 | 46,348 | 92,698 | 74 GB | 69 GB |
+Harness law (10% categoricals with 5 to 50 levels, one-hot encoded by cleverly before the
+dictionary), probe `rows/X154/probes/p02_dictionary_width.py`:
 
-(probe `rows/X154/probes/p02_dictionary_width.py`; the hinge screen and the categorical
-indicators make the counts differ slightly from the scope's 6p + p(p-1)/2 + 1.)
+| p | encoded inputs | effect columns (phi) | bias columns (psi = 2 phi) | one psi copy at n = 100k | psi Gram |
+| --- | --- | --- | --- | --- | --- |
+| 10 | 13 | 126 | 252 | 0.20 GB | 0.5 MB |
+| 20 | 71 | 2,626 | 5,252 | 4.2 GB | 0.22 GB |
+| 40 | 142 | 10,293 | 20,586 | 16.5 GB | 3.4 GB |
+| 100 | 355 | 63,540 | 127,080 | 102 GB | 129 GB |
 
-- n = 10,000, p = 100: the fit reached the harness's 13 GB memory stop after 43 s in the fit
+Numeric covariates only (first version of p02, categoricals as codes): 5,448 effect and
+10,896 bias columns at p = 100 (8.7 GB per bias copy at 100k), about 92,700 bias columns at
+p = 300. The products of two dummies of one factor are identically zero: dropping them is an
+exact saving.
+
+- n = 10,000, p = 100: the fit reached the harness's 13 GB memory stop after 43 s in the fit,
+  while building the dictionary (findings review stack monitor; with categoricals as codes the
+  same fit completes at 4.97 GB)
   ([record](../X154/results/atmle-n10k-p100-L0.record.json)). So R0 and R1 (n = 100k) do not
-  fit in 15 GB at any learner setting. The scope's "about 13 (n, q) copies" is consistent with
-  this.
+  fit in 15 GB at any learner setting.
 - Audit finding: [X154-F1](../../external-review/library-audit-2026-12-06/findings/X154-F1.md)
   (blocker, memory), with a byte guard before any learner as its release-gating part.
 

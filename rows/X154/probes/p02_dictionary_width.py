@@ -11,11 +11,14 @@ from harness import data
 from cleverly.estimators._working_basis import WorkingBasis, WorkingDictionary
 import inspect
 print(inspect.signature(WorkingDictionary.fit))
+import pandas as pd
 for p in (5, 10, 20, 40, 100, 300):
-    frame, truth = data.make("point", n=4000, p=p, seed=0, n_truth=1000, categorical="codes")
-    x = frame[truth.design["adjustment"]].to_numpy(dtype=float)
+    # The harness law holds categoricals as pandas "category", which cleverly one-hot encodes
+    # before the dictionary (as the fit sees them); "codes" would understate the width.
+    frame, truth = data.make("point", n=4000, p=p, seed=0, n_truth=1000)
+    x = pd.get_dummies(frame[truth.design["adjustment"]], drop_first=True).to_numpy(dtype=float)
     basis = WorkingBasis().fit(x)
     phi = basis.transform(x)
     J = phi.shape[1]
-    Jpsi = 2 * J + 2
-    print(f"p={p:4d} phi cols={J:6d} psi cols~{Jpsi:6d}  one n=100k psi copy={8e5*Jpsi/1e9:7.2f} GB  psi Gram={8*Jpsi**2/1e9:7.2f} GB")
+    Jpsi = 2 * J
+    print(f"p={p:4d} encoded inputs={x.shape[1]:5d} phi cols={J:6d} psi cols~{Jpsi:6d}  one n=100k psi copy={8e5*Jpsi/1e9:7.2f} GB  psi Gram={8*Jpsi**2/1e9:7.2f} GB")
