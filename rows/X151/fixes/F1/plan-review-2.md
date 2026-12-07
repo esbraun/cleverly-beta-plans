@@ -348,3 +348,124 @@ Not adopted as worded: finding 4a's alternative of a point-SE-ratio threshold of
 D1's R = 2,000 a true ratio of 1.00 reads below 0.96 with probability about 0.008 per reading, so
 over about 70 readings a calibrated candidate would fail with probability about 0.4. D1 instead
 runs its calibration cells at the registered R and applies G1 itself.
+
+## Rev 3 check (2026-12-07, plans `e72d6936`)
+
+Reviewer: Opus. I read rev 3 in full, the two remediation tables and the new screens. Probes, all
+oracle and numpy-only, are in `/tmp/claude-0/-home-user/5d78978c-bf90-59b0-8c0b-48f3b41d6ff6/scratchpad/scr/`:
+
+- `v3a.py`, rerun;
+- `mut3.py`, on three witnesses with fresh seeds;
+- `edge2.py` and `edge3.py`, which push the edge further (ICC 0.5, three large clusters of 20%,
+  two of 22%, a giant at 0.31);
+- a check of the V3a/V0 ratio at equal sizes.
+
+### Verdict: approve with fixes
+
+Findings 1 to 12 and the check items are resolved. I accept the one non-adoption. The arithmetic
+and the screen claims I re-ran hold. Three new items change the declared family or its scope, so
+fix them in the plans commit that pins `d1_select.py`, before the first D1 replicate (R3-1 and
+R3-2), or state them in rev 4 (R3-3). The rest are minor. No floor or threshold moves. The 0.92
+coverage floor and the 0.93/1.07 band are those of studies.md.
+
+### Review 2 findings, rechecked
+
+| id | status | evidence |
+| --- | --- | --- |
+| 1 (no passing candidate) | resolved | Kcarry, Kclus and Ktest are declared. Ktest leaves the label unchanged in 0.999 of draws at the floor cells, because its test has level 0.001 under row-level assignment. On cluster-level designs and on `mix6` it switches to the arm count. Kcarry's 0.986 fails the 99% rule, as the plan says. |
+| 2 (mutations) | resolved | My fresh-seed `mut3` run reproduces the witnesses: total mass on `ctk` 4 of 40, 0.905 (power 0.99 at R = 2,000); raw `J` on fewlarge at ICC 0.2, 0.880; V0, 0.882; no condition at giant0.5 floor 4, SE ratio 1.220. The `sum w` mutation is kept only as a unit witness, honestly restated as a df and label component. |
+| 3 (low floors) | resolved | G2 is given per family. With the condition, giant0.5 is withheld at the floor 4. `ltmle5` (I recomputed K0 4.545 and I 1.016) is a measured floor-4 calibration cell. The bound `s_max <= f^(-1/2)` is stated. |
+| 4a | resolved differently, accepted | The reason holds: `P(r_hat < 0.96 | r = 1, R = 2,000) = 0.008`, so about 0.43 over 70 readings. Running D1's calibration cells at the registered R and applying G1 is stricter and identical to the gate. See R3-4 for one side effect. |
+| 4b, 4c | resolved | One 99% threshold for rule 1, G0 and G3. G1 is written out in full. |
+| 5 | resolved | `re+` and `ct+` are added. `edge2` shows the plateau extends to fewlarge at ICC 0.5 (0.938, SE ratio 1.067). The "three large" designs (K0 8.2) are withheld at the floor 9. Two 22% clusters and a giant at 0.31 cover 0.98 to 0.99. The edge is fewlarge-type designs, as the plan says. |
+| 6a to 6d | resolved | R for 4,000 expected supported replicates; the `1/sd(z)` reading; about 70 readings, with the family probability recomputed; the SE ratio defined. |
+| 7 | resolved | 0.60 at a true 1.10; the readings at 1.03 to 1.06 are stated, and so is the docs wording. |
+| 8 to 12 | resolved | `floor(K + 0.5)` with `slack10` (I recomputed K0 8.67); the default floors named correctly; re-centring defined; the costs recomputed; the disposition moved into the review files. |
+
+### Statistics of what is new
+
+- **(E5).** The formula follows from (E1) applied to V3. Giant plus singletons gives
+  `I^2 = s/(1-s) + 1 - s`, so `I = 1.07` at `s = 0.315`, as stated. The condition is design-only
+  and labelled a convention.
+- **V3a.** I re-derived it: `psi_(g) - psi_hat = -(S_1g/(1-s_1g) + S_0g/(1-s_0g))/n` with the
+  plan's scaling. It is exact for a difference of Hajek means. `v3a.py` reproduces the claims:
+  V3 against V3a reads 0.927 against 1.027 on `mix6` at ICC 0.1, and 0.941 against 1.042 on `ctk6`.
+- **Ktest.** It is a pretest on the treatment, which is ancillary to the outcome given the design.
+  So the selection effect is mild, and it is measured per replicate in any case. It has one
+  discontinuity at p = 0.001, convention (vii). Its good property: for large clusters it switches
+  to Karm wherever propensities differ, and Karm's noise is small there. Small clusters with
+  moderate between-cluster propensity variation get Karm's noise. That is a specificity question,
+  not a safety one (R3-5).
+- **Cost.** D1 is 146,000 point fits plus 20,000 others, about 12.6 core-hours. The registered
+  study is 168,000 plus 24,000, about 14.7. Both check out from the cell lists. The growth comes
+  from the 4,000-replicate calibration cells and fewlarge `re+` at 12,000, both review-driven and
+  justified.
+
+### New findings
+
+R3-1. **Medium: section 3 (V3a) and section 9. V3a moves the variance at the validated equal-size
+floor designs, and the tie order prefers it.**
+- At row-level assignment, V3a/V0 is 1.0010 at equal100, 1.0009 at equal40, and at floor10 (10 of
+  10 rows) a median of 1.017 with a 5-95% range of 0.988 to 1.069 per replicate. Rule 1 exempts
+  V3a from the equality, and rule 4 ranks "V3a before V3".
+- If V3a is chosen, every clustered study with row-level treatment moves, including the few-cluster
+  floor studies. That is a regeneration scope that sections 9 and 11 neither size nor cost.
+- Fix: declare now a candidate "V3a where Ktest rejects, else V3". It equals today's variance at
+  equal sizes and keeps V3a where it matters (`mix6`, `ctk`). Place it before plain V3a in the
+  tie order, and state the regeneration scope if plain V3a is chosen.
+
+R3-2. **Medium: sections 3 and 5. Ktest, V3a and I are defined only for a binary point-treatment
+contrast with total-mass centring.** The family must be complete before D1. State for each of
+these what Ktest, V3a and I use, or that they fall back to K0, V3 and the total-mass I:
+- multi-arm (`arms3_*`);
+- continuous-exposure (effect curves, shift and IPSI);
+- LTMLE (the follow indicator per node);
+- MSM, structural and blip fits;
+- `att`/`atc`: I should use the centring mass `s` of the estimate, the treated mass for `att`.
+
+Also give V3a a guard for `s_ag = 1`, a single cluster carrying an arm, which divides by zero. It
+is withheld by `K` anyway, but the code must not divide first.
+
+R3-3. **Medium: sections 8 and 12. Publish fewlarge `re+` as a coverage shortfall, not as
+"conservative".**
+- The pilot leader covers 0.933 to 0.935 there with an SE ratio of 1.03 to 1.05. The SE is not
+  short: the df is. K0 = 10.9 gives `t(8.9)`, while the correlated design behaves like about 4
+  clusters.
+- Sizing R = 12,000 before the run so that a true 0.934 clears the unchanged 0.92 floor is design,
+  not buying replications. But that cell would then read "conservative" by the SE-ratio rule while
+  covering 0.93.
+- Library fits may lose a little more. S1's library fewlarge covered 0.920 against the oracle's
+  0.926. At a true 0.930, R = 12,000 passes the floor with about 0.96, and at 0.922 with about 0.6.
+- Fix: say in rev 4 and the docs that few-large-cluster designs with strong within-cluster
+  correlation cover about 0.93 under the rule (convention (i) and K0's optimism, (E4)). Publish
+  that row with its coverage, not under the conservative wording. Declare now that a red reading
+  there goes to diagnosis, never to a rerun.
+
+R3-4. **Minor: section 4, rule 2(a) and rule 3.** Only the 22 cells the pilot leader supports run
+at R = 4,000. A candidate that also supports another fixed-size cell is held to G1 there at
+R = 2,000, which a calibrated cell fails about 10% of the time. That biases selection toward the
+pilot's leader. Read cells below 4,000 replicates by rule 2(b) and leave them out of rule 2(a), or
+say why not. The tie margin of 2 softens the effect on rule 3.
+
+R3-5. **Minor: section 4, cells.** Add one `cv` cell at the floor size, for example J = 10 to 20
+clusters of 10 to 20 rows with propensity varying by cluster (logit SD about 1). There Ktest
+rejects and Karm's noise reaches the label. Report the label share against today's. It is not
+a rule 1 cell, because today's label there may itself be optimistic.
+
+R3-6. **Minor: the condition's rationale (section 2 (E5), Decisions for Eric 1).** At the floor 4,
+the condition withholds fits that over-cover: giant0.5 covers 0.999 at SE ratio 1.22. Their
+interval is unchanged; only the label moves. Its real argument is (E3), the share bound under
+correlation that the oracle's normal law cannot show, plus honest labelling of a 22%-wide
+interval. Say both in (E5) and in the text for Eric, so the decision is not read as a safety fix
+for those fits.
+
+R3-7. **Minor: section 4, cost.** The LTMLE and JK1 rate of "three times" a point fit is carried
+over unmeasured. Let the smoke measure it (studies.md, "Measure throughput") and restate the
+estimate in the brief.
+
+### Decisions for Eric
+
+The three listed items are the right ones. Decision 1 now also covers the dominance condition at
+the LTMLE floors, and R3-6 asks that its wording be accurate. Nothing new needs his decision,
+unless R3-1's regeneration scope (plain V3a chosen) proves large. Then the plain-V3a regeneration
+is a cost to put to him.
