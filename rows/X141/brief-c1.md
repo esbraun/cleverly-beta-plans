@@ -61,7 +61,7 @@ git worktree add C:\Users\erics\Documents\x141-c1\plans-records -b claude/x141-c
 ```
 
 The two plans worktrees are this run's own, so the local queue thread's plans checkout is never
-switched.
+switched. Also run the `.keep-scratch` block of the Cleanup section now.
 
 **1b. In every new shell, and before every launch.**
 
