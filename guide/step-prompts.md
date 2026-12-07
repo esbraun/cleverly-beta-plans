@@ -577,7 +577,8 @@ Merge when every item holds:
 1. Every CI job on the current head finished green (running or cancelled is not green).
 2. The base PR this branch depends on is merged.
 3. GitHub reports the PR mergeable with no conflicts, read after the last push.
-Then merge it (admin merge). If the permission check blocks the merge, say so once in the thread.
+Then merge it (admin merge). Resolve conflicts and refused merges as guide/process.md
+"Conflicts and merges" says; Eric does not need to be asked.
 
 After the merge:
 - Tell the coordinator, and cancel CI runs left on merged or closed PRs.
