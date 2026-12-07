@@ -25,3 +25,4 @@ One dated entry per step, newest last.
 - 2026-12-07 16:28Z: #1010 and #1027 merged; #1040 retargeted to main (merges clean, CI running).
 - 2026-12-07 16:33Z: #1036 merged (F4, F6, minors). Left: #1040 (F3), the outcome-types runners, F5 with X141.
 - 2026-12-07 16:38Z: #1040 merged (F3). All X159 code fixes are on main. Waiting on the three outcome-types runners (shard 1 projects about 7 h more) and the CatBoost scale cells.
+- 2026-12-07 16:5x: runners slower than briefed (about 130 keys/h after the early cells): shard 1 about 7 h more, shard 3 (with the primary) possibly 20 h or more. Told shard 3 to continue unchanged; re-splitting mid-run would orphan done keys. The pilot's per-replicate cost underestimated the later cells.
