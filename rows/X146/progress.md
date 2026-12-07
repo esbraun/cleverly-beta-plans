@@ -6,6 +6,8 @@
   F1, F2, F3, F8 merged (cleverly-tmle #1006, #1008). F9 belongs to X166 (g-formula). F7 goes
   with X148-F6. Minors PR cleverly-tmle #1018 (branch `claude/x146-minors`, reviewed): F4 docs,
   F5, F6, F11, F12. Finding number F10 was not used.
+- Owned elsewhere: X151-F5 (row-sparse arm, point IC variance undercovers) is X151's, measured
+  in its F1 study (coordinator 12-07). Don't refile it here.
 - C4 fuzzer and C5 cross-check wait for X145's follow-up.
 - Running jobs: none. Scratch: /tmp/audit-X146 (records; delete when this plans PR merges).
 - Open decisions: none.
