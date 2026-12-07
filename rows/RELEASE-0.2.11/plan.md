@@ -1,6 +1,6 @@
 # Release 0.2.11: the adversarial-audit release
 
-Rev 1, 2026-12-07. Owner: cloud thread "Plan release after audit work". Eric asked on
+Rev 2, 2026-12-07 (plan review 1 remediated: `plan-review-1.md`). Owner: cloud thread "Plan release after audit work". Eric asked on
 2026-12-07 04:19Z: "lets prioritize all audit/remediation rows. plan the next pypi release for
 when all audit related work is finished." This plan says when the release may be cut (the gate),
 what it ships, and the steps. It is not cut until the gate in section 1 holds. The thread that
@@ -14,13 +14,13 @@ word on state").
 
 | # | condition | how it is checked |
 | --- | --- | --- |
-| G1 | Every audit row X145 to X183 is closed: its audit phase ended (audit plan [section 5](../../external-review/library-audit-2026-12-06/README.md#5-how-an-audit-row-runs) "Done"), its minors PR merged, and `close-row` moved it to `archive/INDEX.md` | each ID appears in `archive/INDEX.md` and not in TRACKER's open rows |
-| G2 | Every blocker and major `<ID>-F<n>` has its fix **merged on main**, including those handed to another owner: a scaling row (for example X150-F8 to X136, X168-F5 to X137), an open feature row, or another audit row. A hand-off closes the audit row (G1) but not this line | TRACKER's "Fixes first" table holds no `<ID>-F<n>` entry; for each blocker or major in `findings/`, its disposition names a merged cleverly-tmle PR |
+| G1 | Every audit row X145 to X183 is closed: its audit phase ended (audit plan [section 5](../../external-review/library-audit-2026-12-06/README.md#5-how-an-audit-row-runs) "Done"), its minors PR merged or its minors handed to a named owner (audit plan section 5), and `close-row` moved it to `archive/INDEX.md` | each ID appears in `archive/INDEX.md` and not in TRACKER's open rows |
+| G2 | Every blocker and major `<ID>-F<n>` has its fix **merged on main**, including those handed to another owner: a scaling row (for example X150-F8 to X136, X168-F5 to X137) or another audit row. A fix handed to an open feature row whose branch is paused more than 3 days goes to main through the fix flow (audit plan section 5), so no feature row holds the release. A hand-off closes the audit row (G1) but not this line | list every blocker and major from the `Severity:` lines in `findings/` (TRACKER's fix table can miss one: X182-F5 was absent on 2026-12-07); for each `<ID>-F<n>`, find its merged cleverly-tmle PR by title or body with `gh api` search; the finding's disposition and the fix table must agree |
 | G3 | A finding whose fix needs new theory became an F item: its refusal is merged (the refusal is the fix, audit plan section 6) | the F item's line names the merged refusal PR |
 | G4 | Every smoke alarm filed as a declared study (for example X150-F5) is run, read, and its verdict applied or the alarm cleared on the record | the study's reading file and registration PR |
-| G5 | Every registered study an audit fix moved is regenerated and registered on main, and no validation-grid row an audit fix turned red is open without its owner's acceptance in the roadmap's Red-cell owners table | the fast suite's verdict recomputation passes on main; the Red-cell owners table |
+| G5 | Every registered study an audit fix moved is regenerated and registered on main, and no validation-grid row an audit fix turned red is open without its owner's acceptance in the roadmap's Red-cell owners table | each audit fix PR states "study moved: none" or "`<study>` regenerated in #N" in its body (the fast suite's verdict recomputation re-reads committed artifacts, so it cannot see a study that should have been regenerated and was not); the release thread reads those lines for every fix PR, asks the owner where one is missing, and checks the Red-cell owners table |
 | G6 | The X145 fuzz observations routed to later rows (X153, X155, X156, X157, X158, X162, X166, `rows/X145/progress.md`) and the coordinator's routed items (X180, X181 open figures, X166 X146-F9) were filed or cleared by the owning rows | covered by G1 for the owning row; listed here so none is dropped |
-| G7 | `main` is green at the cut commit: every check `success`, none `cancelled` or skipped by failure. No accepted red exception carries over unless Eric names it | check runs on the cut SHA |
+| G7 | `main` is green at the cut commit: every check `success`, none `cancelled` or skipped by failure. No accepted red exception carries over unless Eric names it | the workflow runs on the cut SHA and `actions/runs/<id>/jobs` (the check-runs endpoint returns nothing for main from the cloud) |
 | G8 | No minor or nit is left without a merged fix or a recorded owner. Minors may be handed to a named owner (audit plan section 5); handed minors do not hold the release | each audit row's coverage and minors PR |
 
 What does **not** gate the release:
@@ -32,9 +32,9 @@ What does **not** gate the release:
   ships, with its notes; none is waited for and none is hurried.
 - R comparator runs (never block; guide/science.md). Docs keep the "Python property evidence,
   comparator runs pending" label until they land.
-- Findings filed after the gate first holds on rows that are already closed. A new blocker found
-  before the tag holds the release; a new major or minor goes to the fix table and the next
-  release, and the notes do not claim the area it touches is clean.
+- A minor or nit filed after the gate first holds: it goes to the fix flow and the next release.
+  A blocker or major filed before the tag holds the release until its fix merges, as Eric asked
+  for all audit work to be finished first.
 
 ## 2. Gate status (keep current)
 
@@ -49,10 +49,28 @@ Snapshot 2026-12-07 04:30Z, from TRACKER on plans main fe7e664 and the open PRs.
 | 4 | X161, X162, X164, X165, X170, X173, X179, X183 | not started |
 | 5 | X166, X167, X169, X171, X174 | not started |
 
-Open blockers: X151-F1 (dominant-cluster `supported` CIs). Majors handed to scaling rows:
-X150-F8 (X136, plan rev 1 in plans #1408), X168-F5 (X137, plans #1409). Open majors in the fix
-table: X147-F2's remainder if any, X163-F4, X168-F4 (after X163-F4), X146-F9 (X166), X172-F1,
-X172-F10, X149-F1, X168-F6.
+Blockers and majors (from the `Severity:` lines in `findings/`, 2026-12-07 04:30Z):
+
+| finding | severity | state |
+| --- | --- | --- |
+| X147-F1 | blocker | merged #1007 |
+| X151-F1 | blocker | open (X151 thread, plan rev 4.1 in plans #1404); X150-F5's alarm is this finding |
+| X151-F2 | blocker | merged #1012 |
+| X182-F5 | blocker | PR #1010 open; missing from TRACKER's fix table |
+| X146-F1, F2, F3, F8 | major | merged #1006, #1008 |
+| X146-F9 | major | open, owner X166 |
+| X147-F2 | major | merged #1007 |
+| X147-F3 | major | merged #1004 |
+| X149-F1 | major | PR #1005 open |
+| X150-F8 | major | handed to X136 (plan rev 1, plans #1408) |
+| X163-F1 | major | merged #1014 |
+| X163-F4 | major | PR #1009 open |
+| X168-F4 | major | open, after X163-F4 |
+| X168-F5 | major | handed to X137 (plans #1409) |
+| X168-F6 | major | PR #1021 open |
+| X172-F1 | major | open |
+| X172-F2 | major | PR #1011 open |
+| X172-F10 | major | open |
 
 ## 3. Version
 
@@ -141,6 +159,10 @@ sensitivity analysis and plot, and adds survey replicate-weight variances.
 
 - (only if a dependency floor or extra changes before the cut)
 
+## Contributors
+
+- (new contributors only; drop the section if none, template step 6)
+
 **Full diff:** [`v0.2.10...v0.2.11`](https://github.com/esbraun/cleverly-tmle/compare/v0.2.10...v0.2.11)
 ```
 
@@ -149,6 +171,9 @@ Release notes skip the examples (decisions 2026-11-23).
 ## 6. Steps
 
 ### 6.1 When the gate holds (cloud release thread)
+
+These steps carry out releases.md "Review a release" steps 1 to 5 (notes, version, notebooks,
+checks, merge); 6.2 carries out steps 6 to 8 (tag, both publishing environments, GitHub release).
 
 1. Re-check G1 to G8 from git and GitHub; record the cut SHA and the check in `progress.md`.
 2. Ask the coordinator for a merge freeze on cleverly-tmle `main` from the release PR's opening to
@@ -167,7 +192,8 @@ Release notes skip the examples (decisions 2026-11-23).
    fixes change some numbers on purpose; each moved number is checked against the fix that moved
    it). Push after each notebook.
 6. Targeted local checks only (never the full suite in the cloud): the fast tests of the notebook
-   stamps and tutorial semantics for each notebook, `nox -s docs`, and
+   stamps and tutorial semantics for each notebook, the slow refit check of each notebook
+   (`pytest -q tests/unit/test_documentation_runtime.py -k <stem> -m slow`, CLAUDE.md), `nox -s docs`, and
    `python -m tests.docs_impact --worktree --body-file <draft body>`.
 7. Open the release PR "Release 0.2.11: the adversarial-audit fixes" (attribution header, assign
    esbraun, no review request). Implementation review (Opus medium) compares the notes with the
@@ -186,7 +212,8 @@ commands for Eric to run.
 1. `git fetch origin main --tags`; check `origin/main` is the merge SHA and
    `git show <sha>:src/cleverly/_version.py` reads 0.2.11.
 2. `git tag -a v0.2.11 <sha> -m "cleverly 0.2.11"`; `git push origin v0.2.11`.
-3. Watch `publish.yml` for the tag: TestPyPI, then the `pypi` environment's pending deployment.
+3. Watch `publish.yml` for the tag: validate, build and TestPyPI run without approval (as in
+   0.2.10's run 46591647317); then the `pypi` environment's pending deployment.
    Approve it: `gh api repos/esbraun/cleverly-tmle/actions/runs/<run>/pending_deployments -X POST`
    with the `pypi` environment id and `state=approved`.
 4. After PyPI shows 0.2.11 (wheel and sdist): `gh release create v0.2.11 --latest --title
