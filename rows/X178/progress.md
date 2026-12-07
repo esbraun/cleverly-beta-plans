@@ -8,7 +8,7 @@
 - Running jobs: none.
 - Scratch: /tmp/audit-X178 (delete when the row closes).
 - Open decisions: none.
-- Next step: fix plans in `fixes/F1`, `fixes/F2`, `fixes/F3` (short plan and plan review each, non-mechanical), implement on the cleverly-tmle branch with witnesses, implementation review, one PR for F1-F3 plus the F4-F7 minors (assessment.py is this row's hot file), study moved: none expected (check F3 against score-check tests and any study reading score rows).
+- Next step: plans written (`fixes/F1`, `F2`, `F3`, `minors`); plan review 1 running (fresh Opus medium subagent, writes `fixes/review-1.md`). Then implement on cleverly-tmle `claude/project-thread-h6som5`. Agreed with X172 (12-07): the shared helper is `cleverly._assessment_cache.exact_key`; tell X172 when the PR merges so it switches `_array_like_key`.
 
 ## Log
 
