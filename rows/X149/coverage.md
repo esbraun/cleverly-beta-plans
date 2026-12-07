@@ -84,12 +84,10 @@ X149 by the roster.
 
 ## C6. Scale
 
-| item | verdict | evidence |
-| --- | --- | --- |
-| band draw cost at n = 100k, 10,000 Mammen draws | provisional pass, informal timing; verdict cell on X145's harness | p03: 2.2 s (2 estimates), 2.5 s (10), 4.0 s (50) on 4 cores; far under the 60 s diagnostic line |
-| cluster sums, variances and Kish counts at n = 100k | pending X145 harness | linear passes by reading (`cluster_sums` skips the sort on contiguous codes) |
-| bootstrap and jackknife refit counts against `planned_refits` | pending X145 harness | each replicate and deletion is one full refit by construction (p04, p06) |
-| memory of the band buffer | pass (read) | the buffer is sized in bytes, independent of the replicate count (`_block_size`) |
+pass: [scale.md](scale.md) (X145 harness, 100k x 100, L0). The default band costs about 4.6 s
+with no refit; a bootstrap refit costs 0.78 of a fit and `planned_fits` counts the refits
+exactly; peak memory is at most 2.2 designs; 2,000 clusters add no visible cost. The band buffer
+is sized in bytes, independent of the replicate count (`_block_size`).
 
 ## C7. API consistency
 
