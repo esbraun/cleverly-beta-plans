@@ -2,16 +2,16 @@
 
 ## Current state
 
-- State (2026-12-07, updated after Part C declared): Fix-21 (thread "Fix continuous-time censoring fit window", code bec76ed1) fits the continuous-time nuisances on the window up to the last target time; every continuous-time X131 study moved, so all three parts build on it and merge after Fix-21.
+- State (2026-12-07, updated after Part C registered): Fix-21 (thread "Fix continuous-time censoring fit window", code bec76ed1) fits the continuous-time nuisances on the window up to the last target time; every continuous-time X131 study moved, so all three parts build on it and merge after Fix-21.
   - Part A second rerun DONE: result 400b5dce on cleverly-tmle `claude/x131a-window` (runner report: no red or defect-suspect gates; primary bias -0.00104, coverage 0.947, SE ratio 0.990). Registered on the branch at 09f2c813: O1-O3 reproduced all 27,000 per-draw records exactly; reading sentences, study page, reference, validation grid updated; registry, design and method-evidence tests, docs_impact (against bec76ed1) and sphinx -W pass. PR body `pr-body-a-window.md`. Next: open the PR once Fix-21 is on main.
   - Part B rerun DONE and REGISTERED: result 73ea0236 (two runners, every gate green; O1-O3 and M1 reproduce the pre-fix run's 28,000 rows exactly). Registration on cleverly-tmle `claude/x131b-on21` (27c2de8c, contains Part A's branch): VERDICT_EVIDENCE rows `censored_pit_local/*`, registry test, evidence wiring, study page, grid row, docs; Opus implementation review: minors fixed. PR body `pr-body-b.md`. Next: open after Part A merges.
-  - Part C RUNNING: shards 1 and 3 complete, shard 2 running (runner C merges). Pin b07f56f7 on `claude/x131c-declared`; brief `brief-c-declared.md` (three cloud runners, 50,000 keys, about 58 CPU-h, checkpoints `claude/x131c-declared-ckpt`); design check `study-C-window-check.md` remediated (oracle cells at 6,000, drift cells at n 4000/8000, primary on 1,000 P0 keys). Waiting for runners.
+  - Part C DONE and REGISTERED: declared run b07f56f7, merge f31e6f09, all 62 gated cells pass. Registration on cleverly-tmle `claude/x131c-on21` (110a351e, contains Part B's branch): nine L2 rows `path_pit`/`path_step` (design `registration-C.md` rev 2, Opus review remediated), evidence wiring, study page, grid row, docs, X131 moved to `roadmap-delivered.md`. Opus implementation review `impl-review-registration-C.md`: all findings remediated (c8c972fd, 110a351e). Registry test 71 passed; docs_impact against Part B's branch PASS; sphinx -W passes. PR body `pr-body-c.md`. Next: open after Part B merges.
 - Thread: "Resume X131 Parts B and C" (cmsg_013CscbJrJhves7imeu355zqMXWbTALDQx337NB4mEGL5p).
 - Branches: plans `claude/project-thread-a3gr5k`; cleverly-tmle `claude/x131a-window`, `claude/x131b-on21` (pinned as `claude/x131b-rerun`), `claude/x131c-on21`; old: `claude/x131b-declared`, `claude/x131c`, `claude/ct-window-patch`.
-- Open PRs: plans #1414 (briefs and reviews).
-- Running jobs: Part C shard 2 and then the merge (cloud).
+- Open PRs: plans #1447 (Part C registration design, reviews, PR body).
+- Running jobs: none.
 - Open decisions: Eric's answer to Fix-21's merge-order card.
-- Next step: when Fix-21 merges, open Part A's PR, then Part B's (branch contains A); register C when its merge reports.
+- Next step: when Fix-21 merges (no PR yet on 12-07), open Part A's PR, then B's (contains A), then C's (contains B); admin-merge each after green CI.
 
 ## Log
 
