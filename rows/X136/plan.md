@@ -1,6 +1,6 @@
 # X136 plan: parallel nuisance fits memory, covariate copies, preflight and saved size
 
-Rev 4, 2026-12-07. Base: cleverly-tmle main `b6eec15a`. Harness: plans `3a6d3ab`
+Rev 5, 2026-12-07. Base: cleverly-tmle main `b6eec15a`. Harness: plans `3a6d3ab`
 (`external-review/library-audit-2026-12-06/harness`).
 
 This row is a scaling row. It changes no estimand, influence curve or remainder; every fix in
@@ -217,61 +217,85 @@ What the code does at `b6eec15a`:
   `n_jobs`, scikit-learn forests `n_jobs`) are the user's already; the default library builds its
   forests with `n_jobs=1`.
 
-Change (rev 4, after plan review 3: 1 blocker, 5 majors, all taken):
+Change (rev 5, after plan reviews 3 and 4). Review 3: the blocker, the five majors and minors 7,
+9 (partly), 11 and 12 taken; 10, 13 and 14 taken in rev 5. Review 4: three majors and six minors,
+all taken.
 
-- A2.1 Setting. `threads_per_fit: int | None`, default `None`. Resolution: a `ContextVar` set by a
-  `thread_limit(k)` block if one is open, else the process default in a module global that
-  `set_thread_limit` writes (review finding 7). Per-fit blocks (`thread_limit()` with no
-  argument) read the resolved value, so an outer block is honoured. An int caps each fit's BLAS,
-  OpenMP and torch pools at that count; `None` applies nothing.
+- A2.1 Setting. `threads_per_fit: int | None`, default `None` (no limit). Resolution: a
+  `ContextVar` set by a `thread_limit(k)` block if one is open, else the process default that
+  `set_thread_limit` writes, which starts from the environment variable `CLEVERLY_THREAD_LIMIT`
+  (a positive int; unset means `None`). Per-fit blocks (`thread_limit()` with no argument) read
+  the resolved value, so an outer block is honoured. An int caps each fit's BLAS, OpenMP and
+  torch pools at that count; `None` applies nothing. The `-1` sentinel of `thread_limit` becomes
+  a private `_RESOLVED` marker.
 - A2.2 Tasks. `map_parallel` reads the resolved value once per call and each task *enters*
-  `thread_limit(handed)` (setting the `ContextVar` and, for an int, the pools) in a worker
-  process or a thread (review mutation control 3). The meaning of `None` in a worker is Eric's
-  choice (decision card, 2026-12-07): working assumption, "the library sets nothing": workers keep
-  joblib's per-worker cap (`cpu // n_jobs`), a user's `inner_max_num_threads` and environment
-  variables; the parent keeps its own pools. Bitwise invariance across `n_jobs` is then promised
-  at an explicit int only, and the docs say so. (The alternative, "auto" = `available_cpus() //
-  n_jobs` everywhere, is a small change in the resolution step.) No option copies the parent's
-  pool sizes into workers (finding 1: 80x slowdown from oversubscription).
-- A2.3 Carrying. `threads_per_fit` is a constructor keyword next to `n_jobs` on the seven classes
-  that own one (`TMLE` `estimators/tmle.py:1731`, `DoseResponseTMLE` `dose_response.py:1383`, the
+  `thread_limit(handed)` in a worker process or a thread. `None` (working assumption on Eric's
+  card, 2026-12-07): the library adds nothing of its own beyond joblib's per-worker cap. A loky
+  worker keeps joblib's cap (`cpu // n_jobs`), a user's `inner_max_num_threads` and environment
+  variables. A thread-backend task gets the same cap from the library (`available_cpus() //
+  jobs`, at least 1), since joblib caps only processes (review 4 N3: 1.6 to 3.1 times slower
+  without it). The continuous-time walk's blocks already run in a copy of the caller's context
+  and keep the caller's settings (`map_parallel(..., hand_threads=False)`). Bitwise invariance
+  across `n_jobs` is promised at an explicit int only, and the docs say so. No option copies the
+  parent's pool sizes into workers (review 3 finding 1).
+- A2.3 Carrying. `threads_per_fit` is a constructor keyword next to `n_jobs` on the seven owners
+  (`TMLE` `estimators/tmle.py:1731`, `DoseResponseTMLE` `dose_response.py:1383`, the
   longitudinal base `longitudinal/estimator.py:6115`, `ContinuousSurvivalTMLE`
   `survival/engine.py:710`, `ContinuousLongitudinalTMLE` `survival/longitudinal.py:734`,
-  `longitudinal/structural.py:1181`, `longitudinal/blip.py:967`), entered around `fit` and every
-  refit path, so refits, refutations and sensitivity refits carry it (finding 2). `Runtime`
-  gains the field; every route's read set (`DOSE_RESPONSE_FIELDS`, `MEDIATION_FIELDS`,
-  `ATMLE_FIELDS`, the continuous-time set, `SHORTCUTS`, `EPMethod`, `RieszTMLEMethod`) reads it
-  and passes it as a kwarg or enters the block; a parametrized test checks every method class
-  fits or names a refusal with `threads_per_fit=2` (finding 3).
-- A2.4 Forests (open question 3, answered yes inside A2, finding 4). When the resolved setting is
-  an int k, `fit_learner` fits a scikit-learn forest of the default library (and the `LassoCV` /
-  `LogisticRegressionCV` fold fan-out) with `n_jobs=k` on its fitted clone and sets it back to 1
-  before any predict, since forest predict at `n_jobs>1` sums trees in completion order and is not
-  deterministic. A learner the user configured keeps its own `n_jobs`. The constructor defaults
-  stay, so the learner fingerprint does not change.
-- A2.5 Harness pinning. `tests/conftest.py` sets the process default to 1 in every xdist worker,
-  and the study and regenerate entry points do the same in code (finding 1), so the fast suite and
-  every study keep today's thread counts; tests of the `None` default run inside explicit blocks.
-- A2.6 Docs and notebooks (finding 6): "Use more cores" rewritten around the two settings (one fit
-  on all cores first; the measured oversubscription cost), `settings.md` row and "used on" every
-  route, `adaptive-tmle.md:354`, `continuous-time-survival.md` 819 and 931, `capabilities.md:143`,
+  `longitudinal/structural.py:1181`, `longitudinal/blip.py:967`) and on `MediationTMLE`
+  (`estimators/mediation.py:678`); the ATMLE result stores it and `refit_trial_effect` enters it
+  (review 4 N4). An estimator's `None` means *inherit*: it enters a block only for an int, around
+  `fit` and every refit path (review 4 N1). `Runtime` gains the field; every route's read set
+  (`DOSE_RESPONSE_FIELDS`, `MEDIATION_FIELDS`, `ATMLE_FIELDS`, the continuous-time set,
+  `SHORTCUTS`, `EPMethod`, `RieszTMLEMethod`) reads it; a parametrized test checks every method
+  class fits or names a refusal with `threads_per_fit=2`. `Provenance` records the resolved
+  setting (review 3 finding 10, review 4 N6).
+- A2.4 Forests and CV fan-out. `SuperLearner` passes a private `fit_learner` keyword
+  (`follow_threads=True`) for its candidates when `self.library is None` (the existing definition
+  in `_support.default_library_learner`), in `_cross_validate`, the final refit and
+  `_fit_one_vs_rest`; `ratio_library`'s `SuperLearner` gets the same marker as private state set
+  after `clone`. When the resolved setting is an int k, a followed learner's forest (or the
+  `LassoCV` / `LogisticRegressionCV` final step of its `Pipeline`, through any wrapper) is fitted
+  at `n_jobs=k` and set back to the template's own value in a `finally` before any predict
+  (forest predict at `n_jobs>1` is not deterministic; review 4 probe: fit at 4 and predict at 1
+  is bitwise equal to 1 throughout). A learner the user configured, even one equal to a default,
+  keeps its own `n_jobs`. Templates do not change, so fingerprints do not move.
+- A2.5 Harness pinning. `tests/__init__.py` sets `CLEVERLY_THREAD_LIMIT=1` (and the process
+  default if `_threads` is already imported), so the fast suite, subprocesses, regenerate modules
+  and notebook kernels started from tests keep one thread; `scripts/execute_notebook.py`'s
+  single-thread environment carries it too.
+- A2.6 Docs and notebooks. "Use more cores" rewritten around the two settings (one fit on all
+  cores first; the oversubscription cost), `settings.md` row (including the environment
+  variable), "used on" every route, `docs/api/learners.md`, `run-time-and-memory.md:103-109`,
+  `adaptive-tmle.md:354`, `continuous-time-survival.md` 819 and 931, `capabilities.md:143`,
   `architecture-invariants.md` "Parallelism and performance", `example-notebooks.md:267`, the
   `_threads.py`, `survival/engine.py` and `torch/_core.py` docstrings, and
-  `test_parallel_budget.py`'s premise. The five notebooks that wrap fits in `with thread_limit():`
-  call `thread_limit(1)` and are re-executed (with their `-m slow` refit cells).
+  `test_parallel_budget.py`'s premise. A line says `threads_per_fit` does not reach a user
+  learner's own thread argument (CatBoost `thread_count`, a forest's `n_jobs`). The five notebooks
+  that wrap fits in `with thread_limit():` call `thread_limit(1)` and are re-executed (with their
+  `-m slow` refit cells).
 - A2.7 torch: `fit_threads` reads the resolved value; with `None` it leaves torch's own setting.
+  Its save and restore of the process-wide torch count can race between overlapping
+  thread-backend fits at an int; it goes through the same refcount `_threads.py` uses (review 4
+  N8).
 
 Results: with the harness pinned at 1 (A2.5) and studies run at 1, no test, table, notebook or
 study moves. A user's default fit at `n_jobs=1` now uses each library's own thread default.
 
 Tests: a spy learner records the OpenMP count (and torch's where installed) in `fit` and
-`predict` and returns it through the fit; with the parent at 3 (neither the machine default nor
-joblib's cap), it reads 3 at `n_jobs=1`, loky 2, threading 2, the survival block threads, the
-continuous-time walk, bootstrap workers and a refit; with `None` the parent applies nothing and a
-loky worker keeps joblib's cap. Mutation controls that must fail (review finding 5): an inner
-block re-reading the global; a worker ignoring the handed value; a thread task applying pools
-without setting the `ContextVar`; the token not reset; `set_thread_limit` as `ContextVar.set`;
-torch reading the global; a refit outside the setting; forest predict at the fit's `n_jobs`.
+`predict` and returns it through the fit; with the parent at a count other than `os.cpu_count()`
+and `cpu // 2`, it reads that count at `n_jobs=1`, loky 2, threading 2, the survival block
+threads, the continuous-time walk, bootstrap workers, a refit, a mediation refit and an ATMLE
+refit; with `None` the parent applies nothing, a loky worker keeps joblib's cap and a thread task
+gets the same cap. Witnesses: `set_thread_limit(2)` plus a default `TMLE(n_jobs=2)` reads 2 in
+every worker (N1); an explicit library holding a forest with the default's exact parameters keeps
+`n_jobs=1` at `threads_per_fit=3` (N2); a thread-sensitive learner gives bitwise-equal results at
+`threads_per_fit=2` across `n_jobs` 1, loky 2 and threading 2 (N5); repeat equality for the CV
+fan-out at `n_jobs=k` (N5). Mutation controls that must fail: an inner block re-reading the
+global; a worker ignoring the handed value; a thread task applying pools without setting the
+`ContextVar`; the token not reset; `set_thread_limit` as `ContextVar.set`; torch reading the
+global; a refit outside the setting; forest predict at the fit's `n_jobs`; an estimator entering
+`None` as a block.
 
 ## 9. Open questions
 
