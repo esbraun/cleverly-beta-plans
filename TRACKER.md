@@ -152,7 +152,7 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 136 | X155 Riesz-representer TMLE, point and longitudinal (adversarial audit, wave 3) | approved 2026-12-06; scope `rows/X155/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 137 | X156 Continuous modified treatment policies and densities (adversarial audit, wave 2) | approved 2026-12-06; scope `rows/X156/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 138 | X157 Incremental and known stochastic interventions (adversarial audit, wave 3) | approved 2026-12-06; scope `rows/X157/scope.md` | none | claim in wave order; read the plan, then promises.md |
-| 139 | X158 Dose-response curve and MSM projections (adversarial audit, wave 2) | approved 2026-12-06; scope `rows/X158/scope.md` | none | claim in wave order; read the plan, then promises.md |
+| 139 | X158 Dose-response curve and MSM projections (adversarial audit, wave 2) | audit (thread "Audit dose-response curves (X158)"), claimed 2026-12-07; scope `rows/X158/scope.md` | none | promises.md (C1), then probes at the pinned main commit |
 | 140 | X159 Conditional effects and the EP learner (adversarial audit, wave 2) | approved 2026-12-06; scope `rows/X159/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 141 | X160 Targeting curves, external scores and exposure ranking (adversarial audit, wave 3) | approved 2026-12-06; scope `rows/X160/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 142 | X161 Learned and optimal treatment rules (adversarial audit, wave 4) | approved 2026-12-06; scope `rows/X161/scope.md` | none | claim in wave order; read the plan, then promises.md |
@@ -215,3 +215,4 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-12-07 09:3x: X177 claimed (thread "Audit positivity, truncation and balance (X177)").
 - 2026-12-07 09:3x: X180 claimed (thread "Audit result plots (X180)").
 - 2026-12-07 09:3x: X175 claimed by thread "Audit omitted-variable sensitivity (X175)"; audit started.
+- 2026-12-07 09:3x: X158 claimed (thread "Audit dose-response curves (X158)").
