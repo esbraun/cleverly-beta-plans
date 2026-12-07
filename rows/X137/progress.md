@@ -2,23 +2,26 @@
 
 ## Current state
 
-- State: part 1 (X168-F5, survival fit memory). Plan `plan-survival-memory.md` rev 3: reviews 1
-  and 2 (amend then implement) remediated; review 2 granted the audit README amendment of the
-  pooled 1M line (8 GB plus M_train per process). Code A to C, witnesses and memory tests on the
-  branch, bit-identical on the X168 route; mypy and ruff clean.
-- Branches: cleverly-tmle `claude/project-thread-4ejr6p` @ 3b9fc051; plans
+- State: part 1 (X168-F5). Plan rev 3 (reviews 1, 2 remediated). Implementation review 1 (fix then
+  merge) remediated in 038e4660: learners get a copy of a read-only input (`owned`). Docs done
+  (docs impact passes, docs build green). Shadow run: 54 modules, 1,954 passed; every counted
+  branch reached except non-C logits (fast-suite witness). Before/after ladder in progress.
+- Branches: cleverly-tmle `claude/project-thread-4ejr6p` @ 85d53b9a; plans
   `claude/project-thread-4ejr6p` (plans PR #1409).
-- Open PRs: plans #1409. None in cleverly-tmle yet.
-- Running jobs (scratch, this session only): shadow run of the 40 survival test modules with the
-  branch-counting plugin (`/tmp/x137/shadow`); after-R0 harness cells (`/tmp/x137/after-r0`).
+- Open PRs: plans #1409. None in cleverly-tmle yet (opens after the ladder and E).
+- Running jobs (scratch, lost on restart; the driver skips finished cells):
+  `/tmp/x137/ladder/drive.py` lanes A and B; results `/tmp/x137/ladder/{before,after}/<cell>/record.json`,
+  summary `/tmp/x137/summ2.py`. Still to run: hz-p20, hz-n300k, im/hz-p300 (one warm repeat
+  at 300k hazard and p = 300), then lane C alone (pooled R0 both, single-fold 100k, n_jobs = 4,
+  8 intervals) and a 3-pair time pilot on an idle machine.
+- Results so far (largest warm fit, designs above data, before -> after; all estimates equal):
+  pooled 10k/30k cross-fitted im 92 -> 32/26, hz 123 -> 29/23; single-fold 10k/30k im 78 ->
+  24/32, hz 119/127 -> 33/29; node-wise hz 14-17 -> 11-12.5, im 10-16 -> 11-15 (unchanged
+  within noise), p = 20 im 39 -> 39. Time: hazard node-wise about 9% slower after (R0 215 ->
+  234 s, 30k 49 -> 54 s); to be profiled and judged by the pilot.
 - Open decisions: none.
-- Residuals recorded for F5's disposition: (a) the p = 20 rung (part 2), (b) pooled 1M
-  cross-fitted, judged against the amended line, (c) single-fold whole prediction stack (part 2).
-- Guard: X168-F6 adds the pooled term on cleverly-tmle `claude/project-thread-xf4rn5`
-  (`pooled_phases()` holds the stack count); this part sets the count after its change and
-  refits with X168's `rows/X168/fixes/F6/cal/` scripts.
-- Next step: p = 20 attribution on both models (`peak3.py`), shadow counts, before/after ladders
-  in alternation, then the implementation review, E on F6's branch, docs and the PR.
+- Next step: finish the ladder, profile the hazard slowdown, E on X168-F6 (#1021, open), evidence
+  file, then the cleverly-tmle PR.
 
 ## Log
 
