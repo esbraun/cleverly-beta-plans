@@ -169,7 +169,7 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 153 | X172 Refutation: row-set and noise tests (adversarial audit, wave 1) | audit non-scale done, review 1 clean; F1, F2 major, F3-F9 minor | X145 (scale only) | fix F2, F1; scale cells after X145; minors PR |
 | 154 | X173 Refutation: generated-outcome tests (adversarial audit, wave 4) | approved 2026-12-06; scope `rows/X173/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 155 | X174 Refutation: longitudinal and survival structural tests (adversarial audit, wave 5) | approved 2026-12-06; scope `rows/X174/scope.md` | none | claim in wave order; read the plan, then promises.md |
-| 156 | X175 Omitted-variable sensitivity and simulated confounding (adversarial audit, wave 2) | approved 2026-12-06; scope `rows/X175/scope.md` | none | claim in wave order; read the plan, then promises.md |
+| 156 | X175 Omitted-variable sensitivity and simulated confounding (adversarial audit, wave 2) | auditing (thread "Audit omitted-variable sensitivity (X175)"); scope `rows/X175/scope.md` | none | promises.md (C1), then probes and findings |
 | 157 | X176 Sensitivity bounds (adversarial audit, wave 2) | approved 2026-12-06; scope `rows/X176/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 158 | X177 Positivity, truncation and balance (adversarial audit, wave 2) | auditing (thread "Audit positivity, truncation and balance (X177)"); scope `rows/X177/scope.md` | none | promises.md, then probes |
 | 159 | X178 Diagnostics core (adversarial audit, wave 2) | approved 2026-12-06; scope `rows/X178/scope.md` | none | claim in wave order; read the plan, then promises.md |
@@ -214,3 +214,4 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-12-07 04:4x: RELEASE-0.2.11 opened as row 165 (Eric 04:19Z); plan rev 2.
 - 2026-12-07 09:3x: X177 claimed (thread "Audit positivity, truncation and balance (X177)").
 - 2026-12-07 09:3x: X180 claimed (thread "Audit result plots (X180)").
+- 2026-12-07 09:3x: X175 claimed by thread "Audit omitted-variable sensitivity (X175)"; audit started.
