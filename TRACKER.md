@@ -24,7 +24,7 @@ below take the audit's 100k x 100 evidence per chokepoint (plan section 7).
 | wave | rows |
 | ---: | --- |
 | 1 | X147 study API and data, X148 results and saved artifacts, X149 inference, X150 point TMLE, X163 LTMLE, X168 discrete survival, X172 refutation (row-set and noise), X182 catalog and label cross-check |
-| 2 | X156 MTPs and densities, X158 dose-response and MSM, X159 EP learner, X175 omitted-variable sensitivity, X176 sensitivity bounds, X177 positivity and balance, X178 diagnostics, X180 result plots, X181 diagnostic plots |
+| 2 | X156 MTPs and densities, X158 dose-response and MSM, X159 EP learner, X175 omitted-variable sensitivity, X176 sensitivity bounds, X177 positivity and balance, X178 diagnostics, X180 result plots |
 | 3 | X151 sampling designs, X152 estimand extensions, X153 C-TMLE and DR-TMLE, X154 adaptive TMLE, X155 Riesz, X157 incremental, X160 targeting curves and ranking |
 | 4 | X161 learned rules, X162 mediation, X164 SDR, X165 learned regimens and blips, X170 continuous-time survival, X173 generated refutations, X179 nuisance validation tools, X183 datasets |
 | 5 | X166 non-TMLE auxiliaries, X167 Deep LTMLE, X169 survival C-TMLE, X171 continuous-time longitudinal, X174 structural refutations |
@@ -182,7 +182,6 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 159 | X178 Diagnostics core (adversarial audit, wave 2) | approved 2026-12-06; scope `rows/X178/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 160 | X179 Nuisance validation tools (adversarial audit, wave 4) | approved 2026-12-06; scope `rows/X179/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 161 | X180 Plots: result displays (adversarial audit, wave 2) | fixing (thread "Audit result plots (X180)"); audit done, findings review 1 clean; X180-F1 to F6 minor, F7 nit, all in the minors PR cleverly-tmle #1031 | none | merge #1031 on green CI, close the row |
-| 162 | X181 Plots: diagnostic displays (adversarial audit, wave 2) | fixing (thread "Audit diagnostic plots (X181)"); audit filed, findings review clean: F1-F3, F5 minor (minors PR cleverly-tmle #1033), F4 major to X143 | none | merge #1033 on green CI, then close-row |
 | 163 | X182 Catalog, support-label and docs cross-check (adversarial audit, wave 1) | approved 2026-12-06; scope `rows/X182/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 164 | X183 Shipped datasets and their truths (adversarial audit, wave 4) | approved 2026-12-06; scope `rows/X183/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 165 | RELEASE-0.2.11 PyPI release once all audit work is finished (Eric, 2026-12-07) | planned, gate not met; `rows/RELEASE-0.2.11/plan.md` | cloud thread "Plan release after audit work" | keep the gate status current; cut when it holds |

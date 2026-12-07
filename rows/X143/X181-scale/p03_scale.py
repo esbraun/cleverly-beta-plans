@@ -3,7 +3,7 @@
 Fits once with the harness's L0 learners (cheap, adaptive route), then times each plot from the
 fitted result: draw wall time, peak RSS above the pre-plot level (psutil sampler, 0.05 s), and the
 time and size of savefig to PNG (dpi 100) and SVG. Run from the audit folder:
-  $PY ../../rows/X181/probes/p03_scale.py <block> [n] [p]
+  $PY ../../rows/X143/X181-scale/p03_scale.py <block> [n] [p]
 blocks: point, point_p300, sl, long, balance_split, balance_flagged
 """
 import io, json, sys, threading, time, warnings

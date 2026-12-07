@@ -1,5 +1,5 @@
 """X181 p11: where balance over time spends its time (cProfile of covariate_balance on an LTMLE fit).
-Run from the audit folder with PYTHONPATH set to it: $PY ../../rows/X181/probes/p11_balance_time_profile.py [n]"""
+Run from the audit folder with PYTHONPATH set to it: $PY ../../rows/X143/X181-scale/p11_balance_time_profile.py [n]"""
 import cProfile, pstats, sys, warnings
 warnings.simplefilter("ignore")
 from harness import data
