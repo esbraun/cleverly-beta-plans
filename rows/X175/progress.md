@@ -10,10 +10,10 @@
 - F1 fix: cleverly-tmle #1028 (branch `claude/x175-f1-stratum-benchmark`), regression test in
   `tests/unit/test_omitted_variable_part_g.py`; implementation review and CI running. Then tell
   the coordinator.
-- Scale: R0 cells and R1 benchmark done (`../X143/audit-evidence-X175.md`); R1 3 x 3 surface
-  (CatBoost) running in the cloud thread, spec `probes/scale/specs/R1-simulated.json`.
-- Next: record the R1 surface, minors PR for F3 (user-guide sentence) and F4 (argument checks),
-  then close the row. Scratch `/tmp/x175`; delete at the end.
+- Scale: R0 cells and both R1 (CatBoost) cells done (`../X143/audit-evidence-X175.md`); the
+  first R1 surface run was killed by a machine restart and rerun in full.
+- Minors PR: cleverly-tmle #1032 (F3 user-guide sentence, F4 argument checks), reviewed.
+- Next: merge #1028 then #1032 on green CI, then close the row. Scratch `/tmp/x175`; delete at the end.
 
 ## Candidate minors and nits (filed as X175-F3 and X175-F4)
 

@@ -82,7 +82,7 @@ Cells in `probes/scale/specs/`, records summarized in
 | 3 x 3 surface per-refit cost at R0 | pass: about 7 s per refit, 0.85 x the base build |
 | calibration (`benchmark_covariates`) | X175-F2 (blocker, memory): past 13 GB at R0 with one covariate |
 | R1 (CatBoost) benchmark, one covariate | pass, usable: 147 s against a 158 s fit (0.93 x), peak 1.86 GB |
-| R1 (CatBoost) 3 x 3 surface | see progress.md (cell running) |
+| R1 (CatBoost) 3 x 3 surface | pass, usable: 8 refits (160 learner fits) in 1,334 s, about 167 s per refit against a 187 s build (0.89 x), peak 1.57 GB |
 | refit counts | pass: 160 learner fits for 8 refits of a 20-fit route; the guide states the count rule ("a 3 by 3 grid costs 8 refits") |
 
 ## C7 API consistency

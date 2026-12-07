@@ -13,5 +13,6 @@ each timed call is one sensitivity operation). Point law, binary outcome, n = 10
 | (no chokepoint) `benchmark()`, one covariate | `X175-R0-benchmark` | 6.8 to 8.0 s, one refit of 20 learner fits against an 8.9 s base build | clean, per-refit cost below 1.3 x |
 | (no chokepoint) `benchmark()`, one covariate, R1 (CatBoost) | `X175-R1-benchmark` | 147 to 160 s for one refit of 20 learner fits against a 158 s base build, peak 1.86 GB | clean, usable: 0.93 to 1.01 x the fit |
 | (no chokepoint) 3 x 3 planted-confounder surface, no calibration | `X175-R0-simulated` | 54 to 58 s for 8 refits (160 learner fits), 6.4 s learner, peak 1.32 GB | clean, about 7 s per refit |
+| (no chokepoint) 3 x 3 planted-confounder surface, R1 (CatBoost) | `X175-R1-simulated` | 1,334 s for 8 refits (160 learner fits) against a 187 s base build, peak 1.57 GB | clean, usable: 0.89 x the fit per refit |
 
-The R1 (CatBoost) 3 x 3 surface follows in X175's progress file. The C1 p ladder is X143's (it owns the X175-F2 fix).
+Records: `rows/X175/probes/results/scale-R1-*.json`. The C1 p ladder is X143's (it owns the X175-F2 fix).
