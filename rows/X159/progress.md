@@ -4,8 +4,8 @@
 
 - State: audit at cleverly-tmle main 4e57880a. promises.md (P1-P22), probes p01-p17, coverage.md rewritten after findings review 1. F1 (blocker, EP outcome-type label) in #1027; F2 (minor) carried by X149's #1017; F3 (blocker, EP schedule label) in #1040 (on #1027's branch); F4 (major, duplicate terms) plus minors (alpha, empty predict, dropped modifier, arm naming, singular heterogeneity covariance) in #1036. EP outcome-types study plan rev 4 (design review clean); study build and CatBoost scale cells (brief-scale-L1.md) are with their threads.
 - Scratch: /tmp/audit-X159 (cells, fuzz, fuzz2, specs); delete at row end.
-- Branches: plans `claude/project-thread-txmphh` (plans #1423); cleverly-tmle `claude/project-thread-txmphh` (#1027, worktree /home/user/x159-fix holds claude/x159-f3 for #1040), `claude/x159-minors` (#1036, worktree /home/user/x159-minors).
-- Open PRs: cleverly-tmle #1027, #1036, #1040; plans #1423.
+- Branches: plans `claude/project-thread-txmphh` (plans #1423); cleverly-tmle run branch `claude/x159-ep-outcome-types-run` at f984d290 (runners), study code on `claude/project-thread-gp0j9w`. Worktrees removed.
+- Open PRs: plans #1423 only (cleverly-tmle #1027, #1036, #1040 merged 12-07).
 - Running jobs: fuzz2 (point-weights, /tmp/audit-X159/fuzz2), then interactions R0 cells (run_wide.sh -> wide.log).
 - Open decisions: none.
 - Merge order: #1010 (X182) -> retarget #1027 to main, merge -> retarget #1040 to main, merge. #1036 is independent (base main).
@@ -24,3 +24,4 @@ One dated entry per step, newest last.
 - 2026-12-07 14:3x: (C) diagnosis read: no EP code defect (scores solved; true mu at or below oracle; true g changes nothing); excess from the ensemble's slow mu rate (~n^-0.18) through the log contrast's second-order term. (C) stays experimental; recorded in the plan (rev 4.1).
 - 2026-12-07 16:28Z: #1010 and #1027 merged; #1040 retargeted to main (merges clean, CI running).
 - 2026-12-07 16:33Z: #1036 merged (F4, F6, minors). Left: #1040 (F3), the outcome-types runners, F5 with X141.
+- 2026-12-07 16:38Z: #1040 merged (F3). All X159 code fixes are on main. Waiting on the three outcome-types runners (shard 1 projects about 7 h more) and the CatBoost scale cells.
