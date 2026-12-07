@@ -58,7 +58,7 @@ cost of the DR-TMLE E-value is wrong (X178-F2).
 | item | verdict |
 | --- | --- |
 | R0 (100k x 100, L0): `support` 0.06 s, `nuisance_models` 5.4 s, `score_equations` 0.002 s, `influence` 0.01 s, `validate` 5.6 s, `run_all` 5.5 s, `assess()` 5.5 s, `assess(include_retargets=True)` 6.0 s; fit 7.8 s wall | pass (threshold max(60 s, 0.5 x fit)) |
-| R1 (100k x 100, CatBoost) | pending (cell running) |
+| R1 (100k x 100, CatBoost): `support` 0.07 s, `nuisance_models` 5.2 s, `score_equations` 0.003 s, `influence` 0.01 s, `validate` 5.0 s, `run_all` 5.6 s, `assess()` 5.9 s, `assess(include_retargets=True)` 6.3 s; fit 175 s wall (169 s learner, 6 s overhead) | pass. The DR-TMLE E-value refits are outside this route (X178-F2) |
 | `assess()` with no flags fits no learner, every harness composition | X178-F2 (DR-TMLE); pass elsewhere (`p03`) |
 
 ## C7 API consistency
