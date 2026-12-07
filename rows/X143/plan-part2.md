@@ -1,4 +1,4 @@
-# X143 part 2 plan: X181-F4, balance over time at 100k (rev 5)
+# X143 part 2 plan: X181-F4, balance over time at 100k (rev 6)
 
 **Finding X181-F4 (major).** The cell is an LTMLE always/never fit with `n_folds=2` and L0
 learners, on the harness `longitudinal` law: 5 nodes, 100 baseline covariates plus 10
@@ -6,14 +6,14 @@ time-varying per node, n = 100k. On it, `covariate_balance(result)` takes 141 s 
 `plotting.balance(result)` takes 162 s (audit run, 4 cloud cores, default threads).
 
 **Closes when:** that cell runs in under 30 s and under 1 GB above the pre-call level
-(`rows/X143/audit-evidence-X181.md` and the probe `rows/X181/probes/p03_scale.py`, plans #1426,
-commit `46326dd6`), judged as section 4 states. The 37,145 table rows stay, and so does every
+(`rows/X143/audit-evidence-X181.md` and the probe `rows/X181/probes/p03_scale.py`, both at plans
+commit `46326dd6`, plans #1426), judged as section 4 states. The 37,145 table rows stay, and so does every
 value in them, bitwise. The one exception is a crash fix (section 2.3): rows that used to raise
 `ZeroDivisionError` now read NaN.
 
-Rev 5 follows the code on cleverly-tmle branch `claude/x143-part2`. That code exists and passes
-the oracle of section 3. Review 4's findings are answered in the remediation table of
-`plan-part2-review-4.md`.
+Rev 6 follows the code on cleverly-tmle branch `claude/x143-part2`. That code exists and passes
+the oracle of section 3. Reviews 4 and 5 are answered in the remediation tables of
+`plan-part2-review-4.md` and `plan-part2-review-5.md`.
 
 ## 0. Base, profile, budget
 
@@ -33,7 +33,7 @@ opens against main after #1046 merges, and its branch is updated by merging main
 
 All layer matrices stayed alive until the bands finished: about 3.0 GB at 100k.
 
-### Where the time goes now (100k, branch head `09de6309`, default threads, cProfile)
+### Where the time goes now (100k, `09de6309`, default threads, cProfile)
 
 `covariate_balance` takes 21.3 s without the profiler. Under cProfile (22.2 s):
 
@@ -55,7 +55,8 @@ For each exposure:
 1. **Columns in place** (`ExposureColumns`). The exposure's covariates are views: the data's
    baseline block is a `(355, n)` C-ordered array whose rows are the columns, and each node's
    time-varying block is an `(n, 10)` C-ordered array. Runs of adjacent columns of one owner are
-   recognised by their strides and offsets (`_column_of`, either orientation). A gather of a
+   recognised by their strides and offsets (`_column_of`, either orientation); a run extends only through the same view of its owner, so a
+   square owner read both ways is two runs. A gather of a
    group's rows reads each run in place: `np.take(run, rows, axis=1)` for a run whose columns
    are contiguous, and plain indexing for a strided run, since `np.take` would first copy a
    strided source whole. The result is F-ordered `(rows, columns)`. No `(n, C)` matrix is built
@@ -66,19 +67,23 @@ For each exposure:
    `run[(g == code) | (g == reference)]` are the group, reference and `both` index arrays, in
    the old order.
 3. **Products.** `base * weight` and `base * stabilized` are formed once per exposure.
-4. **Complete columns.** For each group, blocks of at most 2^18 elements (2 MB, so the reduction
-   passes stay in cache) are gathered F-ordered. A column finite on every row of the group goes
+4. **Complete columns.** For each group, blocks of `max(1, 2^18 // rows)` columns (2 MB when the
+   group has at most 2^18 rows, one column otherwise, so the reduction passes stay in cache) are
+   gathered F-ordered. A column finite on every row of the group goes
    through `_block_moments`, which allocates its products in F order with `out=`, raises unless
    the block is F-contiguous, and follows `_weighted_moments`' order of operations. An axis-0
    sum of an F-ordered block equals the 1-D `np.sum` of each column bitwise (review 1 checked
    this from 1 to 100,000 rows and 1 to 365 columns), so the block width does not matter. The
    `spread <= 0` guard is applied per block, as `_weighted_moments` applies it.
 5. **Columns with missing values.** A column with a non-finite value on the group's rows (`±inf`
-   counts as missing, as today) goes to `_weighted_moments` on its finite subset: today's call on
-   a shorter index array. A column with no finite row is skipped for that pair, as today. A block
-   that holds an infinity is reduced and then discarded for that column; the invalid-value
-   warnings of that discarded work are silenced (`np.errstate`), since the old per-column path
-   never met them.
+   counts as missing, as today) keeps its finite values and weights (`_Pending`), and its moments
+   are computed by `_weighted_moments` on that subset only once both groups of the pair have a
+   finite row: today's call, at today's point. So a column finite only on zero-weight rows of a
+   group whose pair has no finite reference row returns, as today, instead of dividing by zero.
+   When a group's weight total is zero, every column waits the same way. A column with no
+   finite row is skipped for that pair, as today. A block that holds an infinity is reduced and
+   then discarded for that column; its invalid-value warnings are silenced (`np.errstate`,
+   `invalid` only), since the old per-column path never met them.
 6. **Unit counts and person-time** are computed once per (stratum, group) for columns finite
    everywhere and cached by finite pattern for the others, each sum in `both` order.
 7. **Row order** is today's: stratum, then group code, then `exposure.covariates` order.
@@ -159,6 +164,16 @@ F-ordered partial gather moves the last bits in 12 of 12 shapes.
   False) before `_moments` runs, and no other row moves. Those rows have no table key in the
   first case, and in the second the stratum is dropped from the table, so the table changes only
   in that the call returns.
+- **Keyless rows in the family (unchanged).** A layer row with no table key (its pair had no
+  finite row on one side, or its stratum was dropped) still counts toward the candidates, `e_min`
+  and the family, as today (9 and 17 of 97 candidates on the witnesses). With the crash fix, the
+  normal reference now returns on such calls with them counted, where it used to raise. Whether
+  keyless rows belong in the family is a question of the band design (X132), not of this PR,
+  which keeps every value; it is recorded for X132 in `progress.md`.
+- **Shared with the point report.** `null_form` and `layout` also serve point
+  `covariate_balance` (`compute_bands`) and `tests/studies/inverse_weight_calibration.py`. The
+  edits there are the chunked form, the positive-score skip, the `_moments` temporary and the
+  empty-arm guard, all bitwise on the point contrasts (section 3).
 
 ### 2.4 Peak memory at 100k (A0: one stratum, 405 columns, every row)
 
@@ -217,7 +232,9 @@ three-level middle node, 900 rows, 4 baseline and 3 + 2 time-varying covariates.
 - `+inf` and `-inf` in one group;
 - a covariate constant within each group and different between them;
 - a singleton group (the `spread <= 0` branch, and an empty arm in a partial layer);
-- a stratum with no reference rows (dropped by the cells; an empty arm in the bands).
+- a stratum with no reference rows (dropped by the cells; an empty arm in the bands);
+- a zero score on 25 reference rows of every banded exposure, so the null form's guarded
+  (`np.where`) branch runs on 9 of the 34 layers.
 
 Each runs on four column layouts: views of one F-ordered `(n, C)` matrix, of one C-ordered
 matrix, rows of one `(C, n)` matrix (the data's baseline block), and separate arrays. Chunks are
@@ -243,30 +260,52 @@ Each must make the oracle fail:
 - `ExposureColumns` gathers equal the column stack for any rows and positions, and
   `exposure_matrix` equals it; run detection rejects a view at a row offset.
 
+- Every layout the oracle compares is asserted C-ordered; a control gathers a partial-pattern
+  layout without the C copy and fails that assertion, on any BLAS.
+- Zero data weights: a column finite only on zero-weight rows of one group returns as before,
+  and a group of zero total weight raises `ZeroDivisionError` in both copies.
+
+### The point report's null form
+
+`null_form` is compared bitwise with the frozen copy on point-style layouts: a binary contrast, a
+multi-arm rest with a spread of three arms, treated and control focal arms, zero scores on a
+fifth of the rows, C and F matrices, clustered and not, block widths 1, 3 and 40.
+
 `tests/unit/test_balance_time_bands.py` moves from `layer.lay` to `layer.layout()`.
 
 ## 4. Measurement (acceptance)
 
-The X181 probe `p03_scale.py`, blocks `long_balance_split` (the table and the plot from the
-table, split) and `long` (the `balance` plot alone), plus the point `balance_split` cell, run at
-n = 100k, p = 100 with default threads, the audit's setting. The baseline `c2677cb7` and the
-branch head run in the same session on the same machine, two repeats each, interleaved.
+The X181 probe `p03_scale.py` (plans `46326dd6`) runs at n = 100k, p = 100, default threads, on
+two commits in the same session, interleaved, two repeats each, with nothing else running (the
+load average is logged before each process):
+- **`4e57880a`**, the audit's own commit, so each cell's machine factor is
+  `f = (time here at 4e57880a) / (the audit's time)`;
+- **the branch head.**
 
-The memory gate is the probe's RSS peak above the pre-call level (psutil, 0.05 s).
+Blocks, exactly as the audit ran them: `long_balance_split` (`covariate_balance(result)` alone,
+then the plot from the table; the audit's 141 s) and `long` (overlap, weights, then
+`balance(result)` and the rest; the audit's 162.2 s). Plus the point `balance_split` cell.
 
-The pass rule, since cloud instances differ by up to about 1.4x: the new time must be under
-30 s scaled by this machine's speed relative to the audit's, that is
-`30 s x (baseline here / audit)`, with 141 s for `covariate_balance` and 162 s for the plot.
+The pass rule, per cell: the larger of the head's two times is under `30 s x f`, with `f` the
+mean of the two `4e57880a` repeats over the audit's time. So a pass here is a pass on the audit's
+machine. `c2677cb7` (#1046) is not the reference: it is not what the audit measured.
 
-| cell | acceptance |
-| --- | --- |
-| `covariate_balance(result)`, LTMLE 100k x 100 | under `30 x base/141` s; RSS peak under 1 GB |
-| `plotting.balance(result)`, same | under `30 x base/162` s; RSS peak under 1 GB |
-| point `covariate_balance`, 100k x 100 (X181: 11.7 s) | not slower than the baseline |
+The memory gate is the probe's RSS peak above the pre-call level (psutil, 0.05 s), the larger of
+two repeats, under 1 GB. `tracemalloc` is used only to attribute a peak.
 
-The results go to `rows/X143/evidence/part2/`.
+| cell | audit at `4e57880a` | acceptance |
+| --- | ---: | --- |
+| `covariate_balance(result)`, LTMLE 100k x 100 | 141 s, 3,371 MB | under `30 f` s; RSS under 1 GB |
+| `plotting.balance(result)` in the `long` block | 162.2 s, 3,401 MB | under `30 f` s; RSS under 1 GB |
+| point `covariate_balance`, 100k x 100 | 11.7 s, 876 MB | not slower than `4e57880a` here |
+
+A run that a concurrent load touched (load average above 1.5 before a process) is discarded and
+rerun. The results go to `rows/X143/evidence/part2/`.
 
 ## 5. Studies
+
+`tests/studies/inverse_weight_calibration.py` calls `null_form` directly and through the
+clustered `balc` cells; the point-style oracle covers those contrasts bitwise.
 
 `tests/studies/inverse_weight_calibration_longitudinal.py` calls `covariate_balance` over time:
 - in cells B-LB0, B-LB3, B-F-LB0 and B-LB1, on the randomization reference;
@@ -282,6 +321,9 @@ cites the oracle test.
   section 2's changes mechanical; the oracle reruns.
 - **Reduction order.** If a numpy version changes the order of a reduction, the oracle fails on
   CI. A float-order contract would then need its own plan revision, not a quiet tolerance.
-- **Column layouts.** A data layout other than the four witnessed ones still gives the same
-  values (every gather is a copy, and runs are detected only by exact strides and offsets); it
-  can only be slower.
+- **Column layouts.** A run is formed only from columns that are views of one float64 owner,
+  read through the same view, at consecutive indices with the owner's exact strides and
+  offsets; anything else is a one-column run. Every gather is a copy. So another data layout
+  gives the same values and can only be slower.
+- **Docs.** The PR runs `python -m tests.docs_impact` and fixes or waives each listed page. The
+  crash fix is user-visible (a call that raised now returns), so the PR body says so.
