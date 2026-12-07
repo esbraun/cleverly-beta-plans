@@ -63,6 +63,7 @@ rule holds: no margin, law, budget or cell changes to pass a test.
 | 9d | X168-F5 | major: survival fits hold 13-15 designs, pooled 7-10 GB at R0 (`findings/X168-F5.md`). Owner: X137 | X137 part 1 merged with residuals (a), (b), (c) recorded in X168-F5's disposition; F5 closes when part 2 settles (a) and (c) and the cross-fitted pooled 1M cell meets the amended line (b) | none |
 | 10 | X172-F10 | major: NCO in the adjustment set prints a rounding-error z (`findings/X172-F10.md`). Owner: X172 | refusal merged | none |
 | 11 | X148-F7 | major: clustered fold-evaluated `covariance()`/`contrast()` disagree with the reported variance (`findings/X148-F7.md`). Owner: X148 | #1025 merged | none |
+| 11b | X181-F4 | major: `balance()` on a fit over time takes 162 s and +3.4 GB at R0, all in `covariate_balance` over time (`findings/X181-F4.md`). Owner: X143 (scope chokepoint); X177 owns the module | X143's exact balance-over-time fix merged, R0 cell under 30 s and 1 GB | none |
 
 Not scheduled as fix work: owners whose reading finds no defect and whose interval errs wide or
 already reads experimental or refused. They close only when their study regenerates for another
@@ -177,7 +178,7 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 159 | X178 Diagnostics core (adversarial audit, wave 2) | approved 2026-12-06; scope `rows/X178/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 160 | X179 Nuisance validation tools (adversarial audit, wave 4) | approved 2026-12-06; scope `rows/X179/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 161 | X180 Plots: result displays (adversarial audit, wave 2) | auditing (thread "Audit result plots (X180)", claimed 2026-12-07); scope `rows/X180/scope.md` | none | promises.md (C1), then probes |
-| 162 | X181 Plots: diagnostic displays (adversarial audit, wave 2) | auditing (thread "Audit diagnostic plots (X181)", claimed 2026-12-07); scope `rows/X181/scope.md` | none | promises.md (C1), probes, findings |
+| 162 | X181 Plots: diagnostic displays (adversarial audit, wave 2) | fixing (thread "Audit diagnostic plots (X181)"); audit filed, findings review clean: F1-F3 minor (minors PR in progress), F4 major to X143 | none | minors PR (F1-F3) |
 | 163 | X182 Catalog, support-label and docs cross-check (adversarial audit, wave 1) | approved 2026-12-06; scope `rows/X182/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 164 | X183 Shipped datasets and their truths (adversarial audit, wave 4) | approved 2026-12-06; scope `rows/X183/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 165 | RELEASE-0.2.11 PyPI release once all audit work is finished (Eric, 2026-12-07) | planned, gate not met; `rows/RELEASE-0.2.11/plan.md` | cloud thread "Plan release after audit work" | keep the gate status current; cut when it holds |

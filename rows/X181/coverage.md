@@ -17,8 +17,8 @@ matrix's fit of each result family (about 100), reused by the probes.
 | C2 path agreement | pass | p05: save/load, same seed, `keep_learners`, `n_jobs=2` give identical figures for every X181 plot and `result.plot()` |
 | C2 nonzero witness | pass: the influence check (p06) has families where the note must appear (repeats, CV evaluation, jackknife, supplement) and fires there; its mismatches are X181-F1 | p06 |
 | C2 Monte Carlo smoke | not applicable: plots draw a fitted result and estimate nothing | |
-| C3 input edge cases | pass: string, boolean and integer arm labels; 3% treated; weights; ATT; categorical, boolean, dotted, constant and duplicated covariates (the last two dropped by the data layer); invalid keyword values refuse with named errors except `bootstrap(level=)`: X181-F3 | p02, p10 |
-| C4 errors and refusals | pass: every matrix cell draws or refuses with a documented type (p01, the matrix test); the fuzzer's `plot()` column is `result.plot()` only, read through p01 | p01, p10; X181-F3 |
+| C3 input edge cases | pass: influence on a constant, all-zero, two-unit, one-cluster, two-cluster, singleton-cluster and one-dominant-row curve draws or refuses with a named message (p13); string, boolean and integer arm labels; 3% treated; weights; ATT; categorical, boolean, dotted, constant and duplicated covariates (the last two dropped by the data layer); invalid keyword values refuse with named errors except `bootstrap(level=)`: X181-F3 | p02, p10 |
+| C4 errors and refusals | pass: every matrix cell draws or refuses with a documented type (p01, the matrix test); no plot raised a warning on any matrix family (p01 records warnings per cell; `balance(result)` recomputing its table included); the fuzzer's `plot()` column is `result.plot()` only, read through p01 | p01, p10; X181-F3 |
 | C5 support-label honesty | pass for the estimate plots (`repeats`, `bootstrap`, `influence`, `result.plot()` say experimental on every experimental family); the nuisance plots draw no estimate and their docstrings over-promise: X181-F2. Influence's variance caveat: X181-F1 | p07, p06 |
 | C6 scale | pass for every plot at 100k x 100 except `balance` on a fit over time: X181-F4 (major, to X143). Point balance at p = 300 above thresholds, in X143's scope: evidence | `rows/X143/audit-evidence-X181.md`, p03, p11, p12 |
 | C7 API consistency and global state | pass: shared keywords through `_core.labelled`; no rcParams, RNG or figure leaks beyond the returned figure (p01). Returned figure stays registered with pyplot: X180-F3. A raise inside `labelled` after drawing leaves the figure: X180-F2 | p01, p08 |
@@ -33,8 +33,20 @@ matrix's fit of each result family (about 100), reused by the probes.
 
 ## Not run
 
-- Continuous-time survival and continuous-time longitudinal plots at n = 100k: not attempted (the
-  fit is X170's and X171's scale cell); their plots read stored per-row arrays, which the point
-  and longitudinal cells show cost under a second at 100k.
+- Continuous-time survival and longitudinal, effect-curve, blip-projection, simulated-confounding
+  and Riesz plots at n = 100k: not measured (the fits are X170's, X171's, X159's, X165's, X175's
+  and X155's scale cells). p01 shows no refit on any of them and every one under 5 s at the
+  matrix's sizes; their cost at 100k is unmeasured.
+- C6 cells are single in-process runs, not the harness's warm medians; F4's margins (5x the time
+  line, 3x the memory line, confirmed by the findings review's rerun) do not depend on that.
+- Extreme user weights: p02 ran weights from 0.2 to 5; zero and extreme weights are refused or
+  handled by the data layer (X151's W3, W5), before any plot.
 - R1 (CatBoost) cells: not needed. A plot's cost does not depend on the learner except through
   `learners`, which reads stored risks (p03 `sl`, 5.4 s including the report's first build).
+
+## Findings review
+
+2026-12-07, fresh reviewer on the review model: all four findings confirmed, severities kept, no
+duplicates (X180-F2 and X180-F3 cover the open-figure observations; X148-F7 and X149-F2 are
+different surfaces). Its coverage gaps (influence edge curves, warning counts, unmeasured
+families at scale, single-run C6 cells) are closed or stated above. No blocker or major gap.
