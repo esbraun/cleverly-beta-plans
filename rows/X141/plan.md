@@ -506,8 +506,11 @@ solvers and `select_working_model` copied verbatim from `bcf54f01` (imports adap
 candidate's error, so the study's values are the candidate's; its timing columns include the
 reference's seconds, which the run log's hook note states with the sha256 of the hook and both
 reference modules. Before the run, the row thread checks this: one `--fresh` replicate of each
-scenario run with and without the hook gives identical `replicates.parquet` apart from the
-`*_seconds` columns (C1 design review 1, M4). The fast test
+scenario run with and without the hook gives identical per-replicate rows (the run scratch's
+`python-rows.csv.gz`) apart from their timing columns `fit_seconds`, `truth_seconds` and
+`cell_seconds`; checked on trial (34 rows, `progress.md` 2026-12-07) and by implementation review
+2 on five scenarios. The hook's seconds reach the artifacts only through `reported.csv`'s
+`mean_fit_seconds`. The fast test
 `tests/unit/test_atmle_equivalence_hook.py` shows the hook detects a dropped selected column, a
 perturbed dictionary value and a candidate refusal. Declared before the run:
 
@@ -538,8 +541,10 @@ perturbed dictionary value and a candidate refusal. Declared before the run:
 - C1 runs on the final code of the PR, from a frozen run branch. Any later change of library
   code reruns C1 before artifacts are committed.
 - C1 is evidence for the selection and the dictionary values on these studies' laws. In them the
-  collinearity screen drops no column (review M1 probe), so the TSQR screen, the arm-dependent
-  case and the controls-only case rest on tests 7 and 9; the summary's `solver_paths` counts how
+  collinearity screen drops no column (review M1 probe), and every call has at most 4,000 rows,
+  one 32 MiB block, so the TSQR screen, the multi-block streaming of `_Columns`, the
+  arm-dependent case and the controls-only case rest on tests 7 and 9 and
+  `tests/unit/test_atmle_streamed.py`; the summary's `solver_paths` counts how
   often the LARS starts and the Newton fallback ran.
 
 Cost: one side of each study, about 110 and 370 CPU hours from the run logs, plus the reference
