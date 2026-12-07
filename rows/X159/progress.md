@@ -27,3 +27,4 @@ One dated entry per step, newest last.
 - 2026-12-07 16:38Z: #1040 merged (F3). All X159 code fixes are on main. Waiting on the three outcome-types runners (shard 1 projects about 7 h more) and the CatBoost scale cells.
 - 2026-12-07 16:5x: runners slower than briefed (about 130 keys/h after the early cells): shard 1 about 7 h more, shard 3 (with the primary) possibly 20 h or more. Told shard 3 to continue unchanged; re-splitting mid-run would orphan done keys. The pilot's per-replicate cost underestimated the later cells.
 - 2026-12-07 18:0x: outcome-types shard 1/3 complete (2,136 keys, 4.3 h, no failures), checkpoint b078551b on claude/x159-ep-outcome-types-run-ckpt-s1.
+- 2026-12-07 18:1x: shard 2/3 complete (2,132 keys, 4.56 h, no failures), checkpoint 5e9c1755 on -ckpt-s2. Shard 3 (with the primary) still running.
