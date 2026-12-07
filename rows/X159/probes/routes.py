@@ -3,7 +3,9 @@
 Options (``route_options``):
 - ``method``: "tmle" (projection, default) or "ep".
 - ``basis``: "linear" (Linear on the modifiers), "cosine" (Additive cosines of size ``size``),
-  "tensor" (Tensor of two Cosine(…, 6) on the first two modifiers), or "none" (EP, model=None).
+  "tensor" (Tensor of two Cosine(…, 6) on the first two modifiers), "interactions" (main
+  effects and every pairwise product of the k modifiers, interactions(order=2) of Linear), or
+  "none" (EP, model=None).
 - ``domain``: the half-width of each declared domain (default 6).
 - ``k``: number of continuous modifiers x001..x00k (default 5).
 - ``size``: cosine size, or for EP model=None the sieve size: an int, "schedule" (the ep-cate
@@ -23,7 +25,7 @@ from harness.routes import Context, Workload
 def build(ctx: Context) -> Workload:
     import numpy as np
     import cleverly
-    from cleverly.bases import Additive, Cosine, Linear, Modifiers, Sieve, Tensor
+    from cleverly.bases import Additive, Cosine, Linear, Modifiers, Sieve, Tensor, interactions
 
     o = ctx.options
     k = int(o.get("k", 5))
@@ -36,6 +38,8 @@ def build(ctx: Context) -> Workload:
         model = Linear(cols)
     elif basis == "cosine":
         model = Additive(*[Cosine([c], int(size)) for c in cols]) if k > 1 else Cosine(cols, int(size))
+    elif basis == "interactions":
+        model = interactions(Additive(*[Linear([c]) for c in cols]), order=2)
     elif basis == "tensor":
         model = Tensor(Cosine([cols[0]], int(size)), Cosine([cols[1]], int(size)))
     else:

@@ -20,10 +20,11 @@ M1 = Modifiers(["x1"], domains={"x1": (-1, 1)})
 frame, _ = make(1500, seed=5)
 study = CausalStudy(frame, design=PointTreatment(outcome="Y", treatment="A", adjustment=("x1", "x2", "x3")))
 for label, size in (("size=5", 5), ("lambda n: 5", lambda n: 5), ("lambda n: 0", lambda n: 0),
-                    ("ep-cate schedule", lambda n: 3)):
+                    ("lambda n: 3 (ep-cate value at 1,500 only)", lambda n: 3),
+                    ("ep-cate schedule", lambda n: max(1, 3 + int(__import__("math").floor(__import__("math").log2(n / 1000) + 1e-9))))):
     fit = study.identify(ConditionalContrast(M1)).estimate(
         "ep", sieve=Sieve(Cosine(["x1"], 6), size=size), outcome_learner=LinearRegression(),
         treatment_learner=LogisticRegression(max_iter=1000), outcome_by_arm=True,
         q_bounds=(-8, 8), random_state=0)
-    print(f"{label:18s} {fit.status:13s} curve at -0.5, 0, 0.5: {fit.predict({'x1': [-0.5, 0.0, 0.5]}).round(3)}")
+    print(f"{label:42s} {fit.status:13s} curve at -0.5, 0, 0.5: {fit.predict({'x1': [-0.5, 0.0, 0.5]}).round(3)}")
 print("truth at -0.5, 0, 0.5:", [1 + 0.5 * x for x in (-0.5, 0.0, 0.5)])
