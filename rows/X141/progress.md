@@ -32,3 +32,4 @@ One dated entry per step, newest last.
 - 2026-12-07: plan review 3 (amend: 0 blockers, 2 majors); plan rev 4 remediates them.
 - 2026-12-07: plan review 4 (amend: 0 blockers, 5 majors); plan rev 5 remediates them.
 - 2026-12-07: plan review 5 (amend: 0 blockers, 1 major on LARS memory); plan rev 6 caps LARS at q steps.
+- 2026-12-07: a default fit at n = 500, p = 14 stalls the lasso (rank-deficient Gram, q = 337, rank 307): one coordinate-descent fallback took 176 s and feature-sign (new and bcf54f01) did not finish in 15 min. Two fixes tried (LARS starts, Cholesky solves); a Fable medium plan for the solver was requested under the project's Fable exception. Captured problem: scratch `cd1.pkl` (not durable).
