@@ -141,7 +141,7 @@ Evidence for the scaling row: [audit-evidence-X150.md](../X136/audit-evidence-X1
 | --- | --- |
 | `point-treatment-tmle` | pass: every cell reproduced its stored non-image output (276 s) |
 | `cross-fitting` | pass: every cell reproduced its stored non-image output (98 s) |
-| `twins-causal-inference` | pending |
+| `twins-causal-inference` | pass: re-executed in full (93 min) for the X150-F7 note; every other output reproduced |
 
 ## Findings review
 
