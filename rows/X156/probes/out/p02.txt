@@ -1,0 +1,96 @@
+== C01 Effect with one policy
+   available tmle: True 
+   plan: 20
+   estimate: ok, 0 rows []; fits=20
+   summary: IndexError: list index out of range
+   warn: PositivityWarning: policy '+0.5' has cap=None, and 0.7% of rows are assigned a dose above the largest one observed (3.25). The outcome regression is extrapolat
+== C02 Effect with one policy and reference
+   available tmle: True 
+   plan: 20
+   estimate: ok, 0 rows []; fits=20
+   summary: IndexError: list index out of range
+   warn: PositivityWarning: policy '+0.5' has cap=None, and 0.7% of rows are assigned a dose above the largest one observed (3.25). The outcome regression is extrapolat
+== C03 Effect reference not a policy name
+   available tmle: True 
+   plan: DataError: reference='nope' is not one of the policies ['natural course', '+0.5']
+   estimate: DataError: reference='nope' is not one of the policies ['natural course', '+0.5']; fits before refusal=0
+== C04 two Shifts with equal delta, different caps (default names)
+   available tmle: True 
+   plan: 30
+   estimate: DataError: policy names must be distinct; got ['+0.5', '+0.5']; fits before refusal=0
+== C05 Shift on a binary treatment
+   available tmle: True 
+   plan: 20
+   estimate: DataError: policy '+0.5' maps 1500 rows of treatment 'A' to values that are not levels of the node (first: 0.5). A policy on a categorical node must map levels to levels; that dose has no support in the data (Díaz et al. 2023, Assumption 1); fits before refusal=10
+== C06 Shift(1) on 0/1 binary treatment (maps levels to levels where capped)
+   available tmle: True 
+   plan: 20
+   estimate: ok, 1 rows ['ey_policy[+1]']; fits=20
+== C07 ModifiedPolicy with a wrong inverse
+   available tmle: True 
+   plan: DataError: policy 'bad inverse' at the treatment: inverse(apply(a)) differs from a by 0.0316 at a = -3.16613 on piece 1. The density ratio reads the inverse, so it must be exact on every piece
+   estimate: DataError: policy 'bad inverse' at the treatment: inverse(apply(a)) differs from a by 0.0316 at a = -3.16613 on piece 1. The density ratio reads the inverse, so it must be exact on every piece; fits before refusal=0
+== C08 ModifiedPolicy with a wrong derivative
+   available tmle: True 
+   plan: DataError: policy 'bad derivative' at the treatment: the declared derivative of the inverse is 2 at b = -6.33226 on piece 1, but 1 / d'(a) from the declared map is 0.5 at a = -3.16613. The density ratio multiplies by this value, so declare t
+   estimate: DataError: policy 'bad derivative' at the treatment: the declared derivative of the inverse is 2 at b = -6.33226 on piece 1, but 1 / d'(a) from the declared map is 0.5 at a = -3.16613. The density ratio multiplies by this value, so declare t; fits before refusal=0
+== C09 ModifiedPolicy pieces leave a gap
+   available tmle: True 
+   plan: DataError: policy 'gap' at the treatment does not assign 248 observed doses to exactly one piece (first at 0.330794). Declare pieces that partition the dose range, as Assumption 4 of Díaz et al. (2023) requires
+   estimate: DataError: policy 'gap' at the treatment does not assign 248 observed doses to exactly one piece (first at 0.330794). Declare pieces that partition the dose range, as Assumption 4 of Díaz et al. (2023) requires; fits before refusal=0
+== C10 ModifiedPolicy non-monotone map
+   available tmle: True 
+   plan: CapabilityError: policy 'non-monotone' at the treatment maps the interval [-3.54339, 3.24736) of a continuous treatment by a map that is not strictly monotone there. Equation (3) of Díaz et al. (2023) needs a strictly monotone smooth map on each p
+   estimate: CapabilityError: policy 'non-monotone' at the treatment maps the interval [-3.54339, 3.24736) of a continuous treatment by a map that is not strictly monotone there. Equation (3) of Díaz et al. (2023) needs a strictly monotone smooth map on each p; fits before refusal=0
+== C11 randomizer that is not a Randomizer
+   build: CapabilityError: policy 'r' draws a continuous randomizer. The estimator integrates a randomizer with finitely many values of known probability. X64 in docs/roadmap.md tracks this. Discretize it. runif() < delta is a two-point randomizer and is ac
+== C12 ModifiedPolicy without policy_kind
+   available tmle: True 
+   plan: CapabilityError: policy 'nk': a modified treatment policy d(a, h) can close over any estimate, and no code can inspect a closure, so its status is a declaration. Declare ModifiedPolicy(..., policy_kind='known') when d is fixed before the fit and c
+   estimate: CapabilityError: policy 'nk': a modified treatment policy d(a, h) can close over any estimate, and no code can inspect a closure, so its status is a declaration. Declare ModifiedPolicy(..., policy_kind='known') when d is fixed before the fit and c; fits before refusal=0
+== C13 tuned cap without target
+   available tmle: True 
+   plan: CapabilityError: policy '+0.5': a data-tuned map reads the sample, so which parameter it estimates is a declaration. Declare target='population', the mean under the map at the population value of the tuner (a dose quantile, or LinearQuantileRegres
+   estimate: CapabilityError: policy '+0.5': a data-tuned map reads the sample, so which parameter it estimates is a declaration. Declare target='population', the mean under the map at the population value of the tuner (a dose quantile, or LinearQuantileRegres; fits before refusal=0
+== C14 FittedPolicy target population
+   build: CapabilityError: policy 'fp' is fitted by a callable, which declares no pathwise derivative of its fitting rule. The population target needs that derivative in the influence curve, and only the declared tuners have one here (a dose quantile, or Li
+== C15 ratio=classifier with density_bins
+   available tmle: True 
+   plan: MethodConfigurationError: ratio='classifier' estimates the policy ratio by a stacked classification and fits no binned density, so density_bins=20 would change nothing. Drop the density setting, or pass ratio='density' (or leave ratio unset, which then res
+   estimate: MethodConfigurationError: ratio='classifier' estimates the policy ratio by a stacked classification and fits no binned density, so density_bins=20 would change nothing. Drop the density setting, or pass ratio='density' (or leave ratio unset, which then res; fits before refusal=0
+== C16 cap above max observed dose
+   available tmle: True 
+   plan: 20
+   estimate: ok, 1 rows ['ey_policy[+0.5]']; fits=20
+   warn: PositivityWarning: policy '+0.5' has cap=4.24736, which lies above the largest dose observed (3.25), and 0.7% of rows are assigned a dose above it. The outcome
+== C17 observed dose below declared support
+   available tmle: True 
+   plan: DataError: the declared support of node 'A' excludes 486 observed dose(s) (first: -1 against [-0.5, inf]). The declaration contradicts the data; widen it or correct the dose
+   estimate: DataError: the declared support of node 'A' excludes 486 observed dose(s) (first: -1 against [-0.5, inf]). The declaration contradicts the data; widen it or correct the dose; fits before refusal=0
+== C18 policy assigns a dose above declared support (observed inside)
+   available tmle: True 
+   plan: DataError: regimen '+0.5' is not identified under the declared support: at node 'A' the policy '+0.5' assigns 81 row(s) at risk a dose outside the declared support (first: dose 2.19997 against [-inf, 2]). Díaz et al. (2023), Assumption 1, ne
+   estimate: DataError: regimen '+0.5' is not identified under the declared support: at node 'A' the policy '+0.5' assigns 81 row(s) at risk a dose outside the declared support (first: dose 2.19997 against [-inf, 2]). Díaz et al. (2023), Assumption 1, ne; fits before refusal=0
+== C19 isolated dose cluster (classifier route)
+   available tmle: True 
+   plan: 20
+   estimate: ok, 1 rows ['ey_policy[+0.5]']; fits=20
+   warn: DataWarning: A has 5 observed doses between 15 and 15.04, beyond an empty stretch of the dose. The classifier estimate of the policy ratio can smooth ove
+   warn: PositivityWarning: policy '+0.5' has cap=None, and 0.3% of rows are assigned a dose above the largest one observed (15). The outcome regression is extrapolatin
+== C20 Shift(0) only on Effect -> reference natural course
+   available tmle: True 
+   plan: 30
+   estimate: ok, 1 rows ['ate_policy[+0.5 vs natural course]']; fits=30
+   warn: PositivityWarning: policy '+0.5' has cap=None, and 0.7% of rows are assigned a dose above the largest one observed (3.25). The outcome regression is extrapolat
+== C21 negative cap Scale factor 0
+   build: DataError: a scale's factor must be finite and positive; got 0.0. A factor of zero maps every dose to one point, which is not pathwise differentiable on a continuous treatment (Díaz et al. 2023, Section 4). If the dose has a recorded point m
+== C22 Shift with NaN delta
+   build: DataError: a shift's delta must be finite; got nan
+== C23 empty policies
+   available tmle: True 
+   plan: DataError: A was declared continuous, so an arm-indexed estimand names one fixed dose. The mean outcome under a fixed dose is not pathwise differentiable, so no regular estimator of it exists. Each of these pathwise-differentiable targets an
+   estimate: DataError: A was declared continuous, so an arm-indexed estimand names one fixed dose. The mean outcome under a fixed dose is not pathwise differentiable, so no regular estimator of it exists. Each of these pathwise-differentiable targets an; fits before refusal=0
+== C24 Piecewise overlapping intervals
+   build: DataError: the pieces of a Piecewise policy overlap
+== C25 missing treatment value
+   build: DataError: A contains missing or non-finite values

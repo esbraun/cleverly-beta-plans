@@ -179,5 +179,52 @@ class ClassifyTest(unittest.TestCase):
         self.assertIn("closed at this tip", got["closed"].why)
 
 
+class RetryTest(unittest.TestCase):
+    """A transient 5xx on a GET is retried; a rate limit, a 404 and a write are not."""
+
+    def answers(self, codes):
+        calls = []
+
+        class Resp:
+            headers = {"Link": ""}
+
+            def read(self):
+                return b"[1]"
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *exc):
+                return False
+
+        def urlopen(req, timeout):
+            calls.append(req.get_method())
+            code = codes[len(calls) - 1] if len(calls) <= len(codes) else None
+            if code:
+                raise urllib.error.HTTPError(req.full_url, code, "x", {}, None)
+            return Resp()
+
+        return calls, urlopen
+
+    def test_retries(self) -> None:
+        gh = br.GitHub("o/r", None)
+        with unittest.mock.patch.object(br, "RETRY_WAIT", 0):
+            calls, fake = self.answers([502, 503])
+            with unittest.mock.patch("urllib.request.urlopen", fake):
+                self.assertEqual(gh.call("GET", "/branches"), [1])
+            self.assertEqual(len(calls), 3)
+            for code, method in ((403, "GET"), (404, "GET"), (502, "POST")):
+                calls, fake = self.answers([code])
+                with unittest.mock.patch("urllib.request.urlopen", fake):
+                    with self.assertRaises(urllib.error.HTTPError):
+                        gh.call(method, "/x", {} if method == "POST" else None)
+                self.assertEqual(len(calls), 1)
+            calls, fake = self.answers([502] * 10)
+            with unittest.mock.patch("urllib.request.urlopen", fake):
+                with self.assertRaises(urllib.error.HTTPError):
+                    gh.call("GET", "/branches")
+            self.assertEqual(len(calls), br.RETRIES + 1)
+
+
 if __name__ == "__main__":
     unittest.main()
