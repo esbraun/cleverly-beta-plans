@@ -44,3 +44,22 @@ n exponent of overhead 1.15. No threshold breached.
 
 R1 (CatBoost) cells: the default direct route refuses at p = 100, and the analytic route's
 learner work is the point TMLE's (X150 / X136); a runner brief follows only if a verdict needs it.
+
+## After the X155-F5 fix (branch claude/x155-f5)
+
+| cell | wall s | overhead s | peak GB |
+| --- | --- | --- | --- |
+| R0, `dictionary="linear"`, before | 95.2 | 94.7 | 11.47 |
+| R0, `dictionary="linear"`, after | 59.6 | 59.0 | 1.63 |
+
+Same harness command as `/tmp/audit-X155/run_r0.sh` (ladder-direct-linear, `--groups R0`), output
+in `/tmp/audit-X155/ladder-direct-linear-f5`. The direct route now sits 0.44 GB above the analytic
+one at R0; both exceed 8 copies of X (80 MB), and the analytic excess is the shared point-TMLE
+path (X150 / X136).
+
+## Default direct dictionary just inside R-D4 (p12)
+
+Five continuous covariates, n = 600, J = 4, p = 1,025 per stage, logistic outcome learner:
+`planned_fits` exact (730), wall 689 s, peak 0.36 GB, label supported. The default reaches R-D4
+at n = 3,125 with five continuous columns (J = 5 gives 3,126 columns), so n near 3,000 is its
+slowest admitted size.
