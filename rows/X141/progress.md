@@ -11,7 +11,7 @@
 - Open PRs: none.
 - Running jobs: none.
 - Open decisions: none.
-- Next step: write `plan.md` (part 1 comparison plan), then the plan review.
+- Next step: plan review of `plan.md` rev 1 (Opus medium, fresh subagent).
 - Audit evidence: X154's `audit-evidence-X154.md` and findings X154-F1/F2/F3 (plans branch
   `claude/project-thread-0lvstd` until X154's plans PR merges).
 
@@ -21,3 +21,4 @@ One dated entry per step, newest last.
 
 - 2026-12-03: row opened by the scaling review thread; `scope.md` written.
 - 2026-12-07: claimed; X154 handed over the byte guard (X154-F1), F2 and F3.
+- 2026-12-07: plan rev 1 written (part 1, adaptive TMLE).
