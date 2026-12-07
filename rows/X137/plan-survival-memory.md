@@ -1,6 +1,6 @@
 # X137 part 1: discrete-time survival fit memory (X168-F5)
 
-Rev 1, 2026-12-07
+Rev 2, 2026-12-07
 
 A comparison plan under the
 [review procedure](../../external-review/scaling-assessment-2026-11-14/review-procedure.md). It
@@ -10,8 +10,9 @@ The other X137 chokepoints (sequential baselines, g-formula projections, panel i
 LTMLE padding, history designs at R = 8 on treatment-over-time LTMLE) stay in the row for later
 parts; X163's evidence puts LTMLE at 5.8 designs, under the audit's line.
 
-Baseline: cleverly-tmle `main` b8768726. Prototype: branch `claude/project-thread-4ejr6p`
-(a91f87c4), which carries parts A to C below.
+Baseline: cleverly-tmle `main` b8768726. Implementation branch `claude/project-thread-4ejr6p`
+(283e5d45 carries A to C, the witnesses and the memory tests). Owner: the X137 thread; reviews
+by fresh Opus subagents.
 
 ## 0. Evidence
 
@@ -22,13 +23,14 @@ Baseline: cleverly-tmle `main` b8768726. Prototype: branch `claude/project-threa
 - Baseline on b8768726, X145 harness, X168's route `rows/X168/probes/survival_route.py`,
   `discrete_survival` family, 20 intervals, 100k x 100 (design 80.8 MB), L0, cross-fitted,
   one worker, warm medians of 3 (cells ran beside a profiling process, so times are LOADED and
-  read only as a guide; memory is not affected):
+  read only as a guide; memory is not affected). Memory is the largest of the 3 warm fits, the
+  statistic F5 used:
 
   | cell | peak above data | designs | wall s |
   | --- | --- | --- | --- |
-  | iterated mean, node-wise | 0.90 GB | 11.1 | 184 |
-  | hazard one step, node-wise | 1.14 GB | 14.2 | 204 |
-  | iterated mean, pooled | (running) | | |
+  | iterated mean, node-wise | 0.90 GB | 11.2 | 184 |
+  | hazard one step, node-wise | 1.18 GB | 14.6 | 204 |
+  | iterated mean, pooled | 7.11 GB | 88.0 | 183 |
   | hazard one step, pooled | (running) | | |
 
 - Attribution: `tracemalloc` snapshots at the traced peak (numpy reports its buffers to it) on
@@ -65,7 +67,10 @@ tolerance changes. Nothing is refused that was accepted.
   (`rows(index)`), as `RowDesign` does for point counterfactual designs
   (`data/causal_data.py:247-327`). The fold loop already reads prediction designs through
   `_design_rows` (`_nuisance.py:1653-1661`); `fit_on_rows` reads its training rows the same way.
-  The rows are gathered in blocks of 65,536 so the gather holds no second copy. Every pooled
+  The rows are gathered in blocks of 65,536 so the gather holds no second copy. The whole stack
+  (`rows(None)`, the single-fold path's predictions) is built into one preallocated array, block
+  by block, in the memory order `np.vstack` gives (F when the node design is F-ordered and not
+  C-ordered, else C), so it is held once and not twice. Every pooled
   node has the same design (`refuse_pooled_designs`, `pooled_hazards.py:67-108`: one held
   treatment, no covariate block past node 1, no Markov window), so one node design stands for
   all of them; the build checks it by comparing the first and last node designs and raises an
@@ -78,16 +83,20 @@ tolerance changes. Nothing is refused that was accepted.
   keyed by the last node with a non-empty covariate block, so on a baseline-only design every
   node shares one entry. Outside a fit it computes as before.
 - **C. The hazard walk's working set.** `HazardState.__post_init__` reuses its arrays in place
-  (exp into the hazards, the denominator into the event sum, the running products into one
-  buffer), so a state costs its four arrays and at most one temporary of their size.
-  `direction` and `_score_parts` do the same with their per-regimen temporaries, each operation
-  kept in its shipped order. `walk_curve` keeps the start state alive only while a reader needs
-  it.
-- **D. Recursion records.** The cross-fitted stitch (`sequential.py:5810-5870`) releases each
-  fold's outputs once they are scattered, and stores that are equal by construction share one
-  array (`bound` returns its input when nothing is clipped; the raw and bounded cumulative
-  products share one array when no bound binds). Each such sharing goes through
-  `_fit_cache.frozen`, so a later write raises rather than corrupting a shared value.
+  (the event sum becomes the denominator; with C-ordered logits, which every shipped constructor
+  builds, the quotient is written over `exp(eta)`; with other logits it keeps the shipped
+  expression, whose layout differs on the `full` branch; the running products share one buffer),
+  so a state costs its arrays and one temporary of their size (measured 4.0 cell-sized arrays
+  against 9.0). `direction` evaluates each shipped expression into reused buffers, in the
+  shipped order, writing only to arrays it allocated. `walk_curve` holds the start state only as
+  its first iterate: `_target` hands it over in a list it empties, so it is released at the
+  first accepted step.
+- **D (dropped).** Rev 1 proposed sharing equal recursion stores and releasing the stitch's
+  fold outputs. The attribution after A to C puts the iterated-mean peak in the inference phase,
+  after the stitch, and the stores rev 1 named are result fields read by the validation and
+  learner-assessment tools (`regression_target` by `validation/longitudinal.py:1008`), so D
+  would save nothing at the peak. The cumulative products are already shared inside a fit
+  (`sequential.py:470-497`).
 - **E. Memory guard.** X168's F6 fix (cleverly-tmle branch `claude/project-thread-xf4rn5`
   at 4b03d2a7, in review; plans `rows/X168/fixes/F6/plan.md`) adds the pooled term:
   `pooled_phases()` in `_memory_guard.py` returns one (stacks, nodes) pair per phase,
@@ -95,14 +104,18 @@ tolerance changes. Nothing is refused that was accepted.
   `tests/diagnostics/x106_j2d_memory/pooled/constants.json`; fitted c_stack 1.068, c_rows 7.79
   doubles per cell, every cell over-predicted 1.35 to 2.95 times). This PR builds on that branch
   (or on main once it merges): it sets the stack count in `pooled_phases` to what A holds (the
-  R + 1 base node designs plus one gathered training block, so `k` counts n x (w + 1) designs
-  and the gather term is one block of T rows per unit), adjusts `pooled_bytes` if the build
-  no longer holds the stacks beside the gather, reruns X168's calibration (`rows/X168/fixes/
+  R + 1 base node designs and one gathered training block when cross-fitted; on one fold the
+  training rows and one whole stack at a time), adjusts `pooled_bytes` to match, and models the
+  single-fold path separately if one constant cannot fit both (F6's calibration has 9
+  single-fold cells of 55). It reruns X168's calibration on the final code (`rows/X168/fixes/
   F6/cal/grid.py OUT fit check`, then `fit.py OUT`), copies `cells.jsonl`, `constants.json` and
   `fit.out`, and updates the pinned counts in `tests/unit/test_longitudinal_memory_guard_pooled.py`.
-  The guard must still never under-predict a calibration cell. The node-wise family constants
-  are refitted on the guard's existing cells only if a node-wise prediction falls below its
-  measured peak after B to D.
+  The check runs both ways: no calibration cell may be under-predicted, and the ratio of peak to
+  prediction is recorded for every pooled and node-wise guard cell before and after. Where B and
+  C push a node-wise ratio below the band the calibration had before the change, the node-wise
+  constants are refitted on the guard's cells; otherwise the post-change band is recorded as the
+  reason to keep them. No cell that completes within 15 GB may be refused at
+  `max_memory_bytes` of 15 GB (audit section 4's guard row).
 
 Out of scope here: wide time-varying histories at R = 8 (LTMLE), the sequential baselines, the
 g-formula, panel ingestion and Deep LTMLE; the hazard walk's T^3.9 time (a later part: it is time,
@@ -118,55 +131,115 @@ floating-point operations in the same order. The equivalence is checked, not arg
 | file | change |
 | --- | --- |
 | `longitudinal/pooled_hazards.py` | `StackedRows`; `stacked_design` returns it; first/last node check |
-| `estimators/_nuisance.py` | `fit_on_rows` and `_design_rows` read any design with `rows()`; `Design` alias gains `StackedRows` through a small protocol |
+| `estimators/_nuisance.py` | `fit_on_rows` reads its rows through `_design_rows`, which calls `rows()` on any design that is not an `ndarray`; `fit_on_rows`'s `design` is typed `Design`, and `Design` gains `StackedRows` |
 | `longitudinal/data.py` | `covariate_history` one copy, fit-cached; `_covariate_history` builds it |
-| `longitudinal/hazard.py` | `HazardState.__post_init__`, `moved`, `direction`, `_score_parts` in place; `walk_curve` start-state release |
-| `longitudinal/sequential.py` | stitch releases fold outputs; shared equal stores |
-| `utils/bounds.py` | none (`bound` keeps its contract; the sharing is at the call sites that cache) |
+| `longitudinal/hazard.py` | `HazardState.__post_init__` and `direction` in place; `_per_survivor_into`; `_target` hands the start state to `walk_curve` |
 | `longitudinal/_memory_guard.py` | E, after X168-F6 |
+| `tests/unit/test_longitudinal_pooled_censoring.py:159`, `tests/unit/test_keep_learners_longitudinal.py:356` | index `stacked_design(...).rows()` |
+| `tests/unit/test_survival_memory.py` | new: witnesses and memory tests (section 4) |
 
 ## 4. Tests and equivalence witnesses
 
-- **Bit-for-bit estimates.** A new test module `tests/unit/test_survival_memory.py` fits the
-  survival routes at small n (iterated mean, hazard one step, hazard iterative, each node-wise
-  and pooled; one cause and two causes; with and without censoring; cross-fitted and single
-  fold; a bounded hazard node; a trimmed fit) and compares estimates, standard errors, influence
-  curves and the curve frame against values recorded on b8768726 with `np.array_equal` (no
-  tolerance). The recorded values are written by a script in the test module's docstring and
-  committed as a small `.npz`; a library-version rounding change regenerates them under the
-  usual rule (CLAUDE.md "Tests and tooling").
-- **StackedRows.** For random index sets, single fold (`None`) and an empty index,
-  `rows(index)` equals the materialised stack's `[index]` with `np.array_equal` and has its
-  flags (C order for an index, `vstack`'s order for `None`), on C- and F-ordered node designs.
-  Mutation control: a stack whose node designs differ (a fixture that bypasses
-  `refuse_pooled_designs`) raises the internal error.
-- **History.** `covariate_history` returns a read-only array inside a fit, equal to the old
-  expression with the same flags, on F- and C-ordered baselines, with NaN and inf fills, and
-  with time-varying blocks (where entries differ by node). A mutation test writes into it inside
-  a fit and expects `ValueError`.
-- **Memory regression tests** (tracemalloc, in the fast suite, n small): the pooled fit's traced
-  peak is below 1.6 times one stack plus the node-wise peak of the same fit; the node-wise
-  iterated-mean and hazard peaks are below fixed design multiples set from the after-change
-  measurement with 15% headroom. These guard against a later change rematerialising a stack.
-- Existing suites that must stay green: `test_pooled_hazards*.py`, `test_hazard*.py`,
-  `test_longitudinal_data.py` (including `test_the_fill_cannot_reach_the_estimate`),
-  `test_sequential*.py`, `test_survival*.py`, `test_memory_guard*.py`, plus the fast suite in CI.
+The equivalence gate has three layers, each comparing two paths run in the same environment, so
+a library version that moves a last digit moves both sides alike (CLAUDE.md, "Tests and
+tooling"). No recorded values are committed.
+
+- **Fast suite, `tests/unit/test_survival_memory.py`** (library tier: it imports no study code;
+  xdist group none; about 30 s on 2 workers, so it stays inside its shard's budget in
+  `tests/ci-budget.json`, checked before the PR):
+  - *Fits against the old paths, patched in.* The materialised stack (`stacked_design(...)
+    .rows()`), the two-copy history and the shipped `HazardState.__post_init__` and `direction`
+    (copied into the test as functions) are patched in, and the fit must equal the shipped fit
+    with `==` on every estimate, influence curve, cumulative product and step array: pooled
+    iterated mean and hazard, one and two causes, one fold and three; node-wise histories on
+    both models; the hazard walk on one and two causes, one fold and three, with `n_iter > 0`.
+  - *Same-process reference expressions.* `StackedRows.rows(index)` equals the materialised
+    stack's `[index]` and `rows()` equals the stack with equal strides, for C and F node designs,
+    shapes `(37, 4)`, `(37, 1)` and `(1, 4)`, random, sorted, empty and edge indices, and a
+    gather block smaller than the index. `covariate_history` equals the shipped expression with
+    equal contiguity on C and F baselines with NaN and inf fills; inside a fit it is read-only and
+    the same object at every node of a baseline-only panel (the sharing itself).
+    `HazardState` built from read-only logits, with and without `full`, equals the shipped
+    construction in values and strides.
+  - *Writes.* The hazard-walk witness runs the shipped `direction` with every state array
+    read-only, so a write to an argument raises.
+  - *Mutation controls.* A panel with covariates after node 1 reaches `stacked_design` directly
+    and must raise the different-designs error. Each memory bound below is paired with a test
+    that runs the old path and must breach it.
+  - *Memory.* `tracemalloc` peaks with a learner that predicts its training mean, so the peaks
+    are the library's arrays and not a learner's: the pooled fit beyond the node-wise fit, on a
+    3,000 x 42 panel with 8 nodes, under 1.2 stacks on one fold and three (measured 0.0 to 0.49;
+    the old path 2.11 to 4.33); one history build under 2.1 history sizes (1.63; old 2.63);
+    one `HazardState` under 4.5 cell-sized arrays (4.0; old 9.0).
+- **Shadow run over the existing fixtures** (scratch pytest plugin, not committed; output in the
+  PR body and `progress.md`). Every call of `HazardState.__post_init__`, `direction`,
+  `covariate_history` and `StackedRows.rows` inside the 40 existing survival, hazard, pooled,
+  separable and competing-risk test modules is checked against the shipped expression in values
+  and strides, and its inputs are checked unchanged. Those modules carry the branches A to C
+  touch that the fast-suite matrix does not: observation weights, trims, MSM per-unit
+  coefficients, multinode `prefix_sum`, full, empty and held cells, bounded nodes, time-varying
+  covariates on the hazard route, separable effects, clusters, non-converged walks. The plugin
+  counts the calls per branch, and a branch with no call is named in the PR as uncovered.
+- **Public-API A/B against b8768726**: the review's `ab.py` (one venv, the baseline tree and the
+  candidate on `sys.path` in turn), extended with observation weights, clusters, two causes and
+  pooled `n_jobs=2`, compared with `np.array_equal(..., equal_nan=True)`; and every harness cell
+  of section 5 compares the before and after estimates bit for bit.
+- Existing suites that must stay green: `test_hazard_*.py`, `test_hazard_pooled.py`,
+  `test_longitudinal_pooled_censoring.py`, `test_keep_learners_longitudinal.py`,
+  `test_longitudinal_data.py` (with `test_the_fill_cannot_reach_the_estimate`), `test_*survival*.py`,
+  `test_longitudinal_memory_guard*.py`, plus the fast suite in CI.
+- History readers that now get a read-only array inside a fit (sweep of `src/` at b8768726):
+  `sequential.py:3507` (outcome design, to the learner's `predict` and `fit`), `data.py:3508`,
+  `3550`, `3645` (window and frames built from its columns), `riesz/longitudinal.py:236`, `852`
+  (`np.asarray`, no copy), `validation/refute.py:1448` (`np.asarray` then `hstack`). None writes
+  to it; a learner that wrote to its input would raise rather than corrupt, and scikit-learn's
+  `copy_X=False` estimators accept a read-only `X`.
 
 ## 5. Measurement (comparison) and studies
 
-- Fixtures: the four R0 cells of section 0, plus the n ladder (10k, 30k, 100k, 300k) and the
-  p ladder (20, 100, 300) node-wise for both models, and pooled at 10k, 30k, 100k for both
-  models; 8-interval pooled hazard (X168-F6's witness cell). Same harness, route, seeds,
-  L0, one worker, warm medians of 3, on an otherwise idle 4-core cloud session, before and after
-  on the same machine.
-- Thresholds, fixed now: node-wise peak above data at R0 at most 8 designs on both models (the
-  audit's line); pooled peak above data at R0 at most 3 GB on both models; extrapolated to
-  1M x 100 from the 100k and 300k rungs, under 8 GB above data node-wise. No R0 wall-time
-  regression beyond 10% (warm medians, idle machine). Estimates bit-identical on every cell
-  (the harness records them).
-- If a threshold is missed after A to D, the plan is revised with the measured remainder, not
-  the threshold.
-- Studies: none. The change is result-neutral by construction and by the witnesses, so no
+- **Cells.** The four R0 cells; the n ladder (10k, 30k, 100k, 300k) and the p ladder (20, 100,
+  300) node-wise on both models; pooled at 10k, 30k and 100k on both models, cross-fitted, and
+  pooled R0 with `cross_fit=False`; one pooled R0 cell with `n_jobs=4` (worker memory, since A
+  changes what crosses the process boundary); the 8-interval pooled hazard (X168-F6's witness).
+  X145 harness, X168's route and seeds, L0, warm repeats 3.
+- **Protocol.** Before (b8768726) and after (the branch head) run in alternation, cell by cell,
+  on one otherwise idle 4-core session. Memory is judged on the largest warm fit (F5's
+  statistic), with the warm median beside it. Time: a pilot of the R0 iterated-mean cell, before
+  and after twice each, sets the noise; the gate is the after median within 10% of the before
+  median, or within twice the pilot's spread when that is larger.
+- **Judgement: every cell**, against audit section 4's memory rule (more than 8 designs above
+  the input in any ladder fit, or a ladder extrapolation over 8 GB at 1M x 100; pooled over
+  3 GB at R0), each cell marked met or breached in the evidence table.
+- **Expected after the change**, from the section 0 attribution: B removes about 4 designs from
+  the iterated-mean peak and moves it to the inference phase, where the result's per-node
+  records (about 6 designs at p = 100, n x T x R arrays) and the bootstrap's 32 MB block remain;
+  C removes about 3 of the hazard peak's states and temporaries (traced 15.1 to 11.9 designs at
+  10k); A removes 3 to 4 stacks from the pooled peak, leaving the learner's training rows (about
+  0.9 x the at-risk share of one stack cross-fitted) beside the node-wise peak.
+- **Known residuals, which no analysis-preserving change in this row can remove:**
+  1. *The p = 20 rung.* Its peak is the n x T x R part that does not grow with p: the per-node
+     records each `RegimenFit` keeps (initial, targeted, pseudo-outcome, regression target,
+     clever covariate per node, regimen and horizon), which `result.fits[...].steps` exposes and
+     the validation and learner-assessment tools read. At 100k x 20 one design is 16.8 MB, so
+     40 such n-vectors per node already pass 8 designs. The row keeps this open as F5's residual
+     (a). X137 part 2 ("result records") assesses it: which of those records a result must keep
+     whole, which it can keep once where several fits hold equal arrays, and what that costs
+     the readers; the audit's p = 20 cell then judges it.
+  2. *Pooled at 1M.* The learner's training matrix is n x T x (w + 1) rows times the at-risk and
+     training-fold shares: about 9 GB at 1M x 100 with 20 nodes. That is the input the pooled
+     estimator gives its learner, not a library copy; shrinking it means fitting in blocks or on a
+     subsample, which is a different estimator. A disk-backed `np.memmap` for the gathered rows
+     keeps the bits but moves the cost to I/O and the page cache, and is rejected for that
+     reason. The guard (E) predicts the training matrix, so such a fit is refused before training
+     on a machine without room for it. The row keeps this open as F5's residual (b) and asks
+     the next plan review to amend the pooled 1M line to "the node-wise line plus the learner's
+     training matrix", which is what an analysis-preserving fit can meet.
+  F5 is not reported fixed on the R0 cells alone: the evidence file lists every cell, and the
+  finding's disposition names residuals (a) and (b).
+- **Rollback.** Each of A, B and C is its own commit; a part whose cell regresses (memory up, an
+  estimate changed, or time beyond the gate) is reverted, and the plan is revised with the
+  measured result.
+- **Studies.** None. The change is result-neutral by construction and by the witnesses, so no
   study reruns (CLAUDE.md, "A refactor is not a reason to regenerate a study"); module hashes in
   manifests are not gated. If `tests/unit/test_study_provenance.py` lists a new module, it joins
   the list.
@@ -178,25 +251,32 @@ refutation, validation and sensitivity operation reads the same results.
 
 ## 7. Docs
 
-- `docs/technical-reference/longitudinal-tmle.md` "Memory": the pooled fit now holds one
-  gathered training block rather than R + 1 stacks (with E).
-- `docs/user-guide/run-time-and-memory.md`: the pooled-hazard figure, if it states one.
-- The scaling chokepoint list in `docs/roadmap.md` if it names these survival chokepoints.
-- `python -m tests.docs_impact` before the PR.
+- `docs/technical-reference/longitudinal-tmle.md`, "Memory" and the guard's pooled-hazards
+  paragraph F6 adds ("At its peak a phase holds k + 1 stacks"): the pooled fit holds the base
+  node designs and one gathered training block, not R + 1 stacks.
+- `docs/user-guide/longitudinal-estimators.md`: F6's sentence "Pooling stacks one copy of the
+  data per time point for each regimen and treatment level ... 9.8 GB against 1.6 GB" with the
+  after figures.
+- Check only (no pooled figure or X137 survival entry at b8768726):
+  `docs/user-guide/run-time-and-memory.md`, `docs/roadmap.md`.
+- `python -m tests.docs_impact --worktree` before the PR.
 
 ## 8. Order and dependencies
 
-A and B first (largest, done in the prototype), then C, D, the witnesses and memory tests, the
-after-measurement, then E with X168 (F6). One cleverly-tmle PR. X136 ("Cut memory of parallel
+A to C and the fast-suite witnesses are on the branch. Then the shadow run and the A/B, the
+measurement (section 5), the implementation review, then E with X168 (F6) on the final code. One cleverly-tmle PR. X136 ("Cut memory of parallel
 nuisance fits") also edits `estimators/_nuisance.py`; this PR touches only `fit_on_rows` and
 `_design_rows` there, and syncs with X136's branch if they overlap.
 
 ## 9. Open questions
 
-1. Should the pooled fit go further than one training block (for example a learner that reads
-   the stack by index, or fitting in node blocks)? Recommendation: no. The learner needs its
-   training matrix, and fitting in blocks is a different estimator (a different analysis).
-2. Should histories be held strongly for the fit (saving the 1,080 rebuilds' time as well) rather
-   than weakly? Recommendation: weakly. A strong hold keeps T distinct histories alive on a
-   design with time-varying covariates, which is the X163 LTMLE peak; the weak cache shares
-   what is live and costs nothing extra.
+1. Should the pooled fit go further than one training block (a learner that reads the stack by
+   index, or fitting in node blocks)? No. The learner needs its training matrix, and fitting in
+   blocks is a different estimator. The consequence is residual (b) in section 5.
+2. Should histories be held strongly for the fit rather than weakly? Weakly in general: a strong
+   hold keeps T distinct histories alive on a design with time-varying covariates, which is the
+   X163 LTMLE peak. On a design with no covariate block past node 1 (the F5 survival case) every
+   node shares one entry, and holding that one entry strongly would cost one design and remove
+   the 1,080 rebuilds. It is decided by measurement: the R0 iterated-mean cell runs with and
+   without the strong hold, and the strong hold ships if it cuts the warm wall time by more than
+   the gate's noise without raising the peak above data.
