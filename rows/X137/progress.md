@@ -8,10 +8,9 @@
 - Branches: cleverly-tmle `claude/project-thread-4ejr6p` @ 94d9e00f; plans
   `claude/project-thread-4ejr6p` (restarted from main after #1409 merged).
 - Open PRs: cleverly-tmle #1026; this plans PR once the time pilot lands.
-- Running jobs: `/tmp/x137/pilot/run.sh`, 3 alternated pairs of hazard R0 (before b8768726,
-  after the final code); records `/tmp/x137/pilot/{before,after}{1,2,3}/record.json`.
+- Running jobs: none. The hazard R0 time pilot is done (after 3-11% faster, `evidence.md`).
 - Open decisions: none.
-- Next step: add the pilot to `evidence.md`, merge #1026 on green (merge commit), tell the
+- Next step: merge #1026 on green (merge commit), tell the
   coordinator, then part 2 (residuals (a) and (c)).
 
 ## Log

@@ -61,7 +61,17 @@ No cell that completes within 15 GB is refused at `max_memory_bytes` of 15 GB.
 Warm wall seconds, before -> after (one run each, same machine, alternated): pooled from 4% slower to a third
 faster (hazard R0 267.5 -> 234.6, iterated mean R0 195.9 -> 178.8); node-wise iterated mean
 within 1% (R0 174.5 -> 175.1); node-wise hazard R0 214.8 -> 233.5 in lane A, before the
-contiguous-buffer fix in 4cced0c5. The 3-pair hazard R0 pilot on the final code is below.
+contiguous-buffer fix in 4cced0c5. The hazard R0 pilot on the final code, three alternated pairs on an otherwise idle
+machine (`cal/pilot-run.sh`, records `pilot/`), median warm wall of three fits each:
+
+| pair | before | after |
+| --- | ---: | ---: |
+| 1 | 191.8 s | 186.0 s |
+| 2 | 195.1 s | 174.4 s |
+| 3 | 200.6 s | 193.4 s |
+
+After is faster in every pair (3 to 11%), so the lane A slowdown is gone; all six runs return
+byte-equal estimates.
 
 ## F5 disposition
 
