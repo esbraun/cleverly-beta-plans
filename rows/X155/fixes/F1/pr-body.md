@@ -21,18 +21,23 @@ guard, so it returned a plan for a fit that refuses.
   `test_an_oversized_regimen_dictionary_is_refused_before_any_learner`: `Tensor.terms` is patched
   to raise, learners raise if fitted; plan and fit refuse with the same R-D4 record. Both fail on
   main.
+- `test_a_later_regimen_too_wide_alone_is_refused_before_any_learner`: only the second regimen's
+  node dictionary is over the limit; plan and fit refuse it before the first regimen's learners
+  (fails if the preflight checks only the first regimen).
 - `test_an_oversized_default_dictionary_is_refused_before_any_learner` now also checks
   `planned_fits`.
 - Targeted: `tests/unit/test_riesz_*.py`, `tests/unit/test_bases.py`.
 
 study moved: none (no estimate changes: a count and an earlier refusal).
 
+Implementation review: one major (no witness for a later regimen being the only wide one), fixed with the test above; minor waiver wording fixed.
+
 ## Docs impact
 
 `docs/technical-reference/riesz-tmle.md`: the R-D4 sentence now says `planned_fits` refuses too,
 at any stage or node.
 
-Docs-waiver: docs/technical-reference/scope-and-refusals.md: it lists no Riesz refusal; R-D4's text and code are unchanged, only where it fires
+Docs-waiver: docs/technical-reference/scope-and-refusals.md: its R-D4 row (trigger, code, remedy) still holds; the refusal text is unchanged and only fires earlier, in planned_fits too
 Docs-waiver: docs/user-guide/capabilities.md: no capability, label or refusal text changed
 Docs-waiver: docs/user-guide/data-design.md: `Tensor` behaviour and terms unchanged; only its count is computed without naming the terms
 Docs-waiver: docs/user-guide/estimands.md: `Tensor` behaviour and terms unchanged; only its count is computed without naming the terms
