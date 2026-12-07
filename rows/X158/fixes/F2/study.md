@@ -1,7 +1,7 @@
 # X158-F2 study declaration: the continuous-dose MSM on the integral
 
-Rev 2, 2026-12-07 (design review 1 folded in, except the logit pilot, which is running). Status:
-draft for study design review 2 (guide/studies.md step 2). Code:
+Rev 3, 2026-12-07 (design review 1 and the two pilots folded in). Status: draft for study
+design review 2 (guide/studies.md step 2). Code:
 cleverly-tmle branch `claude/x158-f2` (part A, implementation review running). Study:
 `canonical-stratified-incremental-msm` (`tests/studies/canonical_stratified_incremental_msm.py`,
 `tests/studies/stratified_incremental_msm_properties.py`), law L2 of
@@ -32,9 +32,9 @@ bins, strata `V`), the declared union-model rule. Only the estimand and truths c
 ## Part 2: the dose calibration family (new, declared now)
 
 **Family** `interval_calibration`, configuration `dose_<link>_n<n>`, cells
-`dose_<link>_n<n>_<scope>_<term>__sieve_density` (the `__` suffix is the kind
+`dose_<link>_n<n>_<scope>_<term>__cell_cubic_density` (the `__` suffix is the kind
 `calibration_verdicts` reads, passed as `positive_suffix`; `correctly_specified` would be false,
-because the sieve hazard does not contain the law's normal location family):
+because the hazard does not contain the binned normal location family):
 
 - links `identity` (outcome `Yc`) and `logit` (outcome `Yd`); scopes `marginal`, `v0`, `v1`, `v2`;
   terms `intercept`, `a`: 16 cells per n;
@@ -44,8 +44,10 @@ because the sieve hazard does not contain the law's normal location family):
 - 4 configurations of one fit per replicate (every cell of a configuration reads that fit);
 - seeds `stream_seed(STUDY, "property_sample", "interval_calibration", "dose_<link>_n<n>", r)`;
 - the fit: in sample (`cross_fit=False`), the correct outcome regression `DoseInteraction(link)`
-  (`(A, W, V, A V)`, linear or logistic), the registered dose study's sieve hazard
-  `tests.studies.dose_response.hazard_learner(2)` on `(W, V)` with **default** density bins,
+  (`(A, W, V, A V)`, linear or logistic), the hazard `cell_hazard_learner()` on `(W, V)` with
+  **default** density bins (the pooled bin indicators plus, per `(W, V)` cell seen in the fit,
+  a cubic in the bin index `b / K`; then `StandardScaler` and `LogisticRegression(C=100,
+  max_iter=5000)`; added to `stratified_incremental_msm_properties.py`; why below),
   strata `V`, `nodes_per_piece=4`, `max_iter=100`, `tol=1e-10`, `simultaneous=False`,
   `random_state=0`;
 - readings and rules: the study's shared `calibration_verdicts` (coverage of the 95% Wald
@@ -59,9 +61,9 @@ because the sieve hazard does not contain the law's normal location family):
 
 **Wrong-outcome robustness cells** (bias only, coverage not expected): family
 `double_robustness`, configuration `dose_wrong_<link>`, cells
-`dose_<link>_<scope>_a__sieve_density_only`: the outcome regression on `(A, W)` only (omits `V`
-and `A V`), the sieve hazard as above, n = 2,000, R = 1,200, the study's union-model bias rule.
-It reads whether the density alone carries the slope. The sieve is misspecified, so a
+`dose_<link>_<scope>_a__cell_cubic_density_only`: the outcome regression on `(A, W)` only (omits
+`V` and `A V`), the hazard as above, n = 2,000, R = 1,200, the study's union-model bias rule.
+It reads whether the density alone carries the slope. The hazard is misspecified, so a
 doubly-robust remainder that does not shrink with n is expected; the pilot (about 200 fits)
 states the expected bias before the run. **Its control:** the untargeted initial projection
 (`initial_projection`, `stratified_incremental_msm_properties.py:586`) on the same fits must fail
@@ -83,10 +85,29 @@ the bias rule (the outcome regression omits `V`, so it moves strongly); fit-free
   range's ends is at most about 32 (`a = -1.25`, mean 1.0) and the clever covariate has all
   moments (a normal density bounded below on a bounded range). This is not A1's regime
   (unbounded `1/g` with an infinite fourth moment), which the design review should confirm.
-- **The logit pilot departs at n = 2,000** (review 1, 85 fits): SE ratios 0.91 (marginal slope),
-  0.90 (v0), 0.85 (v1), 1.10 (v2); pooled SD of z 1.074. An extended pilot (about 350 fits at
-  n = 2,000, 150 at n = 8,000, and a paired true-density arm) is running to diagnose it; the logit
-  arm is declared only after it reads. Identity is fine (pooled SD of z 0.996, 55 fits).
+- **The logit pilot (review 1, 85 fits) departed at n = 2,000; extended, it was mostly noise.**
+  188 paired draws at n = 2,000 with the registered sieve hazard `hazard_learner(2)` and with the
+  true density on the same draws: slope SE ratios 0.96 to 0.97 (was 0.85 to 0.91), pooled SD of z
+  1.034; the empirical SDs of the two arms agree within 2% in every cell, and an influence
+  curve corrected for the outcome regression's estimation moves the SE by under 0.015. What
+  remains: (a) the small TMLE substitution gap above; (b) **the sieve inflates the reported SE in
+  V = 2** by 9 to 13% at n = 2,000 and 13 to 19% at n = 8,000 (it underestimates `g` by up to
+  40% in V = 2's low tail, and this does not shrink with n). That would read a "conservative" red
+  at R = 3,200.
+- **So the family uses a hazard whose error shrinks with n** (pilot, paired with the true-density
+  arm on the same draws). The per-cell cubic `cell_hazard_learner()`: at n = 8,000 (logit,
+  R = 50) the mean reported SE is within 1 to 2% of the true-density arm in every cell (sieve:
+  +13 to +18% in V = 2, -5 to -8% in V = 0) and the empirical SDs match within 2%; pooled
+  coverage 0.958. At n = 2,000 (logit R = 150, identity R = 60) the SE is within 0.5 to 3.7%
+  of the true-density arm's. Its 1/g-weighted mean |log ratio| falls with n in every stratum
+  (V = 2: 0.13 to 0.07; sieve 0.13 to 0.10). A saturated cell-by-bin hazard, which contains the
+  binned truth, was unstable (pooled coverage 0.889 at n = 2,000, 3 to 8 rows per bin in the
+  smallest cell), and a smoothed saturated one was slower and noisier.
+- **Its n = 2,000 limit.** In 7 of 150 logit fits at n = 2,000 the cell (W = 0, V = 2) (about 90
+  rows) has no dose above about 0.9, and the cubic's density collapses at the top doses (node
+  ratio down to 0.003). The cells' aggregate readings are unaffected (SE and SD within 1 to 3% of
+  the true-density arm); none of 50 fits at n = 8,000 fall below a ratio of 0.3. Another reason
+  n = 2,000 is diagnostic.
 - One fit per (link, n) at seed 7: max |z| over the 8 coefficients 2.37, 1.63, 2.13, 1.57;
   quadrature shift 0.000 everywhere.
 
@@ -106,8 +127,10 @@ such.
 
 ## Runtime
 
-Measured on the branch (one core, idle): n = 2,000 about 2.0 to 2.2 s per fit (`K` = 576
-arms), n = 8,000 about 12 s (identity) and 18 s (logit) (`K` = 828).
+Measured on the branch with the sieve (one core, idle): n = 2,000 about 2.0 to 2.2 s per fit
+(`K` = 576 arms), n = 8,000 about 12 s (identity) and 18 s (logit) (`K` = 828). Under load the
+cubic hazard took 0.7 times the sieve's time (3.1 s against 4.5 s at n = 2,000; 20 s against
+31 s at n = 8,000), so the table's sieve figures bound the calibration rows.
 
 | part | fits | core-hours |
 | --- | --- | --- |
@@ -135,5 +158,7 @@ from checkpoints after a restart, foreground polling (project instructions).
 
 ## Questions for design review 2
 
-1. Does the pilot's diagnosis support the logit arm as declared, or does it need another density
-   learner or a named owner?
+1. Is the per-cell cubic hazard the right choice for a calibration claim on this law, given it
+   is not `correctly_specified` and has a known n = 2,000 limit?
+2. Do the regenerated `continuous_*` cells (part 1, still the sieve with 6 bins, as registered)
+   and the new family (the cubic hazard) sit together coherently in one study?
