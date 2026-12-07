@@ -1,0 +1,132 @@
+[
+ {
+  "spec": [
+   100000,
+   100,
+   "iterated_mean",
+   false,
+   true
+  ],
+  "predicted": 1497595473,
+  "draw": 1045329979.9830902,
+  "pooled": 0.0,
+  "design_bytes": 80800000
+ },
+ {
+  "spec": [
+   100000,
+   100,
+   "hazard",
+   false,
+   true
+  ],
+  "predicted": 3267442472,
+  "draw": 2356327756.9073544,
+  "pooled": 0.0,
+  "design_bytes": 80800000
+ },
+ {
+  "spec": [
+   100000,
+   100,
+   "iterated_mean",
+   true,
+   true
+  ],
+  "predicted": 11011687584,
+  "draw": 1045329979.9830902,
+  "pooled": 8092805617.599999,
+  "design_bytes": 80800000
+ },
+ {
+  "spec": [
+   100000,
+   100,
+   "hazard",
+   true,
+   true
+  ],
+  "predicted": 16053795094,
+  "draw": 2356327756.9073544,
+  "pooled": 11827700069.066666,
+  "design_bytes": 80800000
+ },
+ {
+  "spec": [
+   300000,
+   100,
+   "iterated_mean",
+   false,
+   true
+  ],
+  "predicted": 4310414112,
+  "draw": 3135299341.922583,
+  "pooled": 0.0,
+  "design_bytes": 242400000
+ },
+ {
+  "spec": [
+   300000,
+   100,
+   "hazard",
+   false,
+   true
+  ],
+  "predicted": 9620432583,
+  "draw": 7068646357.388731,
+  "pooled": 0.0,
+  "design_bytes": 242400000
+ },
+ {
+  "spec": [
+   100000,
+   20,
+   "iterated_mean",
+   false,
+   true
+  ],
+  "predicted": 967683460,
+  "draw": 652802562.608132,
+  "pooled": 0.0,
+  "design_bytes": 16800000
+ },
+ {
+  "spec": [
+   100000,
+   20,
+   "hazard",
+   false,
+   true
+  ],
+  "predicted": 1910865198,
+  "draw": 1351455701.7281868,
+  "pooled": 0.0,
+  "design_bytes": 16800000
+ },
+ {
+  "spec": [
+   30000,
+   100,
+   "iterated_mean",
+   true,
+   false
+  ],
+  "predicted": 3365714276,
+  "draw": 270122944.5542674,
+  "pooled": 2427841685.2799997,
+  "design_bytes": 24240000
+ },
+ {
+  "spec": [
+   30000,
+   100,
+   "hazard",
+   true,
+   false
+  ],
+  "predicted": 4878346528,
+  "draw": 706714960.48887,
+  "pooled": 3548310020.72,
+  "design_bytes": 24240000
+ }
+]
