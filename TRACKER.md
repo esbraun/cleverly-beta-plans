@@ -152,7 +152,7 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 136 | X155 Riesz-representer TMLE, point and longitudinal (adversarial audit, wave 3) | approved 2026-12-06; scope `rows/X155/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 137 | X156 Continuous modified treatment policies and densities (adversarial audit, wave 2) | approved 2026-12-06; scope `rows/X156/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 138 | X157 Incremental and known stochastic interventions (adversarial audit, wave 3) | approved 2026-12-06; scope `rows/X157/scope.md` | none | claim in wave order; read the plan, then promises.md |
-| 139 | X158 Dose-response curve and MSM projections (adversarial audit, wave 2) | approved 2026-12-06; scope `rows/X158/scope.md` | none | claim in wave order; read the plan, then promises.md |
+| 139 | X158 Dose-response curve and MSM projections (adversarial audit, wave 2) | audit (thread "Audit dose-response curves (X158)"), claimed 2026-12-07; scope `rows/X158/scope.md` | none | promises.md (C1), then probes at the pinned main commit |
 | 140 | X159 Conditional effects and the EP learner (adversarial audit, wave 2) | approved 2026-12-06; scope `rows/X159/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 141 | X160 Targeting curves, external scores and exposure ranking (adversarial audit, wave 3) | approved 2026-12-06; scope `rows/X160/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 142 | X161 Learned and optimal treatment rules (adversarial audit, wave 4) | approved 2026-12-06; scope `rows/X161/scope.md` | none | claim in wave order; read the plan, then promises.md |
@@ -212,3 +212,4 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-12-06 21:5x: Eric approved the audit roster ("Approve, audits first"); X145 to X183 open as rows 126 to 164 with `rows/<ID>/scope.md`; X136 to X143 next steps point at the audit's evidence.
 - 2026-12-07 03:xx: X136 claimed; Part A (X150-F8) plan rev 1.
 - 2026-12-07 04:4x: RELEASE-0.2.11 opened as row 165 (Eric 04:19Z); plan rev 2.
+- 2026-12-07 09:3x: X158 claimed (thread "Audit dose-response curves (X158)").
