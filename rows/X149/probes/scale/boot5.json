@@ -1,0 +1,1 @@
+{"cell_id": "X149-boot5-R0", "route": "../../rows/X149/probes/scale/inference_route.py:build", "data": {"family": "point", "n": 100000, "p": 100, "outcome": "binary"}, "learner": "L0", "repeats": 3, "route_options": {"estimand": "ate", "n_bootstrap": 5}, "wall_budget_s": 3600}
