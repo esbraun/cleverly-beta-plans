@@ -50,7 +50,7 @@ def show(label, call):
         with warnings.catch_warnings(record=True) as caught:
             warnings.simplefilter("always")
             r = call()
-        notes = sorted({str(w.message)[:90] for w in caught if "positiv" in str(w.message).lower() or "overlap" in str(w.message).lower() or "propensit" in str(w.message).lower()})
+        notes = sorted({f"{w.category.__name__}: {str(w.message)[:70]}" for w in caught if w.category.__name__ in ("PositivityWarning", "DataWarning", "ConvergenceWarning")})
         if notes:
             print(f"{'':52s} warned: {notes}")
         if hasattr(r, "estimates"):
@@ -109,7 +109,7 @@ show("1,000-level categorical, Indicators (tmle)", lambda: fit(big, mod="g", adj
 nb = base.assign(x3=base.x3.astype("boolean"), x1n=pd.array(np.round(base.x1, 3), dtype="Float64"))
 show("nullable boolean adjustment, Float64 modifier (tmle)", lambda: fit(nb, mod="x1n", adjust=("x1n", "x2", "x3")))
 st = base.assign(A=np.where(base.A == 1, "coupon", "none"))
-show("string treatment labels, binary (tmle)", lambda: fit(st, design={"treatment_levels": None} if False else {}))
+show("string treatment labels, binary (tmle)", lambda: fit(st))
 show("bool treatment (tmle)", lambda: fit(base.assign(A=base.A.astype(bool))))
 named = base.rename(columns={"x1": "age.years"})
 show("dotted modifier name (tmle)", lambda: fit(named, mod="age.years", adjust=("age.years", "x2", "x3")))

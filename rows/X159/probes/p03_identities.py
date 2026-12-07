@@ -3,8 +3,7 @@
 1. Constant basis: projection TMLE vs ATE (same nuisances, seeds); EP model=Constant vs ATE.
 2. Arm relabel: treatment=0, reference=1 negates every coefficient (TMLE and EP fixed).
 3. EP score equations solved (diagnostics.score_equations()).
-4. EP fixed size with model=Linear: beta equals least squares of the adjusted contrast on phi.
-5. Labels: EP model=None at size=5 vs size=lambda n: 5 (identical computation);
+4. Labels: EP model=None at size=5 vs size=lambda n: 5 (identical computation);
    EP on a binary outcome, difference scale, declared schedule.
 """
 import os, sys, warnings

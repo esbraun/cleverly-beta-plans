@@ -63,14 +63,17 @@ case("NaN in the modifier", f, ConditionalContrast(M1, model=Linear(["x1"])))
 f = base.copy(); f["A"] = np.where(np.arange(len(f)) < 15, 1, 0)
 case("1% treated", f, ConditionalContrast(M1, model=Linear(["x1"])), after=lambda r: r.to_frame()[["psi", "std_err"]].round(3).values.tolist().__str__())
 f = base.copy(); f["Y"] = 0.0
-case("constant outcome", f, ConditionalContrast(M1, model=Linear(["x1"])), after=lambda r: str(r.heterogeneity_test()))
-case("constant outcome EP", f, ConditionalContrast(M1), method="ep", sieve=Sieve(Cosine(["x1"], 3), size=2), after=lambda r: str(r.predict({"x1": [0.0]})))
+case("constant outcome Y = 0, no q_bounds", f, ConditionalContrast(M1, model=Linear(["x1"])), q_bounds=None, after=lambda r: str(r.heterogeneity_test()))
+case("constant outcome Y = 0, no q_bounds, EP", f, ConditionalContrast(M1), method="ep", sieve=Sieve(Cosine(["x1"], 3), size=2), q_bounds=None, after=lambda r: str(r.predict({"x1": [0.0]})))
+f = base.copy(); f["Y"] = 3.0
+case("constant outcome Y = 3, q_bounds (-8, 8)", f, ConditionalContrast(M1, model=Linear(["x1"])), after=lambda r: str(r.to_frame()[["estimand", "psi"]].round(4).values.tolist()) + " " + str(r.heterogeneity_test()))
+case("constant outcome Y = 3, q_bounds (-8, 8), EP", f, ConditionalContrast(M1), method="ep", sieve=Sieve(Cosine(["x1"], 3), size=2), after=lambda r: str(r.predict({"x1": [0.0]})))
 fb, _ = make(1500, seed=6, binary=True)
 case("log_ratio on binary, Linear", fb, ConditionalContrast(M1, scale="log_ratio", model=Linear(["x1"])), outcome_learner=CountingLogit(max_iter=1000), q_bounds=None,
      after=lambda r: str(r.to_frame()[["estimand", "psi"]].round(3).values.tolist()))
 f = fb.copy(); f.loc[f.A == 1, "Y"] = 0.0
 case("log_ratio, treated arm all zero", f, ConditionalContrast(M1, scale="log_ratio", model=Linear(["x1"])), outcome_learner=CountingLogit(max_iter=1000), q_bounds=None,
-     after=lambda r: str(r.to_frame()[["estimand", "psi", "std_err"]].round(3).values.tolist()))
+     after=lambda r: str(r.to_frame().round(3).to_dict("records")))
 case("log_ratio continuous with q_bounds (-8, 8)", base, ConditionalContrast(M1, scale="log_ratio", model=Linear(["x1"])))
 case("heterogeneity test, Constant basis", base, ConditionalContrast(M1, model=Constant()), after=lambda r: str(r.heterogeneity_test()))
 case("heterogeneity test, no intercept", base, ConditionalContrast(M1, model=Linear(["x1"], intercept=False)), after=lambda r: str(r.heterogeneity_test()))
