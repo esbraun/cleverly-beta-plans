@@ -1,6 +1,6 @@
 # X177-F4 fix plan: point balance redraws, a faster pass and an honest work count
 
-Rev 4, 2026-12-07 (plan reviews 1 to 3 folded in). Finding:
+Rev 4, 2026-12-07 (plan reviews 1 to 3 folded in; review 3 approved rev 4). Finding:
 [X177-F4](../../../../external-review/library-audit-2026-12-06/findings/X177-F4.md).
 Modules: `src/cleverly/sensitivity/_balance_bands.py` and `_balance_time_bands.py` (X177's).
 Base: cleverly-tmle main.
@@ -140,9 +140,9 @@ large-call switch, about 700 s.
   replaced by `base` (weighted law); (c) rest summed over every arm except the group instead
   of `contrast.rest` (K >= 3, ATT or ATC); (d) the ATE weight on the unclipped score (binding
   clip); (e) arm 0's sums taken as precomputed column sums of `M_0` minus the arm-1 GEMM (the
-  ATT empty-arm witness; the PR records that this mutation was run and turns that law's NaN
-  finite). A zero clip
-  is refused by the new assertion (its own witness).
+  ATT empty-arm witness; the PR records that this mutation was run and turns the NaN finite on
+  at least one witness seed; the test asserts NaN on every seed.) A zero clip
+  is refused by the new `ValueError` (its own witness).
 - Memory: test (h), the 200k-row peak under 256 + 64 MB, is kept, and a three- or five-arm ATE
   case where `M` dominates is added.
 - E2 (count): a unit test pins the arithmetic of `W`, the count and the switch.
