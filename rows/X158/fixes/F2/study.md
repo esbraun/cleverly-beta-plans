@@ -106,10 +106,15 @@ Sizes and pass probability:
   conservative with about 0.085). Paired plug-in (true-density arm taken as calibrated): 0.994 to
   0.997 per cell, about 0.97 jointly per link at n = 8,000 (a product over 8 positively
   correlated cells, so slightly low).
-- **Open: the true-density TMLE's own calibration at n = 8,000, logit.** Its SE ratios at
-  R = 150 were 0.872 (v0 slope), 0.917 (marginal slope) and 0.933 (v2 intercept), within 2.2
-  MCSE of 1 but unsized. A 300-draw extension is running; its raw plug-in pass probability is
-  stated here before the run.
+- **The TMLE itself at n = 8,000, logit** (true-density arm, 450 draws): SE ratios 0.976 to
+  1.011 (MCSE about 0.03), pooled SD of z 1.006, coverage 0.950; the first 150 draws' slope
+  shortfall (0.87 to 0.92) was noise (draws 150 to 449 read 1.03 to 1.07). The hazard arm
+  matches it on the same 270 draws (calibration ratio 0.998 to 1.001, MCSE 0.001 to 0.002).
+  Each cell is within 1 MCSE of 1, so the designed pass probability is the one at a true ratio of
+  1.00: about 0.96 per link (about 0.89 at 0.99). The plug-in at the pilot's point estimates
+  reads 0.77 per link, pulled down by their MCSE, which is close to the band's half-width; the
+  residual risk is one red cell from the band's tightness, read through the guide's red-cell
+  readings.
 - **The TMLE substitution gap is present here, with finite moments** (review 1, oracle sims): at
   n = 2,000 the TMLE's SE ratio is 1.5 to 3% below the paired one-step on slope cells; at
   n = 8,000 the cost is 0.5% or less. It vanishes as 1/sqrt(n); n = 2,000 is diagnostic.
@@ -166,4 +171,4 @@ fitted density's edges equal them.
 ## Questions for design review 3
 
 1. With a hazard that contains the binned law, are the gates, controls and pass probabilities
-   now sound, pending the true-density logit extension?
+   now sound?
