@@ -460,6 +460,12 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### X163 (closed 2026-12-07)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 144 | X163 LTMLE: end of study, regimes, MSMs and panel ingestion (adversarial audit, wave 1) | fixing (thread "Audit LTMLE regimes, MSMs and panels"); findings X163-F1 to F10; F1 (cleverly-tmle #1014), F4 with F6 and F7 (#1009), F2 and F5 (#1020) merged; F3 to X149; F8 fix on code branch claude/x163-f8 (reviewed; PR after X150's #1042); scale C6 read ([evidence](rows/X137/audit-evidence-X163.md)): L0 and CatBoost time pass, F9 (memory, X137/X136) and F10 (default unusable, X138) filed | none | open and merge the F8 PR, then close the row (F9, F10 stay with their scaling owners) |
+
 ### X180 (closed 2026-12-07)
 
 | order | row | status | owner | next step |
