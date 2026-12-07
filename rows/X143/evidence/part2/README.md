@@ -7,7 +7,7 @@ interleaved, two repeats each. Times are seconds, memory is the RSS peak above t
 | run | head | reading |
 | --- | --- | --- |
 | `gate100.out` | `4ff088ff` | discarded: review agents' tests overlapped it (load 5) |
-| `gate100b.out` | `1b3b9b77`-era head | superseded by the final run |
+| `gate100b.out` | `7c7b1b15` | superseded by the final run |
 | `gate100c.out` | `958323b8` (final) | the gate |
 
 ## Final run (`gate100c.out`)
