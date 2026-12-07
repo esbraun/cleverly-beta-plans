@@ -192,6 +192,6 @@ handed to a worker.
 | 5 | added in-process witnesses (a hook at every learner fit) for the ATMLE fit and `refit_trial_effect`, the EP route, a mediation fit and refit, and spies for the continuous-time jobs and bootstrap workers |
 | 6 | `thread_share` divides the process's `OMP_NUM_THREADS` where set (joblib sets it per worker), else the CPUs |
 | 7 | `survival-exact-times.md`, the `Runtime` docstring and the run-time page state the integer condition and the learner exception |
-| nits | bool and float counts refused by `thread_limit` and `set_thread_limit`; a malformed `CLEVERLY_THREAD_LIMIT` names the variable. `LassoCV(n_jobs=k)` under a BLAS cap of k kept: its coordinate descent calls level-1 BLAS on one column at a time, which OpenBLAS does not thread at these sizes |
+| nits | bool and float counts refused by `thread_limit` and `set_thread_limit`; a malformed `CLEVERLY_THREAD_LIMIT` names the variable. `LassoCV(n_jobs=k)` under a BLAS cap of k kept for now: its coordinate descent mostly calls level-1 BLAS, which may or may not thread; not measured here, so Part B measures the default library at `threads_per_fit=4` on 100k rows before release |
 
 A shared-test edit: `test_thread_limit.py::test_an_out_of_order_exit_still_restores_the_original` now opens its two blocks in two contexts, as two threads do, and checks no setting outlives them. In one context an out-of-order exit left the block `ContextVar` set and leaked a count into later tests.
