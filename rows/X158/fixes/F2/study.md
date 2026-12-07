@@ -1,11 +1,12 @@
 # X158-F2 study declaration: the continuous-dose MSM on the integral
 
-Rev 5, 2026-12-07 (design reviews 1 to 3 and three hazard pilots folded in). Status: draft for
-study design review 4 (guide/studies.md step 2). Code: cleverly-tmle branch `claude/x158-f2`
+Rev 6, 2026-12-07 (design reviews 1 to 4 and three hazard pilots folded in). Status: draft for
+study design review 5 (guide/studies.md step 2). Code: cleverly-tmle branch `claude/x158-f2`
 (part A, implementation review done and fixed). Study:
 `canonical-stratified-incremental-msm` (`tests/studies/canonical_stratified_incremental_msm.py`,
 `tests/studies/stratified_incremental_msm_properties.py`), law L2 of
-`tests/studies/stratified_alternating_law.py`.
+`tests/studies/stratified_alternating_law.py`. The study stays `publication_policy="reporting"`
+(`canonical_stratified_incremental_msm.py:243`).
 
 ## What moves and why
 
@@ -42,7 +43,9 @@ hazard below contains the law's binned density):
   precedent `mtp_density_tails_properties.py:1010`), reported in the row's `limits`, never
   gating; their `calibration_controls` cells are diagnostic too: the module re-roles them to
   `DIAGNOSTIC_ROLE` and scopes the control clauses of `calibration_rule` to role "control", as
-  `mtp_density_tails_properties.py` (about line 1120) does; `calibration_reading_verdicts`
+  `mtp_density_tails_properties.py` does for its own clauses (wrapping the shared clauses'
+  `applies` is optional, since diagnostic rows get no failure accounting,
+  `property_failures.py:3153`); `calibration_reading_verdicts`
   selects by suffix, so the n = 2,000 cells also get a reading, which is reported;
 - 4 configurations of one fit per replicate (every cell of a configuration reads that fit);
 - seeds `stream_seed(STUDY, "property_sample", "interval_calibration", "dose_<link>_n<n>",
@@ -64,12 +67,15 @@ hazard below contains the law's binned density):
   smooth density, which is why the guide's "correctly specified arm" is met in this sense). Its
   learner family is `donsker`, as `DoseInteraction`'s is.
 - readings and rules: the guide's calibration rule through the shared `calibration_verdicts`
-  and `calibration_reading_verdicts` (`property_verdicts.py:1343-1390`): coverage of the 95%
+  (`property_verdicts.py:1474`) and `calibration_reading_verdicts` (`:1343-1390`), the reading
+  run on a sub-summary of the `dose_*` rows only (as `mtp_density_tails_properties.py` reads its
+  gated copy), so the existing L1 `__correctly_specified` cells keep their committed narration
+  (the X8-owned `logit_v2_a` shortfall included): coverage of the 95%
   Wald interval and the SE ratio with the study's margins. **Red-cell readings:** the pilot
-  diagnosed no departure, so the guide's conservative reading has no precondition here: an
-  n = 8,000 cell the helper labels "conservative" or "defect suspect" is a red cell to
-  diagnose, with its owner named, and leaves the row point-only. Chances at R = 3,200 (SE-ratio
-  SD about 0.0125 times the ratio): at a true 1.00 a cell is red with about 0.003 (about 0.025
+  diagnosed no departure, so the guide's conservative reading has no precondition here: any
+  n = 8,000 reading other than calibrated ("conservative", "finite_sample" or "defect suspect")
+  is a red cell to diagnose, with its owner named, and leaves the row point-only. Chances at R = 3,200 (SE-ratio
+  SD about 0.0127 at a ratio of 1): at a true 1.00 a cell is red with about 0.003 (about 0.025
   per link); at 1.02 about 0.09, nearly all labelled conservative; at 1.10 labelled conservative
   about 0.6 to 0.65, otherwise defect suspect. The n = 2,000 cells' readings are diagnostic. Controls through
   `calibration_controls`, called once per n with that n as `calibration_n` (own names and
@@ -93,9 +99,15 @@ union-model bias rule. Double robustness says the density alone carries the slop
 control:** the untargeted initial projection (`initial_projection`,
 `stratified_incremental_msm_properties.py:586`; it takes a stratum, so the marginal control
 projects on all rows, as the pilot did) on the same fits must fail the bias rule, except the
-logit v1 slope control, which is a `DIAGNOSTIC_ROLE` reading (its projection is only about 0.15
+logit v1 slope control, which is a `DIAGNOSTIC_ROLE` reading. The control cells are
+`dose_<link>_<scope>_<term>__untargeted`, one per positive (slopes and intercepts); each reads
+the TMLE fit's SE, as `control_row` does, which the union SE screen (0.1, 10) reads (pilot 1.24
+to 5.44); the slope controls gate (except logit v1) and the intercept controls are readings,
+like their positives. A gated control that fails to fail invalidates the family: its cells read
+inconclusive and the row stays point-only, with the cause diagnosed (its projection is only about 0.15
 TMLE-SD off, so it would pass the positive margin itself and cannot discriminate; the module
-sets its `passed` flag, which `test_method_evidence.py:1340` requires and
+sets `passed` and `property_passed` on every diagnostic row of the family, intercepts and
+reading controls included, which `test_method_evidence.py:1340` requires and
 `apply_shared_verdicts` leaves False).
 **Claim and failure action.** These cells join `T16.dose_<link>`'s double-robustness evidence
 beside the regenerated part 1 cells: the row's bias claim under a wrong outcome regression. A
@@ -103,7 +115,10 @@ red positive enters `SHORTFALLS` with a named owner, which takes the row's Wald 
 (and so the licence). The gated cells are the slopes, which carry the dose effect the row
 claims; the intercepts are `DIAGNOSTIC_ROLE` readings in the same family (the pilot put the
 identity v2 intercept at bias +0.18 SD, 95% CI [0.04, 0.33], against a remainder of +0.04, which
-the run reads).
+the run reports; the pilot computed the analytic first-order remainder per fit, and the run
+records it per fit as `remainder` beside the estimate). Because rows key no coefficient,
+`T16.dose_<link>` gains a `limits` sentence: the wrong-outcome bias claim covers the MSM's
+slopes; the intercepts are readings, with their measured bias.
 
 ## Pilots and what each cell can show
 
@@ -146,7 +161,12 @@ Sizes and pass probability:
 - **The TMLE itself at n = 8,000, identity** (true-density arm, 450 draws): SE ratios 0.961 to
   1.038 (MCSE about 0.032 to 0.037), every cell within about 1.2 MCSE of 1; pooled SD of z
   1.002, coverage 0.950. The first 150 draws' v1 intercept at 1.138 was noise (0.987 over 450).
-  The hazard arm matches it on its 150 paired draws (calibration ratio 0.994 to 1.001).
+  The hazard arm matches it on its 150 paired draws (calibration ratio 0.994 to 1.001). The
+  plug-in at these point estimates reads 0.12 per link (logit: 0.77), driven by Monte Carlo
+  error in two cells: v0 intercept 1.038 (1.15 MCSE above 1) and v2 intercept 0.961 (1.05 MCSE
+  below). The residual risk for identity is the same as for logit: about one red cell from the
+  band's tightness if a cell's true ratio sits near 0.97 or 1.03, which the pilot cannot rule out
+  at its MCSE.
 - **The TMLE substitution gap is present here, with finite moments** (review 1, oracle sims): at
   n = 2,000 the TMLE's SE ratio is 1.5 to 3% below the paired one-step on slope cells; at
   n = 8,000 the cost is 0.5% or less. It vanishes as 1/sqrt(n); n = 2,000 is diagnostic.
@@ -183,7 +203,9 @@ Peak RSS about 1.6 GB per worker at n = 8,000 (review 2).
 | calibration n = 8,000 | 2 x 3,200 | about 24 |
 | wrong-outcome, n = 2,000 | 2 x 1,200 | about 1.5 |
 
-About 30 core-hours plus load: a cloud runner, hourly checkpoints pushed to the branch, resume
+About 30 core-hours plus load for these cells. The rest of the study's regeneration (the
+primary run, the L1 property cells, and the npcausal R phase, which runs only locally) is
+placed by the runner brief under "Where a study runs". A cloud runner for these cells, hourly checkpoints pushed to the branch, resume
 from checkpoints after a restart, foreground polling (project instructions).
 
 **Implementation note.** The study's dispatch (`_draw`, `_cells_of`, `_fit_replication`,
@@ -192,7 +214,7 @@ from checkpoints after a restart, foreground polling (project instructions).
 computes them with `bin_edges(D, default_density_bins(n))`, and a check per fit asserts the
 fitted density's edges equal them.
 
-## Settled in design reviews 1 and 2
+## Settled in design reviews 1 to 4
 
 - In-sample fitting is right: `point_row` keys `splitting=("in_sample",)`, `Q` is a fixed
   parametric model, and the hazard is fit without `Y`.
@@ -200,7 +222,7 @@ fitted density's edges equal them.
 - The regenerated part 1 cells and the new family are separate families with separate claims.
 - lbfgs/BFGS convergence and the quadrature shift are clean.
 
-## Questions for design review 3
+## Questions for design review 5
 
-1. Are the red-cell routing, the wrong-outcome claim and the identity n = 8,000 extension now
-   sound?
+1. Is anything left that cannot fail cleanly both ways or is not representable with the shared
+   helpers?
