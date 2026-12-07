@@ -1,0 +1,14 @@
+ATE on vector: CapabilityError: treatment 'flag+dose' is a vector with a continuous component, and ATE is refused: it is indexed by arm, and such a treatment has no arms. A vector design supports ModifiedTreatmentPolicy and Modified
+one-column Shift on vector: CapabilityError: policy Shift(delta=0.5, cap=None) is declared on the vector treatment 'flag+dose' as a whole. A vector with a continuous component takes one policy per component. Declare JointPolicy(name, components=
+                          psi   std_err       support
+estimand                                             
+ey_policy[dose+0.5]  0.561702  0.013722  experimental
+ey_policy[flag=1]    0.538345  0.016116  experimental
+route density dose+0.5: truth=0.5596 mean=0.5605 bias=+0.0008 mcse=0.0008 se/sd=1.14 cov=0.975 (reps 200)
+route density flag=1: truth=0.5500 mean=0.5507 bias=+0.0008 mcse=0.0011 se/sd=1.05 cov=0.955 (reps 200)
+                          psi   std_err       support
+estimand                                             
+ey_policy[dose+0.5]  0.560300  0.012142  experimental
+ey_policy[flag=1]    0.538146  0.016101  experimental
+route classifier dose+0.5: truth=0.5596 mean=0.5602 bias=+0.0006 mcse=0.0008 se/sd=1.07 cov=0.970 (reps 200)
+route classifier flag=1: truth=0.5500 mean=0.5506 bias=+0.0006 mcse=0.0011 se/sd=1.06 cov=0.960 (reps 200)

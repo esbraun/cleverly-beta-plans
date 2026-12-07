@@ -1,0 +1,26 @@
+== route classifier
+   row order: max |diff| = 3.89e-16
+   non-default index: max |diff| = 0
+   dotted names: max |diff| = 0
+   column order: max |diff| = 0
+   float32 dose: max |diff| = 8.13e-11
+   same seed: max |diff| = 0
+   n_jobs=2: max |diff| = 0
+   keep_learners: max |diff| = 0
+   max_memory_bytes=50MB: MethodConfigurationError: max_memory_bytes= is the budget of the memory guard of the LTMLE, SDR and IPSI fits and of the continuous-time TMLE. A point-treatment fit runs no memory guard, so the setting would change nothing. Th
+   save/load: max |diff| = 0; summary equal: True
+   summary shows every to_frame psi at its printed precision: True; rows ['ate_policy[up vs natural course]', 'ate_policy[x1.2 vs natural course]']
+   plot: Figure; open figures 0->1
+== route density
+   row order: max |diff| = 4.06e-07
+   non-default index: max |diff| = 0
+   dotted names: max |diff| = 0
+   column order: max |diff| = 0
+   float32 dose: max |diff| = 2.08e-09
+   same seed: max |diff| = 0
+   n_jobs=2: max |diff| = 0
+   keep_learners: max |diff| = 0
+   max_memory_bytes=50MB: MethodConfigurationError: max_memory_bytes= is the budget of the memory guard of the LTMLE, SDR and IPSI fits and of the continuous-time TMLE. A point-treatment fit runs no memory guard, so the setting would change nothing. Th
+   save/load: max |diff| = 0; summary equal: True
+   summary shows every to_frame psi at its printed precision: True; rows ['ate_policy[up vs natural course]', 'ate_policy[x1.2 vs natural course]']
+   plot: Figure; open figures 0->1

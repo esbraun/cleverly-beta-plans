@@ -1,0 +1,32 @@
+== supported path (40 bins, cross-fitted)
+   Shift(+0.5): supported  psi=0.2837
+   Shift(+0.5, cap=1.5): supported  psi=0.2209
+   Shift(+1.0): supported  psi=0.5382
+   Shift(-0.5): supported  psi=-0.1130
+   Scale(1.2): supported  psi=0.1070
+   Piecewise: supported  psi=0.1718
+   ModifiedPolicy(2a): supported  psi=0.3399
+== control: 20 bins
+   Shift(+0.5): experimental  psi=0.2837
+   Shift(+0.5, cap=1.5): experimental  psi=0.2209
+   Shift(+1.0): experimental  psi=0.5382
+   Shift(-0.5): experimental  psi=-0.1130
+   Scale(1.2): experimental  psi=0.1070
+   Piecewise: experimental  psi=0.1718
+   ModifiedPolicy(2a): experimental  psi=0.3399
+== control: in sample
+   Shift(+0.5): experimental  psi=0.2837
+   Shift(+0.5, cap=1.5): experimental  psi=0.2209
+   Shift(+1.0): experimental  psi=0.5382
+   Shift(-0.5): experimental  psi=-0.1130
+   Scale(1.2): experimental  psi=0.1070
+   Piecewise: experimental  psi=0.1718
+   ModifiedPolicy(2a): experimental  psi=0.3399
+== control: classifier route
+   Shift(+0.5): experimental  psi=0.2837
+   Shift(+0.5, cap=1.5): experimental  psi=0.2209
+   Shift(+1.0): experimental  psi=0.5382
+   Shift(-0.5): experimental  psi=-0.1130
+   Scale(1.2): experimental  psi=0.1070
+   Piecewise: experimental  psi=0.1718
+   ModifiedPolicy(2a): experimental  psi=0.3399
