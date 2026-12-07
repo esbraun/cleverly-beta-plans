@@ -134,7 +134,7 @@ $LASTEXITCODE
 
 **Expected end: exit code 1**, after `copied N files`, with a `control verdicts` or `s6_cv`
 performance failure. The committed run ended the same way: `s6_cv` fails its bias leg and is
-accepted by exception. Do not rerun. Any other error is a failure to report, after steps 6.
+accepted by exception. Do not rerun. Any other error is a failure to report, after step 6.
 
 **6. Selective summary**, as in 3, with `selective`, `$D\selective-summary.json`; complete
 needs `"replicates": 4800`. Then push (next section) and clean the tree as in 4 with
@@ -150,9 +150,9 @@ needs `"replicates": 4800`. Then push (next section) and clean the tree as in 4 
   `& $PY -c "import glob,sys; print(sum(1 for f in glob.glob(sys.argv[1]+'/*.jsonl') for l in open(f,encoding='utf-8',errors='replace') if l.strip()))" $R`
   replicates so far. Trial expects about 105 a minute (47,600 in about 7.5 h); selective about 3
   a minute (4,800 in about 25 h). Tell the X141 thread when the rate is more than 50% slower.
-- At each rate check, also look for records the hook could not write:
-  `Select-String -Path "$D\<study>.stdout.log" -Pattern "not written" | Select-Object -First 3`
-  must print nothing; report any line at once.
+- At each rate check, also check that no record went to a fallback file (the hook writes one
+  only when a record file stays locked): `Get-ChildItem $R -Filter '*-*.jsonl'` must list
+  nothing; report any file at once (its records still count).
 - Every 3 hours, push a partial summary (the literal lines at the end of the next section), so a
   successor sees progress.
 - **Relaunch after a stop**, step 1b only; no fetch, no reset, no `--fresh`:
@@ -178,6 +178,7 @@ the summary, **all of `$O`** (about 3 MB: the study's artifacts, `run.log`, `man
 $P = "$D\plans-row\rows\X141\c1\<study>"
 New-Item -ItemType Directory -Force $P | Out-Null
 Copy-Item "$D\<study>-summary.json" "$P\summary.json"
+if (Test-Path "$P\out") { Remove-Item -Recurse -Force "$P\out" }   # a retried push copies afresh
 Copy-Item -Recurse "$O" "$P\out"
 Get-Content "$D\<study>.stdout.log" -Tail 200 | Set-Content -Encoding UTF8 "$P\stdout-tail.txt"
 Push-Location $D\plans-row
@@ -219,7 +220,7 @@ git pull --rebase origin claude/project-thread-dy0om6
 git push origin HEAD:claude/project-thread-dy0om6
 Pop-Location
 ```
- When `git push` fails server-side ("commit_refs"),
+When `git push` fails server-side ("commit_refs"),
 push the files through the REST git data API ([environment](../../guide/environment.md)).
 
 Do not commit or change anything in the code worktree. Report to the X141 thread with
@@ -245,7 +246,8 @@ regenerate a study from them, and the guide keeps a declared run's scratch until
 PR merges); the row thread then asks for the cleanup: remove the worktree
 (`git worktree remove C:\Users\erics\Documents\Projects\cleverly-tmle-x141-c1`, and the two
 plans worktrees from the plans checkout with `git worktree remove`), delete the local branches
-`claude/x141-c1-run`, `x141-c1-row` and `claude/x141-c1-records` (`git branch -D`), delete
+`claude/x141-c1-run`, `x141-c1-row` and `claude/x141-c1-records` (`git branch -D`), delete the
+two `.keep-scratch` files in `%LOCALAPPDATA%\cleverly\runs\adaptive-tmle-*\`, delete
 `C:\Users\erics\Documents\x141-c1\` and both
 `%LOCALAPPDATA%\cleverly\runs\adaptive-tmle-*\<key12>` folders named in the run logs, and delete
 the branch `claude/x141-c1-records` once its records are no longer needed.
