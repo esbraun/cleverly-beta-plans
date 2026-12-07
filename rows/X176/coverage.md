@@ -89,7 +89,7 @@ See [rows/X143/audit-evidence-X176.md](../X143/audit-evidence-X176.md).
 | `evalue` (0.06 s at 100k) | pass |
 | `missingness` default grid (1.3 s at 100k) | pass |
 | `tipping_gamma` | F4 (harness R0: warm median 127.7 s against a 10.2 s fit, threshold 60 s) |
-| peak memory (no analysis above 0.1 GB over the fit, except the LP, 2.1 GB per fit) | pass; LP in F2 |
+| peak memory (p02: binary analyses at most 0.03 GB over the fit, the continuous bound 0.31 GB at 30k; the LP 2.1 GB per fit; harness R0 peak 1.47 GB, the fit's) | pass; LP in F2 |
 
 ## C7 API consistency
 
@@ -101,7 +101,7 @@ See [rows/X143/audit-evidence-X176.md](../X143/audit-evidence-X176.md).
 | no global state changes (NumPy RNG, warning filters) | pass | p07 |
 | `EValue.plot()` returns a figure registered with pyplot (one open figure per call) | reported to X180, which owns `plotting.confounding` and the open-figure rule | p12 |
 | error text names the user's arguments | pass (unknown estimand lists the fit's parameters) | p12 |
-| `_rule_bound.py` (learned-rule bound pieces) | pass: p13 checks every closed form against an independent computation on random inputs (K = 2, 3, 4): `vertex_moments` against dense simplex sampling (4e-16 relative), `majorant_weights` dominates the supremum (min gap -7e-15, rounding), `_value_maximum` and `_contrast_maximum` on indefinite and zero coefficients (never below the sampled maximum, attained to 4e-15, regimes in the simplex), `uniform_gains` against sampled regimes (none beats lambda*) and an independent Dinkelbach iteration (equal; natural course 4e-12). The fold-rule regimes (`combined_rule_regimes`, `split_mean_regimes`) are checked end to end by `test_learned_rule_split_mean.py` and `test_learned_rule_stacked.py`. The public learned-rule omitted-variable bound that reads these pieces is X175's surface |
+| `_rule_bound.py` (learned-rule bound pieces) | pass: p13 checks every closed form against an independent computation on random inputs (K = 2, 3, 4): `vertex_moments` against dense simplex sampling (4e-16 relative), `majorant_weights` dominates the supremum (min gap -7e-15, rounding), `_value_maximum` and `_contrast_maximum` on indefinite and zero coefficients (never below the sampled maximum, attained to 4e-15, regimes in the simplex), `uniform_gains` against sampled regimes (none beats lambda*), the moment ratio recomputed at its returned regime (3.7e-10), and an independent Dinkelbach iteration on a fine simplex grid (|relative difference| 2.5e-11 at K = 2, 4.7e-5 at K = 3, the grid's resolution; natural course 3.9e-12). The fold-rule regimes (`combined_rule_regimes`, `split_mean_regimes`) are checked end to end by `test_learned_rule_split_mean.py` and `test_learned_rule_stacked.py`. The public learned-rule omitted-variable bound that reads these pieces is X175's surface |
 
 ## T11
 

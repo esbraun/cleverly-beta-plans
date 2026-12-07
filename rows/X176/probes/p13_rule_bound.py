@@ -23,6 +23,17 @@ def simplex_points(k, m=4000):
     return np.vstack(pts)
 
 
+def fine_simplex(k):
+    if k == 2:
+        t = np.linspace(0, 1, 200_001)
+        return np.column_stack([t, 1 - t])
+    m = 600
+    i, j = np.meshgrid(np.arange(m + 1), np.arange(m + 1), indexing="ij")
+    keep = i + j <= m
+    a, b = i[keep] / m, j[keep] / m
+    return np.column_stack([a, b, 1 - a - b])
+
+
 def quad(pi, c, kk):
     return np.sum((pi - kk) ** 2 * c, axis=-1)
 
@@ -83,9 +94,11 @@ for k in (2, 3):
         for comp in (None, rng.dirichlet(np.ones(k), size=n)):
             g = rb.uniform_gains(r, h, w, comparator=comp)
             kz = np.zeros_like(r) if comp is None else comp
-            ratio = g.nu2_long / g.nu2_short
-            worst["uniform_gains attained ratio"] = max(worst.get("uniform_gains attained ratio", 0),
-                                                       abs(ratio - g.lambda_star) / g.lambda_star)
+            # the moments recomputed here from the returned regime, not read from the result
+            gap0 = g.regime - kz
+            ratio = np.average(np.sum(gap0**2 * r, axis=1), weights=w) / np.average(np.sum(gap0**2 * h, axis=1), weights=w)
+            worst["uniform_gains: ratio at its regime vs lambda*"] = max(
+                worst.get("uniform_gains: ratio at its regime vs lambda*", 0), abs(ratio - g.lambda_star) / g.lambda_star)
             # random regimes: pick a sampled point per row, many times
             idx = rng.integers(0, P.shape[0], size=(4000, n))
             pi = P[idx]                                      # (4000, n, k)
@@ -95,20 +108,21 @@ for k in (2, 3):
             best = np.max(num[ok] / den[ok])
             worst["uniform_gains: sampled ratio - lambda* (max)"] = max(
                 worst.get("uniform_gains: sampled ratio - lambda* (max)", -np.inf), (best - g.lambda_star) / g.lambda_star)
-            # Dinkelbach coordinate ascent from the sampled best, as an independent optimiser
+            # Dinkelbach iteration on a fine simplex grid, an independent optimiser
+            F = fine_simplex(k)
             lam = best
             for _ in range(60):
                 c = r - lam * h
-                vals = np.stack([quad(P, c[i], kz[i]) for i in range(n)])   # (n, |P|)
+                vals = np.stack([quad(F, c[i], kz[i]) for i in range(n)])   # (n, |F|)
                 j = vals.argmax(axis=1)
-                pi = P[j]
+                pi = F[j]
                 gap = pi - kz
                 d = np.sum(w * np.sum(gap**2 * h, axis=1))
                 if d <= 0:
                     break
                 lam = np.sum(w * np.sum(gap**2 * r, axis=1)) / d
-            worst["uniform_gains vs independent Dinkelbach (rel)"] = max(
-                worst.get("uniform_gains vs independent Dinkelbach (rel)", 0), (lam - g.lambda_star) / g.lambda_star)
+            key = f"uniform_gains vs fine-grid Dinkelbach |rel|, K={k}"
+            worst[key] = max(worst.get(key, 0), abs(lam - g.lambda_star) / g.lambda_star)
         # natural course: deterministic rules only
         t = np.ones(n)
         g = rb.uniform_gains(r, h, w, natural=t)

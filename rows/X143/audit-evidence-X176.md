@@ -11,12 +11,12 @@ cell flagged `LOADED`. Ladder rungs come from the single-run probe `rows/X176/pr
 
 ## Harness cells (R0: n = 100,000, p = 100, L0)
 
-| cell | status | cold s | warm median s | peak RSS GB | above the fit's baseline GB | fits counted |
+| cell | status | cold s | warm median s | peak RSS GB | RSS after the build stage GB | fits counted |
 | --- | --- | --- | --- | --- | --- | --- |
-| X176-R0-fit (point TMLE, missingness learner) | completed | 10.5 | 10.2 | 1.47 | 0.54 | 30 (planned 30) |
-| X176-R0-tipping (`tipping_gamma(fit, "ate")`) | completed | 137.5 | 127.7 | 1.47 | 0.21 | 0 |
-| X176-R0-tilt (`missingness_tilt`, default 11-point grid) | completed | 1.25 | 1.38 | 1.47 | 0.21 | 0 |
-| X176-R0-evalue (`evalue(fit)`, derived RR) | completed | 0.07 | 0.00 (memoized on the result) | 1.47 | 0.21 | 0 |
+| X176-R0-fit (point TMLE, missingness learner) | completed | 10.5 | 10.2 | 1.47 | 0.62 | 30 (planned 30) |
+| X176-R0-tipping (`tipping_gamma(fit, "ate")`) | completed | 137.5 | 127.7 | 1.47 | 1.25 | 0 |
+| X176-R0-tilt (`missingness_tilt`, default 11-point grid) | completed | 1.25 | 1.38 | 1.47 | 1.25 | 0 |
+| X176-R0-evalue (`evalue(fit)`, derived RR) | completed | 0.07 | 0.00 (memoized on the result) | 1.47 | 1.25 | 0 |
 
 ## Ladders (p02, single runs)
 
@@ -28,10 +28,14 @@ cell flagged `LOADED`. Ladder rungs come from the single-run probe `rows/X176/pr
 | `marginal_bounds` (default grid) | binary | 0.01 s | 0.04 s | 0.08 s | |
 | `marginal_bounds(gamma=2.0)` | continuous | 231 s | 1,487 s | not run (extrapolated 3.2 to 4.1 h, exponents 1.7 to 1.9) | 0.5, 2.0 s |
 
-Peak memory above the fit: at most 0.03 GB for the binary analyses and 0.31 GB for the continuous
-bound at 30k. The quantile LP itself (p01, one `QuantileRegressor(highs)` fit): 2.7, 8.1, 23.2,
+Every analysis cell shares the 1.47 GB peak of its build stage, which fits the base TMLE, so the
+harness peak cannot isolate an analysis; its RSS during the timed stages stays at 0.69-0.70 GB.
+The per-stage figures come from p02, which resets the peak at each stage: at most 0.03 GB above the
+fit for the binary analyses (tilt, tipping, E-value, bounds) and 0.31 GB for the continuous bound
+at 30k. The quantile LP itself (p01, one `QuantileRegressor(highs)` fit): 2.7, 8.1, 23.2,
 87.5 s at 2k, 4k, 8k, 16k rows x 100 columns; 9.5 s at 2k x 355; 1,133 s and 2.1 GB RSS at
-20k x 355 (n exponent about 1.9).
+20k x 355 (n exponent 1.7 by least squares over 2k to 16k rows, 1.9 on the top step, 2.1 from
+2k to 20k at 355 columns).
 
 ## Readings against the plan's thresholds (section 4)
 
@@ -40,7 +44,7 @@ bound at 30k. The quantile LP itself (p01, one `QuantileRegressor(highs)` fit): 
 | `tipping_gamma`, no refit | 127.7 s against max(60 s, 0.5 x 10.2 s) = 60 s | major: X176-F4 (under the 30 min blocker line) |
 | `missingness_tilt`, `evalue`, binary `marginal_bounds` | 1.4 s, 0.07 s, 0.08 s | pass |
 | continuous `marginal_bounds` default (two non-unit Gammas, 40 quantile and tail learner fits) | extrapolated 6 to 13 h single-threaded at 100k x 100 (from the 10k/30k ladder, exponent 1.7, and from the LP cell at 20k x 355); each LP fit far above 1.3 x the 10 s fit | major: X176-F2, owned here (X143's scoped chokepoint) |
-| peak memory above the input | at most 0.54 GB (the fit); the analyses add under 0.35 GB; the LP adds 2.1 GB per concurrent fit (`n_jobs`) | pass (3 GB, 8 designs) |
+| peak memory above the input | 1.47 GB peak at R0 (the fit's high-water mark); the analyses add at most 0.03 GB (binary) and 0.31 GB (continuous, 30k) per p02; the LP adds 2.1 GB per concurrent fit (`n_jobs`) | pass (3 GB, 8 designs) |
 | growth with n of library code | `tipping_gamma` 1.2 between 30k and 100k; tilt grid 1.0 | `tipping_gamma` is linear per probe and its cost is the probe count (F4) |
 
 R1 (CatBoost): not run. The tilt, the tipping search, the E-value and the binary bounds read the
