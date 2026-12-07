@@ -115,8 +115,10 @@ measured one does:
   review's real EP fits read at n = 4,000: EP 0.22 (SD 0.16), T-learner 1.02 (0.27), unit-weight
   mutation 1.73 (0.35); at c = 0.5 EP itself fails. The T-learner control and the witness are
   gated at n = 4,000 only and reported at 1,000 (the T-learner reads -0.12 there), as `ep-crr`
-  gates them. The design test pins a c = 0 sanity check: EP with the true regression reads near 0
-  against the oracle. The unit-weight 1/pi witness is computed on this cell
+  gates them. The design test pins a c = 0 sanity check: EP with the true regression reads within
+  ±log 1.5 of the oracle (pilot -0.21, SD 0.16 at 30 replicates: the plug-in of the true
+  regression carries no pseudo-outcome noise, so it sits below the oracle's ISE; a broken rescue
+  fit reads far above). The unit-weight 1/pi witness is computed on this cell
   (the intercept-only cell does not see the weight: `ep-crr`'s probe read the mutated fit at -0.16
   against a margin of 0.405); `ep-crr`'s intercept-only rescue is kept as a second rescue.
 
