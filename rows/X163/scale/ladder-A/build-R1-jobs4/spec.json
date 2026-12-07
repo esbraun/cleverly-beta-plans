@@ -1,0 +1,26 @@
+{
+ "repeats": 3,
+ "n_jobs": 4,
+ "blas_threads": 1,
+ "catboost_threads": 1,
+ "thread_limit": "default",
+ "seed": 0,
+ "wall_budget_s": 18000,
+ "memory_budget_bytes": 13958643712,
+ "max_memory_bytes": null,
+ "plan": true,
+ "poll_seconds": 0.2,
+ "learner": "L1",
+ "route_options": {},
+ "cell_id": "build-R1-jobs4",
+ "group": "threads",
+ "route": "../../rows/X163/probes/ltmle_route.py:build",
+ "data": {
+  "family": "longitudinal",
+  "categorical": "codes",
+  "n": 100000,
+  "p": 100
+ },
+ "warm_limit_s": 1800,
+ "harness_root": "/home/user/cleverly-beta-plans/external-review/library-audit-2026-12-06"
+}

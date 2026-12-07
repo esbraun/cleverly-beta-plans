@@ -75,11 +75,20 @@ Exact checks hold to numerical tolerance; asymptotic ones use the plan's smoke a
 
 ## C6 Scale
 
-Pending X145's harness. Cells to run: R0 and R1 at 20 intervals on `TimeToEvent` iterated mean and
-hazard one step, one and two causes; pooled hazard stacks (`hazard_pooling="pooled"`); the n and p
-ladders; `planned_fits` against counted calls (already exact at small n, p07); the memory guard's
-prediction against measured peak; `SurvivalDRTMLE` at R0 (its guard is off by design). Evidence goes to
-`rows/X137/audit-evidence-X168.md`.
+L0 ladders and pooled cells done in-thread; CatBoost cells (R1, R2, threads, default) are with a
+runner. Tables: [scale/L0-results.md](scale/L0-results.md); evidence for X137:
+[audit-evidence-X168.md](../X137/audit-evidence-X168.md).
+
+| item | verdict |
+| --- | --- |
+| R0 at 20 intervals, iterated mean and hazard one step | done: overhead 171.6 s and 169.9 s with L0; peak above data 13.0 and 14.5 designs: X168-F5 |
+| n and p ladders | overhead exponent in n 1.20 and 1.12, in p 0.89 and 0.29 (under 1.3 and 1.5); memory: X168-F5 (about 8.5 and 11.4 GB above data extrapolated at 1M x 100) |
+| pooled hazard stacks | 7.08 GiB (iterated mean) and 9.80 GiB (hazard) at R0, over 3 GB: X168-F5 |
+| `planned_fits` against counted calls | pass: equal on every cell (1,200, 400, 1,020, 30) |
+| memory guard's prediction against measured peak | node-wise 1.03 and 0.52 of the prediction; pooled 5.1 and 3.2, the prediction ignores pooling: X168-F6 |
+| R1, R2 (CatBoost), threads, default; overhead against half the R1 learner time | pending: runner (`brief-scale-R1.md`) |
+| two causes at scale | n/a: the harness family has one cause; two causes are checked exactly at small n (p05, p09, p12) |
+| `SurvivalDRTMLE` at R0 | pending: runner follow-up (its guard is off by design) |
 
 ## C7 API consistency
 
