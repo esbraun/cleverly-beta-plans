@@ -236,17 +236,30 @@ tooling"). No recorded values are committed.
   0.9 x the at-risk share of one stack cross-fitted) beside the node-wise peak.
 - **Known residuals.** Each is recorded in X168-F5's disposition. F5 closes only when (a) is
   fixed or judged by part 2 and (b) and (c) are met (TRACKER fix table 9d).
-  1. *The p = 20 rung, deferred to part 2.* Its peak is the n x T part that does not grow with p.
-     On iterated mean that is the per-node records each `RegimenFit` keeps (initial, targeted,
-     pseudo-outcome, regression target, clever covariate per node, regimen and horizon), which
-     `result.fits[...].steps` exposes and the validation and learner-assessment tools read; on
-     hazard it is the walk's `(n, T, L, J)` states and their temporaries, which C shrinks but
-     does not remove. At 100k x 20 one design is 16.8 MB, so 40 such n-vectors per node already
-     pass 8 designs. Before the implementation review `peak3.py` runs at 30k x 20 on both models
-     at the branch head, and the measured components of (a) per model are written here. X137
-     part 2 ("per-node result records and the walk's flat n x T set at narrow p") assesses
-     which records a result must keep whole and which it can keep once where several fits hold
-     equal arrays, which is analysis-preserving work deferred, not ruled out; the audit's
+  1. *The flat n x T set, deferred to part 2.* After A to C the node-wise peak is made of arrays
+     that scale with n x T and not with p. Measured with `peak3.py` at 30k x 20 and 30k x 100 at
+     the branch head (3b9fc051): the same set at both widths, so it is 48.6 designs at p = 20 and
+     10.1 at p = 100 on iterated mean, 56.4 and 11.7 on hazard. The harness R0 cells (100k x 100)
+     agree: iterated mean 11.3 designs after (11.2 before), hazard 11.2 (14.6 before). So the
+     node-wise R0 cells and every p = 20 cell stay over the 8-design line, and the 1M x 100
+     extrapolation is about 9 GB. Components, in n-vectors of 30k (one design at p = 100 is 101):
+     - iterated mean (about 1,000 n-vectors): the per-node records each `RegimenFit` keeps,
+       stitched initial and regression targets (`sequential.py:5822-5823`, 200), pseudo-outcomes
+       (`4657`, 100), bounded clips (`utils/bounds.py:74`, 100), cumulative products (`535`,
+       80), out-of-fold predictions (`_nuisance.py:1538`, 57), node scores (`fluctuation/
+       _score.py:120`, 34), mechanism records (`sequential.py:4159`, `1545`, 78); and the
+       multiplier bootstrap's working blocks (`inference/multiplier.py:680`, `518`, 204), which
+       are fixed-size blocks and shrink in designs as n grows;
+     - hazard (about 1,180 n-vectors): the walk's `HazardState` arrays and temporaries
+       (`hazard.py:1052`, `1053`, `1059`, `1060`, `1074`, `1081`, `1137`, `2929`, about 600),
+       out-of-fold predictions (95), mechanism records (76), cumulative products (80), and the
+       per-node hazard inputs (`hazard.py:1306`, `1457`, `1804`, `estimator.py:1584`, about
+       160).
+     `result.fits[...].steps` exposes the records and the validation and learner-assessment
+     tools read them. X137 part 2 ("per-node result records and the walk's flat n x T set")
+     assesses which records a result must keep whole, which it can keep once where several fits
+     hold equal arrays, and how many walk states must be live at once; that is
+     analysis-preserving work deferred to part 2, not ruled out. The audit's node-wise R0 and
      p = 20 cells then judge it.
   2. *Pooled at 1M, cross-fitted: the learner's training matrix.* M_train is 8 bytes x (w + 1)
      x the at-risk stacked rows of the largest training fold: about 9 GB at 1M x 100 with 20

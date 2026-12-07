@@ -243,6 +243,6 @@ measurement on both models (new finding 7). With findings 1 and 7 remedied, (a) 
 | 4 minor: pooled bound | Per-(model, folds) bounds 0.5, 0.4, 0.8, 0.6 stacks; the `rows(None)`-through-`vstack` revert is a second control (1.18 and 1.40 on one fold breach). |
 | 5 minor: mypy | `RowSource` protocol and `Design` cover `StackedRows`; `fit_on_rows` and `cross_fit_predictions` take `Design`; `order` is `Literal["C", "F"]`. mypy clean on the four modules. |
 | 6 minor: rollback | Section 5 describes rollback as a reverting patch per part, by file. |
-| 7 minor: residual (a) | Reworded as deferred to part 2, naming the hazard walk's flat set beside the iterated-mean records; the 30k x 20 `peak3.py` attribution on both models runs before the implementation review and its components go into section 5. |
+| 7 minor: residual (a) | Reworded as deferred to part 2. `peak3.py` at 30k x 20 and 30k x 100 on both models at 3b9fc051: the flat n x T set is the whole node-wise peak (48.6 and 10.1 designs on iterated mean, 56.4 and 11.7 on hazard), so it also keeps the node-wise R0 cells over 8 designs. Its components per model are in section 5. |
 | 8 nit | Time pilot is three pairs; section 0's pooled hazard row is filled (9.82 GB, 121.5 designs); the `HazardState` stride witness runs non-C logits. |
 | Ruling on the amendment | README section 4 amended in this plans PR. Only X168-F5 and F6 judged pooled fits; both are re-marked in the evidence file. X172-F2's "pooled" is unrelated. |

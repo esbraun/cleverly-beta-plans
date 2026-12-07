@@ -30,7 +30,8 @@ are extrapolations from small single-thread benchmarks or source arithmetic, as 
 - Part 1 (X168-F5, survival fit memory): `plan-survival-memory.md`. Pooled stacks by index, one
   shared history copy, the hazard walk's working set, and the guard's pooled stack count.
 - Part 2 (F5 residuals (a) and (c)): per-node result records and the hazard walk's flat
-  n x T set at narrow p (the p = 20 rung), and row-blocked single-fold pooled prediction, shipped
+  n x T set, which after part 1 is the whole node-wise peak (about 11 designs at 100k x 100, 49
+  to 56 at p = 20), and row-blocked single-fold pooled prediction, shipped
   only if a same-environment A/B on the shipped learners is bit-identical.
 - Later: LTMLE histories at R = 8, sequential baselines, g-formula, panel ingestion, Deep LTMLE.
 
