@@ -469,3 +469,15 @@ The three listed items are the right ones. Decision 1 now also covers the domina
 the LTMLE floors, and R3-6 asks that its wording be accurate. Nothing new needs his decision,
 unless R3-1's regeneration scope (plain V3a chosen) proves large. Then the plain-V3a regeneration
 is a cost to put to him.
+
+### Remediation (plan rev 3.1, 2026-12-07)
+
+| id | adopted or rejected | section changed | reason |
+| --- | --- | --- | --- |
+| R3-1 | adopted | 3, 4 (rules 1 and 4), 7, 8 (G0, G4) | V3t, "V3a where Ktest rejects, else V3", is declared and placed ahead of V3a in the tie order. Section 3 states the regeneration scope if plain V3a were chosen: every clustered study with row-level treatment, floor studies included, sized by section 9's inventory and put to Eric as a cost. The pilot gained a row, so `cand3.py` was re-run: V3tc/Ktest has 0 unsafe cells, score 25 and label agreement 0.999, the same as V3ac/Ktest. Earlier candidates reproduce bit for bit |
+| R3-2 | adopted | 3 ("Estimand families"), 7, 10 | arms and `I` stated for binary point, `att`/`atc` (centring mass), multi-arm (J x L chi-square), continuous exposure (K0, V3), LTMLE (follow indicator per node, V3 fallback) and MSM, structural and blip fits (K0, V3). The guard for one cluster carrying a whole arm: the arm count withholds the estimate before V3a is evaluated, tested |
+| R3-3 | adopted | 8 (G1), 10, 12 | fewlarge `re+` publishes with its coverage ("covers about 0.93", the df not the SE is short), never under the conservative wording. The library-fit risk is stated (0.96 at a true 0.930, about 0.6 at 0.922). A red reading goes to diagnosis, never to a rerun |
+| R3-4 | adopted | 4 (rules 2 and 3) | rule 2(a) reads only cells run at R >= 4,000. Cells at 2,000 go to rule 2(b), and rule 3 counts them by 2(b) plus a point SE ratio in [0.96, 1.09] |
+| R3-5 | adopted | 4 (laws, cells) | `cvp` cell (12 clusters of 15 rows, cluster logit offset SD 1). The label share against today's is reported. It is not a rule 1 cell. 57 cells; cost +0.1 core-hours |
+| R3-6 | adopted | 2 (E5), Decisions for Eric 1 | the dominance condition is described as labelling, not a coverage fix, at low floors (giant0.5 over-covers at 1.22). Its grounds are (E3) and honest labelling. Decision 1 separates the safety part (few treated clusters) from the labelling part |
+| R3-7 | adopted | 4 (cost) | the 3x LTMLE/JK1 rate is marked unmeasured. The smoke measures it ("Measure throughput") and the brief restates the cost |

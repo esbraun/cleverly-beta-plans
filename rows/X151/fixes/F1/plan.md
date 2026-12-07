@@ -1,6 +1,6 @@
 # X151-F1 fix plan: clustered inference that sees how the cluster mass is spread
 
-Rev 3, 2026-12-07. Finding [X151-F1](../../../../external-review/library-audit-2026-12-06/findings/X151-F1.md)
+Rev 3.1, 2026-12-07. Finding [X151-F1](../../../../external-review/library-audit-2026-12-06/findings/X151-F1.md)
 (blocker, fix table 1b). Evidence: study S1 (`rows/X151/studies/S1-cluster-mass/result.md`).
 Sources: [sources-1.md](../../sources-1.md) and the extracted texts in `/tmp/claude-0/papers/`
 (line numbers are those files' lines). Pilot: the oracle-curve screens in `screen/` (numpy only,
@@ -95,7 +95,11 @@ clusters, `v_g = Var(A_g)`, `V = sum v_g` and variance shares `t_g = v_g / V`:
   `sum w^2`) `I` is a function of the design alone; it is 1 at equal masses. One cluster of share
   `s` among singletons gives `I^2 = s/(1-s) + 1 - s`, so `I <= 1.07` exactly when `s <= 0.315`.
   The floors alone do not bound the share: `K0 >= f` gives only `s_max <= f^(-1/2)`, 0.5 at the
-  cross-fitted LTMLE floor of 4.
+  cross-fitted LTMLE floor of 4. The condition is not a coverage fix for the fits it withholds at
+  low floors: giant0.5 at the floor 4 over-covers (0.999 at SE ratio 1.22), its interval is
+  unchanged, and only its label moves. The argument is (E3): under within-cluster correlation a
+  dominant cluster's own variance is seen through one draw, which the oracle's normal law cannot
+  show; and a `supported` label on an interval about 22% wider than the truth misstates it.
 - **Conventions, labelled as such in code and docs.** (i) Comparing `floor(K + 0.5)` with floors
   measured on counts at equal sizes: no source gives a finite `G*` threshold with a theorem (CSS's
   10 for `G*_A` and DMN's 30 are simulation readings). (ii) `t(K - 2)`: Nugent et al.'s `J - 2`
@@ -120,9 +124,18 @@ No new limit theorem is needed and no remainder changes (the linear-remainder ch
 | V2 | CV2: `sum S_hat_g^2 / (1 - s_g)` | unbiased under independent rows with `t = s` |
 | V3 | CV3: `(J-1)/J sum (S_hat_g / (1 - s_g))^2` | jackknife of the linearised ratio; conservative under independence; MNW's recommendation |
 | V3a | (E2)'s arm form: each arm's residual terms by `1/(1 - s_ag)`, the plug-in term by `1/(1 - s_g)` | exact for Hajek arm means; V3 under cluster-level assignment |
+| V3t | V3a where Ktest's test rejects (assignment varies by cluster), else V3 | V3, so today's, at equal sizes with row-level assignment; V3a where the arm leverage matters (`mix6`, `ctk`) |
+
+V3a moves the variance at row-level equal-size designs: V3a/V0 is 1.001 at equal100 and equal40,
+and at floor10 (10 rows) a median of 1.017 with a 5-95% range of 0.988 to 1.069 per replicate.
+If plain V3a were chosen, every clustered study with row-level treatment would move, the
+few-cluster floor studies included; section 9's inventory would size that regeneration and it
+would go to Eric as a cost. V3t avoids it and is declared ahead of V3a.
 
 Each variance is a candidate with and without the **dominance condition** (suffix `c`):
 `supported` also requires `I <= 1.07` ((E5)); a fit that fails it reads `few_cluster_plugin`.
+V3a and V3t are computed only after the arm counts: when one cluster carries a whole arm
+(`s_ag = 1`), the arm count is 1, the estimate is withheld (`K < 3`), and V3a is never evaluated.
 
 **Variance-share proxies `gamma_g`** for the count (`m_g` the cluster's weight mass,
 `q_g = sum w_i^2` over the cluster):
@@ -139,10 +152,26 @@ Each variance is a candidate with and without the **dominance condition** (suffi
 | Ktest | Karm where a chi-square test of equal arm shares across the clusters of two or more rows rejects at 0.001 (or fewer than two such clusters exist), else K0 | arm count only where assignment varies by cluster |
 
 **Count forms:** CSS (`(sum gamma)^2 / sum gamma^2`) for every proxy; IK (`df_S + 1` from (E4), with
-the variance's `a_g`) for K0, Krho and KA. 4 variances (V1 to V3a) x 2 conditions x 11 counts = 88
-candidates, plus V0 with the raw `J`. `att` concentration (propensity 0.8 in one giant, 0.1
+the variance's `a_g`) for K0, Krho and KA. 5 variances (V1 to V3t) x 2 conditions x 11 counts =
+110 candidates, plus V0 with the raw `J`. `att` concentration (propensity 0.8 in one giant, 0.1
 elsewhere) is seen by Karm, KP and Ktest; every cluster carries treated mass, so Kcarry and Kclus do
 not see it, and D1's `att` cell decides.
+
+**Estimand families.** The arm-aware parts are defined per family; where a family has no arms
+they fall back to K0, V3 and `I` on the estimate's centring mass. Fallbacks are conventions,
+labelled in the docs.
+
+| family | arms for Ktest, Karm, V3a | `I` uses |
+| --- | --- | --- |
+| binary point (ATE, arm means, `ey_obs`) | the two treatment arms | the total weight share |
+| `att`, `atc` | the two treatment arms | the centring mass: treated weights for `att`, the reference arm's for `atc` |
+| multi-arm (`arms3_*`) | each treatment level; Ktest's chi-square on the J x L table of level shares | the total weight share |
+| continuous exposure (effect curves, shift, IPSI) | none: K0 and V3 | the total weight share |
+| LTMLE | the regime's follow indicator at each node; Ktest and Karm take the smallest count over nodes; V3a falls back to V3 | subject weights |
+| MSM, structural, blip | none: K0 and V3 with total-weight leverage (convention (iv)) | the total weight share |
+
+Continuous exposures concentrated in a few clusters are therefore not seen by the count; the docs
+say so.
 
 **Pilot** (`cand3.py`, R = 4,000 per cell, 46 cells over section 4's designs at curve ICC 0 to 0.25,
 with `ltmle5` and giant0.5 at the floor 4). By `rank3.py`, a cell is unsafe when at least 100
@@ -165,9 +194,11 @@ at floor9, floor10, equal40 and equal100.
 | V3ac, Kcarry | 0 | 26 | 0.986 | a 10-row cluster with no treated row takes J = 9 below the floor |
 | V3ac, Kclus | 0 | 24 | 1.000 | none flagged; mix6 reads `K` = 100 at 0.929 |
 | V3ac, Ktest | 0 | 25 | 0.999 | none |
+| V3tc, Ktest | 0 | 25 | 0.999 | none |
 
 The variance carries the safety under correlation, V3a the mixed-treatment design, an arm count
-the few-treated designs, and the condition the dominant cluster at low floors. Under V3ac/Ktest:
+the few-treated designs, and the condition the dominant cluster at low floors. Under V3ac/Ktest
+(V3tc/Ktest reads the same outside row-level designs):
 floor9 covers 0.954 (SE ratio 0.995), floor10 0.953 (1.011), slack10 0.958 (1.016) and 0.947 at
 ICC 0.1 (0.988), mix6 reads `K` 10.8 at 0.957 (1.052), `ltmle5` at the floor 4 0.974 (1.013) and
 0.973 at ICC 0.2 (1.002); giant0.5 is withheld at every floor; giant0.3 reads 1.057 and fewlarge
@@ -175,7 +206,9 @@ ICC 0.1 (0.988), mix6 reads `K` 10.8 at 0.957 (1.052), `ltmle5` at the floor 4 0
 in 77%, uniform 2-18 at J = 10 in 31% (coverage 0.962 there). The thinnest margin is fewlarge at a
 curve ICC of 0.1 to 0.3 (0.933 to 0.935, `edge.py`). Noise bounds on the other arm-aware options:
 KP rounds below `J` in 10% to 21% of draws at 10 rows per cluster and J = 9 to 20 (`noise2.py`), an
-un-debiased arm count in 32% to 100% at 4 to 20 rows (`noise.py`). D1 decides on library fits.
+un-debiased arm count in 32% to 100% at 4 to 20 rows (`noise.py`). V3tc with Ktest differs from
+V3ac only at row-level designs, where it is today's variance: floor9 0.952 (0.983), floor10 0.950
+(1.000), elsewhere as above. D1 decides on library fits.
 
 ## 4. Selection: development study D1
 
@@ -192,7 +225,10 @@ so the ATE and EY1 curves' ICC lies in [0.2, 0.3]; `ct`, treatment per cluster w
 confounder `V_g` in W and the outcome random intercept (ATE curve ICC about 0.1); `ct+`, `ct` with
 the `re+` intercept (ICC 0.2 to 0.3); `ctk`, exactly `k` treated clusters by complete cluster
 randomisation; `cv`, row-level treatment with a cluster-level confounder (CSS l.120-123); `mix6`,
-propensity 0.9 in 6 of 100 clusters and 0.02 elsewhere; weighted variants: one cluster weighted 10
+propensity 0.9 in 6 of 100 clusters and 0.02 elsewhere; `cvp`, row-level treatment whose
+propensity has a cluster logit offset of SD 1, where Ktest rejects and Karm's noise reaches the
+label (its label share against today's is reported; it is not a rule 1 cell, since today's label
+there may itself be optimistic); weighted variants: one cluster weighted 10
 among 100 equal ones, and weights `1/N_j` (the cluster-average mean, inference.md l.494).
 
 **Designs.** S1's fixed vectors (giant 0.1 to 0.9, fewlarge, tenlarge, equal100, equal201);
@@ -205,10 +241,11 @@ elsewhere. LTMLE cross-fitted on two nodes (the `few-cluster-floor-cross-fitted-
 4) at giant0.5, lognormal J = 30 and `ltmle5`. JK1 replicate weights with PSU = cluster at giant0.5
 (one PSU of 1,000 and 40 of 25) and lognormal J = 60.
 
-**Cells (56).** `iid` on the 12 fixed point designs, the 8 random ones and `mix6` (21); `re` on
+**Cells (57).** `iid` on the 12 fixed point designs, the 8 random ones and `mix6` (21); `re` on
 giant0.3, giant0.5, fewlarge, tenlarge, equal100, lognormal J = 30, geometric J = 50 (7); `re+` on
 fewlarge and giant0.3 (2); `ct` on equal100, equal40, fewlarge, lognormal J = 30, geometric J = 50
-(5); `ct+` on fewlarge, giant0.3, lognormal J = 30 (3); `cv` on equal100 and fewlarge (2); `ctk`
+(5); `ct+` on fewlarge, giant0.3, lognormal J = 30 (3); `cv` on equal100 and fewlarge, and `cvp`
+on 12 clusters of 15 rows (3); `ctk`
 (4); weighted `iid` (2) and `re` (1); `att` concentration (1); LTMLE `iid` and `re` at giant0.5 and
 lognormal J = 30, `ltmle5` `iid` and `re+` (6); JK1 `iid` (2). Estimands per fit: ATE, EY1, EY0,
 and ATT on the `ct`, `ctk`, `mix6` and `att` cells, each read as its own cell.
@@ -232,21 +269,25 @@ commit.
 1. **Equal-mass specificity (hard).** In every equal-size cell with row-level treatment (equal100
    `iid`, `re` and `cv`; equal201; the floor cells) the label equals today's in at least 99% of
    replicates, the threshold of G0 and G3. V0 to V3 equal today's variance to 1e-12 in every
-   replicate (V3a does under cluster-level assignment; at row-level assignment it differs through
-   the arm shares, and rule 2 reads it).
-2. **Calibration and safety (hard), the registered tests.** (a) Every cell the candidate supports
-   in at least 95% of replicates at a fixed size passes G1 (section 8) at its R: either reading,
-   the anti-conservative side on the full band (lower end at least 0.93), and the coverage floor.
-   (b) Every other cell with at least 100 supported replicates has a coverage upper bound (exact
-   99% Clopper-Pearson) of at least 0.935 and an SE-ratio interval (section 8's `z` reading for
-   random sizes) reaching 0.93. At R = 2,000, (b) flags a true coverage of 0.91 with probability
-   0.95, 0.92 with 0.51 and 0.935 with 0.005.
+   replicate, and V3t in every replicate where Ktest's test does not reject (V3a does under
+   cluster-level assignment; at row-level assignment it differs through the arm shares, and
+   rule 2 reads it).
+2. **Calibration and safety (hard), the registered tests.** (a) Every cell run at R = 4,000 or
+   more that the candidate supports in at least 95% of replicates passes G1 (section 8): either
+   reading, the anti-conservative side on the full band (lower end at least 0.93), and the coverage
+   floor. (b) Every other cell with at least 100 supported replicates, including fixed-size cells
+   run at R = 2,000 (where G1 would fail a calibrated cell about 10% of the time and so favour the
+   pilot's leader), has a coverage upper bound (exact 99% Clopper-Pearson) of at least 0.935 and an
+   SE-ratio interval (section 8's `z` reading for random sizes) reaching 0.93. At R = 2,000, (b)
+   flags a true coverage of 0.91 with probability 0.95, 0.92 with 0.51 and 0.935 with 0.005.
 3. **Specificity score (maximise).** The number of estimand cells the candidate supports in at
-   least 95% of replicates that pass G1. Differences of 2 or fewer are ties: at these R a calibrated
+   least 95% of replicates that pass G1 (at R = 4,000) or rule 2(b) with a point SE ratio in
+   [0.96, 1.09] (at R = 2,000). Differences of 2 or fewer are ties: at these R a calibrated
    cell's reading is noisy at that scale.
 4. **Ties.** The smaller median supported interval width, in units of each cell's Monte Carlo SD;
    then design-only counts (K0, KA, Kcarry, Kclus, Ktest, Karm) before `rho_hat` before plug-in
-   (CSS l.548-555); the IK form before CSS; V3a before V3 before V2 before V1 (MNW l.1546-1549);
+   (CSS l.548-555); the IK form before CSS; V3t before V3a before V3 before V2 before V1 (MNW
+   l.1546-1549);
    without the condition before with it.
 
 A candidate as good as the pilot's leader fails rule 2(a) by chance with probability about 0.02
@@ -255,8 +296,10 @@ A candidate as good as the pilot's leader fails rule 2(a) by chance with probabi
 chosen candidate, its D1 table and section 8's derived R go into plan rev 4, which a narrow repeat
 review reads before implementation.
 
-**Cost.** 146,000 point fits at S1's rate (0.22 core-seconds each, 8.9 core-hours) and 20,000
-LTMLE and JK1 fits at three times that (3.7): about 13 core-hours, on a runner.
+**Cost.** 148,000 point fits at S1's rate (0.22 core-seconds each, 9.0 core-hours) and 20,000
+LTMLE and JK1 fits at an assumed three times that (3.7): about 13 core-hours, on a runner. The
+three times is unmeasured; the smoke run measures the LTMLE and JK1 throughput (studies.md,
+"Measure throughput") and the brief restates the cost.
 
 ## 5. Code
 
@@ -343,8 +386,11 @@ Each witness has a term that is nonzero at unequal masses (CLAUDE.md "Scientific
   trace for V3 under `t` = the `sum w^2` shares.
 - V3 equals the brute-force delete-one-cluster jackknife of `sum w D / sum c` (eq. 18) to 1e-12 at
   sizes 1 to 6, weighted, with `att` centring; V3a equals the brute-force jackknife of a difference
-  of weighted Hajek arm means; V1 and V2 by formula; V0 to V3 equal today's at equal masses with
-  unequal weights inside clusters, also on a curve that does not sum to zero (the re-centring).
+  of weighted Hajek arm means; V1 and V2 by formula; V0 to V3, and V3t where the test does not
+  reject, equal today's at equal masses with unequal weights inside clusters, also on a curve that
+  does not sum to zero (the re-centring). A design where one cluster carries a whole arm withholds
+  without evaluating V3a (no division by zero); each estimand family of section 3 takes its
+  declared arms or fallback.
 - The Satterthwaite closed form equals the `J x J` matrix computation on random small designs.
 - `K == J` at equal masses (K0, Krho, KA); S1's designs by hand (giant0.5 4.0, fewlarge 10.9,
   tenlarge 36.4); the B2 design (100 clusters of 100, one weighted 10) at 3.9 for K0; the strata
@@ -369,7 +415,8 @@ the pilot gives the leading candidate; the declaration fixes them from D1.
 
 - **G0 controls.** In the equal-size cells with row-level treatment the label equals the pre-fix
   label in at least 99% of replicates and every reading passes G1; V0 to V3 equal the pre-fix
-  variance to 1e-12 in every replicate (V3a under cluster-level assignment). Read by code.
+  variance to 1e-12 in every replicate (V3t where Ktest's test does not reject; V3a under
+  cluster-level assignment). Read by code.
 - **G1 calibration.** A calibration reading is an estimand of a fixed-size cell supported by design,
   read over all replicates, or of a random-size cell supported in at least half its replicates, read
   over its supported replicates. Its SE ratio is `sqrt(mean se^2) / sd(estimate)` at a fixed size.
@@ -385,6 +432,15 @@ the pilot gives the leading candidate; the declaration fixes them from D1.
   - a finite-sample red as studies.md defines it (reported with an owner row; no defect).
 
   Anything else is red. The anti-conservative side keeps the full band (lower end at least 0.93).
+
+  fewlarge `re+` is read by the same test but published differently. The pilot leader covers 0.933
+  to 0.935 there at SE ratio 1.03 to 1.05: the SE is not short, the df is (K0 = 10.9 gives
+  `t(8.9)`, while the correlated design behaves like about 4 clusters; convention (i) and K0's
+  optimism, (E4)). Even when the SE-ratio rule reads it as conservative, the row publishes with its
+  coverage, "covers about 0.93: few large clusters with strong within-cluster correlation", never
+  under the conservative wording. Library fits may lose a little more (S1's library fewlarge covered
+  0.920 against the oracle's 0.926): at a true 0.930 R = 12,000 passes the coverage floor with
+  about 0.96, at 0.922 with about 0.6. A red reading there goes to diagnosis, never to a rerun.
 - **G2 concentration, per floor family.** At the point floors (8 and 9; arm means and ATT 15),
   giant0.5, giant0.7, giant0.9, `att` concentration, `ctk` with k = 4 and 6, `ct+` on fewlarge and
   giant0.3, and the weighted-10 design are not `supported` in at least 99% of replicates. At the
@@ -405,7 +461,7 @@ the pilot gives the leading candidate; the declaration fixes them from D1.
   | --- | --- | --- | --- | --- |
   | raw `J` for `K` | fewlarge `re+`, ATE | `supported` (normal reference), coverage 0.877 | 12,000 | 1.00 (1.00 at 1,000) |
   | total for arm mass | `ctk` k = 4 of 40, ATE | `supported` (K0 = 40), coverage 0.903 | 2,000 | 1.00 (0.87 at 1,000) |
-  | V0 for V3a | fewlarge `re+`, ATE | coverage 0.879, SE ratio 0.879 | 12,000 | 1.00 |
+  | V0 for the chosen variance | fewlarge `re+`, ATE | coverage 0.879, SE ratio 0.879 | 12,000 | 1.00 |
   | no condition | giant0.5 LTMLE, floor 4 | `supported`, SE ratio 1.22 | 1,000 | 1.00 |
   | `sum w` for `sum w^2` | none | weighted-10 at ICC 0.05: coverage 0.947, SE ratio 0.989 | | unit witness only |
 
@@ -467,10 +523,12 @@ section 2 and the consequences of section 1) and "Few clusters"; `natural-extens
 row (g) (Hansen and Lee Assumptions 1 and 2, CSS, MNW; the bounded-size condition is checked through
 `K` and `I`); `replicate-weights.md` "Conditions"; `cv-tmle.md` (fold df); `longitudinal-tmle.md`
 "Clusters"; `data-design.md` (one sentence); `scope-and-refusals.md` (section 5's texts); whatever
-`python -m tests.docs_impact` lists. No plot, refutation, validation or sensitivity operation
-changes its code path: each reads the estimate's interval, label and reference, which change, and
-bands refuse at `floor(K + 0.5) < 40`. No new kind for the capability sweep or the plot result
-matrix.
+`python -m tests.docs_impact` lists. "Unequal cluster sizes" states that few-large-cluster designs
+with strong within-cluster correlation cover about 0.93 under the rule (the fewlarge `re+` row),
+and that a continuous exposure concentrated in a few clusters is not seen by `K`. No plot,
+refutation, validation or sensitivity operation changes its code path: each reads the estimate's
+interval, label and reference, which change, and bands refuse at `floor(K + 0.5) < 40`. No new
+kind for the capability sweep or the plot result matrix.
 
 ## 11. Steps
 
@@ -491,9 +549,10 @@ matrix.
 1. `att` concentration: if D1 selects Kclus or Kcarry, which do not see it, G2's `att` clause fails
    in D1's table already, and rule 2 drops that candidate unless its supported coverage passes.
    No extra rule is needed; the D1 table shows which.
-2. With V3 or V3a, unequal-mass rows may publish as "conservative by up to about 7%", each with
+2. With V3, V3a or V3t, unequal-mass rows may publish as "conservative by up to about 7%", each with
    a Red-cell owner row: inside studies.md's conservative reading (Eric, 2026-11-29), and a
-   dominant cluster's own variance is unobservable (E3). No new decision.
+   dominant cluster's own variance is unobservable (E3). The fewlarge `re+` row is the exception:
+   it publishes with its coverage of about 0.93 (section 8, G1). No new decision.
 
 ## Decisions for Eric
 
@@ -502,9 +561,13 @@ Three support changes are user-visible. Each follows from the rule rather than f
 1. **Few treated clusters and one dominant cluster lose `supported`.** Fits whose treated (or
    control) rows sit in fewer effective clusters than the floor, and fits with one cluster above
    about 31% of the mass at any floor, read `few_cluster_plugin` (the existing status: the interval
-   is a `t(K - 2)` plug-in), with a text that names the arm count or the share. Today they read
-   `supported` and under-cover (pilot: 0.85 to 0.90 at 4 to 6 treated clusters). Recommendation:
-   adopt.
+   is a `t(K - 2)` plug-in), with a text that names the arm count or the share. The two parts
+   have different grounds. Few treated clusters read `supported` today and under-cover (pilot:
+   0.85 to 0.90 at 4 to 6 treated clusters), so that part is a safety fix. The dominance part is
+   not: at the floor 4 the fits it withholds over-cover (giant0.5: 0.999 at SE ratio 1.22) and
+   keep their interval; only the label moves. Its grounds are (E3), a dominant cluster's own
+   variance seen through one draw under correlation, which an oracle with a normal law cannot
+   show, and honest labelling of an interval about 22% too wide. Recommendation: adopt both.
 2. **Uniform 2-to-18 sizes at J = 9 to 11 lose `supported`** (`K/J` about 0.81; 11 under the default
    floor), which `few-cluster-point-estimands` measured as passing on the raw count; this plan does
    not re-credit that evidence to `K`, which would be a new floor study. Recommendation: accept the

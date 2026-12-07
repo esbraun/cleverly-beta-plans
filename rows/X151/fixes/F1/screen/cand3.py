@@ -124,7 +124,7 @@ def one(design, law, rho, seed):
         var["V3a"] = (J - 1) / J * np.sum((S1 / (1 - sa1) + S0 / (1 - sa0)) ** 2) / n ** 2
     else:
         var["V3a"] = var["V3"]
-    aw = {"V3a": (J - 1) / J / (1 - s) ** 2, "V0": np.full(J, J / (J - 1)), "V1": np.full(J, 1 / c1), "V2": 1 / (1 - s), "V3": (J - 1) / J / (1 - s) ** 2}
+    aw = {"V3t": (J - 1) / J / (1 - s) ** 2, "V3a": (J - 1) / J / (1 - s) ** 2, "V0": np.full(J, J / (J - 1)), "V1": np.full(J, 1 / c1), "V2": 1 / (1 - s), "V3": (J - 1) / J / (1 - s) ** 2}
     # V3 working-model inflation (independent rows, Var(IC_i) proportional to w_i^2)
     infl = np.sqrt((J - 1) / J * np.sum((tq * (1 - 2 * s) + s * s) / (1 - s) ** 2))
     # arm quantities
@@ -167,10 +167,14 @@ def one(design, law, rho, seed):
     else:
         rej = True   # fewer than two multi-row clusters: no test is possible, apply the arm count
     counts["Ktest_css"] = min(K0, arm_kish(True)) if rej else K0
+    # V3t (rev 3.1): V3a where Ktest's test rejects, V3 otherwise (today's variance at equal sizes)
+    var["V3t"] = var["V3a"] if (contrast and rej) else var["V3"]
+    for P in prox:
+        counts[P + "_ik"]["V3t"] = counts[P + "_ik"]["V3"]
     return {"est": est, "J": J, "counts": counts, **var, "infl": infl}
 
 
-CANDS = [("V0", "raw")] + [(V, K) for V in ("V0", "V1", "V2", "V3", "V3c", "V3a", "V3ac") for K in
+CANDS = [("V0", "raw")] + [(V, K) for V in ("V0", "V1", "V2", "V3", "V3c", "V3a", "V3ac", "V3t", "V3tc") for K in
          ("K0_css", "K0_ik", "Krho_css", "Krho_ik", "KA_css", "KP_css", "Kcarry_css", "Kclus_css", "Karm_css", "Ktest_css", "Kmass_css")]
 CANDS += [("V3", "raw"), ("V3c", "raw")]
 
@@ -189,7 +193,7 @@ def read(res, floor):
         k = np.array([kval(r, V, K) for r in res])
         kr = np.floor(k + 0.5)
         sup = kr >= floor
-        if V in ("V3c", "V3ac"):
+        if V in ("V3c", "V3ac", "V3tc"):
             sup &= np.array([r["infl"] for r in res]) <= 1.07
         df = np.where(kr < TREF, np.maximum(k - 2, 1e-9), np.inf)
         crit = np.where(np.isfinite(df), stats.t.ppf(0.975, np.where(np.isfinite(df), df, 1)), stats.norm.ppf(0.975))
