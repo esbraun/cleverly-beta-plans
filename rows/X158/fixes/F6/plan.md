@@ -134,6 +134,24 @@ candidate computed from the same fit: current TMLE, weighted TMLE with the initi
 R = 800 per cell (paired MCSE about 0.004 to 0.01; absolute coverage still read against A1).
 Results go to `pilots/p02/`.
 
+## Pilot 2 reading (`pilots/reading-p02.txt`, 400 fits per cell, A1 seeds from replicate 400)
+
+Fitted density on every cell. "w0" is the weighted TMLE with the initial-`Q` residual.
+
+- **w0 tracks the one-step everywhere**, within one paired MCSE at almost every pair: on the B arm
+  (registered hazard learner) it reads 0.948 and 0.935 at dose 4.0 against the one-step's 0.922;
+  with a misspecified `Q` (eps = O(1)) 0.943 and 0.948 against 0.948 and 0.950, where the current
+  TMLE reads 0.885 and 0.880; on the linear fluctuation 0.917 and 0.920 against the current 0.595
+  and 0.568. The `Q*` residual ("w*") trails w0 by 0.02 to 0.08 at low Kish: the variance choice
+  (initial-`Q` residual) stands.
+- **What is left is the one-step's own shortfall at low node Kish:** pooled over every cell, w0
+  covers 0.914 at node Kish below 35, 0.931 at 35 to 50, 0.913 at 50 to 65 (503 fits), 0.931 at
+  65 to 80, 0.941 at 80 to 120 and 0.943 to 0.953 above. The floor is read from these bands in plan
+  review 2 (pilot 2's alarm n = 4,000 seeds read the one-step at 0.90 to 0.91 where A1's 4,000
+  fits read 0.93, so the floor must be read with A1's absolute levels, not these seeds alone).
+- **V3 (node-integrated variance) over-covers:** 0.95 to 0.99 at dose 4.0 to 4.25 and 0.96 to 0.98
+  at some Kish-175 pairs. It is not adopted; the label answers the low-Kish shortfall.
+
 ## The continuous MSM (X158-F2): decide before F2 registers
 
 F2 part A builds the MSM's node covariate `h phi / g`, the same unbounded structure, and F2's
