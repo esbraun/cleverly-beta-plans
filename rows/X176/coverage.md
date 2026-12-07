@@ -88,7 +88,7 @@ See [rows/X143/audit-evidence-X176.md](../X143/audit-evidence-X176.md).
 | `marginal_bounds`, binary outcome (0.08 s at 100k) | pass |
 | `evalue` (0.06 s at 100k) | pass |
 | `missingness` default grid (1.3 s at 100k) | pass |
-| `tipping_gamma` | F4 (143 s at 100k against a 10 s fit, p02; harness cells in the evidence file) |
+| `tipping_gamma` | F4 (harness R0: warm median 127.7 s against a 10.2 s fit, threshold 60 s) |
 | peak memory (no analysis above 0.1 GB over the fit, except the LP, 2.1 GB per fit) | pass; LP in F2 |
 
 ## C7 API consistency
@@ -111,5 +111,5 @@ See [rows/X143/audit-evidence-X176.md](../X143/audit-evidence-X176.md).
 | `simulated_confounding`, `benchmark`, positivity, truncation, balance | n/a: owned by X175 and X177 |
 | centre at sensitivity zero | pass (Gamma 1, gamma 0) |
 | monotone widening | pass |
-| grid against single calls | P14_RESULT |
+| grid against single calls | pass (exact): p14, marginal bounds grid (1, 1.5, 2, 3) against each Gamma alone, binary and continuous outcomes, and the tilt grid (-1, 0, 0.5, 1, 1.5) against each gamma alone for `ate` and `rr`: every numeric column equal (difference 0) |
 | watch item | at p/n = 0.4 (n = 300, p = 120) the estimated continuous bounds were not nested in Gamma (findings review probe: upper end 0.22, 0.077, 0.099 at Gamma 1, 1.5, 2), within one SE. Estimation noise of the cross-fitted quantile at small n, not a defect of the population bound; no finding |

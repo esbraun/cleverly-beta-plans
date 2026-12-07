@@ -42,6 +42,8 @@ def fit(y, missing, binary, ests):
         kw["missingness"] = "R"
         learners["missingness_learner"] = LogisticRegression()
     study = cleverly.CausalStudy(df, design=cleverly.PointTreatment(**kw))
+    if not binary:
+        learners["q_bounds"] = (float(np.min(y)) - 1, float(np.max(y)) + 1)
     return study.estimate(*ests, random_state=3, **learners)
 
 
@@ -63,7 +65,12 @@ for label, y, binary in (("binary", yb, True), ("continuous", yc, False)):
     diff, cols = compare(whole.to_frame(), [s.to_frame() for s in singles], ["gamma"])
     print(f"marginal {label}: grid vs single max |diff| = {diff:.3g} over {len(cols)} numeric columns")
 
-res = fit(ym, True, True, [cleverly.ATE(), cleverly.RR()])
+from cleverly.estimators import TMLE
+
+df = pd.DataFrame({"W1": w[:, 0], "W2": w[:, 1], "A": a, "Y": ym, "R": obs})
+res = TMLE(outcome_learner=LogisticRegression(), treatment_learner=LogisticRegression(),
+           missingness_learner=LogisticRegression(), random_state=3, estimands=("ate", "rr")).fit(
+    df, outcome="Y", treatment="A", covariates=["W1", "W2"], delta="R").single()
 grid = (-1.0, 0.0, 0.5, 1.0, 1.5)
 for est in ("ate", "rr"):
     whole = sens.missingness_tilt(res, gamma=grid, estimands=[est])
