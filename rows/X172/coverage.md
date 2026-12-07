@@ -74,9 +74,9 @@ instead of re-deriving.
 
 | item | verdict |
 | --- | --- |
-| Per-refit cost against the fit's cost, peak memory and X copies per draw (placebo, noise hstack, subset copy), `planned_refits` against counted fits at R0/R1, `sample_limit` duplicate check (X143 C6, C7) | waiting on X145's harness; evidence goes to `rows/X143/audit-evidence-X172.md` |
+| Per-refit cost against the fit's cost, peak memory and X copies per draw (placebo, noise hstack, subset copy), `planned_refits` against counted fits at R0/R1, `sample_limit` duplicate check (X143 C6, C7) | pass at R0 and on the n ladder: per-refit cost 0.34x to 0.97x the fit, counts equal the plan, at most 3.24 designs above data, n slope 1.00 at the largest rung ([evidence](../X143/audit-evidence-X172.md)); R1 pending the runner |
 | `planned_refits` against counted learner fits at small n, every X172 test, in-sample and cross-fitted, plus a sampled call (P29) | pass: counts equal or within [min_fits, learner_fits] (p03) |
-| Default usability class (R1, 60 refits) | waiting on X145 |
+| Default usability class (R1, 60 refits) | pending the R1 runner (`scale/brief-R1.md`) |
 
 ## C7 API consistency
 
