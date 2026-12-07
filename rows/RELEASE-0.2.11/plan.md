@@ -38,18 +38,18 @@ What does **not** gate the release:
 
 ## 2. Gate status (keep current)
 
-Snapshot 2026-12-07 07:10Z, from TRACKER on plans main fe7e664 and the open PRs.
+Snapshot 2026-12-07 08:30Z, from TRACKER on plans main fe7e664 and the open PRs.
 
 | wave | rows | state |
 | ---: | --- | --- |
-| 0 | X145 | all tools and the full fuzz run merged (#1387, #1389, #1395); only `close-row` left |
-| 1 | X146, X147, X148, X149, X150, X163, X168, X172, X182 | audits filed; fixing. X146 fixes all merged (#1018, 43bc455a; C4/C5 reading left). Merged: X146-F1/F2/F3/F8 (#1006, #1008), X147-F1/F2 (#1007), X147-F3 (#1004), X151-F2 (#1012), X163-F1 (#1014), X163-F4/F6/F7 (#1009). Open PRs: #1005 X149-F1, #1010 X182-F5, #1011 X172-F2, #1013 X147 minors, #1015 X148 minors, #1017 X149 minors, #1018 X146 minors, #1019 X150 minors, #1020 X163 minors, #1021 X168-F6 |
+| 0 | X145 | closed (plans #1416) |
+| 1 | X146, X147, X148, X149, X150, X163, X168, X172, X182 | audits filed; fixing. X146 fixes all merged (#1018, 43bc455a; C4/C5 reading left). X163 fixes all merged (#1014, #1009, #1020; two scale runners left). X148 minors merged (#1015); F7 in #1025. X168's default-learner 100k x 100 survival cell timed out at 5 h (possible finding). Merged: X146-F1/F2/F3/F8 (#1006, #1008), X147-F1/F2 (#1007), X147-F3 (#1004), X151-F2 (#1012), X163-F1 (#1014), X163-F4/F6/F7 (#1009). Open PRs: #1005 X149-F1, #1010 X182-F5, #1011 X172-F2, #1013 X147 minors, #1017 X149 minors, #1019 X150 minors, #1023 X151-F12, #1024 X151-F11, #1025 X148-F7 |
 | 2 | X156, X158, X159, X175, X176, X177, X178, X180, X181 | not started |
 | 3 | X151 (auditing early: F1 blocker open), X152, X153, X154, X155, X157, X160 | X151 auditing; the rest not started |
 | 4 | X161, X162, X164, X165, X170, X173, X179, X183 | not started |
 | 5 | X166, X167, X169, X171, X174 | not started |
 
-Blockers and majors (from the `Severity:` lines in `findings/`, 2026-12-07 07:10Z):
+Blockers and majors (from the `Severity:` lines in `findings/`, 2026-12-07 08:30Z):
 
 | finding | severity | state |
 | --- | --- | --- |
@@ -70,7 +70,7 @@ Blockers and majors (from the `Severity:` lines in `findings/`, 2026-12-07 07:10
 | X163-F4 | major | merged #1009 (b90d68cc) |
 | X168-F4 | major | open, after X163-F4 |
 | X168-F5 | major | handed to X137 (plans #1409) |
-| X168-F6 | major | PR #1021 open |
+| X168-F6 | major | merged #1021 (519ab466) |
 | X172-F1 | major | open |
 | X172-F2 | major | PR #1011 open |
 | X172-F10 | major | open |
