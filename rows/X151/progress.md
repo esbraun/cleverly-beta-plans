@@ -2,14 +2,20 @@
 
 ## Current state
 
-- State (2026-12-07): X151-F2 fix in review-approved PR cleverly-tmle #1012 (branch
-  `claude/x151-f2-replicate-type`), waiting on CI, then admin-merge (merge commit). X151-F1 fix
-  plan rev 3 at `fixes/F1/plan.md` (reviews 1 and 2 with remediation tables); narrow rev-3 check
-  running. A decision card asks Eric to accept three support-label changes (few treated clusters
-  or one dominant cluster lose `supported`; uniform 2-18 sizes at J = 9 to 11 lose it;
-  `simultaneous_bands()` refused below floor(K + 0.5) = 40); working assumption: accept.
-- Next for F1: rev-3 check verdict, then D1 development study (about 13 core-hours: runner brief),
-  then implementation, then the registered `cluster-mass-concentration` study (about 15 core-hours).
+- State (2026-12-07 05:xx Z): X151-F2 fixed and merged (cleverly-tmle #1012). X151-F1: D1 ran
+  (no candidate passed), Fable proposal reviewed, plan rev 5.1 adopted with fixes (plan-review-3),
+  D2 built (61 cells, 207,600 fits) and design-reviewed (d2/design-review-1.md, fixes applied).
+  Runner brief `fixes/F1/d2/brief.md` (commit 5e35eaa3, RUN f66e5f82); two Sonnet runners
+  requested from the coordinator, results on `claude/x151-f1-d2-results-shard1` and `-shard2`.
+- Open decisions: Eric's card on D2's reading rules (a), (b), (c) ("Decisions for Eric" in
+  plan.md); answers go in `fixes/F1/d2/decisions.json` before anyone runs `d2_select.py` on `d2:`
+  units (it refuses until then; run it from the branch head). Eric chose to decide label changes
+  after D2: bring each with measured coverage and widths.
+- Filed: X151-F3 (small-n SE inflation, minor), F4 (clustered ATT, major), F5 (row-sparse arm,
+  blocker, in fix table with F1; coordinator: X151 owns it, note in X146 progress via plans #1410),
+  F6 (conservative variance at 40 clusters, minor).
+- Next for F1: merge D2 shards, record decisions, select, plan rev 6, implementation, registered
+  study.
 - Audit: C3 (p08), C4 (p10, fuzzer at /tmp/audit-X151/fuzz), C5 (p07, fuzzer labels), C6 (R0,
   ladders, `rows/X136/audit-evidence-X151.md` draft: RETIME the 100k/300k rungs of weights and
   two-phase on a quiet machine), C7 (p10), C2 extra (p11: ATT/ATC under case-control and two-phase
@@ -22,7 +28,7 @@
   outcome raw ValueError (check X147-F6); classifier as `phase_one_learner` gives scikit-learn's raw
   error (p01); cross-fitted point estimate moves with `replicates=` + `strata=` though docs say
   "unchanged" (p02, docs); case-control + `cluster=` refusal text says "Two-phase sampling" (p10).
-- Branches: plans `claude/project-thread-04a0pn`; cleverly-tmle `claude/x151-f2-replicate-type`.
+- Branches: plans `claude/project-thread-04a0pn` (PR #1404 open), `claude/project-thread-04a0pn-x146-note` (#1410).
 - Running jobs: none in the background besides reviews. Scratch: /tmp/audit-X151, /tmp/claude-0/x151-s1,
   /tmp/claude-0/x151-f1-plan, /tmp/claude-0/x151-f2.
 - Pinned cleverly-tmle commit: 7fec4e78. Venv: `uv venv --python 3.13 && uv pip install -e ".[dev]" catboost psutil`.
