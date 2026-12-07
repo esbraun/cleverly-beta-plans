@@ -1,0 +1,5 @@
+n=100000 p=100 fit 4.3s rss 648 MB
+plan_only 9.1s: calibration=0; overfit_gap=1; drift=80; swaps=9; history=0
+calibration: 0.0s refits=0 flagged=False rss 1801 MB
+overfit_gap: 1.3s refits=1 flagged=None rss 1801 MB
+history: 9.6s refits=0 flagged=False rss 1804 MB
