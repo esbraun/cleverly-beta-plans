@@ -121,3 +121,15 @@ evidence (generated table). The user guide needs no change. Run `python -m tests
 ## Studies
 
 None move: the guard changes no estimate (`longitudinal-tmle.md` "Memory").
+
+## As run (2026-12-07)
+
+- `IPSI` cannot pool: it refuses a design with one baseline decision, and pooling refuses
+  several decisions, so no `ipsi` cell exists. The fitted design is the 13 cells per family above
+  for `ltmle`, `hazard_one_node` and `sdr`, plus 10 extra cells (plans 3, causes 2, in-sample, and
+  wide in-sample): 49 fitted cells. Six check cells (separable arms, eliminated causes on both
+  models, 50,000 units at 12 nodes and 51 columns on each family).
+- Constants: `c0` 0, `c_stack` 1.068, `c_rows` 7.79. Every fitted cell reads 1.35 to 2.95 times its
+  traced peak with the margin, every check cell 1.45 to 2.09 (`cal/fit.out`).
+- Code: cleverly-tmle branch `claude/project-thread-xf4rn5` (4b03d2a7). Records copied into
+  `tests/diagnostics/x106_j2d_memory/pooled/` (scripts stay here).
