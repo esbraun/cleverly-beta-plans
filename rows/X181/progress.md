@@ -7,7 +7,7 @@
 - Open PRs: none.
 - Running jobs: none.
 - Open decisions: none.
-- Next step: minors PR: implementation review on the branch, docs-impact step, push, open the cleverly-tmle PR, admin-merge on green CI. Then the row closes once F4 is handed to X143 (done: fix table 11b).
+- Next step: cleverly-tmle #1033 (minors F1-F3, F5; implementation review done, remediated in f130bd32) admin-merges on green CI. Then close the row (F4 is in fix table 11b under X143).
 - Scratch: `/tmp/claude-0/x181` (probe outputs; delete when the row's tables are committed).
 
 ## Log
