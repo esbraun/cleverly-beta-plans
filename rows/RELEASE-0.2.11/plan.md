@@ -38,33 +38,33 @@ What does **not** gate the release:
 
 ## 2. Gate status (keep current)
 
-Snapshot 2026-12-07 05:50Z, from TRACKER on plans main fe7e664 and the open PRs.
+Snapshot 2026-12-07 07:10Z, from TRACKER on plans main fe7e664 and the open PRs.
 
 | wave | rows | state |
 | ---: | --- | --- |
-| 0 | X145 | tools merged; fuzzer hardening to merge, then close |
-| 1 | X146, X147, X148, X149, X150, X163, X168, X172, X182 | audits filed; fixing. Merged: X146-F1/F2/F3/F8 (#1006, #1008), X147-F1/F2 (#1007), X147-F3 (#1004), X151-F2 (#1012), X163-F1 (#1014), X163-F4/F6/F7 (#1009). Open PRs: #1005 X149-F1, #1010 X182-F5, #1011 X172-F2, #1013 X147 minors, #1015 X148 minors, #1017 X149 minors, #1018 X146 minors, #1019 X150 minors, #1020 X163 minors, #1021 X168-F6 |
+| 0 | X145 | all tools and the full fuzz run merged (#1387, #1389, #1395); only `close-row` left |
+| 1 | X146, X147, X148, X149, X150, X163, X168, X172, X182 | audits filed; fixing. X146 fixes all merged (#1018, 43bc455a; C4/C5 reading left). Merged: X146-F1/F2/F3/F8 (#1006, #1008), X147-F1/F2 (#1007), X147-F3 (#1004), X151-F2 (#1012), X163-F1 (#1014), X163-F4/F6/F7 (#1009). Open PRs: #1005 X149-F1, #1010 X182-F5, #1011 X172-F2, #1013 X147 minors, #1015 X148 minors, #1017 X149 minors, #1018 X146 minors, #1019 X150 minors, #1020 X163 minors, #1021 X168-F6 |
 | 2 | X156, X158, X159, X175, X176, X177, X178, X180, X181 | not started |
 | 3 | X151 (auditing early: F1 blocker open), X152, X153, X154, X155, X157, X160 | X151 auditing; the rest not started |
 | 4 | X161, X162, X164, X165, X170, X173, X179, X183 | not started |
 | 5 | X166, X167, X169, X171, X174 | not started |
 
-Blockers and majors (from the `Severity:` lines in `findings/`, 2026-12-07 05:50Z):
+Blockers and majors (from the `Severity:` lines in `findings/`, 2026-12-07 07:10Z):
 
 | finding | severity | state |
 | --- | --- | --- |
 | X147-F1 | blocker | merged #1007 |
-| X151-F1 | blocker | open (X151 thread, plan rev 4.1 in plans #1404); X150-F5's alarm is this finding |
+| X151-F1 | blocker | open (X151 thread; D2 shards done, reading next); X150-F5's alarm is this finding |
 | X151-F2 | blocker | merged #1012 |
 | X151-F6 | blocker (raised from minor) | open, X151 |
-| X151-F12 | blocker | open, X151: weighted two-phase reads `supported` with no registered evidence |
+| X151-F12 | blocker | PR #1023 in CI, X151: weighted two-phase reads `supported` with no registered evidence |
 | X182-F5 | blocker | PR #1010 open; added to the fix table with F7 (plans #1412) |
 | X146-F1, F2, F3, F8 | major | merged #1006, #1008 |
 | X146-F9 | major | open, owner X166 |
 | X147-F2 | major | merged #1007 |
 | X147-F3 | major | merged #1004 |
 | X149-F1 | major | PR #1005 open |
-| X151-F11 | major | being fixed, X151: `keep_learners` crash on two-phase, case-control and replicate refits |
+| X151-F11 | major | PR #1024 in CI, X151: `keep_learners` crash on two-phase, case-control and replicate refits |
 | X150-F8 | major | handed to X136 (plan rev 1, plans #1408) |
 | X163-F1 | major | merged #1014 |
 | X163-F4 | major | merged #1009 (b90d68cc) |
