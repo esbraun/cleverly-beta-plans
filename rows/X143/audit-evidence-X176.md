@@ -2,12 +2,12 @@
 
 Audit row X176 (E-value, marginal sensitivity model bounds, missingness tilt and `tipping_gamma`),
 on cleverly-tmle main `4e57880a`, 4 cloud cores, BLAS and OpenMP on one thread. Harness cells
-use the X145 harness with route `rows/X176/probes/scale/sens_route.py` (the base point TMLE fit
+use the X145 harness with route `rows/X143/X176-scale/scale/sens_route.py` (the base point TMLE fit
 runs in the build stage; each timed stage is one call of the free function, since the facade
 caches each call on the result and its warm repeats would time a cache hit). Data: the harness's
 `point` family, binary outcome with about 20% missing (`missing_outcome`), p = 100 (355 encoded
 columns, design 285 MB at n = 100k), L0 learners; warm medians of 3 repeats after a cold call; no
-cell flagged `LOADED`. Ladder rungs come from the single-run probe `rows/X176/probes/p02_scale.py`.
+cell flagged `LOADED`. Ladder rungs come from the single-run probe `rows/X143/X176-scale/p02_scale.py`.
 
 ## Harness cells (R0: n = 100,000, p = 100, L0)
 
@@ -65,4 +65,4 @@ covariates except the continuous bounds' learners, whose cost the LP cells above
   fix, X176's minors PR prices the continuous branch `expensive` in the capability row and the
   docs state its cost and the `quantile_learner=` option.
 - **`tipping_gamma` (X176-F4):** a new chokepoint outside X143's scope, fixed by X176
-  (`rows/X176/fixes/F4/plan.md`: adaptive probe grid and a point-only tilt).
+  (`rows/X143/X176-scale/F4/plan.md`: adaptive probe grid and a point-only tilt).

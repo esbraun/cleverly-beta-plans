@@ -63,7 +63,7 @@ The returned value is unchanged in meaning (smallest |gamma| detected crossing, 
   calling the public tilt) against the new function. Fast tier: 6 seeded laws (binary, 20%
   missing, n = 1,000, GLMs) covering `ate`, `rr`, an arm mean with an explicit null, `arm_gamma`
   with mixed magnitudes, `use_ci` both ways, inside `tests/ci-budget.json`. A one-off 30-law sweep
-  (probe `rows/X176/fixes/F4/equivalence.py`, recorded in the PR body) widens the check without a
+  (probe `rows/X143/X176-scale/F4/equivalence.py`, recorded in the PR body) widens the check without a
   CI cost; the `slow` marker is reserved for notebooks, so it is not a test. Equal within 2e-4, or both `None`. The test
   asserts that at least 2 of the fast cases are non-monotone or have two roots, so the equivalence
   is informative.
@@ -84,7 +84,7 @@ The returned value is unchanged in meaning (smallest |gamma| detected crossing, 
 
 p02 at n = 100,000, p = 100, L0, binary with about 20% missing: `tipping_gamma(estimand="ate")`
 under max(60 s, 0.5 x fit) = 60 s; target under 15 s (about 10x fewer probe evaluations, each
-about 35% cheaper). Rerun the harness cell `rows/X176/probes/scale/specs/R0-tipping.json` and
+about 35% cheaper). Rerun the harness cell `rows/X143/X176-scale/scale/specs/R0-tipping.json` and
 record it in `rows/X143/audit-evidence-X176.md`.
 
 ## Study

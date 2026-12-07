@@ -10,6 +10,7 @@ cleverly-tmle PR merged (UTC).
 
 | completed | row | title | cleverly-tmle PRs | files at |
 | --- | --- | --- | --- | --- |
+| 2026-12-07 | X176 | Sensitivity bounds (adversarial audit, wave 2) | #1039, #1045, #1049, #1061, #1065 | 79d694a |
 | 2026-12-07 | X180 | Plots: result displays (adversarial audit, wave 2) | none | 07b7407 |
 | 2026-12-07 | X146 | Learners, cross-fitting and the user-learner contract (adversarial audit, wave 1) | #1006, #1008, #1018 | 4c4a2cb |
 | 2026-12-07 | X145 | Audit harness, composition fuzzer and support cross-check (adversarial audit, wave 0) | plans #1387, #1389, #1395 | 35c4265 |

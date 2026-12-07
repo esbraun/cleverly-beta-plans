@@ -24,7 +24,7 @@ below take the audit's 100k x 100 evidence per chokepoint (plan section 7).
 | wave | rows |
 | ---: | --- |
 | 1 | X147 study API and data, X148 results and saved artifacts, X149 inference, X150 point TMLE, X163 LTMLE, X168 discrete survival, X172 refutation (row-set and noise), X182 catalog and label cross-check |
-| 2 | X156 MTPs and densities, X158 dose-response and MSM, X159 EP learner, X175 omitted-variable sensitivity, X176 sensitivity bounds, X177 positivity and balance, X178 diagnostics, X180 result plots, X181 diagnostic plots |
+| 2 | X156 MTPs and densities, X158 dose-response and MSM, X159 EP learner, X175 omitted-variable sensitivity, X177 positivity and balance, X178 diagnostics, X180 result plots, X181 diagnostic plots |
 | 3 | X151 sampling designs, X152 estimand extensions, X153 C-TMLE and DR-TMLE, X154 adaptive TMLE, X155 Riesz, X157 incremental, X160 targeting curves and ranking |
 | 4 | X161 learned rules, X162 mediation, X164 SDR, X165 learned regimens and blips, X170 continuous-time survival, X173 generated refutations, X179 nuisance validation tools, X183 datasets |
 | 5 | X166 non-TMLE auxiliaries, X167 Deep LTMLE, X169 survival C-TMLE, X171 continuous-time longitudinal, X174 structural refutations |
@@ -70,9 +70,7 @@ rule holds: no margin, law, budget or cell changes to pass a test.
 | 10 | X172-F10 | major: NCO in the adjustment set prints a rounding-error z (`findings/X172-F10.md`). Owner: X172 | refusal merged | none |
 | 10b | X172-F11 | major: a refute checkpoint keys a frame or series argument by its repr, so a resume can load another request's draws (`findings/X172-F11.md`). Owner: X172 | value-digest key merged with a regression test | none |
 | 11 | X148-F7 | major: clustered fold-evaluated `covariance()`/`contrast()` disagree with the reported variance (`findings/X148-F7.md`). Owner: X148 | #1025 merged | none |
-| 1f | X176-F1 | blocker: marginal-bound limits read licensed at every Gamma; study SH measured 1.5 ([finding](external-review/library-audit-2026-12-06/findings/X176-F1.md)). Owner: X176 | #1039 merged | none |
 | 11b | X181-F4 | major: `balance()` on a fit over time takes 162 s and +3.4 GB at R0, all in `covariate_balance` over time (`findings/X181-F4.md`). Owner: X143 (scope chokepoint); X177 owns the module | X143's exact balance-over-time fix merged, R0 cell under 30 s and 1 GB | none |
-| 11d | X176-F4 | major: `tipping_gamma` 128 s at R0 ([finding](external-review/library-audit-2026-12-06/findings/X176-F4.md)). Owner: X176 | #1061 merged | none |
 
 Not scheduled as fix work: owners whose reading finds no defect and whose interval errs wide or
 already reads experimental or refused. They close only when their study regenerates for another
@@ -182,7 +180,6 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 154 | X173 Refutation: generated-outcome tests (adversarial audit, wave 4) | approved 2026-12-06; scope `rows/X173/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 155 | X174 Refutation: longitudinal and survival structural tests (adversarial audit, wave 5) | approved 2026-12-06; scope `rows/X174/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 156 | X175 Omitted-variable sensitivity and simulated confounding (adversarial audit, wave 2) | auditing (thread "Audit omitted-variable sensitivity (X175)"); scope `rows/X175/scope.md` | none | promises.md (C1), then probes and findings |
-| 157 | X176 Sensitivity bounds (adversarial audit, wave 2) | fixing (thread "Audit sensitivity bounds (X176)"); F1-F11 filed, `rows/X176/progress.md` | X176 thread | merge #1039, #1061, #1065; close |
 | 158 | X177 Positivity, truncation and balance (adversarial audit, wave 2) | auditing (thread "Audit positivity, truncation and balance (X177)"); scope `rows/X177/scope.md` | none | promises.md, then probes |
 | 159 | X178 Diagnostics core (adversarial audit, wave 2) | approved 2026-12-06; scope `rows/X178/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 160 | X179 Nuisance validation tools (adversarial audit, wave 4) | approved 2026-12-06; scope `rows/X179/scope.md` | none | claim in wave order; read the plan, then promises.md |
@@ -226,7 +223,5 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-12-07 09:3x: X177 claimed (thread "Audit positivity, truncation and balance (X177)").
 - 2026-12-07 09:3x: X175 claimed by thread "Audit omitted-variable sensitivity (X175)"; audit started.
 - 2026-12-07 09:3x: X158 claimed (thread "Audit dose-response curves (X158)").
-- 2026-12-07 09:3x: X176 claimed (thread "Audit sensitivity bounds (X176)").
 - 2026-12-07 10:4x: X158-F1 (blocker, T16.dose_identity label) and X158-F2 (major, continuous-dose MSM estimand) filed.
 - 2026-12-07 10:1x: X143 claimed (thread "Cut sensitivity analysis memory (X143)"); first part fixes X175-F2 and X176-F2.
-- 2026-12-07 11:xx: X176 findings filed (F1 blocker, F2-F4 major, F5-F10 minor); fix-table entries X176-F1 to F4; status fixing.

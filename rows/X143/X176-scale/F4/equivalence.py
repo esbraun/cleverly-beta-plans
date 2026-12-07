@@ -5,7 +5,7 @@ under a shared tilt, rr under an opposing direction, the ate under mixed magnitu
 set between the curve's extremes (non-monotone), and the ate interval search. The reference is the
 test-local copy of the cleverly-tmle 4e57880a dense search in tests/unit/test_tipping_search.py.
 Usage (cleverly-tmle F4 worktree on PYTHONPATH, run from its root):
-    python <plans>/rows/X176/fixes/F4/equivalence.py OUT.json
+    python <plans>/rows/X143/X176-scale/F4/equivalence.py OUT.json
 """
 import json, sys, time, warnings
 import numpy as np, pandas as pd
