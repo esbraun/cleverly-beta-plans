@@ -1,7 +1,7 @@
 # X158-F2 study declaration: the continuous-dose MSM on the integral
 
-Rev 4, 2026-12-07 (design reviews 1 and 2 and three hazard pilots folded in). Status: draft for
-study design review 3 (guide/studies.md step 2). Code: cleverly-tmle branch `claude/x158-f2`
+Rev 5, 2026-12-07 (design reviews 1 to 3 and three hazard pilots folded in). Status: draft for
+study design review 4 (guide/studies.md step 2). Code: cleverly-tmle branch `claude/x158-f2`
 (part A, implementation review done and fixed). Study:
 `canonical-stratified-incremental-msm` (`tests/studies/canonical_stratified_incremental_msm.py`,
 `tests/studies/stratified_incremental_msm_properties.py`), law L2 of
@@ -40,11 +40,16 @@ hazard below contains the law's binned density):
 - n = 8,000, R = 3,200: 8 gating cells per link (the licence reads these alone);
 - n = 2,000, R = 2,000: 8 cells per link in `DIAGNOSTIC_ROLE` (`property_verdicts.py:2200`,
   precedent `mtp_density_tails_properties.py:1010`), reported in the row's `limits`, never
-  gating; their `calibration_controls` cells are diagnostic too;
+  gating; their `calibration_controls` cells are diagnostic too: the module re-roles them to
+  `DIAGNOSTIC_ROLE` and scopes the control clauses of `calibration_rule` to role "control", as
+  `mtp_density_tails_properties.py` (about line 1120) does; `calibration_reading_verdicts`
+  selects by suffix, so the n = 2,000 cells also get a reading, which is reported;
 - 4 configurations of one fit per replicate (every cell of a configuration reads that fit);
-- seeds `stream_seed(STUDY, "property_sample", "interval_calibration", "dose_<link>_n<n>", r)`
-  for r = 1,000 to 1,000 + R - 1 (earlier pilots used r = 0 to 149 of this stream; the last
-  pilot used the separate `property_pilot` stream);
+- seeds `stream_seed(STUDY, "property_sample", "interval_calibration", "dose_<link>_n<n>",
+  1,000 + id)` for replicate ids 0 to R - 1 (the ids stay 0 to R - 1, as `indexed_noise` and
+  `_noise_size` require; the offset goes in the `PropertyCell` seed root, as `seed_offset` does in
+  `drtmle_properties.py`). Earlier pilots used indexes 0 to 149 of this stream; the last pilot
+  used the separate `property_pilot` stream;
 - the fit: in sample (`cross_fit=False`), the correct outcome regression `DoseInteraction(link)`
   (`(A, W, V, A V)`, linear or logistic), strata `V`, `nodes_per_piece=4`, `max_iter=100`,
   `tol=1e-10`, `simultaneous=False`, `random_state=0`, default density bins, and the hazard
@@ -58,10 +63,15 @@ hazard below contains the law's binned density):
   binned sense (the library's densities are binned hazards; no library learner contains the
   smooth density, which is why the guide's "correctly specified arm" is met in this sense). Its
   learner family is `donsker`, as `DoseInteraction`'s is.
-- readings and rules: the guide's calibration rule and red-cell readings through the shared
-  `calibration_reading_verdicts` (`property_verdicts.py:1343-1390`): coverage of the 95% Wald
-  interval and the SE ratio with the study's margins; a red cell reads "conservative" or
-  "finite-sample" exactly as the guide's Red cells section defines them. Controls through
+- readings and rules: the guide's calibration rule through the shared `calibration_verdicts`
+  and `calibration_reading_verdicts` (`property_verdicts.py:1343-1390`): coverage of the 95%
+  Wald interval and the SE ratio with the study's margins. **Red-cell readings:** the pilot
+  diagnosed no departure, so the guide's conservative reading has no precondition here: an
+  n = 8,000 cell the helper labels "conservative" or "defect suspect" is a red cell to
+  diagnose, with its owner named, and leaves the row point-only. Chances at R = 3,200 (SE-ratio
+  SD about 0.0125 times the ratio): at a true 1.00 a cell is red with about 0.003 (about 0.025
+  per link); at 1.02 about 0.09, nearly all labelled conservative; at 1.10 labelled conservative
+  about 0.6 to 0.65, otherwise defect suspect. The n = 2,000 cells' readings are diagnostic. Controls through
   `calibration_controls`, called once per n with that n as `calibration_n` (own names and
   seeds): the shrunken-SE control (`SHRUNKEN_SE_FACTOR`) and the noise control sized by
   `l2_efficiency_sd` (the integral's). Review 2 measured the fitted SE times `sqrt(n)` within
@@ -69,7 +79,10 @@ hazard below contains the law's binned density):
   0.70, far outside the band.
 - per-fit records: `result.extra["msm_quadrature"]["shift"]` (pilot: at most 1e-14) and the
   hazard's `converged_`; readings: the share of fits with a shift above 0.05 and of fits not
-  converged (both expected 0), reported.
+  converged, reported. A fit that reports not converged is kept and counted, not dropped. (The
+  pilots ran `gtol` 1e-9, under which 139 to 150 of 150 fits per arm reported converged, every
+  other one stopping at a gradient of 1.0e-9 to 1.8e-9; at the declared 1e-8, 300 of 300 fits at
+  n = 2,000 converged, with hazards within 5e-7 of the 1e-9 fits.)
 
 **Wrong-outcome robustness cells** (bias only, coverage not expected): family
 `double_robustness`, configuration `dose_wrong_<link>`, cells
@@ -78,7 +91,19 @@ and `A V`), the hazard above (correct), n = 2,000, R = 1,200, seeds
 `stream_seed(STUDY, "property_sample", "double_robustness", "dose_wrong_<link>", r)`, the study's
 union-model bias rule. Double robustness says the density alone carries the slope. **Its
 control:** the untargeted initial projection (`initial_projection`,
-`stratified_incremental_msm_properties.py:586`) on the same fits must fail the bias rule.
+`stratified_incremental_msm_properties.py:586`; it takes a stratum, so the marginal control
+projects on all rows, as the pilot did) on the same fits must fail the bias rule, except the
+logit v1 slope control, which is a `DIAGNOSTIC_ROLE` reading (its projection is only about 0.15
+TMLE-SD off, so it would pass the positive margin itself and cannot discriminate; the module
+sets its `passed` flag, which `test_method_evidence.py:1340` requires and
+`apply_shared_verdicts` leaves False).
+**Claim and failure action.** These cells join `T16.dose_<link>`'s double-robustness evidence
+beside the regenerated part 1 cells: the row's bias claim under a wrong outcome regression. A
+red positive enters `SHORTFALLS` with a named owner, which takes the row's Wald kind with it
+(and so the licence). The gated cells are the slopes, which carry the dose effect the row
+claims; the intercepts are `DIAGNOSTIC_ROLE` readings in the same family (the pilot put the
+identity v2 intercept at bias +0.18 SD, 95% CI [0.04, 0.33], against a remainder of +0.04, which
+the run reads).
 
 ## Pilots and what each cell can show
 
@@ -102,19 +127,26 @@ Sizes and pass probability:
 
 - Coverage MCSE is about 0.004 at R = 3,200; the SE ratio's SD is about 0.0127, so an estimate
   passes within about [0.963, 1.037].
-- Per cell at a true ratio of 1.00 the pass probability is 0.997; at 1.02, 0.915 (and it reads
-  conservative with about 0.085). Paired plug-in (true-density arm taken as calibrated): 0.994 to
-  0.997 per cell, about 0.97 jointly per link at n = 8,000 (a product over 8 positively
-  correlated cells, so slightly low).
+- Per cell at a true ratio of 1.00 the pass probability is 0.997; at 1.02, 0.915. At a true
+  1.00 in every cell, the 8 cells of a link pass together with about 0.975 and the 16 cells of
+  both links with about 0.95, the guide's family floor (products over positively correlated
+  cells, so slightly low). The design test (`tests/unit/test_stratified_alternating_design.py`,
+  which already holds the dose truths test) computes these products and holds a containment
+  check: the hazard at the law's true parameters reproduces the binned law to 1e-12, and a
+  `-0.4 V^2` mean is not contained (its mutation control).
 - **The TMLE itself at n = 8,000, logit** (true-density arm, 450 draws): SE ratios 0.976 to
   1.011 (MCSE about 0.03), pooled SD of z 1.006, coverage 0.950; the first 150 draws' slope
   shortfall (0.87 to 0.92) was noise (draws 150 to 449 read 1.03 to 1.07). The hazard arm
   matches it on the same 270 draws (calibration ratio 0.998 to 1.001, MCSE 0.001 to 0.002).
   Each cell is within 1 MCSE of 1, so the designed pass probability is the one at a true ratio of
-  1.00: about 0.96 per link (about 0.89 at 0.99). The plug-in at the pilot's point estimates
+  1.00 (above; about 0.89 per link at 0.99). The plug-in at the pilot's point estimates
   reads 0.77 per link, pulled down by their MCSE, which is close to the band's half-width; the
   residual risk is one red cell from the band's tightness, read through the guide's red-cell
   readings.
+- **The TMLE itself at n = 8,000, identity** (true-density arm, 450 draws): SE ratios 0.961 to
+  1.038 (MCSE about 0.032 to 0.037), every cell within about 1.2 MCSE of 1; pooled SD of z
+  1.002, coverage 0.950. The first 150 draws' v1 intercept at 1.138 was noise (0.987 over 450).
+  The hazard arm matches it on its 150 paired draws (calibration ratio 0.994 to 1.001).
 - **The TMLE substitution gap is present here, with finite moments** (review 1, oracle sims): at
   n = 2,000 the TMLE's SE ratio is 1.5 to 3% below the paired one-step on slope cells; at
   n = 8,000 the cost is 0.5% or less. It vanishes as 1/sqrt(n); n = 2,000 is diagnostic.
@@ -170,5 +202,5 @@ fitted density's edges equal them.
 
 ## Questions for design review 3
 
-1. With a hazard that contains the binned law, are the gates, controls and pass probabilities
-   now sound?
+1. Are the red-cell routing, the wrong-outcome claim and the identity n = 8,000 extension now
+   sound?
