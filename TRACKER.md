@@ -50,13 +50,15 @@ rule holds: no margin, law, budget or cell changes to pass a test.
 | 1b | X151-F1, F2 | blockers: `supported` CIs too narrow, dominant cluster ([F1](external-review/library-audit-2026-12-06/findings/X151-F1.md)); JK1 columns declared BRR ([F2](external-review/library-audit-2026-12-06/findings/X151-F2.md)), X151 | fixed, merged | none |
 | 2 | X163-F4 | LTMLE: a structural positivity violation (non-followers with g near 0) gives a `supported` estimate and no warning; point warns ([finding](external-review/library-audit-2026-12-06/findings/X163-F4.md)). Owner: X163 thread | a node-level check over every at-risk unit warns and reports, with a regression test and a deliberate-mutation witness, merged | none |
 | 3 | X163-F1 | Longitudinal containers crash on string and categorical covariates (integer-category `Categorical` silently read as codes); point one-hot encodes ([finding](external-review/library-audit-2026-12-06/findings/X163-F1.md)). Owner: X163 thread | encoded as the point family does, wide and long panel, with tests, merged | none |
-| 3b | X168-F4 | Hazard survival fits: the same follower-only positivity reading as X163-F4, left out of its fix ([finding](external-review/library-audit-2026-12-06/findings/X168-F4.md)). Owner: X168 thread | hazard check over every at-risk unit, tests and mutation witness, merged | X163-F4 |
+| 3b | X168-F4 | hazard survival fits: X163-F4's follower-only positivity reading ([finding](external-review/library-audit-2026-12-06/findings/X168-F4.md)). Owner: X168 | hazard check over at-risk units, witness, merged | X163-F4 |
 | 4 | X147-F2 | major: C-TMLE listed for RR, OR and EY crashes at its default `selection_estimand` (`findings/X147-F2.md`) | fix merged (same thread as X147-F1) | none |
 | 6 | X146-F9 | major, X166 (X146-F1-3, F8 merged) | merged, tests | none |
 | 7 | X172-F2 | major: case-control placebo keeps the A-Y link ([finding](external-review/library-audit-2026-12-06/findings/X172-F2.md)). Owner: X172 thread | fix with exact-law witness merged | none |
 | 8 | X172-F1 | major: continuous NCO crashes a classifier fit (`findings/X172-F1.md`). Owner: X172 | refusal and control learner merged | none |
 | 9 | X149-F1 | major: a band over clustered estimates built without `cluster=` is too narrow (`findings/X149-F1.md`). Owner: X149 thread | refusal with regression witness merged | none |
 | 9b | X150-F8 | major: `n_jobs=4` peaks at 10.5 designs above input at R1 (`findings/X150-F8.md`). Owner: X136 | X136 fix merged | none |
+| 9c | X168-F6 | major: memory guard ignores `hazard_pooling`, pooled peaks 2.6-4.8x the prediction (`findings/X168-F6.md`). Owner: X168 | pooled count in the guard, test, merged | none |
+| 9d | X168-F5 | major: survival fits hold 13-15 designs, pooled 7-10 GB at R0 (`findings/X168-F5.md`). Owner: X137 | X137 fix merged | none |
 | 10 | X172-F10 | major: NCO in the adjustment set prints a rounding-error z (`findings/X172-F10.md`). Owner: X172 | refusal merged | none |
 
 Not scheduled as fix work: owners whose reading finds no defect and whose interval errs wide or
@@ -161,7 +163,7 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 146 | X165 Learned regimens, separable effects, blip projections and the SNMM (adversarial audit, wave 4) | approved 2026-12-06; scope `rows/X165/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 147 | X166 Non-TMLE auxiliaries (adversarial audit, wave 5) | approved 2026-12-06; scope `rows/X166/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 148 | X167 Deep LTMLE and the torch layer (adversarial audit, wave 5) | approved 2026-12-06; scope `rows/X167/scope.md` | none | claim in wave order; read the plan, then promises.md |
-| 149 | X168 Discrete-time survival and competing risks (adversarial audit, wave 1) | audit (thread "Audit discrete-time survival and competing risks"): C1-C5, C7, T9 done at 7fec4e78, review clean; X168-F4 major (fix table), F1, F2 minor, F3 nit; X163-F4, F1 also seen | none | scale cells on the X145 harness, `rows/X137/audit-evidence-X168.md`; X168-F4 fix after X163-F4; minors PR |
+| 149 | X168 Discrete-time survival and competing risks (adversarial audit, wave 1) | audit (thread "Audit discrete-time survival and competing risks"): C1-C5, C7, T9 done at 7fec4e78; C6 L0 done; F4-F6 major (fix table), F1, F2 minor, F3 nit | none | CatBoost cells with a runner; F6, then F4 after X163-F4; minors PR |
 | 150 | X169 Survival C-TMLE, the risk-curve C-TMLE and SurvivalDRTMLE (adversarial audit, wave 5) | approved 2026-12-06; scope `rows/X169/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 151 | X170 Continuous-time survival and competing risks (adversarial audit, wave 4) | approved 2026-12-06; scope `rows/X170/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 152 | X171 Continuous-time longitudinal TMLE (adversarial audit, wave 5) | approved 2026-12-06; scope `rows/X171/scope.md` | none | claim in wave order; read the plan, then promises.md |
@@ -202,9 +204,7 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 
 - 2026-11-23 19:xx: Eric (weekly hygiene thread): X94 gets a roadmap item at tier 5, rank 19c after X99 (cleverly-tmle roadmap PR); end-to-end release permission is now standing (`guide/decisions.md`).
 - 2026-11-25 18:2x: X126 (readings of Díaz arXiv:2610.09234 and Susmann et al. arXiv:2509.26554) parked at Eric's request: not a roadmap item, not in the priority tiers; pick-up notes `rows/X126/scope.md`.
-- 2026-11-26 05:xx: stale-branch cleanup (thread "Clean up stale branches", Eric 04:19Z, "regular, not ad hoc"): weekly `branch-hygiene` workflow and `tools/branches.py`; rules in `guide/process.md` "Branches".
 - 2026-11-28 02:xx: tracker brought up to date after a branch sweep of both repos (thread "Review status and pick up work"): X54, P1 (but 4b), X106 (but the D follow-up), X121 (but b2) and X122 (but a) state from merged PRs; X6 and X54 progress copied from their plans branches; band wave 2 line closed (#629); queue items 54 and 61 done, items 62 to 66 added from the rows' progress files.
-- 2026-11-28 06:1x: branch cleanup, part 2 (local thread "Clean up stale git branches", Eric 05:27Z, "a process other agents can pick up"): `tools/branches.py` also deletes branches whose changed files all read the same on main and honors cleverly-tmle `.github/branch-keep.txt`; cleverly-tmle `docs/development/pull-requests.md` gets a "Branches" section; `TMLE_BRANCH_TOKEN` is still unset, so the weekly job only lists cleverly-tmle. One-time sweep (Eric 06:10Z): 68 finished or stale cleverly-tmle branches deleted, each archived at `refs/archive/branches/<branch>/20261128`; 46 kept.
 - 2026-11-28 06:2x: X11 (f4), (j4), (n2) claimed by cloud thread "Deliver X11 learned-rule extensions" (Eric 06:15Z, via the coordinator); planning.
 - 2026-11-29 04:1x: X2 claimed (row 104) by cloud thread "Deliver X2 roadmap row"; source audit next.
 - 2026-11-29 04:2x: X2 cloud source audit written; blocked sources sent to the local research thread; plan rev 1 next.
