@@ -11,6 +11,7 @@ cleverly-tmle PR merged (UTC).
 | completed | row | title | cleverly-tmle PRs | files at |
 | --- | --- | --- | --- | --- |
 | 2026-12-07 | X181 | Plots: diagnostic displays (adversarial audit, wave 2) | #1033 | 07b7407 |
+| 2026-12-07 | X180 | Plots: result displays (adversarial audit, wave 2) | none | 07b7407 |
 | 2026-12-07 | X146 | Learners, cross-fitting and the user-learner contract (adversarial audit, wave 1) | #1006, #1008, #1018 | 4c4a2cb |
 | 2026-12-07 | X145 | Audit harness, composition fuzzer and support cross-check (adversarial audit, wave 0) | plans #1387, #1389, #1395 | 35c4265 |
 | 2026-12-04 | X130 | Learner-assessment tools: let users judge their chosen nuisance learners on their own data or a semi-synthetic copy (faithful plasmode, a subsampling SE check against the influence-curve SE, prediction drift across subsample sizes (no fitted rate), overfit gap, outcome, density and ratio calibration, learner sensitivity, one summary call); scope in `guide/x129-assessment.md` section 4 | #950, #963, #964, #965, #972, #982, #990, #997, #999 | a284de4 |
