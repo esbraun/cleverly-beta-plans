@@ -143,6 +143,16 @@ Decision rule, declared now: if the weighted variant's paired coverage gain is a
 any slope or intercept, the change joins F2 part A before F2 regenerates (one regeneration, not
 two); otherwise the MSM is noted as checked and F2 proceeds.
 
+**Outcome (`msm-probe/reading.txt`): the rule is met.** The current MSM submodel's library fit is
+reproduced exactly (max |dbeta| 1.2e-11). On the tail interval [1.5, 4.0] the weighted variant's
+paired gain is +0.022 to +0.037 (MCSE 0.004 to 0.005) at both coefficients, at n = 2,000 and
+8,000 with the true `g`, and +0.030 with the fitted interval-normal density; the current slope
+covers 0.909 and 0.915 and does not improve with n, while the weighted variant and the one-step
+cover 0.947 to 0.958. The mechanism is the same saturation (median max node shift 67 to 79 on the
+logit scale; 96% of tail fits pin node cells at the 0.9995 bound). So the weighted fluctuation
+joins F2 part A on `claude/x158-f2`, F2's queued runs were stopped, and F2's study is re-pinned
+after the change (Rev 8, a design re-check of the changed commit only).
+
 ## Part A scope, tests and regeneration
 
 - Code: `_CellRows` and `solve_fluctuation` (covariate `w`, weights `omega H / w`); `_node_pass`
