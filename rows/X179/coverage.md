@@ -31,11 +31,21 @@ cleverly-tmle test relied on instead of re-deriving.
 | `draws` refusals (P16) | pass: 5 and -1 refused with the documented text; 0 gives statistics without p-values (p04). Clustered `draws > 0`: repo witness `test_weight_calibration.py` |
 | Member-order independence (P17), forced 0/1 rows (P14), omission codes (P18) | repo witnesses `test_weight_calibration.py`, `test_inverse_weight_calibration_design.py` (not re-derived) |
 | Redraw cap and chi-square fallback (P15) | pass at R0 (redraw reference, 2,000 draws, 5 s); the cap itself is repo witness `test_weight_calibration.py` |
-| History statistic S | repo witnesses `test_learner_assessment_point_design.py`, `test_learner_assessment_longitudinal.py` (exact enumeration); not re-derived |
-| Censored PIT and risk calibration (P19 to P21) | repo witness `test_censored_pit.py` (exact to 1e-12); verdict field is F3 |
+| History statistic S | repo witnesses `test_learner_assessment_point_design.py`, `test_learner_assessment_longitudinal.py` (exact enumeration); not re-derived by X179 |
+| Censored PIT and risk calibration (P19 to P21) | run on the repo's law CS fit at n = 2,000 (p10): both curves read; a configuration outside the registered scope and a 7-bin reading both give `passed=None` with the reason (P20 pass); statistic: repo witness `test_censored_pit.py` (exact to 1e-12); verdict field is F3 |
+| Other families: CTMLE, DR-TMLE (point) | pass: default checks run, plan equals run apart from drift's stopping rule (p10). DR-TMLE's reduced-learner refusals point at a keyword the study API refuses for `method="drtmle"`; passed to the coordinator as a lead for the DR-TMLE row, not filed here |
+| Continuous-time survival | `learners()` runs (p10), against the TR sentence that it refuses: **X179-F6** (minor, docs) |
+| Path agreement `n_jobs` 1 against 2 | pass, identical estimate and check readings (p10) |
 | Density and balance checks (P23, P24) | run and flag as documented on a binned density (p06, p08); statistics: repo witnesses `test_learner_assessment_dose.py`, `test_learner_assessment_dose_design.py` |
 | Reassignment scope (P11) | pass: an in-sample fit runs the 400 refits and gives readings with no verdict, as the TR says (p07) |
 | Monte Carlo smoke | not applicable: the checks' error rates are registered studies (X130, X132, X131); X179 reruns none |
+
+Not covered (recorded so the review can judge): deliberate-mutation controls for the history and
+inverse-weight tests (the repo's design tests hold the witnesses: `test_learner_assessment_families.py`
+`test_t4d_point_witness_flags_a_propensity_missing_a_square`,
+`test_t4c_mediation_witness_h_without_m1_is_flagged`); `keep_learners` and `max_memory_bytes`
+path agreement (the checks refit through the fit's own estimator, X148's and X136's surface);
+mediation and ATMLE fits beyond the repo's end-to-end tests.
 
 ## C3 Input edge cases
 
@@ -43,6 +53,8 @@ cleverly-tmle test relied on instead of re-deriving.
 | --- | --- |
 | 1% treated, n = 60, a constant covariate | pass: every default check runs and reports (p09) |
 | Data-level edge cases (NaN, dtypes, polars) | not applicable: the checks read a fitted result; data validation is X182's surface |
+| Check-specific edges: weighted fit (history refused), in-sample fit (history omitted) | repo witnesses `test_r_d10_a_weighted_point_fit_refuses_the_history_test`, `test_r_d12_an_in_sample_point_fit_omits_the_history_test` |
+| Clusters, multi-arm categorical history, missing outcomes, a level absent from a drift half-sample | not probed by X179 |
 
 ## C4 Errors and refusals
 
@@ -74,7 +86,10 @@ ATE only) is checked under C2.
 | density / ratio_balance on the density route (density_bins=40) | 28 s / 1.4 s | under the fit's own 6 GB peak |
 
 Harness cells (route `probes/scale/learners_route.py`, specs in `scale/specs/`, brief
-`scale/brief.md`): R1-default, R1-history, R0-glm, R1-glm, pending runners. The default density
+`scale/brief.md`): R1-default, R1-history, R0-glm, R1-glm, pending runners. LTMLE history at R0
+(route `probes/scale/ltmle_learners_route.py`, 5 nodes, p = 100, L0): first run `LOADED` (another
+probe ran beside it) took 610 s for the history call against a 122 s fit, with a 175 s plan stage
+whose estimate said "at most 230 s"; an unloaded rerun is pending. The default density
 route refuses at 100k x 100 through its memory guard with a named remedy (`density_bins=44` or
 fewer): a fit-side guard, X156/X158's surface, not filed here.
 
@@ -83,5 +98,6 @@ fewer): a fit-side guard, X156/X158's surface, not filed here.
 | item | verdict |
 | --- | --- |
 | No global state changes (NumPy RNG, warning filters, thread pools) | pass (p02) |
+| Signatures: `learners(**kwargs)` documents every keyword in its docstring; `inverse_weight_calibration(result, random_state, draws)`; `censored_pit(result, *, bins)` | pass: `draws` (redraws of a reference) and `n_replicates` (refit draws of the reassignment plasmode) name different things, as in `refute()` (p10) |
 | `LearnerAssessment.plot()` leaves its figure registered with pyplot | already filed: X180-F3 (minor, docs), "also seen" in X181 for learners; not refiled |
 | `summary()`, `to_frame()`, `report["check"]` | pass (p02, UG example) |
