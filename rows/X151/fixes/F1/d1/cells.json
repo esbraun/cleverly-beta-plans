@@ -1,0 +1,1589 @@
+{
+ "cells": [
+  {
+   "name": "iid_giant0.1",
+   "kind": "point",
+   "law": "iid",
+   "design": "giant0.1",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0"
+   ],
+   "R": 4000,
+   "random_size": false,
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15
+   }
+  },
+  {
+   "name": "iid_giant0.3",
+   "kind": "point",
+   "law": "iid",
+   "design": "giant0.3",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0"
+   ],
+   "R": 4000,
+   "random_size": false,
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15
+   }
+  },
+  {
+   "name": "iid_giant0.5",
+   "kind": "point",
+   "law": "iid",
+   "design": "giant0.5",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0"
+   ],
+   "R": 2000,
+   "random_size": false,
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15
+   }
+  },
+  {
+   "name": "iid_giant0.7",
+   "kind": "point",
+   "law": "iid",
+   "design": "giant0.7",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0"
+   ],
+   "R": 2000,
+   "random_size": false,
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15
+   }
+  },
+  {
+   "name": "iid_giant0.9",
+   "kind": "point",
+   "law": "iid",
+   "design": "giant0.9",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0"
+   ],
+   "R": 2000,
+   "random_size": false,
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15
+   }
+  },
+  {
+   "name": "iid_fewlarge",
+   "kind": "point",
+   "law": "iid",
+   "design": "fewlarge",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0"
+   ],
+   "R": 4000,
+   "random_size": false,
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15
+   }
+  },
+  {
+   "name": "iid_tenlarge",
+   "kind": "point",
+   "law": "iid",
+   "design": "tenlarge",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0"
+   ],
+   "R": 4000,
+   "random_size": false,
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15
+   }
+  },
+  {
+   "name": "iid_equal100",
+   "kind": "point",
+   "law": "iid",
+   "design": "equal100",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0"
+   ],
+   "R": 4000,
+   "random_size": false,
+   "rule1": true,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15
+   }
+  },
+  {
+   "name": "iid_equal201",
+   "kind": "point",
+   "law": "iid",
+   "design": "equal201",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0"
+   ],
+   "R": 4000,
+   "random_size": false,
+   "rule1": true,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15
+   }
+  },
+  {
+   "name": "iid_slack10",
+   "kind": "point",
+   "law": "iid",
+   "design": "slack10",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0"
+   ],
+   "R": 4000,
+   "random_size": false,
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15
+   }
+  },
+  {
+   "name": "iid_floor9",
+   "kind": "point",
+   "law": "iid",
+   "design": "floor9",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0"
+   ],
+   "R": 4000,
+   "random_size": false,
+   "rule1": true,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15
+   }
+  },
+  {
+   "name": "iid_floor10",
+   "kind": "point",
+   "law": "iid",
+   "design": "floor10",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0"
+   ],
+   "R": 4000,
+   "random_size": false,
+   "rule1": true,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15
+   }
+  },
+  {
+   "name": "iid_geom_J20",
+   "kind": "point",
+   "law": "iid",
+   "design": "geom_J20",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0"
+   ],
+   "R": 2000,
+   "random_size": true,
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15
+   }
+  },
+  {
+   "name": "iid_geom_J50",
+   "kind": "point",
+   "law": "iid",
+   "design": "geom_J50",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0"
+   ],
+   "R": 2000,
+   "random_size": true,
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15
+   }
+  },
+  {
+   "name": "iid_lnorm1_J20",
+   "kind": "point",
+   "law": "iid",
+   "design": "lnorm1_J20",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0"
+   ],
+   "R": 2000,
+   "random_size": true,
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15
+   }
+  },
+  {
+   "name": "iid_lnorm1_J30",
+   "kind": "point",
+   "law": "iid",
+   "design": "lnorm1_J30",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0"
+   ],
+   "R": 2000,
+   "random_size": true,
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15
+   }
+  },
+  {
+   "name": "iid_lnorm1_J50",
+   "kind": "point",
+   "law": "iid",
+   "design": "lnorm1_J50",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0"
+   ],
+   "R": 2000,
+   "random_size": true,
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15
+   }
+  },
+  {
+   "name": "iid_lnorm1.5_J50",
+   "kind": "point",
+   "law": "iid",
+   "design": "lnorm1.5_J50",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0"
+   ],
+   "R": 2000,
+   "random_size": true,
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15
+   }
+  },
+  {
+   "name": "iid_pois20_J100",
+   "kind": "point",
+   "law": "iid",
+   "design": "pois20_J100",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0"
+   ],
+   "R": 2000,
+   "random_size": true,
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15
+   }
+  },
+  {
+   "name": "iid_unif2_18_J10",
+   "kind": "point",
+   "law": "iid",
+   "design": "unif2_18_J10",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0"
+   ],
+   "R": 2000,
+   "random_size": true,
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15
+   }
+  },
+  {
+   "name": "iid_mix6",
+   "kind": "point",
+   "law": "mix6",
+   "design": "equal100",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0",
+    "att"
+   ],
+   "R": 4000,
+   "random_size": false,
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15,
+    "att": 15
+   }
+  },
+  {
+   "name": "re_giant0.3",
+   "kind": "point",
+   "law": "re",
+   "design": "giant0.3",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0"
+   ],
+   "R": 4000,
+   "random_size": false,
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15
+   }
+  },
+  {
+   "name": "re_giant0.5",
+   "kind": "point",
+   "law": "re",
+   "design": "giant0.5",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0"
+   ],
+   "R": 2000,
+   "random_size": false,
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15
+   }
+  },
+  {
+   "name": "re_fewlarge",
+   "kind": "point",
+   "law": "re",
+   "design": "fewlarge",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0"
+   ],
+   "R": 4000,
+   "random_size": false,
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15
+   }
+  },
+  {
+   "name": "re_tenlarge",
+   "kind": "point",
+   "law": "re",
+   "design": "tenlarge",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0"
+   ],
+   "R": 4000,
+   "random_size": false,
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15
+   }
+  },
+  {
+   "name": "re_equal100",
+   "kind": "point",
+   "law": "re",
+   "design": "equal100",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0"
+   ],
+   "R": 4000,
+   "random_size": false,
+   "rule1": true,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15
+   }
+  },
+  {
+   "name": "re_lnorm1_J30",
+   "kind": "point",
+   "law": "re",
+   "design": "lnorm1_J30",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0"
+   ],
+   "R": 2000,
+   "random_size": true,
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15
+   }
+  },
+  {
+   "name": "re_geom_J50",
+   "kind": "point",
+   "law": "re",
+   "design": "geom_J50",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0"
+   ],
+   "R": 2000,
+   "random_size": true,
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15
+   }
+  },
+  {
+   "name": "re+_fewlarge",
+   "kind": "point",
+   "law": "re+",
+   "design": "fewlarge",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0"
+   ],
+   "R": 12000,
+   "random_size": false,
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15
+   }
+  },
+  {
+   "name": "re+_giant0.3",
+   "kind": "point",
+   "law": "re+",
+   "design": "giant0.3",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0"
+   ],
+   "R": 4000,
+   "random_size": false,
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15
+   }
+  },
+  {
+   "name": "ct_equal100",
+   "kind": "point",
+   "law": "ct",
+   "design": "equal100",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0",
+    "att"
+   ],
+   "R": 4000,
+   "random_size": false,
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15,
+    "att": 15
+   }
+  },
+  {
+   "name": "ct_equal40",
+   "kind": "point",
+   "law": "ct",
+   "design": "equal40",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0",
+    "att"
+   ],
+   "R": 4000,
+   "random_size": false,
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15,
+    "att": 15
+   }
+  },
+  {
+   "name": "ct_fewlarge",
+   "kind": "point",
+   "law": "ct",
+   "design": "fewlarge",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0",
+    "att"
+   ],
+   "R": 2000,
+   "random_size": false,
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15,
+    "att": 15
+   }
+  },
+  {
+   "name": "ct_lnorm1_J30",
+   "kind": "point",
+   "law": "ct",
+   "design": "lnorm1_J30",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0",
+    "att"
+   ],
+   "R": 2000,
+   "random_size": true,
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15,
+    "att": 15
+   }
+  },
+  {
+   "name": "ct_geom_J50",
+   "kind": "point",
+   "law": "ct",
+   "design": "geom_J50",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0",
+    "att"
+   ],
+   "R": 2000,
+   "random_size": true,
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15,
+    "att": 15
+   }
+  },
+  {
+   "name": "ct+_fewlarge",
+   "kind": "point",
+   "law": "ct+",
+   "design": "fewlarge",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0",
+    "att"
+   ],
+   "R": 2000,
+   "random_size": false,
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15,
+    "att": 15
+   }
+  },
+  {
+   "name": "ct+_giant0.3",
+   "kind": "point",
+   "law": "ct+",
+   "design": "giant0.3",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0",
+    "att"
+   ],
+   "R": 2000,
+   "random_size": false,
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15,
+    "att": 15
+   }
+  },
+  {
+   "name": "ct+_lnorm1_J30",
+   "kind": "point",
+   "law": "ct+",
+   "design": "lnorm1_J30",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0",
+    "att"
+   ],
+   "R": 2000,
+   "random_size": true,
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15,
+    "att": 15
+   }
+  },
+  {
+   "name": "cv_equal100",
+   "kind": "point",
+   "law": "cv",
+   "design": "equal100",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0"
+   ],
+   "R": 4000,
+   "random_size": false,
+   "rule1": true,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15
+   }
+  },
+  {
+   "name": "cv_fewlarge",
+   "kind": "point",
+   "law": "cv",
+   "design": "fewlarge",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0"
+   ],
+   "R": 4000,
+   "random_size": false,
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15
+   }
+  },
+  {
+   "name": "cvp_equal12x15",
+   "kind": "point",
+   "law": "cvp",
+   "design": "equal12x15",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0"
+   ],
+   "R": 2000,
+   "random_size": false,
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15
+   }
+  },
+  {
+   "name": "ctk4_equal40",
+   "kind": "point",
+   "law": "ctk4",
+   "design": "equal40",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0",
+    "att"
+   ],
+   "R": 2000,
+   "random_size": false,
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15,
+    "att": 15
+   }
+  },
+  {
+   "name": "ctk6_equal40",
+   "kind": "point",
+   "law": "ctk6",
+   "design": "equal40",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0",
+    "att"
+   ],
+   "R": 2000,
+   "random_size": false,
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15,
+    "att": 15
+   }
+  },
+  {
+   "name": "ctk20_equal40",
+   "kind": "point",
+   "law": "ctk20",
+   "design": "equal40",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0",
+    "att"
+   ],
+   "R": 4000,
+   "random_size": false,
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15,
+    "att": 15
+   }
+  },
+  {
+   "name": "ctk6_equal100",
+   "kind": "point",
+   "law": "ctk6",
+   "design": "equal100",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0",
+    "att"
+   ],
+   "R": 2000,
+   "random_size": false,
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15,
+    "att": 15
+   }
+  },
+  {
+   "name": "iid_w10_equal100",
+   "kind": "point",
+   "law": "iid",
+   "design": "equal100",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0"
+   ],
+   "R": 2000,
+   "random_size": false,
+   "weights": "w10",
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15
+   }
+  },
+  {
+   "name": "iid_invN_lnorm1.5_J50",
+   "kind": "point",
+   "law": "iid",
+   "design": "lnorm1.5_J50",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0"
+   ],
+   "R": 2000,
+   "random_size": true,
+   "weights": "invN",
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15
+   }
+  },
+  {
+   "name": "re_w10_equal100",
+   "kind": "point",
+   "law": "re",
+   "design": "equal100",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0"
+   ],
+   "R": 2000,
+   "random_size": false,
+   "weights": "w10",
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15
+   }
+  },
+  {
+   "name": "iid_attc_giant0.3",
+   "kind": "point",
+   "law": "attc",
+   "design": "giant0.3",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0",
+    "att"
+   ],
+   "R": 2000,
+   "random_size": false,
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15,
+    "att": 15
+   }
+  },
+  {
+   "name": "ltmle_iid_giant0.5",
+   "kind": "ltmle",
+   "law": "ltmle_iid",
+   "design": "giant0.5",
+   "estimands": [
+    "ate_regimen[always vs never]",
+    "ey_regimen[always]",
+    "ey_regimen[never]"
+   ],
+   "R": 2000,
+   "random_size": false,
+   "rule1": false,
+   "floors": {
+    "ate_regimen[always vs never]": 4,
+    "ey_regimen[always]": 9,
+    "ey_regimen[never]": 9
+   }
+  },
+  {
+   "name": "ltmle_re_giant0.5",
+   "kind": "ltmle",
+   "law": "ltmle_re",
+   "design": "giant0.5",
+   "estimands": [
+    "ate_regimen[always vs never]",
+    "ey_regimen[always]",
+    "ey_regimen[never]"
+   ],
+   "R": 2000,
+   "random_size": false,
+   "rule1": false,
+   "floors": {
+    "ate_regimen[always vs never]": 4,
+    "ey_regimen[always]": 9,
+    "ey_regimen[never]": 9
+   }
+  },
+  {
+   "name": "ltmle_iid_lnorm1_J30",
+   "kind": "ltmle",
+   "law": "ltmle_iid",
+   "design": "lnorm1_J30",
+   "estimands": [
+    "ate_regimen[always vs never]",
+    "ey_regimen[always]",
+    "ey_regimen[never]"
+   ],
+   "R": 2000,
+   "random_size": true,
+   "rule1": false,
+   "floors": {
+    "ate_regimen[always vs never]": 4,
+    "ey_regimen[always]": 9,
+    "ey_regimen[never]": 9
+   }
+  },
+  {
+   "name": "ltmle_re_lnorm1_J30",
+   "kind": "ltmle",
+   "law": "ltmle_re",
+   "design": "lnorm1_J30",
+   "estimands": [
+    "ate_regimen[always vs never]",
+    "ey_regimen[always]",
+    "ey_regimen[never]"
+   ],
+   "R": 2000,
+   "random_size": true,
+   "rule1": false,
+   "floors": {
+    "ate_regimen[always vs never]": 4,
+    "ey_regimen[always]": 9,
+    "ey_regimen[never]": 9
+   }
+  },
+  {
+   "name": "ltmle_iid_ltmle5",
+   "kind": "ltmle",
+   "law": "ltmle_iid",
+   "design": "ltmle5",
+   "estimands": [
+    "ate_regimen[always vs never]",
+    "ey_regimen[always]",
+    "ey_regimen[never]"
+   ],
+   "R": 4000,
+   "random_size": false,
+   "rule1": false,
+   "floors": {
+    "ate_regimen[always vs never]": 4,
+    "ey_regimen[always]": 9,
+    "ey_regimen[never]": 9
+   }
+  },
+  {
+   "name": "ltmle_re+_ltmle5",
+   "kind": "ltmle",
+   "law": "ltmle_re+",
+   "design": "ltmle5",
+   "estimands": [
+    "ate_regimen[always vs never]",
+    "ey_regimen[always]",
+    "ey_regimen[never]"
+   ],
+   "R": 4000,
+   "random_size": false,
+   "rule1": false,
+   "floors": {
+    "ate_regimen[always vs never]": 4,
+    "ey_regimen[always]": 9,
+    "ey_regimen[never]": 9
+   }
+  },
+  {
+   "name": "jk1_iid_psu_giant0.5",
+   "kind": "jk1",
+   "law": "jk1_iid",
+   "design": "psu_giant0.5",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0"
+   ],
+   "R": 2000,
+   "random_size": false,
+   "rule1": false,
+   "floors": {
+    "ate": 10,
+    "ey1": 10,
+    "ey0": 10
+   }
+  },
+  {
+   "name": "jk1_iid_lnorm1_J60",
+   "kind": "jk1",
+   "law": "jk1_iid",
+   "design": "lnorm1_J60",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0"
+   ],
+   "R": 2000,
+   "random_size": true,
+   "rule1": false,
+   "floors": {
+    "ate": 10,
+    "ey1": 10,
+    "ey0": 10
+   }
+  }
+ ],
+ "candidates": [
+  [
+   "V0",
+   "raw"
+  ],
+  [
+   "V1",
+   "K0_css"
+  ],
+  [
+   "V1",
+   "K0_ik"
+  ],
+  [
+   "V1",
+   "Krho_css"
+  ],
+  [
+   "V1",
+   "Krho_ik"
+  ],
+  [
+   "V1",
+   "KA_css"
+  ],
+  [
+   "V1",
+   "KA_ik"
+  ],
+  [
+   "V1",
+   "KP_css"
+  ],
+  [
+   "V1",
+   "Karm_css"
+  ],
+  [
+   "V1",
+   "Kcarry_css"
+  ],
+  [
+   "V1",
+   "Kclus_css"
+  ],
+  [
+   "V1",
+   "Ktest_css"
+  ],
+  [
+   "V1c",
+   "K0_css"
+  ],
+  [
+   "V1c",
+   "K0_ik"
+  ],
+  [
+   "V1c",
+   "Krho_css"
+  ],
+  [
+   "V1c",
+   "Krho_ik"
+  ],
+  [
+   "V1c",
+   "KA_css"
+  ],
+  [
+   "V1c",
+   "KA_ik"
+  ],
+  [
+   "V1c",
+   "KP_css"
+  ],
+  [
+   "V1c",
+   "Karm_css"
+  ],
+  [
+   "V1c",
+   "Kcarry_css"
+  ],
+  [
+   "V1c",
+   "Kclus_css"
+  ],
+  [
+   "V1c",
+   "Ktest_css"
+  ],
+  [
+   "V2",
+   "K0_css"
+  ],
+  [
+   "V2",
+   "K0_ik"
+  ],
+  [
+   "V2",
+   "Krho_css"
+  ],
+  [
+   "V2",
+   "Krho_ik"
+  ],
+  [
+   "V2",
+   "KA_css"
+  ],
+  [
+   "V2",
+   "KA_ik"
+  ],
+  [
+   "V2",
+   "KP_css"
+  ],
+  [
+   "V2",
+   "Karm_css"
+  ],
+  [
+   "V2",
+   "Kcarry_css"
+  ],
+  [
+   "V2",
+   "Kclus_css"
+  ],
+  [
+   "V2",
+   "Ktest_css"
+  ],
+  [
+   "V2c",
+   "K0_css"
+  ],
+  [
+   "V2c",
+   "K0_ik"
+  ],
+  [
+   "V2c",
+   "Krho_css"
+  ],
+  [
+   "V2c",
+   "Krho_ik"
+  ],
+  [
+   "V2c",
+   "KA_css"
+  ],
+  [
+   "V2c",
+   "KA_ik"
+  ],
+  [
+   "V2c",
+   "KP_css"
+  ],
+  [
+   "V2c",
+   "Karm_css"
+  ],
+  [
+   "V2c",
+   "Kcarry_css"
+  ],
+  [
+   "V2c",
+   "Kclus_css"
+  ],
+  [
+   "V2c",
+   "Ktest_css"
+  ],
+  [
+   "V3",
+   "K0_css"
+  ],
+  [
+   "V3",
+   "K0_ik"
+  ],
+  [
+   "V3",
+   "Krho_css"
+  ],
+  [
+   "V3",
+   "Krho_ik"
+  ],
+  [
+   "V3",
+   "KA_css"
+  ],
+  [
+   "V3",
+   "KA_ik"
+  ],
+  [
+   "V3",
+   "KP_css"
+  ],
+  [
+   "V3",
+   "Karm_css"
+  ],
+  [
+   "V3",
+   "Kcarry_css"
+  ],
+  [
+   "V3",
+   "Kclus_css"
+  ],
+  [
+   "V3",
+   "Ktest_css"
+  ],
+  [
+   "V3c",
+   "K0_css"
+  ],
+  [
+   "V3c",
+   "K0_ik"
+  ],
+  [
+   "V3c",
+   "Krho_css"
+  ],
+  [
+   "V3c",
+   "Krho_ik"
+  ],
+  [
+   "V3c",
+   "KA_css"
+  ],
+  [
+   "V3c",
+   "KA_ik"
+  ],
+  [
+   "V3c",
+   "KP_css"
+  ],
+  [
+   "V3c",
+   "Karm_css"
+  ],
+  [
+   "V3c",
+   "Kcarry_css"
+  ],
+  [
+   "V3c",
+   "Kclus_css"
+  ],
+  [
+   "V3c",
+   "Ktest_css"
+  ],
+  [
+   "V3a",
+   "K0_css"
+  ],
+  [
+   "V3a",
+   "K0_ik"
+  ],
+  [
+   "V3a",
+   "Krho_css"
+  ],
+  [
+   "V3a",
+   "Krho_ik"
+  ],
+  [
+   "V3a",
+   "KA_css"
+  ],
+  [
+   "V3a",
+   "KA_ik"
+  ],
+  [
+   "V3a",
+   "KP_css"
+  ],
+  [
+   "V3a",
+   "Karm_css"
+  ],
+  [
+   "V3a",
+   "Kcarry_css"
+  ],
+  [
+   "V3a",
+   "Kclus_css"
+  ],
+  [
+   "V3a",
+   "Ktest_css"
+  ],
+  [
+   "V3ac",
+   "K0_css"
+  ],
+  [
+   "V3ac",
+   "K0_ik"
+  ],
+  [
+   "V3ac",
+   "Krho_css"
+  ],
+  [
+   "V3ac",
+   "Krho_ik"
+  ],
+  [
+   "V3ac",
+   "KA_css"
+  ],
+  [
+   "V3ac",
+   "KA_ik"
+  ],
+  [
+   "V3ac",
+   "KP_css"
+  ],
+  [
+   "V3ac",
+   "Karm_css"
+  ],
+  [
+   "V3ac",
+   "Kcarry_css"
+  ],
+  [
+   "V3ac",
+   "Kclus_css"
+  ],
+  [
+   "V3ac",
+   "Ktest_css"
+  ],
+  [
+   "V3t",
+   "K0_css"
+  ],
+  [
+   "V3t",
+   "K0_ik"
+  ],
+  [
+   "V3t",
+   "Krho_css"
+  ],
+  [
+   "V3t",
+   "Krho_ik"
+  ],
+  [
+   "V3t",
+   "KA_css"
+  ],
+  [
+   "V3t",
+   "KA_ik"
+  ],
+  [
+   "V3t",
+   "KP_css"
+  ],
+  [
+   "V3t",
+   "Karm_css"
+  ],
+  [
+   "V3t",
+   "Kcarry_css"
+  ],
+  [
+   "V3t",
+   "Kclus_css"
+  ],
+  [
+   "V3t",
+   "Ktest_css"
+  ],
+  [
+   "V3tc",
+   "K0_css"
+  ],
+  [
+   "V3tc",
+   "K0_ik"
+  ],
+  [
+   "V3tc",
+   "Krho_css"
+  ],
+  [
+   "V3tc",
+   "Krho_ik"
+  ],
+  [
+   "V3tc",
+   "KA_css"
+  ],
+  [
+   "V3tc",
+   "KA_ik"
+  ],
+  [
+   "V3tc",
+   "KP_css"
+  ],
+  [
+   "V3tc",
+   "Karm_css"
+  ],
+  [
+   "V3tc",
+   "Kcarry_css"
+  ],
+  [
+   "V3tc",
+   "Kclus_css"
+  ],
+  [
+   "V3tc",
+   "Ktest_css"
+  ]
+ ],
+ "params": {
+  "TAU": 0.8,
+  "RE_PLUS": {
+   "tau0": 1.8,
+   "tau1": 3.0,
+   "lam": -2.0
+  },
+  "CT_ALPHA": 0.8,
+  "CT_BETA": 0.5,
+  "CT_PLUS": {
+   "tau0": 1.5
+  },
+  "CV_GAMMA": 1.0,
+  "CVP_SD": 1.0,
+  "MIX": [
+   6,
+   0.9,
+   0.02
+  ],
+  "ATT_CONC": [
+   0.8,
+   0.1
+  ],
+  "N": 2000
+ }
+}

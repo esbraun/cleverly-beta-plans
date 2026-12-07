@@ -1,0 +1,196 @@
+"""X151-F1 D1: the declared candidate family of plan section 3, on one estimate's curve.
+
+`components` turns one estimate's influence curve (and its design: clusters, weights, centring
+mass, arms) into the numbers every candidate reads: the six variances, the eleven counts (with the
+IK form per variance), the dominance inflation `I`, the curve ICC and Ktest's test outcome.
+`readout` turns those numbers into one candidate's `K`, label and interval half-width. Both
+`d1.py` (per replicate) and `d1_select.py` use them, so the rule the runner records and the rule
+the selection reads are the same code.
+
+The count and variance algebra is the oracle screen's (`../screen/cand3.py`: `gstar`, `satt`,
+`icc`, the arm Kish with Bernoulli debiasing, the chi-square of Ktest, V3a's arm form), imported
+where it is a plain function and generalised here from the screen's two Hajek arms to a list of
+arm indicators (LTMLE follow indicators per node, plan section 3 "Estimand families").
+"""
+from __future__ import annotations
+
+import math
+import os
+import sys
+
+import numpy as np
+from scipy import stats
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "screen"))
+from cand3 import gstar, icc, satt  # noqa: E402  (the screen's functions, reused unchanged)
+
+TMIN, TREF = 3, 40          # withholding count, t/normal switch (read on floor(K + 0.5))
+I_MAX = 1.07                # (E5) dominance condition
+KTEST_LEVEL = 0.001         # convention (vii)
+JK1_FLOOR = 10              # section 6: replicate fits take the default point floor
+
+VARIANCES = ("V0", "V1", "V2", "V3", "V3a", "V3t")
+CSS_COUNTS = ("K0_css", "Krho_css", "KA_css", "KP_css", "Karm_css", "Kcarry_css", "Kclus_css", "Ktest_css")
+IK_PROXIES = ("K0", "Krho", "KA")
+COUNTS = ("K0_css", "K0_ik", "Krho_css", "Krho_ik", "KA_css", "KA_ik", "KP_css", "Karm_css",
+          "Kcarry_css", "Kclus_css", "Ktest_css")                       # the 11 of section 3
+# stored count columns: the CSS counts, the IK counts per variance base, and two extras
+# (Kmass_css, the `sum w` mutation of section 8 G4; raw, the positive-mass J)
+IK_BASES = ("V1", "V2", "V3")   # V3a and V3t read V3's per-cluster weights (cand3: aw)
+KCOLS = (*CSS_COUNTS, *(f"{p}_ik_{b}" for p in IK_PROXIES for b in IK_BASES), "Kmass_css", "raw")
+
+# 5 variances x 2 conditions x 11 counts = 110, plus today's control (V0, raw J) first
+CANDIDATES = [("V0", "raw")] + [(v + c, k) for v in ("V1", "V2", "V3", "V3a", "V3t") for c in ("", "c")
+                                for k in COUNTS]
+assert len(CANDIDATES) == 111
+
+WITHHELD, PLUGIN, SUPPORTED = 0, 1, 2
+LABEL_NAMES = {WITHHELD: "withheld", PLUGIN: "few_cluster_plugin", SUPPORTED: "supported"}
+
+
+def _arm_kish(arm, w, cl, m, J, debias):
+    na = np.bincount(cl, w * arm, minlength=J)
+    sq = na ** 2
+    if debias:
+        cnt = np.bincount(cl, arm.astype(float), minlength=J)
+        corr = np.where(m > 1, cnt * (m - cnt) / np.maximum(m - 1, 1), 0.0) * (na / np.maximum(cnt, 1)) ** 2
+        sq = sq - corr
+    return na.sum() ** 2 / sq.sum() if sq.sum() > 0 else np.inf
+
+
+def _chi2_rejects(arm, cl, m, J):
+    """Ktest's homogeneity test of one indicator's share over the clusters of 2 or more rows."""
+    multi = m >= 2
+    if multi.sum() < 2:
+        return True      # no test possible: apply the arm count (section 3)
+    n1 = np.bincount(cl, arm.astype(float), minlength=J)[multi]
+    mm = m[multi].astype(float)
+    p = n1.sum() / mm.sum()
+    if not 0 < p < 1:
+        return False
+    chi = np.sum((n1 - mm * p) ** 2 / (mm * p * (1 - p)))
+    return bool(stats.chi2.sf(chi, multi.sum() - 1) < KTEST_LEVEL)
+
+
+def _recentre(S, s):
+    return S - s * S.sum()
+
+
+def components(ic, cl, w, centring, arms, tests, v3a_parts=None):
+    """Every number the 111 candidates read, for one estimate.
+
+    ic : (n,) the library's influence curve of the estimate.
+    cl : (n,) cluster codes 0..J-1, every code holding positive weight mass.
+    w : (n,) weights (`q_g = sum w^2`, `m_g = sum w`).
+    centring : (n,) the estimate's centring mass (weights; treated weights for `att`).
+    arms : list of (n,) bool, the arms (or LTMLE follow indicators) the curve reads.
+    tests : list of (n,) bool, the indicators Ktest's chi-square reads (rejects if any rejects).
+    v3a_parts : list of ((n,) part, (n,) mass) or None. V3a sums each part per cluster,
+        re-centres it on its own mass share and divides by 1 - that share (section 3); None
+        means V3a falls back to V3 (LTMLE, continuous exposure).
+    """
+    ic = np.asarray(ic, float)
+    n = ic.size
+    J = int(cl.max()) + 1
+    m = np.bincount(cl, minlength=J)                      # rows per cluster
+    mass = np.bincount(cl, w, minlength=J)
+    cm = np.bincount(cl, centring, minlength=J)
+    s = cm / cm.sum()
+    S = _recentre(np.bincount(cl, ic, minlength=J), s)   # section 2 re-centring
+    q = np.bincount(cl, w * w, minlength=J)
+    tq = q / q.sum()
+    Q = np.bincount(cl, ic * ic, minlength=J)
+    tQ = Q / Q.sum()
+    lev_ok = bool(np.all(s < 1 - 1e-12))
+    one_s = np.where(s < 1 - 1e-12, 1 - s, np.nan)
+    c1 = 1 - 2 * np.sum(s * tQ) + np.sum(s * s)
+    var = {
+        "V0": J / (J - 1) * np.sum(S ** 2) / n ** 2,
+        "V1": np.sum(S ** 2) / c1 / n ** 2 if c1 > 0 else np.nan,
+        "V2": np.sum(S ** 2 / one_s) / n ** 2,
+        "V3": (J - 1) / J * np.sum((S / one_s) ** 2) / n ** 2,
+    }
+    # arm quantities (section 3); V3a and V3t only after the arm counts
+    carry = min(int(np.sum(np.bincount(cl, w * a, minlength=J) > 0)) for a in arms) if arms else J
+    single = all(np.all((np.bincount(cl, a.astype(float), minlength=J) % m) == 0) for a in arms) if arms else False
+    kish_d = min((_arm_kish(a, w, cl, m, J, True) for a in arms), default=np.inf)
+    kish_u = min((_arm_kish(a, w, cl, m, J, False) for a in arms), default=np.inf)
+    rej = any(_chi2_rejects(a, cl, m, J) for a in tests) if tests else False
+    arm_whole = False     # one cluster carries a whole arm: the arm count withholds, V3a never runs
+    if v3a_parts is None:
+        var["V3a"] = var["V3"]
+    else:
+        tot = np.zeros(J)
+        for part, pm in v3a_parts:
+            pmc = np.bincount(cl, pm, minlength=J)
+            if pmc.sum() <= 0:
+                continue
+            sa = pmc / pmc.sum()
+            if np.any(sa >= 1 - 1e-12):
+                arm_whole = True
+                break
+            tot += _recentre(np.bincount(cl, part, minlength=J), sa) / (1 - sa)
+        var["V3a"] = np.nan if arm_whole else (J - 1) / J * np.sum(tot ** 2) / n ** 2
+    var["V3t"] = var["V3a"] if rej else var["V3"]
+    # counts
+    rh = icc(ic, cl, m.astype(float))
+    R4g = np.bincount(cl, ic ** 4, minlength=J)
+    kap = n * np.sum(ic ** 4) / np.sum(ic ** 2) ** 2
+    g2 = np.sum(Q ** 2 - R4g) + R4g.sum() / kap
+    K0 = gstar(q)
+    prox = {"K0": q, "Krho": q + rh * (mass ** 2 - q), "KA": mass ** 2}
+    K = {"K0_css": K0, "Krho_css": gstar(prox["Krho"]), "KA_css": gstar(prox["KA"]),
+         "KP_css": min(J, Q.sum() ** 2 / g2) if g2 > 0 else float(J),
+         "Karm_css": min(K0, kish_d), "Kcarry_css": min(K0, carry),
+         "Kclus_css": min(K0, kish_u) if single else K0,
+         "Ktest_css": min(K0, kish_d) if rej else K0,
+         "Kmass_css": gstar(mass), "raw": float(J)}
+    aw = {"V1": np.full(J, 1 / c1) if c1 > 0 else np.full(J, np.nan), "V2": 1 / one_s,
+          "V3": (J - 1) / J / one_s ** 2}
+    for p, g in prox.items():
+        for b in IK_BASES:
+            K[f"{p}_ik_{b}"] = satt(g, s, aw[b]) + 1 if lev_ok and np.all(np.isfinite(aw[b])) else np.nan
+    infl = math.sqrt((J - 1) / J * np.sum((tq * (1 - 2 * s) + s * s) / one_s ** 2)) if lev_ok else np.inf
+    return {"J": J, "var": np.array([var[v] for v in VARIANCES]), "K": np.array([K[k] for k in KCOLS]),
+            "I": infl, "rho": rh, "rej": rej, "smax": float(s.max()), "arm_whole": arm_whole}
+
+
+_VIDX = {v: i for i, v in enumerate(VARIANCES)}
+_KIDX = {k: i for i, k in enumerate(KCOLS)}
+
+
+def count_column(V, K):
+    """The stored count column a candidate reads."""
+    if K.endswith("_ik"):
+        base = V.rstrip("c")
+        base = "V3" if base in ("V3a", "V3t") else base
+        return _KIDX[f"{K[:-3]}_ik_{base}"]
+    return _KIDX[K]
+
+
+def readout(var, kvec, infl, floor, V, K, jk1=None):
+    """One candidate's (K, label, half-width) from stored components.
+
+    var, kvec : the `components` arrays; infl : `I`; floor : the estimate's floor.
+    jk1 : None, or (replicate se, replicate df) for a JK1 cell: the replicate path keeps
+        survey's variance and df (section 6), the candidate only labels it, at the default
+        point floor, and never withholds.
+    """
+    cond = V.endswith("c") and V != "V0"
+    base = V[:-1] if cond else V
+    k = float(kvec[count_column(V, K)])
+    v = float(var[_VIDX[base]])
+    if jk1 is not None:
+        se, df = jk1
+        kr = math.floor(k + 0.5) if np.isfinite(k) else -1
+        sup = kr >= JK1_FLOOR and (infl <= I_MAX or not cond)
+        crit = stats.t.ppf(0.975, df) if np.isfinite(df) else stats.norm.ppf(0.975)
+        return k, (SUPPORTED if sup else PLUGIN), crit * se
+    if not (np.isfinite(k) and np.isfinite(v)):
+        return k, WITHHELD, np.nan
+    kr = math.floor(k + 0.5)
+    if kr < TMIN:
+        return k, WITHHELD, np.nan
+    sup = kr >= floor and (not cond or infl <= I_MAX)
+    crit = stats.t.ppf(0.975, k - 2) if kr < TREF else stats.norm.ppf(0.975)
+    return k, (SUPPORTED if sup else PLUGIN), crit * math.sqrt(v)
