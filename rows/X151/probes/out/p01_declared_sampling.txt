@@ -1,0 +1,4 @@
+two-phase declared pi, cross_fit False {'logistic': (0.14512101532334593, 0.031267418039369096, 'supported'), 'dummy': (0.14512101532334593, 0.031267418039369096, 'supported'), 'boom': (0.14512101532334593, 0.031267418039369096, 'supported')}
+two-phase declared pi, cross_fit True {'logistic': (0.145262342939031, 0.03176719188485203, 'experimental'), 'dummy': (0.145262342939031, 0.03176719188485203, 'experimental'), 'boom': (0.145262342939031, 0.03176719188485203, 'experimental')}
+case-control, cross_fit False {'logistic': (0.1521005764845217, 0.023401074533702552, 'supported'), 'boom': (0.1521005764845217, 0.023401074533702552, 'supported')}
+case-control, cross_fit True {'logistic': (0.15400664974933076, 0.023579717894359625, 'experimental'), 'boom': (0.15400664974933076, 0.023579717894359625, 'experimental')}

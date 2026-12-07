@@ -1,0 +1,1244 @@
+{
+ "cells": [
+  {
+   "name": "iid_giant0.1",
+   "kind": "point",
+   "law": "iid",
+   "design": "giant0.1",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0"
+   ],
+   "R": 4000,
+   "random_size": false,
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15
+   }
+  },
+  {
+   "name": "iid_giant0.3",
+   "kind": "point",
+   "law": "iid",
+   "design": "giant0.3",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0"
+   ],
+   "R": 4000,
+   "random_size": false,
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15
+   }
+  },
+  {
+   "name": "iid_giant0.5",
+   "kind": "point",
+   "law": "iid",
+   "design": "giant0.5",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0"
+   ],
+   "R": 2000,
+   "random_size": false,
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15
+   }
+  },
+  {
+   "name": "iid_giant0.7",
+   "kind": "point",
+   "law": "iid",
+   "design": "giant0.7",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0"
+   ],
+   "R": 2000,
+   "random_size": false,
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15
+   }
+  },
+  {
+   "name": "iid_giant0.9",
+   "kind": "point",
+   "law": "iid",
+   "design": "giant0.9",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0"
+   ],
+   "R": 2000,
+   "random_size": false,
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15
+   }
+  },
+  {
+   "name": "iid_fewlarge",
+   "kind": "point",
+   "law": "iid",
+   "design": "fewlarge",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0"
+   ],
+   "R": 4000,
+   "random_size": false,
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15
+   }
+  },
+  {
+   "name": "iid_tenlarge",
+   "kind": "point",
+   "law": "iid",
+   "design": "tenlarge",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0"
+   ],
+   "R": 4000,
+   "random_size": false,
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15
+   }
+  },
+  {
+   "name": "iid_equal100",
+   "kind": "point",
+   "law": "iid",
+   "design": "equal100",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0"
+   ],
+   "R": 4000,
+   "random_size": false,
+   "rule1": true,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15
+   }
+  },
+  {
+   "name": "iid_equal201",
+   "kind": "point",
+   "law": "iid",
+   "design": "equal201",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0"
+   ],
+   "R": 4000,
+   "random_size": false,
+   "rule1": true,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15
+   }
+  },
+  {
+   "name": "iid_slack10",
+   "kind": "point",
+   "law": "iid",
+   "design": "slack10",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0"
+   ],
+   "R": 4000,
+   "random_size": false,
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15
+   }
+  },
+  {
+   "name": "iid_floor9",
+   "kind": "point",
+   "law": "iid",
+   "design": "floor9",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0"
+   ],
+   "R": 4000,
+   "random_size": false,
+   "rule1": true,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15
+   }
+  },
+  {
+   "name": "iid_floor10",
+   "kind": "point",
+   "law": "iid",
+   "design": "floor10",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0"
+   ],
+   "R": 4000,
+   "random_size": false,
+   "rule1": true,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15
+   }
+  },
+  {
+   "name": "iid_geom_J20",
+   "kind": "point",
+   "law": "iid",
+   "design": "geom_J20",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0"
+   ],
+   "R": 2000,
+   "random_size": true,
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15
+   }
+  },
+  {
+   "name": "iid_geom_J50",
+   "kind": "point",
+   "law": "iid",
+   "design": "geom_J50",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0"
+   ],
+   "R": 2000,
+   "random_size": true,
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15
+   }
+  },
+  {
+   "name": "iid_lnorm1_J20",
+   "kind": "point",
+   "law": "iid",
+   "design": "lnorm1_J20",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0"
+   ],
+   "R": 2000,
+   "random_size": true,
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15
+   }
+  },
+  {
+   "name": "iid_lnorm1_J30",
+   "kind": "point",
+   "law": "iid",
+   "design": "lnorm1_J30",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0"
+   ],
+   "R": 2000,
+   "random_size": true,
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15
+   }
+  },
+  {
+   "name": "iid_lnorm1_J50",
+   "kind": "point",
+   "law": "iid",
+   "design": "lnorm1_J50",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0"
+   ],
+   "R": 2000,
+   "random_size": true,
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15
+   }
+  },
+  {
+   "name": "iid_lnorm1.5_J50",
+   "kind": "point",
+   "law": "iid",
+   "design": "lnorm1.5_J50",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0"
+   ],
+   "R": 2000,
+   "random_size": true,
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15
+   }
+  },
+  {
+   "name": "iid_pois20_J100",
+   "kind": "point",
+   "law": "iid",
+   "design": "pois20_J100",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0"
+   ],
+   "R": 2000,
+   "random_size": true,
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15
+   }
+  },
+  {
+   "name": "iid_unif2_18_J10",
+   "kind": "point",
+   "law": "iid",
+   "design": "unif2_18_J10",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0"
+   ],
+   "R": 2000,
+   "random_size": true,
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15
+   }
+  },
+  {
+   "name": "iid_mix6",
+   "kind": "point",
+   "law": "mix6",
+   "design": "equal100",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0",
+    "att"
+   ],
+   "R": 4000,
+   "random_size": false,
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15,
+    "att": 15
+   }
+  },
+  {
+   "name": "iid_mix30",
+   "kind": "point",
+   "law": "mix30",
+   "design": "equal100",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0",
+    "att"
+   ],
+   "R": 4000,
+   "random_size": false,
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15,
+    "att": 15
+   }
+  },
+  {
+   "name": "re_giant0.3",
+   "kind": "point",
+   "law": "re",
+   "design": "giant0.3",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0"
+   ],
+   "R": 4000,
+   "random_size": false,
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15
+   }
+  },
+  {
+   "name": "re_giant0.5",
+   "kind": "point",
+   "law": "re",
+   "design": "giant0.5",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0"
+   ],
+   "R": 2000,
+   "random_size": false,
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15
+   }
+  },
+  {
+   "name": "re_fewlarge",
+   "kind": "point",
+   "law": "re",
+   "design": "fewlarge",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0"
+   ],
+   "R": 4000,
+   "random_size": false,
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15
+   }
+  },
+  {
+   "name": "re_tenlarge",
+   "kind": "point",
+   "law": "re",
+   "design": "tenlarge",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0"
+   ],
+   "R": 4000,
+   "random_size": false,
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15
+   }
+  },
+  {
+   "name": "re_equal100",
+   "kind": "point",
+   "law": "re",
+   "design": "equal100",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0"
+   ],
+   "R": 4000,
+   "random_size": false,
+   "rule1": true,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15
+   }
+  },
+  {
+   "name": "re_lnorm1_J30",
+   "kind": "point",
+   "law": "re",
+   "design": "lnorm1_J30",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0"
+   ],
+   "R": 16000,
+   "random_size": true,
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15
+   }
+  },
+  {
+   "name": "re_geom_J50",
+   "kind": "point",
+   "law": "re",
+   "design": "geom_J50",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0"
+   ],
+   "R": 2000,
+   "random_size": true,
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15
+   }
+  },
+  {
+   "name": "re+_fewlarge",
+   "kind": "point",
+   "law": "re+",
+   "design": "fewlarge",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0"
+   ],
+   "R": 12000,
+   "random_size": false,
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15
+   }
+  },
+  {
+   "name": "re+_giant0.3",
+   "kind": "point",
+   "law": "re+",
+   "design": "giant0.3",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0"
+   ],
+   "R": 4000,
+   "random_size": false,
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15
+   }
+  },
+  {
+   "name": "re+_equal100",
+   "kind": "point",
+   "law": "re+",
+   "design": "equal100",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0"
+   ],
+   "R": 4000,
+   "random_size": false,
+   "rule1": true,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15
+   }
+  },
+  {
+   "name": "ct_equal100",
+   "kind": "point",
+   "law": "ct",
+   "design": "equal100",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0",
+    "att"
+   ],
+   "R": 4000,
+   "random_size": false,
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15,
+    "att": 15
+   }
+  },
+  {
+   "name": "ct_equal40",
+   "kind": "point",
+   "law": "ct",
+   "design": "equal40",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0",
+    "att"
+   ],
+   "R": 4000,
+   "random_size": false,
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15,
+    "att": 15
+   }
+  },
+  {
+   "name": "ct_fewlarge",
+   "kind": "point",
+   "law": "ct",
+   "design": "fewlarge",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0",
+    "att"
+   ],
+   "R": 2000,
+   "random_size": false,
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15,
+    "att": 15
+   }
+  },
+  {
+   "name": "ct_lnorm1_J30",
+   "kind": "point",
+   "law": "ct",
+   "design": "lnorm1_J30",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0",
+    "att"
+   ],
+   "R": 4000,
+   "random_size": true,
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15,
+    "att": 15
+   }
+  },
+  {
+   "name": "ct_geom_J50",
+   "kind": "point",
+   "law": "ct",
+   "design": "geom_J50",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0",
+    "att"
+   ],
+   "R": 8000,
+   "random_size": true,
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15,
+    "att": 15
+   }
+  },
+  {
+   "name": "ct+_fewlarge",
+   "kind": "point",
+   "law": "ct+",
+   "design": "fewlarge",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0",
+    "att"
+   ],
+   "R": 2000,
+   "random_size": false,
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15,
+    "att": 15
+   }
+  },
+  {
+   "name": "ct+_giant0.3",
+   "kind": "point",
+   "law": "ct+",
+   "design": "giant0.3",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0",
+    "att"
+   ],
+   "R": 2000,
+   "random_size": false,
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15,
+    "att": 15
+   }
+  },
+  {
+   "name": "ct+_lnorm1_J30",
+   "kind": "point",
+   "law": "ct+",
+   "design": "lnorm1_J30",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0",
+    "att"
+   ],
+   "R": 5600,
+   "random_size": true,
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15,
+    "att": 15
+   }
+  },
+  {
+   "name": "cv_equal100",
+   "kind": "point",
+   "law": "cv",
+   "design": "equal100",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0"
+   ],
+   "R": 4000,
+   "random_size": false,
+   "rule1": true,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15
+   }
+  },
+  {
+   "name": "cv_fewlarge",
+   "kind": "point",
+   "law": "cv",
+   "design": "fewlarge",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0"
+   ],
+   "R": 4000,
+   "random_size": false,
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15
+   }
+  },
+  {
+   "name": "cvp_equal12x15",
+   "kind": "point",
+   "law": "cvp",
+   "design": "equal12x15",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0"
+   ],
+   "R": 2000,
+   "random_size": false,
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15
+   }
+  },
+  {
+   "name": "ctk4_equal40",
+   "kind": "point",
+   "law": "ctk4",
+   "design": "equal40",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0",
+    "att"
+   ],
+   "R": 2000,
+   "random_size": false,
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15,
+    "att": 15
+   }
+  },
+  {
+   "name": "ctk6_equal40",
+   "kind": "point",
+   "law": "ctk6",
+   "design": "equal40",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0",
+    "att"
+   ],
+   "R": 2000,
+   "random_size": false,
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15,
+    "att": 15
+   }
+  },
+  {
+   "name": "ctk20_equal40",
+   "kind": "point",
+   "law": "ctk20",
+   "design": "equal40",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0",
+    "att"
+   ],
+   "R": 4000,
+   "random_size": false,
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15,
+    "att": 15
+   }
+  },
+  {
+   "name": "ctk6_equal100",
+   "kind": "point",
+   "law": "ctk6",
+   "design": "equal100",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0",
+    "att"
+   ],
+   "R": 2000,
+   "random_size": false,
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15,
+    "att": 15
+   }
+  },
+  {
+   "name": "ctk36_equal40",
+   "kind": "point",
+   "law": "ctk36",
+   "design": "equal40",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0",
+    "att"
+   ],
+   "R": 2000,
+   "random_size": false,
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15,
+    "att": 15
+   }
+  },
+  {
+   "name": "ctk12_equal40",
+   "kind": "point",
+   "law": "ctk12",
+   "design": "equal40",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0",
+    "att"
+   ],
+   "R": 4000,
+   "random_size": false,
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15,
+    "att": 15
+   }
+  },
+  {
+   "name": "iid_w10_equal100",
+   "kind": "point",
+   "law": "iid",
+   "design": "equal100",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0"
+   ],
+   "R": 2000,
+   "random_size": false,
+   "weights": "w10",
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15
+   }
+  },
+  {
+   "name": "iid_invN_lnorm1.5_J50",
+   "kind": "point",
+   "law": "iid",
+   "design": "lnorm1.5_J50",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0"
+   ],
+   "R": 2000,
+   "random_size": true,
+   "weights": "invN",
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15
+   }
+  },
+  {
+   "name": "re_w10_equal100",
+   "kind": "point",
+   "law": "re",
+   "design": "equal100",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0"
+   ],
+   "R": 2000,
+   "random_size": false,
+   "weights": "w10",
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15
+   }
+  },
+  {
+   "name": "iid_attc_giant0.3",
+   "kind": "point",
+   "law": "attc",
+   "design": "giant0.3",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0",
+    "att"
+   ],
+   "R": 2000,
+   "random_size": false,
+   "rule1": false,
+   "floors": {
+    "ate": 9,
+    "ey1": 15,
+    "ey0": 15,
+    "att": 15
+   }
+  },
+  {
+   "name": "ltmle_iid_giant0.5",
+   "kind": "ltmle",
+   "law": "ltmle_iid",
+   "design": "giant0.5",
+   "estimands": [
+    "ate_regimen[always vs never]",
+    "ey_regimen[always]",
+    "ey_regimen[never]"
+   ],
+   "R": 2000,
+   "random_size": false,
+   "rule1": false,
+   "floors": {
+    "ate_regimen[always vs never]": 4,
+    "ey_regimen[always]": 9,
+    "ey_regimen[never]": 9
+   }
+  },
+  {
+   "name": "ltmle_re_giant0.5",
+   "kind": "ltmle",
+   "law": "ltmle_re",
+   "design": "giant0.5",
+   "estimands": [
+    "ate_regimen[always vs never]",
+    "ey_regimen[always]",
+    "ey_regimen[never]"
+   ],
+   "R": 2000,
+   "random_size": false,
+   "rule1": false,
+   "floors": {
+    "ate_regimen[always vs never]": 4,
+    "ey_regimen[always]": 9,
+    "ey_regimen[never]": 9
+   }
+  },
+  {
+   "name": "ltmle_iid_lnorm1_J30",
+   "kind": "ltmle",
+   "law": "ltmle_iid",
+   "design": "lnorm1_J30",
+   "estimands": [
+    "ate_regimen[always vs never]",
+    "ey_regimen[always]",
+    "ey_regimen[never]"
+   ],
+   "R": 2000,
+   "random_size": true,
+   "rule1": false,
+   "floors": {
+    "ate_regimen[always vs never]": 4,
+    "ey_regimen[always]": 9,
+    "ey_regimen[never]": 9
+   }
+  },
+  {
+   "name": "ltmle_re_lnorm1_J30",
+   "kind": "ltmle",
+   "law": "ltmle_re",
+   "design": "lnorm1_J30",
+   "estimands": [
+    "ate_regimen[always vs never]",
+    "ey_regimen[always]",
+    "ey_regimen[never]"
+   ],
+   "R": 2000,
+   "random_size": true,
+   "rule1": false,
+   "floors": {
+    "ate_regimen[always vs never]": 4,
+    "ey_regimen[always]": 9,
+    "ey_regimen[never]": 9
+   }
+  },
+  {
+   "name": "ltmle_iid_ltmle5",
+   "kind": "ltmle",
+   "law": "ltmle_iid",
+   "design": "ltmle5",
+   "estimands": [
+    "ate_regimen[always vs never]",
+    "ey_regimen[always]",
+    "ey_regimen[never]"
+   ],
+   "R": 4000,
+   "random_size": false,
+   "rule1": false,
+   "floors": {
+    "ate_regimen[always vs never]": 4,
+    "ey_regimen[always]": 9,
+    "ey_regimen[never]": 9
+   }
+  },
+  {
+   "name": "ltmle_re+_ltmle5",
+   "kind": "ltmle",
+   "law": "ltmle_re+",
+   "design": "ltmle5",
+   "estimands": [
+    "ate_regimen[always vs never]",
+    "ey_regimen[always]",
+    "ey_regimen[never]"
+   ],
+   "R": 4000,
+   "random_size": false,
+   "rule1": false,
+   "floors": {
+    "ate_regimen[always vs never]": 4,
+    "ey_regimen[always]": 9,
+    "ey_regimen[never]": 9
+   }
+  },
+  {
+   "name": "jk1_iid_psu_giant0.5",
+   "kind": "jk1",
+   "law": "jk1_iid",
+   "design": "psu_giant0.5",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0"
+   ],
+   "R": 2000,
+   "random_size": false,
+   "rule1": false,
+   "floors": {
+    "ate": 10,
+    "ey1": 10,
+    "ey0": 10
+   }
+  },
+  {
+   "name": "jk1_iid_lnorm1_J60",
+   "kind": "jk1",
+   "law": "jk1_iid",
+   "design": "lnorm1_J60",
+   "estimands": [
+    "ate",
+    "ey1",
+    "ey0"
+   ],
+   "R": 2000,
+   "random_size": true,
+   "rule1": false,
+   "floors": {
+    "ate": 10,
+    "ey1": 10,
+    "ey0": 10
+   }
+  }
+ ],
+ "candidates": [
+  "lead",
+  "lead/W",
+  "F3",
+  "F3/0.01",
+  "rT (rev 4)",
+  "no gate",
+  "today"
+ ],
+ "params": {
+  "TAU": 0.8,
+  "RE_PLUS": {
+   "tau0": 1.8,
+   "tau1": 3.0,
+   "lam": -2.0
+  },
+  "LTMLE_RE_PLUS": {
+   "tau0": 5.0,
+   "tau1": 6.0,
+   "lam": -3.0
+  },
+  "CT_ALPHA": 0.8,
+  "CT_BETA": 0.5,
+  "CT_PLUS": {
+   "tau0": 1.5
+  },
+  "CV_GAMMA": 1.0,
+  "CVP_SD": 1.0,
+  "MIX": [
+   6,
+   0.9,
+   0.02
+  ],
+  "MIX30": [
+   30,
+   0.9,
+   0.02
+  ],
+  "ATT_CONC": [
+   0.8,
+   0.1
+  ],
+  "N": 2000
+ }
+}

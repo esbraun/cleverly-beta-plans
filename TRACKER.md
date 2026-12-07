@@ -46,21 +46,22 @@ rule holds: no margin, law, budget or cell changes to pass a test.
 | rank | row | what it covers | closes when | depends on |
 | ---: | --- | --- | --- | --- |
 | 1 | X147-F1 | blocker: `treatment_adjustment` naming a column dropped as a duplicate empties the treatment model; biased estimate reads `supported` (`findings/X147-F1.md`) | fix merged with a regression witness | none |
-| 1b | X151-F1, F2 | blockers: `supported` CIs too narrow, dominant cluster ([F1](external-review/library-audit-2026-12-06/findings/X151-F1.md)); JK1 columns declared BRR ([F2](external-review/library-audit-2026-12-06/findings/X151-F2.md)), X151 | fixed, merged | none |
+| 1b | X151-F1, F5, F6 | blockers: short `supported` CIs (`findings/X151-F*`), X151; F2 fixed (#1012) | merged | none |
 | 1c | X182-F5 | blocker: a fixed `g_bounds` narrower than the studied bound and `"auto"` (e.g. 0.3) reads `supported`; the truncation remainder is outside the interval ([finding](external-review/library-audit-2026-12-06/findings/X182-F5.md)). Owner: X182 thread, cleverly-tmle #1010 | merged with label witnesses and a mutation control | none |
 | 9b | X182-F7 | major: a `nuisance_bound` above the studied 0.01 reads `supported` on missing-outcome, missing-treatment and intermediate fits ([finding](external-review/library-audit-2026-12-06/findings/X182-F7.md)). Owner: X182 | merged, tests | X182-F5 |
 | 2 | X163-F4 | LTMLE: a structural positivity violation (non-followers with g near 0) gives a `supported` estimate and no warning; point warns ([finding](external-review/library-audit-2026-12-06/findings/X163-F4.md)). Owner: X163 thread | a node-level check over every at-risk unit warns and reports, with a regression test and a deliberate-mutation witness, merged | none |
 | 3 | X163-F1 | Longitudinal containers crash on string and categorical covariates (integer-category `Categorical` silently read as codes); point one-hot encodes ([finding](external-review/library-audit-2026-12-06/findings/X163-F1.md)). Owner: X163 thread | encoded as the point family does, wide and long panel, with tests, merged | none |
 | 3b | X168-F4 | hazard survival fits: X163-F4's follower-only positivity reading ([finding](external-review/library-audit-2026-12-06/findings/X168-F4.md)). Owner: X168 | hazard check over at-risk units, witness, merged | X163-F4 |
+| 3c | X151-F12 | blocker: weighted two-phase reads `supported`, no evidence; X182, #1023 | merged | none |
 | 1d | X158-F1 | blocker: a stratified in-sample continuous-dose identity MSM reads `supported` (row `T16.dose_identity`) while its registered slope cells cover 0.83 to 0.86 with SE ratio 0.69 to 0.75 ([finding](external-review/library-audit-2026-12-06/findings/X158-F1.md)). Owner: X158 thread (hot file `_support_rows.py`: X182) | label fix merged with a witness; no `supported` interval until X158-F2 and a calibration cell | none |
 | 9c | X158-F2 | major: the continuous-dose MSM plug-in is a trapezoid sum while its clever covariate targets the integral; estimates spread about twice the reported SE and are not doubly robust ([finding](external-review/library-audit-2026-12-06/findings/X158-F2.md)). Owner: X158 | plan, review, fix with a calibration study, merged | X158-F1 |
 | 1e | X156-F8 | blocker: `Scale`, `Piecewise` and declared `ModifiedPolicy` read `supported` on T-point-shift-learned-density (and T21), whose evidence covers only additive shifts ([finding](external-review/library-audit-2026-12-06/findings/X156-F8.md)). Owner: X182 | per-row policy-form record and a group-A condition merged, with a witness | none |
 | 4b | X156-F1 | major: a one-policy `ModifiedTreatmentPolicyEffect` (and X157-F1's one-tilt `IncrementalEffect`) runs every fit and returns no estimate, then `summary()` raises ([finding](external-review/library-audit-2026-12-06/findings/X156-F1.md)). Owner: X156 | cleverly-tmle #1034 merged | none |
 | 4 | X147-F2 | major: C-TMLE listed for RR, OR and EY crashes at its default `selection_estimand` (`findings/X147-F2.md`) | fix merged (same thread as X147-F1) | none |
+| 5 | X151-F11 | major: `keep_learners` crashes designs, X151; fixed (#1024) | tests, merged | none |
 | 6 | X146-F9 | major, X166 (X146-F1-3, F8 merged) | merged, tests | none |
 | 7 | X172-F2 | major: case-control placebo keeps the A-Y link ([finding](external-review/library-audit-2026-12-06/findings/X172-F2.md)). Owner: X172 thread | fix with exact-law witness merged | none |
 | 8 | X172-F1 | major: continuous NCO crashes a classifier fit (`findings/X172-F1.md`). Owner: X172 | refusal and control learner merged | none |
-| 9 | X149-F1 | major: a band over clustered estimates built without `cluster=` is too narrow (`findings/X149-F1.md`). Owner: X149 thread | refusal with regression witness merged | none |
 | 9b | X150-F8 | major: `n_jobs=4` peaks at 10.5 designs above input at R1 (`findings/X150-F8.md`). Owner: X136 | X136 fix merged | none |
 | 9d | X168-F5 | major: survival fits hold 13-15 designs, pooled 7-10 GB at R0 (`findings/X168-F5.md`). Owner: X137 | X137 part 1 merged with residuals (a), (b), (c) recorded in X168-F5's disposition; F5 closes when part 2 settles (a) and (c) and the cross-fitted pooled 1M cell meets the amended line (b) | none |
 | 10 | X172-F10 | major: NCO in the adjustment set prints a rounding-error z (`findings/X172-F10.md`). Owner: X172 | refusal merged | none |
@@ -149,9 +150,9 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 125 | X144 Opt-in double cross-fitting for point TMLE: each nuisance on its own split, targeting on a third, roles rotated; other routes refuse; scope `rows/X144/scope.md` | queued: Eric approved 2026-12-04 (decision card in thread "Assess paper for nuisance handling") to start after the no-new-rows pause lifts | none | when rows reopen: read McClean et al. (arXiv 2403.15175) and Newey and Robins (arXiv 1801.09138) first-hand via the local research thread, then the plan |
 | 128 | X147 Study API and data ingestion (adversarial audit, wave 1) | fixing (thread "Audit Study API and data ingestion"); C1-C3, C6, C7 done at 7fec4e78; F3 fixed (cleverly-tmle #1004); minors F4-F12 in #1013; F1-F2 with the fix thread; X136 evidence filed | none | merge #1013; read C4/C5 when the X145 fuzzer lands |
 | 129 | X148 Result surfaces, summaries and saved artifacts (adversarial audit, wave 1) | fixing; F1-F11 in `rows/X148/progress.md`; minors merged (#1015); F7 PR #1025 | none | merge #1025; X148-F11; C5 |
-| 130 | X149 Inference plumbing (adversarial audit, wave 1) | audit filed (thread "Audit inference plumbing"): F1 major, F2-F4 minor; C4-C6 wait for X145 | none | fix X149-F1; minors batch PR |
+| 130 | X149 Inference plumbing (adversarial audit, wave 1) | fixes merged (thread "Audit inference plumbing"): F1 (cleverly-tmle #1005); F2-F4, X163-F3, X159-F2 (#1017); C6 scale passed | X145 fuzzer, cross-check | C4 fuzzer and C5 cross-check readings |
 | 131 | X150 Point TMLE: core targets and targeting options (adversarial audit, wave 1) | fixing ("Audit point TMLE core targets"); F1-F4, F7 fixed (cleverly-tmle #1019, 12-07); X156-F6 fixed (#1042, 12-07); F5 X151's study; F8 major (fix table, X136); C6 done | X182 (F6) | close when X182's F6 merges |
-| 132 | X151 Point sampling designs (adversarial audit, wave 3) | auditing | X151 thread | F1, F2; C2-C7 |
+| 132 | X151 Point sampling designs (wave 3) | fixing | X151 | F1 D2 ran; selection waits on Eric |
 | 133 | X152 Point estimand extensions (adversarial audit, wave 3) | approved 2026-12-06; scope `rows/X152/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 134 | X153 Collaborative TMLE and DR-TMLE (adversarial audit, wave 3) | approved 2026-12-06; scope `rows/X153/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 135 | X154 Adaptive TMLE with external data, and adaptive IPTW (adversarial audit, wave 3) | audit (thread "Audit adaptive TMLE (X154)"), claimed 2026-12-07; scope `rows/X154/scope.md`; first: X176-reported atmle on incremental_mean runs instead of refusing (bug) | none | file and fix the atmle refusal bug; promises.md (C1), then probes at the pinned main commit |
@@ -180,7 +181,6 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 158 | X177 Positivity, truncation and balance (adversarial audit, wave 2) | auditing (thread "Audit positivity, truncation and balance (X177)"); scope `rows/X177/scope.md` | none | promises.md, then probes |
 | 159 | X178 Diagnostics core (adversarial audit, wave 2) | approved 2026-12-06; scope `rows/X178/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 160 | X179 Nuisance validation tools (adversarial audit, wave 4) | approved 2026-12-06; scope `rows/X179/scope.md` | none | claim in wave order; read the plan, then promises.md |
-| 161 | X180 Plots: result displays (adversarial audit, wave 2) | fixing (thread "Audit result plots (X180)"); audit done, findings review 1 clean; X180-F1 to F6 minor, F7 nit, all in the minors PR cleverly-tmle #1031 | none | merge #1031 on green CI, close the row |
 | 162 | X181 Plots: diagnostic displays (adversarial audit, wave 2) | fixing (thread "Audit diagnostic plots (X181)"); audit filed, findings review clean: F1-F3, F5 minor (minors PR cleverly-tmle #1033), F4 major to X143 | none | merge #1033 on green CI, then close-row |
 | 163 | X182 Catalog, support-label and docs cross-check (adversarial audit, wave 1) | approved 2026-12-06; scope `rows/X182/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 164 | X183 Shipped datasets and their truths (adversarial audit, wave 4) | approved 2026-12-06; scope `rows/X183/scope.md` | none | claim in wave order; read the plan, then promises.md |
@@ -219,7 +219,6 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-12-07 03:xx: X136 claimed; Part A (X150-F8) plan rev 1.
 - 2026-12-07 04:4x: RELEASE-0.2.11 opened as row 165 (Eric 04:19Z); plan rev 2.
 - 2026-12-07 09:3x: X177 claimed (thread "Audit positivity, truncation and balance (X177)").
-- 2026-12-07 09:3x: X180 claimed (thread "Audit result plots (X180)").
 - 2026-12-07 09:3x: X175 claimed by thread "Audit omitted-variable sensitivity (X175)"; audit started.
 - 2026-12-07 09:3x: X158 claimed (thread "Audit dose-response curves (X158)").
 - 2026-12-07 09:3x: X176 claimed (thread "Audit sensitivity bounds (X176)").
