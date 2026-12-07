@@ -8,12 +8,14 @@ Audit finding X155-F5 (major, memory). `fit_dictionary` kept every distinct join
 - The default dictionary holds its joint levels as an `(L, k)` array from `np.unique(..., axis=0)`, and `_codes` looks rows up with one vectorized `np.unique(..., return_inverse=True)`. The order is the lexicographic order the sorted tuples had, so codes and columns are unchanged.
 - A declared dictionary never codes the joint levels, so it holds none (`levels` has shape `(0, k)`). The appendix start (`low_columns`) reads a new `column_values` field: each categorical column's sorted training values, the same values it read off the joint levels before.
 
-Measured on the audit harness cell (route `rows/X155/probes/route_riesz.py`, R0, L0, `dictionary="linear"`): 11.47 GB and 95 s before, 1.63 GB and 60 s after (overhead 59 s). Evidence is in cleverly-beta-plans `rows/X141/audit-evidence-X155.md`.
+Measured on the audit harness cell (peak in GiB) (route `rows/X155/probes/route_riesz.py`, R0, L0, `dictionary="linear"`): 11.47 GB and 95 s before, 1.63 GB and 60 s after (overhead 59 s). Evidence is in cleverly-beta-plans `rows/X141/audit-evidence-X155.md`.
+
+Left as is, with the reviewer: each fold still stores the sorted training values of every continuous column (`knots`, about four designs at R0) for a declared dictionary, which only the appendix start reads, as on main. A refused default dictionary still builds its level array (one `np.unique`, transient) before R-D4 refuses.
 
 ## Tests
 
 - `test_the_default_codes_are_the_sorted_joint_levels_of_the_training_rows`: the array levels equal the sorted tuples of the training rows; each row's code matches the old dict lookup, including a `-0.0` and a level seen only off the training rows (unknown, zero on every crossed column); `column_values` hold each column's values.
-- `test_a_declared_dictionary_holds_no_joint_levels`: 20,000 rows of 30 binary columns; the fold keeps no joint levels and holds less than a twentieth of the design.
+- `test_a_declared_dictionary_holds_no_joint_levels`: 20,000 rows of 30 binary columns; the fold keeps no joint levels, and its pickled size is under a twentieth of the design.
 - Both fail on main. Targeted runs: `tests/unit/test_riesz_*.py`, ruff, mypy. The full suite runs in CI.
 
 ## Docs

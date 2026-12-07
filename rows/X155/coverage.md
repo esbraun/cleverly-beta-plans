@@ -40,7 +40,8 @@ notebook; the TR's opening example runs (p06 baseline).
 pass with clean refusals (p07): n below the folds, n = 40 and 1% treated (`DataError`, no
 minimizer), NaN and inf, all-zero outcome, a continuous outcome without `q_bounds`. Constant and
 duplicated covariates dropped with a warning. String, boolean and categorical columns fit.
-Perfect separation: see p14 (pending).
+Perfect separation (p14): no overlap at all reads supported with the interval withheld for an
+unsolved representer and no word on overlap, though `Tails.extreme` fires: X155-F6 (minor).
 
 ## C4 Errors and refusals
 
@@ -59,8 +60,8 @@ experimental; analytic labels equal `tmle`'s in every compared configuration.
 ## C6 Scale
 
 `rows/X141/audit-evidence-X155.md`. Default direct at p = 100: refused instantly (after F1).
-Analytic: pass. Declared dictionary: X155-F5 (major). Default within R-D4 at p = 1,025: p12
-(pending).
+Analytic: pass. Declared dictionary: X155-F5 (major). Default within R-D4 at p = 1,025: p12, 689 s at n = 600: X155-F7 (minor,
+information).
 
 ## C7 API
 
@@ -68,3 +69,15 @@ pass: no change to NumPy's global RNG, warning filters or rcParams (p13); result
 TMLE result's plus `from_fit`, `stacks`, `storage`, `strategy`, `submodel`. `plot()` leaves one
 open figure on point and regimen results: X181 (point) and X180 (longitudinal) own it, not
 refiled.
+
+## Diagnostics, assessment and persistence (TR section; added after findings review 1)
+
+pass (p15, n = 800 direct ATE): `representer_frame()` holds the held-out loss against the zero
+and cell-only representers, the balance, Kish share, tails flag, dictionary and tuning per stage;
+`plotting.weights` draws in 0.1 s; `covariate_balance` returns no null band with the
+`representer_frame()` redirect in `band_note`; no report, plot or summary fits any learner
+(every `LogisticRegression.fit` logged: none). Nit for the minors batch: the band note reads "the
+balance tests reads". Load-time validity: each rejection has a tamper witness in
+`tests/unit/test_riesz_persistence.py` (`POINT_MUTATIONS`, reordered and swapped regimen stages,
+curve, stored estimate, storage order, no stage record); pass by citation.
+
