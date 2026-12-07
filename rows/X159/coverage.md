@@ -65,7 +65,12 @@ stated upper bound (3,170 against 1,010) and belongs to X153.
 
 ## C6 Scale
 
-See the table below (filled as cells finish) and [X141 evidence](../X141/audit-evidence-X159.md).
+Pass at L0 ([X141 evidence](../X141/audit-evidence-X159.md)): every R0 overhead under 2 min
+(largest 45 s, EP with a cross-validated size; 180 fits, exactly as planned), every R0 peak under
+3 GB (largest 2.37 GB, EP on 70 modifiers), fitted overhead exponents 1.14 to 1.20 in n and 0.50
+to 0.83 in p, peak above data 1 to 3 copies of the design and 5.8 to 6.9 GB extrapolated to 1M.
+`planned_fits` is exact on every cell. CatBoost cells (R1, R2, threads, default) run by
+[runner brief](brief-scale-L1.md).
 
 ## C7 API consistency
 
