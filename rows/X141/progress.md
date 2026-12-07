@@ -9,15 +9,14 @@
   TRACKER fix row 9e; evidence in `rows/X141/audit-evidence-X159.md` via plans #1423) was routed
   here on 2026-12-07 and is planned after part 1.
 - Branches: plans `claude/project-thread-dy0om6`; cleverly-tmle `claude/project-thread-dy0om6`
-  at `777ea33a` (part 1 implemented; implementation reviews 1 and 2 remediated; solver sources
-  cited; C1 hook rewritten after C1 design review 1).
+  at `f05b5fe5`, frozen for C1 as `claude/x141-c1-run` (never moved).
 - Open PRs: plans #1445.
-- Running jobs: none outside this thread's reviewers (implementation review 3, C1 design review 2).
-- Open decisions: none.
-- Next step: remediate the two re-reviews; freeze `claude/x141-c1-run` at the final commit, mark
-  `brief-c1.md` READY, add Study queue items 69 and 70, ask the coordinator for the local run;
-  C2 cells (10k and 100k x 100 on `WorkingBasis(interactions=False)`, X154's F2 check); docs
-  impact; code PR after C1 passes.
+- Running jobs: C2 cells in this thread's cloud session (n 10,000 x 20, then 10,000 x 100
+  default and additive); C1 items 69 and 70 queued for the local thread.
+- Open decisions: Eric, ship part 1 now with X154-F2 still over its 2 min bar (n 1,000 x 20
+  at about 290 s, from over 28 min) or hold until it passes (decision card, 2026-12-07).
+- Next step: C1 locally; C2 records under `rows/X141/comparison/`; C2 runner brief for the
+  100k+ cells; docs impact and `nox -s docs`; code PR after C1 passes; F2 solver work.
 - Audit evidence: X154's `audit-evidence-X154.md` and findings X154-F1/F2/F3 (plans branch
   `claude/project-thread-0lvstd` until X154's plans PR merges).
 
@@ -49,3 +48,9 @@ One dated entry per step, newest last.
   1.1e-12, dictionary values exact. Implementation review 2 also showed hooked = unhooked on
   five scenarios including `h2_pooled`.
 - 2026-12-07: implementation review 2 (2 majors, 3 minors) remediated at `777ea33a`.
+- 2026-12-07: implementation review 4 approved; C1 design review 5 ready. C2 so far: n 600 x 10
+  paired 5 times with `bcf54f01`: 6.9-7.5 s against 10.2-10.9 s, identical estimates (passes);
+  n 1,000 x 20: 290 s, misses the 2 min bar. Profile: feature-sign steps 180 s of 309 (the
+  factor's follow 89 s), Newton fallback 59 s, LARS starts 49 s. A step cap of 32 gave 307 s and
+  16 gave 695 s (loaded), so remedy (iii) fails; (ii) cannot help, since LARS runs from the top
+  of the path. Column removal moved to LAPACK `qr_delete` (`f05b5fe5`, about 3x faster there).

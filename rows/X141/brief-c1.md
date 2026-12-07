@@ -1,7 +1,8 @@
 # X141 C1 runner brief: adaptive TMLE studies with the dense equivalence hook
 
-Status: DRAFT. Do not run until this line reads "READY" with the final commit filled in (the run
-waits for implementation review 2 and the C1 design re-review, plan section 5).
+Status: READY (2026-12-07). Final commit `f05b5fe5` on the frozen run branch
+`claude/x141-c1-run`. Implementation review 4 approved the code; C1 design review 5 found the
+design ready.
 
 ## Placement
 
@@ -20,7 +21,7 @@ their declared budgets, through `tests/canonical/atmle_equivalence.py`. It runs 
 `WorkingDictionary.fit` call with the dense `bcf54f01` code and records the comparison. The hook
 returns the candidate's results, so the study's values are the candidate's.
 
-- Repository: cleverly-tmle, **frozen run branch `claude/x141-c1-run`** at commit `<FINAL>`. The
+- Repository: cleverly-tmle, **frozen run branch `claude/x141-c1-run`** at commit `f05b5fe5`. The
   row thread never moves this branch. Never fetch, pull or reset during the run or on relaunch.
 - Checkout: a new worktree `C:\Users\erics\Documents\Projects\cleverly-tmle-x141-c1`, created
   from the main local checkout.
@@ -67,7 +68,7 @@ switched. Also run the `.keep-scratch` block of the Cleanup section now.
 
 ```powershell
 cd C:\Users\erics\Documents\Projects\cleverly-tmle-x141-c1
-git rev-parse HEAD   # must print <FINAL>
+git rev-parse HEAD   # must print f05b5fe5
 $PY = "C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x90\.venv\Scripts\python.exe"
 $D = "C:\Users\erics\Documents\x141-c1"
 $env:PYTHONPATH = "C:\Users\erics\Documents\Projects\cleverly-tmle-x141-c1\src"
@@ -156,7 +157,7 @@ needs `"replicates": 4800`. Then push (next section) and clean the tree as in 4 
 - Every 3 hours, push a partial summary (the literal lines at the end of the next section), so a
   successor sees progress.
 - **Relaunch after a stop**, step 1b only; no fetch, no reset, no `--fresh`:
-  1. `git rev-parse HEAD` must still print `<FINAL>`.
+  1. `git rev-parse HEAD` must still print `f05b5fe5`.
   2. Move any untracked files the run wrote under `tests/canonical/` out of the tree, run
      `git checkout -- tests/canonical/`, and check `git status --porcelain` prints nothing.
   3. Empty `$O` (keep `$R`).
