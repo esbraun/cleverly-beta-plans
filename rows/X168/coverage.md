@@ -75,8 +75,8 @@ Exact checks hold to numerical tolerance; asymptotic ones use the plan's smoke a
 
 ## C6 Scale
 
-L0 ladders and pooled cells done in-thread; CatBoost cells (R1, R2, threads, default) are with a
-runner. Tables: [scale/L0-results.md](scale/L0-results.md); evidence for X137:
+L0 ladders and pooled cells done in-thread; CatBoost cells (R1, R2, threads, default) by a runner
+([scale/R1-results.md](scale/R1-results.md)). Tables: [scale/L0-results.md](scale/L0-results.md); evidence for X137:
 [audit-evidence-X168.md](../X137/audit-evidence-X168.md).
 
 | item | verdict |
@@ -86,7 +86,11 @@ runner. Tables: [scale/L0-results.md](scale/L0-results.md); evidence for X137:
 | pooled hazard stacks | 7.08 GiB (iterated mean) and 9.80 GiB (hazard) at R0, over 3 GB: X168-F5 |
 | `planned_fits` against counted calls | pass: equal on every cell (1,200, 400, 1,020, 30) |
 | memory guard's prediction against measured peak | node-wise 1.03 and 0.52 of the prediction; pooled 5.1 and 3.2, the prediction ignores pooling: X168-F6 |
-| R1, R2 (CatBoost), threads, default; overhead against half the R1 learner time | pending: runner (`brief-scale-R1.md`) |
+| overhead against max(2 min, half the R1 learner time) | pass: R0 overhead 171.6 s (iterated mean) and 169.9 s (hazard) against 1,767 s and 818 s (R1 learner time 3,533 s and 1,635 s). CatBoost cells' own overhead: R1 136 s and 138 s, R2 911 s and 286 s |
+| default configuration's R1 wall-time class (4 cores) | iterated mean (the default model) slow: 61 min at R1, 2.9 h at R2 (p 300); hazard usable at R1 (30 min), slow at R2 (1.3 h). None unusable, so no `time` finding |
+| R1, R2 memory | R1 1.46 and 1.88 GB peak RSS, R2 2.37 and 2.87 GB: under 3 GB. Design copies over 8 (17.6 at R1 hazard) are X168-F5 |
+| threads | `thread_limit(4)` 3,600 s, the same as the default; `n_jobs=4` with single-threaded CatBoost 3,922 s and 2.72 GB, no gain over serial. Information for X136 ([evidence](../X136/audit-evidence-X168.md)) |
+| default learners | timed out at 5 h with no fit finished; recorded, not judged (X138's: [evidence](../X138/audit-evidence-X168.md)) |
 | two causes at scale | n/a: the harness family has one cause; two causes are checked exactly at small n (p05, p09, p12) |
 | `SurvivalDRTMLE` at R0 | pending: runner follow-up (its guard is off by design) |
 
