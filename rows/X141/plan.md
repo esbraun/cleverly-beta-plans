@@ -1,6 +1,6 @@
 # X141 plan, part 1: adaptive TMLE at wide dictionaries
 
-Rev 3, 2026-12-07
+Rev 4, 2026-12-07
 
 Part 1 of X141 covers chokepoint 1 of `scope.md` (adaptive TMLE's working dictionary) and the
 audit findings handed to this row: X154-F1 (blocker, memory), X154-F2 (major, time) and X154-F3
@@ -57,7 +57,8 @@ Ships, all in one cleverly-tmle PR (Eric 2026-11-26: group natural fixes):
    stages' predicted peak exceeds `runtime.max_memory_bytes`, or the memory available when that
    is `None`. After selection, before the working units are built: the same function checks the
    units at the actual selected widths (every evaluation and training unit of the form, which
-   `form="cv"` holds together: `2 x 5 n` rows at 5 folds), so a fit never builds units it cannot
+   `form="cv"` holds together: `V n` rows at `V` outer folds, the evaluation units summing to
+   `n` rows and the training units to `(V - 1) n`), so a fit never builds units it cannot
    hold. Selected widths are bounded by the rows, so this check rarely refuses; when it does,
    its text names the selected widths and the same alternatives. The fitted bases are passed on to `_select`, so nothing is
    fitted twice. `AdaptiveTMLEMethod` starts reading `runtime.max_memory_bytes`.
@@ -87,8 +88,8 @@ other estimator calls `select_working_model` or `WorkingDictionary`).
 No estimand, influence function or remainder changes. Every change computes the same
 quantities as `bcf54f01` in exact arithmetic, except the path solver, which returns a solution
 of the same convex problem to the same acceptance, and the collinearity screen, which, inside
-an exactly dependent group of columns, keeps a rounding-determined member of an exactly dependent group, as the dense code does too. The
-linear-remainder
+a group of columns dependent at or below the tolerance, keeps a rounding-determined member, as
+the dense code does too. The linear-remainder
 verdict of the estimator is unchanged (not affected by this row).
 
 ### 2.1 The R-loss problem from centered moments
@@ -126,7 +127,7 @@ global weighted mean `c` (`atmle.py:228-229`). Then `G = D^-1 (S - S_uk' (R'R)^-
 and `b = D^-1 (x~' r - S_uk' (R'R)^-1 X_k' r) / N`: the Schur correction is applied to both, since
 `b` without it loses accuracy on offset columns whenever the response has a component in the
 unpenalized span (review 2: `3.4e-5` relative without, `4.6e-14` with). The grid ratio rule
-(`atmle.py:270`) reads the problem's row count and full column count, as now, not `N`. The
+(`atmle.py:271`) reads the problem's row count and full column count, as now, not `N`. The
 `lambda = 0` branch (`lstsq` of `z` on `y`) is solved from `G` and `b` by least squares on the
 Cholesky or eigen factor of `G`; `b = 0` there, so it gives zero as now.
 
@@ -135,7 +136,9 @@ Original-scale coefficients (`coefficients`, `atmle.py:276`): `b_u = c_std / s`,
 products, so no centring offset needs translating back.
 
 Each inner fold's problem streams its own training rows (two passes), exactly as the dense code
-builds a new `_RLoss` per fold (`atmle.py:716`). Cost: `K + 1` problems per model, each
+builds a new `_RLoss` per fold (`atmle.py:716`). The full problem is built first for the grid,
+released while the folds run, and built again for the final path, so one problem is held at a
+time; each problem scales its moments into its Gram in place. Cost: `K + 1` problems per model, each
 `O(n q^2)`; no fold moments are subtracted, so no cancellation enters through the folds, and one
 problem's buffers are held at a time.
 
@@ -171,7 +174,12 @@ max_iter=2 q + 100)` minimizes `(1/(2 n_samples)) |y - X w|^2 + alpha |w|_1` giv
 (Efron et al. 2004, Theorem 1: the path is linear in `lambda` between knots, so a grid point is
 the interpolation of the knots around it). It is computed lazily: only when feature-sign from
 the previous solution takes more than 8 active-set iterations at some penalty, then reused for
-every later penalty of that problem. For each later penalty both starts are scored by
+every later penalty of that problem, and only for problems with at most 5,800 penalized columns,
+where LARS's buffers (its Gram copy and working arrays, about `6 q^2`, and the path array) stay
+under about 2.5 GiB. The gate is a fixed width, not the memory free at run time, so a fit's
+solver path does not depend on the machine. Wider problems keep the warm starts only; the
+stalls LARS fixes come from problems with more columns than rows, which at that width means
+more than 5,800 rows' worth of columns on fewer rows. For each later penalty both starts are scored by
 `_optimality` and the better one is used. Points above `alpha_max` are zero; points below an
 early-stopped path's last knot start from the previous solution. Ties break the one-at-a-time
 condition (Section 5 there), and rounding moves the path off the exact solutions (review 1
@@ -218,8 +226,8 @@ one-hot encoding with equal level counts) the pivoted QR's choice is set by roun
 dense code and here alike (reviews 1 and 2: different kept members in 28 of 300 duplicate trials
 and 131 of 300 one-hot trials, with the same span). No tie rule is added: none is defined for the
 bias dictionary's assembled R, and a rule would itself change kept sets against `bcf54f01`.
-Contract: same rank and same span always; the same kept set on dictionaries without exact
-dependence (the default `WorkingBasis` on continuous covariates). C1 counts any kept-set
+Contract: same rank and same span always; the same kept set on dictionaries without dependence
+at or below the tolerance (the default `WorkingBasis` on continuous covariates). C1 counts any kept-set
 difference as a mismatch.
 
 Bias dictionary. With external rows in both arms the bias dictionary is `[phi, A phi]` up to a
@@ -234,7 +242,7 @@ bias problem thus never streams the `2 q_e`-wide columns.
 `src/cleverly/estimators/_working_basis.py`
 
 - `WorkingDictionary.fit` (lines ~400-485): streamed pass for support counts per group
-  (`supported_columns` gains a counts entry point), duplicate digests, per-arm TSQR R factors of
+  (`supported_columns` gains a counts entry point), per-arm TSQR R factors of
   the supported `phi` columns, then `independent_columns` on R. It takes an already fitted basis
   from the guard. `supported_columns` and `independent_columns` keep their matrix signatures
   (`tests/unit/test_atmle_engine.py:448` calls them).
@@ -259,25 +267,25 @@ bias problem thus never streams the `2 q_e`-wide columns.
   The budget reaches `_fit_kept` and `fit_adaptive_tmle` as a `max_memory_bytes` keyword from the
   method translation.
 - Peak models (bytes above the arrays already held), written from the buffers the code holds,
-  before any run; `q_e`, `q_b` are the pre-screen widths, `B` the block bytes (32 MiB):
+  before any run; `q_e`, `q_b` are the pre-screen widths, `B` the block bytes (32 MiB, a module
+  constant), `C` the solver's step chunk (64 MiB, a module constant):
   - dictionary phase: per-arm R factors on both the selection rows and the bias rows
-    `4 q_e^2`, the assembled `[[R0,0],[R1,R1]]` `4 q_e^2`, `independent_columns` on it (its
-    scaled copy, residual, QR factor and pivots: `4 x 4 q_e^2`), the re-triangularization to the
-    kept columns `q_e^2`, block `B`;
-  - lasso phase, for the larger model (`q = q_b`): the full problem's moments and Gram held
-    through the folds `2 q^2`, one fold's moments and Gram `2 q^2`, LARS's Gram copy and working
-    buffers `6 q^2` (measured by review 2), its path array `q (2 q + 100)` at the capped
-    `max_iter`, the solver's step chunk 64 MiB, a block `B`;
+    `4 q_e^2`, the assembled bias factor `q_b^2`, `independent_columns` on it (scaled copy,
+    residual, QR factor: `3 q_b^2`), block `B`;
+  - lasso phase, for the larger model (`q = q_b`): one problem's moments scaled in place into
+    its Gram `q^2`, the Schur product's temporary `q^2`, LARS's buffers `6 q^2` plus its path
+    array `q (2 q + 100)` only when `q <= 5,800`, the step chunk `C`, a block `B`;
   - units phase (the second check): `4` arrays per unit (`phi`, `psi`, `psi0`, `psi1`) at the
-    selected widths, over every unit the form holds.
+    selected widths over the form's `V n` unit rows (`n` rows for `form="pooled"`).
   The pre-learner prediction is the larger of the dictionary and lasso phases. Each prediction
   is an upper bound by design; `factor = 1.5` states its looseness in the refusal.
 - `methods.py` `AdaptiveTMLEMethod`: read `runtime.max_memory_bytes` (drop it from the refused
   unread fields); docstring; `memory_budget_refusal`'s list of guarded fits (`methods.py:1445`)
   gains adaptive TMLE.
 - `_planned_fits.py`: `PlannedFits.peak_bytes: int | None = None`; adaptive TMLE fills it and
-  adds to `notes` the widths per selection and the lasso work
-  (`selections x 2 x (K + 1)` problems of 100 penalties).
+  adds to `notes` the widths per selection, the lasso work (`selections x 2 x (K + 1)` problems
+  of 100 penalties) and that a second memory check reads the selected widths after the
+  learners; the `peak_bytes` docstring says the same.
 
 Block size: rows per block `max(1, 32 MiB // (8 q))`, a module constant. A problem that fits one
 block runs as one block (every registered study's problems do: n = 4,000, p up to 3).
@@ -298,7 +306,7 @@ norm-relative (`||A - B||_F / ||B||_F`); review 1 measured an entrywise relative
    to `1e-9` norm-relative; a mutation that skips centering exceeds `1e-6` (noise scale fixed so
    the gap is several orders). (b) k = 2: an `A * (2026 + 1e-3 N(0,1))` column with
    `force_arm=True`; per-arm centering matches to `1e-9`, and a mutation using global centering
-   fails with the `2.8e-4` error review 1 measured. (c) Responses with a nonzero component in
+   fails with the `2.8e-4` error review 1 measured. (c) With offset `2026` and noise `1e-4` (fixed), responses with a nonzero component in
    the unpenalized span (`mean(r/m)` and the arm means of `r/m` away from zero), with a mutation
    that drops the Schur correction of `b` and fails. (d) The default k = 1 bias assembly with
    offset columns. (e) An exactly collinear k = 2 problem refuses on every one of 100 seeds.
@@ -306,9 +314,9 @@ norm-relative (`||A - B||_F / ||B||_F`); review 1 measured an entrywise relative
    coefficients match the dense `coefficients` to `1e-10` norm-relative.
 4. **Risk ties.** A fixture whose top 20 penalties have identical fold solutions with a nonzero
    intercept: the chosen penalty index equals the dense reference's exactly, over 3 block sizes;
-   a mutation that accumulates each penalty's risk separately with a reversed block order for
-   every other penalty (a deterministic stand-in for a kernel that splits ties) fails the index
-   check.
+   a mutation that lowers every other tied penalty's risk by one ulp
+   (`np.nextafter(risk, -inf)`, a deterministic stand-in for a kernel that splits ties) fails the
+   index check.
 5. **Path solver.** (a) n > q, well-conditioned fixtures (condition of `G` below 1e6): every
    grid solution meets `_slack`, coefficients match the `bcf54f01` solver's to `1e-8`
    norm-relative, supports equal. (b) q > n: the reference is the `bcf54f01` solver copied verbatim into the test
@@ -321,8 +329,9 @@ norm-relative (`||A - B||_F / ||B||_F`); review 1 measured an entrywise relative
 6. **Segment objective.** The closed form equals `_lasso_objective` at every crossing to `1e-12`
    relative on random segments; a mutation dropping the `t^2` term fails.
 7. **TSQR screen.** Kept sets equal the dense screen's on matrices without exact dependence,
-   including near duplicates at `1e-9` and `1e-11` relative (either side of the tolerance); on
-   matrices with exact duplicates and one-hot groups, rank and span equal (projection residual
+   including near duplicates at `1e-9` relative (above the tolerance); on matrices with exact
+   duplicates, one-hot groups and near duplicates at `1e-11` (below the tolerance, so dependent
+   for the screen), rank and span equal (projection residual
    below `1e-10`).
    The per-arm bias R equals the dense bias R up to row signs; a mutation dropping the `R1` in
    the upper-right block fails.
@@ -331,7 +340,9 @@ norm-relative (`||A - B||_F / ||B||_F`); review 1 measured an entrywise relative
    the new path). Its tests whose subject is gone are removed and named in the PR body: the
    `xu` copied-once test, the slice-count test and the no-column-copy-during-folds test, which
    check the dense implementation's memory behaviour. It keeps the dense `bcf54f01` algorithm
-   written out in the test as the reference and compares selected sets exactly on its fixtures (none has exact dependence), the penalty index exactly, risks to `1e-10` relative and coefficients to `1e-8`,
+   in `tests/unit/_atmle_dense_reference.py` (the verbatim copy) as the reference and compares
+   selected sets exactly on its fixtures (none has exact dependence), the penalty index exactly,
+   risks to `1e-10` relative and coefficients to `1e-8`,
    on its existing fixtures plus the tie fixture of test 4. Its memory bound test becomes the
    streamed bound.
 9. **End-to-end equivalence, live reference.** On the fixtures of `test_atmle_engine.py` and
@@ -344,12 +355,18 @@ norm-relative (`||A - B||_F / ||B||_F`); review 1 measured an entrywise relative
     figures match a fit of `WorkingBasis(interactions=False)`; a budget above fits;
     `planned_fits(...).peak_bytes` equals the guard's figure and `notes` names the widths and the
     lasso work. The second check refuses after selection, with the selected widths, when the
-    budget lies between the pre-learner prediction and the units' bytes. A fixture where the `q_b^2` terms dominate (p = 30, n = 300, so `q_b^2` bytes are
-    above the row arrays): the tracemalloc peak of the selection stage is at most the prediction
-    and at least 1/1.5 of it; a mutation that drops the `q_b^2` terms makes the prediction fall
+    budget lies between the pre-learner prediction and the units' bytes (fixture: n = 2,000,
+    p = 4, `form="cv"`, so the units' `V n` rows at the selected widths exceed the small
+    dictionary's prediction; the budget is set between the two computed figures). Tightness
+    fixture (p = 30, n = 300, LARS forced by patching `_STALLED_STEPS` to `-1`, and `B` and `C`
+    patched to 1 MiB so the `q_b^2` terms dominate): the tracemalloc peak of the selection stage
+    is at most the prediction and at least 1/1.5 of it; a mutation that drops the `q_b^2` terms makes the prediction fall
     below the measured peak and fails. A per-selection width witness: a covariate with exactly 9
     values on all rows and 8 on one selection's rows gives the selection's own width.
-11. **Threads.** Inside a patched `_lasso`, `threadpoolctl.threadpool_info` shows BLAS at one
+11. **Fold-path refusal above the cap.** A q > 1,000 fixture with the sweep cap patched to 1 and
+    feature-sign patched to stall: the fold path raises the KKT refusal. The fold residual is
+    `_optimality` on the fold's standardized `G` and `b`, not a row pass.
+12. **Threads.** Inside a patched `_lasso`, `threadpoolctl.threadpool_info` shows BLAS at one
     thread; the user's limit is back after the fit.
 
 Shared tests whose entries change, noted in the PR body: `test_atmle_refusals.py:381` (adaptive
@@ -368,7 +385,9 @@ each replicate, every call of `select_working_model` and `WorkingDictionary.fit`
 dense `bcf54f01` reference on the same inputs. The reference is
 `tests/unit/_atmle_dense_reference.py`: `_RLoss`, the feature-sign and coordinate-descent
 solvers and `select_working_model` copied verbatim from `bcf54f01` (imports adapted only), plus the
-`bcf54f01` dictionary screen, so it shares no solver code with the candidate. The hook wraps the
+`bcf54f01` dictionary screen (`WorkingDictionary.fit`, `supported_columns`,
+`independent_columns`, `bias_columns`, copied verbatim into
+`tests/unit/_atmle_dense_basis_reference.py`), so it shares no solver or screen code with the candidate. The hook wraps the
 two functions read-only (it records and returns the candidate's result); the study's manifest
 records the hook module's hash under the comparison note, and a regenerated study is rerun
 without the hook only if the hook changed any output (it cannot by construction; the run checks
@@ -396,9 +415,10 @@ with checkpoints, as the project rules require.
 runs at n = 600, p = 10 fixes the repetition count before the paired runs. Memory acceptance is
 on the selection stage's own increment (tracemalloc peak inside selection, and the high-water RSS
 after resetting `VmHWM` at the stage marker through `/proc/self/clear_refs`, minus the RSS at the
-marker); whole-process high-water RSS is recorded beside it. Where the predicted stage peak is at
-least half the whole-process peak, the measured increment must lie in `[prediction / 1.5,
-prediction]`, the guard's own contract (the prediction is an upper bound). Thresholds:
+marker); whole-process high-water RSS is recorded beside it. Every cell must have its measured
+increment at most the prediction (the guard's contract: the prediction is an upper bound); the
+ratio is recorded. The tightness bound `prediction <= 1.5 x measured` is tested where the model's
+terms can all be exercised, in test 10. Thresholds:
 
 | cell | baseline (`bcf54f01`) | candidate acceptance |
 | --- | --- | --- |
@@ -408,8 +428,8 @@ prediction]`, the guard's own contract (the prediction is an upper bound). Thres
 | n = 100,000, p = 20 | not attempted | completes; overhead at most 15 min |
 | n = 300,000, p = 20 | not attempted | completes; overhead at most 45 min |
 | n = 1,000,000, p = 20 | not attempted | completes; overhead at most 2.5 h |
-| n = 10,000, p = 100 | 13 GB stop at 43 s | completes; stage increment at most the prediction (about 4 GB) |
-| n = 100,000, p = 100 (R0) | not attempted (8.7 GB a copy) | completes under 13 GB whole-process; wall recorded |
+| n = 10,000, p = 100 | 13 GB stop at 43 s | completes; stage increment at most the prediction (about 4.8 GB from the section 3 model at `q_e` 5,448, `q_b` 10,898: dictionary phase `4 q_e^2 + 4 q_b^2` bytes x 8) |
+| n = 100,000, p = 100 (R0) | not attempted (8.7 GB a copy) | completes on the 15 GB machine (the same 4.8 GB pre-learner prediction plus the units' `V n` rows at the selected widths); wall recorded |
 | n = 100,000, p = 300 | not attempted | refused before any learner, with the computed alternative |
 
 Paired runs (count from the pilot, at least 3) alternate baseline and candidate for the cells

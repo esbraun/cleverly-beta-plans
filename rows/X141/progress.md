@@ -13,7 +13,7 @@
 - Open PRs: none.
 - Running jobs: none.
 - Open decisions: none.
-- Next step: repeat plan review of `plan.md` rev 3 (narrow, fresh subagent).
+- Next step: repeat plan review of `plan.md` rev 4 (narrow, fresh subagent).
 - Audit evidence: X154's `audit-evidence-X154.md` and findings X154-F1/F2/F3 (plans branch
   `claude/project-thread-0lvstd` until X154's plans PR merges).
 
@@ -27,3 +27,4 @@ One dated entry per step, newest last.
 - 2026-12-07: X159 routed X159-F5 (projection TMLE holds about nine basis copies) to X141 as part 4.
 - 2026-12-07: plan review 1 (amend: 2 blockers, 7 majors); plan rev 2 remediates all of them.
 - 2026-12-07: plan review 2 (amend: 1 blocker, 7 majors); plan rev 3 remediates them.
+- 2026-12-07: plan review 3 (amend: 0 blockers, 2 majors); plan rev 4 remediates them.
