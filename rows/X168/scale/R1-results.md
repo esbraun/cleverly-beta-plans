@@ -4,3 +4,8 @@
 | cell | status | n | p | learner | wall s | learner s | overhead s | peak GB | peak above data, designs | fits counted | planned |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | build-R1 | completed | 100000 | 100 | L1 | - | - | - | 1.46 | - | 1200 | 1200 |
+
+## r1-hz (1 cells finished, 2026-12-07T01:53:41Z)
+| cell | status | n | p | learner | wall s | learner s | overhead s | peak GB | peak above data, designs | fits counted | planned |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| build-R1 | completed | 100000 | 100 | L1 | 1794.7 | 1656.7 | 136.0 | 1.88 | 17.63 | 400 | 400 |
