@@ -1,6 +1,6 @@
 # X141 plan, part 1: adaptive TMLE at wide dictionaries
 
-Rev 7, 2026-12-07
+Rev 8, 2026-12-07
 
 Part 1 of X141 covers chokepoint 1 of `scope.md` (adaptive TMLE's working dictionary) and the
 audit findings handed to this row: X154-F1 (blocker, memory), X154-F2 (major, time) and X154-F3
@@ -230,25 +230,41 @@ before the pure-Python coordinate descent ran 176 s; the bcf54f01 solver did not
   which removes the outer step's cancellation error, and returns a point only when its signs
   hold and it meets `_slack` on every column. Without such a point after 60 outer steps the
   existing `_support_solution` (one nearly dependent direction) is tried once, then the best
-  point is returned and the selection's tolerance judges it. Both references are read
+  point is returned and the selection's tolerance judges it. The refinement and the last
+  resort are load-bearing, not only a speed-up: with both off, Newton ends 740 times the slack
+  away on the stalled problem (review 7). `_support_solution` takes the null direction from one
+  eigenvector of the block (`scipy.linalg.eigh` with `subset_by_index`), not a full SVD, and
+  releases the block before it recurses: the SVD peaked near `8 |J|^2` (review 7), the
+  eigenvector search at 2.7 `q^2` above `G` on the same problem. A Cholesky failure of the
+  shifted block inside a Newton step (possible only when `1 / sigma` is below the block's
+  rounding) ends that outer step. Both references are read
   first-hand (local research thread if the cloud is blocked) before they enter
   `docs/references.md`; the theorem cited for convergence without full rank (the error bound of
   piecewise linear-quadratic problems) is checked there.
 - The inner slack stays `1e-12 * max(lambda, max|b|)`: risk gaps at the cross-validated minimum
-  were as small as `8.4e-6` relative, and a point accepted only at `KKT_TOLERANCE` (the
-  `1.7e-10` CD point) was `1.3e-7` off in fit and `3.4e-5` in l1 norm, enough to move the chosen
+  were as small as `8.4e-6` relative, and a point inside `KKT_TOLERANCE` (the `1.7e-10` CD
+  point, 1/25 of it) was `1.3e-7` off in fit and `3.4e-5` in l1 norm, enough to move the chosen
   penalty between machines; at the slack, Newton from the stalled start and from zero agree in
   fit to `2.6e-10`.
 - `_RLoss.path` checks every penalty's solution against the KKT tolerance at every width and
   refuses through the existing KKT refusal when it misses (fold paths had no check, and an
   inexact fold solution would enter the cross-validated risk silently). In the n = 500 fit no
-  solution came within `1e4` of the limit.
+  solution came within `1e4` of the limit, and over 15 default fits (n = 150 to 800, p = 2 to
+  12, about 75,000 solves) the largest residual was `9.5e-5` of it and none missed the slack
+  (review 7). Since a point between the slack and the tolerance can move the chosen penalty,
+  `Selection` records how many path solutions were accepted there (`inexact`) and the
+  largest as a share of the tolerance (`worst`), over the inner folds and the final path.
+- At C2 widths the hand-over to Newton is routine: feature-sign enters one column per step,
+  so a penalty where more than 64 columns enter goes to Newton. One call costs at most
+  `60 x 51` factorizations of a block of at most the support's size, on one BLAS thread (a
+  warm call at q = 10,000 took 6.3 s). C2 records Newton's share of each cell's wall.
 
 Measured (`solver-plan-fable.md`, section 6): the stalled problem in 0.24 s through `_lasso`
 (KKT `1.1e-13` against slack `4.2e-13`); the n = 500, p = 14 fit in 65 s, killed at 590 s with
 one of ten selections done before; the n = 1,500, p = 6 fit bit-identical (feature-sign never
 reaches the cap there). The fallback's buffers (`gram[:, J]`, the shifted block and its factor,
-at most `3 q^2`) fall inside the lasso phase's `5 q^2` of section 3.
+at most `3 q^2`, measured 2.0 to 2.7 `q^2`, the last resort included) fall inside the lasso
+phase's `5 q^2` of section 3.
 
 With more columns than rows the solution need not be unique (Tibshirani 2013, Lemma 1): the fit
 and the l1 norm are unique, the coefficients and so the selected columns may not be. The current
@@ -445,6 +461,8 @@ norm-relative (`||A - B||_F / ||B||_F`); review 1 measured an entrywise relative
 11. **Fold-path refusal.** Feature-sign and `_newton` patched to return their start: the fold
     path raises the KKT refusal; control: the unpatched solver does not refuse on the same data.
     The fold residual is `_optimality` on the fold's standardized `G` and `b`, not a row pass.
+12. **Threads.** Inside a patched `_lasso`, `threadpoolctl.threadpool_info` shows BLAS at one
+    thread; the user's limit is back after the fit.
 13. **Newton fallback** (`test_atmle_engine.py`, from `solver-plan-fable.md` section 8): a
     committed rank-deficient witness on which feature-sign cycles, solved to `_slack` with a
     control patching `_newton` to its start; fit and l1 norm independent of the start, not the
@@ -453,11 +471,11 @@ norm-relative (`||A - B||_F / ||B||_F`); review 1 measured an entrywise relative
     (`cho_factor` of the unshifted block of a support wider than the rank raises); agreement
     with the reference on the well-conditioned `witness()` to `1e-10`; `_FEATURE_SIGN_STEPS`
     patched to 1 keeps a selection's penalty and columns, with `_newton` disabled as control;
-    the existing near-duplicate and dependent-direction tests retargeted to `_newton`; a memory
-    witness of one `_newton` call within the lasso share.
+    the existing near-duplicate and dependent-direction tests retargeted to `_newton`; with
+    `_refine` and `_support_solution` both off, Newton misses the slack on the witness (they are
+    load-bearing); a memory witness: a near-duplicate pair at q = 300 sends `_newton` to its
+    last resort, and its tracemalloc peak stays within `3 q^2`.
 14. **TSQR factor shape.** `_arm_factors` on 3,000 rows returns `q x q` factors.
-12. **Threads.** Inside a patched `_lasso`, `threadpoolctl.threadpool_info` shows BLAS at one
-    thread; the user's limit is back after the fit.
 
 Shared tests whose entries change, noted in the PR body: `test_atmle_refusals.py:381` (adaptive
 TMLE no longer refuses `max_memory_bytes`) and the engine-option table in

@@ -14,8 +14,8 @@
 - Open PRs: plans #1445.
 - Running jobs: none.
 - Open decisions: none.
-- Next step: repeat plan review of `plan.md` rev 7 (narrow, fresh subagent); meanwhile test 13
-  (Newton fallback) and test 9 on the code branch.
+- Next step: repeat plan review of `plan.md` rev 8 (narrow); then implementation review. Papers
+  Li-Sun-Toh 2018 and Rockafellar 1976 sent to the local research thread (gates the docs entry).
 - Audit evidence: X154's `audit-evidence-X154.md` and findings X154-F1/F2/F3 (plans branch
   `claude/project-thread-0lvstd` until X154's plans PR merges).
 
@@ -34,3 +34,4 @@ One dated entry per step, newest last.
 - 2026-12-07: plan review 5 (amend: 0 blockers, 1 major on LARS memory); plan rev 6 caps LARS at q steps.
 - 2026-12-07: a default fit at n = 500, p = 14 stalls the lasso (rank-deficient Gram, q = 337, rank 307): one coordinate-descent fallback took 176 s and feature-sign (new and bcf54f01) did not finish in 15 min. Two fixes tried (LARS starts, Cholesky solves); a Fable medium plan for the solver was requested under the project's Fable exception. Captured problem: scratch `cd1.pkl` (not durable).
 - 2026-12-07: Fable medium planned the solver fix (`solver-plan-fable.md`): semismooth Newton fallback, 64-step feature-sign cap. Implemented on the code branch (`da833a10`); the stalled problem solves in 0.24 s. Plan review 6 (2 majors: TSQR kept every row, tightness fixture never finished) remediated in rev 7.
+- 2026-12-07: plan review 7 (amend: 1 major, last-resort SVD memory); fixed in code `ed2674ed` and plan rev 8.
