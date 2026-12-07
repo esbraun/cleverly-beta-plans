@@ -2,16 +2,16 @@
 
 ## Current state
 
-- State (2026-12-07 07:00 UTC): Fix-21 (thread "Fix continuous-time censoring fit window", code bec76ed1) fits the continuous-time nuisances on the window up to the last target time; every continuous-time X131 study moved, so all three parts build on it and merge after Fix-21.
-  - Part A second rerun RUNNING: brief `brief-a-window.md`, pin 8e4cda89 on cleverly-tmle `claude/x131a-window`, two cloud runners, checkpoints `claude/x131a-window-ckpt`. Design review `study-A-window-review.md` (2 blockers remediated: P0 switch part confirmed NPH 0.8 / NPHc 1.2 at 0.94, CW 1.1 / CWc 1.2 at 0.87; second rerun declaration). Then: register (O1-O3 must reproduce per key), new `_CENSORED_PIT_READINGS` sentences, docs page, PR.
-  - Part B rerun RUNNING: brief `brief-b-rerun.md`, pin ef741538 on `claude/x131b-rerun` (built on Part A's branch), two runners, checkpoints `claude/x131b-rerun-ckpt`. P0 on windowed fits picked the same sizes. Design check `study-B-window-check.md` remediated. Pre-fix run (5ecd9043) is a pilot only. Then: register (O1-O3, M1 must reproduce), PR.
-  - Part C: `claude/x131c-on21` 63cffbec. P0 done on windowed fits (`tests/studies/longitudinal_calibration_p0.json`): EFFECTS fixed; CF5d moved to n = 4000 and CF5c to n = 8000 (drift power lost in the window); CO2 screen alarm diagnosed (engine pass equals the oracle reading; pooled 0.058). Opus design check of these changes running; then clear `DECLARATION_PENDING`, smoke, brief (3 cloud shards, about 50 CPU-hours), runners.
+- State (2026-12-07, updated after Part C declared): Fix-21 (thread "Fix continuous-time censoring fit window", code bec76ed1) fits the continuous-time nuisances on the window up to the last target time; every continuous-time X131 study moved, so all three parts build on it and merge after Fix-21.
+  - Part A second rerun DONE: result 400b5dce on cleverly-tmle `claude/x131a-window` (runner report: no red or defect-suspect gates; primary bias -0.00104, coverage 0.947, SE ratio 0.990). Next: check O1-O3 reproduce per key, new `_CENSORED_PIT_READINGS` sentences, docs page, PR after Fix-21.
+  - Part B rerun RUNNING: brief `brief-b-rerun.md`, pin ef741538 on `claude/x131b-rerun` (built on Part A's branch), two runners, checkpoints `claude/x131b-rerun-ckpt`. Then: register (O1-O3, M1 must reproduce), PR.
+  - Part C DECLARED: pin b07f56f7 on `claude/x131c-declared`; brief `brief-c-declared.md` (three cloud runners, 50,000 keys, about 58 CPU-h, checkpoints `claude/x131c-declared-ckpt`); design check `study-C-window-check.md` remediated (oracle cells at 6,000, drift cells at n 4000/8000, primary on 1,000 P0 keys). Waiting for runners.
 - Thread: "Resume X131 Parts B and C" (cmsg_013CscbJrJhves7imeu355zqMXWbTALDQx337NB4mEGL5p).
 - Branches: plans `claude/project-thread-a3gr5k`; cleverly-tmle `claude/x131a-window`, `claude/x131b-on21` (pinned as `claude/x131b-rerun`), `claude/x131c-on21`; old: `claude/x131b-declared`, `claude/x131c`, `claude/ct-window-patch`.
 - Open PRs: plans #1414 (briefs and reviews).
-- Running jobs: Part A and Part B runners (cloud).
+- Running jobs: Part B runners (cloud); Part C runners requested.
 - Open decisions: Eric's answer to Fix-21's merge-order card.
-- Next step: Part C design check and brief; register A and B as their runners report.
+- Next step: register Part A (400b5dce); register B and C as their runners report.
 
 ## Log
 
@@ -87,3 +87,4 @@ One dated entry per step, newest last.
 - 2026-12-07: Part C implemented on cleverly-tmle `claude/x131c` (5 commits from 4e179ed7): path intervals, unit-sum Wald, per-step split test; longitudinal and continuous-time clocks; `censored_pit` and `local_calibration` return dicts keyed by clock on every family. Implementation review started.
 - 2026-12-07: Fix-21 found the continuous-time engines fit nuisances past the last target time; all three parts move to its code (bec76ed1). Part B's pre-fix declared run (all gates pass) kept as a pilot. Part A redesign: knots inside the window, sizes re-searched (f437db05). Part C P0 continuous-time cells rerun on the fixed code.
 - 2026-12-07: Part A second rerun designed, reviewed, pinned (8e4cda89) and running. Part B P0 rerun on windowed fits (same sizes), design check, pinned (ef741538) and running. Part C P0 finished on windowed fits; drift cells moved to larger n; CO2 alarm diagnosed as the oracle draw.
+- 2026-12-07: Part A second rerun merged by its runner (400b5dce, all gates pass). Part C declared at b07f56f7 (`claude/x131c-declared`) after the post-window design check (`study-C-window-check.md`); brief `brief-c-declared.md` for three cloud runners.
