@@ -71,7 +71,9 @@ P40 in [promises.md](promises.md).
 | `UngroupedResamplingWarning` under clusters | pass (p11 C): `GridSearchCV` and HGB with `early_stopping=True` warn once and fit; LightGBM, which does not resample, does not warn |
 | Untasked `SuperLearner` in classification roles | pass in a 3-arm point treatment and the LTMLE treatment and censoring slots (p11 D); [X146-F9](../../external-review/library-audit-2026-12-06/findings/X146-F9.md) in the g-formula's categorical slot (p12) |
 | Un-cloneable learner, string learner | covered by `tests/unit/test_learner_object_contract.py`; not re-probed |
-| Composition fuzzer output for this surface | open: waits for X145 |
+| Composition fuzzer with other learners in every slot | pass (C4 probe `probes/fuzz_learners.py`, main `43bc455a`, 7 cases, default, in-sample, repeated-split and two-job options): a scaler pipeline, an untasked 2-candidate Super Learner and CatBoost fit, refuse and report exactly where L0 does. The only differences: 3 Super Learner C-TMLE cells on the 3-arm case time out at 180 s (about 110,000 candidate fits; cost, not a fault) |
+| `planned_fits` under each learner | pass: counted candidate fits equal `total_candidate_fits` in every Super Learner cell checked (160, 320, 440, 1036, 4158, 5436, 18400, 54800); DRTMLE counts fall inside its documented `[min_fits, total_fits]` range under every learner |
+| Fuzzer surfaces seen during C4 (not this row's) | riesz_tmle on the longitudinal case segfaults or raises `MemoryError` (X155, already in X145's observations); the incremental summary and plot failures (wave-2 shift row, already routed) |
 
 ## C5 Support-label honesty
 
@@ -80,7 +82,7 @@ P40 in [promises.md](promises.md).
 | `nuisance_class` readings | pass (p05): `LogisticRegression` parametric; `LogisticRegressionCV`, scaler, spline and polynomial pipelines, an SL of those donsker; CatBoost, LightGBM, HGB, GridSearchCV, SL with CatBoost adaptive; a CatBoost subclass declaring `cleverly_learner_family = "donsker"` reads donsker |
 | B2 in-sample label | pass (p05): every adaptive reading gives `experimental` in sample and the row's `supported` when cross-fitted; donsker readings stay `supported` in sample |
 | A `ColumnTransformer` of a fixed scaler reads adaptive | pass, conservative: the reading names only fixed-basis transforms; not a finding |
-| X145's automated cross-check | open: waits for X145 |
+| X145's automated cross-check | pass (C5): the cross-check's review lists for the L0, pipeline, Super Learner and CatBoost runs are identical; its in-sample "every estimate reads experimental" lines are B2 working as designed (L0 reads adaptive) |
 
 ## C6 Scale
 
@@ -104,7 +106,7 @@ evidence and readings in [`rows/X138/audit-evidence-X146.md`](../X138/audit-evid
 
 | item | verdict |
 | --- | --- |
-| Global RNG, warning filters, thread pools after a fit | pass (p03) for every study-API fit; [X146-F7](../../external-review/library-audit-2026-12-06/findings/X146-F7.md) for an unseeded public classification SuperLearner |
+| Global RNG, warning filters, thread pools after a fit | pass (p03) for every study-API fit; [X146-F7](../../external-review/library-audit-2026-12-06/findings/X146-F7.md) for an unseeded public classification SuperLearner, fixed by #1015 |
 | Thread limit promise | [X146-F4](../../external-review/library-audit-2026-12-06/findings/X146-F4.md) |
 | Warnings recorded at any `n_jobs` | pass (p03 path agreement; `result.fit_warnings` holds the fit's warnings) |
 | Default library warning spam on scikit-learn 1.9 | pass (p05 follow-up): no warnings from the three default candidates |
