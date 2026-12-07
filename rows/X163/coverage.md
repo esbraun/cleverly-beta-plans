@@ -84,7 +84,8 @@ columns (22 s, 2.46 GB peak). Its `q*.py` probes that back a verdict are copied 
 | item | verdict |
 | --- | --- |
 | memory guard against measured peak at 5 nodes (extra focus) | pass on GLM learners (p08): predicted 73 / 194 / 1,020 MiB, measured fit increment 57 / 151 / 769 MiB at n = 20k (p0 20, 50) and n = 100k, p0 = 100, 10 time-varying per node, R = 2, F = 2; conservative 1.25x to 1.33x |
-| R0, R1, ladders, overhead split, usability class | pending: X145 harness |
+| R0 and the n and p ladders (L0) | pass: R0 overhead 42 s, peak 1.2 GB (5.8 designs above the data), n exponent 1.09 at the largest rung, p exponent 0.88, fits = planned (200) in every cell ([evidence](../X137/audit-evidence-X163.md)) |
+| R1, R2, threads, default (CatBoost), usability class | pending: runner brief [brief-scale-L1.md](brief-scale-L1.md) |
 
 ## C7 API consistency
 
