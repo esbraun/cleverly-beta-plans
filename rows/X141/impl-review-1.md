@@ -281,3 +281,25 @@ widths and the same alternatives". The call passes no `alternative=`, so the use
 
 | finding | change | commit | status |
 | --- | --- | --- | --- |
+
+## Remediation (code `72027013`, `a2564029`)
+
+| finding | fix |
+| --- | --- |
+| M1 | Block passes hold one temporary at a time and release each block before the next is built (`_Columns.blocks` drops its reference after the yield; pass 1 reads the informative rows with `where=` reductions; pass 2 reuses one buffer, using `(fixed*m)'(centred*m)` for the cross term; `kkt` scales the block in place). `phi` and `psi` build in quarter blocks (`_BUILD_SHARE`) and write into their output with `np.take(out=)`. The arm factors come from LAPACK `geqrf` in place and are copied (`np.triu`), and a bias-row subset is read per block, not copied whole. The guard now counts `_BLOCK_COPIES = 3` blocks of `min(B, 8 rows width)`, the selection rows' copy of `W` and 12 vectors over them, and the lasso phase as the maximum of its stages (build, feature-sign with segment points, LARS). Measured inside real fits against the new prediction: 400k x 2 0.78, 150k x 6 0.83, 40k x 20 0.79, 200k x 8 (duplicated covariates) 0.82, 60k x 16 (duplicated) 0.81, 3000 x 30 0.40 (the LARS term, an upper bound). New test `test_the_block_terms_of_the_prediction_hold_at_the_default_blocks` (150,000 x 4, shipped blocks, both bounds); the arm-factor test checks the factor owns its memory. |
+| M2 | `test_the_arm_offsets_are_centred_per_arm` checks the offset column's diagonal and row entrywise against themselves (0 and 2e-16 shipped); the mutation control is the code's own algebra and Schur correction after global centring (1.7e-3 on that entry), beside the same algebra with span centring (2e-16). |
+| M3 | The assembly is a seam, `_bias_factor`, tested directly against `bias_columns` (all columns and a subset dropping a plain and an `A` column; controls-only too) with a wrong-arm control. `test_arm_dependent_dictionaries_screen_as_the_dense_basis` covers a covariate equal to another on the treated arm, a level absent from one arm, controls-only, and a bias-row subset (rank and span on the bias rows, per plan section 5's contract); `test_the_arm_dependent_fixture_sees_a_wrong_arm_assembly` monkeypatches the seam to fill the products from the control factor and fails the comparison. |
+| m1 | The tautology is replaced by `test_the_scoring_of_identical_solutions_decides_the_tie`: `_held_out_loss` patched to score repeated vectors one ulp apart moves the chosen index. |
+| m2 | The near-duplicate guard also counts `scipy.linalg.cho_factor` calls (at most 200; 27 and 127 measured). |
+| m3 | The public comparison swaps both `select_working_model` and the dictionary for the dense reference (a shim gives the dense dictionary the candidate's `fitted=` and column-subset calls), on three frames: continuous, arm-dependent with a three-level covariate, controls-only; cv and pooled. The engine and workflow fixtures are left to C1, which runs the dense reference inside every replicate of both registered studies. |
+| m4 | Already covered at `38ea2fd0` (`test_solutions_accepted_outside_the_slack_are_recorded`). |
+| m5 | `memory_budget_refusal` names adaptive TMLE among the guarded fits. |
+| m6 | The units refusal names `cleverly.WorkingBasis(interactions=False)`. |
+| nits | The alternative is built by `clone(basis).set_params(interactions=False)` (keeps `n_knots`), names `working_basis=` and `basis=`, and is fitted only when the check refuses; `lasso_solutions` and the `_LARS_STEPS_PER_COLUMN` comment are corrected. |
+
+X154's guard review (`impl-review-X154.md`) is fixed in the same commits: `WorkingBasis` is exported as
+`cleverly.WorkingBasis` with an API entry and an example, sizes print in GiB above 1 GiB, and the
+additive basis is fitted only for a refusal. Its F2 information (976 s library time on the
+additive basis at 10,000 x 100) led to `a2564029`: the active block's Cholesky factor is kept across
+feature-sign steps and penalties (the plan's first remedy for a missed run-time cell), one selection
+199 s to 65 s on that cell; C2 adds 10,000 and 100,000 x 100 additive cells.

@@ -9,13 +9,15 @@
   TRACKER fix row 9e; evidence in `rows/X141/audit-evidence-X159.md` via plans #1423) was routed
   here on 2026-12-07 and is planned after part 1.
 - Branches: plans `claude/project-thread-dy0om6`; cleverly-tmle `claude/project-thread-dy0om6`
-  (WIP: streamed dictionary, moment R-loss, solver, guard, planned_fits, gate `W`, in-place
-  bias factor, LARS capped at q steps; tests 1-7, 10-12 drafted; tests 8, 9 not yet).
-- Open PRs: plans #1445.
-- Running jobs: none.
+  at `a2564029` (part 1 implemented; implementation review 1 remediated; C1 hook
+  `tests/canonical/atmle_equivalence.py` written).
+- Open PRs: plans #1445 (plans-check queued; Actions stalled).
+- Running jobs: in this thread only (C1 two-replicate smoke, F2 profile of the additive cell).
 - Open decisions: none.
-- Next step: implementation review 1 (running), then studies (C1 design review and briefs, C2 cells). Papers
-  Li-Sun-Toh 2018 and Rockafellar 1976 sent to the local research thread (gates the docs entry).
+- Next step: implementation review 2; C1 smoke read, study design review, runner briefs; C2
+  cells including 10k and 100k x 100 on `WorkingBasis(interactions=False)` (X154's F2 check);
+  docs. Papers Li-Sun-Toh 2018 and Rockafellar 1976 are with the local research thread (gate the
+  docs entry).
 - Audit evidence: X154's `audit-evidence-X154.md` and findings X154-F1/F2/F3 (plans branch
   `claude/project-thread-0lvstd` until X154's plans PR merges).
 
@@ -36,3 +38,4 @@ One dated entry per step, newest last.
 - 2026-12-07: Fable medium planned the solver fix (`solver-plan-fable.md`): semismooth Newton fallback, 64-step feature-sign cap. Implemented on the code branch (`da833a10`); the stalled problem solves in 0.24 s. Plan review 6 (2 majors: TSQR kept every row, tightness fixture never finished) remediated in rev 7.
 - 2026-12-07: plan review 7 (amend: 1 major, last-resort SVD memory); fixed in code `ed2674ed` and plan rev 8.
 - 2026-12-07: plan review 8: verdict implement (0 blockers, 0 majors); minors fixed, plan rev 9. Implementation review 1 started.
+- 2026-12-07: implementation review 1 (changes requested: 3 majors, 6 minors, 4 nits) and X154's guard review (export `WorkingBasis`); all remediated in code `72027013`. X154's additive-basis cell (976 s library time) profiled: LU solves of the active block; the kept Cholesky factor (`a2564029`) cuts a selection from 199 s to 65 s.
