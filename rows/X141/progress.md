@@ -5,7 +5,9 @@
 - State: claimed 2026-12-07 by thread "Cut adaptive TMLE memory (X141)". Part 1 (adaptive TMLE:
   X154-F1 blocker, X154-F2, X154-F3, and the up-front byte guard, which X154 handed over) is being
   planned. Parts 2 (Riesz direct representer) and 3 (blip kron design) wait for the X155, X159 and
-  X165 audit evidence.
+  X165 audit evidence. Part 4 (projection TMLE on wide `interactions(...)` bases, X159-F5, major,
+  TRACKER fix row 9e; evidence in `rows/X141/audit-evidence-X159.md` via plans #1423) was routed
+  here on 2026-12-07 and is planned after part 1.
 - Branches: plans `claude/project-thread-dy0om6`; cleverly-tmle `claude/project-thread-dy0om6`
   (no commits yet).
 - Open PRs: none.
@@ -22,3 +24,4 @@ One dated entry per step, newest last.
 - 2026-12-03: row opened by the scaling review thread; `scope.md` written.
 - 2026-12-07: claimed; X154 handed over the byte guard (X154-F1), F2 and F3.
 - 2026-12-07: plan rev 1 written (part 1, adaptive TMLE).
+- 2026-12-07: X159 routed X159-F5 (projection TMLE holds about nine basis copies) to X141 as part 4.
