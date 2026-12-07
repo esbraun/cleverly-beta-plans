@@ -233,9 +233,7 @@ Change:
 - A2.3 `Runtime(threads_per_fit=...)` and the `estimate(threads_per_fit=...)` keyword on the
   method route enter `thread_limit(threads_per_fit)` around the whole fit; direct estimator classes
   take the same `with thread_limit(k):` block (no new keyword on 58 constructors).
-- A2.4 The default library keeps `n_jobs=1` in its forests? Recommended: build them with
-  `n_jobs=threads_per_fit or None`... deferred to the review (question 3 below), since that is a
-  learner's own configuration.
+- A2.4 The default library's forests (built with a fixed `n_jobs=1`): open question 3.
 - A2.5 Docs: "Use more cores" rewritten around the two settings, with the one-fit-on-all-cores
   case first; `settings.md` gains the row; the Runtime docstring; `_threads.py`'s module
   docstring (its single-thread default rationale goes).
