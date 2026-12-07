@@ -9,15 +9,15 @@
   TRACKER fix row 9e; evidence in `rows/X141/audit-evidence-X159.md` via plans #1423) was routed
   here on 2026-12-07 and is planned after part 1.
 - Branches: plans `claude/project-thread-dy0om6`; cleverly-tmle `claude/project-thread-dy0om6`
-  at `a2564029` (part 1 implemented; implementation review 1 remediated; C1 hook
-  `tests/canonical/atmle_equivalence.py` written).
-- Open PRs: plans #1445 (plans-check queued; Actions stalled).
-- Running jobs: in this thread only (C1 two-replicate smoke, F2 profile of the additive cell).
+  at `777ea33a` (part 1 implemented; implementation reviews 1 and 2 remediated; solver sources
+  cited; C1 hook rewritten after C1 design review 1).
+- Open PRs: plans #1445.
+- Running jobs: none outside this thread's reviewers (implementation review 3, C1 design review 2).
 - Open decisions: none.
-- Next step: implementation review 2; C1 smoke read, study design review, runner briefs; C2
-  cells including 10k and 100k x 100 on `WorkingBasis(interactions=False)` (X154's F2 check);
-  docs. Papers Li-Sun-Toh 2018 and Rockafellar 1976 are with the local research thread (gate the
-  docs entry).
+- Next step: remediate the two re-reviews; freeze `claude/x141-c1-run` at the final commit, mark
+  `brief-c1.md` READY, add Study queue items 69 and 70, ask the coordinator for the local run;
+  C2 cells (10k and 100k x 100 on `WorkingBasis(interactions=False)`, X154's F2 check); docs
+  impact; code PR after C1 passes.
 - Audit evidence: X154's `audit-evidence-X154.md` and findings X154-F1/F2/F3 (plans branch
   `claude/project-thread-0lvstd` until X154's plans PR merges).
 
@@ -39,3 +39,13 @@ One dated entry per step, newest last.
 - 2026-12-07: plan review 7 (amend: 1 major, last-resort SVD memory); fixed in code `ed2674ed` and plan rev 8.
 - 2026-12-07: plan review 8: verdict implement (0 blockers, 0 majors); minors fixed, plan rev 9. Implementation review 1 started.
 - 2026-12-07: implementation review 1 (changes requested: 3 majors, 6 minors, 4 nits) and X154's guard review (export `WorkingBasis`); all remediated in code `72027013`. X154's additive-basis cell (976 s library time) profiled: LU solves of the active block; the kept Cholesky factor (`a2564029`) cuts a selection from 199 s to 65 s.
+- 2026-12-07: solver sources cited (references.md, adaptive-tmle.md, docstrings; LST Thm 2 for
+  non-unique lasso, T13 for dependent columns).
+- 2026-12-07: C1 design review 1 (amend: 2 blockers, 7 majors) remediated: hook compares values,
+  refusals and completeness, saves mismatch inputs, counts solver paths; fast mutation test;
+  plan section 5 and brief rewritten. Hooked-vs-unhooked smoke (2 replicates, `--fresh`): trial
+  `python-rows` identical apart from `fit_seconds`, `truth_seconds`, `cell_seconds` (34 rows);
+  hook summaries trial 34/34 and selective 4/4 complete, all match, largest coefficient gap
+  1.1e-12, dictionary values exact. Implementation review 2 also showed hooked = unhooked on
+  five scenarios including `h2_pooled`.
+- 2026-12-07: implementation review 2 (2 majors, 3 minors) remediated at `777ea33a`.
