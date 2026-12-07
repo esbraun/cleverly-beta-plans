@@ -3,7 +3,7 @@
 ## Current state
 
 - Part 1 (X175-F2 blocker, X176-F2 major): MERGED, cleverly-tmle #1048 (c62e7d2d) and plans #1442. Evidence `evidence/part1/acceptance/README.md`.
-- Part 2 (X181-F4 major, balance over time at 100k): code on cleverly-tmle `claude/x143-part2`
+- Part 2 (X181-F4 major, balance over time at 100k): MERGED as cleverly-tmle #1068 (85d4d087). Code was on cleverly-tmle `claude/x143-part2`
   @ 590cdf76, built on X177's #1046 (`c2677cb7`). Every table value bitwise (frozen oracle,
   `tests/unit/test_balance_time_scale.py`). Plan rev 7 (`plan-part2.md`), reviews 1-6 answered;
   implementation reviews 1 and 2 answered; plan review 7 APPROVE. Gate 3 at 958323b8 missed by
@@ -11,7 +11,7 @@
   22.32 s vs 24.35 s, 0.68 GB, 100k table digests equal), `evidence/part2/README.md`.
 - Running jobs: none.
 - Open decisions: none.
-- Open PRs: cleverly-tmle #1068 (part 2). Next step: merge #1068 on green; main's docs build is red from X155-F4 (asked the X155 thread).
+- Open PRs: plans #1468. Next step: the remaining chokepoints of `scope.md` (next part plan).
 - For X132: keyless layer rows (a pair with no finite row on one side, or a dropped stratum)
   still count toward the candidates, `e_min` and the family, as before (9 and 17 of 97
   candidates on the part 2 witnesses). Whether they belong in the family is a band-design
@@ -25,3 +25,4 @@ One dated entry per step, newest last.
 - 2026-12-07: claimed; part 1 prototypes (separation row generation, dual quantile LP).
 - 2026-12-07: implementation pushed; plan review 1 REVISE; rev 2 written; X181-F4 handed over.
 - 2026-12-07: part 2 gate 3 missed by 0.23 s on the plot; X181 owner set the median-of-five rule; plan rev 7, implementation review 2 remediated (590cdf76).
+- 2026-12-07: part 2 merged (#1068); X181 thread told to close fix-table row 11b.
