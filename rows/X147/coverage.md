@@ -102,7 +102,13 @@ applicable with the reason. Pinned cleverly-tmle commit `7fec4e78`. Probes are i
 
 | item | verdict |
 | --- | --- |
-| R0, R1, ladders, `planned_fits` against counted calls at 100k x 100, copies of X at ingestion, `n_jobs`, `thread_limit` | pending X145's harness. The 2026-12-03 review measured `from_frame` at 2.1 M peak and the study entry as a clean pass; this row confirms at 100k x 100 and writes `rows/X136/audit-evidence-X147.md` |
+| R0 and R1 at 100k x 100 (default point TMLE via the study API) | pass: R0 overhead 5.5 s, R1 learner 124.9 s and overhead 5.3 s ([evidence](../X136/audit-evidence-X147.md)) |
+| study-entry ladders (n 100k to 1M; p 100 to 1000) | X147-F12 (minor, time): linear, 26.5 s and 6.1 GB above data at 1M x 100 |
+| copies of X at ingestion | reproduces X136's chokepoint (1.04 designs at 100k, 2.14 at 1M); below the plan's thresholds |
+| `planned_fits` against counted calls at scale | pass: 20 = 20 exact on every cell (L0, L1, n_jobs 1, 2, 4, thread_limit 1) |
+| input backends at scale | pass: pandas, polars, pyarrow and Arrow-backed pandas within 0.3 s at entry and fit |
+| `n_jobs`, `thread_limit` | pass: n_jobs 2 and 4 cut R0 overhead to 3.9 and 2.8 s, adding about 1 design in `/dev/shm` (X136's chokepoint); `thread_limit=1` runs and counts the same |
+| 1,000-level categorical | refused at ingestion in 1.1 s before any learner work |
 
 ## C7 API consistency and global state
 

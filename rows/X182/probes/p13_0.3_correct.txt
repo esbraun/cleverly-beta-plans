@@ -1,0 +1,1 @@
+g_bounds=(0.3, 0.7) Q=correct truth=0.0931 bias=-0.0008 (MC SE 0.0017) sd=0.0237 coverage=0.885 (MC SE 0.023) labels={'supported'}
