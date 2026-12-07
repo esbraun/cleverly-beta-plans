@@ -1,0 +1,81 @@
+regime fit -> TMLEResult(ate_regime[w1pos vs never]=0.752, 95% CI [0.636, 0.872], n=800, method=TMLE, experime...)
+msm fit -> TMLEResult(msm[intercept]=1.966, 95% CI [1.824, 2.108], +1 more, n=800, method=TMLE)
+incremental fit -> TMLEResult(ate_ipsi[odds x0.5 vs natural]=-0.232, 95% CI [-0.257, -0.208], +1 more, n=800, metho...)
+
+== regime ['ate_regime[w1pos vs never]'] {'ate_regime[w1pos vs never]': "ParameterKey(alias='ate_regime[w1pos vs never]', estimand='ate_regime', axis='regime', value='w1pos', reference='never', stratum=None, regimen=None, horizon=None, cause=None, term=None, measure=None, bandwidth=None)"}
+alias ate_regime[w1pos vs never] psi 0.7523649523550607
+regime bound -> SensitivityBounds(ate_regime[w1pos vs never]=0.7524, range [0.7077, 0.7970], cf_y=0.03, cf_d=0.03)
+  bound 0.7076889107309278 0.7970409939791937 ('regime',) Resolution(rung='L0', licensed=False, sentence="No calibration covers this configuration, so the numbers are descriptive and the report states no verdict. Covered: methods ['TMLE']; estimands ['ate_regime[coin vs always]', 'ey_regime[coin]']; outcome families ['binomial']; treatment kinds ['discrete']; cross-fitting ['off']; inference ['influence_curve']; in-sample learners in the Donsker classes; no missing or censored data; n >= 2000; covariates per row <= 0.001. This fit differs on estimand kind 'ate_regime[w1pos vs never]', outcome family 'gaussian', n = 800 (below 2000), covariates per row 0.005 and minimum event count None.", evidence=None, plain='The nearest fits studied: method TMLE, estimate ate_regime[coin vs always] or ey_regime[coin], a binary outcome, a discrete treatment, learners in the Donsker classes when fitted in sample, no missing or censored data, no out-of-fold predictions, an interval, 2,000 rows or more. Where this fit differs, it has another estimate (ate_regime[w1pos vs never]), another kind of outcome (continuous), 800 rows (fewer than 2,000), more covariates per row than studied and fewer events than studied.')
+regime benchmark W1 -> CapabilityError benchmark refits the model without ['W1'], and the declared regime reads them, so the short model would estimate another target. The benchmark compares two fits of one parameter. Name covariates that the declared regime does not read.
+regime simulated -> SimulatedConfoundingResult(ate_regime[w1pos vs never]=0.7524, 4 cells, 0 failed)
+   treatment_strength  outcome_strength       movement_scale  estimate  displacement  induced_treatment_association  association_population  target_population_fraction error_type message
+0                 0.0               0.0  estimate_difference  0.752365      0.000000                      -0.005923  full_fitted_population                         1.0       None    None
+1                 0.0               0.3  estimate_difference  0.737565     -0.014800                      -0.005923  full_fitted_population                         1.0       None    None
+2                 0.2               0.0  estimate_difference  0.486955     -0.265410                       0.050885  full_fitted_population                         1.0       None    None
+3                 0.2               0.3  estimate_difference  0.481966     -0.270399                       0.050885  full_fitted_population             
+  complete True failures 0 cells 4 zero cell est [0.7523649523550607] target_measure unweighted refit_population full_fitted_population
+  population_lines ('target population: baseline', 'conditioning arm: None', 'baseline stratum: None', 'strata columns: ()', 'association population: full_fitted_population', 'calibration population: full_fitted_population', 'refit population: full_fitted_population')
+  summary -> 1919
+  plot -> 1
+
+== msm ['msm[intercept]', 'msm[treatment]'] {'msm[intercept]': "ParameterKey(alias='msm[intercept]', estimand='msm', axis='msm', value=None, reference=None, stratum=None, regimen=None, horizon=None, cause=None, term='intercept', measure=None, bandwidth=None)", 'msm[treatment]': "ParameterKey(alias='msm[treatment]', estimand='msm', axis='msm', value=None, reference=None, stratum=None, regimen=None, horizon=None, cause=None, term='treatment', measure=None, bandwidth=None)"}
+alias msm[treatment] psi 1.4414695569907865
+msm bound -> SensitivityBounds(msm[treatment]=1.441, range [1.379, 1.504], cf_y=0.03, cf_d=0.03)
+  bound 1.3787761731319519 1.504162940849621 ('msm',) Resolution(rung='L0', licensed=False, sentence="No calibration covers this configuration, so the numbers are descriptive and the report states no verdict. Covered: methods ['TMLE']; estimands ['msm[W2]', 'msm[a:W2]']; outcome families ['binomial']; treatment kinds ['discrete']; cross-fitting ['off']; inference ['influence_curve']; in-sample learners in the Donsker classes; no missing or censored data; n >= 2000; covariates per row <= 0.001. This fit differs on estimand kind 'msm[treatment]', outcome family 'gaussian', n = 800 (below 2000), covariates per row 0.005 and minimum event count None.", evidence=None, plain='The nearest fits studied: method TMLE, estimate msm[W2] or msm[a:W2], a binary outcome, a discrete treatment, learners in the Donsker classes when fitted in sample, no missing or censored data, no out-of-fold predictions, an interval, 2,000 rows or more. Where this fit differs, it has another estimate (msm[treatment]), another kind of outcome (continuous), 800 rows (fewer than 2,000), more covariates per row than studied and fewer events than studied.')
+msm benchmark W1 -> BenchmarkResult(W1, cf_y=0.969, cf_d=0.016, rho=0.960)
+msm simulated -> SimulatedConfoundingResult(msm[treatment]=1.441, 4 cells, 0 failed)
+   treatment_strength  outcome_strength       movement_scale  estimate  displacement  induced_treatment_association  association_population  target_population_fraction error_type message
+0                 0.0               0.0  estimate_difference  1.441470      0.000000                      -0.005923  full_fitted_population                         1.0       None    None
+1                 0.0               0.3  estimate_difference  1.444197      0.002727                      -0.005923  full_fitted_population                         1.0       None    None
+2                 0.2               0.0  estimate_difference  0.935110     -0.506359                       0.050885  full_fitted_population                         1.0       None    None
+3                 0.2               0.3  estimate_difference  0.903550     -0.537919                       0.050885  full_fitted_population             
+  complete True failures 0 cells 4 zero cell est [1.4414695569907865] target_measure unweighted refit_population full_fitted_population
+  population_lines ('target population: baseline', 'conditioning arm: None', 'baseline stratum: None', 'strata columns: ()', 'association population: full_fitted_population', 'calibration population: full_fitted_population', 'refit population: full_fitted_population')
+  summary -> 1885
+  plot -> 1
+
+== incr ['ate_ipsi[odds x0.5 vs natural]', 'ate_ipsi[odds x2 vs natural]'] {'ate_ipsi[odds x0.5 vs natural]': "ParameterKey(alias='ate_ipsi[odds x0.5 vs natural]', estimand='ate_ipsi', axis='ipsi', value='odds x0.5', reference='natural', stratum=None, regimen=None, horizon=None, cause=None, term=None, measure=None, bandwidth=None)", 'ate_ipsi[odds x2 vs natural]': "ParameterKey(alias='ate_ipsi[odds x2 vs natural]', estimand='ate_ipsi', axis='ipsi', value='odds x2', reference='natural', stratum=None, regimen=None, horizon=None, cause=None, term=None, measure=None, bandwidth=None)"}
+alias ate_ipsi[odds x2 vs natural] psi 0.23748339195770793
+incr bound -> CapabilityError sensitivity 'omitted_confounding' is unavailable: the omitted-variable bound does not cover a fit whose parameters are indexed by 'ipsi'. An incremental intervention tilts the treatment mechanism, so the mechanism is part of the estimand rather than a nuisance the bound conditions on. Chernozhukov, 
+incr benchmark W1 -> CapabilityError sensitivity 'benchmark' is unavailable: the omitted-variable bound does not cover a fit whose parameters are indexed by 'ipsi'. An incremental intervention tilts the treatment mechanism, so the mechanism is part of the estimand rather than a nuisance the bound conditions on. Chernozhukov, Cinelli, N
+incr simulated -> SimulatedConfoundingResult(ate_ipsi[odds x2 vs natural]=0.2375, 4 cells, 0 failed)
+   treatment_strength  outcome_strength       movement_scale  estimate  displacement  induced_treatment_association  association_population  target_population_fraction error_type message
+0                 0.0               0.0  estimate_difference  0.237483      0.000000                      -0.005923  full_fitted_population                         1.0       None    None
+1                 0.0               0.3  estimate_difference  0.238135      0.000651                      -0.005923  full_fitted_population                         1.0       None    None
+2                 0.2               0.0  estimate_difference  0.155260     -0.082223                       0.050885  full_fitted_population                         1.0       None    None
+3                 0.2               0.3  estimate_difference  0.149801     -0.087683                       0.050885  full_fitted_population             
+  complete True failures 0 cells 4 zero cell est [0.23748339195770793] target_measure unweighted refit_population full_fitted_population
+  population_lines ('target population: baseline', 'conditioning arm: None', 'baseline stratum: None', 'strata columns: ()', 'association population: full_fitted_population', 'calibration population: full_fitted_population', 'refit population: full_fitted_population', 'incremental reading: every cell refits the treatment mechanism, and the odds tilt reads that refitted mechanism, so a cell moves the intervention with the confounding')
+  summary -> 2091
+  plot -> 1
+
+== latent levels on ATE
+cluster fit -> TMLEResult(ate=1.441, 95% CI [1.324, 1.559], n=800, method=TMLE, experimental)
+latent cluster rho=None -> SimulatedConfoundingResult(ate=1.441, 4 cells, 0 failed)
+   [1.4415, 1.427, 0.6711, 0.6698] ('target population: baseline', 'conditioning arm: None')
+latent mixed rho=0.5 -> SimulatedConfoundingResult(ate=1.441, 4 cells, 0 failed)
+   [1.4415, 1.4427, 0.7193, 0.7303] ('target population: baseline', 'conditioning arm: None')
+latent row rho=None -> SimulatedConfoundingResult(ate=1.441, 4 cells, 0 failed)
+   [1.4415, 1.4442, 0.9351, 0.9036] ('target population: baseline', 'conditioning arm: None')
+latent mixed rho=None -> ValueError latent_level='mixed' needs latent_rho= strictly between 0 and 1, the intra-cluster correlation of the latent; got None
+latent cluster rho=0.5 -> ValueError latent_rho= sets the correlation of latent_level='mixed'; got latent_level='cluster'
+
+== DRTMLE
+
+== separable calibration
+  return TMLEResultSet({None: self._fit_single(prepared, intermediate_value=None)})
+sep fit -> TMLEResult(ate=3.301, 95% CI [3.228, 3.374], n=800, method=TMLE)
+  return estimator._fit_single(data, intermediate_value=intermediate_value)
+sep simulated w/ Z benchmark -> SimulatedConfoundingResult(ate=3.301, 4 cells, 0 failed)
+  covariate       role    family  strength                                                                 method  calibration_population
+0         Z  treatment  binomial       NaN  no finite unpenalized logistic fit (separation); strength not defined  full_fitted_population
+1         Z    outcome  gaussian  0.833883                               signed standardized marginal coefficient  full_fitted_population
+2        W1  treatment  binomial       NaN  no finite unpenalized logistic fit (separation); strength not defined  full_fitted_population
+3        W1    outcome  gaussian  1.110807                               signed standardized marginal coefficient  full_fitted_population
+
+== DRTMLE (cross-fitted, q_bounds declared)
+drtmle fit -> TMLEResult(ate=1.449, 95% CI [1.302, 1.596], n=800, method=DR-TMLE, experimental)
+drtmle bound -> CapabilityError sensitivity 'omitted_confounding' is unavailable: the omitted-variable bound has no nu^2 estimate for a 'drtmle' fit. The default estimator E[2 m(alpha_hat) - alpha_hat^2] equals nu_0^2 minus the squared error of the fitted representer, by the Riesz identity, so it falls exactly where the fitted mec
+drtmle bound consistent -> SensitivityBounds(ate=1.449, range [1.387, 1.512], cf_y=0.03, cf_d=0.03)
+drtmle benchmark -> CapabilityError sensitivity 'benchmark' is unavailable: the omitted-variable bound has no nu^2 estimate for a 'drtmle' fit. The default estimator E[2 m(alpha_hat) - alpha_hat^2] equals nu_0^2 minus the squared error of the fitted representer, by the Riesz identity, so it falls exactly where the fitted mechanism is 
+drtmle simulated -> SimulatedConfoundingResult(ate=1.449, 4 cells, 0 failed)
