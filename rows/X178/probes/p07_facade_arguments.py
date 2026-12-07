@@ -48,3 +48,8 @@ u = fit(None)
 d = u.assess(include_refits=True)
 print("unseeded fit: recorded seed on the refute row:", [i.arguments.get("random_state") for i in d.diagnostics.items if i.name == "refute"])
 print("statuses:", a.to_frame()["status"].value_counts().to_dict())
+# P2: every deferred row of the no-flag report names what runs it
+plain = fit(0).assess()
+for item in plain.omissions:
+    if item.status == "deferred":
+        print("deferred", item.name, "->", item.next_steps)
