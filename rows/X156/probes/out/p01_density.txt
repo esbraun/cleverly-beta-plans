@@ -1,0 +1,9 @@
+                 estimand       psi   std_err       support
+0         ey_policy[+0.5]  0.503033  0.014844  experimental
+1  ey_policy[+0.5 cap1.5]  0.496182  0.013471  experimental
+2         ey_policy[x1.2]  0.453334  0.011394  experimental
+route line: ['                                        Policy ratio:      density (requested)']
+route=density n=2000 reps=200 wall=471s
++0.5: truth=0.5000 mean=0.5000 bias=+0.0000 mcse=0.0009 sd=0.0122 mean_se=0.0140 se/sd=1.15 cov=0.980 ok
++0.5 cap1.5: truth=0.4927 mean=0.4931 bias=+0.0004 mcse=0.0009 sd=0.0124 mean_se=0.0132 se/sd=1.07 cov=0.960 ok
+x1.2: truth=0.4572 mean=0.4562 bias=-0.0010 mcse=0.0008 sd=0.0110 mean_se=0.0116 se/sd=1.06 cov=0.975 ok

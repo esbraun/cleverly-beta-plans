@@ -1,0 +1,10 @@
+== exact maps at the cap
+   Shift(0.5, cap=1.5): [0.5, 1.5, 1.0000000000000002, 1.5, 2.0, -2.5] [False, False, True, True, True, False] exact: True at the cap moves: True just above holds: True
+   Scale(1.2, cap=2.0): [0.0, 1.2, 2.0, 1.666666666667, 2.0, -2.4] [False, False, False, True, True, False] exact: True
+== real float32 dose and covariates (in sample)
+   classifier: float32 frame vs the same values as float64: max |diff| = 0
+   density: float32 frame vs the same values as float64: max |diff| = 0
+== true ratio for p07's draw (L.draw(4000, 5), Shift(+0.5) uncapped)
+   true ratio: max 5.12, mean 1.0045, rows above 10: 0
+   density route report: max 50.62, mean 1.0324, unsupported 10
+   warnings on that fit: ["PositivityWarning: policy '+0.5' has cap=None, and 0.2% of rows are assigned a dose above the largest one observed (3.83). The outcome regression is extrapolat"]
