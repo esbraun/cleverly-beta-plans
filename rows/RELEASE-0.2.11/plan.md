@@ -38,7 +38,7 @@ What does **not** gate the release:
 
 ## 2. Gate status (keep current)
 
-Snapshot 2026-12-07 04:50Z, from TRACKER on plans main fe7e664 and the open PRs.
+Snapshot 2026-12-07 05:50Z, from TRACKER on plans main fe7e664 and the open PRs.
 
 | wave | rows | state |
 | ---: | --- | --- |
@@ -49,19 +49,22 @@ Snapshot 2026-12-07 04:50Z, from TRACKER on plans main fe7e664 and the open PRs.
 | 4 | X161, X162, X164, X165, X170, X173, X179, X183 | not started |
 | 5 | X166, X167, X169, X171, X174 | not started |
 
-Blockers and majors (from the `Severity:` lines in `findings/`, 2026-12-07 04:50Z):
+Blockers and majors (from the `Severity:` lines in `findings/`, 2026-12-07 05:50Z):
 
 | finding | severity | state |
 | --- | --- | --- |
 | X147-F1 | blocker | merged #1007 |
 | X151-F1 | blocker | open (X151 thread, plan rev 4.1 in plans #1404); X150-F5's alarm is this finding |
 | X151-F2 | blocker | merged #1012 |
+| X151-F6 | blocker (raised from minor) | open, X151 |
+| X151-F12 | blocker | open, X151: weighted two-phase reads `supported` with no registered evidence |
 | X182-F5 | blocker | PR #1010 open; added to the fix table with F7 (plans #1412) |
 | X146-F1, F2, F3, F8 | major | merged #1006, #1008 |
 | X146-F9 | major | open, owner X166 |
 | X147-F2 | major | merged #1007 |
 | X147-F3 | major | merged #1004 |
 | X149-F1 | major | PR #1005 open |
+| X151-F11 | major | being fixed, X151: `keep_learners` crash on two-phase, case-control and replicate refits |
 | X150-F8 | major | handed to X136 (plan rev 1, plans #1408) |
 | X163-F1 | major | merged #1014 |
 | X163-F4 | major | merged #1009 (b90d68cc) |
