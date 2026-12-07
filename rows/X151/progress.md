@@ -24,10 +24,10 @@
 - Routed, not refiled: case-control/two-phase availability mismatch appended to X147-F8; the C-TMLE
   crash on rr/or/mean1 is X147-F2; point `result.plot()` leaves its figure registered with pyplot
   (all five designs, p10) is for X181 (tell the coordinator).
-- Candidate minors (findings review): string weights silently coerced (p08); string case-control
-  outcome raw ValueError (check X147-F6); classifier as `phase_one_learner` gives scikit-learn's raw
-  error (p01); cross-fitted point estimate moves with `replicates=` + `strata=` though docs say
-  "unchanged" (p02, docs); case-control + `cluster=` refusal text says "Two-phase sampling" (p10).
+- Minors filed 2026-12-07 (coverage.md written): X151-F7 (text weights cast silently), F8
+  (classifier as `phase_one_learner`), F9 (docs: `replicates=` with `strata=` changes the
+  cross-fitted split), F10 (case-control + `cluster=` refusal text); the text case-control outcome
+  is X147-F6 (also-seen line added). All for the X151 minors PR.
 - Branches: plans `claude/project-thread-04a0pn` (PR #1404 open), `claude/project-thread-04a0pn-x146-note` (#1410).
 - Running jobs: none in the background besides reviews. Scratch: /tmp/audit-X151, /tmp/claude-0/x151-s1,
   /tmp/claude-0/x151-f1-plan, /tmp/claude-0/x151-f2.
@@ -45,3 +45,6 @@ One dated entry per step, newest last.
 - 2026-12-06: F1 plan rev 2 (Opus high), review 2 approve with fixes; rev 3 written.
 - 2026-12-06: fuzzer on point-cluster, point-weights, point-case-control; p10, p11; ladders done;
   tutorials re-executed.
+- 2026-12-07: coverage.md written (C1 to C7, T1; probe outputs rerun at 7fec4e78 in probes/out, p12
+  to p15 added, support cross-check run on the fuzz output); minors filed as X151-F7 to F10, the
+  text case-control outcome added to X147-F6.
