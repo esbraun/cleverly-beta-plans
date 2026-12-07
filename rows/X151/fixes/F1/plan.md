@@ -258,7 +258,7 @@ cluster count fixes:
 | # | finding | evidence |
 | --- | --- | --- |
 | 1 | **A masking bug in the reading.** `d1_select.ratio_interval` multiplies the supported mask by the statistic, and `0 * NaN` is NaN, so one unsupported or withheld replicate turns a cell's whole bootstrap into NaN, which rule 2(b) read as a failure. | `d1/d1_select.py:115-134`. Zero-filling outside the mask removes 11 of the D1 leader's 16 failures and changes no finite reading. |
-| 2 | **D1 scored a label the library never gives.** A clustered fit that requests `att` reads `experimental` on every estimand ("No registered study covers this configuration", `_support.py:2798-2805`); D1 rebuilt the label from the count. The clustered ATT also covers 0.748 at `mix6` (SE ratio 0.653) and 0.69 at `attc` today. | D1's stored `lib_label`: `experimental` in every replicate of the 13 cells with `att`, on every estimand. Filed as X151-F4. |
+| 2 | **D1 scored a label the library never gives.** A clustered fit that requests `att` reads `experimental` on every estimand ("No registered study covers this configuration", `_support.py:2798-2805`); D1 rebuilt the label from the count. The clustered ATT also covers 0.748 at `mix6` (SE ratio 0.653) and 0.69 at `attc` today. | D1's stored `lib_label`: `experimental` in every replicate of the 14 cells with `att`, on every estimand. Filed as X151-F4. |
 | 3 | **Rev 4.1's skip hid today's red at `mix6`.** For candidates whose label and interval equal today's, `mix6` ATE, EY1 and EY0 were skipped although today covers 0.914, 0.919 and 0.930 there at SE ratios 0.918 to 0.932; and at floor9 and floor10 a single Ktest rejection voids the skip, so today's small-n conservatism (X151-F3) fails the candidate. | D1 table under V0/raw. |
 | 4 | **`ctk4` is an arm-count case.** Every mass-only count reads 40 clusters; every arm-aware count reads 4 treated clusters and labels it `few_cluster_plugin`, whose `t(2)` interval covers 0.988 ((E7)). | D1. |
 | 5 | **`ltmle_re+_ltmle5` is a df convention** ((E6)): 0.923 under rev 4's `t(Krho_ik - 1)`, 0.948 under `t(Krho_ik - 2)`. 0.9% of its replicates are boundary estimates and count as misses. | D1, R = 4,000. |
@@ -500,11 +500,11 @@ inside the measurement, and the supported share is reported per cell.
 list are committed to the plans repo before the first D2 replicate, and the D2 result records that
 commit. D1's rules, with these declared changes, each stated before any D2 replicate and none
 moving a threshold, floor or coverage floor. Two of them take readings out of the gates: (D-b)
-takes the 16 clustered `att` readings (one per cell that requests `att`; on D1's draws the lead's
+takes the 17 clustered `att` readings (one per cell that requests `att`; on D1's draws the lead's
 own label would have read four of them, `ct_equal100`, `ct_equal40`, `ct_geom_J50` and
-`ctk20_equal40`), and (D-f) takes four under option (i) of decision (a) (`mix6` ATE, the lead's
-one D1 red, and `iid_mix30` ATE, EY1 and EY0; `mix6`'s arm means are `few_cluster_plugin` under
-the lead and so not read) and three under option (ii) (`iid_mix30`'s).
+`ctk20_equal40`), and (D-f) takes six (cell, estimand) pairs under option (i) of decision (a), of
+which the lead reads four (`mix6` ATE, its one D1 red, and `iid_mix30` ATE, EY1 and EY0; `mix6`'s
+arm means are `few_cluster_plugin` under the lead), and three under option (ii) (`iid_mix30`'s).
 
 - **(D-a) The NaN fix.** Bootstrap sums zero-fill the statistic outside the mask (finding 1); a
   reading is NaN only when it has fewer than two supported replicates. The corrected function and
