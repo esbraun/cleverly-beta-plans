@@ -144,7 +144,7 @@ survive at n = 4,000?
   support=(0.0, 5.0))`. Matched pairs, by population Kish: (0.4, 0.1) and (0.4, 4.9) (about 32)
   against the (x, 4.0) pairs (29 and 33); (1.0, 0.5) and (1.0, 4.5) (about 175) against the
   (x, 3.5) pairs (163 and 175). The registered (0.5, 0.25) and (0.5, 4.75) (73) and (1.0, 0.1)
-  (75) are readings.
+  (74) are readings.
 - **Within-law tail dial (gated, G4 tail).** The alarm law with the `W` coefficient in the
   treatment mean set to `b = 0.45` (`E[H^k]` is finite iff `(k - 1) v < 1`, with `v` the treatment
   mean's variance given `W2`: `v = b^2 = 0.2025` here, so moments exist for `k < 5.9`, against
