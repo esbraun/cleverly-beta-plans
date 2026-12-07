@@ -117,3 +117,28 @@ they move `RUN`, and the brief's pin moves with it.
 
 8. **Minor. `rules.MUTATIONS` comment: the docstring does not match the tuples.** It promises
    "the witness R", but the tuples do not carry it. **Fix:** cosmetic.
+
+## Remediation
+
+Applied 2026-12-07 by the implementer (Opus, medium). Code fix `f66e5f82`, which is the new run pin
+`RUN = f66e5f82870c2e741aad21d314944d464a3e9c1c`. The brief's pin and the declaration's run commit
+moved to it in `5e35eaa3`. `test_d2_select.py`: 8 passed (3 new). Smoke on seeds `remed1:` at
+cleverly `7fec4e78`: `ctk4_equal40`, `ltmle_iid_giant0.5`, `re+_fewlarge` and `iid_w10_equal100`
+at R = 400, read with `d2_select.py --allow-partial`. The run guard was re-run on a clean detached
+checkout of `f66e5f82` (shard 1/2, not `--smoke`). It printed `plans_dirty: False`, the pinned
+commit, cleverly `7fec4e78`, `src` clean and seed prefix `d2:`, and it started. I stopped it after
+its first unit, and deleted that unit file and the checkout unread.
+
+| finding | fix | where |
+| --- | --- | --- |
+| 1. `--allow-partial` bypasses the decisions guard | `check_provenance` refuses any read that loads a `d2:` unit while (a) or (b) is unset, `--allow-partial` included. Smoke prefixes still read. Checked by a test and by a 10-replicate `d2:` smoke unit, which was refused | `d2_select.py`, `test_d2_select.py`, declaration "Decisions" |
+| 2. `no condition` cannot fire at its witness | At a supported share of 0.5 to 0.95, a mutation is read by section 8's G1 over the supported replicates, with both sides of the band (`g1_clauses`). Every line names the clauses that fired. Smoke: supported 0.927 (371), SE ratio 1.295 (1.157, 1.446), **fires: SE ratio lower end > 1.07 (too wide)** | `d2_select.mutation_readings`, declaration reading 5, plan sections 4 ("Printed with the table") and 8 (G4 text and row) |
+| 3. ctk4 `raw J` and `total mass` fire for the wrong reason | Section 8's rows now state that `Tw` rejects in about 37.5% of ATE draws, so the gate does move the df. They state that both mutations fire on the too-wide side as well as on coverage, and they set the declared power from the coverage clause. D1's 0.895 is marked as not this mutation's reading. Smoke: coverage 0.900 (0.855, 0.935), SE ratio 1.561 (1.378, 1.783). It fires on the too-wide, coverage-lower and coverage-upper clauses, and the printout names each one | plan section 8, declaration reading 5 |
+| 4. Raised R adds power on other readings | Expected outcome names `ct_geom_J50` ATE (about 7,400 supported) and `re_lnorm1_J30` ATE (about 14,800, at a share of 0.93 to 0.94, near the 0.95 switch). It gives 2(b)'s failure probabilities there at true coverages of 0.92, 0.925 and 0.93, and the smoke's 0.959 and 0.962. No threshold changes | plan section 4 |
+| 5. Joint pass probability not stated | Expected outcome states that the lead's overall pass probability is about 0.2 to 0.35, with `ct_geom_J50` EY0 capping it near 0.35, and that "none passes" is the likelier outcome | plan section 4 |
+| 6. Recorded commit not checked against the pin | `run_pin()` reads brief.md's `RUN=` line. Every `d2:` unit, and every unit of a full read, must record that commit, clean, at `7fec4e78`. Checked by a test | `d2_select.py`, `test_d2_select.py` |
+| 7. Push cadence ambiguous | Section 6 now says: push after the 6th poll (about 30 minutes), then after every 12th poll (at most 60 minutes), and once at the end, each push carrying every checkpoint and the partial log. The keepalive paragraph says "at least hourly, and once at the end" | `brief.md` |
+| 8. `rules.MUTATIONS` comment | The comment now matches the tuples. D2 reads each witness at the cell's own R | `rules.py` |
+
+The thresholds are unchanged. The mutation reading changed before the first replicate, and it is
+declared. It is not a gate of D2.
