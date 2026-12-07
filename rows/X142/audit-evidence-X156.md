@@ -38,8 +38,11 @@ count that fits: "Pass density_bins=17 or fewer".
   contiguous writes and a bounded temporary, so it should be exact and analysis-preserving; that is
   untested here and is for X142 to confirm.
 - The classifier route (the default for a dose policy) passes R0: 11.9 s and 3.2 designs.
-- R1 (CatBoost) cells are pending a runner (`rows/X156/scale/specs/R1-cls.json`,
-  `R1-den17.json`); the overhead threshold
-  max(2 min, 0.5 x R1 learner time) is judged when they report.
+- R1 (CatBoost, runner thread, no `LOADED` flag; [R1-table.md](../X156/scale/R1-table.md)):
+  the classifier route takes 220 s (learner 207.5 s, overhead 12.2 s), 2.07 GB, 4.6 designs. The
+  density route at 17 bins takes 1,431 s (learner 1,206 s, overhead 225 s), 9.63 GB, 33.8 designs
+  above the data; CatBoost fits 19.6M hazard records against 2.7M stacked rows on the classifier
+  route. Its overhead is within max(2 min, 0.5 x learner time), but the memory breaches both the
+  3 GB and the 8-designs lines at R1 too.
 
 Owner of any fix: X142. X156 files no finding for this chokepoint.

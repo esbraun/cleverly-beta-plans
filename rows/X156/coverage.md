@@ -78,7 +78,7 @@ All in p06 unless named.
 | --- | --- |
 | R0 classifier route (100k x 100) | pass: 11.9 s, 3.2 designs above the data |
 | R0 density route | chokepoint reported to X142: [audit-evidence-X156.md](../X142/audit-evidence-X156.md). Default and 40 bins are refused by the memory guard; 17 bins takes 210 s (204 s overhead) and 6.9 GB |
-| R1 (CatBoost) cells | pending: runner brief [scale/brief-R1.md](scale/brief-R1.md) |
+| R1 (CatBoost) cells | classifier route passes: 220 s, overhead 12.2 s (line 120 s), 2.07 GB and 4.6 designs. Density route at 17 bins: overhead 225 s passes its line (0.5 x 1206 s learner time), but peak 9.63 GB and 33.8 designs breach the memory line; reported to X142 ([evidence](../X142/audit-evidence-X156.md)), not refiled. Table: [scale/R1-table.md](scale/R1-table.md) |
 | `planned_fits` against counted learner calls | pass: 20 planned, 20 counted on every completed cell |
 | `diagnostics.learners()` cost | observation for X178: see p05 (`probes/out/p05.txt`, both routes at n = 3,000) |
 | memory guard prediction against the measured peak | not run (optional): the guard admits 17 bins with a predicted design of at most half the free memory (6.3 GiB); the measured whole-process peak was 6.9 GB, so it did not let the fit die |
