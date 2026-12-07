@@ -67,10 +67,12 @@ measured one does:
   logit mu(a, w) = -0.3 + 0.3(sum w + sum sin 4w) + a tau(w), with tau = 0.5 + 0.8 sum w (simple)
   and tau = 0.5 + 0.8(sum w + sum sin 4w) (complex); CATE SD about 0.15 and 0.20, Var(CATE) /
   oracle ISE about 4.5 to 5. If the pilot reads the ratio below 4, the multiplier on tau rises
-  until it clears 4, before any run. One binary d = 20 law is gated as `ep-cate` gates its d = 20
+  until it clears 4, before any run. Two binary d = 20 laws, mirroring `ep-cate`'s `d20_simple` and `d20_complex` (limited
+  overlap, 1,000 and 4,000), are gated as `ep-cate` gates its d = 20
   rows (positive role at n = 4,000 and in the growth rows): logit mu(a, w) = -0.3 + 0.3 sum_j w_j /
-  sqrt(20) + a m (tau(w) - 1), with tau `CATEHighDim`'s effect centred and m = 4 (the review reads
-  the ratio at 1.2 to 1.5 there, above the d = 20 floor of 0.5); it counts in (A)'s family
+  sqrt(20) + a m (tau(w) - 1), with tau the matching `CATEHighDim` effect (simple or complex) centred and m = 4 (the
+  review reads the ratio at 1.2 to 1.5 there, above the d = 20 floor of 0.5; the pilot pins each
+  law, and raises its m before any run if it reads below 0.5); each counts in (A)'s family
   product. CATE known in closed form. Rescue: complex
   limited law with its own `OffsetOutcome` (truth plus 2{(sum w)^2 - 1} on the treated arm's
   logit), gated at log 1.5 as `ep-crr`. The review's rough check on this law at n = 4,000: offset
@@ -134,7 +136,9 @@ continuous law at n = 4,000 on the study's own seed, as both siblings carry `obs
 ## 5. Pass rule and what it licenses
 
 Gated policy. A group adds its outcome type to the key's set in `EP_MEASURED_OUTCOME` only if
-every gated cell in it, its controls and the mutation witness included, is green. A red control
+every gated cell in it, its controls included, is green. The 1/pi mutation witnesses are
+design-time detection probabilities from the pilot, as `ep-crr`'s `mutation_detected`: each must
+reach the family product, or the group is declared uninformative before the run. A red control
 makes its group uninformative, not a pass: the label stays `experimental` and the reason names the
 control. A growth gate read from below (the n = 1,000 ratio already above the n = 4,000 one) reads
 as `ep-cate` reads it. A red group's cells are published with this reading, fixed in the
