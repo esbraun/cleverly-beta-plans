@@ -1,6 +1,6 @@
 # X158-F2 fix plan: one functional for the continuous-dose MSM
 
-Rev 4, 2026-12-07 (plan reviews 1 to 3 folded in). Two PRs: part A fixes the estimand on the
+Rev 5, 2026-12-07 (plan reviews 1 to 4 folded in). Two PRs: part A fixes the estimand on the
 existing arm path; part B tiles it for scale, proven bit-identical to part A. Finding:
 [X158-F2](../../../../external-review/library-audit-2026-12-06/findings/X158-F2.md).
 Pinned cleverly-tmle `4e57880a`. Depends on X158-F1 (label withheld, cleverly-tmle #1030).
@@ -10,7 +10,7 @@ Pinned cleverly-tmle `4e57880a`. Depends on X158-F1 (label withheld, cleverly-tm
 `MSM.linear(doses=grid)` on a continuous treatment defines the plug-in and the Gram matrix with
 trapezoid weights on the user's grid (`msm.py:1100-1128`). The fluctuation's node covariate
 `h phi(d_j) / g(d_j | W)` (no quadrature mass, `clever_weights = h`) and the observed-dose
-covariate `h(A) phi(A) 1{A in [d_1, d_K]} / g(A | W)` (`targeting.py:433-490`) form one submodel
+covariate `h(A) phi(A) 1{A in [d_1, d_K]} / g(A | W)` (`estimators/targeting.py:433-490`) form one submodel
 indexed by `(a, W)`, and its score is the efficient influence function of the Lebesgue integral
 
     beta = argmin_b E int_{d_1}^{d_K} h(a, V) {B(phi(a, V)'b) - Q(a, W) phi(a, V)'b} da,
@@ -65,7 +65,11 @@ acts on the label.
 
 Part A changes what is estimated and nothing about how arms move. The quadrature nodes are arms
 of the existing materialised path (`MSMSet.evaluate`, `msm.py:1100-1128`), so every reader,
-solver, targeting scheme, retarget and serialisation path stays correct without new code.
+solver, targeting scheme, retarget and serialisation path keeps working. `MSMSet.evaluate` takes
+the rule as an argument, so its callers change: the fit (`tmle.py:6886`), the pre-learner stratum
+rank check (`_strata.py:493`, on the coarse rule), `_freeze_msm`
+(`sensitivity/_simulated_confounding_fixed.py:314`) and `refute.py:3505`; each builds the rule
+from the fit's density settings (`density_bins`, phase-two rows) through one helper.
 
 1. **Rule.** Built after preparing the data and before any learner. Breaks: the fitted density's
    bin edges and centres (read from the same rows and bin count the density uses:
@@ -81,13 +85,19 @@ solver, targeting scheme, retarget and serialisation path stays correct without 
    refactor is declared in `tests/canonical/provenance-revisions.md`.
 2. **`MSMSet.evaluate`** evaluates the design and weight at the rule's nodes: `weights` = `h x GL
    mass`, `clever_weights` = `h`, `dose_values` = the nodes. The observed-dose arrays are
-   unchanged. The fine rule's nodes (`2 x nodes_per_piece` per piece) are further arms with
-   quadrature weight 0 in the coarse projection. Zero-weight arms are inert in the projection, the
-   Gram, the score scale, the rank check and the constant-cell loop, and an arm covariate only
-   moves predictions (review 2: `msm.py:1342-1346, 1473`, `submodel.py:203-209`), so the fine
-   nodes follow exactly the coarse fit's path under every solver and scheme. Positivity is checked
+   unchanged. The fine rule's nodes (`2 x nodes_per_piece` per piece) are further arms, **appended
+   after** the coarse ones; the coarse projection and its IC are computed on the coarse slice of
+   the arms (`solve_projection`, `msm_coefficients`), and the fine projection on the fine slice,
+   so no zero column enters either solve (under logit and log, `_projection_state`'s
+   `einsum(optimize=True)` would otherwise move `U` by about 3e-14). An arm covariate only moves predictions, never the score
+   (`submodel.py:203-209`), and the score scale reads only the observed covariate, so the fine
+   nodes follow exactly the coarse fit's path under every solver and scheme. Where fine arms are
+   still visible: the linear fluctuation's out-of-range `UserWarning` scans every arm
+   (`iterative.py:1517`; it reads the coarse arms only), and `one_step` moves every arm on every
+   step and rejected candidate (cost about 3x; documented). Positivity is checked
    at every node of both rules with `h` (`targeting.py:460`), so the fine nodes are checked for
-   support too. After targeting, the plug-in projection is solved again on the fine rule's weights.
+   support too; its `DataError` (`targeting.py:462-468`) names the dose range and the first
+   failing dose rather than "grid doses". After targeting, the plug-in projection is solved again on the fine rule's weights.
 3. **Shift policy.** `quadrature_shift` = the largest coefficient change between the coarse and
    fine rules over its SE, recorded on the MSM record. Above 0.05 SE: a note in
    `result.warnings`, a `DataWarning`, and the coefficients' intervals lose `supported` (reason
@@ -96,18 +106,26 @@ solver, targeting scheme, retarget and serialisation path stays correct without 
    computes it. Each replay cell builds its own rule from its own data (its density edges and
    centres plus the grid), as a fresh fit does, so the edge assertion and remainder part (ii) hold
    in every cell. A known design is re-evaluated at the cell's nodes rather than looked up in
-   `model.doses`. The baseline-rows guard of `_FrozenDoseFunction` (`_BaselineRows.check_data`,
+   `model.doses`: the scalar branch of `_FrozenDoseFunction.__call__` (`:194-203`) calls
+   `function(dose, frame)`, returns `np.ones(n)` for a `None` weight, and its frozen `values` and
+   `doses` fields are removed. The baseline-rows guard of `_FrozenDoseFunction` (`_BaselineRows.check_data`,
    `check_frame`, `_simulated_confounding_fixed.py:120-137, 159-163`) is kept as an explicit
-   baseline fingerprint check on the continuous path, and `_freeze_msm`'s per-draw consistency
-   check (`:316-346`) compares the declaration, the rule settings and the observed-dose arrays
-   (node arrays differ per cell by design). The replay records its own doubling check.
+   baseline fingerprint check on the continuous path. `_freeze_msm`'s per-draw consistency check
+   (`:314-346`) compares each stored cross-fitting draw with a re-evaluation on the same original
+   data, so it keeps full array equality, with the rule rebuilt from the fit's density settings. The replay records its own doubling check.
 5. **Memory guard.** The arm path holds `(n, K)` arrays per arm quantity and an `(n, K, p)`
    design, `K` = coarse plus fine nodes. A measured model in the form of `node_memory`, fitted on
-   this path (measured peaks within 0.7 to 1.0 of the model as the acceptance band), refuses
+   this path (measured peaks within 0.7 to 1.0 of the model as the acceptance band), counts the arm arrays, the `S`-fold block-stacked arm covariates of a stratified fit
+   (`tmle.py:8945-8952`) and the constant-cell signature copy (`tmle.py:9579`), and refuses
    before any learner above `max_memory_bytes` or the 4 GiB default, naming `nodes_per_piece`,
    `density_bins` and the part B limit; `planned_fits` raises the same refusal. Review 1 measured
    `K` about 360-512 at 8 nodes per piece for n = 2,000-8,000, so about 180-260 coarse plus twice
-   that fine at 4: the calibration family (n up to 8,000) fits well inside the budget. Large-n fits
+   that fine at 4: the calibration family (n up to 8,000) fits well inside the budget (review 4 measured
+   peak RSS 1.14 GiB marginal and 1.47 GiB stratified at n = 8,000 on the L2 law; 3.19 GiB
+   stratified at n = 16,000). A default stratified fit on the L2 range tops out near
+   n = 18,000-20,000, lower on wider dose ranges; the docs and the PR state that ceiling.
+   `max_memory_bytes` becomes a keyword of `TMLE` (today only `DoseResponseTMLE` has it): a public
+   API addition with its docstring, setting the budget only. Large-n fits
    that run today on a short grid refuse until part B; the PR and the docs say so. The saved result
    keeps what retarget, `truncation_curve`, `score_check`, bootstrap and the sensitivity sweeps need
    (as today); its size grows with `K`, stated in the docs.
@@ -116,8 +134,9 @@ solver, targeting scheme, retarget and serialisation path stays correct without 
 
 ## Part B (PR 2: tiling for scale), requirements recorded now
 
-Part B gets its own plan revision and review before implementation, and must equal part A bit
-for bit on fixed fits (the strongest test of its replay). Requirements from reviews 2 and 3:
+Part B gets its own plan revision and review before implementation, and must equal part A on
+fixed fits: bit for bit on the identity link, and to a declared relative tolerance (about 1e-12)
+under logit and log, where block accumulation reorders sums. Requirements from reviews 2 and 3:
 
 - The nodes leave the arm path: a lazy continuous `MSMSet` (declaration, rule, frame,
   observed-dose arrays), node blocks evaluated per node on the whole frame (user design functions
@@ -157,6 +176,13 @@ for bit on fixed fits (the strongest test of its replay). Requirements from revi
   the true density's bins, a **wrong** `Q`, the dose support extending beyond `[d_1, d_K]`, `Q`
   non-smooth across the density edges, a non-constant `h(a, V)`, strata, non-uniform
   observation weights. Once the score is solved, `U(beta0, Q*) = -P0 H (Y - Q*) = 0`.
+  - **Nuisance injection.** The fit's own density is an exp-linear polygon (`density.py:42-58`),
+    so `1/g` is not polynomial on the real path. The exact test therefore calls the targeting
+    and projection steps directly, as
+    `test_dose_response.py:570-630` does for the curve: a stub density returning the true
+    piecewise-constant `g`, the wrong `Q`, and the rule passed explicitly (`MSMSet.evaluate`'s
+    rule argument, breaks at the true bin edges). The "edges are breaks" assertion belongs to the
+    fit path and is tested there, not on the stub.
   - Identity link, `fluctuation="linear"`, `Q` polynomial of degree at most 3 on each piece: the
     rule is exact, so the targeted fit equals the integral truth to `1e-10`.
   - Logistic fluctuation, and the log and logit links: `Q*` is not polynomial, so the truth is
@@ -167,21 +193,25 @@ for bit on fixed fits (the strongest test of its replay). Requirements from revi
   - Each case asserts the untargeted fit misses by more than 100 times its tolerance.
 - **Gateaux oracle.** Complex-step derivative of the integral functional along `W`, `A | W` and
   `Y | A, W` scores of the same law, on a nonlinear `theta(a)`: matches the **reported** IC; the
-  `A | W` direction has zero derivative. (Fills the missing "nonlinear continuous-dose Gateaux
+  inner product of the reported IC with the `A | W` score is zero. (Fills the missing "nonlinear continuous-dose Gateaux
   oracle" of `msm-projections.md`.)
-- **Deliberate mutations**, each must miss the exact identity by more than 100 times its
-  tolerance: trapezoid weights on the grid (today's code); a rule without the density breaks; the
+- **Deliberate mutations**, run in the identity / `fluctuation="linear"` exact case, and in the
+  logit case with the tolerance **frozen from the unmutated fit** (a gap measured on the mutated
+  fit would grow with the mutation); each must miss by more than 100 times that tolerance: trapezoid weights on the grid (today's code); a rule without the density breaks; the
   GL mass multiplied into the node covariate; dropping the observed-dose indicator
   `1{A in [d_1, d_K]}`.
-- **Implementation-level witness.** On the probe law at finite n: the estimate equals a 64-node
-  per-piece integral of the same targeted predictions (`Q*` at those doses from extra
-  zero-weight arms of the same fit) within a tolerance measured on that law, and differs from their trapezoid on the
+- **Implementation-level witness.** On the probe law at a fast-tier n: the estimate equals a
+  64-node per-piece integral of the same targeted predictions (`Q*` at those doses from extra
+  zero-weight arms of the same fit, through a test-only hook that adds them, about 4,000 arms
+  at a small n kept under the memory guard and within `tests/ci-budget.json`; the trapezoid needs
+  further arms at the grid doses, since GL nodes are interior) within a tolerance measured on that law, and differs from their trapezoid on the
   grid by more than 50 times that tolerance.
-- **Shift check.** Fires (warning, label withheld) with a step-in-`a` outcome learner or
-  `nodes_per_piece=2` on an oscillating `Q`; does not fire on a smooth `Q`.
+- **Shift check.** Deterministic witness on the injected exact law: a step-in-`a` `Q` (or
+  `nodes_per_piece=2` on an oscillating `Q`) moves the coefficients by a known amount above 0.05
+  SE, so the warning fires and the label is withheld; a smooth `Q` does not fire.
 - **Fine nodes ride along**: on a fixed fit, removing the fine arms leaves the coarse estimate,
-  IC and fluctuation path bit-identical, under the default solver, `targeting_scheme="fold"` and
-  `one_step`.
+  IC and fluctuation path bit-identical (fine arms appended, coarse slice solved), under the
+  identity, log and logit links, the default solver, `targeting_scheme="fold"` and `one_step`.
 - **Edges are breaks**: after the fit, `density.edges` in range are among the rule's breaks; a
   replay cell with moved doses builds its own rule (edges asserted there too).
 - **Dose curve unchanged** by the helper refactor: bit-identical estimates on a fixed fit.
@@ -196,7 +226,9 @@ for bit on fixed fits (the strongest test of its replay). Requirements from revi
   `tests/e2e/test_stratified_alternating.py`, `_stratified_alternating_support.py`, and the
   `doses=` declaration and refusal tests in `test_msm.py`, `test_causal_study.py`,
   `test_refusals_before_the_nuisance_fit.py`, `test_support_label.py`,
-  `test_treatment_covariates.py`, `test_outcome_by_arm.py`. New modules join `tests/tiers.py`
+  `test_treatment_covariates.py`, `test_outcome_by_arm.py`, `test_simulated_confounding_policies.py:581`,
+  `test_simulated_confounding_off_axis.py:330`, `test_continuous_msm_mechanism_refusals.py`, and
+  `tests/studies/stratified_incremental_msm_properties.py:158`. New modules join `tests/tiers.py`
   and `tests/docs_map.py`.
 
 ## Studies
@@ -227,7 +259,12 @@ for bit on fixed fits (the strongest test of its replay). Requirements from revi
 
 `docs/technical-reference/msm-projections.md` ("On a continuous dose" and lines 48-50, 255,
 407-416: the Gateaux oracle is filled, the variations table, the validation limits),
-`docs/user-guide/estimands.md:218-224` (end doses weighted by halves), the `MSM` and
+`docs/user-guide/estimands.md:218-224` (end doses weighted by halves),
+`docs/technical-reference/scope-and-refusals.md:1311` ("by the trapezoid rule"),
+`docs/technical-reference/validation-methods.md:2707` (the replay's frozen grid weights),
+`docs/technical-reference/dose-response.md` (the shared `composite_rule`), the `TMLE`
+`max_memory_bytes` docstring, `DOSE_MSM_INTERVAL_LIMIT` (`_support_rows.py:72`) once the
+calibration reads, the `MSM` and
 `MSM.linear` docstrings (`doses` as range and breakpoints, kinks among `doses=`,
 `nodes_per_piece`, at least two doses, the stronger positivity, the smoothness condition and
 the shift check, the memory refusal and its large-n limit until part B, the artifact size), and
