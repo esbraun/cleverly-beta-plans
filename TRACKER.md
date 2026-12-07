@@ -172,7 +172,7 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 154 | X173 Refutation: generated-outcome tests (adversarial audit, wave 4) | approved 2026-12-06; scope `rows/X173/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 155 | X174 Refutation: longitudinal and survival structural tests (adversarial audit, wave 5) | approved 2026-12-06; scope `rows/X174/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 156 | X175 Omitted-variable sensitivity and simulated confounding (adversarial audit, wave 2) | auditing (thread "Audit omitted-variable sensitivity (X175)"); scope `rows/X175/scope.md` | none | promises.md (C1), then probes and findings |
-| 157 | X176 Sensitivity bounds (adversarial audit, wave 2) | approved 2026-12-06; scope `rows/X176/scope.md` | none | claim in wave order; read the plan, then promises.md |
+| 157 | X176 Sensitivity bounds (adversarial audit, wave 2) | auditing (thread "Audit sensitivity bounds (X176)", claimed 2026-12-07); scope `rows/X176/scope.md` | X176 thread | promises.md (C1), then probes |
 | 158 | X177 Positivity, truncation and balance (adversarial audit, wave 2) | auditing (thread "Audit positivity, truncation and balance (X177)"); scope `rows/X177/scope.md` | none | promises.md, then probes |
 | 159 | X178 Diagnostics core (adversarial audit, wave 2) | approved 2026-12-06; scope `rows/X178/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 160 | X179 Nuisance validation tools (adversarial audit, wave 4) | approved 2026-12-06; scope `rows/X179/scope.md` | none | claim in wave order; read the plan, then promises.md |
@@ -218,4 +218,5 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-12-07 09:3x: X180 claimed (thread "Audit result plots (X180)").
 - 2026-12-07 09:3x: X175 claimed by thread "Audit omitted-variable sensitivity (X175)"; audit started.
 - 2026-12-07 09:3x: X158 claimed (thread "Audit dose-response curves (X158)").
+- 2026-12-07 09:3x: X176 claimed (thread "Audit sensitivity bounds (X176)").
 - 2026-12-07 10:4x: X158-F1 (blocker, T16.dose_identity label) and X158-F2 (major, continuous-dose MSM estimand) filed.
