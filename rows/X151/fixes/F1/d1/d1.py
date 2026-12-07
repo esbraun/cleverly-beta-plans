@@ -405,9 +405,10 @@ def run_unit(args):
             errors[i] = f"{type(ex).__name__}: {str(ex)[:300]}"
         arr["cpu"][i] = time.process_time() - t
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    tmp = path + f".tmp{os.getpid()}.npz"
-    np.savez_compressed(tmp, reps=np.arange(a, b), errors=np.array(errors), meta=json.dumps({**meta, "cell": name}),
-                        **arr)
+    tmp = path + f".tmp{os.getpid()}"       # no .npz suffix: a reader's *.npz glob never sees it
+    with open(tmp, "wb") as fh:
+        np.savez_compressed(fh, reps=np.arange(a, b), errors=np.array(errors), meta=json.dumps({**meta, "cell": name}),
+                            **arr)
     os.replace(tmp, path)
     return name, a, b, time.process_time() - t0, sum(1 for x in errors if x), "done"
 

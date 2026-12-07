@@ -224,7 +224,8 @@ def main():
         cond = V.endswith("c")
         vbase = V[:-1] if cond else V
         vord = ("V3t", "V3a", "V3", "V2", "V1").index(vbase)
-        return (round(per[c]["width"], 9), cls, form, vord, int(cond), c)
+        w = per[c]["width"]
+        return (round(w, 9) if np.isfinite(w) else np.inf, cls, form, vord, int(cond), c)
 
     ranked = sorted(tied, key=key)
     print()
