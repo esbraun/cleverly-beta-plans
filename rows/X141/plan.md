@@ -1,6 +1,6 @@
 # X141 plan, part 1: adaptive TMLE at wide dictionaries
 
-Rev 4, 2026-12-07
+Rev 5, 2026-12-07
 
 Part 1 of X141 covers chokepoint 1 of `scope.md` (adaptive TMLE's working dictionary) and the
 audit findings handed to this row: X154-F1 (blocker, memory), X154-F2 (major, time) and X154-F3
@@ -59,8 +59,7 @@ Ships, all in one cleverly-tmle PR (Eric 2026-11-26: group natural fixes):
    units at the actual selected widths (every evaluation and training unit of the form, which
    `form="cv"` holds together: `V n` rows at `V` outer folds, the evaluation units summing to
    `n` rows and the training units to `(V - 1) n`), so a fit never builds units it cannot
-   hold. Selected widths are bounded by the rows, so this check rarely refuses; when it does,
-   its text names the selected widths and the same alternatives. The fitted bases are passed on to `_select`, so nothing is
+   hold. When it refuses, its text names the selected widths and the same alternatives. The fitted bases are passed on to `_select`, so nothing is
    fitted twice. `AdaptiveTMLEMethod` starts reading `runtime.max_memory_bytes`.
    `planned_fits` reports the same peak in `PlannedFits.peak_bytes` (new optional field) and the
    widths and the lasso work in `PlannedFits.notes` (existing field).
@@ -138,8 +137,8 @@ products, so no centring offset needs translating back.
 Each inner fold's problem streams its own training rows (two passes), exactly as the dense code
 builds a new `_RLoss` per fold (`atmle.py:716`). The full problem is built first for the grid,
 released while the folds run, and built again for the final path, so one problem is held at a
-time; each problem scales its moments into its Gram in place. Cost: `K + 1` problems per model, each
-`O(n q^2)`; no fold moments are subtracted, so no cancellation enters through the folds, and one
+time; each problem scales its moments into its Gram in place. Cost: `K + 2` problem builds per
+model (the full problem twice), each `O(n q^2)`; no fold moments are subtracted, so no cancellation enters through the folds, and one
 problem's buffers are held at a time.
 
 What stays row-wise, streamed:
@@ -174,12 +173,19 @@ max_iter=2 q + 100)` minimizes `(1/(2 n_samples)) |y - X w|^2 + alpha |w|_1` giv
 (Efron et al. 2004, Theorem 1: the path is linear in `lambda` between knots, so a grid point is
 the interpolation of the knots around it). It is computed lazily: only when feature-sign from
 the previous solution takes more than 8 active-set iterations at some penalty, then reused for
-every later penalty of that problem, and only for problems with at most 5,800 penalized columns,
-where LARS's buffers (its Gram copy and working arrays, about `6 q^2`, and the path array) stay
-under about 2.5 GiB. The gate is a fixed width, not the memory free at run time, so a fit's
-solver path does not depend on the machine. Wider problems keep the warm starts only; the
-stalls LARS fixes come from problems with more columns than rows, which at that width means
-more than 5,800 rows' worth of columns on fewer rows. For each later penalty both starts are scored by
+every later penalty of that problem, and only for problems of at most `W` columns, where
+`W = max(5,800, floor(sqrt(D / 8)))` and `D` is the selection's dictionary-phase prediction in
+float64 elements (section 3), computed from the pre-screen widths. LARS with its path holds at
+most about `6 q^2` (review 4 measured 4.2 to 6.0 `q^2` at q = 600 and 1,232), counted as `7 q^2`;
+with the problem's Gram that is `8 q^2`. So above 5,800 columns LARS never raises the peak above
+the dictionary phase the guard already counts, and below it costs at most 2.2 GB. `_select`
+computes `W` with the guard's own function and passes it to `select_working_model`, so the
+guard and the solver gate on the same rule. The rule reads widths only, not the memory free at
+run time, so the solver path does not depend on the memory available (BLAS rounding can still
+move the stall trigger, as it moves every iteration count). At n = 10,000, p = 100 `W` is about
+8,600, above the kept bias width (at most the 8,000 selection rows), so the regime with more
+columns than rows, where feature-sign stalls, keeps LARS. Wider problems keep the warm starts
+only. For each later penalty both starts are scored by
 `_optimality` and the better one is used. Points above `alpha_max` are zero; points below an
 early-stopped path's last knot start from the previous solution. Ties break the one-at-a-time
 condition (Section 5 there), and rounding moves the path off the exact solutions (review 1
@@ -243,7 +249,11 @@ bias problem thus never streams the `2 q_e`-wide columns.
 
 - `WorkingDictionary.fit` (lines ~400-485): streamed pass for support counts per group
   (`supported_columns` gains a counts entry point), per-arm TSQR R factors of
-  the supported `phi` columns, then `independent_columns` on R. It takes an already fitted basis
+  the supported `phi` columns, then `independent_columns` on R. The per-arm factors of the
+  selection rows are released once the effect screen has run (with controls only they are the
+  bias factor and are kept for it); the bias factor is filled in place, in its final column order
+  and only at its supported columns, from the bias rows' arm factors, which are released before
+  the bias screen runs. It takes an already fitted basis
   from the guard. `supported_columns` and `independent_columns` keep their matrix signatures
   (`tests/unit/test_atmle_engine.py:448` calls them).
 - `phi(covariates, columns=None)` / `psi(...)`: row-block generators and column-sliced forms.
@@ -269,15 +279,23 @@ bias problem thus never streams the `2 q_e`-wide columns.
 - Peak models (bytes above the arrays already held), written from the buffers the code holds,
   before any run; `q_e`, `q_b` are the pre-screen widths, `B` the block bytes (32 MiB, a module
   constant), `C` the solver's step chunk (64 MiB, a module constant):
-  - dictionary phase: per-arm R factors on both the selection rows and the bias rows
-    `4 q_e^2`, the assembled bias factor `q_b^2`, `independent_columns` on it (scaled copy,
-    residual, QR factor: `3 q_b^2`), block `B`;
-  - lasso phase, for the larger model (`q = q_b`): one problem's moments scaled in place into
-    its Gram `q^2`, the Schur product's temporary `q^2`, LARS's buffers `6 q^2` plus its path
-    array `q (2 q + 100)` only when `q <= 5,800`, the step chunk `C`, a block `B`;
+  - dictionary phase `D`, the larger of two stages, plus `2 B` for a TSQR block and its QR copy:
+    the effect screen, `12 q_e^2` (the two arm factors `2 q_e^2`, their stacked copy `2 q_e^2`,
+    and `independent_columns` on that `2 q_e x q_e` input at 4 times its size, which review 4
+    measured: scaled copy, residual, `scipy.linalg.qr`'s working copy and its returned factors);
+    and the bias screen, `5 q_b^2` (the bias factor `q_b^2` and `independent_columns` on it,
+    `4 q_b^2`), the arm factors having been released as above;
+  - lasso phase, for the larger model at `q = min(q_b, rows)`, since the kept width is at most
+    the selection rows (`q_e` for the effect model): one problem's Gram `q^2`, the Schur
+    product's temporary `q^2`, feature-sign's active-set buffers (`G[:, A]`, `G_AA` and the
+    solve's copy, at most `3 q^2`): `5 q^2`; with LARS, `8 q^2` at `min(q, W)` (LARS's buffers
+    and its path, `7 q^2`, replace the Schur temporary and feature-sign's buffers while it runs;
+    afterwards the path, at most `q (2 q + 100)`, and feature-sign's buffers are below that);
+    plus the step chunk `C` and a block `B`;
   - units phase (the second check): `4` arrays per unit (`phi`, `psi`, `psi0`, `psi1`) at the
     selected widths over the form's `V n` unit rows (`n` rows for `form="pooled"`).
-  The pre-learner prediction is the larger of the dictionary and lasso phases. Each prediction
+  The pre-learner prediction is the larger of the dictionary and lasso phases. With `W` defined
+  from `D`, the LARS term never exceeds `max(D, 8 x 5,800^2)` elements. Each prediction
   is an upper bound by design; `factor = 1.5` states its looseness in the refusal.
 - `methods.py` `AdaptiveTMLEMethod`: read `runtime.max_memory_bytes` (drop it from the refused
   unread fields); docstring; `memory_budget_refusal`'s list of guarded fits (`methods.py:1445`)
@@ -314,7 +332,8 @@ norm-relative (`||A - B||_F / ||B||_F`); review 1 measured an entrywise relative
    coefficients match the dense `coefficients` to `1e-10` norm-relative.
 4. **Risk ties.** A fixture whose top 20 penalties have identical fold solutions with a nonzero
    intercept: the chosen penalty index equals the dense reference's exactly, over 3 block sizes;
-   a mutation that lowers every other tied penalty's risk by one ulp
+   a mutation that lowers by one ulp the risk of every tied penalty other than the largest (the
+   dense choice)
    (`np.nextafter(risk, -inf)`, a deterministic stand-in for a kernel that splits ties) fails the
    index check.
 5. **Path solver.** (a) n > q, well-conditioned fixtures (condition of `G` below 1e6): every
@@ -355,13 +374,16 @@ norm-relative (`||A - B||_F / ||B||_F`); review 1 measured an entrywise relative
     figures match a fit of `WorkingBasis(interactions=False)`; a budget above fits;
     `planned_fits(...).peak_bytes` equals the guard's figure and `notes` names the widths and the
     lasso work. The second check refuses after selection, with the selected widths, when the
-    budget lies between the pre-learner prediction and the units' bytes (fixture: n = 2,000,
-    p = 4, `form="cv"`, so the units' `V n` rows at the selected widths exceed the small
-    dictionary's prediction; the budget is set between the two computed figures). Tightness
-    fixture (p = 30, n = 300, LARS forced by patching `_STALLED_STEPS` to `-1`, and `B` and `C`
-    patched to 1 MiB so the `q_b^2` terms dominate): the tracemalloc peak of the selection stage
-    is at most the prediction and at least 1/1.5 of it; a mutation that drops the `q_b^2` terms makes the prediction fall
-    below the measured peak and fails. A per-selection width witness: a covariate with exactly 9
+    budget lies between the pre-learner prediction and the units' bytes (fixture: p = 4,
+    `form="cv"`, `B` and `C` patched to 1 MiB, so the prediction is about 2.5 MB, and n about
+    20,000, so the units' `V n` rows at the selected widths, `V n (sel_e + 3 sel_b) 8` bytes,
+    exceed it; the test asserts that ordering before setting the budget between the two
+    computed figures). Tightness fixture (p = 30, n = 2,000, `form="cv"`, so a selection has
+    1,600 rows, more than the 1,232 pre-screen bias columns; LARS forced by patching
+    `_STALLED_STEPS` to `-1`, and `B` and `C` patched to 1 MiB so the `q^2` terms dominate; the
+    kept widths are checked before the fixture is fixed): the tracemalloc peak of the selection
+    stage is at most the prediction and at least 1/1.5 of it; a mutation that drops the `q^2`
+    terms makes the prediction fall below the measured peak and fails. A per-selection width witness: a covariate with exactly 9
     values on all rows and 8 on one selection's rows gives the selection's own width.
 11. **Fold-path refusal above the cap.** A q > 1,000 fixture with the sweep cap patched to 1 and
     feature-sign patched to stall: the fold path raises the KKT refusal. The fold residual is
@@ -386,8 +408,9 @@ dense `bcf54f01` reference on the same inputs. The reference is
 `tests/unit/_atmle_dense_reference.py`: `_RLoss`, the feature-sign and coordinate-descent
 solvers and `select_working_model` copied verbatim from `bcf54f01` (imports adapted only), plus the
 `bcf54f01` dictionary screen (`WorkingDictionary.fit`, `supported_columns`,
-`independent_columns`, `bias_columns`, copied verbatim into
-`tests/unit/_atmle_dense_basis_reference.py`), so it shares no solver or screen code with the candidate. The hook wraps the
+`independent_columns`, `bias_columns`, with the helpers `fit` calls, `minimum_support`,
+`_with_constant` and `_names`: the whole `bcf54f01` module copied verbatim into
+`tests/unit/_atmle_dense_basis_reference.py`, imports adapted only), so it shares no solver or screen code with the candidate. The hook wraps the
 two functions read-only (it records and returns the candidate's result); the study's manifest
 records the hook module's hash under the comparison note, and a regenerated study is rerun
 without the hook only if the hook changed any output (it cannot by construction; the run checks
@@ -428,8 +451,8 @@ terms can all be exercised, in test 10. Thresholds:
 | n = 100,000, p = 20 | not attempted | completes; overhead at most 15 min |
 | n = 300,000, p = 20 | not attempted | completes; overhead at most 45 min |
 | n = 1,000,000, p = 20 | not attempted | completes; overhead at most 2.5 h |
-| n = 10,000, p = 100 | 13 GB stop at 43 s | completes; stage increment at most the prediction (about 4.8 GB from the section 3 model at `q_e` 5,448, `q_b` 10,898: dictionary phase `4 q_e^2 + 4 q_b^2` bytes x 8) |
-| n = 100,000, p = 100 (R0) | not attempted (8.7 GB a copy) | completes on the 15 GB machine (the same 4.8 GB pre-learner prediction plus the units' `V n` rows at the selected widths); wall recorded |
+| n = 10,000, p = 100 | 13 GB stop at 43 s | completes; stage increment at most the prediction (about 4.8 GB from the section 3 model at the pre-screen widths `q_e` 5,448 and `q_b = 2 q_e` 10,896 of `audit-evidence-X154.md`: dictionary phase `5 q_b^2` x 8 bytes plus `2 B`, LARS admitted at the kept bias width of at most 8,000 since `W` is about 8,600). A fold-path KKT refusal, if one occurs, is recorded as the cell's outcome and treated as a miss |
+| n = 100,000, p = 100 (R0) | not attempted (8.7 GB a copy) | completes on the 15 GB machine (the same 4.8 GB pre-learner prediction plus the units' `V n` rows at the selected widths), or a second-check refusal naming the selected widths, recorded as the outcome; wall recorded |
 | n = 100,000, p = 300 | not attempted | refused before any learner, with the computed alternative |
 
 Paired runs (count from the pilot, at least 3) alternate baseline and candidate for the cells
