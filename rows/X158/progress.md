@@ -2,15 +2,14 @@
 
 ## Current state
 
-- State: fixing. F1 label fix is cleverly-tmle #1030 (CI queued; merge when green, merge commit). F2 part A implemented on cleverly-tmle `claude/x158-f2` (integral rule, shift check, memory guard with `TMLE(max_memory_bytes=)`, density-edge check, 31 new tests in `tests/unit/test_continuous_msm_integral.py`, docs); its PR waits on the regenerated study cells. F2 study declaration `fixes/F2/study.md` Rev 1.
-- Branches: plans `claude/x158-f2-plan` (PR #1440, CI queued); cleverly-tmle `claude/x158-f1` (#1030), `claude/x158-f2`.
-- Pinned cleverly-tmle commit for the audit: main 4e57880a.
-- Running jobs: F2 implementation review, F2 study design review 1, A1 design review 4 (all subagents of this thread).
-- Known red on `claude/x158-f2`: `test_method_evidence.py::TestPropertyTruthsAreTheDeclaredLawsOwn[canonical-stratified-incremental-msm]` (committed continuous_logit truths) until the declared regeneration.
+- State: fixing. F1 label fix is cleverly-tmle #1030 (CI; merge when green, merge commit). Minors F3-F5 are cleverly-tmle #1043 (`claude/x158-minors`, CI; study moved: none). F2 part A on cleverly-tmle `claude/x158-f2` (head f0cb4d3d): implementation review done, every finding fixed (MINOR 3 needs no code: a continuous MSM refuses `treatment_support=`); 1,053 targeted tests pass, mypy and ruff clean; its PR waits on the regenerated study cells and needs `Docs-waiver:` lines or fixes for what `tests.docs_impact` lists.
+- F2 study: `fixes/F2/study.md` Rev 3 in design review 2. The pilots (`fixes/F2/pilots/`) replaced the sieve hazard with `cell_hazard_learner()` (per-cell cubic), which removes the V = 2 SE inflation; licence on the n = 8,000 cells at R = 3,200.
+- Alarm A1: declared (`studies/A1-plan.md` Rev 9, 8 design reviews). Driver `studies/a1/` (smoke passed, about 21 core-hours). Runner brief `studies/a1/brief.md` on plans branch `claude/x158-a1-run`, sent to the coordinator for a Sonnet runner. Pin: cleverly-tmle 192fddd6. A 400-fit dial pilot suggests the TMLE gap is general to low-Kish pairs, not specific to heavy tails.
+- Branches: plans `claude/x158-f2-plan` (PR #1440), `claude/x158-a1-run` (runner results); cleverly-tmle `claude/x158-f1` (#1030), `claude/x158-minors` (#1043), `claude/x158-f2`.
+- Known red on `claude/x158-f2`: `test_method_evidence.py::TestPropertyTruthsAreTheDeclaredLawsOwn[canonical-stratified-incremental-msm]` until the declared regeneration.
 - Scratch: /tmp/audit-X158 (delete when the row closes). The L0 scale cell n = 10k ran loaded; rerun quietly.
 - Open decisions: none.
-- Alarm A1: under heavy-tailed weights the dose curve's TMLE intervals cover 0.77-0.91 at `supported` pairs (including pairs at population Kish 160-175) while the paired one-step covers 0.91-0.94, at n = 2,000 and 4,000 with oracle nuisances. Study plan `studies/A1-plan.md` Rev 4 awaits design review 4. Expected outcome: a major finding routed to the estimator (and the label).
-- Next step: remediate the three reviews; F2 runner brief to the coordinator after the study review is clean; A1 declaration and runner brief; scale ladder; minors F3-F5; findings review.
+- Next step: F2 study review 2 fixes, then the study code (cubic hazard, calibration family, wrong-outcome cells) and the F2 runner brief; merge #1030 and #1043 when green; scale ladder; findings review.
 
 ## Log
 
