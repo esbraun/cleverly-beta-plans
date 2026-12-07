@@ -58,7 +58,7 @@ status and `std_error` refused (I1, I4).
 | --- | --- |
 | atmle R0/R1 memory | X154-F1 (blocker): 13 GB stop at n = 10k, p = 100 |
 | atmle time / library overhead | X154-F2 (major): over 40 min at n = 1,000, p = 20 with L0 (harness law); 146 s numeric only |
-| default library cost (A7, I8) | DEFAULTS_RESULT |
+| default library cost (A7, I8) | A7 pass: atmle with the default library at n = 3,000, p = 5 (numeric) took 474 s, "minutes" as the user guide says. I8 fails: adaptive IPTW with the default library took 1,223 s against the documented 30 to 120 s (X154-F8, minor docs); `planned_fits` states "at most 475 fits, 8,550 candidate fits" up front, so the cost is stated |
 | atmle threads | X154-F3 (minor) |
 | atmle planned_fits vs counted learner fits | pass for learner fits (exact: 15, 25, 30, 75 across forms and folds); the lasso work is not stated (part of F2) |
 | AIPTW at n = 10k, p = 100, L0 | pass: 1.0 s fit, 0.35 GB peak; 135 learner fits within the "at most 475" bound |
