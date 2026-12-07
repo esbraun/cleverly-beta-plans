@@ -22,5 +22,6 @@ At 100k the `marginal_g2` time is the default boosted mean and quantile candidat
 (`HistGradientBoostingRegressor`). That cost is linear in n and belongs to the learners, not to
 the bound; the linear quantile fits take under 2 s of a 10k run.
 
-The 1M x 500 confirmation reading is not run here: at 4 cores and the machine's memory it needs
-the harness memory guard's larger class, and part 1's acceptance does not depend on it.
+The 1M x 500 confirmation reading (plan section 3, candidate only) is not run here. One float64
+design at that size is 4 GB, and the fit holds several copies, so it does not fit this 15 GB
+machine. It is a reading for a larger machine and no acceptance check depends on it.
