@@ -170,7 +170,7 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 144 | X163 LTMLE: end of study, regimes, MSMs and panel ingestion (adversarial audit, wave 1) | fixing (thread "Audit LTMLE regimes, MSMs and panels"); findings X163-F1 to F10; F1 (cleverly-tmle #1014), F4 with F6 and F7 (#1009), F2 and F5 (#1020) merged; F3 to X149; F8 fix on code branch claude/x163-f8 (reviewed; PR after X150's #1042); scale C6 read ([evidence](rows/X137/audit-evidence-X163.md)): L0 and CatBoost time pass, F9 (memory, X137/X136) and F10 (default unusable, X138) filed | none | open and merge the F8 PR, then close the row (F9, F10 stay with their scaling owners) |
 | 145 | X164 SDR and repeated outcomes (adversarial audit, wave 4) | approved 2026-12-06; scope `rows/X164/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 146 | X165 Learned regimens, separable effects, blip projections and the SNMM (adversarial audit, wave 4) | approved 2026-12-06; scope `rows/X165/scope.md` | none | claim in wave order; read the plan, then promises.md |
-| 147 | X166 Non-TMLE auxiliaries (adversarial audit, wave 5) | claimed 2026-12-07 (thread "Audit g-formula and other auxiliaries (X166)"); scope `rows/X166/scope.md` | none | promises.md, probes, findings, coverage |
+| 147 | X166 Non-TMLE auxiliaries (adversarial audit, wave 5) | claimed 2026-12-07 (thread "Audit positivity, truncation and balance (X177)"); scope `rows/X166/scope.md` | none | promises.md, probes, findings, coverage |
 | 148 | X167 Deep LTMLE and the torch layer (adversarial audit, wave 5) | approved 2026-12-06; scope `rows/X167/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 149 | X168 Discrete-time survival and competing risks (adversarial audit, wave 1) | audit (thread "Audit discrete-time survival and competing risks"): C1-C5, C7, T9 done at 7fec4e78; C6 L0 done; F6 fixed (#1021); F4, F5 major (fix table), F1, F2 minor, F3 nit | none | CatBoost cells with a runner; F4 after X163-F4; minors PR |
 | 150 | X169 Survival C-TMLE, the risk-curve C-TMLE and SurvivalDRTMLE (adversarial audit, wave 5) | approved 2026-12-06; scope `rows/X169/scope.md` | none | claim in wave order; read the plan, then promises.md |
@@ -224,5 +224,5 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-12-07 09:3x: X158 claimed (thread "Audit dose-response curves (X158)").
 - 2026-12-07 09:3x: X176 claimed (thread "Audit sensitivity bounds (X176)").
 - 2026-12-07 10:4x: X158-F1 (blocker, T16.dose_identity label) and X158-F2 (major, continuous-dose MSM estimand) filed.
-- 2026-12-07 18:2x: X166 claimed (thread "Audit g-formula and other auxiliaries (X166)").
+- 2026-12-07 18:2x: X166 claimed (thread "Audit positivity, truncation and balance (X177)").
 - 2026-12-07 10:1x: X143 claimed (thread "Cut sensitivity analysis memory (X143)"); first part fixes X175-F2 and X176-F2.
