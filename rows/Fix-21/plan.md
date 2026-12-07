@@ -1,6 +1,6 @@
 # Fix-21: fit the continuous-time hazards on the window the targets read
 
-Rev 1, 2026-12-07
+Rev 2, 2026-12-07 (remediates `plan-review.md`; table at the end)
 
 Bug found by X131 Part C's P0 pilot (thread "Resume X131 Parts B and C"). Code branch
 cleverly-tmle `claude/project-thread-u176r5`, base main b6eec15a. Anchors below are at b6eec15a.
@@ -64,11 +64,22 @@ What ships.
    $\tau$ are already dropped by `kept_visits`.)
 3. **The censored PIT's censoring run follows the window.** `_pit._intervals`
    (`survival/_pit.py:230-266`) treats a censoring at the grid end as an observed occurrence. After
-   item 2 the fit says nothing about the censoring jump at $\tau$, so a censoring at $\tau$ is read as
-   past the cut, like a row after it: interval $[0, \hat G(\tau)]$ with $\hat G(\tau) = \hat G(\tau^-)$.
-   `pit_reading` gains the last time (`diagnostics._last`, `diagnostics.py:635`); the censoring run's
-   `past` becomes `time >= last`; the survival run is unchanged. Without this, every censoring at
-   $\tau$ gets a zero-width interval at $\hat G(\tau^-)$, a point mass the test would flag.
+   item 2 the fit says nothing about the censoring jump at $\tau$, so the censoring run coarsens
+   every row with $T \ge \tau$ to "$C \ge \tau$" and reads it on $[0, \hat G(\tau^-)]$: that
+   is `before` when `grid_end == last` and `through` otherwise (no grid time lies in
+   $(\text{grid\_end}, \tau]$). The rule holds for any learner, flat at $\tau$ or not, and is
+   exact on the finite law of `tests/unit/test_censored_pit.py` (review finding 3: max
+   $|{\rm mass} - 1/B|$ 7.9e-16). `pit_reading` and `_intervals` gain a keyword `last`
+   (default `None`: the old rule, so existing direct calls keep their meaning);
+   `diagnostics._reading` (`diagnostics.py:677-685`) passes `_last(result)` and so does Part A's
+   fit path (`tests/studies/survival_calibration_continuous.py:567-576`; its oracle path
+   `:608-616` reads the true $G$, and passes `last` too so both read the same coarsening). The
+   survival run is unchanged. The PIT scope axis follows the same rule:
+   `censored_pit_configuration` (`validation/_interpretation.py:694`) counts a censoring as an
+   observed occurrence only when $T < \tau$ (and an event when $T \le$ grid end, as now), so a
+   verdict is never licensed on censorings the run does not observe. The `past_before` mutation
+   of the censoring run is redefined as "read $[0, \hat G(\tau)]$ at the cut" (the inclusive
+   reading), since reading `before` is now the correct rule there.
 4. **The replay's censoring model leaves out the end of follow-up.** In
    `fit_replay_models` the censoring Cox fit takes $1\{D = 0,\ T < E\}$ with $E = \max T$, since the
    replay draws the end of follow-up itself (`end_of_study`, `:759`), and `_on_jump` already draws a
@@ -105,9 +116,10 @@ verdict: unchanged; no interval's support moves.
   `claude/ct-window-patch`, dea5b195, cherry-picked): `beyond = seg.stop > last`, stop cut to
   `last`, exit code `_NO_EXIT = -2`. Plus item 2: censoring status
   `(exit == 0) & (stop < last)`, and the censoring stop is not shifted for `_NO_EXIT` rows.
-- `survival/_pit.py` `pit_reading`, `_intervals`: a keyword `last` (default `grid_end`, so the unit
-  tests' direct calls keep their meaning); censoring run `past = time >= last`.
-  `survival/diagnostics.py:676` passes `_last(result)`.
+- `survival/_pit.py` `pit_reading`, `_intervals`: keyword `last=None` (old rule); with `last`,
+  the censoring run reads every row with `time >= last` as past the cut on
+  `before if grid_end == last else through`. `survival/diagnostics.py:677-685` passes
+  `_last(result)`. `validation/_interpretation.py:694` scope axis as item 3.
 - `sensitivity/_simulated_confounding_continuous.py` item 4.
 - Record docstrings that describe the censoring fit or `retention_through_time`
   (`engine.py:343-370`) say the censoring hazard is fitted on $[0, \tau)$, so
@@ -124,42 +136,59 @@ In `tests/unit/test_continuous_longitudinal.py` (X131's test, reworked) and
   test: refit through the end of follow-up (main's behaviour, via a monkeypatched last time of
   +inf on the fit's window helper) reads below 0.42, and the inclusive cut (censoring at τ kept)
   at τ = 30 reads below 0.42. Each control fails if its component is removed.
-- T2 the cause hazard: a death law with hazard ratio 2.0 on L before τ and 1.0 after; the fix
-  reads within 0.12 of log 2 on the window, a fit through all follow-up does not.
+- T2 the cause hazard: death hazard ratio 2 on L before τ = 15 and 1 after, end 30, n = 4000,
+  seed fixed. The window fit reads within 0.12 of log 2 (review: mean 0.692, sd 0.032 over 20
+  seeds); control, the fit through all follow-up, reads below log 2 - 0.12 (mean 0.488, sd 0.028,
+  max 0.538).
 - T3 `test_reduces_to_the_baseline_engine` gains a case with τ before the end of follow-up and an
   administrative end at the last target, so the equality covers both cuts.
-- T4 PIT: a hand-built row set with censorings at `last` gives intervals `[0, through]` in the
-  censoring run and observed occurrences in the survival run; a censoring before `last` is
-  unchanged. Mutation: `past = time > grid_end` puts a point mass at `before`.
-- T5 replay: a law with an end-of-follow-up mass; the replay censoring coefficient is within 0.12
-  of truth, `check_models` passes, and an all-at-end censoring law gives `censoring is None`.
+- T4 PIT (unit, `test_censored_pit.py`): on the exact finite law with `last = CUT`, every bin
+  mean of the censoring run is its width (max deviation below 1e-12) under the new reading;
+  mutation control: reading `through` at the cut (the inclusive rule) moves a bin mean by
+  about 0.04 and fails. The scope axis: a hand-built result with a censoring mass at `last`
+  gives an `observed_share` that leaves those rows out (mutation: counting them changes it).
+  X131's ask: a law with mass at $C = \tau$ where the old reading fails and the new one passes;
+  the finite law has that atom at the cut.
+- T5 replay: a law with an end-of-follow-up mass. (a) The replay's censoring coefficient is within
+  0.12 of the truth, and a pinned mutation control (the end mass kept in the fit) reads below the
+  band. (b) `check_models` passes and the zero-strength preflight
+  (`_simulated_confounding_continuous.py:1068-1079`) reproduces the data. (c) A law whose every
+  censoring is at the end gives `censoring is None` and `censoring_redrawn_share is None`.
 - Existing pinned-number tests that move get their new values with a one-line reason each in the
   PR body (none is a threshold).
 
 ## 5. Studies
 
-The change is result-determining for every registered study that fits either engine with
-follow-up past its last target time, or with censorings at it. From X131's list and the item 2
-finding:
+Result-determining for every registered study that fits either engine on data with a row past
+its last time $\tau = \max(\text{horizons}, \text{restricted horizons})$ or a censoring at
+exactly $\tau$. A study is unmoved only when neither holds in any of its draws.
 
-`continuous_survival`, `continuous_survival_bootstrap`, `_bootstrap_cross_fitted`,
-`_bootstrap_screen`, `_causes`, `_concrete`, `_early_interval`, `_functionals`, `_variance`,
-`refuter_calibration_continuous_survival`, `survival_calibration_continuous` (X131 Part A),
-`survival_calibration_local` (X131 Part B, running on pin 4e179ed7; X131 decides its rerun after
-the merge), `_learner_assessment_families_laws` studies, and `continuous_time_longitudinal`
-(moves under item 2: end 30 equals its last target).
+Registered studies to inventory: `continuous_survival`, `continuous_survival_bootstrap`,
+`_bootstrap_cross_fitted`, `_causes`, `_concrete`, `_early_interval`, `_functionals`,
+`_variance`, `refuter_calibration_continuous_survival`, `survival_calibration_continuous`
+(X131 Part A), `survival_calibration_local` (X131 Part B, running on pin 4e179ed7), the
+`_learner_assessment_families_laws` studies (X130/X132 slope cells, laws S and CS), and
+`continuous_time_longitudinal` (moves under item 2: end 30 equals its last target).
+`_bootstrap_screen`, `_bootstrap_ties` and the `*_replay` modules are exploratory, not studies.
 
-These are regenerations of registered studies under unchanged declarations, laws, seeds and
-gates; no study design changes, so no new design review is needed beyond confirming that. Per
-project rules a row's PR merges once its Python studies pass, so the order is: (a) finish code and
-review; (b) a study inventory (step 5.1) that records, per study, whether its law's follow-up
-passes the last target or has censorings at it, which decides "moves" versus "unchanged by
-construction" (a law where every fit's follow-up ends before τ is unmoved); (c) one runner brief
-per study that moves, on Sonnet medium, placed by guide/studies.md "Where a study runs";
-(d) registration on this branch; (e) the PR.
+Design artifacts computed outside the engine are inventoried too. Part A's switch sizes
+(`tests/studies/survival_calibration_continuous_switch.py:107-135`) come from limit Cox fits on
+all follow-up. On the window the NPH and CW alternatives lose most of their noncentrality (review
+finding 1: NPH 23.2 to 12.7, CW 21.4 to 2.4, target 20), so D1 and D3 would fail their power
+gates. **Part A needs a design change, not a regeneration**: the switch module takes the
+engine's window, the size search reruns for NPH, NPHc, CW and CWc (CW may need its switch moved
+inside $[0, t_{80}]$), X131's study design review checks it, and the shipped scope sentences
+(`validation/_interpretation.py:1646-1663`, "detected ... 88% to 94%", "93% to 97%") are
+rewritten from the rerun. X131 owns Part A's design; this row asks it to do that redesign on
+this branch (or on a branch built on it), and the Part A rerun registers here.
 
-Open question 9.1 asks whether the code may merge first with the reruns following as
-verdict-enabling PRs, as X82 did.
+Other studies keep their declarations, laws, seeds and gates: their results are regenerated,
+with a study design check (Opus medium) that each still measures what it claims under the window
+fit (a power cell whose alternative lives after $\tau$ would show the same failure as Part A).
+Order: (a) code and implementation review; (b) the inventory, each study marked moves or
+unmoved by the rule above, with the check of design artifacts; (c) Part A redesign with X131;
+(d) runner briefs (Sonnet medium) placed by guide/studies.md "Where a study runs"; (e)
+registration; (f) the PR. Plan 9.1 records the merge order.
 
 ## 6. Plots and assessment
 
@@ -172,9 +201,14 @@ plot matrix entries change.
 
 ## 7. Docs
 
-`docs/` pages that describe the continuous-time nuisance fits or the censored PIT's censoring
-run (`python -m tests.docs_impact` lists them); the record docstrings above; the study pages of
-the studies that move, regenerated with them. No roadmap item opens or closes.
+- `docs/technical-reference/continuous-time-survival.md:38-52` (initial fits) and `:645-652`
+  (rows past $u_M$ in both PIT runs).
+- `docs/technical-reference/continuous-time-longitudinal.md:152-154` (nuisance rows table).
+- `docs/technical-reference/validation-methods.md:3069-3073, 3095-3098` (the replay's censoring
+  fit leaves out the end of follow-up).
+- The scope sentences in `validation/_interpretation.py:1646-1663` (from Part A's rerun).
+- The method-evidence pages of every study that moves, regenerated with it.
+- Whatever else `python -m tests.docs_impact --worktree` lists. No roadmap item opens or closes.
 
 ## 8. Order
 
@@ -185,14 +219,28 @@ the studies that move, regenerated with them. No roadmap item opens or closes.
 
 ## 9. Open questions
 
-9.1 Merge the code before the reruns land? The rule is that a row merges once its Python studies
-pass. Recommended: follow the rule, but the reruns are regenerations; if the inventory shows
-more than about 20 CPU-hours, ask Eric whether the X82 exception applies (code first, reruns as
-verdict-enabling PRs), because main keeps the biased fits until then.
+9.1 Merge the code before the reruns land? Asked of Eric (decision card in the thread). The rule
+is that a row merges once its Python studies pass; Part A now needs a redesign, so that wait is
+long while main keeps the biased fit. Recommended: merge the code first (bugs first), with the
+censored-PIT verdict rows and every verdict row whose study moves withheld or labelled "rerun
+pending" until its regeneration lands as a verdict-enabling PR, as X82 did. Otherwise follow
+the rule.
 
 9.2 Cut the event hazards too, or only censoring? Recommended: all hazards. The estimand reads
 them only on the window, and a fit through later follow-up adds the assumption that the learner is
 right there too (T2). X131's patch already cuts all three processes in the longitudinal engine.
 
-9.3 Item 2 versus an inclusive cut (X131's patch). Recommended: strict for censoring, inclusive
+9.3 Item 2 versus an inclusive cut (X131's patch). Settled (review agrees; X131 agrees): strict for censoring, inclusive
 for causes, for the reason in item 2.
+
+## Remediation of plan-review.md (rev 1)
+
+| finding | severity | remedy |
+| --- | --- | --- |
+| 1 Part A power design | blocker | Section 5: Part A is a design change (switch module on the window, size search, X131 design review, scope sentences); every other study gets a design check under the window fit |
+| 2 PIT scope axis | blocker | Item 3 and section 3: `_interpretation.py:694` uses the same rule; T4 tests it with a mutation |
+| 3 PIT default and reading | major | Item 3: `last=None` keeps the old rule; censoring run reads $[0, \hat G(\tau^-)]$ for $T \ge \tau$; diagnostics and Part A pass `last`; `past_before` redefined; T4 is the exact finite-law witness with the inclusive reading as control |
+| 4 inventory | major | Section 5: design artifacts inventoried; exploratory modules removed; "unmoved" rule stated |
+| 5 T2 law | minor | T2 pins the law and margins |
+| 6 T5 | minor | T5 (a)-(c) |
+| 7 docs | minor | Section 7 names the pages |
