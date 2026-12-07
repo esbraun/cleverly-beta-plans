@@ -447,8 +447,13 @@ def _git(path, *args):
 def provenance():
     import cleverly
     croot = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(cleverly.__file__))))
-    return {"plans_commit": _git(HERE, "rev-parse", "HEAD"), "plans_dirty": bool(_git(HERE, "status", "--porcelain", "--", HERE)),
-            "cleverly_commit": _git(croot, "rev-parse", "HEAD"), "cleverly_path": cleverly.__file__,
+    # every plans file the run imports: this folder, the screen's cand3.py and S1's _law.py
+    plans_paths = [HERE, os.path.join(HERE, "..", "screen", "cand3.py"), os.path.join(S1, "_law.py")]
+    return {"plans_commit": _git(HERE, "rev-parse", "HEAD"),
+            "plans_dirty": bool(_git(HERE, "status", "--porcelain", "--", *plans_paths)),
+            "cleverly_commit": _git(croot, "rev-parse", "HEAD"),
+            "cleverly_dirty": bool(_git(croot, "status", "--porcelain", "--", "src", "tests/studies")),
+            "cleverly_path": cleverly.__file__,
             "cleverly_version": getattr(cleverly, "__version__", ""), "python": sys.version.split()[0],
             "numpy": np.__version__, "pandas": pd.__version__, "scipy": __import__("scipy").__version__,
             "sklearn": __import__("sklearn").__version__}
@@ -493,8 +498,10 @@ def main(argv=None):
         return
     meta = provenance()
     if not a.smoke:
-        if meta["plans_dirty"] or not meta["cleverly_commit"].startswith(CLEVERLY_COMMIT):
-            raise SystemExit(f"run guard: plans tree dirty or cleverly not at {CLEVERLY_COMMIT}: {meta}")
+        if not meta["plans_commit"]:
+            raise SystemExit(f"run guard: the plans files are not a git checkout at a recorded commit: {meta}")
+        if meta["plans_dirty"] or meta["cleverly_dirty"] or not meta["cleverly_commit"].startswith(CLEVERLY_COMMIT):
+            raise SystemExit(f"run guard: plans or cleverly files changed, or cleverly not at {CLEVERLY_COMMIT}: {meta}")
         if a.reps is not None:
             raise SystemExit("run guard: --reps is for smoke runs only (add --smoke)")
     if None in C.RE_PLUS.values() or None in C.CT_PLUS.values():
