@@ -1,120 +1,180 @@
-# X158-F6 fix plan: a dose-curve fluctuation whose plug-in needs only the EIF's moments
+# X158-F6 fix plan: a dose-curve fluctuation with a bounded plug-in shift
 
-Rev 1, 2026-12-07. Status: draft, for plan review 1. Finding:
+Rev 2, 2026-12-07 (plan review 1 folded in; its scripts are in `review1/`). Status: draft, pilot 2
+pending, then plan review 2. Finding:
 [X158-F6](../../../../external-review/library-audit-2026-12-06/findings/X158-F6.md). Evidence:
-the declared A1 study (`../../studies/A1-plan.md` Rev 9, results `../../studies/a1/results/`) and
-the pilot `pilots/p01_candidates.py` (reading `pilots/reading-p01.txt`). Pinned cleverly-tmle
-`192fddd6`.
+the declared A1 study (`../../studies/A1-plan.md` Rev 9, results `../../studies/a1/results/`),
+pilot 1 (`pilots/p01_candidates.py`, `pilots/reading-p01.txt`) and review 1's checks. Pinned
+cleverly-tmle `192fddd6`.
 
 ## Problem
 
-`target_pair` (`src/cleverly/dose_response.py:579-642`) fits
-`logit Q_eps(a, W) = logit Q(a, W) + eps H(a, W)`, `H = w(a) / g(a | W)`, on the observed rows and
-reads the plug-in at the quadrature nodes. Expanding at `Q` (oracle nuisances, so the only error is
-the targeting step), with `s2 = Q(1 - Q)`:
+The shipped path (`estimators/dose_response.py`: `_CellRows` and `solve_fluctuation`, the tiled
+`_node_pass` at lines 255-268, `_fluctuate` and `influence_curve` at 1810-1811; `target_pair` in
+`dose_response.py:579` is the reference the tiles are held bitwise to) fits
+`logit Q_eps(a, W) = logit Q(a, W) + eps H(a, W)`, `H = w(a) / g(a | W)`, on the rows and shifts the
+plug-in by `eps H(a_k, W)` at every quadrature node. Where `g(a_k | W)` is small, `eps H` at the
+nodes is huge: on the alarm law the per-fit maximum of `|eps H|` over the nodes has median 155 to
+343 on the logit scale at dose 4.0 to 4.25 (review 1, `review1/p04.py`). The logistic saturates
+there, so the plug-in moves by amounts no expansion in `eps` describes (the first-order term has
+the wrong sign and four times the spread of the actual TMLE-minus-one-step difference; the
+`eps^2` term averages 80 to 400 SEs, `review1/p03.py`). The result is a point pushed one way
+(+0.09 to +0.23 one-step SEs on average) and spread more than its SE.
 
-    psi_TMLE - psi_OS(Q) = eps * Pn{ E[H^2 s2 | W] - H(A, W)^2 s2(A, W) } + O(eps^2),
-    eps = Pn[H (Y - Q)] / Pn[H^2 s2].
+This is a finite-sample failure that scales with the effective sample size, not a failure of
+asymptotic linearity: on the alarm law `E[H^k]` is finite for `k < 3.78`, and the saturated
+region's contribution shrinks like `n^-0.47` relative to the SE. It matches A1: the gap is
+"general" at population Kish 32 on the bounded-weight registered law, appears at matched Kish on
+the dial, and shrinks only slowly from n = 2,000 to 4,000.
 
-`E[H^2 s2 | W] = int w(a)^2 s2 / g(a | W) da` is what the nodes compute; `H(A)^2 s2` is what the
-rows hold. Their centred difference has variance driven by `E[H^4] = E int w^4 s2^2 / g^3 da`. The
-one-step needs only `E[H^2] = E int w^2 / g da` (the EIF variance). On the alarm law `E[H^4]` is
-infinite while `E[H^2]` is finite, so the "second-order" term is not second order: the TMLE is not
-asymptotically linear there, and the A1 gap persists as n doubles (G3). On the registered law
-`E[H^4]` is finite but large at population Kish 30 to 75, which gives the 0.887 to 0.921 readings.
+## The fix, part A: the weighted fluctuation
 
-## The fix: the weighted fluctuation
+Fit `logit Q_eps(a, W) = logit Q(a, W) + eps w(a)` with row weights `omega H / w` (that is
+`omega / g(A | W)` where `w != 0`, zero elsewhere, never formed as `1/g` on rows with `w = 0`).
+The score is `Pn[omega H (Y - Q_eps)] = 0`, the same EIF score, so `Pn D*(Q*) = 0` with the same
+influence curve `H (Y - Q*) + int w Q* - psi`. Strata: one cell per stratum as now (the mask in
+`omega`), covariate `w 1{V = v}`; the per-stratum scores sum to the pooled one. The linear
+fluctuation gets the same change, and there it is exact:
 
-Fit `logit Q_eps(a, W) = logit Q(a, W) + eps w(a)` with observation weights `omega_i / g(A_i | W_i)`
-(the "weighted" or "IPW-in-the-weights" TMLE; Robins et al. 2007, Stitelman, De Gruttola and van
-der Laan 2012, Rotnitzky et al. 2012; to be read first-hand, see Sources). Its score is
-`Pn[omega (w(A) / g) (Y - Q_eps)] = 0`, the same EIF score, so it is a TMLE of the same parameter
-with the same influence curve. Its plug-in shift at the nodes is `eps * w(a_k)`, bounded, and
+    psi_wTMLE = Pn[int w Q] + (int w^2 da) * Pn[H (Y - Q)] / Pn[w^2 / g(A | W)],
 
-    psi_wTMLE - psi_OS(Q) = eps~ * Pn{ E[(w^2 / g) s2 | W] - (w^2 / g)(A) s2(A) } + O(eps~^2),
+a Hájek-normalised one-step. `q_bounds` only scales the outcome, so it has no clip to interact
+with. The plug-in shift at the nodes is `eps~ w(a_k)`, bounded by `|eps~| max w`, so its expansion
+holds at every order: each row term is `w^k H` with variance at most `max(w)^(2k) E[H^2]`, finite
+whenever the EIF variance is. With an estimated `g`, this is stated in the docs as a lemma with its
+conditions (cross-fitted `g-hat`, `E[w^2/g-hat]` bounded in probability, the usual product rate),
+not as a cited theorem; the current CV-TMLE route assumes `1/g-hat` bounded. Not an estimated-index
+fit, so the linear-remainder term does not arise.
 
-whose centred term has variance `E int w^4 s2^2 / g da <= max(w)^2 E[H^2]`: finite whenever the EIF
-variance is. So the weighted TMLE is asymptotically linear under exactly the one-step's moment
-condition. The linear fluctuation (`fluctuation="linear"`, continuous outcome) gets the same
-change: `Q + eps w(a)` with the same weights. Strata: covariate `w(a) 1{V = v}` per stratum, as now.
+Precedents, to read first-hand before the docs cite them: Robins, Sued, Lei-Gomez and Rotnitzky
+(2007) Stat Sci 22(4); Rotnitzky, Lei, Sued and Robins (2012) Biometrika 99(2); Stitelman,
+De Gruttola and van der Laan (2012) Int J Biostat 8(1); Díaz, Williams, Hoffman and Schenck (2023)
+JASA (lmtp: an intercept fluctuation with density-ratio weights, the direct continuous-treatment
+precedent); Kennedy, Ma, McHugh and Small (2017) JRSS-B 79(4). Blocked ones go to the local reading
+thread through the coordinator.
 
-Pilot (`pilots/reading-p01.txt`; oracle `Q`, true `g`, 400 replicates per cell, the A1 seeds):
+**Variance (decided, Q1).** The SE uses the residual at the initial cross-fitted `Q` (the
+one-step's residual) with the integral term at `Q*`, centred as `make_estimate` does. The `Q*`
+residuals are fitted values of a one-parameter regression dominated by high-leverage rows
+(leverage about `w H s2 / sum w H s2`), so they run low exactly where coverage is decided; the
+initial cross-fitted residual has no such fitting bias and is asymptotically equivalent. It is
+not "conservative" in general: it adds `Pn[H^2 (Q0 - Q)^2]` only through the initial fit's error.
+Pilot 1: the weighted point with this SE gains 0.01 to 0.03 (0.920 against 0.902 at alarm
+(0.8, 4.0)); a leverage-corrected `Q*` residual recovers less (0.910, `review1/p02.py`). The band's
+multiplier draws use the same per-row influence curve. Pilot 2 confirms it with the fitted density
+before part A is implemented, because the registered study's regeneration depends on it (pilot 1
+on (0.5, 0.25): about 0.924 with the `Q*` residual, about 0.942 with the initial one).
 
-| cell | pair | current TMLE | one-step | weighted TMLE |
-| --- | --- | --- | --- | --- |
-| alarm, 2,000 | (0.8, 3.5) | 0.905 | 0.963 | 0.963 |
-| alarm, 2,000 | (1.2, 3.5) | 0.877 | 0.930 | 0.927 |
-| alarm, 2,000 | (0.8, 4.0) | 0.800 | 0.930 | 0.902 |
-| alarm, 2,000 | (1.2, 4.0) | 0.775 | 0.917 | 0.895 |
-| alarm, 4,000 | (0.8, 4.0) | 0.775 | 0.902 | 0.892 |
-| registered, 2,000 | (0.5, 0.25) | 0.910 | 0.953 | 0.925 |
-| registered, 2,000 | (1.0, 0.1) | 0.885 | 0.945 | 0.920 |
-| registered, 2,000 | (0.4, 0.1) (Kish 32) | 0.835 | 0.938 | 0.887 |
+## What pilot 1 shows (and does not)
 
-(The registered law's first 400 contrast seeds cover worse than the full 4,000 for every
-estimator; the A1 one-step on the same seeds reads the same numbers, checked fit by fit.)
+Paired differences with paired MCSE, every piloted pair, are in `pilots/reading-p01.txt` and
+review 1's `an*.py`. In summary:
 
-The weighted fluctuation closes the gap at Kish about 175 to 350 (dose 3.5) and most of it on the
-registered law, and it removes the bias (dose 4.0: +0.007 to +0.0008). Two shortfalls stay:
+- At Kish about 175 to 350 (dose 3.5) the weighted TMLE equals the one-step (gap 0.000 to 0.003).
+- At dose 4.0 to 4.25 it closes 70% to 85% of the alarm gap at dose 4.0, less at 4.25 (dial
+  (0.8, 4.25): 0.818 against the one-step's 0.907).
+- On the registered law it closes 29% to 58% of the gap; with the one-step SE it still trails the
+  one-step by 0.01 to 0.03 at Kish about 30 (point spread, weighted minus one-step, 0.30 one-step
+  SEs). The weighted remainder scales like `1/sqrt(population Kish)`, so a support floor stays
+  necessary for the new estimator.
+- The first 400 seeds read low for every estimator in the contrast and alarm n = 4,000 cells
+  (alarm n = 4,000 interior 0.935 against A1's 0.952; the one-step at dose 4.0 0.90 against A1's
+  0.928 to 0.932). Absolute coverage is read from A1 plus the paired gap, never from 400 seeds:
+  the weighted TMLE with the `Q*` residual is then about 0.90 at alarm n = 2,000 dose 4.0 and 0.91
+  to 0.92 at n = 4,000. All fail G1's 0.93, so part A alone is not acceptable; parts A and B ship
+  together and are accepted jointly.
+- Pilot 1 counts every fit, not only `supported` fits as G1 does, used the true `g`, an oracle `Q`
+  (so `eps` is `O(n^-1/2)` and both submodels barely move `Q`: blind where targeting does real
+  work), and no strata. Pilot 2 closes those gaps.
 
-1. **At low Kish the weighted TMLE still trails the one-step by 0.01 to 0.05.** Its SE is 2% to 6%
-   below the one-step's there (the IC at `Q*` has smaller residuals in the heavy rows). Using the
-   IC at the initial `Q` for the variance recovers most of it (wTMLE point with the one-step SE:
-   0.92, 0.91, 0.935 at the three rows above). This is a design question for review 1, not a
-   decision: the IC at `Q*` is the textbook choice, the IC at `Q` is the conservative one, and both
-   are consistent.
-2. **Under the alarm tail the one-step itself under-covers at dose 4.0** (0.90 at n = 4,000; spread
-   1.3 to 1.4 times its SE). That is the influence curve's sample variance under a heavy-tailed `H`,
-   not the targeting step. No Wald interval is calibrated there, so the label has to say so.
+## Part B: the label
 
-## The label part
+`supported` stays tied to the registered study's measured configuration. **The Kish read by
+`support_from` becomes the node Kish**, the population-Kish estimate
+`n (Pn int w)^2 / Pn int w^2 / g-hat` from the `g_block` the node pass already reads, in place of
+the sample Kish of `H` at the rows. In A1 the node Kish tracks the population Kish within about
+10%, also on the B arm with the registered hazard learner (36 against 32.9, 70 against 65.8, 30
+against 29.0), while the sample Kish runs 2.5 to 3 times high under the tail. It reads only the
+fitted density's values, so the no-nuisance-tracking rule holds. A1's rejection of a node-Kish
+floor at 50 was measured on the old TMLE and does not carry over.
 
-`supported` stays tied to the registered study's measured configuration (dose-response.md
-"Support label"), and the Kish floor (`support_from`, floor 50 on the sample Kish) stays. A1 shows the
-sample Kish of `H` overstates support under a heavy tail and that a node-Kish floor at 50 does not
-fix coverage. Candidates for review 1 to choose between, each to be piloted on the A1 cells before
-it is declared:
+**The floor's value is measured, not chosen (L3):** pilot 2 reads coverage of the new estimator
+and variance against node Kish on every cell, fitted density, and the floor is the smallest value
+at which every supported cell's coverage is at least 0.93 with its MCSE. Review 1's estimate: 50 to
+60 (excludes alarm n = 2,000 dose 4.0, node Kish 32 to 36; keeps n = 4,000 at about 62 to 70).
+Rejected: a tail-index (Hill) guard, because the dial (finite fifth moment) under-covers like the
+alarm law at matched Kish, Hill cannot tell 3.78 from 4.5 at n = 2,000, and after the fix only
+`E[H^2]` matters; a sample-to-node Kish ratio, which only adds noise to the node Kish.
 
-- (L1) a tail-index check on `H` at the observed doses (Hill estimator on the top `k` of `|H|`; read
-  `experimental` when the fourth moment is estimated infinite), the textbook statement of the
-  failure;
-- (L2) a Kish ratio: sample Kish of `H` against the Kish computed at the nodes from the fitted `g`
-  (`node_kish`, already in A1); a large ratio means the rows have missed the tail;
-- (L3) raise the floor for the default configuration only as far as A1 and the pilot show
-  coverage at least 0.93 (a measured floor, not a guess), and keep L1 or L2 as the tail guard.
+**Candidate V3 for the one-step's own tail shortfall (piloted, not adopted):** for binary `Y`,
+`E[H^2 (Y - Q)^2 | W] = int w^2 Q (1 - Q) / g da`, which the node pass already evaluates; the
+node-integrated variance `Pn[int w^2 Q(1-Q)/g da] + Var_n(int w Q*)` (Tran, Petersen, Schwab and
+van der Laan 2023, J Causal Inference; read first-hand before citing). With the true `g` it
+covers 0.95 to 0.98 at dose 4.0 to 4.25, with intervals 1.4 to 1.7 times wider there and about the
+same width elsewhere. Open: its behaviour with the fitted density, continuous outcomes (needs a
+conditional-variance model), and the band, whose multiplier draws need per-row influence curves.
+Pilot 2 reads it on the B arm; it is adopted only if it beats the node-Kish floor on statistical
+merit there, and then the plan says how the band uses it.
 
-The pick must be read on all four alarm pairs and the registered pairs, at n = 2,000 and 4,000,
-with the fitted (not the oracle) density, and its control must show it fails when the guard is off.
+## Pilot 2 (before plan review 2)
 
-## Scope and parts
+The A1 driver's laws and seeds, the library's fitted density (not the true `g`), and every
+candidate computed from the same fit: current TMLE, weighted TMLE with the initial-`Q` and the
+`Q*` residual, the one-step, V3, and the node Kish per pair.
 
-- **Part A (estimator):** weighted fluctuation in `target_pair` / `solve_fluctuation` for both
-  fluctuations and strata; the variance choice from item 1; docstrings, `dose-response.md`
-  ("The estimator", "Support label"), and the theory note above in the technical reference with
-  its sources. The registered `dose_response` study moves (every cell), so part A regenerates it
-  and its R comparator lane follows later. Tests: a witness that the old covariate fails on a
-  heavy-tailed toy where `E[H^4]` is infinite (the row-vs-node term exceeds a bound) and the new
-  one passes; score equation solved to tolerance; strata and linear paths.
-- **Part B (label):** the chosen tail guard, its pilot, and its declaration.
-- **Acceptance study (declared before it runs, Opus design review first):** the A1 driver at the
-  fix commit on A1's cells and seeds (alarm n = 2,000 and 4,000, dial, contrast, the B arm with the
-  registered hazard learner), with G1's rule (supported-conditional coverage at least 0.93, read
-  against 0.92 for a finding) and the interior C-check; the registered study's regeneration as
-  the grid evidence.
-- **Not in scope, checked:** the continuous MSM (X158-F2) uses the same unbounded covariate at its
-  grid nodes. Its calibration study runs on a light-tailed law at n = 8,000 and reads calibrated
-  with the true density; part A's probe runs the MSM on the alarm law to see whether it needs the
-  same change, and if it does it joins part A rather than a new row.
+| cell | why |
+| --- | --- |
+| alarm (a) n = 2,000 and 4,000, dial, contrast | A1's gated cells |
+| alarm (b), the registered `hazard_learner(2)` | the fitted tail |
+| alarm, misspecified `Q` (logit without `sin a` and `W2`) | `eps = O(1)`: targeting does real work |
+| alarm, linear fluctuation | a `supported` configuration (A1: 0.54 to 0.58) |
+| registered law, `strata=["V"]` | strata path |
+| alarm (a) n = 1,000 | the floor's low end |
 
-## Sources (first-hand, before part A's docs)
+R = 800 per cell (paired MCSE about 0.004 to 0.01; absolute coverage still read against A1).
+Results go to `pilots/p02/`.
 
-Robins, Sued, Lei-Gomez and Rotnitzky (2007) Stat Sci 22(4) (weighted regression in the
-fluctuation); Stitelman, De Gruttola and van der Laan (2012) Int J Biostat 8(1) (weighted
-targeting); Kennedy, Ma, McHugh and Small (2017) JRSS-B 79(4) (continuous dose EIF). If blocked in
-the cloud, the coordinator routes them to the local reading thread.
+## The continuous MSM (X158-F2): decide before F2 registers
 
-## Open questions for review 1
+F2 part A builds the MSM's node covariate `h phi / g`, the same unbounded structure, and F2's
+regeneration is declared and queued. Before F2's PR merges, a probe runs the MSM on the alarm law
+(oracle `Q`, true and fitted `g`, n = 2,000 and 8,000) with the current and the weighted submodel.
+Decision rule, declared now: if the weighted variant's paired coverage gain is at least 0.02 at
+any slope or intercept, the change joins F2 part A before F2 regenerates (one regeneration, not
+two); otherwise the MSM is noted as checked and F2 proceeds.
 
-1. Variance: IC at `Q*` or at `Q`?
-2. Label guard: L1, L2 or L3?
-3. Is there a reason to keep the unweighted covariate as an option (no: one TMLE, no aliases)?
+## Part A scope, tests and regeneration
+
+- Code: `_CellRows` and `solve_fluctuation` (covariate `w`, weights `omega H / w`); `_node_pass`
+  (shift by `eps w(nodes)`; `g` at the nodes is still read for the zero and minimum checks);
+  line 1810; `target_pair` (the reference); `node_memory`'s array count if it changes; the
+  variance.
+- Docs: `dose-response.md` "The estimator" (the submodel, the lemma and its conditions, the
+  variance), "Support label" (node Kish, the measured floor), and the sources above.
+- Tests and witnesses:
+  - the linear Hájek identity above, exactly, on a misspecified initial `Q`;
+  - bounded shift: `|psi - plug-in| <= |eps| max w` on the logistic path;
+  - the EIF score at tolerance, with a mutation that drops the `1/g` weights and fails (from a start
+    where `Pn[H (Y - Q)]` is nonzero);
+  - per-stratum score zero, with a pooled-`eps` mutation that fails;
+  - the SE uses the initial-`Q` residual, on data where `Q*` and `Q` differ materially;
+  - `w = 0` and `g = 0` on the same row gives no NaN;
+  - the old covariate, written inside the test (no alias remains), shows the saturation on a
+    heavy-tailed toy and the new one does not;
+  - the tiles stay bitwise equal to `target_pair`.
+- Regeneration: the registered `dose_response` study (every cell) and `dose_response_npcausal`'s
+  Python half; R lanes follow and never block. `python -m tests.docs_impact` and the slow notebook
+  test for the dose-response tutorial.
+
+## Acceptance study (declared after pilot 2; Opus design review first)
+
+The A1 driver at the fix commit, its validity check changed to the new reference, on A1's cells
+and seeds (alarm n = 2,000 and 4,000, dial, contrast, B arm) plus the misspecified-`Q`, linear and
+`alarm-a-1000` cells: G1's rule (supported-conditional coverage at least 0.93, a finding below
+0.92), the interior C-check and its controls. The registered study's regeneration is the grid
+evidence.
+
+## Open questions for review 2
+
+1. After pilot 2: the floor's measured value, and V3 or not.
+2. Whether the F2 probe moves the MSM.
