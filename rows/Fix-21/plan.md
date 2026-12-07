@@ -1,6 +1,6 @@
 # Fix-21: fit the continuous-time hazards on the window the targets read
 
-Rev 2, 2026-12-07 (remediates `plan-review.md`; table at the end)
+Rev 2.1, 2026-12-07 (remediates `plan-review.md` and the minors of `plan-review-2.md`; tables at the end)
 
 Bug found by X131 Part C's P0 pilot (thread "Resume X131 Parts B and C"). Code branch
 cleverly-tmle `claude/project-thread-u176r5`, base main b6eec15a. Anchors below are at b6eec15a.
@@ -121,6 +121,9 @@ verdict: unchanged; no interval's support moves.
   `before if grid_end == last else through`. `survival/diagnostics.py:677-685` passes
   `_last(result)`. `validation/_interpretation.py:694` scope axis as item 3.
 - `sensitivity/_simulated_confounding_continuous.py` item 4.
+- User-facing PIT texts that state the censoring run's rule: the `CensoredPIT` docstring
+  (`diagnostics.py:268-277`), `PIT_CAVEATS` (`:215-217`), the plot note
+  (`plotting/_continuous.py:600-602`) and the `censored_pit_configuration` docstring.
 - Record docstrings that describe the censoring fit or `retention_through_time`
   (`engine.py:343-370`) say the censoring hazard is fitted on $[0, \tau)$, so
   $\hat S_c(\tau) = \hat S_c(\tau^-)$ for any learner whose cumulative hazard is flat off its
@@ -136,8 +139,8 @@ In `tests/unit/test_continuous_longitudinal.py` (X131's test, reworked) and
   test: refit through the end of follow-up (main's behaviour, via a monkeypatched last time of
   +inf on the fit's window helper) reads below 0.42, and the inclusive cut (censoring at τ kept)
   at τ = 30 reads below 0.42. Each control fails if its component is removed.
-- T2 the cause hazard: death hazard ratio 2 on L before τ = 15 and 1 after, end 30, n = 4000,
-  seed fixed. The window fit reads within 0.12 of log 2 (review: mean 0.692, sd 0.032 over 20
+- T2 the cause hazard (survival engine): death rate 0.03 e^{(log 2) L} before τ = 15 and 0.03
+  after, censoring 0.02 e^{0.6 L}, A Bernoulli(0.5), end 30, n = 4000, seed fixed. The window fit reads within 0.12 of log 2 (review: mean 0.692, sd 0.032 over 20
   seeds); control, the fit through all follow-up, reads below log 2 - 0.12 (mean 0.488, sd 0.028,
   max 0.538).
 - T3 `test_reduces_to_the_baseline_engine` gains a case with τ before the end of follow-up and an
@@ -147,9 +150,11 @@ In `tests/unit/test_continuous_longitudinal.py` (X131's test, reworked) and
   mutation control: reading `through` at the cut (the inclusive rule) moves a bin mean by
   about 0.04 and fails. The scope axis: a hand-built result with a censoring mass at `last`
   gives an `observed_share` that leaves those rows out (mutation: counting them changes it).
-  X131's ask: a law with mass at $C = \tau$ where the old reading fails and the new one passes;
-  the finite law has that atom at the cut.
-- T5 replay: a law with an end-of-follow-up mass. (a) The replay's censoring coefficient is within
+  X131's ask, a curve where the old reading fails and the new one passes: the same law with $G$
+  flat at the cut (as the window fit is, $G(\tau) = G(\tau^-)$); the old reading moves a bin
+  mean, the new one is exact. The inclusive-reading control stays on the true curve, where it
+  can fail; mutation (f) runs with `last = CUT`.
+- T5 replay: T1's law (n = 4000, one cause, end 30). (a) The replay's censoring coefficient is within
   0.12 of the truth, and a pinned mutation control (the end mass kept in the fit) reads below the
   band. (b) `check_models` passes and the zero-strength preflight
   (`_simulated_confounding_continuous.py:1068-1079`) reproduces the data. (c) A law whose every
@@ -185,6 +190,11 @@ this branch (or on a branch built on it), and the Part A rerun registers here.
 Other studies keep their declarations, laws, seeds and gates: their results are regenerated,
 with a study design check (Opus medium) that each still measures what it claims under the window
 fit (a power cell whose alternative lives after $\tau$ would show the same failure as Part A).
+Under 9.1's code-first option, the code PR withholds the censored-PIT verdict rows (Part A's
+registry rows read "rerun pending", so no verdict is licensed on the old switch design) and
+labels the other moved studies' evidence as from the pre-fix fit until each regeneration lands
+as a verdict-enabling PR; the switch design test and the scope sentences change with Part A's
+redesign PR. Under the hold option all of it lands in this row's PR.
 Order: (a) code and implementation review; (b) the inventory, each study marked moves or
 unmoved by the rule above, with the check of design artifacts; (c) Part A redesign with X131;
 (d) runner briefs (Sonnet medium) placed by guide/studies.md "Where a study runs"; (e)
@@ -244,3 +254,15 @@ for causes, for the reason in item 2.
 | 5 T2 law | minor | T2 pins the law and margins |
 | 6 T5 | minor | T5 (a)-(c) |
 | 7 docs | minor | Section 7 names the pages |
+
+## Remediation of plan-review-2.md (rev 2)
+
+| finding | severity | remedy |
+| --- | --- | --- |
+| 1 T4 witness | minor | T4: flat-at-the-cut curve as the witness; control on the true curve; (f) with `last = CUT` |
+| 2 Part A under 9.1 | minor | Section 5 states both options |
+| 3 user-facing PIT texts | minor | Section 3 lists them |
+| 4 T2/T5 laws | nit | Laws stated |
+| 5 `last < grid_end` | nit | `past = (time > grid_end) | (time >= last)` as implemented |
+
+Plan loop ends: review 2 has no blocker or major.
