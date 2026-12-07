@@ -8,5 +8,5 @@
 - Tests: 5-case key test + point label test (test_riesz_direct.py), regimen label test
   (test_riesz_longitudinal.py); all fail without the src change except the default control.
   tests/unit/test_riesz_*.py: 668 passed. ruff, mypy clean. docs_impact PASS with pr-body.md.
-- Review: review-impl-1.md (Opus medium) running.
+- Review 1: merge after fixes; all fixed or answered (review-impl-1.md). Review 2 next.
 - Next: fix review findings, open PR (body = pr-body.md), merge after green CI, tell coordinator.
