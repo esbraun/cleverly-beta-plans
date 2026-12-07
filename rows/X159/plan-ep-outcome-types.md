@@ -92,8 +92,13 @@ measured one does:
   W1 and the intercept unmoved (W3 is independent of W1 and the error has mean 0). The pilot pins
   the plug-in's W3 standardized bias outside ±0.25 (only W3 is a must-fail cell: the intercept
   and W1 are unmoved) and EP's inside it on every coefficient, with both in the family product
-  (the review's 1,000-replicate check: plug-in W3 bias 0.49, 8.7 SDs; a DR stand-in within 0.02;
-  the unit-weight mutation 4.4 SDs, so (B)'s witness is detected); if EP's rescue reads red in the pilot, the multiplier falls (not below 0.1, where the
+  (the review's 1,000-replicate check: plug-in W3 bias 0.49, 8.7 SDs; a DR stand-in within 0.02).
+  (B)'s 1/pi witness is read on the intercept: the 300-replicate pilot reads the unit-weight
+  mutation at standardized -0.02 on W3, because the rescue error is almost linear in W3, which
+  the basis spans, so arm-wise debiasing without the weight still removes it there, and at -0.44
+  (SE 0.06) on the intercept, outside ±0.25 by more than the 99% half-width at R = 1,200 (0.074).
+  The declaration names the intercept as the witness coefficient (not the largest of several,
+  which would choose it from the pilot); if EP's rescue reads red in the pilot, the multiplier falls (not below 0.1, where the
   displacement is still about 0.2 and the plug-in still fails) before any run.
 - **(C) nonnegative continuous outcome, log ratio.** `ep-crr`'s laws read 0.5 to 2.3 against the
   signal floor of 4 (review N1), so (C) declares its own: W and pi as `ep-crr` (moderate and
