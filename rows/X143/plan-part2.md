@@ -1,4 +1,4 @@
-# X143 part 2 plan: X181-F4, balance over time at 100k (rev 2)
+# X143 part 2 plan: X181-F4, balance over time at 100k (rev 3)
 
 **Finding X181-F4 (major).** The cell is an LTMLE always/never fit with `n_folds=2` and L0
 learners, on the harness `longitudinal` law: 5 nodes, 100 baseline covariates plus 10
@@ -38,118 +38,146 @@ because the 100 baseline covariates encode to 355 columns. All the layer matrice
 `every` until the bands finish: 591 MB of the 605 MB live after `_sources`, so about 3.0 GB at
 100k. `time_bands` peaks at about 877 MB at 20k.
 
-### Budget per part
+### Budget per part, measured on prototypes
 
-Measured at 20k on the acceptance machine, one BLAS thread. The linear parts are then checked
-at 100k.
+The prototypes are in `evidence/part2/prototype/`. They were measured on the 93 real layers and
+20 real exposures of the pickled 20k fit, and on the same data tiled 5x to 100k. The runs used
+one BLAS thread, on this machine, with nothing else running. Every prototype is bitwise equal
+to today's code: `nf5.py` on all 93 layers' `se` and `centre`, and `cells3.py` on all 37,145
+rows.
 
-| part | 20k budget | 100k budget |
-| --- | ---: | ---: |
-| `_cells`, with the table rows | 2.0 s | 7 s |
-| `null_form` over all layers | 1.8 s | 9 s |
-| layer builds (`_sources` records and layouts) | 1.0 s | 5 s |
-| everything else | 1.0 s | 4 s |
-| total | 5.8 s | 25 s (5 s margin) |
-| peak above the pre-call level | | 0.8 GB |
+| part | today, 20k | prototype, 20k | prototype, 100k | 100k budget |
+| --- | ---: | ---: | ---: | ---: |
+| `null_form`, 93 layers (`nf5.py`) | 5.5 to 7.3 s | 2.0 s | 12.0 s | 12.5 s |
+| `_cells`, no `TimeBalanceRow` built (`cells3.py`) | 11.3 s | 1.15 s | 7.95 s | 8.5 s |
+| building the 37,145 `TimeBalanceRow`s | about 1 s | same | same, does not grow with n | 1 s |
+| layer records and layouts | 1.5 s | | review 2 measured `layout` at 1.8 s | 3 s |
+| everything else | 0.5 s | | | 2 s |
+| total | 20 s | | | 27 s |
+| peak above the pre-call level | | | | 0.8 GB |
 
-### Go/no-go prototype
+The levers in `nf5.py`:
+- rows in chunks of about 32k elements (`max(64, 2**15 // width)` rows);
+- the influence computed once per arm and chunk, with `out=` buffers reused across chunks;
+- the per-arm column constants hoisted per block;
+- `np.where` skipped when an arm's score is positive on every row;
+- continued sums.
 
-The prototype is in `evidence/part2/prototype/`. It is a row-chunked `null_form` on one
-synthetic 365-column layer with two arms, weighted, with uncentred columns of mixed scale. It
-is bitwise equal to the current `null_form`, `se` and `centre`, at every chunk size tried:
+The lever in `cells3.py` is one C-ordered (n, C) matrix per exposure, filled column by column.
+Each group's rows are gathered from it into F order, and the moments are reduced per block.
 
-| n | current | prototype, 512-row chunks |
-| ---: | ---: | ---: |
-| 20k | 1.0 to 1.2 s | 0.39 s |
-| 100k | 5.7 to 5.9 s | 1.4 to 1.5 s |
-
-Review 1's `_cells` prototype reproduced all 37,145 rows of the 20k fit bitwise in 1.78 s,
-against 11.3 s now. Both parts are inside their budgets.
+That leaves a 3 s margin under 30 s on this machine. The plot cell gets its own measurement in
+section 4.
 
 ### If the 100k measurement misses 30 s
 
-If every bitwise lever is in and the 100k cell still misses 30 s, I report the measured
-numbers to the X181 thread, the audit owner. I then propose one of two options:
+If every bitwise lever is in and the 100k cell still misses 30 s, I'll report the measured
+numbers to the X181 thread, which owns the audit. The two options I'll put to it:
 - a revised threshold;
 - a closed-form null-form SE. `IF_i(a)` is quadratic in `x_ij`, so the variance reduces to
   weighted power sums. That gives up bitwise equality, so it needs a stated tolerance and a
   regeneration check of the study in section 5.
 
-I do not adopt the closed form silently.
+I won't adopt the closed form silently.
 
-## 1. `_cells`: index once, reduce over covariates in blocks
+## 1. `_cells`: one matrix per exposure, index once, reduce over covariates in blocks
 
 For each exposure:
 
-1. **Strata.** Take `read`'s row indices once and sort them by stratum code with a stable sort.
-   Each stratum is then a contiguous run of row indices in ascending row order. In a stratum,
+1. **Exposure matrix.** Allocate one C-ordered (n, C) float64 matrix and fill it column by
+   column from `exposure.covariates`. It is freed when the exposure is done, so at most one is
+   alive at a time: 100k x 405 x 8 B = 324 MB. A per-column "finite on every row" flag is taken
+   from it once.
+2. **Strata.** Take `read`'s row indices once and sort them by stratum code with a stable sort,
+   so each stratum is a contiguous run of row indices in ascending row order. In a stratum,
    `run[g == code]` and `run[g == reference]` are the group index arrays, and
-   `run[(g == code) | (g == reference)]` is `both` in the old order. No full-length mask is
+   `run[(g == code) | (g == reference)]` is `both`, in the old order. No full-length mask is
    built per stratum, group or covariate.
-2. **Products.** Form `base * weight` and `base * stabilized` once per exposure, then gather
+3. **Products.** Form `base * weight` and `base * stabilized` once per exposure, then gather
    them.
-3. **Finite groups.** Gather each block of the exposure's covariate columns for a group's rows.
-   Split the block's columns by finite pattern on those rows, using `np.isfinite`, so `±inf`
-   counts as missing, as it does today.
-4. **Complete columns.** The columns finite on every row of the group go through the block
-   reducer:
-   - The reducer reads an F-ordered gather (`np.asfortranarray`), capped at 2^22 elements per
-     block.
-   - It computes total, mean, divisor and variance with column reductions, in the same order of
-     operations as `_weighted_moments`.
-   - Review 1 checked that an axis-0 sum of an F-ordered block equals the 1-D `np.sum` of each
-     column bitwise, from 1 to 100,000 rows and 1 to 365 columns.
-   - The `spread <= 0` guard returns NaN for the variance per block, as `_weighted_moments`
-     does. The spread depends only on the weights, which every column of the block shares.
-5. **Other columns.** A column with a non-finite value on the group's rows takes the
-   per-column path on its finite subset, which is today's `_moments` on a shorter index array.
-   A column with no finite row is skipped for that pair, as today.
-6. **Unit counts and person-time.** `n_units` and both person-time sums are cached by
-   (stratum, group, finite pattern), so the covariates that share a pattern share one sum. Each
-   sum is taken in `both` order.
+4. **Complete columns.** For each group and each block of at most 2^22 elements, gather the
+   group's rows from the matrix. The gather goes into an F-ordered array: `np.take` into a
+   preallocated F-ordered output. A column finite on every row of the group goes through the
+   block reducer, which:
+   - allocates its products and squared deviations in F order, with `out=` (`w * X`, then
+     `X - mean` squared in place, times `w`), and asserts that every array it sums is
+     F-contiguous;
+   - computes total, mean, divisor and variance with axis-0 reductions, in the same order of
+     operations as `_weighted_moments`. Review 1 checked that an axis-0 sum of an F-ordered
+     block equals the 1-D `np.sum` of each column bitwise, from 1 to 100,000 rows and 1 to 365
+     columns.
+   - applies the `spread <= 0` guard per block, returning a NaN variance as
+     `_weighted_moments` does. The spread depends only on the weights, which every column of the
+     block shares.
+5. **Columns with missing values.** A column with a non-finite value on the group's rows
+   (`np.isfinite`, so `±inf` counts as missing, as today) is passed to `_weighted_moments` on its
+   finite subset. That is today's call on a shorter index array. A column with no finite row is
+   skipped for that pair, as today.
+6. **Unit counts and person-time.** `n_units` and both person-time sums are computed once per
+   (stratum, group) for the columns finite everywhere. For the other columns they are cached by
+   finite pattern. Each sum is taken in `both` order.
 7. **Row order.** Rows are emitted in today's order: stratum, then group code, then
    `exposure.covariates` order.
-8. **Hand-off.** `_cells` hands the bands, per stratum, the covariate positions grouped by finite
-   pattern on the stratum's rows, and a constant flag per column. The flag is `ptp == 0`,
-   computed from the gathered block. The bands then never gather a column just to group it.
+
+`_cells` hands nothing to the bands. Review 2 showed that a hand-off misses strata with no
+reference rows, which still build layers, and that a per-group constant flag is wrong.
 
 ## 2. The time bands
 
-### 2.1 Light layer records and layouts built at the point of use
+### 2.1 Light layer records, and layouts built at the point of use
 
-`_sources` keeps a record per layer, not a `BalanceLayout`. Each record holds:
+`_sources` builds its records exactly as today, from the same strata, the same finite patterns
+and the same constant flags. That includes every stratum and every finite pattern with at least
+two finite rows, whether or not `_cells` compared it. The only change is that a record keeps no
+`BalanceLayout`. Today's per-stratum gathers come from the exposure matrix of section 1.1, which
+is rebuilt for the exposure and freed after it:
+- the finite pattern: `np.isfinite(M[inside])`, grouped by the same `tobytes()` keys in the same
+  first-seen order;
+- the constant flag: `np.ptp` over the layer's own rows and columns, as today. It is computed
+  on that layer's gather, which is then released.
+
+Each record holds:
 - `keys`, `eligible`, `local`, the treatment codes and the cluster codes;
-- the stratum's row indices and the covariate positions;
+- the stratum's row indices, the chosen row indices and the covariate positions;
 - the column count and the contrasts.
 
-`_expected_counts` reads the stratum law, the column count and the contrasts. The `per_draw`
-work estimate and #1046's batch rule read `n`, `rows` and the GEMM column count, so `gemm_columns`
-and `_columns` get a form that takes (arms, columns, contrasts) and not a layout. That is a
-small signature change in #1046's code. It is made after #1046 merges, by merging main.
+`_expected_counts` reads the stratum law, the column count and the contrasts. `candidates`,
+`e_min`, `family`, the draw count and the rng stream therefore come from the same inputs as
+today. A test compares them directly (section 3).
 
-A helper `layout_of(record, exposure, base)` builds the layout with today's construction:
-`np.column_stack` (C order), then `layout`. The layout must stay C-ordered, since `base @
-matrix` and every later GEMV depend on the memory layout. The helper builds each layout once:
+The `per_draw` estimate and #1046's batch rule read `n`, `rows` and the GEMM column count. So
+`gemm_columns` and `_columns` get a form that takes (arms, columns, contrasts) and not a
+layout. That is a small signature change in #1046's code. It is made after #1046 merges, by
+merging main.
+
+A helper `layout_of(record, exposure, base)` builds the layout. It allocates the C-ordered
+`(rows, columns)` matrix and fills it column by column with today's values. This is bitwise the
+same array `np.column_stack` gives, without holding a second copy. It then centres in place
+with `layout`'s arithmetic. The layout stays C-ordered, because `base @ matrix` and every later
+GEMV depend on the memory layout. The helper builds each layout once:
 - in `_normal`, per layer, dropped after `null_form`;
 - in `stratum_null_draws`, for the stratum's layers before the batch loop, dropped after the
   stratum.
-
-Today's `layout` holds the stacked input and `matrix - centre` at once. Since `layout_of` owns
-the fresh stack, it centres in place (`matrix -= centre`), which is elementwise and bitwise
-equal.
 
 ### 2.2 `null_form`: row chunks, influence once, same reduction order
 
 - `_blocks(columns, n)` stays exactly as it is. Review 1 found that a width-1 block reduces
   pairwise and a wider block row by row. Resizing blocks would therefore change which layers
   end in a width-1 block, and move their last bits.
-- Within a block of width 2 or more, the rows are processed in chunks of 512. Per chunk, each
+- Within a block of width 2 or more, the rows are processed in chunks of
+  `max(64, 2**15 // width)` rows. Per chunk, each
   arm's influence is computed once (`_influence_at` restricted to the chunk's rows: the same
   elementwise operations, with `_arm_weight`'s `rows=` from #1046). Both the mean and the
   squared deviations are taken from it.
+- Each arm's per-block column constants are hoisted (means, variances, `smd`, spread, the
+  spread divisor), and `out=` buffers are reused across chunks. Every elementwise operation
+  stays the one `_influence_at` performs, in the same order.
 - Each arm's column sums continue across chunks in row order:
   `np.add.reduce(np.concatenate([acc[None], chunk]), axis=0)`. That is the same sequential
-  order as today's single `np.sum(axis=0)`. The arms are then added to `total` in arm order, as
+  order as today's single `np.sum(axis=0)`. Review 2 checked this in 1,736 cases: n from 1 to
+  100,003, widths from 2 to 209, chunks from 1 to 4,096 rows, and NaN, inf and -0.0. The helper
+  states its precondition (width of 2 or more, C-contiguous float64 chunks) and asserts
+  `width >= 2` where it is called, and it has its own unit test against `np.sum`. The arms are then added to `total` in arm order, as
   today.
 - A width-1 block runs unchunked, with today's code.
 - When an arm's score is positive on every row, `np.where(weight > 0, ...)` is skipped. Its
@@ -176,48 +204,67 @@ with main.
 
 ### The oracle
 
-A frozen copy of today's `_cells`, `_sources` and `null_form` goes in a test support module. It
-is compared positionally, row by row and field by field, bitwise, with `NaN` equal to `NaN`. The
-comparison covers the table rows and the `NullForm` (`centre`, `se`, `not_psd`) of every layer,
-not only the descriptive table, which drops `centre`, `p` and `finding`. It runs on:
+A frozen copy of today's whole call graph goes in `tests/unit/_balance_time_frozen.py`:
+`_cells`, `_moments` from `balance_time`, `_weighted_moments`, `_sources`, `_expected_counts`,
+`layout`, `_moments` from `_balance_bands`, `_arm_weight`, `_influence_at`, `null_form`,
+`_centre`, `_own_score` and `_weights`, copied from `c2677cb7`. A test checks the frozen module's
+imports: it may import only the dataclasses and constants that this PR does not edit, and none
+of the functions above from the package.
+
+The comparison is positional, row by row and field by field, bitwise, with `NaN` equal to `NaN`.
+It covers:
+- the table rows;
+- `candidates`, `e_min` and `family`, and each record's keys, eligible flags and positions, set
+  against the frozen `_sources` layers;
+- the `NullForm` (`centre`, `se`, `not_psd`) of every layer, not only the descriptive table,
+  which drops `centre`, `p` and `finding`.
+
+It runs on these configurations:
 
 - **The study's configurations** (section 5):
   - the clustered LBC law with `_NORMAL_FORM = "gated"`, so the clustered normal form runs with
-    its cross term, and `p`, `low`, `high` and `finding` are compared;
+    its cross term and `p`, `low`, `high` and `finding` are compared;
   - a randomization-reference cell with a fixed seed.
-- **The longitudinal fixtures**, sized so that the layout effects show:
+- **The longitudinal fixtures**, sized so the layout effects show:
   - groups of 8 to 128 rows and groups of over 128 rows;
-  - column blocks of 2 columns or more;
-  - one layer whose column count leaves a width-1 final block in `null_form`, at the fixture's
-    n;
-  - chunks: at least 3 chunks in a block, and a last chunk shorter than 512.
-- **Missing-value witnesses:**
-  - a covariate whose finite mask differs from its node's other covariates on one group only,
-    so `n_units` and both person-time sums differ within the node;
+  - column blocks of two or more columns;
+  - one layer whose column count leaves a width-1 final block in `null_form` at the fixture's n;
+  - at least three chunks in a block, with a last chunk shorter than the others.
+- **Missing values and edge cases:**
+  - a covariate whose finite mask differs from its node's on one group only;
   - a covariate non-finite on every row of one group in a compared stratum;
   - a `+inf` and a `-inf` value;
-  - a singleton group, which takes the `spread <= 0` branch.
-- **Other designs:** a three-level node, and a weighted fit.
+  - a singleton group, which takes the `spread <= 0` branch;
+  - a stratum with no reference rows that still builds a layer;
+  - a covariate constant within each group but different between groups;
+  - a clustered layer with `not_psd` True;
+  - an arm with a zero score on some rows where its influence is non-finite, which guards the
+    `np.where` skip.
+- **Other designs:** a three-level node and a weighted fit.
 
 ### Mutation controls
 
-The oracle must fail:
-- on the reducer fed a C-ordered gather. A direct assertion also checks that the reducer's
-  input is F-contiguous.
-- on a per-node finite mask in place of a per-covariate one.
-- on chunk sums restarted per chunk.
-- on block widths changed as in review 1 finding 2.
+Each of these must make the oracle fail:
+- a C-ordered gather into the reducer;
+- a per-node finite mask in place of a per-covariate one;
+- chunk sums restarted per chunk;
+- block widths changed as in review 1 finding 2;
+- the `ptp` flag taken per group;
+- a sign flip inside the new chunked `_influence_at`.
 
 ### Work guard for `_cells`
 
-A seam counter checks:
-- the per-column fallback runs zero times on a NaN-free fixture, and exactly once per
-  (pair, non-finite column) on the missing-value fixture;
-- the count of full-length ufunc operands per exposure is the same on two fixtures that differ
-  only in covariate count. An `ndarray` subclass wrapping `strata`, `group`, `rows` and the
-  columns counts these in `__array_ufunc__`.
+A counter on the seam that today's code and the new code share, `_weighted_moments`, as
+`_cells` calls it, checks two things:
+- **No missing values.** On a NaN-free fixture the new `_cells` calls it zero times. The frozen
+  old `_cells` calls it four times per (pair, covariate) and fails.
+- **Missing values.** On the missing-value fixture it is called exactly four times per (pair,
+  column with a non-finite value).
 
-The frozen old `_cells` must fail both checks.
+An `ndarray` subclass wrapping `strata`, `group`, `rows` and the columns counts calls in
+`__array_ufunc__` that take a full-length operand, and counts full-length `__getitem__`
+indexing. The count per exposure must be the same on two fixtures that differ only in covariate
+count. The frozen old `_cells` fails this check.
 
 ### Memory guard for the bands
 
@@ -244,7 +291,16 @@ default threads. The baseline is `c2677cb7`, the #1046 head.
 | the same at n = 20k, 3 paired reps | per-part budget of section 0 |
 | point `covariate_balance`, 100k x 100 (X181: 11.7 s, 0.88 GB) | not slower than the baseline |
 
-A `tracemalloc` snapshot at the peak names its owner. The results go to
+Predicted peak above the pre-call level at 100k:
+- one exposure matrix (324 MB);
+- the largest layer's layout (292 MB), with its in-place centring;
+- the `_cells` blocks (at most 2 x 32 MB);
+- the `null_form` chunk buffers (a few MB);
+- the exposures and rows (about 0.1 GB).
+
+That is about 0.75 GB, with only one of the matrix and the layout alive at a time once
+`_sources` frees the matrix before the layouts are built. A `tracemalloc` snapshot at the peak
+names its owner. The results go to
 `rows/X143/evidence/part2/`.
 
 ## 5. Studies
