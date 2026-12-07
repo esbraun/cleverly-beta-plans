@@ -191,3 +191,312 @@ run guard: plans or cleverly files changed, or cleverly not at 7fec4e78: {'plans
 05:36:00 189/415 iid_giant0.3 3750-4000 cpu/rep 0.130s errors 0
 05:36:01 190/415 iid_giant0.3 2750-3000 cpu/rep 0.134s errors 0
 05:36:01 191/415 iid_giant0.3 3250-3500 cpu/rep 0.135s errors 0
+05:36:15 192/415 iid_giant0.5 250-500 cpu/rep 0.110s errors 0
+05:36:30 193/415 iid_giant0.5 750-1000 cpu/rep 0.114s errors 0
+05:36:30 194/415 iid_giant0.5 1750-2000 cpu/rep 0.111s errors 0
+05:36:31 195/415 iid_giant0.5 1250-1500 cpu/rep 0.115s errors 0
+05:36:42 196/415 iid_giant0.7 250-500 cpu/rep 0.105s errors 0
+05:36:55 197/415 iid_giant0.7 1250-1500 cpu/rep 0.100s errors 0
+05:36:56 198/415 iid_giant0.7 750-1000 cpu/rep 0.102s errors 0
+05:36:56 199/415 iid_giant0.7 1750-2000 cpu/rep 0.100s errors 0
+05:37:05 200/415 iid_giant0.9 250-500 cpu/rep 0.092s errors 0
+05:37:18 201/415 iid_giant0.9 750-1000 cpu/rep 0.091s errors 0
+05:37:18 202/415 iid_giant0.9 1250-1500 cpu/rep 0.089s errors 0
+05:37:20 203/415 iid_giant0.9 1750-2000 cpu/rep 0.094s errors 0
+05:37:29 204/415 iid_invN_lnorm1.5_J50 250-500 cpu/rep 0.093s errors 0
+05:37:41 205/415 iid_invN_lnorm1.5_J50 1250-1500 cpu/rep 0.092s errors 0
+05:37:42 206/415 iid_invN_lnorm1.5_J50 750-1000 cpu/rep 0.094s errors 0
+05:37:43 207/415 iid_invN_lnorm1.5_J50 1750-2000 cpu/rep 0.090s errors 0
+05:37:52 208/415 iid_lnorm1.5_J50 250-500 cpu/rep 0.093s errors 0
+05:38:03 209/415 iid_lnorm1.5_J50 750-1000 cpu/rep 0.087s errors 0
+05:38:04 210/415 iid_lnorm1.5_J50 1250-1500 cpu/rep 0.089s errors 0
+05:38:06 211/415 iid_lnorm1.5_J50 1750-2000 cpu/rep 0.091s errors 0
+05:38:14 212/415 iid_lnorm1_J20 250-500 cpu/rep 0.085s errors 0
+05:38:25 213/415 iid_lnorm1_J20 750-1000 cpu/rep 0.087s errors 0
+05:38:25 214/415 iid_lnorm1_J20 1250-1500 cpu/rep 0.084s errors 0
+05:38:28 215/415 iid_lnorm1_J20 1750-2000 cpu/rep 0.089s errors 0
+05:38:35 216/415 iid_lnorm1_J30 250-500 cpu/rep 0.085s errors 0
+05:38:46 217/415 iid_lnorm1_J30 750-1000 cpu/rep 0.085s errors 0
+05:38:47 218/415 iid_lnorm1_J30 1250-1500 cpu/rep 0.085s errors 0
+05:38:50 219/415 iid_lnorm1_J30 1750-2000 cpu/rep 0.087s errors 0
+05:38:57 220/415 iid_lnorm1_J50 250-500 cpu/rep 0.087s errors 0
+05:39:09 221/415 iid_lnorm1_J50 1250-1500 cpu/rep 0.088s errors 0
+05:39:09 222/415 iid_lnorm1_J50 750-1000 cpu/rep 0.089s errors 0
+05:39:12 223/415 iid_lnorm1_J50 1750-2000 cpu/rep 0.089s errors 0
+05:39:25 224/415 iid_mix30 250-500 cpu/rep 0.112s errors 0
+05:39:36 225/415 iid_mix30 1250-1500 cpu/rep 0.109s errors 0
+05:39:36 226/415 iid_mix30 750-1000 cpu/rep 0.109s errors 0
+05:39:40 227/415 iid_mix30 1750-2000 cpu/rep 0.112s errors 0
+05:39:53 228/415 iid_mix30 2250-2500 cpu/rep 0.112s errors 0
+05:40:03 229/415 iid_mix30 3250-3500 cpu/rep 0.109s errors 0
+05:40:05 230/415 iid_mix30 2750-3000 cpu/rep 0.114s errors 0
+05:40:08 231/415 iid_mix30 3750-4000 cpu/rep 0.110s errors 0
+05:40:23 232/415 iid_mix6 250-500 cpu/rep 0.118s errors 0
+05:40:35 233/415 iid_mix6 750-1000 cpu/rep 0.123s errors 0
+05:40:35 234/415 iid_mix6 1250-1500 cpu/rep 0.120s errors 0
+05:40:38 235/415 iid_mix6 1750-2000 cpu/rep 0.120s errors 0
+05:40:52 236/415 iid_mix6 2250-2500 cpu/rep 0.118s errors 0
+05:41:04 237/415 iid_mix6 2750-3000 cpu/rep 0.117s errors 0
+05:41:06 238/415 iid_mix6 3250-3500 cpu/rep 0.121s errors 0
+05:41:08 239/415 iid_mix6 3750-4000 cpu/rep 0.119s errors 0
+05:41:14 240/415 iid_pois20_J100 250-500 cpu/rep 0.088s errors 0
+05:41:26 241/415 iid_pois20_J100 750-1000 cpu/rep 0.088s errors 0
+05:41:28 242/415 iid_pois20_J100 1250-1500 cpu/rep 0.090s errors 0
+05:41:31 243/415 iid_pois20_J100 1750-2000 cpu/rep 0.090s errors 0
+05:41:34 244/415 iid_slack10 250-500 cpu/rep 0.078s errors 0
+05:41:45 245/415 iid_slack10 750-1000 cpu/rep 0.076s errors 0
+05:41:47 246/415 iid_slack10 1250-1500 cpu/rep 0.077s errors 0
+05:41:50 247/415 iid_slack10 1750-2000 cpu/rep 0.076s errors 0
+05:41:53 248/415 iid_slack10 2250-2500 cpu/rep 0.077s errors 0
+05:42:05 249/415 iid_slack10 2750-3000 cpu/rep 0.077s errors 0
+05:42:07 250/415 iid_slack10 3250-3500 cpu/rep 0.079s errors 0
+05:42:10 251/415 iid_slack10 3750-4000 cpu/rep 0.078s errors 0
+05:42:15 252/415 iid_tenlarge 250-500 cpu/rep 0.087s errors 0
+05:42:27 253/415 iid_tenlarge 750-1000 cpu/rep 0.088s errors 0
+05:42:29 254/415 iid_tenlarge 1250-1500 cpu/rep 0.087s errors 0
+05:42:32 255/415 iid_tenlarge 1750-2000 cpu/rep 0.088s errors 0
+05:42:37 256/415 iid_tenlarge 2250-2500 cpu/rep 0.088s errors 0
+05:42:49 257/415 iid_tenlarge 2750-3000 cpu/rep 0.089s errors 0
+05:42:51 258/415 iid_tenlarge 3250-3500 cpu/rep 0.087s errors 0
+05:42:54 259/415 iid_unif2_18_J10 250-500 cpu/rep 0.066s errors 0
+05:42:54 260/415 iid_tenlarge 3750-4000 cpu/rep 0.089s errors 0
+05:43:06 261/415 iid_unif2_18_J10 750-1000 cpu/rep 0.068s errors 0
+05:43:08 262/415 iid_unif2_18_J10 1250-1500 cpu/rep 0.066s errors 0
+05:43:11 263/415 iid_unif2_18_J10 1750-2000 cpu/rep 0.067s errors 0
+05:43:16 264/415 iid_w10_equal100 250-500 cpu/rep 0.087s errors 0
+05:43:28 265/415 iid_w10_equal100 750-1000 cpu/rep 0.088s errors 0
+05:43:30 266/415 iid_w10_equal100 1250-1500 cpu/rep 0.089s errors 0
+05:43:33 267/415 iid_w10_equal100 1750-2000 cpu/rep 0.088s errors 0
+05:43:39 268/415 re+_equal100 250-500 cpu/rep 0.090s errors 0
+05:43:50 269/415 re+_equal100 750-1000 cpu/rep 0.085s errors 0
+05:43:52 270/415 re+_equal100 1250-1500 cpu/rep 0.087s errors 0
+05:43:55 271/415 re+_equal100 1750-2000 cpu/rep 0.086s errors 0
+05:44:01 272/415 re+_equal100 2250-2500 cpu/rep 0.089s errors 0
+05:44:12 273/415 re+_equal100 2750-3000 cpu/rep 0.089s errors 0
+05:44:13 274/415 re+_equal100 3250-3500 cpu/rep 0.086s errors 0
+05:44:17 275/415 re+_equal100 3750-4000 cpu/rep 0.089s errors 0
+05:44:24 276/415 re+_fewlarge 250-500 cpu/rep 0.091s errors 0
+05:44:34 277/415 re+_fewlarge 750-1000 cpu/rep 0.088s errors 0
+05:44:35 278/415 re+_fewlarge 1250-1500 cpu/rep 0.088s errors 0
+05:44:39 279/415 re+_fewlarge 1750-2000 cpu/rep 0.089s errors 0
+05:44:47 280/415 re+_fewlarge 2250-2500 cpu/rep 0.090s errors 0
+05:44:57 281/415 re+_fewlarge 2750-3000 cpu/rep 0.090s errors 0
+05:44:58 282/415 re+_fewlarge 3250-3500 cpu/rep 0.089s errors 0
+05:45:01 283/415 re+_fewlarge 3750-4000 cpu/rep 0.086s errors 0
+05:45:10 284/415 re+_fewlarge 4250-4500 cpu/rep 0.089s errors 0
+05:45:19 285/415 re+_fewlarge 4750-5000 cpu/rep 0.088s errors 0
+05:45:21 286/415 re+_fewlarge 5250-5500 cpu/rep 0.090s errors 0
+05:45:23 287/415 re+_fewlarge 5750-6000 cpu/rep 0.088s errors 0
+05:45:33 288/415 re+_fewlarge 6250-6500 cpu/rep 0.090s errors 0
+05:45:42 289/415 re+_fewlarge 6750-7000 cpu/rep 0.091s errors 0
+05:45:42 290/415 re+_fewlarge 7250-7500 cpu/rep 0.087s errors 0
+05:45:46 291/415 re+_fewlarge 7750-8000 cpu/rep 0.090s errors 0
+05:45:55 292/415 re+_fewlarge 8250-8500 cpu/rep 0.088s errors 0
+05:46:04 293/415 re+_fewlarge 8750-9000 cpu/rep 0.089s errors 0
+05:46:05 294/415 re+_fewlarge 9250-9500 cpu/rep 0.091s errors 0
+05:46:08 295/415 re+_fewlarge 9750-10000 cpu/rep 0.089s errors 0
+05:46:17 296/415 re+_fewlarge 10250-10500 cpu/rep 0.090s errors 0
+05:46:27 297/415 re+_fewlarge 10750-11000 cpu/rep 0.091s errors 0
+05:46:28 298/415 re+_fewlarge 11250-11500 cpu/rep 0.090s errors 0
+05:46:31 299/415 re+_fewlarge 11750-12000 cpu/rep 0.091s errors 0
+05:46:50 300/415 re+_giant0.3 250-500 cpu/rep 0.131s errors 0
+05:47:01 301/415 re+_giant0.3 750-1000 cpu/rep 0.133s errors 0
+05:47:01 302/415 re+_giant0.3 1250-1500 cpu/rep 0.133s errors 0
+05:47:04 303/415 re+_giant0.3 1750-2000 cpu/rep 0.132s errors 0
+05:47:24 304/415 re+_giant0.3 2250-2500 cpu/rep 0.135s errors 0
+05:47:34 305/415 re+_giant0.3 2750-3000 cpu/rep 0.133s errors 0
+05:47:35 306/415 re+_giant0.3 3250-3500 cpu/rep 0.133s errors 0
+05:47:39 307/415 re+_giant0.3 3750-4000 cpu/rep 0.137s errors 0
+05:47:47 308/415 re_equal100 250-500 cpu/rep 0.091s errors 0
+05:47:57 309/415 re_equal100 750-1000 cpu/rep 0.089s errors 0
+05:47:58 310/415 re_equal100 1250-1500 cpu/rep 0.089s errors 0
+05:48:01 311/415 re_equal100 1750-2000 cpu/rep 0.090s errors 0
+05:48:10 312/415 re_equal100 2250-2500 cpu/rep 0.090s errors 0
+05:48:19 313/415 re_equal100 2750-3000 cpu/rep 0.090s errors 0
+05:48:21 314/415 re_equal100 3250-3500 cpu/rep 0.091s errors 0
+05:48:24 315/415 re_equal100 3750-4000 cpu/rep 0.092s errors 0
+05:48:32 316/415 re_fewlarge 250-500 cpu/rep 0.089s errors 0
+05:48:42 317/415 re_fewlarge 750-1000 cpu/rep 0.090s errors 0
+05:48:44 318/415 re_fewlarge 1250-1500 cpu/rep 0.091s errors 0
+05:48:46 319/415 re_fewlarge 1750-2000 cpu/rep 0.087s errors 0
+05:48:55 320/415 re_fewlarge 2250-2500 cpu/rep 0.090s errors 0
+05:49:04 321/415 re_fewlarge 2750-3000 cpu/rep 0.090s errors 0
+05:49:07 322/415 re_fewlarge 3250-3500 cpu/rep 0.091s errors 0
+05:49:09 323/415 re_fewlarge 3750-4000 cpu/rep 0.088s errors 0
+05:49:17 324/415 re_geom_J50 250-500 cpu/rep 0.087s errors 0
+05:49:26 325/415 re_geom_J50 750-1000 cpu/rep 0.088s errors 0
+05:49:29 326/415 re_geom_J50 1250-1500 cpu/rep 0.086s errors 0
+05:49:31 327/415 re_geom_J50 1750-2000 cpu/rep 0.088s errors 0
+05:49:51 328/415 re_giant0.3 250-500 cpu/rep 0.135s errors 0
+05:50:02 329/415 re_giant0.3 750-1000 cpu/rep 0.143s errors 0
+05:50:03 330/415 re_giant0.3 1250-1500 cpu/rep 0.137s errors 0
+05:50:05 331/415 re_giant0.3 1750-2000 cpu/rep 0.136s errors 0
+05:50:24 332/415 re_giant0.3 2250-2500 cpu/rep 0.133s errors 0
+05:50:35 333/415 re_giant0.3 2750-3000 cpu/rep 0.129s errors 0
+05:50:37 334/415 re_giant0.3 3250-3500 cpu/rep 0.135s errors 0
+05:50:38 335/415 re_giant0.3 3750-4000 cpu/rep 0.131s errors 0
+05:50:53 336/415 re_giant0.5 250-500 cpu/rep 0.114s errors 0
+05:51:04 337/415 re_giant0.5 750-1000 cpu/rep 0.116s errors 0
+05:51:05 338/415 re_giant0.5 1250-1500 cpu/rep 0.112s errors 0
+05:51:07 339/415 re_giant0.5 1750-2000 cpu/rep 0.114s errors 0
+05:51:14 340/415 re_lnorm1_J30 250-500 cpu/rep 0.086s errors 0
+05:51:26 341/415 re_lnorm1_J30 750-1000 cpu/rep 0.085s errors 0
+05:51:26 342/415 re_lnorm1_J30 1250-1500 cpu/rep 0.085s errors 0
+05:51:29 343/415 re_lnorm1_J30 1750-2000 cpu/rep 0.087s errors 0
+05:51:36 344/415 re_lnorm1_J30 2250-2500 cpu/rep 0.084s errors 0
+05:51:46 345/415 re_lnorm1_J30 2750-3000 cpu/rep 0.082s errors 0
+05:51:48 346/415 re_lnorm1_J30 3250-3500 cpu/rep 0.085s errors 0
+05:51:51 347/415 re_lnorm1_J30 3750-4000 cpu/rep 0.087s errors 0
+05:51:57 348/415 re_lnorm1_J30 4250-4500 cpu/rep 0.084s errors 0
+05:52:08 349/415 re_lnorm1_J30 4750-5000 cpu/rep 0.085s errors 0
+05:52:09 350/415 re_lnorm1_J30 5250-5500 cpu/rep 0.086s errors 0
+05:52:12 351/415 re_lnorm1_J30 5750-6000 cpu/rep 0.085s errors 0
+05:52:18 352/415 re_lnorm1_J30 6250-6500 cpu/rep 0.084s errors 0
+05:52:29 353/415 re_lnorm1_J30 6750-7000 cpu/rep 0.085s errors 0
+05:52:30 354/415 re_lnorm1_J30 7250-7500 cpu/rep 0.084s errors 0
+05:52:33 355/415 re_lnorm1_J30 7750-8000 cpu/rep 0.084s errors 0
+05:52:39 356/415 re_lnorm1_J30 8250-8500 cpu/rep 0.084s errors 0
+05:52:50 357/415 re_lnorm1_J30 8750-9000 cpu/rep 0.086s errors 0
+05:52:51 358/415 re_lnorm1_J30 9250-9500 cpu/rep 0.084s errors 0
+05:52:55 359/415 re_lnorm1_J30 9750-10000 cpu/rep 0.087s errors 0
+05:53:01 360/415 re_lnorm1_J30 10250-10500 cpu/rep 0.088s errors 0
+05:53:12 361/415 re_lnorm1_J30 10750-11000 cpu/rep 0.086s errors 0
+05:53:13 362/415 re_lnorm1_J30 11250-11500 cpu/rep 0.084s errors 0
+05:53:16 363/415 re_lnorm1_J30 11750-12000 cpu/rep 0.084s errors 0
+05:53:22 364/415 re_lnorm1_J30 12250-12500 cpu/rep 0.085s errors 0
+05:53:33 365/415 re_lnorm1_J30 12750-13000 cpu/rep 0.084s errors 0
+05:53:34 366/415 re_lnorm1_J30 13250-13500 cpu/rep 0.084s errors 0
+05:53:37 367/415 re_lnorm1_J30 13750-14000 cpu/rep 0.085s errors 0
+05:53:44 368/415 re_lnorm1_J30 14250-14500 cpu/rep 0.084s errors 0
+05:53:54 369/415 re_lnorm1_J30 14750-15000 cpu/rep 0.082s errors 0
+05:53:55 370/415 re_lnorm1_J30 15250-15500 cpu/rep 0.084s errors 0
+05:53:59 371/415 re_lnorm1_J30 15750-16000 cpu/rep 0.086s errors 0
+05:54:06 372/415 re_tenlarge 250-500 cpu/rep 0.091s errors 0
+05:54:16 373/415 re_tenlarge 1250-1500 cpu/rep 0.085s errors 0
+05:54:16 374/415 re_tenlarge 750-1000 cpu/rep 0.089s errors 0
+05:54:21 375/415 re_tenlarge 1750-2000 cpu/rep 0.088s errors 0
+05:54:29 376/415 re_tenlarge 2250-2500 cpu/rep 0.088s errors 0
+05:54:38 377/415 re_tenlarge 3250-3500 cpu/rep 0.087s errors 0
+05:54:38 378/415 re_tenlarge 2750-3000 cpu/rep 0.089s errors 0
+05:54:44 379/415 re_tenlarge 3750-4000 cpu/rep 0.090s errors 0
+05:54:51 380/415 re_w10_equal100 250-500 cpu/rep 0.090s errors 0
+05:55:00 381/415 re_w10_equal100 750-1000 cpu/rep 0.086s errors 0
+05:55:00 382/415 re_w10_equal100 1250-1500 cpu/rep 0.087s errors 0
+05:55:06 383/415 re_w10_equal100 1750-2000 cpu/rep 0.087s errors 0
+05:55:08 384/415 ltmle_iid_giant0.5 250-500 cpu/rep 0.067s errors 0
+05:55:16 385/415 ltmle_iid_giant0.5 750-1000 cpu/rep 0.063s errors 0
+05:55:17 386/415 ltmle_iid_giant0.5 1250-1500 cpu/rep 0.065s errors 0
+05:55:22 387/415 ltmle_iid_giant0.5 1750-2000 cpu/rep 0.063s errors 0
+05:55:25 388/415 ltmle_iid_lnorm1_J30 250-500 cpu/rep 0.065s errors 0
+05:55:32 389/415 ltmle_iid_lnorm1_J30 750-1000 cpu/rep 0.063s errors 0
+05:55:33 390/415 ltmle_iid_lnorm1_J30 1250-1500 cpu/rep 0.064s errors 0
+05:55:38 391/415 ltmle_iid_lnorm1_J30 1750-2000 cpu/rep 0.064s errors 0
+05:55:41 392/415 ltmle_iid_ltmle5 250-500 cpu/rep 0.063s errors 0
+05:55:48 393/415 ltmle_iid_ltmle5 750-1000 cpu/rep 0.064s errors 0
+05:55:49 394/415 ltmle_iid_ltmle5 1250-1500 cpu/rep 0.065s errors 0
+05:55:54 395/415 ltmle_iid_ltmle5 1750-2000 cpu/rep 0.064s errors 0
+05:55:57 396/415 ltmle_iid_ltmle5 2250-2500 cpu/rep 0.065s errors 0
+/tmp/claude-0/x151-d2-run/rows/X151/fixes/F1/d2/family.py:138: RuntimeWarning: invalid value encountered in divide
+  tQ = Q / Q.sum()
+/tmp/claude-0/x151-d2-run/rows/X151/fixes/F1/d2/family.py:175: RuntimeWarning: invalid value encountered in scalar divide
+  kap = n * np.sum(ic ** 4) / np.sum(ic ** 2) ** 2
+/tmp/claude-0/x151-d2-run/rows/X151/fixes/F1/d2/family.py:138: RuntimeWarning: invalid value encountered in divide
+  tQ = Q / Q.sum()
+/tmp/claude-0/x151-d2-run/rows/X151/fixes/F1/d2/family.py:175: RuntimeWarning: invalid value encountered in scalar divide
+  kap = n * np.sum(ic ** 4) / np.sum(ic ** 2) ** 2
+05:56:04 397/415 ltmle_iid_ltmle5 2750-3000 cpu/rep 0.065s errors 0
+05:56:05 398/415 ltmle_iid_ltmle5 3250-3500 cpu/rep 0.063s errors 0
+/tmp/claude-0/x151-d2-run/rows/X151/fixes/F1/d2/family.py:138: RuntimeWarning: invalid value encountered in divide
+  tQ = Q / Q.sum()
+/tmp/claude-0/x151-d2-run/rows/X151/fixes/F1/d2/family.py:175: RuntimeWarning: invalid value encountered in scalar divide
+  kap = n * np.sum(ic ** 4) / np.sum(ic ** 2) ** 2
+/tmp/claude-0/x151-d2-run/rows/X151/fixes/F1/d2/family.py:138: RuntimeWarning: invalid value encountered in divide
+  tQ = Q / Q.sum()
+/tmp/claude-0/x151-d2-run/rows/X151/fixes/F1/d2/family.py:175: RuntimeWarning: invalid value encountered in scalar divide
+  kap = n * np.sum(ic ** 4) / np.sum(ic ** 2) ** 2
+/tmp/claude-0/x151-d2-run/rows/X151/fixes/F1/d2/family.py:138: RuntimeWarning: invalid value encountered in divide
+  tQ = Q / Q.sum()
+/tmp/claude-0/x151-d2-run/rows/X151/fixes/F1/d2/family.py:175: RuntimeWarning: invalid value encountered in scalar divide
+  kap = n * np.sum(ic ** 4) / np.sum(ic ** 2) ** 2
+05:56:10 399/415 ltmle_iid_ltmle5 3750-4000 cpu/rep 0.063s errors 0
+/tmp/claude-0/x151-d2-run/rows/X151/fixes/F1/d2/family.py:138: RuntimeWarning: invalid value encountered in divide
+  tQ = Q / Q.sum()
+/tmp/claude-0/x151-d2-run/rows/X151/fixes/F1/d2/family.py:175: RuntimeWarning: invalid value encountered in scalar divide
+  kap = n * np.sum(ic ** 4) / np.sum(ic ** 2) ** 2
+/tmp/claude-0/x151-d2-run/rows/X151/fixes/F1/d2/family.py:138: RuntimeWarning: invalid value encountered in divide
+  tQ = Q / Q.sum()
+/tmp/claude-0/x151-d2-run/rows/X151/fixes/F1/d2/family.py:175: RuntimeWarning: invalid value encountered in scalar divide
+  kap = n * np.sum(ic ** 4) / np.sum(ic ** 2) ** 2
+/tmp/claude-0/x151-d2-run/rows/X151/fixes/F1/d2/family.py:138: RuntimeWarning: invalid value encountered in divide
+  tQ = Q / Q.sum()
+/tmp/claude-0/x151-d2-run/rows/X151/fixes/F1/d2/family.py:175: RuntimeWarning: invalid value encountered in scalar divide
+  kap = n * np.sum(ic ** 4) / np.sum(ic ** 2) ** 2
+05:56:15 400/415 ltmle_re+_ltmle5 250-500 cpu/rep 0.071s errors 0
+/tmp/claude-0/x151-d2-run/rows/X151/fixes/F1/d2/family.py:138: RuntimeWarning: invalid value encountered in divide
+  tQ = Q / Q.sum()
+/tmp/claude-0/x151-d2-run/rows/X151/fixes/F1/d2/family.py:175: RuntimeWarning: invalid value encountered in scalar divide
+  kap = n * np.sum(ic ** 4) / np.sum(ic ** 2) ** 2
+/tmp/claude-0/x151-d2-run/rows/X151/fixes/F1/d2/family.py:138: RuntimeWarning: invalid value encountered in divide
+  tQ = Q / Q.sum()
+/tmp/claude-0/x151-d2-run/rows/X151/fixes/F1/d2/family.py:175: RuntimeWarning: invalid value encountered in scalar divide
+  kap = n * np.sum(ic ** 4) / np.sum(ic ** 2) ** 2
+/tmp/claude-0/x151-d2-run/rows/X151/fixes/F1/d2/family.py:138: RuntimeWarning: invalid value encountered in divide
+  tQ = Q / Q.sum()
+/tmp/claude-0/x151-d2-run/rows/X151/fixes/F1/d2/family.py:175: RuntimeWarning: invalid value encountered in scalar divide
+  kap = n * np.sum(ic ** 4) / np.sum(ic ** 2) ** 2
+/tmp/claude-0/x151-d2-run/rows/X151/fixes/F1/d2/family.py:138: RuntimeWarning: invalid value encountered in divide
+  tQ = Q / Q.sum()
+/tmp/claude-0/x151-d2-run/rows/X151/fixes/F1/d2/family.py:175: RuntimeWarning: invalid value encountered in scalar divide
+  kap = n * np.sum(ic ** 4) / np.sum(ic ** 2) ** 2
+05:56:21 401/415 ltmle_re+_ltmle5 750-1000 cpu/rep 0.069s errors 0
+05:56:23 402/415 ltmle_re+_ltmle5 1250-1500 cpu/rep 0.070s errors 0
+/tmp/claude-0/x151-d2-run/rows/X151/fixes/F1/d2/family.py:138: RuntimeWarning: invalid value encountered in divide
+  tQ = Q / Q.sum()
+/tmp/claude-0/x151-d2-run/rows/X151/fixes/F1/d2/family.py:175: RuntimeWarning: invalid value encountered in scalar divide
+  kap = n * np.sum(ic ** 4) / np.sum(ic ** 2) ** 2
+/tmp/claude-0/x151-d2-run/rows/X151/fixes/F1/d2/family.py:138: RuntimeWarning: invalid value encountered in divide
+  tQ = Q / Q.sum()
+/tmp/claude-0/x151-d2-run/rows/X151/fixes/F1/d2/family.py:175: RuntimeWarning: invalid value encountered in scalar divide
+  kap = n * np.sum(ic ** 4) / np.sum(ic ** 2) ** 2
+/tmp/claude-0/x151-d2-run/rows/X151/fixes/F1/d2/family.py:138: RuntimeWarning: invalid value encountered in divide
+  tQ = Q / Q.sum()
+/tmp/claude-0/x151-d2-run/rows/X151/fixes/F1/d2/family.py:175: RuntimeWarning: invalid value encountered in scalar divide
+  kap = n * np.sum(ic ** 4) / np.sum(ic ** 2) ** 2
+05:56:27 403/415 ltmle_re+_ltmle5 1750-2000 cpu/rep 0.070s errors 0
+/tmp/claude-0/x151-d2-run/rows/X151/fixes/F1/d2/family.py:138: RuntimeWarning: invalid value encountered in divide
+  tQ = Q / Q.sum()
+/tmp/claude-0/x151-d2-run/rows/X151/fixes/F1/d2/family.py:175: RuntimeWarning: invalid value encountered in scalar divide
+  kap = n * np.sum(ic ** 4) / np.sum(ic ** 2) ** 2
+/tmp/claude-0/x151-d2-run/rows/X151/fixes/F1/d2/family.py:138: RuntimeWarning: invalid value encountered in divide
+  tQ = Q / Q.sum()
+/tmp/claude-0/x151-d2-run/rows/X151/fixes/F1/d2/family.py:175: RuntimeWarning: invalid value encountered in scalar divide
+  kap = n * np.sum(ic ** 4) / np.sum(ic ** 2) ** 2
+/tmp/claude-0/x151-d2-run/rows/X151/fixes/F1/d2/family.py:138: RuntimeWarning: invalid value encountered in divide
+  tQ = Q / Q.sum()
+/tmp/claude-0/x151-d2-run/rows/X151/fixes/F1/d2/family.py:175: RuntimeWarning: invalid value encountered in scalar divide
+  kap = n * np.sum(ic ** 4) / np.sum(ic ** 2) ** 2
+05:56:32 404/415 ltmle_re+_ltmle5 2250-2500 cpu/rep 0.069s errors 0
+/tmp/claude-0/x151-d2-run/rows/X151/fixes/F1/d2/family.py:138: RuntimeWarning: invalid value encountered in divide
+  tQ = Q / Q.sum()
+/tmp/claude-0/x151-d2-run/rows/X151/fixes/F1/d2/family.py:175: RuntimeWarning: invalid value encountered in scalar divide
+  kap = n * np.sum(ic ** 4) / np.sum(ic ** 2) ** 2
+/tmp/claude-0/x151-d2-run/rows/X151/fixes/F1/d2/family.py:138: RuntimeWarning: invalid value encountered in divide
+  tQ = Q / Q.sum()
+/tmp/claude-0/x151-d2-run/rows/X151/fixes/F1/d2/family.py:175: RuntimeWarning: invalid value encountered in scalar divide
+  kap = n * np.sum(ic ** 4) / np.sum(ic ** 2) ** 2
+/tmp/claude-0/x151-d2-run/rows/X151/fixes/F1/d2/family.py:138: RuntimeWarning: invalid value encountered in divide
+  tQ = Q / Q.sum()
+/tmp/claude-0/x151-d2-run/rows/X151/fixes/F1/d2/family.py:175: RuntimeWarning: invalid value encountered in scalar divide
+  kap = n * np.sum(ic ** 4) / np.sum(ic ** 2) ** 2
+05:56:38 405/415 ltmle_re+_ltmle5 2750-3000 cpu/rep 0.065s errors 0
+05:56:39 406/415 ltmle_re+_ltmle5 3250-3500 cpu/rep 0.064s errors 0
+05:56:43 407/415 ltmle_re+_ltmle5 3750-4000 cpu/rep 0.064s errors 0
+05:56:49 408/415 ltmle_re_giant0.5 250-500 cpu/rep 0.069s errors 0
+05:56:54 409/415 ltmle_re_giant0.5 750-1000 cpu/rep 0.065s errors 0
+05:56:55 410/415 ltmle_re_giant0.5 1250-1500 cpu/rep 0.067s errors 0
+05:57:00 411/415 ltmle_re_giant0.5 1750-2000 cpu/rep 0.067s errors 0
+05:57:06 412/415 ltmle_re_lnorm1_J30 250-500 cpu/rep 0.065s errors 0
+05:57:10 413/415 ltmle_re_lnorm1_J30 750-1000 cpu/rep 0.063s errors 0
+05:57:11 414/415 ltmle_re_lnorm1_J30 1250-1500 cpu/rep 0.061s errors 0
+05:57:15 415/415 ltmle_re_lnorm1_J30 1750-2000 cpu/rep 0.061s errors 0
+05:57:15 shard 2/2 finished
