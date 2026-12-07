@@ -1,7 +1,7 @@
 # X143 audit evidence from X175 (omitted-variable sensitivity and simulated confounding)
 
 Audit row X175, pinned cleverly-tmle `4e57880a`, cloud session (4 cores, 15 GB), X145 harness,
-route `rows/X175/probes/scale/sens_route.py` (the base point TMLE fit runs in the build stage;
+route `rows/X143/X175-scale/sens_route.py` (the base point TMLE fit runs in the build stage;
 each timed call is one sensitivity operation). Point law, binary outcome, n = 100,000, p = 100
 (355 encoded columns), L0, default cross-fitting (20 learner fits per fit).
 
@@ -15,4 +15,4 @@ each timed call is one sensitivity operation). Point law, binary outcome, n = 10
 | (no chokepoint) 3 x 3 planted-confounder surface, no calibration | `X175-R0-simulated` | 54 to 58 s for 8 refits (160 learner fits), 6.4 s learner, peak 1.32 GB | clean, about 7 s per refit |
 | (no chokepoint) 3 x 3 planted-confounder surface, R1 (CatBoost) | `X175-R1-simulated` | 1,334 s for 8 refits (160 learner fits) against a 187 s base build, peak 1.57 GB | clean, usable: 0.89 x the fit per refit |
 
-Records: `rows/X175/probes/results/scale-R1-*.json`. The C1 p ladder is X143's (it owns the X175-F2 fix).
+Records: `rows/X143/X175-scale/scale-*.json`. The C1 p ladder is X143's (it owns the X175-F2 fix).

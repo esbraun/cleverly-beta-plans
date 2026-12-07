@@ -1,8 +1,0 @@
-population: theta=1.0 theta_s=1.4345 bias=0.4345 cf_y=0.3412 cf_d=0.1038 rho=-0.8540
-  sigma2_s=1.5161 nu2_s=4.3111 S=2.5566; theorem rho*C*S=-0.4340 (|identity| holds to MC error: True)
-fit n=100000: psi=1.4397 se=0.0080 (theta_s 1.4345, z=0.65); sigma2=1.5203 nu2=4.2994
-  rho=1.000: bound [0.9315, 1.9478] limits [0.9180, 1.9611]; theta inside bound: True; (lower - theta)/se = -8.53
-  rho=-0.854: bound [1.0057, 1.8736] limits [0.9922, 1.8868]; theta inside bound: False; (lower - theta)/se = 0.71
-RV RobustnessValue(ate, rv=0.426, rva=0.423)
-paper: implied S = 128395; bound by library strength [3433, 12465] vs published [3452; 12460]
-paper: implied point RV = 0.0600 (published RVa 0.045 must be below it)

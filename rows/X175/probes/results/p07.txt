@@ -1,5 +1,0 @@
-['ate', 'ate[S=1]', 'ate[S=0]']
-bound on ate[S=1]: 1.3668389541477766
-ate benchmark OK {'estimand': 'ate', 'covariates': 'W1', 'cf_y': 0.9922715253162886, 'cf_d': 0.016284078550284298, 'gain_y': 0.9922715253162886, 'gain_d': 0.016284078550284242, 'rho': 0.9318582263337103, 'delta_psi': 0.236737095959916, 'psi_long': 1.461650282152785, 'psi_short': 1.698387378112701}
-ate[S=1] benchmark OK {'estimand': 'ate[S=1]', 'covariates': 'W1', 'cf_y': 0.8994897832637302, 'cf_d': 0.037570395368034415, 'gain_y': 0.8994897832637296, 'gain_d': 0.037570395368034415, 'rho': 1.0, 'delta_psi': 0.3995337152031708, 'psi_long': 1.4296651737208572, 'psi_short': 1.829198888924028, 'features': 'stratum'}
-capability row: AssessmentCapability(benchmark, available, refits the models)

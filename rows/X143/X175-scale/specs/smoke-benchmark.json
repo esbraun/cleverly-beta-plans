@@ -1,3 +1,3 @@
-{"cell_id": "X175-smoke-benchmark", "route": "../../rows/X175/probes/scale/sens_route.py:build",
+{"cell_id": "X175-smoke-benchmark", "route": "../../rows/X143/X175-scale/sens_route.py:build",
  "data": {"family": "point", "n": 5000, "p": 20, "outcome": "binary"}, "learner": "L0", "repeats": 1,
  "route_options": {"op": "benchmark", "k": 4, "plugin_lr": true}, "wall_budget_s": 1200}
