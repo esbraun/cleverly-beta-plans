@@ -229,7 +229,7 @@ plot matrix entries change.
 
 ## 9. Open questions
 
-9.1 Merge the code before the reruns land? Asked of Eric (decision card in the thread). The rule
+9.1 Merge the code before the reruns land? Eric chose code first (2026-12-07, decision card): the code merges with the moved studies listed in `tests/canonical/reruns-pending.md`, and each rerun lands as its own verdict-enabling PR. The rule
 is that a row merges once its Python studies pass; Part A now needs a redesign, so that wait is
 long while main keeps the biased fit. Recommended: merge the code first (bugs first), with the
 censored-PIT verdict rows and every verdict row whose study moves withheld or labelled "rerun
