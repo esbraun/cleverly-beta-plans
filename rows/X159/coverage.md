@@ -78,7 +78,12 @@ Pass (p06, fuzz): every row of the reference's refusal table on X159's surface r
 learner with its reason. Fuzz (n = 600, L0, point cases): `ConditionalContrast` fits or refuses
 cleanly under every option set; the C-TMLE listing on a conditional contrast is X147-F8; the
 continuous-outcome `q_bounds` refusal is X145's X150 observation; DR-TMLE's `planned_fits` is a
-stated upper bound (3,170 against 1,010) and belongs to X153. `planned_fits` refuses exactly what
+stated upper bound (3,170 against 1,010) and belongs to X153. The second fuzz (point-bin-bin and point-weights, 1,934 records,
+`harness crosscheck` read) adds, on X159's surface: a DR-TMLE projection with `repeats=2` whose
+withheld SE crashed `to_frame()` and `summary()`, [X159-F6](../../external-review/library-audit-2026-12-06/findings/X159-F6.md)
+(major, fixed in #1036); EP fits listed as "no estimates" are curves, which carry none by design;
+EP's refusals of `cross_fit=False`, `repeats`, `fluctuation`, `bootstrap` and `simultaneous` name
+the reason before any learner. The incremental and C-TMLE entries belong to X157 and X147. `planned_fits` refuses exactly what
 `estimate` refuses, with the same class (p17: domain, `model=None` with TMLE, `sieve=` together with `model=`),
 and plans 30 exact fits where the projection and the EP fit each make 30 (p17).
 
