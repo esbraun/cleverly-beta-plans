@@ -2,7 +2,7 @@
 import json, os, subprocess, sys
 PY = "/home/user/cleverly-tmle/.venv/bin/python"
 ROOT = "/home/user/cleverly-beta-plans/external-review/library-audit-2026-12-06"
-SRC = {"before": None, "after": "/tmp/x137/wt2/src"}
+SRC = {"before": None, "after": "/tmp/x137/wt3/src"}
 BASE = json.load(open("/tmp/x137/before/modeliteratedmean/build-R0/spec.json"))
 CELLS = {}
 for m, tag in (("iterated_mean", "im"), ("hazard", "hz")):
