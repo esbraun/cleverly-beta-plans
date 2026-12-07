@@ -39,7 +39,7 @@ names, `float32`, boolean, string, pandas categorical and nullable `Int64` covar
 duplicated covariates (screened out of the table), string, boolean and integer treatment labels,
 sampling weights, clusters (120, 30 below the floor, size one), 1% treated, near separation,
 three arms (numeric and string), ATT-only and ATC-only, RR and OR, in-sample, polars, a
-`pyarrow.Table` and Arrow-backed pandas; an iterator and an unsorted explicit curve grid (findings review 1, pass). NaN covariates and a 1,000-level categorical are refused
+`pyarrow.Table` and Arrow-backed pandas; an iterator and an unsorted explicit curve grid (observed by findings review 1, findings-review-1.md item 8; not probed here). NaN covariates and a 1,000-level categorical are refused
 at the data layer (owned by X147). Finding: an empty curve grid (X177-F2).
 
 ## C4 Errors and refusals
@@ -82,7 +82,7 @@ See [audit-evidence-X177.md](../X143/audit-evidence-X177.md). Verdicts against p
 | --- | --- |
 | `DEFAULT_GAMMA_GRID` | X177-F6 |
 | `LINEAR_ESTIMANDS` | nit, not filed: its comment omits the regime, shift and MSM targets the omitted-variable bound also covers; X175 owns that bound |
-| `BalanceRow`, `TimeBalanceRow` | pass: every field is a `to_frame()` column and has a docstring entry (`probes/review2/grade_edges.py`) |
+| `BalanceRow`, `TimeBalanceRow` | pass: every field is a `to_frame()` column and has a docstring entry (`probes/review2/grade_edges.py`; `TimeBalanceRow` columns are `ROW_COLUMNS = tuple(TimeBalanceRow.__dataclass_fields__)`, `balance_time.py:175`) |
 | `_positivity_summary.py` grading | pass: at the band edges 0.01 and 0.05 the tier and the summary's result line agree (`at most 1%`, `1% to 5%`, `over 5%`; strict `>` at each edge), `probes/review2/grade_edges.py`; the grade reads the larger of the marginal and the group clipped share (p06 ATT summary) |
 | `_summaries.py`, `_objects.py` | not applicable here: their contours, robustness values and tilts belong to X175 and X176; this row reads only the balance and positivity summaries they share |
 

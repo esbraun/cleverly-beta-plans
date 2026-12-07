@@ -1,5 +1,5 @@
 # Review 2 probe: the per-arm GEMM prototype of smd against the library smd (X177-F4 fix plan, E1 preview).
-# Output at 4e57880a: binary ate/att/atc 2.5x-2.8x faster, three-arm 4.7x-5.5x, max rel diff <= 8.5e-16, NaN patterns equal.
+# Output at 4e57880a: binary about 2-3x faster, three-arm about 5-6x (single timing; varies by run), max rel diff <= 8.5e-16, NaN patterns equal.
 import os
 for v in ("OMP_NUM_THREADS","OPENBLAS_NUM_THREADS","MKL_NUM_THREADS"): os.environ[v]="1"
 import time, warnings
