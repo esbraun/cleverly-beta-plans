@@ -172,7 +172,7 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 156 | X175 Omitted-variable sensitivity and simulated confounding (adversarial audit, wave 2) | approved 2026-12-06; scope `rows/X175/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 157 | X176 Sensitivity bounds (adversarial audit, wave 2) | approved 2026-12-06; scope `rows/X176/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 158 | X177 Positivity, truncation and balance (adversarial audit, wave 2) | approved 2026-12-06; scope `rows/X177/scope.md` | none | claim in wave order; read the plan, then promises.md |
-| 159 | X178 Diagnostics core (adversarial audit, wave 2) | approved 2026-12-06; scope `rows/X178/scope.md` | none | claim in wave order; read the plan, then promises.md |
+| 159 | X178 Diagnostics core (adversarial audit, wave 2) | claimed 2026-12-07 by thread "Audit diagnostics core (X178)"; audit against cleverly-tmle main 4e57880a; promises.md in progress | thread "Audit diagnostics core (X178)" (h6som5) | promises.md (C1), probes, findings, coverage.md |
 | 160 | X179 Nuisance validation tools (adversarial audit, wave 4) | approved 2026-12-06; scope `rows/X179/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 161 | X180 Plots: result displays (adversarial audit, wave 2) | approved 2026-12-06; scope `rows/X180/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 162 | X181 Plots: diagnostic displays (adversarial audit, wave 2) | approved 2026-12-06; scope `rows/X181/scope.md` | none | claim in wave order; read the plan, then promises.md |
@@ -212,3 +212,4 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-12-06 21:5x: Eric approved the audit roster ("Approve, audits first"); X145 to X183 open as rows 126 to 164 with `rows/<ID>/scope.md`; X136 to X143 next steps point at the audit's evidence.
 - 2026-12-07 03:xx: X136 claimed; Part A (X150-F8) plan rev 1.
 - 2026-12-07 04:4x: RELEASE-0.2.11 opened as row 165 (Eric 04:19Z); plan rev 2.
+- 2026-12-07 09:3x: X178 claimed by thread "Audit diagnostics core (X178)" (h6som5); pinned cleverly-tmle main 4e57880a.
