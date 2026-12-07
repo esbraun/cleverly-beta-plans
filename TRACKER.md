@@ -53,7 +53,7 @@ rule holds: no margin, law, budget or cell changes to pass a test.
 | 3b | X168-F4 | Hazard survival fits: the same follower-only positivity reading as X163-F4, left out of its fix ([finding](external-review/library-audit-2026-12-06/findings/X168-F4.md)). Owner: X168 thread | hazard check over every at-risk unit, tests and mutation witness, merged | X163-F4 |
 | 3c | X151-F12 | blocker: weighted two-phase reads `supported`, no evidence; X182, #1023 | merged | none |
 | 4 | X147-F2 | major: C-TMLE listed for RR, OR and EY crashes at its default `selection_estimand` (`findings/X147-F2.md`) | fix merged (same thread as X147-F1) | none |
-| 5 | X151-F11 | major: `keep_learners` crashes designs, X151 | tests, merged | none |
+| 5 | X151-F11 | major: `keep_learners` crashes designs, X151; fixed (#1024) | tests, merged | none |
 | 6 | X146-F1-3, F8-9 | majors (`findings/X146-F*`) | merged, tests | none |
 | 7 | X172-F2 | major: case-control placebo keeps the A-Y link ([finding](external-review/library-audit-2026-12-06/findings/X172-F2.md)). Owner: X172 thread | fix with exact-law witness merged | none |
 | 8 | X172-F1 | major: continuous NCO crashes a classifier fit (`findings/X172-F1.md`). Owner: X172 | refusal and control learner merged | none |
