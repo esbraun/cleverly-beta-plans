@@ -51,7 +51,7 @@ rule holds: no margin, law, budget or cell changes to pass a test.
 | 2 | X163-F4 | LTMLE: a structural positivity violation (non-followers with g near 0) gives a `supported` estimate and no warning; point warns ([finding](external-review/library-audit-2026-12-06/findings/X163-F4.md)). Owner: X163 thread | a node-level check over every at-risk unit warns and reports, with a regression test and a deliberate-mutation witness, merged | none |
 | 3 | X163-F1 | Longitudinal containers crash on string and categorical covariates (integer-category `Categorical` silently read as codes); point one-hot encodes ([finding](external-review/library-audit-2026-12-06/findings/X163-F1.md)). Owner: X163 thread | encoded as the point family does, wide and long panel, with tests, merged | none |
 | 3b | X168-F4 | Hazard survival fits: the same follower-only positivity reading as X163-F4, left out of its fix ([finding](external-review/library-audit-2026-12-06/findings/X168-F4.md)). Owner: X168 thread | hazard check over every at-risk unit, tests and mutation witness, merged | X163-F4 |
-| 3c | X151-F12 | blocker: weighted two-phase reads `supported`, no evidence, X151 | weights keyed, merged; or docs | X182 |
+| 3c | X151-F12 | blocker: weighted two-phase reads `supported`, no evidence; X182, #1023 | merged | none |
 | 4 | X147-F2 | major: C-TMLE listed for RR, OR and EY crashes at its default `selection_estimand` (`findings/X147-F2.md`) | fix merged (same thread as X147-F1) | none |
 | 5 | X151-F11 | major: `keep_learners` crashes designs, X151 | tests, merged | none |
 | 6 | X146-F1-3, F8-9 | majors (`findings/X146-F*`) | merged, tests | none |
