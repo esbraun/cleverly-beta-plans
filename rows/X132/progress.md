@@ -5,9 +5,9 @@
 - State: Part C families PR in progress. Thread "Finish X132 Part C" (cmsg_013CscbJrJhves7imeu355zqXAEZp1yfSWURxkBaP79mGt) took the row over on 2026-12-06 from the retired "Deliver roadmap row X132" thread. Parts A (#998) and B (#1003) merged.
 - Branches: cleverly-tmle `claude/project-thread-ht43c5` (continues `claude/project-thread-nzzhpp` from a0c21e02; nzzhpp is no longer written). Plans `claude/project-thread-ht43c5`.
 - Open PRs: none.
-- Running jobs: P0-C (brief `brief-p0c.md` at tmle 0379bd28), four runners requested from the coordinator; results to `claude/x132-partc-p0`, checkpoints to `claude/x132-partc-p0-ckpt`.
-- Open decisions: none. P0-C sets four constants (compatibility reference, survival and CL `ABOVE_CAP_FORM`, `_IPCW_FORM` per row kind).
-- Next step: read P0-C when runner D reports, set the four decisions; then the declared study and the X130 families slope regeneration (laws S, CS).
+- Running jobs: none. P0-C finished (results merged into ht43c5 at f359be57; decisions applied at 6a4544dc).
+- Open decisions: none.
+- Next step: wait for Fix-21's merge (it notifies this thread), bring in main and reconcile the last-target computation (`_last_target()` vs Fix-21's inline one in engine `_initial`); then re-smoke and brief the stage C slope regeneration (rebuild the plan if Fix-21 regenerated learner-assessment-families in full), then the declared families study.
 
 ## Log
 
@@ -242,3 +242,4 @@ One dated entry per step, newest last.
 - 2026-12-06: stage C regeneration review (`study-review-family-regen-C.md`): queue after fixes, no blocker. Every committed S and CS slope flag is 0, so the rows come back unchanged; the run's outputs are the replay, sidecar and record. Fixed in tmle (latest ht43c5 commit): L1's stage B witnesses held to stage B's sidecar numerically, replayed carried printed entries, nits. Smoke clean (3 L1 keys matched the sidecar). Run after P0-C on its final code, on a full clone.
 - 2026-12-06: P0-C runners started; runner D finished timing 6/6 at 0379bd28 and moved to bands 2/2.
 - 2026-12-07: Fix-21 ("Fix continuous-time censoring fit window", plans rows/Fix-21, tmle branch claude/project-thread-u176r5) fits censoring strictly before the last target time in both engines, the same rule as Part C's step cut (18870f2a); it reruns every ContinuousSurvivalTMLE study, including learner-assessment-families. Agreed: Part C's declared study and the stage C slope rerun wait for Fix-21's merge; whichever of the two touches engine.py second adopts the other's last-target computation (`_last_target()` here, inline in Fix-21). If Fix-21 regenerates learner-assessment-families in full, stage C's baseline is no longer stage B's composite and its plan must be rebuilt from a single-producer baseline.
+- 2026-12-07: P0-C finished on four cloud runners (1,656 chunks; results `claude/x132-partc-p0` eae279dd, merged into ht43c5 at f359be57). Stop list empty. Decisions: compatibility reference chi-square sandwich; survival and CL above the cap endpoint redraw (CL size 0.00323 at level 0.00318, 0.2% of regimes above 1.5x); continuous-time joint and censoring band rows descriptive (the IPCW normal bands over-rejected, worst at late horizons and on the censoring-hazard covariate), so they print SEs with no band or finding. Applied at tmle 6a4544dc with tests and docs.
