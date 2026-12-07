@@ -38,7 +38,7 @@ on this classifier fit is finding X172-F1).
 | peak memory above the input | at most 3.24 designs (0.92 GB) at R0; the base fit alone holds 2.22; the noise test's hstack adds about one design (3.10) | pass (8 designs, 3 GB) |
 | 1M-row extrapolation | 1.75 GB above data at 300k, linear in n: about 5.8 GB at 1M | pass (8 GB) |
 | growth of library time with n | overhead 11.2, 53.7, 267.3, 797.8 s at 10k, 30k, 100k, 300k: local slopes 1.43, 1.32, 1.00; the largest rung reads linear | pass (1.3, read at the largest rung) |
-| default usability class | needs R1; pending the runner | pending |
+| default usability class | R1 default `refute()` (60 refits, 1200 CatBoost fits) took 10,049 s cold (2.8 h); with `sample_limit=20000`, 5,417 s (1.5 h) | slow (1 to 4 h): not a finding; `planned_refits` states the count before the run and `sample_limit` is the cheaper option |
 
 ## For X143's chokepoints
 
@@ -50,3 +50,27 @@ on this classifier fit is finding X172-F1).
 - Library overhead is 86% of the wall time at L0 for both a fit and a refit (6.1 of 7.0 s): the
   refutation adds no overhead of its own beyond its refits. The fit's overhead belongs to the
   point TMLE rows (X147).
+
+## R1 (CatBoost, L1)
+
+Run by the R1 runner under `rows/X172/scale/brief-R1.md`, table committed on plans branch
+`claude/x172-r1-runner` at 9d94700a (`rows/X172/scale/R1-table.md`). Both cells completed with no
+`LOADED` flag. Each cold call passed the harness's 1800 s warm limit, so neither got warm
+repeats; the harness table prints its warm-median columns as "-", and the wall below comes from
+the cold fit's start and end markers. The overhead split is read from R0, as the harness design
+says for cells this long.
+
+| cell | n x p | wall (cold) | fits counted / planned | peak GB |
+| --- | --- | --- | --- | --- |
+| default (placebo, noise, subset, bootstrap stability) | 100,000 x 100 | 10,049 s (2.8 h) | 1,200 / 1,200 | 1.76 |
+| `sample_limit=20000` | 100,000 x 100 | 5,417 s (1.5 h) | 1,220 / 1,220 | 1.47 |
+
+Readings:
+
+- Per-refit cost: 10,049 s over 60 refits is about 167 s a refit, against about 200 s for the
+  base build (data plus the fit), so a refit costs at most about 0.85x the fit. Pass (1.3x).
+- Counts equal the plan in both cells. Pass.
+- Peak memory 1.76 GB with CatBoost in the process. Pass (3 GB).
+- Usability class of the default: slow (1 to 4 h). Not a finding: the cost is intrinsic to 60
+  refits of a 20-fit TMLE, `planned_refits` reports the count before the run, and `sample_limit`
+  (and fewer draws) are the documented cheaper options.
