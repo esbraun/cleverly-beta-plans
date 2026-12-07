@@ -12,7 +12,8 @@
   and X163-F1 also seen.
 - Running: runner for R1, R2, threads, default (`brief-scale-R1.md`), results to
   `scale/R1-results.md`, report to this thread.
-- Next: findings review of F5 and F6, plans PR; F6 and F4 fixes (F4 after X163-F4); minors PR;
+- X168-F6 fixed: cleverly-tmle #1021 merged 2026-12-07 (main 519ab466); plan and calibration in `fixes/F6/`.
+- Next: F4 fix (after X163-F4); minors PR;
   read the runner's tables (overhead verdict against half the R1 learner time); `SurvivalDRTMLE`
   at R0 as a runner follow-up.
 
