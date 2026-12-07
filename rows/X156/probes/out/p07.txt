@@ -1,0 +1,4 @@
+classifier +0.5 mean_ratio 1.0001 fold means [1.009, 0.967, 1.019, 1.012, 1.001, 1.012, 0.969, 0.99, 0.974, 1.049] max 4.83 ess 3145 min_density None unsupported None
+classifier capped mean_ratio 1.0036 fold means [1.002, 0.944, 1.027, 0.977, 1.012, 1.027, 1.0, 1.037, 0.963, 1.045] max 3.96 ess 2996 min_density None unsupported None
+density +0.5 mean_ratio 1.0324 fold means [1.008, 0.989, 1.037, 1.004, 1.036, 1.025, 0.999, 1.012, 0.996, 1.217] max 50.62 ess 1982 min_density 7.642204304797102e-06 unsupported 10
+density capped mean_ratio 0.9992 fold means [0.995, 0.937, 1.021, 0.975, 1.006, 1.017, 0.998, 1.042, 0.967, 1.035] max 5.2 ess 3034 min_density 7.642204304797102e-06 unsupported 0
