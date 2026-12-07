@@ -259,7 +259,7 @@ Code: cleverly-tmle `claude/x143-part2` at `1b3b9b77`.
 
 | # | finding | change | where |
 | --- | --- | --- | --- |
-| 1 | pass rule unsound | The reference is the audit's own commit `4e57880a`, run here on the audit's exact blocks (`long_balance_split` for 141 s, the unmodified `long` block for the plot's 162.2 s). One factor per cell from its own block; `f` is the mean of two `4e57880a` repeats over the audit's time; the head's worse repeat must be under `30 f`. | section 4 |
+| 1 | pass rule unsound | The reference is the audit's own commit `4e57880a`, run here on the audit's exact blocks. One machine factor for both cells: `f` is the mean of two `4e57880a` `covariate_balance` repeats here over the audit's 141 s (the audit's plot time ran 19 s over its parts, so it is not used). The head's worse repeat must be under `30 f`. | section 4 |
 | 2 | gate contaminated | That run is discarded. The gate reruns with no other job in the session; a run another job overlapped is rerun. | section 4 |
 | 3 | point path not covered | A point-style oracle test (binary contrast, multi-arm rest, focal arms, zero scores, C and F, clustered, widths 1, 3, 40); the point study is named in section 5. | sections 2.3, 3, 5 |
 | 4 | zero-weight `ZeroDivisionError` in `_cells` | Columns with missing values, and every column when a weight total is zero, wait (`_Pending`) until their pair is read, as the per-column pass did. A test covers your case and a zero-total group (both copies raise). | section 1, item 5; section 3 |

@@ -277,17 +277,22 @@ fifth of the rows, C and F matrices, clustered and not, block widths 1, 3 and 40
 
 The X181 probe `p03_scale.py` (plans `46326dd6`) runs at n = 100k, p = 100, default threads, on
 two commits in the same session, interleaved, two repeats each, with nothing else running:
-- **`4e57880a`**, the audit's own commit, so each cell's machine factor is
-  `f = (time here at 4e57880a) / (the audit's time)`;
+- **`4e57880a`**, the audit's own commit, to measure this machine against the audit's;
 - **the branch head.**
 
 Blocks, exactly as the audit ran them: `long_balance_split` (`covariate_balance(result)` alone,
 then the plot from the table; the audit's 141 s) and `long` (overlap, weights, then
 `balance(result)` and the rest; the audit's 162.2 s). Plus the point `balance_split` cell.
 
-The pass rule, per cell: the larger of the head's two times is under `30 s x f`, with `f` the
-mean of the two `4e57880a` repeats over the audit's time. So a pass here is a pass on the audit's
-machine. `c2677cb7` (#1046) is not the reference: it is not what the audit measured.
+**One machine factor** for both cells, as review 5 asked: `f` is the mean of the two
+`4e57880a` `covariate_balance` repeats here over the audit's 141 s. That cell is the one both
+runs measured alone. The audit's plot time is not used for the factor: it was 19 s more than its
+parts (141 s plus a 1.8 s draw), and here at `4e57880a` the plot takes no longer than
+`covariate_balance` alone, so a plot-based factor would read this machine as faster than it is.
+
+The pass rule, per cell: the larger of the head's two times is under `30 s x f`. So a pass here
+is a pass on the audit's machine. `c2677cb7` (#1046) is not the reference: it is not what the
+audit measured.
 
 The memory gate is the probe's RSS peak above the pre-call level (psutil, 0.05 s), the larger of
 two repeats, under 1 GB. `tracemalloc` is used only to attribute a peak.
