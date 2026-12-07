@@ -1,6 +1,0 @@
-[logistic] psi=0.095668 se=0.029860 repeat=True n_jobs4=True keep=True global_rng_unchanged=True filters_unchanged=True pools_unchanged=True
-    kept keys: ['outcome', 'propensity'] pickled_size=11587
-[catboost] psi=0.092288 se=0.032643 repeat=True n_jobs4=True keep=True global_rng_unchanged=True filters_unchanged=True pools_unchanged=True
-    kept keys: ['outcome', 'propensity'] pickled_size=1162237
-[default] psi=0.094203 se=0.029683 repeat=True n_jobs4=True keep=True global_rng_unchanged=True filters_unchanged=True pools_unchanged=True
-    kept keys: ['outcome', 'propensity'] pickled_size=23339361
