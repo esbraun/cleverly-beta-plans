@@ -1,12 +1,13 @@
 # X159 study plan: the EP learner on the outcome types its studies did not draw
 
-Rev 4, 2026-12-07. Owner: X159 (coordinator 09:57Z: plan it within X159, design review before
-runners). Status: design review (Opus medium) in three rounds. Rev 1: 1 blocker, 5 majors,
-4 minors. Rev 2: (C)'s law below the signal floor, (C)'s witness blind, d = 20 ungated, (B)'s
-rescue unspecified. Rev 3: (B) confirmed by simulation; the d = 20 floor infeasible at 4 and
-(C)'s offset infeasible at both n. All taken below; rev 4's confirming review is clean (two notes taken: the pilot pins (C)'s EP
-assurance, which sits about 0.19 under log 1.5 in a 4-to-6-fit check, before any run; section 2
-names n = 4,000 for the T-learner controls). Next: declaration, design test, pilot.
+Rev 4.1, 2026-12-07. Owner: X159 (coordinator 09:57Z: plan it within X159, design review before
+runners). Rev 1 to rev 4: design review (Opus medium) in three rounds, rev 4's confirming review
+clean. Rev 4.1 records the pilot (study-build thread, cleverly-tmle `claude/project-thread-gp0j9w`):
+**group (C) is not run** (its complex laws read EP 0.45 and 0.27 above the oracle at 4,000 rows,
+assurance 0.004 and 0.54 at R = 600, no R up to 1,200 fixes it, and the T-learner reads 0.03 and
+-0.13; its label stays `experimental` and its diagnosis is the row's fix item). (A) and (B) run.
+The pilot-set values are listed at the end of section 5. Next: re-review of the declaration and
+brief, then runners.
 
 ## 1. Why
 
@@ -21,7 +22,7 @@ study drew their outcome type (`EP_MEASURED_OUTCOME` in `estimators/ep.py`):
 
 The tutorial `conditional-effects` fits the first on a purchase outcome. This plan measures all
 three so each label can return to `supported` on evidence. It changes no existing study: a new
-slug, `ep-outcome-types`, holds three groups of cells, and `EP_MEASURED_OUTCOME` becomes a set of
+slug, `ep-outcome-types`, holds three groups of cells ((C) not run, rev 4.1), and `EP_MEASURED_OUTCOME` becomes a set of
 outcome types per key once it registers.
 
 ## 2. What the theory says, and what the cells must be able to see
@@ -153,6 +154,18 @@ declaration before the run. No threshold, law or control changes after the pilot
 tau multiplier of (A)'s d = 3 laws, the scale of (C)'s log CRR, the offset c of (C)'s
 rescue and the error multiplier of (B)'s rescue, each set from the pilot by the rule above before
 any gated run.
+
+Set or changed after the pilot (rev 4.1), each before any gated run:
+
+- (A)'s tau multiplier 1.2 (the rule above: 1.0 read simple-limited at 3.7 against 4).
+- (B)'s R = 2,400, from the declared candidates, because the pilot read the EP intercept at -0.128
+  SD (an independent 1,200-draw probe reads -0.0001, so it is pilot noise). The number the
+  declaration quotes for (B) is a pass probability at the pilot point, not an assurance averaged
+  over the pilot's uncertainty.
+- (B)'s 1/pi witness: the reviewed text put it on W3, where the pilot read the mutation at -0.02.
+  It is now the family event, any gated EP rescue coefficient outside ±0.25 under the mutation
+  (the intercept carries it: -0.46 SD at the pilot, about -0.33 net of the baseline noise).
+- (C)'s c = 0 sanity band ±log 1.5 (pilot -0.21): a recorded reading only, since (C) is not run.
 
 ## 6. Steps
 
