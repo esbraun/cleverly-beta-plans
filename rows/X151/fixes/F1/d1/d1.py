@@ -47,7 +47,10 @@ import family as F  # noqa: E402
 from _law import COV, Q_bin, expit, g_true  # noqa: E402  (S1's law)
 
 CLEVERLY_COMMIT = "7fec4e78"
-LABEL_VOCAB = ("supported", "experimental", "few_cluster_plugin", "no_cluster_variance_plugin", "other")
+# "boundary": the library reports no SE, CI or df because psi lies on or outside the parameter's range
+# (a yes/no mean at 0 or 1, seen in ltmle_re+ at J = 5). The candidates are still read from the curve.
+LABEL_VOCAB = ("supported", "experimental", "few_cluster_plugin", "no_cluster_variance_plugin", "boundary",
+               "other")
 TRUTHS_PATH = os.path.join(HERE, "truths.json")
 DEFAULT_UNIT = 250
 # relative CPU cost of one replicate per cell kind, from the smoke (declaration.md, "Throughput");
@@ -202,6 +205,16 @@ def learners():
 
 
 def _lib_row(e):
+    from cleverly.exceptions import CapabilityError
+    try:
+        e.std_error
+    except CapabilityError:
+        # psi on the boundary: the library withholds SE, CI and df; record psi and the label only
+        nan = np.nan
+        return {"psi": float(e.psi), "lib_var": nan, "lib_se": nan, "lib_lo": nan, "lib_hi": nan, "lib_df": nan,
+                "lib_label": LABEL_VOCAB.index("boundary"),
+                "lib_floor": float(e.estimand_floor) if e.estimand_floor is not None else nan,
+                "lib_J": float(e.floor_count) if e.floor_count is not None else float(e.n_clusters or nan)}
     lab = str(e.support.label)
     df = e.reference_df
     rep = getattr(e, "replicate", None)
@@ -277,23 +290,58 @@ def _ltmle_mod():
 def ltmle_draw(cell, rng, seed):
     """The few-cluster-floor-cross-fitted-ltmle end-of-study law at the cell's sizes.
 
-    iid: no cluster component (delta 0); re: the floor study's scaled latent; re+: the Rademacher
-    latent (the clustered-cross-fitted-ltmle latent, the strongest the law admits)."""
+    iid: no cluster component (delta 0); re: the floor study's scaled latent; re+: no latent, but a
+    logit-scale cluster offset on the last outcome, `b0 + b1 A1` with `b0 ~ N(0, tau0^2)` and
+    `b1 = lam b0 + N(0, tau1^2)` (cells.LTMLE_RE_PLUS, set in the smoke so the curve ICC lies in
+    [0.2, 0.3]); its truths are `ltmle_offset_truth`'s, not make_longitudinal's."""
     law, _ = _ltmle_mod()
     from cleverly.datasets import make_longitudinal
     from cleverly.datasets.longitudinal import _outcome_probability
     sz = sizes(cell["design"], rng); J = sz.size; n = int(sz.sum()); ids = np.repeat(np.arange(J), sz)
     kind = cell["law"].removeprefix("ltmle_")
-    latent, delta = {"iid": ("scaled", 0.0), "re": ("scaled", law.DELTA), "re+": ("rademacher", law.DELTA)}[kind]
+    latent, delta = {"iid": ("scaled", 0.0), "re": ("scaled", law.DELTA), "re+": ("scaled", 0.0)}[kind]
     frame, truth = make_longitudinal(n=n, seed=seed, censoring=True, backend="pandas")
     a1 = frame["A1"].to_numpy().astype(int)
     p = _outcome_probability(frame["W1"].to_numpy(), frame["W2"].to_numpy(), np.nan_to_num(frame["L2"].to_numpy()),
                              frame["A1"].to_numpy(), np.nan_to_num(frame["A2"].to_numpy()))
+    if kind == "re+":
+        P = C.LTMLE_RE_PLUS
+        b0 = rng.normal(scale=P["tau0"], size=J); b1 = P["lam"] * b0 + rng.normal(scale=P["tau1"], size=J)
+        p = expit(np.log(p / (1 - p)) + b0[ids] + b1[ids] * a1)
+        truth = ltmle_offset_truths()
     u = law.cluster_latents(latent, J, seed)[ids, a1]
     y = (law.child_stream(seed, law.OUTCOME_STREAM).random(n) < law.perturbed_probability(p, u, delta)).astype(float)
     frame["Y"] = np.where(frame["Y"].notna().to_numpy(), y, np.nan)
     frame["id"] = ids.astype(float)
     return frame, truth, ids
+
+
+_LT_TRUTH = {}
+
+
+def ltmle_offset_truths(nodes=48, zpts=1601):
+    """Regimen means of the LTMLE `re+` law: make_longitudinal's Gauss-Hermite rule over W1, W2 and
+    L2's noise (`nodes` per dimension, as `longitudinal_truth`), and for the regimen's logit offset
+    (SD tau0 under `never`, sqrt((1 + lam)^2 tau0^2 + tau1^2) under `always`) a trapezoid rule on
+    `zpts` points over [-8, 8] standard deviations: Gauss-Hermite in that dimension is off by 0.008
+    at the offset SDs used. At SD 0 it is longitudinal_truth."""
+    if not _LT_TRUTH:
+        from cleverly.datasets.longitudinal import _L2, _outcome_probability
+        P = C.LTMLE_RE_PLUS
+        pts, wts = np.polynomial.hermite_e.hermegauss(nodes)
+        wts = wts / np.sqrt(2.0 * np.pi)
+        w1 = pts.reshape(-1, 1, 1); w2 = pts.reshape(1, -1, 1); noise = pts.reshape(1, 1, -1)
+        mass = (wts.reshape(-1, 1, 1) * wts.reshape(1, -1, 1) * wts.reshape(1, 1, -1)).ravel()
+        z = np.linspace(-8, 8, zpts); wz = np.exp(-z * z / 2); wz[[0, -1]] /= 2; wz /= wz.sum()
+        out = {}
+        for lab, a, sd in (("never", 0.0, P["tau0"]),
+                           ("always", 1.0, float(np.hypot((1 + P["lam"]) * P["tau0"], P["tau1"])))):
+            pr = _outcome_probability(w1, w2, _L2["w1"] * w1 + _L2["a1"] * a + noise, a, a).ravel()
+            lg = np.log(pr / (1 - pr))
+            out[f"ey_regimen[{lab}]"] = float(sum(wk * np.sum(mass * expit(lg + sd * zk)) for zk, wk in zip(z, wz)))
+        out["ate_regimen[always vs never]"] = out["ey_regimen[always]"] - out["ey_regimen[never]"]
+        _LT_TRUTH.update(out)
+    return dict(_LT_TRUTH)
 
 
 def fit_ltmle(frame, J):
@@ -486,6 +534,7 @@ def main(argv=None):
     if a.cmd == "truths":
         laws = sorted({c["law"].removeprefix("jk1_") for c in C.CELLS if c["kind"] != "ltmle"})
         T = {law: point_truth(law) for law in laws}
+        T["ltmle_re+"] = ltmle_offset_truths()   # recorded; ltmle_draw recomputes the same values
         with open(TRUTHS_PATH, "w") as fh:
             json.dump(T, fh, indent=1, sort_keys=True)
         print(json.dumps(T, indent=1)); return
@@ -513,10 +562,10 @@ def main(argv=None):
             raise SystemExit(f"run guard: plans or cleverly files changed, or cleverly not at {CLEVERLY_COMMIT}: {meta}")
         if a.reps is not None:
             raise SystemExit("run guard: --reps is for smoke runs only (add --smoke)")
-    if None in C.RE_PLUS.values() or None in C.CT_PLUS.values():
-        need = [u for u in mine if C.BY_NAME[u[0]]["law"] in ("re+", "ct+")]
+    if None in C.RE_PLUS.values() or None in C.CT_PLUS.values() or None in C.LTMLE_RE_PLUS.values():
+        need = [u for u in mine if C.BY_NAME[u[0]]["law"] in ("re+", "ct+", "ltmle_re+")]
         if need:
-            raise SystemExit("re+/ct+ parameters are not set in cells.py")
+            raise SystemExit("re+/ct+/LTMLE re+ parameters are not set in cells.py")
     os.makedirs(a.out, exist_ok=True)
     todo = [(a.out, *u, meta) for u in mine]
     print(f"{time.strftime('%H:%M:%S')} shard {i}/{k}: {len(mine)} units, jobs {a.jobs}, {meta}", flush=True)

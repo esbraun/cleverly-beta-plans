@@ -1568,6 +1568,11 @@
    "tau1": 3.0,
    "lam": -2.0
   },
+  "LTMLE_RE_PLUS": {
+   "tau0": 5.0,
+   "tau1": 6.0,
+   "lam": -3.0
+  },
   "CT_ALPHA": 0.8,
   "CT_BETA": 0.5,
   "CT_PLUS": {

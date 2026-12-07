@@ -34,6 +34,9 @@ passes", and the D1 table of the winner and of today's control. Readings (declar
   (`family.CANDIDATES`) and printed as such.
 
 Errored replicates (a recorded library exception) are left out of every denominator and counted.
+A replicate whose estimate lies on the parameter's boundary (library label "boundary": the library
+withholds SE, CI and df) is not an error: it stays in every denominator, the candidates are read
+from its curve as in any other replicate, and the boundary count is printed per (cell, estimand).
 """
 from __future__ import annotations
 
@@ -57,6 +60,7 @@ import family as F  # noqa: E402
 B = 2000
 WIDTH_TOL = 1.02    # rule 4: widths within 2% of the narrowest tied candidate's count as tied
 ERROR_FLAG = 0.005  # a (cell, estimand) with more errored replicates goes to diagnosis first
+BOUNDARY = 4       # d1.LABEL_VOCAB.index("boundary")
 VIDX = {v: i for i, v in enumerate(F.VARIANCES)}
 DESIGN_ONLY = ("K0", "KA", "Kcarry", "Kclus", "Ktest", "Karm")
 
@@ -129,6 +133,7 @@ def main():
            for c in range(NC)}
     ident_report = {}
     flagged = []
+    boundary = []
     for cell in C.CELLS:
         name = cell["name"]
         if name not in data:
@@ -144,6 +149,9 @@ def main():
             R = psi.size
             if R < 3:
                 continue
+            nb = int((z["lib_label"][ok, j] == BOUNDARY).sum())
+            if nb:
+                boundary.append(f"{name}/{est}: {nb} of {R} replicates on the boundary ({nb / R:.2%})")
             mcsd = np.std(psi, ddof=1)
             M = boot_counts(R, zlib.crc32(f"{name}|{est}".encode()))
             today = lab[:, 0]
@@ -241,6 +249,11 @@ def main():
 
     ranked = sorted(tied, key=key)
     print()
+    if boundary:
+        print("Boundary replicates (library withholds SE; kept in every denominator):")
+        for b in boundary:
+            print("  ", b)
+        print()
     if flagged:
         print("DIAGNOSE BEFORE SELECTION (error rate above 0.5%; declaration, readings of the rule 6):")
         for f in flagged:

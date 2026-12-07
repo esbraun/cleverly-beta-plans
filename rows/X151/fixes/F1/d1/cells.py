@@ -22,6 +22,10 @@ TAU = 0.8          # S1's `re` outcome random intercept SD (logit scale)
 RE_PLUS = {"tau0": 1.8, "tau1": 3.0, "lam": -2.0}
 # `ct`: cluster treatment A_g ~ Bernoulli(expit(CT_ALPHA * V_g)), V_g ~ N(0, 1) a covariate,
 # outcome logit + CT_BETA * V_g + b_g with b_g ~ N(0, TAU^2). `ct+`: the same with b_g SD CT_PLUS.
+# LTMLE `re+`: a logit-scale cluster offset b0 + b1 * A1 on the last outcome, b0 ~ N(0, tau0^2),
+# b1 = lam * b0 + N(0, tau1^2), set in the smoke so the contrast and always-mean curve ICC lies in
+# [0.2, 0.3] (design review 1, finding 4; the floor study's latents cannot reach it).
+LTMLE_RE_PLUS = {"tau0": 5.0, "tau1": 6.0, "lam": -3.0}
 CT_ALPHA, CT_BETA = 0.8, 0.5
 CT_PLUS = {"tau0": 1.5}
 # `cv`: row-level treatment, propensity logit + CV_GAMMA * V_g, outcome logit + CT_BETA * V_g.
@@ -77,7 +81,7 @@ def build_cells():
     # att concentration (1)
     C += [_cell("attc", "giant0.3", estimands=ATT_ESTIMANDS, name="iid_attc_giant0.3")]
     # LTMLE cross-fitted on two nodes (6): iid = no latent, re = the floor study's scaled latent,
-    # re+ = its Rademacher latent (the strongest the law admits; declaration "Readings")
+    # re+ = a logit-scale cluster offset (LTMLE_RE_PLUS; declaration "Readings")
     C += [_cell(f"ltmle_{law}", d, kind="ltmle", estimands=LTMLE_ESTIMANDS)
           for law, d in (("iid", "giant0.5"), ("re", "giant0.5"), ("iid", "lnorm1_J30"), ("re", "lnorm1_J30"),
                          ("iid", "ltmle5"), ("re+", "ltmle5"))]
@@ -113,7 +117,7 @@ if __name__ == "__main__":
         tot += c["R"]
     print("cells", len(CELLS), "fits", tot, "candidates", len(CANDIDATES))
     out = {"cells": CELLS, "candidates": [list(c) for c in CANDIDATES],
-           "params": {"TAU": TAU, "RE_PLUS": RE_PLUS, "CT_ALPHA": CT_ALPHA, "CT_BETA": CT_BETA,
+           "params": {"TAU": TAU, "RE_PLUS": RE_PLUS, "LTMLE_RE_PLUS": LTMLE_RE_PLUS, "CT_ALPHA": CT_ALPHA, "CT_BETA": CT_BETA,
                       "CT_PLUS": CT_PLUS, "CV_GAMMA": CV_GAMMA, "CVP_SD": CVP_SD, "MIX": MIX,
                       "ATT_CONC": ATT_CONC, "N": N}}
     with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "cells.json"), "w") as fh:

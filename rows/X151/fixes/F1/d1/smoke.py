@@ -30,7 +30,29 @@ import d1  # noqa: E402
 import family as F  # noqa: E402
 
 
+def icc_ltmle(a):
+    C.LTMLE_RE_PLUS.update(tau0=a.tau0, tau1=a.tau1, lam=a.lam)
+    d1._LT_TRUTH.clear()
+    cell = {"name": f"icc_{a.law}_{a.design}", "law": a.law, "design": a.design, "kind": "ltmle",
+            "estimands": list(C.LTMLE_ESTIMANDS)}
+    out = {e: [] for e in cell["estimands"]}
+    t = time.process_time()
+    for rep in range(a.reps):
+        ss = d1.seed_seq(cell["name"], rep)
+        frame, truth, ids = d1.ltmle_draw(cell, np.random.default_rng(ss), int(ss.generate_state(1, dtype=np.uint32)[0]))
+        r = d1.fit_ltmle(frame, int(ids.max()) + 1)
+        m = np.bincount(ids).astype(float)
+        for e in cell["estimands"]:
+            out[e].append(F.icc(np.asarray(r.influence_curves[e], float), ids, m))
+    res = {e: (float(np.mean(v)), float(np.std(v, ddof=1) / np.sqrt(len(v)))) for e, v in out.items()}
+    print(json.dumps({"law": a.law, "design": a.design, "tau0": a.tau0, "tau1": a.tau1, "lam": a.lam, "reps": a.reps,
+                      "icc_mean_se": res, "truth": d1.ltmle_offset_truths() if a.law == "ltmle_re+" else None,
+                      "cpu_per_rep": (time.process_time() - t) / a.reps}))
+
+
 def icc_cmd(a):
+    if a.law.startswith("ltmle_"):
+        return icc_ltmle(a)
     if a.law == "re+":
         C.RE_PLUS.update(tau0=a.tau0, tau1=a.tau1, lam=a.lam)
     elif a.law == "ct+":
