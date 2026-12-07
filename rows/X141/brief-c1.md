@@ -150,8 +150,11 @@ needs `"replicates": 4800`. Then push (next section) and clean the tree as in 4 
   `& $PY -c "import glob,sys; print(sum(1 for f in glob.glob(sys.argv[1]+'/*.jsonl') for l in open(f,encoding='utf-8',errors='replace') if l.strip()))" $R`
   replicates so far. Trial expects about 105 a minute (47,600 in about 7.5 h); selective about 3
   a minute (4,800 in about 25 h). Tell the X141 thread when the rate is more than 50% slower.
-- Every 3 hours, run the summary command of step 3 (or 6) to `$D\<study>-summary-partial.json`
-  and push it (next section), so a successor sees progress.
+- At each rate check, also look for records the hook could not write:
+  `Select-String -Path "$D\<study>.stdout.log" -Pattern "not written" | Select-Object -First 3`
+  must print nothing; report any line at once.
+- Every 3 hours, push a partial summary (the literal lines at the end of the next section), so a
+  successor sees progress.
 - **Relaunch after a stop**, step 1b only; no fetch, no reset, no `--fresh`:
   1. `git rev-parse HEAD` must still print `<FINAL>`.
   2. Move any untracked files the run wrote under `tests/canonical/` out of the tree, run
@@ -177,11 +180,12 @@ New-Item -ItemType Directory -Force $P | Out-Null
 Copy-Item "$D\<study>-summary.json" "$P\summary.json"
 Copy-Item -Recurse "$O" "$P\out"
 Get-Content "$D\<study>.stdout.log" -Tail 200 | Set-Content -Encoding UTF8 "$P\stdout-tail.txt"
-cd $D\plans-row
+Push-Location $D\plans-row
 git add rows/X141/c1
 git commit -m "X141 C1 <study> results"
 git pull --rebase origin claude/project-thread-dy0om6
 git push origin HEAD:claude/project-thread-dy0om6
+Pop-Location   # back in the code worktree
 ```
 
 **Results branch `claude/x141-c1-records`** (never merged; it keeps the records, about 60 MB
@@ -193,14 +197,29 @@ $P = "$D\plans-records\x141-c1\<study>"
 New-Item -ItemType Directory -Force $P | Out-Null
 & $PY -c "import gzip,shutil,sys,os; [shutil.copyfileobj(open(f,'rb'), gzip.open(os.path.join(sys.argv[1], os.path.basename(f)+'.gz'),'wb')) for f in sys.argv[2:]]" $P (Get-ChildItem $R\*.jsonl).FullName
 if (Test-Path $R\mismatch) { Copy-Item -Recurse $R\mismatch "$P\mismatch" }
-cd $D\plans-records
+Push-Location $D\plans-records
 git add x141-c1
 git commit -m "X141 C1 <study> records"
 git push -u origin claude/x141-c1-records
+Pop-Location   # back in the code worktree
 ```
 
-The partial summaries of the progress section go to the row branch the same way, as
-`rows/X141/c1/<study>/summary-partial.json`. When `git push` fails server-side ("commit_refs"),
+The partial summaries of the progress section go to the row branch with these lines only (never
+the `$O` copy above, which waits for the end of the study):
+
+```powershell
+& $PY -m tests.canonical.atmle_equivalence summarize <study> $R --output "$D\<study>-summary-partial.json"
+$P = "$D\plans-row\rows\X141\c1\<study>"
+New-Item -ItemType Directory -Force $P | Out-Null
+Copy-Item "$D\<study>-summary-partial.json" "$P\summary-partial.json"
+Push-Location $D\plans-row
+git add rows/X141/c1
+git commit -m "X141 C1 <study> partial summary"
+git pull --rebase origin claude/project-thread-dy0om6
+git push origin HEAD:claude/project-thread-dy0om6
+Pop-Location
+```
+ When `git push` fails server-side ("commit_refs"),
 push the files through the REST git data API ([environment](../../guide/environment.md)).
 
 Do not commit or change anything in the code worktree. Report to the X141 thread with
@@ -210,16 +229,23 @@ Do not commit or change anything in the code worktree. Report to the X141 thread
 
 ## Cleanup
 
-After each study's first launch, put a `.keep-scratch` file in its run scratch folder (named on the
-first `run scratch:` line of the stdout log), saying "X141 C1: kept until the X141 code PR
-merges", so the weekly scratch sweep keeps it:
-`Set-Content -Encoding UTF8 <run scratch>\.keep-scratch "X141 C1: kept until the X141 code PR merges"`.
+At step 1a, put a `.keep-scratch` file in each study's top-level run folder, where the weekly
+scratch sweep looks for it, so the run scratch is kept until the code PR merges:
+
+```powershell
+foreach ($study in "adaptive-tmle-trial", "adaptive-tmle-selective") {
+  $F = "$env:LOCALAPPDATA\cleverly\runs\$study"
+  New-Item -ItemType Directory -Force $F | Out-Null
+  Set-Content -Encoding UTF8 "$F\.keep-scratch" "X141 C1: kept until the X141 code PR merges"
+}
+```
 
 Keep `$D` and both run scratch folders until the X141 code PR merges (the row thread may
 regenerate a study from them, and the guide keeps a declared run's scratch until its results
 PR merges); the row thread then asks for the cleanup: remove the worktree
 (`git worktree remove C:\Users\erics\Documents\Projects\cleverly-tmle-x141-c1`, and the two
-plans worktrees from the plans checkout with `git worktree remove`), delete
+plans worktrees from the plans checkout with `git worktree remove`), delete the local branches
+`claude/x141-c1-run`, `x141-c1-row` and `claude/x141-c1-records` (`git branch -D`), delete
 `C:\Users\erics\Documents\x141-c1\` and both
 `%LOCALAPPDATA%\cleverly\runs\adaptive-tmle-*\<key12>` folders named in the run logs, and delete
 the branch `claude/x141-c1-records` once its records are no longer needed.
