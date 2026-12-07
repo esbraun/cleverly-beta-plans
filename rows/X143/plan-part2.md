@@ -276,8 +276,7 @@ fifth of the rows, C and F matrices, clustered and not, block widths 1, 3 and 40
 ## 4. Measurement (acceptance)
 
 The X181 probe `p03_scale.py` (plans `46326dd6`) runs at n = 100k, p = 100, default threads, on
-two commits in the same session, interleaved, two repeats each, with nothing else running (the
-load average is logged before each process):
+two commits in the same session, interleaved, two repeats each, with nothing else running:
 - **`4e57880a`**, the audit's own commit, so each cell's machine factor is
   `f = (time here at 4e57880a) / (the audit's time)`;
 - **the branch head.**
@@ -299,8 +298,9 @@ two repeats, under 1 GB. `tracemalloc` is used only to attribute a peak.
 | `plotting.balance(result)` in the `long` block | 162.2 s, 3,401 MB | under `30 f` s; RSS under 1 GB |
 | point `covariate_balance`, 100k x 100 | 11.7 s, 876 MB | not slower than `4e57880a` here |
 
-A run that a concurrent load touched (load average above 1.5 before a process) is discarded and
-rerun. The results go to `rows/X143/evidence/part2/`.
+Nothing else runs in the session meanwhile: no tests, reviews or other jobs (the probe's own fit
+uses every core, so the logged load average shows the previous process, not a competitor). A run
+that another job overlapped is discarded and rerun. The results go to `rows/X143/evidence/part2/`.
 
 ## 5. Studies
 
