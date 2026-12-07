@@ -1,8 +1,9 @@
-# X157-F3 and F10 fix plan, rev 2: incremental support rows cover only the tilt range their studies measured
+# X157-F3 and F10 fix plan, rev 3: incremental support rows cover only the tilt range their studies measured
 
 Findings: [X157-F3](../../external-review/library-audit-2026-12-06/findings/X157-F3.md) and
 [X157-F10](../../external-review/library-audit-2026-12-06/findings/X157-F10.md) (blockers).
-Review: [rev 1 review](fix-F3-plan-review-1.md).
+Reviews: [review 1](fix-F3-plan-review-1.md) (revise), [review 2](fix-F3-plan-review-2.md)
+(approve with changes, folded in).
 Branch: cleverly-tmle `claude/x157-f3-factor-range` from main `bcaa3232`. Study moved: none.
 
 ## Problem
@@ -51,19 +52,25 @@ delta > 1 is another branch of the map, never run.
    (`point_key`, from `estimator.incremental`) and longitudinal keys (a `tilt_ratio` argument of
    the longitudinal key function, computed by its callers from the regimens' tilt nodes, emitted
    only when a regimen has a tilt node). A longitudinal fit with a `RiskRatioTilt` node carries
-   `rr_delta` (the tuple of its deltas, min and max).
+   `rr_delta = (min, max)` over every `RiskRatioTilt` in every regimen, a categorical component
+   of a `JointPolicy` included. Point keys emit no `rr_delta` (family P8 has no row).
 2. `point_row` and `long_row` take `tilt_ratio: float | None` (and `long_row` an `rr_delta`
    range); every row in the table above declares its measured value.
 3. One predicate `_option_covered(name, fit, row)` decides coverage for `differing_axes` and
-   `_named_axis`: `tilt_ratio` as `fit <= row * (1 + 1e-9)`; `rr_delta` as the fit's deltas inside
-   the row's range; every other option by equality. A fit with the option against a row without
+   `_named_axis`: `tilt_ratio` as `fit <= row * (1 + 1e-9)`; `rr_delta` as
+   `row_min * (1 - 1e-9) <= fit_min` and `fit_max <= row_max * (1 + 1e-9)`; every other option by equality. A fit with the option against a row without
    it, or the reverse, differs. Docstrings of `SupportKey.options` and `differing_axes` say so.
 4. `support_for` (`_support.py` near :2853): when the nearest row differs on `tilt_ratio` or
-   `rr_delta`, the reasons gain one sentence: "The fit's tilts reach a factor ratio of X; the
+   `rr_delta` and both the fit's key and that row's key hold the option, the reasons gain one
+   sentence after the "differing on ...." sentence (whose `differing on ([^.]*)\.` pattern
+   `plain_support_reason` reads, `_summary/_estimates.py:141-149`), numbers formatted `:g`: "The fit's tilts reach a factor ratio of X; the
    nearest row's study measured ratios up to Y." (for `rr_delta`: "deltas from A to B").
 5. Mediation: `mediation_support` (`estimators/mediation.py:190-275`) has no `SupportKey`; it takes
-   a `tilt_ratio` argument computed from `_deltas` (:848), compares it with a measured maximum of 2
-   kept beside `MEDIATION_MEASURED`, and reads experimental with the same sentence above it.
+   `tilt_ratio: float | None = None`, applied only when `functional == "incremental"` (static
+   callers and the doctest at :236 unchanged). The ratio is `max(d, 1/d)` over `_deltas` (:848-854,
+   `factors[1] / factors[0]`), passed to both scale calls at :1226, compared with a measured
+   maximum of 2 kept beside `MEDIATION_MEASURED`; outside, it reads experimental with a sentence
+   naming the `mediation-incremental` study's measured range.
 6. One helper computes the ratio (`interventions/incremental.py`, `tilt_ratio(intervention,
    levels)`), shared by the point, longitudinal and mediation paths.
 
@@ -78,8 +85,10 @@ delta > 1 is another branch of the map, never run.
 - Longitudinal: (1.5, 1.5, 1.5) reads G33 and G37; (1, 1, 3) out (largest node used);
   `tilt_then_static` reads G33 (static nodes skipped); G43 at 4 in, 5 out; G34.msm over (0.5, 3)
   out; G29 at 2 in, 3 out.
-- `RiskRatioTilt`: 0.25 and 0.5 read G10.rr_tilt; 0.2 and 2.0 out.
-- Mediation: 1.5 and 2 in, 3 out.
+- `RiskRatioTilt`: 0.25, 0.5 and a mixed (0.5, 1.0) read G10.rr_tilt; 0.2, 2.0 and a mixed
+  (0.25, 2.0) out (catches a check of the min alone).
+- Mediation: 1.5 and 2 in, 3 and 0.4 out (catches a missing 1/delta).
+- The reason: one test on `plain_support_reason` output for an out-of-range T23 fit.
 - The user route: `CausalStudy(...).estimate(IncrementalMean(...))` and `IncrementalEffect` at
   factor 5, point and longitudinal, read experimental.
 - The row-table tests (`tests/unit/test_support_rows*.py`, `tests/studies/support_cases.py`) still
