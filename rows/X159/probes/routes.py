@@ -53,7 +53,7 @@ def build(ctx: Context) -> Workload:
     if method == "ep":
         if model is None:
             if size == "schedule":
-                sz: Any = lambda n: max(1, 3 + int(math.floor(math.log2(n / 1000))))
+                sz: Any = lambda n: min(6, max(1, 3 + int(math.floor(math.log2(n / 1000)))))
             else:
                 sz = size
             kw["sieve"] = Sieve.default(mods, size=sz)
