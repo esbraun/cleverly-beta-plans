@@ -2,8 +2,9 @@
 
 Development study D2 of [the fix plan](../plan.md), rev 5.1, section 4 (step 4 of section 11).
 Owner: X151. Status: declared and smoked, not run. Library: cleverly-tmle `7fec4e78` (D1's
-commit), with no library change. Plans run commit: the commit that holds this folder's code
-(recorded in [brief.md](brief.md) as `RUN`). Runner brief: [brief.md](brief.md). Smoke record:
+commit), with no library change. Plans run commit: `9ac1fd41` (holds `d2.py`, `cells.py`,
+`cells.json`, `family.py`, `rules.py`, `d2_select.py`, `truths.json`; recorded in
+[brief.md](brief.md) as `RUN`), committed before the first D2 replicate. Runner brief: [brief.md](brief.md). Smoke record:
 [smoke.md](smoke.md).
 
 The rule is the plan's: section 4, rules 1 to 4 with readings (D-a) to (D-f), as `d2_select.py`
