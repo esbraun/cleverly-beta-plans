@@ -16,7 +16,8 @@
 - Gaussian outcome-axis calibration of `simulated_confounding` is the marginal correlation times
   sd(Y), which includes the covariate's path through the treatment; UG says "how much the outcome
   changes per standard deviation of it" (p05: W1 1.097 against a conditional 0.998).
-- `BenchmarkResult.rho` sign is opposite to the paper's and DoubleML's `rho_j` (it carries the sign
-  of psi_short - psi_long); the magnitude is right and the bound reads `abs(rho)`.
+- (withdrawn) `BenchmarkResult.rho` carries the sign of psi_short - psi_long, opposite to the
+  paper's Remark 8 but the same as DoubleML 0.11.5 `utils/gain_statistics.py:111-122` ("slightly
+  different to paper"); the library follows DoubleML, so not a finding.
 - `benchmark(covariates=("W1", "W1"))` is accepted and prints "W1, W1".
 - `omitted_confounding(cf_y=True)` is accepted as 1; `contour(grid_size=0)` returns an empty grid.

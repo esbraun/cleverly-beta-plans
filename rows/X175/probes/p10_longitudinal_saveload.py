@@ -10,14 +10,14 @@ from cleverly.sensitivity import ConfounderStrengthGrid
 from _common import guide_fit
 
 lf, _ = make_longitudinal(n=800, seed=0)
-lf = lf[lf[["C1", "C2"]].fillna(0).sum(axis=1) == 0].drop(columns=["C1", "C2", "L2"]).dropna().reset_index(drop=True)
+lf = lf.dropna(subset=["Y"]).drop(columns=["C1", "C2", "L2"]).dropna().reset_index(drop=True)
 st = CausalStudy(lf, design=LongitudinalTreatment(outcome="Y", treatment=["A1", "A2"], baseline=["W1", "W2"], time_varying=[[], []]))
 fit = st.estimate(RegimeContrast({"always": 1, "never": 0}, reference="never"), outcome_learner=LinearRegression(), treatment_learner=LogisticRegression(max_iter=1000), random_state=3)
 print(list(fit.estimates)[:5])
 key = [k for k in fit.estimates if k.startswith("ate_regimen")][0]
 surf = fit.sensitivity.simulated_confounding(estimand=key, grid=ConfounderStrengthGrid(treatment=(0.0, 0.1), outcome=(0.0, 0.25)), random_state=3)
 print(surf.summary())
-zero = [c for c in surf.cells if c.treatment_strength == 0 and c.outcome_strength == 0][0]
+zero = [c for c in surf.cells if not any(np.atleast_1d(c.treatment_strength)) and c.outcome_strength == 0][0]
 print("zero cell == psi:", zero.estimate == fit[key].psi)
 print("bound on longitudinal:", end=" ")
 try:

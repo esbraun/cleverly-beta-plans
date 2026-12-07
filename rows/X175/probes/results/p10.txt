@@ -1,0 +1,46 @@
+['ate_regimen[always vs never]']
+                                   Simulated confounding
+============================================================================================
+Question:  how ate_regimen[always vs never]    Movement:              difference in estimate
+           moves under a simulated confounder  Cells:                            4, 0 failed
+Estimate:  ate_regimen[always vs never] =
+           0.3816
+============================================================================================
+Movement
+cell  treatment strength (A1)  treatment strength (A2)  outcome strength  estimate  movement
+--------------------------------------------------------------------------------------------
+1                           0                        0                 0    0.3816   +0.0000
+2                           0                        0              0.25    0.1831   -0.1985
+3                         0.1                      0.1                 0    0.3042   -0.0773
+4                         0.1                      0.1              0.25    0.3317   -0.0499
+============================================================================================
+Associations
+cell   treatment (A1)   treatment (A2)
+--------------------------------------------------------------------------------------------
+1              -0.030           -0.058
+2              -0.030           -0.058
+3              -0.013           -0.107
+4              -0.013           -0.107
+============================================================================================
+Notes:
+[1] Each cell adds a simulated common cause of each treatment node and the
+    outcome, refits the analysis, and reports how far the estimate moved. The
+    surface is qualitative: it is not a bound and carries no interval. Each
+    treatment node flips for a share of units, those highest on the simulated
+    cause, set by its strength; one cause value per unit is shared by every
+    node and the outcome. The outcome flips for a share of units, those
+    highest on the simulated cause, set by the outcome strength.
+[2] An association column is the correlation, on these data, between the
+    simulated cause and the treatment the cell produced. Each node's
+    association reports what its perturbation achieved on these data: a flip
+    for a binary node, the linear shift for a dose. A later node's association
+    includes the path through the earlier perturbed nodes. A cell whose
+    outcome strength is zero has no confounding path, whatever its
+    associations. A cell whose treatment strengths are all zero has none
+    either, and its movement reports the outcome perturbation alone.
+zero cell == psi: True
+bound on longitudinal: CapabilityError sensitivity 'omitted_confounding' is unavailable: no longitudinal sensitivity derivation is registered: the bound needs a per-period latent law that i
+save/load bound True
+save/load benchmark True
+save/load simulated True
+n_jobs 1 vs 4: bound True  benchmark True  surface True
