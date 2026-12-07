@@ -15,6 +15,13 @@ on:
 permissions:
   contents: read
 
+# The account shares one pool of hosted-runner job slots with cleverly-tmle's large CI matrix, so
+# runs can sit queued for hours. Only the newest commit of a branch matters: a new push cancels the
+# older run on the same ref (main included), so superseded runs never take a slot.
+concurrency:
+  group: plans-check-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   plans-check:
     runs-on: ubuntu-latest
