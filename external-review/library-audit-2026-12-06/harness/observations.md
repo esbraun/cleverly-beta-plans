@@ -1,19 +1,7 @@
-# X145 progress
+# X145 observations for other audit rows
 
-## Current state
+Moved from `rows/X145/progress.md` when X145 closed (2026-12-07). Not findings: X145 judges nothing; the owning rows confirm and file them. Rows that start later (X153, X155, X156, X157, X158, X162, X166) read this file.
 
-- State: all X145 tools merged (plans #1387, #1389) except the fuzzer hardening on this branch
-  (one process per case, memory cap, MemoryError skip, mediation frame columns). Full fuzz run
-  done on cleverly main 7fec4e78 (n = 600, L0, 17 cases, 7,213 records); cross-check run over it.
-  Observations routed to the coordinator for the owning rows (below).
-- Branches: `claude/project-thread-mhrviu` (plans).
-- Open PRs: the fuzzer hardening PR (this branch).
-- Running jobs: none.
-- Open decisions: none.
-- Next step: merge the hardening PR; X145 then closes (rows read the tools; scale cells run
-  under each row's brief).
-
-## Observations for other rows (not findings: X145 judges nothing)
 
 Seen while building the compositions on cleverly-tmle main 7fec4e78. The owning rows confirm
 and file them.
@@ -32,7 +20,7 @@ and file them.
   `summary()` raises `IndexError` (`_summary/_estimates.py:245`). A one-policy effect with no
   reference should refuse or contrast against the natural course.
 
-### Full fuzz run, 12-06 (n = 600, L0, main 7fec4e78; X145 judges nothing)
+## Full fuzz run, 12-06 (n = 600, L0, main 7fec4e78; X145 judges nothing)
 
 Totals: 7,200 attempted fits: 856 fit, 6,236 refused, 95 crashed, 1 timeout, 12 skipped after
 a MemoryError. Rerun with `python -m harness fuzz --out <scratch>` for the lines.
@@ -88,33 +76,3 @@ p = 100 (355 encoded columns), cleverly main 7fec4e78, cloud session (4 cores, 1
   refutations) pass an hour and go to runners.
 - Library overhead is the same with L0 and L1 (5.6 to 5.7 s), as the design intends.
 
-## Log
-
-One dated entry per step, newest last.
-
-- 2026-12-06: row opened (roster approved by Eric).
-- 2026-12-06: harness built (data with truths, L0/L1/oracle, instrumentation, cell runner,
-  ladders, HOWTO); wrapper check 0 mismatches on 16 compositions, with two mutation controls
-  that it catches; R0 pilot point TMLE 100k x 100: warm wall 6.5 s, overhead 5.7 s, peak 1.16 GB.
-- 12-06: scale harness review 1 (NOT READY) fixed: continuous-outcome oracle undoes the library's
-  rescaling; exponent fits by exact group with local slopes; per-group budgets (5 h for R1, R2,
-  threads, default) and `warm_limit_s`; worker saves after every stage; load and thread
-  environment recorded; `rejected` and `killed` statuses; spec-hash resume; buffered learner log;
-  wrappers keep exact-class nuisance readings.
-- 12-06: review 2 of the ladder, fuzzer and cross-check: ladder READY in scope (margin, amplitude
-  and resume fixes applied); fuzzer and cross-check NOT READY, marked so in HOWTO.
-- 12-06: harness merged (plans #1387). Fuzzer and cross-check review-2 fixes on the branch:
-  learner drops and one retry when a refusal blames the learner set, `BaseException` timeout,
-  the library's support classification recorded per fit, new listings (available but refused,
-  non-finite estimates, classifier failures, methods never fitted, refusal table), wider grid
-  (CATE, optimal-rule contrast, dose curve, CDE, trial ATE, case-control; bootstrap, linear
-  fluctuation, repeated splits, two jobs). Small run: in-sample case-control TMLE classifies
-  `supported` on T-case-control.design-i while its estimates read experimental (for X182).
-- 12-06: re-review: fuzzer READY, cross-check NOT READY on one join bug (it read the inner
-  engine's classification of a case-control fit, not the outer one that sets the label). Fixed:
-  outermost entry point, retry only on the library's exact misuse texts, first-attempt
-  listings, SE check through `supplies_inference`, missing `--fuzz` raises, fits with no
-  classification listed, tolerant line parsing, `plot` absent recorded as absent.
-- 12-06: full fuzz run. The first attempt was OOM-killed in `riesz_tmle` on the longitudinal case,
-  and a resumed run segfaulted after repeated MemoryErrors; the fuzzer now runs each case in
-  its own process with an address-space cap and records a dead case process. Observations above.

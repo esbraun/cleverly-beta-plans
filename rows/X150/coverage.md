@@ -68,7 +68,7 @@ P44, see the last section).
 | invalid option values | X150-F1 |
 | repeats under the default band | X150-F3 |
 | composition fuzzer output | pending X145 |
-| warnings fire once and only when their condition holds | pass on p08, p09, p17 (each warning tied to its condition, once); count on the reference workload pending C6 |
+| warnings fire once and only when their condition holds | pass on p08, p09, p17 (each warning tied to its condition, once); the R0, R1 and R2 workers (warnings unfiltered) left an empty stderr log on the default ATE |
 
 ## C5 Support-label honesty
 
@@ -86,10 +86,45 @@ P44, see the last section).
 
 ## C6 Scale
 
-Pending X145's harness. Cells to run: R0 and R1 for the default stacked ATE (the headline cells
-of the library), the n and p ladders, R2, `screen_treatment` at R0, `outcome_by_arm` and
-three arms at R1, `repeats=3` at R1, the `n_jobs=4` oversubscription cell, and `planned_fits`
-against counted learner calls. Evidence then goes to `rows/X136/audit-evidence-X150.md`.
+X145 harness on cleverly-tmle `7fec4e78`, 4 cloud cores, 16 GB, run in this thread with no other
+load (`loaded: false` on every record). Data: the harness point law, binary outcome unless noted
+(100 covariates expand to 355 design columns). Figures are warm medians of 3 fits; L0 is the
+cheap learner, L1 CatBoost (500 iterations, depth 6). Route `point_tmle` with the options of
+`probes/scale/x150_routes.py`; specs in `probes/scale/`. Thresholds from plan section 4: library
+overhead (wall minus learner time) major above max(2 min, 0.5 x the R1 learner time), peak above
+the input major above 8 designs or 3 GB at R0/R1.
+
+| cell | learner | wall s | learner s | overhead s | peak above data | fits (planned) | verdict |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| R0 default ATE, 100k x 100 | L0 | 7.2 | 1.0 | 6.1 | 0.63 GB (2.2 designs) | 20 (20) | pass |
+| R1 default ATE, 100k x 100 | L1 | 191.0 | 183.8 | 7.2 | 0.57 GB (2.0) | 20 (20) | pass: usable, overhead 4% of learner time |
+| R2 default ATE, 100k x 300 | L1 | 456.6 | 436.0 | 20.6 | 2.36 GB (2.8) | 20 (20) | pass |
+| R1 three arms ATE | L1 | 290.8 | 277.7 | 14.0 | 0.65 GB (2.3) | 20 (20) | pass |
+| R1 continuous ATE, `q_bounds` from the law | L1 | 182.8 | 174.8 | 7.9 | 0.54 GB (1.9) | 20 (20) | pass |
+| R1 thread limit 4 | L1 | 193.4 | 186.4 | 7.0 | 0.54 GB (1.9) | 20 (20) | pass: the same as the default (CatBoost keeps 4 threads) |
+| R1 `n_jobs=4`, CatBoost 1 thread each | L1 | 183.5 | 179.4 | 3.6 | 2.98 GB (10.5), PSS | 20 (20) | major: [X150-F8](../../external-review/library-audit-2026-12-06/findings/X150-F8.md), 4% faster for five times the memory |
+| R0 three arms ATE | L0 | 14.4 | 1.9 | 12.5 | 0.35 GB (1.2) | 20 (20) | pass |
+| R0 `ey` (two arm means and their band) | L0 | 14.5 | 1.1 | 13.4 | 0.32 GB (1.1) | 20 (20) | pass |
+| R0 ATT | L0 | 8.7 | 1.0 | 7.6 | 0.32 GB (1.1) | 20 (20) | pass |
+| R0 risk ratio | L0 | 9.6 | 1.2 | 8.4 | 0.63 GB (2.2) | 20 (20) | pass |
+| R0 continuous ATE, `q_bounds` from the law | L0 | 8.6 | 0.8 | 7.8 | 0.59 GB (2.1) | 20 (20) | pass |
+| R0 bounded ATE | L0 | 8.5 | 0.9 | 7.6 | 0.30 GB (1.0) | 20 (20) | pass |
+| R0 weak overlap | L0 | 8.8 | 1.1 | 7.7 | 0.63 GB (2.2) | 20 (20) | pass |
+| R0 `outcome_by_arm` | L0 | 8.3 | 1.0 | 7.3 | 0.34 GB (1.2) | 30 (30) | pass |
+| R0 `screen_treatment` | L0 | 12.7 | 1.0 | 11.7 | 0.35 GB (1.2) | 20 (20) | pass |
+| R0 fold targeting | L0 | 9.5 | 1.1 | 8.3 | 0.64 GB (2.3) | 20 (20) | pass |
+| R0 fold evaluation | L0 | 8.5 | 1.1 | 7.5 | 0.37 GB (1.3) | 20 (20) | pass |
+| R0 one-step | L0 | 9.0 | 1.1 | 7.9 | 0.39 GB (1.4) | 20 (20) | pass |
+| R0 in sample | L0 | 2.2 | 0.1 | 2.1 | 0.31 GB (1.1) | 2 (2) | pass |
+| R0 `repeats=3` (`simultaneous=False`) | L0 | 23.9 | 3.2 | 20.7 | 0.31 GB (1.1) | 60 (60) | pass: overhead scales with the repeats |
+
+Ladders (L0, default ATE): n = 10k, 30k, 100k, 300k gives overhead 0.4, 1.4, 6.4, 23.3 s and
+peak above data 2.0 to 2.2 designs; the overhead exponent in n is 1.20 (1.18 between the two
+largest rungs), which puts 1M x 100 near 100 s and about 6 GB above data, inside both thresholds.
+p = 20, 100, 300 at n = 100k gives 1.3, 7.1, 23.7 s (exponent 1.08) and 1.0 to 2.0 designs.
+`planned_fits` equals the counted learner fits on every cell (`planned_vs_counted` 1.0).
+
+Evidence for the scaling row: [audit-evidence-X150.md](../X136/audit-evidence-X150.md).
 
 ## C7 API consistency
 

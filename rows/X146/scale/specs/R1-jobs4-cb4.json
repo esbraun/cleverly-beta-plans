@@ -1,0 +1,1 @@
+{"cell_id": "X146-R1-jobs4-cb4", "route": "point_tmle", "data": {"family": "point", "n": 100000, "p": 100, "outcome": "binary"}, "learner": "L1", "repeats": 3, "n_jobs": 4, "catboost_threads": 4, "route_options": {"estimand": "ate"}, "wall_budget_s": 10800}
