@@ -167,6 +167,25 @@ Set or changed after the pilot (rev 4.1), each before any gated run:
   (the intercept carries it: -0.46 SD at the pilot, about -0.33 net of the baseline noise).
 - (C)'s c = 0 sanity band ±log 1.5 (pilot -0.21): a recorded reading only, since (C) is not run.
 
+(C)'s diagnosis (cleverly-tmle `claude/project-thread-gp0j9w` 28029e7e, 1,020 fits, complex laws,
+30 draws per cell). It finds no EP code defect, so (C) stays `experimental` because C2 is not met:
+
+- The debiasing solves its scores exactly: before it, 1.5e-3 to 4.4e-3, after it, 2e-18.
+- With the true regression, EP reads at or below the oracle (-0.04 to -0.16).
+- With the true g, EP reads the same as with the estimated g.
+- So the excess is the outcome regression's alone. The ensemble's mu error falls only about as
+  n^-0.18 (0.28, 0.21, 0.17 at 1k, 4k, 16k), and the excess grows with n: 0.21, 0.46, 0.87
+  moderate and 0.21, 0.30, 0.59 limited.
+- A remainder of the log contrast that is second order in the mu errors does not vanish at that
+  rate.
+- A floor of 1e-2 and a larger sieve (k + 4) each cut the excess by a third to a half, but
+  neither stops its growth.
+- The T-learner falls behind by 16k too.
+
+The reason the label gives is the regression ensemble's rate on these laws, not the EP
+construction. Reopening (C) needs a faster outcome learner on nonnegative outcomes, or laws whose
+regression the ensemble learns at the rate C2 asks.
+
 ## 6. Steps
 
 1. Design review of this plan (Opus medium): laws, whether each control can show its failure,
