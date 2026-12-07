@@ -501,23 +501,46 @@ solvers and `select_working_model` copied verbatim from `bcf54f01` (imports adap
 `bcf54f01` dictionary screen (`WorkingDictionary.fit`, `supported_columns`,
 `independent_columns`, `bias_columns`, with the helpers `fit` calls, `minimum_support`,
 `_with_constant` and `_names`: the whole `bcf54f01` module copied verbatim into
-`tests/unit/_atmle_dense_basis_reference.py`, imports adapted only), so it shares no solver or screen code with the candidate. The hook wraps the
-two functions read-only (it records and returns the candidate's result); the study's manifest
-records the hook module's hash under the comparison note, and a regenerated study is rerun
-without the hook only if the hook changed any output (it cannot by construction; the run checks
-that the hooked and unhooked first replicate of each scenario give identical artifacts), and the run records per call:
-kept dictionary columns, selected columns, penalty index, coefficients' max difference, KKT.
-Declared before the run:
+`tests/unit/_atmle_dense_basis_reference.py`, imports adapted only), so it shares no solver or screen code with the candidate. The hook
+(`tests/canonical/atmle_equivalence.py`) returns the candidate's result or raises the
+candidate's error, so the study's values are the candidate's; its timing columns include the
+reference's seconds, which the run log's hook note states with the sha256 of the hook and both
+reference modules. Before the run, the row thread checks this: one `--fresh` replicate of each
+scenario run with and without the hook gives identical `replicates.parquet` apart from the
+`*_seconds` columns (C1 design review 1, M4). The fast test
+`tests/unit/test_atmle_equivalence_hook.py` shows the hook detects a dropped selected column, a
+perturbed dictionary value and a candidate refusal. Declared before the run:
 
-- A replicate matches when every call agrees: identical kept dictionary columns, identical
-  selected sets and penalty indices, coefficients within `1e-8` norm-relative.
-- All replicates match: "study moved: none". The committed artifacts stay, and the run's own
-  artifacts are discarded (they differ from the committed ones only by library-version drift in
-  the learners, which this row does not own).
+- A dictionary call matches when the kept and support-dropped column sets and the names are
+  identical and the kept columns' values (`phi`, `psi` at the observed arm and at both arms, and
+  the `columns=` subsets the working units use) agree to `1e-12` relative.
+- A selection call matches when the grids agree to `1e-12` relative, the penalty index and the
+  selected set are identical, and the coefficients agree to `1e-8` norm-relative.
+- A call where the candidate raises matches only if the reference raises the same class.
+- A replicate matches when it raised nothing and every call matches. The run matches when the
+  summary is complete (every expected replicate recorded: 47,600 for trial, 4,800 for
+  selective), no replicate failed, and `$O` holds no `failures.csv`. An incomplete record is no
+  result. Any failure is a moved result, whatever its cause, since neither committed record has
+  failures.
+- The run matches: "study moved: none", meaning unchanged from `bcf54f01`. The committed
+  artifacts stay and the run's own artifacts are discarded. The committed artifacts predate
+  later changes to the lasso fallback (review minor 5), so the row thread also diffs the run's
+  `replicates.parquet` against the committed one on `estimate`, `std_error`, `ci_lower` and
+  `ci_upper`, on the venv the committed runs used. Equal values are end-to-end evidence. Values
+  that differ while every C1 call matches are a change that predates this row; they are
+  reported to Eric, not attributed to X141.
 - Any replicate mismatches: the study is regenerated in this PR from this run's artifacts
-  ("<study> regenerated in #N"), and each mismatch is listed with its cause.
-- C1 runs on the final code of the PR. Any later change of library code reruns C1 before
-  artifacts are committed.
+  ("<study> regenerated in #N"), and each mismatch is listed with its cause. The regenerated
+  document states that the timing columns include the hook. For `adaptive_tmle_selective`,
+  regenerating changes `replicates.parquet`, which the `s6_cv` acceptance by exception pins
+  (`tests/unit/test_red_cell_ledger.py`); the exception is then re-pinned to the new run only
+  with Eric's renewed acceptance, asked for at once with the mismatch's cause.
+- C1 runs on the final code of the PR, from a frozen run branch. Any later change of library
+  code reruns C1 before artifacts are committed.
+- C1 is evidence for the selection and the dictionary values on these studies' laws. In them the
+  collinearity screen drops no column (review M1 probe), so the TSQR screen, the arm-dependent
+  case and the controls-only case rest on tests 7 and 9; the summary's `solver_paths` counts how
+  often the LARS starts and the Newton fallback ran.
 
 Cost: one side of each study, about 110 and 370 CPU hours from the run logs, plus the reference
 selection (seconds per replicate at these sizes). It runs where it finishes soonest per
@@ -558,8 +581,14 @@ LARS only for the penalties below the first stall instead of the whole path, (ii
 `_FEATURE_SIGN_STEPS` so stalls reach `_newton` sooner; X154-F2 stays open
 until its cell passes, and a remaining miss is reported to Eric with the measured profile. A
 memory cell missing: the peak model is corrected from the measured buffers and the guard
-re-checked. **If C1 mismatches** beyond the study regeneration it already causes: the LARS warm
-start is switched off first and the mismatching replicates are rerun to locate the cause.
+re-checked. **If C1 mismatches** beyond the study regeneration it already causes: each
+mismatching selection call's inputs are in `$R/mismatch/` (dense basis, multiplier, response,
+unpenalized count, inner folds, LARS limit) and its record holds both codes' risks at both
+chosen indices. The diagnosis goes in this order: (1) a near-tie, where the two risks at the two
+indices agree to `1e-10` relative and both solutions meet the optimality conditions, so the flip
+is rounding and the regeneration stands with that cause; (2) a replay of the call with the
+candidate, the candidate with `lars_columns=0`, and the reference, which locates a LARS-start
+effect; (3) the Newton fallback and its refinement, from the call's `counts`.
 
 ## 6. Plots and assessment
 
