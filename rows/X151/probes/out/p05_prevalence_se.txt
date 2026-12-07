@@ -1,0 +1,3 @@
+prevalence 0.475
+ate: dpsi/dq +0.0091; expected added var (sig*d)^2 8.194e-09; reported added 1.084e-08
+   stored curve mean among cases 2.1087744935570225e-16 controls 2.2932860783791594e-16

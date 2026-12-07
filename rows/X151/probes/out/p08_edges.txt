@@ -1,0 +1,40 @@
+weights NaN                                   DataError: w contains missing or non-finite values
+weights negative                              DataError: w contains negative values
+weights inf                                   DataError: w contains missing or non-finite values
+weights all zero                              DataError: w sums to zero
+weights pd.NA Float64                         DataError: w contains missing or non-finite values
+weights int                                   fits psi 0.2259 se 0.0324 supported
+weights bool                                  fits psi 0.2259 se 0.0324 supported
+weights 1e-300                                fits psi 0.2259 se 0.0324 supported
+weights 1e300                                 fits psi 0.2259 se 0.0324 supported
+weights string                                fits psi 0.2259 se 0.0324 supported
+cluster strings                               fits psi 0.2259 se 0.0265 experimental
+cluster categorical                           fits psi 0.2259 se 0.0265 experimental
+cluster one cluster                           DataError: cl identifies a single cluster; cluster-robust variance is undefined
+cluster all singletons                        fits psi 0.2259 se 0.0324 experimental
+cluster float ids                             fits psi 0.2259 se 0.0265 experimental
+cluster bool                                  CapabilityError: .std_error is not defined here. A clustered fit reports no confidence interval, no p-value and no standard error when it reads fewer than 3 clusters with positive weight 
+cluster dotted name                           fits psi 0.2259 se 0.0265 experimental
+2ph all C=1                                   fits psi 0.2259 se 0.0324 supported
+2ph C has 2                                   DataError: the phase-two column 'C' must hold 0 and 1 only
+2ph pi = 0 on a phase-two row                 DataError: the sampling probability column 'pi' must lie in (0, 1]
+2ph pi > 1                                    DataError: the sampling probability column 'pi' must lie in (0, 1]
+2ph pi NaN                                    DataError: the sampling probability column 'pi' has missing values
+2ph phase-one col missing on a row            DataError: the phase-one column 'W1' has missing values; a phase-one column is recorded on every row of the cohort
+2ph C boolean                                 fits psi 0.2313 se 0.0579 supported
+2ph no phase two rows                         DataError: the phase-two column 'C' marks no row
+2ph phase_one without sampling prob, no learner fits psi 0.2328 se 0.0553 supported
+cc prevalence 0                               CapabilityError at CaseControl(): Case-control sampling is defined by a binary outcome; the prevalence must be a known probability.
+cc prevalence 1                               CapabilityError at CaseControl(): Case-control sampling is defined by a binary outcome; the prevalence must be a known probability.
+cc prevalence NaN                             CapabilityError at CaseControl(): Case-control sampling is defined by a binary outcome; the prevalence must be a known probability.
+cc prevalence 0.5 all cases                   DataError: a case-control sample needs at least one case and one control
+cc bool outcome                               fits psi 0.1979 se 0.0286 supported
+cc string outcome                             RAW ValueError: could not convert string to float: 'no'
+cc prevalence_se negative                     DataError at CaseControl(): prevalence_se must be a finite number at least 0; got -0.1
+cc one control                                RAW ValueError: g_bounds='auto' needs at least 3 observations
+rep ok                                        fits psi 0.2259 se 0.0233 experimental
+rep zero col                                  CapabilityError: Replicate column r0 is zero on every row.
+rep neg                                       CapabilityError: Replicate column r1 holds missing, infinite or negative values.
+rep nan                                       CapabilityError: Replicate column r1 holds missing, infinite or negative values.
+rep jk1 declared for brr                      fits psi 0.2259 se 0.1298 experimental
+rep fay no rho                                CapabilityError at ReplicateDesign(): type='Fay' needs rho= with 0 < rho < 1; got None.

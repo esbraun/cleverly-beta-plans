@@ -1,0 +1,2 @@
+pi numeric 0.17042544326654036 pi as strings 0.17042544326654036
+outcome '0'/'1' strings 0.16413980143454565 supported
