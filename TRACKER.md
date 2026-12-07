@@ -174,8 +174,8 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 158 | X177 Positivity, truncation and balance (adversarial audit, wave 2) | approved 2026-12-06; scope `rows/X177/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 159 | X178 Diagnostics core (adversarial audit, wave 2) | approved 2026-12-06; scope `rows/X178/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 160 | X179 Nuisance validation tools (adversarial audit, wave 4) | approved 2026-12-06; scope `rows/X179/scope.md` | none | claim in wave order; read the plan, then promises.md |
-| 161 | X180 Plots: result displays (adversarial audit, wave 2) | approved 2026-12-06; scope `rows/X180/scope.md` | none | claim in wave order; read the plan, then promises.md |
-| 162 | X181 Plots: diagnostic displays (adversarial audit, wave 2) | auditing (thread "Audit diagnostic plots (X181)", claimed 2026-12-07) | none | promises.md (C1), probes, findings |
+| 161 | X180 Plots: result displays (adversarial audit, wave 2) | auditing (thread "Audit result plots (X180)", claimed 2026-12-07); scope `rows/X180/scope.md` | none | promises.md (C1), then probes |
+| 162 | X181 Plots: diagnostic displays (adversarial audit, wave 2) | auditing (thread "Audit diagnostic plots (X181)", claimed 2026-12-07); scope `rows/X181/scope.md` | none | promises.md (C1), probes, findings |
 | 163 | X182 Catalog, support-label and docs cross-check (adversarial audit, wave 1) | approved 2026-12-06; scope `rows/X182/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 164 | X183 Shipped datasets and their truths (adversarial audit, wave 4) | approved 2026-12-06; scope `rows/X183/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 165 | RELEASE-0.2.11 PyPI release once all audit work is finished (Eric, 2026-12-07) | planned, gate not met; `rows/RELEASE-0.2.11/plan.md` | cloud thread "Plan release after audit work" | keep the gate status current; cut when it holds |
@@ -212,3 +212,4 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-12-06 21:5x: Eric approved the audit roster ("Approve, audits first"); X145 to X183 open as rows 126 to 164 with `rows/<ID>/scope.md`; X136 to X143 next steps point at the audit's evidence.
 - 2026-12-07 03:xx: X136 claimed; Part A (X150-F8) plan rev 1.
 - 2026-12-07 04:4x: RELEASE-0.2.11 opened as row 165 (Eric 04:19Z); plan rev 2.
+- 2026-12-07 09:3x: X180 claimed (thread "Audit result plots (X180)").
