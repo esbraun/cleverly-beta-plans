@@ -75,3 +75,52 @@ def test_l3_removes_supported_only_on_chi_square_branch():
     lab = RL.candidate("lead", d)[0]; lab3 = RL.candidate("lead", d, l3=True)[0]
     moved = lab != lab3
     assert np.all(d["kt_branch"][moved] == 1) and np.all(lab3[moved] == RL.PLUGIN)
+
+
+PIN = "a" * 40
+
+
+def _meta(commit=PIN, prefix="d2:", dirty=False, clev="7fec4e78" + "0" * 32):
+    return (commit, clev, dirty, prefix)
+
+
+def _refused(*args):
+    try:
+        S.check_provenance(*args)
+    except SystemExit:
+        return True
+    return False
+
+
+def test_unset_decisions_refuse_d2_units_even_partial():
+    """Design review 1, finding 1: --allow-partial does not bypass the decisions guard on `d2:` units."""
+    assert _refused({_meta()}, True, True, PIN)
+    assert _refused({_meta(), _meta(commit="b" * 40, prefix="d2smoke:", dirty=True)}, True, True, PIN)
+    assert _refused({_meta()}, False, True, PIN)
+    assert not _refused({_meta(commit="b" * 40, prefix="d2smoke:", dirty=True)}, True, True, PIN)
+    assert not _refused({_meta()}, False, False, PIN)
+    assert not _refused({_meta()}, True, False, PIN)
+
+
+def test_units_must_carry_the_pinned_run():
+    """Design review 1, finding 6: the units' plans commit is the pinned RUN."""
+    assert _refused({_meta(commit="b" * 40)}, False, False, PIN)
+    assert _refused({_meta(commit="b" * 40)}, True, False, PIN)
+    assert _refused({_meta(), _meta(commit="b" * 40)}, False, False, PIN)
+    assert _refused({_meta(dirty=True)}, False, False, PIN)
+    assert _refused({_meta(prefix="d2smoke:")}, False, False, PIN)
+    assert len(S.run_pin()) == 40
+
+
+def test_g1_clauses_both_sides():
+    """Design review 1, findings 2 and 3: G1 for a mutation reads both sides of the band and names the clause."""
+    assert S.g1_clauses(0.98, 1.03, 0.94, 0.96) == []
+    assert S.g1_clauses(1.02, 1.09, 0.94, 0.96) == []                    # conservative
+    assert S.g1_clauses(0.97, 1.09, 0.93, 0.96) == []                    # finite-sample red
+    assert S.g1_clauses(1.111, 1.381, 0.99, 1.0) == ["SE ratio lower end > 1.07 (too wide)"]
+    assert S.g1_clauses(0.89, 0.95, 0.93, 0.96) == ["SE ratio lower end < 0.93 (too narrow)"]
+    assert S.g1_clauses(0.97, 1.09, 0.93, 0.945) == [
+        "SE ratio upper end > 1.07, not conservative, coverage upper end < 0.95"]
+    assert S.g1_clauses(1.42, 1.84, 0.885, 0.955) == ["SE ratio lower end > 1.07 (too wide)",
+                                                     "coverage lower end < 0.92"]
+    assert S.g1_clauses(0.98, 1.03, 0.90, 0.93) == ["coverage lower end < 0.92", "coverage upper end < 0.935"]

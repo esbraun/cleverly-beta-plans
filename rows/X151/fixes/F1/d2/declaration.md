@@ -46,7 +46,10 @@ cell is rerun and no rule reread to change the outcome.
   of decisions (a) and (b) and prints each verdict.
 - **Decisions**: `decisions.json` records Eric's answers (`"a"`: `"i"`, `"ii"` or `"iii"`; `"b"`:
   a key of `d2_select.OPTIONS_B`; `"c"`). The run does not read it. It is committed before anyone
-  reads a D2 unit file, and `d2_select.py` refuses a full selection while it is unset.
+  reads a D2 unit file. While (a) or (b) is unset, `d2_select.py` refuses any read that loads a
+  unit with the seed prefix `d2:`, `--allow-partial` included; partial reads work on smoke
+  prefixes only. Every `d2:` unit must record the plans commit pinned as `RUN` in
+  [brief.md](brief.md), clean, at cleverly `7fec4e78`; `d2_select.py` refuses otherwise.
 - **Run guard** (`d2.py run` without `--smoke`): refuses unless the plans tree is a git checkout
   at a recorded commit with no change under `d2/`, `../screen/cand3.py` or S1's `_law.py`,
   cleverly-tmle is at `7fec4e78` with `src` and `tests/studies` clean, and no `--reps`,
@@ -92,10 +95,18 @@ replicate with the CPU time.
    it.
 4. **Reported readings** ((D-b), (D-f)) print coverage and SE ratio over the supported
    replicates with their intervals, and no verdict.
-5. **A G4 mutation fires** when its witness reads `supported` in at least 95% of replicates and
-   G1 over all replicates fails or the coverage upper end is below 0.935; or, below 95%, when the
-   supported replicates' coverage upper end is below 0.935, or their SE-ratio lower end is below
-   0.93, or their coverage lower end is below 0.92.
+5. **A G4 mutation fires** (plan section 8, G4) when its witness reads `supported` in at least
+   95% of replicates and G1 over all replicates fails or the coverage upper end is below 0.935;
+   when it reads `supported` in 50% to 95%, and G1 over the supported replicates fails or their
+   coverage upper end is below 0.935; or, below 50%, when the supported replicates' coverage upper
+   end is below 0.935, or their SE-ratio lower end is below 0.93, or their coverage lower end is
+   below 0.92. G1 reads both sides of the band (an SE-ratio lower end above 1.07 fails it as one
+   below 0.93 does). The printout names every clause that fired. The middle band was added before
+   the run (design review 1, finding 2): `no condition` at `ltmle_iid_giant0.5` reads `supported`
+   in about 93% of replicates and fails on the too-wide side, which the anti-conservative clauses
+   alone could not see. At `ctk4_equal40` the `raw J` and `total mass` mutations fire on the
+   too-wide side as well as on coverage (`Tw` rejects in about 37.5% of ATE draws); their declared
+   power is the coverage clause's (finding 3). No threshold moves.
 6. **Rule 4's order** is the order decision (b) fixes (`OPTIONS_B`); under the recommended answer
    only the lead is selectable.
 7. **Errors**: an errored replicate leaves every denominator; a cell with more than 0.5% errored

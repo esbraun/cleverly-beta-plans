@@ -199,7 +199,8 @@ def _m_sumw(d):
     return lead_family(d, kl=kl)
 
 
-# (mutation, function, witnesses (cell, estimand), the witness R section 8 states)
+# (mutation, function, witnesses ((cell, estimand), ...)); D2 reads each witness at the cell's own R
+# (cells.py), and d2_select.mutation_readings states the clause that fires
 MUTATIONS = (
     ("raw J for K", _m_raw, (("ctk4_equal40", "ate"),)),
     ("total for arm mass (K0 for Ktest)", _m_k0, (("ctk4_equal40", "ate"),)),

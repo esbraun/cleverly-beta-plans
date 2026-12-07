@@ -3,9 +3,12 @@
   python d2_select.py DIR [--json OUT.json] [--allow-partial]
 
 DIR holds the unit files `d2.py run` wrote (DIR/<cell>/<a>-<b>.npz; the runners' shards merged).
-Without --allow-partial every cell must hold its declared R replicates from one plans commit at
-cleverly 7fec4e78 and `decisions.json` must record Eric's answers to decisions (a) and (b); with
-it (smoke reads) missing cells are skipped and the decisions may be unset.
+Without --allow-partial every cell must hold its declared R replicates from the pinned plans
+commit (brief.md's `RUN=` line) at cleverly 7fec4e78 and `decisions.json` must record Eric's
+answers to decisions (a) and (b). With it (smoke reads) missing cells are skipped and the
+decisions may be unset, but only for units on smoke seed prefixes: while (a) or (b) is unset, any
+loaded unit with the D2 prefix `d2:` is refused, and every `d2:` unit must come from the pinned
+RUN.
 
 The script evaluates every declared option of decision (a) ("i", "ii", "iii") and of decision (b)
 (the selectable list), prints the verdict of each, then the full tables under the recorded
@@ -61,6 +64,7 @@ import glob
 import json
 import math
 import os
+import re
 import subprocess
 import sys
 import zlib
@@ -93,6 +97,7 @@ OPTIONS_A = ("i", "ii", "iii")
 OPTIONS_B = {"lead": ("lead",), "lead/W": ("lead/W",), "lead/W then lead": ("lead/W", "lead"),
              "F3": ("F3",), "F3 then lead": ("F3", "lead")}
 DECISIONS = os.path.join(HERE, "decisions.json")
+BRIEF = os.path.join(HERE, "brief.md")
 
 
 def cp(k, n, a=0.01):
@@ -135,6 +140,35 @@ def ratio_interval(M, x, sup, kind):
     return float(pt), float(lo), float(hi)
 
 
+def run_pin():
+    """The pinned run commit: the `RUN=` line of brief.md (the brief is committed after the code it
+    pins, so the code cannot carry its own hash)."""
+    with open(BRIEF) as fh:
+        m = re.search(r"^RUN=([0-9a-f]{40})\b", fh.read(), re.M)
+    if not m:
+        raise SystemExit(f"no RUN=<40-hex commit> line in {BRIEF}")
+    return m.group(1)
+
+
+def check_provenance(metas, allow_partial, unset, pin):
+    """Refusals before any D2 reading is printed.
+
+    - While decisions (a) or (b) are unset, refuse whenever any loaded unit carries the D2 seed
+      prefix `d2:`, with or without --allow-partial: partial reads are for smoke seeds only.
+    - Every `d2:` unit, and every unit of a full read, must come from one clean plans commit equal
+      to the pinned RUN (`pin`), at cleverly 7fec4e78, with the seed prefix `d2:`.
+    Smoke units on other prefixes, under --allow-partial, are not checked against the pin."""
+    d2 = [m for m in metas if m[3] == "d2:"]
+    if unset and (d2 or not allow_partial):
+        raise SystemExit("decisions.json does not record Eric's answers to (a) and (b): a read of D2 units "
+                         "(seed prefix 'd2:') is refused, --allow-partial included (plan section 4, 'Candidates')")
+    checked = metas if not allow_partial else d2
+    bad = [m for m in checked if m[2] or not m[1].startswith(CLEVERLY) or m[3] != "d2:" or m[0] != pin]
+    if bad or len({m[0] for m in checked}) > 1:
+        raise SystemExit(f"provenance: units must come from the pinned RUN {pin} (clean), cleverly {CLEVERLY}, "
+                         f"seed prefix 'd2:'; found {sorted(metas)}")
+
+
 def load(d, allow_partial):
     data, metas = {}, set()
     for cell in C.CELLS:
@@ -152,10 +186,6 @@ def load(d, allow_partial):
             metas.add((m["plans_commit"], m["cleverly_commit"], m.get("plans_dirty", False), m["seed_prefix"]))
         keys = [k for k in zs[0].files if k != "meta"]
         data[cell["name"]] = {k: np.concatenate([z[k] for z in zs]) for k in keys}
-    if not allow_partial:
-        bad = [m for m in metas if m[2] or not m[1].startswith(CLEVERLY) or m[3] != "d2:"]
-        if bad or len({m[0] for m in metas}) != 1:
-            raise SystemExit(f"provenance: {sorted(metas)}")
     return data, metas
 
 
@@ -409,7 +439,39 @@ def print_table(per, c, title):
     print(f"pool (D-d): {per[c]['pool_reading']}")
 
 
+MUT_G1_SHARE = 0.5     # plan section 8, G1: a reading supported in at least half its replicates
+
+
+def g1_clauses(lo, hi, clo, chi):
+    """Section 8's G1 failure clauses (both sides of the band) and the coverage-upper-end clause, as
+    the list of clauses that fire; empty when the reading passes G1 with coverage upper end >= 0.935."""
+    out = []
+    if not (np.isfinite(lo) and np.isfinite(hi)):
+        out.append("SE ratio not read")
+    else:
+        if lo < 0.93:
+            out.append("SE ratio lower end < 0.93 (too narrow)")
+        if lo > 1.07:
+            out.append("SE ratio lower end > 1.07 (too wide)")
+        elif lo >= 0.93 and hi > 1.07 and not (1 < lo) and not (lo <= 1 and chi >= 0.95):
+            out.append("SE ratio upper end > 1.07, not conservative, coverage upper end < 0.95")
+    if clo < 0.92:
+        out.append("coverage lower end < 0.92")
+    if chi < 0.935:
+        out.append("coverage upper end < 0.935")
+    return out
+
+
 def mutation_readings(cache):
+    """Each G4 mutation at its witness (declaration, reading 5):
+
+    - supported in at least 95% of replicates: section 8's G1 over all replicates (a withheld
+      replicate does not cover), both sides of the band, and the coverage upper end;
+    - supported in 50% to 95%: the same clauses over the supported replicates (section 8: a reading
+      supported in at least half its replicates is read over them);
+    - below 50%: over the supported replicates, the anti-conservative clauses only (coverage upper
+      end below 0.935, SE-ratio lower end below 0.93, coverage lower end below 0.92).
+    Each line names every clause that fired."""
     out = []
     for mname, fn, wits in RL.MUTATIONS:
         for (cn, est) in wits:
@@ -419,15 +481,19 @@ def mutation_readings(cache):
             if rd.nsup < 2:
                 out.append((mname, cn, est, f"supported {rd.share:.3f}: does not read supported; fires: NO")); continue
             if rd.share >= 0.95:
-                g = rd.g1(); fires = (not g["g1"]) or g["cov_ci"][1] < 0.935
-                txt = (f"supported {rd.share:.3f}; G1 over all: cov {g['cov']:.3f} ({g['cov_ci'][0]:.3f}, "
-                       f"{g['cov_ci'][1]:.3f}), SE ratio {g['ratio']:.3f} ({g['ratio_ci'][0]:.3f}, {g['ratio_ci'][1]:.3f}) "
-                       f"{g['reading']}")
+                g = rd.g1(); where = "G1 over all"
             else:
-                g = rd.r2b(); fires = g["cov_ci"][1] < 0.935 or g["ratio_ci"][0] < 0.93 or g["cov_ci"][0] < 0.92
-                txt = (f"supported {rd.share:.3f} ({rd.nsup}); over supported: cov {g['cov']:.3f} ({g['cov_ci'][0]:.3f}, "
-                       f"{g['cov_ci'][1]:.3f}), SE ratio {g['ratio']:.3f} ({g['ratio_ci'][0]:.3f}, {g['ratio_ci'][1]:.3f})")
-            out.append((mname, cn, est, f"{txt}; fires: {'yes' if fires else 'NO'}"))
+                g = rd.r2b(); where = "G1 over supported" if rd.share >= MUT_G1_SHARE else "over supported"
+            (lo, hi), (clo, chi) = g["ratio_ci"], g["cov_ci"]
+            if rd.share >= MUT_G1_SHARE:
+                fired = g1_clauses(lo, hi, clo, chi)
+            else:
+                fired = [t for t, f in (("coverage upper end < 0.935", chi < 0.935),
+                                        ("SE ratio lower end < 0.93 (too narrow)", lo < 0.93),
+                                        ("coverage lower end < 0.92", clo < 0.92)) if f]
+            txt = (f"supported {rd.share:.3f} ({rd.nsup}); {where}: cov {g['cov']:.3f} ({clo:.3f}, {chi:.3f}), "
+                   f"SE ratio {g['ratio']:.3f} ({lo:.3f}, {hi:.3f})")
+            out.append((mname, cn, est, f"{txt}; fires: {'yes: ' + '; '.join(fired) if fired else 'NO'}"))
     return out
 
 
@@ -456,6 +522,7 @@ def main():
         raise SystemExit("decisions.json does not record Eric's answers to (a) and (b): a full selection is refused "
                          "(plan section 4, 'Candidates')")
     data, metas = load(a.dir, a.allow_partial)
+    check_provenance(metas, a.allow_partial, unset, run_pin())
     head = subprocess.run(["git", "-C", HERE, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
     print(f"plans HEAD now: {head}")
     print(f"recorded (plans commit, cleverly commit, plans dirty, seed prefix): {sorted(metas)}")

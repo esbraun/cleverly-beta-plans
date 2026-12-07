@@ -589,7 +589,8 @@ and the df gate removed at `re+_fewlarge` ATE, `Krho_ik - 1` for `Krho_ik - 2` a
 `ltmle_re+_ltmle5` contrast, the label reading `Tw` (F3's label) at `re_lnorm1_J30` EY1 and EY0, no
 condition at `ltmle_iid_giant0.5` contrast (floor 4), and `sum w` for `sum w^2` at
 `iid_w10_equal100` ATE. Each prints its supported share, coverage and SE ratio over the supported
-replicates, G1's reading, and whether it fires as section 8 defines it. Section 8's powers are
+replicates, G1's reading, whether it fires as section 8 defines it, and which clause fired (both
+sides of G1's band are read; design review 1 of `d2/`, findings 2 and 3). Section 8's powers are
 recomputed from these readings.
 
 **Expected outcome** (section 3's readings; probabilities are exact binomial, with D1's
@@ -617,6 +618,19 @@ uncertainty carried by a Jeffreys posterior where stated).
   differs from today's there, so (D-c) does not apply. If it reads red, the lead fails there and
   D2 says so; no rule is written around it. `re+_fewlarge` ATE reads 1.052 (1.033, 1.072) at
   R = 12,000 (SD about 0.008), red with probability about 0.01 at the pilot's 1.073.
+- The raised R adds power on the raised cells' other readings too. At `ct_geom_J50` ATE about
+  7,400 of 8,000 replicates are supported (a share near 0.93, so 2(b)); at `re_lnorm1_J30` ATE
+  about 14,800 of 16,000, at a share of 0.93 to 0.94, close to the 0.95 switch to 2(a) and G1
+  (which reading applies is fixed by the share D2 measures, and either is declared). At those
+  counts 2(b)'s coverage clause (upper end below 0.935) fails a true coverage of 0.92, 0.925 and
+  0.93 with probability 0.99, 0.79 and 0.20 at 7,400 supported, and 1.00, 0.99 and 0.44 at
+  14,800, where at D1's R it had little power. The D2 smoke reads 0.959 and 0.962 there, so the
+  risk is low; no threshold changes.
+- **The lead's overall pass probability is about 0.2 to 0.35.** `ct_geom_J50` EY0 alone caps it
+  near 0.35 (1 - 0.65); EY1 (about 0.03 to fail) and the `iid_giant0.3` 2(a) margin (0.03 to
+  0.38 to read red) bring it to about 0.2 to 0.35. The D2 smoke reads EY0 and EY1 at 0.925 on 67
+  supported draws. "None passes" is the likelier outcome, and the plan's response to it is
+  declared above and below: the table returns to plan review.
 - `re+_equal100` has no pilot reading. V3 is today's variance there, and at equal masses
   `Krho_ik = J` = 100, so every candidate's interval is today's normal interval: candidates 1 to 7
   read the same. A conservative red goes to (D-c) as today's reading, owned by X151-F6; an
@@ -824,18 +838,25 @@ section 3's readings give the lead; the declaration fixes them from D2.
   R = 1,000) while X151-F5, a blocker, is open.
 - **G4 mutation controls, each must fire.** Each mutation swaps one component and keeps the rest.
   It fires when, on its witness, the mutated rule reads `supported` and the reading fails G1, or
-  its coverage upper bound is below 0.935. The declaration recomputes each power from D2's
-  readings at the witness's R and requires at least 0.90.
+  its coverage upper bound is below 0.935. G1 is read as for a calibration reading: over all
+  replicates (a withheld replicate does not cover) when the witness is `supported` in at least 95%
+  of them, and over its supported replicates when it is `supported` in at least half; either way
+  both sides of the band count, so a mutated reading that is too wide fires as one that is too
+  narrow does. Below half, the supported replicates are read on the anti-conservative clauses only
+  (coverage upper end below 0.935, SE-ratio lower end below 0.93, coverage lower end below 0.92).
+  `d2_select.py` prints which clause fired. This reading of the mutations is declared before D2's
+  first replicate (D2 design review 1, findings 2 and 3); it moves no threshold. The declaration
+  recomputes each power from D2's readings at the witness's R and requires at least 0.90.
 
   | mutation | witness | mutated reading | R | power |
   | --- | --- | --- | --- | --- |
-  | raw `J` for `K` | `ctk` k = 4 of 40, ATE | `supported` (`J` = 40 at equal masses, where the gate moves nothing), coverage 0.895 (D1) | 2,000 | 1.00 at 2,000 (0.87 at 1,000, oracle) |
-  | total for arm mass | `ctk` k = 4 of 40, ATE | `supported` (K0 = 40), coverage 0.895 | 2,000 | as above |
+  | raw `J` for `K` | `ctk` k = 4 of 40, ATE | `supported` (`J` = 40). `Tw` rejects in about 37.5% of ATE draws, so the gate does move the df there. D2 smokes at R = 400 read coverage 0.925 (0.885, 0.955) and 0.900 (0.855, 0.935), SE ratio 1.62 (1.42, 1.84) and 1.56 (1.38, 1.78): the mutation fires on the too-wide side of the band (SE-ratio lower end above 1.07) as well as on coverage. D1's 0.895 had no gate and is not this mutation's reading | 2,000 | set from the coverage clause (its target failure, coverage lower end below 0.92 or upper end below 0.935) at D2's coverage, by the declaration; the too-wide clause is printed, not counted |
+  | total for arm mass | `ctk` k = 4 of 40, ATE | `supported` (K0 = 40); reads as raw `J` | 2,000 | as above |
   | V0 for V3 | fewlarge `re+`, ATE | SE ratio 0.907 (0.891, 0.924) (D1) | 12,000 | 1.00 |
   | the df gate removed | fewlarge `re+`, ATE | `supported`, `t(8.9)`, coverage 0.911 (D1) | 12,000 | 1.00 |
   | `Krho_ik - 1` for `Krho_ik - 2` (rev 4's convention) | `ltmle_re+_ltmle5`, contrast | coverage 0.923, 99% lower end below 0.92 (D1) | 4,000 | from D2 |
   | the label reads `Tw` (F3's) | `re_lnorm1_J30`, EY1 and EY0 | supported share 3%, coverage 0.853 and 0.833, SE ratio 0.746 and 0.692 (pre-D2) | from D2 | coverage clause alone, true 0.85: 0.75 at 4,400, 0.96 at 8,000 |
-  | no condition | giant0.5 LTMLE, floor 4 | `supported`, SE ratio 1.22 | 1,000 | 1.00 |
+  | no condition | giant0.5 LTMLE, floor 4 | `supported` in about 93% (Ktest's fallback arm count rounds below 4 in some draws), so G1 is read over the supported replicates: SE ratio 1.22 (G2 above), 1.23 (1.11, 1.38) and 1.30 (1.16, 1.45) on D2 smokes at R = 400, too wide | 1,000 | 1.00, on the too-wide clause |
   | `sum w` for `sum w^2` | none | weighted-10 at ICC 0.05: coverage 0.947, SE ratio 0.989 | | unit witness only |
 
   With the condition kept, raw `J` no longer fires at giant0.5 (`I` withholds it), and with the gate
