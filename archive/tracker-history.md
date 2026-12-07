@@ -460,6 +460,16 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### X145 (closed 2026-12-07)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 126 | X145 Audit harness, composition fuzzer and support cross-check (adversarial audit, wave 0) | tools merged (#1387, #1389); fuzz run done, observations routed; `rows/X145/progress.md` | none | merge fuzzer hardening; close |
+
+| wave | rows |
+| ---: | --- |
+| 0 | X145 harness, composition fuzzer, support cross-check |
+
 ### X130 (closed 2026-12-04)
 
 | order | row | status | owner | next step |

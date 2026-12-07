@@ -10,6 +10,7 @@ cleverly-tmle PR merged (UTC).
 
 | completed | row | title | cleverly-tmle PRs | files at |
 | --- | --- | --- | --- | --- |
+| 2026-12-07 | X145 | Audit harness, composition fuzzer and support cross-check (adversarial audit, wave 0) | plans #1387, #1389, #1395 | 35c4265 |
 | 2026-12-04 | X130 | Learner-assessment tools: let users judge their chosen nuisance learners on their own data or a semi-synthetic copy (faithful plasmode, a subsampling SE check against the influence-curve SE, prediction drift across subsample sizes (no fitted rate), overfit gap, outcome, density and ratio calibration, learner sensitivity, one summary call); scope in `guide/x129-assessment.md` section 4 | #950, #963, #964, #965, #972, #982, #990, #997, #999 | a284de4 |
 | 2026-12-03 | X135 | Pending R comparator runs of registered records (Eric 2026-12-02: keep the local queue moving): (1) `adaptive-iptw` `drtmle`, nothing to run (registered in `adaptive-iptw-pairing`; the pending label is Fix-7 part E's pointer); (2) `mtp-pricing-censored` `lmtp`; (3) `longitudinal-incremental` `npcausal`; (4) `mediation-static` `medoutcon`. Each runs reference-only on the local queue and never blocks a row | #993 | 1dcc7ae |
 | 2026-12-03 | X139 | Cox hazard learner and continuous-time survival engines at 1M rows (scaling review 2026-12-03) | #992, #994 | a6e87fa |
