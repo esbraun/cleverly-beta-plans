@@ -1,1 +1,1 @@
-{"cell_id": "X146-R2-glm", "route": "../../rows/X146/probes/scale_routes.py:build", "data": {"family": "point", "n": 100000, "p": 300, "outcome": "binary"}, "learner": "L0", "repeats": 3, "route_options": {"learner": "glm"}, "wall_budget_s": 10800}
+{"cell_id": "X146-R2-glm", "route": "../../rows/X146/probes/scale_routes.py:build", "data": {"family": "point", "n": 100000, "p": 300, "outcome": "binary"}, "learner": "L0", "repeats": 1, "route_options": {"learner": "glm"}, "wall_budget_s": 10800}
