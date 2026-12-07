@@ -109,8 +109,9 @@ tolerance changes. Nothing is refused that was accepted.
   R + 1 base node designs and one gathered training block when cross-fitted; on one fold the
   training rows and one whole stack at a time), adjusts `pooled_bytes` to match, and models the
   single-fold path separately if one constant cannot fit both (F6's calibration has 9
-  single-fold cells of 55). It reruns X168's calibration on the final code (`rows/X168/fixes/
-  F6/cal/grid.py OUT fit check`, then `fit.py OUT`), copies `cells.jsonl`, `constants.json` and
+  single-fold cells of 55). It reruns X168's calibration on the final code with this row's copy of the grid,
+  which adds sets where 99% of units stay at risk (`rows/X137/cal/grid_x137.py OUT fit check atrisk
+  atrisk_check`), and fits it with `rows/X137/cal/fit5.py OUT` (implementation review 4), copies `cells.jsonl`, `constants.json` and
   `fit.out`, and updates the pinned counts in `tests/unit/test_longitudinal_memory_guard_pooled.py`.
   The check runs both ways: no calibration cell may be under-predicted, and the ratio of peak to
   prediction is recorded for every pooled and node-wise guard cell before and after. Where B and

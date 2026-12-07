@@ -9,3 +9,13 @@
 | cell | status | n | p | learner | wall s | learner s | overhead s | peak GB | peak above data, designs | fits counted | planned |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | build-R1 | completed | 100000 | 100 | L1 | 1794.7 | 1656.7 | 136.0 | 1.88 | 17.63 | 400 | 400 |
+
+## default-im (1 cells finished, 2026-12-07T06:54:14Z)
+| cell | status | n | p | learner | wall s | learner s | overhead s | peak GB | peak above data, designs | fits counted | planned |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| build-default | timed_out | 100000 | 100 | default | - | - | - | 1.24 | - | None | None |
+
+## threads-im (1 cells finished, 2026-12-07T07:54:05Z)
+| cell | status | n | p | learner | wall s | learner s | overhead s | peak GB | peak above data, designs | fits counted | planned |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| build-R1-tl4 | completed | 100000 | 100 | L1 | - | - | - | 1.44 | - | 1200 | 1200 |

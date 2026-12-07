@@ -2,16 +2,16 @@
 
 ## Current state
 
-- State (2026-12-07 03:40 UTC): Fix-21 (thread "Fix continuous-time censoring fit window", plans branch `claude/project-thread-u176r5`, code bec76ed1) makes the continuous-time engines fit every nuisance on the window up to the last target time (censoring strictly short of it) and adds `last` to the censored PIT. Every X131 study of a continuous-time fit moves, so all three parts now build on bec76ed1 and merge after Fix-21.
-  - Part A redesign (this row owns it; Fix-21 plan-review finding 1): cleverly-tmle `claude/x131a-window` f437db05. Switch knots moved inside the window (each halves its proportional base law's occurrences before t80: event knot 0.533 / 0.447 with Cc, censoring knot 0.546 / 0.440), switch search on windowed limit fits with `last` (NPH 0.7, NPHc 1.1, CW 1.1, CWc 1.2; log in the commit's switch json), target times and shares recomputed, fit and oracle readings pass `last`. Design test 60 pass; the registry test fails until the rerun (record stale). Opus design review running. Then: declared rerun (about 15 CPU-hours, cloud runners), registration with new scope sentences in `_interpretation.py` `_CENSORED_PIT_READINGS`.
-  - Part B: the pre-fix declared run finished (result 5ecd9043 on `claude/x131b-declared`, all 19 gates pass, primary coverage 0.944); Fix-21 lists it for rerun, so it is a pilot only. `claude/x131b-on21` 8e0cbde2 merges bec76ed1 and passes `last` to the local test (`contributions`, `local_reading`, `_local_reading`, study oracle and fit paths; witness reads its curves to the fit's own grid end; new unit test). Part B reuses Part A's NPH and CW laws, so it rebases on `claude/x131a-window`, then re-checks P0 sizes and reruns (about 39 CPU-hours).
-  - Part C: `claude/x131c-on21` 1fe736f4 merges bec76ed1 into `claude/x131c` (the censoring clock fires only short of the last time). P0 in this thread's container (`/tmp/claude-0/x131c/p0run`): discrete-time selections done (LD-h 0.4, LD-c -0.5, LDq-h 0.6, LDq-c -0.4, LC 1.0; PRIMARY 200 and LO1 3,000 done); continuous-time cells rerunning on the fixed code (pre-fix chunks in `archive-prefix21/`). Then commit P0 and EFFECTS, declaration, brief, runners (about 40 CPU-hours).
+- State (2026-12-07, updated after Part C declared): Fix-21 (thread "Fix continuous-time censoring fit window", code bec76ed1) fits the continuous-time nuisances on the window up to the last target time; every continuous-time X131 study moved, so all three parts build on it and merge after Fix-21.
+  - Part A second rerun DONE: result 400b5dce on cleverly-tmle `claude/x131a-window` (runner report: no red or defect-suspect gates; primary bias -0.00104, coverage 0.947, SE ratio 0.990). Registered on the branch at 09f2c813: O1-O3 reproduced all 27,000 per-draw records exactly; reading sentences, study page, reference, validation grid updated; registry, design and method-evidence tests, docs_impact (against bec76ed1) and sphinx -W pass. PR body `pr-body-a-window.md`. Next: open the PR once Fix-21 is on main.
+  - Part B rerun RUNNING: brief `brief-b-rerun.md`, pin ef741538 on `claude/x131b-rerun` (built on Part A's branch), two runners, checkpoints `claude/x131b-rerun-ckpt`. Then: register (O1-O3, M1 must reproduce), PR.
+  - Part C DECLARED: pin b07f56f7 on `claude/x131c-declared`; brief `brief-c-declared.md` (three cloud runners, 50,000 keys, about 58 CPU-h, checkpoints `claude/x131c-declared-ckpt`); design check `study-C-window-check.md` remediated (oracle cells at 6,000, drift cells at n 4000/8000, primary on 1,000 P0 keys). Waiting for runners.
 - Thread: "Resume X131 Parts B and C" (cmsg_013CscbJrJhves7imeu355zqMXWbTALDQx337NB4mEGL5p).
-- Branches: plans `claude/project-thread-a3gr5k`; cleverly-tmle `claude/x131a-window`, `claude/x131b-on21`, `claude/x131c-on21` (plus pre-fix `claude/x131b-declared`, `claude/x131c`, `claude/ct-window-patch`).
-- Open PRs: none.
-- Running jobs: Part C P0 (this container).
-- Open decisions: Eric's answer to Fix-21's merge-order card (code first with moved verdicts marked rerun pending, or not).
-- Next step: Part A review remediation and rerun brief; Part B rebase on Part A; Part C P0 summary and declaration. Run local tests with `OMP_NUM_THREADS=1`.
+- Branches: plans `claude/project-thread-a3gr5k`; cleverly-tmle `claude/x131a-window`, `claude/x131b-on21` (pinned as `claude/x131b-rerun`), `claude/x131c-on21`; old: `claude/x131b-declared`, `claude/x131c`, `claude/ct-window-patch`.
+- Open PRs: plans #1414 (briefs and reviews).
+- Running jobs: Part B runners (two) and Part C runners (three, started 07:28 UTC), cloud.
+- Open decisions: Eric's answer to Fix-21's merge-order card.
+- Next step: open Part A's PR after Fix-21 merges; register B and C as their runners report.
 
 ## Log
 
@@ -86,3 +86,6 @@ One dated entry per step, newest last.
 - 2026-12-06: Part C plan review 3 (`plan-C-review-3.md`: amend then implement; 0 blockers, 2 majors, 5 minors, 8 nits; the rev 3 per-step design checked at 0.050 size and 1.000 power); all adopted in rev 4; plan loop closed.
 - 2026-12-07: Part C implemented on cleverly-tmle `claude/x131c` (5 commits from 4e179ed7): path intervals, unit-sum Wald, per-step split test; longitudinal and continuous-time clocks; `censored_pit` and `local_calibration` return dicts keyed by clock on every family. Implementation review started.
 - 2026-12-07: Fix-21 found the continuous-time engines fit nuisances past the last target time; all three parts move to its code (bec76ed1). Part B's pre-fix declared run (all gates pass) kept as a pilot. Part A redesign: knots inside the window, sizes re-searched (f437db05). Part C P0 continuous-time cells rerun on the fixed code.
+- 2026-12-07: Part A second rerun designed, reviewed, pinned (8e4cda89) and running. Part B P0 rerun on windowed fits (same sizes), design check, pinned (ef741538) and running. Part C P0 finished on windowed fits; drift cells moved to larger n; CO2 alarm diagnosed as the oracle draw.
+- 2026-12-07: Part A second rerun merged by its runner (400b5dce, all gates pass). Part C declared at b07f56f7 (`claude/x131c-declared`) after the post-window design check (`study-C-window-check.md`); brief `brief-c-declared.md` for three cloud runners.
+- 2026-12-07: Part A registered on `claude/x131a-window` (09f2c813); Part C's three runners started (same lock versions).

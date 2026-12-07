@@ -1,0 +1,1 @@
+{"cell_id": "X146-R1-lgbm", "route": "../../rows/X138/X146-scale/scale_routes.py:build", "data": {"family": "point", "n": 100000, "p": 100, "outcome": "binary"}, "learner": "L1", "repeats": 3, "route_options": {"learner": "lgbm"}, "wall_budget_s": 18000}
