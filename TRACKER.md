@@ -70,7 +70,6 @@ rule holds: no margin, law, budget or cell changes to pass a test.
 | 10 | X172-F10 | major: NCO in the adjustment set prints a rounding-error z (`findings/X172-F10.md`). Owner: X172 | refusal merged | none |
 | 10b | X172-F11 | major: a refute checkpoint keys a frame or series argument by its repr, so a resume can load another request's draws (`findings/X172-F11.md`). Owner: X172 | value-digest key merged with a regression test | none |
 | 11 | X148-F7 | major: clustered fold-evaluated `covariance()`/`contrast()` disagree with the reported variance (`findings/X148-F7.md`). Owner: X148 | #1025 merged | none |
-| 11b | X181-F4 | major: `balance()` on a fit over time takes 162 s and +3.4 GB at R0, all in `covariate_balance` over time (`findings/X181-F4.md`). Owner: X143 (scope chokepoint); X177 owns the module | X143's exact balance-over-time fix merged, R0 cell under 30 s and 1 GB | none |
 
 Not scheduled as fix work: owners whose reading finds no defect and whose interval errs wide or
 already reads experimental or refused. They close only when their study regenerates for another
