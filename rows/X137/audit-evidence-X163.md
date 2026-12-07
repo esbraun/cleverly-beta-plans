@@ -34,9 +34,40 @@ bytes (125 MB at R0).
 - Growth: n exponent 1.09 at the largest rung (line 1.3); p exponent 0.88 (line 1.5).
 - `planned_fits` equals the counted fits in every cell (200).
 
-No threshold is crossed; nothing is filed as a scale finding. The CatBoost cells (R1, R2,
-threads, default) run under the runner brief `rows/X163/brief-scale-L1.md`; this file gains
-their table when they land.
+No threshold is crossed by the L0 cells.
+
+## CatBoost (L1) and default cells
+
+Run under `rows/X163/brief-scale-L1.md` at cleverly-tmle `b90d68cc`, 4 cloud cores, BLAS at one
+thread, CatBoost 500 iterations, none loaded. Records in `rows/X163/scale/ladder-A/` and
+`ladder-B/`. Warm medians of 3 repeats, except R2 (its 45-minute cold fit passed the 30-minute
+warm limit, so one cold fit) and default (stopped at the 5 h budget). Memory is RSS, and PSS over
+the process tree for `n_jobs=4`; GB is 10^9 bytes.
+
+| cell | setting | status | wall s | learner s | overhead s | peak GB | above data, designs | fits / planned |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| R1 | `n_jobs=1`, CatBoost 4 threads | completed | 1306.5 | 1246.6 | 60.3 | 1.67 | 8.3 | 200 / 200 |
+| R1 tl4 | R1 under `thread_limit(4)` | completed | 1328.3 | 1263.6 | 64.8 | 1.67 | 8.4 | 200 / 200 |
+| R1 jobs4 | `n_jobs=4`, CatBoost 1 thread | completed | 1309.9 | 1288.1 | 21.7 | 3.36 | 21.8 | 200 / 200 |
+| R2 (p = 300) | as R1 | completed (cold) | 2699.3 | 2615.2 | 84.1 | 3.23 | 8.2 | 200 / 200 |
+| default | default `SuperLearner` everywhere | timed out at 18,000 s | - | - | - | 1.38 | - | - |
+
+Against the plan's thresholds:
+
+- Overhead: 60 s at R1 and 84 s at R2, far under max(2 min, 0.5 x 1,247 s). The R1 overhead is
+  R0's 42 s plus 18 s, so the library adds little time around CatBoost.
+- Threads: `thread_limit(4)` changes nothing (CatBoost already ran on 4 threads), and `n_jobs=4`
+  with one-thread CatBoost gives the same wall time as one fit on 4 threads: no oversubscription,
+  and no gain.
+- Memory: R1 (8.3 designs), R1 tl4 (8.4) and R2 (8.2) cross the 8-copy line by 2% to 5%; 5.8
+  designs are the library's copies (L0 above), the rest CatBoost's pool and model. `n_jobs=4`
+  crosses both the 8-copy line (21.8) and the 3 GB line at R1 (3.36 GB). Filed as
+  [X163-F9](../../external-review/library-audit-2026-12-06/findings/X163-F9.md), major, owner
+  X137 (serial; chokepoint 1 above) with X136 (`n_jobs`, as X150-F8).
+- Usability of defaults: with CatBoost the route is usable (22 min at R1). With its default
+  learners it is unusable (no fit within 5 h), and nothing states the cost before the fit runs:
+  [X163-F10](../../external-review/library-audit-2026-12-06/findings/X163-F10.md), major, owner
+  X138.
 
 ## Where the overhead goes (profile of R0, one cold fit, 55.6 s under cProfile)
 
