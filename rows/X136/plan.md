@@ -334,25 +334,36 @@ Why each copy exists:
 
 ### 11.2 Code
 
-- **B1.1 `fingerprint_array` streams.** Same digest, byte for byte: shape and dtype as now; for a
-  numeric, boolean or datetime array (`dtype.kind in "biufcmM"`), a C-contiguous array is hashed
-  through `memoryview` (no copy), and any other layout is hashed in blocks of rows
-  (`np.ascontiguousarray(values[i:i + b])`, `b` set so a block is about 8 MB). The concatenated
-  block bytes are exactly the C-order bytes `values.tobytes()` gives, so every cache key, study
-  provenance hash and saved fingerprint is unchanged. Other kinds (strings, objects; only small
-  label arrays reach here) keep `tobytes()`. 0-d arrays and arrays with a zero-length axis take
-  the old path.
-- **B1.2 Covariates built once, in their final layout.** `_encode_covariates` allocates one
-  `np.empty((n, width), order="F")` and writes the numeric columns (one `column_array` at a time)
-  and each indicator block into it, in the order and names it produces today.
-  `check_covariates` gains a keyword `owned: bool = False`; when `owned` is true, nothing is
-  dropped and the matrix is already Fortran-contiguous float, it returns the matrix itself.
-  Otherwise it returns `matrix[:, keep]` as today. Only `_encode_covariates`' caller passes
-  `owned=True`, so an array a user passes in is still copied (no aliasing: a user who later
-  writes to their array does not change the data). The result is the same values in the same
-  Fortran layout as today, so every learner sees identical bytes.
+- **B1.1 `fingerprint_array` streams.** Same digest, byte for byte (review 5, finding 1): start
+  from `np.asarray`; shape and dtype strings as now; a 0-d array or a non-numeric kind (strings,
+  objects; only small label arrays reach here) keeps the old `ascontiguousarray(...).tobytes()`
+  path (0-d becomes shape `(1,)` there, which is in the digest). Otherwise a C-contiguous array is
+  hashed as `values.reshape(-1).view(np.uint8)` (no copy; this also takes datetime and timedelta,
+  which `memoryview` refuses), and any other layout in blocks of `_DIGEST_BLOCK_BYTES` (8 MB) of
+  rows, each `np.ascontiguousarray(values[i:i + b]).reshape(-1).view(np.uint8)`. The block bytes
+  concatenate to exactly the C-order bytes, so every cache key, study provenance hash and saved
+  fingerprint is unchanged. Both `fingerprint_array` and `data_fingerprint` docstrings state the
+  C-order-bytes invariant. Callers gaining: `provenance.record` (covariates digested twice, by
+  `data_fingerprint` and `design_fingerprint`), `study.py:7344`, `_simulated_confounding_fixed.py`.
+- **B1.2 Covariates built once, in their final layout.** `_encode_covariates` gains
+  `order: Literal["C", "F"] = "C"`; only `CausalData.from_frame` passes `"F"` (review 5, finding
+  3: `mediation_data.py:130` and `two_phase.py:898` keep C, since C against F changes BLAS
+  rounding in learners and those designs reach learners whole). It works in two passes (finding
+  5): pass one reads every column's kind and levels, raises the refusals and the name-collision
+  error in main's order and fixes the output width; pass two allocates once, through a helper
+  `_allocate(n, width, order)` that tests patch to return a NaN-filled buffer (finding 4, the
+  witness that every cell is written), and writes each numeric column (one `column_array` at a
+  time) and each indicator block in place. `check_covariates` gains `owned: bool = False`, passed
+  through `CausalData._build` (`causal_data.py:1018`) only from `from_frame`, never from
+  `from_arrays` (finding 6). When `owned` is true, nothing is dropped and the matrix is
+  Fortran-contiguous float, it returns the matrix itself; otherwise `matrix[:, keep]` as today. A
+  user's array is still copied. The finiteness check reuses the constant check's column min and
+  max (a column with a NaN or infinity has a non-finite min or max), so `~np.isfinite(matrix)`'s
+  n x p boolean goes (finding 7), with the same error text and column order; the constant check
+  then runs on the finite matrix as today. The result is the same values in the same Fortran
+  layout as today on the frame route, and the same C layout on the other two callers.
 
-Expected: the study's construction peak from 2.13 to about 1.05 designs, and the fit's peak at
+Expected: the study's construction peak from 2.13 to about 1.0 designs (main has two 2-design moments, the `hstack` and `matrix[:, keep]`), and the fit's peak at
 `n_jobs=1` from 2.03 to about 0.95 (the training gather), on this cell. Every route that builds
 `CausalData` from a frame gains the first; every fit that records provenance gains the second
 (longitudinal and survival fingerprints go through the same function).
@@ -360,29 +371,32 @@ Expected: the study's construction peak from 2.13 to about 1.05 designs, and the
 ### 11.3 Tests (new `tests/unit/test_copy_free_construction.py`, library tier)
 
 - Digest equality: `fingerprint_array` against a reference copy of the old implementation (kept
-  in the test) on C, F, sliced (non-contiguous), 1-D, 0-d, empty, boolean, int, datetime and
-  string arrays, several arrays and `None` in one call, and a block boundary that falls mid-array
-  (a size just above and below one block). A mutation witness: hashing the F array's bytes in
-  Fortran order must give a different digest (so the test can see a layout slip).
+  in the test) on C, F, sliced, 1-D, 0-d, empty, boolean, int, big-endian, datetime, timedelta and
+  string arrays, several arrays and `None` in one call, at the real block size and with
+  `_DIGEST_BLOCK_BYTES` patched small so blocks fall mid-array. Golden hex digests computed on
+  main for an F array, a strided view, a big-endian array, a datetime array and a multi-block
+  array, hard-coded (finding 8), so a layout or byte-order slip fails without the reference.
 - Copy bound: tracemalloc peak of `fingerprint_array` on a 20,000 x 300 Fortran array stays below
-  0.1 of its size (main reads 2.0).
+  `_DIGEST_BLOCK_BYTES + 1 MB` (main reads 2 x 48 MB) (finding 2).
 - Construction: on a frame with numeric, boolean and categorical columns (one constant, one
-  duplicated, and a version with neither), `CausalData`'s covariates, names, encodings, dropped
-  names and twins equal main's (values `array_equal` with signed zeros compared by bytes, and
-  `flags.f_contiguous` true); the construction peak stays under 1.3 designs on a 20,000 x 300
-  frame with nothing dropped (main reads about 2.1).
-- No aliasing: `check_covariates` on a user float array (C and F) returns a new array; writing to
-  the input afterwards leaves the result unchanged.
-- The existing provenance and serialization tests (`test_provenance*.py`,
-  `test_serialization.py`), `test_causal_data*.py` and `test_validate*.py` run unchanged.
+  duplicated, a constant categorical, and a version with none of them), `CausalData`'s
+  covariates, names, encodings, dropped names and twins equal main's (bytes compared, so signed
+  zeros count) with `flags.f_contiguous` true; the same run with `_allocate` patched to a
+  NaN-filled buffer gives the same bytes; `_encode_covariates`' other two callers still get C
+  order; non-finite refusals give main's message and column list; the construction peak stays
+  under 1.3 designs on a 20,000 x 300 frame with nothing dropped (main reads about 2.1).
+- No aliasing: extend `test_stored_covariates_do_not_follow_the_callers_array` to C and F float
+  input through `from_arrays`.
+- The existing provenance and serialization tests, `test_causal_data*.py` and
+  `test_validate*.py` run unchanged. The new module is library tier (`every`).
 
 ### 11.4 Studies, docs
 
 No study moves: every digest and every covariate byte is unchanged, so results, cache keys and
-recorded provenance are bit for bit main's ("Study moved: none"). Docs: the
-`run-time-and-memory.md` memory paragraph names the per-fit peak where it states one; the
-architecture invariant that `fingerprint_array` digests the C-order bytes is stated in its
-docstring. The harness reading on section 1's R0 cell (L0, `n_jobs=1`) before and after goes in
+recorded provenance are bit for bit main's ("Study moved: none"); only Python changes, so no
+`provenance-revisions.md` row. Docs: `run-time-and-memory.md` states no per-fit peak, so it is
+waived with that reason; the C-order-bytes invariant lives in the two docstrings. The PR body
+gives traced numpy memory (not RSS) before and after. The harness reading on section 1's R0 cell (L0, `n_jobs=1`) before and after goes in
 the PR body.
 
 ### 11.5 Carried to B2: LTMLE fold jobs (X163-F9), first reading
