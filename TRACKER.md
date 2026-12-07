@@ -181,6 +181,7 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 162 | X181 Plots: diagnostic displays (adversarial audit, wave 2) | approved 2026-12-06; scope `rows/X181/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 163 | X182 Catalog, support-label and docs cross-check (adversarial audit, wave 1) | approved 2026-12-06; scope `rows/X182/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 164 | X183 Shipped datasets and their truths (adversarial audit, wave 4) | approved 2026-12-06; scope `rows/X183/scope.md` | none | claim in wave order; read the plan, then promises.md |
+| 165 | RELEASE-0.2.11 PyPI release once all audit work is finished (Eric, 2026-12-07) | planned, gate not met; `rows/RELEASE-0.2.11/plan.md` | cloud thread "Plan release after audit work" | keep the gate status current; cut when it holds |
 
 ## Study queue
 
@@ -196,7 +197,7 @@ Statuses were checked on the local machine on 2026-11-28 (read only). Every othe
 
 ## IDs
 
-Next free: **X184**, **F44**, **Fix-21**, queue **69**, row order **165**. Take the next one and bump
+Next free: **X184**, **F44**, **Fix-21**, queue **69**, row order **166**. Take the next one and bump
 this line in the same plans PR.
 
 ## Log
@@ -242,3 +243,4 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-12-06 20:xx: adversarial library audit planned (thread "Plan adversarial library audit rows", Eric 19:59Z): IDs X145 to X183 and row order 126 to 164 reserved (plan rev 8 after reviews 1 to 8); plan in `external-review/library-audit-2026-12-06/`; rows join Open rows after Eric approves the roster.
 - 2026-12-06 21:5x: Eric approved the audit roster ("Approve, audits first"); X145 to X183 open as rows 126 to 164 with `rows/<ID>/scope.md`; X136 to X143 next steps point at the audit's evidence.
 - 2026-12-07 03:xx: X136 claimed; Part A (X150-F8) plan rev 1.
+- 2026-12-07 04:4x: RELEASE-0.2.11 opened as row 165 (thread "Plan release after audit work", Eric 04:19Z): next PyPI release after every audit row and its blocker and major fixes have merged; plan rev 1.
