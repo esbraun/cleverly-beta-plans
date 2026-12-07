@@ -2,34 +2,31 @@
 
 ## Current state
 
-- State: three label fixes in flight on cleverly-tmle.
-  - X182-F5 (g_bounds truncation, blocker): PR #1010 on `claude/project-thread-luuit9`, reviewed;
-    CI rerunning after two test fixes (planned-fits parity counted the condition builder as a
-    deferred refusal; the G65 held fixture fits at (0.01, 0.9), narrower than its study's
-    (0.01, 1.0)) and a band fix (each condition stated once in a band's reason).
-  - X182-F7 (nuisance_bound floor): branch `claude/x182-f7` (builds on F5), implementation
-    reviewed (no blockers), targeted batches pass (6,750 and 3,674). PR after #1010 merges.
-  - X150-F6 (unsolved score equation reads experimental), taken from X150 on 2026-12-06: plan rev 2
-    in rows/X182/fixes/F6-X150/ after review 1; implementation on `claude/x182-f6` (builds on
-    F7), 11 new tests pass, targeted batch running. Needs its implementation review, then PR
-    after F7.
-- Branches: plans `claude/project-thread-luuit9`; cleverly-tmle `claude/project-thread-luuit9`
-  (#1010), `claude/x182-f7`, `claude/x182-f6`.
-- Open PRs: cleverly-tmle #1010. No plans PR yet (open one with the row's plans commits when F5
-  merges).
+- State (2026-12-07 10:15 UTC): label fixes in flight on cleverly-tmle.
+  - X182-F5 (g_bounds truncation, blocker): #1010 on `claude/project-thread-luuit9`, reviewed;
+    CI rerunning after a HEAVY entry for an unrelated study's memory check (1 MiB over). Merge
+    when green. Do not reset that branch after the merge while X159's #1027 is based on it.
+  - X151-F12 (two-phase user weights key as unweighted, blocker): #1023 on `claude/x151-f12`,
+    reviewed; CI running.
+  - X182-F9 (CDE reason names missing data): #1029 on `claude/x182-f9`; implementation review
+    running.
+  - X182-F7 (nuisance_bound floor): branch `claude/x182-f7` (builds on F5), reviewed. PR after
+    #1010 merges.
+  - X150-F6 (unsolved score equation reads experimental): `claude/x182-f6` (builds on F7),
+    reviewed. PR after F7.
+- Coordination: X158-F1 (`claude/x158-f1`) edits only the T16 block of `_support_rows.py` and
+  SHORTFALLS; X159-F1 (#1027) edits EP paths only and is based on #1010. Whichever lands second
+  takes main in.
+- Probe p03 now counts only cells that measured coverage, and has an opt-in row-cell filter
+  (`P03_OWN_CELLS=1`). It is still a study-level check: X158-F1 showed a row whose own cells
+  never measured its interval passing on another design's cells. A row-level version needs
+  p01's cell resolution; it is in the minors batch.
 - Running jobs: none outside this thread.
 - Open decisions: none.
-- Inbox: X151-F12 (blocker: a two-phase or case-control fit with user weights keys as unweighted
-  and reads supported) taken from X151 on 2026-12-07, after #1010 merges; finding and repro on
-  plans branch claude/project-thread-04a0pn; change its fix-table owner to X182 when started.
-  X182-F8 (in-sample clustered label not monotone at 40 clusters, from X151) filed
-  2026-12-07; triage after the label fixes. The in-sample case-control item from X145 is the B2 in-sample adaptive shortfall (not a
-  wrong label); add a record note in the minors batch. The dose-curve support classification
-  record (X145, confirmed by X148 on 2026-12-06) is X182's with X158.
-- Next step: merge #1010 when green; restart the branch from main for F7, PR, merge; then F6
-  review, PR, merge; then the minors batch (F2 citations, F4, kinds_of / T_REFERENCE_SLUGS,
-  p03 docstring, record note), the dose-curve record, the refusal-table cross-check against
-  X145's output, and A7 with a longer generator.
+- Next: merge #1010, #1023, #1029 when green; open F7, then F6; then X182-F8 triage, the
+  dose-curve support record (with X158), the minors batch (F2 citations, F4,
+  kinds_of/T_REFERENCE_SLUGS, row-level p03, in-sample B2 record note), refusal-table cross-check
+  against X145, A7 horizons.
 
 ## Log
 
