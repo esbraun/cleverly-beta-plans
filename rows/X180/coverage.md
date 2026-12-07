@@ -15,7 +15,7 @@ with the reason. Checks are exact unless marked. Probes are in `probes/` (see it
 | item | verdict |
 | --- | --- |
 | forest draws the result's own psi and interval (exact) | pass: p13, 800 drawn points and intervals across every matrix family forest draws, 0 differ from `to_frame` |
-| curve draws the result's own values and bands (exact) | pass: p14, 724 drawn values over 66 families; unmatched values are the effect-curve grid (evaluated from the fit's own coefficients), panel row positions, and simultaneous-band limits, which p14b matches to `simultaneous.to_frame()` |
+| curve draws the result's own values and bands (exact) | pass: findings review 1 matched every point to its time, level, scale and regimen (risk, survival, RMST and RMTL by hand, difference sign, two-cause continuous-time panels, effect curves with `by=` and `at=`, dose-response); p14, 724 drawn values over 66 families; unmatched values are the effect-curve grid (evaluated from the fit's own coefficients), panel row positions, and simultaneous-band limits, which p14b matches to `simultaneous.to_frame()` |
 | no silent refit (exact) | pass: p01 and p07, a counting wrapper on every learner class the fits use records 0 fits during 295 plot calls on 100 families and every sensitivity and confounding plot |
 | known-truth, oracle, TMLE against one-step, Monte Carlo smoke | not applicable: plots compute no estimate; `truth=` drawing is checked under C3 |
 | path agreement: `result.plot()` against the named function | pass: p01, the shortcut gives the same outcome as `forest` or `curve` on every family |
@@ -33,6 +33,9 @@ with the reason. Checks are exact unless marked. Probes are in `probes/` (see it
 | string arm labels on a per-level curve | pass: `levels=` required and pinned in `test_plotting_curves.py` |
 | single-value and unsorted sensitivity grids, a 2 x 2 and a 200 x 200 contour, a one-level simulated grid | pass: p07 |
 | zipper with 12, 1,000, 10,000 replications | pass: p08 |
+| `cause=` on a one-event fit | X180-F5 |
+| `truth=` on the survival view | X180-F6 |
+| options of a fit over time on a curve without one; unknown `labels=` keys | X180-F7 (nit) |
 
 ## C4 Errors and refusals
 
