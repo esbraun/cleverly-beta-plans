@@ -1,6 +1,6 @@
 # X141 plan, part 1: adaptive TMLE at wide dictionaries
 
-Rev 8, 2026-12-07
+Rev 9, 2026-12-07
 
 Part 1 of X141 covers chokepoint 1 of `scope.md` (adaptive TMLE's working dictionary) and the
 audit findings handed to this row: X154-F1 (blocker, memory), X154-F2 (major, time) and X154-F3
@@ -257,13 +257,15 @@ before the pure-Python coordinate descent ran 176 s; the bcf54f01 solver did not
 - At C2 widths the hand-over to Newton is routine: feature-sign enters one column per step,
   so a penalty where more than 64 columns enter goes to Newton. One call costs at most
   `60 x 51` factorizations of a block of at most the support's size, on one BLAS thread (a
-  warm call at q = 10,000 took 6.3 s). C2 records Newton's share of each cell's wall.
+  warm call at q = 10,000 took 6.3 s), plus the last resort's least-squares solves (one at the
+  support and one per column on its near-null direction). C2 records Newton's share of each
+  cell's wall and the count of last-resort calls.
 
 Measured (`solver-plan-fable.md`, section 6): the stalled problem in 0.24 s through `_lasso`
 (KKT `1.1e-13` against slack `4.2e-13`); the n = 500, p = 14 fit in 65 s, killed at 590 s with
 one of ten selections done before; the n = 1,500, p = 6 fit bit-identical (feature-sign never
 reaches the cap there). The fallback's buffers (`gram[:, J]`, the shifted block and its factor,
-at most `3 q^2`, measured 2.0 to 2.7 `q^2`, the last resort included) fall inside the lasso
+at most `3 q^2`, measured 2.0 to 2.8 `q^2`, the last resort included) fall inside the lasso
 phase's `5 q^2` of section 3.
 
 With more columns than rows the solution need not be unique (Tibshirani 2013, Lemma 1): the fit
@@ -474,7 +476,10 @@ norm-relative (`||A - B||_F / ||B||_F`); review 1 measured an entrywise relative
     the existing near-duplicate and dependent-direction tests retargeted to `_newton`; with
     `_refine` and `_support_solution` both off, Newton misses the slack on the witness (they are
     load-bearing); a memory witness: a near-duplicate pair at q = 300 sends `_newton` to its
-    last resort, and its tracemalloc peak stays within `3 q^2`.
+    last resort, and its tracemalloc peak stays within `4 q^2` (the lasso share less `G`; a full
+    SVD reads about 8); `Selection.inexact` and `worst` are zero on clean data and positive when
+    `_lasso`'s solutions are nudged by `1e-10` relative; a `LinAlgError` from the shifted
+    factor ends the outer step without raising.
 14. **TSQR factor shape.** `_arm_factors` on 3,000 rows returns `q x q` factors.
 
 Shared tests whose entries change, noted in the PR body: `test_atmle_refusals.py:381` (adaptive
