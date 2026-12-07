@@ -141,7 +141,7 @@ large-call switch, about 700 s.
   of `contrast.rest` (K >= 3, ATT or ATC); (d) the ATE weight on the unclipped score (binding
   clip); (e) arm 0's sums taken as precomputed column sums of `M_0` minus the arm-1 GEMM (the
   ATT empty-arm witness; the PR records that this mutation was run and turns the NaN finite on
-  at least one witness seed; the test asserts NaN on every seed.) A zero clip
+  at least one witness seed; the test asserts NaN on every seed). A zero clip
   is refused by the new `ValueError` (its own witness).
 - Memory: test (h), the 200k-row peak under 256 + 64 MB, is kept, and a three- or five-arm ATE
   case where `M` dominates is added.
