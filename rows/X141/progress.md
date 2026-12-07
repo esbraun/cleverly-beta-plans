@@ -2,15 +2,22 @@
 
 ## Current state
 
-- State: scope written (`scope.md`) from the 2026-12-03 scaling review; assessment and plan not started.
-- Branches: none.
+- State: claimed 2026-12-07 by thread "Cut adaptive TMLE memory (X141)". Part 1 (adaptive TMLE:
+  X154-F1 blocker, X154-F2, X154-F3, and the up-front byte guard, which X154 handed over) is being
+  planned. Parts 2 (Riesz direct representer) and 3 (blip kron design) wait for the X155, X159 and
+  X165 audit evidence.
+- Branches: plans `claude/project-thread-dy0om6`; cleverly-tmle `claude/project-thread-dy0om6`
+  (no commits yet).
 - Open PRs: none.
 - Running jobs: none.
 - Open decisions: none.
-- Next step: assess the chokepoints in `scope.md`, then the comparison plan.
+- Next step: write `plan.md` (part 1 comparison plan), then the plan review.
+- Audit evidence: X154's `audit-evidence-X154.md` and findings X154-F1/F2/F3 (plans branch
+  `claude/project-thread-0lvstd` until X154's plans PR merges).
 
 ## Log
 
 One dated entry per step, newest last.
 
 - 2026-12-03: row opened by the scaling review thread; `scope.md` written.
+- 2026-12-07: claimed; X154 handed over the byte guard (X154-F1), F2 and F3.
