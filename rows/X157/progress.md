@@ -11,12 +11,14 @@
   not reported). F2 stays major.
 - Branches: plans `claude/project-thread-5qwg4g`; runner branches `claude/x157-scale-A` (plans
   #1448), `claude/x157-scale-B`.
-- Open PRs: plans #1448 (runner A results); this row's findings PR.
+- Open PRs: plans #1448 (runner A results), plans #1449 (findings, plans); cleverly-tmle #1053
+  (F3, F10 fix).
 - Running jobs: runner B.
 - Open decisions: none.
 - Scratch: `/tmp/audit-X157` (generated data and harness records; deleted at the end).
-- Next step: F3 fix (cleverly-tmle, branch `claude/x157-f3-factor-range`), then F2, F7, a minors
-  PR (F4, F5, F8, F9); tutorials in between.
+- Next step: merge #1053 on green CI; then F2 (Stochastic DataFrame density), F7 (guard worker
+  share, coordinate with X163), a minors PR (F4, F5, F8, F9). Plans CI queue is backed up
+  (80+ queued runs); merge #1448 and #1449 when green.
 
 ## Log
 
@@ -29,3 +31,5 @@ One dated entry per step, newest last.
   runner A's R1 cells (plans #1448); F6 and F7 filed with X137 evidence; p10 edges, F8 filed.
 - 2026-12-07: point R1 cell; findings review 1 (F3 blocker, sent to coordinator); F9 filed;
   fix-table entries; dropout probe law fixed.
+- 2026-12-07: tutorials reproduce; F10 filed; F3/F10 plan (rev 3, two reviews), implemented,
+  implementation review 1 fixed; cleverly-tmle #1053 opened.
