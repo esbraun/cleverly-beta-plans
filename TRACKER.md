@@ -150,7 +150,7 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 134 | X153 Collaborative TMLE and DR-TMLE (adversarial audit, wave 3) | approved 2026-12-06; scope `rows/X153/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 135 | X154 Adaptive TMLE with external data, and adaptive IPTW (adversarial audit, wave 3) | approved 2026-12-06; scope `rows/X154/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 136 | X155 Riesz-representer TMLE, point and longitudinal (adversarial audit, wave 3) | approved 2026-12-06; scope `rows/X155/scope.md` | none | claim in wave order; read the plan, then promises.md |
-| 137 | X156 Continuous modified treatment policies and densities (adversarial audit, wave 2) | approved 2026-12-06; scope `rows/X156/scope.md` | none | claim in wave order; read the plan, then promises.md |
+| 137 | X156 Continuous modified treatment policies and densities (adversarial audit, wave 2) | auditing (thread "Audit learners, then wave-2 row"); F1 major, F2-F4 minor, F5 nit | none | C6 cells, coverage, findings review |
 | 138 | X157 Incremental and known stochastic interventions (adversarial audit, wave 3) | approved 2026-12-06; scope `rows/X157/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 139 | X158 Dose-response curve and MSM projections (adversarial audit, wave 2) | approved 2026-12-06; scope `rows/X158/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 140 | X159 Conditional effects and the EP learner (adversarial audit, wave 2) | approved 2026-12-06; scope `rows/X159/scope.md` | none | claim in wave order; read the plan, then promises.md |

@@ -1,0 +1,9 @@
+                 estimand       psi   std_err       support
+0         ey_policy[+0.5]  0.502823  0.012327  experimental
+1  ey_policy[+0.5 cap1.5]  0.496630  0.012811  experimental
+2         ey_policy[x1.2]  0.454123  0.011301  experimental
+route line: ['                                        Policy ratio:   classifier (default: a']
+route=classifier n=2000 reps=200 wall=96s
++0.5: truth=0.5000 mean=0.5001 bias=+0.0001 mcse=0.0009 sd=0.0120 mean_se=0.0124 se/sd=1.03 cov=0.955 ok
++0.5 cap1.5: truth=0.4927 mean=0.4932 bias=+0.0005 mcse=0.0009 sd=0.0123 mean_se=0.0129 se/sd=1.05 cov=0.955 ok
+x1.2: truth=0.4572 mean=0.4562 bias=-0.0010 mcse=0.0008 sd=0.0110 mean_se=0.0114 se/sd=1.03 cov=0.960 ok
