@@ -100,8 +100,8 @@ one `generate.py` emits the pooled constants, the pooled range and the doc table
 ## Tests
 
 - Arithmetic witnesses (unit, fast): stack count on the hazard route is plans + levels + 1; censoring
-  nodes declared known leave T_pool; the competing phase is counted under `eliminate=`; the gather
-  is above 0 in sample; a node-wise call's prediction equals the same call with pooled counts zeroed.
+  nodes declared known leave T_pool; the competing phase is counted under `eliminate=` (plans + levels + 1 on
+  the hazard route); an in-sample pooled fit still counts k + 1 stacks; a node-wise call's prediction equals the same call with pooled counts zeroed.
 - Measured witness (deliberate mutation): a fixture at 2,000 units, 8 nodes, width at least 50,
   pooled hazard, folds 2, measures the traced peak and asserts prediction >= peak / margin. Its
   docstring records the pre-fix ratio (above 1). Zeroing every pooled count fails it; the same
