@@ -1,0 +1,9 @@
+BRR as BRR     se 0.0524 df 16 supported (T59.linearized_in_sample_brr)
+JK1 as JK1     se 0.0578 df 31 experimental (None)
+BRR as JK1     se 0.2917 df 31 experimental (None)
+JK1 as BRR     se 0.0104 df 31 supported (T59.linearized_in_sample_brr)
+JK1 as BRR, no strata se 0.0104 df 31 supported (T59.linearized_in_sample_brr)
+BRR as JKn     CapabilityError: type='JKn' derives each replicate's rscale (n_h - 1)/n_h only when, in every declared stratum, each PSU is deleted in exactly one replicate that deletes nothing
+JK1 as Fay 0.5 CapabilityError: The Fay replicate weights of column j0 were adjusted within the replicate (calibration, post-stratification or non-response), so a row's factor can cross 1 and 
+JK1 as BRR cf False 0.01038470501971371 experimental No registered study covers this configuration. Nearest row: T59.linearized_in_sample_brr (replicate-weight-tmle), differing on outcome.
+JK1 as BRR cf True 0.010416977741425077 supported Row T59.linearized_stacked_brr covers this configuration. The interval assumes learner fits that converge fast enough (the rate condition); check them with result.assess().

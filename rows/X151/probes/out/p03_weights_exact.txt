@@ -1,0 +1,17 @@
+(a) ones vs none: 0.0 0.0 []
+cleverly/data/causal_data.py:683: WeightingWarning: w are whole numbers averaging 2.02, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(2.02) = 1.42. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  built = cls._build(
+(b) scale: 1.1102230246251565e-16 0.0
+(c) dup: 5.551115123125783e-17 se weighted 0.02610067028637017 se dup 0.017064068246619647 warnings []
+cleverly/data/causal_data.py:683: WeightingWarning: wz are whole numbers averaging 2.02, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(2.02) = 1.42. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  built = cls._build(
+(d) zero vs drop: 1.1102230246251565e-16 -8.30452096496348e-05 []
+(e) se^2 0.0006812449893978066 var(ic)/n 0.0006812449893978066 sum ic^2/n^2 0.0006807908260715414 mean ic -9.000207986294602e-17
+cleverly/data/causal_data.py:683: WeightingWarning: wc are whole numbers averaging 2, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(2) = 1.41. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  built = cls._build(
+cleverly/data/causal_data.py:683: WeightingWarning: wc are concentrated: the effective sample size is 20 of 1500 rows (design effect 75.5). The estimate rests on that much of the sample, sample-size-dependent settings such as g_bounds='auto' are resolved from it, and the asymptotics behind the interval have that many terms. Inspect data.weight_report() before trusting the interval.
+  built = cls._build(
+(f) concentrated: []
+cleverly/data/causal_data.py:683: WeightingWarning: wcount are whole numbers averaging 24.5, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(24.5) = 4.95. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  built = cls._build(
+(f) count-like: []
