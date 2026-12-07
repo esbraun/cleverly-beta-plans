@@ -6,12 +6,12 @@
 - Part 2 (X181-F4 major, balance over time at 100k): code on cleverly-tmle `claude/x143-part2`
   @ 590cdf76, built on X177's #1046 (`c2677cb7`). Every table value bitwise (frozen oracle,
   `tests/unit/test_balance_time_scale.py`). Plan rev 7 (`plan-part2.md`), reviews 1-6 answered;
-  implementation reviews 1 and 2 answered. Gate 3 at 958323b8 missed by 0.23 s on the plot cell
-  (memory 0.68 GB, passes); rerun under the X181 owner's median-of-five rule (plan section 4,
-  `evidence/part2/gate5.sh`).
-- Running jobs: the part 2 five-repeat gate in the cloud session (about 40 min).
-- Open decisions: none. If the plot median misses, the drawing time goes to the X181 row.
-- Next step: read the gate, plan review 7; open the part 2 PR after #1046 merges.
+  implementation reviews 1 and 2 answered; plan review 7 APPROVE. Gate 3 at 958323b8 missed by
+  0.23 s on the plot; gate 5 under the X181 owner's median-of-five rule passes (plot median
+  22.32 s vs 24.35 s, 0.68 GB, 100k table digests equal), `evidence/part2/README.md`.
+- Running jobs: none.
+- Open decisions: none.
+- Next step: open the part 2 PR (#1046 merged, main merged in), merge on green; main's docs build is red from X155-F4 (asked the X155 thread).
 - For X132: keyless layer rows (a pair with no finite row on one side, or a dropped stratum)
   still count toward the candidates, `e_min` and the family, as before (9 and 17 of 97
   candidates on the part 2 witnesses). Whether they belong in the family is a band-design

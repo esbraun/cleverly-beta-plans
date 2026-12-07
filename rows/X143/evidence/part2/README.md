@@ -36,7 +36,7 @@ pinned checkouts, medians, factor included.
 ## Gate 5 (`gate5.out`): the X181 owner's rule, a pass
 
 Pinned detached checkouts `590cdf76` (head) and `4e57880a`, dirty count 0 before and after,
-module and probe hashes logged; nothing else ran; five interleaved repeats, 16:08-16:5x UTC.
+module and probe hashes logged; nothing else ran; five interleaved repeats, 16:08:18-16:48:28 UTC. One overlap: at 16:44:37-48 a plans-repo fetch, checkout and commit ran during rep 5's `4e57880a` `long` block, a repeat that feeds neither `f` nor the head medians.
 
 | cell | `4e57880a` five repeats (median) | head five repeats (median) | RSS peak, worst |
 | --- | --- | --- | --- |
@@ -47,6 +47,13 @@ module and probe hashes logged; nothing else ran; five interleaved repeats, 16:0
 it (about 27.5 s on the audit's machine), and so is `covariate_balance`'s 21.62 s (about 26.6 s).
 Spread of the head's plot: 20.48 to 25.62 s. Memory under 1 GB in every run. **Pass.**
 
-**Bitwise at 100k.** The table digest (every float's bytes) is
+`f` comes from the `covariate_balance` cell and is applied to both cells (rule since rev 6): the
+audit's single 162.2 s plot run was about 19 s over its own `covariate_balance` plus drawing, so
+a plot-based factor (0.706, limit 21.19 s) would rest on that outlier, and the gate would miss
+under it. The pass also holds with `f` as the mean of the five (limit 24.29 s). The probe is the
+X181 probe from plans `46326dd6` with two additions: the `X143_ONLY` filter (unset in every gate
+run) and the table digest.
+
+**Bitwise at 100k.** The table digest (the bytes of every row and of `band_note`, `draws`, `seed`, `family_size`, `min_expected_count` and `dropped`) is
 `72ef0026...6b27fa5` in all ten `covariate_balance` calls, five at each commit: the head's table
 is the audit commit's table, bit for bit.
