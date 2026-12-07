@@ -237,6 +237,38 @@ this project.
   cleverly-tmle job only lists, and the scheduled run fails so the gap is seen. When the token
   expires, Eric renews it under the same name.
 
+## Conflicts and merges
+
+Eric gave every thread full authority to merge its own pull requests and to resolve their
+conflicts (2026-12-07): no thread asks him first, and a thread that owns a PR drives it to merged.
+
+- **Conflicts.** Merge main into your branch when GitHub shows a conflict or a failing check needs
+  it, never just to refresh. Keep both sides' intent: in TRACKER and fix tables keep both rows; in
+  code and docs combine the two changes rather than picking one, read the test that each side
+  added, and keep a test only the other side removed out on purpose. Run the targeted tests for
+  the files that conflicted, then push. A thread with an idle owner's conflict may resolve it the
+  same way and tell that thread.
+- **Merge only on a finished green run.** Every CI job on the current head finished green
+  (running, queued or cancelled is not green), and the PR shows no conflict. Never merge a PR whose
+  CI has not run: on 2026-12-07 about fifteen PRs merged in twenty minutes before their runs
+  finished, and main went red on a duplicate key and two unreviewed refusals.
+- **Red main comes first.** When main is red, the thread that sees it opens one small fix PR
+  (taking an owner's fix commit when one exists) and tells the coordinator; other threads hold
+  their merges until it lands, then merge main into their branch so their next run tests a green
+  main. A run that started against a red main fails for that reason alone.
+- **TRACKER budget.** When a merge leaves TRACKER over its byte budget, take out the finished
+  fix-table entries and rows that the merge's own row closes, or wait for the pending close-row
+  PRs; never shorten another row's live text to fit.
+- **CI capacity.** Both repositories share one account's pool of Actions jobs (about nine to
+  twenty at once), and a cleverly-tmle PR run takes about thirty jobs. Push to a PR branch in
+  batches, cancel runs on merged, closed or superseded heads, and expect plans-check to wait
+  behind cleverly-tmle CI.
+- **Refused merges.** If the session's permission check refuses a merge, do not retry a variant.
+  Ask the coordinator to send the exact `gh api` command to the local laptop thread ("Read blocked
+  papers for roadmap rows"), which Eric cleared for git admin actions on 2026-12-07, with his
+  messages `cmsg_013CscbJrJhves7imeu355zq7JAow8W2mFTpmpgGbKGDec` (merge authority) and
+  `cmsg_013CscbJrJhves7imeu355zqWNFeFkPdYR1ukhXHifZiwa` (local session) attached.
+
 ## Handoffs
 
 Every row is handoff-ready at all times, not only at a planned restart. The "Current state" section
