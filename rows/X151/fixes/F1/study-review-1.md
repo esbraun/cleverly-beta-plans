@@ -241,3 +241,50 @@ runner brief pins that commit as `RUN`.
 
 **Cost.** 241,800 replicates (196,600 point, 39,800 LTMLE, 5,400 JK1), about 9.2 core-hours; four
 shards of 302, 303, 302 and 302 units, 2.29 core-hours each.
+
+## Confirmation
+
+Reviewer: Opus (read-only confirmation), 2026-12-09. Code: cleverly-tmle `a8e33bfe` (on
+`origin/claude/project-thread-rnoq4v`, tree clean). Plans `47019c98`.
+
+Checks run: `git diff a45a98ec a8e33bfe` (four files under `tests/studies/` and the unit test; no
+change to `src/`, to `cluster_mass_concentration_rule.py`, or to any of `BAND`,
+`COVERAGE_FLOOR`, `UPPER_END`, `MIN_POWER`, `LABEL_SHARE`, `G3_SLACK`, `SAME_TOL`,
+`FINITE_SAMPLE_COVERAGE`); `pytest tests/unit/test_cluster_mass_concentration.py` (32 passed);
+`OMP_NUM_THREADS=1 python -m tests.studies.cluster_mass_concentration plan`, which printed
+61 cells, 241,800 replicates, "no condition" power 0.990, 86 gating readings (85 and the pool),
+**point family 0.973 (bar 0.95)**, predictive family 0.388, **9.16 core-hours**, shards of
+302/303/302/302 units at 2.29 core-hours each. These match the Remediation and plan section 8.
+
+**Verdict: run as declared.** No blocker or major.
+
+| finding | status |
+| --- | --- |
+| 1 sizing | Fixed. `forecasts()` gives predictive, exact point (`_point_pass`) and limit at 20R; R sized on the point probability; `point_family()` excludes only `AT_RISK` and includes the pool; the unit test asserts every other gating reading at 0.99 or more. The predictive family is published as the forecast, not as a gate. Plan 8 says this, replacing "raise R until 0.95". |
+| 2 class B | Fixed. `read()` routes only a red with `lo > 1.07` and `clo >= 0.92` on the nine `AT_RISK` keys, after (D-c), to "conservative by up to X%" under X151-F6. The coverage, narrow and finite-sample wide clauses still gate. No band moved, no R raised. This is decision (c)'s "both, with a docs line" (conservative side documented and not gated, coverage and anti-conservative gated). |
+| 3 JK1 | Fixed as the review's first option. Owner X151-F2, readings under `reported`, cell added to `G3_SHARE_CELLS`, R stays 4,400. |
+| 4 pois20 | Fixed. R = 8,000; EY1 point 1.000. |
+| 5 no condition | Fixed. R = 2,000; power 0.990; unit test and total updated. |
+| 6 pool | Fixed as plan 4a says. The four members leave the individual G1 readings; `pool_reading` reads one exact upper end at 0.935 over their pooled supported, non-errored replicates, with the same coverage definition as `read()`. It gates under X151-F1. Forecast from D2's 162/174: point 0.991, predictive 0.878, limit 0.542. |
+| 7 seeds | Fixed. Three spawned children (draw, LTMLE law, fold seed) replace the shared integer and `random_state=rep`. This is seeding only, before any replicate. |
+| 8 Part 2 | Fixed. The property rerun is a row of Part 2 (about 419 CPU-h), sequenced after this verdict; the total is about 1,039. |
+
+Runner brief: pins `RUN=a8e33bfe54560aaab0459c1cd89ac5bfeda4e109`, checkpoint key
+`a8e33bfe5456`, unit and replicate counts per shard matching `plan`. Polling, push, restart,
+relaunch and report steps are mechanical and complete. The forbidden flags and actions are listed.
+
+Minors (none blocks the run):
+
+1. The at-risk route extends decision (c) beyond its stated premise. (c) was written for designs
+   where the variance is today's to 1e-12. The nine readings are on V3, so a conservative red
+   there is information about F1's variance, not about today's. Plan 4a cites (c) but does not say
+   it extends it. Say so in one line, so Eric can see it in the PR body.
+2. Section 10's docs line names X151-F6's conservatism only under cluster-level treatment at about
+   40 clusters. If an at-risk reading routes, the docs change must add the line "conservative by
+   up to X%" for those designs (few large clusters, lognormal sizes at J = 30). Record this
+   obligation in section 10 or in step 12.
+3. The runner brief says the per-fit rates were "measured at `RUN`". They were measured at
+   `a45a98ec`, and plan 8 says so. The seed change does not move cost. This is wording only.
+4. `pass_probability(..., at_point=True)` on an `AT_RISK` key, unrouted, is printed but not used.
+   The `plan` printout gives no routed point column for those readings; the unit test covers it
+   (0.99 or more routed).
