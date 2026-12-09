@@ -1,0 +1,6 @@
+run scratch: C:\Users\erics\AppData\Local\cleverly\runs\adaptive-tmle-trial\0bd0d0ab3e67
+regenerating Adaptive TMLE with external data: 2800 x n=4000
+scenario sizes: {'e1_k2_n1000': 1000, 'e1_k2_n2000': 2000}
+wrote 8 artefacts and a manifest to C:\Users\erics\Documents\x141-c1\trial-out
+kept the host scratch C:\Users\erics\AppData\Local\cleverly\runs\adaptive-tmle-trial\0bd0d0ab3e67 for audit
+copied 10 files from C:\Users\erics\Documents\x141-c1\trial-out to C:\Users\erics\Documents\Projects\cleverly-tmle-x141-c1\tests\canonical\adaptive_tmle_trial

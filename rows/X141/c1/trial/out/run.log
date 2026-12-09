@@ -1,0 +1,24 @@
+=== adaptive-tmle-trial declared run
+command: 'C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x90\.venv\Scripts\python.exe' 'C:\Users\erics\Documents\Projects\cleverly-tmle-x141-c1\tests\canonical\adaptive_tmle_trial\regenerate.py' --output C:/Users/erics/Documents/x141-c1/trial-out --jobs 16 --fresh
+commit: 874e935c7a2ae985057c020b0ea0a869332a7aa5; upstream 874e935c7a2ae985057c020b0ea0a869332a7aa5
+clean tree: True
+cleverly 0.2.10 from C:\Users\erics\Documents\Projects\cleverly-tmle-x141-c1\src\cleverly\__init__.py
+python 3.13.16; numpy 2.5.4; scipy 1.18.1; pandas 3.1.1; scikit-learn 1.9.1; joblib 1.6.0
+installed distributions: 112, sha256 a7b2289ef3aee00020b05cfe9a893b888a2a76e707184184ec7fb14233d2578f
+threads: OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+cores: 16
+started: 2026-12-09T08:36:43+00:00
+note: X141 C1 equivalence hook (tests/canonical/atmle_equivalence.py sha256 6bdafa58a9613810dd0249ed1aa423901eb5f845e18f13d59ee89c81b983aa75, tests/unit/_atmle_dense_reference.py sha256 0a2271e6120a6a739cb6e1bebcaa888ff7848fc4bae0802a39a5abc1d3503bf1, tests/unit/_atmle_dense_basis_reference.py sha256 852972e05232d1ae9c29739f192dd8e9ec2a10ad8e0c841b352e076ebaf211eb); records in C:\Users\erics\Documents\x141-c1\trial-records; the timing columns include 135972 s of reference fits
+finished: 2026-12-09T17:32:18+00:00
+wall seconds: 32134.2
+exit code: 0
+sha256 controls.csv: b583406e44069b03b214cc9b4d60e6a6f8f14979ffd6e0fe2a51abc33fbed593
+sha256 equivalence.csv: 83f6885a4d7bb9e66a23224359c25e1fdb63f33c048c5d65f359c00deaed5b67
+sha256 manifest.json: 2b7942533166ce65e93a3a7d3856f02ced75a38208752e84ce71b4400b3a5db4
+sha256 performance-tests.csv: 3db9a1ec55bfd065d57155d50b76c4207710be51e0ff13769ad3b61e9b630f43
+sha256 properties.csv: f9941c012c9d4382c92fe56bb4f353058b90d77dd321c10ee9db895b180b293a
+sha256 property-replicates.parquet: dd8a47681fd2920201f8b0d2016db74dbd4c45f019231350e31532ea17bde3d8
+sha256 replicates.parquet: fb3a3b649dbcd0dcba3413d3d388bcbe1df5da295cbf8d38a4dfd3d6b7f565d1
+sha256 reported.csv: 53df06d2c5c1b25b72763ceda3ebe4f987c1c67138745b9c7d2045aabb41fd77
+sha256 summary.csv: a5b48677792880674d47fa9b6f13a581448bd7c4646b7c7857a8a8b80c29d517
+
