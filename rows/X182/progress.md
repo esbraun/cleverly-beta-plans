@@ -2,22 +2,36 @@
 
 ## Current state
 
-- State (2026-12-07 19:10 UTC): every label fix is merged on cleverly-tmle: X182-F5 (#1010),
-  X151-F12 (#1023), X182-F9 (#1029), X156-F8 (#1044), X182-F7 (#1060), X150-F6 (#1072) and the
-  minors batch (#1074: F2 citations, F4, kinds_of/T_REFERENCE_SLUGS/T_REFERENCE_CELLS,
-  disposition tests, scope-and-refusals memory row). Study moved: none for all.
-- X182-F8 (no in-sample clustered row at 40+ clusters): study `clustered-in-sample-tmle`
-  declared on cleverly-tmle `claude/x182-f8-study` at 0778311f; plan rev 3 passed design
-  reviews 1-3 (`fixes/F8-study/`); brief Ready; Sonnet medium cloud runner requested from the
-  coordinator (about 20 min wall). Checkpoints go to `claude/x182-f8-study-ckpt`.
-- Running jobs: the F8 runner once started (reports to this thread).
+- State (2026-12-09 09:10 UTC): label fixes F5, F7, F9, X151-F12 (first part), X156-F8, X150-F6
+  and the minors are merged (see the log). Open on cleverly-tmle:
+  - X182-F8: PR #1099 (branch `claude/x182-f8-study`, head 4d3fc8bb): study
+    `clustered-in-sample-tmle` run and registered as row T12; hard qualifier `large_clusters`
+    for in-sample clustered fits (largest cluster > 18 rows, or > 7% of the rows at 40+
+    clusters); T11.in_sample declares it. Waiting on CI, then admin-merge.
+  - X182-F12 (X151-F12 second part: a two-phase fit with non-constant user weights over the
+    phase-two rows keys `user_weights="non_constant"` and matches no row): PR #1102 (branch
+    `claude/x182-f12`). Waiting on CI.
+  - X182-F10: implemented and reviewed on `claude/project-thread-8so6ov`; PR after #1093.
+- Open work, not started:
+  1. Cluster-size gap in the other clustered rows. `large_clusters` (#1099) keys only
+     `scheme == "in_sample"`. The stacked and fold-evaluated clustered rows (T09
+     `clustered-tmle`, T10 `clustered-unequal-cvtmle` both schemes, T11.stacked,
+     T37.clustered / T37.few_cluster (30 clusters of 34 rows), T42.clustered, D04, D05) match a
+     fit at any cluster size. Starting design: each clustered row declares the largest cluster
+     (rows) and largest share its study's law drew, recomputed by a test from the study module
+     as `test_support_rows.py` does for T12, and `point_key` keys a hard qualifier when the fit
+     exceeds the row's limits (or a per-scheme limit if the rows of a scheme share one). Needs a
+     plan and an Opus plan review; studies moved: none expected (labels only).
+  2. X165-F6: `G66` names both the three-node learned-regimen row and the blip projection rows
+     (X165 promises P33). Give one of them a new id and update the cross-references.
+  3. Refusal-table cross-check against X145's output (dose-response fits write no record by
+     design, `DOSE_RESPONSE_MEASURED`: exempt them).
+  4. A7 horizons; row-level p03 (needs p01's cell resolution); the X156-F6 repros
+     (`X156-F6/`, `X156-repros/`).
+- Not X182: the law CS regeneration of `learner_assessment_families` is left to X132.
+- Running jobs: none for X182.
 - Open decisions: none.
-- Next: read the F8 run; register row T12 in a cleverly-tmle PR on `claude/x182-f8-study`
-  (limits per plan.md Registration: one line per law at 40 and 60 clusters, lowest coverage and
-  SE ratio with the weakest cell, plus any 100-cluster cell under 0.94). Then the refusal-table
-  cross-check against X145's output (dose-response fits write no record by design,
-  `DOSE_RESPONSE_MEASURED`: exempt them), and A7 horizons. Row-level p03 still needs p01's cell
-  resolution.
+- Next: merge #1099 and #1102 on green; then items 1 to 4 (item 1 first: it is a label bug).
 
 ## Log
 
