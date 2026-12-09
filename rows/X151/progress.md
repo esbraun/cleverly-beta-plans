@@ -7,7 +7,8 @@
   (0 rule-2 failures, score 56; today's rule 74 failures; F3 fails 4 at re_lnorm1_J30). Output in
   `fixes/F1/d2/result/d2_select-output.txt` and `.json`. F6's ct_equal40 EY0 passes under the lead
   (0.954); F5 stays red (mix30 ATE 0.918, EY1 0.910, SE ratio 0.88; mix6 ATE 0.946 at 0.90).
-  Next: plan rev 6 (lead + F4/F5 plan), plan review, implementation.
+  Plan rev 6 (section 4a) written, review 4 approve-with-fixes, re-review and confirmation clean
+  (`fixes/F1/plan-review-4.md`). Next: inventory (step 7) and F1 code; F5 (with F4) plan in `fixes/F5/`.
 - Open decisions (answered 12-09, kept for history): Eric's card on D2's reading rules (a), (b), (c) ("Decisions for Eric" in
   plan.md); answers go in `fixes/F1/d2/decisions.json` before anyone runs `d2_select.py` on `d2:`
   units (it refuses until then; run it from the branch head). Eric chose to decide label changes
@@ -52,3 +53,4 @@ One dated entry per step, newest last.
   text case-control outcome added to X147-F6.
 - 2026-12-09: decision cards (a), (b), (c) posted to Eric.
 - 2026-12-09: Eric answered (a) i, (b) lead, (c) both; D2 selection run, `lead` selected.
+- 2026-12-09: plan rev 6 written; review 4 + re-review remediated; confirmation clean.

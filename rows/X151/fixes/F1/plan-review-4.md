@@ -199,3 +199,31 @@ supported counts as not covering, out of the SE ratio), random-size cells stay o
 replicates with `1/sd(z)`; the missing random-size R added and the safety line qualified; decision
 (c) and section 10 say 7% to 17% with "12 treated clusters of 40"; row 1b split marked "to be"; PR
 body line added to step 12; the added LTMLE cost stated (about 0.6 core-hours).
+
+## Confirmation
+
+**Verdict: clean.** All five re-review items are applied, and none adds a blocker or major error.
+
+1. The 95% all-replicates reading now covers fixed-size cells only. A replicate that is not
+   supported counts as not covering and is left out of the SE ratio. Random-size cells stay on
+   their supported replicates with `1/sd(z)` at any share. `cvp_equal12x15` (0.990) is read over
+   all replicates.
+2. The R list is complete. Every R checks against D2's lead shares:
+   0.764 gives 5,600; 0.933, 0.961, 0.931, 0.965, 0.939 and 0.990 give 4,400; 0.501 gives 8,000.
+   280 supported for `ct_geom_J50` is 0.063 × 4,400. The safety line carries the qualifier.
+3. Decision (c) and section 10 now read "7% to 17% (1.17 at 12 treated clusters of 40)". This
+   matches `ctk12_equal40` ATE 1.172.
+4. 4a says "to be split". Step 12 requires the PR-body statement. `iid_mix30` 0.918 and 0.910
+   match the lead table.
+5. 20,000 fits × 0.101 s is 0.56 core-hours, which the plan states as about 0.6.
+
+Minors:
+
+- The safety bullet does not name `iid_lnorm1.5_J50`'s 5,600 itself. The qualifier and the R list
+  cover it.
+- Step 12 paraphrases the PR-body sentence. The full sentence is in 4a.
+- `ltmle_re_lnorm1_J30`'s EY share is 0.939, not 0.945 as item 2 of the re-review said. The R is
+  unaffected.
+- Section 8's own total (line 1005) still reads "about 15". Its 4.4 core-hours for 24,000 LTMLE
+  and JK1 fits is not consistent with 0.101 to 0.160 s a fit. This is older text, not part of
+  this remediation.
