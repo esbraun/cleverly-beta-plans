@@ -918,7 +918,10 @@ Before deciding what these fits get, rev 5.2 asks what the shortfall is (`probes
 
   At b = 2 the first row reads 0.916 / 0.940 / 0.905. In every bin the c_fac < 15 fits cover like
   the twins. The coarse band compared fits at different row counts. The 317 fits in the first bin
-  at c_fac ≥ 15 come from other laws, and the matched comparison holds the law fixed.
+  at c_fac ≥ 15 come from the same laws (L0.01_id 192, L0.02_id 44, ATT30-id 80, mix6_id 1):
+  within a law and bin, vs_cl does split the clustered fits, but the c_fac ≥ 15 side sits above
+  the twins (+0.0057, SE 0.0012; next item), not the stratum below them. The matched comparison holds the law
+  fixed and reads the stratum against unclustered fits at the same row count.
 - **Matched twins.** 3,876 of the 3,893 fits match a twin on law, estimand and fine c_lab bin.
 
   | b | stratum | matched twins | difference (SE) |
@@ -1150,7 +1153,9 @@ in-sample reading).
   Both bars are needed for the per-band reading:
   - the literal per-band CP bar would file a calibrated band of 200 in 0.88 of runs;
   - the point bar alone files at least one of the 241 calibrated D3 bands in 0.725 of runs;
-  - together they file in 0.017 of calibrated runs (`out/r52_c1.txt`, section 5).
+  - together they file in 0.017 of calibrated runs (`out/r52_c1.txt`, section 5; bands drawn
+    independently, while the nested near-floor and [F, 2F) bands are positively dependent; Holm
+    bounds the false filing at 0.05 under any dependence).
 
   A lone band is filed at point coverage of at most 0.885 (n 200), 0.905 (n 400), 0.915 (n 600) or
   0.919 (n ≥ 800). At a true coverage of 0.90 it is filed with probability 0.27, 0.66, 0.90 and at
@@ -1158,7 +1163,8 @@ in-sample reading).
 
   On D3 at F = 15 the bar files 9 bands at b = 0, 5 at b = 1 and 4 at b = 2:
   - the L0.01 no-id ATE and EY1 bands at every b;
-  - L0.01_id's c_fac < F and near-floor bands at b = 0;
+  - at b = 0, L0.01_id's two c_fac < F bands and its EY1 near-floor and [F, 2F) bands (its ATE
+    near-floor band, 0.919 at n 617, is not filed);
   - S0.01_4 ATE in [2F, 4F) at b ≤ 1 (0.890, n 236).
 
   Under the plug-in the expected number filed is 11.0, 7.2 and 5.4. The selection does not read
@@ -1188,7 +1194,10 @@ in-sample reading).
     25, 35, 45}, and then ∞.
   - **Statistic.** The stratum's coverage minus its twins' coverage, with the twins weighted to the
     stratum's key counts. The standard error uses the pooled rate per key. The test triggers when
-    the one-sided 99% upper bound is under 0.
+    the one-sided 99% upper bound is under 0. A stratum key with no twin fit is dropped, and the
+    matched count is reported (3,876 of 3,893 on D3).
+  - **Witness.** Test 17 (6b.8) runs the study's twin-test function on fixed counts before the
+    fresh run is read.
   - **Response if it triggers.**
     - `sparse_arm_plugin` is stamped where c_fac < F on a clustered fit whose treatment varies
       within clusters: the treatment is not constant within every cluster of two or more rows.
@@ -1461,7 +1470,8 @@ Section 5's tests 2-12 stand, with the count read as vs and the floor as F. Test
 16. **Clustered discriminator (rev 5.2; only with 6b.7 item 7).** Three hand-built clustered fits,
     each with c_lab ≥ F > c_fac:
     - the treatment varies within one cluster: the fit is labelled;
-    - the treatment is constant within every cluster (the ct shape): it stays `supported`;
+    - the treatment is constant within every cluster (the ct shape), and one cluster is a
+      singleton: it stays `supported`;
     - a nonzero witness: one two-row cluster carries both treatment values and every other cluster
       is constant. The fit is labelled, so a discriminator that reads the majority of clusters, or
       only clusters of three or more rows, fails.
@@ -1469,7 +1479,23 @@ Section 5's tests 2-12 stand, with the count read as vs and the floor as F. Test
     Deliberate-mutation controls, each of which this test fails:
     - the discriminator dropped (the ct twin is labelled);
     - the floor read on c_lab (the varying twin stays `supported`);
-    - the flag computed over singleton clusters as well.
+    - a singleton cluster read as varying (for example a within-cluster variance with ddof = 1,
+      NaN on one row), which labels the ct twin. (Merely including singletons in an
+      every-cluster-constant check is an equivalent mutant: a singleton always holds one value.)
+17. **Twin-test statistic (rev 5.2 confirmation; study code).**
+    The study's twin-test function on fixed key tables: D3's 174 matched keys at b = 0 (sizes and
+    twin rates from `probes/r52_c1.py`), counts set to the rounded expected values, no draws. The
+    bounds below are the confirmation of rev 5.2's scratch reading (iv).
+    - The stratum 0.02 below its twins in every key: it triggers (upper bound −0.007).
+    - The same table with the two sides swapped: it does not trigger (+0.036).
+    - Both sides at the twins' rate per key: it does not trigger (+0.015).
+    - The stratum 0.005 below its twins: it does not trigger (+0.010).
+
+    Deliberate-mutation controls, each of which this test fails:
+    - the difference's sign flipped (the first case stops triggering);
+    - the twins pooled over keys instead of weighted to the stratum's key counts (the equal case
+      triggers: −0.014, bound −0.004, because the stratum's keys sit nearer the floor);
+    - the 99% bound replaced by the point difference (the 0.005 case triggers).
 
 The fast suite cannot measure coverage; the registered study (section 7) and the replay are the
 evidence for the numbers, the tests for the code paths.

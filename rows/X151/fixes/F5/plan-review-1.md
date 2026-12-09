@@ -1029,3 +1029,140 @@ rule 3' (b), it selects b = 6 in 0.412 and returns to review in 0.169. Under C2 
 are the review's: 0.542 / 0.299 / 0.080, review 0.010, and option 2 at 0.560. The E4 card reads
 0.80 (option 1, 199 bytes) and 0.59 (option 2, 169 bytes). Its reason adds "and band" (194 bytes).
 No conclusion changes.
+
+## Confirmation of rev 5.2
+
+Reviewer: Opus, 2026-12-09, on plan rev 5.2 (commit 85554607), against C1 and C2 of
+"Confirmation of rev 5.1" and "Review of rev 5.1 confirmation remediation". Scope: the C1 and C2
+remediation and what it newly touched. I ran `r51_cl.py` first (38 s; `out/r51_cl.txt` unchanged,
+the ignored `.gz` regenerated), then every rev 5.2 probe with the cleverly-tmle venv at
+`a8e33bfe`. `r52_sup_cl`, `r52_insample`, `r52_c1`, `r52_oc` and `r52_oc_xf` (both at τ = 0.935
+and at `R5_TAU=0.95`) reproduce their seven committed outputs byte for byte. Four scratch readings,
+not committed, use the same loader and the functions of `r52_c1.py`:
+
+- (i) the c_fac split of the first fine bin, c_lab [15, 17.5), by law;
+- (ii) the same split by law in [17.5, 20), with the twins' rates;
+- (iii) the twin statistic recomputed by hand from the output's SE: the power at −0.02 is
+  Φ((0.02 − 2.326 · 0.005) / 0.005) ≈ 0.94, which matches the simulated 0.91-0.94;
+- (iv) the twin-test function on fixed key tables (D3's 174 matched keys at b = 0, counts
+  rounded to their expected values), with three mutations. This reading backs test 17 below.
+
+### Verdict
+
+**Minors fixed in place.** C1 and C2 are remediated. The matched-twin argument holds. Every band,
+the m = 482 family, the twin test's figures, the recomputed OC and the E3 and E4 card figures and
+byte counts trace to the probes. There is no major. Five minors are fixed in `plan.md` (D1-D5).
+The cards can go to Eric.
+
+### C1: the matched-twin argument
+
+- **Holds.** Matched on law, estimand and fine c_lab bin, the stratum covers 0.927 against 0.923 at
+  b = 0 (+0.0045, SE 0.0052). It reads 0.939 against 0.933 at b = 2. The fine-bin table and the
+  6b.4 near-floor row match `out/r52_c1.txt` sections 1 and 4. So the stratum's shortfall is the
+  near-floor shortfall that unclustered fits share at the same row count. Rev 5.1's coarse band
+  [15, 30) mixed row counts.
+- **One sentence was wrong (D1).** The 317 c_fac ≥ 15 fits in [15, 17.5) do not come from other
+  laws. They come from the same laws: L0.01_id 192, L0.02_id 44, ATT30-id 80 and mix6_id 1. Within
+  a law and bin, vs_cl does split the clustered fits. For example, L0.01_id in [17.5, 20) reads
+  0.899 at c_fac < 15 against 0.970 at c_fac ≥ 15.
+- **Why the argument survives.** The split comes from the c_fac ≥ 15 side sitting above the twins
+  (+0.0057, SE 0.0012), not from the stratum sitting below them. The comparison that bears on a
+  label is the one with an unclustered analyst at the same row count, and that is the matched
+  one.
+
+### The bands and the m = 482 family
+
+- **Rule 1'.** It has 241 bands at F = 15, 45 of them sub-bands. Each band gives two tests, so
+  m = 482. `r52_oc.py` uses m = 2 · len(r1), and its Bonferroni first step is Holm's
+  any-rejection event. The detection text ("Holm over 300-600 tests") still covers m = 482.
+- **Rule 2' near-floor band.**
+  - The ≥ 2000 threshold comes from the calibrated law: false failure 0.62 at 400 and 0.002 at
+    2000. It does not come from D3.
+  - On D3 the excluded ATT band (n 578) reads 0.984, so the threshold hides nothing.
+  - It can fail when its target is wrong. It fails in 0.19 of plug-in runs at b = 0, and under
+    D3 − 0.005 in 0.80 at b = 0 and 0.12 at b = 1.
+- **Rule 4' per-band bar.**
+  - Its bars are point coverage < 0.92 and Holm at 0.05 against 0.95. They are derived from
+    calibrated false filing (0.017), not from D3.
+  - It can fail when its target is wrong: it files 9 / 5 / 4 bands on D3, and a lone band at 0.90
+    with probability 0.27-0.97 by size.
+  - The 0.017 figure draws the bands independently. The nested near-floor and [F, 2F) bands are
+    positively dependent, and Holm bounds the rate at 0.05 in any case. That caveat is added (D5).
+  - The D3 listing for L0.01_id was imprecise (D4). At b = 0 the filed bands are its two
+    c_fac < F bands and its EY1 near-floor and [F, 2F) bands. Its ATE near-floor band (0.919,
+    n 617) is not filed.
+- **Tuning.** The near-floor edge 4F/3 is [15, 20) at F = 15, which is where D3 shows the
+  shortfall. That choice works against passing: it adds failure tests and filings and cannot help
+  a candidate pass. Its cost is in the OC (b = 0 at F = 15 fails the near-floor bar in 0.19 of
+  plug-in runs). It is not tuning to viewed data.
+- **Disclosed limits.** At their sizes, L0.02_id EY1 c_fac < F (0.909, n 406) and the ATT30-id
+  bands (0.920-0.923, n 261-273) stay visible and unfiled. The plan says so, and the pooled twin
+  test reads the clustered question.
+
+### The twin test and the label
+
+- **Trigger.**
+  - The test is a one-sided 99% bound under 0 on declared fine bins.
+  - D3 reads +0.0165 at b = 0, far from the threshold, and the trigger is not fitted to it.
+  - False trigger 0.011, 0.010-0.012 at the twins' rates, and under 0.001 under the plug-in.
+  - Power 0.91-0.94 at −0.02. All of these reproduce, and (iii) checks the power analytically.
+  - The fresh run fits the same laws at R = 2000, so its key sizes match D3's.
+  - A key with no twin was dropped in the probe but not in the declaration. It now is, with the
+    matched count reported (D5).
+- **Can it fail when its target is wrong?** In the statistics, yes. In the code, no witness was
+  declared (D3). On D3 a sign flip also reads "no trigger" (+0.0045 becomes −0.0045, with a bound
+  of +0.008), so the sign is a component that vanishes at the truth.
+  - Test 17 is added (study code, fixed counts, no draws). It has four cases: 0.02 below triggers
+    (−0.007); swapped (+0.036), equal (+0.015) and 0.005 below (+0.010) do not.
+  - Each of its three mutations fails a case, per reading (iv):
+    - the sign flipped;
+    - the twins pooled over keys instead of weighted to the stratum's key counts (the equal case
+      triggers, −0.014 with a bound of −0.004);
+    - the bound replaced by the point difference (the 0.005 case triggers).
+- **Contingent label and test 16.**
+  - The discriminator (the treatment is not constant within every cluster of two or more rows)
+    excludes ct exactly.
+  - The witness (one mixed two-row cluster) kills the majority and ≥ 3-row mutants.
+  - The third mutation, "the flag computed over singleton clusters as well", was an equivalent
+    mutant: a singleton always holds one value, so the test could not fail it (D2). It is
+    replaced by "a singleton read as varying" (for example ddof = 1 variance, NaN on one row).
+    The ct-shape fit now holds a singleton, so the mutation labels it.
+  - The label's cost (L0.01_id 0.29, L0.02_id 0.15, ATT30-id 0.09-0.11, iid_equal100 0.014 and
+    0.033 on the ATT) matches section 6.
+  - For a multi-valued treatment, "one level" is the conservative reading (it labels more), so it
+    takes no action.
+
+### C2: the recomputed OC and the cards
+
+- `r52_oc.py` drops W, W0.16, A3 and A3_0.12 before selection, and `r52_oc_xf.py` reproduces the
+  review's reading (ii).
+- Every 6b.5 figure traces to the outputs:
+  - plug-in: 0.492 / 0.311 / 0.096, review 0.017 (0.014 at the top of the grid), and F = 20 at
+    0.077;
+  - calibrated: 0.956 / 0.043;
+  - D3 − 0.005: 0.467 / 0.280, review 0.171 (0.135);
+  - pass probabilities: 0.515-0.907;
+  - option 2: 0.590 / 0.200 / 0.084; without rule 3' (b), 0.412 and 0.169; under D3 − 0.005,
+    0.875, and without rule 3' (b) 0.469 and 0.389;
+  - b = 6 and 8: 0.702 and 0.898.
+- Cards:
+  - E4 option 1 reads 0.80 (0.492 + 0.311) and option 2 reads 0.59.
+  - The byte counts are verified: E3 option 1 17 / 200, E4 option 1 27 / 199, option 2 25 / 169,
+    reason 194.
+  - E3's clause "clustered ones if a declared test fails" is accurate, and its evidence (0.927
+    against 0.923; the label's costs) traces.
+
+### Findings
+
+- **D1 (minor, fixed in place).** 6b.3 said the 317 c_fac ≥ 15 fits in [15, 17.5) come from other
+  laws. They come from the same laws. Corrected, with the per-law counts and why the matched
+  argument survives.
+- **D2 (minor, fixed in place).** Test 16's singleton mutation was an equivalent mutant. It is
+  replaced by a singleton read as varying, and the ct-shape fit now holds a singleton.
+- **D3 (minor, fixed in place).** The twin-test statistic had no witness, and its sign vanishes on
+  D3. Test 17 is added, with its cases and three killed mutations (reading (iv)). It is referenced
+  from the twin-test bullet in 6b.5.
+- **D4 (minor, fixed in place).** Rule 4''s D3 listing for L0.01_id is corrected to the bands
+  actually filed.
+- **D5 (minor, fixed in place).** The declaration now drops unmatched keys and reports the matched
+  count, and the rule 4' 0.017 figure states its independence assumption and the Holm bound.
