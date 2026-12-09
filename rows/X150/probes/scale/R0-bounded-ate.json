@@ -1,0 +1,20 @@
+{
+ "cell_id": "X150-bounded-ate-R0",
+ "route": "../../rows/X150/probes/scale/x150_routes.py:options",
+ "data": {
+  "n": 100000,
+  "p": 100,
+  "outcome": "bounded",
+  "family": "point"
+ },
+ "learner": "L0",
+ "repeats": 3,
+ "route_options": {
+  "estimand": "ate",
+  "q_bounds": [
+   0,
+   1
+  ]
+ },
+ "wall_budget_s": 10800
+}

@@ -176,7 +176,13 @@ def close_row(row_id: str, prs: str, date: str, dry_run: bool, force: bool = Fal
     start, end = section_bounds(lines, "## Priority")
     for i in range(start, end):
         if lines[i].startswith("|") and row_id in (row_cell_id(lines[i], 1), row_cell_id(lines[i], 2)):
-            moved_priority.append(i)
+            # A line that also lists other open rows (a wave line) stays; only this row's entry
+            # leaves it.
+            listed = [o for o in open_ids if re.search(rf"(?<![\w-]){re.escape(o)}(?![\w])", lines[i])]
+            if listed:
+                lines[i] = re.sub(rf"(\|\s*){re.escape(row_id)}\b[^,|]*,\s*", r"\1", lines[i], count=1)
+            else:
+                moved_priority.append(i)
     start, end = section_bounds(lines, "## Open rows")
     for i in range(start, end):
         if lines[i].startswith("|") and row_cell_id(lines[i], 1) == row_id:

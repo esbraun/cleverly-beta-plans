@@ -1,0 +1,22 @@
+mediation interventional tmle | OK planned 100 exact counted 100 {'LogisticRegression': 50, 'LinearRegression': 50}
+mediation natural tmle | OK planned 60 exact counted 60 {'LogisticRegression': 30, 'LinearRegression': 30}
+trial atmle | OK planned 75 exact counted 75 {'LogisticRegression': 75}
+conditional contrast tmle | OK planned 20 exact counted 20 {'LogisticRegression': 20}
+conditional contrast collaborative_tmle | planned_fits CapabilityError Only the per-arm outcome-adaptive C-TMLE (strategy='oat', oat_design='per_arm') fits a projection, as a point estimate. A selector path chooses its treatment model by the loss of the arm means, and th
+conditional contrast drtmle | planned_fits CapabilityError reduced_outcome_learner=None takes outcome_learner=, which is a classifier. The reduced regression Q_r has a signed target, so it needs a regressor. Pass a regressor as reduced_outcome_learner=, such 
+conditional contrast ep | OK planned 20 exact counted 20 {'LogisticRegression': 20}
+long panel tmle cf | OK planned 110 upper(min 70) counted 110 {'LogisticRegression': 70, 'LinearRegression': 40}
+long panel tmle in | OK planned 11 upper(min 7) counted 11 {'LogisticRegression': 7, 'LinearRegression': 4}
+long panel sdr cf | OK planned 160 upper(min 120) counted 160 {'LogisticRegression': 120, 'LinearRegression': 40}
+long panel sdr in | OK planned 11 upper(min 7) counted 11 {'LogisticRegression': 7, 'LinearRegression': 4}
+long panel ipsi cf | OK planned 160 upper(min 120) counted 160 {'LogisticRegression': 120, 'LinearRegression': 40}
+long panel ipsi in | OK planned 11 upper(min 7) counted 11 {'LogisticRegression': 7, 'LinearRegression': 4}
+long panel gcomp cf | planned_fits CapabilityError SequentialGComputation fits in sample. Its interval is the stacked estimating equation of in-sample parametric fits. With a data-adaptive learner neither baseline has a root-n result, in sample or cro
+long panel gcomp in | OK planned 11 upper(min 7) counted 11 {'LogisticRegression': 7, 'LinearRegression': 4}
+long panel ipw cf | planned_fits CapabilityError SequentialIPW fits no outcome regression, so outcome_learner= has nothing to fit. The estimate reads the treatment and censoring mechanisms only.
+long panel ipw in | planned_fits CapabilityError SequentialIPW fits no outcome regression, so outcome_learner= has nothing to fit. The estimate reads the treatment and censoring mechanisms only.
+long panel parametric_gformula cf | planned_fits CapabilityError the parametric g-formula fits no sequential pseudo-outcome regression, so pseudo_learner= has nothing to fit. The estimate reads the covariate, outcome (or hazard) and natural-treatment models. Pass c
+long panel parametric_gformula in | planned_fits CapabilityError the parametric g-formula fits no sequential pseudo-outcome regression, so pseudo_learner= has nothing to fit. The estimate reads the covariate, outcome (or hazard) and natural-treatment models. Pass c
+long panel riesz_tmle cf | planned_fits MethodConfigurationError a direct representer fits no treatment, censoring or missingness model, so the declared learner would be ignored. Drop the mechanism learner, or use representer=AnalyticRepresenter().
+long panel riesz_tmle in | planned_fits MethodConfigurationError a direct representer is a cross-fitted minimum-distance fit (Chernozhukov, Newey and Singh 2022, equation (3.7)); an in-sample fit has no rate or inference result. R2 in docs/roadmap.md tracks this. K
+OK  constant continuous outcome, in sample: [[0.0, 0.0, 0.0, 0.0]]

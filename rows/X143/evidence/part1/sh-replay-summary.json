@@ -1,0 +1,17 @@
+{
+ "draws": {
+  "primary": 100,
+  "property": 100
+ },
+ "complete": {
+  "primary": true,
+  "property": true
+ },
+ "max_estimate_drift": 1.1102230246251565e-15,
+ "max_se_drift": 3.469446951953614e-17,
+ "max_relative_risk_drift": 5.28313145527599e-15,
+ "selection_flips": 0,
+ "min_relative_risk_gap": 0.021240243858503035,
+ "gap_over_drift": 4020389051135.8564,
+ "pass": true
+}

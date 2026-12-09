@@ -1,0 +1,27 @@
+ERR direct TMLE engine == study API: KeyError: "a result *set* is indexed by intermediate level, not by estimand: 'ate' is an estimand name. Use .single()['ate'] for an ordinary fit, or result[<level>]['ate'] for a controlled direct effect."
+    RAW:     ...<3 lines>...
+mutation pandas: unchanged=True
+mutation pandas nullable: unchanged=True
+mutation arrow-backed pandas: unchanged=True
+mutation polars: unchanged=True
+mutation pyarrow.Table: unchanged=True
+outcome scale x3 shift +10: psi ratio 2.999999999999993 (expect 3)
+added noise covariate: psi 0.4773018760215417 vs 0.4730040762108766
+RR(ref 0) * RR(ref 1) = 1.0 CI invert: True
+OR(ref 0) * OR(ref 1) = 1.0
+OK  fractional outcome with mass at 0 and 1, q_bounds=(0,1), cross-fit: [[0.1813100518952917, 0.14821703058335495, 0.21436279768395017, 'supported']]
+ERR outcome outside q_bounds: ValueError: observed outcomes fall outside q_bounds (0.0, 1.0): observed range (0.5, 1.5)
+    RAW:     ...<3 lines>...
+zero-weight row vs dropped row: psi, se [0.08815823 0.03946746] [0.08815832 0.03946745] max diff 8.065996359718497e-08
+ERR 0-row frame: DataError: need at least 10 observations; got 0
+ERR polars LazyFrame: DataError: from_frame expects a pandas or polars DataFrame. Use CausalData.from_arrays for numpy input.
+ERR pandas MultiIndex columns: DataError: columns not found in the frame: {'outcome': 'Y', 'treatment': 'A'}; available: [('w', 'W1'), ('w', 'W2'), ('w', 'W3'), ('w', 'W4'), ('w', 'A'), ('w', 'Y')]
+ERR outcome 'yes'/'no' strings: ValueError: could not convert string to float: 'yes'
+    RAW:   File "/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/pandas/core/arrays/arrow/array.py", line 2439, in to_numpy
+OK  categorical treatment with an unused category: [['ate', 0.09257097740567144]]
+OK  unused extra columns holding NaN and objects: [0.09257097740567144]  | equal to ref: True
+ERR user column named like the reserved randomized intercept, randomized=True: DataError: reserved internal column '__cleverly_randomized_intercept__' is already present; rename it
+OK  weights with a cluster: [[0.07205156230483833, 0.03981807783248314, 'supported']]
+OK  one study reused across estimands: ATE again: [0.09257097740567144]  | equal to ref: True
+ERR bare-string treatment_adjustment: DataError: treatment_adjustment takes a sequence of column names; got the string 'W1'
+rcParams unchanged: True open figures: 0
