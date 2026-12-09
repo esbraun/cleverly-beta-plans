@@ -271,3 +271,43 @@ the cost of the `influence_variance` call that accompanies the count (144 ms). T
 per fit, estimate and rows mask: `rank_exposures` runs it once per candidate, and no bootstrap,
 replicate or refit loop runs it per draw. State the waiver and the numbers in the PR body, as
 drafted. The suggested follow-up, caching the cluster factorisation, is optional.
+
+## Re-review remediation
+
+Code commit `a729001b` (cleverly-tmle, on `f0ae0abd`).
+
+| item | change | where |
+| --- | --- | --- |
+| 1 (major) section 5 texts | The `no_cluster_variance_plugin` record's `plain_reason`, `reason`, `assessment_note` and `bootstrap_note` now say "fewer than 3 effective clusters" and define the count. The short `t_reference` note names the effective count. `summary()` appends each withheld or `few_cluster_plugin` estimate's own count to the reason, grouped by count: "ey_regimen[always], ate_regimen[always vs never] read 3 clusters, but their mass is concentrated: the effective number of clusters is 2.32." At equal masses it prints "reads 3.00 effective clusters." | `_inference_status.py`, `_summary/vocabulary.py` (`CLUSTERS_CONCENTRATED`, `CLUSTERS_EFFECTIVE`), `_summary/_estimates.py` (`_cluster_counts`) |
+| 1, test | `test_the_summary_states_the_effective_count_that_withheld` (witness `fit_concentrated_followers`). It fails on `f0ae0abd`'s source (checked with the src changes stashed) and passes now. `test_inference_status_registry` reads the new reason. | `tests/unit/test_longitudinal_cluster_status.py` |
+| 2 (nit) inventory row | The row now names the `cluster_inference_status` doctest and says it already failed at `cd198b3d`. | `inventory.md` |
+| snapshot ruling, option 2 | `test_no_floor_falls` admits a move only where `explained_move` holds on the current fit's own reading of that estimate. The count is `effective_clusters`; the family floor comes from the configuration's patched floors; the own floor is `estimand_floor`; dominance is read from the `EffectiveClusters.concentrated` calls the fit made, matched on the count. Admitted moves: from `influence_curve` or `few_cluster_estimand_plugin` to `few_cluster_plugin` when the rounded count is below min(family, own floor) or the count is concentrated; to `no_cluster_variance_plugin` when K < 3; and from `influence_curve` to `few_cluster_estimand_plugin` when family floor <= rounded K < own floor, not concentrated. A derived ratio reads the fewest of its inputs, with floor 40. Every other move keeps the old rules, measured estimates included. The JSON is unchanged. | `tests/unit/test_estimand_floor_snapshot.py` |
+| snapshot mutant control | `TestTheCountAdmitsOnlyWhatItExplains`: a move to `few_cluster_plugin` at K = 7.6 with floor 8 fails `_check`; dominance admits it; a withhold needs K < 3; an estimand-floor move reads the own floor (14.6 of 15 fails the family test, 12.7 passes); no lighter move is admitted; a missing reading admits nothing. | same |
+
+**Divergences from section 5's text (declare in the PR body).**
+
+- The count J printed is the estimate's `n_clusters`. `ParameterEstimate` does not carry the
+  largest share, so the withheld text omits it.
+- Counts print to two decimals, not `.1f`, so a count just below 3 never prints as "3.0".
+- The experimental and `Kdf < K` texts of section 5 are not added as separate notes. The
+  `few_cluster_plugin` reason gets the same count sentence; the df column already shows `Kdf`.
+
+**Move the review did not list.** The rerun found more than the 5 moves the review named. Moves
+from `influence_curve` to `few_cluster_estimand_plugin` occur at J equal to the configuration's
+count: drtmle ey1/ey0 at K = 12.70 (own floor 15), ltmle `ey_regimen` at 9.55 (12), tmle ey1/ey0
+at 8.72 (10). Each sits between the family floor and the estimate's own floor. The conditioned
+rule admits them on the same reading.
+
+**Checks.**
+
+- These pass (273): `test_estimand_floor_snapshot` (every configuration),
+  `test_longitudinal_cluster_status` and `test_inference_status_registry`.
+- `test_summary_contract`: 6 failures, and the same 6 fail on `f0ae0abd` and on `11fa724f~1`
+  (before F1). F1 did not cause them. They are 5 `longitudinal:clustered_weighted` readings,
+  where the df cell prints a raw float (5.927094596511634) and the table passes the width, and
+  `test_note_numbers_come_from_constants` (`degenerate_mechanism` writes "1e-6"). Out of scope;
+  this needs an owner row.
+- `ruff check`, `ruff format`, `mypy` (project config, 343 files) and `nox -s docs` (`-W`) pass.
+- Docs: `user-guide/inference.md` ("below 3 effective clusters", and the note gives the count)
+  and `user-guide/reading-output.md`. `docs_impact --worktree` lists pages from the whole
+  branch; the PR body owes them waivers or edits.

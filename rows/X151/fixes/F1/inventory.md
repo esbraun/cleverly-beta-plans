@@ -99,6 +99,6 @@ Compiled from the branch's targeted runs (plan section 9 asks for one fast-suite
 | `test_few_cluster_arm_means_design.py::test_the_declared_bounds_of_an_estimated_mechanism_tame_the_witness` | few-cluster floor arm means pins `J - 2`; tmle_stacked_d5_estimated at J=10 reads 3.90. Regeneration |
 | `test_support_rows.py::TestCases::test_a_case_classifies_to_its_own_row[...case_control_design_ii_j2_ate]` | case-control-known-prevalence: unequal matched-set masses read K < 40, key dependence moves clustered -> t; row `T-case-control.design-ii` needs regeneration |
 | `few-cluster-confirm record` | committed run used the V0 defect check; study code now checks V3. Regeneration |
-| `inference/cluster.py doctest (cluster_reference_df)` | fixed in 83c76164: the giant-cluster example now has K >= 3 |
+| `inference/cluster.py doctest (cluster_inference_status)` | already failing at cd198b3d (the old 300/700 example reads K = 11.03 and `influence_curve`); fixed in 83c76164: the giant-cluster example (400/600) now reads K >= 3 |
 | `test_structural_nested_mean.py few-cluster interval` | fixed in 83c76164: df read within 0.2 of the Kish count |
 | `test_clustered_cross_fitted_ltmle.py zero-mass mutant` | fixed in 83c76164: the mutant also patches the restamp's count |
