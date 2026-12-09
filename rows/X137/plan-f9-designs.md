@@ -1,6 +1,6 @@
 # X137 part 2a: one observed design per node, plan designs by row (X163-F9 serial)
 
-Rev 2, 2026-12-07 (plan review 1 remediated, `plan-f9-review-1.md`). Owner: X137. Finding: X163-F9 (TRACKER fix table 9e), serial part. The
+Rev 3, 2026-12-09 (plan review 1 remediated, `plan-f9-review-1.md`; rev 3 records implementation review 1's amendments, `implementation-review-f9-1.md`). Owner: X137. Finding: X163-F9 (TRACKER fix table 9e), serial part. The
 `n_jobs=4` part belongs to X136 and is not touched here.
 
 ## 0. Measured
@@ -83,11 +83,12 @@ current-level fit and S slot designs on a slot fit.
   `rows(test)` for plan B leaves the observed design byte-equal to a saved copy.
 - **Estimates.** `LTMLE` (iterated mean and hazard one-step, current-level and plan fits) and
   `SDR` on a small panel with 3 plans and censoring return estimates and influence curves
-  byte-equal to the values recorded on main 98d183c2 (generated once by a probe in the row
-  folder and pinned in the test as hashes), at `n_jobs=1` and at `n_jobs=2` on the process
+  bit-identical to the values recorded on main 98d183c2 by `f9/pins/pin_fits.py` (rev 3: the
+  test pins psi, variance and influence-curve sums of squares at rel 1e-9 rather than hashes,
+  so library drift across CI interpreters does not fail it), at `n_jobs=1` and at `n_jobs=2` on the process
   backend. The before/after byte-equality of the X163 R0 and R1 cells is the end-to-end check.
-- **Memory.** A traced `_categorical_node` call at 20k x 50 holds under 2.5 designs above its
-  input; the mutation that materialises every plan design exceeds R + 1.
+- **Memory.** A traced `_categorical_node` call at 20k x 50 holds under 3.0 designs above its
+  input (rev 3: the traced figure includes the fit's own data, about one design); the mutation that materialises every plan design exceeds R + 1.
 - **Read-only observed design.** With `Folds.single`, a learner that writes to its input
   (part 1's `_Centring` stub) leaves the estimate unchanged and does not raise. On one fold the
   observed predict still makes one transient whole-design copy through `owned()`, one fewer than
