@@ -14,6 +14,10 @@
   ask the coordinator to hold the F1 Part 2 runners that overlap F5 (list in
   `fixes/F5/probes/out/r51_regen.txt`, about 1,419 core-h), write the d4 declaration and runner brief,
   then implement in cleverly-tmle after the FREEZE lifts and regenerate F1+F5 once (about 2,400 core-h).
+- F5 d4 READY (2026-12-09): `fixes/F5/d4/` written, smoked and design-reviewed ("Design review of d4"
+  in `fixes/F5/plan-review-1.md`; MOVER t fix and rule 3'(a) law-average amendment made before launch).
+  Runner pin RUN=5bae430c623fc7603a253826cbde3374c2e3bf20, brief `fixes/F5/d4/runner-brief.md`
+  (phase A 2 shards, SL 3 shards, B 3 shards; 60.3 CPU-h). Start only after Eric picks E3 option 1.
 - F1 registered study `cluster-mass-concentration` PASSED (2026-12-09, RUN cleverly `a8e33bfe`, 4 shards,
   0 errors, units in `fixes/F1/cmc/result/units/`, `summary.json`/`summary.txt`): G0-G4 true, every
   mutation control fired, pooled safety 0.956. Routed reds, as declared: iid_mix6 ATE 0.947 and iid_mix30
