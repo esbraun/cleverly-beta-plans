@@ -18,7 +18,10 @@ def _simulate(n, T, rng, factors=None, censor=False):
             d = factors[t] if np.ndim(factors) else factors
             pi = d * pi / (d * pi + 1 - pi)
         A = rng.binomial(1, pi)
-        cols[f"L{t}"], cols[f"A{t}"] = L, A
+        if censor:  # nodes after dropout are unrecorded
+            cols[f"L{t}"], cols[f"A{t}"] = np.where(alive, L, np.nan), np.where(alive, A, np.nan)
+        else:
+            cols[f"L{t}"], cols[f"A{t}"] = L, A
         if censor:
             c = rng.binomial(1, expit(2.5 - 0.3 * W - 0.4 * A))  # 1 = remains observed
             alive &= c.astype(bool)

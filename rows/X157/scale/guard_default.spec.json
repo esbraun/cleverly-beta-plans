@@ -1,0 +1,1 @@
+{"cell_id": "X157-ipsi-jobs4-default", "route": "../../rows/X157/probes/ipsi_route.py:build", "data": {"family": "longitudinal", "n": 100000, "p": 100, "categorical": "codes"}, "learner": "L0", "repeats": 1, "n_jobs": 4, "wall_budget_s": 3600, "memory_budget_bytes": 14500000000}

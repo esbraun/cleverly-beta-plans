@@ -88,7 +88,17 @@ k = 3 SE unless stated; the smoke alarm rule is the plan's (coverage below 0.90,
 
 ## C6 scale
 
-SCALE
+In progress. The table below holds cells done so far; the rest are running (L0 harness, routes in `probes/x165_routes.py`).
+
+| route | cell | wall | overhead | peak | fits (planned) | verdict so far |
+| --- | --- | ---: | ---: | ---: | --- | --- |
+| snmm | R0 | 33 s | 26.6 s | 1.75 GB (2.88 designs) | 200 (200) | pass |
+| snmm | n 300k | 103 s | | 4.72 GB | 200 | pass |
+| snmm | p 20 / 100 / 300 | | 10.2 / 28.5 / 67.1 s | 0.77 / 1.75 / 4.27 GB | 200 | p exponent about 0.8, pass |
+| blip | R0 (machine loaded) | 185 s | 176 s | 4.19 GB | 450 (450) | to judge against R1 learner time |
+| blip | n 10k / 30k | 12 / 54 s | 11 / 50 s | 0.82 / 1.49 GB | 450 | |
+
+Pending: blip n ladder top and p ladder, learned and separable ladders, and an R1 (CatBoost) cost estimate or runner brief. SNMM, blip and learned regimens have no public `planned_fits`. Both SNMM and blip take no `max_memory_bytes` (n/a).
 
 ## C7 API consistency
 

@@ -1,0 +1,90 @@
+X158-F6 MSM probe (does X158-F2's continuous-dose MSM share F6's saturation?)  2026-12-07
+
+Code: cleverly-tmle origin/claude/x158-f2 at 66c91ff627, detached worktree /tmp/claude-0/f6-msm/wt.
+Law: A1 alarm law (A | W ~ N(2.5 + 0.6 W1 - 0.5 W2, 1), binary Y, logistic Q). Oracle Q.
+Estimand: MSM.linear(doses=(d1, dK)), phi = (1, a), h = 1, identity link, the F2 integral over
+[d1, dK]; intervals tail = [1.5, 4.0], interior = [1.5, 3.5]. Quadrature: the library's coarse
+rule (msm_rule: GL4 per piece, breaks at the doses and the default density bins' edges/centres).
+Estimators (msm_core.py): cur = the library's submodel (covariate h phi / g at rows and nodes,
+library iterative loop with the alpha = 0.9995 shrink after each step); wtd = covariate h phi
+(1{A in I} at the row), row weights 1/g(A|W), same loop; os = one-step from the initial Q.
+SE = sd(IC)/sqrt(n), IC = M^-1 [H (Y - Q*) + sum_j m_j phi_j (Q*_j - phi_j' beta)].
+Truth: GL64 x GH80 integral (checked against 1e6-draw Monte Carlo, agreement ~1e-4).
+
+Validation of cur against the library (validate.py; run.py inh checks every fit): TMLE(msm=...,
+oracle Q, A1 OracleHazard or the F2 study's IntervalNormalHazard, cross_fit=False, max_iter=100,
+tol=1e-12), reimplemented on the fit's own density, nodes and masses: max |d beta| 1.2e-11,
+max |d SE| 1.1e-12 (10 oracle-hazard and 6 interval-normal fits), and max |d beta| 3.5e-11 over
+all 800 fitted-density fits of inh_2000. Two library details are needed for the match: the
+shrink of targeted predictions to [5e-4, 0.9995] (it pins node cells), and the outer loop that
+re-solves after a row is pinned (about 1% of tail fits take 2-7 outer iterations).
+
+Seeds: 500,000 + r (n = 2,000; true g and fitted density share them), 600,000 + r (n = 8,000).
+Coverage is 95% Wald; MCSE in parentheses; paired differences are per-rep differences of the
+coverage indicators, MCSE = sd / sqrt(R).
+
+true_2000.jsonl: R = 2000
+  interval tail (1.5, 4.0): truth 0.675055, -0.103365
+    intercept cur 0.925(0.006) bias -0.0035 sd/se 1.08 | wtd 0.947(0.005) bias +0.0006 sd/se 1.01 | os 0.948(0.005) bias +0.0004 sd/se 1.02
+              paired wtd-cur +0.0220 (0.0037)  os-cur +0.0225 (0.0043)  [sd: cur 0.0662 wtd 0.0634 os 0.0643]
+    slope     cur 0.909(0.006) bias +0.0017 sd/se 1.11 | wtd 0.947(0.005) bias -0.0001 sd/se 1.02 | os 0.951(0.005) bias -0.0000 sd/se 1.03
+              paired wtd-cur +0.0370 (0.0046)  os-cur +0.0410 (0.0047)  [sd: cur 0.0256 wtd 0.0242 os 0.0247]
+    cur saturation: node cells pinned at the alpha bound: mean 1.15e-03, reps with any 0.955; mean quadrature mass per row at pinned nodes 2.67e-03 (range length 2.5); max |eps'H| at nodes: median 66.90, 90% 349.28
+  interval interior (1.5, 3.5): truth 0.662436, -0.097697
+    intercept cur 0.929(0.006) bias -0.0007 sd/se 1.07 | wtd 0.946(0.005) bias +0.0012 sd/se 1.03 | os 0.949(0.005) bias +0.0012 sd/se 1.02
+              paired wtd-cur +0.0170 (0.0036)  os-cur +0.0195 (0.0038)  [sd: cur 0.0750 wtd 0.0729 os 0.0730]
+    slope     cur 0.933(0.006) bias +0.0005 sd/se 1.07 | wtd 0.944(0.005) bias -0.0004 sd/se 1.03 | os 0.946(0.005) bias -0.0004 sd/se 1.02
+              paired wtd-cur +0.0105 (0.0033)  os-cur +0.0120 (0.0037)  [sd: cur 0.0300 wtd 0.0289 os 0.0290]
+    cur saturation: node cells pinned at the alpha bound: mean 2.72e-04, reps with any 0.813; mean quadrature mass per row at pinned nodes 4.72e-04 (range length 2.0); max |eps'H| at nodes: median 17.67, 90% 70.99
+  largest wtd-cur gain: tail slope +0.0370 (0.0046); decision threshold 0.02 -> MET
+
+true_8000.jsonl: R = 2000
+  interval tail (1.5, 4.0): truth 0.675055, -0.103365
+    intercept cur 0.933(0.006) bias -0.0031 sd/se 1.06 | wtd 0.956(0.005) bias -0.0013 sd/se 1.01 | os 0.957(0.005) bias -0.0013 sd/se 1.01
+              paired wtd-cur +0.0225 (0.0039)  os-cur +0.0230 (0.0042)  [sd: cur 0.0334 wtd 0.0321 os 0.0322]
+    slope     cur 0.915(0.006) bias +0.0012 sd/se 1.09 | wtd 0.951(0.005) bias +0.0005 sd/se 1.02 | os 0.953(0.005) bias +0.0005 sd/se 1.02
+              paired wtd-cur +0.0360 (0.0047)  os-cur +0.0375 (0.0049)  [sd: cur 0.0130 wtd 0.0124 os 0.0125]
+    cur saturation: node cells pinned at the alpha bound: mean 3.84e-04, reps with any 0.958; mean quadrature mass per row at pinned nodes 9.26e-04 (range length 2.5); max |eps'H| at nodes: median 78.78, 90% 366.36
+  interval interior (1.5, 3.5): truth 0.662436, -0.097697
+    intercept cur 0.942(0.005) bias -0.0010 sd/se 1.01 | wtd 0.951(0.005) bias -0.0003 sd/se 0.99 | os 0.948(0.005) bias -0.0003 sd/se 0.99
+              paired wtd-cur +0.0090 (0.0031)  os-cur +0.0065 (0.0032)  [sd: cur 0.0360 wtd 0.0355 os 0.0355]
+    slope     cur 0.938(0.005) bias +0.0003 sd/se 1.02 | wtd 0.950(0.005) bias +0.0000 sd/se 1.00 | os 0.951(0.005) bias +0.0000 sd/se 1.00
+              paired wtd-cur +0.0120 (0.0031)  os-cur +0.0130 (0.0033)  [sd: cur 0.0144 wtd 0.0142 os 0.0142]
+    cur saturation: node cells pinned at the alpha bound: mean 6.76e-05, reps with any 0.815; mean quadrature mass per row at pinned nodes 1.35e-04 (range length 2.0); max |eps'H| at nodes: median 18.50, 90% 71.48
+  largest wtd-cur gain: tail slope +0.0360 (0.0047); decision threshold 0.02 -> MET
+
+inh_2000.jsonl: R = 400
+  interval tail (1.5, 4.0): truth 0.675055, -0.103365
+    intercept cur 0.930(0.013) bias -0.0063 sd/se 1.04 | wtd 0.960(0.010) bias -0.0012 sd/se 0.98 | os 0.958(0.010) bias -0.0015 sd/se 0.99
+              paired wtd-cur +0.0300 (0.0085)  os-cur +0.0275 (0.0102)  [sd: cur 0.0637 wtd 0.0611 os 0.0623]
+    slope     cur 0.927(0.013) bias +0.0031 sd/se 1.07 | wtd 0.958(0.010) bias +0.0009 sd/se 0.98 | os 0.958(0.010) bias +0.0010 sd/se 1.00
+              paired wtd-cur +0.0300 (0.0111)  os-cur +0.0300 (0.0105)  [sd: cur 0.0246 wtd 0.0233 os 0.0238]
+    cur saturation: node cells pinned at the alpha bound: mean 1.09e-03, reps with any 0.950; mean quadrature mass per row at pinned nodes 2.56e-03 (range length 2.5); max |eps'H| at nodes: median 68.27, 90% 392.06
+  interval interior (1.5, 3.5): truth 0.662436, -0.097697
+    intercept cur 0.935(0.012) bias -0.0068 sd/se 1.06 | wtd 0.960(0.010) bias -0.0047 sd/se 1.02 | os 0.965(0.009) bias -0.0049 sd/se 1.02
+              paired wtd-cur +0.0250 (0.0086)  os-cur +0.0300 (0.0085)  [sd: cur 0.0749 wtd 0.0730 os 0.0734]
+    slope     cur 0.953(0.011) bias +0.0034 sd/se 1.08 | wtd 0.960(0.010) bias +0.0025 sd/se 1.04 | os 0.960(0.010) bias +0.0025 sd/se 1.04
+              paired wtd-cur +0.0075 (0.0066)  os-cur +0.0075 (0.0066)  [sd: cur 0.0303 wtd 0.0295 os 0.0297]
+    cur saturation: node cells pinned at the alpha bound: mean 2.92e-04, reps with any 0.835; mean quadrature mass per row at pinned nodes 5.26e-04 (range length 2.0); max |eps'H| at nodes: median 21.56, 90% 88.52
+  largest wtd-cur gain: tail intercept +0.0300 (0.0085); decision threshold 0.02 -> MET
+
+(true_*: true closed-form g; inh_2000: the library fit's density from IntervalNormalHazard.)
+
+DECISION (F6 plan, "The continuous MSM (X158-F2)"): the weighted variant's paired coverage gain
+is at least 0.02 at an MSM coefficient: tail slope +0.037 (0.005) at n = 2,000 and +0.036 (0.005)
+at n = 8,000, tail intercept +0.022 (0.004) / +0.023 (0.004), and with the fitted density +0.030
+at both tail coefficients and the interior intercept. The threshold is met, so the change joins
+F2 part A before F2 regenerates.
+
+Notes:
+- The current submodel's under-coverage does not shrink from n = 2,000 to 8,000 (tail slope
+  0.909 -> 0.915; interior 0.933 -> 0.938), as in the dose-curve finding. It comes mostly from
+  spread: SD/SE 1.09-1.11 (tail slope) against 1.02 for wtd and os. Its SD is about 5% larger
+  than wtd's, and its bias is about 0.1 SD.
+- The mechanism is the same: max |eps'H| at the nodes has a median of 67-79 on the tail interval
+  (90th percentile about 350), and about 96% of tail fits pin node cells at the alpha bound.
+- The interior interval shows a smaller effect: gains +0.010 to +0.017 with true g, below the
+  threshold at n = 8,000 (+0.009, +0.012), and +0.025 on the intercept with the fitted density
+  (R = 400, MCSE 0.009).
+- The weighted variant and the one-step agree to within one MCSE everywhere, and both cover at
+  0.944-0.960.

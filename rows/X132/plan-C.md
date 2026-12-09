@@ -1,10 +1,6 @@
 # X132 plan, Part C: the remaining families and designs
 
-Rev C4, 2026-12-04 (applies short check `rows/X132/plan-check-B3C3.md`: C-1 to C-4; final for
-implementation). Rev C3 remediates re-review C2 (`rows/X132/plan-review-C2.md`: amend then implement;
-3 major, 9 minor, 4 nits, all adopted; second table at the end). Rev C2 reworked rev C1 after plan review C1 (`rows/X132/plan-review-C1.md`: verdict
-rework; 10 major, 11 minor, 4 nits, all adopted; table at the end). Blip projections moved to Part
-B (`plan-B.md` rev B4, 1.1 item 6).
+Rev C7, 2026-12-06. Final for implementation; blip projections are Part B's (`plan-B.md`, 1.1 item 6).
 
 Code anchors are at cleverly-tmle `db62f9e780` (main). Scope: `rows/X132/scope.md`, Part C. Base:
 Part A (`rows/X132/plan.md` rev 13.3) and Part B (`rows/X132/plan-B.md` rev B4), whose ratio form
@@ -117,8 +113,9 @@ Each member reads a factor of this weight, in B 2.2's ratio form, from the uncli
   `g` because the tilted `g` solves `sum (A - g*) columns = 0` on all rows. Reading it would shrink
   the member toward its null by construction. The two differ by the `O_p(n^{-1/2})` tilt, and the
   reading names the tilt and the shrink bound.
-- **Family:** the members join the mediation calibration family of `nuisance_models()` (X130 Part
-  D's `mediation_nuisance_report` with its pseudo-regression slopes), counted label-free.
+- **Family:** the members join the calibration check's family (X130 Part D: the pseudo-regression
+  slopes that `diagnostics.learners()` tests), counted label-free. `inverse_weight_calibration(result)`
+  and that check read them; the `nuisance_models()` report carries no reading and points to both.
 - **No bands.** A mediation balance table would be a new diagnostic, and `covariate_balance` refuses
   mediation for its own reason.
 
@@ -137,7 +134,8 @@ target (`:1476`), so it has about `n` points.
 censoring hazard leaves that event out of its risk set (`engine.py:14-16`; the engine shifts each
 event below tied censoring times before fitting). A row's weight uses `S_c(u-)`, so the step at its
 own event time is not a factor of its weight. The censoring steps of row `i` are therefore
-`u_k < X_i` for an event row and `u_k <= C_i` for a censored row, with label "not censored at `u_k`"
+`u_k < X_i` for an event row and `u_k <= C_i` for a censored row (both also `u_k` strictly
+before the last target time), with label "not censored at `u_k`"
 and law `Bernoulli(1 - lambda_k(a, L))`. Review C1's probe (`review-C1/ties.py`) found that putting
 event rows back into the risk set at their own time gives `z = 4.3` per data set under the null.
 Section 4 carries that mutation.
@@ -149,8 +147,10 @@ so every group moment has mean zero under a correct crude-hazard model and a cor
 **A flag reads the censoring model or the propensity.** Independent censoring identifies the
 estimand but cannot be read from these data, and "cannot show" says so.
 
-**The cumulative member per arm:** the treatment step, then the censoring steps up to the last target
-time. It uses B 2.3's moment, null-form variance (`M_{k-1}^2 lambda_k/(1 - lambda_k)` at a censoring
+**The cumulative member per arm:** the treatment step, then the censoring steps strictly before the
+last target time (study review P0-C-2, B1). A weight at a target time `t` divides by `S_c(t^-)`, so
+a step at or after the last target time enters no weight; an administrative end of follow-up
+there has a hazard near one and would decide the member by a step it never tests. It uses B 2.3's moment, null-form variance (`M_{k-1}^2 lambda_k/(1 - lambda_k)` at a censoring
 step) and stratifier `Omega` (here `1/(pi S_c)` before the floor).
 
 **Storage step (streamed sufficient statistics).** Per-pair storage is `O(n M)`. That is about
@@ -174,7 +174,8 @@ only what the member needs, in two loops over the blocks:
 - **A step with `lambda_k = 1`** (`censoring_jumps` clipped to `[0, 1]`): a row at risk that is
   not censored there is a finding with `p = 0` and the row count, as A's rows at a score of 0 or 1;
   the pair is removed from the Wald and counted.
-- **Why a censored row's last step is in the member:** the step at `C_i` is not a factor of its
+- **Why a censored row's last step is in the member** (when `C_i` is before the last target time;
+  a row censored at or after it has no step there): the step at `C_i` is not a factor of its
   weight, but it is in the censoring hazard's risk set and carries the zero label, which is what
   the increments test.
 
@@ -252,7 +253,8 @@ stays out of the family, as a small-stratum row does.
 - **Members:** treatment per arm at each decision visit, on the units at risk that have followed the
   regime so far (B 2.1). These use `cl_visit_models`' visit index and minimum-rows omission
   (`_learner_families.py:1414`). There is also a cumulative member per regime, over the decision and
-  censoring steps in time order, with 2.2's reference rule. Units are independent; a cluster term
+  censoring steps in time order (the censoring steps strictly before the last target time, as
+  2.2), with 2.2's reference rule. Units are independent; a cluster term
   is added only when the data declare clusters above units.
 - **Family:** X130 Part D's continuous-longitudinal family (`cl_propensity_report`, `:1375-1387`),
   counted label-free.
@@ -479,12 +481,42 @@ gated and recorded rates are separate, as in B 5.2:
   times at 0.0025, so a 0.0125 gate alone would pass it. Single-member references with exact or
   Bernoulli redraws keep the 0.0125 gate.
 - **Recorded, ungated:** each member's rate at `0.05/m`, and the bands' per-row rates.
+- **Band kinds** (study review P0-C, B1): the band family holds about 30 rows (3 confounding, 9
+  joint, 18 censoring), so a per-kind gate at 0.075 would pass a joint kind at four times its
+  share. Each of the joint and censoring kinds is gated at `1.5 x 0.05 k/m` (`k` its tested rows,
+  `m` the family, per key); the confounding rows (Part A's exact redraw) have no candidate gate.
+  The stop gate reads the family that ships, per law: the confounding rows and the gated kinds'
+  rows, a key's finding when any stored p-value is below 0.05 over their count, at 0.075 (study
+  review P0-C-2, B2; a descriptive kind leaves the shipped family, so its level moves). The
+  shipped eligibility rule (`e_min`) depends on the family size, so the shipped eligible set can
+  differ slightly from the one recomputed from the stored p-values; the gate reads the stored
+  p-values and is not refitted.
+- **CL above the cap** (review P0-C, B2): the CL candidates are compared on the same steps rather
+  than at a rejection rate. Per regime of 200 learned fits (law CT-day, `n = 1000`) the exact skip
+  redraw, the endpoint redraw (30,000 draws each) and the chi-square give critical values at
+  `0.05/m`, `m` the fit's family; a candidate's size is the share of exact-null draws at or above
+  its critical value, and its mean over regimes must lie in `[0.4, 1.5] x 0.05/m`, with at most
+  10% of regimes above `1.5 x 0.05/m`. That share reads per-regime estimates (relative sd near
+  0.14 at 30,000 draws), so under a uniform inflation it binds near 1.25x: stricter than the
+  mean bound, never looser. The share is recorded per regime label too. This reads
+  the tail gate's quantity directly, at the learned fits' own runs, which a cap-patched oracle
+  law could not reproduce.
+- **Gate roles.** A *candidate* gate decides whether a form ships: the compatibility reference,
+  each above-cap candidate (survival endpoint per member and family-wise, survival chi-square per
+  member, CL endpoint and chi-square), each band kind. Its failure selects the fallback in the
+  table and is not a failure of the pilot. A *stop* gate checks what ships whatever the decisions:
+  the mediation and `cs-ties` family-wise gates, the `cs-ties` cumulative members' reference gates
+  (the exact skip redraw), each band law's shipped-family gate (confounding plus gated kinds), and the timing
+  fits' family size (the `cs-heavy` level `0.05/5` rests on it). A failed stop gate halts the
+  declared study until the row finds its cause.
 
 | decision | law, `n` | `R` | gates | fallback |
 | --- | --- | --- | --- | --- |
 | compatibility member reference (2.1) | mediation oracle, 2,000 | 10,000 | reference; mediation family-wise | numbers only |
-| continuous-survival endpoint redraw, then chi-square, above `PAIR_CAP` (2.2) | heavy-weight survival law (99th percentile of `1/(pi S_c)` over 50), 4,000, cap patched | `2000 m` | tail gate; family-wise | numbers only above the cap |
-| continuous-time band variance (2.3) | survival oracle, 2,000, with the floor binding near 5% of known rows in one arm | 10,000 | family-wise over the band family | empty bands with the reason |
+| continuous-survival endpoint redraw, then chi-square, above `PAIR_CAP` (2.2) | heavy-weight survival law (median 99th percentile of `1/(pi S_c)` over 50), 4,000, steps dropped from the oracle record; largest step hazard recorded | `2500 m` (`m = 5`, the learned fit's family, checked on the timing fits) | endpoint: tail gate per cumulative member and family-wise; chi-square: tail gate per member | chi-square, else numbers only above the cap |
+| continuous-time band variance (2.3) | survival oracle, 2,000, with the floor binding near 5% of known rows in one arm | 10,000 | per row kind at `1.5 x` its share (joint, censoring); the shipped family (confounding plus gated kinds) at 0.075 | that kind's SE alone (`_IPCW_FORM[kind]`) |
+| continuous-time band variance, heavy censoring (2.3; review C MA1) | survival oracle, 2,000, censoring heavy enough that some known rows have small `S` above the floor (the 2.3 probe's law, sd of z 1.5-3.6 on arm-1 censoring rows) | 10,000 | as the row above | that kind's SE alone |
+| continuous-time longitudinal above the cap (2.4; review C mi2) | 200 learned CL fits (law CT-day, 1,000), each regime's runs | 30,000 exact and endpoint draws per regime | size under the exact null in `[0.4, 1.5] x 0.05/m`, endpoint then chi-square | chi-square, else numbers only above the cap |
 | two-phase augmented reference (2.6) | outcome-dependent two-phase, fitted `pi`, 4,000 cohort | 10,000 | reference; family-wise | numbers only |
 | case-control candidates (i), (ii) (2.6) | unmatched and matched, 2,000 | 10,000 each | reference; family-wise; first that passes | numbers only |
 | replicate `F`, floor-40 variant (2.6) | JKn with `nu = 30`, bootstrap with `nu = 60`, BRR with `nu = 16` | 10,000 | reference; family-wise | numbers only |
@@ -493,8 +525,12 @@ gated and recorded rates are separate, as in B 5.2:
 The two-phase row runs the shipped fit (the tilted `pi*` is part of what is measured); the other
 reference rows run the member statistic on the law's scores, as A's P0-d did.
 
-P0-C also times the storage steps and readings at `n` in {2,000, 10,000}, and records the share of
+P0-C also times the storage steps and readings at `n` in {2,000, 10,000} on untied times (tied
+times store at most about 116 `n` steps, below the cap by construction), and records the share of
 survival readings above `PAIR_CAP`.
+
+`R = 2500 m` (12,500) for the survival above-cap row, not B's `2000 m`, so the tail gate's
+pass probability at a correct reference stays near 0.997 at `m = 5`.
 
 ## 6. Docs
 
@@ -508,6 +544,34 @@ survival readings above `PAIR_CAP`.
 - Release notes for every family whose calibration family grows.
 
 ## 7. Order of work
+
+The X130 `learner-assessment-families` study's slope cells of laws S (mediation) and CS
+(continuous survival) read the calibration family that Part C's members grow, so they get the
+targeted regeneration Part B gave law L1 (`tests/studies/evidence/family_regen.py`, which says
+those laws keep their slopes until Part C), before the families PR merges.
+
+That module gains stages. Stage B is Part B's rerun as installed. Stage C reruns from stage B's
+installed composite, which its plan (`tests/canonical/family-regen-plan-C.json`) pins by
+manifest digest, by stage B's composite entry and by its rows' digest; it refuses any other
+baseline. It selects the 1,200 `history` keys of pipelines P-ok-M, P-hSL, P-hdrop (law S) and
+P-ok-CS, P-gSL-CS, P-gdrop-CS (law CS); the moved cells are their `__slope` cells; the
+witnesses (99 keys) follow the stage B rule and now include law L1's replaced keys, which must
+replay stage B's rows. Recomputed printed columns: `c_m1_slope_rate_hdrop`, `c_m1_h_error`,
+`c_m1_pseudo`, `c_m1_ok_count`, `c_s1_slope_rate_gdrop`, `c_s1_errors`, `c_s1_ok_count`,
+`labels`, `family`, `rules`. Every committed S and CS slope flag is 0 (and every pseudo-slope
+count), and a larger family can only clear a flag, so the rows, `properties.csv` and
+`printed.csv` are expected to come back unchanged; the run's outputs are the replay, the sidecar
+(each slope at the new family) and the record (study review `study-review-family-regen-C.md`).
+The carried `c_m1_ratio`, `c_s1_ratio` and P-ok-M's `c_m2_se_ratio` entries read the replaced
+keys' samples and are recomputed and held to the committed entries; the witnesses that stage B
+replaced are held to stage B's sidecar numerically. The run uses the code P0-C's decisions
+leave, re-smoked there, on a full clone so the record's audit range resolves. The
+replay, the old-family flag check (old family: the slopes alone, as neither law had members
+before Part C) and the splice are stage B's. The manifest moves stage B's composite entry to
+`composite_history` and names stage C's record (`family_regen/record-C.json`) and sidecar
+(`family_regen/slope-readings-C.parquet`); `validate` checks every installed stage and the
+chain. The run waits for P0-C's decisions, since the compatibility member's reference decides
+whether it counts in the mediation family.
 
 Part C's code builds on Part B's branch (the ratio form and the cumulative member). It ships after
 Part B merges, in two PRs: families (2.1-2.5, 2.7), then designs (2.6). The designs need their own
@@ -566,3 +630,40 @@ Eric's card and applies here the same way.
 | n2 incremental `g_delta` | 2.1 |
 | n3 skip cost | 2.2 |
 | n4 pilot runs | 5.2 last paragraph |
+
+## Remediation of study review P0-C
+
+| finding | where it went |
+| --- | --- |
+| B1 band gate too loose | 5.2 "Band kinds": per-kind gate at `1.5 x` share, family-wise gate over the gated kinds, confounding recorded |
+| B2 CL band accepts anti-conservative forms | 5.2 "CL above the cap": size under the exact null in `[0.4, 1.5] x 0.05/m`; ratios recorded |
+| S1 stop list meaningless | 5.2 "Gate roles": candidate and stop gates; the brief states each outcome |
+| S2 harness differs from 5.2 | 5.2 table rows rewritten; `R = 2500 m` stated; `cs-heavy` family-wise gate added |
+| S3 timing on tied times | 5.2 last paragraph: untied times |
+| S4 largest step hazard | `cs-heavy` records it and the paired exact-endpoint p-values |
+| S5 vacuous family check | the timing fits' family size is a stop gate |
+| n1-n3 | law docstring (median); brief wording; `missing` count per member rate |
+
+## Remediation of study review P0-C-2
+
+| finding | where it went |
+| --- | --- |
+| B1 the step at the last target time decides the CL cell | 2.2 and 2.4: censoring steps strictly before the last target time; library recorders and witnesses (tmle 18870f2a). Re-smoke: largest step hazard 0.018-0.035, endpoint size 0.0026-0.0041 and chi-square 0.0029-0.0038 against 0.0031 |
+| B2 band `all` gate vacuous | 5.2 "Band kinds": the shipped-family stop gate from stored p-values |
+| S1 CL mean hides a regime | 5.2: share of regimes above `1.5x` at most 10% |
+| S2 timing step hazard | `timing_record` records it |
+| S3 per-row rate at `0.05/m` | recorded |
+| nits | chi-square `None` counted as `_member_rate` does; survival skip-redraw decision dropped (its gates are stop gates); two-law and stop-path tests; brief runs timing first |
+
+## Study review of the stage C regeneration
+
+Verdict queue after fixes (`study-review-family-regen-C.md`), no blocker. S1 wording above; S2
+earlier-sidecar comparison and S5 replayed entries in `family_regen.py`; S3 and S4 in the run's
+brief; S6 (the method-evidence page names stage C) at registration; nits N1-N3 fixed, N4 kept.
+
+## Study review P0-C-3
+
+Verdict: queue as is (`study-review-p0c-3.md`); 4 should-fix and 3 nits, fixed before the brief's
+commit: engine-level step-cutoff tests on administrative ends (survival, restricted horizon, CL;
+each of three mutations fails one), the planted stop-path p-value at 0.01, a CL share test, the
+brief's expected CL decision, and these plan passages.

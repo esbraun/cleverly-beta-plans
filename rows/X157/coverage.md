@@ -48,14 +48,19 @@ pass: [promises.md](promises.md), every promise with its check.
 | missing outcome | pass: in sample fits; cross-fitted refuses before any learner (documented contract) | p05 |
 | weights, clusters (80), strata, known g, string labels | pass: fit, summary, to_frame, plot | p05 |
 
-Remaining C3 items (1% treated, perfect separation, NaN in treatment, polars and Arrow input,
-p > n) are run in `p10_edges.py` (pending).
+| 1% treated, cross-fitted | pass: fits, experimental | p10 |
+| perfect separation, in sample | pass: `odds x2` equals the natural course, as q = g at g in {0, 1} requires; the truncation warning is false here, **X157-F8** (minor) | p10 |
+| NaN in treatment, covariate or outcome; inf in a covariate | pass: `DataError` naming the column and the indicator to declare | p10 |
+| Int64 and categorical treatment; polars, pyarrow Table, Arrow-backed pandas; dotted names; float32 covariates | pass: identical to the numeric pandas reference | p10 |
+| p > n (80 columns, 60 rows), in sample | fits with separation warnings; every tilt equals the natural course and nothing says why: **X157-F9** (minor) | p10 |
+| IPSI with covariates recorded after dropout | pass: `DataError` naming the column and the count (first p10 run, a probe-law bug) | p10 |
+| IPSI with dropout (5 nodes, 40% censored by the end), n = 3,000, one replicate | pass: fits, experimental; estimates within 1.7 SE of the truth for tilts 1, 2, 0.5 | `_longlaw.py` fixed, `/tmp` rerun |
 
 ## C4 errors and refusals
 
 | item | verdict | evidence |
 | --- | --- | --- |
-| one-intervention `IncrementalEffect` (point and longitudinal) | **X157-F1** | p01, p08 |
+| one-intervention `IncrementalEffect` (point and longitudinal) | **X157-F1**, fixed by cleverly-tmle #1034 (X156) | p01, p08 |
 | reference not among the interventions | pass: `DataError` in planned_fits and estimate | p01 |
 | `g_bounds` on an incremental fit | pass: refused before any learner with the estimand reason | p05 |
 | `IncrementalMean` with `repeats=2` refused after 40 fits | duplicate of X150-F3 (also-seen line added) | p05 |
@@ -72,15 +77,24 @@ p > n) are run in `p10_edges.py` (pending).
 | instrumented (adaptive) learner in sample | pass: experimental under B2 | p05 |
 | cross-fitted binary incremental | pass: experimental (no row) | p05 |
 | known g: T31.incremental | pass | p04 |
-| factor range beyond the studies | **X157-F3** | p03, p06 |
+| factor range beyond the studies | **X157-F3** (blocker), fixed by cleverly-tmle #1053 | p03, p06 |
+| longitudinal `RiskRatioTilt` delta range (G10.rr_tilt) | **X157-F10** (blocker), fixed by cleverly-tmle #1053 | F3 plan review |
 | point `RiskRatioTilt` | pass: experimental (rr_tilt rows are longitudinal) | p04 |
 | longitudinal IPSI at 5 nodes, end of study | pass: experimental (G37 is repeated, 3 nodes) | p08, p09 |
 
 ## C6 scale
 
-Pending: L0 ladders (R0, n, p) for the point route and the IPSI route run in this thread; point
-R1 here; IPSI R1, R2, threads and default by runners (`brief-scale-ipsi-L1.md`). Evidence goes to
-`rows/X137/audit-evidence-X157.md`.
+| item | verdict | evidence |
+| --- | --- | --- |
+| point route, L0 ladder (R0, n, p) | pass: overhead 10.4 s at R0, exponent 1.06 in n, 0.94 in p; 1.1 to 2.9 designs | `scale/point-L0-table.md` |
+| IPSI, L0 ladder | overhead 232 s at R0 (under half the R1 learner time); exponent 1.12 in n, 0.76 in p; **X157-F6** (10 to 12 designs, to X137) | `scale/ipsi-L0-table.md` |
+| IPSI R1 (CatBoost), one worker and `thread_limit(4)` | pass: 3,340 s cold, 3,235 s, peak 2.18 GB | runner A, plans #1448 |
+| IPSI `n_jobs=4` | **X157-F7** (guard refuses a fit that peaks at 6.5 GB) | `scale/guard_*.spec.json` |
+| IPSI R2 (CatBoost, 100k x 300) | completed: 6,928 s cold, peak 3.87 GB (11.4 designs above the data, a further witness of **X157-F6**); 350 fits = `planned_fits` | runner B, plans #1470 |
+| IPSI with the default learner library (100k x 100) | recorded for X138, not judged (plan section 4): no fit in the 5 h budget, peak 1.43 GB. Same cause as **X163-F10** (default Super Learner on a longitudinal route, no cost stated before the fit), so not refiled | runner B, plans #1470; `rows/X138/audit-evidence-X157.md` |
+| point R1 (CatBoost) | pass: 150 s wall, overhead 10.4 s, peak 1.48 GB (2.2 designs) | `scale/point-R1-table.md` |
+
+Summary for X137: [`rows/X137/audit-evidence-X157.md`](../X137/audit-evidence-X157.md).
 
 ## C7 API consistency
 
@@ -88,8 +102,12 @@ R1 here; IPSI R1, R2, threads and default by runners (`brief-scale-ipsi-L1.md`).
 | --- | --- | --- |
 | result surfaces on every grid case | pass | p05 |
 | longitudinal `plot()` leaves its figure open | already X180's (LongitudinalResult open figure) | p08 |
-| global state (RNG, warning filters, rcParams, thread pools) | pending (`p10_edges.py`) | |
+| global state (RNG, warning filters, rcParams), point and IPSI | pass: unchanged | p10 |
+| point `plot()` leaves the returned figure registered with pyplot | already X181's (open-figure finding) | p10 |
 
 ## Tutorials
 
-Pending: `schedules-and-intensity.ipynb`, `weekly-outcomes.ipynb`.
+| tutorial | verdict | evidence |
+| --- | --- | --- |
+| `schedules-and-intensity.ipynb` (three-arm tilts, ratio 2) | pass: every cell reproduces its stored output at main `bcaa3232`; the stated estimates sit beside the simulated truth the notebook prints | `scripts/execute_notebook.py --check` |
+| `weekly-outcomes.ipynb` | pass: every cell reproduces its stored output | same |
