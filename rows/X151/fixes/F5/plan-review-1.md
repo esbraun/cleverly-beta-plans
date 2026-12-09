@@ -824,3 +824,141 @@ Costs: the fresh run is about 7.9-8 CPU-hours at C = 1 (17 new cells, about 2.3 
 51 for the SuperLearner block, about 59 in all; the registered study is about 25 core-hours, about
 113 with the SuperLearner row and the fallback; regeneration is about 2,377 core-hours (about 959
 beyond F1 Part 2 if sequenced with it). A confirmation of rev 5.1 precedes the cards (§8 step 5).
+
+## Confirmation of rev 5.1
+
+Reviewer: Opus, 2026-12-09, on plan rev 5.1 (commit ee7e3eff), against "Review of rev 5"
+(findings 1-13, the four E4 conditions) and "Review of rev 5 remediation". I re-ran every rev 5.1
+probe with the cleverly-tmle venv at `a8e33bfe` (`r51_cl.py` first; it regenerated
+`out/r51_cl_ratio.csv.gz` byte-identically in 38 s, and the regenerated true-g row counts match
+the stored ones exactly). `r51_alt`, `r51_oc` (both nulls), `r51_c4` and `r51_regen` reproduce
+their committed outputs byte for byte. Three scratch readings, not committed, use the same loader
+(`r5_common.load`) and ratio file: (i) the declared multiplier on the supported (c_lab ≥ 15)
+clustered fits, split by vs_cl; (ii) `r51_oc.py` with one added line after `counts(df)` that drops
+W, W0.16, A3 and A3_0.12 from the selection; (iii) the D3 in-sample cells read by in-sample rung.
+
+### Verdict
+
+**Needs rev 5.2, narrowly.** Findings 1-13 and E4 conditions 1-4 are fixed as the remediation
+says, and the numbers in 6b.3-6b.5, section 7 and the cards trace to the probes. One substantive
+gap remains (C1): the declared design cannot see a short stratum that its own clustered deviation
+creates. One minor (C2) is a mismatch between the simulated and the declared selection. Three minors
+are fixed in place (C3-C5). E4 is confirmed (yes). The E3 card should wait for rev 5.2's answer to
+C1, which may add a clause.
+
+### Findings 1-13 and the E4 conditions
+
+| item | status |
+| --- | --- |
+| 1 clustered cells on the row count | Fixed, with a deviation (see open issue 1 and C1). vs_cl is reproduced on the true g, and the 6b.3 table matches `out/r51_cl.txt`. The routing on the factor count gives 135 gated, 23 routed and all 42 clustered cell-estimands gated, as stated. L-id EY0 is gated, and the wrong diagnosis is withdrawn. The OC are on the declared counts. |
+| 2 in-sample fallback | Fixed. F_is is count-bounded over {F, ..., 16F}, every-count labelling needs a resolved failing top band, an unresolved one goes to rule 6', and test 8 covers the branch. |
+| 3 E3 card | Fixed: (a)-(d) as asked; byte counts verified (17/194, 39/171, 16/129, reason 190). |
+| 4 E4 conditions | Fixed: rule 2' carries the per-band 99% CP ≥ 0.92 bar; rule 4' files every gated cell-estimand under 0.92 at blocker severity, whatever its family; rule 1' and the card disclose 0.96 → 0.94; rule 5 and the section 7 residual row carry condition 4. R stays 4000 in the calibration rows. |
+| 5 regeneration cost | Fixed: 75 directories, about 2,377 core-hours, from the run logs; `r51_regen` reproduces. |
+| 6 ATE count | Fixed: the minimum is stated as a conservative bound; RR, OR and multi-arm stated; the alternative counts are stored. |
+| 7 weighted count | Fixed: stated as conservative, and the derived count is stored. |
+| 8 witness at b = 0 | Fixed: test 2 passes b = 2 explicitly. |
+| 9 missing tests | Fixed: tests 9-14, and test 4 checks the two counts. |
+| 10 mutation (5) | Fixed: re-tuned law reproduces (`r51_c4`: median 17.8 against 73.3, ratio > 1.05 in 0.996). (2) and (6) are now sensitivity readings (C5). |
+| 11 grid pins F = 15 | Fixed: stated, and the point clause is replaced by the CP bar. |
+| 12 SE-ratio definition | Fixed: the df actually used, z when infinite, the mean half-width for asymmetric intervals. |
+| 13 selection after D3 | Fixed: a top-of-grid selection returns to review, and the grid is not extended. |
+
+### Open issues of the remediation
+
+1. **Corrected on vs_cl, labelled on the row count.** This is sound in what it rejects and not yet
+   sound as a claim. The ct evidence correctly rejects a vs_cl label floor: it would strip 35-78% of
+   ct fits, which cover 0.94 at vs_cl < 15 shipped and 0.96-0.98 corrected. It also correctly
+   rejects a vs_cl df, which takes ct to 0.978-0.986 with a p90 multiplier of 2.3-3.9. The
+   derivation also checks: with independent errors, E[Σ_g(S_g − ℓ_g S)²] = H(1 − Σℓ_g²), so the
+   factor's count is vs_cl. But on the sparse clustered cells, the supported fits whose vs_cl is
+   under F are short, and nothing in the declared rules reads them (C1). The deviation stands only
+   if rev 5.2 makes that stratum visible.
+2. **ct over-coverage 0.96-0.98, widths +5-21% (b = 0-2), reported not gated.** Acceptable. ct's
+   shipped interval is already conservative (sd(error)/rms(se) 0.955-0.969), so the correction's
+   cost there is width, not validity. A cap of 1.25 / 1.75 would send the D3 − 0.005 scenario to
+   review with probability 0.78 to protect a control that already over-covers. Two conditions.
+   First, the docs must state the width over the selectable b = 0-3 (ATT median +11-26%; C3,
+   fixed). Second, the docs must not call the correction "inert" for clustered fits: ct shows that
+   the vs_cl factor is over-sized when the treatment is cluster-level. That is reported as a
+   documented cost, and no claim rests on it.
+3. **Mutations (2) HC2 and (6) row count in the factor.** Drop them from the claims. A redesign
+   does not help at the study level. HC2 and hc3t intervals are nested, so a paired test is trivial.
+   On D3 the row-count factor moves coverage by at most 0.01 wherever coverage is near the bar
+   (ATT30_*_id EY1: 0.929-0.934 against 0.934-0.936 at b = 0); where the gap is large (ct), it
+   moves only over-coverage. Both components are witnessed exactly in the fast suite (6b.8 tests 2
+   and 4), which is the right instrument. Fixed in place (C5): they are sensitivity readings that
+   enter no verdict.
+4. **In-sample OC not simulated.** Acceptable, with a reading in its place (C6). D3's own in-sample
+   cells already resolve the top rung: 13,026 in-sample fits at c_lab ≥ 240 (A3, A3_0.12). The
+   corrected interval covers 0.950-0.951 there at b = 1-3, worst cell-estimand 0.945 (A3 EY0), and
+   the lowest in-sample reading is W EY1 at 0.923-0.932. So rule 6' through an unresolved top band
+   has negligible probability, and every-count labelling is unlikely. What remains open is where
+   F_is lands. The new in-sample L0.02 and L0.05 twins decide that (pilot 0.86-0.89 under hc3t at
+   R = 600), and a simulation from D3 could not predict it.
+5. **D3 − 0.005 returns to review with probability 0.21.** Acceptable. 0.180 of it is the top of the
+   grid: the world needs b = 4, twice the HC3 constant, and rule 6' sends that back by design
+   (finding 13). Under the declared selection without the in-sample cells (C2) the figure is 0.165
+   (0.139 at the top of the grid). A larger R would not lower it. The failures at b ≤ 3 in that
+   scenario are true shortfalls, which a larger R detects more often. A return costs a review
+   round, not a wrong shipment. Under the plug-in, review is 0.015 (0.010 without the in-sample
+   cells); under a calibrated world it is 0.
+
+### New findings
+
+- **C1 (major, study design). Clustered supported fits with vs_cl under F are short, and no rule
+  sees them.**
+  - Reading (i), supported fits (c_lab ≥ 15) of the sparse clustered cells (L-id, ATT30-id and
+    mix6_id; the ct and iid controls excluded), declared multiplier, b = 0 / 2:
+    - vs_cl < 15: 0.928 / 0.939 (n 3,893);
+    - vs_cl 15-30: 0.953 / 0.961;
+    - vs_cl ≥ 30: 0.956 / 0.961.
+  - The split holds within one c_lab band. In [15, 30) it reads 0.925 / 0.937 (n 3,663) against
+    0.944 / 0.954 (n 13,797), so it is not the row count again.
+  - Per cell (b = 0 / 2; stratum n):
+    - L0.01_id: EY1 0.906 / 0.924 (449), ATE 0.903 / 0.923 (452);
+    - L0.02_id EY1: 0.909 / 0.931 (406);
+    - ATT30_0.7_id EY1: 0.920 / 0.931 (261);
+    - ATT30_0.8_id EY1: 0.923 / 0.927 (273).
+  - Pooled over all their supported fits, the same cell-estimands read 0.943 / 0.957 (L0.02_id
+    EY1) and 0.933-0.946 (ATT30 EY1). Rules 1' and 2' band on c_lab, and rule 4' reads each
+    cell-estimand over all its supported replicates, so only L0.01_id is filed. The E4 intent,
+    "every short cell visible", is missed one level down.
+  - The full form (df on vs_cl) lifts the stratum only to 0.936 / 0.947, at ct's cost.
+  - ct over-covers at vs_cl < 15 (0.964-0.981 at b = 0), so vs_cl alone does not discriminate.
+  - Rev 5.2 should do four things:
+    - for each clustered gated cell-estimand, take the supported fits with c_fac < F as an extra
+      rule 1' band when they number at least 200;
+    - have rule 4' read per band (c_lab bands and this c_fac band), which matches condition 1's
+      per-band bar;
+    - pre-declare the response if the band fails: blocker filing under rule 4', or a clustered
+      label on c_fac for fits whose treatment is not cluster-level, with the discriminator
+      stated;
+    - add the D3 reading to the E3 evidence, and a clause to the card if the response labels.
+  - The fresh run already stores c_fac, so the change costs nothing.
+- **C2 (minor, OC). The simulation selects on in-sample cells that the declared selection
+  excludes.** `r51_oc.py` pools W, W0.16, A3 and A3_0.12 into the cross-fitted groups, but 6b.5
+  selects on the three cross-fitted groups. Reading (ii) drops them:
+  - plug-in: b = 1, F = 15 at 0.542, b = 2 at 0.299, b = 3 at 0.080, review 0.010;
+  - D3 − 0.005: review 0.165;
+  - E4 option 2 with rule 3' (b): review 0.560 under the plug-in and 0.860 under D3 − 0.005.
+
+  The published figures are conservative for option 1 and overstate option 2's review rate
+  slightly (0.62 against 0.56); no conclusion changes. Rev 5.2 should rerun `r51_oc.py` with the
+  exclusion, or state the sensitivity, and carry the faithful figures into 6b.5 and E4.
+- **C3 (minor, fixed in place).** The ct ATT width in section 8 and the E3 evidence read +11-21%,
+  which covers b = 0-2. The selectable b = 0-3 gives +11-26% (1.257 at b = 3, `out/r51_oc.txt`).
+- **C4 (minor, fixed in place).** E4 option 1 said that per-cell detection weakens to "cells below
+  about 0.91". 0.912 is the limit for a band of 2000. Bands of 500 and 300 detect only below 0.89
+  and 0.876. The clause now reads "bands below about 0.88-0.91" (177 bytes).
+- **C5 (minor, fixed in place).** Section 7 lists mutations (2) and (6) as sensitivity readings, not
+  controls. Neither enters a verdict, and the fast-suite witnesses (6b.8 tests 2 and 4) are named.
+- **C6 (note).** The in-sample reading of open issue 4 may be cited in 6b.5 in place of a
+  simulation.
+
+### E4
+
+**Yes.** Per-cell nulls of 0.935 for coverage and 0.94 for the SE ratio, with the pooled 0.95
+claim in rule 2', are confirmed. The four conditions are written as stated. C1 strengthens
+condition 2 by making rule 4' read per band; it does not change the nulls. The card was changed
+only in option 1's detection clause (C4). The card can go to Eric with E3 after rev 5.2.

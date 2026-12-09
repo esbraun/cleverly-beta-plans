@@ -9,6 +9,10 @@ characteristics are recomputed on the declared counts (`probes/r51_oc.py`). The 
 fallback is count-bounded, and two in-sample cells resolve its top rung. The E4 conditions are
 written into rules 2', 4' and 5. The regeneration cost is measured from the committed run logs
 (about 2,400 core-hours; `probes/r51_regen.py`). Cards E3 and E4 are rewritten.
+The confirmation of rev 5.1 (`plan-review-1.md`, "Confirmation of rev 5.1") fixed three minors
+in place (the ct ATT width over b = 0-3, the E4 option 1 detection clause, and mutations (2) and
+(6) recast as sensitivity readings) and asks for rev 5.2 on its findings C1 (the clustered stratum
+with vs_cl under F) and C2 (the operating characteristics without the in-sample cells).
 
 Rev 5, 2026-12-09, returns from D3 under rule 6 (section 6b): no label-only floor can be
 calibrated on D3, so rev 5 proposes a derived leverage correction of the influence-function
@@ -1313,21 +1317,28 @@ Mutation (5) is therefore detected deterministically from the stored counts and 
 a share of the weighted fits falls under F = 15 and is labelled, while the count on 1/g (median
 73.3) is far above F. Its coverage effect is reported, with its power computed from the fresh run.
 
-**Mutation controls.** These are read from the stored replicates at no fit cost:
+**Mutation controls.** These are read from the stored replicates at no fit cost. Controls (1),
+(3), (4) and (5) are registered controls; (2) and (6) are sensitivity readings, not controls
+(confirmation of rev 5.1):
 
 1. correction removed (the shipped interval), which fails the [F, 2F) boundary rows (D3:
    0.899-0.923 there);
-2. the HC2 coefficient with t(vs) (D3: 0.927 at vs 15-20, 0.941 at 20-30);
+2. sensitivity reading, not a control: the HC2 coefficient with t(vs) (D3: 0.927 at vs 15-20,
+   0.941 at 20-30);
 3. the wrong arm's count;
 4. the ATT weight 1/(1 − g);
 5. sampling weights ignored, on control 4 (above);
-6. the row count in place of vs_cl in the factor, on ATT30_0.8_id.
+6. sensitivity reading, not a control: the row count in place of vs_cl in the factor, on
+   ATT30_0.8_id.
 
 (1), (3) and (4) are expected to fail with probability about 1, and (5) fails deterministically on
 the counts. (2) may pass the bar: at a true 0.93 in the boundary band, the 99% lower end at
 8000 supported replicates is about 0.923, above 0.92. (6) has low power: on D3 the ATT30_0.8_id EY1 reads
-0.938 on the row count against 0.942 on the declared count at b = 2. Both are reported, with their
-power computed from the fresh run before registration. Neither is claimed to fail.
+0.938 on the row count against 0.942 on the declared count at b = 2. A control that cannot be
+relied on to fail measures nothing, so the study claims nothing from (2) or (6): each is reported
+with the power computed from the fresh run, and neither enters a verdict. The components they
+mutate are witnessed exactly in the fast suite: the HC2 coefficient by 6b.8 test 2 and the
+row-count factor by 6b.8 test 4.
 
 **Cost (rev 5.1).**
 
@@ -1471,7 +1482,7 @@ Docs:
   t(vs − 1) reference, that it tends to the plain influence-function interval as support grows, how
   it composes with the F1 cluster rule (the factor on vs_cl, the df and the label on the row count),
   that it widens cluster-level-treatment intervals that already over-cover (ct_equal100: median
-  +11-21% on the ATT, 6b.5 rule 3' (c)), that the evidence is on cross-fitted nuisance fits, and
+  +11-26% on the ATT over the selectable b = 0-3, 6b.5 rule 3' (c)), that the evidence is on cross-fitted nuisance fits, and
   what in-sample fits get (F_is or the label);
 - a docs hint that a parsimonious, correctly specified propensity learner restored coverage in the
   measured laws, without promising it in general;
@@ -1562,7 +1573,7 @@ Evidence behind each clause of option 1 (not on the card):
 - "9-17% at 25": b = 0-4 (6b.2).
 - "More if clustered": the factor reads vs_cl, while the df and the label read the row count, so
   clustered fits are not labelled more often (6b.3). The cluster-level-treatment control widens by
-  a median 11-21% on the ATT and over-covers (6b.5, rule 3' (c)).
+  a median 11-26% on the ATT over the selectable b = 0-3 and over-covers (6b.5, rule 3' (c)).
 - "Labelled below their own floor": the count-bounded F_is. Every in-sample IPW fit is labelled
   only if the resolved top rung fails (6b.5); 95 committed study files fit in sample.
 - "About 2,400 core-hours": 2,377 (range 2,338-2,625), or about 959 beyond F1 Part 2 if sequenced
@@ -1576,7 +1587,7 @@ selects.
 review confirmed it with four conditions, now in rules 2', 4' and 5).**
 
 - **Question.** Should the fresh run's per-cell tests use 0.935 for coverage and 0.94 for the SE ratio (rev 4.1: 0.95 and 0.96), with the pooled 0.95 claim moved to rule 2'?
-- **Option 1 (27 / 172 bytes).** 0.935 per cell, 0.95 pooled: Plug-in selects b = 1-2 at F = 15 in 0.82 of runs; every cell whose 99% lower end is under 0.92 is filed as a blocker; per-cell detection weakens to cells below about 0.91.
+- **Option 1 (27 / 177 bytes).** 0.935 per cell, 0.95 pooled: Plug-in selects b = 1-2 at F = 15 in 0.82 of runs; every cell whose 99% lower end is under 0.92 is filed as a blocker; per-cell detection weakens to bands below about 0.88-0.91.
 - **Option 2 (25 / 169 bytes).** 0.95 per cell, as rev 4.1: Plug-in returns to review in 0.62 of runs; the b = 6-8 passes are cut only by rule 3' (b), the width cap new in rev 5; without it every interval widens 2.6% at 200 rows.
 - **Recommended:** option 1.
 - **Reason (185 bytes).** A per-cell 0.95 makes b chase residual families with their own mechanisms and widens every interval; the per-band 0.92 bar and blocker filing of every short cell keep the claim visible.
