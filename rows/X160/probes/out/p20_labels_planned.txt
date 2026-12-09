@@ -1,0 +1,6 @@
+plot view=None: ['Treating at random', '95% pointwise interval', '95% simultaneous band', 'Fraction treated, highest scores first', 'Effect in the top fraction minus the average', 'AUTOC 0.486 (95% CI 0.442 to 0.529); 2,000 rows']
+plot view=gain: ['Treating at random', '95% interval of the gap to random', 'Fraction treated, highest scores first', 'Change in the mean outcome from treating the top fraction', 'AUTOC 0.486 (95% CI 0.442 to 0.529); 2,000 rows']
+summary says band holds jointly: True | critical value printed: True
+open figures after: 0
+curve counted fits 30; ATE planned_fits 30 (plan made 0 fits); equal: True
+ConditionalContrast planned_fits: CapabilityError method 'tmle' cannot estimate ConditionalContrast: TMLE estimates a finite-dimensional parameter, and with model=None this estimand is the conditional effect gi

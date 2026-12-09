@@ -1,0 +1,26 @@
+  candidate        parameter       psi       support   std_err  ci_lower  ci_upper   p_value  p_value_adjusted      adjustment_set
+0        X0              ate  0.274904     supported  0.071995  0.133131  0.418295  0.000168          0.001400  W1, W2, X1, X2, L3
+1        L3  ate[2.0 vs 0.0]  0.255960  experimental  0.083095  0.092584  0.419207  0.002204          0.007800  W1, W2, X0, X1, X2
+2        X2              ate  0.173136     supported  0.066819  0.041853  0.304334  0.009832          0.030900  W1, W2, X0, X1, L3
+3        X1              ate -0.106972     supported  0.067604 -0.240208  0.025781  0.114067          0.211300  W1, W2, X0, X2, L3
+4        L3  ate[1.0 vs 0.0] -0.054687  experimental  0.082203 -0.216850  0.106800  0.506169          0.506169  W1, W2, X0, X1, X2
+R2 sorted by adjusted p: True
+R1 parameters: ['ate', 'ate[2.0 vs 0.0]', 'ate', 'ate', 'ate[1.0 vs 0.0]']
+R3 adjustment sets: {'X0:ate': ('W1', 'W2', 'X1', 'X2', 'L3'), 'L3:ate[2.0 vs 0.0]': ('W1', 'W2', 'X0', 'X1', 'X2'), 'X2:ate': ('W1', 'W2', 'X0', 'X1', 'L3'), 'X1:ate': ('W1', 'W2', 'X0', 'X2', 'L3'), 'L3:ate[1.0 vs 0.0]': ('W1', 'W2', 'X0', 'X1', 'X2')}
+R4 isf(p/2) vs Wald |psi|/se max diff: 0.05593172801898749
+R16 correlation recorded vs np.corrcoef(IC) max diff: 1.3877787807814457e-17
+R16 correlation read-only: pass
+R5 step-down recompute max diff: 0.007430699122806583
+R5 adjusted >= raw p: True
+R16 records: step-down max-T fwer 10000 0
+R8 BH recompute max diff: 0.0
+R8 BH method/error_rate/support: Benjamini-Hochberg fdr Support(label='experimental', reason='Benjamini-Hochberg has no theorem for two-sided tests that share rows, and correlated two-sided Gaussian tests can exceed its false discovery rate (Dobriban 2026).', evidence=(), row=None, limits=())
+R9 max-T adjustment_support at n=900: Support(label='experimental', reason="The `variable-importance` study measures a binary outcome only. The `variable-importance` study fits LogisticRegression for the outcome and the treatment, and this run uses another learner. The run has 900 rows, and the `variable-importance` study measures n = 4,000; at n = 2,000 its design probe found the per-candidate tests liberal enough to lift the family-wise error rate to 0.080 at level 0.05. A candidate's own estimate is experimental.", evidence=(), row=None, limits=())
+R20 support column present: True ; entry supports: ["Support(label='experimental', reason='No registered study covers this configuration. Nearest row: T01.continuous (canonical-tmle), differing on treatment.', evidence=(), row=None, limits=())", "Support(label='supported', reason='Row T01.continuous covers this configuration. The interval assumes learner fits that converge fast enough (the rate condition); check them with result.assess().', evidence=('canonical-tmle',), row='T01.continuous', limits=())"]
+R5 step-down recompute with draws in fit order, max diff: 0.0
+X0 ate isf(p/2)= 3.76243053028169 wald= 3.8183622583006773 inference= influence_curve widened= False
+L3 ate[2.0 vs 0.0] isf(p/2)= 3.0613109859797762 wald= 3.0803285490019907 inference= influence_curve widened= False
+X2 ate isf(p/2)= 2.5816797477080753 wald= 2.5911293595600404 inference= influence_curve widened= False
+X1 ate isf(p/2)= 1.5801731312446714 wald= 1.5823400659809306 inference= influence_curve widened= False
+L3 ate[1.0 vs 0.0] isf(p/2)= 0.6648142597526052 wald= 0.665271603349715 inference= influence_curve widened= False
+R5 adjusted <= single-step max-T (same draws): True

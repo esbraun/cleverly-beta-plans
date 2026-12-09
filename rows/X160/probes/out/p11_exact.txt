@@ -1,0 +1,9 @@
+grid points: 300 rows_in_top == j: True
+T1 gain - q(TOC+ATE) max: 2.220446049250313e-16
+T1 AUTOC - mean TOC: 4.9404924595819466e-15
+T1 Qini - mean q TOC: -2.7755575615628914e-17
+T7 TOC(1): 0.0 interval: nan
+span: {'columns': 302.0, 'rank': 300.0, 'out_of_span': 3.2216120791199428e-15, 'score_norm': 1.769418932668132e-17}
+T4 curve.ate: 0.8564095678019849 fit ATE psi: 0.8635972735994281
+T5 per-rank contrast recovered from gain; first five: [ 0.264   2.1311  1.7054 -0.8158  1.9345]
+default grid gain identity max: 1.1102230246251565e-16
