@@ -11,3 +11,12 @@
 20:25:14 10/20 SL_S0.01_4 320-330 cpu/rep 100.522s errors 0
 20:25:14 11/20 SL_S0.01_4 290-300 cpu/rep 101.560s errors 0
 20:25:23 12/20 SL_S0.01_4 350-360 cpu/rep 101.113s errors 0
+20:42:10 13/20 SL_S0.01_4 380-390 cpu/rep 101.208s errors 0
+20:42:25 14/20 SL_S0.01_4 410-420 cpu/rep 101.848s errors 0
+20:42:28 15/20 SL_S0.01_4 440-450 cpu/rep 101.992s errors 0
+20:42:37 16/20 SL_S0.01_4 470-480 cpu/rep 101.970s errors 0
+21:00:07 17/20 SL_S0.01_4 500-510 cpu/rep 106.417s errors 0
+21:00:17 18/20 SL_S0.01_4 530-540 cpu/rep 105.896s errors 0
+21:00:19 19/20 SL_S0.01_4 560-570 cpu/rep 105.717s errors 0
+21:00:39 20/20 SL_S0.01_4 590-600 cpu/rep 106.836s errors 0
+21:00:39 phase SL shard 3/3 finished
