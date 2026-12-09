@@ -728,7 +728,7 @@ The `Krho_ik - 1` witness is the one section 8 left to D2. Its true coverage sit
 end below 0.935 is 0.88 at R = 4,000, 0.77 at 8,000, 0.90 at 16,000, 0.925 at 20,000 and 0.94 at 24,000
 (plan-review-4 confirmed at 400,000 draws). The registered witness runs at R = 24,000, fixed here
 before any registered replicate, 20,000 LTMLE fits more than section 8's cost line, which adds about 0.6
-core-hours (0.101 CPU-seconds a fit) to its total of about 15. Its boundary replicates (36 of 4,000 in D2, where the library withholds its variance)
+core-hours (0.109 CPU-seconds a fit, measured) and is included in its total of about 9.0. Its boundary replicates (36 of 4,000 in D2, where the library withholds its variance)
 count as not covering, as section 8's G4 reading over all replicates already reads a withheld
 replicate. Moving it to a unit
 witness alone would lose the only check that the `- 2` convention matters on a library fit.
@@ -1001,9 +1001,11 @@ section 3's readings give the lead; the declaration fixes them from D2.
     probability from D2's point ratios and dispersion by studies.md's arm-pooled rule and raises R
     in steps of 400 until it is at least 0.95.
   - Withheld and relabelled cells: R = 1,000; `ctk` k = 4 of 40: 2,000.
-- **Red cells** as studies.md declares them; no gate moves after the run. **Cost:** about 168,000
-  point fits (10.3 core-hours) and 24,000 LTMLE and JK1 fits (4.4): about 15 core-hours, on a
-  runner.
+- **Red cells** as studies.md declares them; no gate moves after the run. **Cost** (measured on
+  the declaration at cleverly-tmle `a45a98ec`, 3 replicates a cell, one thread, 4-core cloud
+  container): 236,800 replicates, 192,600 point fits at 0.141 CPU-seconds, 38,800 LTMLE fits at
+  0.109 and 5,400 JK1 fits at 0.170, about 9.0 core-hours in all. Four shards of 296 units and
+  59,200 replicates, 2.24 core-hours each, about 35 to 45 minutes on 4 cores (`runner-brief.md`).
 
 ## 9. Inventory and regeneration
 
@@ -1060,7 +1062,7 @@ capability sweep or the plot result matrix.
 | 7 | inventory (section 9) | the move list | cloud, under an hour |
 | 8 | code and tests (sections 5 to 7) | the implementation branch | cloud |
 | 9 | implementation review | | cloud |
-| 10 | registered study: declaration, design review, run | the registered artifact | runner, about 15 core-hours |
+| 10 | registered study: declaration, design review, run | the registered artifact | runner, about 9 core-hours (4 shards of 2.24) |
 | 11 | regenerate the studies step 7 lists, once | updated artifacts | runner |
 | 12 | docs, docs-impact, PR (body states the X151-F5 cells left below the bar), CI, admin merge | | cloud |
 
