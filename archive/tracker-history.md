@@ -460,6 +460,14 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### X162 (closed 2026-12-09)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 143 | X162 Mediation (adversarial audit, wave 4) | audit done (thread "Deliver audit row X162"): C1-C7, T7, tutorial, scale; findings F1 blocker, F2 and F9 major (fix table), F3-F8 minor; reviews 1-3 done; F1, F9 and F3-F8 fixed in cleverly-tmle #1095; F2 owned by X136; progress `rows/X162/progress.md` | none | merge #1095 and this plans PR; close row |
+
+- 2026-12-09: X162 audit (own thread): findings F1 (blocker), F2, F9 (major), F3-F8 (minor); F1 and F9 fixed on its tmle branch.
+
 ### X5 (closed 2026-12-09)
 
 | order | row | status | owner | next step |

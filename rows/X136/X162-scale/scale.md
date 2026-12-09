@@ -1,7 +1,7 @@
 # X162 scale cells (C6)
 
 Harness of X145 (`external-review/library-audit-2026-12-06/harness`), route
-`rows/X162/probes/mediation_route.py:build`, cleverly-tmle `7f92b9e2`, cloud session (4 cores,
+`rows/X136/X162-scale/mediation_route.py:build`, cleverly-tmle `7f92b9e2`, cloud session (4 cores,
 15 GB). The harness's mediation law: binary treatment, no intermediate confounder, continuous
 outcome (`q_bounds` = observed range), five continuous mediators (`multi`) or one binary
 mediator. Default cross-fitting (10 folds). L0 and L1 as in plan section 4. Scratch:
@@ -11,7 +11,7 @@ Command (from the audit folder; a rerun resumes finished cells):
 
 ```bash
 PY=/home/user/cleverly-tmle/.venv/bin/python
-$PY -m harness ladder --route ../../rows/X162/probes/mediation_route.py:build \
+$PY -m harness ladder --route ../../rows/X136/X162-scale/mediation_route.py:build \
   --data '{"family": "mediation", "mediator": "multi"}' --groups R0,R1,n,p,threads \
   --options '{"functional": "natural"}' --out $SCRATCH/ladder-nat-multi
 ```
@@ -60,5 +60,5 @@ Thread cells (`threads` group), natural functional, five mediators, n = 100,000,
 
 | cell | result | verdict |
 | --- | --- | --- |
-| `R1-tl4` (CatBoost under `thread_limit(4)`) | completed, LOADED (the targeted test run and the tutorial shared the 4 cores during fits 1 and 2). Unloaded warm fit 3: wall 432 s, learner 410 s, overhead 22.5 s; peak 2.02 GB above data (7.1 designs) in every fit, as at R1 | pass: same memory class as R1, overhead within threshold, usable; the thread limit is honoured (CPU 1,534 s over 432 s wall, about 3.6 cores). Record: `probes/out/scale-R1-tl4-record.json` |
+| `R1-tl4` (CatBoost under `thread_limit(4)`) | completed, LOADED (the targeted test run and the tutorial shared the 4 cores during fits 1 and 2). Unloaded warm fit 3: wall 432 s, learner 410 s, overhead 22.5 s; peak 2.02 GB above data (7.1 designs) in every fit, as at R1 | pass: same memory class as R1, overhead within threshold, usable; the thread limit is honoured (CPU 1,534 s over 432 s wall, about 3.6 cores). Record: `rows/X136/X162-scale/R1-tl4-record.json` |
 | `R1-jobs4` (`n_jobs=4`, CatBoost on one thread) | stopped after 25 min in its cold fit | N/A: a mediation fit refuses `n_jobs` by name (p04, coverage C3), so the route cannot pass it, and the cell only timed a single-thread CatBoost fit, which measures nothing the plan asks for |

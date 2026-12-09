@@ -10,6 +10,7 @@ cleverly-tmle PR merged (UTC).
 
 | completed | row | title | cleverly-tmle PRs | files at |
 | --- | --- | --- | --- | --- |
+| 2026-12-09 | X162 | Mediation (adversarial audit, wave 4) | #1095 | 5d856fc |
 | 2026-12-09 | X5 | Natural and interventional mediation effects | #948, #983 | 5be9116 |
 | 2026-12-09 | X2 | Replicate-weight designs | #951, #979 | 5be9116 |
 | 2026-12-09 | X6 | Continuous-time survival and competing risks: what X91 part G left open (roadmap X6 (a) to (f)) | #657, #664, #723, #725, #730, #732, #744, #746, #751, #863, #871, #872, #891, #897, #966, #967, #987 | 5be9116 |
