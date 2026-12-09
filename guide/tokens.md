@@ -46,7 +46,7 @@ Environment: `BASH_MAX_TIMEOUT_MS=3600000` is set on the Default cloud environme
 foreground command can run up to 60 minutes. It reaches a session only when the session starts
 or resumes.
 
-## Trials and pending settings
+## Trials
 
 - **Hour-long runner checks.** The first runner that uses `tools/wait_run.py` with a 55-minute
   timeout reports whether its VM kept running through the long check. If it did not, studies.md's
@@ -55,13 +55,13 @@ or resumes.
   instructions. The coordinator pilots Haiku on two shards of the next multi-shard study, with
   Sonnet kept for any relaunch trouble. If both shards finish cleanly, Eric decides whether to
   update the instructions.
-- **Compaction window and subagent cache.** `CLAUDE_CODE_AUTO_COMPACT_WINDOW=200000` (compact at
-  200K tokens instead of 400K) and `CLAUDE_CODE_SUBAGENT_PROMPT_CACHE_TTL=1h` (1-hour cache for
-  subagents) are reserved names that a session cannot set. Eric adds them under Project settings,
-  environment, then the gear beside Default. Until then, the phase threads and the 4-minute waits
-  stand in for them. After the subagent setting is on, compare a row's subagent cache writes with
-  X130 and X131 above. A 1-hour write costs 1.6 times a 5-minute one, so keep the setting only if
-  the total falls.
+- **Compaction window and subagent cache.** Eric set `CLAUDE_CODE_AUTO_COMPACT_WINDOW=200000`
+  (compact at 200K tokens instead of 400K) and `CLAUDE_CODE_SUBAGENT_PROMPT_CACHE_TTL=1h` (1-hour
+  cache for subagents) on the Default environment on 2026-12-09. They are reserved names that a
+  session cannot set; change them under Project settings, environment, then the gear beside
+  Default. They reach a session when it starts or resumes. Compare the next row's subagent cache
+  writes (about 25% of row spend before) with X130 and X131 above. A 1-hour write costs 1.6 times
+  a 5-minute one, so keep the subagent setting only if the total falls.
 
 ## Measuring
 
