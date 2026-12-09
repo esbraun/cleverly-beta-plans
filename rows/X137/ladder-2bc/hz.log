@@ -1,0 +1,63 @@
+start harness base hz-R0
+hz-R0: completed wall=146.2s learner=8.5s overhead=137.2s peak=1.37GB fits=400 planned=400
+/tmp/x137-ladder/base/hz-R0
+start retained base hz-R0
+start harness cand hz-R0
+hz-R0: completed wall=151.0s learner=9.0s overhead=142.1s peak=0.90GB fits=400 planned=400
+/tmp/x137-ladder/cand/hz-R0
+start retained cand hz-R0
+start harness cand hz-p20
+hz-p20: completed wall=122.9s learner=8.6s overhead=114.5s peak=0.74GB fits=400 planned=400
+/tmp/x137-ladder/cand/hz-p20
+start retained cand hz-p20
+start harness base hz-p20
+hz-p20: completed wall=135.4s learner=8.8s overhead=126.3s peak=1.25GB fits=400 planned=400
+/tmp/x137-ladder/base/hz-p20
+start retained base hz-p20
+start harness base hz-n300k-p20
+hz-n300k-p20: completed wall=547.5s learner=25.9s overhead=521.8s peak=3.11GB fits=400 planned=400
+/tmp/x137-ladder/base/hz-n300k-p20
+start retained base hz-n300k-p20
+start harness cand hz-n300k-p20
+hz-n300k-p20: completed wall=413.7s learner=24.0s overhead=389.7s peak=1.66GB fits=400 planned=400
+/tmp/x137-ladder/cand/hz-n300k-p20
+start retained cand hz-n300k-p20
+start harness cand hz-pooled-n30k
+hz-pooled-n30k: completed wall=61.5s learner=3.2s overhead=58.3s peak=0.83GB fits=30 planned=30
+/tmp/x137-ladder/cand/hz-pooled-n30k
+start harness base hz-pooled-n30k
+hz-pooled-n30k: completed wall=57.3s learner=3.0s overhead=54.3s peak=0.84GB fits=30 planned=30
+/tmp/x137-ladder/base/hz-pooled-n30k
+start harness base hz-pooled-n100k
+hz-pooled-n100k: completed wall=224.2s learner=12.2s overhead=213.1s peak=2.11GB fits=30 planned=30
+/tmp/x137-ladder/base/hz-pooled-n100k
+start harness cand hz-pooled-n100k
+hz-pooled-n100k: completed wall=230.1s learner=12.8s overhead=216.0s peak=2.07GB fits=30 planned=30
+/tmp/x137-ladder/cand/hz-pooled-n100k
+start harness cand hz-pooled-cf0-n10k
+hz-pooled-cf0-n10k: completed wall=19.8s learner=0.1s overhead=19.7s peak=0.45GB fits=3 planned=3
+/tmp/x137-ladder/cand/hz-pooled-cf0-n10k
+start harness base hz-pooled-cf0-n10k
+hz-pooled-cf0-n10k: completed wall=15.5s learner=0.1s overhead=15.4s peak=0.48GB fits=3 planned=3
+/tmp/x137-ladder/base/hz-pooled-cf0-n10k
+start harness base hz-pooled-cf0-n30k
+hz-pooled-cf0-n30k: completed wall=50.4s learner=0.4s overhead=50.0s peak=0.96GB fits=3 planned=3
+/tmp/x137-ladder/base/hz-pooled-cf0-n30k
+start harness cand hz-pooled-cf0-n30k
+hz-pooled-cf0-n30k: completed wall=53.4s learner=0.4s overhead=52.9s peak=0.78GB fits=3 planned=3
+/tmp/x137-ladder/cand/hz-pooled-cf0-n30k
+start harness cand hz-pooled-cf0-n100k
+hz-pooled-cf0-n100k: completed wall=167.5s learner=1.9s overhead=165.6s peak=1.97GB fits=3 planned=3
+/tmp/x137-ladder/cand/hz-pooled-cf0-n100k
+start harness base hz-pooled-cf0-n100k
+hz-pooled-cf0-n100k: completed wall=179.7s learner=2.2s overhead=177.5s peak=2.58GB fits=3 planned=3
+/tmp/x137-ladder/base/hz-pooled-cf0-n100k
+start harness base hz-n300k
+hz-n300k: completed wall=695.4s learner=30.0s overhead=665.4s peak=3.42GB fits=400 planned=400
+/tmp/x137-ladder/base/hz-n300k
+start retained base hz-n300k
+start harness cand hz-n300k
+hz-n300k: completed wall=543.8s learner=29.3s overhead=514.5s peak=1.99GB fits=400 planned=400
+/tmp/x137-ladder/cand/hz-n300k
+start retained cand hz-n300k
+LANEDONE
