@@ -15,3 +15,12 @@
 14:03:39 14/113 BOOTcf_mix6_noid 75-100 cpu/rep 61.865s errors 0
 14:03:47 15/113 BOOTcf_mix6_noid 275-300 cpu/rep 61.590s errors 0
 14:03:58 16/113 BOOTcf_mix6_noid 375-400 cpu/rep 61.952s errors 0
+14:11:36 17/113 BOOTis_L0.02_id 150-200 cpu/rep 9.174s errors 0
+14:11:43 18/113 BOOTis_L0.02_id 350-400 cpu/rep 9.032s errors 0
+14:19:15 19/113 BOOTis_L0.02_id 550-600 cpu/rep 9.071s errors 0
+14:19:20 20/113 BOOTis_L0.02_noid 150-200 cpu/rep 9.008s errors 0
+14:26:17 21/113 BOOTis_L0.02_noid 350-400 cpu/rep 8.336s errors 0
+14:26:33 22/113 BOOTis_L0.02_noid 550-600 cpu/rep 8.563s errors 0
+14:30:13 23/113 BOOTcf_mix6_noid 475-500 cpu/rep 63.016s errors 0
+14:30:44 24/113 BOOTcf_mix6_noid 575-600 cpu/rep 64.008s errors 0
+14:32:51 25/113 ATT15_0.8_noid 750-1000 cpu/rep 0.498s errors 0
