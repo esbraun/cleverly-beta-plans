@@ -1,10 +1,11 @@
 {
- "status": "running",
+ "status": "completed",
  "stages": {
   "import": 1.2704403400421143,
   "data": 0.5478179454803467,
   "build": 1.243952989578247,
-  "plan": 3.267831563949585
+  "plan": 3.267831563949585,
+  "report": 0.22414064407348633
  },
  "fits": [
   {
@@ -24,6 +25,60 @@
    "predict_proba_calls": 680,
    "predict_proba_rows": 42000000,
    "predict_proba_seconds": 1.5435766359992158
+  },
+  {
+   "stage": "fit1",
+   "cold": false,
+   "wall": 124.67931056022644,
+   "cpu_self": 124.11869802100003,
+   "learner_seconds_sum": 27.238181455996255,
+   "learner_seconds_union": 27.238178968429565,
+   "calls": 2800,
+   "fit_calls": 1200,
+   "fit_rows": 125487360,
+   "fit_seconds": 23.945942290000403,
+   "predict_calls": 920,
+   "predict_rows": 276000000,
+   "predict_seconds": 2.08199559099603,
+   "predict_proba_calls": 680,
+   "predict_proba_rows": 42000000,
+   "predict_proba_seconds": 1.2102435749998222
+  },
+  {
+   "stage": "fit2",
+   "cold": false,
+   "wall": 115.8044285774231,
+   "cpu_self": 115.38821324699995,
+   "learner_seconds_sum": 27.153496396991613,
+   "learner_seconds_union": 27.15349316596985,
+   "calls": 2800,
+   "fit_calls": 1200,
+   "fit_rows": 125487360,
+   "fit_seconds": 23.912385441989045,
+   "predict_calls": 920,
+   "predict_rows": 276000000,
+   "predict_seconds": 2.013166200001706,
+   "predict_proba_calls": 680,
+   "predict_proba_rows": 42000000,
+   "predict_proba_seconds": 1.2279447550008626
+  },
+  {
+   "stage": "fit3",
+   "cold": false,
+   "wall": 126.68944358825684,
+   "cpu_self": 126.17559999600002,
+   "learner_seconds_sum": 27.890481542011003,
+   "learner_seconds_union": 27.890480279922485,
+   "calls": 2800,
+   "fit_calls": 1200,
+   "fit_rows": 125487360,
+   "fit_seconds": 24.358760246008387,
+   "predict_calls": 920,
+   "predict_rows": 276000000,
+   "predict_seconds": 2.417379615003483,
+   "predict_proba_calls": 680,
+   "predict_proba_rows": 42000000,
+   "predict_proba_seconds": 1.1143416809991322
   }
  ],
  "worker_env": {
@@ -123,5 +178,64 @@
   "folds": "realized",
   "text": "PlannedFits(fits=at most 1200, candidate fits=1200, upper bound)"
  },
- "stage_in_progress": "fit0"
+ "estimates": [
+  {
+   "estimand": "ate_regimen[arm1 vs arm0 @ t=5]",
+   "psi": -0.059615311,
+   "support": "experimental",
+   "support_reason": "No registered study covers this configuration. Nearest row: G12 (canonical-ltmle-survival-crossfit), differing on treatment.",
+   "support_evidence": "",
+   "std_err": 0.0014640215,
+   "ci_lower": -0.0624849307,
+   "ci_upper": -0.0567459984,
+   "p_value": 0.0,
+   "scale": "difference",
+   "interval_scale": "mover",
+   "time": 5.0
+  },
+  {
+   "estimand": "ate_regimen[arm1 vs arm0 @ t=10]",
+   "psi": -0.0981590212,
+   "support": "experimental",
+   "support_reason": "No registered study covers this configuration. Nearest row: G12 (canonical-ltmle-survival-crossfit), differing on treatment.",
+   "support_evidence": "",
+   "std_err": 0.0018367613,
+   "ci_lower": -0.1017573465,
+   "ci_upper": -0.0945574161,
+   "p_value": 0.0,
+   "scale": "difference",
+   "interval_scale": "mover",
+   "time": 10.0
+  },
+  {
+   "estimand": "ate_regimen[arm1 vs arm0 @ t=15]",
+   "psi": -0.1199758478,
+   "support": "experimental",
+   "support_reason": "No registered study covers this configuration. Nearest row: G12 (canonical-ltmle-survival-crossfit), differing on treatment.",
+   "support_evidence": "",
+   "std_err": 0.0019811198,
+   "ci_lower": -0.1238561349,
+   "ci_upper": -0.116090365,
+   "p_value": 0.0,
+   "scale": "difference",
+   "interval_scale": "mover",
+   "time": 15.0
+  },
+  {
+   "estimand": "ate_regimen[arm1 vs arm0 @ t=20]",
+   "psi": -0.1277292261,
+   "support": "experimental",
+   "support_reason": "No registered study covers this configuration. Nearest row: G12 (canonical-ltmle-survival-crossfit), differing on treatment.",
+   "support_evidence": "",
+   "std_err": 0.0020000638,
+   "ci_lower": -0.1316464637,
+   "ci_upper": -0.1238064279,
+   "p_value": 0.0,
+   "scale": "difference",
+   "interval_scale": "mover",
+   "time": 20.0
+  }
+ ],
+ "failed_stage": null,
+ "stage_in_progress": "report"
 }
