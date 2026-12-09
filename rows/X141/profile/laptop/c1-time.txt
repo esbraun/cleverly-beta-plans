@@ -1,0 +1,3 @@
+a0 rep=0 n=4000 wall=4.67 cpu=4.30 fit=2.22 est=1.556482
+a0 rep=1 n=4000 wall=4.13 cpu=4.09 fit=1.82 est=1.534313
+a0 rep=2 n=4000 wall=4.28 cpu=4.23 fit=1.86 est=1.504962

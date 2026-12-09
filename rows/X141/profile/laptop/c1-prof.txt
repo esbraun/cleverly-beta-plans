@@ -1,0 +1,80 @@
+a0 rep=0 n=4000 wall=5.61 cpu=5.53 fit=3.04 est=1.556482
+a0 rep=1 n=4000 wall=5.28 cpu=5.27 fit=2.87 est=1.534313
+         6983375 function calls (6974380 primitive calls) in 10.884 seconds
+
+   Ordered by: cumulative time
+   List reduced from 2632 to 35 due to restriction <35>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        2    0.000    0.000   10.892    5.446 C:\Users\erics\Documents\x141-prof\c1\tests\studies\adaptive_tmle_trial.py:436(_primary)
+        2    0.000    0.000   10.891    5.446 C:\Users\erics\Documents\x141-prof\c1\tests\studies\adaptive_tmle_trial.py:279(fit_cell)
+      6/4    0.000    0.000    5.962    1.491 C:\Users\erics\Documents\x141-prof\c1\src\cleverly\_warnings.py:348(wrapper)
+        4    0.000    0.000    5.962    1.490 C:\Users\erics\Documents\x141-prof\c1\src\cleverly\study.py:8474(estimate)
+        2    0.000    0.000    5.910    2.955 C:\Users\erics\Documents\x141-prof\c1\tests\studies\_atmle_laws.py:873(fit_trial)
+        2    0.000    0.000    5.880    2.940 C:\Users\erics\Documents\x141-prof\c1\src\cleverly\study.py:8842(_estimate_trial)
+        2    0.000    0.000    5.880    2.940 C:\Users\erics\Documents\x141-prof\c1\src\cleverly\estimators\atmle_result.py:1055(fit_trial_effect)
+        2    0.002    0.001    5.809    2.904 C:\Users\erics\Documents\x141-prof\c1\src\cleverly\estimators\atmle.py:2883(_fit_checked)
+        2    0.002    0.001    5.807    2.904 C:\Users\erics\Documents\x141-prof\c1\src\cleverly\estimators\atmle.py:2893(_fit_kept)
+        2    0.027    0.013    4.889    2.445 C:\Users\erics\Documents\x141-prof\c1\tests\studies\_atmle_laws.py:564(projection_truth)
+       10    2.005    0.200    4.863    0.486 C:\Users\erics\Documents\x141-prof\c1\tests\studies\_atmle_laws.py:533(projection)
+       10    0.001    0.000    4.390    0.439 C:\Users\erics\Documents\x141-prof\c1\src\cleverly\estimators\atmle.py:3424(_select)
+       20    0.007    0.000    4.363    0.218 C:\Users\erics\Documents\x141-prof\c1\src\cleverly\estimators\atmle.py:1326(select_working_model)
+      120    0.035    0.000    3.798    0.032 C:\Users\erics\Documents\x141-prof\c1\src\cleverly\estimators\atmle.py:457(path)
+    10072    0.022    0.000    3.215    0.000 C:\Users\erics\Documents\x141-prof\c1\src\cleverly\estimators\atmle.py:633(_lasso)
+    10072    0.538    0.000    2.984    0.000 C:\Users\erics\Documents\x141-prof\c1\src\cleverly\estimators\atmle.py:992(_feature_sign)
+       30    0.006    0.000    1.299    0.043 C:\Users\erics\Documents\x141-prof\c1\src\cleverly\estimators\atmle.py:2400(_nuisances_on)
+      530    0.003    0.000    1.284    0.002 C:\Users\erics\Documents\x141-prof\c1\src\cleverly\estimators\_working_basis.py:536(phi)
+     3725    1.107    0.000    1.111    0.000 C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x90\.venv\Lib\site-packages\numpy\lib\_shape_base_impl.py:607(column_stack)
+      154    0.001    0.000    1.099    0.007 C:\Users\erics\Documents\x141-prof\c1\src\cleverly\learners\_fitting.py:488(fit_learner)
+      150    0.001    0.000    1.072    0.007 C:\Users\erics\Documents\x141-prof\c1\src\cleverly\estimators\atmle.py:2381(_fit)
+     1304    0.020    0.000    1.053    0.001 C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x90\.venv\Lib\site-packages\sklearn\utils\_set_output.py:325(wrapped)
+    44813    0.255    0.000    0.997    0.000 C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x90\.venv\Lib\site-packages\scipy\_lib\_util.py:1102(wrapper)
+       20    0.260    0.013    0.915    0.046 C:\Users\erics\Documents\x141-prof\c1\src\cleverly\estimators\_working_basis.py:271(bias_columns)
+     1150    0.029    0.000    0.911    0.001 C:\Users\erics\Documents\x141-prof\c1\src\cleverly\estimators\_working_basis.py:658(_blocks)
+      620    0.003    0.000    0.883    0.001 C:\Users\erics\Documents\x141-prof\c1\src\cleverly\estimators\_working_basis.py:755(_with_constant)
+      462    0.003    0.000    0.789    0.002 C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x90\.venv\Lib\site-packages\sklearn\base.py:1381(wrapper)
+    14810    0.046    0.000    0.730    0.000 C:\Users\erics\Documents\x141-prof\c1\src\cleverly\estimators\atmle.py:934(solve)
+      620    0.406    0.001    0.730    0.001 C:\Users\erics\Documents\x141-prof\c1\src\cleverly\estimators\_working_basis.py:146(transform)
+       92    0.000    0.000    0.666    0.007 C:\Users\erics\Documents\x141-prof\c1\tests\studies\_atmle_laws.py:659(fit)
+   143965    0.067    0.000    0.631    0.000 C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x90\.venv\Lib\site-packages\numpy\_core\fromnumeric.py:48(_wrapfunc)
+       92    0.002    0.000    0.446    0.005 C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x90\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1332(fit)
+      870    0.001    0.000    0.446    0.001 C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x90\.venv\Lib\site-packages\numpy\_core\fromnumeric.py:106(take)
+      874    0.444    0.001    0.444    0.001 {method 'take' of 'numpy.ndarray' objects}
+      154    0.003    0.000    0.442    0.003 C:\Users\erics\Documents\x141-prof\c1\tests\studies\_atmle_laws.py:632(_fit_design)
+
+
+
+         6983375 function calls (6974380 primitive calls) in 10.884 seconds
+
+   Ordered by: internal time
+   List reduced from 2632 to 25 due to restriction <25>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+       10    2.005    0.200    4.863    0.486 C:\Users\erics\Documents\x141-prof\c1\tests\studies\_atmle_laws.py:533(projection)
+     3725    1.107    0.000    1.111    0.000 C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x90\.venv\Lib\site-packages\numpy\lib\_shape_base_impl.py:607(column_stack)
+    10072    0.538    0.000    2.984    0.000 C:\Users\erics\Documents\x141-prof\c1\src\cleverly\estimators\atmle.py:992(_feature_sign)
+      874    0.444    0.001    0.444    0.001 {method 'take' of 'numpy.ndarray' objects}
+      620    0.406    0.001    0.730    0.001 C:\Users\erics\Documents\x141-prof\c1\src\cleverly\estimators\_working_basis.py:146(transform)
+       82    0.320    0.004    0.320    0.004 C:\Users\erics\Documents\x141-prof\c1\tests\studies\_atmle_laws.py:178(q1)
+       20    0.260    0.013    0.915    0.046 C:\Users\erics\Documents\x141-prof\c1\src\cleverly\estimators\_working_basis.py:271(bias_columns)
+    44813    0.255    0.000    0.997    0.000 C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x90\.venv\Lib\site-packages\scipy\_lib\_util.py:1102(wrapper)
+    14810    0.212    0.000    0.291    0.000 C:\Users\erics\Documents\x141-prof\c1\src\cleverly\estimators\atmle.py:964(_segment_values)
+   171614    0.198    0.000    0.198    0.000 {method 'reduce' of 'numpy.ufunc' objects}
+    20264    0.146    0.000    0.328    0.000 C:\Users\erics\Documents\x141-prof\c1\src\cleverly\estimators\atmle.py:543(_optimality)
+    45146    0.134    0.000    0.316    0.000 C:\Users\erics\Documents\x141-prof\c1\src\cleverly\estimators\atmle.py:529(_gradient)
+    14810    0.129    0.000    0.358    0.000 C:\Users\erics\Documents\x141-prof\c1\src\cleverly\estimators\atmle.py:907(follow)
+       50    0.115    0.002    0.262    0.005 C:\Users\erics\Documents\x141-prof\c1\tests\studies\_atmle_laws.py:135(g)
+   122624    0.114    0.000    0.282    0.000 C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x90\.venv\Lib\site-packages\numpy\_core\fromnumeric.py:66(_wrapreduction)
+    15482    0.106    0.000    0.153    0.000 C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x90\.venv\Lib\site-packages\numpy\lib\_arraysetops_impl.py:350(_unique1d)
+    15407    0.104    0.000    0.119    0.000 C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x90\.venv\Lib\site-packages\numpy\_core\numeric.py:323(full)
+    85954    0.095    0.000    0.317    0.000 C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x90\.venv\Lib\site-packages\numpy\_core\numeric.py:675(flatnonzero)
+   130763    0.094    0.000    0.135    0.000 {built-in method numpy.array}
+      140    0.091    0.001    0.399    0.003 C:\Users\erics\Documents\x141-prof\c1\src\cleverly\estimators\atmle.py:302(__init__)
+    33614    0.089    0.000    0.129    0.000 C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x90\.venv\Lib\site-packages\scipy\linalg\_basic.py:375(_solve_triangular)
+       40    0.088    0.002    0.337    0.008 C:\Users\erics\Documents\x141-prof\c1\tests\studies\_atmle_laws.py:139(pi)
+505831/505820    0.085    0.000    0.136    0.000 {built-in method builtins.isinstance}
+     2160    0.077    0.000    0.078    0.000 C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x90\.venv\Lib\site-packages\sklearn\_loss\loss.py:224(loss_gradient)
+    14810    0.075    0.000    0.124    0.000 C:\Users\erics\Documents\x141-prof\c1\src\cleverly\estimators\atmle.py:955(_lasso_objective_at)
+
+
+
