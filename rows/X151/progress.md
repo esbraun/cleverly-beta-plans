@@ -8,7 +8,7 @@
   ATE/EY1/EY0 0.916/0.911/0.942 (F5); iid_mix30 ATT 0.935 (F4); conservative ct_equal40 ATE 1.118 and
   ctk12_equal40 1.175 SE ratio (F6, decision c); jk1 0.942 (F2). Next: Part 2 regenerations of
   `fixes/F1/runner-brief.md` (about 1,040 core-h; 7 validation tests stay red until then), then the
-  cleverly-tmle PR. F5: D3 phase A and A-SL runners requested; Eric's E1 card pending.
+  cleverly-tmle PR. F5: D3 phase A and A-SL runners requested; Eric chose E1 = label floor (experimental), 14:35Z; recorded in `fixes/F5/d3/decisions.json`.
 - State (2026-12-09 04:00Z, thread "Resolve X151 audit blockers"): Eric answered (a) i, (b) lead,
   (c) both (`fixes/F1/d2/decisions.json`). `d2_select.py` run at plans 60911f8c: SELECTED `lead`
   (0 rule-2 failures, score 56; today's rule 74 failures; F3 fails 4 at re_lnorm1_J30). Output in
