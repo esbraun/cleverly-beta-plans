@@ -502,6 +502,11 @@ Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, que
 | order | row | status | owner | next step |
 | ---: | --- | --- | --- | --- |
 | 131 | X150 Point TMLE: core targets and targeting options (adversarial audit, wave 1) | fixing ("Audit point TMLE core targets"); F1-F4, F7 fixed (cleverly-tmle #1019, 12-07); X156-F6 fixed (#1042, 12-07); F5 X151's study; F8 major (fix table, X136); C6 done | X182 (F6) | close when X182's F6 merges |
+### X172 (closed 2026-12-07)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 153 | X172 Refutation: row-set and noise tests (adversarial audit, wave 1) | audit non-scale done, review 1 clean; F1, F2 major, F3-F9 minor | X145 (scale only) | fix F2, F1; scale cells after X145; minors PR |
 
 ### X180 (closed 2026-12-07)
 
