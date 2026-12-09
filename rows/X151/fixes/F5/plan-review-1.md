@@ -218,3 +218,42 @@ test, and add the band to the A/B replay listing.
 - Two stages, D3 and then registration, is the right call.
 - Raising R by the Jeffreys predictive until the family-wise pass is at least 0.95 meets the
   checklist, once R1's per-cell readings define the rows.
+
+## Remediation
+
+2026-12-09, plan rev 2 (`plan.md`). The rev 2 probes ran at cleverly-tmle `cd198b3d` with
+`OMP_NUM_THREADS=1`, about 0.3 CPU-hours, outputs in `probes/out/`. Each finding maps to its change.
+
+| finding | change in rev 2 |
+| --- | --- |
+| R1.1 no floor can pass | Section 6, rule 5: a cell-estimand at counts of at least 3F in every replicate (ct_equal100 on every estimand, EY0 in the mix and smooth cells) is reported and kept out of the selection. A shortfall there goes to F6 or F3. An ample-support failure at R ≥ 2000 is filed separately before registration. Rule 6 is the no-solution outcome: extend the candidates to 200 and 300 on the same replicates, then stop and return to review. |
+| R1.2 pooling hides the boundary | Rules 1-2 read each cell and estimand separately, in count bins [F, 1.5F), [1.5F, 2.25F), and so on. Bins are never mixed, so a failure just above F cannot be averaged away. |
+| R1.3 pooled SE ratio | The SE ratio is read per cell-estimand bin, with its 99% bootstrap interval. |
+| R1 bounding arm | Rule 5's preamble names each estimand's bounding count: treated for EY1, the ATE, RR and OR; 1/(1−g) for EY0; g/(1−g) for the ATT; the mirror for the ATC. |
+| R1 bar and margin | Rule 1 pools the boundary bins within one estimand and learner. It needs the 99% Clopper-Pearson lower end ≥ 0.92 and a point coverage ≥ 0.94. Each cell's boundary bin also needs a point ≥ 0.935 and an SE-ratio interval reaching 0.96. |
+| R1 failure probabilities | Recomputed exactly (`probes/cp_fail.py`, `out/cp_fail.txt`). At R = 4000, a cell at 0.940 fails the bar with probability 0.0085, a cell at 0.944 with 0.0002, and a cell at 0.935 with 0.145; the smallest passing point is 0.9310. The rev 1 figure of 0.0085 is the exact value. The review's 0.002 came from a normal approximation that understates the width of the lower end. |
+| R1 which R applies | D3 runs at R = 2000. A 0.940 cell fails the per-cell bar there with probability 0.18, so D3 decides on the bin rules. The registered study runs R = 4000 on its calibration and boundary cells and applies the bar per cell. Both are stated in section 6. |
+| R2 bootstrap | Section 6, item 3 adds a bootstrap pilot: `n_bootstrap=200`, in-sample and cross-fitted, R = 400, on mix30 lo 0.02 with id and mix6 with and without id, reading the ATE, EY1 and ATT. The timed costs (`probes/timing.py`, `out/timing.txt`) are 0.027 s and 0.14 s per bootstrap replicate, so the pilot costs about 11.4 CPU-hours. Section 4, item 2 sets `alternative` and `bootstrap_note` from the pilot. If a variant qualifies, a registered bootstrap block runs (section 7). Section 3 lists the bootstrap. |
+| R3 E1 and the section 3 table | E1 and section 3 now say that `gv` and `gu` restore coverage at a count of about 52-55 in these laws, except the mix6 ATT at 0.934. The floor withdraws the claim because the learner's shrinkage cannot be seen per fit. Section 8 adds this as a docs hint. |
+| R3 SuperLearner | Section 6, item 2 adds three default-SuperLearner cells at R = 300 (k = 30 lo 0.02 and lo 0.04, and mix6, each without id) and gives the rule for F_SL. The shipped F is max(F_C1, F_SL). One default fit was timed at about 150 s (143.7 s and 153.1 s), so the block costs about 37.5 CPU-hours. That budget is decision E2. |
+| R3 calibration and inflation rows | Section 3 adds out-of-fold grouped calibration as not measured, with the reason. It adds Kish-indexed inflation as measured offline in D3 at no fit cost (section 6, item 4), expected to be dominated. Both join the roadmap item (section 8). |
+| R4.1 ladder | Section 1 reads the ladder through the SE-ratio trend. It says the coverage column does not resolve 0.927 from 0.953 at R = 300, and that lo = 0.01 is truncation (`gb`), not count evidence. |
+| R4.2 remainder | Section 1, mechanism 2 now says the remainder is not separately identified. With known `g`, the IC variance's overstatement offsets it, so mechanisms 1 and 2 are attributed jointly. |
+| R4.3 unclustered fits | Section 1 says rev 1's "unclustered" figures were clustered fits read with a row variance. It reports a real unclustered run (R6). D3's no-id cells are real unclustered fits. |
+| R4.4 EY0 | Section 1 cites D2: mix30 EY0 reads 0.950 (0.940, 0.958) under the lead and 0.940 under today's rule. The real unclustered mix6 EY0 reads 0.939 (0.924, 0.952) and passes. The unclustered mix30 EY0 is read in D3 and handled by rule 5. |
+| R5 one law family | D3 adds a smooth-propensity family, logit g = logit(g_min) + b·Φ(w0), in six cells covering counts 48-179, plus two smooth ATT cells (`probes/smooth_counts.py`). The calibration, boundary and safety blocks each take a smooth cell. D3 records the variance-share count and the bound share per arm, and the statistic is chosen from them (section 2; section 9, question 4). An unbounded logistic tail was rejected, because 20-80% of its rows fall under the bound. |
+| R6 file the unclustered ATT | A real unclustered mix6 run at R = 2000 (`probes/uncl_att.py`, `out/uncl_att.txt`, 8.2 CPU-minutes) confirms the failure: the ATT covers 0.829 (0.806, 0.850) with an SE ratio of 0.752 and reads `supported` (T02.binary) in 2000 of 2000 replicates. The unclustered ATE and EY1 also fail, at 0.930 (lower ends 0.915 and 0.914). This is drafted as a new finding, `X151-F14-draft.md`, not as an edit to F5, because the arm and the estimand differ and F5 stays as audited. Section 8, step 2 files it. TRACKER row 1f in the plan carries F14. |
+| R6 ATT cells | D3 adds an ATT ladder at lo 0.02: k = 30 with hi 0.85, 0.8 and 0.7, with and without id, plus k = 15 with hi 0.8 without id. Its control counts are 100, 135, 204 and 77 (`probes/att_counts.py`), spanning the floor. There are also two smooth ATT cells. The calibration and boundary blocks take an ATT cell, and an ATT-controls block holds k = 6 and k = 30 hi 0.9. |
+| R7 bands | Section 4, item 5: a band containing a below-floor estimate takes `sparse_arm_plugin`, and its numbers are unchanged. Section 5, test 11 is the band witness. The A/B replay lists band status changes. |
+| R8.1 weighted and 3-arm | D3 adds one weighted cell (w ∝ 1/g, count on w/g) and one 3-arm cell. Both enter the registered study's weighted and 3-arm block. |
+| R8.2 safety cells | Safety cells are chosen after D3 by p90 count < F. lo = 0.02 enters only if its p90 is under F. |
+| R8.3 mutation control 1 | `probes/lab01.py` (`out/lab01.txt`) shows lo = 0.01 reads `supported` in 20 of 20 seeds, with and without id. No fit-level condition demotes it, so the control can show its failure. It also rests on mix30 lo 0.02, because mix6 EY1 alone fails with probability only about 0.6. |
+| R8.4 control power | Section 7 states the power of each control: about 1 for controls 2 and 3, and about 1 for control 1 through lo = 0.01 and mix30. |
+| R8.5 two mutations | Section 7 adds controls 4 (count on unbounded `g_n`) and 5 (sampling weights ignored), with fast-suite witnesses in section 5 (tests 4 and 5). Every control is read offline from the stored per-mutation counts. |
+| R8.6 costs | Recomputed with measured timings. D3 costs about 22 CPU-hours: 10.5 for the 33 `C=1` cells and 11.4 for the bootstrap pilot. The SuperLearner block adds about 37.5, for about 60 in all. The registered study costs about 17 CPU-hours core, or up to about 75 with the bootstrap block (+16) and the SuperLearner block (+42). |
+| R9.1 section pointer | Section 2 points to section 6. |
+| R9.2 estimators | Section 4, item 4 decides each estimator. Every estimator with an inverse-propensity-weighted point curve takes the label: TMLE with every method (one-step, AIPW, C-TMLE), DRTMLE, AdaptiveIPTW and two-phase fits. An estimator that cannot expose `g_n` takes the label with an explicit reason rather than staying `supported`. Section 5, test 10 gives one test per class. |
+| R9.3 precedence | Section 4, item 3 has the table (`withheld`, fit-level `experimental`, `few_cluster_plugin`, grid `experimental`, `supported`). Section 5, test 9 gives one test per pair. |
+| R9.4 summary text | Section 4, items 2 and 6: the reason and the summary name the arm and its count. No warning class (section 9, question 2). |
+
+Requested: a re-review of sections 6 and 7 (plan section 8, step 1).

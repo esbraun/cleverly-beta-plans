@@ -15,6 +15,14 @@
   (provisional 100, set by development study D3), then registered study `sparse-arm-support`.
   Unclustered mix6 ATT reads `supported` at 0.820 (to confirm in D3). Waiting on plan review and
   Eric's E1; TRACKER 1b/1f split proposed in the plan, not applied.
+- F5/F4 plan rev 2 (2026-12-09, `fixes/F5/plan.md`) remediates plan review 1 (R1-R9, mapping in
+  `fixes/F5/plan-review-1.md` "Remediation"): per-cell count-bin floor rule with no-floor and
+  ample-support branches, bootstrap pilot, default-SuperLearner block (E2), smooth, ATT-ladder,
+  weighted and 3-arm cells, estimator decisions, precedence table, band label. D3 about 22 CPU-h
+  (60 with SuperLearner); registered study about 17 CPU-h core, up to 75. Real unclustered mix6 at
+  `cd198b3d`, R = 2000: ATT 0.829 (0.806, 0.850), `supported`; ATE and EY1 0.930 also fail. Drafted
+  as `fixes/F5/X151-F14-draft.md` (blocker, proposed; to be filed). Next: re-review of sections 6-7,
+  file F14, Eric's E1 and E2.
 - Open decisions (answered 12-09, kept for history): Eric's card on D2's reading rules (a), (b), (c) ("Decisions for Eric" in
   plan.md); answers go in `fixes/F1/d2/decisions.json` before anyone runs `d2_select.py` on `d2:`
   units (it refuses until then; run it from the branch head). Eric chose to decide label changes
@@ -62,3 +70,5 @@ One dated entry per step, newest last.
 - 2026-12-09: plan rev 6 written; review 4 + re-review remediated; confirmation clean.
 - 2026-12-09: F5/F4 plan written (fixes/F5/plan.md): arm-Kish label floor, D3 then registered
   study; probes and outputs in fixes/F5/probes/ (about 4.5 CPU-hours).
+- 2026-12-09: F5 plan rev 2 (review 1 remediated); R6 run: unclustered mix6 ATT 0.829 at R = 2000,
+  drafted as X151-F14; rev 2 probes in fixes/F5/probes/ (about 0.3 CPU-hours, `cd198b3d`).

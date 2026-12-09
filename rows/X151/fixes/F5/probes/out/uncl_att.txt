@@ -1,0 +1,6 @@
+iid_mix6 unclustered (no id), default TMLE, D2 learners, library shown interval; cleverly-tmle cd198b3d
+kish_treated median (p10, p90) 42.2 (34.9, 50.2); kish_att_control median (p10, p90) 21.7 (18.5, 25.4)
+ate  R 2000 coverage 0.930 (0.915, 0.944) SE ratio 0.912 (0.876, 0.953) bias -0.0000 labels {'supported': 2000} rows {'T02.binary': 2000}
+att  R 2000 coverage 0.829 (0.806, 0.850) SE ratio 0.752 (0.724, 0.785) bias +0.0019 labels {'supported': 2000} rows {'T02.binary': 2000}
+ey0  R 2000 coverage 0.939 (0.924, 0.952) SE ratio 0.958 (0.921, 0.998) bias -0.0000 labels {'supported': 2000} rows {'T02.binary': 2000}
+ey1  R 2000 coverage 0.930 (0.914, 0.944) SE ratio 0.914 (0.876, 0.953) bias -0.0000 labels {'supported': 2000} rows {'T02.binary': 2000}
