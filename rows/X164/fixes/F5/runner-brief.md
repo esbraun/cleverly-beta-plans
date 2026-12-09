@@ -40,7 +40,7 @@ git status --porcelain            # must print nothing
 mkdir -p /root/f5runs
 cat > /root/f5runs/env.sh <<'EOF'
 PY=/root/cleverly-tmle/.venv/bin/python
-3c204177a6c1b78fe4140616bcd0f111270fbf24=3c204177a6c1b78fe4140616bcd0f111270fbf24
+PUSHED_HEAD=3c204177a6c1b78fe4140616bcd0f111270fbf24
 export PYTHONPATH=src:.
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1
 J=$(nproc --all)                  # the job count of every command below
@@ -52,7 +52,7 @@ EOF
 if git fetch -q origin $CKPT_BRANCH; then
   git worktree add -B $CKPT_BRANCH /root/f5runs-push origin/$CKPT_BRANCH
 else
-  git worktree add -b $CKPT_BRANCH /root/f5runs-push $3c204177a6c1b78fe4140616bcd0f111270fbf24 \
+  git worktree add -b $CKPT_BRANCH /root/f5runs-push $PUSHED_HEAD \
     && git -C /root/f5runs-push push -q origin $CKPT_BRANCH
 fi
 ```
@@ -148,7 +148,7 @@ ok = (d["clean"] is True and d["head"] == sys.argv[1] and d["smoke"] is False
       and d["failed_keys"] == 0 and d["proceed"] is True)
 print(sys.argv[2], "OK" if ok else "REFUSE",
       {k: d[k] for k in ("head", "clean", "smoke", "failed_keys", "proceed", "stopped")})
-sys.exit(0 if ok else 1)' $3c204177a6c1b78fe4140616bcd0f111270fbf24 $s || { echo "PILOT CHECK FAILED"; break; }
+sys.exit(0 if ok else 1)' $PUSHED_HEAD $s || { echo "PILOT CHECK FAILED"; break; }
 done
 ```
 
@@ -321,10 +321,10 @@ The script is scratch, not part of the cleverly-tmle tree. Its copy is
 worktrees below, never into a study runner's tree, where it would dirty the guarded tree.
 
 ```bash
-. /root/f5runs/env.sh   # section 0 writes it; this job needs only $PY, $3c204177a6c1b78fe4140616bcd0f111270fbf24 and the thread caps
+. /root/f5runs/env.sh   # section 0 writes it; this job needs only $PY, $PUSHED_HEAD and the thread caps
 SRC=/home/user/cleverly-beta-plans/rows/X164/fixes/F5/f5_dry_run.py
 mkdir -p /root/f5dry
-git -C /root/cleverly-tmle worktree add --detach /root/f5dry/pr   $3c204177a6c1b78fe4140616bcd0f111270fbf24
+git -C /root/cleverly-tmle worktree add --detach /root/f5dry/pr   $PUSHED_HEAD
 git -C /root/cleverly-tmle worktree add --detach /root/f5dry/main 828bb2c7057686e1421a8d21023eb10b642066e9   # merge base
 for t in pr main; do cp $SRC /root/f5dry/$t/tests/studies/f5_dry_run.py; done
 cat > /root/f5dry/dry.sh <<'END'
