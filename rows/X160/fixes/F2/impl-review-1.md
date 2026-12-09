@@ -194,3 +194,26 @@ Over-engineering is modest.
   simplification.
 - `_KeptFits.__eq__`, `__contains__` and `__repr__` avoiding rebuilds is worth the few lines it
   costs.
+
+## Remediation
+
+Branch `claude/x160-f2-keep-fits`, commits `0cf66290` (code and tests) and `f2b957f6` (docs).
+The PR body `/tmp/x160-f2-body.md` was updated alongside.
+
+| finding | fix | commit |
+| --- | --- | --- |
+| m1 | Under `keep_fits=False` the pre-pass keeps no store; each candidate's data is prepared a second time for its fit. Peak at m = 32 is 8.63 MB, equal to the pin (12.67 MB before). New test bounds the peak to one fit at a time; a mutation control holding the checks' data fails it. | `0cf66290`, docs `f2b957f6` |
+| m2 | `_invoke` checks the run's assessment cache first and returns through `_cached`, so a repeated composed call rebuilds nothing. Test parametrized over the four composed operations: repeat costs 0 rebuilds, equal pickles, distinct copy. | `0cf66290`, docs `f2b957f6` |
+| m3 | Premise does not hold: `rank_exposures` refuses `keep_learners=True`, so no fitted learner keeps a covariate copy. The docs now say so. | `f2b957f6` |
+| m4 | Invariants name the extra gate visit for an arguments block and the cached repeat; the PR body drops the unbacked "Large runs" figure. | `f2b957f6`, PR body |
+| m5 | PR body describes the refusal-test edits correctly. | PR body |
+| n1 | Long doc lines rewrapped. | `f2b957f6` |
+| n2 | Equivalence test captures the gate rows and asserts them. | `0cf66290` |
+| n3 | `_KeptFits` docstring narrowed to the stored columns. | `0cf66290` |
+| n4 | "about fourteen" columns. | `f2b957f6` |
+| n5 | `_detached` adds the candidate's traceback as a note before clearing it; the gate-order test asserts the note. | `0cf66290` |
+| n6 | `_without_design` takes `recorded=` and skips the second guard for slot 0. | `0cf66290` |
+
+Bit-identity against the pin was rechecked (plain, clustered and weighted, DR-TMLE; both
+`keep_fits` values). Retention module: 58 passed; ranking modules 164 passed; ruff, mypy and
+`docs_impact` pass.
