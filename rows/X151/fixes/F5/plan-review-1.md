@@ -601,3 +601,60 @@ minor.
 Costs: D3 about 31 CPU-hours (about 70 with the SuperLearner block). Registered study about
 24 CPU-hours core after a typical raise, about 29 with the boundary fallback, about 144 with the
 bootstrap and SuperLearner blocks.
+
+## Confirmation 2
+
+Reviewer: adversarial plan reviewer (Opus), 2026-12-09, on plan rev 4 sections 6-7, the
+confirmation remediation table, `probes/oc_floor2.py`, `probes/se_sd_check.py`,
+`probes/b2_holm.py` and their outputs. I ran no fits. I read the probe code for parts B, C1 and C2,
+and I re-derived the costs.
+
+### Verdict
+
+**Clean.** Confirmation items 1-6 are resolved soundly. Rev 4 adds no flaw that would stop D3 or
+the registered study from showing what they claim. The minors below can be fixed in the
+declaration.
+
+### Items 1-6
+
+1. **Boundary rows are sized in supported replicates.** Resolved. Part C1's pass curve and its
+   Jeffreys predictive match the plan's figures. The R values (8800, 8800, 8400, 15,200 at
+   F = 100) match part A3, and the 41,200 fits give +4.0 CPU-hours over R = 4000.
+2. **The calibration rule now has readings.** Resolved. Part A2 shows that every group, and the
+   weighted and 3-arm families, has a cell with κ p10 ≥ 1.5F at each candidate from 60 to 150, and
+   that no cell qualifies at 200 or 300. The cells named in the section 7 table match A2.
+3. **Control 4.** Resolved. With σ 0.7 and factor 3.0, the w/g median is 0.59F and the 1/g p10 is
+   131.5, so all 2000 replicates are read. The power in C2 is correct. The "not shown" branch
+   reports a pass honestly, without claiming a witness.
+4. **The SE-ratio test uses a bootstrap SE.** Resolved. B3 shows the false-fail rate stays at its
+   nominal level under t(5) tails. C4 validates the influence-function stand-in, and
+   `se_sd_check.txt` shows that the rev 3 constant was close on real replicates. Using a normal
+   reference instead of a percentile p-value is correctly justified by the 4 × 10⁻⁵ threshold.
+5. **F = 300, and rule 6.** Resolved. The unresolved branch is implemented (part B: F = 300 is
+   unresolved with probability 0.95-0.999). Rule 6 is stated as a return to review.
+6. **The SuperLearner detector.** Resolved. It reads only the supported replicates, about 500-570
+   of them, and its power and its family false-flag rate (0.007-0.009) are stated.
+
+**Costs.** I confirm them. D3 is 13.6 + 17 ≈ 31 CPU-hours, or 70 with the SuperLearner block. The
+registered study is 13.8 + 4.0 + 1.3 + 0.3 ≈ 20 CPU-hours, about 24 after a typical raise, about
+29 with the fallback, and about 144 with both optional blocks.
+
+### Minors (fix in the declaration)
+
+- **m1. The boundary rows' family-wise pass is not stated.** Each of the four rows is held to a
+  predictive pass of at least 0.95, and the rows are excluded from the family-wise raise. Four rows
+  that each sit just at 0.95 give a joint pass of about 0.81. Either state the joint pass including
+  these rows, or hold each row to about 0.987.
+- **m2. The fallback budget overstates the cost of a move.** The "+5.1-5.3 CPU-hours" counts every
+  fit of the moved rows. A move is decided from D3 before registration, so a moved row replaces
+  its original row rather than adding to it. At F = 100 the net change is negative: 33,600 fits
+  against 41,200. The figure is a conservative upper bound. Word it as one.
+- **m3. The cell and estimand counts disagree.** The plan gives 43 cells. `oc_floor2.txt` gives 41,
+  because it excludes the two controls. As a result the "51 of 150" routed cell-estimands leaves
+  out the controls, which the plan routes on every estimand. State the counts on one basis.
+- **m4. The lo 0.05 weighted and 3-arm rows read nothing at F ≤ 100.** At those floors they qualify
+  neither as safety cells nor as calibration cells, and they cost about 0.6 CPU-hours. Declare
+  them only at a floor where a selection rule admits them, or mark them report-only.
+- **m5. A move changes the count range of the boundary claim.** A moved boundary row reads a cell
+  with a median of up to about 1.35F. The label claim should state the count range that the
+  boundary rows actually read.
