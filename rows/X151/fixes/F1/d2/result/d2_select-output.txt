@@ -1,0 +1,788 @@
+plans HEAD now: 60911f8c98b33c17f70fde0425697e1ff48d52a7
+recorded (plans commit, cleverly commit, plans dirty, seed prefix): [('f66e5f82870c2e741aad21d314944d464a3e9c1c', '7fec4e78f7dbe462b574ffaaaa5c13f096584676', False, 'd2:')]
+decisions.json: {'a': 'i', 'b': 'lead', 'c': 'both'}
+
+Verdicts under every declared option ((a) x (b)); controls are never selected:
+| (a) | (b) selectable | passing selectable | selected | ranking (candidate, score, tie width) |
+| --- | --- | --- | --- | --- |
+| i | lead | ['lead'] | lead | [('lead', 56, 4.037)] |
+| i | lead/W | ['lead/W'] | lead/W | [('lead/W', 55, 4.033)] |
+| i | lead/W then lead | ['lead/W', 'lead'] | lead/W | [('lead/W', 55, 4.033), ('lead', 56, 4.033)] |
+| i | F3 | [] | none | [] |
+| i | F3 then lead | ['lead'] | lead | [('lead', 56, 4.037)] |
+| ii | lead | ['lead'] | lead | [('lead', 55, 4.011)] |
+| ii | lead/W | ['lead/W'] | lead/W | [('lead/W', 54, 4.009)] |
+| ii | lead/W then lead | ['lead/W', 'lead'] | lead/W | [('lead/W', 54, 4.009), ('lead', 55, 4.009)] |
+| ii | F3 | [] | none | [] |
+| ii | F3 then lead | ['lead'] | lead | [('lead', 55, 4.011)] |
+| iii | lead | [] | none | [] |
+| iii | lead/W | [] | none | [] |
+| iii | lead/W then lead | [] | none | [] |
+| iii | F3 | [] | none | [] |
+| iii | F3 then lead | [] | none | [] |
+
+Under (a) i, (b) lead: SELECTED lead
+
+| candidate | rule 1 label agreement (min) | rule 1 V3 identity | rule 2 failures | score | (D-c) readings | first failure |
+| --- | --- | --- | --- | --- | --- | --- |
+| lead | 0.9998 | yes | 0 | 56 | 4 |  |
+| lead/W | 0.9998 | yes | 0 | 55 | 4 |  |
+| F3 | 0.9998 | yes | 4 | 51 | 4 | re_lnorm1_J30/ey1 2b ratio 0.759 (hi 0.823) cov 0.850 (hi 0.888) n 513 |
+| F3/0.01 (control) | 0.9998 | yes | 3 | 51 | 4 | re_lnorm1_J30/ey1 unmeasured: 306 supported (0.019) |
+| rT (rev 4) (control) | 0.9998 | yes | 1 | 55 | 4 | ltmle_re+_ltmle5/ate_regimen[always vs never] 2a calibrated ratio 0.994 (0.963, 1.028) cov 0.924 (0.913) |
+| no gate (control) | 0.9998 | yes | 2 | 54 | 4 | re+_fewlarge/ate 2a calibrated ratio 1.046 (1.028, 1.065) cov 0.912 (0.905) |
+| today (control) | 1.0000 | yes | 74 | 57 | 5 | iid_giant0.3/ate 2a red ratio 0.955 (0.929, 0.983) cov 0.925 (0.914) |
+
+rule 2 failures, F3:
+   re_lnorm1_J30/ey1 2b ratio 0.759 (hi 0.823) cov 0.850 (hi 0.888) n 513
+   re_lnorm1_J30/ey0 2b ratio 0.751 (hi 0.822) cov 0.840 (hi 0.880) n 486
+   ct_lnorm1_J30/ate unmeasured: 354 supported (0.088)
+   ltmle_re_lnorm1_J30/ey_regimen[always] 2b ratio 0.871 (hi 0.949) cov 0.909 (hi 0.935) n 679
+
+rule 2 failures, F3/0.01:
+   re_lnorm1_J30/ey1 unmeasured: 306 supported (0.019)
+   re_lnorm1_J30/ey0 unmeasured: 283 supported (0.018)
+   ct_lnorm1_J30/ate unmeasured: 347 supported (0.087)
+
+rule 2 failures, rT (rev 4):
+   ltmle_re+_ltmle5/ate_regimen[always vs never] 2a calibrated ratio 0.994 (0.963, 1.028) cov 0.924 (0.913)
+
+rule 2 failures, no gate:
+   re+_fewlarge/ate 2a calibrated ratio 1.046 (1.028, 1.065) cov 0.912 (0.905)
+   ltmle_re+_ltmle5/ate_regimen[always vs never] 2a calibrated ratio 0.994 (0.963, 1.028) cov 0.924 (0.913)
+
+rule 2 failures, today:
+   iid_giant0.3/ate 2a red ratio 0.955 (0.929, 0.983) cov 0.925 (0.914)
+   iid_giant0.3/ey1 2a red ratio 0.955 (0.926, 0.982) cov 0.929 (0.918)
+   iid_giant0.3/ey0 2a calibrated ratio 0.963 (0.936, 0.992) cov 0.924 (0.913)
+   iid_giant0.5/ate 2b ratio 0.852 (hi 0.888) cov 0.883 (hi 0.901) n 2000
+   iid_giant0.5/ey1 2b ratio 0.863 (hi 0.900) cov 0.887 (hi 0.905) n 2000
+   iid_giant0.5/ey0 2b ratio 0.842 (hi 0.878) cov 0.873 (hi 0.891) n 2000
+   iid_giant0.7/ate 2b ratio 0.711 (hi 0.746) cov 0.805 (hi 0.828) n 2000
+   iid_giant0.7/ey1 2b ratio 0.707 (hi 0.739) cov 0.797 (hi 0.820) n 2000
+   iid_giant0.7/ey0 2b ratio 0.708 (hi 0.741) cov 0.789 (hi 0.812) n 2000
+   iid_giant0.9/ate 2b ratio 0.366 (hi 0.384) cov 0.500 (hi 0.530) n 2000
+   iid_giant0.9/ey1 2b ratio 0.374 (hi 0.393) cov 0.502 (hi 0.532) n 2000
+   iid_giant0.9/ey0 2b ratio 0.366 (hi 0.384) cov 0.474 (hi 0.503) n 2000
+   iid_fewlarge/ate 2a calibrated ratio 0.977 (0.948, 1.005) cov 0.930 (0.919)
+   iid_fewlarge/ey1 2a calibrated ratio 0.968 (0.941, 0.997) cov 0.916 (0.905)
+   iid_fewlarge/ey0 2a calibrated ratio 0.972 (0.944, 1.000) cov 0.918 (0.906)
+   iid_lnorm1.5_J50/ate 2b ratio 0.894 (hi 0.934) cov 0.918 (hi 0.933) n 2000
+   iid_lnorm1.5_J50/ey0 2b ratio 0.888 (hi 0.926) cov 0.910 (hi 0.926) n 2000
+   re_giant0.3/ate 2a red ratio 0.931 (0.904, 0.958) cov 0.920 (0.909)
+   re_giant0.3/ey1 2a red ratio 0.747 (0.735, 0.759) cov 0.886 (0.872)
+   re_giant0.3/ey0 2a red ratio 0.741 (0.728, 0.754) cov 0.874 (0.860)
+   re_giant0.5/ate 2b ratio 0.840 (hi 0.876) cov 0.882 (hi 0.900) n 2000
+   re_giant0.5/ey1 2b ratio 0.532 (hi 0.542) cov 0.652 (hi 0.679) n 2000
+   re_giant0.5/ey0 2b ratio 0.528 (hi 0.539) cov 0.631 (hi 0.659) n 2000
+   re_fewlarge/ate 2a calibrated ratio 0.970 (0.942, 0.998) cov 0.921 (0.910)
+   re_fewlarge/ey1 2a red ratio 0.930 (0.902, 0.959) cov 0.871 (0.857)
+   re_fewlarge/ey0 2a red ratio 0.924 (0.896, 0.952) cov 0.863 (0.848)
+   re_lnorm1_J30/ey1 2a red ratio 0.874 (0.860, 0.888) cov 0.918 (0.912)
+   re_lnorm1_J30/ey0 2a red ratio 0.875 (0.861, 0.888) cov 0.914 (0.908)
+   re+_fewlarge/ate 2a red ratio 0.902 (0.887, 0.918) cov 0.837 (0.828)
+   re+_fewlarge/ey1 2a red ratio 0.903 (0.886, 0.919) cov 0.833 (0.824)
+   re+_fewlarge/ey0 2a red ratio 0.904 (0.889, 0.922) cov 0.838 (0.829)
+   re+_giant0.3/ate 2a red ratio 0.714 (0.709, 0.719) cov 0.945 (0.935)
+   re+_giant0.3/ey1 2a red ratio 0.715 (0.709, 0.720) cov 0.948 (0.939)
+   re+_giant0.3/ey0 2a red ratio 0.719 (0.713, 0.726) cov 0.925 (0.914)
+   ct_equal40/ey1 2a conservative ratio 1.092 (1.050, 1.143) cov 0.925 (0.914)
+   ct_fewlarge/ate 2b ratio 0.984 (hi 1.033) cov 0.885 (hi 0.903) n 2000
+   ct_fewlarge/ey1 2b ratio 0.968 (hi 1.017) cov 0.848 (hi 0.868) n 2000
+   ct_fewlarge/ey0 2b ratio 0.984 (hi 1.044) cov 0.864 (hi 0.883) n 2000
+   ct_lnorm1_J30/ate 2a red ratio 0.895 (0.867, 0.926) cov 0.922 (0.910)
+   ct_lnorm1_J30/ey1 2a red ratio 0.802 (0.774, 0.834) cov 0.896 (0.883)
+   ct_lnorm1_J30/ey0 2a red ratio 0.807 (0.779, 0.838) cov 0.892 (0.879)
+   ct_geom_J50/ate 2a red ratio 0.923 (0.899, 0.945) cov 0.927 (0.920)
+   ct_geom_J50/ey1 2a red ratio 0.851 (0.828, 0.876) cov 0.912 (0.904)
+   ct_geom_J50/ey0 2a red ratio 0.859 (0.836, 0.881) cov 0.913 (0.904)
+   ct+_fewlarge/ate 2b ratio 0.983 (hi 1.031) cov 0.876 (hi 0.894) n 2000
+   ct+_fewlarge/ey1 2b ratio 0.961 (hi 1.011) cov 0.832 (hi 0.853) n 2000
+   ct+_fewlarge/ey0 2b ratio 0.990 (hi 1.042) cov 0.839 (hi 0.859) n 2000
+   ct+_giant0.3/ate 2b ratio 0.583 (hi 0.595) cov 0.748 (hi 0.772) n 2000
+   ct+_giant0.3/ey1 2b ratio 0.587 (hi 0.601) cov 0.817 (hi 0.839) n 2000
+   ct+_giant0.3/ey0 2b ratio 0.593 (hi 0.608) cov 0.814 (hi 0.836) n 2000
+   ct+_lnorm1_J30/ate 2a red ratio 0.886 (0.859, 0.913) cov 0.922 (0.912)
+   ct+_lnorm1_J30/ey1 2a red ratio 0.787 (0.762, 0.815) cov 0.886 (0.875)
+   ct+_lnorm1_J30/ey0 2a red ratio 0.775 (0.750, 0.800) cov 0.879 (0.867)
+   cv_fewlarge/ate 2a calibrated ratio 0.991 (0.960, 1.025) cov 0.923 (0.912)
+   cv_fewlarge/ey1 2a red ratio 0.928 (0.901, 0.956) cov 0.881 (0.867)
+   cv_fewlarge/ey0 2a red ratio 0.927 (0.899, 0.956) cov 0.885 (0.872)
+   ctk4_equal40/ate 2b ratio 1.669 (hi 1.788) cov 0.890 (hi 0.908) n 2000
+   ctk4_equal40/ey1 2b ratio 1.686 (hi 1.804) cov 0.879 (hi 0.898) n 2000
+   ctk36_equal40/ate 2b ratio 1.591 (hi 1.697) cov 0.895 (hi 0.912) n 2000
+   ctk36_equal40/ey0 2b ratio 1.620 (hi 1.736) cov 0.881 (hi 0.899) n 2000
+   iid_attc_giant0.3/ey0 2b ratio 0.762 (hi 0.795) cov 0.861 (hi 0.880) n 2000
+   ltmle_iid_giant0.5/ate_regimen[always vs never] 2b ratio 0.861 (hi 0.901) cov 0.892 (hi 0.910) n 2000
+   ltmle_iid_giant0.5/ey_regimen[always] 2b ratio 0.858 (hi 0.894) cov 0.888 (hi 0.906) n 2000
+   ltmle_iid_giant0.5/ey_regimen[never] 2b ratio 0.867 (hi 0.902) cov 0.890 (hi 0.907) n 2000
+   ltmle_re_giant0.5/ate_regimen[always vs never] 2b ratio 0.527 (hi 0.537) cov 0.634 (hi 0.662) n 2000
+   ltmle_re_giant0.5/ey_regimen[always] 2b ratio 0.528 (hi 0.538) cov 0.543 (hi 0.572) n 2000
+   ltmle_re_giant0.5/ey_regimen[never] 2b ratio 0.526 (hi 0.536) cov 0.554 (hi 0.583) n 2000
+   ltmle_re_lnorm1_J30/ate_regimen[always vs never] 2b ratio 0.863 (hi 0.904) cov 0.912 (hi 0.928) n 2000
+   ltmle_re_lnorm1_J30/ey_regimen[always] 2b ratio 0.844 (hi 0.888) cov 0.908 (hi 0.924) n 2000
+   ltmle_re_lnorm1_J30/ey_regimen[never] 2b ratio 0.822 (hi 0.868) cov 0.897 (hi 0.914) n 2000
+   ltmle_re+_ltmle5/ate_regimen[always vs never] 2a red ratio 0.952 (0.923, 0.985) cov 0.912 (0.900)
+   jk1_iid_psu_giant0.5/ate 2b ratio 0.863 (hi 0.903) cov 0.886 (hi 0.904) n 2000
+   jk1_iid_psu_giant0.5/ey1 2b ratio 0.878 (hi 0.915) cov 0.893 (hi 0.911) n 2000
+   jk1_iid_psu_giant0.5/ey0 2b ratio 0.859 (hi 0.900) cov 0.885 (hi 0.903) n 2000
+
+Controls that did not fail (printed; named in rev 6; they change no selection): none
+Readings out of the gates: (D-b) 17 att readings; (D-f) under option i: 6
+
+Rule 1 identity, V3 against the library's variance (max relative difference, boundary replicates left out):
+  ('iid_equal100', 'ate'): 8.3e-16
+  ('iid_equal100', 'ey1'): 9.5e-16
+  ('iid_equal100', 'ey0'): 1.0e-15
+  ('iid_equal201', 'ate'): 6.7e-16
+  ('iid_equal201', 'ey1'): 6.3e-16
+  ('iid_equal201', 'ey0'): 6.4e-16
+  ('iid_floor9', 'ate'): 6.4e-16
+  ('iid_floor9', 'ey1'): 6.9e-16
+  ('iid_floor9', 'ey0'): 5.8e-16
+  ('iid_floor10', 'ate'): 6.3e-16
+  ('iid_floor10', 'ey1'): 6.6e-16
+  ('iid_floor10', 'ey0'): 6.6e-16
+  ('re_equal100', 'ate'): 8.1e-16
+  ('re_equal100', 'ey1'): 8.1e-16
+  ('re_equal100', 'ey0'): 8.0e-16
+  ('re+_equal100', 'ate'): 8.0e-16
+  ('re+_equal100', 'ey1'): 7.6e-16
+  ('re+_equal100', 'ey0'): 9.9e-16
+  ('cv_equal100', 'ate'): 8.3e-16
+  ('cv_equal100', 'ey1'): 7.7e-16
+  ('cv_equal100', 'ey0'): 8.2e-16
+
+D2 table, lead (decision (a) option i)
+(2a: coverage over all replicates, a withheld replicate not covering; 2b and reported rows: over the supported replicates; plug-in: coverage and median half-width over the Monte Carlo SD of the few_cluster_plugin replicates)
+| cell | estimand | R | errors | boundary | supported | withheld | rule | coverage (99% CP) | SE ratio (99% boot) | reading | plug-in n, coverage, half-width |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| iid_giant0.1 | ate | 4000 | 0 | 0 | 1.000 | 0.000 | 2a | 0.955 (0.946, 0.963) | 1.022 (0.991, 1.052) | calibrated |  |
+| iid_giant0.1 | ey1 | 4000 | 0 | 0 | 1.000 | 0.000 | 2a | 0.949 (0.939, 0.957) | 1.018 (0.991, 1.048) | calibrated |  |
+| iid_giant0.1 | ey0 | 4000 | 0 | 0 | 1.000 | 0.000 | 2a | 0.953 (0.944, 0.961) | 1.026 (0.995, 1.058) | calibrated |  |
+| iid_giant0.3 | ate | 4000 | 0 | 0 | 1.000 | 0.000 | 2a | 0.968 (0.960, 0.975) | 1.063 (1.033, 1.096) | conservative |  |
+| iid_giant0.3 | ey1 | 4000 | 0 | 0 | 0.000 | 0.000 | not supported |  |  |  | 4000, 0.969, 2.17 |
+| iid_giant0.3 | ey0 | 4000 | 0 | 0 | 0.000 | 0.000 | not supported |  |  |  | 4000, 0.972, 2.18 |
+| iid_giant0.5 | ate | 2000 | 0 | 0 | 0.000 | 0.000 | not supported |  |  |  | 2000, 1.000, 4.36 |
+| iid_giant0.5 | ey1 | 2000 | 0 | 0 | 0.000 | 0.000 | not supported |  |  |  | 2000, 1.000, 4.55 |
+| iid_giant0.5 | ey0 | 2000 | 0 | 0 | 0.000 | 0.000 | not supported |  |  |  | 2000, 1.000, 4.38 |
+| iid_giant0.7 | ate | 2000 | 0 | 0 | 0.000 | 1.000 | not supported |  |  |  |  |
+| iid_giant0.7 | ey1 | 2000 | 0 | 0 | 0.000 | 1.000 | not supported |  |  |  |  |
+| iid_giant0.7 | ey0 | 2000 | 0 | 0 | 0.000 | 1.000 | not supported |  |  |  |  |
+| iid_giant0.9 | ate | 2000 | 0 | 0 | 0.000 | 1.000 | not supported |  |  |  |  |
+| iid_giant0.9 | ey1 | 2000 | 0 | 0 | 0.000 | 1.000 | not supported |  |  |  |  |
+| iid_giant0.9 | ey0 | 2000 | 0 | 0 | 0.000 | 1.000 | not supported |  |  |  |  |
+| iid_fewlarge | ate | 4000 | 0 | 0 | 1.000 | 0.000 | 2a | 0.969 (0.962, 0.976) | 1.069 (1.037, 1.100) | conservative |  |
+| iid_fewlarge | ey1 | 4000 | 0 | 0 | 0.000 | 0.000 | not supported |  |  |  | 4000, 0.964, 2.27 |
+| iid_fewlarge | ey0 | 4000 | 0 | 0 | 0.000 | 0.000 | not supported |  |  |  | 4000, 0.966, 2.27 |
+| iid_tenlarge | ate | 4000 | 0 | 0 | 1.000 | 0.000 | 2a | 0.954 (0.945, 0.962) | 1.016 (0.988, 1.046) | calibrated |  |
+| iid_tenlarge | ey1 | 4000 | 0 | 0 | 1.000 | 0.000 | 2a | 0.955 (0.946, 0.963) | 1.023 (0.996, 1.054) | calibrated |  |
+| iid_tenlarge | ey0 | 4000 | 0 | 0 | 1.000 | 0.000 | 2a | 0.956 (0.947, 0.964) | 1.004 (0.976, 1.034) | calibrated |  |
+| iid_equal100 | ate | 4000 | 0 | 0 | 1.000 | 0.000 | 2a | 0.947 (0.937, 0.955) | 1.003 (0.973, 1.033) | calibrated |  |
+| iid_equal100 | ey1 | 4000 | 0 | 0 | 1.000 | 0.000 | 2a | 0.948 (0.938, 0.957) | 1.001 (0.974, 1.032) | calibrated |  |
+| iid_equal100 | ey0 | 4000 | 0 | 0 | 1.000 | 0.000 | 2a | 0.946 (0.936, 0.955) | 0.999 (0.971, 1.030) | calibrated |  |
+| iid_equal201 | ate | 4000 | 0 | 0 | 1.000 | 0.000 | 2a | 0.947 (0.937, 0.956) | 1.001 (0.973, 1.028) | calibrated |  |
+| iid_equal201 | ey1 | 4000 | 0 | 0 | 1.000 | 0.000 | 2a | 0.952 (0.943, 0.960) | 1.006 (0.977, 1.035) | calibrated |  |
+| iid_equal201 | ey0 | 4000 | 0 | 0 | 1.000 | 0.000 | 2a | 0.949 (0.939, 0.957) | 1.006 (0.979, 1.034) | calibrated |  |
+| iid_slack10 | ate | 4000 | 0 | 0 | 1.000 | 0.000 | 2a | 0.957 (0.948, 0.964) | 1.023 (0.992, 1.053) | calibrated | 2, 1.000, 3.30 |
+| iid_slack10 | ey1 | 4000 | 0 | 0 | 0.000 | 0.000 | not supported |  |  |  | 4000, 0.962, 2.35 |
+| iid_slack10 | ey0 | 4000 | 0 | 0 | 0.000 | 0.000 | not supported |  |  |  | 4000, 0.958, 2.29 |
+| iid_floor9 | ate | 4000 | 0 | 0 | 1.000 | 0.000 | 2a: today's reading, owned by X151-F3 (D-c) | 0.961 (0.953, 0.969) | 1.126 (1.092, 1.162) | red |  |
+| iid_floor9 | ey1 | 4000 | 0 | 0 | 0.000 | 0.000 | not supported |  |  |  | 4000, 0.956, 2.40 |
+| iid_floor9 | ey0 | 4000 | 0 | 0 | 0.000 | 0.000 | not supported |  |  |  | 4000, 0.959, 2.44 |
+| iid_floor10 | ate | 4000 | 0 | 0 | 1.000 | 0.000 | 2a: today's reading, owned by X151-F3 (D-c) | 0.966 (0.957, 0.973) | 1.128 (1.093, 1.166) | red | 1, 1.000, 2.99 |
+| iid_floor10 | ey1 | 4000 | 0 | 0 | 0.000 | 0.000 | not supported |  |  |  | 4000, 0.954, 2.35 |
+| iid_floor10 | ey0 | 4000 | 0 | 0 | 0.000 | 0.000 | not supported |  |  |  | 4000, 0.958, 2.38 |
+| iid_geom_J20 | ate | 2000 | 0 | 0 | 0.912 | 0.000 | 2b | 0.958 (0.944, 0.969) | 1.041 (1.000, 1.086) | pass | 175, 0.994, 2.42 |
+| iid_geom_J20 | ey1 | 2000 | 0 | 0 | 0.015 | 0.000 | pooled (D-d) |  |  |  | 1970, 0.956, 2.20 |
+| iid_geom_J20 | ey0 | 2000 | 0 | 0 | 0.015 | 0.000 | pooled (D-d) |  |  |  | 1970, 0.956, 2.22 |
+| iid_geom_J50 | ate | 2000 | 0 | 0 | 1.000 | 0.000 | 2b | 0.953 (0.939, 0.964) | 1.012 (0.977, 1.053) | pass |  |
+| iid_geom_J50 | ey1 | 2000 | 0 | 0 | 1.000 | 0.000 | 2b | 0.952 (0.938, 0.963) | 0.998 (0.961, 1.038) | pass | 1, 1.000, 1.96 |
+| iid_geom_J50 | ey0 | 2000 | 0 | 0 | 1.000 | 0.000 | 2b | 0.953 (0.940, 0.965) | 1.007 (0.968, 1.050) | pass | 1, 1.000, 1.59 |
+| iid_lnorm1_J20 | ate | 2000 | 0 | 0 | 0.731 | 0.005 | 2b | 0.951 (0.935, 0.965) | 1.031 (0.986, 1.084) | pass | 527, 0.979, 2.65 |
+| iid_lnorm1_J20 | ey1 | 2000 | 0 | 0 | 0.029 | 0.005 | pooled (D-d) |  |  |  | 1932, 0.964, 2.37 |
+| iid_lnorm1_J20 | ey0 | 2000 | 0 | 0 | 0.029 | 0.005 | pooled (D-d) |  |  |  | 1932, 0.961, 2.25 |
+| iid_lnorm1_J30 | ate | 2000 | 0 | 0 | 0.931 | 0.003 | 2b | 0.970 (0.959, 0.980) | 1.061 (1.022, 1.107) | pass | 133, 0.955, 2.58 |
+| iid_lnorm1_J30 | ey1 | 2000 | 0 | 0 | 0.501 | 0.003 | 2b | 0.968 (0.951, 0.981) | 1.072 (1.016, 1.138) | pass | 992, 0.963, 2.32 |
+| iid_lnorm1_J30 | ey0 | 2000 | 0 | 0 | 0.501 | 0.003 | 2b | 0.960 (0.941, 0.974) | 1.047 (0.990, 1.114) | pass | 992, 0.963, 2.23 |
+| iid_lnorm1_J50 | ate | 2000 | 0 | 0 | 0.988 | 0.000 | 2b | 0.964 (0.951, 0.974) | 1.044 (1.000, 1.087) | pass | 25, 0.960, 2.83 |
+| iid_lnorm1_J50 | ey1 | 2000 | 0 | 0 | 0.918 | 0.000 | 2b | 0.954 (0.940, 0.966) | 1.029 (0.987, 1.078) | pass | 164, 0.976, 2.32 |
+| iid_lnorm1_J50 | ey0 | 2000 | 0 | 0 | 0.918 | 0.000 | 2b | 0.955 (0.941, 0.967) | 1.019 (0.981, 1.060) | pass | 164, 0.970, 2.28 |
+| iid_lnorm1.5_J50 | ate | 2000 | 0 | 0 | 0.764 | 0.018 | 2b | 0.959 (0.944, 0.971) | 1.041 (0.996, 1.092) | pass | 434, 0.982, 2.78 |
+| iid_lnorm1.5_J50 | ey1 | 2000 | 0 | 0 | 0.331 | 0.018 | 2b | 0.955 (0.930, 0.973) | 1.035 (0.966, 1.119) | pass | 1302, 0.975, 2.40 |
+| iid_lnorm1.5_J50 | ey0 | 2000 | 0 | 0 | 0.331 | 0.018 | 2b | 0.950 (0.924, 0.969) | 1.010 (0.942, 1.096) | pass | 1302, 0.967, 2.37 |
+| iid_pois20_J100 | ate | 2000 | 0 | 0 | 1.000 | 0.000 | 2b | 0.950 (0.936, 0.961) | 0.992 (0.951, 1.036) | pass |  |
+| iid_pois20_J100 | ey1 | 2000 | 0 | 0 | 1.000 | 0.000 | 2b | 0.941 (0.926, 0.953) | 0.977 (0.941, 1.018) | pass |  |
+| iid_pois20_J100 | ey0 | 2000 | 0 | 0 | 1.000 | 0.000 | 2b | 0.951 (0.937, 0.962) | 1.010 (0.972, 1.054) | pass |  |
+| iid_unif2_18_J10 | ate | 2000 | 0 | 0 | 0.295 | 0.000 | 2b | 0.964 (0.940, 0.981) | 1.074 (1.008, 1.159) | pass | 1410, 0.976, 2.73 |
+| iid_unif2_18_J10 | ey1 | 2000 | 0 | 0 | 0.000 | 0.000 | not supported |  |  |  | 2000, 0.956, 2.46 |
+| iid_unif2_18_J10 | ey0 | 2000 | 0 | 0 | 0.000 | 0.000 | not supported |  |  |  | 2000, 0.963, 2.51 |
+| iid_mix6 | ate | 4000 | 0 | 0 | 0.998 | 0.000 | reported under X151-F5 | 0.946 (0.936, 0.955) | 0.902 (0.874, 0.931) |  | 7, 0.714, 1.91 |
+| iid_mix6 | ey1 | 4000 | 0 | 0 | 0.001 | 0.000 | reported under X151-F5 | 1.000 (0.171, 1.000) | 14.984 (12.148, ) |  | 3997, 0.949, 2.03 |
+| iid_mix6 | ey0 | 4000 | 0 | 0 | 0.001 | 0.000 | reported under X151-F5 | 1.000 (0.171, 1.000) | 2.224 (1.633, ) |  | 3997, 0.970, 2.13 |
+| iid_mix6 | att | 4000 | 0 | 0 | 0.001 | 0.000 | reported under X151-F4 | 1.000 (0.171, 1.000) | 3.076 (1.488, ) |  | 3997, 0.836, 1.51 |
+| iid_mix30 | ate | 4000 | 0 | 0 | 1.000 | 0.000 | reported under X151-F5 | 0.918 (0.906, 0.929) | 0.884 (0.858, 0.910) |  |  |
+| iid_mix30 | ey1 | 4000 | 0 | 0 | 1.000 | 0.000 | reported under X151-F5 | 0.910 (0.898, 0.922) | 0.877 (0.852, 0.904) |  |  |
+| iid_mix30 | ey0 | 4000 | 0 | 0 | 1.000 | 0.000 | reported under X151-F5 | 0.950 (0.940, 0.958) | 0.984 (0.957, 1.014) |  |  |
+| iid_mix30 | att | 4000 | 0 | 0 | 1.000 | 0.000 | reported under X151-F4 | 0.939 (0.928, 0.948) | 0.977 (0.949, 1.006) |  |  |
+| re_giant0.3 | ate | 4000 | 0 | 0 | 1.000 | 0.000 | 2a | 0.967 (0.959, 0.974) | 1.041 (1.009, 1.073) | conservative |  |
+| re_giant0.3 | ey1 | 4000 | 0 | 0 | 0.000 | 0.000 | not supported |  |  |  | 4000, 0.976, 1.74 |
+| re_giant0.3 | ey0 | 4000 | 0 | 0 | 0.000 | 0.000 | not supported |  |  |  | 4000, 0.971, 1.72 |
+| re_giant0.5 | ate | 2000 | 0 | 0 | 0.000 | 0.000 | not supported |  |  |  | 2000, 0.999, 4.43 |
+| re_giant0.5 | ey1 | 2000 | 0 | 0 | 0.000 | 0.000 | not supported |  |  |  | 2000, 0.999, 3.49 |
+| re_giant0.5 | ey0 | 2000 | 0 | 0 | 0.000 | 0.000 | not supported |  |  |  | 2000, 1.000, 3.89 |
+| re_fewlarge | ate | 4000 | 0 | 0 | 1.000 | 0.000 | 2a | 0.968 (0.960, 0.974) | 1.063 (1.033, 1.094) | conservative |  |
+| re_fewlarge | ey1 | 4000 | 0 | 0 | 0.000 | 0.000 | not supported |  |  |  | 4000, 0.964, 3.25 |
+| re_fewlarge | ey0 | 4000 | 0 | 0 | 0.000 | 0.000 | not supported |  |  |  | 4000, 0.969, 3.22 |
+| re_tenlarge | ate | 4000 | 0 | 0 | 1.000 | 0.000 | 2a | 0.955 (0.946, 0.963) | 1.013 (0.983, 1.041) | calibrated |  |
+| re_tenlarge | ey1 | 4000 | 0 | 0 | 1.000 | 0.000 | 2a | 0.955 (0.946, 0.963) | 1.030 (1.001, 1.062) | calibrated |  |
+| re_tenlarge | ey0 | 4000 | 0 | 0 | 1.000 | 0.000 | 2a | 0.957 (0.948, 0.964) | 1.024 (0.993, 1.053) | calibrated |  |
+| re_equal100 | ate | 4000 | 0 | 0 | 1.000 | 0.000 | 2a | 0.955 (0.946, 0.963) | 1.018 (0.991, 1.047) | calibrated |  |
+| re_equal100 | ey1 | 4000 | 0 | 0 | 1.000 | 0.000 | 2a | 0.949 (0.939, 0.957) | 1.010 (0.981, 1.041) | calibrated |  |
+| re_equal100 | ey0 | 4000 | 0 | 0 | 1.000 | 0.000 | 2a | 0.950 (0.940, 0.958) | 1.027 (0.998, 1.056) | calibrated |  |
+| re_lnorm1_J30 | ate | 16000 | 0 | 0 | 0.930 | 0.000 | 2b | 0.957 (0.952, 0.961) | 1.031 (1.016, 1.046) | pass | 1120, 0.979, 2.60 |
+| re_lnorm1_J30 | ey1 | 16000 | 0 | 0 | 0.500 | 0.000 | 2b | 0.963 (0.957, 0.968) | 1.049 (1.028, 1.071) | pass | 7995, 0.979, 3.43 |
+| re_lnorm1_J30 | ey0 | 16000 | 0 | 0 | 0.500 | 0.000 | 2b | 0.963 (0.957, 0.968) | 1.054 (1.033, 1.076) | pass | 7995, 0.978, 3.41 |
+| re_geom_J50 | ate | 2000 | 0 | 0 | 1.000 | 0.000 | 2b | 0.960 (0.947, 0.970) | 1.050 (1.009, 1.097) | pass |  |
+| re_geom_J50 | ey1 | 2000 | 0 | 0 | 1.000 | 0.000 | 2b | 0.958 (0.944, 0.968) | 1.036 (0.997, 1.079) | pass |  |
+| re_geom_J50 | ey0 | 2000 | 0 | 0 | 1.000 | 0.000 | 2b | 0.961 (0.948, 0.971) | 1.040 (1.000, 1.085) | pass |  |
+| re+_fewlarge | ate | 12000 | 0 | 0 | 1.000 | 0.000 | 2a | 0.986 (0.983, 0.988) | 1.046 (1.028, 1.065) | calibrated |  |
+| re+_fewlarge | ey1 | 12000 | 0 | 0 | 0.000 | 0.000 | not supported |  |  |  | 12000, 0.972, 3.77 |
+| re+_fewlarge | ey0 | 12000 | 0 | 0 | 0.000 | 0.000 | not supported |  |  |  | 12000, 0.984, 3.53 |
+| re+_giant0.3 | ate | 4000 | 0 | 0 | 1.000 | 0.000 | 2a | 0.992 (0.988, 0.995) | 1.011 (1.004, 1.018) | calibrated |  |
+| re+_giant0.3 | ey1 | 4000 | 0 | 0 | 0.000 | 0.000 | not supported |  |  |  | 4000, 0.993, 13.09 |
+| re+_giant0.3 | ey0 | 4000 | 0 | 0 | 0.000 | 0.000 | not supported |  |  |  | 4000, 0.986, 10.69 |
+| re+_equal100 | ate | 4000 | 0 | 0 | 1.000 | 0.000 | 2a | 0.949 (0.940, 0.958) | 1.008 (0.978, 1.038) | calibrated |  |
+| re+_equal100 | ey1 | 4000 | 0 | 0 | 1.000 | 0.000 | 2a | 0.948 (0.938, 0.957) | 1.017 (0.989, 1.048) | calibrated |  |
+| re+_equal100 | ey0 | 4000 | 0 | 0 | 1.000 | 0.000 | 2a | 0.945 (0.935, 0.954) | 1.003 (0.974, 1.034) | calibrated |  |
+| ct_equal100 | ate | 4000 | 0 | 0 | 1.000 | 0.000 | 2a | 0.949 (0.939, 0.957) | 1.036 (1.005, 1.069) | calibrated |  |
+| ct_equal100 | ey1 | 4000 | 0 | 0 | 1.000 | 0.000 | 2a | 0.943 (0.932, 0.952) | 1.030 (0.998, 1.062) | calibrated |  |
+| ct_equal100 | ey0 | 4000 | 0 | 0 | 1.000 | 0.000 | 2a | 0.941 (0.930, 0.950) | 1.044 (1.015, 1.078) | conservative |  |
+| ct_equal100 | att | 4000 | 0 | 0 | 1.000 | 0.000 | reported under X151-F4 | 0.937 (0.927, 0.947) | 1.049 (1.016, 1.084) |  |  |
+| ct_equal40 | ate | 4000 | 0 | 0 | 1.000 | 0.000 | 2a: today's reading, owned by X151-F6 (D-c) | 0.960 (0.951, 0.967) | 1.109 (1.073, 1.151) | red | 2, 1.000, 5.28 |
+| ct_equal40 | ey1 | 4000 | 0 | 0 | 0.914 | 0.000 | 2b | 0.945 (0.934, 0.954) | 1.100 (1.055, 1.152) | pass | 344, 0.942, 2.02 |
+| ct_equal40 | ey0 | 4000 | 0 | 0 | 0.914 | 0.000 | 2b | 0.954 (0.944, 0.962) | 1.096 (1.054, 1.148) | pass | 344, 0.974, 2.08 |
+| ct_equal40 | att | 4000 | 0 | 0 | 0.914 | 0.000 | reported under X151-F4 | 0.944 (0.934, 0.954) | 1.091 (1.039, 1.143) |  | 344, 0.959, 2.15 |
+| ct_fewlarge | ate | 2000 | 0 | 0 | 0.000 | 0.000 | not supported |  |  |  | 2000, 0.990, 3.03 |
+| ct_fewlarge | ey1 | 2000 | 0 | 0 | 0.000 | 0.000 | not supported |  |  |  | 2000, 0.978, 2.89 |
+| ct_fewlarge | ey0 | 2000 | 0 | 0 | 0.000 | 0.000 | not supported |  |  |  | 2000, 0.978, 2.92 |
+| ct_fewlarge | att | 2000 | 0 | 0 | 0.000 | 0.000 | reported under X151-F4 (under 2 supported) |  |  |  | 2000, 0.992, 3.51 |
+| ct_lnorm1_J30 | ate | 4000 | 0 | 0 | 0.102 | 0.036 | 2b | 0.968 (0.939, 0.986) | 1.062 (0.986, 1.161) | pass | 3446, 0.979, 2.85 |
+| ct_lnorm1_J30 | ey1 | 4000 | 0 | 0 | 0.000 | 0.036 | not supported |  |  |  | 3855, 0.963, 2.57 |
+| ct_lnorm1_J30 | ey0 | 4000 | 0 | 0 | 0.000 | 0.036 | not supported |  |  |  | 3855, 0.965, 2.54 |
+| ct_lnorm1_J30 | att | 4000 | 0 | 0 | 0.000 | 0.036 | reported under X151-F4 (under 2 supported) |  |  |  | 3855, 0.970, 2.61 |
+| ct_geom_J50 | ate | 8000 | 0 | 0 | 0.933 | 0.000 | 2b | 0.964 (0.958, 0.969) | 1.065 (1.042, 1.086) | pass | 538, 0.965, 2.70 |
+| ct_geom_J50 | ey1 | 8000 | 0 | 0 | 0.063 | 0.000 | 2b | 0.932 (0.898, 0.958) | 0.969 (0.895, 1.071) | pass | 7497, 0.949, 2.11 |
+| ct_geom_J50 | ey0 | 8000 | 0 | 0 | 0.063 | 0.000 | 2b | 0.946 (0.915, 0.969) | 0.972 (0.894, 1.066) | pass | 7497, 0.952, 2.10 |
+| ct_geom_J50 | att | 8000 | 0 | 0 | 0.063 | 0.000 | reported under X151-F4 | 0.952 (0.922, 0.973) | 0.994 (0.917, 1.080) |  | 7497, 0.956, 2.10 |
+| ct+_fewlarge | ate | 2000 | 0 | 0 | 0.000 | 0.000 | not supported |  |  |  | 2000, 0.989, 3.28 |
+| ct+_fewlarge | ey1 | 2000 | 0 | 0 | 0.000 | 0.000 | not supported |  |  |  | 2000, 0.981, 2.97 |
+| ct+_fewlarge | ey0 | 2000 | 0 | 0 | 0.000 | 0.000 | not supported |  |  |  | 2000, 0.974, 3.05 |
+| ct+_fewlarge | att | 2000 | 0 | 0 | 0.000 | 0.000 | reported under X151-F4 (under 2 supported) |  |  |  | 2000, 0.990, 4.02 |
+| ct+_giant0.3 | ate | 2000 | 0 | 0 | 0.000 | 0.000 | not supported |  |  |  | 2000, 0.998, 7.22 |
+| ct+_giant0.3 | ey1 | 2000 | 0 | 0 | 0.000 | 0.000 | not supported |  |  |  | 2000, 0.999, 1.58 |
+| ct+_giant0.3 | ey0 | 2000 | 0 | 0 | 0.000 | 0.000 | not supported |  |  |  | 2000, 0.998, 1.49 |
+| ct+_giant0.3 | att | 2000 | 0 | 0 | 0.000 | 0.000 | reported under X151-F4 (under 2 supported) |  |  |  | 2000, 0.999, 5.99 |
+| ct+_lnorm1_J30 | ate | 5600 | 0 | 0 | 0.110 | 0.035 | 2b | 0.961 (0.937, 0.978) | 1.084 (1.003, 1.186) | pass | 4788, 0.978, 3.04 |
+| ct+_lnorm1_J30 | ey1 | 5600 | 0 | 0 | 0.000 | 0.035 | not supported |  |  |  | 5406, 0.966, 2.71 |
+| ct+_lnorm1_J30 | ey0 | 5600 | 0 | 0 | 0.000 | 0.035 | not supported |  |  |  | 5406, 0.962, 2.70 |
+| ct+_lnorm1_J30 | att | 5600 | 0 | 0 | 0.000 | 0.035 | reported under X151-F4 (under 2 supported) |  |  |  | 5406, 0.974, 2.84 |
+| cv_equal100 | ate | 4000 | 0 | 0 | 1.000 | 0.000 | 2a | 0.949 (0.940, 0.958) | 1.030 (1.000, 1.061) | calibrated |  |
+| cv_equal100 | ey1 | 4000 | 0 | 0 | 1.000 | 0.000 | 2a | 0.945 (0.935, 0.954) | 1.018 (0.992, 1.047) | calibrated |  |
+| cv_equal100 | ey0 | 4000 | 0 | 0 | 1.000 | 0.000 | 2a | 0.957 (0.948, 0.965) | 1.043 (1.014, 1.073) | conservative |  |
+| cv_fewlarge | ate | 4000 | 0 | 0 | 0.817 | 0.000 | 2b | 0.973 (0.965, 0.980) | 1.083 (1.046, 1.123) | pass | 732, 0.963, 2.60 |
+| cv_fewlarge | ey1 | 4000 | 0 | 0 | 0.000 | 0.000 | not supported |  |  |  | 4000, 0.960, 2.47 |
+| cv_fewlarge | ey0 | 4000 | 0 | 0 | 0.000 | 0.000 | not supported |  |  |  | 4000, 0.961, 2.47 |
+| cvp_equal12x15 | ate | 2000 | 0 | 0 | 0.990 | 0.000 | 2b | 0.958 (0.944, 0.968) | 1.052 (1.009, 1.099) | pass | 21, 0.905, 2.57 |
+| cvp_equal12x15 | ey1 | 2000 | 0 | 0 | 0.000 | 0.000 | not supported |  |  |  | 2000, 0.951, 2.14 |
+| cvp_equal12x15 | ey0 | 2000 | 0 | 0 | 0.000 | 0.000 | not supported |  |  |  | 2000, 0.956, 2.20 |
+| ctk4_equal40 | ate | 2000 | 0 | 0 | 0.000 | 0.000 | not supported |  |  |  | 2000, 0.985, 4.94 |
+| ctk4_equal40 | ey1 | 2000 | 0 | 0 | 0.000 | 0.000 | not supported |  |  |  | 2000, 0.968, 4.93 |
+| ctk4_equal40 | ey0 | 2000 | 0 | 0 | 0.000 | 0.000 | not supported |  |  |  | 2000, 1.000, 4.43 |
+| ctk4_equal40 | att | 2000 | 0 | 0 | 0.000 | 0.000 | reported under X151-F4 (under 2 supported) |  |  |  | 2000, 0.995, 4.69 |
+| ctk6_equal40 | ate | 2000 | 0 | 0 | 0.000 | 0.000 | not supported |  |  |  | 2000, 0.979, 3.22 |
+| ctk6_equal40 | ey1 | 2000 | 0 | 0 | 0.000 | 0.000 | not supported |  |  |  | 2000, 0.970, 3.24 |
+| ctk6_equal40 | ey0 | 2000 | 0 | 0 | 0.000 | 0.000 | not supported |  |  |  | 2000, 0.992, 2.77 |
+| ctk6_equal40 | att | 2000 | 0 | 0 | 0.000 | 0.000 | reported under X151-F4 (under 2 supported) |  |  |  | 2000, 0.981, 2.87 |
+| ctk20_equal40 | ate | 4000 | 0 | 0 | 1.000 | 0.000 | 2a | 0.971 (0.964, 0.978) | 1.097 (1.067, 1.131) | conservative |  |
+| ctk20_equal40 | ey1 | 4000 | 0 | 0 | 1.000 | 0.000 | 2a | 0.961 (0.952, 0.968) | 1.075 (1.047, 1.109) | conservative |  |
+| ctk20_equal40 | ey0 | 4000 | 0 | 0 | 1.000 | 0.000 | 2a | 0.965 (0.957, 0.972) | 1.079 (1.048, 1.114) | conservative |  |
+| ctk20_equal40 | att | 4000 | 0 | 0 | 1.000 | 0.000 | reported under X151-F4 | 0.972 (0.964, 0.978) | 1.116 (1.084, 1.152) |  |  |
+| ctk6_equal100 | ate | 2000 | 0 | 0 | 0.000 | 0.000 | not supported |  |  |  | 2000, 0.977, 3.41 |
+| ctk6_equal100 | ey1 | 2000 | 0 | 0 | 0.000 | 0.000 | not supported |  |  |  | 2000, 0.972, 3.43 |
+| ctk6_equal100 | ey0 | 2000 | 0 | 0 | 0.000 | 0.000 | not supported |  |  |  | 2000, 0.991, 2.79 |
+| ctk6_equal100 | att | 2000 | 0 | 0 | 0.000 | 0.000 | reported under X151-F4 (under 2 supported) |  |  |  | 2000, 0.980, 2.89 |
+| ctk36_equal40 | ate | 2000 | 0 | 0 | 0.000 | 0.000 | not supported |  |  |  | 2000, 0.987, 4.93 |
+| ctk36_equal40 | ey1 | 2000 | 0 | 0 | 0.000 | 0.000 | not supported |  |  |  | 2000, 1.000, 4.38 |
+| ctk36_equal40 | ey0 | 2000 | 0 | 0 | 0.000 | 0.000 | not supported |  |  |  | 2000, 0.976, 5.00 |
+| ctk36_equal40 | att | 2000 | 0 | 0 | 0.000 | 0.000 | reported under X151-F4 (under 2 supported) |  |  |  | 2000, 0.984, 4.81 |
+| ctk12_equal40 | ate | 4000 | 0 | 0 | 1.000 | 0.000 | 2a: today's reading, owned by X151-F6 (D-c) | 0.980 (0.974, 0.985) | 1.172 (1.138, 1.206) | red |  |
+| ctk12_equal40 | ey1 | 4000 | 0 | 0 | 0.000 | 0.000 | not supported |  |  |  | 4000, 0.970, 2.45 |
+| ctk12_equal40 | ey0 | 4000 | 0 | 0 | 0.000 | 0.000 | not supported |  |  |  | 4000, 0.974, 2.31 |
+| ctk12_equal40 | att | 4000 | 0 | 0 | 0.000 | 0.000 | reported under X151-F4 (under 2 supported) |  |  |  | 4000, 0.972, 2.30 |
+| iid_w10_equal100 | ate | 2000 | 0 | 0 | 0.000 | 0.000 | not supported |  |  |  | 2000, 1.000, 3.75 |
+| iid_w10_equal100 | ey1 | 2000 | 0 | 0 | 0.000 | 0.000 | not supported |  |  |  | 2000, 1.000, 3.82 |
+| iid_w10_equal100 | ey0 | 2000 | 0 | 0 | 0.000 | 0.000 | not supported |  |  |  | 2000, 1.000, 3.74 |
+| iid_invN_lnorm1.5_J50 | ate | 2000 | 0 | 0 | 1.000 | 0.000 | 2b | 0.963 (0.951, 0.973) | 1.027 (0.990, 1.067) | pass |  |
+| iid_invN_lnorm1.5_J50 | ey1 | 2000 | 0 | 0 | 0.805 | 0.000 | 2b | 0.957 (0.942, 0.969) | 1.007 (0.968, 1.051) | pass | 390, 0.979, 1.79 |
+| iid_invN_lnorm1.5_J50 | ey0 | 2000 | 0 | 0 | 0.805 | 0.000 | 2b | 0.959 (0.945, 0.971) | 1.030 (0.992, 1.080) | pass | 390, 0.964, 1.82 |
+| re_w10_equal100 | ate | 2000 | 0 | 0 | 0.000 | 0.000 | not supported |  |  |  | 2000, 1.000, 3.92 |
+| re_w10_equal100 | ey1 | 2000 | 0 | 0 | 0.000 | 0.000 | not supported |  |  |  | 2000, 1.000, 3.79 |
+| re_w10_equal100 | ey0 | 2000 | 0 | 0 | 0.000 | 0.000 | not supported |  |  |  | 2000, 1.000, 3.86 |
+| iid_attc_giant0.3 | ate | 2000 | 0 | 0 | 0.000 | 1.000 | not supported |  |  |  |  |
+| iid_attc_giant0.3 | ey1 | 2000 | 0 | 0 | 0.000 | 1.000 | not supported |  |  |  |  |
+| iid_attc_giant0.3 | ey0 | 2000 | 0 | 0 | 0.000 | 1.000 | not supported |  |  |  |  |
+| iid_attc_giant0.3 | att | 2000 | 0 | 0 | 0.000 | 1.000 | reported under X151-F4 (under 2 supported) |  |  |  |  |
+| ltmle_iid_giant0.5 | ate_regimen[always vs never] | 2000 | 0 | 0 | 0.000 | 0.000 | not supported |  |  |  | 2000, 1.000, 4.89 |
+| ltmle_iid_giant0.5 | ey_regimen[always] | 2000 | 0 | 0 | 0.000 | 0.000 | not supported |  |  |  | 2000, 1.000, 4.50 |
+| ltmle_iid_giant0.5 | ey_regimen[never] | 2000 | 0 | 0 | 0.000 | 0.000 | not supported |  |  |  | 2000, 1.000, 4.67 |
+| ltmle_re_giant0.5 | ate_regimen[always vs never] | 2000 | 0 | 0 | 0.000 | 0.000 | not supported |  |  |  | 2000, 0.999, 9.41 |
+| ltmle_re_giant0.5 | ey_regimen[always] | 2000 | 0 | 0 | 0.000 | 0.000 | not supported |  |  |  | 2000, 0.999, 9.69 |
+| ltmle_re_giant0.5 | ey_regimen[never] | 2000 | 0 | 0 | 0.000 | 0.000 | not supported |  |  |  | 2000, 1.000, 12.09 |
+| ltmle_iid_lnorm1_J30 | ate_regimen[always vs never] | 2000 | 0 | 0 | 0.961 | 0.000 | 2b | 0.957 (0.943, 0.968) | 1.053 (1.013, 1.099) | pass | 78, 0.974, 2.93 |
+| ltmle_iid_lnorm1_J30 | ey_regimen[always] | 2000 | 0 | 0 | 0.931 | 0.000 | 2b | 0.963 (0.950, 0.973) | 1.044 (1.005, 1.090) | pass | 137, 0.993, 2.72 |
+| ltmle_iid_lnorm1_J30 | ey_regimen[never] | 2000 | 0 | 0 | 0.931 | 0.000 | 2b | 0.955 (0.942, 0.967) | 1.031 (0.990, 1.076) | pass | 137, 0.993, 2.65 |
+| ltmle_re_lnorm1_J30 | ate_regimen[always vs never] | 2000 | 0 | 0 | 0.965 | 0.001 | 2b | 0.965 (0.953, 0.975) | 1.064 (1.021, 1.112) | pass | 69, 1.000, 15.26 |
+| ltmle_re_lnorm1_J30 | ey_regimen[always] | 2000 | 0 | 0 | 0.939 | 0.001 | 2b | 0.956 (0.942, 0.967) | 1.046 (0.992, 1.100) | pass | 122, 0.975, 16.51 |
+| ltmle_re_lnorm1_J30 | ey_regimen[never] | 2000 | 0 | 0 | 0.939 | 0.001 | 2b | 0.957 (0.943, 0.968) | 1.058 (1.015, 1.109) | pass | 122, 0.967, 16.73 |
+| ltmle_iid_ltmle5 | ate_regimen[always vs never] | 4000 | 0 | 0 | 1.000 | 0.000 | 2a | 0.971 (0.963, 0.977) | 1.022 (0.990, 1.055) | calibrated |  |
+| ltmle_iid_ltmle5 | ey_regimen[always] | 4000 | 0 | 0 | 0.000 | 0.000 | not supported |  |  |  | 4000, 0.973, 3.22 |
+| ltmle_iid_ltmle5 | ey_regimen[never] | 4000 | 0 | 0 | 0.000 | 0.000 | not supported |  |  |  | 4000, 0.971, 3.23 |
+| ltmle_re+_ltmle5 | ate_regimen[always vs never] | 4000 | 0 | 36 | 1.000 | 0.000 | 2a | 0.950 (0.940, 0.958) | 0.994 (0.963, 1.028) | calibrated |  |
+| ltmle_re+_ltmle5 | ey_regimen[always] | 4000 | 0 | 36 | 0.000 | 0.000 | not supported |  |  |  | 4000, 0.931, 4.59 |
+| ltmle_re+_ltmle5 | ey_regimen[never] | 4000 | 0 | 0 | 0.000 | 0.000 | not supported |  |  |  | 4000, 0.944, 4.47 |
+| jk1_iid_psu_giant0.5 | ate | 2000 | 0 | 0 | 0.000 | 0.000 | not supported |  |  |  | 2000, 0.886, 1.61 |
+| jk1_iid_psu_giant0.5 | ey1 | 2000 | 0 | 0 | 0.000 | 0.000 | not supported |  |  |  | 2000, 0.893, 1.63 |
+| jk1_iid_psu_giant0.5 | ey0 | 2000 | 0 | 0 | 0.000 | 0.000 | not supported |  |  |  | 2000, 0.885, 1.61 |
+| jk1_iid_lnorm1_J60 | ate | 2000 | 0 | 0 | 0.990 | 0.000 | 2b | 0.944 (0.930, 0.957) | 0.985 (0.946, 1.030) | pass | 20, 0.900, 1.82 |
+| jk1_iid_lnorm1_J60 | ey1 | 2000 | 0 | 0 | 0.990 | 0.000 | 2b | 0.934 (0.919, 0.948) | 0.972 (0.929, 1.017) | pass | 20, 0.950, 1.80 |
+| jk1_iid_lnorm1_J60 | ey0 | 2000 | 0 | 0 | 0.990 | 0.000 | 2b | 0.943 (0.929, 0.956) | 1.001 (0.954, 1.046) | pass | 20, 0.950, 1.83 |
+pool (D-d): pool 162/174 = 0.931, reported (under 400)
+
+D2 table, today (decision (a) option i)
+(2a: coverage over all replicates, a withheld replicate not covering; 2b and reported rows: over the supported replicates; plug-in: coverage and median half-width over the Monte Carlo SD of the few_cluster_plugin replicates)
+| cell | estimand | R | errors | boundary | supported | withheld | rule | coverage (99% CP) | SE ratio (99% boot) | reading | plug-in n, coverage, half-width |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| iid_giant0.1 | ate | 4000 | 0 | 0 | 1.000 | 0.000 | 2a | 0.954 (0.945, 0.962) | 1.011 (0.980, 1.042) | calibrated |  |
+| iid_giant0.1 | ey1 | 4000 | 0 | 0 | 1.000 | 0.000 | 2a | 0.947 (0.937, 0.956) | 1.007 (0.980, 1.037) | calibrated |  |
+| iid_giant0.1 | ey0 | 4000 | 0 | 0 | 1.000 | 0.000 | 2a | 0.952 (0.942, 0.960) | 1.015 (0.985, 1.047) | calibrated |  |
+| iid_giant0.3 | ate | 4000 | 0 | 0 | 1.000 | 0.000 | 2a FAIL | 0.925 (0.914, 0.936) | 0.955 (0.929, 0.983) | red |  |
+| iid_giant0.3 | ey1 | 4000 | 0 | 0 | 1.000 | 0.000 | 2a FAIL | 0.929 (0.918, 0.939) | 0.955 (0.926, 0.982) | red |  |
+| iid_giant0.3 | ey0 | 4000 | 0 | 0 | 1.000 | 0.000 | 2a FAIL | 0.924 (0.913, 0.934) | 0.963 (0.936, 0.992) | calibrated |  |
+| iid_giant0.5 | ate | 2000 | 0 | 0 | 1.000 | 0.000 | 2b FAIL | 0.883 (0.864, 0.901) | 0.852 (0.816, 0.888) |  |  |
+| iid_giant0.5 | ey1 | 2000 | 0 | 0 | 1.000 | 0.000 | 2b FAIL | 0.887 (0.868, 0.905) | 0.863 (0.829, 0.900) |  |  |
+| iid_giant0.5 | ey0 | 2000 | 0 | 0 | 1.000 | 0.000 | 2b FAIL | 0.873 (0.852, 0.891) | 0.842 (0.805, 0.878) |  |  |
+| iid_giant0.7 | ate | 2000 | 0 | 0 | 1.000 | 0.000 | 2b FAIL | 0.805 (0.782, 0.828) | 0.711 (0.681, 0.746) |  |  |
+| iid_giant0.7 | ey1 | 2000 | 0 | 0 | 1.000 | 0.000 | 2b FAIL | 0.797 (0.773, 0.820) | 0.707 (0.678, 0.739) |  |  |
+| iid_giant0.7 | ey0 | 2000 | 0 | 0 | 1.000 | 0.000 | 2b FAIL | 0.789 (0.765, 0.812) | 0.708 (0.678, 0.741) |  |  |
+| iid_giant0.9 | ate | 2000 | 0 | 0 | 1.000 | 0.000 | 2b FAIL | 0.500 (0.471, 0.530) | 0.366 (0.349, 0.384) |  |  |
+| iid_giant0.9 | ey1 | 2000 | 0 | 0 | 1.000 | 0.000 | 2b FAIL | 0.502 (0.473, 0.532) | 0.374 (0.356, 0.393) |  |  |
+| iid_giant0.9 | ey0 | 2000 | 0 | 0 | 1.000 | 0.000 | 2b FAIL | 0.474 (0.445, 0.503) | 0.366 (0.349, 0.384) |  |  |
+| iid_fewlarge | ate | 4000 | 0 | 0 | 1.000 | 0.000 | 2a FAIL | 0.930 (0.919, 0.940) | 0.977 (0.948, 1.005) | calibrated |  |
+| iid_fewlarge | ey1 | 4000 | 0 | 0 | 1.000 | 0.000 | 2a FAIL | 0.916 (0.905, 0.927) | 0.968 (0.941, 0.997) | calibrated |  |
+| iid_fewlarge | ey0 | 4000 | 0 | 0 | 1.000 | 0.000 | 2a FAIL | 0.918 (0.906, 0.929) | 0.972 (0.944, 1.000) | calibrated |  |
+| iid_tenlarge | ate | 4000 | 0 | 0 | 1.000 | 0.000 | 2a | 0.942 (0.932, 0.951) | 0.997 (0.970, 1.026) | calibrated |  |
+| iid_tenlarge | ey1 | 4000 | 0 | 0 | 1.000 | 0.000 | 2a | 0.947 (0.937, 0.956) | 1.004 (0.977, 1.033) | calibrated |  |
+| iid_tenlarge | ey0 | 4000 | 0 | 0 | 1.000 | 0.000 | 2a | 0.941 (0.931, 0.950) | 0.985 (0.957, 1.015) | calibrated |  |
+| iid_equal100 | ate | 4000 | 0 | 0 | 1.000 | 0.000 | 2a | 0.947 (0.937, 0.955) | 1.003 (0.973, 1.033) | calibrated |  |
+| iid_equal100 | ey1 | 4000 | 0 | 0 | 1.000 | 0.000 | 2a | 0.948 (0.938, 0.957) | 1.001 (0.974, 1.032) | calibrated |  |
+| iid_equal100 | ey0 | 4000 | 0 | 0 | 1.000 | 0.000 | 2a | 0.946 (0.936, 0.955) | 0.999 (0.971, 1.030) | calibrated |  |
+| iid_equal201 | ate | 4000 | 0 | 0 | 1.000 | 0.000 | 2a | 0.947 (0.937, 0.956) | 1.001 (0.973, 1.028) | calibrated |  |
+| iid_equal201 | ey1 | 4000 | 0 | 0 | 1.000 | 0.000 | 2a | 0.952 (0.943, 0.960) | 1.006 (0.977, 1.035) | calibrated |  |
+| iid_equal201 | ey0 | 4000 | 0 | 0 | 1.000 | 0.000 | 2a | 0.949 (0.939, 0.957) | 1.006 (0.979, 1.034) | calibrated |  |
+| iid_slack10 | ate | 4000 | 0 | 0 | 1.000 | 0.000 | 2a | 0.948 (0.938, 0.957) | 1.003 (0.973, 1.033) | calibrated |  |
+| iid_slack10 | ey1 | 4000 | 0 | 0 | 0.000 | 0.000 | not supported |  |  |  | 4000, 0.955, 2.24 |
+| iid_slack10 | ey0 | 4000 | 0 | 0 | 0.000 | 0.000 | not supported |  |  |  | 4000, 0.950, 2.19 |
+| iid_floor9 | ate | 4000 | 0 | 0 | 1.000 | 0.000 | 2a: today's reading, owned by X151-F3 (D-c) | 0.961 (0.953, 0.969) | 1.126 (1.092, 1.162) | red |  |
+| iid_floor9 | ey1 | 4000 | 0 | 0 | 0.000 | 0.000 | not supported |  |  |  | 4000, 0.956, 2.40 |
+| iid_floor9 | ey0 | 4000 | 0 | 0 | 0.000 | 0.000 | not supported |  |  |  | 4000, 0.959, 2.44 |
+| iid_floor10 | ate | 4000 | 0 | 0 | 1.000 | 0.000 | 2a: today's reading, owned by X151-F3 (D-c) | 0.966 (0.957, 0.973) | 1.128 (1.093, 1.166) | red |  |
+| iid_floor10 | ey1 | 4000 | 0 | 0 | 0.000 | 0.000 | not supported |  |  |  | 4000, 0.954, 2.35 |
+| iid_floor10 | ey0 | 4000 | 0 | 0 | 0.000 | 0.000 | not supported |  |  |  | 4000, 0.958, 2.38 |
+| iid_geom_J20 | ate | 2000 | 0 | 0 | 1.000 | 0.000 | 2b | 0.935 (0.920, 0.949) | 0.956 (0.919, 0.996) | pass |  |
+| iid_geom_J20 | ey1 | 2000 | 0 | 0 | 1.000 | 0.000 | 2b | 0.927 (0.911, 0.941) | 0.934 (0.898, 0.977) | pass |  |
+| iid_geom_J20 | ey0 | 2000 | 0 | 0 | 1.000 | 0.000 | 2b | 0.936 (0.921, 0.950) | 0.954 (0.918, 0.992) | pass |  |
+| iid_geom_J50 | ate | 2000 | 0 | 0 | 1.000 | 0.000 | 2b | 0.935 (0.919, 0.948) | 0.954 (0.918, 0.995) | pass |  |
+| iid_geom_J50 | ey1 | 2000 | 0 | 0 | 1.000 | 0.000 | 2b | 0.936 (0.921, 0.949) | 0.939 (0.903, 0.981) | pass |  |
+| iid_geom_J50 | ey0 | 2000 | 0 | 0 | 1.000 | 0.000 | 2b | 0.939 (0.924, 0.952) | 0.949 (0.910, 0.992) | pass |  |
+| iid_lnorm1_J20 | ate | 2000 | 0 | 0 | 1.000 | 0.000 | 2b | 0.929 (0.913, 0.943) | 0.941 (0.904, 0.980) | pass |  |
+| iid_lnorm1_J20 | ey1 | 2000 | 0 | 0 | 1.000 | 0.000 | 2b | 0.934 (0.919, 0.948) | 0.958 (0.920, 0.998) | pass |  |
+| iid_lnorm1_J20 | ey0 | 2000 | 0 | 0 | 1.000 | 0.000 | 2b | 0.929 (0.913, 0.943) | 0.914 (0.876, 0.953) | pass |  |
+| iid_lnorm1_J30 | ate | 2000 | 0 | 0 | 1.000 | 0.000 | 2b | 0.948 (0.933, 0.960) | 0.966 (0.927, 1.010) | pass |  |
+| iid_lnorm1_J30 | ey1 | 2000 | 0 | 0 | 1.000 | 0.000 | 2b | 0.944 (0.929, 0.956) | 0.977 (0.941, 1.019) | pass |  |
+| iid_lnorm1_J30 | ey0 | 2000 | 0 | 0 | 1.000 | 0.000 | 2b | 0.939 (0.923, 0.952) | 0.952 (0.913, 0.995) | pass |  |
+| iid_lnorm1_J50 | ate | 2000 | 0 | 0 | 1.000 | 0.000 | 2b | 0.940 (0.925, 0.953) | 0.968 (0.924, 1.010) | pass |  |
+| iid_lnorm1_J50 | ey1 | 2000 | 0 | 0 | 1.000 | 0.000 | 2b | 0.935 (0.920, 0.949) | 0.957 (0.916, 1.003) | pass |  |
+| iid_lnorm1_J50 | ey0 | 2000 | 0 | 0 | 1.000 | 0.000 | 2b | 0.937 (0.922, 0.950) | 0.948 (0.912, 0.987) | pass |  |
+| iid_lnorm1.5_J50 | ate | 2000 | 0 | 0 | 1.000 | 0.000 | 2b FAIL | 0.918 (0.901, 0.933) | 0.894 (0.852, 0.934) |  |  |
+| iid_lnorm1.5_J50 | ey1 | 2000 | 0 | 0 | 1.000 | 0.000 | 2b | 0.922 (0.906, 0.937) | 0.897 (0.858, 0.940) | pass |  |
+| iid_lnorm1.5_J50 | ey0 | 2000 | 0 | 0 | 1.000 | 0.000 | 2b FAIL | 0.910 (0.892, 0.926) | 0.888 (0.851, 0.926) |  |  |
+| iid_pois20_J100 | ate | 2000 | 0 | 0 | 1.000 | 0.000 | 2b | 0.949 (0.935, 0.961) | 0.991 (0.951, 1.035) | pass |  |
+| iid_pois20_J100 | ey1 | 2000 | 0 | 0 | 1.000 | 0.000 | 2b | 0.940 (0.925, 0.953) | 0.977 (0.940, 1.017) | pass |  |
+| iid_pois20_J100 | ey0 | 2000 | 0 | 0 | 1.000 | 0.000 | 2b | 0.950 (0.936, 0.962) | 1.010 (0.971, 1.054) | pass |  |
+| iid_unif2_18_J10 | ate | 2000 | 0 | 0 | 1.000 | 0.000 | 2b | 0.966 (0.954, 0.975) | 1.080 (1.038, 1.130) | pass |  |
+| iid_unif2_18_J10 | ey1 | 2000 | 0 | 0 | 0.000 | 0.000 | not supported |  |  |  | 2000, 0.946, 2.27 |
+| iid_unif2_18_J10 | ey0 | 2000 | 0 | 0 | 0.000 | 0.000 | not supported |  |  |  | 2000, 0.954, 2.32 |
+| iid_mix6 | ate | 4000 | 0 | 0 | 1.000 | 0.000 | reported under X151-F5 | 0.911 (0.899, 0.922) | 0.901 (0.872, 0.929) |  |  |
+| iid_mix6 | ey1 | 4000 | 0 | 0 | 1.000 | 0.000 | reported under X151-F5 | 0.912 (0.900, 0.924) | 0.908 (0.881, 0.936) |  |  |
+| iid_mix6 | ey0 | 4000 | 0 | 0 | 1.000 | 0.000 | reported under X151-F5 | 0.933 (0.922, 0.943) | 0.951 (0.924, 0.977) |  |  |
+| iid_mix6 | att | 4000 | 0 | 0 | 1.000 | 0.000 | reported under X151-F4 | 0.742 (0.724, 0.760) | 0.655 (0.633, 0.677) |  |  |
+| iid_mix30 | ate | 4000 | 0 | 0 | 1.000 | 0.000 | reported under X151-F5 | 0.906 (0.894, 0.918) | 0.884 (0.858, 0.910) |  |  |
+| iid_mix30 | ey1 | 4000 | 0 | 0 | 1.000 | 0.000 | reported under X151-F5 | 0.896 (0.883, 0.909) | 0.877 (0.852, 0.904) |  |  |
+| iid_mix30 | ey0 | 4000 | 0 | 0 | 1.000 | 0.000 | reported under X151-F5 | 0.940 (0.930, 0.949) | 0.984 (0.957, 1.014) |  |  |
+| iid_mix30 | att | 4000 | 0 | 0 | 1.000 | 0.000 | reported under X151-F4 | 0.927 (0.916, 0.937) | 0.957 (0.929, 0.986) |  |  |
+| re_giant0.3 | ate | 4000 | 0 | 0 | 1.000 | 0.000 | 2a FAIL | 0.920 (0.909, 0.931) | 0.931 (0.904, 0.958) | red |  |
+| re_giant0.3 | ey1 | 4000 | 0 | 0 | 1.000 | 0.000 | 2a FAIL | 0.886 (0.872, 0.898) | 0.747 (0.735, 0.759) | red |  |
+| re_giant0.3 | ey0 | 4000 | 0 | 0 | 1.000 | 0.000 | 2a FAIL | 0.874 (0.860, 0.887) | 0.741 (0.728, 0.754) | red |  |
+| re_giant0.5 | ate | 2000 | 0 | 0 | 1.000 | 0.000 | 2b FAIL | 0.882 (0.863, 0.900) | 0.840 (0.807, 0.876) |  |  |
+| re_giant0.5 | ey1 | 2000 | 0 | 0 | 1.000 | 0.000 | 2b FAIL | 0.652 (0.624, 0.679) | 0.532 (0.523, 0.542) |  |  |
+| re_giant0.5 | ey0 | 2000 | 0 | 0 | 1.000 | 0.000 | 2b FAIL | 0.631 (0.603, 0.659) | 0.528 (0.519, 0.539) |  |  |
+| re_fewlarge | ate | 4000 | 0 | 0 | 1.000 | 0.000 | 2a FAIL | 0.921 (0.910, 0.932) | 0.970 (0.942, 0.998) | calibrated |  |
+| re_fewlarge | ey1 | 4000 | 0 | 0 | 1.000 | 0.000 | 2a FAIL | 0.871 (0.857, 0.884) | 0.930 (0.902, 0.959) | red |  |
+| re_fewlarge | ey0 | 4000 | 0 | 0 | 1.000 | 0.000 | 2a FAIL | 0.863 (0.848, 0.876) | 0.924 (0.896, 0.952) | red |  |
+| re_tenlarge | ate | 4000 | 0 | 0 | 1.000 | 0.000 | 2a | 0.941 (0.931, 0.950) | 0.993 (0.964, 1.021) | calibrated |  |
+| re_tenlarge | ey1 | 4000 | 0 | 0 | 1.000 | 0.000 | 2a | 0.935 (0.924, 0.945) | 0.997 (0.970, 1.028) | calibrated |  |
+| re_tenlarge | ey0 | 4000 | 0 | 0 | 1.000 | 0.000 | 2a | 0.934 (0.923, 0.944) | 0.991 (0.962, 1.020) | calibrated |  |
+| re_equal100 | ate | 4000 | 0 | 0 | 1.000 | 0.000 | 2a | 0.955 (0.946, 0.963) | 1.018 (0.991, 1.047) | calibrated |  |
+| re_equal100 | ey1 | 4000 | 0 | 0 | 1.000 | 0.000 | 2a | 0.949 (0.939, 0.957) | 1.010 (0.981, 1.041) | calibrated |  |
+| re_equal100 | ey0 | 4000 | 0 | 0 | 1.000 | 0.000 | 2a | 0.950 (0.940, 0.958) | 1.027 (0.998, 1.056) | calibrated |  |
+| re_lnorm1_J30 | ate | 16000 | 0 | 0 | 1.000 | 0.000 | 2a | 0.935 (0.930, 0.940) | 0.948 (0.934, 0.963) | calibrated |  |
+| re_lnorm1_J30 | ey1 | 16000 | 0 | 0 | 1.000 | 0.000 | 2a FAIL | 0.918 (0.912, 0.923) | 0.874 (0.860, 0.888) | red |  |
+| re_lnorm1_J30 | ey0 | 16000 | 0 | 0 | 1.000 | 0.000 | 2a FAIL | 0.914 (0.908, 0.919) | 0.875 (0.861, 0.888) | red |  |
+| re_geom_J50 | ate | 2000 | 0 | 0 | 1.000 | 0.000 | 2b | 0.944 (0.929, 0.956) | 0.991 (0.949, 1.035) | pass |  |
+| re_geom_J50 | ey1 | 2000 | 0 | 0 | 1.000 | 0.000 | 2b | 0.928 (0.912, 0.943) | 0.928 (0.890, 0.971) | pass |  |
+| re_geom_J50 | ey0 | 2000 | 0 | 0 | 1.000 | 0.000 | 2b | 0.933 (0.917, 0.947) | 0.930 (0.889, 0.976) | pass |  |
+| re+_fewlarge | ate | 12000 | 0 | 0 | 1.000 | 0.000 | 2a FAIL | 0.837 (0.828, 0.846) | 0.902 (0.887, 0.918) | red |  |
+| re+_fewlarge | ey1 | 12000 | 0 | 0 | 1.000 | 0.000 | 2a FAIL | 0.833 (0.824, 0.842) | 0.903 (0.886, 0.919) | red |  |
+| re+_fewlarge | ey0 | 12000 | 0 | 0 | 1.000 | 0.000 | 2a FAIL | 0.838 (0.829, 0.846) | 0.904 (0.889, 0.922) | red |  |
+| re+_giant0.3 | ate | 4000 | 0 | 0 | 1.000 | 0.000 | 2a FAIL | 0.945 (0.935, 0.953) | 0.714 (0.709, 0.719) | red |  |
+| re+_giant0.3 | ey1 | 4000 | 0 | 0 | 1.000 | 0.000 | 2a FAIL | 0.948 (0.939, 0.957) | 0.715 (0.709, 0.720) | red |  |
+| re+_giant0.3 | ey0 | 4000 | 0 | 0 | 1.000 | 0.000 | 2a FAIL | 0.925 (0.914, 0.936) | 0.719 (0.713, 0.726) | red |  |
+| re+_equal100 | ate | 4000 | 0 | 0 | 1.000 | 0.000 | 2a | 0.949 (0.940, 0.958) | 1.008 (0.978, 1.038) | calibrated |  |
+| re+_equal100 | ey1 | 4000 | 0 | 0 | 1.000 | 0.000 | 2a | 0.948 (0.938, 0.957) | 1.017 (0.989, 1.048) | calibrated |  |
+| re+_equal100 | ey0 | 4000 | 0 | 0 | 1.000 | 0.000 | 2a | 0.945 (0.935, 0.954) | 1.003 (0.974, 1.034) | calibrated |  |
+| ct_equal100 | ate | 4000 | 0 | 0 | 1.000 | 0.000 | 2a | 0.949 (0.939, 0.957) | 1.036 (1.005, 1.069) | calibrated |  |
+| ct_equal100 | ey1 | 4000 | 0 | 0 | 1.000 | 0.000 | 2a | 0.942 (0.932, 0.951) | 1.030 (0.998, 1.062) | calibrated |  |
+| ct_equal100 | ey0 | 4000 | 0 | 0 | 1.000 | 0.000 | 2a | 0.941 (0.930, 0.950) | 1.044 (1.015, 1.078) | conservative |  |
+| ct_equal100 | att | 4000 | 0 | 0 | 1.000 | 0.000 | reported under X151-F4 | 0.938 (0.927, 0.947) | 1.054 (1.021, 1.089) |  |  |
+| ct_equal40 | ate | 4000 | 0 | 0 | 1.000 | 0.000 | 2a: today's reading, owned by X151-F6 (D-c) | 0.943 (0.933, 0.952) | 1.109 (1.073, 1.151) | red |  |
+| ct_equal40 | ey1 | 4000 | 0 | 0 | 1.000 | 0.000 | 2a FAIL | 0.925 (0.914, 0.936) | 1.092 (1.050, 1.143) | conservative |  |
+| ct_equal40 | ey0 | 4000 | 0 | 0 | 1.000 | 0.000 | 2a | 0.937 (0.926, 0.946) | 1.100 (1.061, 1.150) | conservative |  |
+| ct_equal40 | att | 4000 | 0 | 0 | 1.000 | 0.000 | reported under X151-F4 | 0.929 (0.918, 0.939) | 1.105 (1.058, 1.156) |  |  |
+| ct_fewlarge | ate | 2000 | 0 | 0 | 1.000 | 0.000 | 2b FAIL | 0.885 (0.865, 0.903) | 0.984 (0.938, 1.033) |  |  |
+| ct_fewlarge | ey1 | 2000 | 0 | 0 | 1.000 | 0.000 | 2b FAIL | 0.848 (0.826, 0.868) | 0.968 (0.921, 1.017) |  |  |
+| ct_fewlarge | ey0 | 2000 | 0 | 0 | 1.000 | 0.000 | 2b FAIL | 0.864 (0.843, 0.883) | 0.984 (0.932, 1.044) |  |  |
+| ct_fewlarge | att | 2000 | 0 | 0 | 1.000 | 0.000 | reported under X151-F4 | 0.905 (0.887, 0.921) | 1.100 (1.039, 1.171) |  |  |
+| ct_lnorm1_J30 | ate | 4000 | 0 | 0 | 1.000 | 0.000 | 2a FAIL | 0.922 (0.910, 0.933) | 0.895 (0.867, 0.926) | red |  |
+| ct_lnorm1_J30 | ey1 | 4000 | 0 | 0 | 1.000 | 0.000 | 2a FAIL | 0.896 (0.883, 0.908) | 0.802 (0.774, 0.834) | red |  |
+| ct_lnorm1_J30 | ey0 | 4000 | 0 | 0 | 1.000 | 0.000 | 2a FAIL | 0.892 (0.879, 0.905) | 0.807 (0.779, 0.838) | red |  |
+| ct_lnorm1_J30 | att | 4000 | 0 | 0 | 1.000 | 0.000 | reported under X151-F4 | 0.909 (0.896, 0.920) | 0.850 (0.822, 0.882) |  |  |
+| ct_geom_J50 | ate | 8000 | 0 | 0 | 1.000 | 0.000 | 2a FAIL | 0.927 (0.920, 0.935) | 0.923 (0.899, 0.945) | red |  |
+| ct_geom_J50 | ey1 | 8000 | 0 | 0 | 1.000 | 0.000 | 2a FAIL | 0.912 (0.904, 0.920) | 0.851 (0.828, 0.876) | red |  |
+| ct_geom_J50 | ey0 | 8000 | 0 | 0 | 1.000 | 0.000 | 2a FAIL | 0.913 (0.904, 0.921) | 0.859 (0.836, 0.881) | red |  |
+| ct_geom_J50 | att | 8000 | 0 | 0 | 1.000 | 0.000 | reported under X151-F4 | 0.917 (0.909, 0.925) | 0.880 (0.860, 0.902) |  |  |
+| ct+_fewlarge | ate | 2000 | 0 | 0 | 1.000 | 0.000 | 2b FAIL | 0.876 (0.856, 0.894) | 0.983 (0.938, 1.031) |  |  |
+| ct+_fewlarge | ey1 | 2000 | 0 | 0 | 1.000 | 0.000 | 2b FAIL | 0.832 (0.809, 0.853) | 0.961 (0.916, 1.011) |  |  |
+| ct+_fewlarge | ey0 | 2000 | 0 | 0 | 1.000 | 0.000 | 2b FAIL | 0.839 (0.816, 0.859) | 0.990 (0.942, 1.042) |  |  |
+| ct+_fewlarge | att | 2000 | 0 | 0 | 1.000 | 0.000 | reported under X151-F4 | 0.891 (0.872, 0.909) | 1.111 (1.050, 1.173) |  |  |
+| ct+_giant0.3 | ate | 2000 | 0 | 0 | 1.000 | 0.000 | 2b FAIL | 0.748 (0.722, 0.772) | 0.583 (0.572, 0.595) |  |  |
+| ct+_giant0.3 | ey1 | 2000 | 0 | 0 | 1.000 | 0.000 | 2b FAIL | 0.817 (0.794, 0.839) | 0.587 (0.574, 0.601) |  |  |
+| ct+_giant0.3 | ey0 | 2000 | 0 | 0 | 1.000 | 0.000 | 2b FAIL | 0.814 (0.791, 0.836) | 0.593 (0.581, 0.608) |  |  |
+| ct+_giant0.3 | att | 2000 | 0 | 0 | 1.000 | 0.000 | reported under X151-F4 | 0.956 (0.942, 0.967) | 0.758 (0.742, 0.776) |  |  |
+| ct+_lnorm1_J30 | ate | 5600 | 0 | 0 | 1.000 | 0.000 | 2a FAIL | 0.922 (0.912, 0.931) | 0.886 (0.859, 0.913) | red |  |
+| ct+_lnorm1_J30 | ey1 | 5600 | 0 | 0 | 1.000 | 0.000 | 2a FAIL | 0.886 (0.875, 0.897) | 0.787 (0.762, 0.815) | red |  |
+| ct+_lnorm1_J30 | ey0 | 5600 | 0 | 0 | 1.000 | 0.000 | 2a FAIL | 0.879 (0.867, 0.890) | 0.775 (0.750, 0.800) | red |  |
+| ct+_lnorm1_J30 | att | 5600 | 0 | 0 | 1.000 | 0.000 | reported under X151-F4 | 0.906 (0.895, 0.916) | 0.847 (0.822, 0.874) |  |  |
+| cv_equal100 | ate | 4000 | 0 | 0 | 1.000 | 0.000 | 2a | 0.949 (0.940, 0.958) | 1.030 (1.000, 1.061) | calibrated |  |
+| cv_equal100 | ey1 | 4000 | 0 | 0 | 1.000 | 0.000 | 2a | 0.945 (0.935, 0.954) | 1.018 (0.992, 1.047) | calibrated |  |
+| cv_equal100 | ey0 | 4000 | 0 | 0 | 1.000 | 0.000 | 2a | 0.957 (0.948, 0.965) | 1.043 (1.014, 1.073) | conservative |  |
+| cv_fewlarge | ate | 4000 | 0 | 0 | 1.000 | 0.000 | 2a FAIL | 0.923 (0.912, 0.934) | 0.991 (0.960, 1.025) | calibrated |  |
+| cv_fewlarge | ey1 | 4000 | 0 | 0 | 1.000 | 0.000 | 2a FAIL | 0.881 (0.867, 0.894) | 0.928 (0.901, 0.956) | red |  |
+| cv_fewlarge | ey0 | 4000 | 0 | 0 | 1.000 | 0.000 | 2a FAIL | 0.885 (0.872, 0.898) | 0.927 (0.899, 0.956) | red |  |
+| cvp_equal12x15 | ate | 2000 | 0 | 0 | 1.000 | 0.000 | 2b | 0.954 (0.941, 0.965) | 1.048 (1.004, 1.094) | pass |  |
+| cvp_equal12x15 | ey1 | 2000 | 0 | 0 | 0.000 | 0.000 | not supported |  |  |  | 2000, 0.947, 2.08 |
+| cvp_equal12x15 | ey0 | 2000 | 0 | 0 | 0.000 | 0.000 | not supported |  |  |  | 2000, 0.953, 2.15 |
+| ctk4_equal40 | ate | 2000 | 0 | 0 | 1.000 | 0.000 | 2b FAIL | 0.890 (0.871, 0.908) | 1.669 (1.565, 1.788) |  |  |
+| ctk4_equal40 | ey1 | 2000 | 0 | 0 | 1.000 | 0.000 | 2b FAIL | 0.879 (0.860, 0.898) | 1.686 (1.582, 1.804) |  |  |
+| ctk4_equal40 | ey0 | 2000 | 0 | 0 | 1.000 | 0.000 | 2b | 0.951 (0.937, 0.963) | 1.032 (0.993, 1.076) | pass |  |
+| ctk4_equal40 | att | 2000 | 0 | 0 | 1.000 | 0.000 | reported under X151-F4 | 0.872 (0.851, 0.890) | 0.958 (0.915, 1.005) |  |  |
+| ctk6_equal40 | ate | 2000 | 0 | 0 | 1.000 | 0.000 | 2b | 0.940 (0.925, 0.953) | 1.414 (1.345, 1.495) | pass |  |
+| ctk6_equal40 | ey1 | 2000 | 0 | 0 | 1.000 | 0.000 | 2b | 0.939 (0.923, 0.952) | 1.442 (1.369, 1.526) | pass |  |
+| ctk6_equal40 | ey0 | 2000 | 0 | 0 | 1.000 | 0.000 | 2b | 0.946 (0.932, 0.958) | 1.008 (0.966, 1.056) | pass |  |
+| ctk6_equal40 | att | 2000 | 0 | 0 | 1.000 | 0.000 | reported under X151-F4 | 0.910 (0.893, 0.926) | 0.978 (0.939, 1.023) |  |  |
+| ctk20_equal40 | ate | 4000 | 0 | 0 | 1.000 | 0.000 | 2a | 0.960 (0.951, 0.968) | 1.097 (1.067, 1.131) | conservative |  |
+| ctk20_equal40 | ey1 | 4000 | 0 | 0 | 1.000 | 0.000 | 2a | 0.947 (0.937, 0.956) | 1.075 (1.047, 1.109) | conservative |  |
+| ctk20_equal40 | ey0 | 4000 | 0 | 0 | 1.000 | 0.000 | 2a | 0.953 (0.944, 0.961) | 1.079 (1.048, 1.114) | conservative |  |
+| ctk20_equal40 | att | 4000 | 0 | 0 | 1.000 | 0.000 | reported under X151-F4 | 0.963 (0.955, 0.970) | 1.123 (1.091, 1.159) |  |  |
+| ctk6_equal100 | ate | 2000 | 0 | 0 | 1.000 | 0.000 | 2b | 0.935 (0.920, 0.949) | 1.461 (1.396, 1.535) | pass |  |
+| ctk6_equal100 | ey1 | 2000 | 0 | 0 | 1.000 | 0.000 | 2b | 0.933 (0.918, 0.947) | 1.476 (1.407, 1.549) | pass |  |
+| ctk6_equal100 | ey0 | 2000 | 0 | 0 | 1.000 | 0.000 | 2b | 0.950 (0.936, 0.962) | 1.006 (0.967, 1.053) | pass |  |
+| ctk6_equal100 | att | 2000 | 0 | 0 | 1.000 | 0.000 | reported under X151-F4 | 0.885 (0.866, 0.903) | 0.935 (0.895, 0.979) |  |  |
+| ctk36_equal40 | ate | 2000 | 0 | 0 | 1.000 | 0.000 | 2b FAIL | 0.895 (0.877, 0.912) | 1.591 (1.498, 1.697) |  |  |
+| ctk36_equal40 | ey1 | 2000 | 0 | 0 | 1.000 | 0.000 | 2b | 0.948 (0.934, 0.960) | 1.025 (0.987, 1.064) | pass |  |
+| ctk36_equal40 | ey0 | 2000 | 0 | 0 | 1.000 | 0.000 | 2b FAIL | 0.881 (0.862, 0.899) | 1.620 (1.518, 1.736) |  |  |
+| ctk36_equal40 | att | 2000 | 0 | 0 | 1.000 | 0.000 | reported under X151-F4 | 0.897 (0.879, 0.914) | 1.535 (1.443, 1.629) |  |  |
+| ctk12_equal40 | ate | 4000 | 0 | 0 | 1.000 | 0.000 | 2a: today's reading, owned by X151-F6 (D-c) | 0.960 (0.952, 0.968) | 1.172 (1.138, 1.206) | red |  |
+| ctk12_equal40 | ey1 | 4000 | 0 | 0 | 1.000 | 0.000 | 2a: today's reading, owned by X151-F6 (D-c) | 0.950 (0.940, 0.958) | 1.190 (1.155, 1.228) | red |  |
+| ctk12_equal40 | ey0 | 4000 | 0 | 0 | 1.000 | 0.000 | 2a | 0.950 (0.940, 0.958) | 1.048 (1.017, 1.078) | conservative |  |
+| ctk12_equal40 | att | 4000 | 0 | 0 | 1.000 | 0.000 | reported under X151-F4 | 0.946 (0.936, 0.955) | 1.038 (1.007, 1.069) |  |  |
+| iid_w10_equal100 | ate | 2000 | 0 | 0 | 1.000 | 0.000 | 2b | 0.932 (0.917, 0.946) | 0.934 (0.903, 0.968) | pass |  |
+| iid_w10_equal100 | ey1 | 2000 | 0 | 0 | 1.000 | 0.000 | 2b | 0.937 (0.922, 0.950) | 0.940 (0.907, 0.976) | pass |  |
+| iid_w10_equal100 | ey0 | 2000 | 0 | 0 | 1.000 | 0.000 | 2b | 0.932 (0.916, 0.946) | 0.927 (0.892, 0.960) | pass |  |
+| iid_invN_lnorm1.5_J50 | ate | 2000 | 0 | 0 | 1.000 | 0.000 | 2b | 0.946 (0.931, 0.958) | 0.963 (0.924, 1.004) | pass |  |
+| iid_invN_lnorm1.5_J50 | ey1 | 2000 | 0 | 0 | 1.000 | 0.000 | 2b | 0.942 (0.927, 0.955) | 0.950 (0.914, 0.989) | pass |  |
+| iid_invN_lnorm1.5_J50 | ey0 | 2000 | 0 | 0 | 1.000 | 0.000 | 2b | 0.947 (0.933, 0.959) | 0.965 (0.930, 1.009) | pass |  |
+| re_w10_equal100 | ate | 2000 | 0 | 0 | 1.000 | 0.000 | 2b | 0.950 (0.936, 0.962) | 0.971 (0.937, 1.007) | pass |  |
+| re_w10_equal100 | ey1 | 2000 | 0 | 0 | 1.000 | 0.000 | 2b | 0.936 (0.921, 0.950) | 0.937 (0.903, 0.974) | pass |  |
+| re_w10_equal100 | ey0 | 2000 | 0 | 0 | 1.000 | 0.000 | 2b | 0.954 (0.941, 0.965) | 0.964 (0.930, 0.999) | pass |  |
+| iid_attc_giant0.3 | ate | 2000 | 0 | 0 | 1.000 | 0.000 | 2b | 0.992 (0.985, 0.996) | 1.560 (1.495, 1.631) | pass |  |
+| iid_attc_giant0.3 | ey1 | 2000 | 0 | 0 | 1.000 | 0.000 | 2b | 0.998 (0.993, 0.999) | 1.772 (1.697, 1.853) | pass |  |
+| iid_attc_giant0.3 | ey0 | 2000 | 0 | 0 | 1.000 | 0.000 | 2b FAIL | 0.861 (0.839, 0.880) | 0.762 (0.730, 0.795) |  |  |
+| iid_attc_giant0.3 | att | 2000 | 0 | 0 | 1.000 | 0.000 | reported under X151-F4 | 0.679 (0.652, 0.706) | 0.535 (0.511, 0.561) |  |  |
+| ltmle_iid_giant0.5 | ate_regimen[always vs never] | 2000 | 0 | 0 | 1.000 | 0.000 | 2b FAIL | 0.892 (0.873, 0.910) | 0.861 (0.827, 0.901) |  |  |
+| ltmle_iid_giant0.5 | ey_regimen[always] | 2000 | 0 | 0 | 1.000 | 0.000 | 2b FAIL | 0.888 (0.869, 0.906) | 0.858 (0.822, 0.894) |  |  |
+| ltmle_iid_giant0.5 | ey_regimen[never] | 2000 | 0 | 0 | 1.000 | 0.000 | 2b FAIL | 0.890 (0.871, 0.907) | 0.867 (0.834, 0.902) |  |  |
+| ltmle_re_giant0.5 | ate_regimen[always vs never] | 2000 | 0 | 0 | 1.000 | 0.000 | 2b FAIL | 0.634 (0.606, 0.662) | 0.527 (0.517, 0.537) |  |  |
+| ltmle_re_giant0.5 | ey_regimen[always] | 2000 | 0 | 0 | 1.000 | 0.000 | 2b FAIL | 0.543 (0.514, 0.572) | 0.528 (0.517, 0.538) |  |  |
+| ltmle_re_giant0.5 | ey_regimen[never] | 2000 | 0 | 0 | 1.000 | 0.000 | 2b FAIL | 0.554 (0.526, 0.583) | 0.526 (0.517, 0.536) |  |  |
+| ltmle_iid_lnorm1_J30 | ate_regimen[always vs never] | 2000 | 0 | 0 | 1.000 | 0.000 | 2b | 0.942 (0.927, 0.955) | 0.976 (0.938, 1.019) | pass |  |
+| ltmle_iid_lnorm1_J30 | ey_regimen[always] | 2000 | 0 | 0 | 1.000 | 0.000 | 2b | 0.946 (0.932, 0.958) | 0.971 (0.933, 1.011) | pass |  |
+| ltmle_iid_lnorm1_J30 | ey_regimen[never] | 2000 | 0 | 0 | 1.000 | 0.000 | 2b | 0.935 (0.919, 0.948) | 0.959 (0.920, 0.999) | pass |  |
+| ltmle_re_lnorm1_J30 | ate_regimen[always vs never] | 2000 | 0 | 0 | 1.000 | 0.000 | 2b FAIL | 0.912 (0.895, 0.928) | 0.863 (0.827, 0.904) |  |  |
+| ltmle_re_lnorm1_J30 | ey_regimen[always] | 2000 | 0 | 0 | 1.000 | 0.000 | 2b FAIL | 0.908 (0.891, 0.924) | 0.844 (0.800, 0.888) |  |  |
+| ltmle_re_lnorm1_J30 | ey_regimen[never] | 2000 | 0 | 0 | 1.000 | 0.000 | 2b FAIL | 0.897 (0.879, 0.914) | 0.822 (0.782, 0.868) |  |  |
+| ltmle_iid_ltmle5 | ate_regimen[always vs never] | 4000 | 0 | 0 | 1.000 | 0.000 | 2a | 0.960 (0.951, 0.968) | 0.992 (0.962, 1.024) | calibrated |  |
+| ltmle_iid_ltmle5 | ey_regimen[always] | 4000 | 0 | 0 | 0.000 | 0.000 | not supported |  |  |  | 4000, 0.962, 2.85 |
+| ltmle_iid_ltmle5 | ey_regimen[never] | 4000 | 0 | 0 | 0.000 | 0.000 | not supported |  |  |  | 4000, 0.960, 2.87 |
+| ltmle_re+_ltmle5 | ate_regimen[always vs never] | 4000 | 0 | 36 | 1.000 | 0.000 | 2a FAIL | 0.912 (0.900, 0.924) | 0.952 (0.923, 0.985) | red |  |
+| ltmle_re+_ltmle5 | ey_regimen[always] | 4000 | 0 | 36 | 0.000 | 0.000 | not supported |  |  |  | 4000, 0.899, 3.09 |
+| ltmle_re+_ltmle5 | ey_regimen[never] | 4000 | 0 | 0 | 0.000 | 0.000 | not supported |  |  |  | 4000, 0.907, 3.01 |
+| jk1_iid_psu_giant0.5 | ate | 2000 | 0 | 0 | 1.000 | 0.000 | 2b FAIL | 0.886 (0.867, 0.904) | 0.863 (0.827, 0.903) |  |  |
+| jk1_iid_psu_giant0.5 | ey1 | 2000 | 0 | 0 | 1.000 | 0.000 | 2b FAIL | 0.893 (0.875, 0.911) | 0.878 (0.843, 0.915) |  |  |
+| jk1_iid_psu_giant0.5 | ey0 | 2000 | 0 | 0 | 1.000 | 0.000 | 2b FAIL | 0.885 (0.866, 0.903) | 0.859 (0.823, 0.900) |  |  |
+| jk1_iid_lnorm1_J60 | ate | 2000 | 0 | 0 | 1.000 | 0.000 | 2b | 0.944 (0.929, 0.956) | 0.985 (0.944, 1.028) | pass |  |
+| jk1_iid_lnorm1_J60 | ey1 | 2000 | 0 | 0 | 1.000 | 0.000 | 2b | 0.934 (0.919, 0.948) | 0.974 (0.931, 1.019) | pass |  |
+| jk1_iid_lnorm1_J60 | ey0 | 2000 | 0 | 0 | 1.000 | 0.000 | 2b | 0.944 (0.929, 0.956) | 1.000 (0.956, 1.046) | pass |  |
+pool (D-d): pool empty
+
+Tw and the lead's coverage by Tw's outcome (supported replicates), with candidate 6 (no gate) on the same split:
+| cell | estimand | Tw rejects (0.001) | (0.01) | lead: n, coverage where Tw rejects | where it does not | no gate: where Tw rejects | where it does not |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| iid_giant0.1 | ate | 0.001 | 0.009 | 3, 1.000 | 3997, 0.955 | 3, 1.000 | 3997, 0.955 |
+| iid_giant0.1 | ey1 | 0.001 | 0.009 | 2, 1.000 | 3998, 0.948 | 2, 1.000 | 3998, 0.948 |
+| iid_giant0.1 | ey0 | 0.000 | 0.007 | 1, 1.000 | 3999, 0.953 | 1, 1.000 | 3999, 0.953 |
+| iid_giant0.3 | ate | 0.001 | 0.013 | 3, 1.000 | 3997, 0.968 | 3, 1.000 | 3997, 0.968 |
+| iid_giant0.3 | ey1 | 0.001 | 0.009 | 0,  | 0,  | 0,  | 0,  |
+| iid_giant0.3 | ey0 | 0.001 | 0.010 | 0,  | 0,  | 0,  | 0,  |
+| iid_giant0.5 | ate | 0.001 | 0.008 | 0,  | 0,  | 0,  | 0,  |
+| iid_giant0.5 | ey1 | 0.001 | 0.011 | 0,  | 0,  | 0,  | 0,  |
+| iid_giant0.5 | ey0 | 0.002 | 0.013 | 0,  | 0,  | 0,  | 0,  |
+| iid_giant0.7 | ate | 0.001 | 0.012 | 0,  | 0,  | 0,  | 0,  |
+| iid_giant0.7 | ey1 | 0.001 | 0.011 | 0,  | 0,  | 0,  | 0,  |
+| iid_giant0.7 | ey0 | 0.001 | 0.011 | 0,  | 0,  | 0,  | 0,  |
+| iid_fewlarge | ate | 0.004 | 0.018 | 14, 1.000 | 3986, 0.969 | 14, 1.000 | 3986, 0.969 |
+| iid_fewlarge | ey1 | 0.004 | 0.016 | 0,  | 0,  | 0,  | 0,  |
+| iid_fewlarge | ey0 | 0.003 | 0.017 | 0,  | 0,  | 0,  | 0,  |
+| iid_tenlarge | ate | 0.003 | 0.014 | 10, 1.000 | 3990, 0.954 | 10, 1.000 | 3990, 0.954 |
+| iid_tenlarge | ey1 | 0.003 | 0.012 | 11, 1.000 | 3989, 0.955 | 11, 1.000 | 3989, 0.955 |
+| iid_tenlarge | ey0 | 0.001 | 0.011 | 5, 1.000 | 3995, 0.956 | 5, 1.000 | 3995, 0.956 |
+| iid_equal100 | ate | 0.000 | 0.005 | 1, 1.000 | 3999, 0.946 | 1, 1.000 | 3999, 0.946 |
+| iid_equal100 | ey1 | 0.000 | 0.003 | 1, 1.000 | 3999, 0.948 | 1, 1.000 | 3999, 0.948 |
+| iid_equal100 | ey0 | 0.000 | 0.003 | 0,  | 4000, 0.946 | 0,  | 4000, 0.946 |
+| iid_equal201 | ate | 0.000 | 0.002 | 0,  | 4000, 0.947 | 0,  | 4000, 0.947 |
+| iid_equal201 | ey1 | 0.000 | 0.002 | 0,  | 4000, 0.952 | 0,  | 4000, 0.952 |
+| iid_equal201 | ey0 | 0.000 | 0.000 | 0,  | 4000, 0.949 | 0,  | 4000, 0.949 |
+| iid_slack10 | ate | 0.002 | 0.010 | 9, 1.000 | 3989, 0.956 | 9, 1.000 | 3989, 0.956 |
+| iid_slack10 | ey1 | 0.002 | 0.011 | 0,  | 0,  | 0,  | 0,  |
+| iid_slack10 | ey0 | 0.002 | 0.014 | 0,  | 0,  | 0,  | 0,  |
+| iid_floor9 | ate | 0.000 | 0.003 | 0,  | 4000, 0.961 | 0,  | 4000, 0.961 |
+| iid_floor10 | ate | 0.001 | 0.004 | 2, 1.000 | 3997, 0.965 | 2, 1.000 | 3997, 0.965 |
+| iid_geom_J20 | ate | 0.002 | 0.013 | 4, 1.000 | 1821, 0.958 | 4, 1.000 | 1821, 0.958 |
+| iid_geom_J20 | ey1 | 0.002 | 0.017 | 0,  | 30, 0.967 | 0,  | 30, 0.967 |
+| iid_geom_J20 | ey0 | 0.003 | 0.014 | 0,  | 30, 0.967 | 0,  | 30, 0.967 |
+| iid_geom_J50 | ate | 0.002 | 0.012 | 3, 1.000 | 1997, 0.952 | 3, 1.000 | 1997, 0.952 |
+| iid_geom_J50 | ey1 | 0.001 | 0.009 | 1, 1.000 | 1998, 0.952 | 1, 1.000 | 1998, 0.952 |
+| iid_geom_J50 | ey0 | 0.002 | 0.009 | 4, 1.000 | 1995, 0.953 | 4, 1.000 | 1995, 0.953 |
+| iid_lnorm1_J20 | ate | 0.003 | 0.016 | 3, 1.000 | 1459, 0.951 | 3, 1.000 | 1459, 0.951 |
+| iid_lnorm1_J20 | ey1 | 0.001 | 0.017 | 0,  | 57, 0.895 | 0,  | 57, 0.895 |
+| iid_lnorm1_J20 | ey0 | 0.005 | 0.016 | 0,  | 57, 0.930 | 0,  | 57, 0.930 |
+| iid_lnorm1_J30 | ate | 0.002 | 0.016 | 3, 1.000 | 1859, 0.970 | 3, 1.000 | 1859, 0.970 |
+| iid_lnorm1_J30 | ey1 | 0.004 | 0.020 | 2, 1.000 | 1001, 0.968 | 2, 1.000 | 1001, 0.968 |
+| iid_lnorm1_J30 | ey0 | 0.004 | 0.017 | 3, 1.000 | 1000, 0.960 | 3, 1.000 | 1000, 0.960 |
+| iid_lnorm1_J50 | ate | 0.003 | 0.015 | 5, 1.000 | 1970, 0.963 | 5, 1.000 | 1970, 0.963 |
+| iid_lnorm1_J50 | ey1 | 0.002 | 0.012 | 3, 1.000 | 1833, 0.954 | 3, 1.000 | 1833, 0.954 |
+| iid_lnorm1_J50 | ey0 | 0.002 | 0.015 | 4, 1.000 | 1832, 0.955 | 4, 1.000 | 1832, 0.955 |
+| iid_lnorm1.5_J50 | ate | 0.004 | 0.015 | 5, 1.000 | 1524, 0.959 | 5, 1.000 | 1524, 0.959 |
+| iid_lnorm1.5_J50 | ey1 | 0.003 | 0.013 | 1, 1.000 | 660, 0.955 | 1, 1.000 | 660, 0.955 |
+| iid_lnorm1.5_J50 | ey0 | 0.005 | 0.018 | 2, 1.000 | 659, 0.950 | 2, 1.000 | 659, 0.950 |
+| iid_pois20_J100 | ate | 0.001 | 0.005 | 1, 0.000 | 1999, 0.950 | 1, 0.000 | 1999, 0.950 |
+| iid_pois20_J100 | ey1 | 0.001 | 0.003 | 1, 1.000 | 1999, 0.940 | 1, 1.000 | 1999, 0.940 |
+| iid_pois20_J100 | ey0 | 0.001 | 0.004 | 1, 1.000 | 1999, 0.950 | 1, 1.000 | 1999, 0.950 |
+| iid_unif2_18_J10 | ate | 0.002 | 0.004 | 1, 1.000 | 589, 0.964 | 1, 1.000 | 589, 0.964 |
+| iid_mix6 | ate | 0.000 | 0.000 | 0,  | 3993, 0.946 | 0,  | 3993, 0.946 |
+| iid_mix6 | ey1 | 0.000 | 0.000 | 0,  | 3, 1.000 | 0,  | 3, 1.000 |
+| iid_mix6 | ey0 | 0.001 | 0.007 | 0,  | 3, 1.000 | 0,  | 3, 1.000 |
+| iid_mix6 | att | 0.000 | 0.003 | 0,  | 3, 1.000 | 0,  | 3, 1.000 |
+| iid_mix30 | ate | 0.000 | 0.000 | 0,  | 4000, 0.918 | 0,  | 4000, 0.918 |
+| iid_mix30 | ey1 | 0.000 | 0.000 | 0,  | 4000, 0.910 | 0,  | 4000, 0.910 |
+| iid_mix30 | ey0 | 0.000 | 0.001 | 0,  | 4000, 0.950 | 0,  | 4000, 0.950 |
+| iid_mix30 | att | 0.000 | 0.000 | 0,  | 4000, 0.939 | 0,  | 4000, 0.939 |
+| re_giant0.3 | ate | 0.001 | 0.014 | 5, 1.000 | 3995, 0.967 | 5, 1.000 | 3995, 0.967 |
+| re_giant0.3 | ey1 | 0.468 | 0.576 | 0,  | 0,  | 0,  | 0,  |
+| re_giant0.3 | ey0 | 0.466 | 0.573 | 0,  | 0,  | 0,  | 0,  |
+| re_giant0.5 | ey1 | 0.486 | 0.592 | 0,  | 0,  | 0,  | 0,  |
+| re_giant0.5 | ey0 | 0.498 | 0.593 | 0,  | 0,  | 0,  | 0,  |
+| re_fewlarge | ate | 0.006 | 0.025 | 24, 1.000 | 3976, 0.967 | 24, 1.000 | 3976, 0.967 |
+| re_fewlarge | ey1 | 0.851 | 0.906 | 0,  | 0,  | 0,  | 0,  |
+| re_fewlarge | ey0 | 0.859 | 0.911 | 0,  | 0,  | 0,  | 0,  |
+| re_tenlarge | ate | 0.003 | 0.015 | 10, 1.000 | 3990, 0.955 | 10, 1.000 | 3990, 0.955 |
+| re_tenlarge | ey1 | 0.896 | 0.950 | 3586, 0.964 | 414, 0.877 | 3586, 0.956 | 414, 0.877 |
+| re_tenlarge | ey0 | 0.896 | 0.957 | 3585, 0.963 | 415, 0.904 | 3585, 0.952 | 415, 0.904 |
+| re_equal100 | ate | 0.001 | 0.006 | 3, 1.000 | 3997, 0.955 | 3, 1.000 | 3997, 0.955 |
+| re_equal100 | ey1 | 0.750 | 0.916 | 3002, 0.955 | 998, 0.928 | 3002, 0.955 | 998, 0.928 |
+| re_equal100 | ey0 | 0.775 | 0.933 | 3101, 0.953 | 899, 0.939 | 3101, 0.953 | 899, 0.939 |
+| re_lnorm1_J30 | ate | 0.004 | 0.021 | 58, 1.000 | 14817, 0.957 | 58, 1.000 | 14817, 0.957 |
+| re_lnorm1_J30 | ey1 | 0.931 | 0.970 | 7644, 0.970 | 356, 0.806 | 7644, 0.953 | 356, 0.806 |
+| re_lnorm1_J30 | ey0 | 0.930 | 0.970 | 7660, 0.971 | 340, 0.791 | 7660, 0.951 | 340, 0.791 |
+| re_geom_J50 | ate | 0.005 | 0.021 | 11, 1.000 | 1989, 0.959 | 11, 1.000 | 1989, 0.959 |
+| re_geom_J50 | ey1 | 0.947 | 0.981 | 1894, 0.961 | 106, 0.887 | 1894, 0.949 | 106, 0.887 |
+| re_geom_J50 | ey0 | 0.943 | 0.980 | 1886, 0.967 | 114, 0.851 | 1886, 0.955 | 114, 0.851 |
+| re+_fewlarge | ate | 0.999 | 0.999 | 11987, 0.986 | 13, 0.615 | 11987, 0.912 | 13, 0.615 |
+| re+_fewlarge | ey1 | 1.000 | 1.000 | 0,  | 0,  | 0,  | 0,  |
+| re+_fewlarge | ey0 | 0.993 | 0.996 | 0,  | 0,  | 0,  | 0,  |
+| re+_giant0.3 | ate | 0.815 | 0.856 | 3261, 1.000 | 739, 0.957 | 3261, 1.000 | 739, 0.957 |
+| re+_giant0.3 | ey1 | 0.868 | 0.896 | 0,  | 0,  | 0,  | 0,  |
+| re+_giant0.3 | ey0 | 0.741 | 0.797 | 0,  | 0,  | 0,  | 0,  |
+| re+_equal100 | ate | 1.000 | 1.000 | 4000, 0.949 | 0,  | 4000, 0.949 | 0,  |
+| re+_equal100 | ey1 | 1.000 | 1.000 | 4000, 0.948 | 0,  | 4000, 0.948 | 0,  |
+| re+_equal100 | ey0 | 0.998 | 0.999 | 3992, 0.945 | 8, 0.875 | 3992, 0.945 | 8, 0.875 |
+| ct_equal100 | ate | 0.804 | 0.873 | 3217, 0.952 | 783, 0.936 | 3217, 0.952 | 783, 0.936 |
+| ct_equal100 | ey1 | 0.762 | 0.858 | 3050, 0.950 | 950, 0.919 | 3050, 0.950 | 950, 0.919 |
+| ct_equal100 | ey0 | 0.770 | 0.858 | 3081, 0.946 | 919, 0.922 | 3081, 0.946 | 919, 0.922 |
+| ct_equal100 | att | 0.652 | 0.772 | 2609, 0.944 | 1391, 0.925 | 2609, 0.944 | 1391, 0.925 |
+| ct_equal40 | ate | 0.751 | 0.811 | 3003, 0.970 | 995, 0.927 | 3003, 0.970 | 995, 0.927 |
+| ct_equal40 | ey1 | 0.778 | 0.843 | 2856, 0.958 | 800, 0.896 | 2856, 0.958 | 800, 0.896 |
+| ct_equal40 | ey0 | 0.780 | 0.838 | 2864, 0.964 | 792, 0.914 | 2864, 0.964 | 792, 0.914 |
+| ct_equal40 | att | 0.710 | 0.782 | 2605, 0.954 | 1051, 0.920 | 2605, 0.954 | 1051, 0.920 |
+| ct_fewlarge | ate | 0.456 | 0.564 | 0,  | 0,  | 0,  | 0,  |
+| ct_fewlarge | ey1 | 0.532 | 0.606 | 0,  | 0,  | 0,  | 0,  |
+| ct_fewlarge | ey0 | 0.525 | 0.606 | 0,  | 0,  | 0,  | 0,  |
+| ct_fewlarge | att | 0.473 | 0.562 | 0,  | 0,  | 0,  | 0,  |
+| ct_lnorm1_J30 | ate | 0.544 | 0.620 | 244, 0.984 | 165, 0.945 | 244, 0.980 | 165, 0.945 |
+| ct_lnorm1_J30 | ey1 | 0.629 | 0.700 | 0,  | 0,  | 0,  | 0,  |
+| ct_lnorm1_J30 | ey0 | 0.656 | 0.720 | 0,  | 0,  | 0,  | 0,  |
+| ct_lnorm1_J30 | att | 0.594 | 0.667 | 0,  | 0,  | 0,  | 0,  |
+| ct_geom_J50 | ate | 0.667 | 0.737 | 5021, 0.974 | 2441, 0.942 | 5021, 0.972 | 2441, 0.942 |
+| ct_geom_J50 | ey1 | 0.716 | 0.784 | 370, 0.957 | 133, 0.865 | 370, 0.957 | 133, 0.865 |
+| ct_geom_J50 | ey0 | 0.714 | 0.781 | 366, 0.956 | 137, 0.920 | 366, 0.956 | 137, 0.920 |
+| ct_geom_J50 | att | 0.647 | 0.720 | 331, 0.967 | 172, 0.924 | 331, 0.967 | 172, 0.924 |
+| ct+_fewlarge | ate | 0.747 | 0.824 | 0,  | 0,  | 0,  | 0,  |
+| ct+_fewlarge | ey1 | 0.723 | 0.800 | 0,  | 0,  | 0,  | 0,  |
+| ct+_fewlarge | ey0 | 0.711 | 0.786 | 0,  | 0,  | 0,  | 0,  |
+| ct+_fewlarge | att | 0.735 | 0.805 | 0,  | 0,  | 0,  | 0,  |
+| ct+_giant0.3 | ate | 0.655 | 0.738 | 0,  | 0,  | 0,  | 0,  |
+| ct+_giant0.3 | ey1 | 0.482 | 0.560 | 0,  | 0,  | 0,  | 0,  |
+| ct+_giant0.3 | ey0 | 0.441 | 0.514 | 0,  | 0,  | 0,  | 0,  |
+| ct+_giant0.3 | att | 0.662 | 0.742 | 0,  | 0,  | 0,  | 0,  |
+| ct+_lnorm1_J30 | ate | 0.722 | 0.776 | 488, 0.965 | 130, 0.946 | 488, 0.963 | 130, 0.946 |
+| ct+_lnorm1_J30 | ey1 | 0.787 | 0.833 | 0,  | 0,  | 0,  | 0,  |
+| ct+_lnorm1_J30 | ey0 | 0.784 | 0.824 | 0,  | 0,  | 0,  | 0,  |
+| ct+_lnorm1_J30 | att | 0.763 | 0.809 | 0,  | 0,  | 0,  | 0,  |
+| cv_equal100 | ate | 0.000 | 0.001 | 0,  | 4000, 0.949 | 0,  | 4000, 0.949 |
+| cv_equal100 | ey1 | 0.029 | 0.124 | 118, 0.932 | 3882, 0.946 | 118, 0.932 | 3882, 0.946 |
+| cv_equal100 | ey0 | 0.033 | 0.115 | 131, 0.924 | 3869, 0.958 | 131, 0.924 | 3869, 0.958 |
+| cv_fewlarge | ate | 0.003 | 0.014 | 10, 1.000 | 3258, 0.973 | 10, 1.000 | 3258, 0.973 |
+| cv_fewlarge | ey1 | 0.402 | 0.546 | 0,  | 0,  | 0,  | 0,  |
+| cv_fewlarge | ey0 | 0.404 | 0.551 | 0,  | 0,  | 0,  | 0,  |
+| cvp_equal12x15 | ate | 0.001 | 0.004 | 2, 1.000 | 1977, 0.958 | 2, 1.000 | 1977, 0.958 |
+| cvp_equal12x15 | ey0 | 0.001 | 0.002 | 0,  | 0,  | 0,  | 0,  |
+| ctk4_equal40 | ate | 0.384 | 0.492 | 0,  | 0,  | 0,  | 0,  |
+| ctk4_equal40 | ey1 | 0.373 | 0.481 | 0,  | 0,  | 0,  | 0,  |
+| ctk4_equal40 | ey0 | 0.989 | 0.990 | 0,  | 0,  | 0,  | 0,  |
+| ctk4_equal40 | att | 0.658 | 0.782 | 0,  | 0,  | 0,  | 0,  |
+| ctk6_equal40 | ate | 0.558 | 0.661 | 0,  | 0,  | 0,  | 0,  |
+| ctk6_equal40 | ey1 | 0.529 | 0.637 | 0,  | 0,  | 0,  | 0,  |
+| ctk6_equal40 | ey0 | 0.992 | 0.994 | 0,  | 0,  | 0,  | 0,  |
+| ctk6_equal40 | att | 0.865 | 0.941 | 0,  | 0,  | 0,  | 0,  |
+| ctk20_equal40 | ate | 0.983 | 0.988 | 3931, 0.971 | 69, 0.986 | 3931, 0.971 | 69, 0.986 |
+| ctk20_equal40 | ey1 | 0.975 | 0.986 | 3898, 0.963 | 102, 0.902 | 3898, 0.963 | 102, 0.902 |
+| ctk20_equal40 | ey0 | 0.977 | 0.989 | 3909, 0.966 | 91, 0.923 | 3909, 0.966 | 91, 0.923 |
+| ctk20_equal40 | att | 0.964 | 0.975 | 3856, 0.971 | 144, 0.979 | 3856, 0.971 | 144, 0.979 |
+| ctk6_equal100 | ate | 0.205 | 0.357 | 0,  | 0,  | 0,  | 0,  |
+| ctk6_equal100 | ey1 | 0.200 | 0.352 | 0,  | 0,  | 0,  | 0,  |
+| ctk6_equal100 | ey0 | 1.000 | 1.000 | 0,  | 0,  | 0,  | 0,  |
+| ctk6_equal100 | att | 0.305 | 0.519 | 0,  | 0,  | 0,  | 0,  |
+| ctk36_equal40 | ate | 0.359 | 0.475 | 0,  | 0,  | 0,  | 0,  |
+| ctk36_equal40 | ey1 | 0.984 | 0.987 | 0,  | 0,  | 0,  | 0,  |
+| ctk36_equal40 | ey0 | 0.347 | 0.468 | 0,  | 0,  | 0,  | 0,  |
+| ctk36_equal40 | att | 0.391 | 0.523 | 0,  | 0,  | 0,  | 0,  |
+| ctk12_equal40 | ate | 0.909 | 0.936 | 3635, 0.982 | 365, 0.959 | 3635, 0.982 | 365, 0.959 |
+| ctk12_equal40 | ey1 | 0.849 | 0.908 | 0,  | 0,  | 0,  | 0,  |
+| ctk12_equal40 | ey0 | 0.994 | 0.996 | 0,  | 0,  | 0,  | 0,  |
+| ctk12_equal40 | att | 0.975 | 0.986 | 0,  | 0,  | 0,  | 0,  |
+| iid_w10_equal100 | ate | 0.005 | 0.024 | 0,  | 0,  | 0,  | 0,  |
+| iid_w10_equal100 | ey1 | 0.003 | 0.019 | 0,  | 0,  | 0,  | 0,  |
+| iid_w10_equal100 | ey0 | 0.005 | 0.015 | 0,  | 0,  | 0,  | 0,  |
+| iid_invN_lnorm1.5_J50 | ate | 0.000 | 0.001 | 0,  | 2000, 0.963 | 0,  | 2000, 0.963 |
+| iid_invN_lnorm1.5_J50 | ey1 | 0.000 | 0.000 | 0,  | 1610, 0.957 | 0,  | 1610, 0.957 |
+| iid_invN_lnorm1.5_J50 | ey0 | 0.000 | 0.000 | 0,  | 1610, 0.959 | 0,  | 1610, 0.959 |
+| re_w10_equal100 | ate | 0.004 | 0.015 | 0,  | 0,  | 0,  | 0,  |
+| re_w10_equal100 | ey1 | 0.045 | 0.135 | 0,  | 0,  | 0,  | 0,  |
+| re_w10_equal100 | ey0 | 0.057 | 0.137 | 0,  | 0,  | 0,  | 0,  |
+| iid_attc_giant0.3 | att | 0.002 | 0.014 | 0,  | 0,  | 0,  | 0,  |
+| ltmle_iid_giant0.5 | ate_regimen[always vs never] | 0.001 | 0.009 | 0,  | 0,  | 0,  | 0,  |
+| ltmle_re_giant0.5 | ate_regimen[always vs never] | 0.519 | 0.574 | 0,  | 0,  | 0,  | 0,  |
+| ltmle_re_giant0.5 | ey_regimen[always] | 0.679 | 0.850 | 0,  | 0,  | 0,  | 0,  |
+| ltmle_re_giant0.5 | ey_regimen[never] | 0.780 | 0.913 | 0,  | 0,  | 0,  | 0,  |
+| ltmle_iid_lnorm1_J30 | ate_regimen[always vs never] | 0.004 | 0.017 | 7, 1.000 | 1915, 0.957 | 7, 1.000 | 1915, 0.957 |
+| ltmle_iid_lnorm1_J30 | ey_regimen[always] | 0.003 | 0.011 | 6, 1.000 | 1857, 0.963 | 6, 1.000 | 1857, 0.963 |
+| ltmle_iid_lnorm1_J30 | ey_regimen[never] | 0.002 | 0.018 | 4, 1.000 | 1859, 0.955 | 4, 1.000 | 1859, 0.955 |
+| ltmle_re_lnorm1_J30 | ate_regimen[always vs never] | 0.915 | 0.964 | 1776, 0.977 | 154, 0.831 | 1776, 0.953 | 154, 0.831 |
+| ltmle_re_lnorm1_J30 | ey_regimen[always] | 0.945 | 0.980 | 1775, 0.977 | 102, 0.588 | 1775, 0.955 | 102, 0.588 |
+| ltmle_re_lnorm1_J30 | ey_regimen[never] | 0.986 | 0.994 | 1856, 0.964 | 21, 0.333 | 1856, 0.933 | 21, 0.333 |
+| ltmle_iid_ltmle5 | ate_regimen[always vs never] | 0.004 | 0.015 | 15, 1.000 | 3985, 0.971 | 15, 1.000 | 3985, 0.971 |
+| ltmle_iid_ltmle5 | ey_regimen[always] | 0.003 | 0.014 | 0,  | 0,  | 0,  | 0,  |
+| ltmle_iid_ltmle5 | ey_regimen[never] | 0.003 | 0.016 | 0,  | 0,  | 0,  | 0,  |
+| ltmle_re+_ltmle5 | ate_regimen[always vs never] | 0.993 | 0.995 | 3972, 0.956 | 28, 0.000 | 3972, 0.931 | 28, 0.000 |
+| ltmle_re+_ltmle5 | ey_regimen[always] | 0.971 | 0.975 | 0,  | 0,  | 0,  | 0,  |
+| ltmle_re+_ltmle5 | ey_regimen[never] | 0.985 | 0.989 | 0,  | 0,  | 0,  | 0,  |
+
+lead/W's relabelled replicates (supported under the lead, withheld under lead/W):
+| cell | estimand | share relabelled | their coverage under the lead | their half-width (MC SD) | lead/W supported share, coverage |
+| --- | --- | --- | --- | --- | --- |
+| iid_giant0.1 | ey0 | 0.000 | 1.000 | 17.08 | 1.000, 0.953 |
+| iid_giant0.3 | ate | 0.000 | 1.000 | 34.41 | 1.000, 0.968 |
+| re_giant0.3 | ate | 0.001 | 1.000 | 29.35 | 0.999, 0.967 |
+| re+_giant0.3 | ate | 0.796 | 1.000 | 13.28 | 0.204, 0.961 |
+
+ATT readings (D-b), reported under X151-F4: the lead's label and interval, and the stored library label
+| cell | lead supported | coverage supported | coverage all (plug-in where not supported) | half-width supported | library label experimental |
+| --- | --- | --- | --- | --- | --- |
+| iid_mix6 | 0.001 | 1.000 | 0.837 | 1.10 | 1.000 |
+| iid_mix30 | 1.000 | 0.939 | 0.939 | 1.94 | 1.000 |
+| ct_equal100 | 1.000 | 0.937 | 0.937 | 1.87 | 1.000 |
+| ct_equal40 | 0.914 | 0.944 | 0.946 | 1.95 | 1.000 |
+| ct_fewlarge | 0.000 |  | 0.992 |  | 1.000 |
+| ct_lnorm1_J30 | 0.000 |  | 0.934 |  | 1.000 |
+| ct_geom_J50 | 0.063 | 0.952 | 0.956 | 1.81 | 1.000 |
+| ct+_fewlarge | 0.000 |  | 0.990 |  | 1.000 |
+| ct+_giant0.3 | 0.000 |  | 0.999 |  | 1.000 |
+| ct+_lnorm1_J30 | 0.000 |  | 0.940 |  | 1.000 |
+| ctk4_equal40 | 0.000 |  | 0.995 |  | 1.000 |
+| ctk6_equal40 | 0.000 |  | 0.981 |  | 1.000 |
+| ctk20_equal40 | 1.000 | 0.972 | 0.972 | 2.24 | 1.000 |
+| ctk6_equal100 | 0.000 |  | 0.980 |  | 1.000 |
+| ctk36_equal40 | 0.000 |  | 0.984 |  | 1.000 |
+| ctk12_equal40 | 0.000 |  | 0.972 |  | 1.000 |
+| iid_attc_giant0.3 | 0.000 |  | 0.000 |  | 1.000 |
+
+G4 mutations at their witnesses (not gating; plan section 8 recomputes its powers from these):
+  raw J for K @ ctk4_equal40/ate: supported 1.000 (2000); G1 over all: cov 0.890 (0.871, 0.908), SE ratio 1.669 (1.565, 1.788); fires: yes: SE ratio lower end > 1.07 (too wide); coverage lower end < 0.92; coverage upper end < 0.935
+  total for arm mass (K0 for Ktest) @ ctk4_equal40/ate: supported 1.000 (2000); G1 over all: cov 0.890 (0.871, 0.908), SE ratio 1.669 (1.565, 1.788); fires: yes: SE ratio lower end > 1.07 (too wide); coverage lower end < 0.92; coverage upper end < 0.935
+  V0 for V3 @ re+_fewlarge/ate: supported 1.000 (12000); G1 over all: cov 0.972 (0.968, 0.976), SE ratio 0.902 (0.887, 0.918); fires: yes: SE ratio lower end < 0.93 (too narrow)
+  the df gate removed @ re+_fewlarge/ate: supported 1.000 (12000); G1 over all: cov 0.912 (0.905, 0.918), SE ratio 1.046 (1.028, 1.065); fires: yes: coverage lower end < 0.92; coverage upper end < 0.935
+  Krho_ik - 1 for Krho_ik - 2 @ ltmle_re+_ltmle5/ate_regimen[always vs never]: supported 1.000 (4000); G1 over all: cov 0.924 (0.913, 0.934), SE ratio 0.994 (0.963, 1.028); fires: yes: coverage lower end < 0.92; coverage upper end < 0.935
+  the label reads Tw (F3) @ re_lnorm1_J30/ey1: supported 0.032 (513); over supported: cov 0.850 (0.805, 0.888), SE ratio 0.759 (0.708, 0.823); fires: yes: coverage upper end < 0.935; SE ratio lower end < 0.93 (too narrow); coverage lower end < 0.92
+  the label reads Tw (F3) @ re_lnorm1_J30/ey0: supported 0.030 (486); over supported: cov 0.840 (0.792, 0.880), SE ratio 0.751 (0.696, 0.822); fires: yes: coverage upper end < 0.935; SE ratio lower end < 0.93 (too narrow); coverage lower end < 0.92
+  no condition @ ltmle_iid_giant0.5/ate_regimen[always vs never]: supported 0.939 (1878); G1 over supported: cov 1.000 (0.997, 1.000), SE ratio 1.205 (1.149, 1.267); fires: yes: SE ratio lower end > 1.07 (too wide)
+  sum w for sum w^2 (unit witness only) @ iid_w10_equal100/ate: supported 0.999 (1997); G1 over all: cov 0.940 (0.925, 0.953), SE ratio 0.972 (0.940, 1.007); fires: NO
