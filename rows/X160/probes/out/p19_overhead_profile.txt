@@ -1,0 +1,45 @@
+plan wall 0.7s; 400 fits
+m=20: wall 15.0s, sklearn fit+predict_proba 10.2s, rest 4.9s
+   15.0s  cleverly/exposure_ranking.py:1035 rank_exposures
+   13.5s  cleverly/_warnings.py:383 wrapper
+   13.5s  cleverly/learners/_keeping.py:255 fit
+   13.5s  cleverly/learners/_threads.py:465 carried
+   13.5s  cleverly/estimators/tmle.py:2337 fit
+   13.5s  cleverly/estimators/tmle.py:2554 _fit_prepared
+   13.5s  cleverly/estimators/tmle.py:4425 _fit_single
+   12.1s  cleverly/estimators/tmle.py:7258 _nuisances
+   12.1s  cleverly/estimators/tmle.py:6931 _fit_nuisances
+   12.1s  cleverly/estimators/_nuisance.py:2620 fit_nuisances
+   12.1s  cleverly/estimators/_nuisance.py:1331 cross_fit_companion
+   12.0s  cleverly/utils/parallel.py:132 map_parallel
+   12.0s  cleverly/_warnings.py:224 run_recorded
+   12.0s  cleverly/estimators/_nuisance.py:1522 run_fold
+   10.8s  cleverly/estimators/_nuisance.py:1438 fit
+   10.8s  cleverly/estimators/_nuisance.py:1718 fit_on_rows
+    9.9s  cleverly/learners/_fitting.py:608 fit_learner
+    9.7s  /home/user/cleverly-beta-plans/rows/X160/probes/p19_overhead_profile.py:35 fit
+    9.7s  /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/sklearn/base.py:1381 wrapper
+    9.5s  /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1332 fit
+    8.5s  /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:219 _logistic_regression_path
+    8.0s  /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/scipy/optimize/_minimize.py:54 minimize
+    8.0s  /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/scipy/optimize/_lbfgsb_py.py:272 _minimize_lbfgsb
+    7.5s  /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/scipy/optimize/_differentiable_functions.py:360 _update_fun
+    7.5s  /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/scipy/optimize/_optimize.py:71 _compute_if_needed
+    7.5s  /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/scipy/_lib/_util.py:541 __call__
+    7.5s  /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/scipy/optimize/_optimize.py:78 __call__
+    7.4s  /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/sklearn/linear_model/_linear_loss.py:291 loss_gradient
+    7.3s  /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/scipy/optimize/_differentiable_functions.py:409 fun_and_grad
+    2.6s  /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/sklearn/_loss/loss.py:224 loss_gradient
+-- top self time
+    2.6s  sklearn/_loss/loss.py:224 loss_gradient
+    2.1s  sklearn/linear_model/_linear_loss.py:291 loss_gradient
+    2.0s  sklearn/linear_model/_linear_loss.py:186 weight_intercept_raw
+    0.9s  cleverly/data/causal_data.py:344 _gather
+    0.5s  ~:0 <method 'reduce' of 'numpy.ufunc' objects>
+    0.4s  ~:0 <method 'update' of '_blake2.blake2b' objects>
+    0.4s  cleverly/estimators/_nuisance.py:1681 _design_rows
+    0.3s  ~:0 <built-in method numpy._core._multiarray_umath._unique_hash>
+    0.2s  ~:0 <built-in method builtins.isinstance>
+    0.1s  cleverly/inference/influence.py:960 curve_acceleration
+    0.1s  cleverly/_support.py:486 axes
+    0.1s  /root/.local/share/uv/python/cpython-3.13.14-linux-x86_64-gnu/lib/python3.13/inspect.py:2396 _signature_from_function
