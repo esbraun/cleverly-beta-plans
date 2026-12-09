@@ -228,3 +228,39 @@ estimate and is labelled as one.
 Part A gives X163-F10 and its witnesses (X157, X168; X159 and X179 once their routes are
 checked) a stated cost before running, with cheaper options named. Under plan section 4 each
 then becomes information for Eric. TRACKER fix-table entry 9f closes when part A merges.
+
+## Deviations at implementation (2026-12-09, for implementation review 3)
+
+Each is declared here before the PR, with its reason. None widens the CPU range or lowers a
+check.
+
+1. **Re-planning on raw arguments.** The check calls the engine's own `_planned_fits` on the
+   `fit` arguments, so the preflight runs twice (once in the plan step, once in the fit), rather
+   than reusing the fit's prepared data. It keeps every engine's fit code untouched; the cost is
+   inside the plan-step bound (item 7).
+2. **One width range per role.** Longitudinal and survival engines report their narrowest and
+   widest design per role, as planned; engines with one design report it as both ends.
+3. **Nominal inner sizes.** Where the inner folds are not drawn in the plan step, rows are
+   `y.size x (V-1)/V` per inner fit, as planned; no engine draws them for the plan.
+4. **A screened learner is priced at the full design width**, not its screen's columns: the
+   screen's columns are known only after it is fitted. This overstates, never understates.
+5. **`UnitGroupedLogisticCV` is priced as the lasso classifier** it wraps, rather than left
+   unpriced, so the classifier density-ratio route states a cost.
+6. **The best-case wall rule.** At `threads_per_fit=None` gradient boosting spreads over
+   min(cores, OpenMP threads x `n_jobs`), the forest and the lasso over the `n_jobs` fits at
+   once; with `threads_per_fit` set every member spreads over the cores. The OpenMP cap was
+   added after the point witness ran under `OMP_NUM_THREADS=1`. The warning still fires on the
+   point estimate's best-case wall time over 1 h.
+7. **Plan step bound.** p06 (100k x 100, 4 cores) times the plan step on all eight checked
+   engines: 0.06 to 1.9 s, except `BlipProjection` at 4.5 s (5x node designs and a per-cell
+   presence check). It meets the 1% bound (the fit is about 76 core-hours) but not the 2 s
+   bound. A gate would not help: the check must fire at exactly these sizes. Recorded as a miss
+   of the 2 s bound for that engine, not gated.
+8. **The stated wall time spans the CPU range.** The plan's "at best core-hours / cores, at
+   worst core-hours" was implemented first at the point estimate. The point witness (p04) used
+   1.11x the point CPU on one thread (inside 1.5x) and so ran 12% past a wall bound ending at
+   the point, which ignores the model's own error. The warning now states the wall time from
+   the CPU range's low end with every usable core busy to its high end on one thread, and the
+   witness wall check reads that bound. The CPU check (within 1.5x of the point) is unchanged.
+9. **Dose-response case at R1** uses `density_bins=10`: the default bins need 4.7 GiB, above
+   the fixed 4 GiB budget (X95). The cost statement does not depend on the bins.
