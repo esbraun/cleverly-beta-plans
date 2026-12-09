@@ -1,0 +1,454 @@
+line,section,first_cell,stated,tie
+19,How to read a refusal, `alternative` ,invalid_declaration,static_strong
+29,How to read a refusal, `invalid_declaration` ,invalid_declaration,legend
+30,How to read a refusal, `different_estimand` ,different_estimand,legend
+31,How to read a refusal, `implementation_gap` ,implementation_gap,legend
+32,How to read a refusal, `inference_gap` ,inference_gap,legend
+33,How to read a refusal, `api_redirection` ,api_redirection,legend
+73,How to read a refusal, [Not written yet](#not-written-yet) ,implementation_gap;inference_gap,legend
+76,How to read a refusal, [Replay-only unavailability](#replay-only-unavailability) ,invalid_declaration,legend
+80,How to read a refusal, [A different question](#a-different-question) ,different_estimand,legend
+99,Not written yet," missing-outcome `NaturalCourseMean`, PAR or PAF outside their two TMLE contracts ",implementation_gap;inference_gap;invalid_declaration,static_strong
+100,Not written yet, cross-fitted arm-indexed means and contrasts with missing outcomes outside the stacked CV-TMLE contract ,implementation_gap;inference_gap;invalid_declaration,open
+101,Not written yet," `ConditionalContrast` with no working model, a basis read off the sample, a cross-validated sieve size, a shi",api_redirection;different_estimand;implementation_gap;invalid_declaration,open
+102,Not written yet," a cross-fitted shift, incremental, regime, MSM, or controlled-direct-effect fit with missing outcomes (`delta",implementation_gap,static_strong
+103,Not written yet," a continuous-dose MSM with missing outcomes (`delta=`, or `PointTreatment(missingness=...)`) or with `interme",implementation_gap,runtime_tokens
+104,Not written yet," on `ContinuousLongitudinalTMLE`: a policy other than a static level or a deterministic rule, a treatment with",api_redirection;implementation_gap;inference_gap,message_shingles
+105,Not written yet," `DRTMLE` with cross-fitted missing outcomes at every `guard` including `guard=()`, `intermediate=`, fold-wise",api_redirection;implementation_gap;invalid_declaration,open
+106,Not written yet," a declared missing treatment (`treatment_delta=`) with `att`, `atc`, `ey_obs`, `par`, `paf`, `incremental=`, ",implementation_gap;invalid_declaration,message_shingles
+107,Not written yet, a two-phase (`phase_two=`) or case-control (`case_control=`) sample beside an estimator other than the point ,implementation_gap;invalid_declaration,open
+108,Not written yet, an undeclared missing treatment value ,invalid_declaration,open
+109,Not written yet," a declared known treatment mechanism beside a continuous treatment, a vector treatment with a dose, or `polic",api_redirection;implementation_gap;invalid_declaration,static_strong
+110,Not written yet," baseline strata (`strata=`) with `targeting_scheme=""fold""`, with `cv_evaluation=True` beside a target other t",implementation_gap;invalid_declaration,message_shingles
+111,Not written yet," the MNAR tilt, `missingness_tilt()` and `tipping_gamma()`, on a shift or incremental fit with missing outcome",implementation_gap,open
+112,Not written yet," an interval for the missingness tilt at $\gamma \neq 0$, and `tipping_gamma(use_ci=True)`, for a regime mean ",implementation_gap;inference_gap,message_shingles
+113,Not written yet," a rule learner (`LearnedRule(loss=""blip"")`, `loss=""weighted_classification""` or `loss=""ep""`) on a treatment w",api_redirection;implementation_gap,message_shingles
+114,Not written yet," a learned-rule value with a continuous treatment, a rule learner with `intermediate=`, `strata=` with `id=`, ",implementation_gap;inference_gap;invalid_declaration,message_shingles
+115,Not written yet," `NaturalCourse()` outside a learned-rule fit: alone (`TMLE(interventions=[NaturalCourse()])`), beside known r",api_redirection;different_estimand;implementation_gap;invalid_declaration,message_shingles
+116,Not written yet," `LearnedRuleContrast` or `OptimalRuleContrast` with an empty `against=`, or with a second learned rule in it ",implementation_gap,message_shingles
+117,Not written yet," on a fit of the value of the optimal rule (`OptimalRuleValue`, `estimands=[""ey_optimal_rule""]`): `nu2_estimat",inference_gap;invalid_declaration,message_shingles
+118,Not written yet," `freeze_learned_rule`, `simulated_confounding`, the `refute` tests that hold the learned rules, the support r",different_estimand,open
+119,Not written yet," a `LearnedRule` whose learner does not suit its loss: a learner beside `loss=""plug_in""`, none beside `loss=""b",invalid_declaration,static_strong
+120,Not written yet," a `LearnedRule(loss=""ep"")` declaration that does not suit the EP curve: `modifiers=` or `sieve=` beside anoth",invalid_declaration,open
+121,Not written yet," `OptimalRuleValue` (`ey_optimal_rule`) with `LearnedRule(loss=""ep"")` whose modifiers leave out an adjustment ",different_estimand,message_shingles
+122,Not written yet, `intermediate=` with `incremental=` ,api_redirection,static_strong
+123,Not written yet," a hazard-based survival fit with a covariate after baseline beside the per-horizon algorithm, `msm=`, a decla",api_redirection;invalid_declaration,open
+124,Not written yet," an odds tilt on `LTMLE` with an estimated treatment mechanism, or `incremental=` on `LTMLE` ",api_redirection,static_strong
+125,Not written yet, an odds tilt on `SDR` ,api_redirection,static_strong
+126,Not written yet, an `IPSI` plan that sets a node by a modified treatment policy or a `RiskRatioTilt` ,implementation_gap,message_shingles
+127,Not written yet," `alpha=`, `max_iter=`, `tol=`, `stopping=`, `step_bound=`, `step_search=`, `iterate=`, `targeting=` or `fluct",invalid_declaration,open
+128,Not written yet, `ratio_trim=` on `IPSI` or `IPSIMethod` ,invalid_declaration,message_shingles
+129,Not written yet," `ratio()` of an `IPSI` level at or below 0 on the log scale, or outside $(0, 1)$ on the odds scale, and an `I",invalid_declaration,static_strong
+130,Not written yet," `baseline=` with no column on `LongitudinalTreatment`, `LongPanel` or `TimeToEvent` ",implementation_gap,message_shingles
+131,Not written yet, `n_folds` above 1 on `SequentialGComputation` or `SequentialIPW` ,api_redirection,message_shingles
+132,Not written yet, `repeats` above 1 on `SequentialGComputation` or `SequentialIPW` ,api_redirection,runtime_tokens
+133,Not written yet," `msm=`, `ratio_trim=`, `hazard_pooling=""pooled""`, or an odds tilt with an estimated mechanism, on `Sequential",api_redirection,open
+134,Not written yet," a fluctuation setting on `SequentialGComputation` or `SequentialIPW`, including `stopping=`, `step_bound=`, `",invalid_declaration,open
+135,Not written yet, `SequentialGComputation` or `SequentialIPW` on a repeated outcome ,api_redirection,static_strong
+136,Not written yet," a static level other than the reference, a contrast, or `check_model` on `StructuralNestedMean` when a blip f",api_redirection,open
+137,Not written yet," a rule, a modified treatment policy, a known stochastic plan, an incremental policy, censoring, a survival ou",api_redirection,runtime_tokens
+138,Not written yet," a static dose outside the observed range, a dose node whose range excludes the reference dose 0, a singular d",invalid_declaration,open
+139,Not written yet," `ParametricGFormula` on a repeated outcome, or `n_folds` above 1 ",api_redirection,open
+140,Not written yet," `msm=`, a risk-ratio tilt, `markov_order=`, `ratio_trim=` or `hazard_pooling=""pooled""` on `ParametricGFormula",api_redirection,open
+141,Not written yet," an undeclared time-varying column that is not coded 0/1, a learner that is not a `GLM` for a Gaussian column,",invalid_declaration,open
+142,Not written yet, sample sensitivity-bound estimation for `LTMLE` and `SDR` ,implementation_gap,static_strong
+143,Not written yet," `alpha=`, `max_iter=`, `tol=`, `stopping=`, `step_bound=`, `step_search=` or `iterate=` on `SDR`, or a non-de",invalid_declaration,message_shingles
+144,Not written yet," `method=""sdr""` on a point-treatment functional ",api_redirection,static_strong
+145,Not written yet," `ratio()` of an `SDR` level at or below 0 on the log scale, or outside $(0, 1)$ on the odds scale ",invalid_declaration,static_strong
+146,Not written yet," `n_bootstrap` above 0 with `repeats` above 1 on `LTMLE`, `SDR` or `IPSI` ",inference_gap,static_strong
+147,Not written yet, an `SDR` working model under a logit or log link whose projection does not converge ,invalid_declaration,static_strong
+148,Not written yet, blocked-temporal and rolling-origin splits ,implementation_gap,open
+149,Not written yet," a confidence interval, a p-value, or a standard error on a `CTMLE` fit whose `strategy` is `""greedy""`, `""orde",inference_gap,message_shingles
+150,Not written yet," a confidence interval, a p-value, or a standard error on a `CTMLE` fit with `strategy=""oat""`, of either `oat_",inference_gap,status_record
+151,Not written yet," an interval that accounts for estimating the weights, on a `DRTMLE` fit with a non-empty `guard` and varying ",inference_gap,static_strong
+152,Not written yet," a confidence interval, a p-value, or a standard error at a boundary node on a fit outside the reach of the no",inference_gap,static_strong
+153,Not written yet," a confidence interval, a p-value, or a standard error on a fit with `id=` and fewer than 3 positive-mass clus",inference_gap,static_strong
+154,Not written yet," `cluster_variance=""jackknife""` on an in-sample `TMLE` or on a stacked `TMLE` below 10 positive-mass clusters;",inference_gap;invalid_declaration,static_strong
+155,Not written yet," a confidence interval, a p-value, or a standard error on an `LTMLE` or `SDR` fit with `ratio_trim=` whose tri",inference_gap,static_strong
+156,Not written yet," a confidence interval, a p-value, or a standard error on a mean of a yes/no outcome from a point-treatment TM",inference_gap,runtime_tokens
+157,Not written yet," `simultaneous_bands()` over an estimate with a Student $t$ reference: below 40 positive-mass clusters, or a c",inference_gap,static_strong
+158,Not written yet," `rank_exposures(adjustment=""max_t"")`, the default, with `weights_estimated=True` or with fewer than 40 cluste",inference_gap,open
+159,Not written yet, `simultaneous_bands()` over a known-regime value (`ey_known_regime`) or a contrast with the learned rule (`at,inference_gap,static_strong
+160,Not written yet," `simultaneous_bands(..., band_scale=""logit"")` over a probability or a difference of probabilities that lies o",inference_gap,static_strong
+161,Not written yet," a contrast, a simultaneous band, any E-value branch, or `rank_exposures()` on the fits of the status rows abo",inference_gap,open
+162,Not written yet," `stratify_by=""treatment""` and `stratify_by=""treatment+outcome""` on any fit that draws a split, including sele",implementation_gap,static_strong
+163,Not written yet," a cross-fitted continuous outcome with `q_bounds=None`, for `TMLE`, `DRTMLE`, `CTMLE`, `LTMLE` and `SDR` abov",invalid_declaration,runtime_tokens
+164,Not written yet," `CTMLE` with `id=`, at every `cross_fit` setting, on every strategy except `""derivative""` ",implementation_gap,static_weak
+165,Not written yet," `cv_evaluation=True` or `targeting_scheme=""fold""` with `id=`, when a validation fold holds 1 cluster ",invalid_declaration,static_weak
+166,Not written yet," `cv_evaluation=True` (`CrossFitting(fold_evaluation=True)`) with `id=` and no learned rule, when the clusters",api_redirection,message_shingles
+167,Not written yet, the `bootstrap_measurement_error` and `bootstrap_stability` refutations on a fit that declared `split_plan=` ,invalid_declaration,open
+168,Not written yet, the longitudinal placebo on a vector node with a continuous component ,implementation_gap,open
+169,Not written yet," a `placebo` on a dose whose declared support is a function, when a bound is finite on some rows and infinite ",implementation_gap;invalid_declaration,static_strong
+170,Not written yet," a structural nested mean refutation other than `placebo`, `random_common_cause`, `subset`, `bootstrap_stabili",implementation_gap,static_strong
+171,Not written yet," `ReplicateDesign(type=""successive-difference"")` or `type=""ACS""` ",inference_gap,message_shingles
+172,Not written yet," `ReplicateDesign(type=""JK2"")` ",invalid_declaration,message_shingles
+173,Not written yet, `ReplicateDesign(fpc=...)` ,different_estimand,message_shingles
+174,Not written yet, `replicates=` beside `phase_two=` or `case_control=` ,implementation_gap,open
+175,Not written yet," a replicate declaration the rows contradict: `type=""JKn""` with neither `strata=` nor `rscales=`; `combined=Tr",invalid_declaration,open
+176,Not written yet," `n_bootstrap>0` or `cluster_variance=""jackknife""` beside `replicates=`, or beside `replicate_variance=""refit""",invalid_declaration,message_shingles
+177,Not written yet, `cv_evaluation=True` beside `replicates=` ,inference_gap,static_weak
+178,Not written yet," `variance=""policy_weighted""`, or a stacked cross-fitted natural-course mean (`covariance_rule=""second_moment""",inference_gap,static_weak
+179,Not written yet," `replicate_variance=""refit""` with `cross_fit=True` or, on `LTMLE`, `n_folds` above 1, or on a construction th",inference_gap,open
+180,Not written yet," `replicate_variance=""refit""` on an in-sample `TMLE` whose design, or a declared baseline stratum, has a desig",inference_gap,static_strong
+181,Not written yet," `replicates=` on `AdaptiveIPTW`, `SequentialGComputation`, `SequentialIPW`, `ParametricGFormula` or `Structur",api_redirection,message_shingles
+182,Not written yet," `replicates=` on `SurvivalDRTMLE`, or on `SurvivalCTMLE` ",implementation_gap,message_shingles
+183,Not written yet, `replicates=` on a learned regimen ,implementation_gap,static_strong
+185,Not written yet, `replicates=` on a dose-response curve ,implementation_gap,static_strong
+186,Not written yet, the targeting curve (`targeting_curve()`) on a replicate design ,inference_gap,message_shingles
+187,Not written yet, a declared design stratum with fewer than two positive-weight PSU groups under cross-fitting ,invalid_declaration,message_shingles
+188,Not written yet," the `bootstrap_stability` and `bootstrap_measurement_error` refutations, or `CausalData.subset` with repeated",invalid_declaration,open
+189,Not written yet," the omitted-variable and marginal-bound limits, the truncation curve, the missingness tilt and `tipping_gamma",inference_gap,message_shingles
+190,Not written yet," `diagnostics.learners()` and a tuple `subset_fraction` on a fit that is not a TMLE fit, on a dose-response fi",api_redirection;implementation_gap,static_strong
+191,Not written yet," `inverse_weight_calibration()`, and the inverse-weight reading of `diagnostics.nuisance_models()`, on a fit t",api_redirection;implementation_gap;invalid_declaration,message_shingles
+192,Not written yet," omitted-variable sensitivity on a `DRTMLE` or `CTMLE` fit, except a `CTMLE` fit with `strategy=""derivative""` ",implementation_gap,static_strong
+193,Not written yet," omitted-variable sensitivity on an `rr_tilt` axis, an MSM with a continuous dose or a non-identity link, a sh",implementation_gap,open
+194,Not written yet, omitted-variable sensitivity on an `ipsi` parameter axis ,invalid_declaration,static_strong
+195,Not written yet, omitted-variable sensitivity on an arm-indexed fit that reports no counterfactual mean and no linear contrast,invalid_declaration,runtime_tokens
+196,Not written yet, `benchmark()` with every covariate of the fit named ,implementation_gap,static_strong
+197,Not written yet, omitted-variable sensitivity when the doubly robust estimate of $\nu^2$ is not positive ,invalid_declaration,open
+198,Not written yet," the one-sided limits and the confidence-limit robustness value under `nu2_estimator=""plugin""`, when the treat",inference_gap,message_shingles
+199,Not written yet," the same limits under `nu2_estimator=""plugin""`, when a qualifying `LogisticRegression` fails a check on its f",inference_gap,open
+200,Not written yet," the same limits under `nu2_estimator=""plugin""`, when the second-order correction of $\nu^2$ does not hold on ",inference_gap,static_strong
+201,Not written yet," the same limits under `nu2_estimator=""plugin""` with a declared known mechanism that the truncation bounds mov",invalid_declaration,static_strong
+202,Not written yet, omitted-variable limits when $\sigma^2=0$ ,inference_gap,open
+203,Not written yet," marginal sensitivity model bounds, `marginal_bounds()`, on a longitudinal fit, a per-arm outcome-adaptive `CT",implementation_gap,message_shingles
+204,Not written yet, an E-value on a result that names only the column or only the level of an intermediate variable ,invalid_declaration,open
+205,Not written yet, correction diagnostics after ordinary TMLE or collaborative TMLE ,invalid_declaration,open
+206,Not written yet, a binomial ATT or ATC E-value conversion ,implementation_gap,message_shingles
+207,Not written yet, a fixed-baseline E-value on a reference-arm mean that its own standard error does not separate from zero ,invalid_declaration,open
+208,Not written yet, a fixed-baseline E-value whose risk difference is at or below the negative of the reference-arm mean ,invalid_declaration,open
+209,Not written yet, a cached-nuisance risk ratio after CV evaluation ,implementation_gap,open
+210,Not written yet, a controlled direct risk ratio from cached nuisances ,implementation_gap,open
+232,Targeting and fitting option refusals, R-c2 ,api_redirection,message_shingles
+233,Targeting and fitting option refusals, R-c3 ,invalid_declaration,message_shingles
+234,Targeting and fitting option refusals, R-c4 ,api_redirection,message_shingles
+235,Targeting and fitting option refusals, R-abc1 ,invalid_declaration,message_shingles
+236,Targeting and fitting option refusals, R-abc2 ,invalid_declaration,message_shingles
+237,Targeting and fitting option refusals, R-abc3 ,invalid_declaration,message_shingles
+238,Targeting and fitting option refusals, R-abc3a ,invalid_declaration,message_shingles
+240,Targeting and fitting option refusals, R-i2 ,invalid_declaration,message_shingles
+241,Targeting and fitting option refusals, R-i3 ,implementation_gap,message_shingles
+242,Targeting and fitting option refusals, R-i4 ,invalid_declaration,message_shingles
+243,Targeting and fitting option refusals, R-i5 ,invalid_declaration,message_shingles
+244,Targeting and fitting option refusals, R-i6 ,invalid_declaration,message_shingles
+245,Targeting and fitting option refusals, R-f1 ,invalid_declaration,message_shingles
+247,Targeting and fitting option refusals, R-f3 ,invalid_declaration,message_shingles
+251,Targeting and fitting option refusals, R-h2 ,invalid_declaration,message_shingles
+252,Targeting and fitting option refusals, R-h3 ,different_estimand,message_shingles
+277,AdaptiveIPTW refusals, R1 ,api_redirection,open
+278,AdaptiveIPTW refusals, R2b ,api_redirection,open
+279,AdaptiveIPTW refusals, R3 ,api_redirection,open
+280,AdaptiveIPTW refusals, R4 ,implementation_gap,message_shingles
+281,AdaptiveIPTW refusals, R8 ,implementation_gap,open
+282,AdaptiveIPTW refusals, R9 ,implementation_gap,open
+283,AdaptiveIPTW refusals, R10 ,inference_gap,open
+285,AdaptiveIPTW refusals, R12 ,api_redirection,open
+286,AdaptiveIPTW refusals, R13 ,invalid_declaration,open
+287,AdaptiveIPTW refusals, R19 ,invalid_declaration,open
+288,AdaptiveIPTW refusals, R20 ,invalid_declaration,open
+289,AdaptiveIPTW refusals, R21 ,invalid_declaration,message_shingles
+290,AdaptiveIPTW refusals, repeated band ,inference_gap,open
+291,AdaptiveIPTW refusals, range rule ,invalid_declaration,open
+292,AdaptiveIPTW refusals, status ,inference_gap,status_record
+298,AdaptiveIPTW refusals, `validate` ,api_redirection,static_strong
+299,AdaptiveIPTW refusals," `sensitivity.omitted_confounding`, `robustness_value`, `elements`, `benchmark`, `contour` ",api_redirection,open
+300,AdaptiveIPTW refusals," `sensitivity.missingness`, `tipping_gamma` ",api_redirection,open
+301,AdaptiveIPTW refusals, `sensitivity.simulated_confounding` on an MSM ,api_redirection,static_weak
+315,DoseResponseTMLE refusals," a binary, categorical or vector treatment, or a dose with fewer than 20 distinct values ",invalid_declaration,message_shingles
+316,DoseResponseTMLE refusals, clustered rows (`id=`) ,implementation_gap,static_strong
+318,DoseResponseTMLE refusals," a missing outcome, a missing treatment or an intermediate variable, declared on a prepared `CausalData` ",implementation_gap,static_strong
+319,DoseResponseTMLE refusals," a treatment with declared dose atoms, or a declared known treatment mechanism ",implementation_gap,open
+322,DoseResponseTMLE refusals," a declared support that excludes, on some row, a dose inside a pair's kernel ",invalid_declaration,message_shingles
+327,DoseResponseTMLE refusals," `diagnostics.refute`, and the omitted-variable and marginal bounds of `result.sensitivity` ",implementation_gap,open
+328,DoseResponseTMLE refusals, `sensitivity.simulated_confounding` ,implementation_gap,open
+329,DoseResponseTMLE refusals," `sensitivity.evalue`, `missingness` and `tipping_gamma` ",invalid_declaration,message_shingles
+339,Adaptive TMLE refusals," a treatment with more than two levels, a continuous dose, or a vector treatment ",implementation_gap,message_shingles
+340,Adaptive TMLE refusals, a ratio-scale estimand on the pooled design ,implementation_gap,open
+341,Adaptive TMLE refusals, an estimand other than `TrialATE` on the pooled design ,different_estimand,static_strong
+342,Adaptive TMLE refusals, `TrialATE` on a design without trial membership ,invalid_declaration,static_strong
+343,Adaptive TMLE refusals, a method other than `atmle` on the pooled design ,different_estimand,static_strong
+344,Adaptive TMLE refusals," `method=""atmle""` on a design without trial membership ",invalid_declaration,static_strong
+345,Adaptive TMLE refusals, `CrossFitting(repeats)` above 1 ,inference_gap,static_strong
+346,Adaptive TMLE refusals," a classifier `outcome_learner`, or a `SuperLearner` whose candidates are all classifiers, on an outcome that ",invalid_declaration,runtime_tokens
+347,Adaptive TMLE refusals," `form=""cv""` with fewer than three folds, or with cross-fitting off ",invalid_declaration,static_strong
+348,Adaptive TMLE refusals," a setting of `ModelSpec`, `CrossFitting`, `Targeting`, `Inference` or `Runtime` that the method does not read",invalid_declaration,open
+349,Adaptive TMLE refusals," `weights=`, `cluster=`, `strata=`, `intermediate=`, `treatment_missingness=` or `replicates=` on `TrialWithEx",implementation_gap,message_shingles
+350,Adaptive TMLE refusals," `treatment_probabilities=` on `TrialWithExternalData`, in any form other than `None` ",implementation_gap,message_shingles
+352,Adaptive TMLE refusals," every sensitivity analysis, the refutation operations and the truncation curve ",api_redirection;inference_gap,open
+365,MediationTMLE refusals," `missingness=`, `weights=`, `cluster=` or `strata=` on `MediatedTreatment` ",implementation_gap,message_shingles
+366,MediationTMLE refusals, a confounder `Z` (`intermediate_confounder=`) with more than two values ,implementation_gap,static_strong
+367,MediationTMLE refusals, `NaturalMediation()` on a design that declares `intermediate_confounder=` ,invalid_declaration,static_weak
+368,MediationTMLE refusals, a mediation estimand on a design other than `MediatedTreatment`; `ControlledDirectEffect` or another point es,api_redirection,static_strong
+369,MediationTMLE refusals," `treated=` or `control=` that is not a level of the treatment, or the same level twice ",invalid_declaration,static_strong
+370,MediationTMLE refusals," `IncrementalMediation()` on a treatment with more than two levels, with no `Incremental` intervention, with t",invalid_declaration,static_weak
+371,MediationTMLE refusals," `scale=""ratio""` with an outcome that is not binary ",invalid_declaration,static_strong
+372,MediationTMLE refusals," a continuous outcome with no `Targeting(q_bounds=)`, an outcome outside the declared bounds, or `q_bounds=` w",invalid_declaration,static_strong
+374,MediationTMLE refusals, a method other than `TMLEMethod` named `tmle` ,invalid_declaration,static_strong
+375,MediationTMLE refusals, `Inference(n_bootstrap=)` above 0 ,inference_gap,static_strong
+376,MediationTMLE refusals," a linear fluctuation, the one-step algorithm, another stopping rule, a step bound, the best iterate or, on a ",implementation_gap,runtime_tokens
+377,MediationTMLE refusals," any other setting of `ModelSpec`, `CrossFitting`, `Targeting`, `Inference` or `Runtime` that the fit does not",invalid_declaration,open
+380,MediationTMLE refusals," `diagnostics.refute`, and the omitted-variable and marginal bounds of `result.sensitivity` ",implementation_gap,open
+381,MediationTMLE refusals, `sensitivity.simulated_confounding` ,implementation_gap,open
+382,MediationTMLE refusals, `sensitivity.missingness` and `tipping_gamma` ,invalid_declaration,open
+383,MediationTMLE refusals, `diagnostics.truncation_curve` ,implementation_gap,static_strong
+384,MediationTMLE refusals, `plotting.curve()` on a mediation result ,invalid_declaration,static_weak
+489,Missing-outcome natural-course contracts, a cross-fitting declaration that is invalid by itself ,implementation_gap;invalid_declaration,open
+490,Missing-outcome natural-course contracts, a composition this target does not support ,implementation_gap;invalid_declaration,open
+491,Missing-outcome natural-course contracts, response support ,invalid_declaration,open
+517,Missing-outcome natural-course contracts, 1 ,invalid_declaration,open
+518,Missing-outcome natural-course contracts, 2 ,invalid_declaration,open
+519,Missing-outcome natural-course contracts, 3 ,invalid_declaration,open
+520,Missing-outcome natural-course contracts, 4 ,invalid_declaration,message_shingles
+521,Missing-outcome natural-course contracts, 5 ,invalid_declaration,open
+522,Missing-outcome natural-course contracts, 6 ,invalid_declaration,open
+523,Missing-outcome natural-course contracts, 7 ,invalid_declaration,open
+524,Missing-outcome natural-course contracts, 8 ,implementation_gap,open
+581,Missing-outcome arm-indexed contract, a composition outside the contract that stays refused ,implementation_gap;invalid_declaration,open
+582,Missing-outcome arm-indexed contract, `DRTMLE` with `delta=` and `cross_fit=True` ,implementation_gap,static_weak
+583,Missing-outcome arm-indexed contract, minimum content ,invalid_declaration,open
+599,Missing-outcome arm-indexed contract, 1 ,implementation_gap,open
+600,Missing-outcome arm-indexed contract, 2 ,implementation_gap,open
+601,Missing-outcome arm-indexed contract, 3 ,implementation_gap,open
+602,Missing-outcome arm-indexed contract, 4 ,implementation_gap,open
+603,Missing-outcome arm-indexed contract, 5 ,implementation_gap,open
+604,Missing-outcome arm-indexed contract, 6 ,implementation_gap,open
+605,Missing-outcome arm-indexed contract, 7 ,invalid_declaration,message_shingles
+606,Missing-outcome arm-indexed contract, 8 ,implementation_gap,open
+607,Missing-outcome arm-indexed contract, 9 ,implementation_gap,open
+608,Missing-outcome arm-indexed contract, 10 ,implementation_gap,open
+609,Missing-outcome arm-indexed contract, 11 ,implementation_gap,open
+610,Missing-outcome arm-indexed contract, 12 ,implementation_gap,open
+611,Missing-outcome arm-indexed contract, 13 ,implementation_gap,open
+612,Missing-outcome arm-indexed contract, 14 ,inference_gap,open
+662,Replay-only unavailability, `longitudinal_replay_learner_unclonable` ,invalid_declaration,runtime_tokens
+663,Replay-only unavailability, `longitudinal_replay_random_state_unseeded` ,invalid_declaration,runtime_tokens
+664,Replay-only unavailability, `longitudinal_replay_random_state_non_integer` ,invalid_declaration,runtime_tokens
+665,Replay-only unavailability, `longitudinal_replay_fitted_bound_mismatch` ,invalid_declaration,runtime_tokens
+677,Replay-only unavailability, `point_replay_function_declaration` ,invalid_declaration,runtime_tokens
+678,Replay-only unavailability, `point_replay_refit_configuration` ,invalid_declaration,runtime_tokens
+690,Replay-only unavailability, `curve_replay_no_producing_fit` ,invalid_declaration,runtime_tokens
+691,Replay-only unavailability, `curve_replay_no_producing_estimator` ,invalid_declaration,runtime_tokens
+707,Hazard and isotonic survival refusals, H3 ,invalid_declaration,message_shingles
+708,Hazard and isotonic survival refusals, H3 ,invalid_declaration,message_shingles
+710,Hazard and isotonic survival refusals, H5 ,api_redirection,message_shingles
+716,Hazard and isotonic survival refusals, H13 ,api_redirection,message_shingles
+717,Hazard and isotonic survival refusals, H14 ,api_redirection,message_shingles
+718,Hazard and isotonic survival refusals, H15 ,api_redirection,message_shingles
+719,Hazard and isotonic survival refusals, H16 ,api_redirection,message_shingles
+720,Hazard and isotonic survival refusals, H17 ,api_redirection,message_shingles
+721,Hazard and isotonic survival refusals, H18 ,api_redirection,message_shingles
+722,Hazard and isotonic survival refusals, H19 ,api_redirection,message_shingles
+723,Hazard and isotonic survival refusals, H20 ,api_redirection,message_shingles
+724,Hazard and isotonic survival refusals, H21 ,api_redirection,message_shingles
+725,Hazard and isotonic survival refusals, H22 ,api_redirection,message_shingles
+726,Hazard and isotonic survival refusals, H23 ,api_redirection,message_shingles
+727,Hazard and isotonic survival refusals, H24 ,api_redirection,message_shingles
+728,Hazard and isotonic survival refusals, H25 ,api_redirection,message_shingles
+729,Hazard and isotonic survival refusals, H26 ,api_redirection,message_shingles
+730,Hazard and isotonic survival refusals, H27 ,api_redirection,message_shingles
+731,Hazard and isotonic survival refusals, H28 ,api_redirection,message_shingles
+732,Hazard and isotonic survival refusals, H29 ,api_redirection,message_shingles
+733,Hazard and isotonic survival refusals, H30 ,api_redirection,message_shingles
+734,Hazard and isotonic survival refusals, H31 ,api_redirection,message_shingles
+796,The longitudinal memory guard," the predicted peak exceeds `max_memory_bytes=`, or the memory available when it is `None` ",invalid_declaration,static_strong
+811,Engine settings on a method object, `variance=` on a point-treatment fit ,api_redirection,static_strong
+812,Engine settings on a method object," `bootstrap_interval=""bca""` on a point-treatment fit ",api_redirection,static_strong
+813,Engine settings on a method object," `max_memory_bytes=` on a point fit other than `DoseResponseTMLE`, a baseline, `SurvivalCTMLE` or `SurvivalDRT",implementation_gap;invalid_declaration,open
+814,Engine settings on a method object," `hazard_library=`, `censoring_library=` or `norm=` on a fit that is not `TimeToEvent(grid=""continuous"")` ",invalid_declaration,static_strong
+815,Engine settings on a method object," `variance=""switched""` on a binned longitudinal fit; `variance=""policy_weighted""` on a continuous-time fit ",invalid_declaration,static_strong
+816,Engine settings on a method object," `variance=""policy_weighted""` with cross-fitting on a study ",api_redirection,static_strong
+817,Engine settings on a method object," `cluster_variance=""jackknife""` on `SDRMethod` or `IPSIMethod` ",inference_gap,open
+818,Engine settings on a method object," `variance=""policy_weighted""` on `IPSI` or `IPSIMethod` ",inference_gap,message_shingles
+819,Engine settings on a method object," `variance=""policy_weighted""`, `bootstrap_interval=""bca""` or `cluster_variance=""jackknife""` on the g-computati",api_redirection;inference_gap;invalid_declaration,static_weak
+820,Engine settings on a method object," a value outside a field's domain; `bootstrap_interval=""bca""` with `n_bootstrap=0`; `cluster_variance=""jackkni",invalid_declaration,static_weak
+821,Engine settings on a method object, `restricted_horizons=` in `with_overrides` or `estimate()` ,api_redirection,message_shingles
+822,Engine settings on a method object, `tilt=` in `with_overrides` or `estimate()` ,invalid_declaration,open
+823,Engine settings on a method object, `joint_learner=` in `with_overrides` or `estimate()` ,api_redirection,message_shingles
+824,Engine settings on a method object, `joint_initial=` in `with_overrides` or `estimate()` ,api_redirection,message_shingles
+834,Kept fold learners," `CTMLE(keep_learners=True)`, and `Runtime(keep_learners=True)` on `CollaborativeTMLEMethod` ",implementation_gap,message_shingles
+835,Kept fold learners," `Runtime(keep_learners=True)` on a `TimeToEvent(grid=""continuous"")` fit ",implementation_gap,open
+836,Kept fold learners, `Runtime(keep_learners=True)` on a mediation fit (`MediatedTreatment`) ,implementation_gap,message_shingles
+837,Kept fold learners, `rank_exposures` with an estimator that sets `keep_learners=True` ,implementation_gap,open
+838,Kept fold learners," a fitted learner that cannot be pickled, fitted in a worker process ",invalid_declaration,open
+849,Restricted means on the study route, the field on a point-treatment design ,invalid_declaration,message_shingles
+850,Restricted means on the study route, the field on an end-of-study or repeated outcome ,different_estimand,open
+853,Restricted means on the study route," `method=""drtmle""`, and `SurvivalDRTMLE(restricted_horizons=...)` ",inference_gap,message_shingles
+854,Restricted means on the study route," `method=""gcomp""`, `""ipw""` or `""parametric_gformula""` ",api_redirection,static_weak
+855,Restricted means on the study route, engine `restricted_horizons=` with `horizons=` that omit a grid time below $\tau$ ,invalid_declaration,static_strong
+856,Restricted means on the study route," `rmst()` or `rmtl()` on a `RegimeContrast` result, other than a declared difference against the reference ",api_redirection,static_strong
+859,Restricted means on the study route, `restricted_horizons=` on the method object or `estimate()` ,api_redirection,static_weak
+873,Collaborative TMLE of a risk curve," two or more causes, `eliminate=`, or a `Separable` regimen ",implementation_gap,message_shingles
+874,Collaborative TMLE of a risk curve," a rule, a known stochastic policy, or more than two treatment levels ",implementation_gap,open
+875,Collaborative TMLE of a risk curve, a modified treatment policy or a tilt; a treatment at several nodes or a covariate after baseline ,implementation_gap,open
+876,Collaborative TMLE of a risk curve, declared treatment or censoring probabilities ,api_redirection,open
+877,Collaborative TMLE of a risk curve," `survival_model` other than `""hazard""` ",api_redirection,runtime_tokens
+878,Collaborative TMLE of a risk curve," `targeting=""one_step""`, a strategy other than `""greedy""`, changed `stopping`, `step_bound` or `iterate`, `msm",implementation_gap,message_shingles
+879,Collaborative TMLE of a risk curve," `simultaneous=True`, a changed multiplier, `n_bootstrap`, `repeats` or a bootstrap setting ",inference_gap,static_strong
+880,Collaborative TMLE of a risk curve, `id=` ,implementation_gap,static_strong
+881,Collaborative TMLE of a risk curve," `treatment_learner=`, `censoring_learner=`, `competing_learner=` or `pseudo_learner=` ",api_redirection,static_strong
+882,Collaborative TMLE of a risk curve," the settings of another strategy, `selection_inner_folds` other than 2, `selection_estimand=`, `loss=""squared",invalid_declaration,message_shingles
+883,Collaborative TMLE of a risk curve," a node at which every eligible row is censored, at or before the last horizon ",invalid_declaration,message_shingles
+884,Collaborative TMLE of a risk curve," `truncation_curve()` and `simulated_confounding` on a fitted result, when called ",implementation_gap,message_shingles
+898,Drift-corrected survival TMLE, `SEQUENTIAL_REFUSAL` ,implementation_gap,record_exact
+899,Drift-corrected survival TMLE, `DECLARED_CENSORING_REFUSAL` ,implementation_gap,record_exact
+900,Drift-corrected survival TMLE, `CAUSES_REFUSAL` ,implementation_gap,record_exact
+901,Drift-corrected survival TMLE, `ARMS_REFUSAL` ,implementation_gap,record_exact
+902,Drift-corrected survival TMLE, `POLICY_REFUSAL` ,implementation_gap,record_exact
+903,Drift-corrected survival TMLE, `DOSE_REFUSAL` ,implementation_gap,record_exact
+904,Drift-corrected survival TMLE, `OUTCOME_REFUSAL` ,implementation_gap,record_exact
+905,Drift-corrected survival TMLE, `ELIMINATE_REFUSAL` ,implementation_gap,record_exact
+906,Drift-corrected survival TMLE, `SEPARABLE_REFUSAL` ,implementation_gap,record_exact
+907,Drift-corrected survival TMLE, `SURVIVAL_MODEL_REFUSAL` ,api_redirection,record_exact
+908,Drift-corrected survival TMLE, `ONE_STEP_REFUSAL` ,implementation_gap,record_exact
+909,Drift-corrected survival TMLE, `Q_BOUNDS_REFUSAL` ,invalid_declaration,record_exact
+910,Drift-corrected survival TMLE, `DOSE_SETTINGS_REFUSAL` ,invalid_declaration,record_exact
+911,Drift-corrected survival TMLE, `COMPETING_LEARNER_REFUSAL` ,implementation_gap,record_exact
+912,Drift-corrected survival TMLE, `BAND_REFUSAL` ,inference_gap,record_exact
+913,Drift-corrected survival TMLE, `ISOTONIC_REFUSAL` ,implementation_gap,record_exact
+914,Drift-corrected survival TMLE, `PROJECTION_REFUSAL` ,implementation_gap,record_exact
+915,Drift-corrected survival TMLE, `RULES_REFUSAL` ,invalid_declaration,record_exact
+916,Drift-corrected survival TMLE, `GUARD_REFUSAL` ,implementation_gap,record_exact
+917,Drift-corrected survival TMLE, `POINT_SETTINGS_REFUSAL` ,invalid_declaration,record_exact
+918,Drift-corrected survival TMLE, `RANDOMIZED_REFUSAL` ,api_redirection,record_exact
+919,Drift-corrected survival TMLE, `WEIGHTS_REFUSAL` ,implementation_gap,record_exact
+920,Drift-corrected survival TMLE, `REPLICATES_REFUSAL` ,implementation_gap,record_exact
+921,Drift-corrected survival TMLE, `BOOTSTRAP_REFUSAL` ,implementation_gap,record_exact
+922,Drift-corrected survival TMLE, `RMST_REFUSAL` ,inference_gap,record_exact
+923,Drift-corrected survival TMLE, `TRUNCATION_REFUSAL` ,implementation_gap,record_exact
+924,Drift-corrected survival TMLE, `REPLAY_REFUSAL` ,implementation_gap,record_exact
+938,The Deep LTMLE joint learner, `outcome_learner=` or `pseudo_learner=` beside `joint_learner=` ,invalid_declaration,static_strong
+939,The Deep LTMLE joint learner," `survival_model=""hazard""`, `hazard_pooling=""pooled""`, `msm=`, `node_bounds=` or `ratio_trim=` ",api_redirection,message_shingles
+940,The Deep LTMLE joint learner," `joint_learner=` on `SDR`, `IPSI`, `SequentialGComputation`, `SequentialIPW` or `ParametricGFormula` ",api_redirection,message_shingles
+941,The Deep LTMLE joint learner," `joint_learner=` on a subclass of `LTMLE`, such as `SurvivalCTMLE` or your own ",api_redirection,runtime_tokens
+943,The Deep LTMLE joint learner," `cluster_variance=""jackknife""` on a joint fit ",inference_gap,static_strong
+944,The Deep LTMLE joint learner," two or more causes, an eliminated competing event, or a `Separable` regimen ",api_redirection,static_strong
+945,The Deep LTMLE joint learner, a repeated outcome ,api_redirection,message_shingles
+946,The Deep LTMLE joint learner," a Markov order, or a learned regimen ",api_redirection,message_shingles
+947,The Deep LTMLE joint learner, a treatment node that is not binary ,api_redirection,open
+948,The Deep LTMLE joint learner, declared probabilities read in the weighted sample ,api_redirection,message_shingles
+949,The Deep LTMLE joint learner," a known stochastic policy, a modified treatment policy, a tilt, or a tuned cap ",api_redirection,message_shingles
+964,Eliminated competing events, `eliminate=` on a longitudinal estimator constructor ,api_redirection,static_strong
+969,Eliminated competing events, the E-value ,implementation_gap,message_shingles
+970,Eliminated competing events, `simulated_confounding` ,implementation_gap,static_strong
+971,Eliminated competing events," `refute` with `dummy_outcome`, `simulated_outcome` or `plasmode` ",implementation_gap,open
+972,Eliminated competing events, `StructuralNestedMean.fit(eliminate=...)` ,api_redirection,open
+982,Separable effects," a `Separable` on `SDR`, `IPSI`, the sequential estimators, or `LTMLE(survival_model=""iterated_mean"")` ",api_redirection,message_shingles
+983,Separable effects," `targeting=""iterative""` ",api_redirection,static_strong
+984,Separable effects," `stopping=` other than `""relative""`, `iterate=""best""`, `n_bootstrap=`, `node_bounds=` ",implementation_gap,static_weak
+985,Separable effects, a learned regimen or a marginal structural model in the same fit ,implementation_gap,message_shingles
+986,Separable effects, `ratio_trim=` ,invalid_declaration,static_strong
+987,Separable effects," a rule, a stochastic policy, a shift or a tilt beside a `Separable` ",implementation_gap,static_strong
+988,Separable effects, two `Separable`s with different `first=` ,implementation_gap,static_strong
+989,Separable effects, `eliminate=` ,different_estimand,static_strong
+990,Separable effects, covariates measured after baseline ,inference_gap,message_shingles
+994,Separable effects, a node where every unit at risk at the `Y`-component level had `D` ,invalid_declaration,open
+1005,Blip projections," `link=""logit""` or `""log""` ",different_estimand,static_weak
+1006,Blip projections, `msm=` or `regimens=` ,api_redirection,static_strong
+1007,Blip projections, a continuous or mixed node at or after the first declared node ,different_estimand,message_shingles
+1008,Blip projections, a treatment held over the nodes ,api_redirection,message_shingles
+1009,Blip projections," a feature that reads the node's treatment or later, or a later covariate ",invalid_declaration,open
+1010,Blip projections, a feature that reads a mixed node before the declared one ,invalid_declaration,open
+1011,Blip projections," a malformed `nodes=` or `reference=` entry, a reference level the node does not hold, or a `reference=` key f",invalid_declaration,static_strong
+1012,Blip projections, two levels of a node whose printed names coincide ,invalid_declaration,open
+1013,Blip projections," `weights=` without `weights_kind=""known""`, `weights_kind=` without `weights=`, or a negative or non-finite we",invalid_declaration,static_strong
+1014,Blip projections," $M_t$ singular on the rows at $t$, or its pre-node estimate singular under censoring before $t$ ",invalid_declaration,open
+1015,Blip projections, `horizons=` on an end-of-study outcome ,invalid_declaration,static_strong
+1016,Blip projections, a horizon before a declared node ,invalid_declaration,open
+1017,Blip projections," a `horizons=` entry that is not a time point of the panel, an empty list, or a repeated entry ",invalid_declaration,static_strong
+1018,Blip projections, a cell whose followers all hold one outcome value ,invalid_declaration,open
+1032,Data-tuned caps, a tuned map with no `target=` (R-e1) ,invalid_declaration,static_strong
+1033,Data-tuned caps," `target=""population""` with a `SupportBoundary` whose learner has no finite-dimensional parameter (R-e2) ",inference_gap,static_strong
+1034,Data-tuned caps, a tuner that reads the outcome (R-e3) ,implementation_gap,message_shingles
+1035,Data-tuned caps," `target=""fold_average""` or a `FittedPolicy` with one fold (R-e4) ",invalid_declaration,static_strong
+1036,Data-tuned caps," two targets on the tuned maps of one policy, or a regimen that mixes a `FittedPolicy` node with a population-",invalid_declaration,static_strong
+1037,Data-tuned caps, a tuned cap at a node or component that is not a continuous dose ,invalid_declaration,open
+1038,Data-tuned caps, `repeats` above 1 on the fold-average target (R75-4) ,different_estimand,static_strong
+1039,Data-tuned caps," `FittedPolicy(..., target=""population"")` (R75-1) ",inference_gap,message_shingles
+1040,Data-tuned caps, a `FittedPolicy` with no `target=` ,invalid_declaration,static_strong
+1042,Data-tuned caps," `ModifiedPolicy(..., policy_kind=""estimated"")` (R75-2) ",api_redirection,static_strong
+1043,Data-tuned caps," a `FittedPolicy` whose `fit` returns a data-dependent policy: a tuned cap, `policy_kind=""estimated""`, a `Fitt",invalid_declaration,static_strong
+1063,Data-tuned caps, `cv_evaluation=True` ,api_redirection,static_strong
+1064,Data-tuned caps, `targeting_scheme='fold'` ,api_redirection,static_strong
+1065,Data-tuned caps, a treatment that is not one continuous dose ,api_redirection;invalid_declaration,message_shingles
+1066,Data-tuned caps, the bootstrap on the fold-average target ,inference_gap,message_shingles
+1067,Data-tuned caps, repeated splits on the fold-average target ,different_estimand,message_shingles
+1076,Known-score ATT and ATC, the option on a fit that estimates the mechanism ,inference_gap,message_shingles
+1077,Known-score ATT and ATC, the option on a fit that requests neither `att` nor `atc` ,invalid_declaration,static_strong
+1078,Known-score ATT and ATC, the option on `DRTMLE` or `CTMLE` ,api_redirection,static_strong
+1079,Known-score ATT and ATC," the omitted-variable bound, the marginal sensitivity bound or the MNAR tilt on a known-score `att` or `atc` ",inference_gap,message_shingles
+1094,Riesz-representer TMLE, ATT or ATC (R-G1); a natural-course or attributable target (R-G2); a stochastic regime (R-G3); a marginal str,implementation_gap,riesz_tests
+1095,Riesz-representer TMLE," a controlled direct effect (R-X2); a survival, competing-risk, horizon or separable target (R-X4); the kernel",implementation_gap,riesz_tests
+1096,Riesz-representer TMLE, an incremental or risk-ratio-tilt intervention (R-X1) ,api_redirection,message_shingles
+1097,Riesz-representer TMLE, a stage map that is not a finite linear combination of regression evaluations (R-X6) ,invalid_declaration,riesz_tests
+1098,Riesz-representer TMLE, a direct representer fitted in sample (R-D1) ,inference_gap,message_shingles
+1099,Riesz-representer TMLE," `DirectRiesz(target=""cumulative"")` (R-D2) ",implementation_gap,static_strong
+1100,Riesz-representer TMLE," a direct representer beside a declared treatment, censoring or missingness learner (R-D3) ",invalid_declaration,message_shingles
+1101,Riesz-representer TMLE," a default direct dictionary above 4,096 columns in one stage (R-D4) ",implementation_gap,message_shingles
+1102,Riesz-representer TMLE," a declared direct dictionary above 4,096 columns in one stage (R-D4) ",implementation_gap,message_shingles
+1103,Riesz-representer TMLE, a longitudinal fit without cross-fitting (R-L1) ,implementation_gap,riesz_tests
+1104,Riesz-representer TMLE," the full-refit bootstrap (R-O1), fold-evaluated or fold-targeted fits (R-O2), independent nuisance folds (R-O",implementation_gap;inference_gap,riesz_tests
+1105,Riesz-representer TMLE," `submodel=""weighted""` on a policy that loads a row in several score equations (R-O4) ",invalid_declaration,static_strong
+1106,Riesz-representer TMLE," a provided representer without `alpha_star` at every stage (R-P1); a provided representer at fit, which is no",implementation_gap;invalid_declaration,static_strong
+1126,Refutation runs," `sample_limit=` below 10 units on an unclustered fit; `sampling=""units""` on a clustered fit; `sampling=""clust",invalid_declaration,static_weak
+1127,Refutation runs," a `checkpoint=` directory that holds draws of another request or a draw at another seed, two candidates that ",invalid_declaration,static_strong
+1128,Refutation runs, `planned_refits()` on an estimator that has no preview of its refit ,implementation_gap,open
+1129,Refutation runs, the resampling refutations on a fit that declared `split_plan=` ,invalid_declaration,runtime_tokens
+1130,Refutation runs," `tests=(""reassignment"",)` on a longitudinal fit, a continuous treatment, a missing outcome or treatment, an i",implementation_gap,open
+1131,Refutation runs," a `ReassignmentLaw` with an `effect` other than `""constant""`, `""cate""` or 0.0, both `propensity=` and `librar",invalid_declaration,open
+1141,A different question, `CTMLE` on data that declares its treatment mechanism ,api_redirection,static_strong
+1142,A different question, a declared known treatment mechanism beside `treatment_delta=` ,invalid_declaration,static_strong
+1143,A different question, `ratio_trim=` on a point-treatment fit ,api_redirection,static_strong
+1144,A different question, `intermediate=` on `LTMLE` ,different_estimand,static_strong
+1145,A different question, `ey1` and `ey_regime` from one fit; `msm=` with `interventions=` or `policies=`; an item of another intervent,api_redirection;implementation_gap,open
+1146,A different question, the per-arm propensity table on a continuous fit ,different_estimand,message_shingles
+1147,A different question," `res.sensitivity`, `res.diagnostics` and `res.validate()` on an `LTMLE` result ",api_redirection;implementation_gap,open
+1148,A different question," `ratio(..., view=""survival"")` on an end-of-study fit, on a repeated-outcome fit, or on a fit with two or more",different_estimand,message_shingles
+1149,A different question," a plan that changes the treatment after baseline on a held design (`treatment=""A""` or `TimeToEvent`) ",different_estimand,static_strong
+1150,A different question," `logistic_plugin` on a fit that is not a selector `CTMLE` fit, or on an `oat`, multi-arm, cross-fitted, weigh",different_estimand,static_weak
+1151,A different question, `logistic_plugin` on a `lasso` or `learners` fit ,different_estimand,open
+1152,A different question, `logistic_plugin` on a `derivative` fit ,different_estimand,static_weak
+1153,A different question," `strategy=""derivative""` with `targeting=""one_step""` or `target_weights=True` ",api_redirection,static_weak
+1154,A different question," `strategy=""derivative""` with baseline strata ",implementation_gap,static_strong
+1156,A different question," `strategy=""derivative""` with `screen_treatment=True` ",api_redirection,static_strong
+1157,A different question," a `strategy=""derivative""` pair that is not two entries, a `PropensityArrays` entry, or an array entry with `c",invalid_declaration,static_weak
+1158,A different question, a single propensity array in `treatment_candidates=` ,api_redirection,static_strong
+1159,A different question," `PropensityArrays` without `selection_split=`, with `cross_fit=True`, or under a refit ",invalid_declaration,static_weak
+1160,A different question, a `PropensityArrays` row that does not sum to 1 within `1e-9` ,invalid_declaration,open
+1161,A different question, `lambdas=` with fewer than two penalties ,invalid_declaration,static_strong
+1162,A different question," `selection_split=` with `repeats` above 1, `n_bootstrap` above 0, a `selection_folds=` that differs from the ",invalid_declaration,static_weak
+1163,A different question, a non-empty `assess(arguments=...)` block for `score_equations` ,api_redirection,open
+1175,Wrong by construction," a classifier (`LogisticRegression`, a CatBoost or gradient-boosting classifier), or an ensemble of classifier",invalid_declaration,message_shingles
+1176,Wrong by construction," `ratio(..., kind=""or"")` when the outcome family is not binary ",api_redirection,static_strong
+1177,Wrong by construction, a population-mechanism odds tilt supplied as a `Stochastic` density ,implementation_gap;invalid_declaration,static_strong
+1178,Wrong by construction, a population-law incremental intervention built by hand as a `Stochastic` regime ,implementation_gap;invalid_declaration,static_strong
+1179,Wrong by construction, a user-written `Intervention` class whose density depends on the population mechanism ,implementation_gap;invalid_declaration,static_strong
+1180,Wrong by construction, a `Rule` or `DynamicRegimen` learned from the analysis sample ,implementation_gap;invalid_declaration,static_strong
+1184,Wrong by construction," a ""stabilised"" MSM weighting `h` by the estimated mechanism ",implementation_gap;invalid_declaration,open
+1185,Wrong by construction," an MSM `design` that reads a sample statistic, such as a covariate centred at its sample mean ",implementation_gap;invalid_declaration,static_strong
+1186,Wrong by construction, `g_bounds=` or `truncation_curve()` on an `incremental=` fit ,different_estimand,open
+1187,Wrong by construction, `truncation_curve()` on a point policy fit whose ratios read no treatment-probability bound: a dose's density,invalid_declaration,static_strong
+1188,Wrong by construction," a `truncation_curve()` bound that moves a declared known treatment mechanism at a point treatment, or a cumul",invalid_declaration,static_strong
+1190,Wrong by construction, `CTMLE` on an `incremental=` or `policies=` fit ,implementation_gap,static_strong
+1191,Wrong by construction, splitting a cluster across folds to buy more of them ,invalid_declaration,open
+1192,Wrong by construction, a supplied `SplitPlan` whose labels no recorded draw produces ,invalid_declaration,runtime_tokens
+1193,Wrong by construction, reusing a supplied `SplitPlan` on rows it was not realized on ,invalid_declaration,runtime_tokens
+1194,Wrong by construction, simultaneous bands after `repeats=` on a point-treatment fit other than a `ConditionalContrast` projection ,inference_gap,open
+1196,Wrong by construction," a censoring time between two grid times, read as censored at a grid time ",invalid_declaration,open
+1197,Wrong by construction," an event value on a row whose censoring is 0, on a long panel or on the wide layout ",invalid_declaration,open
+1198,Wrong by construction," a long-panel `baseline`, `cluster` or `weights` column that varies within a unit or is first recorded after t",invalid_declaration,static_strong
+1199,Wrong by construction," a long-panel covariate that equals the outcome, or the row's event, on every row where it is recorded; one co",invalid_declaration,open
+1200,Wrong by construction," a long panel whose time labels are not numbers, dates or durations, with no `times=` ",invalid_declaration,static_strong
+1201,Wrong by construction," a long panel with a duplicated `(unit, time)` row, late entry, a gap in a unit's rows, rows after a unit left",invalid_declaration,open
+1202,Wrong by construction, a long-panel time-varying column with no value at a node after its first recorded node ,invalid_declaration,open
+1203,Wrong by construction, a long-panel treatment that never changes within a unit ,invalid_declaration,open
+1204,Wrong by construction," `dataclasses.replace` on `PointTreatment`, `TimeToEvent`, `LongitudinalTreatment` or `LongPanel` with mechani",invalid_declaration,open
+1205,Wrong by construction, frequency (count) weights ,invalid_declaration,open
+1206,Wrong by construction, an `LTMLE` outcome missing for a reason other than censoring ,api_redirection,message_shingles
+1207,Wrong by construction, a binary-only target on a multi-arm fit ,invalid_declaration,open
+1208,Wrong by construction, `MSM.linear` on non-numeric arm labels ,invalid_declaration,static_strong
+1275,Where a multi-valued treatment is supported, marginal sensitivity model bounds ,implementation_gap,open
+1277,Where a multi-valued treatment is supported, `ey1` / `ey0` on a multi-arm fit ,invalid_declaration,runtime_tokens
+1278,Where a multi-valued treatment is supported," a scalar `Incremental(delta)`, as `incremental=` or in an `IPSI` plan, on a treatment or tilt node with other",invalid_declaration,message_shingles
+1279,Where a multi-valued treatment is supported, an `Incremental` mapping with a key that is not a level of the treatment or of a tilt node (R2) ,invalid_declaration,static_strong
+1284,Where a multi-valued treatment is supported," estimators that take two arms only: `ContinuousSurvivalTMLE`, `SurvivalDRTMLE`, `SurvivalCTMLE` and the adapt",implementation_gap,open
+1285,Where a multi-valued treatment is supported, a rule learner on more than two arms ,implementation_gap,open

@@ -1,0 +1,269 @@
+line,section,stated,best_code,hits,where,status,msg
+29,How to read a refusal,invalid_declaration,,0,,none,
+30,How to read a refusal,different_estimand,,0,,none,
+31,How to read a refusal,implementation_gap,,0,,none,
+32,How to read a refusal,inference_gap,,0,,none,
+33,How to read a refusal,api_redirection,,0,,none,
+73,How to read a refusal,implementation_gap;inference_gap,,0,,none,
+76,How to read a refusal,invalid_declaration,,0,,none,
+80,How to read a refusal,different_estimand,,0,,none,
+100,Not written yet,implementation_gap;inference_gap;invalid_declaration,,0,,none,
+101,Not written yet,api_redirection;different_estimand;implementation_gap;invalid_declaration,,0,,none,
+104,Not written yet,api_redirection;implementation_gap;inference_gap,inference_gap,6,test:tests/unit/test_continuous_longitudinal.py::test_summary_diagnostics_and_batteries_read_the_record@continuous_longitudinal,pass,"The sensitivity analyses of this package bound the effect of one point exposure, and a sustained regime over decision visits is not one: an E-value reads one point exposure's risk ratio. Read the regi"
+105,Not written yet,api_redirection;implementation_gap;invalid_declaration,,0,,none,
+106,Not written yet,implementation_gap;invalid_declaration,invalid_declaration,3,test:tests/unit/test_refusals_before_the_nuisance_fit.py::test_a_missing_treatment_composition_is_refused_before_any_learner[paf],pass,"A is missing on 35 row(s). A missing treatment is supported for arm means and their contrasts (ey, ate, rr, or) on in-sample TMLE and DRTMLE fits and, for point estimates, per-arm outcome-adaptive CTM"
+107,Not written yet,implementation_gap;invalid_declaration,,0,,none,
+108,Not written yet,invalid_declaration,,0,,none,
+110,Not written yet,implementation_gap;invalid_declaration,implementation_gap,4,src:src/cleverly/estimators/_strata.py:634,pass,"cv_evaluation=True with baseline strata reports the arm means and their linear  contrasts (ey, ate), the regime means and their contrasts (ey_regime, ate_regime),  and the learned-rule value (ey_learn"
+111,Not written yet,implementation_gap,,0,,none,
+112,Not written yet,implementation_gap;inference_gap,implementation_gap,22,test:tests/unit/test_missingness_tilt_targeted.py::TestWhatKeepsTheDiagnostic::test_an_excluded_fit_keeps_the_diagnostic[CTMLE],pass,"tipping_gamma(use_ci=True) follows a confidence limit, and the tilt of 'ate' claims no interval at gamma != 0: a collaborative fit estimates its treatment mechanism only as far as the missing-at-rando"
+113,Not written yet,api_redirection;implementation_gap,implementation_gap,5,src:src/cleverly/interventions/base.py:885,pass,"a treatment rule learned from the analysis sample is refused. A realized learned rule  defines a data-adaptive target, and inference for it needs conditions this API does  not check. For a population-"
+114,Not written yet,implementation_gap;inference_gap;invalid_declaration,invalid_declaration,2,src:src/cleverly/study.py:6833,pass,"{type(actual).__name__} on a design with PointTreatment(intermediate=...)  needs the level at which the intermediate is held: the fit learns one set  of rules per level, from the outcome regression at"
+115,Not written yet,api_redirection;different_estimand;implementation_gap;invalid_declaration,implementation_gap,5,src:src/cleverly/interventions/base.py:548,pass,"{holder} holds NaturalCourse(), the observed course, beside known regimes. A regime  fit has no natural-course column, so it does not report a known regime's  difference from current practice (X11 (c4"
+116,Not written yet,implementation_gap,implementation_gap,2,src:src/cleverly/study.py:3344,pass,"{owner}.against holds a second learned rule, item {position}. A learned-rule  fit holds one learned column on its folds, so it cannot report a contrast of  two learned rules (X11 (c3) in docs/roadmap."
+117,Not written yet,inference_gap;invalid_declaration,inference_gap,7,src:src/cleverly/interventions/learned.py:310,pass,"nu2_estimator='doubly_robust' on the bound of the value of the optimal rule with an  estimated mechanism: the side the rule's value pushes reads the setting's nu^2_sup, the  mean over W of the largest"
+118,Not written yet,different_estimand,implementation_gap,2,src:src/cleverly/interventions/base.py:885,other,"a treatment rule learned from the analysis sample is refused. A realized learned rule  defines a data-adaptive target, and inference for it needs conditions this API does  not check. For a population-"
+120,Not written yet,invalid_declaration,implementation_gap,2,src:src/cleverly/interventions/base.py:885,other,"a treatment rule learned from the analysis sample is refused. A realized learned rule  defines a data-adaptive target, and inference for it needs conditions this API does  not check. For a population-"
+121,Not written yet,different_estimand,different_estimand,22,src:src/cleverly/interventions/learned.py:2706,pass,"The EP rule learns the best rule given the modifiers, and the optimal value is defined  over every adjustment column, so the two agree only when the modifiers are the whole  adjustment set. Declare mo"
+123,Not written yet,api_redirection;invalid_declaration,,0,,none,
+126,Not written yet,implementation_gap,implementation_gap,54,test:tests/unit/test_ipsi_e2e.py::test_r4_refuses_a_tilt_beside_a_modified_treatment_policy@ipsi_e2e,pass,"regimen 'tilt then shift' sets node 'A2' by a modified treatment policy (Shift). IPSI estimates no density ratio for a modified treatment policy or a risk-ratio tilt, so it has no estimator for a plan"
+127,Not written yet,invalid_declaration,,0,,none,
+128,Not written yet,invalid_declaration,invalid_declaration,15,src:src/cleverly/methods.py:255,pass,"IPSI does not apply ratio_trim=. The trim follows lmtp's rule for a per-node density  ratio, and an IPSI tilt node has no such ratio in its weight. Omit ratio_trim=, or trim a static, dynamic or polic"
+130,Not written yet,implementation_gap,implementation_gap,4,src:src/cleverly/longitudinal/data.py:1988,pass,"baseline= is empty. A longitudinal fit needs at least one baseline covariate,  because the package fits no intercept-only nuisance design. X63"
+131,Not written yet,api_redirection,api_redirection,5,src:src/cleverly/longitudinal/estimator.py:543,pass,"{estimator} fits in sample. Its interval is the stacked estimating equation of in-sample  parametric fits. With a data-adaptive learner neither baseline has a root-n result, in  sample or cross-fitted"
+133,Not written yet,api_redirection,,0,,none,
+134,Not written yet,invalid_declaration,,0,,none,
+136,Not written yet,api_redirection,,0,,none,
+138,Not written yet,invalid_declaration,,0,,none,
+139,Not written yet,api_redirection,,0,,none,
+140,Not written yet,api_redirection,,0,,none,
+141,Not written yet,invalid_declaration,,0,,none,
+143,Not written yet,invalid_declaration,invalid_declaration,10,src:src/cleverly/methods.py:141,pass,"the SDR estimator fits no fluctuation, so it has no logistic shrink, iteration limit or  score tolerance. LTMLE takes {name}=, so pass the setting there."
+148,Not written yet,implementation_gap,,0,,none,
+149,Not written yet,inference_gap,invalid_declaration,14,src:src/cleverly/_inference_status.py:1561,pass_alt,"working_mechanism_plugin The collaborative search chose the treatment model, and for a time-to-event  outcome the censoring model, from the data, and no result shows that the  reported spread is a val"
+150,Not written yet,inference_gap,invalid_declaration,18,src:src/cleverly/_inference_status.py:1561,other,"working_mechanism_plugin The collaborative search chose the treatment model, and for a time-to-event  outcome the censoring model, from the data, and no result shows that the  reported spread is a val"
+158,Not written yet,inference_gap,,0,,none,
+161,Not written yet,inference_gap,,0,,none,
+166,Not written yet,api_redirection,api_redirection,43,test:tests/unit/test_fold_evaluated_cluster_refusal.py::TestTheRefusalText::test_unequal_sizes@fold_evaluated_cluster_refusal,pass,"cv_evaluation=True cannot be used with these clusters: their sizes differ (from 10 to 20 rows across 40 clusters). With clusters of different sizes, giving every fold the same weight can bias the esti"
+167,Not written yet,invalid_declaration,,0,,none,
+168,Not written yet,implementation_gap,,0,,none,
+171,Not written yet,inference_gap,inference_gap,8,src:src/cleverly/data/replicates.py:90,pass,"Successive-difference replication is built for systematic samples. Ash (2014, Theorem 1)  gives the form of its variance and no consistency result, and this package has read none  for a smooth functio"
+172,Not written yet,invalid_declaration,invalid_declaration,6,src:src/cleverly/data/replicates.py:102,pass,"type='JK2' is the paired-PSU jackknife of some agency files, and its constants differ by  agency. Declare type='JKn' with rscales= from the agency's documentation, or  type='other' with scale= and rsc"
+173,Not written yet,different_estimand,different_estimand,6,src:src/cleverly/data/replicates.py:109,pass,"A finite-population correction targets the finite-population parameter. This package  estimates the super-population parameter Psi(P_w) of the tilted law  (cleverly.data.weighting), whose with-replace"
+174,Not written yet,implementation_gap,invalid_declaration,3,src:src/cleverly/_inference_status.py:1561,other,"working_mechanism_plugin The collaborative search chose the treatment model, and for a time-to-event  outcome the censoring model, from the data, and no result shows that the  reported spread is a val"
+175,Not written yet,invalid_declaration,,0,,none,
+176,Not written yet,invalid_declaration,invalid_declaration,5,src:src/cleverly/longitudinal/estimator.py:6377,pass,"cluster_variance='jackknife' and {other} both replace the influence-curve  variance, so the fit would report two variances for one interval. Choose one variance: the default variance= and n_bootstrap="
+179,Not written yet,inference_gap,,0,,none,
+181,Not written yet,api_redirection,api_redirection,4,src:src/cleverly/inference/replicate.py:214,pass,"replicates= is read by the TMLE estimators. {engine} is a baseline or an auxiliary  of them, and no new work extends it (decision 2026-11-14). Fit TMLE, LTMLE, SDR or IPSI with the same design."
+182,Not written yet,implementation_gap,implementation_gap,4,src:src/cleverly/longitudinal/collaborative.py:223,pass,"SurvivalCTMLE does not take a replicate-weight design (replicates=). The collaborative  search has no design-based variance, as it has no clustered one. Fit LTMLE(survival_model='hazard') on the same "
+186,Not written yet,inference_gap,inference_gap,6,src:src/cleverly/inference/replicate.py:169,pass,"the targeting curve's intervals and band come from half-sample draws of the independent  units, and on a replicate design those draws would resample the PSU groups without the  design strata or the re"
+187,Not written yet,invalid_declaration,invalid_declaration,7,src:src/cleverly/learners/crossfit.py:1457,pass,"PSU-balanced cross-fitting needs at least two positive-weight PSU groups in every  design stratum, and design stratum {smallest} (in the order of the strata=  column's sorted values) holds {min(sizes)"
+188,Not written yet,invalid_declaration,,0,,none,
+189,Not written yet,inference_gap,inference_gap,7,src:src/cleverly/inference/replicate.py:191,pass,"this fit reports the refitted replicate variance (replicate_variance='refit'), and the  limits of this operation read the variance of re-targeted or bias-adjusted points, which  would need one refit p"
+191,Not written yet,api_redirection;implementation_gap;invalid_declaration,implementation_gap,11,test:tests/unit/test_weight_calibration.py::test_each_refusal_raises_with_its_record[case-control],pass,"inverse_weight_calibration() refuses a fit with a sampling design (two-phase or case-control): the test's null variance treats each row's treatment as a draw from its fitted score, which sampling on t"
+193,Not written yet,implementation_gap,,0,,none,
+197,Not written yet,invalid_declaration,,0,,none,
+198,Not written yet,inference_gap,inference_gap,2,src:src/cleverly/sensitivity/omitted_variable.py:1224,pass,"consistent_mechanism assume_consistent_mechanism=True: the bound of a {method!r} fit is a point  bound, and no source this package cites gives its standard error, because {why}. Read the point bounds "
+199,Not written yet,inference_gap,,0,,none,
+202,Not written yet,inference_gap,,0,,none,
+203,Not written yet,implementation_gap,implementation_gap,4,test:tests/unit/test_capability_row_predicates.py::TestEveryRefusedRowRaisesItsRecord::test_the_call_raises_what_the_row_declares[ctmle_oat],pass,"sensitivity 'marginal_bounds' is unavailable: a per-arm outcome-adaptive CTMLE declares a treatment learner that reads one column, the outcome prediction at one arm, so no learner for the mechanism on"
+204,Not written yet,invalid_declaration,,0,,none,
+205,Not written yet,invalid_declaration,,0,,none,
+206,Not written yet,implementation_gap,implementation_gap,5,src:src/cleverly/sensitivity/evalue.py:843,pass,"{key.estimand.upper()} needs a conditional baseline risk and a supported  conditional ratio target; neither is available. Call evalue(result, 'ate') for the marginal ATE of the same arms, which  descr"
+207,Not written yet,invalid_declaration,,0,,none,
+208,Not written yet,invalid_declaration,,0,,none,
+209,Not written yet,implementation_gap,,0,,none,
+210,Not written yet,implementation_gap,,0,,none,
+232,Targeting and fitting option refusals,api_redirection,api_redirection,16,src:src/cleverly/fluctuation/_score.py:263,pass,algorithm='one_step' already walks the universal least-favorable submodel in steps of  step_size. step_bound= bounds the steps of algorithm='iterative'.
+233,Targeting and fitting option refusals,invalid_declaration,invalid_declaration,8,test:tests/unit/test_step_bound.py::TestRefusals::test_r_c3_the_search_without_a_bound,pass,"step_search= chooses how a bounded step is taken, so it needs step_bound="
+234,Targeting and fitting option refusals,api_redirection,api_redirection,19,src:src/cleverly/longitudinal/hazard.py:207,pass,targeting='one_step' with survival_model='hazard' already walks the universal  least-favorable submodel in steps of step_size. step_bound= bounds the steps of targeting='iterative'.
+235,Targeting and fitting option refusals,invalid_declaration,invalid_declaration,28,src:src/cleverly/fluctuation/_score.py:81,pass,"fluctuation='linear' solves the score equation in one closed-form step, so it has no  iterate, stopping rule or step bound to choose. Remove iterate=, stopping= and  step_bound=, or use fluctuation='l"
+236,Targeting and fitting option refusals,invalid_declaration,invalid_declaration,21,test:tests/unit/test_sdr_e2e.py::test_r2_refuses_each_fluctuation_setting_by_name[stopping]@sdr_e2e,pass,"the SDR estimator fits no fluctuation, so it has no logistic shrink, iteration limit or score tolerance. LTMLE takes stopping=, so pass the setting there."
+237,Targeting and fitting option refusals,invalid_declaration,invalid_declaration,23,src:src/cleverly/methods.py:248,pass,"IPSI fits no fluctuation: Kennedy's estimator averages the influence function at the  fitted nuisances, so it has no logistic shrink, iteration limit, score tolerance or  submodel."
+238,Targeting and fitting option refusals,invalid_declaration,invalid_declaration,20,src:src/cleverly/methods.py:149,pass,"the sequential g-computation and IPW estimators fit no fluctuation, so they have no  logistic shrink, iteration limit or score tolerance. LTMLE takes {name}=, so pass the setting there."
+240,Targeting and fitting option refusals,invalid_declaration,invalid_declaration,29,src:src/cleverly/longitudinal/hazard.py:500,pass,"node_bounds at {time!r} has upper bounds summing to {total:g}; a hazard  fit needs them to sum to at most 1, so that the bounded hazards leave room  for no event. Lower the upper bounds at {time!r} so"
+241,Targeting and fitting option refusals,implementation_gap,implementation_gap,33,src:src/cleverly/methods.py:240,pass,"node_bounds= bounds the intercept fluctuation of a per-regimen mean. A working model over  regimens pools one fluctuation across the regimens, and its bounded form is not built. Fit node_bounds= witho"
+242,Targeting and fitting option refusals,invalid_declaration,invalid_declaration,19,src:src/cleverly/methods.py:234,pass,"{estimator} fits no logistic node fluctuation, so a node bound has nothing to bound. LTMLE(node_bounds=...) bounds the logistic fluctuation of each node."
+243,Targeting and fitting option refusals,invalid_declaration,invalid_declaration,28,src:src/cleverly/methods.py:1422,pass,"node_bounds= bounds the logistic fluctuation of each node of a longitudinal  iterated-mean fit, and a point-treatment functional has no such nodes. Remove it, or declare a longitudinal or TimeToEvent "
+244,Targeting and fitting option refusals,invalid_declaration,invalid_declaration,41,src:src/cleverly/longitudinal/hazard.py:488,pass,"node_bounds bounds cause(s) {named} at {time!r} and not {missing}; a  hazard fit bounds every cause of a node or none. A bounded node holds each  cause on a fixed scale, and an unbounded cause there w"
+245,Targeting and fitting option refusals,invalid_declaration,invalid_declaration,28,src:src/cleverly/estimators/_nuisance.py:1856,pass,"outcome_by_arm=True fits one outcome regression per treatment arm, so it needs  an arm-coded treatment. A continuous dose has no arms. Use outcome_by_arm=False, which fits one regression on the dose."
+247,Targeting and fitting option refusals,invalid_declaration,invalid_declaration,12,test:tests/unit/test_outcome_by_arm.py::TestTheRefusals::test_r_f3_a_longitudinal_design_refuses_the_setting[tmle],pass,longitudinal TMLE cannot apply point-treatment option(s): ['outcome_by_arm']. Remove them or use a PointTreatment design.
+251,Targeting and fitting option refusals,invalid_declaration,invalid_declaration,19,src:src/cleverly/estimators/ctmle.py:4355,pass,"strategy='oat' fits the treatment mechanism on the outcome predictions, so  treatment_adjustment= has no covariates to restrict. Use another strategy, or omit treatment_adjustment=."
+252,Targeting and fitting option refusals,different_estimand,different_estimand,13,src:src/cleverly/estimators/tmle.py:6573,pass,"incremental= shifts the fitted propensity score, so a mechanism on  {{{names}}} defines the shift on {{{names}}} and changes the estimand. Omit treatment_adjustment=, or treatment_covariates= in TMLE."
+277,AdaptiveIPTW refusals,api_redirection,,0,,none,
+278,AdaptiveIPTW refusals,api_redirection,,0,,none,
+279,AdaptiveIPTW refusals,api_redirection,,0,,none,
+280,AdaptiveIPTW refusals,implementation_gap,implementation_gap,3,src:src/cleverly/estimators/iptw.py:210,pass,"AdaptiveIPTW and intermediate= are not combined. A controlled direct effect fixes an  intermediate variable, and no weighting of AdaptiveIPTW is derived for that functional. Fit method='tmle'. F5"
+281,AdaptiveIPTW refusals,implementation_gap,,0,,none,
+282,AdaptiveIPTW refusals,implementation_gap,,0,,none,
+283,AdaptiveIPTW refusals,inference_gap,,0,,none,
+285,AdaptiveIPTW refusals,api_redirection,,0,,none,
+286,AdaptiveIPTW refusals,invalid_declaration,,0,,none,
+287,AdaptiveIPTW refusals,invalid_declaration,,0,,none,
+288,AdaptiveIPTW refusals,invalid_declaration,,0,,none,
+289,AdaptiveIPTW refusals,invalid_declaration,invalid_declaration,7,src:src/cleverly/estimators/iptw.py:245,pass,"A cross-fitted AdaptiveIPTW trains fold k's reduced regression on designs from models that  left out fold k and the training row's own fold, so it needs at least three folds. Pass n_folds=3 or more, o"
+290,AdaptiveIPTW refusals,inference_gap,,0,,none,
+291,AdaptiveIPTW refusals,invalid_declaration,,0,,none,
+292,AdaptiveIPTW refusals,inference_gap,,0,,none,
+299,AdaptiveIPTW refusals,api_redirection,,0,,none,
+300,AdaptiveIPTW refusals,api_redirection,,0,,none,
+315,DoseResponseTMLE refusals,invalid_declaration,invalid_declaration,3,src:src/cleverly/estimators/dose_response.py:1034,pass,"the dose takes only {distinct} distinct values: a smoothed curve integrates the  outcome regression over every dose in the interval, and a discrete dose has no  density between its values. Fit the lev"
+319,DoseResponseTMLE refusals,implementation_gap,,0,,none,
+322,DoseResponseTMLE refusals,invalid_declaration,invalid_declaration,7,test:tests/unit/test_dose_response_study.py::test_a_support_that_cuts_a_kernel_is_refused_before_any_learner[two pairs]@dose_response_study,pass,"316 rows have a declared dose support that excludes doses inside the kernel of pair(s) dose_response[h=0.4,a=1], dose_response[h=0.4,a=3]: the smoothed curve at those pairs averages the outcome regres"
+327,DoseResponseTMLE refusals,implementation_gap,,0,,none,
+328,DoseResponseTMLE refusals,implementation_gap,,0,,none,
+329,DoseResponseTMLE refusals,invalid_declaration,invalid_declaration,2,src:src/cleverly/assessment.py:6998,pass,"each pair is a smoothed mean outcome at one dose, not a contrast, so there is no ratio  to convert."
+339,Adaptive TMLE refusals,implementation_gap,implementation_gap,3,src:src/cleverly/study.py:1358,pass,weights weights fits its working-model selection and the projection its interval covers  without weights; no weighted form is derived here. cluster cluster treats the pooled rows as independent: its c
+340,Adaptive TMLE refusals,implementation_gap,,0,,none,
+348,Adaptive TMLE refusals,invalid_declaration,,0,,none,
+349,Adaptive TMLE refusals,implementation_gap,implementation_gap,5,src:src/cleverly/study.py:1099,pass,"Adaptive TMLE for a trial with external data is derived for a binary treatment  (arXiv:2405.07186v2, Sec 2). Fit the trial rows alone with PointTreatment, which takes more than two arms. F40"
+350,Adaptive TMLE refusals,implementation_gap,implementation_gap,4,src:src/cleverly/study.py:1358,pass,weights weights fits its working-model selection and the projection its interval covers  without weights; no weighted form is derived here. cluster cluster treats the pooled rows as independent: its c
+352,Adaptive TMLE refusals,api_redirection;inference_gap,,0,,none,
+365,MediationTMLE refusals,implementation_gap,implementation_gap,11,test:tests/unit/test_mediation_refusals.py::test_the_undeclared_roles_refuse[strata],pass,"MediatedTreatment(strata=) is not implemented: the mediation targeting step of Díaz et al. (2021) is fitted on complete, unweighted, independent rows, and no stratum enters its clever covariates or it"
+377,MediationTMLE refusals,invalid_declaration,,0,,none,
+380,MediationTMLE refusals,implementation_gap,,0,,none,
+381,MediationTMLE refusals,implementation_gap,,0,,none,
+382,MediationTMLE refusals,invalid_declaration,,0,,none,
+489,Missing-outcome natural-course contracts,implementation_gap;invalid_declaration,,0,,none,
+490,Missing-outcome natural-course contracts,implementation_gap;invalid_declaration,,0,,none,
+491,Missing-outcome natural-course contracts,invalid_declaration,,0,,none,
+517,Missing-outcome natural-course contracts,invalid_declaration,,0,,none,
+518,Missing-outcome natural-course contracts,invalid_declaration,,0,,none,
+519,Missing-outcome natural-course contracts,invalid_declaration,,0,,none,
+520,Missing-outcome natural-course contracts,invalid_declaration,invalid_declaration,3,test:tests/unit/test_split_plan.py::TestCrossFittingConfiguration::test_a_plan_conflicts_with_disabled_cross_fitting,pass,split_plan requires enabled cross-fitting with at least two folds
+521,Missing-outcome natural-course contracts,invalid_declaration,,0,,none,
+522,Missing-outcome natural-course contracts,invalid_declaration,,0,,none,
+523,Missing-outcome natural-course contracts,invalid_declaration,,0,,none,
+524,Missing-outcome natural-course contracts,implementation_gap,,0,,none,
+581,Missing-outcome arm-indexed contract,implementation_gap;invalid_declaration,,0,,none,
+583,Missing-outcome arm-indexed contract,invalid_declaration,,0,,none,
+599,Missing-outcome arm-indexed contract,implementation_gap,,0,,none,
+600,Missing-outcome arm-indexed contract,implementation_gap,,0,,none,
+601,Missing-outcome arm-indexed contract,implementation_gap,,0,,none,
+602,Missing-outcome arm-indexed contract,implementation_gap,,0,,none,
+603,Missing-outcome arm-indexed contract,implementation_gap,,0,,none,
+604,Missing-outcome arm-indexed contract,implementation_gap,,0,,none,
+605,Missing-outcome arm-indexed contract,invalid_declaration,invalid_declaration,2,src:src/cleverly/estimators/tmle.py:5519,pass,"A continuous outcome with q_bounds=None takes its scale {HELD_OUT_SCALE},  and no reviewed result covers that scale {_SCALE_AUDIT}. Declare q_bounds equal to the known outcome support {_SCALE_REMEDY}."
+606,Missing-outcome arm-indexed contract,implementation_gap,,0,,none,
+607,Missing-outcome arm-indexed contract,implementation_gap,,0,,none,
+608,Missing-outcome arm-indexed contract,implementation_gap,,0,,none,
+609,Missing-outcome arm-indexed contract,implementation_gap,,0,,none,
+610,Missing-outcome arm-indexed contract,implementation_gap,,0,,none,
+611,Missing-outcome arm-indexed contract,implementation_gap,,0,,none,
+612,Missing-outcome arm-indexed contract,inference_gap,,0,,none,
+707,Hazard and isotonic survival refusals,invalid_declaration,invalid_declaration,38,src:src/cleverly/longitudinal/hazard.py:5081,pass,"survival_model='hazard' needs an event indicator at every node, and this fit  declares one end-of-study outcome. A hazard is the chance of the event at a node  among the units still at risk, so an out"
+708,Hazard and isotonic survival refusals,invalid_declaration,invalid_declaration,14,src:src/cleverly/longitudinal/hazard.py:5087,pass,"isotonic=True makes a curve over the horizons monotone, and an end-of-study fit  reports one horizon."
+710,Hazard and isotonic survival refusals,api_redirection,api_redirection,64,src:src/cleverly/longitudinal/hazard.py:215,pass,"msm= with isotonic=True is not built. The isotonic projection moves the levels of one  curve and leaves their influence curves as they were, and a working model fitted to  projected levels has no infl"
+716,Hazard and isotonic survival refusals,api_redirection,api_redirection,19,src:src/cleverly/longitudinal/hazard.py:207,pass,targeting='one_step' with survival_model='hazard' already walks the universal  least-favorable submodel in steps of step_size. step_bound= bounds the steps of targeting='iterative'.
+717,Hazard and isotonic survival refusals,api_redirection,api_redirection,37,src:src/cleverly/longitudinal/hazard.py:226,pass,"msm= with survival_model='hazard' needs targeting='one_step'. A working model's cells  span the horizons, and the per-horizon algorithm restarts from the initial hazards at  each horizon, so no one se"
+718,Hazard and isotonic survival refusals,api_redirection,api_redirection,51,src:src/cleverly/longitudinal/hazard.py:4853,pass,"regimen {label!r} holds a modified treatment policy at node {time}, after the first  decision. The policy reads the treatment each unit would have received at that node  under the earlier intervention"
+719,Hazard and isotonic survival refusals,api_redirection,api_redirection,26,src:src/cleverly/longitudinal/hazard.py:251,pass,"regimen {label!r} holds a fitted policy, and survival_model='hazard' does not  build the fold-average parameter of a policy fitted on each fold. Use survival_model='iterated_mean', which builds it."
+720,Hazard and isotonic survival refusals,api_redirection,api_redirection,60,src:src/cleverly/longitudinal/hazard.py:2234,pass,"regimen {label!r} draws its treatment from a known policy at {at}, which  gives {paths} treatment paths with positive probability. The hazard fit holds the  hazards of every path for every unit and ca"
+721,Hazard and isotonic survival refusals,api_redirection,api_redirection,52,src:src/cleverly/longitudinal/separable.py:221,pass,"a Separable regimen is built for one baseline treatment held over every node,  and this design declares a treatment at {data.n_decisions} nodes. A separable  effect splits that one treatment into the "
+722,Hazard and isotonic survival refusals,api_redirection,api_redirection,45,src:src/cleverly/longitudinal/hazard.py:278,pass,"msm= with survival_model='hazard' cannot take the modified treatment policy  {label!r}. Each such policy is targeted by its own weighted walk, and a coefficient  score sums cells of every regimen, so "
+723,Hazard and isotonic survival refusals,api_redirection,api_redirection,46,src:src/cleverly/longitudinal/hazard.py:301,pass,"a Separable regimen and the modified treatment policy {label!r} cannot share one  fit. A separable fit targets every regimen of the fit on the two hazard factors, and  a modified treatment policy need"
+724,Hazard and isotonic survival refusals,api_redirection,api_redirection,32,src:src/cleverly/longitudinal/hazard.py:4828,pass,regimen {label!r} holds a modified treatment policy at the first of {n_decisions}  decisions. survival_model='hazard' targets a modified treatment policy on one  baseline treatment held over every nod
+725,Hazard and isotonic survival refusals,api_redirection,api_redirection,18,src:src/cleverly/longitudinal/hazard.py:4805,pass,"survival_model='hazard' on a design with a treatment at several nodes needs a  categorical treatment at every node, and node {time} ({name!r}) {what}. Use survival_model='iterated_mean'."
+726,Hazard and isotonic survival refusals,api_redirection,api_redirection,50,src:src/cleverly/longitudinal/hazard.py:4778,pass,"markov_order= restricts each node's hazard to the last nodes of the history, and  survival_model='hazard' on a design with a treatment at several nodes builds its paths  and their hazards on the whole"
+727,Hazard and isotonic survival refusals,api_redirection,api_redirection,39,src:src/cleverly/longitudinal/pooled_hazards.py:129,pass,hazard_pooling='pooled' cannot take the modified treatment policy {label!r}.  The pooled hazard fit predicts every regimen at its plan's treatment values  and builds no design at a shifted dose. Set h
+728,Hazard and isotonic survival refusals,api_redirection,api_redirection,45,src:src/cleverly/longitudinal/hazard.py:323,pass,"the truncation replay re-targets the retained initial hazards of one shared walk, and  regimen {label!r} was targeted by its own weighted walk, whose slot hazards and loss  weights the replay does not"
+729,Hazard and isotonic survival refusals,api_redirection,api_redirection,109,src:src/cleverly/longitudinal/hazard.py:4886,pass,"{keyword} declares the {what} of {name!r} at node {time}, one value per row at the  observed treatment history. survival_model='hazard' on a design with a treatment at  several nodes weights the hazar"
+730,Hazard and isotonic survival refusals,api_redirection,api_redirection,42,test:tests/unit/test_hazard_time_varying_multinode.py::test_h27_a_policy_or_a_tilt_at_any_node_is_refused[tilt-2],pass,regimen 'tilted' holds an odds tilt of the declared treatment mechanism at node 2. survival_model='hazard' on a design with a treatment at several nodes and covariates measured after baseline is not b
+731,Hazard and isotonic survival refusals,api_redirection,api_redirection,67,src:src/cleverly/longitudinal/hazard_backward.py:202,pass,"survival_model='hazard' with covariates measured after baseline  ({', '.join(names)}) needs targeting='one_step'. The fit targets each node's hazards  and the regression of its future once, after the "
+732,Hazard and isotonic survival refusals,api_redirection,api_redirection,53,src:src/cleverly/longitudinal/hazard_backward.py:215,pass,"msm= with survival_model='hazard' on a design with covariates measured after baseline is  not built. Each regimen is targeted by its own backward pass, and a coefficient score sums  cells of every reg"
+733,Hazard and isotonic survival refusals,api_redirection,api_redirection,63,src:src/cleverly/longitudinal/hazard_backward.py:249,pass,"stopping={rule!r} with survival_model='hazard' on a design with covariates measured  after baseline is not built. The rule sets each target's threshold from the spread of  its whole influence curve, w"
+734,Hazard and isotonic survival refusals,api_redirection,api_redirection,35,src:src/cleverly/longitudinal/hazard_backward.py:261,pass,"the replay re-targets retained initial hazards, and this fit's regressions of the future  were fitted on outcomes built from targeted later hazards, which change with g_bounds, so  a replay would refi"
+813,Engine settings on a method object,implementation_gap;invalid_declaration,,0,,none,
+817,Engine settings on a method object,inference_gap,,0,,none,
+818,Engine settings on a method object,inference_gap,inference_gap,7,src:src/cleverly/methods.py:1489,pass,"variance='policy_weighted' computes the variance of an influence curve made of node  residuals weighted by the policy ratio. IPSI's influence function (Kennedy 2019,  Theorem 2) adds a term for the es"
+821,Engine settings on a method object,api_redirection,api_redirection,21,src:src/cleverly/methods.py:1555,pass,joint_learner joint_learner= replaces every sequential regression and unset mechanism of an LTMLE  fit with one Deep LTMLE network per fold. No method object carries it. A fit with  stack Fit the esti
+822,Engine settings on a method object,invalid_declaration,,0,,none,
+823,Engine settings on a method object,api_redirection,api_redirection,2,src:src/cleverly/methods.py:1555,pass,joint_learner joint_learner= replaces every sequential regression and unset mechanism of an LTMLE  fit with one Deep LTMLE network per fold. No method object carries it. A fit with  stack Fit the esti
+824,Engine settings on a method object,api_redirection,api_redirection,3,src:src/cleverly/methods.py:1555,pass,joint_learner joint_learner= replaces every sequential regression and unset mechanism of an LTMLE  fit with one Deep LTMLE network per fold. No method object carries it. A fit with  stack Fit the esti
+834,Kept fold learners,implementation_gap,implementation_gap,21,test:tests/unit/test_keep_learners.py::test_ctmle_refuses,pass,"`keep_learners=True` is not available on CTMLE: its collaborative search fits a treatment mechanism per candidate covariate set on selection splits of its own, which the kept keys and fold labels cann"
+835,Kept fold learners,implementation_gap,,0,,none,
+836,Kept fold learners,implementation_gap,implementation_gap,9,test:tests/unit/test_mediation_refusals.py::test_keeping_the_fold_learners_is_refused_as_a_gap,pass,keep_learners is not yet available for MediationTMLE; it ships in a later release. Fit without `keep_learners`. X94 in docs/roadmap.md tracks this. Fit without keep_learners.
+837,Kept fold learners,implementation_gap,,0,,none,
+838,Kept fold learners,invalid_declaration,,0,,none,
+849,Restricted means on the study route,invalid_declaration,invalid_declaration,5,src:src/cleverly/study.py:6779,pass,"{type(actual).__name__}(restricted_horizons=...) asks for restricted means  of a time to an event, and a point-treatment design has one outcome and no  follow-up time; declare TimeToEvent to ask that "
+850,Restricted means on the study route,different_estimand,,0,,none,
+853,Restricted means on the study route,inference_gap,inference_gap,24,test:tests/unit/test_restricted_mean_estimand.py::TestRefusals::test_rg5_the_drift_engine_refuses_at_construction,pass,"SurvivalDRTMLE reports no restricted mean. Its drift correction regresses residuals on scalar indices of the initial fits (Díaz 2019, Section 5), a pattern whose remainder has not been audited for any"
+873,Collaborative TMLE of a risk curve,implementation_gap,implementation_gap,2,src:src/cleverly/longitudinal/collaborative.py:145,pass,"SurvivalCTMLE selects the mechanisms of a time-to-event outcome with one event type,  and this fit declares two or more causes. Stitelman and van der Laan (2010) define one  event type, and no source "
+874,Collaborative TMLE of a risk curve,implementation_gap,invalid_declaration,2,src:src/cleverly/longitudinal/collaborative.py:295,other,"SurvivalCTMLE does not take density_bins= or ratio='classifier'. Both set how a  continuous dose or a policy ratio is estimated, and the fit reads static arms of a  binary treatment."
+875,Collaborative TMLE of a risk curve,implementation_gap,,0,,none,
+876,Collaborative TMLE of a risk curve,api_redirection,,0,,none,
+878,Collaborative TMLE of a risk curve,implementation_gap,implementation_gap,3,src:src/cleverly/longitudinal/collaborative.py:236,pass,"SurvivalCTMLE runs the per-horizon fluctuation of the source. targeting='one_step' walks  every horizon together, which would make the selection joint across horizons, and no  source gives that select"
+882,Collaborative TMLE of a risk curve,invalid_declaration,invalid_declaration,2,src:src/cleverly/longitudinal/collaborative.py:290,pass,"SurvivalCTMLE does not take q_bounds=. The outcome is an event indicator on [0, 1], so  there is no outcome range to declare."
+883,Collaborative TMLE of a risk curve,invalid_declaration,invalid_declaration,2,src:src/cleverly/longitudinal/collaborative.py:369,pass,"every row at risk of censoring at node {node} (time {time:g}) is censored there, so  no unit is at risk of the event at that node or after it, and the censoring model has  no retained row to fit. Set "
+884,Collaborative TMLE of a risk curve,implementation_gap,implementation_gap,2,src:src/cleverly/longitudinal/collaborative.py:325,pass,"simulated_confounding has no replay for a SurvivalCTMLE result. Each replayed panel would  rerun the collaborative selection, and no study measures that replay. X62"
+939,The Deep LTMLE joint learner,api_redirection,api_redirection,5,test:tests/unit/test_joint_seam.py::test_hazard_pooling_is_refused,pass,"`joint_learner` replaces the untargeted iterated-mean recursion of `LTMLE` and nothing else. `hazard_pooling='pooled'` changes the censoring factor to one model pooled over the nodes, which the joint "
+940,The Deep LTMLE joint learner,api_redirection,api_redirection,7,test:tests/unit/test_joint_seam.py::test_other_estimators_refuse_the_joint_learner[SequentialIPW],pass,"`joint_learner` replaces the untargeted iterated-mean recursion of `LTMLE` and nothing else. SequentialIPW fits its own sequence of regressions or models, which the joint learner's heads do not fit, a"
+945,The Deep LTMLE joint learner,api_redirection,api_redirection,5,src:src/cleverly/longitudinal/joint.py:206,pass,"The joint learner's tokens carry a survival or end-of-follow-up outcome. A repeated  outcome is part of the history of later nodes, which its layout does not encode. Use `outcome_learner=`."
+946,The Deep LTMLE joint learner,api_redirection,api_redirection,2,test:tests/unit/test_joint_seam.py::test_hazard_pooling_is_refused,pass,"`joint_learner` replaces the untargeted iterated-mean recursion of `LTMLE` and nothing else. `hazard_pooling='pooled'` changes the censoring factor to one model pooled over the nodes, which the joint "
+947,The Deep LTMLE joint learner,api_redirection,,0,,none,
+948,The Deep LTMLE joint learner,api_redirection,api_redirection,5,src:src/cleverly/longitudinal/joint.py:1001,pass,"These declared probabilities are read in the weighted sample, so the fit  estimates a tilt of each with that node's learner, which the joint learner's  heads do not fit. target `outcome_learner=`."
+949,The Deep LTMLE joint learner,api_redirection,api_redirection,10,src:src/cleverly/longitudinal/joint.py:1030,pass,"The joint learner is trained on the units that follow each regimen, with  one counterfactual pass that sets every treatment to the regimen's arm and  every censoring indicator to observed. Under a sto"
+969,Eliminated competing events,implementation_gap,implementation_gap,10,src:src/cleverly/sensitivity/evalue.py:689,pass,"this fit eliminates {list(eliminated)}, and its identification also needs  no unmeasured common cause of the prevented events and the outcome. The  E-value bounds unmeasured treatment-outcome confound"
+971,Eliminated competing events,implementation_gap,,0,,none,
+972,Eliminated competing events,api_redirection,,0,,none,
+982,Separable effects,api_redirection,api_redirection,6,src:src/cleverly/longitudinal/separable.py:139,pass,"a Separable regimen needs the cause-specific hazards at two treatment levels, which only  LTMLE(survival_model='hazard') fits. Fit LTMLE(survival_model='hazard', targeting='one_step')."
+985,Separable effects,implementation_gap,implementation_gap,4,src:src/cleverly/longitudinal/separable.py:175,pass,a Separable regimen is not combined with a learned regimen or a marginal structural model. Fit the separable regimens in their own fit. X91
+990,Separable effects,inference_gap,inference_gap,3,src:src/cleverly/longitudinal/separable.py:209,pass,"a Separable regimen is identified with baseline covariates only here. With  covariates measured after baseline ({', '.join(later)}), Stensrud et al.  (2021), Equation (19), identify the separable effe"
+994,Separable effects,invalid_declaration,,0,,none,
+1007,Blip projections,different_estimand,different_estimand,14,src:src/cleverly/longitudinal/regimen.py:2047,pass,regimen {regimen.label!r} sets the continuous node  {data.treatment_names[time - 1]!r} to a fixed dose or rule. A static dose on  a continuous treatment is not pathwise differentiable (Díaz et al. 202
+1008,Blip projections,api_redirection,api_redirection,2,src:src/cleverly/longitudinal/blip.py:175,pass,"a held design has one decision at node 1 and no later decision to hold at the reference,  so its only blip is the effect of the baseline decision given the baseline. Fit LTMLE({'treat': 1, 'control': "
+1009,Blip projections,invalid_declaration,,0,,none,
+1010,Blip projections,invalid_declaration,implementation_gap,5,src:src/cleverly/validation/_markov_placebo.py:129,other,a vector node with a continuous component has no Markov kernel X82
+1012,Blip projections,invalid_declaration,,0,,none,
+1014,Blip projections,invalid_declaration,,0,,none,
+1016,Blip projections,invalid_declaration,,0,,none,
+1018,Blip projections,invalid_declaration,,0,,none,
+1034,Data-tuned caps,implementation_gap,implementation_gap,7,src:src/cleverly/interventions/tuning.py:1308,pass,"policy {policy_name!r} tunes its map with the outcome. A map chosen to optimize the  outcome is a learned policy, whose value needs a limiting-policy condition and its  own contract (docs/roadmap.md X"
+1037,Data-tuned caps,invalid_declaration,api_redirection,2,src:src/cleverly/estimators/_tuned_policies.py:266,other,a treatment that is not one continuous dose A tuned cap reads a quantile of the dose law. At a vector treatment it applies to a continuous component of a  JointPolicy.
+1039,Data-tuned caps,inference_gap,inference_gap,4,src:src/cleverly/interventions/fitted.py:130,pass,"policy {name!r} is fitted by a callable, which declares no pathwise derivative of  its fitting rule. The population target needs that derivative in the influence  curve, and only the declared tuners h"
+1065,Data-tuned caps,api_redirection;invalid_declaration,api_redirection,2,src:src/cleverly/estimators/_tuned_policies.py:266,pass,a treatment that is not one continuous dose A tuned cap reads a quantile of the dose law. At a vector treatment it applies to a continuous component of a  JointPolicy.
+1066,Data-tuned caps,inference_gap,inference_gap,8,src:src/cleverly/estimators/_tuned_policies.py:238,pass,"the bootstrap on the fold-average target The fold-average parameter depends on the split, so a resample redefines it. Set n_bootstrap=0, or declare target='population' with a finite-dimensional tuner."
+1067,Data-tuned caps,different_estimand,different_estimand,4,src:src/cleverly/longitudinal/estimator.py:7950,pass,"repeats above 1 is not combined with target='fold_average': each split  defines its own fold-average parameter, so a median over splits  estimates none of them. Set repeats=1, or declare target='popul"
+1076,Known-score ATT and ATC,inference_gap,inference_gap,2,src:src/cleverly/data/known_mechanism.py:156,pass,"known_score mechanism, and this fit estimates the mechanism. The weighting term then carries the  first-order error of g_n, which the reported curve omits, so no interval holds. arm_mean"
+1079,Known-score ATT and ATC,inference_gap,inference_gap,9,src:src/cleverly/data/known_mechanism.py:226,pass,"{reader} recomputes the ATT and ATC as the mean over the conditioning arm, and it is  known_score arm_mean"
+1094,Riesz-representer TMLE,implementation_gap,,0,,none,
+1095,Riesz-representer TMLE,implementation_gap,,0,,none,
+1096,Riesz-representer TMLE,api_redirection,api_redirection,3,src:src/cleverly/riesz/_refusals.py:187,pass,"an incremental or risk-ratio-tilt intervention depends on the treatment mechanism, so the  target is not a linear functional of the outcome regression and has no representer of  the kind this engine f"
+1097,Riesz-representer TMLE,invalid_declaration,,0,,none,
+1098,Riesz-representer TMLE,inference_gap,inference_gap,2,src:src/cleverly/riesz/_refusals.py:235,pass,"a direct representer is a cross-fitted minimum-distance fit (Chernozhukov, Newey and  Singh 2022, equation (3.7)); an in-sample fit has no rate or inference result. Keep cross-fitting on, or use repre"
+1100,Riesz-representer TMLE,invalid_declaration,invalid_declaration,2,src:src/cleverly/riesz/_refusals.py:266,pass,"a {strategy} representer fits no treatment, censoring or missingness model, so the  declared learner would be ignored. Drop the mechanism learner, or use representer=AnalyticRepresenter()."
+1101,Riesz-representer TMLE,implementation_gap,implementation_gap,4,src:src/cleverly/riesz/_refusals.py:315,pass,"the default dictionary for stage {stage} has {columns} columns at this training  size, above the {DICTIONARY_LIMIT:,} the minimum-distance solver accepts; a  sparse-grid or interaction-order sieve tha"
+1102,Riesz-representer TMLE,implementation_gap,implementation_gap,2,src:src/cleverly/riesz/_refusals.py:305,pass,"the declared dictionary for stage {stage} has {columns} columns at this training  size, above the {DICTIONARY_LIMIT:,} the minimum-distance solver accepts. Pass a dictionary of at most {DICTIONARY_LIM"
+1103,Riesz-representer TMLE,implementation_gap,,0,,none,
+1104,Riesz-representer TMLE,implementation_gap;inference_gap,,0,,none,
+1128,Refutation runs,implementation_gap,,0,,none,
+1130,Refutation runs,implementation_gap,,0,,none,
+1131,Refutation runs,invalid_declaration,,0,,none,
+1145,A different question,api_redirection;implementation_gap,,0,,none,
+1146,A different question,different_estimand,different_estimand,2,src:src/cleverly/sensitivity/positivity.py:676,pass,"{result.data.treatment_name} is continuous, so there is no per-arm  propensity to tabulate and this report has no rows to fill. A shift's  positivity question is whether the density ratio g(a - delta "
+1147,A different question,api_redirection;implementation_gap,invalid_declaration,6,src:src/cleverly/sensitivity/evalue.py:702,other,"an E-value on a TimeToEvent fit reads the risk ratio of two reported risks  at one horizon; choose them as estimand=(numerator, denominator) from  {sorted(getattr(result, 'parameter_index', None) or {"
+1148,A different question,different_estimand,different_estimand,5,src:src/cleverly/longitudinal/estimator.py:1170,pass,"a competing-risk fit reports one cumulative incidence per cause, and 1 - one cause's  incidence is not all-cause survival. Event-free survival is 1 - the sum of the  cause-specific incidences. Use inc"
+1151,A different question,different_estimand,,0,,none,
+1160,A different question,invalid_declaration,,0,,none,
+1163,A different question,api_redirection,,0,,none,
+1175,Wrong by construction,invalid_declaration,invalid_declaration,4,src:src/cleverly/longitudinal/structural.py:350,pass,"{self.field(role)}={type(spec).__name__} only classifies, but a  structural nested mean regresses every target outside {0, 1} (a  non-binary outcome, a continuous treatment, or a blip feature product "
+1184,Wrong by construction,implementation_gap;invalid_declaration,,0,,none,
+1186,Wrong by construction,different_estimand,,0,,none,
+1191,Wrong by construction,invalid_declaration,,0,,none,
+1194,Wrong by construction,inference_gap,implementation_gap,2,src:src/cleverly/interventions/base.py:885,other,"a treatment rule learned from the analysis sample is refused. A realized learned rule  defines a data-adaptive target, and inference for it needs conditions this API does  not check. For a population-"
+1196,Wrong by construction,invalid_declaration,,0,,none,
+1197,Wrong by construction,invalid_declaration,,0,,none,
+1199,Wrong by construction,invalid_declaration,,0,,none,
+1201,Wrong by construction,invalid_declaration,,0,,none,
+1202,Wrong by construction,invalid_declaration,,0,,none,
+1203,Wrong by construction,invalid_declaration,implementation_gap,3,src:src/cleverly/sensitivity/_simulated_confounding_longitudinal.py:72,other,"simulated_confounding replays a survival or competing-risk fit whose treatment is one  baseline decision held over every node. The replay can keep a unit at risk past its  observed follow-up, and a la"
+1204,Wrong by construction,invalid_declaration,,0,,none,
+1205,Wrong by construction,invalid_declaration,,0,,none,
+1206,Wrong by construction,api_redirection,api_redirection,4,src:src/cleverly/longitudinal/estimator.py:1010,pass,"unexpected keyword
+    # argument a further per-unit factor in
+    # the clever covariate's denominator at every node weights observation weights are a column of the data rather than a setting on the "
+1207,Wrong by construction,invalid_declaration,,0,,none,
+1275,Where a multi-valued treatment is supported,implementation_gap,,0,,none,
+1278,Where a multi-valued treatment is supported,invalid_declaration,invalid_declaration,11,test:tests/unit/test_ipsi_e2e.py::test_r3_refuses_a_scalar_tilt_at_a_node_with_three_levels@ipsi_e2e,pass,"a scalar odds multiplier names two arms; node 'A2' has 3 levels ([0.0, 1.0, 2.0]). Declare one factor per level, for example Incremental({0.0: 2.0}), which multiplies the odds of 0.0 against every unn"
+1284,Where a multi-valued treatment is supported,implementation_gap,,0,,none,
+1285,Where a multi-valued treatment is supported,implementation_gap,,0,,none,

@@ -2,39 +2,29 @@
 
 ## Current state
 
-- State (2026-12-09 plan phase end): label fixes F5, F7, F9, X151-F12 (first part), X156-F8, X150-F6
-  and the minors are merged (see the log). Open on cleverly-tmle:
-  - X182-F8: PR #1099 (branch `claude/x182-f8-study`, head 4d3fc8bb): study
-    `clustered-in-sample-tmle` run and registered as row T12; hard qualifier `large_clusters`
-    for in-sample clustered fits (largest cluster > 18 rows, or > 7% of the rows at 40+
-    clusters); T11.in_sample declares it. Waiting on CI, then admin-merge.
-  - X182-F12 (X151-F12 second part: a two-phase fit with non-constant user weights over the
-    phase-two rows keys `user_weights="non_constant"` and matches no row): PR #1102 (branch
-    `claude/x182-f12`). Waiting on CI.
-  - X182-F10: implemented and reviewed on `claude/project-thread-8so6ov`; PR after #1093.
-- Plan phase for items 1 to 4: DONE (2026-12-09). All plans Opus-reviewed to clean.
-  1. X182-F13 (cluster-size gap in the clustered rows other than T12): finding
-     `external-review/library-audit-2026-12-06/findings/X182-F13.md` (major, label; witnesses
-     on #1099 4d3fc8bb). Plan `fixes/F13-cluster-limits/plan.md` Rev 3 (reviews 1, 2 beside it):
-     option `cluster_size=(by_rows, by_weight)` max/mean imbalance over the fit and each
-     stratum, exact-id `CLUSTER_LIMITS`, required on both sides; replaces #1099's
-     `large_clusters`. Implement on main AFTER #1099 merges. Studies moved: none.
-     Follow-up finding X182-F14 (minor, open, owner X182): cluster count within a tier and
-     size spread that max/mean does not bound.
-  2. X165-F6: plan `fixes/X165-F6/plan.md` Rev 3 (review-1.md holds reviews 1 and 2): the
-     learned three-node row becomes `G47.three_node`; blip rows keep G66 (manifest embeds it);
-     engine test scoped to bare parents plus a mutation control.
-  3. Refusal-table cross-check and 4. A7 horizons / reference_df checks: plan
-     `fixes/cross-checks-plan.md` Rev 2 (probes p16 refusal table, p17 K-node horizons incl.
-     survival at K=6,7, exact reference_df counts; kinds_of / T_REFERENCE_SLUGS extension in the
-     strict-p03 minors batch after F13). X156-F6 repros: done.
+- State (2026-12-09 ~11:15Z, implementation phase, implementation-phase thread
+  cmsg_01SGEzGjUnRawkmyRzYxJfL95GBj6v4bY8nzvCbCzJQBDk, plans branch claude/project-thread-iuib8q):
+  1. X182-F13: NOT STARTED. Waits on #1099 merging (thread "Land X182 findings and owed reruns")
+     and on Eric's equal-size card (strict measured sizes vs a tolerance) in thread "Finish audit
+     row X182". Plan `fixes/F13-cluster-limits/plan.md` Rev 3. F14 (minor, open) goes with F13.
+  2. X165-F6 (G47.three_node) plus X182-F15 docs: cleverly-tmle PR #1106 (branch
+     claude/project-thread-iuib8q, head e56b847f), reviewed; waiting on CI, then admin-merge.
+  3. Cross-checks: p17/p18 done (F15). p19 reference_df: 21 of 21 pass. p16 refusal table:
+     424 of 453 rows tied, reverse check passes, findings X182-F16 (rows 207/208 code, 210
+     stale) and X182-F17 (row 1160 bare ValueError). A3 stays pending on 29 rows listed in
+     coverage.md; scripts in `probes/p16/` (batch scripts read /tmp scratch paths of this
+     session; `assemble.py` documents the tie rules; the committed CSVs are the record).
+  4. Strict-p03 kinds_of / T_REFERENCE_SLUGS: already on cleverly-tmle main (44a18329, #1074);
+     no work. F16 doc fix + F17 coded errors: cleverly-tmle PR #1107 (branch
+     claude/x182-f16-f17); targeted, refusal and documentation tests and docs build pass;
+     waiting on CI, then admin-merge.
+- Other open X182 PRs (thread "Land X182 findings and owed reruns"): #1099 (F8, row T12,
+  `large_clusters`), #1102 (F12). F10: #1105.
 - Not X182: the law CS regeneration of `learner_assessment_families` is left to X132.
 - Running jobs: none for X182.
-- Open decisions: F13 equal-size rows (strict measured sizes vs a tolerance), card to Eric
-  posted 2026-12-09 in thread "Finish audit row X182"; the implementation phase reads the answer.
-- Next phase: IMPLEMENTATION, in order: F13 (after #1099 merges), X165-F6, cross-check probes
-  p16/p17 and reference_df checks, then the strict-p03 minors after F13. #1099, #1102, #1087,
-  Fix-21, X148-F11, X141 stay with thread "Land X182 findings and owed reruns".
+- Open decisions: F13 equal-size card (Eric).
+- Next step: merge #1106 and #1107 on green; then F13 + F14 once unblocked; then the 29
+  pending A3 rows.
 
 ## Log
 
@@ -66,3 +56,5 @@ One dated entry per step, newest last.
 - 2026-12-09: plan phase for items 1 to 4: filed X182-F13 and X182-F14; plans F13 Rev 3,
   X165-F6 Rev 3, cross-checks Rev 2, each Opus-reviewed to clean; equal-size card to Eric.
   Studies moved: none. Next phase: implementation.
+- 2026-12-09: implementation phase: tmle #1106 (X165-F6 + F15) opened; p19 reference_df 21/21 pass; p16 refusal table 424/453 tied, reverse check pass, filed X182-F16 and X182-F17.
+- 2026-12-09: strict-p03 kinds_of found already on main (#1074); tmle #1107 (F16 doc fix, F17 coded errors) opened.
