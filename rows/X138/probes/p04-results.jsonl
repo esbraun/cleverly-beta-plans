@@ -1,1 +1,2 @@
 {"witness": "point", "priced_fits": 360, "unpriced_fits": 0, "point_core_s": 1997.9, "range_core_s": [664.1, 6010.0], "cores": 4, "wall_bound_s": [499.5, 1997.9], "cpu_s": 2222.4, "wall_s": 2233.4, "point_over_cpu": 0.899, "cpu_pass": true, "wall_pass": false}
+{"witness": "ltmle", "priced_fits": 2160, "unpriced_fits": 0, "point_core_s": 2673.0, "range_core_s": [730.3, 9357.7], "cores": 4, "wall_bound_s": [668.3, 2673.0], "cpu_s": 11820.3, "wall_s": 6473.0, "point_over_cpu": 0.226, "cpu_pass": false, "wall_pass": false}
