@@ -31,5 +31,5 @@ Chokepoints in X136's scope:
   (`causal_data._gather`, `_nuisance._design_rows`) and hashing. Below every section 4 line at R0 (not an audit
   finding), but it is X136's copy chokepoint, multiplied by the candidate count.
 - Targeting curve: 26 s, peak 0.92 GB (1.2 designs above the data), no chokepoint.
-- Saved size: `TargetingCurve` has no `save`; an `ExposureRankingResult` with kept fits would save
-  every candidate's data. Not measured here.
+- Saved size: neither `TargetingCurve` nor `ExposureRankingResult` has a `save` at the pin
+  (findings review, 2026-12-09), so there is no saved artifact to measure.
