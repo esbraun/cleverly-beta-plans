@@ -524,6 +524,11 @@ Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, que
 | 136 | X155 Riesz-representer TMLE, point and longitudinal (adversarial audit, wave 3) | fixing (thread "Audit Riesz-representer TMLE (X155)"): audit done, findings review 1; F1, F4, F5 merged (cleverly-tmle #1035, #1050, #1051), F3 minor merged (#1052); F2 major in #1054, F6 minor in #1055; F7 minor (time) for Eric | none | merge #1054 and #1055; then close the row |
 
 - 2026-12-07 10:xx: X155 claimed (thread "Audit Riesz-representer TMLE (X155)"); X155-F1 (blocker: longitudinal riesz_tmle OOM, planned_fits misses R-D4) filed and fixed on a branch.
+### X181 (closed 2026-12-07)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 162 | X181 Plots: diagnostic displays (adversarial audit, wave 2) | fixing (thread "Audit diagnostic plots (X181)"); audit filed, findings review clean: F1-F3, F5 minor (minors PR cleverly-tmle #1033), F4 major to X143 | none | merge #1033 on green CI, then close-row |
 
 ### X180 (closed 2026-12-07)
 
