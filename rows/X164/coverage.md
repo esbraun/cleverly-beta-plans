@@ -8,6 +8,8 @@ reason. Probes are in `probes/`; each runs from the cleverly-tmle clone in the c
 asymptotic checks unless stated. Laws: the shipped `make_longitudinal*` datasets and the five-node
 repeated-outcome law `probes/_law5.py` (truth by 4M-draw g-formula simulation).
 
+Findings review 1 ([findings-review-1.md](findings-review-1.md)) confirmed F1 and F2, added F3, and listed coverage gaps, which the rows below mark as pending until probe p08 closes them.
+
 ## C1 promise inventory
 
 | item | verdict |
@@ -20,7 +22,7 @@ repeated-outcome law `probes/_law5.py` (truth by 4M-draw g-formula simulation).
 | item | verdict |
 | --- | --- |
 | known truth, five-node repeated outcome (extra focus), 200 reps n = 2,000, cross-fitted (5 folds) | pass (p02): every |bias| under 1 MCSE, SE ratio 0.97 to 1.04, coverage 0.920 to 0.965 at every horizon |
-| known truth, five-node repeated outcome, in sample | **alarm A1** (p02, p07): horizons 1 to 4 pass; at horizon 5 coverage 0.850 to 0.885 and SE ratio 0.77 to 0.89 in SDR, and the same in LTMLE on the same draws (0.860 to 0.885, 0.79 to 0.91). `SparseInfluenceWarning` fires on the horizon-5 levels in 89% to 100% of fits but on the contrast in 12%. Label: experimental (no row at five nodes). Decision card to Eric: declared study or record only |
+| known truth, five-node repeated outcome, in sample | **alarm A1** (p02, p07): horizons 1 to 4 pass; at horizon 5 coverage 0.850 to 0.885 and SE ratio 0.77 to 0.89 in SDR, and the same in LTMLE on the same draws (0.860 to 0.885, 0.79 to 0.91). `SparseInfluenceWarning` fires on the horizon-5 levels in 89% to 100% of fits but on the contrast in 12%. Label: experimental (no row at five nodes). Eric chose a declared study (2026-12-09) |
 | SDR against LTMLE and truth: end of study, MSM, survival, competing risks, repeated (n = 4,000, 5 folds) | pass (p06): |SDR - LTMLE| at most 0.07 SE, |SDR - truth| at most 1.68 SE; labels `supported` on rows G23, G24.msm, G24.survival, G24.competing, G38 |
 | exact identities with oracle nuisances | pass by the shipped exact-law tests (read): E1 to E3, E2b and E8 on `tests/discrete_law_repeated.py` with saturated fits, plus eleven mutation controls in `test_repeated_outcome_sdr_mutations.py` and `test_sdr_construction.py` against an independent recursion. The X145 oracle learners cover point routes only; no sequential-regression oracle exists for the harness law |
 | TMLE against one-step ladder | n/a: SDR fits no fluctuation; the analogue (SDR against LTMLE on the same nuisances) is the p06 row |
@@ -30,7 +32,7 @@ repeated-outcome law `probes/_law5.py` (truth by 4M-draw g-formula simulation).
 | path agreement: study API and direct class, `save`/`load`, `n_jobs=4`, `keep_learners`, same seed | pass (p03): exact, in sample and at 5 folds |
 | `repeats`: each `LongitudinalRepeat` equals a `repeats=1` fit at its seed; median rule | pass (p03): exact |
 | repeated reduction: horizon h equals the truncated end-of-study fit; `horizons=` subset | pass (p03): exact |
-| bootstrap fast path equals the materialized refit | **X164-F1** (p01): exact by default and with `markov_order`; off by up to 0.056 under `ratio_trim` |
+| bootstrap fast path equals the materialized refit | **X164-F1** (p01): exact by default and with `markov_order`; off by up to 0.056 under `ratio_trim`. **X164-F3** (review 1, q01 to q04): off by 0.035 under LTMLE `step_bound`, and the wrong BCa reads `supported`. Other options checked in q01 agree to rounding or refuse. Fix: cleverly-tmle #1093 |
 | nonzero witnesses | pass: p01's `ratio_trim` control and the shipped mutation controls (censoring factor dropped, correction scaled by 0.9, absorbing seed, plug-in regression) each move the estimate |
 
 ## C3 input edge cases
@@ -58,7 +60,7 @@ repeated-outcome law `probes/_law5.py` (truth by 4M-draw g-formula simulation).
 | --- | --- |
 | 3 binary nodes, repeated binary outcome: `G38.in_sample` (point, wald, band) and `G38.cross_fitted` (point, wald) | pass (p04): estimates `supported` on those rows; band `supported` in sample and `experimental` cross-fitted |
 | five nodes, weights, clusters, JK1 replicates on a repeated outcome | pass (p04, p05): `experimental` (no row) |
-| bootstrap percentile interval | pass (p01): `experimental` |
+| bootstrap percentile interval | pass (p01): `experimental`; BCa can read `supported` on `G46` rows, which is X164-F3's route |
 
 ## C6 scale
 
