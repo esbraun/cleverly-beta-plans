@@ -320,8 +320,8 @@ targeted tests, docs-impact); C and the horizon 1 to 4 readings localise it.
 Smoke and pilot (this thread, 4 cores): about 3 s per replicate-core at n = 2,000 (four fits), 4 s
 at 8,000, 10 s at 32,000; each dense cell about 2 s (one estimand). Total about 3,000 x 3 +
 3,000 x 4 + 4,000 x 10 + 2 x 6,000 x 2 = 85,000 core-seconds, 24 core-hours (the dense cells 6.7
-of them): two cloud runners on 4 cores, about 3 to 3.5 hours wall each (runner 1: n = 32,000;
-runner 2: n = 2,000, 8,000 and both dense laws). The conditional 128,000 rung, if routed, is about 2,000 x 45 s = 25 core-hours, one more
+of them): three cloud runners on 4 cores (`brief-A1.md`): A1-a n = 32,000, about 3 h wall;
+A1-b n = 2,000 and 8,000, about 1.5 h; A1-c both dense laws, about 1.7 h. The conditional 128,000 rung, if routed, is about 2,000 x 45 s = 25 core-hours, one more
 runner; the pilot's own pace routes there with probability 0.575 (trend table), so budget for it.
 The conditional dense 8,000 rungs, if G3 reads red, are about 2 x 6,000 x 3 to 7 s = 10 to 23 core-hours,
 one more runner. Cloud, Sonnet medium; no R phase.

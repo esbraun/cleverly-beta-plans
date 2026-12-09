@@ -4,7 +4,7 @@ Usage::
 
     python a1_read.py DIR [--self-test]
 
-Reads every ``DIR/fits-*.csv`` (main law ``n<N>``, dense controls ``dense-n<N>`` and
+Reads every ``DIR/fits-*.csv`` (or ``.csv.gz``) (main law ``n<N>``, dense controls ``dense-n<N>`` and
 ``dense-never-n<N>``), checks every declared rung is complete, prints the horizon-5 cell table, the
 gates and the routing, and writes ``DIR/summary.csv`` and ``DIR/gates.json``. ``--self-test`` also
 runs the detection controls on a calibrated synthetic baseline built from each gated cell's own
@@ -80,8 +80,9 @@ class _Boots(dict):
 
 
 def load(directory):
-    d = pd.concat([pd.read_csv(p) for p in sorted(Path(directory).glob("fits-*.csv"))],
-                  ignore_index=True)
+    files = sorted(Path(directory).glob("fits-*.csv"))
+    files += sorted(Path(directory).glob("fits-*.csv.gz"))
+    d = pd.concat([pd.read_csv(p) for p in files], ignore_index=True)
     return prepare(d)
 
 
