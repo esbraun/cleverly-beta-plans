@@ -203,20 +203,50 @@ tells a user about that row, whether or not its text lists the row.
 
 Error rates at the declared R (`a1_design.py`, `DESIGN TEST PASS` on the pilot): a calibrated
 cell reads <= 0.935 with probability 1.7e-4 at R = 3,000 and 1.7e-5 at R = 4,000 (any of six:
-1.0e-3 and 1.0e-4; either dense cell: 3.4e-4); G1 detects a true 0.90 with probability 1.000 and
-G2's coverage part fails a true 0.925 with probability 0.993. The SE-ratio rule passes a cell at a
-true ratio of 1 with probability 1.000 at R = 4,000 (six cells: 1.000) and 0.978 at R = 3,000 (two
-dense cells: 0.956). Away from 1 the band is a strict test (pilot kurtosis 0.16; kurtosis 1 in
-brackets):
+1.0e-3 and 1.0e-4); any of the four dense cells reads < 0.935 at R = 6,000 with probability
+5e-7. G1 detects a true 0.92 (the pilot's short n = 2,000 cells read 0.82 to 0.92) with probability
+0.999, and G2's coverage part fails a true 0.925 with probability 0.993. The SE-ratio rule passes a
+G2 cell at a true ratio of 1 with probability 1.000 at R = 4,000 (six cells: 1.000). Away from 1 the
+band is a strict test (pilot kurtosis 0.16; kurtosis 1 in brackets):
 
 | true ratio | 0.96 | 0.97 | 1.03 | 1.04 | 1.05 |
 | --- | --- | --- | --- | --- | --- |
 | G2 pass, R = 4,000 | 0.54 (0.43) | 0.87 (0.68) | 0.74 (0.59) | 0.42 (0.35) | 0.19 (0.10) |
-| G3 pass, R = 3,000 | 0.46 (0.33) | 0.74 (0.56) | 0.60 (0.45) | 0.36 (0.21) | 0.12 (0.07) |
 
-So a conservative SE of 1.04 usually reads high (noted, not failing), and an optimistic 0.97
-fails the band about one time in seven at R = 4,000. A low-band failure alone (coverage nominal)
-does not route to a finding without the trend reading.
+So a high SE of 1.04 usually reads high (noted, not failing), and a low 0.97 fails the band about
+one time in seven at R = 4,000. A low-band failure alone (coverage nominal) does not route to a
+finding without the trend reading.
+
+G3 at R = 6,000, per dense cell (SE noise 0.05 as on the pilot's dense cells; 300 simulations):
+
+| true ratio | 0.94 | 0.96 | 0.97 | 1.00 | 1.03 | 1.05 |
+| --- | --- | --- | --- | --- | --- | --- |
+| fail | 1.00 | 0.99 | 0.78 | 0.00 | 0.00 | 0.00 |
+| red | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+| high (passes) | 0.00 | 0.00 | 0.00 | 0.00 | 0.07 | 0.67 |
+
+The four cells pass together at a true ratio of 1 with probability 1.000 (independent, a lower
+bound). At R = 6,000 the interval is narrow enough that "wholly below 1" fires on most true ratios
+of 0.97 or less, so red is in practice reachable only through a heavy-tailed cell; a dense SE
+shortfall of 3% or more is read as a failure, which is the purpose of the control (on a dense law
+the influence-curve variance has no sparsity excuse).
+
+Trend reading error rates (`a1_design.py` section 5; 200 simulations, 250 bootstrap draws per rung
+there against the reader's 1,000; scenarios built on the pilot's 32,000 deficits, never 0.115,
+contrast 0.104, always 0.045; worst read over the failing cells):
+
+| true deficit path, 8,000 to 32,000 | plateau | unclear | shrinking |
+| --- | --- | --- | --- |
+| n^-1/2 (x2 per 4x) | 0.000 | 0.295 | 0.705 |
+| pilot pace (x1.67 per 4x) | 0.000 | 0.575 | 0.425 |
+| 1/n on never and contrast (x4), always x2 | 0.005 | 0.295 | 0.700 |
+| n^-1/2, always cell flat at 0.955 | 0.190 | 0.405 | 0.405 |
+| flat in every cell (true plateau) | 0.970 | 0.030 | 0.000 |
+
+Gated: a true plateau reads plateau with probability >= 0.90 (0.970), and the n^-1/2 and
+pilot-pace paths read plateau (a wrong F5 major) with probability <= 0.05 (both 0.000). Unclear
+routes to the declared 128,000 rung, not to a finding. The "always flat" row is a real plateau in
+one cell, and reading it as plateau is correct.
 
 ## Routing (computed: `route()` in `a1_read.py`, emitted as `routing` in gates.json)
 
