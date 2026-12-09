@@ -658,3 +658,133 @@ registered study is 13.8 + 4.0 + 1.3 + 0.3 ≈ 20 CPU-hours, about 24 after a ty
 - **m5. A move changes the count range of the boundary claim.** A moved boundary row reads a cell
   with a median of up to about 1.35F. The label claim should state the count range that the
   boundary rows actually read.
+
+## Review of rev 5
+
+Reviewer: independent statistical-design reviewer (Opus), 2026-12-09, on plan rev 5 (commit
+2d02eadc) section 6b, the rev 5 block of section 7, and cards E3 and E4. I ran no study-size
+fits. I re-derived the theory, re-read `probes/r5_common.py`, `probes/r5_oc.py` and
+`out/r5_oc.txt`, read the library's `fluctuation/submodel.py` and `_score.py` at a8e33bfe, and ran
+small offline simulations on the D3 units and on simulated true-g cells (cluster counts, weighted
+counts, ATE share-weighted counts, Holm detection limits, Clopper-Pearson bars).
+
+### Verdict
+
+**Revise before E3 and E4 go to Eric (rev 5.1).** No blocker: the 1/vs leverage correction is
+sound in order, the three-stage selection (D3 develops, the fresh run selects, the registered study
+validates) is acceptable, and the E4 change is statistically justified with conditions. But the
+clustered half of the design is computed on the wrong count, the in-sample fallback is broader than
+the card admits, and the E3 card overstates what is derived and leaves out two consequences Eric
+needs to weigh.
+
+### Theory
+
+The core derivation is correct for an unweighted single arm with constant residual variance:
+Σℓ² = 1/vs, the HC0 bias is −1/vs, HC2 removes it to first order (factor 1 + 1/vs), HC3 gives
+about 1 + 2/vs, and the cluster version gives bias −Σ_g ℓ_g² = −1/vs_cl. Composition with F1 V3 is
+not a double count at first order: F1's plan (E2) says V3's centring mass does not capture
+targeting-direction leverage. Three qualifications belong in the text.
+
+- The exact count is σ²-weighted; vs on h alone is the constant-σ special case.
+- The constant 2 is the HC3 convention, not derived. What is derived is the order 1/vs; the size
+  2 + b is selected (held-out b ranged from −0.44 to 1.23 on D3, and the plug-in selects b = 2).
+- t(vs − 1) is the Satterthwaite df only for Gaussian residuals. For Bernoulli outcomes the df is
+  2vs/(κ − 1), with κ − 1 = (1 − 4σ²)/σ²: zero at p = 0.5, 0.76 at p = 0.3, 2.25 at p = 0.2. D3's
+  outcome means are 0.42-0.56, so the derived df is several times vs and the t reference acts as an
+  allowance, not as a derived quantity.
+
+### Findings
+
+1. **major — The clustered cells are designed on the row count, but rev 5 declares the cluster
+   count.** On simulated true-g cells (K = 100 clusters of 20), vs_cl is far below row vs: L-law
+   EY0 row vs ~92-95 → vs_cl ~32 (p10 ~29); EY1 lo 0.02 28.5 → 20.3; EY1 lo 0.05 73 → 38; ATT lo
+   0.02 60 → 21; ATT30 hi 0.7/0.8/0.85 row vs 180/120/89 → vs_cl 27/25/24. Consequences:
+   (a) the routed set (`d3/routed.json`, Kish κ p1 ≥ 450) is stale under rev 5's count; every L-cell
+   EY0 is routed although vs_cl ~32 puts it in the correction's regime; (b) the L0.1_id EY0
+   diagnosis "arm not sparse; F1/F6" contradicts rev 5's own count, and D3 agrees with vs_cl (hc3t
+   b = 0 on row vs reads L-id EY0 at 0.934-0.945 against 0.942-0.953 without id; L0.1_id 0.934 vs
+   0.9495); (c) `r5_oc.py` computes pass and selection probabilities for id cells on row vs, so the
+   operating characteristics of the clustered half are not on the declared count. Fix: re-derive the
+   routed set on vs and vs_cl, gate L-id EY0 (or route it with the corrected reason), and recompute
+   the OC with simulated vs_cl, which is cheap offline on true g.
+2. **major — The in-sample fallback is overbroad and the ladder cannot resolve it.** "If none
+   passes, every in-sample IPW point fit takes sparse_arm_plugin at every count" labels every
+   in-sample fit, including high-count ones, on the strength of a ladder that tops out near vs ~136
+   in the in-sample cells, so the 16F = 240 rung is barely or not resolvable. 82 study files use
+   cross_fit=False. Add in-sample cells that span ≥ 16F and make the fallback count-bounded (label
+   below the highest passing rung, not at every count). State the consequence on the E3 card.
+3. **major — The E3 card is not accurate or neutral enough.** (a) "Derived, not fitted" overstates:
+   the order is derived, the size is selected (see Theory). (b) "Only the correction passes held-out
+   halves": three equivalent 1/vs forms pass; say "only the 1/vs family". (c) The width "9-13% at
+   vs 25" covers b 0-2 only; at b = 4 it is about 17% (√(1 + 6/25) · t₂₄/z ≈ 1.114 × 1.053).
+   (d) It omits the in-sample consequence (finding 2), that clustered fits are labelled more often
+   under vs_cl (finding 1), and the regeneration cost (finding 5). The option 2 and 3 numbers check
+   out against the 6b.1 table.
+4. **major — E4 is justified only with conditions not yet written into the rules.** See the E4
+   decision below. In short: rule 2' must keep the 99% Clopper-Pearson lower end ≥ 0.92 per band;
+   rules 4' and 5 must file every gated cell-estimand under that bar, not only the four named
+   families; rule 1' lowers the SE-ratio null 0.96 → 0.94 and must say so on the E4 card; and
+   option 2's failure depends on the rule 3' width cap, new in rev 5, which the card should name.
+5. **major — Regeneration cost is unmeasured before E3.** About 140 of 243 study directories hold
+   affected fits; manifests have spotty cost metadata, and since vs is not stored the affected
+   studies need refits, not recomputation. Estimate it (even within a factor of two) before E3.
+6. **minor — The ATE count text is wrong.** The library fits one ε per arm, so the derived ATE
+   factor is 1 + 2(s/vs₁ + (1 − s)/vs₀), with s the arm's share of the IC variance. "With one per
+   arm the per-arm minimum is the derived count" is false; the minimum is a conservative bound.
+   Empirically small (share-weighted count 3-30% larger, median ×1.08; pooled ATE coverage 0.9503
+   with min against 0.9485 share-weighted at F = 15, b = 2). The multiplier also scales the plug-in
+   term (conservative). RR, OR and multi-arm follow the share-weighted sum; say which you use.
+7. **minor — Weighted fits use a conservative count.** With w as observation weights the derived
+   relative bias is −2Σw³h⁴/(Σwh² · Σw²h²) + Σw²h⁴/(Σwh²)²; vs on w/g understates the derived count
+   by a median ×1.23 (σ 0.5, factor 2), ×1.37 (σ 0.7, factor 3; 18.2 against 24.9), ×1.49 (σ 1).
+   The df on w/g is the correct Satterthwaite. Either compute the bias term directly from
+   (w, h, σ̂²) or state that the weighted count is conservative.
+8. **minor — Test 6b.7 "allowance ignored" is invisible if b = 0 is selected.** The witness must use
+   an explicit nonzero allowance.
+9. **minor — Missing tests:** an asymmetric-arm ATE/contrast count, the bands' √multiplier scaling
+   (R7), multi-valued arms, RR/OR, the linearized replicate route being corrected, and an estimator
+   without g_n giving its reason.
+10. **minor — Registered mutation (5), weights ignored, needs a re-tune and a power figure.**
+    Control 4's law was tuned for a Kish floor at F = 100. Under rev 5 (F ≈ 15 on vs) both counts
+    exceed F (w/g ~18, 1/g ~73), so only the correction size differs, and "fails with probability
+    ~1" is no longer shown. Mutation (2), HC2 at ~0.93, may pass the bar at 8000; the plan reports
+    that honestly.
+11. **minor — The grid effectively pins F = 15.** F = 10 fails the plug-in in every replicate, and
+    F = 20/25 fail rule 3' (ct_equal100 ATT share 0.993 at 15, 0.986 at 20). Rule 3' alone fails
+    ~4% at F = 15 (mean fail count 14, limit 20). Say that the grid is a check of F = 15, not a
+    search. Calibrated F = 10 false-fails 11.6%, mostly through the rule 2' point ≥ 0.94 clause at
+    small bands; consider dropping the point clause in favour of the CP bar.
+12. **minor — The SE-ratio definition is ambiguous.** "Corrected half-width / reference quantile"
+    can mean dividing by z or by t(vs − 1); at vs 15-30 the two differ by 2-5%, enough to move a
+    0.94 null. Fix one.
+13. **minor — Selection after viewing D3.** The grid and form were chosen after viewing D3; the fresh
+    run selects and the registered study validates, which is acceptable. Under the D3 − 0.005
+    scenario review probability is 0.059 and b sits near the top of the grid; state that a top-of-
+    grid selection returns to review rather than extending the grid.
+
+### E4 decision
+
+**Yes, confirmed, conditionally.** Lowering the per-cell null from 0.95 to 0.935 is statistically
+justified, not gaming: 0.935 is the coverage that the registered 99% Clopper-Pearson bar (≥ 0.92)
+supports at R = 4000 (pass 0.855; at R = 2000 the passes are 0.998 at 0.95, 0.815 at 0.94 and
+0.487 at 0.935, so R must stay at 4000), and holding every cell at 0.95 would force the multiplier
+to inflate every interval to cover families whose shortfall has a distinct mechanism (F1/F6). The
+cost is detection: under Holm over 300-600 tests, τ = 0.935 flags only bands below ~0.912
+(n = 2000), ~0.89 (n = 500), ~0.876 (n = 300), against ~0.930/0.910/0.898 at τ = 0.95, so cells at
+0.91-0.93 can pass rule 1'. The conditions make that cost visible rather than silent:
+
+1. rule 2' keeps rev 4.1's positive clause, 99% CP lower end ≥ 0.92 per band;
+2. rules 4' and 5 file every gated cell-estimand whose 99% CP lower end is below 0.92 at the
+   selected point, at blocker severity while the cell stays supported, not only routed readings and
+   the four named families;
+3. the E4 card discloses that rule 1' also moves the SE-ratio null from 0.96 to 0.94 (consistent
+   with coverage ~0.9345, but a separate change);
+4. residual families move to "reported, not gated" in the registered study only with a filed
+   blocker-severity finding or a label on the affected cells.
+
+### Costs
+
+I confirm the order of the plan's figures: the fresh run is about 8 CPU-hours at C = 1 plus about
+51 for the SuperLearner block (~59); the registered study is about 25 core, about 113 with the
+SuperLearner row and the fallback. Regeneration is not costed (finding 5) and is likely the largest
+item.
