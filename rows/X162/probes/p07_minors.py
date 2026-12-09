@@ -89,3 +89,14 @@ print("declared roles:", type(m0.g).__name__, type(m0.h).__name__, type(m0.q).__
 r = s.estimate(InterventionalMediation(), **dict(L, treatment_learner=G(), intermediate_learner=Q()))
 m0 = r.nuisance.models[0]
 print("None reuses:", type(m0.h).__name__, type(m0.r).__name__)
+
+# A treatment level absent from some training folds: 5 treated rows, 10 folds (C3).
+few = f.copy()
+few["A"] = 0
+few.loc[few.index[:5], "A"] = 1
+tryit("5 treated rows, 10 folds", lambda: {k: round(v.psi, 4) for k, v in CausalStudy(
+    few, design=D).estimate(InterventionalMediation(), **L).items()})
+tryit("all-one outcome", lambda: CausalStudy(f.assign(Y=1), design=D).estimate(
+    InterventionalMediation(), **L))
+tryit("integer treatment column label", lambda: MediatedTreatment(
+    outcome="Y", treatment=3, mediators=("M",), adjustment=("W1",)))

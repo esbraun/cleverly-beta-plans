@@ -4,7 +4,7 @@ ERR  point no adjustment: DataError(None): declare a non-empty adjustment set or
 ERR  mediation no adjustment: DataError(None): no usable covariate columns
 ERR  mediation estimand on PointTreatment: CapabilityError(None): InterventionalMediation is identified on a design that declares mediators, and PointTreatment declares none. Declare MediatedTreatment(outcome=, treatment=, mediators=, adjustment=).
 ERR  ATE on MediatedTreatment: CapabilityError(None): MediatedTreatment identifies InterventionalMediation, NaturalMediation and IncrementalMediation; ATE reads no mediator. Declare PointTreatment to estimate ATE.
-ERR  CDE on MediatedTreatment: TypeError(None): ControlledDirectEffect.__init__() missing 1 required positional argument: 'intermediate'
+ERR  CDE on MediatedTreatment: CapabilityError(None): ControlledDirectEffect holds one binary intermediate fixed, which PointTreatment(intermediate=) declares; MediatedTreatment identifies the interventional and natural effects. Declare PointTreatment(intermediate=...).
 ERR  incremental 3 arms: CapabilityError(None): incremental mediation effects multiply the odds of a binary treatment; 'A' has 3 levels. Identify InterventionalMediation(treated=, control=) instead.
 g_bounds 0.001 vs (0.001, 0.6): identical = True max g: 0.8115135505581135 max h: 0.9550217254083488
 incremental g_bounds=0.05 reason: The treatment mechanism is truncated at g_bounds=0.05, above the lower bound 0.01765 that g_bounds='auto' gives at this sample size and the studies ran. A bound inside the range of the true propensity leaves a first-order remainder the interval does not include. Keep g_bounds='auto', or a bound at least as wide.
@@ -17,3 +17,6 @@ Why the rows are experimental: The treatment mechanism is truncated at
   this sample size and the stu
 declared roles: G H Q R
 None reuses: G Q
+OK   5 treated rows, 10 folds: {'ey_med[a=1,m=1]': 0.7263, 'ey_med[a=1,m=0]': 0.7289, 'ey_med[a=0,m=0]': 0.4265, 'ide': 0.3024, 'iie': -0.0026, 'ite': 0.2998}
+ERR  all-one outcome: ValueError(None): This solver needs samples of at least 2 classes in the data, but the data contains only one class: np.int64(1)
+ERR  integer treatment column label: DataError(None): MediatedTreatment(treatment=) takes one discrete treatment column

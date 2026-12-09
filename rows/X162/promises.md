@@ -55,7 +55,7 @@ coverage item TUT.
 | P25 | `ratio(kind="or")` "reads experimental: no study measures it" | DS `MediationResult.ratio` | p02: **reads supported (X162-F1)** |
 | P26 | `planned_fits` counts the learner fits before any learner | DS `_planned_fits` | p04 (60/60, 100/100, 10/10, 50/50; default library 100 fits, 1,800 candidates) |
 | P27 | `refit(frozen_folds=)` repeats the fit; a new seed changes it | DS | p06 |
-| P28 | `validate()` runs support, score equations and nuisance models; does not check the pseudo-regressions | UG-A | p06: score item reads `passed` with detail "0 score row(s) ... nan" (**X162-F3**) |
+| P28 | `validate()` runs support, score equations and nuisance models; does not check the pseudo-regressions | UG-A | p06: score item reads `passed` with detail "0 score row(s) ... nan" (**X162-F6**) |
 | P29 | `diagnostics.learners()` runs (calibration, history; `plan_only`) | UG, UG-A | p06 |
 | P30 | refute, the sensitivity rows and the truncation curve refuse with their records | SR, UG | p06 (facade refuses; `validation.refute` function path is X172-F3) |
 | P31 | plots: `forest`, `overlap`, `calibration` draw; `curve`, `balance`, `weights` refuse | UG-P | p06c |
