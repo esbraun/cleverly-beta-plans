@@ -1,0 +1,161 @@
+[
+ {
+  "case": "tmle-ate",
+  "test": "simulated_outcome",
+  "ran": true,
+  "rung": "L2",
+  "licensed": true,
+  "readings": [
+   "bias",
+   "se_ratio",
+   "coverage"
+  ]
+ },
+ {
+  "case": "tmle-ate-dummy",
+  "test": "dummy_outcome",
+  "ran": true,
+  "rung": "L2",
+  "licensed": true,
+  "readings": [
+   "bias",
+   "se_ratio",
+   "coverage"
+  ]
+ },
+ {
+  "case": "tmle-ate-plasmode",
+  "test": "plasmode",
+  "ran": true,
+  "rung": "L2",
+  "licensed": true,
+  "readings": [
+   "bias",
+   "se_ratio",
+   "coverage"
+  ]
+ },
+ {
+  "case": "ctmle-ate",
+  "test": "simulated_outcome",
+  "ran": true,
+  "rung": "L2",
+  "licensed": true,
+  "readings": [
+   "bias"
+  ]
+ },
+ {
+  "case": "drtmle-ate",
+  "test": "simulated_outcome",
+  "ran": true,
+  "rung": "L2",
+  "licensed": true,
+  "readings": [
+   "bias",
+   "se_ratio",
+   "coverage"
+  ]
+ },
+ {
+  "case": "aiptw-ate",
+  "test": "simulated_outcome",
+  "ran": true,
+  "rung": "L2",
+  "licensed": true,
+  "readings": [
+   "bias"
+  ]
+ },
+ {
+  "case": "tmle-mean",
+  "test": "simulated_outcome",
+  "ran": true,
+  "rung": "L2",
+  "licensed": true,
+  "readings": [
+   "bias"
+  ]
+ },
+ {
+  "case": "tmle-rr",
+  "test": "simulated_outcome",
+  "ran": true,
+  "rung": "L2",
+  "licensed": true,
+  "readings": [
+   "bias"
+  ]
+ },
+ {
+  "case": "tmle-3arm",
+  "test": "simulated_outcome",
+  "ran": true,
+  "rung": "L2",
+  "licensed": true,
+  "readings": [
+   "bias",
+   "se_ratio",
+   "coverage"
+  ]
+ },
+ {
+  "case": "tmle-natural-course",
+  "test": "simulated_outcome",
+  "ran": true,
+  "rung": "L2",
+  "licensed": true,
+  "readings": [
+   "bias"
+  ]
+ },
+ {
+  "case": "tmle-regime",
+  "test": "simulated_outcome",
+  "ran": true,
+  "rung": "L2",
+  "licensed": true,
+  "readings": [
+   "bias"
+  ]
+ },
+ {
+  "case": "tmle-policy",
+  "test": "simulated_outcome",
+  "ran": true,
+  "rung": "L2",
+  "licensed": true,
+  "readings": [
+   "bias"
+  ]
+ },
+ {
+  "case": "tmle-msm",
+  "test": "simulated_outcome",
+  "ran": true,
+  "rung": "L2",
+  "licensed": true,
+  "readings": [
+   "bias"
+  ]
+ },
+ {
+  "case": "tmle-incremental-plasmode",
+  "test": "plasmode",
+  "ran": true,
+  "rung": "L2",
+  "licensed": true,
+  "readings": [
+   "bias",
+   "se_ratio",
+   "coverage"
+  ]
+ },
+ {
+  "case": "tmle-incremental-sim",
+  "test": "simulated_outcome",
+  "ran": false,
+  "error": "CapabilityError",
+  "message": "simulated_outcome has no truth for an incremental tilt: the tilt multiplies the odds of the true treatment mechanism, which the held design does not know. Run tests=('plasmode',), whose frozen treatment model is the true mechanism of its generated law."
+ }
+]

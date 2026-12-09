@@ -1,0 +1,17 @@
+{
+ "data": {
+  "family": "point",
+  "p": 100,
+  "outcome": "binary",
+  "n": 100000
+ },
+ "learner": "L0",
+ "repeats": 3,
+ "warm_limit_s": 1800,
+ "wall_budget_s": 10800,
+ "route": "point_tmle",
+ "cell_id": "X173-R0-fit",
+ "route_options": {
+  "estimand": "ate"
+ }
+}

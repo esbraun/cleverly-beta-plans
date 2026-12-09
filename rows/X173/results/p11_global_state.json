@@ -1,0 +1,34 @@
+[
+ {
+  "test": "dummy_outcome",
+  "error": null,
+  "np_global_unchanged": true,
+  "py_random_unchanged": true,
+  "warning_filters_unchanged": true,
+  "repeat_identical": true
+ },
+ {
+  "test": "simulated_outcome",
+  "error": null,
+  "np_global_unchanged": true,
+  "py_random_unchanged": true,
+  "warning_filters_unchanged": true,
+  "repeat_identical": true
+ },
+ {
+  "test": "plasmode",
+  "error": null,
+  "np_global_unchanged": true,
+  "py_random_unchanged": true,
+  "warning_filters_unchanged": true,
+  "repeat_identical": true
+ },
+ {
+  "test": "reassignment",
+  "error": null,
+  "np_global_unchanged": true,
+  "py_random_unchanged": true,
+  "warning_filters_unchanged": true,
+  "repeat_identical": true
+ }
+]

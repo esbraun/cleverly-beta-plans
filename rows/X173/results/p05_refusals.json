@@ -1,0 +1,257 @@
+[
+ {
+  "case": "budget-9-sim",
+  "promise": "refuse",
+  "ran": false,
+  "error": "CapabilityError",
+  "message": "a generated-outcome refutation was asked for 9 draw(s); its equivalence intervals need at least 10. Raise n_replicates to at least 10 (400 is the calibrated minimum)",
+  "fits_before_refusal": 0
+ },
+ {
+  "case": "budget-9-dummy",
+  "promise": "refuse",
+  "ran": false,
+  "error": "CapabilityError",
+  "message": "a generated-outcome refutation was asked for 9 draw(s); its equivalence intervals need at least 10. Raise n_replicates to at least 10 (400 is the calibrated minimum)",
+  "fits_before_refusal": 0
+ },
+ {
+  "case": "budget-9-plasmode",
+  "promise": "refuse",
+  "ran": false,
+  "error": "CapabilityError",
+  "message": "a generated-outcome refutation was asked for 9 draw(s); its equivalence intervals need at least 10. Raise n_replicates to at least 10 (400 is the calibrated minimum)",
+  "fits_before_refusal": 0
+ },
+ {
+  "case": "budget-9-reassign",
+  "promise": "refuse",
+  "ran": false,
+  "error": "CapabilityError",
+  "message": "reassignment was asked for 9 draw(s); its equivalence intervals need at least 10. Raise n_replicates to at least 10 (400 is the calibrated minimum)",
+  "fits_before_refusal": 0
+ },
+ {
+  "case": "budget-10-sim",
+  "promise": "L1",
+  "ran": true,
+  "rung": "L1",
+  "passed": null,
+  "n_failed": 0,
+  "first_failure": null
+ },
+ {
+  "case": "budget-399-dummy",
+  "promise": "L1",
+  "ran": true,
+  "rung": "L1",
+  "passed": null,
+  "n_failed": 0,
+  "first_failure": null
+ },
+ {
+  "case": "bernoulli-on-gaussian",
+  "promise": "refuse",
+  "ran": false,
+  "error": "CapabilityError",
+  "message": "simulated_outcome cannot replace an original outcome family='gaussian' with the registered 'binomial' process BernoulliAdjustmentOutcome; declare the process of the fit's family (Gaussian or bounded for a continuous outcome, Bernoulli for a binary one). X82 in docs/roadmap.md tracks this. The stability tests run on this fit: refute(result, estimand=..., tests=('random_common_cause', 'subset')).",
+  "fits_before_refusal": 0
+ },
+ {
+  "case": "gaussian-on-binary",
+  "promise": "refuse",
+  "ran": false,
+  "error": "CapabilityError",
+  "message": "simulated_outcome cannot replace an original outcome family='binomial' with the registered 'gaussian' process GaussianAdjustmentOutcome; declare the process of the fit's family (Gaussian or bounded for a continuous outcome, Bernoulli for a binary one). X82 in docs/roadmap.md tracks this. The stability tests run on this fit: refute(result, estimand=..., tests=('random_common_cause', 'subset')).",
+  "fits_before_refusal": 0
+ },
+ {
+  "case": "default-gaussian-on-binary",
+  "promise": "refuse",
+  "ran": false,
+  "error": "CapabilityError",
+  "message": "simulated_outcome cannot replace an original outcome family='binomial' with the registered 'gaussian' process GaussianAdjustmentOutcome; declare the process of the fit's family (Gaussian or bounded for a continuous outcome, Bernoulli for a binary one). X82 in docs/roadmap.md tracks this. The stability tests run on this fit: refute(result, estimand=..., tests=('random_common_cause', 'subset')).",
+  "fits_before_refusal": 0
+ },
+ {
+  "case": "default-dummy-on-binary",
+  "promise": "refuse",
+  "ran": false,
+  "error": "CapabilityError",
+  "message": "dummy_outcome cannot replace an original outcome family='binomial' with the registered 'gaussian' process GaussianIndependentOutcome; declare the process of the fit's family (Gaussian or bounded for a continuous outcome, Bernoulli for a binary one). X82 in docs/roadmap.md tracks this. The stability tests run on this fit: refute(result, estimand=..., tests=('random_common_cause', 'subset')).",
+  "fits_before_refusal": 0
+ },
+ {
+  "case": "bounded-without-qbounds",
+  "promise": "refuse",
+  "ran": false,
+  "error": "CapabilityError",
+  "message": "simulated_outcome with a BoundedAdjustmentOutcome draws inside the fit's q_bounds, and this fit declares none. Declare a GaussianAdjustmentOutcome for a fit with q_bounds=None",
+  "fits_before_refusal": 0
+ },
+ {
+  "case": "gaussian-on-qbounds-fit",
+  "promise": "refuse",
+  "ran": false,
+  "error": "CapabilityError",
+  "message": "simulated_outcome replaces the outcome with a draw from the registered Gaussian process, whose support is the whole real line, and this fit declares q_bounds=(-5.0, 5.0). The refit would scale the generated outcome into a range it is not confined to and report the refutation under bounds the process does not satisfy. Declare a BoundedAdjustmentOutcome, which draws inside the fit's q_bounds, or ref",
+  "fits_before_refusal": 0
+ },
+ {
+  "case": "identity-mean-outside-01",
+  "promise": "refuse",
+  "ran": false,
+  "error": "CapabilityError",
+  "message": "simulated_outcome declares a BernoulliAdjustmentOutcome whose mean leaves [0, 1] on some row of arm 0; the declaration is not a law on these rows. Lower adjustment_scale or move the intercept or effects",
+  "fits_before_refusal": 0
+ },
+ {
+  "case": "dummy-bernoulli-nonzero-effect",
+  "promise": "refuse",
+  "ran": false,
+  "error": "CapabilityError",
+  "message": "dummy_outcome draws an outcome independent of everything, and this BernoulliAdjustmentOutcome reads the covariates or the treatment. Declare effect=0 and adjustment_scale=0, or run it as simulated_outcome",
+  "fits_before_refusal": 0
+ },
+ {
+  "case": "dummy-bernoulli-nonzero-adjust",
+  "promise": "refuse",
+  "ran": false,
+  "error": "CapabilityError",
+  "message": "dummy_outcome draws an outcome independent of everything, and this BernoulliAdjustmentOutcome reads the covariates or the treatment. Declare effect=0 and adjustment_scale=0, or run it as simulated_outcome",
+  "fits_before_refusal": 0
+ },
+ {
+  "case": "dummy-takes-gaussian-adjustment",
+  "promise": "refuse",
+  "ran": false,
+  "error": "CapabilityError",
+  "message": "dummy_outcome has no registered effect derivation and family validation for GaussianAdjustmentOutcome; use one of the registered declarations ['GaussianIndependentOutcome', 'BernoulliAdjustmentOutcome', 'BoundedAdjustmentOutcome']",
+  "fits_before_refusal": 0
+ },
+ {
+  "case": "plasmode-weighted",
+  "promise": "refuse",
+  "ran": false,
+  "error": "CapabilityError",
+  "message": "plasmode has no generated law for a fit with weights: rows drawn from the unweighted empirical law that keep their weights describe a mixed law. X82 in docs/roadmap.md tracks this. The stability tests run on this fit: refute(result, estimand=..., tests=('random_common_cause', 'subset')).",
+  "fits_before_refusal": 0
+ },
+ {
+  "case": "reassign-weighted",
+  "promise": "refuse",
+  "ran": false,
+  "error": "CapabilityError",
+  "message": "reassignment keeps each row once, and a weighted fit's rows describe a reweighted law that a reassigned treatment does not follow. X82 in docs/roadmap.md tracks this. Refute an unweighted fit, or use tests=('subset',).",
+  "fits_before_refusal": 0
+ },
+ {
+  "case": "sim-weighted",
+  "promise": "run",
+  "ran": true,
+  "rung": "L1",
+  "passed": null,
+  "n_failed": 0,
+  "first_failure": null
+ },
+ {
+  "case": "reassign-clustered",
+  "promise": "refuse",
+  "ran": false,
+  "error": "CapabilityError",
+  "message": "the reassignment law for a clustered fit is not built (X130); A3 covers point binary treatments. Until it ships, the declared-process plasmode (tests=(\"plasmode\",)) runs on this fit. Run refute(tests=('plasmode',)) with a declared outcome process.",
+  "fits_before_refusal": 0
+ },
+ {
+  "case": "reassign-3arm",
+  "promise": "refuse",
+  "ran": false,
+  "error": "CapabilityError",
+  "message": "the reassignment law imputes one other arm per row with one reference effect; more arms need an effect per arm pair and a multinomial selection, which A3 does not build. X130 in docs/roadmap.md tracks this. Read the out-of-fold nuisance fits with diagnostics.nuisance_models(), and run the declared-process plasmode with refute(tests=('plasmode',)).",
+  "fits_before_refusal": 0
+ },
+ {
+  "case": "reassign-gcomp",
+  "promise": "refuse",
+  "ran": false,
+  "error": "CapabilityError",
+  "message": "the reassignment test refuses a adaptive_iptw fit: the learner tools cover TMLE estimators only: they read the nuisance fits a targeted estimator's remainder depends on, and no new tool extends a non-TMLE estimator. Fit the same estimand with TMLE.",
+  "fits_before_refusal": 0
+ },
+ {
+  "case": "reassign-missing-y",
+  "promise": "refuse",
+  "ran": false,
+  "error": "CapabilityError",
+  "message": "the reassignment law for a missing outcome is not built (X130); A3 covers point binary treatments. Until it ships, the declared-process plasmode (tests=(\"plasmode\",)) runs on this fit. Run refute(tests=('plasmode',)) with a declared outcome process.",
+  "fits_before_refusal": 0
+ },
+ {
+  "case": "reassign-cate-binary",
+  "promise": "refuse",
+  "ran": false,
+  "error": "CapabilityError",
+  "message": "a fitted effect for a binary outcome needs a coupling of the two potential outcomes; the fitted couplings tried lost most of the reading's sensitivity, so A3 imputes binary outcomes with the constant-ratio flip only. X130 in docs/roadmap.md tracks this. Use effect='constant' or effect=0.0.",
+  "fits_before_refusal": 0
+ },
+ {
+  "case": "reassign-effect-0.5",
+  "promise": "refuse",
+  "ran": false,
+  "error": "CapabilityError",
+  "message": "effect must be 'constant', 'cate' or 0.0; got 0.5",
+  "fits_before_refusal": 0
+ },
+ {
+  "case": "reassign-folds-1",
+  "promise": "refuse",
+  "ran": false,
+  "error": "CapabilityError",
+  "message": "folds must be at least 2; got 1",
+  "fits_before_refusal": 0
+ },
+ {
+  "case": "reassign-subclass-bands",
+  "promise": "refuse",
+  "ran": false,
+  "error": "CapabilityError",
+  "message": "generated-outcome refutations require the exact registered EquivalenceBands declaration",
+  "fits_before_refusal": 0
+ },
+ {
+  "case": "sim-missing-y",
+  "promise": "run",
+  "ran": true,
+  "rung": "L1",
+  "passed": null,
+  "n_failed": 0,
+  "first_failure": null
+ },
+ {
+  "case": "plasmode-clustered",
+  "promise": "run",
+  "ran": true,
+  "rung": "L1",
+  "passed": null,
+  "n_failed": 0,
+  "first_failure": null
+ },
+ {
+  "case": "sim-3arm",
+  "promise": "run",
+  "ran": true,
+  "rung": "L1",
+  "passed": null,
+  "n_failed": 0,
+  "first_failure": null
+ },
+ {
+  "case": "sim-gcomp",
+  "promise": "run",
+  "ran": true,
+  "rung": "L1",
+  "passed": null,
+  "n_failed": 0,
+  "first_failure": null
+ }
+]
