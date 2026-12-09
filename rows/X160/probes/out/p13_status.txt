@@ -1,0 +1,21 @@
+n=1000 grid 0.04,0.1,0.25,...: status=experimental critical=nan
+   q=0.04 top=40.0 se=nan band=nan experimental | no interval: fewer than 50 rows in the top fraction
+   q=0.1 top=100.0 se=0.10637254710567838 band=nan experimental | fewer than 200 rows in the top fraction, which the study does not measure
+   q=0.25 top=250.0 se=0.058183150836854415 band=nan supported | 
+n=1000 grid 0.049,0.05,0.199,0.2: status=experimental critical=nan
+   q=0.049 top=49.0 se=nan band=nan experimental | no interval: fewer than 50 rows in the top fraction
+   q=0.05 top=50.0 se=0.13402446517163372 band=nan experimental | fewer than 200 rows in the top fraction, which the study does not measure
+   q=0.199 top=199.0 se=0.0631288270407678 band=nan experimental | fewer than 200 rows in the top fraction, which the study does not measure
+n=1000 grid 0.05,0.2,0.21: status=experimental critical=2.492
+   q=0.05 top=50.0 se=0.13324407222561466 band=0.5259155274845075 experimental | fewer than 200 rows in the top fraction, which the study does not measure
+   q=0.2 top=200.0 se=0.06254491086335766 band=0.5929055816584446 supported | 
+   q=0.21 top=210.0 se=0.06236428416444504 band=0.5848913788397088 supported | 
+cross_fit=False: status=experimental critical=2.943
+   q=0.1 top=100.0 se=0.10555573792483874 band=0.4536259523810901 experimental | fewer than 200 rows in the top fraction, which the study does not measure; the ATE fit is 
+   q=0.2 top=200.0 se=0.06205538916350447 band=0.564182075928914 experimental | the ATE fit is not cross-fitted, which no study measures
+   q=0.3 top=300.0 se=0.048807719991459844 band=0.5178188934324862 experimental | the ATE fit is not cross-fitted, which no study measures
+binary outcome + compare: status experimental
+   S supported 
+   S - R experimental the paired difference of two scores is measured on an external score of a continuous outcome with an estimated mechanism only
+continuous + compare: ['supported', 'supported']
+continuous [0,1] outcome + compare: ['supported', 'supported']

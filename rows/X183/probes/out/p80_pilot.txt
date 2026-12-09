@@ -1,0 +1,32 @@
+truth keys: ['atc', 'ate', 'att', 'ey0', 'ey1']
+LAW: high_risk == 1{S>0}: True
+LAW: chance cols: True True
+LAW: P(A=1|H=0) obs=0.20005 exp=0.2 z=0.09
+LAW: P(A=1|H=1) obs=0.79942 exp=0.8 z=-1.03
+LAW: E[Y-p|A=0,H=0] z=-2.66
+LAW: E[Y-p|A=0,H=1] z=0.66
+LAW: E[Y-p|A=1,H=0] z=0.25
+LAW: E[Y-p|A=1,H=1] z=-2.03
+LAW: overall resid z=-2.74; S^2 weighted z=-2.09
+LAW: discharge_risk mean z=-0.84 sd=1.0001
+LAW: prior_utilization mean z=0.53 sd=0.9999
+LAW: medication_burden mean z=-0.38 sd=1.0002
+LAW: age mean z=-0.15 sd=1.0009
+TRUTH seed=8011
+  ey1: lib=0.572671 mc=0.572540 se=6.74e-05 gap/se=1.95
+  ey0: lib=0.430700 mc=0.430535 se=8.25e-05 gap/se=1.99
+  ate: lib=0.141971 mc=0.142004 se=2.44e-05 gap/se=-1.36
+  att: lib=0.178866 mc=0.178877 se=2.06e-05 gap/se=-0.56
+  atc: lib=0.105077 mc=0.105104 se=1.73e-05 gap/se=-1.60
+TRUTH seed=8012
+  ey1: lib=0.572671 mc=0.572688 se=6.74e-05 gap/se=-0.25
+  ey0: lib=0.430700 mc=0.430702 se=8.25e-05 gap/se=-0.03
+  ate: lib=0.141971 mc=0.141986 se=2.44e-05 gap/se=-0.59
+  att: lib=0.178866 mc=0.178879 se=2.06e-05 gap/se=-0.66
+  atc: lib=0.105077 mc=0.105085 se=1.73e-05 gap/se=-0.47
+IPW ey1: 0.57146 lib=0.57267 gap/se=0.94
+IPW ey0: 0.43035 lib=0.43070 gap/se=0.38
+IPW ate: 0.14111 lib=0.14197 gap/se=0.50
+IPW att=0.17691 lib=0.17887; atc=0.10536 lib=0.10508 (se ~1e-3)
+ID ate=ey1-ey0: True
+REPRO same seed: True truth n-independent: True

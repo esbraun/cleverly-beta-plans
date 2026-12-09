@@ -1,0 +1,44 @@
+== law check n=500000 seed=13
+usage: gen=-0.00156 sim=-0.00052 z=-0.54
+engaged_1: gen=0.56848 sim=0.56917 z=-0.70
+price_1: gen=7.13716 sim=7.13809 z=-0.32
+engaged_2: gen=0.65934 sim=0.66011 z=-0.82
+price_2: gen=7.31666 sim=7.31893 z=-0.80
+engaged_3: gen=0.67368 sim=0.67475 z=-1.15
+price_3: gen=7.34742 sim=7.35160 z=-1.49
+renewed: gen=0.73077 sim=0.72926 z=1.70
+revenue: gen=5.37884 sim=5.37361 z=0.75
+E[engaged_2|gap1>0]: gen=0.61532 sim=0.61461 diff=0.00071
+E[price_3|engaged_3=1]: gen=8.01307 sim=8.01513 diff=-0.00205
+E[renewed|engaged_3=0]: gen=0.59134 sim=0.58652 diff=0.00482
+price within band: True revenue max 9.999973982141316
+== truth check (independent MC, common random numbers)
+ey_regimen[natural_prices]: truth=0.730130 mc=0.730227 gap/SE=0.38
+ey_revenue[natural_prices]: truth=5.376542 mc=5.377998 gap/SE=0.73
+ey_regimen[price_up]: truth=0.629827 mc=0.629841 gap/SE=0.05
+ey_revenue[price_up]: truth=5.064295 mc=5.065442 gap/SE=0.49
+ate_regimen[price_up vs natural_prices]: truth=-0.100302 mc=-0.100386 gap/SE=-0.48 id_err=0.0e+00
+ate_revenue[price_up vs natural_prices]: truth=-0.312247 mc=-0.312557 gap/SE=-0.22 id_err=0.0e+00
+ey_regimen[price_down]: truth=0.845040 mc=0.845141 gap/SE=0.48
+ey_revenue[price_down]: truth=5.501908 mc=5.503447 gap/SE=1.05
+ate_regimen[price_down vs natural_prices]: truth=0.114910 mc=0.114914 gap/SE=0.02 id_err=0.0e+00
+ate_revenue[price_down vs natural_prices]: truth=0.125366 mc=0.125449 gap/SE=0.06 id_err=0.0e+00
+ey_regimen[up_6]: truth=0.671477 mc=0.671431 gap/SE=-0.17
+ey_revenue[up_6]: truth=5.206450 mc=5.207035 gap/SE=0.26
+ate_regimen[up_6 vs natural_prices]: truth=-0.058653 mc=-0.058797 gap/SE=-1.06 id_err=0.0e+00
+ate_revenue[up_6 vs natural_prices]: truth=-0.170091 mc=-0.170963 gap/SE=-0.80 id_err=0.0e+00
+ey_regimen[up_25]: truth=0.601792 mc=0.601849 gap/SE=0.20
+ey_revenue[up_25]: truth=4.963512 mc=4.964473 gap/SE=0.40
+ate_regimen[up_25 vs natural_prices]: truth=-0.128338 mc=-0.128378 gap/SE=-0.21 id_err=0.0e+00
+ate_revenue[up_25 vs natural_prices]: truth=-0.413029 mc=-0.413525 gap/SE=-0.32 id_err=0.0e+00
+ate_engagement_held[price_up]: truth=-0.090620 mc=-0.090748 gap/SE=-0.77
+ate_engagement_held[price_down]: truth=0.105026 mc=0.105079 gap/SE=0.30
+ate_engine_held[price_up]: truth=-0.090045 mc=-0.090213 gap/SE=-1.02
+ate_engine_held[price_down]: truth=0.108115 mc=0.108152 gap/SE=0.21
+ate_both_held[price_up]: truth=-0.080366 mc=-0.080579 gap/SE=-1.36
+ate_both_held[price_down]: truth=0.097258 mc=0.097362 gap/SE=0.61
+keys: ['ate_both_held[price_down]', 'ate_both_held[price_up]', 'ate_engagement_held[price_down]', 'ate_engagement_held[price_up]', 'ate_engine_held[price_down]', 'ate_engine_held[price_up]', 'ate_regimen[price_down vs natural_prices]', 'ate_regimen[price_up vs natural_prices]', 'ate_regimen[up_25 vs natural_prices]', 'ate_regimen[up_6 vs natural_prices]', 'ate_revenue[price_down vs natural_prices]', 'ate_revenue[price_up vs natural_prices]', 'ate_revenue[up_25 vs natural_prices]', 'ate_revenue[up_6 vs natural_prices]', 'ey_regimen[natural_prices]', 'ey_regimen[price_down]', 'ey_regimen[price_up]', 'ey_regimen[up_25]', 'ey_regimen[up_6]', 'ey_revenue[natural_prices]', 'ey_revenue[price_down]', 'ey_revenue[price_up]', 'ey_revenue[up_25]', 'ey_revenue[up_6]']
+docstring -0.1003: -0.1003
+max |default - (12,32)|: 3.2951419370874646e-13
+seed reproducible: True
+price_rise(1.25).label: up_25

@@ -1,0 +1,32 @@
+== law check n=1000000
+readiness: gen=0.00028 (n=1000000) sim=-0.00014 (n=1000000) z=0.52
+lives_alone: gen=0.50046 (n=1000000) sim=0.50021 (n=1000000) z=0.35
+navigation: gen=0.46571 (n=1000000) sim=0.46464 (n=1000000) z=1.51
+tracked_14: gen=0.92296 (n=1000000) sim=0.92313 (n=1000000) z=-0.44
+self_care_14: gen=-0.27034 (n=922959) sim=-0.26903 (n=923126) z=-0.81
+telemonitoring: gen=0.47693 (n=922959) sim=0.47807 (n=923126) z=-1.54
+tracked_30: gen=0.92634 (n=922959) sim=0.92642 (n=923126) z=-0.21
+home_30: gen=0.42842 (n=854975) sim=0.42751 (n=855205) z=1.20
+E[home_30|telemonitoring=0]: gen=0.44659 sim=0.44633
+E[home_30|telemonitoring=1]: gen=0.40844 sim=0.40686
+== truth check
+ey_neither: truth=0.437095 mc=0.437177 gap/SE=1.32
+ey_navigation_only: truth=0.460045 mc=0.460246 gap/SE=1.66
+ey_telemonitoring_only: truth=0.458561 mc=0.458639 gap/SE=0.54
+ey_both: truth=0.263505 mc=0.263661 gap/SE=1.14
+telemonitoring_cutoff_without_navigation: truth=0.083333 closed-form=0.083333
+telemonitoring_cutoff_after_navigation: truth=0.583333 closed-form=0.583333
+navigation_cutoff_with_others: truth=0.23426522 quad+brentq=0.23430305 gap=-3.78e-05
+navigation_cutoff_alone: truth=0.32495903 quad+brentq=0.32500161 gap=-4.26e-05
+navigation_cutoff_without_telemonitoring_with_others: truth=-0.05000000 quad+brentq=-0.05000000 gap=1.39e-16
+navigation_cutoff_without_telemonitoring_alone: truth=-0.05000000 quad+brentq=-0.05000000 gap=1.89e-13
+alone=0: sign changes of nav gap over 41 pts: 1 gap at -1,1: -0.2141 0.1248
+alone=1: sign changes of nav gap over 41 pts: 1 gap at -1,1: -0.2156 0.1124
+ey_best_rules: truth=0.557923 mc=[np.float64(0.558015), np.float64(0.557901)] gap/SE=[np.float64(0.84), np.float64(-0.2)]
+ey_best_rules: truth=0.55792270 adaptive-quad=0.55791365 gap=9.05e-06 (doc claims ~1e-5)
+ey_neither: truth=0.43709451 adaptive-quad=0.43709630 gap=-1.78e-06
+ey_both: truth=0.26350461 adaptive-quad=0.26351284 gap=-8.23e-06
+docstring 0.5579: 0.5579
+truth n/seed invariant: True
+seed reproducible: True
+keys: ['ey_best_rules', 'ey_both', 'ey_navigation_only', 'ey_neither', 'ey_telemonitoring_only', 'navigation_cutoff_alone', 'navigation_cutoff_with_others', 'navigation_cutoff_without_telemonitoring_alone', 'navigation_cutoff_without_telemonitoring_with_others', 'telemonitoring_cutoff_after_navigation', 'telemonitoring_cutoff_without_navigation']

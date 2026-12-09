@@ -1,0 +1,49 @@
+[multi_arm gaussian] keys=['ate[low vs high]', 'ate[medium vs high]', 'ey[high]', 'ey[low]', 'ey[medium]']  conditional extra=['atc[low vs high]', 'atc[medium vs high]', 'att[low vs high]', 'att[medium vs high]']
+  law P(A=low) gen=0.2782 model=0.2776 z=+0.86  E[Y|A=low] gen=-0.0349 model=-0.0373
+  law P(A=medium) gen=0.3602 model=0.3600 z=+0.33  E[Y|A=medium] gen=1.2854 model=1.2878
+  law P(A=high) gen=0.3615 model=0.3624 z=-1.14  E[Y|A=high] gen=0.7849 model=0.7835
+  ey[low]: lib=-0.0000005 ref=0.0000000 gap=-4.7e-07
+  ey[medium]: lib=0.5999995 ref=0.6000000 gap=-4.7e-07
+  ey[high]: lib=1.4399995 ref=1.4400000 gap=-4.7e-07
+  ate[low vs high]: lib=-1.4400000 ref=-1.4400000 gap=+2.2e-16
+  ate[medium vs high]: lib=-0.8400000 ref=-0.8400000 gap=+1.1e-16
+  att[low vs high]: lib=-1.4400000 ref=-1.4400000 gap=+2.2e-16 se=1.5e-19 z=+1485.30
+  atc[low vs high]: lib=-1.4400000 ref=-1.4400000 gap=-4.4e-16 se=3.9e-19 z=-1153.35
+  att[medium vs high]: lib=-0.8400000 ref=-0.8400000 gap=-1.1e-16 se=2.0e-19 z=-562.00
+  atc[medium vs high]: lib=-0.8400000 ref=-0.8400000 gap=+0.0e+00 se=1.5e-19 z=+0.00
+  ate[high vs low] (reference='low'): lib=1.4400000 ref=1.4400000 gap=-2.2e-16
+[multi_arm binomial] keys=['ate[low vs high]', 'ate[medium vs high]', 'ey[high]', 'ey[low]', 'ey[medium]']  conditional extra=['atc[low vs high]', 'atc[medium vs high]', 'att[low vs high]', 'att[medium vs high]']
+  law P(A=low) gen=0.2782 model=0.2776 z=+0.86  E[Y|A=low] gen=0.3821 model=0.3818
+  law P(A=medium) gen=0.3602 model=0.3600 z=+0.33  E[Y|A=medium] gen=0.5502 model=0.5487
+  law P(A=high) gen=0.3615 model=0.3624 z=-1.14  E[Y|A=high] gen=0.5161 model=0.5154
+  ey[low]: lib=0.3892022 ref=0.3892021 gap=+2.3e-08
+  ey[medium]: lib=0.4551034 ref=0.4551033 gap=+5.7e-08
+  ey[high]: lib=0.6021743 ref=0.6021742 gap=+9.2e-08
+  ate[low vs high]: lib=-0.2129721 ref=-0.2129720 gap=-6.9e-08
+  ate[medium vs high]: lib=-0.1470708 ref=-0.1470708 gap=-3.5e-08
+  att[low vs high]: lib=-0.2178604 ref=-0.2178531 gap=-7.3e-06 se=2.1e-05 z=-0.35
+  atc[low vs high]: lib=-0.2107287 ref=-0.2107119 gap=-1.7e-05 se=2.4e-05 z=-0.70
+  att[medium vs high]: lib=-0.1425378 ref=-0.1425380 gap=+2.4e-07 se=1.9e-05 z=+0.01
+  atc[medium vs high]: lib=-0.1487994 ref=-0.1487911 gap=-8.3e-06 se=1.5e-05 z=-0.56
+  ate[high vs low] (reference='low'): lib=0.2129721 ref=0.2129720 gap=+6.9e-08
+[shift_dose]
+  law: mean(A-mu)=-0.0008 sd(A-mu)=1.0009 (want 0,1); mean(Y-Q)=-0.0045 sd=0.7981 (want 0,0.8)
+  ey_policy[natural course]: lib=3.3950063 ref=3.3950000 gap=+6.3e-06
+  ey_policy[+0.5]: lib=4.1710824 ref=4.1711764 gap=-9.4e-05
+  ate_policy[+0.5 vs natural course]: lib=0.7760761 ref=0.7761764 gap=-1.0e-04
+  ate_policy[+1 vs nc]: lib=1.7499997 ref=1.7500000 gap=-3.1e-07
+  ate_policy[-0.7 vs nc]: lib=-0.9274998 ref=-0.9275000 gap=+2.1e-07
+  ate_policy[+0.5cap3 vs nc]: lib=0.4160549 ref=0.4160355 gap=+1.9e-05
+  ate_policy[+0.5] via own data E_n[Q(d(A))-Y]: lib=0.7760761 ref=0.7804451 gap=-4.4e-03 se=1.4e-03 z=-3.22
+[cde]
+  z=0 ey1: lib=1.3999997 ref=1.4000000 gap=-3.0e-07
+  z=0 ey0: lib=0.4999997 ref=0.5000000 gap=-3.0e-07
+  z=0 ate: lib=0.9000000 ref=0.9000000 gap=+2.2e-16
+  z=0 att: lib=0.9000000 ref=0.9000000 gap=+0.0e+00
+  z=0 atc: lib=0.9000000 ref=0.9000000 gap=+0.0e+00
+  z=1 ey1: lib=3.3999997 ref=3.4000000 gap=-3.0e-07
+  z=1 ey0: lib=1.8999997 ref=1.9000000 gap=-3.0e-07
+  z=1 ate: lib=1.5000000 ref=1.5000000 gap=+0.0e+00
+  z=1 att: lib=1.5000000 ref=1.5000000 gap=-2.2e-16
+  z=1 atc: lib=1.5000000 ref=1.5000000 gap=+0.0e+00
+  z=1 sample_ate recomputed gap: 0.0

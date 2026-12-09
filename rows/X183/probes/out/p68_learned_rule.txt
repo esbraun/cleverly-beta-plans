@@ -1,0 +1,10 @@
+tutorial 10-fold fold_eval: n_folds 10 weights [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1] sizes [200, 200, 200]... mismatching rows 0
+  learned_rule_truth 0.71743247 | my quad 0.71743240 gap 6.84e-08 | MC 0.718009 z -1.81 | best 0.719726 psi 0.7174
+  fold weights == 1/V: True
+10-fold stacked (fold_evaluation=False): n_folds 10 weights [0.1003, 0.1003, 0.1003, 0.1003, 0.1003, 0.0997, 0.0997, 0.0997, 0.0997, 0.0997] sizes [200, 200, 200]... mismatching rows 0
+  learned_rule_truth 0.71902738 | my quad 0.71902739 gap -5.03e-09 | MC 0.719606 z -1.82 | best 0.719726 psi 0.7118
+  stacked weights == row shares: True
+in-sample cross_fit disabled: n_folds 1 weights [1.0] sizes [2000]... mismatching rows 0
+  learned_rule_truth 0.71749298 | my quad 0.71749265 gap 3.27e-07 | MC 0.718058 z -1.77 | best 0.719726 psi 0.7186
+5-fold fold_eval n=600: n_folds 5 weights [0.2, 0.2, 0.2, 0.2, 0.2] sizes [120, 120, 120]... mismatching rows 0
+  learned_rule_truth 0.71915687 | my quad 0.71915694 gap -6.31e-08 | MC 0.719740 z -1.84 | best 0.719726 psi 0.7214

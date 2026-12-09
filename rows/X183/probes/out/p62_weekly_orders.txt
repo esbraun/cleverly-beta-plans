@@ -1,0 +1,56 @@
+== law check n=1000000
+tenure: gen=1.00149 (n=1000000) sim=0.99982 (n=1000000) z=1.45
+order_0: gen=0.49983 (n=1000000) sim=0.49994 (n=1000000) z=-0.15
+engaged_1: gen=0.61465 (n=1000000) sim=0.61391 (n=1000000) z=1.07
+offer_1: gen=0.49065 (n=1000000) sim=0.49052 (n=1000000) z=0.18
+tracked_1: gen=0.94941 (n=1000000) sim=0.94920 (n=1000000) z=0.68
+order_1: gen=0.59799 (n=949407) sim=0.59842 (n=949197) z=-0.60
+engaged_2: gen=0.72095 (n=949407) sim=0.72131 (n=949197) z=-0.55
+offer_2: gen=0.46940 (n=949407) sim=0.46929 (n=949197) z=0.15
+tracked_2: gen=0.95192 (n=949407) sim=0.95194 (n=949197) z=-0.07
+order_2: gen=0.61065 (n=903756) sim=0.61163 (n=903576) z=-1.34
+engaged_3: gen=0.74452 (n=903756) sim=0.74398 (n=903576) z=0.84
+offer_3: gen=0.46235 (n=903756) sim=0.46103 (n=903576) z=1.79
+tracked_3: gen=0.95250 (n=903756) sim=0.95276 (n=903576) z=-0.82
+order_3: gen=0.61911 (n=860828) sim=0.61857 (n=860892) z=0.74
+P(offer_2|order_1=0): gen=0.67509 sim=0.67492
+tracked_1=0 rows with order_1 or engaged_2 present: 0
+== truth check (independent MC, N=4e6, common random numbers)
+ey_regimen[never @ t=1]: truth=0.504631 mc=0.504579 gap/SE=-0.21
+ey_regimen[never @ t=2]: truth=0.512404 mc=0.512184 gap/SE=-0.88
+ey_regimen[never @ t=3]: truth=0.516311 mc=0.516052 gap/SE=-1.04
+ey_regimen[always @ t=1]: truth=0.682984 mc=0.682733 gap/SE=-1.08
+ey_regimen[always @ t=2]: truth=0.633970 mc=0.633884 gap/SE=-0.36
+ey_regimen[always @ t=3]: truth=0.626793 mc=0.626499 gap/SE=-1.22
+ey_regimen[win_back @ t=1]: truth=0.605376 mc=0.605293 gap/SE=-0.34
+ey_regimen[win_back @ t=2]: truth=0.601430 mc=0.601359 gap/SE=-0.29
+ey_regimen[win_back @ t=3]: truth=0.606983 mc=0.606554 gap/SE=-1.76
+ey_regimen[natural course @ t=1]: truth=0.596231 mc=0.596188 gap/SE=-0.17
+ey_regimen[natural course @ t=2]: truth=0.607078 mc=0.607075 gap/SE=-0.01
+ey_regimen[natural course @ t=3]: truth=0.614213 mc=0.613796 gap/SE=-1.71
+ey_regimen[odds x2 @ t=1]: truth=0.622452 mc=0.622397 gap/SE=-0.23
+ey_regimen[odds x2 @ t=2]: truth=0.621830 mc=0.621749 gap/SE=-0.33
+ey_regimen[odds x2 @ t=3]: truth=0.627137 mc=0.626812 gap/SE=-1.34
+ate_regimen[always vs never @ t=1]: truth=0.178353 mc=0.178154 gap/SE=-1.04 id_err=0.0e+00
+ate_regimen[always vs never @ t=2]: truth=0.121566 mc=0.121701 gap/SE=0.82 id_err=0.0e+00
+ate_regimen[always vs never @ t=3]: truth=0.110482 mc=0.110447 gap/SE=-0.22 id_err=0.0e+00
+ate_regimen[win_back vs never @ t=1]: truth=0.100744 mc=0.100713 gap/SE=-0.21 id_err=0.0e+00
+ate_regimen[win_back vs never @ t=2]: truth=0.089025 mc=0.089175 gap/SE=1.05 id_err=0.0e+00
+ate_regimen[win_back vs never @ t=3]: truth=0.090672 mc=0.090502 gap/SE=-1.18 id_err=0.0e+00
+ate_regimen[odds x2 vs natural course @ t=1]: truth=0.026221 mc=0.026209 gap/SE=-0.15 id_err=0.0e+00
+ate_regimen[odds x2 vs natural course @ t=2]: truth=0.014752 mc=0.014674 gap/SE=-0.95 id_err=0.0e+00
+ate_regimen[odds x2 vs natural course @ t=3]: truth=0.012924 mc=0.013016 gap/SE=1.06 id_err=0.0e+00
+max |z| MC: 1.76
+== IPW on generator data n=1e6 (known g and tracking)
+IPW ey_regimen[always @ t=1]: truth=0.682984 ipw=0.684133 gap/SE=0.97
+IPW ey_regimen[odds x2 @ t=1]: truth=0.622452 ipw=0.622917 gap/SE=0.77
+IPW ey_regimen[win_back @ t=1]: truth=0.605376 ipw=0.605159 gap/SE=-0.28
+IPW ey_regimen[always @ t=2]: truth=0.633970 ipw=0.637037 gap/SE=1.48
+IPW ey_regimen[odds x2 @ t=2]: truth=0.621830 ipw=0.622514 gap/SE=0.99
+IPW ey_regimen[win_back @ t=2]: truth=0.601430 ipw=0.600730 gap/SE=-0.67
+IPW ey_regimen[always @ t=3]: truth=0.626793 ipw=0.627010 gap/SE=0.06
+IPW ey_regimen[odds x2 @ t=3]: truth=0.627137 ipw=0.627461 gap/SE=0.41
+IPW ey_regimen[win_back @ t=3]: truth=0.606983 ipw=0.605091 gap/SE=-1.36
+docstring examples: 0.178 0.013 0.089
+seed reproducible: True
+keys: 24 ['ate_regimen[always vs never @ t=1]', 'ate_regimen[always vs never @ t=2]', 'ate_regimen[always vs never @ t=3]', 'ate_regimen[odds x2 vs natural course @ t=1]', 'ate_regimen[odds x2 vs natural course @ t=2]', 'ate_regimen[odds x2 vs natural course @ t=3]', 'ate_regimen[win_back vs never @ t=1]', 'ate_regimen[win_back vs never @ t=2]', 'ate_regimen[win_back vs never @ t=3]', 'ey_regimen[always @ t=1]', 'ey_regimen[always @ t=2]', 'ey_regimen[always @ t=3]', 'ey_regimen[natural course @ t=1]', 'ey_regimen[natural course @ t=2]', 'ey_regimen[natural course @ t=3]', 'ey_regimen[never @ t=1]', 'ey_regimen[never @ t=2]', 'ey_regimen[never @ t=3]', 'ey_regimen[odds x2 @ t=1]', 'ey_regimen[odds x2 @ t=2]', 'ey_regimen[odds x2 @ t=3]', 'ey_regimen[win_back @ t=1]', 'ey_regimen[win_back @ t=2]', 'ey_regimen[win_back @ t=3]']

@@ -1,0 +1,40 @@
+| case | rank_exposures | plan | parity |
+| --- | --- | --- | --- |
+| baseline | ok rows=3 support=experimental | ok | parity |
+| numpy array | TypeError: rank_exposures needs the original dataframe because each candidate takes a turn as treatment | TypeError: rank_exposures needs the original dataframe because each candidate takes a turn as treatment | parity |
+| polars | ok rows=3 support=experimental | ok | parity |
+| candidate missing from frame | DataError: covariate columns not found: ['NOPE']; available: ['W1', 'W2', 'X0', 'X1', 'X2', 'Y'] | DataError: covariate columns not found: ['NOPE']; available: ['W1', 'W2', 'X0', 'X1', 'X2', 'Y'] | parity |
+| empty candidates | ValueError: candidates must be a non-empty sequence of distinct column names | ValueError: candidates must be a non-empty sequence of distinct column names | parity |
+| duplicate candidates | ValueError: candidates must be a non-empty sequence of distinct column names | ValueError: candidates must be a non-empty sequence of distinct column names | parity |
+| outcome as candidate | DataError: the outcome cannot also be a candidate exposure | DataError: the outcome cannot also be a candidate exposure | parity |
+| candidate also a covariate | ok rows=3 support=experimental | ok | parity |
+| candidates as str not tuple | DataError: columns not found in the frame: {'treatment': 'X'}; available: ['W1', 'W2', 'X0', 'X1', 'X2', 'Y'] | DataError: columns not found in the frame: {'treatment': 'X'}; available: ['W1', 'W2', 'X0', 'X1', 'X2', 'Y'] | parity |
+| NaN in candidate | DataError: covariates ['X1'] contain missing or non-finite values. Impute them first, or add an explicit missingness-indicator colu | DataError: covariates ['X1'] contain missing or non-finite values. Impute them first, or add an explicit missingness-indicator colu | parity |
+| continuous candidate | DataError: C has 400 distinct levels, above the limit of 20. Collapse the levels into the contrast you actually want to report, or, | DataError: C has 400 distinct levels, above the limit of 20. Collapse the levels into the contrast you actually want to report, or, | parity |
+| 25-level candidate | DataError: K has 25 distinct levels, above the limit of 20. Collapse the levels into the contrast you actually want to report, or,  | DataError: K has 25 distinct levels, above the limit of 20. Collapse the levels into the contrast you actually want to report, or,  | parity |
+| 20-level candidate | ok rows=20 support=experimental | ok | parity |
+| constant candidate | DataError: Z takes only one value; a treatment needs at least two levels for a counterfactual contrast to be defined | DataError: Z takes only one value; a treatment needs at least two levels for a counterfactual contrast to be defined | parity |
+| string candidate | ok rows=2 support=experimental | ok | parity |
+| bool candidate | ok rows=2 support=experimental | ok | parity |
+| duplicate column under two names (max_t) | CapabilityError: adjustment='max_t' needs the rows' correlation matrix to be nonsingular, and the rows ['X1: ate', 'D: ate'] are linearly | ok | DIFF |
+| same, bh | ok rows=2 support=experimental | ok | parity |
+| same, adjust_for_other_candidates=True | CapabilityError: adjustment='max_t' needs the rows' correlation matrix to be nonsingular, and the rows ['X1: ate', 'D: ate'] are linearly | ok | DIFF |
+| no covariates, adjust others | ok rows=3 support=experimental | ok | parity |
+| no covariates, single candidate | DataError: candidate 'X0' has an empty adjustment set; cleverly's point-treatment estimator requires at least one baseline covariat | DataError: candidate 'X0' has an empty adjustment set; cleverly's point-treatment estimator requires at least one baseline covariat | parity |
+| multiplier_draws=999 | ValueError: multiplier_draws must be at least 1,000, where the Monte Carlo error of an adjusted p-value near 0.05 is about 0.007; go | ValueError: multiplier_draws must be at least 1,000, where the Monte Carlo error of an adjusted p-value near 0.05 is about 0.007; go | parity |
+| multiplier_draws=1000.0 | TypeError: multiplier_draws must be an integer; got 1000.0 | TypeError: multiplier_draws must be an integer; got 1000.0 | parity |
+| multiplier_draws=True | TypeError: multiplier_draws must be an integer; got True | TypeError: multiplier_draws must be an integer; got True | parity |
+| multiplier_seed=-1 | ValueError: expected non-negative integer | ok | DIFF |
+| adjustment='holm' | ValueError: adjustment must be one of ['max_t', 'bh']; got 'holm' | ValueError: adjustment must be one of ['max_t', 'bh']; got 'holm' | parity |
+| weights_estimated=True max_t | CapabilityError: adjustment='max_t' reads the joint law of the rows from their influence curves, and with weights_estimated=True the curv | CapabilityError: adjustment='max_t' reads the joint law of the rows from their influence curves, and with weights_estimated=True the curv | parity |
+| weights_estimated=True bh | ok rows=3 support=experimental | ok | parity |
+| 30 clusters max_t | CapabilityError: adjustment='max_t' rests on a Gaussian limit in the number of independent units, and with 30 clusters, fewer than 40, ea | CapabilityError: adjustment='max_t' rests on a Gaussian limit in the number of independent units, and with 30 clusters, fewer than 40, ea | parity |
+| 30 clusters bh | ok rows=3 support=experimental | ok | parity |
+| estimand='rr' continuous outcome | CapabilityError: estimand(s) ['rr'] require a binary outcome (family='binomial'), but this fit has family='gaussian'. The risk ratio and  | CapabilityError: estimand(s) ['rr'] require a binary outcome (family='binomial'), but this fit has family='gaussian'. The risk ratio and  | parity |
+| estimand='att' | ok rows=3 support=experimental | ok | parity |
+| protocol='x' | TypeError: protocol must be a StudyProtocol or None | TypeError: protocol must be a StudyProtocol or None | parity |
+| non-default index | ok rows=3 support=experimental | ok | parity |
+| unicode/space name | ok rows=2 support=experimental | ok | parity |
+| single candidate max_t | ok rows=1 support=experimental | ok | parity |
+| n=20 | ok rows=3 support=experimental | ok | parity |
+R17 frame unchanged: True

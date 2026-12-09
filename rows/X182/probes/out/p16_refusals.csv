@@ -1,0 +1,454 @@
+line,section,stated,tie,got,evidence
+19,How to read a refusal,invalid_declaration,static_strong,,
+29,How to read a refusal,invalid_declaration,legend,,
+30,How to read a refusal,different_estimand,legend,,
+31,How to read a refusal,implementation_gap,legend,,
+32,How to read a refusal,inference_gap,legend,,
+33,How to read a refusal,api_redirection,legend,,
+73,How to read a refusal,implementation_gap;inference_gap,legend,,
+76,How to read a refusal,invalid_declaration,legend,,
+80,How to read a refusal,different_estimand,legend,,
+99,Not written yet,implementation_gap;inference_gap;invalid_declaration,static_strong,,
+100,Not written yet,implementation_gap;inference_gap;invalid_declaration,summary_row,,"codes per check are rows 599-612 of the arm-indexed contract subsection, all 14 pass by trigger"
+101,Not written yet,api_redirection;different_estimand;implementation_gap;invalid_declaration,trigger_pass,invalid_declaration,"trig3.csv: method 'tmle' cannot estimate ConditionalContrast: TMLE estimates a finite-dimensional parameter, and with model=None th"
+102,Not written yet,implementation_gap,static_strong,,
+103,Not written yet,implementation_gap,runtime_tokens,,
+104,Not written yet,api_redirection;implementation_gap;inference_gap,message_shingles,,
+105,Not written yet,api_redirection;implementation_gap;invalid_declaration,trigger_pass,invalid_declaration,trig3.csv: reduced_crossfit='foldwise' leaves two folds out at a time -- the fold being predicted and the fold being trained on -- 
+106,Not written yet,implementation_gap;invalid_declaration,message_shingles,,
+107,Not written yet,implementation_gap;invalid_declaration,trigger_pass,implementation_gap,"trig3.csv: This option's curve is not the normalised weight times a curve at the tilted law (fold-normalised weights, a median or m"
+108,Not written yet,invalid_declaration,trigger_pass,invalid_declaration,trig2.csv: A has 6 missing value(s) but no treatment observation indicator. Declare one (1 = treatment recorded) with treatment_mis
+109,Not written yet,api_redirection;implementation_gap;invalid_declaration,static_strong,,
+110,Not written yet,implementation_gap;invalid_declaration,message_shingles,,
+111,Not written yet,implementation_gap,trigger_pass,implementation_gap,trig2.csv: sensitivity 'missingness' is unavailable: missingness_tilt is written for the arm-indexed estimands; this fit declared a
+112,Not written yet,implementation_gap;inference_gap,message_shingles,,
+113,Not written yet,api_redirection;implementation_gap,message_shingles,,
+114,Not written yet,implementation_gap;inference_gap;invalid_declaration,message_shingles,,
+115,Not written yet,api_redirection;different_estimand;implementation_gap;invalid_declaration,message_shingles,,
+116,Not written yet,implementation_gap,message_shingles,,
+117,Not written yet,inference_gap;invalid_declaration,message_shingles,,
+118,Not written yet,different_estimand,trigger_pass,different_estimand,"trig2.csv: sensitivity 'simulated_confounding' is unavailable: simulated_confounding reads one learned rule per row, and this learn"
+119,Not written yet,invalid_declaration,static_strong,,
+120,Not written yet,invalid_declaration,trigger_pass,invalid_declaration,"trig3.csv: LearnedRule(loss='ep') needs modifiers=, a cleverly.bases.Modifiers that declares the columns the EP curve and the rule "
+121,Not written yet,different_estimand,message_shingles,,
+122,Not written yet,api_redirection,static_strong,,
+123,Not written yet,api_redirection;invalid_declaration,open,,
+124,Not written yet,api_redirection,static_strong,,
+125,Not written yet,api_redirection,static_strong,,
+126,Not written yet,implementation_gap,message_shingles,,
+127,Not written yet,invalid_declaration,trigger_pass,invalid_declaration,"trig2b.csv: IPSI fits no fluctuation: Kennedy's estimator averages the influence function at the fitted nuisances, so it has no logi"
+128,Not written yet,invalid_declaration,message_shingles,,
+129,Not written yet,invalid_declaration,static_strong,,
+130,Not written yet,implementation_gap,message_shingles,,
+131,Not written yet,api_redirection,message_shingles,,
+132,Not written yet,api_redirection,runtime_tokens,,
+133,Not written yet,api_redirection,trigger_pass,api_redirection,"trig3.csv: the baseline estimators (sequential g-computation, sequential IPW and the parametric g-formula) do not apply ratio_trim="
+134,Not written yet,invalid_declaration,trigger_pass,invalid_declaration,"trig3.csv: the sequential g-computation and IPW estimators fit no fluctuation, so they have no logistic shrink, iteration limit or "
+135,Not written yet,api_redirection,static_strong,,
+136,Not written yet,api_redirection,static_site,,src/cleverly/longitudinal/structural.py:233 _COVARIATE_FEATURE_REFUSAL API_REDIRECTION
+137,Not written yet,api_redirection,runtime_tokens,,
+138,Not written yet,invalid_declaration,trigger_pass,invalid_declaration,"trig3.csv: the blip feature 'nope' of node 1 is not a column of the data; the columns are ['W1', 'W2', 'L2', 'A1', 'A2']"
+139,Not written yet,api_redirection,trigger_pass,api_redirection,trig3.csv: ParametricGFormula fits in sample. Its interval is the stacked estimating equation of in-sample parametric fits. With a 
+140,Not written yet,api_redirection,trigger_pass,api_redirection,"trig3.csv: the baseline estimators (sequential g-computation, sequential IPW and the parametric g-formula) do not apply ratio_trim="
+141,Not written yet,invalid_declaration,trigger_pass,invalid_declaration,"trig3.csv: covariate_learner= is not a GLM, and 'L2' is Gaussian. The forward draw of a Gaussian column needs the residual variance"
+142,Not written yet,implementation_gap,static_strong,,
+143,Not written yet,invalid_declaration,message_shingles,,
+144,Not written yet,api_redirection,static_strong,,
+145,Not written yet,invalid_declaration,static_strong,,
+146,Not written yet,inference_gap,static_strong,,
+147,Not written yet,invalid_declaration,static_strong,,
+148,Not written yet,implementation_gap,trigger_pass,implementation_gap,trig1c.csv: stratify_folds='blocked_temporal' requests stratification of the outer folds on the treatment. A split drawn from those 
+149,Not written yet,inference_gap,message_shingles,,
+150,Not written yet,inference_gap,status_record,,
+151,Not written yet,inference_gap,static_strong,,
+152,Not written yet,inference_gap,static_strong,,
+153,Not written yet,inference_gap,static_strong,,
+154,Not written yet,inference_gap;invalid_declaration,static_strong,,
+155,Not written yet,inference_gap,static_strong,,
+156,Not written yet,inference_gap,runtime_tokens,,
+157,Not written yet,inference_gap,static_strong,,
+158,Not written yet,inference_gap,trigger_pass,inference_gap,"trig3.csv: adjustment='max_t' reads the joint law of the rows from their influence curves, and with weights_estimated=True the curv"
+159,Not written yet,inference_gap,static_strong,,
+160,Not written yet,inference_gap,static_strong,,
+161,Not written yet,inference_gap,trigger_pass,inference_gap,trig2b.csv: sensitivity 'evalue' is unavailable: an E-value is built from the reported estimate and its interval. An estimate report
+162,Not written yet,implementation_gap,static_strong,,
+163,Not written yet,invalid_declaration,runtime_tokens,,
+164,Not written yet,implementation_gap,static_weak,,
+165,Not written yet,invalid_declaration,static_weak,,
+166,Not written yet,api_redirection,message_shingles,,
+167,Not written yet,invalid_declaration,trigger_pass,invalid_declaration,"trig2.csv: diagnostic 'refute' is unavailable: refutation test(s) ['bootstrap_stability'] refit on rows this fit did not run, and t"
+168,Not written yet,implementation_gap,trigger_pass,implementation_gap,trig2c.csv: diagnostic 'refute' is unavailable: the longitudinal placebo has no Markov kernel for a vector node with a continuous co
+169,Not written yet,implementation_gap;invalid_declaration,static_strong,,
+170,Not written yet,implementation_gap,static_strong,,
+171,Not written yet,inference_gap,message_shingles,,
+172,Not written yet,invalid_declaration,trigger_pass,invalid_declaration,"trig1c.csv: type='JK2' is the paired-PSU jackknife of some agency files, and its constants differ by agency. Declare type='JKn' with"
+173,Not written yet,different_estimand,message_shingles,,
+174,Not written yet,implementation_gap,open,,
+175,Not written yet,invalid_declaration,trigger_pass,invalid_declaration,"trig1c.csv: The degrees of freedom of a JKn design are the PSUs minus the strata, and adjusted replicate weights do not reveal the s"
+176,Not written yet,invalid_declaration,trigger_pass,invalid_declaration,"trig1c.csv: n_bootstrap resamples rows or clusters independently, which ignores the strata the replicate weights encode, and the fit"
+177,Not written yet,inference_gap,static_weak,,
+178,Not written yet,inference_gap,static_weak,,
+179,Not written yet,inference_gap,trigger_pass,inference_gap,"trig2.csv: replicate_variance='refit' holds the drawn split fixed, and a replicate that zeroes every PSU a fold trains on changes t"
+180,Not written yet,inference_gap,static_strong,,
+181,Not written yet,api_redirection,message_shingles,,
+182,Not written yet,implementation_gap,message_shingles,,
+183,Not written yet,implementation_gap,static_strong,,
+185,Not written yet,implementation_gap,static_strong,,
+186,Not written yet,inference_gap,message_shingles,,
+187,Not written yet,invalid_declaration,message_shingles,,
+188,Not written yet,invalid_declaration,trigger_pass,invalid_declaration,"trig2.csv: diagnostic 'refute' is unavailable: This refutation refits on rows drawn with replacement, which duplicates rows of a re"
+189,Not written yet,inference_gap,message_shingles,,
+190,Not written yet,api_redirection;implementation_gap,static_strong,,
+191,Not written yet,api_redirection;implementation_gap;invalid_declaration,message_shingles,,
+192,Not written yet,implementation_gap,static_strong,,
+193,Not written yet,implementation_gap,trigger_pass,implementation_gap,trig2.csv: sensitivity 'omitted_confounding' is unavailable: the omitted-variable bound is not implemented for a fit whose paramete
+194,Not written yet,invalid_declaration,static_strong,,
+195,Not written yet,invalid_declaration,runtime_tokens,,
+196,Not written yet,implementation_gap,static_strong,,
+197,Not written yet,invalid_declaration,open,,
+198,Not written yet,inference_gap,message_shingles,,
+199,Not written yet,inference_gap,open,,
+200,Not written yet,inference_gap,static_strong,,
+201,Not written yet,invalid_declaration,static_strong,,
+202,Not written yet,inference_gap,open,,
+203,Not written yet,implementation_gap,message_shingles,,
+204,Not written yet,invalid_declaration,open,,
+205,Not written yet,invalid_declaration,trigger_pass,invalid_declaration,trig1c.csv: diagnostic 'corrections' is not_applicable: the fitted method does not use the correction system
+206,Not written yet,implementation_gap,message_shingles,,
+207,Not written yet,invalid_declaration,finding,,"X182-F16: _reject_unusable_baseline inherits the exact-route code (implementation_gap for CV fits, non-DERIVED methods, non-arm axis)"
+208,Not written yet,invalid_declaration,finding,,X182-F16: as 207; trigger got inference_gap
+209,Not written yet,implementation_gap,trigger_pass,implementation_gap,trig2b.csv: sensitivity 'evalue' is unavailable: derived risk ratios are unavailable for CV-evaluated fits; a finite positive report
+210,Not written yet,implementation_gap,finding,,X182-F16: stale row; CDE derived RR now runs (retarget passes intermediate_value)
+232,Targeting and fitting option refusals,api_redirection,message_shingles,,
+233,Targeting and fitting option refusals,invalid_declaration,message_shingles,,
+234,Targeting and fitting option refusals,api_redirection,message_shingles,,
+235,Targeting and fitting option refusals,invalid_declaration,message_shingles,,
+236,Targeting and fitting option refusals,invalid_declaration,message_shingles,,
+237,Targeting and fitting option refusals,invalid_declaration,message_shingles,,
+238,Targeting and fitting option refusals,invalid_declaration,message_shingles,,
+240,Targeting and fitting option refusals,invalid_declaration,message_shingles,,
+241,Targeting and fitting option refusals,implementation_gap,message_shingles,,
+242,Targeting and fitting option refusals,invalid_declaration,message_shingles,,
+243,Targeting and fitting option refusals,invalid_declaration,message_shingles,,
+244,Targeting and fitting option refusals,invalid_declaration,message_shingles,,
+245,Targeting and fitting option refusals,invalid_declaration,message_shingles,,
+247,Targeting and fitting option refusals,invalid_declaration,message_shingles,,
+251,Targeting and fitting option refusals,invalid_declaration,message_shingles,,
+252,Targeting and fitting option refusals,different_estimand,message_shingles,,
+277,AdaptiveIPTW refusals,api_redirection,record,,AdaptiveIPTW R1 record
+278,AdaptiveIPTW refusals,api_redirection,trigger_pass,api_redirection,"trig2.csv: AdaptiveIPTW estimates arm means, the means of known regimes, the natural-course mean, and the targets built from them. "
+279,AdaptiveIPTW refusals,api_redirection,trigger_pass,api_redirection,"trig1c.csv: method 'adaptive_iptw' cannot estimate ATT: AdaptiveIPTW reports arm means, the means of known regimes, the natural-cour"
+280,AdaptiveIPTW refusals,implementation_gap,message_shingles,,
+281,AdaptiveIPTW refusals,implementation_gap,trigger_pass,implementation_gap,"trig1c.csv: AdaptiveIPTW targets the propensity once on all rows, as drtmle does. targeting_scheme='fold' replaces that pooled updat"
+282,AdaptiveIPTW refusals,implementation_gap,trigger_pass,implementation_gap,"trig1c.csv: AdaptiveIPTW reports the pooled estimate. cv_evaluation=True evaluates each fold on its own, and no reviewed result cove"
+283,AdaptiveIPTW refusals,inference_gap,trigger_pass,inference_gap,trig1c.csv: AdaptiveIPTW reports a Wald interval from its influence curve only when the treatment mechanism is known. No registered 
+285,AdaptiveIPTW refusals,api_redirection,open,,
+286,AdaptiveIPTW refusals,invalid_declaration,trigger_pass,invalid_declaration,"trig2.csv: AdaptiveIPTW fits no outcome regression, so alpha= does not apply. Remove it."
+287,AdaptiveIPTW refusals,invalid_declaration,open,,
+288,AdaptiveIPTW refusals,invalid_declaration,open,,
+289,AdaptiveIPTW refusals,invalid_declaration,message_shingles,,
+290,AdaptiveIPTW refusals,inference_gap,trigger_pass,inference_gap,trig2c.csv: simultaneous=True is not defined for median-combined repeats. The multiplier construction would use a central draw's cur
+291,AdaptiveIPTW refusals,invalid_declaration,open,,
+292,AdaptiveIPTW refusals,inference_gap,status_record,,
+298,AdaptiveIPTW refusals,api_redirection,static_strong,,
+299,AdaptiveIPTW refusals,api_redirection,trigger_pass,api_redirection,"trig1c.csv: sensitivity 'omitted_confounding' is unavailable: the omitted-variable bound needs the outcome regression's residual, an"
+300,AdaptiveIPTW refusals,api_redirection,trigger_pass,api_redirection,"trig1c.csv: sensitivity 'missingness' is unavailable: missingness() and tipping_gamma() refit or tilt the outcome regression, and Ad"
+301,AdaptiveIPTW refusals,api_redirection,static_weak,,
+315,DoseResponseTMLE refusals,invalid_declaration,message_shingles,,
+316,DoseResponseTMLE refusals,implementation_gap,static_strong,,
+318,DoseResponseTMLE refusals,implementation_gap,static_strong,,
+319,DoseResponseTMLE refusals,implementation_gap,open,,
+322,DoseResponseTMLE refusals,invalid_declaration,message_shingles,,
+327,DoseResponseTMLE refusals,implementation_gap,trigger_pass,implementation_gap,trig2.csv: diagnostic 'refute' is unavailable: no refutation test is derived for a kernel-smoothed dose-response curve: each pair i
+328,DoseResponseTMLE refusals,implementation_gap,trigger_pass,implementation_gap,trig2.csv: sensitivity 'simulated_confounding' is unavailable: no simulated-confounding replay of a dose-response curve is implemen
+329,DoseResponseTMLE refusals,invalid_declaration,message_shingles,,
+339,Adaptive TMLE refusals,implementation_gap,message_shingles,,
+340,Adaptive TMLE refusals,implementation_gap,unit_test,,"tests/unit/test_atmle_refusals.py::test_a_ratio_scale_is_not_derived (TRIAL_RATIO_REFUSAL, F40)"
+341,Adaptive TMLE refusals,different_estimand,static_strong,,
+342,Adaptive TMLE refusals,invalid_declaration,static_strong,,
+343,Adaptive TMLE refusals,different_estimand,static_strong,,
+344,Adaptive TMLE refusals,invalid_declaration,static_strong,,
+345,Adaptive TMLE refusals,inference_gap,static_strong,,
+346,Adaptive TMLE refusals,invalid_declaration,runtime_tokens,,
+347,Adaptive TMLE refusals,invalid_declaration,static_strong,,
+348,Adaptive TMLE refusals,invalid_declaration,open,,
+349,Adaptive TMLE refusals,implementation_gap,message_shingles,,
+350,Adaptive TMLE refusals,implementation_gap,message_shingles,,
+352,Adaptive TMLE refusals,api_redirection;inference_gap,trigger_pass,inference_gap,trig2.csv: sensitivity 'omitted_confounding' is unavailable: omitted_confounding: no bound is derived for an adaptive working-model
+365,MediationTMLE refusals,implementation_gap,message_shingles,,
+366,MediationTMLE refusals,implementation_gap,static_strong,,
+367,MediationTMLE refusals,invalid_declaration,static_weak,,
+368,MediationTMLE refusals,api_redirection,static_strong,,
+369,MediationTMLE refusals,invalid_declaration,static_strong,,
+370,MediationTMLE refusals,invalid_declaration,static_weak,,
+371,MediationTMLE refusals,invalid_declaration,static_strong,,
+372,MediationTMLE refusals,invalid_declaration,static_strong,,
+374,MediationTMLE refusals,invalid_declaration,static_strong,,
+375,MediationTMLE refusals,inference_gap,static_strong,,
+376,MediationTMLE refusals,implementation_gap,runtime_tokens,,
+377,MediationTMLE refusals,invalid_declaration,open,,
+380,MediationTMLE refusals,implementation_gap,trigger_pass,implementation_gap,"trig2.csv: diagnostic 'refute' is unavailable: no refutation test is derived for mediation effects: the placebo, common-cause and s"
+381,MediationTMLE refusals,implementation_gap,trigger_pass,implementation_gap,trig2.csv: sensitivity 'simulated_confounding' is unavailable: no simulated-confounding replay is derived for a mediation fit: it n
+382,MediationTMLE refusals,invalid_declaration,trigger_pass,invalid_declaration,"trig2.csv: sensitivity 'missingness' is not_applicable: this fit has no missing outcome, so no observation mechanism exists to tilt"
+383,MediationTMLE refusals,implementation_gap,static_strong,,
+384,MediationTMLE refusals,invalid_declaration,static_weak,,
+489,Missing-outcome natural-course contracts,implementation_gap;invalid_declaration,open,,
+490,Missing-outcome natural-course contracts,implementation_gap;invalid_declaration,open,,
+491,Missing-outcome natural-course contracts,invalid_declaration,open,,
+517,Missing-outcome natural-course contracts,invalid_declaration,trigger_pass,invalid_declaration,trig1c.csv: repeats must be at least 1; got 0
+518,Missing-outcome natural-course contracts,invalid_declaration,trigger_pass,invalid_declaration,trig1c.csv: split_plan must be a SplitPlan
+519,Missing-outcome natural-course contracts,invalid_declaration,open,,
+520,Missing-outcome natural-course contracts,invalid_declaration,message_shingles,,
+521,Missing-outcome natural-course contracts,invalid_declaration,trigger_pass,invalid_declaration,trig1c.csv: split_plan must be a SplitPlan
+522,Missing-outcome natural-course contracts,invalid_declaration,trigger_pass,invalid_declaration,"trig1c.csv: repeats combines independent cross-fitting splits, and enabled=False makes no split to draw or repeat. Enable cross-fitt"
+523,Missing-outcome natural-course contracts,invalid_declaration,trigger_pass,invalid_declaration,"trig1c.csv: enabled=True with n_folds=1 leaves one fold, so every nuisance is fitted on the rows it predicts while the fit reports t"
+524,Missing-outcome natural-course contracts,implementation_gap,trigger_pass,implementation_gap,trig1c.csv: stratify_folds='treatment' requests stratification of the outer folds on the treatment. A split drawn from those strata 
+581,Missing-outcome arm-indexed contract,implementation_gap;invalid_declaration,open,,
+582,Missing-outcome arm-indexed contract,implementation_gap,static_weak,,
+583,Missing-outcome arm-indexed contract,invalid_declaration,open,,
+599,Missing-outcome arm-indexed contract,implementation_gap,trigger_pass,implementation_gap,contract.csv: refused: Cross-fitted TMLE of arm-indexed means and contrasts with missing outcomes supports one audited stacked CV-TMLE
+600,Missing-outcome arm-indexed contract,implementation_gap,trigger_pass,implementation_gap,contract.csv: experimental: Cross-fitted TMLE of arm-indexed means and contrasts with missing outcomes supports one audited stacked CV
+601,Missing-outcome arm-indexed contract,implementation_gap,trigger_pass,implementation_gap,contract.csv: experimental: Cross-fitted TMLE of arm-indexed means and contrasts with missing outcomes supports one audited stacked CV
+602,Missing-outcome arm-indexed contract,implementation_gap,trigger_pass,implementation_gap,contract.csv: experimental: Cross-fitted TMLE of arm-indexed means and contrasts with missing outcomes supports one audited stacked CV
+603,Missing-outcome arm-indexed contract,implementation_gap,trigger_pass,implementation_gap,contract.csv: experimental: Cross-fitted TMLE of arm-indexed means and contrasts with missing outcomes supports one audited stacked CV
+604,Missing-outcome arm-indexed contract,implementation_gap,trigger_pass,implementation_gap,contract.csv: experimental: Cross-fitted TMLE of arm-indexed means and contrasts with missing outcomes supports one audited stacked CV
+605,Missing-outcome arm-indexed contract,invalid_declaration,trigger_pass,invalid_declaration,contract.csv: refused: Cross-fitted TMLE of arm-indexed means and contrasts with missing outcomes supports one audited stacked CV-TMLE
+606,Missing-outcome arm-indexed contract,implementation_gap,trigger_pass,implementation_gap,contract.csv: experimental: Cross-fitted TMLE of arm-indexed means and contrasts with missing outcomes supports one audited stacked CV
+607,Missing-outcome arm-indexed contract,implementation_gap,trigger_pass,implementation_gap,contract.csv: experimental: Cross-fitted TMLE of arm-indexed means and contrasts with missing outcomes supports one audited stacked CV
+608,Missing-outcome arm-indexed contract,implementation_gap,trigger_pass,implementation_gap,contract.csv: refused: Cross-fitted TMLE of arm-indexed means and contrasts with missing outcomes supports one audited stacked CV-TMLE
+609,Missing-outcome arm-indexed contract,implementation_gap,trigger_pass,implementation_gap,contract.csv: experimental: Cross-fitted TMLE of arm-indexed means and contrasts with missing outcomes supports one audited stacked CV
+610,Missing-outcome arm-indexed contract,implementation_gap,trigger_pass,implementation_gap,contract.csv: experimental: Cross-fitted TMLE of arm-indexed means and contrasts with missing outcomes supports one audited stacked CV
+611,Missing-outcome arm-indexed contract,implementation_gap,trigger_pass,implementation_gap,contract.csv: experimental: Cross-fitted TMLE of arm-indexed means and contrasts with missing outcomes supports one audited stacked CV
+612,Missing-outcome arm-indexed contract,inference_gap,trigger_pass,inference_gap,contract.csv: experimental: Cross-fitted TMLE of arm-indexed means and contrasts with missing outcomes supports one audited stacked CV
+662,Replay-only unavailability,invalid_declaration,runtime_tokens,,
+663,Replay-only unavailability,invalid_declaration,runtime_tokens,,
+664,Replay-only unavailability,invalid_declaration,runtime_tokens,,
+665,Replay-only unavailability,invalid_declaration,runtime_tokens,,
+677,Replay-only unavailability,invalid_declaration,runtime_tokens,,
+678,Replay-only unavailability,invalid_declaration,runtime_tokens,,
+690,Replay-only unavailability,invalid_declaration,runtime_tokens,,
+691,Replay-only unavailability,invalid_declaration,runtime_tokens,,
+707,Hazard and isotonic survival refusals,invalid_declaration,message_shingles,,
+708,Hazard and isotonic survival refusals,invalid_declaration,message_shingles,,
+710,Hazard and isotonic survival refusals,api_redirection,message_shingles,,
+716,Hazard and isotonic survival refusals,api_redirection,message_shingles,,
+717,Hazard and isotonic survival refusals,api_redirection,message_shingles,,
+718,Hazard and isotonic survival refusals,api_redirection,message_shingles,,
+719,Hazard and isotonic survival refusals,api_redirection,message_shingles,,
+720,Hazard and isotonic survival refusals,api_redirection,message_shingles,,
+721,Hazard and isotonic survival refusals,api_redirection,message_shingles,,
+722,Hazard and isotonic survival refusals,api_redirection,message_shingles,,
+723,Hazard and isotonic survival refusals,api_redirection,message_shingles,,
+724,Hazard and isotonic survival refusals,api_redirection,message_shingles,,
+725,Hazard and isotonic survival refusals,api_redirection,message_shingles,,
+726,Hazard and isotonic survival refusals,api_redirection,message_shingles,,
+727,Hazard and isotonic survival refusals,api_redirection,message_shingles,,
+728,Hazard and isotonic survival refusals,api_redirection,message_shingles,,
+729,Hazard and isotonic survival refusals,api_redirection,message_shingles,,
+730,Hazard and isotonic survival refusals,api_redirection,message_shingles,,
+731,Hazard and isotonic survival refusals,api_redirection,message_shingles,,
+732,Hazard and isotonic survival refusals,api_redirection,message_shingles,,
+733,Hazard and isotonic survival refusals,api_redirection,message_shingles,,
+734,Hazard and isotonic survival refusals,api_redirection,message_shingles,,
+796,The longitudinal memory guard,invalid_declaration,static_strong,,
+811,Engine settings on a method object,api_redirection,static_strong,,
+812,Engine settings on a method object,api_redirection,static_strong,,
+813,Engine settings on a method object,implementation_gap;invalid_declaration,trigger_pass,invalid_declaration,"trig1c.csv: max_memory_bytes= is the budget of the memory guard of the LTMLE, SDR and IPSI fits and of the continuous-time TMLE. A p"
+814,Engine settings on a method object,invalid_declaration,static_strong,,
+815,Engine settings on a method object,invalid_declaration,static_strong,,
+816,Engine settings on a method object,api_redirection,static_strong,,
+817,Engine settings on a method object,inference_gap,trigger_pass,inference_gap,trig1c.csv: cluster_variance='jackknife' refits every nuisance with one cluster left out and redoes the targeting. Its variance agre
+818,Engine settings on a method object,inference_gap,message_shingles,,
+819,Engine settings on a method object,api_redirection;inference_gap;invalid_declaration,static_weak,,
+820,Engine settings on a method object,invalid_declaration,static_weak,,
+821,Engine settings on a method object,api_redirection,message_shingles,,
+822,Engine settings on a method object,invalid_declaration,trigger_pass,invalid_declaration,"trig1c.csv: tilt='factual' reproduces the concrete 1.0.5 update, which tilts only each unit's received arm. That update loses the do"
+823,Engine settings on a method object,api_redirection,message_shingles,,
+824,Engine settings on a method object,api_redirection,message_shingles,,
+834,Kept fold learners,implementation_gap,message_shingles,,
+835,Kept fold learners,implementation_gap,static_site,,src/cleverly/learners/_keeping.py:107 refuse_keeping IMPLEMENTATION_GAP; tests/unit/test_keep_learners_sites.py
+836,Kept fold learners,implementation_gap,message_shingles,,
+837,Kept fold learners,implementation_gap,trigger_pass,implementation_gap,trig1c.csv: keep_learners is not yet available for rank_exposures; it ships in a later release. Fit without `keep_learners`. X94 in 
+838,Kept fold learners,invalid_declaration,static_site,,src/cleverly/learners/_keeping.py _pickled
+849,Restricted means on the study route,invalid_declaration,message_shingles,,
+850,Restricted means on the study route,different_estimand,open,,
+853,Restricted means on the study route,inference_gap,message_shingles,,
+854,Restricted means on the study route,api_redirection,static_weak,,
+855,Restricted means on the study route,invalid_declaration,static_strong,,
+856,Restricted means on the study route,api_redirection,static_strong,,
+859,Restricted means on the study route,api_redirection,static_weak,,
+873,Collaborative TMLE of a risk curve,implementation_gap,message_shingles,,
+874,Collaborative TMLE of a risk curve,implementation_gap,static_site,,src/cleverly/estimators/collaborative.py:153-184 IMPLEMENTATION_GAP
+875,Collaborative TMLE of a risk curve,implementation_gap,open,,
+876,Collaborative TMLE of a risk curve,api_redirection,open,,
+877,Collaborative TMLE of a risk curve,api_redirection,runtime_tokens,,
+878,Collaborative TMLE of a risk curve,implementation_gap,message_shingles,,
+879,Collaborative TMLE of a risk curve,inference_gap,static_strong,,
+880,Collaborative TMLE of a risk curve,implementation_gap,static_strong,,
+881,Collaborative TMLE of a risk curve,api_redirection,static_strong,,
+882,Collaborative TMLE of a risk curve,invalid_declaration,message_shingles,,
+883,Collaborative TMLE of a risk curve,invalid_declaration,message_shingles,,
+884,Collaborative TMLE of a risk curve,implementation_gap,message_shingles,,
+898,Drift-corrected survival TMLE,implementation_gap,record_exact,,
+899,Drift-corrected survival TMLE,implementation_gap,record_exact,,
+900,Drift-corrected survival TMLE,implementation_gap,record_exact,,
+901,Drift-corrected survival TMLE,implementation_gap,record_exact,,
+902,Drift-corrected survival TMLE,implementation_gap,record_exact,,
+903,Drift-corrected survival TMLE,implementation_gap,record_exact,,
+904,Drift-corrected survival TMLE,implementation_gap,record_exact,,
+905,Drift-corrected survival TMLE,implementation_gap,record_exact,,
+906,Drift-corrected survival TMLE,implementation_gap,record_exact,,
+907,Drift-corrected survival TMLE,api_redirection,record_exact,,
+908,Drift-corrected survival TMLE,implementation_gap,record_exact,,
+909,Drift-corrected survival TMLE,invalid_declaration,record_exact,,
+910,Drift-corrected survival TMLE,invalid_declaration,record_exact,,
+911,Drift-corrected survival TMLE,implementation_gap,record_exact,,
+912,Drift-corrected survival TMLE,inference_gap,record_exact,,
+913,Drift-corrected survival TMLE,implementation_gap,record_exact,,
+914,Drift-corrected survival TMLE,implementation_gap,record_exact,,
+915,Drift-corrected survival TMLE,invalid_declaration,record_exact,,
+916,Drift-corrected survival TMLE,implementation_gap,record_exact,,
+917,Drift-corrected survival TMLE,invalid_declaration,record_exact,,
+918,Drift-corrected survival TMLE,api_redirection,record_exact,,
+919,Drift-corrected survival TMLE,implementation_gap,record_exact,,
+920,Drift-corrected survival TMLE,implementation_gap,record_exact,,
+921,Drift-corrected survival TMLE,implementation_gap,record_exact,,
+922,Drift-corrected survival TMLE,inference_gap,record_exact,,
+923,Drift-corrected survival TMLE,implementation_gap,record_exact,,
+924,Drift-corrected survival TMLE,implementation_gap,record_exact,,
+938,The Deep LTMLE joint learner,invalid_declaration,static_strong,,
+939,The Deep LTMLE joint learner,api_redirection,message_shingles,,
+940,The Deep LTMLE joint learner,api_redirection,message_shingles,,
+941,The Deep LTMLE joint learner,api_redirection,runtime_tokens,,
+943,The Deep LTMLE joint learner,inference_gap,static_strong,,
+944,The Deep LTMLE joint learner,api_redirection,static_strong,,
+945,The Deep LTMLE joint learner,api_redirection,message_shingles,,
+946,The Deep LTMLE joint learner,api_redirection,message_shingles,,
+947,The Deep LTMLE joint learner,api_redirection,static_site,,src/cleverly/longitudinal/joint.py:993
+948,The Deep LTMLE joint learner,api_redirection,message_shingles,,
+949,The Deep LTMLE joint learner,api_redirection,message_shingles,,
+964,Eliminated competing events,api_redirection,static_strong,,
+969,Eliminated competing events,implementation_gap,message_shingles,,
+970,Eliminated competing events,implementation_gap,static_strong,,
+971,Eliminated competing events,implementation_gap,trigger_pass,implementation_gap,trig2b.csv: diagnostic 'refute' is unavailable: dummy_outcome has no generated survival process for a fit that eliminates death; its
+972,Eliminated competing events,api_redirection,open,,
+982,Separable effects,api_redirection,message_shingles,,
+983,Separable effects,api_redirection,static_strong,,
+984,Separable effects,implementation_gap,static_weak,,
+985,Separable effects,implementation_gap,message_shingles,,
+986,Separable effects,invalid_declaration,static_strong,,
+987,Separable effects,implementation_gap,static_strong,,
+988,Separable effects,implementation_gap,static_strong,,
+989,Separable effects,different_estimand,static_strong,,
+990,Separable effects,inference_gap,message_shingles,,
+994,Separable effects,invalid_declaration,open,,
+1005,Blip projections,different_estimand,static_weak,,
+1006,Blip projections,api_redirection,static_strong,,
+1007,Blip projections,different_estimand,message_shingles,,
+1008,Blip projections,api_redirection,message_shingles,,
+1009,Blip projections,invalid_declaration,unit_test,,tests/unit/test_blip_projection_refusals.py asserts the reason
+1010,Blip projections,invalid_declaration,unit_test,,tests/unit/test_blip_projection_refusals.py asserts the reason
+1011,Blip projections,invalid_declaration,static_strong,,
+1012,Blip projections,invalid_declaration,unit_test,,tests/unit/test_blip_projection_refusals.py asserts the reason
+1013,Blip projections,invalid_declaration,static_strong,,
+1014,Blip projections,invalid_declaration,unit_test,,tests/unit/test_blip_projection_refusals.py asserts the reason
+1015,Blip projections,invalid_declaration,static_strong,,
+1016,Blip projections,invalid_declaration,unit_test,,tests/unit/test_blip_projection_refusals.py asserts the reason
+1017,Blip projections,invalid_declaration,static_strong,,
+1018,Blip projections,invalid_declaration,unit_test,,tests/unit/test_blip_projection_refusals.py asserts the reason
+1032,Data-tuned caps,invalid_declaration,static_strong,,
+1033,Data-tuned caps,inference_gap,static_strong,,
+1034,Data-tuned caps,implementation_gap,message_shingles,,
+1035,Data-tuned caps,invalid_declaration,static_strong,,
+1036,Data-tuned caps,invalid_declaration,static_strong,,
+1037,Data-tuned caps,invalid_declaration,open,,
+1038,Data-tuned caps,different_estimand,static_strong,,
+1039,Data-tuned caps,inference_gap,message_shingles,,
+1040,Data-tuned caps,invalid_declaration,static_strong,,
+1042,Data-tuned caps,api_redirection,static_strong,,
+1043,Data-tuned caps,invalid_declaration,static_strong,,
+1063,Data-tuned caps,api_redirection,static_strong,,
+1064,Data-tuned caps,api_redirection,static_strong,,
+1065,Data-tuned caps,api_redirection;invalid_declaration,message_shingles,,
+1066,Data-tuned caps,inference_gap,message_shingles,,
+1067,Data-tuned caps,different_estimand,message_shingles,,
+1076,Known-score ATT and ATC,inference_gap,message_shingles,,
+1077,Known-score ATT and ATC,invalid_declaration,static_strong,,
+1078,Known-score ATT and ATC,api_redirection,static_strong,,
+1079,Known-score ATT and ATC,inference_gap,message_shingles,,
+1094,Riesz-representer TMLE,implementation_gap,riesz_tests,,
+1095,Riesz-representer TMLE,implementation_gap,riesz_tests,,
+1096,Riesz-representer TMLE,api_redirection,message_shingles,,
+1097,Riesz-representer TMLE,invalid_declaration,riesz_tests,,
+1098,Riesz-representer TMLE,inference_gap,message_shingles,,
+1099,Riesz-representer TMLE,implementation_gap,static_strong,,
+1100,Riesz-representer TMLE,invalid_declaration,message_shingles,,
+1101,Riesz-representer TMLE,implementation_gap,message_shingles,,
+1102,Riesz-representer TMLE,implementation_gap,message_shingles,,
+1103,Riesz-representer TMLE,implementation_gap,riesz_tests,,
+1104,Riesz-representer TMLE,implementation_gap;inference_gap,riesz_tests,,
+1105,Riesz-representer TMLE,invalid_declaration,static_strong,,
+1106,Riesz-representer TMLE,implementation_gap;invalid_declaration,static_strong,,
+1126,Refutation runs,invalid_declaration,static_weak,,
+1127,Refutation runs,invalid_declaration,static_strong,,
+1128,Refutation runs,implementation_gap,static_site,,src/cleverly/_planned_fits.py:1249; validation/_planned_refits.py:294 IMPLEMENTATION_GAP
+1129,Refutation runs,invalid_declaration,runtime_tokens,,
+1130,Refutation runs,implementation_gap,open,,
+1131,Refutation runs,invalid_declaration,open,,
+1141,A different question,api_redirection,static_strong,,
+1142,A different question,invalid_declaration,static_strong,,
+1143,A different question,api_redirection,static_strong,,
+1144,A different question,different_estimand,static_strong,,
+1145,A different question,api_redirection;implementation_gap,open,,
+1146,A different question,different_estimand,message_shingles,,
+1147,A different question,api_redirection;implementation_gap,trigger_pass,implementation_gap,trig2.csv: sensitivity 'omitted_confounding' is unavailable: no longitudinal sensitivity derivation is registered: the bound needs 
+1148,A different question,different_estimand,message_shingles,,
+1149,A different question,different_estimand,static_strong,,
+1150,A different question,different_estimand,static_weak,,
+1151,A different question,different_estimand,trigger_pass,different_estimand,trig3.csv: the logistic-estimation term of R ctmle's calc_varIC is defined for a binary treatment whose propensity is fitted once o
+1152,A different question,different_estimand,static_weak,,
+1153,A different question,api_redirection,static_weak,,
+1154,A different question,implementation_gap,static_strong,,
+1156,A different question,api_redirection,static_strong,,
+1157,A different question,invalid_declaration,static_weak,,
+1158,A different question,api_redirection,static_strong,,
+1159,A different question,invalid_declaration,static_weak,,
+1160,A different question,invalid_declaration,finding,,"X182-F17: PropensityArrays (estimators/ctmle.py:643,652) raises bare ValueError, no refusal code"
+1161,A different question,invalid_declaration,static_strong,,
+1162,A different question,invalid_declaration,static_weak,,
+1163,A different question,api_redirection,trigger_pass,api_redirection,"trig3.csv: the validation battery owns ['score_equations'] and runs each one argument-free, so assess() cannot apply arguments to t"
+1175,Wrong by construction,invalid_declaration,message_shingles,,
+1176,Wrong by construction,api_redirection,static_strong,,
+1177,Wrong by construction,implementation_gap;invalid_declaration,static_strong,,
+1178,Wrong by construction,implementation_gap;invalid_declaration,static_strong,,
+1179,Wrong by construction,implementation_gap;invalid_declaration,static_strong,,
+1180,Wrong by construction,implementation_gap;invalid_declaration,static_strong,,
+1184,Wrong by construction,implementation_gap;invalid_declaration,static_site,,"src/cleverly/msm.py:401,417"
+1185,Wrong by construction,implementation_gap;invalid_declaration,static_strong,,
+1186,Wrong by construction,different_estimand,trigger_pass,different_estimand,"trig2b.csv: diagnostic 'truncation_curve' is unavailable: the propensity g is *inside* the estimand for an incremental intervention,"
+1187,Wrong by construction,invalid_declaration,static_strong,,
+1188,Wrong by construction,invalid_declaration,static_strong,,
+1190,Wrong by construction,implementation_gap,static_strong,,
+1191,Wrong by construction,invalid_declaration,unreachable,,"no keyword splits a cluster across folds: folds group by id, so the refusal is a statement of design"
+1192,Wrong by construction,invalid_declaration,runtime_tokens,,
+1193,Wrong by construction,invalid_declaration,runtime_tokens,,
+1194,Wrong by construction,inference_gap,trigger_pass,inference_gap,trig2b.csv: simultaneous=True is not defined for median-combined repeats. The multiplier construction would use a central draw's cur
+1196,Wrong by construction,invalid_declaration,static_site,,src/cleverly/longitudinal/data.py:1766 DataError off-grid censoring
+1197,Wrong by construction,invalid_declaration,unit_test,,tests/unit/test_long_panel.py raises DataError (invalid_declaration)
+1198,Wrong by construction,invalid_declaration,static_strong,,
+1199,Wrong by construction,invalid_declaration,unit_test,,tests/unit/test_long_panel.py raises DataError (invalid_declaration)
+1200,Wrong by construction,invalid_declaration,static_strong,,
+1201,Wrong by construction,invalid_declaration,unit_test,,tests/unit/test_long_panel.py raises DataError (invalid_declaration)
+1202,Wrong by construction,invalid_declaration,unit_test,,tests/unit/test_long_panel.py raises DataError (invalid_declaration)
+1203,Wrong by construction,invalid_declaration,unit_test,,tests/unit/test_long_panel.py raises DataError (invalid_declaration)
+1204,Wrong by construction,invalid_declaration,static_site,,src/cleverly/study.py:1605-1615 DataError
+1205,Wrong by construction,invalid_declaration,trigger_pass,invalid_declaration,trig1c.csv: frequency (count) weights are not supported. They mean the sample contains sum(weights) independent units rather than 10
+1206,Wrong by construction,api_redirection,message_shingles,,
+1207,Wrong by construction,invalid_declaration,trigger_pass,invalid_declaration,"trig1c.csv: estimand(s) ['ey1'] are defined for a binary treatment only, but this fit has 5 arms. They name one of exactly two arms,"
+1208,Wrong by construction,invalid_declaration,static_strong,,
+1275,Where a multi-valued treatment is supported,implementation_gap,trigger_pass,implementation_gap,trig2c.csv: on more than two arms the model bounds the odds of each arm against all the others. The effect on the treated also needs
+1277,Where a multi-valued treatment is supported,invalid_declaration,runtime_tokens,,
+1278,Where a multi-valued treatment is supported,invalid_declaration,message_shingles,,
+1279,Where a multi-valued treatment is supported,invalid_declaration,static_strong,,
+1284,Where a multi-valued treatment is supported,implementation_gap,open,,
+1285,Where a multi-valued treatment is supported,implementation_gap,trigger_pass,implementation_gap,"trig2b.csv: LearnedRule(loss='blip') over a treatment with 3 arms is refused. Its pseudo-outcome (2A - 1) / g(A | W) (Y - Qbar(A, W)"
