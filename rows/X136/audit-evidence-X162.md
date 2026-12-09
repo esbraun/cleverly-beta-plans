@@ -1,7 +1,7 @@
 # X136 evidence from audit row X162 (mediation)
 
-Plan section 7. Cells in [rows/X162/scale.md](../X162/scale.md) (cleverly-tmle `7f92b9e2`,
-harness route `rows/X162/probes/mediation_route.py`, natural effects, five continuous
+Plan section 7. Cells in [rows/X136/X162-scale/scale.md](X162-scale/scale.md) (cleverly-tmle `7f92b9e2`,
+harness route `rows/X136/X162-scale/mediation_route.py`, natural effects, five continuous
 mediators, 10 folds).
 
 | X136 chokepoint | measured at 100k x 100 | ladder | reading |
