@@ -5,7 +5,9 @@
 ``s<j>`` drawn with a fixed seed (Y does not read them). The covariates are every other column of
 the law's covariate block, so the design of each candidate's fit is the encoded covariate block
 plus the other candidates (``adjust_for_other_candidates=True``, the default). Options: ``m``
-(default 20), ``keep_fits`` (default True, the library default), ``cross_fit`` (default True).
+(default 20), ``keep_fits`` (default True, the library default), ``cross_fit`` (default True),
+``report`` (``"frame"`` default: ``to_frame()``; ``"validate"``: ``ranking.validate()``;
+``"assess"``: ``ranking.assess(include_refits=False)``; the report stage is timed on its own).
 
 ``curve``: ``IdentifiedEffect.targeting_curve`` of ``ConditionalContrast(Modifiers(["x001",
 "b001"]))`` on the point law, with an external score ``S`` computed by a fixed rule from x001 and
@@ -47,9 +49,12 @@ def rank(ctx: Context) -> Workload:
     kw = dict(outcome=design["outcome"], candidates=tuple(candidates), covariates=tuple(covariates),
               estimator=est)
     keep = bool(o.get("keep_fits", True))
+    reports = {"frame": lambda r: r.to_frame(), "validate": lambda r: r.validate(),
+               "assess": lambda r: r.assess(include_refits=False)}
+    report = reports[str(o.get("report", "frame"))]
     return Workload(plan=lambda: cleverly.rank_exposures_plan(frame, **kw),
                     fit=lambda: cleverly.rank_exposures(frame, keep_fits=keep, **kw),
-                    report=lambda r: r.to_frame())
+                    report=report)
 
 
 def curve(ctx: Context) -> Workload:

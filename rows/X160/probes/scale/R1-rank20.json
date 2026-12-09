@@ -12,5 +12,6 @@
  "route_options": {
   "m": 20
  },
- "wall_budget_s": 18000
+ "wall_budget_s": 18000,
+ "warm_limit_s": 1800
 }

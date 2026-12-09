@@ -1,0 +1,17 @@
+{
+ "cell_id": "X160-R0-rank100-validate",
+ "route": "../../rows/X160/probes/scale/x160_routes.py:rank",
+ "data": {
+  "family": "point",
+  "p": 100,
+  "outcome": "binary",
+  "n": 100000
+ },
+ "learner": "L0",
+ "repeats": 0,
+ "route_options": {
+  "m": 100,
+  "report": "validate"
+ },
+ "wall_budget_s": 3600
+}
