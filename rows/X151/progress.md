@@ -2,6 +2,9 @@
 
 ## Current state
 
+- FREEZE: keep cleverly-tmle `claude/project-thread-rnoq4v` at `a8e33bfe` until every Part 2 runner has
+  made its worktree (the regen brief checks HEAD = RUN against that branch). F5 code waits or goes
+  out as patches in plans until then.
 - F1 registered study `cluster-mass-concentration` PASSED (2026-12-09, RUN cleverly `a8e33bfe`, 4 shards,
   0 errors, units in `fixes/F1/cmc/result/units/`, `summary.json`/`summary.txt`): G0-G4 true, every
   mutation control fired, pooled safety 0.956. Routed reds, as declared: iid_mix6 ATE 0.947 and iid_mix30
