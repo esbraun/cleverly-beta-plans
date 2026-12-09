@@ -1,0 +1,31 @@
+== derived estimates
+natural nte_rr      psi=1.562028 label=experimental
+natural ratio(b11,b00) psi=1.562028 label=supported
+  same number: True (1.415403038707448, 1.7238429775529274) (1.415403038707448, 1.7238429775529274)
+interventional odds ratio label=supported (docstring: experimental)
+proportion mediated label=supported
+incremental ratio label=supported (UG: reported as differences only)
+ide^2 label=supported
+== configuration rules
+in-sample interventional: {'ey_med[a=1,m=1]': 'experimental', 'ey_med[a=1,m=0]': 'experimental', 'ey_med[a=0,m=0]': 'experimental', 'ide': 'experimental', 'iie': 'experimental', 'ite': 'experimental'}
+in-sample incremental: {'ey_med_ipsi[natural]': 'experimental', 'ey_med_ipsi[odds x2]': 'experimental', 'ey_med_ipsi[odds x2|natural mediator]': 'experimental', 'de_ipsi[odds x2]': 'experimental', 'ie_ipsi[odds x2]': 'experimental', 'te_ipsi[odds x2]': 'experimental'}
+three arms 1 vs 0: {'ey_med[a=1,m=1]': 'experimental', 'ey_med[a=1,m=0]': 'experimental', 'ey_med[a=0,m=0]': 'experimental', 'ide': 'experimental', 'iie': 'experimental', 'ite': 'experimental'}
+three arms 2 vs 1: {'ey_med[a=2,m=2]': 'experimental', 'ey_med[a=2,m=1]': 'experimental', 'ey_med[a=1,m=1]': 'experimental', 'ide': 'experimental', 'iie': 'experimental', 'ite': 'experimental'}
+continuous interventional: {'ey_med[a=1,m=1]': 'supported', 'ey_med[a=1,m=0]': 'supported', 'ey_med[a=0,m=0]': 'supported', 'ide': 'supported', 'iie': 'supported', 'ite': 'supported'}
+continuous natural: {'ey_med[a=1,m=1]': 'experimental', 'ey_med[a=1,m=0]': 'experimental', 'ey_med[a=0,m=0]': 'experimental', 'nde': 'experimental', 'nie': 'experimental', 'nte': 'experimental'}
+continuous incremental: {'ey_med_ipsi[natural]': 'experimental', 'ey_med_ipsi[odds x2]': 'experimental', 'ey_med_ipsi[odds x2|natural mediator]': 'experimental', 'de_ipsi[odds x2]': 'experimental', 'ie_ipsi[odds x2]': 'experimental', 'te_ipsi[odds x2]': 'experimental'}
+delta 0.5: ['supported']
+delta 0.499: ['experimental']
+delta 2.0: ['supported']
+delta 2.001: ['experimental']
+deltas (2, 0.25): {'ey_med_ipsi[natural]': 'experimental', 'ey_med_ipsi[odds x2]': 'experimental', 'ey_med_ipsi[odds x2|natural mediator]': 'experimental', 'ey_med_ipsi[odds x0.25]': 'experimental', 'ey_med_ipsi[odds x0.25|natural mediator]': 'experimental', 'de_ipsi[odds x2]': 'experimental', 'ie_ipsi[odds x2]': 'experimental', 'te_ipsi[odds x2]': 'experimental', 'de_ipsi[odds x0.25]': 'experimental', 'ie_ipsi[odds x0.25]': 'experimental', 'te_ipsi[odds x0.25]': 'experimental'}
+g_bounds=0.01471: ['supported']
+g_bounds=0.01486: ['experimental']
+g_bounds=0.05000: ['experimental']
+g_bounds=0.00100: ['supported']
+g_bounds=(0.05, 0.95): ['experimental']
+g_bounds=(0.001, 0.9) [upper bound inside range]: ['supported'] resolved bound text: The registered mediation-static study measures this configuration with correctly specified nuisances. The interval holds
+in-sample reason: The fit is in-sample; Theorem 3 of Díaz et al. (2021) needs cross-fitting.
+summary mentions experimental: True
+supported summary mentions supported: False
+summary notes (supported): []
