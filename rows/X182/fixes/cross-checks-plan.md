@@ -30,7 +30,7 @@ does the full cross-check itself rather than wait.
 Horizons are keyed by `len(key.treatment)`. End-of-study rows stop at five nodes
 (`G46.tmle.binary_k3/4/5`, in-sample with censoring; only `categorical_k5_crossfit` is
 cross-fitted), while about 28 survival rows are supported at six nodes (`G14.survival`, `G15`,
-`G17.survival`, `G32.survival`, ...). So `capabilities.md:102`'s "three to five times" may itself
+`G17.survival`, `G32.survival`, ...). So `docs/user-guide/capabilities.md:102`'s "three to five times" may itself
 be wrong for survival. `make_longitudinal` has a fixed horizon, so p17 writes its own wide-format
 generator (binary treatment and censoring at each of K nodes, logistic in the previous node's
 covariate, binary end-of-study outcome; a discrete survival variant) and fits LTMLE in-sample
@@ -50,7 +50,7 @@ continuous-time survival refusing other methods).
 `interval_calibration`, `replicate_variance` or `clustered_calibration` cells. First an exact
 check of the reference each reports, by fitting a witness per row and reading `reference_df`:
 
-- T37.clustered: 190 (its row comment, `_support_rows.py:852`: J - V degrees of freedom at every
+- T37.clustered: 190 (its row comment, `_support_rows.py:812` on main: J - V degrees of freedom at every
   cluster count, t_190 at 200 clusters in 10 folds), though the generic `cluster_reference_df`
   returns the normal reference at 40 clusters and above: a normal reference here is a finding;
 - G26.clusters_20: 18 (J - 2); T37.few_cluster: 20 (its stated J - V);
