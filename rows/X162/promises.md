@@ -42,7 +42,7 @@ coverage item TUT.
 | P17 | ten folds by default, treatment-stratified; one fold draw for all blocks | UG, TR | p03 (swap of treated and control is exact, cross-fitted too) |
 | P18 | `g`, `h`, `r` bounded below at `g_bounds`, `"auto"` = 5/(√n log n); incremental: `g` not truncated | DS, TR | p02, code read (`_mediation_targeting.py:262-263, 900-903`) |
 | P19 | a continuous outcome needs `q_bounds` and is rescaled; outside the bounds refuses; `q_bounds` with a binary outcome refuses | UG, SR | p04; p03 (affine equivariance exact) |
-| P20 | `mediated_*_learner=None` reuses the treatment and intermediate learners | DS | p06b |
+| P20 | `mediated_*_learner=None` reuses the treatment and intermediate learners | DS | p07 ("None reuses: G Q") |
 | P21 | `max_iter` default 20 resolves to 2,000 passes for the incremental loop; static fits refuse a changed `max_iter` | DS, SR | p04 |
 
 ## Result surface and paths
@@ -58,7 +58,7 @@ coverage item TUT.
 | P28 | `validate()` runs support, score equations and nuisance models; does not check the pseudo-regressions | UG-A | p06: score item reads `passed` with detail "0 score row(s) ... nan" (**X162-F6**) |
 | P29 | `diagnostics.learners()` runs (calibration, history; `plan_only`) | UG, UG-A | p06 |
 | P30 | refute, the sensitivity rows and the truncation curve refuse with their records | SR, UG | p06 (facade refuses; `validation.refute` function path is X172-F3) |
-| P31 | plots: `forest`, `overlap`, `calibration` draw; `curve`, `balance`, `weights` refuse | UG-P | p06c |
+| P31 | plots: `forest`, `overlap`, `calibration` draw; `curve`, `balance`, `weights` refuse | UG-P | p09 (holds: three draw, three refuse with CapabilityError; covariate_balance refuses too) |
 | P32 | no global state changes (NumPy RNG, warning filters, figures) | plan C7 | p06 |
 
 ## Labels
