@@ -2,17 +2,23 @@
 
 ## Current state
 
-- State: audit. promises.md done; probes p01-p10 run at 4e57880a; F1 (blocker) and F2 (major) filed. Dose-curve smoke alarm A1 (below).
-- Branches: plans `claude/project-thread-jed2q1`; cleverly-tmle `claude/project-thread-jed2q1` (no code during the audit).
-- Pinned cleverly-tmle commit: main 4e57880a.
-- Open PRs: the plans PR of this step.
-- Running jobs: none.
+- State: fixing. F1 merged (#1030). Minors F3-F5: cleverly-tmle #1043 (`claude/x158-minors`, CI running; merge when green). F2 part A + study code on cleverly-tmle `claude/x158-f2` (head 66c91ff6, main merged after #1030); its PR waits on the declared regeneration.
+- F2 study: `fixes/F2/study.md` Rev 7, declared; runner brief `fixes/F2/brief.md` (parts continuous, calibration_n2000, calibration_n8000, wrong_outcome at 66c91ff6) sent to the coordinator for a Sonnet runner. After the parts: `--into-scratch` + the declared `regenerate` with the R phase (local queue), read, set the T16 licence in `_support_rows.py`, open the F2 PR.
+- A1 alarm: ran (plans `claude/x158-a1-run` `b24c3715`, `studies/a1/results/reading.txt`). Filed **X158-F6** (major): TMLE covers 0.76-0.90 at `supported` alarm pairs (n = 2,000 and 4,000) and 0.887-0.921 at registered-law pairs of Kish about 73; the one-step covers 0.925-0.953. Route: fix the estimator (targeting plug-in); the label must also answer the one-step shortfall at dose 4.0. Node-Kish label not accepted. Gap is general at low Kish and tail-amplified.
+- F6 MSM probe met its rule: the weighted fluctuation joins F2 part A (being implemented on `claude/x158-f2`); the F2 runner was asked to stop; F2 study gets Rev 8 re-pinned after the change. Pilot 2 (`fixes/F6/pilots/p02/`, fitted density, misspecified Q, B arm, linear, n = 1,000) running.
+- F6 (older note): remediation plan `fixes/F6/plan.md` (candidate: weighted fluctuation with bounded covariate `w(a)` and weights `1/g`, which solves the same score; also a one-step / interval centring option), Opus review, acceptance on the A1 cells and seeds.
+- Branches: plans `claude/x158-f2-plan` (PR #1440), `claude/x158-a1-run` (A1 results, to fold into #1440); cleverly-tmle `claude/x158-minors` (#1043), `claude/x158-f2`.
+- Known red on `claude/x158-f2`: `TestPropertyTruthsAreTheDeclaredLawsOwn[canonical-stratified-incremental-msm]` and the recomputed paper-property verdicts until the declared regeneration.
 - Scratch: /tmp/audit-X158 (delete when the row closes).
 - Open decisions: none.
-- Alarm A1 (not a finding until a declared study confirms it): `DoseResponseTMLE` with an oracle outcome regression and the registered study's sieve hazard on `common.py:law`, n = 2,000, 200 reps (`p05_smoke.py sieve`): pairs at dose 4 (Kish about 76, `supported` in 154 of 200 fits) cover 0.82 to 0.84, SE ratio 0.75; band joint coverage 0.81. Interior pairs pass.
-- Next step: F1 label fix on cleverly-tmle (coordinate with X182, owner of `_support_rows.py`); scale cells (route `probes/dose_route.py`); coverage.md; findings review; F2 plan; A1 study declaration.
 
 ## Log
+
+- 2026-12-07: A1 read; X158-F6 filed (major, estimator).
+
+- 2026-12-07: F2 part A implemented and tested; A1 Rev 3-4 after design reviews 2-3 found the TMLE substitution, not the Kish statistic, drives the shortfall; F2 study declaration Rev 1.
+
+- 2026-12-07: F2 plan Rev 1 written; F2 finding gains the 41-dose-grid control (SE ratio 0.97 to 1.01).
 
 - 2026-12-07: row claimed.
 - 2026-12-07: promises.md; probes p01-p10; F1 blocker (T16.dose_identity supported vs registered coverage 0.83-0.86) sent to the coordinator; F2 major (continuous-dose MSM trapezoid vs integral).

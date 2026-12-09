@@ -32,3 +32,28 @@ the miss.
 By rev 6's rule (worse repeat under 30 f) the plot cell, the one the audit filed, missed. The
 X181 owner then set the rule for the rerun (plan rev 7 section 4): five interleaved repeats from
 pinned checkouts, medians, factor included.
+
+## Gate 5 (`gate5.out`): the X181 owner's rule, a pass
+
+Pinned detached checkouts `590cdf76` (head) and `4e57880a`, dirty count 0 before and after,
+module and probe hashes logged; nothing else ran; five interleaved repeats, 16:08:18-16:48:28 UTC. One overlap: at 16:44:37-48 a plans-repo fetch, checkout and commit ran during rep 5's `4e57880a` `long` block, a repeat that feeds neither `f` nor the head medians.
+
+| cell | `4e57880a` five repeats (median) | head five repeats (median) | RSS peak, worst |
+| --- | --- | --- | --- |
+| `covariate_balance(result)` | 114.44, 121.42, 107.08, 111.74, 116.19 (**114.44**) | 19.87, 19.44, 21.62, 24.17, 22.81 (**21.62**) | 3,382 MB vs **659 MB** |
+| `balance(result)` plot, `long` block | 117.92, 118.07, 114.58, 111.18, 112.73 (**114.58**) | 25.62, 22.32, 23.63, 20.48, 21.56 (**22.32**) | 3,406 MB vs **683 MB** |
+
+`f` = 114.44 / 141 = **0.812**, limit 30 f = **24.35 s**. The plot's head median 22.32 s is under
+it (about 27.5 s on the audit's machine), and so is `covariate_balance`'s 21.62 s (about 26.6 s).
+Spread of the head's plot: 20.48 to 25.62 s. Memory under 1 GB in every run. **Pass.**
+
+`f` comes from the `covariate_balance` cell and is applied to both cells (rule since rev 6): the
+audit's single 162.2 s plot run was about 19 s over its own `covariate_balance` plus drawing, so
+a plot-based factor (0.706, limit 21.19 s) would rest on that outlier, and the gate would miss
+under it. The pass also holds with `f` as the mean of the five (limit 24.29 s). The probe is the
+X181 probe from plans `46326dd6` with two additions: the `X143_ONLY` filter (unset in every gate
+run) and the table digest.
+
+**Bitwise at 100k.** The table digest (the bytes of every row and of `band_note`, `draws`, `seed`, `family_size`, `min_expected_count` and `dropped`) is
+`72ef0026...6b27fa5` in all ten `covariate_balance` calls, five at each commit: the head's table
+is the audit commit's table, bit for bit.
