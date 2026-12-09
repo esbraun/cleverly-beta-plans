@@ -529,6 +529,14 @@ Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, que
 | order | row | status | owner | next step |
 | ---: | --- | --- | --- | --- |
 | 162 | X181 Plots: diagnostic displays (adversarial audit, wave 2) | fixing (thread "Audit diagnostic plots (X181)"); audit filed, findings review clean: F1-F3, F5 minor (minors PR cleverly-tmle #1033), F4 major to X143 | none | merge #1033 on green CI, then close-row |
+### X176 (closed 2026-12-07)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 157 | X176 Sensitivity bounds (adversarial audit, wave 2) | fixing (thread "Audit sensitivity bounds (X176)"); F1-F11 filed, `rows/X176/progress.md` | X176 thread | merge #1039, #1061, #1065; close |
+
+- 2026-12-07 09:3x: X176 claimed (thread "Audit sensitivity bounds (X176)").
+- 2026-12-07 11:xx: X176 findings filed (F1 blocker, F2-F4 major, F5-F10 minor); fix-table entries X176-F1 to F4; status fixing.
 
 ### X180 (closed 2026-12-07)
 
