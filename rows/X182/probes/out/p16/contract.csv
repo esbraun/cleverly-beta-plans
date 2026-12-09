@@ -1,0 +1,15 @@
+line,stated,got,status,message
+599,implementation_gap,implementation_gap,pass,refused: Cross-fitted TMLE of arm-indexed means and contrasts with missing outcomes supports one audited stacked CV-TMLE contract. The selector strategies and the shared outcome-adaptive design (oat_design='sh
+600,implementation_gap,implementation_gap,pass,experimental: Cross-fitted TMLE of arm-indexed means and contrasts with missing outcomes supports one audited stacked CV-TMLE contract
+601,implementation_gap,implementation_gap,pass,experimental: Cross-fitted TMLE of arm-indexed means and contrasts with missing outcomes supports one audited stacked CV-TMLE contract
+602,implementation_gap,implementation_gap,pass,experimental: Cross-fitted TMLE of arm-indexed means and contrasts with missing outcomes supports one audited stacked CV-TMLE contract
+603,implementation_gap,implementation_gap,pass,experimental: Cross-fitted TMLE of arm-indexed means and contrasts with missing outcomes supports one audited stacked CV-TMLE contract
+604,implementation_gap,implementation_gap,pass,experimental: Cross-fitted TMLE of arm-indexed means and contrasts with missing outcomes supports one audited stacked CV-TMLE contract
+605,invalid_declaration,invalid_declaration,pass,refused: Cross-fitted TMLE of arm-indexed means and contrasts with missing outcomes supports one audited stacked CV-TMLE contract. A continuous outcome with q_bounds=None takes its scale from every observed ou
+606,implementation_gap,implementation_gap,pass,experimental: Cross-fitted TMLE of arm-indexed means and contrasts with missing outcomes supports one audited stacked CV-TMLE contract
+607,implementation_gap,implementation_gap,pass,experimental: Cross-fitted TMLE of arm-indexed means and contrasts with missing outcomes supports one audited stacked CV-TMLE contract
+608,implementation_gap,implementation_gap,pass,refused: Cross-fitted TMLE of arm-indexed means and contrasts with missing outcomes supports one audited stacked CV-TMLE contract. No direct interval result covers fold-specific targeting with missing outcomes
+609,implementation_gap,implementation_gap,pass,experimental: Cross-fitted TMLE of arm-indexed means and contrasts with missing outcomes supports one audited stacked CV-TMLE contract
+610,implementation_gap,implementation_gap,pass,experimental: Cross-fitted TMLE of arm-indexed means and contrasts with missing outcomes supports one audited stacked CV-TMLE contract
+611,implementation_gap,implementation_gap,pass,experimental: Cross-fitted TMLE of arm-indexed means and contrasts with missing outcomes supports one audited stacked CV-TMLE contract
+612,inference_gap,inference_gap,pass,experimental: Cross-fitted TMLE of arm-indexed means and contrasts with missing outcomes supports one audited stacked CV-TMLE contract
