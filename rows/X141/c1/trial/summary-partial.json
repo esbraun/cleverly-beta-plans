@@ -1,5 +1,5 @@
 {
- "replicates": 18370,
+ "replicates": 33702,
  "expected": 47600,
  "complete": false,
  "replicates_failed": 0,
@@ -7,18 +7,18 @@
  "match": false,
  "conflicting_duplicates": [],
  "broken_lines": [],
- "calls": 249591,
- "selection_calls": 155584,
- "dictionary_calls": 94007,
- "largest_coef_relative": 2.2670950448658804e-12,
+ "calls": 457918,
+ "selection_calls": 285452,
+ "dictionary_calls": 172466,
+ "largest_coef_relative": 2.608709053279603e-12,
  "largest_value_relative": 0.0,
- "smallest_risk_gap": 1.729438683233272e-11,
+ "smallest_risk_gap": 4.442535244414229e-12,
  "inexact_solutions": 0,
  "solver_paths": {
-  "_lars_starts": 1373,
-  "_newton": 165,
-  "_refine": 437
+  "_lars_starts": 2405,
+  "_newton": 297,
+  "_refine": 792
  },
- "reference_seconds": 52600.88295392506,
+ "reference_seconds": 96132.51593965851,
  "mismatches": []
 }
