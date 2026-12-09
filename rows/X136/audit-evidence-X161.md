@@ -4,7 +4,7 @@ X161 measured the point learned-rule value (`LearnedRuleValue`, binary treatment
 through the study API with the X145 harness on cleverly-tmle `7f92b9e2`, 4 cloud cores, 15 GB.
 Data: the harness point law (100 covariates expand to a 285 MB design at 100k). Figures are warm
 medians of 3 fits at L0. Route, specs and tables: `rows/X161/probes/rule_routes.py`,
-`rows/X161/scale/`. R1 (CatBoost, 4 threads unless noted) cells: `rows/X161/scale/R1-table-a.md`; the rule learners' R1 cells are pending under `rows/X161/scale/brief-R1.md`.
+`rows/X161/scale/`. R1 (CatBoost, 4 threads unless noted) cells: `rows/X161/scale/R1-table-a.md`; the rule learners' R1 cells: `rows/X161/scale/R1-table-b.md`.
 
 ## Chokepoints in scope
 
@@ -19,6 +19,9 @@ medians of 3 fits at L0. Route, specs and tables: `rows/X161/probes/rule_routes.
 - Overhead at R0: 7.2 s (plug-in, either report, and the contrast with `Static(1)`), 1.9 s in
   sample, 23 s for the blip and classification rule learners (130 fits), 100.5 s for the EP rule
   with its default size step (620 fits). Exponents 1.03 in n at the largest rung and 0.99 in p.
+- Rule learners at R1: blip 812 s (130 fits, 1.26 designs above the input, 1.46 GB peak); EP rule
+  3138 s warm and 3220 s cold (620 fits, 1.00 designs, 1.56 GB), usable but within 8 minutes of
+  the 1 h line, 97% of it learner time. No memory chokepoint in either.
 - `planned_fits` equals the counted fits on every cell.
 - The plug-in rule predicts every fold's outcome model at every row and arm (24n predicted rows
   against 4n for the ATE); at L0 this is under a second.
