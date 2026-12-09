@@ -1,0 +1,13 @@
+n=500 fit 0.4s
+plan calibration: refits=0 1 tested model(s), Bonferroni family: outcome: slope 1.003 (interval 0.784 to 1.222).
+plan overfit_gap: refits=1 Plans 1 refit.
+plan drift: refits=80 Plans 10 to 80 refits, stopping when the Delta(0.5) interval is 0.05 SE wide or less.
+plan swaps: refits=9 Plans 9 refits (default library, GLM).
+plan ratio_balance: refits=0 Plans the balance moments of every policy component; no refit.
+calibration: 0.0s refits=0 logistic fits=0
+overfit_gap: 0.0s refits=1 logistic fits=3
+drift: 2.8s refits=20 logistic fits=600
+swaps: 438.8s refits=9 logistic fits=810
+history: 0.0s refits=0 logistic fits=0
+
+[exited with code 0]
