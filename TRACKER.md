@@ -76,6 +76,8 @@ rule holds: no margin, law, budget or cell changes to pass a test.
 | 9k | X162-F9 | major: a mediation fit under severe near-positivity reads `supported` with no warning while point TMLE warns ([finding](external-review/library-audit-2026-12-06/findings/X162-F9.md)). Owner: X162 | warning recorded in `fit_warnings`, witness and good-overlap control, merged | none |
 | 9l | X162-F2 | major: a mediation fit holds 3.6 designs above the input, linear in n: 10.2 GB at 1M x 100 ([finding](external-review/library-audit-2026-12-06/findings/X162-F2.md)). Owner: X136 | 1M x 100 extrapolation at or under 8 GB, R0 and R1 rerun, merged | none |
 | 9m | X164-F6 | major: an SDR repeated-outcome fit holds about 6 designs of a 415-column one-hot history: 17.4 GB at 1M x 100; p20 at 8.4 designs ([finding](external-review/library-audit-2026-12-06/findings/X164-F6.md)). Owner: X137, X136 (`n_jobs`) | 1M x 100 at or under 8 GB, every cell at or under 8 designs | none |
+| 9n | X165-F10 | major (Eric 12-09): SNMM intervals cover 0.68 when the treatment is near-deterministic on a feature's rows; the F1 warning flags 12 of 47 such fits ([finding](external-review/library-audit-2026-12-06/findings/X165-F10.md)). Owner: X165 | plan + study, merged | X165-F1 |
+| 9o | X165-F3, F4, F5, F7, F9 | minor: refusal, note and doc texts (findings F3-F9). Owner: X165, cleverly-tmle #1096 | merged | X165-F1 |
 
 Not scheduled as fix work: owners whose reading finds no defect and whose interval errs wide or
 already reads experimental or refused. They close only when their study regenerates for another
