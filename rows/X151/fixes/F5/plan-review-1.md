@@ -962,3 +962,70 @@ C1, which may add a clause.
 claim in rule 2', are confirmed. The four conditions are written as stated. C1 strengthens
 condition 2 by making rule 4' read per band; it does not change the nulls. The card was changed
 only in option 1's detection clause (C4). The card can go to Eric with E3 after rev 5.2.
+
+## Review of rev 5.1 confirmation remediation
+
+Rev 5.2 of `plan.md` answers C1 and C2 of "Confirmation of rev 5.1". C3-C5 were fixed in place, and
+C6 is cited in 6b.5. The probes fit nothing. The review's scratch readings (i)-(iii) are promoted
+as `probes/r52_sup_cl.py`, `probes/r52_oc_xf.py` and `probes/r52_insample.py`, with their outputs
+committed. `r52_oc_xf.py` reproduces reading (ii) exactly at both nulls.
+
+| item | rev 5.2 fix |
+| --- | --- |
+| C1 clustered stratum vs_cl < F | 6b.3 "The stratum vs_cl < F"; 6b.4 near-floor row; 6b.5 rules 1', 2', 4', the twin test and rule 6'; 6b.7 item 7; 6b.8 tests 4 and 16; section 7 boundary row; section 8 docs bullet; E3 option 1 and its evidence (`probes/r52_c1.py`, `out/r52_c1.txt`) |
+| C2 OC without the in-sample cells | 6b.5 operating characteristics and the E4 option 2 table recomputed on the three cross-fitted groups (`probes/r52_oc.py`); C2 alone in `probes/r52_oc_xf.py`; the E4 card and its evidence restated |
+
+**C1: what the stratum is.** Reading (i) reproduces: 0.928 / 0.939 at b = 0 / 2 (n 3,893). The
+finding's statement that the split "is not the row count again" does not hold at a finer grain.
+
+- The stratum fills the bottom of [15, 30): 2,062 of its 3,663 fits there have c_lab under 20.
+- By fine c_lab bin at b = 0, the c_fac < 15 fits read 0.900, 0.930, 0.938 and 0.937 in [15, 17.5),
+  [17.5, 20), [20, 25) and [25, 30). The unclustered twins (the same laws without `id`) read 0.894,
+  0.931, 0.939 and 0.945 there.
+- Matched on law, estimand and fine bin (3,876 of 3,893 matched), the stratum covers 0.927 against
+  0.923 at b = 0 (difference +0.0045, SE 0.0052) and 0.939 against 0.933 at b = 2.
+
+So the vs_cl factor brings clustered sparse fits to the unclustered level at the same row count.
+The shortfall is the near-floor one that unclustered fits share: L0.01 without `id` reads 0.891 on
+EY1 in [15, 20). ct still covers 0.968-0.979 at c_fac < 15.
+
+**C1: what these fits get.** On that evidence:
+
+- (a) No clustered label and no larger factor. ct and iid are unchanged.
+- (b) The stratum is made visible in every gated cell, clustered or not. This follows the finding's
+  first two asks, widened because the shortfall is not limited to clustered fits.
+  - Rule 1' gains a near-floor band [F, 4F/3) per cell-estimand and a c_fac < F band per clustered
+    cell-estimand (≥ 200 replicates each; 241 bands on D3).
+  - Rule 2' gains a per-group near-floor band under the CP ≥ 0.92 bar, tested at ≥ 2000 replicates.
+    At 400 the bar fails a calibrated band in 0.62 of runs.
+  - Rule 4' reads per band. A band is filed when its point coverage is under 0.92 and Holm at 0.05
+    over all rule 1' bands rejects coverage ≥ 0.95. The literal per-band CP bar would false-file
+    75.7 bands per calibrated run, while the declared bar false-files in 0.017 of runs.
+  - On D3 the per-band bar files 9 / 5 / 4 bands at b = 0 / 1 / 2. At b = 0 these include
+    L0.01_id's c_fac < F bands, and they add the L0.01 no-id near-floor bands and S0.01_4 ATE in
+    [2F, 4F).
+  - The finding's other clustered bands are visible but not filed: L0.02_id EY1 at 0.909 (n 406;
+    the line at n 400 is 0.905) and ATT30_0.7-0.8_id at 0.920-0.923 (n 261-273). Per-band power at
+    these sizes is limited, and a pooled test reads the clustered question.
+- (c) The finding's third ask is the pre-declared twin test. If the stratum is short beyond its
+  matched twins (one-sided 99% upper bound under 0), clustered fits whose treatment varies within
+  clusters are labelled on c_fac < F. The discriminator excludes ct exactly. The test is witnessed
+  by test 16 with mutations. It triggers in 0.011 of calibrated runs and in 0.91-0.94 when the
+  stratum sits 0.02 below its twins. On D3 it does not trigger.
+- The fourth ask is met: the E3 evidence carries the reading, and option 1 gains the clause
+  "clustered ones if a declared test fails" (200 bytes).
+- The fresh run adds the within-cluster constancy flag and no fit.
+
+**C2.** `r52_oc.py` selects without W, W0.16, A3 and A3_0.12 and simulates the rev 5.2 bands.
+
+| scenario | selection | review |
+| --- | --- | --- |
+| plug-in | b = 1, F = 15: 0.492; b = 2: 0.311; b = 3: 0.096 | 0.017 |
+| calibrated | b = 0, F = 10: 0.956 | 0 |
+| D3 − 0.005 | b = 3, F = 15: 0.467; b = 2: 0.280 | 0.171 (0.135 top of grid) |
+
+E4 option 2 returns to review in 0.590 of runs under the plug-in and 0.875 under D3 − 0.005. Without
+rule 3' (b), it selects b = 6 in 0.412 and returns to review in 0.169. Under C2 alone the figures
+are the review's: 0.542 / 0.299 / 0.080, review 0.010, and option 2 at 0.560. The E4 card reads
+0.80 (option 1, 199 bytes) and 0.59 (option 2, 169 bytes). Its reason adds "and band" (194 bytes).
+No conclusion changes.
