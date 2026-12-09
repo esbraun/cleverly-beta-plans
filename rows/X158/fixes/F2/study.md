@@ -1,8 +1,10 @@
 # X158-F2 study declaration: the continuous-dose MSM on the integral
 
-Rev 7, 2026-12-07 (design reviews 1 to 5 and three hazard pilots folded in). Status: declared
-(design review 5 left one sentence-level major and wording minors, all folded here) (guide/studies.md step 2). Code: cleverly-tmle branch `claude/x158-f2`
-(part A, implementation review done and fixed). Study:
+Rev 8, 2026-12-09 (Rev 7 plus the weighted fluctuation, the memory guard and two paired
+pilots; see [Rev 8 changes](#rev-8-changes)). Status: declared pending design review 6
+(guide/studies.md step 2). Code: cleverly-tmle branch `claude/x158-f2` at
+`fac4e6da61199711ea8bdd7d9455a05b0968e56a` (part A plus the weighted fluctuation and the memory
+model, implementation review done and fixed). Study:
 `canonical-stratified-incremental-msm` (`tests/studies/canonical_stratified_incremental_msm.py`,
 `tests/studies/stratified_incremental_msm_properties.py`), law L2 of
 `tests/studies/stratified_alternating_law.py`. The study stays `publication_policy="reporting"`
@@ -201,7 +203,9 @@ with the red cell's owner named.
 
 Measured in the pilot (2 processes, one BLAS thread): interval-normal hazard 15.2 s per fit at
 n = 8,000 logit, 11.3 s identity, 2.4 s and 1.8 s at n = 2,000 (the ML fit itself 0.1 to 0.7 s).
-Peak RSS about 1.6 GB per worker at n = 8,000 (review 2).
+Peak RSS about 1.6 GB per worker at n = 8,000 under Rev 7 (review 2); about 2.4 GB measured
+under Rev 8's weighted fluctuation (four concurrent workers, n = 8,000 logit), so plan 2.7 GB per
+worker. Per-fit time is unchanged: 15 to 16 s at n = 8,000 logit with four workers.
 
 | part | fits | core-hours |
 | --- | --- | --- |
@@ -222,6 +226,40 @@ checkpoints pushed to the branch, resume from checkpoints after a restart, foreg
 computes them with `bin_edges(D, default_density_bins(n))`, and a check per fit asserts the
 fitted density's edges equal them.
 
+## Rev 8 changes
+
+What changed in the code since Rev 7's commit (`66c91ff627`), and what it does to this study.
+
+1. **Weighted fluctuation.** The continuous-dose MSM's targeting step now fits along h_phi with
+   weights w/g and scores with H = h_phi/g (`docs/technical-reference/msm-projections.md` on the
+   branch), so the plug-in node move is bounded where g is small. epsilon is in h_phi
+   coordinates. The solver tests cover the one-step walk, the ruled solver and the bounded
+   solver; each fails when its solver ignores the fitting form. Estimates move by sampling noise
+   only (pilots below), so the declared cells, gates, seeds and R are unchanged.
+2. **Standard-error residual.** The influence curve keeps the targeted residual Y - Q*. It centres
+   the curve when Q is wrong and g is right, which the wrong-outcome cells exercise; on L2 the
+   weights are bounded (at most 31.5), so the variance is finite. (X158-F6's dose-curve estimator
+   decided its own residual separately; its owner revisits that there.)
+3. **Memory guard.** `TMLE` with a continuous-dose MSM and `DoseResponseTMLE` take
+   `max_memory_bytes`; the model `continuous_msm_memory(n, arms, terms, strata, fold)` was
+   calibrated on traced peaks (ratio 0.60 to 0.85, stable across n). No study cell comes near the
+   default ceiling.
+4. **Void partial results.** Checkpoints on `claude/x158-f2-ckpt` were written at `66c91ff627`
+   and are void: the resume key includes the git state, and the runner starts fresh at the new
+   commit. Do not merge or reuse that branch; the row thread deletes it after the run.
+
+**Paired pilots** (`pilots/weighted/`; dedicated seeds `stream_seed(STUDY, "property_pilot",
+"weighted_fluctuation_f2", link, r)`, disjoint from every declared stream; the old fit at
+`66c91ff627`, the new one at the branch head, same draws). Reading in `pilots/weighted/reading.txt`.
+
+| n | R per link | max \|new - old\| / SE over all 8 MSM coefficients | SE new / old | sd/se new vs old | coverage new vs old |
+| --- | --- | --- | --- | --- | --- |
+| 2,000 | 200 | 0.48 (identity), 0.30 (logit) | 1.000 to 1.008 | new no larger (e.g. msm[a] 0.920 vs 0.941 identity) | equal within 1 draw |
+| 8,000 | 150 | 0.30 | 1.000 to 1.003 | new no larger on 15 of 16 | equal within 1 draw |
+
+So the weighted fit is no worse calibrated than the Rev 7 fit, and the Rev 7 sizing (R = 3,600 at
+n = 8,000, family floor) stands. Every fit converged (`conv` 700 of 700).
+
 ## Settled in design reviews 1 to 4
 
 - In-sample fitting is right: `point_row` keys `splitting=("in_sample",)`, `Q` is a fixed
@@ -231,6 +269,8 @@ fitted density's edges equal them.
 - lbfgs/BFGS convergence and the quadrature shift are clean.
 
 ## Design review record
+
+Review 6 (Rev 8): pending.
 
 Reviews 1 to 5 (2026-12-07). Review 5: one major (the family floor at R = 3,200), fixed by
 R = 3,600, and wording minors, all folded in Rev 7.
