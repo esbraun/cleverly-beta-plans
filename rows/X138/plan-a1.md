@@ -1,13 +1,14 @@
-# X138 part A1: time the default library on the user's covariates (remediation of the p04 miss)
+# X138 part A1: recalibrate the default library's cost as its fits really run (remediation of the p04 miss)
 
-Status: draft for plan review (2026-12-09). Eric's card (12-09 ~09:20Z) offers: measure on the
-user's data (recommended), recalibrate only, or ship with the miss stated. This plan is the
-recommended option; it is replaced if Eric picks another.
+Status: revision 2 for plan review 2 (2026-12-09), after review 1 (`plan-a1-review-1.md`, verdict
+revise: the pilot of revision 1 is dropped). Eric's card (12-09 ~10:05Z) offers: recalibrate as
+fits really run (recommended), a pilot on the user's data, or ship with the miss stated. This plan
+is the recommended option; it is replaced if Eric picks another.
 
 ## What failed
 
-p04 (plans branch claude/x138-witnesses 86c92a2, 4 cores, pin d29ebad) fit three default-library
-witnesses once each and compared measured CPU with the stated point (pass: within 1.5x):
+p04 (plans branch claude/x138-witnesses 86c92a2, 4 cores, pin d29ebad), pass = CPU within 1.5x of
+the stated point:
 
 | witness | stated point core-s | measured CPU s | point/CPU | CPU pass |
 | --- | --- | --- | --- | --- |
@@ -15,77 +16,82 @@ witnesses once each and compared measured CPU with the stated point (pass: withi
 | LTMLE 10k x 20, 3 nodes, threads_per_fit=4 | 2673 | 11820 | 0.23 | no |
 | discrete survival 10k x 20, 5 intervals, n_jobs=4 | 2391 | 5957 | 0.40 | no |
 
-## Why (p08 ledger, micro test)
+## Why (p08 ledger, micro test, review 1's checks)
 
-p08 (`probes/p08_fit_ledger.py`) reran LTMLE at 3k rows serially with every member fit logged:
-
-- the fit makes exactly the 2,160 member fits the plan counts, and member fits are 2,595 of the
-  2,624 CPU seconds (overhead 1%): the counts and the plan step are right;
-- the per-fit prices are low: boosting classification 900 s measured vs 110 s modelled at
-  1,752 x 44 (8.2x), boosting regression 11.9x, forest 2.7x, lasso classification 1.8x.
-
-A micro test (default library members, random covariates half binary, `/tmp`, numbers in
-`probes/p08-results.md`) separates two causes:
-
-1. **Sample weights.** sklearn's boosting bins weighted data with `_weighted_percentile` per
-   feature: a weighted boosting fit costs 2.2x to 3.6x the unweighted one at 1.7k to 20k rows;
-   lasso 1.2x to 1.5x; forest about 1x. The calibration (p02) fitted unweighted members only, and
-   LTMLE and survival targets fit weighted nuisances.
-2. **The data.** Forest cost follows tree size, which follows the covariates' distinct values and
-   signal: on the micro design the forest costs 1.7x to 2.7x its model at 1.7k to 20k rows,
-   while on the ATE witness's design it matched. Boosting at small rows also sits above the
-   model (1.8x unweighted at 1.7k rows).
-
-No per-fit model fitted on one family of designs can carry the second cause to a user's data.
+- The plan's counts are right: p08 (LTMLE 3k, serial) logs exactly the 2,160 member fits the plan
+  counts, and member fits are 99% of the CPU. The per-fit prices are low (boosting 8x to 12x,
+  forest 2.7x, lasso 1.8x to 2.5x; `probes/p08-results.md`).
+- **All-ones weights (main cause, every engine).** `SuperLearner.fit` passes `np.ones(n)` as
+  `sample_weight` when none is given (`super_learner.py:364`), and `fit_learner` hands it to
+  every member that takes it. sklearn's boosting bins weighted data through
+  `_weighted_percentile` per feature even for all-ones weights: 0.58 s plain vs 2.36 s with ones
+  at 3k x 40 (review 1, finding 1). p02 timed `fit(x, y)` with no weights, so boosting is about
+  4x low on every engine. The ATE witness passed only because its forest share dominates.
+- **Design shape.** At fixed rows and width, forest cost follows the share of continuous columns:
+  0.95 s all binary to 5.1 s all continuous at 5k x 44 (review 1, finding 2). Longitudinal and
+  survival role designs are mostly constructed binary columns plus continuous covariates.
+- **Target.** Classification-forest trees stop early on rare events (hazards); lasso (saga)
+  convergence depends on the target (review 1, finding 3).
+- **Small rows.** Boosting has a fixed per-iteration cost the 5k-to-30k grid did not see
+  (1.8x the model at 1.7k rows unweighted).
+- **Threads.** The p04 LTMLE witness kept ~1.8 of 4 cores busy at threads_per_fit=4; OpenMP spin
+  may inflate CPU. p09 (below) measures it.
 
 ## Design
 
-Keep the model as a cheap screen and measure when the fit is long enough to matter.
+1. **Time members exactly as the ensemble calls them.** The calibration probe p02b fits each
+   member through `cleverly.learners._fitting.fit_learner` with `sample_weight=np.ones(n)`, the
+   call `SuperLearner._cross_validate` makes, inside `threadpool_limits(1)`.
+2. **Grid.** Rows {1k, 2k, 5k, 10k, 30k} x encoded width {12, 106, 355} x design family
+   {mixed (p02's), all binary, all continuous}; for classification also prevalence
+   {0.5, 0.05}. 2 repeats below 30k, 1 at 30k. Holdouts (not fitted on): 90k at width 106 and
+   355 on the mixed family; 60k at width 213 on the all-continuous family; 3k at width 44 on
+   the all-binary family with prevalence 0.05.
+3. **Model form.** Per (member, task):
+   `log s = log c + a log n + b log w + ab log n log w + d q + e q log n`, with `q` the share of
+   continuous columns (more than 32 distinct values) in the role's design. Choose between this
+   and the form without `e` by leave-one-out error, as p03 did. Prevalence enters only if its
+   leave-one-out gain is above 10% for the member; otherwise its effect is reported as spread.
+4. **Plan-time `q`.** `PlanBuilder.build` takes `continuous: dict[str, tuple[int, int]]`
+   (role -> narrowest, widest count of continuous columns) beside `widths`. Each engine already
+   builds `widths` from its data; it counts continuous columns the same way: baseline and
+   time-varying covariates by their distinct values, constructed columns (treatment, censoring
+   and node indicators, encoded levels) as binary. A role without a count is priced at `q` of 0
+   and 1 both, and its CPU range spans both (stated in the warning as "design shape unknown").
+5. **Statement.** Unchanged in shape: CPU point/3 to point x 3 around the recalibrated point;
+   wall from the low end spread per member to the high end on one thread. The spread does not
+   change unless p03b's family-by-family errors exceed it; then the plan comes back to review
+   before any change (no widening to pass).
+6. **Threads (p09).** LTMLE at 3k, threads_per_fit 1 vs 4, same seed: if CPU at 4 threads
+   exceeds 1.3x CPU at 1, the boosting price gains a measured thread factor for
+   `threads_per_fit > 1` (fitted from a 1/2/4-thread arm of p02b at the mixed family, 5k and
+   30k).
+7. **Not in A1.** Passing `None` instead of all-ones weights would make boosting about 4x cheaper
+   if predictions stay bit-identical; that changes the library's fitting and belongs to part B
+   with its own bit-identity checks. Its cost model then refits from p02b's plain arm (p02b also
+   records a plain `fit(x, y)` per cell so part B needs no new run).
 
-1. **Screen.** `check()` prices the plan as now. If the point's best-case wall is under
-   `SCREEN_HOURS = LINE_HOURS / 10` (6 minutes), stop: no fit that the model prices under
-   6 minutes has been seen above 1 hour (worst observed miss 4.4x; margin 10x).
-2. **Pilot.** Otherwise group the priced fits by `(member, task, weighted)`. For each group whose
-   point is at least 5% of the total, fit the member once on a pilot design at the group's
-   fit-weighted median `(rows, width)`, rows capped at 20,000 (above the cap the model's own
-   exponents carry the pilot to the size). Measure single-thread CPU (`time.process_time`, under
-   `threadpool_limits(1)`). The group's ratio = measured / modelled at the pilot size; every
-   priced fit in the group is rescaled by it. Groups under 5% keep ratio 1. Pilot CPU is at most
-   about a minute (forest at 20k rows: ~17 s), only for fits priced over 6 minutes.
-3. **Pilot design.** The engine's own covariate matrix (the baseline covariates every engine
-   reads), as floats: rows resampled to the pilot rows, columns resampled to the pilot width.
-   The outcome is drawn from a logistic (classification) or linear-plus-noise (regression)
-   index of a random combination of the columns, so trees meet a real signal. Weights, for a
-   weighted group, are uniform on [0.5, 3]. A private generator seeded from a fixed constant;
-   no global RNG state is read or moved, so a fit's results are bit-identical with and without
-   the pilot.
-4. **Plumbing.** `PlanBuilder.build(..., design=W)` keeps a reference to the covariate matrix
-   on the record (private field, not compared, not pickled); every engine's `_planned_fits`
-   passes it. `PlanBuilder.add` gains `weighted: bool` from the call site that knows whether the
-   role's learner receives `sample_weight` (engines already compute `sample_weight_attempts`).
-   An engine whose plan gives no design keeps the model-only statement and says so in the
-   warning ("priced from the cost model; not timed on your data").
-5. **Statement.** The warning and the docs say the cost is timed on the user's covariates when
-   it was, and give the same range rule as now (CPU point/3 to point x 3 around the rescaled
-   point; wall from the rescaled low end spread per member to the high end on one thread). The
-   spread does not change.
-6. **Model refit (small).** Refit `COSTS` on p02's records plus weighted fits at the same grid
-   and small rows (1k to 5k), so the screen and the model-only statement improve too. Run p02b
-   on a runner (brief from the p02 brief, weighted arm and small rows added).
+## Checks (each able to fail)
 
-## Checks
+- **Holdouts (p03b):** every (member, task) within 1.5x on each holdout. A (member, task) that
+  fails ships unpriced (plan.md's rule stands).
+- **Regression check:** p04's three witnesses on the new head (they are design data now, so not
+  acceptance): CPU within 1.5x.
+- **Acceptance witnesses (fresh, not used in design):** IPSI 10k x 20 (harness longitudinal);
+  ATE 5k x 60 on a different covariate family (all continuous, continuous outcome); discrete
+  survival 8k x 15 with a rare event (5% per interval). Pass: CPU within 1.5x of the point and
+  wall inside the stated range. Run by a runner, one at a time, nothing else on the machine.
+- **Mutation control:** the acceptance witnesses rerun on the plan with the weight factor
+  removed (the old unweighted boosting prices) must fail the 1.5x check on at least one
+  witness; if none fails, the witnesses cannot see the main cause and are redesigned.
+- **Unit tests:** `q` counted per role in each engine family (point, longitudinal, survival,
+  mediation); a role without a count states the q range; the thread factor applies only above
+  one thread; the plan step leaves the fit's results and warnings unchanged.
+- **p08 rerun** at 3k on the new head: per group modelled within 1.5x of measured.
 
-- p04 re-run of all three witnesses on the new head: CPU within 1.5x of the rescaled point
-  (declared factor unchanged), wall inside the stated range.
-- Two fresh witnesses not used in design: IPSI at 10k x 20 and an ATE at 5k x 60 with a
-  continuous outcome; same pass rule.
-- Unit tests: the screen skips the pilot below 6 minutes; the pilot rescales only its group; the
-  weighted flag reaches the pilot; the pilot leaves `np.random` and the fit's results unchanged
-  (bit-identical estimates); an engine with no design gets the model-only wording; a fake clock
-  drives the ratios.
-- p08 rerun at 3k on the new head: modelled-after-pilot within 1.5x of measured per group.
+## Runs
 
-## Not done
-
-- No change to the line, the factor 1.5, or the CPU spread. Widening to pass is not allowed.
-- Survival continuous-time engines stay unchecked (their defaults are not the default library).
+- p02b calibration (runner, cloud, ~10-14 h; brief from brief-calibrate.md with the new grid and
+  call path). Plain arm alongside. Checkpoints pushed hourly.
+- p09 threads (in this thread, ~1 h).
+- Acceptance witnesses (runner, ~6 h).
