@@ -1,0 +1,16 @@
+{"call": "fit", "learner": "L0Classifier", "rows": 1213938, "cols": 102, "t0": 1796822464.5017786, "seconds": 0.5713317770005233, "pid": 4935, "thread": 139927677974336}
+{"call": "predict_proba", "learner": "L0Classifier", "rows": 2000000, "cols": 102, "t0": 1796822466.5288641, "seconds": 0.07711545100028161, "pid": 4935, "thread": 139927677974336}
+{"call": "predict_proba", "learner": "L0Classifier", "rows": 2000000, "cols": 102, "t0": 1796822467.1247826, "seconds": 0.13596764599969902, "pid": 4935, "thread": 139927677974336}
+{"call": "predict_proba", "learner": "L0Classifier", "rows": 2000000, "cols": 102, "t0": 1796822467.8566658, "seconds": 0.058524252999632154, "pid": 4935, "thread": 139927677974336}
+{"call": "predict_proba", "learner": "L0Classifier", "rows": 2000000, "cols": 102, "t0": 1796822468.436488, "seconds": 0.07223193400022865, "pid": 4935, "thread": 139927677974336}
+{"call": "predict_proba", "learner": "L0Classifier", "rows": 2000000, "cols": 102, "t0": 1796822468.9926884, "seconds": 0.06304591600019194, "pid": 4935, "thread": 139927677974336}
+{"call": "fit", "learner": "L0Classifier", "rows": 100000, "cols": 100, "t0": 1796822469.204613, "seconds": 0.06462990500040178, "pid": 4935, "thread": 139927677974336}
+{"call": "predict_proba", "learner": "L0Classifier", "rows": 100000, "cols": 100, "t0": 1796822469.3044426, "seconds": 0.014587348998247762, "pid": 4935, "thread": 139927677974336}
+{"call": "predict_proba", "learner": "L0Classifier", "rows": 100000, "cols": 100, "t0": 1796822469.3889663, "seconds": 0.008535021001080167, "pid": 4935, "thread": 139927677974336}
+{"call": "predict_proba", "learner": "L0Classifier", "rows": 100000, "cols": 100, "t0": 1796822469.4386923, "seconds": 0.003804063999268692, "pid": 4935, "thread": 139927677974336}
+{"call": "predict_proba", "learner": "L0Classifier", "rows": 100000, "cols": 100, "t0": 1796822469.4616323, "seconds": 0.003084469000896206, "pid": 4935, "thread": 139927677974336}
+{"call": "predict_proba", "learner": "L0Classifier", "rows": 100000, "cols": 100, "t0": 1796822469.4782045, "seconds": 0.0031287249985325616, "pid": 4935, "thread": 139927677974336}
+{"call": "fit", "learner": "L0Classifier", "rows": 1193920, "cols": 102, "t0": 1796822471.7368307, "seconds": 0.7092589619987848, "pid": 4935, "thread": 139927677974336}
+{"call": "predict_proba", "learner": "L0Classifier", "rows": 2000000, "cols": 102, "t0": 1796822473.9673948, "seconds": 0.17485521600065113, "pid": 4935, "thread": 139927677974336}
+{"call": "predict_proba", "learner": "L0Classifier", "rows": 2000000, "cols": 102, "t0": 1796822475.5788662, "seconds": 0.09330074099852936, "pid": 4935, "thread": 139927677974336}
+{"call": "predict_proba", "learner": "L0Classifier", "rows": 2000000, "cols": 102, "t0": 1796822476.3915577, "seconds": 0.056690153000090504, "pid": 4935, "thread": 139927677974336}

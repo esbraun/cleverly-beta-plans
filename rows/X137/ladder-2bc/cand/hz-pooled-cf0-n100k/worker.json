@@ -1,10 +1,11 @@
 {
- "status": "running",
+ "status": "completed",
  "stages": {
   "import": 1.75881028175354,
   "data": 1.206629753112793,
   "build": 0.9258646965026855,
-  "plan": 0.36151885986328125
+  "plan": 0.36151885986328125,
+  "report": 0.24201178550720215
  },
  "fits": [
   {
@@ -24,6 +25,60 @@
    "predict_proba_calls": 253,
    "predict_proba_rows": 16500000,
    "predict_proba_seconds": 0.46603899798537896
+  },
+  {
+   "stage": "fit1",
+   "cold": false,
+   "wall": 167.51775336265564,
+   "cpu_self": 165.72313539499999,
+   "learner_seconds_sum": 1.8979993270204432,
+   "learner_seconds_union": 1.8979988098144531,
+   "calls": 256,
+   "fit_calls": 3,
+   "fit_rows": 2507858,
+   "fit_seconds": 1.5447868649989687,
+   "predict_calls": 0,
+   "predict_rows": 0,
+   "predict_seconds": 0,
+   "predict_proba_calls": 253,
+   "predict_proba_rows": 16500000,
+   "predict_proba_seconds": 0.3532124620214745
+  },
+  {
+   "stage": "fit2",
+   "cold": false,
+   "wall": 169.87128376960754,
+   "cpu_self": 168.45852697700002,
+   "learner_seconds_sum": 1.8550797670213797,
+   "learner_seconds_union": 1.8550798892974854,
+   "calls": 256,
+   "fit_calls": 3,
+   "fit_rows": 2507858,
+   "fit_seconds": 1.4250050319988077,
+   "predict_calls": 0,
+   "predict_rows": 0,
+   "predict_seconds": 0,
+   "predict_proba_calls": 253,
+   "predict_proba_rows": 16500000,
+   "predict_proba_seconds": 0.430074735022572
+  },
+  {
+   "stage": "fit3",
+   "cold": false,
+   "wall": 165.91589617729187,
+   "cpu_self": 164.32750106799995,
+   "learner_seconds_sum": 1.8712179610029125,
+   "learner_seconds_union": 1.871218204498291,
+   "calls": 256,
+   "fit_calls": 3,
+   "fit_rows": 2507858,
+   "fit_seconds": 1.4164441270022508,
+   "predict_calls": 0,
+   "predict_rows": 0,
+   "predict_seconds": 0,
+   "predict_proba_calls": 253,
+   "predict_proba_rows": 16500000,
+   "predict_proba_seconds": 0.45477383400066174
   }
  ],
  "worker_env": {
@@ -203,5 +258,64 @@
   "folds": "realized",
   "text": "PlannedFits(fits=3, candidate fits=3, exact)"
  },
- "stage_in_progress": "fit0"
+ "estimates": [
+  {
+   "estimand": "ate_regimen[arm1 vs arm0 @ t=5]",
+   "psi": -0.0601157834,
+   "support": "experimental",
+   "support_reason": "No registered study covers this configuration. Nearest row: G11 (canonical-ltmle-survival), differing on treatment, options (hazard_pooling='pooled' and survival_model='hazard' and targeting='one_step').",
+   "support_evidence": "",
+   "std_err": 0.002576948,
+   "ci_lower": -0.0651671045,
+   "ci_upper": -0.055065269,
+   "p_value": 0.0,
+   "scale": "difference",
+   "interval_scale": "mover",
+   "time": 5.0
+  },
+  {
+   "estimand": "ate_regimen[arm1 vs arm0 @ t=10]",
+   "psi": -0.100006745,
+   "support": "experimental",
+   "support_reason": "No registered study covers this configuration. Nearest row: G11 (canonical-ltmle-survival), differing on treatment, options (hazard_pooling='pooled' and survival_model='hazard' and targeting='one_step').",
+   "support_evidence": "",
+   "std_err": 0.00320665,
+   "ci_lower": -0.1062865525,
+   "ci_upper": -0.0937169354,
+   "p_value": 0.0,
+   "scale": "difference",
+   "interval_scale": "mover",
+   "time": 10.0
+  },
+  {
+   "estimand": "ate_regimen[arm1 vs arm0 @ t=15]",
+   "psi": -0.1210822735,
+   "support": "experimental",
+   "support_reason": "No registered study covers this configuration. Nearest row: G11 (canonical-ltmle-survival), differing on treatment, options (hazard_pooling='pooled' and survival_model='hazard' and targeting='one_step').",
+   "support_evidence": "",
+   "std_err": 0.0034443964,
+   "ci_lower": -0.127825051,
+   "ci_upper": -0.1143236703,
+   "p_value": 0.0,
+   "scale": "difference",
+   "interval_scale": "mover",
+   "time": 15.0
+  },
+  {
+   "estimand": "ate_regimen[arm1 vs arm0 @ t=20]",
+   "psi": -0.1282133894,
+   "support": "experimental",
+   "support_reason": "No registered study covers this configuration. Nearest row: G11 (canonical-ltmle-survival), differing on treatment, options (hazard_pooling='pooled' and survival_model='hazard' and targeting='one_step').",
+   "support_evidence": "",
+   "std_err": 0.0034572025,
+   "ci_lower": -0.134980736,
+   "ci_upper": -0.1214291128,
+   "p_value": 0.0,
+   "scale": "difference",
+   "interval_scale": "mover",
+   "time": 20.0
+  }
+ ],
+ "failed_stage": null,
+ "stage_in_progress": "report"
 }
