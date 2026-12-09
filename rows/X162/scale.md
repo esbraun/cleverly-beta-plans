@@ -56,5 +56,9 @@ read from R0.
 | saved size | 184 MB at R0 (0.65 designs), 203 MB at R1 | | recorded for X136 |
 | default library | 505.7 s at n = 1,500 (1,800 candidate fits, p06) | recorded only | X138 |
 
-Thread cells (`threads` group: CatBoost under `thread_limit(4)`, and `n_jobs=4`, which a mediation
-fit refuses by name) are added below when they finish.
+Thread cells (`threads` group), natural functional, five mediators, n = 100,000, p = 100, L1:
+
+| cell | result | verdict |
+| --- | --- | --- |
+| `R1-tl4` (CatBoost under `thread_limit(4)`) | completed, LOADED (the targeted test run and the tutorial shared the 4 cores during fits 1 and 2). Unloaded warm fit 3: wall 432 s, learner 410 s, overhead 22.5 s; peak 2.02 GB above data (7.1 designs) in every fit, as at R1 | pass: same memory class as R1, overhead within threshold, usable; the thread limit is honoured (CPU 1,534 s over 432 s wall, about 3.6 cores). Record: `probes/out/scale-R1-tl4-record.json` |
+| `R1-jobs4` (`n_jobs=4`, CatBoost on one thread) | stopped after 25 min in its cold fit | N/A: a mediation fit refuses `n_jobs` by name (p04, coverage C3), so the route cannot pass it, and the cell only timed a single-thread CatBoost fit, which measures nothing the plan asks for |

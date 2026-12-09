@@ -2,19 +2,18 @@
 
 ## Current state
 
-- State: audit done except the threads-group scale cells. Findings F1-F9 written; findings
+- State: audit done (threads cells in scale.md). Findings F1-F9 written; findings
   reviews 1 and 2 remediated; review 3 clean. Fixes for F1, F9 and F3-F8 in cleverly-tmle #1095
   (study moved: none). F2 owned by X136 (fix-table 9l, evidence file in rows/X136).
 - TUT: run 12-09, pass for X162 (see coverage.md); its exact-day RMST drift is the red-main item
   owned by "Fix red main CI".
 - Pinned cleverly-tmle commit: `7f92b9e2`.
 - Branches: plans `claude/project-thread-4k0xs5` (#1491); cleverly-tmle `claude/project-thread-4k0xs5` (#1095).
-- Running jobs: harness threads group for `mediation_route.py` (natural, five mediators), output
-  in scratch; the `ladder` command in `scale.md` resumes finished cells.
+- Running jobs: none.
 - Scratch: `/tmp/audit-X162`; deleted at row close.
 - Open decisions: none.
 - Findings review 3 (12-09): clean; its two optional items applied on #1095.
-- Next step: append threads cells to scale.md; merge #1095 then #1491 on green;
+- Next step: merge #1095 then #1491 on green;
   record fixes merged; close the row.
 
 ## Findings so far
