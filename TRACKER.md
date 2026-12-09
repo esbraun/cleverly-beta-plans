@@ -146,7 +146,7 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 129 | X148 Result surfaces, summaries and saved artifacts (adversarial audit, wave 1) | fixing; F1-F11 in `rows/X148/progress.md`; minors merged (#1015); F7 PR #1025 | none | merge #1025; X148-F11; C5 |
 | 132 | X151 Point sampling designs (wave 3) | fixing | X151 | F1 D2 ran; selection waits on Eric |
 | 133 | X152 Point estimand extensions (adversarial audit, wave 3) | approved 2026-12-06; scope `rows/X152/scope.md` | none | claim in wave order; read the plan, then promises.md |
-| 134 | X153 Collaborative TMLE and DR-TMLE (adversarial audit, wave 3) | approved 2026-12-06; scope `rows/X153/scope.md` | none | claim in wave order; read the plan, then promises.md |
+| 134 | X153 Collaborative TMLE and DR-TMLE (adversarial audit, wave 3) | auditing (thread "Audit C-TMLE and DR-TMLE (X153)"); scope `rows/X153/scope.md` | X153 thread | promises.md (C1), then probes |
 | 135 | X154 Adaptive TMLE with external data, and adaptive IPTW (adversarial audit, wave 3) | audit (thread "Audit adaptive TMLE (X154)"), claimed 2026-12-07; scope `rows/X154/scope.md`; first: X176-reported atmle on incremental_mean runs instead of refusing (bug) | none | file and fix the atmle refusal bug; promises.md (C1), then probes at the pinned main commit |
 | 136 | X155 Riesz-representer TMLE, point and longitudinal (adversarial audit, wave 3) | approved 2026-12-06; scope `rows/X155/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 138 | X157 Incremental and known stochastic interventions (adversarial audit, wave 3) | fixing (thread "Audit incremental interventions (X157)"); F1-F3, F10 fixed; minors #1073; F6 to X137 | none | F7 |
@@ -206,3 +206,4 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-12-07 17:2x: X143 part 2 merged (cleverly-tmle #1068): X181-F4 fixed, balance over time at 100k 22 s median, 0.68 GB, values bitwise.
 - 2026-12-07 16:4x: X175 closed. cleverly-tmle #1028 (X175-F1, merged; its fix-table entry removed) and #1032 (X175-F3, F4). X175-F2 stays in the fix table with X143. Scale route, specs and records moved to `rows/X143/X175-scale/`.
 - 2026-12-07 18:4x: fix-table entries whose fix merged removed to keep TRACKER under its budget: X156-F1 (#1034), X156-F6 (#1042), X156-F8 (#1044), X172-F1 and X172-F10 (#1058), X148-F7 (#1025), X181-F4 (#1068).
+- 2026-12-07 18:3x: X153 claimed (thread "Audit C-TMLE and DR-TMLE (X153)").
