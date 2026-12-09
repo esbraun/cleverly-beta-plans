@@ -10,6 +10,7 @@ SRC = {  # group -> (glob, source label); learned and detection groups re-probed
 for g in ("F-S","D-S-h","D-S-r","D-S-g","D-S-c","F-SI","F-CS","D-CS","B-F-CS","B-D-CS","F-CL","D-CL-a","D-CL-c","F-AT","F-AT-pooled","F-AT-c","D-AT-g","D-AT-m","F-EP"):
     SRC[g] = (f"probe8/{g}.*.csv", f"probe {g}")
 SRC["D-CL-c"] = ("probe8/P-CL-c6.*.csv", "probe P-CL-c6")
+SRC["D-CL-a"] = ("probe9/D-CL-a.*.csv", "probe D-CL-a")
 SRC["B-CS"] = ("probe/B-CS.*.csv", "probe B-CS")
 p0c = json.load(open("tests/studies/inverse_weight_calibration_families_p0c.json"))["gates"]
 pilot, total = {}, 1.0
@@ -17,7 +18,7 @@ frames = {}
 for name, cell in m.CELLS.items():
     if not cell.gated:
         continue
-    if name == "S-CS__any":
+    if False:  # S-CS__any now reads the probe on the declared code (study review C finding 5)
         g = p0c["cs-ties family-wise"]; k, n, src = g["rejections"], g["replicates"], "P0-C cs-ties"
     else:
         pat, src = SRC[cell.group]
