@@ -4,7 +4,7 @@ Rev 9, 2026-12-09 (Rev 8 plus review 6's fixes: R = 4,000 at n = 8,000, R = 1,60
 wrong-outcome cells, the corrected pilot table and memory text; see [Rev 9 changes](#rev-9-changes)
 and [Rev 8 changes](#rev-8-changes)). Status: declared pending design review 7
 (guide/studies.md step 2). Code: cleverly-tmle branch `claude/x158-f2` at
-`a0cebeba6fdd112d89019d10f6eb373cc52be067` (part A plus the weighted fluctuation and the memory
+`bdd6024ebc9b917bb77bd923e47668befbe294fb` (part A plus the weighted fluctuation and the memory
 model, implementation review done and fixed; Rev 9's replication counts). Study:
 `canonical-stratified-incremental-msm` (`tests/studies/canonical_stratified_incremental_msm.py`,
 `tests/studies/stratified_incremental_msm_properties.py`), law L2 of
@@ -101,12 +101,13 @@ union-model bias rule. Double robustness says the density alone carries the slop
 control:** the untargeted initial projection (`initial_projection`,
 `stratified_incremental_msm_properties.py:586`; it takes a stratum, so the marginal control
 projects on all rows, as the pilot did) on the same fits must fail the bias rule, except the
-logit v1 slope control, which is a `DIAGNOSTIC_ROLE` reading (its projection is only about 0.15
-TMLE-SD off, so it would pass the positive margin itself and cannot discriminate). The control
+logit v1 slope control, which is a `DIAGNOSTIC_ROLE` reading (its projection is only about 0.17
+TMLE-SD off: it fails the rule on its own SD, but the wrong outcome model is nearly right in that
+stratum, so its failure would not show that the positive's rule catches a bias of that size). The control
 cells are
 `dose_<link>_<scope>_<term>__untargeted`, one per positive (slopes and intercepts); each reads
-the TMLE fit's SE, as `control_row` does, which the union SE screen (0.1, 10) reads (pilot 1.24
-to 5.44); the slope controls gate (except logit v1) and the intercept controls are readings,
+the TMLE fit's SE, as `control_row` does, which the union SE screen (0.1, 10) reads (800-draw pilot 1.19
+to 4.91); the slope controls gate (except logit v1) and the intercept controls are readings,
 like their positives. A gated control that fails to fail invalidates the family: the row stays
 point-only, its `limits` sentence names the family as inconclusive, and the cause is diagnosed.
 The module sets `passed` and `property_passed` on every diagnostic row of the family,
@@ -123,7 +124,9 @@ intercept at +0.18 SD read -0.03 here; the run reports them; the pilot computed 
 records it per fit as `remainder` beside the estimate; the summary column `remainder_reading`
 is its mean in own-SD units, through `extra_columns`, as mtp's `remainder_reading` is). Because rows key no coefficient,
 `T16.dose_<link>` gains a `limits` sentence: the wrong-outcome bias claim covers the MSM's
-slopes; the intercepts are readings, with their measured bias.
+slopes; the intercepts are readings, with their measured bias; and the logit v1 slope has no
+gated control, because the wrong outcome model is already nearly right in that stratum, so its
+pass does not show double robustness there.
 
 ## Pilots and what each cell can show
 
@@ -147,7 +150,7 @@ Sizes and pass probability:
 
 - Coverage MCSE is about 0.0034 at R = 4,000; the SE ratio's SD is about 0.0114 at a ratio of 1.
 - R = 4,000 so the family floor holds at the ratios the weighted fit actually shows: at a true
-  ratio of 1.00 in every cell the 16 gating cells pass together with about 0.994; at the 16
+  ratio of 1.00 in every cell the 16 gating cells pass together with about 0.996; at the 16
   measured weighted-versus-Rev 7 shifts (`WEIGHTED_SHIFTS` in the design test, 0.998 to 1.014,
   from the n = 8,000 paired pilot) applied to a true 1.00 the product is about 0.978, where
   R = 3,600 gives 0.951, on the floor. **The design test asserts** the 16-cell product at a true
@@ -184,11 +187,12 @@ Sizes and pass probability:
   Population Kish of `1/g` per stratum: 570, 391, 255 at n = 2,000; 2,279, 1,564, 1,018 at
   n = 8,000.
 - **Wrong-outcome pilot** (weighted fit, 800 fits per link, `property_pilot` stream; Rev 9
-  changes item 3): bias/SD within about 2 MCSE (0.035) of the analytic first-order remainder (at
-  most 0.04 SD) in every slope cell; predictive family pass of the 8 slope cells 0.975 at
+  changes item 3): bias/SD within 2.8 MCSE (0.035) of the analytic first-order remainder (at
+  most 0.04 SD) in every slope cell, the identity v2 slope the largest (-0.059 against +0.040); predictive family pass of the 8 slope cells 0.975 at
   R = 1,600. The slope controls' bias is 2.4 to 29 own-SD beyond 0 except logit v1 slope (0.59
-  own-SD, about 0.17 TMLE-SD; it fails the rule at every planned R, but its displacement is
-  small enough that it is kept a reading, not a gate, as declared). The intercept controls
+  own-SD, about 0.17 TMLE-SD; it fails the rule at every planned R, but the wrong outcome model
+  is nearly right in that stratum, so its failure would not show that the positive's rule
+  catches a bias of that size: it stays a reading). The intercept controls
   (readings) run 1.44 to 15.4 own-SD. Every fit converged (1,600 of 1,600).
 
 **Licensing rule (declared now).** Rows key neither n nor coefficient, and one red cell in a
@@ -211,8 +215,9 @@ n = 8,000 logit, 11.3 s identity, 2.4 s and 1.8 s at n = 2,000 (the ML fit itsel
 Peak RSS about 1.6 GB per worker at n = 8,000 under Rev 7 (review 2); about 2.4 GB measured
 under Rev 8's weighted fluctuation (four concurrent workers, n = 8,000 logit). The memory guard
 (below) refuses a fit whose modelled peak exceeds its budget, and its model is deliberately
-above the measured peak: 3.10 GiB per fit at n = 8,000 identity and 2.92 GiB logit (about
-0.5 GiB at n = 2,000). With `max_memory_bytes` unset the budget is the free memory when the fit
+above the measured peak: 2.84 to 3.27 GiB per fit at n = 8,000 (about 3.6 GB at most; the
+quadrature arm count follows each draw's bin edges, 780 to 900 arms in 300 sampled draws, under
+either link) and about 0.5 GiB at n = 2,000. With `max_memory_bytes` unset the budget is the free memory when the fit
 starts, so the runner sizes its worker count at 3.4 GB of available memory per worker (brief),
 which keeps every concurrent fit inside the guard. Per-fit time is unchanged: 15 to 16 s at
 n = 8,000 logit with four workers.
@@ -259,7 +264,7 @@ What changed in the code since Rev 7's commit (`66c91ff627`), and what it does t
    `max_memory_bytes`; the model `continuous_msm_memory(n, arms, terms, strata, fold)` was
    calibrated on traced peaks (ratio 0.60 to 0.85, stable across n). With `max_memory_bytes`
    unset the budget is the free memory at fit start, so concurrent workers share it: the model
-   puts a fit at 3.10 GiB (identity) and 2.92 GiB (logit) at n = 8,000, and the brief sizes the
+   puts a fit at 2.84 to 3.27 GiB at n = 8,000 (varying by draw, not by link), and the brief sizes the
    worker count at 3.4 GB of available memory per worker so no fit is refused.
 4. **Void partial results.** Checkpoints on `claude/x158-f2-ckpt` were written at `66c91ff627`
    and are void: the resume key includes the git state, and the runner starts fresh at the new
@@ -318,7 +323,11 @@ library versions. All are fixed:
 
 ## Design review record
 
-Review 7 (Rev 9): pending.
+Review 7 (Rev 9, 2026-12-09): ready to run; no blocker or major. Its minors (memory range per
+draw, the worker-count rule for small machines, the remainder wording, the reading-control
+rationale and `limits` sentence, the SE-screen range) are folded in, and the code comments it
+named are fixed at `bdd6024e`. Its nit that the wrong-outcome sizing is pinned only by the
+plans scripts stands: the row thread re-reads it from the run's own results.
 
 Review 6 (Rev 8, 2026-12-09): two blockers and four majors (above), fixed in Rev 9.
 

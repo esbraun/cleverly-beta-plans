@@ -19,7 +19,7 @@ code, thresholds, seeds, tests or the declaration, and do not rerun anything to 
 
 ## Commit
 
-cleverly-tmle `a0cebeba6fdd112d89019d10f6eb373cc52be067` on branch `claude/x158-f2`. The parts
+cleverly-tmle `bdd6024ebc9b917bb77bd923e47668befbe294fb` on branch `claude/x158-f2`. The parts
 runner refuses a dirty tree, a `HEAD` that differs from its pushed upstream, a `cleverly` imported
 from elsewhere, or thread variables not set to 1. Never commit into this checkout during the run:
 the resume key includes the git state, and the later local assembly must run at the same commit.
@@ -40,11 +40,15 @@ exactly these versions.
 ```bash
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1
 M=tests.canonical.npcausal_stratified_incremental.parts
-J=$(python -c "import os; a=int(open('/proc/meminfo').read().split('MemAvailable:')[1].split()[0])/1e6; print(max(1, min(os.cpu_count(), int(a // 3.4))))")
+J=$(python -c "import os; from cleverly.utils.memory import available_memory; print(min(os.cpu_count(), int(available_memory() / 1e9 // 3.4)))"); echo "J=$J"
 ```
 
-`J` is `min(nproc, floor(available GB / 3.4))`. Every fit's memory guard reads the memory free
-when the fit starts and asks for up to 3.3 GB at n = 8,000 (its estimate, 3.10 GiB identity),
+`J` is `min(nproc, floor(available GB / 3.4))`, read through the library's own
+`available_memory()` (the value the guard reads, capped by the container's memory limit).
+**If `J` is below 3, stop and report to the row thread before launching anything**: with so
+little memory the guard can refuse a fit even with one worker. Every fit's memory guard reads
+the memory free when the fit starts and asks for up to about 3.6 GB at n = 8,000 (its estimate,
+2.84 to 3.27 GiB by draw),
 while a running worker peaks at about 2.4 GB. At 3.4 GB per worker a new fit always finds its
 estimate free; at 2.7 GB it can fail with `MethodConfigurationError`. Compute `J` once, before
 part 1, with nothing else running.
@@ -84,7 +88,7 @@ contents, written at `66c91ff627`, are void). Never push to `claude/x158-f2`. Sa
 ```bash
 #!/bin/bash
 set -e
-for d in $HOME/f2/p*/; do k=$(basename $d); mkdir -p $HOME/ckpt/f2-parts/$k; cp -r $d. $HOME/ckpt/f2-parts/$k/; done
+for d in $HOME/f2/p*/; do k=$(basename $d); mkdir -p $HOME/ckpt/f2-parts/$k; cp -r $d. $HOME/ckpt/f2-parts/$k/; find $HOME/ckpt/f2-parts/$k -name '.*.tmp' -delete; done
 cd $HOME/ckpt && git add -f f2-parts && (git diff --cached --quiet || git commit -qm "X158-F2 checkpoints") && git push -q origin claude/x158-f2-ckpt
 ```
 
