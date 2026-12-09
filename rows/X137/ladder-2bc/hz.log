@@ -22,3 +22,7 @@ start harness cand hz-n300k-p20
 hz-n300k-p20: completed wall=413.7s learner=24.0s overhead=389.7s peak=1.66GB fits=400 planned=400
 /tmp/x137-ladder/cand/hz-n300k-p20
 start retained cand hz-n300k-p20
+start harness cand hz-pooled-n30k
+hz-pooled-n30k: completed wall=61.5s learner=3.2s overhead=58.3s peak=0.83GB fits=30 planned=30
+/tmp/x137-ladder/cand/hz-pooled-n30k
+start harness base hz-pooled-n30k
