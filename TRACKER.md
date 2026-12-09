@@ -229,5 +229,5 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-12-09: X162 audit (own thread): findings F1 (blocker), F2, F9 (major), F3-F8 (minor); F1 and F9 fixed on its tmle branch.
 - 2026-12-09 05:2x: X164-F3 (blocker) and X164-F1 (major) filed; fix cleverly-tmle #1093 (fix-table 1e). Eric chose a declared study for X164 alarm A1.
 - 2026-12-09 05:xx: X161 fixing (thread "Deliver audit row X161"): X161-F5 blocker and F1 major in the fix table; fixes in cleverly-tmle #1091 (F2-F5) and #1094 (F1).
-- 2026-12-09 15:xx: X164 A1 read at 128k: plateau, routed to X164-F5 (major; default cumulative bound under-covers at horizon 5, LTMLE and SDR); fix-table 9p, owner X164.
+- 2026-12-09 15:xx: X164 A1 plateau at 128k: X164-F5 major (fix 9p).
 - 2026-12-09 20:1x: fix-table entries whose fix merged removed for the byte budget: 1e X164-F3, F1 (#1093), 1g X182-F10 (#1105).
