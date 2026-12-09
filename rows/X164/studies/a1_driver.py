@@ -3,14 +3,14 @@ repeated law (``probes/_law5.py``), paired on the same draws.
 
 Usage::
 
-    python a1_driver.py --n 2000 --seeds 200000:203000 --out DIR [--law dense] [--jobs J]
+    python a1_driver.py --n 2000 --seeds 200000:203000 --out DIR [--law dense|dense-never] [--jobs J]
 
 Writes ``DIR/fits-n<N>-<first>-<last>.csv``, one row per (replicate, arm, estimator, estimand at
 horizon 5, plus horizons 1 to 4 as readings), in chunks of 100 replicates
 (``DIR/chunks/n<N>-<seed>.csv``). A finished chunk is never refit, so a relaunch with the same
 arguments resumes. A refusal (any ``CleverlyError``) is a failed replicate, written to
-``DIR/failed-<tag>.csv``. ``--law dense`` fits the dense control law (``always`` only); its files
-carry the prefix ``dense-``.
+``DIR/failed-<tag>.csv``. ``--law dense`` fits the dense control law for ``always`` (that regimen
+only), ``--law dense-never`` the one for ``never``; their files carry the law as a prefix.
 """
 from __future__ import annotations
 
@@ -45,10 +45,11 @@ def fit_one(args):
     from cleverly.inference.sparse import SPARSE_INFLUENCE_THRESHOLD, influence_report
     from cleverly.longitudinal import LTMLE, SDR
 
-    frame = _law5.draw(n, seed, dense=(law == "dense"))
-    # The dense control follows only ``always`` (``never`` has almost no followers there).
-    regimens = ({"always": 1}, {}) if law == "dense" else ({"always": 1, "never": 0},
-                                                            {"reference": "never"})
+    dense = {"dense": "always", "dense-never": "never"}.get(law)
+    frame = _law5.draw(n, seed, dense=dense)
+    # A dense control fits only the regimen it makes dense (the other has almost no followers).
+    regimens = (({dense: {"always": 1, "never": 0}[dense]}, {}) if dense else
+                ({"always": 1, "never": 0}, {"reference": "never"}))
     rows = []
     for arm, folds in ARMS.items():
         for est in (SDR, LTMLE):
@@ -89,7 +90,7 @@ def main(argv=None):
     p.add_argument("--n", type=int, required=True)
     p.add_argument("--seeds", required=True, help="first:stop (stop exclusive)")
     p.add_argument("--out", required=True)
-    p.add_argument("--law", choices=("law5", "dense"), default="law5")
+    p.add_argument("--law", choices=("law5", "dense", "dense-never"), default="law5")
     p.add_argument("--jobs", type=int, default=os.cpu_count())
     a = p.parse_args(argv)
     first, stop = map(int, a.seeds.split(":"))

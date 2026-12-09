@@ -13,10 +13,11 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "probes"))
 import _law5  # noqa: E402
 
-from a1_read import BOOT, COVER_FLOOR, SE_BAND  # noqa: E402
+from a1_read import BOOT, COVER_FLOOR, SE_BAND, TREND_PLATEAU, TREND_SHRINK  # noqa: E402
 
 R = {2000: 3000, 8000: 3000, 32000: 4000}
-R_DENSE = 3000
+R_DENSE = 6000
+DENSE_CELLS = 4   # 2 dense laws (always, never) x 2 estimators
 CELLS = 6
 ok = True
 
@@ -32,17 +33,17 @@ for n, r in R.items():
     print(f"n={n} R={r}: P(one cell reads <= {COVER_FLOOR} | 0.95) = {p_one:.2e}; "
           f"any of {CELLS} <= {1 - (1 - p_one) ** CELLS:.2e}")
     ok &= 1 - (1 - p_one) ** CELLS < 0.01
-# Power: a true coverage of 0.90 reads <= 0.935 with probability ~1 at R = 3,000.
-pw = binom.cdf(np.floor(COVER_FLOOR * 3000), 3000, 0.90)
-print(f"G1 power at true coverage 0.90, R=3000: {pw:.4f}")
+# Power: a true coverage of 0.92 (the pilot's short 2k cells read 0.90-0.92) reads <= 0.935.
+pw = binom.cdf(np.floor(COVER_FLOOR * 3000), 3000, 0.92)
+print(f"G1 power at true coverage 0.92, R=3000: {pw:.4f}")
 ok &= pw > 0.99
 pw2 = binom.cdf(np.floor(COVER_FLOOR * 4000), 4000, 0.925)
 print(f"G2 power to fail at true coverage 0.925, R=4000: {pw2:.4f}")
 
 # 3. The SE-ratio rule by simulation: normal psi (or a t with the pilot's excess kurtosis, and
 # with kurtosis 1 as a sensitivity), SE noise relative sd 0.1, the reader's bootstrap.  Gated at a
-# true ratio of 1 (G2's six cells at R = 4,000 and G3's two at R = 3,000); the ratio grid is
-# reported so the band's power against conservative (> 1) and optimistic (< 1) SEs is declared.
+# true ratio of 1 (G2's six cells at R = 4,000; G3 is read below); the ratio grid is
+# reported so the band's power against high (> 1) and low (< 1) SEs is declared.
 rng = np.random.default_rng(2718)
 kurt = 0.0
 if len(sys.argv) > 1:
@@ -53,35 +54,118 @@ if len(sys.argv) > 1:
     print(f"pilot n=32000 horizon-5 max excess kurtosis of psi: {kurt:.3f}")
 
 
+def band_outcome(r, ratio, k, se_noise=0.1):
+    """One simulated cell: (coverage, bootstrap 99% SE-ratio interval)."""
+    if k > 0:   # a t with matching excess kurtosis 6/(df-4)
+        df = 4 + 6 / k
+        z = rng.standard_t(df, r) / np.sqrt(df / (df - 2))
+    else:
+        z = rng.standard_normal(r)
+    se = ratio * (1 + se_noise * rng.standard_normal(r))
+    idx = rng.integers(0, r, size=(BOOT // 4, r))
+    ratios = se[idx].mean(axis=1) / z[idx].std(axis=1, ddof=1)
+    lo, hi = np.quantile(ratios, [0.005, 0.995])
+    return float(np.mean(np.abs(z) <= 1.959964 * se)), lo, hi
+
+
 def pass_prob(r, ratio, k, sims=300):
+    """G2's SE-band part: the interval lies inside the band."""
     passes = 0
     for _ in range(sims):
-        if k > 0:   # a t with matching excess kurtosis 6/(df-4)
-            df = 4 + 6 / k
-            z = rng.standard_t(df, r) / np.sqrt(df / (df - 2))
-        else:
-            z = rng.standard_normal(r)
-        se = ratio * (1 + 0.1 * rng.standard_normal(r))
-        idx = rng.integers(0, r, size=(BOOT // 4, r))
-        ratios = se[idx].mean(axis=1) / z[idx].std(axis=1, ddof=1)
-        lo, hi = np.quantile(ratios, [0.005, 0.995])
+        _, lo, hi = band_outcome(r, ratio, k)
         passes += SE_BAND[0] <= lo and hi <= SE_BAND[1]
     return passes / sims
 
 
-for label, r, cells in (("G2", R[32000], CELLS), ("G3", R_DENSE, 2)):
-    p = pass_prob(r, 1.0, kurt, sims=400)
-    print(f"{label}: SE-ratio rule pass probability per cell at ratio 1, R={r}: {p:.3f}; family "
-          f"of {cells} (independent, a lower bound): {p ** cells:.3f}")
-    ok &= p ** cells >= 0.95
-    for k in sorted({kurt, 1.0}):
-        grid = {q: pass_prob(r, q, k) for q in (0.96, 0.97, 1.03, 1.04, 1.05)}
-        print(f"{label} R={r} kurtosis {k:.2f}: pass probability by true ratio "
-              + ", ".join(f"{q}: {v:.2f}" for q, v in grid.items()))
+def g3_split(r, ratio, sims=300):
+    """G3 per dense cell: fail (coverage < floor or interval wholly below 1), red (low band with
+    nominal coverage), high (noted), pass. SE noise 0.05 as in the pilot's dense cells."""
+    o = dict.fromkeys(("fail", "red", "high", "inside"), 0)
+    for _ in range(sims):
+        cov, lo, hi = band_outcome(r, ratio, 0.0, se_noise=0.05)
+        o["fail" if cov < COVER_FLOOR or hi < 1 else "red" if lo < SE_BAND[0]
+          else "high" if hi > SE_BAND[1] else "inside"] += 1
+    return {q: v / sims for q, v in o.items()}
 
-# 4. G3 coverage: false failure of two calibrated dense cells at R = 3,000.
-p_one = binom.cdf(np.floor(COVER_FLOOR * R_DENSE), R_DENSE, 0.95)
-print(f"G3: P(either of 2 dense cells reads <= {COVER_FLOOR} | 0.95) = {1 - (1 - p_one) ** 2:.2e}")
-ok &= 1 - (1 - p_one) ** 2 < 0.01
+
+p = pass_prob(R[32000], 1.0, kurt, sims=400)
+print(f"G2: SE-ratio rule pass probability per cell at ratio 1, R={R[32000]}: {p:.3f}; family "
+      f"of {CELLS} (independent, a lower bound): {p ** CELLS:.3f}")
+ok &= p ** CELLS >= 0.95
+for k in sorted({kurt, 1.0}):
+    grid = {q: pass_prob(R[32000], q, k) for q in (0.96, 0.97, 1.03, 1.04, 1.05)}
+    print(f"G2 R={R[32000]} kurtosis {k:.2f}: pass probability by true ratio "
+          + ", ".join(f"{q}: {v:.2f}" for q, v in grid.items()))
+
+# 4. G3 at R = 6,000 over 4 dense cells: at a true ratio of 1 a cell is not fail and not red
+# (a high band passes) with family probability >= 0.95; the split by true ratio is declared.
+s1 = g3_split(R_DENSE, 1.0, sims=400)
+p3 = 1 - s1["fail"] - s1["red"]
+print(f"G3 R={R_DENSE} ratio 1: per cell {s1}; family of {DENSE_CELLS} passes "
+      f"(independent, a lower bound): {p3 ** DENSE_CELLS:.3f}")
+ok &= p3 ** DENSE_CELLS >= 0.95
+for q in (0.94, 0.96, 0.97, 1.03, 1.05):
+    print(f"G3 R={R_DENSE} true ratio {q}: " + ", ".join(
+        f"{a}: {v:.2f}" for a, v in g3_split(R_DENSE, q).items()))
+p_one = binom.cdf(np.floor(COVER_FLOOR * R_DENSE) - 1, R_DENSE, 0.95)
+print(f"G3: P(any of {DENSE_CELLS} dense cells reads < {COVER_FLOOR} | 0.95) = "
+      f"{1 - (1 - p_one) ** DENSE_CELLS:.2e}")
+ok &= 1 - (1 - p_one) ** DENSE_CELLS < 0.01
+
+
+# 5. Trend reading error rates under the declared interval rule: each failing 32k cell's deficit
+# ratio between rungs, max(1 - SE ratio, |bias| / sd), its 95% interval from independent
+# bootstraps of the two rungs; worst read over failing cells (plateau > unclear > shrinking).
+# Scenarios use the pilot's 32k deficits (never 0.115, contrast 0.104, always 0.045).
+TB = 250   # bootstrap draws per rung here (the reader uses 1,000)
+
+
+def boot_deficits(r, ratio):
+    z = rng.standard_normal(r)
+    se = ratio * (1 + 0.03 * rng.standard_normal(r))
+    idx = rng.integers(0, r, size=(TB, r))
+    zz, ss = z[idx], se[idx]
+    sd = zz.std(axis=1, ddof=1)
+    b = np.maximum(1 - ss.mean(axis=1) / sd, np.abs(zz.mean(axis=1)) / sd)
+    sd0 = z.std(ddof=1)
+    q = se.mean() / sd0
+    q_lo = np.quantile(ss.mean(axis=1) / sd, 0.005)
+    return b, np.mean(np.abs(z) <= 1.959964 * se), q_lo
+
+
+def trend_scenario(cells, sims=200):
+    out = dict.fromkeys(("plateau", "unclear", "shrinking", "none failing"), 0)
+    for _ in range(sims):
+        reads = []
+        for r8, r32 in cells:
+            b32, cov, q_lo = boot_deficits(R[32000], r32)
+            if not (cov < COVER_FLOOR or q_lo < SE_BAND[0]):
+                continue
+            b8, _, _ = boot_deficits(R[8000], r8)
+            ratio = b8 / b32
+            med, lo, hi = np.quantile(ratio, [0.5, 0.025, 0.975])
+            reads.append("plateau" if med <= TREND_PLATEAU and hi < TREND_SHRINK else
+                         "shrinking" if med >= TREND_SHRINK and lo > TREND_PLATEAU else "unclear")
+        key = next((t for t in ("plateau", "unclear", "shrinking") if t in reads), "none failing")
+        out[key] += 1
+    return {k: round(v / sims, 3) for k, v in out.items()}
+
+
+D32 = (0.115, 0.104, 0.045)
+sq = [(1 - 2 * d, 1 - d) for d in D32]
+scen = {"n^-1/2 (deficit x2 per 4x)": sq,
+        "pilot pace (x1.67 per 4x)": [(1 - 1.67 * d, 1 - d) for d in D32],
+        "1/n (x4 per 4x)": [(1 - 4 * d, 1 - d) for d in D32[:2]] + [(1 - 2 * D32[2], 1 - D32[2])],
+        "n^-1/2, always cell flat at 0.955": sq[:2] + [(0.955, 0.955)],
+        "true plateau (flat)": [(1 - d, 1 - d) for d in D32]}
+reads = {}
+for name, cells in scen.items():
+    reads[name] = trend_scenario(cells)
+    print(f"trend {name}: {reads[name]}")
+# Declared limits: a true plateau reads plateau at >= 0.90; n^-1/2 and the pilot pace read
+# plateau at <= 0.05 (a wrong F5 major); the rest go to unclear, which routes to the 128k rung.
+ok &= reads["true plateau (flat)"]["plateau"] >= 0.90
+ok &= reads["n^-1/2 (deficit x2 per 4x)"]["plateau"] <= 0.05
+ok &= reads["pilot pace (x1.67 per 4x)"]["plateau"] <= 0.05
 print("DESIGN TEST", "PASS" if ok else "FAIL")
 sys.exit(0 if ok else 1)
