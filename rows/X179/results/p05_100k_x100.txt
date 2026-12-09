@@ -1,0 +1,7 @@
+n=100000 p=100 nuisance_models: 4.1s, peak RSS 648 MB (+0 over the fit's 648)
+n=100000 p=100 calibration: 3.8s, peak RSS 648 MB (+0 over the fit's 648)
+n=100000 p=100 history: 10.4s, peak RSS 1804 MB (+1155 over the fit's 648)
+n=100000 p=100 plan: 8.6s, peak RSS 1801 MB (+1153 over the fit's 648)
+n=30000 p=100 history: 3.1s, peak RSS 751 MB (+397 over the fit's 354)
+n=300000 p=100 history: 35.4s, peak RSS 4935 MB (+3470 over the fit's 1465)
+n=100000 p=300 history: 41.9s, peak RSS 4947 MB (+3520 over the fit's 1427)

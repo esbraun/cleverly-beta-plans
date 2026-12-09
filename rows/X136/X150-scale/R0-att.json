@@ -1,0 +1,16 @@
+{
+ "cell_id": "X150-att-R0",
+ "route": "../../rows/X136/X150-scale/x150_routes.py:options",
+ "data": {
+  "n": 100000,
+  "p": 100,
+  "outcome": "binary",
+  "family": "point"
+ },
+ "learner": "L0",
+ "repeats": 3,
+ "route_options": {
+  "estimand": "att"
+ },
+ "wall_budget_s": 10800
+}

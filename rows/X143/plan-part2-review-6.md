@@ -267,8 +267,8 @@ Code: cleverly-tmle `claude/x143-part2` at `590cdf76`.
 
 | # | finding | change | where |
 | --- | --- | --- | --- |
-| B1 | gate missed, no rule for a miss | Gate 3 is recorded as a miss. The escalation went to the X181 owner, who set the rule before any rerun: five interleaved repeats, medians (factor included), the plot cell decides; a miss goes to X181 to trim the drawing. | section 4; evidence README |
-| M1 | rule decides inside the noise | The owner's median-of-five rule is the noise band, fixed before the run and not loosened after. | section 4 |
+| B1 | gate missed, no rule for a miss | Gate 3 is recorded as a miss. The escalation went to the X181 owner, whose decision took the place of a plan review approving the rule; it was set and committed (rev 7, `3db90ed1`, 16:08:10Z) before the rerun began (16:08:18Z): five interleaved repeats, medians (factor included), the plot cell decides; a miss goes to X181 to trim the drawing. | section 4; evidence README |
+| M1 | rule decides inside the noise | The owner's median-of-five rule (a median, which damps the noise, not a margin band), fixed before the run and not loosened after. | section 4 |
 | M2 | gate 3 overlapped edits | The rerun uses pinned detached checkouts, logs commits, dirty counts and module and probe hashes, and nothing else runs. | section 4, `gate5.sh` |
 | M3 | no bitwise evidence at 100k | The probe prints a table digest after each `covariate_balance`; head and `4e57880a` must agree. `c2677cb7` is named as the bitwise baseline. | header, section 4 |
 | m1 | stratum codes not in the plan; exposures never compared frozen | Section 1 item 7 describes the key; a frozen-vs-new `longitudinal_exposures` test on the three-node panel (fails with the significance reversed); the span guard now in float (implementation review 2). | sections 1, 3 |
