@@ -1,0 +1,21 @@
+line,stated,got,status,message
+101,api_redirection;different_estimand;implementation_gap;invalid_declaration,invalid_declaration,pass,"method 'tmle' cannot estimate ConditionalContrast: TMLE estimates a finite-dimensional parameter, and with model=None this estimand is the conditional effect given the modifiers, a function that is not pathwise differentiable. Declare model"
+105,api_redirection;implementation_gap;invalid_declaration,invalid_declaration,pass,"reduced_crossfit='foldwise' leaves two folds out at a time -- the fold being predicted and the fold being trained on -- so it needs at least three; got n_folds=2. Pass n_folds=3 or more, or reduced_crossfit='pooled' (R drtmle's cvFolds cons"
+107,implementation_gap;invalid_declaration,implementation_gap,pass,"This option's curve is not the normalised weight times a curve at the tilted law (fold-normalised weights, a median or mean over splits, or a projection), so the two-phase augmentation cannot be read off it. X7 in docs/roadmap.md tracks thi"
+120,invalid_declaration,invalid_declaration,pass,"LearnedRule(loss='ep') needs modifiers=, a cleverly.bases.Modifiers that declares the columns the EP curve and the rule read, with a domain for each continuous column and the levels of each categorical one; got None. Pass modifiers=Modifier"
+133,api_redirection,api_redirection,pass,"the baseline estimators (sequential g-computation, sequential IPW and the parametric g-formula) do not apply ratio_trim=. The trim follows lmtp's rule for the per-node density ratios of a targeted fit. Omit ratio_trim=, or trim the ratios o"
+134,invalid_declaration,invalid_declaration,pass,"the sequential g-computation and IPW estimators fit no fluctuation, so they have no logistic shrink, iteration limit or score tolerance. LTMLE takes step_bound=, so pass the setting there."
+136,api_redirection,invalid_declaration,check,"the blip feature 'L2' of node 1 reads a covariate measured at node 2, after the treatment it modifies"
+138,invalid_declaration,invalid_declaration,pass,"the blip feature 'nope' of node 1 is not a column of the data; the columns are ['W1', 'W2', 'L2', 'A1', 'A2']"
+139,api_redirection,api_redirection,pass,"ParametricGFormula fits in sample. Its interval is the stacked estimating equation of in-sample parametric fits. With a data-adaptive learner neither baseline has a root-n result, in sample or cross-fitted, and cross-fitting does not remove"
+140,api_redirection,api_redirection,pass,"the baseline estimators (sequential g-computation, sequential IPW and the parametric g-formula) do not apply ratio_trim=. The trim follows lmtp's rule for the per-node density ratios of a targeted fit. Omit ratio_trim=, or trim the ratios o"
+141,invalid_declaration,invalid_declaration,pass,"covariate_learner= is not a GLM, and 'L2' is Gaussian. The forward draw of a Gaussian column needs the residual variance of the fit, and a learner other than a GLM gives only an in-sample residual that understates it. Leave covariate_learne"
+158,inference_gap,inference_gap,pass,"adjustment='max_t' reads the joint law of the rows from their influence curves, and with weights_estimated=True the curves omit the term of the weight estimation, so the correlation misses a component of that law. Pass known weights, or adj"
+174,implementation_gap,other:TypeError,check,TMLE.__init__() got an unexpected keyword argument 'replicates'
+285,api_redirection,other:TypeError,check,TMLE.fit() got an unexpected keyword argument 'baseline'
+319,implementation_gap,no refusal,check,DoseResponseResult
+340,implementation_gap,no refusal,check,TMLEResult
+874,implementation_gap,no refusal,check,LongitudinalResult
+1128,implementation_gap,no refusal,check,PlannedRefits
+1151,different_estimand,different_estimand,pass,"the logistic-estimation term of R ctmle's calc_varIC is defined for a binary treatment whose propensity is fitted once on all rows without weights, missing outcomes or an intermediate variable. This fit used strategy='lasso', which fits an "
+1163,api_redirection,api_redirection,pass,"the validation battery owns ['score_equations'] and runs each one argument-free, so assess() cannot apply arguments to them. Call result.diagnostics.score_equations(...) for one answer, or result.diagnostics.run_all(arguments=...) for the d"

@@ -1,0 +1,96 @@
+== default (2 arms, 1 cause, K=5): 15 keys; cols=['W1', 'W2', 'A', 'time', 'event'] ==
+  arm0: max|gap|/se=1.80 (at (np.int64(1), np.int64(0)): truth=0.254889 mc=0.254335) max|gap|=5.5e-04
+  arm1: max|gap|/se=0.93 (at (np.int64(1), np.int64(0)): truth=0.175736 mc=0.175484) max|gap|=2.7e-04
+  contrast identity max err=0.0e+00
+== 3 arms, 2 causes, K=4: 40 keys; cols=['W1', 'W2', 'A', 'time', 'event'] ==
+  arm0: max|gap|/se=0.98 (at (np.int64(1), np.int64(0)): truth=0.122956 mc=0.123185) max|gap|=2.7e-04
+  arm1: max|gap|/se=1.73 (at (np.int64(1), np.int64(0)): truth=0.118343 mc=0.118739) max|gap|=4.0e-04
+  arm2: max|gap|/se=0.78 (at (np.int64(2), np.int64(1)): truth=0.103028 mc=0.102860) max|gap|=1.7e-04
+  contrast identity max err=0.0e+00
+  sum over causes == one-cause risk: max err=1.1e-16
+== wide, time_varying, 2 causes, K=5: 30 keys; cols=['W1', 'W2', 'A', 'C1', 'R1', 'D1', 'L2', 'C2', 'R2', 'D2', 'L3', 'C3', 'R3', 'D3', 'L4', 'C4', 'R4', 'D4', 'L5', 'C5', 'R5', 'D5'] ==
+  arm0: max|gap|/se=1.70 (at (np.int64(0), np.int64(0)): truth=0.063887 mc=0.064181) max|gap|=4.4e-04
+  arm1: max|gap|/se=1.69 (at (np.int64(2), np.int64(0)): truth=0.196664 mc=0.197140) max|gap|=4.8e-04
+  contrast identity max err=0.0e+00
+  sum over causes == one-cause risk: max err=2.2e-16
+== wide, time_varying, 3 arms, hazard_scale {3:0.3, 5:0.6}: 25 keys; cols=['W1', 'W2', 'A', 'C1', 'Y1', 'L2', 'C2', 'Y2', 'L3', 'C3', 'Y3', 'L4', 'C4', 'Y4', 'L5', 'C5', 'Y5'] ==
+  arm0: max|gap|/se=1.25 (at (np.int64(1), np.int64(0)): truth=0.283203 mc=0.283600) max|gap|=4.0e-04
+  arm1: max|gap|/se=2.30 (at (np.int64(1), np.int64(0)): truth=0.192052 mc=0.191412) max|gap|=6.4e-04
+  arm2: max|gap|/se=0.82 (at (np.int64(4), np.int64(0)): truth=0.453481 mc=0.453770) max|gap|=2.9e-04
+  contrast identity max err=0.0e+00
+== long, hazard_scale {2:0.5}, 2 causes: 30 keys; cols=['W1', 'W2', 'A', 'time', 'event'] ==
+  arm0: max|gap|/se=1.29 (at (np.int64(4), np.int64(0)): truth=0.252353 mc=0.251958) max|gap|=3.9e-04
+  arm1: max|gap|/se=0.94 (at (np.int64(4), np.int64(1)): truth=0.125956 mc=0.126177) max|gap|=2.2e-04
+  contrast identity max err=0.0e+00
+  sum over causes == one-cause risk: max err=5.6e-17
+== K=8: 24 keys; cols=['W1', 'W2', 'A', 'time', 'event'] ==
+  arm0: max|gap|/se=1.45 (at (np.int64(1), np.int64(0)): truth=0.254889 mc=0.254444) max|gap|=4.5e-04
+  arm1: max|gap|/se=1.66 (at (np.int64(1), np.int64(0)): truth=0.175736 mc=0.176182) max|gap|=4.5e-04
+  contrast identity max err=0.0e+00
+== continuous K=4 default grid: 12 keys; cols=['W1', 'W2', 'A', 'time', 'event'] ==
+  arm0: max|gap|/se=1.06 (at (np.int64(0), np.int64(0)): truth=0.143041 mc=0.142778) max|gap|=2.7e-04
+  arm1: max|gap|/se=1.65 (at (np.int64(1), np.int64(0)): truth=0.178489 mc=0.178935) max|gap|=4.5e-04
+  contrast identity max err=0.0e+00
+== continuous K=5 default grid: 15 keys; cols=['W1', 'W2', 'A', 'time', 'event'] ==
+  arm0: max|gap|/se=1.45 (at (np.int64(4), np.int64(0)): truth=0.531476 mc=0.531987) max|gap|=5.1e-04
+  arm1: max|gap|/se=0.92 (at (np.int64(3), np.int64(0)): truth=0.323600 mc=0.323296) max|gap|=3.0e-04
+  contrast identity max err=0.0e+00
+== continuous custom grid: 9 keys; cols=['W1', 'W2', 'A', 'time', 'event'] ==
+  arm0: max|gap|/se=0.82 (at (np.int64(1), np.int64(0)): truth=0.348668 mc=0.348391) max|gap|=2.8e-04
+  arm1: max|gap|/se=1.56 (at (np.int64(2), np.int64(0)): truth=0.431078 mc=0.431626) max|gap|=5.5e-04
+  contrast identity max err=0.0e+00
+== continuous 3 arms: 20 keys; cols=['W1', 'W2', 'A', 'time', 'event'] ==
+  arm0: max|gap|/se=1.81 (at (np.int64(0), np.int64(0)): truth=0.143041 mc=0.142594) max|gap|=4.5e-04
+  arm1: max|gap|/se=2.58 (at (np.int64(0), np.int64(0)): truth=0.093885 mc=0.094419) max|gap|=5.3e-04
+  arm2: max|gap|/se=1.27 (at (np.int64(3), np.int64(0)): truth=0.525346 mc=0.524897) max|gap|=4.5e-04
+  contrast identity max err=0.0e+00
+== end_of_study 2 arms: 3 keys; cols=['W1', 'W2', 'A', 'C1', 'C2', 'C3', 'Y'] ==
+  arm0: max|gap|/se=0.95 (at (np.int64(0), np.int64(0)): truth=0.438905 mc=0.438572) max|gap|=3.3e-04
+  arm1: max|gap|/se=0.83 (at (np.int64(0), np.int64(0)): truth=0.581549 mc=0.581839) max|gap|=2.9e-04
+  contrast identity max err=0.0e+00
+== end_of_study 3 arms: 5 keys; cols=['W1', 'W2', 'A', 'C1', 'C2', 'C3', 'C4', 'C5', 'Y'] ==
+  arm0: max|gap|/se=0.44 (at (np.int64(0), np.int64(0)): truth=0.438905 mc=0.438750) max|gap|=1.5e-04
+  arm1: max|gap|/se=0.58 (at (np.int64(0), np.int64(0)): truth=0.581549 mc=0.581345) max|gap|=2.0e-04
+  arm2: max|gap|/se=0.49 (at (np.int64(0), np.int64(0)): truth=0.502456 mc=0.502628) max|gap|=1.7e-04
+  contrast identity max err=0.0e+00
+== dose: point_survival_truth (truth dict is empty on a dose draw) ==
+  truth dict empty: True
+  dose static 0: max|gap|/se=1.55 (at (np.int64(3), np.int64(0)): truth=0.467339 mc=0.466791) max|gap|=5.5e-04
+  dose static 0, 2 causes, tv: max|gap|/se=1.79 (at (np.int64(4), np.int64(0)): truth=0.306505 mc=0.305922) max|gap|=5.8e-04
+  dose static 3: max|gap|/se=1.25 (at (np.int64(3), np.int64(0)): truth=0.363762 mc=0.364187) max|gap|=4.3e-04
+  dose static 3, 2 causes, tv: max|gap|/se=2.10 (at (np.int64(2), np.int64(1)): truth=0.127078 mc=0.127573) max|gap|=5.7e-04
+  dose static 5: max|gap|/se=0.91 (at (np.int64(4), np.int64(0)): truth=0.373978 mc=0.374288) max|gap|=3.1e-04
+  dose static 5, 2 causes, tv: max|gap|/se=3.40 (at (np.int64(1), np.int64(1)): truth=0.055310 mc=0.054763) max|gap|=5.8e-04
+  dose natural-course policy: max|gap|/se=1.26 (at (np.int64(0), np.int64(0)): truth=0.101149 mc=0.101419) max|gap|=2.7e-04
+  dose rule, continuous: max|gap|/se=0.90 (at (np.int64(1), np.int64(0)): truth=0.182040 mc=0.182285) max|gap|=2.4e-04
+  dose stochastic, end_of_study: max|gap|/se=1.81 (at (np.int64(0), np.int64(0)): truth=0.589656 mc=0.589028) max|gap|=6.3e-04
+== weight tilt ==
+  weight 1+w2+2w1, arm1, 2 causes: max|gap|/se=2.13 (at (np.int64(1), np.int64(1)): truth=0.064076 mc=0.064446) max|gap|=3.7e-04
+  weight, 3 arms eos arm0: max|gap|/se=0.07 (at (np.int64(0), np.int64(0)): truth=0.445875 mc=0.445900) max|gap|=2.6e-05
+== law check (observed data, n=1e6) ==
+  law default long: 13 cells, max |z|=1.52 at P(t=3,e=0)
+  law 3 arms 2 causes K=4: 15 cells, max |z|=1.46 at P(t=2,e=2)
+  law discrete grid (0.2,0.9,1.7,4): 11 cells, max |z|=1.52 at P(t=1.7,e=0)
+  law continuous K=4 (own sim on default grid 0.5,1,2,3): 8 cells, max |z|=1.08 at P(T<=2.5,ev1)
+  law continuous K=3 custom grid: 8 cells, max |z|=1.08 at P(T<=2.5,ev1)
+  law wide tv 2 causes: 19 columns, max |z|=2.36 at L2; C1 all ones: True
+  law wide tv 3 arms hazard_scale: 14 columns, max |z|=2.15 at L2; C1 all ones: True
+  law wide end_of_study: 4 columns, max |z|=0.94 at Y; C1 all ones: n/a (eos)
+== cluster_size: per-row law and truth unchanged ==
+  truth identical: True; cols=['W1', 'W2', 'A', 'id', 'time', 'event']
+  mean W1=0.4980 expected 0.5000 cluster-z=-0.62; constant W within cluster: True
+  mean W2=1.4874 expected 1.5000 cluster-z=-1.78; constant W within cluster: True
+  mean A=0.4867 expected 0.4875 cluster-z=-0.96; constant W within cluster: -
+== route (c): cell-stratified Aalen-Johansen on generator long data, standardised ==
+  AJ arm0 {}: max|AJ - truth|=5.9e-04 max|gap|/approx-se=0.92 (approx se = 1.3*sqrt(F(1-F)/n_arm))
+  AJ arm1 {}: max|AJ - truth|=7.4e-04 max|gap|/approx-se=1.19 (approx se = 1.3*sqrt(F(1-F)/n_arm))
+  AJ arm0 {'arms': 3, 'causes': 2, 'n_times': 4}: max|AJ - truth|=1.3e-03 max|gap|/approx-se=2.14 (approx se = 1.3*sqrt(F(1-F)/n_arm))
+  AJ arm1 {'arms': 3, 'causes': 2, 'n_times': 4}: max|AJ - truth|=1.0e-03 max|gap|/approx-se=1.59 (approx se = 1.3*sqrt(F(1-F)/n_arm))
+  AJ arm2 {'arms': 3, 'causes': 2, 'n_times': 4}: max|AJ - truth|=8.3e-04 max|gap|/approx-se=1.22 (approx se = 1.3*sqrt(F(1-F)/n_arm))
+== doc example ==
+  risk_regimen[arm1 @ t=3] (doc 0.2596): 0.2596
+== edge: grid length vs n_times ==
+  {'continuous_event_time': True, 'grid': (0.5, 1.0, 2.0)}: ValueError: operands could not be broadcast together with shapes (5,) (3,) (5,) 
+  {'grid': (1.0, 2.0, 3.0)}: IndexError: tuple index out of range
+  {'grid': (1.0, 2.0, 3.0, 4.0, 5.0, 6.0)}: ok, 15 keys, max time=6.0
+WORST |gap|/se over MC truth comparisons: 3.40

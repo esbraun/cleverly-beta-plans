@@ -1,0 +1,193 @@
+== horizons=(1.5, 3.0) restricted=(3.0,) death_prevented=False: 25 keys; key sets equal (truth vs own GH): True ==
+  ate_regimen[offered vs not offered, death @ t=1.5]: truth=-0.0526465 mc=-0.0527063 gap/se=+0.24 |truth-GH|=1.4e-17
+  ate_regimen[offered vs not offered, death @ t=3]: truth=-0.0585723 mc=-0.0588648 gap/se=+0.97 |truth-GH|=8.3e-17
+  ate_regimen[offered vs not offered, readmission @ t=1.5]: truth=-0.1568733 mc=-0.1567270 gap/se=-0.53 |truth-GH|=5.6e-17
+  ate_regimen[offered vs not offered, readmission @ t=3]: truth=-0.2125047 mc=-0.2124197 gap/se=-0.26 |truth-GH|=2.2e-16
+  cif_regimen[not offered, death @ t=1.5]: truth=0.1739546 mc=0.1738510 gap/se=+0.55 |truth-GH|=2.8e-17
+  cif_regimen[not offered, death @ t=3]: truth=0.2711571 mc=0.2712025 gap/se=-0.20 |truth-GH|=0.0e+00
+  cif_regimen[not offered, readmission @ t=1.5]: truth=0.2781814 mc=0.2781072 gap/se=+0.33 |truth-GH|=0.0e+00
+  cif_regimen[not offered, readmission @ t=3]: truth=0.4250895 mc=0.4251365 gap/se=-0.19 |truth-GH|=1.7e-16
+  cif_regimen[offered, death @ t=1.5]: truth=0.1213081 mc=0.1211447 gap/se=+1.00 |truth-GH|=4.2e-17
+  cif_regimen[offered, death @ t=3]: truth=0.2125848 mc=0.2123377 gap/se=+1.21 |truth-GH|=8.3e-17
+  cif_regimen[offered, readmission @ t=1.5]: truth=0.1213081 mc=0.1213802 gap/se=-0.44 |truth-GH|=4.2e-17
+  cif_regimen[offered, readmission @ t=3]: truth=0.2125848 mc=0.2127168 gap/se=-0.64 |truth-GH|=5.6e-17
+  rmst_regimen[not offered @ t=3]: truth=1.7460719 mc=1.7464945 gap/se=-0.78 |truth-GH|=4.4e-16
+  rmst_regimen[offered @ t=3]: truth=2.3020905 mc=2.3023085 gap/se=-0.44 |truth-GH|=4.4e-16
+  rmst_regimen[offered vs not offered @ t=3]: truth=0.5560186 mc=0.5558140 gap/se=+0.28 |truth-GH|=0.0e+00
+  rmtl_regimen[not offered, death @ t=3]: truth=0.4839514 mc=0.4836792 gap/se=+0.60 |truth-GH|=1.7e-16
+  rmtl_regimen[not offered, readmission @ t=3]: truth=0.7699767 mc=0.7698263 gap/se=+0.29 |truth-GH|=1.1e-16
+  rmtl_regimen[offered vs not offered, death @ t=3]: truth=-0.1349967 mc=-0.1351956 gap/se=+0.33 |truth-GH|=0.0e+00
+  rmtl_regimen[offered vs not offered, readmission @ t=3]: truth=-0.4210219 mc=-0.4206184 gap/se=-0.62 |truth-GH|=0.0e+00
+  rmtl_regimen[offered, death @ t=3]: truth=0.3489547 mc=0.3484836 gap/se=+1.21 |truth-GH|=1.7e-16
+  rmtl_regimen[offered, readmission @ t=3]: truth=0.3489547 mc=0.3492080 gap/se=-0.65 |truth-GH|=1.1e-16
+  rr_regimen[offered vs not offered, death @ t=1.5]: truth=0.6973549 mc=0.6968309 gap/se=+0.43 |truth-GH|=1.1e-16
+  rr_regimen[offered vs not offered, death @ t=3]: truth=0.7839912 mc=0.7829491 gap/se=+1.05 |truth-GH|=3.3e-16
+  rr_regimen[offered vs not offered, readmission @ t=1.5]: truth=0.4360754 mc=0.4364512 gap/se=-0.55 |truth-GH|=1.7e-16
+  rr_regimen[offered vs not offered, readmission @ t=3]: truth=0.5000943 mc=0.5003493 gap/se=-0.45 |truth-GH|=3.3e-16
+  identity rmst + sum rmtl = tau [offered, 3]: err=0.0e+00
+  identity rmst + sum rmtl = tau [not offered, 3]: err=0.0e+00
+== horizons=(0.25, 1.0, 2.0, 6.0, 12.0) restricted=(1.0, 6.0, 12.0) death_prevented=False: 67 keys; key sets equal (truth vs own GH): True ==
+  ate_regimen[offered vs not offered, death @ t=0.25]: truth=-0.0138085 mc=-0.0136215 gap/se=-1.56 |truth-GH|=2.4e-17
+  ate_regimen[offered vs not offered, death @ t=12]: truth=0.0498273 mc=0.0496433 gap/se=+0.53 |truth-GH|=0.0e+00
+  ate_regimen[offered vs not offered, death @ t=1]: truth=-0.0421906 mc=-0.0420720 gap/se=-0.55 |truth-GH|=0.0e+00
+  ate_regimen[offered vs not offered, death @ t=2]: truth=-0.0581164 mc=-0.0583247 gap/se=+0.76 |truth-GH|=5.6e-17
+  ate_regimen[offered vs not offered, death @ t=6]: truth=-0.0232384 mc=-0.0236632 gap/se=+1.26 |truth-GH|=0.0e+00
+  ate_regimen[offered vs not offered, readmission @ t=0.25]: truth=-0.0371323 mc=-0.0369483 gap/se=-1.31 |truth-GH|=2.1e-17
+  ate_regimen[offered vs not offered, readmission @ t=12]: truth=-0.1531537 mc=-0.1529925 gap/se=-0.46 |truth-GH|=0.0e+00
+  ate_regimen[offered vs not offered, readmission @ t=1]: truth=-0.1199748 mc=-0.1199460 gap/se=-0.12 |truth-GH|=0.0e+00
+  ate_regimen[offered vs not offered, readmission @ t=2]: truth=-0.1830237 mc=-0.1827088 gap/se=-1.06 |truth-GH|=8.3e-17
+  ate_regimen[offered vs not offered, readmission @ t=6]: truth=-0.2139679 mc=-0.2139837 gap/se=+0.05 |truth-GH|=5.6e-17
+  cif_regimen[not offered, death @ t=0.25]: truth=0.0365136 mc=0.0363390 gap/se=+1.87 |truth-GH|=2.1e-17
+  cif_regimen[not offered, death @ t=12]: truth=0.3934886 mc=0.3936010 gap/se=-0.46 |truth-GH|=0.0e+00
+  cif_regimen[not offered, death @ t=1]: truth=0.1268482 mc=0.1266472 gap/se=+1.21 |truth-GH|=2.8e-17
+  cif_regimen[not offered, death @ t=2]: truth=0.2127608 mc=0.2127325 gap/se=+0.14 |truth-GH|=8.3e-17
+  cif_regimen[not offered, death @ t=6]: truth=0.3568155 mc=0.3570182 gap/se=-0.85 |truth-GH|=1.1e-16
+  cif_regimen[not offered, readmission @ t=0.25]: truth=0.0598374 mc=0.0597500 gap/se=+0.74 |truth-GH|=2.1e-17
+  cif_regimen[not offered, readmission @ t=12]: truth=0.5964696 mc=0.5963425 gap/se=+0.52 |truth-GH|=0.0e+00
+  cif_regimen[not offered, readmission @ t=1]: truth=0.2046324 mc=0.2047000 gap/se=-0.33 |truth-GH|=2.8e-17
+  cif_regimen[not offered, readmission @ t=2]: truth=0.3376681 mc=0.3374713 gap/se=+0.83 |truth-GH|=1.1e-16
+  cif_regimen[not offered, readmission @ t=6]: truth=0.5475450 mc=0.5475245 gap/se=+0.08 |truth-GH|=1.1e-16
+  cif_regimen[offered, death @ t=0.25]: truth=0.0227051 mc=0.0227175 gap/se=-0.17 |truth-GH|=3.5e-18
+  cif_regimen[offered, death @ t=12]: truth=0.4433159 mc=0.4432443 gap/se=+0.29 |truth-GH|=0.0e+00
+  cif_regimen[offered, death @ t=1]: truth=0.0846577 mc=0.0845753 gap/se=+0.59 |truth-GH|=2.8e-17
+  cif_regimen[offered, death @ t=2]: truth=0.1546444 mc=0.1544078 gap/se=+1.31 |truth-GH|=2.8e-17
+  cif_regimen[offered, death @ t=6]: truth=0.3335771 mc=0.3333550 gap/se=+0.94 |truth-GH|=1.1e-16
+  cif_regimen[offered, readmission @ t=0.25]: truth=0.0227051 mc=0.0228017 gap/se=-1.29 |truth-GH|=3.5e-18
+  cif_regimen[offered, readmission @ t=12]: truth=0.4433159 mc=0.4433500 gap/se=-0.14 |truth-GH|=0.0e+00
+  cif_regimen[offered, readmission @ t=1]: truth=0.0846577 mc=0.0847540 gap/se=-0.69 |truth-GH|=2.8e-17
+  cif_regimen[offered, readmission @ t=2]: truth=0.1546444 mc=0.1547625 gap/se=-0.65 |truth-GH|=2.8e-17
+  cif_regimen[offered, readmission @ t=6]: truth=0.3335771 mc=0.3335407 gap/se=+0.15 |truth-GH|=5.6e-17
+  rmst_regimen[not offered @ t=12]: truth=2.5119811 mc=2.5116885 gap/se=+0.24 |truth-GH|=1.8e-15
+  rmst_regimen[not offered @ t=1]: truth=0.8227073 mc=0.8228390 gap/se=-0.88 |truth-GH|=0.0e+00
+  rmst_regimen[not offered @ t=6]: truth=2.2851507 mc=2.2850245 gap/se=+0.13 |truth-GH|=1.3e-15
+  rmst_regimen[offered @ t=12]: truth=4.8508734 mc=4.8521528 gap/se=-0.66 |truth-GH|=8.9e-16
+  rmst_regimen[offered @ t=1]: truth=0.9126482 mc=0.9126590 gap/se=-0.10 |truth-GH|=1.1e-16
+  rmst_regimen[offered @ t=6]: truth=3.6300147 mc=3.6306535 gap/se=-0.59 |truth-GH|=4.4e-16
+  rmst_regimen[offered vs not offered @ t=12]: truth=2.3388923 mc=2.3404643 gap/se=-0.68 |truth-GH|=8.9e-16
+  rmst_regimen[offered vs not offered @ t=1]: truth=0.0899409 mc=0.0898199 gap/se=+0.64 |truth-GH|=1.1e-16
+  rmst_regimen[offered vs not offered @ t=6]: truth=1.3448639 mc=1.3456289 gap/se=-0.53 |truth-GH|=8.9e-16
+  rmtl_regimen[not offered, death @ t=12]: truth=3.7386527 mc=3.7395754 gap/se=-0.38 |truth-GH|=4.4e-16
+  rmtl_regimen[not offered, death @ t=1]: truth=0.0675531 mc=0.0674190 gap/se=+1.31 |truth-GH|=1.4e-17
+  rmtl_regimen[not offered, death @ t=6]: truth=1.4497907 mc=1.4499080 gap/se=-0.11 |truth-GH|=4.4e-16
+  rmtl_regimen[not offered, readmission @ t=12]: truth=5.7493662 mc=5.7487361 gap/se=+0.25 |truth-GH|=8.9e-16
+  rmtl_regimen[not offered, readmission @ t=1]: truth=0.1097396 mc=0.1097420 gap/se=-0.02 |truth-GH|=1.4e-17
+  rmtl_regimen[not offered, readmission @ t=6]: truth=2.2650586 mc=2.2650675 gap/se=-0.01 |truth-GH|=4.4e-16
+  rmtl_regimen[offered vs not offered, death @ t=12]: truth=-0.1640894 mc=-0.1668037 gap/se=+0.82 |truth-GH|=0.0e+00
+  rmtl_regimen[offered vs not offered, death @ t=1]: truth=-0.0238772 mc=-0.0238072 gap/se=-0.53 |truth-GH|=6.9e-18
+  rmtl_regimen[offered vs not offered, death @ t=6]: truth=-0.2647980 mc=-0.2660282 gap/se=+0.85 |truth-GH|=2.2e-16
+  rmtl_regimen[offered vs not offered, readmission @ t=12]: truth=-2.1748029 mc=-2.1736606 gap/se=-0.34 |truth-GH|=0.0e+00
+  rmtl_regimen[offered vs not offered, readmission @ t=1]: truth=-0.0660637 mc=-0.0660127 gap/se=-0.34 |truth-GH|=2.8e-17
+  rmtl_regimen[offered vs not offered, readmission @ t=6]: truth=-1.0800659 mc=-1.0796007 gap/se=-0.31 |truth-GH|=2.2e-16
+  rmtl_regimen[offered, death @ t=12]: truth=3.5745633 mc=3.5727717 gap/se=+0.80 |truth-GH|=4.4e-16
+  rmtl_regimen[offered, death @ t=1]: truth=0.0436759 mc=0.0436117 gap/se=+0.77 |truth-GH|=6.9e-18
+  rmtl_regimen[offered, death @ t=6]: truth=1.1849927 mc=1.1838798 gap/se=+1.15 |truth-GH|=2.2e-16
+  rmtl_regimen[offered, readmission @ t=12]: truth=3.5745633 mc=3.5750755 gap/se=-0.23 |truth-GH|=8.9e-16
+  rmtl_regimen[offered, readmission @ t=1]: truth=0.0436759 mc=0.0437293 gap/se=-0.64 |truth-GH|=1.4e-17
+  rmtl_regimen[offered, readmission @ t=6]: truth=1.1849927 mc=1.1854667 gap/se=-0.49 |truth-GH|=2.2e-16
+  rr_regimen[offered vs not offered, death @ t=0.25]: truth=0.6218257 mc=0.6251548 gap/se=-1.28 |truth-GH|=4.4e-16
+  rr_regimen[offered vs not offered, death @ t=12]: truth=1.1266295 mc=1.1261258 gap/se=+0.53 |truth-GH|=0.0e+00
+  rr_regimen[offered vs not offered, death @ t=1]: truth=0.6673933 mc=0.6678017 gap/se=-0.29 |truth-GH|=0.0e+00
+  rr_regimen[offered vs not offered, death @ t=2]: truth=0.7268464 mc=0.7258306 gap/se=+0.92 |truth-GH|=2.2e-16
+  rr_regimen[offered vs not offered, death @ t=6]: truth=0.9348728 mc=0.9337198 gap/se=+1.27 |truth-GH|=0.0e+00
+  rr_regimen[offered vs not offered, readmission @ t=0.25]: truth=0.3794470 mc=0.3816192 gap/se=-1.49 |truth-GH|=1.7e-16
+  rr_regimen[offered vs not offered, readmission @ t=12]: truth=0.7432330 mc=0.7434486 gap/se=-0.42 |truth-GH|=0.0e+00
+  rr_regimen[offered vs not offered, readmission @ t=1]: truth=0.4137060 mc=0.4140401 gap/se=-0.42 |truth-GH|=5.6e-17
+  rr_regimen[offered vs not offered, readmission @ t=2]: truth=0.4579776 mc=0.4585946 gap/se=-0.99 |truth-GH|=1.1e-16
+  rr_regimen[offered vs not offered, readmission @ t=6]: truth=0.6092232 mc=0.6091796 gap/se=+0.09 |truth-GH|=0.0e+00
+  identity rmst + sum rmtl = tau [offered, 1]: err=0.0e+00
+  identity rmst + sum rmtl = tau [not offered, 1]: err=0.0e+00
+  identity rmst + sum rmtl = tau [offered, 6]: err=0.0e+00
+  identity rmst + sum rmtl = tau [not offered, 6]: err=0.0e+00
+  identity rmst + sum rmtl = tau [offered, 12]: err=0.0e+00
+  identity rmst + sum rmtl = tau [not offered, 12]: err=0.0e+00
+== horizons=(0.01, 30.0) restricted=(0.01, 30.0) death_prevented=False: 34 keys; key sets equal (truth vs own GH): True ==
+  ate_regimen[offered vs not offered, death @ t=0.01]: truth=-0.0006013 mc=-0.0005858 gap/se=-0.63 |truth-GH|=3.3e-18
+  ate_regimen[offered vs not offered, death @ t=30]: truth=0.0996213 mc=0.0994818 gap/se=+0.40 |truth-GH|=0.0e+00
+  ate_regimen[offered vs not offered, readmission @ t=0.01]: truth=-0.0015935 mc=-0.0015670 gap/se=-0.91 |truth-GH|=0.0e+00
+  ate_regimen[offered vs not offered, readmission @ t=30]: truth=-0.1044321 mc=-0.1042495 gap/se=-0.52 |truth-GH|=5.6e-17
+  cif_regimen[not offered, death @ t=0.01]: truth=0.0015305 mc=0.0015035 gap/se=+1.40 |truth-GH|=2.2e-18
+  cif_regimen[not offered, death @ t=30]: truth=0.3979662 mc=0.3980820 gap/se=-0.47 |truth-GH|=5.6e-17
+  cif_regimen[not offered, readmission @ t=0.01]: truth=0.0025228 mc=0.0024930 gap/se=+1.19 |truth-GH|=5.2e-18
+  cif_regimen[not offered, readmission @ t=30]: truth=0.6020196 mc=0.6019050 gap/se=+0.47 |truth-GH|=1.1e-16
+  cif_regimen[offered, death @ t=0.01]: truth=0.0009293 mc=0.0009177 gap/se=+0.76 |truth-GH|=5.4e-18
+  cif_regimen[offered, death @ t=30]: truth=0.4975875 mc=0.4975638 gap/se=+0.10 |truth-GH|=5.6e-17
+  cif_regimen[offered, readmission @ t=0.01]: truth=0.0009293 mc=0.0009260 gap/se=+0.21 |truth-GH|=5.3e-18
+  cif_regimen[offered, readmission @ t=30]: truth=0.4975875 mc=0.4976555 gap/se=-0.27 |truth-GH|=5.6e-17
+  rmst_regimen[not offered @ t=0.01]: truth=0.0099797 mc=0.0099801 gap/se=-1.94 |truth-GH|=2.6e-17
+  rmst_regimen[not offered @ t=30]: truth=2.5391701 mc=2.5387849 gap/se=+0.30 |truth-GH|=4.9e-15
+  rmst_regimen[offered @ t=0.01]: truth=0.0099907 mc=0.0099907 gap/se=-0.30 |truth-GH|=8.7e-17
+  rmst_regimen[offered @ t=30]: truth=5.4658764 mc=5.4676228 gap/se=-0.64 |truth-GH|=8.9e-15
+  rmst_regimen[offered vs not offered @ t=0.01]: truth=0.0000110 mc=0.0000107 gap/se=+1.43 |truth-GH|=6.1e-17
+  rmst_regimen[offered vs not offered @ t=30]: truth=2.9267062 mc=2.9288380 gap/se=-0.71 |truth-GH|=4.0e-15
+  rmtl_regimen[not offered, death @ t=0.01]: truth=0.0000077 mc=0.0000074 gap/se=+2.37 |truth-GH|=5.7e-18
+  rmtl_regimen[not offered, death @ t=30]: truth=10.8898967 mc=10.8929103 gap/se=-0.45 |truth-GH|=1.8e-15
+  rmtl_regimen[not offered, readmission @ t=0.01]: truth=0.0000126 mc=0.0000125 gap/se=+0.63 |truth-GH|=2.0e-17
+  rmtl_regimen[not offered, readmission @ t=30]: truth=16.5709332 mc=16.5683049 gap/se=+0.39 |truth-GH|=0.0e+00
+  rmtl_regimen[offered vs not offered, death @ t=0.01]: truth=-0.0000030 mc=-0.0000028 gap/se=-1.43 |truth-GH|=3.8e-17
+  rmtl_regimen[offered vs not offered, death @ t=30]: truth=1.3771651 mc=1.3710975 gap/se=+0.65 |truth-GH|=1.8e-15
+  rmtl_regimen[offered vs not offered, readmission @ t=0.01]: truth=-0.0000080 mc=-0.0000079 gap/se=-0.68 |truth-GH|=2.3e-17
+  rmtl_regimen[offered vs not offered, readmission @ t=30]: truth=-4.3038714 mc=-4.2999355 gap/se=-0.42 |truth-GH|=3.6e-15
+  rmtl_regimen[offered, death @ t=0.01]: truth=0.0000046 mc=0.0000046 gap/se=+0.69 |truth-GH|=4.4e-17
+  rmtl_regimen[offered, death @ t=30]: truth=12.2670618 mc=12.2640077 gap/se=+0.48 |truth-GH|=3.6e-15
+  rmtl_regimen[offered, readmission @ t=0.01]: truth=0.0000046 mc=0.0000047 gap/se=-0.26 |truth-GH|=4.4e-17
+  rmtl_regimen[offered, readmission @ t=30]: truth=12.2670618 mc=12.2683694 gap/se=-0.20 |truth-GH|=3.6e-15
+  rr_regimen[offered vs not offered, death @ t=0.01]: truth=0.6071431 mc=0.6104090 gap/se=-0.26 |truth-GH|=2.7e-15
+  rr_regimen[offered vs not offered, death @ t=30]: truth=1.2503259 mc=1.2499027 gap/se=+0.43 |truth-GH|=0.0e+00
+  rr_regimen[offered vs not offered, readmission @ t=0.01]: truth=0.3683433 mc=0.3714400 gap/se=-0.43 |truth-GH|=1.4e-15
+  rr_regimen[offered vs not offered, readmission @ t=30]: truth=0.8265304 mc=0.8268007 gap/se=-0.51 |truth-GH|=0.0e+00
+  identity rmst + sum rmtl = tau [offered, 0.01]: err=1.7e-18
+  identity rmst + sum rmtl = tau [not offered, 0.01]: err=1.7e-18
+  identity rmst + sum rmtl = tau [offered, 30]: err=0.0e+00
+  identity rmst + sum rmtl = tau [not offered, 30]: err=0.0e+00
+== horizons=(1.5, 3.0) restricted=() death_prevented=True: 8 keys; key sets equal (truth vs own GH): True ==
+  ate_regimen[offered vs not offered @ t=1.5]: truth=-0.1750360 mc=-0.1748318 gap/se=-0.72 |truth-GH|=2.8e-17
+  ate_regimen[offered vs not offered @ t=3]: truth=-0.2633994 mc=-0.2628625 gap/se=-1.64 |truth-GH|=1.1e-16
+  risk_regimen[not offered @ t=1.5]: truth=0.3029526 mc=0.3027918 gap/se=+0.70 |truth-GH|=0.0e+00
+  risk_regimen[not offered @ t=3]: truth=0.4991345 mc=0.4988548 gap/se=+1.12 |truth-GH|=1.1e-16
+  risk_regimen[offered @ t=1.5]: truth=0.1279166 mc=0.1279600 gap/se=-0.26 |truth-GH|=2.8e-17
+  risk_regimen[offered @ t=3]: truth=0.2357351 mc=0.2359922 gap/se=-1.21 |truth-GH|=2.8e-17
+  rr_regimen[offered vs not offered @ t=1.5]: truth=0.4222331 mc=0.4226007 gap/se=-0.58 |truth-GH|=5.6e-17
+  rr_regimen[offered vs not offered @ t=3]: truth=0.4722878 mc=0.4730681 gap/se=-1.60 |truth-GH|=1.7e-16
+== horizons=(0.5, 5.0, 20.0) restricted=() death_prevented=True: 12 keys; key sets equal (truth vs own GH): True ==
+  ate_regimen[offered vs not offered @ t=0.5]: truth=-0.0716741 mc=-0.0715112 gap/se=-0.85 |truth-GH|=4.2e-17
+  ate_regimen[offered vs not offered @ t=20]: truth=-0.1830497 mc=-0.1830403 gap/se=-0.04 |truth-GH|=2.2e-16
+  ate_regimen[offered vs not offered @ t=5]: truth=-0.3110881 mc=-0.3107493 gap/se=-1.01 |truth-GH|=1.7e-16
+  risk_regimen[not offered @ t=0.5]: truth=0.1168274 mc=0.1166485 gap/se=+1.11 |truth-GH|=2.8e-17
+  risk_regimen[not offered @ t=20]: truth=0.9669247 mc=0.9670005 gap/se=-0.85 |truth-GH|=2.2e-16
+  risk_regimen[not offered @ t=5]: truth=0.6657998 mc=0.6657878 gap/se=+0.05 |truth-GH|=2.2e-16
+  risk_regimen[offered @ t=0.5]: truth=0.0451533 mc=0.0451372 gap/se=+0.15 |truth-GH|=6.9e-18
+  risk_regimen[offered @ t=20]: truth=0.7838750 mc=0.7839603 gap/se=-0.41 |truth-GH|=0.0e+00
+  risk_regimen[offered @ t=5]: truth=0.3547117 mc=0.3550385 gap/se=-1.37 |truth-GH|=5.6e-17
+  rr_regimen[offered vs not offered @ t=0.5]: truth=0.3864954 mc=0.3869510 gap/se=-0.44 |truth-GH|=1.7e-16
+  rr_regimen[offered vs not offered @ t=20]: truth=0.8106888 mc=0.8107134 gap/se=-0.11 |truth-GH|=2.2e-16
+  rr_regimen[offered vs not offered @ t=5]: truth=0.5327603 mc=0.5332608 gap/se=-1.23 |truth-GH|=1.1e-16
+== make_exact_readmission: truth equals exact_readmission_truth at given horizons ==
+  equal: True
+  restricted=() -> no rmst/rmtl keys: True
+== law check (n=1e6) ==
+  mean time: z=+0.02
+  mean risk_score: z=+1.13
+  mean offered: z=-0.31
+  P(event=0|offered=0): z=+1.16
+  P(event=0|offered=1): z=-1.97
+  P(event=1|offered=0): z=-0.73
+  P(event=1|offered=1): z=+1.47
+  P(event=2|offered=0): z=-0.36
+  P(event=2|offered=1): z=+0.70
+  P(time<=0.5): z=+0.87
+  P(time<=2.0): z=+1.04
+  P(time<=6.0): z=-0.54
+== IPW/IPCW on generator data (known propensity expit(x), censoring survival exp(-0.15 t)) ==
+  ipcw cif_regimen[offered, readmission @ t=1.5]=0.12206 truth=0.12131 z=+1.47
+  ipcw cif_regimen[offered, death @ t=1.5]=0.12210 truth=0.12131 z=+1.13
+  ipcw cif_regimen[not offered, readmission @ t=1.5]=0.27740 truth=0.27818 z=-0.79
+  ipcw cif_regimen[not offered, death @ t=1.5]=0.17445 truth=0.17395 z=+0.83
+  ipcw cif_regimen[offered, readmission @ t=3]=0.21313 truth=0.21258 z=+0.78
+  ipcw cif_regimen[offered, death @ t=3]=0.21334 truth=0.21258 z=+0.80
+  ipcw cif_regimen[not offered, readmission @ t=3]=0.42357 truth=0.42509 z=-1.24
+  ipcw cif_regimen[not offered, death @ t=3]=0.27139 truth=0.27116 z=+0.31
+== docstring examples ==
+  ate readmission t=3 (doc -0.2125): -0.2125
+  rmst contrast t=3 (doc 0.556): 0.556
+  cif not offered readmission t=3 (doc 0.4251): 0.4251
+WORST |gap|/se (MC) = 2.37; max |truth - own GH| = 8.9e-15
