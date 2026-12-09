@@ -2,9 +2,12 @@
 
 ## Current state
 
-- FREEZE: keep cleverly-tmle `claude/project-thread-rnoq4v` at `a8e33bfe` until every Part 2 runner has
-  made its worktree (the regen brief checks HEAD = RUN against that branch). F5 code waits or goes
-  out as patches in plans until then.
+- FREEZE LIFTED (12-09 19:25Z): Eric chose E3 = correct and label and E4 = 0.935 per cell, 0.95 pooled
+  (`fixes/F5/d3/decisions.json`). F1 Part 2 runners G1-G10 and R0-R11 never started and are held;
+  G11 stopped after 7 h (idle checkpoint branch `claude/x151-f1-regen-few-cluster-adaptive-learners`
+  e8e10e1a, SUPERSEDED, delete at row close). One joint F1+F5 regeneration brief replaces Part 2 after
+  F5 code lands. d4 phase A (2 shards) and SL (3 shards) runners requested 19:20Z; phase B after
+  selection sets RUN_B.
 - F5 STATE (2026-12-09, latest): D3 selected none (no Kish floor passes: rule 1 rejects up to F=150,
   rule 3 fails from 120). Plan rev 5.2 (`fixes/F5/plan.md` section 6b) replaces label-only with an
   HC3-type 1/vs variance correction, t(vs-1) reference and a low label floor, chosen on a fresh run
