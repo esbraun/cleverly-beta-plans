@@ -2,22 +2,19 @@
 
 ## Current state
 
-- State: audit in progress (thread "Deliver audit row X162"). C1 promises, probes p01 to p08,
-  findings F1 to F9, coverage.md, scale.md (R0, R1, ladders) and the X136 evidence file written;
-  findings review 1 done (not clean: coverage gaps, now remediated; F9 added). Fixes for F1 and F9
-  committed on the code branch with regression tests (no PR yet). Threads cells and the tutorial
-  run remain, then findings review 2.
+- State: audit done except the threads-group scale cells. Findings F1-F9 written; findings
+  reviews 1 and 2 remediated; review 3 next. Fixes for F1, F9 and F3-F8 in cleverly-tmle #1095
+  (study moved: none). F2 owned by X136 (fix-table 9l, evidence file in rows/X136).
+- TUT: run 12-09, pass for X162 (see coverage.md); its exact-day RMST drift is the red-main item
+  owned by "Fix red main CI".
 - Pinned cleverly-tmle commit: `7f92b9e2`.
-- Branches: plans `claude/project-thread-4k0xs5`; cleverly-tmle `claude/project-thread-4k0xs5`
-  (F1 and F9 fix commits).
-- Open PRs: none.
-- Running jobs: harness R1 and threads groups for `mediation_route.py` (natural, five
-  mediators), output in scratch. Relaunch: the `ladder` command in `scale.md` resumes finished
-  cells.
-- Scratch: `/tmp/audit-X162` (harness cells, probe outputs); deleted at the end of the audit.
+- Branches: plans `claude/project-thread-4k0xs5` (#1491); cleverly-tmle `claude/project-thread-4k0xs5` (#1095).
+- Running jobs: harness threads group for `mediation_route.py` (natural, five mediators), output
+  in scratch; the `ladder` command in `scale.md` resumes finished cells.
+- Scratch: `/tmp/audit-X162`; deleted at row close.
 - Open decisions: none.
-- Next step: read R1, write `scale.md`, `coverage.md` and `rows/X136/audit-evidence-X162.md`;
-  findings review; fix F1 (blocker) and F2 goes to X136.
+- Next step: findings review 3; append threads cells to scale.md; merge #1095 then #1491 on green;
+  record fixes merged; close the row.
 
 ## Findings so far
 

@@ -113,4 +113,10 @@ alarm rule (k = 4 MC SE, coverage below 0.90), fixed before the runs. Probe outp
 
 ## TUT discharge-to-readmission
 
-See the TUT line in `progress.md` once run.
+Run on the code branch (mediation fixes only; main `7f92b9e2`):
+`pytest -q tests/unit/test_documentation_runtime.py -k discharge -m slow`. The notebook has no
+mediation step. Every semantic claim holds except the exact-day restricted-mean section: the
+exact-day readmission-free days moved in the second decimal (68.25 -> 68.28, 58.31 -> 58.32; gain
+9.94 -> 9.96; four more last-digit readings in that cell). The grid values hold (73.53, 65.78).
+Verdict: pass for X162's surface; the drift is the known red-main item from the continuous-survival
+floor change (Fix-21, tmle #1082), owned by thread "Fix red main CI", not a new finding.
