@@ -32,6 +32,10 @@ CONFIGS = {
     "F_sim_gauss_n200": (5, 200, "gaussian", False, {}, "simulated_outcome", None),
     "G_dummy_binary": (6, 1000, "binary", False, {}, "dummy_outcome",
                        "BernoulliAdjustmentOutcome(effect=0.0, adjustment_scale=0.0)"),
+    # Control for E (findings review 1 item 3): the bounded process with no covariate part, so a
+    # linear outcome learner is not misspecified for the generated mean.
+    "H_sim_bounded_cf_flat": (7, 1000, "gaussian", True, {"q_bounds": (-5.0, 5.0)}, "simulated_outcome",
+                              "BoundedAdjustmentOutcome(adjustment_scale=0.0)"),
 }
 
 
