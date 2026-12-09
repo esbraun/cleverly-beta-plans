@@ -10,7 +10,7 @@
 - Open decisions: two cards to Eric (how K is judged; how close-call cells are handled); the recommended options are what the declaration implements. If Eric picks another option, change the declaration before the primary. Eric rated F1 and F10 major, fix after audit phase (cards, 2026-12-09).
 - Scratch: /tmp/audit-X165, /tmp/x165-review, /tmp/x165-planreview, /tmp/x165-implreview, /tmp/x165-minreview, /tmp/x165-f10-designreview{,2,3}, /tmp/x165-f10-remed, /tmp/x165-f10-remed2 (delete at row close, with worktrees /home/user/tmle-fix, /home/user/tmle-minors, /home/user/tmle-f10).
 - F10 constraint: registered SP at n=500 has min k_eff 8.6 (rows/X165/fixes/F10/registered_keff.py); a floor K <= 8 moves no registered study, K = 10 would need an SP n=500 rerun.
-- TRACKER: X165-F10 is row 9m, X165-F3..F9 row 9n (renumbered after X162 took 9k/9l).
+- TRACKER: X165-F10 is row 9n, X165-F3..F9 row 9o (renumbered after X162 took 9k/9l and X164-F6 9m).
 - Next step: runner runs tune, pilot, primary from 561b3cd6 and reports here; read results, set K, open the F10 tmle PR. Merge #1090 then #1096 on green CI once main is green. F6 (G66 id) with X182. F8 goes with X168-F2 / X183. F11 is X137's; missing SNMM/BP guard noted to X141.
 
 ## Log
