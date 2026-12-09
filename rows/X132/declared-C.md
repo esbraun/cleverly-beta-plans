@@ -126,7 +126,7 @@ stand; law CS is regenerated in full after the families PR as agreed.
 
 ## 7. Smoke
 
-A 2-shard smoke at 4 replicates a group, then `--merge`: (result to be filled in before the brief).
+A 2-shard smoke at 4 replicates a group (`--replicates 4 --shard i/2`) at 36c4ae3265: both shards complete (every group's keys fitted, 79 and 84 s wall on 4 cores). The `--merge` then stops at the primary phase's performance gate, which 4 replicates cannot pass (coverage interval and SE ratio undefined); the declared 1,000 primary fits are sized for it. The property verdicts are checked by the design tests (`gate_verdicts`, `counts`) rather than this smoke.
 
 ## 8. Questions for the study design review
 
