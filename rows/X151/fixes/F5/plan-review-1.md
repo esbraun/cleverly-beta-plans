@@ -1,0 +1,220 @@
+# X151-F5/F4 plan review 1
+
+Reviewer: adversarial plan reviewer (Opus), 2026-12-09. I reviewed plan rev 1 (`plan.md`), its probes
+and the outputs in `probes/out/`, plus `scope.md`, `findings-review-1.md`, `progress.md`, F1 plan
+section 4a and `fixes/F1/d2/result/d2_select-output.txt`. Library: cleverly-tmle
+`claude/project-thread-rnoq4v` at `cd198b3d`. The plan's base, `3c99ab41`, is an ancestor of it.
+I ran nothing. Every number below comes from committed outputs.
+
+## Verdict
+
+**Approve with fixes.** The direction holds up. A per-estimate arm-support label that withdraws
+`supported` and changes no number is the honest response to a failure that no measured variance
+fix closes for an unknown learner. But four parts need to change before D3 runs:
+
+- the D3 floor rule (R1);
+- the treatment of the shipped bootstrap (R2);
+- the "no correction works" claim and the learner coverage (R3);
+- the external validity of a floor calibrated on one two-point law (R5).
+
+The unclustered ATT should be filed now (R6). After the fixes, sections 6 and 7 need a re-review.
+
+## Findings
+
+### R1 (major, study design) The D3 floor rule is likely unsatisfiable, and it dilutes the boundary
+
+**The rule.** For each candidate F, it pools "the readings over replicates whose arm count is at
+least F, by estimand", and it requires every pooled reading to reach coverage ≥ 0.944 and an SE
+ratio ≥ 0.96. It has three defects.
+
+1. **No floor can pass.** Some cells always have arm counts at or above every candidate F, yet
+   read under 0.944 at R = 4000 in D2:
+   - ct_equal100 EY0 reads 0.941 and ATT reads 0.937-0.938 (count about 550-820);
+   - under today's reference, iid_mix30 EY0 reads 0.940 (count about 535);
+   - unclustered EY0 at mix30 reads 0.929 (R = 1000, `uncl_cov.txt`).
+
+   If the controls or EY0 enter the pool, no F in {60, …, 150} passes. The rule has no branch for
+   that outcome.
+2. **Pooling hides the boundary.** For F = 100 the pool combines the half of lo = 0.04 above 100
+   with all of lo = 0.05 and lo = 0.07 and the iid controls. Those well-supported replicates
+   outweigh the failing ones just above F. What a user meets is the coverage just above the floor,
+   not an average over everything above it.
+3. **A pooled SE ratio has no clear meaning.** It averages cells with different `sd(psi)`.
+
+**Fix.**
+
+- Read each cell and each estimand separately, on the replicates the floor would label
+  `supported`, in count bins [F, 1.5F).
+- Apply each estimand's rule only through the arm that bounds it: EY1 and the ATE through the
+  treated count, and the ATT through the control count.
+- State the decision as the registered bar: the 99% Clopper-Pearson lower end ≥ 0.92, plus a stated
+  point margin such as 0.94. Add an SE-ratio interval per cell.
+- Pre-declare two things:
+  - a no-solution outcome: extend the candidates to 200 and 300, then return to review;
+  - a gap at ample support (ct_equal100, EY0) is F6 or F3 territory. It is reported, and it is kept
+    out of the F selection.
+- Recompute the stated failure probabilities. By normal approximation I get about 0.002, not
+  0.0085, for a 0.940 cell at R = 4000.
+- D3 runs R = 2000, while the margin argument uses R = 4000. Say which applies.
+
+### R2 (major, alternatives) The shipped full-refit bootstrap is called "not measured, cost unknown"
+
+`TMLE(n_bootstrap=…)` already ships a full-refit bootstrap (`estimators/tmle.py:1436`). Its
+cross-fitted point variant reads experimental (`CROSS_FITTED_BOOTSTRAP_REASON`, SE ratio
+1.17-1.33). It targets `var(psi)` directly, so in principle it captures mechanisms 1 and 2, the
+shrunk `1/g_n²` and the remainder. It is the obvious statistically motivated alternative.
+
+The new `StatusRecord` also needs a true `bootstrap_note` and `alternative`. As written, the plan
+sets `alternative=NO_ALTERNATIVE` without evidence.
+
+**Fix.** Add a bootstrap pilot to D3: in-sample and cross-fitted, B = 200, R = 400, on mix30
+lo = 0.02, mix6 and unclustered mix6, reading the ATE, EY1 and ATT. That costs about 400 × 200 ×
+0.55 s ≈ 12 CPU-hours a cell, about 25-35 CPU-hours in all, or less with B = 100 for coverage
+alone.
+
+- If the bootstrap reaches the bar below the floor, the label's `alternative` names it, which
+  beats leaving no supported route.
+- If it does not, write the measured reason into `bootstrap_note`.
+
+### R3 (major, evidence and decision text) "No measured correction restores coverage" is false as stated
+
+A better-specified or unpenalized `g` does pass at a count of about 52-55, all at R = 1000
+(`cand.txt`):
+
+- `gv` reads 0.955 (mix30 ATE) and 0.975 (mix6 ATE);
+- `gu` reads 0.962 (mix30 ATE) and 0.978 (mix6 ATE).
+
+Mechanism 1 is therefore largely an effect of the learner's penalty (`C=1`; `g_probe.txt`: the
+in-sample `1/g²` ratio is 0.77-0.79). Only the mix6 ATT stays short under `gu` and `gv` (0.934).
+
+The label is still right, because the user's learner is unknown. But E1 tells Eric otherwise, and
+D3 calibrates F on the `C=1` learner alone. The default SuperLearner enters only after F is fixed.
+
+**Fix.**
+
+- Correct the E1 text and the section 3 table: a parsimonious `g` restores coverage in these laws,
+  and the floor withdraws the claim because that cannot be known per fit.
+- Put the default SuperLearner on the D3 ladder, at lo 0.02-0.05 and on mix6, and take F as the
+  larger of the two learners' floors.
+- Report whether the failure exists at all under the defaults.
+
+Two more corrections belong in the section 3 table:
+
+- No out-of-fold, cluster-grouped calibration was tried. The harm on the ct cells came from
+  in-sample calibration.
+- No Kish-indexed variance inflation was tried, such as `var · (1 + c/count)`. Either say why it is
+  dominated, which is the case if it needs SE ratios of about 1.05-1.08 to reach 0.95 because of
+  mechanism 3, or measure it offline from the stored D3 replicates. That costs nothing extra.
+
+### R4 (major, root cause) The attribution is right in direction but overstated in places
+
+1. **The ladder does not resolve coverage.** At R = 300 each coverage carries a 99% half-width of
+   about ±0.035, so 0.927 against 0.953 is not resolved. The SE-ratio trend is the real evidence.
+   The lo = 0.01 rung has a different mechanism: the bound 0.0147 is above the true 0.01, and
+   `gb` shows truncation bias. It is not evidence that the count tracks calibration.
+2. **The remainder is not independently "uncontained".** With known `g`, the SE ratio is 1.006
+   while `sd(rem)/sd` is 0.33. The IC variance overstates `var(L)` (`sd(L)/√E varL` = 0.964, about
+   +8% in variance), which offsets the remainder. Mechanisms 1 and 2 are not separately identified.
+   Say so.
+3. **The "unclustered fits" are not unclustered fits.** `uncl_cov.py` reuses `f5_decomp.py`'s
+   clustered fits (`id="cl"`) with a row-level variance. Every probe fits with `id`, and only
+   `lab.py` ran a real unclustered fit (one seed, labels only). The cross-fitting split can differ,
+   so the claim "unclustered fits fail the same way" is an approximation.
+4. **The EY0 risk overlooks D2.** D2 at R = 4000 reads mix30 EY0 at 0.950 (0.940, 0.958) under the
+   lead and 0.940 under today's rule, against the 0.918 that section 7 quotes from R = 300. The
+   residual risk is the unclustered EY0 (0.929 by the row-variance proxy).
+
+**Fix.**
+
+- Restate claims 1-3 accordingly.
+- Cite D2's EY0 reading.
+- Make D3's no-id cells real unclustered fits.
+- On EY0, use this pre-declared handling: read it in D3 with and without `id`. A shortfall at ample
+  count is reported to F6 or F3 and does not block F5 (see R1). If the unclustered EY0 fails the
+  bar at R ≥ 2000, file it as a separate finding before registration, as the plan already
+  suggests.
+
+### R5 (major, study design) One law family calibrates a universal floor
+
+D3 and the registered study vary lo, k, n and the learner, but always within the two-point
+cluster mixture. Kish 100 is then claimed for every point TMLE. The registered study is meant to
+show that `supported` above F is safe on laws the plan did not tune on.
+
+**Fix.** Add a smooth-propensity family to D3, with a continuous logit tail giving a range of small
+`g`, and at least two of its cells, matched on count, to the registered study's calibration and
+boundary blocks. Kish as the statistic was compared only with the curve's Kish. Have D3 also
+record the variance-share count `(Σh²)²/Σh⁴` and the share of bound-binding rows per arm, so
+that open question 4 and the choice of statistic can be read from data, not assumed.
+
+### R6 (major, scope) File the unclustered ATT now; do not wait for D3
+
+The mix6 ATT under the shipped row-level interval is far below the bar in every probe, for
+example 0.820 (R = 1000), 0.837 (`cand.txt`) and 0.848 (`iso.txt`, R = 600). The 99% upper ends
+are about 0.85. D2 reads 0.742 at R = 4000 under the clustered SE. The plan already finds the label
+`supported` (T02.binary).
+
+Waiting until D3 at R ≥ 3000 leaves a known `supported` blocker unrecorded for days, and nothing
+in D3 can move it above 0.92.
+
+**Fix.**
+
+- Run one real unclustered fit now: R = 500, about 5 CPU-minutes, mix6 without `id` (see R4.3).
+- Then edit `findings/X151-F5.md` and the 1f TRACKER text to include the ATT and ATC control arm.
+
+ATT coverage also needs cells of its own. At k = 30 the ATT control count is 62-74 at every lo
+(`kish.txt`), so a floor of 100 labels the ATT in every ladder cell. The calibration block
+("readings … ATT") then has no supported ATT to read, and the ATT rests on iid_equal100 alone.
+Add ATT cells whose control count spans F, by varying hi (0.7, 0.8, 0.85) or k, to D3 and to the
+calibration and boundary blocks.
+
+### R7 (moderate, code) Simultaneous bands are not covered
+
+`simultaneous=None`, the default, builds a multiplier band wherever one is defined. That band uses
+the same influence curves and under-covers on a sparse arm. The plan says nothing about band
+status.
+
+**Fix.** A band that contains a below-floor estimate takes `sparse_arm_plugin` too. Add a witness
+test, and add the band to the A/B replay listing.
+
+### R8 (moderate, study design) Gaps in the blocks and controls
+
+1. **Unmeasured scope.** Weighted fits and multi-valued treatment are in scope but have no study
+   cell. Add one weighted cell (sampling weights correlated with `g`) and one 3-arm cell to the
+   safety and calibration blocks, or state that their `supported` claim above F rests on the binary
+   unweighted calibration and say why.
+2. **The safety cell at lo = 0.02 depends on F.** Choose safety cells after D3 by their count
+   distribution (p90 < F), as the boundary cell is chosen.
+3. **Mutation control 1 may not show its failure.** It uses lo = 0.01, where truncation binds on
+   most low rows. Check whether the existing fit-level truncation condition already demotes that
+   fit. If it does, the control cannot show its target failure through the floor; use mix6 and
+   mix30 lo = 0.02 instead.
+4. **State the power of mutation controls 2 and 3.** Control 2 (D2 EY1 0.896-0.910 at R = 4000)
+   fails with probability about 1 at R = 2000. Control 3 (ATT about 0.82 at count about 1280) does
+   too.
+5. **Add two mutations.** One computes the count on unbounded `g_n`, and the other ignores the
+   sampling weights. Both need the weighted cell.
+6. **The cost arithmetic.** D3's "16 cells × 2000 × 2 designs" double-counts, because id and no id
+   are already cells. Time the SuperLearner before declaring. My estimate of the registered study is
+   about 23-30 CPU-hours before raising R, so 35 is plausible. D3 grows to about 20-25 CPU-hours
+   with R2, R3 and R5, plus the bootstrap pilot.
+
+### R9 (minor)
+
+1. Section 2 points the D3 rule to "section 7". It is section 6.
+2. C-TMLE and the AIPW and one-step paths: "check each at code time" must become a decision. Each
+   either stamps the label or is refused, with a test for each.
+3. The order of precedence with F1's `withheld` lead and the cluster floors should go in a table,
+   with one test per pair.
+4. Below-floor fits gain no warning, which is acceptable. The summary text should name the arm and
+   the count, as the plan proposes.
+
+## What is sound
+
+- The label withdraws a claim without moving `psi`, `se` or `ci`, and A/B replay is the right
+  evidence.
+- The ATT weight `g/(1−g)` over controls and the minimum over arms are right.
+- The nonzero witnesses (the ATT weight mutation, the wrong arm, the floor patched to 0) can each
+  fail.
+- Two stages, D3 and then registration, is the right call.
+- Raising R by the Jeffreys predictive until the family-wise pass is at least 0.95 meets the
+  checklist, once R1's per-cell readings define the rows.
