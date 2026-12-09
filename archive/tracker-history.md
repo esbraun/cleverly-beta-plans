@@ -492,6 +492,11 @@ Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, que
 | order | row | status | owner | next step |
 | ---: | --- | --- | --- | --- |
 | 43 | X94 part D: opt-in improved Deep LTMLE joint fit (full-path targets, seed ensemble, stacked initial) and study S-d `deep-ltmle-stack` | Resumed 2026-12-06. S-d primary DONE and read: registers with a conservative SE (risk_always) and a 0.22 SD learner-remainder bias limit on ate_t5 (`rows/X94/sd-primary-reading.md`); artifacts on cleverly-tmle `claude/project-thread-icanou` 04b9844fd6 | cloud thread "Fix joint learner interval width" | registration built on `claude/project-thread-icanou` (owners, page, G68), under review; then the cleverly-tmle PR. Handoff `rows/X94/progress.md` |
+### X150 (closed 2026-12-07)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 131 | X150 Point TMLE: core targets and targeting options (adversarial audit, wave 1) | fixing ("Audit point TMLE core targets"); F1-F4, F7 fixed (cleverly-tmle #1019, 12-07); X156-F6 fixed (#1042, 12-07); F5 X151's study; F8 major (fix table, X136); C6 done | X182 (F6) | close when X182's F6 merges |
 
 ### X180 (closed 2026-12-07)
 

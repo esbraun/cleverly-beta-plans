@@ -13,6 +13,7 @@ cleverly-tmle PR merged (UTC).
 | 2026-12-07 | X177 | Positivity, truncation and balance (adversarial audit, wave 2) | #1037, #1046 | a353890 |
 | 2026-12-07 | X175 | Omitted-variable sensitivity and simulated confounding (adversarial audit, wave 2) | #1028, #1032 | 38b2c9e |
 | 2026-12-07 | X94 | part D: opt-in improved Deep LTMLE joint fit (full-path targets, seed ensemble, stacked initial) and study S-d `deep-ltmle-stack` | #927, #934, #943, #953, #969, #1016 | 366f4a3 |
+| 2026-12-07 | X150 | Point TMLE: core targets and targeting options (adversarial audit, wave 1) | none | 79d4bc5 |
 | 2026-12-07 | X180 | Plots: result displays (adversarial audit, wave 2) | none | 07b7407 |
 | 2026-12-07 | X178 | Diagnostics core (adversarial audit, wave 2) | #1041 | 29284bb |
 | 2026-12-07 | X146 | Learners, cross-fitting and the user-learner contract (adversarial audit, wave 1) | #1006, #1008, #1018 | 4c4a2cb |
