@@ -11,3 +11,9 @@
 13:09:38 10/17 SL_mix6_noid 200-210 cpu/rep 103.909s errors 0
 13:09:39 11/17 SL_mix6_noid 180-190 cpu/rep 104.350s errors 0
 13:09:45 12/17 SL_mix6_noid 220-230 cpu/rep 104.202s errors 0
+13:26:45 13/17 SL_mix6_noid 240-250 cpu/rep 103.425s errors 0
+13:26:52 14/17 SL_mix6_noid 260-270 cpu/rep 103.101s errors 0
+13:26:55 15/17 SLpre_L0.03_noid 0-10 cpu/rep 102.545s errors 0
+13:27:05 16/17 SL_mix6_noid 280-290 cpu/rep 104.285s errors 0
+13:43:39 17/17 SLpre_L0.05_noid 0-10 cpu/rep 101.175s errors 0
+13:43:39 phase A-SL shard 1/2 finished
