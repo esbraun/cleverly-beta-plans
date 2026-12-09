@@ -1,0 +1,8 @@
+start harness base im-R0
+im-R0: completed wall=145.8s learner=14.0s overhead=131.8s peak=1.22GB fits=1200 planned=1200
+/tmp/x137-ladder/base/im-R0
+start retained base im-R0
+start harness cand im-R0
+im-R0: completed wall=135.9s learner=12.3s overhead=124.1s peak=1.17GB fits=1200 planned=1200
+/tmp/x137-ladder/cand/im-R0
+start retained cand im-R0
