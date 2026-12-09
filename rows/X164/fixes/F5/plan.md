@@ -220,129 +220,225 @@ core-h. Blip-projection at 16k with 10-fold SL dominates.
 
 ## 4. Declared check study: `cumulative-bound-rate` (new; tier per tests/tiers.py)
 
-**Laws.**
-- `_law5` (A1), promoted into `tests/studies/evidence/`.
-- `_law5_nv`, a near-violation variant with a per-step g floor of 0.06, so delta = 0.06^5, about
+This section describes the study as implemented on `claude/x164-f5`
+(`tests/studies/cumulative_bound_rate.py`, `_properties.py`, `_pilot.py`). Where the two disagree,
+the code and `tests/unit/test_cumulative_bound_rate_design.py` decide. It applies the Opus design
+review of the study (B1, M1-M7, m1-m9).
+
+**Laws** (`tests/studies/_cumulative_bound_rate_law.py`):
+- `law5` is the X164 A1 law.
+- `law5_nv` is a near-violation variant with a per-step g floor of 0.06, so delta = 0.06^5, about
   7.8e-7. Here b_n is far above delta at every n, so the rate cannot reach the unbinding regime.
 
-**Truth.** The exact quadrature, ported from `truth_exact.py`.
+**Truth.** The exact quadrature. It is the same under both laws.
 
-**Estimators.** LTMLE and SDR, in-sample and 5-fold, with the default stack as shipped.
+**Estimators.** LTMLE and SDR with the default stack, in sample (`n_folds=1`) and 5-fold. Each fit
+uses the regimens `always` and `never` with `reference="never"`. The estimands are the never mean at
+t=5 and the always-vs-never contrast at t=5.
 
-**Arms**, all on the same draws:
+**Arms.** All three run on the same draws, and every arm is a **fresh fit**. The replay shortcut of
+the earlier draft was dropped, so no equivalence check is needed.
 - `auto`: the new default.
 - `old`: (0.01, 1).
-- `ref`: (1e-8, 1), i.e. NO_TRUNCATION.
+- `ref`: (1e-8, 1), i.e. no truncation in effect.
 
-`old` and `ref` may come from `longitudinal_truncation_curve` replay of the `auto` fit, but only after
-a declared equivalence check: on 20 replicates per cell, replay must equal a fresh fit to 1e-10 in
-estimate and SE. Otherwise all three are fresh fits. The cost below assumes fresh fits.
+**Keys and seeds.**
+- A key is one draw of one cell under one fold setting. It fits every arm of its group and both
+  estimators on that draw, so the arms are paired.
+- `sample_seed(stream, cell, index)` is a 64-bit digest that names the cell, not the group. A cell's
+  in-sample and 5-fold groups therefore read the same draws.
+- `fit_seed` is shared by every fit of a key, so the 5-fold arms split the same folds. Across the
+  roughly 16,000 declared, pilot and smoke keys, two keys share a fit seed with probability about 3%
+  (the birthday bound at 2^32). That is harmless, because their draws differ.
+- Streams are disjoint: `x164f5-<cell>` for the declared run, `x164f5-pilot` for the pilot and
+  `x164f5-smoke` for smoke runs. A smoke draws at most n = 2,000.
+- `SEED = 2026164505` and `RESAMPLING_SEED = 2026164506`. The design test checks them against every
+  registered study's seeds and against more than 12,000 drawn sample seeds (12,085 are drawn).
+- The primary phase is a sanity row: 400 in-sample LTMLE `ref` fits of `law5` at 32k, reading the
+  never mean against its exact value. It is declared a reported scenario, and no verdict reads it.
 
-**Seeds.** Use a fresh study `SEED` with `replicate_seed` (`tests/studies/evidence/seeds.py`).
-`scenario_seed_owners` maps the three arms of a cell to one owner, so they share draws (as in
-canonical_mtp_pricing_censored.py:167). The pilot uses its own scenario name, so its draws are
-disjoint from the main run. "Block 300000+" is dropped; it recorded only disjointness from the probe
-blocks, which a new `SEED` already gives.
+**Cells.** C3 is dropped, because a dense law cannot move. The identity gate **I** replaces it.
+Core-h is measured: the in-sample and 5-fold key times of key 0, unloaded, at one thread per
+process, times R.
 
-**Cells.** C3 is dropped: a dense law cannot move. It is replaced by the identity assertion **I**.
-
-| cell | law | n | role | arms | R | core-h |
+| cell | law | n | arms | role | R (is / 5f) | core-h (is + 5f) |
 | --- | --- | --- | --- | --- | --- | --- |
-| C1 | `_law5` | 32k | in-sample gated (absolute and relative); 5-fold trend (relative only) | auto, old, ref | 2000 | 2000×3×2×(5+25) s = 100 |
-| C2 | `_law5` | 128k | in-sample gated R=2000; 5-fold trend R=500 | auto, ref | 2000 / 500 | 2000×2×2×20 s + 500×2×2×100 s = 100 |
-| C4 | `_law5` | 8k | auto vs old gated (non-inferior); auto vs ref and absolute reported; shown-fit coverage gated | auto, old, ref | 3000 | 3000×3×2×7.5 s = 37.5 |
-| C5 | `_law5` | 2k | auto = old by the cap; reports auto vs ref, the clip share and the IC-Kish split (is the 2k shortfall bound- or sparsity-driven?) | auto, ref | 2000 | 2000×2×2×2.4 s = 5.3 |
-| C6 | `_law5_nv` | 8k | floor (below) | auto, old, ref | 1000 | 1000×3×2×7.5 s = 12.5 |
-| C7 | `_law5_nv` | 32k | floor (below) | auto, old, ref | 1000 | 1000×3×2×30 s = 50 |
-| I | both | all | identity: every fit whose min g_hat_cum ≥ 0.01 gives auto = old exactly | (free) | all | 0 |
+| C1 | `law5` | 32k | auto, old, ref | in-sample gated: absolute; relative vs ref; controls (old fails SE, ref passes). 5-fold: trend | 2000 / 2000 | 4.6 + 13.7 |
+| C2 | `law5` | 128k | auto, ref | in-sample gated: absolute; bias vs ref. 5-fold: trend | 2000 / 500 | 11.7 + 8.5 |
+| C4 | `law5` | 8k | auto, old, ref | in-sample gated: relative vs old (non-inferior); shown-fit coverage; control (old fails SE). Absolute and ref readings are reported | 3000 / 3000 | 2.2 + 7.3 |
+| C5 | `law5` | 2k | auto, ref | reported: auto = old by the cap, the clip share, the IC-Kish split | 2000 / 2000 | 0.5 + 1.8 |
+| C6 | `law5_nv` | 8k | auto, old, ref | near-violation floor | 1000 / 1000 | 0.7 + 2.7 |
+| C7 | `law5_nv` | 32k | auto, old, ref | near-violation floor | 1000 / 1000 | 2.2 + 7.5 |
+| I | both | all | auto, old | identity, in every group that has old | (free) | 0 |
 
-- The total is about 305 core-h at full-fit cost, about 9.5 h on 32 cores. With validated replay, it
-  is about 140 core-h.
-- Per-fit times are the draft's per estimator, and the pilot re-measures them.
-- At 128k the old arm is known from A1 (unpaired) and is not refit.
+- The total is **63.1 core-h** of fits, plus about 1.45 for the pilot.
+- Under four parallel jobs expect 1.2-1.5x that, which is 4-6 h wall per shard of about 16 core-h
+  on 4 cores.
+- The earlier draft's 305 core-h came from draft per-fit times. The measured ones are 5-10x
+  smaller: c1_is LTMLE takes about 1.6 / 1.3 / 1.4 s for auto / old / ref, and c4_is takes about
+  0.45 s.
 
 **Per-replicate records.**
-- estimate, SE, CI
-- `inference_status` and which trigger fired
-- clipped share per regimen at both 0.01 and the resolved bound
-- min g_hat_cum on scored rows
-- max weight
-- `variance_rel_sd` and IC-Kish
+- estimate, SE and CI, which are the plug-in values when the status withholds the interval
+- `inference_status`, and which trigger explains it: T1, T2 or `inherited`
+- the clipped share at 0.01 and at the resolved bound
+- the minimum `g_hat_cum` on scored rows
+- the largest weight
+- `variance_rel_sd`
+- the identity counts: applicable fits and broken fits
+- seconds per fit
 
-**Absolute pass lines** (C1 and C2 in-sample, never@5 and the contrast, LTMLE and SDR: 24 checks).
-1. Coverage ≥ 0.935. At R=2000 the SD is 0.0049. P(fail | 0.950) = Φ(-3.08) = 0.0010, and
-   P(fail | 0.945) = 0.020.
-2. SE ratio (mean SE / MC sd): the point estimate lies in [0.955, 1.07].
-   - At R=2000 the ratio's SD is about 0.0165, measured on q05 and slightly heavier than the normal
-     0.0158.
-   - P(fail | 1.00) = Φ(-2.73) + Φ(-4.24) = 0.0032, and P(fail | 1.016) = 0.0006.
-   - Power: if auto behaved like old (0.914), P(pass) = 0.006.
-   - This replaces "99% CI inside [0.93, 1.07]". That line needed a point estimate within [0.968,
-     1.032], so it passed the reference's own 1.016 only about 79% of the time.
-3. |bias|/sd: the one-sided 95% upper bound |obs| + 1.645/sqrt(R) is ≤ 0.10, i.e. |obs| ≤ 0.063 at
-   R=2000. P(fail | 0) = 0.0047. At R=1000 it would be 0.13, which is why C2 keeps R=2000.
+**Gates** (`gate_table`, published as `gates.csv`). Every gate is read for each estimator, and for
+each estimand where it applies.
 
-**Relative pass lines** (gated C1 in-sample against ref, and C4 against old). Each metric must satisfy
-auto - comparator ≥ -max(2·MCSE_pair, η).
-- η = 0.005 for coverage, 0.01 for the SE ratio, and 0.02 for |bias|/sd.
-- MCSE_pair comes from the paired differences (discordance for coverage).
-- At 32k, auto and ref differ on about 0.05% of rows, so MCSE_pair is far below η/2 and η governs.
-  The false-fail rate is then near zero.
-- Declared rule: if the pilot's MCSE_pair exceeds η/2 for any metric, that metric's multiplier becomes
-  3 before the main run. At true equality a 2-MCSE line false-fails at Φ(-2) = 0.023 per check.
-- At 8k, auto vs old is a non-inferiority check where auto is expected to be better.
+1. **Absolute** (C1 and C2, auto: 16 checks).
+   - Coverage must be at least 0.935.
+   - The SE ratio (mean SE over the MC sd) must lie in [0.955, 1.07].
+   - The absolute standardized bias is a **reading, not a gate**. The unbounded reference carries a
+     finite-sample TMLE bias of 0.076-0.093 SD at 32k (q05), which no bound causes. The former line
+     |obs| <= 0.063 would fail the reference itself. That is review B1.
+2. **Relative** (`RELATIVE_GATED`).
+   - The rule is Delta >= -max(m * MCSE_pair, eta), with eta = 0.005 for coverage, 0.01 for the SE
+     ratio and 0.02 for the bias, and m = 2.
+   - Delta is auto minus the comparator for coverage and the SE ratio. For the bias it is the
+     comparator's |bias|/sd minus auto's, so a positive Delta always favours auto.
+   - What is gated:
+     - C1 against ref, on all three metrics;
+     - C2 against ref, on the bias only (its coverage and SE ratio are gated absolutely);
+     - C4 against old, on all three metrics (non-inferiority, where auto is expected to be better).
+   - MCSE_pair is the SD over the paired replicates of the difference of the two arms'
+     per-replicate linearizations, divided by sqrt(R). For coverage that is the discordance; for the
+     SE ratio and the bias it is the delta-method terms of a ratio of a mean to an SD.
+3. **Controls** (`CONTROLS`). These make the design able to show the failure the fix addresses. A
+   control that does not behave as declared is red.
+   - At C1, old must fail the SE line (SE ratio below 0.955).
+   - At C4, old must fail the SE line.
+   - At C1, ref must pass the coverage and SE lines.
+4. **Identity** (every group that has old, each estimator).
+   - The rule: auto and old give the same estimate and plug-in SE, bit for bit, on every
+     (regimen, horizon) level whose fitted cumulative g on the scored rows are all >= 0.01, and on
+     every contrast at a horizon where both regimens qualify.
+   - Red when fewer than **100** fits apply. On declared-n keys about 8-13 fits apply per key, so a
+     group reads tens of thousands.
+   - The mutation control (CLAUDE.md): `test_the_identity_fails_under_a_deliberately_perturbed_auto_bound`
+     refits auto with a bound perturbed off 0.01. The identity must then count broken fits.
+5. **Trigger** (every in-sample group except C5, each estimator). Every withheld status must be
+   explained by T1 (clipped share > 0.05), by T2 (auto admits a bound below 0.01 and
+   variance_rel_sd > 0.125), or by `inherited` (a contrast takes a withheld level's status through
+   `precedent_status`).
+6. **Near-violation floor** (C6 and C7, auto). The cell passes if either holds:
+   - among the fits that show an interval, coverage is >= 0.925 and the SE ratio is >= 0.90;
+   - or the status withholds the interval on >= 90% of fits.
 
-**Trend cells** (C1 and C2 5-fold). Report absolute and relative numbers with MCSEs. The verdict is
-"trend" and is not gated: 5-fold under the reference covers 0.940 / 0.968 at 32k, which is itself
-below the absolute lines.
+   Under `law5_nv`, T1 withholds almost every auto and old fit, so the floor reads the status, not
+   the rate. The plug-in readings of every arm are published.
+7. **Shown-fit coverage** (C4, auto): the coverage of fits that show an interval must be >= 0.925.
 
-**Near-violation floor** (C6 and C7, each estimator). A cell passes if either condition holds:
-- Among fits that show an interval: coverage ≥ 0.925 and point SE ratio ≥ 0.90.
-  - Coverage: P(fail | 0.95) = 0.0001, and P(fail | 0.94) = 0.023.
-  - SE ratio: SD about 0.026 with heavy tails. P(fail | 1.0) < 1e-4, and P(fail | 0.95) = 0.026.
-- Or the status withholds the interval on ≥ 90% of fits.
+Every other reading is published with its MCSE and gates nothing: the 5-fold groups, C2's coverage
+and SE ratio against ref, C4's absolute and ref readings, C5, and the other arms of C6 and C7. The
+5-fold trend is not gated because 5-fold under the reference covers 0.940 / 0.968 at 32k, which is
+itself below the absolute lines.
 
-Reported, not gated:
-- clip share and min g_hat_cum by n at both bounds
+**Readings** (`readings.csv`). The claim in the docs is limited to the laws whose cells pass.
+- the clipped share and the minimum fitted cumulative g at both bounds
 - the 99th percentile of |psi - psi0|/sd
 - the largest weight
-- the RMSE ratio auto/old with a paired-bootstrap 95% CI
+- the RMSE ratio auto/old, with a paired-bootstrap 95% CI
+- **status calibration for every group and arm**: coverage by clipped-share bin
+  {0, (0, 1%], (1, 2.5%], (2.5, 5%], > 5%} and by the IC-Kish flag, and the tau_clip reading
+  (the largest edge at which coverage is >= 0.935 with a one-sided 95% lower bound >= 0.925). The
+  thresholds tau_clip = 0.05 and Kish = 0.125 were declared before the run. Any change after
+  reading is a disclosed post-reading choice and is confirmed on fresh seeds before it ships.
+- **C1 auto shown share against the band [0.55, 0.90].** At 32k T2 fires on the IC-Kish flag where
+  plug-in coverage is nominal, so a withheld share there is a conservatism the docs state. In 80
+  off-stream probe fits the shown share was never 0.76 and contrast 0.68.
 
-The claim in the docs is limited to the laws whose cells pass.
+**Joint pass probability** (review B1). The truth is the q05 probe: 32k in sample, R = 800, scaled
+to R = 2000. The reference's readings there:
 
-**Status calibration** (C4, C5, C6, C7).
-- The thresholds are declared before the run: τ_clip = 0.05, and the IC-Kish threshold is the shipped
-  0.125.
-- The study reports coverage stratified by clip-share bin {0, (0, 1%], (1, 2.5%], (2.5, 5%], > 5%},
-  and by the IC-Kish flag.
-- Gated: in C4, the coverage of fits that show an interval is ≥ 0.925.
-- If a declared threshold fails this gate, any change to it is a disclosed post-reading choice, as the
-  X39 IC-Kish threshold was. It is confirmed on fresh seeds before it ships.
-- The τ_clip rule is the largest bin edge at which fits with share ≤ edge keep coverage ≥ 0.935,
-  with a one-sided 95% lower bound ≥ 0.925.
+| estimator, estimand | coverage | SE ratio | abs bias / sd |
+| --- | --- | --- | --- |
+| LTMLE never | 0.9525 | 1.016 | 0.076 |
+| LTMLE contrast | 0.9487 | 1.006 | 0.092 |
+| SDR never | 0.9537 | 1.016 | 0.076 |
+| SDR contrast | 0.9550 | 1.005 | 0.093 |
 
-**Joint pass probability** (all gated checks true at the nominal: coverage 0.950, SE ratio 1.00,
-bias 0).
-- Per-check false-fail rates: coverage 0.0010, SE ratio 0.0032, bias 0.0047. The relative checks are
-  near 0 when η governs.
-- LTMLE and SDR are almost identical (they agree to the third decimal in A1), and never and the
-  contrast are strongly correlated. That gives about 3 effectively independent checks per metric.
-- Independent approximation: (1-0.0010)^3 (1-0.0032)^3 (1-0.0047)^3 = **0.973**.
-- Bonferroni floor over all 24 absolute checks: 1 - 8(0.0010 + 0.0032 + 0.0047) = **0.928**.
-- The near-violation floors add at most 4 × 0.0001 at the nominal.
-- A correct method therefore passes with probability 0.93-0.97. A method that behaved like old at
-  32k passes the SE line with probability 0.006.
+Per-check false-fail probabilities at R = 2000. The normal approximation uses each reading's
+measured MCSE times sqrt(800/2000). The order is LTMLE never, LTMLE contrast, SDR never, SDR
+contrast.
+- Coverage >= 0.935: 0.00012, 0.00266, 0.00003, 0.00001.
+- SE ratio in [0.955, 1.07]: 0.00054, 0.00130, 0.00052, 0.00139.
+- The product over these 8 checks is 0.99934.
 
-**Pilot** (about 2.5 core-h).
-- R=400 at 32k: LTMLE in-sample, three arms, on a disjoint pilot scenario. It stops the study if
-  either rule fires:
-  1. The paired auto - ref SE-ratio difference has a 95% upper bound below -0.03. The paired SD at
-     R=400 is 0.0174, so the stop fires at diff < -0.0586. P(stop | 0) = 0.0004, and
-     P(stop | -0.10) = 0.991.
-  2. The ref arm's own SE ratio has a 95% upper bound below 0.97 (the law under-covers even
-     unbounded): stop when obs < 0.909. P(stop | 1.016) = 0.002.
-- R=200 on C7 checks run time and feasibility (failures, max weight). It has no stop rule on
-  coverage.
+How the 8-check product combines:
+- **C1 + C2 auto absolute** (16 checks). C2 is assumed to share C1's truth, so the result is
+  0.99934^2 = **0.9869**.
+- **C1 ref control** (8 checks, the same checks on ref): **0.9934**.
+- **C1 old control** (4 checks: old must fall below 0.955).
+  - Truth: the A1 (R = 4000) and q05 (R = 800) SE ratios pooled, which gives 0.9077, 0.9085, 0.8956
+    and 0.8966.
+  - P(old passes) = 0.00075, 0.00091, 0.000012 and 0.000017, so P(pass) = **0.9983**.
+  - On q05 alone (old at 0.914 on the contrast) these are 0.0018, 0.0356, 0.0023 and 0.0405. The
+    pooled truth is the better estimate, and the q05-only figures are the pessimistic bound.
+- **C4 old control.** Old's SE ratio at 8k is far below 0.955, so P(pass) is about 1.
+- **Relative lines.**
+  - At 32k, auto and ref differ on about 0.05% of rows, so for coverage and the SE ratio
+    MCSE_pair << eta/2, eta governs and the false-fail rate is about 0.
+  - The bias line against ref has an upper bound of P(fail) <= Phi(-0.02/0.0075), about 0.004 per
+    check, where 0.0075 is the paired MCSE of default vs ref on q05 scaled to R = 2000. auto is far
+    closer to ref than default is, so this bounds it from above.
+- **Floors** (C6, C7). P(withheld < 0.90) is about 0, so they add nothing.
+- **Shown-fit coverage at C4.** P(fail | 0.935) = 0.014 if the shown coverage sat at the pilot's stop
+  line. At the nominal 0.95 it is about 0.
+
+Joint:
+- Independent product: 0.9869 x 0.9934 x 0.9983 = **0.9788**.
+- Bonferroni floor: 1 - (3 x 0.00657 + 0.00183) = **0.9785**, where 0.00657 is the sum of the 8
+  per-check probabilities (the unrounded script gives 0.9786).
+- Treating the C1 ref checks as repeats of C1 auto (they read near-identical fits at 32k):
+  0.9869 x 0.9983 = **0.9853**.
+- With the relative bias lines at their upper bound, the C1 and C2 bias checks give
+  (1 - 0.004)^8 = 0.968. Those 8 checks are LTMLE and SDR, never and contrast, at two cells, and
+  they are strongly correlated. The joint is then **0.96-0.98**.
+
+A correct method therefore passes the gated table with probability about 0.96-0.98. Power against
+the defect: if auto behaved like old at 32k (SE ratio about 0.90-0.91), the SE line passes with
+probability below 0.001 per check.
+
+**Pilot** (about 1.45 core-h: `pilot` 0.49, `pilot_c4` 0.15, `pilot_c7` about 0.8). Three stages run
+on `x164f5-pilot`, in this order, and each writes `<stage>-run.json` and `<stage>-readings.csv`.
+The command exits 0 when the stage proceeds and 3 otherwise.
+
+| stage | keys | fits | stops |
+| --- | --- | --- | --- |
+| `pilot` | 400 of C1 in sample | LTMLE, three arms | (1) paired auto - ref SE-ratio difference with upper bound Delta + 1.645 MCSE_pair < -0.03; (2) ref's own SE ratio with upper bound q + 1.645 MCSE < 0.97 |
+| `pilot_c4` | 400 of C4 in sample | LTMLE, three arms | (3) auto's LTMLE contrast shown-fit coverage < 0.935 (point estimate) |
+| `pilot_c7` | 200 of C7 in sample (the first 50 with SDR too), plus 50 each of C7 5-fold, C6 in sample and C6 5-fold with both estimators | three arms | (4) auto's LTMLE withheld share at C7 < 0.85 on either estimand stops; 0.85-0.95 warns; > 0.95 is clear |
+
+Rules for every stage:
+- (5) The stage stops if any key failed (`failed_keys` > 0), because one lost fit turns a gated cell
+  red.
+- `pilot_c7` checks that every estimator and fold setting the floor reads is feasible.
+
+Stop-rule operating characteristics:
+- Rule (1): P(stop | 0) = 0.0004, and P(stop | -0.10) = 0.991.
+- Rule (2): P(stop | 1.016) = 0.002.
+- Rule (3): P(stop | 0.945) is about 0.21, and P(stop | 0.93) about 0.66. A stop at 0.945 is the cost
+  of not starting a run whose C4 gate would have a 1-2% false-fail risk.
+
+**Multiplier rule** (scaled). It is read by `pilot` for C1 against ref and by `pilot_c4` for C4
+against old.
+- A relative metric whose MCSE_pair (the larger over the two estimands), scaled to the declared run
+  as x sqrt(R_pilot / R_main), exceeds eta/2 takes m = 3 instead of 2.
+- When the rule's multipliers differ from the committed `RELATIVE_MULTIPLIER`, `proceed` is false.
+  The row then commits the new values before the declared run starts, and the runner changes
+  nothing.
+
+**Run guard.**
+- Each `run.json` records the head, whether the tree was clean, `smoke`, the stops, the
+  multipliers, `bias_vs_ref`, the C1 shown share and the C7 withheld share.
+- Before any shard launches, the runner brief checks the published pilot records: clean, head equal
+  to the pushed head, not a smoke, no failed keys, and `proceed`.
 - If the pilot stops, 0.2.11 falls back to Option B (section 7).
 
 ## 5. Status design: `truncated_cumulative_plugin` (withheld, parameter level)
