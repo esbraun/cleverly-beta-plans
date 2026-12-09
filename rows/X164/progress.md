@@ -2,7 +2,7 @@
 
 ## Current state
 
-- State: fixing. Findings: X164-F3 (blocker), F1, F5, F6 (major), F2, F4 (minor). F1 and F3 merged (cleverly-tmle #1093). F2 and F4 are in cleverly-tmle #1101. F6 (scale memory) went to X137. F5 (A1: the default cumulative bound under-covers at horizon 5) is fix 9n, owned by this row.
+- State: fixing. Findings: X164-F3 (blocker), F1, F5, F6 (major), F2, F4 (minor). F1 and F3 merged (cleverly-tmle #1093). F2 and F4 are in cleverly-tmle #1101. F6 (scale memory) went to X137. F5 (A1: the default cumulative bound under-covers at horizon 5) is fix 9p, owned by this row.
 - A1: done. At 128k the deficit plateaus, which routes to F5 major. q05 isolates the default `g_bounds` (`probes/q05_a1_gbounds.py`, results in `probes/results/`). Findings review 3 kept major and listed the fix candidates (a) to (d); it recommends (b) a sample-size-rate default cumulative bound plus (d) an inference-status downgrade when a bound binds.
 - Branches: plans `claude/x164-f5`; code `claude/x164-minors` (#1101).
 - Open PRs: cleverly-tmle #1101; plans #1511, #1512 (A1 128k fits); this plans PR (F5).
@@ -29,4 +29,4 @@ One dated entry per step, newest last.
 - 2026-12-09: plans #1494 merged. p08 probe closes review 1's coverage gaps (F4 minor: integer column names). A1 driver, gate reader, design test and plan; 200-draw pilot (G1 yes, G2 no on the pilot; controls flip; design test passes); treatment model shown correctly specified (clip never binds).
 - 2026-12-09: A1 design reviews 2 and 3; Rev 5 (dense-control red diagnosed by a declared dense 8,000 rung, G2 suspect cells, G1-no condition); self-test (58 checks) and design test pass; runner brief written.
 - 2026-12-09: A1 rungs 2k, 8k, 32k read (routed to 128k); F4 refusal narrowed after #1101's CI caught a pre-empted X163-F2 message; scale runners read: X164-F6 (SDR repeated-outcome memory, 17.4 GB at 1M x 100), rows/X136 and rows/X137 audit-evidence-X164.md.
-- 2026-12-09: A1 read at 128k (plateau, routes to F5 major). Diagnosis q05/q05b/q05c: the default cumulative bound causes it. Findings review 3 accepted with changes; X164-F5 filed; fix-table 9n.
+- 2026-12-09: A1 read at 128k (plateau, routes to F5 major). Diagnosis q05/q05b/q05c: the default cumulative bound causes it. Findings review 3 accepted with changes; X164-F5 filed; fix-table 9p.
