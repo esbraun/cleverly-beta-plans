@@ -41,3 +41,9 @@ start harness base hz-pooled-cf0-n10k
 hz-pooled-cf0-n10k: completed wall=15.5s learner=0.1s overhead=15.4s peak=0.48GB fits=3 planned=3
 /tmp/x137-ladder/base/hz-pooled-cf0-n10k
 start harness base hz-pooled-cf0-n30k
+hz-pooled-cf0-n30k: completed wall=50.4s learner=0.4s overhead=50.0s peak=0.96GB fits=3 planned=3
+/tmp/x137-ladder/base/hz-pooled-cf0-n30k
+start harness cand hz-pooled-cf0-n30k
+hz-pooled-cf0-n30k: completed wall=53.4s learner=0.4s overhead=52.9s peak=0.78GB fits=3 planned=3
+/tmp/x137-ladder/cand/hz-pooled-cf0-n30k
+start harness cand hz-pooled-cf0-n100k
