@@ -8,7 +8,7 @@
 - Running jobs: none. Scratch: /tmp/audit-X165, /tmp/x165-review, /tmp/x165-planreview, /tmp/x165-implreview, /tmp/x165-minreview (delete at row close).
 - Open decisions: F10 severity card to Eric (recommends major, fix after audit phase). Eric rated F1 major, fix after audit phase (card, 2026-12-09).
 - F10 constraint: registered SP at n=500 has min k_eff 8.6 (rows/X165/fixes/F10/registered_keff.py); a floor K <= 8 moves no registered study, K = 10 would need an SP n=500 rerun. The F10 fix also moves F1's refusals to DataError.
-- Next step: merge #1090 then #1096 on green CI. F10: plan rev 3 (two plan reviews applied); next a study declaration with Opus design review and runner brief; implementation after Eric's severity card. F6 (G66 id) needs X182's sign-off (it owns `_support_rows.py`). F8 goes with X168-F2 / X183. F11 is X137's (evidence note written); missing SNMM/BP guard noted to X141.
+- Next step: merge #1090 then #1096 on green CI. F10: plan rev 4 (three plan reviews applied, review 3 a sign-off). Next, once Eric answers the severity card: implement the floor and study hook, then the study declaration (it names the implementation commit), Opus design review and runner brief. F6 (G66 id) needs X182's sign-off (it owns `_support_rows.py`). F8 goes with X168-F2 / X183. F11 is X137's (evidence note written); missing SNMM/BP guard noted to X141.
 
 ## Log
 
@@ -24,3 +24,4 @@ One dated entry per step, newest last.
 - 2026-12-09: C6 ladders done (SNMM, blip, learned, separable); overhead passes, memory breaches filed as F11 (owner X137); evidence notes for X137 and X141.
 - 2026-12-09: F1 joint cell rule (all-level complement, one-hot reference, three-level joint sets) added to #1090 after an Opus review (ad7acacc).
 - 2026-12-09: F10 plan rev 2 and rev 3 after plan reviews 1 and 2 (k_eff floor, registered laws' k_eff table, study redesign).
+- 2026-12-09: F10 plan review 3 (sign-off of rev 3, ready with changes) applied as rev 4.
