@@ -213,14 +213,10 @@ git -C $CTMLE worktree remove --force $LIB; rm -rf $S
 
 ## For the row thread (not the runner)
 
-- **Before launch: settle the open point.** [declaration.md](declaration.md), "Open point before
-  launch": rule 3' (a) as written reads iid_equal100's and iid_equal100_noid's ATT on their own
-  fits, and at D3's rates that sends the run to rule 6' with probability near 1 (the plan's 0.017
-  came from the two controls pooled per estimand). Decide whether the plan is amended or the run
-  goes ahead as written. An amendment changes `d4_select.py` (and its tests and the declaration).
-  The run guard checks the whole `d4/` folder, so commit the amendment, then set `RUN=` above to
-  that commit's full hash in a following commit, before any shard starts: the rule is then fixed
-  before any D4 replicate exists.
+- **Settled before launch.** The pre-run design review amended rule 3' (a) (law average) and the
+  emulated MOVER (declaration, "Pre-launch amendments"), committed them, and set `RUN=` above to
+  that commit in a following commit. Any further change under `d4/` needs a new `RUN` pin before
+  any shard starts.
 - Results land in `rows/X151/fixes/F5/d4/result/units/<key>/` on `$BR`, with one log per shard in
   `result/` and `routing.json` beside the phase A units. A phase is complete when every shard has
   reported finished.

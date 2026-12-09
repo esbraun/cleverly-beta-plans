@@ -17,8 +17,9 @@ Runner brief: [runner-brief.md](runner-brief.md). Smoke record: [smoke.md](smoke
 The rule is the plan's: 6b.5, rules 1'-6', the selection, F_is and the twin test, and 6b.6's
 calibration, as `d4_select.py` applies them. This file mirrors the plan and records what the plan
 leaves to the implementation ("Readings"). Where the plan text and this file differ, the plan's
-text wins and the difference is a defect of this file. **One point must be settled before the
-run is launched**: "Open point before launch" below.
+text wins and the difference is a defect of this file. Two points were amended before launch, after
+the pre-run design review ("Pre-launch amendments" below): rule 3' (a) reads the law average, and
+the emulated MOVER difference carries the df cap.
 
 ## Question
 
@@ -128,8 +129,10 @@ into their group on c_lab), and one in-sample group with every in-sample reading
   band's 99% Clopper-Pearson lower end at least 0.92; the group's near-floor band [F, 4F/3), pooled,
   CP99 lower end at least 0.92 when it holds at least 2000 fits (reported otherwise; not merged, not
   in the Holm family).
-- **Rule 3'.** (a) Every estimand of iid_equal100, iid_equal100_noid and ct_equal100 reads
-  c_lab ≥ F in at least 0.99 of its fits. (b) On iid_equal100_noid the multiplier on the half-width
+- **Rule 3'.** (a) Per estimand, the law average of the share of unerrored fits with c_lab ≥ F is at
+  least 0.99: the iid_equal100 law's share over iid_equal100 and iid_equal100_noid pooled (4000
+  fits) and ct_equal100's share (2000 fits), averaged with equal weight. The per-cell shares are
+  printed. (b) On iid_equal100_noid the multiplier on the half-width
   ((hi_b - lo_b)/(hi - lo)) over all its fits has median at most 1.02 and p90 at most 1.06.
   (c) The clustered controls' width multiplier (median and p90 per estimand), reported.
 - **Selection.** On the three cross-fitted groups: the first (b, F), smallest b then smallest F,
@@ -170,7 +173,7 @@ and the `C=1` rules are re-read at b + 1. A CP99 lower end above 0.95 is reporte
 
 | control | what it shows failing |
 | --- | --- |
-| rule 3' (a): iid_equal100, iid_equal100_noid, ct_equal100 | F too high for well-supported fits: a share under 0.99 with c_lab ≥ F |
+| rule 3' (a): iid_equal100 (with iid_equal100_noid), ct_equal100 | F too high for well-supported fits: a law-average share under 0.99 with c_lab ≥ F |
 | rule 3' (b): iid_equal100_noid | the correction is not inert on a well-supported unclustered fit (b too large for the width cap) |
 | rule 3' (c): the clustered controls | the width cost of reading the factor on vs_cl (reported) |
 | twin test, with its witness (test 17 on `twin_fixture.json`) | the clustered stratum with c_fac < F covering below its unclustered twins at matched c_lab: the cluster-level count does not carry the correction there |
@@ -197,10 +200,17 @@ and the `C=1` rules are re-read at b + 1. A CP99 lower end above 0.95 is reporte
   `reference_df` = min(reference_df, cap). Unclustered: `curve_t_reference` on and
   `small_sample_df` = cap, so the interval is a t at max(cap, 5) on the shipped scale (the library
   floors the curve t at 5; for a supported fit cap ≥ F - 1 ≥ 9, so the floor never binds). A MOVER
-  difference scales each component's variance by the difference's multiplier and gives each the
-  difference's cap. A changed scale raises, and is recorded as an error. The literal reading
+  difference scales each component's variance by the difference's multiplier, gives each the
+  difference's cap, and forms the correlated MOVER limits over the components' own t-referenced
+  range-logit limits (`d4._mover_t`, with the library's `implied_correlation` and `mover_ci`). At
+  `a8e33bfe` the library's `_mover_interval` reads normal component limits whatever their
+  reference, so `interval_reference` alone would store the shipped z interval with df_c = cap on
+  every unclustered contrast (pre-launch amendment 2). A changed scale raises, and is recorded as an
+  error. The literal reading
   (`reference_df` on every estimate) is stored as `xlo_b`, `xhi_b` and reported only. The library
-  change must reproduce `emulate` before the registered study.
+  change must reproduce `emulate` before the registered study: it must keep the range-logit, MOVER
+  and skew-t shapes under the cap rather than bail to an identity t when `reference_df` is set, and
+  its MOVER must read each component's t reference.
 - **R2. SE ratio df.** df_c is the df the corrected interval used (the cap on clustered fits, the
   curve t df on unclustered ones; ∞ for z). It depends on c_lab only, so one df_c serves every b.
   The asymmetric half-width is (hi_b - lo_b)/2. sd(psi) has ddof 1. A band whose sd(psi) is 0 or
@@ -246,27 +256,42 @@ and the `C=1` rules are re-read at b + 1. A CP99 lower end above 0.95 is reporte
 - **R23. Storage.** `wd` is stored per arm (it equals vs when w = 1); `vscl` is NaN on unclustered
   fits.
 
-## Open point before launch: rule 3' (a) on iid_equal100's ATT
+## Pre-launch amendments (design review of d4)
 
-Rule 3' (a) as written reads each control estimand on its own fits. On D3, iid_equal100's ATT
-share with c_lab ≥ F is 0.9945, 0.9865, 0.971 and 0.960 at F = 10, 15, 20 and 25 (vs_att of
-`d3/result/units/9c733212db_a8e33bfe54/iid_equal100`); ct_equal100's is 1.000, 1.000, 1.000 and
-0.9885. The plan's figures (0.993 at 15, 0.986 at 20, 0.974 at 25, "the ct_equal100 ATT share")
-are the two controls pooled per estimand: `probes/r52_oc.py` line 124 groups the controls by
-estimand only. At D3's rate a single 2000-fit cell passes 0.99 at F = 15 with probability 0.10,
-and with iid_equal100_noid (smoke ATT share 0.983 at 15 on 300 fits) read too, about 0.01. F = 10
-passes rule 3' (a) but fails rule 1' under the plug-in. So the declared rule sends the run to
-rule 6' with probability near 1 under D3's rates, against the plan's 0.017. The smoke shows it:
-on 300 fits a control, rule 3' (a) fails at every F ≥ 15 on iid_equal100 and iid_equal100_noid
-ATT. This file does not change the rule. The row thread decides, before the run, whether the plan
-is amended (for example, rule 3' (a) on the ATT pooled as the probe read it, or the ATT left out
-of 3' (a)) or the run goes ahead on the rule as written.
+Made at the pre-run design review, before any draw from the `x151-f5-d4` stream
+([plan-review-1.md](../plan-review-1.md), "Design review of d4"). Both change the `RUN` pin.
+
+1. **Rule 3' (a) reads the law average.** As first declared, rule 3' (a) read each control
+   cell-estimand on its own 2000 fits. On D3, iid_equal100's ATT share with c_lab ≥ F is 0.9945,
+   0.9865, 0.971 and 0.960 at F = 10, 15, 20 and 25 (vs_att of
+   `d3/result/units/9c733212db_a8e33bfe54/iid_equal100`); ct_equal100's is 1.000, 1.000, 1.000 and
+   0.9885. The plan's figures (0.993 at 15, 0.986 at 20, 0.974 at 25) and its operating
+   characteristics (`probes/r52_oc.py` line 124) read the controls pooled per estimand, so the
+   per-cell rule was not the rule the plan's numbers describe: simulated with the OC's plug-in
+   truths, it sends the run to rule 6' in 0.981 of runs (0.994 under D3 - 0.005). The amendment
+   reads, per estimand, the iid law's share (iid_equal100 and iid_equal100_noid pooled, the same
+   law with and without the cluster id; c_lab does not read the id) and ct_equal100's, averaged
+   with equal weight, against 0.99. This is the probe's per-estimand pooling with each law weighted
+   once, so adding iid_equal100_noid as a third control does not tilt the reading toward the iid
+   law. The bar 0.99, the controls and F's grid are unchanged. With the OC's simulation and the
+   amended rule 3' (a) (scratch of the review, the OC's seed), the probability of a rule 6'
+   outcome is 0.012 under the plug-in truths (0.017 in the plan's OC), 0.168 under D3 - 0.005 and 0
+   under calibration. The test `test_rule3a_law_average` checks the reading, with the per-cell and
+   equal-cell-pooling readings as mutations.
+2. **The emulated MOVER difference carries the df cap** (reading R1). Before, `d4.emulate` passed
+   the t-referenced components to `interval_reference`, whose MOVER reads normal component limits:
+   every unclustered contrast stored its z interval with df_c = cap, so rule 1' would have read a
+   t ratio against a z interval. `test_emulate_keeps_shape_and_caps_df` checks that the emulated
+   interval reproduces the shipped one at a large cap and widens at cap 9, with the library's own
+   MOVER as the mutation that does not.
 
 ## Smoke (smoke.md)
 
 Routing on 300 draws a cell, phase A on all 60 cells at 300 replicates (18,000 fits, 0 errors),
 `d4_select.py select --smoke` end to end, phase SL at 2 replicates a cell, `calibration --smoke
---assume`, and the 20 tests of `test_d4_select.py`. Timings are in smoke.md.
+--assume`, and the tests of `test_d4_select.py` (23 after the pre-launch amendments). Timings are
+in smoke.md. After the amendments the review reran routing and phase A at 6 replicates a cell on
+the smoke stream (0 errored fits) and `select --smoke` end to end.
 
 ## Cost
 

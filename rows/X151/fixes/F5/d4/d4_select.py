@@ -406,12 +406,31 @@ def evaluate(R, sets, groups, b, F, drops=None):
 
 
 def rule3(R, b, F):
-    """(a) the controls' label share; (b) iid_equal100_noid's width multiplier; (c) the clustered controls'."""
-    a_share = {}
+    """(a) the controls' label share; (b) iid_equal100_noid's width multiplier; (c) the clustered controls'.
+
+    3' (a) reads, per estimand, the law average of the share of unerrored fits with c_lab >= F: the
+    iid law's share over iid_equal100 and iid_equal100_noid pooled, and ct_equal100's, averaged with
+    equal weight (pre-launch amendment of the declaration; plan 6b.5). The per-cell shares are
+    reported in ``cell_share``."""
+    cell_share = {}
     for cell in C.CONTROLS_3A:
         for est in C.BY_NAME[cell]["estimands"]:
             x = R.a.get((cell, est))
-            a_share[(cell, est)] = float((x["c_lab"][x["ok"]] >= F).mean()) if x is not None and x["ok"].any() else None
+            cell_share[(cell, est)] = float((x["c_lab"][x["ok"]] >= F).mean()) if x is not None and x["ok"].any() else None
+    a_share = {}
+    for est in sorted({e for law in C.LAWS_3A for cell in law for e in C.BY_NAME[cell]["estimands"]}):
+        per_law = []
+        for law in C.LAWS_3A:
+            xs = [R.a.get((cell, est)) for cell in law]
+            if any(x is None for x in xs):
+                per_law = None
+                break
+            lab = np.concatenate([x["c_lab"][x["ok"]] for x in xs])
+            if not lab.size:
+                per_law = None
+                break
+            per_law.append(float((lab >= F).mean()))
+        a_share[est] = float(np.mean(per_law)) if per_law else None
     fail_a = [k for k, v in a_share.items() if v is None or v < CONTROL_SHARE]
     mm = np.concatenate([R.a[(C.CONTROL_3B, e)]["mult"][b][R.a[(C.CONTROL_3B, e)]["ok"]]
                          for e in C.BY_NAME[C.CONTROL_3B]["estimands"] if (C.CONTROL_3B, e) in R.a])
@@ -425,7 +444,7 @@ def rule3(R, b, F):
             if x is not None:
                 v = x["mult"][b][x["ok"] & np.isfinite(x["mult"][b])]
                 c[(cell, est)] = (float(np.median(v)), float(np.quantile(v, 0.9))) if v.size else None
-    return {"share": a_share, "fail_a": fail_a, "median": med, "p90": p90, "fail_b": fail_b, "clustered": c,
+    return {"share": a_share, "cell_share": cell_share, "fail_a": fail_a, "median": med, "p90": p90, "fail_b": fail_b, "clustered": c,
             "fail": bool(fail_a) or fail_b}
 
 
@@ -501,7 +520,9 @@ def _print_eval(e, label=""):
         r2.append(f"{g} {v['status']} [{bs}] near n {nf['n']} cov {nf['point']:.4f} "
                   f"CP {nf['cp_lo']:.4f}{'' if nf['tested'] else ' (reported)'}")
     r3 = e.get("rule3")
-    s3 = (f"; 3'(a) min share {min(v for v in r3['share'].values() if v is not None):.4f} fail {r3['fail_a']}; "
+    s3 = ("; 3'(a) law-average share " + ", ".join(f"{k} n/a" if v is None else f"{k} {v:.4f}" for k, v in r3["share"].items())
+          + f" fail {r3['fail_a']} (per cell: " + ", ".join(f"{c} {e} {'n/a' if v is None else f'{v:.4f}'}"
+                                                           for (c, e), v in r3["cell_share"].items()) + "); "
           f"3'(b) median {r3['median']:.4f} p90 {r3['p90']:.4f}{' FAIL' if r3['fail_b'] else ''}") if r3 else ""
     print(f"  {label}b={e['b']} F={e['F']}: {e['outcome'].upper()}; rule 1': m {e['m']}, min p {fmt(e['min_p'])} "
           f"vs {fmt(ALPHA / e['m'] if e['m'] else None)}, Holm rejects {len(e['rule1_rejected'])}; "

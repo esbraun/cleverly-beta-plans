@@ -134,6 +134,10 @@ DISPLAY = C3.DISPLAY
 GROUP = C3.GROUP
 CONTROLS_CL = ("iid_equal100", "ct_equal100")          # the clustered controls: always gated
 CONTROLS_3A = ("iid_equal100", "iid_equal100_noid", "ct_equal100")   # rule 3' (a)
+# rule 3' (a)'s laws: a law's share pools its cells; the laws are averaged with equal weight
+LAWS_3A = (("iid_equal100", "iid_equal100_noid"), ("ct_equal100",))
+assert sorted(c for law in LAWS_3A for c in law) == sorted(CONTROLS_3A)
+assert all(len({BY_NAME[c]["law"]["d2"] for c in law}) == 1 for law in LAWS_3A)
 CONTROL_3B = "iid_equal100_noid"                       # rule 3' (b)
 # the twin test's stratum laws: the 12 clustered D3 sparse cells (not the controls)
 TWIN_STRATUM = tuple(c["name"] for c in D3CELLS if c["id"] and c["name"] not in CONTROLS_CL)

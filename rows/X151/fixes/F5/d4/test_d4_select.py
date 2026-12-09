@@ -288,3 +288,68 @@ def test_calibration_choice():
     assert S.calibration_choice(15, med) == (0.02, 22.5)
     assert S.calibration_choice(10, med) == (0.015, 15.0)
     assert S.calibration_choice(25, med)[0] == 0.03
+
+
+# ------------------------------------------------------------------------------- rule 3' (a)
+def _controls(F, share):
+    """The three rule 3' (a) controls; share[(cell, est)] of each cell's 1000 fits read c_lab >= F."""
+    rng = np.random.default_rng(5)
+    frames = []
+    for cell in C.CONTROLS_3A:
+        for est in C.BY_NAME[cell]["estimands"]:
+            n = 1000
+            k = int(round(share.get((cell, est), 1.0) * n))
+            c = np.r_[np.full(k, 100.0), np.full(n - k, F - 1.0)]
+            frames.append(_frame(cell, est, c, np.ones(n, bool), rng, clustered=C.BY_NAME[cell]["id"]))
+    return _readings(frames)[1]
+
+
+def test_rule3a_law_average():
+    F = 15
+    # the iid law short on the ATT (0.986 on both of its cells), ct_equal100 full: law average 0.993
+    R = _controls(F, {("iid_equal100", "att"): 0.986, ("iid_equal100_noid", "att"): 0.986})
+    r3 = S.rule3(R, 0, F)
+    assert r3["share"]["att"] == pytest.approx((0.986 + 1.0) / 2)
+    assert r3["fail_a"] == [] and not r3["fail"]
+    assert r3["cell_share"][("iid_equal100", "att")] == pytest.approx(0.986)
+    # mutation: the per-cell reading (rule 3' (a) as first written) fails this run
+    assert [k for k, v in r3["cell_share"].items() if v < S.CONTROL_SHARE] == [("iid_equal100", "att"),
+                                                                               ("iid_equal100_noid", "att")]
+    # ct_equal100 at 0.975, the iid law full: law average 0.9875 fails; pooling the three cells
+    # equally (0.9917) would pass, so the two laws carry equal weight
+    R = _controls(F, {("ct_equal100", "ey0"): 0.975})
+    r3 = S.rule3(R, 0, F)
+    assert r3["share"]["ey0"] == pytest.approx(0.9875) and r3["fail_a"] == ["ey0"] and r3["fail"]
+    assert (2 * 1.0 + 0.975) / 3 >= S.CONTROL_SHARE
+
+
+# ------------------------------------------------------------------------------- reading R1
+@pytest.fixture(scope="module")
+def unclustered_fit():
+    import d3
+    import d4
+    cell = C.BY_NAME["L0.02_noid"]
+    rng, rs = d4.rep_seeds(cell["name"], 0, "x151-f5-d4-test")
+    d, cov, _, _ = L.draw(cell, rng)
+    return d4, d3.fit(cell, d, cov, rs)
+
+
+@pytest.mark.parametrize("est, scale", [("ate", "mover"), ("ey1", "range_logit")])
+def test_emulate_keeps_shape_and_caps_df(unclustered_fit, est, scale):
+    import dataclasses
+
+    from cleverly.inference.influence import interval_reference
+    d4, r = unclustered_fit
+    e = r[est]
+    assert e.n_clusters == e.n and e.interval_scale == scale
+    big, _ = d4.emulate(e, 1.0, 1e6)
+    small, _ = d4.emulate(e, 1.0, 9.0)
+    assert big.interval_scale == small.interval_scale == scale
+    assert (big.lower, big.upper) == pytest.approx(tuple(map(float, e.ci)), rel=1e-4)   # z limit: shipped
+    assert small.lower < big.lower - 1e-4 and small.upper > big.upper + 1e-4             # the cap widens
+    if scale == "mover":
+        # mutation: the library's MOVER over the t-referenced components ignores their df (normal
+        # component limits at a8e33bfe), so it would store the shipped z interval at cap 9
+        comps = tuple(d4._with_df(dataclasses.replace(c, curve_t_reference=True), 9.0) for c in e.components)
+        z = interval_reference(dataclasses.replace(e, components=comps))
+        assert (z.lower, z.upper) == pytest.approx(tuple(map(float, e.ci)), rel=1e-4)

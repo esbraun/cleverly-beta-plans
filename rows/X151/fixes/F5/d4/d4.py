@@ -53,6 +53,7 @@ import json  # noqa: E402
 import subprocess  # noqa: E402
 import sys  # noqa: E402
 import time  # noqa: E402
+import typing  # noqa: E402
 import zlib  # noqa: E402
 
 import numpy as np  # noqa: E402
@@ -90,13 +91,49 @@ def _with_df(x, cap):
     return x
 
 
+def _t_df(e, cap):
+    """The curve t df of a capped unclustered estimate: cap, or min(its own curve df, cap) when it
+    already declared the curve t reference (min(reference_df, cap) on the unclustered side)."""
+    if e.curve_t_reference and e.small_sample_df is not None:
+        return min(float(e.small_sample_df), float(cap))
+    return float(cap)
+
+
+class _Interval(typing.NamedTuple):
+    lower: float
+    upper: float
+    interval_scale: str
+
+
+def _mover_t(e2, comps):
+    """Correlated MOVER of a bounded difference over its components' own limits.
+
+    The library's `_mover_interval` with each component's range-logit limits read under the
+    component's own reference (here the t of `curve_t_reference` at the capped df) in place of the
+    normal: the component limits are the components' own `ci`, and the correlation is implied by
+    the three (multiplied) variances as in the library. With every df infinite it reproduces
+    `interval_reference(e2)` (test_d4_select.py, test_emulate_*)."""
+    from cleverly.inference.influence import implied_correlation, mover_ci
+    if e2.policy is not None:
+        raise RuntimeError("emulation: a policy-weighted MOVER difference is not emulated")
+    lims = [tuple(map(float, c.ci)) for c in comps]
+    rho = implied_correlation(e2._default_variance(), comps[0]._default_variance(), comps[1]._default_variance())
+    if not np.isfinite(rho):
+        return _Interval(float("nan"), float("nan"), "mover")
+    lo, hi = mover_ci(float(comps[0].psi), lims[0], float(comps[1].psi), lims[1], correlation=rho)
+    return _Interval(float(lo), float(hi), "mover")
+
+
 def emulate(e, m, cap):
     """The corrected interval (6b.7 item 1) through `interval_reference`, keeping the shipped shape.
 
     Clustered: variance x m, reference_df = min(reference_df or inf, cap). Unclustered: variance
-    x m and the curve's t reference at df cap (the library floors it at 5); a MOVER difference
-    scales and caps each component with the difference's m and cap. Returns (IntervalReference,
-    df used or None for z)."""
+    x m and the curve's t reference at df cap (the library floors it at 5). A MOVER difference
+    scales and caps each component with the difference's m and cap, and its limits are correlated
+    MOVER over the components' own (t) range-logit limits (`_mover_t`): at a8e33bfe the library's
+    MOVER reads normal component limits whatever their reference, so `interval_reference` alone
+    would drop the df cap on every unclustered contrast. Returns (interval with .lower, .upper,
+    .interval_scale; df used or None for z)."""
     from cleverly.inference.influence import interval_reference
     R = dataclasses.replace
     if e.n_clusters < e.n:
@@ -104,12 +141,13 @@ def emulate(e, m, cap):
         e2 = R(e, variance=e.variance * m, reference_df=ref)
         return interval_reference(e2), e2.effective_df
     if e.interval_scale == "mover":
-        comps = tuple(_with_df(R(c, variance=c.variance * m, curve_t_reference=True), cap) for c in e.components)
+        comps = tuple(_with_df(R(c, variance=c.variance * m, curve_t_reference=True), _t_df(c, cap))
+                      for c in e.components)
         e2 = R(e, variance=e.variance * m, components=comps)
         if e2.interval_scale != "mover":
             raise RuntimeError(f"emulation changed the interval scale: mover -> {e2.interval_scale}")
-        return interval_reference(e2), comps[0].effective_df
-    e2 = _with_df(R(e, variance=e.variance * m, curve_t_reference=True), cap)
+        return _mover_t(e2, comps), comps[0].effective_df
+    e2 = _with_df(R(e, variance=e.variance * m, curve_t_reference=True), _t_df(e, cap))
     if e2.interval_scale != e.interval_scale:
         raise RuntimeError(f"emulation changed the interval scale: {e.interval_scale} -> {e2.interval_scale}")
     return interval_reference(e2), e2.effective_df

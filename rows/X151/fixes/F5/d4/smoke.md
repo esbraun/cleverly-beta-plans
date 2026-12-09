@@ -45,7 +45,17 @@ F = 10 rule 1' rejects under the plug-in (3 to 6 Holm rejections), and at every 
 fails on iid_equal100 and iid_equal100_noid ATT (share with c_lab ≥ F 0.983 at 15, 0.967 at 20,
 0.960 at 25, against 0.99). At 300 replicates the Holm steps of rules 1' and 2' reject nothing at
 F = 15 with b ≥ 2 and at F = 20 with b ≥ 1. This is a smoke at 300 replicates, not a reading of the run; it is recorded because it
-shows the open point of the declaration ("Open point before launch") on the smoke stream.
+showed the per-cell rule 3' (a) failing on the smoke stream, which the declaration's pre-launch
+amendment 1 replaced with the law average.
+
+## After the pre-launch amendments (design review)
+
+The design review fixed the emulated MOVER (declaration, pre-launch amendment 2) and amended rule
+3' (a), then reran routing (`--reps 6`) and phase A (`--reps 6`, all 60 cells, 360 fits, 0 errored)
+on the smoke stream with the amended files uncommitted, and `d4_select.py select --smoke` end to
+end. At cap 9 the emulated L0.02_noid ATE interval widens from the shipped z interval (0.0986,
+0.3154 at cap 14; 0.0923, 0.3207 at cap 9 on one review replicate); before the fix it stayed at the
+shipped interval for every cap. The scratch was deleted.
 
 ## Counts the smoke showed (median c_lab)
 

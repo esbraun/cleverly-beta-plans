@@ -1,5 +1,11 @@
 # X151-F5 (with F4): fix plan, rev 5.2
 
+Pre-launch amendments of rev 5.2, 2026-12-09, from `plan-review-1.md` "Design review of d4", made
+before any draw of the fresh run's stream: rule 3' (a) reads the law average of the control share
+(6b.5), and 6b.7 item 1's `interval_reference` must keep the shipped interval shapes under the df
+cap, with MOVER reading each component's t reference. `d4/declaration.md`, "Pre-launch
+amendments", gives the reasons and numbers.
+
 Rev 5.2, 2026-12-09, remediates C1 and C2 of `plan-review-1.md` "Confirmation of rev 5.1" (the
 mapping is in that file's "Review of rev 5.1 confirmation remediation").
 
@@ -999,7 +1005,11 @@ and F as module constants. Each replicate is fitted once. The runner stores the 
 evaluates each candidate b through the library's own interval rule
 (`interval_reference(estimate, std_error=se_b)`, with `se_b` the corrected standard error and the
 estimate's capped `reference_df`). The selection therefore reads the shipped interval shapes, not
-the probe's half-width scaling. Per replicate and estimand it stores:
+the probe's half-width scaling. (Pre-launch amendment: the change has not landed at the run's
+library commit, and `interval_reference` as it stands replaces a range-logit or MOVER interval with
+an identity t once `reference_df` is set. The fresh run forms the corrected interval in the study
+(`d4.emulate`, `d4/declaration.md` reading R1) with the shipped shapes kept, and 6b.7 item 1 must
+reproduce it.) Per replicate and estimand it stores:
 
 - psi, se, the shipped lo and hi, and the reference df;
 - c_lab and c_fac, and vs and vs_cl per arm;
@@ -1016,8 +1026,10 @@ count c_lab (the row count, for clustered fits too). **The grid is a check of F 
 search** (review finding 11):
 
 - F = 10 fails under the plug-in in every simulated run.
-- F = 20 and 25 fail rule 3' (a) on the ct_equal100 ATT share, which is 0.993 at 15, 0.986 at 20
-  and 0.974 at 25 on D3. Rule 3' (a) alone fails in about 4% of simulated runs at F = 15.
+- F = 20 and 25 fail rule 3' (a) on the controls' ATT share, which is 0.993 at 15, 0.986 at 20
+  and 0.974 at 25 on D3, iid_equal100 and ct_equal100 pooled per estimand (`probes/r52_oc.py`;
+  iid_equal100 alone reads 0.9865, 0.971 and 0.960, ct_equal100 alone 1.000, 1.000 and 0.9885).
+  Rule 3' (a), so pooled, alone fails in about 4% of simulated runs at F = 15.
 - 20 and 25 are kept only as margin for a fresh draw.
 
 A selection at the top of the b grid (b = 4) returns the plan to review; the grid is not extended
@@ -1119,8 +1131,13 @@ in-sample reading).
   The Clopper-Pearson bar replaces rev 5's "point coverage at least 0.94" clause. That clause
   false-failed a calibrated world in 11.6% of runs at F = 10, through small bands (finding 11).
 - **Rule 3' (controls; rev 5.1 splits it in three).**
-  - (a) Label share. Every estimand of iid_equal100, iid_equal100_noid and ct_equal100 reads
-    c_lab ≥ F in at least 0.99 of its 2000 fits.
+  - (a) Label share (pre-launch amendment). Per estimand, the law average of the share of
+    unerrored fits with c_lab ≥ F is at least 0.99: the iid_equal100 law's share over
+    iid_equal100 and iid_equal100_noid pooled (4000 fits), and ct_equal100's (2000 fits), averaged
+    with equal weight. As first written, each control cell-estimand was read on its own 2000 fits;
+    that is not the reading the operating characteristics simulated (pooled per estimand), and at
+    D3's iid_equal100 ATT share (0.9865 at F = 15) it sends the run to rule 6' in 0.98 of
+    simulated runs under the plug-in. The per-cell shares are reported.
   - (b) Unclustered inertness, on iid_equal100_noid. The corrected half-width multiplier over all
     its fits has median at most 1.02 and p90 at most 1.06. D3 stand-in, iid_equal100 on its row
     count (median / p90):
@@ -1257,6 +1274,11 @@ D3's own in-sample cells resolve the top rung in place of a simulation (C6; `pro
 | calibrated (every band 0.95, shares 1) | 1.000 | b = 0, F = 10: 0.956; b = 0, F = 15: 0.043 | 0 |
 | D3 − 0.005 everywhere | 0.829 | b = 3, F = 15: 0.467; b = 2, F = 15: 0.280; b = 1-2, F = 20: 0.073 | 0.171 (0.135 top of grid) |
 
+With rule 3' (a) as amended (the law average; the same simulation with the iid law's share drawn
+on 4000 fits and ct_equal100's on 2000, in the d4 design review's scratch), review has probability
+0.012 under the plug-in (0.011 top of grid), 0 calibrated and 0.168 under D3 − 0.005 (0.148 top of
+grid); the plug-in selections are b = 1, 2, 3 at F = 15 with 0.531, 0.354 and 0.102.
+
 - Under the plug-in, the pass probabilities at F = 15 are 0.515, 0.723, 0.856 and 0.907 for
   b = 1-4. b = 0 never passes at F = 15: rule 1' fails in 0.73 of runs, and the near-floor CP bar
   fails in 0.19.
@@ -1334,8 +1356,13 @@ change") no longer holds. The names are proposals; read the exact sites at code 
      `reference_df = min(reference_df, leverage.df)` (a missing reference_df counts as infinite).
      The refit jackknife and refit replicate routes take the df cap only (6b.3). The record is
      stored on the estimate so the summary, `interval_reference` and the assessment can read it.
-     `interval_reference` (line 2912) needs no change: it reads the estimate's variance and
-     `reference_df`, so range-logit, MOVER and the skew-widened t all inherit the correction.
+     `interval_reference` (line 2912) needs a change (pre-launch amendment; the claim that it needs
+     none was false). `_range_scale`, `_mover_arms` and `_skew_reference` return nothing when
+     `reference_df` is set, so a capped unclustered estimate falls to an identity-scale t, and
+     `_mover_interval` forms its component limits on the normal whatever their reference. The
+     change keeps the range-logit, MOVER and skew-widened shapes under the cap, reads the cap as a
+     t on that scale, and has MOVER combine each component's t-referenced limits. It must
+     reproduce `d4.emulate` (`d4/declaration.md`, reading R1) on the fresh run's stored fits.
 2. `src/cleverly/_inference_status.py`: `ARM_SUPPORT_FLOOR` (selected F) and
    `ARM_LEVERAGE_ALLOWANCE` (selected b), both `Final[float]` and both pinned to the registered
    declaration, together with `ARM_SUPPORT_FLOOR_IN_SAMPLE` (F_is, or `inf` when the in-sample
