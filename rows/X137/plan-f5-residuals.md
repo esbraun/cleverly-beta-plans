@@ -1,6 +1,6 @@
 # X137 part 2b: X168-F5 residuals (a) and (c)
 
-Rev 1, 2026-12-09. Owner: X137. Finding: X168-F5 (TRACKER fix table 9d), residuals (a), (b), (c)
+Rev 2, 2026-12-09 (review 1 remediated: `implementation-review-2b-1.md`). Owner: X137. Finding: X168-F5 (TRACKER fix table 9d), residuals (a), (b), (c)
 in its disposition and `evidence.md`. Code: cleverly-tmle `claude/x137-part2b`, built on part 2a
 (`claude/project-thread-4ejr6p`).
 
@@ -34,19 +34,36 @@ innermost cleverly frames. At 30k x 100, in n-vectors (one design = 101):
 | held-node factors of one | 38 | | |
 | clever covariates, node scores | 75 | | |
 
-`part2b/retained.py` measures the result's retained array bytes (buffers counted once, the panel
-excluded) beside the traced peak: at 3k x 100 iterated mean, 12.4 designs peak, 8.0 retained
-records, 4.4 excess.
+`part2b/retained.py` measures the result's retained records beside the traced peak: numpy
+buffers reachable from the result, each counted once by its owning base, and only those allocated
+during the traced fit (review R8: about 2 designs reachable from the result predate the fit, the
+study's input and panel, and were never in the peak). It prints the records by allocation site.
+Part 2b head, 3k x 100, cross-fitted, traced, in designs:
+
+| model | peak | records | excess |
+| --- | --- | --- | --- |
+| iterated mean | 11.98 | 6.82 | 5.16 |
+| hazard | 10.39 | 3.21 | 7.18 |
+
+The audit judges whole-process RSS (audit README, Measurement), which ran about 4 designs above
+the traced peak at R0 in part 2a; the hazard cells are therefore the tight ones, and the ladder
+records both.
 
 ## 2. Changes (analysis-preserving: every estimate, influence curve and diagnostic bit for bit)
 
 - **E1 (residual c). Pooled stacks predicted in row blocks.** `StackedRows.predict_block`
-  (65,536 rows, a multiple of 8 so a row keeps its offset modulo 64) makes
-  `cross_fit_companion` predict a stack block by block: `block(start, stop)` builds the whole
+  (65,536 rows) makes `cross_fit_companion` predict a stack block by block: `block(start, stop)` builds the whole
   stack's rows in its memory order (F when the node design is F-ordered), and a cross-fitted
   fold's test rows are gathered block by block in C order as before. A single-fold pooled fit
-  then never holds a whole `(n T, w + 1)` stack. Bit identity rests on learners predicting row by
-  row; a 16-row-block witness against the materialised-stack fit covers one and two causes,
+  then never builds the whole `(n T, w + 1)` prediction stack; its training rows (the at-risk
+  rows, about three quarters of the stack on X168's route) are still built, so E1 shows at sizes
+  where prediction, not training, sets the peak. Blocks are preallocated into one output (review
+  R3). Bit identity rests on learners predicting row by row with one BLAS thread: with several,
+  OpenBLAS splits a product by row count, so a block's value can move in its last digit, the
+  class of change `cleverly/learners/_threads.py` already documents for thread counts; the code
+  and the technical reference state this contract (review R1, documented rather than waived by
+  re-measurement). A structural witness shows a one-fold fit never asks for a whole stack
+  (review R2); a 16-row-block witness against the materialised-stack fit covers one and two causes,
   iterated mean and hazard, one and three folds; the A/B of section 3 covers the shipped
   learners (L0 and the default library) at sizes past one block.
 - **E2. The hazard walk holds two states.** A rejected candidate is released before the next is
@@ -68,14 +85,18 @@ records, 4.4 excess.
 
 ## 3. Measurement
 
-On the branch head against main with part 2a, alternated, X145 harness, X168's route and seeds,
+On the branch head against part 2a's head, alternated, X145 harness, X168's route and seeds,
 L0, warm repeats 3, one idle 4-core session (a runner thread, brief written after review):
 node-wise R0, n 300k and p 20 on both models; pooled cross-fitted 30k and 100k and single-fold
 (`cross_fit=False`) 10k, 30k, 100k on both models. Each cell also gets `retained.py`'s records
-at its size. Judgement per cell: node-wise peak above data less the retained records against 8
+at its size. Every cell reports raw peak (RSS, judged; traced beside it), records and excess, for
+before and after, and attributes each change to the column it moves (review R9: E4 and E5 lower
+peak and records together where the result keeps the array, so the excess alone would hide them). Judgement per cell: node-wise peak above data less the retained records against 8
 designs; the node-wise 1M x 100 extrapolation (100k, 300k) against 8 GB; pooled R0 against
 3 GB; pooled 1M extrapolations against 8 GB + M_train (cross-fitted, residual b, and now single
-fold, residual c, since E1 removes the whole stack). Estimates byte-equal on every cell.
+fold, residual c, since E1 removes the whole stack). Estimates byte-equal on every cell. The pooled A/B already run (`part2b/ab/`) is byte-equal on
+six cells: L0 cross-fitted and single fold on both models, and the default library single fold
+only on both models.
 
 ## 4. Guard
 
@@ -86,4 +107,6 @@ rechecked on the measured cells against `FACTOR` (3.5), refitting only a family 
 
 F5 closes when: every node-wise cell meets section 0's line; the node-wise 1M extrapolation is
 under 8 GB; the pooled 1M extrapolations (cross-fitted and single fold) are under 8 GB +
-M_train; estimates byte-equal. Otherwise the residual stays open with its numbers.
+M_train; estimates byte-equal; the fast suite (`pytest -q -n auto --dist loadgroup`) and
+`nox -s docs` pass in CI; `python -m tests.docs_impact` is clean or waived with a true reason
+(review R10). Otherwise the residual stays open with its numbers.
