@@ -1438,6 +1438,45 @@ change") no longer holds. The names are proposals; read the exact sites at code 
      which the flag is false. The reason reads: "the arm's inverse-propensity weight sits in fewer
      than F effective clusters".
    - Precedence is as in item 2. The flag is stored on the estimate beside `LeverageCorrection`.
+8. **Scope at code time (classified at cleverly-tmle `77228de9`, branch
+   `claude/project-thread-rnoq4v`).** Item 3 and section 4, item 4 named the estimators. The code
+   classifies every estimator and estimand that divides by a propensity:
+   - **Covered (factor, cap and label).** `TMLE` with every `targeting=`, `DRTMLE`, `CTMLE` on an
+     admitted configuration, `AdaptiveIPTW` on a known mechanism, two-phase fits (the phase-two
+     weight is in `data.weights`, so it multiplies h), stratified, weighted, missing-outcome and
+     multi-arm fits, and repeated fold draws (the smallest count over the draws). The derived
+     estimates take the shared factor: contrasts, ratios, covariance, bands, truncation sweeps,
+     the marginal sensitivity bounds, the targeted missingness tilt, and replicate routes
+     (linearized: factor and cap; refit: cap only). Tests: `test_arm_leverage.py`
+     (`test_each_estimator_of_the_scope_takes_the_correction_and_the_label`, the fit
+     equivalence tests against `d4.emulate`) and `test_replicate_weights.py` (test 13).
+   - **Withheld, nothing to correct.** A `CTMLE` fit that selects its mechanism
+     (`working_mechanism_plugin`, F18) and an `AdaptiveIPTW` fit on an estimated mechanism
+     (`estimated_mechanism_plugin`, X36) show no interval. Neither is `supported`, which
+     satisfies section 5, test 10.
+   - **Label without a count.** The Riesz methods expose no `g_n` and take `sparse_arm_plugin`
+     with the reason "the arm count is not available for this estimator" (6b.8 test 14).
+   - **`AdaptiveTMLE`, not corrected and not labelled.** It builds its estimates outside
+     `TMLE._fit_single`. Every estimate is already `working_model_projection` (shown,
+     experimental, owner F40), so none is `supported`, and test 10's alternative branch holds
+     (`test_atmle_workflow.py::test_the_fit_is_outside_the_arm_leverage_scope`). The
+     derivation of 6b.2 (one logistic fluctuation per arm on h) does not describe its lasso
+     working model and its projection fluctuation, so applying the factor would assert a
+     correction for an estimator it was not derived for. Consequently `adaptive_tmle_selective`
+     and `adaptive_tmle_trial` do not move (regen-inventory.md). Owner: F44 (e) in
+     `docs/roadmap.md`.
+   - **`EPEstimator`.** Its curve carries no interval, so there is nothing to correct and no
+     label to stamp.
+   - **Estimands without a count.** Regimes, shifts, incremental and stochastic policies, MSMs,
+     effect modification, learned rules, intermediate (CDE) levels, missing treatment and custom
+     targets are outside section 4, item 4's list of estimands (arm mean, ATE, RR, OR, ATT, ATC)
+     and outside every D4 cell. The root cause applies to them, because each divides by a
+     propensity that can sit on a few rows. But vs is defined only for the arm means of one
+     mechanism, and no cell measured them. `TMLE._leveraged` returns them unchanged, and
+     `docs/technical-reference/inference.md` lists them. Owner: F44 (e), whose acceptance is a
+     derived count and a registered study per estimand.
+   - **Longitudinal** fits are out of scope (item 5).
+   - Item 7 is not implemented: the twin test has not run (D4 phase A is in progress).
 
 ### 6b.8 Tests (rev 5.1; amends section 5)
 
