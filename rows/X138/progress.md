@@ -10,11 +10,11 @@
   Deviations 1-9 declared in `plan.md` for implementation review 3.
 - Branches: plans `claude/x138-plan`; tmle `claude/x138-cost`; runner branches
   `claude/x138-calibrate` (PR #1490), `claude/x138-witnesses`.
-- Open PRs: plans #1490 (p02 records).
+- Open PRs: tmle #1098 (part A, opened 2026-12-09); plans #1490 (p02 records).
 - Running jobs: p04 witnesses (ltmle, survival) on the runner (brief `brief-witnesses.md`).
 - Open decisions: none. Eric 2026-12-09 kept the default library (no part A2).
-- Next step: implementation review 3; read ltmle and survival witnesses; docs checks; tmle PR;
-  plans PR with results, TRACKER 9f and row 119.
+- Next step: read ltmle and survival witnesses with p07 (wall) and p04 (CPU); merge #1098 when
+  green; plans PR with results, TRACKER 9f and row 119.
 
 ## Log
 
@@ -26,3 +26,4 @@ One dated entry per step, newest last.
 - 2026-12-09: resumed by "Finish X138 part A"; p02 runner requested.
 - 2026-12-09: Eric kept the default library. Warning, docs, review 1 and remediation; p02 run and p03 fit accepted; COSTS filled; p05 R1 statements; witnesses to a runner.
 - 2026-12-09: review 2 remediated; p06 plan step; OpenMP cap; wall stated over the CPU range; deviations declared.
+- 2026-12-09: review 3 (approve with changes) remediated; deviation texts corrected; p07 wall re-read (point passes); tmle #1098 opened.
