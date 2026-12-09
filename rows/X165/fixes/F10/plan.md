@@ -231,7 +231,7 @@ Where this list and the Study section below differ, this list wins.
   per-cell plug-in passes are reported and the top-up catches such a cell.
 - **Boundary:** screened at 600 kept fits; a below-nominal reading is confirmed on a fresh stream at
   3,000 kept fits, lowest screened arm per unit, at level 1 − 0.01/12.
-- **Resume key:** stage, HEAD, arguments, smoke flag, a hash of any dirty or untracked file under
+- **Resume key:** stage, the committed code (git tree hashes of `src` and `tests/studies`, so a checkpoint commit does not break a resume), arguments, smoke flag, a hash of any dirty or untracked file under
   `src` and `tests/studies`, and library versions; a declared run refuses a dirty tree.
 - **CPU-h:** tune 0.3, pilot 7, primary 50 at R = 2,800 (71 at 4,000, 114 at 6,400), boundary
   screen about 4 per band, top-up 0.1 to 2.3 per cell.
