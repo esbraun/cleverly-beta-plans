@@ -69,6 +69,8 @@ rule holds: no margin, law, budget or cell changes to pass a test.
 | 9g | X168-F7 | major: `SurvivalDRTMLE` about 20 designs, about 15 GB at 1M, unguarded (`findings/X168-F7.md`). Owner: X168 | packed `r`/`l`, guard term, witness, merged | none |
 | 9g | X165-F1 | major (Eric 12-09): SNMM fits a blip feature whose rows never take some treatment level and reads `supported`; the standardized eigenvalue cannot see it ([finding](external-review/library-audit-2026-12-06/findings/X165-F1.md)). Owner: X165, cleverly-tmle #1090 | count refusal before any learner, identification-ratio warning, witnesses, merged | none |
 | 9i | X165-F2 | major: `BlipProjection` with fewer than 40 clusters raises at the default `simultaneous=True` ([finding](external-review/library-audit-2026-12-06/findings/X165-F2.md)). Owner: X165, cleverly-tmle #1090 | reports no band under the t reference, test, merged | none |
+| 9j | X165-F10 | major (proposed): SNMM intervals cover 0.68 when the treatment is near-deterministic on a feature's rows; the F1 warning flags 12 of 47 such fits ([finding](external-review/library-audit-2026-12-06/findings/X165-F10.md)). Owner: X165 | plan + study, merged | X165-F1 |
+| 9k | X165-F3, F4, F5, F7, F9 | minor: refusal, note and doc texts (findings F3-F9). Owner: X165, cleverly-tmle #1096 | merged | X165-F1 |
 
 Not scheduled as fix work: owners whose reading finds no defect and whose interval errs wide or
 already reads experimental or refused. They close only when their study regenerates for another

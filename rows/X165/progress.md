@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: fixing. Audit done at tmle 7f92b9e2: promises P1-P34, probes, findings F1-F9, findings review 1, coverage C1-C7 (C6 scale waits on the blip, learned and separable ladders).
-- Branches: plans `claude/project-thread-295nza`; tmle `claude/project-thread-295nza` (F1 + F2, worktree /home/user/tmle-fix).
-- Open PRs: cleverly-tmle #1090 (F1 + F2; implementation review done and remediated; study moved: none).
-- Running jobs: R0 / n / p ladders of the blip, learned and separable routes (log /tmp/audit-X165/run_r0.log). Scratch: /tmp/audit-X165, /tmp/x165-review, /tmp/x165-planreview, /tmp/x165-implreview (delete at row close).
-- Open decisions: none. Eric rated F1 major (card, 2026-12-09).
-- Next step: merge #1090 on green CI (main is red at 7f92b9e2, and thread "Fix red main CI" owns that). Rerun r04 weak positivity and the p03d and p08 repros on the fix. Finish C6 (R1 cost, blip features stress), with evidence notes for X137 and X141. Then the minors PR: F3, F4 (X150 module), F5, F6 (X182 sign-off), F7, F9. F8 goes with X168-F2 / X183.
+- State: fixing. Audit done at tmle 7f92b9e2: promises P1-P34, probes, findings F1-F11, findings review 1, coverage C1-C7 (C6 done at L0 with an estimated R1 learner time).
+- Branches: plans `claude/project-thread-295nza`; tmle `claude/project-thread-295nza` (F1 + F2, worktree /home/user/tmle-fix) and `claude/x165-minors` (F3, F4, F5, F7, F9, worktree /home/user/tmle-minors, built on the first).
+- Open PRs: cleverly-tmle #1090 (F1 + F2; review remediated; 4a095621 shortens the ratio header after a CI width failure) and #1096 (minors, base #1090's branch; review remediated in 6b3cb848). Both wait on red main (`test_note_numbers_come_from_constants` degenerate_mechanism, owned by thread "Fix red main CI").
+- Running jobs: none. Scratch: /tmp/audit-X165, /tmp/x165-review, /tmp/x165-planreview, /tmp/x165-implreview, /tmp/x165-minreview (delete at row close).
+- Open decisions: F10 severity proposed major (as F1). Eric rated F1 major (card, 2026-12-09).
+- Next step: merge #1090 then #1096 on green CI. F10: plan + plan review, then a study declaration with design review. F6 (G66 id) needs X182's sign-off (it owns `_support_rows.py`). F8 goes with X168-F2 / X183. F11 is X137's (evidence note written); missing SNMM/BP guard noted to X141.
 
 ## Log
 
@@ -18,3 +18,6 @@ One dated entry per step, newest last.
 - 2026-12-09: probes p01 to p07 run (SNMM, blip projection, learned regimen, separable): smokes show no alarm; candidate findings noted for promises/findings step.
 - 2026-12-09: findings F1-F9 filed; findings review 1 remediated; F1 plan rev 2 passed plan review 1.
 - 2026-12-09: F1 + F2 implemented. Implementation review (Opus) said ready after remediation, and its findings were fixed in 714adec5. Notebook model-based-over-time re-executed. Opened cleverly-tmle #1090.
+- 2026-12-09: minors implemented; implementation review (Opus) found F3 too broad and F9 advising a fold change, plus F7 narrowing; all fixed (6b3cb848); opened cleverly-tmle #1096.
+- 2026-12-09: r04b on the fix: count rule refuses 153 of 200 reps; the 47 survivors cover 0.68 on the A1 blip and node-1 intercept, 12 warned. Filed F10 (major proposed).
+- 2026-12-09: C6 ladders done (SNMM, blip, learned, separable); overhead passes, memory breaches filed as F11 (owner X137); evidence notes for X137 and X141.

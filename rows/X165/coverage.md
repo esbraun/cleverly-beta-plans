@@ -88,17 +88,25 @@ k = 3 SE unless stated; the smoke alarm rule is the plan's (coverage below 0.90,
 
 ## C6 scale
 
-In progress. The table below holds cells done so far; the rest are running (L0 harness, routes in `probes/x165_routes.py`).
+Done at L0 (X145 harness, 4 cloud cores, 16 GB; routes in `probes/x165_routes.py`, commands in
+`scale/run_r0.sh`, tables in `scale/*-L0-table.md`; "LOADED" cells ran beside other ladders).
+R1 learner time is estimated from one timed L1 CatBoost fit (90k x 102, 4 threads, 5.3 s) times
+the counted fits; no R1 cell ran.
 
-| route | cell | wall | overhead | peak | fits (planned) | verdict so far |
-| --- | --- | ---: | ---: | ---: | --- | --- |
-| snmm | R0 | 33 s | 26.6 s | 1.75 GB (2.88 designs) | 200 (200) | pass |
-| snmm | n 300k | 103 s | | 4.72 GB | 200 | pass |
-| snmm | p 20 / 100 / 300 | | 10.2 / 28.5 / 67.1 s | 0.77 / 1.75 / 4.27 GB | 200 | p exponent about 0.8, pass |
-| blip | R0 (machine loaded) | 185 s | 176 s | 4.19 GB | 450 (450) | to judge against R1 learner time |
-| blip | n 10k / 30k | 12 / 54 s | 11 / 50 s | 0.82 / 1.49 GB | 450 | |
+| route | R0 overhead | R1 learner time (est.) | overhead verdict | R0 peak (above data, designs) | top of n ladder | 1M x 100 (linear from the top rungs) | memory verdict |
+| --- | ---: | ---: | --- | --- | --- | --- | --- |
+| SNMM | 26.6 s | about 1,050 s (200 fits) | pass | 1.75 GB (2.9) | 300k: 4.72 GB, 2.9 designs | about 15 GB | major (1M line): [X165-F11](../../external-review/library-audit-2026-12-06/findings/X165-F11.md) |
+| BlipProjection | 176 s | about 2,400 s (450 fits) | pass (< 0.5 x R1) | 4.19 GB (7.2 to 9.8) | 300k: harness guard at 9.6 GB, no library guard | about 38 GB | major (3 GB at R0, 8 designs, 1M line): X165-F11 |
+| learned regimen LTMLE | 49.9 s | about 640 s (120 fits) | pass | 1.92 GB (3.0) | R0 only | about 19 GB if proportional | major (1M line, proportional estimate): X165-F11 |
+| hazard-separable survival | 161 s | about 3,200 s (600 fits) | pass | 2.83 GB (42.9 wide-data designs; the pooled stack is the larger design) | R0 only | about 28 GB if proportional | to X137 under its pooled amendment (M_train not measured here) |
 
-Pending: blip n ladder top and p ladder, learned and separable ladders, and an R1 (CatBoost) cost estimate or runner brief. SNMM, blip and learned regimens have no public `planned_fits`. Both SNMM and blip take no `max_memory_bytes` (n/a).
+Exponents of library overhead: SNMM n 0.97 (100k to 300k), p 0.78 (20 to 300); blip n 1.05 (30k
+to 100k), p 0.80 (20 to 100). All under the 1.3 and 1.5 lines. Estimated R1 wall time: blip about
+43 min and separable about 56 min, so both defaults are usable (under 1 h on 4 cores) by the
+estimate, separable at the edge. SNMM, BlipProjection and learned regimens have no public
+`planned_fits`; SNMM and BlipProjection take no `max_memory_bytes` and have no memory guard
+(evidence to X141). Evidence notes: [X137](../X137/audit-evidence-X165.md),
+[X141](../X141/audit-evidence-X165.md).
 
 ## C7 API consistency
 
