@@ -2,19 +2,21 @@
 
 ## Current state
 
-- State: part A implemented on tmle `claude/x138-cost` (2c1498b9): priced `planned_fits`,
-  `CostWarning` before the outermost default-library fit, docs. Reviews 1 and 2 remediated.
-  p03: all six (member, task) models pass the 90k holdouts within 1.5x. R1 statements (p05).
-  p06 plan step on 8 engines: 0.06 to 1.9 s, `BlipProjection` 4.5 s (meets 1%, misses 2 s).
-  Point witness (p04): CPU 1.11x point (pass); wall passes only under deviation 8.
-  Deviations 1-9 declared in `plan.md` for implementation review 3.
+- State: plan-a1 rev 5 (price by member, task, rows, prevalence, screened; design shape;
+  threads). Plumbing, docs and CI fixes on tmle `claude/x138-cost` (0d41b703, PR #1098):
+  the cost preview's repeated draws are kept out of call-counting tests (`_cost.COSTS = {}`),
+  the preview writes no support records (`_support.records_off`). `COSTS` is still the p03
+  placeholder until p03b fits the p02b records.
 - Branches: plans `claude/x138-plan`; tmle `claude/x138-cost`; runner branches
-  `claude/x138-calibrate` (PR #1490), `claude/x138-witnesses`.
-- Open PRs: tmle #1098 (part A, opened 2026-12-09); plans #1490 (p02 records).
-- Running jobs: p04 witnesses (ltmle, survival) on the runner (brief `brief-witnesses.md`).
-- Open decisions: none. Eric 2026-12-09 kept the default library (no part A2).
-- Next step: read ltmle and survival witnesses with p07 (wall) and p04 (CPU); merge #1098 when
-  green; plans PR with results, TRACKER 9f and row 119.
+  `claude/x138-calibrate-b` (p02b grid, cloud), `claude/x138-laptop-threads` (956ea88a, laptop
+  thread arm DONE 12-09: `rows/X138/probes/p02b-laptop/`, 540 records).
+- Open PRs: tmle #1098.
+- Running jobs: p02b grid runner (cloud; stalled at 578 records 10:35Z, nudged 17:56Z).
+- Open decisions: Eric's card on the cost-model miss (recalibrate, recommended / pilot on user
+  data / ship stating the miss); recalibration proceeds meanwhile.
+- Next step: when the grid completes, write and run p03b (fit COSTS from grid + laptop threads),
+  put COSTS in `learners/_cost.py`, re-execute `docs/examples/learner-choice.ipynb`, rerun
+  witnesses p06/p08, merge #1098, plans PR (records, results, TRACKER 9f and row 119).
 
 ## Log
 
@@ -27,3 +29,4 @@ One dated entry per step, newest last.
 - 2026-12-09: Eric kept the default library. Warning, docs, review 1 and remediation; p02 run and p03 fit accepted; COSTS filled; p05 R1 statements; witnesses to a runner.
 - 2026-12-09: review 2 remediated; p06 plan step; OpenMP cap; wall stated over the CPU range; deviations declared.
 - 2026-12-09: review 3 (approve with changes) remediated; deviation texts corrected; p07 wall re-read (point passes); tmle #1098 opened.
+- 2026-12-09: plan-a1 rev 5 and p02b probe; CI fixes for the cost preview on #1098; laptop thread arm done.
