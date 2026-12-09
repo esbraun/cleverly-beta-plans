@@ -2,19 +2,22 @@
 
 **Placement.** Cloud. All figures below were measured on this machine, unloaded, at one thread
 per process (Xeon @ 2.10 GHz, `nproc --all` = 4). Expect 1.2-1.5x more under 4 parallel jobs.
+The runner has `nproc --all` = 4, so `J` is 4 in every command below; the wall figures assume
+it.
 
 | stage | keys | core-h (unloaded) | wall on 4 cores |
 | --- | --- | --- | --- |
-| pilot (`pilot`, `pilot_c4`, `pilot_c7`) | 400 + 400 + 350 | about 1.45 | 25-35 min |
+| pilot (`pilot`, `pilot_c4` reread; `pilot_c7` fitted) | 350 new, plus 4 verify refits | about 0.5 | 12-20 min |
 | each of the 4 shards | about 5,375 property keys | about 16 | 4-6 h |
 | merge | none | minutes | minutes |
 | dry run (section F) | 31 studies x 5 replicates, twice | 2-10, plus borderline refits | separate job |
 
-The study is about 63 core-h of fits plus 1.45 for the pilot. One runner doing all four shards in
-sequence needs about 18-24 h wall. Use four runners, one shard each, when the coordinator has
+The study is about 63 core-h of fits plus about 0.5 for the rest of the pilot (the first pilot
+run already fitted `pilot` and `pilot_c4`; their rows are restored, not refitted). One runner
+doing all four shards in sequence needs about 18-24 h wall. Use four runners, one shard each, when the coordinator has
 them. The dry run does not block the study.
 
-**Branch and commit.** Branch `claude/x164-f5`, commit `3c204177a6c1b78fe4140616bcd0f111270fbf24`. That is the pushed head of
+**Branch and commit.** Branch `claude/x164-f5`, commit `7ce607ecf39ff498941d213f05eb9e55b2f175af`. That is the pushed head of
 `claude/x164-f5` after the study commit; the row thread fills it in before it hands this brief out.
 Every stage runs at exactly that commit on a clean tree. The shards refuse anything else, because the
 run guard needs HEAD to equal its pushed upstream and `git status --porcelain` to be empty. The
@@ -34,13 +37,17 @@ the running tree. Never write into `/mnt/project-files`.
 ```bash
 git clone <cleverly-tmle remote> /root/cleverly-tmle   # or reuse the session's clone
 cd /root/cleverly-tmle
-git fetch origin claude/x164-f5 && git checkout --detach 3c204177a6c1b78fe4140616bcd0f111270fbf24
+git fetch origin claude/x164-f5 && git checkout --detach 7ce607ecf39ff498941d213f05eb9e55b2f175af
 git status --porcelain            # must print nothing
 # environment as README.md says (a .venv with the dev extra); every stage uses this interpreter
+# then pin scikit-learn below 1.10 (cleverly-tmle issue #1120)
+.venv/bin/python -m pip install -q 'scikit-learn<1.10' \
+  || uv pip install -q --python .venv/bin/python 'scikit-learn<1.10'
+.venv/bin/python -c 'import sklearn; v = tuple(map(int, sklearn.__version__.split(".")[:2])); assert v < (1, 10), v'
 mkdir -p /root/f5runs
 cat > /root/f5runs/env.sh <<'EOF'
 PY=/root/cleverly-tmle/.venv/bin/python
-PUSHED_HEAD=3c204177a6c1b78fe4140616bcd0f111270fbf24
+PUSHED_HEAD=7ce607ecf39ff498941d213f05eb9e55b2f175af
 export PYTHONPATH=src:.
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1
 J=$(nproc --all)                  # the job count of every command below
@@ -60,6 +67,7 @@ fi
 Every section below starts with `. /root/f5runs/env.sh` and `cd /root/cleverly-tmle`. A resumed
 runner reruns this section first, which recreates the file.
 
+The pin is part of the environment, not of the tree, so it leaves `git status --porcelain` empty.
 Every runner must use the same Python and library versions. The shards' resume key records them,
 and the merge refuses shards whose keys differ. Build the environment the same way on each runner.
 Record `$PY -c "import numpy, scipy, sklearn, pandas; print(numpy.__version__, scipy.__version__, sklearn.__version__, pandas.__version__)"`
@@ -105,6 +113,23 @@ python /home/user/cleverly-beta-plans/tools/wait_run.py --pid $(cat /root/f5runs
 
 ## A. Stage 0: the pilot (one runner, before any shard)
 
+**Restore the first pilot.** The first pilot run (at `3c204177a6c1b78fe4140616bcd0f111270fbf24`) fitted
+`pilot` and `pilot_c4` and then stopped on a rule the row has since revised. Its rows and
+checkpoints are in `runs/cumulative-bound-rate/pilot.tar.gz` on `claude/x164-f5-ckpt` (commit
+`bf346cb067026c6ddbf59e27bb497645f4513270`). Restore them into the output folder before launching:
+
+```bash
+. /root/f5runs/env.sh
+git -C /root/f5runs-push pull -q origin $CKPT_BRANCH \
+  && git -C /root/f5runs-push merge-base --is-ancestor bf346cb067026c6ddbf59e27bb497645f4513270 HEAD \
+  && tar -C /root/f5runs -xzf /root/f5runs-push/runs/cumulative-bound-rate/pilot.tar.gz \
+  && ls /root/f5runs/pilot/pilot-rows.csv.gz /root/f5runs/pilot/pilot_c4-rows.csv.gz \
+  && find /root/f5runs/pilot -name '*.pkl.gz' | wc -l     # 800
+rm -f /root/f5runs/pilot.pid /root/f5runs/pilot.done /root/f5runs/pilot.stdout.log
+```
+
+If the ancestor check fails, either file is missing or the count is not 800, stop and report.
+
 ```bash
 . /root/f5runs/env.sh && cd /root/cleverly-tmle
 export STAGE=pilot
@@ -115,10 +140,18 @@ nohup sh -c "$PY -m tests.studies.cumulative_bound_rate_pilot --stage pilot --ou
 echo $! > /root/f5runs/pilot.pid
 ```
 
-- Progress command: `find /root/f5runs/pilot/checkpoints -name '*.pkl.gz' | wc -l`. The totals
-  are 400 after `pilot`, 800 after `pilot_c4` and 1,150 after `pilot_c7`.
-- The three stages take 25-35 min on 4 cores. A relaunch runs the same command into the same
-  folder; it reuses every checkpointed key.
+- **`pilot` and `pilot_c4` reread the restored rows.** A stage whose folder already holds
+  `<stage>-rows.csv.gz` does not refit. It refits its first 2 keys without the checkpoint and
+  compares their rows with the saved ones (relative tolerance 1e-9; fit timings excluded). On
+  agreement its `<stage>-run.json` reads `"rows": "reread"`, `fitted_head` names the first
+  pilot's commit and `verify_differs` is `[]`. On a difference it refits the whole stage into
+  `/root/f5runs/pilot/refit-7ce607ec` and reads `"rows": "refitted"`; that costs the first
+  pilot's 25 min again and is not a failure, but report it with `verify_differs`. `pilot_c7` has
+  no saved rows and fits (`"rows": "fitted"`).
+- Progress command: `find /root/f5runs/pilot -name '*.pkl.gz' | wc -l`. It starts at 800 and
+  reads 1,150 after `pilot_c7` (more if a stage refitted).
+- The chain takes 12-20 min on 4 cores. A relaunch runs the same command into the same
+  folder; it rereads the saved rows and reuses every checkpointed key.
 - Each stage exits 3, and the chain then stops before the next stage, so `pilot.done` is never
   written, when its decision is not `proceed`. **Exit 11 from `wait_run.py` with a
   `<stage>-run.json` written is the pilot's decision, not a crash: do not relaunch.** Read the
@@ -135,7 +168,8 @@ mkdir -p /root/f5runs-push/runs/cumulative-bound-rate/pilot \
 ```
 
 **Pilot check.** This one command accepts a stage only when it ran at the pushed head on a clean
-tree, is not a smoke, fitted every key and says proceed. The pilot runner runs it on the pushed
+tree, is not a smoke, has every key and says proceed, and its rows were either fitted at the
+pushed head or reread from the first pilot and verified. The pilot runner runs it on the pushed
 records; every shard runner runs it again before launching (section B):
 
 ```bash
@@ -144,30 +178,37 @@ git -C /root/f5runs-push fetch -q origin $CKPT_BRANCH && for s in pilot pilot_c4
   git -C /root/f5runs-push show origin/$CKPT_BRANCH:runs/cumulative-bound-rate/pilot/$s-run.json \
   | $PY -c 'import json, sys
 d = json.load(sys.stdin)
+rows = (d.get("rows") in ("fitted", "refitted") and d.get("fitted_head") == sys.argv[1]
+        or d.get("rows") == "reread" and d.get("fitted_head") in (sys.argv[3], sys.argv[1])
+        and d.get("verify_differs") == [])
 ok = (d["clean"] is True and d["head"] == sys.argv[1] and d["smoke"] is False
-      and d["failed_keys"] == 0 and d["proceed"] is True)
+      and d["failed_keys"] == 0 and d["proceed"] is True and rows)
 print(sys.argv[2], "OK" if ok else "REFUSE",
-      {k: d[k] for k in ("head", "clean", "smoke", "failed_keys", "proceed", "stopped")})
-sys.exit(0 if ok else 1)' $PUSHED_HEAD $s || { echo "PILOT CHECK FAILED"; break; }
+      {k: d.get(k) for k in ("head", "clean", "smoke", "failed_keys", "proceed", "stopped",
+                             "rows", "fitted_head", "verify_differs")})
+sys.exit(0 if ok else 1)' $PUSHED_HEAD $s 3c204177a6c1b78fe4140616bcd0f111270fbf24 || { echo "PILOT CHECK FAILED"; break; }
 done
 ```
 
 Any `REFUSE`, or a missing file, means **no shard runs**. Then:
 
-1. **`clean` false or `head` not `3c204177a6c1b78fe4140616bcd0f111270fbf24`.** The pilot ran on the wrong tree. Report; the
+1. **`clean` false or `head` not `7ce607ecf39ff498941d213f05eb9e55b2f175af`, or the rows neither fitted at it nor reread and
+   verified.** The pilot ran on the wrong tree. Report; the
    row decides whether to rerun the pilot. Do not rerun it on your own.
 2. **`failed_keys` > 0.** Stop and report the `failed` list and the log lines of those keys.
 3. **`pilot`, `"stopped": true`.** A stop rule fired: for an estimand, the paired auto-minus-ref
    SE-ratio difference has a 95% upper bound below -0.03, or the ref arm's SE ratio has a 95%
    upper bound below 0.97. **The study stops here.** Report. The row decides the fallback
    (Option B, plan section 7).
-4. **`pilot`, `"multipliers_match": false`** (with `"stopped": false`). The pilot's MCSE_pair,
-   scaled to the declared replicate count, calls for a multiplier of 3 on a relative metric where
-   the declaration has 2. **Stop.** Report the `multipliers` and `mcse_pair_scaled` blocks. The
+4. **`pilot` or `pilot_c4`, `"multipliers_match": false`** (with `"stopped": false`). The
+   stage's MCSE_pair, scaled to the declared replicate count, calls for a multiplier other than
+   the declared one on a relative metric of a cell it governs (declared: C1 and C2 2/2/2 for
+   coverage/SE ratio/bias; C4 3/2/2; the first pilot's rows give exactly these). **Stop.** Report the `multipliers` and `mcse_pair_scaled` blocks. The
    row commits the new values and issues a new commit for this brief. You change nothing.
-5. **`pilot_c4`, `"stopped": true`.** The auto arm's shown-fit coverage of `ate5` at C4 is below
-   0.935, so the main C4 gate is likely red. **Stop** and report the `stops` block; the row
-   decides.
+5. **`pilot_c4`, `"stopped": true`** (rule `c4_shown_vs_ref`). On the C4 fits where auto shows
+   its interval, auto's coverage falls short of the ref arm's on the same draws by more than the
+   main shown gate's margin, for some estimand, so that gate is likely red. **Stop** and report
+   the `stops` block; the row decides. (The first pilot's rows give a difference of 0.)
 6. **`pilot_c7`, `"stopped": true`.** A C7 withheld share is below 0.85: the floor gate cannot
    pass. **Stop** and report `c7_withheld`.
 
@@ -240,6 +281,8 @@ core-h) is reported in the final message, not as a separate one.
 5. Never pass `--fresh` unless a refusal names a different resume key, and in that case stop and
    report instead.
 6. A pilot stage that exited 3 after writing its `<stage>-run.json` is never relaunched (section A).
+7. To resume the pilot on a new machine, restore `pilot.tar.gz` as in item 1; the snapshot
+   holds the saved rows, so the relaunch rereads them as section A describes.
 
 ## D. Stage 2: the merge (one runner, after all four shards are complete and pushed)
 
@@ -277,8 +320,9 @@ checkpoints are on the checkpoint branch. The message gives:
 - the commit, the checkpoint-branch head, `nproc --all`, the library versions;
 - per stage: wall time, core-h (`seconds` and `runs` in each `shard.json`, `seconds` and `jobs`
   in each `<stage>-run.json`), failed keys;
-- the pilot check's three lines; the pilot's `stops`, `mcse_pair_scaled`, `multipliers`,
-  `bias_vs_ref`, `c1_shown` and `proceed`; `pilot_c4`'s stop reading; `pilot_c7`'s
+- the pilot check's three lines, with each stage's `rows`, `fitted_head` and `verify_differs`;
+  the pilot's `stops`, `mcse_pair_scaled`, `multipliers`, `bias_vs_ref`, `c1_shown` and
+  `proceed`; `pilot_c4`'s `stops`, `mcse_pair_scaled` and `multipliers`; `pilot_c7`'s
   `c7_withheld` bands and feasibility readings; the cost check's two ratios;
 - the merged `gates.csv` verdicts, as a count of pass, red and reading by gate kind (`absolute`,
   `relative`, `control`, `identity`, `trigger`, `floor`, `shown_coverage`), with each red row
@@ -290,7 +334,9 @@ checkpoints are on the checkpoint branch. The message gives:
 - No change to code, thresholds, multipliers, seeds, replicate counts, cells or arms. If the pilot's
   rule calls for a change, the row makes it, not you.
 - No rerun, `--fresh`, or extra shard to change a result. A relaunch only resumes. A red gate is
-  reported as it is. A pilot that stopped is not rerun.
+  reported as it is. A pilot that stopped is not rerun. Rereading the first pilot's rows under
+  the revised rule (section A) is the row's order, not a rerun; do not delete the restored rows
+  to force a refit.
 - No `--replicates` or other flag on a declared stage beyond those shown. No commit to `claude/x164-f5`.
 - Nothing in `/mnt/project-files`. No checkpoint written into the running tree.
 
