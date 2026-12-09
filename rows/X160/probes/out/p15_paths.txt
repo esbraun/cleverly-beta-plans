@@ -1,0 +1,9 @@
+same random_state equal: True
+max_memory_bytes=2e6 vs None max diff:
+ estimate      0.0
+std_error     0.0
+band_lower    0.0
+max_memory_bytes=1e4: MethodConfigurationError The targeting curve's half-sample draws, one draw at a time, would need about 583,752 bytes above the arrays already held, and 10,000 bytes is the budget max_me
+n_jobs=2 max diff: {'estimate': 0.0, 'std_error': 0.0}
+other random_state moves the SE only: 0.0017261586168744458 0.00818596744185194
+TargetingCurve has save: False
