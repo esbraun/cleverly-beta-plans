@@ -18,10 +18,14 @@
   - Findings review 1 (Opus medium) done and remediated: [findings-review-1.md](findings-review-1.md).
     Findings review 2 (F4, F5, F6 and the F5 plan) done and remediated:
     [findings-review-2.md](findings-review-2.md).
-- Branches: plans `claude/project-thread-js8wuo`. No cleverly-tmle branch yet (audit made no
-  library change).
-- Open PRs: the plans PR for this phase.
-- Running jobs: none. R1 runner not started yet.
+- Implementation phase (2026-12-09, same thread): F1 plan reviewed; F1, F2, F3, F4, F5, F6 all
+  fixed on cleverly-tmle `claude/project-thread-js8wuo`, tmle PR #1121 (one natural PR; breaking:
+  `EquivalenceBands.minimum_draws` removed). Opus implementation review: no blocker; major
+  (prose paragraph lengths) and minors remediated. Merges on green CI.
+- Branches: plans and tmle `claude/project-thread-js8wuo`.
+- Open PRs: plans #1517 (this phase), tmle #1121.
+- Running jobs: R1 runner (cells R1-plasmode, R1-sim) started 2026-12-09 18:27Z; reports to this
+  row's thread. R1-reassign needs its own runner after #1121 merges.
 - Open decisions: none for Eric.
 - Scratch: `/tmp/audit-X173` (probe logs, harness scale folder `/tmp/audit-X173/scale`); delete
   at row close.
@@ -52,3 +56,5 @@ One dated entry per step, newest last.
 - 2026-12-09: plan phase in thread "Deliver audit row X173": promises P1-P23, probes p01-p11,
   findings F1-F6, findings review 1, F1 and F5 fix plans, scale harness (8 cells; reassignment
   R0 out of memory), TRACKER fix rows 1i and 9n, R1 brief.
+- 2026-12-09: implementation phase: all six findings fixed, tmle PR #1121; F5 witness corrected
+  (see fixes/F5/plan.md remediation note).

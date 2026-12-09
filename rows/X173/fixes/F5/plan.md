@@ -97,3 +97,15 @@ to 70". Docs-impact run before the PR.
 
 None (no registered arm changes). The Opus-medium implementation review confirms the scope
 check above.
+
+## Remediation note (implementation, 2026-12-09)
+
+The plan's witness said the R0 shape (n = 100,000, k = 355, ten folds) skips pairwise and keeps
+the splines. By the plan's own rule both are skipped: the budget is max(4 x 100,000 x 355 x 8,
+1 GiB) = 1.136 GB, pairwise needs about 68 GB and the splines about 3.58 GB (90,000 rows x 2,485
+columns x 8 bytes x 2). The splines would also breach the harness's 3 GB R0 limit. The
+implemented witness is: skip pairwise and spline, keep main, hgb and yours. For the splines the
+1 GiB term always decides (100.8 n k bytes against 32 n k for four designs), so they drop once
+n k passes about 10.65 million; the TR states that cap. Every registered verdict scope (n <= 4,000,
+at most six covariates) keeps the whole library, so no registered result moves. Boundary witnesses
+on both sides of each threshold pin the peak factors (tmle PR #1121).
