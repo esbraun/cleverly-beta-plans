@@ -2,16 +2,16 @@
 
 ## Current state
 
-- State: plan phase (audit pass) done 12-09. Findings F1-F7 written, all minor or nit; findings
-  review 1 (fresh Opus medium) remediated. No blocker or major, so no fix-table entries.
+- State: implementation phase 12-09. tmle PR #1116 (branch `claude/project-thread-qj8yjx`)
+  fixes F1-F7 with X165-F8 and X168-F2 folded in; implementation review (fresh Opus medium) found
+  no blocker or major, its minors fixed on the branch. Plan-phase files in plans PR #1516.
 - Pinned cleverly-tmle commit: `828bb2c7` (cleverly 0.2.10).
-- Branches: plans `claude/project-thread-qj8yjx` (this PR); cleverly-tmle none yet.
-- Running jobs: none.
-- Scratch: `/tmp/audit-X183` (probe scratch only); deleted at row close.
-- Open decisions: none.
-- Next step (implementation phase): one X183 minors PR in cleverly-tmle covering F1-F7, with
-  X165-F8 (`causes`) and X168-F2 (`dose`) folded into F1's argument check; targeted tests only;
-  implementation review; merge on green; record the fixes in coverage.md and close the row.
+- Branches: plans `claude/project-thread-qj8yjx` (#1516); cleverly-tmle `claude/project-thread-qj8yjx` (#1116).
+- Running jobs: none (CI on #1116 and #1516).
+- Scratch: `/tmp/audit-X183`; deleted at row close.
+- Open decisions: none. Studies moved: none.
+- Next step: admin-merge #1516 and #1116 on green; then a plans PR records the fixes in
+  coverage.md, closes the row (tools/plans.py close-row X183) and updates TRACKER.
 
 ## Findings
 
@@ -41,3 +41,5 @@ One dated entry per step, newest last.
   line and count fixed; F4 contact-schedules item dropped (it refuses when tilts are given),
   `nodes < 1` added; F6 clustered-contrast item dropped (correct), precision items moved to new
   minor F7.
+- 2026-12-09: implementation phase in the same thread: tmle #1116 (F1-F7; F7 truth changes: two-
+  decision cutoffs 0.23430305/0.32500161, default capped shift ATE 0.7761698); review remediated.
