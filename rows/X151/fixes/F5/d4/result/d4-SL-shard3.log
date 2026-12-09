@@ -3,3 +3,11 @@
 19:48:55 2/20 SL_S0.01_4 110-120 cpu/rep 115.807s errors 0
 19:48:55 3/20 SL_S0.01_4 20-30 cpu/rep 115.755s errors 0
 19:49:05 4/20 SL_S0.01_4 50-60 cpu/rep 116.611s errors 0
+20:08:02 5/20 SL_S0.01_4 140-150 cpu/rep 113.832s errors 0
+20:08:07 6/20 SL_S0.01_4 200-210 cpu/rep 113.933s errors 0
+20:08:16 7/20 SL_S0.01_4 230-240 cpu/rep 113.924s errors 0
+20:08:20 8/20 SL_S0.01_4 170-180 cpu/rep 115.205s errors 0
+20:25:04 9/20 SL_S0.01_4 260-270 cpu/rep 100.872s errors 0
+20:25:14 10/20 SL_S0.01_4 320-330 cpu/rep 100.522s errors 0
+20:25:14 11/20 SL_S0.01_4 290-300 cpu/rep 101.560s errors 0
+20:25:23 12/20 SL_S0.01_4 350-360 cpu/rep 101.113s errors 0
