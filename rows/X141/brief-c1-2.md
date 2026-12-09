@@ -1,6 +1,6 @@
 # X141 C1 runner brief: adaptive TMLE studies with the dense equivalence hook
 
-Status: READY (2026-12-09). Replaces `brief-c1.md` (on plans branch
+Status: SUPERSEDED by `brief-c1-3.md` (the hook nested once per replicate). Was: READY (2026-12-09). Replaces `brief-c1.md` (on plans branch
 `claude/project-thread-dy0om6`) only in its run commit: `d1158b62` on the frozen run branch
 `claude/x141-c1-run-2` is the reviewed `f05b5fe5` plus one harness fix (cleverly-tmle #1087:
 `write_spooled_rows` left the last memory-mapped column file open, so on Windows every declared

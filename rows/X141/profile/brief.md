@@ -1,5 +1,7 @@
 # X141 C1 slowdown: laptop A/B profile (local, about 30 minutes)
 
+Status: NOT NEEDED (2026-12-09). The slowdown was found and fixed in the cloud (the hook nested once per replicate; see `../brief-c1-3.md`). Do not run this profile.
+
 Why: queue item 80 (C1 trial at `d1158b62`) runs at about 150 core-seconds per record on the
 laptop, single-threaded (all 16 workers at 1 thread, OpenBLAS at 1 thread, no swapping, about
 317,000 soft page faults/s). The committed run at `c6f9e51c` took about 8.3 core-s per record on
