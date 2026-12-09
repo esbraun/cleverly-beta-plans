@@ -53,3 +53,11 @@ start harness base im-pooled-cf0-n100k
 im-pooled-cf0-n100k: completed wall=25.0s learner=1.4s overhead=23.6s peak=2.66GB fits=102 planned=102
 /tmp/x137-ladder/base/im-pooled-cf0-n100k
 start harness base im-n300k
+im-n300k: completed wall=449.4s learner=33.4s overhead=416.0s peak=2.90GB fits=1200 planned=1200
+/tmp/x137-ladder/base/im-n300k
+start retained base im-n300k
+start harness cand im-n300k
+im-n300k: completed wall=463.5s learner=33.9s overhead=429.6s peak=2.72GB fits=1200 planned=1200
+/tmp/x137-ladder/cand/im-n300k
+start retained cand im-n300k
+LANEDONE
