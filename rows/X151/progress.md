@@ -9,6 +9,12 @@
   (0.954); F5 stays red (mix30 ATE 0.918, EY1 0.910, SE ratio 0.88; mix6 ATE 0.946 at 0.90).
   Plan rev 6 (section 4a) written, review 4 approve-with-fixes, re-review and confirmation clean
   (`fixes/F1/plan-review-4.md`). Next: inventory (step 7) and F1 code; F5 (with F4) plan in `fixes/F5/`.
+- F5/F4 plan rev 1 written (2026-12-09, `fixes/F5/plan.md`, probes in `fixes/F5/probes/`): root cause is
+  too few effective rows under an arm's inverse-propensity weight (shrunk `g_n`, second-order
+  remainder, noisy variance); fix is a per-estimate arm-Kish label floor `sparse_arm_plugin`
+  (provisional 100, set by development study D3), then registered study `sparse-arm-support`.
+  Unclustered mix6 ATT reads `supported` at 0.820 (to confirm in D3). Waiting on plan review and
+  Eric's E1; TRACKER 1b/1f split proposed in the plan, not applied.
 - Open decisions (answered 12-09, kept for history): Eric's card on D2's reading rules (a), (b), (c) ("Decisions for Eric" in
   plan.md); answers go in `fixes/F1/d2/decisions.json` before anyone runs `d2_select.py` on `d2:`
   units (it refuses until then; run it from the branch head). Eric chose to decide label changes
@@ -54,3 +60,5 @@ One dated entry per step, newest last.
 - 2026-12-09: decision cards (a), (b), (c) posted to Eric.
 - 2026-12-09: Eric answered (a) i, (b) lead, (c) both; D2 selection run, `lead` selected.
 - 2026-12-09: plan rev 6 written; review 4 + re-review remediated; confirmation clean.
+- 2026-12-09: F5/F4 plan written (fixes/F5/plan.md): arm-Kish label floor, D3 then registered
+  study; probes and outputs in fixes/F5/probes/ (about 4.5 CPU-hours).

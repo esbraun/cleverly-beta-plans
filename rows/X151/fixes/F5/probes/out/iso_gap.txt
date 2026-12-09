@@ -1,0 +1,8 @@
+mix:30:0.02          ate  oracle 0.947  lib 0.897  platt 0.933  platt+kishdf 0.933  med df  31.1  skew(psi) -0.00  corr(err,se_pl) -0.12
+mix:30:0.02          ey1  oracle 0.952  lib 0.902  platt 0.930  platt+kishdf 0.930  med df  31.1  skew(psi) -0.04  corr(err,se_pl) -0.13
+mix:30:0.02          ey0  oracle 0.948  lib 0.935  platt 0.950  platt+kishdf 0.950  med df  31.1  skew(psi) +0.08  corr(err,se_pl) +0.11
+mix:30:0.02          att  oracle 0.960  lib 0.937  platt 0.960  platt+kishdf 0.960  med df  31.1  skew(psi) -0.10  corr(err,se_pl) -0.05
+mix:6:0.02           ate  oracle 0.953  lib 0.942  platt 0.973  platt+kishdf 0.973  med df   8.8  skew(psi) +0.18  corr(err,se_pl) -0.11
+mix:6:0.02           ey1  oracle 0.955  lib 0.938  platt 0.970  platt+kishdf 0.970  med df   8.8  skew(psi) +0.19  corr(err,se_pl) -0.10
+mix:6:0.02           ey0  oracle 0.948  lib 0.973  platt 0.992  platt+kishdf 0.992  med df   8.8  skew(psi) -0.03  corr(err,se_pl) +0.03
+mix:6:0.02           att  oracle 0.950  lib 0.848  platt 0.937  platt+kishdf 0.937  med df   8.8  skew(psi) -0.07  corr(err,se_pl) -0.07
