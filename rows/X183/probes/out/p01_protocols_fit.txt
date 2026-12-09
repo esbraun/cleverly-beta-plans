@@ -1,0 +1,24 @@
+# p01: tutorial notebooks that build each of the 11 shipped protocols, replayed in-process at documented size (offline gate), cleverly-tmle 828bb2c7
+# command: OMP_NUM_THREADS=1 pytest -q -n 2 tests/unit/test_documentation_runtime.py -k 'test_tutorial_semantics_at_documented_size and (discharge-to or exact-event or longitudinal-surv or model-based or point-treatment or ranking or separable or sequential-offers or sequential-pricing or two-decision or weekly-outcomes)'
+bringing up nodes...
+bringing up nodes...
+
+...........                                                              [100%]
+=============================== warnings summary ===============================
+tests/unit/test_documentation_runtime.py::test_tutorial_semantics_at_documented_size[docs/examples/longitudinal-survival.ipynb]
+  docs/examples/longitudinal-survival.ipynb:estimate:15: SparseInfluenceWarning: 1 estimate(s) read their influence curve from few rows, so the variance estimate's relative SD is above 0.125: cif_regimen[always, death @ t=1] (Kish 42, relative SD 0.153, Edgeworth coverage loss 0.005). The Wald interval may under-cover. On an unclustered estimate of a continuous outcome the interval already takes a t at the capped degrees of freedom and widens the side a skewed outcome misses on; on any other estimate the reference does not widen for this noise. Refit with n_bootstrap=199, bootstrap_interval='bca' (Inference(n_bootstrap=199, bootstrap_interval='bca') on a method object) for an interval that reads the skew, and see result.diagnostics.influence(). The BCa interval is experimental until a registered study measures it.
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================= slowest 11 durations =============================
+77.04s call     tests/unit/test_documentation_runtime.py::test_tutorial_semantics_at_documented_size[docs/examples/sequential-offers.ipynb]
+54.48s call     tests/unit/test_documentation_runtime.py::test_tutorial_semantics_at_documented_size[docs/examples/sequential-pricing.ipynb]
+29.28s call     tests/unit/test_documentation_runtime.py::test_tutorial_semantics_at_documented_size[docs/examples/separable-effects.ipynb]
+22.72s call     tests/unit/test_documentation_runtime.py::test_tutorial_semantics_at_documented_size[docs/examples/point-treatment-tmle.ipynb]
+21.34s call     tests/unit/test_documentation_runtime.py::test_tutorial_semantics_at_documented_size[docs/examples/weekly-outcomes.ipynb]
+10.06s call     tests/unit/test_documentation_runtime.py::test_tutorial_semantics_at_documented_size[docs/examples/longitudinal-survival.ipynb]
+9.89s call     tests/unit/test_documentation_runtime.py::test_tutorial_semantics_at_documented_size[docs/examples/discharge-to-readmission.ipynb]
+5.29s call     tests/unit/test_documentation_runtime.py::test_tutorial_semantics_at_documented_size[docs/examples/exact-event-times.ipynb]
+4.09s call     tests/unit/test_documentation_runtime.py::test_tutorial_semantics_at_documented_size[docs/examples/model-based-over-time.ipynb]
+4.04s call     tests/unit/test_documentation_runtime.py::test_tutorial_semantics_at_documented_size[docs/examples/two-decision-rules.ipynb]
+3.07s call     tests/unit/test_documentation_runtime.py::test_tutorial_semantics_at_documented_size[docs/examples/ranking-exposures.ipynb]
+11 passed, 1 warning in 126.46s (0:02:06)

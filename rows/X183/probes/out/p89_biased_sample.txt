@@ -1,0 +1,46 @@
+=== heterogeneity=1.2; keys: ['atc', 'ate', 'ate_selected', 'att', 'ey0', 'ey1', 'n_population', 'n_selected', 'sample_atc', 'sample_ate', 'sample_att', 'sample_ey0', 'sample_ey1']
+LAW sampling_prob formula: True weight=1/prob: True n_selected: 917078 917078.0 n_population 2000000.0
+LAW n_selected vs E: 917078 vs 918620 z=-2.19
+LAW A|W in selected: z=1.22
+LAW Y resid mean z=0.35 sd=1.0022 (expect 1); *A*W1 z=-0.68
+HT weighted mean W1 (pop 0): 0.00143
+  TRUTH ey1: lib=2.000000 mc=1.999123 se=7.97e-04 gap/se=1.10
+  TRUTH ey0: lib=1.000000 mc=0.999528 se=3.95e-04 gap/se=1.19
+  TRUTH ate: lib=1.000000 mc=0.999595 se=4.24e-04 gap/se=0.95
+  TRUTH att: lib=1.226603 mc=1.226307 se=4.27e-04 gap/se=0.69
+  TRUTH atc: lib=0.773397 mc=0.772894 se=4.27e-04 gap/se=1.18
+  ate_selected: lib=1.487718; in-sample mean over returned rows=1.487718 (diff 0.0e+00); population E[tau|S=1] (MC)=1.486392 se=5.9e-04
+  sample_ate=1.000032 vs returned-frame in-sample ate=1.487718; sample_ey1=1.99995 vs frame 2.89471
+  IPW weighted ate on sample: 1.00752 lib=1.00000 (unweighted 1.49633, ate_selected 1.48772)
+=== heterogeneity=0.0; keys: ['atc', 'ate', 'ate_selected', 'att', 'ey0', 'ey1', 'n_population', 'n_selected', 'sample_atc', 'sample_ate', 'sample_att', 'sample_ey0', 'sample_ey1']
+LAW sampling_prob formula: True weight=1/prob: True n_selected: 917078 917078.0 n_population 2000000.0
+LAW n_selected vs E: 917078 vs 918620 z=-2.19
+LAW A|W in selected: z=1.22
+LAW Y resid mean z=0.35 sd=1.0022 (expect 1); *A*W1 z=-0.68
+HT weighted mean W1 (pop 0): 0.00143
+  TRUTH ey1: lib=2.000000 mc=1.999528 se=3.95e-04 gap/se=1.19
+  TRUTH ey0: lib=1.000000 mc=0.999528 se=3.95e-04 gap/se=1.19
+  TRUTH ate: lib=1.000000 mc=1.000000 se=3.39e-20 gap/se=0.00
+  TRUTH att: lib=1.000000 mc=1.000000 se=3.81e-20 gap/se=0.00
+  TRUTH atc: lib=1.000000 mc=1.000000 se=3.29e-20 gap/se=0.00
+  ate_selected: lib=1.000000; in-sample mean over returned rows=1.000000 (diff 0.0e+00); population E[tau|S=1] (MC)=1.000000 se=5.7e-20
+  sample_ate=1.000000 vs returned-frame in-sample ate=1.000000; sample_ey1=1.99992 vs frame 2.40699
+  IPW weighted ate on sample: 1.00349 lib=1.00000 (unweighted 1.00687, ate_selected 1.00000)
+=== heterogeneity=2.5; keys: ['atc', 'ate', 'ate_selected', 'att', 'ey0', 'ey1', 'n_population', 'n_selected', 'sample_atc', 'sample_ate', 'sample_att', 'sample_ey0', 'sample_ey1']
+LAW sampling_prob formula: True weight=1/prob: True n_selected: 917078 917078.0 n_population 2000000.0
+LAW n_selected vs E: 917078 vs 918620 z=-2.19
+LAW A|W in selected: z=1.22
+LAW Y resid mean z=0.35 sd=1.0022 (expect 1); *A*W1 z=-0.68
+HT weighted mean W1 (pop 0): 0.00143
+  TRUTH ey1: lib=1.999999 mc=1.998685 se=1.25e-03 gap/se=1.05
+  TRUTH ey0: lib=1.000000 mc=0.999528 se=3.95e-04 gap/se=1.19
+  TRUTH ate: lib=0.999999 mc=0.999157 se=8.84e-04 gap/se=0.95
+  TRUTH att: lib=1.472089 mc=1.471473 se=8.90e-04 gap/se=0.69
+  TRUTH atc: lib=0.527910 mc=0.526863 se=8.90e-04 gap/se=1.18
+  ate_selected: lib=2.016079; in-sample mean over returned rows=2.016079 (diff 0.0e+00); population E[tau|S=1] (MC)=2.013317 se=1.2e-03
+  sample_ate=1.000067 vs returned-frame in-sample ate=2.016079; sample_ey1=1.99998 vs frame 3.42307
+  IPW weighted ate on sample: 1.01188 lib=1.00000 (unweighted 2.02658, ate_selected 2.01608)
+ate_selected across seeds at default n_population=4000: [1.5096 1.4703 1.5208 1.5035 1.5064]
+REPRO True True
+891 1.007517935010509 0.005287441406000473
+892 1.0053173628539562 0.005294202596707683
