@@ -1,12 +1,86 @@
 {
- "status": "running",
+ "status": "completed",
  "stages": {
   "import": 1.8696277141571045,
   "data": 0.9172415733337402,
   "build": 0.19900751113891602,
-  "plan": 0.3036956787109375
+  "plan": 0.3036956787109375,
+  "report": 0.06845426559448242
  },
- "fits": [],
+ "fits": [
+  {
+   "stage": "fit0",
+   "cold": true,
+   "wall": 58.105632305145264,
+   "cpu_self": 57.668095531,
+   "learner_seconds_sum": 2.9597405459771835,
+   "learner_seconds_union": 2.9597411155700684,
+   "calls": 160,
+   "fit_calls": 30,
+   "fit_rows": 6783921,
+   "fit_seconds": 2.5977948479958286,
+   "predict_calls": 0,
+   "predict_rows": 0,
+   "predict_seconds": 0,
+   "predict_proba_calls": 130,
+   "predict_proba_rows": 4950000,
+   "predict_proba_seconds": 0.3619456979813549
+  },
+  {
+   "stage": "fit1",
+   "cold": false,
+   "wall": 60.858646869659424,
+   "cpu_self": 60.338351932,
+   "learner_seconds_sum": 3.2422307200158684,
+   "learner_seconds_union": 3.2422289848327637,
+   "calls": 160,
+   "fit_calls": 30,
+   "fit_rows": 6783921,
+   "fit_seconds": 2.837960582006417,
+   "predict_calls": 0,
+   "predict_rows": 0,
+   "predict_seconds": 0,
+   "predict_proba_calls": 130,
+   "predict_proba_rows": 4950000,
+   "predict_proba_seconds": 0.40427013800945133
+  },
+  {
+   "stage": "fit2",
+   "cold": false,
+   "wall": 57.29521346092224,
+   "cpu_self": 56.59196824199999,
+   "learner_seconds_sum": 2.9868248240072717,
+   "learner_seconds_union": 2.9868245124816895,
+   "calls": 160,
+   "fit_calls": 30,
+   "fit_rows": 6783921,
+   "fit_seconds": 2.624633066005117,
+   "predict_calls": 0,
+   "predict_rows": 0,
+   "predict_seconds": 0,
+   "predict_proba_calls": 130,
+   "predict_proba_rows": 4950000,
+   "predict_proba_seconds": 0.36219175800215453
+  },
+  {
+   "stage": "fit3",
+   "cold": false,
+   "wall": 55.05224919319153,
+   "cpu_self": 54.46603777300001,
+   "learner_seconds_sum": 2.9574989750126406,
+   "learner_seconds_union": 2.957498788833618,
+   "calls": 160,
+   "fit_calls": 30,
+   "fit_rows": 6783921,
+   "fit_seconds": 2.6019944790004956,
+   "predict_calls": 0,
+   "predict_rows": 0,
+   "predict_seconds": 0,
+   "predict_proba_calls": 130,
+   "predict_proba_rows": 4950000,
+   "predict_proba_seconds": 0.35550449601214495
+  }
+ ],
  "worker_env": {
   "thread_env": {
    "OMP_NUM_THREADS": "1",
@@ -176,5 +250,72 @@
  "frame_bytes": 18300132,
  "design_bytes": 24240000,
  "rss_after_data": 284237824,
- "stage_in_progress": "plan"
+ "planned": {
+  "total_fits": 30,
+  "total_candidate_fits": 30,
+  "exact": true,
+  "min_fits": 30,
+  "folds": "realized",
+  "text": "PlannedFits(fits=30, candidate fits=30, exact)"
+ },
+ "estimates": [
+  {
+   "estimand": "ate_regimen[arm1 vs arm0 @ t=5]",
+   "psi": -0.067205948,
+   "support": "experimental",
+   "support_reason": "No registered study covers this configuration. Nearest row: G12 (canonical-ltmle-survival-crossfit), differing on treatment, options (hazard_pooling='pooled' and survival_model='hazard' and targeting='one_step').",
+   "support_evidence": "",
+   "std_err": 0.0047169379,
+   "ci_lower": -0.0764508303,
+   "ci_upper": -0.0579583281,
+   "p_value": 0.0,
+   "scale": "difference",
+   "interval_scale": "mover",
+   "time": 5.0
+  },
+  {
+   "estimand": "ate_regimen[arm1 vs arm0 @ t=10]",
+   "psi": -0.1043187038,
+   "support": "experimental",
+   "support_reason": "No registered study covers this configuration. Nearest row: G12 (canonical-ltmle-survival-crossfit), differing on treatment, options (hazard_pooling='pooled' and survival_model='hazard' and targeting='one_step').",
+   "support_evidence": "",
+   "std_err": 0.0058630527,
+   "ci_lower": -0.1157902455,
+   "ci_upper": -0.092808793,
+   "p_value": 0.0,
+   "scale": "difference",
+   "interval_scale": "mover",
+   "time": 10.0
+  },
+  {
+   "estimand": "ate_regimen[arm1 vs arm0 @ t=15]",
+   "psi": -0.1205513092,
+   "support": "experimental",
+   "support_reason": "No registered study covers this configuration. Nearest row: G12 (canonical-ltmle-survival-crossfit), differing on treatment, options (hazard_pooling='pooled' and survival_model='hazard' and targeting='one_step').",
+   "support_evidence": "",
+   "std_err": 0.0063017008,
+   "ci_lower": -0.1328745483,
+   "ci_upper": -0.1081748129,
+   "p_value": 0.0,
+   "scale": "difference",
+   "interval_scale": "mover",
+   "time": 15.0
+  },
+  {
+   "estimand": "ate_regimen[arm1 vs arm0 @ t=20]",
+   "psi": -0.1292041829,
+   "support": "experimental",
+   "support_reason": "No registered study covers this configuration. Nearest row: G12 (canonical-ltmle-survival-crossfit), differing on treatment, options (hazard_pooling='pooled' and survival_model='hazard' and targeting='one_step').",
+   "support_evidence": "",
+   "std_err": 0.0063266792,
+   "ci_lower": -0.1415759946,
+   "ci_upper": -0.1167780966,
+   "p_value": 0.0,
+   "scale": "difference",
+   "interval_scale": "mover",
+   "time": 20.0
+  }
+ ],
+ "failed_stage": null,
+ "stage_in_progress": "report"
 }
