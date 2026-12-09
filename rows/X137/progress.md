@@ -2,24 +2,24 @@
 
 ## Current state
 
-- State: part 1 merged (cleverly-tmle #1026). Part 2a (X163-F9 serial) PR #1097 on
-  `claude/project-thread-4ejr6p` @ 676f42b4: CI green but for two property-differential shards,
-  merge on green. Parts 2b + 2c (X168-F5 residuals a, c; walk restructure per Eric's 07:19Z
-  card) on `claude/x137-part2c` (2a merged in, 56e769d9): equivalence 17/17 bitwise, ladder
-  judged (`evidence-2bc.md`: every cell and 1M extrapolation met). PR body ready; open after #1097
-  merges, merge on green. X168-F5 then closes; X163-F9 serial closes with #1097.
-- Part 3 (X165-F11, BlipProjection / SNMM / learned regimen at 1M): attribution at 10k x 100 in
-  scratch (/tmp/x137/p3-*.txt; summarised in project memory): BlipProjection 5 node sub-panels with
-  materialised baselines (~4.7 designs), SNMM separate outcome/treatment history designs, all
-  routes hold cached covariate_history + learner copy + prepared baseline (~2.9 designs floor).
-  At width 411 the 1M x 100 8 GB line is 2.4 designs, below that floor: likely an Eric line card.
-  Next: rebaseline at R0, plan, card.
-- Branches: cleverly-tmle `claude/project-thread-4ejr6p` (2a), `claude/x137-part2c` (2b + 2c;
-  `claude/x137-part2b` superseded); plans `claude/project-thread-4ejr6p`, results
-  `claude/x137-ladder-2bc` (copied into this branch; prune after merge).
+- State: parts 1 (#1026) and 2a (#1097, X163-F9 serial) merged. Parts 2b + 2c (X168-F5 residuals
+  a, c; walk restructure) on cleverly-tmle `claude/x137-part2c` (main merged in, 32c6ddfd):
+  equivalence 17/17 bitwise, ladder judged (`evidence-2bc.md`: every cell and 1M extrapolation met).
+  PR body: regenerate from `evidence-2bc.md`; open when the 4-PR CI cap (Eric 12-09) frees a slot,
+  merge on green; X168-F5 then closes.
+- Part 3 (X165-F11): plan rev 4 (`plan-part3.md`, reviews 1-3 answered). Code on cleverly-tmle
+  `claude/x137-part3` @ 6e2f1535: history designs as row sources, blip node fits slimmed in the
+  loop (`NodeFits`), from-node baselines from parent rows, SNMM history per regression in a fit
+  scope. RSS excess at 100k x 100: blip 4.64, SNMM 2.62, learned 2.77 designs (main 12.6/4.68/5.8).
+  Equivalence vs main at one BLAS thread: 10/10 small, 5/5 at 40k (`part3/eq/rev4/`). Lines (Eric):
+  1M = 8 GB + one widest design; blip 8 GB + 2 designs + records.
+- Branches: cleverly-tmle `claude/x137-part2c`, `claude/x137-part3`; plans `claude/x137-part3`
+  (this work), `claude/project-thread-4ejr6p` (evidence PR #1515).
 - Running jobs: none.
-- Open decisions: none (Eric 12-09 04:48Z and 07:19Z lines recorded in audit README section 4).
-- Next step: merge #1097, open and merge the 2b + 2c PR, then part 3.
+- Open decisions: none.
+- Next step (part 3): tests T1-T8, docstrings and cost notes, docs impact, `nox -s docs`,
+  implementation review, equivalence + ladder brief with study design review, runners, PR after
+  the 2b + 2c PR.
 
 ## Log
 
@@ -38,3 +38,4 @@ One dated entry per step, newest last.
 - 2026-12-09: 2a review follow-ups (676f42b4: plan width check on regimen arms, shared-guard parity).
   2b + 2c ladder and equivalence runs done (`ladder-2bc/`, `eq-2bc/`); `evidence-2bc.md` written;
   F5 and F9 dispositions, TRACKER 9d/9e and audit README amended.
+- 2026-12-09: part 3 prototype, plan revs 2-4 against reviews 1-3; block-wise prediction (R2) dropped as not bitwise and not on any peak; finite-flag memo scoped to one fit.
