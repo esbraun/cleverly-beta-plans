@@ -2,11 +2,11 @@
 
 ## Current state
 
-- State (2026-12-09 ~11:40Z, implementation phase, implementation-phase thread
+- State (2026-12-09 ~11:15Z, implementation phase, implementation-phase thread
   cmsg_01SGEzGjUnRawkmyRzYxJfL95GBj6v4bY8nzvCbCzJQBDk, plans branch claude/project-thread-iuib8q):
   1. X182-F13: NOT STARTED. Waits on #1099 merging (thread "Land X182 findings and owed reruns")
      and on Eric's equal-size card (strict measured sizes vs a tolerance) in thread "Finish audit
-     row X182". Plan `fixes/F13-cluster-limits/plan.md` Rev 3.
+     row X182". Plan `fixes/F13-cluster-limits/plan.md` Rev 3. F14 (minor, open) goes with F13.
   2. X165-F6 (G47.three_node) plus X182-F15 docs: cleverly-tmle PR #1106 (branch
      claude/project-thread-iuib8q, head e56b847f), reviewed; waiting on CI, then admin-merge.
   3. Cross-checks: p17/p18 done (F15). p19 reference_df: 21 of 21 pass. p16 refusal table:
@@ -14,12 +14,17 @@
      stale) and X182-F17 (row 1160 bare ValueError). A3 stays pending on 29 rows listed in
      coverage.md; scripts in `probes/p16/` (batch scripts read /tmp scratch paths of this
      session; `assemble.py` documents the tie rules; the committed CSVs are the record).
-  4. Strict-p03 minors (kinds_of / T_REFERENCE_SLUGS count T37/G26/T59/G67 cells as wald_t,
-     red-cell demotion test), F14, F16 doc fix, F17 coded error: next, one cleverly-tmle PR.
-     The kinds_of change touches `_support_rows.py` like F13; land it first or rebase F13 on it.
+  4. Strict-p03 kinds_of / T_REFERENCE_SLUGS: already on cleverly-tmle main (44a18329, #1074);
+     no work. F16 doc fix + F17 coded errors: cleverly-tmle PR #1107 (branch
+     claude/x182-f16-f17); targeted, refusal and documentation tests and docs build pass;
+     waiting on CI, then admin-merge.
+- Other open X182 PRs (thread "Land X182 findings and owed reruns"): #1099 (F8, row T12,
+  `large_clusters`), #1102 (F12). F10: #1105.
+- Not X182: the law CS regeneration of `learner_assessment_families` is left to X132.
 - Running jobs: none for X182.
 - Open decisions: F13 equal-size card (Eric).
-- Next step: item 4 PR; then F13 once unblocked; then the 29 pending A3 rows.
+- Next step: merge #1106 and #1107 on green; then F13 + F14 once unblocked; then the 29
+  pending A3 rows.
 
 ## Log
 
@@ -52,3 +57,4 @@ One dated entry per step, newest last.
   X165-F6 Rev 3, cross-checks Rev 2, each Opus-reviewed to clean; equal-size card to Eric.
   Studies moved: none. Next phase: implementation.
 - 2026-12-09: implementation phase: tmle #1106 (X165-F6 + F15) opened; p19 reference_df 21/21 pass; p16 refusal table 424/453 tied, reverse check pass, filed X182-F16 and X182-F17.
+- 2026-12-09: strict-p03 kinds_of found already on main (#1074); tmle #1107 (F16 doc fix, F17 coded errors) opened.
