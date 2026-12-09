@@ -1,0 +1,28 @@
+{
+ "repeats": 3,
+ "n_jobs": 1,
+ "blas_threads": 1,
+ "catboost_threads": 4,
+ "thread_limit": "default",
+ "seed": 0,
+ "wall_budget_s": 18000,
+ "memory_budget_bytes": 13958643712,
+ "max_memory_bytes": null,
+ "plan": true,
+ "poll_seconds": 0.2,
+ "learner": "L1",
+ "route_options": {
+  "kind": "missing",
+  "estimand": "ey"
+ },
+ "cell_id": "X152-missing-ey-R1",
+ "route": "../../rows/X152/probes/scale/x152_routes.py:x152",
+ "data": {
+  "family": "point",
+  "n": 100000,
+  "p": 100,
+  "outcome": "binary",
+  "missing_outcome": true
+ },
+ "harness_root": "/home/user/cleverly-beta-plans/external-review/library-audit-2026-12-06"
+}
