@@ -26,7 +26,8 @@
   `ranking.fit(candidate)`; C default `keep_fits=False`); work went ahead on A.
 - Next step: merge #1114 (after #1089, #1103 and the scikit-learn cap #1120), open the minors PR,
   then the F2-confirmation reruns (R0-rank100, R0-rank20, both -nokeep, -validate, -assess,
-  R1-rank20, R1-rank100) on the merged fix; then remove fix row 1i and close.
+  R1-rank20, R1-rank100; brief [fixes/F2/brief-rerun.md](fixes/F2/brief-rerun.md), PIN filled in at
+  merge) on the merged fix; then remove fix row 1i and close.
 
 ## Log
 
