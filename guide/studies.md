@@ -25,8 +25,10 @@ where a run goes is decided here ([Where a study runs](#where-a-study-runs)).
    declared run writes, push them to the named branch and open a results PR, without a further OK.
    It never changes code, thresholds, seeds, tests or artifacts, and never reruns to change a
    result.
-6. **Read and register.** The runner reports to the row thread, which reads the gates, routes red
-   cells, fixes defects and registers the result.
+6. **Read and register.** The runner sends the row thread one message, when its run finishes or
+   fails, and nothing before that. The row thread reads the gates, routes red cells, fixes defects
+   and registers the result. With several shards it acts once the last shard reports, and ends its
+   turn without a reply on the earlier reports.
 
 ## Runner briefs
 
@@ -43,16 +45,23 @@ A brief is mechanical: a runner follows it without design judgment. It gives:
   never into `$O`; every runner of the X99 declared run hit this;
 - the header "PRIORITY: fix study" when it is a fix row's study;
 - the keepalive rule: cloud runner machines restart when a session sits idle, killing background
-  jobs, so the runner keeps its session active for the whole run with foreground sleep-and-check
-  polling every few minutes, never ends its turn mid-run, and resumes from checkpoints after a
-  restart. Each check prints one short status line (process alive, done out of total, last log
-  line), not a log tail ([reading context](process.md#reading-context));
+  jobs, so the runner keeps its session active for the whole run, never ends its turn mid-run, and
+  resumes from checkpoints after a restart. Each check is one call of
+  `python /home/user/cleverly-beta-plans/tools/wait_run.py` with the Bash timeout at `3300000` and
+  `--max-minutes 50`: it blocks on the run, pushes checkpoints itself (`--checkpoint-cmd`) and
+  prints one status line, so a check costs one model turn an hour instead of one every few
+  minutes. The brief spells the exact call (`--pid`, `--log`, `--done-file`, `--progress-cmd`,
+  `--checkpoint-cmd`). Every runner turn re-reads the whole conversation, so turns, not wall time,
+  set a runner's token cost. If the long timeout is refused, or the session paused during a long
+  check, the runner uses `--max-minutes 9` with timeout `600000` instead and says so in its
+  report;
 - checkpoint pushes: the runner pushes the driver's checkpoints and each finished part or cell's
   files as the run goes, at least hourly and after each finished part, so a successor can resume
   from them if the runner's session stops. It pushes them to the checkpoint branch the brief names
   (`<run branch>-ckpt`), from a second worktree, never into the running tree, whose hash the run
   key reads. The brief says where each checkpoint file is and how a successor restores it before
-  relaunching. The runner also posts each push's commit to the row thread;
+  relaunching. The runner does not message the row thread about checkpoints: whoever needs them
+  reads the checkpoint branch. Each message wakes the row thread, which re-reads its whole context;
 - the relaunch trap: a regenerate run writes primary artifacts into `tests/canonical/<study>/`
   before its property phase ends, and the run key hashes the tree. Before relaunching, move those
   untracked files out of the tree, check `git status -s` is empty, and confirm the log reuses the
