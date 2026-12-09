@@ -32,7 +32,7 @@ Tutorials `population-impact` and `randomized-pilot`: pass (`test_documentation_
 | path agreement: `max_memory_bytes` | exact | not applicable: point fits refuse it by design (X148, X150 record the same) |
 | nonzero witness for vanishing terms | exact | pass: the 1/pi response term (p02, pi below 1), the residual term under a wrong Q with a declared g0 (p02, p11), the q_z composition at both z (p02); the intermediate-level map has its own witness and identity-map mutation control in #1089 |
 | CDE level named by the intermediate's own values (P18) | exact | [X152-F2](../../external-review/library-audit-2026-12-06/findings/X152-F2.md) (blocker): a 1/2-coded Z held at the wrong level while reading `supported`; fixed in cleverly-tmle #1089 |
-| complete-outcome natural course "estimates no nuisance" (P2) | exact | [X152-F1](../../external-review/library-audit-2026-12-06/findings/X152-F1.md) (minor, provisional): 20 learner fits for `mean(Y)`; R1 decides severity |
+| complete-outcome natural course "estimates no nuisance" (P2) | exact | [X152-F1](../../external-review/library-audit-2026-12-06/findings/X152-F1.md) (major at R1): 20 learner fits for `mean(Y)` |
 
 ## C3 Input edge cases
 
@@ -71,9 +71,12 @@ Tutorials `population-impact` and `randomized-pilot`: pass (`test_documentation_
 X145 harness, route [probes/scale/x152_routes.py](probes/scale/x152_routes.py), n = 100,000,
 p = 100. R0 (L0): every cell under threshold, peak 1.12 GB or less, library overhead 13 s or
 less, counted fits equal `planned_fits`
-([R0-table.md](probes/scale/records/R0-table.md)). R1 (CatBoost, five cells): pending, runner
-brief [brief-scale-R1.md](brief-scale-R1.md); decides X152-F1's severity. Evidence for X136 goes
-to `rows/X136/audit-evidence-X152.md` once R1 lands.
+([R0-table.md](probes/scale/records/R0-table.md)). R1 (CatBoost, five cells): every cell
+completes, peak 1.42 GB or less (3.0 designs above the input or fewer), library overhead 9 s or
+less, counted fits equal planned ([R1-table.md](probes/scale/records/R1-table.md)); every
+default usable (under 4 min). The complete-outcome natural course spends 136 s in 20 learner fits
+it does not need: [X152-F1](../../external-review/library-audit-2026-12-06/findings/X152-F1.md)
+(major). Evidence for X136: `rows/X136/audit-evidence-X152.md`.
 
 ## C7 API consistency
 
