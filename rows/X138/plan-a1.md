@@ -269,3 +269,33 @@ whole-fit check against their member groups covers it.
   quasi-convex in each count). Under (E) or (L), the same 7 corners plus the full design; if a
   unit test on a coarse lattice finds a larger interior value, the plan returns to review. Unit
   test: the corner rule against a brute-force lattice at a small width.
+
+## Deviations at implementation (2026-12-09)
+
+1. **No interval-index column in the survival hazard design.** The default discrete survival
+   engine (iterated mean) fits censoring and event hazards per interval: there is no pooled
+   long-format design, so the "hazard design carrying its 20-value interval index as a coded
+   column" in step 5 does not exist. The rare-event survival dumps are what the engine really
+   fits: one event-hazard design (`cross_fit_companion`, 3288 x 15, y mean 0.0076) and one
+   censoring design (`run_fold`, 7168 x 16, y mean 0.98). Coded-column coverage at the engine
+   level comes from the grid's coded family and the 2k x 106 all-coded holdout, both unchanged.
+2. **Engine designs dumped by `probes/p09_engine_designs.py`** (plans d8a05c9, tmle pin
+   471a051d) into `probes/p02b-designs/`: IPSI treatment first (9000 x 30), treatment last
+   (8690 x 52), last-node outcome (8508 x 53, y mean 0.43); rare survival hazard and censoring
+   as above; ATE outcome (4500 x 61, regression). The capture fits a stand-in library (logistic
+   or ridge) so only designs, not timings, are recorded; timings come from `fit_learner` later.
+   The first node's iterated-target design is still dumped during the IPSI witness run.
+3. **Witness data defined in `probes/witness_data.py`.** IPSI is the harness longitudinal law
+   (n 10k, p 20, 3 nodes, coded categoricals). ATE is an AR(1) (rho 0.3) Gaussian design,
+   60 continuous columns, logistic treatment on x1-x3, linear outcome with one interaction,
+   `q_bounds="law"`. Survival and rare-event survival copy the harness discrete-survival law at
+   n 8k, p 15, 20 intervals, with hazard intercepts -3.0 (observed event rate about 5%) and
+   -5.2 (observed 0.64%).
+
+## Notes for part B (from the capture runs)
+
+- IPSI fits each treatment and censoring design twice per fold (once in `run_fold`, once in
+  `cross_fit_companion`) with identical x and y, and the last-node outcome three times per fold
+  (once per delta) with an identical design. Planned fits: IPSI 3780, rare survival 21600,
+  ATE 360. Reusing these fits is a candidate kernel saving for part B; part A prices the fits
+  as they run today.
