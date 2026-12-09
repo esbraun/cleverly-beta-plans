@@ -25,6 +25,9 @@ import cleverly.validation as cv  # noqa: E402
 from _law import frame, study  # noqa: E402
 
 ORACLE = cv.EquivalenceBands(minimum_draws=10)
+from cleverly.methods import CrossFitting  # noqa: E402
+
+NOCF = CrossFitting(enabled=False)
 MODELS = cl.ModelSpec(outcome_learner=LinearRegression(), treatment_learner=LogisticRegression())
 
 
@@ -76,14 +79,14 @@ CASES = [
     ("tmle-ate", lambda: est(cl.ATE()), "simulated_outcome", {}),
     ("tmle-ate-dummy", lambda: est(cl.ATE()), "dummy_outcome", {}),
     ("tmle-ate-plasmode", lambda: est(cl.ATE()), "plasmode", {}),
-    ("ctmle-ate", lambda: est(cl.ATE(), cl.CollaborativeTMLEMethod(models=MODELS)), "simulated_outcome", {}),
-    ("drtmle-ate", lambda: est(cl.ATE(), cl.DRTMLEMethod(models=MODELS)), "simulated_outcome", {}),
-    ("aiptw-ate", lambda: est(cl.ATE(), cl.AdaptiveIPTWMethod(models=MODELS)), "simulated_outcome", {}),
+    ("ctmle-ate", lambda: est(cl.ATE(), cl.CollaborativeTMLEMethod(models=MODELS, cross_fitting=NOCF)), "simulated_outcome", {}),
+    ("drtmle-ate", lambda: est(cl.ATE(), cl.DRTMLEMethod(models=MODELS, cross_fitting=NOCF)), "simulated_outcome", {}),
+    ("aiptw-ate", lambda: est(cl.ATE(), cl.AdaptiveIPTWMethod(models=MODELS, cross_fitting=NOCF)), "simulated_outcome", {}),
     ("tmle-mean", lambda: est(cl.CounterfactualMean(1)), "simulated_outcome", {}),
     ("tmle-rr", ratio, "simulated_outcome", BIN_OUT),
     ("tmle-3arm", three_arm, "simulated_outcome", {"estimand": "ate[1.0 vs 0.0]"}),
     ("tmle-natural-course", lambda: est(cl.NaturalCourseMean()), "simulated_outcome", {}),
-    ("tmle-regime", lambda: est(cl.RegimeMean({"always": 1, "never": 0})), "simulated_outcome", {}),
+    ("tmle-regime", lambda: est(cl.RegimeMean((0, 1))), "simulated_outcome", {}),
     ("tmle-policy", policy, "simulated_outcome", {}),
     ("tmle-msm", msm, "simulated_outcome", {}),
     ("tmle-incremental-plasmode", incremental, "plasmode", {}),
@@ -102,8 +105,9 @@ def main():
             print(rows[-1], flush=True)
             continue
         kw = dict(kw)
-        if "estimand" not in kw and len(getattr(r, "estimates", {}) or {}) > 1:
-            kw["estimand"] = next(iter(r.estimates))
+        keys = list(getattr(r, "estimates", {}) or {})
+        if "estimand" not in kw and keys and "ate" not in keys:
+            kw["estimand"] = keys[0]
         try:
             rep = cv.refute(r, tests=(test,), n_replicates=10, outcome_bands=ORACLE, random_state=3, **kw)
             t = rep.tests[0]

@@ -16,7 +16,7 @@ their outputs in `results/`.
 | P5 | Each family takes only its matching process (table); a fit with `q_bounds` takes only the bounded process, one without refuses it; a cross-fitted continuous TMLE needs `q_bounds` | UG refutation.md l. 218-240; TR validation-methods.md "Generated point outcomes" | p05 |
 | P6 | Under the logit link, a nonzero effect varies by row, so the held design reads the bias only; the identity link and the Gaussian process read all three; `plasmode` reads all three on a fit with an interval | UG l. 238-246, 391-401 | p01, p06 |
 | P7 | Truth is an exact finite sum of `m` over rows (held design: the fit's rows; plasmode: the resampled rows); ratio targets read on the log scale | TR "Generated point outcomes" (l. 4597-4720) | p01, p06 |
-| P8 | Fits taken: one-treatment TMLE, collaborative TMLE, DRTMLE, AdaptiveIPTW on differences, means, ratios, natural course, regimes, policies, working-model coefficients; incremental via plasmode only; longitudinal fits print with no verdict; SNMM, continuous-time survival and ContinuousLongitudinalTMLE refused | UG l. 436-445 | p05 |
+| P8 | Fits taken: one-treatment TMLE, collaborative TMLE, DRTMLE, AdaptiveIPTW on differences, means, ratios, natural course, regimes, policies, working-model coefficients; incremental via plasmode only; longitudinal fits print with no verdict; SNMM, continuous-time survival and ContinuousLongitudinalTMLE refused | UG l. 436-445 | p05, p09 |
 | P9 | Every refusal happens before any refit | DS `refute` Raises; UG l. 337-339 | p05 |
 | P10 | `planned_refits()` fits nothing, raises what `refute()` would raise, and counts the refits a run makes | UG l. 337-339 | p03 |
 | P11 | `checkpoint=RefutationCheckpoint(folder)` saves each draw; rerunning the same call resumes and returns the report an uninterrupted call returns; a changed fit, data, seed or setting refuses the folder and names what changed | UG l. 515-527 | p04 |
@@ -29,9 +29,9 @@ their outputs in `results/`.
 
 | id | promise | source | probe |
 | --- | --- | --- | --- |
-| P16 | Keeps the rows and outcomes, redraws the treatment from a 10-fold cross-fitted propensity chosen by log loss, imputes the other arm by a reference AIPW; 400 draws plus 70 model fits | TR "The reassignment plasmode" (l. 4061ff); UG methods-learners.md l. 649 | p03 |
+| P16 | Keeps the rows and outcomes, redraws the treatment from a 10-fold cross-fitted propensity chosen by log loss, imputes the other arm by a reference AIPW; 400 draws plus 70 model fits | TR "The reassignment plasmode" (l. 4061ff); UG methods-learners.md l. 649 | p03, scale R0 (X173-F5) |
 | P17 | `passed` is never True: a confident fail or nothing | TR; UG refutation.md l. 564 | p01-p02, p06 |
-| P18 | A verdict needs a covering registry row, every refit succeeding, the bands of `EquivalenceBands()`, R ≥ 400 and an interval | TR l. 4100-4120 | p06 |
+| P18 | A verdict needs a covering registry row, every refit succeeding, the bands of `EquivalenceBands()`, R ≥ 400 and an interval | TR l. 4100-4120 | p06, p10 (X173-F4) |
 | P19 | Binary treatment only; refused with the missing piece named (X130/X82) on 3+ arms, non-TMLE fits, missing outcomes, clusters, weights | TR; UG | p05 |
 | P20 | Power: P-mis detected in 27/30 at n=1000 continuous, 30/30 at 4000, 27/30 binary at 4000 | TR l. 4145-4155 | p02 (R_pmis) |
 

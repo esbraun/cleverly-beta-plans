@@ -1,0 +1,157 @@
+[
+ {
+  "case": "scope-builder",
+  "found": true,
+  "scope": "FitConfiguration(method='TMLE', estimand_kind='ate', outcome_family='gaussian', treatment_kind='discrete', learners=('LinearRegression()', 'LogisticRegression(C=1000000.0,max_iter=2000)'), cross_fitting='folds=5', inference='influence_curve', known_mechanism=False, n=1000, covariates_per_row=0.002, min_event_count=None, clusters=None, arms=2, replicates=None, nodes=None, placebo_draw=None, event_s"
+ },
+ {
+  "case": "reassign-cf-bounded-bias_band-R399",
+  "rung": "L0",
+  "licensed": false,
+  "plain": "The nearest fits studied: method TMLE, estimate ate, a continuous outcome, a discrete treatment, learners in the Donsker classes when fitted in sample, no missing or censored data, out-of-fold predictions in 5 folds, an interval, 1,000 rows or more, 1,000 rows or fewer. Where this fit differs, it has 399 repeats."
+ },
+ {
+  "case": "reassign-cf-bounded-bias_band-R400",
+  "rung": "L2",
+  "licensed": true,
+  "plain": "An exact reference or a simulation study of this kind of fit sets its pass or fail."
+ },
+ {
+  "case": "reassign-cf-bounded-bias_band-R401",
+  "rung": "L0",
+  "licensed": false,
+  "plain": "The nearest fits studied: method TMLE, estimate ate, a continuous outcome, a discrete treatment, learners in the Donsker classes when fitted in sample, no missing or censored data, out-of-fold predictions in 5 folds, an interval, 1,000 rows or more, 1,000 rows or fewer. Where this fit differs, it has 401 repeats."
+ },
+ {
+  "case": "reassign-cf-bounded-bias_band-R800",
+  "rung": "L0",
+  "licensed": false,
+  "plain": "The nearest fits studied: method TMLE, estimate ate, a continuous outcome, a discrete treatment, learners in the Donsker classes when fitted in sample, no missing or censored data, out-of-fold predictions in 5 folds, an interval, 1,000 rows or more, 1,000 rows or fewer. Where this fit differs, it has 800 repeats."
+ },
+ {
+  "case": "reassign-cf-bounded-se_ratio_band-R399",
+  "rung": "L0",
+  "licensed": false,
+  "plain": "The nearest fits studied: method TMLE, estimate ate, a continuous outcome, a discrete treatment, learners in the Donsker classes when fitted in sample, no missing or censored data, out-of-fold predictions in 5 folds, an interval, 1,000 rows or more, 1,000 rows or fewer. Where this fit differs, it has 399 repeats."
+ },
+ {
+  "case": "reassign-cf-bounded-se_ratio_band-R400",
+  "rung": "L2",
+  "licensed": true,
+  "plain": "An exact reference or a simulation study of this kind of fit sets its pass or fail."
+ },
+ {
+  "case": "reassign-cf-bounded-se_ratio_band-R401",
+  "rung": "L0",
+  "licensed": false,
+  "plain": "The nearest fits studied: method TMLE, estimate ate, a continuous outcome, a discrete treatment, learners in the Donsker classes when fitted in sample, no missing or censored data, out-of-fold predictions in 5 folds, an interval, 1,000 rows or more, 1,000 rows or fewer. Where this fit differs, it has 401 repeats."
+ },
+ {
+  "case": "reassign-cf-bounded-se_ratio_band-R800",
+  "rung": "L0",
+  "licensed": false,
+  "plain": "The nearest fits studied: method TMLE, estimate ate, a continuous outcome, a discrete treatment, learners in the Donsker classes when fitted in sample, no missing or censored data, out-of-fold predictions in 5 folds, an interval, 1,000 rows or more, 1,000 rows or fewer. Where this fit differs, it has 800 repeats."
+ },
+ {
+  "case": "reassign-cf-bounded-coverage_band-R399",
+  "rung": "L0",
+  "licensed": false,
+  "plain": "The nearest fits studied: method TMLE, estimate ate, a continuous outcome, a discrete treatment, learners in the Donsker classes when fitted in sample, no missing or censored data, out-of-fold predictions in 5 folds, an interval, 1,000 rows or more, 1,000 rows or fewer. Where this fit differs, it has 399 repeats."
+ },
+ {
+  "case": "reassign-cf-bounded-coverage_band-R400",
+  "rung": "L2",
+  "licensed": true,
+  "plain": "An exact reference or a simulation study of this kind of fit sets its pass or fail."
+ },
+ {
+  "case": "reassign-cf-bounded-coverage_band-R401",
+  "rung": "L0",
+  "licensed": false,
+  "plain": "The nearest fits studied: method TMLE, estimate ate, a continuous outcome, a discrete treatment, learners in the Donsker classes when fitted in sample, no missing or censored data, out-of-fold predictions in 5 folds, an interval, 1,000 rows or more, 1,000 rows or fewer. Where this fit differs, it has 401 repeats."
+ },
+ {
+  "case": "reassign-cf-bounded-coverage_band-R800",
+  "rung": "L0",
+  "licensed": false,
+  "plain": "The nearest fits studied: method TMLE, estimate ate, a continuous outcome, a discrete treatment, learners in the Donsker classes when fitted in sample, no missing or censored data, out-of-fold predictions in 5 folds, an interval, 1,000 rows or more, 1,000 rows or fewer. Where this fit differs, it has 800 repeats."
+ },
+ {
+  "case": "reassign-in-sample-bias_band-R399",
+  "rung": "L0",
+  "licensed": false,
+  "plain": "The nearest fits studied: method TMLE, estimate ate, a continuous outcome, a discrete treatment, learners in the Donsker classes when fitted in sample, no missing or censored data, out-of-fold predictions in 5 folds, an interval, 1,000 rows or more, 1,000 rows or fewer. Where this fit differs, it has no out-of-fold predictions and 399 repeats."
+ },
+ {
+  "case": "reassign-in-sample-bias_band-R400",
+  "rung": "L0",
+  "licensed": false,
+  "plain": "The nearest fits studied: method TMLE, estimate ate, a continuous outcome, a discrete treatment, learners in the Donsker classes when fitted in sample, no missing or censored data, out-of-fold predictions in 5 folds, an interval, 1,000 rows or more, 1,000 rows or fewer. Where this fit differs, it has no out-of-fold predictions."
+ },
+ {
+  "case": "reassign-in-sample-bias_band-R401",
+  "rung": "L0",
+  "licensed": false,
+  "plain": "The nearest fits studied: method TMLE, estimate ate, a continuous outcome, a discrete treatment, learners in the Donsker classes when fitted in sample, no missing or censored data, out-of-fold predictions in 5 folds, an interval, 1,000 rows or more, 1,000 rows or fewer. Where this fit differs, it has no out-of-fold predictions and 401 repeats."
+ },
+ {
+  "case": "reassign-in-sample-bias_band-R800",
+  "rung": "L0",
+  "licensed": false,
+  "plain": "The nearest fits studied: method TMLE, estimate ate, a continuous outcome, a discrete treatment, learners in the Donsker classes when fitted in sample, no missing or censored data, out-of-fold predictions in 5 folds, an interval, 1,000 rows or more, 1,000 rows or fewer. Where this fit differs, it has no out-of-fold predictions and 800 repeats."
+ },
+ {
+  "case": "reassign-in-sample-se_ratio_band-R399",
+  "rung": "L0",
+  "licensed": false,
+  "plain": "The nearest fits studied: method TMLE, estimate ate, a continuous outcome, a discrete treatment, learners in the Donsker classes when fitted in sample, no missing or censored data, out-of-fold predictions in 5 folds, an interval, 1,000 rows or more, 1,000 rows or fewer. Where this fit differs, it has no out-of-fold predictions and 399 repeats."
+ },
+ {
+  "case": "reassign-in-sample-se_ratio_band-R400",
+  "rung": "L0",
+  "licensed": false,
+  "plain": "The nearest fits studied: method TMLE, estimate ate, a continuous outcome, a discrete treatment, learners in the Donsker classes when fitted in sample, no missing or censored data, out-of-fold predictions in 5 folds, an interval, 1,000 rows or more, 1,000 rows or fewer. Where this fit differs, it has no out-of-fold predictions."
+ },
+ {
+  "case": "reassign-in-sample-se_ratio_band-R401",
+  "rung": "L0",
+  "licensed": false,
+  "plain": "The nearest fits studied: method TMLE, estimate ate, a continuous outcome, a discrete treatment, learners in the Donsker classes when fitted in sample, no missing or censored data, out-of-fold predictions in 5 folds, an interval, 1,000 rows or more, 1,000 rows or fewer. Where this fit differs, it has no out-of-fold predictions and 401 repeats."
+ },
+ {
+  "case": "reassign-in-sample-se_ratio_band-R800",
+  "rung": "L0",
+  "licensed": false,
+  "plain": "The nearest fits studied: method TMLE, estimate ate, a continuous outcome, a discrete treatment, learners in the Donsker classes when fitted in sample, no missing or censored data, out-of-fold predictions in 5 folds, an interval, 1,000 rows or more, 1,000 rows or fewer. Where this fit differs, it has no out-of-fold predictions and 800 repeats."
+ },
+ {
+  "case": "reassign-in-sample-coverage_band-R399",
+  "rung": "L0",
+  "licensed": false,
+  "plain": "The nearest fits studied: method TMLE, estimate ate, a continuous outcome, a discrete treatment, learners in the Donsker classes when fitted in sample, no missing or censored data, out-of-fold predictions in 5 folds, an interval, 1,000 rows or more, 1,000 rows or fewer. Where this fit differs, it has no out-of-fold predictions and 399 repeats."
+ },
+ {
+  "case": "reassign-in-sample-coverage_band-R400",
+  "rung": "L0",
+  "licensed": false,
+  "plain": "The nearest fits studied: method TMLE, estimate ate, a continuous outcome, a discrete treatment, learners in the Donsker classes when fitted in sample, no missing or censored data, out-of-fold predictions in 5 folds, an interval, 1,000 rows or more, 1,000 rows or fewer. Where this fit differs, it has no out-of-fold predictions."
+ },
+ {
+  "case": "reassign-in-sample-coverage_band-R401",
+  "rung": "L0",
+  "licensed": false,
+  "plain": "The nearest fits studied: method TMLE, estimate ate, a continuous outcome, a discrete treatment, learners in the Donsker classes when fitted in sample, no missing or censored data, out-of-fold predictions in 5 folds, an interval, 1,000 rows or more, 1,000 rows or fewer. Where this fit differs, it has no out-of-fold predictions and 401 repeats."
+ },
+ {
+  "case": "reassign-in-sample-coverage_band-R800",
+  "rung": "L0",
+  "licensed": false,
+  "plain": "The nearest fits studied: method TMLE, estimate ate, a continuous outcome, a discrete treatment, learners in the Donsker classes when fitted in sample, no missing or censored data, out-of-fold predictions in 5 folds, an interval, 1,000 rows or more, 1,000 rows or fewer. Where this fit differs, it has no out-of-fold predictions and 800 repeats."
+ },
+ {
+  "case": "coverage-string",
+  "ran": false,
+  "error": "TypeError",
+  "message": "'<=' not supported between instances of 'str' and 'float'"
+ }
+]

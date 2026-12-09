@@ -1,0 +1,57 @@
+# X173 audit evidence for X143: generated-outcome `refute()` tests at scale
+
+Audit row X173 (refutation, generated-outcome tests: `simulated_outcome`, `dummy_outcome`,
+`plasmode`, `reassignment`), measured with the X145 harness on cleverly-tmle `828bb2c7`, 4 cloud
+cores, BLAS on one thread, no other load (no record flagged `LOADED`). Route:
+`rows/X143/x173/refute_route.py` (the base cross-fitted point TMLE fit runs in the build stage;
+each timed stage is one `refute()` call of one test, 20 draws). Data: the harness's `point`
+family, binary outcome and treatment, p = 100 (355 encoded columns; design 285 MB at n = 100k),
+with `BernoulliAdjustmentOutcome()` declarations as the user guide's table gives for a binary
+outcome. L0 learners; warm medians of 3 repeats after a cold call (1 at 300k). Specs in
+`rows/X143/x173/specs/`. R1 (CatBoost) cells run under `rows/X143/x173/brief-R1.md`; their
+table is appended when the runner reports.
+
+## Cells
+
+| cell | status | n | p | learner | wall s | learner s | overhead s | peak GB | peak above data, designs | fits counted | planned |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| X173-R0-dummy | completed | 100000 | 100 | L0 | 160.9 | 18.2 | 143.0 | 1.14 | -0.12 | 400 | 400 |
+| X173-R0-fit | completed | 100000 | 100 | L0 | 8.6 | 1.1 | 7.4 | 0.85 | 1.07 | 20 | 20 |
+| X173-R0-plasmode | completed | 100000 | 100 | L0 | 128.0 | 18.7 | 109.5 | 1.43 | 2.37 | 400 | 401 |
+| X173-R0-reassign | memory_error | 100000 | 100 | L0 | - | - | - | 1.25 | - | None | 470 |
+| X173-R0-sim | completed | 100000 | 100 | L0 | 168.3 | 20.8 | 147.4 | 1.15 | 1.01 | 400 | 400 |
+| X173-n10000 | completed | 10000 | 100 | L0 | 10.5 | 2.7 | 7.8 | 0.47 | 2.82 | 400 | 401 |
+| X173-n30000 | completed | 30000 | 100 | L0 | 35.4 | 6.1 | 29.3 | 0.60 | 2.11 | 400 | 401 |
+| X173-n300000 | completed | 300000 | 100 | L0 | 378.4 | 52.0 | 326.4 | 3.64 | 1.99 | 400 | 401 |
+
+`R0-fit` is the plain cross-fitted point TMLE fit, the per-refit reference. The n ladder runs
+`plasmode`. The `R0-dummy` negative reading means its warm peak sat below the baseline taken
+after the build stage (the base fit's transient memory was already freed); its cold peak is
+1.14 GB total.
+
+## Readings against the plan's thresholds (section 4)
+
+| measure | reading | verdict |
+| --- | --- | --- |
+| per-refit cost vs the fit (8.6 s) | `simulated_outcome` 168.3 / 20 = 8.4 s (0.98x); `dummy_outcome` 8.0 s (0.94x); `plasmode` 6.4 s (0.74x) | pass (1.3x) |
+| refits against `planned_refits` | `simulated_outcome` and `dummy_outcome` 400 of 400; `plasmode` 400 of 401 (the plan counts one preparation fit as an upper bound) | pass |
+| peak memory above the input | at most 2.82 designs (n = 10k), 2.37 at R0 (plasmode's resampled design and refit) | pass (8 designs, 3 GB) |
+| 1M-row extrapolation | plasmode 1.99 designs (1.70 GB) above data at 300k, linear in n: about 5.7 GB at 1M | pass (8 GB) |
+| growth of library time with n | plasmode overhead 7.8, 29.3, 109.5, 326.4 s at 10k, 30k, 100k, 300k: local slopes 1.20, 1.09, 0.99 | pass (1.3) |
+| `reassignment` at R0 | `MemoryError` before any refit: the default propensity library's pairwise-interaction member allocates a dense 90,000 x 63,190 matrix (42.4 GiB) | **blocker [X173-F5](../../external-review/library-audit-2026-12-06/findings/X173-F5.md)** |
+
+## For X143's chokepoints
+
+- The three generated tests add no memory of their own beyond the refit: a generated draw is one
+  outcome vector, and plasmode's resample is one design copy (2.37 vs 1.07 designs for the fit).
+- `reassignment`'s law is quadratic in the covariate count through the pairwise member, about
+  `7.2 n k^2 / 2` bytes, and its spline member is a dense `7k`-column expansion (about 18 GB at
+  1M x 355). At 1M x 500 both are far past any budget; X173-F5's fix bounds them
+  (`rows/X173/fixes/F5/plan.md`), and the R0 and R1 `reassignment` cells run after it.
+- Library overhead is 86% of the wall time at L0 for the fit and each refit, as X172 found; it
+  belongs to the point TMLE rows (X147), not to the refutation.
+
+## R1 (CatBoost, L1)
+
+Pending: `R1-sim` and `R1-plasmode` under `rows/X143/x173/brief-R1.md` (branch
+`claude/x173-r1-runner`). `R1-reassign` waits on the X173-F5 fix.

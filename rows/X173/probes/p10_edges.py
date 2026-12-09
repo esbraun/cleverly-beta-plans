@@ -9,7 +9,6 @@
 import json
 import sys
 import warnings
-from dataclasses import replace
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -17,21 +16,33 @@ sys.path.insert(0, str(HERE))
 warnings.simplefilter("ignore")
 import cleverly.validation as cv  # noqa: E402
 from cleverly.validation import _interpretation as I  # noqa: E402
-from cleverly.validation import refute as R  # noqa: E402
+import importlib  # noqa: E402
+
+R = importlib.import_module("cleverly.validation.refute")
 from _law import fit, frame  # noqa: E402
 
 rows = []
 # (a) resolver on a reassignment-shaped scope
-r = fit(frame(1000, 173_995_001), cross_fit=True, seed=1)
-scope = R._fit_scope(r) if hasattr(R, "_fit_scope") else None
-rows.append({"case": "scope-builder", "found": scope is not None})
+# Gaussian TMLE ATE at n = 1000 with 2 covariates (0.002 per row), registered folds = 5 cross-fitting.
+# A cross-fitted gaussian fit needs q_bounds; the registered reassignment arms fit this way.
+from cleverly import CrossFitting, TMLEMethod  # noqa: E402
+
+r = fit(frame(1000, 173_995_001, bounded=True), cross_fit=True, seed=1, q_bounds=(-5.0, 5.0),
+        method=TMLEMethod(cross_fitting=CrossFitting(n_folds=5)))
+scope = I.fit_configuration(r, "ate")
+rin = fit(frame(1000, 173_995_002), cross_fit=False, seed=1)
+scope_in = I.fit_configuration(rin, "ate")
+rows.append({"case": "scope-builder", "found": scope is not None, "scope": repr(scope)[:400]})
 if scope is not None:
-    for reps in (399, 400, 401, 800):
-        res = I.resolve("reassignment", "bias_band", replace(scope, replicates=reps))
-        rows.append({"case": f"reassign-resolve-R{reps}", "licensed": res.licensed, "plain": (res.plain or "")[:200]})
+    for label, sc in (("cf-bounded", scope), ("in-sample", scope_in)):
+        for rule in ("bias_band", "se_ratio_band", "coverage_band"):
+            for reps in (399, 400, 401, 800):
+                res = R._resolve("reassignment", rule, sc, reps)
+                rows.append({"case": f"reassign-{label}-{rule}-R{reps}", "rung": res.rung,
+                             "licensed": res.licensed, "plain": res.plain or ""})
 # (b) string coverage band
 try:
-    rep = cv.refute(r, tests=("simulated_outcome",), n_replicates=10,
+    rep = cv.refute(rin, tests=("simulated_outcome",), n_replicates=10,
                     outcome_bands=cv.EquivalenceBands(coverage="ab", minimum_draws=10), random_state=3)
     rows.append({"case": "coverage-string", "ran": True, "rung": rep.tests[0].rung})
 except Exception as e:  # noqa: BLE001

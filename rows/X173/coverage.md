@@ -28,6 +28,10 @@ names an existing cleverly-tmle test relied on instead of re-deriving.
 | Checkpoint resume gives the same result (P11) | pass for all four tests: a stopped run resumes to identical draws; a changed process or bands refuses the folder with the change named (p04). Wording **X173-F3** item 1 |
 | Unsupported families refused (P5, P8, P9, P19) | pass: 31 cases (p05), every refusal before any fit; reassignment's refusals of three arms, non-TMLE, missing outcomes, clusters and weights name X130 or X82; the runs promised at L1 (missing outcomes, clustered plasmode, three arms, AdaptiveIPTW) run at L1 |
 | Verdict only at 400 draws (P3, P4, P18) | **X173-F1** (major): a lowered `minimum_draws` gives rung L2 and a pass or fail at 10 draws, a certain fail on the default bands and a certain pass on wide ones. Reassignment withholds correctly (p06) |
+| Reassignment verdict at R ≥ 400 (P18) | **X173-F4** (minor, docs): a covered fit resolves to L2 at exactly R = 400 and to L0 at 399, 401 and 800, the only mismatch named being the repeat count (p10); the TR and `evidence.md` say "at least 400" |
+| Fits taken reach a verdict on the default bands (P8) | pass: with `EquivalenceBands(minimum_draws=10)` as a licensing oracle, every fit family the guide lists resolves to L2 on its readings: TMLE ATE on all three generated tests, collaborative TMLE, DRTMLE, AdaptiveIPTW, a mean, RiskRatio, three arms, natural course, a regime, a policy, MSM coefficients, and incremental through plasmode; incremental through `simulated_outcome` is refused with the plasmode route named (p09) |
+| Longitudinal fits print with no verdict; SNMM, continuous-time survival refused (P8) | repo witnesses: `tests/unit/test_structural_refutation.py:456-461` (SNMM), `tests/unit/test_continuous_survival_refute.py:443` (continuous time), `tests/unit/test_longitudinal_generated_outcomes.py` (longitudinal rungs) |
+| Reassignment level (P17) | repo witness `tests/unit/test_learner_assessment_reassignment_run.py` and the TR's registered rows; p01 does not rerun reassignment's level (400 refits of a 10-fold library per run) |
 | Per-refit cost at most 1.3x a fit | see C6 |
 
 ## C2 Correctness
@@ -39,6 +43,8 @@ names an existing cleverly-tmle test relied on instead of re-deriving.
 | `random_state` reproduces (P12) | pass: same seed equal draws, another seed differs (p06) |
 | Draw records (P14) | pass: each draw row carries seed, estimate, SE and family (p03) |
 | Monte Carlo smoke (at most 200 runs) | p01, above |
+| Truth formulas and vanishing terms | repo witnesses: `tests/unit/test_generated_point_families.py:205-229` (finite-sum truths; `covariate_part_vanishes` has a nonzero logit witness at l. 217) and the deliberate-mutation controls at `tests/unit/test_generated_outcome_refutation.py:203` (treatment term removed and similar must fail) |
+| Same seed twice gives identical reports | pass for all four tests at n = 500, 10 draws (p11) |
 
 ## C3 Input edge cases
 
@@ -57,6 +63,7 @@ names an existing cleverly-tmle test relied on instead of re-deriving.
 | Every refusal before any refit | pass (p05, p08) |
 | `planned_refits` raises the same refusal | pass on the cases checked (p05, p08 `effect=0.5`) |
 | Message wording | **X173-F3** (nits) |
+| Bad band input fails late | **X173-F2**: `coverage="ab"` raises a TypeError after every refit has run (p10) |
 
 ## C5 Support-label honesty
 
@@ -67,7 +74,16 @@ names an existing cleverly-tmle test relied on instead of re-deriving.
 
 ## C6 Scale
 
-See [rows/X143/audit-evidence-X173.md](../X143/audit-evidence-X173.md).
+Evidence: [rows/X143/audit-evidence-X173.md](../X143/audit-evidence-X173.md), harness cells
+R0 (100k x 100) for each test plus an n ladder of 10k, 30k and 300k on `simulated_outcome`.
+
+| item | verdict |
+| --- | --- |
+| Memory at R0 | pass for the three generated tests (peak at most 1.43 GB, at most 2.82 designs above the data); **X173-F5** (blocker): `reassignment` raises MemoryError at R0, the default library's pairwise member asks for a 42.4 GiB dense array in `select_propensity` |
+| Per-refit cost at most 1.3x a fit | pass: 0.98x, 0.94x and 0.74x of one fit for `simulated_outcome`, `dummy_outcome` and `plasmode` |
+| `planned_refits` against fits made | pass in every completed cell (400 = 400; plasmode plans 401) |
+| n exponent at most 1.3; 1M rows at most 8 GB | pass: overhead slopes 1.20, 1.09, 0.99 over the ladder; 1M rows extrapolates to about 5.7 GB |
+| R1 (1M x 100) | runner brief `rows/X143/x173/brief-R1.md` (plasmode, sim; reassignment after the F5 fix); pending |
 
 ## C7 API consistency
 
@@ -75,3 +91,4 @@ See [rows/X143/audit-evidence-X173.md](../X143/audit-evidence-X173.md).
 | --- | --- |
 | Declarations frozen, equal after a pickle round trip, hashable, with a readable repr | pass for all eleven public classes (p07) |
 | Docstrings | **X173-F3** items 3 and 4 |
+| No global state touched | pass: NumPy's global RNG, Python's `random` state and the warning filters are unchanged after each of the four tests (p11) |

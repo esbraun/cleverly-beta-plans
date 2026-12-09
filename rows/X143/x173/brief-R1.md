@@ -8,18 +8,18 @@ Scratch: `/tmp/audit-X173-R1` (delete once the X173 thread confirms it has read 
 
 ## What runs
 
-Three harness cells (X145 harness, `external-review/library-audit-2026-12-06/harness/HOWTO.md`):
+Two harness cells (X145 harness, `external-review/library-audit-2026-12-06/harness/HOWTO.md`):
 
 | cell | spec | what it measures |
 | --- | --- | --- |
 | `R1-sim` | `rows/X143/x173/specs/R1-sim.json` | `refute(tests=("simulated_outcome",), n_replicates=20)` on a CatBoost point TMLE fit (binary outcome, `BernoulliAdjustmentOutcome`) |
 | `R1-plasmode` | `rows/X143/x173/specs/R1-plasmode.json` | the same for `plasmode` |
-| `R1-reassign` | `rows/X143/x173/specs/R1-reassign.json` | the same for `reassignment` (includes its preparation fits) |
 
 Each cell fits the base point TMLE once (build stage), then times `refute()` cold, and three warm
 repeats only if the cold call takes under 1800 s. Wall budget 5 h per cell. Expected: each cell
-1 to 2 h cold only (20 cross-fitted refits at about 170 s each on CatBoost; reassignment adds
-about 70 preparation fits). Total about 3 to 6 h.
+1 to 2 h cold only (20 cross-fitted refits at about 170 s each on CatBoost). Total about 2 to 4 h.
+`R1-reassign` is not run: at R0 the reassignment law runs out of memory before any refit
+(finding X173-F5); it runs after the F5 fix.
 
 ## Setup
 
@@ -38,14 +38,14 @@ export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 
 ```bash
 cd /home/user/cleverly-beta-plans/external-review/library-audit-2026-12-06
-nohup sh -c 'for c in R1-plasmode R1-sim R1-reassign; do
+nohup sh -c 'for c in R1-plasmode R1-sim; do
   '"$PY"' -m harness cell ../../rows/X143/x173/specs/$c.json --out '"$SCRATCH"'/$c
 done' > $SCRATCH.log 2>&1 &
 ```
 
 Start the loop in the background, then keep the session active with **foreground**
 sleep-and-check polling every 5 minutes (`sleep 290; tail -2 $SCRATCH.log; tail -1
-$SCRATCH/*/markers.jsonl`) until all three cells print their line. Never end the turn mid-run: an
+$SCRATCH/*/markers.jsonl`) until both cells print their line. Never end the turn mid-run: an
 idle cloud session restarts and kills background jobs. After a restart, rerun the same loop: a cell
 with a final `record.json` is skipped automatically, an unfinished one runs again from its start.
 
