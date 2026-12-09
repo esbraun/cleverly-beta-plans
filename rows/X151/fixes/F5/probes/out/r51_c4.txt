@@ -1,0 +1,6 @@
+lo 0.03 sig 0.7 fac 3.0: vs(w/g) med 12.0 p10 5.9; vs(1/g) med 43.2; mult ratio med 1.201 p1 1.070; share ratio>1.05 1.000
+lo 0.03 sig 1.0 fac 3.0: vs(w/g) med 6.5 p10 2.6; vs(1/g) med 43.2; mult ratio med 1.504 p1 1.129; share ratio>1.05 1.000
+lo 0.05 sig 0.7 fac 3.0: vs(w/g) med 17.8 p10 9.5; vs(1/g) med 73.3; mult ratio med 1.139 p1 1.056; share ratio>1.05 0.996
+lo 0.05 sig 1.0 fac 3.0: vs(w/g) med 8.9 p10 3.5; vs(1/g) med 73.4; mult ratio med 1.359 p1 1.106; share ratio>1.05 1.000
+lo 0.08 sig 0.7 fac 3.0: vs(w/g) med 25.8 p10 14.2; vs(1/g) med 120.6; mult ratio med 1.100 p1 1.042; share ratio>1.05 0.957
+lo 0.08 sig 1.0 fac 3.0: vs(w/g) med 12.2 p10 4.8; vs(1/g) med 120.7; mult ratio med 1.259 p1 1.083; share ratio>1.05 1.000
