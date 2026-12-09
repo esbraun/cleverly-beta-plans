@@ -1,10 +1,11 @@
 {
- "status": "running",
+ "status": "completed",
  "stages": {
   "import": 1.4407131671905518,
   "data": 0.6296677589416504,
   "build": 0.20829987525939941,
-  "plan": 0.4525432586669922
+  "plan": 0.4525432586669922,
+  "report": 0.02237725257873535
  },
  "fits": [
   {
@@ -42,6 +43,42 @@
    "predict_proba_calls": 140,
    "predict_proba_rows": 4290000,
    "predict_proba_seconds": 0.1774689779995242
+  },
+  {
+   "stage": "fit2",
+   "cold": false,
+   "wall": 25.66507577896118,
+   "cpu_self": 25.547675358999996,
+   "learner_seconds_sum": 3.339873605032153,
+   "learner_seconds_union": 3.339869260787964,
+   "calls": 2080,
+   "fit_calls": 1020,
+   "fit_rows": 12853989,
+   "fit_seconds": 2.9160845250244165,
+   "predict_calls": 920,
+   "predict_rows": 27600000,
+   "predict_seconds": 0.2910332400097104,
+   "predict_proba_calls": 140,
+   "predict_proba_rows": 4290000,
+   "predict_proba_seconds": 0.1327558399980262
+  },
+  {
+   "stage": "fit3",
+   "cold": false,
+   "wall": 27.48875117301941,
+   "cpu_self": 27.41976575000001,
+   "learner_seconds_sum": 3.7439462290403753,
+   "learner_seconds_union": 3.7439486980438232,
+   "calls": 2080,
+   "fit_calls": 1020,
+   "fit_rows": 12853989,
+   "fit_seconds": 3.2572086980198947,
+   "predict_calls": 920,
+   "predict_rows": 27600000,
+   "predict_seconds": 0.31035774701285845,
+   "predict_proba_calls": 140,
+   "predict_proba_rows": 4290000,
+   "predict_proba_seconds": 0.17637978400762222
   }
  ],
  "worker_env": {
@@ -221,5 +258,64 @@
   "folds": "realized",
   "text": "PlannedFits(fits=at most 1020, candidate fits=1020, upper bound)"
  },
- "stage_in_progress": "fit1"
+ "estimates": [
+  {
+   "estimand": "ate_regimen[arm1 vs arm0 @ t=5]",
+   "psi": -0.0672386743,
+   "support": "experimental",
+   "support_reason": "No registered study covers this configuration. Nearest row: G12 (canonical-ltmle-survival-crossfit), differing on treatment, options (hazard_pooling='pooled').",
+   "support_evidence": "",
+   "std_err": 0.0047173561,
+   "ci_lower": -0.0764843512,
+   "ci_upper": -0.0579902059,
+   "p_value": 0.0,
+   "scale": "difference",
+   "interval_scale": "mover",
+   "time": 5.0
+  },
+  {
+   "estimand": "ate_regimen[arm1 vs arm0 @ t=10]",
+   "psi": -0.1043145459,
+   "support": "experimental",
+   "support_reason": "No registered study covers this configuration. Nearest row: G12 (canonical-ltmle-survival-crossfit), differing on treatment, options (hazard_pooling='pooled').",
+   "support_evidence": "",
+   "std_err": 0.005863149,
+   "ci_lower": -0.1157863231,
+   "ci_upper": -0.0928044934,
+   "p_value": 0.0,
+   "scale": "difference",
+   "interval_scale": "mover",
+   "time": 10.0
+  },
+  {
+   "estimand": "ate_regimen[arm1 vs arm0 @ t=15]",
+   "psi": -0.1205609286,
+   "support": "experimental",
+   "support_reason": "No registered study covers this configuration. Nearest row: G12 (canonical-ltmle-survival-crossfit), differing on treatment, options (hazard_pooling='pooled').",
+   "support_evidence": "",
+   "std_err": 0.0063013467,
+   "ci_lower": -0.1328834792,
+   "ci_upper": -0.108185131,
+   "p_value": 0.0,
+   "scale": "difference",
+   "interval_scale": "mover",
+   "time": 15.0
+  },
+  {
+   "estimand": "ate_regimen[arm1 vs arm0 @ t=20]",
+   "psi": -0.1292436118,
+   "support": "experimental",
+   "support_reason": "No registered study covers this configuration. Nearest row: G12 (canonical-ltmle-survival-crossfit), differing on treatment, options (hazard_pooling='pooled').",
+   "support_evidence": "",
+   "std_err": 0.0063280032,
+   "ci_lower": -0.1416180127,
+   "ci_upper": -0.1168149261,
+   "p_value": 0.0,
+   "scale": "difference",
+   "interval_scale": "mover",
+   "time": 20.0
+  }
+ ],
+ "failed_stage": null,
+ "stage_in_progress": "report"
 }
