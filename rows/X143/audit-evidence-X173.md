@@ -53,5 +53,24 @@ after the build stage (the base fit's transient memory was already freed); its c
 
 ## R1 (CatBoost, L1)
 
-Pending: `R1-sim` and `R1-plasmode` under `rows/X143/x173/brief-R1.md` (branch
-`claude/x173-r1-runner`). `R1-reassign` waits on the X173-F5 fix.
+Run 2026-12-09 under `rows/X143/x173/brief-R1.md` (runner branch `claude/x173-r1-runner`,
+commit `c3e2455`; table `rows/X173/scale/R1-table.md`), cleverly-tmle `828bb2c7`, CatBoost, binary
+outcome, n = 100,000, p = 100, 20 draws, no record flagged `LOADED`. Cold calls only: each cold
+call took over 1,800 s, so the brief's warm repeats did not run.
+
+| cell | wall s | learner s | overhead s | peak RSS | fits counted | planned |
+| --- | --- | --- | --- | --- | --- | --- |
+| X173-R1-plasmode | 2,619 | 2,524 | 95 | 1.88 GB (1.75 GiB) | 400 | 401 |
+| X173-R1-sim | 2,726 | 2,609 | 117 | 1.45 GB (1.35 GiB) | 400 | 400 |
+
+Readings:
+
+- Per draw, about 131 s (plasmode) and 136 s (simulated), inside the brief's expected 1 to 2 h
+  per cell. The learner is 96% of the wall: at L1 the refutation's own overhead (95 to 117 s
+  over 20 draws, close to R0's L0 overhead of 110 to 147 s) is small against CatBoost.
+- Peak memory 1.9 GB at most, below R0's plasmode 1.43 GB plus CatBoost's own working set and far
+  inside the 3 GB and 8-design budgets. CatBoost adds no memory chokepoint to the generated tests.
+- Refits match `planned_refits` as at R0 (plasmode's one preparation fit is an upper bound).
+- No new finding. The table's GB column is GiB; the RSS figures above are decimal GB.
+
+`R1-reassign` (and `R0-reassign`) run after the X173-F5 fix merges (cleverly-tmle PR #1121).
