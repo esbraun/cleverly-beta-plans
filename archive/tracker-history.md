@@ -517,6 +517,13 @@ Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, que
 | order | row | status | owner | next step |
 | ---: | --- | --- | --- | --- |
 | 130 | X149 Inference plumbing (adversarial audit, wave 1) | fixes merged (thread "Audit inference plumbing"): F1 (cleverly-tmle #1005); F2-F4, X163-F3, X159-F2 (#1017); C6 scale passed | X145 fuzzer, cross-check | C4 fuzzer and C5 cross-check readings |
+### X155 (closed 2026-12-07)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 136 | X155 Riesz-representer TMLE, point and longitudinal (adversarial audit, wave 3) | fixing (thread "Audit Riesz-representer TMLE (X155)"): audit done, findings review 1; F1, F4, F5 merged (cleverly-tmle #1035, #1050, #1051), F3 minor merged (#1052); F2 major in #1054, F6 minor in #1055; F7 minor (time) for Eric | none | merge #1054 and #1055; then close the row |
+
+- 2026-12-07 10:xx: X155 claimed (thread "Audit Riesz-representer TMLE (X155)"); X155-F1 (blocker: longitudinal riesz_tmle OOM, planned_fits misses R-D4) filed and fixed on a branch.
 
 ### X180 (closed 2026-12-07)
 
@@ -1444,3 +1451,4 @@ Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, que
 | 1f | X159-F3 | blocker: any declared EP schedule reads `supported`, a constant or zero one included ([finding](external-review/library-audit-2026-12-06/findings/X159-F3.md)). Owner: X159 thread | size below 1 refused, only the measured schedule reads `supported`, witnesses, merged | X159-F1 |
 | 1g | X159-F4 | blocker: a modifier named like a generated term (`a:b`) silently drops a projection coefficient, and on a binary outcome the survivor reads `supported` ([finding](external-review/library-audit-2026-12-06/findings/X159-F4.md)). Owner: X159, minors PR #1036 | duplicate term names refused before any learner, merged | none |
 | 9f | X159-F6 | major: a repeated projection whose SE is withheld (DR-TMLE, estimated mechanism, `repeats=2`) raises on `to_frame()` and `summary()` ([finding](external-review/library-audit-2026-12-06/findings/X159-F6.md)). Owner: X159, minors PR #1036 | the frame and summary report the fit, merged | none |
+- 2026-12-07: fix-table entries X155-F1 (#1035), X155-F4 (#1050), X155-F2 (#1054) and X155-F5 (#1051) closed, all merged; X155 minors F3 (#1052) and F6 (#1055) merged; F7 (default direct fit 11-17 min at n = 600) is information for Eric.

@@ -18,6 +18,7 @@ cleverly-tmle PR merged (UTC).
 | 2026-12-07 | X172 | Refutation: row-set and noise tests (adversarial audit, wave 1) | #1011, #1058, #1062, #1070 | 366f4a3 |
 | 2026-12-07 | X163 | LTMLE: end of study, regimes, MSMs and panel ingestion (adversarial audit, wave 1) | #1009, #1014, #1020, #1066 | cf4ad48 |
 | 2026-12-07 | X149 | Inference plumbing (adversarial audit, wave 1) | #1005, #1017 | 0a412a3 |
+| 2026-12-07 | X155 | Riesz-representer TMLE, point and longitudinal (adversarial audit, wave 3) | #1035, #1050, #1051, #1052, #1054, #1055 | deb020c |
 | 2026-12-07 | X180 | Plots: result displays (adversarial audit, wave 2) | none | 07b7407 |
 | 2026-12-07 | X178 | Diagnostics core (adversarial audit, wave 2) | #1041 | 29284bb |
 | 2026-12-07 | X146 | Learners, cross-fitting and the user-learner contract (adversarial audit, wave 1) | #1006, #1008, #1018 | 4c4a2cb |
