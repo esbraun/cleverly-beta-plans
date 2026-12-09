@@ -90,3 +90,9 @@ and such a fit has an unsolved score by that bar.
 `settings.md` (`max_iter`, `step_bound`) and `longitudinal-tmle.md` (targeting options at each
 node; the hazard walk's stop rule) state the label rule. `reading-output.md` already says a
 correction step that stopped before solving its equation reads experimental.
+
+## Implementation review 1 remediation
+
+- Added witnesses for a bounded MSM fit (working-model term rows) and a bounded policy-weighted fit.
+- Docstrings and docs now state the score-alone rule, and say the label can differ from the report's `passed`.
+- Pre-existing crash fixed on the way: `SurvivalCTMLE` with two regimens on one arm shares one targeting record, filed under the regimen that ran it. On main, `score_equations()` failed for the other regimen. The verdict reads that report inside `fit`, so the crash would have stopped the fit. `_hazard_score_row` now reads the owning regimen's targets. The regression test in `tests/unit/test_survival_ctmle_retention.py` fails without the fix.
