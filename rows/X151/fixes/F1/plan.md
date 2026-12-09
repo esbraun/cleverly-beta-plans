@@ -696,8 +696,9 @@ library's variance to 1e-15 wherever rule 1 reads it) and fails no rule-2 readin
 - (D-f): `iid_mix6` ATE covers 0.946 at SE ratio 0.902 (0.874, 0.931); `iid_mix30` ATE 0.918, EY1
   0.910 at SE ratios 0.884 and 0.877, EY0 0.950. These are X151-F5's red cells. They are `supported`
   intervals below X151-F5's bar under the lead too, so X151-F5 keeps blocking the release after this
-  fix merges. It gets its own fix plan, `fixes/F5/` (to be opened by this thread; added to the fix
-  table's X151 line), not part of this change.
+  fix merges. It gets its own fix plan, `fixes/F5/` (to be opened by this thread; the fix table's
+  row 1b to be split so X151-F5 has its own line), not part of this change. The F1 PR body states
+  that F1 leaves `supported` intervals below X151-F5's bar (`iid_mix30` ATE 0.918, EY1 0.910).
 - (D-b): the clustered ATT stays `experimental` (X151-F4). Under the lead its supported readings
   cover 0.937 to 0.972 (`ct_equal100`, `ct_equal40`, `ctk20_equal40`, `iid_mix30`,
   `ct_geom_J50` 0.952 on 6% supported); `mix6` ATT,
@@ -726,8 +727,8 @@ The `Krho_ik - 1` witness is the one section 8 left to D2. Its true coverage sit
 3,696 covered of 4,000, the probability that the coverage lower end falls below 0.92 or the upper
 end below 0.935 is 0.88 at R = 4,000, 0.77 at 8,000, 0.90 at 16,000, 0.925 at 20,000 and 0.94 at 24,000
 (plan-review-4 confirmed at 400,000 draws). The registered witness runs at R = 24,000, fixed here
-before any registered replicate, about 0.7 core-hours of LTMLE fits (20,000 more than section 8's
-cost line). Its boundary replicates (36 of 4,000 in D2, where the library withholds its variance)
+before any registered replicate, 20,000 LTMLE fits more than section 8's cost line, which adds about 0.6
+core-hours (0.101 CPU-seconds a fit) to its total of about 15. Its boundary replicates (36 of 4,000 in D2, where the library withholds its variance)
 count as not covering, as section 8's G4 reading over all replicates already reads a withheld
 replicate. Moving it to a unit
 witness alone would lose the only check that the `- 2` convention matters on a library fit.
@@ -736,20 +737,25 @@ witness alone would lose the only check that the `- 2` convention matters on a l
 
 - G2 is D2's list, unchanged: no G2 design is `supported` in any D2 replicate under the lead. G3 adds
   `iid_mix6` ATE (supported 0.998) under option (i).
-- **Reading type is fixed by D2's supported share, never by the registered run's.** At a share of at
-  least 0.95 a reading is read over all replicates (a withheld replicate does not cover); from 0.5 to
-  0.95 over its supported replicates with the SE ratio as `1/sd(z)` (section 8's random-size form),
-  for fixed-size cells too; below 0.5 it is a safety cell (supported coverage's upper end at least
-  0.935, share reported). This also reads the partly supported fixed-size cells: `ct_equal40` EY1
-  and EY0 (0.914), `cv_fewlarge` ATE (0.817), `cvp_equal12x15` ATE (0.990, over all).
+- **Reading type is fixed by D2's supported share, never by the registered run's.** Fixed-size
+  cells: at a share of at least 0.95 a reading is read over all replicates, a replicate that is not
+  supported counting as not covering and left out of the SE ratio; from 0.5 to 0.95 over its
+  supported replicates with the SE ratio as `1/sd(z)` (section 8's random-size form). Random-size
+  cells supported in at least half their D2 replicates are read over their supported replicates
+  with `1/sd(z)`, whatever the share, as section 8 says. Any reading below 0.5 is a safety cell
+  (supported coverage's upper end at least 0.935, share reported). This reads the partly supported
+  fixed-size cells: `ct_equal40` EY1 and EY0 (0.914) and `cv_fewlarge` ATE (0.817) on supported
+  replicates, `cvp_equal12x15` ATE (0.990) over all.
 - **Random-size R** (smallest multiple of 400 giving 4,000 expected supported replicates, from D2's
   shares): `iid_geom_J20` ATE (0.912) 4,400; `iid_lnorm1_J20` ATE (0.731) 5,600; `iid_lnorm1_J30` ATE
   (0.931) 4,400 and EY (0.501) 8,000; `iid_lnorm1_J50` EY (0.918) 4,400; `iid_invN_lnorm1.5_J50` EY
-  (0.805) 5,200; `re_lnorm1_J30` EY (0.500) 8,000, which also carries the `Tw`-label witness. A cell
-  takes the largest R any of its readings needs.
-- **Safety cells** (D2 share below 0.5), R = 4,000: `iid_lnorm1.5_J50` EY (0.331), `iid_unif2_18_J10`
+  (0.805) 5,200; `re_lnorm1_J30` EY (0.500) 8,000, which also carries the `Tw`-label witness;
+  `iid_lnorm1.5_J50` ATE (0.764) 5,600; `ct_geom_J50` ATE (0.933) 4,400; `ltmle_iid_lnorm1_J30`,
+  `ltmle_re_lnorm1_J30` and `jk1_iid_lnorm1_J60` 4,400. A cell takes the largest R any of its
+  readings needs.
+- **Safety cells** (D2 share below 0.5), R = 4,000 unless another reading of the cell needs more: `iid_lnorm1.5_J50` EY (0.331), `iid_unif2_18_J10`
   ATE (0.295), `ct_lnorm1_J30` and `ct+_lnorm1_J30` ATE (0.10, 0.11), `ct_geom_J50` arm means and ATT
-  (0.063, about 250 supported), and the pooled `iid_geom_J20` and `iid_lnorm1_J20` arm means.
+  (0.063; the cell runs at 4,400 for its ATE, about 280 supported), and the pooled `iid_geom_J20` and `iid_lnorm1_J20` arm means.
 - `re+_fewlarge` ATE reads calibrated in D2 (1.046); section 8's "publishes as conservative" is
   replaced by "publishes as calibrated or conservative, whichever the run reads".
 - `cv_fewlarge` ATE reads 1.083 (1.046, 1.123): V3 differs from today's there, so (D-c) does not
@@ -1034,7 +1040,7 @@ correlation test, and why ((E8)); that a continuous exposure concentrated in a f
 seen by `K`; and, with their findings, three limits that are not this fix's: the clustered ATT is
 `experimental` and can cover far below nominal (X151-F4), an arm whose inverse-propensity mass
 sits on a few dozen rows gives a short SE with or without clusters (X151-F5), and under
-cluster-level treatment at about 40 clusters today's SE is 7% to 17% too large (X151-F6; 1.17 at `ctk12_equal40` in D2), while
+cluster-level treatment at about 40 clusters today's SE is 7% to 17% too large (X151-F6; 1.17 at 12 treated clusters of 40, `ctk12_equal40`, in D2), while
 its coverage does not rise with it (under the pre-fix reference `ct_equal40` EY0 covered 0.925 in D1 and EY1 0.925 in D2); and, under decision (c),
 X151-F3's SE at about 100 rows, 10% to 18% too large. No plot, refutation,
 validation or sensitivity operation changes its code path: each reads the estimate's interval,
@@ -1056,7 +1062,7 @@ capability sweep or the plot result matrix.
 | 9 | implementation review | | cloud |
 | 10 | registered study: declaration, design review, run | the registered artifact | runner, about 15 core-hours |
 | 11 | regenerate the studies step 7 lists, once | updated artifacts | runner |
-| 12 | docs, docs-impact, PR, CI, admin merge | | cloud |
+| 12 | docs, docs-impact, PR (body states the X151-F5 cells left below the bar), CI, admin merge | | cloud |
 
 ## 12. Open questions, with recommendations
 
@@ -1151,7 +1157,7 @@ replicate, a conservative SE-ratio failure is read as today's, printed with its 
 at the floor cells, X151-F6 elsewhere) and not gated; coverage and the anti-conservative side
 always gate (section 4, (D-c)). It was written after D1's readings. The choice is whether it
 applies to D2 only or also to the registered study, which would then ship `supported` intervals
-at those designs with a documented conservatism: today's SE is 7% to 14% too large under
+at those designs with a documented conservatism: today's SE is 7% to 17% (1.17 at 12 treated clusters of 40, `ctk12_equal40`, D2) too large under
 cluster-level treatment at 40 clusters (X151-F6) and 10% to 18% too large at about 100 rows
 (X151-F3; 1.12 to 1.15 at floor9 and floor10 in D1 and the pilot). The coverage does not always
 rise with the SE: at `ct_equal40` today's EY0 covers 0.925, whose 99% lower end is below 0.92, and

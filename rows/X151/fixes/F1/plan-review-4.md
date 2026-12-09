@@ -145,3 +145,57 @@ reading; `ctk12_equal40` added as a fourth (D-c) reading and the X151-F6 range w
 in section 10; X151-F6 downgrade made a post-study findings edit; `fixes/F5/` marked "to be
 opened"; the `Krho_ik - 1` witness raised to R = 24,000 (0.94) with boundary replicates declared as
 not covering). Section 8's own text is superseded where 4a differs, which 4a states.
+
+## Re-review
+
+**Verdict: not clean.** Findings 2, 5, 7 and 8 are resolved. Section 8's superseded text is
+covered by 4a's statement, and every 4a number checked matches `d2_select-output.txt`: 3.2% and
+3.0%, 1.172 (1.138, 1.206), 0.980, the shares 0.500 and 0.501 (both at least half: 8,005 of
+16,000 and about 1,002 of 2,000), 36 boundary replicates, the 0.925 and 0.94 powers, and the
+EY0/EY1 order. Findings 1, 3, 4 and 6 are partly resolved. The remediation adds one major error
+(R1).
+
+1. **Major (new): the 95% "over all replicates" rule changes D2 verdicts at random-size cells.**
+   4a applies it to every reading. At a random-size cell the unsupported replicates are
+   `few_cluster_plugin`, not withheld. If they count as not covering,
+   `ltmle_iid_lnorm1_J30` ATE (share 0.961, 0.957 over supported) reads about 0.920 with a 99%
+   lower end near 0.904. `ltmle_re_lnorm1_J30` ATE (0.965, 0.965) reads about 0.931, lower end
+   near 0.916. Both pass in D2 and would fail. If they are counted with their plug-in intervals,
+   the reading mixes labels and the SE ratio has no definition. `iid_lnorm1_J50` ATE (0.988) and
+   `jk1_iid_lnorm1_J60` (0.990) fall under the same rule.
+   **Fix:** limit the 95% rule to fixed-size cells. There a replicate that is not `supported`
+   counts as not covering and is left out of the SE ratio (`cvp_equal12x15` ATE: 0.948, lower end
+   about 0.935, still a pass). A random-size cell supported in at least half its replicates stays
+   on its supported replicates with `1/sd(z)`, whatever its share.
+
+2. **Major: the random-size R list is incomplete, and the safety bullet's flat R = 4,000
+   contradicts it for two cells.** The list is missing:
+   - `iid_lnorm1.5_J50` ATE (0.764): 5,600, the value section 8 already gives;
+   - `ct_geom_J50` ATE (0.933): 4,400;
+   - the LTMLE and JK1 lognormal cells at 4,400: `ltmle_iid_lnorm1_J30` (0.961, 0.931),
+     `ltmle_re_lnorm1_J30` (0.965, 0.945, 0.986) and `jk1_iid_lnorm1_J60` (0.990).
+
+   **Fix:** add these readings. In the safety bullet, write "R = 4,000 unless another reading of
+   the cell needs more", and give `iid_lnorm1.5_J50` as 5,600 and `ct_geom_J50` as 4,400 (about
+   280 supported arm-mean replicates).
+
+3. **Minor (finding 1 remainder):** decision (c) still says "7% to 14% too large under
+   cluster-level treatment at 40 clusters". **Fix:** "7% to 17% (1.17 at 12 treated clusters of
+   40, `ctk12_equal40`, D2)". In section 10, also say "12 treated clusters of 40" in words.
+
+4. **Minor (finding 6 remainder):** TRACKER row 1b still groups X151-F5 with F1, and step 12
+   does not require the PR-body sentence. **Fix:** say "to be added" in 4a, or edit the fix table
+   now. Add to step 12: "the PR body states that F1 leaves `supported` intervals below X151-F5's
+   bar (`iid_mix30` ATE 0.918, EY1 0.910)".
+
+5. **Minor:** "about 0.7 core-hours of LTMLE fits (20,000 more ...)" does not say whether 0.7 is
+   the cost of the 20,000 added fits or of all 24,000. **Fix:** state the added cost for the
+   20,000 fits, and add it to section 8's total.
+
+## Re-review remediation
+
+Items 1 to 5 applied: the 95% all-replicates reading is for fixed-size cells only (a replicate not
+supported counts as not covering, out of the SE ratio), random-size cells stay on supported
+replicates with `1/sd(z)`; the missing random-size R added and the safety line qualified; decision
+(c) and section 10 say 7% to 17% with "12 treated clusters of 40"; row 1b split marked "to be"; PR
+body line added to step 12; the added LTMLE cost stated (about 0.6 core-hours).
