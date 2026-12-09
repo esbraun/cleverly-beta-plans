@@ -24,6 +24,24 @@
    "predict_proba_calls": 1400,
    "predict_proba_rows": 42000000,
    "predict_proba_seconds": 2.267162614004519
+  },
+  {
+   "stage": "fit1",
+   "cold": false,
+   "wall": 542.7540805339813,
+   "cpu_self": 538.4785474420001,
+   "learner_seconds_sum": 26.413183738989574,
+   "learner_seconds_union": 26.413185596466064,
+   "calls": 1800,
+   "fit_calls": 400,
+   "fit_rows": 64919421,
+   "fit_seconds": 24.109183781994943,
+   "predict_calls": 0,
+   "predict_rows": 0,
+   "predict_seconds": 0,
+   "predict_proba_calls": 1400,
+   "predict_proba_rows": 42000000,
+   "predict_proba_seconds": 2.3039999569946303
   }
  ],
  "worker_env": {
@@ -123,5 +141,5 @@
   "folds": "realized",
   "text": "PlannedFits(fits=400, candidate fits=400, exact)"
  },
- "stage_in_progress": "fit0"
+ "stage_in_progress": "fit1"
 }
