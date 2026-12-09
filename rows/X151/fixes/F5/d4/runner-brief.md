@@ -39,7 +39,7 @@ Scratch: `/tmp/x151-d4` (worktrees, venv, unit files, log); deleted at the end (
 The two pins. `d4_select.py` reads these lines, so they stay in this exact form:
 
 ```text
-RUN=716f3c510f0681e12abbf5336677bdb580052e36
+RUN=5bae430c623fc7603a253826cbde3374c2e3bf20
 RUN_B=unset (the row thread sets it to the commit that adds calibration.json)
 ```
 
