@@ -1,7 +1,8 @@
 # X165-F10 fix plan: a learner-free effective-count floor on the SNMM's identifying cells
 
-Rev 3, 2026-12-09, after [plan review 2](plan-review-2.md) (verdict: ready with changes; rev 2
-answered [plan review 1](plan-review-1.md), verdict revise). Finding:
+Rev 4, 2026-12-09, after [plan review 3](plan-review-3.md) (verdict: ready with changes, all in the
+Study section; rev 3 answered [plan review 2](plan-review-2.md), rev 2 answered
+[plan review 1](plan-review-1.md)). Finding:
 [X165-F10](../../../../external-review/library-audit-2026-12-06/findings/X165-F10.md). Builds on
 [the F1 plan](../F1/plan.md) rev 3, which is cleverly-tmle #1090: the per-feature level count, the
 cell rule (`_refuse_unidentified_cells`, joint across levels) and the identification-ratio warning.
@@ -157,6 +158,17 @@ states the realized rates at the chosen K.
   more rows on seeds 0-4), the model-based-over-time tutorial bit for bit, and every registered
   `structural-nested-mean` law (below).
 
+## What changed from rev 3
+
+| review 3 item | rev 4 |
+| --- | --- |
+| 1 search vs rule | every [K', 2K') band for K' ≥ K runs, each with its own c; sequencing saves only lower candidates' [K/2, K) bands |
+| 2 family size | the family is every cell the Rule reads jointly for the candidate; guide fallback for wide pilots |
+| 3 balanced law | cell size tuned per band like c |
+| 4 wording | boundary reads "below nominal" |
+| 5 mechanics | kept fit, stopping rule, refusal accounting, fold-check conditioning stated |
+| 6 weights | Kish note for S2W |
+
 ## Registered laws' `k_eff` (computed before declaration)
 
 [registered_keff.py](registered_keff.py) evaluates `k_eff` at every discrete node of the 14
@@ -181,9 +193,11 @@ SP at n = 500 is the only law near the candidates. The shares of its draws below
 rung at its 1% failure bound (`FAILURE_BOUND = 0.01`); if the study picks K = 10, the SP n = 500
 rung is rerun with refusals counted and the plan returns to review before that. SP is a 2K
 neighbour for every candidate above 5, so the study reads the SP n = 500 rung's coverage by
-`k_eff` band from its committed records as a cross-check.
+`k_eff` band from its committed records as a cross-check. `registered_keff.py` counts rows without
+weights; for S2W (weights 0.5 and 2) the Kish count is at least about 0.64 of the row count, so its
+minimum of 115 is at least about 70, still far above every candidate.
 
-## Study (declaration after plan review 3 or this rev's sign-off; Opus design review before any run)
+## Study (declaration from this rev; Opus design review before any run)
 
 Purpose: fix K as the smallest candidate in {5, 6, 8, 10} above which coverage holds on every law,
 and show the boundary sits there.
@@ -194,28 +208,41 @@ and show the boundary sits there.
 - **Laws:** r04 binary; complement cell (weak cell at A1 = 0); three-level node with a thin
   reference; product feature; additive design with an empty joint cell (identified through
   additivity, weak elsewhere); a balanced-cell law (a product-feature cell of about 2K rows split
-  near 50/50).
+  near 50/50, its size tuned per band like c: about 4K to 6K rows for [K, 2K), about 2K to 3K rows
+  for [K/2, K)).
 - **Records:** n = 500 and n = 2,000 are two records.
 - **Arms:** `GLM` and `LogisticRegression` on a spline basis of the history (calibrated at these n,
   unlike a bare `HistGradientBoostingClassifier` below 10,000), cross-fitted at `n_folds` ∈
   {2, 10} (10 is the default); plus an in-sample (`n_folds=1`) `GLM` arm.
-- **Sequential search.** Test K = 5 first; move to the next candidate only if a [K, 2K) cell fails.
-  Draws are shared where bands coincide (K = 5's [5, 10) is K = 10's [5, 10)). Because every
-  larger candidate's [K, 2K) band must also pass, the [10, 20) band runs whatever K is chosen.
+- **Sequential search.** At the tested K, every [K', 2K') band for K' ≥ K runs (at K = 5: [5, 10),
+  [6, 12), [8, 16), [10, 20)), each with its own c tuned to its mass rule. Draws are shared between
+  two bands only where both bands' mass rules hold. A failing [K, 2K) cell moves the search to the
+  next candidate; sequencing saves only the [K/2, K) bands of candidates below the chosen K.
 - **Sizing.** A pilot reads the SE-ratio spread (SE is heavy-tailed at small k: k = 2, mean 0.39,
-  median 0.22). The [K, 2K) cells are then sized by the arm-pooled predictive rule: the smallest
-  multiple of 400 kept fits with family-wise pass probability at least 0.95 over the whole family
-  (6 laws × 5 arms per record and band), counted on kept fits. The [K/2, K) cells are sized only to
-  show failure: a few hundred kept fits with a power statement in the design test. The declaration
-  states the pilot's CPU-hour estimate and the designed false-pass chance at a true coverage of
-  0.92.
+  median 0.22). The family is every cell the Rule reads jointly for the candidate under test: all
+  [K', 2K') bands for K' ≥ K, both records, 6 laws × 5 arms each (240 cells at K = 5). Its cells are
+  sized by the arm-pooled predictive rule: the smallest multiple of 400 kept fits with family-wise
+  pass probability at least 0.95 over that whole family. If the pilot's predictive SD of the SE
+  ratio is near half the band, the guide's fallback applies (guide/studies.md, sizing): each arm is
+  sized at target and weak pilots are extended. The [K/2, K) cells are sized only to show failure:
+  a few hundred kept fits with a power statement in the design test. The declaration states the
+  pilot's CPU-hour estimate and the designed false-pass chance at a true coverage of 0.92.
+- **Kept fits and stopping.** A kept fit is a rep whose recorded `k_eff` falls in the band and that
+  returns an estimate. A rep outside the band is credited to whichever declared band it lands in,
+  or discarded if none. Each cell draws until it has its declared R kept fits, with a declared cap
+  on draws per cell; a cell that hits the cap is reported short and fails.
+- **Refusal accounting.** Floor-hook-off fits still run F1's rules and the training-fold check.
+  Their refusals are counted separately and do not count against the declared failure bound
+  (`FAILURE_BOUND = 0.01`); near K at `n_folds=2` the fold check fires about 6% of the time. Kept
+  fits at `n_folds=2` therefore exclude clumped splits, so coverage there is conditional on the
+  fold check passing, and the record says so.
 - **Band shape.** c is tuned per (law, n, band) so that at least half of each band's kept fits lie
   in [K, 1.5K) (or [K/2, 0.75K)); coverage at the lowest integer `k_eff` is reported separately.
 - **Readings:** coverage and SE/SD per (law, n, arm, band); the t-reference arm on [K/2, K);
   refusal, training-fold refusal and crash counts with exception types.
 - **Rule.** K is the smallest candidate whose [K, 2K) cells, and those of every larger candidate,
   pass the guide's family-wise rule. Boundary check: on at least one law, the [K/2, K) band for
-  that K reads below the floor, meaning the upper end of its exact 99% coverage interval is below
+  that K reads below nominal, meaning the upper end of its exact 99% coverage interval is below
   0.95. If not, K is not where the boundary lies and the plan returns to review.
 - Registered `structural-nested-mean` cells: none rerun at K ≤ 8 (table above); K = 10 triggers the
   SP n = 500 rerun and a return to review.
