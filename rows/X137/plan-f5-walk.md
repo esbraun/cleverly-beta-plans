@@ -1,8 +1,9 @@
 # X137 part 2c: node-wise hazard walk memory (X168-F5 residual a)
 
-Rev 1, 2026-12-09. Status: drafted while Eric decides the line for node-wise hazard
-cells (card "Judge node-wise hazard cells against what line, given the walk's own floor?").
-Every restructure option on that card uses this plan; only the judged line differs.
+Rev 2, 2026-12-09. Eric 07:19Z (card): restructure the walk, and judge node-wise hazard
+cells at 8 designs + the result's retained records + 4 arrays of `n x T x L x J` (the
+walk's floor: current and trial hazards, mechanism, events). Rev 2 folds in plan review 1
+(`plan-f5-walk-review-1.md`, NOT READY: findings 1-4, 7 blocking).
 
 ## 1. Evidence
 
@@ -43,60 +44,85 @@ and the reduced array is the same bytes, so the reduction gives the same bits.
 
 W1. `HazardState` keeps `logits` (and `full`, `node_bounds`). `hazards`, `survival` and
 `incidence` become cached properties, computed by the existing `__post_init__` arithmetic
-on first read. A new `state.block(start, stop)` returns the three arrays for a row slice,
-by the same arithmetic on `logits[start:stop]`. Readers outside the walk (drift,
+on first read (`functools.cached_property`; works on a frozen dataclass without slots).
+Nothing in the walk may read them (review 3): `levels`, `mixture`, `_walk_terms`,
+`_classify` and `influence` go through `block()`; `mixture` writes per block into a full
+`(n, T)` buffer and keeps the one `np.average(axis=0)`. A new `state.block(start, stop)` returns the three arrays for a row slice,
+by the same arithmetic on `logits[start:stop]`, slicing a per-unit `full` (`(n, T, L)` on
+slot states) and leaving a `(T, L)` `full` whole (review 4). Readers outside the walk (drift,
 collaborative, separable, summaries, plots, `levels`, `_classify`, MSM `project`) read the
 properties as before. The reported state materialises once, after the trial state is gone.
 
 W2. `_score_parts` and `_path_score_parts` loop over row blocks: `_observed`, the inverse,
 `q` and trimmed weight at the observed level, `ratio`, the running sums and the
 per-horizon scale terms are taken on the block and written into preallocated `terms` and
-`rows` of shape `(R, J, H, n)`; `scale = rows.mean(axis=-1)` stays one call on the full
+`rows` of shape `(R, J, H, n)`. `terms` is allocated in the memory order base produces
+in each branch (review 1): base's `terms` is a transposed view (held design
+`np.empty((R, H, n, J)).transpose(0, 3, 1, 2)`-like; trimmed `np.stack` of transposes;
+multinode einsum output order), and `scores` reduces `mean(axis=-1)` over that strided
+axis, which changes bits at J >= 2 if the layout changes. Each branch asserts
+`terms.strides` against a base-shaped reference in tests. `rows` stays C-order, which
+matches base's per-`(j, h)` `row.mean(axis=1)`. `scale = rows.mean(axis=-1)` stays one call on the full
 array. `scores`, `influence`, `_rule_state` and `_walk_scores` keep their reductions.
 `influence` computes `plug` (via `mixture`) per block into its `(R, J, H, n)` output.
+
+Every per-unit operand is sliced per block (review 4): `inputs.rows`, `observed`,
+`observed_slot`, `observed_match`, `at_risk`, `events`, `inverse`, `q`, `weight[r]`,
+`loss_weight`, per-unit MSM coefficients `(n, R, J, H)` (so `by_node`, `tail`), per-unit
+`full`. `prefix_sum` gets block-local flat ids (rebased, `minlength` = block cells), with
+an assertion that no prefix class spans two units, so the bincount order within a class
+is unchanged.
 
 W3. `direction` computes into a preallocated `(n, T, L, J)` output per row block (the
 `inner`, `weighted` buffers become block-sized). The walk then forms the candidate's
 logits in that same buffer: `step *= dx`, `step += state.logits`, clip in place, restore
 the held `-inf` cells, which is element for element `moved`. A rejected candidate is
-rebuilt from the kept direction, so the walk keeps the direction (unscaled) and one
-candidate buffer, not three full arrays. (Review to check: keeping the unscaled direction
-costs one array; recomputing `direction` on each halving costs time instead. Pick the one
-that keeps two `(n, T, L, J)` arrays plus the state's logits at most.)
+rebuilt by calling `direction` again, which is what base already does on every loop pass
+(review 6), so the walk holds two `(n, T, L, J)` arrays: the state's logits and the
+candidate buffer. The `-inf` restore takes its mask from `state.logits`.
 
 W4. `walk_loss` and `_walk_terms` compute the `(n, T)` masked term per block into a full
 `(n, T)` buffer, then the existing `np.sum` once.
 
 W5. Inputs. `level_plans` makes its plan arrays read-only and owned, so `_resolve_plan`
-keeps them without a copy (saves 40 n-vec). `hazard_inputs` builds `inverse` in place
-from the bounded cumulative columns, and the estimator releases the cumulative mechanism
-columns (raw and bounded) once the inputs hold what they need (saves up to 80 n-vec). The
-review checks which of these the result retains elsewhere before any release.
+keeps them without a copy (saves 40 n-vec; no writer found). In the shared-walk branch of
+`_run_hazard` only, the estimator drops `pairs` and the `cumulative` argument once
+`hazard_inputs` is built (`_cell_fits` reads only `observed_cumulative`); the MTP,
+separable and MSM branches keep them, since they read `pair[1]` later (review 7). The fit
+cache holds the columns weakly, so the release is real. `inverse` is built with
+`np.divide(1.0, c, out=inverse[:, :, l])` (the cached columns are read-only).
+
+Scope (review 9): the R0 cell runs `targeting="one_step"` (`walk_curve`). The library
+default `"iterative"` (`solve_per_horizon`, which holds a `basis` of R·J x n·T·L·J) is
+not changed here; its memory is not part of the F5 cells.
 
 Block size: 65,536 rows, as E1, so the block temporaries are a fixed size and small
 against n at R0.
 
 ## 3. Projection (traced, 300k x 20)
 
-records 324 + inputs about 70 + state logits 40 + candidate buffer 40 (+ 40 if the
-unscaled direction is kept) + per-row outputs about 16 + block temporaries about 0
-= about 490 to 530 n-vectors = 23.3 to 25.2 designs, against a traced line of 23.4. In
-RSS, at about +4 designs, this would fail the unchanged line. Under the card's recommended
-line (8 designs + records + 4 arrays of `n x T x L x J`, = 23.4 + 7.6 = 31.0 designs
-here) it passes with margin in RSS. These are projections: section 5 measures them.
+records 324 + inputs about 70 + state logits 40 + candidate buffer 40 + isneginf mask 5
++ per-row outputs about 32 (`terms`, `rows`, the walk's `curves`, `terms * weights`)
++ block temporaries about 0 = about 510 n-vectors = 24.3 designs traced. Line (Eric
+07:19Z): 8 + 15.4 + 4 x 1.9 = 31.0 designs, so about 6.7 designs of margin traced and
+about 2.7 in RSS. Projection only: section 5 measures it.
 
 ## 4. Tests
 
-- Bit-identity witnesses on the walk outputs (estimates, scores, traces, final logits),
-  before against after, at block sizes 1, 7 and n, on: single treatment node; bounded
+- Golden witnesses captured at base head 55f03a8b (review 2): walk outputs (estimates,
+  scores, scales, traces, final logits) stored as exact hex in a test fixture, compared
+  to the new code at block sizes 1, 7, one that does not divide n, and one above n, on: single treatment node; bounded
   nodes; full cells (held all-cause hazard of one); empty cells; multinode paths; trimmed
   weights; loss weights (`weighted`); MSM combination; declared stopping rules;
-  `iterate="best"`; competing risks (J = 2). Block size is a module constant the tests
-  patch.
-- A deliberate-mutation control: a block offset bug (writing block b at b+1) must fail
-  the witness.
+  `iterate="best"`; competing risks (J = 2, H > 1, R > 1); slot states with a per-unit
+  `full`. Block size is a module constant the tests patch.
+- Mutation controls: a block offset bug (block b written at b+1) and a C-order `terms` at
+  J = 2 must each fail the witness.
+- Laziness: after a walk, no intermediate state has `hazards`, `survival` or `incidence`
+  in its `__dict__`.
 - A memory pin in `tests/unit/test_survival_memory.py`: at a small n, the walk's traced
-  working memory stays within a stated count of `(n, T, L, J)` arrays.
+  working memory stays within a stated count of `(n, T, L, J)` arrays; module tier per
+  `tests/tiers.py`.
 
 ## 5. Evidence and gates
 
