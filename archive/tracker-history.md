@@ -471,6 +471,14 @@ Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, que
 - 2026-12-07 10:4x: X178 audit phase done: 7 findings (F1 to F3 major, in the fix table; F4 to F7 minor), findings review clean after one repeat; status fixing.
 
 - Fix table at close: 12 X178-F1 (cache keys), 12b X178-F3 (score units), 12c X178-F2 (DR-TMLE E-value refit), all merged in cleverly-tmle #1041; F4 to F7 in the same PR.
+### X177 (closed 2026-12-07)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 158 | X177 Positivity, truncation and balance (adversarial audit, wave 2) | fixing (thread "Audit positivity, truncation and balance (X177)"); findings X177-F1 to F6 (F4 major, merged as cleverly-tmle #1046; the rest minor); scale evidence in `rows/X143/audit-evidence-X177.md` | none | merge the minors PR cleverly-tmle #1037 (F1, F2, F3, F5, F6), then close |
+
+- 2026-12-07 09:3x: X177 claimed (thread "Audit positivity, truncation and balance (X177)").
+- 2026-12-07 10:2x: X177 audit phase done (findings review 1, remediation); F4 major joins the fix table (11c); minors F1, F2, F3, F5, F6.
 
 ### X175 (closed 2026-12-07)
 
