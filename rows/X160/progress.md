@@ -2,9 +2,9 @@
 
 ## Current state
 
-- State: audit done; X160-F2 fix implemented (plan rev 2, option A) on library branch
-  `claude/x160-f2-keep-fits`, pushed, no PR yet. Draft body `/tmp/x160-f2-body.md`. Pin
-  cleverly-tmle `6547af18`.
+- State: fixing. F2 fix (option A) in cleverly-tmle #1114; minors F1, F3, F4, F5 on library
+  branch `claude/x160-minors` (PR after #1114 merges). R1 cells done (2026-12-09, at the pin).
+  Pin cleverly-tmle `6547af18`.
 - Findings (plan `findings/` folder):
   - [X160-F1](../../external-review/library-audit-2026-12-06/findings/X160-F1.md) minor:
     candidate order moves the max-T adjusted p-values (up to 0.010).
@@ -19,17 +19,15 @@
     shows `ate[2 vs 0]`, the engine prints `ate[2.0 vs 0.0]`.
   - F6 (plan cost of `rank_exposures_plan`) dismissed: below every section 4 line; recorded in
     [coverage.md](coverage.md) C6 and `rows/X136/audit-evidence-X160.md`.
-- Coverage: [coverage.md](coverage.md); pending only the R1 cells (C6 usability and memory with
-  CatBoost).
-- Branches: plans `claude/project-thread-beu2vb`; library `claude/x160-f2-keep-fits` (HEAD
-  `c3ad9478`). Open PRs: none.
-- Running jobs: none. R1 cells wait for a runner: [brief-scale-R1.md](brief-scale-R1.md).
-- Scratch: `/tmp/audit-X160` (outputs, scale records), `/tmp/x160w` (library worktree at the pin),
-  `/tmp/x160f2w` (F2 fix worktree), `/tmp/x160_bitid.py` (bit-identity script).
-- Open decisions: none.
-- Next step: run the F2 rerun cells (plan "Rerun cells that confirm the fix": R0-rank100,
-  R0-rank20, both -nokeep, the -validate and -assess cells, R1-rank20, R1-rank100, p08 rerun),
-  put the R0 figure in the "Large runs" guide section, then open the F2 PR.
+- Coverage: [coverage.md](coverage.md); R1 cells done ([R1-table.md](probes/scale/records/R1-table.md)).
+- Branches: library `claude/x160-f2-keep-fits` (#1114), `claude/x160-minors`.
+- Running jobs: none.
+- Open decisions: Eric's F2 card (A keep fits and rebuild on read, recommended; B
+  `ranking.fit(candidate)`; C default `keep_fits=False`); work went ahead on A.
+- Next step: merge #1114 (after #1089, #1103 and the scikit-learn cap #1120), open the minors PR,
+  then the F2-confirmation reruns (R0-rank100, R0-rank20, both -nokeep, -validate, -assess,
+  R1-rank20, R1-rank100; brief [fixes/F2/brief-rerun.md](fixes/F2/brief-rerun.md), PIN filled in at
+  merge) on the merged fix; then remove fix row 1i and close.
 
 ## Log
 
@@ -48,3 +46,8 @@ One dated entry per step, newest last.
   the pin; retention module 54 passed, ranking modules 236 passed, assessment modules and the
   capability sweep 4033 passed, ranking notebook slow test passed, docs build `-W` clean,
   docs_impact PASS (one waiver for `assessment.md`). Rerun cells still owed.
+- 2026-12-09: R1 cells (CatBoost, n=100k, p=100, at the pin; plans #1522): curve 164 s / 1.26 GB;
+  rank20 `keep_fits=True` 3,628 s / 6.92 GB (21.7 designs above data); rank20 `keep_fits=False`
+  3,363 s / 1.32 GB; rank100 `keep_fits=False` timed out at the 5 h budget (cold fit 16,750 s,
+  2,000/2,000 fits, 1.71 GB). Kept fits cost about 5x the peak memory at 20 candidates, which
+  confirms F2 with CatBoost; the reruns on #1114 measure the fix.

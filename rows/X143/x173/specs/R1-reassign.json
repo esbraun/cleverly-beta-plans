@@ -1,0 +1,18 @@
+{
+ "data": {
+  "family": "point",
+  "p": 100,
+  "outcome": "binary",
+  "n": 100000
+ },
+ "learner": "L1",
+ "repeats": 3,
+ "warm_limit_s": 1800,
+ "wall_budget_s": 18000,
+ "route": "../../rows/X143/x173/refute_route.py:build",
+ "cell_id": "X173-R1-reassign",
+ "route_options": {
+  "test": "reassignment",
+  "n_replicates": 20
+ }
+}
