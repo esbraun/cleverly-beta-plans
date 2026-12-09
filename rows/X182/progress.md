@@ -39,3 +39,10 @@ One dated entry per step, newest last.
   C12.greedy gain entries.
 - 2026-12-07: merged #1010 (F5), #1029 (F9), #1044 (X156-F8), #1060 (F7), #1072 (X150-F6), #1074
   (minors). F8 study planned, reviewed three times, declared at 0778311f; brief Ready.
+- 2026-12-09: filed X182-F10 (from X164 q03: a `step_bound=` walk held short of its score reads
+  `supported`); plan `fixes/F10/plan.md`; implementation on cleverly-tmle
+  `claude/project-thread-8so6ov`; PR after #1093 (X164-F3) merges. Study moved: none.
+- 2026-12-09: F10 implemented, plan-reviewed and implementation-reviewed (`fixes/F10/impl-review-1.md`,
+  remediated at cleverly-tmle ccd9535a; also fixes a pre-existing shared-arm `SurvivalCTMLE`
+  report crash). Docs-impact passes and `nox -s docs` builds. Next step: open the cleverly-tmle PR once
+  #1093 merges, with body `fixes/F10/pr-body.md`.
