@@ -5,9 +5,10 @@
 - State: auditing (thread "Deliver audit row X161", claimed 2026-12-09).
 - Branches: plans `claude/project-thread-rapiq2`.
 - Open PRs: none.
-- Running jobs: none.
+- Running jobs: R1 CatBoost cells, two runners under [scale/brief-R1.md](scale/brief-R1.md) (branches `claude/x161-r1-runner-a`, `-b`). Scratch: /tmp/x161 (this thread; delete at the end).
 - Open decisions: none.
-- Next step: read the plan and write promises.md.
+- Pinned cleverly-tmle `7f92b9e2`. Probes p01-p09 in `probes/`; L0 cells in `scale/R0-table.md`.
+- Next step: promises.md, findings, coverage.md; read the R1 tables when the runners report.
 
 ## Log
 
@@ -15,3 +16,4 @@ One dated entry per step, newest last.
 
 - 2026-12-06: row opened (roster approved by Eric).
 - 2026-12-09: claimed by thread "Deliver audit row X161".
+- 2026-12-09: probes p01-p09 (labels, fold separation, degenerate rules, refusals, edges, invariances, point regimes, smoke, plan); L0 scale cells; R1 brief.
