@@ -1,6 +1,6 @@
 # X164 alarm A1: in-sample SDR and LTMLE under-cover at horizon 5 of a five-node repeated outcome
 
-Rev 2, 2026-12-09 (pilot folded in). Status: **for design review**. Eric chose this declared study on 2026-12-09
+Rev 3, 2026-12-09 (design review folded in: `A1-design-review.md`; dense control piloted). Status: **for repeat design review**. Eric chose this declared study on 2026-12-09
 (decision card in thread "Deliver audit row X164"). It is an alarm study for the audit, not a grid
 row: no support key moves on its result alone, and its controls read from the same fits.
 
@@ -29,13 +29,15 @@ No support row covers five nodes, so these fits read `experimental`. 200 fits is
 
 The law is sparse by construction. Exact population quantities (2M draws, this thread):
 
-| regimen | share following through t (t = 1..5) | `1/E_reg[W]` at t = 5 | max cumulative weight at t = 5 |
+| regimen | share following through t (t = 1..5) | `1/E_reg[W]` at t = 5 | largest cumulative weight in a 2M-draw sample at t = 5 |
 | --- | --- | --- | --- |
-| always | 0.475, 0.272, 0.157, 0.092, 0.054 | 0.038 | 2,512 |
-| never | 0.465, 0.216, 0.101, 0.048, 0.023 | 0.014 | 5,297 |
+| always | 0.475, 0.272, 0.157, 0.092, 0.054 | 0.038 | 264 |
+| never | 0.465, 0.216, 0.101, 0.048, 0.023 | 0.014 | 1,044 |
 
-At n = 2,000 about 46 units follow `never` through t = 5 (effective count about 27); at
-n = 8,000 about 185 (108); at n = 32,000 about 740 (430). The leading explanation is
+At n = 2,000 about 46 units follow `never` through t = 5; at n = 8,000 about 185; at n = 32,000
+about 740. The weight-based Kish count at n = 32,000 is about 430, but that is not the count the
+warning reads: the fit's own influence-curve Kish at horizon 5 is about 15 (`never`) and 18
+(`always`) at n = 2,000, and 257 and 156 at n = 32,000 (the review's probes). The leading explanation is
 finite-sample sparsity: the in-sample variance estimate reads the influence curve from the
 same few followers the targeting step fitted, so it is optimistic, and cross-fitting removes that
 own-observation term. The competing explanation is a defect in the horizon-5 recursion of the
@@ -49,10 +51,22 @@ The treatment model `expit(-0.2 + 0.5 L_t + 0.4 A_{t-1} - 0.3 W)` is clipped to 
 the clip binds with probability 0 below and 3e-7 above (10M draws: it needs |W| > 5), so a
 logistic treatment learner on the fit's history is correctly specified, and so is the logistic
 retention model. Only the iterated outcome regressions (horizons before the last) are misspecified.
-With correct treatment and censoring models fitted by maximum likelihood, the influence-curve
+The learner is scikit-learn's `LogisticRegression()` default (L2, C = 1), so the fit is penalised
+maximum likelihood and correct only asymptotically; at these n the penalty is negligible against
+the likelihood but this is a statement, not an exact property. With correct treatment and
+censoring models fitted that way, the influence-curve
 variance is asymptotically valid or conservative, so working-model misspecification cannot explain
 a shortfall that persists at large n. (Checked directly: a no-clip copy of the law at n = 32,000,
 200 pilot seeds, gave the same fits to every printed digit.)
+
+**Exemption from the correctly specified arm** (guide/studies.md, "Nuisances in estimator
+studies"). With continuous `W` and binary history no main-terms logistic model specifies the
+iterated outcome regressions, so no arm here is correctly specified throughout. No cell gates or
+labels a learner. The cell that isolates the estimator from sparsity is the **dense control**:
+the same law with treatment intercept 1.8 and no clip (`_law5.draw(..., dense=True)`), regimen
+`always` only. Its horizon-5 influence-curve Kish is about 383 at n = 2,000, against 15 to 18 on
+`_law5`, and its static-regime truths are `_law5.truth()`'s (the outcome law does not change).
+The review checked the truths by exact quadrature: they agree within 1e-4.
 
 ### Pilot (200 draws per n, seeds 291,000-291,199, n = 2,000 and 32,000)
 
@@ -68,8 +82,14 @@ n = 32,000 it matches in-sample (0.92 to 0.93). The warning names `never @ t=5` 
 fits and the contrast in 11%; nothing is warned at n = 32,000 (median `variance_rel_sd` 0.06).
 Monte Carlo SE per cell is about 0.019 and the cells share draws, so the n = 32,000 row is one
 correlated reading 1.5 MCSE under 0.95: it is the reason the declared R is large, not a result.
-The pilot's largest excess kurtosis of psi at n = 32,000 is 0.16. On this pilot the reader's
-gates read G1 yes, G2 no, and both detection controls flip.
+The pilot's largest excess kurtosis of psi at n = 32,000 is 0.16.
+
+Dense control pilot (n = 2,000, the same 200 seeds, `always` only): horizon-5 coverage 0.930 in
+all four estimator x arm cells, SE ratio 0.99 to 1.00 (99% bootstrap interval about [0.88, 1.15]);
+horizons 1 to 4 cover 0.94 to 0.955 with SE ratios 0.96 to 1.01; nothing warned. 200 draws cannot
+separate 0.93 from 0.95 (MCSE 0.018), so the reader's G3 reads fail on the pilot, as it should at
+that R; the SE ratio near 1 is the pilot's informative number. On the pilot the self-test passes
+every control and routing case.
 
 ## Question
 
@@ -83,7 +103,8 @@ own warning flag the estimates that under-cover, the contrast included?
   continuous `W`), `T = 5`, with censoring. Truths: g-formula Monte Carlo, 4M draws, common random
   numbers across regimes (`_law5.truth()`); the design test checks a second seed agrees within
   0.001 at horizon 5 (MC sd about 0.00025, against a level SE of about 0.02 at n = 32,000).
-- **Estimators.** `SDR` and `LTMLE`, regimens `always`/`never`, reference `never`,
+- **Estimators.** `SDR` and `LTMLE`, regimens `always`/`never`, reference `never` (dense law:
+  `always` only, since nobody follows `never` there),
   `simultaneous=False`, learners as in the alarm, `random_state` = the replicate's seed.
   Each replicate fits all four (estimator x arm) on one draw, so every contrast is paired.
 - **Arms.** `insample` (`n_folds=1`, the alarm) and `crossfit` (`n_folds=5`, the control).
@@ -96,44 +117,94 @@ own warning flag the estimates that under-cover, the contrast included?
 | 2,000 | 3,000 | 200,000-202,999 | G1, C, W |
 | 8,000 | 3,000 | 210,000-212,999 | trend reading |
 | 32,000 | 4,000 | 220,000-223,999 | G2 |
+| 2,000, dense law | 3,000 | 240,000-242,999 | G3 (dense control) |
+| 128,000 (conditional) | 2,000 | 230,000-231,999 | trend, only when the reader routes to it |
+
+The 128,000 rung runs only if the first read returns "run the conditional n = 128,000 rung"; it is
+declared now, with its seeds, so running it is not a data-dependent design change.
 
 - **Recorded per fit and estimand** (all horizons; horizon 5 gates, 1 to 4 are readings): psi,
-  SE, interval, whether `SparseInfluenceWarning` named it, and the influence measures
+  SE, interval, whether `SparseInfluenceWarning` fired on the fit (`sparse_fired`), whether its
+  text named the estimand (a reading only: the text names five rows then "and N more"), and the influence measures
   `variance_rel_sd`, `edgeworth_loss` and `kish` from `cleverly.inference.sparse.influence_report`.
-- **Refusals.** A `DataError` is a failed replicate, counted and left out of every denominator;
+- **Refusals.** Any `CleverlyError` (`DataError`, `LongitudinalError`) is a failed replicate, counted and left out of every denominator;
   above 1% at an n, that n's gates read inconclusive.
 
 ## Gates (read by `a1_read.py`)
 
-Horizon 5, arm `insample`, the six estimands (two estimators x always, never, contrast):
+Horizon 5, arm `insample`. A fit **flags** an estimand when the warning fired on that fit and the
+estimand's `variance_rel_sd` exceeds the warning's threshold (0.125); this is what the warning
+tells a user about that row, whether or not its text lists the row.
 
-- **G1, alarm confirmed:** at n = 2,000, at least one estimand covers <= 0.935.
-- **G2, nominal at n = 32,000:** every estimand covers >= 0.935, and every SE ratio's 99%
-  bootstrap interval lies in [0.93, 1.07]. `G2_coverage_part` reports the coverage half alone.
-- **C, cross-fit control (reading):** the minimum cross-fitted coverage at n = 2,000.
-- **W, warning (reading):** for each estimand that G1 reads short, the share of fits whose
-  warning names it, and coverage among warned and unwarned fits.
-- **Detection controls (`--self-test`, must both flip):** shrinking every n = 32,000 in-sample
-  interval and SE to 0.85 of its width fails G2; shifting the n = 2,000 SDR horizon-5 truths by
-  one mean SE fires G1.
+- **G1, alarm confirmed:** at n = 2,000, at least one of the six estimands (two estimators x
+  always, never, contrast) covers <= 0.935.
+- **G2, nominal at n = 32,000:** every estimand covers >= 0.935 and every SE ratio's 99%
+  bootstrap interval lies in [0.93, 1.07]. Reported per cell: `G2_band` = inside, low (lower end
+  under 0.93) or high (upper end over 1.07). A cell **fails** G2 when it covers < 0.935 or its band
+  reads low; a high band with nominal coverage is the guide's *conservative reading*, noted, not a
+  failure. An interval wholly below 1 is reported (`G2_any_interval_wholly_below_1`) and is a
+  *defect suspect* by the guide's red-cell rule.
+- **G3, dense control nominal:** the two dense cells (SDR, LTMLE, `always`) cover >= 0.935 and
+  their SE-ratio intervals lie in [0.93, 1.07].
+- **Trend:** for each failing G2 cell, deficit = max(1 - SE ratio, |bias| / sd) at each rung, and
+  the ratio deficit(n) / deficit(4n), from 8,000 to 32,000, or 32,000 to 128,000 once that rung is
+  run. A ratio >= 1.5 reads *shrinking* (sparsity: a relative-variance error falls like
+  n^-1/2, a ratio near 2), <= 1.15 reads *plateau*, otherwise *unclear*; a cell with no deficit
+  left reads *gone*. The worst reading over the failing cells is the trend reading.
+- **W, warning:** coverage among unflagged fits for every main-law cell with at least 500
+  unflagged fits; a cell whose unflagged coverage is <= 0.935 is an *unwarned short* cell. The flag
+  rate on each short n = 2,000 cell is reported.
+- **C, cross-fit control (reading):** the minimum cross-fitted coverage at n = 2,000 and 32,000.
+- **Refusals:** above 1% at any rung, the read is inconclusive.
+- **Detection controls (`--self-test`, every one must pass):** on a synthetic calibrated baseline
+  (normal psi with each cell's pilot sd, SE equal to it, Wald intervals, nothing flagged, at the
+  declared R) G1 is quiet and G2 and G3 pass; shrinking the n = 32,000 intervals and SEs to 0.85
+  fails G2; the same shrink on the dense cells fails G3; shifting the n = 2,000 SDR truths by one SD
+  fires G1; and the routing function returns the declared outcome for each row of the table below.
+  A 0.95 shrink at n = 32,000 is reported (it flips G2 on the pilot).
 
-Error rates at the declared R (`a1_design.py`): at true coverage 0.95, a cell reads <= 0.935 with
-probability below 1e-3 (R = 3,000 and 4,000); G1 detects a true 0.90 with probability above
-0.99; the SE-ratio rule passes a perfectly calibrated cell at R = 4,000 with family-wise
-probability >= 0.95 over six cells (the design test computes it, with the pilot's kurtosis: per-cell pass probability 1.000 at R = 4,000, family 1.000; `DESIGN TEST PASS` on the pilot). G2's coverage part fails a true 0.925 with probability 0.993.
+Error rates at the declared R (`a1_design.py`, `DESIGN TEST PASS` on the pilot): a calibrated
+cell reads <= 0.935 with probability 1.7e-4 at R = 3,000 and 1.7e-5 at R = 4,000 (any of six:
+1.0e-3 and 1.0e-4; either dense cell: 3.4e-4); G1 detects a true 0.90 with probability 1.000 and
+G2's coverage part fails a true 0.925 with probability 0.993. The SE-ratio rule passes a cell at a
+true ratio of 1 with probability 1.000 at R = 4,000 (six cells: 1.000) and 0.978 at R = 3,000 (two
+dense cells: 0.956). Away from 1 the band is a strict test (pilot kurtosis 0.16; kurtosis 1 in
+brackets):
 
-## Routing
+| true ratio | 0.96 | 0.97 | 1.03 | 1.04 | 1.05 |
+| --- | --- | --- | --- | --- | --- |
+| G2 pass, R = 4,000 | 0.54 (0.43) | 0.87 (0.68) | 0.74 (0.59) | 0.42 (0.35) | 0.19 (0.10) |
+| G3 pass, R = 3,000 | 0.46 (0.33) | 0.74 (0.56) | 0.60 (0.45) | 0.36 (0.21) | 0.12 (0.07) |
 
-| G1 | G2 | reading | outcome |
-| --- | --- | --- | --- |
-| no | any | the alarm was a 200-draw chance reading | close A1 in coverage.md; no finding |
-| yes | yes | finite-sample sparsity; in-sample variance optimistic at small effective counts | A1 closes as expected behaviour of an `experimental` fit **if** W shows the warning names each short estimand in most fits; if a short estimand (the contrast, from the pilot) is warned in under half of its fits, file finding X164-F5 (an under-covering interval without its warning; severity by the findings-review rule) with a fix plan for the warning's reading of a contrast |
-| yes | coverage passes, SE band fails | slow calibration | finding-review call with the trend reading (n = 8,000) |
-| yes | coverage fails | the shortfall persists at an effective count of about 430 | finding X164-F5, major: the shortfall survives correct treatment and censoring models at an effective count of about 430, so it is a defect candidate in the shared horizon-5 reduction or its variance; localise with C, the n = 8,000 trend and the horizon 1 to 4 readings before planning a fix |
+So a conservative SE of 1.04 usually reads high (noted, not failing), and an optimistic 0.97
+fails the band about one time in seven at R = 4,000. A low-band failure alone (coverage nominal)
+does not route to a finding without the trend reading.
+
+## Routing (computed: `route()` in `a1_read.py`, emitted as `routing` in gates.json)
+
+Read in order; the first row that applies decides.
+
+| condition | outcome |
+| --- | --- |
+| refusals > 1% at a rung | inconclusive |
+| G1 no | close A1 in coverage.md: the alarm was a 200-draw chance reading |
+| G2 passes, or coverage passes with no failing cell (high band only) | close A1 as finite-sample sparsity flagged by the warning, **unless** there are unwarned short cells: then finding X164-F5 (an under-covering interval without its warning; severity at the findings review) |
+| G3 fails | X164-F5 major: the horizon-5 reduction or its variance is wrong without sparsity |
+| G3 missing | inconclusive |
+| trend rung missing | inconclusive |
+| trend plateau | X164-F5 major: the deficit does not fall with n while the dense control passes, a defect that scales with weight variance |
+| trend unclear, no 128,000 rung yet | run the declared conditional n = 128,000 rung and read again |
+| trend unclear after 128,000 | X164-F5, severity at the findings review |
+| trend shrinking or gone | close A1 as slow sparsity-driven calibration, **unless** there are unwarned short cells: then X164-F5 (severity at the findings review) |
+
+Every X164-F5 outcome goes through the audit's findings review and the fix path (plan, review,
+targeted tests, docs-impact); C and the horizon 1 to 4 readings localise it.
 
 ## Cost and placement
 
-Smoke and pilot (this thread, 4 cores): about 3 s per replicate-core at n = 2,000 (four fits), 4 s at
-8,000, 10 s at 32,000 (pilot: 100 replicates at 32,000 in about 4 minutes on 4 jobs). Total about 3,000 x 3 + 3,000 x 4 + 4,000 x 10 = 61,000 core-seconds,
-17 core-hours: one cloud runner on 4 cores, about 5 hours wall, or two runners (n = 32,000 alone;
-n = 2,000 and 8,000 together) at about 3 hours each. Cloud, Sonnet medium; no R phase.
+Smoke and pilot (this thread, 4 cores): about 3 s per replicate-core at n = 2,000 (four fits), 4 s
+at 8,000, 10 s at 32,000; the dense cell about 2 s (two estimands). Total about 3,000 x 3 +
+3,000 x 4 + 4,000 x 10 + 3,000 x 2 = 67,000 core-seconds, 19 core-hours: two cloud runners on 4
+cores, about 3 hours wall each (runner 1: n = 32,000; runner 2: n = 2,000, 8,000 and the dense
+cell). The conditional 128,000 rung, if routed, is about 2,000 x 45 s = 25 core-hours, one more
+runner. Cloud, Sonnet medium; no R phase.
