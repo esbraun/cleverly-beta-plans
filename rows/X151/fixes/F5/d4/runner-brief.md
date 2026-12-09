@@ -76,7 +76,8 @@ git -C $PLANS worktree prune; git -C $CTMLE worktree prune      # forget worktre
 git -C $CTMLE fetch --all -q && git -C $CTMLE cat-file -e $CLEVERLY^{commit}
 [ -d $LIB ] || git -C $CTMLE worktree add --detach $LIB $CLEVERLY
 git -C $LIB rev-parse HEAD                                         # must print $CLEVERLY
-[ -x $PY ] || (uv venv --python 3.13 $V && uv pip install -p $V -e "$LIB[pandas]")
+[ -x $PY ] || (uv venv --python 3.13 $V && uv pip install -p $V -e "$LIB[pandas]" "scikit-learn<1.10")
+$PY -c "import sklearn; v=tuple(map(int, sklearn.__version__.split('.')[:2])); assert v < (1, 10), v"   # must pass
 $PY -c "import cleverly, sklearn, scipy, pandas; print(cleverly.__file__)"   # must print $LIB/src/cleverly/__init__.py
 git -C $PLANS fetch -q $R $BR
 [ -d $WT ] || git -C $PLANS worktree add --detach $WT $PIN
@@ -84,6 +85,12 @@ git -C $WT rev-parse HEAD                                          # must print 
 git -C $WT status --porcelain                                      # must print nothing
 cd $WT/$D && $PY d4.py key                                         # the checkpoint key: <PIN[:10]>_<CLEVERLY[:10]>
 ```
+
+scikit-learn 1.10 deprecates `C` in `LogisticRegression`, and the `C=1` cells then error on every
+replicate (phase A, 2026-12-09 19:30Z). cleverly main bounds `scikit-learn<1.10` (tmle #1120); the
+pin `a8e33bfe` predates that bound, so the venv applies it here. Phase SL shards 1-3 ran under 1.10.0
+with no errors (recorded in their provenance) and stand. A venv made before this line was added must be
+removed (`rm -rf $V`) and remade.
 
 Write down `nproc --all` (it goes in your report). Do not switch the branch of `$CTMLE` and do
 not commit in it.
