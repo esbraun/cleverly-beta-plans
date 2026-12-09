@@ -1,11 +1,12 @@
 # X138 part A1: recalibrate the default library's cost as its fits really run (remediation of the p04 miss)
 
-Status: revision 4 for plan review 4 (2026-12-09), after review 1 (`plan-a1-review-1.md`, verdict
+Status: revision 5, approved (2026-12-09), after review 1 (`plan-a1-review-1.md`, verdict
 revise: the pilot of revision 1 is dropped) and review 2 (`plan-a1-review-2.md`, verdict revise:
 threads at the default, composition form, low-cardinality columns, mutations, engine designs,
 unknown shape, plumbing, failure outcomes; all eleven findings taken) and review 3
 (`plan-a1-review-3.md`, verdict revise: additive class form, thread cost by design and above 4
-threads, thread count under `n_jobs > 1`, mutation margins, budget; all ten findings taken). Eric's card (12-09 ~10:05Z) offers: recalibrate as
+threads, thread count under `n_jobs > 1`, mutation margins, budget; all ten findings taken). Review 4 (`plan-a1-review-4.md`): approve with fixes; fixes N1 to N9
+applied below (section "Fitting and pricing rules"); no fifth review needed. Eric's card (12-09 ~10:05Z) offers: recalibrate as
 fits really run (recommended), a pilot on the user's data, or ship with the miss stated. This plan
 is the recommended option; it is replaced if Eric picks another.
 
@@ -81,17 +82,23 @@ the stated point:
    `with cleverly.learners.thread_limit(k): fit_learner(member, x, y, sample_weight=ones,
    follow_threads=True)`, the path that sets OpenMP threads and the forest and lasso CV `n_jobs`
    as `threads_per_fit=k` does. CPU and wall, 2 repeats, median.
-   - Boosting (both tasks): families all-binary, all-continuous, mixed; widths {12, 106}, plus
+   - Boosting (both tasks): families all-binary, all-coded, all-continuous, mixed; widths
+     {12, 106}, plus
      355 mixed; rows {1k, 5k, 30k}; threads {1, 2, 4} on the cloud runner (4 vCPU).
-   - Boosting at threads {8, 16}: the same cells on the local 16-thread laptop through the local
-     study queue, each as a ratio to that machine's own k = 1 fit of the same cell.
+   - Boosting at threads {1, 2, 4, 8, 16}: the same cells on the local 16-thread laptop through
+     the local study queue, each as a ratio to that machine's own k = 1 fit of the same cell;
+     `lscpu` (or the Windows equivalent: physical cores, logical processors, model) stored with
+     the results.
    - Forest and lasso: mixed family at width 106, rows {1k, 5k, 30k}, threads {1, 2, 4}, plus
      one all-continuous cell at 5k x 106 to check the assumption that composition does not move
      their tree- and fold-level parallelism (if its factor differs by more than 1.25x from the
      mixed cell, the forest and lasso arm gets the boosting families too, before p03b).
-   Threaded pricing uses the same form as the one-thread model (item 6), fitted separately at
-   each k: CPU price at k is `A_k(n, counts)`, and wall likewise, so the factor follows
-   composition and width.
+   Boosting's threaded price uses the same form as the one-thread model (item 6), fitted
+   separately at each k: CPU price at k is `A_k(n, counts)`, and wall likewise, so the factor
+   follows composition and width. Forest and lasso (both tasks): `A_1(n, counts) x t_k(n)` for
+   CPU and `A_1 x u_k(n)` for wall, `t_k`, `u_k` interpolated in log n from the three mixed
+   cells and held flat outside 1k to 30k (unless the composition check adds families, then as
+   boosting).
 5. **Holdouts (not fitted on; 3 repeats, median, except 90k single).** 90k at widths 106 and
    355 (mixed); 60k at 213 with `q = 0.5`; 60k at 213 all continuous; 3k at 44 all binary at
    prevalence 0.05; 2k at 106 all coded. **Engine designs:** the actual design matrices and
@@ -198,9 +205,12 @@ whole-fit check against their member groups covers it.
   place of the threaded one. **Margin rule, fixed before any witness runs:** after p03b is fitted,
   this thread computes for each mutation and each witness group (and, for (b), the 60k
   all-continuous holdout) the predicted ratio of mutant price to model price at the witness's
-  counts, and writes it into the brief. A mutation is declared on a group only where that ratio
-  is at least 2.25 (1.5 squared), so it misses by more than 1.5x whatever the main model's error
-  inside tolerance; there it must miss. Groups below 2.25 are listed as "mutation cannot fail
+  counts (the sum of mutant prices over the sum of model prices across the group's planned
+  fits, from the plan record), and writes it into the brief. A mutation is declared on a group
+  only where `max(r, 1/r) >= 2.25` (1.5 squared), so it misses by more than 1.5x whatever the
+  main model's error inside tolerance; there it must miss. A declared mutation is judged only on
+  groups where the main model passed; elsewhere its result is reported as uninformative. (c) can
+  be carried only by the IPSI default-threads witness; the brief says so. Groups below 2.25 are listed as "mutation cannot fail
   here", and that cause is stated as untested on that witness. A declared mutation that does not
   miss voids its check: the PR states the cause as untested; no redesign and second look.
 - **Unit tests:** class counts per engine (every engine passing `width=`); unknown shape fires on
@@ -222,5 +232,40 @@ whole-fit check against their member groups covers it.
 - **Trim order, fixed now, applied only on wall-clock grounds (the run would exceed 20 h) and
   never after any holdout or witness is read:** (1) the 60k forest holdouts at 2 repeats, not 3;
   (2) the q = 0.75 interior cells at 2k; (3) the 500-row core cells at width 12 (fits below 1k
-  rows are then flagged extrapolated). Never trimmed: core 30k cells, boosting and lasso holdout
+  rows at widths under 106 are then flagged extrapolated). Execution order: core, interior,
+  plain, holdouts. One projection, made when the core grid finishes: elapsed time plus the
+  remaining cells priced by the core grid's cost per cell; trim only on that projection. The
+  runner writes holdout timings to their results file only, never to the log it reads. Never trimmed: core 30k cells, boosting and lasso holdout
   repeats, engine designs.
+
+## Fitting and pricing rules (review 4, N1 to N9)
+
+- **Bounds (all NLS fits, `least_squares(..., bounds=...)`, trust-region reflective).** (A):
+  `f1`, `g1_j` in [0, 2.5]; `beta` in [0.2, 1.5]; `f0`, `g0_j` in [-30, 10]. (E): `r0_j` in
+  [-10, 10], `r1_j` in [-1, 1], other slopes [0, 2.5] and intercepts [-30, 10]. (L): as (E) for
+  intercept and slopes, share terms in [-10, 10].
+- **Starts.** (A): `g0_j`, `g1_j` from the log-linear fit of pure family j; `beta` the median of
+  the three pure families' width slopes (clipped to its bounds); `f0 = log(0.5 x the smallest
+  cell's seconds)`, `f1 = 0.5`. (E) from `rho = 1`; (L) from p03's coefficients. Plus 10 starts
+  uniform within the bounds from `x138-p03b-starts`.
+- **Winner and convergence.** The winner is the converged start with the lowest cost. Converged:
+  status > 0 and, over the parameters not at a bound, a Jacobian condition number below 1e8. A
+  parameter at a bound is reported and counts as fixed (`f0` at its lower bound is the
+  no-fixed-cost answer, not a failure). A form with no converged start is excluded for that
+  (member, task). Leave-one-cell-out refits start from the full-data winner under the same
+  bounds. Threaded `A_k` fits start from `A_1`'s winner.
+- **Prevalence.** Form selection uses prevalence-0.5 cells only; then `p1` is fitted on all
+  cells with the form fixed, and enters only on the 10% leave-one-cell-out rule.
+- **Mutation (b) under (A).** Refitted: `f0`, `f1`, `beta` and the common `g0`, `g1`, under the
+  same bounds and starts.
+- **Laptop threads (k = 8, 16).** `A_k` for k = 8, 16 is (A) fitted to
+  `A_1^cloud(cell) x ratio_laptop(cell)` over the arm's cells, for CPU and for wall. Agreement
+  rule, fixed now: the laptop's k = 2 and k = 4 CPU and wall ratios must lie within 1.25x of the
+  cloud's, as a median over cells and per family. If they agree, the laptop ratios price 8 and
+  16; if not, item 7's fallback from k = 4 prices k > 4 and the PR states that the laptop arm
+  disagreed. The statement names the laptop's CPU.
+- **Screens.** Under (A) a screened role's price is the maximum over the 7 non-empty corners of
+  {0, full count}^3 of class counts, at the priced thread count's `A_k` (exact: the price is
+  quasi-convex in each count). Under (E) or (L), the same 7 corners plus the full design; if a
+  unit test on a coarse lattice finds a larger interior value, the plan returns to review. Unit
+  test: the corner rule against a brute-force lattice at a small width.
