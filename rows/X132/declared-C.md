@@ -150,7 +150,7 @@ A 2-shard smoke at 4 replicates a group (`--replicates 4 --shard i/2`) at 36c4ae
 
 ## 9. Remediation of study review C (`study-review-declared-C.md`, run after fixes)
 
-Code at tmle `aaf302c761`. Design tests 21 pass; weight tests 120 pass.
+Code at tmle `aaf302c761`. Design tests 21 pass; weight tests 120 pass. After implementation review C3 (`impl-review-C3.md`) the declared commit is tmle `7f60fe2863`.
 
 | finding | fix |
 | --- | --- |
