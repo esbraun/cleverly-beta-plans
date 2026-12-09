@@ -2,11 +2,11 @@
 
 Audit row X172 (refutation, row-set and noise tests), measured with the X145 harness on
 cleverly-tmle main `7fec4e78`, 4 cloud cores, BLAS on one thread, no other load (records not
-flagged `LOADED`). Route: `rows/X172/probes/scale/refute_route.py` (the base point TMLE fit runs in
+flagged `LOADED`). Route: `rows/X143/x172/refute_route.py` (the base point TMLE fit runs in
 the build stage; each timed stage is one `refute()` call). Data: the harness's `point` family,
 binary outcome and treatment, p = 100 (355 encoded columns; design 285 MB at n = 100k). L0 learners;
 warm medians of 3 repeats after a cold call. R1 (CatBoost) cells run under the brief
-`rows/X172/scale/brief-R1.md`; their table is appended when the runner reports.
+`rows/X143/x172/brief-R1.md`; their table is appended when the runner reports.
 
 ## Cells
 
@@ -53,8 +53,8 @@ on this classifier fit is finding X172-F1).
 
 ## R1 (CatBoost, L1)
 
-Run by the R1 runner under `rows/X172/scale/brief-R1.md`, table committed on plans branch
-`claude/x172-r1-runner` at 9d94700a (`rows/X172/scale/R1-table.md`). Both cells completed with no
+Run by the R1 runner under `rows/X143/x172/brief-R1.md`, table committed on plans branch
+`claude/x172-r1-runner` at 9d94700a (`rows/X172/scale/R1-table.md` on that branch). Both cells completed with no
 `LOADED` flag. Each cold call passed the harness's 1800 s warm limit, so neither got warm
 repeats; the harness table prints its warm-median columns as "-", and the wall below comes from
 the cold fit's start and end markers. The overhead split is read from R0, as the harness design

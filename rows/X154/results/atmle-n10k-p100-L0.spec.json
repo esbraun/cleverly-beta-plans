@@ -1,0 +1,1 @@
+{"cell_id": "X154-atmle-10k", "route": "../../rows/X154/probes/routes_x154.py:atmle", "data": {"family": "point", "n": 10000, "p": 100, "outcome": "binary"}, "learner": "L0", "repeats": 0, "route_options": {}, "wall_budget_s": 1800}

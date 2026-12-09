@@ -22,10 +22,12 @@ path form of the interval and a per-step form of the split test. Checks:
 | Zhao, Dalmasso, Izbicki and Lee (2021), arXiv 2102.10473v6 (Part B plan, section 0) | Theorem 1 | a PIT test passes any model equal to the true law given a reduction of the covariates; section 2.1 below is its sequential form |
 | Parts A and B | `plan.md` section 2.1, `plan-B.md` sections 2.1-2.3 | the interval contribution's mean is the bin widths; the split test's null law |
 
-**Requested (local research thread), not blocking:** Haslinger, Pipa and Brown (2010),
-"Discrete time rescaling theorem", *Neural Computation* 22(10), 2477-2506. It uses
-`q = −log(1 − p)` with a uniform draw inside the step; section 2.1's interval is the expectation of
-that draw. The plan cites it as agreeing once the read lands.
+**Read locally (`sources-5.md`, plans #1455):** Haslinger, Pipa and Brown (2010), "Discrete time
+rescaling theorem", *Neural Computation* 22(10), 2477-2506, section 2.4, eqs (23)-(25). For a clock
+that fires it is the randomized PIT that section 2.1 writes, with the clock's own past and external
+covariates. It treats no censoring or stopping and no general filtration, so the stopped clock's
+interval and the filtration condition are this plan's own derivation. The docs and `path_intervals`
+cite it for the fired clock only (cleverly-tmle 3031e525).
 
 ## 1. Scope
 
