@@ -68,10 +68,14 @@ measured, and they move with the regeneration, not before it.
 
 ## Library change made during triage
 
-`cluster_reference_df` no longer raises below 3 effective clusters. The status reads the fit's
-design count; an estimate restamped on its own rows or centring (an ATT, a stratum) can read a
-count a little below it, which raised `ValueError` on a cross-fitted LTMLE fit at 3 near-equal
-clusters. It now takes the floor `t(1)`.
+Superseded in remediation (`83c76164`): `cluster_reference_df` raises `ValueError` below 3
+effective clusters again. The triage change had hidden a real defect: the longitudinal restamp
+kept the fit's design status while reading each estimate's own, smaller count. The restamp now
+derives each estimate's status from its own count (`_own_cluster_status`: withheld below 3,
+`influence_curve` becomes `few_cluster_plugin` below the floor or under dominance), so the
+reference is never asked for below 3. The point-treatment `stamp_inference` path cannot raise:
+the fit's status reads the conservative count over baseline strata and arms, which no estimate's
+own count falls below.
 
 `concentrated_psu_plugin` joined `PARAMETER_STATUSES` (after `replicate_refit_floor_plugin`):
 without it a joint report over a replicate fit raised the mixed-status `ValueError`. Its
@@ -85,7 +89,7 @@ a literal 40.
 - `concentrated_psu_plugin` fires on any replicate design with unequal PSU masses and rounded K
   below 10 (point) or 20 (longitudinal), so random uniform weights trigger it at 6, 7, 9 and 16
   PSUs. This is section 6 as written; the interval stays on the design df.
-- The <50 ms overhead benchmark (section 7) was not measured.
+- The <50 ms overhead benchmark (section 7) is missed; waiver proposed below.
 
 ## Docs
 
@@ -117,3 +121,65 @@ All with `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 pytest -q -n 4 --dist loadgro
   fail on `origin/main` too (checked in a worktree) and are unrelated.
 - `ruff check` on every changed Python file, `ruff format --check .`, and `mypy` on the changed
   src files: clean.
+
+## Remediation of impl-review-1 (summary; detail in impl-review-1.md)
+
+### Benchmark (section 7)
+
+Measured at n = 1e6 rows, J = 1e5 clusters, one estimate, single thread: the effective count
+costs 89 ms design-only and 140 to 156 ms with arms and the curve's centring. For scale,
+`influence_variance` on the same curve takes 144 ms and `cluster_sums` alone 70 ms; the count is
+dominated by the same cluster labelling the variance already pays. The <50 ms target is not met.
+Proposed waiver: the count adds about one variance evaluation per estimate, on the same order as
+the clustered variance it accompanies, and is not on any refit or bootstrap loop. Caching the
+cluster factorisation across the count and the variance is the follow-up if it matters.
+
+### Estimand-floor snapshot: ruling the reviewer must make (no edit made)
+
+`tests/canonical/test_estimand_floor_snapshot.py::test_no_floor_falls` fails on five parameters
+(drtmle_known strata, ltmle_in_sample one node, ltmle_in_sample one node msm,
+tmle_in_sample_known strata, tmle_stacked_estimated strata). Each design has unequal clusters;
+under the lead rule floor(K + 0.5) falls below the floor, so `influence_curve` or
+`few_cluster_estimand_plugin` becomes `few_cluster_plugin`. The ratchet admits only moves to
+`unmeasured_estimand_plugin`, so it reads a move that the switch intends as a floor falling.
+
+The reviewer must rule on one of:
+
+1. Re-record the snapshot under the lead rule as part of the regeneration (the moves are the
+   switch's intent, not a weakened floor), with the five entries listed in the PR body; or
+2. Extend the ratchet to admit `few_cluster_plugin` when the recorded design's effective count
+   lies below its floor (a rule change to the test, which this thread may not make on its own); or
+3. Treat the moves as a regression and change the lead rule for these designs.
+
+Recommendation: (1). The statuses move because the effective count is smaller than the label
+count on these fixtures, which is what X151 sets out to read; no floor value, threshold or seed
+changes.
+
+### PR-body draft
+
+> **Effective cluster count (X151-F1).** Inference on clustered fits now reads the Kish-type
+> effective count K of the clusters' influence mass instead of the number of positive-mass
+> labels. Each estimate reads its own K (rows, arms, centring); a longitudinal estimate whose
+> regimen followers sit in few clusters can be withheld or take `few_cluster_plugin` while the
+> fit's other estimates keep their status.
+>
+> **Support tier move.** A fit with J >= 40 labels but floor(K + 0.5) < 40 now takes a
+> t(K - 2) reference and is labelled `experimental` rather than `supported`: the validated rows
+> were measured on the normal reference at 40 or more equal clusters. Declared in
+> `docs/user-guide/inference.md`. On the implementation grid one key moves:
+> `T-case-control.design-ii` (case-control-known-prevalence, count 300 -> 31, clustered -> t).
+> The support rows for the t tier are added when the few-cluster studies are regenerated.
+>
+> **Divergences from plan.** `variance="policy_weighted"` and the MSM coefficients read the
+> design-only count (documented in `docs/technical-reference/inference.md`).
+> `concentrated_psu_plugin` fires on any unequal PSU mass, including random weights at 6, 7,
+> 9 and 16 PSUs (documented in `docs/technical-reference/replicate-weights.md`). The
+> Satterthwaite df of the structural nested mean model sets a V3 diagonal against V0 term
+> variances on unequal clusters (stated in its docstring); it errs high.
+>
+> **Benchmark.** The count costs 89 ms (design-only) to 156 ms (with arms) per estimate at
+> n = 1e6, J = 1e5, against a 50 ms target; waived, see impl-notes.
+>
+> **Regeneration needed.** The studies listed in `inventory.md` ("Studies to regenerate"),
+> including few-cluster-confirm and case-control-known-prevalence; the estimand-floor snapshot
+> awaits the ruling above. Failing tests until then are listed in `inventory.md`.

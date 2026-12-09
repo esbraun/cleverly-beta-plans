@@ -122,3 +122,23 @@ does.
 The `fold_evaluated` df of 34 follows section 6. The `_regime` interleaving and the `n=396` and
 `N=360` equal-size panels keep the witnesses exact at J, and they do not hide the unequal case,
 which other tests cover.
+
+## Remediation
+
+Code commits on `claude/project-thread-rnoq4v` of cleverly-tmle; plans commit on the same branch
+here (the commit that adds this section).
+
+| finding | fix | commit |
+| --- | --- | --- |
+| 1 (blocker) per-estimate status | `restamp_cluster_reference` takes `minimum` and `floors` and derives each estimate's status from its own effective count (`_own_cluster_status`: withheld below 3; `influence_curve` -> `few_cluster_plugin` below the floor or under dominance; a status that says more stands). `cluster_reference_df` raises `ValueError` below 3 again. Witness and mutants in `tests/unit/test_longitudinal_cluster_status.py::TestAnEstimateReadsItsOwnCount` (a regimen followed in few clusters is withheld / plugin while the fit is not; mutants that restamp on the fit's status or skip the own count fail). Numeric check against `d2/rules.py` `lead_family`: 0 of 360 label/df mismatches over six LTMLE scenarios, 20 reps each. Three tests that the restored rule moved were fixed (cluster doctest, structural df within 0.2 of Kish, zero-mass mutant patching the restamp's count). | `83c76164` |
+| 2 (major) inventory incomplete | `inventory.py` gains few-cluster-confirm's cluster-level draws, `--grid` (classifies all 538 support-row cases under the old and new counts) and `--failing`; `inventory.md` regenerated: case-control-known-prevalence and few-cluster-confirm in "Studies to regenerate", the grid-key tier-move table (`T-case-control.design-ii`, 300 -> 31, clustered -> t), and the failing-test list. | this commit |
+| 3 (major) undeclared tier move | `docs/user-guide/inference.md` declares that J >= 40, K < 40 reads t and `experimental` until the rows are added at regeneration; PR-body text drafted in `impl-notes.md`. | `f0ae0abd` |
+| 4 (minor) estimand-floor snapshot | Not edited. Ruling proposal in `impl-notes.md` (re-record at regeneration, extend the ratchet, or change the rule; recommend re-record). | this commit |
+| 5 (minor) `_shared_centring` docstring | Docstring states the first input in `chosen` order with a mass of its own, `None` otherwise, and the ATT convention; the derived-estimate row of `docs/technical-reference/inference.md` says the same. | `f0ae0abd` |
+| 6 (minor) structural comment, V3/V0 | Stale comment replaced; comment and docstring state the V3 diagonal against V0 term variances on unequal clusters (df errs high). Not changed numerically, to keep results fixed. | `f0ae0abd` |
+| 7 (minor) divergences, benchmark | Policy-weighted / MSM design-only count documented in `docs/technical-reference/inference.md`; `concentrated_psu_plugin` on any unequal PSU mass in `docs/technical-reference/replicate-weights.md`. Benchmark measured: 89 ms design-only, 140-156 ms with arms at n = 1e6, J = 1e5 (target 50 ms missed); waiver proposed in `impl-notes.md`. | `f0ae0abd`, this commit |
+
+Checks: targeted pytest (`test_longitudinal_cluster_status`, `test_clustered_cross_fitted_ltmle`,
+`test_structural_nested_mean`, `test_cluster_status`, doctests of `cluster.py`, `results.py`,
+`structural.py`) pass; ruff, ruff format and mypy clean; `docs_impact` PASS; `nox -s docs` builds
+with `-W`.

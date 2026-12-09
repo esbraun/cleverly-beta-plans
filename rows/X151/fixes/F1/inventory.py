@@ -37,6 +37,22 @@ An implementation-validation grid key's ``_dependence`` tier (``_support._depend
 exactly when ``floor(K + 0.5)`` and ``J`` fall on different sides of its floor or of 40, which is
 the ``cross`` column of its study's row.
 
+Three further sections (plan section 9's second, fourth and the designs the registry walk misses):
+
+- ``--grid``: every support-row case of ``tests/studies/support_cases.py`` (the implementation
+  validation grid's keys, as ``test_support_rows`` classifies them), its ``_dependence`` tier
+  under the shipped count (``_support._effective_cluster_count``, ``floor(K + 0.5)`` of the
+  design-only effective count) and under the old one (``fewest_clusters``, positive-mass labels
+  over the strata, the count before the switch), and the case's row under each. A key whose tier
+  moves is listed with the old and new count.
+- designs the walk cannot read from a column: ``case-control-known-prevalence`` design II, whose
+  matched-set weights the library builds from its ``CaseControl`` declaration (read through the
+  grid case of row ``T-case-control.design-ii``), and ``few-cluster-confirm``, a standalone run
+  with no StudyRecord (``few_cluster_confirm.draw(law, clusters, replicate)`` at each of its
+  counts, the same readings as a scenario row);
+- the tests that fail under the switch, read from ``--failing FILE`` (one ``nodeid | reason``
+  per line, compiled from the branch's targeted runs), since this script runs no test.
+
 The df row is design-only: ``Kdf`` below ``K`` needs the fit's curve, which a draw without a fit
 does not have; a study whose ``K`` equals ``J`` can still move its df where its curve is
 correlated within unequal clusters, and only an equal-mass study cannot (plan (E6)).
@@ -147,6 +163,8 @@ def main():
     parser.add_argument("--budget", type=float, default=60.0, help="seconds per scenario")
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--only", default=None)
+    parser.add_argument("--grid", action="store_true", help="classify every support-row case")
+    parser.add_argument("--failing", type=Path, default=None, help="nodeid | reason per line")
     args = parser.parse_args()
 
     from tests.studies.evidence.registry import registered
@@ -191,32 +209,107 @@ def main():
                     continue
             if not clustered or not reads:
                 continue
-            arr = np.array(reads, float)
-            J, K, I, ratio = arr.T
-            rK = np.floor(K + 0.5)
-            cross = [
-                f for f in FLOORS if np.any((J >= f) != (rK >= f))
-            ]
-            rows.append(
-                {
-                    "study": record.slug,
-                    "scenario": scenario,
-                    "draws": len(reads),
-                    "J": (J.min(), J.max()),
-                    "K": (np.quantile(K, 0.05), np.median(K), np.quantile(K, 0.95)),
-                    "I": (np.median(I), I.max()),
-                    "ratio": np.nanmedian(ratio),
-                    "cross": cross,
-                    "condition": float(np.mean(I > 1.07)),
-                    "df_moves": bool(np.any((K < J - 1e-9) & (rK < 40))),
-                    "bands_lost": float(np.mean((J >= 40) & (rK < 40))),
-                    "psu": psu,
-                    "variance_moves": bool(abs(np.nanmedian(ratio) - 1.0) > 5e-4),
-                }
-            )
+            rows.append(summarize(record.slug, scenario, reads, psu))
             print(record.slug, scenario, len(reads), file=sys.stderr, flush=True)
+    rows += confirm_rows(args.draws, args.budget)
     cells = property_laws(registered(), args.only)
-    write(args.out, rows, errors, args.draws, cells)
+    grid = grid_tiers() if args.grid else None
+    failing = None
+    if args.failing is not None:
+        failing = [
+            tuple(part.strip() for part in line.split("|", 1))
+            for line in args.failing.read_text().splitlines()
+            if line.strip() and not line.startswith("#")
+        ]
+    write(args.out, rows, errors, args.draws, cells, grid, failing)
+
+
+def summarize(study, scenario, reads, psu=None):
+    """One table row from the per-draw readings ``(J, K, I, ratio)`` of a scenario."""
+    arr = np.array(reads, float)
+    J, K, infl, ratio = arr.T
+    rK = np.floor(K + 0.5)
+    return {
+        "study": study,
+        "scenario": scenario,
+        "draws": len(reads),
+        "J": (J.min(), J.max()),
+        "K": (np.quantile(K, 0.05), np.median(K), np.quantile(K, 0.95)),
+        "I": (np.median(infl), infl.max()),
+        "ratio": np.nanmedian(ratio),
+        "cross": [f for f in FLOORS if np.any((J >= f) != (rK >= f))],
+        "condition": float(np.mean(infl > 1.07)),
+        "df_moves": bool(np.any((K < J - 1e-9) & (rK < 40))),
+        "bands_lost": float(np.mean((J >= 40) & (rK < 40))),
+        "psu": psu,
+        "variance_moves": bool(abs(np.nanmedian(ratio) - 1.0) > 5e-4),
+    }
+
+
+def confirm_rows(draws, budget):
+    """few-cluster-confirm's cluster-level draws at each count, as scenario rows."""
+    from tests.studies import few_cluster_confirm as confirm
+
+    out = []
+    for law in confirm.LAWS:
+        for clusters in confirm.COUNTS:
+            reads = []
+            start = time.time()
+            for rep in range(draws):
+                frame = confirm.draw(law, clusters, rep)
+                codes, w, arms, _ = design_of(frame)
+                reads.append(read(codes, w, arms))
+                if time.time() - start > budget:
+                    break
+            out.append(summarize("few-cluster-confirm", f"{law}_j{clusters}", reads))
+            print("few-cluster-confirm", law, clusters, len(reads), file=sys.stderr, flush=True)
+    return out
+
+
+def grid_tiers():
+    """Each support-row case's dependence tier and row under the shipped and the old count."""
+    import cleverly._support as support
+    from cleverly.inference.cluster import fewest_clusters
+    from tests.studies.support_cases import CASES, case_key, classification
+
+    shipped = support._effective_cluster_count
+    seen = {}
+
+    def old(data):
+        cluster = getattr(data, "cluster", None)
+        if cluster is None:
+            return None
+        return int(fewest_clusters(cluster, getattr(data, "strata", None), data.weights))
+
+    def recording(count, tag):
+        def wrapped(data):
+            value = count(data)
+            seen.setdefault(tag, []).append(value)
+            return value
+
+        return wrapped
+
+    out = []
+    for case in CASES:
+        entry = {"row": case.row, "slug": case.slug, "cell": case.cell}
+        for tag, count in (("new", shipped), ("old", old)):
+            seen.clear()
+            support._effective_cluster_count = recording(count, tag)
+            try:
+                key = case_key(case)
+                found = classification(case).row
+                entry[tag] = (
+                    key.dependence,
+                    min((v for v in seen.get(tag, []) if v is not None), default=None),
+                    None if found is None else found.id,
+                )
+            except Exception as error:  # noqa: BLE001
+                entry[tag] = (f"error {type(error).__name__}", None, None)
+            finally:
+                support._effective_cluster_count = shipped
+        out.append(entry)
+        print("grid", case.row, case.cell, entry["old"][0], entry["new"][0], file=sys.stderr, flush=True)
+    return out
 
 
 def property_laws(records, only):
@@ -244,7 +337,7 @@ def fmt(x, d=1):
     return "nan" if not np.isfinite(x) else f"{x:.{d}f}"
 
 
-def write(path, rows, errors, draws, cells):
+def write(path, rows, errors, draws, cells, grid=None, failing=None):
     moving = [
         r for r in rows if r["cross"] or r["condition"] > 0 or r["df_moves"] or r["variance_moves"]
     ]
@@ -284,11 +377,18 @@ def write(path, rows, errors, draws, cells):
     for study in sorted(cells):
         laws = ", ".join(f"{law} ({n} cells)" for law, n in sorted(cells[study].items()))
         lines.append(f"- `{study}`: {laws}")
+    tier_moves = sorted(
+        {(g["slug"], g["row"]) for g in grid or [] if g["old"][:3:2] != g["new"][:3:2]}
+    )
+    if tier_moves:
+        lines += ["", "From the implementation grid (a key's dependence tier or row moves):", ""]
+        lines += [f"- `{slug}`: row `{row}`" for slug, row in tier_moves]
     lines += [
         "",
         "## Every clustered scenario",
         "",
-        "| study | scenario | draws | J | K (5%, 50%, 95%) | I (median, max) | ratio | cross | cond | df | bands | psu |",
+        "| study | scenario | draws | J | K (5%, 50%, 95%) | I (median, max) | ratio | cross | cond | df "
+        "| bands | psu |",
         "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |",
     ]
     for r in rows:
@@ -302,6 +402,52 @@ def write(path, rows, errors, draws, cells):
             f"{fmt(r['condition'], 2)} | {'yes' if r['df_moves'] else '-'} | "
             f"{fmt(r['bands_lost'], 2)} | {r['psu'] if r['psu'] is not None else '-'} |"
         )
+    if grid is not None:
+        moved = [g for g in grid if g["old"][0] != g["new"][0]]
+        rerow = [g for g in grid if g["old"][2] != g["new"][2]]
+        clustered = [g for g in grid if g["new"][1] is not None]
+        lines += [
+            "",
+            "## Implementation-grid keys whose dependence tier moves",
+            "",
+            f"Support-row cases classified: {len(grid)}; clustered: {len(clustered)}; tier moves: "
+            f"{len(moved)}; row changes: {len(rerow)}. `old` is `fewest_clusters` (positive-mass "
+            "labels), `new` the shipped `floor(K + 0.5)`; each count is the smallest the "
+            "classifier read for the case.",
+            "",
+            "| row | study | cell | old count | old tier | new count | new tier | row under the new count |",
+            "| --- | --- | --- | --- | --- | --- | --- | --- |",
+        ]
+        for g in moved or []:
+            lines.append(
+                f"| `{g['row']}` | `{g['slug']}` | {g['cell']} | {g['old'][1]} | {g['old'][0]} | "
+                f"{g['new'][1]} | {g['new'][0]} | {g['new'][2] or 'none (unlisted)'} |"
+            )
+        if not moved:
+            lines.append("| - | - | - | - | - | - | - | - |")
+        stable = [g for g in clustered if g["old"][0] == g["new"][0] and g["old"][1] != g["new"][1]]
+        if stable:
+            lines += [
+                "",
+                "Clustered cases whose count moves but whose tier holds: "
+                + ", ".join(
+                    f"`{g['row']}` ({g['old'][1]} to {g['new'][1]})" for g in stable
+                )
+                + ".",
+            ]
+    if failing is not None:
+        lines += [
+            "",
+            "## Tests that fail under the switch",
+            "",
+            "Compiled from the branch's targeted runs (plan section 9 asks for one fast-suite run; "
+            "the implementation thread runs targeted modules only). Each is edited on the branch "
+            "or waits for its study's regeneration, as the reason says.",
+            "",
+            "| test | reason |",
+            "| --- | --- |",
+        ]
+        lines += [f"| `{t}` | {r} |" for t, r in failing]
     if errors:
         lines += ["", "## Scenarios the script could not draw", ""]
         lines += [f"- `{s}` {sc}: {e}" for s, sc, e in errors]
