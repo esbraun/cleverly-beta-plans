@@ -1,6 +1,6 @@
 """X156 scale route (C6): a point modified treatment policy through the study API.
 
-Named in a cell spec as ``"../../rows/X156/probes/mtp_routes.py:build"``, with data
+Named in a cell spec as ``"../../rows/X142/X156-scale/mtp_routes.py:build"``, with data
 ``{"family": "point", "treatment": "continuous", ...}``. ``route_options``:
 
 - ``ratio``: ``None`` (the default, which resolves to the classifier route), ``"classifier"`` or

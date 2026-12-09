@@ -12,8 +12,8 @@ binary outcome, with CatBoost (L1) nuisances:
 
 | cell | spec | what it measures |
 | --- | --- | --- |
-| `R1-cls` | `rows/X156/scale/specs/R1-cls.json` | the default classifier ratio route; cold fit plus 3 warm repeats |
-| `R1-den17` | `rows/X156/scale/specs/R1-den17.json` | the binned density route at 17 bins, the largest count the memory guard admits at this size; cold fit plus 1 warm repeat |
+| `R1-cls` | `rows/X142/X156-scale/specs/R1-cls.json` | the default classifier ratio route; cold fit plus 3 warm repeats |
+| `R1-den17` | `rows/X142/X156-scale/specs/R1-den17.json` | the binned density route at 17 bins, the largest count the memory guard admits at this size; cold fit plus 1 warm repeat |
 
 Wall budget 5 h per cell. Expected: R1-cls under 1 h in total; R1-den17 1 to 4 h (the L0 run
 took 210 s, of which 204 s was library overhead; CatBoost fits about 10 times more rows on the
@@ -35,7 +35,7 @@ SCRATCH=/tmp/audit-X156-R1
 ```bash
 cd /home/user/cleverly-beta-plans/external-review/library-audit-2026-12-06
 for c in R1-cls R1-den17; do
-  $PY -m harness cell ../../rows/X156/scale/specs/$c.json --out $SCRATCH/$c
+  $PY -m harness cell ../../rows/X142/X156-scale/specs/$c.json --out $SCRATCH/$c
 done > $SCRATCH.log 2>&1
 ```
 
@@ -53,12 +53,12 @@ report; do not rerun.
 After each cell finishes, write the table and push:
 
 ```bash
-$PY -m harness table $SCRATCH > ../../rows/X156/scale/R1-table.md
-git add ../../rows/X156/scale && git commit -m "X156 R1: <cell> table" && git push -u origin claude/x156-r1-runner
+$PY -m harness table $SCRATCH > ../../rows/X142/X156-scale/R1-table.md
+git add ../../rows/X142/X156-scale && git commit -m "X156 R1: <cell> table" && git push -u origin claude/x156-r1-runner
 ```
 
 Push at least hourly while a cell runs (commit the partial `R1-table.md` if the harness can
-render it, else a one-line note of the elapsed time in `rows/X156/scale/R1-notes.md`). Do not
+render it, else a one-line note of the elapsed time in `rows/X142/X156-scale/R1-notes.md`). Do not
 open a PR: the X156 thread folds the results into its plans PR.
 
 Records stay in scratch (HOWTO rules); only the table is committed. Keep `$SCRATCH` until
