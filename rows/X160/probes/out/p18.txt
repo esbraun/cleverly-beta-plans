@@ -1,0 +1,13 @@
+R=60; k=3 limits: z_mean +-0.39, coverage 0.95 +-0.084
+                                 mean  z_mean   z_sd  coverage
+score estimand                                                
+T     risk_difference          -0.333   0.036  0.891     0.983
+      calibration[(intercept)]  0.001   0.034  0.991     0.967
+      calibration[T]            1.000   0.007  0.829     0.967
+H     risk_difference           1.003   0.035  0.859     0.967
+      calibration[(intercept)]  0.001   0.028  0.987     0.967
+      calibration[H]            0.500   0.014  0.820     0.967
+R     risk_difference           0.339   0.155  1.048     0.950
+      calibration[(intercept)]  1.006   0.122  1.067     0.950
+      calibration[R]           -0.002  -0.033  1.082     0.933
+columns: ['score', 'estimand', 'estimate', 'z', 'covered', 'status']

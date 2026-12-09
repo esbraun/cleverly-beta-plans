@@ -1,0 +1,14 @@
+| variant | adjustment_support | row supports | psi | reason |
+| --- | --- | --- | --- | --- |
+| default n_folds (10) | experimental | ['supported'] | [0.149, 0.063, -0.032] | The `variable-importance` study cross-fits with 5 folds, and this run uses 10. |
+| baseline cross-fitted, n_folds=5 | supported | ['supported'] | [0.149, 0.062, -0.032] | The `variable-importance` study measures the family-wise error rate of this configuration. |
+| in sample | supported | ['supported'] | [0.148, 0.063, -0.032] | The `variable-importance` study measures the family-wise error rate of this configuration. |
+| outcome C=1e-4 (near-constant outcome model) | supported | ['supported'] | [0.149, 0.062, -0.032] | The `variable-importance` study measures the family-wise error rate of this configuration. |
+| treatment C=1e-4 | supported | ['supported'] | [0.152, 0.063, -0.031] | The `variable-importance` study measures the family-wise error rate of this configuration. |
+| treatment fit_intercept=False | supported | ['supported'] | [0.149, 0.062, -0.032] | The `variable-importance` study measures the family-wise error rate of this configuration. |
+| treatment class_weight=balanced | supported | ['supported'] | [0.149, 0.062, -0.032] | The `variable-importance` study measures the family-wise error rate of this configuration. |
+| outcome penalty=None + treatment C=1e-4, in sample | supported | ['supported'] | [0.151, 0.064, -0.031] | The `variable-importance` study measures the family-wise error rate of this configuration. |
+| simultaneous=True | supported | ['supported'] | [0.149, 0.062, -0.032] | The `variable-importance` study measures the family-wise error rate of this configuration. |
+| learner_folds=2 | supported | ['supported'] | [0.149, 0.062, -0.032] | The `variable-importance` study measures the family-wise error rate of this configuration. |
+| BH | experimental | ['supported'] | [0.149, 0.062, -0.032] | Benjamini-Hochberg has no theorem for two-sided tests that share rows, and correlated two-sided Gaussian tests |
+| n=3999 | experimental | ['supported'] | [0.149, 0.062, -0.033] | The run has 3,999 rows, and the `variable-importance` study measures n = 4,000; at n = 2,000 its design probe  |
