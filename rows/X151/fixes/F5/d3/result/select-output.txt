@@ -1,0 +1,339 @@
+D3 selection, key 9c733212db_a8e33bfe54, provenance [('9c733212db63bcc9aaf71992b59404b010375ec0', 'a8e33bfe54560aaab0459c1cd89ac5bfeda4e109', 'x151-f5-d3')]
+errored replicates: 0
+gated cell-estimands 99, routed 59 (routed.json)
+  F=60: FAIL; rule 1: m 276, min p 2.20e-24 vs 3.62e-05, Holm rejects 25; rule 2: contrast fail n 17676 cov 0.9300 CP 0.9249; arm mean fail n 17675 cov 0.9256 CP 0.9204; ATT pass n 14897 cov 0.9375 CP 0.9322; rule 3: min share 1.0, fail [], missing []
+      rejected: S0.01_4 ate bin 1 coverage p 2.20e-24
+      rejected: S0.01_4 ey1 bin 1 coverage p 2.91e-23
+      rejected: S0.01_4 ey1 bin 1 SE ratio p 6.99e-22
+      rejected: S0.01_4 ate bin 1 SE ratio p 2.12e-17
+      rejected: W ate bin 0 coverage p 9.25e-15
+      rejected: W ey1 bin 0 SE ratio p 1.73e-13
+      rejected: W ate bin 0 SE ratio p 8.49e-13
+      rejected: W ey1 bin 0 coverage p 4.77e-12
+      rejected: ATT30_0.85_id ey1 bin 0 coverage p 1.76e-10
+      rejected: ATT30_0.8_id ey1 bin 0 coverage p 1.84e-09
+      rejected: SATT0.01_3 att bin 0 coverage p 2.02e-09
+      rejected: W ey1 bin 1 coverage p 2.08e-09
+      rejected: SATT0.01_3 att bin 0 SE ratio p 1.12e-07
+      rejected: ATT30_0.85_id ate bin 0 coverage p 1.39e-07
+      rejected: L0.03_noid ey1 bin 0 coverage p 4.30e-07
+      rejected: S0.02_4 ey1 bin 2 coverage p 1.23e-06
+      rejected: W ate bin 1 coverage p 1.89e-06
+      rejected: W ey1 bin 1 SE ratio p 2.94e-06
+      rejected: A3 ey[2.0] bin 0 coverage p 3.35e-06
+      rejected: W ate bin 1 SE ratio p 4.14e-06
+      rejected: ATT30_0.6_noid ey1 bin 0 coverage p 7.17e-06
+      rejected: ATT30_0.85_noid ey1 bin 0 coverage p 8.33e-06
+      rejected: ATT30_0.8_id ey1 bin 0 SE ratio p 9.89e-06
+      rejected: SATT0.01_3 att bin 1 coverage p 2.09e-05
+      rejected: ATT30_0.85_id ey1 bin 0 SE ratio p 3.09e-05
+  F=80: FAIL; rule 1: m 210, min p 1.13e-19 vs 4.76e-05, Holm rejects 15; rule 2: contrast fail n 15710 cov 0.9349 CP 0.9297; arm mean fail n 15710 cov 0.9337 CP 0.9285; ATT pass n 12635 cov 0.9396 CP 0.9339; rule 3: min share 0.999, fail [], missing []
+      rejected: S0.01_4 ate bin 0 coverage p 1.13e-19
+      rejected: S0.01_4 ey1 bin 0 coverage p 2.74e-18
+      rejected: S0.01_4 ey1 bin 0 SE ratio p 7.18e-17
+      rejected: S0.01_4 ate bin 0 SE ratio p 2.81e-14
+      rejected: W ey1 bin 0 coverage p 8.92e-14
+      rejected: W ate bin 0 coverage p 1.30e-12
+      rejected: W ey1 bin 0 SE ratio p 4.50e-11
+      rejected: W ate bin 0 SE ratio p 7.86e-11
+      rejected: SATT0.01_3 att bin 0 coverage p 1.78e-08
+      rejected: S0.01_4 ey1 bin 1 SE ratio p 3.35e-07
+      rejected: S0.01_4 ate bin 1 SE ratio p 1.11e-06
+      rejected: SATT0.01_3 att bin 0 SE ratio p 2.27e-06
+      rejected: L0.03_noid ey1 bin 0 coverage p 6.89e-06
+      rejected: S0.01_4 ey1 bin 1 coverage p 9.80e-06
+      rejected: S0.02_4 ey1 bin 1 coverage p 1.39e-05
+  F=100: FAIL; rule 1: m 144, min p 1.44e-22 vs 6.94e-05, Holm rejects 6; rule 2: contrast pass n 13661 cov 0.9371 CP 0.9316; arm mean pass n 13661 cov 0.9396 CP 0.9342; ATT pass n 7447 cov 0.9404 CP 0.9330; rule 3: min share 0.9955, fail [], missing []
+      rejected: S0.01_4 ey1 bin 0 SE ratio p 1.44e-22
+      rejected: S0.01_4 ate bin 0 coverage p 4.35e-19
+      rejected: S0.01_4 ate bin 0 SE ratio p 1.03e-17
+      rejected: S0.01_4 ey1 bin 0 coverage p 3.28e-17
+      rejected: S0.02_4 ey1 bin 1 coverage p 2.14e-06
+      rejected: S0.04_4 ey1 bin 2 coverage p 1.79e-05
+  F=120: FAIL; rule 1: m 132, min p 2.03e-07 vs 7.58e-05, Holm rejects 5; rule 2: contrast pass n 12402 cov 0.9411 CP 0.9354; arm mean pass n 12402 cov 0.9431 CP 0.9375; ATT pass n 5184 cov 0.9460 CP 0.9374; rule 3: min share 0.9895, fail [('ct_equal100', 'att')], missing []
+      rejected: S0.01_4 ey1 bin 0 SE ratio p 2.03e-07
+      rejected: S0.01_4 ate bin 0 SE ratio p 1.17e-06
+      rejected: S0.01_4 ey1 bin 0 coverage p 9.80e-06
+      rejected: S0.02_4 ey1 bin 0 coverage p 1.39e-05
+      rejected: S0.01_4 ate bin 0 coverage p 5.44e-05
+  F=150: FAIL; rule 1: m 78, min p 2.14e-06 vs 1.28e-04, Holm rejects 2; rule 2: contrast pass n 10531 cov 0.9449 CP 0.9389; arm mean pass n 10531 cov 0.9436 CP 0.9376; ATT pass n 3597 cov 0.9522 CP 0.9423; rule 3: min share 0.978, fail [('ct_equal100', 'att')], missing []
+      rejected: S0.02_4 ey1 bin 0 coverage p 2.14e-06
+      rejected: S0.04_4 ey1 bin 1 coverage p 1.79e-05
+  F=200: FAIL; rule 1: m 66, min p 6.78e-04 vs 1.52e-04, Holm rejects 0; rule 2: contrast pass n 11598 cov 0.9431 CP 0.9373; arm mean pass n 11598 cov 0.9437 CP 0.9380; ATT pass n 3045 cov 0.9589 CP 0.9488; rule 3: min share 0.962, fail [('ct_equal100', 'ate'), ('ct_equal100', 'att')], missing []
+  F=300: FAIL; rule 1: m 18, min p 6.78e-04 vs 5.56e-04, Holm rejects 0; rule 2: contrast pass n 4010 cov 0.9431 CP 0.9331; arm mean pass n 4010 cov 0.9469 CP 0.9371; ATT unresolved n 295; rule 3: min share 0.8975, fail [('ct_equal100', 'ate'), ('ct_equal100', 'att'), ('ct_equal100', 'ey0'), ('ct_equal100', 'ey1')], missing []
+
+SELECTED: none  -> no floor; the plan returns to review (rule 6)
+
+Per-bin readings at F = 100 (no floor selected; for the review):
+| cell | estimand | bin from | n | coverage | p cov | SE ratio | sd | p SE | no SE |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| A3 | ate[2.0 vs 0.0] | 100 | 68 | 0.9118 | - | - | - | - | - |
+| A3 | ey[2.0] | 100 | 68 | 0.8971 | - | - | - | - | - |
+| A3_0.12 | ate[2.0 vs 0.0] | 150 | 12 | 0.9167 | - | - | - | - | - |
+| A3_0.12 | ate[2.0 vs 0.0] | 225 | 1988 | 0.9437 | 1.08e-01 | 0.977 | 0.016 | 8.53e-01 | 0 |
+| A3_0.12 | ey[2.0] | 150 | 12 | 1.0000 | - | - | - | - | - |
+| A3_0.12 | ey[2.0] | 225 | 1988 | 0.9406 | 3.38e-02 | 0.970 | 0.015 | 7.39e-01 | 0 |
+| ATT15_0.8_noid | att | 100 | 85 | 0.9412 | - | - | - | - | - |
+| ATT30_0.6_noid | att | 150 | 2 | 1.0000 | - | - | - | - | - |
+| ATT30_0.6_noid | att | 225 | 1997 | 0.9604 | 9.88e-01 | 1.038 | 0.016 | 1.00e+00 | 0 |
+| ATT30_0.6_noid | att | 338 | 1 | 1.0000 | - | - | - | - | - |
+| ATT30_0.7_noid | att | 150 | 1814 | 0.9515 | 6.29e-01 | 1.013 | 0.017 | 9.99e-01 | 0 |
+| ATT30_0.7_noid | att | 225 | 186 | 0.9570 | - | - | - | - | - |
+| ATT30_0.85_noid | att | 100 | 871 | 0.9403 | 1.10e-01 | 0.986 | 0.026 | 8.40e-01 | 0 |
+| ATT30_0.8_noid | att | 100 | 1803 | 0.9462 | 2.44e-01 | 0.975 | 0.016 | 8.33e-01 | 0 |
+| ATT30_0.8_noid | att | 150 | 194 | 0.9588 | - | - | - | - | - |
+| L0.02_noid | ate | 100 | 1 | 1.0000 | - | - | - | - | - |
+| L0.02_noid | ey1 | 100 | 1 | 1.0000 | - | - | - | - | - |
+| L0.03_id | ate | 100 | 181 | 0.9337 | - | - | - | - | - |
+| L0.03_id | ey1 | 100 | 181 | 0.9503 | - | - | - | - | - |
+| L0.03_noid | ate | 100 | 179 | 0.9553 | - | - | - | - | - |
+| L0.03_noid | att | 100 | 1 | 1.0000 | - | - | - | - | - |
+| L0.03_noid | ey1 | 100 | 179 | 0.9162 | - | - | - | - | - |
+| L0.04_id | ate | 100 | 1459 | 0.9431 | 1.27e-01 | 0.972 | 0.018 | 7.54e-01 | 0 |
+| L0.04_id | ate | 150 | 3 | 1.0000 | - | - | - | - | - |
+| L0.04_id | ey1 | 100 | 1459 | 0.9479 | 3.74e-01 | 0.994 | 0.019 | 9.62e-01 | 0 |
+| L0.04_id | ey1 | 150 | 3 | 0.6667 | - | - | - | - | - |
+| L0.04_noid | ate | 100 | 1459 | 0.9356 | 8.49e-03 | 0.965 | 0.017 | 6.05e-01 | 0 |
+| L0.04_noid | ate | 150 | 11 | 0.9091 | - | - | - | - | - |
+| L0.04_noid | att | 100 | 1 | 1.0000 | - | - | - | - | - |
+| L0.04_noid | ey1 | 100 | 1459 | 0.9417 | 8.50e-02 | 0.968 | 0.017 | 6.78e-01 | 0 |
+| L0.04_noid | ey1 | 150 | 11 | 1.0000 | - | - | - | - | - |
+| L0.05_id | ate | 100 | 1614 | 0.9449 | 1.85e-01 | 0.970 | 0.017 | 7.22e-01 | 0 |
+| L0.05_id | ate | 150 | 366 | 0.9645 | 9.24e-01 | 1.026 | 0.032 | 9.81e-01 | 0 |
+| L0.05_id | ey1 | 100 | 1614 | 0.9455 | 2.17e-01 | 0.979 | 0.016 | 8.75e-01 | 0 |
+| L0.05_id | ey1 | 150 | 366 | 0.9617 | 8.78e-01 | 0.995 | 0.031 | 8.66e-01 | 0 |
+| L0.05_noid | ate | 100 | 1600 | 0.9369 | 1.12e-02 | 0.973 | 0.018 | 7.75e-01 | 0 |
+| L0.05_noid | ate | 150 | 386 | 0.9378 | 1.63e-01 | 0.990 | 0.035 | 8.01e-01 | 0 |
+| L0.05_noid | att | 100 | 11 | 0.9091 | - | - | - | - | - |
+| L0.05_noid | ey1 | 100 | 1600 | 0.9387 | 2.50e-02 | 0.977 | 0.017 | 8.31e-01 | 0 |
+| L0.05_noid | ey1 | 150 | 386 | 0.9404 | 2.23e-01 | 0.982 | 0.036 | 7.25e-01 | 0 |
+| L0.07_id | ate | 100 | 30 | 0.9667 | - | - | - | - | - |
+| L0.07_id | ate | 150 | 1917 | 0.9546 | 8.36e-01 | 1.009 | 0.016 | 9.99e-01 | 0 |
+| L0.07_id | ate | 225 | 53 | 0.9623 | - | - | - | - | - |
+| L0.07_id | ey1 | 100 | 30 | 0.9667 | - | - | - | - | - |
+| L0.07_id | ey1 | 150 | 1917 | 0.9473 | 3.09e-01 | 1.015 | 0.016 | 1.00e+00 | 0 |
+| L0.07_id | ey1 | 225 | 53 | 0.9623 | - | - | - | - | - |
+| L0.07_noid | ate | 100 | 24 | 1.0000 | - | - | - | - | - |
+| L0.07_noid | ate | 150 | 1927 | 0.9450 | 1.69e-01 | 0.987 | 0.016 | 9.55e-01 | 0 |
+| L0.07_noid | ate | 225 | 49 | 0.9796 | - | - | - | - | - |
+| L0.07_noid | att | 100 | 114 | 0.9561 | - | - | - | - | - |
+| L0.07_noid | ey1 | 100 | 24 | 0.9583 | - | - | - | - | - |
+| L0.07_noid | ey1 | 150 | 1927 | 0.9486 | 4.05e-01 | 0.999 | 0.016 | 9.93e-01 | 0 |
+| L0.07_noid | ey1 | 225 | 49 | 0.9592 | - | - | - | - | - |
+| L0.12_id | ate | 225 | 1655 | 0.9492 | 4.60e-01 | 0.993 | 0.017 | 9.70e-01 | 0 |
+| L0.12_id | ate | 338 | 345 | 0.9304 | 6.66e-02 | 0.953 | 0.031 | 4.13e-01 | 0 |
+| L0.12_id | ey1 | 225 | 1655 | 0.9535 | 7.57e-01 | 1.024 | 0.019 | 9.99e-01 | 0 |
+| L0.12_id | ey1 | 338 | 345 | 0.9420 | 2.80e-01 | 0.976 | 0.036 | 6.71e-01 | 0 |
+| L0.12_noid | ate | 225 | 1618 | 0.9468 | 2.96e-01 | 0.983 | 0.017 | 9.21e-01 | 0 |
+| L0.12_noid | ate | 338 | 382 | 0.9503 | 5.42e-01 | 1.043 | 0.041 | 9.78e-01 | 0 |
+| L0.12_noid | att | 100 | 1159 | 0.9301 | 1.88e-03 | 0.961 | 0.021 | 5.22e-01 | 0 |
+| L0.12_noid | att | 150 | 2 | 1.0000 | - | - | - | - | - |
+| L0.12_noid | ey1 | 225 | 1618 | 0.9574 | 9.24e-01 | 1.012 | 0.017 | 9.99e-01 | 0 |
+| L0.12_noid | ey1 | 338 | 382 | 0.9607 | 8.62e-01 | 1.054 | 0.040 | 9.91e-01 | 0 |
+| L0.1_id | ate | 150 | 52 | 0.8846 | - | - | - | - | - |
+| L0.1_id | ate | 225 | 1946 | 0.9445 | 1.45e-01 | 1.002 | 0.016 | 9.95e-01 | 0 |
+| L0.1_id | ate | 338 | 2 | 1.0000 | - | - | - | - | - |
+| L0.1_id | ey1 | 150 | 52 | 0.8846 | - | - | - | - | - |
+| L0.1_id | ey1 | 225 | 1946 | 0.9445 | 1.45e-01 | 1.010 | 0.016 | 9.99e-01 | 0 |
+| L0.1_id | ey1 | 338 | 2 | 1.0000 | - | - | - | - | - |
+| L0.1_noid | ate | 150 | 48 | 0.9375 | - | - | - | - | - |
+| L0.1_noid | ate | 225 | 1950 | 0.9456 | 2.02e-01 | 1.006 | 0.017 | 9.97e-01 | 0 |
+| L0.1_noid | ate | 338 | 2 | 1.0000 | - | - | - | - | - |
+| L0.1_noid | att | 100 | 596 | 0.9379 | 1.06e-01 | 0.968 | 0.030 | 6.12e-01 | 0 |
+| L0.1_noid | ey1 | 150 | 48 | 0.9583 | - | - | - | - | - |
+| L0.1_noid | ey1 | 225 | 1950 | 0.9538 | 7.96e-01 | 1.005 | 0.017 | 9.96e-01 | 0 |
+| L0.1_noid | ey1 | 338 | 2 | 1.0000 | - | - | - | - | - |
+| S0.01_4 | ate | 100 | 1293 | 0.8879 | 4.35e-19 | 0.826 | 0.016 | 1.03e-17 | 0 |
+| S0.01_4 | ate | 150 | 6 | 1.0000 | - | - | - | - | - |
+| S0.01_4 | ey1 | 100 | 1293 | 0.8917 | 3.28e-17 | 0.809 | 0.016 | 1.44e-22 | 0 |
+| S0.01_4 | ey1 | 150 | 6 | 1.0000 | - | - | - | - | - |
+| S0.02_2 | ate | 100 | 316 | 0.9715 | 9.78e-01 | 1.050 | 0.042 | 9.85e-01 | 0 |
+| S0.02_2 | ey1 | 100 | 316 | 0.9684 | 9.56e-01 | 1.043 | 0.042 | 9.74e-01 | 0 |
+| S0.02_3 | ate | 100 | 1761 | 0.9364 | 6.52e-03 | 0.962 | 0.016 | 5.51e-01 | 0 |
+| S0.02_3 | ate | 150 | 180 | 0.9222 | - | - | - | - | - |
+| S0.02_3 | ey1 | 100 | 1761 | 0.9449 | 1.77e-01 | 0.965 | 0.016 | 6.16e-01 | 0 |
+| S0.02_3 | ey1 | 150 | 180 | 0.9389 | - | - | - | - | - |
+| S0.02_4 | ate | 100 | 647 | 0.9366 | 7.45e-02 | 0.992 | 0.030 | 8.53e-01 | 0 |
+| S0.02_4 | ate | 150 | 1324 | 0.9267 | 1.56e-04 | 0.918 | 0.017 | 7.33e-03 | 0 |
+| S0.02_4 | ate | 225 | 28 | 0.9286 | - | - | - | - | - |
+| S0.02_4 | ey1 | 100 | 647 | 0.9320 | 2.61e-02 | 0.979 | 0.031 | 7.27e-01 | 0 |
+| S0.02_4 | ey1 | 150 | 1324 | 0.9199 | 2.14e-06 | 0.922 | 0.018 | 1.89e-02 | 0 |
+| S0.02_4 | ey1 | 225 | 28 | 0.9286 | - | - | - | - | - |
+| S0.03_3 | ate | 100 | 246 | 0.9390 | 2.52e-01 | 0.995 | 0.049 | 7.65e-01 | 0 |
+| S0.03_3 | ate | 150 | 1717 | 0.9412 | 5.51e-02 | 0.956 | 0.016 | 3.98e-01 | 0 |
+| S0.03_3 | ate | 225 | 37 | 0.8649 | - | - | - | - | - |
+| S0.03_3 | ey1 | 100 | 246 | 0.9472 | 4.59e-01 | 1.007 | 0.045 | 8.54e-01 | 0 |
+| S0.03_3 | ey1 | 150 | 1717 | 0.9418 | 6.78e-02 | 0.948 | 0.016 | 2.19e-01 | 0 |
+| S0.03_3 | ey1 | 225 | 37 | 0.8919 | - | - | - | - | - |
+| S0.04_4 | ate | 100 | 5 | 1.0000 | - | - | - | - | - |
+| S0.04_4 | ate | 150 | 667 | 0.9490 | 4.79e-01 | 1.069 | 0.029 | 1.00e+00 | 0 |
+| S0.04_4 | ate | 225 | 1264 | 0.9304 | 1.40e-03 | 0.947 | 0.020 | 2.65e-01 | 0 |
+| S0.04_4 | ate | 338 | 64 | 0.9375 | - | - | - | - | - |
+| S0.04_4 | ey1 | 100 | 5 | 1.0000 | - | - | - | - | - |
+| S0.04_4 | ey1 | 150 | 667 | 0.9505 | 5.50e-01 | 1.066 | 0.028 | 1.00e+00 | 0 |
+| S0.04_4 | ey1 | 225 | 1264 | 0.9225 | 1.79e-05 | 0.937 | 0.020 | 1.21e-01 | 0 |
+| S0.04_4 | ey1 | 338 | 64 | 0.9375 | - | - | - | - | - |
+| SATT0.01_3 | ate | 100 | 7 | 0.8571 | - | - | - | - | - |
+| SATT0.01_3 | att | 100 | 12 | 0.9167 | - | - | - | - | - |
+| SATT0.01_3 | ey0 | 100 | 7 | 1.0000 | - | - | - | - | - |
+| SATT0.02_2 | ate | 100 | 316 | 0.9810 | 9.99e-01 | 1.147 | 0.044 | 1.00e+00 | 0 |
+| SATT0.02_2 | att | 100 | 387 | 0.9561 | 7.41e-01 | 1.051 | 0.038 | 9.91e-01 | 0 |
+| SATT0.02_2 | ey0 | 100 | 316 | 0.9873 | 1.00e+00 | 1.174 | 0.045 | 1.00e+00 | 0 |
+| SATT0.02_3 | ate | 100 | 1733 | 0.9538 | 7.83e-01 | 1.002 | 0.018 | 9.91e-01 | 0 |
+| SATT0.02_3 | ate | 150 | 204 | 0.9314 | 1.45e-01 | 0.966 | 0.051 | 5.43e-01 | 0 |
+| SATT0.02_3 | att | 100 | 1928 | 0.9409 | 3.96e-02 | 0.965 | 0.017 | 6.16e-01 | 0 |
+| SATT0.02_3 | att | 150 | 66 | 0.9545 | - | - | - | - | - |
+| SATT0.02_3 | ey0 | 100 | 1733 | 0.9550 | 8.44e-01 | 1.004 | 0.017 | 9.94e-01 | 0 |
+| SATT0.02_3 | ey0 | 150 | 204 | 0.9363 | 2.23e-01 | 0.994 | 0.052 | 7.46e-01 | 0 |
+| SATT0.03_3 | ate | 100 | 250 | 0.9280 | 7.88e-02 | 0.983 | 0.050 | 6.78e-01 | 0 |
+| SATT0.03_3 | ate | 150 | 1707 | 0.9543 | 8.07e-01 | 1.008 | 0.018 | 9.97e-01 | 0 |
+| SATT0.03_3 | ate | 225 | 43 | 0.9535 | - | - | - | - | - |
+| SATT0.03_3 | att | 100 | 479 | 0.9290 | 2.72e-02 | 0.964 | 0.035 | 5.48e-01 | 0 |
+| SATT0.03_3 | att | 150 | 1519 | 0.9519 | 6.52e-01 | 1.004 | 0.018 | 9.92e-01 | 0 |
+| SATT0.03_3 | att | 225 | 2 | 1.0000 | - | - | - | - | - |
+| SATT0.03_3 | ey0 | 100 | 250 | 0.9360 | 1.89e-01 | 1.001 | 0.047 | 8.08e-01 | 0 |
+| SATT0.03_3 | ey0 | 150 | 1707 | 0.9502 | 5.31e-01 | 1.004 | 0.016 | 9.96e-01 | 0 |
+| SATT0.03_3 | ey0 | 225 | 43 | 0.9767 | - | - | - | - | - |
+| W | ate | 100 | 472 | 0.9195 | 3.04e-03 | 0.865 | 0.029 | 4.89e-04 | 0 |
+| W | ey1 | 100 | 472 | 0.9089 | 1.39e-04 | 0.862 | 0.031 | 7.32e-04 | 0 |
+| W0.16 | ate | 150 | 4 | 0.7500 | - | - | - | - | - |
+| W0.16 | ate | 225 | 1994 | 0.9383 | 1.13e-02 | 0.945 | 0.014 | 1.57e-01 | 0 |
+| W0.16 | ate | 338 | 2 | 1.0000 | - | - | - | - | - |
+| W0.16 | ey1 | 150 | 4 | 1.0000 | - | - | - | - | - |
+| W0.16 | ey1 | 225 | 1994 | 0.9363 | 3.87e-03 | 0.960 | 0.015 | 5.10e-01 | 0 |
+| W0.16 | ey1 | 338 | 2 | 1.0000 | - | - | - | - | - |
+
+Routed readings (at R >= 2000 a 99% CP lower end under 0.92 is filed as a separate finding before registration):
+  A3               ate[1.0 vs 0.0]  n  2000 cov 0.9485 CP 0.9344 kappa p1   846.8
+  A3               ey[0.0]          n  2000 cov 0.9445 CP 0.9300 kappa p1   856.2
+  A3               ey[1.0]          n  2000 cov 0.9470 CP 0.9327 kappa p1   853.4
+  A3_0.12          ate[1.0 vs 0.0]  n  2000 cov 0.9530 CP 0.9394 kappa p1   794.5
+  A3_0.12          ey[0.0]          n  2000 cov 0.9580 CP 0.9451 kappa p1   801.0
+  A3_0.12          ey[1.0]          n  2000 cov 0.9465 CP 0.9322 kappa p1   799.1
+  ATT15_0.8_noid   ey0              n  2000 cov 0.9370 CP 0.9217 kappa p1  1069.2
+  ATT30_0.6_noid   ey0              n  2000 cov 0.9575 CP 0.9445 kappa p1  1273.5
+  ATT30_0.7_id     ey0              n  2000 cov 0.9620 CP 0.9496 kappa p1  1045.1
+  ATT30_0.7_noid   ey0              n  2000 cov 0.9460 CP 0.9316 kappa p1  1055.0
+  ATT30_0.85_id    ey0              n  2000 cov 0.9615 CP 0.9490 kappa p1   593.3
+  ATT30_0.85_noid  ey0              n  2000 cov 0.9530 CP 0.9394 kappa p1   589.2
+  ATT30_0.8_id     ey0              n  2000 cov 0.9555 CP 0.9422 kappa p1   767.2
+  ATT30_0.8_noid   ey0              n  2000 cov 0.9380 CP 0.9228 kappa p1   766.1
+  L0.01_id         ey0              n  2000 cov 0.9425 CP 0.9278 kappa p1   408.3
+  L0.01_noid       ey0              n  2000 cov 0.9405 CP 0.9255 kappa p1   411.3
+  L0.02_id         ey0              n  2000 cov 0.9400 CP 0.9250 kappa p1   407.6
+  L0.02_noid       ey0              n  2000 cov 0.9445 CP 0.9300 kappa p1   415.4
+  L0.03_id         ey0              n  2000 cov 0.9440 CP 0.9294 kappa p1   414.0
+  L0.03_noid       ey0              n  2000 cov 0.9440 CP 0.9294 kappa p1   409.5
+  L0.04_id         ey0              n  2000 cov 0.9395 CP 0.9244 kappa p1   415.4
+  L0.04_noid       ey0              n  2000 cov 0.9360 CP 0.9206 kappa p1   421.6
+  L0.05_id         ey0              n  2000 cov 0.9410 CP 0.9261 kappa p1   411.7
+  L0.05_noid       ey0              n  2000 cov 0.9430 CP 0.9283 kappa p1   412.8
+  L0.07_id         ey0              n  2000 cov 0.9395 CP 0.9244 kappa p1   423.3
+  L0.07_noid       ey0              n  2000 cov 0.9375 CP 0.9222 kappa p1   417.5
+  L0.12_id         ey0              n  2000 cov 0.9360 CP 0.9206 kappa p1   416.3
+  L0.12_noid       ey0              n  2000 cov 0.9405 CP 0.9255 kappa p1   409.8
+  L0.1_id          ey0              n  2000 cov 0.9285 CP 0.9124 kappa p1   425.1  ** SEPARATE FINDING
+  L0.1_noid        ey0              n  2000 cov 0.9440 CP 0.9294 kappa p1   415.2
+  S0.01_2          att              n  2000 cov 0.9430 CP 0.9283 kappa p1  1135.5
+  S0.01_2          ey0              n  2000 cov 0.9495 CP 0.9355 kappa p1  1918.5
+  S0.01_4          att              n  2000 cov 0.9475 CP 0.9333 kappa p1   281.2
+  S0.01_4          ey0              n  2000 cov 0.9495 CP 0.9355 kappa p1  1640.1
+  S0.02_2          att              n  2000 cov 0.9540 CP 0.9406 kappa p1  1033.4
+  S0.02_2          ey0              n  2000 cov 0.9500 CP 0.9361 kappa p1  1851.2
+  S0.02_3          att              n  2000 cov 0.9495 CP 0.9355 kappa p1   615.7
+  S0.02_3          ey0              n  2000 cov 0.9500 CP 0.9361 kappa p1  1720.2
+  S0.02_4          att              n  2000 cov 0.9545 CP 0.9411 kappa p1   215.9
+  S0.02_4          ey0              n  2000 cov 0.9525 CP 0.9389 kappa p1  1291.7
+  S0.03_3          att              n  2000 cov 0.9420 CP 0.9272 kappa p1   571.4
+  S0.03_3          ey0              n  2000 cov 0.9440 CP 0.9294 kappa p1  1597.9
+  S0.04_4          att              n  2000 cov 0.9645 CP 0.9524 kappa p1   153.6
+  S0.04_4          ey0              n  2000 cov 0.9520 CP 0.9383 kappa p1   671.3
+  SATT0.01_3       ey1              n  2000 cov 0.9495 CP 0.9355 kappa p1  1847.3
+  SATT0.02_2       ey1              n  2000 cov 0.9495 CP 0.9355 kappa p1  1850.7
+  SATT0.02_3       ey1              n  2000 cov 0.9545 CP 0.9411 kappa p1  1720.1
+  SATT0.03_3       ey1              n  2000 cov 0.9535 CP 0.9400 kappa p1  1597.2
+  W                ey0              n  2000 cov 0.9235 CP 0.9069 kappa p1   517.4  ** SEPARATE FINDING
+  W0.16            ey0              n  2000 cov 0.9315 CP 0.9156 kappa p1   489.5  ** SEPARATE FINDING
+  ct_equal100      ate              n  2000 cov 0.9470 CP 0.9327 kappa p1   163.1
+  ct_equal100      att              n  2000 cov 0.9425 CP 0.9278 kappa p1   117.0
+  ct_equal100      ey0              n  2000 cov 0.9435 CP 0.9289 kappa p1   258.8
+  ct_equal100      ey1              n  2000 cov 0.9440 CP 0.9294 kappa p1   223.4
+  iid_equal100     ate              n  2000 cov 0.9510 CP 0.9372 kappa p1   637.2
+  iid_equal100     att              n  2000 cov 0.9485 CP 0.9344 kappa p1   370.9
+  iid_equal100     ey0              n  2000 cov 0.9550 CP 0.9417 kappa p1   683.6
+  iid_equal100     ey1              n  2000 cov 0.9405 CP 0.9255 kappa p1   667.8
+  mix6_noid        ey0              n  2000 cov 0.9355 CP 0.9200 kappa p1  1238.2
+
+Library label against kappa >= 100 (report only; the library has no floor at this commit):
+                 n  lib_supported  rule_supported  agree
+fam                                                     
+3-arm        20000            1.0           0.807  0.807
+ATT ladder   58000            1.0           0.396  0.396
+control      16000            0.0           0.999  0.001
+ladder      112000            1.0           0.646  0.646
+mirror       32000            1.0           0.654  0.654
+mix          10000            1.0           0.200  0.200
+smooth       56000            1.0           0.841  0.841
+weighted     12000            1.0           0.745  0.745
+
+Bootstrap pilot (section 6 item 3):
+  is/normal: does not qualify; failed refits 0
+    ate: n 1800 cov 0.9267 CP 0.9094 width/shipped 1.271
+    ey1: n 1800 cov 0.9289 CP 0.9118 width/shipped 1.281
+    att: n 1200 cov 0.9158 CP 0.8931 width/shipped 1.334
+    SE ratio BOOTis_L0.02_id ate: n 600 r 0.991 99% upper 1.066
+    SE ratio BOOTis_L0.02_id ey1: n 600 r 1.002 99% upper 1.083
+    SE ratio BOOTis_L0.02_noid ate: n 600 r 0.936 99% upper 1.011
+    SE ratio BOOTis_L0.02_noid att: n 600 r 0.977 99% upper 1.063
+    SE ratio BOOTis_L0.02_noid ey1: n 600 r 0.904 99% upper 0.977
+    SE ratio BOOTis_mix6_noid ate: n 600 r 0.984 99% upper 1.070
+    SE ratio BOOTis_mix6_noid att: n 600 r 0.909 99% upper 0.983
+    SE ratio BOOTis_mix6_noid ey1: n 600 r 0.989 99% upper 1.064
+  is/percentile: does not qualify; failed refits 0
+    ate: n 1800 cov 0.9300 CP 0.9131 width/shipped 1.244
+    ey1: n 1800 cov 0.9278 CP 0.9106 width/shipped 1.255
+    att: n 1200 cov 0.9317 CP 0.9107 width/shipped 1.310
+    SE ratio BOOTis_L0.02_id ate: n 600 r 0.991 99% upper 1.070
+    SE ratio BOOTis_L0.02_id ey1: n 600 r 1.002 99% upper 1.078
+    SE ratio BOOTis_L0.02_noid ate: n 600 r 0.936 99% upper 1.013
+    SE ratio BOOTis_L0.02_noid att: n 600 r 0.977 99% upper 1.058
+    SE ratio BOOTis_L0.02_noid ey1: n 600 r 0.904 99% upper 0.980
+    SE ratio BOOTis_mix6_noid ate: n 600 r 0.984 99% upper 1.059
+    SE ratio BOOTis_mix6_noid att: n 600 r 0.909 99% upper 0.988
+    SE ratio BOOTis_mix6_noid ey1: n 600 r 0.989 99% upper 1.068
+  cf/normal: does not qualify; failed refits 0
+    ate: n 1800 cov 0.9256 CP 0.9082 width/shipped 1.076
+    ey1: n 1800 cov 0.9239 CP 0.9064 width/shipped 1.084
+    att: n 1200 cov 0.9233 CP 0.9014 width/shipped 1.137
+    SE ratio BOOTcf_L0.02_id ate: n 600 r 0.985 99% upper 1.072
+    SE ratio BOOTcf_L0.02_id ey1: n 600 r 0.967 99% upper 1.067
+    SE ratio BOOTcf_L0.02_noid ate: n 600 r 0.988 99% upper 1.073
+    SE ratio BOOTcf_L0.02_noid att: n 600 r 0.970 99% upper 1.050
+    SE ratio BOOTcf_L0.02_noid ey1: n 600 r 0.961 99% upper 1.041
+    SE ratio BOOTcf_mix6_noid ate: n 600 r 0.953 99% upper 1.030
+    SE ratio BOOTcf_mix6_noid att: n 600 r 0.930 99% upper 1.003
+    SE ratio BOOTcf_mix6_noid ey1: n 600 r 0.940 99% upper 1.015
+  cf/percentile: does not qualify; failed refits 0
+    ate: n 1800 cov 0.9378 CP 0.9216 width/shipped 1.054
+    ey1: n 1800 cov 0.9339 CP 0.9173 width/shipped 1.061
+    att: n 1200 cov 0.9417 CP 0.9220 width/shipped 1.109
+    SE ratio BOOTcf_L0.02_id ate: n 600 r 0.985 99% upper 1.072
+    SE ratio BOOTcf_L0.02_id ey1: n 600 r 0.967 99% upper 1.048
+    SE ratio BOOTcf_L0.02_noid ate: n 600 r 0.988 99% upper 1.079
+    SE ratio BOOTcf_L0.02_noid att: n 600 r 0.970 99% upper 1.042
+    SE ratio BOOTcf_L0.02_noid ey1: n 600 r 0.961 99% upper 1.041
+    SE ratio BOOTcf_mix6_noid ate: n 600 r 0.953 99% upper 1.028
+    SE ratio BOOTcf_mix6_noid att: n 600 r 0.930 99% upper 1.002
+    SE ratio BOOTcf_mix6_noid ey1: n 600 r 0.940 99% upper 1.015
+
+Offline readings at F = 100 (report only):
+  floor removed (F = 0), L0.01_id ey1: mutation-supported 1.000 (shipped 0.000); coverage there 0.754, 99% CP lower 0.729
+  floor removed (F = 0), L0.02_id ey1: mutation-supported 1.000 (shipped 0.000); coverage there 0.917, 99% CP lower 0.900
+  floor removed (F = 0), L0.02_noid ey1: mutation-supported 1.000 (shipped 0.001); coverage there 0.905, 99% CP lower 0.887
+  wrong arm (EY1 on the control count), L0.02_id ey1: mutation-supported 1.000 (shipped 0.000); coverage there 0.917, 99% CP lower 0.900
+  wrong arm (EY1 on the control count), L0.02_noid ey1: mutation-supported 1.000 (shipped 0.001); coverage there 0.905, 99% CP lower 0.887
+  ATT weight 1/(1-g) (control-arm count), mix6_noid att: mutation-supported 1.000 (shipped 0.000); coverage there 0.841, 99% CP lower 0.818
+  sampling weights ignored (1/g count), W ey1: mutation-supported 0.994 (shipped 0.236); coverage there 0.900, 99% CP lower 0.881
+  sampling weights ignored (1/g count), W ate: mutation-supported 0.994 (shipped 0.236); coverage there 0.902, 99% CP lower 0.884
+  vs quintiles: ey1 q1 vs [4.22, 22.7] cov 0.868 (n 16000); ey1 q2 vs [22.7, 30.1] cov 0.922 (n 16000); ey1 q3 vs [30.1, 50.9] cov 0.937 (n 16000); ey1 q4 vs [50.9, 148] cov 0.944 (n 16000); ey1 q5 vs [148, 1.91e+03] cov 0.951 (n 16000); ey0 q1 vs [2.93, 64.9] cov 0.941 (n 16000); ey0 q2 vs [64.9, 85.3] cov 0.942 (n 16000); ey0 q3 vs [85.3, 135] cov 0.941 (n 16000); ey0 q4 vs [135, 476] cov 0.949 (n 16000); ey0 q5 vs [476, 1.96e+03] cov 0.950 (n 16000); att q1 vs [1.33, 39.7] cov 0.922 (n 10800); att q2 vs [39.7, 49.1] cov 0.939 (n 10800); att q3 vs [49.1, 61.4] cov 0.943 (n 10800); att q4 vs [61.4, 147] cov 0.946 (n 10800); att q5 vs [147, 1.79e+03] cov 0.952 (n 10800)
+  bs quintiles: ey1 q1 bs [0, 0] cov 0.938 (n 16000); ey1 q2 bs [0, 0] cov 0.936 (n 16000); ey1 q3 bs [0, 0] cov 0.942 (n 16000); ey1 q4 bs [0, 0.00467] cov 0.926 (n 16000); ey1 q5 bs [0.00467, 0.357] cov 0.881 (n 16000); ey0 q1 bs [0, 0] cov 0.941 (n 16000); ey0 q2 bs [0, 0] cov 0.939 (n 16000); ey0 q3 bs [0, 0] cov 0.949 (n 16000); ey0 q4 bs [0, 0] cov 0.951 (n 16000); ey0 q5 bs [0, 0.08] cov 0.944 (n 16000); att q1 bs [0, 0] cov 0.940 (n 10800); att q2 bs [0, 0] cov 0.923 (n 10800); att q3 bs [0, 0] cov 0.947 (n 10800); att q4 bs [0, 0] cov 0.953 (n 10800); att q5 bs [0, 0.176] cov 0.939 (n 10800)
