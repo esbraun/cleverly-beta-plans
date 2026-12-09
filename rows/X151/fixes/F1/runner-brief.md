@@ -274,7 +274,7 @@ Costs are the committed records' measured runs, in core-hours (wall times x jobs
 | few-cluster-floor-stacked | `few_cluster_floor_stacked` | default | about 3 |
 | few-cluster-floor-tmle | `few_cluster_floor_tmle` | default | about 61 (15.3 h wall at 4 jobs) |
 | few-cluster-point-estimands | `few_cluster_point_estimands` | default (the primary, 3,000 draws) | under 0.1 |
-| few-cluster-point-estimands, property rerun | (the property record of `few_cluster_point_estimands`) | run after the `cluster-mass-concentration` verdict is in: 96 shard jobs, `$PY -m tests.studies.few_cluster_point_estimands --stream property --replicates 8000 --shard I --shards 96 --output <out> --scratch <scratch>` for `I` = 1 to 96 (spread over the available runners), then, on one machine, the same command with `--combine` over the 96 outputs; the shard, scratch and combine layout follow plans `rows/X54/property-brief.md`. Push the combined property record with the regenerated primary | about 419 CPU-h (`property-timing.csv`); it refits the moved property cells (the `unequal_*` laws), which the F1 library change moves |
+| few-cluster-point-estimands, property rerun | (the property record of `few_cluster_point_estimands`) | run after the `cluster-mass-concentration` verdict is in: 96 shard jobs, `$PY -m tests.studies.few_cluster_point_estimands --stream property --replicates 8000 --shard I --shards 96 --output <out> --scratch <scratch>` for `I` = 1 to 96 (spread over the available runners), then, on one machine, the same command with `--combine` over the 96 outputs; the shard, scratch and combine layout follow plans `rows/X54/property-brief.md`. Push the combined property record with the regenerated primary | about 919 CPU-h (`property-timing.csv`; 419 of it on the `unequal_*` laws F1 moves, but the record is one declared run, so every key reruns). Runners follow `property-brief.md` |
 | learned-rule-stacked | `learned_rule_stacked` | `$PY -u -m tests.canonical.learned_rule_stacked.regenerate --jobs 4 --output $O` (RM30 run form; its README) | about 8.7 (allow 3 hours on 4 cores) |
 | replicate-weight-tmle | `replicate_weight_tmle` | two shard jobs, `--shard i/2` added to the default; then `--output <new> --merge <O1> <O2>` (the merge fits the primary, 0.2 CPU-h) | about 53 (23,186 and 24,713 s wall at 4 jobs); budget 62 CPU-h |
 | few-cluster-adaptive-learners | `few_cluster_adaptive_learners` | default | about 376 (84,634 s wall at 16 jobs); its README projected 279 CPU-h. Use the largest runner available |
@@ -284,7 +284,7 @@ Costs are the committed records' measured runs, in core-hours (wall times x jobs
 | few-cluster-floor-cross-fitted-ltmle | `few_cluster_floor_ltmle` | default | about 19 (4.7 h on 4 cores) |
 | case-control-known-prevalence (grid row `T-case-control.design-ii`) | `case_control_known_prevalence` | default | about 0.7 |
 
-Total: about 1,039 core-hours, dominated by the point-estimands property rerun (419),
+Total: about 1,539 core-hours (corrected 12-09: the property rerun refits all 736 keys, 919 CPU-h, not only the 419 of the moved laws), dominated by the point-estimands property rerun (919),
 few-cluster-adaptive-learners (376), few-cluster-arm-means (64), few-cluster-floor-tmle (61) and
 replicate-weight-tmle (53). The property rerun starts only after the
 `cluster-mass-concentration` verdict, so a red reading there is diagnosed before 419 CPU-h is
@@ -298,3 +298,24 @@ Scratch: `/tmp/claude-0/x151-regen-<slug>`, `/tmp/claude-0/x151-regen-<slug>-out
 `/tmp/claude-0/x151-regen-<slug>.log`, `/tmp/claude-0/x151-smoke-<slug>`; delete after the row
 thread confirms receipt (`git -C $CTMLE worktree remove --force $R; git -C $PLANS worktree remove --force $P; rm -rf $O $LOG`);
 the checkpoints under `~/.cache/cleverly/runs` stay until the row's PR merges (`declared_run.py`).
+
+## Part 2 runner assignments (row thread, 12-09, after the `cluster-mass-concentration` pass)
+
+One runner thread per line; a runner with several rows runs them one after another, each under
+the set-up, smoke, checkpoint and finish rules above, and reports once at the end.
+
+| runner | rows (in order) | about |
+| --- | --- | --- |
+| G1 | clustered-unequal-cvtmle, few-cluster-confirm, few-cluster-floor-stacked, few-cluster-point-estimands (primary), few-cluster-arm-means-cross-fitted-ltmle, few-cluster-cross-fitted-ltmle, case-control-known-prevalence | 13 core-h |
+| G2 | clustered-few-cluster-tmle (needs Docker), then learned-rule-stacked | 21 |
+| G3, G4, G5 | continuous-time-longitudinal shards 1, 2, 3 (G3 merges after all three push) | 16 |
+| G6, G7 | replicate-weight-tmle shards 1, 2 (G6 merges) | 53 |
+| G8 | few-cluster-floor-tmle | 61 |
+| G9 | few-cluster-arm-means | 64 |
+| G10 | few-cluster-floor-cross-fitted-ltmle | 19 |
+| G11 | few-cluster-adaptive-learners (unsharded; about 94 h wall on 4 cores; the long pole) | 376 |
+| R0 to R11 | the property rerun, `property-brief.md` | 919 |
+
+Mergers (G3, G6) fetch the other shards' outputs from their results branches
+(`claude/x151-f1-regen-<slug>`; a shard pushes its `$O` under `rows/X151/fixes/F1/regen/<slug>/out-<i>/`
+on the plans branch at finish) before `--merge`.
