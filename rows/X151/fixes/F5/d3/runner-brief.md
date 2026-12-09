@@ -36,7 +36,7 @@ The three pins. `d3_select.py` reads these lines, so they stay in this exact for
 
 ```text
 RUN=9c733212db63bcc9aaf71992b59404b010375ec0
-RUN_SL=unset (the row thread sets it to the commit that records E2 = fund)
+RUN_SL=63c4ee0f3cf99b36732bf349ee9c0ffb4169ffef
 RUN_B=unset (the row thread sets it to the commit that adds detector.json)
 ```
 
