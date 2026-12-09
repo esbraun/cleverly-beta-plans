@@ -581,3 +581,23 @@ minor.
    - Say whether it reads all replicates or only the supported ones. At a median of 1.1F, about
      10-15% fall below F.
    - Give the family false-flag rate over its four tests, about 0.01.
+
+## Confirmation remediation
+
+2026-12-09, plan rev 4 (`plan.md`). New probes, all without fits: `probes/oc_floor2.py` (about
+4 minutes, 1000 simulated D3 runs per scenario, `probes/out/oc_floor2.txt`), `probes/se_sd_check.py`
+(reads the per-replicate CSV of `uncl_att.py`, `probes/out/se_sd_check.txt`) and `probes/b2_holm.py`
+(exact, `probes/out/b2_holm.txt`). Each item maps to its change.
+
+| item | change in rev 4 |
+| --- | --- |
+| 1 boundary fallback sized by R | Section 7: boundary rows are the smallest-median cell per family whose D3 supported share is at least 0.5, and each is declared at 8000 supported replicates (R = 8000 / share, steps of 400; at F = 100, R = 8800, 8800, 8400 and 15,200). Pass on supported n (part C1): 8000 gives 1.000 at 0.94 and 0.995 at 0.935; 4000 gives 0.9915 and 0.855; 2000 gives 0.815 and 0.487. The Jeffreys predictive from a D3 boundary bin of 1000-1800 reaches 0.95 at 4000 supported only with 0.235-0.332 at a true 0.94, so rev 3's figures are withdrawn. The fallback (predictive at the cap below 0.95: next cell up, then F one step) fires with 0.015-0.111 at a true 0.95, 0.118-0.308 at 0.945, 0.397-0.572 at 0.94 and 0.730-0.796 at 0.935. Boundary rows are excluded from the family-wise Jeffreys raise. Cost +3.2 to +4.1 CPU-hours over R = 4000 (4.0 at F = 100); a full fallback adds 5.1-5.3. |
+| 2 calibration rule has no readings | D3 adds k = 30 lo 0.10 and 0.12 × {id, no id}, the ATT ladder hi 0.6 no id, smooth (0.04, 4), a weighted cell at lo 0.16 (same weight law) and a 3-arm cell at lo 0.12: 43 cells, about 13.6 CPU-hours (part A). Part A2: at every candidate from 60 to 150, each group (contrast, arm mean, ATT) and the weighted and 3-arm families have a cell with κ p10 ≥ 1.5F; none has at 200 or 300. The routed set is 51 of 150 cell-estimands. The registered calibration block names the cells by rule and adds the high weighted and 3-arm cells at R = 4000 (+1.3 CPU-hours). D3 is about 31 CPU-hours without the SuperLearner block and about 70 with it. |
+| 3 control 4 tuned not to fail | A dedicated control 4 cell: mix30 lo 0.05, w = exp(0.7 z) × 3.0 in low clusters, mean 1, in-sample, R = 2000 (+0.3 CPU-hours). At F = 100: w/g median 58.7 (0.59F), 1/g p10 131.5, so all 2000 replicates are mutation-`supported` with w/g < F (part A4). Expected coverage about 0.90 (ladder lo 0.02, count 57, D2 EY1 0.896-0.910). Power (part C2): fails with 1.000 at ≤ 0.91, 0.995 at 0.92, 0.82 at 0.93. The needed count ratio is 2.36, not 1.75 (1.72 leaves w/g at 0.81F). If the read coverage is ≥ 0.93 the control is reported as not shown and fast-suite test 4 is the only witness. Re-tuned by Monte Carlo if F_C1 is not 100. |
+| 4 fixed-spread SE-ratio test | Rule 1's SE-ratio p-value is Φ((r̂ − 0.96)/ŝ) with ŝ the per-bin bootstrap sd of r̂ (2000 resamples); a percentile p-value cannot resolve the Holm threshold 0.01/238. False fail of the whole rule at a calibrated floor, F = 60-150 (part B3): fixed spread 0.005-0.007 (normal), 0.006-0.022 (t(7.5)), 0.088-0.320 (t(5)); bootstrap SE 0.005-0.007, 0.004-0.007, 0.003-0.011. The probe's influence-function SE matches a real bootstrap within 0.984-1.000 on average (part C4). On the real unclustered mix6 replicates the bootstrap sd·√n is 0.68 for the ATE, EY0 and EY1 and 0.56 for the ATT, about 0.75·r̂, so the rev 3 constant held there. Pass at 0.95 is 0.995-0.999 for F = 60-200; selection tables recomputed; single-bin detection restated at m = 106 and 238. |
+| 5 F = 300 | Rule 2 states that F = 300 pools about 80 ATT replicates, so it measures nothing for the ATT and is unresolved with certainty (part B: 0.95-0.999); rev 3's pass at 300 is withdrawn. Rule 6 states that in practice it is a return to review with new cells: no D3 cell has κ p10 ≥ 300, so a passing 200 would also have no registered calibration cell. |
+| 6 SuperLearner detector | It reads only the replicates whose SuperLearner-fitted count is at least F_C1: 83-94% of 600 at a median of 1.1F, n about 500-570 (part C3). Power at n = 510 and 580 is stated. Family false flag over its four tests at a true 0.95 and 1.00: 0.007-0.009 by the union bound; the bootstrap-SE SE-ratio test's own false flag stays at or below 0.0003 with t(5) estimates. |
+
+Costs: D3 about 31 CPU-hours (about 70 with the SuperLearner block). Registered study about
+24 CPU-hours core after a typical raise, about 29 with the boundary fallback, about 144 with the
+bootstrap and SuperLearner blocks.

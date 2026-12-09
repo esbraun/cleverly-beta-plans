@@ -1,0 +1,133 @@
+A. Bounding counts (median, p1, p10, p90, p99); new rev 4 cells marked *; routed when p1 >= 450
+  *L0.1_id         ATE         262.8   240.8   251.0   274.9   286.0  gated
+  *L0.1_id         EY1         262.8   240.8   251.0   274.9   286.0  gated
+  *L0.1_id         EY0         530.2   504.1   514.8   551.9   572.5  routed
+  *L0.1_noid       ATE         262.8   240.8   251.0   274.9   286.0  gated
+  *L0.1_noid       EY1         262.8   240.8   251.0   274.9   286.0  gated
+  *L0.1_noid       EY0         530.2   504.1   514.8   551.9   572.5  routed
+  *L0.1_noid       ATT          94.5    79.5    85.7   103.4   111.7  gated
+  *L0.12_id        ATE         312.5   290.3   299.3   327.0   337.6  gated
+  *L0.12_id        EY1         312.5   290.3   299.3   327.0   337.6  gated
+  *L0.12_id        EY0         527.3   501.6   512.0   547.4   570.4  routed
+  *L0.12_noid      ATE         312.5   290.3   299.3   327.0   337.6  gated
+  *L0.12_noid      EY1         312.5   290.3   299.3   327.0   337.6  gated
+  *L0.12_noid      EY0         527.3   501.6   512.0   547.4   570.4  routed
+  *L0.12_noid      ATT         102.5    88.2    94.5   111.3   119.6  gated
+  *ATT30_0.6_noid  ATE          56.3    47.5    51.0    62.5    68.5  gated
+  *ATT30_0.6_noid  EY1          56.3    47.5    51.0    62.5    68.5  gated
+  *ATT30_0.6_noid  EY0        1365.9  1347.7  1355.7  1375.7  1385.1  routed
+  *ATT30_0.6_noid  ATT         278.4   249.7   262.4   293.3   306.4  gated
+  *S0.04_4         ATE         291.2   256.9   270.5   313.5   331.8  gated
+  *S0.04_4         EY1         291.2   256.9   270.5   313.5   331.8  gated
+  *S0.04_4         EY0        1283.0  1237.2  1258.7  1308.1  1328.9  routed
+  *S0.04_4         ATT         603.6   569.2   584.4   622.3   638.9  routed
+  *W0.16           ATE         280.5   243.2   261.9   298.9   314.8  gated
+  *W0.16           EY1         280.5   243.2   261.9   298.9   314.8  gated
+  *W0.16           EY0         590.5   478.9   531.3   646.6   691.3  routed
+  *A3_0.12         EY[2]       272.6   237.5   253.5   292.1   307.1  gated
+  *A3_0.12         EY[1]       853.5   804.5   826.4   882.2   908.2  routed
+  *A3_0.12         EY[0]       854.4   802.5   827.4   883.3   906.3  routed
+  *A3_0.12         ATE[2v0]    272.6   237.5   253.5   292.1   307.1  gated
+  *A3_0.12         ATE[1v0]    839.4   798.4   819.3   855.3   864.4  routed
+  cells 41; cell-estimands: gated 99, routed 51
+  routed among the new cells: L0.1_id:EY0, L0.1_noid:EY0, L0.12_id:EY0, L0.12_noid:EY0, ATT30_0.6_noid:EY0, S0.04_4:EY0, S0.04_4:ATT, W0.16:EY0, A3_0.12:EY[1], A3_0.12:EY[0], A3_0.12:ATE[1v0]
+
+A2. Calibration selection: cell-estimands with kappa p10 >= 1.5F (routed ones excluded)
+  F=60: 3-arm/arm mean: ['A3_0.12']; 3-arm/contrast: ['A3_0.12']; ATT ladder/ATT: ['ATT30_0.6_noid', 'ATT30_0.7_noid', 'ATT30_0.8_noid']; ladder/ATT: ['L0.12_noid']; ladder/arm mean: ['L0.04_id', 'L0.04_noid', 'L0.05_id', 'L0.05_noid', 'L0.07_id', 'L0.07_noid', 'L0.12_id', 'L0.12_noid', 'L0.1_id', 'L0.1_noid']; ladder/contrast: ['L0.04_id', 'L0.04_noid', 'L0.05_id', 'L0.05_noid', 'L0.07_id', 'L0.07_noid', 'L0.12_id', 'L0.12_noid', 'L0.1_id', 'L0.1_noid']; mirror/ATT: ['SATT0.02_3', 'SATT0.03_3']; mirror/arm mean: ['SATT0.02_3', 'SATT0.03_3']; mirror/contrast: ['SATT0.02_3', 'SATT0.03_3']; smooth/arm mean: ['S0.02_3', 'S0.02_4', 'S0.03_3', 'S0.04_4']; smooth/contrast: ['S0.02_3', 'S0.02_4', 'S0.03_3', 'S0.04_4']; weighted/arm mean: ['W0.16']; weighted/contrast: ['W0.16']
+  F=80: 3-arm/arm mean: ['A3_0.12']; 3-arm/contrast: ['A3_0.12']; ATT ladder/ATT: ['ATT30_0.6_noid', 'ATT30_0.7_noid', 'ATT30_0.8_noid']; ladder/arm mean: ['L0.05_id', 'L0.05_noid', 'L0.07_id', 'L0.07_noid', 'L0.12_id', 'L0.12_noid', 'L0.1_id', 'L0.1_noid']; ladder/contrast: ['L0.05_id', 'L0.05_noid', 'L0.07_id', 'L0.07_noid', 'L0.12_id', 'L0.12_noid', 'L0.1_id', 'L0.1_noid']; mirror/ATT: ['SATT0.03_3']; mirror/arm mean: ['SATT0.03_3']; mirror/contrast: ['SATT0.03_3']; smooth/arm mean: ['S0.02_4', 'S0.03_3', 'S0.04_4']; smooth/contrast: ['S0.02_4', 'S0.03_3', 'S0.04_4']; weighted/arm mean: ['W0.16']; weighted/contrast: ['W0.16']
+  F=100: 3-arm/arm mean: ['A3_0.12']; 3-arm/contrast: ['A3_0.12']; ATT ladder/ATT: ['ATT30_0.6_noid', 'ATT30_0.7_noid']; ladder/arm mean: ['L0.07_id', 'L0.07_noid', 'L0.12_id', 'L0.12_noid', 'L0.1_id', 'L0.1_noid']; ladder/contrast: ['L0.07_id', 'L0.07_noid', 'L0.12_id', 'L0.12_noid', 'L0.1_id', 'L0.1_noid']; mirror/arm mean: ['SATT0.03_3']; mirror/contrast: ['SATT0.03_3']; smooth/arm mean: ['S0.03_3', 'S0.04_4']; smooth/contrast: ['S0.03_3', 'S0.04_4']; weighted/arm mean: ['W0.16']; weighted/contrast: ['W0.16']
+  F=120: 3-arm/arm mean: ['A3_0.12']; 3-arm/contrast: ['A3_0.12']; ATT ladder/ATT: ['ATT30_0.6_noid', 'ATT30_0.7_noid']; ladder/arm mean: ['L0.12_id', 'L0.12_noid', 'L0.1_id', 'L0.1_noid']; ladder/contrast: ['L0.12_id', 'L0.12_noid', 'L0.1_id', 'L0.1_noid']; smooth/arm mean: ['S0.04_4']; smooth/contrast: ['S0.04_4']; weighted/arm mean: ['W0.16']; weighted/contrast: ['W0.16']
+  F=150: 3-arm/arm mean: ['A3_0.12']; 3-arm/contrast: ['A3_0.12']; ATT ladder/ATT: ['ATT30_0.6_noid']; ladder/arm mean: ['L0.12_id', 'L0.12_noid', 'L0.1_id', 'L0.1_noid']; ladder/contrast: ['L0.12_id', 'L0.12_noid', 'L0.1_id', 'L0.1_noid']; smooth/arm mean: ['S0.04_4']; smooth/contrast: ['S0.04_4']; weighted/arm mean: ['W0.16']; weighted/contrast: ['W0.16']
+  F=200: none
+  F=300: none
+
+A3. Boundary cells: per family, the smallest-median cell whose D3 supported share (kappa >= F) is at least 0.5; R to reach 4000 and 8000 supported replicates (steps of 400); the next cell up is the fallback
+  F=60: ladder (x id, no id): L0.03_noid median 84 share 1.00 R 4000/8000 (next L0.04_noid share 1.00 R 8000); smooth: S0.01_4 median 86 share 1.00 R 4400/8400 (next S0.02_2 share 1.00 R 8000); ATT ladder or mirror: SATT0.01_3 median 63 share 0.67 R 6000/12000 (next ATT15_0.8_noid share 1.00 R 8400)
+  F=80: ladder (x id, no id): L0.03_noid median 84 share 0.75 R 5600/10800 (next L0.04_noid share 1.00 R 8000); smooth: S0.01_4 median 86 share 0.78 R 5200/10400 (next S0.02_2 share 0.89 R 9200); ATT ladder or mirror: SATT0.02_2 median 88 share 0.84 R 4800/9600 (next ATT30_0.85_noid share 0.99 R 8400)
+  F=100: ladder (x id, no id): L0.04_noid median 109 share 0.95 R 4400/8800 (next L0.05_noid share 1.00 R 8000); smooth: S0.02_3 median 122 share 0.99 R 4400/8400 (next S0.02_4 share 1.00 R 8000); ATT ladder or mirror: ATT30_0.85_noid median 100 share 0.54 R 7600/15200 (next SATT0.02_3 share 0.87 R 9600)
+  F=120: ladder (x id, no id): L0.05_noid median 135 share 1.00 R 4400/8400 (next L0.07_noid share 1.00 R 8000); smooth: S0.02_3 median 122 share 0.57 R 7200/14400 (next S0.02_4 share 1.00 R 8400); ATT ladder or mirror: ATT30_0.8_noid median 134 share 0.94 R 4400/8800 (next SATT0.03_3 share 1.00 R 8000)
+  F=150: ladder (x id, no id): L0.07_noid median 187 share 1.00 R 4000/8000 (next L0.1_noid share 1.00 R 8000); smooth: S0.02_4 median 154 share 0.64 R 6400/12800 (next S0.03_3 share 0.99 R 8400); ATT ladder or mirror: SATT0.03_3 median 154 share 0.64 R 6400/12800 (next ATT30_0.7_noid share 1.00 R 8000)
+
+A4. Control 4 (sampling weights ignored), weight law w = exp(sig z) x fac in low clusters, mean 1, mix30 lo 0.05
+  sig 0.5 fac 1.5: w/g median 90.7 (p10 79.6, p90 100.9); 1/g p10 131.0; count ratio 1/g over w/g, median 1.54; F=100: mutation-supported share 1.000, their w/g median 0.91F, share with w/g >= F 0.122
+  sig 0.5 fac 2.0: w/g median 80.8 (p10 70.5, p90 90.9); 1/g p10 130.9; count ratio 1/g over w/g, median 1.72; F=100: mutation-supported share 1.000, their w/g median 0.81F, share with w/g >= F 0.011
+  sig 0.7 fac 3.0: w/g median 58.7 (p10 47.4, p90 68.9); 1/g p10 131.5; count ratio 1/g over w/g, median 2.36; F=100: mutation-supported share 1.000, their w/g median 0.59F, share with w/g >= F 0.000
+  sig 0.8 fac 2.0: w/g median 58.5 (p10 43.6, p90 70.8); 1/g p10 131.0; count ratio 1/g over w/g, median 2.38; F=100: mutation-supported share 1.000, their w/g median 0.59F, share with w/g >= F 0.000
+
+B. Rev 4 rule (Holm over bins >= 200: exact binomial coverage p and bootstrap-SE SE-ratio p, alpha 0.01; rule 2 pooled boundary per group, n >= 400 else unresolved). Outcome shares pass / fail / unresolved
+  flat 0.95, SE ratio 1.00, normal psi:
+    F=60: pass 0.996 fail 0.004 unresolved 0.000 (tests 238; pooled boundary n {'ATT': 15521, 'contrast': 15506, 'arm mean': 15506})
+    F=80: pass 0.999 fail 0.001 unresolved 0.000 (tests 170; pooled boundary n {'contrast': 16586, 'arm mean': 16586, 'ATT': 12819})
+    F=100: pass 0.997 fail 0.003 unresolved 0.000 (tests 106; pooled boundary n {'contrast': 13349, 'arm mean': 13349, 'ATT': 7337})
+    F=120: pass 0.998 fail 0.002 unresolved 0.000 (tests 108; pooled boundary n {'contrast': 11350, 'arm mean': 11350, 'ATT': 4214})
+    F=150: pass 0.995 fail 0.005 unresolved 0.000 (tests 54; pooled boundary n {'contrast': 9338, 'arm mean': 9338, 'ATT': 3305})
+    F=200: pass 0.996 fail 0.004 unresolved 0.000 (tests 44; pooled boundary n {'contrast': 9957, 'arm mean': 9957, 'ATT': 3256})
+    F=300: pass 0.000 fail 0.001 unresolved 0.999 (tests 12; pooled boundary n {'contrast': 4380, 'arm mean': 4380, 'ATT': 80})
+    selection: 60: 0.996, 80: 0.004
+  flat 0.945, SE ratio 0.98, normal psi:
+    F=60: pass 0.888 fail 0.112 unresolved 0.000 (tests 238; pooled boundary n {'ATT': 15521, 'contrast': 15506, 'arm mean': 15506})
+    F=80: pass 0.902 fail 0.098 unresolved 0.000 (tests 170; pooled boundary n {'contrast': 16586, 'arm mean': 16586, 'ATT': 12819})
+    F=100: pass 0.868 fail 0.132 unresolved 0.000 (tests 106; pooled boundary n {'contrast': 13349, 'arm mean': 13349, 'ATT': 7337})
+    F=120: pass 0.906 fail 0.094 unresolved 0.000 (tests 108; pooled boundary n {'contrast': 11350, 'arm mean': 11350, 'ATT': 4214})
+    F=150: pass 0.863 fail 0.137 unresolved 0.000 (tests 54; pooled boundary n {'contrast': 9338, 'arm mean': 9338, 'ATT': 3305})
+    F=200: pass 0.915 fail 0.085 unresolved 0.000 (tests 44; pooled boundary n {'contrast': 9957, 'arm mean': 9957, 'ATT': 3256})
+    F=300: pass 0.000 fail 0.054 unresolved 0.946 (tests 12; pooled boundary n {'contrast': 4380, 'arm mean': 4380, 'ATT': 80})
+    selection: 100: 0.011, 120: 0.005, 150: 0.004, 200: 0.005, 60: 0.888, 80: 0.073, none: 0.004, review@300: 0.010
+  ramp 0.93 below 85 -> 0.95 at 110 (SE 0.92 -> 1.00): selected 100: 0.938, 120: 0.003, 80: 0.059
+  ramp 0.93 below 120 -> 0.95 at 150: selected 100: 0.001, 120: 0.637, 150: 0.362
+  ramp 0.93 below 85 -> 0.945 at 110, SE 0.92 -> 0.98: selected 100: 0.855, 120: 0.071, 150: 0.012, 200: 0.017, 80: 0.026, none: 0.007, review@300: 0.012
+  ramp 0.93 below 150 -> 0.95 at 200: selected 150: 0.553, 200: 0.444, none: 0.001, review@300: 0.002
+
+B3. False fail of rule 1+2 at a calibrated floor (every bin 0.95, SE ratio 1.00): fixed-spread vs bootstrap SE-ratio test
+  normal                       fixed: F=60 0.005, F=80 0.006, F=100 0.006, F=120 0.007, F=150 0.007
+  normal                       boot : F=60 0.005, F=80 0.006, F=100 0.006, F=120 0.007, F=150 0.007
+  t(7.5), sd of r about 1.3x   fixed: F=60 0.022, F=80 0.013, F=100 0.014, F=120 0.007, F=150 0.006
+  t(7.5), sd of r about 1.3x   boot : F=60 0.005, F=80 0.007, F=100 0.006, F=120 0.004, F=150 0.005
+  t(5)                         fixed: F=60 0.320, F=80 0.271, F=100 0.148, F=120 0.192, F=150 0.088
+  t(5)                         boot : F=60 0.007, F=80 0.011, F=100 0.003, F=120 0.006, F=150 0.004
+
+C1. Boundary fallback, sized in supported replicates
+  supported n=2000: pass at 0.95 0.9982, 0.945 0.9697, 0.94 0.8152, 0.935 0.4872
+  supported n=4000: pass at 0.95 1.0000, 0.945 0.9999, 0.94 0.9915, 0.935 0.8548
+  supported n=8000: pass at 0.95 1.0000, 0.945 1.0000, 0.94 1.0000, 0.935 0.9949
+  supported n=12000: pass at 0.95 1.0000, 0.945 1.0000, 0.94 1.0000, 0.935 0.9999
+  D3 share 0.5 (D3 boundary n 1000), true 0.95: predictive >= 0.95 reached at supported 2000/4000/8000 with 0.480/0.747/0.889; fallback fires 0.111; E[supported n | no fire] 3305; true pass at cap 1.000
+  D3 share 0.5 (D3 boundary n 1000), true 0.945: predictive >= 0.95 reached at supported 2000/4000/8000 with 0.225/0.481/0.692; fallback fires 0.308; E[supported n | no fire] 4103; true pass at cap 1.000
+  D3 share 0.5 (D3 boundary n 1000), true 0.94: predictive >= 0.95 reached at supported 2000/4000/8000 with 0.078/0.235/0.428; fallback fires 0.572; E[supported n | no fire] 4783; true pass at cap 1.000
+  D3 share 0.5 (D3 boundary n 1000), true 0.935: predictive >= 0.95 reached at supported 2000/4000/8000 with 0.020/0.086/0.204; fallback fires 0.796; E[supported n | no fire] 5304; true pass at cap 0.995
+  D3 share 0.7 (D3 boundary n 1400), true 0.95: predictive >= 0.95 reached at supported 2000/4000/8000 with 0.580/0.877/0.959; fallback fires 0.041; E[supported n | no fire] 3014; true pass at cap 1.000
+  D3 share 0.7 (D3 boundary n 1400), true 0.945: predictive >= 0.95 reached at supported 2000/4000/8000 with 0.263/0.621/0.811; fallback fires 0.189; E[supported n | no fire] 3988; true pass at cap 1.000
+  D3 share 0.7 (D3 boundary n 1400), true 0.94: predictive >= 0.95 reached at supported 2000/4000/8000 with 0.077/0.311/0.529; fallback fires 0.471; E[supported n | no fire] 4873; true pass at cap 1.000
+  D3 share 0.7 (D3 boundary n 1400), true 0.935: predictive >= 0.95 reached at supported 2000/4000/8000 with 0.015/0.104/0.243; fallback fires 0.757; E[supported n | no fire] 5545; true pass at cap 0.995
+  D3 share 0.9 (D3 boundary n 1800), true 0.95: predictive >= 0.95 reached at supported 2000/4000/8000 with 0.653/0.926/0.985; fallback fires 0.015; E[supported n | no fire] 2814; true pass at cap 1.000
+  D3 share 0.9 (D3 boundary n 1800), true 0.945: predictive >= 0.95 reached at supported 2000/4000/8000 with 0.288/0.683/0.882; fallback fires 0.118; E[supported n | no fire] 3896; true pass at cap 1.000
+  D3 share 0.9 (D3 boundary n 1800), true 0.94: predictive >= 0.95 reached at supported 2000/4000/8000 with 0.073/0.332/0.603; fallback fires 0.397; E[supported n | no fire] 4916; true pass at cap 1.000
+  D3 share 0.9 (D3 boundary n 1800), true 0.935: predictive >= 0.95 reached at supported 2000/4000/8000 with 0.010/0.097/0.270; fallback fires 0.730; E[supported n | no fire] 5654; true pass at cap 0.995
+  F=60: four boundary rows: fits at R = 4000 16000; at 8000 supported 36400 (+3.2 CPU-h over R = 4000); all four moved to the next cell up, at 8000 supported, +5.1 CPU-h
+  F=80: four boundary rows: fits at R = 4000 16000; at 8000 supported 41600 (+4.1 CPU-h over R = 4000); all four moved to the next cell up, at 8000 supported, +5.3 CPU-h
+  F=100: four boundary rows: fits at R = 4000 16000; at 8000 supported 41200 (+4.0 CPU-h over R = 4000); all four moved to the next cell up, at 8000 supported, +5.3 CPU-h
+  F=120: four boundary rows: fits at R = 4000 16000; at 8000 supported 40000 (+3.8 CPU-h over R = 4000); all four moved to the next cell up, at 8000 supported, +5.1 CPU-h
+  F=150: four boundary rows: fits at R = 4000 16000; at 8000 supported 41600 (+4.1 CPU-h over R = 4000); all four moved to the next cell up, at 8000 supported, +5.1 CPU-h
+
+C2. Control 4 power (bar: CP99 lower >= 0.92 fails), on the mutation-supported replicates
+  n=1900: P(fail) at 0.89 1.0000, 0.90 1.0000, 0.91 1.0000, 0.92 0.9960, 0.93 0.8497, 0.94 0.2323
+  n=2000: P(fail) at 0.89 1.0000, 0.90 1.0000, 0.91 1.0000, 0.92 0.9951, 0.93 0.8208, 0.94 0.1848
+
+C3. SuperLearner detector on supported replicates (kappa_SL >= F_C1), R = 600
+  log-count sd 0.06: share supported at median 1.1F 0.944, n about 566
+  log-count sd 0.08: share supported at median 1.1F 0.883, n about 530
+  log-count sd 0.1: share supported at median 1.1F 0.830, n about 498
+  n=510: coverage flag at 0.95/0.94/0.93/0.92/0.90 0.0038/0.0528/0.2503/0.5754/0.9590; SE flag at 1.00/0.92/0.90/0.88 0.0001/0.0851/0.2208/0.4336; family false flag (4 tests at 0.95, 1.00) independent 0.0077, union bound 0.0077
+  n=540: coverage flag at 0.95/0.94/0.93/0.92/0.90 0.0036/0.0538/0.2615/0.5983/0.9672; SE flag at 1.00/0.92/0.90/0.88 0.0001/0.0907/0.2367/0.4612; family false flag (4 tests at 0.95, 1.00) independent 0.0073, union bound 0.0073
+  n=580: coverage flag at 0.95/0.94/0.93/0.92/0.90 0.0046/0.0679/0.3121/0.6651/0.9808; SE flag at 1.00/0.92/0.90/0.88 0.0001/0.0983/0.2581/0.4972; family false flag (4 tests at 0.95, 1.00) independent 0.0092, union bound 0.0092
+  bootstrap-SE SE-ratio flag at true 1.00, n=540, psi inf: 0.0000
+  bootstrap-SE SE-ratio flag at true 1.00, n=540, psi 7.5: 0.0000
+  bootstrap-SE SE-ratio flag at true 1.00, n=540, psi 5.0: 0.0003
+
+C4. Influence-function SE against a real bootstrap (B = 2000) of r on simulated bins
+  psi inf, n=200: IF SE / bootstrap SE, mean 0.986 (min 0.939, max 1.022)
+  psi inf, n=1000: IF SE / bootstrap SE, mean 0.997 (min 0.972, max 1.019)
+  psi 7.5, n=200: IF SE / bootstrap SE, mean 0.986 (min 0.956, max 1.026)
+  psi 7.5, n=1000: IF SE / bootstrap SE, mean 0.996 (min 0.969, max 1.026)
+  psi 5.0, n=200: IF SE / bootstrap SE, mean 0.984 (min 0.955, max 1.026)
+  psi 5.0, n=1000: IF SE / bootstrap SE, mean 1.000 (min 0.958, max 1.049)

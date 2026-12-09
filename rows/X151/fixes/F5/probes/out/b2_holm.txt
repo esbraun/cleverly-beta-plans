@@ -1,0 +1,6 @@
+m=106 n=400: P(detect) at true 0.92: 0.117, 0.9: 0.591
+m=106 n=1000: P(detect) at true 0.92: 0.563, 0.9: 0.990
+m=106 n=2000: P(detect) at true 0.92: 0.964, 0.9: 1.000
+m=238 n=400: P(detect) at true 0.92: 0.087, 0.9: 0.524
+m=238 n=1000: P(detect) at true 0.92: 0.517, 0.9: 0.987
+m=238 n=2000: P(detect) at true 0.92: 0.948, 0.9: 1.000

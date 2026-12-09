@@ -77,3 +77,10 @@ One dated entry per step, newest last.
   R >= 2000, SuperLearner detector block; probes `oc_floor.py` (no fits) and `lab_w3.py`
   (cleverly-tmle `f0ae0abd`, 7 CPU-seconds). D3 about 28 / 67 CPU-hours, registered about 20 core
   / 135 with both optional blocks.
+- 2026-12-09: F5 plan rev 4 (confirmation items 1-6 remediated): boundary rows at 8000 supported
+  replicates with an honest fallback; higher D3 rungs (43 cells) so calibration has readings at
+  every regular candidate; control 4 re-tuned (w/g 0.59F, power 0.995 at 0.92); bootstrap-SE
+  SE-ratio test (false fail 0.003-0.011 under t(5), against up to 0.32 for the fixed spread);
+  F = 300 unresolved, rule 6 = return to review; detector on supported replicates. Probes
+  `oc_floor2.py`, `se_sd_check.py`, `b2_holm.py` (no fits). D3 about 31 / 70 CPU-hours,
+  registered about 24 core / 29 with fallback / 144 with both optional blocks.
