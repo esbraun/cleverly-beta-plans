@@ -18,3 +18,4 @@ start harness base hz-n300k-p20
 hz-n300k-p20: completed wall=547.5s learner=25.9s overhead=521.8s peak=3.11GB fits=400 planned=400
 /tmp/x137-ladder/base/hz-n300k-p20
 start retained base hz-n300k-p20
+start harness cand hz-n300k-p20
