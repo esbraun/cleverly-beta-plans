@@ -1,6 +1,6 @@
 # X164 alarm A1: in-sample SDR and LTMLE under-cover at horizon 5 of a five-node repeated outcome
 
-Rev 4, 2026-12-09 (first review: `A1-design-review.md`; repeat review: `A1-design-review-2.md`, both folded in; both dense controls piloted). Status: **for confirmation review**. Eric chose this declared study on 2026-12-09
+Rev 5, 2026-12-09 (first review: `A1-design-review.md`; repeat review: `A1-design-review-2.md`; confirmation review: `A1-design-review-3.md`, approved with three should-fix items, all folded in; both dense controls piloted). Status: **declared, for merge**. Eric chose this declared study on 2026-12-09
 (decision card in thread "Deliver audit row X164"). It is an alarm study for the audit, not a grid
 row: no support key moves on its result alone, and its controls read from the same fits.
 
@@ -128,9 +128,12 @@ own warning flag the estimates that under-cover, the contrast included?
 | 2,000, dense law `always` | 6,000 | 240,000-245,999 | G3 (dense control) |
 | 2,000, dense law `never` | 6,000 | 250,000-255,999 | G3 (dense control) |
 | 128,000 (conditional) | 2,000 | 230,000-231,999 | trend, only when the reader routes to it |
+| 8,000, dense law `always` (conditional) | 6,000 | 260,000-265,999 | G3 red diagnosis |
+| 8,000, dense law `never` (conditional) | 6,000 | 270,000-275,999 | G3 red diagnosis |
 
-The 128,000 rung runs only if the first read returns "run the conditional n = 128,000 rung"; it is
-declared now, with its seeds, so running it is not a data-dependent design change.
+The conditional rungs run only when the first read routes to them ("run the conditional
+n = 128,000 rung", or "dense control red; run the declared dense n = 8,000 rung"); they are
+declared now, with their seeds, so running one is not a data-dependent design change.
 
 - **Recorded per fit and estimand** (all horizons; horizon 5 gates, 1 to 4 are readings): psi,
   SE, interval, whether `SparseInfluenceWarning` fired on the fit (`sparse_fired`), whether its
@@ -143,7 +146,8 @@ declared now, with its seeds, so running it is not a data-dependent design chang
 
 **Completeness first.** Every declared rung (the conditional 128,000 one only when present) must
 have exactly its R replicates, every seed inside its stream, no duplicated fit, and every horizon-5
-cell (both arms, both estimators, each estimand). Any gap is reported per rung (`incomplete`) and
+cell (both arms, both estimators, each estimand) with as many successful fits as the rung has
+non-failed replicates. Any gap is reported per rung (`incomplete`) and
 the read routes inconclusive; nothing else is read from an incomplete set.
 
 Horizon 5, arm `insample`. A fit **flags** an estimand when the warning fired on that fit and the
@@ -156,16 +160,22 @@ tells a user about that row, whether or not its text lists the row.
   bootstrap interval lies in [0.93, 1.07]. Reported per cell: `G2_band` = inside, low (lower end
   under 0.93) or high (upper end over 1.07). A cell **fails** G2 when it covers < 0.935 or its band
   reads low; a *high band* with nominal coverage is noted, not a failure. An interval wholly below
-  1 is reported (`G2_any_interval_wholly_below_1`) and is a *defect suspect* by the guide's
-  red-cell rule. This is an alarm study, so no calibration row is registered from it; for a defect
-  suspect, G3 and the trend reading below are the declared diagnosis.
+  1 inside the band is a *suspect* cell (`G2_suspect_cells`, a defect suspect by the guide's
+  red-cell rule): it does not fail G2, but it blocks the G2 close and joins the trend reading
+  below as a soft cell. This is an alarm study, so no calibration row is registered from it.
 - **G3, dense controls** (four cells: SDR and LTMLE on each dense law, R = 6,000 each), read
   before G1 and G2:
-  - *fail* when any cell covers < 0.935 or its SE-ratio 99% interval lies wholly below 1;
-  - *red* when no cell fails but some cell's interval reaches below 0.93 (low band with nominal
-    coverage): a finite-sample red, routed to inconclusive for diagnosis, never to a finding;
+  - *fail* when any cell covers < 0.935 or its SE-ratio 99% interval lies wholly below the
+    band (upper end < 0.93);
+  - *red* when no cell fails but some cell's interval lies wholly below 1 or reaches below 0.93.
+    A red is diagnosed by the declared dense n = 8,000 rung: each red cell's deficit ratio from
+    2,000 to 8,000 is read by the trend rule (worst over red cells: not run > missing > plateau >
+    unclear > shrinking > gone). Plateau routes F5 major, unclear a non-major F5, shrinking or
+    gone continues to the main-law gates; not run routes to running the dense 8,000 rung;
   - a *high band* is noted, not a failure; otherwise *pass*.
-- **Trend:** for each failing G2 cell, deficit = max(1 - SE ratio, |bias| / sd) at each rung,
+  Reported per dense cell, not gated: bias / sd and the cross-fitted SE ratio.
+- **Trend:** for each failing G2 cell (hard: coverage < 0.935 or a low band) and each suspect
+  cell (soft), deficit = max(1 - SE ratio, |bias| / sd) at each rung,
   and the ratio deficit(n) / deficit(4n), from 8,000 to 32,000, or 32,000 to 128,000 once that
   rung is run. Its 95% interval comes from independent bootstraps of the two rungs (1,000 each,
   the cell's fits resampled). *Plateau*: median ratio <= 1.15 and upper end < 1.5. *Shrinking*:
@@ -174,9 +184,11 @@ tells a user about that row, whether or not its text lists the row.
   term gives about 4; the pilot's own pace from 2,000 to 32,000 (never cell, 0.32 to 0.115) is
   1.67 per 4x, which this rule reads *shrinking* or *unclear*, never plateau (error rates below).
   The worst reading over the failing cells (missing > plateau > unclear > shrinking > gone) is
-  the trend reading.
+  the trend reading. A plateau in a hard cell routes F5 major; a plateau only in soft cells routes
+  a non-major F5 (an SE ratio wholly below 1 at 32,000, inside the band, that does not fall).
 - **W, warning:** coverage among unflagged fits for every main-law cell with at least 500
-  unflagged fits; a cell whose unflagged coverage is <= 0.935 is an *unwarned short* cell. The flag
+  unflagged fits; a cell whose unflagged coverage is <= 0.935 at n = 2,000 and 8,000, or < 0.935
+  at 32,000 and above (G2's own boundary), is an *unwarned short* cell. The flag
   rate on each short n = 2,000 cell is reported.
 - **C, cross-fit control (reading):** the minimum cross-fitted coverage at n = 2,000 and 32,000
   on the main law, and on each dense law.
@@ -189,16 +201,23 @@ tells a user about that row, whether or not its text lists the row.
     routing closes A1 as a chance alarm;
   - shrinking the n = 32,000 intervals and SEs to 0.85 fails G2 and makes all six cells unwarned
     short; the same fits marked flagged clear them from W;
-  - shrinking both dense laws' cells to 0.85 reads G3 fail and routes F5 major; inflating them to
-    1.06 still passes (high band);
+  - shrinking both dense laws' cells to 0.85 reads G3 fail and routes F5 major (0.9 also fails);
+    inflating them to 1.06 still passes (high band); 0.97 reads red and, without the dense 8,000
+    rung, routes inconclusive; with a synthetic dense 8,000 rung, 0.96 at 2,000 and 0.955 at
+    8,000 reads plateau and routes F5 major, and 0.96 at 2,000 with 1.0 at 8,000 is not read
+    plateau and not routed major;
+  - shrinking n = 32,000 to 0.975 leaves coverage nominal, gives suspect cells and does not
+    close A1 through G2;
   - shifting the n = 2,000 SDR estimates by one SD (a bias; SE unchanged) fires G1 while G2 and
     G3 pass;
   - on that shifted set, n = 8,000 at 0.8 and 32,000 at 0.9 reads shrinking and routes "F5: slow"
     (the shrunk cells are unflagged); 0.9 at both reads plateau and routes F5 major;
   - each completeness break routes inconclusive: 32,000 missing, 2,000 missing, a dense law
     missing, 2,000 at half R, a duplicated 32,000 chunk, 8,000 seeds outside the stream;
-  - the routing function returns the declared outcome for 17 hand-built gate readings, one or
-    more per row of the table below.
+  - the routing function returns the declared outcome for 28 hand-built gate readings, one or
+    more per row of the table below (each dense-trend reading after a red; G1 no with and
+    without G2's coverage part and with an unwarned cell; suspect cells with and without a soft
+    plateau).
   A 0.95 shrink at n = 32,000 is reported, not gated (it flips G2 on the pilot).
 
 Error rates at the declared R (`a1_design.py`, `DESIGN TEST PASS` on the pilot): a calibrated
@@ -217,19 +236,38 @@ So a high SE of 1.04 usually reads high (noted, not failing), and a low 0.97 fai
 one time in seven at R = 4,000. A low-band failure alone (coverage nominal) does not route to a
 finding without the trend reading.
 
-G3 at R = 6,000, per dense cell (SE noise 0.05 as on the pilot's dense cells; 300 simulations):
+G3 at R = 6,000, per dense cell (SE noise 0.05 as on the pilot's dense cells; 300 simulations;
+`a1_design_rev5.log`):
 
 | true ratio | 0.94 | 0.96 | 0.97 | 1.00 | 1.03 | 1.05 |
 | --- | --- | --- | --- | --- | --- | --- |
-| fail | 1.00 | 0.99 | 0.78 | 0.00 | 0.00 | 0.00 |
-| red | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+| fail | 0.66 | 0.12 | 0.01 | 0.00 | 0.00 | 0.00 |
+| red | 0.34 | 0.87 | 0.77 | 0.00 | 0.00 | 0.00 |
 | high (passes) | 0.00 | 0.00 | 0.00 | 0.00 | 0.07 | 0.67 |
 
 The four cells pass together at a true ratio of 1 with probability 1.000 (independent, a lower
-bound). At R = 6,000 the interval is narrow enough that "wholly below 1" fires on most true ratios
-of 0.97 or less, so red is in practice reachable only through a heavy-tailed cell; a dense SE
-shortfall of 3% or more is read as a failure, which is the purpose of the control (on a dense law
-the influence-curve variance has no sparsity excuse).
+bound). Rev 4 failed every cell whose interval lay wholly below 1, so a benign 3% finite-sample
+shortfall on a dense law read as a major finding; the confirmation review called that too strict.
+Now only a shortfall wholly below 0.93 fails outright, and a smaller one goes to the dense 8,000
+rung.
+
+Dense-red diagnosis (`a1_design.py` section 6; all four dense cells at the 2,000 ratio, worst read
+over the red cells; 200 simulations):
+
+| 2,000 ratio, path to 8,000 | plateau | unclear | shrinking |
+| --- | --- | --- | --- |
+| 0.96, n^-1/2 (0.98) | 0.02 | 0.98 | 0.00 |
+| 0.96, 1/n (0.99) | 0.005 | 0.99 | 0.005 |
+| 0.96, flat (a defect) | 0.715 | 0.285 | 0.00 |
+| 0.97, n^-1/2 (0.985) | 0.035 | 0.965 | 0.00 |
+| 0.97, 1/n (0.9925) | 0.005 | 0.995 | 0.00 |
+| 0.97, flat (a defect) | 0.485 | 0.515 | 0.00 |
+
+Gated: a benign path reads plateau (a wrong F5 major) with probability <= 0.10 (at most 0.035).
+A 3-4% deficit sits close to the deficit's noise floor at 8,000, so a benign shortfall almost
+always reads unclear, which routes a non-major F5 for the findings review to judge, never a
+major. A true dense defect reads plateau (major) with probability 0.49-0.72 and otherwise
+unclear (F5), so it is never missed.
 
 Trend reading error rates (`a1_design.py` section 5; 200 simulations, 250 bootstrap draws per rung
 there against the reader's 1,000; scenarios built on the pilot's 32,000 deficits, never 0.115,
@@ -257,15 +295,22 @@ Read in order; the first row that applies decides.
 | refusals > 1% at a rung | inconclusive |
 | a declared rung missing, short, duplicated or outside its seed stream | inconclusive (complete the rung, then read) |
 | G3 fail | X164-F5 major: the horizon-5 reduction or its variance is wrong without sparsity |
-| G3 red | inconclusive: diagnose the dense control before any finding |
 | G3 missing | inconclusive |
-| G1 no | close A1 in coverage.md: the alarm was a 200-draw chance reading |
-| G2 passes, or coverage passes with no failing cell (high band only) | close A1 as finite-sample sparsity flagged by the warning, **unless** there are unwarned short cells: then finding X164-F5 (an under-covering interval without its warning; severity at the findings review) |
+| G3 red, dense 8,000 not run or missing | inconclusive: run the declared dense n = 8,000 rung and read again |
+| G3 red, dense trend plateau | X164-F5 major: a dense control's SE shortfall does not fall with n |
+| G3 red, dense trend unclear | X164-F5, severity at the findings review |
+| G3 red, dense trend shrinking or gone | continue with the rows below |
+| G1 no, G2's coverage part passes and no unwarned short cell | close A1 in coverage.md: the alarm was a 200-draw chance reading (otherwise continue below) |
+| G2 passes, or coverage passes with no failing cell (high band only), and no suspect cell | close A1 as finite-sample sparsity flagged by the warning, **unless** there are unwarned short cells: then finding X164-F5 (an under-covering interval without its warning; severity at the findings review) |
 | trend rung missing | inconclusive |
-| trend plateau | X164-F5 major: the deficit does not fall with n while the dense controls pass, a defect that scales with weight variance |
+| trend plateau in a hard cell | X164-F5 major: the deficit does not fall with n while the dense controls pass, a defect that scales with weight variance |
+| trend plateau in soft (suspect) cells only | X164-F5: an SE ratio wholly below 1 at 32,000 that does not fall with n (severity at the findings review) |
 | trend unclear, no 128,000 rung yet | run the declared conditional n = 128,000 rung and read again |
 | trend unclear after 128,000 | X164-F5, severity at the findings review |
 | trend shrinking or gone | close A1 as slow sparsity-driven calibration, **unless** there are unwarned short cells: then X164-F5 (severity at the findings review) |
+
+"Close A1: slow" is unreachable when an unflagged cell fails at 32,000, since that cell is also
+unwarned short; the route then reads "F5: slow ... and fits under-cover without their warning".
 
 Every X164-F5 outcome goes through the audit's findings review and the fix path (plan, review,
 targeted tests, docs-impact); C and the horizon 1 to 4 readings localise it.
@@ -277,4 +322,6 @@ at 8,000, 10 s at 32,000; each dense cell about 2 s (one estimand). Total about 
 3,000 x 4 + 4,000 x 10 + 2 x 6,000 x 2 = 85,000 core-seconds, 24 core-hours (the dense cells 6.7
 of them): two cloud runners on 4 cores, about 3 to 3.5 hours wall each (runner 1: n = 32,000;
 runner 2: n = 2,000, 8,000 and both dense laws). The conditional 128,000 rung, if routed, is about 2,000 x 45 s = 25 core-hours, one more
-runner. Cloud, Sonnet medium; no R phase.
+runner; the pilot's own pace routes there with probability 0.575 (trend table), so budget for it.
+The conditional dense 8,000 rungs, if G3 reads red, are about 2 x 6,000 x 3 to 7 s = 10 to 23 core-hours,
+one more runner. Cloud, Sonnet medium; no R phase.

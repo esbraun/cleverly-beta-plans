@@ -78,13 +78,15 @@ def pass_prob(r, ratio, k, sims=300):
 
 
 def g3_split(r, ratio, sims=300):
-    """G3 per dense cell: fail (coverage < floor or interval wholly below 1), red (low band with
-    nominal coverage), high (noted), pass. SE noise 0.05 as in the pilot's dense cells."""
+    """G3 per dense cell: fail (coverage < floor or interval wholly below the band, 0.93), red
+    (nominal coverage, interval wholly below 1 or reaching below 0.93; diagnosed by the dense
+    n = 8,000 rung), high (noted), pass. SE noise 0.05 as in the pilot's dense cells."""
     o = dict.fromkeys(("fail", "red", "high", "inside"), 0)
     for _ in range(sims):
         cov, lo, hi = band_outcome(r, ratio, 0.0, se_noise=0.05)
-        o["fail" if cov < COVER_FLOOR or hi < 1 else "red" if lo < SE_BAND[0]
-          else "high" if hi > SE_BAND[1] else "inside"] += 1
+        o["fail" if cov < COVER_FLOOR or hi < SE_BAND[0] else
+          "red" if hi < 1 or lo < SE_BAND[0] else
+          "high" if hi > SE_BAND[1] else "inside"] += 1
     return {q: v / sims for q, v in o.items()}
 
 
@@ -167,5 +169,42 @@ for name, cells in scen.items():
 ok &= reads["true plateau (flat)"]["plateau"] >= 0.90
 ok &= reads["n^-1/2 (deficit x2 per 4x)"]["plateau"] <= 0.05
 ok &= reads["pilot pace (x1.67 per 4x)"]["plateau"] <= 0.05
+
+
+# 6. A red dense control's diagnosis: its deficit ratio from n = 2,000 to the declared dense
+# n = 8,000 rung (R = 6,000 each), read by the same trend rule, worst over the red cells of the
+# 4 dense cells (plateau > unclear > shrinking > gone). Scenarios: all 4 cells at a true 2k
+# ratio q, and at 8k the shortfall halves (n^-1/2), quarters (1/n), or stays (a defect).
+def dense_trend(q2, q8, sims=200):
+    out = dict.fromkeys(("plateau", "unclear", "shrinking", "not red"), 0)
+    for _ in range(sims):
+        reads = []
+        for _c in range(DENSE_CELLS):
+            b2, cov, _ = boot_deficits(R_DENSE, q2)
+            z_hi = np.quantile(b2, 0.005)   # deficit >= 1 - hi: red when 1 - ratio_hi > 0
+            if not (z_hi > 0 and cov >= COVER_FLOOR):
+                continue
+            b8, _, _ = boot_deficits(R_DENSE, q8)
+            ratio = b2 / b8
+            med, lo, hi = np.quantile(ratio, [0.5, 0.025, 0.975])
+            reads.append("plateau" if med <= TREND_PLATEAU and hi < TREND_SHRINK else
+                         "shrinking" if med >= TREND_SHRINK and lo > TREND_PLATEAU else "unclear")
+        key = next((t for t in ("plateau", "unclear", "shrinking") if t in reads), "not red")
+        out[key] += 1
+    return {k: round(v / sims, 3) for k, v in out.items()}
+
+
+dreads = {}
+for q2 in (0.96, 0.97):
+    d = 1 - q2
+    for name, q8 in (("n^-1/2", 1 - d / 2), ("1/n", 1 - d / 4), ("defect (flat)", q2)):
+        dreads[(q2, name)] = dense_trend(q2, q8)
+        print(f"dense trend 2k ratio {q2}, 8k {name} ({q8:.4f}): {dreads[(q2, name)]}")
+# Declared limit: a benign n^-1/2 or 1/n shortfall reads plateau (a wrong F5 major) at <= 0.10;
+# unclear routes to a non-major F5 judged at the findings review. Power against a true defect
+# is reported, not gated.
+for q2 in (0.96, 0.97):
+    for name in ("n^-1/2", "1/n"):
+        ok &= dreads[(q2, name)]["plateau"] <= 0.10
 print("DESIGN TEST", "PASS" if ok else "FAIL")
 sys.exit(0 if ok else 1)
