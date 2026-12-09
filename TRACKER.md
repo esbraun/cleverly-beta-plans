@@ -151,7 +151,7 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 141 | X160 Targeting curves, external scores and exposure ranking (adversarial audit, wave 3) | approved 2026-12-06; scope `rows/X160/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 142 | X161 Learned and optimal treatment rules (adversarial audit, wave 4) | approved 2026-12-06; scope `rows/X161/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 143 | X162 Mediation (adversarial audit, wave 4) | approved 2026-12-06; scope `rows/X162/scope.md` | none | claim in wave order; read the plan, then promises.md |
-| 145 | X164 SDR and repeated outcomes (adversarial audit, wave 4) | approved 2026-12-06; scope `rows/X164/scope.md` | none | claim in wave order; read the plan, then promises.md |
+| 145 | X164 SDR and repeated outcomes (adversarial audit, wave 4) | claimed 2026-12-09 by thread "Deliver audit row X164"; auditing (C1 promises); scope `rows/X164/scope.md` | none | write promises.md, probes, findings, coverage.md |
 | 146 | X165 Learned regimens, separable effects, blip projections and the SNMM (adversarial audit, wave 4) | approved 2026-12-06; scope `rows/X165/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 147 | X166 Non-TMLE auxiliaries (adversarial audit, wave 5) | auditing (thread "Audit positivity, truncation and balance (X177)", claimed 2026-12-07); scope `rows/X166/scope.md` | none | promises.md, probes, findings, coverage |
 | 148 | X167 Deep LTMLE and the torch layer (adversarial audit, wave 5) | approved 2026-12-06; scope `rows/X167/scope.md` | none | claim in wave order; read the plan, then promises.md |
@@ -209,3 +209,4 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-12-07 02:3x: Fix-21 opened (row order 166) from X131 Part C P0: continuous-time hazards read follow-up past the last target; plan rev 1, thread "Fix continuous-time censoring fit window".
 - 2026-12-07 16:3x: Fix-21 is row order 166; Eric chose code first.
 - 2026-12-09 04:xx: plans PR backlog folded (27 PRs from 12-07) with the 12-07 hygiene fixes: X2, X5 and X6 closed (R comparators for X2 and X5 queued as items 82 and 83), closed rows dropped from the audit wave table, stale queue note and rank 19d list trimmed, X130 archive cite 48ba2db.
+- 2026-12-09 03:4x: X164 claimed by thread "Deliver audit row X164" (re-points the claim in #1484).
