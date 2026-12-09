@@ -1,70 +1,90 @@
 # X182-F13 fix plan: every clustered row declares the cluster sizes it measured
 
-Rev 1, 2026-12-09. Finding: [X182-F13](../../../../external-review/library-audit-2026-12-06/findings/X182-F13.md)
+Rev 2, 2026-12-09 (review 1 remediated: [review-1.md](review-1.md)). Finding: [X182-F13](../../../../external-review/library-audit-2026-12-06/findings/X182-F13.md)
 (major, label). Builds on #1099 (`claude/x182-f8-study`, T12 and `large_clusters`); branch from
 main once #1099 merges, else from that branch. Labels only: no study, threshold or seed moves.
 
 ## Rule
 
-A clustered fit reads a row only when its cluster sizes lie inside the sizes the row's licensing
-cells drew. Cluster-robust variance (sandwich over clusters, normal or t(J - 2) reference) is
-consistent as the largest cluster's share of the information vanishes; its finite-J accuracy
-depends on how unequal the clusters are, which every clustered study controlled by its law. So
-"a setup like the fit" needs both the cluster count (the dependence tier, unchanged) and the
-cluster sizes (new). Two numbers carry the sizes:
+A clustered fit reads a row only when its clusters are no more unequal than the clusters the
+row's licensing cells drew. Cluster-robust variance (sandwich over clusters, normal or t(J - 2)
+reference) is consistent as the largest cluster's share of the information vanishes; at finite J
+its accuracy depends on J (the dependence tier, unchanged) and on how unequal the clusters are,
+not on the raw row count, so equal clusters of 11 on a row measured at 10 stay covered (review 1,
+finding 1). The size condition is the imbalance, read two ways:
 
-- `largest`: rows in the largest positive-mass cluster;
-- `imbalance`: `largest` over the mean rows per positive-mass cluster (1.0 for equal sizes).
+- by rows: rows in the largest positive-mass cluster over the mean rows per positive-mass
+  cluster;
+- by weight: the largest cluster's positive weight mass over the mean mass per cluster (equal to
+  the row imbalance when the fit is unweighted; T10.cluster_average and
+  T-case-control.design-ii are weighted rows, review 1, finding 3).
 
-Imbalance, not #1099's share, is the second number because it is comparable across cluster
-counts: on the t tier a share of 1/3 measured at J = 10 must not license J = 39 (imbalance 13),
-while at J >= 40 share = imbalance / J, so a row's imbalance bound implies #1099's share bound at
-its smallest J. #1099's DOMINANT witness `(18,) + (2,)*39` has imbalance 7.5 against T12's
-measured 2.61 and still reads experimental.
+Both are 1.0 for equal, equally weighted clusters. A fit is covered when each of its two numbers,
+rounded to two decimals, is at most the row's declared number, which is the realised maximum
+rounded up to two decimals. The two-decimal reading keeps an equal-size fit with one row dropped
+in cleaning (18 / 17.99 = 1.0006) on its equal-size row; it widens no row by more than 0.005 of
+the mean.
+
+Imbalance, not #1099's share, is the statistic because it is comparable across cluster counts:
+on the t tier a share of 1/3 measured at J = 10 must not license J = 39 (imbalance 13), while at
+J >= 40 share = imbalance / J, so T12's imbalance bound implies #1099's share bound at J = 40.
+#1099's DOMINANT witness `(18,) + (2,)*39` has imbalance 7.5 against T12's 2.61 and still reads
+experimental. The measured largest cluster is not keyed; each row's limits text states it.
 
 ## Mechanism (`_support.py`, `_support_rows.py`)
 
 1. Replace `LARGE_CLUSTERS`, `MEASURED_CLUSTER_ROWS`, `MEASURED_CLUSTER_SHARE` and
-   `_large_clusters` with `_cluster_size(data) -> tuple[int, float] | None`: `None` without a
-   cluster column or with a replicate design; else `(largest, imbalance)` over clusters with
-   positive weight mass, each counted at its full row count (the same clusters
-   `_positive_mass_clusters` counts). Stratified designs read the whole data, not per stratum
-   (the interval is one sandwich over all clusters).
-2. `_with_dependence` (the one place all four key builders read dependence, `_support.py:638`)
-   adds the option `cluster_size=(largest, round(imbalance, 6))` whenever the tier is
-   `clustered` or `t`. Point, longitudinal, survival and policy keys all get it there; the
-   implementation confirms each caller (`:2074`, `:2457`, `:2557`, `:2635`) passes the data whose
-   clusters the interval reads.
-3. `cluster_size` joins `RANGE_OPTIONS`; `option_covered` holds when fit `largest <= row
-   largest` and fit `imbalance <= row imbalance`, each with `_RANGE_SLACK`. Because a range
-   option the fit holds and the row lacks fails `options_covered`, a clustered row that forgot to
-   declare limits matches no clustered fit: the condition is hard by construction, and a test
-   pins that every row with dependence `clustered` or `t` declares it.
-4. Rows declare limits through one table `CLUSTER_LIMITS: dict[str, tuple[int, float]]` in
-   `_support_rows.py`, keyed by row id, applied where row keys are built (variants made by
-   `rows_over` inherit their parent's entry unless listed). The value is the maximum over the
-   registered replicates of the row's licensing cells, rounded up at the sixth decimal.
-5. `range_reason` gains a sentence: "The fit's largest cluster holds {largest} rows, {imbalance}
-   times the mean; the nearest row's study measured at most {row largest} rows and {row
-   imbalance} times the mean." `differing_axis` already names a range option by name. Vocabulary:
-   `large_clusters` goes; `cluster_size` enters (`_summary/vocabulary.py`).
-6. T29.clustered drops `large_clusters` and declares `(20, 1.0)`; T12 declares `(18, 2.61...)`.
+   `_large_clusters` with `_cluster_imbalance(data) -> tuple[float, float] | None`: `None`
+   without a cluster column or with a replicate design; else `(by_rows, by_weight)` over the
+   clusters with positive weight mass (the clusters `_positive_mass_clusters` counts), each
+   rounded to two decimals. With baseline strata, take the maximum of each number over the whole
+   fit and each stratum, matching `fewest_clusters`, which reads each stratum because each
+   per-stratum estimate has its own sandwich.
+2. `_with_dependence` (`_support.py:638`) adds the option `cluster_size=(by_rows, by_weight)`
+   whenever the tier is `clustered` or `t`. Its four callers are `point_key`,
+   `longitudinal_key`, `structural_key` and `blip_key`; the implementation confirms each passes
+   the data whose clusters the interval reads.
+3. `cluster_size` joins `RANGE_OPTIONS`, and `option_covered` holds when each fit number is at
+   most the row's. Unlike `tilt_ratio` and `rr_delta`, it is required on both sides:
+   `options_covered` drops a row-only range option only for those two, so a clustered row that
+   holds `cluster_size` covers no fit key that lacks it (a builder that skipped
+   `_with_dependence`), and a row that lacks it covers no fit that holds it. `_named_axis`'s
+   matching skip for row-only range options gets the same exception.
+4. Rows declare limits in one table `CLUSTER_LIMITS: dict[str, tuple[float, float]]` in
+   `_support_rows.py`, keyed by exact row id with no inheritance from a parent (rows_over
+   variants such as T10.* and G26.clusters_20 / clusters_200 cite different cells), applied where
+   row keys are built.
+5. `range_reason` gains a sentence: "The fit's largest cluster is {by_rows} times the mean
+   cluster size ({by_weight} times the mean weight); the nearest row's study measured clusters up
+   to {row by_rows} times the mean ({row by_weight} by weight)." `axis_words` in
+   `_summary/vocabulary.py` maps `cluster_size` to "cluster sizes", so the plain reason reads
+   "differs on cluster sizes", not "estimator options (cluster_size)"; a test checks the plain
+   reason and that the decimals survive the reason regexes. The `large_clusters` vocabulary entry
+   goes.
+6. T29.clustered drops `large_clusters` and declares `(1.0, 1.0)`; T12 declares its realised
+   `(2.61.., 2.61..)` rounded up.
+7. Remove every `large_clusters` reference: `docs/technical-reference/inference.md:538`,
+   `method-evidence/clustered-in-sample-tmle.md:268`,
+   `method-evidence/missing-outcome-attributable-effects-tmle.md:281`, the T12 limits text
+   (`_support_rows.py:497,524`), `tests/unit/test_support_surfaces.py:44`,
+   `tests/unit/test_support_label.py:733`; then run `docs_impact` for the rest.
 
-## Limits (measured maxima over registered replicates)
+## Limits (realised maxima over registered replicates; by rows, by weight)
 
-| Row(s) | Licensing law | largest | imbalance |
+| Row(s) | Licensing cells' law | measured largest | imbalance |
 |---|---|---|---|
-| T10.unweighted, T10.cluster_average, T10.fold_evaluated, D04 | uniform 2..18, J = 200 (plus equal 10; equal 30 at J = 40 for the cluster-covariate cell) | 30 | ~2.08 |
+| T10.unweighted | `clustered_binary` equal 10; uniform 2..18 cells, J = 200 | 18 | ~2.08 |
+| T10.cluster_average, D04 | uniform 2..18, J = 200 (T10.cluster_average weighted 1/n_j: weight imbalance 1.0) | 18 | ~2.08 |
+| T10.fold_evaluated | `cluster_robust_fold_evaluated_cluster_covariate`, equal 30, J = 40 | 30 | 1.0 |
 | T11.in_sample, T11.stacked, T11.fold_evaluated, D05, G06 | equal 10 and uniform 2..18, J = 10/20/30 | 18 | 3.33 |
 | T12 | uniform 2..18, J = 40/60/100 | 18 | ~2.61 |
 | T37.clustered | equal 10, J = 200 | 10 | 1.0 |
 | T37.few_cluster | equal 34, J = 30 | 34 | 1.0 |
-| T42.clustered | 5 + Binomial(10, expit(1.5 z)), J ~ 200 | 15 | ~1.64 |
-| T42.clustered_equal_sizes | same cell (equal sizes by theory) | 15 | 1.0 |
+| T42.clustered, T42.clustered_equal_sizes | 5 + Binomial(10, expit(1.5 z)), J ~ 200 (both cite the unequal cell; unequal learned-rule fits also carry `unequal_clusters`, which keeps them off the equal-sizes row) | 15 | ~1.64 |
 | T29.clustered, C10.clustered | equal 20, J = 100 | 20 | 1.0 |
 | AI.known_clustered, AI.points_clustered | uniform 2..18, J = 200 | 18 | ~2.08 |
 | T49.clustered | equal 5, J = 800 | 5 | 1.0 |
-| T-case-control.design-ii | matched sets of 3 | 3 | 1.0 |
+| T-case-control.design-ii | matched sets of 3 (weighted: weight imbalance from its design weights) | 3 | 1.0 |
 | G05.cross_fitted | equal 40, J = 100 | 40 | 1.0 |
 | G05.in_sample | equal 25, J = 60 | 25 | 1.0 |
 | G07 | equal 40, J = 20/30 | 40 | 1.0 |
@@ -74,26 +94,32 @@ measured 2.61 and still reads experimental.
 | G34.clustered, G44.law_c | equal 10, J = 800 | 10 | 1.0 |
 | G42.clustered | equal 10, J = 200 | 10 | 1.0 |
 
-The implementation recomputes every "~" value from the study seeds (sizes are the first draw of
-each replicate) and writes the exact figure; where a row's cells mix laws, the table takes the
-maximum of each number separately (T10's 30 comes from its equal-30 cell, its 2.08 from the
-uniform cells). Each row's limits must be read from the cells the row's `evidence` cites, not
-from the study as a whole; the table above is the inventory to check, not the source.
+The table is the inventory to check, not the source: each row's limits come from the cells its
+`evidence` cites, recomputed through each study's own draw function (sizes are not always the
+first draw: T42 draws cluster effects first, and `clustered_longitudinal_laws` draws sizes from
+the child stream `[seed, 7, 0]`). Where a draw over every replicate is too slow for CI (T49 at
+J = 800 has equal sizes by construction), the test reads the law's size rule and checks it against
+the drawn data at replicate 0.
 
-A registered cell of the same study that measured a wider law and passes (G05 and G07
-`unequal40`, uniform 10..70) may join a row's licensing cells, widening its limits, only if every
-property gate of that cell passes in the committed artifact and the row's limits text says so.
-No new cell is run.
+A registered cell of the same study that measured a wider law may join a row's licensing cells,
+widening its limits, only if it is a gated cell (not a reported-only arm), it gates every kind
+the row licenses (G05.cross_fitted also licenses a band from `simultaneous_coverage`), it sits in
+the row's dependence tier, and every gate passes in the committed artifact. G07's `unequal40`
+cells run at J = 20/30, so they can widen only the `t`-tier G07 row, and only if their coverage
+gate passes (their design control reads cluster SE/SD 0.94 at J = 20). Adding a cell changes
+`row.cells` and the evidence pages, which the PR updates. No new cell is run.
 
 ## Equal-size rows (decision for Eric)
 
 About 20 rows measured equal sizes only (imbalance 1.0). Strictly, an unequal-size fit on them
 reads experimental, which narrows many user-visible labels (G26, G34, G42, G44, T29, C10, T37,
-T49, G16, G31, G05, G07 longitudinal and policy fits with unequal clusters). The alternative is a
+T49, G16, G31, G05, G07 longitudinal and policy fits with unequal clusters). The two-decimal
+reading keeps a fit with a few rows dropped in cleaning on its row. The alternative is a
 theory-backed tolerance (for example imbalance up to 2 on rows measured at J >= 100), which no
 cell measured. Recommendation: strict, by the project rule that a label rests on measurement;
 the wider passing cells above recover part of it, and a later study can widen the rest. Put to
-Eric on a decision card 2026-12-09; the implementation follows his choice.
+Eric on a decision card 2026-12-09; the implementation follows his choice and counts the
+affected support cases in the PR body.
 
 ## Out of scope (stated for the reviewer)
 
@@ -104,7 +130,12 @@ Eric on a decision card 2026-12-09; the implementation follows his choice.
   at J = 200 or 800 a fit at J = 40 with the same imbalance has a share five to twenty times the
   measured one. The plan review should judge whether that needs a `clusters` lower bound in the
   same option (cheap: a third number, fit J >= row smallest measured J); Rev 1 leaves it out
-  because it would demote every 40-199 cluster fit on the large-J rows.
+  because it would demote every 40-199 cluster fit on the large-J rows. Review 1 agreed; filed as
+  [X182-F14](../../../../external-review/library-audit-2026-12-06/findings/X182-F14.md) with the
+  second limit of max/mean below.
+- Max/mean does not bound the spread of sizes: a mix of 1s and 18s at imbalance 2.08 has a
+  coefficient of variation near 0.98 against 0.49 measured. Each row's limits text says the
+  measured spread; an effective-cluster-count key is X182-F14's.
 - Within-cluster correlation strength and cluster-level covariates: owned by each row's law
   text, not keyed.
 
@@ -115,19 +146,34 @@ Eric on a decision card 2026-12-09; the implementation follows his choice.
   monotonicity tests):
   - every row with dependence `clustered` or `t` has a `CLUSTER_LIMITS` entry, and no entry
     names a missing or unclustered row;
-  - for each entry, recompute the realised `largest` and `imbalance` from the licensing cells'
-    study modules and seeds, and require the declared limit to equal the realised maximum (not
-    exceed it: a limit above what was measured is a silent widening);
-  - witnesses on four representative rows (T10.unweighted stacked, T11.in_sample at J = 10,
-    T12, G42.clustered longitudinal): a fit at the limit reads the row `supported`; a fit one row
-    above `largest`, and one above `imbalance`, reads experimental with the range sentence;
+  - for each entry, recompute the realised maxima by rows and by weight through the licensing
+    cells' draw functions and seeds, and require the declared limit to equal the realised maximum
+    rounded up to two decimals (a limit above what was measured is a silent widening);
+  - every support case (`tests/studies/support_cases.py`) and one witness fit per key builder
+    (`point_key`, `longitudinal_key`, `structural_key`, `blip_key`) with dependence `clustered`
+    or `t` carries `cluster_size`;
+  - witnesses on four representative rows (T10.unweighted cross-fitted, T11.in_sample at J = 10,
+    T12, G42.clustered longitudinal): a fit at the limit reads the row `supported`; a fit just
+    above it by rows reads experimental with the range sentence and the plain words "cluster
+    sizes"; a weighted fit (T10.cluster_average) whose weight imbalance exceeds the limit while
+    its row imbalance does not reads experimental;
+  - equal clusters of 11 on G42.clustered and one row dropped from an equal-size fit both still
+    read the equal-size row;
   - the X182-F13 witnesses (cross-fitted `(2000,) + (10,)*199`; in-sample `(18,) + (2,)*9`)
     read experimental;
-  - mutation control: monkeypatch `_cluster_size` to return `None` and require the two witnesses
-    to read `supported` again, so the label change is this option's alone;
-  - `option_covered("cluster_size", ...)` doctest and unit cases at the slack edge.
+  - mutation control: monkeypatch `_cluster_imbalance` to return `None` and require the two
+    witnesses to read `supported` again, so the label change is this option's alone; a second
+    control strips `cluster_size` from a fit key and requires it to match no clustered row (the
+    both-sides rule);
+  - `option_covered("cluster_size", ...)` doctest and unit cases at the rounding edge;
+  - a stratified clustered fit takes the maximum over strata.
+- The recompute test imports study modules: it joins its tier in `tests/tiers.py` and stays
+  within `tests/ci-budget.json`.
 - Shared-test edits (pre-approved; note in the PR body): `test_support_rows.py`,
-  `test_support_label.py` and `test_support_surfaces.py` fixtures whose clustered fits change
-  key; any pinned key repr. No threshold or floor moves.
+  `test_support_label.py`, `test_support_surfaces.py`, and `tests/studies/support_cases.py`,
+  whose clustered cases draw sizes from each row's licensing law (not tuned to pass). No
+  threshold or floor moves.
 - Docs: `python -m tests.docs_impact --worktree`; reading-output "Read the support label" and the
-  affected rows' limits text name the cluster-size condition; release notes entry.
+  affected rows' limits text name the cluster-size condition and the measured largest cluster;
+  release notes entry. Run `pytest -q tests/unit/test_documentation_runtime.py -k <stem> -m slow`
+  for any tutorial with an unequal clustered fit.
