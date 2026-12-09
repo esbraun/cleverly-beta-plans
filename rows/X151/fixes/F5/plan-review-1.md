@@ -1166,3 +1166,101 @@ The cards can go to Eric.
   actually filed.
 - **D5 (minor, fixed in place).** The declaration now drops unmatched keys and reports the matched
   count, and the rule 4' 0.017 figure states its independence assumption and the Holm bound.
+
+## Design review of d4
+
+The pre-run design review of `d4/` (the fresh selection and validation run of 6b.5, with 6b.6),
+at plans `716f3c51` and cleverly-tmle `a8e33bfe`, against 6b.2, 6b.3, 6b.5, 6b.6 and 6b.8. No
+replicate of the `x151-f5-d4` stream was drawn. The review ran the 20 tests, `/tmp` smokes on the
+smoke stream (routing and phase A at 6 replicates a cell, all 60 cells, 0 errored fits, and
+`select --smoke` end to end), emulation probes on review-seed replicates, and the OC simulation
+(`probes/r52_oc.py`) with five readings of rule 3' (a).
+
+### Verdict
+
+Ready, after two amendments made in place before launch (`d4/declaration.md`, "Pre-launch
+amendments"; plan header, 6b.5 and 6b.7 item 1). Runners use `RUN=5bae430c623fc7603a253826cbde3374c2e3bf20`
+(pinned in `d4/runner-brief.md` by the following commit). `test_d4_select.py` has 23 tests, all
+passing.
+
+### R1: the correction is emulated
+
+- **The claim is true.** At `a8e33bfe`, `_range_scale`, `_mover_arms` and `_skew_reference` in
+  `inference/influence.py` return nothing once `reference_df` is set, so `interval_reference` on an
+  unclustered estimate with a capped `reference_df` gives an identity-scale t interval. 6b.7 item
+  1's "needs no change" was false.
+- **d4's construction is the right target**: variance times the multiplier; clustered fits (which
+  already ship identity intervals) take the cap through `reference_df`; unclustered fits take it
+  through the curve t on the shipped scale, whose floor of 5 never binds for a supported fit. The
+  literal variant is kept as report-only.
+- **Its MOVER branch was wrong (major, fixed).** `_mover_interval` forms its component limits with
+  the normal (`wald_ci`) whatever the components' reference, so the emulated MOVER difference was
+  the shipped z interval at every cap, stored with df_c = cap. Rule 1' would have read a t-based SE
+  ratio against z intervals on every unclustered contrast. `d4._mover_t` now combines the
+  components' own t-referenced range-logit limits with the library's `implied_correlation` and
+  `mover_ci`. On a review replicate of L0.02_noid the ATE reads (0.0923, 0.3207) at cap 9, (0.0986,
+  0.3154) at cap 14, and the shipped interval at cap 10^6. `test_emulate_keeps_shape_and_caps_df`
+  is the witness, with the library's MOVER as the mutation it kills.
+- **What the shipped code must do.** 6b.7 item 1 is amended. The library change keeps the
+  range-logit, MOVER and skew-widened shapes under the cap, and its MOVER reads each component's t
+  reference. It must reproduce `d4.emulate` on the run's stored fits before the registered study.
+
+### Rule 3' (a)
+
+- **The defect.** As declared, each control cell-estimand was read on its own 2000 fits. The plan's
+  quoted shares (0.993 / 0.986 / 0.974 at F = 15 / 20 / 25) and its OC are iid_equal100 and
+  ct_equal100 pooled per estimand (`r52_oc.py` line 124). iid_equal100's own ATT share on D3 is
+  0.9865 at F = 15, which is below 0.99, so the rule as written fails at its own point estimate.
+- **Readings simulated** with the OC's draws and seed. Each reading gives P(rule 6'), counting
+  review at the top of the grid:
+
+  | reading of 3' (a) | plug-in | calibrated | D3 − 0.005 |
+  | --- | --- | --- | --- |
+  | the OC's (two controls pooled per estimand) | 0.017 | 0 | 0.171 |
+  | as written (each of three cells alone) | 0.981 | 0 | 0.994 |
+  | three cells pooled equally | 0.063 | 0 | 0.286 |
+  | the ATT left out of 3' (a) | 0.032 | 0 | 0.162 |
+  | **law average (adopted)** | **0.012** | **0** | **0.168** |
+
+- **Decision: the law average.** Per estimand, the iid law's share (iid_equal100 and
+  iid_equal100_noid pooled, which is one law with and without the id; c_lab does not read the id)
+  and ct_equal100's share are averaged with equal weight against 0.99.
+- **Why it is statistically sound.** 3' (a) asks whether F is too high for well-supported laws.
+  That is a property of each law, not of a cell. Pooling the same law's cells is the efficient
+  estimate of its share. Equal law weights stop the third control from tilting the reading toward
+  the iid law, which pooling the three cells equally would do.
+- **Why it is a consistency fix, not tuning.** It restores the reading the plan's numbers and OC
+  were computed under. The plan's figures predate d4 and were not chosen from the d4 stream. The
+  bar, the controls and the grid are unchanged, and no D4 replicate exists. Leaving the ATT out
+  would drop a declared estimand, and pooling three cells equally would weight the iid law twice,
+  so both were rejected.
+- **The probability of a rule 6' outcome under the amended rule** is 0.012 under the plug-in, 0
+  calibrated and 0.168 under D3 − 0.005.
+- **Implementation.** `d4cells.LAWS_3A` and `d4_select.rule3` implement it, and the per-cell shares
+  are printed. `test_rule3a_law_average` checks it, with the per-cell reading and equal-cell pooling
+  as mutations.
+
+### Checks that passed
+
+- Laws and truths: D3's laws and quadrature truths. The weighted truths equal the unweighted ones
+  because the weights are independent of (W, Y^a).
+- Seeds: `x151-f5-d4` is distinct from D3's stream, the smoke's and the selection bootstrap's, and
+  the run guard refuses a smoke on the run's stream.
+- The stored per-fit fields (c_lab, c_fac, `lo_b*` / `hi_b*` for b = 0-4, df_c, cap, t_c_fac,
+  `const_cl`) suffice for every (b, F) without a refit.
+- The rules in `d4_select.py` match the probes: the twin statistic, Holm's convention, the rule 2'
+  merge and the near-floor bar.
+- Each control can show its target failure, and each check has fits to read at the declared sizes.
+- The runner brief is mechanical: foreground keepalive polling, checkpoint resume keyed on the
+  commit, pushes per shard, scratch cleanup, and no reading of units by the runner.
+
+### Findings
+
+- **E1 (major, fixed in place).** The emulated MOVER ignored the df cap (above).
+- **E2 (major, amended before launch).** Rule 3' (a) as declared was not the rule the plan's OC
+  described. It is amended to the law average (above).
+- **E3 (minor, fixed in place).** 6b.7 item 1's claim that `interval_reference` needs no change is
+  replaced with the requirement above. 6b.5's grid bullet now attributes the quoted shares to the
+  pooled reading and gives the per-cell shares, and "What runs first" notes the emulation.
+- **E4 (minor, fixed in place).** The declaration's open point, the runner brief's row-thread
+  bullet and smoke.md are updated for the amendments.
