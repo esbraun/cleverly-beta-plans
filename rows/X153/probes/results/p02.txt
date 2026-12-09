@@ -1,0 +1,31 @@
+ordinary TMLE 1.0743655422458847 0.0986156202081285 (truth 1.0)
+{'strategy': 'greedy'} psi 1.0338 se refused deterministic True fits 176 planned PlannedFits(fits=176, candidate fits=176, exact) wall 0.6s
+   selected 0 path ((), ('W4',), ('W4', 'W3'), ('W4', 'W3', 'W1'), ('W4', 'W3', 'W1', 'W2')) counts (21, 21, 14, 21, 14, 14) (11, 11, 11, 11, 11, 11) (21, 21, 14, 21, 14, 14) target_names ('ate',) stopped_at None
+   summary: ['Criterion:   cross-validated squared    Search work:    105 candidate fits, 66']
+{'strategy': 'ordered'} psi 1.0338 se refused deterministic True fits 80 planned PlannedFits(fits=144, candidate fits=144, exact) wall 0.6s
+   selected 0 path ((), ('W2',), ('W2', 'W1'), ('W2', 'W1', 'W3'), ('W2', 'W1', 'W3', 'W4')) counts (7, 8, 8, 8, 8, 8) (9, 9, 9, 9, 9, 9) (11, 12, 12, 12, 12, 12) target_names ('ate',) stopped_at None
+   summary: ['             treatment                  Search work:     47 candidate fits, 54']
+{'strategy': 'ordered', 'preorder': 'partial_correlation'} psi 1.0338 se refused deterministic True fits 80 planned PlannedFits(fits=80, candidate fits=80, exact) wall 0.3s
+   selected 0 path ((), ('W1',), ('W1', 'W4'), ('W1', 'W4', 'W3'), ('W1', 'W4', 'W3', 'W2')) counts (9, 7, 8, 9, 8, 8) (5, 5, 5, 5, 5, 5) (9, 7, 8, 9, 8, 8) target_names ('ate',) stopped_at None
+   summary: ['             the outcome residual       Search work:     49 candidate fits, 30']
+{'strategy': 'discrete', 'candidates': (('W1',), ('W1', 'W3'), ('W1', 'W2', 'W3', 'W4'))} psi 1.0334 se refused deterministic True fits 64 planned PlannedFits(fits=64, candidate fits=64, exact) wall 0.2s
+   selected 0 path (('W1',), ('W1', 'W3'), ('W1', 'W2', 'W3', 'W4')) counts (3, 3, 3, 3, 3, 3) (3, 3, 3, 3, 3, 3) (3, 3, 3, 3, 3, 3) target_names ('ate',) stopped_at None
+   summary: ['Criterion:   cross-validated squared    Search work:     18 candidate fits, 18']
+{'strategy': 'lasso'} psi 1.0723 se refused deterministic True fits 16 planned PlannedFits(fits=16, candidate fits=16, exact) wall 4.0s
+   selected 7 path ((), ('W2',), ('W2',), ('W2',), ('W2',), ('W2',), ('W2',), ('W2',), ('W2',), ('W2',), ('W2',), ('W2',), ('W2',), ('W2',), ('W2',), ('W1', 'W2'), ('W1', 'W2'), ('W1', 'W2'), ('W1', 'W2'), ('W1', 'W2'), counts (287, 194, 195, 195, 195, 289) (101, 101, 101, 101, 101, 101) (287, 194, 195, 195, 195, 289) target_names ('ate',) stopped_at None
+   summary: ['             error, penalized for       Search work:  1355 candidate fits, 606']
+{'strategy': 'derivative'} psi 1.0537 se 0.0962 deterministic True fits 1 planned PlannedFits(fits=1, candidate fits=1, exact) wall 0.5s
+   summary: []
+{'strategy': 'oat'} psi 1.0347 se refused deterministic True fits 3 planned PlannedFits(fits=3, candidate fits=3, exact) wall 0.0s
+   summary: []
+{'strategy': 'greedy', 'patience': 1} psi 1.0338 se refused deterministic True fits 80 planned PlannedFits(fits=at most 176, candidate fits=176, upper bound) wall 0.3s
+   selected 0 path ((), ('W4',)) counts (9, 9, 5, 9, 5, 5) (5, 5, 5, 5, 5, 5) (9, 9, 5, 9, 5, 5) target_names ('ate',) stopped_at 1
+   summary: ['Criterion:   cross-validated squared    Search work:     42 candidate fits, 30']
+
+== targets at the default selection_estimand (greedy)
+ATE  ['ate'] selection estimand ate ('ate',)
+RiskRatio  ['rr'] selection estimand rr ('rr',)
+OddsRatio  ['or'] selection estimand or ('or',)
+CounterfactualMean None ['ey[0]', 'ey[1]'] selection estimand ey ('ey[0]', 'ey[1]')
+CounterfactualMean 1 ['ey1'] selection estimand ey1 ('ey1',)
+CounterfactualMean 0 ['ey0'] selection estimand ey0 ('ey0',)

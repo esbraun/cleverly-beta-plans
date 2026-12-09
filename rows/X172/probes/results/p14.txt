@@ -1,4 +1,0 @@
-cf=False W1 exact   mean=3.331e-15 z=8.02685888253454 p=1e-15 verdict=descriptive passed=None
-cf=False 2*W1-W3    mean=8.438e-15 z=8.02685888253454 p=1e-15 verdict=descriptive passed=None
-cf=True W1 exact   mean=4.015e-06 z=1.2264976591281704 p=0.22001145568237568 verdict=descriptive passed=None
-cf=True 2*W1-W3    mean=8.727e-06 z=1.233870599732547 p=0.21725112651242065 verdict=descriptive passed=None

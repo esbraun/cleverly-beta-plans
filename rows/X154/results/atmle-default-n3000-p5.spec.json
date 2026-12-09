@@ -1,0 +1,1 @@
+{"cell_id": "X154-atmle-default-n3000-p5", "route": "../../rows/X154/probes/routes_x154.py:atmle", "data": {"family": "point", "n": 3000, "p": 5, "outcome": "continuous", "categorical": "codes"}, "learner": "default", "repeats": 0, "route_options": {}, "wall_budget_s": 3600}
