@@ -6,7 +6,26 @@
   "build": 3.531116247177124,
   "plan": 3.8207974433898926
  },
- "fits": [],
+ "fits": [
+  {
+   "stage": "fit0",
+   "cold": true,
+   "wall": 757.0543079376221,
+   "cpu_self": 750.718298633,
+   "learner_seconds_sum": 28.178843701991354,
+   "learner_seconds_union": 28.17884111404419,
+   "calls": 1800,
+   "fit_calls": 400,
+   "fit_rows": 65032155,
+   "fit_seconds": 24.816784881993954,
+   "predict_calls": 0,
+   "predict_rows": 0,
+   "predict_seconds": 0,
+   "predict_proba_calls": 1400,
+   "predict_proba_rows": 42000000,
+   "predict_proba_seconds": 3.362058819997401
+  }
+ ],
  "worker_env": {
   "thread_env": {
    "OMP_NUM_THREADS": "1",
@@ -176,5 +195,13 @@
  "frame_bytes": 183000132,
  "design_bytes": 242400000,
  "rss_after_data": 440455168,
- "stage_in_progress": "plan"
+ "planned": {
+  "total_fits": 400,
+  "total_candidate_fits": 400,
+  "exact": true,
+  "min_fits": 400,
+  "folds": "realized",
+  "text": "PlannedFits(fits=400, candidate fits=400, exact)"
+ },
+ "stage_in_progress": "fit0"
 }
