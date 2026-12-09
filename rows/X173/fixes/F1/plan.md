@@ -1,39 +1,115 @@
-# X173-F1 fix plan (stub, plan phase)
+# X173-F1 fix plan
 
 Finding: [X173-F1](../../../../external-review/library-audit-2026-12-06/findings/X173-F1.md).
-Pinned cleverly-tmle `828bb2c7`. Status: stub written in the X173 plan phase; the implementation
-phase writes the full plan and puts it through an Opus-medium plan review before any code.
+F2, the band fields that nothing validates, folds into the same change. Written against tmle main `78e72bda`
+in the implementation phase. Status: under Opus-medium plan review.
 
 ## Problem
 
-`refute()` licenses rung `L2` (a pass or fail) for `simulated_outcome`, `dummy_outcome` and
-`plasmode` whenever the draw count reaches the caller's `EquivalenceBands.minimum_draws`
-(`refute.py:4745-4766`). The registry rows those tests resolve against carry no replicate or band
-scope, so a user's `minimum_draws=10` or loose bands produce a verdict the docs say is not given.
-`reassignment` already scopes its row by 400 draws and the default bands
-(`_reassignment_test.py:361-390`), which is the pattern to follow.
+`refute()` gives `simulated_outcome`, `dummy_outcome` and `plasmode` rung `L2` (a pass or fail) once the
+draw count reaches the caller's `EquivalenceBands.minimum_draws` (`refute.py:4745`). This happens under
+any bands. The registry rows they resolve against carry no replicate or band scope. As a result:
 
-## Candidate fix (to be settled in the full plan; findings review 1 item 2)
+- `minimum_draws=10` makes a fail certain.
+- Loose bands make a pass certain.
 
-Option A (recommended): fix the verdict threshold at `DEFAULT_BAND_REPLICATES` (400) whatever
-`minimum_draws` says. `minimum_draws` may only raise it (refuse values below 400), or the field is
-removed. User bands stay allowed, with the report printing them and the docs saying the
-roughly-one-in-fifteen false-fail rate holds only for the default bands (bias 0.20, se_ratio
-(0.85, 1.15), coverage (0.88, 0.99)). A rule of "no looser than the defaults" does not work: it
-still allows stricter bands, which at 400 draws give certain fails (bias 0.05 against a bias
-interval half-width of about 0.098).
+The guide's promises are "fewer [than 400] print the numbers with no pass or fail" and the
+one-in-fifteen false-fail rate. Both hold only at 400 or more draws on the default bands.
 
-Option B: refuse any non-default bands for the generated tests, as `_refuse_generated_rule`'s
-docstring already claims (`refute.py:2105-2111`); this changes UG refutation.md l. 215-216.
+`reassignment` gets this right. It withholds the verdict below the bands' minimum (default 400)
+and off the pilot bands (`_reassignment_test.py:361-390`). Its registry scope is
+`replicates={400}`.
 
-Either option fixes the guard so that its docstring and its check agree. X173-F2 (no validation
-of band fields) folds into the same PR.
+## Decision: one verdict rule for all four tests, and `minimum_draws` removed
 
-## Witnesses
+The chosen option is the one the stub left open. It replaces both stub options A and B, and
+mirrors `reassignment`.
 
-- The p06 cases (`min10-*`, `wide-min10-sim`, `min2-10-sim`) give no verdict.
-- A 400-draw default-band run still gives one (existing tests).
-- Stricter-band witness: under option A, the report states the bands used and the docs line on
-  the false-fail rate names the default bands; under option B, stricter bands are refused.
-- Mutation control: removing the replicate scope makes the p06 witnesses fail.
-- No study rerun: the change withholds verdicts and moves no registered number.
+1. **Remove `EquivalenceBands.minimum_draws`.** CLAUDE.md keeps no compatibility. The field
+   only ever let a caller move the calibration point of the shipped bands, and no calibration
+   backs that move. The calibrated minimum becomes the constant `DEFAULT_BAND_REPLICATES` (400,
+   `_readings.py:39`).
+2. **A verdict needs both the default bands and at least 400 draws.** In the generated-outcome
+   branch (`refute.py:4745`), `calibrated` becomes `len(values) >= DEFAULT_BAND_REPLICATES and
+   _calibrated_bands(bands)`. `_calibrated_bands` is a new helper in `_readings.py`. It returns
+   true when `(bias, se_ratio, coverage)` equal those of `EquivalenceBands()`, and
+   `_reassignment_test.py` uses the same helper in place of its `pilot_bands` comparison
+   (`PILOT_BANDS` is `EquivalenceBands()`).
+   - User bands still compute and print their readings, with the user's band in each
+     `detail`. They then carry no verdict, at rung `L1`, with the sentence "These bands differ
+     from the calibrated ones (bias 0.20, standard-error ratio 0.85 to 1.15, coverage 0.88 to
+     0.99), so the readings state no verdict."
+   - Why not "bands no looser than the defaults": at 400 draws, stricter bands give
+     near-certain fails. For example, bias 0.05 against an interval half-width of about 0.098.
+   - Why not refuse non-default bands: the guide documents `outcome_bands=` as a way to read
+     the numbers against other bands. A descriptive reading keeps that use and makes no claim.
+   - Draws at 400 or more stay licensed for the generated tests, as today and as the guide says
+     ("a pass or fail at 400 draws or more"). `reassignment` keeps its registry scope of exactly
+     400. F4 documents that.
+3. **`_reassignment_test.py`.** `calibrated` reads `DEFAULT_BAND_REPLICATES`, and the
+   `why` text names 400 from that constant. `_reassignment.py:1200` loses its
+   `bands.minimum_draws` mention.
+4. **The guard says what it checks.** The `_refuse_generated_rule` docstring
+   (`refute.py:2105-2111`) changes to "Refuse a subclass of EquivalenceBands; other band values
+   are read with no verdict." Its message stays the same.
+5. **F2, validation of band fields.** `EquivalenceBands.__post_init__` rejects bad values with
+   `ValueError`, before any refit:
+   - `bias` that is not a finite real number greater than 0;
+   - `se_ratio` or `coverage` that is not a 2-tuple of finite reals with low < high;
+   - `se_ratio` low ≤ 0;
+   - `coverage` outside [0, 1].
+
+   The rules accept `int`, `float` and numpy reals, and reject `bool` and `str`. This turns the
+   `coverage="ab"` TypeError that F2 saw after 400 refits into an up-front error.
+
+## Callers to update (no compatibility shims)
+
+- Tests that used `EquivalenceBands(minimum_draws=10)` to reach the verdict path cheaply will
+  instead monkeypatch the threshold constant in the module that reads it. That module is
+  `refute.py` for the generated tests and `_reassignment_test.py` for reassignment, so both
+  import `DEFAULT_BAND_REPLICATES` by name. The affected tests are:
+  - `test_generated_outcome_refutation.py:967`
+  - `summary_fixtures/checks.py:191`
+  - `test_reassignment.py:867`, the `verdicts` fixture, which already patches registry rows to
+    R = 10
+- `tutorial_semantics/discharge_to_readmission.py:500` asserts `DEFAULT_BAND_REPLICATES == 400`.
+- `tests/studies/learner_assessment_reassignment.py:760` changes to `bands = BANDS`.
+  - This edit is result-neutral. Below 400 draws, the reassignment registry scope
+    (`replicates={400}`) already leaves every reading unlicensed. The `why` is "no calibration
+    covers this fit" both before and after, and no number moves.
+  - It is declared in `tests/canonical/provenance-revisions.md`.
+- Docs:
+  - UG `refutation.md` l. 215-217 says other bands print their numbers with no pass or fail.
+  - TR `validation-methods.md` l. 5359 changes to "the calibrated minimum is the same 400, and
+    only the default bands carry a verdict".
+  - The `EquivalenceBands` docstring is updated.
+
+## Witnesses and controls
+
+- **p06 cases.** `min10-*` and `min2-10-sim` now fail at construction, because the field is
+  gone. A replacement witness covers the 10-draw case: a 10-draw default-band run gives `L1`
+  with no verdict.
+- **Loose and strict bands.** Each case runs at 400 draws with `band_readings` monkeypatched
+  to inside or outside, so no 400 refits run. The bands are `EquivalenceBands(bias=50,
+  se_ratio=(0.01, 100), coverage=(0, 1))` (loose) and `EquivalenceBands(bias=0.05)` (strict).
+  Each gives `passed is None` and rung `L1`, has the bands sentence, and prints the user's band
+  in `detail`. This covers all three generated tests.
+- **Positive control.** Default bands at 400 draws, with the same monkeypatch, give `L2` and a
+  verdict. The test patches the threshold to 10, so it stays cheap. A second test asserts the
+  unpatched constant is 400.
+- **Mutation control.** Drop the `_calibrated_bands` term, or go back to reading a
+  caller-supplied threshold, and the loose-band witness passes (it should fail). Run once by
+  hand and record the result in the PR body.
+- **Reassignment.** Existing tests keep their meaning. A new case gives off-default bands at
+  the patched threshold no verdict, which is the existing pilot-band path now going through
+  the shared helper.
+- **F2.** One parametrised test covers each bad field value: `"ab"`, `(1,)`, `(0.9, nan)`,
+  `True`, `-1`, `(0, 1.2)` for coverage, and `(0, 1)` for se_ratio. The default
+  `EquivalenceBands()` and one valid custom set still construct.
+
+## No study rerun
+
+The change withholds verdicts and moves no registered number:
+
+- Registered studies run at 400 draws on the default bands.
+- The reassignment study line is result-neutral, as above.
