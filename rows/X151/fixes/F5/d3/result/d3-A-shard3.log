@@ -1,0 +1,13 @@
+12:23:09 phase A shard 3/4: 113 units, jobs 4, key 9c733212db_a8e33bfe54, {'plans_commit': '9c733212db63bcc9aaf71992b59404b010375ec0', 'plans_dirty': False, 'cleverly_commit': 'a8e33bfe54560aaab0459c1cd89ac5bfeda4e109', 'cleverly_dirty': False, 'cleverly_path': '/tmp/x151-d3/wt/src/cleverly/__init__.py', 'python': '3.13.14', 'numpy': '2.5.5', 'pandas': '3.1.2', 'scipy': '1.18.1', 'sklearn': '1.9.1', 'nproc': 4, 'seed_name': 'x151-f5-d3', 'study': 'X151-F5 D3'}
+12:34:45 1/113 BOOTcf_L0.02_id 350-375 cpu/rep 27.594s errors 0
+12:34:56 2/113 BOOTcf_L0.02_id 250-275 cpu/rep 27.999s errors 0
+12:35:01 3/113 BOOTcf_L0.02_id 150-175 cpu/rep 28.233s errors 0
+12:35:06 4/113 BOOTcf_L0.02_id 50-75 cpu/rep 28.436s errors 0
+12:45:32 5/113 BOOTcf_L0.02_id 450-475 cpu/rep 25.581s errors 0
+12:45:36 6/113 BOOTcf_L0.02_noid 150-175 cpu/rep 24.942s errors 0
+12:45:36 7/113 BOOTcf_L0.02_noid 50-75 cpu/rep 25.136s errors 0
+12:45:56 8/113 BOOTcf_L0.02_id 550-575 cpu/rep 26.135s errors 0
+12:57:08 9/113 BOOTcf_L0.02_noid 250-275 cpu/rep 27.554s errors 0
+12:57:13 10/113 BOOTcf_L0.02_noid 350-375 cpu/rep 27.618s errors 0
+12:57:14 11/113 BOOTcf_L0.02_noid 450-475 cpu/rep 27.649s errors 0
+12:57:44 12/113 BOOTcf_L0.02_noid 550-575 cpu/rep 28.043s errors 0
