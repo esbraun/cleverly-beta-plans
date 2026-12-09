@@ -58,3 +58,5 @@ One dated entry per step, newest last.
   Studies moved: none. Next phase: implementation.
 - 2026-12-09: implementation phase: tmle #1106 (X165-F6 + F15) opened; p19 reference_df 21/21 pass; p16 refusal table 424/453 tied, reverse check pass, filed X182-F16 and X182-F17.
 - 2026-12-09: strict-p03 kinds_of found already on main (#1074); tmle #1107 (F16 doc fix, F17 coded errors) opened.
+- 2026-12-09 18:2x: F10 merged (cleverly-tmle #1105, 78e72bda), CI 33/33 green; opened ahead of #1093
+  on the coordinator's call (no conflict). Fix-table entry removed. Done.
