@@ -238,10 +238,16 @@ check.
    `fit` arguments, so the preflight runs twice (once in the plan step, once in the fit), rather
    than reusing the fit's prepared data. It keeps every engine's fit code untouched; the cost is
    inside the plan-step bound (item 7).
-2. **One width range per role.** Longitudinal and survival engines report their narrowest and
-   widest design per role, as planned; engines with one design report it as both ends.
-3. **Nominal inner sizes.** Where the inner folds are not drawn in the plan step, rows are
-   `y.size x (V-1)/V` per inner fit, as planned; no engine draws them for the plan.
+2. **One width range per fit, not per role.** No engine passes `widths` by role. Every role is
+   priced over the fit's one range: from its narrowest design (the mechanism covariates, or the
+   earliest history) to its widest (the outcome design with the treatment and any mediators, or
+   the last history with the current node), with the point at the mean width. Acceptable
+   because the low and high ends still cover each role's own width; the point can sit above a
+   narrow role's cost and below a wide one's.
+3. **Nominal inner sizes.** Inner fits are always priced at `rows x (V-1)/V` with V the
+   effective (capped) inner fold count, also where the plan step draws folds (a Super Learner
+   nested in a library): the realized fold sizes are not read for the price. Fold sizes differ
+   by at most one row from nominal, so the price does not move.
 4. **A screened learner is priced at the full design width**, not its screen's columns: the
    screen's columns are known only after it is fitted. This overstates, never understates.
 5. **`UnitGroupedLogisticCV` is priced as the lasso classifier** it wraps, rather than left
@@ -259,8 +265,14 @@ check.
 8. **The stated wall time spans the CPU range.** The plan's "at best core-hours / cores, at
    worst core-hours" was implemented first at the point estimate. The point witness (p04) used
    1.11x the point CPU on one thread (inside 1.5x) and so ran 12% past a wall bound ending at
-   the point, which ignores the model's own error. The warning now states the wall time from
-   the CPU range's low end with every usable core busy to its high end on one thread, and the
-   witness wall check reads that bound. The CPU check (within 1.5x of the point) is unchanged.
+   the point: an upper end the model never supported, since it ignores the model's own error.
+   The warning now states the wall time from the CPU range's low end, spread member by member
+   over the cores each learner may use, to its high end on one thread. `SPREAD`, the 1.5x CPU
+   check and the firing rule (the point's best-case wall over 1 h) are unchanged. p04 computed
+   its `wall_pass` by the old rule while it ran; p07 (`probes/p07_wall_reread.py`) re-plans
+   each witness without fitting and judges p04's measured wall seconds by the new bound, and
+   that is the wall verdict recorded. On one thread the upper end is implied by the CPU check,
+   so the point witness's wall check adds only its lower end; the LTMLE (`threads_per_fit=4`)
+   and survival (`n_jobs=4`) witnesses test the threaded spread.
 9. **Dose-response case at R1** uses `density_bins=10`: the default bins need 4.7 GiB, above
    the fixed 4 GiB budget (X95). The cost statement does not depend on the bins.
