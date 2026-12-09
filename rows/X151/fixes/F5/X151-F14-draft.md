@@ -20,7 +20,8 @@ id is free on every branch as of this date.
 - Observed (`rows/X151/fixes/F5/probes/uncl_att.py`, cleverly-tmle `cd198b3d`, 2026-12-09; D2's
   `iid_mix6` law, n = 2,000, binary outcome, D2's `LogisticRegression(C=1)` learners, default
   cross-fitted TMLE, no `id`, the library's shown interval; R = 2,000, 8.2 CPU-minutes; output
-  `probes/out/uncl_att.txt`, per-replicate rows `probes/out/uncl_att.csv.gz`):
+  `probes/out/uncl_att.txt`; the per-replicate rows are not committed (`*.gz` is ignored) and the
+  repro regenerates them):
 
   | estimand | coverage (exact 99%) | SE ratio (99% bootstrap) | bias | label, row |
   | --- | --- | --- | --- | --- |
