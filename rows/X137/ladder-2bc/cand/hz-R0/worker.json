@@ -1,10 +1,11 @@
 {
- "status": "running",
+ "status": "completed",
  "stages": {
   "import": 3.4103469848632812,
   "data": 0.8960833549499512,
   "build": 0.7392668724060059,
-  "plan": 1.0877985954284668
+  "plan": 1.0877985954284668,
+  "report": 0.2587318420410156
  },
  "fits": [
   {
@@ -24,6 +25,60 @@
    "predict_proba_calls": 1400,
    "predict_proba_rows": 14000000,
    "predict_proba_seconds": 1.084983742999384
+  },
+  {
+   "stage": "fit1",
+   "cold": false,
+   "wall": 149.85986995697021,
+   "cpu_self": 148.88582461599998,
+   "learner_seconds_sum": 9.06580016000089,
+   "learner_seconds_union": 9.065800905227661,
+   "calls": 1800,
+   "fit_calls": 400,
+   "fit_rows": 21670722,
+   "fit_seconds": 8.048096613999633,
+   "predict_calls": 0,
+   "predict_rows": 0,
+   "predict_seconds": 0,
+   "predict_proba_calls": 1400,
+   "predict_proba_rows": 14000000,
+   "predict_proba_seconds": 1.0177035460012576
+  },
+  {
+   "stage": "fit2",
+   "cold": false,
+   "wall": 150.98059272766113,
+   "cpu_self": 150.18142894500005,
+   "learner_seconds_sum": 8.866099722000627,
+   "learner_seconds_union": 8.866099834442139,
+   "calls": 1800,
+   "fit_calls": 400,
+   "fit_rows": 21670722,
+   "fit_seconds": 7.854395026998873,
+   "predict_calls": 0,
+   "predict_rows": 0,
+   "predict_seconds": 0,
+   "predict_proba_calls": 1400,
+   "predict_proba_rows": 14000000,
+   "predict_proba_seconds": 1.0117046950017539
+  },
+  {
+   "stage": "fit3",
+   "cold": false,
+   "wall": 152.92358779907227,
+   "cpu_self": 151.72270351699996,
+   "learner_seconds_sum": 9.036133965001454,
+   "learner_seconds_union": 9.03612470626831,
+   "calls": 1800,
+   "fit_calls": 400,
+   "fit_rows": 21670722,
+   "fit_seconds": 8.063310304004972,
+   "predict_calls": 0,
+   "predict_rows": 0,
+   "predict_seconds": 0,
+   "predict_proba_calls": 1400,
+   "predict_proba_rows": 14000000,
+   "predict_proba_seconds": 0.9728236609964824
   }
  ],
  "worker_env": {
@@ -203,5 +258,64 @@
   "folds": "realized",
   "text": "PlannedFits(fits=400, candidate fits=400, exact)"
  },
- "stage_in_progress": "fit0"
+ "estimates": [
+  {
+   "estimand": "ate_regimen[arm1 vs arm0 @ t=5]",
+   "psi": -0.0601328163,
+   "support": "experimental",
+   "support_reason": "No registered study covers this configuration. Nearest row: G32.survival (point-survival-curve-crossfit), differing on treatment.",
+   "support_evidence": "",
+   "std_err": 0.0025443183,
+   "ci_lower": -0.0651201783,
+   "ci_upper": -0.0551462637,
+   "p_value": 0.0,
+   "scale": "difference",
+   "interval_scale": "mover",
+   "time": 5.0
+  },
+  {
+   "estimand": "ate_regimen[arm1 vs arm0 @ t=10]",
+   "psi": -0.1000330672,
+   "support": "experimental",
+   "support_reason": "No registered study covers this configuration. Nearest row: G32.survival (point-survival-curve-crossfit), differing on treatment.",
+   "support_evidence": "",
+   "std_err": 0.003180194,
+   "ci_lower": -0.1062611161,
+   "ci_upper": -0.0937951994,
+   "p_value": 0.0,
+   "scale": "difference",
+   "interval_scale": "mover",
+   "time": 10.0
+  },
+  {
+   "estimand": "ate_regimen[arm1 vs arm0 @ t=15]",
+   "psi": -0.1210644353,
+   "support": "experimental",
+   "support_reason": "No registered study covers this configuration. Nearest row: G32.survival (point-survival-curve-crossfit), differing on treatment.",
+   "support_evidence": "",
+   "std_err": 0.0034335444,
+   "ci_lower": -0.1277859983,
+   "ci_upper": -0.1143271528,
+   "p_value": 0.0,
+   "scale": "difference",
+   "interval_scale": "mover",
+   "time": 15.0
+  },
+  {
+   "estimand": "ate_regimen[arm1 vs arm0 @ t=20]",
+   "psi": -0.1281946715,
+   "support": "experimental",
+   "support_reason": "No registered study covers this configuration. Nearest row: G32.survival (point-survival-curve-crossfit), differing on treatment.",
+   "support_evidence": "",
+   "std_err": 0.0034649685,
+   "ci_lower": -0.1349771882,
+   "ci_upper": -0.1213951253,
+   "p_value": 0.0,
+   "scale": "difference",
+   "interval_scale": "mover",
+   "time": 20.0
+  }
+ ],
+ "failed_stage": null,
+ "stage_in_progress": "report"
 }

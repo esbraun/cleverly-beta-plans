@@ -3,3 +3,6 @@ hz-R0: completed wall=146.2s learner=8.5s overhead=137.2s peak=1.37GB fits=400 p
 /tmp/x137-ladder/base/hz-R0
 start retained base hz-R0
 start harness cand hz-R0
+hz-R0: completed wall=151.0s learner=9.0s overhead=142.1s peak=0.90GB fits=400 planned=400
+/tmp/x137-ladder/cand/hz-R0
+start retained cand hz-R0
