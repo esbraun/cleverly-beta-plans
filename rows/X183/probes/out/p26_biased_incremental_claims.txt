@@ -1,0 +1,50 @@
+[biased_sample]
+  ey1: lib=1.9999996 exact=2.0000000 gap=-3.9e-07
+  ey0: lib=1.0000000 exact=1.0000000 gap=+1.5e-08
+  ate: lib=0.9999996 exact=1.0000000 gap=-4.0e-07
+  att: lib=1.2266026 exact=1.2266026 gap=-9.9e-09
+  atc: lib=0.7733966 exact=0.7733974 gap=-7.3e-07
+  keys: ['atc', 'ate', 'ate_selected', 'att', 'ey0', 'ey1', 'n_population', 'n_selected', 'sample_atc', 'sample_ate', 'sample_att', 'sample_ey0', 'sample_ey1']
+  sample_ate=1.019572  recomputed on population draw=1.019572  on returned frame=1.503455
+  sample_att=1.246440  recomputed on population draw=1.246440  on returned frame=1.680713
+  ate_selected=1.503455  in-sample on returned frame=1.503455  population E[tau|S=1]=1.486561
+  n_selected=1845 rows=1845 n_population=4000
+  sampling_prob == clip(expit(0.9 W1 - 0.2),.15,.9): True; weight==1/prob: True
+  ate_selected over 40 seeds (n_pop=4000): mean=1.4859 sd=0.0265 vs population 1.4866; z(mean)=-0.16
+  selected fraction mean=0.4590 vs E[pi]=0.4591
+  large draw: ate_selected=1.48508; unweighted mean W1 in sample=0.4042 vs E[W1 pi]/E[pi]=0.4055
+  law among selected: mean(Y-Q)=+0.0028 (se 0.0023); mean(A-g)=-0.0016 (se 0.0011)
+  HT/IPW (sampling x treatment weights) ATE on selected large draw = 1.0006 vs truth 1.0
+[incremental_truth]  MC of the tilted assignment A* ~ Bern(dg/(dg+1-g)), N=4e6
+  linear: keys=['ate_ipsi[odds x0.5 vs natural course]', 'ate_ipsi[odds x2 vs natural course]', 'ey_ipsi[natural course]', 'ey_ipsi[odds x0.5]', 'ey_ipsi[odds x2]']
+    ey_ipsi[natural course] (delta=1.0): lib=2.749999 mc=2.749946 z=+0.06
+    ey_ipsi[odds x2] (delta=2.0): lib=2.992643 mc=2.993497 z=-1.05
+    ey_ipsi[odds x0.5] (delta=0.5): lib=2.507355 mc=2.507608 z=-0.31
+    ate_ipsi[odds x2 vs natural course]: identity gap = 0.0e+00
+    ate_ipsi[odds x0.5 vs natural course]: identity gap = 0.0e+00
+  binary: keys=['ate_ipsi[odds x0.5 vs natural course]', 'ate_ipsi[odds x2 vs natural course]', 'ey_ipsi[natural course]', 'ey_ipsi[odds x0.5]', 'ey_ipsi[odds x2]']
+    ey_ipsi[natural course] (delta=1.0): lib=0.470579 mc=0.470714 z=-1.17
+    ey_ipsi[odds x2] (delta=2.0): lib=0.500174 mc=0.500305 z=-1.15
+    ey_ipsi[odds x0.5] (delta=0.5): lib=0.440779 mc=0.440833 z=-0.48
+    ate_ipsi[odds x2 vs natural course]: identity gap = 0.0e+00
+    ate_ipsi[odds x0.5 vs natural course]: identity gap = 0.0e+00
+  nonlinear: keys=['ate_ipsi[odds x0.5 vs natural course]', 'ate_ipsi[odds x2 vs natural course]', 'ey_ipsi[natural course]', 'ey_ipsi[odds x0.5]', 'ey_ipsi[odds x2]']
+    ey_ipsi[natural course] (delta=1.0): lib=2.804277 mc=2.803632 z=+0.79
+    ey_ipsi[odds x2] (delta=2.0): lib=3.063401 mc=3.063556 z=-0.19
+    ey_ipsi[odds x0.5] (delta=0.5): lib=2.540573 mc=2.539670 z=+1.15
+    ate_ipsi[odds x2 vs natural course]: identity gap = 0.0e+00
+    ate_ipsi[odds x0.5 vs natural course]: identity gap = 0.0e+00
+  weak_overlap: keys=['ate_ipsi[odds x0.5 vs natural course]', 'ate_ipsi[odds x2 vs natural course]', 'ey_ipsi[natural course]', 'ey_ipsi[odds x0.5]', 'ey_ipsi[odds x2]']
+    ey_ipsi[natural course] (delta=1.0): lib=1.499999 mc=1.502222 z=-1.98
+    ey_ipsi[odds x2] (delta=2.0): lib=1.567680 mc=1.570091 z=-2.15
+    ey_ipsi[odds x0.5] (delta=0.5): lib=1.432318 mc=1.434848 z=-2.26
+    ate_ipsi[odds x2 vs natural course]: identity gap = 0.0e+00
+    ate_ipsi[odds x0.5 vs natural course]: identity gap = 0.0e+00
+[docstring numeric claims]
+  heterogeneous: doc 'near 1.68, 1.00, 0.32'; truth att=1.6913 ate=1.0000 atc=0.3087
+  missing_outcome strength=1: observed fraction=0.7871; 1st pct of P(Delta=1|A,W)=0.3826
+  missing_outcome strength=2: observed fraction=0.7512; 1st pct of P(Delta=1|A,W)=0.1463
+  nonlinear_bounded: mean range on 4e6 draws [0.1285, 0.9378] (doc (0.110, 0.943)); min beta shape=0.747 (doc > 0.68)
+  missing_outcome_bounded s2: mean range [0.0668, 0.9400] (doc (0.06, 0.94)); min shape=0.720 (doc > 0.72)
+  clustered binomial: outcome ICC (one-way ANOVA) = 0.319 (doc 0.319)
+  clustered gaussian: outcome ICC (one-way ANOVA) = 0.645 (doc 0.645)

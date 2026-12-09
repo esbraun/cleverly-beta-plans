@@ -1,0 +1,5 @@
+resid z by seed [-0.64 -2.5  -1.4   0.93 -1.36  0.81]
+own-data increment mean 0.7761074164452212 +- 0.00012522473275347973
+quad closed form check 0.7761764175180108
+RQMC 2^18: mean 0.7761504938360644 sd across scrambles (typical error of ONE 2^18 rule) 7.928876711334845e-05
+library ate_policy[+0.5 vs natural course] = 0.7760761197271981  gap to closed form = -0.00010029779081266454

@@ -1,0 +1,23 @@
+keys: ['atc', 'ate', 'att', 'ey0', 'ey1', 'sample_atc', 'sample_ate', 'sample_att', 'sample_ey0', 'sample_ey1']
+RENAME columns: ['transition_score', 'transition_navigation', 'discharge_risk', 'prior_utilization', 'medication_burden', 'age'] values equal: True truth equal: True
+LAW A: z=1.19; *W2^2 z=1.74; g range 0.0500-0.9295
+LAW Y mean: z=-0.16; *A z=-0.29; *sin z=-1.41
+LAW Var=m(1-m)/(1+12): z=-0.49; Y in (0,1): True; m range 0.1298-0.9372
+TRUTH seed 8811
+  ey1: lib=0.567286 mc=0.567283 se=4.87e-05 gap=2.46e-06 gap/se=0.05
+  ey0: lib=0.404428 mc=0.404430 se=3.83e-05 gap=-1.96e-06 gap/se=-0.05
+  ate: lib=0.162858 mc=0.162854 se=1.66e-05 gap=4.42e-06 gap/se=0.27
+  att: lib=0.177342 mc=0.177333 se=1.73e-05 gap=8.87e-06 gap/se=0.51
+  atc: lib=0.150529 mc=0.150528 se=1.62e-05 gap=6.56e-07 gap/se=0.04
+TRUTH seed 8812
+  ey1: lib=0.567286 mc=0.567391 se=4.87e-05 gap=-1.06e-04 gap/se=-2.17
+  ey0: lib=0.404428 mc=0.404527 se=3.83e-05 gap=-9.93e-05 gap/se=-2.60
+  ate: lib=0.162858 mc=0.162864 se=1.66e-05 gap=-6.36e-06 gap/se=-0.38
+  att: lib=0.177342 mc=0.177346 se=1.73e-05 gap=-3.75e-06 gap/se=-0.22
+  atc: lib=0.150529 mc=0.150536 se=1.62e-05 gap=-7.12e-06 gap/se=-0.44
+IPW ey1: 0.56854 lib=0.56729 gap/se=-1.54
+IPW ey0: 0.40366 lib=0.40443 gap/se=1.46
+IPW ate: 0.16489 lib=0.16286 gap/se=-1.71
+SAMPLE: {'ey1': '0.0e+00', 'ey0': '0.0e+00', 'ate': '0.0e+00', 'att': '0.0e+00', 'atc': '0.0e+00'}
+ID ate: True True
+DOC ate seed21: 0.163 shape (500, 6) REPRO True

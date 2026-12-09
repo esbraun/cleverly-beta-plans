@@ -1,0 +1,35 @@
+[linear_ate] max|sample_k - recomputed|=0.0e+00 keyset_diff=[] identity_gap=2.2e-16 pop_key_change(n,seed)=0.0e+00 same_seed_reproducible=True
+[linear_ate_e2] max|sample_k - recomputed|=0.0e+00 keyset_diff=[] identity_gap=2.2e-16 pop_key_change(n,seed)=0.0e+00 same_seed_reproducible=True
+[nonlinear_ate] max|sample_k - recomputed|=0.0e+00 keyset_diff=[] identity_gap=4.4e-16 pop_key_change(n,seed)=0.0e+00 same_seed_reproducible=True
+[nonlinear_bounded] max|sample_k - recomputed|=0.0e+00 keyset_diff=[] identity_gap=8.3e-17 pop_key_change(n,seed)=0.0e+00 same_seed_reproducible=True
+[weak_overlap_s3] max|sample_k - recomputed|=0.0e+00 keyset_diff=[] identity_gap=2.2e-16 pop_key_change(n,seed)=0.0e+00 same_seed_reproducible=True
+[weak_overlap_s1.5] max|sample_k - recomputed|=0.0e+00 keyset_diff=[] identity_gap=2.2e-16 pop_key_change(n,seed)=0.0e+00 same_seed_reproducible=True
+[instrument] max|sample_k - recomputed|=0.0e+00 keyset_diff=[] identity_gap=0.0e+00 pop_key_change(n,seed)=0.0e+00 same_seed_reproducible=True
+[missing_outcome_s1] max|sample_k - recomputed|=0.0e+00 keyset_diff=[] identity_gap=4.4e-16 pop_key_change(n,seed)=0.0e+00 same_seed_reproducible=True
+[missing_outcome_bounded_s1] max|sample_k - recomputed|=0.0e+00 keyset_diff=[] identity_gap=5.6e-17 pop_key_change(n,seed)=0.0e+00 same_seed_reproducible=True
+[missing_outcome_s2] max|sample_k - recomputed|=0.0e+00 keyset_diff=[] identity_gap=0.0e+00 pop_key_change(n,seed)=0.0e+00 same_seed_reproducible=True
+[missing_outcome_bounded_s2] max|sample_k - recomputed|=0.0e+00 keyset_diff=[] identity_gap=5.6e-17 pop_key_change(n,seed)=0.0e+00 same_seed_reproducible=True
+[binary_outcome] max|sample_k - recomputed|=0.0e+00 keyset_diff=[] identity_gap=5.6e-17 pop_key_change(n,seed)=0.0e+00 same_seed_reproducible=True
+[missing_outcome_binary] max|sample_k - recomputed|=0.0e+00 keyset_diff=[] identity_gap=5.6e-17 pop_key_change(n,seed)=0.0e+00 same_seed_reproducible=True
+[cde] max|sample_k - recomputed|=0.0e+00 keyset_diff=[] identity_gap=4.4e-16 pop_key_change(n,seed)=0.0e+00 same_seed_reproducible=True
+[heterogeneous_s1.5] max|sample_k - recomputed|=0.0e+00 keyset_diff=[] identity_gap=1.1e-16 pop_key_change(n,seed)=0.0e+00 same_seed_reproducible=True
+[heterogeneous_s0.5] max|sample_k - recomputed|=0.0e+00 keyset_diff=[] identity_gap=1.1e-16 pop_key_change(n,seed)=0.0e+00 same_seed_reproducible=True
+[clustered_gaussian_k10] max|sample_k - recomputed|=0.0e+00 keyset_diff=[] identity_gap=4.4e-16 pop_key_change(n,seed)=0.0e+00 same_seed_reproducible=True (hidden latent replayed; cluster sizes 1..10, last=1)
+[clustered_binomial_k10] max|sample_k - recomputed|=0.0e+00 keyset_diff=[] identity_gap=4.2e-17 pop_key_change(n,seed)=0.0e+00 same_seed_reproducible=True (hidden latent replayed; cluster sizes 1..10, last=1)
+[clustered_gaussian_k4] max|sample_k - recomputed|=0.0e+00 keyset_diff=[] identity_gap=0.0e+00 pop_key_change(n,seed)=0.0e+00 same_seed_reproducible=True (hidden latent replayed; cluster sizes 1..4, last=1)
+[clustered_binomial_k4] max|sample_k - recomputed|=0.0e+00 keyset_diff=[] identity_gap=8.3e-17 pop_key_change(n,seed)=0.0e+00 same_seed_reproducible=True (hidden latent replayed; cluster sizes 1..4, last=1)
+worst sample gap 0.0 worst identity gap 4.440892098500626e-16
+GENERATORS: ['linear_ate', 'nonlinear_ate', 'nonlinear_bounded', 'weak_overlap', 'instrument', 'missing_outcome', 'cde', 'heterogeneous', 'clustered', 'binary_outcome', 'missing_outcome_binary', 'missing_outcome_bounded'] available()==keys: True
+  linear_ate: callable(n, seed) ok=True binaryA={np.float64(0.0), np.float64(1.0)}
+  nonlinear_ate: callable(n, seed) ok=True binaryA={np.float64(0.0), np.float64(1.0)}
+  nonlinear_bounded: callable(n, seed) ok=True binaryA={np.float64(0.0), np.float64(1.0)}
+  weak_overlap: callable(n, seed) ok=True binaryA={np.float64(0.0), np.float64(1.0)}
+  instrument: callable(n, seed) ok=True binaryA={np.float64(0.0), np.float64(1.0)}
+  missing_outcome: callable(n, seed) ok=True binaryA={np.float64(0.0), np.float64(1.0)}
+  cde: callable(n, seed) ok=True binaryA={np.float64(0.0), np.float64(1.0)}
+  heterogeneous: callable(n, seed) ok=True binaryA={np.float64(0.0), np.float64(1.0)}
+  clustered: callable(n, seed) ok=True binaryA={np.float64(0.0), np.float64(1.0)}
+  binary_outcome: callable(n, seed) ok=True binaryA={np.float64(0.0), np.float64(1.0)}
+  missing_outcome_binary: callable(n, seed) ok=True binaryA={np.float64(0.0), np.float64(1.0)}
+  missing_outcome_bounded: callable(n, seed) ok=True binaryA={np.float64(0.0), np.float64(1.0)}
+make_* in __all__ but not in GENERATORS: ['make_biased_sample', 'make_multi_arm', 'make_shift_dose']
