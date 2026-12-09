@@ -479,3 +479,105 @@ to its change.
 | 11 F14 nits | `X151-F14-draft.md` and plan section 1: the 8 CPU-minutes are marked as timed by the session; the repro line says the read step prints the commit only when `CLEVERLY_COMMIT` is set and names the hard-coded D2 path. |
 
 D3 now costs about 28 CPU-hours without the SuperLearner block and about 67 with it.
+
+## Confirmation
+
+Reviewer: adversarial plan reviewer (Opus), 2026-12-09, on plan rev 3 sections 6-7, the re-review
+remediation table, `probes/oc_floor.py`, `probes/lab_w3.py` and their outputs. I ran no fits. The
+probabilities quoted below come from `oc_floor.txt` part C, unless stated.
+
+### Verdict
+
+**Not clean.** Items 1, 2, 3, 5, 6, 7, 10 and 11 of the re-review are fixed soundly. Items 4, 8 and
+9 are fixed in form, but they carry the flaws listed below. Rev 3 adds one new flaw (item 2 below).
+Item 4 below must change before D3 runs. Items 1-3 must change before registration. Items 5-6 are
+minor.
+
+**What is confirmed.**
+
+- **Holm/Bonferroni rule.** The rule is sound. A candidate fails only on evidence that a bin is
+  below 0.95. The simulated pass of the true F, with every bin at 0.95, is 0.995-0.999 at
+  F = 60-150. At 0.945 it is about 0.9. Detection follows from the per-cell bins: under the
+  0.93-below-120 ramp, F = 100 is selected with probability only 0.002. The weak power on a single
+  small bin is stated honestly, and the registered rows at R = 4000 cover that gap.
+- **Routed set.** It is fixed before the run, and it does not depend on F. The list matches
+  `oc_floor.txt` part A: 40 cell-estimands.
+- **Safety cells.** Selection on the CP99 lower end ≥ 0.993, with a gate on the share that is not
+  `supported`, is consistent. The gate passes with probability 0.953 at the worst admitted
+  share.
+- **R ≥ 2000.** The per-row figures are correct, and the Jeffreys raise remains.
+- **SuperLearner detector.** The design and its stated power match part C.
+- **Bootstrap pilot.** The criteria and the pass probabilities hold (joint pass 0.94).
+- **Calibration SE criterion.** One-sided, as the re-review asked.
+- **Control 4 drop.** The old control 4, the count on unbounded `g_n`, is dropped with a correct
+  reason.
+- **Weighted and 3-arm cells.** In-sample fits give a `supported` label to measure (`lab_w3.txt`).
+- **Costs.** I re-derived D3 at 11.1 + 17 + 39 CPU-hours and the registered study at
+  20 + 32 + 83 CPU-hours. Both are correct.
+
+### Items
+
+1. **Moderate. The boundary fallback confuses R with the number of supported replicates.**
+   - **The confusion.** Boundary rows read coverage over the supported replicates, at a share of
+     0.5-0.95. The boundary cell is the one nearest F, so its share is about 0.5.
+   - **What that gives.**
+
+     | R | supported n | true 0.94 | true 0.935 |
+     | --- | --- | --- | --- |
+     | 4000 | about 2000 | 0.815 | 0.487 |
+     | 8000 (cap) | about 4000 | — | 0.855 |
+
+     The plan claims 0.995 at the cap. The fallback will therefore usually fire.
+   - **Fix.**
+     - State the cap in supported replicates, and recompute the power.
+     - Budget the likely outcome, which is the next cell up or F raised.
+
+2. **Moderate, new in rev 3. The calibration selection "κ p10 ≥ 1.5F" cannot be met at the
+   likely F.**
+   - **The p10 values in part A.**
+
+     | family | largest p10 | consequence |
+     | --- | --- | --- |
+     | k = 30 ladder | 177.5 (lo 0.07) | one lo at F = 100, none at F ≥ 120 |
+     | smooth | 164.7 | none at F ≥ 120 |
+     | ATT ladder | 190.7 | none at F = 150 |
+     | weighted | 79.7 | no coverage at any F |
+     | 3-arm | 72.0 | no coverage at any F |
+
+   - **The weighted cell.** At F = 100 its share below F is about 0.88. It is therefore neither
+     a safety cell nor a calibration cell, and R8.1's claim above the floor rests on no reading.
+   - **Fix.** Before declaring, use Monte Carlo to add higher rungs: k = 30 lo of about
+     0.09-0.12, a smooth cell with p10 ≥ 1.5F, and an ATT cell. Also add a weighted law and a
+     3-arm law above 1.5F, or give their boundary bins a reading.
+
+3. **Moderate. Control 4 (sampling weights ignored) is tuned not to show its failure.**
+   - **The tuning.** The law puts the w/g median at 0.9F. There the plan itself expects coverage
+     of 0.93-0.94.
+   - **The power.** At about 1760 replicates and a true 0.94, the control fails the bar with
+     probability about 0.2.
+   - **Fix.** Re-tune the law so that the replicates the mutation labels `supported` have a w/g
+     count of about 0.55-0.6F, where the `C=1` coverage is about 0.90. The weight contrast must
+     rise from about 1.54 to about 1.75. State the power. Otherwise, state that only fast-suite
+     test 4 witnesses the weighting.
+
+4. **Moderate, before D3. The rule 1 SE-ratio p-value assumes the SE ratio has
+   sd = 0.75/√n.**
+   - **The sensitivity.** At the Holm threshold, z is about 3.6 (m = 72). If the true sd is 1.3
+     times the assumed one, which heavy tails at sparse arms make plausible, each SE test rejects
+     with probability about 0.003. Across about 36 SE tests, a calibrated F then fails with
+     probability about 0.09.
+   - **Fix.** Take the decision p-value from the per-bin bootstrap that D3 already computes, or
+     check the constant against D2's stored replicates before the run.
+
+5. **Minor. Rule 2 says a group is unresolved "only at F = 200".**
+   - **F = 300.** No group has any replicate there (part B: 0 tests, an empty pool).
+     `oc_floor.py` counts it as a pass, because it does not implement the unresolved branch, so
+     the 200 and 300 shares in the ramp tables are outcomes that go to review.
+   - **Rule 6.** On the same replicates it is vacuous for the contrasts and the arm means: 377
+     replicates at F = 200 and none at 300. Say that rule 6 in practice means a return to review
+     with new cells.
+
+6. **Minor. The SuperLearner detector needs two statements.**
+   - Say whether it reads all replicates or only the supported ones. At a median of 1.1F, about
+     10-15% fall below F.
+   - Give the family false-flag rate over its four tests, about 0.01.
