@@ -113,3 +113,22 @@ The change withholds verdicts and moves no registered number:
 
 - Registered studies run at 400 draws on the default bands.
 - The reassignment study line is result-neutral, as above.
+
+## Plan review (Opus medium, 12-09) and remediation
+
+The review found two majors and four minors. It approved the plan once the majors were addressed. All six are folded in:
+
+1. **Major: bands branch strings.** The `calibrated` check splits into `enough_draws` and `default_bands`.
+   - Off-default bands get their own text. The sentence is the bands sentence above. `evidence` reads "Its bands differ from the calibrated ones, so it gives no pass or fail." `withheld` reads "its bands differ from the calibrated ones".
+   - All of these go in `resolved`.
+   - When both conditions apply, the too-few-draws text wins, because more draws are the first thing to fix. The bands sentence is also appended.
+   - Witnesses assert `evidence` and `withheld`.
+2. **Major: mutation control.** An automated test is parametrised over one-field changes: bias, se_ratio low, se_ratio high, coverage low and coverage high.
+   - Each change must give `_calibrated_bands(...) is False` and no verdict at the patched threshold.
+   - The control works like this: if the helper compares only one field, the test fails. The hand-run mutation is recorded in the PR body.
+3. **Minor: normalising fields.** `__post_init__` takes any length-2 real sequence and normalises each field to a `float` or a `tuple[float, float]` with `object.__setattr__`. A list of the default values then compares equal.
+4. **Minor: rejecting bools.** `bool` is rejected before the `numbers.Real` check. The parametrised bad values name the field each one targets.
+5. **Minor: refusal messages.** Both messages are reworded, `refute.py:2110` and `_reassignment.py:1189-1193`: "a subclass of EquivalenceBands is refused; other band values are read with no verdict".
+6. **Minor: release note.** The release notes get an entry for the removed `EquivalenceBands.minimum_draws`.
+
+On callers, `learner_assessment_reassignment.py` drops the unused `replace` import if nothing else uses it. Tests patch the threshold in `refute` and `_reassignment_test`, and never in `_readings`.
