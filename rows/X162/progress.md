@@ -3,7 +3,7 @@
 ## Current state
 
 - State: audit done except the threads-group scale cells. Findings F1-F9 written; findings
-  reviews 1 and 2 remediated; review 3 next. Fixes for F1, F9 and F3-F8 in cleverly-tmle #1095
+  reviews 1 and 2 remediated; review 3 clean. Fixes for F1, F9 and F3-F8 in cleverly-tmle #1095
   (study moved: none). F2 owned by X136 (fix-table 9l, evidence file in rows/X136).
 - TUT: run 12-09, pass for X162 (see coverage.md); its exact-day RMST drift is the red-main item
   owned by "Fix red main CI".
@@ -13,7 +13,8 @@
   in scratch; the `ladder` command in `scale.md` resumes finished cells.
 - Scratch: `/tmp/audit-X162`; deleted at row close.
 - Open decisions: none.
-- Next step: findings review 3; append threads cells to scale.md; merge #1095 then #1491 on green;
+- Findings review 3 (12-09): clean; its two optional items applied on #1095.
+- Next step: append threads cells to scale.md; merge #1095 then #1491 on green;
   record fixes merged; close the row.
 
 ## Findings so far
