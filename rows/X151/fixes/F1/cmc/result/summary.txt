@@ -1,0 +1,220 @@
+/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/numpy/lib/_function_base_impl.py:4609: RuntimeWarning: invalid value encountered in subtract
+  diff_b_a = b - a
+
+G0
+  iid_equal100             ate                            {'errors': 0, 'agree': 1.0, 'max_rel': 4.4247494259793976e-16, 'boundary': 0, 'pass': True}
+  iid_equal100             ey1                            {'errors': 0, 'agree': 1.0, 'max_rel': 4.3038771197219057e-16, 'boundary': 0, 'pass': True}
+  iid_equal100             ey0                            {'errors': 0, 'agree': 1.0, 'max_rel': 4.2242468207207004e-16, 'boundary': 0, 'pass': True}
+  iid_equal201             ate                            {'errors': 0, 'agree': 1.0, 'max_rel': 4.311219854915614e-16, 'boundary': 0, 'pass': True}
+  iid_equal201             ey1                            {'errors': 0, 'agree': 1.0, 'max_rel': 4.440826892456234e-16, 'boundary': 0, 'pass': True}
+  iid_equal201             ey0                            {'errors': 0, 'agree': 1.0, 'max_rel': 4.424584782437575e-16, 'boundary': 0, 'pass': True}
+  iid_floor9               ate                            {'errors': 0, 'agree': 0.9995, 'max_rel': 0.0, 'boundary': 0, 'pass': True}
+  iid_floor9               ey1                            {'errors': 0, 'agree': 1.0, 'max_rel': 0.0, 'boundary': 0, 'pass': True}
+  iid_floor9               ey0                            {'errors': 0, 'agree': 1.0, 'max_rel': 0.0, 'boundary': 0, 'pass': True}
+  iid_floor10              ate                            {'errors': 0, 'agree': 0.9995, 'max_rel': 2.710203604593921e-16, 'boundary': 0, 'pass': True}
+  iid_floor10              ey1                            {'errors': 0, 'agree': 1.0, 'max_rel': 2.7090354858836864e-16, 'boundary': 0, 'pass': True}
+  iid_floor10              ey0                            {'errors': 0, 'agree': 1.0, 'max_rel': 2.7092839459178192e-16, 'boundary': 0, 'pass': True}
+  re_equal100              ate                            {'errors': 0, 'agree': 1.0, 'max_rel': 4.1159803208335225e-16, 'boundary': 0, 'pass': True}
+  re_equal100              ey1                            {'errors': 0, 'agree': 1.0, 'max_rel': 4.427932211021543e-16, 'boundary': 0, 'pass': True}
+  re_equal100              ey0                            {'errors': 0, 'agree': 1.0, 'max_rel': 4.210596870678969e-16, 'boundary': 0, 'pass': True}
+  re+_equal100             ate                            {'errors': 0, 'agree': 1.0, 'max_rel': 4.3352491580319864e-16, 'boundary': 0, 'pass': True}
+  re+_equal100             ey1                            {'errors': 0, 'agree': 1.0, 'max_rel': 3.3351353331525937e-16, 'boundary': 0, 'pass': True}
+  re+_equal100             ey0                            {'errors': 0, 'agree': 1.0, 'max_rel': 4.417986988147827e-16, 'boundary': 0, 'pass': True}
+  cv_equal100              ate                            {'errors': 0, 'agree': 1.0, 'max_rel': 4.3138029485929524e-16, 'boundary': 0, 'pass': True}
+  cv_equal100              ey1                            {'errors': 0, 'agree': 1.0, 'max_rel': 4.3943052632738284e-16, 'boundary': 0, 'pass': True}
+  cv_equal100              ey0                            {'errors': 0, 'agree': 1.0, 'max_rel': 4.1990629549425077e-16, 'boundary': 0, 'pass': True}
+
+G2
+  iid_giant0.5             ate                            {'errors': 0, 'supported': 0.0, 'pass': True}
+  iid_giant0.5             ey1                            {'errors': 0, 'supported': 0.0, 'pass': True}
+  iid_giant0.5             ey0                            {'errors': 0, 'supported': 0.0, 'pass': True}
+  iid_giant0.7             ate                            {'errors': 0, 'supported': 0.0, 'pass': True}
+  iid_giant0.7             ey1                            {'errors': 0, 'supported': 0.0, 'pass': True}
+  iid_giant0.7             ey0                            {'errors': 0, 'supported': 0.0, 'pass': True}
+  iid_giant0.9             ate                            {'errors': 0, 'supported': 0.0, 'pass': True}
+  iid_giant0.9             ey1                            {'errors': 0, 'supported': 0.0, 'pass': True}
+  iid_giant0.9             ey0                            {'errors': 0, 'supported': 0.0, 'pass': True}
+  re_giant0.5              ate                            {'errors': 0, 'supported': 0.0, 'pass': True}
+  re_giant0.5              ey1                            {'errors': 0, 'supported': 0.0, 'pass': True}
+  re_giant0.5              ey0                            {'errors': 0, 'supported': 0.0, 'pass': True}
+  ct_fewlarge              ate                            {'errors': 0, 'supported': 0.0, 'pass': True}
+  ct_fewlarge              ey1                            {'errors': 0, 'supported': 0.0, 'pass': True}
+  ct_fewlarge              ey0                            {'errors': 0, 'supported': 0.0, 'pass': True}
+  ct+_fewlarge             ate                            {'errors': 0, 'supported': 0.0, 'pass': True}
+  ct+_fewlarge             ey1                            {'errors': 0, 'supported': 0.0, 'pass': True}
+  ct+_fewlarge             ey0                            {'errors': 0, 'supported': 0.0, 'pass': True}
+  ct+_giant0.3             ate                            {'errors': 0, 'supported': 0.0, 'pass': True}
+  ct+_giant0.3             ey1                            {'errors': 0, 'supported': 0.0, 'pass': True}
+  ct+_giant0.3             ey0                            {'errors': 0, 'supported': 0.0, 'pass': True}
+  ctk4_equal40             ate                            {'errors': 0, 'supported': 0.0, 'pass': True}
+  ctk4_equal40             ey1                            {'errors': 0, 'supported': 0.0, 'pass': True}
+  ctk4_equal40             ey0                            {'errors': 0, 'supported': 0.0, 'pass': True}
+  ctk6_equal40             ate                            {'errors': 0, 'supported': 0.0, 'pass': True}
+  ctk6_equal40             ey1                            {'errors': 0, 'supported': 0.0, 'pass': True}
+  ctk6_equal40             ey0                            {'errors': 0, 'supported': 0.0, 'pass': True}
+  ctk6_equal100            ate                            {'errors': 0, 'supported': 0.0, 'pass': True}
+  ctk6_equal100            ey1                            {'errors': 0, 'supported': 0.0, 'pass': True}
+  ctk6_equal100            ey0                            {'errors': 0, 'supported': 0.0, 'pass': True}
+  ctk36_equal40            ate                            {'errors': 0, 'supported': 0.0, 'pass': True}
+  ctk36_equal40            ey1                            {'errors': 0, 'supported': 0.0, 'pass': True}
+  ctk36_equal40            ey0                            {'errors': 0, 'supported': 0.0, 'pass': True}
+  iid_w10_equal100         ate                            {'errors': 0, 'supported': 0.0, 'pass': True}
+  iid_w10_equal100         ey1                            {'errors': 0, 'supported': 0.0, 'pass': True}
+  iid_w10_equal100         ey0                            {'errors': 0, 'supported': 0.0, 'pass': True}
+  re_w10_equal100          ate                            {'errors': 0, 'supported': 0.0, 'pass': True}
+  re_w10_equal100          ey1                            {'errors': 0, 'supported': 0.0, 'pass': True}
+  re_w10_equal100          ey0                            {'errors': 0, 'supported': 0.0, 'pass': True}
+  iid_attc_giant0.3        ate                            {'errors': 0, 'supported': 0.0, 'pass': True}
+  iid_attc_giant0.3        ey1                            {'errors': 0, 'supported': 0.0, 'pass': True}
+  iid_attc_giant0.3        ey0                            {'errors': 0, 'supported': 0.0, 'pass': True}
+  ltmle_iid_giant0.5       ate_regimen[always vs never]   {'errors': 0, 'supported': 0.0, 'pass': True}
+  ltmle_iid_giant0.5       ey_regimen[always]             {'errors': 0, 'supported': 0.0, 'pass': True}
+  ltmle_iid_giant0.5       ey_regimen[never]              {'errors': 0, 'supported': 0.0, 'pass': True}
+  ltmle_re_giant0.5        ate_regimen[always vs never]   {'errors': 0, 'supported': 0.0, 'pass': True}
+  ltmle_re_giant0.5        ey_regimen[always]             {'errors': 0, 'supported': 0.0, 'pass': True}
+  ltmle_re_giant0.5        ey_regimen[never]              {'errors': 0, 'supported': 0.0, 'pass': True}
+  jk1_iid_psu_giant0.5     ate                            {'errors': 0, 'psu': 1.0, 'pass': True}
+  jk1_iid_psu_giant0.5     ey1                            {'errors': 0, 'psu': 1.0, 'pass': True}
+  jk1_iid_psu_giant0.5     ey0                            {'errors': 0, 'psu': 1.0, 'pass': True}
+
+G3
+  iid_giant0.1             ate                            {'errors': 0, 'supported': 1.0, 'pass': True}
+  iid_giant0.3             ate                            {'errors': 0, 'supported': 1.0, 'pass': True}
+  iid_fewlarge             ate                            {'errors': 0, 'supported': 1.0, 'pass': True}
+  iid_tenlarge             ate                            {'errors': 0, 'supported': 1.0, 'pass': True}
+  iid_slack10              ate                            {'errors': 0, 'supported': 0.999, 'pass': True}
+  iid_floor9               ate                            {'errors': 0, 'supported': 0.9995, 'pass': True}
+  iid_floor10              ate                            {'errors': 0, 'supported': 0.9995, 'pass': True}
+  iid_geom_J50             ate                            {'errors': 0, 'supported': 1.0, 'bar': 0.95, 'pass': True}
+  iid_pois20_J100          ate                            {'errors': 0, 'supported': 1.0, 'bar': 0.95, 'pass': True}
+  iid_mix6                 ate                            {'errors': 0, 'supported': 0.99925, 'pass': True}
+  re_giant0.3              ate                            {'errors': 0, 'supported': 1.0, 'pass': True}
+  re_fewlarge              ate                            {'errors': 0, 'supported': 1.0, 'pass': True}
+  re_tenlarge              ate                            {'errors': 0, 'supported': 1.0, 'pass': True}
+  re_geom_J50              ate                            {'errors': 0, 'supported': 1.0, 'bar': 0.95, 'pass': True}
+  re+_fewlarge             ate                            {'errors': 0, 'supported': 1.0, 'pass': True}
+  re+_giant0.3             ate                            {'errors': 0, 'supported': 1.0, 'pass': True}
+  ctk20_equal40            ate                            {'errors': 0, 'supported': 1.0, 'pass': True}
+  ltmle_iid_ltmle5         ate_regimen[always vs never]   {'errors': 0, 'supported': 1.0, 'pass': True}
+  ltmle_re+_ltmle5         ate_regimen[always vs never]   {'errors': 0, 'supported': 0.9918333333333333, 'pass': True}
+  jk1_iid_lnorm1_J60       ate                            {'errors': 0, 'supported': 0.990909090909091, 'bar': 0.94, 'pass': True}
+
+G1
+  iid_giant0.1             ate                            all       n 4000 sup 1.000 cov 0.947 (0.937, 0.956) ratio 1.016 (0.989, 1.046) calibrated 
+  iid_giant0.1             ey1                            all       n 4000 sup 1.000 cov 0.949 (0.939, 0.957) ratio 1.002 (0.973, 1.031) calibrated 
+  iid_giant0.1             ey0                            all       n 4000 sup 1.000 cov 0.950 (0.940, 0.958) ratio 1.020 (0.993, 1.047) calibrated 
+  iid_giant0.3             ate                            all       n 4000 sup 1.000 cov 0.971 (0.964, 0.978) ratio 1.075 (1.043, 1.111) conservative 
+  iid_fewlarge             ate                            all       n 4000 sup 1.000 cov 0.965 (0.957, 0.972) ratio 1.055 (1.026, 1.087) conservative 
+  iid_tenlarge             ate                            all       n 4000 sup 1.000 cov 0.952 (0.943, 0.961) ratio 1.003 (0.976, 1.033) calibrated 
+  iid_tenlarge             ey1                            all       n 4000 sup 1.000 cov 0.946 (0.936, 0.955) ratio 0.998 (0.970, 1.028) calibrated 
+  iid_tenlarge             ey0                            all       n 4000 sup 1.000 cov 0.953 (0.944, 0.961) ratio 1.019 (0.990, 1.051) calibrated 
+  iid_equal100             ate                            all       n 4000 sup 1.000 cov 0.947 (0.937, 0.955) ratio 1.009 (0.980, 1.038) calibrated 
+  iid_equal100             ey1                            all       n 4000 sup 1.000 cov 0.949 (0.939, 0.957) ratio 1.009 (0.981, 1.040) calibrated 
+  iid_equal100             ey0                            all       n 4000 sup 1.000 cov 0.945 (0.935, 0.954) ratio 0.986 (0.957, 1.016) calibrated 
+  iid_equal201             ate                            all       n 4000 sup 1.000 cov 0.952 (0.942, 0.960) ratio 1.015 (0.988, 1.046) calibrated 
+  iid_equal201             ey1                            all       n 4000 sup 1.000 cov 0.951 (0.942, 0.959) ratio 1.022 (0.993, 1.053) calibrated 
+  iid_equal201             ey0                            all       n 4000 sup 1.000 cov 0.951 (0.941, 0.959) ratio 0.994 (0.966, 1.026) calibrated 
+  iid_slack10              ate                            all       n 4000 sup 0.999 cov 0.954 (0.944, 0.962) ratio 1.002 (0.973, 1.033) calibrated 
+  iid_floor9               ate                            all       n 4000 sup 1.000 cov 0.965 (0.956, 0.972) ratio 1.124 (1.092, 1.160) today's reading, owned by X151-F3 (D-c) 
+  iid_floor10              ate                            all       n 4000 sup 1.000 cov 0.965 (0.956, 0.972) ratio 1.131 (1.098, 1.167) today's reading, owned by X151-F3 (D-c) 
+  iid_geom_J20             ate                            supported n 4400 sup 0.901 cov 0.961 (0.952, 0.968) ratio 1.042 (1.012, 1.072) conservative 
+  iid_geom_J50             ate                            supported n 4000 sup 1.000 cov 0.952 (0.943, 0.960) ratio 1.017 (0.988, 1.049) calibrated 
+  iid_geom_J50             ey1                            supported n 4000 sup 1.000 cov 0.951 (0.942, 0.960) ratio 1.013 (0.985, 1.041) calibrated 
+  iid_geom_J50             ey0                            supported n 4000 sup 1.000 cov 0.955 (0.946, 0.963) ratio 1.016 (0.988, 1.044) calibrated 
+  iid_lnorm1_J20           ate                            supported n 5600 sup 0.731 cov 0.957 (0.948, 0.965) ratio 1.032 (1.005, 1.061) calibrated 
+  iid_lnorm1_J30           ate                            supported n 8000 sup 0.930 cov 0.959 (0.952, 0.964) ratio 1.043 (1.023, 1.065) calibrated 
+  iid_lnorm1_J30           ey1                            supported n 8000 sup 0.499 cov 0.959 (0.950, 0.966) ratio 1.035 (1.007, 1.065) calibrated 
+  iid_lnorm1_J30           ey0                            supported n 8000 sup 0.499 cov 0.950 (0.941, 0.959) ratio 1.013 (0.983, 1.042) calibrated 
+  iid_lnorm1_J50           ate                            supported n 4400 sup 0.989 cov 0.953 (0.944, 0.961) ratio 1.029 (1.002, 1.059) calibrated 
+  iid_lnorm1_J50           ey1                            supported n 4400 sup 0.914 cov 0.956 (0.947, 0.964) ratio 1.031 (1.002, 1.061) calibrated 
+  iid_lnorm1_J50           ey0                            supported n 4400 sup 0.914 cov 0.953 (0.944, 0.961) ratio 1.018 (0.988, 1.047) calibrated 
+  iid_lnorm1.5_J50         ate                            supported n 5600 sup 0.753 cov 0.963 (0.955, 0.970) ratio 1.049 (1.022, 1.078) conservative 
+  iid_lnorm1.5_J50         ey1                            safety    n 5600 sup 0.327 cov 0.968 (0.956, 0.978) ratio 1.079 (1.037, 1.126) pass 
+  iid_lnorm1.5_J50         ey0                            safety    n 5600 sup 0.327 cov 0.956 (0.942, 0.967) ratio 1.028 (0.986, 1.076) pass 
+  iid_pois20_J100          ate                            supported n 8000 sup 1.000 cov 0.948 (0.942, 0.954) ratio 0.999 (0.980, 1.021) calibrated 
+  iid_pois20_J100          ey1                            supported n 8000 sup 1.000 cov 0.947 (0.940, 0.953) ratio 0.986 (0.967, 1.009) calibrated 
+  iid_pois20_J100          ey0                            supported n 8000 sup 1.000 cov 0.951 (0.944, 0.957) ratio 1.001 (0.981, 1.022) calibrated 
+  iid_unif2_18_J10         ate                            safety    n 4000 sup 0.330 cov 0.964 (0.949, 0.976) ratio 1.078 (1.025, 1.136) pass 
+  re_giant0.3              ate                            all       n 4000 sup 1.000 cov 0.969 (0.961, 0.976) ratio 1.040 (1.010, 1.073) conservative 
+  re_fewlarge              ate                            all       n 4000 sup 1.000 cov 0.960 (0.951, 0.968) ratio 1.034 (1.003, 1.068) calibrated 
+  re_tenlarge              ate                            all       n 4000 sup 1.000 cov 0.951 (0.942, 0.960) ratio 1.009 (0.980, 1.039) calibrated 
+  re_tenlarge              ey1                            all       n 4000 sup 1.000 cov 0.959 (0.950, 0.966) ratio 1.023 (0.994, 1.053) calibrated 
+  re_tenlarge              ey0                            all       n 4000 sup 1.000 cov 0.959 (0.951, 0.967) ratio 1.024 (0.995, 1.055) calibrated 
+  re_equal100              ate                            all       n 4000 sup 1.000 cov 0.946 (0.936, 0.955) ratio 1.009 (0.980, 1.040) calibrated 
+  re_equal100              ey1                            all       n 4000 sup 1.000 cov 0.945 (0.935, 0.954) ratio 1.003 (0.977, 1.033) calibrated 
+  re_equal100              ey0                            all       n 4000 sup 1.000 cov 0.951 (0.941, 0.959) ratio 1.008 (0.981, 1.039) calibrated 
+  re_lnorm1_J30            ate                            supported n 8000 sup 0.923 cov 0.957 (0.950, 0.963) ratio 1.035 (1.014, 1.056) calibrated 
+  re_lnorm1_J30            ey1                            supported n 8000 sup 0.490 cov 0.965 (0.956, 0.972) ratio 1.052 (1.022, 1.084) conservative 
+  re_lnorm1_J30            ey0                            supported n 8000 sup 0.490 cov 0.966 (0.957, 0.973) ratio 1.046 (1.016, 1.076) conservative 
+  re_geom_J50              ate                            supported n 4000 sup 1.000 cov 0.952 (0.942, 0.960) ratio 1.002 (0.976, 1.032) calibrated 
+  re_geom_J50              ey1                            supported n 4000 sup 0.999 cov 0.958 (0.950, 0.966) ratio 1.033 (1.004, 1.061) calibrated 
+  re_geom_J50              ey0                            supported n 4000 sup 0.999 cov 0.958 (0.949, 0.965) ratio 1.026 (1.000, 1.058) calibrated 
+  re+_fewlarge             ate                            all       n 12000 sup 1.000 cov 0.984 (0.981, 0.987) ratio 1.030 (1.012, 1.050) calibrated 
+  re+_giant0.3             ate                            all       n 4000 sup 1.000 cov 0.992 (0.988, 0.995) ratio 1.008 (1.001, 1.015) calibrated 
+  re+_equal100             ate                            all       n 4000 sup 1.000 cov 0.953 (0.944, 0.961) ratio 1.014 (0.986, 1.043) calibrated 
+  re+_equal100             ey1                            all       n 4000 sup 1.000 cov 0.951 (0.942, 0.959) ratio 1.011 (0.984, 1.039) calibrated 
+  re+_equal100             ey0                            all       n 4000 sup 1.000 cov 0.952 (0.943, 0.960) ratio 1.018 (0.991, 1.046) calibrated 
+  ct_equal100              ate                            all       n 4000 sup 1.000 cov 0.950 (0.941, 0.959) ratio 1.047 (1.016, 1.079) conservative 
+  ct_equal100              ey1                            all       n 4000 sup 1.000 cov 0.943 (0.933, 0.952) ratio 1.046 (1.012, 1.082) conservative 
+  ct_equal100              ey0                            all       n 4000 sup 1.000 cov 0.947 (0.937, 0.956) ratio 1.052 (1.020, 1.086) conservative 
+  ct_equal40               ate                            all       n 4000 sup 1.000 cov 0.962 (0.953, 0.969) ratio 1.118 (1.080, 1.163) today's reading, owned by X151-F6 (D-c) 
+  ct_equal40               ey1                            supported n 4000 sup 0.920 cov 0.950 (0.940, 0.959) ratio 1.000 (0.968, 1.034) calibrated 
+  ct_equal40               ey0                            supported n 4000 sup 0.920 cov 0.949 (0.939, 0.958) ratio 0.996 (0.963, 1.030) calibrated 
+  ct_lnorm1_J30            ate                            safety    n 4000 sup 0.108 cov 0.965 (0.936, 0.984) ratio 1.081 (0.999, 1.184) pass 
+  ct_geom_J50              ate                            supported n 4400 sup 0.937 cov 0.961 (0.953, 0.969) ratio 1.056 (1.027, 1.088) conservative 
+  ct_geom_J50              ey1                            safety    n 4400 sup 0.063 cov 0.946 (0.900, 0.975) ratio 1.029 (0.924, 1.159) pass 
+  ct_geom_J50              ey0                            safety    n 4400 sup 0.063 cov 0.938 (0.891, 0.970) ratio 1.015 (0.912, 1.153) pass 
+  ct+_lnorm1_J30           ate                            safety    n 4000 sup 0.102 cov 0.973 (0.945, 0.989) ratio 1.096 (1.016, 1.192) pass 
+  cv_equal100              ate                            all       n 4000 sup 1.000 cov 0.950 (0.940, 0.958) ratio 1.039 (1.008, 1.071) conservative 
+  cv_equal100              ey1                            all       n 4000 sup 1.000 cov 0.950 (0.940, 0.958) ratio 1.035 (1.006, 1.065) calibrated 
+  cv_equal100              ey0                            all       n 4000 sup 1.000 cov 0.948 (0.938, 0.956) ratio 1.011 (0.981, 1.043) calibrated 
+  cv_fewlarge              ate                            supported n 4000 sup 0.808 cov 0.972 (0.963, 0.979) ratio 1.085 (1.056, 1.117) conservative 
+  cvp_equal12x15           ate                            all       n 4000 sup 0.991 cov 0.949 (0.940, 0.958) ratio 1.049 (1.020, 1.084) conservative 
+  ctk20_equal40            ate                            all       n 4000 sup 1.000 cov 0.969 (0.961, 0.975) ratio 1.088 (1.057, 1.119) conservative 
+  ctk20_equal40            ey1                            all       n 4000 sup 1.000 cov 0.964 (0.956, 0.971) ratio 1.083 (1.052, 1.116) conservative 
+  ctk20_equal40            ey0                            all       n 4000 sup 1.000 cov 0.957 (0.948, 0.964) ratio 1.073 (1.040, 1.105) conservative 
+  ctk12_equal40            ate                            all       n 4000 sup 1.000 cov 0.976 (0.968, 0.981) ratio 1.175 (1.142, 1.214) today's reading, owned by X151-F6 (D-c) 
+  iid_invN_lnorm1.5_J50    ate                            supported n 5200 sup 1.000 cov 0.964 (0.957, 0.971) ratio 1.036 (1.014, 1.059) calibrated 
+  iid_invN_lnorm1.5_J50    ey1                            supported n 5200 sup 0.812 cov 0.959 (0.951, 0.967) ratio 1.012 (0.987, 1.039) calibrated 
+  iid_invN_lnorm1.5_J50    ey0                            supported n 5200 sup 0.812 cov 0.957 (0.948, 0.964) ratio 1.012 (0.986, 1.039) calibrated 
+  ltmle_iid_lnorm1_J30     ate_regimen[always vs never]   supported n 4400 sup 0.959 cov 0.954 (0.945, 0.962) ratio 1.028 (0.999, 1.058) calibrated 
+  ltmle_iid_lnorm1_J30     ey_regimen[always]             supported n 4400 sup 0.929 cov 0.950 (0.940, 0.958) ratio 1.002 (0.977, 1.030) calibrated 
+  ltmle_iid_lnorm1_J30     ey_regimen[never]              supported n 4400 sup 0.929 cov 0.957 (0.948, 0.964) ratio 1.031 (1.002, 1.060) calibrated 
+  ltmle_re_lnorm1_J30      ate_regimen[always vs never]   supported n 4400 sup 0.955 cov 0.966 (0.958, 0.973) ratio 1.076 (1.047, 1.107) conservative 
+  ltmle_re_lnorm1_J30      ey_regimen[always]             supported n 4400 sup 0.927 cov 0.959 (0.950, 0.966) ratio 1.039 (1.006, 1.075) conservative 
+  ltmle_re_lnorm1_J30      ey_regimen[never]              supported n 4400 sup 0.927 cov 0.963 (0.955, 0.970) ratio 1.043 (1.009, 1.077) conservative 
+  ltmle_iid_ltmle5         ate_regimen[always vs never]   all       n 4000 sup 1.000 cov 0.979 (0.972, 0.984) ratio 1.042 (1.010, 1.076) conservative 
+  ltmle_re+_ltmle5         ate_regimen[always vs never]   all       n 24000 sup 0.992 cov 0.952 (0.948, 0.955) ratio 1.027 (1.014, 1.040) calibrated 
+  pool:iid_geom_J20+iid_lnorm1_J20 ey1+ey0                        safety    n 20000 sup 0.022 cov 0.956 (0.925, 0.978) ratio  (, ) pass 
+
+reported
+  iid_mix6                 ate                            all       n 4000 sup 0.999 cov 0.947 (0.937, 0.956) ratio 0.907 (0.878, 0.934) red X151-F5
+  iid_mix6                 ey1                            safety    n 4000 sup 0.001 cov 1.000 (0.171, 1.000) ratio 0.623 (0.492, ) pass X151-F5
+  iid_mix6                 ey0                            safety    n 4000 sup 0.001 cov 1.000 (0.171, 1.000) ratio 2.710 (1.933, ) pass X151-F5
+  iid_mix6                 att                            safety    n 4000 sup 0.001 cov 1.000 (0.171, 1.000) ratio 1.901 (1.488, ) pass X151-F4
+  iid_mix30                ate                            all       n 4000 sup 1.000 cov 0.916 (0.905, 0.927) ratio 0.884 (0.861, 0.912) red X151-F5
+  iid_mix30                ey1                            all       n 4000 sup 1.000 cov 0.911 (0.899, 0.922) ratio 0.879 (0.854, 0.908) red X151-F5
+  iid_mix30                ey0                            all       n 4000 sup 1.000 cov 0.942 (0.932, 0.951) ratio 0.952 (0.925, 0.982) red X151-F5
+  iid_mix30                att                            all       n 4000 sup 1.000 cov 0.935 (0.924, 0.945) ratio 0.955 (0.928, 0.981) red X151-F4
+  ct_equal100              att                            all       n 4000 sup 1.000 cov 0.946 (0.936, 0.954) ratio 1.047 (1.015, 1.081) conservative X151-F4
+  ct_equal40               att                            supported n 4000 sup 0.920 cov 0.949 (0.939, 0.958) ratio 1.001 (0.971, 1.036) calibrated X151-F4
+  ct_geom_J50              att                            safety    n 4400 sup 0.063 cov 0.946 (0.900, 0.975) ratio 1.029 (0.925, 1.163) pass X151-F4
+  ctk20_equal40            att                            all       n 4000 sup 1.000 cov 0.969 (0.961, 0.975) ratio 1.099 (1.067, 1.131) conservative X151-F4
+  jk1_iid_lnorm1_J60       ate                            supported n 4400 sup 0.991 cov 0.942 (0.932, 0.951) ratio 0.970 (0.945, 0.999) calibrated X151-F2
+  jk1_iid_lnorm1_J60       ey1                            supported n 4400 sup 0.991 cov 0.942 (0.932, 0.951) ratio 0.972 (0.947, 1.000) calibrated X151-F2
+  jk1_iid_lnorm1_J60       ey0                            supported n 4400 sup 0.991 cov 0.942 (0.932, 0.951) ratio 0.973 (0.947, 1.001) calibrated X151-F2
+
+G4
+  raw J for K ctk4_equal40             ate                            all       n 2000 sup 1.000 cov 0.897 (0.879, 0.914) ratio 1.665 (1.550, 1.780) red  fires ['coverage']
+  total for arm mass ctk4_equal40             ate                            all       n 2000 sup 1.000 cov 0.897 (0.879, 0.914) ratio 1.665 (1.550, 1.780) red  fires ['coverage']
+  V0 for V3 re+_fewlarge             ate                            all       n 12000 sup 1.000 cov 0.967 (0.962, 0.971) ratio 0.888 (0.873, 0.905) red  fires ['narrow']
+  df gate removed re+_fewlarge             ate                            all       n 12000 sup 1.000 cov 0.909 (0.902, 0.915) ratio 1.030 (1.012, 1.050) red  fires ['coverage']
+  Krho_ik - 1 for Krho_ik - 2 ltmle_re+_ltmle5         ate_regimen[always vs never]   all       n 24000 sup 0.992 cov 0.928 (0.924, 0.933) ratio 1.027 (1.014, 1.040) calibrated  fires ['coverage']
+  label reads Tw re_lnorm1_J30            ey1                            anti      n 8000 sup 0.030 cov 0.844 (0.775, 0.898) ratio 0.740 (0.667, 0.830)   fires ['coverage', 'narrow']
+  label reads Tw re_lnorm1_J30            ey0                            anti      n 8000 sup 0.029 cov 0.847 (0.777, 0.902) ratio 0.751 (0.683, 0.843)   fires ['coverage', 'narrow']
+  no condition ltmle_iid_giant0.5       ate_regimen[always vs never]   supported n 2000 sup 0.945 cov 1.000 (0.997, 1.000) ratio 1.425 (1.376, 1.475) red  fires ['wide']
+  sum w for sum w^2 iid_w10_equal100         ate                            all       n 1000 sup 1.000 cov 0.929 (0.905, 0.948) ratio 0.997 (0.944, 1.056) red  fires []
+
+flagged for diagnosis: none
+G4 fired: {'raw J for K': True, 'total for arm mass': True, 'V0 for V3': True, 'df gate removed': True, 'Krho_ik - 1 for Krho_ik - 2': True, 'label reads Tw': True, 'no condition': True}
+gates: {'G0': True, 'G1': True, 'G2': True, 'G3': True, 'G4': True} verdict: pass

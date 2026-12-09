@@ -2,6 +2,13 @@
 
 ## Current state
 
+- F1 registered study `cluster-mass-concentration` PASSED (2026-12-09, RUN cleverly `a8e33bfe`, 4 shards,
+  0 errors, units in `fixes/F1/cmc/result/units/`, `summary.json`/`summary.txt`): G0-G4 true, every
+  mutation control fired, pooled safety 0.956. Routed reds, as declared: iid_mix6 ATE 0.947 and iid_mix30
+  ATE/EY1/EY0 0.916/0.911/0.942 (F5); iid_mix30 ATT 0.935 (F4); conservative ct_equal40 ATE 1.118 and
+  ctk12_equal40 1.175 SE ratio (F6, decision c); jk1 0.942 (F2). Next: Part 2 regenerations of
+  `fixes/F1/runner-brief.md` (about 1,040 core-h; 7 validation tests stay red until then), then the
+  cleverly-tmle PR. F5: D3 phase A and A-SL runners requested; Eric's E1 card pending.
 - State (2026-12-09 04:00Z, thread "Resolve X151 audit blockers"): Eric answered (a) i, (b) lead,
   (c) both (`fixes/F1/d2/decisions.json`). `d2_select.py` run at plans 60911f8c: SELECTED `lead`
   (0 rule-2 failures, score 56; today's rule 74 failures; F3 fails 4 at re_lnorm1_J30). Output in
