@@ -25,7 +25,8 @@ with its reason; the incident that taught it is in git history.
   returns 403); the repos delete merged branches automatically. When a push fails server-side
   ("commit_refs"), push the files through the REST git data API: `git/blobs`, then `git/trees`,
   then `git/commits`, then `-X PATCH git/refs/heads/<branch>`.
-- **Limits.** About 4 cores and 16 GB. A foreground command stops at 10 minutes. Never run the full
+- **Limits.** About 4 cores and 16 GB. A foreground command stops at the timeout you give it, at most 60 minutes (`BASH_MAX_TIMEOUT_MS`
+  on the Default environment since 2026-12-09; 10 minutes in a session started before that). Never run the full
   test suite in the cloud (about 6 hours on 4 cores); run the targeted tests and let CI run the
   rest. A container restarts after its session sits idle; see the keepalive rule in
   [studies](studies.md#runner-briefs).

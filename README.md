@@ -53,6 +53,7 @@ tools/               plans_check.py (layout checker), plans.py (new-row, close-r
                      branches.py and branch-keep.txt (weekly stale-branch cleanup),
                      scratch.py (weekly leftover-scratch sweep),
                      tracker_drift.py (TRACKER against git and GitHub, every three hours)
+                     wait_run.py (a runner's hour-long blocking check)
 .claude/             Claude Code hooks that run the checker during a session
 cloud-setup.sh       the cloud environment's setup script
 ```
