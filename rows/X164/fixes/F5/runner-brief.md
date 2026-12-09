@@ -17,7 +17,7 @@ run already fitted `pilot` and `pilot_c4`; their rows are restored, not refitted
 doing all four shards in sequence needs about 18-24 h wall. Use four runners, one shard each, when the coordinator has
 them. The dry run does not block the study.
 
-**Branch and commit.** Branch `claude/x164-f5`, commit `7ce607ecf39ff498941d213f05eb9e55b2f175af`. That is the pushed head of
+**Branch and commit.** Branch `claude/x164-f5`, commit `634a64bbb6b2cd673f4fce825bca5ce5bea9fe06`. That is the pushed head of
 `claude/x164-f5` after the study commit; the row thread fills it in before it hands this brief out.
 Every stage runs at exactly that commit on a clean tree. The shards refuse anything else, because the
 run guard needs HEAD to equal its pushed upstream and `git status --porcelain` to be empty. The
@@ -37,17 +37,18 @@ the running tree. Never write into `/mnt/project-files`.
 ```bash
 git clone <cleverly-tmle remote> /root/cleverly-tmle   # or reuse the session's clone
 cd /root/cleverly-tmle
-git fetch origin claude/x164-f5 && git checkout --detach 7ce607ecf39ff498941d213f05eb9e55b2f175af
+git fetch origin claude/x164-f5 && git checkout --detach 634a64bbb6b2cd673f4fce825bca5ce5bea9fe06
 git status --porcelain            # must print nothing
 # environment as README.md says (a .venv with the dev extra); every stage uses this interpreter
-# then pin scikit-learn below 1.10 (cleverly-tmle issue #1120)
-.venv/bin/python -m pip install -q 'scikit-learn<1.10' \
-  || uv pip install -q --python .venv/bin/python 'scikit-learn<1.10'
-.venv/bin/python -c 'import sklearn; v = tuple(map(int, sklearn.__version__.split(".")[:2])); assert v < (1, 10), v'
+# then pin scikit-learn to exactly 1.9.1: the pilot reread was verified on it (cleverly-tmle
+# issue #1120 rules out 1.10)
+.venv/bin/python -m pip install -q 'scikit-learn==1.9.1' \
+  || uv pip install -q --python .venv/bin/python 'scikit-learn==1.9.1'
+.venv/bin/python -c 'import sklearn; assert sklearn.__version__ == "1.9.1", sklearn.__version__'
 mkdir -p /root/f5runs
 cat > /root/f5runs/env.sh <<'EOF'
 PY=/root/cleverly-tmle/.venv/bin/python
-PUSHED_HEAD=7ce607ecf39ff498941d213f05eb9e55b2f175af
+PUSHED_HEAD=634a64bbb6b2cd673f4fce825bca5ce5bea9fe06
 export PYTHONPATH=src:.
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1
 J=$(nproc --all)                  # the job count of every command below
@@ -98,15 +99,18 @@ writes a done file only when the stage exits 0. Then make one check at a time:
 python /home/user/cleverly-beta-plans/tools/wait_run.py --pid $(cat /root/f5runs/$STAGE.pid) \
   --log /root/f5runs/$STAGE.stdout.log --done-file /root/f5runs/$STAGE.done \
   --progress-cmd "<the stage's progress command>" --checkpoint-cmd "$CKPT" \
-  --checkpoint-every 60 --max-minutes 50
+  --checkpoint-every 8 --max-minutes 9
 ```
 
-- Run this with the Bash tool's `timeout: 3300000`. Exit 0 means still running, so call it again.
-  Exit 10 means finished. Exit 11 means stopped, so read the log tail and relaunch (section C),
+- Run this with the Bash tool's `timeout: 600000` (the environment caps a foreground call at
+  600000 ms, so a longer `--max-minutes` cannot be used). Exit 0 means still running, so call it
+  again at once.
+- `wait_run.py` measures `--checkpoint-every` from the start of each call, so with 8 and 9 each
+  call that runs past 8 minutes pushes one checkpoint. A long stage therefore pushes about every
+  9 minutes; that is expected.
+- Exit 10 means finished. Exit 11 means stopped, so read the log tail and relaunch (section C),
   unless section A says the stop is the pilot's decision. Exit 12 means the checkpoint push
   failed, so run `$CKPT` by hand and fix it.
-- If the long timeout is refused, or the session paused during a check, use `--max-minutes 9`
-  with `timeout: 600000` and say so in your report.
 - **Never end your turn while a stage is running.** Cloud runners restart when idle, and a
   restart kills background jobs.
 - After a restart, resume from the checkpoints (section C). Do not start over.
@@ -114,7 +118,8 @@ python /home/user/cleverly-beta-plans/tools/wait_run.py --pid $(cat /root/f5runs
 ## A. Stage 0: the pilot (one runner, before any shard)
 
 **Restore the first pilot.** The first pilot run (at `3c204177a6c1b78fe4140616bcd0f111270fbf24`) fitted
-`pilot` and `pilot_c4` and then stopped on a rule the row has since revised. Its rows and
+`pilot` and `pilot_c4`; `pilot_c4` did not proceed because its multipliers did not match (no
+stop rule fired), and the row has since revised the rules. Its rows and
 checkpoints are in `runs/cumulative-bound-rate/pilot.tar.gz` on `claude/x164-f5-ckpt` (commit
 `bf346cb067026c6ddbf59e27bb497645f4513270`). Restore them into the output folder before launching:
 
@@ -145,7 +150,7 @@ echo $! > /root/f5runs/pilot.pid
   compares their rows with the saved ones (relative tolerance 1e-9; fit timings excluded). On
   agreement its `<stage>-run.json` reads `"rows": "reread"`, `fitted_head` names the first
   pilot's commit and `verify_differs` is `[]`. On a difference it refits the whole stage into
-  `/root/f5runs/pilot/refit-7ce607ec` and reads `"rows": "refitted"`; that costs the first
+  `/root/f5runs/pilot/refit-634a64bb` and reads `"rows": "refitted"`; that costs the first
   pilot's 25 min again and is not a failure, but report it with `verify_differs`. `pilot_c7` has
   no saved rows and fits (`"rows": "fitted"`).
 - Progress command: `find /root/f5runs/pilot -name '*.pkl.gz' | wc -l`. It starts at 800 and
@@ -192,7 +197,7 @@ done
 
 Any `REFUSE`, or a missing file, means **no shard runs**. Then:
 
-1. **`clean` false or `head` not `7ce607ecf39ff498941d213f05eb9e55b2f175af`, or the rows neither fitted at it nor reread and
+1. **`clean` false or `head` not `634a64bbb6b2cd673f4fce825bca5ce5bea9fe06`, or the rows neither fitted at it nor reread and
    verified.** The pilot ran on the wrong tree. Report; the
    row decides whether to rerun the pilot. Do not rerun it on your own.
 2. **`failed_keys` > 0.** Stop and report the `failed` list and the log lines of those keys.
@@ -205,17 +210,19 @@ Any `REFUSE`, or a missing file, means **no shard runs**. Then:
    the declared one on a relative metric of a cell it governs (declared: C1 and C2 2/2/2 for
    coverage/SE ratio/bias; C4 3/2/2; the first pilot's rows give exactly these). **Stop.** Report the `multipliers` and `mcse_pair_scaled` blocks. The
    row commits the new values and issues a new commit for this brief. You change nothing.
-5. **`pilot_c4`, `"stopped": true`** (rule `c4_shown_vs_ref`). On the C4 fits where auto shows
-   its interval, auto's coverage falls short of the ref arm's on the same draws by more than the
-   main shown gate's margin, for some estimand, so that gate is likely red. **Stop** and report
-   the `stops` block; the row decides. (The first pilot's rows give a difference of 0.)
+5. Withdrawn. The C4 shown-fit stop (rule `c4_shown_vs_ref`) no longer exists: the comparison is
+   a reading, published as `c4_shown` in `pilot_c4-run.json`, and cannot stop the stage.
 6. **`pilot_c7`, `"stopped": true`.** A C7 withheld share is below 0.85: the floor gate cannot
    pass. **Stop** and report `c7_withheld`.
+7. **Any `<stage>-run.json` whose `versions` does not read `"scikit-learn": "1.9.1"`.** The
+   reread was verified only on that version. **Stop** and report every stage's `versions`.
 
 When every stage reads `OK`, also report, without stopping:
 
 - from `pilot-run.json`: `bias_vs_ref` (auto minus ref absolute bias per estimand, against the
   main margin) and `c1_shown` (the C1 auto shown share against the declared 0.55-0.90 band);
+- from `pilot_c4-run.json`: `c4_shown` (auto minus ref coverage on the draws auto shows, with
+  the number shown; the first pilot's rows give 0 on both estimands, 11 and 7 shown);
 - from `pilot_c7-run.json`: each `c7_withheld` band. A `warn` (withheld share in 0.85-0.95)
   is a reading, not a stop;
 - from `pilot_c7-readings.csv`: the largest `max_weight`, and that every `c7_cf`, `c6_is` and
@@ -322,11 +329,15 @@ checkpoints are on the checkpoint branch. The message gives:
   in each `<stage>-run.json`), failed keys;
 - the pilot check's three lines, with each stage's `rows`, `fitted_head` and `verify_differs`;
   the pilot's `stops`, `mcse_pair_scaled`, `multipliers`, `bias_vs_ref`, `c1_shown` and
-  `proceed`; `pilot_c4`'s `stops`, `mcse_pair_scaled` and `multipliers`; `pilot_c7`'s
+  `proceed`; `pilot_c4`'s `stops`, `c4_shown`, `mcse_pair_scaled` and `multipliers`; each
+  stage's `versions`; `pilot_c7`'s
   `c7_withheld` bands and feasibility readings; the cost check's two ratios;
 - the merged `gates.csv` verdicts, as a count of pass, red and reading by gate kind (`absolute`,
-  `relative`, `control`, `identity`, `trigger`, `floor`, `shown_coverage`), with each red row
-  quoted;
+  `relative`, `control`, `identity`, `trigger`, `floor`, `shown_coverage`; `shown_coverage`
+  is a reading only), with each red row quoted;
+- from the merged `readings.csv`: the two `t2_selectivity` rows (stratum, value, low, high,
+  `gap`, `gap_mcse`). A `not_selective` stratum is not a stop for you, but quote it first: it
+  obliges the row to fix T2 before F5 merges;
 - anything this brief did not foresee, quoted from the log.
 
 ## Prohibitions
