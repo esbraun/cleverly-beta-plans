@@ -1,0 +1,63 @@
+FIT    baseline: fits=100 planned=PlannedFits(fits=100, candidate fits=100, exact) labels=['supported'] ide=0.2063 nonfinite=[] warnings=[]
+FIT    baseline in-sample: fits=10 planned=PlannedFits(fits=10, candidate fits=10, exact) labels=['experimental'] ide=0.2014 nonfinite=[] warnings=[]
+FIT    baseline 5 folds: fits=50 planned=PlannedFits(fits=50, candidate fits=50, exact) labels=['supported'] ide=0.2100 nonfinite=[] warnings=[]
+FIT    natural no Z: fits=60 planned=PlannedFits(fits=60, candidate fits=60, exact) labels=['supported'] ide=0.6049 nonfinite=[] warnings=[]
+FIT    incremental: fits=100 planned=PlannedFits(fits=100, candidate fits=100, exact) labels=['supported'] ide=0.4772 nonfinite=[] warnings=[]
+FIT    incremental two deltas: fits=100 planned=PlannedFits(fits=100, candidate fits=100, exact) labels=['supported'] ide=0.4772 nonfinite=[] warnings=[]
+FIT    incremental no Z: fits=50 planned=PlannedFits(fits=50, candidate fits=50, exact) labels=['supported'] ide=0.4750 nonfinite=[] warnings=[]
+-- sizes and positivity
+REFUSE n=8 < 10 folds [build]: DataError: need at least 10 observations; got 8 @cleverly/data/causal_data.py:965
+FIT    n=30: fits=100 planned=PlannedFits(fits=100, candidate fits=100, exact) labels=['supported'] ide=0.1828 nonfinite=[] warnings=[]
+FIT    1% treated n=2000: fits=100 planned=PlannedFits(fits=100, candidate fits=100, exact) labels=['supported'] ide=0.1773 nonfinite=[] warnings=[]
+FIT    near separation (sep=8): fits=100 planned=PlannedFits(fits=100, candidate fits=100, exact) labels=['supported'] ide=0.1209 nonfinite=[] warnings=[]
+FIT    mediator determines A: fits=100 planned=PlannedFits(fits=100, candidate fits=100, exact) labels=['supported'] ide=0.0818 nonfinite=[] warnings=[]
+FIT    constant mediator: fits=100 planned=PlannedFits(fits=100, candidate fits=100, exact) labels=['supported'] ide=0.2651 nonfinite=[] warnings=[]
+REFUSE constant Z [build]: DataError: Z takes only the value 1; both levels must be present @cleverly/data/validate.py:99
+REFUSE Z with 3 values [build]: DataError: confounder 'Z' takes 3 values. The targeting step of Díaz et al. (2021) tilts P(Z = 1 | A, W) along one logistic submodel, derived for a binary mediator-outcome confounder only. F43 in docs/roadmap.md @cleverly/data/mediation_data.py:115
+CRASH  all-zero outcome: ValueError(None) after 5 fits, planned=PlannedFits(fits=100, candidate fits=100, exact): This solver needs samples of at least 2 classes in the data, but the data contains only one class: np.int64(0) @/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1501
+FIT    p > n: fits=100 planned=PlannedFits(fits=100, candidate fits=100, exact) labels=['supported'] ide=0.1159 nonfinite=[] warnings=[]
+-- missing values
+REFUSE NaN in W1 [build]: DataError: covariates ['W1'] contain missing or non-finite values. Impute them first, or add an explicit missingness-indicator column, so the adjustment set stays well defined. @cleverly/data/validate.py:683
+REFUSE NaN in A [build]: DataError: A has 1 missing value(s) but no treatment observation indicator. Declare one (1 = treatment recorded) with treatment_missingness=<column> on PointTreatment, or treatment_delta=<column> on fit() or Cau @cleverly/data/causal_data.py:2721
+REFUSE NaN in Z [build]: DataError: Z contains missing or non-finite values @cleverly/data/validate.py:91
+REFUSE NaN in M [build]: DataError: the mediators ['M'] hold a missing or non-finite value; a mediation fit reads every mediator on every row @cleverly/data/mediation_data.py:132
+REFUSE NaN in Y [build]: DataError: Y has 1 missing value(s) but no missingness indicator was supplied. Declare one (1 = outcome observed) with missingness=<column> on PointTreatment, or delta=<column> on fit() or CausalData, so the mis @cleverly/data/validate.py:500
+REFUSE inf in M [build]: DataError: the mediators ['M'] hold a missing or non-finite value; a mediation fit reads every mediator on every row @cleverly/data/mediation_data.py:132
+REFUSE pd.NA in M [build]: DataError: the mediators ['M'] hold a missing or non-finite value; a mediation fit reads every mediator on every row @cleverly/data/mediation_data.py:132
+-- categoricals
+REFUSE 1000-level covariate [build]: DataError: covariate 'C' is not numeric, so it is read as categorical, and it has 460 levels (at most 50 are one-hot encoded). If it holds a quantity stored as text, objects or dates, convert it to a numeric dty @cleverly/data/causal_data.py:3208
+FIT    5-level categorical mediator: fits=100 planned=PlannedFits(fits=100, candidate fits=100, exact) labels=['supported'] ide=0.2252 nonfinite=[] warnings=[]
+FIT    category seen once: fits=100 planned=PlannedFits(fits=100, candidate fits=100, exact) labels=['supported'] ide=0.2063 nonfinite=[] warnings=[]
+-- continuous outcome
+REFUSE continuous no q_bounds: DataError(None) after 0 fits, planned=refused DataError: a continuous outcome is rescaled to [0, 1] by its known range; declare it with Targeting(q_bounds=(lower, upper)) @cleverly/estimators/mediation.py:946
+FIT    continuous q_bounds: fits=100 planned=PlannedFits(fits=100, candidate fits=100, exact) labels=['supported'] ide=0.1870 nonfinite=[] warnings=[]
+FIT    continuous at bounds: fits=100 planned=PlannedFits(fits=100, candidate fits=100, exact) labels=['supported'] ide=0.1870 nonfinite=[] warnings=[]
+REFUSE continuous outside bounds: DataError(None) after 0 fits, planned=refused DataError: the outcome leaves the declared bounds [0.2, 0.8] (observed range [0.0410534, 0.978211]); declare bounds that hold every outcome @cleverly/estimators/mediation.py:954
+REFUSE continuous classifier outcome: CapabilityError(None) after 0 fits, planned=refused CapabilityError: outcome_learner=CountC is a classifier, but the outcome family is 'gaussian', so its regression needs a conditional mean. A classifier's predict() returns a class label, one per distinct outcome value. Pass a regressor as outcome_learner=, such as LinearRegres @cleverly/learners/_fitting.py:155
+REFUSE continuous ratio [build]: CapabilityError: the ratio scale needs a binary outcome. Report the effects on scale='difference'. @cleverly/study.py:6556
+FIT    constant continuous outcome: fits=100 planned=PlannedFits(fits=100, candidate fits=100, exact) labels=['supported'] ide=0.0000 nonfinite=[] warnings=[]
+REFUSE binary with q_bounds: DataError(None) after 0 fits, planned=refused DataError: q_bounds rescales a continuous outcome, and this outcome is binary; remove it @cleverly/estimators/mediation.py:934
+-- declarations
+REFUSE declaration weights=: CapabilityError: MediatedTreatment(weights=) is not implemented: the mediation targeting step of Díaz et al. (2021) is fitted on complete, unweighted, indepe
+REFUSE declaration cluster=: CapabilityError: MediatedTreatment(cluster=) is not implemented: the mediation targeting step of Díaz et al. (2021) is fitted on complete, unweighted, indepe
+REFUSE declaration missingness=: CapabilityError: MediatedTreatment(missingness=) is not implemented: the mediation targeting step of Díaz et al. (2021) is fitted on complete, unweighted, in
+REFUSE declaration strata=: CapabilityError: MediatedTreatment(strata=) is not implemented: the mediation targeting step of Díaz et al. (2021) is fitted on complete, unweighted, indepen
+REFUSE overlapping roles: DataError: MediatedTreatment gives the columns ['W1'] more than one role
+REFUSE no adjustment, randomized=False [build]: DataError: no usable covariate columns @cleverly/data/causal_data.py:3225
+FIT    no adjustment, randomized=True: fits=100 planned=PlannedFits(fits=100, candidate fits=100, exact) labels=['supported'] ide=0.1874 nonfinite=[] warnings=[]
+Traceback (most recent call last):
+  File "/home/user/cleverly-tmle/../cleverly-beta-plans/rows/X162/probes/p04_edges.py", line 237, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/user/cleverly-tmle/../cleverly-beta-plans/rows/X162/probes/p04_edges.py", line 194, in main
+    run("treated == control", f, estimand=InterventionalMediation(treated=1, control=1))
+                                          ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 6, in __init__
+  File "/home/user/cleverly-tmle/src/cleverly/study.py", line 3980, in __post_init__
+    _check_mediation_scale(type(self).__name__, self.scale, self.treated, self.control)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/cleverly-tmle/src/cleverly/study.py", line 3937, in _check_mediation_scale
+    raise DataError(
+    ...<2 lines>...
+    )
+cleverly.exceptions.DataError: InterventionalMediation(treated=, control=) name two different treatment levels

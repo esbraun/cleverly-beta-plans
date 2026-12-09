@@ -5,6 +5,10 @@ A_t ~ Bern(expit(-0.2 + 0.5 L_t + 0.4 A_{t-1} - 0.3 W)) (bounded to [0.1, 0.9]),
 C_t ~ Bern(1 - expit(-3 + 0.5 L_t)) retention, Y_t ~ Bern(expit(-0.5 + 0.8 A_t + 0.5 L_t
 + 0.9 Y_{t-1} + 0.3 W)).  The outcome is non-absorbing.  Truth by Monte Carlo of the g-formula
 under static regimes (common random numbers), 4M draws.
+
+``dense="always"`` (the X164 A1 dense control) raises the treatment intercept from -0.2 to 1.8 and
+drops the clip, so most units follow ``always``; ``dense="never"`` lowers it to -2.6, so most follow
+``never``.  The static-regime truths do not depend on it (a static regime never draws from g).
 """
 from __future__ import annotations
 
@@ -18,7 +22,7 @@ def expit(x):
     return 1.0 / (1.0 + np.exp(-x))
 
 
-def _simulate(n, rng, T, regime=None, censor=True):
+def _simulate(n, rng, T, regime=None, censor=True, dense=None):
     w = rng.standard_normal(n)
     y_prev = np.zeros(n); a_prev = np.zeros(n)
     alive = np.ones(n, dtype=bool)
@@ -26,7 +30,10 @@ def _simulate(n, rng, T, regime=None, censor=True):
     means = {}
     for t in range(1, T + 1):
         l = rng.binomial(1, expit(0.3 * w + 0.6 * y_prev - 0.4 * a_prev - 0.2)).astype(float)
-        g = np.clip(expit(-0.2 + 0.5 * l + 0.4 * a_prev - 0.3 * w), 0.1, 0.9)
+        if dense:
+            g = expit({"always": 1.8, "never": -2.6}[dense] + 0.5 * l + 0.4 * a_prev - 0.3 * w)
+        else:
+            g = np.clip(expit(-0.2 + 0.5 * l + 0.4 * a_prev - 0.3 * w), 0.1, 0.9)
         a = rng.binomial(1, g).astype(float) if regime is None else np.full(n, float(regime))
         mu = expit(-0.5 + 0.8 * a + 0.5 * l + 0.9 * y_prev + 0.3 * w)
         y = rng.binomial(1, mu).astype(float)
@@ -43,8 +50,8 @@ def _simulate(n, rng, T, regime=None, censor=True):
     return cols, means
 
 
-def draw(n, seed, T=5, censor=True):
-    cols, _ = _simulate(n, np.random.default_rng(seed), T, censor=censor)
+def draw(n, seed, T=5, censor=True, dense=None):
+    cols, _ = _simulate(n, np.random.default_rng(seed), T, censor=censor, dense=dense)
     return pd.DataFrame(cols)
 
 
