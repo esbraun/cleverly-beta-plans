@@ -45,4 +45,4 @@ One dated entry per step, newest last.
 - 2026-12-09: F10 implemented, plan-reviewed and implementation-reviewed (`fixes/F10/impl-review-1.md`,
   remediated at cleverly-tmle ccd9535a; also fixes a pre-existing shared-arm `SurvivalCTMLE`
   report crash). Docs-impact passes and `nox -s docs` builds. Next step: open the cleverly-tmle PR once
-  #1093 merges, using the PR body that names the branch.
+  #1093 merges, with body `fixes/F10/pr-body.md`.
