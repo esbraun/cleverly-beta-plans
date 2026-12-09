@@ -7,3 +7,11 @@
 13:14:37 6/113 BOOTcf_L0.02_noid 175-200 cpu/rep 56.673s errors 0
 13:14:42 7/113 BOOTcf_L0.02_id 575-600 cpu/rep 57.057s errors 0
 13:14:50 8/113 BOOTcf_L0.02_id 475-500 cpu/rep 57.483s errors 0
+13:37:29 9/113 BOOTcf_L0.02_noid 275-300 cpu/rep 54.704s errors 0
+13:37:34 10/113 BOOTcf_L0.02_noid 375-400 cpu/rep 54.282s errors 0
+13:37:44 11/113 BOOTcf_L0.02_noid 475-500 cpu/rep 54.440s errors 0
+13:37:48 12/113 BOOTcf_L0.02_noid 575-600 cpu/rep 54.295s errors 0
+14:03:32 13/113 BOOTcf_mix6_noid 175-200 cpu/rep 61.317s errors 0
+14:03:39 14/113 BOOTcf_mix6_noid 75-100 cpu/rep 61.865s errors 0
+14:03:47 15/113 BOOTcf_mix6_noid 275-300 cpu/rep 61.590s errors 0
+14:03:58 16/113 BOOTcf_mix6_noid 375-400 cpu/rep 61.952s errors 0
