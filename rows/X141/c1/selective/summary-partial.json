@@ -1,0 +1,24 @@
+{
+ "replicates": 549,
+ "expected": 4800,
+ "complete": false,
+ "replicates_failed": 0,
+ "replicates_mismatched": 0,
+ "match": false,
+ "conflicting_duplicates": [],
+ "broken_lines": [],
+ "calls": 9798,
+ "selection_calls": 6532,
+ "dictionary_calls": 3266,
+ "largest_coef_relative": 1.2659754988842994e-12,
+ "largest_value_relative": 0.0,
+ "smallest_risk_gap": 2.7618492048874914e-09,
+ "inexact_solutions": 0,
+ "solver_paths": {
+  "_lars_starts": 94,
+  "_newton": 6,
+  "_refine": 19
+ },
+ "reference_seconds": 2008.3462014896795,
+ "mismatches": []
+}
