@@ -257,3 +257,202 @@ test, and add the band to the A/B replay listing.
 | R9.4 summary text | Section 4, items 2 and 6: the reason and the summary name the arm and its count. No warning class (section 9, question 2). |
 
 Requested: a re-review of sections 6 and 7 (plan section 8, step 1).
+
+## Re-review
+
+Reviewer: adversarial plan reviewer (Opus), 2026-12-09, on plan rev 2, `X151-F14-draft.md` and
+`probes/out/*.txt`, with F1 plan section 4a and `fixes/F1/d2/result/d2_select-output.txt` as
+context. I ran no fits. The binomial and Clopper-Pearson figures below are exact; I computed them
+with scipy.
+
+### Verdict
+
+**Not clean.** Rev 2 answers R1-R9 in substance: the rules are per-cell and per-bin, the bootstrap
+pilot is added, E1 is corrected, the smooth, ATT, weighted and 3-arm cells are added, F14 is
+filed, and bands and precedence are covered. But the floor rule and several registered rows have
+operating characteristics that defeat them. Noise alone would push F up or end in rule 6. Some
+rows cannot reach a 0.95 pass probability at the stated R. Some checks have nothing to measure.
+Items 1-5 must change before D3 runs. Items 6-9 must change before registration.
+
+**E2.** Option (a) is statistically sound and stays adopted. Its D3 half needs the redesign in
+item 5, and its registered cell needs the R and cost in item 4.
+
+**F14 draft.** It is accurate against `uncl_att.txt` (item 11).
+
+### Status of R1-R9
+
+- R1: addressed in form (per-cell bins, bounding arm, no-solution branch, R stated). The bin
+  rules' false-fail behaviour and rule 5's routing are not sound (items 1 and 2).
+- R2: addressed. The pilot's qualifying rule is underpowered (item 6).
+- R3: the text is addressed. The SuperLearner block cannot place F_SL (item 5).
+- R4: addressed.
+- R5: addressed. The smooth ATT cells do not reach below 100 (item 10).
+- R6: addressed. F14 is accurate (item 11).
+- R7: addressed.
+- R8: 8.1, 8.3, 8.4 and 8.6 are addressed. The safety selection (8.2) contradicts its gate
+  (item 3). Control 4 from 8.5 measures nothing, and control 5's power is not stated (item 9).
+- R9: addressed.
+
+### Items
+
+1. **Major. D3 rules 1-2 have no family-wise operating characteristic, so noise can block the
+   correct F.**
+   - **The noise.** Each gated bin with at least 400 replicates must read a point coverage of at
+     least 0.935. Exact probabilities that a bin at true coverage 0.95 reads below that:
+
+     | bin size | P(point < 0.935) |
+     | --- | --- |
+     | 400 | 0.073 (the plan says 0.09) |
+     | 600 | 0.042 |
+     | 1000 | 0.015 |
+
+     At a true coverage of 0.945, which is plausible just above F given mechanism 3, these figures
+     are about three times larger.
+   - **How many bins.** For F = 100, roughly 30-40 cell-estimand bins are gated: the ladder at
+     lo 0.04-0.07 × {id, no id}, the ATT ladder, the smooth cells, the weighted cell and the 3-arm
+     cell. The pass probability of the correct F under pure noise is therefore well under 0.5.
+   - **The pooled bar adds to it.** Rule 1's pooled point ≥ 0.94 fails a true 0.945 with
+     probability 0.15 at 2000 and 0.08 at 4000.
+   - **The plan's claim fails.** "A false fail raises F by one step" does not hold. A false fail
+     in a bin of a high-count cell, such as lo 0.07 or ATT hi 0.7, sits in a gated bin for every
+     candidate. It blocks them all, and the run ends in rule 6 with no floor.
+   - **Fix.** Make rule 2 a test for evidence of failure: a bin fails only if its 99% CP upper end
+     is below 0.95, Bonferroni or Holm adjusted over the gated bins. Keep rule 1's pooled bar as
+     the positive claim. Before the run, simulate from the expected bin sizes, read off the ladder
+     and smooth count spreads, the probability that the true F passes when every bin sits at 0.95
+     and at 0.945. Require at least 0.9 at 0.95 and state the figure in section 6.
+
+2. **Major. Rule 5's routing depends on F, so it breaks rule 6.**
+   - **The rule.** "At least 3F in every replicate" admits more cells as F grows.
+   - **F = 200.** 3F = 600 exceeds the mix EY0 control count of about 535. The mix EY0 re-enters
+     rule 2, and the unclustered mix30 EY0 proxy reads 0.929.
+   - **F = 300.** 3F = 900 exceeds the ct_equal100 and iid_equal100 counts of about 820.
+     ct_equal100 EY0 reads 0.941 and its ATT 0.937 (D2, R = 4000). At a bin of 2000 replicates,
+     those fail point ≥ 0.935 with probability about 0.2-0.4.
+   - **The effect.** The no-floor path's extensions are blocked by exactly the readings rule 5
+     was written to exclude.
+   - **Fix.** Fix the routed set before the run, independent of F: either a count such as
+     κ ≥ 450 (3 × the largest regular candidate) or a named list of cell-estimands.
+
+3. **Major. The safety block's selection contradicts its gate, and the gate ignores precedence.**
+   - **Selection against gate.** A cell chosen by "p90 count under F" can have up to 10% of its
+     replicates above F. The gate asks for a `sparse_arm_plugin` share of at least 0.99, so a
+     cell selected by its own rule can fail. The text "at least 0.99 with probability about 1" is
+     false.
+   - **Precedence.** With `id`, mix6 EY1, EY0 and ATT are `withheld` under the F1 lead: D2 reads
+     a supported share of 0.001. The clustered ATT is grid `experimental` (F4). Under section 4's
+     precedence they never read `sparse_arm_plugin`.
+   - **Fix.**
+     - Select safety cells by D3's share with κ < F at or above 0.995, using the upper confidence
+       end on D3's replicates.
+     - Gate on "share not `supported`" (`sparse_arm_plugin` or a higher-precedence status) and
+       report the split.
+     - State in D3 that the mix6-with-id cell reads only the ATE (the others show no interval).
+
+4. **Major. Registered rows at R = 1000 cannot reach a 0.95 pass probability, and the cost is
+   understated.**
+   - **The bar.** The 99% CP lower end ≥ 0.92 needs a point of at least 0.942 at R = 1000.
+   - **Exact pass probabilities.**
+
+     | R | true 0.95 | true 0.945 | true 0.94 |
+     | --- | --- | --- | --- |
+     | 1000 | 0.889 | 0.692 | 0.428 |
+     | 1800 | 0.995 | 0.943 | 0.743 |
+     | 2000 | 0.998 | 0.970 | 0.815 |
+
+   - **Fix.**
+     - Set the SuperLearner row (E2 (a)) and the bootstrap row to R ≥ 2000, or derive R from the
+       Jeffreys rule now and put it in the budget.
+     - The SuperLearner row then costs about 2000 × 150 s ≈ 83 CPU-hours, not 42. The
+       cross-fitted bootstrap row costs about 32, not 16.
+     - Restate the total, which comes to about 130 CPU-hours with both optional blocks.
+
+5. **Major. The D3 SuperLearner block cannot place F_SL as its rule says.**
+   - **Precision at R = 300.**
+     - The SE ratio's 99% half-width is about ±0.10, so "interval reaches 0.96" passes a true
+       ratio near 0.86.
+     - A cell at the C=1 mix30 truth of about 0.927 passes "point ≥ 0.935" with probability
+       0.31.
+     - A calibrated cell fails that test with probability 0.12.
+   - **Candidates.** The candidates are three cell medians (about 40, 57 and 109). They are
+     quoted on `C=1` counts, although SuperLearner-fitted counts differ, and "above 109" has no
+     cell to test.
+   - **E2 (a) is sound; this allocation is not.** Spend the same ~900 fits after F_C1 is known:
+     - one SuperLearner cell whose SuperLearner-fitted median count is about 1.0-1.2 × F_C1, at
+       R = 600. It is a failure detector: raise F one step if its 99% CP upper end is below 0.95
+       or its SE-ratio upper end is below 0.96. Its power: it detects a true 0.92 with
+       probability 0.64 and a true 0.90 with probability 0.98, and it falsely flags a true 0.95
+       with probability 0.003. State these.
+     - mix6, no `id`, at R = 300, report-only: does the failure exist under the defaults?
+     - Name the count read (the SuperLearner-fitted bounded `g_n`).
+
+6. **Moderate. The bootstrap pilot's qualifying rule rejects a calibrated bootstrap.**
+   - **Coverage gate.** A point ≥ 0.94 at R = 400 passes a true 0.95 with probability 0.85 per
+     reading, and 0.23 across the 9 readings (3 cells × 3 estimands).
+   - **SE-ratio gate.** "SE-ratio interval contains 1" disqualifies a conservative variant. The
+     cross-fitted bootstrap reads 1.17-1.33 elsewhere.
+   - **The mix6-with-id cell.** Its EY1 and ATT are `withheld` (lead), and its ATT is F4, so it
+     measures the ATE only.
+   - **Fix.**
+     - Qualify per estimand on the readings pooled over cells: CP lower end ≥ 0.92 and point
+       ≥ 0.935 on 1200 replicates.
+     - Make the SE-ratio gate one-sided (lower end ≥ 0.96), and report width.
+     - Replace mix6-with-id by k = 30 lo 0.02, no `id`.
+     - State the pass probability at 0.95.
+
+7. **Moderate. The calibration block's criteria and estimand lists.**
+   - **The SE-ratio criterion is unstated.** The plan says only "true ratio within about
+     [0.96, 1.04]". D2's ct_equal100 reads 1.036-1.054, with lower ends 1.005-1.021, so a
+     two-sided criterion fails a calibrated, conservative cell. State a one-sided criterion, or
+     the project's `se_ratio_band`, and its pass probability.
+   - **ATT on the k = 30 cells.** "ATE, EY1, EY0, ATT" on every calibration cell gives the ATT
+     nothing to measure there: at hi 0.9 the control count is 57-75, under F.
+   - **EY0.** It is routed out in D3 but gated here. The unclustered mix30 EY0, at about 0.929,
+     would fail at R = 4000 with probability about 0.6.
+   - **Fix.**
+     - List per cell only the estimands whose κ p10 is at least 1.5F.
+     - Gate EY0 only where D3 reads it passing. Otherwise make it report-only with the F6/F3
+       pointer.
+   - **The ATT-controls block.** Its "coverage over supported replicates" is empty for F above
+     about 75. Specify no `id` for k = 30 hi 0.9, or the row is F4 `experimental`.
+
+8. **Moderate. The boundary block and the R raise need a fallback.**
+   - **The gap.** Rule 1 admits a boundary cell at point 0.935. A registered boundary row with
+     2000 supported replicates passes the CP bar with probability 0.82 at a true 0.94.
+   - **Why raising R may not close it.** A Jeffreys predictive built from D3 bins of 400-1000
+     replicates carries an SD of about 0.007-0.01. The predictive pass can therefore stay below
+     0.95 at any R.
+   - **Fix.** Pre-declare the fallback: cap R (for example 8000). If the cap does not reach 0.95,
+     move to the next cell up in count, or raise F one step. Budget the expected R.
+
+9. **Moderate. Two mutation controls.**
+   - **Control 4 (count on unbounded `g_n`) measures nothing.**
+     - At lo 0.01 (median 38.6) and smooth (0.01, 2) (48.4), the bounded and unbounded counts
+       are both under every candidate F, so the label shares are identical.
+     - The unbounded count is the lower one, so this mutation is stricter and cannot show a
+       coverage failure.
+     - Keep fast-suite test 5. In the study, either drop control 4 with that reason, or use a
+       cell where the bounded count straddles F while truncation binds (for example smooth
+       (0.01, 5): count 106, bound share 0.01) and state what it can show.
+   - **Control 5 and the weighted cell are unspecified.** "Chosen so the weighted count is near
+     100" is not a law. My arithmetic for w ∝ 1/g at lo 0.03 gives a w/g count of about 43.
+     - Fix the weight law and compute both counts by Monte Carlo before the run.
+     - State control 5's power.
+     - Confirm that the weighted fit (T06 covers `binary_biased_sample`) and the 3-arm fit (T08)
+       read `supported` at those laws. Otherwise their label checks have nothing to measure.
+
+10. **Minor.**
+    - **Smooth ATT cells.** The mirrored (0.02, 3) and (0.03, 3) cells give control counts of
+      about 120 and 180, so they cannot span 60-100. Add a mirror of (0.01, 2) or (0.02, 2).
+    - **The scale block.** It should state its cluster structure.
+    - **Probability wording.** Section 6's "400 at 0.95 → 0.09" is 0.073 exactly.
+
+11. **Minor. The F14 draft is accurate against `uncl_att.txt`.**
+    - **What matches.** All four rows match: coverage, CP ends, SE ratio and interval, bias, 2000
+      of 2000 `supported`, `T02.binary`. The true-`g` counts match: treated 42.2, control 21.7
+      (18.5, 25.4). The ATT's D2 contrast 0.742 matches. The id is unused on every branch.
+    - **Nits.**
+      - "8.2 CPU-minutes" is not in the output.
+      - The read step prints the commit only when `CLEVERLY_COMMIT` is set.
+      - The script hard-codes the D2 path under `/home/user/cleverly-beta-plans`. Say both in
+        the repro line.
