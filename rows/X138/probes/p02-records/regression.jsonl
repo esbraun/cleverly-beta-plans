@@ -44,3 +44,11 @@
 {"set": "grid", "task": "regression", "member": "random_forest", "rows": 30000, "p": 100, "width": 355, "repeat": 0, "wall_s": 411.646, "cpu_s": 409.8}
 {"set": "grid", "task": "regression", "member": "lasso", "rows": 30000, "p": 100, "width": 355, "repeat": 0, "wall_s": 1.227, "cpu_s": 1.23}
 {"set": "holdout", "task": "regression", "member": "hist_gradient_boosting", "rows": 90000, "p": 30, "width": 106, "repeat": 0, "wall_s": 8.429, "cpu_s": 8.37}
+{"set": "holdout", "task": "regression", "member": "random_forest", "rows": 90000, "p": 30, "width": 106, "repeat": 0, "wall_s": 456.02, "cpu_s": 454.46}
+{"set": "holdout", "task": "regression", "member": "lasso", "rows": 90000, "p": 30, "width": 106, "repeat": 0, "wall_s": 1.259, "cpu_s": 1.25}
+{"set": "holdout", "task": "regression", "member": "hist_gradient_boosting", "rows": 90000, "p": 100, "width": 355, "repeat": 0, "wall_s": 29.533, "cpu_s": 29.37}
+{"set": "holdout", "task": "regression", "member": "random_forest", "rows": 90000, "p": 100, "width": 355, "repeat": 0, "wall_s": 1605.24, "cpu_s": 1598.18}
+{"set": "holdout", "task": "regression", "member": "lasso", "rows": 90000, "p": 100, "width": 355, "repeat": 0, "wall_s": 4.027, "cpu_s": 4.03}
+{"set": "reserve", "task": "regression", "member": "hist_gradient_boosting", "rows": 60000, "p": 60, "width": 213, "repeat": 0, "wall_s": 11.239, "cpu_s": 11.22}
+{"set": "reserve", "task": "regression", "member": "random_forest", "rows": 60000, "p": 60, "width": 213, "repeat": 0, "wall_s": 581.22, "cpu_s": 578.94}
+{"set": "reserve", "task": "regression", "member": "lasso", "rows": 60000, "p": 60, "width": 213, "repeat": 0, "wall_s": 1.448, "cpu_s": 1.45}
