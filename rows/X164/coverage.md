@@ -22,7 +22,7 @@ Findings review 1 ([findings-review-1.md](findings-review-1.md)) confirmed F1 an
 | item | verdict |
 | --- | --- |
 | known truth, five-node repeated outcome (extra focus), 200 reps n = 2,000, cross-fitted (5 folds) | pass (p02): every |bias| under 1 MCSE, SE ratio 0.97 to 1.04, coverage 0.920 to 0.965 at every horizon |
-| known truth, five-node repeated outcome, in sample | **alarm A1** (p02, p07): horizons 1 to 4 pass; at horizon 5 coverage 0.850 to 0.885 and SE ratio 0.77 to 0.89 in SDR, and the same in LTMLE on the same draws (0.860 to 0.885, 0.79 to 0.91). `SparseInfluenceWarning` fires on the horizon-5 levels in 89% to 100% of fits but on the contrast in 12%. Label: experimental (no row at five nodes). Eric chose a declared study (2026-12-09) |
+| known truth, five-node repeated outcome, in sample | **alarm A1** (p02, p07): horizons 1 to 4 pass; at horizon 5 coverage 0.850 to 0.885 and SE ratio 0.77 to 0.89 in SDR, and the same in LTMLE on the same draws (0.860 to 0.885, 0.79 to 0.91). `SparseInfluenceWarning` fires on the horizon-5 levels in 89% to 100% of fits but on the contrast in 12%. Label: experimental (no row at five nodes). Eric chose a declared study (2026-12-09). First read (`studies/a1_read.py`, rungs 2k, 8k, 32k; plans #1503, #1504, and #1507 for 32k): G1 confirmed, G3 dense controls pass; at 32k cross-fitted, `ey[always]` covers 0.951 but `ey[never]` 0.922 to 0.923 and the contrast 0.931 to 0.932, SE ratio about 0.91 with intervals wholly below 1, in both estimators; trend from 8k to 32k unclear. Routed to the conditional 128,000 rung (runners A1-d, A1-e); if still unclear, X164-F5 with severity at a findings review |
 | SDR against LTMLE and truth: end of study, MSM, survival, competing risks, repeated (n = 4,000, 5 folds) | pass (p06): |SDR - LTMLE| at most 0.07 SE, |SDR - truth| at most 1.68 SE; labels `supported` on rows G23, G24.msm, G24.survival, G24.competing, G38 |
 | exact identities with oracle nuisances | pass by the shipped exact-law tests (read): E1 to E3, E2b and E8 on `tests/discrete_law_repeated.py` with saturated fits, plus eleven mutation controls in `test_repeated_outcome_sdr_mutations.py` and `test_sdr_construction.py` against an independent recursion. The X145 oracle learners cover point routes only; no sequential-regression oracle exists for the harness law |
 | TMLE against one-step ladder | n/a: SDR fits no fluctuation; the analogue (SDR against LTMLE on the same nuisances) is the p06 row |
@@ -80,10 +80,10 @@ Findings review 1 ([findings-review-1.md](findings-review-1.md)) confirmed F1 an
 | item | verdict |
 | --- | --- |
 | `planned_fits` against counted learner calls | pass (p04): 18/18 in sample, 120/120 at 5 folds, 240/240 with `repeats=2`, 72/72 with `n_bootstrap=3` |
-| R0, n ladder, p ladder (L0), SDR repeated outcome at 5 nodes, 10 folds | pending: running (`scale/`) |
-| R1 (CatBoost) and threads cells | pending: runner brief |
-| memory guard against measured peak | pending: scale cells |
-| default library | recorded (p06 note): 325.6 s at n = 2,000, 3 nodes, 5 folds; belongs to X138 |
+| R0, n ladder, p ladder (L0), SDR repeated outcome at 5 nodes, 10 folds | **X164-F6** (major): 1M x 100 extrapolation 17.4 GB above the data, p20 at 8.4 designs; R0 overhead 399 s against 1,585 s, fitted n exponent 1.14 and p exponent 1.02 pass ([evidence](../X137/audit-evidence-X164.md)) |
+| R1 (CatBoost) and threads cells | pass: R1 6.4 designs, 2.13 GB above the data; R2 overhead 2,656 s against 4,302 s; `thread_limit(4)` no gain; `n_jobs=4` not measured (refused by the guard) ([X136 evidence](../X136/audit-evidence-X164.md)) |
+| memory guard against measured peak | recorded, not a finding: `n_jobs=4` at R1 refused at a predicted 28.3 GiB (about 10 GB estimated from the serial cell; not measured); the guard names the shape as outside its calibration; evidence for X136 and X137 |
+| default library | not attempted at R1; p06 recorded 325.6 s at n = 2,000, 3 nodes, 5 folds. Folded into X163-F10 (major, time, owner X138) for the longitudinal routes |
 
 ## C7 API consistency
 
@@ -93,4 +93,3 @@ Findings review 1 ([findings-review-1.md](findings-review-1.md)) confirmed F1 an
 | global state (p08) | pass: an SDR and an LTMLE cross-fitted fit leave the NumPy and `random` global states, warning filters, `np.geterr`, sklearn config and print options unchanged |
 | result surface: `summary`, `to_frame`, `curve`, `contrast`, `ratio`, `plotting.curve`, `diagnostics.support`, `assess` | pass (p04) |
 | frame not mutated | pass (p03) |
-| global state (NumPy RNG, warning filters, rcParams, thread pools) | pending: p08 |
