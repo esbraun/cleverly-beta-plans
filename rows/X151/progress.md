@@ -5,6 +5,15 @@
 - FREEZE: keep cleverly-tmle `claude/project-thread-rnoq4v` at `a8e33bfe` until every Part 2 runner has
   made its worktree (the regen brief checks HEAD = RUN against that branch). F5 code waits or goes
   out as patches in plans until then.
+- F5 STATE (2026-12-09, latest): D3 selected none (no Kish floor passes: rule 1 rejects up to F=150,
+  rule 3 fails from 120). Plan rev 5.2 (`fixes/F5/plan.md` section 6b) replaces label-only with an
+  HC3-type 1/vs variance correction, t(vs-1) reference and a low label floor, chosen on a fresh run
+  (seed stream `x151-f5-d4`, about 59 CPU-h). Confirmed ready at plans `e46d448c`
+  (`fixes/F5/plan-review-1.md` "Confirmation of rev 5.2"). Cards waiting on Eric: E3 (change E1 to
+  correct+label) and E4 (per-cell 0.935 null). If E3 option 1: record in `fixes/F5/d3/decisions.json`,
+  ask the coordinator to hold the F1 Part 2 runners that overlap F5 (list in
+  `fixes/F5/probes/out/r51_regen.txt`, about 1,419 core-h), write the d4 declaration and runner brief,
+  then implement in cleverly-tmle after the FREEZE lifts and regenerate F1+F5 once (about 2,400 core-h).
 - F1 registered study `cluster-mass-concentration` PASSED (2026-12-09, RUN cleverly `a8e33bfe`, 4 shards,
   0 errors, units in `fixes/F1/cmc/result/units/`, `summary.json`/`summary.txt`): G0-G4 true, every
   mutation control fired, pooled safety 0.956. Routed reds, as declared: iid_mix6 ATE 0.947 and iid_mix30
