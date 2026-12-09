@@ -2,7 +2,7 @@
 
 ## Current state
 
-- State (2026-12-09 09:10 UTC): label fixes F5, F7, F9, X151-F12 (first part), X156-F8, X150-F6
+- State (2026-12-09 plan phase end): label fixes F5, F7, F9, X151-F12 (first part), X156-F8, X150-F6
   and the minors are merged (see the log). Open on cleverly-tmle:
   - X182-F8: PR #1099 (branch `claude/x182-f8-study`, head 4d3fc8bb): study
     `clustered-in-sample-tmle` run and registered as row T12; hard qualifier `large_clusters`
@@ -12,26 +12,29 @@
     phase-two rows keys `user_weights="non_constant"` and matches no row): PR #1102 (branch
     `claude/x182-f12`). Waiting on CI.
   - X182-F10: implemented and reviewed on `claude/project-thread-8so6ov`; PR after #1093.
-- Open work, not started:
-  1. Cluster-size gap in the other clustered rows. `large_clusters` (#1099) keys only
-     `scheme == "in_sample"`. The stacked and fold-evaluated clustered rows (T09
-     `clustered-tmle`, T10 `clustered-unequal-cvtmle` both schemes, T11.stacked,
-     T37.clustered / T37.few_cluster (30 clusters of 34 rows), T42.clustered, D04, D05) match a
-     fit at any cluster size. Starting design: each clustered row declares the largest cluster
-     (rows) and largest share its study's law drew, recomputed by a test from the study module
-     as `test_support_rows.py` does for T12, and `point_key` keys a hard qualifier when the fit
-     exceeds the row's limits (or a per-scheme limit if the rows of a scheme share one). Needs a
-     plan and an Opus plan review; studies moved: none expected (labels only).
-  2. X165-F6: `G66` names both the three-node learned-regimen row and the blip projection rows
-     (X165 promises P33). Give one of them a new id and update the cross-references.
-  3. Refusal-table cross-check against X145's output (dose-response fits write no record by
-     design, `DOSE_RESPONSE_MEASURED`: exempt them).
-  4. A7 horizons; row-level p03 (needs p01's cell resolution); the X156-F6 repros
-     (`X156-F6/`, `X156-repros/`).
+- Plan phase for items 1 to 4: DONE (2026-12-09). All plans Opus-reviewed to clean.
+  1. X182-F13 (cluster-size gap in the clustered rows other than T12): finding
+     `external-review/library-audit-2026-12-06/findings/X182-F13.md` (major, label; witnesses
+     on #1099 4d3fc8bb). Plan `fixes/F13-cluster-limits/plan.md` Rev 3 (reviews 1, 2 beside it):
+     option `cluster_size=(by_rows, by_weight)` max/mean imbalance over the fit and each
+     stratum, exact-id `CLUSTER_LIMITS`, required on both sides; replaces #1099's
+     `large_clusters`. Implement on main AFTER #1099 merges. Studies moved: none.
+     Follow-up finding X182-F14 (minor, open, owner X182): cluster count within a tier and
+     size spread that max/mean does not bound.
+  2. X165-F6: plan `fixes/X165-F6/plan.md` Rev 3 (review-1.md holds reviews 1 and 2): the
+     learned three-node row becomes `G47.three_node`; blip rows keep G66 (manifest embeds it);
+     engine test scoped to bare parents plus a mutation control.
+  3. Refusal-table cross-check and 4. A7 horizons / reference_df checks: plan
+     `fixes/cross-checks-plan.md` Rev 2 (probes p16 refusal table, p17 K-node horizons incl.
+     survival at K=6,7, exact reference_df counts; kinds_of / T_REFERENCE_SLUGS extension in the
+     strict-p03 minors batch after F13). X156-F6 repros: done.
 - Not X182: the law CS regeneration of `learner_assessment_families` is left to X132.
 - Running jobs: none for X182.
-- Open decisions: none.
-- Next: merge #1099 and #1102 on green; then items 1 to 4 (item 1 first: it is a label bug).
+- Open decisions: F13 equal-size rows (strict measured sizes vs a tolerance), card to Eric
+  posted 2026-12-09 in thread "Finish audit row X182"; the implementation phase reads the answer.
+- Next phase: IMPLEMENTATION, in order: F13 (after #1099 merges), X165-F6, cross-check probes
+  p16/p17 and reference_df checks, then the strict-p03 minors after F13. #1099, #1102, #1087,
+  Fix-21, X148-F11, X141 stay with thread "Land X182 findings and owed reruns".
 
 ## Log
 
@@ -60,3 +63,6 @@ One dated entry per step, newest last.
   remediated at cleverly-tmle ccd9535a; also fixes a pre-existing shared-arm `SurvivalCTMLE`
   report crash). Docs-impact passes and `nox -s docs` builds. Next step: open the cleverly-tmle PR once
   #1093 merges, with body `fixes/F10/pr-body.md`.
+- 2026-12-09: plan phase for items 1 to 4: filed X182-F13 and X182-F14; plans F13 Rev 3,
+  X165-F6 Rev 3, cross-checks Rev 2, each Opus-reviewed to clean; equal-size card to Eric.
+  Studies moved: none. Next phase: implementation.
