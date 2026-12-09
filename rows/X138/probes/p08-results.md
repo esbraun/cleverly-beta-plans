@@ -33,4 +33,19 @@ CPU seconds, plain vs weighted (uniform [0.5, 3]), against the model.
 Reading: weights cost boosting 2.2x to 3.6x (sklearn's weighted binning); forest cost depends
 on the design (the ATE witness's design matched its model; this one is 1.7x to 2.7x).
 
-## Ledger: discrete survival 3k x 20 (pending)
+## Ledger: discrete survival 3k x 20, serial, threads unset (`p08-survival-3000.json`)
+
+Plan point 611.9 core-s; whole-fit CPU 2217.3 s (point/CPU 0.28); 2,700 fits logged = 2,700
+planned; member CPU 2183.8 s, so non-fit overhead is 1.5% (plan-a1 gate passes).
+
+| member / task | fits | mean rows | mean width | CPU s | model s | CPU/model |
+| --- | --- | --- | --- | --- | --- | --- |
+| boosting / classification | 420 | 1728 | 20.6 | 348.3 | 58.3 | 6.0 |
+| boosting / regression | 480 | 1043 | 20.0 | 359.4 | 45.6 | 7.9 |
+| lasso / classification | 420 | 1728 | 20.6 | 115.3 | 46.2 | 2.5 |
+| lasso / regression | 480 | 1043 | 20.0 | 22.0 | 8.8 | 2.5 |
+| forest / classification | 420 | 1728 | 20.6 | 382.7 | 169.4 | 2.3 |
+| forest / regression | 480 | 1043 | 20.0 | 956.2 | 278.7 | 3.4 |
+
+Reading: same pattern as LTMLE. Counts right, overhead negligible, per-fit prices low; boosting
+most (weights on continuous columns, small rows), forest by design shape (coded columns).
