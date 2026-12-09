@@ -72,3 +72,8 @@ One dated entry per step, newest last.
   study; probes and outputs in fixes/F5/probes/ (about 4.5 CPU-hours).
 - 2026-12-09: F5 plan rev 2 (review 1 remediated); R6 run: unclustered mix6 ATT 0.829 at R = 2000,
   drafted as X151-F14; rev 2 probes in fixes/F5/probes/ (about 0.3 CPU-hours, `cd198b3d`).
+- 2026-12-09: F5 plan rev 3 (re-review items 1-11 remediated): Holm failure tests plus a pooled
+  boundary bar, fixed routed set, safety gate on the not-`supported` share, registered rows at
+  R >= 2000, SuperLearner detector block; probes `oc_floor.py` (no fits) and `lab_w3.py`
+  (cleverly-tmle `f0ae0abd`, 7 CPU-seconds). D3 about 28 / 67 CPU-hours, registered about 20 core
+  / 135 with both optional blocks.

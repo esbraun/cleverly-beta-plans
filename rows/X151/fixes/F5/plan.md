@@ -1,9 +1,11 @@
-# X151-F5 (with F4): fix plan, rev 2
+# X151-F5 (with F4): fix plan, rev 3
 
-Rev 2, 2026-12-09, remediates `plan-review-1.md` (R1-R9; the mapping is in that file's
-"Remediation"). Rev 1 was written at cleverly-tmle `3c99ab41`. The rev 2 probes ran at `cd198b3d`
-(branch `claude/project-thread-rnoq4v`, which carries the F1 `lead` rule, `fixes/F1/plan.md`
-section 4a, on top of main; `3c99ab41` is its ancestor). Plan only: no library code has changed.
+Rev 3, 2026-12-09, remediates the re-review in `plan-review-1.md` (items 1-11; the mapping is in
+that file's "Re-review remediation"). Rev 2 remediated R1-R9 ("Remediation"). Rev 1 was written at
+cleverly-tmle `3c99ab41`. The rev 2 probes ran at `cd198b3d` (branch `claude/project-thread-rnoq4v`,
+which carries the F1 `lead` rule, `fixes/F1/plan.md` section 4a, on top of main; `3c99ab41` is its
+ancestor). The rev 3 label probe `lab_w3.py` ran at `f0ae0abd` on the same branch; `oc_floor.py`
+fits nothing. Plan only: no library code has changed.
 
 ## 0. Sources and scope
 
@@ -19,7 +21,9 @@ Sources:
   `cells.py`, `truths.json`, `result/d2_select-output.txt`).
 - The probes in `probes/`, with their outputs in `probes/out/`. Rev 1's used about 4.5 CPU-hours;
   rev 2 added about 0.3 CPU-hours (`uncl_att.py`, `lab01.py`, `timing.py`, and three no-fit
-  scripts). All ran with `OMP_NUM_THREADS=1` on Python 3.13.
+  scripts); rev 3 added `lab_w3.py` (7 CPU-seconds) and `oc_floor.py` (no fits; about 5 minutes
+  of simulation at 1000 simulated D3 runs per scenario). All ran with `OMP_NUM_THREADS=1` on
+  Python 3.13.
 
 The D2 mix law is 100 clusters of 20 rows, n = 2000, with S1 covariates and a binary outcome. The
 propensity is `hi` = 0.9 in `k` clusters and `lo` elsewhere: mix30 is k = 30 and mix6 is k = 6,
@@ -122,7 +126,8 @@ for the count tracking calibration. Two other readings on the same scale:
 
 **The unclustered ATT (new finding, `X151-F14-draft.md`).** One real unclustered fit per replicate
 (no `id`), D2's mix6 law and learners, the library's shown interval, R = 2000, cleverly-tmle
-`cd198b3d` (`probes/uncl_att.py`, `probes/out/uncl_att.txt`; 8.2 CPU-minutes):
+`cd198b3d` (`probes/uncl_att.py`, `probes/out/uncl_att.txt`; about 8 CPU-minutes, timed by the
+session, not printed by the script):
 
 | estimand | coverage (99% CP) | SE ratio (99% bootstrap) | label |
 | --- | --- | --- | --- |
@@ -175,8 +180,8 @@ restores coverage at a count of about 55 here (section 1, mechanism 1). But the 
 from a fit whether the user's propensity learner is shrunk in the sparse stratum: the shrinkage is
 visible only against the truth. The count is computable per fit, and below it the interval's
 calibration depends on the learner. The floor therefore withdraws the `supported` claim where that
-claim depends on something the library cannot check, and D3 calibrates it on both the `C=1` learner
-and the default SuperLearner (section 6).
+claim depends on something the library cannot check. D3 calibrates it on the `C=1` learner and
+checks it at the selected floor on the default SuperLearner, which can raise it (section 6).
 
 **The fix withdraws a claim; it does not change a number.** Below the floor, an estimate carries a
 new shown-interval status, `sparse_arm_plugin` (experimental), on the model of
@@ -336,50 +341,82 @@ offline.
 
 **1. Cells, `LogisticRegression(C=1)` learners, n = 2000, the library's default bounds, R = 2000
 a cell.** "No id" cells are real unclustered fits (no `id=`), not clustered fits read with a row
-variance.
+variance. The weighted and 3-arm cells are fitted with `cross_fit=False`, the configuration T06 and
+T08 register; with the default cross-fitted `TMLE()` every estimand of both reads `experimental`
+with no grid row, so their label checks would have nothing to measure (`probes/lab_w3.py`,
+`probes/out/lab_w3.txt`, 10 seeds a cell at `f0ae0abd`: in-sample, the weighted cell reads
+`supported` T06 on ate, ey0, ey1, rr and or, and the 3-arm cell reads `supported` T08 on every
+arm mean and contrast). Every other cell uses the default cross-fitted fit, as D2 does.
 
-| family | cells | count read | count medians (fitted `g` for the ladder, true `g` otherwise) |
+| family | cells | estimands read | count medians (fitted `g` for the ladder, true `g` otherwise; `probes/out/oc_floor.txt` part A) |
 | --- | --- | --- | --- |
-| k = 30 ladder, hi 0.9 | lo ∈ {0.01, 0.02, 0.03, 0.04, 0.05, 0.07} × {id, no id} | treated (ATE, EY1) | 39, 57, 84, 109, 135, about 185 |
-| mix6 | k = 6, lo 0.02 × {id, no id} | treated; ATT control | 40; 33 (fitted), 22 (true) |
-| ATT ladder, lo 0.02 | k = 30, hi ∈ {0.85, 0.8, 0.7} × {id, no id}; k = 15, hi 0.8, no id | ATT control | 100, 135, 204; 77 (`probes/out/att_counts.txt`) |
-| smooth propensity (R5) | logit g = logit(g_min) + b · Φ(w0), no clusters: (g_min, b) ∈ {(0.01, 2), (0.01, 4), (0.02, 2), (0.02, 3), (0.02, 4), (0.03, 3)} | treated | 48, 85, 90, 122, 156, 179; bound share of treated rows 0.08, 0.01, 0, 0, 0, 0 (`probes/out/smooth_counts.txt`) |
-| smooth, ATT | logit g = logit(1 − g_min) − b · Φ(w0) with (g_min, b) ∈ {(0.02, 3), (0.03, 3)} | ATT control | set by Monte Carlo before the run to span about 60-180 |
-| weighted (R8.1) | k = 30, lo 0.03, no id, sampling weights w ∝ 1/g (correlated with `g`, normalized) | treated, on w/g | chosen so the weighted count is near 100 |
-| 3-arm (R8.1) | multi-valued treatment with one arm at probability 0.02 in 70 of 100 clusters, no id | per arm | sparse arm near 60-100 |
+| k = 30 ladder, hi 0.9 | lo ∈ {0.01, 0.02, 0.03, 0.04, 0.05, 0.07} × {id, no id} | ATE, EY1, EY0; ATT no id only | treated 39, 57, 84, 109, 135, about 187; ATT control 65-84 |
+| mix6 | k = 6, lo 0.02 × {id, no id} | with id the ATE only (under the F1 lead its EY1 and EY0 are `withheld`, and the clustered ATT is F4); no id: ATE, EY1, EY0, ATT | treated 42; ATT control 22 (true), 33 (fitted) |
+| ATT ladder, lo 0.02 | k = 30, hi ∈ {0.85, 0.8, 0.7} × {id, no id}; k = 15, hi 0.8, no id | ATE, EY1, EY0; ATT no id only | ATT control 100, 134, 205; 78 |
+| smooth propensity (R5) | logit g = logit(g_min) + b · Φ(w0), no clusters: (g_min, b) ∈ {(0.01, 2), (0.01, 4), (0.02, 2), (0.02, 3), (0.02, 4), (0.03, 3)} | ATE, EY1, EY0, ATT | treated 48, 86, 90, 122, 155, 179; bound share of treated rows 0.08, 0.01, 0, 0, 0, 0 (`probes/out/smooth_counts.txt`) |
+| smooth, ATT mirror | logit g = logit(1 − g_min) − b · Φ(w0) with (g_min, b) ∈ {(0.01, 3), (0.02, 2), (0.02, 3), (0.03, 3)} | ATE, EY1, EY0, ATT | ATT control 63, 87, 110, 154; the control arm also bounds the ATE and EY0 here (67, 90, 122, 179) |
+| weighted (R8.1) | mix30 law at lo 0.05, no id; sampling weight w = exp(0.5 z) × (1.5 in the 70 low clusters, 1 in the 30 high ones), z ~ N(0, 1) iid, normalized to mean 1; `cross_fit=False`; estimands ey0, ey1, ate (no ATT, which T06 does not cover) | ATE, EY1, EY0 | treated count on w/g 90.5 (p10 79.7, p90 100.8); on 1/g alone 139.4 (131.0, 148.9) |
+| 3-arm (R8.1) | arm 2 at probability 0.03 in the 70 low clusters and 0.2 in the 30 high ones, arms 0 and 1 split the rest equally; Y ~ Bernoulli(expit(q(min(A, 1), W) + 0.3 · [A = 2])) with D2's q; no id; `cross_fit=False` | every arm mean and contrast against arm 0 | arm 2: 80.4 (72.0, 89.6); arms 0 and 1 about 911 |
 | controls | iid_equal100, ct_equal100 | all | about 820 |
 
 The smooth family keeps g ≥ g_min, so the true propensity stays at or above the truncation bound
 except in the g_min = 0.01 cells, which are the smooth truncation cells. An unbounded logistic tail
 (logit g = a + b·w0) was rejected as a family: it puts 20-80% of rows under the bound
-(`att_counts.txt`), which tests truncation rather than sparse support.
+(`att_counts.txt`), which tests truncation rather than sparse support. If the ATT truth of a
+smooth or mirror cell is not available in closed form, it is computed by Monte Carlo before the
+run.
 
-That is 33 cells: about 66,000 fits at 0.57 s, **10.5 CPU-hours**.
+That is 35 cells: about 70,000 fits at 0.57 s, **about 11.1 CPU-hours** (the in-sample weighted and
+3-arm fits cost less).
 
-**2. Default SuperLearner (R3).** One default `TMLE()` fit at n = 2000 takes about 150 s on one
-core (`probes/out/timing.txt`: 143.7 s and 153.1 s), not the 6-8 s rev 1 assumed. So:
+**2. Default SuperLearner (R3): a failure detector at the selected floor.** One default `TMLE()`
+fit at n = 2000 takes about 150 s on one core (`probes/out/timing.txt`: 143.7 s and 153.1 s). The
+block runs after F_C1 is known (item 5) and cannot place a floor by itself; it can only raise it.
+The count read is the SuperLearner-fitted, bounded `g_n` throughout.
 
-- cells: k = 30 lo 0.02, lo 0.04 and mix6, each no id;
-- R = 300 a cell: 900 fits, **about 37.5 CPU-hours**;
-- reading: coverage, SE ratio with its 99% bootstrap interval, and the count, per cell. This
-  answers whether the failure exists under the defaults at all, and gives the SE-ratio trend by
-  count. It cannot place a floor bin by bin. F_SL is the smallest of the three cells' median
-  counts at and above which every SuperLearner cell reads an SE ratio whose 99% interval reaches
-  0.96 and a point coverage of at least 0.935. If none does, F_SL is "above 109" and rule 6 applies.
-- This budget is decision E2.
+- **Count pre-pilot.** 10 SuperLearner fits on each of k = 30, lo ∈ {0.03, 0.04, 0.05, 0.07}, no
+  id (40 fits, about 1.7 CPU-hours), read only for the SuperLearner-fitted treated count, whose
+  medians differ from the `C=1` ones.
+- **Detector cell.** The k = 30, no-id cell whose SuperLearner-fitted median count is nearest
+  1.1 × F_C1 (within about 1.0-1.2 × F_C1; lo is interpolated between rungs if no rung falls in
+  that range), at R = 600: 600 fits, **about 25 CPU-hours**. Raise F one candidate step if the
+  ATE's or EY1's 99% Clopper-Pearson upper end is below 0.95, or its SE ratio's 99% bootstrap
+  upper end is below 0.96. Power (exact binomial and the normal SE-ratio model of
+  `oc_floor.py` part C): a true coverage of 0.95 is flagged with probability 0.003, 0.94 with
+  0.055, 0.93 with 0.28, 0.92 with 0.64, and 0.90 with 0.98; the SE-ratio test flags a true ratio
+  of 1.0 with probability 0.0001, 0.92 with 0.10, 0.90 with 0.27 and 0.88 with 0.51. It detects a
+  clear failure at the floor; it does not certify a shortfall of 0.01-0.02 absent, and the
+  registered SuperLearner row (section 7) is the claim.
+- **mix6, no id, R = 300, report-only** (**about 12.5 CPU-hours**): does the failure exist under
+  the defaults at all? Coverage, SE ratio and the SuperLearner-fitted counts are reported; no
+  rule reads them.
+- The block costs **about 39 CPU-hours**. This budget is decision E2.
 
 **3. Bootstrap pilot (R2).** `TMLE(n_bootstrap=200)`, in-sample (`cross_fit=False`) and
-cross-fitted, D2 learners, R = 400, on mix30 lo 0.02 with `id`, mix6 with `id`, and mix6 without
-`id`; read the ATE, EY1 and ATT, under the bootstrap SD with a normal reference and the percentile
-interval. Measured per-replicate cost (`timing.txt`): about 0.027 s in-sample and 0.14 s
-cross-fitted, so a cell costs 400 × (0.2 + 200 × 0.027) s ≈ 0.6 CPU-hours in-sample and
-400 × (0.57 + 200 × 0.14) s ≈ 3.2 CPU-hours cross-fitted: **about 11.4 CPU-hours** for the pilot.
-At R = 400 the 99% half-width is about ±0.03, so the pilot can show a bootstrap far from the bar or
-near it; it cannot certify the bar. Outcome:
+cross-fitted, D2 learners, R = 600 a cell, on k = 30 lo 0.02 with `id`, k = 30 lo 0.02 without
+`id`, and mix6 without `id` (mix6 with `id` is dropped: its EY1 and ATT are `withheld` under the
+lead and its ATT is F4). Read the ATE and EY1 on all three cells (1800 replicates pooled) and the
+ATT on the two no-id cells (1200), under the bootstrap SD with a normal reference and the
+percentile interval. Measured per-replicate cost (`timing.txt`): about 0.027 s a bootstrap refit
+in-sample and 0.14 s cross-fitted, so a cell costs 600 × (0.2 + 200 × 0.027) s ≈ 0.93 CPU-hours
+in-sample and 600 × (0.57 + 200 × 0.14) s ≈ 4.8 CPU-hours cross-fitted: **about 17 CPU-hours** for
+the pilot (2.8 in-sample, 14.3 cross-fitted). Outcome, per variant (one SE construction and one
+interval):
 
-- a variant whose point coverage is at least 0.94 in every pilot cell, with an SE ratio whose 99%
-  interval contains 1, goes into the registered study's bootstrap block (section 7), and the label's
-  `alternative` names it once that block passes;
+- the variant qualifies if, for each of the ATE, EY1 and ATT, the readings pooled over the cells
+  have a 99% Clopper-Pearson lower end of at least 0.92 and a point coverage of at least 0.935,
+  and no SE ratio's 99% bootstrap upper end is below 0.96. The SE-ratio check is a one-sided
+  failure test, so a conservative variant (the cross-fitted bootstrap reads 1.17-1.33 elsewhere)
+  is accepted, and its mean interval width relative to the shipped interval is reported with it;
+- pass probability (`oc_floor.py` part C, exact binomial): a variant at a true 0.95 passes the
+  coverage gate with probability 0.995 on 1800 replicates and 0.948 on 1200, and all three
+  estimands together with probability 0.94 (at R = 400 a cell it would be 0.69); at a true 0.945
+  the 1800-replicate gate passes with 0.943. The SE-ratio test flags a true ratio of 1.0 with
+  probability under 0.0001 and a true 0.95 with 0.017-0.022. (The re-review's "lower end
+  ≥ 0.96" would pass a true ratio of 1.0 with probability only 0.23 at 1200 and 0.38 at 1800,
+  so rev 3 uses the failure test.);
+- a qualifying variant goes into the registered study's bootstrap block (section 7), and the
+  label's `alternative` names it once that block passes;
 - otherwise `bootstrap_note` records the pilot's measured coverage and SE ratio, and
   `alternative=NO_ALTERNATIVE`.
 
@@ -389,49 +426,83 @@ candidate only if it reaches the bar below the floor while every above-floor cel
 SE ratio of 1.04); the variance-share count and the bound share against coverage (open question 4
 and the statistic choice); and the mutation counts of section 7.
 
-**D3 cost: about 22 CPU-hours without the SuperLearner block, about 60 with it.**
+**D3 cost: about 28 CPU-hours without the SuperLearner block (11.1 + 17), about 67 with it.**
 
 **5. Floor rule, written before the run (R1).** For each estimand e, its bounding count κ is the
-treated count for EY1, the ATE, RR and OR (the minimum over arms, which is the treated arm in every
-D3 cell), the control count 1/(1 − g) for EY0, the ATT control count g/(1 − g) for the ATT, and the
-mirror for the ATC. For a candidate F, a replicate is *labelled supported* when κ ≥ F. Its readings
-are taken per cell and per estimand, never pooled across cells or estimands, in the count bins
-[F, 1.5F), [1.5F, 2.25F), [2.25F, 3.375F), up to the largest count seen.
+treated count for EY1, the control count 1/(1 − g) for EY0, the ATT control count g/(1 − g) for
+the ATT, the mirror for the ATC, and, for the ATE, RR and OR (and each multi-valued contrast), the
+minimum over the arms involved: the treated arm in the ladder, mix, ATT-ladder, smooth and
+weighted cells, the control arm in the smooth ATT mirrors, and arm 2 for the 3-arm contrast 2 v 0.
+For a candidate F, a replicate is *labelled supported* when κ ≥ F. Estimands fall in three groups
+for the pooled bar: contrasts (ATE and the 3-arm contrasts), arm means (EY1, EY0, EY[a]) and the
+ATT.
 
-- Rule 1 (the boundary bin). Every cell-estimand whose bin [F, 1.5F) holds at least 400 replicates
-  reads a point coverage of at least 0.935 and an SE ratio whose 99% bootstrap interval reaches
-  0.96. The same bins, pooled over cells within one estimand and one learner, must have a 99%
-  Clopper-Pearson lower end of at least 0.92 and a point coverage of at least 0.94, which is the
-  registered bar plus the margin the registered study needs (section 7).
-- Rule 2 (above the boundary). Every higher bin with at least 400 replicates, in every cell, reads
-  a point coverage of at least 0.935. Rule 2 stops cells far above F from averaging away a failure
-  just above it, because it never mixes bins.
-- Rule 3 (controls). iid_equal100 and ct_equal100 read κ ≥ F in at least 0.99 of replicates on
-  every estimand.
-- Selection. F_C1 is the smallest candidate in {60, 80, 100, 120, 150} that passes rules 1-3 on
-  the `C=1` cells. The shipped floor is F = max(F_C1, F_SL).
-- Rule 5 (ample support, routed out). A cell-estimand at counts at or above 3F in every
-  replicate, which is ct_equal100 on every estimand and EY0 in the mix and smooth cells, does not
-  enter the selection. Its coverage is reported. A shortfall there is F6 or F3 territory, not F5.
-  If the unclustered mix30 EY0, or any other ample-support reading, fails the bar at R ≥ 2000 (99%
-  lower end under 0.92), it is filed as a separate finding before registration. ct_equal100 (EY0
-  0.941, ATT 0.937-0.938 at R = 4000 in D2) is in this branch, so it cannot block every floor as
-  rev 1's pooled rule allowed.
-- Rule 6 (no floor passes). If no candidate passes, the candidates extend to 200 and 300 and the
-  rule is re-read on the same replicates. If none of those passes either, D3 stops and the plan
-  returns to review: the label would withdraw `supported` from fits that pass, or a different
-  statistic (the variance-share count) or a correction is needed. No floor is shipped in that case.
+- **Routed set, fixed now (rule 5, R1).** A cell-estimand is routed out of the selection when the
+  first percentile of its κ, by the pre-run Monte Carlo of `oc_floor.py` part A, is at least 450
+  (3 × 150, the largest regular candidate). The set does not depend on F, so the rule 6 extensions
+  read the same gated set. It is 40 of the 120 cell-estimands: every EY0 except in the smooth ATT
+  mirrors; EY1 of the mirrors; the ATT of the six smooth (non-mirror) cells; the weighted cell's
+  EY0; and the 3-arm cell's EY[0], EY[1] and contrast 1 v 0. The controls iid_equal100 and
+  ct_equal100 are routed on every estimand. Their coverage is reported. A shortfall there is F6 or
+  F3 territory, not F5. If the unclustered mix30 EY0, or any other routed reading, fails the bar at
+  R ≥ 2000 (99% lower end under 0.92), it is filed as a separate finding before registration.
+  ct_equal100 (EY0 0.941, ATT 0.937-0.938 at R = 4000 in D2) cannot block any floor.
+- **Bins.** Each gated cell-estimand is read, never pooled across cells for the failure tests, in
+  the count bins [F, 1.5F), [1.5F, 2.25F), and so on up to the largest count seen.
+- **Rule 1 (failure tests, R1, re-review item 1).** Every bin with at least 200 replicates, in
+  every gated cell-estimand, gives two one-sided p-values against calibration: coverage,
+  P(X ≤ x) under Binomial(n, 0.95); and the SE ratio, Φ((r̂ − 0.96) / (0.75/√n)) (the SE ratio's
+  sd is taken as 0.75/√n, which matches the re-review's ±0.10 99% half-width at R = 300 within
+  10%; D3 reports the bootstrap interval with each bin). Holm's procedure at family-wise level
+  0.01 runs over every p-value of the candidate (m = 182 tests at F = 60, 72 at F = 100, 24 at
+  F = 150 under the pre-run count spreads). The candidate fails if Holm rejects any test, that is,
+  if the smallest p-value is below 0.01/m. A failure is therefore evidence that some bin above F
+  is below 0.95, not a noisy point under a margin.
+- **Rule 2 (the positive claim at the boundary).** For each group, the boundary bins [F, 1.5F) are
+  pooled over the gated cell-estimands of that group. A group with at least 400 pooled replicates
+  must read a 99% Clopper-Pearson lower end of at least 0.92 and a point coverage of at least
+  0.935. A group with fewer than 400 is unresolved at that candidate; if the selected candidate has
+  an unresolved group, the plan returns to review (this happens only at F = 200, where the contrast
+  and arm-mean boundary bins pool about 377 replicates, so only under rule 6).
+- **Rule 3 (controls).** iid_equal100 and ct_equal100 read κ ≥ F in at least 0.99 of replicates on
+  every estimand (their counts are about 820, so this holds for every candidate).
+- **Selection.** F_C1 is the smallest candidate in {60, 80, 100, 120, 150} that passes rules 1-3
+  on the `C=1` cells. The shipped floor is F_C1, raised one step for each SuperLearner detector
+  flag (item 2; the detector is re-run at the raised floor only if decision E2 funds it).
+- **Rule 6 (no floor passes).** If no candidate passes, the candidates extend to 200 and 300 and the
+  rule is re-read on the same replicates with the same routed set. If none of those passes either,
+  or the passing one has an unresolved group, D3 stops and the plan returns to review: the label
+  would withdraw `supported` from fits that pass, or a different statistic (the variance-share
+  count) or a correction is needed. No floor is shipped in that case.
 
-Probabilities (exact binomial, `probes/out/cp_fail.txt`): a bin of 400 replicates at true coverage
-0.95 reads a point under 0.935 with probability about 0.09, and a bin of 1000 with probability about
-0.014. A false fail raises F by one step; it costs `supported` coverage, not safety, and the per-bin
-readings are reported so a reviewer can see it. The registered study runs R = 4000 on calibration
-and boundary cells. There, a cell at true coverage 0.940 fails the 99% Clopper-Pearson lower end of
-0.92 with probability 0.0085 (exact; the smallest passing point is 0.9310), a cell at 0.944 with
-probability 0.0002, and a cell at 0.935 with probability 0.145. Rev 1's 0.0085 is the exact value;
-the review's normal approximation of about 0.002 understates the lower end's width. At D3's
-R = 2000 a cell at 0.940 fails that bar with probability 0.18, which is why D3 decides on the bin
-rules above and not on the registered bar per cell.
+**Operating characteristics (`probes/oc_floor.py`, `probes/out/oc_floor.txt`, 1000 simulated D3
+runs per scenario on the pre-run count spreads; coverage indicators independent given κ, which
+understates the dependence between a cell's ATE and EY1 and so gives a lower bound on the pass
+probability).**
+
+| scenario (every gated bin) | pass probability of each candidate F |
+| --- | --- |
+| coverage 0.95, SE ratio 1.00 | 0.999, 0.999, 0.998, 0.996, 0.995 at F = 60, 80, 100, 120, 150; 0.961 at 200 |
+| coverage 0.945, SE ratio 0.98 | 0.91, 0.90, 0.89, 0.91, 0.89 at F = 60-150; 0.81 at 200 |
+
+The re-review asked for at least 0.9 at a true 0.95; the rule gives at least 0.995 for every regular
+candidate, and about 0.9 at 0.945. Selection under a ramp (coverage 0.93 and SE ratio 0.92 below a
+count c0, rising linearly to calibration at c1):
+
+| ramp | selected F_C1 |
+| --- | --- |
+| 0.93 below 85, 0.95 at 110 | 100 with probability 0.950, 80 with 0.044, 120 with 0.006 |
+| 0.93 below 120, 0.95 at 150 | 120 with 0.557, 150 with 0.440 |
+| 0.93 below 85, 0.945 and SE ratio 0.98 at 110 | 100 with 0.860, 120 with 0.115, 80 with 0.009, higher with 0.016 |
+
+Detection of a single failing bin under Holm (part B2): with m = 60 tests, a bin of 400 at a true
+0.92 is detected with probability 0.155 and at 0.90 with 0.655; a bin of 1000 at 0.92 with 0.653
+and at 0.90 with 0.995; a bin of 2000 at 0.92 with 0.970. A small bin far above F can therefore
+miss a 0.92 by itself; the pooled boundary bar of rule 2 and the registered calibration rows at
+R = 4000 (section 7) are what certify the region above F. A false fail costs `supported` coverage,
+not safety, and the per-bin readings are reported so a reviewer can see it. For comparison with
+rev 2's point margin: a bin of 400 at a true 0.95 reads a point under 0.935 with probability 0.073
+(rev 2 said 0.09), 600 with 0.042, and 1000 with 0.015.
 
 **6. Confirmations.** D3 re-reads the unclustered mix6 ATT (`probes/out/uncl_att.txt`, 0.829 at
 R = 2000) and the unclustered mix30 EY0. The ATT finding does not wait for D3 (section 9, open
@@ -440,30 +511,47 @@ question 5).
 ## 7. Registered study `sparse-arm-support`
 
 Declared after D3 fixes the floor F. Safety and boundary cells are chosen from D3's count
-distributions, not from lo.
+distributions, not from lo. Every coverage row runs at R ≥ 2000, because the registered bar (99%
+Clopper-Pearson lower end at least 0.92) passes a true 0.95 with probability 0.889 at R = 1000 and
+0.998 at R = 2000 (`oc_floor.txt` part C). Estimands per cell are listed only where their κ p10 in
+D3 is at least 1.5F (calibration) or matches the block's selection rule; the weighted and 3-arm
+cells use `cross_fit=False` (section 6, item 1).
 
 | block | cells | R | readings |
 | --- | --- | --- | --- |
-| calibration, above the floor | k = 30 at the two lo whose D3 p10 count is at least 1.5F, × {id, no id}; one smooth cell with p10 at least 1.5F; the ATT ladder cell with p10 control count at least 1.5F, no id; iid_equal100 | 4000 | coverage and SE ratio of ATE, EY1, EY0, ATT |
-| boundary | k = 30 at the lo whose median count is nearest F, × {id, no id}; the smooth cell nearest F; the ATT ladder cell nearest F | 4000 | coverage over supported replicates (where their share is 0.5-0.95, as F1 does) |
-| below the floor (safety) | cells whose D3 p90 count is under F: lo = 0.01 (truncation), mix6, the smooth g_min 0.01 cell, and lo = 0.02 if its p90 is under F; each × {id, no id} where clustered | 2000 | share labelled `sparse_arm_plugin` at least 0.99 |
-| ATT controls | k = 6 unclustered (count about 22-33), k = 30 hi 0.9 | 2000 | ATT label share; coverage over supported replicates |
-| weighted and 3-arm | D3's weighted cell and 3-arm cell | 2000 | label share where below F; coverage where above |
-| scale | n = 8000 cells, with lo chosen so the counts match the ladder (lo kept above the bound) | 2000 | as calibration and safety |
-| bootstrap (only if the D3 pilot qualifies a variant) | the pilot variant on mix30 lo 0.02 and mix6 unclustered | 1000 | coverage and SE ratio under the variant |
-| default learner | SuperLearner on one calibration cell (decision E2) | 1000 | coverage and SE ratio |
+| calibration, above the floor | k = 30 at the two lo whose D3 p10 treated count is at least 1.5F, × {id, no id}, reading the ATE and EY1 (no ATT: at hi 0.9 its control count is 65-84, under every F ≥ 80); one smooth cell with treated p10 at least 1.5F (ATE, EY1); the ATT-ladder cell with control p10 at least 1.5F, no id (ATT); iid_equal100 (all) | 4000 | coverage and SE ratio. EY0 is gated only in the cells where D3 reads it passing (99% lower end at least 0.92 on its routed reading); elsewhere it is report-only, with the F6/F3 pointer |
+| boundary | k = 30 at the lo whose median count is nearest F, × {id, no id}; the smooth cell nearest F; the ATT-ladder or ATT-mirror cell nearest F | 4000 | coverage over supported replicates (where their share is 0.5-0.95, as F1 does) |
+| below the floor (safety) | cells where D3's 99% Clopper-Pearson lower end of the share with κ < F is at least 0.993 (at least 1996 of 2000 replicates); the candidates are lo = 0.01 (truncation), mix6, the smooth g_min 0.01 cells, the mirror (0.01, 3), and lo = 0.02, each × {id, no id} where clustered; with id, mix6 reads only the ATE | 2000 | share not `supported` (`sparse_arm_plugin` or any status of higher precedence, section 4 item 3) at least 0.99; the split by status is reported |
+| ATT controls | k = 6 no id (control count about 22-33); k = 30, hi 0.9, lo 0.02, no id (about 65) | 2000 | the ATT's share not `supported`, gated as the safety block where D3's selection rule admits the cell, else reported; coverage over supported replicates only if their share is at least 0.5 |
+| weighted and 3-arm | D3's weighted and 3-arm cells (`cross_fit=False`; no ATT on the weighted cell) | 2000 | share not `supported` where D3 selects them as safety; coverage where their κ p10 is at least 1.5F; control 4 below |
+| scale | n = 8000: 400 clusters of 20, hi 0.9 in 120 of them. One lo whose median treated count is near 2F, × {id, no id} (calibration readings); and lo = 0.0065 (median count about 74), no id, as a safety cell if it meets the safety selection at F (it does for F ≥ 100 if its spread scales as at n = 2000). lo stays above the bound 5/(√n log n) = 0.0062; a count of 100 needs lo ≈ 0.0088, and the exact lo is set by Monte Carlo before the run | 2000 | as calibration and safety |
+| bootstrap (only if the D3 pilot qualifies a variant) | the pilot variant on k = 30 lo 0.02 and mix6, both no id | 2000 | coverage and SE ratio under the variant |
+| default learner | SuperLearner on one calibration cell, no id (decision E2) | 2000 | coverage and SE ratio |
 | controls | ct_equal100 | 2000 | supported share at least 0.99, coverage |
 
-**Pass probabilities.**
+**Criteria and pass probabilities (`oc_floor.txt` part C, exact binomial unless stated).**
 
-- A calibration cell at true coverage 0.95 passes the coverage bar at R = 4000 with probability
-  above 0.9999. At 0.945 it passes with probability 0.9999.
-- The SE-ratio interval needs a true ratio within about [0.96, 1.04] at R = 4000. That is why the
-  calibration cells sit at 1.5F or more, where D3 must read 0.97-1.03.
-- Safety cells are chosen with p90 under F, so their label share is at least 0.99 with probability
-  about 1.
+- Coverage bar, every coverage row: 99% Clopper-Pearson lower end at least 0.92. Pass probability
+  at R = 2000: 0.998 at a true 0.95, 0.970 at 0.945, 0.815 at 0.94. At R = 4000: 1.000, 0.9999,
+  0.992, and 0.855 at 0.935.
+- SE-ratio criterion, calibration rows: the 99% bootstrap lower end of mean(se)/sd(psi) is at
+  least 0.92. It is one-sided, because a conservative cell is not a failure (D2's ct_equal100
+  reads 1.036-1.054); the interval's width is reported. At R = 4000 (normal model, sd 0.75/√R) it
+  passes a true ratio of 1.0 with probability 1.000, 0.98 with 0.994, 0.96 with 0.787 and 0.94
+  with 0.187.
+- Safety gate: share not `supported` at least 0.99 on 2000 replicates. A cell admitted by the
+  selection rule has a true share of at least 0.993 with 99% confidence, and passes with
+  probability 0.953 there, 0.9985 at 0.995 and 1.000 at 0.998. (The re-review proposed the upper
+  confidence end at 0.995; rev 3 uses the lower end, which is the direction that guarantees the
+  gate.)
 - Before registration, the pass probability of each row is computed from D3 with a Jeffreys
   predictive, and R is raised in steps of 400 until the family-wise pass is at least 0.95.
+- **Boundary fallback (re-review item 8).** R is raised for a boundary row up to a cap of 8000. At
+  the cap the bar passes a true 0.94 with probability 1.000 and a true 0.935 with 0.995 (the point
+  rule 2 admits). If the Jeffreys predictive pass is still below 0.95 at the cap, the boundary row
+  moves to the next cell up in median count; if no cell within 1.5F reaches 0.95, F is raised one
+  candidate step and the study is re-declared. Budget: up to about 2.5 CPU-hours (four boundary
+  cells from 4000 to 8000).
 
 **Controls that can show the target failing.** Each is a label-only mutation, so it is read from
 the stored replicates (the counts under each mutation are stored) at no extra fit cost:
@@ -477,19 +565,30 @@ the stored replicates (the counts under each mutation are stored) at no extra fi
    0.896-0.910 at R = 4000) and fails with probability about 1 at R = 2000.
 3. **ATT weight 1/(1−g)** in place of g/(1−g): the unclustered mix6 ATT reads `supported` at about
    0.83 (count about 1280 under the wrong weight) and fails with probability about 1.
-4. **Count on unbounded `g_n`**: on the smooth g_min 0.01 cell and lo = 0.01, the unbounded count
-   is lower than the bounded one; the control shows whether the bound matters to the label share
-   (it is a direction check: its failure is a label share that differs from the shipped rule's).
-5. **Sampling weights ignored**: on the weighted cell, the unweighted count labels replicates
-   `supported` that the weighted count labels below the floor, and their coverage over those
-   replicates is reported against the bar.
+4. **Sampling weights ignored**: on the weighted cell, the count on 1/g alone (median 139.4, p10
+   131.0) labels `supported` replicates whose w/g count (median 90.5) is below the floor. At
+   F = 100, 0.880 of the cell's replicates are of that kind (about 1760 of 2000); at F = 80, 0.107;
+   at F = 120, 0.999; at F = 150, 0.069. Their coverage is read against the bar. Power at about
+   1760 replicates: it fails the bar with probability 0.86 at a true 0.93 and 0.996 at 0.92. It
+   shows the mutation's harm only if the weighted cell under-covers there; at a w/g count of about
+   90, the SE-ratio trend of section 1 predicts about 0.93-0.94, so the control may read a pass
+   when the ramp is mild, and that outcome is reported, not counted as a failure of the shipped
+   rule. If F_C1 is not 100, the weight law's exponent and low-cluster factor are re-tuned by Monte
+   Carlo before registration so that the w/g median sits near 0.9F and the 1/g p10 above F.
 
-**Cost.** n = 2000 cells: about 66,000 fits at 0.57 s ≈ 10.5 CPU-hours; n = 8000: 4000 fits at
-about 2 s ≈ 2.2 CPU-hours; about 13 CPU-hours before raising R, and about 17 after a typical
-raise. The bootstrap block, if it runs, adds about 2 × 1000 × (0.57 + 200 × 0.14) s ≈ 16
-CPU-hours cross-fitted (about 3 in-sample). The SuperLearner block adds 1000 × 150 s ≈ 42
-CPU-hours (decision E2). So **about 17 CPU-hours core, up to about 75 with both optional
-blocks**.
+Rev 2's control 4, the count on unbounded `g_n`, is dropped. The unbounded count is always the
+lower one (by about 5% at smooth (0.01, 2) and 6.5% at (0.01, 5): 98 against 105), so the mutation
+is stricter than the shipped rule and cannot label `supported` a replicate the shipped rule
+withholds; it cannot show a coverage failure. At lo = 0.01 and smooth (0.01, 2) both counts are
+under every candidate, so the label shares are identical. Fast-suite test 5 still pins the bounded
+count.
+
+**Cost.** n = 2000 cells: about 66,000 fits at 0.57 s ≈ 10.5 CPU-hours; n = 8000: 6000 fits at
+about 2 s ≈ 3.3 CPU-hours; about 14 CPU-hours before raising R, about 18 after a typical raise,
+and up to about 20 with the boundary fallback. The bootstrap block, if it runs, adds
+2 × 2000 × (0.57 + 200 × 0.14) s ≈ 32 CPU-hours cross-fitted (about 6 in-sample). The SuperLearner
+row adds 2000 × 150 s ≈ 83 CPU-hours (decision E2). So **about 20 CPU-hours core, and about 135
+with both optional blocks** (about 133 without the boundary fallback).
 
 ## 8. Docs and steps
 
@@ -509,7 +608,7 @@ Docs:
 
 Steps:
 
-1. Re-review sections 6 and 7 (the review asked for it).
+1. Re-review rev 3 (sections 6 and 7 and the probes `oc_floor.py` and `lab_w3.py`).
 2. File `X151-F14` from `X151-F14-draft.md` (coordinator), and apply the TRACKER split below.
 3. Eric decides E1 and E2.
 4. Run D3 and apply the floor rule.
@@ -552,11 +651,13 @@ shipped bootstrap is piloted in D3 and is named as the alternative if it reaches
 Recommend yes.
 
 **E2. The default-SuperLearner budget.** One default fit takes about 150 CPU-seconds at n = 2000.
-Options: (a) D3 at R = 300 on three cells (about 37.5 CPU-hours) plus one registered cell at
-R = 1000 (about 42 CPU-hours); (b) D3 only, and the registered study relies on the `C=1` learner,
-with the docs saying the floor was calibrated on it and checked on the defaults at R = 300; (c)
-neither, and F is set on `C=1` alone. Recommend (a): the review asked that F cover the default
-learner, and (b) leaves the default learner without registered evidence.
+Options: (a) D3's detector block (a count pre-pilot, one detector cell at R = 600 near F_C1 and a
+report-only mix6 cell at R = 300; about 39 CPU-hours, section 6 item 2) plus one registered cell at
+R = 2000 (about 83 CPU-hours); (b) D3's block only, and the registered study relies on the `C=1`
+learner, with the docs saying the floor was calibrated on it and checked on the defaults by the
+detector; (c) neither, and F is set on `C=1` alone. Recommend (a): the review asked that F cover the
+default learner, and (b) leaves the default learner without registered evidence. Option (a) costs
+about 122 CPU-hours of the totals (D3 about 67, registered about 135 with both optional blocks).
 
 ## Proposed TRACKER split (text only; TRACKER.md is not edited here)
 
@@ -574,7 +675,8 @@ A new row:
 
 ## Probes
 
-These are in `probes/`. Seeds are prefixed `f5p:`, `f5k:` and (rev 2) `f5u:`.
+These are in `probes/`. Seeds are prefixed `f5p:`, `f5k:` and (rev 2) `f5u:`; the rev 3 probes use
+`default_rng(300 + s)` (`lab_w3.py`) and `default_rng(20261209)` (`oc_floor.py`).
 
 | script | what it measures | output |
 | --- | --- | --- |
@@ -588,3 +690,5 @@ These are in `probes/`. Seeds are prefixed `f5p:`, `f5k:` and (rev 2) `f5u:`.
 | `lab01.py` (rev 2) | labels at k = 30, lo = 0.01, with and without `id` | `out/lab01.txt` |
 | `timing.py` (rev 2) | fit time of the bootstrap variants and the default SuperLearner | `out/timing.txt` |
 | `att_counts.py`, `smooth_counts.py`, `cp_fail.py` (rev 2, no fits) | ATT control counts by (k, hi); smooth-family counts and bound share; exact bar failure probabilities | `out/att_counts.txt`, `out/smooth_counts.txt`, `out/cp_fail.txt` |
+| `lab_w3.py` (rev 3) | labels of the D3 weighted and 3-arm cells, default and `cross_fit=False`, 10 seeds each, cleverly-tmle `f0ae0abd` | `out/lab_w3.txt` |
+| `oc_floor.py` (rev 3, no fits) | pre-run κ spreads and the fixed routed set; simulated pass and selection probabilities of the rev 3 floor rule; exact pass and detection probabilities of the pilot, detector and registered rows | `out/oc_floor.txt` |

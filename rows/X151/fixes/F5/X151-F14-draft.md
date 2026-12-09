@@ -19,7 +19,7 @@ id is free on every branch as of this date.
   the composition (support row `T02.binary`).
 - Observed (`rows/X151/fixes/F5/probes/uncl_att.py`, cleverly-tmle `cd198b3d`, 2026-12-09; D2's
   `iid_mix6` law, n = 2,000, binary outcome, D2's `LogisticRegression(C=1)` learners, default
-  cross-fitted TMLE, no `id`, the library's shown interval; R = 2,000, 8.2 CPU-minutes; output
+  cross-fitted TMLE, no `id`, the library's shown interval; R = 2,000, about 8 CPU-minutes timed by the session (the script does not print it); output
   `probes/out/uncl_att.txt`; the per-replicate rows are not committed (`*.gz` is ignored) and the
   repro regenerates them):
 
@@ -38,7 +38,10 @@ id is free on every branch as of this date.
   symmetry with the ATE's treated arm. The fix counts it the same way (plan section 2), but no D3
   cell targets it; it is listed here so the filed finding does not claim it.
 - Repro: `PYTHONPATH=<cleverly cd198b3d>/src OMP_NUM_THREADS=1 python
-  rows/X151/fixes/F5/probes/uncl_att.py 2000 OUT.csv 4`, then `python uncl_att.py --read OUT.csv`.
+  rows/X151/fixes/F5/probes/uncl_att.py 2000 OUT.csv 4`, then `python uncl_att.py --read OUT.csv`. The
+  read step prints the commit only when `CLEVERLY_COMMIT` is set (otherwise it prints `?` for the
+  commit), and the script hard-codes the D2 law path
+  `/home/user/cleverly-beta-plans/rows/X151/fixes/F1/d2`; edit that line in another checkout.
 - Pinned commit: `cd198b3d` (branch `claude/project-thread-rnoq4v`: main plus the F1 `lead` rule;
   the lead does not touch unclustered fits).
 - Disposition: X151, fix table with F5 (TRACKER row 1f proposed in the plan). Fix: plan F5
