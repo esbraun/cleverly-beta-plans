@@ -45,7 +45,7 @@ One dated entry per step, newest last.
   the pin; retention module 54 passed, ranking modules 236 passed, assessment modules and the
   capability sweep 4033 passed, ranking notebook slow test passed, docs build `-W` clean,
   docs_impact PASS (one waiver for `assessment.md`). Rerun cells still owed.
-- 2026-12-09: R1 cells (CatBoost, n=100k, p=100, at the pin; plans #1521): curve 164 s / 1.26 GB;
+- 2026-12-09: R1 cells (CatBoost, n=100k, p=100, at the pin; plans #1522): curve 164 s / 1.26 GB;
   rank20 `keep_fits=True` 3,628 s / 6.92 GB (21.7 designs above data); rank20 `keep_fits=False`
   3,363 s / 1.32 GB; rank100 `keep_fits=False` timed out at the 5 h budget (cold fit 16,750 s,
   2,000/2,000 fits, 1.71 GB). Kept fits cost about 5x the peak memory at 20 candidates, which
