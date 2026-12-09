@@ -16,7 +16,8 @@
     R = 400, docs say at least 400), X173-F6 minor docs (the one-in-fifteen false-fail rate holds
     only on Gaussian processes with an outcome model that fits the generated mean).
   - Findings review 1 (Opus medium) done and remediated: [findings-review-1.md](findings-review-1.md).
-    F4, F5 and F6 came after it.
+    Findings review 2 (F4, F5, F6 and the F5 plan) done and remediated:
+    [findings-review-2.md](findings-review-2.md).
 - Branches: plans `claude/project-thread-js8wuo`. No cleverly-tmle branch yet (audit made no
   library change).
 - Open PRs: the plans PR for this phase.
@@ -27,7 +28,7 @@
 
 ## Next steps (implementation phase)
 
-1. Opus medium review of fixes/F5/plan.md and fixes/F1/plan.md (not yet reviewed); remediate.
+1. Opus medium review of fixes/F1/plan.md (F5 plan reviewed in findings review 2); remediate.
 2. F5 fix first (blocker), on a cleverly-tmle branch with the plan's witnesses; then rerun the
    harness cell R0-reassign (must complete under 3 GB, fits equal planned).
 3. F1 fix.
@@ -36,9 +37,12 @@
 5. Start the R1 runner from [rows/X143/x173/brief-R1.md](../X143/x173/brief-R1.md) (cells
    R1-plasmode and R1-sim, 2 to 4 h, Sonnet medium); R1-reassign runs after the F5 fix merges.
    Fill the evidence file's R1 section from its report.
-6. F6's level study: binary and bounded processes fail by chance about one in nine (SE ratio
-   moving between held designs). Declare a level study on those laws (Opus design review first)
-   before the docs state a registered rate or the bands change.
+6. F6's level study: binary `dummy_outcome` and bounded `simulated_outcome` (the non-Gaussian
+   processes that read the SE ratio) failed 11-12% by chance against the documented 7%. Declare a
+   level study on those laws (Opus design review first) before the docs state a registered rate or
+   the bands change.
+7. F5 plan was reviewed in findings review 2 and remediated; the implementation review still
+   checks it against the code.
 
 ## Log
 

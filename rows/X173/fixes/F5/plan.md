@@ -19,31 +19,42 @@ The registered study (six covariates, n 1,000 to 4,000) never reached either bou
 
 ## Option A (recommended): drop an expanding member above a size bound, and say so
 
-Before cross-fitting, `select_propensity` (or `ReassignmentLaw.fit`, which knows `n` and `k`)
-computes each default expanding member's column count and skips the member when either:
+One helper, `_skipped_members(n, k)`, decides the skips from the row count and the encoded
+mechanism width; both `ReassignmentLaw.fit` (before `select_propensity`) and
+`preparation_fits` (`_reassignment.py:316-317`, today `len(self.members(0))`) call it, so
+`planned_refits` counts exactly the fits that run. A default expanding member is skipped when
+its dense expansion of one training fold, times a peak factor (2 for the spline member, whose
+`LogisticRegressionCV` slices the expanded matrix for its own folds and expands the test fold;
+1.5 for pairwise), exceeds `max(4 x design bytes, 1 GiB)`. This keeps the peak inside C6's
+8-design budget.
 
-1. its column count exceeds `n_train / 10` (ten training rows per coefficient; above that the
-   member is in the overfitting regime that the out-of-fold log loss would reject anyway), or
-2. its dense expansion of one training fold exceeds `max(4 x design bytes, 1 GiB)` (keeps the
-   peak inside C6's 8-design budget with the scaler copy and the solver's working set).
+A column-count rule (for example `n_train / 10`, or events per variable in the smaller arm) is
+not part of the fix: it is not needed for the out-of-memory blocker, and it would change the
+selection at moderate sizes where memory is fine with no evidence that pairwise loses there.
 
 A skipped member is listed in `PropensitySelection` with its reason ("skipped: 63,190
 interaction columns for 90,000 training rows"), and the report's selection table prints it, so
 the user sees that the candidate set shrank. A user-passed `library` or `propensity=` is not
-bounded (the user chose it), but `planned_refits` prints the expansion size of any member whose
-dense expansion passes the memory rule, as an upper-bound warning.
+bounded (the user chose it); `planned_refits` warns only for recognized `PolynomialFeatures`
+and `SplineTransformer` steps whose expansion passes the memory rule, since it cannot know the
+expansion of an arbitrary pipeline.
 
-Why A is best on the merits: the selection's purpose is the best-fitting feasible propensity.
-Above the bound the pairwise member cannot win the log-loss selection (63k weakly regularized
-coefficients on 90k rows), the spline member is replaced in role by gradient boosting, which
-already models non-linearity and interactions, and the fit's own learner stays a candidate. No
-estimand, band or verdict rule changes.
+Why A is best on the merits: the generated propensity only sets how realistic the reassignment
+law is. The truth is known by construction, so the test's false-fail calibration does not depend
+on which candidate wins. Every fit large enough to trip the bound is far outside the registry
+scope (`covariates_per_row_max` about 0.006, n 1,000 to 4,000), so it gets no verdict and only its
+L0 readings and the realism of its law change. Above the bound the pairwise member would likely
+not win the log-loss selection anyway (63k weakly regularized coefficients on 90k rows), gradient
+boosting already models non-linearity and interactions, and the fit's own learner stays a
+candidate. The blind note and `yours_tied` may shift when the candidate set shrinks; the report
+names the skip, so that is visible. No estimand, band or verdict rule changes.
 
-Registered scope check: the arms are k = 6 at n = 1,000 and 4,000. Pairwise has 21 columns
-against `n_train / 10` = 90 at n = 1,000, spline 42; both bytes are far under 1 GiB. Every
-registered arm keeps all four members, so the committed study's selections are unchanged and no
-rerun is needed. The implementation review confirms this against the arms' shapes in
-`tests/canonical/learner_assessment_reassignment/run`.
+Registered scope check: the arms are k = 6 at n = 1,000 and 4,000, and the scope's widest corner
+is `covariates_per_row_max x n_min` covariates at `n_min` rows. At every point of the scope each
+expansion is a few MB, far under 1 GiB, so every registered fit keeps all members and no rerun is
+needed. The pin reads the corner from `VERDICT_EVIDENCE` rather than hardcoding it, and asserts
+that the mechanism width the library expands (`mechanism_covariates`) is no larger than the
+covariate width the scope counts (`data.covariates`, `_interpretation.py:394`).
 
 ## Option B: refuse `reassignment` above the bound
 
@@ -59,17 +70,22 @@ size unless bounded as in A. Not recommended for the release.
 
 ## Witnesses
 
-- Unit (new, `tests/unit/test_reassignment.py`): a law on k = 60 at n = 2,000 skips pairwise
-  (1,830 columns > 180) and keeps spline; the selection table names the skip and its reason.
-- Unit: the registered arm shapes (k = 6, n = 1,000 and 4,000) keep all four members (pins the
-  no-rerun claim; fails if the bound moves under the arms).
-- Mutation control: with the bound disabled, the k = 60 case selects over five candidates (the
-  test fails), so the skip is observable.
-- Memory witness: the harness cell `X173-R0-reassign` (spec in `rows/X143/x173/specs/`) completes
-  under 3 GB peak at n = 100k, p = 100; record added to `rows/X143/audit-evidence-X173.md`.
+- Unit (new, `tests/unit/test_reassignment.py`): `_skipped_members` on the R0 shape (n = 100k,
+  k = 355) skips pairwise and keeps spline, main, hgb and yours; the selection table of a small
+  fit with the bound forced low (a module constant monkeypatched) names the skip and its reason.
+- Unit: the registry scope corner read from `VERDICT_EVIDENCE` keeps every member (pins the
+  no-rerun claim; fails if the bound moves into the scope).
+- Mutation control: with the helper returning no skips, the R0-shape predicate test fails, and the
+  forced-low small fit selects over the full candidate set (the test fails); it tests the
+  predicate rather than fitting a large interaction design.
+- Memory witnesses: harness cells `X173-R0-reassign` (n = 100k, p = 100) must complete under 3 GB
+  peak, and `X173-R1-reassign` (1M x 100, design 2.84 GB) reports its measured peak against the
+  3 GB R1 and 8 GB 1M-row thresholds (the main member's fold copy alone is about 2.6 GB, so a
+  breach there is a separate finding, not assumed away); records in
+  `rows/X143/audit-evidence-X173.md`.
 - `planned_refits`: the "70 model fits" text in UG `methods-learners.md` l. 649 and the TR
   (`validation-methods.md` l. 4069) state the bound; the planned count drops by 10 per skipped
-  member, and `planned_refits` equals the fits made in the k = 60 case.
+  member, and a test checks that `planned_refits` equals the counted fits with a skip forced.
 
 ## Docs
 
