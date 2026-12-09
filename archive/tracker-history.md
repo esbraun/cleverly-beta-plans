@@ -460,6 +460,18 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### X178 (closed 2026-12-07)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 159 | X178 Diagnostics core (adversarial audit, wave 2) | fixing: audit done 2026-12-07 against main 4e57880a (findings review clean after one repeat); majors X178-F1, F2, F3 in the fix table; minors F4 to F7 for one batch PR; evidence `rows/X143/audit-evidence-X178.md` | thread "Audit diagnostics core (X178)" (h6som5) | fix plans for F1 to F3, then the code PR |
+| 159 | X178 Diagnostics core (adversarial audit, wave 2) | claimed 2026-12-07 by thread "Audit diagnostics core (X178)"; audit against cleverly-tmle main 4e57880a; promises.md in progress | thread "Audit diagnostics core (X178)" (h6som5) | promises.md (C1), probes, findings, coverage.md |
+
+- 2026-12-07 09:3x: X178 claimed by thread "Audit diagnostics core (X178)" (h6som5); pinned cleverly-tmle main 4e57880a.
+- 2026-12-07 10:4x: X178 audit phase done: 7 findings (F1 to F3 major, in the fix table; F4 to F7 minor), findings review clean after one repeat; status fixing.
+
+- Fix table at close: 12 X178-F1 (cache keys), 12b X178-F3 (score units), 12c X178-F2 (DR-TMLE E-value refit), all merged in cleverly-tmle #1041; F4 to F7 in the same PR.
+
 ### X175 (closed 2026-12-07)
 
 | order | row | status | owner | next step |

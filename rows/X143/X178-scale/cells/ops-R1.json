@@ -1,0 +1,42 @@
+{
+ "support": {
+  "wall": 0.0675203529999635,
+  "rss_growth": 2994176,
+  "status": "ok"
+ },
+ "nuisance_models": {
+  "wall": 5.236455814999999,
+  "rss_growth": 14802944,
+  "status": "ok"
+ },
+ "score_equations": {
+  "wall": 0.002082714000039232,
+  "rss_growth": 0,
+  "status": "ok"
+ },
+ "influence": {
+  "wall": 0.012717781999981526,
+  "rss_growth": 0,
+  "status": "ok"
+ },
+ "validate": {
+  "wall": 4.9591372579999415,
+  "rss_growth": 0,
+  "status": "ok"
+ },
+ "run_all": {
+  "wall": 5.569285645999912,
+  "rss_growth": 0,
+  "status": "ok"
+ },
+ "assess": {
+  "wall": 5.873155599000029,
+  "rss_growth": 200704,
+  "status": "ok"
+ },
+ "assess_retargets": {
+  "wall": 6.2826213219999545,
+  "rss_growth": 7798784,
+  "status": "ok"
+ }
+}
