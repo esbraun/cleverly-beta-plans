@@ -83,3 +83,19 @@ ends. When all three steps end (or step 3 waits on designs), push, then open a p
 `claude/x138-calibrate-b` into main titled "X138 recalibration records (p02b)". Report to the
 X138 thread once: the PR link, `nproc --all`, the line count of each file, `trim.json`'s
 content, and any fit that raised. Do not report holdout or engine timings.
+
+## Laptop arm (local queue on eudaimonia; separate job, may run any time)
+
+Boosting thread ratios at 1, 2, 4, 8 and 16 threads, about 2 h. Nothing else may run on the
+laptop during it (the ratios are what count, so contention would spoil them). Same pin and
+probe; from the local plans checkout on `claude/x138-plan` (fetched at or after `cfec4d3`) with
+the cleverly-tmle venv at the pin:
+
+```powershell
+python rows/X138/probes/p02b_calibrate.py threads --out rows/X138/probes/p02b-laptop --threads 1,2,4,8,16 --members boosting
+```
+
+Leave `OMP_NUM_THREADS` unset. Resumable as above. When it prints `THREADS COMPLETE`, commit
+`rows/X138/probes/p02b-laptop/` (both files) to a new branch `claude/x138-laptop-threads`, push
+it, and report the branch and line count to the X138 thread. No PR (the row thread folds it into
+its own).
