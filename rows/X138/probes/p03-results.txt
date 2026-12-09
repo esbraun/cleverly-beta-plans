@@ -1,0 +1,47 @@
+
+('hist_gradient_boosting', 'classification'): LOO RMSE (log) i=0.180 ii=0.169; chosen ii; beta=[-7.4282, 0.4383, 0.3522, 0.0503]
+  holdout 90000x106: measured 8.7s predicted 6.6s ratio 0.764 PASS
+  holdout 90000x355: measured 28.9s predicted 20.2s ratio 0.700 PASS
+
+('hist_gradient_boosting', 'regression'): LOO RMSE (log) i=0.150 ii=0.154; chosen i; beta=[-9.589, 0.6544, 0.8393]
+  holdout 90000x106: measured 8.4s predicted 6.0s ratio 0.715 PASS
+  holdout 90000x355: measured 29.4s predicted 16.5s ratio 0.562 FAIL
+  reserve (form ii) 60000x213: measured 11.2s predicted 9.2s ratio 0.822 PASS
+
+('lasso', 'classification'): LOO RMSE (log) i=0.171 ii=0.169; chosen ii; beta=[-15.195, 1.2953, 1.6463, -0.0735]
+  holdout 90000x106: measured 33.6s predicted 28.5s ratio 0.848 PASS
+  holdout 90000x355: measured 80.2s predicted 75.8s ratio 0.945 PASS
+
+('lasso', 'regression'): LOO RMSE (log) i=0.283 ii=0.301; chosen i; beta=[-11.0636, 0.7108, 0.6111]
+  holdout 90000x106: measured 1.2s predicted 0.9s ratio 0.720 PASS
+  holdout 90000x355: measured 4.0s predicted 1.9s ratio 0.467 FAIL
+  reserve (form ii) 60000x213: measured 1.4s predicted 1.2s ratio 0.859 PASS
+
+('random_forest', 'classification'): LOO RMSE (log) i=0.161 ii=0.163; chosen i; beta=[-10.9756, 1.2127, 0.3344]
+  holdout 90000x106: measured 71.3s predicted 83.0s ratio 1.164 PASS
+  holdout 90000x355: measured 147.8s predicted 124.3s ratio 0.841 PASS
+  mutation control holdout 90000x106: ratio 0.592 MISSES (control works)
+  mutation control holdout 90000x355: ratio 0.428 MISSES (control works)
+
+('random_forest', 'regression'): LOO RMSE (log) i=0.182 ii=0.195; chosen i; beta=[-11.544, 1.2551, 0.7596]
+  holdout 90000x106: measured 454.5s predicted 553.6s ratio 1.218 PASS
+  holdout 90000x355: measured 1598.2s predicted 1386.5s ratio 0.868 PASS
+  mutation control holdout 90000x106: ratio 0.619 MISSES (control works)
+  mutation control holdout 90000x355: ratio 0.441 MISSES (control works)
+
+Verdicts:
+  ('hist_gradient_boosting', 'classification'): accepted (form ii)
+  ('hist_gradient_boosting', 'regression'): accepted (form ii)
+  ('lasso', 'classification'): accepted (form ii)
+  ('lasso', 'regression'): accepted (form ii)
+  ('random_forest', 'classification'): accepted (form i)
+  ('random_forest', 'regression'): accepted (form i)
+
+COSTS = {
+    ("hist_gradient_boosting", "classification"): MemberCost(log_c=-7.428225, a=0.438254, b=0.352247, ab=0.050266),
+    ("hist_gradient_boosting", "regression"): MemberCost(log_c=-7.244510, a=0.398212, b=0.299098, ab=0.059019),
+    ("lasso", "classification"): MemberCost(log_c=-15.195038, a=1.295263, b=1.646310, ab=-0.073455),
+    ("lasso", "regression"): MemberCost(log_c=-7.139050, a=0.282006, b=-0.293139, ab=0.098794),
+    ("random_forest", "classification"): MemberCost(log_c=-10.975623, a=1.212744, b=0.334409),
+    ("random_forest", "regression"): MemberCost(log_c=-11.544011, a=1.255135, b=0.759610),
+}
