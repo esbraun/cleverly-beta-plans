@@ -34,6 +34,7 @@ their step does not use.
 | Why does this command fail here? What are the machine limits and traps? | [guide/environment.md](guide/environment.md) |
 | What prompt do I give a subagent for this step? | [guide/step-prompts.md](guide/step-prompts.md) |
 | What did Eric decide about X? | [guide/decisions.md](guide/decisions.md) |
+| How do I keep token use down? What is on trial? | [guide/tokens.md](guide/tokens.md) |
 | Which model and effort for this step? | Eric's project instructions |
 | What is the spec of an open roadmap item? | cleverly-tmle `docs/roadmap.md` |
 | What happened to a finished row, and where are its files? | [archive/INDEX.md](archive/INDEX.md) |
