@@ -4,15 +4,15 @@ X161 measured the point learned-rule value (`LearnedRuleValue`, binary treatment
 through the study API with the X145 harness on cleverly-tmle `7f92b9e2`, 4 cloud cores, 15 GB.
 Data: the harness point law (100 covariates expand to a 285 MB design at 100k). Figures are warm
 medians of 3 fits at L0. Route, specs and tables: `rows/X161/probes/rule_routes.py`,
-`rows/X161/scale/`. R1 (CatBoost) cells are pending under `rows/X161/scale/brief-R1.md`.
+`rows/X161/scale/`. R1 (CatBoost, 4 threads unless noted) cells: `rows/X161/scale/R1-table-a.md`; the rule learners' R1 cells are pending under `rows/X161/scale/brief-R1.md`.
 
 ## Chokepoints in scope
 
 | X136 chokepoint | at 100k x 100 | ladder | verdict |
 | --- | --- | --- | --- |
-| point TMLE holds several copies of X | plug-in rule: 0.89 GB above the input (3.13 designs), against 0.30 GB (1.05) for the ATE on the same commit | n 10k to 300k: 2.9 to 4.7 designs (4.7 at 10k, where fixed costs dominate); p 20 to 300: 2.9 to 3.3 | worse than the ATE by two designs: the plug-in rule's fold-rule evaluation builds each arm's counterfactual design whole (`estimators/_nuisance.py:3244-3254`). Extrapolates to 8.5 GB above the input at 1M x 100, over the 8 GB line: filed as major [X161-F1](../../external-review/library-audit-2026-12-06/findings/X161-F1.md), owner this row (X136 scope). The rule learners sit at 0.5 to 0.7 designs |
+| point TMLE holds several copies of X | plug-in rule: 0.89 GB above the input (3.13 designs), against 0.30 GB (1.05) for the ATE on the same commit | n 10k to 300k: 2.9 to 4.7 designs (4.7 at 10k, where fixed costs dominate); p 20 to 300: 2.9 to 3.3 | worse than the ATE by two designs: the plug-in rule's fold-rule evaluation builds each arm's counterfactual design whole (`estimators/_nuisance.py:3244-3254`). Extrapolates to 8.5 GB above the input at 1M x 100, over the 8 GB line: filed as major [X161-F1](../../external-review/library-audit-2026-12-06/findings/X161-F1.md), owner this row (X136 scope). The rule learners sit at 0.5 to 0.7 designs. At R1 the plug-in fit holds 4.05 designs (1.75 GB peak) against the ATE's 2.0 in X150's R1 cell, the same two extra designs |
 | no byte preflight on point estimators | not measured: shared with every point fit (X150's evidence) | | not re-filed |
-| `n_jobs > 1` copies | pending (R1 `n_jobs=4` cell) | | |
+| `n_jobs > 1` copies | plug-in rule, `n_jobs=4`, CatBoost 1 thread: 4.61 GB peak, 14.93 designs above the input, 139.1 s (one job: 130.8 s, 4.05 designs) | one size | over the 8-design and 3 GB lines at R1: X150-F8's worker copies plus X161-F1's arm designs; recorded in both findings |
 
 ## Other measurements
 

@@ -17,3 +17,4 @@ One dated entry per step, newest last.
 - 2026-12-06: row opened (roster approved by Eric).
 - 2026-12-09: claimed by thread "Deliver audit row X161".
 - 2026-12-09: probes p01-p09 (labels, fold separation, degenerate rules, refusals, edges, invariances, point regimes, smoke, plan); L0 scale cells; R1 brief.
+- 2026-12-09: R1 part A read (plug-in, in-sample, thread_limit=4, n_jobs=4): usable, F1 confirmed at R1; n_jobs=4 breaches with X150-F8 (recorded in both). cleverly-tmle F5 + F2-F4 fix on claude/project-thread-rapiq2 (f116afb8), implementation review next. Runner B (blip, EP) pending.

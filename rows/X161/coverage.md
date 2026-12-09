@@ -21,7 +21,7 @@ the logistic learners with interactions are correctly specified.
 
 | item | verdict |
 | --- | --- |
-| known truth, Monte Carlo smoke (200 reps, n = 2,000, 10 folds): fold-evaluated and stacked plug-in value against the data-adaptive truth computed independently (each fold's model refitted by hand, evaluated on a 200,000-row truth draw); `OptimalRuleValue` with known g against Psi_d0; the contrast with `Static(1)` | pending (p08 running) |
+| known truth, Monte Carlo smoke (200 reps, n = 2,000, 10 folds): fold-evaluated and stacked plug-in value against the data-adaptive truth computed independently (each fold's model refitted by hand, evaluated on a 200,000-row truth draw); `OptimalRuleValue` with known g against Psi_d0; the contrast with `Static(1)` | pass (p08, `probes/out/p08_smoke.txt`): coverage 0.950, 0.950, 0.950 and 0.975 (MC SE 0.015); every bias inside 0.6 MC SE; SE/SD 0.99, 0.99, 0.99, 1.06. No alarm |
 | rule-fold separation (exact; T6) | pass (p02): each stored fold rule equals the rule of the outcome model refitted by hand on that fold's training rows (0 disagreements on 1,000 rows x 5 folds); the realized rule is each row's own-fold column; flipping fold 0's validation outcomes leaves fold 0's rule unchanged on every row for `plug_in`, `blip`, `weighted_classification` and `ep` under both reports, and moves the other folds' rules (664 to 1,059 cells) |
 | clustered folds move whole clusters | pass (p07b): 0 of 100 clusters split across folds |
 | degenerate rules (T6): always-treat and never-treat | pass (p03): with a blip of +2 (-2) on the logit scale every fold rule treats everyone (no one); the learned value equals `Static(1)` (`Static(0)`) exactly and the contrast is 0 with SE 0, under both reports and for the plug-in and blip rules. The stacked contrast's correlated-MOVER interval is +-0.0017 rather than a point at SE 0 (asymmetric logit intervals at correlation 1); it contains 0, so no finding |
@@ -81,10 +81,13 @@ the logistic learners with interactions are correctly specified.
 | R0 overhead (L0, 100k x 100), plug-in rule, both reports, contrast | pass: 7.1 to 7.3 s ([scale/R0-table.md](scale/R0-table.md)) |
 | R0 rule learners | pass: blip 23.5 s, weighted classification 23.0 s, EP 100.5 s of overhead (620 fits) |
 | n exponent (10k to 300k) and p exponent (20 to 300), plug-in | pass: overhead slopes 1.03 (largest rung; 1.15 overall) and 0.99 |
-| peak memory | X161-F1 (major): about 3 designs above the input against the ATE's 1 (one extra per arm), extrapolating to 8.2 to 8.4 GB at 1M x 100 at two arms; same with a study intermediate at one level (p13) |
+| peak memory | X161-F1 (major): about 3 designs above the input against the ATE's 1 (one extra per arm), extrapolating to 8.2 to 8.4 GB at 1M x 100 at two arms; same with a study intermediate at one level (p13). At R1 (CatBoost) 4.05 designs (plug-in) and 4.14 (in-sample) against the ATE's 2.0 (X150-F8), about 11.5 GB at 1M x 100 |
 | `planned_fits` against counted fits | pass: equal on every cell (20, 2, 130, 620) |
-| predicted rows | recorded, not judged: the plug-in rule predicts every fold's model at every row and arm (24n rows against the ATE's 4n), cheap at L0; read at R1 |
-| R1 (CatBoost) wall time, usability classes, threads cells | pending: runners under [scale/brief-R1.md](scale/brief-R1.md) |
+| predicted rows | recorded, not judged: the plug-in rule predicts every fold's model at every row and arm (24n rows against the ATE's 4n), cheap at L0; at R1 the plug-in fit's 6.5 s overhead against 1.8 s in sample includes them, under 5% of the wall time |
+| R1 (CatBoost) wall time and usability class, plug-in and in-sample | pass, usable ([scale/R1-table-a.md](scale/R1-table-a.md)): plug-in 130.8 s (124.3 s learner, 6.5 s overhead), in-sample 15.9 s; `planned_fits` equals counted fits (20, 2) |
+| R1 threads cells | pass: `thread_limit=4` 138.1 s, 1.72 GB, no change in memory (4.02 designs) |
+| R1 `n_jobs=4` | X161-F1 (major) with X150-F8: 4.61 GB peak, 14.93 designs above the input (the ATE: 10.5 in X150-F8), over the 8-design and 3 GB lines at R1 itself, for 139.1 s against 130.8 s with one job |
+| R1 rule learners (blip, EP) | pending: runner B under [scale/brief-R1.md](scale/brief-R1.md) |
 | X136 evidence | [rows/X136/audit-evidence-X161.md](../X136/audit-evidence-X161.md) |
 
 ## C7 API consistency
