@@ -29,3 +29,6 @@ start harness base hz-pooled-n30k
 hz-pooled-n30k: completed wall=57.3s learner=3.0s overhead=54.3s peak=0.84GB fits=30 planned=30
 /tmp/x137-ladder/base/hz-pooled-n30k
 start harness base hz-pooled-n100k
+hz-pooled-n100k: completed wall=224.2s learner=12.2s overhead=213.1s peak=2.11GB fits=30 planned=30
+/tmp/x137-ladder/base/hz-pooled-n100k
+start harness cand hz-pooled-n100k
