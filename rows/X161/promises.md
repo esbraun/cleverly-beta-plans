@@ -59,3 +59,12 @@ Probe ids refer to `probes/`; scale cells to `scale/`.
 | P26 | `summary()` states the target; `to_frame()`, `save()`/`load()` round trip. | UG | p06 |
 | P27 | `n_jobs`, `keep_learners` change no reported number; a fixed `random_state` repeats. | plan C2 | p06 (exact) |
 | P28 | The tutorial reproduces its stored outputs. | tutorial | `scripts/execute_notebook.py --check`: pass |
+
+## Added after findings review 1
+
+| # | promise | source | check |
+| --- | --- | --- | --- |
+| P29 | `OptimalRuleValue` with known treatment probabilities reads supported with strata, in sample, with an intermediate and under target-law weights (T57.*); beside a known regime (T57.known_regimes). | TR, optimal-compositions study | p01b, p12 |
+| P30 | The omitted-variable bound, `benchmark`, `refute` (subset, random common cause, bootstrap stability and measurement error, placebo) and `simulated_confounding` run on learned-rule fits with the rules frozen. | UG, TR | owned by the sensitivity and refutation rows (X172, X173, X176, X178); X161 checks only the frozen replay they read (p11: X161-F5) |
+| P31 | A frozen-rule replay (`freeze_learned_rule`, `FrozenLearnedRule`) evaluates the fit's own rules. | TR | p11: X161-F5 |
+| P32 | A learned rule beside a `Stochastic` regime, the natural course, or both reads T58.*; `ey_natural_course` is the outcome mean; the natural course refuses beside an intermediate and when declared twice. | UG, TR | p12 |

@@ -32,6 +32,7 @@ the logistic learners with interactions are correctly specified.
 | invariance: row order | not applicable: a row permutation needs folds keyed to unit ids, and `SplitPlan` refuses a hand-built plan by design (no provenance) |
 | path agreement: study API and engine; contrast; `save`/`load`; `summary()`; `to_frame()`; `n_jobs=4`; `keep_learners=True`; repeat with a fixed seed | pass (p06): all exact |
 | path agreement: `max_memory_bytes` | not applicable: a point fit refuses `max_memory_bytes=` (documented, `methods.py`) |
+| frozen-rule replay | X161-F5 (blocker): exact on the fit's own frame; a reordered frame replays silently with a wrong value, `supported` (p11) |
 | nonzero witness for each vanishing term | pass: the degenerate-rule and tie cases (p03) and the fold-flip witness (p02) each make a mask or block matter; the library's unit witnesses (named in TR) cover the clever covariate, the fold weights and the stratum shares |
 
 ## C3 Input edge cases
@@ -67,7 +68,8 @@ the logistic learners with interactions are correctly specified.
 | item | verdict |
 | --- | --- |
 | each composition's label against its support row and the TR | pass (p01, p01b): 37 compositions, every label matches the TR and its row (T24, T42.rows, T42.weighted, T43, T39.blip, T39.weighted_classification, T51, T46, T51.optimal, T57.known_regimes, T44.fold_evaluated, T44.stacked, T38.split_mean, T37.weighted, T37.fold_targeted, T37.clustered, T41.binary, T47) and every other case reads experimental |
-| UG against the labels | X161-F2 (minor, docs): three arms and the declared EP curve |
+| UG against the labels | X161-F2 (minor, docs): three arms, the declared EP curve, and the optimal compositions |
+| T57 optimal compositions and T58 comparators | pass (p12): T57.strata, T57.in_sample, T57.intermediate, T57.weighted; T58.stochastic, T58.natural_course and T58.combined under both reports, with the combined fit equal to the single-comparator fit exactly |
 | point regimes | pass (p07b): in sample reads T19; cross-fitted reads experimental, as the matrix's in-sample study implies |
 | below 40 clusters | pass (p01): 30 clusters reads experimental (`T37.few_cluster`) |
 | summary text agrees with the label | pass (p00, p03b): the summary states the target; labels are in `to_frame()` |
@@ -79,7 +81,7 @@ the logistic learners with interactions are correctly specified.
 | R0 overhead (L0, 100k x 100), plug-in rule, both reports, contrast | pass: 7.1 to 7.3 s ([scale/R0-table.md](scale/R0-table.md)) |
 | R0 rule learners | pass: blip 23.5 s, weighted classification 23.0 s, EP 100.5 s of overhead (620 fits) |
 | n exponent (10k to 300k) and p exponent (20 to 300), plug-in | pass: overhead slopes 1.03 (largest rung; 1.15 overall) and 0.99 |
-| peak memory | X161-F1 (major): about 3 designs above the input against the ATE's 1, extrapolating to 8.5 GB at 1M x 100 |
+| peak memory | X161-F1 (major): about 3 designs above the input against the ATE's 1 (one extra per arm), extrapolating to 8.2 to 8.4 GB at 1M x 100 at two arms; same with a study intermediate at one level (p13) |
 | `planned_fits` against counted fits | pass: equal on every cell (20, 2, 130, 620) |
 | predicted rows | recorded, not judged: the plug-in rule predicts every fold's model at every row and arm (24n rows against the ATE's 4n), cheap at L0; read at R1 |
 | R1 (CatBoost) wall time, usability classes, threads cells | pending: runners under [scale/brief-R1.md](scale/brief-R1.md) |
@@ -99,3 +101,7 @@ the logistic learners with interactions are correctly specified.
 | --- | --- |
 | rule learned on folds separate from those that evaluate it (exact, read the fold record) | pass (C2, p02) |
 | always-treat value estimates the treated mean; never- and always-firing rules give the documented answer | pass (C2, p03) |
+
+## Findings review
+
+[findings-review-1.md](findings-review-1.md): F1-F4 confirmed; required items applied; F5 filed.
