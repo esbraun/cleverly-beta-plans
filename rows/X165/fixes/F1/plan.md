@@ -74,3 +74,26 @@ Is `positivity_margin²` the right refusal floor, given the estimated propensiti
 error (an out-of-fold logistic gives about 0.995 where the truth is 1)? Alternatives: a count rule
 (both treatment levels observed at least m times among rows with φ_f ≠ 0, per fold), which is
 exact on discrete supports but blind to continuous features; or both.
+
+## Rev 3 (2026-12-09): the cell rule, from X165-F10 plan review 1
+
+[F10 plan review 1](../F10/plan-review-1.md), finding 1, showed that the per-feature count misses a
+determined complement cell. Take features {1, A1} with A2 fixed on every A1 = 0 row: the intercept
+is not identified, yet every per-feature count passes. A `LogisticRegression` fit then returns the
+intercept at 4 to 7 (truth 0.5) with no warning, and reads `supported`.
+
+**Change.** Add `_refuse_unidentified_cells` after the per-feature count, still before any learner:
+1. The features whose factors are all 0/1 (levels and indicators, the intercept included) form
+   cells, one per row pattern.
+2. For each level l of the node, compute `M_l = Σ_c φ_c φ_cᵀ n_{c,l}(n_c − n_{c,l})/n_c`.
+3. Refuse when `rank(M_l) < rank(Σ_c n_c φ_c φ_cᵀ)`, naming the cells where the level is all or none.
+
+Two scope rules:
+- An additive design with one determined joint cell still fits.
+- A feature with a continuous factor joins no cell: the ratio warning covers it.
+
+Collinear features are left to the eigenvalue check.
+
+**Witnesses.** The complement law is refused under `GLM` and `LogisticRegression`. The additive law
+with a determined (1, 1) cell fits. As a mutation control, without the rule the complement law fits.
+The registered `structural-nested-mean` laws at n = 500 (100 draws each, all 14 setups) never refuse.
