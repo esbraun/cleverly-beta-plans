@@ -13,8 +13,8 @@
     Fix-table row 9n. Plan [fixes/F1/plan.md](fixes/F1/plan.md).
   - X173-F2 minor (impossible `EquivalenceBands` accepted; `coverage="ab"` crashes after the
     refits), X173-F3 nits (wording), X173-F4 minor docs (reassignment verdict needs exactly
-    R = 400, docs say at least 400), X173-F6 minor docs (one-in-fifteen false-fail rate assumes
-    an outcome model that fits the generated mean).
+    R = 400, docs say at least 400), X173-F6 minor docs (the one-in-fifteen false-fail rate holds
+    only on Gaussian processes with an outcome model that fits the generated mean).
   - Findings review 1 (Opus medium) done and remediated: [findings-review-1.md](findings-review-1.md).
     F4, F5 and F6 came after it.
 - Branches: plans `claude/project-thread-js8wuo`. No cleverly-tmle branch yet (audit made no
@@ -36,9 +36,9 @@
 5. Start the R1 runner from [rows/X143/x173/brief-R1.md](../X143/x173/brief-R1.md) (cells
    R1-plasmode and R1-sim, 2 to 4 h, Sonnet medium); R1-reassign runs after the F5 fix merges.
    Fill the evidence file's R1 section from its report.
-6. Open C2 alarm, not filed: binary `dummy_outcome` fails 22/200 = 0.110 against 0.067
-   (about 2.4 Monte Carlo SE). Needs a declared study (2,000 runs at n = 1,000 and 4,000) with an
-   Opus design review before anything is filed; decide in the implementation phase.
+6. F6's level study: binary and bounded processes fail by chance about one in nine (SE ratio
+   moving between held designs). Declare a level study on those laws (Opus design review first)
+   before the docs state a registered rate or the bands change.
 
 ## Log
 
