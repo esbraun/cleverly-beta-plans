@@ -1,0 +1,5 @@
+12:25:24 phase A shard 4/4: 113 units, jobs 4, key 9c733212db_a8e33bfe54, {'plans_commit': '9c733212db63bcc9aaf71992b59404b010375ec0', 'plans_dirty': False, 'cleverly_commit': 'a8e33bfe54560aaab0459c1cd89ac5bfeda4e109', 'cleverly_dirty': False, 'cleverly_path': '/tmp/x151-d3/wt/src/cleverly/__init__.py', 'python': '3.13.14', 'numpy': '2.5.5', 'pandas': '3.1.2', 'scipy': '1.18.1', 'sklearn': '1.9.1', 'nproc': 4, 'seed_name': 'x151-f5-d3', 'study': 'X151-F5 D3'}
+12:50:30 1/113 BOOTcf_L0.02_id 75-100 cpu/rep 59.236s errors 0
+12:50:32 2/113 BOOTcf_L0.02_id 275-300 cpu/rep 59.271s errors 0
+12:50:34 3/113 BOOTcf_L0.02_id 175-200 cpu/rep 59.439s errors 0
+12:50:37 4/113 BOOTcf_L0.02_id 375-400 cpu/rep 59.594s errors 0
