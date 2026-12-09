@@ -1,0 +1,8 @@
+# X182-F8 study: design review 2 (not clean)
+
+Review of the Rev 2 declaration (`5f74bb8b`) and brief; remediated in Rev 3 (see plan.md "Rev 3 changes").
+
+- **R2-1 (major):** Extend the pilot to about 6,000 draws for `unequal_crt` at J = 40, 60 and 100, and for the other laws where 1,500-draw readings bind (the `equal10_arms` pilot disagrees with the committed J = 39 readings by about 2 SD). Size R on the gated rule times the band at the pilot readings, not at target, with a predictive check that propagates the pilot's uncertainty (guide/studies.md "Calibration budgets"), and expect R of about 6,800 to 8,000. Plug in the J = 60 readings from a J = 60 pilot, and update the plan's figures and `PLANNING_TABLE`.
+- **R2-2 (major):** Keep gating `unequal_crt` at J = 40, and state the predictive probability of a red there after the larger pilot. Declare before the run, in the plan and the properties docstring, that a red confined to `unequal_crt`, with no defect found and a low `t_reference` arm, leaves X182-F8 open with a roadmap item for the reference of cluster-randomized arm means (clusters per arm). Add limit lines: cluster-randomized measured only at p = 1/2 with sizes 2 to 18; stratified or matched CRTs not measured.
+- **R2-3 (medium):** Checkpoints use one archive per push, following `rows/X132/brief-declared.md` lines 131-147: `tar czf runs/ckpt.tgz`, tolerating a tar exit of 1; `split -b 90m` if the archive is larger; restore with `cat` and `tar xzf`. Update the push and restore steps.
+- **R2-4:** Recompute the brief's first-checkpoint arithmetic for the new R. Keep NOT READY; the coordinator sets the commit after review 3.
