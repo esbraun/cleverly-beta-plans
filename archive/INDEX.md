@@ -10,6 +10,9 @@ cleverly-tmle PR merged (UTC).
 
 | completed | row | title | cleverly-tmle PRs | files at |
 | --- | --- | --- | --- | --- |
+| 2026-12-09 | X5 | Natural and interventional mediation effects | #948, #983 | 5be9116 |
+| 2026-12-09 | X2 | Replicate-weight designs | #951, #979 | 5be9116 |
+| 2026-12-09 | X6 | Continuous-time survival and competing risks: what X91 part G left open (roadmap X6 (a) to (f)) | #657, #664, #723, #725, #730, #732, #744, #746, #751, #863, #871, #872, #891, #897, #966, #967, #987 | 5be9116 |
 | 2026-12-07 | X177 | Positivity, truncation and balance (adversarial audit, wave 2) | #1037, #1046 | a353890 |
 | 2026-12-07 | X156 | Continuous modified treatment policies and densities (adversarial audit, wave 2) | #1034 | 07b7407 |
 | 2026-12-07 | X175 | Omitted-variable sensitivity and simulated confounding (adversarial audit, wave 2) | #1028, #1032 | 38b2c9e |
@@ -25,7 +28,7 @@ cleverly-tmle PR merged (UTC).
 | 2026-12-07 | X178 | Diagnostics core (adversarial audit, wave 2) | #1041 | 29284bb |
 | 2026-12-07 | X146 | Learners, cross-fitting and the user-learner contract (adversarial audit, wave 1) | #1006, #1008, #1018 | 4c4a2cb |
 | 2026-12-07 | X145 | Audit harness, composition fuzzer and support cross-check (adversarial audit, wave 0) | plans #1387, #1389, #1395 | 35c4265 |
-| 2026-12-04 | X130 | Learner-assessment tools: let users judge their chosen nuisance learners on their own data or a semi-synthetic copy (faithful plasmode, a subsampling SE check against the influence-curve SE, prediction drift across subsample sizes (no fitted rate), overfit gap, outcome, density and ratio calibration, learner sensitivity, one summary call); scope in `guide/x129-assessment.md` section 4 | #950, #963, #964, #965, #972, #982, #990, #997, #999 | a284de4 |
+| 2026-12-04 | X130 | Learner-assessment tools: let users judge their chosen nuisance learners on their own data or a semi-synthetic copy (faithful plasmode, a subsampling SE check against the influence-curve SE, prediction drift across subsample sizes (no fitted rate), overfit gap, outcome, density and ratio calibration, learner sensitivity, one summary call); scope in `guide/x129-assessment.md` section 4 | #950, #963, #964, #965, #972, #982, #990, #997, #999 | 48ba2db |
 | 2026-12-03 | X135 | Pending R comparator runs of registered records (Eric 2026-12-02: keep the local queue moving): (1) `adaptive-iptw` `drtmle`, nothing to run (registered in `adaptive-iptw-pairing`; the pending label is Fix-7 part E's pointer); (2) `mtp-pricing-censored` `lmtp`; (3) `longitudinal-incremental` `npcausal`; (4) `mediation-static` `medoutcon`. Each runs reference-only on the local queue and never blocks a row | #993 | 1dcc7ae |
 | 2026-12-03 | X139 | Cox hazard learner and continuous-time survival engines at 1M rows (scaling review 2026-12-03) | #992, #994 | a6e87fa |
 | 2026-12-03 | X7 | Two-phase and outcome-dependent sampling | #985 | 3f90bc5 |

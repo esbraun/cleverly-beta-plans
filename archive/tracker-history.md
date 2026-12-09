@@ -460,6 +460,36 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### X5 (closed 2026-12-09)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 105 | X5 Natural and interventional mediation effects | claimed 2026-11-29; roadmap X5 (Díaz et al. 2021, `medoutcon`; Hejazi et al. 2023 IPSI, `medshift`). Plan rev 9.0 `rows/X5/plan.md`; PR 1 cleverly-tmle #948 merged 2026-11-30; PR 2 (IPSI) #983 merged 2026-12-03 (475340fe), studies `mediation-incremental` and `mediation-incremental-slow-g` registered (all gated rows pass). Progress `rows/X5/progress.md` | idle; open: the R `medoutcon` and `medshift` comparator runs (local, non-blocking) and the remaining compositions in roadmap X5 | queue the comparator runs on the local RC queue when capacity is free; X132 Part C's `mediation` is unblocked |
+
+| wave | rows |
+| ---: | --- |
+| 17 | 5 | X5 mediation | on R1 where it helps |
+
+### X2 (closed 2026-12-09)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 104 | X2 Replicate-weight designs | claimed 2026-11-29; roadmap X2. Sources `rows/X2/sources.md`, `sources-local.md` (plans #979). Plan rev 6.1 `rows/X2/plan.md` (reviews `plan-review*.md`, loop ended; X129 learner policy applied): `ReplicateDesign` (BRR, Fay, JK1, JKn, bootstrap, other), linearized replicate variance by default, opt-in GLM refit (`replicate_refit_plugin`); two PRs. PR 1 code on cleverly-tmle `claude/project-thread-xe2yph` (implementation reviews `impl-review*.md`, loop ended). S1 `replicate-weight-tmle` declared (`rows/X2/s1-declaration.md`; 2 shards, about 111 CPU-h with margin; design reviews `design-review*.md`, review 6 queue as is); pilot read clean (`rows/X2/s1-pilot-reading.md`); S1 run, read and registered (`rows/X2/s1-reading.md`: 54/54 gated green, floor stays 15, 12 rows `T59`; post-run review `post-run-review.md` remediated). Progress `rows/X2/progress.md` | cloud thread "Deliver X2 roadmap row" | PR 1 merged (cleverly-tmle #951, 11-30); PR 2 merged (cleverly-tmle #979, 12-02: LTMLE, SDR, IPSI and binned-survival replicate variances; S2 `replicate-weight-ltmle` registered, rows `G67`). Python studies done; open only for the R comparators (non-blocking, local queue). Idle branches to prune: tmle `claude/project-thread-fx9gox-s2-run`, `-s2-run-ckpt`, `-s2-pilot` |
+
+| wave | rows |
+| ---: | --- |
+| 18 | 5 | X2 replicate-weight designs | |
+
+### X6 (closed 2026-12-09)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 58 | X6 Continuous-time survival and competing risks: what X91 part G left open (roadmap X6 (a) to (f)) | plan `rows/X6/plan.md`; progress `rows/X6/progress.md` (copied 2026-11-28 from plans branch `claude/project-thread-jceyf4`). Merged: C (#664), assessment (#657), A (#723), B (#725), D (#730, bootstrap, every kind experimental), jump bound (#732), bootstrap declaration (#744), band-less bootstrap speedup (#746), in-sample supported from 1,000 units (#751), bootstrap registration (#891, in-sample record 12/12 gated rows pass; harness `account_failures` fix and recount), bootstrap lesson (#897), cross-fitted bootstrap record (#966, reported), E1 and E2 continuous-time longitudinal TMLE with its study (#863, #871, #872; the one lost E2 fit accepted by exception, Eric 11-26). F `concrete` phase (#967; item 64 record, all three gated readings pass). Open: (a2) corrected first-quartile interval, plan `rows/X6/plan-a2.md` rev 7; declared run done 12-03 (f3b7e3cd): no-ship (no first-quartile gain over shipped), all gates pass; no-ship applied and record registered, PR A2 #987 merged 12-03 | cloud thread "Continue X6 part (a2)" (h3vi15); earlier "Add continuous-time survival and competing risks"; bootstrap registration: cloud thread "Register X6 bootstrap results" | none for (a2) until a derived candidate exists; idle branches claude/x6-a2-run, -pilot, -shard-1..4 go to hygiene |
+
+| wave | rows |
+| ---: | --- |
+| 7 | 2 | X6 continuous-time survival and competing risks | row 58, what X91 part G (merged #636) left open: the early-time SE finding, one-cause and >2-cause studies, result methods (curve, ratio, RMST), bootstrap, time-varying treatment, `concrete` comparator |
+
 ### X178 (closed 2026-12-07)
 
 | order | row | status | owner | next step |
