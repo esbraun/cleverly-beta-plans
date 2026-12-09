@@ -1,7 +1,9 @@
 # X151-F1 fix plan: clustered inference that sees how the cluster mass is spread
 
-Rev 6, 2026-12-09 (section 4a records D2's outcome and fixes what rev 5.1 left to it; the rest is
-rev 5.1, 2026-12-07). Finding [X151-F1](../../../../external-review/library-audit-2026-12-06/findings/X151-F1.md)
+Rev 6.1, 2026-12-09 (the registered study's design review 1,
+[study-review-1.md](study-review-1.md): section 8's family sizing and cost, and section 4a's pool,
+at-risk route, JK1 cell and raised cells; rev 6 recorded D2's outcome in section 4a and fixed what
+rev 5.1 left to it; the rest is rev 5.1, 2026-12-07). Finding [X151-F1](../../../../external-review/library-audit-2026-12-06/findings/X151-F1.md)
 (blocker, fix table 1b). Evidence: study S1 (`rows/X151/studies/S1-cluster-mass/result.md`).
 D1, rev 4.1's development study, ran and selected nothing
 ([d1/result/result.md](d1/result/result.md)). The Fable proposal that followed
@@ -720,7 +722,7 @@ a unit witness only (coverage 0.940, SE ratio 0.972 at `iid_w10_equal100`, as se
 | df gate removed | `re+_fewlarge` ATE | coverage 0.912 (0.905, 0.918) | 12,000 | 1.00 |
 | `Krho_ik - 1` | `ltmle_re+_ltmle5` contrast | coverage 0.924 (0.913, 0.934) | **24,000** | 0.94 |
 | label reads `Tw` | `re_lnorm1_J30` EY1, EY0 | 3.2% and 3.0% supported, coverage 0.850 and 0.840 | 8,000 (the cell's R below) | at least 0.96 |
-| no condition | `ltmle_iid_giant0.5` contrast | 0.939 supported, SE ratio 1.205 (1.149, 1.267) | 1,000 | 1.00 (too-wide clause) |
+| no condition | `ltmle_iid_giant0.5` contrast | 0.939 supported, SE ratio 1.205 (1.149, 1.267) | 2,000 (rev 6.1) | 0.99 (0.90 at 1,000) |
 
 The `Krho_ik - 1` witness is the one section 8 left to D2. Its true coverage sits just above
 0.92, so its fire probability does not rise steadily with R. Under a Jeffreys posterior on D2's
@@ -728,7 +730,7 @@ The `Krho_ik - 1` witness is the one section 8 left to D2. Its true coverage sit
 end below 0.935 is 0.88 at R = 4,000, 0.77 at 8,000, 0.90 at 16,000, 0.925 at 20,000 and 0.94 at 24,000
 (plan-review-4 confirmed at 400,000 draws). The registered witness runs at R = 24,000, fixed here
 before any registered replicate, 20,000 LTMLE fits more than section 8's cost line, which adds about 0.6
-core-hours (0.109 CPU-seconds a fit, measured) and is included in its total of about 9.0. Its boundary replicates (36 of 4,000 in D2, where the library withholds its variance)
+core-hours (0.109 CPU-seconds a fit, measured) and is included in its total of about 9.2 (rev 6.1). Its boundary replicates (36 of 4,000 in D2, where the library withholds its variance)
 count as not covering, as section 8's G4 reading over all replicates already reads a withheld
 replicate. Moving it to a unit
 witness alone would lose the only check that the `- 2` convention matters on a library fit.
@@ -756,12 +758,34 @@ witness alone would lose the only check that the `- 2` convention matters on a l
 - **Safety cells** (D2 share below 0.5), R = 4,000 unless another reading of the cell needs more: `iid_lnorm1.5_J50` EY (0.331), `iid_unif2_18_J10`
   ATE (0.295), `ct_lnorm1_J30` and `ct+_lnorm1_J30` ATE (0.10, 0.11), `ct_geom_J50` arm means and ATT
   (0.063; the cell runs at 4,400 for its ATE, about 280 supported), and the pooled `iid_geom_J20` and `iid_lnorm1_J20` arm means.
+- **The pooled safety reading (rev 6.1).** The four `iid_geom_J20` and `iid_lnorm1_J20` arm-mean
+  readings are not read one by one: their supported replicates are pooled into one safety reading
+  (supported coverage's upper end at least 0.935), about 452 supported replicates at the
+  registered R. It gates. D2's pool reads 162 of 174 = 0.931, below the 0.935 bar, so the
+  declaration's forecast carries it explicitly: 0.99 at D2's point, 0.88 posterior predictive. The
+  bar does not move. If it reads red, G1 fails and the red is diagnosed under X151-F1: the
+  `supported` label of those replicates is this fix's rule, so a pooled coverage below 0.935 is
+  F1's to explain (a label too generous at J = 20, or a coverage the variance does not reach),
+  never a rerun.
+- **The JK1 cell (rev 6.1).** `jk1_iid_lnorm1_J60` gates on its label and its G3 supported share
+  only. Its calibration readings are printed under X151-F2 (the replicate-weight variance), which
+  owns them: D2's EY1 sits where no R gives a stable verdict (0.73 at 4,400 and 0.99 only at 8,800
+  at D2's point), and a JK1 coverage is X151-F2's subject, not this fix's.
+- **The at-risk route (rev 6.1, decision (c)).** Nine readings read above 1 in D2 on a variance
+  that is not today's, so (D-c) does not cover them, and their pass probability falls as R
+  rises (a large run reads a true ratio above 1.07 as red): `iid_lnorm1_J30` ATE, EY1 and EY0,
+  `cv_fewlarge` ATE, `ltmle_re_lnorm1_J30` contrast and `never` arm mean, and the ATE of
+  `iid_fewlarge`, `re_fewlarge` and `iid_giant0.3`. A red reached only through the SE ratio's lower
+  end above 1.07, with the coverage lower end at least 0.92, is published as "conservative by up
+  to X%" and reported under X151-F6 (the conservative-variance row); it does not fail G1. Their
+  coverage and anti-conservative clauses gate in full. R is not raised for them and no band moves.
+- `iid_pois20_J100` runs at R = 8,000 (rev 6.1): its EY1 reaches 0.99 at D2's point from 5,200.
 - `re+_fewlarge` ATE reads calibrated in D2 (1.046); section 8's "publishes as conservative" is
   replaced by "publishes as calibrated or conservative, whichever the run reads".
 - `cv_fewlarge` ATE reads 1.083 (1.046, 1.123): V3 differs from today's there, so (D-c) does not
-  apply, and it reads red on the conservative side with probability about 0.2 at the registered R.
-  The declaration's family pass probability includes it explicitly; if the family falls below 0.95
-  the declaration raises R as section 8 says, and a red reading goes to diagnosis, never to a rerun.
+  apply, and it reads red on the conservative side with probability about 0.1 at the registered R.
+  It is one of the nine at-risk readings: a conservative red is reported under X151-F6 and does
+  not fail G1 (rev 6.1). Any other red goes to diagnosis, never to a rerun.
 - The declaration prints, not gates, `iid_mix6` and `iid_mix30` as calibration readings with X151-F5
   as their red-cell owner, and the ATT readings with X151-F4.
 
@@ -964,7 +988,7 @@ section 3's readings give the lead; the declaration fixes them from D2.
   | the df gate removed | fewlarge `re+`, ATE | `supported`, `t(8.9)`, coverage 0.911 (D1) | 12,000 | 1.00 |
   | `Krho_ik - 1` for `Krho_ik - 2` (rev 4's convention) | `ltmle_re+_ltmle5`, contrast | coverage 0.923, 99% lower end below 0.92 (D1) | 4,000 | from D2 |
   | the label reads `Tw` (F3's) | `re_lnorm1_J30`, EY1 and EY0 | supported share 3%, coverage 0.853 and 0.833, SE ratio 0.746 and 0.692 (pre-D2) | from D2 | coverage clause alone, true 0.85: 0.75 at 4,400, 0.96 at 8,000 |
-  | no condition | giant0.5 LTMLE, floor 4 | `supported` in about 93% (Ktest's fallback arm count rounds below 4 in some draws), so G1 is read over the supported replicates: SE ratio 1.22 (G2 above), 1.23 (1.11, 1.38) and 1.30 (1.16, 1.45) on D2 smokes at R = 400, too wide | 1,000 | 1.00, on the too-wide clause |
+  | no condition | giant0.5 LTMLE, floor 4 | `supported` in about 93% (Ktest's fallback arm count rounds below 4 in some draws), so G1 is read over the supported replicates: SE ratio 1.22 (G2 above), 1.23 (1.11, 1.38) and 1.30 (1.16, 1.45) on D2 smokes at R = 400, too wide | 2,000 (rev 6.1) | 0.99 from D2 (0.90 at 1,000) |
   | `sum w` for `sum w^2` | none | weighted-10 at ICC 0.05: coverage 0.947, SE ratio 0.989 | | unit witness only |
 
   With the condition kept, raw `J` no longer fires at giant0.5 (`I` withholds it), and with the gate
@@ -997,15 +1021,29 @@ section 3's readings give the lead; the declaration fixes them from D2.
     upper bound is at least 0.935, and the share is reported.
   - Family: about 70 calibration readings (46 fixed-size: 23 fits, each estimand at its own floor;
     about 25 random-size). At 0.9997 each the family passes with 0.98 if independent, and the
-    estimands of one fit are positively correlated. The declaration recomputes the family
-    probability from D2's point ratios and dispersion by studies.md's arm-pooled rule and raises R
-    in steps of 400 until it is at least 0.95.
-  - Withheld and relabelled cells: R = 1,000; `ctk` k = 4 of 40: 2,000.
+    estimands of one fit are positively correlated. Rev 6.1 (study review 1, finding 1): R is
+    sized per reading on the **point** probability, the probability of not reading red with the
+    truth at D2's point, which only this run's noise moves and which R therefore controls. Every
+    gating reading outside section 4a's at-risk route reaches at least 0.99 at D2's point, and the
+    product of those point probabilities, the pool included, is at least 0.95 (the point family:
+    0.973 at the registered R; its lowest terms `ct_equal100` EY0 0.994, `ct_geom_J50` EY1 0.992,
+    the pool 0.991). The posterior predictive family, which also draws the truth from D2's
+    posterior, is 0.39 over the 85 gating readings and the pool. It is published as the
+    declaration's expected-red forecast, not used to size R: D2's own posterior width at R = 2,000
+    is what no registered R removes (the predictive at 20 times R, printed beside each reading,
+    shows that part), and an at-risk reading's pass probability falls as R rises. Its lowest
+    terms: `iid_lnorm1_J30` EY1 0.86, the pool 0.88, `cv_fewlarge` ATE 0.89, `iid_pois20_J100`
+    EY1 0.93. A red reading goes to diagnosis under its owner, never to a rerun.
+  - Withheld and relabelled cells: R = 1,000; `ctk` k = 4 of 40 and the "no condition" witness
+    `ltmle_iid_giant0.5`: 2,000 (rev 6.1).
 - **Red cells** as studies.md declares them; no gate moves after the run. **Cost** (measured on
   the declaration at cleverly-tmle `a45a98ec`, 3 replicates a cell, one thread, 4-core cloud
-  container): 236,800 replicates, 192,600 point fits at 0.141 CPU-seconds, 38,800 LTMLE fits at
-  0.109 and 5,400 JK1 fits at 0.170, about 9.0 core-hours in all. Four shards of 296 units and
-  59,200 replicates, 2.24 core-hours each, about 35 to 45 minutes on 4 cores (`runner-brief.md`).
+  container; rev 6.1's R at `a8e33bfe`): 241,800 replicates, 196,600 point fits at 0.141
+  CPU-seconds, 39,800 LTMLE fits at 0.109 and 5,400 JK1 fits at 0.170, about 9.2 core-hours in
+  all. Four shards of 302, 303, 302 and 302 units (60,400, 60,600, 60,400 and 60,400
+  replicates), 2.29 core-hours each, about 35 to 45 minutes on 4 cores (`runner-brief.md`).
+  **Seeds** (rev 6.1): each replicate's `SeedSequence` spawns three children, for the draw's
+  generator, the LTMLE law's seed and the point fit's fold seed.
 
 ## 9. Inventory and regeneration
 
@@ -1062,7 +1100,7 @@ capability sweep or the plot result matrix.
 | 7 | inventory (section 9) | the move list | cloud, under an hour |
 | 8 | code and tests (sections 5 to 7) | the implementation branch | cloud |
 | 9 | implementation review | | cloud |
-| 10 | registered study: declaration, design review, run | the registered artifact | runner, about 9 core-hours (4 shards of 2.24) |
+| 10 | registered study: declaration, design review, run | the registered artifact | runner, about 9.2 core-hours (4 shards of 2.29) |
 | 11 | regenerate the studies step 7 lists, once | updated artifacts | runner |
 | 12 | docs, docs-impact, PR (body states the X151-F5 cells left below the bar), CI, admin merge | | cloud |
 

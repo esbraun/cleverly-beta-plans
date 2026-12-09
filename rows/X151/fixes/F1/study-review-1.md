@@ -209,3 +209,35 @@ instead, the row thread must mark that record stale in the docs, with an owner, 
 | `iid_pois20_J100` R 8,000 | 0.16 core-h |
 | `ltmle_iid_giant0.5` R 2,000 | 0.03 core-h |
 | pooled safety reading, forecast from D2's 162/174 | none |
+
+## Remediation
+
+Declaration at cleverly-tmle `a8e33bfe54560aaab0459c1cd89ac5bfeda4e109`; plan rev 6.1; the
+runner brief pins that commit as `RUN`.
+
+1. **Sizing.** `forecasts()` gives every gating reading its predictive, point (exact, truth at
+   D2's point) and limit (predictive at 20R) probability, and `plan` prints them. R is sized on
+   the point probability: every gating reading outside the at-risk route reaches at least 0.99,
+   and the point family (`point_family()`, the pool included) is 0.973 against the bar 0.95. The
+   predictive family, 0.388 over the 85 gating readings and the pool, is published as the
+   expected-red forecast. Plan section 8 (rev 6.1) and the module docstring say so.
+2. **Class B.** The nine readings (`AT_RISK`) take a declared route: a red reached only through
+   the SE ratio's lower end above 1.07, with the coverage lower end at least 0.92, is published as
+   "conservative by up to X%" under X151-F6 and does not fail G1. Their coverage and
+   anti-conservative clauses gate in full. No R raised, no band moved. Routed, each passes with
+   probability at least 0.99 (unit test).
+3. **JK1.** `jk1_iid_lnorm1_J60` gates on its label and G3 share only (it joins
+   `G3_SHARE_CELLS`); its calibration readings are printed under X151-F2. R stays 4,400.
+4. `iid_pois20_J100`: R = 8,000 (EY1 point 0.9999; 5,200 would reach 0.99).
+5. `ltmle_iid_giant0.5`: R = 2,000 (power 0.99, from 0.90).
+6. **Pool.** The four `iid_geom_J20`/`iid_lnorm1_J20` arm means are read as one safety reading
+   (about 452 supported replicates), which gates and is in both families: point 0.991,
+   predictive 0.878, limit 0.542. The bar stays 0.935. A red fails G1 and is diagnosed under
+   X151-F1, since the `supported` label of those replicates is F1's rule (plan 4a).
+7. **Seeds.** `replicate_seeds()` spawns three children of each replicate's sequence: the draw's
+   generator, the LTMLE law's seed and the point fit's fold seed (`random_state`). Seeding only.
+8. **Part 2.** The few-cluster-point-estimands property rerun (about 419 CPU-h) is a row of
+   Part 2, run after this study's verdict; Part 2's total is about 1,039 core-hours.
+
+**Cost.** 241,800 replicates (196,600 point, 39,800 LTMLE, 5,400 JK1), about 9.2 core-hours; four
+shards of 302, 303, 302 and 302 units, 2.29 core-hours each.

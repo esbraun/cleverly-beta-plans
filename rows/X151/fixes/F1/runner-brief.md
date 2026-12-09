@@ -3,10 +3,10 @@
 PRIORITY: fix study.
 
 **Placement.** Cloud, four run-only runner threads (Sonnet, medium effort): shards 1 to 4, one
-thread each, started together. Each shard is 296 units and 59,200 replicates, about 2.24
-core-hours: about 35 to 45 minutes of work on 4 cores, plus about 30 minutes to set up and push.
-Expected: results pushed about 1.5 hours after launch. The whole study is 236,800 replicates,
-about 9.0 core-hours (192,600 point fits at 0.141 CPU-seconds, 38,800 LTMLE at 0.109, 5,400 JK1
+thread each, started together. Each shard is 302 units and 60,400 replicates (shard 2: 303 and
+60,600), about 2.29 core-hours: about 35 to 45 minutes of work on 4 cores, plus about 30 minutes to set up and push.
+Expected: results pushed about 1.5 hours after launch. The whole study is 241,800 replicates,
+about 9.2 core-hours (196,600 point fits at 0.141 CPU-seconds, 39,800 LTMLE at 0.109, 5,400 JK1
 at 0.170, measured at `RUN` on a 4-core container, one thread a process).
 Declaration: `tests/studies/cluster_mass_concentration.py` (module docstring) at `RUN`, with
 `cluster_mass_concentration_laws.py`, `cluster_mass_concentration_rule.py` and
@@ -34,12 +34,12 @@ except the first-checkpoint rate warning of section 4.
 
 ```bash
 I=<1, 2, 3 or 4>
-RUN=a45a98ecfb54926d23cbf31fa5c3306db1298c0c  # cleverly-tmle commit holding the study and the library change
+RUN=a8e33bfe54560aaab0459c1cd89ac5bfeda4e109  # cleverly-tmle commit holding the study and the library change
 PLANS=/home/user/cleverly-beta-plans # the plans clone (clone github.com/esbraun/cleverly-beta-plans if absent)
 CTMLE=/home/user/cleverly-tmle       # the cleverly-tmle clone (clone github.com/esbraun/cleverly-tmle if absent)
 S=/tmp/claude-0                      # scratch root
 LIB=$S/x151-cmc-run                  # cleverly-tmle worktree at $RUN, detached (never write into it)
-O=$S/x151-cmc-out                    # unit files (the checkpoints), under $O/a45a98ecfb54/<cell>/
+O=$S/x151-cmc-out                    # unit files (the checkpoints), under $O/a8e33bfe5456/<cell>/
 LOG=$S/x151-cmc-shard$I.log          # run log, outside $O
 P=$S/x151-cmc-push-$I                # plans worktree, on the results branch
 BR=claude/x151-f1-cmc-results-shard$I  # results and checkpoint branch of this shard (plans repo)
@@ -92,8 +92,8 @@ cd $LIB && $PY -m tests.studies.cluster_mass_concentration status --output $O --
 `cp -n` never overwrites a unit file already in `$O` (its "non-portable" warning is harmless). A
 unit in flight is written to a temporary file and renamed when complete, so only complete units
 carry `.npz`. The status line reads
-`shard <I>/4 at a45a98ecfb54: units <done>/296, replicates <done>/59200`; the directory name
-`a45a98ecfb54` must appear (it is `$RUN`'s first 12 characters, the checkpoint key).
+`shard <I>/4 at a8e33bfe5456: units <done>/302, replicates <done>/60400` (shard 2: `/303` and `/60600`); the directory name
+`a8e33bfe5456` must appear (it is `$RUN`'s first 12 characters, the checkpoint key).
 
 ## 3. Launch
 
@@ -106,7 +106,7 @@ The first log line prints the provenance; it must show `'head': '$RUN'` (the ful
 `'dirty': False`, `'cleverly_path': '$LIB/src/cleverly/__init__.py'` and
 `'seed_prefix': 'cmc:'`. The run guard refuses to start on a dirty tree or without a commit; if it
 refuses, stop and report. Each finished unit logs one line
-(`<time> <n>/296 <cell> <a>-<b> cpu/rep <s>s errors <k>`); a unit is written atomically when all
+(`<time> <n>/302 <cell> <a>-<b> cpu/rep <s>s errors <k>`); a unit is written atomically when all
 its replicates (at most 200) are done, so a restart loses at most the units in flight. The units
 run most expensive first, so the first lines come after a few minutes.
 
@@ -172,7 +172,7 @@ return to section 5.
 When the log reads `shard <I>/4 finished`:
 
 ```bash
-cd $LIB && $PY -m tests.studies.cluster_mass_concentration status --output $O --shard $I/4   # units 296/296, replicates 59200/59200
+cd $LIB && $PY -m tests.studies.cluster_mass_concentration status --output $O --shard $I/4   # units 302/302, replicates 60400/60400 (shard 2: 303, 60600)
 grep -o "errors [0-9]*" $LOG | awk '{s+=$2} END {print "errored replicates:", s+0}'
 ```
 
@@ -208,7 +208,7 @@ finish or failure to the row thread `cmsg_01SGEzGjUnRawkmyRzYxJfL9KVJxEJRMa3Uicm
 
 ```bash
 SLUG=<the study slug of the row>; DIR=<its canonical directory>
-RUN=a45a98ecfb54926d23cbf31fa5c3306db1298c0c
+RUN=a8e33bfe54560aaab0459c1cd89ac5bfeda4e109
 CTMLE=/home/user/cleverly-tmle; PLANS=/home/user/cleverly-beta-plans; S=/tmp/claude-0
 R=$S/x151-regen-$SLUG                # its own worktree: a declared run copies its artifacts into it
 O=$S/x151-regen-$SLUG-out            # empty scratch --output, outside the repository
@@ -273,7 +273,8 @@ Costs are the committed records' measured runs, in core-hours (wall times x jobs
 | few-cluster-confirm | (no canonical directory) | `$PY -m tests.studies.few_cluster_confirm run --output $O --jobs $(nproc --all)`, then `... summarize --output $O`; push `$O`'s summary files (not `rows-0.csv.gz`) to the plans repo under `rows/X151/fixes/F1/regen/few-cluster-confirm/` | about 1 to 2 (3,000 draws in each of 56 fit cells, about 0.03 s a fit, one fit serving four estimands, plus the oracle curves); no resume, so a restart reruns it |
 | few-cluster-floor-stacked | `few_cluster_floor_stacked` | default | about 3 |
 | few-cluster-floor-tmle | `few_cluster_floor_tmle` | default | about 61 (15.3 h wall at 4 jobs) |
-| few-cluster-point-estimands | `few_cluster_point_estimands` | default (the primary, 3,000 draws; the property record is reused) | under 0.1 for the primary. The moved property cells (the `unequal_*` laws) are a separate decision: rerunning them is about 419 CPU-h (`property-timing.csv`), through `python -m tests.studies.few_cluster_point_estimands --stream property --replicates 8000 --shard I --shards 96 --output <out> --scratch <scratch>` and `--combine` (plans `rows/X54/property-brief.md`); the row thread decides and briefs it |
+| few-cluster-point-estimands | `few_cluster_point_estimands` | default (the primary, 3,000 draws) | under 0.1 |
+| few-cluster-point-estimands, property rerun | (the property record of `few_cluster_point_estimands`) | run after the `cluster-mass-concentration` verdict is in: 96 shard jobs, `$PY -m tests.studies.few_cluster_point_estimands --stream property --replicates 8000 --shard I --shards 96 --output <out> --scratch <scratch>` for `I` = 1 to 96 (spread over the available runners), then, on one machine, the same command with `--combine` over the 96 outputs; the shard, scratch and combine layout follow plans `rows/X54/property-brief.md`. Push the combined property record with the regenerated primary | about 419 CPU-h (`property-timing.csv`); it refits the moved property cells (the `unequal_*` laws), which the F1 library change moves |
 | learned-rule-stacked | `learned_rule_stacked` | `$PY -u -m tests.canonical.learned_rule_stacked.regenerate --jobs 4 --output $O` (RM30 run form; its README) | about 8.7 (allow 3 hours on 4 cores) |
 | replicate-weight-tmle | `replicate_weight_tmle` | two shard jobs, `--shard i/2` added to the default; then `--output <new> --merge <O1> <O2>` (the merge fits the primary, 0.2 CPU-h) | about 53 (23,186 and 24,713 s wall at 4 jobs); budget 62 CPU-h |
 | few-cluster-adaptive-learners | `few_cluster_adaptive_learners` | default | about 376 (84,634 s wall at 16 jobs); its README projected 279 CPU-h. Use the largest runner available |
@@ -283,9 +284,11 @@ Costs are the committed records' measured runs, in core-hours (wall times x jobs
 | few-cluster-floor-cross-fitted-ltmle | `few_cluster_floor_ltmle` | default | about 19 (4.7 h on 4 cores) |
 | case-control-known-prevalence (grid row `T-case-control.design-ii`) | `case_control_known_prevalence` | default | about 0.7 |
 
-Total, excluding the optional point-estimands property rerun: about 620 core-hours, dominated by
+Total: about 1,039 core-hours, dominated by the point-estimands property rerun (419),
 few-cluster-adaptive-learners (376), few-cluster-arm-means (64), few-cluster-floor-tmle (61) and
-replicate-weight-tmle (53). The last five rows are property-cell movers: their primary rows do
+replicate-weight-tmle (53). The property rerun starts only after the
+`cluster-mass-concentration` verdict, so a red reading there is diagnosed before 419 CPU-h is
+spent on a library that may change. The last five rows are property-cell movers: their primary rows do
 not move, but their committed property records do, and the declared run refits both.
 
 At finish, each job reports once to the row thread: the branch, the final commit, the run's last
