@@ -142,3 +142,132 @@ Checks: targeted pytest (`test_longitudinal_cluster_status`, `test_clustered_cro
 `test_structural_nested_mean`, `test_cluster_status`, doctests of `cluster.py`, `results.py`,
 `structural.py`) pass; ruff, ruff format and mypy clean; `docs_impact` PASS; `nox -s docs` builds
 with `-W`.
+
+## Re-review
+
+Reviewed: cleverly-tmle `claude/project-thread-rnoq4v` at `f0ae0abd`, against `cd198b3d`
+(the commit review 1 read). Read-only, except this section. Every run used
+`OMP_NUM_THREADS=1`.
+
+**Verdict: not clean.** All 7 findings are fixed correctly, and the remediation games no test:
+no threshold, floor, seed, artifact or record was edited. One major item remains. Plan section 5's
+user-facing texts were never implemented. Review 1 missed this, and the remediation's
+per-estimate withholding now makes it visible.
+
+### Checks
+
+- **Finding 1 (blocker): fixed, and it matches `lead_family`.**
+  - `/tmp/x151-rr/compare.py` fits D2's LTMLE draws through `d2.fit_ltmle`. It computes
+    `family.components` and `rules.lead_family` for each estimate, and compares the status
+    (influence_curve / plugin / withheld) and the df with the library.
+  - Seven runs, 162 estimates: `ltmle_iid_ltmle5` x8, `ltmle_re+_ltmle5` x8,
+    `ltmle_iid_giant0.5` x4, `ltmle_re_lnorm1_J30` x4, and three stressed runs. Each stressed run
+    moves 90% of the `always` followers out of 2 or 3 of the 5 clusters, which leaves fewer than
+    3 effective clusters for that regimen.
+  - Result: 0 mismatches in status or df (rtol 1e-6). The stressed runs include 40 estimates that
+    D2 withholds, and the library withholds each of them.
+  - `_own_cluster_status` follows `rules.py:100-105` on every branch:
+    - it withholds where the raw `K < 3`;
+    - it labels `influence_curve` as `few_cluster_plugin` where `floor(K + 0.5)` falls below the
+      estimate's floor or I > 1.07;
+    - any stricter status stands.
+- **The witness fails under the old behaviour.**
+  - I copied the new test class onto `cd198b3d`. Both LTMLE witnesses fail there:
+    `ey_regimen[always]` reads `few_cluster_plugin` where the test expects
+    `no_cluster_variance_plugin`.
+  - On `f0ae0abd` I added three mutants of my own. Each one fails the class:
+    - the floor is ignored (`minimum=3`);
+    - the `floors` map is ignored;
+    - the design-only count is used in place of the estimate's own count.
+  - The restored `ValueError` in `cluster_reference_df` is a real guard, and the mutant test
+    exercises it.
+- **Callers of the restamp.**
+  - LTMLE and MSM pass the family floor and each estimate's floor.
+  - Structural passes the floor of 20 that its own status reads.
+  - Blip passes 3, as its comment says.
+  - The policy-weighted call passes 20, while that fit's status reads the family floor (6 or 4).
+    This mismatch is unreachable: a clustered fit with `variance="policy_weighted"` is refused
+    (`test_a_clustered_policy_weighted_fit_is_refused`).
+  - On the witness fit, `summary()` runs, the withheld estimates refuse `.ci`, and
+    `effective_clusters` records the same 2.32 that withheld them.
+- **Edits the remediation made to tests.**
+  - The doctest change from 300/700 to 400/600 is needed. The old example reads K = 11.03 and
+    `influence_curve` on `cd198b3d` too, so that doctest was already failing.
+  - Structural: `df_tolerance=0.2` around 6, where Kish K is about 7.86. Legitimate.
+  - The zero-mass mutant now patches both readers of the count. Legitimate.
+- **Findings 2 to 7.**
+  - The inventory now lists case-control-known-prevalence and few-cluster-confirm, the grid table
+    and the failing-test list.
+  - The tier move is declared in `docs/user-guide/inference.md`, with PR-body text.
+  - The docstrings and comments of findings 5 and 6 are accurate.
+  - The divergences are documented.
+- **Test runs.** These passed (381 + 85):
+  - `test_longitudinal_cluster_status`, `test_clustered_cross_fitted_ltmle`,
+    `test_structural_nested_mean`, `test_cluster_status`, `test_few_cluster_reference` and
+    `test_structural_support`;
+  - the doctests of `cluster.py`, `influence.py` and `results.py`;
+  - the blip and estimand-floor modules.
+- **Lint.** `ruff check` and `ruff format --check` pass on the changed files.
+
+### Items
+
+1. **Major. Plan section 5's texts are not implemented.**
+   - The plan (section 5, "Texts") specifies these texts:
+     - Withheld: "reads {J} clusters with positive weight mass, but their mass is concentrated:
+       the effective number of clusters is {K:.1f} ...".
+     - Experimental: "{K:.1f} effective clusters of {J}, below the floor ...".
+     - Where `Kdf < K` sets the reference: "the influence curve is correlated within clusters,
+       and {Kdf:.1f} effective clusters carry its variance ...".
+     - The t-reference note is to be rewritten to name `K`.
+   - None of these exists in `src/`.
+   - The `no_cluster_variance_plugin` record (`_inference_status.py:1305-1320`) still reads
+     "fewer than 3 clusters with positive weight mass, in the fit or in one reported stratum".
+     The `t_reference` note (`_summary/vocabulary.py:660`) still reads "fewer than {threshold}
+     clusters with positive weight mass".
+   - Effect: on the remediation's own witness fit (3 equal positive-mass clusters), `summary()`
+     tells the user "The fit reads fewer than 3 clusters with positive weight mass". The reason
+     is wrong: the estimate is withheld at 2.32 effective clusters on its own arms. Every withhold
+     at K < 3 with J >= 3 shows the same wrong reason, on the point path too.
+   - Fix: implement the section 5 texts, at least the withheld reason and the t-reference note.
+     Otherwise declare the divergence in impl-notes and in the PR body. Then add a test that the
+     withheld text names K.
+2. **Nit. One row of the inventory's failing-test list is inaccurate.**
+   - The row says the "cluster_reference_df" doctest moved under the restored rule.
+   - In fact it is the `cluster_inference_status` doctest, and it already failed at `cd198b3d`.
+   - Fix: correct the reason. The code fix itself is right.
+
+### Ruling: estimand-floor snapshot (impl-notes, options 1 to 3)
+
+**Option 2 is right, in a conditioned form.** Option 1 and option 3 are wrong.
+
+- **The 5 moves.** I reran them, and each is one of these:
+  - `influence_curve` -> `few_cluster_plugin`;
+  - `few_cluster_estimand_plugin` -> `few_cluster_plugin`.
+
+  Each occurs at J equal to the floor (6 or 8), on strata or arms of unequal mass.
+- **No floor falls.** Every move goes to an equal or stricter label, and no floor value changes.
+  So the "a floor may not be lowered" gate does not apply. The test fails because it asserts
+  equality, not because a floor fell.
+- **Why not option 1.** `_estimand_floor_snapshot.json` is defined as the output of the code
+  before X54 (l) (`7ed98ccdb`). Re-recording it on the X151 code would make it a snapshot of the
+  current code compared with itself. That destroys the X54 (l) equivalence the test exists to
+  hold, and the re-recording would absorb any lighter move unseen.
+- **Why not option 3.** It would reverse the switch's intent.
+- **How to do option 2.** In `test_no_floor_falls`:
+  - admit a move to `few_cluster_plugin` only where the current estimate's own
+    `effective_clusters` rounds below its `estimand_floor`, or where its dominance condition
+    fails;
+  - admit a move to `no_cluster_variance_plugin` only where the estimate's own count is below 3;
+  - read both conditions from the current fit's estimate, never unconditionally;
+  - keep the exact-equality rule for every other move, measured estimates included;
+  - leave the JSON untouched;
+  - add a mutant control: an estimate that moves to `few_cluster_plugin` while its count reaches
+    its floor must fail the test.
+
+### Ruling: the 50 ms overhead waiver
+
+**Accepted.** The measured cost is 89 to 156 ms per estimate at n = 1e6, J = 1e5. That is about
+the cost of the `influence_variance` call that accompanies the count (144 ms). The count runs once
+per fit, estimate and rows mask: `rank_exposures` runs it once per candidate, and no bootstrap,
+replicate or refit loop runs it per draw. State the waiver and the numbers in the PR body, as
+drafted. The suggested follow-up, caching the cluster factorisation, is optional.
