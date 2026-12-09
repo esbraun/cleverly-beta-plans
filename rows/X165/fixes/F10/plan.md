@@ -1,6 +1,7 @@
 # X165-F10 fix plan: a learner-free effective-count floor on the SNMM's identifying cells
 
-Rev 2, 2026-12-09, after [plan review 1](plan-review-1.md) (verdict: revise). Finding:
+Rev 3, 2026-12-09, after [plan review 2](plan-review-2.md) (verdict: ready with changes; rev 2
+answered [plan review 1](plan-review-1.md), verdict revise). Finding:
 [X165-F10](../../../../external-review/library-audit-2026-12-06/findings/X165-F10.md). Builds on
 [the F1 plan](../F1/plan.md) rev 3, which is cleverly-tmle #1090: the per-feature level count, the
 cell rule (`_refuse_unidentified_cells`, joint across levels) and the identification-ratio warning.
@@ -20,6 +21,23 @@ fix after the audit phase).
 | 7 weights | Kish effective counts per cell and level |
 | 8, 9, 10 | over-refusal list, split evidence table, message names the cell |
 
+## What changed from rev 2
+
+| review 2 item | rev 3 |
+| --- | --- |
+| 1 below-K bands cannot fit | a private study hook turns the floor off; `k_eff` recorded for every rep, bands assigned from it |
+| 2 sizing | [K, 2K) cells sized by the arm-pooled predictive rule after the SE-ratio pilot; [K/2, K) cells sized only to show failure |
+| 3 compute | sequential K search from 5, shared draws, CPU-hour estimate in the declaration |
+| 4 leaks | every larger candidate must pass too; half of each band's kept fits in [K, 1.5K); exact boundary rule |
+| 5 balanced cells | a balanced-cell law joins the study; docs say what `k_eff` counts |
+| 6 error type, fold rate | one type for F1's rules, the floor and the fold check: `DataError`; fold refusal rate reported |
+| 7 crash scope | narrowed; witness that a history-design separation still raises the learner's error |
+| 8 flexible learner | named: `LogisticRegression` on a spline basis of the history |
+| 9 registered `k_eff` | computed (below) |
+| 10 q01 exceptions | the crash claim cites review 1's `comp.py` |
+| 11 refit paths | listed; one refit refusal test |
+| 12, 13 | witnesses and message |
+
 ## Evidence (probe q01, this folder)
 
 [q01_count_vs_coverage.py](q01_count_vs_coverage.py) runs the r04 law (n = 2,000, five folds, `GLM`
@@ -37,9 +55,10 @@ reps, coverage (MCSE):
 | 6-10 | 71 of 71, 0.96 (0.02) | - | 126 of 126, 0.95 (0.02) |
 | 11-20 | - | - | 164 of 164, 0.95 (0.02) |
 
-Coverage follows k, not c: it recovers from about 5 or 6. Every failed fit is a `GLM` separation
-`DataError` ("information matrix is singular") in a training fold holding none of the k rows; all 133
-reps at k = 1 fail, because the one row's fold leaves its training fold empty. The review's
+Coverage follows k, not c: it recovers from about 5 or 6. q01 records no exception
+types; review 1's `comp.py`, which does, shows the failed fits are `GLM` separation `DataError`s
+("information matrix is singular") in a training fold holding none of the k rows, and all 133 q01
+reps at k = 1 fail, as the one row's fold leaves its training fold empty. The review's
 `comp.py` moved the weak cell to A1 = 0 and saw the same failure (k 1-2: coverage 0.75, SE/SD
 0.47/0.67) with every per-feature count near 345, which is why the count is now per cell.
 
@@ -57,10 +76,21 @@ reps at k = 1 fail, because the one row's fold leaves its training fold empty. T
    `1 / (n_c p_c (1 - p_c))`, so `k_eff` is about the smallest minority count of any cell when the
    cell is lopsided; for an additive design with an empty joint cell it reads the cells that
    identify it through additivity. One form covers both, so there is no saturated special case. If
-   `k_eff < K`, refuse with `DataError` (a data condition, as with F1). The message names the cell
-   and level that attain the maximum: "node 2 (A2): rows with A1 = 0 carry about 2 rows' worth of
-   contrast at level 0, and each blip coefficient needs at least K, so the blip at node 2 is too
-   weakly identified for an interval". Alternative: "Drop the feature, merge treatment levels, or
+   `k_eff < K`, refuse. The message names the cell and contrast that attain the maximum: "at node 2
+   (A2), the rows with A1 = 0 hold about 2 rows' worth of information on the contrast of level 1
+   against level 0; each cell needs at least K, so the blip at node 2 is too weakly identified for
+   an interval".
+   **Error type.** The floor, the training-fold check and F1's two rules (now
+   `CapabilityError(INVALID_DECLARATION)` in #1090) all raise `DataError`, with the
+   invalid-declaration wording kept. They read the sample, not the declaration, and the project
+   rule is that data-dependent refusals raise `DataError` so a study pool records them rather than
+   crashing; the model check's later splits (`_refit`) rewrap only `DataError`. F1's tests move with
+   it in this fix.
+   **Unit.** A cell's term is `(1/n_{c,l} + 1/n_{c,0})^{-1}` for a binary node, so a small balanced
+   cell reads about half its minority count (6 against 6 reads 3). The study includes a balanced-cell
+   law, and the docs say K floors this information, not the minority count. A coefficient that
+   differences two cells (for example `psi_A1` with features {1, A1}) can carry less than either
+   cell; K floors the cell contrasts, and the TR-S row says so. Alternative: "Drop the feature, merge treatment levels, or
    collect more data". No fold-count advice (X165-F9). K is a module constant the docs read, not a
    keyword: a tunable floor would let a fit buy `supported` by lowering it.
 2. **Weights.** `n_{c,l}` is the Kish effective count `(sum w)^2 / sum w^2` over the cell's rows
@@ -68,9 +98,12 @@ reps at k = 1 fail, because the one row's fold leaves its training fold empty. T
    Under strongly unequal known weights a cell of 10 rows carrying one row's mass reads about 1.
 3. **Training-fold check (cross-fitting only).** With `n_folds > 1`, apply F1's cell rule to the
    complement of each realized fold, so every training fold can identify the coefficients. The
-   refusal replaces the separation crash ("the rows that identify ... all fall in fold j, so its
-   training fold cannot fit"). At k_eff ≥ K it almost never fires; it stays because the split is
-   data-dependent and the crash message is wrong. The learner's own inner CV (`learner_folds`) can
+   refusal replaces the separation crash when the separating rows are a blip cell's ("the rows that
+   identify ... all fall in fold j, so its training fold cannot fit"). `GLM` can still separate on
+   the propensity's history design where every blip cell varies (an intercept-only blip with A2
+   determined on A1 = 1); that crash stays the learner's, and a witness pins it. At `n_folds=2` the
+   check fires often near K: with 5 identifying rows they all land in one fold about 6% of the time.
+   The study reports the rate per arm. The learner's own inner CV (`learner_folds`) can
    still separate; that is the learner's concern and the plan does not claim otherwise.
 4. **Ratio warning.** Unchanged (F1). It remains the only check for dose nodes and continuous
    features. Review 1 tried `1 / max leverage` on the doc example: it reads 9 to 22 and would
@@ -81,7 +114,10 @@ reps at k = 1 fail, because the one row's fold leaves its training fold empty. T
    supports a t reference for cross-fitted g-estimation with estimated nuisances, it would move
    registered SEs or intervals, and a t reference drops the simultaneous bands
    (`has_t_reference`). A comparator would not replace that theory.
-6. **Docs.** TR-S refusals row (the floor, K, the training-fold check, the weights rule) and the
+6. **Refit paths.** The floor and the fold check run in every SNMM fit, including the refits on
+   subsets or placebo panels (`_level_placebo`, `_learner_assessment`, the model check's further
+   splits in `_refit`). A refusal raised there names its refit.
+7. **Docs.** TR-S refusals row (the floor, K, the training-fold check, the weights rule) and the
    Status/positivity paragraph; the `positivity_margin` docstring points at the floor; one UG-E
    sentence.
 
@@ -104,6 +140,13 @@ states the realized rates at the chosen K.
   whose thin level is the reference, a product feature, and the additive law with an empty joint
   cell whose other cells are thick (must not refuse). Learners that raise if touched show the floor
   runs first, with `n_folds` 1 and 5.
+- Additive law, must not refuse: both the empty (1, 1) cell and the occurring-but-determined
+  one (review 2 reads `k_eff` 80 and 34 on its tables); the coefficient witness checks `psi_A1`'s
+  standard error against the cells' information.
+- Error type: F1's refusals and the floor raise `DataError` (F1's existing tests updated).
+- A refusal in one refit path (the level placebo) names the refit.
+- Scope of the crash claim: an intercept-only blip with A2 determined on A1 = 1 rows passes every
+  check and still raises the `GLM` learner's `DataError`.
 - Weights: the same rows with one cell's weights made unequal refuse; equal weights do not.
 - Training-fold check: `refit(frozen_folds=...)` with the identifying rows forced into one fold
   refuses naming the fold; a deliberate mutation that drops the check brings back the `GLM`
@@ -112,29 +155,67 @@ states the realized rates at the chosen K.
   reads the additive cells on the additive law (exact-value unit tests of the helper).
 - No over-refusal: the doc example (`make_longitudinal(n=300)`, two folds; A1 × A2 cells hold 40 or
   more rows on seeds 0-4), the model-based-over-time tutorial bit for bit, and every registered
-  `structural-nested-mean` law at its declared n with `k_eff` recomputed. If any falls within 2K
-  of the largest candidate, stop and return to review.
+  `structural-nested-mean` law (below).
 
-## Study (declaration after plan review 2; Opus design review before any run)
+## Registered laws' `k_eff` (computed before declaration)
+
+[registered_keff.py](registered_keff.py) evaluates `k_eff` at every discrete node of the 14
+`canonical_structural_nested_mean` setups at n = 500 (the smallest rung; K's ladder starts at
+1,000), 100 draws each on ad7acacc, 400 for SP and H.
+
+| setup | min | 5th pct | median |
+| --- | --- | --- | --- |
+| S2, S3, M, S2W, LU | 115 | 116 | 121 |
+| S2C | 114 | 118 | 121 |
+| N | 119 | 121 | 124 |
+| K | 67 | 72 | 78 |
+| L | 46 | 50 | 54 |
+| VB | 42 | 45 | 49 |
+| P | 38 | 42 | 48 |
+| H | 26 | 29 | 32 |
+| SP | 8.6 | 11.7 | 15.1 |
+| C | no discrete node | | |
+
+SP at n = 500 is the only law near the candidates. The shares of its draws below K: 0 at K ≤ 8,
+1.0% at K = 10, 6% at K = 12. So K ≤ 8 moves no registered study. K = 10 would refuse SP's n = 500
+rung at its 1% failure bound (`FAILURE_BOUND = 0.01`); if the study picks K = 10, the SP n = 500
+rung is rerun with refusals counted and the plan returns to review before that. SP is a 2K
+neighbour for every candidate above 5, so the study reads the SP n = 500 rung's coverage by
+`k_eff` band from its committed records as a cross-check.
+
+## Study (declaration after plan review 3 or this rev's sign-off; Opus design review before any run)
 
 Purpose: fix K as the smallest candidate in {5, 6, 8, 10} above which coverage holds on every law,
 and show the boundary sits there.
 
+- **Hook.** A private module flag (not a keyword) turns the floor off in study fits, so below-K
+  reps can fit. F1's rules and the training-fold check stay on in every arm. Every rep records its
+  `k_eff`, and bands are assigned from the recorded value.
 - **Laws:** r04 binary; complement cell (weak cell at A1 = 0); three-level node with a thin
   reference; product feature; additive design with an empty joint cell (identified through
-  additivity, weak elsewhere).
+  additivity, weak elsewhere); a balanced-cell law (a product-feature cell of about 2K rows split
+  near 50/50).
 - **Records:** n = 500 and n = 2,000 are two records.
-- **Arms:** `GLM` and one flexible learner, cross-fitted at `n_folds` ∈ {2, 10} (10 is the
-  default); plus an in-sample (`n_folds=1`) `GLM` arm.
-- **Bands:** for each candidate K, [K/2, K) and [K, 2K) in `k_eff`. c is tuned per (law, n, band)
-  so k concentrates in the target band. Each band is sized on kept fits (refused and crashed reps
-  do not count) to the guide's calibration rule, about 2,400 kept fits for 0.95 pass probability
-  with the SE-ratio 99% interval inside [0.93, 1.07]. Pilot the SE-ratio interval first, because SE
-  is heavy-tailed at small k (k = 2: mean SE 0.39, median 0.22).
+- **Arms:** `GLM` and `LogisticRegression` on a spline basis of the history (calibrated at these n,
+  unlike a bare `HistGradientBoostingClassifier` below 10,000), cross-fitted at `n_folds` ∈
+  {2, 10} (10 is the default); plus an in-sample (`n_folds=1`) `GLM` arm.
+- **Sequential search.** Test K = 5 first; move to the next candidate only if a [K, 2K) cell fails.
+  Draws are shared where bands coincide (K = 5's [5, 10) is K = 10's [5, 10)). Because every
+  larger candidate's [K, 2K) band must also pass, the [10, 20) band runs whatever K is chosen.
+- **Sizing.** A pilot reads the SE-ratio spread (SE is heavy-tailed at small k: k = 2, mean 0.39,
+  median 0.22). The [K, 2K) cells are then sized by the arm-pooled predictive rule: the smallest
+  multiple of 400 kept fits with family-wise pass probability at least 0.95 over the whole family
+  (6 laws × 5 arms per record and band), counted on kept fits. The [K/2, K) cells are sized only to
+  show failure: a few hundred kept fits with a power statement in the design test. The declaration
+  states the pilot's CPU-hour estimate and the designed false-pass chance at a true coverage of
+  0.92.
+- **Band shape.** c is tuned per (law, n, band) so that at least half of each band's kept fits lie
+  in [K, 1.5K) (or [K/2, 0.75K)); coverage at the lowest integer `k_eff` is reported separately.
 - **Readings:** coverage and SE/SD per (law, n, arm, band); the t-reference arm on [K/2, K);
-  refusal and crash counts with exception types.
-- **Rule:** K is the smallest candidate whose [K, 2K) bands all pass the guide's family-wise rule.
-  The [K/2, K) band must fall below the coverage floor for that K or the next smaller candidate on
-  at least one law, or K is not where the boundary lies and the plan returns to review.
-- The registered `structural-nested-mean` cells are not rerun if no law comes within 2K (study
-  moved: none for them).
+  refusal, training-fold refusal and crash counts with exception types.
+- **Rule.** K is the smallest candidate whose [K, 2K) cells, and those of every larger candidate,
+  pass the guide's family-wise rule. Boundary check: on at least one law, the [K/2, K) band for
+  that K reads below the floor, meaning the upper end of its exact 99% coverage interval is below
+  0.95. If not, K is not where the boundary lies and the plan returns to review.
+- Registered `structural-nested-mean` cells: none rerun at K ≤ 8 (table above); K = 10 triggers the
+  SP n = 500 rerun and a return to review.
