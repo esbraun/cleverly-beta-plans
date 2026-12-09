@@ -1,0 +1,40 @@
+Rev 5: operating characteristics of the fresh-run selection rule (coverage parts), plug-in from D3.
+
+EXPLORATORY: the plug-in truths are D3 phase A's (viewed) corrected coverages per gated
+cell-estimand and vs bin. Rules simulated: rule 1' coverage tests (Binomial, H0 coverage >= 0.935,
+Holm at FWER 0.01 over 2 x bins tests, the SE-ratio p-values counted in m but not simulated, which
+makes a pass slightly easier to reach than the full rule when an SE ratio is low); rule 2' (per group, vs
+bands [F, 2F), [2F, 4F), [4F, inf); a band under 400 merges into the band below it, a group with no
+band of 400 is unresolved; Holm at FWER 0.01 over the bands' one-sided Binomial tests of H0
+coverage >= 0.95, and every band's point >= 0.94); rule 3' share (vs >= F in
+>= 0.99 of 2000 control fits per estimand). Selection: smallest b, then smallest F.
+Scenarios: "plug-in" (D3 rates), "calibrated" (every bin 0.95, control shares 1), "D3 - 0.005"
+(every bin rate 0.005 lower).
+
+== scenario plug-in: pass probability of each (b, F)
+      F=10     F=15     F=20     F=25     
+b=0:  0.000    0.000    0.024    0.000    
+b=1:  0.000    0.180    0.044    0.000    
+b=2:  0.000    0.702    0.051    0.000    
+b=3:  0.000    0.862    0.061    0.000    
+b=4:  0.000    0.907    0.050    0.000    
+selected: b=2,F=15 0.535, b=3,F=15 0.184, b=1,F=15 0.174, b=1,F=20 0.039, b=4,F=15 0.028, b=0,F=20 0.024, b=2,F=20 0.011, review 0.003, b=3,F=20 0.002
+
+== scenario calibrated: pass probability of each (b, F)
+      F=10     F=15     F=20     F=25     
+b=0:  0.884    0.992    0.992    0.985    
+b=1:  0.877    0.992    0.989    0.989    
+b=2:  0.887    0.990    0.991    0.988    
+b=3:  0.885    0.994    0.993    0.990    
+b=4:  0.888    0.993    0.991    0.988    
+selected: b=0,F=10 0.884, b=0,F=15 0.115, b=0,F=20 0.001
+
+== scenario D3 - 0.005: pass probability of each (b, F)
+      F=10     F=15     F=20     F=25     
+b=0:  0.000    0.000    0.000    0.000    
+b=1:  0.000    0.000    0.004    0.000    
+b=2:  0.000    0.006    0.042    0.000    
+b=3:  0.000    0.631    0.050    0.000    
+b=4:  0.000    0.830    0.042    0.000    
+selected: b=3,F=15 0.602, b=4,F=15 0.271, review 0.059, b=2,F=20 0.041, b=3,F=20 0.016, b=2,F=15 0.006, b=1,F=20 0.004, b=4,F=20 0.002
+

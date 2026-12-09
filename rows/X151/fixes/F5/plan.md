@@ -1,5 +1,10 @@
-# X151-F5 (with F4): fix plan, rev 4.1
+# X151-F5 (with F4): fix plan, rev 5
 
+Rev 5, 2026-12-09, returns from D3 under rule 6 (section 6b): no label-only floor can be
+calibrated on D3, so rev 5 proposes a derived leverage correction of the influence-function
+variance, × (1 + (2 + b)/vs) with a t(vs − 1) reference, plus a low label floor, a fresh selection
+run on seed stream `x151-f5-d4`, and goal-change card E3 with card E4 (rule 1' null 0.935). The
+readings on D3 are exploratory (`probes/r5_*.py`).
 Rev 4.1, 2026-12-09, fixes the five minors of `plan-review-1.md` "Confirmation 2" (m1-m5, in
 sections 6 and 7) and records what the D3 smoke measured (`fixes/F5/d3/`, at cleverly-tmle
 `a8e33bfe`): the D3 costs, the truths by quadrature, and a correction to the rule 3 statement.
@@ -171,6 +176,12 @@ reads the unclustered mix30 EY0 (section 6, rule 5).
 
 ## 2. Theory of the fix
 
+**Rev 5.** This section is the rev 4.1 theory of a label-only fix. D3 refuted its premise that the
+shipped interval is calibrated above a count floor (6b.1). Under E3 option 1, "The fix withdraws a
+claim; it does not change a number" is superseded by the correction of 6b.2, and the count becomes
+the variance-share count vs, whose reciprocal is the fluctuation's summed squared leverage. The
+text stays as the record.
+
 **What is exact, and what is convention.**
 
 - Exact: the influence-curve variance is first-order. The remainder and the error in the variance
@@ -230,6 +241,14 @@ D3 shows a truncation cell above the floor that fails, open question 4 applies.
 
 ## 3. Alternatives considered
 
+**Rev 5.** Four rows below are superseded by 6b.2. The HC3 row used a different leverage (each
+row's share of the arm's 1/g mass, not of its squared mass) with a normal reference, on clustered
+mix30 fits (`f5_cand.py`); the fluctuation-leverage HC3 with a t(vs − 1) reference is the rev 5
+candidate. The Kish-indexed inflation row is answered on vs: an empirical c/vs scale fits
+c = 5.0-5.4 and matches hc3t at 0.95, but it is tuned at that one level. The t df row is
+superseded: t(vs − 1) at vs 15-30 is a real term, not under 0.005. The bootstrap pilot was read
+(6b.2: it recovers part of the gap and is not the fix).
+
 | alternative | measured | verdict |
 | --- | --- | --- |
 | Learner choice (parsimonious or unpenalized `g`) | `gv` 0.955 / 0.975, `gu` 0.962 / 0.978 (mix30 / mix6 ATE, count about 52-55, `cand.txt`, R = 1000); the mix6 ATT stays at 0.934 | restores coverage in these laws. Not the fix, because the user's learner is unknown and its shrinkage is not visible per fit; kept as a docs hint |
@@ -244,6 +263,11 @@ D3 shows a truncation cell above the floor that fails, open question 4 applies.
 | Docs only | none | rejected: leaves `supported` on failing intervals, which is the blocker |
 
 ## 4. Code changes (cleverly-tmle, on top of the F1 implementation)
+
+**Rev 5.** Under E3 option 1, 6b.7 amends this section: the count is vs (or vs_cl), the correction
+is applied in `make_estimate` after the variance is formed, the floor drops to the selected F, and
+the A/B replay is no longer bit-identical. Under option 2 this section stands with vs in place of
+Kish.
 
 The names below are proposals. Read the exact sites at code time. `_support.py` and
 `_inference_status.py` change often.
@@ -307,6 +331,10 @@ bands included, which is the review evidence.
 
 ## 5. Tests
 
+**Rev 5.** Under E3 option 1, 6b.8 amends this list: tests 1, 4 and 5 read vs, tests 3 and 11
+assert changed numbers under the correction instead of identical ones, and the mutation controls of
+6b.8 are added.
+
 Fast suite:
 
 1. `arm_weight_kish` exact values on hand-built vectors. 28 treated rows at g = 0.02 and 540 at
@@ -339,6 +367,10 @@ Fast suite:
 12. A/B replay listing the label changes, bands included, in the PR body.
 
 ## 6. Development study D3 (selects the floor)
+
+**Rev 5.** D3 phase A ran and selected no floor; rule 6 returned the plan to review. The result is
+in `d3/result/`, and section 6b is the rev 5 design that follows from it. This section stays as
+the record of the declared run.
 
 D3 is unregistered, like D2. It is a reading run whose rule is written before it runs. It stores,
 per replicate and estimand: `psi`, `se`, `ci`, label, and, per arm, the Kish count, the
@@ -577,7 +609,420 @@ safety, and the per-bin readings are reported so a reviewer can see it.
 R = 2000) and the unclustered mix30 EY0. The ATT finding does not wait for D3 (section 9, open
 question 5).
 
+## 6b. Return from D3 (rule 6): rev 5 design
+
+D3 phase A ran at cleverly-tmle `a8e33bfe` (43 cells, R = 2000) and selected no floor
+(`d3/result/result.md`): at F = 100 Holm rejected six smooth-family bins (S0.01_4, S0.02_4,
+S0.04_4); at F = 120 and 150 rule 3 failed on the ct_equal100 ATT; at 200 rule 3 read 0.962; at 300
+the ATT group was unresolved. Rule 6 sent the plan back to review. **Every number in this section
+that is computed on D3 phase A or phase A-SL is exploratory**, because those replicates have been
+viewed. The fresh run in 6b.5 is what selects and validates. The readings use the variance-share
+count vs = (Σh²)²/Σh⁴ of the bounding arm (EY1: treated, h = w/g; EY0: controls, w/(1 − g); ATT:
+controls, w·g/(1 − g); ATE and contrasts: the minimum over the arms), on the fitted bounded `g_n`.
+The probes are `probes/r5_*.py`, outputs in `probes/out/`.
+
+**This changes the goal.** Rev 4.1 and Eric's E1 chose a label only, with `psi`, `se` and `ci`
+unchanged. Rev 5 recommends a different fix: a derived small-sample correction that widens every
+inverse-propensity interval by a factor that tends to 1 as support grows, plus a low label floor
+(`sparse_arm_plugin` below about 15 effective rows). It changes shipped numbers, so the A/B replay
+is no longer bit-identical and the committed point-treatment studies are regenerated. That needs
+Eric's decision E3 (Decisions for Eric) before any code; until he decides, E1 stands and this
+section is a proposal. Rule 1' also lowers a per-cell null from 0.95 to 0.935, which needs the plan
+review and decision E4.
+
+### 6b.1 Why a label alone cannot be calibrated on D3
+
+1. **The shortfall is a smooth function of support, not a threshold.** The shipped interval's
+   coverage, pooled over every C=1 cell and estimand, rises steadily with vs: 0.810 (vs < 15),
+   0.899 (15-20), 0.923 (20-30), 0.939 (30-50), 0.943 (50-100), 0.947 (100-200), 0.950 (≥ 200)
+   (`out/r5_correct_shippedci.txt`). The 95% constant c95 that would restore a bin's coverage under
+   var · (1 + c/vs) stays at about 5-6 from vs 30 up to vs 1000 (`out/r5_decomp.txt`, z·se
+   intervals: 6.2, 5.5, 6.0, 5.6, 5.4). A floor removes the fits below it and leaves the bins just
+   above it at their coverage, so for every floor under about 200 the first bin above it is below 0.95.
+   The pooled "about 0.94 baseline" above any floor is the same 1/vs curve, not a separate defect.
+2. **The controls share the same count range.** The ct_equal100 ATT covers 0.937-0.938 (D2) and is
+   not a failure, yet its vs falls below 30 in 4.2% of fits and below 80 in 23.1%. Label-only on
+   vs (no correction; `out/r5_correct_shippedci.txt`, last table):
+
+   | F | cell-estimands left | worst | under 0.935 | control minimum share (ATT) | share withdrawn from passing cells |
+   | --- | --- | --- | --- | --- | --- |
+   | 15 | 157 | 0.844 | 43 | 0.993 | 0.009 |
+   | 20 | 153 | 0.901 | 40 | 0.986 | 0.021 |
+   | 30 | 131 | 0.909 | 14 | 0.958 | 0.083 |
+   | 40 | 118 | 0.916 | 7 | 0.927 | 0.161 |
+   | 60 | 82 | 0.927 | 6 | 0.853 | 0.279 |
+   | 80 | 77 | 0.930 | 4 | 0.769 | 0.374 |
+
+   Where the controls keep `supported` (F ≤ 15), cells at 0.84-0.90 stay `supported`. Where the
+   cells clear 0.93 (F ≥ 60), the controls lose `supported` on 15-23% of ATT fits and passing
+   cells lose it on 28-37% of their fits. On the Kish count D3 itself showed the same at
+   F = 60-300.
+3. **The count indexes the defect but does not decide it.** At a fixed vs, c95 differs by cell:
+   over the cell-estimands with vs in [15, 120) its mean is 6.83, sd 4.32, range 0-15.6
+   (`out/r5_decomp.txt`). Within a cell, the replicates that miss are the ones whose `se` came out
+   small (the correlation of `se` with |error| is negative in nearly every sparse cell, down to
+   −0.33), which is
+   mechanism 3: the variance estimate is noisy in proportion to 1/vs, and no per-fit label can
+   pick out the replicates whose noise went the wrong way.
+
+**Honest statement.** On D3, no label-only rule on Kish or on vs meets the rev 4.1 claim (rule 1's
+per-bin tests against 0.95 together with rule 3's controls at 0.99). A label-only floor can ship
+only with a weaker stated claim (for example "coverage at least 0.92-0.93 above the floor"), and even
+then it costs the controls at F ≥ 30. A correction of order 1/vs is needed, because the defect is
+of order 1/vs.
+
+### 6b.2 The variance correction, from theory
+
+**Setting.** For an arm mean the TMLE fluctuation is a one-parameter logistic regression of Y on the
+clever covariate H = h, offset logit Q̄. Linearized, it is a weighted least-squares fit of the
+residual on h with weights σᵢ² = Q̄ᵢ(1 − Q̄ᵢ). The self-leverage of row i in that one-parameter fit
+is ℓᵢ = hᵢ²σᵢ² / Σⱼ hⱼ²σⱼ². With σ² roughly constant over the arm, ℓᵢ ≈ hᵢ²/Σh², and
+
+  Σᵢ ℓᵢ² = Σh⁴ / (Σh²)² = 1/vs.
+
+So vs is not an ad hoc count. It is the reciprocal of the fluctuation's summed squared leverage,
+the quantity small-sample corrections of a sandwich variance are written in.
+
+**Bias of the plug-in IF variance (HC0).** The shipped unclustered variance is
+`np.var(ic, ddof=1)/n` (`cluster.influence_variance`, `src/cleverly/inference/cluster.py`
+lines 196-256), with ic's arm term hᵢ(Yᵢ − Q̄*ᵢ). The targeted residual is shrunk by the fit:
+E[êᵢ²] ≈ σᵢ²(1 − ℓᵢ). So E[V̂] ≈ V − Σ hᵢ²σᵢ²ℓᵢ, a relative bias of −Σℓᵢ² = −1/vs.
+
+- HC2 divides each squared residual by (1 − ℓᵢ): factor 1 + 1/vs to first order. It removes the
+  bias of the variance only.
+- HC3 divides by (1 − ℓᵢ)²: factor 1 + 2/vs to first order. It is also, to first order, the
+  delete-one jackknife variance of the fluctuation, which is the standard choice when a few rows
+  carry high leverage (MacKinnon and White 1985; Long and Ervin 2000). The extra 1/vs
+  compensates the second-order terms HC2 leaves: the negative correlation of V̂ with |error|
+  that D3 shows.
+- Reference distribution. Under a Gaussian residual, V̂ = Σhᵢ²êᵢ² has Satterthwaite degrees of
+  freedom 2(E V̂)²/var V̂ = (Σh²)²/Σh⁴ = vs. A Bernoulli residual changes this by its kurtosis
+  (2vs/(κ − 1); larger for balanced outcomes, smaller for rare ones). One degree of freedom is
+  spent on ε, which gives t(vs − 1) as the derived reference.
+
+**The candidate, "hc3t":** variance × (1 + (2 + b)/vs), reference t(vs − 1). b = 0 is the derived
+form. b > 0 is an empirical allowance for what the derivation leaves out: learner shrinkage of
+`g_n` in the sparse stratum (mechanism 1, learner-dependent) and the degrees of freedom the outcome
+fit spends. b is selected on fresh data (6b.5), not set here.
+
+**It reduces to the shipped variance as support grows.** The half-width multiplier is
+√(1 + (2 + b)/vs) · t₀.₉₇₅(vs − 1)/z₀.₉₇₅ ≈ 1 + (1 + b/2 + (z² + 1)/4)/vs = 1 + (2.21 + b/2)/vs.
+At b = 0 it is 1.011 at vs = 200, 1.046 at 50 and 1.094 at 25; at b = 2, 1.016, 1.066 and 1.134
+(`probes/r5_width.py`, `out/r5_width.txt`). Over the control fits (iid_equal100, ct_equal100) the
+median multiplier is 1.008 at b = 0 and 1.012 at b = 2 (p90 1.029 and 1.042). As vs → ∞ it tends
+to 1 and the reference to normal, so the shipped interval is the limit.
+
+**One curve, three parametrizations (exploratory check).** The first-order expansion predicts what
+the other families must fit. t(a·vs) alone needs 1.21/a = 2.21 + b/2, so a = 0.52 at b = 0.2;
+fitted on all cells, a = 0.51-0.53. var · (1 + c/vs) with a normal reference needs c ≈ 4.4 + b;
+fitted, c = 5.0-5.4 (the normal form lacks the t's higher-order term). The fitted b on all cells is
+0.20 (F_LOW 20) to 0.52 (F_LOW 15) (`out/r5_correct_shippedci.txt`). The derived b = 0 lies inside
+the range of the held-out fits below.
+
+**Cross-validated, on viewed data.** The probe fits each candidate's constant to pooled 0.95
+coverage on one half of the cells (alternate cells by name) and reads it on the other half, on the
+shipped interval with both half-widths scaled by multiplier/z (`probes/r5_correct.py`,
+`R5_SHIPPED_CI=1`, `out/r5_correct_shippedci.txt`). The shipped interval and z·se agree on 99.5% of
+replicates (0.934 against 0.930).
+
+| candidate | F_LOW | constant (fit on A / B) | held-out 0.95 | held-out 0.90 / 0.99 | cells under 0.935 |
+| --- | --- | --- | --- | --- | --- |
+| hc3t, (2 + b)/vs, t(vs − 1) | 20 | b = −0.44 / 0.65 | 0.947 / 0.953 | 0.897-0.904 / 0.989-0.990 | 7 / 2 |
+| hc3t | 15 | b = −0.19 / 1.23 | 0.946 / 0.954 | 0.896-0.905 / 0.988-0.991 | 9 / 2 |
+| hc2t, 1/vs, t(vs) (nothing fitted) | 20 | none | 0.946 / 0.948 | 0.895-0.898 / 0.988-0.989 | 8 / 8 |
+| scale, c/vs, normal | 20 | c = 4.36 / 5.57 | 0.947 / 0.953 | 0.900-0.906 / 0.987-0.989 | 7 / 1 |
+| t(a·vs) only | 20 | a = 0.61 / 0.49 | 0.947 / 0.953 | 0.896-0.902 / 0.990-0.992 | 7 / 2 |
+
+The three fitted forms are equivalent at 0.95 at first order. hc3t is preferred because its main
+term and its reference are derived, not fitted, and because it holds at 0.90 and 0.99 as well
+(a pure scale fit is tuned at one level). hc2t is short. The pooled bins under hc3t at b = 0.2 read
+0.935 (15-20), 0.946, 0.953, 0.951, 0.951, 0.951 above 20, against the shipped 0.899-0.950.
+
+**Under the default SuperLearner** (phase A-SL, mix6 no id, R = 300; `probes/r5_sl.py`,
+`out/r5_sl.txt`), shipped / b = 0 / b = 3: ATE 0.940 / 0.953 / 0.957 (vs 34, SE ratio 1.01), EY1
+0.943 / 0.960 / 0.973, EY0 0.947 / 0.947 / 0.950, ATT 0.923 / 0.957 / 0.983 (vs 10). The derived
+form is about right where the learner does not shrink `g`; a large b over-covers there. That is why
+b is selected as the smallest value that passes, and why the SuperLearner block (6b.6) also reports
+over-coverage.
+
+**`cross_fit=False` is a different regime.** On D3's bootstrap-pilot rows (`probes/r5_boot.py`,
+`out/r5_boot.txt`, R = 600, z·se), cross-fitted fits read IC / bootstrap / hc3t b = 0: L0.02 no id
+EY1 0.898 / 0.915 / 0.913, ATE 0.910 / 0.927 / 0.940; mix6 no id ATT 0.818 / 0.903 / 0.917. In-sample
+fits (ATE and EY1) have IC SE ratios of 0.70-0.78 and read 0.83-0.86 / 0.91-0.94 / 0.86-0.89: the in-sample
+nuisance fits overfit the sparse arm, which the fluctuation's leverage does not capture, and the
+correction recovers only a third of the gap. The weighted cell W and the 3-arm cell A3 are fitted in
+sample (section 6, item 1), so the W residual below is confounded with this. In-sample fits
+therefore form their own group in the fresh run (6b.5) and get their own floor or an explicit
+refusal.
+
+### 6b.3 Composition with F1 (V3) and the cluster-level count
+
+- Unclustered: variance_final = `np.var(ic, ddof=1)/n` × (1 + (2 + b)/vs); reference
+  t(vs − 1), composed with the existing reference as below.
+- Clustered (F1 plan, section 4a, the `lead` rule): F1's V3 is a CV3-type jackknife over clusters
+  whose leverage is the cluster's centring mass s_g. That leverage belongs to the centring (the
+  mean of the cluster sums), not to the fluctuation on h, so nothing is counted twice;
+  the cross term is O(1/(K·vs)). variance_final = V3 × (1 + (2 + b)/vs_cl), with the
+  cluster-level count vs_cl = 1/Σ_g ℓ_g², ℓ_g = Σ_{i∈g} ℓᵢ, that is
+  (Σh²)² / Σ_g (Σ_{i∈g} hᵢ²)². This is the CR3 analogue. vs_cl ≤ vs always, with equality when no
+  cluster holds two rows of the arm with nonzero h; it is smaller when the sparse arm sits in a few
+  clusters, which is the ATT30_*_id case below. D3 stored row counts only, so vs_cl is not
+  measurable offline; the fresh run stores it.
+- Reference df = min(F1 reference df (max(K_df − 2, 1) under `lead`), vs_cl − 1). Each bound has
+  its own cause: few clusters, or few effective rows in the arm. The smaller one decides.
+- A refit jackknife or refit replicate route re-estimates ε in each replicate, so its variance
+  already carries the fluctuation leverage and is not corrected again; its df is still capped at
+  vs − 1. The linearized replicate route is corrected. This is checked at code time against the
+  `make_estimate` branches (`influence.py` around lines 3340-3420).
+
+### 6b.4 What stays short after the correction, and where it belongs
+
+At b = 0, F = 20, eight gated cell-estimands read under 0.935 (`probes/r5_theory.py`,
+`out/r5_theory.txt`); at b = 3, two. They fall in four families:
+
+| family | readings (b = 0 / b = 3) | diagnosis | treatment |
+| --- | --- | --- | --- |
+| weighted in-sample W (ATE, EY1; and the routed EY0) | ATE 0.923 / ≥ 0.935, EY1 0.920 / 0.933; EY0 0.934 at vs 70 (b = 0.2; shipped 0.923) | short at every count, including vs 70, where the pooled shipped bin at vs 50-100 reads 0.943; confounded with in-sample fitting (6b.2) | fresh-run twins separate the weights from in-sample fitting; whichever it is, filed as a separate finding (rule 5) if it persists at R = 2000 |
+| steep tail with truncation (S0.01_4 ATE, EY1; SATT0.01_3 ATT) | S0.01_4 0.922-0.928 / ≥ 0.935; SATT0.01_3 0.923 / 0.930 | steep `g` tail where the bound binds; C=1 misfit there; the bound share does not separate (S0.01_2 has a bound share of 0.085 and covers 0.949; SATT0.01_3 has 0.064 and fails) | documented limit; open question 4 reads the share of h² mass the bound removes, stored in the fresh run; the SuperLearner residual cell (6b.6) tests whether it is learner-made |
+| clustered sparse arm (ATT30_*_id EY1) | 0.930-0.935 / above 0.935 | the arm sits in few clusters; row vs overstates support | corrected on vs_cl (6b.3), read in the fresh run |
+| routed cluster-mass readings (L0.1_id EY0 and the controls) | L0.1_id EY0 0.934 (shipped 0.928) at vs 86 | the arm is not sparse; cluster mass concentration | F1 and F6 territory, not F5; routed, reported, and filed under rule 5 if the 99% lower end is under 0.92 |
+
+**The about 0.94 baseline.** It belongs to F5: it is the same 1/vs term, and the correction lifts
+the pooled bins above vs 30 from 0.939-0.947 to 0.951-0.953. The rules cannot be blocked by it,
+for three reasons: the routed set (rule 5, `d3/routed.json`, unchanged) keeps the cluster-mass
+readings and the controls out of the gated tests; rule 1' tests each cell against 0.935, the point
+the registered bar tolerates (below); and rule 2' tests the pooled bands against 0.95, which the
+corrected bands meet. What the correction does not lift is filed under rule 5, not used to raise b.
+
+### 6b.5 Fresh selection and validation run, declared before it runs
+
+**Seed stream** `x151-f5-d4`, unit seeds derived as in D3 with this prefix. No D3 replicate is
+reused.
+
+**What runs first.** The library change (section 4, rev 5 items) lands first on the F1
+implementation branch, with b and F as module constants. Each replicate is fitted once. The runner
+stores the estimate record and evaluates each candidate b through the library's own interval rule
+(`interval_reference(estimate, std_error=se_b)`, with `se_b` the corrected standard error and the
+estimate's `reference_df`), so the selection reads the shipped interval shapes, not the probe's
+half-width scaling. Per replicate and estimand it stores psi, se, the shipped lo and hi, the
+reference df, vs and vs_cl per arm, the σ-weighted count (Σh²σ²)²/Σh⁴σ⁴, the pooled-H ATE count,
+the Kish count, the bound share, the share of unbounded h² mass removed by the bound, and the
+labels.
+
+**Candidate grid, declared now:** b ∈ {0, 1, 2, 3, 4} × F ∈ {10, 15, 20, 25} on vs (vs_cl for a
+clustered fit). F stops at 25. On D3 the ct_equal100 ATT's share with vs ≥ F is 0.993 at 15,
+0.986 at 20, 0.974 at 25 and 0.958 at 30, so rule 3' already fails at 20 on D3; 20 and 25 are kept
+only as margin for a fresh draw.
+
+**Cells, `LogisticRegression(C=1)`, n = 2000, R = 2000 each.**
+
+- All 43 D3 phase A laws again, with the D3 fit settings (cross-fitted except W, W0.16, A3,
+  A3_0.12): 86,000 fits, 5.6 CPU-hours at the measured 0.24 s cross-fitted and 0.16 s in sample.
+- Weighted and in-sample (to separate the W residual): the W law cross-fitted (report-only: no
+  grid row reads it `supported`); the W law in sample with w = 1; W in sample at lo 0.02, 0.03,
+  0.08 and 0.10 (lo set by the pre-run Monte Carlo so the vs medians span the ladder's); and
+  in-sample twins of L0.02 and L0.05 no id.
+  Eight cells.
+- ATT controls: k = 30, hi 0.9, lo 0.02, no id (control count about 65); k = 6 no id (about 22-33);
+  k = 15 at hi 0.7 and 0.85, no id; the smooth ATT mirrors (0.015, 3) and (0.02, 4). Six cells.
+- 14 new cells, 28,000 fits, about 1.9 CPU-hours at 0.24 s. **C=1 total about 7.5 CPU-hours**, 8
+  with margin. No bootstrap block: the pilot is read (6b.2) and the bootstrap is not the fix.
+- Routed set: `d3/routed.json` for the D3 laws; the new cells routed by the same rule (κ p1 ≥ 450 by
+  the pre-run Monte Carlo), fixed before the run.
+
+**Groups for rule 2':** cross-fitted contrasts, cross-fitted arm means, cross-fitted ATT, and one
+in-sample group (every gated in-sample reading).
+
+**Rules** (rev 4.1 structure; changes marked):
+
+- **Rule 1' (failure tests; null changed).** For each gated cell-estimand, the vs bands [F, 2F),
+  [2F, 4F), [4F, ∞), each with at least 200 replicates, give two one-sided p-values: coverage of the
+  corrected interval, P(X ≤ x) under Binomial(n, 0.935); and the effective SE ratio (corrected
+  half-width / reference quantile over sd(psi)), Φ((r̂ − 0.94)/ŝ) with ŝ the bootstrap sd of r̂
+  (2000 resamples, seeded per band). Holm at family-wise level 0.01 over all of them. **Change:**
+  rev 4.1 tested each bin against 0.95 and 0.96. 0.935 is the point the registered bar (99%
+  Clopper-Pearson lower end at least 0.92) passes with probability 0.855 at R = 4000; keeping 0.95
+  per cell makes the selection fit b to the residual families (below), so the pooled 0.95 moves to
+  rule 2'. This lowers a per-cell test and is put to the plan review and to Eric (E4).
+- **Rule 2' (pooled claim).** For each group, the gated readings are pooled in the same bands; a
+  band under 400 replicates merges into the band below; a group with no band of 400 is unresolved.
+  Holm at family-wise level 0.01 over the bands' one-sided Binomial tests of H0: coverage at least
+  0.95, and every band's point coverage at least 0.94.
+- **Rule 3' (controls).** iid_equal100 and ct_equal100 read vs ≥ F in at least 0.99 of their 2000
+  fits on every estimand (as rule 3), and the corrected half-width multiplier over all their fits
+  has median at most 1.02 and p90 at most 1.06 (new: the correction may not widen intervals where
+  nothing is wrong by more than that; D3 reads 1.008-1.016 and 1.029-1.054 for b = 0-4).
+- **Rule 4' (residual report).** Every gated cell-estimand under 0.935 at the selected point is
+  listed with its family (6b.4). No rule reads the list.
+- **Rule 5 (unchanged).** A routed reading with a 99% lower end under 0.92 at R = 2000 is filed as a
+  separate finding before registration; so is a residual family of 6b.4 that persists.
+- **Selection.** On the three cross-fitted groups: the smallest b, then the smallest F, that pass
+  rules 1', 2' and 3'. The in-sample group then selects its floor F_is, the smallest of
+  {F, 2F, 4F, 8F, 16F} at which it passes rules 1' and 2' with the same b. If none passes, every
+  in-sample point fit with an inverse-propensity arm takes `sparse_arm_plugin` with the reason that
+  the correction is not calibrated for in-sample nuisance fits.
+- **Rule 6' (none passes).** If no (b, F) passes on the cross-fitted groups, or the selected one has
+  an unresolved group, the plan returns to review and nothing ships.
+
+**Operating characteristics** (`probes/r5_oc.py`, `out/r5_oc.txt`; 2000 simulated runs per
+scenario, plug-in from D3's corrected coverage per gated cell-estimand and band; SE-ratio tests
+counted in m but not simulated; rule 3' width part not simulated, since it holds for every b ≤ 4 on
+D3; the in-sample readings are pooled into the other groups in the simulation, as D3 has no
+in-sample group of its own):
+
+| scenario | a pass at some (b, F) | most likely selections |
+| --- | --- | --- |
+| plug-in (D3's rates) | 0.997 | b = 2, F = 15: 0.535; b = 3, F = 15: 0.184; b = 1, F = 15: 0.174 |
+| calibrated (every band 0.95, shares 1) | 1.000 | b = 0, F = 10: 0.884; b = 0, F = 15: 0.115 |
+| D3 − 0.005 everywhere | 0.941 | b = 3, F = 15: 0.602; b = 4, F = 15: 0.271 |
+
+So the rule selects the derived form when the world is calibrated and an allowance of about 2 under
+D3's rates; a calibrated world fails every (b, F) with F ≥ 15 with probability 0.006-0.015.
+**Against keeping rule 1 at 0.95** (`R5_TAU=0.95`, `out/r5_oc_tau95.txt`, b grid extended to 8):
+under the plug-in the selection moves to b = 6 (0.445), 8 (0.195) or 4 (0.188); at b = 6 the
+controls' p90 multiplier is 1.067 and at 8 it is 1.079 (`out/r5_width.txt`), both over rule 3'.
+Keeping 0.95 would therefore return the plan to review with probability near 1, or, without the
+width rule, widen every interval by 2-3% at vs = 200 to cover four families with their own
+mechanisms. Under the SuperLearner, b = 3 already over-covers (6b.2).
+
+### 6b.6 The SuperLearner detector, re-aimed (E2)
+
+The detector no longer places a floor. It checks the selected allowance on the default learner.
+
+- **Calibration cell.** The k = 30, no-id cell whose SuperLearner-fitted vs median is nearest
+  1.5 × F_sel, chosen from the D3 SL pre-pilot (vs medians 39-93 at lo 0.03-0.07,
+  `out/r5_sl.txt`; if 1.5 × F_sel is under 39 the pre-pilot is extended with 10 fits at each of lo
+  0.015 and 0.02, about 0.8 CPU-hours). R = 600, about 25
+  CPU-hours. It reads the ATE and EY1 on the corrected interval at the selected b. Raise b one step
+  (and re-read the C=1 rules at the new b) if a 99% Clopper-Pearson upper end is under 0.95 or the
+  effective SE ratio's 99% upper end is under 0.94. Report, without action, a 99% lower end above
+  0.95: over-coverage under the default learner is a width cost the docs state.
+- **Residual cell.** S0.01_4 under the default SuperLearner, R = 600, about 25 CPU-hours,
+  report-only: is the steep-tail shortfall made by the C=1 learner?
+- D3 phase A-SL (mix6 no id, R = 300) is reused as an exploratory reading, not as evidence.
+- **About 51 CPU-hours.** With the registered SuperLearner row (section 7, 83 CPU-hours) E2's total
+  is about 134.
+
+**Fresh-run cost: about 8 CPU-hours (C=1) plus about 51 (SuperLearner), about 59 in all.**
+
+### 6b.7 Code changes (rev 5; amends section 4)
+
+Section 4 stands for the label (items 2, 3, 5, 6 and 7) with `ARM_SUPPORT_FLOOR` set to the
+selected F and the count changed from Kish to vs. Its closing statement ("Every change is a label
+change") no longer holds. The names are proposals; read the exact sites at code time.
+
+1. `src/cleverly/inference/influence.py`:
+   - `arm_variance_share(h, cluster=None) -> float`: (Σh²)²/Σh⁴ over the arm's rows, or, with
+     `cluster`, (Σh²)²/Σ_g(Σ_{i∈g}hᵢ²)². `inf` for an empty arm. It replaces section 4's
+     `arm_weight_kish`; doctest it beside `kish_count`.
+   - `LeverageCorrection(count: float, allowance: float)`, a frozen record with
+     `multiplier = 1 + (2 + allowance)/count` and `df = count - 1`.
+   - `make_estimate(..., leverage: LeverageCorrection | None = None)` (around line 3126): after the
+     variance is formed by the `centered` rule (line 3371), the F1 V3 path or the linearized
+     replicate route, multiply it by `leverage.multiplier`, and set
+     `reference_df = min(reference_df, leverage.df)` (a missing reference_df counts as infinite).
+     The refit jackknife and refit replicate routes take the df cap only (6b.3). The record is
+     stored on the estimate so the summary, `interval_reference` and the assessment can read it.
+     `interval_reference` (line 2912) needs no change: it reads the estimate's variance and
+     `reference_df`, so range-logit, MOVER and the skew-widened t all inherit the correction.
+2. `src/cleverly/_inference_status.py`: `ARM_SUPPORT_FLOOR` (selected F) and
+   `ARM_LEVERAGE_ALLOWANCE` (selected b), both `Final[float]` and both pinned to the registered
+   declaration. `sparse_arm_plugin` is stamped where the estimate's count is under the floor, or,
+   for an in-sample fit, under F_is (or at every count, if the in-sample group selects none).
+   Precedence as section 4, item 3.
+3. `src/cleverly/estimators/tmle.py` (around lines 1085-1145): build h per arm from the fitted,
+   bounded `g_n` and the weights (w/g; w/(1 − g); ATT w·g/(1 − g); the ATC mirror; each column of a
+   multi-valued treatment; the phase-two weight of a two-phase fit), compute vs or vs_cl per
+   estimand (minimum over the arms involved), and pass `LeverageCorrection` to `make_estimate`
+   with the label's count. Every estimator of section 4, item 4 takes both. An estimator that does
+   not expose `g_n` gets no correction and takes `sparse_arm_plugin` with the reason "the arm count
+   is not available for this estimator", as rev 4.1 planned. At code time, read whether the ATE
+   fluctuation has one ε or one per arm: with one per arm the per-arm minimum is the derived count;
+   with one, the pooled-H count is, and it is at least the minimum. The fresh run records both;
+   the declaration uses the minimum.
+4. **Bands (R7).** A multiplier band scales each member's standard error by √multiplier and keeps
+   its simulated critical value (the correlation of the curves does not change). A band with a
+   member under the floor takes `sparse_arm_plugin`. Check the t reference of bands against the
+   `band_t_reference` study at code time.
+5. Other callers of `influence_variance` (`ctmle.py` around 6062, `longitudinal/estimator.py`
+   around 5610, `validation/nuisance.py` around 1824 and 1873, `replicate.py`) are not point
+   inverse-propensity arm estimates, except C-TMLE, which goes through item 3. Longitudinal fits are
+   out of F5's scope and unchanged.
+6. **A/B replay is no longer bit-identical.** `psi` is unchanged everywhere. `se`, `ci` and bands
+   change on every fit with an inverse-propensity arm, by the multiplier (about 1% at vs 200). The
+   replay lists every changed artifact with its largest relative width change. Committed studies
+   whose verdicts read these intervals are regenerated in the code PR; this is a result-determining
+   change, not a provenance revision. By directory name, about 140 of the 243 study directories in
+   `tests/canonical/` are point-treatment studies; the replay gives the exact list and the
+   regeneration cost, which is not measured here.
+
+### 6b.8 Tests (rev 5; amends section 5)
+
+Section 5's tests 2-12 stand, with the count read as vs and the floor as F. Test 1 becomes the
+`arm_variance_share` test. New tests:
+
+1. **Exact counts.** `arm_variance_share` on hand-built vectors (28 treated rows at g = 0.02 and
+   540 at g = 0.9; the ATT weight; a weighted twin), asserting exact floats; and a clustered twin
+   where two of the sparse rows share a cluster, asserting vs_cl < vs exactly.
+2. **Nonzero correction witness.** On a hand-built fit with vs about 20 the corrected variance
+   equals `np.var(ic, ddof=1)/n · (1 + (2 + b)/vs)` and the reference df equals vs − 1, both
+   exactly. Deliberate-mutation controls, each of which this test fails: the factor removed; the
+   HC2 coefficient (1/vs in place of 2/vs); the allowance ignored (b dropped); df = vs in place of
+   vs − 1; the normal reference in place of t.
+3. **Wrong count, ATT weight and weights ignored.** The same fit read with the other arm's count
+   (EY1 on the controls), with the ATT weight 1/(1 − g) in place of g/(1 − g), and with the sampling
+   weights dropped: each gives a different exact multiplier, and the test asserts the right one.
+4. **Row count in a clustered fit.** A clustered fit whose sparse arm sits in two clusters: the
+   correction uses vs_cl, the reference df is min(F1 df, vs_cl − 1), and the row-count mutation
+   fails. A second case where F1's df is the smaller one asserts it wins.
+5. **Reduction.** An iid frame with vs above 10⁴: `se` equals the uncorrected value within a
+   relative 2·10⁻⁴ and `ci` within the t-to-normal difference at that df; at vs about 20 they differ
+   by more than 4%, so a correction that never fires fails.
+6. **Refit routes.** A refit jackknife fit takes the df cap and not the multiplier.
+7. **Constants pinned.** `ARM_SUPPORT_FLOOR` and `ARM_LEVERAGE_ALLOWANCE` equal the registered
+   declaration's values.
+8. **In-sample branch.** An in-sample fit under F_is (or any in-sample fit, if none was selected)
+   reads `sparse_arm_plugin` with the in-sample reason; a cross-fitted twin at the same count does
+   not.
+9. Replay listing in the PR body: every changed `se`, `ci` and band, and the regenerated studies.
+
+The fast suite cannot measure coverage; the registered study (section 7) and the replay are the
+evidence for the numbers, the tests for the code paths.
+
 ## 7. Registered study `sparse-arm-support`
+
+**Rev 5 (supersedes the rev 4.1 declaration below where they differ).** The study is declared after
+the fresh run (6b.5) fixes b and F (and F_is). It reads the **corrected** interval. The rev 4.1
+text below stays as the record of the label-only design; its criteria, its R sizing by Jeffreys
+predictive (raised in steps of 400 to a family-wise pass of at least 0.95), its boundary fallback and
+its mutation controls carry over with these changes:
+
+| block | cells (chosen from the fresh run's vs distributions) | R | readings |
+| --- | --- | --- | --- |
+| calibration | per cross-fitted group (contrast, arm mean, ATT), one cell in each vs band [F, 2F), [2F, 4F), [4F, 16F) and one above 16F, by median vs; candidates at F = 15 are L0.02 and L0.03 (± id), mix6, S0.02_3, ATT30 hi 0.7 and 0.8 no id, SATT0.02_3, L0.12; plus iid_equal100 | 2000, raised by the predictive | coverage (99% CP lower end at least 0.92) and the effective SE ratio (99% bootstrap lower end at least 0.92) of the corrected interval |
+| boundary | per group, the supported replicates with vs in [F, 2F), pooled over the calibration cells of the first band | 8000 supported | coverage, as rev 4.1's boundary rows |
+| in-sample | the weighted and 3-arm in-sample cells and the in-sample ladder twin whose vs is at or above F_is; the in-sample cells below F_is as safety | 2000 | coverage above F_is; label share below it. Not declared if the in-sample group selected none (every in-sample IPW fit is then labelled) |
+| below the floor (safety) | lo = 0.01 (± id) and the mix6 ATT, whose vs is under F in most fits | 2000 | share labelled `sparse_arm_plugin` at least 0.99 (deterministic given vs; checks the implementation) and the coverage of the corrected interval, reported |
+| residual families | W, S0.01_4, SATT0.01_3, ATT30_0.8_id, unless filed and fixed first | 2000 | reported, not gated, each with its finding pointer (6b.4) |
+| ATT controls | k = 30 hi 0.9 lo 0.02 no id; k = 6 no id | 2000 | coverage of the corrected ATT where vs ≥ F; label share otherwise |
+| controls | ct_equal100, iid_equal100 | 2000 | vs ≥ F in at least 0.99; corrected width multiplier median at most 1.02, p90 at most 1.06; coverage |
+| default learner (E2) | the SuperLearner calibration cell of 6b.6 | 2000 | coverage and effective SE ratio at the selected b |
+
+Rev 4.1's scale block (n = 8000) and control 4 stay as declared, read on the corrected interval.
+The bootstrap block is dropped (6b.2). The mutation controls, read from the stored replicates at no
+fit cost, become: (1) correction removed (the shipped interval), which fails the [F, 2F) boundary
+rows (D3: 0.899-0.923 there); (2) the HC2 coefficient with t(vs) (D3: 0.927 at vs 15-20, 0.941 at
+20-30); (3) the wrong arm's count; (4) the ATT weight 1/(1 − g); (5) sampling weights ignored, on
+the control 4 cell; (6) the row count in place of vs_cl on ATT30_0.8_id. (1) and (3)-(5) are
+expected to fail with probability about 1; (2) and (6) are reported, with their power computed from
+the fresh run before registration.
+
+**Cost (rev 5).** The cell list is of the same size as rev 4.1's (about 20 CPU-hours before the
+raise, about 25 after a typical raise, about 30 with the boundary fallback), without the bootstrap
+block, plus the SuperLearner row (2000 × 150 s ≈ 83 CPU-hours): **about 25 CPU-hours core and about
+113 with the SuperLearner row and the fallback**. The regeneration of committed studies is extra
+and is measured from the replay (6b.7, item 6).
+
 
 Declared after D3 fixes the floor F. Safety and boundary cells are chosen from D3's count
 distributions, not from lo. Every coverage row runs at R ≥ 2000, because the registered bar (99%
@@ -706,6 +1151,10 @@ Docs:
 - `docs/technical-reference/evidence.md`, and the `index.md` rows for the point TMLE arm means, ATE
   and ATT: the new study, and the floor;
 - a docs line that the clustered ATT stays `experimental` (F4), with the reason;
+- under E3 option 1, a docs section on the leverage correction: the factor 1 + (2 + b)/vs, the
+  t(vs − 1) reference, that it tends to the plain influence-function interval as support grows, how
+  it composes with the F1 cluster rule (vs_cl), that the evidence is on cross-fitted nuisance fits,
+  and what in-sample fits get (F_is or the label);
 - a docs hint that a parsimonious, correctly specified propensity learner restored coverage in the
   measured laws, without promising it in general;
 - a roadmap item, in the style of X95, to measure intervals below the floor (refit bootstrap if the
@@ -718,29 +1167,90 @@ Steps:
 1. Confirmation of rev 4 (sections 6 and 7 and the probes `oc_floor2.py`, `se_sd_check.py` and
    `b2_holm.py`). Done: confirmation 2, clean with five minors, fixed in rev 4.1.
 2. File `X151-F14` from `X151-F14-draft.md` (coordinator), and apply the TRACKER split below.
-3. Eric decides E1 and E2.
-4. Run D3 and apply the floor rule (`d3/declaration.md`, `d3/runner-brief.md`).
-5. Code and tests (section 4 and section 5) on top of the F1 implementation branch. A/B replay.
-6. Declare and run `sparse-arm-support`, with the R values from D3.
-7. Docs and docs impact; `nox -s docs`; the fast suite.
-8. PR.
+3. Eric decides E1 and E2. Done.
+4. Run D3 and apply the floor rule. Done: no floor selected; rule 6 (6b).
+5. Review of rev 5 (section 6b, the rev 5 block of section 7, the probes `r5_*.py`), with the Opus
+   review that E4 requires because it lowers a per-cell null.
+6. Eric decides E3, E4 and the revised E2.
+7. Under E3 option 1: code and tests (6b.7, 6b.8) on top of the F1 implementation branch, with b and
+   F as module constants. The A/B replay lists every changed interval.
+8. Fresh run `x151-f5-d4` (6b.5) and the SuperLearner detector (6b.6); apply the rev 5 rules and
+   select b, F and F_is. Rule 6' returns the plan to review.
+9. Set the constants, declare and run `sparse-arm-support` (section 7, rev 5 block), and regenerate
+   the committed point-treatment studies whose intervals the correction moves.
+10. Docs and docs impact; `nox -s docs`; the fast suite.
+11. PR.
 
 ## 9. Open questions, with recommendations
 
 1. **One stage or two.** Recommend two stages, D3 then registration. The SE-ratio trend places F
    only within about 85-110, and a registered study that fails at a guessed floor costs more than
-   D3.
+   D3. Rev 5: still two stages, the fresh run `x151-f5-d4` (6b.5) then registration; D3's
+   replicates are viewed and select nothing.
 2. **A warning class.** Recommend no for this change: the status and the summary name the arm and
    its count. Reconsider with X146.
 3. **Refit bootstrap below the floor.** Measured in D3's pilot (section 6, item 3); it sets
-   `alternative` and `bootstrap_note`.
+   `alternative` and `bootstrap_note`. Rev 5: read (6b.2, `out/r5_boot.txt`). On cross-fitted fits
+   the corrected interval recovers as much of the gap as the bootstrap or more; in sample the
+   bootstrap does better (0.91-0.94 against 0.86-0.89) at many times the cost. It is not the fix,
+   and `bootstrap_note` names it for in-sample fits below F_is.
 4. **A truncation-specific trigger.** If D3 finds a cell above the floor that fails with a high
    bound share, recommend adding the bound share as a second trigger, on that evidence only.
+   Rev 5: the fresh run stores the share of unbounded h² mass the bound removes, so the residual
+   S0.01_4 family (6b.4) can be read against it; the decision waits for that reading.
 5. **The unclustered ATT.** Filed now as `X151-F14` (draft in this directory), not after D3: the
    real unclustered run reads 0.829 (0.806, 0.850) at R = 2000, and nothing in D3 can move it above
    0.92.
+6. **In-sample nuisance fits (rev 5).** The correction recovers about a third of the in-sample gap
+   (6b.2). Recommend a separate in-sample group with its own floor F_is, and the label for every
+   in-sample inverse-propensity fit if none passes, rather than a larger b for everyone.
+7. **Regeneration cost (rev 5).** Under E3 option 1 every committed point-treatment study with an
+   inverse-propensity arm changes its intervals (about 140 of 243 canonical directories are
+   point-treatment by name). The CPU cost is unmeasured; recommend measuring it from the A/B replay
+   listing before the registered run, and regenerating only the studies whose verdict-determining
+   intervals move.
 
 ## Decisions for Eric
+
+**Rev 5.** E1 and E2 were decided (label only; fund the detector). D3 then selected no floor, and
+rev 5 asks for E3 and E4 below and revises E2. If Eric chooses E3 option 1, E1 is superseded; under
+option 2 it stands with the weaker claim the option states.
+
+**E3. Change the goal of F5 from a label to a correction plus a label (rev 5; changes the goal).**
+This changes what Eric decided in E1: the estimate stays, but `se` and `ci` of every
+inverse-propensity point fit change, and the committed point-treatment studies are regenerated.
+
+- **Question.** D3 shows that no count floor makes the shipped interval honest. Change F5 from
+  label-only (E1) to a small-sample variance correction plus a low label floor?
+- **Option 1.** Correct and label: every IPW interval widens by a derived leverage factor (about 1%
+  at 200 effective rows, 9-13% at 25), fits under about 15 effective rows are labelled, and the
+  committed point-treatment studies are regenerated.
+- **Option 2.** Label only, on the variance-share count: no floor passes D3, so a floor of 15 leaves
+  cells covering 0.84-0.90 `supported`, and floors of 30-80 still leave cells at 0.91-0.93 while
+  passing fits lose `supported` on 8-37% of their replicates.
+- **Option 3.** No fix in 0.2.11: the blocker stays open and `supported` stays on intervals that
+  cover 0.81-0.92 when an arm has fewer than about 30 effective rows.
+- **Recommended:** option 1.
+- **Reason** (166 bytes): Only the correction passes held-out D3 halves; its main term is derived,
+  not fitted, and vanishes as support grows; no label separates failing fits from passing ones.
+
+Evidence: 6b.1 (label-only table), 6b.2 (theory, held-out table, widths), 6b.5 (operating
+characteristics). The numbers are exploratory readings of viewed D3 data; the fresh run selects.
+
+**E4. The per-cell null of rule 1' (rev 5; lowers a test, needs the Opus review).**
+
+- **Question.** Should the fresh run's per-cell failure tests use 0.935, the point the registered
+  bar tolerates, while the pooled 0.95 claim moves to rule 2'?
+- **Option 1.** 0.935 per cell, 0.95 pooled: the plug-in selection is b = 2, F = 15 (0.535 of
+  simulated runs), and the four residual families of 6b.4 are filed as their own findings.
+- **Option 2.** 0.95 per cell, as rev 4.1: the selection moves to b = 6-8, whose control p90 width
+  multiplier (1.067-1.079) breaks rule 3', so the plan returns to review.
+- **Recommended:** option 1.
+- **Reason:** A per-cell 0.95 makes b chase four residual families with their own mechanisms and
+  widens every interval; the registered bar and the pooled 0.95 test still hold the claim.
+
+The memory rule that a floor is not lowered without an Opus review applies: the plan review of
+rev 5 must be an Opus review and must confirm E4 before Eric sees it.
 
 **E1. A label floor, not a variance correction.** The following become `experimental`
 (`sparse_arm_plugin`) where today they read `supported` or pass by margin:
@@ -758,7 +1268,10 @@ shipped bootstrap is piloted in D3 and is named as the alternative if it reaches
 
 Recommend yes.
 
-**E2. The default-SuperLearner budget.** One default fit takes about 150 CPU-seconds at n = 2000.
+**E2. The default-SuperLearner budget.** Rev 5 revision: decided (a); the detector is re-aimed at
+the selected allowance (6b.6): a calibration cell and a residual cell at R = 600, about 51
+CPU-hours, plus the registered row (about 83), about 134 CPU-hours in all. D3's A-SL phase is reused
+only as an exploratory reading. The rev 4.1 text follows. One default fit takes about 150 CPU-seconds at n = 2000.
 Options: (a) D3's detector block (a count pre-pilot, one detector cell at R = 600 near F_C1 and a
 report-only mix6 cell at R = 300; about 39 CPU-hours, section 6 item 2) plus one registered cell at
 R = 2000 (about 83 CPU-hours); (b) D3's block only, and the registered study relies on the `C=1`
@@ -768,6 +1281,10 @@ default learner, and (b) leaves the default learner without registered evidence.
 about 122 CPU-hours of the totals (D3 about 70, registered about 144 with both optional blocks).
 
 ## Proposed TRACKER split (text only; TRACKER.md is not edited here)
+
+Rev 5: under E3 option 1, row 1f's done-condition reads "leverage correction and arm-support
+floor merged with the fresh selection run and the registered study, witnesses and mutation
+controls; committed point-treatment studies regenerated; F4 docs".
 
 Row 1b becomes:
 
@@ -786,7 +1303,8 @@ A new row:
 These are in `probes/`. Seeds are prefixed `f5p:`, `f5k:` and (rev 2) `f5u:`; the rev 3 probes use
 `default_rng(300 + s)` (`lab_w3.py`) and `default_rng(20261209)` (`oc_floor.py`); the rev 4 probes
 use `default_rng(20261210)`, with fixed seeds 3 and 4 for parts C3 and C4 and per-scenario seeds
-for part B (`oc_floor2.py`), and `default_rng(1)` (`se_sd_check.py`).
+for part B (`oc_floor2.py`), and `default_rng(1)` (`se_sd_check.py`). The rev 5 probes fit nothing; `r5_oc.py` uses
+`default_rng(20261212)` and `r5_theory.py` uses `default_rng(20261211)` for its bootstrap SEs. Every rev 5 reading on D3 data is exploratory.
 
 | script | what it measures | output |
 | --- | --- | --- |
@@ -805,3 +1323,11 @@ for part B (`oc_floor2.py`), and `default_rng(1)` (`se_sd_check.py`).
 | `oc_floor2.py` (rev 4, no fits) | rev 4 cells and routed set; calibration and boundary selection; control 4 weight laws; the rev 4 rule with the bootstrap SE and the unresolved branch; false fail of the fixed-spread and bootstrap SE-ratio tests; boundary sizing and fallback; control 4 power; the SuperLearner detector on supported replicates; the influence-function SE against a real bootstrap | `out/oc_floor2.txt` |
 | `se_sd_check.py` (rev 4) | bootstrap sd of the SE ratio on the real unclustered mix6 replicates (reads the uncommitted `uncl_att.csv.gz`) | `out/se_sd_check.txt` |
 | `b2_holm.py` (rev 4, no fits) | single-bin detection under Holm at m = 106 and 238 | `out/b2_holm.txt` |
+| `r5_common.py` (rev 5, no fits) | shared loader of D3 phase A units (cached at `/tmp/f5_units.pkl`, rebuilt from `d3/result/units` when absent), vs per arm and the candidate intervals | none |
+| `r5_decomp.py` (rev 5, no fits; exploratory) | shipped coverage by vs bin, the 95% constant c95 by bin and by cell, `se`-error correlations | `out/r5_decomp.txt`, `out/r5_decomp_cells.csv` |
+| `r5_correct.py` (rev 5, no fits; exploratory) | candidate corrections fitted on one half of the cells and read on the other; label-only on vs; `R5_SHIPPED_CI=1` scales the shipped interval | `out/r5_correct.txt`, `out/r5_correct_shippedci.txt` |
+| `r5_theory.py` (rev 5, no fits; exploratory) | the derived forms (hc2t, hc3t at fixed b) by bin and cell; the rev 5 rule read on D3; residual families | `out/r5_theory.txt` |
+| `r5_sl.py` (rev 5, no fits; exploratory) | D3 phase A-SL readings under the corrections; SuperLearner vs medians | `out/r5_sl.txt` |
+| `r5_oc.py` (rev 5, no fits) | operating characteristics of the rev 5 rules, plug-in from D3; `R5_TAU` sets the rule 1' null (0.935 default, 0.95 for the comparison) | `out/r5_oc.txt`, `out/r5_oc_tau95.txt` |
+| `r5_width.py` (rev 5, no fits; exploratory) | half-width multipliers by b, on the controls and at fixed vs | `out/r5_width.txt` |
+| `r5_boot.py` (rev 5, no fits; exploratory) | D3 bootstrap-pilot rows: IC, refit bootstrap and hc3t coverage | `out/r5_boot.txt` |
