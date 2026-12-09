@@ -2,13 +2,15 @@
 
 ## Current state
 
-- State: auditing and fixing. Findings: X164-F3 (blocker), X164-F1 (major), X164-F2 (minor), X164-F4 (minor, p08). F1 and F3 fixed in cleverly-tmle #1093 (two implementation reviews; main merged in after the red-main fix #1088, CI running). A1 declared study: plan Rev 5 (`studies/A1-plan.md`), three design reviews (the third approved; its fixes folded in), self-test and design test pass; runner brief `studies/brief-A1.md` pinned to cleverly-tmle main `6547af18`.
-- Branches: plans `claude/project-thread-l5sit3`; code `claude/project-thread-l5sit3` (#1093). A1 results: plans `claude/x164-a1-a/b/c`. Scale results: plans `claude/x164-scale-A/B/C`.
-- Open PRs: cleverly-tmle #1093 (F1, F3); this plans PR (A1 Rev 5 + brief).
-- Running jobs: scale runners A (Sonnet), B and C (Haiku pilot) per brief-scale.md; A1 runners a, b, c once the coordinator starts them.
+- State: auditing and fixing. Findings: X164-F3 (blocker), X164-F1 (major), X164-F6 (major, scale memory, owner X137), X164-F2 and F4 (minor). F1 and F3 in cleverly-tmle #1093; F2 and F4 in cleverly-tmle #1101 (F4's refusal narrowed to the roles the X163-F2 combined message does not cover, `723a573a`). X164-F5 is reserved for alarm A1.
+- A1: first read on 2k, 8k, 32k routes to the conditional 128,000 rung (coverage.md C2). Runners A1-d and A1-e requested from the coordinator per `studies/brief-A1.md`.
+- Scale: runners A, B, C done (#1502, #1506 for C); evidence in rows/X137 and rows/X136 audit-evidence-X164.md.
+- Branches: plans `claude/project-thread-l5sit3`; code `claude/project-thread-l5sit3` (#1093), `claude/x164-minors` (#1101).
+- Open PRs: cleverly-tmle #1093, #1101; plans #1506 (scale C), #1507 (A1 runner a), this plans PR (F6 and the evidence).
+- Running jobs: A1-d, A1-e once started.
 - Open decisions: none.
-- Next step: merge this plans PR; coordinator starts the A1 runners; read A1 with `python a1_read.py DIR --self-test` on the three result folders merged into one; merge #1093 on green CI; minors PR (F2, F4); read the scale runners and write rows/X136 and rows/X137 audit-evidence-X164.md plus the Haiku note.
-- Scratch: /tmp/x164 (probe outputs; delete at row close).
+- Next step: merge #1093 and #1101 on green CI; merge #1506, #1507; read the 128k rung with `python rows/X164/studies/a1_read.py DIR --self-test`; F5 if still unclear; close the row.
+- Scratch: /tmp/x164 (probe outputs, worktrees `minors`, `scaleB`; delete at row close).
 
 ## Log
 
@@ -21,3 +23,4 @@ One dated entry per step, newest last.
 - 2026-12-09: findings review 1 (F3 added); fix PR cleverly-tmle #1093 for F1 and F3 after two implementation reviews; Eric chose a declared study for A1.
 - 2026-12-09: plans #1494 merged. p08 probe closes review 1's coverage gaps (F4 minor: integer column names). A1 driver, gate reader, design test and plan; 200-draw pilot (G1 yes, G2 no on the pilot; controls flip; design test passes); treatment model shown correctly specified (clip never binds).
 - 2026-12-09: A1 design reviews 2 and 3; Rev 5 (dense-control red diagnosed by a declared dense 8,000 rung, G2 suspect cells, G1-no condition); self-test (58 checks) and design test pass; runner brief written.
+- 2026-12-09: A1 rungs 2k, 8k, 32k read (routed to 128k); F4 refusal narrowed after #1101's CI caught a pre-empted X163-F2 message; scale runners read: X164-F6 (SDR repeated-outcome memory, 17.4 GB at 1M x 100), rows/X136 and rows/X137 audit-evidence-X164.md.
