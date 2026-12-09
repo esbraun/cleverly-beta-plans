@@ -4,10 +4,10 @@
 
 - State: Part C families PR in progress. Thread "Finish X132 Part C" (cmsg_013CscbJrJhves7imeu355zqXAEZp1yfSWURxkBaP79mGt) took the row over on 2026-12-06 from the retired "Deliver roadmap row X132" thread. Parts A (#998) and B (#1003) merged.
 - Branches: cleverly-tmle `claude/project-thread-ht43c5` (continues `claude/project-thread-nzzhpp` from a0c21e02; nzzhpp is no longer written). Plans `claude/project-thread-ht43c5`.
-- Open PRs: none.
-- Running jobs: none. P0-C finished (results merged into ht43c5 at f359be57; decisions applied at 6a4544dc).
-- Open decisions: none.
-- Next step: wait for Fix-21's merge (it notifies this thread), bring in main and reconcile the last-target computation (`_last_target()` vs Fix-21's inline one in engine `_initial`); then re-smoke and brief the stage C slope regeneration (rebuild the plan if Fix-21 regenerated learner-assessment-families in full), then the declared families study.
+- Open PRs: tmle #1118 (families PR); plans #1510.
+- Running jobs: none.
+- Open decisions: none (Eric approved the fold fix 2026-12-09).
+- Next step: see the log's last entry.
 
 ## Log
 
@@ -249,5 +249,8 @@ One dated entry per step, newest last.
 - 2026-12-09: **Eric's card:** the mediation compatibility member is retested as h calibration: `sum w (1{A=a*} - h(a*))/g(a*)` on groups of `g(a*)`, a ratio member with the redraw (exact on oracle scores; the old h/g-1 chi-square sandwich over-alarmed on learned fits, 19/400 vs 1/400 now). Code, docs, tests at tmle dc1b94f9.
 - 2026-12-09: declared study `tests/studies/inverse_weight_calibration_families.py` (groups O/F/D/R/T/B per family). Probe lessons: omitted-covariate learners stay calibrated on their own score, so detection cells use overconfident learners (logit or Cox lp scaled: `Sharpened`, `CoxScaled`); size (F) cells fit on the law's own terms (`TermsLogistic` ATMLE, `VisitTerms` + `CoxHazard("main")` CL); default/spline learners are readings R-AT, R-AT-c, R-CL (they over-alarm 9-17%). Tie seam T-CS on law "coarse" (cell 0.29) at n 12,000 (63/64). ATMLE F cells 11-17/400: propose ceiling 0.075 at the design review.
 - 2026-12-09: **bug found and fixed (tmle b3926b01):** every member ranked cross-fitted scores across folds; with discrete covariates a cell's near-tied scores split by fold, against each fold's own labels: correct fits flagged about 30% at 0.05 (sim; 34% on the CL baseline). Groups now cut within folds (`fold_key` mid-ranks; per-fold log-Omega edges in both cumulative recorders). Card to Eric (recommended option implemented). Parts A/B learned-fit cells need a targeted rerun (to plan). Possible same issue in `survival/_pit.py` deciles (not yet checked).
-- **Running jobs.** Session-local re-probe of the learned and detection groups on b3926b01 (`probe8`, about 3-5 h); re-derivable from the study's `probe` CLI.
-- **Next step.** Read the re-probes, fill PILOT and size replicates, write `declared-C.md`, study design review, brief, runners; then the families PR and law CS regeneration; then the designs PR (2.6).
+- 2026-12-09: re-probes read; PILOT and replicates filled (Jeffreys product 0.9593, about 50 CPU-h); `declared-C.md` rev 1, study review C (`study-review-declared-C.md`) remediated in rev 2; implementation review C3 (`impl-review-C3.md`) remediated (fold bins carried past `groups` into the survival steps, CL runs and every learned longitudinal member; compatibility sign; F-CL ceiling 0.075 pinned). Declared code at tmle `7f60fe2863`.
+- 2026-12-09: runner brief `brief-declared-C.md`: Part C declared run (4 shards), Part A and Part B full reruns on the final code (4 + 6 shards), 10 Sonnet runners, branches `claude/x132-partc-run` and `-ckpt`. Asked the coordinator to start them.
+- 2026-12-09: runs done at tmle 7f60fe2863. C: 47/47 gated cells pass. A and B reruns: every gate passes; B moved exactly the declared groups; A also moved its oracle groups (oracle learner read as fitted on a ten-fold fit; still exact), diagnosed in `registration-C.md`. Registered the families study (registry, descriptions, page, grid, evidence, matrix, audits, committed-run design tests), refreshed A and B pages, merged main (no result-determining change). **Families PR: tmle #1118.**
+- **Running jobs.** None.
+- **Next step.** Watch #1118's CI, fix, merge when green; then the law CS full regeneration of `learner_assessment_families` (stays in `reruns-pending.md`), then the designs PR (2.6).

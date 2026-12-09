@@ -1,0 +1,33 @@
+DOSE_PLANS {'current practice': {}, 'more navigator time': {'navigator_hours': (0.5, 7.0)}, 'more pharmacist time': {'pharmacist_minutes': (5.0, 70.0)}, 'both': {'navigator_hours': (0.5, 7.0), 'pharmacist_minutes': (5.0, 70.0)}}
+keys: ['ate_policy[both vs current practice]', 'ate_policy[more navigator time vs current practice]', 'ate_policy[more pharmacist time vs current practice]', 'ey_policy[both]', 'ey_policy[current practice]', 'ey_policy[more navigator time]', 'ey_policy[more pharmacist time]']
+LAW H resid mean z=-1.32 sd=1.0009; M resid mean z=1.39 sd=1.0005; corr=0.0004; corr(eh,W)=[np.float64(-0.0006), np.float64(0.0013), np.float64(-0.0008)]
+LAW Y resid*1: z=-0.16
+LAW Y resid*h: z=0.24
+LAW Y resid*m: z=1.00
+LAW Y resid*hm: z=0.16
+LAW Y resid*h^2: z=-0.17
+share H+0.5>7: 0.015398 share M+5>70: 0.012854
+TRUTH seed 8611 keys match: True
+  ate_policy[both vs current practice]: lib=0.073133 mc=0.073117 se=1.71e-05 gap/se=0.93
+  ate_policy[more navigator time vs current practice]: lib=0.028182 mc=0.028181 se=1.55e-05 gap/se=0.07
+  ate_policy[more pharmacist time vs current practice]: lib=0.027466 mc=0.027449 se=1.52e-05 gap/se=1.07
+  ey_policy[both]: lib=0.515472 mc=0.515366 se=6.10e-05 gap/se=1.75
+  ey_policy[current practice]: lib=0.442339 mc=0.442248 se=5.80e-05 gap/se=1.56
+  ey_policy[more navigator time]: lib=0.470521 mc=0.470429 se=5.99e-05 gap/se=1.53
+  ey_policy[more pharmacist time]: lib=0.469805 mc=0.469698 se=6.04e-05 gap/se=1.77
+TRUTH seed 8612 keys match: True
+  ate_policy[both vs current practice]: lib=0.073133 mc=0.073133 se=1.71e-05 gap/se=0.01
+  ate_policy[more navigator time vs current practice]: lib=0.028182 mc=0.028175 se=1.55e-05 gap/se=0.43
+  ate_policy[more pharmacist time vs current practice]: lib=0.027466 mc=0.027472 se=1.52e-05 gap/se=-0.45
+  ey_policy[both]: lib=0.515472 mc=0.515593 se=6.10e-05 gap/se=-1.97
+  ey_policy[current practice]: lib=0.442339 mc=0.442460 se=5.80e-05 gap/se=-2.08
+  ey_policy[more navigator time]: lib=0.470521 mc=0.470635 se=5.99e-05 gap/se=-1.90
+  ey_policy[more pharmacist time]: lib=0.469805 mc=0.469932 se=6.04e-05 gap/se=-2.10
+PLUGIN-on-frame ey_policy[current practice]: 0.44235 lib=0.44234 gap/se=-0.09
+PLUGIN-on-frame ey_policy[more navigator time]: 0.47060 lib=0.47052 gap/se=-0.44
+PLUGIN-on-frame ey_policy[more pharmacist time]: 0.46975 lib=0.46980 gap/se=0.29
+PLUGIN-on-frame ey_policy[both]: 0.51547 lib=0.51547 gap/se=-0.01
+obs mean Y 0.442279 z vs lib current -0.12097769484344718
+ID ate: True
+DOC example both: 0.0731
+REPRO True

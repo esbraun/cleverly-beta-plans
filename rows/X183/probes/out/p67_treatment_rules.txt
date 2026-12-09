@@ -1,0 +1,32 @@
+columns ['need', 'lives_alone', 'offer', 'home_30'] range need -0.999994689685723 0.9999981990041991 alone mean 0.50028
+LAW max |z| over 48 cells + need mean: 2.88
+truth {'ey_all': 0.6762839298684478, 'ey_none': 0.6521738356577996, 'ey_best_rule': 0.7197255593947745, 'best_rule_cutoff': -0.1, 'ate': 0.024110094210648136, 'ey_natural_course': 0.6735224830929978}
+QUAD ey_all: truth 0.6762839299 quad 0.6762839299 gap -1.11e-16
+QUAD ey_none: truth 0.6521738357 quad 0.6521738357 gap 0.00e+00
+QUAD ey_best_rule: truth 0.7197255594 quad 0.7197255594 gap 0.00e+00
+QUAD ey_natural_course: truth 0.6735224831 quad 0.6735224831 gap 7.08e-12
+QUAD ate: truth 0.0241100942 quad 0.0241100942 gap -1.11e-16
+best_rule_cutoff -0.1 (blip zero at -0.1) ate identity gap 0.0
+MC ey_all: mc 0.676763 truth 0.676284 z -2.05
+MC ey_none: mc 0.652335 truth 0.652174 z -0.68
+MC ey_best_rule: mc 0.720091 truth 0.719726 z -1.63
+MC ey_natural_course: mc 0.673952 truth 0.673522 z -1.83
+MC ate z -1.91
+IPW ey_all: 0.676904 truth 0.676284 z -0.66
+IPW ey_none: 0.652486 truth 0.652174 z -0.33
+IPW ey_best_rule: 0.719609 truth 0.719726 z 0.13
+NATCOURSE sample mean z -0.58
+TRV threshold_0.3: trv 0.710852823 quad 0.710851711 gap 1.11e-06 | MC 0.711238 z -1.70
+TRV best_rule: trv 0.719725559 quad 0.719725559 gap -4.52e-12 | MC 0.720091 z -1.63
+TRV multi_switch: trv 0.667304009 quad 0.667304309 gap -2.99e-07 | MC 0.667714 z -1.74
+TRV random_expit: trv 0.690561419 quad 0.690561419 gap 2.29e-11 | MC 0.690833 z -1.18
+TRV constant_0.37: trv 0.661094571 quad 0.661094571 gap -3.88e-12 | MC 0.661489 z -1.67
+TRV natural_g: trv 0.673522483 quad 0.673522483 gap 7.08e-12 | MC 0.673952 z -1.83
+TRV natural_g vs truth ey_natural_course gap 0.0
+TRV all/none vs exact: -2.450151193045258e-12 -4.713673895651027e-12
+doc 0.7197: 0.7197
+EFFECT max abs gap vs independent: 0.0
+doc [0.0,0.134]: [0.0, 0.134] doc 0.0434: 0.0434
+effect at -0.1 exact: 0.0
+truth invariant to n/seed: True
+seed reproduces: True

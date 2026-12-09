@@ -1,0 +1,70 @@
+== standalone truth functions equal the make_* truth ==
+discharge_practices_truth True
+home_support_truth True
+population_impact_truth True
+randomized_pilot_truth True
+
+== *_dgp factories reproduce their make_* (frame and truth) ==
+linear_dgp DGP frame_same= True truth_same= True
+nonlinear_dgp DGP frame_same= True truth_same= True
+nonlinear_bounded_dgp DGP frame_same= True truth_same= True
+weak_overlap_dgp DGP frame_same= True truth_same= True
+instrument_dgp DGP frame_same= True truth_same= True
+missing_outcome_dgp DGP frame_same= True truth_same= True
+missing_outcome_bounded_dgp DGP frame_same= True truth_same= True
+binary_outcome_dgp DGP frame_same= True truth_same= True
+missing_outcome_binary_dgp DGP frame_same= True truth_same= True
+cde_dgp DGP frame_same= True truth_same= True
+heterogeneous_dgp DGP frame_same= True truth_same= True
+clustered_dgp DGP frame_same= True truth_same= True
+multi_arm_dgp MultiArmDGP frame_same= True truth_same= True
+biased_sampling_dgp DGP truth_same= False
+shift_dgp ShiftDGP frame_same= True truth_same= False
+
+== available() and GENERATORS ==
+available == GENERATORS keys: True
+linear_ate A binary: True has ate: True
+nonlinear_ate A binary: True has ate: True
+nonlinear_bounded A binary: True has ate: True
+weak_overlap A binary: True has ate: True
+instrument A binary: True has ate: True
+missing_outcome A binary: True has ate: True
+cde A binary: True has ate: True
+heterogeneous A binary: True has ate: True
+clustered A binary: True has ate: True
+binary_outcome A binary: True has ate: True
+missing_outcome_binary A binary: True has ate: True
+missing_outcome_bounded A binary: True has ate: True
+
+== constants against frames and truths ==
+EXACT_ARMS {'offered': 1, 'not offered': 0} A levels ['time', 'event', 'offered', 'risk_score']
+EXACT_CAUSES {1: 'readmission', 2: 'death'} event codes [0, 1, 2]
+HOME_SUPPORT_LEVELS ('family', 'alone', 'paid carer') frame cols ['age', 'discharge_risk', 'home_support', 'navigation', 'pcp_visit_7d', 'home_30']
+OFFER_LEVELS/WEEKS ('none', 'discount', 'shipping') 3 cols ['customer', 'week', 'tenure', 'engaged', 'offer', 'consent', 'p_none', 'p_discount', 'p_shipping', 'full_price'] keys ['ey_regimen[none]', 'ey_regimen[discount]', 'ey_regimen[shipping]', 'ey_regimen[win_back]', 'ey_regimen[win_back_ship]', 'ate_regimen[discount vs none]']
+ORDER_PLANS ['never', 'always', 'win_back'] ORDER_TILTS {'natural course': 1.0, 'odds x2': 2.0} ORDER_WEEKS 3
+   truth keys ['ate_regimen[always vs never @ t=1]', 'ate_regimen[always vs never @ t=2]', 'ate_regimen[always vs never @ t=3]', 'ate_regimen[odds x2 vs natural course @ t=1]', 'ate_regimen[odds x2 vs natural course @ t=2]', 'ate_regimen[odds x2 vs natural course @ t=3]', 'ate_regimen[win_back vs never @ t=1]', 'ate_regimen[win_back vs never @ t=2]', 'ate_regimen[win_back vs never @ t=3]', 'ey_regimen[always @ t=1]', 'ey_regimen[always @ t=2]', 'ey_regimen[always @ t=3]']
+   every plan in truth: True
+PILOT_OFFER_CHANCES {0: 0.2, 1: 0.8} cols ['transition_success', 'transition_navigation', 'high_risk', 'discharge_risk', 'prior_utilization', 'medication_burden', 'age', 'chance_no_offer', 'chance_offer']
+PRICE_BANDS ['price_1', 'price_2', 'price_3'] PRICE_NODES 3 cols ['usage', 'engaged_1', 'price_1', 'engaged_2', 'price_2', 'engaged_3', 'price_3', 'renewed', 'revenue']
+RECOVERY_BOUNDS (0.0, 100.0) outcome cols [] {}
+RECOVERY_PLANS {'always': (1.0, 1.0, 1.0), 'never': (0.0, 0.0, 0.0)} truth keys ['ate_regimen[always vs never]', 'blip[offer_day10:1.0:intercept]', 'blip[offer_day10:1.0:lives_alone]', 'blip[offer_day20:1.0:intercept]', 'blip[offer_discharge:1.0:intercept]', 'blip[offer_discharge:1.0:lives_alone]', 'ey_regimen[always]', 'ey_regimen[never]']
+SCHEDULE_LEVELS ('low', 'medium', 'high') truth keys ['ey[high]', 'ey[low]', 'ey[medium]']
+WEIGHTED_SELECTION_PROBABILITIES (0.3, 0.9) cols ['W1', 'W2', 'A1', 'C1', 'L2', 'A2', 'C2', 'Y', 'w']
+RULE_LABEL 'treat then continue if l2 positive' in longitudinal truth: True
+REPEATED_RULE_LABEL 'treat then treat after an outcome' in repeated truth: True
+
+== helper functions ==
+sampling_probability [0.15   0.15   0.2497 0.4502 0.6682 0.832  0.9   ] in (0,1]: True
+rule_arm_at_node_two [0. 0. 1.]
+offer_after_no_order [1. 0.]
+win_back_then_ship ['discount' 'shipping']
+home_support_effect [0.073 0.193 0.113]
+nonlinear_logit at 0 [0.]
+MultiArmDGP/ShiftDGP/DGP classes: MultiArmDGP ShiftDGP DGP
+
+== why biased_sampling_dgp / shift_dgp truths differ from make_* ==
+biased: make-only keys ['ate_selected', 'n_population', 'n_selected', 'sample_atc', 'sample_ate', 'sample_att', 'sample_ey0', 'sample_ey1'] dgp-only [] shared equal: True
+shift: make {'ey_policy[natural course]': 3.3950062636163225, 'ey_policy[+0.5]': 4.171082383343521, 'ate_policy[+0.5 vs natural course]': 0.7760761197271981} | dgp.sample default {'ey_policy[natural course]': 3.3950062636163225}
+
+== pyarrow backend on every generator ==
+pyarrow mismatches or errors: none

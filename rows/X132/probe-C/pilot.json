@@ -1,0 +1,237 @@
+{
+"S-S__any": [
+27,
+2000,
+"probe O-S"
+],
+"S-S__treatment_0": [
+103,
+2000,
+"probe O-S"
+],
+"S-S__treatment_1": [
+105,
+2000,
+"probe O-S"
+],
+"S-S__mediated_treatment_1": [
+111,
+2000,
+"probe O-S"
+],
+"S-S__mediated_intermediate_0_0": [
+90,
+2000,
+"probe O-S"
+],
+"S-S__mediated_intermediate_0_1": [
+104,
+2000,
+"probe O-S"
+],
+"S-S__mediated_intermediate_1_0": [
+100,
+2000,
+"probe O-S"
+],
+"S-S__mediated_intermediate_1_1": [
+98,
+2000,
+"probe O-S"
+],
+"S-S__compatibility_0": [
+101,
+2000,
+"probe O-S"
+],
+"S-SI__any": [
+63,
+2000,
+"probe O-SI"
+],
+"S-SI__treatment_tilt_delta_0_5": [
+91,
+2000,
+"probe O-SI"
+],
+"S-SI__mediated_treatment_0_delta_0_5": [
+81,
+2000,
+"probe O-SI"
+],
+"S-SI__mediated_treatment_1_delta_0_5": [
+111,
+2000,
+"probe O-SI"
+],
+"S-SI__treatment_tilt_delta_2": [
+88,
+2000,
+"probe O-SI"
+],
+"S-SI__mediated_treatment_0_delta_2": [
+112,
+2000,
+"probe O-SI"
+],
+"S-SI__mediated_treatment_1_delta_2": [
+104,
+2000,
+"probe O-SI"
+],
+"S-SI__mediated_intermediate_0_0": [
+114,
+2000,
+"probe O-SI"
+],
+"S-SI__mediated_intermediate_0_1": [
+115,
+2000,
+"probe O-SI"
+],
+"S-SI__mediated_intermediate_1_0": [
+106,
+2000,
+"probe O-SI"
+],
+"S-SI__mediated_intermediate_1_1": [
+106,
+2000,
+"probe O-SI"
+],
+"S-CS__any": [
+116,
+3000,
+"probe O-CS"
+],
+"S-CS__propensity_control": [
+160,
+3000,
+"probe O-CS"
+],
+"S-CS__propensity_treated": [
+156,
+3000,
+"probe O-CS"
+],
+"S-CS__cumulative_control": [
+166,
+3000,
+"probe O-CS"
+],
+"S-CS__cumulative_treated": [
+156,
+3000,
+"probe O-CS"
+],
+"F-S__any": [
+5,
+800,
+"probe F-S"
+],
+"M-S": [
+800,
+800,
+"probe F-S"
+],
+"D-S-h": [
+40,
+40,
+"probe D-S-h"
+],
+"D-S-r": [
+40,
+40,
+"probe D-S-r"
+],
+"D-S-g": [
+40,
+40,
+"probe D-S-g"
+],
+"D-S-c": [
+78,
+80,
+"probe D-S-c"
+],
+"F-SI__any": [
+7,
+800,
+"probe F-SI"
+],
+"M-CS-tie": [
+63,
+64,
+"probe T-CS"
+],
+"F-CS__any": [
+4,
+800,
+"probe F-CS"
+],
+"D-CS": [
+40,
+40,
+"probe D-CS"
+],
+"F-CL__any": [
+24,
+600,
+"probe F-CL"
+],
+"D-CL-a": [
+79,
+80,
+"probe D-CL-a"
+],
+"D-CL-c": [
+80,
+80,
+"probe P-CL-c6"
+],
+"F-AT__any": [
+18,
+800,
+"probe F-AT"
+],
+"F-AT-pooled__any": [
+14,
+800,
+"probe F-AT-pooled"
+],
+"F-AT-c__any": [
+25,
+1200,
+"probe F-AT-c"
+],
+"D-AT-g": [
+40,
+40,
+"probe D-AT-g"
+],
+"D-AT-m": [
+40,
+40,
+"probe D-AT-m"
+],
+"F-EP__any": [
+11,
+1000,
+"probe F-EP"
+],
+"B-CS": [
+11,
+400,
+"probe B-CS"
+],
+"B-F-CS": [
+1,
+200,
+"probe B-F-CS"
+],
+"B-D-CS": [
+40,
+40,
+"probe B-D-CS"
+]
+}

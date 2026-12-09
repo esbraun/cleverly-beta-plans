@@ -1,0 +1,27 @@
+   areas: {'autoc': 'supported', 'qini': 'supported'}
+continuous S: status ['supported']; tied_cut 0/10; tie_share [nan, nan, nan, nan]
+   reasons: ['no interval: TOC(1) is 0 by definition']
+   areas: {'autoc': 'supported', 'qini': 'supported'}
+S rounded to 0.1 (21 atoms): status ['experimental', 'supported']; tied_cut 9/10; tie_share [0.537, 0.529, 0.461, 0.523]
+   reasons: ['no interval: TOC(1) is 0 by definition', 'the cut falls inside a tied block of the score: the interval is valid when the population cut falls strictly i']
+   areas: {'autoc': 'supported', 'qini': 'supported'}
+same, rows permuted: status ['experimental', 'supported']; tied_cut 9/10; tie_share [0.537, 0.529, 0.461, 0.523]
+   reasons: ['no interval: TOC(1) is 0 by definition', 'the cut falls inside a tied block of the score: the interval is valid when the population cut falls strictly i']
+rows permuted max |diff| estimate: 0.0029879352719331953 std_error: 0.003551775866060855
+   areas: {'autoc': 'experimental', 'qini': 'experimental'}
+atoms, in sample: status ['experimental']; tied_cut 9/10; tie_share [0.537, 0.529, 0.461, 0.523]
+   reasons: ['no interval: TOC(1) is 0 by definition; the ATE fit is not cross-fitted, which no study measures', 'the cut falls inside a tied block of the score: the interval is valid when the population cut falls strictly i']
+   areas: {'autoc': 'experimental', 'qini': 'experimental'}
+atoms, in sample, rows permuted: status ['experimental']; tied_cut 9/10; tie_share [0.537, 0.529, 0.461, 0.523]
+   reasons: ['no interval: TOC(1) is 0 by definition; the ATE fit is not cross-fitted, which no study measures', 'the cut falls inside a tied block of the score: the interval is valid when the population cut falls strictly i']
+in sample: rows permuted max |diff| estimate (block average => rounding): 6.661338147750939e-16
+   areas: {'autoc': 'supported', 'qini': 'supported'}
+same, ties broken by row order: status ['supported']; tied_cut 0/10; tie_share [nan, nan, nan, nan]
+   reasons: ['no interval: TOC(1) is 0 by definition']
+row-order tie break moves TOC by up to 0.01665892883243625
+   areas: {'autoc': 'supported', 'qini': 'supported'}
+binary score W1>0: status ['experimental', 'supported']; tied_cut 9/10; tie_share [0.203, 0.405, 0.608, 0.811]
+   reasons: ['no interval: TOC(1) is 0 by definition', 'the cut falls inside a tied block of the score: the interval is valid when the population cut falls strictly i']
+   areas: {'autoc': 'experimental', 'qini': 'experimental'}
+continuous with one 80% atom at 0: status ['experimental', 'supported']; tied_cut 7/10; tie_share [nan, nan, 0.122, 0.248]
+   reasons: ['no interval: TOC(1) is 0 by definition', 'the cut falls inside a tied block of the score: the interval is valid when the population cut falls strictly i']

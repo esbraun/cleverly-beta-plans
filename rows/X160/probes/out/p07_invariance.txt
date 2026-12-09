@@ -1,0 +1,13 @@
+| variant | psi | se | p | adj |
+| --- | --- | --- | --- | --- |
+| frame columns reversed | 0.00e+00 | 0.00e+00 | 0.00e+00 | 0.00e+00 |
+| index shuffled labels | 0.00e+00 | 0.00e+00 | 0.00e+00 | 0.00e+00 |
+| rows reversed | 8.88e-16 | 1.39e-17 | 0.00e+00 | 0.00e+00 |
+| rows permuted | 4.44e-16 | 1.39e-17 | 0.00e+00 | 0.00e+00 |
+| polars | 0.00e+00 | 0.00e+00 | 0.00e+00 | 0.00e+00 |
+| covariates order | 4.44e-16 | 1.39e-17 | 0.00e+00 | 0.00e+00 |
+| renamed columns | 0.00e+00 | 0.00e+00 | 0.00e+00 | 0.00e+00 |
+| X0 relabelled a/b | 0.00e+00 | 0.00e+00 | 0.00e+00 | 0.00e+00 |
+| X0 flipped (psi sign-corrected) | 4.50e-05 | 1.40e-06 | 6.67e-05 | 7.00e-04 |
+| X0 float32 | 0.00e+00 | 0.00e+00 | 0.00e+00 | 0.00e+00 |
+| X0 category | 0.00e+00 | 0.00e+00 | 0.00e+00 | 0.00e+00 |

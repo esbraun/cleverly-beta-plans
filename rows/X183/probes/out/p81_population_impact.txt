@@ -1,0 +1,66 @@
+keys: ['atc', 'ate', 'att', 'cde_ate[visit=0]', 'cde_ate[visit=1]', 'cde_ey0[visit=0]', 'cde_ey0[visit=1]', 'cde_ey1[visit=0]', 'cde_ey1[visit=1]', 'cde_rr[visit=0]', 'cde_rr[visit=1]', 'ey0', 'ey1', 'ey_obs', 'offered_share', 'or', 'paf[reference=0]', 'paf[reference=1]', 'par[reference=0]', 'par[reference=1]', 'response_rate', 'rr']
+LAW A|W: z=0.62
+LAW A*risk: z=0.03
+LAW Z|A,W: z=0.51
+LAW Z*A: z=1.10
+LAW Delta|A,W: z=-1.87
+LAW Delta*risk: z=-1.17
+LAW Y|A,Z,W among responders: z=0.86
+LAW Y*A*risk: z=-0.74
+LAW missing pattern: True
+TRUTH seed 8111
+  ey_obs: lib=0.564099 mc=0.564070 se=3.64e-05 gap/se=0.78
+  ey1: lib=0.643970 mc=0.643954 se=2.81e-05 gap/se=0.57
+  ey0: lib=0.479084 mc=0.479052 se=5.54e-05 gap/se=0.58
+  ate: lib=0.164886 mc=0.164903 se=3.15e-05 gap/se=-0.51
+  att: lib=0.195704 mc=0.195714 se=2.96e-05 gap/se=-0.32
+  atc: lib=0.141217 mc=0.141238 se=3.22e-05 gap/se=-0.66
+  rr: lib=1.344171 mc=1.344227 se=1.04e-04 gap/se=-0.54
+  or: lib=1.966690 mc=1.966805 se=2.34e-04 gap/se=-0.49
+  offered_share: lib=0.434406 mc=0.434403 se=6.06e-05 gap/se=0.05
+  response_rate: lib=0.748464 mc=0.748460 se=3.59e-05 gap/se=0.13
+  par[reference=0]: lib=0.085015 mc=0.085018 se=2.35e-05 gap/se=-0.15
+  paf[reference=0]: lib=0.150709 mc=0.150723 se=4.89e-05 gap/se=-0.28
+  par[reference=1]: lib=-0.079872 mc=-0.079884 se=1.28e-05 gap/se=0.97
+  paf[reference=1]: lib=-0.141591 mc=-0.141621 se=3.02e-05 gap/se=0.97
+  cde_ey1[visit=0]: lib=0.524273 mc=0.524253 se=2.97e-05 gap/se=0.67
+  cde_ey0[visit=0]: lib=0.410046 mc=0.410010 se=5.19e-05 gap/se=0.68
+  cde_ate[visit=0]: lib=0.114227 mc=0.114243 se=3.01e-05 gap/se=-0.51
+  cde_rr[visit=0]: lib=1.278572 mc=1.278634 se=1.06e-04 gap/se=-0.58
+  cde_ey1[visit=1]: lib=0.705965 mc=0.705948 se=2.49e-05 gap/se=0.68
+  cde_ey0[visit=1]: lib=0.589954 mc=0.589922 se=5.19e-05 gap/se=0.62
+  cde_ate[visit=1]: lib=0.116010 mc=0.116026 se=3.27e-05 gap/se=-0.46
+  cde_rr[visit=1]: lib=1.196643 mc=1.196679 se=7.18e-05 gap/se=-0.51
+TRUTH seed 8112
+  ey_obs: lib=0.564099 mc=0.564133 se=3.64e-05 gap/se=-0.95
+  ey1: lib=0.643970 mc=0.643998 se=2.81e-05 gap/se=-1.01
+  ey0: lib=0.479084 mc=0.479139 se=5.54e-05 gap/se=-1.01
+  ate: lib=0.164886 mc=0.164859 se=3.15e-05 gap/se=0.87
+  att: lib=0.195704 mc=0.195666 se=2.96e-05 gap/se=1.29
+  atc: lib=0.141217 mc=0.141200 se=3.21e-05 gap/se=0.52
+  rr: lib=1.344171 mc=1.344073 se=1.04e-04 gap/se=0.93
+  or: lib=1.966690 mc=1.966494 se=2.34e-04 gap/se=0.84
+  offered_share: lib=0.434406 mc=0.434382 se=6.05e-05 gap/se=0.40
+  response_rate: lib=0.748464 mc=0.748486 se=3.59e-05 gap/se=-0.61
+  par[reference=0]: lib=0.085015 mc=0.084994 se=2.35e-05 gap/se=0.91
+  paf[reference=0]: lib=0.150709 mc=0.150662 se=4.89e-05 gap/se=0.96
+  par[reference=1]: lib=-0.079872 mc=-0.079865 se=1.28e-05 gap/se=-0.47
+  paf[reference=1]: lib=-0.141591 mc=-0.141572 se=3.02e-05 gap/se=-0.64
+  cde_ey1[visit=0]: lib=0.524273 mc=0.524302 se=2.97e-05 gap/se=-0.97
+  cde_ey0[visit=0]: lib=0.410046 mc=0.410096 se=5.19e-05 gap/se=-0.98
+  cde_ate[visit=0]: lib=0.114227 mc=0.114205 se=3.01e-05 gap/se=0.73
+  cde_rr[visit=0]: lib=1.278572 mc=1.278485 se=1.05e-04 gap/se=0.83
+  cde_ey1[visit=1]: lib=0.705965 mc=0.705990 se=2.49e-05 gap/se=-1.01
+  cde_ey0[visit=1]: lib=0.589954 mc=0.590015 se=5.19e-05 gap/se=-1.18
+  cde_ate[visit=1]: lib=0.116010 mc=0.115974 se=3.27e-05 gap/se=1.10
+  cde_rr[visit=1]: lib=1.196643 mc=1.196562 se=7.17e-05 gap/se=1.13
+IPW ey1: 0.64374 lib=0.64397 gap/se=0.16
+IPW ey0: 0.47886 lib=0.47908 gap/se=0.22
+IPW ey_obs: 0.56369 lib=0.56410 gap/se=0.63
+IPW cde_ey1[visit=0]: 0.52031 lib=0.52427 gap/se=1.51
+IPW cde_ey0[visit=0]: 0.41002 lib=0.41005 gap/se=0.02
+IPW cde_ey1[visit=1]: 0.70755 lib=0.70596 gap/se=-0.88
+IPW cde_ey0[visit=1]: 0.59011 lib=0.58995 gap/se=-0.07
+obs share A: 0.434753 lib offered_share 0.4344057440735933 obs resp 0.747626 lib 0.7484640194892647
+ID True True True True True
+REPRO True True
