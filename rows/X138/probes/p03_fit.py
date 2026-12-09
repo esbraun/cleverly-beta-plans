@@ -84,6 +84,11 @@ def main() -> None:
                 ratio = pred / max(r["cpu_s"], 0.01)
                 ok2 &= 1 / FACTOR <= ratio <= FACTOR
                 print(f"  reserve (form {other}) {r['rows']}x{r['width']}: measured {r['cpu_s']:.1f}s predicted {pred:.1f}s ratio {ratio:.3f} {'PASS' if ok2 else 'FAIL'}")
+            # Shown, not judged (review 2): the shipped fallback form on the 90k holdouts.
+            for r in [r for r in rs if r["set"] == "holdout"]:
+                pred = predict(beta2, r["rows"], r["width"], other)[0]
+                ratio = pred / max(r["cpu_s"], 0.01)
+                print(f"  holdout (form {other}, shown only) {r['rows']}x{r['width']}: measured {r['cpu_s']:.1f}s predicted {pred:.1f}s ratio {ratio:.3f}")
             if ok2:
                 final_form, final_beta, passed = other, beta2, True
         verdicts.append((key, passed, final_form))
