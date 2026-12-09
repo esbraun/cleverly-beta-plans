@@ -6,3 +6,12 @@ start harness cand im-R0
 im-R0: completed wall=135.9s learner=12.3s overhead=124.1s peak=1.17GB fits=1200 planned=1200
 /tmp/x137-ladder/cand/im-R0
 start retained cand im-R0
+start harness cand im-p20
+im-p20: completed wall=42.6s learner=10.7s overhead=31.9s peak=0.92GB fits=1200 planned=1200
+/tmp/x137-ladder/cand/im-p20
+start retained cand im-p20
+start harness base im-p20
+im-p20: completed wall=41.3s learner=10.5s overhead=31.0s peak=0.98GB fits=1200 planned=1200
+/tmp/x137-ladder/base/im-p20
+start retained base im-p20
+start harness base im-n300k-p20
