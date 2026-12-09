@@ -1,10 +1,11 @@
 {
- "status": "running",
+ "status": "completed",
  "stages": {
   "import": 1.4831383228302002,
   "data": 1.98520827293396,
   "build": 3.101001739501953,
-  "plan": 3.707831621170044
+  "plan": 3.707831621170044,
+  "report": 0.8347673416137695
  },
  "fits": [
   {
@@ -24,6 +25,24 @@
    "predict_proba_calls": 1400,
    "predict_proba_rows": 42000000,
    "predict_proba_seconds": 3.0517668250795396
+  },
+  {
+   "stage": "fit1",
+   "cold": false,
+   "wall": 543.8099842071533,
+   "cpu_self": 538.2450504920001,
+   "learner_seconds_sum": 29.303341601014836,
+   "learner_seconds_union": 29.303341388702393,
+   "calls": 1800,
+   "fit_calls": 400,
+   "fit_rows": 65032155,
+   "fit_seconds": 25.746754529984173,
+   "predict_calls": 0,
+   "predict_rows": 0,
+   "predict_seconds": 0,
+   "predict_proba_calls": 1400,
+   "predict_proba_rows": 42000000,
+   "predict_proba_seconds": 3.5565870710306626
   }
  ],
  "worker_env": {
@@ -203,5 +222,64 @@
   "folds": "realized",
   "text": "PlannedFits(fits=400, candidate fits=400, exact)"
  },
- "stage_in_progress": "fit0"
+ "estimates": [
+  {
+   "estimand": "ate_regimen[arm1 vs arm0 @ t=5]",
+   "psi": -0.0587763775,
+   "support": "experimental",
+   "support_reason": "No registered study covers this configuration. Nearest row: G32.survival (point-survival-curve-crossfit), differing on treatment.",
+   "support_evidence": "",
+   "std_err": 0.0014626326,
+   "ci_lower": -0.0616433792,
+   "ci_upper": -0.0559098911,
+   "p_value": 0.0,
+   "scale": "difference",
+   "interval_scale": "mover",
+   "time": 5.0
+  },
+  {
+   "estimand": "ate_regimen[arm1 vs arm0 @ t=10]",
+   "psi": -0.0979639787,
+   "support": "experimental",
+   "support_reason": "No registered study covers this configuration. Nearest row: G32.survival (point-survival-curve-crossfit), differing on treatment.",
+   "support_evidence": "",
+   "std_err": 0.0018351582,
+   "ci_lower": -0.1015592108,
+   "ci_upper": -0.0943655638,
+   "p_value": 0.0,
+   "scale": "difference",
+   "interval_scale": "mover",
+   "time": 10.0
+  },
+  {
+   "estimand": "ate_regimen[arm1 vs arm0 @ t=15]",
+   "psi": -0.1187582362,
+   "support": "experimental",
+   "support_reason": "No registered study covers this configuration. Nearest row: G32.survival (point-survival-curve-crossfit), differing on treatment.",
+   "support_evidence": "",
+   "std_err": 0.0019808474,
+   "ci_lower": -0.1226380214,
+   "ci_upper": -0.1148733193,
+   "p_value": 0.0,
+   "scale": "difference",
+   "interval_scale": "mover",
+   "time": 15.0
+  },
+  {
+   "estimand": "ate_regimen[arm1 vs arm0 @ t=20]",
+   "psi": -0.1250926717,
+   "support": "experimental",
+   "support_reason": "No registered study covers this configuration. Nearest row: G32.survival (point-survival-curve-crossfit), differing on treatment.",
+   "support_evidence": "",
+   "std_err": 0.001999876,
+   "ci_lower": -0.1290095734,
+   "ci_upper": -0.1211702739,
+   "p_value": 0.0,
+   "scale": "difference",
+   "interval_scale": "mover",
+   "time": 20.0
+  }
+ ],
+ "failed_stage": null,
+ "stage_in_progress": "report"
 }
