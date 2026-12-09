@@ -24,9 +24,7 @@ warnings.simplefilter("ignore")
 def L(est):
     kw = dict(outcome_learner=LogisticRegression(max_iter=1000), treatment_learner=LogisticRegression(max_iter=1000),
               censoring_learner=LogisticRegression(max_iter=1000))
-    kw["pseudo_learner"] = LinearRegression() if est is SDR else LogisticRegression(max_iter=1000)
-    if est is LTMLE:
-        kw.pop("pseudo_learner")
+    kw["pseudo_learner"] = LinearRegression()
     return kw
 
 
@@ -70,16 +68,5 @@ compare("repeated", f, dict(t), {"always": 1, "never": 0},
         dict(outcome=Repeated(["Y1", "Y2", "Y3"]), treatment=["A1", "A2", "A3"], baseline=["W"],
              time_varying=[[], ["L2"], ["L3"]], censoring=["C1", "C2", "C3"]))
 
-# The default pseudo learner (no learners passed): resolution and cost at n = 2,000
-f, t = make_longitudinal_repeated(n=2000, seed=3)
-start = time.perf_counter()
-r = SDR({"always": 1, "never": 0}, n_folds=5, random_state=0).fit(
-    f, outcome=Repeated(["Y1", "Y2", "Y3"]), treatment=["A1", "A2", "A3"], baseline=["W"],
-    time_varying=[[], ["L2"], ["L3"]], censoring=["C1", "C2", "C3"])
-print(f"default learners, 3-node repeated, n=2000, 5 folds: {time.perf_counter() - start:.1f} s")
-cfg = r.config
-for attr in ("pseudo_learner", "outcome_learner"):
-    v = getattr(cfg, attr, None)
-    print(attr, type(v).__name__, getattr(v, "task", None), getattr(v, "clip", "n/a"))
-worst = max(abs(e.psi - t[k]) / e.std_error for k, e in r.estimates.items() if k in t)
-print(f"default learners: max |psi-truth|/SE {worst:.2f}")
+# The default library (no learners passed): cost at n = 2,000 was 325.6 s with 5 folds (3-node
+# repeated); recorded, not judged (X138).  Not rerun here.
