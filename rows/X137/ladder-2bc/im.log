@@ -15,3 +15,11 @@ im-p20: completed wall=41.3s learner=10.5s overhead=31.0s peak=0.98GB fits=1200 
 /tmp/x137-ladder/base/im-p20
 start retained base im-p20
 start harness base im-n300k-p20
+im-n300k-p20: completed wall=124.7s learner=27.2s overhead=97.4s peak=2.28GB fits=1200 planned=1200
+/tmp/x137-ladder/base/im-n300k-p20
+start retained base im-n300k-p20
+start harness cand im-n300k-p20
+im-n300k-p20: completed wall=124.9s learner=28.4s overhead=96.5s peak=2.11GB fits=1200 planned=1200
+/tmp/x137-ladder/cand/im-n300k-p20
+start retained cand im-n300k-p20
+start harness cand im-pooled-n30k
