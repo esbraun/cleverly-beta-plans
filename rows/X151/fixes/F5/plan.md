@@ -1,5 +1,8 @@
-# X151-F5 (with F4): fix plan, rev 4
+# X151-F5 (with F4): fix plan, rev 4.1
 
+Rev 4.1, 2026-12-09, fixes the five minors of `plan-review-1.md` "Confirmation 2" (m1-m5, in
+sections 6 and 7) and records what the D3 smoke measured (`fixes/F5/d3/`, at cleverly-tmle
+`a8e33bfe`): the D3 costs, the truths by quadrature, and a correction to the rule 3 statement.
 Rev 4, 2026-12-09, remediates the confirmation in `plan-review-1.md` (items 1-6; the mapping is in
 that file's "Confirmation remediation"). Rev 3 remediated the re-review (items 1-11, "Re-review
 remediation"). Rev 2 remediated R1-R9 ("Remediation"). Rev 1 was written at
@@ -363,14 +366,15 @@ arm mean and contrast). Every other cell uses the default cross-fitted fit, as D
 | weighted, high (confirmation item 2) | the same law and weights at lo 0.16; `cross_fit=False` | ATE, EY1, EY0 | treated count on w/g 280.5 (p10 261.9) |
 | 3-arm (R8.1) | arm 2 at probability 0.03 in the 70 low clusters and 0.2 in the 30 high ones, arms 0 and 1 split the rest equally; Y ~ Bernoulli(expit(q(min(A, 1), W) + 0.3 · [A = 2])) with D2's q; no id; `cross_fit=False` | every arm mean and contrast against arm 0 | arm 2: 80.4 (72.0, 89.6); arms 0 and 1 about 911 |
 | 3-arm, high (confirmation item 2) | the same law with arm 2 at 0.12 in the low clusters; `cross_fit=False` | every arm mean and contrast against arm 0 | arm 2: 272.6 (p10 253.5); arms 0 and 1 about 854 |
-| controls | iid_equal100, ct_equal100 | all | about 820 |
+| controls | iid_equal100, ct_equal100 | all | about 820 for iid_equal100; for ct_equal100 (fitted without `id`) ATE 714, ATT 534, EY0 and EY1 808, with ATT p1 169 (`d3/smoke.md`, 500 replicates) |
 
 The smooth family keeps g ≥ g_min, so the true propensity stays at or above the truncation bound
 except in the g_min = 0.01 cells, which are the smooth truncation cells. An unbounded logistic tail
 (logit g = a + b·w0) was rejected as a family: it puts 20-80% of rows under the bound
 (`att_counts.txt`), which tests truncation rather than sparse support. If the ATT truth of a
-smooth or mirror cell is not available in closed form, it is computed by Monte Carlo before the
-run.
+smooth or mirror cell is not available in closed form, it is computed before the run. D3 computes
+every truth by Gauss-Hermite quadrature (`d3/d3laws.py`), which agrees with D2's Monte Carlo truths
+to 3e-5.
 
 The higher rungs (lo 0.10 and 0.12, hi 0.6, smooth (0.04, 4), the high weighted and 3-arm cells) are
 there so that the registered calibration selection, κ p10 ≥ 1.5F, has a D3 reading in every family
@@ -380,7 +384,9 @@ hi 0.6 (ATT), the high weighted cell and the high 3-arm cell. No D3 cell meets i
 (rule 6).
 
 That is 43 cells: about 86,000 fits at 0.57 s, **about 13.6 CPU-hours** (11.1 for the rev 3 cells
-and 2.5 for the eight new ones; the in-sample weighted and 3-arm fits cost less).
+and 2.5 for the eight new ones; the in-sample weighted and 3-arm fits cost less). Measured in the D3
+smoke at `a8e33bfe`: 0.24 s a cross-fitted fit and 0.16 s in-sample, so **5.6 CPU-hours**
+(`d3/smoke.md`).
 
 **2. Default SuperLearner (R3): a failure detector at the selected floor.** One default `TMLE()`
 fit at n = 2000 takes about 150 s on one core (`probes/out/timing.txt`: 143.7 s and 153.1 s). The
@@ -446,7 +452,10 @@ candidate only if it reaches the bar below the floor while every above-floor cel
 SE ratio of 1.04); the variance-share count and the bound share against coverage (open question 4
 and the statistic choice); and the mutation counts of section 7.
 
-**D3 cost: about 31 CPU-hours without the SuperLearner block (13.6 + 17), about 70 with it.**
+**D3 cost: about 31 CPU-hours without the SuperLearner block (13.6 + 17), about 70 with it.** These
+were upper bounds. Measured (`d3/smoke.md`): **22.4 CPU-hours** for phase A (5.6 `C=1` + 16.9
+bootstrap), 14.6 for the SuperLearner pre-pilot and mix6, and 25.8 for the detector: **62.8 with the
+block**. The declaration, code and runner brief are in `d3/` (`d3/declaration.md`).
 
 **5. Floor rule, written before the run (R1).** For each estimand e, its bounding count κ is the
 treated count for EY1, the control count 1/(1 − g) for EY0, the ATT control count g/(1 − g) for
@@ -460,7 +469,10 @@ ATT.
 - **Routed set, fixed now (rule 5, R1).** A cell-estimand is routed out of the selection when the
   first percentile of its κ, by the pre-run Monte Carlo of `oc_floor.py` part A, is at least 450
   (3 × 150, the largest regular candidate). The set does not depend on F, so the rule 6 extensions
-  read the same gated set. It is 51 of the 150 cell-estimands (`oc_floor2.txt` part A): every EY0
+  read the same gated set. On one basis (rev 4.1, confirmation 2 m3): the 43 cells have 158
+  cell-estimands; 59 are routed, 51 by this rule and the 8 of the two controls; 99 are gated
+  (`d3/routed.json`). The 51 (`oc_floor2.txt` part A, which leaves out the controls and so counts
+  150 cell-estimands over 41 cells) are: every EY0
   except in the smooth ATT mirrors; EY1 of the mirrors; the ATT of the seven smooth (non-mirror)
   cells; the EY0 of both weighted cells; and the EY[0], EY[1] and contrast 1 v 0 of both 3-arm
   cells. The controls iid_equal100 and
@@ -493,7 +505,13 @@ ATT.
   rev 3 simulation counted F = 300 as a pass because it did not implement this branch; that
   figure is withdrawn.
 - **Rule 3 (controls).** iid_equal100 and ct_equal100 read κ ≥ F in at least 0.99 of replicates on
-  every estimand (their counts are about 820, so this holds for every candidate).
+  every estimand. (Rev 4 said their counts are about 820, so this holds for every candidate. That
+  holds for iid_equal100 only. ct_equal100 is fitted without `id`, so its cluster-level treatment
+  becomes a spread in the fitted g. In the D3 smoke, 500 replicates, its ATT share with κ ≥ F is
+  1.000, 1.000, 0.998, 0.996, 0.992, 0.972 and 0.902 at F = 60, 80, 100, 120, 150, 200 and 300, and
+  its ATE share 0.990 at 200 and 0.970 at 300 (`d3/smoke.md`). Rule 3 therefore holds with margin
+  at F ≤ 120, sits near its bar at 150, and is expected to fail at 200 and 300. The rule is
+  unchanged. A failure at 150 is a real reading.)
 - **Selection.** F_C1 is the smallest candidate in {60, 80, 100, 120, 150} that passes rules 1-3
   on the `C=1` cells. The shipped floor is F_C1, raised one step for each SuperLearner detector
   flag (item 2; the detector is re-run at the raised floor only if decision E2 funds it).
@@ -575,7 +593,7 @@ cells use `cross_fit=False` (section 6, item 1).
 | boundary | per family, the smallest-median cell whose D3 supported share (κ ≥ F) is at least 0.5: the k = 30 ladder × {id, no id}, the smooth family, and the ATT ladder or mirror; four rows. At F = 100: L(0.04) (share 0.95), S(0.02, 3) (0.99) and ATT30 hi 0.85 (0.54) (`oc_floor2.txt` part A3) | 8000 / share, in steps of 400 (8800, 8800, 8400, 15,200 at F = 100) | coverage over the supported replicates, about 8000 a row |
 | below the floor (safety) | cells where D3's 99% Clopper-Pearson lower end of the share with κ < F is at least 0.993 (at least 1996 of 2000 replicates); the candidates are lo = 0.01 (truncation), mix6, the smooth g_min 0.01 cells, the mirror (0.01, 3), and lo = 0.02, each × {id, no id} where clustered; with id, mix6 reads only the ATE | 2000 | share not `supported` (`sparse_arm_plugin` or any status of higher precedence, section 4 item 3) at least 0.99; the split by status is reported |
 | ATT controls | k = 6 no id (control count about 22-33); k = 30, hi 0.9, lo 0.02, no id (about 65) | 2000 | the ATT's share not `supported`, gated as the safety block where D3's selection rule admits the cell, else reported; coverage over supported replicates only if their share is at least 0.5 |
-| weighted and 3-arm | D3's lo 0.05 weighted and 3-arm cells (`cross_fit=False`; no ATT on the weighted cell) | 2000 | share not `supported` where D3 selects them as safety; coverage where their κ p10 is at least 1.5F (the high cells are in the calibration block) |
+| weighted and 3-arm | D3's lo 0.05 weighted and 3-arm cells (`cross_fit=False`; no ATT on the weighted cell) | 2000 | declared only at a floor where a selection rule admits them: share not `supported` where D3 selects them as safety, coverage where their κ p10 is at least 1.5F (the high cells are in the calibration block). At F ≤ 100 they meet neither rule and are not declared (about 0.6 CPU-hours saved; confirmation 2 m4) |
 | control 4 | the mix30 lo 0.05 weighted cell under the control 4 weight law (σ 0.7, low-cluster factor 3.0, below), `cross_fit=False`, no ATT | 2000 | control 4 only |
 | scale | n = 8000: 400 clusters of 20, hi 0.9 in 120 of them. One lo whose median treated count is near 2F, × {id, no id} (calibration readings); and lo = 0.0065 (median count about 74), no id, as a safety cell if it meets the safety selection at F (it does for F ≥ 100 if its spread scales as at n = 2000). lo stays above the bound 5/(√n log n) = 0.0062; a count of 100 needs lo ≈ 0.0088, and the exact lo is set by Monte Carlo before the run | 2000 | as calibration and safety |
 | bootstrap (only if the D3 pilot qualifies a variant) | the pilot variant on k = 30 lo 0.02 and mix6, both no id | 2000 | coverage and SE ratio under the variant |
@@ -600,7 +618,14 @@ cells use `cross_fit=False` (section 6, item 1).
 - Before registration, the pass probability of each row is computed from D3 with a Jeffreys
   predictive, and R is raised in steps of 400 until the family-wise pass is at least 0.95. The
   boundary rows are declared at their cap (8000 supported replicates) from the start and are
-  not part of this raise.
+  not part of this raise. Each boundary row keeps its own predictive trigger of 0.95 (the
+  fallback below). The family-wise predictive pass therefore includes the four boundary rows, and
+  it can be as low as about 0.81 (0.95⁴) if all four sit just at their trigger. That is a
+  statement about the D3 prediction, not about the rows: at the cap a row's true pass probability
+  is at least 0.995 for any true coverage of at least 0.935. A per-row trigger of 0.9875 would give
+  a joint 0.95, but it would move a calibrated row (true 0.95) with probability 0.074-0.300
+  instead of 0.015-0.111 (`probes/m1_boundary.py`, `probes/out/m1_boundary.txt`), so rev 4.1 keeps
+  0.95 and reports the joint figure (confirmation 2 m1).
 - **Boundary fallback (re-review item 8, confirmation item 1).** A boundary row's supported
   share is 0.5-0.95, so its R is set from the supported count it needs, not the reverse: each row
   is declared at 8000 supported replicates (R = 8000 / D3 share, rounded up to 400). On 8000
@@ -615,8 +640,14 @@ cells use `cross_fit=False` (section 6, item 1).
   re-declared. The fallback fires, for a D3 share from 0.9 to 0.5, with probability 0.015-0.111 at
   a true 0.95, 0.118-0.308 at 0.945, 0.397-0.572 at 0.94 and 0.730-0.796 at 0.935: it moves rows
   that are near the point margin, and a move costs fits, not validity. Budget: declaring the four
-  rows at 8000 supported costs 3.2-4.1 CPU-hours over R = 4000 (4.0 at F = 100); moving all four
-  to the next cell up costs 5.1-5.3 CPU-hours more.
+  rows at 8000 supported costs 3.2-4.1 CPU-hours over R = 4000 (4.0 at F = 100). A move is
+  decided from D3 before registration, so a moved row replaces its original row; it does not add
+  to it. Counting every fit of four moved rows, 5.1-5.3 CPU-hours, is a conservative upper bound;
+  at F = 100 the net change is negative, 33,600 fits against 41,200 (about 1.2 CPU-hours less)
+  (confirmation 2 m2). The boundary claim covers the κ range the boundary rows read: the
+  supported replicates of their cells, from F up to the top of the cell's spread, where a moved row
+  reads a cell with a median of up to about 1.35F (confirmation 2 m5); the label claim at the
+  boundary states that range, not [F, 1.5F) of the original cells.
 
 **Controls that can show the target failing.** Each is a label-only mutation, so it is read from
 the stored replicates (the counts under each mutation are stored) at no extra fit cost:
@@ -660,7 +691,8 @@ count.
 boundary rows at 8000 supported (+4.0 CPU-hours at F = 100), the high weighted and 3-arm
 calibration cells (8000 fits, +1.3 at 0.57 s, an upper bound since they run in-sample) and the
 control 4 cell (+0.3): about 20 before raising R, **about 24 after a typical raise (+4), and up to
-about 29 with the boundary fallback** (+5.3). The bootstrap block, if it runs, adds
+about 29 with the boundary fallback** (+5.3, a conservative upper bound: a moved row replaces its
+row, and at F = 100 the net change is −1.2). The bootstrap block, if it runs, adds
 2 × 2000 × (0.57 + 200 × 0.14) s ≈ 32 CPU-hours cross-fitted (about 6 in-sample). The SuperLearner
 row adds 2000 × 150 s ≈ 83 CPU-hours (decision E2). So **about 24 CPU-hours core, about 29 with
 the fallback, and about 144 with both optional blocks and the fallback**.
@@ -684,10 +716,10 @@ Docs:
 Steps:
 
 1. Confirmation of rev 4 (sections 6 and 7 and the probes `oc_floor2.py`, `se_sd_check.py` and
-   `b2_holm.py`).
+   `b2_holm.py`). Done: confirmation 2, clean with five minors, fixed in rev 4.1.
 2. File `X151-F14` from `X151-F14-draft.md` (coordinator), and apply the TRACKER split below.
 3. Eric decides E1 and E2.
-4. Run D3 and apply the floor rule.
+4. Run D3 and apply the floor rule (`d3/declaration.md`, `d3/runner-brief.md`).
 5. Code and tests (section 4 and section 5) on top of the F1 implementation branch. A/B replay.
 6. Declare and run `sparse-arm-support`, with the R values from D3.
 7. Docs and docs impact; `nox -s docs`; the fast suite.

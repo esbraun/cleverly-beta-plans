@@ -23,6 +23,13 @@
   `cd198b3d`, R = 2000: ATT 0.829 (0.806, 0.850), `supported`; ATE and EY1 0.930 also fail. Drafted
   as `fixes/F5/X151-F14-draft.md` (blocker, proposed; to be filed). Next: re-review of sections 6-7,
   file F14, Eric's E1 and E2.
+- F5 D3 declared and smoked (2026-12-09, `fixes/F5/d3/`, plan rev 4.1 fixes confirmation 2's
+  m1-m5): 43 `C=1` cells at R = 2000 plus the bootstrap pilot (phase A, plans `9c733212`, cleverly
+  `a8e33bfe`), the SuperLearner pre-pilot and mix6 (A-SL, only if E2 funded, pin `RUN_SL`), the
+  detector (B, pin `RUN_B`). Measured cost 22.4 CPU-h phase A, 62.8 with the SuperLearner block
+  (plan said 31 / 70). Rule 3 finding: ct_equal100's ATT count (median 534) fails rule 3 at
+  F = 200 and 300 and sits near the bar at 150. Next: launch phase A in 4 runner threads from
+  `fixes/F5/d3/runner-brief.md`; Eric's E2 decides A-SL and B; then `d3_select.py select`.
 - Open decisions (answered 12-09, kept for history): Eric's card on D2's reading rules (a), (b), (c) ("Decisions for Eric" in
   plan.md); answers go in `fixes/F1/d2/decisions.json` before anyone runs `d2_select.py` on `d2:`
   units (it refuses until then; run it from the branch head). Eric chose to decide label changes
@@ -84,3 +91,9 @@ One dated entry per step, newest last.
   F = 300 unresolved, rule 6 = return to review; detector on supported replicates. Probes
   `oc_floor2.py`, `se_sd_check.py`, `b2_holm.py` (no fits). D3 about 31 / 70 CPU-hours,
   registered about 24 core / 29 with fallback / 144 with both optional blocks.
+- 2026-12-09: F5 D3 declaration, runner brief, code and tests (`fixes/F5/d3/`, run commit `9c733212`;
+  15 tests pass); smoke at cleverly-tmle `a8e33bfe` (all cells, 0 errors; selection runs end to
+  end, `review@60` at 20 replicates as expected). Measured `C=1` 0.24 s, bootstrap 4.7 / 29 s, one
+  SuperLearner fit 155 s: D3 22.4 CPU-h (phase A, 4 shards of 5.6), 62.8 with E2. Plan rev 4.1:
+  m1-m5 fixed, rule 3 statement corrected (ct_equal100), truths by quadrature. Probe
+  `m1_boundary.py` (no fits).
