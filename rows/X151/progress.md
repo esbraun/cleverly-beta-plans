@@ -2,11 +2,10 @@
 
 ## Current state
 
-- State (2026-12-07 05:xx Z): X151-F2 fixed and merged (cleverly-tmle #1012). X151-F1: D1 ran
-  (no candidate passed), Fable proposal reviewed, plan rev 5.1 adopted with fixes (plan-review-3),
-  D2 built (61 cells, 207,600 fits) and design-reviewed (d2/design-review-1.md, fixes applied).
-  Runner brief `fixes/F1/d2/brief.md` (commit 5e35eaa3, RUN f66e5f82); two Sonnet runners
-  requested from the coordinator, results on `claude/x151-f1-d2-results-shard1` and `-shard2`.
+- State (2026-12-09 03:40Z, thread "Resolve X151 audit blockers"): D2 ran in full (both shards
+  merged on plans main, 61 units, 207,600 fits); nobody has read a D2 unit. Eric's three decision
+  cards (a), (b), (c) were posted 12-09 with recommendations (a)(i), (b) lead, (c) both. Once he
+  answers, record them in `fixes/F1/d2/decisions.json`, then run `d2_select.py`, then plan rev 6.
 - Open decisions: Eric's card on D2's reading rules (a), (b), (c) ("Decisions for Eric" in
   plan.md); answers go in `fixes/F1/d2/decisions.json` before anyone runs `d2_select.py` on `d2:`
   units (it refuses until then; run it from the branch head). Eric chose to decide label changes
@@ -45,6 +44,8 @@ One dated entry per step, newest last.
 - 2026-12-06: F1 plan rev 2 (Opus high), review 2 approve with fixes; rev 3 written.
 - 2026-12-06: fuzzer on point-cluster, point-weights, point-case-control; p10, p11; ladders done;
   tutorials re-executed.
+- 2026-12-07: D2 shards 1 and 2 ran and merged.
+- 2026-12-09: decision cards (a), (b), (c) posted to Eric.
 - 2026-12-07: coverage.md written (C1 to C7, T1; probe outputs rerun at 7fec4e78 in probes/out, p12
   to p15 added, support cross-check run on the fuzz output); minors filed as X151-F7 to F10, the
   text case-control outcome added to X147-F6.
