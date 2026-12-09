@@ -467,6 +467,11 @@ Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, que
 | 156 | X175 Omitted-variable sensitivity and simulated confounding (adversarial audit, wave 2) | done 2026-12-07: findings F1 (major, fixed #1028), F2 (blocker, X143 owns the fix), F3 and F4 (fixed #1032); coverage C1 to C7 and T11 pass otherwise; scale evidence `rows/X143/audit-evidence-X175.md` | none | closed |
 
 - 2026-12-07 09:3x: X175 claimed by thread "Audit omitted-variable sensitivity (X175)"; audit started.
+### X94 (closed 2026-12-07)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 43 | X94 part D: opt-in improved Deep LTMLE joint fit (full-path targets, seed ensemble, stacked initial) and study S-d `deep-ltmle-stack` | Resumed 2026-12-06. S-d primary DONE and read: registers with a conservative SE (risk_always) and a 0.22 SD learner-remainder bias limit on ate_t5 (`rows/X94/sd-primary-reading.md`); artifacts on cleverly-tmle `claude/project-thread-icanou` 04b9844fd6 | cloud thread "Fix joint learner interval width" | registration built on `claude/project-thread-icanou` (owners, page, G68), under review; then the cleverly-tmle PR. Handoff `rows/X94/progress.md` |
 
 ### X180 (closed 2026-12-07)
 
