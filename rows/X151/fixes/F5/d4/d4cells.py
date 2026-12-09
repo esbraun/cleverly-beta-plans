@@ -38,7 +38,7 @@ BS = (0, 1, 2, 3, 4)                 # the allowance grid b
 FS = (10, 15, 20, 25)                # the floor grid F, on c_lab
 
 # CPU seconds a replicate (smoke.md "Timing"); balances shards and prices the phases
-COST = {"c1_cf": 0.29, "c1_is": 0.19, "sl": 158.0}
+COST = {"c1_cf": 0.22, "c1_is": 0.14, "sl": 158.0}
 
 
 def _cell(name, family, law, *, ident, estimands, R=2000, cross_fit=True, kind="c1", phase="A", unit=250,

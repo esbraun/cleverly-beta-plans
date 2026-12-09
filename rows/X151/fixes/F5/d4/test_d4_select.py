@@ -1,0 +1,290 @@
+"""The D4 selection, checked: `python -m pytest -q test_d4_select.py` from d4/.
+
+Test 17 (plan 6b.8): the twin-test statistic on D3's 174 matched keys, with its deliberate-mutation
+controls. The test 16 analog: the twin response's discriminator (`d4laws.const_within_clusters`
+through `d4_select.twin_label`) on three hand-built clustered fits, with its mutation controls.
+"""
+import json
+import os
+import sys
+
+import numpy as np
+import pandas as pd
+import pytest
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import d4_select as S  # noqa: E402
+import d4cells as C  # noqa: E402
+import d4laws as L  # noqa: E402
+
+
+# ------------------------------------------------------------------------------- test 17
+@pytest.fixture(scope="module")
+def keys():
+    with open(os.path.join(HERE, "twin_fixture.json")) as fh:
+        fx = json.load(fh)
+    k = fx["keys"]
+    ns = np.array([x["ns"] for x in k], float)
+    nt = np.array([x["nt"] for x in k], float)
+    pt = np.array([x["xt"] for x in k], float) / nt
+    assert len(k) == 174 and ns.sum() == 3876 and fx["F"] == 15 and fx["b"] == 0
+    return ns, nt, pt
+
+
+def cases(stat, ns, nt, pt):
+    """The four fixed tables of test 17, counts at the rounded expected values: {case: (ub, triggers)}."""
+    r = np.round
+    out = {"below 0.02": stat(r(ns * (pt - 0.02)), ns, r(nt * pt), nt),
+           "swapped": stat(r(ns * pt), ns, r(nt * (pt - 0.02)), nt),
+           "equal": stat(r(ns * pt), ns, r(nt * pt), nt),
+           "below 0.005": stat(r(ns * (pt - 0.005)), ns, r(nt * pt), nt)}
+    return {k: (v[2], bool(v[2] < 0)) for k, v in out.items()}
+
+
+EXPECTED = {"below 0.02": (-0.00698, True), "swapped": (0.03594, False), "equal": (0.01528, False),
+            "below 0.005": (0.00971, False)}
+
+
+def passes(stat, keys):
+    got = cases(stat, *keys)
+    return all(got[k][1] == EXPECTED[k][1] and abs(got[k][0] - EXPECTED[k][0]) < 5e-4 for k in EXPECTED)
+
+
+def test_twin_stat_cases(keys):
+    got = cases(S.twin_stat, *keys)
+    for k, (ub, trig) in EXPECTED.items():
+        assert got[k][1] is trig, (k, got[k])
+        assert got[k][0] == pytest.approx(ub, abs=5e-5), (k, got[k])
+
+
+def _sign_flipped(xs, ns, xt, nt):
+    d, se, _ = S.twin_stat(xs, ns, xt, nt)
+    return -d, se, -d + S.Z99 * se
+
+
+def _pooled_twins(xs, ns, xt, nt):
+    _, se, _ = S.twin_stat(xs, ns, xt, nt)
+    w = ns / ns.sum()
+    d = float((w * xs / ns).sum() - xt.sum() / nt.sum())
+    return d, se, d + S.Z99 * se
+
+
+def _point(xs, ns, xt, nt):
+    d, se, _ = S.twin_stat(xs, ns, xt, nt)
+    return d, se, d
+
+
+@pytest.mark.parametrize("mutant", [_sign_flipped, _pooled_twins, _point])
+def test_twin_stat_mutations_fail(keys, mutant):
+    assert passes(S.twin_stat, keys)
+    assert not passes(mutant, keys)
+
+
+def test_twin_mutation_witnesses(keys):
+    ns, nt, pt = keys
+    r = np.round
+    assert cases(_sign_flipped, *keys)["below 0.02"][1] is False          # stops triggering
+    d, _, ub = _pooled_twins(r(ns * pt), ns, r(nt * pt), nt)
+    assert d == pytest.approx(-0.01384, abs=5e-5) and ub < 0               # the equal case triggers
+    assert cases(_point, *keys)["below 0.005"][1] is True                  # the point difference triggers
+
+
+def test_twin_keys_match_drop_and_bins():
+    F = 15
+    s = pd.DataFrame({"cell": ["L0.02_id"] * 3 + ["mix6_id"], "est": ["ey1"] * 3 + ["att"],
+                      "c_lab": [15.0, 16.5, 80.0, 15.2], "cov": [True, False, True, True]})
+    t = pd.DataFrame({"cell": ["L0.02_noid"] * 3, "est": ["ey1"] * 3, "c_lab": [15.9, 16.0, 61.0],
+                      "cov": [True, True, False]})
+    xs, ns, xt, nt, info = S.twin_keys(s, t, F)
+    # bins: 15 -> [15, 16), 16.5 -> [16, 17), 80 and 61 -> [60, inf); mix6 att has no twin: dropped
+    assert info == {"keys": 3, "matched": 3, "stratum": 4}
+    assert list(ns) == [1, 1, 1] and list(nt) == [1, 1, 1]
+    assert list(xs) == [1, 0, 1] and list(xt) == [1, 1, 0]
+    assert S.twin_law("ATT30_0.7_id") == S.twin_law("ATT30_0.7_noid") == "ATT30_0.7"
+    assert S.twin_law("mix6_id") == "mix6"
+
+
+def test_twin_stratum_and_twins_declared():
+    assert len(C.TWIN_STRATUM) == 12
+    assert all(c.endswith("_id") for c in C.TWIN_STRATUM)
+    twins = {S.twin_law(c["name"]) for c in C.D3CELLS if c["cross_fit"] and c["name"].endswith("_noid")}
+    assert {S.twin_law(c) for c in C.TWIN_STRATUM} <= twins
+
+
+# ------------------------------------------------------------------------------- test 16 analog
+F16 = 15
+
+
+def _fits():
+    """Three clustered fits with c_lab >= F > c_fac: (A, cl, expected label)."""
+    varying = (np.array([0, 1, 1, 1, 0, 0]), np.array([0, 0, 1, 1, 2, 2]), True)
+    ct_singleton = (np.array([1, 1, 0, 0, 1]), np.array([0, 0, 1, 1, 2]), False)
+    # nonzero witness: one two-row cluster with both values; every other cluster constant, three or more rows
+    A = np.r_[np.repeat([0, 1, 0, 1, 0], 4), [0, 1]]
+    cl = np.r_[np.repeat(np.arange(5), 4), [5, 5]]
+    witness = (A, cl, True)
+    return [varying, ct_singleton, witness]
+
+
+def _label(discr, A, cl, floor="c_fac"):
+    c_lab, c_fac = 20.0, 12.0
+    const = float(discr(A, cl))
+    if floor == "c_lab":
+        return bool((c_lab >= F16) & (c_lab < F16) & (const == 0))
+    return bool(S.twin_label(True, c_lab, c_fac, const, F16))
+
+
+def _labels_ok(discr, floor="c_fac"):
+    return all(_label(discr, A, cl, floor) == want for A, cl, want in _fits())
+
+
+def test_constancy_flag_and_label():
+    assert [L.const_within_clusters(A, cl) for A, cl, _ in _fits()] == [False, True, False]
+    assert _labels_ok(L.const_within_clusters)
+    # only clustered, supported fits under c_fac < F are labelled
+    assert not S.twin_label(False, 20.0, 12.0, 0.0, F16)
+    assert not S.twin_label(True, 14.0, 12.0, 0.0, F16)
+    assert not S.twin_label(True, 20.0, 15.0, 0.0, F16)
+
+
+def _majority(A, cl):
+    A = np.asarray(A, float)
+    ok = [np.ptp(A[cl == g]) == 0 for g in np.unique(cl)]
+    return bool(np.mean(ok) > 0.5)
+
+
+def _three_or_more(A, cl):
+    A = np.asarray(A, float)
+    return all(np.ptp(A[cl == g]) == 0 for g in np.unique(cl) if (cl == g).sum() >= 3)
+
+
+def _singleton_varying(A, cl):
+    A = np.asarray(A, float)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        v = [np.var(A[cl == g], ddof=1) if (cl == g).sum() > 1 else np.nan for g in np.unique(cl)]
+    return all(x == 0 for x in v)                  # NaN on a singleton reads as varying
+
+
+def _dropped(A, cl):
+    return False                                   # every fit under c_fac < F labelled
+
+
+@pytest.mark.parametrize("mutant", [_majority, _three_or_more, _singleton_varying, _dropped])
+def test_constancy_mutations_fail(mutant):
+    assert not _labels_ok(mutant)
+
+
+def test_floor_on_c_lab_mutation_fails():
+    assert not _labels_ok(L.const_within_clusters, floor="c_lab")
+
+
+# ------------------------------------------------------------------------------- statistics
+def test_holm_le_convention():
+    rng = np.random.default_rng(1)
+    for _ in range(300):
+        m = int(rng.integers(1, 60))
+        p = rng.random(m) ** rng.uniform(1, 8)
+        assert bool(S.holm(p)) == (p.min() <= 0.01 / m)
+    assert S.holm([0.001, 0.006, 0.2]) == [0]
+    assert S.holm([0.001, 0.005, 0.2]) == [0, 1]        # 0.005 <= 0.01 / 2
+    assert S.holm([0.04, 0.2], 0.05) == []              # 0.04 > 0.05 / 2
+
+
+def test_ratio_boot_seeded_per_band_shared_over_b():
+    rng = np.random.default_rng(2)
+    psi = rng.normal(size=300)
+    q = np.stack([np.full(300, 1.0), np.full(300, 1.1)])
+    r1, s1 = S.ratio_boot(q, psi, ("r1", "c", "ate", 15, "[F,2F)"))
+    r2, s2 = S.ratio_boot(q, psi, ("r1", "c", "ate", 15, "[F,2F)"))
+    _, s3 = S.ratio_boot(q, psi, ("r1", "c", "ate", 15, "[2F,4F)"))
+    assert np.array_equal(r1, r2) and np.array_equal(s1, s2) and not np.array_equal(s1, s3)
+    assert r1[1] / r1[0] == pytest.approx(1.1) and s1[1] / s1[0] == pytest.approx(1.1)
+
+
+def test_tq():
+    assert S.tq(np.array([np.inf, np.nan]))[0] == pytest.approx(1.959964, abs=1e-6)
+    assert S.tq(np.array([np.nan]))[0] == pytest.approx(1.959964, abs=1e-6)
+    assert S.tq(np.array([10.0]))[0] == pytest.approx(2.228139, abs=1e-6)
+
+
+# ------------------------------------------------------------------------------- rules 1', 2'
+def _frame(cell, est, c_lab, cov, rng, *, clustered=False, c_fac=None, se=1.0):
+    n = len(c_lab)
+    psi = rng.normal(scale=se, size=n)
+    half = 1.96 * se
+    lo = np.where(cov, -half, half / 2 + 1)            # covered: truth 0 inside; not: interval above 0
+    hi = np.where(cov, half, half / 2 + 1 + 2 * half)
+    lo, hi = lo + 0 * psi, hi + 0 * psi
+    d = {"cell": cell, "rep": np.arange(n), "est": est, "truth": 0.0, "psi": psi, "lo": lo, "hi": hi, "err": "",
+         "clustered": int(clustered), "c_lab": np.asarray(c_lab, float),
+         "c_fac": np.asarray(c_lab if c_fac is None else c_fac, float), "t_c_fac": 50.0,
+         "const_cl": 0.0 if clustered else np.nan, "df_c": np.inf}
+    for b in C.BS:
+        d[f"lo_b{b}"], d[f"hi_b{b}"] = lo, hi
+    return pd.DataFrame(d)
+
+
+def _readings(frames):
+    d = S.prepare(pd.concat(frames, ignore_index=True))
+    return d, S.Readings(d)
+
+
+def test_rule2_merge_down_and_unresolved():
+    rng = np.random.default_rng(3)
+    F = 15
+    # arm mean: 300 in [4F, inf), 300 in [2F, 4F), 500 in [F, 2F): top carries into the middle (600), bottom 500
+    c = np.r_[np.full(300, 100.0), np.full(300, 40.0), np.full(500, 20.0)]
+    f1 = _frame("L0.02_noid", "ey1", c, np.ones(c.size, bool), rng)
+    # contrast: 100 + 100 + 150 = 350 < 400: unresolved
+    c2 = np.r_[np.full(100, 100.0), np.full(100, 40.0), np.full(150, 20.0)]
+    f2 = _frame("L0.02_noid", "ate", c2, np.ones(c2.size, bool), rng)
+    # ATT: 450 at the top, 100 in the middle, 100 at the bottom: the leftover 200 joins the top band
+    c3 = np.r_[np.full(450, 100.0), np.full(100, 40.0), np.full(100, 20.0)]
+    f3 = _frame("L0.02_noid", "att", c3, np.ones(c3.size, bool), rng)
+    d, R = _readings([f1, f2, f3])
+    sets = {"contrast": [("L0.02_noid", "ate")], "arm mean": [("L0.02_noid", "ey1")], "ATT": [("L0.02_noid", "att")],
+            "in-sample": []}
+    e = S.evaluate(R, sets, S.XF_GROUPS, 0, F)
+    am = e["rule2"]["arm mean"]["bands"]
+    assert [(x["bands"], x["n"]) for x in am] == [(["[2F,4F)", "[4F,inf)"], 600), (["[F,2F)"], 500)]
+    assert e["rule2"]["contrast"]["status"] == "unresolved"
+    att = e["rule2"]["ATT"]["bands"]
+    assert [(x["bands"], x["n"]) for x in att] == [(["[4F,inf)", "[F,2F)", "[2F,4F)"], 650)]
+    assert e["outcome"] == "unresolved"
+
+
+def test_rule1_bands_and_rule4_filing():
+    rng = np.random.default_rng(4)
+    F = 15
+    n = 600
+    c = np.full(n, 16.0)                               # all in [F, 2F) and the near-floor band
+    cov = rng.random(n) < 0.86                         # clearly short
+    d, R = _readings([_frame("L0.01_id", "ey1", c, cov, rng, clustered=True, c_fac=np.full(n, 10.0))])
+    sets = {"contrast": [], "arm mean": [("L0.01_id", "ey1")], "ATT": [], "in-sample": []}
+    e = S.evaluate(R, sets, S.XF_GROUPS, 0, F)
+    names = sorted(r["band"] for r in e["bands"])
+    assert names == sorted(["[F,2F)", "[F,4F/3)", "c_fac<F"])
+    assert e["m"] == 6 and e["outcome"] == "fail"
+    cells, filed = S.rule4(R, e, sets, S.XF_GROUPS, 0, F)
+    assert [c["cell"] for c in cells] == ["L0.01_id"] and len(filed) == 3
+    # the twin label removes every fit (clustered, c_fac < F, treatment varying): nothing left to read
+    drops = S.twin_drops(R, F)
+    e2 = S.evaluate(R, sets, S.XF_GROUPS, 0, F, drops)
+    assert e2["bands"] == [] and e2["rule2"]["arm mean"]["status"] == "unresolved"
+
+
+def test_select_order():
+    G = {(b, F): {"outcome": "fail"} for b in C.BS for F in C.FS}
+    assert S.select(G) is None
+    G[(2, 10)] = {"outcome": "pass"}; G[(1, 25)] = {"outcome": "unresolved"}
+    assert S.select(G) == (1, 25)                      # smallest b first, the first candidate not failing
+    G[(1, 25)] = {"outcome": "fail"}
+    assert S.select(G) == (2, 10)
+
+
+def test_calibration_choice():
+    med = {0.015: 18.0, 0.02: 24.0, 0.03: 39.2, 0.04: 50.4, 0.05: 63.7, 0.07: 93.2}
+    assert S.calibration_choice(15, med) == (0.02, 22.5)
+    assert S.calibration_choice(10, med) == (0.015, 15.0)
+    assert S.calibration_choice(25, med)[0] == 0.03
