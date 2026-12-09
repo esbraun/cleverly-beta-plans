@@ -87,7 +87,7 @@ the logistic learners with interactions are correctly specified.
 | R1 (CatBoost) wall time and usability class, plug-in and in-sample | pass, usable ([scale/R1-table-a.md](scale/R1-table-a.md)): plug-in 130.8 s (124.3 s learner, 6.5 s overhead), in-sample 15.9 s; `planned_fits` equals counted fits (20, 2) |
 | R1 threads cells | pass: `thread_limit=4` 138.1 s, 1.72 GB, no change in memory (4.02 designs) |
 | R1 `n_jobs=4` | X161-F1 (major) with X150-F8: 4.61 GB peak, 14.93 designs above the input (the ATE: 10.5 in X150-F8), over the 8-design and 3 GB lines at R1 itself, for 139.1 s against 130.8 s with one job |
-| R1 rule learners (blip, EP) | pending: runner B under [scale/brief-R1.md](scale/brief-R1.md) |
+| R1 rule learners (blip, EP) | pass, usable ([scale/R1-table-b.md](scale/R1-table-b.md)): blip 812.0 s (789.0 s learner, 23.0 s overhead, 1.46 GB peak, 1.26 designs above the input); EP rule 3138.4 s warm, 3220 s cold (3054.6 s learner, 83.8 s overhead, 1.56 GB, 1.00 designs), under the 1 h line but close to it, all learner time; `planned_fits` equals counted fits (130, 620) |
 | X136 evidence | [rows/X136/audit-evidence-X161.md](../X136/audit-evidence-X161.md) |
 
 ## C7 API consistency

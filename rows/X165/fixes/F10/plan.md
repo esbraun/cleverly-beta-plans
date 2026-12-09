@@ -1,13 +1,14 @@
 # X165-F10 fix plan: a learner-free effective-count floor on the SNMM's identifying cells
 
-Rev 4, 2026-12-09, after [plan review 3](plan-review-3.md) (verdict: ready with changes, all in the
-Study section; rev 3 answered [plan review 2](plan-review-2.md), rev 2 answered
-[plan review 1](plan-review-1.md)). Finding:
+Rev 5, 2026-12-09: the Study section now follows the declaration as it stands after three Opus
+study design reviews ([1](design-review-1.md), [2](design-review-2.md), [3](design-review-3.md));
+see "What changed from rev 4". Rev 4 answered [plan review 3](plan-review-3.md), rev 3
+[plan review 2](plan-review-2.md), rev 2 [plan review 1](plan-review-1.md). Finding:
 [X165-F10](../../../../external-review/library-audit-2026-12-06/findings/X165-F10.md). Builds on
 [the F1 plan](../F1/plan.md) rev 3, which is cleverly-tmle #1090: the per-feature level count, the
 cell rule (`_refuse_unidentified_cells`, joint across levels) and the identification-ratio warning.
-Code: `src/cleverly/longitudinal/structural.py`. Severity is on a card to Eric (recommended: major,
-fix after the audit phase).
+Code: `src/cleverly/longitudinal/structural.py`. Severity: major, fix after the audit phase (Eric,
+2026-12-09). Implementation and study: cleverly-tmle branch `claude/x165-f10`.
 
 ## What changed from rev 1
 
@@ -196,6 +197,44 @@ neighbour for every candidate above 5, so the study reads the SP n = 500 rung's 
 `k_eff` band from its committed records as a cross-check. `registered_keff.py` counts rows without
 weights; for S2W (weights 0.5 and 2) the Kish count is at least about 0.64 of the row count, so its
 minimum of 115 is at least about 70, still far above every candidate.
+
+## What changed from rev 4 (study design reviews 1 to 3)
+
+The declaration is `tests/studies/snmm_cell_floor.py` with driver `snmm_cell_floor_run.py` and
+design test `tests/unit/test_snmm_cell_floor_design.py` (branch `claude/x165-f10`, head 561b3cd6).
+Where this list and the Study section below differ, this list wins.
+
+- **Coverage is read from the shipped interval** (skew-t at max(Satterthwaite df, 5)), not
+  psi ± z·SE. Wald coverage, the SE/SD ratio and the t(k_eff − 1) reading are descriptive only.
+  Review 1 measured Wald 0.88 against shipped 0.93 at [5, 10).
+- **Cell rule (on a card to Eric; recommended option implemented):** three outcomes. Pass: the
+  exact 99% interval of shipped coverage lies inside [0.92, 0.98]. Fail: short, failure share
+  over `FAILURE_BOUND`, or point estimate outside [0.92, 0.98]. Unresolved: anything else, which
+  gets one declared top-up of 8,000 kept fits on a fresh stream; still unresolved returns the plan
+  to review. K never advances past an unresolved band. Per-cell edge error is 0.009 (0.005 for a
+  single look).
+- **Laws:** product and balanced carry an `A1V` history column, so every arm is correctly
+  specified at thick cells (review 1 measured bias/SD −0.5 without it). The design test gates
+  thick-cell bias (n = 200,000, 4 draws, limit 0.229) and a mutation control hides `A1V`.
+- **Spline arm:** unpenalized `LogisticRegression` with linear extrapolation.
+- **Kept fits:** the lower-half admission (share ≥ 0.5) applies to own-band reps as well as credited
+  ones. Only family-band reps are credited, and only to family bands. The tuner maximizes admitted
+  yield, so every unit is tuned.
+- **Failures:** data errors, no-estimate and crashes count against `FAILURE_BOUND`, gated on bands
+  at or above the candidate. Boundary bands report refusal shares and bound coverage with refusals
+  as misses and as hits.
+- **Sizing:** per-(arm, law) pooled predictive rule on the final pass (with the top-up), floor
+  2,800 (a calibrated pilot), cap 12,000. A pooled 99% interval wholly outside [0.92, 0.98] returns
+  to review. A precise pilot that reaches no size with no departure extends the binding groups'
+  pilots to 2,000 kept fits and is sized again (r04 at 0.935: 5,200). The guide's fallback applies
+  when a pooled predictive SD reaches 0.015. Pooling cannot see one weak cell among calibrated ones;
+  per-cell plug-in passes are reported and the top-up catches such a cell.
+- **Boundary:** screened at 600 kept fits; a below-nominal reading is confirmed on a fresh stream at
+  3,000 kept fits, lowest screened arm per unit, at level 1 − 0.01/12.
+- **Resume key:** stage, HEAD, arguments, smoke flag, a hash of any dirty or untracked file under
+  `src` and `tests/studies`, and library versions; a declared run refuses a dirty tree.
+- **CPU-h:** tune 0.3, pilot 7, primary 50 at R = 2,800 (71 at 4,000, 114 at 6,400), boundary
+  screen about 4 per band, top-up 0.1 to 2.3 per cell.
 
 ## Study (declaration from this rev; Opus design review before any run)
 

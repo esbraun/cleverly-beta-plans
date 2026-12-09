@@ -8,7 +8,7 @@ reason. Probes are in `probes/`; each runs from the cleverly-tmle clone in the c
 asymptotic checks unless stated. Laws: the shipped `make_longitudinal*` datasets and the five-node
 repeated-outcome law `probes/_law5.py` (truth by 4M-draw g-formula simulation).
 
-Findings review 1 ([findings-review-1.md](findings-review-1.md)) confirmed F1 and F2, added F3, and listed coverage gaps, which the rows below mark as pending until probe p08 closes them.
+Findings review 1 ([findings-review-1.md](findings-review-1.md)) confirmed F1 and F2, added F3, and listed coverage gaps; probe p08 (`p08_gaps.py`, `p08_followup.py`) closes them in the rows marked p08.
 
 ## C1 promise inventory
 
@@ -33,6 +33,14 @@ Findings review 1 ([findings-review-1.md](findings-review-1.md)) confirmed F1 an
 | `repeats`: each `LongitudinalRepeat` equals a `repeats=1` fit at its seed; median rule | pass (p03): exact |
 | repeated reduction: horizon h equals the truncated end-of-study fit; `horizons=` subset | pass (p03): exact |
 | bootstrap fast path equals the materialized refit | **X164-F1** (p01): exact by default and with `markov_order`; off by up to 0.056 under `ratio_trim`. **X164-F3** (review 1, q01 to q04): off by 0.035 under LTMLE `step_bound`, and the wrong BCa reads `supported`. Other options checked in q01 agree to rounding or refuse. Fix: cleverly-tmle #1093 |
+| invariances (p08): dotted names with spaces, nullable `Int64`, arm relabel, row permutation in sample, constant weights, size-one clusters | pass: exact (at most 6e-17; size-one clusters SE within 4e-18) |
+| invariances (p08): integer column names | **X164-F4** (minor): raw `TypeError` from `data.py:770` |
+| invariances (p08): outcome affine map `3 + 2.5 Y` | pass with an exact GLM mechanism (psi 9e-16, SE 1e-17). With the default L2-penalised `LogisticRegression` mechanism psi moves by up to 7e-4: the repeated outcome's earlier `Y` enters the mechanisms' history, and a penalised fit is not scale-invariant in its covariates. Learner behaviour, not the estimator |
+| invariances (p08): duplicated or pure-noise baseline covariate | reading: duplicate exact (0.0, with a `DataWarning`), noise column moves psi by 1.3e-3 (about 0.06 SE) |
+| path agreement (p08): `max_memory_bytes` | pass: 1e12 equals the default exactly; 1,000 raises `LongitudinalMemoryError` with the predicted peak; 0 a `DataError` |
+| Markov order on the SDR point estimate (p08) | pass: on the five-node law, orders 0 to 3 move later horizons by 0.020, 0.012, 0.005, 0.0035 (shrinking with the window) and leave horizon 1 exact; labels read `experimental`. On the three-node shipped data order 1 is exact, since the only node it drops (`L_1`) is empty there. The keyword lives on `LongitudinalData.with_markov_order`; `SDR(markov_order=)` is a `TypeError` naming the user guide |
+| witness: earlier `Y` in the later horizons' history (p08) | pass: permuting `Y1` moves horizon 3 from 0.176 to 0.188 |
+| witnesses: fold-average SDR, static-plan trim upper bound | n/a here: the fold-average plan exists only for tuned dynamic regimens (`regimen.py:_stitched_plan`), X165's scope; the static-plan upper-bound case needs a trim quantile inside the zero share (review 1: rare), recorded as untested |
 | nonzero witnesses | pass: p01's `ratio_trim` control and the shipped mutation controls (censoring factor dropped, correction scaled by 0.9, absorbing seed, plug-in regression) each move the estimate |
 
 ## C3 input edge cases
@@ -43,6 +51,11 @@ Findings review 1 ([findings-review-1.md](findings-review-1.md)) confirmed F1 an
 | no follower of a regimen at a node | pass (p04): `LongitudinalError` naming the regimen and node |
 | n below the fold count; one giant cluster | pass (p04): `DataError` |
 | weights scaled x10 | pass (p05): estimates and SEs move by at most 2e-15 |
+| edges (p08): constant `L2`, duplicated `L2`, a category on one row under cross-fitting, p > n (80 columns, n = 60), zero weights on 100 rows | pass: fit, with a `DataWarning` where a column is constant or duplicated, and `PositivityWarning` at p > n |
+| edges (p08): `pd.NA` on an observed node, negative weight, one weight 1e6 (Kish 1), a 1,000-level categorical | pass: `DataError` naming the column and the remedy |
+| edges (p08): constant `Y2`; constant final `Y3 = 1` | pass: levels exactly 0; `std_error` refuses with `CapabilityError` naming the constant node target |
+| edges (p08): 1% treated at node 1 | pass: fits with `PositivityWarning` and `SparseInfluenceWarning`; labels stay `supported` on G38 (labels are method-level; the warnings carry the data's support) |
+| `LongPanel(outcome=Repeated("Y"))` (p08) | pass: `DataError` saying `Repeated` takes one column per time and `outcome="Y"` is an end-of-study outcome |
 | continuous repeated outcome with different ranges per horizon | pass (p04): fits; no level left its horizon's range, so the per-horizon `ParameterSpaceWarning` had no witness here (W16 unit test covers it) |
 
 ## C4 errors and refusals
@@ -77,6 +90,7 @@ Findings review 1 ([findings-review-1.md](findings-review-1.md)) confirmed F1 an
 | item | verdict |
 | --- | --- |
 | argument names against `LTMLE` | pass (read): `SDR` takes `LTMLE`'s arguments and refuses only the fluctuation ones, each with a pointer to `LTMLE` |
+| global state (p08) | pass: an SDR and an LTMLE cross-fitted fit leave the NumPy and `random` global states, warning filters, `np.geterr`, sklearn config and print options unchanged |
 | result surface: `summary`, `to_frame`, `curve`, `contrast`, `ratio`, `plotting.curve`, `diagnostics.support`, `assess` | pass (p04) |
 | frame not mutated | pass (p03) |
 | global state (NumPy RNG, warning filters, rcParams, thread pools) | pending: p08 |
