@@ -1,0 +1,1 @@
+{"witness": "point", "priced_fits": 360, "unpriced_fits": 0, "point_core_s": 1997.9, "range_core_s": [664.1, 6010.0], "cores": 4, "wall_bound_s": [499.5, 1997.9], "cpu_s": 2222.4, "wall_s": 2233.4, "point_over_cpu": 0.899, "cpu_pass": true, "wall_pass": false}
