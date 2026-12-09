@@ -45,7 +45,7 @@ One dated entry per step, newest last.
 - 2026-12-06: fuzzer on point-cluster, point-weights, point-case-control; p10, p11; ladders done;
   tutorials re-executed.
 - 2026-12-07: D2 shards 1 and 2 ran and merged.
-- 2026-12-09: decision cards (a), (b), (c) posted to Eric.
 - 2026-12-07: coverage.md written (C1 to C7, T1; probe outputs rerun at 7fec4e78 in probes/out, p12
   to p15 added, support cross-check run on the fuzz output); minors filed as X151-F7 to F10, the
   text case-control outcome added to X147-F6.
+- 2026-12-09: decision cards (a), (b), (c) posted to Eric.
