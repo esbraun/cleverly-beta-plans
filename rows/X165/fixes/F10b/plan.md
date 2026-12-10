@@ -1,10 +1,38 @@
-# X165-F10b plan, rev 2: 2-fold under-coverage of StructuralNestedMean
+# X165-F10b plan, rev 3: 2-fold under-coverage of StructuralNestedMean
 
 Status: rev 2 after plan review 1 (plan-review-1.md: 0 blockers, 6 majors, 12 minors). Split from F10
 per the pilot gate (rows/X165/fixes/F10/pilot-gate-review.md); F10 sets K from the 1- and 10-fold
 arms only. Rev 1 (Opus high) recommended repeated 2-fold cross-fitting plus a few-fold refusal;
 rev 2 recommends the simpler complete fix (refuse single splits below 5 realized folds, measure
 5-fold properly) and puts repeats to Eric as option B (card), see "What changed from rev 1".
+
+## Rev 3: Eric chose B (card, 2026-12-10 17:52Z)
+
+Eric chose option B: refuse single splits below 5 realized folds AND add repeated cross-fitting so
+2- to 4-fold fits are valid with repeats. Section 4A and 4B both ship; section 5's B-only rows are
+gated. Concretely:
+
+- `repeats` keyword (default 1), median rule eq 3.14 via `median_estimates`; default S when the user
+  asks for repeats is their value; the refusal at 2 <= realized folds < 5 names
+  `repeats >= _MIN_REPEATS` (11, odd so one central draw; measured value) or n_folds >= 5.
+- Gated arms: glm_k5, spline_k5 (single split) and glm_k2_r11, spline_k2_r11 (repeated). G1 and G2
+  apply to each gated arm; the B conservative reading of section 5 applies to the r11 arms.
+- Descriptives on the r11 fits, from stored per-repeat estimate/SE/df (no extra fits): no-spread
+  rule (median s_r^2), mean rule (a'), between-split df. Deliberate-mutation witness (must fail G2 or
+  the conservative-width rule): spread computed with the draw-0 curve's variance only (equivalent to
+  an unfixed single split); a second witness, independent-splits variance median s_r^2/S, must read
+  an SE ratio far below 1 and fail G1. Claim wording: the repair is credited to aggregation plus eq
+  3.14 as reported; whether the spread term is needed is read from the no-spread descriptive.
+- Support key gains a few-fold/repeat axis: `G42.repeated` covers 2-fold with repeats >= 11 (measured);
+  repeated fits at 3-4 folds or 5+ folds fit (theory holds) but carry no support row until measured.
+- Training-fold failures inside repeats: capped redraw (3S attempts), recorded per draw; coverage also
+  reported conditional on no redraw (D3, recommended option, stated to Eric with this plan).
+- Df of a median estimate stays the central-curve df (D5); the between-split df is a descriptive.
+- Cost: ~110 CPU-h (A arms) + ~160 CPU-h (r11 arms at R=2,400, 11 fits per draw) = ~270 CPU-h total,
+  before the cloud smoke resets the rate. Two or three runners in parallel.
+- Implementation starts now on tmle `claude/x165-f10b`, branched from `claude/x165-f10` (c9da6c5a) so
+  it builds on the F10 floor; it merges after the F10 PR. The study runs after the F10 primary lands
+  (K10 known, module frozen).
 
 ## What changed from rev 1
 
