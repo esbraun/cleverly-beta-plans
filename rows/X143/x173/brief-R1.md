@@ -57,12 +57,12 @@ report; do not rerun.
 After each cell finishes, write the table and push:
 
 ```bash
-$PY -m harness table $SCRATCH > ../../rows/X173/scale/R1-table.md
+$PY -m harness table $SCRATCH > ../../rows/X143/x173/scale/R1-table.md
 git add ../../rows/X173/scale && git commit -m "X173 R1: <cell> table" && git push -u origin claude/x173-r1-runner
 ```
 
 Push at least hourly while a cell runs (commit the partial `R1-table.md` if the harness can render
-it, else a one-line note of the elapsed time in `rows/X173/scale/R1-notes.md`). Do not open a PR:
+it, else a one-line note of the elapsed time in `rows/X143/x173/scale/R1-notes.md`). Do not open a PR:
 the X173 thread folds the results into its plans PR.
 
 Records stay in scratch (HOWTO rules); only the table is committed.

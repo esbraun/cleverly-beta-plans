@@ -3,7 +3,7 @@
 Run-only. Model: Sonnet 5.5, medium effort. Six runners, numbered 1 to 6; each runner runs only its
 own row of the assignment table. Report back to the X173 thread ("Deliver audit row X173"). Do not
 change code, the law, cells, seeds, bands or thresholds; do not rerun a finished cell to change a
-result. The design is declared in `rows/X173/fixes/F6/plan.md` (reviewed twice by Opus).
+result. The design is declared in `rows/X143/x173/F6/plan.md` (reviewed twice by Opus).
 
 Scratch: `/tmp/x173-f6-<N>` (`<N>` = your runner number). Delete it once your results are pushed
 and your report is sent.
@@ -38,7 +38,7 @@ cd /home/user/cleverly-beta-plans && git fetch origin main && git checkout --det
 git checkout -b claude/x173-f6-run-$N
 PY=/home/user/cleverly-tmle/.venv/bin/python
 SCRATCH=/tmp/x173-f6-$N
-F6=/home/user/cleverly-beta-plans/rows/X173/fixes/F6
+F6=/home/user/cleverly-beta-plans/rows/X143/x173/F6
 mkdir -p $SCRATCH/out $F6/out
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 F6_OUT=$SCRATCH/out
 W=$(nproc --all)

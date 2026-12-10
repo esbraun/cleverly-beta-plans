@@ -48,14 +48,14 @@ after the build stage (the base fit's transient memory was already freed); its c
 - `reassignment`'s law is quadratic in the covariate count through the pairwise member, about
   `7.2 n k^2 / 2` bytes, and its spline member is a dense `7k`-column expansion (about 18 GB at
   1M x 355). At 1M x 500 both are far past any budget; X173-F5's fix bounds them
-  (`rows/X173/fixes/F5/plan.md`), and the R0 and R1 `reassignment` cells run after it.
+  (`rows/X143/x173/F5/plan.md`), and the R0 and R1 `reassignment` cells run after it.
 - Library overhead is 86% of the wall time at L0 for the fit and each refit, as X172 found; it
   belongs to the point TMLE rows (X147), not to the refutation.
 
 ## R1 (CatBoost, L1)
 
 Run 2026-12-09 under `rows/X143/x173/brief-R1.md` (runner branch `claude/x173-r1-runner`,
-commit `c3e2455`; table `rows/X173/scale/R1-table.md`), cleverly-tmle `828bb2c7`, CatBoost, binary
+commit `c3e2455`; table `rows/X143/x173/scale/R1-table.md`), cleverly-tmle `828bb2c7`, CatBoost, binary
 outcome, n = 100,000, p = 100, 20 draws, no record flagged `LOADED`. Cold calls only: each cold
 call took over 1,800 s, so the brief's warm repeats did not run.
 
@@ -77,7 +77,7 @@ Readings:
 ## `reassignment` after X173-F5 (R0 and R1)
 
 Run 2026-12-10 under `rows/X143/x173/brief-reassign.md` (runner branch
-`claude/x173-reassign-runner`, commit `8273746`; table `rows/X173/scale/reassign-table.md`, R0
+`claude/x173-reassign-runner`, commit `8273746`; table `rows/X143/x173/scale/reassign-table.md`, R0
 record `rows/X143/x173/records/R0-reassign-after-F5.json`), cleverly-tmle `0af2a366` (main with
 the F5 size bound), same data and route as above, 20 draws, no record flagged `LOADED`.
 
@@ -108,12 +108,12 @@ Readings:
 
 ## X173-F6 level study: false-fail rate of a correctly specified pipeline
 
-Run 2026-12-10 under [`rows/X173/fixes/F6/plan.md`](../X173/fixes/F6/plan.md) and its runner brief
+Run 2026-12-10 under [`rows/X143/x173/F6/plan.md`](../X173/fixes/F6/plan.md) and its runner brief
 (six runners, branches `claude/x173-f6-run-1..6`, commits f8792a5, c43d6b3, 196a0fc6, ed54d02,
-6ef2260, 09edb95, merged here with their outputs in `rows/X173/fixes/F6/out/`), cleverly-tmle
+6ef2260, 09edb95, merged here with their outputs in `rows/X143/x173/F6/out/`), cleverly-tmle
 `0af2a366`, scikit-learn 1.9.1. 3,200 runs per primary cell, each a fresh data set, fit and
 `refute()` at 400 draws on the default bands; 40 designs x 20 seeds per nested cell. The combined
-`f6_analyze.py` output over all 13 cells is `rows/X173/fixes/F6/out/analysis.md` (summary
+`f6_analyze.py` output over all 13 cells is `rows/X143/x173/F6/out/analysis.md` (summary
 `f6_summary.json`). No run errored and every run read at L2. The A0 spare stream was not run (the
 brief makes it conditional on A0 missing its band, and A0 met it).
 

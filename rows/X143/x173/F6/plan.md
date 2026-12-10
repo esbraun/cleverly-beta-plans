@@ -5,7 +5,7 @@ Written against tmle main `0af2a366` (cleverly-tmle #1121 merged). Status: revis
 Opus-medium study design review (verdict "not ready", findings 1-12, answered in section 7) and its
 confirmation review (verdict "ready after fixes", findings C1-C9, answered in section 7). Scripts: [`f6_level.py`](f6_level.py) (runs),
 [`f6_analyze.py`](f6_analyze.py) (readouts), [`_law.py`](_law.py) (a copy of
-`rows/X173/probes/_law.py` with a binary `intercept` argument, default -0.2 as in the probes).
+the X173 probes' `_law.py` (removed at row close) with a binary `intercept` argument, default -0.2 as in the probes).
 
 ## 1. Problem
 
@@ -216,7 +216,7 @@ No band, threshold or the 400-draw minimum changes in any branch without a furth
 
 ## 6. Outputs and registration
 
-Runs append to `rows/X173/fixes/F6/out/f6_<cell>.jsonl` (primary), `f6_<cell>_nested.jsonl` and
+Runs append to `rows/X143/x173/F6/out/f6_<cell>.jsonl` (primary), `f6_<cell>_nested.jsonl` and
 `f6_A0_sim_gauss_spare.jsonl` on the runner branch (gzip on commit, `git add -f`), with hourly
 checkpoint pushes. Each runner reports the `f6_analyze.py` output once. The row thread interprets
 per section 5, registers the table in `rows/X143/audit-evidence-X173.md` and edits
