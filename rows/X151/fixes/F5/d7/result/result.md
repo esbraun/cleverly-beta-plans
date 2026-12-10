@@ -34,7 +34,7 @@ Eric for acceptance with F15-F17. Reported cells: IS_S0.03_3 ATT 0.9451, iid_equ
 
 - cleverly-tmle: `ATT_ARM_FLOOR` = 24.0 with the D7 key in its comment, the arm-leverage pin and
   witnesses moved under 24, `inference.md` and roadmap F44 name the selection. Commit 48a5b8ae63,
-  [att-floor-24.patch](att-floor-24.patch). It targets 0.2.12: 0.2.11 keeps the provisional 40,
+  patches in [../registered/repin/](../registered/repin/). It targets 0.2.12: 0.2.11 keeps the provisional 40,
   because the 0.2.11 regeneration runs at 9029c60e and its records carry labels at 40.
 - Next: re-pin the registered `sparse-arm-support` study at that commit, adding `ATT_ARM_FLOOR` to
   its pins and an ATT pooled reading at 0.945, then its Opus design review, then its runners.
