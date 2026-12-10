@@ -384,10 +384,13 @@ on every `ranking.diagnostics` read.
   The count does not depend on the number of operations. A DR-TMLE fit with a companion counts
   once per rebuild (its companion is rebuilt with it).
 - **The cost at R0** (rebuild 0.10 to 0.20 s, `p25`). `R0-rank100`: `validate()` makes at most
-  m + 2m = 300 rebuilds, 30 to 60 s; `assess()` makes at most 2m + 6m = 800, 80 to 160 s; the
-  line is max(60 s, 0.5 x 842 s) = 421 s. `R0-rank20`: `assess()` makes at most 160 rebuilds
-  of a 0.30 GB design, 15 to 25 s; the line is max(60 s, 0.5 x 125 s) = 62 s. The operations'
-  own work adds to these figures, as it does at the pin.
+  m + 2m = 300 rebuilds, 30 to 60 s; `assess()` makes at most 2m + 6m = 800, 80 to 160 s.
+  `R0-rank20`: `assess()` makes at most 160 rebuilds of a 0.30 GB design, 15 to 25 s. These
+  figures are the composer overhead: the rebuilds and the one-candidate-at-a-time visiting. The
+  operations' own work (validation, diagnostics, sensitivity searches) is the same with or
+  without kept fits and adds to the report wall, as it does at the pin, so the line bounds the
+  overhead, not the whole report wall (restated 2026-12-10, see "Rerun cells that confirm the
+  fix").
 - **Rule for the implementer:** no attribute of a composer, no record and no cached report may
   hold a rebuilt `TMLEResult` or a design. Tests 2 and 4 enforce it. A per-candidate report that
   a combined report holds (`CandidateReports`) must keep only what it reads. The implementer
@@ -584,15 +587,24 @@ Add a route option `report: "validate" | "assess"` to `x160_routes.py:rank`, whi
 `ranking.validate()` or `ranking.assess()` in the report stage, and record the report-stage
 wall time and peak.
 
+**Standalone wall** (added 2026-12-10). The report wall includes each operation's own work,
+which kept fits do not change. To separate it, the route's `measure` stage rebuilds the
+candidates at positions 0, m/4, m/2, 3m/4 and m - 1 and times `fit.validate()` (or
+`fit.assess(include_refits=False)`) on each one alone; the mean of the five is the standalone
+wall. Composer overhead = report wall - m x standalone wall. The route also counts the designs
+built in the report stage (`report_design_builds`), and the harness records the RSS at the start
+of the report stage (`report_start_rss`, the fit's retained level). The report wall is still shown
+against the old line `report wall < max(60 s, 0.5 x fit wall)` as information only.
+
 | cell | before (pin) | expected after | confirms |
 | --- | --- | --- | --- |
 | `R0-rank100` (default) | memory_budget stop at 13.98 GB | completes; peak 2.7 to 3.3 GB RSS; judged by the section 4 lines: at most 3 GB and at most 8 designs (2.78 GB) above the data; `to_frame` bytes equal to `R0-rank100-nokeep`'s | the blocker is gone |
 | `R0-rank20` (default) | 6.57 GB, 20.9 designs | about 1.6 to 1.9 GB (frame 0.70 + store 0.30 + live design and transient 0.27 + 20 x about 11 MB + 0.1) | the 20-candidate major is gone |
 | `R0-rank100-nokeep` | 1.34 GB, 842 s | about 1.7 GB; fit wall down by about 100 to 130 s | no regression of the opt-out |
 | `R0-rank20-nokeep` | 0.97 GB | about 1.25 GB | same |
-| `R0-rank20-validate` (new) | not run | report wall < max(60 s, 0.5 x fit wall); report-stage peak at most the fit's retained level + 2 designs | the composers visit one candidate at a time |
-| `R0-rank100-validate` (new) | not run | report wall < max(60 s, 0.5 x fit wall), expected 30 to 60 s plus the operations' own work; peak as above | same, at m = 100 |
-| `R0-rank100-assess` (new, `include_refits=False`) | not run | report wall < max(60 s, 0.5 x fit wall), expected 80 to 160 s plus the operations' own work; peak as above | the 6m bound holds at R0 |
+| `R0-rank20-validate` (new) | 96.7 s report wall vs old line 84.6 s; peak 1.33 GB (on #1114) | composer overhead < max(60 s, 0.5 x fit wall), where composer overhead = report wall - m x standalone wall; at most 3m design builds in the report stage (m records + 2m visits); report-stage peak at most the fit's retained level + 2 designs | the composers visit one candidate at a time |
+| `R0-rank100-validate` (new) | 530 s vs old line 564 s; peak 2.64 GB (on #1114) | composer overhead < max(60 s, 0.5 x fit wall), expected 30 to 60 s; at most 3m design builds; peak as above | same, at m = 100 |
+| `R0-rank100-assess` (new, `include_refits=False`) | 624 s vs old line 587 s; peak 5.61 GB vs about 3.40 GB (on #1114) | composer overhead < max(60 s, 0.5 x fit wall), expected 80 to 160 s; at most 8m design builds (2m records + 6m visits); peak as above | the 6m bound holds at R0 |
 | `R1-rank20` (default) | not yet run | peak above data at most 3 GB; estimates equal to `R1-rank20-nokeep` | the same at R1 (CatBoost) |
 | `R1-rank100` (new: `R1-rank100-nokeep` with `keep_fits` left at the default) | not run | completes under 12 GB; above data at most 3 GB | the row's many-candidates focus at R1 |
 
@@ -659,4 +671,32 @@ not `_combined_item` at `:6357`.
 
 Left open: Eric's decision (A, B or C). The rebuild cost per access (0.10 to 0.20 s at R0) is
 measured on a synthetic gather (`p25`), not inside a run. The report-stage cells measure it in
-place, and the zero-stride gate fallback stays in reserve if `R0-rank100-assess` misses its line.
+place, through the standalone wall and the design-build count, and the zero-stride gate fallback
+stays in reserve if `R0-rank100-assess` misses its composer-overhead line.
+
+## Rev 3 (2026-12-10): first reruns and the restated report line
+
+The first confirmation reruns on #1114 (plans #1535, `records/F2-table.md`) passed every memory
+and completion line except two report-stage rows, and failed the old report-wall line twice:
+
+- `R0-rank20-validate`: report wall 96.7 s against max(60 s, 0.5 x 169.2 s) = 84.6 s. FAIL as
+  recorded.
+- `R0-rank100-assess`: report wall 624 s against 0.5 x 1,173 s = 587 s, FAIL as recorded; and
+  report-stage peak 5.61 GB against the fit's retained level (2.83 GB) + 2 designs, about
+  3.40 GB, FAIL as recorded.
+- `R0-rank100-validate` passed (530 s against 564 s; peak 2.64 GB).
+
+The peak was a real defect: freeing each rebuilt design (at most 32 MB each, so mmapped) raised
+glibc's mmap threshold, later arrays came from the heap, and the retained reports pinned the
+freed pages. Two reference cycles (scipy's `brentq` wrapper in `_robustness_values` and
+`tipping_gamma`'s recursive `refine`) also kept a fit alive until the cycle collector ran.
+cleverly-tmle #1127 fixes both (trims the heap after each visit, collects a cycle-held fit
+first, and passes the fit to `brentq` by argument). A probe on #1127 gives `R0-rank20-assess` a
+report peak of 1.29 GB (2.19 GB before) and report wall 102 s (120 s before).
+
+The wall rows failed for a different reason: the old line compares the whole report wall,
+including each operation's own work, with half the fit wall, and the operations' own work is the
+same with or without kept fits. Review 3 (Opus, 2026-12-10) restated the three report rows as
+composer overhead with design-build counts, keeping the memory line. This restatement was made
+after the results above were seen; those FAIL rows stay recorded as they are, and the rerun on
+#1127 is judged on the restated rows, with the old wall line shown as information.

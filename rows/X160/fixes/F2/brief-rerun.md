@@ -4,8 +4,47 @@ Run-only. Do not change code, specs, thresholds, seeds or the routes, and do not
 cell to change its number. Report once, at the end or on a failure you cannot recover from, to
 the thread "Work through unclaimed audit rows" (X160).
 
-Status: ready. cleverly-tmle #1114 merged 2026-12-10 as 12dddda8; PIN is filled in below. The cells and their expected values are the table in
-[plan.md](plan.md) "Rerun cells that confirm the fix", which went through review 1.
+## Pass 2 (current): report-stage cells on the heap fix
+
+Status: waiting on cleverly-tmle #1127 (heap release after each candidate). PIN2 is filled in
+when #1127 merges. Pass 1 (below) is done: its records are in
+`rows/X160/probes/scale/records/F2-*` (plans #1535); do not rerun it. Pass 2 reruns three cells,
+judged by the restated rows in [plan.md](plan.md) "Rerun cells that confirm the fix" (Rev 3).
+
+```bash
+PIN2=<filled in at #1127 merge>
+cd /home/user/cleverly-tmle && git fetch origin main && git checkout $PIN2
+uv venv --python 3.13 && uv sync --locked --extra dev && uv pip install psutil
+PY=/home/user/cleverly-tmle/.venv/bin/python
+cd /home/user/cleverly-beta-plans && git fetch origin main && git checkout -B claude/x160-f2-reruns-2 origin/main
+cd external-review/library-audit-2026-12-06
+SCRATCH=/tmp/audit-X160-F2b && mkdir -p $SCRATCH
+cat > $SCRATCH/run.sh <<'EOS'
+for c in R0-rank20-validate R0-rank100-validate R0-rank100-assess; do
+  $PY -m harness cell ../../rows/X160/probes/scale/$c.json --out $SCRATCH/$c
+done
+touch $SCRATCH/DONE
+EOS
+PY=$PY SCRATCH=$SCRATCH nohup bash $SCRATCH/run.sh > $SCRATCH/run.log 2>&1 &
+echo $! > $SCRATCH/pid
+```
+
+About 1 h in all (10, 25 and 25 min). Each record now also holds `report_start_rss` and
+`measured` (design-build count and the five standalone walls); the route adds a `measure` stage
+after the report stage. Keep the session alive and checkpoint exactly as in pass 1 below (same
+`tools/wait_run.py` call; the checkpoint copies each finished cell's `record.json` and
+`spec.json` to `rows/X160/probes/scale/records/F2b-<cell>/` on `claude/x160-f2-reruns-2`, then
+commits and pushes). A restart reruns the same commands; finished cells are skipped. At the end
+run `$PY ../../rows/X160/probes/scale/table.py $SCRATCH > ../../rows/X160/probes/scale/records/F2b-table.md`,
+commit, push, open a plans PR "X160-F2 rerun cells, pass 2", report to the X160 thread with each
+cell's status, `stages.report`, `stage_peaks.report`, `report_start_rss` and `measured`, then
+delete `$SCRATCH`.
+
+## Pass 1 (done 2026-12-10, plans #1535)
+
+cleverly-tmle #1114 merged 2026-12-10 as 12dddda8; PIN is filled in below. The cells and their
+expected values are the table in [plan.md](plan.md) "Rerun cells that confirm the fix", which
+went through review 1.
 
 ## What runs
 
