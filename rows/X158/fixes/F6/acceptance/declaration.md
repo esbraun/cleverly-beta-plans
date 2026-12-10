@@ -1,13 +1,14 @@
 # X158-F6 acceptance study: declaration
 
-Declared 2026-12-10, before any declared run. Plan: `../plan.md` Rev 4, "Acceptance study" and
+Declared 2026-12-10, before any declared run. Plan: `../plan.md` Rev 5 (Rev 4 plus the review changes in its "Rev 5 changes"), "Acceptance study" and
 "Floor reading". This study decides the provisional node-Kish floor 60 for the fixed dose-curve
 TMLE (part A, weighted fluctuation with the curve SE from the initial-`Q` residual; part B, the
 node-Kish `supported` label at floor 60).
 
 ## What runs
 
-- **Code:** cleverly-tmle branch `claude/project-thread-gkxxdp` at `dd485959` (`law.PINNED_COMMIT`).
+- **Code:** cleverly-tmle pinned run branch `claude/x158-f6-run` at `dd485959` (`law.PINNED_COMMIT`); the
+  same commit is on `claude/project-thread-gkxxdp`, which moves on.
   The driver records the commit, the dirty state and the module hashes in each chunk's provenance.
 - **Files:** `law.py` (laws, learners, cells, seeds), `truths.py` (true curve values, population
   node Kish, true densities), `driver.py` (fits, records, validity checks, smoke), `read.py`
@@ -91,13 +92,17 @@ counts as a refusal.
    and bisection (`brentq`; closed form if linear), the plug-in is `P_n omega int w Q_eps`, the
    curve `omega (H (y - Q0) - c + int w Q_eps - psi)` with `c` the weighted mean residual at the
    clipped initial regression, the SE `sqrt(var(IC, ddof = 1) / n)` times the outcome range. It
-   must reproduce the library's estimate to 1e-6 absolute (the library's Newton steps stop at a
-   mean score of 1e-10, which leaves psi uncertain at about 1e-8) and its SE to a relative 1e-8,
+   must reproduce the library's estimate to 1e-5 absolute and its SE to a relative 1e-7 (the
+   library's Newton steps stop at a mean score of max(1e-10, 1e-6 x score SE), so psi differs by
+   up to 2.3e-7 at node Kish 4.5 in the re-check; the smallest control moves are 2.2e-5 on psi
+   and 1.6e-6 relative on the SE, so both controls still break),
    on every pair of every fit. Smoke controls, each of which must break its check on every pair:
    the score without `1/g` (psi), the curve's residual at the targeted regression (SE), the node
    Kish without `w(a_k)`, and on the strata cell the node Kish with n in place of the stratum's
    rows.
-2. **Interval identity.** `lo, hi = psi -+ z se` on every pair to 1e-9 (read.py).
+2. **Interval identity.** `lo, hi = psi -+ z se` on every pair to 1e-9 (read.py). A pair with a
+   missing or non-finite interval counts as a miss in every coverage reading (neither a lower nor
+   an upper miss).
 3. **Oracle density check.** On near-oracle cells the median over fits of the per-fit statistic
    (A1: weighted median of `|g_hat / g - 1|`) is below 10%, and so is the median of the worst
    weighted node (design review finding 8: at each used node carrying at least 1% of the clever
@@ -139,7 +144,8 @@ clauses, both required:
   true 0.93 in every band fails this clause with probability at most 0.05. A band with MCSE above
   0.01, a cell with refusals above 1%, or a cell with no fits at or above F (design review
   finding 7) is inconclusive and blocks.
-- **Pooled.** Every fit at or above F over all read cells, with its MCSE clustered by seed (the
+- **Pooled.** Every fit with node Kish in [F, 2F) over all read cells (re-check finding 4: the
+  bands from 2F up cover well and would hide a shortfall just above the floor), with its MCSE clustered by seed (the
   cells that share seeds are paired, so a seed is one cluster), fails when `est + MCSE < 0.93`.
 
 [30, 45) and [45, 60) are readings only, as are the supported-only bands.
@@ -162,8 +168,8 @@ differences of alarm-a-lin and alarm-mis-2000 against alarm-a-2000.
 
 - **G1 screen.** At m supported fits the screen flags a pair when coverage is below
   `0.92 - 2 sqrt(0.92 x 0.08 / m)`: 0.910 at m = 3,000, 0.903 at m = 1,000. A pair whose true
-  coverage is 0.93 is flagged with probability under 0.001 at m = 1,000 (about 0.03 over 38
-  pairs); a pair at true 0.90 is flagged with probability about 0.97 at m = 3,000.
+  coverage is 0.93 is flagged with probability under 0.001 at m = 1,000 (about 0.07 over the
+  about 170 pairs read); a pair at true 0.90 is flagged with probability about 0.97 at m = 3,000.
 - **Per band.** Each band at or above 60 holds at least one pair by population node Kish, so
   about 6,000 records before spread; the MCSE at 0.93 is about 0.0033 for one pair and smaller
   when pairs pool (larger when a replicate's pairs move together, which the clustered MCSE
@@ -172,10 +178,11 @@ differences of alarm-a-lin and alarm-mis-2000 against alarm-a-2000.
 - **Joint pass probability** (bands treated as independent, typical MCSE 0.004, pooled MCSE
   about 0.0015). True coverage 0.93 in every band: per-band clause at least 0.95, pooled 0.84,
   joint about 0.80. True 0.935 everywhere: per-band about 1.00, pooled about 1.00. A uniform
-  shortfall to 0.925 fails the pooled clause with probability about 0.95; one band at 0.90 with
-  MCSE 0.004 fails the per-band clause with probability about 0.98 (threshold 0.918).
+  shortfall to 0.925 fails with probability about 0.99; one band at 0.90 with MCSE 0.004 fails
+  the per-band clause with probability about 1.0 (threshold 0.918). These figures are the
+  re-check's; the earlier draft's were conservative.
 
-## Smoke (passed, 146 s, `smoke/`)
+## Smoke (passed, 139 s, `smoke/`; re-run after the re-check fixes, same numbers)
 
 `python driver.py --smoke --out <dir>` at `dd485959`, 2 fits per cell:
 

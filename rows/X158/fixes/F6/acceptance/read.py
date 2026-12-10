@@ -53,8 +53,8 @@ C_INTERIOR = ("alarm-a-2000", 0.8, 2.5)
 READING_ONLY = ("alarm-a-lin",)
 #: The family-wise false-fail rate the per-band clause allows at a true 0.93 in every band.
 BAND_ALPHA = 0.05
-IND_PSI_TOL = 1e-6
-IND_TOL = 1e-8
+IND_PSI_TOL = 1e-5
+IND_TOL = 1e-7
 
 
 # ------------------------------------------------------------------------------ load
@@ -307,6 +307,11 @@ def band_arrays(cd: CellData, supported_only: bool = False) -> dict[str, np.ndar
         rep.append(i)
         k.append(q["kish"])
         T, lo, hi = q["T"], q["lo"], q["hi"]
+        if lo is None or hi is None or not (np.isfinite(lo) and np.isfinite(hi)):
+            ct.append(False)  # a missing interval is a miss, on neither side
+            bl.append(False)
+            ab.append(False)
+            continue
         ct.append(bool(lo <= T <= hi))
         bl.append(bool(hi < T))
         ab.append(bool(lo > T))
@@ -357,8 +362,10 @@ def band_rule(data: dict[str, CellData], F: float, label: str) -> tuple[str, lis
     above 0.01, refusals above 1% or a cell with no fits at or above ``F`` are inconclusive; a
     band fails when coverage + z_B MCSE < 0.93, with z_B the one-sided Bonferroni quantile at
     ``BAND_ALPHA`` over the B bands read, so a true 0.93 in every band fails the clause with
-    probability at most 5%.  Pooled: every fit at or above ``F`` in every read cell, clustered by
-    seed (paired cells share seeds), fails when coverage + MCSE < 0.93.
+    probability at most 5%.  Pooled: every fit with node Kish in [F, 2F) in every read cell,
+    clustered by seed (paired cells share seeds), fails when coverage + MCSE < 0.93.  The upper
+    end keeps the well-covered high-Kish fits from diluting a shortfall near the floor
+    (re-check finding 4).
     """
     print(f"\nBand rule at F = {F:g} ({label}): cell | band: fits, coverage (MCSE), miss below"
           " / above")
@@ -370,8 +377,8 @@ def band_rule(data: dict[str, CellData], F: float, label: str) -> tuple[str, lis
             continue
         arr = band_arrays(cd)
         seeds = np.array([r["seed"] for r in cd.fits], dtype=int)
-        above_f = arr["kish"] >= F
-        for sd, c in zip(seeds[arr["rep"][above_f]], arr["ct"][above_f]):
+        near_f = (arr["kish"] >= F) & (arr["kish"] < 2 * F)
+        for sd, c in zip(seeds[arr["rep"][near_f]], arr["ct"][near_f]):
             pm[sd] = pm.get(sd, 0.0) + 1.0
             pc[sd] = pc.get(sd, 0.0) + float(c)
         bands = merged_bands(arr, F)
@@ -394,10 +401,10 @@ def band_rule(data: dict[str, CellData], F: float, label: str) -> tuple[str, lis
             bad.append(f"{name} {band_name(lo, hi)} {fmt(s['est'], s['se'])} fails")
     keys = sorted(pm)
     est, se = clustered(np.array([pc[k] for k in keys]), np.array([pm[k] for k in keys]))
-    print(f"  per-band clause: {len(read)} bands, z_B = {zb:.2f}; pooled at or above F: "
+    print(f"  per-band clause: {len(read)} bands, z_B = {zb:.2f}; pooled in [F, 2F): "
           f"{int(sum(pm.values()))} fits over {len(keys)} seeds, coverage {fmt(est, se, 4)}")
     if not keys:
-        bad.append("pooled inconclusive (no fits at or above F)")
+        bad.append("pooled inconclusive (no fits in [F, 2F))")
     elif est + se < TARGET:
         bad.append(f"pooled {fmt(est, se, 4)} fails")
     if not bad:

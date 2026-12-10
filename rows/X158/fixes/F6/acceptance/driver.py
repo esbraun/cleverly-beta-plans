@@ -77,11 +77,13 @@ from tests.studies.dose_response import hazard_learner  # noqa: E402
 VALIDITY_TOL = 1e-10
 KISH_TOL = 1e-9
 Q_TOL = 1e-9
-#: The independent reimplementation against the library: psi absolute (the library's Newton
-#: steps stop at a mean score of 1e-10, which leaves epsilon, and so psi, uncertain at about
-#: 1e-8; the controls move psi by 1e-3 or more), and the SE relative.
-IND_PSI_TOL = 1e-6
-IND_TOL = 1e-8
+#: The independent reimplementation against the library: psi absolute and the SE relative.
+#: The library's Newton steps stop at a mean score of max(1e-10, 1e-6 x score SE), so the psi
+#: difference grows as node Kish falls (re-check: 2.3e-7 at Kish 4.5 over 5,600 off-stream
+#: pairs, SE 1.5e-9).  The tolerances sit well above that rounding and below every control's
+#: smallest move in the smoke (score without 1/g 2.2e-5, targeted residual 1.6e-6 relative).
+IND_PSI_TOL = 1e-5
+IND_TOL = 1e-7
 DENSITY_BOUND = 0.10
 PER_DRAW_BOUND = 0.1
 DENSITY_EVERY = 20

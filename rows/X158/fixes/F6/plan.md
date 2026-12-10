@@ -322,7 +322,8 @@ evidence; its reading lists coverage at its node-Kish 60 to 75 pairs explicitly.
 - G1 is a screen, not a gate: a finding when coverage + 2 SE < 0.92 on supported fits at any
   node-Kish share; 0.92 to 0.93 is reported and does not block. The band rule decides the floor.
 - Band rule: per band, fail when est + z_B MCSE < 0.93 with Bonferroni z_B over all bands read;
-  plus a pooled clause over all fits at or above the floor, clustered by seed. MCSE above 0.01,
+  plus a pooled clause over fits with node Kish in [F, 2F), clustered by seed (so the well-covered
+  bands far above the floor cannot hide a shortfall near it). MCSE above 0.01,
   refusals, or a cell with no bands read is inconclusive.
 - alarm-a-lin (linear fluctuation) is reading-only: it is never labelled `supported`, so it enters
   neither G1 nor the band rule.

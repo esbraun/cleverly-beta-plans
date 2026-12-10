@@ -424,17 +424,17 @@
   {
    "check": "timing (reading)",
    "ok": true,
-   "detail": "alarm-a-2000 4.8 s, alarm-a-4000 10.8 s, contrast 6.1 s, strata 22.9 s, dial 1.4 s, alarm-a-1000 1.7 s, alarm-mis-2000 4.1 s, alarm-b 4.7 s, alarm-a-lin 1.7 s, twin 5.0 s"
+   "detail": "alarm-a-2000 4.2 s, alarm-a-4000 9.5 s, contrast 5.9 s, strata 20.9 s, dial 1.4 s, alarm-a-1000 1.9 s, alarm-mis-2000 4.8 s, alarm-b 4.7 s, alarm-a-lin 1.7 s, twin 4.8 s"
   }
  ],
- "seconds": 146.15029191970825,
- "finished": 1796917250.0129879,
+ "seconds": 138.84896659851074,
+ "finished": 1796918445.4946122,
  "cleverly_commit": "dd485959139d3e001104aa11ccadea9274032db8",
  "cleverly": "0.2.10",
  "numpy": "2.5.4",
  "scipy": "1.18.1",
  "sklearn": "1.9.1",
  "python": "3.13.14",
- "code_sha256": "edb8c773231e9f294a4e03eebaf34ff66bb42baabfe4ee3ec7ade175bf7f3f1e",
+ "code_sha256": "50a132099845ac4e4ceea44940108648c6a796ab79ebad3c3637851f91434ec9",
  "host": "vm"
 }

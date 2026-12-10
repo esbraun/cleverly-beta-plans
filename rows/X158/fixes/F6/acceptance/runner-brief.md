@@ -23,8 +23,8 @@ Scratch: `$HOME/f6acc` (driver output, smoke, logs, pid and done files), `$HOME/
   refuses any other `HEAD` or a dirty `src/` or `tests/studies/`. Never commit into this checkout.
   It must be at `/home/user/cleverly-tmle` (the driver's `law.TMLE_ROOT`).
 - cleverly-beta-plans `9f35257` or later on `claude/project-thread-gkxxdp` (the acceptance
-  folder). Do not edit `driver.py`, `law.py`, `truths.py` or `read.py`: their hash is recorded
-  in every record.
+  folder). Do not edit any file in it: `driver.py`, `law.py` and `truths.py` are hashed
+  into every record, and `read.py` holds the rules that read them.
 
 ## Setup (shard K = 1, 2, 3 or 4, given by the coordinator)
 
