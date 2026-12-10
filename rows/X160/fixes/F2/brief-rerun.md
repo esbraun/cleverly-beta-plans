@@ -4,8 +4,7 @@ Run-only. Do not change code, specs, thresholds, seeds or the routes, and do not
 cell to change its number. Report once, at the end or on a failure you cannot recover from, to
 the thread "Work through unclaimed audit rows" (X160).
 
-Status: waits for cleverly-tmle #1114 to merge. The X160 thread fills in PIN below and then asks
-the coordinator for a runner. The cells and their expected values are the table in
+Status: ready. cleverly-tmle #1114 merged 2026-12-10 as 12dddda8; PIN is filled in below. The cells and their expected values are the table in
 [plan.md](plan.md) "Rerun cells that confirm the fix", which went through review 1.
 
 ## What runs
@@ -34,7 +33,7 @@ Scratch: `/tmp/audit-X160-F2` (generated data and outputs; deleted at the end, n
 ## Setup
 
 ```bash
-PIN=<filled in by the X160 thread: the #1114 squash commit on cleverly-tmle main>
+PIN=12dddda843cc2f343f8856e4d75460b2bcd26bf8
 cd /home/user/cleverly-tmle && git fetch origin main && git checkout $PIN
 uv venv --python 3.13 && uv sync --locked --extra dev && uv pip install catboost psutil
 PY=/home/user/cleverly-tmle/.venv/bin/python
