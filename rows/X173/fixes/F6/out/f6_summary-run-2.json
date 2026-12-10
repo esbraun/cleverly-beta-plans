@@ -1,0 +1,173 @@
+{
+ "z_primary": 2.8652602385321333,
+ "q_nested": 0.0020833333333333333,
+ "primary": [
+  {
+   "cell": "K1_sim_binary_flat",
+   "runs": 3200,
+   "errors": 0,
+   "error_examples": [],
+   "not_l2": 0,
+   "fail": 209,
+   "rate": 0.0653125,
+   "wilson": [
+    0.053876774323521365,
+    0.07897293125456564
+   ],
+   "z": 2.8652602385321333,
+   "branch": "holds",
+   "fail_bias_low": 49,
+   "fail_bias_high": 64,
+   "fail_se_ratio_low": 19,
+   "fail_se_ratio_high": 80,
+   "fail_coverage_low": 1,
+   "fail_coverage_high": 2,
+   "log_ratio_mean": -0.0008345298966633751,
+   "log_ratio_ci": [
+    -0.0026508595109189584,
+    0.0009817997175922079
+   ],
+   "log_ratio_halfwidth": 0.001816329614255583,
+   "var_total": 0.0012859117361461196,
+   "var_delta": 0.0012454148400451238,
+   "z_var": 1.0512260411251249,
+   "max_abs_diff_recorded": 2.220446049250313e-16,
+   "log_ratio_se": 0.0006339143613656834
+  },
+  {
+   "cell": "H1_sim_bounded_cf_flat",
+   "runs": 3200,
+   "errors": 0,
+   "error_examples": [],
+   "not_l2": 0,
+   "fail": 258,
+   "rate": 0.080625,
+   "wilson": [
+    0.06788388497231655,
+    0.09551245211308444
+   ],
+   "z": 2.8652602385321333,
+   "branch": "holds",
+   "fail_bias_low": 63,
+   "fail_bias_high": 70,
+   "fail_se_ratio_low": 9,
+   "fail_se_ratio_high": 122,
+   "fail_coverage_low": 4,
+   "fail_coverage_high": 6,
+   "log_ratio_mean": 0.006756633373411569,
+   "log_ratio_ci": [
+    0.004943490400206597,
+    0.00856977634661654
+   ],
+   "log_ratio_halfwidth": 0.0018131429732049715,
+   "var_total": 0.0012814035846791933,
+   "var_delta": 0.0012442160612250609,
+   "z_var": 1.0447321696553424,
+   "max_abs_diff_recorded": 2.220446049250313e-16,
+   "log_ratio_se": 0.0006328021967504916
+  }
+ ],
+ "nested": [
+  {
+   "cell": "K1_sim_binary_flat",
+   "designs": 40,
+   "errors": 0,
+   "error_examples": [],
+   "not_l2": 0,
+   "fail": 51,
+   "rate": 0.06375,
+   "max_abs_diff_recorded": 0.0,
+   "calibration": 0.9593542581550755,
+   "calibration_ci": [
+    0.824314733814609,
+    1.0932783303443683
+   ],
+   "between": 1.5634443485530925e-05,
+   "between_ci": [
+    -3.3821118097438716e-05,
+    8.095828300502268e-05
+   ],
+   "sd_between": 0.003954041411711684,
+   "between_upper": 8.095828300502268e-05,
+   "inject_between": {
+    "calibration": 0.9593542581550755,
+    "calibration_ci": [
+     0.8243147338146088,
+     1.093278330344368
+    ],
+    "between": 0.00028972649499356455,
+    "between_ci": [
+     0.00011854952680391774,
+     0.0004457768803516663
+    ],
+    "sd_between": 0.0170213540881319,
+    "pass": true
+   },
+   "inject_narrow": {
+    "calibration": 1.3705060830786795,
+    "calibration_ci": [
+     1.1775924768780126,
+     1.5618261862062404
+    ],
+    "between": 1.5634443485530925e-05,
+    "between_ci": [
+     -3.3821118097438716e-05,
+     8.095828300502268e-05
+    ],
+    "sd_between": 0.003954041411711684,
+    "pass": true
+   }
+  },
+  {
+   "cell": "H1_sim_bounded_cf_flat",
+   "designs": 40,
+   "errors": 0,
+   "error_examples": [],
+   "not_l2": 0,
+   "fail": 74,
+   "rate": 0.0925,
+   "max_abs_diff_recorded": 0.0,
+   "calibration": 0.9081616710933786,
+   "calibration_ci": [
+    0.803889808888131,
+    1.0429913679598308
+   ],
+   "between": 1.2190559936302406e-07,
+   "between_ci": [
+    -3.012195913865778e-05,
+    3.4859725854651205e-05
+   ],
+   "sd_between": 0.0003491498236617399,
+   "between_upper": 3.4859725854651205e-05,
+   "inject_between": {
+    "calibration": 0.9081616710933786,
+    "calibration_ci": [
+     0.803889808888131,
+     1.0429913679598308
+    ],
+    "between": 0.00025780182682820404,
+    "between_ci": [
+     7.936131968539456e-05,
+     0.00046735698005098496
+    ],
+    "sd_between": 0.01605620835777252,
+    "pass": true
+   },
+   "inject_narrow": {
+    "calibration": 1.2973738158476842,
+    "calibration_ci": [
+     1.1484140126973301,
+     1.4899876685140445
+    ],
+    "between": 1.2190559936302406e-07,
+    "between_ci": [
+     -3.012195913865778e-05,
+     3.4859725854651205e-05
+    ],
+    "sd_between": 0.0003491498236617399,
+    "pass": true
+   }
+  }
+ ],
+ "anchor": null
+}
