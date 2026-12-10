@@ -1,0 +1,22 @@
+L0.01_id       ey0  stratum    73/   77 cov 0.9091  d -0.0374 se 0.0374 z -1.00
+L0.02_id       ate  stratum  1105/ 1105 cov 0.9176  d -0.0271 se 0.0100 z -2.70
+L0.02_id       ey0  stratum    57/   60 cov 0.9333  d -0.0451 se 0.0280 z -1.61
+L0.02_id       ey1  stratum  1095/ 1095 cov 0.9059  d -0.0286 se 0.0108 z -2.66
+L0.03_id       ate  stratum   414/  414 cov 0.9251  d -0.0268 se 0.0139 z -1.92
+L0.03_id       ey0  stratum    57/   60 cov 0.9167  d -0.0126 se 0.0389 z -0.32
+L0.03_id       ey1  stratum   375/  375 cov 0.9147  d -0.0357 se 0.0153 z -2.34
+L0.04_id       ate  stratum   100/  101 cov 0.9802  d +0.0203 se 0.0198 z +1.03
+L0.04_id       ey1  stratum    59/   60 cov 0.9500  d -0.0199 se 0.0231 z -0.86
+mix6_id        ate  stratum   359/  359 cov 0.9610  d +0.0274 se 0.0144 z +1.90
+ATT30_0.85_id  ate  stratum  1123/ 1123 cov 0.9466  d +0.0076 se 0.0093 z +0.82
+ATT30_0.85_id  ey1  stratum  1123/ 1123 cov 0.9510  d +0.0129 se 0.0092 z +1.41
+ATT30_0.8_id   ate  stratum  1112/ 1112 cov 0.9371  d -0.0008 se 0.0095 z -0.09
+ATT30_0.8_id   ey1  stratum  1112/ 1112 cov 0.9344  d -0.0076 se 0.0094 z -0.81
+ATT30_0.7_id   ate  stratum  1086/ 1086 cov 0.9438  d +0.0003 se 0.0093 z +0.04
+ATT30_0.7_id   ey1  stratum  1086/ 1086 cov 0.9429  d +0.0013 se 0.0093 z +0.14
+
+L0.02_id      ey1 sup 1641 c_fac<F 1095 const_cl share 0.000 n_clusters med 100.0 c_fac/c_lab med 0.755
+L0.03_id      ey1 sup 1997 c_fac<F 375 const_cl share 0.000 n_clusters med 100.0 c_fac/c_lab med 0.677
+ATT30_0.8_id  ey1 sup 1732 c_fac<F 1112 const_cl share 0.000 n_clusters med 100.0 c_fac/c_lab med 0.748
+ATT30_0.7_id  ey1 sup 1785 c_fac<F 1086 const_cl share 0.000 n_clusters med 100.0 c_fac/c_lab med 0.741
+mix6_id       ey1 sup 0 c_fac<F 0 const_cl share nan n_clusters med nan c_fac/c_lab med nan
