@@ -8,7 +8,9 @@ usage:
 L0, the harness's seeded data) and stores every number of ``result.to_frame()`` as
 ``float.hex`` strings, plus a SHA-256 of the numeric block.  Cases already in OUT_JSON are skipped,
 so a relaunch resumes.  BLAS threads come from the environment: the brief runs the file once with
-every pool pinned to one thread and once at 4 threads (each arm against its own base).
+every pool pinned to one thread and once at 4 threads (each arm against its own base); ``run``
+records the five thread variables and threadpoolctl's pools and refuses to start unless all of
+them equal ``X137_THREADS`` (default 1).
 ``compare`` prints, per case, ``bitwise`` and the largest absolute difference.
 """
 from __future__ import annotations
@@ -39,11 +41,67 @@ CASES = [
         ("separable", {"family": "discrete_survival"}, {"intervals": 20}),
     )
 ]
+#: Full-width cases.  L0 reads only the first five design columns, so the cases above cannot see
+#: a change in a later column; ``"full": True`` swaps in the same least squares / logistic
+#: learners on every column.  ``"markov": 1`` fits blip on the container restricted to Markov
+#: order 1; ``ltmle3`` is LTMLE with node A1 recoded to three levels (0, 1, 2), static regimes.
+CASES += [
+    (route, data, opts, n, p)
+    for n, p in ((3_000, 30), (40_000, 12))
+    for route, data, opts in (
+        ("blip", {"censoring": True}, {"full": True}),
+        ("blip", {"censoring": False}, {"full": True, "markov": 1}),
+        ("snmm", {"censoring": False}, {"full": True}),
+        ("learned", {"nodes": 3}, {"full": True}),
+        ("separable", {"family": "discrete_survival"}, {"intervals": 20, "full": True}),
+        ("ltmle3", {"censoring": True}, {"full": True}),
+    )
+]
+if os.environ.get("X137_SMOKE"):
+    CASES = [c[:3] + (2_000, 20) for c in CASES[-6:]]
 
+#: The thread pools a run must have; ``run`` records them and refuses a mismatch.
+THREAD_VARS = ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS",
+               "VECLIB_MAXIMUM_THREADS", "NUMEXPR_NUM_THREADS")
 
 def key(case) -> str:
     route, data, opts, n, p = case
     return f"{route} {json.dumps(data, sort_keys=True)} {json.dumps(opts, sort_keys=True)} {n}x{p}"
+
+
+def check_threads(out: dict, want: str) -> None:
+    """Record the thread variables and threadpoolctl's view, and refuse a mismatch."""
+    from threadpoolctl import threadpool_info
+
+    env = {v: os.environ.get(v) for v in THREAD_VARS}
+    bad = {v: x for v, x in env.items() if x != want}
+    pools = [{"api": i.get("internal_api"), "threads": i.get("num_threads")} for i in threadpool_info()]
+    if bad or any(p_["threads"] != int(want) for p_ in pools):
+        sys.exit(f"thread pins are not all {want}: env {bad}, pools {pools}")
+    seen = out.setdefault("_threads", {"env": env, "pools": pools})
+    if seen["env"] != env:
+        sys.exit(f"this file was started under {seen['env']}, now {env}")
+
+
+def _ltmle3(ctx, opts):
+    """LTMLE with node A1 recoded to three levels, static regimes all-0 and all-2 on A1."""
+    import numpy as np
+
+    from cleverly.longitudinal import LTMLE
+
+    frame = ctx.frame.copy()
+    design = dict(ctx.truth.design)
+    a1 = design["treatment"][1]
+    rng = np.random.default_rng(2024)
+    lift = rng.random(len(frame)) < 0.5
+    frame[a1] = np.where(frame[a1].notna() & (frame[a1] == 1) & lift, 2.0, frame[a1])
+    k = len(design["treatment"])
+    regimens = {"low": [0] * k, "high": [1, 2] + [1] * (k - 2)}
+    est = LTMLE(regimens=regimens, outcome_learner=ctx.outcome_learner(binary=True),
+                pseudo_learner=ctx.learner_for(False), treatment_learner=ctx.treatment_learner(),
+                censoring_learner=ctx.learner_for(True), random_state=ctx.random_state,
+                n_jobs=ctx.n_jobs)
+    return lambda: est.fit(frame, **design)
 
 
 def run(path: str) -> None:
@@ -51,23 +109,46 @@ def run(path: str) -> None:
 
     import x165_routes
     from harness import data as hdata
-    from harness.learners import learner_set
+    from harness.learners import L0Classifier, L0Regressor, learner_set
     from harness.routes import Context
 
     warnings.simplefilter("ignore")
     out = json.load(open(path)) if os.path.exists(path) else {}
+    check_threads(out, os.environ.get("X137_THREADS", "1"))
     for case in CASES:
         k = key(case)
         if k in out:
             continue
         route, data, opts, n, p = case
-        data = dict(data)
-        family = data.pop("family", "longitudinal")
-        frame, truth = hdata.make(family, n=n, p=p, **data)
-        ctx = Context(frame=frame, truth=truth, learners=learner_set("L0"), options=dict(opts))
-        work = getattr(x165_routes, route)(ctx)
         try:
-            table = work.report(work.fit())
+            data = dict(data)
+            family = data.pop("family", "longitudinal")
+            frame, truth = hdata.make(family, n=n, p=p, n_truth=20_000, **data)
+            learners = learner_set("L0")
+            if opts.get("full"):
+                reg, cls = L0Regressor(columns=10**9), L0Classifier(columns=10**9)
+                learners = {"outcome_regression": reg, "outcome_classification": cls,
+                            "treatment": cls, "regression": reg, "classification": cls}
+            ctx = Context(frame=frame, truth=truth, learners=learners, options=dict(opts))
+            if route == "ltmle3":
+                fit, report = _ltmle3(ctx, opts), (lambda r: (str(r.summary()), r.to_frame())[1])
+            else:
+                work = getattr(x165_routes, route)(ctx)
+                fit, report = work.fit, work.report
+                if opts.get("markov") is not None:
+                    from cleverly.longitudinal import LongitudinalData
+
+                    design = dict(truth.design)
+                    container = LongitudinalData.from_frame(frame, **design).with_markov_order(opts["markov"])
+                    from cleverly.longitudinal import BlipProjection
+
+                    bp = BlipProjection(outcome_learner=ctx.outcome_learner(binary=True),
+                                        pseudo_learner=ctx.learner_for(False),
+                                        treatment_learner=ctx.treatment_learner(),
+                                        censoring_learner=ctx.learner_for(True),
+                                        random_state=ctx.random_state, n_jobs=ctx.n_jobs)
+                    fit = lambda: bp.fit(container)  # noqa: E731
+            table = report(fit())
             numbers = table.select_dtypes("number").to_numpy(dtype=float)
             entry = {
                 "sha256": hashlib.sha256(np.ascontiguousarray(numbers).tobytes()).hexdigest(),
@@ -82,10 +163,9 @@ def run(path: str) -> None:
         print(k, entry.get("sha256", entry.get("error"))[:24], flush=True)
     print("ROUTEDONE", flush=True)
 
-
 def compare(base_path: str, cand_path: str) -> None:
     base, cand = json.load(open(base_path)), json.load(open(cand_path))
-    report = []
+    report = [{"threads": {"base": base.get("_threads"), "cand": cand.get("_threads")}}]
     for case in CASES:
         k = key(case)
         a, b = base.get(k), cand.get(k)

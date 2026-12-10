@@ -3,7 +3,8 @@
 Blip projection (curve, censored, ``weights=``, in-sample and the ladder law ride in its primary
 and property cells), SNMM (3-level nodes and Markov orders in its canonical cells), the learned
 regimen at 2 and 3 nodes, separable effects, the longitudinal TMLE/MSM/SDR routes that read the
-shared row sources, and hazard slices (the merge with main touched the hazard designs' memory
+shared row sources (with categorical and stochastic categorical nodes, Markov order, a long
+horizon and a survival outcome), and hazard slices (the merge with main touched the hazard designs' memory
 order).  Run from a cleverly-tmle worktree (base: main at part 3's branch point; candidate: part 3
 head) with every BLAS pool pinned to one thread:
 
@@ -13,10 +14,12 @@ head) with every BLAS pool pinned to one thread:
 
     python <plans>/rows/X137/part3/study/equivalence.py compare <dir>/base <dir>/cand
 
-``run`` writes one ``<module>.csv.gz`` per study (skipping modules already written, so a
-restart resumes) and ``<module>.failed.txt`` when a module raises.  ``compare`` reports, per
+``run`` refuses to start unless the five thread variables and every threadpoolctl pool are 1,
+and records them in ``threads.json``.  It writes one ``<module>.csv.gz`` per study (skipping
+modules already written, so a restart resumes at module granularity: a module cut short reruns
+whole) and ``<module>.failed.txt`` when a module raises.  ``compare`` reports, per
 study, whether every float is bitwise equal (the claim: part 3 is bit-identical) and
-flags a study when a replicate shows a flip (a row on one side only, a changed non-float field
+lists the timing columns it skipped, and flags a study when a replicate shows a flip (a row on one side only, a changed non-float field
 or count) or an estimate with ``|delta| > 1e-8 * max(|psi|, SE)``.
 """
 
@@ -48,6 +51,11 @@ SLICES = {
     "canonical_hazard_multinode": 10,
     "canonical_hazard_time_varying": 10,
     "canonical_point_survival_curve": 10,
+    "canonical_categorical_ltmle": 10,
+    "canonical_stochastic_categorical_ltmle": 10,
+    "canonical_option_markov_order": 10,
+    "canonical_long_horizon_ltmle": 10,
+    "canonical_ltmle_survival": 10,
     "blip_projection_properties": 3,
     "structural_nested_mean_properties": 3,
     "learned_regimen_ltmle_properties": 3,
@@ -58,6 +66,25 @@ TIMING = ("seconds", "elapsed", "wall", "time_s", "runtime")
 COUNTS = ("steps", "halvings", "converged", "replayed", "lost", "failed", "chosen", "refused")
 ESTIMATE = ("psi", "estimate", "plugin")
 SE = ("std_error", "se")
+#: The thread pools a run must have; ``run`` records them and refuses a mismatch.
+THREAD_VARS = ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS",
+               "VECLIB_MAXIMUM_THREADS", "NUMEXPR_NUM_THREADS")
+
+
+def check_threads(out: Path) -> None:
+    """Refuse to run unless every pool is pinned to one thread; record what ran in threads.json."""
+    import os
+
+    from threadpoolctl import threadpool_info
+
+    env = {v: os.environ.get(v) for v in THREAD_VARS}
+    pools = [{"api": i.get("internal_api"), "threads": i.get("num_threads")} for i in threadpool_info()]
+    if any(x != "1" for x in env.values()) or any(p_["threads"] != 1 for p_ in pools):
+        sys.exit(f"every thread pool must be pinned to 1: env {env}, pools {pools}")
+    seen = out / "threads.json"
+    if seen.exists() and json.loads(seen.read_text())["env"] != env:
+        sys.exit(f"{seen} records other thread pins")
+    seen.write_text(json.dumps({"env": env, "pools": pools}, indent=1))
 
 
 def run_module(name: str, replicates: int, jobs: int) -> pd.DataFrame:
@@ -77,6 +104,7 @@ def run_module(name: str, replicates: int, jobs: int) -> pd.DataFrame:
 
 def run(out: Path, jobs: int, only: list[str] | None, cap: int | None = None) -> None:
     out.mkdir(parents=True, exist_ok=True)
+    check_threads(out)
     for name, replicates in SLICES.items():
         if only and name not in only:
             continue
@@ -119,6 +147,7 @@ def compare_frames(name: str, base: pd.DataFrame, cand: pd.DataFrame) -> dict[st
         flips.append("row keys differ (a lost or added replicate, or a changed label)")
         return {**report, "flips": flips, "regenerate": True}
     worst: dict[str, float] = {}
+    report["skipped_timing_columns"] = [c for c in base.columns if _kind(c) == "timing"]
     bitwise = True
     scale = None
     psi_cols = [c for c in floats if any(w == c.lower() or c.lower().endswith("_" + w) for w in ESTIMATE)]
@@ -167,6 +196,9 @@ def compare_frames(name: str, base: pd.DataFrame, cand: pd.DataFrame) -> dict[st
 
 def compare(base_dir: Path, cand_dir: Path) -> None:
     reports = []
+    for side in (base_dir, cand_dir):
+        t = side / "threads.json"
+        reports.append({"threads": str(side), "record": json.loads(t.read_text()) if t.exists() else None})
     for name in SLICES:
         a, b = base_dir / f"{name}.csv.gz", cand_dir / f"{name}.csv.gz"
         if not (a.exists() and b.exists()):

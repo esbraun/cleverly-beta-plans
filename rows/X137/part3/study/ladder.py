@@ -7,7 +7,9 @@ own worktree's src (``SRC``).  Every cell runs the X145 harness on X165's route
 (``rows/X165/probes/x165_routes.py``, learner set L0, one worker, one BLAS thread, RSS judged,
 warm repeats 3 unless the cell names 1).  A cell marked ``traced`` also runs ``traced.py`` on each
 side (tracemalloc peak of one warm fit, in designs).  Results go to ``OUT/{base,cand}/<cell>/``
-(harness ``record.json`` + ``spec.json``; ``traced.json`` or ``traced.err``).  A cell whose output
+(harness ``record.json`` + ``spec.json``; ``m_train.json``, the largest learner fit call's
+rows x cols x 8 bytes read from the harness's learner log, the unit separable is judged in;
+``traced.json`` (traced peak and the result's retained records) or ``traced.err``).  A cell whose output
 exists is skipped, so a relaunch resumes.
 
 Cells: ``<route>-n10k``, ``-n30k``, ``-n100k`` (the R0 cell), ``-n300k`` and ``-p20``, ``-p300``
@@ -55,6 +57,24 @@ def env_for(side):
     return env
 
 
+def m_train(out):
+    """Largest learner fit (and predict) call in the harness learner log, rows x cols x 8."""
+    best = {"fit": None, "predict": None}
+    log_dir = f"{out}/learner-log"
+    for f in sorted(os.listdir(log_dir)) if os.path.isdir(log_dir) else ():
+        for line in open(f"{log_dir}/{f}"):
+            try:
+                call = json.loads(line)
+            except ValueError:
+                continue
+            kind = "fit" if call.get("call") == "fit" else "predict"
+            size = 8 * int(call.get("rows", 0)) * int(call.get("cols", 0))
+            if best[kind] is None or size > best[kind]["bytes"]:
+                best[kind] = {"bytes": size, "rows": call.get("rows"), "cols": call.get("cols"),
+                              "learner": call.get("learner")}
+    return best
+
+
 def run_side(lane, side, name, cell):
     out = f"{OUT}/{side}/{name}"
     os.makedirs(out, exist_ok=True)
@@ -72,6 +92,8 @@ def run_side(lane, side, name, cell):
         log.flush()
         subprocess.run([PY, "-m", "harness", "cell", f"{out}/spec.json", "--out", out],
                        cwd=ROOT, env=env_for(side), stdout=log, stderr=subprocess.STDOUT)
+    if os.path.exists(f"{out}/record.json") and not os.path.exists(f"{out}/m_train.json"):
+        json.dump(m_train(out), open(f"{out}/m_train.json", "w"), indent=1)
     if cell["traced"] and not os.path.exists(f"{out}/traced.json"):
         log.write(f"start traced {side} {name}\n")
         log.flush()

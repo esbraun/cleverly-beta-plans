@@ -10,7 +10,7 @@ equivalence checks. Not a fix study's validation run; no study artifacts change.
 - cleverly-tmle base: `c68e26fb` (main at part 3's branch point).
 - cleverly-tmle candidate: `e2f2e78c` (branch `claude/x137-part3`).
 - cleverly-beta-plans: branch `claude/x137-part3` at the commit that adds this brief (drivers
-  `rows/X137/part3/study/{equivalence,route_eq,ladder,traced}.py`, X165 routes
+  `rows/X137/part3/study/{equivalence,route_eq,design_eq,ladder,traced}.py`, X165 routes
   `rows/X165/probes/x165_routes.py`, harness `external-review/library-audit-2026-12-06`).
 - Results branch (plans): `claude/x137-part3-results`; checkpoint pushes go to the same branch.
 
@@ -25,10 +25,13 @@ git worktree add /tmp/x137p3-cand e2f2e78c
 uv sync --extra dev   # only if /home/user/cleverly-tmle/.venv is missing
 /home/user/cleverly-tmle/.venv/bin/python -c "import sklearn; print(sklearn.__version__)"
 # if it prints 1.10 or later: uv pip install --python /home/user/cleverly-tmle/.venv/bin/python 'scikit-learn<1.10'
-export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
-  VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1
 nproc --all   # expect 4
 ```
+
+Shell exports do not survive between tool calls, so every launch below sets the thread
+variables inline (`OMP_NUM_THREADS`, `OPENBLAS_NUM_THREADS`, `MKL_NUM_THREADS`,
+`VECLIB_MAXIMUM_THREADS`, `NUMEXPR_NUM_THREADS`). `equivalence.py run` and `route_eq.py run` check the pins themselves and
+exit at once on a mismatch (the log's last line says which); the ladder pins its own children.
 
 ## Runner 1: ladder lane `blip`
 
@@ -41,7 +44,8 @@ cd /home/user && nohup /home/user/cleverly-tmle/.venv/bin/python \
 ```
 
 Done when `/tmp/x137p3-ladder/blip.log` ends with `LANEDONE` (12 cells). Expect roughly 8 to 12
-hours, the 300k and p 300 cells last.
+hours, the 300k and p 300 cells last. Each traced cell also walks the fitted result for its
+retained records (`retained_bytes` in `traced.json`); that adds minutes, not hours.
 
 ## Runner 2: ladder lane `other`
 
@@ -65,47 +69,59 @@ A harness cell that ends `memory_guarded` (the library's own guard refused) or `
 Three steps, each base then candidate, each from its own worktree. Run each loop under
 `nohup bash -c '...' &` so it survives; every step skips finished output, so a relaunch resumes.
 
-1. Study slices, one BLAS thread:
+Four steps, each base then candidate, each from its own worktree. Every step skips finished
+output, so a relaunch resumes (study slices resume per module: a module cut short reruns whole).
+
+1. Design witness and study slices, one thread everywhere:
 
 ```bash
-for arm in base cand; do
-  cd /tmp/x137p3-$arm && PYTHONPATH=/tmp/x137p3-$arm/src \
+mkdir -p /tmp/x137p3-eq && nohup bash -c 'for arm in base cand; do
+  cd /tmp/x137p3-$arm && OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+    VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1 PYTHONPATH=/tmp/x137p3-$arm/src \
+    /home/user/cleverly-tmle/.venv/bin/python \
+    /home/user/cleverly-beta-plans/rows/X137/part3/study/design_eq.py run \
+    /tmp/x137p3-eq/design-$arm.json >> /tmp/x137p3-design-$arm.stdout.log 2>&1
+  cd /tmp/x137p3-$arm && OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+    VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1 PYTHONPATH=/tmp/x137p3-$arm/src \
     /home/user/cleverly-tmle/.venv/bin/python \
     /home/user/cleverly-beta-plans/rows/X137/part3/study/equivalence.py run \
-    --out /tmp/x137p3-eq/$arm --jobs $(nproc --all) > /tmp/x137p3-eq-$arm.stdout.log 2>&1
-done
-/home/user/cleverly-tmle/.venv/bin/python \
-  /home/user/cleverly-beta-plans/rows/X137/part3/study/equivalence.py compare \
-  /tmp/x137p3-eq/base /tmp/x137p3-eq/cand > /tmp/x137p3-eq/compare.json
+    --out /tmp/x137p3-eq/$arm --jobs 4 >> /tmp/x137p3-eq-$arm.stdout.log 2>&1
+done; echo STEP1DONE >> /tmp/x137p3-eq-cand.stdout.log' > /dev/null 2>&1 &
 ```
 
-2. Route fits, one BLAS thread (the exports from Setup in force):
+2. Route fits, one thread (same shape; `route_eq.py` reads `X137_THREADS`, default 1):
 
 ```bash
-for arm in base cand; do
-  cd /tmp/x137p3-$arm && PYTHONPATH=/tmp/x137p3-$arm/src \
+nohup bash -c 'for arm in base cand; do
+  cd /tmp/x137p3-$arm && OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+    VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1 PYTHONPATH=/tmp/x137p3-$arm/src \
     /home/user/cleverly-tmle/.venv/bin/python \
     /home/user/cleverly-beta-plans/rows/X137/part3/study/route_eq.py run \
-    /tmp/x137p3-eq/route-t1-$arm.json > /tmp/x137p3-route-t1-$arm.stdout.log 2>&1
-done
+    /tmp/x137p3-eq/route-t1-$arm.json >> /tmp/x137p3-route-t1-$arm.stdout.log 2>&1
+done' > /dev/null 2>&1 &
 ```
 
-3. Route fits at 4 BLAS threads: the same loop with `OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4
-   MKL_NUM_THREADS=4` set in the loop and output names `route-t4-$arm.json`.
+3. Route fits at 4 threads: the step 2 command with all five variables set to `4`, `X137_THREADS=4`
+   added to the same prefix, and output names `route-t4-$arm.json` / `route-t4-$arm.stdout.log`.
 
-Then:
+4. Compares (seconds):
 
 ```bash
+P=/home/user/cleverly-tmle/.venv/bin/python; S=/home/user/cleverly-beta-plans/rows/X137/part3/study
+$P $S/design_eq.py compare /tmp/x137p3-eq/design-base.json /tmp/x137p3-eq/design-cand.json \
+  > /tmp/x137p3-eq/design-compare.json
+$P $S/equivalence.py compare /tmp/x137p3-eq/base /tmp/x137p3-eq/cand > /tmp/x137p3-eq/compare.json
 for t in t1 t4; do
-  /home/user/cleverly-tmle/.venv/bin/python \
-    /home/user/cleverly-beta-plans/rows/X137/part3/study/route_eq.py compare \
-    /tmp/x137p3-eq/route-$t-base.json /tmp/x137p3-eq/route-$t-cand.json \
+  $P $S/route_eq.py compare /tmp/x137p3-eq/route-$t-base.json /tmp/x137p3-eq/route-$t-cand.json \
     > /tmp/x137p3-eq/route-$t-compare.json
 done
 ```
 
-A step is done when its stdout log ends with the last study's `done`/`FAILED` line (step 1) or
-`ROUTEDONE` (steps 2 and 3). Expect roughly 6 to 10 hours in all.
+Step 1 is done when `/tmp/x137p3-eq-cand.stdout.log` ends with `STEP1DONE`; steps 2 and 3 when
+both arms' logs end with `ROUTEDONE`. A log whose last line starts `thread pins are not all` or
+`every thread pool must be pinned` means the launch line lost a variable: fix the command, not
+the driver, and relaunch. Expect roughly 8 to 12 hours in all (23 study slices, 36 route cases
+per arm and thread count).
 
 ## Keepalive and relaunch
 
@@ -127,12 +143,13 @@ origin/main`, or check out the branch if it exists, pulling first since three ru
 there), copy after each finished cell or step, at least hourly:
 
 - runners 1 and 2: `/tmp/x137p3-ladder/{base,cand}/<cell>/` (`spec.json`, `record.json`,
-  `traced.json` or `traced.err`; not `learner-log/` or `worker.log`) to
+  `m_train.json`, `traced.json` or `traced.err`; not `learner-log/` or `worker.log`) to
   `rows/X137/part3/ladder/{base,cand}/<cell>/`, and the lane log to
   `rows/X137/part3/ladder/<lane>.log`;
 - runner 3: `/tmp/x137p3-eq/{base,cand}/*.csv.gz` and `*.failed.txt` to
   `rows/X137/part3/eq/{base,cand}/` (`git add -f`, the plans `.gitignore` excludes `*.gz`),
-  `compare.json` and every `route-*.json` to `rows/X137/part3/eq/`.
+  `threads.json` to `rows/X137/part3/eq/{base,cand}/`, and `compare.json`, every `design-*.json`
+  and every `route-*.json` to `rows/X137/part3/eq/`.
 
 Commit, `git push -u origin claude/x137-part3-results` (on a rejected push: `git pull --rebase`
 and push again; the runners write disjoint folders), and post the commit to the row thread only in
@@ -141,19 +158,30 @@ git data API. Do not open a PR; the row thread folds the results into its own pl
 
 Report to the row thread once, when your lane or steps are done (or on a failure you cannot
 resume): commit of the last push, cells done with each record's `status`, any `traced.err` or
-`.failed.txt`, and for runner 3 the `bitwise` and `regenerate` fields of `compare.json` per study
-and the `bitwise` field of both route compares per case. Do not interpret, rerun to change a
+`.failed.txt`, and for runner 3 the `bitwise` field of `design-compare.json` per case, the
+`bitwise` and `regenerate` fields of `compare.json` per study, and the `bitwise` field of both
+route compares per case. Do not interpret, rerun to change a
 result, or edit code, drivers, cells or seeds.
 
 ## How the row thread reads it (not the runners' job)
 
-- Equivalence: every study slice `bitwise` with no flips; every route case `bitwise` at one and
-  at four threads. Any difference is a defect in part 3, fixed before the PR.
-- Ladder (candidate, RSS): R0 (`*-n100k`) under 3 GB; every rung's peak above data under 8
-  designs; the 1M x 100 extrapolation (linear fit of peak above data over the n rungs) under its
-  line: 8 GB + one widest history design for SNMM, learned and separable (Eric 12-09 19:18Z), 8 GB
-  + 2 designs + retained records for blip (Eric 12-09 23:18Z). Traced and RSS side by side;
-  base vs candidate wall time per cell (SNMM's ~1.5x is a stated cost).
+- Equivalence: every design-witness case `bitwise`; every study slice `bitwise` with no flips;
+  every route case `bitwise` at one and at four threads. Any difference is a defect in part 3,
+  fixed before the PR. The claim this supports is bounded: study rows, route result frames and the
+  history designs are bit-identical. It is not a claim about saved results (part 3 releases the
+  per-node fitted data, so a pickled result differs in what it holds).
+- Ladder (candidate). Memory is the harness's tree RSS, polled every 0.2 s (`peak_rss` less the
+  data), beside the traced peak. R0 (`*-n100k`) under 3 GB. Every rung's peak above data under 8
+  designs for blip, SNMM and learned. Separable is judged in its own unit, the largest learner fit
+  input (`m_train.json`, rows x cols x 8, the stack), not the person-level design.
+- 1M x 100 extrapolation, fixed before the run: the line through the 100k and 300k rungs of peak
+  above data, read at 1M. The all-rung least-squares fit is reported beside it, and a gap of more
+  than 10% between the two is called out. Lines: 8 GB + one widest history design for SNMM and
+  learned (Eric 12-09 19:18Z); 8 GB + M_train extrapolated to 1M for separable (same decision,
+  the learner input counted like M_train); 8 GB + 2 designs + retained records for blip (Eric
+  12-09 23:18Z), records taken from `traced.json`'s `retained_bytes` at the n rungs and
+  extrapolated the same way. A base cell that ends `memory_budget` at 300k or p 300 is expected.
+  Base vs candidate wall time per cell (SNMM's ~1.5x is a stated cost).
 - Curve blip is not a ladder route (the harness has no longitudinal curve law); its fits are in
   the equivalence slices (`blip_projection_properties` V-cf and K-cf cells), and its memory path is the
   default blip's per-node release.
