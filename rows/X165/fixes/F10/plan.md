@@ -1,5 +1,10 @@
 # X165-F10 fix plan: a learner-free effective-count floor on the SNMM's identifying cells
 
+Rev 6, 2026-12-10: after the pilot gate ([review](pilot-gate-review.md)) the floor family is
+gated on the 1- and 10-fold arms, and the 2-fold interval defect is split out as F10b; see "What
+changed from rev 5" (wins over the Study section below). [Design review 4](design-review-4.md)
+remediated; primary runner [brief 2](brief-primary.md).
+
 Rev 5, 2026-12-09: the Study section now follows the declaration as it stands after three Opus
 study design reviews ([1](design-review-1.md), [2](design-review-2.md), [3](design-review-3.md));
 see "What changed from rev 4". Rev 4 answered [plan review 3](plan-review-3.md), rev 3
@@ -235,6 +240,18 @@ Where this list and the Study section below differ, this list wins.
   `src` and `tests/studies`, and library versions; a declared run refuses a dirty tree.
 - **CPU-h:** tune 0.3, pilot 7, primary 50 at R = 2,800 (71 at 4,000, 114 at 6,400), boundary
   screen about 4 per band, top-up 0.1 to 2.3 per cell.
+
+## What changed from rev 5 (pilot gate, design review 4)
+
+| item | rev 6 |
+| --- | --- |
+| pilot gate | rule `review`: only the 2-fold arms bind. Same draws, 2-fold fits have a larger true spread while the reported SE and df match 10-fold, an interval defect a floor cannot fix ([review](pilot-gate-review.md)) |
+| family | the rule reads `glm_k1`, `glm_k10`, `spline_k10` only (144 cells at K = 5); K is calibrated at `n_folds` 1 and 10 (10 is the default). A post-pilot amendment; the primary's own seed stream keeps each cell's error rate |
+| 2-fold arms | reported from the pilot (extended to 2,000 kept fits) as the baseline of F10b; not fitted in the primary |
+| sizing | new `resize` stage sizes the primary from the committed pilot cells: pooled, R = 2,400, family pass 0.997 (`pilot/resized.json`); the primary refuses a sizing file not sized on the gated family |
+| boundary | screen and confirmation read gated arms only; they read about 0.947 at [5, 10), so a boundary that does not confirm (return to review) is a live outcome |
+| F10b | separate fix in X165: the shipped interval undercovers with 2-fold cross-fitting in thin cells. Its study re-reads the floor on 2-fold arms rather than inherit this K. Eric's card on the split is open; the declaration implements its recommended option |
+| scikit-learn | branch merged main (port #1124); the spline learner uses the logistic helper with `C=inf`; runner venv from `uv.lock` (1.9.1) |
 
 ## Study (declaration from this rev; Opus design review before any run)
 
