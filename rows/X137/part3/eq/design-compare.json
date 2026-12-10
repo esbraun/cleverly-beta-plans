@@ -1,0 +1,26 @@
+[
+ {
+  "case": "20000x30 markov=None",
+  "bitwise": true,
+  "differs": [],
+  "base_errors": []
+ },
+ {
+  "case": "20000x30 markov=1",
+  "bitwise": true,
+  "differs": [],
+  "base_errors": []
+ },
+ {
+  "case": "40000x12 markov=None",
+  "bitwise": true,
+  "differs": [],
+  "base_errors": []
+ },
+ {
+  "case": "40000x12 markov=1",
+  "bitwise": true,
+  "differs": [],
+  "base_errors": []
+ }
+]

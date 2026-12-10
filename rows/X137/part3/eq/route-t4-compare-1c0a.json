@@ -1,0 +1,232 @@
+[
+ {
+  "threads": {
+   "base": {
+    "env": {
+     "OMP_NUM_THREADS": "4",
+     "OPENBLAS_NUM_THREADS": "4",
+     "MKL_NUM_THREADS": "4",
+     "VECLIB_MAXIMUM_THREADS": "4",
+     "NUMEXPR_NUM_THREADS": "4"
+    },
+    "pools": [
+     {
+      "api": "openblas",
+      "threads": 4
+     },
+     {
+      "api": "openblas",
+      "threads": 4
+     },
+     {
+      "api": "openmp",
+      "threads": 4
+     }
+    ]
+   },
+   "cand": {
+    "env": {
+     "OMP_NUM_THREADS": "4",
+     "OPENBLAS_NUM_THREADS": "4",
+     "MKL_NUM_THREADS": "4",
+     "VECLIB_MAXIMUM_THREADS": "4",
+     "NUMEXPR_NUM_THREADS": "4"
+    },
+    "pools": [
+     {
+      "api": "openmp",
+      "threads": 4
+     },
+     {
+      "api": "openblas",
+      "threads": 4
+     },
+     {
+      "api": "openblas",
+      "threads": 4
+     }
+    ]
+   }
+  }
+ },
+ {
+  "case": "blip {\"censoring\": false} {} 3000x30",
+  "bitwise": true,
+  "max_abs_diff": 0.0
+ },
+ {
+  "case": "blip {\"censoring\": true} {} 3000x30",
+  "bitwise": true,
+  "max_abs_diff": 0.0
+ },
+ {
+  "case": "blip {\"censoring\": false} {\"features\": 5} 3000x30",
+  "bitwise": true,
+  "max_abs_diff": 0.0
+ },
+ {
+  "case": "snmm {\"censoring\": false} {} 3000x30",
+  "bitwise": true,
+  "max_abs_diff": 0.0
+ },
+ {
+  "case": "snmm {\"censoring\": false} {\"features\": 5} 3000x30",
+  "bitwise": true,
+  "max_abs_diff": 0.0
+ },
+ {
+  "case": "learned {\"nodes\": 2} {} 3000x30",
+  "bitwise": true,
+  "max_abs_diff": 0.0
+ },
+ {
+  "case": "learned {\"nodes\": 3} {} 3000x30",
+  "bitwise": true,
+  "max_abs_diff": 0.0
+ },
+ {
+  "case": "separable {\"family\": \"discrete_survival\"} {\"intervals\": 20} 3000x30",
+  "bitwise": true,
+  "max_abs_diff": 0.0
+ },
+ {
+  "case": "blip {\"censoring\": false} {} 40000x12",
+  "bitwise": true,
+  "max_abs_diff": 0.0
+ },
+ {
+  "case": "blip {\"censoring\": true} {} 40000x12",
+  "bitwise": true,
+  "max_abs_diff": 0.0
+ },
+ {
+  "case": "blip {\"censoring\": false} {\"features\": 5} 40000x12",
+  "bitwise": true,
+  "max_abs_diff": 0.0
+ },
+ {
+  "case": "snmm {\"censoring\": false} {} 40000x12",
+  "bitwise": true,
+  "max_abs_diff": 0.0
+ },
+ {
+  "case": "snmm {\"censoring\": false} {\"features\": 5} 40000x12",
+  "bitwise": true,
+  "max_abs_diff": 0.0
+ },
+ {
+  "case": "learned {\"nodes\": 2} {} 40000x12",
+  "bitwise": true,
+  "max_abs_diff": 0.0
+ },
+ {
+  "case": "learned {\"nodes\": 3} {} 40000x12",
+  "bitwise": true,
+  "max_abs_diff": 0.0
+ },
+ {
+  "case": "separable {\"family\": \"discrete_survival\"} {\"intervals\": 20} 40000x12",
+  "bitwise": true,
+  "max_abs_diff": 0.0
+ },
+ {
+  "case": "blip {\"censoring\": false} {} 20000x100",
+  "bitwise": true,
+  "max_abs_diff": 0.0
+ },
+ {
+  "case": "blip {\"censoring\": true} {} 20000x100",
+  "bitwise": true,
+  "max_abs_diff": 0.0
+ },
+ {
+  "case": "blip {\"censoring\": false} {\"features\": 5} 20000x100",
+  "bitwise": true,
+  "max_abs_diff": 0.0
+ },
+ {
+  "case": "snmm {\"censoring\": false} {} 20000x100",
+  "bitwise": true,
+  "max_abs_diff": 0.0
+ },
+ {
+  "case": "snmm {\"censoring\": false} {\"features\": 5} 20000x100",
+  "bitwise": true,
+  "max_abs_diff": 0.0
+ },
+ {
+  "case": "learned {\"nodes\": 2} {} 20000x100",
+  "bitwise": true,
+  "max_abs_diff": 0.0
+ },
+ {
+  "case": "learned {\"nodes\": 3} {} 20000x100",
+  "bitwise": true,
+  "max_abs_diff": 0.0
+ },
+ {
+  "case": "separable {\"family\": \"discrete_survival\"} {\"intervals\": 20} 20000x100",
+  "bitwise": true,
+  "max_abs_diff": 0.0
+ },
+ {
+  "case": "blip {\"censoring\": true} {\"full\": true} 3000x30",
+  "bitwise": true,
+  "max_abs_diff": 0.0
+ },
+ {
+  "case": "blip {\"censoring\": false} {\"full\": true, \"markov\": 1} 3000x30",
+  "bitwise": true,
+  "max_abs_diff": 0.0
+ },
+ {
+  "case": "snmm {\"censoring\": false} {\"full\": true} 3000x30",
+  "bitwise": true,
+  "max_abs_diff": 0.0
+ },
+ {
+  "case": "learned {\"nodes\": 3} {\"full\": true} 3000x30",
+  "bitwise": true,
+  "max_abs_diff": 0.0
+ },
+ {
+  "case": "separable {\"family\": \"discrete_survival\"} {\"full\": true, \"intervals\": 20} 3000x30",
+  "bitwise": true,
+  "max_abs_diff": 0.0
+ },
+ {
+  "case": "ltmle3 {\"censoring\": true} {\"full\": true} 3000x30",
+  "bitwise": true,
+  "max_abs_diff": 0.0
+ },
+ {
+  "case": "blip {\"censoring\": true} {\"full\": true} 40000x12",
+  "bitwise": true,
+  "max_abs_diff": 0.0
+ },
+ {
+  "case": "blip {\"censoring\": false} {\"full\": true, \"markov\": 1} 40000x12",
+  "bitwise": true,
+  "max_abs_diff": 0.0
+ },
+ {
+  "case": "snmm {\"censoring\": false} {\"full\": true} 40000x12",
+  "bitwise": true,
+  "max_abs_diff": 0.0
+ },
+ {
+  "case": "learned {\"nodes\": 3} {\"full\": true} 40000x12",
+  "bitwise": true,
+  "max_abs_diff": 0.0
+ },
+ {
+  "case": "separable {\"family\": \"discrete_survival\"} {\"full\": true, \"intervals\": 20} 40000x12",
+  "bitwise": true,
+  "max_abs_diff": 0.0
+ },
+ {
+  "case": "ltmle3 {\"censoring\": true} {\"full\": true} 40000x12",
+  "bitwise": true,
+  "max_abs_diff": 0.0
+ }
+]
