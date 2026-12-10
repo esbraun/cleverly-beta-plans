@@ -1,6 +1,7 @@
 # X167-F1 fix plan: a Deep LTMLE fit stores each token at its own width, builds padded chunks on demand, and the memory guard sees it
 
-Rev 2, 2026-12-10. Rev 2 answers [review 1](review-1.md); "Review-1 dispositions" at the end maps
+Rev 3, 2026-12-10. Rev 2 answered [review 1](review-1.md); rev 3 answers
+[review 2](review-2.md) (ready after five must-fix items). "Review dispositions" at the end maps
 each item to its change. One cleverly-tmle PR. Finding:
 [X167-F1](../../../../external-review/library-audit-2026-12-06/findings/X167-F1.md) (blocker,
 memory), with the `n_jobs` and time evidence of
@@ -54,73 +55,126 @@ recursion phase's line is X137's and X136's.
    the target.
 3. **Compact storage, padded chunks built on demand (chosen).** Store each token block at its own
    width; build, substitute, standardize, mask and cast only the rows of one chunk, in the pin's
-   order of operations (raw, substitute, standardize, mask, float32 cast). The network's input,
-   the scaling statistics, the losses that drive early stopping and the fitted weights are
-   bit-for-bit those of the pin by construction, proved by a same-machine A/B (change 8).
+   order of operations (raw, substitute, standardize, mask, float32 cast). The NumPy part (the
+   network's input and the scaling statistics) is bit-for-bit the pin's by construction. The
+   losses, the early-stopping decisions and the fitted weights are the pin's when torch's CPU
+   kernels give per-row outputs independent of batch size, which review 1 measured for the
+   default module on one machine; the same-machine A/B (change 8) is the proof, not an
+   assumption. A user `module=` is only required to predict each unit within 1e-5
+   (`longitudinal-tmle.md:3062-3063`), so its predictions may move in the last bits under
+   chunking, which the no-compatibility policy accepts.
 
 ## Changes
 
 1. **Compact `PanelTokens`** (`longitudinal/joint.py`). Replace `values (n, S, W)` with the blocks
    the panel has: `baseline (n, w_b)`, the time-varying covariates (one `(n, w_t)` array per node,
    so node widths may differ), and `scalars (n, 3T)` for the treatment, censoring and outcome
-   tokens, each float64, plus the layout (`token_width`, each token's block, column count and
-   position). `visible`, `at_risk`, `treatment`, `uncensored`, `event`, `final` stay. The
-   baseline is stored without a copy when `data.baseline` is already float64 and NaN-free (today
-   `np.nan_to_num(np.asarray(...))` copies it; at n = 1M that copy is the difference between
-   about 6.6 GB and about 3.8 GB). A method `padded(rows, *, arm=None, scale=None, out=None)`
+   tokens, each float64 and C-contiguous, plus the layout (`token_width`, `length`, each token's block,
+   column count and position). `visible`, `at_risk`, `treatment`, `uncensored`, `event`, `final`
+   stay. The baseline is stored as `np.ascontiguousarray(np.nan_to_num(...), dtype=float64)`:
+   `LongitudinalData.from_frame` gives an F-ordered baseline, so in practice this is one copy, as
+   today, but compact (the panel at n = 1M, p = 100 encoded to 355 columns, T = 5 is about
+   1M x 420 x 8 = 3.4 GB instead of 59.6 GB padded). Row gathers and the statistics read
+   C-ordered blocks only. `PanelTokens.n` reads `visible.shape[0]`; `fit_panel`'s `JointSpec`
+   reads `tokens.token_width` and `tokens.length` (today `values.shape[2]` and `[1]`,
+   `transformer.py:815-816`). A method `padded(rows, *, arm=None, scale=None, out=None)`
    returns the padded `(len(rows), S, W)` float64 chunk in the pin's order: zeros, blocks written
    at their positions, the regimen substitution of `regimen_values` (treatment tokens take the
    unit's arm for that node, censoring tokens 1.0) when `arm` is given, in-place standardization
    (`-= centre`, `/= scale`) when `scale` is given, then the visibility mask applied as line 306
    does, into a reusable buffer `out`. `subset(rows)` stays as a cheap compact copy (row gather of
-   the blocks, about one fortieth of today's), so its callers keep working; the fold code itself
-   passes index arrays and never calls it on whole folds. `values` is removed, with its callers
-   (change 7). No alias (CLAUDE.md).
-2. **Scaling statistics on blocks, summed in the pin's order** (`_token_scale`). At the pin the
-   statistics are axis-0 sums of `(n, S, W)` and `(n, S, 1)` arrays, which NumPy accumulates row
-   by row. Per-block sums keep those bits only for blocks of two or more dimensions with more than
-   one column; a 1-D sum, an `(n, 1)` block and a `w_b = 1` baseline switch NumPy to pairwise
-   summation (about 3e-16 apart, review 1 item 1, `carry.py`), and a sum of chunk sums differs
-   too. So the sums run chunk by chunk with a sequential carry:
-   `acc = np.concatenate([acc[None], chunk_terms]).sum(axis=0)` for 2-D and wider terms, and a
-   carried `np.cumsum` for any 1-D term; the totals come from the `(chunk, S)` visible x weights
-   layout, never from a 1-D per-token present vector. Padded columns: their total is positive
-   and their values are zero, so their centre is 0 and spread 0, hence scale 1, as at the pin.
-   An exact-equality test (`np.array_equal`) against the pin's `_token_scale` (copied verbatim
-   into the test module as the reference) covers `w_b = 1`, `w_t = 1`, an empty block, unequal
-   node widths, T = 1, n not a multiple of the chunk rows, and nonzero centres in every block.
+   the blocks, about one eighteenth of today's), so its callers keep working; the fold code
+   itself passes index arrays and never calls it on whole folds. `values` is removed, with its
+   callers (change 7). No alias (CLAUDE.md).
+   **Rows into the fold fit:** `fit_panel` gains a private keyword `rows=` (an index array into
+   the panel, default all rows). `validation_split` still receives the fold's row count
+   `len(rows)` and the same `rng`, so it draws the same fold-local positions from the same stream
+   (`_split_seed` unchanged); those positions map to panel rows as `rows[positions]`, which is the
+   row the pin's `subset(train)` put at that position. The weights are indexed the same way.
+2. **Scaling statistics on padded chunks, summed in the pin's order** (`_token_scale`). At the
+   pin the statistics are axis-0 sums of C-ordered `(n, S, W)` and `(n, S, 1)` arrays
+   (`transformer.py:1403-1411`), which NumPy accumulates row by row because the inner extent
+   (`S x W` or `S`, at least 5) is above 1. Per-block sums lose those bits: an `(n, 1)` block
+   coalesces to 1-D and sums pairwise, and an F-ordered product sums in another order (review 2
+   item 1, `carry1.py`). So the statistics are computed on the padded C-ordered
+   `(chunk, S, W)` float64 chunk that `padded(rows)` already builds (no `scale`), in two passes
+   like the pin (centre, then spread with the unmasked centre as at line 1409), each carried
+   sequentially in the pin's own layout: `acc = np.concatenate([acc[None], terms]).sum(axis=0)`
+   with `acc` of shape `(S, W)` (or `(S, 1)` for the totals). Review 2's `carry2.py` showed this
+   carry equal to the sequential reference for a C-ordered copy of an F-ordered source. No new
+   buffer: the chunk buffer is reused. Padded columns: values zero, total positive, so centre 0,
+   spread 0, scale 1, as at the pin. An exact-equality test (`np.array_equal`) against the pin's
+   `_token_scale` (copied verbatim into the test module as the reference) covers `w_b = 1`, a
+   `(n, 1)` time-varying block (`w_t = 1`), a baseline built through
+   `LongitudinalData.from_frame` (F-ordered, not a hand-made C array), an empty block, unequal
+   node widths, T = 1, n not a multiple of the chunk rows with a last chunk of one row, and
+   nonzero centres in every block.
 3. **Chunk rows from a byte budget.** One float64 chunk at 4,096 rows is 4,096 x 21 x 355 x 8 =
    244 MB (about 0.74 of a design at R0); with the out-of-place temporaries of `_standardized`,
    the `R + 1` passes and their float32 copies, the pin's sizing reaches about 3.3 designs per
-   worker. Internal chunks are therefore sized in bytes: `rows = max(1, CHUNK_BYTES // (S * W * 8))`
-   with `CHUNK_BYTES = 64 MiB` (a module constant, the guard reads it), one reusable float64
-   buffer plus its float32 cast, regimen passes built one at a time into the same buffer.
+   worker. Internal chunks are therefore sized in bytes from `CHUNK_BYTES = 64 MiB`, read at call
+   time through a private `_chunk_bytes()` so tests and the A/B runner can force a small budget
+   (the guard reads the same function):
+   - statistics and float64 builds: `rows = max(1, CHUNK_BYTES // (S * W * 8))`, one reusable
+     float64 buffer;
+   - forward chunks (evaluation and prediction), which `joint_loss` takes as the observed and
+     all R counterfactual float32 inputs together (`transformer.py:1004-1013`):
+     `rows = max(1, CHUNK_BYTES // (S * W * 4 * (R + 1)))`, so the `R + 1` float32 casts are
+     inside the budget, and many-regimen fits scale with it.
    `predict_batch_size` stays the user's cap on prediction rows; the effective prediction chunk is
    the smaller of it and the byte-derived rows. Mini-batches of training (`batch_size=64`) are
    already small and keep their size and RNG stream.
 4. **Training without full tensors** (`_fit_tensors`, `joint_loss`, `_core.train`). The observed
-   and counterfactual inputs and the `(n, S, S)` attention mask are no longer materialized; each
-   mini-batch gathers its rows and builds them through `padded(...)` (observed once, then each
-   regimen), then casts to float32 exactly as `torch.as_tensor(..., float32)` does today. The
-   per-epoch `weighted(rows)` evaluation runs the forward pass chunk by chunk under `no_grad`,
+   and counterfactual padded inputs and the `(n, S, S)` attention mask are no longer
+   materialized. **Float32 compact cache (review 2 item 5):** once per fit, after `centre_` and
+   `scale_` are known, the observed pass's standardized, masked, float32 compact blocks are built
+   chunk by chunk through the float64 path (`(x - centre) / scale`, `np.where(visible, ., 0)`,
+   cast), about `n_fit x 420 x 4` bytes, roughly half a design. Standardization, masking and the
+   cast are elementwise, so a batch's observed input is the float32 padded buffer zero-filled and
+   the cached blocks scattered into their positions: bitwise the pin's
+   `torch.as_tensor(_standardized(...), float32)` (padded and masked positions are exactly
+   `+0.0` at the pin: `(0 - 0) / 1` and the `np.where` fill). A regimen pass copies the observed
+   batch and overwrites only the 2T treatment and censoring tokens with their standardized
+   float32 values, computed per batch in float64 from the arm and 1.0 and cast (masked positions
+   stay `+0.0` through `np.where`). This avoids rebuilding the R + 1 float64 passes for every
+   mini-batch and every evaluation, which review 2 measured at about 0.94 s per 10,000 rows per
+   rebuild (about 19 s per epoch at R0 before batch overhead, up to 300 epochs). The cache is a
+   per-fit array, counted in change 6's arithmetic and in the guard (change 10). The per-epoch
+   `weighted(rows)` evaluation runs the forward pass chunk by chunk under `no_grad`,
    concatenates the per-row float32 losses, and evaluates the unchanged
    `(loss * weights).sum() / total` once on the full vector. Review 1 measured per-row outputs
    of the default module bitwise equal for one batch of 12,000 rows and for chunks of 4,096 or 64
    (`batchinv.py`), so the losses, the early-stopping decisions, the loss histories in
    `NetworkDiagnostics` and the kept state are unchanged. The per-worker scaling statistics read
    the training rows by index from the panel (memory-mapped in a worker), never a gathered fold.
-   **The `train_fn` hook:** `TrainingData` (`_core.py:432-470`, public) keeps its documented
-   `loss(module, batch)` and `batch_loss(rows)` contract; `tensors` becomes a lazy batch view
-   (`TrainingData.batch(rows)` returns the tensors of those rows) and `tensors` itself is removed.
-   The API docs (`docs/api/learners.md`, `object-index.rst`) and the custom-training example move
-   with it. `to_tensor` stays public and its docs say that on all rows it still materializes the
-   full padded array.
+   **The shared `TrainingData` and `train` contract** (`_core.py:432-470`, `:915-1105`, public,
+   used by every torch learner, not only TDTransformer): the field `tensors` is replaced by
+   `batch: Callable[[rows], Sequence[Tensor]]`, the fit's tensors for those rows, in the order
+   `loss(module, batch)` reads them. `loss` and `batch_loss(rows)` keep their contract.
+   `_core.train` takes `batch=` instead of `tensors=` and calls it where it indexes today
+   (`:1020`, `:1027`). The non-joint core learners pass `lambda rows: [t[rows] for t in tensors]`
+   over their existing `(n, p)` tensors, so their behaviour and bits are unchanged; the docstring
+   says so for them ("for an `(n, p)` learner, the standardized float32 inputs and the targets
+   indexed by row") and says the joint learner builds its batches on demand. Callers that move:
+   `tests/unit/_torch_core_learner.py:18-30`, its `train(` call (about line 149) and its
+   `TrainingData(tensors=...)` (about lines 198-215); `tests/unit/test_torch_core.py:185-584`
+   (the `train_fn` contract tests, including 543-560 on `weights`, `train_rows`,
+   `validation_rows`); the `train_fn` parameter docstring (`transformer.py:589-593`); and
+   `docs/technical-reference/longitudinal-tmle.md:3040-3046` ("the fold's tensors indexed by
+   unit on axis 0"). There is no separate custom-training example page (review 2 checked);
+   `docs/api/learners.md` and `object-index.rst` move with the field. `to_tensor` stays public and
+   its docs say that on all rows it still materializes the full padded array.
 5. **Prediction without `hidden` and member lists** (`predict_heads`, `predict_panel`). The
    internal prediction path drops `hidden` per chunk (the estimator reads only the heads), keeps
    no `observed` heads alive across regimen passes beyond the per-unit values it needs, and
-   accumulates an ensemble's mean logits member by member rather than holding every member's
-   heads. The public `predict_heads` keeps returning `hidden` when asked (documented as full
-   size). Acceptance adds cells at `n_folds=1` and `n_folds=2`, where the held-out share is large.
+   accumulates an ensemble's mean member by member rather than holding every member's heads. The
+   pin computes `np.mean([h.q for h in everyone], axis=0)` over float64 member heads
+   (`transformer.py:1213-1218`): a sequential axis-0 sum in member order, then one division by M.
+   The accumulation keeps exactly that form (`acc = h_0`, `acc = acc + h_m` in member order, one
+   `acc / M` at the end), never `acc += h / M`. The public `predict_heads` keeps returning
+   `hidden` when asked (documented as full size). Acceptance adds cells at `n_folds=1` and
+   `n_folds=2`, where the held-out share is large, and the combined worst cell `n_folds=1` with
+   `full_path_ensemble` (five members, `transformer.py:688`) at 10k.
 6. **Fold workers** (`fit_networks`, `joint.py`). `map_parallel` already uses loky, which
    memory-maps arrays above 1 MB into `/dev/shm` (true at the pin; not a change). With compact
    blocks the shared panel is about one design in `/dev/shm` plus the parent's copy. No worker
@@ -128,8 +182,9 @@ recursion phase's line is X137's and X136's.
    optimizer and one prediction chunk. Before implementation the thread measures the per-worker
    fixed cost (a fresh worker importing torch and cleverly is about 400 MiB RSS; review 1
    estimates a 1 to 2 GB intercept at `n_jobs=4`) and writes the arithmetic into this plan's
-   acceptance table: intercept + 2 designs + 4 x (chunk set + activations + model). At R0 a design
-   is 0.33 GB, so 8 designs is 2.6 GB and the 3 GB line binds; if the intercept alone makes
+   acceptance table: intercept + panel (parent and `/dev/shm`) + 4 x (float32 cache + chunk set +
+   activations + model). At R0 a design is 0.33 to 0.34 GB, so 8 designs is 2.6 to 2.7 GB, under
+   3 GB: the 8-design line binds. If the intercept alone makes
    `n_jobs=4` at R0 infeasible, the thread does not miss the target silently: it brings the
    measured numbers to Eric on a decision card (options: the joint path caps its workers by the
    guard's prediction, or the line for the joint path is restated with the intercept separated).
@@ -143,48 +198,89 @@ recursion phase's line is X137's and X136's.
    intra-replicate cache key, so re-keying on the blocks is a free refactor and moves no
    result); `tests/unit/test_longitudinal_mixed_node.py:514` (`_DISPATCHING` allow-list: entries
    for `padded` and any new function that reads `.treatment`; a pre-approved shared-test edit,
-   noted in the PR). `regimen_values` becomes a thin wrapper over `padded(rows=all, arm=...)` for
-   tests only if a test needs the full array; otherwise it is removed with its callers.
-8. **Result-identity proof: same-machine A/B.** Identity holds by construction (changes 2 to 5);
-   the proof is an A/B on one machine, pin `4b50873d` against the branch, with exact equality
+   noted in the PR); the `TrainingData` and `train` callers listed in change 4.
+   `regimen_values` stays as a thin wrapper over `padded(rows, arm=...)`: `causality_probe`
+   (`transformer.py:1618-1623`) and `to_tensor` call it on probe-sized or user-chosen rows; the
+   probe's `probe.values` read becomes `probe.padded(all rows)`. Docstrings that describe
+   `values` move: the module docstring (`transformer.py:14`), the `PanelTokens` docstring
+   (`:340-341`), and the `panel_tokens` doctest `panel_tokens(data).values.shape`
+   (`joint.py:258`), which becomes `panel_tokens(data).padded(...).shape` (a doctest fails the
+   suite otherwise).
+8. **Result-identity proof: same-machine A/B.** The NumPy part is identical by construction;
+   the forward passes are identical where torch's kernels are batch-size invariant, measured, not
+   assumed. The proof is an A/B on one machine, pin `4b50873d` against the branch, with exact equality
    (not a tolerance) of estimates, standard errors, every fold's `n_epochs`, `best_epoch`, both
    loss tuples, and the kept networks' `state_dict` bytes. It runs (a) as a unit test on a small
    witness law against the verbatim pin reference functions kept in the test module, and (b) as a
    runner job on the first 4 draws each of the G63 (`tests/canonical/deep_ltmle_crossfit`) and
-   S-d (`tests/canonical/deep_ltmle_stack`) regenerate scripts, run once at the pin and once on
-   the branch in the same venv. The committed records hold no epochs or losses, so they are not
-   the comparison. The witness law has a known dynamic rule with per-unit arms (a row-gather bug
+   S-d (`tests/canonical/deep_ltmle_stack`) regenerate scripts in the same venv: **twice at the
+   pin** (pin-against-pin control: the S-d draws include the CatBoost recursion, and the control
+   shows the run is deterministic, so a mismatch cannot be noise), then on the branch **once at the
+   default chunk budget and once at a forced small budget**. The A/B laws are small (G63: 3
+   baseline columns, one time-varying column per node, `deep_ltmle_crossfit.py:238-239`, n =
+   2,000), so at 64 MiB every chunked path would run as one chunk; the forced budget (through
+   `_chunk_bytes()`, change 3) gives about 7 to 50 rows per chunk, with n not a multiple of it.
+   The job also records wall time per fit, pin and branch, for change 12. The committed records
+   hold no epochs or losses, so they are not the comparison. The witness law has a known dynamic rule with per-unit arms (a row-gather bug
    shows), non-contiguous fold indices, unequal weights, censoring with masked tokens, and nonzero
-   centres in every block (CLAUDE.md: exact-law checks are blind to terms that vanish). Mutation
-   controls, each of which must make the witness fail: shift one block's column offset by one in
-   `padded`; drop the censoring substitution; drop the treatment substitution; mask before
-   standardizing; replace the sequential carry with a pairwise sum (fails on the `w_b = 1` case).
-   **Rule:** if every comparison is exact, the PR body says `study moved: none` and needs no
-   provenance declaration (src edits, CLAUDE.md). If any non-identity remains by construction,
-   the change is result-determining and G63 and S-d regenerate whatever the smoke shows; the
-   compute (S-d about 950 CPU-h) goes to Eric on a decision card before launch.
+   centres in every block, an F-ordered baseline from `from_frame`, a `(n, 1)` time-varying
+   block, and `n_networks=2` (CLAUDE.md: exact-law checks are blind to terms that vanish). The
+   unit witness runs at a forced budget of about 7 to 50 rows per chunk, n not a multiple of it,
+   and a last chunk of one row. Mutation controls, each of which must make the witness fail:
+   shift one block's column offset by one in `padded`; drop the censoring substitution; drop the
+   treatment substitution; mask before standardizing; replace the sequential carry with a
+   pairwise sum (run on the `w_t = 1` cell); an off-by-one at the last partial chunk; the
+   ensemble mean as `acc += h / M`.
+   **Rule:** if the A/B, forced-budget run included, is exact on the runner and the pin-against-pin
+   control is exact, the PR body says `study moved: none` and needs no provenance declaration
+   (src edits, CLAUDE.md). If the pin-against-pin control is not exact, the thread finds the
+   nondeterminism first and does not read the branch comparison. If a branch non-identity
+   remains, the change is result-determining and G63 and S-d regenerate whatever the smoke shows;
+   the compute (S-d about 950 CPU-h) goes to Eric on a decision card before launch.
 9. **No panel in the fitted learner.** A test asserts that a fitted `TDTransformer` (and under
    `keep_learners=True`, the kept fits) holds no reference to the panel or to an n-sized array,
-   and that its pickle size does not grow with n (n = 500 against 2,000, within 1 KB).
+   and that its pickle size does not grow with n (n = 500 against 2,000, within 1 KB, at
+   `max_epochs=3` and `patience` above it, so both loss histories have three entries).
 10. **Memory guard joint family** (`longitudinal/_memory_guard.py`, generated by
     `tests/diagnostics/x106_j2d_memory/generate.py`). The joint term joins the existing pipeline:
     a new family in `CONSTANTS`, `FAMILIES` and `RANGES`, committed calibration records, the
     generated tables in `docs/technical-reference/longitudinal-tmle.md` "Memory" (which
-    `tests/unit/test_longitudinal_memory_guard.py` already requires), and a `RANGE` for the joint
-    learner with an explicit extrapolation clause for non-default `d_model`, `n_layers`, `d_ff`,
-    `n_networks` and `batch_size` (outside the calibrated range the guard says it extrapolates,
-    as the shipped families do). Terms: a fixed cost (process plus torch import) per worker; the
-    compact panel and per-unit vectors (parent, plus one shared copy when `n_jobs > 1`); per
-    concurrent worker (`effective_jobs`) the chunk set from `CHUNK_BYTES`, one mini-batch's
-    activations forward and backward at `d_model`, `n_heads`, `d_ff`, `S`, the parameters, the
-    optimizer state (x 3 with `keep_optimizer_state`), and one ensemble mean. The stacked fit's
-    prediction is `max(joint phase, recursion phase)` (the phases do not overlap), with the
-    recursion phase from the existing families. The refusal uses the module's existing factor
-    (`FACTOR = 3.5` on the upper side, `MARGIN = 1.35`), not a new one; "within [1, 2] x" of rev 1
-    is replaced by the module's existing acceptance rule. Calibration is on RSS peaks measured in
-    a fresh subprocess per cell (tracemalloc does not see torch's native allocations), fitted on
-    an n ladder (2k, 5k, 10k, 30k; tiny and default network), and checked on held-out cells (R0,
-    `n_jobs=4`, the p ladder, the 1,000-level categorical, the ensemble, the stack, `n_folds=1`).
+    `tests/unit/test_longitudinal_memory_guard.py` already requires), and a `RANGE` taken from the
+    calibration grid below, with the guard saying it extrapolates outside it, as the shipped
+    families do.
+    **Functional form** (written into the module docstring beside the shipped families,
+    `_memory_guard.py:8-25`; C = computed from shapes, F = fitted):
+    - `whole_joint = jobs x TORCH_BYTES (F) + panel (C)`, where `TORCH_BYTES` is the rise of a
+      worker that imports torch and builds the network, added on top of the existing
+      `started = jobs x WORKER_BYTES + HELPER_BYTES` (`:1464`; `WORKER_BYTES` is an idle loky
+      worker without torch, `:307`), not in place of it; `panel = n x 8 x (w_b + sum w_t + 3T)`
+      plus the per-unit vectors, once in the parent and once more in `/dev/shm` when
+      `n_jobs > 1`.
+    - per concurrent worker (`effective_jobs`): `cache = n_fit x compact width x 4` (C);
+      `chunks = _chunk_bytes() x 2` (C: one float64 build buffer, one forward chunk set);
+      `params = 4 x P x (2 + 1[keep_optimizer_state])` for parameters, gradients and Adam's two
+      moments (C, from the module's parameter count); `activations = A x batch_size x S x
+      n_layers x (c1 x d_model + d_ff + n_heads x S)` (A F, the bracket C); the ensemble mean
+      `8 x n_test x (R + 1)` (C); and a per-unit residual `B x n_fit x compact width` (F) for what
+      the shapes do not name (loss and weight vectors, index arrays).
+    - The joint term enters `predict()` in `kept` beside `pooled` and `drift`, so for the stacked
+      fit the prediction is `max(joint phase, recursion phase)` (the phases do not overlap;
+      `joint_fold_fits` returns before `untargeted_fold_recursions`); the per-worker
+      `TORCH_BYTES` enters `whole`. For `joint_initial="network"` the joint phase is compared
+      with the targeting step's arrays from the existing families, the same `max`.
+    **Calibration rule:** the joint constants follow the learner-allowance precedent
+    (`_memory_guard.py:96-108`): fitted so that every calibration cell's margined prediction is at
+    least `MARGIN` times its traced NumPy peak and at least `LEARNER_RESIDENT_FLOOR` times its
+    measured RSS rise (fresh subprocess per cell; tracemalloc does not see torch's native
+    allocations), not a bare RSS fit multiplied by `MARGIN` (which would double-count the
+    resident excess). The refusal uses the existing `_factor()` and `FACTOR` (`:1715-1718`).
+    **Grid** (each fitted count varies; harness law otherwise): n 2k, 5k, 10k, 30k at the default
+    width; width p = 20, 100, 400 and the 1,000-level categorical at 5k; T = 3, 5, 8 at 5k;
+    R = 1, 2, 4 at 5k; `n_networks` 1 and 5 at 5k; tiny and default network at every n; `n_jobs`
+    1 and 4 at 5k. Held-out check cells for each count: n 100k (tiny) and R0; p = 300 at 10k;
+    T = 6; R = 3; `n_networks` 3; the stack; `n_folds=1`; `n_jobs=4` at 10k and R0. The `RANGE`
+    spans the grid. If a held-out cell fails the rule, the count it varies moves into the fit
+    with its own coefficient and new held-out cells, before the PR.
     Unit tests: the constants equal the committed calibration records; a traced witness on the
     NumPy part at small n; and a mutation control: with the joint term removed, the 1 MiB control
     refusal falls back to the shipped 65.7 MiB figure and the test fails. No live 10k fit in the
@@ -194,12 +290,20 @@ recursion phase's line is X137's and X136's.
     the diff before merge.
 11. **Acceptance scale cells** (audit harness, `rows/X167/probes/deep_route.py`, run by a runner
     thread on Sonnet medium after an Opus medium design review of the brief): calibration cells as
-    in change 10; check cells R0 (tiny and default), `n_jobs=4` at 10k and R0, R1 (stack with
-    CatBoost recursion), the p ladder (20, 100, 400) at 10k, a 1,000-level categorical at 10k,
-    `full_path_ensemble` at 10k, `n_folds=1` and `2` at 10k. Records to `rows/X167/scale/after/`;
-    the X137 evidence table `rows/X137/audit-evidence-X167.md` gains an "after" block with the
-    joint and recursion phases in separate columns. Pass: the target on every check cell's joint
-    phase; the guard's rule on every check cell; the 1M extrapolation (one job) at or under 8 GB.
+    in change 10; check cells against section 4's ladders: n 10k, 30k, 100k and 300k (tiny
+    network), R0 (tiny and default), R1 (stack with CatBoost recursion), the p ladder 20, 100 and
+    300 at n = 100k (tiny network; section 4's p ladder, since the joint path's memory grows with
+    width), R2 (n = 100k, p = 300, L1), a 1,000-level categorical at 10k, `n_jobs=4` at 10k and
+    R0, `full_path_ensemble` at 10k, `n_folds=1` and `2` at 10k, and `n_folds=1` with
+    `full_path_ensemble` at 10k. The 1M extrapolation is fitted on the 10k to 300k tiny-network
+    cells and the R0 default cell. **Phase peaks:** the runner brief has the probe write a stage
+    marker and sample RSS (0.2 s) plus PSS over workers and `/dev/shm` usage; the joint phase's
+    peak is the sampled high-water mark up to the end of `fit_networks`, the recursion phase's
+    the high-water mark after the marker (`ru_maxrss` alone cannot split them). Records to
+    `rows/X167/scale/after/`; the X137 evidence table `rows/X137/audit-evidence-X167.md` gains an
+    "after" block with the joint and recursion phases in separate columns. Pass: the target on
+    every check cell's joint phase; the guard's rule on every check cell; the 1M extrapolation
+    (one job) at or under 8 GB.
 12. **Time class.** See "Time class" below.
 13. **Docs.** `docs/technical-reference/longitudinal-tmle.md` "Memory" (the guard covers the
     joint fit; generated table), `docs/user-guide/run-time-and-memory.md` "The joint network"
@@ -216,8 +320,14 @@ section 6), and touches only the two docs sentences and a label test, not X182's
 The real gates for the changed path: `tests/unit/test_torch_joint_learner.py`,
 `tests/unit/test_joint_stack.py`, `tests/unit/test_longitudinal_mixed_node.py`,
 `tests/unit/test_longitudinal_memory_guard*.py`, the torch module tests, and the new tests of
-changes 2, 4, 8, 9 and 10. `tests/unit/test_joint_seam.py` (37 today) must stay green but stubs
-`fit_networks`, so it is not evidence for this change. The full suite runs in CI.
+changes 2, 4, 8, 9 and 10, plus `tests/unit/test_torch_core.py` for the `TrainingData` change.
+`tests/unit/test_joint_seam.py` (37 today) must stay green but stubs `fit_networks`, so it is not
+evidence for this change. The new tests go into `tests/unit/test_joint_panel_chunks.py` (the
+exact-statistics, witness and mutation tests at small n, expected under 20 s); it joins the
+library tier in `tests/tiers.py` and the longitudinal area of `tests/docs_map.py`, within
+`tests/ci-budget.json`. The two-network pin reference stays out of the unit suite: the unit
+witness compares against the verbatim pin functions on one network of `max_epochs=3`. The full
+suite runs in CI.
 
 ## Time class
 
@@ -226,14 +336,19 @@ To be filled from `rows/X167/scale/default-*` and `ensemble-n2k` (audit phase ce
 ## Order and handoff
 
 1. Measure the per-worker intercept (change 6) and record it here.
-2. Implementation (Opus medium), changes 1 to 10 and 13, on `claude/x167-f1` from main.
-3. Implementation review (fresh Opus medium) of the diff, including the shared-test edits.
-4. A/B identity job (change 8b, 4 draws each of G63 and S-d, pin and branch) and the calibration
-   and check cells (changes 10, 11) by runner threads; briefs reviewed (Opus medium) first.
-5. Guard constants generated from the calibration records; docs carry the measured figures.
-6. PR, green CI, admin merge; fix-table row X167-F1 closed with `study moved: ...`.
+2. Implementation (Opus medium), changes 1 to 9, on `claude/x167-f1` from main.
+3. A/B identity job (change 8b) and the calibration cells (change 10) by runner threads; briefs
+   reviewed (Opus medium) first.
+4. Guard family (change 10) from the calibration records; docs (change 13) with the measured
+   figures.
+5. Implementation review (fresh Opus medium) of the whole diff, including the generated
+   constants, the `RANGE`, the docs figures and the shared-test edits.
+6. Check cells (change 11) by a runner thread.
+7. PR, green CI, admin merge; fix-table row X167-F1 closed with `study moved: ...`.
 
-## Review-1 dispositions
+## Review dispositions
+
+Review 1:
 
 | item | disposition |
 | --- | --- |
@@ -253,3 +368,24 @@ To be filled from `rows/X167/scale/default-*` and `ensemble-n2k` (audit phase ce
 | 14 F2 bundling | F2 moved to the minors PR |
 | 15 ownership and overlap | change 10 ownership; coordinator told of the X137 overlap |
 | 16-20 notes | taken (build order in change 1; attention mask per chunk in change 4; `n_folds` defaults in change 11) |
+
+Review 2:
+
+| item | disposition |
+| --- | --- |
+| 1 carry for `(n, 1)` blocks, F-ordered baseline | change 2: statistics on padded C-ordered chunks, carried in `(S, W)`; change 1: C-contiguous blocks; test and witness add both shapes |
+| 2 A/B never chunks | change 3 `_chunk_bytes()`; change 8 forced small budget in unit witness and runner A/B; last-chunk mutation |
+| 3 missing callers | change 4 (`TrainingData.batch`, `train(batch=)`, core learner and its tests, `train_fn` docs); change 1 (`n`, `JointSpec`, `rows=`); change 7 (`causality_probe`, docstrings, doctest) |
+| 4 guard grid | change 10: functional form with C/F marks, grid varying every fitted count, held-out cells per count, learner-allowance rule, `TORCH_BYTES` on top of `WORKER_BYTES`, placement in `predict()`, network-only composition |
+| 5 per-epoch rebuild | change 4 float32 compact cache; cache in changes 6 and 10; wall time in the A/B (change 8) and change 12 |
+| 6 arithmetic | change 6 corrected; change 1 "one eighteenth" |
+| 7 casts | change 3 forward-chunk rows include `4 x (R + 1)` |
+| 8 ensemble mean | change 5 formula; `n_networks=2` witness; combined cell |
+| 9 invariance wording | option 3 and change 8 reworded; rule conditioned on the runner A/B |
+| 10 pin-against-pin | change 8 |
+| 11 phase peaks | change 11 |
+| 12 baseline conditions | change 1 (finite through `nan_to_num`, C-contiguous copy, 1M figure restated) |
+| 13 pickle witness | change 9 fixed epochs |
+| 14 order | Order: calibration and guard before the implementation review |
+| 15 section 4 ladders | change 11: 300k, p ladder at 100k, R2 |
+| 16 new test module | Tests section |
