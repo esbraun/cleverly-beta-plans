@@ -1,7 +1,7 @@
 # X159 scale evidence (conditional effects and the EP learner)
 
 From the X159 audit at cleverly-tmle `main` 4e57880a, harness at plans
-`external-review/library-audit-2026-12-06/harness/`, route `rows/X159/probes/routes.py:build`
+`external-review/library-audit-2026-12-06/harness/`, route `b70b0fd6e:rows/X159/probes/routes.py` (`build`; X159 closed, restore with `git show`)
 (point design, binary outcome, `ConditionalContrast`, curve + band + heterogeneity test in the
 report stage). L0 learners, `n_jobs=1`, warm medians of 3 repeats. "loaded" marks a cell timed
 while other processes used half a core or more; every loaded cell passes with room, and the
@@ -26,7 +26,7 @@ Every overhead is under the 2 min line. Every peak is under 3 GB except the two 
 100k (k = 9) is refused before any learner, naming `Sieve.default(..., max_size=...)`: a correct
 refusal, not a finding.
 
-## R1 and R2, projection TMLE (L1 CatBoost, `Linear` on 5, n = 100,000; runner A, plans #1469, `rows/X159/scale/ladder-A/`)
+## R1 and R2, projection TMLE (L1 CatBoost, `Linear` on 5, n = 100,000; runner A, plans #1469, `b70b0fd6e:rows/X159/scale/ladder-A/`)
 
 | cell | p | wall s | learner s | overhead s | peak GB | above data, designs | fits / planned |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -39,7 +39,7 @@ refusal, not a finding.
 The same reading as EP: overhead 5 to 6% of learner time, `n_jobs=4` is X150-F8, and the default
 library is X138's.
 
-## R1 and R2, EP (L1 CatBoost, n = 100,000; runner B, plans #1467, `rows/X159/scale/ladder-B/`)
+## R1 and R2, EP (L1 CatBoost, n = 100,000; runner B, plans #1467, `b70b0fd6e:rows/X159/scale/ladder-B/`)
 
 | cell | p | wall s | learner s | overhead s | peak GB | above data, designs | fits / planned |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -71,5 +71,7 @@ peak grows 0.37 to 0.97 GB, close to linear), so it is the chokepoint to watch i
 
 ## CatBoost cells
 
-R1, R2, threads and default run by runner brief `rows/X159/brief-scale-L1.md`; their table lands
-in `rows/X159/scale/` and is summarized here when read.
+R1, R2, threads and default ran by runner brief `b70b0fd6e:rows/X159/brief-scale-L1.md`; both ladders
+are read and summarized in the two R1/R2 tables above (X159 coverage C6 complete). The default
+library's 5 h timeout is X138's; the `n_jobs=4` memory step is X150-F8; X159-F5 (interaction
+sieve at R0) is X141's.
