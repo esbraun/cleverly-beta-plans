@@ -1,5 +1,7 @@
 # X158-F6 local brief: regenerate `dose-response` and `dose-response-npcausal`
 
+**Changed 12-10 (coordinator): `dose-response` runs in the cloud per `brief-cloud-dose-response.md`. The local queue runs only `dose-response-npcausal` (skip the first command below; results still go to `claude/x158-f6-regen-results`, fetch it first if the cloud run already pushed).**
+
 PRIORITY: fix study, gates release 0.2.11 (audit fix X158-F6).
 
 **Placement (guide "Where a study runs"): local Study queue.**
