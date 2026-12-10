@@ -2,6 +2,30 @@
 
 ## Current state
 
+- STOPGAP CHOSEN 2026-12-10 (Eric: "Ship F5 as experimental stopgap"): 0.2.11 ships the arm
+  leverage correction as provisional. Below its floors the label is experimental
+  (`sparse_arm_plugin`). The registered validation (X151-F5; F15-F17) follows in 0.2.12.
+  - Docs: cleverly-tmle e6dc31285f. `technical-reference/inference.md`, roadmap F44 and the new
+    user-guide section "Treatment groups with few effective rows" say the constants (b=0, F=20,
+    F_is=160, kappa, `ATT_ARM_FLOOR`=40) came from exploratory development runs (D5/D6), not
+    registered validation. They also say no interval near a floor carries a validated claim.
+    No code or registry entry claimed validation: `_inference_status.py` already says provisional.
+  - Release note for the 0.2.11 release PR (release notes are written there): "The arm leverage
+    correction for sparse treatment groups ships provisional: estimates below its floors are
+    labelled experimental, and its registered validation (X151-F5) follows in 0.2.12."
+  - `docs_impact --worktree` still lists branch-wide pages from F1+F5 (notebooks,
+    `reading-output.md`, waivers such as `api/plotting.md`, `collaborative-tmle.md`). Fix or waive
+    them in the row PR.
+  - Joint F1+F5 regeneration brief: `fixes/regen/runner-brief.md` and `inventory.md`. It covers
+    80 directories + 5 F1-only + `few-cluster-confirm`, about 2,063-2,301 core-h on 27 runners.
+    It supersedes F1 Part 2 and `fixes/F1/property-brief.md`. `RUN`=e6dc31285f, to be re-pinned
+    after any tmle commit. Draft, awaiting the Opus design review.
+  - Open before launch: the ctmle per-arm status decision; a Docker-capable runner for 15
+    directories (about 333 core-h); the OVB replay; final constants (a D7 or registered-study
+    change moves every row again).
+  - Open for release sequencing: if 0.2.11 ships before the regeneration, every moved record
+    needs a `tests/canonical/reruns-pending.md` row and its page notes. Otherwise 0.2.11 waits
+    for the regeneration.
 - F5 D7 DECLARED 2026-12-10 (`fixes/F5/d7/`), RUN unset: an ATT/ATC label floor selected from
   {20, 24, 28, 32, 40} on stream `x151-f5-d7`. 16 cells (12 gated, 4 reported), 72,000 fits,
   4.3 CPU-h, 2 shards. Library: provisional `ATT_ARM_FLOOR` = 40 (cleverly-tmle 17bbd63c2b), so

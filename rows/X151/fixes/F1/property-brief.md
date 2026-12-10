@@ -1,5 +1,8 @@
 # Runner brief: X151-F1 property rerun of `few-cluster-point-estimands` (stream `property`)
 
+**Superseded 2026-12-10** by `../regen/runner-brief.md` (runners P0 to P11 at the F5 head). Do not
+launch from this file.
+
 Run-only (Sonnet, medium effort). Do not change code, seeds, thresholds, tests or outputs; do not
 rerun to change a result. Report once, at finish or failure, to the X151 row thread
 `cmsg_01SGEzGjUnRawkmyRzYxJfL9KVJxEJRMa3Uicmqt1v8LnR` ("Resolve X151 audit blockers").

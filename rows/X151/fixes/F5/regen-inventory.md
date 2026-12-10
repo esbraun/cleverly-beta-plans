@@ -1,5 +1,8 @@
 # X151-F5 regeneration inventory (at the F5 code)
 
+**Joint run:** `../regen/inventory.md` and `../regen/runner-brief.md` (2026-12-10) carry this
+inventory forward to the F5 head with F1 Part 2 and assign runners.
+
 The committed studies that the F5 code moves, at cleverly-tmle `4081fe7676` on
 `claude/project-thread-rnoq4v` (base `a8e33bfe`). `4081fe7676` reapplies the leverage record on a
 linearized replicate restamp, stops a MOVER contrast of corrected means from taking the multiplier

@@ -198,6 +198,9 @@ files a shard.
 
 # Part 2: the regeneration runs the F1 library change moves
 
+**Superseded 2026-12-10** by `../regen/runner-brief.md`, the joint F1 + F5 regeneration at the F5
+head. Do not launch G1 to G11 from this part.
+
 These are separate runner jobs, one thread per row of the table (or per shard where a row has
 shards), launched by the row thread after the four `cluster-mass-concentration` shards. The same
 rules hold: no code, threshold, seed or replicate edits, no reruns to change a result, foreground
