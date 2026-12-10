@@ -36,3 +36,26 @@ OC (2000 simulated runs, seed 20261212): rules 1', 2', 3' (b) from probes/r52_oc
  D3 - 0.005 D5 count: P(3' (a)) by F 10: 1.000, 15: 1.000, 20: 1.000, 25: 0.395; P(rule 6') 0.000; P(F = 15) 0.035
     selected: b=1,F=20 0.839, b=2,F=20 0.067, b=2,F=15 0.034, b=1,F=25 0.028, b=0,F=25 0.024, b=0,F=20 0.009, b=2,F=25 0.001, b=3,F=15 0.001, b=3,F=20 0.001
     rules 1'/2'/3'(b) alone, P(pass) at F=15 and F=20 by b: b=0 0.000/0.009, b=1 0.000/0.866, b=2 0.289/0.974, b=3 0.741/0.989, b=4 0.866/0.994
+
+Band for the D5 ATT count (design review F-2; outcome-blind: propensity fits and draws on x151-f5-d5-oc, 2000-2000 fits a cell, 27 D3 ATT cells)
+  ATT readings routed on D3's t_fac and gated by D5's routing on the OC draws: S0.01_2 (p1 t_c_fac 1105, t_c_lab 51), S0.02_2 (p1 t_c_fac 864, t_c_lab 117), S0.02_3 (p1 t_c_fac 518, t_c_lab 277)
+  median pooled/control-only ratio a cell (imputes D3's pooled count for the df cap and the bands): 0.13-4.65; S0.01_2 0.13, S0.02_2 0.30
+  F=10: newly supported ATT fits (scaled to D3's fits a cell) 1323, of which in [F, 4F/3) 0.40; largest: mix6_noid 923, S0.04_4 154, S0.02_4 133, S0.01_4 94
+  F=15: newly supported ATT fits (scaled to D3's fits a cell) 1550, of which in [F, 4F/3) 0.43; largest: mix6_noid 820, S0.04_4 273, S0.02_4 233, S0.01_4 177
+  F=20: newly supported ATT fits (scaled to D3's fits a cell) 1454, of which in [F, 4F/3) 0.32; largest: S0.04_4 402, mix6_noid 341, S0.02_4 340, S0.01_4 276
+  F=25: newly supported ATT fits (scaled to D3's fits a cell) 1709, of which in [F, 4F/3) 0.25; largest: S0.04_4 530, S0.02_4 456, S0.01_4 370, mix6_noid 115
+  OC (2000 simulated runs, seed [20261212, 5]): D3's atoms at plug-in coverage (or D3 - 0.005) with D5's routing, the df cap and bands on the imputed pooled count; the newly supported ATT fits at an assumed coverage p_new; rule 3' (a) on the D5 count. Rule 6' counts a selection at b = 4.
+   plug-in    no new fits  P(rule 6') 0.000; P(F) 10: 0.000, 15: 0.254, 20: 0.602, 25: 0.145; b=0,F=20 0.497, b=1,F=15 0.202, b=0,F=25 0.135, b=1,F=20 0.093
+   plug-in    p_new 0.950  P(rule 6') 0.000; P(F) 10: 0.000, 15: 0.050, 20: 0.914, 25: 0.036; b=0,F=20 0.879, b=1,F=15 0.046, b=0,F=25 0.036, b=1,F=20 0.035
+   plug-in    p_new 0.935  P(rule 6') 0.004; P(F) 10: 0.000, 15: 0.053, 20: 0.809, 25: 0.134; b=0,F=20 0.596, b=1,F=20 0.161, b=0,F=25 0.112, b=2,F=20 0.045
+   plug-in    p_new 0.920  P(rule 6') 0.172; P(F) 10: 0.000, 15: 0.005, 20: 0.537, 25: 0.285; b=0,F=20 0.195, b=0,F=25 0.163, b=1,F=20 0.149, b=2,F=20 0.120
+   plug-in    p_new 0.900  P(rule 6') 0.541; P(F) 10: 0.000, 15: 0.000, 20: 0.070, 25: 0.389; rule 6' 0.520, b=1,F=25 0.141, b=0,F=25 0.120, b=2,F=25 0.100
+   plug-in    p_new 0.870  P(rule 6') 0.858; P(F) 10: 0.000, 15: 0.000, 20: 0.000, 25: 0.142; rule 6' 0.810, b=2,F=25 0.050, rule 6' (b = 4) 0.047, b=3,F=25 0.046
+   plug-in    p_new 0.840  P(rule 6') 0.998; P(F) 10: 0.000, 15: 0.000, 20: 0.000, 25: 0.003; rule 6' 0.997, b=3,F=25 0.002, b=2,F=25 0.001, rule 6' (b = 4) 0.001
+   D3 - 0.005 no new fits  P(rule 6') 0.050; P(F) 10: 0.000, 15: 0.396, 20: 0.359, 25: 0.195; b=3,F=15 0.235, b=2,F=20 0.223, b=2,F=15 0.161, b=1,F=20 0.095
+   D3 - 0.005 p_new 0.950  P(rule 6') 0.004; P(F) 10: 0.000, 15: 0.209, 20: 0.658, 25: 0.130; b=2,F=20 0.357, b=1,F=20 0.264, b=2,F=15 0.133, b=1,F=25 0.089
+   D3 - 0.005 p_new 0.935  P(rule 6') 0.114; P(F) 10: 0.000, 15: 0.099, 20: 0.616, 25: 0.172; b=2,F=20 0.317, b=3,F=20 0.171, b=1,F=20 0.127, rule 6' (b = 4) 0.082
+   D3 - 0.005 p_new 0.920  P(rule 6') 0.466; P(F) 10: 0.000, 15: 0.004, 20: 0.287, 25: 0.243; rule 6' 0.325, rule 6' (b = 4) 0.141, b=3,F=20 0.136, b=2,F=20 0.120
+   D3 - 0.005 p_new 0.900  P(rule 6') 0.777; P(F) 10: 0.000, 15: 0.000, 20: 0.021, 25: 0.202; rule 6' 0.646, rule 6' (b = 4) 0.132, b=3,F=25 0.106, b=2,F=25 0.085
+   D3 - 0.005 p_new 0.870  P(rule 6') 0.967; P(F) 10: 0.000, 15: 0.000, 20: 0.000, 25: 0.034; rule 6' 0.920, rule 6' (b = 4) 0.046, b=3,F=25 0.021, b=2,F=25 0.011
+   D3 - 0.005 p_new 0.840  P(rule 6') 1.000; P(F) 10: 0.000, 15: 0.000, 20: 0.000, 25: 0.000; rule 6' 1.000
