@@ -32,6 +32,24 @@
   - Open for release sequencing: if 0.2.11 ships before the regeneration, every moved record
     needs a `tests/canonical/reruns-pending.md` row and its page notes. Otherwise 0.2.11 waits
     for the regeneration.
+- PAUSED 2026-12-10 21:00Z (Eric: "save usage by stopping work not needed to support the next
+  pypi release"). All 0.2.12 prep is stopped; only the 0.2.11 joint regeneration continues.
+  - D7 DONE: valid, selected F_att=24 (`fixes/F5/d7/result/result.md`). Not used by 0.2.11: the
+    tmle branch `claude/project-thread-rnoq4v` stays at `ATT_ARM_FLOOR`=40 (regen records carry
+    labels at 40).
+  - Floor-24 tmle commit and the registered sparse-arm re-pin exist only as patches:
+    `fixes/F5/registered/repin/0001-*.patch` (floor 24) and `0002-*.patch` (re-pin). Apply them
+    on a fresh tmle branch from the 0.2.11 head after 0.2.11 merges. The local branch
+    `claude/project-thread-rnoq4v-d7` was never pushed (blocked); the card asking for it is moot
+    once 0.2.11 merges.
+  - Re-pin design review 1 (`registered/repin/review-1.md`) is NOT yet remediated: B2 (the 12-cell
+    pool passes 0.62), M1-M5, m1-m6. Two Eric cards are open: ATT claim scope (rec: 8 cells, k=6
+    mixture and steep-tail mirror filed red under X151) and family bar (rec: run with the ~0.89
+    forecast stated, 2x R on rule 3' cells). Next on resume: apply the chosen options and the
+    review fixes, get a confirming Opus review, set `RUN` in `registered/runner-brief.md` (blank
+    now; its counts still say 140,000 replicates / 6.5 core-h, the re-pin's are 164,400 /
+    7.6 core-h core + 63.3 core-h sl), then request runners.
+  - Findings F15-F17 still await Eric's acceptance (add the k=6 and steep-tail families).
 - F5 D7 PINNED 2026-12-10 (`fixes/F5/d7/`, plan rev 5.5): plans content 3b952a27, `RUN` set in
   the next brief-only commit; library 17bbd63c2b (src-identical to tmle 9029c60e). An ATT/ATC
   label floor selected monotonically from {20, 24, 28, 32, 40} on stream `x151-f5-d7`. 16 cells
@@ -119,3 +137,5 @@ One dated entry per step, newest last.
   for few-cluster-confirm, local CK under LOCALAPPDATA, inventory counts (57/28/16). D7: Eric's
   0.945 recorded, contingency dropped, `--pool-null` gated; D7 RUN pinned at 3b952a27. Regen RUN
   9029c60e = tmle head. Nothing launched.
+- 2026-12-10: D7 selected F_att=24; re-pin drafted and reviewed (review 1); 0.2.12 prep PAUSED
+  at 21:00Z per Eric, handoff above. 0.2.11 regen continues.
