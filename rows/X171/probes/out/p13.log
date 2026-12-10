@@ -1,0 +1,20 @@
+[OK ] initial_estimates keys == difference/level keys: True
+[OK ] initial_estimates finite in [-1,1]: True
+[OK ] n_folds (in-sample): 1
+[OK ] curve():                                        estimand  ...       support
+0             cif_regimen[never, cause1 @ t=10]  ...  experimental
+1             cif_regimen[never, cause1 @ t=20]  ...  experimental
+2             cif_regimen[never, cause2 @ t=10]  ...  experimental
+3             cif_regimen[never, cause2 @ t=20]  ...  experimental
+4            cif_regimen[always, cause1 @ t=10]  ...  experimenta
+[OK ] curve() psi matches mapping: True
+[OK ] curve(times=[20]): (6, 12)
+[ERR] curve(times=[15]) not a target: cleverly.exceptions.CapabilityError: 15 is not a target time, and a risk between target times solves no score equation of the fit; the target times are [10.0, 20.0]. Add 15 to horizons= and fit again.
+[ERR] curve('survival') with two causes: cleverly.exceptions.CapabilityError: this fit reports one cumulative incidence per cause, and 1 - one cause's incidence is not event-free survival, which is 1 - the sum of the incidences. Use scale='risk', or contrast() of the incidences of every cause for their sum.
+[OK ] replayability: Replayability(summarize)
+[OK ] contrast sum of causes: (ParameterEstimate(contrast(cif_regimen[always, cause1 @ t=20], cif_regimen[always, cause2 @ t=20...), 0.32630711925344835)
+[ERR] contrast unknown name: builtins.KeyError: 'nope'
+[ERR] contrast names as one string: builtins.KeyError: 'c'
+[OK ] ratio valid pair: ParameterEstimate(rr_regimen[always vs never, cause1 @ t=10]=0.49, experimental)
+[OK ] summary() first lines: ['             Risk by time under regimes, irregular visits (TMLE)', '==============================================================================', 'Question:     risk of each cause        Visit model:           Cox, main terms', '              (cause1, cause2) by each  Censoring model:       Cox, main terms', '              time under each regime    Treatment model:             lasso C=1', 'Ti
+[OK ] validate: ValidationReport(3 rows, passed)
