@@ -126,7 +126,7 @@ nothing.
   `$RUNS/<key>/checkpoints/cleverly-clustered-in-sample-tmle/{primary,properties}/`. The
   declared run keeps this scratch until the results PR merges.
 - **One archive per push.** Each push commits a single archive, `runs/ckpt.tgz`, holding the
-  scratch and the stdout log, as in `rows/X132/brief-declared.md`. The rate smoke's 1,800
+  scratch and the stdout log, as in `rows/X132/brief-declared.md` (closed row; at plans ae1962b0f5). The rate smoke's 1,800
   checkpoints made a 1.3 MB archive, so the full run's 74,000 should come to about 55 MB, one file. If the
   archive is over 90 MB, the block splits it (`split -b 90m`) into `runs/ckpt.tgz.part-aa`,
   `-ab`, and so on.
