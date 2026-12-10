@@ -71,6 +71,6 @@ pinned commit (`probes/law.py` is the two-cause exponential law with closed-form
 | walk replays S(S+1)/2 steps per block not kept (TR Memory) | disclosed; scale cells record steps (2 at 10k and 30k) |
 | "a fit takes a few seconds at 1,000 people" (UG `survival-exact-times.md:56`) | p07: 3 s at n 1,000, holds; growth past it is X170-F3 |
 | "At n = 4,000 a cross-fitted default fit takes 60 to 120 s" (TR `continuous-time-survival.md:596`) | consistent with the 3k/6k profile (33 s, 95 s); the doc states no growth in n, X170-F3 |
-| "the budget sets how many blocks are kept, so how long the walk runs" (TR Memory) | 10k: a 1 GB budget runs in the same time as the default 4.5 GB, X170-F4 (30k cell pending) |
+| "the budget sets how many blocks are kept, so how long the walk runs" (TR Memory) | a 1 GB budget runs in the same time as the default at 10k (4.5 GB) and 30k (9.4 GB), X170-F4 |
 | peak doubles about 2.5x when n doubles (TR Memory) | 10k to 30k peak 4.5 to 9.4 GB under the default cap (cap-bound, so not a test of the growth); the explicit-budget pair comes with the F3 re-measure |
 | bootstrap: one fit's memory per replicate under an explicit budget (TR Memory) | p04 at small n; scale re-measured with F3 |
