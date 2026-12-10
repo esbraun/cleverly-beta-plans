@@ -48,7 +48,7 @@ scratch under `/mnt/project-files`. The scratch is deleted at the end (section 8
 ## 0. Values (set `BLOCK`, `I` and `K` from the thread's launch message)
 
 `RUN` is the cleverly-tmle commit that holds the study. The commands read the pin line below from
-the pushed branch, so it stays in this exact form. It is unset until the design review confirms
+the pushed branch, so it stays in this exact form. It is set after the design review confirmed
 the declaration (see "For the row thread").
 
 ```text
@@ -143,14 +143,21 @@ Units already on disk are skipped. The most expensive units run first.
 ## 4. Check at the first checkpoint
 
 About 30 minutes after launch (`sl`: after the first unit lines), compare the logged `cpu/rep` with
-the smoke's rates:
+the study's cost table (`COST` in the module, probe and replays included), which is what `plan`
+budgets from:
 
-- core: 0.10-0.15 s for `_id` and `ATT30_*_id` cells, 0.4-0.75 s for `_noid` and `S*` cells (the
-  probe and its replays included), up to 1.5 s for `scale_*`;
+- core: about 0.17 s for a cross-fitted cell, 0.14 s for an in-sample (`IS_*`) cell and 0.45 s for
+  a `scale_*` cell;
 - sl: about 114 s a fit.
 
-If they run more than 50% above these, note your rate and `nproc --all` for the final report, and
-keep running.
+Also compare progress with the shard's budget. Run `cd $LIB && $SAS plan --shards 4` once; it
+prints each shard's units and core-hours (about 1.6 core-h a core shard, about 21 an `sl` shard).
+Wall time is that budget divided by the cores in use (`nproc --all`, the `--jobs` value), so on 4
+cores a core shard takes about 25 minutes and an `sl` shard about 5.3 hours. On fewer than 4 cores
+the run is slower in proportion; note it and keep running.
+
+If `cpu/rep` runs more than 50% above these, note your rate and `nproc --all` for the final
+report, and keep running.
 
 ## 5. Poll (foreground, the whole run)
 

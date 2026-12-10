@@ -2,7 +2,29 @@
 
 ## Current state
 
-- F5 REGISTERED STUDY DECLARED 2026-12-10 (design review next; `RUN` unset). cleverly-tmle
+- F5 REGISTERED STUDY REVIEWED, RUN SET 2026-12-10: `RUN` = cleverly-tmle
+  d1832abbdbe16e06644e904b5b48c9d3c5aacfcd (claude/project-thread-rnoq4v). The design review's
+  M1-M7 were answered there and in the brief:
+  - Rule 4' tests against 0.95 over every cell-estimand (whole cell and per band, gated and
+    reported) and over the pooled bands, in one Holm family. Filing is reporting.
+  - D6's stratum rules (per cell: Holm 0.01 against 0.935, n >= 200; pooled: Holm against 0.95
+    and CP99) are read and reported. The docstring names each deviation from plan section 7 and D6.
+  - Every coverage reading reports its SE ratio. The claim says near-floor unclustered half
+    widths are not calibrated (L0.02_noid ATE r 0.922, EY1 0.917).
+  - Safety counts fits whose status outranks the sparse label as labelled, and reports them.
+  - The brief's rates now come from `COST`, and progress is checked against `plan`.
+  - Family forecast unchanged at 0.9507. Next: start shards core 1/4-4/4 and sl 1/3-3/3.
+- FINDINGS FILED 2026-12-10, owner X151, pending Eric's acceptance (residuals the registered study
+  reports but does not claim; development numbers from the study's inputs):
+  - X151-F15, the ATT/ATC near the floor, c_lab in [F,2F), the F14 residual. Pooled dev
+    mix6_noid + ATT6_0.9_noid + SATT0.02_4 ATT: 2546/2732 = 0.932. Forecast pass at a 0.935 gate:
+    0.009 at the run's 2384 fits (0.017 at 2x, 0.034 at 4x); 0.36 at 0.92. Not gated; the claim
+    says ATT/ATC below 2F is not claimed.
+  - X151-F16, the steep-tail families (D5 group C). S0.01_4 ATE: 1195/2000 supported, 0.931,
+    r 0.875. S0.01_4 EY1: 0.924, r 0.872. SATT0.01_3 ATT: 0.924, r 0.912.
+  - X151-F17, the floor cells (D5 group E). L0.01_id ATE/EY1: 89/4000 supported, 0.899.
+    L0.01_noid ATE: 69 supported, 0.942.
+- F5 REGISTERED STUDY DECLARED 2026-12-10 (reviewed and amended, see above). cleverly-tmle
   claude/project-thread-rnoq4v 15518d45bc: `tests/studies/sparse_arm_support.py` (+ laws, inputs,
   `tests/unit/test_sparse_arm_support.py`, once tier). Pins b=0, F=20, F_is=160, kappa (z^2+1)/2,
   transfer/label off. 34 cells, 140k replicates: 17 gated (R 4000-10400 by the Jeffreys predictive,
