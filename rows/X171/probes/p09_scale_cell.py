@@ -5,7 +5,7 @@ Extra covariates: extra_p baseline columns, 70% N(0,1) AR(1)-correlated, 30% bin
 Prints the wall time, the share of it spent inside cleverly's Cox/logistic learner fits, the
 grid size, and the memory guard's two predicted peaks.
 """
-import sys, os, time, json
+import sys, os, time, json, resource
 import numpy as np
 sys.path.insert(0, os.getcwd())
 from tests.studies import continuous_time_longitudinal as study
@@ -30,7 +30,7 @@ if extra:
     cols["baseline"] = list(cols["baseline"]) + [f"X{j}" for j in range(extra)]
 
 # time spent in learner fits
-from cleverly.survival import hazards
+from cleverly.survival import cox as hazards
 import sklearn.linear_model as lm
 spent = [0.0]
 def wrap(cls, name):
@@ -42,7 +42,7 @@ def wrap(cls, name):
         finally:
             spent[0] += time.perf_counter() - t
     setattr(cls, name, inner)
-for cls in {getattr(hazards, c) for c in dir(hazards) if c.endswith(("Hazard", "Aalen")) and isinstance(getattr(hazards, c), type)}:
+for cls in {getattr(hazards, c) for c in dir(hazards) if c in ("CoxHazard", "StratifiedNelsonAalen") and isinstance(getattr(hazards, c), type)}:
     if hasattr(cls, "fit"):
         wrap(cls, "fit")
 wrap(lm.LogisticRegression, "fit")
@@ -64,4 +64,6 @@ print(json.dumps({"law": law, "n": n, "p": 3 + extra, "rows": len(frame), "regim
                   "wall_s": round(wall, 1), "learner_fit_s": round(spent[0], 1),
                   "grid_size": int(rec.grid_size), "caps": [int(c) for c in rec.caps],
                   "guard": str(captured.get("guard"))[:400],
-                  "labels": sorted({e.support.label for e in res.values()})}))
+                  "labels": sorted({e.support.label for e in res.values()}),
+                  "peak_rss_mb": round(max(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
+                                           resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss) / 1024)}))
