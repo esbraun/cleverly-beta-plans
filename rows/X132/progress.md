@@ -164,3 +164,12 @@ One dated entry per step, newest last.
 - **Running jobs.** None.
 - **Open decisions.** Eric card: ship 0.2.11 without the sampling-design checks (recommended).
 - **Next step.** Merge #1118 when green, open the registration PR. Designs: P0-C design rows (5.2 table: two-phase, case-control (i)/(ii), replicate F and floor-40, design bands) in the families pilot, Opus study review, runners, then gate or keep descriptive per the result, docs, designs PR.
+
+- 2026-12-10: #1118 main-merged at tmle 93daac7633 to clear the conflict with #1121 (article fix in `_weight_refusals.py`, ported onto the branch's refusals; 112 targeted tests pass). Designs P0-C pilot (`tests/studies/inverse_weight_calibration_designs_pilot.py`) reviewed three times: `study-review-designs-C.md`, `-C-2.md`, `-C-3.md`; fixes at tmle 98843edf3f, f4313046b4, 531f7cb92e, 23b50e4cb2 (each two-phase witness row on its own reference gate; band control that drops the phase-two sampling term, about 0.19 rejection against 0.015 shipped in a 400-key probe). Final verdict: ship to runner. Expected outcome: two-phase members and bands likely stay descriptive (members slightly conservative at the 0.005 edge; W1^2 band 0.017 at 0.0125). Brief `brief-designs-p0c.md` (commit 23b50e4cb2, about 6 CPU-h, one Sonnet runner). Reviewer suggests a later effective-df replicate reference; not a blocker.
+
+### Handoff (2026-12-10, designs pilot)
+
+- **State.** #1118 waits on CI at 93daac7633. Registration on `claude/x132-lafam-reg` (54ea8703) opens after #1118 merges. Designs pilot reviewed and ready to run.
+- **Running jobs.** One designs pilot runner (`brief-designs-p0c.md`) once the coordinator starts it; it reports to the row thread.
+- **Open decisions.** Eric card: ship 0.2.11 without the sampling-design checks (recommended).
+- **Next step.** Merge #1118, open the registration PR. When the pilot reports: set each design switch from its gates (or keep descriptive), update scope-and-refusals and validation-methods, run docs_impact, open the designs PR (shared-test edits noted).
