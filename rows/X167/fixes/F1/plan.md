@@ -1,7 +1,8 @@
 # X167-F1 fix plan: a Deep LTMLE fit stores each token at its own width, builds padded chunks on demand, and the memory guard sees it
 
-Rev 3, 2026-12-10. Rev 2 answered [review 1](review-1.md); rev 3 answers
-[review 2](review-2.md) (ready after five must-fix items). "Review dispositions" at the end maps
+Rev 3.1, 2026-12-10. Rev 2 answered [review 1](review-1.md); rev 3 answered
+[review 2](review-2.md) (ready after five must-fix items); rev 3.1 answers the delta check
+[review 3](review-3.md) (ready after three must-fix items, no further full review asked). "Review dispositions" at the end maps
 each item to its change. One cleverly-tmle PR. Finding:
 [X167-F1](../../../../external-review/library-audit-2026-12-06/findings/X167-F1.md) (blocker,
 memory), with the `n_jobs` and time evidence of
@@ -104,7 +105,8 @@ recursion phase's line is X137's and X136's.
    carry equal to the sequential reference for a C-ordered copy of an F-ordered source. No new
    buffer: the chunk buffer is reused. Padded columns: values zero, total positive, so centre 0,
    spread 0, scale 1, as at the pin. An exact-equality test (`np.array_equal`) against the pin's
-   `_token_scale` (copied verbatim into the test module as the reference) covers `w_b = 1`, a
+   `_token_scale` (copied verbatim into the test module as the reference, and fed from the pin's
+   `panel_tokens` padded array, also copied verbatim, review 3 should-fix 7) covers `w_b = 1`, a
    `(n, 1)` time-varying block (`w_t = 1`), a baseline built through
    `LongitudinalData.from_frame` (F-ordered, not a hand-made C array), an empty block, unequal
    node widths, T = 1, n not a multiple of the chunk rows with a last chunk of one row, and
@@ -119,8 +121,11 @@ recursion phase's line is X137's and X136's.
      float64 buffer;
    - forward chunks (evaluation and prediction), which `joint_loss` takes as the observed and
      all R counterfactual float32 inputs together (`transformer.py:1004-1013`):
-     `rows = max(1, CHUNK_BYTES // (S * W * 4 * (R + 1)))`, so the `R + 1` float32 casts are
-     inside the budget, and many-regimen fits scale with it.
+     `rows = max(1, CHUNK_BYTES // (S * (4 * W * (R + 1) + 4 * act_per_token)))`, where
+     `act_per_token = (R + 1) x n_layers x (c1 x d_model + d_ff + n_heads x S)` is the module's
+     no-grad activation width per token (the same bracket as the guard's activation term), so
+     the `R + 1` float32 casts and the forward activations are both inside the budget
+     (review 3 item 2); many-regimen and wide-module fits scale with it.
    `predict_batch_size` stays the user's cap on prediction rows; the effective prediction chunk is
    the smaller of it and the byte-derived rows. Mini-batches of training (`batch_size=64`) are
    already small and keep their size and RNG stream.
@@ -250,30 +255,45 @@ recursion phase's line is X137's and X136's.
     families do.
     **Functional form** (written into the module docstring beside the shipped families,
     `_memory_guard.py:8-25`; C = computed from shapes, F = fitted):
-    - `whole_joint = jobs x TORCH_BYTES (F) + panel (C)`, where `TORCH_BYTES` is the rise of a
-      worker that imports torch and builds the network, added on top of the existing
-      `started = jobs x WORKER_BYTES + HELPER_BYTES` (`:1464`; `WORKER_BYTES` is an idle loky
-      worker without torch, `:307`), not in place of it; `panel = n x 8 x (w_b + sum w_t + 3T)`
-      plus the per-unit vectors, once in the parent and once more in `/dev/shm` when
-      `n_jobs > 1`.
+    - `TORCH_BYTES` (F) is the rise of a process that imports torch and builds the network; it
+      is added on top of an idle loky worker's `WORKER_BYTES` (`:307`), never in place of it.
+      `panel = n x 8 x (w_b + sum w_t + 3T)` plus the per-unit vectors (C); `panel_parent` is
+      the parent's copy and `panel_shm` the `/dev/shm` copy when `n_jobs > 1`.
     - per concurrent worker (`effective_jobs`): `cache = n_fit x compact width x 4` (C);
       `chunks = _chunk_bytes() x 2` (C: one float64 build buffer, one forward chunk set);
       `params = 4 x P x (2 + 1[keep_optimizer_state])` for parameters, gradients and Adam's two
       moments (C, from the module's parameter count); `activations = A x batch_size x S x
-      n_layers x (c1 x d_model + d_ff + n_heads x S)` (A F, the bracket C); the ensemble mean
+      n_layers x (c1 x d_model + d_ff + n_heads x S)` (A F, the bracket C) at the larger of
+      `batch_size` rows with gradients and the forward-chunk rows of change 3 under `no_grad`
+      (`max(training batch, forward rows x no_grad factor)`, review 3 item 2); the ensemble mean
       `8 x n_test x (R + 1)` (C); and a per-unit residual `B x n_fit x compact width` (F) for what
       the shapes do not name (loss and weight vectors, index arrays).
-    - The joint term enters `predict()` in `kept` beside `pooled` and `drift`, so for the stacked
-      fit the prediction is `max(joint phase, recursion phase)` (the phases do not overlap;
-      `joint_fold_fits` returns before `untargeted_fold_recursions`); the per-worker
-      `TORCH_BYTES` enters `whole`. For `joint_initial="network"` the joint phase is compared
-      with the targeting step's arrays from the existing families, the same `max`.
+    - **Placement (review 3 item 1).** The joint fit and the recursion do not overlap
+      (`joint_fold_fits` returns before `untargeted_fold_recursions`), so `predict()` takes the
+      larger of two phases instead of adding the joint term to `kept`:
+      `joint_phase = panel_parent + TORCH_BYTES + (per_worker if effective_jobs == 1 else
+      min(jobs, folds) x per_worker + panel_shm + jobs x (WORKER_BYTES + TORCH_BYTES) +
+      HELPER_BYTES)`;
+      `recursion_phase = kept + max(workers, bootstrap)` as shipped;
+      `predicted = MARGIN x (max(joint_phase, recursion_phase) + band + learner)`.
+      For the stack, `recursion_phase` is the shipped prediction of the recursion's family; for
+      `joint_initial="network"`, it is the targeting step's arrays, with `draw` supplied by the
+      point-treatment LTMLE family (`kept`, `workers` and `bootstrap` from its constants). The
+      joint counts come from a new `FitCounts` field `joint` (None when no joint fit is
+      planned), filled from `_planned_fits` (`estimator.py:8356-8370`) with `n`, `S`, `W`,
+      compact width, `R`, `n_networks`, the module's parameter count and its shape bracket.
     **Calibration rule:** the joint constants follow the learner-allowance precedent
     (`_memory_guard.py:96-108`): fitted so that every calibration cell's margined prediction is at
     least `MARGIN` times its traced NumPy peak and at least `LEARNER_RESIDENT_FLOOR` times its
     measured RSS rise (fresh subprocess per cell; tracemalloc does not see torch's native
     allocations), not a bare RSS fit multiplied by `MARGIN` (which would double-count the
-    resident excess). The refusal uses the existing `_factor()` and `FACTOR` (`:1715-1718`).
+    resident excess). The linear program's objective is the shipped one: minimise the largest
+    margined prediction-to-measurement ratio over the calibration cells, subject to both floors
+    (review 3 item 4). The refusal uses the existing `_factor()` and `FACTOR` (`:1715-1718`); if
+    any joint calibration or check cell's margined ratio exceeds `FACTOR`, `_factor()` gains a
+    joint branch with its own factor, set by the same rule, before the PR. Held-out cells outside
+    the grid's `RANGE` (n 100k and R0, against a 2k to 30k grid) are extrapolation checks and
+    are reported as such (review 3 item 5).
     **Grid** (each fitted count varies; harness law otherwise): n 2k, 5k, 10k, 30k at the default
     width; width p = 20, 100, 400 and the 1,000-level categorical at 5k; T = 3, 5, 8 at 5k;
     R = 1, 2, 4 at 5k; `n_networks` 1 and 5 at 5k; tiny and default network at every n; `n_jobs`
@@ -295,7 +315,13 @@ recursion phase's line is X137's and X136's.
     300 at n = 100k (tiny network; section 4's p ladder, since the joint path's memory grows with
     width), R2 (n = 100k, p = 300, L1), a 1,000-level categorical at 10k, `n_jobs=4` at 10k and
     R0, `full_path_ensemble` at 10k, `n_folds=1` and `2` at 10k, and `n_folds=1` with
-    `full_path_ensemble` at 10k. The 1M extrapolation is fitted on the 10k to 300k tiny-network
+    `full_path_ensemble` at 10k; a pin-against-branch wall-time pair at 10k (default route,
+    review 3 item 6). **Time cell (review 3 item 3):** the default-route R1 cell,
+    `joint_initial="network"`, default `TDTransformer()`, `n_folds=10`, `n_jobs=1`, on 4 cores,
+    wall time recorded; it decides the time class below. The stack R1 cell stays for memory.
+    Timings follow the audit plan's medians of at least 3 repeats except at R1, where one run is
+    accepted unless it reads within 15% of 1 h or 4 h, in which case it is repeated twice more
+    (or the single run is recorded as an exception with the reason, review 3 should-fix 2). The 1M extrapolation is fitted on the 10k to 300k tiny-network
     cells and the R0 default cell. **Phase peaks:** the runner brief has the probe write a stage
     marker and sample RSS (0.2 s) plus PSS over workers and `/dev/shm` usage; the joint phase's
     peak is the sampled high-water mark up to the end of `fit_networks`, the recursion phase's
@@ -346,15 +372,17 @@ unmeasured factor, so the provisional class is **slow (1 to 4 h), possibly unusa
 extrapolates to about 15 to 22 h at R1 on one thread. The ensemble cell `ensemble-n2k` was still
 running at plan time; its record is added to `rows/X167/scale/` when it finishes.
 
-Decision rule, applied by the fix thread from change 11's R1 cell (wall time recorded on 4
-cores; the change 8 A/B also records pin against branch wall time per fit):
+Decision rule, applied by the fix thread from change 11's default-route R1 time cell (wall time
+on 4 cores; the change 8 A/B and the 10k pair also record pin against branch wall time):
 - under 4 h: the class (usable or slow) is recorded in the X137 evidence table and the docs
   (`run-time-and-memory.md` "The joint network" gets the measured R1 time); no finding;
 - over 4 h: the thread files X167-F3 (major, class `time`) with a fix-table entry and fixes it in
-  this PR, as the audit plan allows: the fit states its cost before training (network count =
-  folds x `n_networks`, the epoch bound, and the measured per-epoch rate projected from the
-  first epoch, logged through the library's existing progress channel) and the docs name the
-  cheaper options (`max_epochs`, `patience`, a smaller `d_model`); it is then reported to Eric as
+  this PR, as the audit plan allows: the fit states its cost before running, from
+  `_planned_fits` (network count = folds x `n_networks`, which the thread first checks
+  `_planned_fits` counts, and the epoch bound), and the docs and the statement name the cheaper
+  options (`max_epochs`, `patience`, a smaller `d_model`, fewer folds). A projection from the
+  first epoch's measured rate is an extra progress line, not the cost statement. F3 gets its
+  own Opus medium review before the PR (review 3 should-fix 3) and is then reported to Eric as
   information, as the audit plan says.
 - The branch's wall time per fit must not exceed the pin's by more than section 4's overhead
   line (max(2 min, 0.5 x the R1 learner time)); if the float32 cache (change 4) does not hold
@@ -416,3 +444,19 @@ Review 2:
 | 14 order | Order: calibration and guard before the implementation review |
 | 15 section 4 ladders | change 11: 300k, p ladder at 100k, R2 |
 | 16 new test module | Tests section |
+
+Review 3 (delta check of rev 3; its numeric checks of the statistics carry and the float32 cache
+passed):
+
+| item | where answered |
+| --- | --- |
+| must-fix 1 guard placement | change 10 "Placement": `max(joint_phase, recursion_phase)`, `FitCounts.joint`, draw family for `"network"` |
+| must-fix 2 forward activations | change 3 forward rows include `act_per_token`; change 10 activation term is the max of training batch and forward rows |
+| must-fix 3 default-route time cell | change 11 time cell (network, default module, 10 folds, `n_jobs=1`, 4 cores); decision rule reads it |
+| should-fix 1 cost from planned_fits | decision rule: cost statement from `_planned_fits`; first-epoch projection is an extra line |
+| should-fix 2 repeat rule | change 11 time cell repeat rule |
+| should-fix 3 F3 review | decision rule |
+| should-fix 4 LP objective, `_factor()` | change 10 calibration rule |
+| should-fix 5 extrapolation checks | change 10 calibration rule |
+| should-fix 6 wall-time pair at 10k | change 11 |
+| should-fix 7 verbatim pin panel | change 2 exact test |
