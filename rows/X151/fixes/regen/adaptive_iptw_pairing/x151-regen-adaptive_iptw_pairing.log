@@ -1,0 +1,604 @@
+run scratch: C:\Users\erics\AppData\Local\cleverly\runs\adaptive-iptw-pairing\d4b3bda2e8f5
+regenerating Adaptive-propensity IPTW against drtmle: 1000 x n=2000
+scenario sizes: {'pd_known_arms': 2000, 'pd_known_arms_one_step': 2000, 'pd_known_regimes': 2000, 'pd_known_regimes_one_step': 2000, 'st_known': 3000, 'p_insample': 3000, 'p_rate_insample': 3000, 'm_insample': 2000, 'm_rate_insample': 2000, 'c_l1_insample': 2000, 'c_l3_insample': 2000, 'pd_regimes_insample': 2000, 'cn_insample': 2000, 'rm': 3000, 'ma_arms': 2000, 'ma_regime': 2000, 'c_l1_crossfit': 2000, 'c_l1_crossfit_one_step': 2000, 'c_l3_crossfit': 2000, 'c_l3_crossfit_one_step': 2000, 'cn_crossfit': 2000, 'cn_crossfit_one_step': 2000, 'ma_crossfit': 2000, 'ma_crossfit_one_step': 2000}
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 519B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c
+#2 DONE 0.7s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/3] FROM docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c
+#4 resolve docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c 0.0s done
+#4 DONE 0.0s
+
+#5 [2/3] RUN install2.r --error --skipinstalled remotes     && Rscript -e "remotes::install_github('benkeser/drtmle@538a3a264c1ca984b6d88978ca7f96165f43152c', upgrade = 'never', dependencies = NA)"     && Rscript -e "stopifnot(as.character(packageVersion('drtmle')) == '1.1.2')"
+#5 CACHED
+
+#6 [3/3] WORKDIR /work
+#6 CACHED
+
+#7 exporting to image
+#7 exporting layers done
+#7 exporting manifest sha256:d4e2881ece17d88ae2eb0b6c67291465cb1cd22683039da92ab33880e62219a9 done
+#7 exporting config sha256:aba78b9b68500cb3bee5b8cbf79b36253f0cc065cd9c4642598a548b62f78fad done
+#7 naming to docker.io/library/cleverly-drtmle-reference:538a3a2 done
+#7 unpacking to docker.io/library/cleverly-drtmle-reference:538a3a2 done
+#7 DONE 0.0s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/r2x2ixk06j9okj78nggwhilzu
+calibration g000000001: peak_growth 5 MB, private_after_gc 495 MB, per_worker 500 MB
+calibration g000000002: peak_growth 5 MB, private_after_gc 497 MB, per_worker 502 MB
+calibration g000000003: peak_growth 5 MB, private_after_gc 502 MB, per_worker 506 MB
+calibration g000000004: peak_growth 5 MB, private_after_gc 505 MB, per_worker 510 MB
+calibration g000000005: peak_growth 5 MB, private_after_gc 472 MB, per_worker 477 MB
+calibration g000000006: peak_growth 5 MB, private_after_gc 453 MB, per_worker 457 MB
+calibration g000000007: peak_growth 5 MB, private_after_gc 462 MB, per_worker 466 MB
+calibration g000000008: peak_growth 5 MB, private_after_gc 458 MB, per_worker 463 MB
+calibration g000000009: peak_growth 5 MB, private_after_gc 461 MB, per_worker 465 MB
+calibration g000000010: peak_growth 5 MB, private_after_gc 457 MB, per_worker 462 MB
+calibration g000000011: peak_growth 5 MB, private_after_gc 459 MB, per_worker 464 MB
+calibration g000000012: peak_growth 5 MB, private_after_gc 462 MB, per_worker 466 MB
+calibration g000000013: peak_growth 5 MB, private_after_gc 459 MB, per_worker 463 MB
+calibration g000000014: peak_growth 5 MB, private_after_gc 460 MB, per_worker 464 MB
+calibration g000000015: peak_growth 5 MB, private_after_gc 456 MB, per_worker 461 MB
+calibration g000000016: peak_growth 5 MB, private_after_gc 445 MB, per_worker 449 MB
+calibration g000000017: peak_growth 5 MB, private_after_gc 469 MB, per_worker 474 MB
+calibration g000000018: peak_growth 5 MB, private_after_gc 471 MB, per_worker 476 MB
+calibration g000000019: peak_growth 5 MB, private_after_gc 467 MB, per_worker 472 MB
+calibration g000000020: peak_growth 5 MB, private_after_gc 467 MB, per_worker 472 MB
+calibration g000000021: peak_growth 5 MB, private_after_gc 494 MB, per_worker 499 MB
+calibration g000000022: peak_growth 5 MB, private_after_gc 500 MB, per_worker 505 MB
+calibration g000000023: peak_growth 5 MB, private_after_gc 466 MB, per_worker 471 MB
+calibration g000000024: peak_growth 5 MB, private_after_gc 465 MB, per_worker 470 MB
+calibration: parent private 956 MB; MemTotal 24032 MB, MemAvailable 21070 MB, cgroup limit none
+MemTotal 24032 MB, MemAvailable 21567 MB, cgroup limit none
+calibration: group g000000004: peak_growth 5 MB, private_after_gc 505 MB, per_worker 510 MB
+declared per-worker MB: none
+parent private MB: 956
+worker plan: granted 16, worker cap none, per-worker 510 MB, factor 1.25, share 0.84999999999999998, available 21590 MB, workers 16, binding cores
+fitting 24000 samples on 16 cores
+cleared 0 stale start markers without counting them as kills
+resumed: reused 0 groups, fitting 24000
+completed 10/24000 samples
+completed 30/24000 samples
+completed 40/24000 samples
+completed 20/24000 samples
+completed 50/24000 samples
+completed 80/24000 samples
+completed 70/24000 samples
+completed 90/24000 samples
+completed 60/24000 samples
+completed 120/24000 samples
+completed 160/24000 samples
+completed 130/24000 samples
+completed 110/24000 samples
+completed 200/24000 samples
+completed 170/24000 samples
+completed 150/24000 samples
+completed 100/24000 samples
+completed 240/24000 samples
+completed 210/24000 samples
+completed 140/24000 samples
+completed 190/24000 samples
+completed 280/24000 samples
+completed 230/24000 samples
+completed 250/24000 samples
+completed 320/24000 samples
+completed 290/24000 samples
+completed 180/24000 samples
+completed 270/24000 samples
+completed 360/24000 samples
+completed 400/24000 samples
+completed 310/24000 samples
+completed 330/24000 samples
+completed 370/24000 samples
+completed 220/24000 samples
+completed 350/24000 samples
+completed 440/24000 samples
+completed 390/24000 samples
+completed 480/24000 samples
+completed 410/24000 samples
+completed 260/24000 samples
+completed 450/24000 samples
+completed 560/24000 samples
+completed 430/24000 samples
+completed 520/24000 samples
+completed 470/24000 samples
+completed 490/24000 samples
+completed 300/24000 samples
+completed 530/24000 samples
+completed 640/24000 samples
+completed 510/24000 samples
+completed 600/24000 samples
+completed 550/24000 samples
+completed 340/24000 samples
+completed 570/24000 samples
+completed 610/24000 samples
+completed 720/24000 samples
+completed 680/24000 samples
+completed 590/24000 samples
+completed 630/24000 samples
+completed 380/24000 samples
+completed 650/24000 samples
+completed 800/24000 samples
+completed 690/24000 samples
+completed 760/24000 samples
+completed 420/24000 samples
+completed 710/24000 samples
+completed 670/24000 samples
+completed 730/24000 samples
+completed 880/24000 samples
+completed 770/24000 samples
+completed 840/24000 samples
+completed 790/24000 samples
+completed 750/24000 samples
+completed 460/24000 samples
+completed 960/24000 samples
+completed 810/24000 samples
+completed 920/24000 samples
+completed 850/24000 samples
+completed 500/24000 samples
+completed 870/24000 samples
+completed 830/24000 samples
+completed 1040/24000 samples
+completed 890/24000 samples
+completed 1000/24000 samples
+completed 930/24000 samples
+completed 950/24000 samples
+completed 1120/24000 samples
+completed 910/24000 samples
+completed 540/24000 samples
+completed 970/24000 samples
+completed 1080/24000 samples
+completed 580/24000 samples
+completed 1010/24000 samples
+completed 1030/24000 samples
+completed 1200/24000 samples
+completed 990/24000 samples
+completed 1160/24000 samples
+completed 1050/24000 samples
+completed 1090/24000 samples
+completed 1110/24000 samples
+completed 1280/24000 samples
+completed 620/24000 samples
+completed 1070/24000 samples
+completed 1240/24000 samples
+completed 660/24000 samples
+completed 1130/24000 samples
+completed 1170/24000 samples
+completed 1190/24000 samples
+completed 1360/24000 samples
+completed 1150/24000 samples
+completed 1320/24000 samples
+completed 1210/24000 samples
+completed 1270/24000 samples
+completed 1250/24000 samples
+completed 1440/24000 samples
+completed 700/24000 samples
+completed 1400/24000 samples
+completed 1230/24000 samples
+completed 740/24000 samples
+completed 1290/24000 samples
+completed 1350/24000 samples
+completed 1330/24000 samples
+completed 1520/24000 samples
+completed 1480/24000 samples
+completed 1310/24000 samples
+completed 1370/24000 samples
+completed 1600/24000 samples
+completed 1430/24000 samples
+completed 1410/24000 samples
+completed 820/24000 samples
+completed 1390/24000 samples
+completed 780/24000 samples
+completed 1560/24000 samples
+completed 1450/24000 samples
+completed 1510/24000 samples
+completed 1680/24000 samples
+completed 1490/24000 samples
+completed 1470/24000 samples
+completed 1640/24000 samples
+completed 1530/24000 samples
+completed 1760/24000 samples
+completed 1590/24000 samples
+completed 1570/24000 samples
+completed 900/24000 samples
+completed 860/24000 samples
+completed 1720/24000 samples
+completed 1550/24000 samples
+completed 1840/24000 samples
+completed 1610/24000 samples
+completed 1650/24000 samples
+completed 1670/24000 samples
+completed 1630/24000 samples
+completed 1800/24000 samples
+completed 1690/24000 samples
+completed 980/24000 samples
+completed 1920/24000 samples
+completed 1750/24000 samples
+completed 1730/24000 samples
+completed 940/24000 samples
+completed 1710/24000 samples
+completed 1880/24000 samples
+completed 1770/24000 samples
+completed 2000/24000 samples
+completed 1830/24000 samples
+completed 1810/24000 samples
+completed 1960/24000 samples
+completed 1790/24000 samples
+completed 2080/24000 samples
+completed 1850/24000 samples
+completed 1060/24000 samples
+completed 1910/24000 samples
+completed 1020/24000 samples
+completed 1890/24000 samples
+completed 2040/24000 samples
+completed 1870/24000 samples
+completed 1930/24000 samples
+completed 2160/24000 samples
+completed 1990/24000 samples
+completed 2120/24000 samples
+completed 1970/24000 samples
+completed 1950/24000 samples
+completed 1140/24000 samples
+completed 2240/24000 samples
+completed 1100/24000 samples
+completed 2010/24000 samples
+completed 2200/24000 samples
+completed 2070/24000 samples
+completed 2050/24000 samples
+completed 2030/24000 samples
+completed 2320/24000 samples
+completed 2280/24000 samples
+completed 2090/24000 samples
+completed 2130/24000 samples
+completed 2150/24000 samples
+completed 2110/24000 samples
+completed 1220/24000 samples
+completed 2400/24000 samples
+completed 2360/24000 samples
+completed 2170/24000 samples
+completed 1180/24000 samples
+completed 2210/24000 samples
+completed 2230/24000 samples
+completed 2190/24000 samples
+completed 2440/24000 samples
+completed 2480/24000 samples
+completed 2310/24000 samples
+completed 2290/24000 samples
+completed 2250/24000 samples
+completed 2270/24000 samples
+completed 1300/24000 samples
+completed 2560/24000 samples
+completed 2520/24000 samples
+completed 1260/24000 samples
+completed 2370/24000 samples
+completed 2390/24000 samples
+completed 2330/24000 samples
+completed 2350/24000 samples
+completed 2600/24000 samples
+completed 2640/24000 samples
+completed 2450/24000 samples
+completed 2470/24000 samples
+completed 2410/24000 samples
+completed 2430/24000 samples
+completed 2680/24000 samples
+completed 1380/24000 samples
+completed 2720/24000 samples
+completed 1340/24000 samples
+completed 2530/24000 samples
+completed 2550/24000 samples
+completed 2490/24000 samples
+completed 2510/24000 samples
+completed 2800/24000 samples
+completed 2760/24000 samples
+completed 2610/24000 samples
+completed 2630/24000 samples
+completed 2590/24000 samples
+completed 1460/24000 samples
+completed 2840/24000 samples
+completed 2880/24000 samples
+completed 2570/24000 samples
+completed 2710/24000 samples
+completed 2690/24000 samples
+completed 1420/24000 samples
+completed 2920/24000 samples
+completed 2960/24000 samples
+completed 2670/24000 samples
+completed 2650/24000 samples
+completed 2790/24000 samples
+completed 2770/24000 samples
+completed 1540/24000 samples
+completed 3040/24000 samples
+completed 3000/24000 samples
+completed 2750/24000 samples
+completed 2730/24000 samples
+completed 2850/24000 samples
+completed 3120/24000 samples
+completed 2870/24000 samples
+completed 3080/24000 samples
+completed 1500/24000 samples
+completed 2830/24000 samples
+completed 2810/24000 samples
+completed 1620/24000 samples
+completed 3160/24000 samples
+completed 3200/24000 samples
+completed 2950/24000 samples
+completed 2930/24000 samples
+completed 2910/24000 samples
+completed 2890/24000 samples
+completed 3280/24000 samples
+completed 3030/24000 samples
+completed 3240/24000 samples
+completed 1580/24000 samples
+completed 3010/24000 samples
+completed 2990/24000 samples
+completed 1700/24000 samples
+completed 2970/24000 samples
+completed 3110/24000 samples
+completed 3320/24000 samples
+completed 3360/24000 samples
+completed 3090/24000 samples
+completed 3070/24000 samples
+completed 3050/24000 samples
+completed 1660/24000 samples
+completed 3440/24000 samples
+completed 3190/24000 samples
+completed 3400/24000 samples
+completed 3150/24000 samples
+completed 3170/24000 samples
+completed 1780/24000 samples
+completed 3130/24000 samples
+completed 3520/24000 samples
+completed 3270/24000 samples
+completed 3230/24000 samples
+completed 3480/24000 samples
+completed 3250/24000 samples
+completed 1740/24000 samples
+completed 3210/24000 samples
+completed 3600/24000 samples
+completed 3350/24000 samples
+completed 1860/24000 samples
+completed 3310/24000 samples
+completed 3560/24000 samples
+completed 3330/24000 samples
+completed 3290/24000 samples
+completed 3680/24000 samples
+completed 3430/24000 samples
+completed 3390/24000 samples
+completed 3640/24000 samples
+completed 3410/24000 samples
+completed 1820/24000 samples
+completed 3760/24000 samples
+completed 3370/24000 samples
+completed 1940/24000 samples
+completed 3510/24000 samples
+completed 3490/24000 samples
+completed 3470/24000 samples
+completed 3720/24000 samples
+completed 3840/24000 samples
+completed 3450/24000 samples
+completed 3570/24000 samples
+completed 3590/24000 samples
+completed 3800/24000 samples
+completed 3550/24000 samples
+completed 1900/24000 samples
+completed 3920/24000 samples
+completed 2020/24000 samples
+completed 3530/24000 samples
+completed 3650/24000 samples
+completed 3670/24000 samples
+completed 3880/24000 samples
+completed 3630/24000 samples
+completed 4000/24000 samples
+completed 3610/24000 samples
+completed 1980/24000 samples
+completed 3730/24000 samples
+completed 3750/24000 samples
+completed 2100/24000 samples
+completed 3960/24000 samples
+completed 4080/24000 samples
+completed 3710/24000 samples
+completed 3690/24000 samples
+completed 3810/24000 samples
+completed 4160/24000 samples
+completed 3830/24000 samples
+completed 4040/24000 samples
+completed 3790/24000 samples
+completed 3770/24000 samples
+completed 2060/24000 samples
+completed 2180/24000 samples
+completed 3890/24000 samples
+completed 4240/24000 samples
+completed 3910/24000 samples
+completed 4120/24000 samples
+completed 3870/24000 samples
+completed 3850/24000 samples
+completed 3970/24000 samples
+completed 4320/24000 samples
+completed 3990/24000 samples
+completed 4200/24000 samples
+completed 3950/24000 samples
+completed 2140/24000 samples
+completed 3930/24000 samples
+completed 2260/24000 samples
+completed 4400/24000 samples
+completed 4050/24000 samples
+completed 4070/24000 samples
+completed 4030/24000 samples
+completed 4280/24000 samples
+completed 4010/24000 samples
+completed 4480/24000 samples
+completed 4130/24000 samples
+completed 4150/24000 samples
+completed 2220/24000 samples
+completed 4360/24000 samples
+completed 4110/24000 samples
+completed 4090/24000 samples
+completed 4560/24000 samples
+completed 4210/24000 samples
+completed 2340/24000 samples
+completed 4230/24000 samples
+completed 4440/24000 samples
+completed 4190/24000 samples
+completed 4170/24000 samples
+completed 4640/24000 samples
+completed 2300/24000 samples
+completed 4290/24000 samples
+completed 4310/24000 samples
+completed 4520/24000 samples
+completed 4720/24000 samples
+completed 4270/24000 samples
+completed 4250/24000 samples
+completed 2420/24000 samples
+completed 4370/24000 samples
+completed 4390/24000 samples
+completed 4600/24000 samples
+completed 4800/24000 samples
+completed 4330/24000 samples
+completed 2380/24000 samples
+completed 4350/24000 samples
+completed 4450/24000 samples
+completed 4470/24000 samples
+completed 4680/24000 samples
+completed 4880/24000 samples
+completed 2500/24000 samples
+completed 4410/24000 samples
+completed 4430/24000 samples
+completed 4530/24000 samples
+completed 4760/24000 samples
+completed 4550/24000 samples
+completed 4960/24000 samples
+completed 2460/24000 samples
+completed 4490/24000 samples
+completed 4610/24000 samples
+completed 4510/24000 samples
+completed 4840/24000 samples
+completed 4630/24000 samples
+completed 2580/24000 samples
+completed 5040/24000 samples
+completed 4570/24000 samples
+completed 4690/24000 samples
+completed 4920/24000 samples
+completed 4590/24000 samples
+completed 4710/24000 samples
+completed 2540/24000 samples
+completed 5120/24000 samples
+completed 4650/24000 samples
+completed 4770/24000 samples
+completed 5000/24000 samples
+completed 2660/24000 samples
+completed 4790/24000 samples
+completed 5200/24000 samples
+completed 4670/24000 samples
+completed 5080/24000 samples
+completed 4850/24000 samples
+completed 4730/24000 samples
+completed 4870/24000 samples
+completed 2620/24000 samples
+completed 5280/24000 samples
+completed 4750/24000 samples
+completed 4810/24000 samples
+completed 4930/24000 samples
+completed 5160/24000 samples
+completed 2740/24000 samples
+completed 4950/24000 samples
+completed 5360/24000 samples
+completed 4830/24000 samples
+completed 4890/24000 samples
+completed 5240/24000 samples
+completed 5010/24000 samples
+completed 2700/24000 samples
+completed 5440/24000 samples
+completed 5030/24000 samples
+completed 5320/24000 samples
+completed 4970/24000 samples
+completed 5090/24000 samples
+completed 4910/24000 samples
+completed 2820/24000 samples
+completed 5110/24000 samples
+completed 5520/24000 samples
+completed 5050/24000 samples
+completed 5400/24000 samples
+completed 4990/24000 samples
+completed 5170/24000 samples
+completed 2780/24000 samples
+completed 5190/24000 samples
+completed 5600/24000 samples
+completed 5480/24000 samples
+completed 5130/24000 samples
+completed 5070/24000 samples
+completed 5250/24000 samples
+completed 2900/24000 samples
+completed 5680/24000 samples
+completed 5270/24000 samples
+completed 5560/24000 samples
+completed 5210/24000 samples
+completed 5330/24000 samples
+completed 2860/24000 samples
+completed 5150/24000 samples
+completed 5760/24000 samples
+completed 5350/24000 samples
+completed 5640/24000 samples
+completed 5290/24000 samples
+completed 2980/24000 samples
+completed 5410/24000 samples
+completed 5230/24000 samples
+completed 5840/24000 samples
+completed 5430/24000 samples
+completed 2940/24000 samples
+completed 5720/24000 samples
+completed 5370/24000 samples
+completed 5490/24000 samples
+completed 5310/24000 samples
+completed 5920/24000 samples
+completed 5510/24000 samples
+completed 5800/24000 samples
+completed 3060/24000 samples
+completed 5450/24000 samples
+completed 5570/24000 samples
+completed 5390/24000 samples
+completed 5590/24000 samples
+completed 6000/24000 samples
+completed 3020/24000 samples
+completed 5880/24000 samples
+completed 5530/24000 samples
+completed 5650/24000 samples
+completed 5470/24000 samples
+completed 5670/24000 samples
+completed 6080/24000 samples
+completed 5960/24000 samples
+completed 3140/24000 samples
+completed 5550/24000 samples
+completed 5730/24000 samples
+completed 5610/24000 samples
+completed 5750/24000 samples
+completed 6160/24000 samples
+completed 6040/24000 samples
+completed 3100/24000 samples
+completed 5810/24000 samples
+completed 5630/24000 samples
+completed 5690/24000 samples
+completed 5830/24000 samples
+completed 6120/24000 samples
+completed 6240/24000 samples
+completed 5890/24000 samples
+completed 5770/24000 samples
+completed 3220/24000 samples
+completed 5710/24000 samples
+completed 5910/24000 samples
+completed 6200/24000 samples
+completed 3180/24000 samples
+completed 6320/24000 samples
+completed 5970/24000 samples
+completed 5790/24000 samples
+completed 5850/24000 samples
+completed 6280/24000 samples
+completed 5990/24000 samples
