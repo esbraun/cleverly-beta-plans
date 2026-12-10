@@ -24,8 +24,8 @@
 - Branches: library `claude/x160-heap-release` (#1127, heap release after each candidate).
 - Running jobs: none. Pass 1 reruns done (plans #1535).
 - Open decisions: none. Eric chose F2 option A (keep fits, rebuild on read) 2026-12-10.
-- Next step: merge #1127 on green; fill PIN2 in [fixes/F2/brief-rerun.md](fixes/F2/brief-rerun.md)
-  and start the pass 2 runner (three report-stage cells); judge them by the Rev 3 rows in
+- Next step (#1127 merged 04d99a5e, PIN2 filled): run the pass 2 cells in [fixes/F2/brief-rerun.md](fixes/F2/brief-rerun.md)
+  (three report-stage cells); judge them by the Rev 3 rows in
   [fixes/F2/plan.md](fixes/F2/plan.md); then remove fix row 1i and close.
 
 ## Log
