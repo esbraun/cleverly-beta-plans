@@ -66,3 +66,9 @@ start harness base blip-n300k
 blip-n300k: memory_guarded wall=-s learner=-s overhead=-s peak=7.90GB fits=None planned=450
 /tmp/x137p3-ladder/base/blip-n300k
 start harness cand blip-n300k
+blip-n300k: completed wall=321.0s learner=29.2s overhead=291.7s peak=4.69GB fits=450 planned=450
+/tmp/x137p3-ladder/cand/blip-n300k
+start harness cand blip-p300
+blip-p300: completed wall=245.1s learner=11.8s overhead=233.3s peak=3.58GB fits=450 planned=450
+/tmp/x137p3-ladder/cand/blip-p300
+start harness base blip-p300
