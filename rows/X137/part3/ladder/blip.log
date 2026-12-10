@@ -26,3 +26,11 @@ start harness cand blip-p20
 blip-p20: completed wall=36.0s learner=9.0s overhead=27.0s peak=1.11GB fits=450 planned=450
 /tmp/x137p3-ladder/cand/blip-p20
 start traced cand blip-p20
+start harness base blip-p20
+blip-p20: completed wall=61.8s learner=9.1s overhead=52.7s peak=1.63GB fits=450 planned=450
+/tmp/x137p3-ladder/base/blip-p20
+start traced base blip-p20
+start harness base blipc-n10k
+blipc-n10k: completed wall=16.0s learner=2.6s overhead=13.3s peak=0.75GB fits=740 planned=840
+/tmp/x137p3-ladder/base/blipc-n10k
+start traced base blipc-n10k
