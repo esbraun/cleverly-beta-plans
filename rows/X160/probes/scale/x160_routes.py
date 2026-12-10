@@ -8,6 +8,10 @@ plus the other candidates (``adjust_for_other_candidates=True``, the default). O
 (default 20), ``keep_fits`` (default True, the library default), ``cross_fit`` (default True),
 ``report`` (``"frame"`` default: ``to_frame()``; ``"validate"``: ``ranking.validate()``;
 ``"assess"``: ``ranking.assess(include_refits=False)``; the report stage is timed on its own).
+For ``validate`` and ``assess`` with kept fits, the route counts ``_CovariateStore.design`` calls
+in the report stage (``report_design_builds``). After it, outside its timer, it rebuilds the
+candidates at positions 0, m//4, m//2, 3m//4 and m - 1, one at a time, and times the same call on
+each fit alone, the rebuild left out (``standalone``; X160-F2 composer-overhead line).
 
 ``curve``: ``IdentifiedEffect.targeting_curve`` of ``ConditionalContrast(Modifiers(["x001",
 "b001"]))`` on the point law, with an external score ``S`` computed by a fixed rule from x001 and
@@ -15,6 +19,9 @@ b001 (the law's tau plus fixed noise). Defaults: grid tenths, groups 5, n_half_s
 Options: ``n_half_samples``, ``q_bounds`` (needed for a continuous outcome).
 """
 from __future__ import annotations
+
+import gc
+import time
 
 import numpy as np
 import pandas as pd
@@ -51,10 +58,54 @@ def rank(ctx: Context) -> Workload:
     keep = bool(o.get("keep_fits", True))
     reports = {"frame": lambda r: r.to_frame(), "validate": lambda r: r.validate(),
                "assess": lambda r: r.assess(include_refits=False)}
-    report = reports[str(o.get("report", "frame"))]
+    kind = str(o.get("report", "frame"))
+    report = reports[kind]
+    measure = None
+    if kind != "frame" and keep:
+        report, measure = _measured_report(kind, report, m)
     return Workload(plan=lambda: cleverly.rank_exposures_plan(frame, **kw),
                     fit=lambda: cleverly.rank_exposures(frame, keep_fits=keep, **kw),
-                    report=report)
+                    report=report, measure=measure)
+
+
+def _measured_report(kind, report, m):
+    """The report with its design builds counted, and the standalone timing that follows it."""
+    from cleverly.exposure_ranking import _CovariateStore
+
+    counts = {"report_design_builds": 0}
+
+    def counted(ranking):
+        original = _CovariateStore.design
+
+        def design(self, *args, **kwargs):
+            counts["report_design_builds"] += 1
+            return original(self, *args, **kwargs)
+
+        _CovariateStore.design = design
+        try:
+            return report(ranking)
+        finally:
+            _CovariateStore.design = original
+
+    operations = {"validate": lambda fit: fit.validate(),
+                  "assess": lambda fit: fit.assess(include_refits=False)}
+
+    def standalone(ranking):
+        names = list(ranking.fits)
+        picks = sorted({0, m // 4, m // 2, (3 * m) // 4, m - 1})
+        walls = []
+        for index in picks:
+            fit = ranking.fits[names[index]]
+            gc.collect()
+            start = time.perf_counter()
+            operations[kind](fit)
+            walls.append(time.perf_counter() - start)
+            del fit
+        mean = sum(walls) / len(walls)
+        return {**counts, "m": m, "standalone": {
+            "candidates": [names[i] for i in picks], "walls": walls, "mean": mean}}
+
+    return counted, standalone
 
 
 def curve(ctx: Context) -> Workload:

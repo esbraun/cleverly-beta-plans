@@ -21,11 +21,12 @@
     [coverage.md](coverage.md) C6 and `rows/X136/audit-evidence-X160.md`.
 - Coverage: [coverage.md](coverage.md); R1 cells done ([R1-table.md](probes/scale/records/R1-table.md)).
 - Branches: library `claude/x160-minors` (#1123).
-- Running jobs: F2-confirmation rerun runner (requested 2026-12-10).
+- Branches: library `claude/x160-heap-release` (#1127, heap release after each candidate).
+- Running jobs: none. Pass 1 reruns done (plans #1535).
 - Open decisions: none. Eric chose F2 option A (keep fits, rebuild on read) 2026-12-10.
-- Next step: merge #1123 on green; the F2-confirmation reruns (R0-rank100, R0-rank20, both -nokeep, -validate, -assess,
-  R1-rank20, R1-rank100; brief [fixes/F2/brief-rerun.md](fixes/F2/brief-rerun.md), PIN filled in at
-  merge) on the merged fix; then remove fix row 1i and close.
+- Next step: merge #1127 on green; fill PIN2 in [fixes/F2/brief-rerun.md](fixes/F2/brief-rerun.md)
+  and start the pass 2 runner (three report-stage cells); judge them by the Rev 3 rows in
+  [fixes/F2/plan.md](fixes/F2/plan.md); then remove fix row 1i and close.
 
 ## Log
 
@@ -49,3 +50,11 @@ One dated entry per step, newest last.
   3,363 s / 1.32 GB; rank100 `keep_fits=False` timed out at the 5 h budget (cold fit 16,750 s,
   2,000/2,000 fits, 1.71 GB). Kept fits cost about 5x the peak memory at 20 candidates, which
   confirms F2 with CatBoost; the reruns on #1114 measure the fix.
+- 2026-12-10: #1123 (minors F1, F3, F4, F5) merged. Pass 1 reruns on #1114 (plans #1535,
+  `records/F2-table.md`): every memory and completion line met (R0-rank100 2.83 GB, R0-rank20
+  1.52 GB, R1-rank100 completed at 3.18 GB); `R0-rank20-validate` report wall 96.7 s and
+  `R0-rank100-assess` 624 s failed the old wall line, and `R0-rank100-assess` report peak 5.61 GB
+  failed the memory line (about 3.40 GB). Cause of the peak: glibc mmap-threshold growth plus two
+  reference cycles; fixed in cleverly-tmle #1127 (probe: report peak 2.19 -> 1.29 GB). Review 3
+  restated the wall rows as composer overhead with design-build counts (plan Rev 3); harness
+  records `report_start_rss` and a `measure` stage. Pass 2 brief in brief-rerun.md.
