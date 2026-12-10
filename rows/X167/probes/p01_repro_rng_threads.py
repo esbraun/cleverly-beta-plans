@@ -18,11 +18,6 @@ def fit(n_jobs=1, seed=7, rs=3, initial="network"):
     return est.fit(frame, **kw)
 
 
-def numbers(res):
-    s = res.summary() if callable(getattr(res, "summary", None)) else res
-    return np.asarray(res.estimates if hasattr(res, "estimates") else s, dtype=float) \
-        if False else res
-
 
 torch.set_num_threads(3)
 torch.manual_seed(123)
