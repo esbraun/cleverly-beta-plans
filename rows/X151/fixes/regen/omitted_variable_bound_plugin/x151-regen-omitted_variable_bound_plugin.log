@@ -1,2 +1,11 @@
 run scratch: /root/.cache/cleverly/runs/omitted-variable-bound-plugin-se/ac704cac9f83
 regenerating omitted-variable bound plug-in standard error: 10000 x n=1000
+/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/externals/loky/backend/resource_tracker.py:444: UserWarning: resource_tracker: There appear to be 10 leaked semlock objects to clean up at shutdown: {'/loky-2120-fa9js93d': 1, '/loky-2120-_iwhzm21': 1, '/loky-2120-bfc1aioz': 1, '/loky-2120-ubk4o8rq': 1, '/loky-2120-0y5exae7': 1, '/loky-2120-frrkv6r5': 1, '/loky-2120-t30czvyy': 1, '/loky-2120-fkiti6ez': 1, '/loky-2120-98ov867a': 1, '/loky-2120-td3_9_yq': 1}
+  warnings.warn(
+/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/externals/loky/backend/resource_tracker.py:444: UserWarning: resource_tracker: There appear to be 7 leaked folder objects to clean up at shutdown: {'/dev/shm/joblib_memmapping_folder_2120_d9df8f271dfd4291a64162f57e8ca3ae_9ef90f48a114405bbe44a5b37f19946a': 1, '/dev/shm/joblib_memmapping_folder_2120_157b3c0870334f869fa6db86c3355c2d_39f60d68c07149158cf87e3d18563dc0': 1, '/dev/shm/joblib_memmapping_folder_2120_3fd70cf7063448b893e5d679c6bfc296_da66115090374c10bb2d1cce12c41852': 1, '/dev/shm/joblib_memmapping_folder_2120_e2450933cf464e94b95e37fa469f2d7d_4740cdffddbc4a40a4c2fd9494aec4d9': 1, '/dev/shm/joblib_memmapping_folder_2120_056f9e11f20e432e9616f4005d32b5e7_398e09bd230a4d64a157768f6151618f': 1, '/dev/shm/joblib_memmapping_folder_2120_f920f65b7033435798e3ccfd23b391cc_4bb1c673eb0e49e1a4c313394a6e1c37': 1, '/dev/shm/joblib_memmapping_folder_2120_d9df8f271dfd4291a64162f57e8ca3ae_2a53d51cef99480f9ec3c9109c74e9ec': 1}
+  warnings.warn(
+run scratch: /root/.cache/cleverly/runs/omitted-variable-bound-plugin-se/ac704cac9f83
+removed the lock of a dead driver (pid 2120) on /root/.cache/cleverly/runs/omitted-variable-bound-plugin-se/ac704cac9f83/_lock
+regenerating omitted-variable bound plug-in standard error: 10000 x n=1000
+reusing the cached Python phase in /root/.cache/cleverly/runs/omitted-variable-bound-plugin-se/ac704cac9f83
+cleverly-omitted-variable-bound-plugin/properties: reusing 108777 checkpointed replicates
