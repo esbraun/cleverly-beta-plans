@@ -27,3 +27,9 @@ shard 2/2: 150800 keys into /tmp/claude-0/x151-regen-replicate_weight_tmle-s2-ou
   built = cls._build(
 /tmp/claude-0/x151-regen-replicate_weight_tmle-s2/src/cleverly/data/causal_data.py:758: WeightingWarning: wt are concentrated: the effective sample size is 88 of 600 rows (design effect 6.8). The estimate rests on that much of the sample, sample-size-dependent settings such as g_bounds='auto' are resolved from it, and the asymptotics behind the interval have that many terms. Inspect data.weight_report() before trusting the interval.
   built = cls._build(
+/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/externals/loky/backend/resource_tracker.py:444: UserWarning: resource_tracker: There appear to be 10 leaked semlock objects to clean up at shutdown: {'/loky-2422-3xsud_1f': 1, '/loky-2422-myj1rssk': 1, '/loky-2422-cxf12t9n': 1, '/loky-2422-owqmjzsa': 1, '/loky-2422-eu22jn04': 1, '/loky-2422-hxa4wk20': 1, '/loky-2422-y_giavh_': 1, '/loky-2422-moduq9e7': 1, '/loky-2422-np431cnz': 1, '/loky-2422-o1kztzxr': 1}
+  warnings.warn(
+/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/externals/loky/backend/resource_tracker.py:444: UserWarning: resource_tracker: There appear to be 3 leaked folder objects to clean up at shutdown: {'/dev/shm/joblib_memmapping_folder_2422_db1b3cbff9694ff28c5875c05ba23c13_a935e203829d46a19950863d73f41d3c': 1, '/dev/shm/joblib_memmapping_folder_2422_af44735c4eea4af9a67cd193c5c17184_92964022a0b9443d940104c2f27a4e1e': 1, '/dev/shm/joblib_memmapping_folder_2422_db1b3cbff9694ff28c5875c05ba23c13_5d00ab8965eb4a7f817a4b0ada45aa6f': 1}
+  warnings.warn(
+shard 2/2: 150800 keys into /tmp/claude-0/x151-regen-replicate_weight_tmle-s2-out
+cleverly/properties: reusing 44654 checkpointed replicates
