@@ -49,24 +49,30 @@ COST = {
     "c1_cf": C5.COST["c1_cf"],
     "c1_is": C5.COST["c1_is"],
 }  # CPU s a replicate (D5 smoke.md)
-UNIT = 250
+UNIT = 400
 
-# gated: the cross-fitted unclustered cells whose ATT has D5 mass in c_lab [20, 80); R per cell
-# from precheck.py "Sizing" (multiples of UNIT)
-GATED_R = {
-    "mix6_noid": 10000,
-    "ATT6_0.9_noid": 10000,
-    "SATT0.02_4": 6000,
-    "SATT0.02_3": 4000,
-    "SATT0.03_3": 4000,
-    "SATT0.015_3": 4000,
-    "ATT30_0.9_noid": 4000,
-    "ATT15_0.85_noid": 4000,
-    "ATT15_0.8_noid": 4000,
-    "L0.01_noid": 4000,
-    "L0.02_noid": 4000,
-    "L0.03_noid": 4000,
+# gated: the cross-fitted unclustered cells whose ATT has D5 mass in c_lab [20, 80). R per cell
+# is BASE_R times its weight. The weights put replicates where the boundary band and the ATT15
+# residual are (declaration.md "Forecast"): SATT0.02_4 holds 0.85 of its ATT in c_lab [20, 40),
+# mix6 and ATT6 about 0.17, and the two ATT15 laws carry the ATT15 residual. BASE_R is the
+# project's R rule (precheck.py --size): the smallest multiple of 400 from which the family pass
+# at the plausible true candidate stays >= 0.95 over the grid.
+GATED_W = {
+    "mix6_noid": 1.5,
+    "ATT6_0.9_noid": 1.5,
+    "SATT0.02_4": 2.5,
+    "SATT0.02_3": 1.0,
+    "SATT0.03_3": 1.0,
+    "SATT0.015_3": 1.0,
+    "ATT30_0.9_noid": 1.0,
+    "ATT15_0.85_noid": 2.0,
+    "ATT15_0.8_noid": 2.0,
+    "L0.01_noid": 1.0,
+    "L0.02_noid": 1.0,
+    "L0.03_noid": 1.0,
 }
+BASE_R = 2400
+GATED_R = {k: round(BASE_R * w) for k, w in GATED_W.items()}
 # reported, never gated
 REPORTED_R = {
     "SATT0.01_3": 4000,

@@ -68,9 +68,9 @@ The drivers come in three forms. These were checked with each driver's `--help` 
 | `band_t_reference` | 7 | declared | S2 |  |
 | `drtmle_foldwise_n1500` | 6.7 | declared | S2 |  |
 | `tmle_mar_attributable` | 5.3 | shared, Docker reference | D4 |  |
-| `ctmle_oat_per_arm_parametric_crossfit` | 5.1 | declared | S3 | blocked: needs the status decision |
+| `ctmle_oat_per_arm_parametric_crossfit` | 5.1 | declared | S3 | status admitted at `be3d6cce` (brief, Before launch 2) |
 | `known_mechanism_drtmle` | 4.8 | shared, `--skip-reference` | S1 |  |
-| `ctmle_oat_per_arm_parametric` | 4 | declared | S3 | blocked: needs the status decision |
+| `ctmle_oat_per_arm_parametric` | 4 | declared | S3 | status admitted at `be3d6cce` (brief, Before launch 2) |
 | `refuter_sampled` | 3.5 | declared | S3 |  |
 | `tmle_mar_arm_indexed_cvtmle` | 3 | shared, Docker reference | D4 |  |
 | `cvtmle_fold` | 3 | shared, no reference | S1 |  |
@@ -84,7 +84,7 @@ The drivers come in three forms. These were checked with each driver's `--help` 
 | `ctmle_selector` | 2.3 | shared, `--skip-reference` | S1 |  |
 | `ctmle_derivative` | 2.3 | shared, Docker reference | D4 |  |
 | `option_patience` | 2.1 | declared | S3 |  |
-| `ctmle_oat_per_arm_parametric_extensions` | 1.9 | declared | S3 | blocked: needs the status decision |
+| `ctmle_oat_per_arm_parametric_extensions` | 1.9 | declared | S3 | status admitted at `be3d6cce` (brief, Before launch 2) |
 | `known_mechanism` | 1.9 | shared, `--skip-reference` | S1 |  |
 | `option_stopping_point` | 1.6 | declared | S3 |  |
 | `few_cluster_fold_variance` | 1.6 | declared | S3 |  |

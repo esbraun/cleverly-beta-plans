@@ -7,9 +7,9 @@ runs its shard.
 
 | shards | plans pin | each shard | wall on 4 cores | start when |
 | --- | --- | --- | --- | --- |
-| 2 | `RUN` | 144 units, 36,000 replicates, 2.16 CPU-hours budgeted | about 35-45 min, plus about 20 min setup and pushes | only once `RUN` below is a hash |
+| 2 | `RUN` | 62 units, 24,800 replicates, 1.47 CPU-hours budgeted | about 25-30 min, plus about 20 min setup and pushes | only once `RUN` below is a hash |
 
-The whole run is 72,000 fits: 4.3 CPU-hours budgeted at 0.22 s a cross-fitted fit and 0.14 s an
+The whole run is 49,600 fits: 2.9 CPU-hours budgeted at 0.22 s a cross-fitted fit and 0.14 s an
 in-sample one ([smoke.md](smoke.md)). The declaration is [declaration.md](declaration.md).
 
 **What you may do.** Run exactly this brief. You may commit the files the run writes (unit files,
@@ -111,7 +111,7 @@ cd $WT/$D && $PY d7.py status --out $O --shard $I/$K
 - `cp -n` never overwrites a file already in `$O`.
 - A unit is written under a temporary name and renamed when complete, so only complete units
   carry `.csv.gz`.
-- The status line counts only this shard: 144 units and 36,000 replicates in all.
+- The status line counts only this shard: 62 units and 24,800 replicates in all.
 
 ## 3. Launch
 
@@ -211,7 +211,7 @@ The restart kills the run and may clear `/tmp`.
 When the log reads `shard <I>/2 finished`:
 
 ```bash
-cd $WT/$D && $PY d7.py status --out $O --shard $I/$K   # units 144/144, replicates 36000/36000
+cd $WT/$D && $PY d7.py status --out $O --shard $I/$K   # units 62/62, replicates 24800/24800
 grep -o "errors [0-9]*" $LOG | awk '{s+=$2} END {print "errored replicates:", s+0}'
 grep -o "violations [0-9]*" $LOG | awk '{s+=$2} END {print "violations:", s+0}'
 ```
@@ -241,7 +241,8 @@ git -C $CTMLE worktree remove --force $LIB; rm -rf $S
 - **Settled before launch.**
   1. The design review reads the declaration, in particular "Questions for the design review" and
      the forecast ([precheck-output.txt](precheck-output.txt)). It makes any amendment under `d7/` and commits
-     it.
+     it. Eric's answer on the pooled bar is in: `d7_select.POOL_NULL` (0.945 by default) matches
+     it, and the precheck is re-run and the declaration's forecast restated if it changes.
   2. The row thread then sets `RUN=` above to that commit's full hash, in a following commit that
      changes only this file.
   3. Any later change under `d7/` needs a new pin before any shard starts.

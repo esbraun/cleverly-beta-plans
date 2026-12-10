@@ -20,11 +20,15 @@ once, at finish or failure, to the X151 row thread `cmsg_01SGEzGjUnRawkmyRzYxJfL
    `tests/canonical/replay_committed.py`. Drop any row whose columns reproduce; A3 then does not
    launch. Also replay one replicate each of `tmle3`, `drtmle` and `multi_arm_tmle3`, to confirm
    that the se and status columns move as `fixes/F5/regen-inventory.md` says.
-2. **ctmle per-arm decision.** The three `ctmle_oat_per_arm_parametric*` runners raise `DataError`
-   on any status other than `influence_curve`. Under F_is = 160, the three-arm law's arm 2
-   (in-sample count about 45) reads `sparse_arm_plugin`. Every in-sample replicate would then fail.
-   Admitting the label changes a declared rule, so it needs a decision and a tmle commit before S3
-   reaches those rows. S3 runs them last for that reason. The F5 inventory recommends admitting it.
+2. **ctmle per-arm decision (settled at tmle `be3d6cce`).** The three
+   `ctmle_oat_per_arm_parametric*` runners now admit `influence_curve` and `sparse_arm_plugin`; a
+   shipped-curve fall back still fails the replicate. Each property row records `sparse_arm`, the
+   gates read every shown interval as before, and the summary adds `sparse_arm_replicates`,
+   `sparse_arm_coverage` and `supported_coverage` per cell. Labelled fits were not dropped from
+   the gates: on the registered seeds the label is data-dependent (bounds_active 100%, kappa cubic
+   about 92%, three_arm_shared about 50%), so dropping them would empty cells and void every
+   unit's sizing and the replicate accounting. The unconditional gate is the stricter one, and the
+   supported-only coverage is reported beside it. Thresholds, seeds and budgets are unchanged.
 3. **Docker.** A2, D1, D2, D3 and D4 need `docker info` to succeed on the runner. The thread that
    wrote this brief had no Docker. If no Docker-capable runner exists, those 15 directories (about
    333 core-h) cannot regenerate. Settle that before launching anything, because a partial run
@@ -39,7 +43,7 @@ once, at finish or failure, to the X151 row thread `cmsg_01SGEzGjUnRawkmyRzYxJfL
 
 ```bash
 SLUG=<the directory of the row>; DIR=$SLUG
-RUN=e6dc31285fcc3d3b5caefa17bd043bd766833b5f   # tmle head; re-pin per "Before launch" 5
+RUN=9029c60edcc18b29f7da62a8c22462064330eaaa   # tmle head; re-pin per "Before launch" 5
 CTMLE=/home/user/cleverly-tmle; PLANS=/home/user/cleverly-beta-plans; S=/tmp/claude-0; mkdir -p $S
 BR=claude/x151-regen-$SLUG                     # results branch, in both repositories
 R=$S/x151-regen-$SLUG                          # own tmle worktree, never written before the run ends

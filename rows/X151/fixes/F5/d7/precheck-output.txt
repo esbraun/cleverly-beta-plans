@@ -1,62 +1,134 @@
+$ python precheck.py --sims 400
 D5 rows: 32000 ATT/ATC fits over 16 cells
+rule 2' null 0.945; plausible true candidate F* = 28
 
 D5 per gated cell: R, share of c_lab in [20, 40), and coverage there (corrected, raw)
-  ATT15_0.85_noid  att D5 n  2000 D7 R   4000 share 0.230 cov 0.9499 raw 0.9390
-  ATT15_0.8_noid   att D5 n  2000 D7 R   4000 share 0.025 cov 0.9200 raw 0.9000
-  ATT30_0.9_noid   att D5 n  2000 D7 R   4000 share 0.072 cov 0.9375 raw 0.9236
-  ATT6_0.9_noid    att D5 n  2000 D7 R  10000 share 0.164 cov 0.9329 raw 0.8933
-  L0.01_noid       att D5 n  2000 D7 R   4000 share 0.102 cov 0.9314 raw 0.9167
-  L0.02_noid       att D5 n  2000 D7 R   4000 share 0.095 cov 0.9577 raw 0.9577
-  L0.03_noid       att D5 n  2000 D7 R   4000 share 0.064 cov 0.9370 raw 0.9213
-  SATT0.015_3      att D5 n  2000 D7 R   4000 share 0.018 cov 1.0000 raw 1.0000
-  SATT0.02_3       att D5 n  2000 D7 R   4000 share 0.055 cov 0.9364 raw 0.9364
+  ATT15_0.85_noid  att D5 n  2000 D7 R   4800 share 0.230 cov 0.9499 raw 0.9390
+  ATT15_0.8_noid   att D5 n  2000 D7 R   4800 share 0.025 cov 0.9200 raw 0.9000
+  ATT30_0.9_noid   att D5 n  2000 D7 R   2400 share 0.072 cov 0.9375 raw 0.9236
+  ATT6_0.9_noid    att D5 n  2000 D7 R   3600 share 0.164 cov 0.9329 raw 0.8933
+  L0.01_noid       att D5 n  2000 D7 R   2400 share 0.102 cov 0.9314 raw 0.9167
+  L0.02_noid       att D5 n  2000 D7 R   2400 share 0.095 cov 0.9577 raw 0.9577
+  L0.03_noid       att D5 n  2000 D7 R   2400 share 0.064 cov 0.9370 raw 0.9213
+  SATT0.015_3      att D5 n  2000 D7 R   2400 share 0.018 cov 1.0000 raw 1.0000
+  SATT0.02_3       att D5 n  2000 D7 R   2400 share 0.055 cov 0.9364 raw 0.9364
   SATT0.02_4       att D5 n  2000 D7 R   6000 share 0.854 cov 0.9356 raw 0.9063
-  SATT0.03_3       att D5 n  2000 D7 R   4000 share 0.216 cov 0.9745 raw 0.9468
-  mix6_noid        att D5 n  2000 D7 R  10000 share 0.172 cov 0.9329 raw 0.8892
+  SATT0.03_3       att D5 n  2000 D7 R   2400 share 0.216 cov 0.9745 raw 0.9468
+  mix6_noid        att D5 n  2000 D7 R   3600 share 0.172 cov 0.9329 raw 0.8892
+
+D5 pooled point coverage per candidate band (the gated cells)
+  F_att   20: [F,2F) 0.9421 (n 4131); [2F,4F) 0.9477 (n 15263); [4F,inf) 0.9449 (n 1234); [F,4F/3) 0.9359 (n 718)
+  F_att   24: [F,2F) 0.9437 (n 8051); [2F,4F) 0.9489 (n 11802); [4F,inf) 0.9381 (n 307); [F,4F/3) 0.9353 (n 1390)
+  F_att   28: [F,2F) 0.9457 (n 12000); [2F,4F) 0.9485 (n 7669); [4F,inf) 0.9054 (n 74); [F,4F/3) 0.9392 (n 2403)
+  F_att   32: [F,2F) 0.9472 (n 14168); [2F,4F) 0.9486 (n 4593); [4F,inf) 0.8889 (n 9); [F,4F/3) 0.9465 (n 3457)
+  F_att   40: [F,2F) 0.9477 (n 15263); [2F,4F) 0.9448 (n 1233); [4F,inf) 1.0000 (n 1); [F,4F/3) 0.9465 (n 7492)
 
 scenario predictive (400 simulations, R x 1)
-  F_att   20: P(pass) 0.020 P(selected) 0.020 E[pooled [F,2F) fits]   11986 P(raw control fails) 1.000
-  F_att   24: P(pass) 0.058 P(selected) 0.045 E[pooled [F,2F) fits]   18793 P(raw control fails) 1.000
-  F_att   28: P(pass) 0.072 P(selected) 0.033 E[pooled [F,2F) fits]   26094 P(raw control fails) 1.000
-  F_att   32: P(pass) 0.305 P(selected) 0.223 E[pooled [F,2F) fits]   29575 P(raw control fails) 1.000
-  F_att   40: P(pass) 0.435 P(selected) 0.177 E[pooled [F,2F) fits]   30821 P(raw control fails) 1.000
-  none passes (rule 6'): 0.502
+  F_att   20: P(pass) 0.260 P(family pass) 0.188 P(selected) 0.188 E[pooled [F,2F) fits]    9041 P(raw control fails) 1.000
+  F_att   24: P(pass) 0.407 P(family pass) 0.315 P(selected) 0.128 E[pooled [F,2F) fits]   14451 P(raw control fails) 1.000
+  F_att   28: P(pass) 0.703 P(family pass) 0.570 P(selected) 0.255 E[pooled [F,2F) fits]   19608 P(raw control fails) 1.000
+  F_att   32: P(pass) 0.848 P(family pass) 0.725 P(selected) 0.155 E[pooled [F,2F) fits]   21514 P(raw control fails) 1.000
+  F_att   40: P(pass) 0.795 P(family pass) 0.795 P(selected) 0.070 E[pooled [F,2F) fits]   22010 P(raw control fails) 0.998
+  none passes (rule 6'): 0.205
 
-scenario design (400 simulations, R x 1)
-  F_att   20: P(pass) 0.000 P(selected) 0.000 E[pooled [F,2F) fits]   11988
-  F_att   24: P(pass) 0.000 P(selected) 0.000 E[pooled [F,2F) fits]   18793
-  F_att   28: P(pass) 0.077 P(selected) 0.077 E[pooled [F,2F) fits]   26095
-  F_att   32: P(pass) 0.482 P(selected) 0.405 E[pooled [F,2F) fits]   29566
-  F_att   40: P(pass) 0.990 P(selected) 0.510 E[pooled [F,2F) fits]   30817
-  none passes (rule 6'): 0.007
+scenario plausible (400 simulations, R x 1)
+  F_att   20: P(pass) 0.892 P(family pass) 0.882 P(selected) 0.882 E[pooled [F,2F) fits]    9046
+  F_att   24: P(pass) 0.963 P(family pass) 0.953 P(selected) 0.070 E[pooled [F,2F) fits]   14449
+  F_att   28: P(pass) 0.995 P(family pass) 0.985 P(selected) 0.033 E[pooled [F,2F) fits]   19614
+  F_att   32: P(pass) 0.998 P(family pass) 0.990 P(selected) 0.005 E[pooled [F,2F) fits]   21517
+  F_att   40: P(pass) 0.990 P(family pass) 0.990 P(selected) 0.000 E[pooled [F,2F) fits]   22007
+  none passes (rule 6'): 0.010
+
+scenario design (stress test) (400 simulations, R x 1)
+  F_att   20: P(pass) 0.007 P(family pass) 0.007 P(selected) 0.007 E[pooled [F,2F) fits]    9046
+  F_att   24: P(pass) 0.463 P(family pass) 0.463 P(selected) 0.455 E[pooled [F,2F) fits]   14449
+  F_att   28: P(pass) 0.930 P(family pass) 0.930 P(selected) 0.468 E[pooled [F,2F) fits]   19614
+  F_att   32: P(pass) 0.995 P(family pass) 0.995 P(selected) 0.065 E[pooled [F,2F) fits]   21517
+  F_att   40: P(pass) 1.000 P(family pass) 1.000 P(selected) 0.005 E[pooled [F,2F) fits]   22007
+  none passes (rule 6'): 0.000
 
 scenario null (400 simulations, R x 1)
-  F_att   20: P(pass) 0.988 P(selected) 0.988 E[pooled [F,2F) fits]   11988
-  F_att   24: P(pass) 0.993 P(selected) 0.007 E[pooled [F,2F) fits]   18793
-  F_att   28: P(pass) 0.993 P(selected) 0.003 E[pooled [F,2F) fits]   26095
-  F_att   32: P(pass) 0.985 P(selected) 0.000 E[pooled [F,2F) fits]   29566
-  F_att   40: P(pass) 0.990 P(selected) 0.000 E[pooled [F,2F) fits]   30817
-  none passes (rule 6'): 0.003
-scenario predictive (400 simulations, R x 0.5)
-  F_att   20: P(pass) 0.095 P(selected) 0.095 E[pooled [F,2F) fits]    5992 P(raw control fails) 1.000
-  F_att   24: P(pass) 0.188 P(selected) 0.128 E[pooled [F,2F) fits]    9395 P(raw control fails) 1.000
-  F_att   28: P(pass) 0.260 P(selected) 0.095 E[pooled [F,2F) fits]   13049 P(raw control fails) 1.000
-  F_att   32: P(pass) 0.547 P(selected) 0.255 E[pooled [F,2F) fits]   14787 P(raw control fails) 1.000
-  F_att   40: P(pass) 0.520 P(selected) 0.102 E[pooled [F,2F) fits]   15412 P(raw control fails) 1.000
-  none passes (rule 6'): 0.325
+  F_att   20: P(pass) 1.000 P(family pass) 1.000 P(selected) 1.000 E[pooled [F,2F) fits]    9046
+  F_att   24: P(pass) 1.000 P(family pass) 1.000 P(selected) 0.000 E[pooled [F,2F) fits]   14449
+  F_att   28: P(pass) 1.000 P(family pass) 1.000 P(selected) 0.000 E[pooled [F,2F) fits]   19614
+  F_att   32: P(pass) 1.000 P(family pass) 1.000 P(selected) 0.000 E[pooled [F,2F) fits]   21517
+  F_att   40: P(pass) 1.000 P(family pass) 1.000 P(selected) 0.000 E[pooled [F,2F) fits]   22007
+  none passes (rule 6'): 0.000
 
-scenario design (400 simulations, R x 0.5)
-  F_att   20: P(pass) 0.003 P(selected) 0.003 E[pooled [F,2F) fits]    5993
-  F_att   24: P(pass) 0.077 P(selected) 0.075 E[pooled [F,2F) fits]    9396
-  F_att   28: P(pass) 0.352 P(selected) 0.278 E[pooled [F,2F) fits]   13052
-  F_att   32: P(pass) 0.782 P(selected) 0.432 E[pooled [F,2F) fits]   14787
-  F_att   40: P(pass) 0.932 P(selected) 0.198 E[pooled [F,2F) fits]   15413
-  none passes (rule 6'): 0.015
+$ python precheck.py --sims 400 --size
+D5 rows: 32000 ATT/ATC fits over 16 cells
+rule 2' null 0.945; plausible true candidate F* = 28
+weights: {'mix6_noid': 1.5, 'ATT6_0.9_noid': 1.5, 'SATT0.02_4': 2.5, 'SATT0.02_3': 1.0, 'SATT0.03_3': 1.0, 'SATT0.015_3': 1.0, 'ATT30_0.9_noid': 1.0, 'ATT15_0.85_noid': 2.0, 'ATT15_0.8_noid': 2.0, 'L0.01_noid': 1.0, 'L0.02_noid': 1.0, 'L0.03_noid': 1.0}
+  base R   400: P(family pass at 28) 0.873
+  base R   800: P(family pass at 28) 0.998
+  base R  1200: P(family pass at 28) 0.795
+  base R  1600: P(family pass at 28) 0.897
+  base R  2000: P(family pass at 28) 0.945
+  base R  2400: P(family pass at 28) 0.985
+  base R  2800: P(family pass at 28) 0.990
+  base R  3200: P(family pass at 28) 0.993
+  base R  3600: P(family pass at 28) 0.985
+  base R  4000: P(family pass at 28) 0.990
+  base R  4400: P(family pass at 28) 0.990
+  base R  4800: P(family pass at 28) 0.975
+  base R  5200: P(family pass at 28) 0.975
+  base R  5600: P(family pass at 28) 0.988
+  base R  6000: P(family pass at 28) 0.983
+  the rule's base R: 2400
 
-scenario null (400 simulations, R x 0.5)
-  F_att   20: P(pass) 0.930 P(selected) 0.930 E[pooled [F,2F) fits]    5993
-  F_att   24: P(pass) 0.988 P(selected) 0.065 E[pooled [F,2F) fits]    9396
-  F_att   28: P(pass) 0.985 P(selected) 0.003 E[pooled [F,2F) fits]   13052
-  F_att   32: P(pass) 0.985 P(selected) 0.000 E[pooled [F,2F) fits]   14787
-  F_att   40: P(pass) 0.932 P(selected) 0.000 E[pooled [F,2F) fits]   15413
-  none passes (rule 6'): 0.003
+$ python precheck.py --sims 400 --pool-null 0.95   # if Eric keeps the pooled 0.95
+D5 rows: 32000 ATT/ATC fits over 16 cells
+rule 2' null 0.95; plausible true candidate F* = 28
+
+D5 per gated cell: R, share of c_lab in [20, 40), and coverage there (corrected, raw)
+  ATT15_0.85_noid  att D5 n  2000 D7 R   4800 share 0.230 cov 0.9499 raw 0.9390
+  ATT15_0.8_noid   att D5 n  2000 D7 R   4800 share 0.025 cov 0.9200 raw 0.9000
+  ATT30_0.9_noid   att D5 n  2000 D7 R   2400 share 0.072 cov 0.9375 raw 0.9236
+  ATT6_0.9_noid    att D5 n  2000 D7 R   3600 share 0.164 cov 0.9329 raw 0.8933
+  L0.01_noid       att D5 n  2000 D7 R   2400 share 0.102 cov 0.9314 raw 0.9167
+  L0.02_noid       att D5 n  2000 D7 R   2400 share 0.095 cov 0.9577 raw 0.9577
+  L0.03_noid       att D5 n  2000 D7 R   2400 share 0.064 cov 0.9370 raw 0.9213
+  SATT0.015_3      att D5 n  2000 D7 R   2400 share 0.018 cov 1.0000 raw 1.0000
+  SATT0.02_3       att D5 n  2000 D7 R   2400 share 0.055 cov 0.9364 raw 0.9364
+  SATT0.02_4       att D5 n  2000 D7 R   6000 share 0.854 cov 0.9356 raw 0.9063
+  SATT0.03_3       att D5 n  2000 D7 R   2400 share 0.216 cov 0.9745 raw 0.9468
+  mix6_noid        att D5 n  2000 D7 R   3600 share 0.172 cov 0.9329 raw 0.8892
+
+D5 pooled point coverage per candidate band (the gated cells)
+  F_att   20: [F,2F) 0.9421 (n 4131); [2F,4F) 0.9477 (n 15263); [4F,inf) 0.9449 (n 1234); [F,4F/3) 0.9359 (n 718)
+  F_att   24: [F,2F) 0.9437 (n 8051); [2F,4F) 0.9489 (n 11802); [4F,inf) 0.9381 (n 307); [F,4F/3) 0.9353 (n 1390)
+  F_att   28: [F,2F) 0.9457 (n 12000); [2F,4F) 0.9485 (n 7669); [4F,inf) 0.9054 (n 74); [F,4F/3) 0.9392 (n 2403)
+  F_att   32: [F,2F) 0.9472 (n 14168); [2F,4F) 0.9486 (n 4593); [4F,inf) 0.8889 (n 9); [F,4F/3) 0.9465 (n 3457)
+  F_att   40: [F,2F) 0.9477 (n 15263); [2F,4F) 0.9448 (n 1233); [4F,inf) 1.0000 (n 1); [F,4F/3) 0.9465 (n 7492)
+
+scenario predictive (400 simulations, R x 1)
+  F_att   20: P(pass) 0.018 P(family pass) 0.005 P(selected) 0.005 E[pooled [F,2F) fits]    9041 P(raw control fails) 1.000
+  F_att   24: P(pass) 0.018 P(family pass) 0.013 P(selected) 0.007 E[pooled [F,2F) fits]   14451 P(raw control fails) 1.000
+  F_att   28: P(pass) 0.072 P(family pass) 0.060 P(selected) 0.048 E[pooled [F,2F) fits]   19608 P(raw control fails) 1.000
+  F_att   32: P(pass) 0.292 P(family pass) 0.220 P(selected) 0.160 E[pooled [F,2F) fits]   21514 P(raw control fails) 1.000
+  F_att   40: P(pass) 0.352 P(family pass) 0.352 P(selected) 0.133 E[pooled [F,2F) fits]   22010 P(raw control fails) 1.000
+  none passes (rule 6'): 0.647
+
+scenario plausible (400 simulations, R x 1)
+  F_att   20: P(pass) 0.180 P(family pass) 0.085 P(selected) 0.085 E[pooled [F,2F) fits]    9046
+  F_att   24: P(pass) 0.163 P(family pass) 0.113 P(selected) 0.028 E[pooled [F,2F) fits]   14449
+  F_att   28: P(pass) 0.318 P(family pass) 0.260 P(selected) 0.147 E[pooled [F,2F) fits]   19614
+  F_att   32: P(pass) 0.605 P(family pass) 0.545 P(selected) 0.285 E[pooled [F,2F) fits]   21517
+  F_att   40: P(pass) 0.710 P(family pass) 0.710 P(selected) 0.165 E[pooled [F,2F) fits]   22007
+  none passes (rule 6'): 0.290
+
+scenario design (stress test) (400 simulations, R x 1)
+  F_att   20: P(pass) 0.000 P(family pass) 0.000 P(selected) 0.000 E[pooled [F,2F) fits]    9046
+  F_att   24: P(pass) 0.005 P(family pass) 0.005 P(selected) 0.005 E[pooled [F,2F) fits]   14449
+  F_att   28: P(pass) 0.077 P(family pass) 0.077 P(selected) 0.072 E[pooled [F,2F) fits]   19614
+  F_att   32: P(pass) 0.507 P(family pass) 0.505 P(selected) 0.427 E[pooled [F,2F) fits]   21517
+  F_att   40: P(pass) 0.995 P(family pass) 0.995 P(selected) 0.490 E[pooled [F,2F) fits]   22007
+  none passes (rule 6'): 0.005
+
+scenario null (400 simulations, R x 1)
+  F_att   20: P(pass) 0.983 P(family pass) 0.963 P(selected) 0.963 E[pooled [F,2F) fits]    9046
+  F_att   24: P(pass) 0.983 P(family pass) 0.968 P(selected) 0.005 E[pooled [F,2F) fits]   14449
+  F_att   28: P(pass) 0.988 P(family pass) 0.978 P(selected) 0.010 E[pooled [F,2F) fits]   19614
+  F_att   32: P(pass) 0.990 P(family pass) 0.988 P(selected) 0.010 E[pooled [F,2F) fits]   21517
+  F_att   40: P(pass) 0.995 P(family pass) 0.995 P(selected) 0.007 E[pooled [F,2F) fits]   22007
+  none passes (rule 6'): 0.005

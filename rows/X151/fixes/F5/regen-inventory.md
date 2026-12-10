@@ -102,6 +102,10 @@ Notes on some kept rows:
   (`test_the_primary_phase_fits_the_names_it_transcribes`,
   `test_a_replicate_reads_every_cell_of_its_group`,
   `test_the_generated_design_verdict_reads_both_contrasts_of_both_arms`).
+  **Resolved at tmle `be3d6cce`:** the label is admitted, recorded per row (`sparse_arm`) and
+  reported per cell, and the gates still read every shown interval; the three tests pass.
+  `regen/runner-brief.md` (Before launch 2) gives the reasoning. The label is not deterministic
+  per cell: a probe of the registered seeds labels 0 to 100% of a cell's replicates.
 - `band_t_reference`, `band_t_reference_held_out`, `default_bands`, `refuter_calibration_band`: the
   band critical value now uses SE/sqrt(m), and the half-widths take m once.
 

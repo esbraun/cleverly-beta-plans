@@ -18,21 +18,27 @@
     them in the row PR.
   - Joint F1+F5 regeneration brief: `fixes/regen/runner-brief.md` and `inventory.md`. It covers
     80 directories + 5 F1-only + `few-cluster-confirm`, about 2,063-2,301 core-h on 27 runners.
-    It supersedes F1 Part 2 and `fixes/F1/property-brief.md`. `RUN`=e6dc31285f, to be re-pinned
+    It supersedes F1 Part 2 and `fixes/F1/property-brief.md`. `RUN`=9029c60edc, to be re-pinned
     after any tmle commit. Draft, awaiting the Opus design review.
-  - Open before launch: the ctmle per-arm status decision; a Docker-capable runner for 15
-    directories (about 333 core-h); the OVB replay; final constants (a D7 or registered-study
-    change moves every row again).
+  - Ctmle per-arm status RESOLVED (cleverly-tmle be3d6cce): the `ctmle_oat_per_arm_parametric*`
+    studies admit `sparse_arm_plugin`, record a per-row flag, and report the labelled count and
+    coverage per cell beside the supported coverage. The gates still read every shown interval:
+    excluding labelled fits would empty cells and void the unit sizing and accounting, and the
+    unconditional gate is stricter. Thresholds and seeds are unchanged.
+  - Open before launch: a Docker-capable runner for 15 directories (about 333 core-h); the OVB
+    replay; final constants (a D7 or registered-study change moves every row again).
   - Open for release sequencing: if 0.2.11 ships before the regeneration, every moved record
     needs a `tests/canonical/reruns-pending.md` row and its page notes. Otherwise 0.2.11 waits
     for the regeneration.
-- F5 D7 DECLARED 2026-12-10 (`fixes/F5/d7/`), RUN unset: an ATT/ATC label floor selected from
-  {20, 24, 28, 32, 40} on stream `x151-f5-d7`. 16 cells (12 gated, 4 reported), 72,000 fits,
-  4.3 CPU-h, 2 shards. Library: provisional `ATT_ARM_FLOOR` = 40 (cleverly-tmle 17bbd63c2b), so
-  the registered study must be re-pinned after D7. Precheck: under the declared pooled Holm test
-  against 0.95, no candidate passes in about half of predictive draws (P(pass) at 40 is 0.44); the
-  raw control fails in every draw. Next: an independent design review of the pooled bar
-  (`d7/declaration.md` questions 1-6).
+- F5 D7 DECLARED AND AMENDED 2026-12-10 (`fixes/F5/d7/`, plan rev 5.5), RUN unset: an ATT/ATC
+  label floor selected monotonically from {20, 24, 28, 32, 40} on stream `x151-f5-d7`. 16 cells
+  (12 gated, 4 reported), 49,600 fits, 2.9 CPU-h, 2 shards of 62 units. Pooled bar `POOL_NULL` =
+  0.945, pending Eric's E4 card answer. The raw fit is the negative control; the verdict is invalid
+  if it passes, if an in-sample flag fires or if errors exceed 0.005. ATC by symmetry (tmle
+  9029c60e). Library: provisional `ATT_ARM_FLOOR` = 40, so the registered study is re-pinned after
+  D7 ("After the run"). Precheck at `BASE_R` 2400: plausible truth F=28; predictive P(pass) at
+  20/24/28/32/40 is .26/.41/.70/.85/.80, rule 6' .21; the raw control fails in >= 0.998 of draws.
+  Under 0.95, rule 6' rises to 0.65. Next: a confirming review, and Eric's card.
 - F5 REGISTERED STUDY REVIEWED, RUN SET 2026-12-10: `RUN` = cleverly-tmle
   d1832abbdbe16e06644e904b5b48c9d3c5aacfcd (claude/project-thread-rnoq4v). The design review's
   M1-M7 were answered there and in the brief:
@@ -53,6 +59,9 @@
     says ATT/ATC below 2F is not claimed.
   - X151-F16, the steep-tail families (D5 group C). S0.01_4 ATE: 1195/2000 supported, 0.931,
     r 0.875. S0.01_4 EY1: 0.924, r 0.872. SATT0.01_3 ATT: 0.924, r 0.912.
+  - X151-F16 addendum (D7 declaration), the ATT15 residual. At c_lab >= 40, ATT15_0.8 covers
+    1832/1948 = 0.9405 and ATT15_0.85 1430/1519 = 0.9414, about 0.005 under 0.945. It is a
+    law-specific finding, not a floor effect.
   - X151-F17, the floor cells (D5 group E). L0.01_id ATE/EY1: 89/4000 supported, 0.899.
     L0.01_noid ATE: 69 supported, 0.942.
 - F5 REGISTERED STUDY DECLARED 2026-12-10 (reviewed and amended, see above). cleverly-tmle

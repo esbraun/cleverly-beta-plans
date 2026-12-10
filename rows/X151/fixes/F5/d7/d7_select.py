@@ -12,24 +12,30 @@ selection.
 The readings (declaration.md "Rules"), on the ATT/ATC of the gated cells (d7cells.GATED):
 
 - Supported at a candidate F_att: an unerrored fit whose label at that candidate (`lab_<F_att>`,
-  the library's own) is not the sparse-arm status, and that no withheld status outranks. Covered: the truth inside the shipped corrected
-  interval [lo, hi], identical at every candidate (d7.py checks it). A missing interval is not
-  covered.
+  the library's own) is not the sparse-arm status, and that no withheld status outranks. Covered:
+  the truth inside the shipped corrected interval [lo, hi], identical at every candidate (d7.py
+  checks it). A supported fit without an interval counts as not covered. The supported share of
+  the gated ATT/ATC rows is reported per candidate.
 - Rule 1' (E4, per cell): per gated cell-estimand the bands [F_att, 2F_att), [2F_att, 4F_att),
   [4F_att, inf) and [F_att, 4F_att/3) on c_lab; each band of >= 200 supported fits gives
   binom.cdf(x, n, 0.935); Holm at 0.01 over every band of the candidate.
 - Rule 2' (E4, pooled): the gated cells' supported fits pooled per band, merged top-down under 1000;
-  Holm at 0.01 over binom.cdf(x, n, 0.95) of every merged band, and every merged band's CP99
-  lower end >= 0.92.
-- Selection: the first candidate of d7cells.CANDIDATES (ascending) that neither rule rejects. No
-  passing candidate is rule 6' (a decision for Eric; the provisional 40 stays and the ATT/ATC
-  below the floor stays unclaimed).
-- Controls (must hold for the selection to stand, else rule 6'): `raw`, the uncorrected interval
-  [lo_raw, hi_raw] read through the same rules at the selected candidate, must fail (the rules can
-  see a known undercoverage); the label parity, c_lab < F_att exactly where the label is set
-  except where another status outranks it (counted, d7.py), is checked per row by d7.py.
+  Holm at 0.01 over binom.cdf(x, n, POOL_NULL) of every merged band, and every merged band's CP99
+  lower end >= 0.92. POOL_NULL is 0.945 pending Eric's decision on the pooled bar (declaration.md,
+  "Rules"); `--pool-null` reads another value.
+- Selection (monotone): the smallest candidate of d7cells.CANDIDATES that passes together with
+  every larger candidate. No such candidate is rule 6' (a decision for Eric; the provisional 40
+  stays and the ATT/ATC below the floor stays unclaimed).
+- Validity (the JSON's `valid`, with `invalid_reasons`; an invalid verdict selects nothing):
+  `raw`, the uncorrected interval [lo_raw, hi_raw] read through the same rules at the selected
+  candidate (at the provisional 40 under rule 6'), must fail, since it is the negative control
+  that shows the rules can see a known undercoverage; no in-sample flag (below) may fire; and at
+  most 0.005 of the gated ATT/ATC rows may carry an error or, unoutranked, lack an interval (the
+  error flag). The label parity, c_lab < F_att exactly where the label is set except where
+  another status outranks it (counted, d7.py), is checked per row by d7.py. The controls are
+  stored in the JSON.
 - Rule 4' (filing, reporting only): every gated and reported cell-estimand, whole cell and per
-  band at the selected candidate, binom.cdf(x, n, 0.95), one Holm family at 0.05. Filed rows go to
+  band at the selected candidate, binom.cdf(x, n, FILE_NULL = 0.95), one Holm family at 0.05. Filed rows go to
   the X151 findings, as in the registered study.
 - Reported, never gated: SATT0.01_3 (X151-F16); the in-sample ATT at F_is (bands [F_is, 2F_is),
   [2F_is, inf); a band of >= 200 fits whose CP99 lower end is under 0.92 is flagged for rule 6');
@@ -57,7 +63,12 @@ CLEVERLY_COMMIT = "17bbd63c2be637550b2496021972c181e866dbc5"  # d7.CLEVERLY_COMM
 SEED_NAME = "x151-f5-d7"
 ALPHA, ALPHA_FILE = 0.01, 0.05
 BAND_MIN, POOL_MIN = 200, 1000
-TAU, POOL_NULL, CP_BAR = 0.935, 0.95, 0.92
+TAU, CP_BAR = 0.935, 0.92
+POOL_NULL = (
+    0.945  # rule 2' null, pending Eric's decision on the pooled bar (declaration.md)
+)
+FILE_NULL = 0.95  # rule 4' null (the registered study's bar)
+ERR_MAX = 0.005  # the error flag: the largest share of gated rows with an error or no interval
 BANDS = ("[F,2F)", "[2F,4F)", "[4F,inf)")
 NEAR = "[F,4F/3)"
 TREATED = C.TREATED
@@ -91,7 +102,7 @@ def band_masks(c_lab, F):
 
 
 # ------------------------------------------------------------------------------- the rules
-def judge(data, F):
+def judge(data, F, pool_null=POOL_NULL):
     """Rules 1' and 2' at candidate F.
 
     data: {(cell, est): (c_lab, covered, supported)} over the gated cells, numpy arrays of one
@@ -147,7 +158,7 @@ def judge(data, F):
                 "n": n,
                 "point": x / n,
                 "cp_lo": lo,
-                "p": float(binom.cdf(x, n, POOL_NULL)),
+                "p": float(binom.cdf(x, n, pool_null)),
             }
         )
         fam.append(pool[-1]["p"])
@@ -169,24 +180,25 @@ def judge(data, F):
 
 
 def select(by_candidate):
-    """The first candidate (ascending) whose outcome is pass; None is rule 6'."""
-    for F in C.CANDIDATES:
-        if by_candidate[F]["outcome"] == "pass":
-            return F
-    return None
+    """The smallest candidate that passes with every larger one; None is rule 6'."""
+    sel = None
+    for F in reversed(C.CANDIDATES):
+        if by_candidate[F]["outcome"] != "pass":
+            break
+        sel = F
+    return sel
 
 
 def file_rows(frame, F):
-    """Rule 4': whole cell and per band at F, every cell-estimand, Holm at 0.05 against 0.95."""
+    """Rule 4': whole cell and per band at F, every cell-estimand, Holm at 0.05 against 0.95.
+
+    The fits read are the supported ones at F (an in-sample fit's label reads F_is, which every
+    candidate is under)."""
     rows = []
     for (cell, est), g in frame.groupby(["cell", "est"]):
         floor = F if C.BY_NAME[cell]["cross_fit"] else C.F_IS
-        c_lab, cov = g["c_lab"].to_numpy(), g["cov"].to_numpy()
-        ok = (
-            g["ok"].to_numpy()
-            & (c_lab >= floor)
-            & (g["outranked"].fillna(1).to_numpy() == 0)
-        )
+        c_lab, cov = g["c_lab"].to_numpy(float), g["cov"].to_numpy(bool)
+        ok = supported(g, F)
         parts = {"whole": ok}
         parts.update({bd: m & ok for bd, m in band_masks(c_lab, floor).items()})
         for bd, m in parts.items():
@@ -202,7 +214,7 @@ def file_rows(frame, F):
                         "n": n,
                         "point": x / n,
                         "cp_lo": cp_lo(x, n),
-                        "p": float(binom.cdf(x, n, POOL_NULL)),
+                        "p": float(binom.cdf(x, n, FILE_NULL)),
                     }
                 )
     for j in holm([r["p"] for r in rows], ALPHA_FILE):
@@ -212,7 +224,8 @@ def file_rows(frame, F):
 
 # ------------------------------------------------------------------------------- the units
 def pin():
-    text = open(os.path.join(HERE, "runner-brief.md")).read()
+    with open(os.path.join(HERE, "runner-brief.md")) as fh:
+        text = fh.read()
     m = re.search(r"^RUN=([0-9a-f]{40}|unset)$", text, re.MULTILINE)
     if not m or m.group(1) == "unset":
         raise SystemExit(
@@ -256,7 +269,9 @@ def load(units_dir, smoke):
             raise SystemExit(f"{int(bad.sum())} rows carry another commit or seed")
         if df["viol"].fillna("").astype(str).str.len().gt(0).any():
             raise SystemExit("a row carries a parity violation")
-    df["ok"] = df["err"].isna() & df["lo"].notna()
+    df["ok"] = df["err"].isna()
+    df["has_ci"] = df["lo"].notna() & df["hi"].notna()
+    # a missing interval is not covered (a comparison with NaN is False)
     df["cov"] = df["ok"] & (df["lo"] <= df["truth"]) & (df["truth"] <= df["hi"])
     df["cov_raw"] = (
         df["ok"] & (df["lo_raw"] <= df["truth"]) & (df["truth"] <= df["hi_raw"])
@@ -264,15 +279,27 @@ def load(units_dir, smoke):
     return key, df
 
 
+def supported(g, F):
+    """Unerrored, labelled-known and not the sparse-arm status at F, and not outranked."""
+    lab = f"lab_{int(F)}"
+    return (
+        g["ok"].to_numpy()
+        & (g[lab].fillna(1).to_numpy() == 0)
+        & (g["outranked"].fillna(1).to_numpy() == 0)
+    )
+
+
+def error_rate(df):
+    """The error flag's share: gated ATT/ATC rows with an error, or unoutranked without an interval."""
+    g = df[df["cell"].isin(C.GATED)]
+    bad = ~g["ok"] | (~g["has_ci"] & (g["outranked"].fillna(1) == 0))
+    return float(bad.mean()) if len(g) else float("nan")
+
+
 def gated_data(df, F, covcol="cov"):
     out = {}
-    lab = f"lab_{int(F)}"
     for (cell, est), g in df[df["cell"].isin(C.GATED)].groupby(["cell", "est"]):
-        sup = (
-            g["ok"].to_numpy()
-            & (g[lab].fillna(1).to_numpy() == 0)
-            & (g["outranked"].fillna(1).to_numpy() == 0)
-        )
+        sup = supported(g, F)
         out[(cell, est)] = (g["c_lab"].to_numpy(float), g[covcol].to_numpy(bool), sup)
     return out
 
@@ -282,59 +309,77 @@ def main(argv=None):
     p.add_argument("cmd", choices=("select",))
     p.add_argument("--units", default=os.path.join(HERE, "result", "units"))
     p.add_argument("--smoke")
+    p.add_argument("--pool-null", type=float, default=POOL_NULL)
     a = p.parse_args(argv)
     key, df = load(a.units, a.smoke)
+    gated = df[df["cell"].isin(C.GATED)]
+    err = error_rate(df)
     print(
-        f"key {key}: {len(df)} ATT/ATC rows, {int((~df['ok']).sum())} without an interval"
+        f"key {key}: {len(df)} ATT/ATC rows, {int((~df['ok']).sum())} errored, "
+        f"{int((~df['has_ci']).sum())} without an interval; error flag share {err:.4f} "
+        f"(at most {ERR_MAX})"
     )
-    res = {F: judge(gated_data(df, F), F) for F in C.CANDIDATES}
+    res = {F: judge(gated_data(df, F), F, a.pool_null) for F in C.CANDIDATES}
+    share = {
+        F: float(supported(gated, F).mean()) if len(gated) else float("nan")
+        for F in C.CANDIDATES
+    }
     for F, r in res.items():
         print(
-            f"F_att {F:g}: {r['outcome']}; rule 1' {len(r['rule1_rejected'])} of {r['m']} rejected "
-            f"(min p {r['min_p']}); rule 2' rejected {r['rule2_rejected']} cp_fail {r['cp_fail']}"
+            f"F_att {F:g}: {r['outcome']}; supported share {share[F]:.3f}; rule 1' "
+            f"{len(r['rule1_rejected'])} of {r['m']} rejected (min p {r['min_p']}); rule 2' "
+            f"rejected {r['rule2_rejected']} cp_fail {r['cp_fail']}"
         )
         for b in r["rule2"]:
             print(
-                f"    pooled {'+'.join(b['bands'])}: {b['x']}/{b['n']} = {b['point']:.4f} CP99 lo {b['cp_lo']:.4f} p {b['p']:.3g}"
+                f"    pooled {'+'.join(b['bands'])}: {b['x']}/{b['n']} = {b['point']:.4f} "
+                f"CP99 lo {b['cp_lo']:.4f} p {b['p']:.3g}"
             )
         for k in r["rule1_rejected"]:
             print(f"    rule 1' rejects {k}")
     sel = select(res)
-    print(
-        f"SELECTED F_att = {sel:g}"
-        if sel is not None
-        else "NO CANDIDATE PASSES: rule 6'"
-    )
-    if sel is not None:
-        raw = judge(gated_data(df, sel, "cov_raw"), sel)
-        print(f"control raw at {sel:g}: {raw['outcome']} (must be fail)")
-        if raw["outcome"] != "fail":
-            print(
-                "CONTROL FAILED: the rules cannot see the uncorrected undercoverage; rule 6'"
-            )
-    sel_or = sel if sel is not None else C.ATT_PROVISIONAL
-    rows = file_rows(df, sel_or)
+    at = sel if sel is not None else C.ATT_PROVISIONAL
+    raw = judge(gated_data(df, at, "cov_raw"), at, a.pool_null)
+    print(f"control raw at {at:g}: {raw['outcome']} (must be fail)")
+    rows = file_rows(df, at)
     filed = [r for r in rows if r.get("filed")]
-    print(f"rule 4' at F_att {sel_or:g}: {len(filed)} of {len(rows)} filed")
+    print(f"rule 4' at F_att {at:g}: {len(filed)} of {len(rows)} filed")
     for r in filed:
         print(
-            f"    {r['cell']} {r['est']} {r['band']}: {r['x']}/{r['n']} = {r['point']:.4f} p {r['p']:.3g}"
+            f"    {r['cell']} {r['est']} {r['band']}: {r['x']}/{r['n']} = {r['point']:.4f} "
+            f"p {r['p']:.3g}"
         )
+    flags = []
     for r in rows:
         if not C.BY_NAME[r["cell"]]["gated"] and r["band"] != NEAR:
             flag = (
-                " FLAG rule 6'"
-                if (
-                    not C.BY_NAME[r["cell"]]["cross_fit"]
-                    and r["n"] >= BAND_MIN
-                    and r["cp_lo"] < CP_BAR
-                )
-                else ""
+                not C.BY_NAME[r["cell"]]["cross_fit"]
+                and r["band"] != "whole"
+                and r["n"] >= BAND_MIN
+                and r["cp_lo"] < CP_BAR
             )
+            if flag:
+                flags.append(r)
             print(
-                f"  reported {r['cell']} {r['est']} {r['band']}: {r['x']}/{r['n']} = {r['point']:.4f} "
-                f"CP99 lo {r['cp_lo']:.4f}{flag}"
+                f"  reported {r['cell']} {r['est']} {r['band']}: {r['x']}/{r['n']} = "
+                f"{r['point']:.4f} CP99 lo {r['cp_lo']:.4f}{' FLAG' if flag else ''}"
             )
+    reasons = []
+    if raw["outcome"] != "fail":
+        reasons.append(f"raw control {raw['outcome']} at {at:g}")
+    if flags:
+        reasons.append(f"{len(flags)} in-sample flag(s)")
+    if not err <= ERR_MAX:
+        reasons.append(f"error flag share {err:.4f} > {ERR_MAX}")
+    valid = not reasons
+    if not valid:
+        print(
+            f"INVALID ({'; '.join(reasons)}): no selection stands; rule 6' goes to Eric"
+        )
+    elif sel is None:
+        print("NO CANDIDATE PASSES WITH EVERY LARGER ONE: rule 6'")
+    else:
+        print(f"SELECTED F_att = {sel:g}")
     out = os.path.join(HERE, "result", f"select-{key}.json") if not a.smoke else None
     if out:
         os.makedirs(os.path.dirname(out), exist_ok=True)
@@ -342,7 +387,18 @@ def main(argv=None):
             json.dump(
                 {
                     "key": key,
-                    "selected": sel,
+                    "pool_null": a.pool_null,
+                    "valid": valid,
+                    "invalid_reasons": reasons,
+                    "selected": sel if valid else None,
+                    "rule_selection": sel,
+                    "supported_share": {str(k): v for k, v in share.items()},
+                    "controls": {
+                        "raw": {"at": at, **raw},
+                        "in_sample_flags": flags,
+                        "error_share": err,
+                        "error_max": ERR_MAX,
+                    },
                     "candidates": {str(k): v for k, v in res.items()},
                     "file": rows,
                 },

@@ -1,5 +1,20 @@
 # X151-F5 (with F4): fix plan, rev 5.2
 
+Rev 5.5 addendum, 2026-12-10, from the Opus review of rev 5.4, written before any draw of the
+`x151-f5-d7` stream:
+- D7 selects monotonically, taking the smallest F at which that candidate and every larger one pass.
+- The "F=20 must fail" gate is dropped. The raw fit is the negative control. The verdict is invalid
+  if the raw control passes, if an in-sample flag fires, or if the error share exceeds 0.005. A
+  missing interval counts as uncovered.
+- The pooled reading tests against `POOL_NULL` = 0.945, a non-inferiority margin, pending Eric's
+  answer on the E4 card.
+- R is re-sized to `BASE_R` = 2400 (49,600 fits, 2.9 CPU-h), with budget moved to SATT0.02_4 and
+  ATT15.
+- The ATC is covered by symmetry (cleverly-tmle 9029c60e, an arm-flip unit test).
+- The ATT15 residual of about 0.005 is filed with X151-F16.
+
+`d7/declaration.md` gives the rules, the forecast and "After the run". `RUN` is unset.
+
 Rev 5.4 addendum, 2026-12-10, after Eric chose "Fix ATT/ATC floor first", written before any draw
 of the `x151-f5-d7` stream: D7 selects a cross-fitted ATT and ATC label floor F_att from
 {20, 24, 28, 32, 40}, the smallest that passes E4 (0.935 per cell, 0.95 pooled), with the A2
