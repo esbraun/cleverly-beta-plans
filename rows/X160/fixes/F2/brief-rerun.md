@@ -4,7 +4,42 @@ Run-only. Do not change code, specs, thresholds, seeds or the routes, and do not
 cell to change its number. Report once, at the end or on a failure you cannot recover from, to
 the thread "Work through unclaimed audit rows" (X160).
 
-## Pass 2 (current): report-stage cells on the heap fix
+## Pass 3 (current): four report cells with the fixed measure
+
+Status: ready. Same pin as pass 2 (cleverly-tmle 04d99a5e); the route's `measure` stage now
+times each standalone pick on a fresh assessment cache and records `report_end_rss`,
+`cache_bytes`, `cache_fits`, `cache_designs`, `live_peaks` and `rss_deltas`. Judged by plan.md
+Rev 4. Do not rerun pass 1 or pass 2.
+
+```bash
+PIN2=04d99a5ea46247effb1777c6f430609f0b223ed3
+cd /home/user/cleverly-tmle && git fetch origin main && git checkout $PIN2
+uv venv --python 3.13 && uv sync --locked --extra dev && uv pip install psutil
+PY=/home/user/cleverly-tmle/.venv/bin/python
+cd /home/user/cleverly-beta-plans && git fetch origin main && git checkout -B claude/x160-f2-reruns-3 origin/main
+cd external-review/library-audit-2026-12-06
+SCRATCH=/tmp/audit-X160-F2c && mkdir -p $SCRATCH
+cat > $SCRATCH/run.sh <<'EOS'
+for c in R0-rank20-validate R0-rank20-assess R0-rank100-validate R0-rank100-assess; do
+  $PY -m harness cell ../../rows/X160/probes/scale/$c.json --out $SCRATCH/$c
+done
+touch $SCRATCH/DONE
+EOS
+PY=$PY SCRATCH=$SCRATCH nohup bash $SCRATCH/run.sh > $SCRATCH/run.log 2>&1 &
+echo $! > $SCRATCH/pid
+```
+
+About 1.5 h in all (10, 12, 25 and 27 min). Keep the session active with foreground
+sleep-and-check polling (the same `tools/wait_run.py` call as pass 1, hourly check; never end
+the turn mid-run). Checkpoint after each finished cell: copy its `record.json` and `spec.json` to
+`rows/X160/probes/scale/records/F2c-<cell>/` on `claude/x160-f2-reruns-3`, commit and push.
+After a restart, rerun the same commands; finished cells are skipped. At the end run
+`$PY ../../rows/X160/probes/scale/table.py $SCRATCH > ../../rows/X160/probes/scale/records/F2c-table.md`,
+commit, push, open a plans PR "X160-F2 rerun cells, pass 3" (if PR creation fails, report the
+branch), report once to the X160 thread with each cell's status, `stages.report`,
+`stage_peaks.report`, `report_start_rss`, fit wall and `measured`, then delete `$SCRATCH`.
+
+## Pass 2 (done 2026-12-10, plans #1546)
 
 Status: ready. cleverly-tmle #1127 (heap release after each candidate) merged 2026-12-10 as 04d99a5e; PIN2 is filled in
 below. Pass 1 (below) is done: its records are in
