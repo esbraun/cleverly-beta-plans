@@ -1,0 +1,190 @@
+{
+ "passed": true,
+ "checks": [
+  {
+   "check": "no smoke replicate refused",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "alarm-a-2000: validity check passes on every fit",
+   "ok": true,
+   "detail": "max |re-target - library| 5.6e-17; max node-Kish rel diff 9.7e-16"
+  },
+  {
+   "check": "alarm-a-2000: validity mutation breaks the check (control fails)",
+   "ok": true,
+   "detail": "largest pair move per fit 7.7e-03, 5.8e-03"
+  },
+  {
+   "check": "alarm-a-2000: oracle density check passes (median < 10%)",
+   "ok": true,
+   "detail": "per fit 0.132%, 0.290%; median 0.211%"
+  },
+  {
+   "check": "alarm-a-4000: validity check passes on every fit",
+   "ok": true,
+   "detail": "max |re-target - library| 5.6e-17; max node-Kish rel diff 6.8e-16"
+  },
+  {
+   "check": "alarm-a-4000: validity mutation breaks the check (control fails)",
+   "ok": true,
+   "detail": "largest pair move per fit 6.5e-03, 1.4e-03"
+  },
+  {
+   "check": "alarm-a-4000: oracle density check passes (median < 10%)",
+   "ok": true,
+   "detail": "per fit 0.139%, 0.149%; median 0.144%"
+  },
+  {
+   "check": "contrast: validity check passes on every fit",
+   "ok": true,
+   "detail": "max |re-target - library| 1.1e-16; max node-Kish rel diff 7.8e-16"
+  },
+  {
+   "check": "contrast: validity mutation breaks the check (control fails)",
+   "ok": true,
+   "detail": "largest pair move per fit 1.1e-02, 1.4e-02"
+  },
+  {
+   "check": "contrast: oracle density check passes (median < 10%)",
+   "ok": true,
+   "detail": "per fit 0.057%, 0.075%; median 0.066%"
+  },
+  {
+   "check": "strata: validity check passes on every fit",
+   "ok": true,
+   "detail": "max |re-target - library| 1.1e-16; max node-Kish rel diff 8.5e-16"
+  },
+  {
+   "check": "strata: validity mutation breaks the check (control fails)",
+   "ok": true,
+   "detail": "largest pair move per fit 4.0e-03, 4.1e-03"
+  },
+  {
+   "check": "strata: oracle density check passes (median < 10%)",
+   "ok": true,
+   "detail": "per fit 0.051%, 0.038%; median 0.044%"
+  },
+  {
+   "check": "dial: validity check passes on every fit",
+   "ok": true,
+   "detail": "max |re-target - library| 5.6e-17; max node-Kish rel diff 2.0e-15"
+  },
+  {
+   "check": "dial: validity mutation breaks the check (control fails)",
+   "ok": true,
+   "detail": "largest pair move per fit 5.0e-02, 7.0e-02"
+  },
+  {
+   "check": "dial: oracle density check passes (median < 10%)",
+   "ok": true,
+   "detail": "per fit 3.026%, 3.597%; median 3.311%"
+  },
+  {
+   "check": "alarm-a-1000: validity check passes on every fit",
+   "ok": true,
+   "detail": "max |re-target - library| 1.1e-16; max node-Kish rel diff 1.5e-15"
+  },
+  {
+   "check": "alarm-a-1000: validity mutation breaks the check (control fails)",
+   "ok": true,
+   "detail": "largest pair move per fit 3.4e-02, 3.3e-02"
+  },
+  {
+   "check": "alarm-a-1000: oracle density check passes (median < 10%)",
+   "ok": true,
+   "detail": "per fit 4.036%, 1.405%; median 2.720%"
+  },
+  {
+   "check": "alarm-mis-2000: validity check passes on every fit",
+   "ok": true,
+   "detail": "max |re-target - library| 1.1e-16; max node-Kish rel diff 9.7e-16"
+  },
+  {
+   "check": "alarm-mis-2000: validity mutation breaks the check (control fails)",
+   "ok": true,
+   "detail": "largest pair move per fit 5.4e-03, 3.9e-03"
+  },
+  {
+   "check": "alarm-mis-2000: oracle density check passes (median < 10%)",
+   "ok": true,
+   "detail": "per fit 0.132%, 0.290%; median 0.211%"
+  },
+  {
+   "check": "alarm-b: validity check passes on every fit",
+   "ok": true,
+   "detail": "max |re-target - library| 5.6e-17; max node-Kish rel diff 2.2e-15"
+  },
+  {
+   "check": "alarm-b: validity mutation breaks the check (control fails)",
+   "ok": true,
+   "detail": "largest pair move per fit 1.9e-02, 3.1e-02"
+  },
+  {
+   "check": "alarm-a-lin: validity check passes on every fit",
+   "ok": true,
+   "detail": "max |re-target - library| 5.6e-17; max node-Kish rel diff 9.7e-16"
+  },
+  {
+   "check": "alarm-a-lin: validity mutation breaks the check (control fails)",
+   "ok": true,
+   "detail": "largest pair move per fit 7.3e-03, 5.6e-03"
+  },
+  {
+   "check": "alarm-a-lin: oracle density check passes (median < 10%)",
+   "ok": true,
+   "detail": "per fit 0.132%, 0.290%; median 0.211%"
+  },
+  {
+   "check": "twin: validity check passes on every fit",
+   "ok": true,
+   "detail": "max |re-target - library| 5.6e-17; max node-Kish rel diff 1.2e-15"
+  },
+  {
+   "check": "twin: validity mutation breaks the check (control fails)",
+   "ok": true,
+   "detail": "largest pair move per fit 3.0e-02, 1.2e-01"
+  },
+  {
+   "check": "twin: oracle density check passes (median < 10%)",
+   "ok": true,
+   "detail": "per fit 2.221%, 1.565%; median 1.893%"
+  },
+  {
+   "check": "dial with the b = 0.6 oracle fails the density check (control fails)",
+   "ok": true,
+   "detail": "per fit 80.2%, 68.3%, 66.2%, 42.9%, 70.2%, 73.3%, 90.0%, 85.8%, 47.6%, 65.3%; median 69.2%"
+  },
+  {
+   "check": "C-interior per-draw clause, correct one-step (median < 0.1)",
+   "ok": true,
+   "detail": "median 0.0271"
+  },
+  {
+   "check": "C-interior mutated one-step without the residual fails the per-draw clause (control fails)",
+   "ok": true,
+   "detail": "median 1.444"
+  },
+  {
+   "check": "C-interior mutated one-step residual sign flipped fails the per-draw clause (control fails)",
+   "ok": true,
+   "detail": "median 2.862"
+  },
+  {
+   "check": "timing (reading)",
+   "ok": true,
+   "detail": "alarm-a-2000 4.7 s, alarm-a-4000 9.2 s, contrast 6.2 s, strata 19.5 s, dial 1.7 s, alarm-a-1000 1.7 s, alarm-mis-2000 3.9 s, alarm-b 4.7 s, alarm-a-lin 1.5 s, twin 4.9 s"
+  }
+ ],
+ "seconds": 136.54737424850464,
+ "finished": 1796915437.6253078,
+ "cleverly_commit": "dd485959139d3e001104aa11ccadea9274032db8",
+ "cleverly": "0.2.10",
+ "numpy": "2.5.4",
+ "scipy": "1.18.1",
+ "sklearn": "1.9.1",
+ "python": "3.13.14",
+ "code_sha256": "79860a0262b71580867344ffed018d62c9edbf8b18b0259749f6cf9c9b3e4ee9",
+ "host": "vm"
+}
