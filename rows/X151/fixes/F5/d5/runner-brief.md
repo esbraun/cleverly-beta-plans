@@ -40,7 +40,7 @@ Scratch: `/tmp/x151-d5` (worktrees, venv, unit files, log); deleted at the end (
 The two pins. `d5_select.py` reads these lines, so they stay in this exact form:
 
 ```text
-RUN=unset (the row thread sets it to the commit that holds d5/ after the pre-run design review)
+RUN=9daf50e2236e299102083cba9758112bd57aad85
 RUN_B=unset (the row thread sets it to the commit that adds calibration.json)
 ```
 
