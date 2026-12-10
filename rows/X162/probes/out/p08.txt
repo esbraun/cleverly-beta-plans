@@ -1,7 +1,0 @@
-point ['PositivityWarning: 31.3% of units have an estimated treatment probability outside the truncation bounds [0.01471, 0.9853] for at '] ['supported']
-mediation [] ['supported']
-              name         min_g         min_h     min_r        kish     bound
-0  ey_med[a=1,m=1]  9.098424e-07  6.861998e-07  0.031567  179.518034  0.014709
-1  ey_med[a=1,m=0]  9.098424e-07  6.861998e-07  0.031567  116.766149  0.014709
-2  ey_med[a=0,m=0]  1.938564e-05  5.873026e-06  0.038814  305.222586  0.014709
-summary notes: []
