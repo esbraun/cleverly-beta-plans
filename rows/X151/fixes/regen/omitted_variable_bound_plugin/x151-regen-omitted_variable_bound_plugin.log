@@ -9,3 +9,15 @@ removed the lock of a dead driver (pid 2120) on /root/.cache/cleverly/runs/omitt
 regenerating omitted-variable bound plug-in standard error: 10000 x n=1000
 reusing the cached Python phase in /root/.cache/cleverly/runs/omitted-variable-bound-plugin-se/ac704cac9f83
 cleverly-omitted-variable-bound-plugin/properties: reusing 108777 checkpointed replicates
+recorded property failure (42x): DataError: the plug-in bound of 'ate[2.0 vs 0.0]' refused: truncation_active
+recorded property failure (42x): DataError: the plug-in bound of 'att[2.0 vs 0.0]' refused: truncation_active
+recorded property failure (37x): DataError: the plug-in bound of 'atc' refused: truncation_active
+recorded property failure (37x): DataError: the plug-in bound of 'att' refused: truncation_active
+recorded property failure (30x): DataError: the plug-in bound of 'ate' refused: truncation_active
+recorded property failure (21x): DataError: the plug-in bound of 'atc[1.0 vs 0.0]' refused: truncation_active
+reporting policy: published scientific failures:
+statistical property:
+            property                                                             cell     role    n  replicates  failed_replicates     truth  mean_estimate      bias  bias_se  bias_ci_lower  bias_ci_upper  bias_margin  standardized_bias  bias_equivalent  bias_discriminated  root_n_bias  empirical_se  mean_std_error  se_ratio  coverage  coverage_ci_lower  coverage_ci_upper  rejection_rate  rejection_ci_lower  rejection_ci_upper  nominal_size  rate_sizes  slope  slope_ci_lower  slope_ci_upper  se_ratio_ci_lower  se_ratio_ci_upper  passed  property_passed
+interval_calibration multinomial_logistic_crossfit_ate_2v0_lower__correctly_specified positive 1000        9968                 32 -0.360764      -0.364431 -0.003667 0.000966      -0.006155      -0.001179     0.024101          -0.038036             True               False    -0.115957      0.096405        0.101450  1.052333  0.960875           0.955598           0.965706        0.964787            0.959755            0.969370          0.05         NaN    NaN             NaN             NaN           1.033175           1.072314   False            False
+interval_calibration multinomial_logistic_crossfit_att_2v0_lower__correctly_specified positive 1000        9968                 32 -0.357563      -0.361383 -0.003819 0.000981      -0.006346      -0.001293     0.024478          -0.039008             True               False    -0.120780      0.097914        0.102605  1.047908  0.961978           0.956769           0.966741        0.960774            0.955491            0.965612          0.05         NaN    NaN             NaN             NaN           1.028764           1.068327   False            False
+wrote 14 artefacts and a manifest to /tmp/claude-0/x151-regen-omitted_variable_bound_plugin-out
