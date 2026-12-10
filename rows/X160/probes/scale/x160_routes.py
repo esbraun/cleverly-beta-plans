@@ -11,7 +11,8 @@ plus the other candidates (``adjust_for_other_candidates=True``, the default). O
 For ``validate`` and ``assess`` with kept fits, the route counts ``_CovariateStore.design`` calls
 in the report stage (``report_design_builds``). After it, outside its timer, it rebuilds the
 candidates at positions 0, m//4, m//2, 3m//4 and m - 1, one at a time, and times the same call on
-each fit alone, the rebuild left out (``standalone``; X160-F2 composer-overhead line).
+each fit alone, with a fresh assessment cache and the rebuild left out (``standalone``; X160-F2
+composer-overhead line), then repeats the call untimed under tracemalloc for its live peak.
 
 ``curve``: ``IdentifiedEffect.targeting_curve`` of ``ConditionalContrast(Modifiers(["x001",
 "b001"]))`` on the point law, with an external score ``S`` computed by a fixed rule from x001 and
@@ -91,19 +92,41 @@ def _measured_report(kind, report, m):
                   "assess": lambda fit: fit.assess(include_refits=False)}
 
     def standalone(ranking):
+        # Each rebuilt fit shares its kept fit's ``assessment_cache``, which the report has just
+        # filled, so a timed call would read the cache (pass 2 measured about 0.005 s). Each pick
+        # gets a fresh, empty cache: the call does the operation's whole work, the rebuild left
+        # out. A second, untimed call under tracemalloc gives the operation's live peak above the
+        # rebuilt fit, in bytes (``live_peaks``), for the memory row.
+        import tracemalloc
+
+        from cleverly._assessment_cache import AssessmentCache
+        from cleverly.utils.memory import return_freed_heap
+
         names = list(ranking.fits)
         picks = sorted({0, m // 4, m // 2, (3 * m) // 4, m - 1})
-        walls = []
+        walls, live_peaks = [], []
         for index in picks:
             fit = ranking.fits[names[index]]
+            object.__setattr__(fit, "assessment_cache", AssessmentCache())
             gc.collect()
+            return_freed_heap()
             start = time.perf_counter()
             operations[kind](fit)
             walls.append(time.perf_counter() - start)
+            object.__setattr__(fit, "assessment_cache", AssessmentCache())
+            gc.collect()
+            tracemalloc.start()
+            base = tracemalloc.get_traced_memory()[0]
+            operations[kind](fit)
+            live_peaks.append(tracemalloc.get_traced_memory()[1] - base)
+            tracemalloc.stop()
             del fit
+            gc.collect()
+            return_freed_heap()
         mean = sum(walls) / len(walls)
         return {**counts, "m": m, "standalone": {
-            "candidates": [names[i] for i in picks], "walls": walls, "mean": mean}}
+            "candidates": [names[i] for i in picks], "walls": walls, "mean": mean,
+            "fresh_cache": True, "live_peaks": live_peaks}}
 
     return counted, standalone
 
