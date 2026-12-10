@@ -1,6 +1,7 @@
 # X167-F1 fix plan: a Deep LTMLE fit stores each token at its own width, builds padded chunks on demand, and the memory guard sees it
 
-Rev 3.1, 2026-12-10. Rev 2 answered [review 1](review-1.md); rev 3 answered
+Rev 3.2, 2026-12-10 (implementation-phase amendments A1 to A4 at the end; the changes above
+stand except where an amendment says otherwise). Rev 2 answered [review 1](review-1.md); rev 3 answered
 [review 2](review-2.md) (ready after five must-fix items); rev 3.1 answers the delta check
 [review 3](review-3.md) (ready after three must-fix items, no further full review asked). "Review dispositions" at the end maps
 each item to its change. One cleverly-tmle PR. Finding:
@@ -219,7 +220,7 @@ recursion phase's line is X137's and X136's.
    witness law against the verbatim pin reference functions kept in the test module, and (b) as a
    runner job on the first 4 draws each of the G63 (`tests/canonical/deep_ltmle_crossfit`) and
    S-d (`tests/canonical/deep_ltmle_stack`) regenerate scripts in the same venv: **twice at the
-   pin** (pin-against-pin control: the S-d draws include the CatBoost recursion, and the control
+   pin** (pin-against-pin control: the S-d draws fit a five-member full-path ensemble with a `poly2` GLM stack, and the control
    shows the run is deterministic, so a mismatch cannot be noise), then on the branch **once at the
    default chunk budget and once at a forced small budget**. The A/B laws are small (G63: 3
    baseline columns, one time-varying column per node, `deep_ltmle_crossfit.py:238-239`, n =
@@ -460,3 +461,79 @@ passed):
 | should-fix 5 extrapolation checks | change 10 calibration rule |
 | should-fix 6 wall-time pair at 10k | change 11 |
 | should-fix 7 verbatim pin panel | change 2 exact test |
+
+## Implementation-phase amendments (rev 3.2)
+
+**A1. Per-worker intercept and the joint-path line (change 6; Eric's card, 2026-12-10 19:33Z).**
+Measured on a 4-core cloud runner: a loky worker that imports torch and cleverly and builds one
+`TDTransformerModule` holds about 354 MiB PSS (Python, NumPy, torch shared libraries and
+allocator arenas), so four workers carry about 1.4 GB before any panel data. Eric chose to state
+the intercept separately: the joint-path line is **8 designs and 3 GB above the data, with the
+fixed per-worker torch intercept stated separately** (the acceptance table reports
+`intercept x n_jobs` as its own column). The joint path does not cap its workers.
+
+**A2. Torch CPU kernels are not batch-size invariant; forward chunks are powers of two
+(changes 3, 5 and 8).** Measured on the cloud machine (torch 2.15.0+cpu): predicting 137 held-out
+units of the witness law in chunks of 3, 7, 10, 11, 13, 14, 15, 18, 19, 21, 23, 26, 27, 31, 35,
+38 or 39 rows gives predictions that differ from one chunk of 137 (at 7 rows, up to 7.4e-9 in a
+censoring probability, about one float32 ulp in a logit, on the last row of some chunks); chunks
+of 1, 2, 4, 5, 6, 8, 9, 12, 16, 32, 64 and 100 matched. Review 1 measured invariance only at 64,
+4096 and 12000. The pin has the same sensitivity to `predict_batch_size`. Consequences:
+
+- `_forward_rows` rounds its row count **down to a power of two**. Under the default 64 MiB budget
+  the prediction chunk is `min(predict_batch_size or 4096, forward rows)`; on the canonical laws
+  (n = 2,000) every held-out fold fits one prediction chunk at the pin and on the branch, so their
+  prediction chunks coincide. (Correction, design review of the briefs: the forward rows also set
+  the loss-evaluation chunk, `eval_rows`. On G63 they are 256, so the branch scores the 1,280
+  training and 320 validation units in chunks of 256 where the pin scores each set in one pass.
+  The default-budget A/B therefore does test chunked loss evaluation.) At large n, when the forward rows fall below 4096, prediction chunks differ from the
+  pin's and predictions may move by about one float32 ulp, the same size as changing
+  `predict_batch_size` at the pin. This is kernel rounding, not a result change, and the
+  implementation review checks the wording.
+- The unit witness (`tests/unit/test_joint_panel_chunks.py`) forces a build chunk of 5 rows and a
+  forward chunk of 4 rows; fold 0 has 156 training and 157 held-out units, so each forced
+  chunking ends on a chunk of one unit. The prediction check compares against the pin's
+  `predict_heads` chunked at the same size, which is the pin's own behaviour at that
+  `predict_batch_size`. The ensemble-mean mutation needs `n_networks=3` (halving two logits is
+  exact, so a two-member mean cannot tell `acc / M` from `acc += h / M`); the witness uses three
+  networks.
+- **Runner A/B (change 8 (b)):** the forced small budget sets the **build** chunk to about 7 to 50
+  rows (n not a multiple of it) and leaves the **forward** chunk a power of two (64 rows, through
+  the same `_chunk_bytes()` value rounding down). The runner reports the maximum absolute
+  difference of every compared quantity whenever a comparison is not exact. Reading rule: the
+  default-budget comparison decides `study moved` (it is what the studies run). A forced-budget
+  non-identity confined to forward-pass rounding (build-only forcing exact, differences at the
+  float32-ulp level) is a kernel batch-size effect; the thread records it and brings it to the
+  implementation review, and it does not by itself make the change result-determining. Any
+  non-identity at the default budget, or in the NumPy part, follows the rule of change 8.
+- **Loss-only differences (decided before launch).** If a comparison differs only in the loss
+  tuples, by float32-ulp-sized amounts, while `n_epochs`, `best_epoch`, every `state_dict`,
+  every prediction digest and every estimate and variance are identical, it is kernel rounding in
+  the loss-evaluation chunks: the reported losses are diagnostics, and nothing a study reads
+  moved. It is recorded and brought to the implementation review, and is not result-determining.
+  Any difference in `best_epoch`, a state, a prediction or an estimate follows change 8.
+- The A/B adds a build-only budget (`--budget build`: build chunk 23 rows, forward chunk at the
+  default), so a forced-budget difference splits into its build and forward parts.
+
+
+**A3. No 1,000-level categorical cell (changes 10 and 11).** `LongitudinalData.from_frame`
+refuses a covariate with more than 50 levels (`_MAX_COVARIATE_LEVELS = 50`, `DataError`: "encode
+it yourself"), so a 1,000-level column never reaches the joint fit. The harness layout already
+gives categorical columns 5 to 50 levels, so the widest one-hot expansion the joint path can see
+is in every cell, and token width is varied by p = 20, 100, 400 (calibration) and p = 300
+(held-out). The calibration grid drops its categorical cell and the held-out set drops its 10k
+categorical cell. After the design review of the briefs the grid adds a second worker cell
+(`n_jobs=4`, 30k, default network: the per-worker slope against the panel and helper terms) and
+a training-batch cell (`batch_size=1024`, 5k, default network: at the default batch of 64 the
+no-grad forward chunk always binds, so the activation term's batch branch was never measured):
+20 cells, 40 with twins. The held-out and check cells are `cells.py heldout`.
+
+**A4. Calibration cells run `max_epochs=2`; the R1 time cell carries a sidecar (changes 10 and
+11).** Every shape the joint phase holds (compact cache, chunk buffers, parameters, optimizer and
+best-state copies, activations) exists from the first epoch, so the calibration cells train two
+epochs. The claim is tested in range by one control: the default network at 10k with its
+default epochs (RSS twin only), whose joint-phase reading must sit with the two-epoch 10k
+default cell (the remaining risk is allocator creep over epochs). Held-out tiny-network cells
+keep two epochs like the grid; the default-network R0 cells run the default epochs. The R1
+time cell records the joint and recursion phase walls apart, so F3, if needed, targets the slower
+phase. Runner brief: `rows/X167/fixes/F1/guard/runner-brief.md`.

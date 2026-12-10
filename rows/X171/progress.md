@@ -9,7 +9,7 @@
   (raw `ValueError`), F2 (no provenance), F3 (`regimes=` naming), F4 (label-table text), F7 (arm
   relabeling moves estimates: baseline 0 filler for `A(s_{k-1})`). Reviews:
   `findings-review-1.md` (F1-F6 and the F5/F6 plan), `findings-review-2.md` (F7, F8).
-  Coverage: `coverage.md`. Fix table: TRACKER 9r (F5, F6), 9s (F8), 9t (minors).
+  Coverage: `coverage.md`. Fix table: TRACKER 9t (F5, F6), 9u (F8), 9v (minors).
 - Branches: plans `claude/project-thread-mdp1u0`. cleverly-tmle: none yet (pinned 4b50873d).
 - Open PRs: the plans PR for this branch.
 - Running jobs: none after this PR (scratch `/tmp/x171`, `/tmp/x171-review` on the audit thread's
@@ -33,4 +33,4 @@ One dated entry per step, newest last.
 
 - 2026-12-06: row opened (roster approved by Eric).
 - 2026-12-10: claimed by thread "Deliver audit row X171"; promises.md (C1) and probes p01, p08 committed. p01 at n=1000 on law CT: default fit 158-232 s on 4 cores, estimates within 1.5 SE of truth, to_frame/save/load/repeat all equal. p08: refusals as documented except a static regime level outside the data's levels raises builtins ValueError.
-- 2026-12-10: probes p09-p18, coverage.md, findings F1-F8, findings reviews 1 and 2, F5/F6 plan rev 2, fix-table entries 9r-9t; row set to fixing.
+- 2026-12-10: probes p09-p18, coverage.md, findings F1-F8, findings reviews 1 and 2, F5/F6 plan rev 2, fix-table entries 9t-9v; row set to fixing.

@@ -1,12 +1,22 @@
 # X160 scale evidence for X136
 
 X160 (`rank_exposures`, `rank_exposures_plan`, `targeting_curve`, `assess_score`), X145 harness,
-routes `rows/X160/probes/scale/x160_routes.py` (`rank`, `curve`), n = 100,000, p = 100, binary
-outcome for the ranking and continuous for the curve, pin cleverly-tmle `6547af18`.
+routes `rows/X136/X160-scale/x160_routes.py` (`rank`, `curve`; specs and records in
+[X160-scale](X160-scale/)), n = 100,000, p = 100, binary outcome for the ranking and continuous
+for the curve, pin cleverly-tmle `6547af18`.
 
-- R0 (L0), 5 cells: [table.md](../X160/probes/scale/records/table.md) (built by
-  `rows/X160/probes/scale/table.py`, since `harness table` leaves these routes' wall blank).
-- R1 (CatBoost), 4 cells: pending a runner, [brief-scale-R1.md](../X160/brief-scale-R1.md).
+- R0 (L0), 5 cells: [table.md](X160-scale/records/table.md) (built by
+  `rows/X136/X160-scale/table.py`, since `harness table` leaves these routes' wall blank).
+- R1 (CatBoost), 4 cells: [R1-table.md](X160-scale/records/R1-table.md).
+- After the X160-F2 fix (cleverly-tmle #1114, #1123, #1127, pin `04d99a5e`), R0 kept fits at
+  100 candidates peak 2.83 GB after `validate()` and 3.00 GB after `assess()`, against out of
+  memory before; 20 candidates peak 1.50 GB, against 6.57 GB. Records:
+  [F2-table.md](X160-scale/records/F2-table.md) (pass 1, including R1),
+  [F2b-table.md](X160-scale/records/F2b-table.md) (pass 2),
+  [F2c-table.md](X160-scale/records/F2c-table.md) (pass 3, which passed every line
+  of fix plan Rev 4). Each candidate keeps its own answer cache: after `assess()` about 4.1 MB per candidate
+  at n = 100,000 (0.41 GB at 100 candidates), unbudgeted by default, kept by Eric's decision
+  (2026-12-10) and stated in the ranking guide (cleverly-tmle #1131).
 
 Chokepoints in X136's scope:
 
