@@ -1,13 +1,35 @@
 # X151-F5 D5 smoke
 
-What was run before the declaration was committed, with D5's code committed at plans `bc6120b4`
+The first smoke ran before the declaration was committed, with D5's code committed at plans `bc6120b4`
 (`plans_dirty: False`) and cleverly-tmle `a8e33bfe` (`cleverly_dirty: False`), Python 3.13.14,
 scikit-learn 1.9.1, with the smoke seed stream `x151-f5-d5-smoke` (key
 `bc6120b44b_a8e33bfe54-smoke`). The machine reported `nproc` 1, so every step ran with `--jobs 1`.
 No replicate of the run's stream `x151-f5-d5` was drawn, and no D4 unit was read except by the
-precheck's plumbing step (declaration, "Outcome-blind precheck"). The scratch
+precheck's plumbing step (declaration, "Outcome-blind precheck"). Its scratch
 (`/tmp/x151-d5-dev`) was deleted afterwards. Nothing from the smoke is committed except this
 record.
+
+## Re-smoke after the routing change (design review F-1)
+
+Routing changed to min(p1 t_c_fac, p1 t_c_lab) ≥ 400, so the routing, phase A and selection steps
+were re-run with the code committed at plans `0e7b3a60` and cleverly-tmle `a8e33bfe`, Python
+3.13.14, scikit-learn 1.9.1, on the smoke stream (key `0e7b3a6017_a8e33bfe54-smoke`), `nproc` 4,
+`--jobs 4`. Phase SL and the calibration do not read routing and were not re-run. The scratch was
+deleted afterwards.
+
+| step | command | size | wall | result |
+| --- | --- | --- | --- | --- |
+| routing | `d5.py routing --smoke --reps 300 --jobs 4` | 300 draws per cross-fitted phase A cell | 4 s | 173 readings, 17 routed |
+| phase A | `d5.py run --phase A --smoke --reps 6 --unit 6 --jobs 4` | 60 cells, 60 units, 360 fits | 12 s | 0 errored fits; mean 0.118 CPU s a replicate |
+| selection | `d5_select.py select --smoke <key> --units <dir>` | all readings | seconds | runs end to end; the routing check (both percentiles) agrees with the units, 17 routed; `SELECTED: b = 0, F = 25` with rule 6' (unresolved groups at 6 replicates) |
+| tests | `pytest -q test_d5_select.py` | 30 tests | seconds | 30 passed |
+
+The three readings the change gates, with p1 of t_c_fac and t_c_lab on the 300 routing draws:
+S0.01_2 ATT 1101 and 50.2, S0.02_2 ATT 870 and 120.3, S0.02_3 ATT 517 and 278.4. S0.03_3 ATT stays
+routed (474 and 450). Routing on the first percentile of the per-fit minimum routes the same 17.
+Every ATT row (228) again reads c_lab = `vs_attpool`; 14 fall below vs_att, as below.
+
+The tables in the rest of this file are the first smoke's, at `bc6120b4`.
 
 The rates were measured by D4's smoke at 300 replicates a cell ([../d4/smoke.md](../d4/smoke.md)).
 D5 changes no fit, so this smoke checks the code path, not the cost.
