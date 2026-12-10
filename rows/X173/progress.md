@@ -23,14 +23,20 @@
   `EquivalenceBands.minimum_draws` removed). Opus implementation review: no blocker; major
   (prose paragraph lengths) and minors remediated. Merges on green CI.
 - Branches: plans and tmle `claude/project-thread-js8wuo`.
-- Open PRs: plans #1517 (this phase), tmle #1121.
-- Running jobs: R1 runner (cells R1-plasmode, R1-sim) started 2026-12-09 18:27Z; reports to this
-  row's thread. R1-reassign needs its own runner after #1121 merges.
+- Merged: plans #1517, tmle #1121 (0af2a366, 2026-12-10): F1-F6 fixed; R1 plasmode and sim
+  registered in `rows/X143/audit-evidence-X173.md`.
+- Running jobs: reassignment runner (cells R0-reassign, R1-reassign) from
+  [rows/X143/x173/brief-reassign.md](../X143/x173/brief-reassign.md); reports to this row's thread.
 - Open decisions: none for Eric.
 - Scratch: `/tmp/audit-X173` (probe logs, harness scale folder `/tmp/audit-X173/scale`); delete
   at row close.
 
-## Next steps (implementation phase)
+## Next steps
+
+Remaining: (a) register the reassignment runner's R0 and R1 cells (R0 must complete under 3 GB,
+fits equal planned) in the evidence file; (b) step 6 below, the F6 level study; then close the row.
+
+Implementation-phase steps 1-5 and 7 are done:
 
 1. Opus medium review of fixes/F1/plan.md (F5 plan reviewed in findings review 2); remediate.
 2. F5 fix first (blocker), on a cleverly-tmle branch with the plan's witnesses; then rerun the
@@ -58,3 +64,5 @@ One dated entry per step, newest last.
   R0 out of memory), TRACKER fix rows 1i and 9n, R1 brief.
 - 2026-12-09: implementation phase: all six findings fixed, tmle PR #1121; F5 witness corrected
   (see fixes/F5/plan.md remediation note).
+- 2026-12-10: tmle #1121 merged (0af2a366); TRACKER fix rows 1i and 9n removed; reassignment
+  runner brief written.
