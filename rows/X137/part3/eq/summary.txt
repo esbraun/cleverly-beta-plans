@@ -1,0 +1,4 @@
+studies 23 bitwise 15 flips 0 regenerate 0
+non-bitwise: ['learned_regimen_ltmle', 'learned_regimen_ltmle_three_node', 'canonical_ltmle', 'canonical_ltmle_crossfit', 'canonical_longitudinal_msm', 'canonical_longitudinal_sdr', 'canonical_ltmle_survival', 'learned_regimen_ltmle_properties']
+t1 36 bitwise 36 []
+t4 36 bitwise 36 []

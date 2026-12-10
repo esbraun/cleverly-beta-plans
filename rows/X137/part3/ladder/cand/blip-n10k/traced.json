@@ -1,0 +1,1 @@
+{"route": "blip", "n": 10000, "p": 100, "family": "longitudinal", "data": {"censoring": false}, "options": {}, "traced_peak_bytes": 147272450, "design_bytes": 32880000, "traced_peak_designs": 4.479089111922141, "traced_fit_seconds": 13.511519655999962, "retained_bytes": 76915088, "retained_designs": 2.3392666666666666}

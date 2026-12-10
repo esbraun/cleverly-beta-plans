@@ -1,0 +1,39 @@
+blip n 10000 p 100 {}: traced peak 307.9 MB (9.36 designs of 411 n-vectors), snapshot at 305.7 MB
+live 305.7 MB = 3821 n-vectors = 9.30 designs
+  1935.0 n-vec   4.71 designs  longitudinal/data.py:3832
+   409.0 n-vec   1.00 designs  longitudinal/data.py:3514
+   409.0 n-vec   1.00 designs  learners/_fitting.py:604
+   355.0 n-vec   0.86 designs  data/validate.py:739
+   100.0 n-vec   0.24 designs  longitudinal/data.py:2781
+    80.0 n-vec   0.19 designs  longitudinal/msm.py:839
+    60.0 n-vec   0.15 designs  longitudinal/sequential.py:538
+    50.0 n-vec   0.12 designs  utils/frames.py:234
+    30.0 n-vec   0.07 designs  longitudinal/sequential.py:2833
+    30.0 n-vec   0.07 designs  estimators/_nuisance.py:1587
+    30.0 n-vec   0.07 designs  longitudinal/data.py:4188
+    28.0 n-vec   0.07 designs  longitudinal/sequential.py:5979
+    28.0 n-vec   0.07 designs  longitudinal/sequential.py:5978
+    28.0 n-vec   0.07 designs  longitudinal/sequential.py:4312
+    28.0 n-vec   0.07 designs  utils/bounds.py:74
+    25.0 n-vec   0.06 designs  longitudinal/data.py:2776
+    20.0 n-vec   0.05 designs  longitudinal/msm.py:774
+    20.0 n-vec   0.05 designs  longitudinal/blip.py:483
+    20.0 n-vec   0.05 designs  longitudinal/msm.py:413
+    14.3 n-vec   0.03 designs  fluctuation/_score.py:120
+    10.0 n-vec   0.02 designs  longitudinal/msm.py:414
+     9.0 n-vec   0.02 designs  learners/crossfit.py:482
+     9.0 n-vec   0.02 designs  longitudinal/sequential.py:3439
+     8.0 n-vec   0.02 designs  longitudinal/msm.py:1149
+     8.0 n-vec   0.02 designs  longitudinal/msm.py:1118
+     5.0 n-vec   0.01 designs  longitudinal/blip.py:1379
+     5.0 n-vec   0.01 designs  longitudinal/data.py:2774
+     5.0 n-vec   0.01 designs  longitudinal/blip.py:1140
+     5.0 n-vec   0.01 designs  longitudinal/sequential.py:1684
+     5.0 n-vec   0.01 designs  data/validate.py:632
+callers of longitudinal/data.py:3832:
+    1935.0 n-vec  data.py:3832 < data.py:4016 < data.py:4131 < blip.py:1332 < blip.py:1311
+callers of longitudinal/data.py:3514:
+     409.0 n-vec  data.py:3514 < data.py:3508 < _fit_cache.py:175 < data.py:3508 < sequential.py:3660
+       0.0 n-vec  data.py:3514 < data.py:3508 < _fit_cache.py:167 < data.py:3508 < data.py:3575
+callers of learners/_fitting.py:604:
+     409.0 n-vec  _fitting.py:604 < _fitting.py:709 < _nuisance.py:1471 < _nuisance.py:1478 < _nuisance.py:1502

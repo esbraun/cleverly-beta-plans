@@ -1,0 +1,1 @@
+{"route": "separable", "n": 100000, "p": 20, "family": "discrete_survival", "data": {}, "options": {"intervals": 20}, "traced_peak_bytes": 2425566565, "design_bytes": 12800000, "traced_peak_designs": 189.497387890625, "traced_fit_seconds": 180.76496853499975, "retained_bytes": 360000288, "retained_designs": 28.1250225}
