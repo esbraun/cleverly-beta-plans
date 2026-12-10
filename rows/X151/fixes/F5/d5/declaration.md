@@ -100,22 +100,59 @@ outcome, no interval, no coverage. It was not used to choose b, F or the count.
   0.9929, 0.9869, 0.9735 at F = 10, 15, 20, 25; D5's 0.9988, 0.9978, 0.9961, 0.9914. The other
   estimands do not change; the ATE reads 0.9898 at F = 25, so F = 25 still fails 3' (a) on the ATE
   under either count.
-- **Operating characteristic** (2000 simulated runs, seed 20261212). Rules 1', 2' and 3' (b) come
-  from `probes/r52_oc.py`'s plug-in on D3, whose ATT bands read the control-only count (a caveat:
-  the pooled count moves ATT fits between bands, which this OC does not model); rule 3' (a) from the
-  stream's per-cell shares.
+- **Operating characteristic, D4's bands** (2000 simulated runs, seed 20261212). Rules 1', 2' and
+  3' (b) come from `probes/r52_oc.py`'s plug-in on D3's viewed coverage, whose ATT bands, routing
+  and df cap read the control-only count; rule 3' (a) from the stream's per-cell shares. This
+  table does not model D5's count beyond rule 3' (a) (design review F-2); the band below does.
 
 | truths | count | P(rule 6') | P(F = 15 selected) | most likely selections |
 | --- | --- | --- | --- | --- |
 | plug-in | D4 | 0.003 | 0.982 | b=1,F=15 0.525; b=2,F=15 0.353 |
-| plug-in | D5 | 0.000 | 0.015 | b=0,F=20 0.957; b=1,F=15 0.015; b=0,F=25 0.015 |
+| plug-in | D5 (3' (a) only) | 0.000 | 0.015 | b=0,F=20 0.957; b=1,F=15 0.015; b=0,F=25 0.015 |
 | D3 − 0.005 | D4 | 0.026 | 0.822 | b=3,F=15 0.534; b=2,F=15 0.287 |
-| D3 − 0.005 | D5 | 0.000 | 0.035 | b=1,F=20 0.839; b=2,F=20 0.067 |
+| D3 − 0.005 | D5 (3' (a) only) | 0.000 | 0.035 | b=1,F=20 0.839; b=2,F=20 0.067 |
 
-  **P(F = 15 selected) stays low under D5's count.** The change does not touch D4's rule 1' failure
-  at F = 15 (L0.01_noid EY1 and ATE near the floor), and the OC predicted F = 15 under D4's count
-  in 0.98 of runs while D4 returned rule 6' there: this OC is optimistic for rule 1'. The expected
-  D5 selection is F = 20, at b = 0 or 1.
+  The OC predicted F = 15 under D4's count in 0.98 of runs while D4 returned rule 6' there, with
+  rule 1' failing at F = 15 (L0.01_noid EY1 and ATE near the floor): this OC is optimistic for
+  rule 1', and D5's count does not touch that failure.
+- **The band: the OC under D5's count** (design review F-2; `precheck.py oc`, the "Band" block of
+  `precheck-output.txt`, 2000 simulated runs, seed [20261212, 5]). Outcome-blind beyond D3's
+  already viewed coverage: the OC stream's propensity fits of the 25 cross-fitted D3 ATT cells
+  (2000 a cell, no outcome) supply three things. (i) D5's routing on that stream's draws, which
+  gates the ATT of S0.01_2, S0.02_2 and S0.02_3 (p1 t_c_fac / t_c_lab 1105 / 51, 864 / 117,
+  518 / 277), as on the smoke. (ii) Each cell's median pooled/control-only ratio (0.13-4.65; under
+  1 only in S0.01_2, 0.13, and S0.02_2, 0.30), which imputes the pooled count of D3's ATT fits for
+  their df cap, their support and their c_lab band; D3's units store vs_att only. D3's atoms keep
+  their viewed plug-in coverage (or D3 − 0.005), recomputed at the imputed df cap. (iii) The fits
+  newly supported under the pooled count (vs_att < F ≤ vs_attpool), 1323, 1550, 1454 and 1709 at
+  F = 10, 15, 20 and 25 when scaled to D3's fits a cell (mostly mix6_noid, S0.04_4, S0.02_4 and
+  S0.01_4), which enter the ATT group's bands as atoms of their own. No outcome of theirs has been
+  drawn on any stream, so their coverage p_new is an assumption, swept from nominal (0.95) down to
+  0.84, where rule 6' becomes certain. A selection at b = 4 counts as rule 6' here.
+
+| p_new of the newly supported fits | P(rule 6'), plug-in | most likely, plug-in | P(rule 6'), D3 − 0.005 | most likely, D3 − 0.005 |
+| --- | --- | --- | --- | --- |
+| no such fits | 0.000 | b=0,F=20 0.497; b=1,F=15 0.202 | 0.050 | b=3,F=15 0.235; b=2,F=20 0.223 |
+| 0.95 | 0.000 | b=0,F=20 0.879 | 0.004 | b=2,F=20 0.357; b=1,F=20 0.264 |
+| 0.935 | 0.004 | b=0,F=20 0.596; b=1,F=20 0.161 | 0.114 | b=2,F=20 0.317; b=3,F=20 0.171 |
+| 0.92 | 0.172 | b=0,F=20 0.195; b=0,F=25 0.163 | 0.466 | rule 6' 0.325; b = 4 0.141 |
+| 0.90 | 0.541 | rule 6' 0.520; b=1,F=25 0.141 | 0.777 | rule 6' 0.646; b = 4 0.132 |
+| 0.87 | 0.858 | rule 6' 0.810 | 0.967 | rule 6' 0.920 |
+| 0.84 | 0.998 | rule 6' 0.997 | 1.000 | rule 6' 1.000 |
+
+  **The forecast is conditional.** It assumes D3's coverage carries over to D5's fits at the
+  imputed count, the cell-median ratio for D3's pooled count, and a single coverage p_new for the
+  newly supported fits. Under those assumptions P(rule 6') is near 0 if those fits cover at 0.935
+  or more, about 0.17-0.47 at 0.92, and above 0.5 at 0.90 or less. The newly supported fits are the
+  ones with the largest multiplier on vs_att (1 + (2 + b)/vs_att with vs_att under F), so their
+  corrected coverage may sit near nominal; it is not known, and the precheck does not claim it.
+  When they fail F = 20, the run's way out is F = 25, where rule 3' (a) passes in only 0.41 of runs
+  (the ATE's law-average share is 0.9898 on the OC stream, against 0.99), so most of those runs end
+  at rule 6'. The run itself measures this: rules 1' and 2' read the newly supported fits in the
+  ATT group's c_lab bands, and nothing is changed if they fail.
+- **What the precheck does not decide.** It picks neither b nor F, changes no threshold, and was
+  not used to choose the count or the routing; the routing change (item 2) follows from the review
+  of which readings rules 1' and 2' read, before these numbers.
 - **The pooled count is not always at least the control-only count.** Unweighted it is at least
   vs_att exactly when n_t + 2 S_c ≥ vs_att. On the precheck stream (n_t = 1000) it never falls
   below. On the smoke stream it falls below where treatment is rare and the control weights are
@@ -408,7 +445,9 @@ On the smoke stream with D5's files committed at `bc6120b4` (key `bc6120b44b_a8e
 routing on 300 draws a cell, phase A on all 60 cells at 6 replicates (360 fits, 0 errored),
 `d5_select.py select --smoke` end to end, phase SL at 1 replicate of `SLpre_L0.02_noid`,
 `calibration --smoke --assume 0 20`, and the 27 tests of `test_d5_select.py`. Every ATT row
-stores `vs_attpool` and reads it as c_lab. D4's smoke at 300 replicates (`../d4/smoke.md`) measured
+stores `vs_attpool` and reads it as c_lab. After the routing change (item 2) routing, phase A and
+the selection were re-run at `0e7b3a60` (key `0e7b3a6017_a8e33bfe54-smoke`): 17 of 173 readings
+routed, 360 fits, 0 errored, the routing check agreeing, and the 30 tests passing. D4's smoke at 300 replicates (`../d4/smoke.md`) measured
 the rates; D5 changes no fit.
 
 ## Cost
