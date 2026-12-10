@@ -15,3 +15,9 @@
 04:36:26 14/21 SL_S0.01_4 370-380 cpu/rep 124.697s errors 0
 04:36:34 15/21 SL_S0.01_4 460-470 cpu/rep 123.235s errors 0
 04:36:53 16/21 SL_S0.01_4 430-440 cpu/rep 125.607s errors 0
+04:57:41 17/21 SL_S0.01_4 520-530 cpu/rep 126.294s errors 0
+04:57:48 18/21 SL_S0.01_4 490-500 cpu/rep 127.911s errors 0
+04:58:02 19/21 SL_S0.01_4 550-560 cpu/rep 127.596s errors 0
+04:58:05 20/21 SL_S0.01_4 580-590 cpu/rep 126.065s errors 0
+05:17:25 21/21 SLpre_L0.02_noid 0-10 cpu/rep 117.769s errors 0
+05:17:25 phase SL shard 2/3 finished
