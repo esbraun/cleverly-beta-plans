@@ -8,7 +8,8 @@ each timed stage is one `refute()` call of one test, so the fit counts read the 
 the `fit` cells time the base LTMLE fit itself, the per-refit reference). Data: the harness's
 `longitudinal` family, 5 nodes, binary outcome and treatment, p = 100 (the widest history design
 is 284.8 MB at n = 100k), the LTMLE default `n_folds`. L0 learners. Specs in
-`rows/X143/x174/specs/`. R1 (CatBoost) cells run under `rows/X143/x174/brief-R1.md`; their table
+`rows/X143/x174/specs/`; records (`record.json`, `markers.jsonl`) and the rendered table in
+`rows/X143/x174/scale/`. R1 (CatBoost) cells run under `rows/X143/x174/brief-R1.md`; their table
 is appended when the runner reports.
 
 One record is flagged `LOADED`: `R0-placebo`'s measured call ran while audit probes shared the
