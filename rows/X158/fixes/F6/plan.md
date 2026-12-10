@@ -1,5 +1,6 @@
 # X158-F6 fix plan: a dose-curve fluctuation with a bounded plug-in shift
 
+Rev 5, 2026-12-10 (acceptance design review folded in; see "Rev 5 changes" under the acceptance study).
 Rev 4, 2026-12-10 (plan review 2 folded in: band rule, acceptance redesign, MSM plumbing; `review2.md`).
 Rev 3, 2026-12-10 (pilot 2 read; floor measured in `floor/`; MSM residual probed in `msm-resid/`).
 Rev 2, 2026-12-07 (plan review 1 folded in; its scripts are in `review1/`). Status: plan review 2. Finding:
@@ -133,7 +134,7 @@ candidate computed from the same fit: current TMLE, weighted TMLE with the initi
 | alarm (a) n = 2,000 and 4,000, dial, contrast | A1's gated cells |
 | alarm (b), the registered `hazard_learner(2)` | the fitted tail |
 | alarm, misspecified `Q` (logit without `sin a` and `W2`) | `eps = O(1)`: targeting does real work |
-| alarm, linear fluctuation | a `supported` configuration (A1: 0.54 to 0.58) |
+| alarm, linear fluctuation | a reading-only configuration (A1: 0.54 to 0.58); never labelled `supported` |
 | registered law, `strata=["V"]` | strata path |
 | alarm (a) n = 1,000 | the floor's low end |
 
@@ -315,6 +316,20 @@ rates are reported for every pair and band. If 60 fails, the floor is re-measure
 on this study's data and confirmed on a further fresh seed block before it ships. The interior
 C-check and its controls carry over from A1. The registered study's regeneration is the grid
 evidence; its reading lists coverage at its node-Kish 60 to 75 pairs explicitly.
+
+### Rev 5 changes (acceptance design review, `acceptance/declaration.md`)
+
+- G1 is a screen, not a gate: a finding when coverage + 2 SE < 0.92 on supported fits at any
+  node-Kish share; 0.92 to 0.93 is reported and does not block. The band rule decides the floor.
+- Band rule: per band, fail when est + z_B MCSE < 0.93 with Bonferroni z_B over all bands read;
+  plus a pooled clause over all fits at or above the floor, clustered by seed. MCSE above 0.01,
+  refusals, or a cell with no bands read is inconclusive.
+- alarm-a-lin (linear fluctuation) is reading-only: it is never labelled `supported`, so it enters
+  neither G1 nor the band rule.
+- Doses 3.27 (n = 1,000) and 3.77 (n = 4,000) added so both laws populate [120, 200).
+- Validity adds an independent reimplementation of the weighted fluctuation (psi and SE) with
+  controls (score without 1/g, residual at the targeted Q, Kish without w, Kish with n); the oracle
+  density check also reads the worst node.
 
 ## Open questions for review 2
 

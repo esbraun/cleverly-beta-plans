@@ -20,9 +20,13 @@ Validity check, every fit, every pair and stratum (a failure stops the run):
   estimate to 1e-10;
 - the node Kish rebuilt from the captured density reproduces the library's ``PairSupport.kish``
   to a relative 1e-9;
+- an independent reimplementation (``independent_target``: bisection on the weighted score,
+  its own plug-in and centred curve, no library code) reproduces the library's estimate to
+  1e-6 absolute and its SE to a relative 1e-8;
 - on an oracle-``Q`` cell the captured regression equals the closed form to 1e-9.
 
-Oracle-density cells read the density check (median of the per-fit statistic below 10%) every
+Oracle-density cells read the density check (median of the per-fit statistic, and of the worst
+weighted node, below 10%) every
 20 fits and at chunk end; a failing reading stops the run.
 """
 
@@ -73,9 +77,16 @@ from tests.studies.dose_response import hazard_learner  # noqa: E402
 VALIDITY_TOL = 1e-10
 KISH_TOL = 1e-9
 Q_TOL = 1e-9
+#: The independent reimplementation against the library: psi absolute (the library's Newton
+#: steps stop at a mean score of 1e-10, which leaves epsilon, and so psi, uncertain at about
+#: 1e-8; the controls move psi by 1e-3 or more), and the SE relative.
+IND_PSI_TOL = 1e-6
+IND_TOL = 1e-8
 DENSITY_BOUND = 0.10
 PER_DRAW_BOUND = 0.1
 DENSITY_EVERY = 20
+#: A node joins the per-node density reading when it carries this share of the clever weight.
+NODE_SHARE = 0.01
 C_INTERIOR = ("alarm-a-2000", 0.8, 2.5)
 #: The run order: the cells that set the bands nearest the floor first.
 RUN_ORDER = ("alarm-a-2000", "alarm-a-4000", "contrast", "strata", "dial", "alarm-a-1000",
@@ -131,6 +142,62 @@ def _mean_se(values: np.ndarray, omega: np.ndarray) -> tuple[float, float]:
     m = float(np.mean(omega * values))
     ic = omega * (values - m)
     return m, float(np.sqrt(np.sum(ic * ic) / (n * (n - 1))))
+
+
+def _expit(x):
+    return 1.0 / (1.0 + np.exp(-x))
+
+
+def independent_target(y, q_obs, q_nodes, w_obs, w_nodes, wt, g_obs, omega, fluctuation, *,
+                       mutation=None):
+    """The weighted TMLE written from the plan's formulas, sharing no code with the library.
+
+    ``epsilon`` solves ``sum omega (w/g) (y - Q_eps) = 0`` by bracketing and bisection
+    (``scipy.optimize.brentq``, not the library's Newton steps; closed form if linear), with
+    ``Q_eps = expit(logit(clip(Q)) + eps w)`` or ``Q + eps w``.  Returns the scaled plug-in
+    ``P_n omega int w Q_eps``, the scaled influence curve
+    ``omega (H (y - Q0) - c + int w Q_eps - psi)`` with ``c = P_n omega H (y - Q0) / P_n omega``,
+    and ``epsilon``.
+
+    ``mutation`` is the smoke's control that the check can see a wrong fix: ``"no_density"``
+    drops ``1/g`` from the score weight, ``"targeted_residual"`` takes the curve's residual at
+    ``Q_eps`` instead of the initial regression (moves the SE only).
+    """
+    from scipy.optimize import brentq
+
+    h = np.divide(w_obs, g_obs, out=np.zeros_like(w_obs), where=(w_obs != 0) & (g_obs > 0))
+    score_w = omega * (w_obs if mutation == "no_density" else h)
+    if fluctuation == "linear":
+        q0 = np.asarray(q_obs, dtype=float)
+        eps = float(np.sum(score_w * (y - q0)) / np.sum(score_w * w_obs))
+        q_eps = q0 + eps * w_obs
+        moved = q_nodes + eps * w_nodes[None, :]
+    else:
+        q0 = np.clip(q_obs, 1e-5, 1.0 - 1e-5)
+        base = np.log(q0 / (1.0 - q0))
+
+        def score(e):
+            return float(np.sum(score_w * (y - _expit(base + e * w_obs))))
+
+        a, b = -1.0, 1.0
+        while score(a) < 0:
+            a *= 2.0
+        while score(b) > 0:
+            b *= 2.0
+        eps = float(brentq(score, a, b, xtol=1e-14, rtol=4 * np.finfo(float).eps, maxiter=500))
+        q_eps = _expit(base + eps * w_obs)
+        qn = np.clip(q_nodes, 1e-5, 1.0 - 1e-5)
+        moved = _expit(np.log(qn / (1.0 - qn)) + eps * w_nodes[None, :])
+    integral = moved @ wt
+    psi = float(np.mean(omega * integral))
+    resid = h * (y - (q_eps if mutation == "targeted_residual" else q0))
+    c = float(np.sum(omega * resid) / np.sum(omega))
+    return psi, omega * (resid - c + integral - psi), eps
+
+
+def _ic_se(ic: np.ndarray, scale: float) -> float:
+    """The centred influence-curve SE ``sqrt(var(IC, ddof=1) / n)`` on the original scale."""
+    return float(np.sqrt(np.var(ic * scale, ddof=1) / ic.size))
 
 
 def fit_one(cell, seed: int, *, mutate: bool = False, oracle_b: float | None = None) -> dict:
@@ -228,18 +295,32 @@ def fit_one(cell, seed: int, *, mutate: bool = False, oracle_b: float | None = N
                 raise ValidityError(f"{cell.name} seed {seed} pair ({h}, {a0}, {label}): node "
                                     f"Kish {node_kish!r} vs library {ps.kish!r}")
 
+            # The independent reimplementation (bisection, own formulas) against the library.
+            psi_i, ic_i, eps_i = independent_target(y, q_obs, q_nodes, w_obs, w_nodes, wt,
+                                                    g_obs, omega, cell.fluctuation)
+            psi_ind = float(scaler.unscale_level(psi_i))
+            se_ind = _ic_se(ic_i, scaler.range)
+            se_lib = float(est.plugin_std_error)
+            ind_psi_diff = abs(psi_ind - est.psi)
+            ind_se_diff = abs(se_ind - se_lib) / max(se_lib, 1e-300)
+            if not (ind_psi_diff <= IND_PSI_TOL and ind_se_diff <= IND_TOL):
+                raise ValidityError(f"{cell.name} seed {seed} pair ({h}, {a0}, {label}): "
+                                    f"independent TMLE psi {psi_ind!r} se {se_ind!r} vs library "
+                                    f"psi {est.psi!r} se {se_lib!r}")
+
             plug = q_nodes[:, u] @ wt[u]
             resid = h_obs * (y - q_obs)
             os_, os_se = _mean_se(plug + resid, omega)
             row = dict(
                 h=h, a0=a0, stratum=label, T=T.truth(cell.name, h, a0, label),
-                psi=est.psi, se=est.std_error, lo=float(lo_ci), hi=float(hi_ci),
+                psi=est.psi, se=se_lib, lo=float(lo_ci), hi=float(hi_ci),
                 label=est.support.label, inference=est.inference, kish=float(ps.kish),
                 sample_kish=float(ps.sample_kish), below_floor=bool(ps.below_floor),
                 pop_kish=T.cell_population_kish(cell.name, h, a0, label),
                 os=os_, os_se=os_se,
                 noR=float(np.mean(omega * plug)), flip=float(np.mean(omega * (plug - resid))),
                 eps=rt.epsilon, validity_diff=diff, kish_diff=kish_diff,
+                ind_psi_diff=ind_psi_diff, ind_se_diff=ind_se_diff, eps_ind=eps_i,
             )
             if g0 is not None:
                 h0_obs = _clever(w_obs, g0_obs)
@@ -248,6 +329,22 @@ def fit_one(cell, seed: int, *, mutate: bool = False, oracle_b: float | None = N
                 rtm = target_pair(y, q_obs, q_nodes, _clever(w_obs, g_mut), w_obs, w_nodes, wt,
                                   mask, fluctuation=cell.fluctuation)
                 row["mutation_diff"] = abs(float(scaler.unscale_level(rtm.psi)) - est.psi)
+                # The reimplementation's own controls: a wrong fix it must not reproduce.
+                pm, _, _ = independent_target(y, q_obs, q_nodes, w_obs, w_nodes, wt, g_obs,
+                                              omega, cell.fluctuation, mutation="no_density")
+                row["ind_mut_psi"] = abs(float(scaler.unscale_level(pm)) - est.psi)
+                _, icm, _ = independent_target(y, q_obs, q_nodes, w_obs, w_nodes, wt, g_obs,
+                                               omega, cell.fluctuation,
+                                               mutation="targeted_residual")
+                row["ind_mut_se"] = abs(_ic_se(icm, scaler.range) - se_lib) / se_lib
+                # The node-Kish controls: w(a_k) dropped from the inverse sum, and (strata) n
+                # in place of the stratum's rows.
+                inv_m = float(np.sum(_clever(wt[u][None, :], g_nodes[inside][:, u])))
+                km = rows_s * rows_s * total * total / inv_m
+                row["kish_mut_w"] = abs(km - float(ps.kish)) / float(ps.kish)
+                if label is not None:
+                    kn = n * n * total * total / inverse
+                    row["kish_mut_n"] = abs(kn - float(ps.kish)) / float(ps.kish)
             rows.append(row)
 
     rec = dict(cell=cell.name, seed=seed, n=n, sec=time.time() - t0, lib_sec=lib_sec,
@@ -263,7 +360,14 @@ def fit_one(cell, seed: int, *, mutate: bool = False, oracle_b: float | None = N
         err = np.concatenate([err_obs, err_nodes.ravel()])
         wgt = np.concatenate([wgt_obs, wgt_nodes.ravel()])
         pos = wgt > 0
-        rec["dens"] = dict(stat=weighted_median(err[pos], wgt[pos]), max=float(err[pos].max()))
+        # The per-node statistic (review finding 8): at each used node carrying at least
+        # NODE_SHARE of the total clever weight, the weighted median of |g_hat / g - 1| over rows;
+        # the worst such node is the tail reading the pooled median can hide.
+        share = wgt_nodes.sum(axis=0) / wgt[pos].sum()
+        per_node = [weighted_median(err_nodes[:, k], wgt_nodes[:, k])
+                    for k in range(err_nodes.shape[1]) if share[k] >= NODE_SHARE]
+        rec["dens"] = dict(stat=weighted_median(err[pos], wgt[pos]), max=float(err[pos].max()),
+                           node_max=max(per_node, default=0.0), nodes_read=len(per_node))
     return rec
 
 
@@ -305,7 +409,7 @@ def _fsync_write(fh, text: str) -> None:
 def density_reading(out_dir: str, cell, folder: str | None = None) -> None:
     if not cell.oracle_density:
         return
-    stats = []
+    stats, nodes = [], []
     for path in glob.glob(os.path.join(out_dir, folder or cell.name, "chunk_*.jsonl")):
         with open(path) as fh:
             for line in fh:
@@ -315,13 +419,16 @@ def density_reading(out_dir: str, cell, folder: str | None = None) -> None:
                     continue
                 if "dens" in rec:
                     stats.append(rec["dens"]["stat"])
+                    nodes.append(rec["dens"]["node_max"])
     if not stats:
         return
-    med = float(np.median(stats))
-    print(f"[density] {cell.name}: median statistic {med:.4%} over {len(stats)} fits", flush=True)
-    if not med < DENSITY_BOUND:
-        raise DensityCheckError(f"{cell.name}: oracle density statistic median {med:.3%} "
-                                f"is not below {DENSITY_BOUND:.0%}; the run stops")
+    med, med_n = float(np.median(stats)), float(np.median(nodes))
+    print(f"[density] {cell.name}: median statistic {med:.4%}, worst-node median {med_n:.4%} "
+          f"over {len(stats)} fits", flush=True)
+    if not (med < DENSITY_BOUND and med_n < DENSITY_BOUND):
+        raise DensityCheckError(f"{cell.name}: oracle density statistic median {med:.3%}, "
+                                f"worst-node median {med_n:.3%}; one is not below "
+                                f"{DENSITY_BOUND:.0%}; the run stops")
 
 
 # ---------------------------------------------------------------------------- cells
@@ -434,11 +541,32 @@ def run_smoke(out_dir: str) -> int:
               len(broke) == len(SMOKE_SEEDS) and all(broke),
               "largest pair move per fit " + ", ".join(
                   f"{max(row['mutation_diff'] for row in r['rows']):.1e}" for r in fits))
+        worst_p = max((row["ind_psi_diff"] for r in fits for row in r["rows"]), default=np.nan)
+        worst_s = max((row["ind_se_diff"] for r in fits for row in r["rows"]), default=np.nan)
+        check(f"{name}: independent reimplementation matches on every fit",
+              len(fits) == len(SMOKE_SEEDS),
+              f"max psi abs diff {worst_p:.1e}, max SE rel diff {worst_s:.1e}")
+        for key, tol, what in (("ind_mut_psi", IND_PSI_TOL, "score without 1/g"),
+                               ("ind_mut_se", IND_TOL, "curve residual at the targeted Q"),
+                               ("kish_mut_w", KISH_TOL, "node Kish without w(a_k)"),
+                               ("kish_mut_n", KISH_TOL, "node Kish with n for stratum rows")):
+            moves = [min(row[key] for row in r["rows"] if key in row) for r in fits
+                     if any(key in row for row in r["rows"])]
+            if not moves:
+                continue
+            check(f"{name}: control ({what}) breaks its check (control fails)",
+                  len(moves) == len(SMOKE_SEEDS) and all(m > tol for m in moves),
+                  "smallest pair move per fit " + ", ".join(f"{m:.1e}" for m in moves))
         if CELLS[name].oracle_density:
             stats = [r["dens"]["stat"] for r in fits]
             med = float(np.median(stats)) if stats else np.nan
             check(f"{name}: oracle density check passes (median < 10%)", med < DENSITY_BOUND,
                   "per fit " + ", ".join(f"{s:.3%}" for s in stats) + f"; median {med:.3%}")
+            nm = [r["dens"]["node_max"] for r in fits]
+            med_n = float(np.median(nm)) if nm else np.nan
+            check(f"{name}: worst-node density check passes (median < 10%)",
+                  med_n < DENSITY_BOUND,
+                  "per fit " + ", ".join(f"{s:.3%}" for s in nm) + f"; median {med_n:.3%}")
     stats = [r["dens"]["stat"] for r in control if "dens" in r]
     med = float(np.median(stats)) if stats else np.nan
     check("dial with the b = 0.6 oracle fails the density check (control fails)",

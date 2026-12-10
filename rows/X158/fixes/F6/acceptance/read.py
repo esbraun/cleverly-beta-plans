@@ -5,7 +5,7 @@
 
 Reads ``<results>/<cell>/chunk_*.jsonl`` (and ``<results>/<cell>-confirm/`` when the
 confirmation block ran) and prints, in order: completeness and refusals, the validity and
-interval-identity checks, the oracle density check, C-interior with its controls, G1 per pair,
+interval-identity checks, the oracle density check, C-interior with its controls, G1's screen per pair,
 the band rule at the provisional floor 60 (and, only if 60 does not pass, at 80 and 120 and then
 on the confirmation block), one-sided miss rates per pair and band, the readings, and the verdict
 table.
@@ -48,8 +48,13 @@ EDGES = (30.0, 45.0, 60.0, 80.0, 120.0, 200.0, np.inf)
 FALLBACK_FLOORS = (80.0, 120.0)
 C_INTERIOR = ("alarm-a-2000", 0.8, 2.5)
 #: Cells whose label never reads "supported" (the linear fluctuation is not a registered
-#: supported configuration): G1 selects their fits by node Kish at the floor instead.
-KISH_SELECTED = ("alarm-a-lin",)
+#: supported configuration): read only, outside G1's screen, the band rule and the floor
+#: decision (design review finding 4).
+READING_ONLY = ("alarm-a-lin",)
+#: The family-wise false-fail rate the per-band clause allows at a true 0.93 in every band.
+BAND_ALPHA = 0.05
+IND_PSI_TOL = 1e-6
+IND_TOL = 1e-8
 
 
 # ------------------------------------------------------------------------------ load
@@ -185,18 +190,28 @@ def completeness(cd: CellData) -> str:
 
 
 def validity(data: dict[str, CellData]) -> None:
-    worst_v = worst_k = worst_i = 0.0
+    worst_v = worst_k = worst_i = worst_r = worst_p = 0.0
+    n_rows = 0
     for cd in data.values():
         for _, q in cd.rows():
+            n_rows += 1
             worst_v = max(worst_v, abs(q["validity_diff"]))
             worst_k = max(worst_k, abs(q["kish_diff"]))
+            worst_p = max(worst_p, abs(q["ind_psi_diff"]))
+            worst_r = max(worst_r, abs(q["ind_se_diff"]))
             if np.isfinite(q["se"]):
                 worst_i = max(worst_i, abs(q["lo"] - (q["psi"] - Z * q["se"])),
                               abs(q["hi"] - (q["psi"] + Z * q["se"])))
+    if n_rows == 0:
+        verdict("Validity: records read", "STUDY INVALID", "no pair records found")
+        return
     ok = worst_v <= VALIDITY_TOL and worst_k <= KISH_TOL
     verdict("Validity: target_pair and node Kish reproduce the library",
             "pass" if ok else "STUDY INVALID",
             f"max estimate diff {worst_v:.1e}, max Kish relative diff {worst_k:.1e}")
+    verdict("Validity: the independent reimplementation reproduces the library's psi and SE",
+            "pass" if worst_p <= IND_PSI_TOL and worst_r <= IND_TOL else "STUDY INVALID",
+            f"max psi abs diff {worst_p:.1e}, max SE rel diff {worst_r:.1e}")
     verdict("Interval identity: interval = psi +- z se on every pair",
             "pass" if worst_i <= INTERVAL_TOL else "STUDY INVALID", f"max diff {worst_i:.1e}")
 
@@ -206,10 +221,13 @@ def density(data: dict[str, CellData]) -> None:
         if not cd.cell.oracle_density:
             continue
         st = np.array([r["dens"]["stat"] for r in cd.fits])
+        nd = np.array([r["dens"]["node_max"] for r in cd.fits])
         q = np.percentile(st, [0, 50, 100])
-        verdict(f"Oracle density check: {name}", "pass" if q[1] < DENSITY_BOUND else
-                "FAIL (stop)", f"per-fit statistic min {q[0]:.2%} median {q[1]:.2%} "
-                f"max {q[2]:.2%}")
+        qn = np.percentile(nd, [0, 50, 100])
+        verdict(f"Oracle density check: {name}",
+                "pass" if q[1] < DENSITY_BOUND and qn[1] < DENSITY_BOUND else "FAIL (stop)",
+                f"per-fit statistic min {q[0]:.2%} median {q[1]:.2%} max {q[2]:.2%}; "
+                f"worst weighted node min {qn[0]:.2%} median {qn[1]:.2%} max {qn[2]:.2%}")
 
 
 def c_interior(cd: CellData) -> None:
@@ -233,40 +251,38 @@ def c_interior(cd: CellData) -> None:
 
 
 def g1_pair(cd: CellData, key: tuple) -> tuple[str, str]:
-    """G1 at one pair: outcome and a detail line."""
+    """G1's screen at one pair (design review finding 1): a clear shortfall is a finding.
+
+    Every pair is screened on its supported fits, whatever share of the fits they are.  A
+    finding is coverage + 2 MCSE below 0.92; coverage at or above 0.93 is "at target"; the zone
+    between is reported and does not block.  Acceptance rests on the band rule.
+    """
     p = cd.pair(key)
-    if cd.name in KISH_SELECTED:
-        sel, what = p["kish"].astype(float) >= FLOOR, f"node Kish >= {FLOOR:g}"
-    else:
-        sel, what = p["sup"], "supported"
+    sel = p["sup"]
     m, R = int(sel.sum()), sel.size
-    share = m / R if R else 0.0
     cov = float(p["ct"][sel].mean()) if m else float("nan")
     se = binom_mcse(cov, m)
     below = float(p["below"][sel].mean()) if m else float("nan")
     above = float(p["above"][sel].mean()) if m else float("nan")
-    detail = (f"{what} {m}/{R} ({share:.0%}), coverage {fmt(cov, se)}, miss below "
-              f"{fmt(below)} above {fmt(above)}")
+    detail = (f"supported {m}/{R} ({m / R if R else 0:.0%}), coverage {fmt(cov, se)}, miss "
+              f"below {fmt(below)} above {fmt(above)}")
     if cd.refusal_rate > REFUSAL_LIMIT:
         return "inconclusive (refusals above 1%)", detail
-    if share < 0.5:
-        # Band-read only: the pair's fits are read in their bands; a clear shortfall is a finding.
-        if m and cov + 2 * se < FINDING:
-            return "finding (coverage + 2 MCSE below 0.92)", detail + "; band-read"
-        return "band-read only", detail
-    if m < MIN_GATED:
-        return "inconclusive (fewer than 3,000)", detail
-    if cov < FINDING:
-        return "finding (below 0.92)", detail
+    if not m:
+        return "no supported fits", detail
+    if cov + 2 * se < FINDING:
+        return "finding (coverage + 2 MCSE below 0.92)", detail
     if cov >= TARGET:
-        return "pass", detail
-    return "inconclusive (0.92 to 0.93)", detail
+        return "at target", detail
+    return "reported (0.92 zone, does not block)", detail
 
 
 def g1(data: dict[str, CellData]) -> str:
-    print("\nG1 per pair (supported-conditional coverage of the fixed TMLE's interval)")
+    print("\nG1 screen per pair (supported-conditional coverage of the fixed TMLE's interval)")
     outs = []
     for name, cd in data.items():
+        if name in READING_ONLY:
+            continue
         for key in cd.keys():
             o, d = g1_pair(cd, key)
             outs.append(o)
@@ -274,9 +290,9 @@ def g1(data: dict[str, CellData]) -> str:
             print(f"  {name} ({h}, {a0}{'' if s is None else ', ' + s}): {o}; {d}")
     if any(o.startswith("finding") for o in outs):
         return "finding: a pair under-covers"
-    if all(o in ("pass", "band-read only") for o in outs):
-        return "pass"
-    return "inconclusive (not acceptance)"
+    if any(o.startswith("inconclusive") for o in outs):
+        return "inconclusive (refusals)"
+    return "no finding"
 
 
 # ------------------------------------------------------------------------- band rule
@@ -335,24 +351,55 @@ def merged_bands(arr: dict, F: float) -> list[tuple[float, float]]:
 
 
 def band_rule(data: dict[str, CellData], F: float, label: str) -> tuple[str, list[str]]:
-    """Every band at or above ``F`` in every cell reaches 0.93 within one MCSE."""
+    """The band rule at ``F`` (design review finding 2): per-band and pooled clauses.
+
+    Per band (each cell's merged bands at or above ``F``, reading-only cells left out): an MCSE
+    above 0.01, refusals above 1% or a cell with no fits at or above ``F`` are inconclusive; a
+    band fails when coverage + z_B MCSE < 0.93, with z_B the one-sided Bonferroni quantile at
+    ``BAND_ALPHA`` over the B bands read, so a true 0.93 in every band fails the clause with
+    probability at most 5%.  Pooled: every fit at or above ``F`` in every read cell, clustered by
+    seed (paired cells share seeds), fails when coverage + MCSE < 0.93.
+    """
     print(f"\nBand rule at F = {F:g} ({label}): cell | band: fits, coverage (MCSE), miss below"
           " / above")
-    bad = []
+    bad, read = [], []
+    pc: dict[int, float] = {}
+    pm: dict[int, float] = {}
     for name, cd in data.items():
+        if name in READING_ONLY:
+            continue
         arr = band_arrays(cd)
+        seeds = np.array([r["seed"] for r in cd.fits], dtype=int)
+        above_f = arr["kish"] >= F
+        for sd, c in zip(seeds[arr["rep"][above_f]], arr["ct"][above_f]):
+            pm[sd] = pm.get(sd, 0.0) + 1.0
+            pc[sd] = pc.get(sd, 0.0) + float(c)
+        bands = merged_bands(arr, F)
         parts = []
-        for lo, hi in merged_bands(arr, F):
+        if cd.refusal_rate > REFUSAL_LIMIT:
+            bad.append(f"{name} inconclusive (refusals above 1%)")
+        if not bands:
+            bad.append(f"{name} inconclusive (no fits at or above F)")
+        for lo, hi in bands:
             s = band_stat(arr, (arr["kish"] >= lo) & (arr["kish"] < hi))
             parts.append(f"{band_name(lo, hi)} {s['n']} {fmt(s['est'], s['se'])} "
                          f"{fmt(s['below'])}/{fmt(s['above'])}")
-            if cd.refusal_rate > REFUSAL_LIMIT:
-                bad.append(f"{name} {band_name(lo, hi)} inconclusive (refusals above 1%)")
-            elif s["se"] > MAX_MCSE:
-                bad.append(f"{name} {band_name(lo, hi)} {fmt(s['est'], s['se'])} inconclusive")
-            elif s["est"] + s["se"] < TARGET:
-                bad.append(f"{name} {band_name(lo, hi)} {fmt(s['est'], s['se'])} fails")
+            read.append((name, lo, hi, s))
         print(f"  {name}: " + (" | ".join(parts) if parts else "no fits at or above F"))
+    zb = float(norm.ppf(1 - BAND_ALPHA / max(len(read), 1)))
+    for name, lo, hi, s in read:
+        if s["se"] > MAX_MCSE:
+            bad.append(f"{name} {band_name(lo, hi)} {fmt(s['est'], s['se'])} inconclusive")
+        elif s["est"] + zb * s["se"] < TARGET:
+            bad.append(f"{name} {band_name(lo, hi)} {fmt(s['est'], s['se'])} fails")
+    keys = sorted(pm)
+    est, se = clustered(np.array([pc[k] for k in keys]), np.array([pm[k] for k in keys]))
+    print(f"  per-band clause: {len(read)} bands, z_B = {zb:.2f}; pooled at or above F: "
+          f"{int(sum(pm.values()))} fits over {len(keys)} seeds, coverage {fmt(est, se, 4)}")
+    if not keys:
+        bad.append("pooled inconclusive (no fits at or above F)")
+    elif est + se < TARGET:
+        bad.append(f"pooled {fmt(est, se, 4)} fails")
     if not bad:
         return "pass", bad
     if any(b.endswith("fails") for b in bad):
@@ -481,8 +528,16 @@ def main(argv=None) -> int:
     density(main_data)
     if "alarm-a-2000" in main_data:
         c_interior(main_data["alarm-a-2000"])
-    verdict("G1 per pair", g1(main_data))
+    g1_out = g1(main_data)
+    verdict("G1 screen per pair", g1_out)
     floor_decision(main_data, confirm)
+    floor_out = next(o for w, o, _ in reversed(VERDICTS) if w == "Floor")
+    blocked = [w for w, o, _ in VERDICTS if o in ("STUDY INVALID", "FAIL (stop)")]
+    accepted = floor_out.endswith(("accepted", "confirmed"))
+    verdict("Acceptance", "STUDY INVALID" if blocked else
+            ("finding (G1 screen)" if g1_out.startswith("finding") else
+             (f"accepted: {floor_out}" if accepted and g1_out == "no finding" else
+              f"not accepted: {floor_out}; G1 {g1_out}")), "; ".join(blocked))
     band_readings(main_data)
     readings(main_data)
     print("\nVERDICT TABLE")

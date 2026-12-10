@@ -17,9 +17,34 @@
    "detail": "largest pair move per fit 7.7e-03, 5.8e-03"
   },
   {
+   "check": "alarm-a-2000: independent reimplementation matches on every fit",
+   "ok": true,
+   "detail": "max psi abs diff 1.1e-08, max SE rel diff 1.8e-10"
+  },
+  {
+   "check": "alarm-a-2000: control (score without 1/g) breaks its check (control fails)",
+   "ok": true,
+   "detail": "smallest pair move per fit 2.2e-05, 1.7e-03"
+  },
+  {
+   "check": "alarm-a-2000: control (curve residual at the targeted Q) breaks its check (control fails)",
+   "ok": true,
+   "detail": "smallest pair move per fit 1.6e-06, 1.3e-04"
+  },
+  {
+   "check": "alarm-a-2000: control (node Kish without w(a_k)) breaks its check (control fails)",
+   "ok": true,
+   "detail": "smallest pair move per fit 4.4e-03, 4.7e-03"
+  },
+  {
    "check": "alarm-a-2000: oracle density check passes (median < 10%)",
    "ok": true,
    "detail": "per fit 0.132%, 0.290%; median 0.211%"
+  },
+  {
+   "check": "alarm-a-2000: worst-node density check passes (median < 10%)",
+   "ok": true,
+   "detail": "per fit 0.300%, 0.794%; median 0.547%"
   },
   {
    "check": "alarm-a-4000: validity check passes on every fit",
@@ -32,9 +57,34 @@
    "detail": "largest pair move per fit 6.5e-03, 1.4e-03"
   },
   {
+   "check": "alarm-a-4000: independent reimplementation matches on every fit",
+   "ok": true,
+   "detail": "max psi abs diff 4.6e-09, max SE rel diff 8.1e-11"
+  },
+  {
+   "check": "alarm-a-4000: control (score without 1/g) breaks its check (control fails)",
+   "ok": true,
+   "detail": "smallest pair move per fit 1.7e-03, 1.8e-03"
+  },
+  {
+   "check": "alarm-a-4000: control (curve residual at the targeted Q) breaks its check (control fails)",
+   "ok": true,
+   "detail": "smallest pair move per fit 2.1e-04, 1.7e-04"
+  },
+  {
+   "check": "alarm-a-4000: control (node Kish without w(a_k)) breaks its check (control fails)",
+   "ok": true,
+   "detail": "smallest pair move per fit 3.9e-03, 4.4e-03"
+  },
+  {
    "check": "alarm-a-4000: oracle density check passes (median < 10%)",
    "ok": true,
    "detail": "per fit 0.139%, 0.149%; median 0.144%"
+  },
+  {
+   "check": "alarm-a-4000: worst-node density check passes (median < 10%)",
+   "ok": true,
+   "detail": "per fit 0.273%, 0.241%; median 0.257%"
   },
   {
    "check": "contrast: validity check passes on every fit",
@@ -47,9 +97,34 @@
    "detail": "largest pair move per fit 1.1e-02, 1.4e-02"
   },
   {
+   "check": "contrast: independent reimplementation matches on every fit",
+   "ok": true,
+   "detail": "max psi abs diff 3.5e-08, max SE rel diff 2.9e-10"
+  },
+  {
+   "check": "contrast: control (score without 1/g) breaks its check (control fails)",
+   "ok": true,
+   "detail": "smallest pair move per fit 7.0e-04, 1.6e-04"
+  },
+  {
+   "check": "contrast: control (curve residual at the targeted Q) breaks its check (control fails)",
+   "ok": true,
+   "detail": "smallest pair move per fit 3.2e-04, 2.5e-05"
+  },
+  {
+   "check": "contrast: control (node Kish without w(a_k)) breaks its check (control fails)",
+   "ok": true,
+   "detail": "smallest pair move per fit 3.1e-02, 3.1e-02"
+  },
+  {
    "check": "contrast: oracle density check passes (median < 10%)",
    "ok": true,
    "detail": "per fit 0.057%, 0.075%; median 0.066%"
+  },
+  {
+   "check": "contrast: worst-node density check passes (median < 10%)",
+   "ok": true,
+   "detail": "per fit 0.093%, 0.081%; median 0.087%"
   },
   {
    "check": "strata: validity check passes on every fit",
@@ -62,9 +137,39 @@
    "detail": "largest pair move per fit 4.0e-03, 4.1e-03"
   },
   {
+   "check": "strata: independent reimplementation matches on every fit",
+   "ok": true,
+   "detail": "max psi abs diff 3.5e-08, max SE rel diff 2.8e-10"
+  },
+  {
+   "check": "strata: control (score without 1/g) breaks its check (control fails)",
+   "ok": true,
+   "detail": "smallest pair move per fit 1.6e-04, 7.1e-05"
+  },
+  {
+   "check": "strata: control (curve residual at the targeted Q) breaks its check (control fails)",
+   "ok": true,
+   "detail": "smallest pair move per fit 7.4e-06, 5.7e-06"
+  },
+  {
+   "check": "strata: control (node Kish without w(a_k)) breaks its check (control fails)",
+   "ok": true,
+   "detail": "smallest pair move per fit 1.8e-01, 1.8e-01"
+  },
+  {
+   "check": "strata: control (node Kish with n for stratum rows) breaks its check (control fails)",
+   "ok": true,
+   "detail": "smallest pair move per fit 2.9e+00, 2.9e+00"
+  },
+  {
    "check": "strata: oracle density check passes (median < 10%)",
    "ok": true,
    "detail": "per fit 0.051%, 0.038%; median 0.044%"
+  },
+  {
+   "check": "strata: worst-node density check passes (median < 10%)",
+   "ok": true,
+   "detail": "per fit 0.080%, 0.049%; median 0.065%"
   },
   {
    "check": "dial: validity check passes on every fit",
@@ -77,9 +182,34 @@
    "detail": "largest pair move per fit 5.0e-02, 7.0e-02"
   },
   {
+   "check": "dial: independent reimplementation matches on every fit",
+   "ok": true,
+   "detail": "max psi abs diff 6.2e-08, max SE rel diff 5.6e-10"
+  },
+  {
+   "check": "dial: control (score without 1/g) breaks its check (control fails)",
+   "ok": true,
+   "detail": "smallest pair move per fit 6.7e-04, 5.5e-04"
+  },
+  {
+   "check": "dial: control (curve residual at the targeted Q) breaks its check (control fails)",
+   "ok": true,
+   "detail": "smallest pair move per fit 1.6e-04, 1.0e-03"
+  },
+  {
+   "check": "dial: control (node Kish without w(a_k)) breaks its check (control fails)",
+   "ok": true,
+   "detail": "smallest pair move per fit 2.9e-05, 1.4e-04"
+  },
+  {
    "check": "dial: oracle density check passes (median < 10%)",
    "ok": true,
    "detail": "per fit 3.026%, 3.597%; median 3.311%"
+  },
+  {
+   "check": "dial: worst-node density check passes (median < 10%)",
+   "ok": true,
+   "detail": "per fit 4.411%, 4.423%; median 4.417%"
   },
   {
    "check": "alarm-a-1000: validity check passes on every fit",
@@ -92,9 +222,34 @@
    "detail": "largest pair move per fit 3.4e-02, 3.3e-02"
   },
   {
+   "check": "alarm-a-1000: independent reimplementation matches on every fit",
+   "ok": true,
+   "detail": "max psi abs diff 1.5e-08, max SE rel diff 4.2e-10"
+  },
+  {
+   "check": "alarm-a-1000: control (score without 1/g) breaks its check (control fails)",
+   "ok": true,
+   "detail": "smallest pair move per fit 3.2e-03, 2.0e-04"
+  },
+  {
+   "check": "alarm-a-1000: control (curve residual at the targeted Q) breaks its check (control fails)",
+   "ok": true,
+   "detail": "smallest pair move per fit 1.2e-03, 4.2e-04"
+  },
+  {
+   "check": "alarm-a-1000: control (node Kish without w(a_k)) breaks its check (control fails)",
+   "ok": true,
+   "detail": "smallest pair move per fit 3.8e-03, 4.2e-03"
+  },
+  {
    "check": "alarm-a-1000: oracle density check passes (median < 10%)",
    "ok": true,
-   "detail": "per fit 4.036%, 1.405%; median 2.720%"
+   "detail": "per fit 4.059%, 1.432%; median 2.746%"
+  },
+  {
+   "check": "alarm-a-1000: worst-node density check passes (median < 10%)",
+   "ok": true,
+   "detail": "per fit 4.249%, 1.611%; median 2.930%"
   },
   {
    "check": "alarm-mis-2000: validity check passes on every fit",
@@ -107,9 +262,34 @@
    "detail": "largest pair move per fit 5.4e-03, 3.9e-03"
   },
   {
+   "check": "alarm-mis-2000: independent reimplementation matches on every fit",
+   "ok": true,
+   "detail": "max psi abs diff 1.0e-08, max SE rel diff 2.1e-10"
+  },
+  {
+   "check": "alarm-mis-2000: control (score without 1/g) breaks its check (control fails)",
+   "ok": true,
+   "detail": "smallest pair move per fit 1.7e-03, 5.7e-04"
+  },
+  {
+   "check": "alarm-mis-2000: control (curve residual at the targeted Q) breaks its check (control fails)",
+   "ok": true,
+   "detail": "smallest pair move per fit 3.6e-04, 8.7e-04"
+  },
+  {
+   "check": "alarm-mis-2000: control (node Kish without w(a_k)) breaks its check (control fails)",
+   "ok": true,
+   "detail": "smallest pair move per fit 4.4e-03, 4.7e-03"
+  },
+  {
    "check": "alarm-mis-2000: oracle density check passes (median < 10%)",
    "ok": true,
    "detail": "per fit 0.132%, 0.290%; median 0.211%"
+  },
+  {
+   "check": "alarm-mis-2000: worst-node density check passes (median < 10%)",
+   "ok": true,
+   "detail": "per fit 0.300%, 0.794%; median 0.547%"
   },
   {
    "check": "alarm-b: validity check passes on every fit",
@@ -122,6 +302,26 @@
    "detail": "largest pair move per fit 1.9e-02, 3.1e-02"
   },
   {
+   "check": "alarm-b: independent reimplementation matches on every fit",
+   "ok": true,
+   "detail": "max psi abs diff 3.4e-08, max SE rel diff 2.6e-10"
+  },
+  {
+   "check": "alarm-b: control (score without 1/g) breaks its check (control fails)",
+   "ok": true,
+   "detail": "smallest pair move per fit 4.8e-04, 1.7e-04"
+  },
+  {
+   "check": "alarm-b: control (curve residual at the targeted Q) breaks its check (control fails)",
+   "ok": true,
+   "detail": "smallest pair move per fit 1.0e-04, 3.5e-04"
+  },
+  {
+   "check": "alarm-b: control (node Kish without w(a_k)) breaks its check (control fails)",
+   "ok": true,
+   "detail": "smallest pair move per fit 7.3e-03, 1.6e-03"
+  },
+  {
    "check": "alarm-a-lin: validity check passes on every fit",
    "ok": true,
    "detail": "max |re-target - library| 5.6e-17; max node-Kish rel diff 9.7e-16"
@@ -132,9 +332,34 @@
    "detail": "largest pair move per fit 7.3e-03, 5.6e-03"
   },
   {
+   "check": "alarm-a-lin: independent reimplementation matches on every fit",
+   "ok": true,
+   "detail": "max psi abs diff 5.6e-17, max SE rel diff 2.6e-16"
+  },
+  {
+   "check": "alarm-a-lin: control (score without 1/g) breaks its check (control fails)",
+   "ok": true,
+   "detail": "smallest pair move per fit 4.2e-04, 1.0e-03"
+  },
+  {
+   "check": "alarm-a-lin: control (curve residual at the targeted Q) breaks its check (control fails)",
+   "ok": true,
+   "detail": "smallest pair move per fit 1.4e-04, 3.3e-04"
+  },
+  {
+   "check": "alarm-a-lin: control (node Kish without w(a_k)) breaks its check (control fails)",
+   "ok": true,
+   "detail": "smallest pair move per fit 4.4e-03, 4.7e-03"
+  },
+  {
    "check": "alarm-a-lin: oracle density check passes (median < 10%)",
    "ok": true,
    "detail": "per fit 0.132%, 0.290%; median 0.211%"
+  },
+  {
+   "check": "alarm-a-lin: worst-node density check passes (median < 10%)",
+   "ok": true,
+   "detail": "per fit 0.300%, 0.794%; median 0.547%"
   },
   {
    "check": "twin: validity check passes on every fit",
@@ -147,9 +372,34 @@
    "detail": "largest pair move per fit 3.0e-02, 1.2e-01"
   },
   {
+   "check": "twin: independent reimplementation matches on every fit",
+   "ok": true,
+   "detail": "max psi abs diff 1.4e-08, max SE rel diff 2.7e-10"
+  },
+  {
+   "check": "twin: control (score without 1/g) breaks its check (control fails)",
+   "ok": true,
+   "detail": "smallest pair move per fit 2.2e-05, 1.7e-03"
+  },
+  {
+   "check": "twin: control (curve residual at the targeted Q) breaks its check (control fails)",
+   "ok": true,
+   "detail": "smallest pair move per fit 1.6e-06, 5.2e-04"
+  },
+  {
+   "check": "twin: control (node Kish without w(a_k)) breaks its check (control fails)",
+   "ok": true,
+   "detail": "smallest pair move per fit 2.8e-01, 2.8e-01"
+  },
+  {
    "check": "twin: oracle density check passes (median < 10%)",
    "ok": true,
    "detail": "per fit 2.221%, 1.565%; median 1.893%"
+  },
+  {
+   "check": "twin: worst-node density check passes (median < 10%)",
+   "ok": true,
+   "detail": "per fit 3.394%, 2.442%; median 2.918%"
   },
   {
    "check": "dial with the b = 0.6 oracle fails the density check (control fails)",
@@ -174,17 +424,17 @@
   {
    "check": "timing (reading)",
    "ok": true,
-   "detail": "alarm-a-2000 4.7 s, alarm-a-4000 9.2 s, contrast 6.2 s, strata 19.5 s, dial 1.7 s, alarm-a-1000 1.7 s, alarm-mis-2000 3.9 s, alarm-b 4.7 s, alarm-a-lin 1.5 s, twin 4.9 s"
+   "detail": "alarm-a-2000 4.8 s, alarm-a-4000 10.8 s, contrast 6.1 s, strata 22.9 s, dial 1.4 s, alarm-a-1000 1.7 s, alarm-mis-2000 4.1 s, alarm-b 4.7 s, alarm-a-lin 1.7 s, twin 5.0 s"
   }
  ],
- "seconds": 136.54737424850464,
- "finished": 1796915437.6253078,
+ "seconds": 146.15029191970825,
+ "finished": 1796917250.0129879,
  "cleverly_commit": "dd485959139d3e001104aa11ccadea9274032db8",
  "cleverly": "0.2.10",
  "numpy": "2.5.4",
  "scipy": "1.18.1",
  "sklearn": "1.9.1",
  "python": "3.13.14",
- "code_sha256": "79860a0262b71580867344ffed018d62c9edbf8b18b0259749f6cf9c9b3e4ee9",
+ "code_sha256": "edb8c773231e9f294a4e03eebaf34ff66bb42baabfe4ee3ec7ade175bf7f3f1e",
  "host": "vm"
 }

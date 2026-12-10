@@ -1,6 +1,6 @@
 # X158-F6 acceptance study
 
-Decides the provisional node-Kish floor 60 for the fixed dose-curve TMLE (`../plan.md` Rev 4).
+Decides the provisional node-Kish floor 60 for the fixed dose-curve TMLE (`../plan.md` Rev 5).
 The design, cells, seeds and rules are in [declaration.md](declaration.md).
 
 | file | what |
@@ -9,7 +9,7 @@ The design, cells, seeds and rules are in [declaration.md](declaration.md).
 | `truths.py` | true curve values, population node Kish, true densities |
 | `driver.py` | fits and records; validity checks; `--smoke`; `--confirm` (only if 60 fails) |
 | `read.py` | every rule and reading; `python read.py --results <dir>` |
-| `test_read_rules.py` | unit checks of the band merge and the clustered MCSE |
+| `test_read_rules.py` | unit checks of the band merge, the clustered MCSE and the pooled clause |
 | `smoke/` | the passing smoke at `dd485959` |
 
 Run (from a cleverly-tmle checkout at `dd485959` with its venv active; `law.TMLE_ROOT` points
