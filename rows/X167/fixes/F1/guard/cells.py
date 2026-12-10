@@ -17,7 +17,8 @@ Sets:
 - ``smoke``: the base cell's two twins at n 2,000 (the runner's first step).
 - ``smoke-plain``: the base cell at n 2,000 without a sidecar (runs on the pin too).
 - ``heldout``: change 10's held-out cells and change 11's check cells (run after the
-  implementation review; never in the fit).
+  implementation review; never in the fit).  ``heldout-1`` (the 10k cells and the 100k tiny
+  cell) and ``heldout-2`` (the two R0 default-network cells) split it across two machines.
 - ``time-r1``: change 11's time cell: R1 (n 100,000, p 100, L1), the default ``TDTransformer()``,
   ``joint_initial="network"``, the default 10 folds, ``n_jobs=1``, cold fit only, library thread
   defaults (``blas_threads`` unset, so torch uses every core), wall budget 6 h; with a sidecar, so
@@ -110,6 +111,7 @@ def _heldout() -> list[tuple[str, dict, dict, int, str, int]]:
         ("held-n10000-p100-T5-R2-tiny-j4", d, tiny, 4, "L0", 3 * h),
         ("held-n10000-p100-T5-R2-tiny-stack", d, dict(tiny, joint_initial="stack"), 1, "L0", 3 * h),
         ("held-n10000-p100-T5-R2-tiny-f1", d, dict(tiny, n_folds=1), 1, "L0", 3 * h),
+        ("held-n10000-p100-T5-R2-tiny-f2", d, dict(tiny, n_folds=2), 1, "L0", 3 * h),
         ("held-n100000-p100-T5-R2-tiny", dict(d, n=100000), tiny, 1, "L0", 6 * h),
         ("held-R0-default", dict(d, n=100000), default, 1, "L0", 8 * h),
         ("held-R0-default-j4", dict(d, n=100000), default, 4, "L0", 8 * h),
@@ -137,8 +139,13 @@ def cells(name: str, out_root: str) -> list[dict]:
     elif name == "smoke-plain":
         specs.append(_spec("smoke-plain", {"n": 2000, "p": 100, "nodes": 5},
                            {"network": "tiny", "max_epochs": 2, "joint_initial": "network"}))
-    elif name == "heldout":
+    elif name in ("heldout", "heldout-1", "heldout-2"):
+        # heldout-1: the 10k cells and the 100k tiny cell; heldout-2: the two R0 default cells.
+        # The two halves run on separate machines; "heldout" is both.
         for cell_id, data, options, jobs, learner, wall in _heldout():
+            second = cell_id.startswith("held-R0-")
+            if (name == "heldout-1" and second) or (name == "heldout-2" and not second):
+                continue
             for twin in ("rss", "traced"):
                 if twin == "traced" and data["n"] >= 100000:
                     continue  # the traced twin at 100k would run hours longer; RSS decides there

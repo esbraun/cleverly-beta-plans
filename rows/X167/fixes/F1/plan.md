@@ -1,6 +1,6 @@
 # X167-F1 fix plan: a Deep LTMLE fit stores each token at its own width, builds padded chunks on demand, and the memory guard sees it
 
-Rev 3.3, 2026-12-10 (implementation-phase amendments A1 to A5 at the end; the changes above
+Rev 3.4, 2026-12-10 (implementation-phase amendments A1 to A6 at the end; the changes above
 stand except where an amendment says otherwise). Rev 2 answered [review 1](review-1.md); rev 3 answered
 [review 2](review-2.md) (ready after five must-fix items); rev 3.1 answers the delta check
 [review 3](review-3.md) (ready after three must-fix items, no further full review asked). "Review dispositions" at the end maps
@@ -567,3 +567,34 @@ phase. Runner brief: `rows/X167/fixes/F1/guard/runner-brief.md`.
   two epochs, so two-epoch calibration holds.
 - Per-cell counts come from `rows/X167/fixes/F1/guard/collect.py`, which replays each cell's call
   up to `check_fit` and records `fit_counts`; counts match the sidecars on every field.
+
+**A6. Implementation review remediation, R1 time and the held-out acceptance rule.** Opus medium
+implementation review of tmle `claude/x167-f1` at b202dd66 (no blocker, 2 major, 4 minor; it
+also covered the X163 guard invariants, since no live thread owns X163). Remediated at 0c4171f6:
+
+- `JOINT_RANGE` gains `heads` (2-4), `d_ff` (16-64) and `folds` (10-10): a fit with any of them
+  off the calibration is named as extrapolation (M1). This supersedes A5's "folds are not a
+  `JOINT_RANGE` field".
+- A joint fit inside the joint box on the plain setup (family ltmle, levels at most 2, one cause,
+  no MSM, no learned nodes, not pooled, no drift, no adaptive density) is no longer also held to
+  the recursion family's FITTED/EXTENSIONS box: the joint cells measured the whole call, so all
+  41 calibration cells read in range (M2). Off that setup the family box still applies (test).
+- Refusal figure test, test docstring and the edge-shape witnesses (single regimen, one-column
+  and zero-column nodes, budget-independence) added (m1-m3). m4 is the held-out run below.
+- R1 time (runner C, plans #1561): cold wall 84.3 min on 4 cores (torch 2.15.0+cpu), under the
+  4 h line, so F3 is not fixed in the F1 PR (it is not a finding at this wall).
+
+Held-out run (job H, `guard/runner-brief.md`; sets `heldout-1`, `heldout-2`; a two-fold cell
+added beside the one-fold cell). Records via `collect.py ... held-`. Acceptance, per cell, read
+with the guard at the run's commit:
+
+- Floors: the margined prediction is at least MARGIN x the traced reading (traced twins, one
+  job) and at least 1.10 x the resident reading; at four jobs, 1.10 x the tree's PSS reading and
+  each worker's share. A floor miss is a refit with the cell added to the fit and a new held-out
+  cell in its place, not an accepted red cell.
+- Ceiling: the margined prediction is at most FACTOR x the resident reading (one job) or the
+  PSS reading (four jobs), so the guard refuses no fit that fits.
+- Range: cells inside `JOINT_RANGE` must read `outside_range` None; the fold cells (1 and 2
+  folds) and the 100k cells must name their counts. A fold or n cell that meets both floor and
+  ceiling extends `JOINT_RANGE` to cover it (folds to 1-10; n to 100,000), stated in the
+  reference section; one that misses stays outside and named.

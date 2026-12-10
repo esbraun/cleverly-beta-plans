@@ -2,9 +2,9 @@
 
 Usage (cleverly-tmle venv active, ``PYTHONPATH`` = that tree's ``src``)::
 
-    python collect.py RESULTS_DIR OUT_JSONL
+    python collect.py RESULTS_DIR OUT_JSONL [PREFIX]
 
-For every ``cal-*`` cell under ``RESULTS_DIR`` it rebuilds the cell's route exactly as the
+For every ``cal-*`` cell (``PREFIX``, default ``cal-``; ``held-`` for the held-out cells) under ``RESULTS_DIR`` it rebuilds the cell's route exactly as the
 harness worker does (same data, learners and options, without the sidecar), runs the fit up to
 the memory guard, captures the guard's :class:`FitCounts` (with ``joint``) and stops there with
 a sentinel, so no learner is fitted.  It writes one JSON line per cell to ``OUT_JSONL``
@@ -95,9 +95,10 @@ def _readings(side: dict, jobs: int) -> tuple[float, float, float | None]:
 
 def main() -> None:
     root, out = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2])
+    prefix = sys.argv[3] if len(sys.argv) > 3 else "cal-"
     sys.path.insert(0, HARNESS)
     lines = []
-    for cid in sorted(d for d in os.listdir(root) if d.startswith("cal-")):
+    for cid in sorted(d for d in os.listdir(root) if d.startswith(prefix)):
         cell_dir = os.path.join(root, cid)
         spec = json.load(open(os.path.join(cell_dir, "spec.json")))
         side = json.loads(open(os.path.join(cell_dir, "sidecar.jsonl")).read().strip().splitlines()[-1])

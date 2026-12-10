@@ -1,6 +1,6 @@
-# X167-F1 runner brief: guard calibration grid, R1 time cell, pin-vs-branch wall pair
+# X167-F1 runner brief: guard calibration grid, R1 time cell, pin-vs-branch wall pair, held-out cells
 
-Three run-only threads, Sonnet 5.5 medium, one per job (B, C, D), each on its own machine. Each
+Run-only threads, Sonnet 5.5 medium, one per job (B, C, D, H1, H2), each on its own machine. Each
 reports to the X167 implementation thread "Implement X167 Deep LTMLE memory fix"
 (cmsg_01SGEzGjUnRawkmyRzYxJfL942XV9u2gAWaYe866EoizkY), once, at finish or failure. Do not change
 code, seeds, scripts, specs, thresholds or tests, and do not rerun a finished cell to change a
@@ -114,6 +114,36 @@ nohup sh -c 'PYTHONPATH=/tmp/x167-cal/pin/src python '$G'/run.py /tmp/x167-cal/o
 
 Expected about 2 to 3 h per tree (cold fit plus 3 warm repeats; wall budget 8 h per tree).
 Nothing else may run on the machine.
+
+## Job H: held-out cells (two machines, H1 and H2)
+
+Run after the implementation review, from the branch commit in the start message (0c4171f6 or
+later; record it). Same setup and smoke as above (no pin). Two run-only threads, each on its own
+quiet machine: H1 runs set `heldout-1` (eight 10k tiny-network cells, each as an RSS and a traced
+twin, plus the 100k tiny cell, RSS only: 17 cells); H2 runs set `heldout-2` (the default network
+at n = 100,000 with one job and with four jobs, RSS only: 2 cells). These cells are never used in
+the fit; the X167 thread reads them against the fitted guard.
+
+```bash
+python $G/cells.py heldout-1 /tmp/x167-cal/out          # H2: heldout-2
+cd /tmp/x167-cal && nohup env PYTHONPATH=/tmp/x167-cal/branch/src python $G/run.py /tmp/x167-cal/out > /tmp/x167-cal/run-h.log 2>&1 &
+```
+
+Expected: H1 about 1 to 3 h (10k tiny cells a few minutes each, traced twins about twice the RSS
+twin, the 100k tiny cell the longest); H2 about 2 to 6 h per cell (wall budget 8 h each). Nothing
+else may run on the machine; never start a second `run.py`. The cells `...-f1-...` (one fold)
+and `...-f2-...` (two folds) are meant to differ from the grid's ten folds; run them like any
+other cell.
+
+When `run.py` exits, also write the guard records (no learner is fitted; about a minute):
+
+```bash
+PYTHONPATH=/tmp/x167-cal/branch/src python $G/collect.py /tmp/x167-cal/out /tmp/x167-cal/out/held-cells.jsonl held-
+```
+
+and commit `held-cells.jsonl` with the cell directories. Results branches: H1
+`claude/x167-heldout-1-results`, H2 `claude/x167-heldout-2-results`, into
+`results/H1/` and `results/H2/`.
 
 ## Polling, restart and checkpoints (all jobs)
 
