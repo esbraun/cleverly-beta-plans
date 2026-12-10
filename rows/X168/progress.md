@@ -2,6 +2,9 @@
 
 ## Current state (2026-12-07 17:30Z)
 
+- 2026-12-10: **F7 merged** (cleverly-tmle #1085, 828bb2c7) and **F4 merged** (#1104, 81851842: hazard fits read every unit at risk for the positivity check). Remaining: F5 (owner X137), minors F1-F3 PR.
+
+
 - Audit thread "Audit discrete-time survival and competing risks". Probe venv `/home/user/venv`
   (`pip install -e "cleverly-tmle[dev]"` plus catboost, psutil); probes in `rows/X168/probes/`.
 - Done: C1 to C7 and T9 ([coverage.md](coverage.md)). The CatBoost runner cells (R1, R2, threads,

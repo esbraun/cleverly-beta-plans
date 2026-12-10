@@ -2,6 +2,7 @@
 
 ## Current state
 
+- 2026-12-10 08:2x: **F1 registration merged** (cleverly-tmle #1092, ef6dffae): the EP label reads the outcome type and the `ep-outcome-types` study is registered. Remaining: CatBoost scale cells, F5 (owner X141), findings review 2.
 - State: audit at cleverly-tmle main 4e57880a. promises.md (P1-P22), probes p01-p17, coverage.md rewritten after findings review 1. F1 (blocker, EP outcome-type label) in #1027; F2 (minor) carried by X149's #1017; F3 (blocker, EP schedule label) in #1040 (on #1027's branch); F4 (major, duplicate terms) plus minors (alpha, empty predict, dropped modifier, arm naming, singular heterogeneity covariance) in #1036. EP outcome-types study plan rev 4 (design review clean); study build and CatBoost scale cells (brief-scale-L1.md) are with their threads.
 - Scratch: /tmp/audit-X159 (cells, fuzz, fuzz2, specs); delete at row end.
 - Branches: plans `claude/project-thread-txmphh` (plans #1423); cleverly-tmle run branch `claude/x159-ep-outcome-types-run` at f984d290 (runners), study code on `claude/project-thread-gp0j9w`. Worktrees removed.

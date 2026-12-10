@@ -1,0 +1,6068 @@
+{
+"_threads": {
+"env": {
+"OMP_NUM_THREADS": "1",
+"OPENBLAS_NUM_THREADS": "1",
+"MKL_NUM_THREADS": "1",
+"VECLIB_MAXIMUM_THREADS": "1",
+"NUMEXPR_NUM_THREADS": "1"
+},
+"pools": [
+{
+"api": "openblas",
+"threads": 1
+},
+{
+"api": "openblas",
+"threads": 1
+},
+{
+"api": "openmp",
+"threads": 1
+}
+]
+},
+"blip {\"censoring\": false} {} 3000x30": {
+"sha256": "5eccb916bd50ad375721d907f7dd2adcaa49143c15386321e63d47f752cacfda",
+"columns": [
+"psi",
+"std_err",
+"ci_lower",
+"ci_upper",
+"p_value",
+"node"
+],
+"values": [
+[
+"0x1.43ac7e6b7115bp-5",
+"0x1.dbd76ac207812p-4",
+"-0x1.8165caa6be9c9p-3",
+"0x1.119e04ee3b93bp-2",
+"0x1.77b18146031b6p-1",
+"0x1.0000000000000p+0"
+],
+[
+"0x1.fd2c899e4a5c0p-6",
+"0x1.41178f431412dp-4",
+"-0x1.f6090ac0a54a6p-4",
+"0x1.7a4fa7c7e53c3p-3",
+"0x1.62311e41b80f2p-1",
+"0x1.0000000000000p+1"
+],
+[
+"-0x1.433bbe3a8746ap-10",
+"0x1.75f13daff0f53p-5",
+"-0x1.7381dda2d56a7p-4",
+"0x1.6967ffb101303p-4",
+"0x1.f4f7636dda8dfp-1",
+"0x1.8000000000000p+1"
+],
+[
+"0x1.17eeadb8bbd67p-4",
+"0x1.c62a73ba3315bp-6",
+"0x1.cb294fbecbf08p-7",
+"0x1.f67831799e2edp-4",
+"0x1.c062659972e22p-7",
+"0x1.0000000000000p+2"
+],
+[
+"0x1.f882e269d6491p-6",
+"0x1.29e5ef155e1ccp-6",
+"-0x1.3d6f09ac66f64p-8",
+"0x1.101861cfb193fp-4",
+"0x1.720fd25c1ffe2p-4",
+"0x1.4000000000000p+2"
+]
+],
+"labels": [
+[
+"blip_projection[A0:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"intercept",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A1:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"intercept",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A2:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"intercept",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A3:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"intercept",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A4:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"intercept",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+]
+]
+},
+"blip {\"censoring\": true} {} 3000x30": {
+"sha256": "de3348919bbc00719917ea7cbb035c5400463c93040165d8b389628202bfdaf5",
+"columns": [
+"psi",
+"std_err",
+"ci_lower",
+"ci_upper",
+"p_value",
+"node"
+],
+"values": [
+[
+"0x1.274b9df31f2f2p-5",
+"0x1.fe4b6e82819fep-4",
+"-0x1.aa417762b614ep-3",
+"0x1.1ef3a32e22d64p-2",
+"0x1.8b6ddff70781dp-1",
+"0x1.0000000000000p+0"
+],
+[
+"-0x1.28d009d70539fp-6",
+"0x1.380c84ad46ae1p-4",
+"-0x1.56e764e8497f4p-3",
+"0x1.0cb362728830cp-3",
+"0x1.9fc3e25fccce5p-1",
+"0x1.0000000000000p+1"
+],
+[
+"0x1.f43795f401735p-7",
+"0x1.824c1a49697b0p-5",
+"-0x1.3c0988161d31ap-4",
+"0x1.b9176d931d8e8p-4",
+"0x1.7e06d45d66c82p-1",
+"0x1.8000000000000p+1"
+],
+[
+"0x1.82065ffe7240cp-4",
+"0x1.e1a1b3ffef9e4p-6",
+"0x1.2c0f38a0beeb4p-5",
+"0x1.370291d64285fp-3",
+"0x1.60dbf8e8d630fp-10",
+"0x1.0000000000000p+2"
+],
+[
+"0x1.2b1f5850bf6b3p-4",
+"0x1.3b94c1a69d103p-6",
+"0x1.20fb29d8f4c0cp-5",
+"0x1.c5c11bb504760p-4",
+"0x1.3a2bf77d03051p-13",
+"0x1.4000000000000p+2"
+]
+],
+"labels": [
+[
+"blip_projection[A0:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.two_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes and pre_node_censoring=True).",
+"",
+"difference",
+"identity",
+"1.0",
+"intercept",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A1:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.two_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes and pre_node_censoring=True).",
+"",
+"difference",
+"identity",
+"1.0",
+"intercept",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A2:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.two_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes and pre_node_censoring=True).",
+"",
+"difference",
+"identity",
+"1.0",
+"intercept",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A3:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.two_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes and pre_node_censoring=True).",
+"",
+"difference",
+"identity",
+"1.0",
+"intercept",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A4:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.two_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes and pre_node_censoring=True).",
+"",
+"difference",
+"identity",
+"1.0",
+"intercept",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+]
+]
+},
+"blip {\"censoring\": false} {\"features\": 5} 3000x30": {
+"sha256": "6cc9246bdcae3c925f01ac26d1321516259bc1d9104c4af4069c5cfff25e014e",
+"columns": [
+"psi",
+"std_err",
+"ci_lower",
+"ci_upper",
+"p_value",
+"node"
+],
+"values": [
+[
+"0x1.84d6822b6e357p-5",
+"0x1.d85c3009be7afp-4",
+"-0x1.6db1e6326a913p-3",
+"0x1.180e93a410d5fp-2",
+"0x1.5c7cc98924858p-1",
+"0x1.0000000000000p+0"
+],
+[
+"0x1.1cf387dc9ee26p-4",
+"0x1.c6e23086b214ap-4",
+"-0x1.2f4d52cab49c3p-3",
+"0x1.26206d53a9bf4p-2",
+"0x1.0fe3d0e5533d4p-1",
+"0x1.0000000000000p+0"
+],
+[
+"-0x1.2ba795a9c9a55p-4",
+"0x1.6e6a72822017ep-3",
+"-0x1.b1fe9af775fdcp-2",
+"0x1.1c2ad022912b2p-2",
+"0x1.5d7f7c96b6c3ap-1",
+"0x1.0000000000000p+0"
+],
+[
+"0x1.88576c8e0087bp-5",
+"0x1.4aae56393d626p-3",
+"-0x1.1304cc31f0c15p-2",
+"0x1.751aa75570e33p-2",
+"0x1.8894b26060208p-1",
+"0x1.0000000000000p+0"
+],
+[
+"0x1.adc09f619d10cp-7",
+"0x1.259356928f334p-3",
+"-0x1.1244dbcbbd872p-2",
+"0x1.2d20e5c1d7582p-2",
+"0x1.daad2bb1f3c03p-1",
+"0x1.0000000000000p+0"
+],
+[
+"0x1.83e03c70c1ae1p-15",
+"0x1.b7e82f4c7698cp-4",
+"-0x1.af0197427d2bep-3",
+"0x1.af32134a0b442p-3",
+"0x1.ffd2f9a54e915p-1",
+"0x1.0000000000000p+0"
+],
+[
+"0x1.057b45c30923bp-5",
+"0x1.423cdcdaff00dp-4",
+"-0x1.f4d56755c5eacp-4",
+"0x1.7d28568c67874p-3",
+"0x1.5eb0cfc5db102p-1",
+"0x1.0000000000000p+1"
+],
+[
+"0x1.b4ea61833d1bdp-8",
+"0x1.5c027aca1fa50p-4",
+"-0x1.4763bdc800563p-3",
+"0x1.62b263e03427fp-3",
+"0x1.dffa53333d9ebp-1",
+"0x1.0000000000000p+1"
+],
+[
+"0x1.76536c6e0b8cfp-6",
+"0x1.195db834df789p-3",
+"-0x1.f8ad3a6b8bfa6p-3",
+"0x1.2b210ac3876edp-2",
+"0x1.bc60499ff90d6p-1",
+"0x1.0000000000000p+1"
+],
+[
+"0x1.5d72f516478a5p-6",
+"0x1.a1254e3798bbap-4",
+"-0x1.6d1d3a0a5ed8ep-3",
+"0x1.c479f74ff0bb8p-3",
+"0x1.ab10f13bd9a95p-1",
+"0x1.0000000000000p+1"
+],
+[
+"0x1.9d71a82c92338p-4",
+"0x1.894d5eeea6ee6p-4",
+"-0x1.656a0b2d9f218p-4",
+"0x1.281356e1b0e22p-2",
+"0x1.2c327953dadb2p-2",
+"0x1.0000000000000p+1"
+],
+[
+"-0x1.e2793cd09cd47p-4",
+"0x1.70f4faf8cae43p-4",
+"-0x1.2d676b58c8433p-2",
+"0x1.e1566783cec7ap-5",
+"0x1.872374153bcd4p-3",
+"0x1.0000000000000p+1"
+],
+[
+"-0x1.8f0a025540585p-10",
+"0x1.7b00158bf6c8ap-5",
+"-0x1.79a602fe47424p-4",
+"0x1.6d2db2eb9d3f8p-4",
+"0x1.f28fb0c1acd34p-1",
+"0x1.8000000000000p+1"
+],
+[
+"-0x1.94c2d05decc55p-6",
+"0x1.a975e52b16d13p-5",
+"-0x1.031123c384695p-3",
+"0x1.3bc0df5812700p-4",
+"0x1.44c3d81ab1f8cp-1",
+"0x1.8000000000000p+1"
+],
+[
+"0x1.5c14136d26bb5p-4",
+"0x1.2878e97507a19p-4",
+"-0x1.d1fe46afc71f6p-5",
+"0x1.d093a51918832p-3",
+"0x1.ec461cea213d4p-3",
+"0x1.8000000000000p+1"
+],
+[
+"-0x1.0617968575be6p-3",
+"0x1.d637220846d33p-5",
+"-0x1.ec7e51bbd7b34p-3",
+"-0x1.fb0db4f13c980p-7",
+"0x1.a656072bc3d76p-6",
+"0x1.8000000000000p+1"
+],
+[
+"0x1.b7400829334aep-5",
+"0x1.d765ca041d6f0p-5",
+"-0x1.e4ac16aa9c732p-5",
+"0x1.54cb09bf40c24p-3",
+"0x1.67df5594139bep-2",
+"0x1.8000000000000p+1"
+],
+[
+"0x1.0f3bdb2bb8dd8p-6",
+"0x1.cb8fa9e2259aap-5",
+"-0x1.7e8da0b3249dep-4",
+"0x1.0315c72480865p-3",
+"0x1.892c64d9c9ba2p-1",
+"0x1.8000000000000p+1"
+],
+[
+"0x1.1d61bb76b07b9p-4",
+"0x1.c9c18613bca33p-6",
+"0x1.e8af0bd166f48p-7",
+"0x1.fdad957334189p-4",
+"0x1.9e327e7377686p-7",
+"0x1.0000000000000p+2"
+],
+[
+"0x1.a7fac8d3baf77p-6",
+"0x1.050b2d43698ffp-5",
+"-0x1.2ba577adc8b08p-5",
+"0x1.69d02040c1d3fp-4",
+"0x1.aabe8a549ad5cp-2",
+"0x1.0000000000000p+2"
+],
+[
+"-0x1.9376fbc1ab05bp-6",
+"0x1.4fc20eea843d8p-5",
+"-0x1.ade72cd49b525p-4",
+"0x1.c8575de78b9eep-5",
+"0x1.188d9d3701e44p-1",
+"0x1.0000000000000p+2"
+],
+[
+"0x1.9959f564a7e0ep-7",
+"0x1.268730bd4f184p-5",
+"-0x1.daed353e6670cp-5",
+"0x1.53cd17f85d30ap-4",
+"0x1.74dc410d0b964p-1",
+"0x1.0000000000000p+2"
+],
+[
+"-0x1.9511501bd018dp-9",
+"0x1.1ee1d4f2904dbp-5",
+"-0x1.25cc36b4e8121p-4",
+"0x1.0c7b21b32b109p-4",
+"0x1.dbfefa738b3e2p-1",
+"0x1.0000000000000p+2"
+],
+[
+"0x1.01862ceb63953p-6",
+"0x1.08f6dcf95c85dp-5",
+"-0x1.868ef60d3e9fap-5",
+"0x1.440a917c511a7p-4",
+"0x1.41058e3ee840dp-1",
+"0x1.0000000000000p+2"
+],
+[
+"0x1.ecf396ffbcda2p-6",
+"0x1.2acd0c271550bp-6",
+"-0x1.72c01cf34adc8p-8",
+"0x1.0da5cd4f131aep-4",
+"0x1.95777e0b472d5p-4",
+"0x1.4000000000000p+2"
+],
+[
+"-0x1.6eb3700338758p-7",
+"0x1.4dddae952be98p-6",
+"-0x1.a2db9bccfee1cp-5",
+"0x1.d703c796c54e0p-6",
+"0x1.2a700c6ce9147p-1",
+"0x1.4000000000000p+2"
+],
+[
+"-0x1.0f59541cf83a7p-7",
+"0x1.8b251f882f725p-6",
+"-0x1.c7127dc1e6922p-5",
+"0x1.3f65d3b36a74ep-5",
+"0x1.767134e4b1326p-1",
+"0x1.4000000000000p+2"
+],
+[
+"-0x1.6e44dcaee671dp-9",
+"0x1.81a020d5f1eeap-6",
+"-0x1.90cc407958425p-5",
+"0x1.6303a4e37b741p-5",
+"0x1.cf9cbeb22eea4p-1",
+"0x1.4000000000000p+2"
+],
+[
+"0x1.28deed46ec8c3p-7",
+"0x1.7f9bd3beea140p-6",
+"-0x1.2db6401d30057p-5",
+"0x1.c225b6c0a64b9p-5",
+"0x1.65c8ba17fd782p-1",
+"0x1.4000000000000p+2"
+],
+[
+"0x1.8b6a6becc9c92p-6",
+"0x1.58011456e979fp-6",
+"-0x1.16d1f66257f5ep-6",
+"0x1.0b69b38efae20p-4",
+"0x1.006118fb8b1bcp-2",
+"0x1.4000000000000p+2"
+]
+],
+"labels": [
+[
+"blip_projection[A0:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"intercept",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A0:1.0:x001]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"x001",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A0:1.0:x002]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"x002",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A0:1.0:x003]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"x003",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A0:1.0:x004]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"x004",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A0:1.0:x005]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"x005",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A1:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"intercept",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A1:1.0:x001]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"x001",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A1:1.0:x002]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"x002",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A1:1.0:x003]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"x003",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A1:1.0:x004]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"x004",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A1:1.0:x005]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"x005",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A2:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"intercept",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A2:1.0:x001]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"x001",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A2:1.0:x002]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"x002",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A2:1.0:x003]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"x003",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A2:1.0:x004]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"x004",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A2:1.0:x005]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"x005",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A3:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"intercept",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A3:1.0:x001]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"x001",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A3:1.0:x002]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"x002",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A3:1.0:x003]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"x003",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A3:1.0:x004]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"x004",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A3:1.0:x005]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"x005",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A4:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"intercept",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A4:1.0:x001]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"x001",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A4:1.0:x002]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"x002",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A4:1.0:x003]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"x003",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A4:1.0:x004]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"x004",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A4:1.0:x005]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"x005",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+]
+]
+},
+"snmm {\"censoring\": false} {} 3000x30": {
+"sha256": "597a3c6157fd04a38f6ed0e13b65a2a576196bec09e9a43ed2eb7378d8a91fca",
+"columns": [
+"psi",
+"std_err",
+"ci_lower",
+"ci_upper",
+"p_value"
+],
+"values": [
+[
+"0x1.8c4d39a070850p-6",
+"0x1.231f8756400cfp-6",
+"-0x1.5c941806a4224p-7",
+"0x1.e3723fa2198d9p-5",
+"0x1.632be4bf4b2d8p-3"
+],
+[
+"0x1.98b6979400dcfp-5",
+"0x1.21d1a6638e66fp-6",
+"0x1.f2c89ad52df90p-7",
+"0x1.5a5d84395b1ddp-4",
+"0x1.3a43a36d1929fp-8"
+],
+[
+"0x1.51458cf8b916dp-5",
+"0x1.227529aecda31p-6",
+"0x1.a506f5fa95560p-8",
+"0x1.36f51d990fc17p-4",
+"0x1.4b30d866792f8p-6"
+],
+[
+"0x1.962c509288417p-5",
+"0x1.226dd441d3c3ep-6",
+"0x1.e63b48c4229f0p-7",
+"0x1.5964e77a03ed9p-4",
+"0x1.51f91f25b7a64p-8"
+],
+[
+"0x1.0a68b16655b0dp-5",
+"0x1.27e53116a3e78p-6",
+"-0x1.790269fefaf40p-9",
+"0x1.1630c4b64d887p-4",
+"0x1.25e3ea481450ap-4"
+],
+[
+"0x1.6d3899a3686a8p-2",
+"0x1.6554ffaa2501dp-6",
+"0x1.4172dfac3aec6p-2",
+"0x1.98fe539a95e8ap-2",
+"0x1.a829830437288p-198"
+],
+[
+"0x1.1ba7c9071137dp-1",
+"0x1.6342b5cc4746cp-6",
+"0x1.05e566d0fe69dp-1",
+"0x1.316a2b3d2405dp-1",
+"0x1.10f68932956f3p-476"
+],
+[
+"0x1.6d3899a3686a8p-2",
+"0x1.6554ffaa2501dp-6",
+"0x1.4172dfac3aec6p-2",
+"0x1.98fe539a95e8ap-2",
+"0x1.a829830437288p-198"
+],
+[
+"0x1.942df0d5740a4p-3",
+"0x1.43347dfb48f67p-5",
+"0x1.eb9fb07004d86p-4",
+"0x1.194604b972d42p-2",
+"0x1.30632392762a1p-21"
+]
+],
+"labels": [
+[
+"blip[A0:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A1:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A2:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A3:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A4:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"ey_reference",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"level",
+"identity",
+"reference",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"ey_regimen[always]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"level",
+"identity",
+"level",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"ey_regimen[never]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"level",
+"identity",
+"level",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"ate_regimen[always vs never]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"contrast",
+"valid under the linear structural nested mean model with the declared blip features"
+]
+]
+},
+"snmm {\"censoring\": false} {\"features\": 5} 3000x30": {
+"sha256": "60d896bdb7f79ec7df5a49d7b6e8827908ede5c9cd75bf328798931e4635e458",
+"columns": [
+"psi",
+"std_err",
+"ci_lower",
+"ci_upper",
+"p_value"
+],
+"values": [
+[
+"0x1.87e3bf5a1e946p-6",
+"0x1.21d549421fb31p-6",
+"-0x1.605885b77ea58p-7",
+"0x1.dff9e0c7fe3dcp-5",
+"0x1.692314d2203e0p-3"
+],
+[
+"-0x1.f7f3b7297d845p-6",
+"0x1.4a8069e1c57e0p-6",
+"-0x1.1fee4a2bd112bp-4",
+"0x1.1fa374b892846p-7",
+"0x1.04b9543611ee9p-3"
+],
+[
+"0x1.26e6534f1c9b6p-6",
+"0x1.796817c07cdcdp-6",
+"-0x1.bccdbc9bc0d2cp-6",
+"0x1.02a698ce7e826p-4",
+"0x1.bd019432b8e00p-2"
+],
+[
+"0x1.740c6ac92cea1p-8",
+"0x1.74aa6818c96a2p-6",
+"-0x1.3eb3169fa2c97p-5",
+"0x1.9bb63151ee03fp-5",
+"0x1.9b16b2354f138p-1"
+],
+[
+"0x1.f37df5d78e2e2p-7",
+"0x1.763631a388922p-6",
+"-0x1.e3b2079882da3p-6",
+"0x1.eb97feb808842p-5",
+"0x1.0250a66f48558p-1"
+],
+[
+"-0x1.a5594a2a91becp-7",
+"0x1.412a7bacf78e9p-6",
+"-0x1.a412f48ee8df9p-5",
+"0x1.a2cc9ef340006p-6",
+"0x1.06108f87e8209p-1"
+],
+[
+"0x1.93ccc63bec58ap-5",
+"0x1.2149160f7122cp-6",
+"0x1.e138a76d1f240p-7",
+"0x1.57a5b14e48742p-4",
+"0x1.579cce028f43cp-8"
+],
+[
+"-0x1.2bd0c735da88ep-8",
+"0x1.4338259b90fcep-6",
+"-0x1.6239df072e8d9p-5",
+"0x1.1745ad39b7eb5p-5",
+"0x1.a21ba9fca1850p-1"
+],
+[
+"-0x1.5ee525e186133p-8",
+"0x1.7cd7608ff2059p-6",
+"-0x1.a1145b83b84bcp-5",
+"0x1.495b120b56c70p-5",
+"0x1.a2ba15f97ec70p-1"
+],
+[
+"-0x1.a97e399377cc9p-9",
+"0x1.70473cad4fea0p-6",
+"-0x1.837fd7f4e880ep-5",
+"0x1.4e5010c279874p-5",
+"0x1.c534e15e4a87cp-1"
+],
+[
+"-0x1.9a3eb6843ddb0p-6",
+"0x1.6de2180c8b262p-6",
+"-0x1.19d7388dc575cp-4",
+"0x1.32df752e9a212p-6",
+"0x1.0c79c47937f22p-2"
+],
+[
+"0x1.e34bd614e8747p-6",
+"0x1.4a8d3fb577b30p-6",
+"-0x1.4925871631ff6p-7",
+"0x1.1aca9bed3a7a2p-4",
+"0x1.2654f0695722fp-3"
+],
+[
+"0x1.56f2a2aad1bc2p-5",
+"0x1.22996d7dc768bp-6",
+"0x1.d15353d2bac38p-8",
+"0x1.39dd6d6da60fep-4",
+"0x1.2b30eeedeb100p-6"
+],
+[
+"-0x1.0417812268556p-8",
+"0x1.4318c1c06b84ep-6",
+"-0x1.5d23f3463b974p-5",
+"0x1.1c1e12fda181ep-5",
+"0x1.ae5681023a2cep-1"
+],
+[
+"0x1.2e0087ea0981cp-5",
+"0x1.76966906cf3a7p-6",
+"-0x1.04590ea482a74p-7",
+"0x1.4e8ba9be99d6ap-4",
+"0x1.b5b6cb78c1024p-4"
+],
+[
+"-0x1.066a2c08f7d2dp-4",
+"0x1.775f7e492c30bp-6",
+"-0x1.be5819374b37dp-4",
+"-0x1.39f0fb6a91b74p-6",
+"0x1.52c15d793a94ap-8"
+],
+[
+"-0x1.170b1e2fca620p-7",
+"0x1.7334e1a392588p-6",
+"-0x1.b1895f3b51313p-5",
+"0x1.2603d0236c003p-5",
+"0x1.69fea66c06e78p-1"
+],
+[
+"0x1.199f6aefc40abp-5",
+"0x1.4dff50b4846bcp-6",
+"-0x1.6d82550202260p-8",
+"0x1.3077903fe42d1p-4",
+"0x1.77b2ba91188c6p-4"
+],
+[
+"0x1.98cbf562282d9p-5",
+"0x1.22b8871cdde95p-6",
+"0x1.ef950bcb2eb8cp-7",
+"0x1.5ad953e8c2568p-4",
+"0x1.425d68ee141f4p-8"
+],
+[
+"-0x1.4106ff56c03adp-6",
+"0x1.4311b9b058aa2p-6",
+"-0x1.dd1d9ec5da758p-5",
+"0x1.382d3ede34755p-6",
+"0x1.48116467fd122p-2"
+],
+[
+"0x1.5d96df12dd3c5p-7",
+"0x1.779da0bff28bbp-6",
+"-0x1.18b306a4494d5p-5",
+"0x1.c77e762db7eb7p-5",
+"0x1.4889eb19cd1bap-1"
+],
+[
+"-0x1.1a957c6b61b96p-6",
+"0x1.7808530fa93fbp-6",
+"-0x1.fdcc0c2736da2p-5",
+"0x1.c66d1f77aa418p-6",
+"0x1.cf373361c8964p-2"
+],
+[
+"-0x1.6585712218162p-8",
+"0x1.7469f4e2fb5cbp-6",
+"-0x1.99a6292f41bd3p-5",
+"0x1.4044cce6bbb7bp-5",
+"0x1.9ee357092af94p-1"
+],
+[
+"0x1.8d0fb49c99f9bp-6",
+"0x1.4da4fbbaca1c5p-6",
+"-0x1.00deaa64efe39p-6",
+"0x1.06bf84e788f5cp-4",
+"0x1.df449fb1d5450p-3"
+],
+[
+"0x1.03f346daf2452p-5",
+"0x1.286ecacb5f9b7p-6",
+"-0x1.e8c69ba0dacf0p-9",
+"0x1.13397bb7f91bap-4",
+"0x1.4572afbbcfc46p-4"
+],
+[
+"-0x1.4e3e60feeae23p-7",
+"0x1.4c7c64b263ec7p-6",
+"-0x1.996420a0878bdp-5",
+"0x1.e489e04224356p-6",
+"0x1.3afd774e2334bp-1"
+],
+[
+"-0x1.4ee4e17d74f5cp-7",
+"0x1.82b9dd4c48e49p-6",
+"-0x1.ceb543ba60dccp-5",
+"0x1.2742d2fba661ep-5",
+"0x1.547e217065088p-1"
+],
+[
+"-0x1.3badcd7c94e08p-9",
+"0x1.7e755b3bdfa2dp-6",
+"-0x1.8a8844cfe2cecp-5",
+"0x1.63128b205032ap-5",
+"0x1.d5ed1d708a7abp-1"
+],
+[
+"0x1.168b829fd6821p-7",
+"0x1.7c8749627805bp-6",
+"-0x1.2f465960e1d45p-5",
+"0x1.ba8c1ab0cd155p-5",
+"0x1.6dc17ffbd75f0p-1"
+],
+[
+"0x1.88e1f426e78f3p-6",
+"0x1.4de376cbe5f71p-6",
+"-0x1.0586e09be4b77p-6",
+"0x1.05d2b23a6cf57p-4",
+"0x1.ea20a20f88a5cp-3"
+],
+[
+"0x1.6bb10479d7951p-2",
+"0x1.687fc15114c63p-6",
+"0x1.3f87f9a7bca71p-2",
+"0x1.97da0f4bf2831p-2",
+"0x1.a198c5df651cep-193"
+],
+[
+"0x1.1c0527b39c75bp-1",
+"0x1.653de54821ca4p-6",
+"0x1.0623b4f7d76d7p-1",
+"0x1.31e69a6f617dfp-1",
+"0x1.14152d99104c4p-472"
+],
+[
+"0x1.6bb10479d7951p-2",
+"0x1.687fc15114c63p-6",
+"0x1.3f87f9a7bca71p-2",
+"0x1.97da0f4bf2831p-2",
+"0x1.a198c5df651cep-193"
+],
+[
+"0x1.98b295dac2acap-3",
+"0x1.4309273be8d12p-5",
+"0x1.f4d37321c1382p-4",
+"0x1.1b7db912525eap-2",
+"0x1.c07fc24bc1a3bp-22"
+]
+],
+"labels": [
+[
+"blip[A0:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A0:1.0:x001]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A0:1.0:x002]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A0:1.0:x003]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A0:1.0:x004]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A0:1.0:x005]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A1:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A1:1.0:x001]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A1:1.0:x002]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A1:1.0:x003]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A1:1.0:x004]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A1:1.0:x005]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A2:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A2:1.0:x001]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A2:1.0:x002]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A2:1.0:x003]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A2:1.0:x004]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A2:1.0:x005]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A3:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A3:1.0:x001]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A3:1.0:x002]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A3:1.0:x003]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A3:1.0:x004]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A3:1.0:x005]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A4:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A4:1.0:x001]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A4:1.0:x002]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A4:1.0:x003]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A4:1.0:x004]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A4:1.0:x005]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"ey_reference",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"level",
+"identity",
+"reference",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"ey_regimen[always]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"level",
+"identity",
+"level",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"ey_regimen[never]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"level",
+"identity",
+"level",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"ate_regimen[always vs never]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"contrast",
+"valid under the linear structural nested mean model with the declared blip features"
+]
+]
+},
+"learned {\"nodes\": 2} {} 3000x30": {
+"sha256": "bed60657d33b67d643f79473a1d1462c1fbfda5de7daf4992a644fb51107d72d",
+"columns": [
+"psi",
+"std_err",
+"ci_lower",
+"ci_upper",
+"p_value"
+],
+"values": [
+[
+"0x1.d239b263784f2p-2",
+"0x1.5913b2bf58c2ap-6",
+"0x1.a85cc1b984b7ap-2",
+"0x1.fcb6f1663da2dp-2",
+"0x0.0p+0"
+]
+],
+"labels": [
+[
+"ey_regimen[learned regimen]",
+"supported",
+"The interval targets the stacked value of the fit's own learned rule pairs, sum_v (n_v / n) Psi_{d_nv}(P_0), not the value of the optimal pair.;The study measures one law at n = 2,000 with ten folds, two binary treatment nodes, censoring at each node and an end-of-study binary outcome. Neither n nor the fold count is in the key, so another n, another fold count or another law reads supported and rests on the theory alone.;The treatment and censoring models are correct main-terms logistic models in every cell, and coverage rests on them: the curve omits the treatment mechanism's term and is conservative when they are correct. The node-2 learner is a correct model of each stratum in the Q-learning that learns the rules. The estimator's own outcome regressions pool the followers' strata with no treatment column, so the logistic and the cubic node-1 learner are approximations there. A misspecified treatment or censoring model is not measured.;The primary cell reads coverage 0.954 and SE ratio 1.017 (1,200 draws). The calibration positive reads SE ratio 0.979 (99% interval 0.960 to 0.998) and coverage 0.939 (9,200 draws), and its controls read SE ratios 0.783 and 0.702.;A misspecified node-1 learner on (W1^2, W2), with g correct, claims coverage only: coverage 0.940 over 2,400 draws, against a control at 0.865.;Targeting removes the plug-in's bias for that misspecified node-1 learner (a limit bias, untargeted bias 0.060) and for the declared learners (a finite-sample bias at n = 2,000 whose limit is about 0, untargeted bias 0.016).;A learner whose limit rule has no margin gives a non-regular target, and its interval under-covers; no cell measures that regime. The fold-locality control (rules learned on the rows that evaluate them) reads bias 0.090, so the instrument resolves in-sample rule learning.;A continuous outcome with q_bounds=, declared node bounds, ratio_trim=, an uncensored panel and a known mechanism are keyed apart and read experimental; a stopping rule is keyed apart and reads experimental. More than two nodes are keyed apart (G47.three_node at three); repeats above 1, n_folds=1, weights and clusters refuse. No comparator: no maintained package fits a learned two-node regimen by cross-validated TMLE.",
+"level",
+"range_logit"
+]
+]
+},
+"learned {\"nodes\": 3} {} 3000x30": {
+"sha256": "b00dff4afad49aa7474482b344d5aa9dac0c5947d2c9a1b6334b7ecb48b06ee9",
+"columns": [
+"psi",
+"std_err",
+"ci_lower",
+"ci_upper",
+"p_value"
+],
+"values": [
+[
+"0x1.f66b139c185aap-2",
+"0x1.e6ae21b6f2701p-6",
+"0x1.bb329db6f7838p-2",
+"0x1.18f2bd354caedp-1",
+"0x0.0p+0"
+]
+],
+"labels": [
+[
+"ey_regimen[learned regimen]",
+"supported",
+"The interval targets the stacked value of the fit's own learned rule sequences, sum_v (n_v / n) Psi_{d_nv}(P_0), not the value of the optimal sequence.;The study measures one law at n = 3,200 with ten folds, three binary treatment nodes, censoring at each node and an end-of-study binary outcome. Neither n nor the fold count is in the key, so another n, another fold count or another three-node law reads supported and rests on the theory alone. Four or more nodes match no row and read experimental.;In the parent study's cells the treatment and censoring models are correct main-terms logistic models, and coverage rests on them: the curve omits the treatment mechanism's term and is conservative when they are correct. A misspecified treatment or censoring model is not measured. The rules were learned with a cubic basis at nodes 1 and 2 and a logistic regression at node 3; these are the learners the pass was measured with, not a claim about any other learner.;The adaptive study fits every nuisance with a sieve whose basis grows with the fitting rows: a logistic sieve (splines in W1, binary main terms and pairwise products) for the node-3 regression and the treatment and censoring models, a ridge sieve (splines in W1 crossed with the binary products) at nodes 1 and 2. The logistic sieve's class contains the law's treatment and censoring mechanisms, so its error is near-parametric with a larger constant: the median log error of the cumulative treatment-and-censoring weight is 0.040, 0.089 and 0.142 at nodes 1 to 3, against 0.024, 0.052 and 0.077 for the correct parametric models. The estimator's own outcome regressions are approximations there, since their targets jump where the fold rules switch. Its calibration positive reads SE ratio 0.966 (99% interval 0.947 to 0.986) and coverage 0.946 (8,400 draws); the reported interval holds the truth above it on 3.3% of draws and below it on 2.1%, and the identity-scale Wald interval would cover 0.940 (2.1% above, 3.9% below). Its primary cell reads coverage 0.953 and SE ratio 1.026 (1,200 draws), and the calibration controls read SE ratios 0.773 and 0.734. These are the learners the pass was measured with: the interval is not shown calibrated for adaptive learners in general, and a treatment or censoring learner that is not a likelihood sieve over a class holding the truth (a forest or a booster) was not measured.;The primary cell reads coverage 0.943 and SE ratio 0.997 (1,200 draws). The calibration positive reads SE ratio 1.000 (99% interval 0.978 to 1.022) and coverage 0.954 (7,200 draws), and its controls read SE ratios 0.800 and 0.734.;Every fit raises SparseInfluenceWarning (Kish size about 25 to 60 at n = 3,200; influence-curve kurtosis about 90 and skewness about -8). The validated interval is the reported range-logit one; an identity-scale or one-sided use of the SE is not covered. The calibration positive misses below on 2.6% and above on 2.0% of draws; the identity-scale Wald interval would miss on 1.4% and 4.0%. The SE x 0.80 controls read the symmetric Wald interval.;A misspecified pseudo-outcome learner on (W1^2, W2) at nodes 1 and 2, with g correct, claims coverage only: coverage 0.943 over 4,800 draws, against a control at 0.871.;Targeting removes the plug-in's bias for that misspecified learner (a limit bias, untargeted bias 0.114) and for the declared learners (a finite-sample bias at n = 3,200, untargeted bias 0.017).;A learner whose limit rule has no margin gives a non-regular target, and its interval under-covers; no cell measures that regime. The fold-locality control (rules learned on the rows that evaluate them) reads bias 0.120, so the instrument resolves in-sample rule learning.;The compositions keyed apart at two nodes are keyed apart here too and read experimental or refuse alike. No comparator: no maintained package fits a learned multi-node regimen by cross-validated TMLE.",
+"level",
+"range_logit"
+]
+]
+},
+"separable {\"family\": \"discrete_survival\"} {\"intervals\": 20} 3000x30": {
+"sha256": "f1a9a5fa1336fec1f6657cc81e4532374a2bb2eda84b35034e9af1a9399d63de",
+"columns": [
+"psi",
+"std_err",
+"ci_lower",
+"ci_upper",
+"p_value",
+"time"
+],
+"values": [
+[
+"0x1.46ab89d9ffdf0p-6",
+"0x1.3cca146c78e13p-8",
+"0x1.5a7e2df09de86p-7",
+"0x1.e51859e6e61ddp-6",
+"0x1.ea089d966db92p-16",
+"0x1.4000000000000p+4"
+],
+[
+"-0x1.74ddec94d9f02p-4",
+"0x1.18b4fcd84028fp-6",
+"-0x1.fe0917e1f17b4p-4",
+"-0x1.d5f6c20cde9cap-5",
+"0x1.145dd49b776a8p-23",
+"0x1.4000000000000p+4"
+]
+],
+"labels": [
+[
+"ate_regimen[split vs arm0, d @ t=20]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G49.cross_fitted (separable-effects), differing on treatment.",
+"",
+"difference",
+"mover"
+],
+[
+"ate_regimen[split vs arm0, y @ t=20]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G49.cross_fitted (separable-effects), differing on treatment.",
+"",
+"difference",
+"mover"
+]
+]
+},
+"blip {\"censoring\": false} {} 40000x12": {
+"sha256": "82fef2371cf34e2dc89d5f1ac354d955dab09b231f71a2d76e8bed5d3d74f35a",
+"columns": [
+"psi",
+"std_err",
+"ci_lower",
+"ci_upper",
+"p_value",
+"node"
+],
+"values": [
+[
+"0x1.79291547c261bp-6",
+"0x1.d787cd7a028d6p-6",
+"-0x1.1182d9ed94fcap-5",
+"0x1.4555f79aabaf3p-4",
+"0x1.b1f5d3d784d84p-2",
+"0x1.0000000000000p+0"
+],
+[
+"0x1.d90918f13d5c3p-5",
+"0x1.36926d057e43dp-6",
+"0x1.515c76b0427e4p-6",
+"0x1.84b1fb452cbcap-4",
+"0x1.2fbe03dc79705p-9",
+"0x1.0000000000000p+1"
+],
+[
+"0x1.f6b2f337fe278p-6",
+"0x1.7e626a7420321p-7",
+"0x1.ffe06bde220d4p-8",
+"0x1.b6b6e5bc39e5ep-5",
+"0x1.186097a456cd5p-7",
+"0x1.8000000000000p+1"
+],
+[
+"0x1.fdee1158dd2dbp-5",
+"0x1.de68ac7e10e03p-8",
+"0x1.88b8d0654518ap-5",
+"0x1.3991a9263aa16p-4",
+"0x1.14d1d0b68e8b0p-56",
+"0x1.0000000000000p+2"
+],
+[
+"0x1.bc6f7a7236e94p-5",
+"0x1.454baf777fdcap-8",
+"0x1.6cbd4f6e7b95ep-5",
+"0x1.0610d2baf91e5p-4",
+"0x1.06896cd6460cfp-90",
+"0x1.4000000000000p+2"
+]
+],
+"labels": [
+[
+"blip_projection[A0:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"intercept",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A1:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"intercept",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A2:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"intercept",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A3:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"intercept",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A4:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"intercept",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+]
+]
+},
+"blip {\"censoring\": true} {} 40000x12": {
+"sha256": "ff3870275bb0bc5526072a514c774bc1aac1559da50fdfb5b5b7b616c82de0b7",
+"columns": [
+"psi",
+"std_err",
+"ci_lower",
+"ci_upper",
+"p_value",
+"node"
+],
+"values": [
+[
+"0x1.f0531ad873965p-6",
+"0x1.f5bb5d2a00996p-6",
+"-0x1.e70d433194eb1p-6",
+"0x1.71ecde389f05fp-4",
+"0x1.4a4ba216e2274p-2",
+"0x1.0000000000000p+0"
+],
+[
+"0x1.12b7377ebc806p-5",
+"0x1.4cfebb579549ep-6",
+"-0x1.9ce85cc1b4a78p-8",
+"0x1.2c85bd4ad7caep-4",
+"0x1.954bea57d7982p-4",
+"0x1.0000000000000p+1"
+],
+[
+"0x1.a7695c88f8afbp-5",
+"0x1.99ff866ef2440p-7",
+"0x1.bd0847443dae8p-6",
+"0x1.38274ab7e9441p-4",
+"0x1.2f2ad0a83bc2dp-15",
+"0x1.8000000000000p+1"
+],
+[
+"0x1.d6e6217994ad1p-5",
+"0x1.f997039e83aa6p-8",
+"0x1.5b081d6fd0f00p-5",
+"0x1.296212c1ac351p-4",
+"0x1.a0ef44517ffb2p-44",
+"0x1.0000000000000p+2"
+],
+[
+"0x1.03006f1914c54p-4",
+"0x1.55aab98997789p-8",
+"0x1.b24bea06324ebp-5",
+"0x1.2cdae92f10632p-4",
+"0x1.edb311566e485p-111",
+"0x1.4000000000000p+2"
+]
+],
+"labels": [
+[
+"blip_projection[A0:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.two_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes and pre_node_censoring=True).",
+"",
+"difference",
+"identity",
+"1.0",
+"intercept",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A1:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.two_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes and pre_node_censoring=True).",
+"",
+"difference",
+"identity",
+"1.0",
+"intercept",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A2:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.two_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes and pre_node_censoring=True).",
+"",
+"difference",
+"identity",
+"1.0",
+"intercept",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A3:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.two_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes and pre_node_censoring=True).",
+"",
+"difference",
+"identity",
+"1.0",
+"intercept",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A4:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.two_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes and pre_node_censoring=True).",
+"",
+"difference",
+"identity",
+"1.0",
+"intercept",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+]
+]
+},
+"blip {\"censoring\": false} {\"features\": 5} 40000x12": {
+"sha256": "947ddc6c4f17477785f281b2c9c0665fb380fc4943e25ed2124a64c7b21580e3",
+"columns": [
+"psi",
+"std_err",
+"ci_lower",
+"ci_upper",
+"p_value",
+"node"
+],
+"values": [
+[
+"0x1.7268a0365f572p-6",
+"0x1.d5e2e345c2166p-6",
+"-0x1.134697484b122p-5",
+"0x1.42d79bbf5534ap-4",
+"0x1.b8db6e09b2690p-2",
+"0x1.0000000000000p+0"
+],
+[
+"0x1.d5c0339c05f9bp-7",
+"0x1.100176ee30139p-5",
+"-0x1.9faf08437f127p-5",
+"0x1.45479108c107ap-4",
+"0x1.54f4257a5cfd6p-1",
+"0x1.0000000000000p+0"
+],
+[
+"0x1.1be34e89cc865p-7",
+"0x1.48909599b03dcp-5",
+"-0x1.1e80679804641p-4",
+"0x1.65793b3a7785bp-4",
+"0x1.a87076e47d71cp-1",
+"0x1.0000000000000p+0"
+],
+[
+"-0x1.7085403743a4ep-8",
+"0x1.3294cb63d0e1fp-5",
+"-0x1.437a03713e393p-4",
+"0x1.15695b6a55c49p-4",
+"0x1.c2d94fac1f5d6p-1",
+"0x1.0000000000000p+0"
+],
+[
+"-0x1.0b6991973e980p-7",
+"0x1.3c9dbd3405ce4p-5",
+"-0x1.57b4669a1aff7p-4",
+"0x1.14da02344b597p-4",
+"0x1.aa60fdc1fac3ep-1",
+"0x1.0000000000000p+0"
+],
+[
+"0x1.915c2701e1ba8p-7",
+"0x1.12ff5e6ed80dcp-5",
+"-0x1.b6a5307f630a8p-5",
+"0x1.3fa9a20029f3ep-4",
+"0x1.6e2f37b4eb764p-1",
+"0x1.0000000000000p+0"
+],
+[
+"0x1.d9f8c0b26f42cp-5",
+"0x1.35b5f95bdd848p-6",
+"0x1.54ebda1062c94p-6",
+"0x1.84bdca2e56907p-4",
+"0x1.2165d87c08977p-9",
+"0x1.0000000000000p+1"
+],
+[
+"0x1.2e4b27496e9d9p-9",
+"0x1.717348256c6dbp-6",
+"-0x1.57294bc264518p-5",
+"0x1.7cf2b0ab92254p-5",
+"0x1.d64a56461bd86p-1",
+"0x1.0000000000000p+1"
+],
+[
+"-0x1.52bac6ffa0764p-6",
+"0x1.cfeebd9b3577bp-6",
+"-0x1.380153f0cd48ep-4",
+"0x1.1d47e0e1fa1b8p-5",
+"0x1.dc7aee742b080p-2",
+"0x1.0000000000000p+1"
+],
+[
+"0x1.34f15cdb9e913p-6",
+"0x1.91ad0d8f0f3b2p-6",
+"-0x1.de53e0ad8a0a1p-6",
+"0x1.120da69931cb2p-4",
+"0x1.c46ac3b4c1e58p-2",
+"0x1.0000000000000p+1"
+],
+[
+"0x1.1b509e55fd9b3p-5",
+"0x1.9bb1bfb81ddc5p-6",
+"-0x1.e08d6e1a96810p-7",
+"0x1.57624c19506b5p-4",
+"0x1.598896f240b70p-3",
+"0x1.0000000000000p+1"
+],
+[
+"-0x1.7d7b7c583b7bdp-6",
+"0x1.65ca1841b52d0p-6",
+"-0x1.0eaf2735610edp-4",
+"0x1.3fc5a4250d43bp-6",
+"0x1.25322213ceb4ep-2",
+"0x1.0000000000000p+1"
+],
+[
+"0x1.f65f13e4e1738p-6",
+"0x1.7dc22d90e0543p-7",
+"0x1.008286bf3d8a4p-7",
+"0x1.b63e72351210fp-5",
+"0x1.163ec83b9ef4fp-7",
+"0x1.8000000000000p+1"
+],
+[
+"0x1.ecdaaaa3a0fbfp-7",
+"0x1.c3c3f95393929p-7",
+"-0x1.8897097e909d7p-7",
+"0x1.589317b174a55p-5",
+"0x1.19e6c1c52be62p-2",
+"0x1.8000000000000p+1"
+],
+[
+"-0x1.08ec5586d20d1p-6",
+"0x1.0e7eda202d70fp-6",
+"-0x1.8d8ad5c7ac7eep-5",
+"0x1.093d0081b4e3bp-6",
+"0x1.4f3d6320cd84ap-2",
+"0x1.8000000000000p+1"
+],
+[
+"0x1.e7de8affb370cp-7",
+"0x1.ee9c813803d86p-7",
+"-0x1.e18d1608c9d1ap-7",
+"0x1.6c528b020c2ccp-5",
+"0x1.4bba16e962cdap-2",
+"0x1.8000000000000p+1"
+],
+[
+"0x1.8a47abb702a67p-10",
+"0x1.f41203d3780d9p-7",
+"-0x1.d16adeb26eec9p-6",
+"0x1.0159ea14a7a0bp-5",
+"0x1.d7cda16ac7f34p-1",
+"0x1.8000000000000p+1"
+],
+[
+"-0x1.1da6d4f9c1ca0p-8",
+"0x1.b814ae713608ap-7",
+"-0x1.f6af25a2491fcp-6",
+"0x1.67dbbb25683acp-6",
+"0x1.7db58d71755d5p-1",
+"0x1.8000000000000p+1"
+],
+[
+"0x1.ff4097c63fd10p-5",
+"0x1.ddf12372d8938p-8",
+"0x1.8a289ff0db46ep-5",
+"0x1.3a2c47cdd22d9p-4",
+"0x1.a94cf43efefa5p-57",
+"0x1.0000000000000p+2"
+],
+[
+"-0x1.a5ad893e7c310p-7",
+"0x1.17596719f20f1p-7",
+"-0x1.e4989d6d141edp-6",
+"0x1.f758a174bf6e8p-9",
+"0x1.0ca34ed17476bp-3",
+"0x1.0000000000000p+2"
+],
+[
+"0x1.afb3d7aa2e1aap-7",
+"0x1.413ebf2611a2dp-7",
+"-0x1.8bda4742030ccp-8",
+"0x1.095534bd576eep-5",
+"0x1.6e975cef1c478p-3",
+"0x1.0000000000000p+2"
+],
+[
+"-0x1.c38e163f3d5fcp-8",
+"0x1.3397d66df8422p-7",
+"-0x1.9e53108909edcp-6",
+"0x1.79180ad2d67bcp-7",
+"0x1.da0d11e078038p-2",
+"0x1.0000000000000p+2"
+],
+[
+"-0x1.1293ff5cb5fc5p-6",
+"0x1.35cc8e6374c13p-7",
+"-0x1.21167a2a82b2cp-5",
+"0x1.d04f59b996cf0p-10",
+"0x1.387d812cf8628p-4",
+"0x1.0000000000000p+2"
+],
+[
+"0x1.2be8e2df88be8p-6",
+"0x1.14adc55f11d68p-7",
+"0x1.cc4fc73f71ea0p-10",
+"0x1.1d8664a58d2f3p-5",
+"0x1.ee35ffe4754a1p-6",
+"0x1.0000000000000p+2"
+],
+[
+"0x1.bc980f097a5a1p-5",
+"0x1.453aced038439p-8",
+"0x1.6cea06902672ap-5",
+"0x1.06230bc16720cp-4",
+"0x1.ead90a8656b96p-91",
+"0x1.4000000000000p+2"
+],
+[
+"-0x1.2690ff8b81b28p-9",
+"0x1.734d7bf869a4ap-8",
+"-0x1.b582f3d2985e1p-7",
+"0x1.223a740cd784dp-7",
+"0x1.621b2fd526348p-1",
+"0x1.4000000000000p+2"
+],
+[
+"-0x1.3ab6638bb3c09p-8",
+"0x1.ab271e46f7901p-8",
+"-0x1.1ffaa91bed5f2p-6",
+"0x1.053eeeac26fdcp-7",
+"0x1.d85577cd94d18p-2",
+"0x1.4000000000000p+2"
+],
+[
+"0x1.d64ec1dd5ef30p-8",
+"0x1.a2f44312f4652p-8",
+"-0x1.5ed3d04252432p-8",
+"0x1.42dc54ff440a4p-6",
+"0x1.0be58c3bf2b3ap-2",
+"0x1.4000000000000p+2"
+],
+[
+"0x1.21053c5cb4366p-8",
+"0x1.a3dc944821bfdp-8",
+"-0x1.0af2558dad729p-7",
+"0x1.15fbc8f530d48p-6",
+"0x1.f702359abc11ap-2",
+"0x1.4000000000000p+2"
+],
+[
+"-0x1.7f37c845ab76bp-9",
+"0x1.788f1f8c21554p-8",
+"-0x1.d0d359b4e08cdp-7",
+"0x1.113775920ad17p-7",
+"0x1.38c30feb023bep-1",
+"0x1.4000000000000p+2"
+]
+],
+"labels": [
+[
+"blip_projection[A0:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"intercept",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A0:1.0:x001]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"x001",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A0:1.0:x002]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"x002",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A0:1.0:x003]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"x003",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A0:1.0:x004]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"x004",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A0:1.0:x005]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"x005",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A1:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"intercept",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A1:1.0:x001]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"x001",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A1:1.0:x002]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"x002",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A1:1.0:x003]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"x003",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A1:1.0:x004]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"x004",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A1:1.0:x005]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"x005",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A2:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"intercept",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A2:1.0:x001]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"x001",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A2:1.0:x002]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"x002",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A2:1.0:x003]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"x003",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A2:1.0:x004]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"x004",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A2:1.0:x005]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"x005",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A3:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"intercept",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A3:1.0:x001]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"x001",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A3:1.0:x002]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"x002",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A3:1.0:x003]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"x003",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A3:1.0:x004]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"x004",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A3:1.0:x005]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"x005",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A4:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"intercept",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A4:1.0:x001]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"x001",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A4:1.0:x002]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"x002",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A4:1.0:x003]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"x003",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A4:1.0:x004]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"x004",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A4:1.0:x005]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"x005",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+]
+]
+},
+"snmm {\"censoring\": false} {} 40000x12": {
+"sha256": "1db9a3e8efab2eb6ce03c32486b8f8f4cd0edb4b62245b4714f0289d2c10e21d",
+"columns": [
+"psi",
+"std_err",
+"ci_lower",
+"ci_upper",
+"p_value"
+],
+"values": [
+[
+"0x1.f7dd4a98bc873p-6",
+"0x1.4144b958378f5p-8",
+"0x1.5a721dfdb1c5ap-6",
+"0x1.4aa43b99e3a46p-5",
+"0x1.844e3d554967bp-32"
+],
+[
+"0x1.8090a7dedc222p-5",
+"0x1.3fa49edca8a50p-8",
+"0x1.32410318af1edp-5",
+"0x1.cee04ca509257p-5",
+"0x1.7b8bd847448d4p-71"
+],
+[
+"0x1.3d9e0547d0deep-5",
+"0x1.40885b0ac8aabp-8",
+"0x1.de2d2a730f65ap-6",
+"0x1.8c2575561a0afp-5",
+"0x1.42ed576131b85p-49"
+],
+[
+"0x1.cc08abb2903cfp-5",
+"0x1.40c11b0a2db60p-8",
+"0x1.7d73545902641p-5",
+"0x1.0d4f01860f0aep-4",
+"0x1.21db76f154303p-99"
+],
+[
+"0x1.bcf83f333e313p-5",
+"0x1.450891ecc64c3p-8",
+"0x1.6d56859604640p-5",
+"0x1.064cfc683bff3p-4",
+"0x1.9c16b0a447fbbp-91"
+],
+[
+"0x1.642d6094d18bcp-2",
+"0x1.87e5ed3a657bdp-8",
+"0x1.582cf3c4f40fep-2",
+"0x1.702dcd64af07ap-2",
+"0x0.0p+0"
+],
+[
+"0x1.2648941ff6610p-1",
+"0x1.874c4e5807482p-8",
+"0x1.204ab7e69555cp-1",
+"0x1.2c467059576c4p-1",
+"0x0.0p+0"
+],
+[
+"0x1.642d6094d18bcp-2",
+"0x1.87e5ed3a657bdp-8",
+"0x1.582cf3c4f40fep-2",
+"0x1.702dcd64af07ap-2",
+"0x0.0p+0"
+],
+[
+"0x1.d0c78f56366c8p-3",
+"0x1.63d01603fbfcdp-7",
+"0x1.a5317972fa358p-3",
+"0x1.fc5da53972a38p-3",
+"0x1.2510182682635p-320"
+]
+],
+"labels": [
+[
+"blip[A0:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A1:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A2:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A3:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A4:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"ey_reference",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"level",
+"identity",
+"reference",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"ey_regimen[always]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"level",
+"identity",
+"level",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"ey_regimen[never]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"level",
+"identity",
+"level",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"ate_regimen[always vs never]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"contrast",
+"valid under the linear structural nested mean model with the declared blip features"
+]
+]
+},
+"snmm {\"censoring\": false} {\"features\": 5} 40000x12": {
+"sha256": "273e11efc4f3f7f8e4742043b66811f2efa5260b3d1d512f09c2802b54b870e7",
+"columns": [
+"psi",
+"std_err",
+"ci_lower",
+"ci_upper",
+"p_value"
+],
+"values": [
+[
+"0x1.fb7f935977d40p-6",
+"0x1.4125ee8d08530p-8",
+"0x1.5e237d3de58f6p-6",
+"0x1.4c6dd4ba850c5p-5",
+"0x1.1da557a5bc4e0p-32"
+],
+[
+"0x1.d46d0ef331ae6p-10",
+"0x1.6b796b93522efp-8",
+"-0x1.29a51fb827a3dp-7",
+"0x1.9ec06374f40f7p-7",
+"0x1.7e9f9a96fecd3p-1"
+],
+[
+"0x1.ec2ad448310bcp-8",
+"0x1.a484708cce00fp-8",
+"-0x1.4c081348fbd74p-8",
+"0x1.49176ef6577bbp-6",
+"0x1.ef4cef94ad500p-3"
+],
+[
+"-0x1.bfb210681a319p-8",
+"0x1.9e00ac533eb95p-8",
+"-0x1.3ac80d351b379p-6",
+"0x1.6bbc1404387b1p-8",
+"0x1.1e3c395aa68e2p-2"
+],
+[
+"-0x1.9c97a84054e28p-9",
+"0x1.9fdc43ffe8727p-8",
+"-0x1.feaf0eb90fbabp-7",
+"0x1.30633a98e5497p-7",
+"0x1.3d5c40e5f3052p-1"
+],
+[
+"0x1.779a51090a1d2p-9",
+"0x1.74788b702f47cp-8",
+"-0x1.0f1d3293d154ep-7",
+"0x1.caea5b1856636p-7",
+"0x1.3a6da7c77b298p-1"
+],
+[
+"0x1.80ff0144bcaafp-5",
+"0x1.3f88de9b739e8p-8",
+"0x1.32b629013ab24p-5",
+"0x1.cf47d9883ea3ap-5",
+"0x1.4b029ea8f4f66p-71"
+],
+[
+"0x1.cb167b48debb9p-8",
+"0x1.6b4a1d883f99dp-8",
+"-0x1.f9e4a1492e106p-9",
+"0x1.24c7d1cd951fdp-6",
+"0x1.a694fbc59bf34p-3"
+],
+[
+"-0x1.720c7f6187347p-9",
+"0x1.a2d300ad8b163p-8",
+"-0x1.f6f3d0f3c6b56p-7",
+"0x1.3ded9143031b2p-7",
+"0x1.513b374b29eb8p-1"
+],
+[
+"0x1.62db41817d885p-10",
+"0x1.9c690874a39b8p-8",
+"-0x1.67cc2f267fee1p-7",
+"0x1.c082ff86df503p-7",
+"0x1.a8cbe31c9913ep-1"
+],
+[
+"0x1.13f338073d168p-9",
+"0x1.9d16933b9fdc4p-8",
+"-0x1.4fd4dac5f49ccp-7",
+"0x1.d9ce76c993280p-7",
+"0x1.7a0c070d2cd8ap-1"
+],
+[
+"-0x1.9e790a67c6523p-8",
+"0x1.7168b21f24be0p-8",
+"-0x1.1ca011d234277p-6",
+"0x1.358e327943f95p-8",
+"0x1.0c26e3765207ap-2"
+],
+[
+"0x1.3d106764796abp-5",
+"0x1.407852613d265p-8",
+"0x1.dd19c9ebc0b46p-6",
+"0x1.8b93e9d3127b3p-5",
+"0x1.64656a5210f0bp-49"
+],
+[
+"0x1.b192c0ac6f91fp-10",
+"0x1.6d1f372633fa2p-8",
+"-0x1.2f9dc38aae312p-7",
+"0x1.9c0273b5ca15ap-7",
+"0x1.887b6d44fc61ep-1"
+],
+[
+"-0x1.25aeca4e0fd1cp-7",
+"0x1.a48c51b61e7adp-8",
+"-0x1.60e7fb6f66342p-6",
+"0x1.d9c9890ab312cp-9",
+"0x1.4cd40cd760754p-3"
+],
+[
+"-0x1.77693e5ec3f35p-10",
+"0x1.9de190d85f789p-8",
+"-0x1.c485bdf0dd2e4p-7",
+"0x1.66ab6e592c316p-7",
+"0x1.a426c5c8dacc9p-1"
+],
+[
+"0x1.842c050e21754p-9",
+"0x1.9db8bb3cce4dcp-8",
+"-0x1.3465908894b10p-7",
+"0x1.f67b930fa56bap-7",
+"0x1.4728b0b07df3ap-1"
+],
+[
+"-0x1.bab47c83532c1p-9",
+"0x1.7272e6f2f31f0p-8",
+"-0x1.d9b59e30ff290p-7",
+"0x1.f8b6bfdeab260p-8",
+"0x1.19ae26acae334p-1"
+],
+[
+"0x1.cbcef6ef8941dp-5",
+"0x1.40af291db4509p-8",
+"0x1.7d3e051395727p-5",
+"0x1.0d2ff465be88ap-4",
+"0x1.2c7c0018e1a7cp-99"
+],
+[
+"-0x1.e0984a3181e7dp-8",
+"0x1.6c989b293ee0ap-8",
+"-0x1.2acc2b4703dd0p-6",
+"0x1.d40031721748ap-9",
+"0x1.7fe66188bcdccp-3"
+],
+[
+"0x1.186de000f493ep-7",
+"0x1.a326ef1f73bbep-8",
+"-0x1.04aa22dd6508ep-8",
+"0x1.599868b84dd62p-6",
+"0x1.726c69f6a4780p-3"
+],
+[
+"-0x1.03e0d430c02aap-12",
+"0x1.9c30df6183a21p-8",
+"-0x1.9c0f94b1fc2ecp-7",
+"0x1.8bd1876ef02c2p-7",
+"0x1.efe813a3afe7dp-1"
+],
+[
+"-0x1.8c4c57421ca97p-8",
+"0x1.9d843f729c52ap-8",
+"-0x1.2db1a74c1413cp-6",
+"0x1.9e2deeac16fc3p-8",
+"0x1.59fd670de9bfep-2"
+],
+[
+"0x1.b65b32a3120b0p-7",
+"0x1.73f6ade8b8033p-8",
+"0x1.275abf485a680p-9",
+"0x1.916fdaba06be0p-6",
+"0x1.2ddbe33e37395p-6"
+],
+[
+"0x1.bd42f2d325890p-5",
+"0x1.450615182804dp-8",
+"0x1.6da1d53b32c85p-5",
+"0x1.067208358c24ep-4",
+"0x1.7b491362268dap-91"
+],
+[
+"-0x1.2afc0b7ba8373p-9",
+"0x1.729c0557d4dbdp-8",
+"-0x1.b5efcd9c4c26dp-7",
+"0x1.2071c7de780b3p-7",
+"0x1.5f941fa640f07p-1"
+],
+[
+"-0x1.327e6eeff2944p-8",
+"0x1.aa0a74366b349p-8",
+"-0x1.1d6130524b3c0p-6",
+"0x1.0843f1b4a3e3bp-7",
+"0x1.e338459dbbf2ap-2"
+],
+[
+"0x1.de8423f7d537ap-8",
+"0x1.a352df43b26bcp-8",
+"-0x1.5757dcdb48fccp-8",
+"0x1.45180932bcdb0p-6",
+"0x1.03e4d66eb46d2p-2"
+],
+[
+"0x1.1d8f4cbe8a0a2p-8",
+"0x1.a3e2cb405a4bfp-8",
+"-0x1.0cb3647be1ccep-7",
+"0x1.1521589d35eb8p-6",
+"0x1.fc5ce7511f794p-2"
+],
+[
+"-0x1.6ebe52c78550fp-9",
+"0x1.78a879c909a87p-8",
+"-0x1.cccdd4a64f352p-7",
+"0x1.156eab428c8cap-7",
+"0x1.40b3eb69bad0cp-1"
+],
+[
+"0x1.64224ce232e8ap-2",
+"0x1.8b1e99949d2f9p-8",
+"0x1.58089ec08b6a1p-2",
+"0x1.703bfb03da673p-2",
+"0x0.0p+0"
+],
+[
+"0x1.2660582775976p-1",
+"0x1.895611ddf53bfp-8",
+"0x1.205a7ea754abep-1",
+"0x1.2c6631a79682ep-1",
+"0x0.0p+0"
+],
+[
+"0x1.64224ce232e8ap-2",
+"0x1.8b1e99949d2f9p-8",
+"0x1.58089ec08b6a1p-2",
+"0x1.703bfb03da673p-2",
+"0x0.0p+0"
+],
+[
+"0x1.d13cc6d9708c4p-3",
+"0x1.63d6810b70634p-7",
+"0x1.a5a5e7b1c20d7p-3",
+"0x1.fcd3a6011f0b1p-3",
+"0x1.88a70b34f1ee9p-321"
+]
+],
+"labels": [
+[
+"blip[A0:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A0:1.0:x001]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A0:1.0:x002]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A0:1.0:x003]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A0:1.0:x004]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A0:1.0:x005]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A1:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A1:1.0:x001]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A1:1.0:x002]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A1:1.0:x003]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A1:1.0:x004]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A1:1.0:x005]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A2:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A2:1.0:x001]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A2:1.0:x002]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A2:1.0:x003]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A2:1.0:x004]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A2:1.0:x005]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A3:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A3:1.0:x001]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A3:1.0:x002]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A3:1.0:x003]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A3:1.0:x004]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A3:1.0:x005]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A4:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A4:1.0:x001]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A4:1.0:x002]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A4:1.0:x003]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A4:1.0:x004]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A4:1.0:x005]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"ey_reference",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"level",
+"identity",
+"reference",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"ey_regimen[always]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"level",
+"identity",
+"level",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"ey_regimen[never]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"level",
+"identity",
+"level",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"ate_regimen[always vs never]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"contrast",
+"valid under the linear structural nested mean model with the declared blip features"
+]
+]
+},
+"learned {\"nodes\": 2} {} 40000x12": {
+"sha256": "c705c4fbc717ed221e692ccc29518caeae90def8f60955aace4b59814f26cb6a",
+"columns": [
+"psi",
+"std_err",
+"ci_lower",
+"ci_upper",
+"p_value"
+],
+"values": [
+[
+"0x1.da6d63da6ced3p-2",
+"0x1.7f721d35f43bap-8",
+"0x1.ceb4d701765edp-2",
+"0x1.e6301c540f6bbp-2",
+"0x0.0p+0"
+]
+],
+"labels": [
+[
+"ey_regimen[learned regimen]",
+"supported",
+"The interval targets the stacked value of the fit's own learned rule pairs, sum_v (n_v / n) Psi_{d_nv}(P_0), not the value of the optimal pair.;The study measures one law at n = 2,000 with ten folds, two binary treatment nodes, censoring at each node and an end-of-study binary outcome. Neither n nor the fold count is in the key, so another n, another fold count or another law reads supported and rests on the theory alone.;The treatment and censoring models are correct main-terms logistic models in every cell, and coverage rests on them: the curve omits the treatment mechanism's term and is conservative when they are correct. The node-2 learner is a correct model of each stratum in the Q-learning that learns the rules. The estimator's own outcome regressions pool the followers' strata with no treatment column, so the logistic and the cubic node-1 learner are approximations there. A misspecified treatment or censoring model is not measured.;The primary cell reads coverage 0.954 and SE ratio 1.017 (1,200 draws). The calibration positive reads SE ratio 0.979 (99% interval 0.960 to 0.998) and coverage 0.939 (9,200 draws), and its controls read SE ratios 0.783 and 0.702.;A misspecified node-1 learner on (W1^2, W2), with g correct, claims coverage only: coverage 0.940 over 2,400 draws, against a control at 0.865.;Targeting removes the plug-in's bias for that misspecified node-1 learner (a limit bias, untargeted bias 0.060) and for the declared learners (a finite-sample bias at n = 2,000 whose limit is about 0, untargeted bias 0.016).;A learner whose limit rule has no margin gives a non-regular target, and its interval under-covers; no cell measures that regime. The fold-locality control (rules learned on the rows that evaluate them) reads bias 0.090, so the instrument resolves in-sample rule learning.;A continuous outcome with q_bounds=, declared node bounds, ratio_trim=, an uncensored panel and a known mechanism are keyed apart and read experimental; a stopping rule is keyed apart and reads experimental. More than two nodes are keyed apart (G47.three_node at three); repeats above 1, n_folds=1, weights and clusters refuse. No comparator: no maintained package fits a learned two-node regimen by cross-validated TMLE.",
+"level",
+"range_logit"
+]
+]
+},
+"learned {\"nodes\": 3} {} 40000x12": {
+"sha256": "30140fe30310939f2593597a73edeea3796b2f305d44308868571cc349a2a47f",
+"columns": [
+"psi",
+"std_err",
+"ci_lower",
+"ci_upper",
+"p_value"
+],
+"values": [
+[
+"0x1.f58d0d29a0871p-2",
+"0x1.241a3844c754bp-7",
+"0x1.e3ae18d2cc2d0p-2",
+"0x1.03b9449083b35p-1",
+"0x0.0p+0"
+]
+],
+"labels": [
+[
+"ey_regimen[learned regimen]",
+"supported",
+"The interval targets the stacked value of the fit's own learned rule sequences, sum_v (n_v / n) Psi_{d_nv}(P_0), not the value of the optimal sequence.;The study measures one law at n = 3,200 with ten folds, three binary treatment nodes, censoring at each node and an end-of-study binary outcome. Neither n nor the fold count is in the key, so another n, another fold count or another three-node law reads supported and rests on the theory alone. Four or more nodes match no row and read experimental.;In the parent study's cells the treatment and censoring models are correct main-terms logistic models, and coverage rests on them: the curve omits the treatment mechanism's term and is conservative when they are correct. A misspecified treatment or censoring model is not measured. The rules were learned with a cubic basis at nodes 1 and 2 and a logistic regression at node 3; these are the learners the pass was measured with, not a claim about any other learner.;The adaptive study fits every nuisance with a sieve whose basis grows with the fitting rows: a logistic sieve (splines in W1, binary main terms and pairwise products) for the node-3 regression and the treatment and censoring models, a ridge sieve (splines in W1 crossed with the binary products) at nodes 1 and 2. The logistic sieve's class contains the law's treatment and censoring mechanisms, so its error is near-parametric with a larger constant: the median log error of the cumulative treatment-and-censoring weight is 0.040, 0.089 and 0.142 at nodes 1 to 3, against 0.024, 0.052 and 0.077 for the correct parametric models. The estimator's own outcome regressions are approximations there, since their targets jump where the fold rules switch. Its calibration positive reads SE ratio 0.966 (99% interval 0.947 to 0.986) and coverage 0.946 (8,400 draws); the reported interval holds the truth above it on 3.3% of draws and below it on 2.1%, and the identity-scale Wald interval would cover 0.940 (2.1% above, 3.9% below). Its primary cell reads coverage 0.953 and SE ratio 1.026 (1,200 draws), and the calibration controls read SE ratios 0.773 and 0.734. These are the learners the pass was measured with: the interval is not shown calibrated for adaptive learners in general, and a treatment or censoring learner that is not a likelihood sieve over a class holding the truth (a forest or a booster) was not measured.;The primary cell reads coverage 0.943 and SE ratio 0.997 (1,200 draws). The calibration positive reads SE ratio 1.000 (99% interval 0.978 to 1.022) and coverage 0.954 (7,200 draws), and its controls read SE ratios 0.800 and 0.734.;Every fit raises SparseInfluenceWarning (Kish size about 25 to 60 at n = 3,200; influence-curve kurtosis about 90 and skewness about -8). The validated interval is the reported range-logit one; an identity-scale or one-sided use of the SE is not covered. The calibration positive misses below on 2.6% and above on 2.0% of draws; the identity-scale Wald interval would miss on 1.4% and 4.0%. The SE x 0.80 controls read the symmetric Wald interval.;A misspecified pseudo-outcome learner on (W1^2, W2) at nodes 1 and 2, with g correct, claims coverage only: coverage 0.943 over 4,800 draws, against a control at 0.871.;Targeting removes the plug-in's bias for that misspecified learner (a limit bias, untargeted bias 0.114) and for the declared learners (a finite-sample bias at n = 3,200, untargeted bias 0.017).;A learner whose limit rule has no margin gives a non-regular target, and its interval under-covers; no cell measures that regime. The fold-locality control (rules learned on the rows that evaluate them) reads bias 0.120, so the instrument resolves in-sample rule learning.;The compositions keyed apart at two nodes are keyed apart here too and read experimental or refuse alike. No comparator: no maintained package fits a learned multi-node regimen by cross-validated TMLE.",
+"level",
+"range_logit"
+]
+]
+},
+"separable {\"family\": \"discrete_survival\"} {\"intervals\": 20} 40000x12": {
+"sha256": "6c9678dfbf2e20aee3ec973a3d3dfd3b1487027b942d5cd20430f82c81914d2b",
+"columns": [
+"psi",
+"std_err",
+"ci_lower",
+"ci_upper",
+"p_value",
+"time"
+],
+"values": [
+[
+"0x1.422bab98fc030p-6",
+"0x1.5d2453fd3fc85p-10",
+"0x1.178bd1b1bccb6p-6",
+"0x1.6d1c3bc0ea783p-6",
+"0x1.203af9ee75616p-50",
+"0x1.4000000000000p+4"
+],
+[
+"-0x1.4ba6f4366af4cp-4",
+"0x1.3039ecee969d6p-8",
+"-0x1.70e40d62bab32p-4",
+"-0x1.265b878badb25p-4",
+"0x1.203af9ee75616p-50",
+"0x1.4000000000000p+4"
+]
+],
+"labels": [
+[
+"ate_regimen[split vs arm0, d @ t=20]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G49.cross_fitted (separable-effects), differing on treatment.",
+"",
+"difference",
+"mover"
+],
+[
+"ate_regimen[split vs arm0, y @ t=20]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G49.cross_fitted (separable-effects), differing on treatment.",
+"",
+"difference",
+"mover"
+]
+]
+},
+"blip {\"censoring\": false} {} 20000x100": {
+"sha256": "7bb2b97016dbeaae419b3e199818576def1b2b77342336bdc01b24e544c16ec1",
+"columns": [
+"psi",
+"std_err",
+"ci_lower",
+"ci_upper",
+"p_value",
+"node"
+],
+"values": [
+[
+"0x1.c66023bfa9d67p-6",
+"0x1.56cea082a1669p-5",
+"-0x1.bcb3adacca73ap-5",
+"0x1.c189e8b63a251p-4",
+"0x1.03d7b1a623926p-1",
+"0x1.0000000000000p+0"
+],
+[
+"0x1.a54643eff05e0p-5",
+"0x1.c472f7339e338p-6",
+"-0x1.61e133d8fb5e0p-9",
+"0x1.b0554d8eb838fp-4",
+"0x1.004f1c34d9aaap-4",
+"0x1.0000000000000p+1"
+],
+[
+"0x1.9cab412b0d159p-5",
+"0x1.15b074dbe69ecp-6",
+"0x1.1913b1d864a70p-6",
+"0x1.566654b4f3ebdp-4",
+"0x1.83978f46b46aep-9",
+"0x1.8000000000000p+1"
+],
+[
+"0x1.d681cf11e3589p-5",
+"0x1.56b4ba1e47ad7p-7",
+"0x1.2e959003d2394p-5",
+"0x1.3f37070ffa3bfp-4",
+"0x1.560201946518ep-25",
+"0x1.0000000000000p+2"
+],
+[
+"0x1.090dfbfaa4d96p-4",
+"0x1.cbc9bbf9de3c8p-8",
+"0x1.a17697f59225ap-5",
+"0x1.4160abfa809ffp-4",
+"0x1.0f7c0df3ca05fp-65",
+"0x1.4000000000000p+2"
+]
+],
+"labels": [
+[
+"blip_projection[A0:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"intercept",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A1:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"intercept",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A2:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"intercept",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A3:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"intercept",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A4:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"intercept",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+]
+]
+},
+"blip {\"censoring\": true} {} 20000x100": {
+"sha256": "2feb9688e5060c4c012e96df4730ef9107c4da767ff6074db0f815378e590ff3",
+"columns": [
+"psi",
+"std_err",
+"ci_lower",
+"ci_upper",
+"p_value",
+"node"
+],
+"values": [
+[
+"0x1.b9d566c05c42bp-5",
+"0x1.61d33d1544120p-5",
+"-0x1.f74d49bfd2feap-6",
+"0x1.1bd45c9828813p-3",
+"0x1.b1b06b4c8fd20p-3",
+"0x1.0000000000000p+0"
+],
+[
+"0x1.28edc4bfc002dp-5",
+"0x1.d5079f4382965p-6",
+"-0x1.456c849044748p-6",
+"0x1.7a48e5e3d11ffp-4",
+"0x1.a4c9aed42c0d0p-3",
+"0x1.0000000000000p+1"
+],
+[
+"0x1.4981b39986c31p-4",
+"0x1.1f24660bf9d88p-6",
+"0x1.799e7f06972d3p-5",
+"0x1.d63427afc1ef8p-4",
+"0x1.293d3cecd99b8p-18",
+"0x1.8000000000000p+1"
+],
+[
+"0x1.70c3142ffb718p-5",
+"0x1.658b2d6dceba5p-7",
+"0x1.83234088032a4p-6",
+"0x1.0ffa440dfaa6fp-4",
+"0x1.36503b4f2c558p-15",
+"0x1.0000000000000p+2"
+],
+[
+"0x1.e49582e2aa4cdp-5",
+"0x1.e2cdbd072661dp-8",
+"0x1.6e4c9f2de732bp-5",
+"0x1.2d6f334bb6b38p-4",
+"0x1.1a179a053aa3cp-50",
+"0x1.4000000000000p+2"
+]
+],
+"labels": [
+[
+"blip_projection[A0:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.two_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes and pre_node_censoring=True).",
+"",
+"difference",
+"identity",
+"1.0",
+"intercept",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A1:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.two_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes and pre_node_censoring=True).",
+"",
+"difference",
+"identity",
+"1.0",
+"intercept",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A2:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.two_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes and pre_node_censoring=True).",
+"",
+"difference",
+"identity",
+"1.0",
+"intercept",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A3:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.two_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes and pre_node_censoring=True).",
+"",
+"difference",
+"identity",
+"1.0",
+"intercept",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A4:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.two_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes and pre_node_censoring=True).",
+"",
+"difference",
+"identity",
+"1.0",
+"intercept",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+]
+]
+},
+"blip {\"censoring\": false} {\"features\": 5} 20000x100": {
+"sha256": "dd27d23dccf8c61fa6c897a14b0260b03853cf3a27ba389c447f982285f2b849",
+"columns": [
+"psi",
+"std_err",
+"ci_lower",
+"ci_upper",
+"p_value",
+"node"
+],
+"values": [
+[
+"0x1.c63ba784b5065p-6",
+"0x1.560565fae81adp-5",
+"-0x1.bb3b852a92752p-5",
+"0x1.c0bb9657a3bdbp-4",
+"0x1.03695a79ae8fbp-1",
+"0x1.0000000000000p+0"
+],
+[
+"-0x1.d4229382a13dbp-5",
+"0x1.93d450ce608f3p-5",
+"-0x1.3ae81161ce20fp-3",
+"0x1.435b1e81f6085p-5",
+"0x1.f88ac7e3c98a4p-3",
+"0x1.0000000000000p+0"
+],
+[
+"0x1.54388eef8fa48p-5",
+"0x1.e2140c96717dap-5",
+"-0x1.2e514e8047059p-4",
+"0x1.4144eeb7eb550p-3",
+"0x1.ebe12c80bfa5cp-2",
+"0x1.0000000000000p+0"
+],
+[
+"-0x1.1f21346a5affbp-9",
+"0x1.b0c3123f1291bp-5",
+"-0x1.b1125f5a76becp-4",
+"0x1.9f204c13d10ecp-4",
+"0x1.ef108bd3580e1p-1",
+"0x1.0000000000000p+0"
+],
+[
+"0x1.5aec275b97965p-6",
+"0x1.b1eb6aee15366p-5",
+"-0x1.5280b5e65675ep-4",
+"0x1.fff6c99422410p-4",
+"0x1.60f0d763c5e94p-1",
+"0x1.0000000000000p+0"
+],
+[
+"-0x1.3292f2f7f17bfp-5",
+"0x1.76f36ec7a9eb1p-5",
+"-0x1.045db70de5758p-3",
+"0x1.ac50f647b2de3p-5",
+"0x1.a77d56631f630p-2",
+"0x1.0000000000000p+0"
+],
+[
+"0x1.a9399d4ad895bp-5",
+"0x1.c1b6ff816c7fbp-6",
+"-0x1.ef98a80072280p-10",
+"0x1.b0f7ffeada5e5p-4",
+"0x1.e027a9a97f8a3p-5",
+"0x1.0000000000000p+1"
+],
+[
+"0x1.9a99663e71b50p-6",
+"0x1.1137997b45b9cp-5",
+"-0x1.4a323c813b41cp-5",
+"0x1.7265d15fd67b6p-4",
+"0x1.cf42a604f96c6p-2",
+"0x1.0000000000000p+1"
+],
+[
+"0x1.f6524d99bb44cp-7",
+"0x1.5ce0686a3b3eep-5",
+"-0x1.171a437552774p-4",
+"0x1.94aed6dbc1488p-4",
+"0x1.7011007a75340p-1",
+"0x1.0000000000000p+1"
+],
+[
+"-0x1.0d8fcdd0ba0adp-5",
+"0x1.18b324ead3f92p-5",
+"-0x1.99dc91bccbbc8p-4",
+"0x1.189987d823635p-5",
+"0x1.58fabbd1b92a8p-2",
+"0x1.0000000000000p+1"
+],
+[
+"0x1.f30c86431252dp-7",
+"0x1.1b8e144146408p-5",
+"-0x1.aefecf41bd583p-5",
+"0x1.54428931a340dp-4",
+"0x1.51e3ef6ce6a29p-1",
+"0x1.0000000000000p+1"
+],
+[
+"-0x1.936634c8a9aeep-10",
+"0x1.f8927d4f66ebep-6",
+"-0x1.fb13f29489d7ap-5",
+"0x1.e1dd8f47ff3ccp-5",
+"0x1.eb9881b10986ep-1",
+"0x1.0000000000000p+1"
+],
+[
+"0x1.a5a0ad0150392p-5",
+"0x1.1496d205fa7eap-6",
+"0x1.2d2688a3eff3cp-6",
+"0x1.5a570ad8543c3p-4",
+"0x1.2d2ec83c912f0p-9",
+"0x1.8000000000000p+1"
+],
+[
+"0x1.0e69209fc373dp-9",
+"0x1.515a8663dc9e2p-6",
+"-0x1.39b32618076a6p-5",
+"0x1.5b804a2bffd8ep-5",
+"0x1.d72305cc45380p-1",
+"0x1.8000000000000p+1"
+],
+[
+"0x1.65c325c4ac9ccp-6",
+"0x1.a4b6a445a49ecp-6",
+"-0x1.d2d226b60d490p-6",
+"0x1.27961c8fd9a0ap-4",
+"0x1.949a1caf47896p-2",
+"0x1.8000000000000p+1"
+],
+[
+"0x1.079a69e6760dep-8",
+"0x1.6170bcac408dap-6",
+"-0x1.396a30f2950ecp-5",
+"0x1.7b50cb6c32924p-5",
+"0x1.b444da8de7b25p-1",
+"0x1.8000000000000p+1"
+],
+[
+"-0x1.6b33679405277p-5",
+"0x1.63a0c844d71e9p-6",
+"-0x1.63daddac3e420p-4",
+"-0x1.d62279f1b95a0p-10",
+"0x1.50a2c5602a846p-5",
+"0x1.8000000000000p+1"
+],
+[
+"0x1.f17358a225467p-6",
+"0x1.3b8a38a399d0bp-6",
+"-0x1.e3fc3b8cb2d64p-8",
+"0x1.16f97009ddd0ap-4",
+"0x1.d6ab14b47da67p-4",
+"0x1.8000000000000p+1"
+],
+[
+"0x1.d6d3986eb78e4p-5",
+"0x1.5680efb034836p-7",
+"0x1.2f00b9e38bd87p-5",
+"0x1.3f533b7cf1a20p-4",
+"0x1.48c0f79e0c46bp-25",
+"0x1.0000000000000p+2"
+],
+[
+"-0x1.5dd52ecc19c3ep-8",
+"0x1.8e9ec1fa201c4p-7",
+"-0x1.de1947d7eb1cep-6",
+"0x1.2f2eb071de3aep-6",
+"0x1.5254c877f59ecp-1",
+"0x1.0000000000000p+2"
+],
+[
+"0x1.185d54d48495bp-6",
+"0x1.d888038116cbap-7",
+"-0x1.6d6a49916cd68p-7",
+"0x1.73b7e738dfcb5p-5",
+"0x1.e207779aedf04p-3",
+"0x1.0000000000000p+2"
+],
+[
+"-0x1.d8c31cde3fdaep-6",
+"0x1.bacff45f0c167p-7",
+"-0x1.c55ae9d7aeb28p-5",
+"-0x1.3683306912868p-9",
+"0x1.0c3267c4e554cp-5",
+"0x1.0000000000000p+2"
+],
+[
+"0x1.11782fc96958fp-8",
+"0x1.be520a8d44b53p-7",
+"-0x1.7104c6b4fa6a3p-6",
+"0x1.f9c0de99af16bp-6",
+"0x1.84c6f9b1af4b6p-1",
+"0x1.0000000000000p+2"
+],
+[
+"0x1.baff5ed9c0092p-7",
+"0x1.8b73a68e75724p-7",
+"-0x1.4c12dbcfcb13ep-7",
+"0x1.30846660d2c98p-5",
+"0x1.0ceaf900506bep-2",
+"0x1.0000000000000p+2"
+],
+[
+"0x1.08f6591f9bc6ep-4",
+"0x1.cbb1b5c5c908ap-8",
+"0x1.a14d35052c16ep-5",
+"0x1.414617bca1825p-4",
+"0x1.12e026def2f15p-65",
+"0x1.4000000000000p+2"
+],
+[
+"0x1.e0eb805f713d6p-9",
+"0x1.05ea686991fa2p-7",
+"-0x1.891d825a6755cp-7",
+"0x1.3cc9a1450ffa4p-6",
+"0x1.4adb5c6274a20p-1",
+"0x1.4000000000000p+2"
+],
+[
+"0x1.b064b6ddd21d8p-8",
+"0x1.2c6a7d0d71800p-7",
+"-0x1.749b9727b5250p-7",
+"0x1.92802702c3a14p-6",
+"0x1.e30eae676639ep-2",
+"0x1.4000000000000p+2"
+],
+[
+"-0x1.0b31c3e350d75p-6",
+"0x1.29ada2b4da5f2p-7",
+"-0x1.1774f5378a5eep-5",
+"0x1.88662a8730f10p-10",
+"0x1.2977549e32ce4p-4",
+"0x1.4000000000000p+2"
+],
+[
+"0x1.6d5f391c97560p-7",
+"0x1.2a97d378c4764p-7",
+"-0x1.b7b82a7b6113cp-8",
+"0x1.db4d43bb6f9afp-6",
+"0x1.c4c8cc3483874p-3",
+"0x1.4000000000000p+2"
+],
+[
+"0x1.fcec54c585687p-13",
+"0x1.0933a83b84e21p-7",
+"-0x1.ffd5829ce8c66p-7",
+"0x1.07de72a18a78dp-6",
+"0x1.f3c0b0363130ap-1",
+"0x1.4000000000000p+2"
+]
+],
+"labels": [
+[
+"blip_projection[A0:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"intercept",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A0:1.0:x001]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"x001",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A0:1.0:x002]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"x002",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A0:1.0:x003]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"x003",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A0:1.0:x004]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"x004",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A0:1.0:x005]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"x005",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A1:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"intercept",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A1:1.0:x001]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"x001",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A1:1.0:x002]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"x002",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A1:1.0:x003]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"x003",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A1:1.0:x004]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"x004",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A1:1.0:x005]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"x005",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A2:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"intercept",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A2:1.0:x001]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"x001",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A2:1.0:x002]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"x002",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A2:1.0:x003]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"x003",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A2:1.0:x004]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"x004",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A2:1.0:x005]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"x005",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A3:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"intercept",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A3:1.0:x001]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"x001",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A3:1.0:x002]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"x002",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A3:1.0:x003]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"x003",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A3:1.0:x004]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"x004",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A3:1.0:x005]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"x005",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A4:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"intercept",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A4:1.0:x001]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"x001",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A4:1.0:x002]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"x002",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A4:1.0:x003]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"x003",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A4:1.0:x004]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"x004",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A4:1.0:x005]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"x005",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+]
+]
+},
+"snmm {\"censoring\": false} {} 20000x100": {
+"sha256": "12f882587789c7ef5d9a2520059416a7de382bb68e2b05d5167451e9f6118da4",
+"columns": [
+"psi",
+"std_err",
+"ci_lower",
+"ci_upper",
+"p_value"
+],
+"values": [
+[
+"0x1.7d642c68caad2p-6",
+"0x1.c4ebc400b14e3p-8",
+"0x1.3eed9fe48d7a9p-7",
+"0x1.2da8c46fa74e8p-5",
+"0x1.8c901ac0deafcp-11"
+],
+[
+"0x1.2d6a40a480262p-5",
+"0x1.c2855c2d4e275p-8",
+"0x1.7e143270cc7d9p-6",
+"0x1.9bca68109a0d8p-5",
+"0x1.75007ce8b8484p-24"
+],
+[
+"0x1.805ab41bf9934p-5",
+"0x1.c3813b2ebecd0p-8",
+"0x1.11bcd79ef3df2p-5",
+"0x1.eef89098ff476p-5",
+"0x1.56efd341eb9e0p-37"
+],
+[
+"0x1.c137429607f95p-5",
+"0x1.c563708439cc3p-8",
+"0x1.5223428befae3p-5",
+"0x1.1825a15010224p-4",
+"0x1.452ca644b9cc8p-49"
+],
+[
+"0x1.090bf236a88dbp-4",
+"0x1.cb154ddb7da2dp-8",
+"0x1.a19eb8cc9bc0ap-5",
+"0x1.41488807033b1p-4",
+"0x1.dcf626c5cb194p-66"
+],
+[
+"0x1.642f01cf458a8p-2",
+"0x1.1581b75fe733ep-7",
+"0x1.532fc82ab0c87p-2",
+"0x1.752e3b73da4c9p-2",
+"0x0.0p+0"
+],
+[
+"0x1.2613e40726478p-1",
+"0x1.130c9fca1823ep-7",
+"0x1.1da78b32b9dfbp-1",
+"0x1.2e803cdb92af5p-1",
+"0x0.0p+0"
+],
+[
+"0x1.642f01cf458a8p-2",
+"0x1.1581b75fe733ep-7",
+"0x1.532fc82ab0c87p-2",
+"0x1.752e3b73da4c9p-2",
+"0x0.0p+0"
+],
+[
+"0x1.cff18c7e0e090p-3",
+"0x1.f5be725eb9f29p-7",
+"0x1.927b25f06242fp-3",
+"0x1.06b3f985dce78p-2",
+"0x1.db2521024a656p-163"
+]
+],
+"labels": [
+[
+"blip[A0:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A1:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A2:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A3:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A4:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"ey_reference",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"level",
+"identity",
+"reference",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"ey_regimen[always]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"level",
+"identity",
+"level",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"ey_regimen[never]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"level",
+"identity",
+"level",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"ate_regimen[always vs never]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"contrast",
+"valid under the linear structural nested mean model with the declared blip features"
+]
+]
+},
+"snmm {\"censoring\": false} {\"features\": 5} 20000x100": {
+"sha256": "c4582ba1992f0d87e528c76f0e1d256bfb830de09ea4d589a87790a6cb18dfc4",
+"columns": [
+"psi",
+"std_err",
+"ci_lower",
+"ci_upper",
+"p_value"
+],
+"values": [
+[
+"0x1.7c8304ff30da6p-6",
+"0x1.c46df3e58de4ep-8",
+"0x1.3da69c6e81fdcp-7",
+"0x1.2d195de3905afp-5",
+"0x1.9286c424c6846p-11"
+],
+[
+"-0x1.18b34b22d6e23p-10",
+"0x1.00f288e2513b1p-7",
+"-0x1.0d58fc3ea60f4p-6",
+"0x1.d48525b496660p-7",
+"0x1.c86341767cf8fp-1"
+],
+[
+"-0x1.1f0002c6a89acp-8",
+"0x1.24aca13326d8ap-7",
+"-0x1.6690ca638c30cp-6",
+"0x1.ae2192006fc6cp-7",
+"0x1.3f721637271a0p-1"
+],
+[
+"0x1.f1241c72d92a4p-8",
+"0x1.23c0eb73ec49cp-7",
+"-0x1.43418983b8c82p-7",
+"0x1.9a32d2fb48f93p-6",
+"0x1.93ae9ebd7d0a2p-2"
+],
+[
+"-0x1.efbaf6e183fa2p-8",
+"0x1.253e31495e217p-7",
+"-0x1.9b4e2d8c911c0p-6",
+"0x1.46e164379e3ddp-7",
+"0x1.9784ff53e4e70p-2"
+],
+[
+"0x1.e1548be831c57p-8",
+"0x1.043389be2e0bfp-7",
+"-0x1.0d51f13a1c40ap-7",
+"0x1.77533e9127031p-6",
+"0x1.6b873c80723f0p-2"
+],
+[
+"0x1.2c7706adc7d57p-5",
+"0x1.c22d375cea71fp-8",
+"0x1.7c58ef119e368p-6",
+"0x1.9ac195d2c08fap-5",
+"0x1.904c3b83080b9p-24"
+],
+[
+"-0x1.990f5bdf7e149p-18",
+"0x1.fcd7808a30bfep-8",
+"-0x1.f2db04d11ee16p-7",
+"0x1.f274c0fa2701ep-7",
+"0x1.ffade5dd72899p-1"
+],
+[
+"0x1.470937cae451ap-9",
+"0x1.2457c30578cfep-7",
+"-0x1.eb38eeea10a16p-7",
+"0x1.475ec567c1651p-6",
+"0x1.8f3909f299b00p-1"
+],
+[
+"-0x1.0b164984a4febp-8",
+"0x1.220fea997b5ebp-7",
+"-0x1.5f07085e6ec63p-6",
+"0x1.b2f7c738388dap-7",
+"0x1.4a5bd40790b60p-1"
+],
+[
+"0x1.ac3161b4828dap-8",
+"0x1.22818a7925abdp-7",
+"-0x1.6348ee4f9a63bp-7",
+"0x1.87bd28020e78ap-6",
+"0x1.d834046b6daecp-2"
+],
+[
+"-0x1.708aa19ddb560p-10",
+"0x1.031f73a8259ebp-7",
+"-0x1.14f836708fe32p-6",
+"0x1.cdcdc479a8f0bp-7",
+"0x1.b7c0dadcb4c06p-1"
+],
+[
+"0x1.7ea10b37dca78p-5",
+"0x1.c36257cf94c8dp-8",
+"0x1.100ac00014e78p-5",
+"0x1.ed37566fa4678p-5",
+"0x1.a2a6546ecb230p-37"
+],
+[
+"0x1.36a65c3d91aaap-8",
+"0x1.fec6b0fb8f74cp-8",
+"-0x1.5939fb91650b1p-7",
+"0x1.47f02be77b5aep-6",
+"0x1.160bff967bdc5p-1"
+],
+[
+"0x1.55723d159da95p-7",
+"0x1.24d5aee2d67f1p-7",
+"-0x1.d0ff99d2df3eap-8",
+"0x1.c9b2238a55790p-6",
+"0x1.f2eb6aeba9f88p-3"
+],
+[
+"-0x1.b4dbc5a33828fp-8",
+"0x1.23c77a5de246dp-7",
+"-0x1.8b272a958f4b0p-6",
+"0x1.61728f87e66d0p-7",
+"0x1.d0fd5a2710a52p-2"
+],
+[
+"-0x1.e3c22d11a631ap-7",
+"0x1.2510c14e5aa22p-7",
+"-0x1.0889ff9dae614p-5",
+"0x1.6a8e914db4870p-9",
+"0x1.94b28a00e70c0p-4"
+],
+[
+"0x1.3670a14ef86f4p-7",
+"0x1.0407f5bb750c0p-7",
+"-0x1.8e6c58fc65b78p-8",
+"0x1.9a0bb78e11dd2p-6",
+"0x1.dc3ab90335c68p-3"
+],
+[
+"0x1.bf56e5c50da99p-5",
+"0x1.c536f13f7c49bp-8",
+"0x1.504dcc8a3103bp-5",
+"0x1.172fff7ff527cp-4",
+"0x1.9e126e565aeb3p-49"
+],
+[
+"0x1.781f2c4a46ac6p-9",
+"0x1.00b97c35de944p-7",
+"-0x1.9923f363fd756p-7",
+"0x1.2a99c4c49065dp-6",
+"0x1.6da6e027f87b2p-1"
+],
+[
+"0x1.aecac7f58bb44p-7",
+"0x1.27bcf2360e5d7p-7",
+"-0x1.29b00da491218p-8",
+"0x1.f936cb5eaffcap-6",
+"0x1.2962df02846d9p-3"
+],
+[
+"-0x1.83ed9193fdc12p-6",
+"0x1.25cf6956fbcebp-7",
+"-0x1.51eda8a282cfcp-5",
+"-0x1.8fff478bd78b4p-8",
+"0x1.0f211795a1878p-7"
+],
+[
+"-0x1.725949482a97bp-10",
+"0x1.262415b6e5a75p-7",
+"-0x1.37664eba7d1b5p-6",
+"0x1.091b259177c85p-6",
+"0x1.bff83edf1fbbfp-1"
+],
+[
+"0x1.96bd7a98f9ed2p-9",
+"0x1.062f7019a768bp-7",
+"-0x1.9c304fab2c0b0p-7",
+"0x1.33c7867bd480cp-6",
+"0x1.657236e6169c3p-1"
+],
+[
+"0x1.0908d319c6a34p-4",
+"0x1.cb0d12f377b3fp-8",
+"0x1.a19a7ec194b74p-5",
+"0x1.414466d2c2eaep-4",
+"0x1.dbf93a193fb90p-66"
+],
+[
+"0x1.d9ff70277f89ep-9",
+"0x1.05166e5a76ba0p-7",
+"-0x1.89390ee2f3aaap-7",
+"0x1.3b1c637b59b7dp-6",
+"0x1.4cc2c4b942b34p-1"
+],
+[
+"0x1.a58620b723100p-8",
+"0x1.2b83159cf82fdp-7",
+"-0x1.7845571025546p-7",
+"0x1.8ee5bbe3a4323p-6",
+"0x1.ed303c0197736p-2"
+],
+[
+"-0x1.06740c5d52226p-6",
+"0x1.28ca37b63c168p-7",
+"-0x1.14a6aaac0de29p-5",
+"0x1.c653c9d778060p-10",
+"0x1.3b38bd093026fp-4"
+],
+[
+"0x1.66e316eeefd56p-7",
+"0x1.28d376fafd736p-7",
+"-0x1.bdc33592fc498p-8",
+"0x1.d653e453aee7cp-6",
+"0x1.d0240ec1b6084p-3"
+],
+[
+"0x1.54d96ee68b07ep-11",
+"0x1.08e10f8c08b42p-7",
+"-0x1.f1d9ba2f26224p-7",
+"0x1.0e3a7405fbc1ap-6",
+"0x1.df2e1d7f44dcap-1"
+],
+[
+"0x1.652189ed13785p-2",
+"0x1.17b1c5e1ca2ffp-7",
+"0x1.540002c1876cap-2",
+"0x1.764311189f840p-2",
+"0x0.0p+0"
+],
+[
+"0x1.264ee904c3808p-1",
+"0x1.141771914d594p-7",
+"0x1.1dda645ce1366p-1",
+"0x1.2ec36daca5caap-1",
+"0x0.0p+0"
+],
+[
+"0x1.652189ed13785p-2",
+"0x1.17b1c5e1ca2ffp-7",
+"0x1.540002c1876cap-2",
+"0x1.764311189f840p-2",
+"0x0.0p+0"
+],
+[
+"0x1.cef89038e7116p-3",
+"0x1.f56084e5e24a9p-7",
+"0x1.918dab2f60f0cp-3",
+"0x1.0631baa136990p-2",
+"0x1.40be1227c0ab7p-162"
+]
+],
+"labels": [
+[
+"blip[A0:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A0:1.0:x001]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A0:1.0:x002]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A0:1.0:x003]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A0:1.0:x004]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A0:1.0:x005]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A1:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A1:1.0:x001]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A1:1.0:x002]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A1:1.0:x003]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A1:1.0:x004]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A1:1.0:x005]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A2:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A2:1.0:x001]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A2:1.0:x002]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A2:1.0:x003]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A2:1.0:x004]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A2:1.0:x005]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A3:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A3:1.0:x001]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A3:1.0:x002]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A3:1.0:x003]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A3:1.0:x004]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A3:1.0:x005]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A4:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A4:1.0:x001]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A4:1.0:x002]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A4:1.0:x003]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A4:1.0:x004]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A4:1.0:x005]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"ey_reference",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"level",
+"identity",
+"reference",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"ey_regimen[always]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"level",
+"identity",
+"level",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"ey_regimen[never]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"level",
+"identity",
+"level",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"ate_regimen[always vs never]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"contrast",
+"valid under the linear structural nested mean model with the declared blip features"
+]
+]
+},
+"learned {\"nodes\": 2} {} 20000x100": {
+"sha256": "656321ea951784ab96f0735020a491ff8d8c5de9e8433f6ce1ab996694d50a86",
+"columns": [
+"psi",
+"std_err",
+"ci_lower",
+"ci_upper",
+"p_value"
+],
+"values": [
+[
+"0x1.d038f0f875c33p-2",
+"0x1.1123a7c297454p-7",
+"0x1.bf8cdea141bafp-2",
+"0x1.e0ff571aabe34p-2",
+"0x0.0p+0"
+]
+],
+"labels": [
+[
+"ey_regimen[learned regimen]",
+"supported",
+"The interval targets the stacked value of the fit's own learned rule pairs, sum_v (n_v / n) Psi_{d_nv}(P_0), not the value of the optimal pair.;The study measures one law at n = 2,000 with ten folds, two binary treatment nodes, censoring at each node and an end-of-study binary outcome. Neither n nor the fold count is in the key, so another n, another fold count or another law reads supported and rests on the theory alone.;The treatment and censoring models are correct main-terms logistic models in every cell, and coverage rests on them: the curve omits the treatment mechanism's term and is conservative when they are correct. The node-2 learner is a correct model of each stratum in the Q-learning that learns the rules. The estimator's own outcome regressions pool the followers' strata with no treatment column, so the logistic and the cubic node-1 learner are approximations there. A misspecified treatment or censoring model is not measured.;The primary cell reads coverage 0.954 and SE ratio 1.017 (1,200 draws). The calibration positive reads SE ratio 0.979 (99% interval 0.960 to 0.998) and coverage 0.939 (9,200 draws), and its controls read SE ratios 0.783 and 0.702.;A misspecified node-1 learner on (W1^2, W2), with g correct, claims coverage only: coverage 0.940 over 2,400 draws, against a control at 0.865.;Targeting removes the plug-in's bias for that misspecified node-1 learner (a limit bias, untargeted bias 0.060) and for the declared learners (a finite-sample bias at n = 2,000 whose limit is about 0, untargeted bias 0.016).;A learner whose limit rule has no margin gives a non-regular target, and its interval under-covers; no cell measures that regime. The fold-locality control (rules learned on the rows that evaluate them) reads bias 0.090, so the instrument resolves in-sample rule learning.;A continuous outcome with q_bounds=, declared node bounds, ratio_trim=, an uncensored panel and a known mechanism are keyed apart and read experimental; a stopping rule is keyed apart and reads experimental. More than two nodes are keyed apart (G47.three_node at three); repeats above 1, n_folds=1, weights and clusters refuse. No comparator: no maintained package fits a learned two-node regimen by cross-validated TMLE.",
+"level",
+"range_logit"
+]
+]
+},
+"learned {\"nodes\": 3} {} 20000x100": {
+"sha256": "5001e60d92f091cb5400a56d94c8fe963401679ed9083f97629f02c2eaafaab3",
+"columns": [
+"psi",
+"std_err",
+"ci_lower",
+"ci_upper",
+"p_value"
+],
+"values": [
+[
+"0x1.00d152b20c0c8p-1",
+"0x1.a564d186e28b9p-7",
+"0x1.e7d7d76059fd3p-2",
+"0x1.0db5a9d0cd1a0p-1",
+"0x0.0p+0"
+]
+],
+"labels": [
+[
+"ey_regimen[learned regimen]",
+"supported",
+"The interval targets the stacked value of the fit's own learned rule sequences, sum_v (n_v / n) Psi_{d_nv}(P_0), not the value of the optimal sequence.;The study measures one law at n = 3,200 with ten folds, three binary treatment nodes, censoring at each node and an end-of-study binary outcome. Neither n nor the fold count is in the key, so another n, another fold count or another three-node law reads supported and rests on the theory alone. Four or more nodes match no row and read experimental.;In the parent study's cells the treatment and censoring models are correct main-terms logistic models, and coverage rests on them: the curve omits the treatment mechanism's term and is conservative when they are correct. A misspecified treatment or censoring model is not measured. The rules were learned with a cubic basis at nodes 1 and 2 and a logistic regression at node 3; these are the learners the pass was measured with, not a claim about any other learner.;The adaptive study fits every nuisance with a sieve whose basis grows with the fitting rows: a logistic sieve (splines in W1, binary main terms and pairwise products) for the node-3 regression and the treatment and censoring models, a ridge sieve (splines in W1 crossed with the binary products) at nodes 1 and 2. The logistic sieve's class contains the law's treatment and censoring mechanisms, so its error is near-parametric with a larger constant: the median log error of the cumulative treatment-and-censoring weight is 0.040, 0.089 and 0.142 at nodes 1 to 3, against 0.024, 0.052 and 0.077 for the correct parametric models. The estimator's own outcome regressions are approximations there, since their targets jump where the fold rules switch. Its calibration positive reads SE ratio 0.966 (99% interval 0.947 to 0.986) and coverage 0.946 (8,400 draws); the reported interval holds the truth above it on 3.3% of draws and below it on 2.1%, and the identity-scale Wald interval would cover 0.940 (2.1% above, 3.9% below). Its primary cell reads coverage 0.953 and SE ratio 1.026 (1,200 draws), and the calibration controls read SE ratios 0.773 and 0.734. These are the learners the pass was measured with: the interval is not shown calibrated for adaptive learners in general, and a treatment or censoring learner that is not a likelihood sieve over a class holding the truth (a forest or a booster) was not measured.;The primary cell reads coverage 0.943 and SE ratio 0.997 (1,200 draws). The calibration positive reads SE ratio 1.000 (99% interval 0.978 to 1.022) and coverage 0.954 (7,200 draws), and its controls read SE ratios 0.800 and 0.734.;Every fit raises SparseInfluenceWarning (Kish size about 25 to 60 at n = 3,200; influence-curve kurtosis about 90 and skewness about -8). The validated interval is the reported range-logit one; an identity-scale or one-sided use of the SE is not covered. The calibration positive misses below on 2.6% and above on 2.0% of draws; the identity-scale Wald interval would miss on 1.4% and 4.0%. The SE x 0.80 controls read the symmetric Wald interval.;A misspecified pseudo-outcome learner on (W1^2, W2) at nodes 1 and 2, with g correct, claims coverage only: coverage 0.943 over 4,800 draws, against a control at 0.871.;Targeting removes the plug-in's bias for that misspecified learner (a limit bias, untargeted bias 0.114) and for the declared learners (a finite-sample bias at n = 3,200, untargeted bias 0.017).;A learner whose limit rule has no margin gives a non-regular target, and its interval under-covers; no cell measures that regime. The fold-locality control (rules learned on the rows that evaluate them) reads bias 0.120, so the instrument resolves in-sample rule learning.;The compositions keyed apart at two nodes are keyed apart here too and read experimental or refuse alike. No comparator: no maintained package fits a learned multi-node regimen by cross-validated TMLE.",
+"level",
+"range_logit"
+]
+]
+},
+"separable {\"family\": \"discrete_survival\"} {\"intervals\": 20} 20000x100": {
+"sha256": "6006b0f0e2e472bdbe536c28ea85e32236310076165c90f5ba2a5d6bdae509ff",
+"columns": [
+"psi",
+"std_err",
+"ci_lower",
+"ci_upper",
+"p_value",
+"time"
+],
+"values": [
+[
+"0x1.3278e40fe1aa0p-6",
+"0x1.f1ffecbec60acp-10",
+"0x1.eb6d390ae23c9p-7",
+"0x1.6fca6e110c7a0p-6",
+"0x1.203af9ee75616p-50",
+"0x1.4000000000000p+4"
+],
+[
+"-0x1.328f3d5ec78fap-4",
+"0x1.add62d3c40ed4p-8",
+"-0x1.672694746359ep-4",
+"-0x1.fbb0319e092dep-5",
+"0x1.203af9ee75616p-50",
+"0x1.4000000000000p+4"
+]
+],
+"labels": [
+[
+"ate_regimen[split vs arm0, d @ t=20]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G49.cross_fitted (separable-effects), differing on treatment.",
+"",
+"difference",
+"mover"
+],
+[
+"ate_regimen[split vs arm0, y @ t=20]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G49.cross_fitted (separable-effects), differing on treatment.",
+"",
+"difference",
+"mover"
+]
+]
+},
+"blip {\"censoring\": true} {\"full\": true} 3000x30": {
+"sha256": "a596df660bd0872916959d80f00f2ba6f6b19aea2a2eb8d793073a0e8ccaf122",
+"columns": [
+"psi",
+"std_err",
+"ci_lower",
+"ci_upper",
+"p_value",
+"node"
+],
+"values": [
+[
+"0x1.cb36d2c68db6bp-5",
+"0x1.3373240794d1ep-3",
+"-0x1.e7c97491505f1p-3",
+"0x1.66b26efa4b9d3p-2",
+"0x1.6aedead67135ep-1",
+"0x1.0000000000000p+0"
+],
+[
+"-0x1.043696258f1eep-4",
+"0x1.d04823b88206cp-4",
+"-0x1.248c15b7baafcp-2",
+"0x1.44e19549e640bp-3",
+"0x1.267bc38cbf8c6p-1",
+"0x1.0000000000000p+1"
+],
+[
+"0x1.7b1779edef120p-5",
+"0x1.87d23956f9101p-4",
+"-0x1.21346c94bd3b4p-3",
+"0x1.dec0298bb4c44p-3",
+"0x1.41d27da071bc4p-1",
+"0x1.8000000000000p+1"
+],
+[
+"0x1.7e145d500d1f2p-4",
+"0x1.ee47a061f14c6p-5",
+"-0x1.99391557ba3b4p-6",
+"0x1.b13b7ffb04668p-3",
+"0x1.f4229e17fff19p-4",
+"0x1.0000000000000p+2"
+],
+[
+"0x1.1cbe41f2aa08cp-5",
+"0x1.eef060bc9c293p-6",
+"-0x1.9093808a0a638p-6",
+"0x1.80e322152ca1ap-4",
+"0x1.ffc5b97bad514p-3",
+"0x1.4000000000000p+2"
+]
+],
+"labels": [
+[
+"blip_projection[A0:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.two_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes and pre_node_censoring=True).",
+"",
+"difference",
+"identity",
+"1.0",
+"intercept",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A1:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.two_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes and pre_node_censoring=True).",
+"",
+"difference",
+"identity",
+"1.0",
+"intercept",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A2:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.two_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes and pre_node_censoring=True).",
+"",
+"difference",
+"identity",
+"1.0",
+"intercept",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A3:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.two_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes and pre_node_censoring=True).",
+"",
+"difference",
+"identity",
+"1.0",
+"intercept",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A4:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.two_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes and pre_node_censoring=True).",
+"",
+"difference",
+"identity",
+"1.0",
+"intercept",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+]
+]
+},
+"blip {\"censoring\": false} {\"full\": true, \"markov\": 1} 3000x30": {
+"sha256": "e9207290f636d92d49ea04dbf80a02bdd20425f7f70e6c9b5a7ef054e6fd7b20",
+"columns": [
+"psi",
+"std_err",
+"ci_lower",
+"ci_upper",
+"p_value",
+"node"
+],
+"values": [
+[
+"-0x1.594437f06dd75p-11",
+"0x1.35b58decf3e99p-3",
+"-0x1.302f0c7dda2d5p-2",
+"0x1.2ed5c845e9bf7p-2",
+"0x1.fe3895526187bp-1",
+"0x1.0000000000000p+0"
+],
+[
+"0x1.5f0877a3d6963p-8",
+"0x1.ca436895eefc5p-4",
+"-0x1.b61eb92237859p-3",
+"0x1.cc0f409c74eefp-3",
+"0x1.ec7314ada5e60p-1",
+"0x1.0000000000000p+1"
+],
+[
+"-0x1.3bd7ba12ae6ddp-4",
+"0x1.4884bae38ea9fp-4",
+"-0x1.dfdd107c2a038p-3",
+"0x1.480aacd2f72b7p-4",
+"0x1.586a67cfeca88p-2",
+"0x1.8000000000000p+1"
+],
+[
+"0x1.4db6f9c28362bp-5",
+"0x1.903ce9333df8ap-5",
+"-0x1.c2bcb83a2c18fp-5",
+"0x1.178aaaefccb79p-3",
+"0x1.9e1ab9840e780p-2",
+"0x1.0000000000000p+2"
+],
+[
+"-0x1.9a84b858df851p-9",
+"0x1.8991aceb8e905p-6",
+"-0x1.9b591526b006fp-5",
+"0x1.68087e1b94165p-5",
+"0x1.cae303a2f1253p-1",
+"0x1.4000000000000p+2"
+]
+],
+"labels": [
+[
+"blip_projection[A0:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and markov_order=True and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"intercept",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A1:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and markov_order=True and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"intercept",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A2:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and markov_order=True and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"intercept",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A3:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and markov_order=True and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"intercept",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A4:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and markov_order=True and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"intercept",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+]
+]
+},
+"snmm {\"censoring\": false} {\"full\": true} 3000x30": {
+"sha256": "385ba20ab7d6558398fd25aa5a0d3f3dbf52e35184e1f5d5cf89ebdbbf174992",
+"columns": [
+"psi",
+"std_err",
+"ci_lower",
+"ci_upper",
+"p_value"
+],
+"values": [
+[
+"0x1.7b3a3083d684cp-6",
+"0x1.2d994b2b5ace8p-6",
+"-0x1.a7ca7d94beb90p-7",
+"0x1.e52ccfe906330p-5",
+"0x1.ab3d0384a0834p-3"
+],
+[
+"0x1.7d045c543acbdp-5",
+"0x1.326818d9cb890p-6",
+"0x1.42f9e987a51a8p-7",
+"0x1.54a51f2346288p-4",
+"0x1.a621cd9c56f4cp-7"
+],
+[
+"0x1.306b860375724p-6",
+"0x1.31b317eaf1552p-6",
+"-0x1.26bd7b28e45dap-6",
+"0x1.c3ca4397e7a11p-5",
+"0x1.47012a8c30462p-2"
+],
+[
+"0x1.543ee0504b994p-5",
+"0x1.3120398daabecp-6",
+"0x1.49d26b938a210p-8",
+"0x1.3fa1b99712f73p-4",
+"0x1.a5a164947e532p-6"
+],
+[
+"0x1.8bbe38ba2c4ebp-8",
+"0x1.2eeff92abc75bp-6",
+"-0x1.eecf84eb62867p-6",
+"0x1.5a5750a43c56ep-5",
+"0x1.7ceade77814c1p-1"
+],
+[
+"0x1.8e631a7b15062p-2",
+"0x1.49412b8e0e9cap-6",
+"0x1.660ddead3dd4bp-2",
+"0x1.b6b85648ec379p-2",
+"0x1.079d7c310fc24p-275"
+],
+[
+"0x1.0cba6b2d81a1cp-1",
+"0x1.481c549a80312p-6",
+"0x1.f14379d5917bap-2",
+"0x1.20d319703a85bp-1",
+"0x1.63ee668a61521p-501"
+],
+[
+"0x1.8e631a7b15062p-2",
+"0x1.49412b8e0e9cap-6",
+"0x1.660ddead3dd4bp-2",
+"0x1.b6b85648ec379p-2",
+"0x1.079d7c310fc24p-275"
+],
+[
+"0x1.162377bfdc7acp-3",
+"0x1.244c444f906aap-5",
+"0x1.0dd494defe09cp-4",
+"0x1.a55ca51039f0ap-3",
+"0x1.27e7fb81b002fp-13"
+]
+],
+"labels": [
+[
+"blip[A0:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A1:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A2:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A3:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A4:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"ey_reference",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"level",
+"identity",
+"reference",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"ey_regimen[always]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"level",
+"identity",
+"level",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"ey_regimen[never]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"level",
+"identity",
+"level",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"ate_regimen[always vs never]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"contrast",
+"valid under the linear structural nested mean model with the declared blip features"
+]
+]
+},
+"learned {\"nodes\": 3} {\"full\": true} 3000x30": {
+"sha256": "b9b9b119ebe9921bbd2dbcb0e8f9baaf35c495469e110d419522fc75baf906ed",
+"columns": [
+"psi",
+"std_err",
+"ci_lower",
+"ci_upper",
+"p_value"
+],
+"values": [
+[
+"0x1.b943ce0fe54b7p-2",
+"0x1.acb888e941ddap-5",
+"0x1.549a1e3a5d959p-2",
+"0x1.11ea29923206fp-1",
+"0x0.0p+0"
+]
+],
+"labels": [
+[
+"ey_regimen[learned regimen]",
+"supported",
+"The interval targets the stacked value of the fit's own learned rule sequences, sum_v (n_v / n) Psi_{d_nv}(P_0), not the value of the optimal sequence.;The study measures one law at n = 3,200 with ten folds, three binary treatment nodes, censoring at each node and an end-of-study binary outcome. Neither n nor the fold count is in the key, so another n, another fold count or another three-node law reads supported and rests on the theory alone. Four or more nodes match no row and read experimental.;In the parent study's cells the treatment and censoring models are correct main-terms logistic models, and coverage rests on them: the curve omits the treatment mechanism's term and is conservative when they are correct. A misspecified treatment or censoring model is not measured. The rules were learned with a cubic basis at nodes 1 and 2 and a logistic regression at node 3; these are the learners the pass was measured with, not a claim about any other learner.;The adaptive study fits every nuisance with a sieve whose basis grows with the fitting rows: a logistic sieve (splines in W1, binary main terms and pairwise products) for the node-3 regression and the treatment and censoring models, a ridge sieve (splines in W1 crossed with the binary products) at nodes 1 and 2. The logistic sieve's class contains the law's treatment and censoring mechanisms, so its error is near-parametric with a larger constant: the median log error of the cumulative treatment-and-censoring weight is 0.040, 0.089 and 0.142 at nodes 1 to 3, against 0.024, 0.052 and 0.077 for the correct parametric models. The estimator's own outcome regressions are approximations there, since their targets jump where the fold rules switch. Its calibration positive reads SE ratio 0.966 (99% interval 0.947 to 0.986) and coverage 0.946 (8,400 draws); the reported interval holds the truth above it on 3.3% of draws and below it on 2.1%, and the identity-scale Wald interval would cover 0.940 (2.1% above, 3.9% below). Its primary cell reads coverage 0.953 and SE ratio 1.026 (1,200 draws), and the calibration controls read SE ratios 0.773 and 0.734. These are the learners the pass was measured with: the interval is not shown calibrated for adaptive learners in general, and a treatment or censoring learner that is not a likelihood sieve over a class holding the truth (a forest or a booster) was not measured.;The primary cell reads coverage 0.943 and SE ratio 0.997 (1,200 draws). The calibration positive reads SE ratio 1.000 (99% interval 0.978 to 1.022) and coverage 0.954 (7,200 draws), and its controls read SE ratios 0.800 and 0.734.;Every fit raises SparseInfluenceWarning (Kish size about 25 to 60 at n = 3,200; influence-curve kurtosis about 90 and skewness about -8). The validated interval is the reported range-logit one; an identity-scale or one-sided use of the SE is not covered. The calibration positive misses below on 2.6% and above on 2.0% of draws; the identity-scale Wald interval would miss on 1.4% and 4.0%. The SE x 0.80 controls read the symmetric Wald interval.;A misspecified pseudo-outcome learner on (W1^2, W2) at nodes 1 and 2, with g correct, claims coverage only: coverage 0.943 over 4,800 draws, against a control at 0.871.;Targeting removes the plug-in's bias for that misspecified learner (a limit bias, untargeted bias 0.114) and for the declared learners (a finite-sample bias at n = 3,200, untargeted bias 0.017).;A learner whose limit rule has no margin gives a non-regular target, and its interval under-covers; no cell measures that regime. The fold-locality control (rules learned on the rows that evaluate them) reads bias 0.120, so the instrument resolves in-sample rule learning.;The compositions keyed apart at two nodes are keyed apart here too and read experimental or refuse alike. No comparator: no maintained package fits a learned multi-node regimen by cross-validated TMLE.",
+"level",
+"range_logit"
+]
+]
+},
+"separable {\"family\": \"discrete_survival\"} {\"full\": true, \"intervals\": 20} 3000x30": {
+"sha256": "cfa96684eaca912790b52476e6a7a3acbf926a722d38d2ea89dd2941c53deeaa",
+"columns": [
+"psi",
+"std_err",
+"ci_lower",
+"ci_upper",
+"p_value",
+"time"
+],
+"values": [
+[
+"0x1.4d642bb341ba0p-6",
+"0x1.60308837df627p-8",
+"0x1.464bd43f63b39p-7",
+"0x1.fd97fe885ed72p-6",
+"0x1.de5c47aaf7b70p-14",
+"0x1.4000000000000p+4"
+],
+[
+"-0x1.6ddbcc20b2006p-4",
+"0x1.201d99dfa7a7ap-6",
+"-0x1.facfbd34d0790p-4",
+"-0x1.c1030e5ba1d9ap-5",
+"0x1.b5cd82ba3d568p-22",
+"0x1.4000000000000p+4"
+]
+],
+"labels": [
+[
+"ate_regimen[split vs arm0, d @ t=20]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G49.cross_fitted (separable-effects), differing on treatment.",
+"",
+"difference",
+"mover"
+],
+[
+"ate_regimen[split vs arm0, y @ t=20]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G49.cross_fitted (separable-effects), differing on treatment.",
+"",
+"difference",
+"mover"
+]
+]
+},
+"ltmle3 {\"censoring\": true} {\"full\": true} 3000x30": {
+"sha256": "bea4d59c5c1112c099581f485cc3f4f806160b09814d88ca9d622a00dc17551f",
+"columns": [
+"psi",
+"std_err",
+"ci_lower",
+"ci_upper",
+"p_value"
+],
+"values": [
+[
+"0x1.cd8c2679bbbc9p-2",
+"0x1.845ab4b7b6109p-4",
+"0x1.1debfe947635ep-2",
+"0x1.4505315462422p-1",
+"0x0.0p+0"
+],
+[
+"0x1.ecc095788ceb6p-2",
+"0x1.e17c9d37fd4eap-4",
+"0x1.13c71824b4356p-2",
+"0x1.667066d8e6c4cp-1",
+"0x0.0p+0"
+],
+[
+"0x1.f346efed12ed0p-6",
+"0x1.356a79ced94aep-3",
+"-0x1.00538a6fed25bp-2",
+"0x1.3c0e9be925ddap-2",
+"0x1.ae239b3269ddfp-1"
+]
+],
+"labels": [
+[
+"ey_regimen[low]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G02 (canonical-ltmle-crossfit), differing on treatment.",
+"",
+"level",
+"range_logit"
+],
+[
+"ey_regimen[high]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G02 (canonical-ltmle-crossfit), differing on treatment.",
+"",
+"level",
+"range_logit"
+],
+[
+"ate_regimen[high vs low]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G02 (canonical-ltmle-crossfit), differing on treatment.",
+"",
+"difference",
+"mover"
+]
+]
+},
+"blip {\"censoring\": true} {\"full\": true} 40000x12": {
+"sha256": "53cc2117d02e57dbe9e45cf6b2080fedb7ecd8ed233d8f7c7c1cea5a5116218f",
+"columns": [
+"psi",
+"std_err",
+"ci_lower",
+"ci_upper",
+"p_value",
+"node"
+],
+"values": [
+[
+"0x1.2346f1c3a0c95p-5",
+"0x1.71255d349d99cp-6",
+"-0x1.19eac33b58978p-7",
+"0x1.46844a2b0bdc4p-4",
+"0x1.d527622df80e0p-4",
+"0x1.0000000000000p+0"
+],
+[
+"0x1.dbbb7353a0d81p-6",
+"0x1.1119d4cea61d2p-6",
+"-0x1.dc49206c5d3c8p-9",
+"0x1.f980055a66abep-5",
+"0x1.4de2362b8aef8p-4",
+"0x1.0000000000000p+1"
+],
+[
+"0x1.59e82cd869322p-5",
+"0x1.8651bf742d489p-7",
+"0x1.354ed6391e371p-6",
+"0x1.0c94774a21a46p-4",
+"0x1.9be6e3ba8484ep-12",
+"0x1.8000000000000p+1"
+],
+[
+"0x1.5fe3f461cfecap-5",
+"0x1.0eeea9f2d7803p-7",
+"0x1.b645aaeaa0041p-6",
+"0x1.e4a5134e4fd74p-5",
+"0x1.b708dc6b9c3d8p-23",
+"0x1.0000000000000p+2"
+],
+[
+"0x1.0659f902d8e9dp-5",
+"0x1.63b4c611f77e6p-8",
+"0x1.5e68fc764419cp-6",
+"0x1.5d7f73ca8fc6cp-5",
+"0x1.f25b50e83f5a6p-29",
+"0x1.4000000000000p+2"
+]
+],
+"labels": [
+[
+"blip_projection[A0:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.two_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes and pre_node_censoring=True).",
+"",
+"difference",
+"identity",
+"1.0",
+"intercept",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A1:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.two_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes and pre_node_censoring=True).",
+"",
+"difference",
+"identity",
+"1.0",
+"intercept",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A2:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.two_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes and pre_node_censoring=True).",
+"",
+"difference",
+"identity",
+"1.0",
+"intercept",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A3:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.two_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes and pre_node_censoring=True).",
+"",
+"difference",
+"identity",
+"1.0",
+"intercept",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A4:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.two_nodes (blip-projection), differing on treatment, options (covariate_features=False and nodes and pre_node_censoring=True).",
+"",
+"difference",
+"identity",
+"1.0",
+"intercept",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+]
+]
+},
+"blip {\"censoring\": false} {\"full\": true, \"markov\": 1} 40000x12": {
+"sha256": "73d068ede329d5904d7ef238c3b76a90c30f65b5883396211cbf048be3973c08",
+"columns": [
+"psi",
+"std_err",
+"ci_lower",
+"ci_upper",
+"p_value",
+"node"
+],
+"values": [
+[
+"0x1.c4796c4ac9e7ap-7",
+"0x1.52903bcae03abp-6",
+"-0x1.b555bea722349p-6",
+"0x1.bce79578f60e2p-5",
+"0x1.020ad2663d3bdp-1",
+"0x1.0000000000000p+0"
+],
+[
+"0x1.99919a59f9a8dp-5",
+"0x1.fa8581fa8a111p-7",
+"0x1.42c16c60a5983p-6",
+"0x1.48e13f41d042cp-4",
+"0x1.3f97069d951b1p-10",
+"0x1.0000000000000p+1"
+],
+[
+"0x1.254785754fb87p-6",
+"0x1.6e18e19274028p-7",
+"-0x1.05f5049abcebcp-8",
+"0x1.46062608a755ep-5",
+"0x1.beecf3f876210p-4",
+"0x1.8000000000000p+1"
+],
+[
+"0x1.903babee11dbcp-5",
+"0x1.ffddf6c71d7cbp-8",
+"0x1.12d3f5d9971abp-5",
+"0x1.06d1b101464e6p-4",
+"0x1.b453f28fb77f0p-32",
+"0x1.0000000000000p+2"
+],
+[
+"0x1.96694353f4377p-6",
+"0x1.519ae7484a586p-8",
+"0x1.e1f9b78b9c3acp-7",
+"0x1.1dead5710d28cp-5",
+"0x1.8ab0b1e20bb5fp-20",
+"0x1.4000000000000p+2"
+]
+],
+"labels": [
+[
+"blip_projection[A0:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and markov_order=True and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"intercept",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A1:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and markov_order=True and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"intercept",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A2:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and markov_order=True and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"intercept",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A3:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and markov_order=True and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"intercept",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+],
+[
+"blip_projection[A4:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G66.end_of_study.three_nodes (blip-projection), differing on treatment, options (covariate_features=False and markov_order=True and nodes).",
+"",
+"difference",
+"identity",
+"1.0",
+"intercept",
+"the weighted least-squares projection of each node's blip onto the declared features, with treatment natural before the node and every later node at its reference"
+]
+]
+},
+"snmm {\"censoring\": false} {\"full\": true} 40000x12": {
+"sha256": "711d62279ed16ae9224c16643c1214d6b2a9492cf455bcf7f8fd9236d1274bf0",
+"columns": [
+"psi",
+"std_err",
+"ci_lower",
+"ci_upper",
+"p_value"
+],
+"values": [
+[
+"0x1.065e0ef8dc0d8p-5",
+"0x1.4be27b5275835p-8",
+"0x1.6a1d4412f218fp-6",
+"0x1.57ad7be83f0e8p-5",
+"0x1.17b1237a590ecp-32"
+],
+[
+"0x1.63172b994d118p-5",
+"0x1.4f16837170870p-8",
+"0x1.10fed7381aea3p-5",
+"0x1.b52f7ffa7f38dp-5",
+"0x1.a8419ac822d85p-56"
+],
+[
+"0x1.daaa83db6550fp-6",
+"0x1.4fc9079d0d77ap-8",
+"0x1.3622626cf8d24p-6",
+"0x1.3f9952a4e8e7dp-5",
+"0x1.0cadb26af2bebp-26"
+],
+[
+"0x1.6bd9953631597p-5",
+"0x1.50060eb2ec434p-8",
+"0x1.198690e911738p-5",
+"0x1.be2c9983513f6p-5",
+"0x1.5498e5e1c190dp-58"
+],
+[
+"0x1.a1e2dc521a3dfp-6",
+"0x1.4cb641652c517p-8",
+"0x1.fdb87c15ec8bcp-7",
+"0x1.2274bd4c9f1b0p-5",
+"0x1.0fb0c10da8e7ap-21"
+],
+[
+"0x1.805f0934f422ep-2",
+"0x1.6f12730ef9430p-8",
+"0x1.75213e6bb59a0p-2",
+"0x1.8b9cd3fe32abcp-2",
+"0x0.0p+0"
+],
+[
+"0x1.1968dc986bb57p-1",
+"0x1.6f1dc2decf902p-8",
+"0x1.13c9cadc6cb7fp-1",
+"0x1.1f07ee546ab2fp-1",
+"0x0.0p+0"
+],
+[
+"0x1.805f0934f422ep-2",
+"0x1.6f12730ef9430p-8",
+"0x1.75213e6bb59a0p-2",
+"0x1.8b9cd3fe32abcp-2",
+"0x0.0p+0"
+],
+[
+"0x1.64e55ff7c6900p-3",
+"0x1.488fb4c269cfcp-7",
+"0x1.3ca5e15580846p-3",
+"0x1.8d24de9a0c9bap-3",
+"0x1.94e30136fdd29p-223"
+]
+],
+"labels": [
+[
+"blip[A0:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A1:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A2:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A3:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"blip[A4:1.0:intercept]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"blip",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"ey_reference",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"level",
+"identity",
+"reference",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"ey_regimen[always]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"level",
+"identity",
+"level",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"ey_regimen[never]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"level",
+"identity",
+"level",
+"valid under the linear structural nested mean model with the declared blip features"
+],
+[
+"ate_regimen[always vs never]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G42.two_nodes (structural-nested-mean), differing on outcome, treatment.",
+"",
+"difference",
+"identity",
+"contrast",
+"valid under the linear structural nested mean model with the declared blip features"
+]
+]
+},
+"learned {\"nodes\": 3} {\"full\": true} 40000x12": {
+"sha256": "fe4e827a4bcf570d5b9bf0e5cfb21a9dad61fa74c68a3659e45768ee0e1dddfa",
+"columns": [
+"psi",
+"std_err",
+"ci_lower",
+"ci_upper",
+"p_value"
+],
+"values": [
+[
+"0x1.cc4c13f69ddc3p-2",
+"0x1.0b29886b11704p-7",
+"0x1.bbfe1c7853c20p-2",
+"0x1.dcb557f87d67cp-2",
+"0x0.0p+0"
+]
+],
+"labels": [
+[
+"ey_regimen[learned regimen]",
+"supported",
+"The interval targets the stacked value of the fit's own learned rule sequences, sum_v (n_v / n) Psi_{d_nv}(P_0), not the value of the optimal sequence.;The study measures one law at n = 3,200 with ten folds, three binary treatment nodes, censoring at each node and an end-of-study binary outcome. Neither n nor the fold count is in the key, so another n, another fold count or another three-node law reads supported and rests on the theory alone. Four or more nodes match no row and read experimental.;In the parent study's cells the treatment and censoring models are correct main-terms logistic models, and coverage rests on them: the curve omits the treatment mechanism's term and is conservative when they are correct. A misspecified treatment or censoring model is not measured. The rules were learned with a cubic basis at nodes 1 and 2 and a logistic regression at node 3; these are the learners the pass was measured with, not a claim about any other learner.;The adaptive study fits every nuisance with a sieve whose basis grows with the fitting rows: a logistic sieve (splines in W1, binary main terms and pairwise products) for the node-3 regression and the treatment and censoring models, a ridge sieve (splines in W1 crossed with the binary products) at nodes 1 and 2. The logistic sieve's class contains the law's treatment and censoring mechanisms, so its error is near-parametric with a larger constant: the median log error of the cumulative treatment-and-censoring weight is 0.040, 0.089 and 0.142 at nodes 1 to 3, against 0.024, 0.052 and 0.077 for the correct parametric models. The estimator's own outcome regressions are approximations there, since their targets jump where the fold rules switch. Its calibration positive reads SE ratio 0.966 (99% interval 0.947 to 0.986) and coverage 0.946 (8,400 draws); the reported interval holds the truth above it on 3.3% of draws and below it on 2.1%, and the identity-scale Wald interval would cover 0.940 (2.1% above, 3.9% below). Its primary cell reads coverage 0.953 and SE ratio 1.026 (1,200 draws), and the calibration controls read SE ratios 0.773 and 0.734. These are the learners the pass was measured with: the interval is not shown calibrated for adaptive learners in general, and a treatment or censoring learner that is not a likelihood sieve over a class holding the truth (a forest or a booster) was not measured.;The primary cell reads coverage 0.943 and SE ratio 0.997 (1,200 draws). The calibration positive reads SE ratio 1.000 (99% interval 0.978 to 1.022) and coverage 0.954 (7,200 draws), and its controls read SE ratios 0.800 and 0.734.;Every fit raises SparseInfluenceWarning (Kish size about 25 to 60 at n = 3,200; influence-curve kurtosis about 90 and skewness about -8). The validated interval is the reported range-logit one; an identity-scale or one-sided use of the SE is not covered. The calibration positive misses below on 2.6% and above on 2.0% of draws; the identity-scale Wald interval would miss on 1.4% and 4.0%. The SE x 0.80 controls read the symmetric Wald interval.;A misspecified pseudo-outcome learner on (W1^2, W2) at nodes 1 and 2, with g correct, claims coverage only: coverage 0.943 over 4,800 draws, against a control at 0.871.;Targeting removes the plug-in's bias for that misspecified learner (a limit bias, untargeted bias 0.114) and for the declared learners (a finite-sample bias at n = 3,200, untargeted bias 0.017).;A learner whose limit rule has no margin gives a non-regular target, and its interval under-covers; no cell measures that regime. The fold-locality control (rules learned on the rows that evaluate them) reads bias 0.120, so the instrument resolves in-sample rule learning.;The compositions keyed apart at two nodes are keyed apart here too and read experimental or refuse alike. No comparator: no maintained package fits a learned multi-node regimen by cross-validated TMLE.",
+"level",
+"range_logit"
+]
+]
+},
+"separable {\"family\": \"discrete_survival\"} {\"full\": true, \"intervals\": 20} 40000x12": {
+"sha256": "b4c9bed6bc9c201dd2c1f14b67bc03ef9446b98319e373f4105530faec67a5db",
+"columns": [
+"psi",
+"std_err",
+"ci_lower",
+"ci_upper",
+"p_value",
+"time"
+],
+"values": [
+[
+"0x1.424ab4a4c5100p-6",
+"0x1.59ff653a7d9f0p-10",
+"0x1.180e0e10cf6c8p-6",
+"0x1.6cd960f7ccd1dp-6",
+"0x1.203af9ee75616p-50",
+"0x1.4000000000000p+4"
+],
+[
+"-0x1.4c4455fe689e0p-4",
+"0x1.2b0d868e68677p-8",
+"-0x1.70e32c55e7232p-4",
+"-0x1.279f24d327800p-4",
+"0x1.203af9ee75616p-50",
+"0x1.4000000000000p+4"
+]
+],
+"labels": [
+[
+"ate_regimen[split vs arm0, d @ t=20]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G49.cross_fitted (separable-effects), differing on treatment.",
+"",
+"difference",
+"mover"
+],
+[
+"ate_regimen[split vs arm0, y @ t=20]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G49.cross_fitted (separable-effects), differing on treatment.",
+"",
+"difference",
+"mover"
+]
+]
+},
+"ltmle3 {\"censoring\": true} {\"full\": true} 40000x12": {
+"sha256": "66efc7578c246c37e68d3fc0c77554c9ec1843d1b58c1e4bd46a1fb2ebf5056a",
+"columns": [
+"psi",
+"std_err",
+"ci_lower",
+"ci_upper",
+"p_value"
+],
+"values": [
+[
+"0x1.8171893ae99dap-2",
+"0x1.dfba2545f699ap-7",
+"0x1.648895527c92cp-2",
+"0x1.9f3d43d2c1ce4p-2",
+"0x0.0p+0"
+],
+[
+"0x1.111c9890b653bp-1",
+"0x1.233a0336e3e5ep-6",
+"0x1.fe70971b038f1p-2",
+"0x1.22d64f40ad484p-1",
+"0x0.0p+0"
+],
+[
+"0x1.418f4fcd06138p-3",
+"0x1.7937e73c1a98ep-6",
+"0x1.c8e58e48de52ep-4",
+"0x1.9d080a08326d4p-3",
+"0x1.3ad83491e52ccp-36"
+]
+],
+"labels": [
+[
+"ey_regimen[low]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G02 (canonical-ltmle-crossfit), differing on treatment.",
+"",
+"level",
+"range_logit"
+],
+[
+"ey_regimen[high]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G02 (canonical-ltmle-crossfit), differing on treatment.",
+"",
+"level",
+"range_logit"
+],
+[
+"ate_regimen[high vs low]",
+"experimental",
+"No registered study covers this configuration. Nearest row: G02 (canonical-ltmle-crossfit), differing on treatment.",
+"",
+"difference",
+"mover"
+]
+]
+}
+}

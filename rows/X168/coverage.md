@@ -102,7 +102,7 @@ L0 ladders and pooled cells done in-thread; CatBoost cells (R1, R2, threads, def
 | result surface (`curve`, `to_frame`, `summary`, `ratio`, `rmst`, `rmtl`, `incidence_total`) | pass: p05, p06, p10 |
 | refusal text names the user's keywords | X168-F1 |
 | global state (NumPy RNG, warning filters, matplotlib rcParams and open figures) | pass: p15, p20 (`plotting.curve` and `overlap(censoring=True)` on a survival fit return a figure, leave rcParams unchanged and no stray figure; drawing correctness is X180's and X181's) |
-| dataset argument validation | X168-F2 |
+| dataset argument validation | X168-F2; fixed with X183 in cleverly-tmle #1116 |
 
 ## T9 Survival
 

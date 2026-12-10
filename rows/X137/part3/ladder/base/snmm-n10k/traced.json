@@ -1,0 +1,1 @@
+{"route": "snmm", "n": 10000, "p": 100, "family": "longitudinal", "data": {"censoring": false}, "options": {}, "traced_peak_bytes": 133308986, "design_bytes": 32880000, "traced_peak_designs": 4.054409549878345, "traced_fit_seconds": 6.217006232000017, "retained_bytes": 34130080, "retained_designs": 1.0380194647201946}

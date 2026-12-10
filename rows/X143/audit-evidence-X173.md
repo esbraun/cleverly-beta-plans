@@ -38,7 +38,8 @@ after the build stage (the base fit's transient memory was already freed); its c
 | peak memory above the input | at most 2.82 designs (n = 10k), 2.37 at R0 (plasmode's resampled design and refit) | pass (8 designs, 3 GB) |
 | 1M-row extrapolation | plasmode 1.99 designs (1.70 GB) above data at 300k, linear in n: about 5.7 GB at 1M | pass (8 GB) |
 | growth of library time with n | plasmode overhead 7.8, 29.3, 109.5, 326.4 s at 10k, 30k, 100k, 300k: local slopes 1.20, 1.09, 0.99 | pass (1.3) |
-| `reassignment` at R0 | `MemoryError` before any refit: the default propensity library's pairwise-interaction member allocates a dense 90,000 x 63,190 matrix (42.4 GiB) | **blocker [X173-F5](../../external-review/library-audit-2026-12-06/findings/X173-F5.md)** |
+| `reassignment` at R0 (before F5) | `MemoryError` before any refit: the default propensity library's pairwise-interaction member allocates a dense 90,000 x 63,190 matrix (42.4 GiB) | **blocker [X173-F5](../../external-review/library-audit-2026-12-06/findings/X173-F5.md)**, fixed in tmle #1121 |
+| `reassignment` at R0 and R1 after F5 | completes: 1.29 GB at R0, 1.43 GiB at R1 (section below) | pass (8 designs, 3 GB) |
 
 ## For X143's chokepoints
 
@@ -73,4 +74,34 @@ Readings:
 - Refits match `planned_refits` as at R0 (plasmode's one preparation fit is an upper bound).
 - No new finding. The table's GB column is GiB; the RSS figures above are decimal GB.
 
-`R1-reassign` (and `R0-reassign`) run after the X173-F5 fix merges (cleverly-tmle PR #1121).
+## `reassignment` after X173-F5 (R0 and R1)
+
+Run 2026-12-10 under `rows/X143/x173/brief-reassign.md` (runner branch
+`claude/x173-reassign-runner`, commit `8273746`; table `rows/X173/scale/reassign-table.md`, R0
+record `rows/X143/x173/records/R0-reassign-after-F5.json`), cleverly-tmle `0af2a366` (main with
+the F5 size bound), same data and route as above, 20 draws, no record flagged `LOADED`.
+
+| cell | wall s | learner s | overhead s | peak RSS | fits counted | planned (upper bound) |
+| --- | --- | --- | --- | --- | --- | --- |
+| X173-R0-reassign (L0, warm median of 3) | 382.6 | 16.1 | 366.4 | 1.29 GB (1.20 GiB) | 410 | 450 |
+| X173-R1-reassign (CatBoost, cold only) | 3,021 | 2,654 | about 367 | 1.43 GiB | 410 | 450 |
+
+Readings:
+
+- The blocker is cleared: R0 completes at 1.29 GB, 2.04 designs above the input (before F5 it
+  raised `MemoryError` asking for 42.4 GiB), inside the 3 GB and 8-design budgets. R1 peaks at
+  1.43 GiB. The F5 skip of the pairwise and spline members at this shape is what makes it fit.
+- Overhead is the same at L0 and L1 (366 and about 367 s), so it is the learner-independent
+  preparation: the default propensity library's cross-fitted selection, run once per call. The
+  draws themselves cost what the other generated tests cost (R1: 2,654 / 20 = 133 s of learner
+  per draw, against 131 to 136 s for plasmode and simulated). The one-off preparation is about
+  220 s more overhead than `dummy_outcome`'s at R0; with it the per-refit cost is 19.1 s, 2.2x the
+  fit, and without it about the fit's cost.
+- Fits counted 410 against a planned upper bound of 450: `planned_refits` marks `reassignment` as
+  an upper bound, and the harness counts only the cell's own learner, not the default propensity
+  library's members. A small check on the same commit (n = 3,000, p = 5, 10 draws, a counting
+  learner) gives the same pattern: the cell learner fits 200 times in the draws plus 10 in the
+  preparation (210, as R0's 400 + 10), the library's members fit 50 more times, and all 260
+  stay under the planned 270. No count exceeds the plan.
+- No new finding. The R0 record replaces the pre-F5 `memory_error` row above as the current
+  reading.

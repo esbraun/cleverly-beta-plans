@@ -2,6 +2,15 @@
 
 ## Current state
 
+- 2026-12-10: F1 to F6 fixed and merged (tmle #1121, 0af2a366). Plans #1517 (plan phase) and #1528
+  (reassign runner brief, `rows/X143/x173/brief-reassign.md`) merged.
+- R1-plasmode and R1-sim done and registered. R0-reassign and R1-reassign completed 2026-12-10
+  (R0 1.29 GB, R1 1.43 GiB; F5 blocker cleared), registered in `rows/X143/audit-evidence-X173.md`.
+- F6 level study (does the one-in-fifteen false-fail rate hold for binary and bounded processes):
+  declared in [fixes/F6/plan.md](fixes/F6/plan.md), design review + confirmation review (Opus
+  medium) remediated; six runners per [fixes/F6/runner-brief.md](fixes/F6/runner-brief.md), branches
+  `claude/x173-f6-run-1..6`, report to this thread. Then: merge outputs, run `f6_analyze.py` over all
+  cells, apply plan section 5 decisions, register, tmle docs PR (validation-methods.md).
 - State: plan phase (full audit pass) done 2026-12-09. Coverage complete in
   [coverage.md](coverage.md) for T10 and C1 to C7; promises in [promises.md](promises.md);
   scale evidence in [rows/X143/audit-evidence-X173.md](../X143/audit-evidence-X173.md).
@@ -22,15 +31,15 @@
   fixed on cleverly-tmle `claude/project-thread-js8wuo`, tmle PR #1121 (one natural PR; breaking:
   `EquivalenceBands.minimum_draws` removed). Opus implementation review: no blocker; major
   (prose paragraph lengths) and minors remediated. Merges on green CI.
-- Branches: plans and tmle `claude/project-thread-js8wuo`.
-- Open PRs: plans #1517 (this phase), tmle #1121.
-- Running jobs: R1 runner (cells R1-plasmode, R1-sim) started 2026-12-09 18:27Z; reports to this
-  row's thread. R1-reassign needs its own runner after #1121 merges.
 - Open decisions: none for Eric.
-- Scratch: `/tmp/audit-X173` (probe logs, harness scale folder `/tmp/audit-X173/scale`); delete
-  at row close.
+- Scratch: `/tmp/audit-X173` (delete at row close); runners' `/tmp/x173-f6-<N>`.
 
-## Next steps (implementation phase)
+## Next steps
+
+Remaining: the F6 level study (six runners, `fixes/F6/runner-brief.md`): merge their outputs, analyze,
+apply plan section 5, register, tmle docs PR; then close the row. (Reassignment R0/R1 registered.)
+
+Implementation-phase steps 1-5 and 7 are done:
 
 1. Opus medium review of fixes/F1/plan.md (F5 plan reviewed in findings review 2); remediate.
 2. F5 fix first (blocker), on a cleverly-tmle branch with the plan's witnesses; then rerun the
@@ -58,3 +67,5 @@ One dated entry per step, newest last.
   R0 out of memory), TRACKER fix rows 1i and 9n, R1 brief.
 - 2026-12-09: implementation phase: all six findings fixed, tmle PR #1121; F5 witness corrected
   (see fixes/F5/plan.md remediation note).
+- 2026-12-10: tmle #1121 merged (0af2a366); TRACKER fix rows 1i and 9n removed; reassignment
+  runner brief written.
