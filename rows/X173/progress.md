@@ -4,8 +4,8 @@
 
 - 2026-12-10: F1 to F6 fixed and merged (tmle #1121, 0af2a366). Plans #1517 (plan phase) and #1528
   (reassign runner brief, `rows/X143/x173/brief-reassign.md`) merged.
-- R1-plasmode and R1-sim done and registered. R0-reassign and R1-reassign: runner requested from
-  the coordinator; reports to this thread; register in `rows/X143/audit-evidence-X173.md`.
+- R1-plasmode and R1-sim done and registered. R0-reassign and R1-reassign completed 2026-12-10
+  (R0 1.29 GB, R1 1.43 GiB; F5 blocker cleared), registered in `rows/X143/audit-evidence-X173.md`.
 - F6 level study (does the one-in-fifteen false-fail rate hold for binary and bounded processes):
   declared in [fixes/F6/plan.md](fixes/F6/plan.md), design review + confirmation review (Opus
   medium) remediated; six runners per [fixes/F6/runner-brief.md](fixes/F6/runner-brief.md), branches
@@ -36,8 +36,8 @@
 
 ## Next steps
 
-Remaining: (a) register the reassignment runner's R0 and R1 cells (R0 must complete under 3 GB,
-fits equal planned) in the evidence file; (b) step 6 below, the F6 level study; then close the row.
+Remaining: the F6 level study (six runners, `fixes/F6/runner-brief.md`): merge their outputs, analyze,
+apply plan section 5, register, tmle docs PR; then close the row. (Reassignment R0/R1 registered.)
 
 Implementation-phase steps 1-5 and 7 are done:
 
