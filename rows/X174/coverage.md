@@ -65,6 +65,10 @@ No blocker or major. Two minors:
   registered calibration study.
 - The base LTMLE fit's own R1 cost belongs to the LTMLE scale rows; X174 reads R1 only for the
   refit ratio, memory and the default class.
+- Not filed here, handed to X137: the base LTMLE fit's peak above the input extrapolates to about
+  11.2 GB at 1M x 100 on this one-hot route (1.24 GB at 100k, 3.47 GB at 300k), over the 8 GB line.
+  It is the fit `refute()` receives, not the refutation, and it answers X164-F6's open question on
+  LTMLE with one-hot data; X137 owns that memory (X163-F9, X164-F6). See the evidence file.
 - Not filed: at 10 draws (p08 b) one panel `simulated_outcome` read se_ratio 1.578 with an
   interval [1.164, 2.139] outside the band; at 200 draws (p09) the same fit reads 1.003 inside.
   Ten draws is below the calibrated 400 and the small-draw interval level belongs to X173-F6
