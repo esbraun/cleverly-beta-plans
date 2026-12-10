@@ -11,6 +11,7 @@ on the harness longitudinal law.  Every setting not named below is at its defaul
 - ``max_epochs``: override the epoch count of either network.
 - ``n_networks``: override the member count (X167-F1 calibration grid).
 - ``n_folds``: passed through when given.
+- ``batch_size``: the network's training mini-batch, passed through when given.
 - ``regimens``: the number of regimens R (default 2): 1 is ``always``; 2 adds ``never``; each
   further one starts treatment one node later (``from_1``, ``from_2``, ...), as the X163 LTMLE
   route builds them.
@@ -189,6 +190,8 @@ def build(ctx: Context) -> Workload:
         net_kw["max_epochs"] = int(opts["max_epochs"])
     if "n_networks" in opts:
         net_kw["n_networks"] = int(opts["n_networks"])
+    if "batch_size" in opts:
+        net_kw["batch_size"] = int(opts["batch_size"])
     est_kw: dict[str, Any] = {"random_state": ctx.random_state, "n_jobs": ctx.n_jobs}
     if "n_folds" in opts:
         est_kw["n_folds"] = opts["n_folds"]
@@ -248,6 +251,10 @@ def build(ctx: Context) -> Workload:
             if sampler is not None:
                 sampler.phase = "after"
             seen["counts"] = _counts(kwargs["learner"], out, seen["tokens"], plans, kwargs.get("n_jobs", 1))
+            import torch
+
+            seen["counts"]["torch_threads"] = int(torch.get_num_threads())
+            seen["counts"]["torch_version"] = torch.__version__
             return out
 
         joint_module.fit_networks, joint_module.panel_tokens = fit_probe, tokens_probe

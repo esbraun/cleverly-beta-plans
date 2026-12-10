@@ -11,8 +11,8 @@ That the X167-F1 branch fits the Deep LTMLE joint network bit for bit like the p
 G63 (`deep_ltmle_crossfit`) and S-d (`deep_ltmle_stack`) laws: estimates, variances, every fold
 network's `n_epochs`, `best_epoch`, both loss tuples and `state_dict` bytes. The pin runs twice
 (pin-against-pin control: shows the run is deterministic, so a mismatch is not noise). The branch
-runs at the default chunk budget and at a forced small budget (build chunk 23 rows, forward
-chunk 64 rows).
+runs twice at the default chunk budget (branch determinism), once with only the build chunk
+forced (23 rows), and once with both forced (build chunk 23 rows, forward chunk 64 rows).
 
 ## Commits
 
@@ -33,6 +33,7 @@ cd /tmp/x167-ab
 uv venv venv --python 3.13
 uv pip install --python venv/bin/python -e "branch[dev,study]"
 uv pip install --python venv/bin/python torch --index-url https://download.pytorch.org/whl/cpu
+venv/bin/python -c "import torch; print(torch.__version__)"   # must end in +cpu, else stop and report
 export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 PLANS=<path to a cleverly-beta-plans main checkout>
 ```
@@ -46,32 +47,36 @@ Each run puts its tree first on the path, and runs from inside that tree. Check 
 
 Each must print a path inside its own tree. If not, stop and report.
 
-## Cells (8 runs, each the first 4 primary draws)
+## Cells (12 runs, each the first 4 primary draws)
 
 | label | tree | budget | study |
 | --- | --- | --- | --- |
 | pin1 | pin | default | g63, sd |
 | pin2 | pin | default | g63, sd |
 | def | branch | default | g63, sd |
+| def2 | branch | default | g63, sd |
+| build | branch | build | g63, sd |
 | forced | branch | forced | g63, sd |
 
-Command pattern (one process each; run at most `nproc` at once, e.g. the g63 and sd runs of two
-labels together on 4 cores; each process is single-threaded):
+Command pattern (one process each; run at most `nproc` at once; each process is
+single-threaded). Run them in this order of pairs so that compared runs see the same load:
+(pin2, def) together, then (pin1, def2), then (build, forced), each pair's g63 and sd runs
+together on 4 cores. Wall times here are not timing evidence (the 10k pair is).
 
 ```bash
 cd /tmp/x167-ab/<tree> && PYTHONPATH=$PWD/src ../venv/bin/python \
-  $PLANS/rows/X167/fixes/F1/ab/ab.py --study <g63|sd> --draws 4 --budget <default|forced> \
+  $PLANS/rows/X167/fixes/F1/ab/ab.py --study <g63|sd> --draws 4 --budget <default|build|forced> \
   --label <label> --out /tmp/x167-ab/out > /tmp/x167-ab/out/<label>-<study>.log 2>&1
 ```
 
-Expected time: about 2.5 min per G63 draw on one core (measured); S-d draws include the CatBoost
-recursion and take longer (record it). A run that finishes writes `<label>-<study>.json` and
+Expected time: about 2.5 min per G63 draw on one core (measured); an S-d draw fits a five-member
+network ensemble with a GLM stack, about 5 times a G63 draw (record it). A run that finishes writes `<label>-<study>.json` and
 `-states.npz`; a run without its JSON did not finish.
 
 ## Polling, restart and checkpoints
 
 Keep the session active for the whole run: start the processes with `nohup ... &`, then poll in
-the FOREGROUND (`sleep 300; ls /tmp/x167-ab/out; tail -n 2 /tmp/x167-ab/out/*.log`) until all eight
+the FOREGROUND (`sleep 300; ls /tmp/x167-ab/out; tail -n 2 /tmp/x167-ab/out/*.log`) until all twelve
 JSONs exist. Never end the turn mid-run. The checkpoint is the finished JSON: after a restart,
 rerun only the cells whose JSON is missing (same command; a cell restarts from its first draw).
 After each finished label pair, push its JSONs and logs (not the npz) to plans branch
@@ -84,17 +89,19 @@ cd /tmp/x167-ab/out
 for s in g63 sd; do
   ../venv/bin/python $PLANS/rows/X167/fixes/F1/ab/compare.py . pin1 pin2 $s  > cmp-pin1-pin2-$s.json
   ../venv/bin/python $PLANS/rows/X167/fixes/F1/ab/compare.py . pin1 def $s   > cmp-pin1-def-$s.json
+  ../venv/bin/python $PLANS/rows/X167/fixes/F1/ab/compare.py . def def2 $s   > cmp-def-def2-$s.json
+  ../venv/bin/python $PLANS/rows/X167/fixes/F1/ab/compare.py . pin1 build $s  > cmp-pin1-build-$s.json
   ../venv/bin/python $PLANS/rows/X167/fixes/F1/ab/compare.py . pin1 forced $s > cmp-pin1-forced-$s.json
-  ../venv/bin/python $PLANS/rows/X167/fixes/F1/ab/compare.py . def forced $s  > cmp-def-forced-$s.json
+  ../venv/bin/python $PLANS/rows/X167/fixes/F1/ab/compare.py . build forced $s > cmp-build-forced-$s.json
 done
 ```
 
 ## Results
 
-Commit the 8 JSONs, 8 logs, 8 `cmp-*.json` and a short `results/README.md` (machine, `nproc`, CPU
-model, commits, per-run wall time, the `exact` value of each comparison) to plans branch
+Commit the 12 JSONs, 12 logs, 12 `cmp-*.json` and a short `results/README.md` (machine, `nproc`, CPU
+model, torch version, commits, per-run wall time, the `exact` value of each comparison) to plans branch
 `claude/x167-ab-results` and open a results PR into main. Do not commit the npz files. Report to
-the X167 thread: the PR link and the eight `exact` values; for any `false`, paste the
+the X167 thread: the PR link and the twelve `exact` values; for any `false`, paste the
 `mismatch` and `max_abs` blocks. Do not interpret them.
 
 ## Scratch

@@ -220,7 +220,7 @@ recursion phase's line is X137's and X136's.
    witness law against the verbatim pin reference functions kept in the test module, and (b) as a
    runner job on the first 4 draws each of the G63 (`tests/canonical/deep_ltmle_crossfit`) and
    S-d (`tests/canonical/deep_ltmle_stack`) regenerate scripts in the same venv: **twice at the
-   pin** (pin-against-pin control: the S-d draws include the CatBoost recursion, and the control
+   pin** (pin-against-pin control: the S-d draws fit a five-member full-path ensemble with a `poly2` GLM stack, and the control
    shows the run is deterministic, so a mismatch cannot be noise), then on the branch **once at the
    default chunk budget and once at a forced small budget**. The A/B laws are small (G63: 3
    baseline columns, one time-varying column per node, `deep_ltmle_crossfit.py:238-239`, n =
@@ -482,8 +482,11 @@ of 1, 2, 4, 5, 6, 8, 9, 12, 16, 32, 64 and 100 matched. Review 1 measured invari
 
 - `_forward_rows` rounds its row count **down to a power of two**. Under the default 64 MiB budget
   the prediction chunk is `min(predict_batch_size or 4096, forward rows)`; on the canonical laws
-  (n = 2,000) every held-out fold fits one chunk at the pin and on the branch, so their chunks
-  coincide. At large n, when the forward rows fall below 4096, prediction chunks differ from the
+  (n = 2,000) every held-out fold fits one prediction chunk at the pin and on the branch, so their
+  prediction chunks coincide. (Correction, design review of the briefs: the forward rows also set
+  the loss-evaluation chunk, `eval_rows`. On G63 they are 256, so the branch scores the 1,280
+  training and 320 validation units in chunks of 256 where the pin scores each set in one pass.
+  The default-budget A/B therefore does test chunked loss evaluation.) At large n, when the forward rows fall below 4096, prediction chunks differ from the
   pin's and predictions may move by about one float32 ulp, the same size as changing
   `predict_batch_size` at the pin. This is kernel rounding, not a result change, and the
   implementation review checks the wording.
@@ -503,6 +506,14 @@ of 1, 2, 4, 5, 6, 8, 9, 12, 16, 32, 64 and 100 matched. Review 1 measured invari
   float32-ulp level) is a kernel batch-size effect; the thread records it and brings it to the
   implementation review, and it does not by itself make the change result-determining. Any
   non-identity at the default budget, or in the NumPy part, follows the rule of change 8.
+- **Loss-only differences (decided before launch).** If a comparison differs only in the loss
+  tuples, by float32-ulp-sized amounts, while `n_epochs`, `best_epoch`, every `state_dict`,
+  every prediction digest and every estimate and variance are identical, it is kernel rounding in
+  the loss-evaluation chunks: the reported losses are diagnostics, and nothing a study reads
+  moved. It is recorded and brought to the implementation review, and is not result-determining.
+  Any difference in `best_epoch`, a state, a prediction or an estimate follows change 8.
+- The A/B adds a build-only budget (`--budget build`: build chunk 23 rows, forward chunk at the
+  default), so a forced-budget difference splits into its build and forward parts.
 
 
 **A3. No 1,000-level categorical cell (changes 10 and 11).** `LongitudinalData.from_frame`
@@ -510,12 +521,19 @@ refuses a covariate with more than 50 levels (`_MAX_COVARIATE_LEVELS = 50`, `Dat
 it yourself"), so a 1,000-level column never reaches the joint fit. The harness layout already
 gives categorical columns 5 to 50 levels, so the widest one-hot expansion the joint path can see
 is in every cell, and token width is varied by p = 20, 100, 400 (calibration) and p = 300
-(held-out). The calibration grid drops its categorical cell (18 cells, 36 with twins) and the
-held-out set drops its 10k categorical cell.
+(held-out). The calibration grid drops its categorical cell and the held-out set drops its 10k
+categorical cell. After the design review of the briefs the grid adds a second worker cell
+(`n_jobs=4`, 30k, default network: the per-worker slope against the panel and helper terms) and
+a training-batch cell (`batch_size=1024`, 5k, default network: at the default batch of 64 the
+no-grad forward chunk always binds, so the activation term's batch branch was never measured):
+20 cells, 40 with twins. The held-out and check cells are `cells.py heldout`.
 
 **A4. Calibration cells run `max_epochs=2`; the R1 time cell carries a sidecar (changes 10 and
 11).** Every shape the joint phase holds (compact cache, chunk buffers, parameters, optimizer and
 best-state copies, activations) exists from the first epoch, so the calibration cells train two
-epochs; the held-out check cells (change 11) run the default epochs and test that claim. The R1
+epochs. The claim is tested in range by one control: the default network at 10k with its
+default epochs (RSS twin only), whose joint-phase reading must sit with the two-epoch 10k
+default cell (the remaining risk is allocator creep over epochs). Held-out tiny-network cells
+keep two epochs like the grid; the default-network R0 cells run the default epochs. The R1
 time cell records the joint and recursion phase walls apart, so F3, if needed, targets the slower
 phase. Runner brief: `rows/X167/fixes/F1/guard/runner-brief.md`.

@@ -8,10 +8,10 @@ result.
 
 ## What each job measures
 
-- **B, calibration** (plan change 10): 18 grid cells, each twice (an RSS twin `-rss` and a traced
-  twin `-traced`), 36 cells. Every cell records, through the probe's sidecar, the joint phase's
+- **B, calibration** (plan change 10): 20 grid cells, each twice (an RSS twin `-rss` and a traced
+  twin `-traced`), plus one default-epoch control (RSS only): 41 cells. Every cell records, through the probe's sidecar, the joint phase's
   resident high-water (Linux `VmHWM`, reset at fit start), the traced NumPy peak (traced twins),
-  summed PSS of the process tree and `/dev/shm` growth (the `n_jobs=4` cell), phase walls, and
+  summed PSS of the process tree and `/dev/shm` growth (the `n_jobs=4` cells), phase walls, and
   the shape counts (n, S, W, folds, rows, parameters, chunk rows). The X167 thread fits the
   memory guard's joint-fit term to these records afterwards.
 - **C, R1 time** (plan change 11): one cold fit of the default Deep LTMLE route at R1
@@ -46,6 +46,7 @@ uv venv venv --python 3.13
 uv pip install --python venv/bin/python -e "branch[dev,study]" psutil
 uv pip install --python venv/bin/python torch --index-url https://download.pytorch.org/whl/cpu
 source venv/bin/activate
+python -c "import torch; print(torch.__version__)"     # must end in +cpu, else stop and report
 G=/tmp/x167-cal/plans/rows/X167/fixes/F1/guard
 ```
 
@@ -63,32 +64,42 @@ PYTHONPATH=/tmp/x167-cal/pin/src python -c "import cleverly; print(cleverly.__fi
 
 Smoke (every job, about 30 s): `python $G/cells.py smoke /tmp/x167-cal/smoke && PYTHONPATH=/tmp/x167-cal/branch/src python $G/run.py /tmp/x167-cal/smoke`.
 Both cells must print `completed`. Then `cat /tmp/x167-cal/smoke/*-rss/sidecar.jsonl`: it must
-show `"hwm_reset": true`. If either check fails, stop and report the output.
+show `"hwm_reset": true` AND `hwm_baseline` smaller than `hwm_before_reset` (the reset really
+lowered the high-water mark). If either check fails, stop and report the output.
 
-## Job B: calibration (36 cells, one at a time)
+Job D also smokes the pin: `python $G/cells.py smoke-plain /tmp/x167-cal/smoke-pin && PYTHONPATH=/tmp/x167-cal/pin/src python $G/run.py /tmp/x167-cal/smoke-pin`
+must print `completed`.
+
+## Job B: calibration (41 cells, one at a time)
 
 ```bash
 python $G/cells.py calibration /tmp/x167-cal/out
 cd /tmp/x167-cal && nohup env PYTHONPATH=/tmp/x167-cal/branch/src python $G/run.py /tmp/x167-cal/out > /tmp/x167-cal/run-b.log 2>&1 &
 ```
 
-Expected: about 2 to 4 h in all (tiny-network cells under a minute each; the default-network
-cells at 30,000 are the longest, traced twins about twice the RSS twin). Nothing else may run on
+Expected: about 4 to 7 h in all (tiny-network cells under a minute each; the default-network
+cells at 30,000 and the default-epoch control `...-full-rss` are the longest, traced twins about
+twice the RSS twin). Nothing else may run on
 the machine during the job (RSS readings). One cell at a time is part of the design: never start
 a second `run.py`.
 
-## Job C: R1 time cell
+## Job C: R1 time cell (exactly 4 cores)
+
+The decision rule is about 4 cores. If `nproc --all` is below 4, stop and report. If it is above
+4, prefix the `run.py` command with `taskset -c 0-3` (the sidecar's `counts.torch_threads`
+records what torch used; report it).
 
 ```bash
 python $G/cells.py time-r1 /tmp/x167-cal/out
-cd /tmp/x167-cal && nohup env PYTHONPATH=/tmp/x167-cal/branch/src python $G/run.py /tmp/x167-cal/out > /tmp/x167-cal/run-c.log 2>&1 &
+cd /tmp/x167-cal && nohup env PYTHONPATH=/tmp/x167-cal/branch/src [taskset -c 0-3] python $G/run.py /tmp/x167-cal/out > /tmp/x167-cal/run-c.log 2>&1 &
 ```
 
-Expected 3 to 4.5 h (wall budget 6 h). When it finishes, read the cold wall (`record.json`
-`fits[0].wall`, or the `wall` of the cold record). If it is within 15% of 1 h (51 to 69 min) or of
-4 h (204 to 276 min), also run `python $G/cells.py time-r1-repeat /tmp/x167-cal/out` and the same
-`run.py` line (two more runs, one after the other, same machine). Otherwise stop after one run.
-Nothing else may run on the machine.
+Expected 3 to 4.5 h (wall budget 6 h). When it finishes, read the cold wall: for status
+`completed`, `record.json` `fits[0].wall`; for status `timed_out`, `unfinished_fits[0].seconds_so_far`
+(a timed-out cell is a result: it ran past 6 h). If the wall is within 15% of 1 h (51 to 69 min)
+or of 4 h (204 to 276 min), also run `python $G/cells.py time-r1-repeat /tmp/x167-cal/out` and the
+same `run.py` line (two more runs, one after the other, same machine; this can add about 9 h).
+Otherwise stop after one run. Nothing else may run on the machine.
 
 ## Job D: pin-vs-branch pair (same machine, back to back)
 
@@ -101,7 +112,8 @@ nohup sh -c 'PYTHONPATH=/tmp/x167-cal/pin/src python '$G'/run.py /tmp/x167-cal/o
   > /tmp/x167-cal/run-d.log 2>&1 &
 ```
 
-Expected about 1 to 1.5 h per tree. Nothing else may run on the machine.
+Expected about 2 to 3 h per tree (cold fit plus 3 warm repeats; wall budget 8 h per tree).
+Nothing else may run on the machine.
 
 ## Polling, restart and checkpoints (all jobs)
 
@@ -110,8 +122,10 @@ FOREGROUND (`sleep 300; tail -n 5 /tmp/x167-cal/run-*.log`) until `run.py` has e
 guard/run.py` prints nothing). Never end the turn mid-run. The checkpoint is a finished cell
 directory: after a machine restart, redo the setup if `/tmp/x167-cal` is gone (then the cells
 restart), else rerun the same `run.py` command. `run.py` skips finished cells and reruns an
-interrupted cell from scratch (it deletes the stale sidecar first). A cell that ends `rejected`,
-`failed`, `oom` or `timeout` is a result, not something to rerun: record it.
+interrupted cell from scratch (it deletes the stale sidecar first). A cell that ends with any
+status other than `completed` (the harness writes `rejected`, `refused`, `memory_guarded`,
+`error`, `memory_error`, `timed_out`, `memory_budget`, `killed`) is a result, not something to
+rerun: record it with the record's `exception.message` if any.
 
 Push checkpoints during the run: after every few finished cells (B) or each finished cell (C, D),
 copy the finished cell directories (all small JSON files) into

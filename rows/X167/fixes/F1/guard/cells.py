@@ -15,6 +15,9 @@ Sets:
   epoch, so epochs beyond the second change time, not the peak (the plan's grid varies counts,
   not epochs).  The default network runs at every n and at the widest T and R.
 - ``smoke``: the base cell's two twins at n 2,000 (the runner's first step).
+- ``smoke-plain``: the base cell at n 2,000 without a sidecar (runs on the pin too).
+- ``heldout``: change 10's held-out cells and change 11's check cells (run after the
+  implementation review; never in the fit).
 - ``time-r1``: change 11's time cell: R1 (n 100,000, p 100, L1), the default ``TDTransformer()``,
   ``joint_initial="network"``, the default 10 folds, ``n_jobs=1``, cold fit only, library thread
   defaults (``blas_threads`` unset, so torch uses every core), wall budget 6 h; with a sidecar, so
@@ -62,7 +65,7 @@ def _spec(cell_id: str, data: dict, options: dict, *, learner: str = "L0", n_job
 
 
 def _calibration(base_n: int = 5000, smoke: bool = False) -> list[tuple[str, dict, dict, int]]:
-    base = {"n": base_n, "p": 100, "nodes": 5, "R": 2, "network": "tiny", "members": 1, "jobs": 1}
+    base = {"n": base_n, "p": 100, "nodes": 5, "R": 2, "network": "tiny", "members": 1, "jobs": 1, "batch": None}
     grid: list[dict] = []
     if smoke:
         grid.append(dict(base))
@@ -74,15 +77,43 @@ def _calibration(base_n: int = 5000, smoke: bool = False) -> list[tuple[str, dic
         grid += [dict(base, nodes=3), dict(base, nodes=8), dict(base, nodes=8, network="default")]
         grid += [dict(base, R=1), dict(base, R=4), dict(base, R=4, network="default")]
         grid += [dict(base, members=5), dict(base, jobs=4)]
+        # Design review: a second worker cell (the per-worker slope against the panel and helper
+        # terms) and a training-batch cell (the activation term's batch branch; at the default
+        # batch of 64 the no-grad forward chunk always binds).
+        grid += [dict(base, n=30000, network="default", jobs=4), dict(base, network="default", batch=1024)]
     out = []
     for c in grid:
         name = (f"cal-n{c['n']}-p{c['p']}-T{c['nodes']}-R{c['R']}-"
-                f"{c['network']}-m{c['members']}-j{c['jobs']}")
+                f"{c['network']}-m{c['members']}-j{c['jobs']}" + (f"-b{c['batch']}" if c["batch"] else ""))
         data = {"n": c["n"], "p": c["p"], "nodes": c["nodes"]}
         options = {"network": c["network"], "max_epochs": 2, "n_networks": c["members"],
                    "regimens": c["R"], "joint_initial": "network"}
+        if c["batch"]:
+            options["batch_size"] = c["batch"]
         out.append((name, data, options, c["jobs"]))
     return out
+
+
+def _heldout() -> list[tuple[str, dict, dict, int, str, int]]:
+    """Change 10's held-out cells (one per fitted count, off the grid) and change 11's ladder
+    cells; never used in the fit.  Tiny-network cells keep two epochs, like the grid; the
+    default-network cells run the default epochs."""
+    tiny = {"network": "tiny", "max_epochs": 2, "n_networks": 1, "regimens": 2, "joint_initial": "network"}
+    default = {"network": "default", "n_networks": 1, "regimens": 2, "joint_initial": "network"}
+    d = {"n": 10000, "p": 100, "nodes": 5}
+    h = 3600
+    return [
+        ("held-n10000-p100-T6-R2-tiny", dict(d, nodes=6), tiny, 1, "L0", 3 * h),
+        ("held-n10000-p100-T5-R3-tiny", d, dict(tiny, regimens=3), 1, "L0", 3 * h),
+        ("held-n10000-p100-T5-R2-tiny-m3", d, dict(tiny, n_networks=3), 1, "L0", 3 * h),
+        ("held-n10000-p300-T5-R2-tiny", dict(d, p=300), tiny, 1, "L0", 3 * h),
+        ("held-n10000-p100-T5-R2-tiny-j4", d, tiny, 4, "L0", 3 * h),
+        ("held-n10000-p100-T5-R2-tiny-stack", d, dict(tiny, joint_initial="stack"), 1, "L0", 3 * h),
+        ("held-n10000-p100-T5-R2-tiny-f1", d, dict(tiny, n_folds=1), 1, "L0", 3 * h),
+        ("held-n100000-p100-T5-R2-tiny", dict(d, n=100000), tiny, 1, "L0", 6 * h),
+        ("held-R0-default", dict(d, n=100000), default, 1, "L0", 8 * h),
+        ("held-R0-default-j4", dict(d, n=100000), default, 4, "L0", 8 * h),
+    ]
 
 
 def cells(name: str, out_root: str) -> list[dict]:
@@ -95,6 +126,27 @@ def cells(name: str, out_root: str) -> list[dict]:
                 if twin == "traced":
                     opts["traced"] = True
                 specs.append(_spec(cid, data, opts, n_jobs=jobs))
+        if name == "calibration":
+            # In-range epoch control (amendment A4): the default network at 10k with its default
+            # epochs, RSS twin only; it is fitted like any calibration cell, and the thread checks
+            # that its joint-phase reading sits with the two-epoch 10k default cell.
+            cid = "cal-n10000-p100-T5-R2-default-m1-j1-full-rss"
+            specs.append(_spec(cid, {"n": 10000, "p": 100, "nodes": 5},
+                               {"network": "default", "n_networks": 1, "regimens": 2, "joint_initial": "network",
+                                "sidecar": os.path.join(out_root, cid, "sidecar.jsonl")}, wall=6 * 3600))
+    elif name == "smoke-plain":
+        specs.append(_spec("smoke-plain", {"n": 2000, "p": 100, "nodes": 5},
+                           {"network": "tiny", "max_epochs": 2, "joint_initial": "network"}))
+    elif name == "heldout":
+        for cell_id, data, options, jobs, learner, wall in _heldout():
+            for twin in ("rss", "traced"):
+                if twin == "traced" and data["n"] >= 100000:
+                    continue  # the traced twin at 100k would run hours longer; RSS decides there
+                cid = f"{cell_id}-{twin}"
+                opts = dict(options, sidecar=os.path.join(out_root, cid, "sidecar.jsonl"))
+                if twin == "traced":
+                    opts["traced"] = True
+                specs.append(_spec(cid, data, opts, n_jobs=jobs, learner=learner, wall=wall))
     elif name in ("time-r1", "time-r1-repeat"):
         ids = ["time-r1"] if name == "time-r1" else ["time-r1-r2", "time-r1-r3"]
         for cid in ids:
@@ -104,7 +156,7 @@ def cells(name: str, out_root: str) -> list[dict]:
                                learner="L1", wall=6 * 3600))
     elif name == "pair10k":
         specs.append(_spec("pair10k", {"n": 10000, "p": 100}, {"network": "default", "joint_initial": "network"},
-                           repeats=3, wall=4 * 3600))
+                           repeats=3, wall=8 * 3600))
     else:
         raise SystemExit(f"unknown set {name!r}")
     return specs

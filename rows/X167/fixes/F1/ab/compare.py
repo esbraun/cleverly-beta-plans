@@ -27,7 +27,10 @@ def main() -> None:
 
     def note(kind: str, diff: float) -> None:
         report["mismatch"][kind] = report["mismatch"].get(kind, 0) + 1
-        report["max_abs"][kind] = max(report["max_abs"].get(kind, 0.0), diff)
+        if diff != diff:  # a digest mismatch has no size: record it as such, never as 0.0
+            report["max_abs"][kind] = "digest"
+        elif report["max_abs"].get(kind) != "digest":
+            report["max_abs"][kind] = max(report["max_abs"].get(kind, 0.0), diff)
 
     for da, db in zip(ra["draws"], rb["draws"], strict=True):
         for name, ea in da["estimates"].items():

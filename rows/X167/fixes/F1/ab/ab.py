@@ -4,7 +4,7 @@ Run from a cleverly-tmle checkout (the pin or the branch) with that checkout's v
 
     OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
     python <plans>/rows/X167/fixes/F1/ab/ab.py --study g63|sd --draws 4 \
-        --budget default|forced --label <run label> --out <scratch dir>
+        --budget default|build|forced --label <run label> --out <scratch dir>
 
 For each of the first ``--draws`` primary replicates of the study it draws the frame and fits
 the primary arm (G63 ``J``, S-d ``JS``) exactly as the study's ``_replicate`` does, captures every
@@ -15,7 +15,9 @@ state_dict array, the held-out predictions' digest, wall time per fit) and
 
 ``--budget forced`` (branch only) patches ``_build_rows`` to 23 rows and ``_forward_rows`` to 64
 rows (plan amendment A2: the build chunk small and not dividing n, the forward chunk a power of
-two). Folds run with the estimator's default ``n_jobs=1``, so the patches hold.
+two). ``--budget build`` patches only ``_build_rows`` (23 rows) and leaves the forward chunk at the
+default, so a forced-budget difference can be split into build-side and forward-side parts (the
+forward rows also set the loss-evaluation chunk). Folds run with the estimator's default ``n_jobs=1``, so the patches hold.
 """
 
 from __future__ import annotations
@@ -79,7 +81,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--study", choices=("g63", "sd"), required=True)
     parser.add_argument("--draws", type=int, default=4)
-    parser.add_argument("--budget", choices=("default", "forced"), default="default")
+    parser.add_argument("--budget", choices=("default", "build", "forced"), default="default")
     parser.add_argument("--label", required=True)
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
@@ -94,13 +96,14 @@ def main() -> None:
 
         arm = "JS"
 
-    if args.budget == "forced":
+    if args.budget in ("build", "forced"):
         from cleverly.learners.torch import transformer as transformer_module
 
         if not hasattr(transformer_module, "_build_rows"):
             raise SystemExit("--budget forced needs the branch (no _build_rows at this commit)")
         transformer_module._build_rows = lambda tokens: 23
-        transformer_module._forward_rows = lambda spec: 64
+        if args.budget == "forced":
+            transformer_module._forward_rows = lambda spec: 64
 
     captured: list = []
     original = joint_module.fit_networks
@@ -153,6 +156,7 @@ def main() -> None:
             (ln.split(":", 1)[1].strip() for ln in open("/proc/cpuinfo") if "model name" in ln),
             "",
         ),
+        "torch": __import__("torch").__version__,
         "draws": draws,
     }
     (args.out / f"{args.label}-{args.study}.json").write_text(json.dumps(record, indent=1))

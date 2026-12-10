@@ -22,7 +22,10 @@ def finished(cell_dir: str, spec: dict) -> bool:
     record = os.path.join(cell_dir, "record.json")
     if not os.path.exists(record):
         return False
-    status = json.load(open(record)).get("status")
+    try:
+        status = json.load(open(record)).get("status")
+    except (OSError, ValueError):  # a record cut off by a restart: rerun the cell
+        return False
     if status is None or status == "running":
         return False
     side = spec["route_options"].get("sidecar")
@@ -43,7 +46,10 @@ def main() -> None:
             os.remove(side)
         subprocess.run([sys.executable, "-m", "harness", "cell", os.path.join(cell_dir, "spec.json"), "--out", cell_dir],
                        cwd=HARNESS, check=False)
-        rec = json.load(open(os.path.join(cell_dir, "record.json"))) if os.path.exists(os.path.join(cell_dir, "record.json")) else {}
+        try:
+            rec = json.load(open(os.path.join(cell_dir, "record.json")))
+        except (OSError, ValueError):
+            rec = {}
         print(cid, rec.get("status"), rec.get("peak_rss"), [round(f["wall"]) for f in rec.get("fits", [])], flush=True)
 
 
