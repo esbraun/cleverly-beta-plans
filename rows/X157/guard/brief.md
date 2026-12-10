@@ -5,7 +5,7 @@ code, cells, thresholds or seeds, and do not rerun a finished cell to change a r
 
 - **Model and effort:** Sonnet 5.5, medium.
 - **Box:** a 4-core, about 15 GB cloud session; nothing else running.
-- **cleverly-tmle:** main at `530661c9` (detached checkout). Build a venv with `pip install -e .[all]`
+- **cleverly-tmle:** main at `530661c9` (detached checkout). Build a venv with `pip install -e .[all] "scikit-learn<1.10"`
   and `pip install psutil`. Record the commit in the report. Every record stamps it too.
 - **plans:** branch `claude/x157-guard-run`, created from `claude/project-thread-5qwg4g` at the
   commit that holds this brief.
