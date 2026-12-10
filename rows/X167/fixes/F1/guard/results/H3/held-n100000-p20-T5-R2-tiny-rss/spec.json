@@ -1,21 +1,4 @@
 {
- "cell_id": "held-n100000-p20-T5-R2-tiny-rss",
- "route": "/tmp/x167-cal/plans/rows/X167/probes/deep_route.py:build",
- "data": {
-  "family": "longitudinal",
-  "n": 100000,
-  "p": 20,
-  "nodes": 5
- },
- "learner": "L0",
- "route_options": {
-  "network": "tiny",
-  "max_epochs": 2,
-  "n_networks": 1,
-  "regimens": 2,
-  "joint_initial": "network",
-  "sidecar": "/tmp/x167-cal/out/held-n100000-p20-T5-R2-tiny-rss/sidecar.jsonl"
- },
  "repeats": 0,
  "n_jobs": 1,
  "blas_threads": null,
@@ -26,5 +9,23 @@
  "memory_budget_bytes": 13958643712,
  "max_memory_bytes": null,
  "plan": false,
- "poll_seconds": 0.2
+ "poll_seconds": 0.2,
+ "learner": "L0",
+ "route_options": {
+  "network": "tiny",
+  "max_epochs": 2,
+  "n_networks": 1,
+  "regimens": 2,
+  "joint_initial": "network",
+  "sidecar": "/tmp/x167-cal/out/held-n100000-p20-T5-R2-tiny-rss/sidecar.jsonl"
+ },
+ "cell_id": "held-n100000-p20-T5-R2-tiny-rss",
+ "route": "/tmp/x167-cal/plans/rows/X167/probes/deep_route.py:build",
+ "data": {
+  "family": "longitudinal",
+  "n": 100000,
+  "p": 20,
+  "nodes": 5
+ },
+ "harness_root": "/tmp/x167-cal/plans/external-review/library-audit-2026-12-06"
 }

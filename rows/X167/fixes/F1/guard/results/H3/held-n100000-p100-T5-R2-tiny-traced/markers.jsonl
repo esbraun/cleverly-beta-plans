@@ -5,3 +5,6 @@
 {"stage": "build", "event": "start", "t": 1796943951.8047426, "rss": 354525184}
 {"stage": "build", "event": "end", "t": 1796943951.8377886, "rss": 371982336}
 {"stage": "fit0", "event": "start", "t": 1796943951.9101439, "rss": 371986432}
+{"stage": "fit0", "event": "end", "t": 1796944382.7254798, "rss": 1274527744}
+{"stage": "report", "event": "start", "t": 1796944382.8064055, "rss": 1289846784}
+{"stage": "report", "event": "end", "t": 1796944382.8268898, "rss": 1290215424}
