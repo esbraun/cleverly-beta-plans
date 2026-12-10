@@ -19,7 +19,8 @@ forced (23 rows), and once with both forced (build chunk 23 rows, forward chunk 
 - pin: cleverly-tmle `4b50873d`
 - branch: cleverly-tmle `claude/x167-f1` at the commit named in the coordinator's start message
   (record `git rev-parse HEAD`)
-- scripts: cleverly-beta-plans main, `rows/X167/fixes/F1/ab/ab.py` and `compare.py`
+- scripts: cleverly-beta-plans at the commit named in the start message (branch
+  `claude/project-thread-02mm12` until plans PR #1554 merges), `rows/X167/fixes/F1/ab/ab.py` and `compare.py`
 
 ## Setup (one venv for both trees: "same venv" is part of the proof)
 
@@ -35,7 +36,7 @@ uv pip install --python venv/bin/python -e "branch[dev,study]"
 uv pip install --python venv/bin/python torch --index-url https://download.pytorch.org/whl/cpu
 venv/bin/python -c "import torch; print(torch.__version__)"   # must end in +cpu, else stop and report
 export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
-PLANS=<path to a cleverly-beta-plans main checkout>
+PLANS=<path to a cleverly-beta-plans checkout at that commit>
 ```
 
 Each run puts its tree first on the path, and runs from inside that tree. Check it once per tree:
