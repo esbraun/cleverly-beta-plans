@@ -156,9 +156,11 @@ One dated entry per step, newest last.
 - 2026-12-10: families study rerun merged on tmle `claude/x132-lafam-run` (918b9083): every gate passes and all 17 verdicts are unchanged; only the law CS diagnostic rows move. Shard seconds: S1 8,574.8, S2 6,721.2, S3 9,289.9, S4 5,697.6. Registration committed on tmle `claude/x132-lafam-reg` (54ea8703, stacked on #1118's head 2f2d0cfb); its PR opens after #1118 merges.
 - 2026-12-10: designs (plan C 2.6) on tmle `claude/x132-designs`. Replicate member 740d9a0e: groups merge to at most nu - 10, reference F(G, nu - G + 1), descriptive. Two-phase member 12676e4b: augmented moment with G(V) cross-fitted on the cohort folds by the phase-one learner, variance = population term + phase-two sampling term, chi-square reference `chi_square_two_phase`, descriptive until P0-C; draws > 0 raises. Tests in `tests/unit/test_weight_calibration_two_phase.py` (Monte Carlo with an oracle G, augmentation witness with three mutations, member identity, end-to-end fit). Case-control stays refused. Eric's card on shipping 0.2.11 without the design checks (recommended) is unanswered.
 
-### Handoff (2026-12-10)
+- 2026-12-10: case-control member f6b60be142: bootstrap-t within outcome strata (whole matched sets), sandwich at floor 80 as the fallback, descriptive. Design balance bands 2efa7d9ee6: A's linearization with the design variance (replicate variance and t(nu); the stratified sandwich of the case-control strata or matched sets, plus the estimated-prevalence term; the two-phase augmented variance with its centre shift). All three band references are descriptive (`DESIGN_BAND_FORMS`): no finding is called and `passed` is None until P0-C gates them; draws > 0 with a design raises; an in-sample design fit reads `IW_IN_SAMPLE`. Tests `tests/unit/test_balance_bands_designs.py`. Docs still to do (designs PR): scope-and-refusals X132 row and validation-methods refusals paragraph still say the designs refuse.
 
-- **State.** #1118 (families) waits on CI (queue cap). Registration branch ready. Designs branch has the replicate and two-phase members, both descriptive.
-- **Running jobs.** None (lafam runners done; their scratch and checkpoints can go).
-- **Open decisions.** Eric card: ship 0.2.11 without the sampling-design checks.
-- **Next step.** Merge #1118 when green, open the registration PR. On designs: case-control candidates (bootstrap-t within strata or matched sets; stratified sandwich at floor 80), design balance bands (t(nu)), P0-C pilots at 10,000 reps, declaration, Opus study review, runners, registration, docs, designs PR.
+### Handoff (2026-12-10, designs)
+
+- **State.** #1118 (families) waits on CI (queue cap); registration branch `claude/x132-lafam-reg` ready. Designs branch `claude/x132-designs` (2efa7d9ee6) has all three members and the design bands, all descriptive.
+- **Running jobs.** None.
+- **Open decisions.** Eric card: ship 0.2.11 without the sampling-design checks (recommended).
+- **Next step.** Merge #1118 when green, open the registration PR. Designs: P0-C design rows (5.2 table: two-phase, case-control (i)/(ii), replicate F and floor-40, design bands) in the families pilot, Opus study review, runners, then gate or keep descriptive per the result, docs, designs PR.
