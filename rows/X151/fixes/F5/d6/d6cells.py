@@ -14,10 +14,12 @@ names. Only R and the seed stream differ. R is sized by supported fits in the c_
 The arms (`ARMS`): each fit is fitted once at the library's defaults, and the four arms are formed
 from that fit by the library's own `with_arm_leverage` under the arm's constants (d6.py):
 
-- A0, the D5 rule: no clustered term. It is also the mutation control of the term.
-- A1, the transfer: allowance + kappa max(0, 1 - c_fac / r_fac).
+- A0, the D5 rule: no clustered term. It is the null arm: it may pass ("did not replicate").
+- A1, the transfer: allowance + kappa max(0, 1 - c_fac / r_fac). The theory arm, expected to fail.
 - A2, the bracket: allowance + kappa.
-- T, the twin label: A0's interval, labelled where the clustered factor count is under F.
+- A3, the wide bracket: allowance + 4 (A_TOP, the top of D5's b grid, on clustered fits only).
+- T, the twin label: A0's interval, labelled where the clustered factor count is under F. Measured,
+  not expected selectable (rule 4's outcome-blind cost).
 
 kappa = (z^2 + 1) / 2 at z = z_0.975 (2.4207), the first-order t term (declaration "Theory").
 
@@ -40,12 +42,14 @@ F = 20.0                               # ARM_SUPPORT_FLOOR at the D5 selection; 
 B = 0.0                                # ARM_LEVERAGE_ALLOWANCE at the D5 selection; not varied in D6
 Z = float(norm.ppf(0.975))
 KAPPA = (Z * Z + 1.0) / 2.0            # t_{0.975, nu}^2 ~ z^2 (1 + (z^2 + 1) / (2 nu)): the 1/nu term
+A_TOP = 4.0                            # the top of D5's pre-declared b grid (d5cells.BS): arm A3's allowance
 COST = {"c1_cf": C5.COST["c1_cf"]}     # CPU s a replicate (d5 smoke.md; D6's smoke.md re-measures)
 
 # (name, CLUSTER_ARM_ALLOWANCE, CLUSTER_ARM_TRANSFER, CLUSTER_ARM_LABEL), in selection order
 ARMS = (("A0", 0.0, True, False),
         ("A1", KAPPA, True, False),
         ("A2", KAPPA, False, False),
+        ("A3", A_TOP, False, False),
         ("T", 0.0, True, True))
 ARM_NAMES = tuple(a[0] for a in ARMS)
 LABEL_ARM = "T"

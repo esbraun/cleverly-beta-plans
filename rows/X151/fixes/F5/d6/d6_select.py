@@ -8,30 +8,39 @@ unit must be present, no other unit file may be, no (cell, rep, estimand) may re
 must carry RUN, d6.CLEVERLY_COMMIT and the seed name x151-f5-d6. --smoke KEY reads a partial key
 and checks none of that; its output is not a selection.
 
-Per arm k of `d6cells.ARMS`, in the order A0, A1, A2, T:
+Per arm k of `d6cells.ARMS`, in the order A0, A1, A2, A3, T (design review findings A to C):
 
 - Supported: an unerrored fit with c_lab >= F (F = 20). Under arm T the fits it newly labels
   (lab_T and not lab_A0) leave the supported set (`drops`). Coverage: the truth inside
-  [lo_k, hi_k]; a missing interval is not covered.
-- Rule 1 (D5's rule 1', unchanged): per gated cell-estimand (the 12 clustered cells and the two
-  clustered controls), the bands [F, 2F), [2F, 4F), [4F, inf), [F, 4F/3) and c_fac < F; each band
-  of >= 200 fits gives binom.cdf(x, n, 0.935) and Phi((r - 0.94) / s) for the SE ratio r; Holm at
-  0.01 over all of them.
-- Rule 2 (D5's rule 2', unchanged): per group (contrast, arm mean, ATT) the pooled bands of the
-  gated cells, merged top-down under 400; Holm at 0.01 over binom.cdf(x, n, 0.95); every merged
-  band's CP99 lower end >= 0.92, and the near-floor band's when it holds >= 2000 fits.
+  [lo_k, hi_k]; a missing interval is not covered. The stratum: a gated cell's supported fits with
+  c_fac < F (D5's band "c_fac<F").
+- Rule 1 (gated on the stratum): per gated cell-estimand (the 12 clustered cells and the two
+  clustered controls), the c_fac < F band; a band of >= 200 fits gives binom.cdf(x, n, 0.935) and
+  Phi((r - 0.94) / s) for the SE ratio r; Holm at 0.01 over all of them.
+- Rule 2 (gated on the stratum): per group (contrast, arm mean, ATT) the pooled c_fac < F band of
+  the gated cells. A pooled band of >= 400 fits is tested: Holm at 0.01 over the groups'
+  binom.cdf(x, n, 0.95), and its CP99 lower end >= 0.92. A smaller pooled band is "small": reported,
+  not tested, and it does not block (the ATT group's stratum holds about 100 fits).
+- The guard (no new rejection outside the stratum): D5's full rules 1' and 2' (every band, every
+  merged pooled band, the near-floor band) are evaluated for the arm and for A0. Every rejection
+  of the full rules other than a c_fac < F band of rule 1 (`outside`) must also be a rejection of
+  A0's full rules on the same band. A1 to A3 only widen and keep A0's fits, so they cannot add one;
+  only T's change of composition can. The full rules are otherwise report-only, and A0's outside
+  rejections are filed under rule 4' (they belong to D5's rule, not to an arm).
 - Rule 3 (per-law twin): for each of the 34 (law, estimand) pairs, the stratum (the `_id` cell's
   supported fits with c_fac < F, const_cl == 0, not dropped) against the twin (the `_noid` cell's
-  supported fits), the twin weighted to the stratum's c_lab bins (D5's `twin_stat`); p = Phi(d / se)
-  for H0: d >= 0, p = 1 where the stratum is empty; Holm at 0.01 over the 34. D5's pooled twin
+  supported fits), the twin weighted to the stratum's c_lab bins (D5's `twin_stat`); p =
+  Phi((d + delta) / se) for H0: d >= -delta, delta = 0.95 - 0.935 = 0.015 (E4's own tolerance,
+  `TWIN_MARGIN`); p = 1 where the stratum is empty; Holm at 0.01 over the 34. D5's pooled twin
   statistic is reported, not gated.
 - Rule 4 (controls): of each clustered control estimand's A0-supported fits, the share still
   supported under arm k is >= 0.99.
-- Pass: rules 1-4 pass and no group is unresolved. Selection: the first arm that passes. A0 passing
-  means D5's finding A did not replicate on the fresh stream and nothing ships; A1 or A2 ships
-  CLUSTER_ARM_ALLOWANCE = kappa with CLUSTER_ARM_TRANSFER True or False; T ships
+- Pass: rules 1-4 and the guard pass. Selection: the first arm that passes. A0 passing means D5's
+  finding A did not replicate on the fresh stream and nothing ships; A1, A2 or A3 ships its
+  CLUSTER_ARM_ALLOWANCE (kappa, kappa, 4) and CLUSTER_ARM_TRANSFER (True, False, False); T ships
   CLUSTER_ARM_LABEL = True. No arm passing is rule 6': nothing ships, the plan returns to review and
-  D6 is not rerun. D5's filing rule (rule 4') is reported at the selected arm, or at A0.
+  D6 is not rerun. D5's filing rule (rule 4') is reported at the selected arm, or at A0, on the
+  full rules.
 
 Defects, not outcomes (SystemExit, `checks`): any unit row with a recorded parity violation
 (d6.py); an arm that differs from A0 on an unclustered cell or on ct_equal100; T's new label not
@@ -48,7 +57,7 @@ import zlib
 
 import numpy as np
 import pandas as pd
-from scipy.stats import norm
+from scipy.stats import binom, norm
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 D5DIR = os.path.join(HERE, "..", "d5")
@@ -57,13 +66,15 @@ sys.path.insert(1, D5DIR)
 import d5_select as D5S  # noqa: E402  (D5's rules 1' and 2', twin statistic, Holm, CP)
 import d6cells as C  # noqa: E402
 
-CLEVERLY_COMMIT = "606979f13b406389758778f936606d8f83756a62"   # d6.CLEVERLY_COMMIT (no library import here)
+CLEVERLY_COMMIT = "f07a51ada96ca81643c2143b54adefa3911c97af"   # d6.CLEVERLY_COMMIT (no library import here)
 SEED_NAME = "x151-f5-d6"
 SELECT_SEED = "x151-f5-d6-select"
 F = C.F
 ALPHA = D5S.ALPHA
 CONTROL_SHARE = 0.99
 B_BOOT = 2000
+TWIN_MARGIN = D5S.POOL_NULL - D5S.TAU   # rule 3's delta: E4's tolerance, 0.95 - 0.935 = 0.015
+LOWFAC = D5S.LOWFAC                     # the stratum band, "c_fac<F"
 WIDE_CONTROLS = ("ct_equal100",)        # treatment constant within its clusters: every arm is A0
 COLS = re.compile(r"^(cell|rep|est|truth|psi|err|clustered|c_lab|c_fac|r_fac|varies|const_cl|d5_c_lab|d5_c_fac|"
                   r"(lo|hi|df|mult|allow|lab)_[A-Z0-9]+|par_ship|par_lit|viol|plans_commit|cleverly_commit|seed_name)$")
@@ -206,7 +217,8 @@ def drops_for(R, arm):
 
 # ------------------------------------------------------------------------------- rules 3 and 4
 def twin_law_test(d, arm):
-    """Rule 3: per (law, estimand) twin comparison under `arm`, Holm at 0.01 over the 34 pairs."""
+    """Rule 3: per (law, estimand) twin comparison under `arm`, H0: d >= -TWIN_MARGIN, Holm at 0.01
+    over the 34 pairs."""
     cov = f"cov_{arm}"
     drop = d["drop_T"] if arm == C.LABEL_ARM else pd.Series(False, index=d.index)
     sup = d.ok & (d.c_lab >= F)
@@ -224,7 +236,8 @@ def twin_law_test(d, arm):
             row["matched"] = info["matched"]
             if len(ns):
                 dd, se, _ = D5S.twin_stat(xs, ns, xt, nt)
-                row.update(d=dd, se=se, p=float(norm.cdf(dd / se)) if se > 0 else (0.0 if dd < 0 else 1.0))
+                p = float(norm.cdf((dd + TWIN_MARGIN) / se)) if se > 0 else (0.0 if dd < -TWIN_MARGIN else 1.0)
+                row.update(d=dd, se=se, p=p)
         rows.append(row)
     rej = D5S.holm([r["p"] for r in rows], ALPHA)
     for j, r in enumerate(rows):
@@ -267,22 +280,75 @@ def widths(R, arm):
     return out
 
 
+# ------------------------------------------------------------------------------- rules 1-2 and the guard
+def stratum_rules(ev):
+    """Rules 1 and 2 as gated: the c_fac < F bands of D5's full evaluation `ev` (module docstring)."""
+    rows = [b for b in ev["bands"] if b["band"] == LOWFAC]
+    tests = []
+    for b in rows:
+        if "p_cov" in b:
+            key = (b["cell"], b["est"])
+            tests += [(b["p_cov"], key, LOWFAC, "coverage"), (b["p_se"], key, LOWFAC, "SE ratio")]
+    rej1 = [tests[j] for j in D5S.holm([t[0] for t in tests], ALPHA)] if tests else []
+    rule2, fam = {}, []
+    for g in D5S.XF_GROUPS:
+        x = sum(b["x"] for b in rows if b["group"] == g)
+        n = sum(b["n"] for b in rows if b["group"] == g)
+        r = {"x": x, "n": n, "point": x / n if n else float("nan"),
+             "cp_lo": D5S.cp_lo(x, n) if n else float("nan"), "status": "small"}
+        if n >= D5S.POOL_MIN:
+            r["status"] = "fail" if r["cp_lo"] < D5S.CP_BAR else "pass"
+            fam.append((float(binom.cdf(x, n, D5S.POOL_NULL)), g))
+        rule2[g] = r
+    rej2 = [fam[j] for j in D5S.holm([f[0] for f in fam], ALPHA)] if fam else []
+    for _, g in rej2:
+        rule2[g]["status"] = "fail"
+    fail = bool(rej1) or any(v["status"] == "fail" for v in rule2.values())
+    return {"m": len(tests), "min_p": min(t[0] for t in tests) if tests else None, "rule1_rejected": rej1,
+            "rule2": rule2, "rule2_rejected": rej2, "outcome": "fail" if fail else "pass"}
+
+
+def outside(ev):
+    """The rejections of D5's full rules 1' and 2' in `ev` other than a c_fac < F band of rule 1."""
+    out = set()
+    for _, key, band, kind in ev["rule1_rejected"]:
+        if band != LOWFAC:
+            out.add(("rule 1", key, band, kind))
+    for _, g, names in ev["rule2_rejected"]:
+        out.add(("rule 2", g, tuple(names), "Holm 0.95"))
+    for g, v in ev["rule2"].items():
+        for b in v["bands"]:
+            if b["cp_lo"] < D5S.CP_BAR:
+                out.add(("rule 2", g, tuple(b["bands"]), "CP99"))
+        if v["near"]["tested"] and v["near"]["cp_lo"] < D5S.CP_BAR:
+            out.add(("rule 2", g, (D5S.NEAR,), "CP99 near-floor"))
+    return out
+
+
 # ------------------------------------------------------------------------------- the selection
 def judge(d, B=B_BOOT, quiet=True):
     """Every arm's rules on a prepared frame; the selection. Returns {arm: result, "selected": ...}."""
     R = Readings(d, B)
     sets = gated_sets(R)
     out = {}
+    base = None
     for k, arm in enumerate(C.ARM_NAMES):
-        ev = D5S.evaluate(R, sets, D5S.XF_GROUPS, k, F, drops_for(R, arm))
+        full = D5S.evaluate(R, sets, D5S.XF_GROUPS, k, F, drops_for(R, arm))
+        own = outside(full)
+        if base is None:
+            base = own                                  # A0, first in ARM_NAMES
+        new = sorted(own - base, key=str)
+        gated = stratum_rules(full)
         tw = twin_law_test(d, arm)
         cs = control_share(R, arm)
-        passed = ev["outcome"] == "pass" and not tw["fail"] and not cs["fail"]
-        out[arm] = {"eval": ev, "twin": tw, "control": cs, "widths": widths(R, arm), "pass": passed}
+        passed = gated["outcome"] == "pass" and not new and not tw["fail"] and not cs["fail"]
+        out[arm] = {"gated": gated, "eval": full, "outside": sorted(own, key=str), "new_outside": new,
+                    "twin": tw, "control": cs, "widths": widths(R, arm), "pass": passed}
     sel = next((arm for arm in C.ARM_NAMES if out[arm]["pass"]), None)
     at = sel or "A0"
     k = C.ARM_NAMES.index(at)
     out["rule4"] = (at, D5S.rule4(R, out[at]["eval"], sets, D5S.XF_GROUPS, k, F, drops_for(R, at)))
+    out["rule4_outside_A0"] = out["A0"]["outside"]
     out["selected"] = sel
     out["verdict"] = verdict(sel)
     return out
@@ -293,10 +359,10 @@ def verdict(sel):
         return "rule 6': no arm passes; nothing ships, the plan returns to review, D6 is not rerun"
     if sel == "A0":
         return "A0 passes: finding A did not replicate on the fresh stream; nothing ships"
-    if sel == "T":
+    if sel == C.LABEL_ARM:
         return "T: ship CLUSTER_ARM_LABEL = True (CLUSTER_ARM_ALLOWANCE stays 0)"
-    transfer = dict((a[0], a[2]) for a in C.ARMS)[sel]
-    return f"{sel}: ship CLUSTER_ARM_ALLOWANCE = {C.KAPPA:.6f}, CLUSTER_ARM_TRANSFER = {transfer}"
+    _, allowance, transfer, _ = next(a for a in C.ARMS if a[0] == sel)
+    return f"{sel}: ship CLUSTER_ARM_ALLOWANCE = {allowance:.6f}, CLUSTER_ARM_TRANSFER = {transfer}"
 
 
 # ------------------------------------------------------------------------------- report
@@ -310,12 +376,19 @@ def report(d, out):
     for arm in C.ARM_NAMES:
         r = out[arm]
         ev = r["eval"]
-        print(f"\n== arm {arm}: {'PASS' if r['pass'] else 'fail'} (rules 1-2 {ev['outcome']}, twin "
-              f"{'fail' if r['twin']['fail'] else 'pass'}, controls {'fail' if r['control']['fail'] else 'pass'})")
-        print(f"  rule 1: {ev['m']} tests, min p {ev['min_p']}, rejected "
+        gt = r["gated"]
+        print(f"\n== arm {arm}: {'PASS' if r['pass'] else 'fail'} (rules 1-2 on the stratum {gt['outcome']}, "
+              f"new outside rejections {len(r['new_outside'])}, twin {'fail' if r['twin']['fail'] else 'pass'}, "
+              f"controls {'fail' if r['control']['fail'] else 'pass'})")
+        print(f"  rule 1 (c_fac<F): {gt['m']} tests, min p {gt['min_p']}, rejected "
+              f"{[(t[1], t[2], t[3], round(t[0], 6)) for t in gt['rule1_rejected']]}")
+        for g, v in gt["rule2"].items():
+            print(f"  rule 2 (c_fac<F) {g}: {v['status']}; {v['x']}/{v['n']} = {v['point']:.4f} (CP99 lo {v['cp_lo']:.4f})")
+        print(f"  guard: outside rejections not in A0's: {r['new_outside']}")
+        print(f"  full rule 1 (report only): {ev['m']} tests, min p {ev['min_p']}, rejected "
               f"{[(t[1], t[2], t[3], round(t[0], 6)) for t in ev['rule1_rejected']]}")
         for g, v in ev["rule2"].items():
-            print(f"  rule 2 {g}: {v['status']}; " + "; ".join(
+            print(f"  full rule 2 {g} (report only): {v['status']}; " + "; ".join(
                 f"{'+'.join(b['bands'])} {b['x']}/{b['n']} = {b['point']:.4f} (CP99 lo {b['cp_lo']:.4f})"
                 for b in v["bands"]) + f"; near {v['near']['x']}/{v['near']['n']}")
         lowfac = [b for b in ev["bands"] if b["band"] == D5S.LOWFAC]
@@ -333,6 +406,7 @@ def report(d, out):
     print(f"\nselected: {out['selected']}\n{out['verdict']}")
     print(f"rule 4' at {at}: cells CP99 < 0.92 {[(c['cell'], c['est']) for c in cells]}; bands filed "
           f"{[(b['cell'], b['est'], b['band']) for b in filed]}")
+    print(f"rule 4': A0's full-rule rejections outside the stratum (D5's rule): {out['rule4_outside_A0']}")
 
 
 def main(argv=None):

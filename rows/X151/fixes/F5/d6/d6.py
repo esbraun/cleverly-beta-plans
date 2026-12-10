@@ -1,4 +1,4 @@
-"""X151-F5 D6, the clustered-arm run (d5 result, finding A): library fits and the four arms.
+"""X151-F5 D6, the clustered-arm run (d5 result, finding A): library fits and the five arms.
 
 Each replicate is fitted once, by the library at the cleverly commit this run pins, at its default
 constants (the D5 selection: b = 0, F = 20, the clustered term off). The library's call to
@@ -65,7 +65,7 @@ import d5  # noqa: E402  (D5's study counts: d5.fit_counts)
 import d5laws as L  # noqa: E402
 import d6cells as C  # noqa: E402
 
-CLEVERLY_COMMIT = "606979f13b406389758778f936606d8f83756a62"
+CLEVERLY_COMMIT = "f07a51ada96ca81643c2143b54adefa3911c97af"
 SEED_NAME = "x151-f5-d6"
 SMOKE_SEED = "x151-f5-d6-smoke"
 TRUTHS_PATH = os.path.join(D5DIR, "truths.json")

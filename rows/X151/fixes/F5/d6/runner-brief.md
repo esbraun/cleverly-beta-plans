@@ -53,7 +53,7 @@ Put this block at the top of every command you run:
 
 ```bash
 I=<shard number, 1-4>; K=4
-CLEVERLY=606979f13b406389758778f936606d8f83756a62   # cleverly-tmle commit (the three D6 constants at the D5 defaults)
+CLEVERLY=f07a51ada96ca81643c2143b54adefa3911c97af   # cleverly-tmle commit (the three D6 constants at the D5 defaults)
 PLANS=/home/user/cleverly-beta-plans   # plans clone (else: git clone https://github.com/esbraun/cleverly-beta-plans.git $PLANS)
 CTMLE=/home/user/cleverly-tmle         # cleverly-tmle clone (else: git clone https://github.com/esbraun/cleverly-tmle.git $CTMLE)
 BR=claude/project-thread-rnoq4v        # plans branch; results and checkpoints are pushed here
@@ -89,7 +89,7 @@ git -C $PLANS fetch -q $R $BR
 [ -d $WT ] || git -C $PLANS worktree add --detach $WT $PIN
 git -C $WT rev-parse HEAD                                          # must print $PIN
 git -C $WT status --porcelain                                      # must print nothing
-cd $WT/$D && $PY d6.py key                                         # <PIN[:10]>_606979f13b
+cd $WT/$D && $PY d6.py key                                         # <PIN[:10]>_f07a51ada9
 ```
 
 - **The scikit-learn pin.** scikit-learn 1.10 deprecates `C` in `LogisticRegression`, and the
@@ -124,7 +124,7 @@ The first log line prints the provenance. It must show:
 
 - `'plans_commit': '$PIN'`
 - `'plans_dirty': False`
-- `'cleverly_commit': '606979f13b…'`
+- `'cleverly_commit': 'f07a51ada9…'`
 - `'cleverly_dirty': False`
 - `'seed_name': 'x151-f5-d6'`
 
