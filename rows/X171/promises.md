@@ -65,5 +65,5 @@ Pinned cleverly-tmle commit: `4b50873d` (main, 2026-12-10). One line per promise
 | # | promise | source | check |
 | --- | --- | --- | --- |
 | P28 | the result behaves as a `CausalResult` like the other families (members, `fit_warnings`, `diagnostics`, `plot`) | DS, audit C7; X148-F1 left this to X170/X171 | p01, p08 (reading the protocol) |
-| P29 | `fit` keyword names match `ContinuousSurvivalTMLE` / `LTMLE` where they mean the same thing | audit C7 | reading (X171-F3) |
+| P29 | constructor keyword names match `LTMLE` and `ContinuousSurvivalTMLE` where they mean the same thing (`ContinuousSurvivalTMLE` has no regimen keyword) | audit C7 | reading (X171-F3) |
 | P30 | `plot()` draws levels and differences at the target times; diagnostics `support()`, `score_equations()`, `nuisance_models()`, `influence()`, `learners()` read the record and refit nothing | TR "Summary, plots and diagnostics" | p01, p08 |
