@@ -77,3 +77,31 @@ options.
 One report to the row thread: the results branch commit, wall time, the reuse line, and the
 versions line. Then delete `C:\Users\erics\x158f2` (remove both worktrees with
 `git worktree remove --force` first) and run the usual docker cleanup.
+
+## Rerun after the Windows cleanup failure (2026-12-10)
+
+The first run failed at its last step (`write_spooled_rows`, `PermissionError` WinError 32 on
+`.columns-*/14.arrow`): a column file stayed memory-mapped when its scratch directory closed. The
+fix is on `claude/x158-f2-mapfix` (8cb5bae0), but it is **not** on `claude/x158-f2`, because the
+run key holds `HEAD` and a new commit would refuse the cloud parts. The rerun stays at `bdd6024e`
+and applies the fix in memory through `rows/X158/fixes/F2/windows_map_release.py` (this plans
+branch), which lives outside the code tree so the tree stays clean. It writes the same bytes.
+
+1. Keep the existing worktrees, venv and run scratch (`b3ec8ad93c94`). In the code worktree,
+   confirm `git rev-parse HEAD` is `bdd6024e…` and `git status --porcelain` prints nothing. If the
+   failed run left files in `tests/canonical/npcausal_stratified_incremental/`, restore them with
+   `git checkout -- tests/canonical/npcausal_stratified_incremental` and
+   `git clean -fd tests/canonical/npcausal_stratified_incremental`, then check again.
+2. Fetch this plans branch at the commit named in the rerun request and note the wrapper's path,
+   `<plans>\rows\X158\fixes\F2\windows_map_release.py`.
+3. Same shell, same thread variables, Docker running. From the code worktree, with an **empty**
+   new output folder:
+
+   ```powershell
+   .venv\Scripts\python <plans>\rows\X158\fixes\F2\windows_map_release.py --output C:\Users\erics\x158f2\out2 --jobs 8
+   ```
+
+   Do not rerun `--into-scratch`; the checkpoints are already in the run scratch. The run must
+   print the reuse line with N = 19,200 and should reuse the R phase's cached outputs too.
+4. Results, failure handling, report and cleanup as above. In the report, say the rerun used the
+   wrapper.
