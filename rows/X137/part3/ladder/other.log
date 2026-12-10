@@ -122,3 +122,12 @@ start harness base separable-n300k
 separable-n300k: completed wall=1020.4s learner=39.1s overhead=981.3s peak=7.62GB fits=600 planned=600
 /tmp/x137p3-ladder/base/separable-n300k
 start harness cand separable-n300k
+separable-n300k: completed wall=905.2s learner=35.1s overhead=870.1s peak=7.66GB fits=600 planned=600
+/tmp/x137p3-ladder/cand/separable-n300k
+start harness cand separable-p300
+separable-p300: completed wall=242.1s learner=13.6s overhead=228.5s peak=3.15GB fits=600 planned=600
+/tmp/x137p3-ladder/cand/separable-p300
+start harness base separable-p300
+separable-p300: completed wall=244.6s learner=13.9s overhead=230.7s peak=3.14GB fits=600 planned=600
+/tmp/x137p3-ladder/base/separable-p300
+LANEDONE
