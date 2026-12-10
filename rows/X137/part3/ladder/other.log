@@ -74,3 +74,12 @@ start harness cand separable-n30k
 separable-n30k: completed wall=50.7s learner=4.7s overhead=46.2s peak=1.02GB fits=600 planned=600
 /tmp/x137p3-ladder/cand/separable-n30k
 start traced cand separable-n30k
+start harness base separable-n30k
+separable-n30k: completed wall=53.0s learner=4.8s overhead=48.1s peak=1.03GB fits=600 planned=600
+/tmp/x137p3-ladder/base/separable-n30k
+start traced base separable-n30k
+start harness base separable-n100k
+separable-n100k: completed wall=204.5s learner=14.3s overhead=188.5s peak=2.82GB fits=600 planned=600
+/tmp/x137p3-ladder/base/separable-n100k
+start traced base separable-n100k
+start harness cand separable-n100k
