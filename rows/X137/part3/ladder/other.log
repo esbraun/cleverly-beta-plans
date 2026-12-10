@@ -110,3 +110,12 @@ start harness base learned-n300k
 learned-n300k: completed wall=221.4s learner=8.9s overhead=212.5s peak=3.66GB fits=120 planned=None
 /tmp/x137p3-ladder/base/learned-n300k
 start harness cand learned-n300k
+learned-n300k: completed wall=174.0s learner=10.3s overhead=163.7s peak=2.78GB fits=120 planned=None
+/tmp/x137p3-ladder/cand/learned-n300k
+start harness cand learned-p300
+learned-p300: completed wall=145.3s learner=4.4s overhead=140.9s peak=2.64GB fits=120 planned=None
+/tmp/x137p3-ladder/cand/learned-p300
+start harness base learned-p300
+learned-p300: completed wall=233.0s learner=3.2s overhead=229.8s peak=3.43GB fits=120 planned=None
+/tmp/x137p3-ladder/base/learned-p300
+start harness base separable-n300k
