@@ -13,7 +13,7 @@ the resume key includes the git state, and the later local assembly must run at 
 
 Setup: clone cleverly-tmle, `git checkout -B claude/x158-f2 origin/claude/x158-f2`, confirm
 `git rev-parse HEAD` is the commit above (if the branch has moved, stop and ask the row thread),
-create the venv per the repo README (`pip install -e ".[dev]"`).
+create the venv per the repo README (`pip install -e ".[dev]" "scikit-learn<1.10"`).
 
 ```bash
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1
