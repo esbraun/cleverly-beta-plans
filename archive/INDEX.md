@@ -10,6 +10,7 @@ cleverly-tmle PR merged (UTC).
 
 | completed | row | title | cleverly-tmle PRs | files at |
 | --- | --- | --- | --- | --- |
+| 2026-12-10 | X159 | Conditional effects and the EP learner (adversarial audit, wave 2) | #1027, #1036, #1040, #1092 | b70b0fd |
 | 2026-12-10 | X183 | Shipped datasets and their truths (adversarial audit, wave 4) | #1116 | 8548108 |
 | 2026-12-09 | X162 | Mediation (adversarial audit, wave 4) | #1095 | 5d856fc |
 | 2026-12-09 | X5 | Natural and interventional mediation effects | #948, #983 | 5be9116 |

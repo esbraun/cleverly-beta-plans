@@ -460,6 +460,16 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### X159 (closed 2026-12-10)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 140 | X159 Conditional effects and the EP learner (adversarial audit, wave 2) | audit (thread "Audit conditional effects and EP learner (X159)"): coverage C1-C7 with verdicts after two findings reviews; F1 blocker fixed in cleverly-tmle #1027 (merged); F2 minor in X149's #1017; F3 blocker fixed in #1040 (merged); F4 blocker, F6 major and minors fixed in #1036 (merged); F5 major (interactions memory) routed to X141; EP outcome-types study registered and label flipped (cleverly-tmle #1092, merged) | none | CatBoost scale cells |
+
+- 2026-12-07 09:3x: X159 claimed (thread "Audit conditional effects and EP learner (X159)").
+- 2026-12-07 10:5x: X159-F1 (blocker, EP label ignores outcome type) filed; fix cleverly-tmle #1027.
+- 2026-12-10 08:3x: X159-F1 EP outcome-types study registered, label flipped (cleverly-tmle #1092, merged).
+
 ### X183 (closed 2026-12-10)
 
 | order | row | status | owner | next step |

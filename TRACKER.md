@@ -154,7 +154,6 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 135 | X154 Adaptive TMLE with external data, and adaptive IPTW (adversarial audit, wave 3) | fixing (thread "Audit adaptive TMLE (X154)"); audit done (`rows/X154/coverage.md`); minors (#1047) and F6 (#1063) merged; F1-F3 with X141 | X141 | close when X141 merges F1-F3 |
 | 138 | X157 Incremental and known stochastic interventions (adversarial audit, wave 3) | fixing (thread "Audit incremental interventions (X157)"); F1-F3, F10 fixed; minors #1073; F6 to X137 | none | F7 |
 | 139 | X158 Dose-response curve and MSM projections (adversarial audit, wave 2) | audit and fixing (thread "Audit dose-response curves (X158)"): C1 promises, probes p01-p11 at 4e57880a; F1 blocker fixed (cleverly-tmle #1030, merged); F2 major fixed with the integral dose-MSM targeting, `T16.dose_identity` and `T16.dose_logit` licensed "calibrated at n = 8,000" (#1122, merged); minors F3-F5 fixed (#1043, merged); A1 alarm ran and filed F6 major (fix table, estimator); idle cleverly-tmle branches `claude/x158-f2-ckpt`, `claude/x158-f2-mapfix` (prune) | none | F6 (targeting plug-in at low Kish, revisit the targeted residual); scale cells; findings review |
-| 140 | X159 Conditional effects and the EP learner (adversarial audit, wave 2) | audit (thread "Audit conditional effects and EP learner (X159)"): coverage C1-C7 with verdicts after two findings reviews; F1 blocker fixed in cleverly-tmle #1027 (merged); F2 minor in X149's #1017; F3 blocker fixed in #1040 (merged); F4 blocker, F6 major and minors fixed in #1036 (merged); F5 major (interactions memory) routed to X141; EP outcome-types study registered and label flipped (cleverly-tmle #1092, merged) | none | CatBoost scale cells |
 | 141 | X160 Targeting curves, external scores and exposure ranking (adversarial audit, wave 3) | fixing (thread "Work through unclaimed audit rows"); F2 merged (cleverly-tmle #1114), minors in #1123; R1 cells done (plans #1522) | none | merge #1123; F2 reruns |
 | 142 | X161 Learned and optimal treatment rules (adversarial audit, wave 4) | fixing (thread "Deliver audit row X161"): audit at tmle 7f92b9e2 done (promises P1-P32, probes, coverage, findings review 1, R0, R1, fuzzer); findings X161-F1 (major, memory) to F5 (blocker); F2-F5 in cleverly-tmle #1091, F1 in #1094; scope `rows/X161/scope.md` | none | merge #1091 and #1094 after red main (#1088); close-out |
 | 145 | X164 SDR and repeated outcomes (adversarial audit, wave 4) | auditing and fixing (thread "Deliver audit row X164"); F1, F3 in #1093; F2, F4 in #1101; F6 (scale memory) to X137; A1 routed to the 128k rung; scope `rows/X164/scope.md` | none | merge #1093, #1101; read A1 at 128k |
@@ -197,7 +196,6 @@ this line in the same plans PR.
 Newest last. One dated line per event of an open row; lines of closed rows move to the archive, and open rows' lines older than five days move there when TRACKER nears its byte budget.
 
 
-- 2026-12-07 09:3x: X159 claimed (thread "Audit conditional effects and EP learner (X159)").
 - 2026-12-07 09:3x: X177 claimed (thread "Audit positivity, truncation and balance (X177)").
 - 2026-12-07 09:3x: X158 claimed (thread "Audit dose-response curves (X158)").
 - 2026-12-07 10:4x: X158-F1 (blocker, T16.dose_identity label) and X158-F2 (major, continuous-dose MSM estimand) filed.
@@ -205,7 +203,6 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-12-07 late: X158-F6 (major, dose-curve TMLE under-covers at `supported` pairs) filed from the A1 alarm study.
 - 2026-12-07 10:3x: X158 F1 fix PR cleverly-tmle #1030 opened; F2 plan Rev 2; minors F3-F5 filed.
 - 2026-12-07 10:1x: X143 claimed (thread "Cut sensitivity analysis memory (X143)"); first part fixes X175-F2 and X176-F2.
-- 2026-12-07 10:5x: X159-F1 (blocker, EP label ignores outcome type) filed; fix cleverly-tmle #1027.
 - 2026-12-07 16:3x: X143 part 1 merged (cleverly-tmle #1048, plans #1442): X175-F2 and X176-F2 fixed; fix-table entry 9e (X175-F2) removed.
 - 2026-12-07 17:2x: X143 part 2 merged (cleverly-tmle #1068): X181-F4 fixed, balance over time at 100k 22 s median, 0.68 GB, values bitwise.
 - 2026-12-07 18:3x: X153 claimed (thread "Audit C-TMLE and DR-TMLE (X153)").
@@ -221,5 +218,4 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-12-10 05:1x: X173 F1-F6 merged (cleverly-tmle #1121); fix-table entries 1i (X173-F5) and 9n (X173-F1) removed.
 - 2026-12-10 05:2x: X168-F7 merged (cleverly-tmle #1085); fix-table 9g removed.
 - 2026-12-10 06:4x: X168-F4 merged (cleverly-tmle #1104); fix-table 3b removed.
-- 2026-12-10 08:3x: X159-F1 EP outcome-types study registered, label flipped (cleverly-tmle #1092, merged).
 - 2026-12-10 13:0x: X158-F2 merged (cleverly-tmle #1122, dose MSM licensed calibrated at n = 8,000); fix-table 1d (F1, #1030), 9c (F2) and 9f (F3-F5, #1043) removed.
