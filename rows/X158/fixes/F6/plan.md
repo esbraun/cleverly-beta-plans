@@ -1,7 +1,7 @@
 # X158-F6 fix plan: a dose-curve fluctuation with a bounded plug-in shift
 
-Rev 2, 2026-12-07 (plan review 1 folded in; its scripts are in `review1/`). Status: draft, pilot 2
-pending, then plan review 2. Finding:
+Rev 3, 2026-12-10 (pilot 2 read; floor measured in `floor/`; MSM residual probed in `msm-resid/`).
+Rev 2, 2026-12-07 (plan review 1 folded in; its scripts are in `review1/`). Status: plan review 2. Finding:
 [X158-F6](../../../../external-review/library-audit-2026-12-06/findings/X158-F6.md). Evidence:
 the declared A1 study (`../../studies/A1-plan.md` Rev 9, results `../../studies/a1/results/`),
 pilot 1 (`pilots/p01_candidates.py`, `pilots/reading-p01.txt`) and review 1's checks. Pinned
@@ -98,6 +98,7 @@ against 29.0), while the sample Kish runs 2.5 to 3 times high under the tail. It
 fitted density's values, so the no-nuisance-tracking rule holds. A1's rejection of a node-Kish
 floor at 50 was measured on the old TMLE and does not carry over.
 
+**Measured floor: 60** (`floor/floor.py`, `floor/reading.txt`; see "Floor reading" below).
 **The floor's value is measured, not chosen (L3):** pilot 2 reads coverage of the new estimator
 and variance against node Kish on every cell, fitted density, and the floor is the smallest value
 at which every supported cell's coverage is at least 0.93 with its MCSE. Review 1's estimate: 50 to
@@ -152,6 +153,46 @@ Fitted density on every cell. "w0" is the weighted TMLE with the initial-`Q` res
 - **V3 (node-integrated variance) over-covers:** 0.95 to 0.99 at dose 4.0 to 4.25 and 0.96 to 0.98
   at some Kish-175 pairs. It is not adopted; the label answers the low-Kish shortfall.
 
+## Floor reading (`floor/reading.txt`)
+
+Method. Pilot 2's 400 seeds read low against A1 on several cells, so absolute levels come from A1
+(1,600 to 4,000 replicates per pair, same laws, fitted density): for each pair and floor `F`,
+A1's one-step coverage among fits with node Kish at least `F`, plus pilot 2's paired
+(w0 - one-step) gap among its fits with node Kish at least `F`, MCSEs added in quadrature. A pair
+is read at `F` only with at least 100 supported A1 fits (and 25 pilot fits). Pairs pilot 2 did not
+run (the `twin` cell, some dial and contrast doses) are read from the one-step alone, which w0
+tracks within its paired MCSE wherever both were run. Rule (L3): the smallest `F` at which every
+pair read reaches 0.93 within one MCSE.
+
+| `F` | worst pair (estimate, MCSE) | rule |
+| --- | --- | --- |
+| 30, 35 | alarm n = 4,000 (1.2, 4.25): 0.895 (0.012), 0.900 (0.016) | fails |
+| 40 to 55 | twin (0.8, 4.0): 0.915 (0.008) to 0.903 (0.025) | fails |
+| **60** | alarm n = 1,000 (1.2, 3.5): 0.922 (0.009); twin dose 4.0 has under 100 supported fits | **passes** |
+| 65, 70 | alarm n = 1,000 (1.2, 3.5): 0.921 (0.009), 0.920 (0.010) | fails by 0.001 |
+| 80 to 100 | alarm n = 4,000 (0.8, 4.0) 0.910 (0.024); then alarm-lin (1.2, 3.5) 0.928 (0.007) | passes |
+
+Without the twin cell the rule passes from 40 (worst alarm n = 1,000 (1.2, 3.5), 0.924). Reading:
+
+- **Twin dose 4.0 is not a Kish matter.** The twin law (alarm, dose support [0.5, 5.5]) has a
+  higher population Kish at dose 4.0 than alarm n = 2,000 (41 against 33 at (0.8, 4.0)) yet its
+  one-step covers 0.913 to 0.915 at every floor from 30 to 50 (sd/SE 1.31 against 1.23; bias
+  -0.24 SE on both). Node Kish does not order the one-step's tail shortfall across laws; at a
+  fixed law it does. A floor of 60 leaves twin dose 4.0 with about 5% of fits supported. The
+  residual mechanism (a variance estimate that runs low under heavy-tailed `H`, which V3 corrects
+  but over-shoots) is the one-step's own and is shared by every Wald interval built on `H`.
+- **Alarm n = 1,000 (1.2, 3.5) reads 0.92 to 0.925 at every floor up to 90** (median node Kish
+  88): a finite-n shortfall the floor cannot reach without unsupporting the pair wholesale (at
+  `F` = 100 it keeps 289 of 1,590 fits and reads 0.955). It sits in G1's [0.92, 0.93) band, not a
+  finding (below 0.92). The 65 and 70 "fails" are this pair moving by 0.001: the rule is read at
+  the smallest passing `F`, 60, and the acceptance study re-reads it directly.
+- What `F` = 60 unsupports: alarm n = 2,000 dose 4.0 and contrast (0.5, 4.9) (node Kish 32 to
+  38) entirely; alarm n = 4,000 dose 4.0 (62 to 70) keeps 2,392 to 3,266 of about 3,950 fits. This
+  matches review 1's estimate (50 to 60).
+- The acceptance study reads w0 itself on every A1 cell including twin. If any pair falls below
+  0.93 within MCSE there, the floor is re-measured from the acceptance data by the same rule (not
+  chosen), and a pair below 0.92 is a finding, as G1 states.
+
 ## The continuous MSM (X158-F2): decide before F2 registers
 
 F2 part A builds the MSM's node covariate `h phi / g`, the same unbounded structure, and F2's
@@ -169,14 +210,42 @@ covers 0.909 and 0.915 and does not improve with n, while the weighted variant a
 cover 0.947 to 0.958. The mechanism is the same saturation (median max node shift 67 to 79 on the
 logit scale; 96% of tail fits pin node cells at the 0.9995 bound). So the weighted fluctuation
 joins F2 part A on `claude/x158-f2`, F2's queued runs were stopped, and F2's study is re-pinned
-after the change (Rev 8, a design re-check of the changed commit only).
+after the change (Rev 8, a design re-check of the changed commit only). F2 merged (cleverly-tmle
+#1122) with the weighted fluctuation and the **targeted** residual `Y - Q*` in the MSM influence
+curve.
+
+**MSM residual (`msm-resid/run.py`, `msm-resid/reading.txt`).** The F6 MSM probe used an oracle
+`Q`, where `eps = O(n^-1/2)` and the two residuals barely differ, so it could not test the residual.
+The residual probe reruns the weighted MSM on the alarm law (true `g`, intervals tail [1.5, 4.0]
+and interior [1.5, 3.5], R = 2,000 per configuration) with a misspecified `Q` (logistic in `A`,
+`W1`, so `eps = O(1)`) at n = 2,000 and 8,000, and with the oracle `Q` at n = 2,000, computing the
+SE with both residuals from the same fit:
+
+| `Q`, n | coverage, `Q*` residual | coverage, initial-`Q` residual | paired gain (MCSE) | sd/SE `Q*`, initial |
+| --- | --- | --- | --- | --- |
+| mis, 2,000, tail | 0.950, 0.945 | 0.956, 0.955 | +0.0065 (0.0018), +0.0105 (0.0023) | 1.01-1.02, 0.99 |
+| mis, 2,000, interior | 0.947, 0.945 | 0.952, 0.949 | +0.0045 (0.0017), +0.0035 (0.0013) | 1.03, 1.01 |
+| mis, 8,000, tail | 0.949, 0.951 | 0.954, 0.960 | +0.0050 (0.0016), +0.0085 (0.0021) | 1.01-1.02, 0.99-1.00 |
+| mis, 8,000, interior | 0.951, 0.950 | 0.955, 0.952 | +0.0035 (0.0013), +0.0025 (0.0013) | 0.99-1.00, 0.98-0.99 |
+| oracle, 2,000 | 0.944-0.947 | 0.947-0.950 | +0.0010 to +0.0030 (0.0007-0.0012) | 1.01-1.03, 1.01-1.02 |
+
+(intercept, slope in each cell.) Both residuals cover within about 0.005 of 0.95 here; the `Q*`
+residual's SE runs 1 to 3% short everywhere and the initial-`Q` residual's is within 2% of the
+replicate sd, with a positive paired gain in every configuration (largest at the tail slope with
+`eps = O(1)`, which does not shrink from n = 2,000 to 8,000). The one-step tracks the initial-`Q`
+residual. **Decision: the MSM influence curve switches to the initial cross-fitted `Q` residual
+with the integral term at `Q*`**, the same variance as the curve (Q1), on statistical merit and so
+that one rule covers every dose-response target. F2's study is regenerated with part A's
+regeneration (one run, see below); its verdicts are not expected to move (its n = 8,000 cells read
+0.944 to 0.957 with the `Q*` residual), but its recorded SEs do.
 
 ## Part A scope, tests and regeneration
 
 - Code: `_CellRows` and `solve_fluctuation` (covariate `w`, weights `omega H / w`); `_node_pass`
   (shift by `eps w(nodes)`; `g` at the nodes is still read for the zero and minimum checks);
   line 1810; `target_pair` (the reference); `node_memory`'s array count if it changes; the
-  variance.
+  variance; the continuous MSM's influence curve (initial-`Q` residual, F2's weighted fit is
+  otherwise unchanged).
 - Docs: `dose-response.md` "The estimator" (the submodel, the lemma and its conditions, the
   variance), "Support label" (node Kish, the measured floor), and the sources above.
 - Tests and witnesses:
@@ -185,13 +254,17 @@ after the change (Rev 8, a design re-check of the changed commit only).
   - the EIF score at tolerance, with a mutation that drops the `1/g` weights and fails (from a start
     where `Pn[H (Y - Q)]` is nonzero);
   - per-stratum score zero, with a pooled-`eps` mutation that fails;
-  - the SE uses the initial-`Q` residual, on data where `Q*` and `Q` differ materially;
+  - the SE uses the initial-`Q` residual, on data where `Q*` and `Q` differ materially, for the
+    curve and for the continuous MSM (a mutation back to `Y - Q*` fails both);
+  - the label reads node Kish against the floor 60, with a pair at node Kish just below and just
+    above it;
   - `w = 0` and `g = 0` on the same row gives no NaN;
   - the old covariate, written inside the test (no alias remains), shows the saturation on a
     heavy-tailed toy and the new one does not;
   - the tiles stay bitwise equal to `target_pair`.
-- Regeneration: the registered `dose_response` study (every cell) and `dose_response_npcausal`'s
-  Python half; R lanes follow and never block. `python -m tests.docs_impact` and the slow notebook
+- Regeneration: the registered `dose_response` study (every cell), F2's continuous dose MSM
+  study (the T16 dose rows), and `dose_response_npcausal`'s Python half, recorded in
+  `band_rerun.REGENERATED`; R lanes follow and never block. `python -m tests.docs_impact` and the slow notebook
   test for the dose-response tutorial.
 
 ## Acceptance study (declared after pilot 2; Opus design review first)
@@ -204,5 +277,8 @@ evidence.
 
 ## Open questions for review 2
 
-1. After pilot 2: the floor's measured value, and V3 or not.
-2. Whether the F2 probe moves the MSM.
+1. Floor 60 by the L3 rule, with twin dose 4.0 and alarm n = 1,000 (1.2, 3.5) read as above: is
+   the reading sound, and is anything beyond the floor owed for a shortfall that node Kish does not
+   order across laws (twin)? V3 is not adopted (over-covers 0.95 to 0.99).
+2. The MSM residual switch and F2's regeneration (answered above; review the evidence).
+3. Answered in Rev 2: the F2 probe moved the MSM (weighted fluctuation joined F2).
