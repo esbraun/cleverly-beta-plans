@@ -13,7 +13,8 @@ before the last target time.
 - ``cross_fit``: default True;
 - ``treatment``: ``"default"`` (the engine's selection, the R0 cell) or ``"cell"`` (the cell's
   treatment learner through ctx, the R1 CatBoost cell);
-- ``n_folds``: default 10 (the engine default).
+- ``n_folds``: default 10 (the engine default);
+- ``variance``: passed to the engine when given (default: the engine's ``"switched"``).
 """
 
 from __future__ import annotations
@@ -61,12 +62,19 @@ def build(ctx: Context) -> Workload:
     )
     if opts.get("treatment", "default") == "cell":
         kw["treatment_learner"] = ctx.treatment_learner()
+    if "variance" in opts:
+        kw["variance"] = str(opts["variance"])
     if ctx.max_memory_bytes is not None:
         kw["max_memory_bytes"] = ctx.max_memory_bytes
     horizons = tuple(opts.get("horizons", (0.5, 1.0, 2.0)))
 
     def fit() -> Any:
         return ContinuousSurvivalTMLE(horizons, **kw).fit(
+            f, time="time", event="event", treatment="A", baseline=base
+        )
+
+    def plan() -> Any:
+        return ContinuousSurvivalTMLE(horizons, **kw)._planned_fits(
             f, time="time", event="event", treatment="A", baseline=base
         )
 
@@ -80,5 +88,5 @@ def build(ctx: Context) -> Workload:
                 "labels": sorted({v.support.label for v in result.values()}),
                 "events": int((f["event"] > 0).sum())}
 
-    return Workload(fit=fit, report=report, measure=measure,
+    return Workload(fit=fit, plan=plan, report=report, measure=measure,
                     design_bytes=8 * len(f) * (len(base) + 3))
