@@ -22,7 +22,7 @@ Scratch: `$HOME/f6acc` (driver output, smoke, logs, pid and done files), `$HOME/
   `claude/x158-f6-run` (it stays at this commit). The driver
   refuses any other `HEAD` or a dirty `src/` or `tests/studies/`. Never commit into this checkout.
   It must be at `/home/user/cleverly-tmle` (the driver's `law.TMLE_ROOT`).
-- cleverly-beta-plans `9f35257` or later on `claude/project-thread-gkxxdp` (the acceptance
+- cleverly-beta-plans `70aabb5e` on `claude/project-thread-gkxxdp` (the study files are pinned there; after setup, `git diff --quiet 70aabb5e HEAD -- rows/X158/fixes/F6/acceptance ':!rows/X158/fixes/F6/acceptance/runner-brief.md' && echo PINNED` must print PINNED, else stop and report) (the acceptance
   folder). Do not edit any file in it: `driver.py`, `law.py` and `truths.py` are hashed
   into every record, and `read.py` holds the rules that read them.
 
