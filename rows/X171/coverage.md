@@ -31,7 +31,7 @@ data, record and result.
 | targeting solves the score equations; `validate()` | pass (p01, p13): `ValidationReport(3 rows, passed)`; walk stopping rule covered by the exact unit tests |
 | invariances: shuffled rows, string ids, float32, bool and nullable `Int64` treatment, polars, `pyarrow.Table`, decision all True | pass (p08): identical first estimate 0.1686 in every case |
 | swapped reference: differences change sign | pass (p15): exactly antisymmetric, max \|a + b\| = 0 |
-| arm relabeling (A to 1 - A with the regimes' levels swapped) | RELABEL_VERDICT |
+| arm relabeling (A to 1 - A with the regimes' levels swapped) | fail, **X171-F7** (minor): targeted estimates differ by up to 0.00175 (default) and 0.0050 (unpenalized, tol 1e-12); the window fills the baseline's previous treatment with level 0's code; a first-visit indicator removes it to 5.3e-8 (p15, p16, p17) |
 | global state (NumPy and `random` RNG, warning filters, `rcParams`, open figures, thread pools) | pass (p15): unchanged after fits |
 | TMLE vs one-step ladder | n/a: X145 builds it for point routes; this engine has no one-step estimator on the same nuisances |
 | support-key fuzzer | n/a: no support key reads `ContinuousLongitudinalTMLE` (`src/cleverly/_support_rows.py:8807`) |
@@ -100,6 +100,14 @@ verdict. R0 and R1 were not attempted: the n ladder already decides them.
 | day-recorded | 1,000 | 30 | 68.0 | 13 | 263 | |
 | day-recorded | 4,000 | 30 | 117.3 | 27 | 306 | |
 | day-recorded | 16,000 | 30 | 215.5 | 72 | 465 | pass: about 22 min at 100,000 by a linear bound |
+
+Nuisance phase alone at p = 100 (`probes/p14_nuisance_phase.py`, stops before the continuation
+fits and the walk; findings review 1 gap G1):
+
+| law | n | rows | frame MB | fit adds MB | peak RSS MB | verdict |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| continuous times, p = 100 | 10,000 | 23,568 | 19.8 | 300.9 | 563 | |
+| continuous times, p = 100 | 30,000 | 70,595 | 59.3 | 658.5 | 972 | about 9.1 frame copies per marginal row; about 2.3 GB peak at R0 (under 3 GB), about 18 GB at 1M x 100: **X171-F8** |
 
 - The memory guard's whole-walk prediction bounded the measured peak at every cell (P26 holds);
   a budget below the streamed peak is refused with `ContinuousSurvivalMemoryError` before any
