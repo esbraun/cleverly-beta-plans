@@ -46,7 +46,7 @@ at the end (section 8).
 design review (see "For the row thread").
 
 ```text
-RUN=unset
+RUN=3b952a27cfc02810f432c8163da6b4a3e7ccb47d
 ```
 
 Put this block at the top of every command you run:
