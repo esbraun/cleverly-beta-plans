@@ -460,6 +460,12 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### X152 (closed 2026-12-10)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 133 | X152 Point estimand extensions (adversarial audit, wave 3) | fixing (thread "Work through unclaimed audit rows"); audit, coverage and findings review done; F2 in cleverly-tmle #1089, F1, F3, F4 in #1103 | none | merge #1089, #1103; close |
+
 ### X159 (closed 2026-12-10)
 
 | order | row | status | owner | next step |
