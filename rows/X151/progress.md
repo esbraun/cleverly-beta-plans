@@ -2,17 +2,21 @@
 
 ## Current state
 
-- F5 D6 DECLARED, not run (2026-12-10; `fixes/F5/d6/`, `RUN` unset until the design review).
-  It targets D5 finding A with four arms through the library's own rule (cleverly-tmle 606979f13b,
-  three constants at the D5 defaults): A0 (the D5 rule and the mutation control); A1 the transfer
-  kappa (1/c_fac - 1/r_fac); A2 the bracket kappa / c_fac, where kappa = (z^2 + 1) / 2 is the
-  first-order t term; T the twin label. Every term applies only when treatment varies within
-  clusters. The run covers 26 cells (12 clustered, 12 twins, 2 controls) and 188k fits on stream
-  x151-f5-d6, 11.5 CPU-h budgeted (about 9 measured) in 4 shards. The rules are D5's 1'/2' per
-  arm, a per-law twin (Holm 0.01 over 34 pairs) and a control share of 0.99; rule 6' applies when
-  no arm passes. Outcome-blind, T fails its control share (0.973). The OC, conditional on D5,
-  forecasts rule 6' at 0.83 and A2 at 0.17. Next: the design review (declaration "Questions"),
-  then set `RUN` and launch.
+- F5 D6 AMENDED per the design review (2026-12-10; `fixes/F5/d6/design-review.md` applied; `RUN`
+  unset until a confirming review). Five arms through the library's own rule (cleverly-tmle
+  f07a51ada9, three constants at the D5 defaults), in selection order: A0 the null arm (D5 rule);
+  A1 transfer kappa (1/c_fac - 1/r_fac), expected to fail; A2 bracket kappa / c_fac; A3 4 / c_fac
+  (top of D5's b grid, clustered only); T twin label, measured, not expected selectable. Terms apply
+  only where treatment varies within clusters. 26 cells, 188k fits on x151-f5-d6, 11.5 CPU-h
+  budgeted (about 8 measured) in 4 shards. Rules 1-2 now gate only the c_fac < F bands (plus one
+  pooled stratum band per group, "small" and untested below 400 fits, i.e. ATT); a guard fails an
+  arm on any full-rule rejection outside the stratum that A0 does not show; the full rules are
+  report-only and A0's outside rejections go to rule 4'. Per-law twin H0 d >= -0.015 (E4's
+  0.95 - 0.935), Holm 0.01 over 34; control share 0.99; rule 6' when no arm passes. OC under the
+  amended rules, conditional on D5: plug-in A2 0.70 / A3 0.18 / rule 6' 0.12; beta-binomial
+  shrunk (tau^2 = 0, full pooling to family means; twins unshrunk, so pessimistic on rule 3) A3
+  0.33 / A2 0.18 / rule 6' 0.48. Next: confirming review, then pin `RUN` in a one-line commit and
+  launch.
 - F5 D5 DONE (2026-12-10; `fixes/F5/d5/result/result.md`, plans 1126f4ec). SELECTED b = 0,
   F = 20, F_is = 160 (rung 16F; 20/40/80 fail). Rule 1' passes marginally (min p 2.12e-05 against
   Holm step 1.75e-05, L0.02_id EY1 [F, 4F/3)); rule 2' near-floor 0.9434 contrast / 0.9417 arm
@@ -169,3 +173,8 @@ One dated entry per step, newest last.
   runner brief with `RUN` unset). Library: cleverly-tmle 7985598c28 and 606979f13b
   (`CLUSTER_ARM_*` constants and `ArmCount`, with TODOs citing D6; test_arm_leverage passes 46). The
   smoke ran 1200 fits in 54 s with 0 errors and 0 violations. Nothing launched.
+- 2026-12-10: F5 D6 amended per the design review (A: stratum-gated rules 1-2 with A0 guard; B: A3
+  = allowance 4, no transfer; C: twin margin 0.015; D: OC re-run plain and shrunk; F: wording).
+  cleverly-tmle f07a51ada9 (TODO comment names A3; test_arm_leverage parametrised over A1-A3, 47
+  pass); `test_d6_select.py` 15 pass. Smoke re-run (1200 fits, 49 s, 0 errors, 0 violations,
+  0.15 s a fit). About 0.4 CPU-h for OC and smoke. Nothing launched; `RUN` unset.

@@ -254,8 +254,8 @@ were the truth:
 ## Cost
 
 - 188000 fits.
-- Budget: 11.5 CPU-h at 0.22 s a fit. The smoke measured 0.12-0.26 s, mean about 0.17, which gives
-  about 9 CPU-h.
+- Budget: 11.5 CPU-h at 0.22 s a fit. The re-run smoke ([smoke.md](smoke.md)) measured 0.12-0.21 s, mean
+  0.15, which gives about 8 CPU-h.
 - 4 shards of 188 units and 47000 replicates, 2.87 CPU-h each at the budget rate. That is about
   45-60 min of wall time per shard on 4 cores, plus setup.
 
