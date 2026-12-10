@@ -1,0 +1,4 @@
+def-g63 795s
+pin2-g63 811s
+def-sd 3207s
+pin2-sd 3200s
