@@ -14,9 +14,11 @@ Declared in rows/X173/fixes/F6/plan.md. Two modes:
 Seed streams (all distinct; X173 probes used 173_000_000-173_899_999):
   primary run k of cell i        174_000_000 + 100_000 i + k              (k < 3_200)
   nested design d of cell i      174_000_000 + 100_000 i + 50_000 + d     (d < 40)
-  nested refute seed j           174_500_000 + 10_000 i + 100 d + j       (j < 20)
-  A0 spare anchor stream         174_700_000 + k                          (used only on anchor failure)
-  fix confirmation stream        174_800_000 + 10_000 i + k               (declared by the fix review)
+  nested refute seed j           175_500_000 + 10_000 i + 100 d + j       (j < 20)
+  A0 spare anchor stream         175_700_000 + k                          (used only on anchor failure)
+  fix confirmation stream        175_800_000 + 10_000 i + k               (declared by the fix review)
+  analysis bootstrap, injection  175_990_001 and up                       (f6_analyze.py)
+The primary block (i <= 12) spans 174_000_000-175_203_199, so every other stream starts above it.
 One integer per primary run seeds the data, the folds and the refute (its child seeds are hashed
 from it by ``_generated_child_seeds``), so the three never share a stream position.
 
@@ -38,8 +40,8 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 OUT = Path(os.environ.get("F6_OUT", HERE / "out"))
 SEED0 = 174_000_000
-NESTED0 = 174_500_000
-SPARE0 = 174_700_000
+NESTED0 = 175_500_000
+SPARE0 = 175_700_000
 DRAWS = 400
 NESTED_SEEDS = 20
 BOUNDS = {"q_bounds": (-5.0, 5.0)}
@@ -151,6 +153,7 @@ def one(args):
             t = _refute(c, r, rseed)
             lr, var = log_ratio_and_var(reading_values(c, t.values), t.standard_errors)
             seeds.append({"j": j, "seed": rseed, "passed": t.passed, "rung": t.rung, "log_ratio": lr,
+                          "log_recorded": math.log(next(b.estimate for b in t.readings if b.name == "se_ratio")),
                           "delta_var": var, "readings": _readings(t)})
         return {"k": k, "seed": dseed, "seeds": seeds}
     except Exception as exc:  # recorded, never retried silently: the analysis reports every one

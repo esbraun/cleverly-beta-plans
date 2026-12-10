@@ -2,8 +2,8 @@
 
 Finding: [X173-F6](../../../../external-review/library-audit-2026-12-06/findings/X173-F6.md).
 Written against tmle main `0af2a366` (cleverly-tmle #1121 merged). Status: revised after the first
-Opus-medium study design review (verdict "not ready", findings 1-12, each answered in section 7);
-awaiting confirmation review. Scripts: [`f6_level.py`](f6_level.py) (runs),
+Opus-medium study design review (verdict "not ready", findings 1-12, answered in section 7) and its
+confirmation review (verdict "ready after fixes", findings C1-C9, answered in section 7). Scripts: [`f6_level.py`](f6_level.py) (runs),
 [`f6_analyze.py`](f6_analyze.py) (readouts), [`_law.py`](_law.py) (a copy of
 `rows/X173/probes/_law.py` with a binary `intercept` argument, default -0.2 as in the probes).
 
@@ -95,10 +95,13 @@ record keeps, per seed, the log SE ratio, its delta variance, verdict, rung and 
 | --- | --- |
 | primary run k of cell i | 174_000_000 + 100_000 i + k, k < 3,200 |
 | nested design d of cell i | 174_000_000 + 100_000 i + 50_000 + d, d < 40 |
-| nested refute seed j | 174_500_000 + 10_000 i + 100 d + j, j < 20 |
-| A0 spare anchor stream | 174_700_000 + k |
-| fix confirmation stream | 174_800_000 + 10_000 i + k |
-| analysis bootstrap / injection | 174_900_001 / 174_900_002 |
+| nested refute seed j | 175_500_000 + 10_000 i + 100 d + j, j < 20 |
+| A0 spare anchor stream | 175_700_000 + k |
+| fix confirmation stream | 175_800_000 + 10_000 i + k |
+| analysis bootstrap (tested cells) / injection / A0 bootstrap | 175_990_001 / 175_990_002 / 175_990_003 |
+
+The primary block (i up to 12) spans 174_000_000 to 175_203_199, so every other stream starts above
+it; a check over all streams finds no shared seed.
 
 One integer per primary run seeds the data, the folds and the refute; the refute's child seeds are
 hashed from it by `_generated_child_seeds`, so the three never share a stream position.
@@ -111,21 +114,28 @@ scikit-learn below 1.10).
 
 ### 4.1 Controls
 
-- **Anchor (A0).** 1/15 must lie inside A0's Wilson 95% interval. If not, the runner reruns A0 once
-  on the spare stream (3,200 runs). If the spare also misses, no other cell is read and the
-  harness is investigated.
+- **Anchor (A0).** A0's Wilson 95% interval must meet the tolerance band [0.055, 0.080] around 1/15
+  (p01 measured 0.070 on this law, and the docs say "roughly" one in fifteen; a strict 1/15 rule
+  would halt the study about one time in four at a true rate of 0.075). If it misses, the runner
+  reruns A0 once on the spare stream (3,200 runs). If the spare also misses, no other cell is read
+  and the harness is investigated. If A0 meets the band but not 1/15, the docs report A0's measured
+  rate as the Gaussian reference.
 - **Run validity.** Every run must reach rung L2 with a verdict (`passed` not None) and raise no
   exception. `f6_level.py` records an exception instead of dropping it; any error or non-L2 run is
   investigated before its cell is read.
 - **Recorded-interval check.** `f6_analyze.py` recomputes each run's SE-ratio interval from the
   stored draws; it must match the recorded reading to 1e-12 in every run (smoke: at most 2.2e-16,
-  including the RiskRatio cell on the log scale).
+  including the RiskRatio cell on the log scale). In nested records, the log of the recorded
+  SE-ratio estimate must equal the stored log ratio to 1e-12 for every seed.
 - **Injection (a), between-design power (offline, nested cells).** Add a per-design log-SE shift
   drawn from N(0, 0.02^2) to every seed of the design (it adds exactly to the log ratio and leaves
   the delta variance unchanged). The between-design CI must then exclude 0. A between-design sd of
-  0.02 is the size that would take the total sd from about 0.035 to G's 0.041.
-- **Injection (b), mean-shift power (offline, primary cells).** Multiply every SE by exp(0.01). The
-  upper-edge SE-ratio crossings must rise and the mean-log-ratio CI half-width must be at most 0.005.
+  0.02 is the size that would take the total sd from about 0.035 to G's 0.041. A passed injection
+  shows power at that size only, so the report states the between-design CI's upper bound as the
+  bound on the effect and never calls cause (b) absent.
+- **Injection (b), mean-shift power (primary cells).** A power check: the CI of the cell's mean log
+  ratio minus A0's (at the cell's z) must have half-width below 0.01, so a shift of 0.01 in the
+  reported SE (exp(0.01)) against A0 would be resolved.
 - **Injection (c), calibration power (offline, nested cells).** Multiply every delta variance by 0.7
   (the reported interval too narrow). The calibration CI must then exclude 1 from above.
 
@@ -144,8 +154,23 @@ variance of the within-standardized log ratio (z var) divided by A0's (the refer
 Per nested cell: the **calibration ratio**, mean over designs of the seed-to-seed variance of the
 log ratio divided by the mean delta variance (1 when the reported interval matches the spread on
 one design); the **between-design variance**, variance of the per-design mean log ratio minus the
-seed-to-seed variance over 20; each with a 2,000-resample design bootstrap CI at 1 - 0.05/6 (6
-tested cells; A0 at 95%).
+seed-to-seed variance over 20; each with a 2,000-resample design bootstrap CI at 1 - 0.05/12 (two
+readouts over 6 tested cells; A0 at 95%). Each is also reported as the cell minus A0, with a CI from
+the two cells' independent design bootstraps at the same level. The primary mean log ratio is
+likewise reported minus A0's.
+
+**Routing is always against A0, not against the fixed nulls**: the delta interval may be off at
+400 draws, or the conditional ratio may vary across designs, on the Gaussian law too, and a cause
+A0 shares does not explain a non-Gaussian excess. Causes A0 itself shows (its CI excluding 1 or 0)
+are reported as a property of the reading on every law.
+
+Cells without a nested study borrow the nested cell of the same test and family:
+
+| primary cell | nested cell read for causes (a) and (b) | note |
+| --- | --- | --- |
+| G2, G3, G4, R1, T1 | G1 | G4 is cross-fit and G1 is not: a G4 attribution is marked tentative |
+| H2 | H1 | |
+| G1, K1, P1, H1, J1, B1 | itself | |
 
 ### 5.2 Decisions (fixed before the run)
 
@@ -157,24 +182,30 @@ read inconclusive, which section 5.2.3 handles without hiding them.
 1. **Promise holds** (every primary Wilson upper bound at or below 0.10): the docs replace the
    "unmeasured" sentence with the measured rate per configuration. F6 closes as docs.
 2. **Promise broken** (any primary Wilson lower bound above 0.10): for each broken cell, Q3 routes:
-   - **(a) interval too narrow** (calibration CI above 1, in that cell or, for cells without a
-     nested study, in the nested cell of the same test and family): replace the delta interval of
-     the log ratio by one that covers the seed-to-seed spread (candidate: a run-level bootstrap of
-     the joint moments), evaluated offline on this study's stored draws, Opus-reviewed before it is
-     coded, then confirmed on the fresh stream (primary cells, 3,200 runs each), where it must meet
-     decision 1. The fix lands in one tmle PR with the docs.
-   - **(b) between-design movement** (between CI above 0): first read Q4. If the excess shrinks with
+   - **(a) interval too narrow** (calibration minus A0 CI above 0, in the nested cell the table
+     above names): the shipped interval is narrower than the seed-to-seed spread, so it lets a
+     miscalibrated estimator pass too often. The fix is a validity correction: replace the delta
+     interval of the log ratio by one that covers the spread (candidate: a run-level bootstrap of
+     the joint moments), evaluated offline on this study's stored draws and Opus-reviewed before it
+     is coded. A wider interval makes more runs fail, not fewer, so it cannot restore the 0.90
+     promise. Its declared consequence: the fresh-stream confirmation (primary cells, 3,200 runs
+     each) measures the false-fail rate under the corrected interval, and the docs state that rate
+     per configuration. Restoring the promise would need more draws or wider bands, which this
+     study does not change; that goes to its own review and to Eric. The fix lands in one tmle PR
+     with the docs.
+   - **(b) between-design movement** (between minus A0 CI above 0): first read Q4. If the excess shrinks with
      n, the exactness claim holds only asymptotically: correct the docs (and the theory note in
      `validation-methods.md`) to say the conditional SE ratio varies across designs at finite n by
      about the measured sd, with the rate per configuration. No interval change in this branch. Any
      between-design allowance on the interval is a looser band in effect and changes what the
      reading tests, so it needs its own Opus review and confirmation on a held-out law (different
      prevalence, propensity and n), not only fresh seeds, before it is proposed to Eric.
-   - **(c) mean shift** (mean-log-ratio CI excludes 0, fails concentrated on one edge): the reported
+   - **(c) mean shift** (mean log ratio minus A0 CI excludes 0, fails concentrated on one edge): the reported
      SE is conditionally biased for this configuration. This routes to the docs and the theory note
      (which estimator's SE is biased, by how much), with a fix to the SE itself if a derivation
      shows one, never an interval change.
-   Causes can co-occur; each one found is acted on.
+   Causes can co-occur; each one found is acted on. Cells that read inconclusive inside a broken
+   outcome get the branch 3 text.
 3. **Inconclusive** (some Wilson interval straddles 0.10, none above): the docs state the measured
    rate and interval per configuration and say the 0.90 promise is met only to within that
    interval; Q3 readouts are reported as context. No code change.
@@ -207,3 +238,12 @@ per section 5, registers the table in `rows/X143/audit-evidence-X173.md` and edi
 | 10 | z var reference | reported against A0's z var (5.1) |
 | 11 | shared seed integer | stated in 4 (seed streams) |
 | 12 | section 3 overstated exact fit | section 3 rewritten |
+| C1 | new seed streams overlapped the primary block | streams moved above 175_203_199 (4, seed table); checked disjoint |
+| C2 | branch 2(a) could not meet its own success condition | 2(a) rewritten: validity correction, measured rate under the corrected interval, no promise restored by widening |
+| C3 | strict 1/15 anchor rule could halt the study by chance | tolerance band [0.055, 0.080] (4.1) |
+| C4 | causes tested against fixed nulls, not A0 | routing on cell minus A0 with independent bootstraps (5.1, 5.2) |
+| C5 | nested Bonferroni count | 1 - 0.05/12 (two readouts x 6 cells) |
+| C6 | injection (b) could not fail | power check on the minus-A0 CI half-width (4.1) |
+| C7 | implicit nested-cell mapping | table in 5.1; inconclusive cells in a broken outcome get branch 3 text |
+| C8 | no recorded check in nested mode | log recorded estimate vs stored log ratio to 1e-12 (4.1) |
+| C9 | injection (a) power only at sd 0.02 | report the between CI upper bound as the bound (4.1) |
