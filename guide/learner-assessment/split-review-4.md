@@ -35,7 +35,7 @@ Counts: 0 blocking, 0 major, 3 minor, 4 nits.
 
 ### m1. X132: on a non-TMLE fit, does the interval refusal raise or appear as a note?
 
-- **Location.** `rows/X132/scope.md`, "What ships", "Tested balance", and "Scope of estimators".
+- **Location.** `rows/X132/scope.md` (closed row; at plans ae1962b0f5), "What ships", "Tested balance", and "Scope of estimators".
 - **Defect.** The scope says the SMD tables keep their reach and that "the new readings refuse ...
   with `API_REDIRECTION`". If the interval is a column of the same `covariate_balance` table, a
   raised `CapabilityError` would remove the table from `AdaptiveIPTW`, `SequentialIPW` and SNMM
@@ -60,7 +60,7 @@ Counts: 0 blocking, 0 major, 3 minor, 4 nits.
 
 ### m3. X132: the EP learner is neither covered nor refused
 
-- **Location.** `rows/X132/scope.md`, Part A ("TMLE, CV-TMLE, CTMLE and DRTMLE") and "Scope of
+- **Location.** `rows/X132/scope.md` (closed row; at plans ae1962b0f5), Part A ("TMLE, CV-TMLE, CTMLE and DRTMLE") and "Scope of
   estimators".
 - **Defect.** `EPMethod` (`methods.py:1786`) fits a treatment model out of fold and targets the
   outcome regressions. It is a point fit that holds a `nuisance`, so it passes

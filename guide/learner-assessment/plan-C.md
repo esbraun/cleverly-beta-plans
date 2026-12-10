@@ -347,7 +347,7 @@ the Part D gaps.
   (Eric) settles where the per-node unweighted moment lives. Rev C2 drafts the X132 scope note on
   the recommended answer: X132 Part B reuses Part C's history basis and family for its per-node
   tested balance, which is the inverse-weighted form of the same moments under the same null, so
-  that two families do not test one null. The note is added to `rows/X132/scope.md` in this
+  that two families do not test one null. The note is added to `rows/X132/scope.md` (closed row; at plans ae1962b0f5) in this
   commit, marked pending Eric.
 - `continuous_survival` and `continuous_longitudinal` are Part D.
 - A unit-thinned joint learner (R-C3).
@@ -1355,7 +1355,7 @@ It covers:
 - (a) **Part C ships it** (recommended; the coordinator has asked Eric to confirm, and work
   proceeds on it). It is the Bernoulli case of the coverage test X130 Part B owns. The shipped
   slope is blind to a reduced history (0 of 200 against 200 of 200). X132 Part B then reuses Part
-  C's basis and family for its per-node tested balance (the draft note in `rows/X132/scope.md`),
+  C's basis and family for its per-node tested balance (the draft note in `rows/X132/scope.md` (closed row; at plans ae1962b0f5)),
   and adds the inverse-weight strata and the cumulative-product identity.
 - (b) Leave it to X132 Part B. Part C ships the slopes and the refit tools, and its docs state
   the blind spot until X132 lands.
@@ -1428,7 +1428,7 @@ Timing is in 2.2's table.
 | n-new-1, IPSI wording | IPSI's regressions cite K19 Lemma 5; assumption 4 is cited for the propensities only (1.2, 2.3) |
 | n-new-2, T4(e) margin | paired difference over 20 seeds from stream `t4e`, more than 3 SE from 0 |
 | n-new-3, T4(c) | marked a direction witness, to be updated with a cross-fit-aware SE |
-| X132 note | adds the sandwich reference inside Part C's family (2.4; `rows/X132/scope.md`) |
+| X132 note | adds the sandwich reference inside Part C's family (2.4; `rows/X132/scope.md` (closed row; at plans ae1962b0f5)) |
 
 ## Edits from short check C3
 
