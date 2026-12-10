@@ -6,18 +6,23 @@ Pinned commit: cleverly-tmle `4b50873d`. Promises are in [promises.md](promises.
 
 ## Result
 
-No blocker or major. One minor, [X174-F1](../../external-review/library-audit-2026-12-06/findings/X174-F1.md)
-(the panel placebo, subset and random-common-cause tests cannot resume from a checkpoint, and
-`checkpoint=` is ignored without a warning when only those tests run).
+No blocker or major. Two minors:
+
+- [X174-F1](../../external-review/library-audit-2026-12-06/findings/X174-F1.md): the panel
+  placebo, subset and random-common-cause tests cannot resume from a checkpoint, and
+  `checkpoint=` is ignored without a warning when only those tests run.
+- [X174-F2](../../external-review/library-audit-2026-12-06/findings/X174-F2.md): the
+  `future_treatment` (and negative-control) z is called "standard errors from 0" but is the
+  skew-t interval's inverted normal quantile, capped at 8.03 and not monotone in the effect.
 
 ## T10 checklist
 
 | item | what was checked | outcome |
 | --- | --- | --- |
 | level | `future_treatment` z on a null law, 1,000 reps (p01 c); Markov placebo t on three configurations outside or beside the calibrated cells, 1,000 reps each: end-of-study in sample n=300, two folds n=1000, discrete survival in sample n=500 (p02, p06) | all within the Monte Carlo bound of 0.05 |
-| power (mutation controls) | anticipation: a control that responds to the later treatment, b = 0, 0.5, 1 (p01 a); a control driven by a treatment two nodes later (p01 b); leakage: a control that is a function of the history must not fire (p01 d). The placebo's power against an estimator leak is calibrated by the registered study `refuter_calibration_longitudinal` (cells L1, S1, I1, B1 to B3, SN1) | detects anticipation (z 2.85 at b = 0.5, 8.03 at b = 1); does not fire on the history function |
+| power (mutation controls) | anticipation: a control that responds to the later treatment, b = 0, 0.5, 1 (p01 a); a control driven by a treatment two nodes later (p01 b); leakage: a control that is a function of the history must not fire (p01 d). The placebo's power against an estimator leak is calibrated by the registered study `refuter_calibration_longitudinal` (cells L1, S1, I1, B1 to B3, SN1) | detects anticipation (b = 0.5: 40 of 40 noise draws reject, z 3.96 to 8.03, p07); does not fire on the history function. The z itself is mislabelled: X174-F2 |
 | planned = counted | pilot and R0 harness cells for placebo, future_treatment and noise-node random common cause | equal; future_treatment counts 20 of 22 planned, the 2 being the residual check's least-squares fits that the TR (`validation-methods.md:4053`) counts and the harness does not see (the X173 precedent: an upper bound, not a finding) |
-| checkpoint resume | read `_refute_checkpoint.py`, `refute.py:6315` | the X174 tests are not stored (documented): X174-F1 |
+| checkpoint resume | p08 (a): panel `plasmode` stopped after 1, 5 and 9 of 10 draws and resumed; read `_refute_checkpoint.py`, `refute.py:6315` | stored tests resume to an equal report; the placebo, subset and noise-node tests are not stored (documented): X174-F1 |
 | refusals | p03, p03b: 14 `future_treatment` cases, panel `permute`/`draw`, point `markov`, `noise_nodes`, `future_treatment` | each refused before any refit, in `planned_refits` too, with the reason and the alternative |
 | per-refit cost | pilot n = 10,000 and R0 n = 100,000 | placebo refit 0.73x (pilot) and 0.97x (R0) the fit; see the scale evidence |
 
@@ -35,7 +40,7 @@ No blocker or major. One minor, [X174-F1](../../external-review/library-audit-20
 
 ## C1 to C7
 
-- C1 promises: [promises.md](promises.md), 18 promises, all hold.
+- C1 promises: [promises.md](promises.md), 19 promises; all hold, with P2's statistic mislabelled (X174-F2).
 - Docs: the user guide's "A later treatment as a control" and the TR negative-controls section
   match the code, including the refusal table (each row reproduced in p03). The TR frames
   `future_treatment` as a check of unmeasured confounding of `A_{t+1}` and lists "no feedback
@@ -47,11 +52,20 @@ No blocker or major. One minor, [X174-F1](../../external-review/library-audit-20
   the same mechanism as anticipation (the later treatment depends on something outside its
   history that moves with the control). No separate anticipation witness is needed; not filed.
 - Tutorials: the roster assigns none to X174.
-- Scale: pilot and R0 cells; R1 not run (see the scale evidence for why R0 settles it).
+- Scale: pilot and R0 cells here; R1 (CatBoost) cells by a runner under `rows/X143/x174/brief-R1.md`,
+  which also give the default `refute`'s R1 wall-time class (section 4 usability). The library
+  states the cost before running: the user guide says the defaults cost about 60 fits and shows
+  `planned_refits()` (refutation.md l. 62-64, 345-360), and fewer tests, `n_replicates` or
+  `sample_limit=` are the cheaper options, so even an unusable class is information for Eric, not a
+  major.
 
 ## Not covered
 
 - The band placebo on a longitudinal continuous dose was not smoked; it is covered by its
   registered calibration study.
-- R1 cells (L1 learner) were not run; the refit-to-fit ratio does not depend on the learner,
-  and the base LTMLE fit's own R1 cost belongs to the LTMLE scale rows.
+- The base LTMLE fit's own R1 cost belongs to the LTMLE scale rows; X174 reads R1 only for the
+  refit ratio, memory and the default class.
+- Not filed: at 10 draws (p08 b) one panel `simulated_outcome` read se_ratio 1.578 with an
+  interval [1.164, 2.139] outside the band; at 200 draws (p09) the same fit reads 1.003 inside.
+  Ten draws is below the calibrated 400 and the small-draw interval level belongs to X173-F6
+  (closed with its level study).
