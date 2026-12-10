@@ -2,6 +2,18 @@
 
 ## Current state
 
+- F5 REGISTERED STUDY DECLARED 2026-12-10 (design review next; `RUN` unset). cleverly-tmle
+  claude/project-thread-rnoq4v 15518d45bc: `tests/studies/sparse_arm_support.py` (+ laws, inputs,
+  `tests/unit/test_sparse_arm_support.py`, once tier). Pins b=0, F=20, F_is=160, kappa (z^2+1)/2,
+  transfer/label off. 34 cells, 140k replicates: 17 gated (R 4000-10400 by the Jeffreys predictive,
+  multiples of 400, primaries' expected supported >= 1000), 17 reported at 2000. Gates: 12
+  calibration + 17 coverage readings, bands on c_lab (boundary [F,2F), near-floor [F,4F/3)) and the
+  clustered stratum c_fac < F gated at 0.935, rule 3' a/b; family-wise forecast 0.9507 (lowest row
+  0.986, stratum arm). Mutation controls raw / wrong_arm / att_weight / A0 power >= 0.9998;
+  weights_ignored on C4 is a fixed-threshold control. Not claimed: small clustered ATT stratum,
+  clustered bands under 200 fits (L0.01_id ATE/EY1). Seeds `sparse-arm-support` (crc32 per cell).
+  Cost about 6.5 core-h (core, 4 shards) + 63 core-h (SL, 3 shards). Brief:
+  `fixes/F5/registered/runner-brief.md`.
 - F5 D6 DONE 2026-12-10: SELECTED A2 (`fixes/F5/d6/result/result.md`, plans 71d1882a). 4 shards,
   0 errors/violations. A0 (D5 rule) and A1 fail the clustered stratum rules (pooled ~0.94); A2
   passes (contrast 0.950, arm mean 0.948); T fails controls. Shipped on cleverly-tmle
@@ -190,3 +202,7 @@ One dated entry per step, newest last.
 - 2026-12-10: F5 D6 run (4 runners, ~35-41 min each) and selection: SELECTED A2. tmle 94f84a48bb,
   1fe9d85bfe set the constants (test_arm_leverage 47 pass; cluster/summary targeted tests: same 16
   failures as the base, none new).
+- 2026-12-10: F5 registered `sparse-arm-support` declared at cleverly-tmle 15518d45bc (design
+  tests 9 pass; provenance, seed-roots, tiers and arm-leverage tests pass); smoke 4 reps a core
+  cell and 1 SL fit, 0 errors, parity 0, safety 0 mismatches, C4 drop 0.5 / width 1.09. Runner
+  brief written with `RUN` unset. Design review next.
