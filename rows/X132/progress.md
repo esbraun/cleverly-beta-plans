@@ -173,3 +173,12 @@ One dated entry per step, newest last.
 - **Running jobs.** One designs pilot runner (`brief-designs-p0c.md`) once the coordinator starts it; it reports to the row thread.
 - **Open decisions.** Eric card: ship 0.2.11 without the sampling-design checks (recommended).
 - **Next step.** Merge #1118, open the registration PR. When the pilot reports: set each design switch from its gates (or keep descriptive), update scope-and-refusals and validation-methods, run docs_impact, open the designs PR (shared-test edits noted).
+
+- 2026-12-10: designs pilot P0-C ran (tmle 455b535285, `p0c-designs/` and `tests/studies/inverse_weight_calibration_designs_p0c.json`): every stop gate passes. Decisions: replicate and case-control balance bands tested (family-wise 0.053-0.058 and 0.050-0.055); two-phase bands descriptive (witness rows W1^2 0.025, W2^2 0.019 at 0.0125); all three members numbers only (replicate Rao-Wu bootstrap 0.024, coarse 0.020-0.022; case-control bootstrap-t 0.0157 estimated prevalence, sandwich 0.016 matched; two-phase 0.006). Switches set and pinned to the summary at tmle e669083f10; docs (validation-methods sampling designs and band design references, scope-and-refusals row) at dbb63ca193. #1118 binding-rows fix at 23fc3beddb, CI running.
+
+### Handoff (2026-12-10, designs result)
+
+- **State.** #1118 waits on CI at 23fc3beddb. Registration on `claude/x132-lafam-reg` opens after #1118 merges. Designs branch `claude/x132-designs` (dbb63ca193) complete: switches, tests, docs.
+- **Running jobs.** None.
+- **Open decisions.** Eric card: ship 0.2.11 without the sampling-design checks (recommended); the pilot result makes the design members numbers only either way.
+- **Next step.** Merge #1118, open and merge the registration PR, then rebase-free stack: open the designs PR (run docs_impact; note shared-test edits), merge when green. Possible later roadmap item: an effective-df replicate reference (reviewer F5).
