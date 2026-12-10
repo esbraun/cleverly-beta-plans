@@ -2,22 +2,28 @@
 
 ## Current state
 
-- F5 D5 READY at RUN=9daf50e2236e299102083cba9758112bd57aad85 (2026-12-10), not launched. D4 ran
-  (phase A, SL) and selected none: rule 6' (`fixes/F5/d4/result/`, commit 79cec5e2); 3'(a) failed on
-  the ATT only at F = 20, F = 15 failed rule 1'. Review `fixes/F5/d4/review-rule6.md` (fbfb2de5):
-  the ATT/ATC label count reads the one-ε contrast column pooled over both arms; factor unchanged;
-  no threshold moves; fresh stream. Design review `fixes/F5/d5/design-review.md` (f9705ed2): ready
-  after F-1 and F-2, both applied. F-1: routing reads min(p1 t_c_fac, p1 t_c_lab) ≥ 400 (bar
-  unchanged); gates the ATT of S0.01_2, S0.02_2, S0.02_3 (smoke: 17 of 173 routed, was 20); tests
-  30/30 with a factor-only mutation failing 3; re-smoke at 0e7b3a60 clean. F-2: outcome-blind OC
-  band (`d5/precheck.py`, `precheck-output.txt`): P(rule 6') is conditional on the unknown
-  coverage p_new of the ~1.3-1.7k newly supported ATT fits: plug-in / D3 − 0.005 = 0.000 / 0.004
-  at p_new 0.95, 0.004 / 0.114 at 0.935, 0.17 / 0.47 at 0.92, 0.54 / 0.78 at 0.90, ≥ 0.86 at 0.87;
-  F = 25 fallback passes 3'(a) in only 0.41 of runs (ATE 0.9898). Clustered ATT label stays on the
-  row pooled count (design review F-3 agrees). Library: cleverly-tmle `db1ffa44cc`; the run pins
-  `a8e33bfe`. Shards (unchanged from D4, 60.3 CPU-h): A 2 × (240 units, 60,000 reps, 3.4 CPU-h) at
-  RUN; SL 3 × (21/21/20 units, 9.2/9.2/8.8 CPU-h) at RUN; B 3 × (20 units, 8.8 CPU-h) at RUN_B after
-  `d5_select.py select` and `calibration`. Next: row thread launches A and SL.
+- F5 D5 DONE (2026-12-10; `fixes/F5/d5/result/result.md`, plans 1126f4ec). SELECTED b = 0,
+  F = 20, F_is = 160 (rung 16F; 20/40/80 fail). Rule 1' passes marginally (min p 2.12e-05 against
+  Holm step 1.75e-05, L0.02_id EY1 [F, 4F/3)); rule 2' near-floor 0.9434 contrast / 0.9417 arm
+  mean; 3'(a) shares at least 0.9956; rule 6' none; 0 errored. Calibration (key 45d84bab81): ATE
+  0.9428, EY1 0.9520, no flag, b = 0 stands. Twin test pooled d -0.0063, upper bound +0.0007, no
+  trigger. Rule 1' / rule 4' disagreement on L0.02_id is by design (0.935 at Holm 0.01 over 570
+  tests against 0.95 at Holm 0.05 over 285): no bug. Rule 4' files 14 cells and 5 bands (all
+  L0.02_id); rule 5 has no routed finding, residual families S0.01_4, SATT0.01_3, ATT30_0.8_id EY1,
+  L0.01_id, W EY0 persist. Grouped responses in result.md: (A) L0.02_id clustered near-floor
+  shortfall (c_fac < F stratum 0.906 / 0.918 against twin 0.934 / 0.942; per-law twin z -2.7) is a
+  defect: recommend a declared D6 fresh run of the clustered L-ladder and ATT30 cells comparing a
+  clustered-only allowance on vs_cl with the twin label, per-law twin test; (B) ATT30_0.8_id, L0.02_noid
+  EY1 at the 0.935 tolerance; (C) steep-tail truncation documented limit, cross-ref X182-F5 (SL
+  cell 0.945 against 0.931: partly learner-made); (D) ATT6_0.9/mix6_noid ATT, size the registered
+  ATT control; (E) L0.01, n 33-46; (F) in-sample W EY0, n 1-3. Library constants set at
+  cleverly-tmle 7850bdf692 (targeted tests pass; four TestAGoldenCopy failures in
+  test_support_label.py and an unjudged prose finding on two untouched pages predate it; the full
+  fast suite was not run). ERIC DECIDES: (1) register and ship with (A) as a filed blocker and
+  documented limit, or hold for D6; (2) owners and acceptance for (B)-(F) in the Red-cell owners
+  table. Next: D6 declaration if (1) holds; the registered `sparse-arm-support` declaration pinning
+  (0, 20, 160) with the rule 4'-listed cells reported, not gated, under the filed findings (plan
+  §7); the joint F1+F5 regeneration brief replacing F1 Part 2; then fold-in.
 - SHIP-SOONER CARD PENDING WITH ERIC (F5 for 0.2.11): (i) ship the correction as a stopgap,
   explicitly experimental, no validation claim, release note citing D4's rule 6' (recommended by
   the row thread for users now; shipped ATT coverage 0.84-0.90 at low counts is exploratory
@@ -144,3 +150,7 @@ One dated entry per step, newest last.
   SuperLearner fit 155 s: D3 22.4 CPU-h (phase A, 4 shards of 5.6), 62.8 with E2. Plan rev 4.1:
   m1-m5 fixed, rule 3 statement corrected (ct_equal100), truths by quadrature. Probe
   `m1_boundary.py` (no fits).
+- 2026-12-10: F5 D5 ran (phase A, SL, phase B). Selected b = 0, F = 20, F_is = 160; calibration
+  keeps b = 0; twin test no trigger. Rule 1'/4' reconciled (different null and level, no bug).
+  Result write-up and exploratory per-law readings of the committed units (`d5/result/`, plans
+  1126f4ec; nothing rerun). Constants set in cleverly-tmle 7850bdf692 with TODOs pointing to d5.
