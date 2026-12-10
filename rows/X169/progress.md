@@ -2,23 +2,29 @@
 
 ## Current state
 
-- State: audit done at cleverly-tmle `4b50873d` (promises, probes, coverage, findings F1-F4);
-  findings review 1 done (`findings-review-1.md`, both majors confirmed, F4 added); remediation
-  plans `fixes/F1/plan.md`, `fixes/F2/plan.md` Rev 2 after plan review 1
-  (`fixes/plan-review-1.md`, all findings applied). Plan phase done.
-- Findings: X169-F1 major (time: default unusable at R0, `planned_fits` omits the selection),
-  X169-F2 major (memory: g2 censoring fit 5.24 GB above input at R0), X169-F3 minor (docs:
-  inference table says `SurvivalDRTMLE` takes `simultaneous=True`), X169-F4 minor (api:
-  `_validate_settings` raises plain ValueError, not MethodConfigurationError). R0 harness cell
-  timed out at 30 min inside the greedy selection (`probes/scale/R0-probe-record.md`).
-- Branches: plans `claude/project-thread-rbs1wi`.
-- Open PRs: none yet.
-- Running jobs: none.
+- State: implementation phase (thread "Implement X169 survival C-TMLE fixes"). Plans Rev 2
+  merged (plans #1550).
+- F2: blocked g2 Newton fit and witness tests on cleverly-tmle `claude/project-thread-67n30p`
+  (`6497b537`, `4934a8ef`). p04 after-numbers (g2 full-set peak above start, before -> after):
+  10k x 100 0.52 -> 0.05 GB, 30k x 100 1.57 -> 0.16 GB, R0 100k x 100 5.24 -> 0.37 GB (57 s).
+  The SurvivalCTMLE memory guard is in progress (whole-fit calibration probes running).
+- F2 move comparison: script `fixes/F2/probes/compare_moves.py` (Opus-medium design review
+  applied: identity columns include clipped and n_steps, null, mutation and multi-block
+  controls); runner brief `fixes/F2/brief-moves.md` sent to the coordinator. Smoke run
+  (1 replicate per cell): identical moves, estimate gaps 1e-14, selftest PASS. Note: every
+  study fit is a single g2 block (stack at most 4,000 rows), so the comparison covers the alias
+  change and layout rounding; the multi-block sums are covered by unit tests and the
+  `--block-rows 512` witness.
+- Minors: cleverly-tmle PR #1133 (F3 inference row, F4 MethodConfigurationError in
+  SurvivalCTMLE and point CTMLE), reviewed, CI running.
+- F1 item 1 + docs: not started (branch planned `claude/x169-f1-count`).
+- Branches: tmle `claude/project-thread-67n30p` (F2), `claude/x169-minors` (#1133); plans
+  `claude/project-thread-67n30p`; runner results `claude/x169-f2-moves` (+ `-ckpt`).
+- Running jobs: the comparison runner, once the coordinator starts it.
 - Open decisions: none.
-- Next step (implementation phase, Opus medium): F2 (blocked g2 Newton + guard + the 1,600-replicate
-  move comparison) and F1 item 1 + docs as cleverly-tmle PRs; then F1 items 2-3 after F2 and X138
-  part A (with the three X138 extensions in the F1 plan agreed with that thread); one minors PR
-  (F3, F4) alongside.
+- Next step: finish the F2 guard; F1 item 1 + docs; implementation reviews; F2 PR after the
+  comparison passes (or after a study regeneration if moves differ); F1 items 2-3 after F2 and
+  X138 part A (tmle `claude/x138-cost`, PR #1098).
 
 ## Log
 
@@ -32,3 +38,5 @@ One dated entry per step, newest last.
   coverage corrections applied. Remediation plans F1, F2 written. R0 cell record summarised.
 - 2026-12-10: plan review 1 (Opus medium): both plans revise, 1 blocker, 10 majors; Rev 2 applies all.
   F2 now never builds the stack. Plans PR opened.
+- 2026-12-10: implementation phase started. F2 blocked fit + witnesses pushed; minors PR #1133;
+  move-comparison script reviewed and smoke-tested; runner brief written.
