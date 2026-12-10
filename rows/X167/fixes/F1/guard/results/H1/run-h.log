@@ -1,3 +1,30 @@
 held-n10000-p100-T5-R2-ensemble-f1-rss: completed wall=-s learner=-s overhead=-s peak=0.81GB fits=0 planned=None
 /tmp/x167-cal/out/held-n10000-p100-T5-R2-ensemble-f1-rss
 held-n10000-p100-T5-R2-ensemble-f1-rss completed 870006784 [285]
+held-n10000-p100-T5-R2-ensemble-rss: completed wall=-s learner=-s overhead=-s peak=0.82GB fits=0 planned=None
+/tmp/x167-cal/out/held-n10000-p100-T5-R2-ensemble-rss
+held-n10000-p100-T5-R2-ensemble-rss completed 880762880 [2357]
+held-n10000-p100-T5-R2-tiny-f1-rss: completed wall=-s learner=-s overhead=-s peak=0.72GB fits=0 planned=None
+/tmp/x167-cal/out/held-n10000-p100-T5-R2-tiny-f1-rss
+held-n10000-p100-T5-R2-tiny-f1-rss completed 769843200 [6]
+held-n10000-p100-T5-R2-tiny-f1-traced: completed wall=-s learner=-s overhead=-s peak=0.80GB fits=0 planned=None
+/tmp/x167-cal/out/held-n10000-p100-T5-R2-tiny-f1-traced
+held-n10000-p100-T5-R2-tiny-f1-traced completed 856834048 [12]
+held-n10000-p100-T5-R2-tiny-f2-j4-rss: completed wall=-s learner=-s overhead=-s peak=1.47GB fits=0 planned=None
+/tmp/x167-cal/out/held-n10000-p100-T5-R2-tiny-f2-j4-rss
+held-n10000-p100-T5-R2-tiny-f2-j4-rss completed 1573658624 [8]
+held-n10000-p100-T5-R2-tiny-f2-j4-traced: completed wall=-s learner=-s overhead=-s peak=1.48GB fits=0 planned=None
+/tmp/x167-cal/out/held-n10000-p100-T5-R2-tiny-f2-j4-traced
+held-n10000-p100-T5-R2-tiny-f2-j4-traced completed 1585463296 [9]
+held-n10000-p100-T5-R2-tiny-f2-rss: completed wall=-s learner=-s overhead=-s peak=0.81GB fits=0 planned=None
+/tmp/x167-cal/out/held-n10000-p100-T5-R2-tiny-f2-rss
+held-n10000-p100-T5-R2-tiny-f2-rss completed 871186432 [7]
+held-n10000-p100-T5-R2-tiny-f2-traced: completed wall=-s learner=-s overhead=-s peak=0.90GB fits=0 planned=None
+/tmp/x167-cal/out/held-n10000-p100-T5-R2-tiny-f2-traced
+held-n10000-p100-T5-R2-tiny-f2-traced completed 964722688 [13]
+held-n10000-p100-T5-R2-tiny-j4-rss: completed wall=-s learner=-s overhead=-s peak=2.41GB fits=0 planned=None
+/tmp/x167-cal/out/held-n10000-p100-T5-R2-tiny-j4-rss
+held-n10000-p100-T5-R2-tiny-j4-rss completed 2589046784 [19]
+held-n10000-p100-T5-R2-tiny-j4-traced: completed wall=-s learner=-s overhead=-s peak=2.44GB fits=0 planned=None
+/tmp/x167-cal/out/held-n10000-p100-T5-R2-tiny-j4-traced
+held-n10000-p100-T5-R2-tiny-j4-traced completed 2616940544 [22]

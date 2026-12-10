@@ -1,0 +1,10 @@
+{"stage": "import", "event": "start", "t": 1796946216.289262, "rss": 13762560}
+{"stage": "import", "event": "end", "t": 1796946217.8242712, "rss": 257552384}
+{"stage": "data", "event": "start", "t": 1796946217.8251686, "rss": 257552384}
+{"stage": "data", "event": "end", "t": 1796946220.2393975, "rss": 306798592, "rows": 10000, "cols": 161}
+{"stage": "build", "event": "start", "t": 1796946220.2435234, "rss": 307941376}
+{"stage": "build", "event": "end", "t": 1796946220.2508893, "rss": 308912128}
+{"stage": "fit0", "event": "start", "t": 1796946220.3285298, "rss": 308920320}
+{"stage": "fit0", "event": "end", "t": 1796946226.7466872, "rss": 745885696}
+{"stage": "report", "event": "start", "t": 1796946226.8258514, "rss": 774656000}
+{"stage": "report", "event": "end", "t": 1796946226.840576, "rss": 775008256}
