@@ -460,6 +460,12 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### X183 (closed 2026-12-10)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 164 | X183 Shipped datasets and their truths (adversarial audit, wave 4) | done: F1-F7 (six minor, one nit) fixed with X165-F8 and X168-F2 in cleverly-tmle #1116 (merged 12-10); F7 tightens the two-decision cutoffs (0.23430305, 0.32500161) and the default capped shift ATE (0.7761698); studies moved: none | none | none |
+
 ### X162 (closed 2026-12-09)
 
 | order | row | status | owner | next step |
