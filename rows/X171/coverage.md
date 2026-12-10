@@ -107,7 +107,8 @@ fits and the walk; findings review 1 gap G1):
 | law | n | rows | frame MB | fit adds MB | peak RSS MB | verdict |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
 | continuous times, p = 100 | 10,000 | 23,568 | 19.8 | 300.9 | 563 | |
-| continuous times, p = 100 | 30,000 | 70,595 | 59.3 | 658.5 | 972 | about 9.1 frame copies per marginal row; about 2.3 GB peak at R0 (under 3 GB), about 18 GB at 1M x 100: **X171-F8** |
+| continuous times, p = 100 | 30,000 | 70,595 | 59.3 | 658.5 | 972 | |
+| continuous times, p = 100 | 100,000 (R0) | 235,290 | 197.6 | 2,070.9 | 2,574 | R0 under 3 GB; about 10 frame copies per marginal row (about 5 largest-design copies); 1M x 100 extrapolates to 18.6 to 20.2 GB: **X171-F8**; nuisance phase alone 4,025 s at R0 |
 
 - The memory guard's whole-walk prediction bounded the measured peak at every cell (P26 holds);
   a budget below the streamed peak is refused with `ContinuousSurvivalMemoryError` before any

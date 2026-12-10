@@ -60,3 +60,11 @@ Required:
 5. (optional) Nuisance-phase wall time on a quiet machine. Attribution hints: `by_baseline`,
    `StandardScaler` copies in each lasso pipeline, per-fold `X[train]`/`X[rows]` copies
    (`longitudinal.py:1406-1446`).
+
+## Remediation (row thread, 2026-12-10)
+
+- F7: items 1-6 applied in the finding; item 4 run (`probes/p18_relabel_n.py`): gap/SE 0.048 at
+  n = 600, 0.032 at n = 2,400 (initial 0.22, 0.09), so minor stands. Item 7 left to the minors PR.
+- F8: items 1, 3, 4 applied; item 2 run: R0 adds 2.07 GB (2.57 GB peak, under 3 GB); three-point
+  slope 10.0 frame units, 1M x 100 extrapolates to 18.6-20.2 GB; major on the 8 GB line. Item 5:
+  the R0 nuisance phase took 4,025 s (recorded, not judged).

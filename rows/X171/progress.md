@@ -5,7 +5,7 @@
 - State: **fixing** (audit done 2026-12-10, thread "Deliver audit row X171"). Findings
   (`external-review/library-audit-2026-12-06/findings/X171-F*.md`): majors F5 (continuous-time
   default unusable at R0, no cost stated), F6 (default cache fills about two thirds of free
-  memory), F8 (nuisance phase about 9 frame-sized copies, about 18 GB at 1M x 100); minors F1
+  memory), F8 (nuisance phase about 10 frame-sized copies, about 19 to 20 GB at 1M x 100); minors F1
   (raw `ValueError`), F2 (no provenance), F3 (`regimes=` naming), F4 (label-table text), F7 (arm
   relabeling moves estimates: baseline 0 filler for `A(s_{k-1})`). Reviews:
   `findings-review-1.md` (F1-F6 and the F5/F6 plan), `findings-review-2.md` (F7, F8).

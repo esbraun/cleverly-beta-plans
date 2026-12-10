@@ -105,7 +105,7 @@ Done by the row thread on 2026-12-10, before the plans PR.
   R9 a bit-equality test and a time cell for `ContinuousSurvivalTMLE`, X170 told; R10 the warning
   prices the resolution it suggests.
 - G1: probe `p14_nuisance_phase.py` measures the nuisance phase alone at p = 100; result and
-  verdict in coverage.md C6: about 9.1 person-period frame copies, about 18 GB at 1M x 100, filed as **X171-F8**.
+  verdict in coverage.md C6: about 10 frame-sized copies, about 19 to 20 GB at 1M x 100, filed as **X171-F8**.
 - G2: coverage names the mutation tests (`test_visit_term`, `test_covariate_term`,
   `test_death_terms`).
 - G3: probe `p15_edges_symmetry.py` gives each listed item a verdict line (C2, C3); the ladder
