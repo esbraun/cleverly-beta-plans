@@ -105,3 +105,68 @@ Readings:
   stay under the planned 270. No count exceeds the plan.
 - No new finding. The R0 record replaces the pre-F5 `memory_error` row above as the current
   reading.
+
+## X173-F6 level study: false-fail rate of a correctly specified pipeline
+
+Run 2026-12-10 under [`rows/X173/fixes/F6/plan.md`](../X173/fixes/F6/plan.md) and its runner brief
+(six runners, branches `claude/x173-f6-run-1..6`, commits f8792a5, c43d6b3, 196a0fc6, ed54d02,
+6ef2260, 09edb95, merged here with their outputs in `rows/X173/fixes/F6/out/`), cleverly-tmle
+`0af2a366`, scikit-learn 1.9.1. 3,200 runs per primary cell, each a fresh data set, fit and
+`refute()` at 400 draws on the default bands; 40 designs x 20 seeds per nested cell. The combined
+`f6_analyze.py` output over all 13 cells is `rows/X173/fixes/F6/out/analysis.md` (summary
+`f6_summary.json`). No run errored and every run read at L2. The A0 spare stream was not run (the
+brief makes it conditional on A0 missing its band, and A0 met it).
+
+| cell | rate | Wilson (z 2.865; A0 95%) | branch | SE-ratio fails low/high | mean log ratio minus A0 (CI) |
+| --- | --- | --- | --- | --- | --- |
+| A0 Gaussian simulated, anchor | 0.063 | 0.055 to 0.072 | anchor met | 13/71 | reference (-0.0010) |
+| G1 binary dummy | 0.069 | 0.058 to 0.083 | holds | 8/81 | +0.0001 (-0.0024, +0.0026) |
+| G2 binary dummy, n 4,000 | 0.072 | 0.060 to 0.086 | holds | 13/95 | +0.0020 (-0.0006, +0.0045) |
+| G3 binary dummy, prevalence 0.05 | 0.064 | 0.053 to 0.078 | holds | 21/65 | -0.0031 (-0.0056, -0.0005) |
+| G4 binary dummy, cross-fit | 0.085 | 0.072 to 0.100 | holds | 7/148 | +0.0088 (+0.0062, +0.0114) |
+| R1 binary dummy, risk ratio (log) | 0.075 | 0.062 to 0.089 | holds | 12/90 | +0.0006 (-0.0020, +0.0031) |
+| T1 binary dummy, ATT | 0.067 | 0.055 to 0.081 | holds | 13/80 | -0.0007 (-0.0033, +0.0018) |
+| K1 binary simulated, flat | 0.065 | 0.054 to 0.079 | holds | 19/80 | +0.0001 (-0.0024, +0.0027) |
+| P1 binary plasmode | 0.072 | 0.060 to 0.086 | holds | 13/88 | +0.0001 (-0.0025, +0.0027) |
+| H1 bounded simulated, flat, cross-fit | 0.081 | 0.068 to 0.096 | holds | 9/122 | +0.0077 (+0.0052, +0.0103) |
+| H2 as H1, n 4,000 | 0.077 | 0.065 to 0.092 | holds | 11/102 | +0.0041 (+0.0015, +0.0066) |
+| J1 bounded dummy, cross-fit | 0.086 | 0.072 to 0.101 | inconclusive | 6/125 | +0.0074 (+0.0048, +0.0099) |
+| B1 bounded plasmode, cross-fit | 0.088 | 0.075 to 0.104 | inconclusive | 7/140 | +0.0079 (+0.0053, +0.0104) |
+
+Nested cells (calibration ratio, CI at 1 - 0.05/12; minus A0): A0 0.99 (0.88, 1.10); G1 1.00
+(+0.01); K1 0.96 (-0.03); P1 0.98 (-0.02); H1 0.91 (-0.08, CI -0.28 to 0.11); J1 1.01 (+0.02);
+B1 0.98 (-0.02). Every calibration-minus-A0 and between-minus-A0 CI contains 0; the between-design
+variances are of order 1e-5 (sd of the per-design mean log ratio 0.0003 to 0.0046). All injection
+controls pass ((a) between-design, (b) half-width 0.0025 to 0.0026 against 0.01, (c) narrow
+interval). z var over A0's: 1.02 to 1.06.
+
+Decision (plan section 5.2): **branch 3, inconclusive**. No primary Wilson lower bound exceeds 0.10;
+J1 and B1 straddle it (upper bounds 0.101 and 0.104), every other cell holds. Declared action: the
+docs state the measured rate and interval per configuration and say the 0.90 pass promise is met
+only to within that interval for J1 and B1; Q3 readouts are context; no code change, no band change.
+
+Context (Q3), not a route since nothing broke:
+
+- (a) interval too narrow: not seen. No nested cell's calibration differs from A0's.
+- (b) between-design movement: not seen. No between-minus-A0 CI excludes 0.
+- (c) mean shift: the four cross-fitted cells at n = 1,000 (G4, H1, J1, B1) show a mean log SE
+  ratio 0.007 to 0.009 above A0's, with the excess fails on the upper SE-ratio edge (122 to 148
+  high against 6 to 9 low). The reported SE runs about 0.8% above the draws' spread relative to
+  the Gaussian anchor in cross-fitted configurations, and the band's upper edge is the nearer one
+  on the log scale (+0.140 against -0.163). G4 against G1 isolates cross-fitting on the same law.
+  This is a small conditional overstatement of the SE, which errs toward wider intervals; the
+  plan routes a (c) cause only when a cell breaks, so it goes to the docs as context.
+- G3 (rare outcome) sits 0.003 below A0, with more low-edge fails (21); its rate 0.064 holds.
+
+Q4 (descriptive): the binary dummy process shows no excess at either size (G1 0.069, G2 0.072, mean
+shift +0.0001 and +0.0020). The bounded cross-fitted process's shift halves from n = 1,000 to
+4,000 (H1 +0.0077, H2 +0.0041; rates 0.081 and 0.077).
+
+Probe p01 (200 runs per law, tmle `828bb2c7`) read G (G1's law) at 22/200 = 0.110 and H (H1's law)
+at 24/200 = 0.120. Their 95% Wilson intervals (0.074 to 0.161, 0.082 to 0.172) sit just above the
+measured 0.069 and 0.081; the chance of a probe count that high at the measured rates is about 2%
+and 3%. #1121 changed only band validation in `_readings.py`, not how a reading is computed, so
+the code does not explain the gap. G and H were the two highest of eight probe laws, picked out
+because they looked high, so an upward selection effect is expected; the study's 3,200 fresh runs
+per cell supersede the probe. Not run: multi-arm designs, the
+identity link with a covariate part, odds ratios, other learners; the docs say so.

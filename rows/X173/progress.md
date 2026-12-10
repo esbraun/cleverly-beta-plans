@@ -9,8 +9,11 @@
 - F6 level study (does the one-in-fifteen false-fail rate hold for binary and bounded processes):
   declared in [fixes/F6/plan.md](fixes/F6/plan.md), design review + confirmation review (Opus
   medium) remediated; six runners per [fixes/F6/runner-brief.md](fixes/F6/runner-brief.md), branches
-  `claude/x173-f6-run-1..6`, report to this thread. Then: merge outputs, run `f6_analyze.py` over all
-  cells, apply plan section 5 decisions, register, tmle docs PR (validation-methods.md).
+  `claude/x173-f6-run-1..6`, all six done 2026-12-10, outputs merged into `fixes/F6/out/` with the
+  combined analysis (`analysis.md`, `f6_summary.json`). Decision: plan section 5.2 branch 3,
+  inconclusive (J1, B1 straddle 0.10; the other 11 hold; no code or band change), registered in
+  `rows/X143/audit-evidence-X173.md`. tmle docs PR (validation-methods.md, user-guide
+  refutation.md) on branch `claude/x173-f6-docs-1796913880`.
 - State: plan phase (full audit pass) done 2026-12-09. Coverage complete in
   [coverage.md](coverage.md) for T10 and C1 to C7; promises in [promises.md](promises.md);
   scale evidence in [rows/X143/audit-evidence-X173.md](../X143/audit-evidence-X173.md).
@@ -36,8 +39,9 @@
 
 ## Next steps
 
-Remaining: the F6 level study (six runners, `fixes/F6/runner-brief.md`): merge their outputs, analyze,
-apply plan section 5, register, tmle docs PR; then close the row. (Reassignment R0/R1 registered.)
+Remaining: merge the F6 registration (plans) and the tmle docs PR, then close the row (TRACKER,
+delete `/tmp/audit-X173`). Runner branches `claude/x173-f6-run-1..6` are merged here and can be
+pruned.
 
 Implementation-phase steps 1-5 and 7 are done:
 
