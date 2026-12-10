@@ -1,0 +1,712 @@
+[
+ {
+  "name": "L0.01_id",
+  "family": "ladder",
+  "law": {
+   "type": "mix",
+   "k": 30,
+   "hi": 0.9,
+   "lo": 0.01
+  },
+  "id": true,
+  "estimands": [
+   "ate",
+   "ey1",
+   "ey0"
+  ],
+  "R": 4000,
+  "cross_fit": true,
+  "kind": "c1",
+  "phase": "A",
+  "n_bootstrap": 0,
+  "unit": 250,
+  "learner": "c1",
+  "cost": 0.22,
+  "report_only": false,
+  "d3": true,
+  "gated": true
+ },
+ {
+  "name": "L0.02_id",
+  "family": "ladder",
+  "law": {
+   "type": "mix",
+   "k": 30,
+   "hi": 0.9,
+   "lo": 0.02
+  },
+  "id": true,
+  "estimands": [
+   "ate",
+   "ey1",
+   "ey0"
+  ],
+  "R": 10000,
+  "cross_fit": true,
+  "kind": "c1",
+  "phase": "A",
+  "n_bootstrap": 0,
+  "unit": 250,
+  "learner": "c1",
+  "cost": 0.22,
+  "report_only": false,
+  "d3": true,
+  "gated": true
+ },
+ {
+  "name": "L0.03_id",
+  "family": "ladder",
+  "law": {
+   "type": "mix",
+   "k": 30,
+   "hi": 0.9,
+   "lo": 0.03
+  },
+  "id": true,
+  "estimands": [
+   "ate",
+   "ey1",
+   "ey0"
+  ],
+  "R": 10000,
+  "cross_fit": true,
+  "kind": "c1",
+  "phase": "A",
+  "n_bootstrap": 0,
+  "unit": 250,
+  "learner": "c1",
+  "cost": 0.22,
+  "report_only": false,
+  "d3": true,
+  "gated": true
+ },
+ {
+  "name": "L0.04_id",
+  "family": "ladder",
+  "law": {
+   "type": "mix",
+   "k": 30,
+   "hi": 0.9,
+   "lo": 0.04
+  },
+  "id": true,
+  "estimands": [
+   "ate",
+   "ey1",
+   "ey0"
+  ],
+  "R": 10000,
+  "cross_fit": true,
+  "kind": "c1",
+  "phase": "A",
+  "n_bootstrap": 0,
+  "unit": 250,
+  "learner": "c1",
+  "cost": 0.22,
+  "report_only": false,
+  "d3": true,
+  "gated": true
+ },
+ {
+  "name": "L0.05_id",
+  "family": "ladder",
+  "law": {
+   "type": "mix",
+   "k": 30,
+   "hi": 0.9,
+   "lo": 0.05
+  },
+  "id": true,
+  "estimands": [
+   "ate",
+   "ey1",
+   "ey0"
+  ],
+  "R": 10000,
+  "cross_fit": true,
+  "kind": "c1",
+  "phase": "A",
+  "n_bootstrap": 0,
+  "unit": 250,
+  "learner": "c1",
+  "cost": 0.22,
+  "report_only": false,
+  "d3": true,
+  "gated": true
+ },
+ {
+  "name": "L0.07_id",
+  "family": "ladder",
+  "law": {
+   "type": "mix",
+   "k": 30,
+   "hi": 0.9,
+   "lo": 0.07
+  },
+  "id": true,
+  "estimands": [
+   "ate",
+   "ey1",
+   "ey0"
+  ],
+  "R": 4000,
+  "cross_fit": true,
+  "kind": "c1",
+  "phase": "A",
+  "n_bootstrap": 0,
+  "unit": 250,
+  "learner": "c1",
+  "cost": 0.22,
+  "report_only": false,
+  "d3": true,
+  "gated": true
+ },
+ {
+  "name": "L0.1_id",
+  "family": "ladder",
+  "law": {
+   "type": "mix",
+   "k": 30,
+   "hi": 0.9,
+   "lo": 0.1
+  },
+  "id": true,
+  "estimands": [
+   "ate",
+   "ey1",
+   "ey0"
+  ],
+  "R": 4000,
+  "cross_fit": true,
+  "kind": "c1",
+  "phase": "A",
+  "n_bootstrap": 0,
+  "unit": 250,
+  "learner": "c1",
+  "cost": 0.22,
+  "report_only": false,
+  "d3": true,
+  "gated": true
+ },
+ {
+  "name": "L0.12_id",
+  "family": "ladder",
+  "law": {
+   "type": "mix",
+   "k": 30,
+   "hi": 0.9,
+   "lo": 0.12
+  },
+  "id": true,
+  "estimands": [
+   "ate",
+   "ey1",
+   "ey0"
+  ],
+  "R": 4000,
+  "cross_fit": true,
+  "kind": "c1",
+  "phase": "A",
+  "n_bootstrap": 0,
+  "unit": 250,
+  "learner": "c1",
+  "cost": 0.22,
+  "report_only": false,
+  "d3": true,
+  "gated": true
+ },
+ {
+  "name": "mix6_id",
+  "family": "mix",
+  "law": {
+   "type": "mix",
+   "k": 6,
+   "hi": 0.9,
+   "lo": 0.02
+  },
+  "id": true,
+  "estimands": [
+   "ate"
+  ],
+  "R": 4000,
+  "cross_fit": true,
+  "kind": "c1",
+  "phase": "A",
+  "n_bootstrap": 0,
+  "unit": 250,
+  "learner": "c1",
+  "cost": 0.22,
+  "report_only": false,
+  "d3": true,
+  "gated": true
+ },
+ {
+  "name": "ATT30_0.85_id",
+  "family": "ATT ladder",
+  "law": {
+   "type": "mix",
+   "k": 30,
+   "hi": 0.85,
+   "lo": 0.02
+  },
+  "id": true,
+  "estimands": [
+   "ate",
+   "ey1",
+   "ey0"
+  ],
+  "R": 10000,
+  "cross_fit": true,
+  "kind": "c1",
+  "phase": "A",
+  "n_bootstrap": 0,
+  "unit": 250,
+  "learner": "c1",
+  "cost": 0.22,
+  "report_only": false,
+  "d3": true,
+  "gated": true
+ },
+ {
+  "name": "ATT30_0.8_id",
+  "family": "ATT ladder",
+  "law": {
+   "type": "mix",
+   "k": 30,
+   "hi": 0.8,
+   "lo": 0.02
+  },
+  "id": true,
+  "estimands": [
+   "ate",
+   "ey1",
+   "ey0"
+  ],
+  "R": 10000,
+  "cross_fit": true,
+  "kind": "c1",
+  "phase": "A",
+  "n_bootstrap": 0,
+  "unit": 250,
+  "learner": "c1",
+  "cost": 0.22,
+  "report_only": false,
+  "d3": true,
+  "gated": true
+ },
+ {
+  "name": "ATT30_0.7_id",
+  "family": "ATT ladder",
+  "law": {
+   "type": "mix",
+   "k": 30,
+   "hi": 0.7,
+   "lo": 0.02
+  },
+  "id": true,
+  "estimands": [
+   "ate",
+   "ey1",
+   "ey0"
+  ],
+  "R": 10000,
+  "cross_fit": true,
+  "kind": "c1",
+  "phase": "A",
+  "n_bootstrap": 0,
+  "unit": 250,
+  "learner": "c1",
+  "cost": 0.22,
+  "report_only": false,
+  "d3": true,
+  "gated": true
+ },
+ {
+  "name": "L0.01_noid",
+  "family": "ladder",
+  "law": {
+   "type": "mix",
+   "k": 30,
+   "hi": 0.9,
+   "lo": 0.01
+  },
+  "id": false,
+  "estimands": [
+   "ate",
+   "ey1",
+   "ey0",
+   "att"
+  ],
+  "R": 4000,
+  "cross_fit": true,
+  "kind": "c1",
+  "phase": "A",
+  "n_bootstrap": 0,
+  "unit": 250,
+  "learner": "c1",
+  "cost": 0.22,
+  "report_only": false,
+  "d3": true,
+  "gated": false
+ },
+ {
+  "name": "L0.02_noid",
+  "family": "ladder",
+  "law": {
+   "type": "mix",
+   "k": 30,
+   "hi": 0.9,
+   "lo": 0.02
+  },
+  "id": false,
+  "estimands": [
+   "ate",
+   "ey1",
+   "ey0",
+   "att"
+  ],
+  "R": 10000,
+  "cross_fit": true,
+  "kind": "c1",
+  "phase": "A",
+  "n_bootstrap": 0,
+  "unit": 250,
+  "learner": "c1",
+  "cost": 0.22,
+  "report_only": false,
+  "d3": true,
+  "gated": false
+ },
+ {
+  "name": "L0.03_noid",
+  "family": "ladder",
+  "law": {
+   "type": "mix",
+   "k": 30,
+   "hi": 0.9,
+   "lo": 0.03
+  },
+  "id": false,
+  "estimands": [
+   "ate",
+   "ey1",
+   "ey0",
+   "att"
+  ],
+  "R": 10000,
+  "cross_fit": true,
+  "kind": "c1",
+  "phase": "A",
+  "n_bootstrap": 0,
+  "unit": 250,
+  "learner": "c1",
+  "cost": 0.22,
+  "report_only": false,
+  "d3": true,
+  "gated": false
+ },
+ {
+  "name": "L0.04_noid",
+  "family": "ladder",
+  "law": {
+   "type": "mix",
+   "k": 30,
+   "hi": 0.9,
+   "lo": 0.04
+  },
+  "id": false,
+  "estimands": [
+   "ate",
+   "ey1",
+   "ey0",
+   "att"
+  ],
+  "R": 10000,
+  "cross_fit": true,
+  "kind": "c1",
+  "phase": "A",
+  "n_bootstrap": 0,
+  "unit": 250,
+  "learner": "c1",
+  "cost": 0.22,
+  "report_only": false,
+  "d3": true,
+  "gated": false
+ },
+ {
+  "name": "L0.05_noid",
+  "family": "ladder",
+  "law": {
+   "type": "mix",
+   "k": 30,
+   "hi": 0.9,
+   "lo": 0.05
+  },
+  "id": false,
+  "estimands": [
+   "ate",
+   "ey1",
+   "ey0",
+   "att"
+  ],
+  "R": 10000,
+  "cross_fit": true,
+  "kind": "c1",
+  "phase": "A",
+  "n_bootstrap": 0,
+  "unit": 250,
+  "learner": "c1",
+  "cost": 0.22,
+  "report_only": false,
+  "d3": true,
+  "gated": false
+ },
+ {
+  "name": "L0.07_noid",
+  "family": "ladder",
+  "law": {
+   "type": "mix",
+   "k": 30,
+   "hi": 0.9,
+   "lo": 0.07
+  },
+  "id": false,
+  "estimands": [
+   "ate",
+   "ey1",
+   "ey0",
+   "att"
+  ],
+  "R": 4000,
+  "cross_fit": true,
+  "kind": "c1",
+  "phase": "A",
+  "n_bootstrap": 0,
+  "unit": 250,
+  "learner": "c1",
+  "cost": 0.22,
+  "report_only": false,
+  "d3": true,
+  "gated": false
+ },
+ {
+  "name": "L0.1_noid",
+  "family": "ladder",
+  "law": {
+   "type": "mix",
+   "k": 30,
+   "hi": 0.9,
+   "lo": 0.1
+  },
+  "id": false,
+  "estimands": [
+   "ate",
+   "ey1",
+   "ey0",
+   "att"
+  ],
+  "R": 4000,
+  "cross_fit": true,
+  "kind": "c1",
+  "phase": "A",
+  "n_bootstrap": 0,
+  "unit": 250,
+  "learner": "c1",
+  "cost": 0.22,
+  "report_only": false,
+  "d3": true,
+  "gated": false
+ },
+ {
+  "name": "L0.12_noid",
+  "family": "ladder",
+  "law": {
+   "type": "mix",
+   "k": 30,
+   "hi": 0.9,
+   "lo": 0.12
+  },
+  "id": false,
+  "estimands": [
+   "ate",
+   "ey1",
+   "ey0",
+   "att"
+  ],
+  "R": 4000,
+  "cross_fit": true,
+  "kind": "c1",
+  "phase": "A",
+  "n_bootstrap": 0,
+  "unit": 250,
+  "learner": "c1",
+  "cost": 0.22,
+  "report_only": false,
+  "d3": true,
+  "gated": false
+ },
+ {
+  "name": "mix6_noid",
+  "family": "mix",
+  "law": {
+   "type": "mix",
+   "k": 6,
+   "hi": 0.9,
+   "lo": 0.02
+  },
+  "id": false,
+  "estimands": [
+   "ate",
+   "ey1",
+   "ey0",
+   "att"
+  ],
+  "R": 4000,
+  "cross_fit": true,
+  "kind": "c1",
+  "phase": "A",
+  "n_bootstrap": 0,
+  "unit": 250,
+  "learner": "c1",
+  "cost": 0.22,
+  "report_only": false,
+  "d3": true,
+  "gated": false
+ },
+ {
+  "name": "ATT30_0.85_noid",
+  "family": "ATT ladder",
+  "law": {
+   "type": "mix",
+   "k": 30,
+   "hi": 0.85,
+   "lo": 0.02
+  },
+  "id": false,
+  "estimands": [
+   "ate",
+   "ey1",
+   "ey0",
+   "att"
+  ],
+  "R": 10000,
+  "cross_fit": true,
+  "kind": "c1",
+  "phase": "A",
+  "n_bootstrap": 0,
+  "unit": 250,
+  "learner": "c1",
+  "cost": 0.22,
+  "report_only": false,
+  "d3": true,
+  "gated": false
+ },
+ {
+  "name": "ATT30_0.8_noid",
+  "family": "ATT ladder",
+  "law": {
+   "type": "mix",
+   "k": 30,
+   "hi": 0.8,
+   "lo": 0.02
+  },
+  "id": false,
+  "estimands": [
+   "ate",
+   "ey1",
+   "ey0",
+   "att"
+  ],
+  "R": 10000,
+  "cross_fit": true,
+  "kind": "c1",
+  "phase": "A",
+  "n_bootstrap": 0,
+  "unit": 250,
+  "learner": "c1",
+  "cost": 0.22,
+  "report_only": false,
+  "d3": true,
+  "gated": false
+ },
+ {
+  "name": "ATT30_0.7_noid",
+  "family": "ATT ladder",
+  "law": {
+   "type": "mix",
+   "k": 30,
+   "hi": 0.7,
+   "lo": 0.02
+  },
+  "id": false,
+  "estimands": [
+   "ate",
+   "ey1",
+   "ey0",
+   "att"
+  ],
+  "R": 10000,
+  "cross_fit": true,
+  "kind": "c1",
+  "phase": "A",
+  "n_bootstrap": 0,
+  "unit": 250,
+  "learner": "c1",
+  "cost": 0.22,
+  "report_only": false,
+  "d3": true,
+  "gated": false
+ },
+ {
+  "name": "iid_equal100",
+  "family": "control",
+  "law": {
+   "type": "d2",
+   "d2": "iid_equal100"
+  },
+  "id": true,
+  "estimands": [
+   "ate",
+   "ey1",
+   "ey0",
+   "att"
+  ],
+  "R": 4000,
+  "cross_fit": true,
+  "kind": "c1",
+  "phase": "A",
+  "n_bootstrap": 0,
+  "unit": 250,
+  "learner": "c1",
+  "cost": 0.22,
+  "report_only": false,
+  "d3": true,
+  "gated": true
+ },
+ {
+  "name": "ct_equal100",
+  "family": "control",
+  "law": {
+   "type": "d2",
+   "d2": "ct_equal100"
+  },
+  "id": true,
+  "estimands": [
+   "ate",
+   "ey1",
+   "ey0",
+   "att"
+  ],
+  "R": 4000,
+  "cross_fit": true,
+  "kind": "c1",
+  "phase": "A",
+  "n_bootstrap": 0,
+  "unit": 250,
+  "learner": "c1",
+  "cost": 0.22,
+  "report_only": false,
+  "d3": true,
+  "gated": true
+ }
+]
