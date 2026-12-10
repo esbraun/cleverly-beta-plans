@@ -1,6 +1,6 @@
 # X160-F2 fix plan: kept exposure-ranking fits share one covariate store
 
-Rev 2, 2026-12-09. Rev 2 answers [review 1](review-1.md); "Review-1 dispositions" at the end maps
+Rev 4, 2026-12-10 (Rev 3 and Rev 4 sections at the end). Rev 2, 2026-12-09. Rev 2 answers [review 1](review-1.md); "Review-1 dispositions" at the end maps
 each item to its change. One cleverly-tmle PR. Finding:
 [X160-F2](../../../../external-review/library-audit-2026-12-06/findings/X160-F2.md) (blocker).
 Pinned cleverly-tmle `6547af18`; `origin/main` was still `6547af18` when rev 2 was written, so
@@ -605,6 +605,7 @@ against the old line `report wall < max(60 s, 0.5 x fit wall)` as information on
 | `R0-rank20-validate` (new) | 96.7 s report wall vs old line 84.6 s; peak 1.33 GB (on #1114) | composer overhead < max(60 s, 0.5 x fit wall), where composer overhead = report wall - m x standalone wall; at most 3m design builds in the report stage (m records + 2m visits); report-stage peak at most the fit's retained level + 2 designs | the composers visit one candidate at a time |
 | `R0-rank100-validate` (new) | 530 s vs old line 564 s; peak 2.64 GB (on #1114) | composer overhead < max(60 s, 0.5 x fit wall), expected 30 to 60 s; at most 3m design builds; peak as above | same, at m = 100 |
 | `R0-rank100-assess` (new, `include_refits=False`) | 624 s vs old line 587 s; peak 5.61 GB vs about 3.40 GB (on #1114) | composer overhead < max(60 s, 0.5 x fit wall), expected 80 to 160 s; at most 8m design builds (2m records + 6m visits); peak as above | the 6m bound holds at R0 |
+| `R0-rank20-assess` (new in pass 3) | probe on #1127: report 102 s, peak 1.29 GB | as `R0-rank100-assess` (at most 8m builds; overhead row; memory rows M1 to M3) | the m-scaling witness for assess (M3) |
 | `R1-rank20` (default) | not yet run | peak above data at most 3 GB; estimates equal to `R1-rank20-nokeep` | the same at R1 (CatBoost) |
 | `R1-rank100` (new: `R1-rank100-nokeep` with `keep_fits` left at the default) | not run | completes under 12 GB; above data at most 3 GB | the row's many-candidates focus at R1 |
 
@@ -700,3 +701,52 @@ same with or without kept fits. Review 3 (Opus, 2026-12-10) restated the three r
 composer overhead with design-build counts, keeping the memory line. This restatement was made
 after the results above were seen; those FAIL rows stay recorded as they are, and the rerun on
 #1127 is judged on the restated rows, with the old wall line shown as information.
+
+## Rev 4 (2026-12-10): pass 2, the cache-read standalone, and the memory rows
+
+Pass 2 on #1127 (plans #1546, `records/F2b-table.md`), recorded as run:
+
+| cell | report wall | report peak | report_start_rss | builds | standalone mean (invalid) | fit wall |
+| --- | --- | --- | --- | --- | --- | --- |
+| `R0-rank20-validate` | 94.1 s | 1.336 GB | 1.002 GB | 60 (3m) | 0.0042 s | 153.5 s |
+| `R0-rank100-validate` | 474.8 s | 2.590 GB | 2.195 GB | 300 (3m) | 0.0048 s | 944.8 s |
+| `R0-rank100-assess` | 547.9 s | 2.901 GB | 2.196 GB | 800 (8m) | 0.0123 s | 974.0 s |
+
+Design builds pass in all three. Memory (+2 designs = 0.57 GB) passes for the two validate cells
+and FAILS as recorded for `R0-rank100-assess` (0.705 GB above report_start, 0.135 GB over).
+
+**The standalone wall could not be judged.** Each rebuilt fit shares its kept fit's
+`assessment_cache` (`exposure_ranking.py` `_map_designs`), which the report had just filled, so
+the timed call read the cache. A probe at n = 20,000, m = 4: the operation on a rebuilt fit took
+0.80 s before any report and 0.84 to 0.86 s on a fresh, empty cache after it, against 0.0006 s
+from the filled cache. A profile at n = 20,000, m = 20 put 18.7 s of a 20.65 s report in the
+nuisance weight-calibration draws (the operation's own work), 1.1 s in design rebuilds and 0.5 s
+in records. The route now gives each standalone pick a fresh cache (review 4, Opus, 2026-12-10).
+The composer-overhead row is unchanged and is judged on pass 3.
+
+**What assess holds across candidates.** Review 4 found that after `ranking.assess()` each kept
+fit's cache holds that candidate's `sensitivity.elements` (about 4 n-vectors; about 6 to 10
+n-vectors per candidate in all, against 0.35 for validate). The cache has no default budget and
+lives with the ranking: about 0.3 GB at R0 (n = 100,000, m = 100), which is why assess exceeded
+"+2 designs" and validate did not. It is neither a fit nor a design, so the rule for the
+implementer holds, but the +2 designs row did not count it. The row is restated with that term
+stated and bounded, not dropped (review 4 rejected "standalone peak + 1 design + margin" as
+hiding a term that grows with m):
+
+- **M1, one candidate at a time:** `stage_peaks.report - report_start_rss <= max(rss_deltas) +
+  design_bytes + R_end + 0.10 GB`, with `R_end = report_end_rss - report_start_rss`.
+- **M2, only per-candidate answers are kept:** `R_end <= cache_bytes + 0.05 GB`;
+  `cache_bytes / m <= k x 8n` bytes, k = 1 for validate and k = 6 for assess (review 4's bounds). The n =
+  10,000, m = 4 smoke of the route gave 491 KB per candidate for assess, 6.1 n-vectors, which
+  includes the answers' fixed-size parts; the row is judged at R0 (n = 100,000) as written, and
+  is not adjusted after pass 3. `cache_fits = 0` and `cache_designs = 0`.
+- **M3, slope in m:** `(stage_peaks.report - report_start_rss)` at m = 100 minus the same at
+  m = 20 `<= 80 x cache_bytes(m = 100) / 100 + 0.10 GB`, per operation (validate and assess).
+
+`live_peaks` (tracemalloc, Python allocations only) is shown beside `rss_deltas` as information.
+Pass 2's measure-stage RSS peaks (up to 3.23 GB) sit above its report peaks because the measure
+stage starts from the RSS the report leaves plus one rebuilt design; `report_end_rss` checks
+this. Whether an unbudgeted per-candidate cache of assess answers is accepted is a decision for
+Eric (card from the X160 thread); if it is not, the change goes in the composer (file those
+answers evictable, or under a budget), not in these rows. These rows were written after pass 2
+was seen; the pass 2 FAIL stays recorded as it is.

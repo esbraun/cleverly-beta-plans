@@ -1,0 +1,4 @@
+{"cell_id": "X169-ctmle-R0-probe", "route": "../../rows/X169/probes/scale/x169_route.py:build",
+ "data": {"family": "discrete_survival", "n": 100000, "p": 100, "categorical": "codes"},
+ "learner": "L0", "repeats": 0, "route_options": {"horizons": "default"},
+ "wall_budget_s": 1800}

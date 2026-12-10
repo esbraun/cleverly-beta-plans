@@ -22,11 +22,14 @@
 - Coverage: [coverage.md](coverage.md); R1 cells done ([R1-table.md](probes/scale/records/R1-table.md)).
 - Branches: library `claude/x160-minors` (#1123).
 - Branches: library `claude/x160-heap-release` (#1127, heap release after each candidate).
-- Running jobs: none. Pass 1 reruns done (plans #1535).
-- Open decisions: none. Eric chose F2 option A (keep fits, rebuild on read) 2026-12-10.
-- Next step (#1127 merged 04d99a5e, PIN2 filled): run the pass 2 cells in [fixes/F2/brief-rerun.md](fixes/F2/brief-rerun.md)
-  (three report-stage cells); judge them by the Rev 3 rows in
-  [fixes/F2/plan.md](fixes/F2/plan.md); then remove fix row 1i and close.
+- Running jobs: none. Pass 1 (plans #1535) and pass 2 (plans #1546) reruns done.
+- Open decisions: card to Eric (2026-12-10): keep the unbudgeted per-candidate cache of assess
+  answers on a ranking (recommended, document the cost) or make those answers evictable under a
+  budget (small cleverly PR). Eric chose F2 option A (keep fits, rebuild on read) 2026-12-10.
+- Next step: pass 2 standalone timing read the assessment cache (plan Rev 4), so the
+  composer-overhead row was not judged. Run pass 3 ([fixes/F2/brief-rerun.md](fixes/F2/brief-rerun.md),
+  four cells, fixed measure), judge by plan Rev 4 (overhead row unchanged, memory rows M1 to M3),
+  record Eric's cache decision, then remove fix row 1i and close.
 
 ## Log
 

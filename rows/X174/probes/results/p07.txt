@@ -1,0 +1,5 @@
+(a) b=0.5: reported z=7.1656  value=+0.4248 se=0.0574 value/se=7.41  interval_scale=skew_t policy=False df=None plugin_se=0.0574
+(a) b=1.0: reported z=3.9385  value=+0.9891 se=0.0891 value/se=11.10  interval_scale=skew_t policy=False df=None plugin_se=0.0891
+(a) b=2.0: reported z=8.0269  value=+2.0496 se=0.0588 value/se=34.85  interval_scale=skew_t policy=False df=None plugin_se=0.0588
+(a) b=5.0: reported z=8.0269  value=+4.9924 se=0.0574 value/se=86.97  interval_scale=skew_t policy=False df=None plugin_se=0.0574
+(b) b=0.5, 40 draws: z mean 6.77 sd 1.12 min 3.96 max 8.03; value mean +0.505 sd 0.060; se mean 0.0623 sd 0.0052; share z>1.96 1.00

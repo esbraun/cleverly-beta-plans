@@ -2,12 +2,30 @@
 
 ## Current state
 
-- State: audit in progress (thread "Deliver audit row X171", 2026-12-10). promises.md written (P1-P30, pinned tmle 4b50873d); probes p01 (default fit paths) and p08 (refusals, C3 edges) run; p09 scale cells next.
-- Branches: plans `claude/project-thread-mdp1u0`.
-- Open PRs: none.
-- Running jobs: none.
-- Open decisions: none.
-- Next step: run p09 scale cells (n and p ladders, peak RSS), remaining probes, findings, coverage.md, findings review.
+- State: **fixing** (audit done 2026-12-10, thread "Deliver audit row X171"). Findings
+  (`external-review/library-audit-2026-12-06/findings/X171-F*.md`): majors F5 (continuous-time
+  default unusable at R0, no cost stated), F6 (default cache fills about two thirds of free
+  memory), F8 (nuisance phase about 9 frame-sized copies, about 18 GB at 1M x 100); minors F1
+  (raw `ValueError`), F2 (no provenance), F3 (`regimes=` naming), F4 (label-table text), F7 (arm
+  relabeling moves estimates: baseline 0 filler for `A(s_{k-1})`). Reviews:
+  `findings-review-1.md` (F1-F6 and the F5/F6 plan), `findings-review-2.md` (F7, F8).
+  Coverage: `coverage.md`. Fix table: TRACKER 9r (F5, F6), 9s (F8), 9t (minors).
+- Branches: plans `claude/project-thread-mdp1u0`. cleverly-tmle: none yet (pinned 4b50873d).
+- Open PRs: the plans PR for this branch.
+- Running jobs: none after this PR (scratch `/tmp/x171`, `/tmp/x171-review` on the audit thread's
+  container, deleted at hand-off).
+- Open decisions: none for Eric.
+- Next phase (implementation thread, Opus medium):
+  1. F5/F6: implement plan `fixes/F5/plan.md` rev 2; write its calibration study declaration and
+     runner brief (Opus medium design review first); route shared edits: `CostWarning`/`_cost.py`
+     to X138, `_memory.py`/`_chunked.py` to X170, `_planned_fits.py` to X147.
+  2. F8: `tracemalloc` breakdown of the nuisance phase (`probes/p14_nuisance_phase.py`), cut the
+     copies (likely `by_baseline`, `StandardScaler` copies, per-fold fancy-index copies), then
+     recalibrate the guard's nuisance term; close at 1M x 100 under 8 GB and R0 under 3 GB on
+     three n. Coordinate with X137 and X136.
+  3. Minors PR (F1-F4, F7) with witnesses; F7 changes every nuisance design, so
+     `continuous_time_longitudinal` regenerates once after it, together with the Fix-21 fix 5
+     rerun (tell the Fix-21 thread before that study's rerun registers).
 
 ## Log
 
@@ -15,3 +33,4 @@ One dated entry per step, newest last.
 
 - 2026-12-06: row opened (roster approved by Eric).
 - 2026-12-10: claimed by thread "Deliver audit row X171"; promises.md (C1) and probes p01, p08 committed. p01 at n=1000 on law CT: default fit 158-232 s on 4 cores, estimates within 1.5 SE of truth, to_frame/save/load/repeat all equal. p08: refusals as documented except a static regime level outside the data's levels raises builtins ValueError.
+- 2026-12-10: probes p09-p18, coverage.md, findings F1-F8, findings reviews 1 and 2, F5/F6 plan rev 2, fix-table entries 9r-9t; row set to fixing.
