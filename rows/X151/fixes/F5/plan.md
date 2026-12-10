@@ -1,5 +1,11 @@
 # X151-F5 (with F4): fix plan, rev 5.2
 
+Rev 5.3 addendum, 2026-12-10, after D4 returned rule 6' (`d4/review-rule6.md`, action 3), written
+before any draw of the `x151-f5-d5` stream: the ATT and ATC label count and df cap read the count
+of the contrast column pooled over both arms ("The ATT and ATC label count" in 6b.3, and 6b.7
+item 3). The factor, every threshold and the (b, F) grid are unchanged. `d5/declaration.md` gives
+the precheck.
+
 Pre-launch amendments of rev 5.2, 2026-12-09, from `plan-review-1.md` "Design review of d4", made
 before any draw of the fresh run's stream: rule 3' (a) reads the law average of the control share
 (6b.5), and 6b.7 item 1's `interval_reference` must keep the shipped interval shapes under the df
@@ -962,6 +968,29 @@ Before deciding what these fits get, rev 5.2 asks what the shortfall is (`probes
 The review's statement that the split is "not the row count again" rested on the band [15, 30),
 which holds different row counts on each side.
 
+**The ATT and ATC label count (rev 5.3, d5).** The library fits the ATT with one ε on one contrast
+column H: 1/p on the treated rows and −g/((1 − g)p) on the control rows, times w. The fluctuation's
+leverage (6b.2) is therefore spread over both arms, and its count is that of H pooled over them.
+With h = w on the treated rows and h = w·g/(1 − g) on the control rows,
+
+vs_attpool = (Σ_t w² + S_c)² / (Σ_t w⁴ + Q_c), with S_c = Σ_c h², Q_c = Σ_c h⁴,
+
+which is (n_t + S_c)²/(n_t + Q_c) unweighted. The ATC is the mirror: the flat w on the control rows
+plus the treated block at w·(1 − g)/g. Rev 5.2 read the control block alone, vs_att = S_c²/Q_c, for
+both the label and the factor. That count ignores the treated rows' share of the leverage, and D4's
+rule 3' (a) failed on it at F = 20 for the ATT only (`d4/review-rule6.md`, Q1).
+
+- **Label and df cap** read vs_attpool. It is not a free pass: it tends to vs_att when one control
+  row dominates S_c and Q_c relative to n_t, so a degenerate ATT is still labelled. Unweighted, it
+  is at least vs_att exactly when n_t + 2 S_c ≥ vs_att. That is not guaranteed, so the review's "it
+  is ≥ the control-block count" holds in practice, not always: the d5 precheck found no fit below
+  it.
+- **Factor** stays on vs_att (vs_cl of the control block when clustered), the count on which D4's
+  rules 1' and 2' passed. Moving it to the pooled count shortens intervals and is a separate study.
+- **Clustered.** The label and df cap read the row pooled count, as every label does under the
+  `lead` rule above; the cluster-sum pooled count vscl_attpool is stored and report-only. The
+  cluster leverage bias −1/vs_cl belongs to the factor, which keeps vs_cl of the control block.
+
 ### 6b.4 What stays short after the correction, and where it belongs
 
 At b = 0, F = 20, eight gated cell-estimands read under 0.935 (`probes/r5_theory.py`,
@@ -1389,6 +1418,10 @@ change") no longer holds. The names are proposals; read the exact sites at code 
      by a median ×1.23 (σ 0.5, factor 2), ×1.37 (σ 0.7, factor 3) or ×1.49 (σ 1). The declaration
      uses vs on w/g, which is conservative; its df is the correct Satterthwaite df. The fresh run
      stores the derived weighted count.
+   - **ATT and ATC label (rev 5.3).** The label count of the ATT and the ATC is the count of h
+     pooled over both arms (the flat w on the arm they do not reweight, plus the reweighted
+     block), as the one-ε contrast column carries it (6b.3, "The ATT and ATC label count"). Their
+     factor count stays on the reweighted block.
 4. **Bands (R7).** A multiplier band scales each member's standard error by √multiplier (each
    member's own multiplier) and keeps
    its simulated critical value (the correlation of the curves does not change). A band with a

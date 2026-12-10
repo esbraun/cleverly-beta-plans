@@ -2,6 +2,25 @@
 
 ## Current state
 
+- F5 D5 DECLARED, NOT LAUNCHED (2026-12-10): D4 ran (phase A, SL) and selected none: rule 6'
+  (`fixes/F5/d4/result/`, commit 79cec5e2). At F = 20 rules 1', 2' and 3'(b) pass at every b;
+  3'(a) fails on the ATT only (law average 0.9876 < 0.99); F = 15 fails rule 1' (L0.01_noid EY1,
+  ATE near the floor). Phase B not run. Review `fixes/F5/d4/review-rule6.md` (fbfb2de5): rule 6'
+  stands, F5 does not ship on D4; the ATT/ATC label count must read the one-ε contrast column
+  pooled over both arms, (n_t + S_c)²/(n_t + Q_c); factor unchanged; no threshold moves; fresh
+  stream. Done: plan rev 5.3 addendum (6b.3, 6b.7 item 3); `fixes/F5/d5/` (code, witness and
+  mutation tests, outcome-blind precheck, declaration, runner brief, smoke). Precheck: ATT 3'(a)
+  law average at F = 20 0.9869 -> 0.9961; OC P(rule 6') 0.000, P(F = 15) 0.015-0.035, expected
+  selection F = 20 at b = 0-1. Clustered ATT label stays on the row pooled count (6b.3 lead rule),
+  a deviation from the review's "cluster-sum analogue" wording: for the pre-run design review.
+  Library: cleverly-tmle `db1ffa44cc` on `claude/project-thread-rnoq4v` (pooled label count,
+  factor unchanged, TODO(X151-F5) pointing at D5). Next: design review of d5, then set `RUN=` in
+  `fixes/F5/d5/runner-brief.md` and launch A (2 shards), SL (3), B (3) after selection; 60.3 CPU-h.
+- SHIP-SOONER CARD PENDING WITH ERIC (F5 for 0.2.11): (i) ship the correction as a stopgap,
+  explicitly experimental, no validation claim, release note citing D4's rule 6' (recommended by
+  the row thread for users now; shipped ATT coverage 0.84-0.90 at low counts is exploratory
+  evidence only); (ii) leave F5 out until D5 (the review's preference); (iii) hold the release for
+  D5. No answer yet.
 - FREEZE LIFTED (12-09 19:25Z): Eric chose E3 = correct and label and E4 = 0.935 per cell, 0.95 pooled
   (`fixes/F5/d3/decisions.json`). F1 Part 2 runners G1-G10 and R0-R11 never started and are held;
   G11 stopped after 7 h (idle checkpoint branch `claude/x151-f1-regen-few-cluster-adaptive-learners`
