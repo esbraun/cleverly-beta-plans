@@ -28,7 +28,7 @@ adds only the gaps below.
 | default `g_bounds=(0.01, 1.0)` (D) | p02 |
 | positivity read from the full-set candidate (TR) | tests C2 (`test_survival_ctmle.py`) |
 | support: G50 points only, pooled; a 20-node design reads experimental with the "differs on treatment" reason (SR) | p02, p01 (G50 covers 2 nodes: label correct) |
-| step-bounded fits that stop short of the score equation read `supported` | owned by [X182-F10](../../external-review/library-audit-2026-12-06/findings/X182-F10.md) (names `SurvivalCTMLE`) |
+| fits that stop short of the score equation read `supported` | `step_bound`, `stopping` and `iterate` are refused (`_settings_refusal`, near `collaborative.py:1937`); the residual, a default solve stopping at `max_iter=20` short of tol, is covered by [X182-F10](../../external-review/library-audit-2026-12-06/findings/X182-F10.md)'s fix (names `SurvivalCTMLE`) |
 
 ## SurvivalCTMLE: path agreement and determinism (C2, T2)
 
@@ -45,7 +45,7 @@ adds only the gaps below.
 | promise | check |
 | --- | --- |
 | "its fit count is stated before it runs" (plan T2); `planned_fits` within 2x of the work (plan section 4) | p01, p02: **`planned_fits` counts only the initial hazard fits (10 at two horizons through the study, 1 direct); the selection's targeting solves (thousands at n 2,000) are not stated** (X169-F1) |
-| default usable at R0 (plan section 4), or its cost stated with a cheaper option named | p01 ladder + profile, R0 cell: **unusable, about 8.7 days per horizon at R0, no statement** (X169-F1) |
+| default usable at R0 (plan section 4), or its cost stated with a cheaper option named | p01 ladder + profile, R0 cell: **unusable, about 7.9 days per horizon at R0 on one core counted on pairs (9.6 counted on solves; 2 days or more on 4 cores), no statement** (X169-F1) |
 | "Each horizon runs its own selections, so naming the horizons you need saves time" (D) | p01 (horizons 1 vs 2: solves 1,764 vs 3,376; holds) |
 | UG pitches C-TMLE "With many covariates" | p01 (cost about 2p^2 solves per path: the pitch states no cost; part of X169-F1) |
 | "The memory guard of LTMLE does not check this fit" (D); `max_memory_bytes` refused with a named reason (RT) | p02 (refused with `MethodConfigurationError` naming the guard set; documented gap) |
@@ -56,7 +56,7 @@ adds only the gaps below.
 | promise | check |
 | --- | --- |
 | every refusal fires before any learner and raises `CapabilityError` (TR, R) | tests C2 (the refusal tests of `test_survival_ctmle.py`) and the X145 fuzzer rows for `collaborative_tmle` on survival |
-| `rmst` on a contrast refused with refit advice | p02 |
+| `rmst` on a contrast | review 1: works exactly when every horizon below tau was fitted (`rmst('a1', 2)` = 2 - F1(1)); refused with refit advice only when one is omitted (p02) |
 | other LTMLE / CTMLE keywords accepted only at defaults (D Notes) | tests C2 |
 
 ## SurvivalDRTMLE gaps (beyond X168)
