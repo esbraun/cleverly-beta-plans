@@ -78,3 +78,6 @@ start harness base blipc-n300k
 blipc-n300k: memory_guarded wall=-s learner=-s overhead=-s peak=8.07GB fits=None planned=840
 /tmp/x137p3-ladder/base/blipc-n300k
 start harness cand blipc-n300k
+blipc-n300k: completed wall=768.7s learner=65.3s overhead=703.3s peak=6.26GB fits=740 planned=840
+/tmp/x137p3-ladder/cand/blipc-n300k
+start harness cand blipc-p300
