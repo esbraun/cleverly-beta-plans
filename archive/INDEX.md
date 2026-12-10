@@ -10,6 +10,7 @@ cleverly-tmle PR merged (UTC).
 
 | completed | row | title | cleverly-tmle PRs | files at |
 | --- | --- | --- | --- | --- |
+| 2026-12-10 | X160 | Targeting curves, external scores and exposure ranking (adversarial audit, wave 3) | #1114, #1123, #1127, #1131 | 6e16818 |
 | 2026-12-10 | X173 | Refutation: generated-outcome tests (adversarial audit, wave 4) | #1121, #1129 | 920fa84 |
 | 2026-12-10 | X152 | Point estimand extensions (adversarial audit, wave 3) | #1089, #1103 | e2b4197 |
 | 2026-12-10 | X159 | Conditional effects and the EP learner (adversarial audit, wave 2) | #1027, #1036, #1040, #1092 | b70b0fd |
