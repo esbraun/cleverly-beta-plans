@@ -1,0 +1,13 @@
+18:32:03 shard 2/2: 62 units, jobs 4, key 3b952a27cf_17bbd63c2b, {'plans_commit': '3b952a27cfc02810f432c8163da6b4a3e7ccb47d', 'plans_dirty': False, 'cleverly_commit': '17bbd63c2be637550b2496021972c181e866dbc5', 'cleverly_dirty': False, 'cleverly_path': '/tmp/x151-d7/wt/src/cleverly/__init__.py', 'python': '3.13.14', 'numpy': '2.5.5', 'pandas': '3.1.2', 'scipy': '1.18.1', 'sklearn': '1.9.1', 'nproc': 4, 'seed_name': 'x151-f5-d7', 'study': 'X151-F5 D7'}
+18:33:32 1/62 ATT15_0.85_noid 400-800 cpu/rep 0.219s errors 0 violations 0
+18:33:32 2/62 ATT15_0.85_noid 2800-3200 cpu/rep 0.220s errors 0 violations 0
+18:33:32 3/62 ATT15_0.85_noid 1200-1600 cpu/rep 0.220s errors 0 violations 0
+18:33:33 4/62 ATT15_0.85_noid 2000-2400 cpu/rep 0.223s errors 0 violations 0
+18:34:57 5/62 ATT15_0.85_noid 3600-4000 cpu/rep 0.212s errors 0 violations 0
+18:34:58 6/62 ATT15_0.85_noid 4400-4800 cpu/rep 0.212s errors 0 violations 0
+18:34:58 7/62 ATT15_0.8_noid 400-800 cpu/rep 0.213s errors 0 violations 0
+18:35:00 8/62 ATT15_0.8_noid 1200-1600 cpu/rep 0.214s errors 0 violations 0
+18:36:23 9/62 ATT15_0.8_noid 3600-4000 cpu/rep 0.211s errors 0 violations 0
+18:36:24 10/62 ATT15_0.8_noid 2000-2400 cpu/rep 0.214s errors 0 violations 0
+18:36:24 11/62 ATT15_0.8_noid 2800-3200 cpu/rep 0.214s errors 0 violations 0
+18:36:27 12/62 ATT15_0.8_noid 4400-4800 cpu/rep 0.216s errors 0 violations 0
