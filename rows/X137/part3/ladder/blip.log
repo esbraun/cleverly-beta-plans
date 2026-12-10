@@ -47,3 +47,6 @@ blipc-n30k: completed wall=80.3s learner=6.0s overhead=74.3s peak=1.38GB fits=74
 /tmp/x137p3-ladder/base/blipc-n30k
 start traced base blipc-n30k
 start harness base blipc-n100k
+blipc-n100k: completed wall=320.0s learner=17.2s overhead=302.8s peak=3.76GB fits=740 planned=840
+/tmp/x137p3-ladder/base/blipc-n100k
+start traced base blipc-n100k
