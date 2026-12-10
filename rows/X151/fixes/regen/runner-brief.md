@@ -1,6 +1,6 @@
 # Runner brief: the joint X151 F1 + F5 regeneration
 
-**Status: draft, design-review findings B1 to B3, M1 to M8 and m1 to m6 fixed. Launch nothing
+**Status: design-review findings B1 to B3, M1 to M8 and m1 to m6, and the confirming review's findings, fixed. Launch nothing
 until the row thread clears it and the items under "Before launch" are settled.**
 
 This brief replaces F1 Part 2 (`fixes/F1/runner-brief.md`, "Part 2", runners G1 to G11) and the
@@ -73,10 +73,11 @@ R=$S/x151-regen-$SLUG                          # own tmle worktree, never writte
 O=$S/x151-regen-$SLUG-out                      # empty scratch --output outside the repository
 LOG=$S/x151-regen-$SLUG.log; PIDF=$S/x151-regen-$SLUG.pid; DONE=$S/x151-regen-$SLUG.rc
 P=$S/x151-regen-push-$SLUG; Q=rows/X151/fixes/regen/$SLUG
-RSLUG=\$(awk -F'\t' -v d=$DIR '\$1==d{print \$2}' /home/user/cleverly-beta-plans/rows/X151/fixes/regen/slugs.tsv)
+RSLUG=\$(awk -F'\t' -v d=$DIR '\$1==d{print \$2}' \$PLANS/rows/X151/fixes/regen/slugs.tsv)
 CK=\$HOME/.cache/cleverly/runs/\$RSLUG          # this row's checkpoint directory, and nothing else
 PY=/home/user/cleverly-tmle/.venv/bin/python
 NEED=4                                         # cores this runner needs (runner table)
+J=\$NEED                                        # --jobs of every command
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1
 export PYTHONPATH=$S/x151-regen-$SLUG/src:$S/x151-regen-$SLUG
 EOF
@@ -87,7 +88,8 @@ $PY -c "import sklearn; from packaging.version import Version as V; assert V(skl
 git -C $CTMLE fetch origin
 git -C $CTMLE ls-remote --exit-code --heads origin $BR >/dev/null || git -C $CTMLE push origin $RUN:refs/heads/$BR
 git -C $CTMLE fetch origin $BR
-[ -d $R ] || git -C $CTMLE worktree add -b x151-regen-$SLUG --track $R origin/$BR
+git -C $CTMLE worktree prune
+[ -d $R ] || git -C $CTMLE worktree add -B x151-regen-$SLUG --track $R origin/$BR
 [ "$(git -C $R rev-parse HEAD)" = "$RUN" ] && [ "$(git -C $R rev-parse @{u})" = "$RUN" ] || { echo "not at RUN: stop and report"; exit 1; }
 mkdir -p $O
 ```
@@ -113,8 +115,10 @@ machine Docker Desktop runs the daemon, and the `docker info` gate is the same. 
 fails, stop and report: do not drop the reference.
 
 **Smoke first** (about a minute, never into the repository):
-`. $ENVF; cd $R; $PY -m tests.canonical.$DIR.regenerate --replicates 2 --output $S/x151-smoke-$SLUG --jobs $NEED`,
-with the row's `--skip-reference` flag where its command has it.
+`. $ENVF; cd $R; $PY -m tests.canonical.$DIR.regenerate --replicates 2 --output $S/x151-smoke-$SLUG --jobs $J`,
+with the row's `--skip-reference` flag where its command has it. `few-cluster-confirm` has no
+`regenerate` driver and no record slug (`RSLUG` is empty): skip its smoke, and never run a
+checkpoint push or restore for it (the guards below check `RSLUG`).
 
 ## Commands
 
@@ -133,10 +137,11 @@ chmod +x $S/x151-regen-$SLUG.run.sh
 ```
 
 Before any relaunch, check that no driver of the row is alive
-(`pgrep -f "tests.canonical.$DIR.regenerate"`, which only reads; never `pkill -f`). A second
+(`pgrep -f "tests.canonical.$DIR.regenerate"`, which only reads; never `pkill -f`; on the local
+machine see its section). A second
 driver on the same key refuses anyway (`host_lock`).
 
-`J=$NEED` in every command.
+`J` is set in `$ENVF` (`J=$NEED`).
 
 | form (`inventory.md`) | command |
 | --- | --- |
@@ -144,7 +149,7 @@ driver on the same key refuses anyway (`host_lock`).
 | declared, Docker reference | the same; the driver builds the image from `tests/canonical/<reference>` on first use, and rows that share an image build it once |
 | shared, `--skip-reference` | `$PY -u -m tests.canonical.$DIR.regenerate --output $O --jobs $J --skip-reference` |
 | shared, no reference, or Docker reference | `$PY -u -m tests.canonical.$DIR.regenerate --output $O --jobs $J` |
-| `replicate_weight_tmle` (C3 runs `SLUG=replicate_weight_tmle-s1`, C4 runs `-s2`) | the declared command plus `--shard 1/2` or `--shard 2/2`. Each pushes its `O` to `rows/X151/fixes/regen/$SLUG/out/` on its own plans results branch. C4 then fetches both branches and runs `$PY -m tests.canonical.replicate_weight_tmle.regenerate --output $S/x151-regen-replicate_weight_tmle-merged --merge <s1 out> <s2 out>`, finishing on its own tmle branch `claude/x151-regen-replicate_weight_tmle-s2` |
+| `replicate_weight_tmle` (C3 runs `SLUG=replicate_weight_tmle-s1`, C4 runs `-s2`) | the declared command plus `--shard 1/2` or `--shard 2/2`. Each pushes its partial `O` hourly to `$Q/out-wip/` (push block) and its finished `O` to `rows/X151/fixes/regen/$SLUG/out/` on its own plans results branch. C4 then fetches both branches and runs `$PY -m tests.canonical.replicate_weight_tmle.regenerate --output $S/x151-regen-replicate_weight_tmle-merged --merge <s1 out> <s2 out>`, finishing on its own tmle branch `claude/x151-regen-replicate_weight_tmle-s2` |
 | `continuous_time_longitudinal` (F) | shards 1/3, 2/3 and 3/3 one after another, each with `--shard i/3` and `O=$S/x151-regen-$SLUG-out-$i`; then `--output $S/x151-regen-$SLUG-merged --merge <O1> <O2> <O3>` |
 | `learned_rule_stacked` (F) | `$PY -u -m tests.canonical.learned_rule_stacked.regenerate --jobs 4 --output $O` (RM30 run form) |
 | `few-cluster-confirm` (F) | `$PY -m tests.studies.few_cluster_confirm run --output $O --jobs $J`, then `... summarize --output $O`; push the summary files, not `rows-0.csv.gz`, to `rows/X151/fixes/regen/few-cluster-confirm/`. It does not resume |
@@ -174,9 +179,15 @@ same machine share:
 
 ```bash
 . $ENVF
+git -C $PLANS worktree prune
 [ -d $P ] || { git -C $PLANS fetch origin; git -C $PLANS ls-remote --exit-code --heads origin $BR >/dev/null \
   && git -C $PLANS worktree add -B $BR $P origin/$BR || git -C $PLANS worktree add -B $BR $P origin/claude/project-thread-rnoq4v; }
-mkdir -p $P/$Q/runs && cp -rn $CK/. $P/$Q/runs/ && cp $LOG $P/$Q/
+if [ -n "$RSLUG" ] && [ -d "$CK" ]; then
+  mkdir -p $P/$Q/runs && tar -C $CK --exclude=_lock -cf - . | tar -C $P/$Q/runs -xf -   # never the lock
+fi
+case $SLUG in replicate_weight_tmle-s*|continuous_time_longitudinal)   # shards resume from their own O
+  mkdir -p $P/$Q/out-wip && cp -r $S/x151-regen-$SLUG-out*/ $P/$Q/out-wip/ 2>/dev/null ;; esac
+cp $LOG $P/$Q/
 cd $P && git add -f $Q && { git diff --cached --quiet || git commit -q -m "X151 regen $SLUG: checkpoint"; }
 for t in 1 2 3 4; do git push -q origin HEAD:$BR && break
   sleep $((t*15)); git fetch -q origin $BR && git rebase -q origin/$BR; done
@@ -186,10 +197,23 @@ Only this runner writes `$BR`, so a rebase can only meet its own earlier push. I
 attempts fail, or a push fails on size or `commit_refs`, push the files through the REST git data
 API (`git/blobs`, `git/trees`, `git/commits`, then `-X PATCH git/refs/heads/$BR`) and report it.
 
-**Resume after a restart.** Rerun the set-up, then restore this row's checkpoints with
-`mkdir -p $CK && cp -rn $P/$Q/runs/. $CK/`. Make a new empty `O` (set `O=$S/x151-regen-$SLUG-out2`
-in `$ENVF`, and so on) and relaunch the launcher. `run.log` records what was reused. A sharded run
-resumes into its own shard `O`. Never pass `--fresh`.
+**Resume after a restart.** Rerun the set-up, recreate the plans worktree `$P` (the first three
+lines of the push block: `worktree prune`, then `worktree add`, which checks out the last pushed
+checkpoint), then restore:
+
+```bash
+. $ENVF
+if [ -n "$RSLUG" ] && [ -d $P/$Q/runs ]; then
+  mkdir -p $CK && cp -rn $P/$Q/runs/. $CK/ && rm -f $CK/*/_lock   # a lock from the dead machine refuses
+fi
+case $SLUG in replicate_weight_tmle-s*|continuous_time_longitudinal)
+  [ -d $P/$Q/out-wip ] && cp -rn $P/$Q/out-wip/. $S/ ;; esac      # each shard O back to its own path
+```
+
+Then relaunch the launcher. A non-shard row reuses its checkpoints and may keep the same `O` (the
+set-up recreates it empty). A shard row resumes only into the same `--output` it started with
+(`shard.json`), so it keeps that `O` and its path; never point a shard at a new `O`. `run.log`
+records what was reused. Never pass `--fresh`.
 
 **Finish, declared form.** The artifacts are in `$R/tests/canonical/$DIR/`.
 **Finish, shared form.** Copy them first: `cp -r $O/. $R/tests/canonical/$DIR/`.
@@ -242,7 +266,8 @@ $PY -c "import sklearn; from packaging.version import Version as V; assert V(skl
 git -C $CTMLE fetch origin
 git -C $CTMLE ls-remote --exit-code --heads origin $BR >/dev/null || git -C $CTMLE push origin $RUN:refs/heads/$BR
 git -C $CTMLE fetch origin $BR
-[ -d $L ] || git -C $CTMLE worktree add -b x151-regen-property-P$I --track $L origin/$BR
+git -C $CTMLE worktree prune; git -C $PLANS worktree prune
+[ -d $L ] || git -C $CTMLE worktree add -B x151-regen-property-P$I --track $L origin/$BR
 [ "$(git -C $L rev-parse HEAD)" = "$RUN" ] && [ "$(git -C $L rev-parse @{u})" = "$RUN" ] || { echo "not at RUN: stop and report"; exit 1; }
 git -C $PLANS fetch origin
 [ -d $P ] || { git -C $PLANS ls-remote --exit-code --heads origin $BR >/dev/null \
@@ -277,7 +302,7 @@ are already in `$P`.
 
 **Done when** `$DONE` exists, every key of the runner's shards has a `done` file, and no shard log
 ends in a traceback:
-`. $ENVF; cd $L; $PY -c "from tests.studies import few_cluster_point_estimands as s, os; m=[s.key_label(k) for i in range(8*$I, 8*$I+8) for k in s.pack(s.pilot_costs(), 96)[i] if not os.path.exists(os.path.join(os.environ['OUT'], s.key_label(k), 'done'))]; print('missing', m)"`.
+`. $ENVF; cd $L; $PY -c "import os; from tests.studies import few_cluster_point_estimands as s; m=[s.key_label(k) for i in range(8*$I, 8*$I+8) for k in s.pack(s.pilot_costs(), 96)[i] if not os.path.exists(os.path.join(os.environ['OUT'], s.key_label(k), 'done'))]; print('missing', m)"`.
 
 **If something fails:** a traceback reruns that shard once (it resumes); if it fails again, push
 what is done and report. Out of memory: lower `P_PROCS` by one in `$ENVF` and relaunch. Full disk:
@@ -296,7 +321,12 @@ job at a time). Use the cloud commands with these changes: `S=$HOME/x151-regen` 
 Windows Python see different `/tmp` directories), the local clones for `CTMLE` and `PLANS`,
 `PY=$R/.venv/Scripts/python.exe` built in the worktree with `uv venv --python 3.13 && uv pip
 install -e ".[dev]" "scikit-learn<1.10" catboost psutil` (check `cleverly.__file__` is under
-`$R/src`), `NEED=16`, and Docker Desktop instead of `dockerd`. The clone uses `autocrlf=true`:
+`$R/src`), `NEED=16` (so `J=16`), `CK=$(cygpath -u "$LOCALAPPDATA")/cleverly/runs/$RSLUG` (the
+drivers' `runs_root()` uses `%LOCALAPPDATA%` on Windows; write `CK` with `\$RSLUG` escaped, as
+above), and Docker Desktop instead of `dockerd`. Git Bash's `pgrep` cannot see Windows Python
+processes: check the launcher with `kill -0 "$(cat $PIDF)"` (it is a Git Bash process), and look
+for a live driver with
+`powershell -NoProfile -Command "Get-CimInstance Win32_Process -Filter \"Name='python.exe'\" | ? CommandLine -match 'tests.canonical.$DIR.regenerate' | select ProcessId"`. The clone uses `autocrlf=true`:
 run `git ls-files --eol tests/canonical/$DIR` before the finish commit and report any `crlf` line
 in a hashed artifact instead of committing it. The keepalive and backstop rules do not apply; the
 local machine does not restart on idle.
@@ -315,7 +345,7 @@ several rows runs them in the order listed and reports once.
 | C2 | `few_cluster_floor_tmle` | 61 | 4 | no | 15 h |
 | C3 | `replicate_weight_tmle-s1`, `refuter_calibration_point` | 65 | 4 | no | 16 h |
 | C4 | `replicate_weight_tmle-s2`, then the merge; `riesz_point`, `riesz_weak_overlap` | 49 | 4 | no | 12.5 h |
-| S1 | the 15 `--skip-reference` rows, then `omitted_variable_bound`, `cvtmle_fold`, `multi_arm_ctmle_selector`, `default_bands`, `lmtp_clustered_ltmle` (`--skip-reference`) | 41.5 | 4 | no | 10.5 h |
+| S1 | 15 of the 16 `--skip-reference` rows, then `omitted_variable_bound`, `cvtmle_fold`, `multi_arm_ctmle_selector`, `default_bands`, `lmtp_clustered_ltmle` (`--skip-reference`) | 41.5 | 4 | no | 10.5 h |
 | S2 | `stratified_drtmle_foldwise`, `small_sample_wald`, `marginal_bound_limit_coverage`, `drtmle_foldwise`, `band_t_reference`, `drtmle_foldwise_n1500` | 56 | 4 | no | 14 h |
 | S3 | the 27 small declared rows of `inventory.md` (runner S3), then the three `ctmle_oat_per_arm_parametric*` rows | 40 | 4 | no | 10 h |
 | F | `continuous_time_longitudinal` (3 shards, then the merge), `few_cluster_floor_ltmle`, `learned_rule_stacked`, `few_cluster_arm_means_ltmle`, `few_cluster_crossfit_ltmle`, `few-cluster-confirm` | 51 | 4 | no | 13 h |
@@ -354,8 +384,8 @@ restarts from pushed checkpoints).
    slug from `REGENERATE` and `SCREEN_REASONS` if it is there. Keep the existing reasons of slugs
    already in `CURRENT`. The refit directories under `tests/canonical/asymmetric-refit/` stay;
    the check skips a `CURRENT` study. Then run
-   `python -m tests.studies.evidence.asymmetric_audit $(tail -n +2 slugs.tsv | cut -f2) --jobs 4`
-   and `pytest -q tests/unit/test_asymmetric_audit.py`, and commit
+   `$PY -m tests.studies.evidence.asymmetric_audit $(tail -n +2 $PLANS/rows/X151/fixes/regen/slugs.tsv | cut -f2) --jobs 4`
+   and `$PY -m pytest -q tests/unit/test_asymmetric_audit.py`, and commit
    `tests/canonical/asymmetric-audit-screen.csv` with the `CURRENT` change.
 5. **Evidence pages and checks.** Regenerate the method-evidence pages with
-   `python -m tests.studies.evidence.document`, then run the fast suite's verdict tests.
+   `$PY -m tests.studies.evidence.document`, then run the fast suite's verdict tests.

@@ -11,7 +11,7 @@ The registered study's development reading found the cross-fitted ATT just above
 mix6_noid, ATT6_0.9_noid and SATT0.02_4 cover 2546/2732 = 0.932 at c_lab in [20, 40) (X151-F15).
 D7 asks for the smallest floor `F_att` on the pooled ATT/ATC label count
 c_lab = (n_t + S_c)^2 / (n_t + Q_c) at which every band above it meets E4 (0.935 per cell, 0.95
-pooled, the pooled bar read as a non-inferiority null of 0.945 pending Eric; see "Rules"). The
+pooled, the pooled bar read as a non-inferiority null of 0.945, Eric's choice; see "Rules"). The
 floor moves the label only. The interval, the count and every other estimand's floor are
 unchanged.
 
@@ -65,11 +65,10 @@ candidate.
    fits is tested with binom.cdf(x, n, 0.935), Holm at 0.01 over the candidate's bands.
 2. **Rule 2' (pooled).** The gated cells are pooled per band, merging top-down any band under
    1000. Holm at 0.01 over binom.cdf(x, n, POOL_NULL), and every merged band's CP99 lower end must
-   be at least 0.92. `POOL_NULL` is a parameter, 0.945 by default: a non-inferiority margin of
-   0.005 under E4's 0.95. That default is pending Eric's decision on the pooled bar (card
-   cmsg_01SGEzGjUnRawkmyRzYxJfL9GoQZKRHr6HH27NDKXTHu46). If he keeps 0.95, POOL_NULL is set to
-   0.95 before the pin and the forecast below is restated (the 0.95 forecast is already in
-   [precheck-output.txt](precheck-output.txt)).
+   be at least 0.92. `POOL_NULL` = 0.945: a non-inferiority margin of 0.005 under E4's 0.95.
+   Eric chose it on 2026-12-10 at 17:53Z (card cmsg_01SGEzGjUnRawkmyRzYxJfL9GoQZKRHr6HH27NDKXTHu46,
+   "Use 0.945 (within 0.005)"), keeping Holm at 0.01, the per-cell 0.935 and CP99 >= 0.92.
+   `d7_select.py --pool-null` refuses any other value except with `--smoke`.
 3. **Selection (monotone).** The selected floor is the smallest candidate that passes together
    with every larger candidate. A floor that passes while a larger one fails is not selected,
    since the claim is that every band above the floor meets E4. If 40 fails, no candidate is
@@ -82,7 +81,12 @@ candidate.
      rules can see a known undercoverage. No candidate is required to fail; the earlier "F_att =
      20 is the negative control" is withdrawn, because 20 may truly pass.
    - An in-sample flag fires: a reported in-sample band of at least 200 fits whose CP99 lower end
-     is under 0.92.
+     is under 0.92. The flag can fire by chance on a band that meets the bar. In D5 the one
+     in-sample band this rule can test, IS_S0.03_3 at c_lab >= 320, read 1814 fits at 0.9476;
+     at that size and coverage the exact chance that its CP99 lower end falls under 0.92 is about
+     1.8%. Its [160, 320) band held 151 fits in D5, under 200, so it is not tested. An invalid
+     verdict from this flag alone is therefore about a 2% event under the plausible truth, and it
+     is reported as such, not re-run.
    - The error flag fires: more than 0.005 of the gated ATT/ATC rows carry an error, or lack an
      interval without an outranking status.
    The label parity is checked per row by d7.py, and the selection refuses any row with a
@@ -95,7 +99,7 @@ candidate.
 - The pooled merge bar is 1000, not 400. At 400 a band covering exactly 0.95 has a CP99 lower end
   near 0.918, so the CP bar fails it about 40% of the time. The null scenario at F_att = 24 showed
   this before the change.
-- The pooled null is 0.945, not 0.95 (rule 2', pending Eric).
+- The pooled null is 0.945, not 0.95 (rule 2', Eric's choice).
 - The SE-ratio reading is not gated. Only the label moves, and the registered study reports the
   ratio.
 
@@ -141,8 +145,10 @@ boundary band holds an expected 9,000 to 22,000 supported fits.
 What the forecast says: a selection is likely (0.79), and spread over 20 to 40. The predictive
 selects 20 in 0.19 of draws, although D5's pooled [20, 40) reads 0.942: at this R the rules
 cannot always tell a true 0.942 from the bar. The design stress test shows the same limit at 24,
-whose band mixes the 0.932 stretch with 0.95 above it. If Eric keeps 0.95, the predictive rule 6'
-rate is 0.65 at this R ([precheck-output.txt](precheck-output.txt), last block).
+whose band mixes the 0.932 stretch with 0.95 above it. Under a pooled null of 0.95 instead, the
+predictive rule 6' rate would be 0.65 at this R ([precheck-output.txt](precheck-output.txt), last
+block). That block is kept as a labelled sensitivity reading, not a contingency: the null is
+0.945.
 
 ## Law-specific findings (reported, not gated)
 
@@ -160,7 +166,7 @@ rate is 0.65 at this R ([precheck-output.txt](precheck-output.txt), last block).
   the selected floor (written as a constant with the D7 key in its comment). Update the
   arm-leverage tests' pin and mutation control, and the `inference.md` floor sentence, which then
   names the selection. Re-pin the registered `sparse-arm-support` study at that commit. Its ATT
-  pooled reading must test against the same bar as D7's rule 2' (POOL_NULL as decided), so the
+  pooled reading must test against the same bar as D7's rule 2' (POOL_NULL = 0.945), so the
   registered claim and the selection read one E4. Then run it once. The joint regeneration's
   `RUN` moves to the same commit.
 - **Valid, rule 6'.** The provisional 40 stays. The ATT/ATC below 40 stays labelled and
@@ -175,8 +181,8 @@ rate is 0.65 at this R ([precheck-output.txt](precheck-output.txt), last block).
 The Opus review of rev 5.4 answered the six questions as follows.
 
 1. **The pooled bar.** Option (b): the pooled reading is a non-inferiority margin, `POOL_NULL` =
-   0.945. It changes Eric's E4 card, so it waits on his answer. If he keeps 0.95, the parameter
-   changes, the precheck is re-run and R is re-sized before launch.
+   0.945. Eric chose it (2026-12-10, 17:53Z), so the E4 pooled bar for the ATT/ATC is read as
+   non-inferiority to 0.95 with a 0.005 margin, here and in the registered study's ATT reading.
 2. **Whether R should shrink.** The F=20 negative control is withdrawn, so R serves only the
    family pass at the plausible true candidate. The precheck re-sizes it: `BASE_R` = 2400, with
    budget moved from mix6 and ATT6 to SATT0.02_4 and ATT15 (see "Forecast").

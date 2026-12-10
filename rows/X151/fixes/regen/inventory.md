@@ -1,7 +1,7 @@
 # X151 joint F1 + F5 regeneration inventory
 
 Every committed record that the shipped F1 and F5 code can move, at cleverly-tmle
-`e6dc31285fcc3d3b5caefa17bd043bd766833b5f` on `claude/project-thread-rnoq4v`. This file is drawn
+`9029c60edcc18b29f7da62a8c22462064330eaaa` (the regen `RUN`) on `claude/project-thread-rnoq4v`. This file is drawn
 from `fixes/F5/regen-inventory.md` (the F5 reclassification at `4081fe7676`) and the F1 Part 2 rows
 of `fixes/F1/runner-brief.md`. The commits since `4081fe7676` change the F5 constants (b = 0, F = 20,
 F_is = 160, kappa, `ATT_ARM_FLOOR` = 40) and documentation. They move no record outside this set,
@@ -31,12 +31,12 @@ is now measured (about 25 core-h, upper), not estimated at 228.
 
 The drivers come in three forms. These were checked with each driver's `--help` at the head.
 
-- **Declared** (`tests/canonical/declared_run.py`, 53 directories). Takes `--output`, `--jobs` and
+- **Declared** (`tests/canonical/declared_run.py`, 57 directories, counting the `few_cluster_point_estimands` primary). Takes `--output`, `--jobs` and
   `--fresh` only. A few also take `--shard i/k` and `--merge`. It copies its artifacts into the
   study directory itself. A declared study with a reference runs that reference in Docker every
   time, because the form has no `--skip-reference`.
-- **Shared** (`tests/canonical/regenerate.py` `main`, 27 directories). Writes only into `--output`,
-  so the runner copies the artifacts into the study directory. Fifteen reuse their committed R or
+- **Shared** (`tests/canonical/regenerate.py` `main`, 28 directories). Writes only into `--output`,
+  so the runner copies the artifacts into the study directory. Sixteen reuse their committed R or
   zEpid rows with `--skip-reference`, since the comparator code did not change. Seven cannot,
   because their record declares extra artifacts or a `reference_artifacts` hook, and the driver
   refuses the flag. Those seven run their reference in Docker. Five have no reference.

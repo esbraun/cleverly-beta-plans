@@ -241,8 +241,8 @@ git -C $CTMLE worktree remove --force $LIB; rm -rf $S
 - **Settled before launch.**
   1. The design review reads the declaration, in particular "Questions for the design review" and
      the forecast ([precheck-output.txt](precheck-output.txt)). It makes any amendment under `d7/` and commits
-     it. Eric's answer on the pooled bar is in: `d7_select.POOL_NULL` (0.945 by default) matches
-     it, and the precheck is re-run and the declaration's forecast restated if it changes.
+     it. Eric chose the pooled bar 0.945 (2026-12-10, 17:53Z): `d7_select.POOL_NULL` = 0.945, and
+     `--pool-null` refuses another value outside `--smoke`.
   2. The row thread then sets `RUN=` above to that commit's full hash, in a following commit that
      changes only this file.
   3. Any later change under `d7/` needs a new pin before any shard starts.

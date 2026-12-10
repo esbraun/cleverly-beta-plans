@@ -76,7 +76,7 @@ weights: {'mix6_noid': 1.5, 'ATT6_0.9_noid': 1.5, 'SATT0.02_4': 2.5, 'SATT0.02_3
   base R  6000: P(family pass at 28) 0.983
   the rule's base R: 2400
 
-$ python precheck.py --sims 400 --pool-null 0.95   # if Eric keeps the pooled 0.95
+$ python precheck.py --sims 400 --pool-null 0.95   # sensitivity only: Eric chose 0.945; this block is not a contingency
 D5 rows: 32000 ATT/ATC fits over 16 cells
 rule 2' null 0.95; plausible true candidate F* = 28
 

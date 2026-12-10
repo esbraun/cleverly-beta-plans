@@ -21,8 +21,8 @@ The readings (declaration.md "Rules"), on the ATT/ATC of the gated cells (d7cell
   binom.cdf(x, n, 0.935); Holm at 0.01 over every band of the candidate.
 - Rule 2' (E4, pooled): the gated cells' supported fits pooled per band, merged top-down under 1000;
   Holm at 0.01 over binom.cdf(x, n, POOL_NULL) of every merged band, and every merged band's CP99
-  lower end >= 0.92. POOL_NULL is 0.945 pending Eric's decision on the pooled bar (declaration.md,
-  "Rules"); `--pool-null` reads another value.
+  lower end >= 0.92. POOL_NULL is 0.945, Eric's choice of the pooled bar (2026-12-10, 17:53Z;
+  declaration.md, "Rules"). `--pool-null` refuses any other value unless `--smoke` is given.
 - Selection (monotone): the smallest candidate of d7cells.CANDIDATES that passes together with
   every larger candidate. No such candidate is rule 6' (a decision for Eric; the provisional 40
   stays and the ATT/ATC below the floor stays unclaimed).
@@ -64,9 +64,7 @@ SEED_NAME = "x151-f5-d7"
 ALPHA, ALPHA_FILE = 0.01, 0.05
 BAND_MIN, POOL_MIN = 200, 1000
 TAU, CP_BAR = 0.935, 0.92
-POOL_NULL = (
-    0.945  # rule 2' null, pending Eric's decision on the pooled bar (declaration.md)
-)
+POOL_NULL = 0.945  # rule 2' null: Eric's choice, non-inferiority to 0.95 within 0.005 (declaration.md)
 FILE_NULL = 0.95  # rule 4' null (the registered study's bar)
 ERR_MAX = 0.005  # the error flag: the largest share of gated rows with an error or no interval
 BANDS = ("[F,2F)", "[2F,4F)", "[4F,inf)")
@@ -311,6 +309,10 @@ def main(argv=None):
     p.add_argument("--smoke")
     p.add_argument("--pool-null", type=float, default=POOL_NULL)
     a = p.parse_args(argv)
+    if a.pool_null != POOL_NULL and not a.smoke:
+        p.error(
+            f"--pool-null {a.pool_null} is not the declared {POOL_NULL}; only a --smoke read may vary it"
+        )
     key, df = load(a.units, a.smoke)
     gated = df[df["cell"].isin(C.GATED)]
     err = error_rate(df)
