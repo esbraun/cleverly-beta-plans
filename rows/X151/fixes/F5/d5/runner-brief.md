@@ -41,7 +41,7 @@ The two pins. `d5_select.py` reads these lines, so they stay in this exact form:
 
 ```text
 RUN=9daf50e2236e299102083cba9758112bd57aad85
-RUN_B=unset (the row thread sets it to the commit that adds calibration.json)
+RUN_B=45d84bab81a5d259891afb560947526669916aa7
 ```
 
 ```bash
