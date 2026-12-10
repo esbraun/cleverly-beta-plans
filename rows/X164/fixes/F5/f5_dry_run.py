@@ -361,7 +361,7 @@ def summarize(output: Path) -> pd.DataFrame:
         min_g = float(mech["min_g"].min()) if len(mech) else math.nan
         low = int((mech["min_g"] < OLD_BOUND * MARGIN).sum()) if len(mech) else 0
         new_status = (
-            int(rows["status"].astype(str).str.contains(NEW_STATUS).sum()) if len(rows) else 0
+            int(rows["status"].fillna("").astype(str).str.contains(NEW_STATUS).sum()) if len(rows) else 0
         )
         status_basis = "fallback"
         status_moved = new_status
@@ -374,8 +374,13 @@ def summarize(output: Path) -> pd.DataFrame:
                                 indicator=True)  # fmt: skip
             unmatched = int((joined["_merge"] != "both").sum())
             joined = joined.loc[joined["_merge"] == "both"]
+            # An empty status reads back as NaN, and under pandas 3 ``astype(str)`` keeps NaN, so
+            # NaN != NaN would count every unmatched-estimate row as a move: blank both first.
             status_moved = int(
-                (joined["status"].astype(str) != joined["status_main"].astype(str)).sum()
+                (
+                    joined["status"].fillna("").astype(str)
+                    != joined["status_main"].fillna("").astype(str)
+                ).sum()
             )
             off = pd.Series(False, index=joined.index)
             for column in ("estimate", "std_error"):
