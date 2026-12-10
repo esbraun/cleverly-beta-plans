@@ -45,7 +45,7 @@ cell says otherwise; each draw refits the whole LTMLE (200 learner fits), so 4,0
 | peak memory above the input, base fit | 4.37 designs at R0 (1.24 GB above the baseline), 5.12 at 30k | pass (8 designs, 3 GB) |
 | growth of library time with n, base fit | overhead 4.4, 18.6, 75.0, 298.0 s at 10k, 30k, 100k, 300k: local slopes 1.31, 1.27, 1.26; 1.23 over 10k to 100k | pass (1.3), close to the line |
 | growth of library time with n, `placebo` | overhead per draw 3.1, 20.0, 77.2, 319.2 s at 10k, 30k, 100k, 300k: 1.20 over the decade 30k to 300k; local slope 100k to 300k 1.29 (1.34 against the cold 100k call, about 73 s); 10k is dominated by a fixed per-draw cost. Each draw costs 1.07x the base fit at 300k, so the growth is the base LTMLE fit's (slope 1.26 above) | pass on the decade slope (1.3); the local reading sits at the line and tracks the base fit, which X137 owns |
-| R1 usability of the default `refute(fit)` | pending the R1 runner: the default set (`placebo`, `random_common_cause`, `subset`) refits about 60 times; the user guide states that cost before the call (`refutation.md`, "Each refits the analysis 20 times, so the call costs about 60 fits", and "Count the refits before a long test" with `planned_refits()`) and names cheaper options (`tests=`, `n_replicates=`, `sample_limit=`) | information for Eric, not a major, whatever the class |
+| R1 usability of the default `refute(fit)` | unusable class, about 15 to 23 h at R1 (section below): the default set (`placebo`, `random_common_cause`, `subset`) refits about 60 times; the user guide states that cost before the call (`refutation.md`, "Each refits the analysis 20 times, so the call costs about 60 fits", and "Count the refits before a long test" with `planned_refits()`) and names cheaper options (`tests=`, `n_replicates=`, `sample_limit=`) | information for Eric, not a major, whatever the class |
 
 ## For X143's chokepoints and X137
 
@@ -66,6 +66,30 @@ cell says otherwise; each draw refits the whole LTMLE (200 learner fits), so 4,0
 
 ## R1 (CatBoost, L1)
 
-Pending: `rows/X143/x174/brief-R1.md` (runner branch `claude/x174-r1-runner`). Cells `R1-fit`,
-`R1-future_treatment`, `R1-placebo` (4 draws) and `R1-rcc-noise` (4 draws); the default
-`refute(fit)` R1 cost is read as about 60 times `R1-fit`.
+Run 2026-12-10 under `rows/X143/x174/brief-R1.md` (runner branch `claude/x174-r1-runner`, commit
+`18b3e8a`; table `rows/X143/x174/scale/R1-table.md`), cleverly-tmle `4b50873d`, 4 vCPU, CatBoost,
+binary outcome, n = 100,000, p = 100, no record flagged `LOADED`. `placebo` and
+`random_common_cause` ran 4 draws; their cold calls took over the 1,800 s warm limit, so the
+table prints no warm timings and the readings below use the cold `fit` stage.
+
+| cell | wall s | learner s | overhead s | peak GiB | fits counted | planned |
+| --- | --- | --- | --- | --- | --- | --- |
+| X174-R1-fit | 1,387.4 | 1,286.1 | 101.3 | 1.89 | 200 | - |
+| X174-R1-future_treatment | 179.0 | 168.7 | 10.3 | 2.24 | 20 | 22 |
+| X174-R1-placebo (4 draws) | 5,507 (cold) | - | - | 1.90 | 800 | 800 |
+| X174-R1-rcc-noise (4 draws) | 5,353 (cold) | - | - | 2.75 | 800 | 800 |
+
+Readings:
+
+- Per refit: `placebo` 1,377 s per draw (0.99x the fit), `random_common_cause` with `noise_nodes`
+  1,338 s (0.96x). Pass (1.3x). The learner is 93% of the fit's wall at L1; the library overhead
+  (101 s per fit) is close to R0's.
+- Peak memory at most 2.75 GiB total (`random_common_cause`, its noise columns), 5.49 designs above
+  the input for the fit: inside the 3 GB and 8-design lines. CatBoost adds no memory chokepoint.
+- Refits match `planned_refits` as at R0 (`future_treatment`'s two least-squares fits are an upper
+  bound).
+- **Default `refute(fit)` at R1: unusable class.** The default set refits about 60 times; 40 full
+  refits (`placebo`, `random_common_cause`) at about 1,360 s plus 20 `subset` refits on subsamples
+  put it between about 15 h and 23 h, over the 4 h line. The user guide states the cost before
+  the call and names the cheaper options (see the usability row above), so per plan section 4 this
+  is information for Eric, not a major. No new finding.

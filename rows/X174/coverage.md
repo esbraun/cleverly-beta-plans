@@ -52,8 +52,8 @@ No blocker or major. Two minors:
   the same mechanism as anticipation (the later treatment depends on something outside its
   history that moves with the control). No separate anticipation witness is needed; not filed.
 - Tutorials: the roster assigns none to X174.
-- Scale: pilot and R0 cells here; R1 (CatBoost) cells by a runner under `rows/X143/x174/brief-R1.md`,
-  which also give the default `refute`'s R1 wall-time class (section 4 usability). The library
+- Scale: pilot and R0 cells here; R1 (CatBoost) cells by a runner under `rows/X143/x174/brief-R1.md`
+  (all pass); the default `refute`'s R1 class is unusable, about 15-23 h (section 4 usability). The library
   states the cost before running: the user guide says the defaults cost about 60 fits and shows
   `planned_refits()` (refutation.md l. 62-64, 345-360), and fewer tests, `n_replicates` or
   `sample_limit=` are the cheaper options, so even an unusable class is information for Eric, not a
