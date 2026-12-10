@@ -84,3 +84,6 @@ start harness cand blipc-p300
 blipc-p300: completed wall=569.2s learner=23.8s overhead=545.4s peak=4.43GB fits=740 planned=840
 /tmp/x137p3-ladder/cand/blipc-p300
 start harness base blipc-p300
+blipc-p300: completed wall=1519.5s learner=23.7s overhead=1495.9s peak=8.43GB fits=740 planned=840
+/tmp/x137p3-ladder/base/blipc-p300
+LANEDONE
