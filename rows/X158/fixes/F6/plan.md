@@ -103,7 +103,7 @@ against 29.0), while the sample Kish runs 2.5 to 3 times high under the tail. It
 fitted density's values, so the no-nuisance-tracking rule holds. A1's rejection of a node-Kish
 floor at 50 was measured on the old TMLE and does not carry over.
 
-**Provisional floor: 60**, measured on A1 by the band rule and confirmed by the acceptance study
+**Floor: 60**, measured on A1 by the band rule and accepted by the acceptance study on fresh seeds (`acceptance/results.md`)
 (`floor/band.py`, `floor/band-reading.txt`; see "Floor reading" below).
 **The floor's value is measured, not chosen (L3):** pilot 2 reads coverage of the new estimator
 and variance against node Kish on every cell, fitted density, and the floor is the smallest value
@@ -192,7 +192,7 @@ Reading on A1 (coverage, MCSE, fits):
   conclusive band fails; alarm n = 1,000 [60, 80) sits at 0.922 (0.011), on the edge. So 60 is the
   lowest floor A1 does not reject, but A1 cannot accept it: A1's doses put almost no fits in
   [60, 120) on several laws (alarm n = 2,000, linear, twin), so those bands are inconclusive at
-  every floor up to 120. **60 is provisional; the acceptance study is designed to decide it.**
+  every floor up to 120. **60 was provisional; the acceptance study accepted it (12-10, `acceptance/results.md`).**
 - **The residual shortfall is one-sided.** At node Kish 30 to 120 on the alarm laws the misses are
   4.3 to 8.6% below the interval and 0 to 2.5% above; the estimate and its SE correlate (0.69 to
   0.75 at dose 4.0). Twin with the true `g` reads the same as with the fitted density (0.915
