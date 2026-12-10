@@ -116,3 +116,66 @@ OC (EXPLORATORY, conditional on D5's viewed units): 60 simulated runs at D6's R,
   arm A2: P(twin pair rejected) {'L0.03/ey1': 0.55, 'L0.02/ey0': 0.47, 'L0.04/ey1': 0.2, 'L0.02/ate': 0.08, 'L0.02/ey1': 0.03, 'L0.03/ate': 0.02, 'L0.12/ate': 0.02}; P(rule 1 rejects in) {'L0.02_id/ey1': 0.12, 'mix6_id/ate': 0.02, 'L0.03_id/ey1': 0.02}
   arm T: P(twin pair rejected) {}; P(rule 1 rejects in) {'ATT30_0.8_id/ey1': 0.3, 'L0.02_id/ey1': 0.18, 'mix6_id/ate': 0.18, 'L0.02_id/ate': 0.12, 'ATT30_0.7_id/ey1': 0.08, 'ATT30_0.8_id/ate': 0.07, 'ATT30_0.7_id/ate': 0.02, 'L0.04_id/ey1': 0.02, 'ATT30_0.85_id/ey1': 0.02}
   selected: {'rule6': 0.83, 'A2': 0.17}
+
+## Amended per design-review.md (cleverly f07a51ada9, a comment-only change from 606979f13b; the sizing above stands)
+
+The OC above read D5's full rules 1'-2' and four arms. The two below supersede it: gated rules, guard, A3, twin margin 0.015.
+
+## OC: python precheck.py oc --sims 60 --boot 200 --jobs 4 (EXPLORATORY; 161 s wall, 10.0 CPU-min)
+
+OC (EXPLORATORY, conditional on D5's viewed units): 60 simulated runs at D6's R, bootstrap 200
+  arm A0: P(pass) 0.00; P(gated rules 1-2 fail) 1.00 (mean rule 1 rejections 4.5; rule 2 groups failing {'contrast,arm mean': 60}); P(guard fail) 0.00; P(twin fail) 0.68; P(controls fail) 0.00; P(full rules fail, report-only) 1.00
+  arm A1: P(pass) 0.00; P(gated rules 1-2 fail) 1.00 (mean rule 1 rejections 3.8; rule 2 groups failing {'contrast,arm mean': 54, 'arm mean': 6}); P(guard fail) 0.00; P(twin fail) 0.43; P(controls fail) 0.00; P(full rules fail, report-only) 1.00
+  arm A2: P(pass) 0.70; P(gated rules 1-2 fail) 0.15 (mean rule 1 rejections 0.2; rule 2 groups failing {'': 60}); P(guard fail) 0.00; P(twin fail) 0.18; P(controls fail) 0.00; P(full rules fail, report-only) 0.28
+  arm A3: P(pass) 0.88; P(gated rules 1-2 fail) 0.00 (mean rule 1 rejections 0.0; rule 2 groups failing {'': 60}); P(guard fail) 0.00; P(twin fail) 0.12; P(controls fail) 0.00; P(full rules fail, report-only) 0.00
+  arm T: P(pass) 0.00; P(gated rules 1-2 fail) 0.00 (mean rule 1 rejections 0.0; rule 2 groups failing {'': 60}); P(guard fail) 1.00; P(twin fail) 0.00; P(controls fail) 1.00; P(full rules fail, report-only) 1.00
+  arm A0: P(twin pair rejected) {'L0.03/ey1': 0.28, 'L0.02/ey1': 0.28, 'L0.1/ey0': 0.25, 'L0.02/ate': 0.12, 'L0.02/ey0': 0.12, 'L0.03/ate': 0.05, 'L0.04/ey1': 0.02}; P(rule 1 rejects in) {'L0.02_id/ate': 1.0, 'L0.02_id/ey1': 1.0, 'L0.03_id/ey1': 0.43, 'L0.03_id/ate': 0.08, 'L0.03_id/ey0': 0.03}
+  arm A1: P(twin pair rejected) {'L0.03/ey1': 0.28, 'L0.02/ey0': 0.12, 'L0.02/ey1': 0.02, 'L0.04/ey1': 0.02}; P(rule 1 rejects in) {'L0.02_id/ey1': 1.0, 'L0.02_id/ate': 0.95, 'L0.03_id/ey1': 0.43}
+  arm A2: P(twin pair rejected) {'L0.02/ey0': 0.12, 'L0.03/ey1': 0.05, 'L0.04/ey1': 0.02}; P(rule 1 rejects in) {'L0.02_id/ey1': 0.13, 'L0.03_id/ey1': 0.03}
+  arm A3: P(twin pair rejected) {'L0.02/ey0': 0.12}; P(rule 1 rejects in) {}
+  arm T: P(twin pair rejected) {}; P(rule 1 rejects in) {}
+  selected: {'A2': 0.7, 'A3': 0.18, 'rule6': 0.12}
+
+## OC: python precheck.py oc --sims 60 --boot 200 --jobs 4 --shrink (EXPLORATORY; 150 s wall, 9.3 CPU-min)
+
+shrinkage: tau^2 0.000000 over 28 strata;
+  ATT30_0.7_id/ate: n 1086, plug-in 0.9438, mu 0.9425, shrunk 0.9425;
+  ATT30_0.7_id/ey1: n 1086, plug-in 0.9429, mu 0.9428, shrunk 0.9428;
+  ATT30_0.85_id/ate: n 1123, plug-in 0.9466, mu 0.9425, shrunk 0.9425;
+  ATT30_0.85_id/ey1: n 1123, plug-in 0.9510, mu 0.9428, shrunk 0.9428;
+  ATT30_0.8_id/ate: n 1112, plug-in 0.9371, mu 0.9425, shrunk 0.9425;
+  ATT30_0.8_id/ey1: n 1112, plug-in 0.9344, mu 0.9428, shrunk 0.9428;
+  L0.01_id/ate: n 31, plug-in 0.9032, mu 0.9282, shrunk 0.9282;
+  L0.01_id/ey0: n 77, plug-in 0.9091, mu 0.9274, shrunk 0.9274;
+  L0.01_id/ey1: n 31, plug-in 0.9032, mu 0.9129, shrunk 0.9129;
+  L0.02_id/ate: n 1105, plug-in 0.9176, mu 0.9260, shrunk 0.9260;
+  L0.02_id/ey0: n 60, plug-in 0.9333, mu 0.9316, shrunk 0.9316;
+  L0.02_id/ey1: n 1095, plug-in 0.9059, mu 0.9108, shrunk 0.9108;
+  L0.03_id/ate: n 414, plug-in 0.9251, mu 0.9242, shrunk 0.9242;
+  L0.03_id/ey0: n 60, plug-in 0.9167, mu 0.9373, shrunk 0.9373;
+  L0.03_id/ey1: n 375, plug-in 0.9147, mu 0.9078, shrunk 0.9078;
+  L0.04_id/ate: n 101, plug-in 0.9802, mu 0.9247, shrunk 0.9247;
+  L0.04_id/ey0: n 44, plug-in 1.0000, mu 0.9352, shrunk 0.9352;
+  L0.04_id/ey1: n 60, plug-in 0.9500, mu 0.9076, shrunk 0.9076;
+  L0.05_id/ate: n 39, plug-in 0.9744, mu 0.9256, shrunk 0.9256;
+  L0.05_id/ey0: n 34, plug-in 0.9118, mu 0.9330, shrunk 0.9330;
+  L0.05_id/ey1: n 5, plug-in 1.0000, mu 0.9065, shrunk 0.9065;
+  L0.07_id/ate: n 18, plug-in 1.0000, mu 0.9235, shrunk 0.9235;
+  L0.07_id/ey0: n 18, plug-in 1.0000, mu 0.9431, shrunk 0.9431;
+  L0.12_id/ate: n 10, plug-in 0.9000, mu 0.9235, shrunk 0.9235;
+  L0.12_id/ey0: n 10, plug-in 1.0000, mu 0.9431, shrunk 0.9431;
+  L0.1_id/ate: n 13, plug-in 1.0000, mu 0.9251, shrunk 0.9251;
+  L0.1_id/ey0: n 13, plug-in 0.8462, mu 0.9365, shrunk 0.9365;
+  mix6_id/ate: n 359, plug-in 0.9610, mu 0.9610, shrunk 0.9610
+OC (EXPLORATORY, conditional on D5's viewed units, strata shrunk): 60 simulated runs at D6's R, bootstrap 200
+  arm A0: P(pass) 0.00; P(gated rules 1-2 fail) 1.00 (mean rule 1 rejections 5.2; rule 2 groups failing {'contrast,arm mean': 60}); P(guard fail) 0.00; P(twin fail) 0.98; P(controls fail) 0.00; P(full rules fail, report-only) 1.00
+  arm A1: P(pass) 0.00; P(gated rules 1-2 fail) 1.00 (mean rule 1 rejections 3.2; rule 2 groups failing {'contrast,arm mean': 44, 'arm mean': 16}); P(guard fail) 0.00; P(twin fail) 0.75; P(controls fail) 0.00; P(full rules fail, report-only) 1.00
+  arm A2: P(pass) 0.18; P(gated rules 1-2 fail) 0.37 (mean rule 1 rejections 0.5; rule 2 groups failing {'': 59, 'arm mean': 1}); P(guard fail) 0.00; P(twin fail) 0.72; P(controls fail) 0.00; P(full rules fail, report-only) 0.45
+  arm A3: P(pass) 0.52; P(gated rules 1-2 fail) 0.10 (mean rule 1 rejections 0.1; rule 2 groups failing {'': 60}); P(guard fail) 0.00; P(twin fail) 0.43; P(controls fail) 0.00; P(full rules fail, report-only) 0.07
+  arm T: P(pass) 0.00; P(gated rules 1-2 fail) 0.00 (mean rule 1 rejections 0.0; rule 2 groups failing {'': 60}); P(guard fail) 1.00; P(twin fail) 0.00; P(controls fail) 1.00; P(full rules fail, report-only) 1.00
+  arm A0: P(twin pair rejected) {'L0.04/ey1': 0.77, 'L0.03/ey1': 0.7, 'L0.07/ate': 0.58, 'L0.02/ey0': 0.42, 'L0.04/ate': 0.35, 'L0.03/ate': 0.12, 'L0.07/ey0': 0.05, 'L0.02/ey1': 0.02}; P(rule 1 rejects in) {'L0.02_id/ey1': 1.0, 'L0.04_id/ate': 0.9, 'L0.03_id/ey1': 0.82, 'L0.04_id/ey1': 0.67, 'L0.02_id/ate': 0.38, 'L0.03_id/ate': 0.1, 'mix6_id/ate': 0.02}
+  arm A1: P(twin pair rejected) {'L0.04/ey1': 0.43, 'L0.03/ey1': 0.28, 'L0.07/ate': 0.15, 'L0.04/ate': 0.12, 'L0.02/ey0': 0.12, 'L0.07/ey0': 0.05, 'L0.03/ate': 0.03}; P(rule 1 rejects in) {'L0.02_id/ey1': 1.0, 'L0.04_id/ate': 0.67, 'L0.03_id/ey1': 0.43, 'L0.04_id/ey1': 0.42}
+  arm A2: P(twin pair rejected) {'L0.04/ey1': 0.43, 'L0.07/ate': 0.15, 'L0.03/ey1': 0.13, 'L0.04/ate': 0.12, 'L0.02/ey0': 0.12, 'L0.07/ey0': 0.05}; P(rule 1 rejects in) {'L0.04_id/ate': 0.22, 'L0.04_id/ey1': 0.17, 'L0.03_id/ey1': 0.13}
+  arm A3: P(twin pair rejected) {'L0.04/ey1': 0.2, 'L0.07/ate': 0.15, 'L0.02/ey0': 0.12, 'L0.07/ey0': 0.05}; P(rule 1 rejects in) {'L0.04_id/ey1': 0.07, 'L0.04_id/ate': 0.07}
+  arm T: P(twin pair rejected) {}; P(rule 1 rejects in) {}
+  selected: {'rule6': 0.48, 'A3': 0.33, 'A2': 0.18}

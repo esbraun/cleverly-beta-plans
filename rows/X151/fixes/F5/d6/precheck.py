@@ -1,7 +1,7 @@
 """X151-F5 D6: the outcome-blind sizing and the conditional OC, before launch (declaration.md).
 
   python precheck.py sizing --out DIR [--reps 200] [--jobs J]   # outcome-blind, stream x151-f5-d6-oc
-  python precheck.py oc [--sims 60] [--boot 200] [--jobs J]     # EXPLORATORY, on D5's viewed units
+  python precheck.py oc [--sims 60] [--boot 200] [--jobs J] [--shrink]   # EXPLORATORY, on D5's viewed units
 
 Sizing (outcome-blind). Each replicate of every D6 cell is drawn as the run draws it, on the
 stream x151-f5-d6-oc (neither D5's nor D6's run stream), its outcome column overwritten with a
@@ -15,12 +15,23 @@ at D6's R, and T's label share on the clustered controls (rule 4's cost).
 
 OC (EXPLORATORY, conditional on D5's viewed coverage). D5's run units of the 26 cells (2000
 replicates each, coverage already seen) stand in for the truth: each simulated run resamples
-D6's R replicates per cell from them with replacement, forms the four arms by scaling A0's
+D6's R replicates per cell from them with replacement, forms the five arms by scaling A0's
 half-width (b = 0) by sqrt(m_k / m_0) at the same df, m = 1 + (2 + a) / max(c_fac, 1.01), with
-a = kappa max(0, 1 - c_fac / r_fac) (A1) or kappa (A2) where the treatment varies within a
+a = kappa max(0, 1 - c_fac / r_fac) (A1), kappa (A2) or 4 (A3) where the treatment varies within a
 cluster, labels the twin label (T), and runs `d6_select.judge` at a reduced bootstrap. It reports
 P(pass) per arm and P(selected) per outcome. It is a plug-in of D5's empirical rates, so it
 answers "what would D6 select if the truth were D5's sample"; it picks nothing.
+
+--shrink replaces each stratum's plug-in coverage by a beta-binomial shrinkage before resampling.
+A stratum is a (law, estimand) of the 12 `_id` cells restricted to the gated band: a fit without
+error, c_lab >= F, c_fac < F, the treatment varying within a cluster. Its A0 coverage x / n is
+shrunk toward mu, the coverage of its law family (the L ladder, mix6, ATT30) for that estimand in
+the c_fac bins [0, 5), [5, 10), [10, 15), [15, F), weighted by the stratum's own bin shares:
+p = (x + M mu) / (n + M), M = mu (1 - mu) / tau^2 - 1, tau^2 the method-of-moments between-stratum
+variance of x / n about mu, pooled over every stratum (p = mu when tau^2 = 0). The stratum's
+estimates are then moved toward or away from the truth by one factor t, the p-quantile of
+|mid - truth| / half_A0, so that A0 covers at p and every arm stays nested; psi moves with them,
+the twins do not.
 """
 from __future__ import annotations
 
@@ -124,7 +135,51 @@ def sizing(out, reps, jobs):
 
 
 # ------------------------------------------------------------------------------- the OC
-def d5_frame():
+BINS = (0.0, 5.0, 10.0, 15.0, F)
+
+
+def family(cell):
+    return "L" if cell.startswith("L0.") else cell.split("_")[0]
+
+
+SHRINK_LOG = []
+
+
+def shrunk(g, varies, mid, half, psi):
+    """Mid and psi with each stratum's A0 coverage shrunk (module docstring, --shrink)."""
+    truth = g.truth.to_numpy(float)
+    st = (g.cell.isin(C.STRATUM) & (g.err == "") & (g.c_lab >= F) & (g.c_fac < F)).to_numpy() & varies
+    u = np.abs(mid - truth) / half
+    s = pd.DataFrame({"cell": g.cell, "est": g.est, "fam": g.cell.map(family), "cov": u <= 1.0, "u": u,
+                      "bin": np.digitize(g.c_fac.to_numpy(float), BINS[1:-1])})[st]
+    fb = s.groupby(["fam", "est", "bin"])["cov"].mean()
+    strata = []
+    for (cell, est), h in s.groupby(["cell", "est"]):
+        w = h["bin"].value_counts(normalize=True)
+        mu = float(sum(w[b] * fb[(family(cell), est, b)] for b in w.index))
+        strata.append((cell, est, int(h["cov"].sum()), len(h), mu))
+    n = np.array([t[3] for t in strata], float)
+    x = np.array([t[2] for t in strata], float)
+    mu = np.array([t[4] for t in strata])
+    tau2 = max(0.0, float(np.sum(n * ((x / n - mu) ** 2 - mu * (1 - mu) / n)) / n.sum()))
+    mid, psi = mid.copy(), psi.copy()
+    SHRINK_LOG.clear()
+    SHRINK_LOG.append(f"tau^2 {tau2:.6f} over {len(strata)} strata")
+    for (cell, est, xj, nj, mj) in strata:
+        if tau2 > 0:
+            M = mj * (1 - mj) / tau2 - 1.0
+            p = (xj + M * mj) / (nj + M)
+        else:
+            p = mj
+        rows = np.flatnonzero(st & (g.cell == cell).to_numpy() & (g.est == est).to_numpy())
+        t = float(np.quantile(u[rows], p))
+        mid[rows] = truth[rows] + (mid[rows] - truth[rows]) / t
+        psi[rows] = truth[rows] + (psi[rows] - truth[rows]) / t
+        SHRINK_LOG.append(f"{cell}/{est}: n {nj}, plug-in {xj / nj:.4f}, mu {mj:.4f}, shrunk {p:.4f}")
+    return mid, psi
+
+
+def d5_frame(shrink=False):
     """D5's units of the 26 cells in D6's columns, the arms emulated (module docstring)."""
     parts = []
     for c in C.CELLS:
@@ -142,11 +197,16 @@ def d5_frame():
     varies = cl.to_numpy() & (g.const_cl.to_numpy() == 0)
     c_fac = g.c_fac.to_numpy(float)
     m0 = mult(c_fac, 0.0)
-    a = {"A0": np.zeros(len(g)), "A1": a1_term(c_fac, r_fac, varies),
-         "A2": np.where(varies, C.KAPPA, 0.0), "T": np.zeros(len(g))}
-    mid, half = (g.lo_b0 + g.hi_b0) / 2, (g.hi_b0 - g.lo_b0) / 2
-    out = g[["cell", "rep", "est", "truth", "psi", "err", "clustered", "c_lab", "c_fac", "const_cl"]].copy()
-    out["r_fac"], out["varies"], out["viol"] = r_fac, varies.astype(int), ""
+    a = {}
+    for name, allow, transfer, _label in C.ARMS:
+        a[name] = (a1_term(c_fac, r_fac, varies) * allow / C.KAPPA if transfer
+                   else np.where(varies, allow, 0.0))
+    mid, half = ((g.lo_b0 + g.hi_b0) / 2).to_numpy(), ((g.hi_b0 - g.lo_b0) / 2).to_numpy()
+    psi = g.psi.to_numpy(float).copy()
+    if shrink:
+        mid, psi = shrunk(g, varies, mid, half, psi)
+    out = g[["cell", "rep", "est", "truth", "err", "clustered", "c_lab", "c_fac", "const_cl"]].copy()
+    out["psi"], out["r_fac"], out["varies"], out["viol"] = psi, r_fac, varies.astype(int), ""
     for k in C.ARM_NAMES:
         s = np.sqrt(mult(c_fac, a[k]) / m0)
         s = np.where(np.isfinite(s), s, 1.0)
@@ -179,19 +239,23 @@ def _sim(args):
     for arm in C.ARM_NAMES:
         r = out[arm]
         res[f"pass_{arm}"] = r["pass"]
+        res[f"g12_{arm}"] = r["gated"]["outcome"]
+        res[f"g1_{arm}"] = len(r["gated"]["rule1_rejected"])
+        res[f"g2_{arm}"] = ",".join(g for g, v in r["gated"]["rule2"].items() if v["status"] == "fail")
+        res[f"new_{arm}"] = len(r["new_outside"])
         res[f"r12_{arm}"] = r["eval"]["outcome"]
-        res[f"r1_{arm}"] = len(r["eval"]["rule1_rejected"])
-        res[f"r2_{arm}"] = ",".join(g for g, v in r["eval"]["rule2"].items() if v["status"] != "pass")
         res[f"tw_{arm}"] = len(r["twin"]["rejected"])
         res[f"twl_{arm}"] = ",".join(sorted(f"{x['law']}/{x['est']}" for x in r["twin"]["rejected"]))
-        res[f"r1l_{arm}"] = ",".join(sorted({f"{t[1][0]}/{t[1][1]}" for t in r["eval"]["rule1_rejected"]}))
+        res[f"r1l_{arm}"] = ",".join(sorted({f"{t[1][0]}/{t[1][1]}" for t in r["gated"]["rule1_rejected"]}))
         res[f"cs_{arm}"] = len(r["control"]["fail"])
     return res
 
 
-def oc(sims, boot, jobs):
+def oc(sims, boot, jobs, shrink=False):
     import d6_select as S
-    base = d5_frame()
+    base = d5_frame(shrink)
+    if shrink:
+        print("shrinkage: " + "; ".join(SHRINK_LOG))
     S.checks(S.prepare(base))
     _sim.base = base
     todo = [(i, boot) for i in range(sims)]
@@ -202,12 +266,15 @@ def oc(sims, boot, jobs):
         with mp.get_context("fork").Pool(jobs) as pool:
             res = pool.map(_sim, todo, chunksize=1)
     r = pd.DataFrame(res)
-    print(f"OC (EXPLORATORY, conditional on D5's viewed units): {sims} simulated runs at D6's R, bootstrap {boot}")
+    print(f"OC (EXPLORATORY, conditional on D5's viewed units{', strata shrunk' if shrink else ''}): {sims} "
+          f"simulated runs at D6's R, bootstrap {boot}")
     for arm in C.ARM_NAMES:
-        print(f"  arm {arm}: P(pass) {r[f'pass_{arm}'].mean():.2f}; P(rules 1-2 fail) "
-              f"{(r[f'r12_{arm}'] != 'pass').mean():.2f} (mean rule 1 rejections {r[f'r1_{arm}'].mean():.1f}; "
-              f"rule 2 groups not passing {r[f'r2_{arm}'].value_counts().to_dict()}); P(twin fail) "
-              f"{(r[f'tw_{arm}'] > 0).mean():.2f}; P(controls fail) {(r[f'cs_{arm}'] > 0).mean():.2f}")
+        print(f"  arm {arm}: P(pass) {r[f'pass_{arm}'].mean():.2f}; P(gated rules 1-2 fail) "
+              f"{(r[f'g12_{arm}'] != 'pass').mean():.2f} (mean rule 1 rejections {r[f'g1_{arm}'].mean():.1f}; "
+              f"rule 2 groups failing {r[f'g2_{arm}'].value_counts().to_dict()}); P(guard fail) "
+              f"{(r[f'new_{arm}'] > 0).mean():.2f}; P(twin fail) {(r[f'tw_{arm}'] > 0).mean():.2f}; "
+              f"P(controls fail) {(r[f'cs_{arm}'] > 0).mean():.2f}; P(full rules fail, report-only) "
+              f"{(r[f'r12_{arm}'] != 'pass').mean():.2f}")
     for arm in C.ARM_NAMES:
         pairs = pd.Series([x for v in r[f"twl_{arm}"] for x in v.split(",") if x]).value_counts() / sims
         cells = pd.Series([x for v in r[f"r1l_{arm}"] for x in v.split(",") if x]).value_counts() / sims
@@ -224,11 +291,12 @@ def main(argv=None):
     p.add_argument("--sims", type=int, default=60)
     p.add_argument("--boot", type=int, default=200)
     p.add_argument("--jobs", type=int, default=1)
+    p.add_argument("--shrink", action="store_true")
     a = p.parse_args(argv)
     if a.cmd == "sizing":
         sizing(a.out, a.reps, a.jobs)
     else:
-        oc(a.sims, a.boot, a.jobs)
+        oc(a.sims, a.boot, a.jobs, a.shrink)
 
 
 if __name__ == "__main__":
