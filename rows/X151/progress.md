@@ -2,6 +2,17 @@
 
 ## Current state
 
+- F5 D6 DECLARED, not run (2026-12-10; `fixes/F5/d6/`, `RUN` unset until the design review).
+  It targets D5 finding A with four arms through the library's own rule (cleverly-tmle 606979f13b,
+  three constants at the D5 defaults): A0 (the D5 rule and the mutation control); A1 the transfer
+  kappa (1/c_fac - 1/r_fac); A2 the bracket kappa / c_fac, where kappa = (z^2 + 1) / 2 is the
+  first-order t term; T the twin label. Every term applies only when treatment varies within
+  clusters. The run covers 26 cells (12 clustered, 12 twins, 2 controls) and 188k fits on stream
+  x151-f5-d6, 11.5 CPU-h budgeted (about 9 measured) in 4 shards. The rules are D5's 1'/2' per
+  arm, a per-law twin (Holm 0.01 over 34 pairs) and a control share of 0.99; rule 6' applies when
+  no arm passes. Outcome-blind, T fails its control share (0.973). The OC, conditional on D5,
+  forecasts rule 6' at 0.83 and A2 at 0.17. Next: the design review (declaration "Questions"),
+  then set `RUN` and launch.
 - F5 D5 DONE (2026-12-10; `fixes/F5/d5/result/result.md`, plans 1126f4ec). SELECTED b = 0,
   F = 20, F_is = 160 (rung 16F; 20/40/80 fail). Rule 1' passes marginally (min p 2.12e-05 against
   Holm step 1.75e-05, L0.02_id EY1 [F, 4F/3)); rule 2' near-floor 0.9434 contrast / 0.9417 arm
@@ -154,3 +165,7 @@ One dated entry per step, newest last.
   keeps b = 0; twin test no trigger. Rule 1'/4' reconciled (different null and level, no bug).
   Result write-up and exploratory per-law readings of the committed units (`d5/result/`, plans
   1126f4ec; nothing rerun). Constants set in cleverly-tmle 7850bdf692 with TODOs pointing to d5.
+- 2026-12-10: F5 D6 declared (`fixes/F5/d6/`: code, 12 tests passing, declaration, smoke, precheck,
+  runner brief with `RUN` unset). Library: cleverly-tmle 7985598c28 and 606979f13b
+  (`CLUSTER_ARM_*` constants and `ArmCount`, with TODOs citing D6; test_arm_leverage passes 46). The
+  smoke ran 1200 fits in 54 s with 0 errors and 0 violations. Nothing launched.
