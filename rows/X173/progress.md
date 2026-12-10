@@ -2,6 +2,15 @@
 
 ## Current state
 
+- 2026-12-10: F1 to F6 fixed and merged (tmle #1121, 0af2a366). Plans #1517 (plan phase) and #1528
+  (reassign runner brief, `rows/X143/x173/brief-reassign.md`) merged.
+- R1-plasmode and R1-sim done and registered. R0-reassign and R1-reassign: runner requested from
+  the coordinator; reports to this thread; register in `rows/X143/audit-evidence-X173.md`.
+- F6 level study (does the one-in-fifteen false-fail rate hold for binary and bounded processes):
+  declared in [fixes/F6/plan.md](fixes/F6/plan.md), design review + confirmation review (Opus
+  medium) remediated; six runners per [fixes/F6/runner-brief.md](fixes/F6/runner-brief.md), branches
+  `claude/x173-f6-run-1..6`, report to this thread. Then: merge outputs, run `f6_analyze.py` over all
+  cells, apply plan section 5 decisions, register, tmle docs PR (validation-methods.md).
 - State: plan phase (full audit pass) done 2026-12-09. Coverage complete in
   [coverage.md](coverage.md) for T10 and C1 to C7; promises in [promises.md](promises.md);
   scale evidence in [rows/X143/audit-evidence-X173.md](../X143/audit-evidence-X173.md).
@@ -22,14 +31,8 @@
   fixed on cleverly-tmle `claude/project-thread-js8wuo`, tmle PR #1121 (one natural PR; breaking:
   `EquivalenceBands.minimum_draws` removed). Opus implementation review: no blocker; major
   (prose paragraph lengths) and minors remediated. Merges on green CI.
-- Branches: plans and tmle `claude/project-thread-js8wuo`.
-- Merged: plans #1517, tmle #1121 (0af2a366, 2026-12-10): F1-F6 fixed; R1 plasmode and sim
-  registered in `rows/X143/audit-evidence-X173.md`.
-- Running jobs: reassignment runner (cells R0-reassign, R1-reassign) from
-  [rows/X143/x173/brief-reassign.md](../X143/x173/brief-reassign.md); reports to this row's thread.
 - Open decisions: none for Eric.
-- Scratch: `/tmp/audit-X173` (probe logs, harness scale folder `/tmp/audit-X173/scale`); delete
-  at row close.
+- Scratch: `/tmp/audit-X173` (delete at row close); runners' `/tmp/x173-f6-<N>`.
 
 ## Next steps
 
