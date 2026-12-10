@@ -1,0 +1,134 @@
+# X167-F1 runner brief: guard calibration grid, R1 time cell, pin-vs-branch wall pair
+
+Three run-only threads, Sonnet 5.5 medium, one per job (B, C, D), each on its own machine. Each
+reports to the X167 implementation thread "Implement X167 Deep LTMLE memory fix"
+(cmsg_01SGEzGjUnRawkmyRzYxJfL942XV9u2gAWaYe866EoizkY), once, at finish or failure. Do not change
+code, seeds, scripts, specs, thresholds or tests, and do not rerun a finished cell to change a
+result.
+
+## What each job measures
+
+- **B, calibration** (plan change 10): 18 grid cells, each twice (an RSS twin `-rss` and a traced
+  twin `-traced`), 36 cells. Every cell records, through the probe's sidecar, the joint phase's
+  resident high-water (Linux `VmHWM`, reset at fit start), the traced NumPy peak (traced twins),
+  summed PSS of the process tree and `/dev/shm` growth (the `n_jobs=4` cell), phase walls, and
+  the shape counts (n, S, W, folds, rows, parameters, chunk rows). The X167 thread fits the
+  memory guard's joint-fit term to these records afterwards.
+- **C, R1 time** (plan change 11): one cold fit of the default Deep LTMLE route at R1
+  (n = 100,000, p = 100, learner L1, default network, 10 folds, one job, torch on every core).
+  The X167 thread decides from its wall whether F3 (time) is fixed in the F1 PR (over 4 h on 4
+  cores).
+- **D, pin-vs-branch wall pair**: the default route at n = 10,000 (default network, cold fit plus
+  3 warm repeats) from the pinned tree and from the branch, back to back on one quiet machine.
+  It states F1's time cost.
+
+## Commits
+
+- branch: cleverly-tmle `claude/x167-f1` at the commit named in the coordinator's start message
+  (record `git rev-parse HEAD`).
+- pin (job D only): cleverly-tmle `4b50873d`.
+- scripts: cleverly-beta-plans at the commit named in the start message:
+  `rows/X167/probes/deep_route.py`, `rows/X167/fixes/F1/guard/cells.py`, `guard/run.py`, and the
+  audit harness under `external-review/library-audit-2026-12-06/`.
+
+## Setup (all jobs)
+
+```bash
+nproc --all; lscpu | grep 'Model name'; free -g        # record all three
+mkdir -p /tmp/x167-cal && cd /tmp/x167-cal
+git clone https://github.com/esbraun/cleverly-beta-plans.git plans
+git -C plans checkout <plans commit>
+git clone https://github.com/esbraun/cleverly-tmle.git branch && cd branch
+git fetch origin claude/x167-f1 && git checkout <branch commit>
+git worktree add ../pin 4b50873d                       # job D only
+cd /tmp/x167-cal
+uv venv venv --python 3.13
+uv pip install --python venv/bin/python -e "branch[dev,study]" psutil
+uv pip install --python venv/bin/python torch --index-url https://download.pytorch.org/whl/cpu
+source venv/bin/activate
+G=/tmp/x167-cal/plans/rows/X167/fixes/F1/guard
+```
+
+Do NOT set `OMP_NUM_THREADS`, `MKL_NUM_THREADS` or `OPENBLAS_NUM_THREADS` for these jobs (unset
+them if the environment sets them): the cells measure torch at its own thread defaults, as a user
+runs it. The specs leave the harness's BLAS limit off for the same reason.
+
+Check the tree once per tree you use; each must print a path inside its own tree, else stop and
+report:
+
+```bash
+PYTHONPATH=/tmp/x167-cal/branch/src python -c "import cleverly, torch; print(cleverly.__file__, torch.__version__)"
+PYTHONPATH=/tmp/x167-cal/pin/src python -c "import cleverly; print(cleverly.__file__)"   # job D only
+```
+
+Smoke (every job, about 30 s): `python $G/cells.py smoke /tmp/x167-cal/smoke && PYTHONPATH=/tmp/x167-cal/branch/src python $G/run.py /tmp/x167-cal/smoke`.
+Both cells must print `completed`. Then `cat /tmp/x167-cal/smoke/*-rss/sidecar.jsonl`: it must
+show `"hwm_reset": true`. If either check fails, stop and report the output.
+
+## Job B: calibration (36 cells, one at a time)
+
+```bash
+python $G/cells.py calibration /tmp/x167-cal/out
+cd /tmp/x167-cal && nohup env PYTHONPATH=/tmp/x167-cal/branch/src python $G/run.py /tmp/x167-cal/out > /tmp/x167-cal/run-b.log 2>&1 &
+```
+
+Expected: about 2 to 4 h in all (tiny-network cells under a minute each; the default-network
+cells at 30,000 are the longest, traced twins about twice the RSS twin). Nothing else may run on
+the machine during the job (RSS readings). One cell at a time is part of the design: never start
+a second `run.py`.
+
+## Job C: R1 time cell
+
+```bash
+python $G/cells.py time-r1 /tmp/x167-cal/out
+cd /tmp/x167-cal && nohup env PYTHONPATH=/tmp/x167-cal/branch/src python $G/run.py /tmp/x167-cal/out > /tmp/x167-cal/run-c.log 2>&1 &
+```
+
+Expected 3 to 4.5 h (wall budget 6 h). When it finishes, read the cold wall (`record.json`
+`fits[0].wall`, or the `wall` of the cold record). If it is within 15% of 1 h (51 to 69 min) or of
+4 h (204 to 276 min), also run `python $G/cells.py time-r1-repeat /tmp/x167-cal/out` and the same
+`run.py` line (two more runs, one after the other, same machine). Otherwise stop after one run.
+Nothing else may run on the machine.
+
+## Job D: pin-vs-branch pair (same machine, back to back)
+
+```bash
+python $G/cells.py pair10k /tmp/x167-cal/out-pin
+python $G/cells.py pair10k /tmp/x167-cal/out-branch
+cd /tmp/x167-cal
+nohup sh -c 'PYTHONPATH=/tmp/x167-cal/pin/src python '$G'/run.py /tmp/x167-cal/out-pin; \
+             PYTHONPATH=/tmp/x167-cal/branch/src python '$G'/run.py /tmp/x167-cal/out-branch' \
+  > /tmp/x167-cal/run-d.log 2>&1 &
+```
+
+Expected about 1 to 1.5 h per tree. Nothing else may run on the machine.
+
+## Polling, restart and checkpoints (all jobs)
+
+Keep the session active for the whole run: after starting the job with `nohup ... &`, poll in the
+FOREGROUND (`sleep 300; tail -n 5 /tmp/x167-cal/run-*.log`) until `run.py` has exited (`pgrep -f
+guard/run.py` prints nothing). Never end the turn mid-run. The checkpoint is a finished cell
+directory: after a machine restart, redo the setup if `/tmp/x167-cal` is gone (then the cells
+restart), else rerun the same `run.py` command. `run.py` skips finished cells and reruns an
+interrupted cell from scratch (it deletes the stale sidecar first). A cell that ends `rejected`,
+`failed`, `oom` or `timeout` is a result, not something to rerun: record it.
+
+Push checkpoints during the run: after every few finished cells (B) or each finished cell (C, D),
+copy the finished cell directories (all small JSON files) into
+`plans/rows/X167/fixes/F1/guard/results/<job>/` and push to the job's plans branch:
+B `claude/x167-cal-results`, C `claude/x167-time-results`, D `claude/x167-pair-results`
+(D: `results/D/pin/` and `results/D/branch/`). Push the run log with them.
+
+## Results
+
+When the job ends, add `results/<job>/README.md`: machine, `nproc`, CPU model, memory, the
+commits, the start and end times, and one line per cell (status, `peak_rss`, the walls `run.py`
+printed). Commit the cell directories, the log and the README to the job's branch and open a
+results PR into cleverly-beta-plans main. Report to the X167 thread once: the PR link, the cell
+statuses, and for C the cold wall in minutes (and the repeats if run), for D the cold and warm
+walls of each tree. Do not interpret them.
+
+## Scratch
+
+Scratch: /tmp/x167-cal (thread container only). Delete it at job end, after the results PR is
+pushed.
