@@ -169,3 +169,90 @@ explain why the twin covers better. The margin in C absorbs the rest.
 3. Commit, then pin `RUN` in a commit that touches only that line.
 
 The library needs no change: A3 is `CLUSTER_ARM_ALLOWANCE = 4.0` with `CLUSTER_ARM_TRANSFER = False`.
+
+## Confirming review (Opus)
+
+Reviewed at plans `1a9ae63b4` (diff `442f14a8c..1a9ae63b4` under `d6/`) and cleverly-tmle
+`f07a51ada9` (diff `606979f13b..f07a51ada9`, the A3 TODO comment and the A3 library witness). I
+re-ran `pytest test_d6_select.py` (15 passed) and `tests/unit/test_arm_leverage.py` (47 passed).
+
+**Verdict: ready to launch.**
+
+### The findings
+
+- **A, applied.** `stratum_rules` gates rule 1 on the per-cell c_fac < F bands only, in their own
+  Holm family, and rule 2 on one pooled c_fac < F band per group. `outside` collects every full
+  rule 1'-2' rejection except a c_fac < F band of rule 1, and an arm fails on any of them that A0
+  does not show on the same key. The keys are stable across A0-A3: merging depends only on n,
+  which A1-A3 do not change. For A1-A3 the guard is vacuous, as intended. Their coverage p-values
+  only rise, Holm is monotone in the p-values, and the SE-ratio p rises with a common widening,
+  because the bootstrap is shared across arms. The OC confirms that the guard never fires for
+  A1-A3. The two required tests exist and are sound: A3 passes and is selected beside 30000 fits at
+  0.944, and T fails on the guard alone.
+- **B, applied.** A3 = (4, no transfer, no label) is in `ARMS` after A2, in `verdict`, in the
+  declaration with its provenance (the D5 grid top, relevant because of the disclosed b = 4), and in
+  the library's TODO. It has a real-fit width witness (A3 > A2), allow_A3 = 4, and a library
+  test at 4.0 against `apply_leverage`. The mutation test now steps A2 -> A3 -> T.
+- **C, applied.** `TWIN_MARGIN = POOL_NULL - TAU = 0.015`, p = Phi((d + delta) / se), and the
+  se = 0 branch compares against -delta. The margin test includes the delta = 0 mutation.
+- **D, applied.** Both OC forecasts are recorded under the amended rules, with honest caveats, and
+  the stale 0.83 is marked superseded.
+- **F, applied.** A0 is the null arm, A1 is the theory arm and the weaker quantile-free df
+  reading (Q7), and T is "measured, not expected selectable". One leftover, "the four arms" in
+  the `d6cells.py` docstring, is fixed in this commit.
+
+### Deviation 1: the "small" pooled stratum band
+
+The reading is right. Under D5's merge rule, a pooled band under 400 is "unresolved", which fails
+every arm. The review's "one pooled band per group" cannot have meant that.
+
+It does leave a gap. The ATT group's stratum is iid_equal100's ATT fits with c_fac < F, about 107
+fits. No rule tests it:
+
+- its per-cell band is under 200, so rule 1 does not test it;
+- its pooled band is under 400, so rule 2 does not test it;
+- rule 3's 34 pairs are ate, ey1 and ey0 only.
+
+So an arm can be selected while clustered ATT in the stratum undercovers. This gap is a limit of
+the claim, not a selection fault:
+
+- A1-A3 only widen A0's fits, so the selected arm cannot do worse there than D5's accepted rule.
+  The guard holds D5's merged ATT bands, which contain these fits.
+- About 107 fits give no power: the CP99 lower end at a point of 0.95 is about 0.88.
+- Raising iid_equal100's R to about 15000 would reach 400 fits, but a true 0.95 would then fail
+  the 0.92 CP99 bar about half the time (0.53 at 400 fits). That would make the run worse, not better.
+
+The right handling is to scope the claim. D6 makes no claim about the clustered ATT stratum, and
+the result reports its per-arm coverage and states the limit. The declaration now says so (rule
+2, "Scope of the claim"). It is not blocking.
+
+### Deviation 2: the shrinkage
+
+This is acceptable as a sensitivity bound, and the declaration states its bias.
+
+- **The moment estimate.** It is n-weighted, so the large strata dominate it: ATT30 at about 1100
+  each, L0.02 at about 1100, L0.03 at about 400. Those strata sit close to their family-bin means,
+  so tau^2 = 0 is unsurprising. Full pooling onto a family mean that L0.02 and L0.03 dominate is
+  then an extreme assumption: the c_fac-driven shortfall becomes identical across laws at the same
+  c_fac bin. That is the hypothesis D6 tests, so the shrunk run is a fair worst case for it. It is
+  not an estimate.
+- **The emulation.** The emulation rescales each stratum's errors about the truth by one factor,
+  so that A0 covers at the shrunk rate. psi moves with the estimates, so the SE ratio and the
+  nesting of the arms stay coherent. The twins are not shrunk. That inflates the twin rejections
+  in small strata (L0.04/EY1, L0.07/ATE). The declaration's caveat says this correctly.
+
+### Is it worth launching?
+
+Yes. P(rule 6') is 0.12 under the plug-in and 0.48 under the shrunk forecast. Each is biased in a
+known direction: noise taken as truth in the first, full pooling against unmoved twins in the
+second. When an arm is selected, it is A2 or A3, with P(select) between 0.52 and 0.88. A rule 6'
+outcome is itself informative, because it files per-arm readings at 4-5 times D5's stratum
+precision. About 8 CPU-h (11.5 budgeted) is cheap for a single, pre-declared attempt. The design
+is sound, so the remaining uncertainty is the scientific question itself.
+
+### Nits fixed here
+
+- `d6cells.py` docstring: "four arms" now reads "five arms".
+- `declaration.md` rule 2: the ATT scope sentence above.
+
+Neither changes behaviour. `RUN` is pinned in the next commit to the commit holding this review.

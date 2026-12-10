@@ -11,7 +11,7 @@ and fit settings (`C=1` learners, cross-fitted, n = 2000), so truths and seeds k
 names. Only R and the seed stream differ. R is sized by supported fits in the c_fac < F stratum
 (precheck-output.txt, "Sizing").
 
-The arms (`ARMS`): each fit is fitted once at the library's defaults, and the four arms are formed
+The arms (`ARMS`): each fit is fitted once at the library's defaults, and the five arms are formed
 from that fit by the library's own `with_arm_leverage` under the arm's constants (d6.py):
 
 - A0, the D5 rule: no clustered term. It is the null arm: it may pass ("did not replicate").

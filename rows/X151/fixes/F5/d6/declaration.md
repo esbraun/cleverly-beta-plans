@@ -130,6 +130,11 @@ report-only.
    is expected to hold about 107 stratum fits. Under D5's merge rule such a band is "unresolved"
    and would fail every arm, so the review's "one pooled band per group" is read as one tested
    band per group that reaches D5's pooling minimum.
+   **Scope of the claim (confirming review).** The clustered ATT stratum (iid_equal100's ATT fits
+   with c_fac < F) is therefore tested by no rule: its per-cell band is under 200 fits, its pooled
+   band is under 400, and rule 3 has no ATT pair. A selected A1-A3 widens these fits, so they are
+   covered no worse than under D5's rule, but D6 makes no claim that the arm fixes them. The result
+   reports their coverage per arm and states this limit.
    **Guard.** An arm fails if D5's full rules 1'-2' reject anywhere outside the c_fac < F bands of
    rule 1 where A0 does not also reject. A rejection is matched by rule, cell and estimand or
    group, band and test. A1-A3 only widen the same fits, so the guard binds on T's change of
