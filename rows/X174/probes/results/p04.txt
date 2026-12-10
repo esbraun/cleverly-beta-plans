@@ -1,0 +1,19 @@
+  regimen  time  n_followed  share_assigned_1  max_weight  effective_n  share_truncated  share_at_risk_below_bound   epsilon  converged
+0  always     1         879               1.0    5.045191   827.449835              0.0                        0.0  0.001568       True
+1  always     2         601               1.0   14.331103   516.764850              0.0                        0.0 -0.025520       True
+2   never     1         863               0.0    5.613005   818.554778              0.0                        0.0  0.003249       True
+3   never     2         428               0.0   37.155433   322.721835              0.0                        0.0 -0.007946       True
+censoring coding: C1 values {1.0: 1742, 0.0: 258}
+hand always node 1: followers present at node = 1037
+hand always node 2: followers present at node = 641
+hand never node 1: followers present at node = 963
+hand never node 2: followers present at node = 466
+  regimen cause horizon  time component    kind         score  relative_score  converged  passed  n_iter failure
+0  always  None    None     1      None  solver  6.283507e-14    6.301322e-14       True    True       2    None
+1  always  None    None     2      None  solver  0.000000e+00    0.000000e+00       True    True       1    None
+2   never  None    None     1      None  solver  8.119838e-15    8.118777e-15       True    True       1    None
+3   never  None    None     2      None  solver  4.089067e-13    3.988309e-13       True    True       2    None
+hand always node 1: followers uncensored through node = 879
+hand always node 2: followers uncensored through node = 601
+hand never node 1: followers uncensored through node = 863
+hand never node 2: followers uncensored through node = 428
