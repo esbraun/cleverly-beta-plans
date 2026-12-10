@@ -1,8 +1,10 @@
 # X151-F5 regeneration inventory (at the F5 code)
 
-The committed studies that the F5 code moves, at cleverly-tmle `bdabb4ad94` on
-`claude/project-thread-rnoq4v` (base `a8e33bfe`). The previous revision of this file read
-`322e318523`; the commits since then add the marginal sensitivity bounds (`5e2248df60`) and the
+The committed studies that the F5 code moves, at cleverly-tmle `4081fe7676` on
+`claude/project-thread-rnoq4v` (base `a8e33bfe`). `4081fe7676` reapplies the leverage record on a
+linearized replicate restamp, stops a MOVER contrast of corrected means from taking the multiplier
+twice, and names the multiplier in the influence plot; it moves no row below beyond what is
+already counted. An earlier revision of this file read `322e318523`; the commits since then add the marginal sensitivity bounds (`5e2248df60`) and the
 targeted missingness tilt (`a2d585bb04`) to what moves, keep a sparse refit's value in the
 jackknife and the replicate refit (`50ea159045`), and change tests and documentation only. The starting point is `probes/out/r51_regen.txt`,
 which classified studies at `a8e33bfe` by estimand names in `replicates.parquet` alone. This file
@@ -86,6 +88,17 @@ Notes on some kept rows:
 - `ctmle_oat_per_arm_*` and `drtmle_oat_per_arm*`: the three-arm law's arm 2 has an in-sample count
   of about 45 at n = 1,500. That is under the in-sample floor of 60, so those in-sample cells take
   `sparse_arm_plugin`.
+  **Blocker for the three `ctmle_oat_per_arm_parametric*` runners.** Their `fit_cleverly` raises
+  `DataError` on any status other than `influence_curve`, and each manifest declares that an
+  admitted fit whose estimate has another status is a failed replicate. Under F5 every in-sample
+  three-arm replicate would fail on arm 2. Admitting `sparse_arm_plugin` is a change to a declared
+  rule, so it was not made here; it needs a decision before these studies regenerate. The
+  recommendation is to admit it: `stack_failure_plugin` is withheld and takes precedence, so
+  `sparse_arm_plugin` implies the stack succeeded. Until then three tests of
+  `test_ctmle_oat_per_arm_parametric_extensions_study_design.py` fail
+  (`test_the_primary_phase_fits_the_names_it_transcribes`,
+  `test_a_replicate_reads_every_cell_of_its_group`,
+  `test_the_generated_design_verdict_reads_both_contrasts_of_both_arms`).
 - `band_t_reference`, `band_t_reference_held_out`, `default_bands`, `refuter_calibration_band`: the
   band critical value now uses SE/sqrt(m), and the half-widths take m once.
 
