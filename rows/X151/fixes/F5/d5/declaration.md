@@ -41,9 +41,21 @@ Only these, as [../d4/review-rule6.md](../d4/review-rule6.md) Q3 item 7 lists th
    rows plus the treated block at w(1 − g)/g. **c_lab** for the ATT and the ATC is this pooled
    count, and the df cap reads it (max(c_lab − 1, 1)), as before. **c_fac** stays on the
    reweighted block alone, vs_att (vs_cl of that block on a clustered fit), the count on which D4's
-   rules 1' and 2' passed. The ATE, EY1, EY0 and the contrasts are unchanged. Routing reads
-   t_c_fac, so the routed set is unchanged.
-2. **Clustered ATT: the label reads the row pooled count.** The review's item 1 says "c_lab on
+   rules 1' and 2' passed. The ATE, EY1, EY0 and the contrasts are unchanged.
+2. **Routing reads both counts** (plan 6b.5 Routing, rev 5.3). A reading is routed only when the
+   first percentile of t_c_fac and that of t_c_lab are both at least 400; the bar is D4's. D4
+   routed on t_c_fac alone, which is the control-only count for the ATT, so the ATT readings whose
+   label and df cap the pooled count changes most would have been routed and never read by rules
+   1' and 2'. On the smoke stream's routing draws (300 a cell) the change gates the ATT of S0.01_2,
+   S0.02_2 and S0.02_3 (p1 t_c_fac / t_c_lab 1101 / 50.2, 870 / 120.3, 517 / 278.4) and leaves
+   S0.03_3's routed (474 / 450): 17 of 173 readings routed, against 20 under D4's routing. The
+   gated readings join the cross-fitted ATT group's c_lab bands. Like D4's routing, it is computed
+   from draws alone, before any fit. It reads the minimum of the two first percentiles, not the
+   first percentile of the per-fit minimum; on the smoke routing draws the two readings route the
+   same set. `test_routing_reads_label_and_factor`,
+   `test_selection_routing_check_reads_label` and `test_routing_on_draws_gates_rare_treatment_att`
+   check it; routing on t_c_fac alone (D4's rule) fails all three.
+3. **Clustered ATT: the label reads the row pooled count.** The review's item 1 says "c_lab on
    clustered fits to its cluster-sum analogue". D5 does not do that: on every estimand the label
    and the df cap read the row count under the `lead` rule (plan 6b.3, "Label on the row count";
    "Reference df ... stays on the row count"), and D4's clustered ATT c_lab was the row vs_att. The
@@ -53,9 +65,9 @@ Only these, as [../d4/review-rule6.md](../d4/review-rule6.md) Q3 item 7 lists th
    it would withhold support from about half of a well-supported clustered control at F = 20
    (share 0.4965), which the twin test, not the label, is declared to read (6b.3). This is a
    deviation from the review's wording, flagged for the pre-run design review.
-3. **New stored fields**: `vs_attpool` and `vscl_attpool` (the pooled row and cluster-sum counts of
+4. **New stored fields**: `vs_attpool` and `vscl_attpool` (the pooled row and cluster-sum counts of
    the ATT or ATC weight), and `t_vs_attpool`, `t_vscl_attpool` on the true bounded g.
-4. **Witness and mutation tests** (`test_d5_select.py`): `test_att_label_pooled_witness` (n_t = 100
+5. **Witness and mutation tests** (`test_d5_select.py`): `test_att_label_pooled_witness` (n_t = 100
    flat treated rows, control h = 4.0 on 5 rows and 0.2 on 95: vs_att 5.5 < F = 20 ≤ 24.5 pooled,
    so the label is withheld, and the control-block reading labels it);
    `test_att_label_dominant_row_still_fires` (n_t = 3, one control row at 9.0 and 97 at 0.05: the
@@ -63,7 +75,7 @@ Only these, as [../d4/review-rule6.md](../d4/review-rule6.md) Q3 item 7 lists th
    (one replicate's c_lab and cap read vs_attpool, c_fac reads vs_att);
    `test_att_pooled_weighted_clustered_and_other_estimands`. Setting the label back to the control
    block (`c_lab = c_row` in `d5laws.label_factor`) fails three of them, the witness included.
-5. **The seed streams**: `x151-f5-d5` for the run, `x151-f5-d5-smoke` for the smoke,
+6. **The seed streams**: `x151-f5-d5` for the run, `x151-f5-d5-smoke` for the smoke,
    `x151-f5-d5-select` for the selection's resamples, and `x151-f5-d5-oc` for the precheck below.
    Their crc32 entropies differ from every D3 and D4 stream (`x151-f5-d5` is 4049971665).
 
@@ -113,7 +125,11 @@ outcome, no interval, no coverage. It was not used to choose b, F or the count.
   above every F of the grid, but they move from [4F, ∞) toward [2F, 4F) and their df cap falls. In
   the other ATT cells the pooled count is 1.1-4.2 times the control-only one, so their df cap
   rises. The review's statement that the ATT intervals "stay exactly as validated in D4" therefore
-  holds for the factor and not for the df cap; the unchanged rules read the result.
+  holds for the factor and not for the df cap. Routing reads the label count too (item 2), so these
+  readings are gated where their label count is under 400 and rules 1' and 2' read them in the
+  cross-fitted ATT group's c_lab bands; on the smoke routing draws that is S0.01_2, S0.02_2 and
+  S0.02_3. A rare-treatment ATT reading whose p1 label count is at least 400 stays routed and is
+  read by rule 5 only, as every routed reading is; its df cap is then at least t(399).
 
 ## Question
 
@@ -207,11 +223,13 @@ The multiplier on the variance is 1 + (2 + b)/max(c_fac, 1.01); the df cap is ma
 A fit is supported at F when it is unerrored and c_lab ≥ F. Coverage at b: the truth inside
 [lo_b, hi_b]; a missing interval is not covered.
 
-**Routing.** A cross-fitted reading is routed when the first percentile of its t_c_fac (the
-declared factor count on the true bounded g) is at least 400. `d5.py routing` computes it from the
-draws alone (no fit, no outcome) on the `x151-f5-d5` seeds before phase A and writes
-`routing.json`. The clustered controls are always gated; the in-sample and report-only cells are
-never routed. `d5_select.py` recomputes p1 of t_c_fac from the units and refuses on any difference.
+**Routing.** A cross-fitted reading is routed when the first percentiles of its t_c_fac and its
+t_c_lab (the declared factor and label counts on the true bounded g) are both at least 400:
+min(p1 t_c_fac, p1 t_c_lab) ≥ 400. They differ only for the ATT and the ATC ("What changed from
+D4", item 2). `d5.py routing` computes them from the draws alone (no fit, no outcome) on the
+`x151-f5-d5` seeds before phase A and writes `routing.json`. The clustered controls are always
+gated; the in-sample and report-only cells are never routed. `d5_select.py` recomputes both
+percentiles from the units and refuses on any difference.
 
 **Groups.** Cross-fitted contrasts, cross-fitted arm means, cross-fitted ATT (clustered fits pooled
 into their group on c_lab), and one in-sample group with every in-sample reading gated.

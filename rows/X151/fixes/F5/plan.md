@@ -3,8 +3,10 @@
 Rev 5.3 addendum, 2026-12-10, after D4 returned rule 6' (`d4/review-rule6.md`, action 3), written
 before any draw of the `x151-f5-d5` stream: the ATT and ATC label count and df cap read the count
 of the contrast column pooled over both arms ("The ATT and ATC label count" in 6b.3, and 6b.7
-item 3). The factor, every threshold and the (b, F) grid are unchanged. `d5/declaration.md` gives
-the precheck.
+item 3). Routing (6b.5) reads the smaller of the first percentiles of the factor and label counts,
+so the ATT readings whose label and df cap the pooled count moves are gated and read by rules 1'
+and 2' (on the smoke stream, the ATT of S0.01_2, S0.02_2 and S0.02_3). The factor, every threshold,
+the routing bar of 400 and the (b, F) grid are unchanged. `d5/declaration.md` gives the precheck.
 
 Pre-launch amendments of rev 5.2, 2026-12-09, from `plan-review-1.md` "Design review of d4", made
 before any draw of the fresh run's stream: rule 3' (a) reads the law average of the control share
@@ -983,8 +985,9 @@ rule 3' (a) failed on it at F = 20 for the ATT only (`d4/review-rule6.md`, Q1).
 - **Label and df cap** read vs_attpool. It is not a free pass: it tends to vs_att when one control
   row dominates S_c and Q_c relative to n_t, so a degenerate ATT is still labelled. Unweighted, it
   is at least vs_att exactly when n_t + 2 S_c ≥ vs_att. That is not guaranteed, so the review's "it
-  is ≥ the control-block count" holds in practice, not always: the d5 precheck found no fit below
-  it.
+  is ≥ the control-block count" holds in practice, not always. On the d5 precheck stream no fit
+  falls below it; on the d5 smoke stream 14 of 228 ATT fits do, in the rare-treatment cells
+  S0.01_2, S0.02_2 and S0.02_3, where the pooled count falls toward n_t.
 - **Factor** stays on vs_att (vs_cl of the control block when clustered), the count on which D4's
   rules 1' and 2' passed. Moving it to the pooled count shortens intervals and is a separate study.
 - **Clustered.** The label and df cap read the row pooled count, as every label does under the
@@ -1108,6 +1111,13 @@ gated ones (`out/r51_oc.txt`). The 23 routed readings are:
 - the EY1 of SATT0.01_3, SATT0.02_2, SATT0.02_3 and SATT0.03_3.
 
 Every L-id EY0 is now gated. Rev 5's Kish rule routed it (review finding 1 (a)).
+
+Rev 5.3: the factor and label counts now differ on the ATT and the ATC, so a reading is routed only
+when the first percentile of each is at least 400 (min(p1 t_c_fac, p1 t_c_lab) ≥ 400; the bar is
+unchanged). On the d5 smoke stream's routing draws this gates the ATT of S0.01_2, S0.02_2 and
+S0.02_3 (p1 of the pooled count 50, 120 and 278), whose df cap the pooled count lowers; the ATT of
+S0.03_3 stays routed (p1 474 and 450). The run stream's `routing.json`, under `d5/result/units/`, is the routed
+set.
 
 **Groups for rule 2':** cross-fitted contrasts, cross-fitted arm means and cross-fitted ATT, with
 the clustered fits pooled into their group on c_lab bands; plus one in-sample group (every

@@ -221,7 +221,7 @@ git -C $CTMLE worktree remove --force $LIB; rm -rf $S
 ## For the row thread (not the runner)
 
 - **Settled before launch.** `RUN=` above is unset. The pre-run design review reads the declaration
-  (in particular "What changed from D4", item 2, the clustered ATT label, and the precheck), makes
+  (in particular "What changed from D4", item 3, the clustered ATT label, and the precheck), makes
   any amendment under `d5/` and commits it; the row thread then sets `RUN=` to that commit's full
   hash in a following commit that changes only this file. Any later change under `d5/` needs a new
   `RUN` pin before any shard starts. Never commit `d5/__pycache__`.
