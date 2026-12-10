@@ -750,3 +750,21 @@ this. Whether an unbudgeted per-candidate cache of assess answers is accepted is
 Eric (card from the X160 thread); if it is not, the change goes in the composer (file those
 answers evictable, or under a budget), not in these rows. These rows were written after pass 2
 was seen; the pass 2 FAIL stays recorded as it is.
+
+## Pass 3 verdict (2026-12-10, plans #1551)
+
+All four cells pass every Rev 4 line (n = 100,000, design 0.285 GB):
+
+| cell | builds (limit) | overhead s (limit) | M1 GB (limit) | R_end GB (limit) | cache per candidate (limit) |
+|---|---|---|---|---|---|
+| rank20-validate | 60 (60) | 21.6 (91.6) | 0.334 (0.436) | -0.056 (0.051) | 33 KB (0.8 MB) |
+| rank20-assess | 160 (160) | 23.7 (80.8) | 0.337 (0.523) | 0.034 (0.132) | 4.09 MB (4.8 MB) |
+| rank100-validate | 300 (300) | 30.9 (479.3) | 0.393 (0.433) | -0.076 (0.053) | 33 KB (0.8 MB) |
+| rank100-assess | 800 (800) | 61.3 (462.0) | 0.696 (0.844) | 0.336 (0.459) | 4.09 MB (4.8 MB) |
+
+`cache_fits = 0` and `cache_designs = 0` in every cell. M3 (slope in m): validate 0.059 GB
+(limit 0.103), assess 0.358 GB (limit 0.427). Standalone fresh-cache walls 4.19 to 4.29 s per
+candidate. Eric (2026-12-10) kept the unbudgeted per-candidate cache and asked for its cost to be
+documented: cleverly-tmle #1131 states it in the ranking guide (about 4.1 MB per candidate after
+`assess()` at n = 100,000, 0.41 GB at 100 candidates; the per-candidate `max_bytes` budget drops
+recomputable answers without changing a result). Fix row 1i is removed and X160 closes.
