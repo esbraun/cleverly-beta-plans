@@ -1,6 +1,7 @@
 # X167-F1 fix plan: a Deep LTMLE fit stores each token at its own width, builds padded chunks on demand, and the memory guard sees it
 
-Rev 3.1, 2026-12-10. Rev 2 answered [review 1](review-1.md); rev 3 answered
+Rev 3.2, 2026-12-10 (implementation-phase amendments A1 and A2 at the end; the changes above
+stand except where an amendment says otherwise). Rev 2 answered [review 1](review-1.md); rev 3 answered
 [review 2](review-2.md) (ready after five must-fix items); rev 3.1 answers the delta check
 [review 3](review-3.md) (ready after three must-fix items, no further full review asked). "Review dispositions" at the end maps
 each item to its change. One cleverly-tmle PR. Finding:
@@ -460,3 +461,46 @@ passed):
 | should-fix 5 extrapolation checks | change 10 calibration rule |
 | should-fix 6 wall-time pair at 10k | change 11 |
 | should-fix 7 verbatim pin panel | change 2 exact test |
+
+## Implementation-phase amendments (rev 3.2)
+
+**A1. Per-worker intercept and the joint-path line (change 6; Eric's card, 2026-12-10 19:33Z).**
+Measured on a 4-core cloud runner: a loky worker that imports torch and cleverly and builds one
+`TDTransformerModule` holds about 354 MiB PSS (Python, NumPy, torch shared libraries and
+allocator arenas), so four workers carry about 1.4 GB before any panel data. Eric chose to state
+the intercept separately: the joint-path line is **8 designs and 3 GB above the data, with the
+fixed per-worker torch intercept stated separately** (the acceptance table reports
+`intercept x n_jobs` as its own column). The joint path does not cap its workers.
+
+**A2. Torch CPU kernels are not batch-size invariant; forward chunks are powers of two
+(changes 3, 5 and 8).** Measured on the cloud machine (torch 2.15.0+cpu): predicting 137 held-out
+units of the witness law in chunks of 3, 7, 10, 11, 13, 14, 15, 18, 19, 21, 23, 26, 27, 31, 35,
+38 or 39 rows gives predictions that differ from one chunk of 137 (at 7 rows, up to 7.4e-9 in a
+censoring probability, about one float32 ulp in a logit, on the last row of some chunks); chunks
+of 1, 2, 4, 5, 6, 8, 9, 12, 16, 32, 64 and 100 matched. Review 1 measured invariance only at 64,
+4096 and 12000. The pin has the same sensitivity to `predict_batch_size`. Consequences:
+
+- `_forward_rows` rounds its row count **down to a power of two**. Under the default 64 MiB budget
+  the prediction chunk is `min(predict_batch_size or 4096, forward rows)`; on the canonical laws
+  (n = 2,000) every held-out fold fits one chunk at the pin and on the branch, so their chunks
+  coincide. At large n, when the forward rows fall below 4096, prediction chunks differ from the
+  pin's and predictions may move by about one float32 ulp, the same size as changing
+  `predict_batch_size` at the pin. This is kernel rounding, not a result change, and the
+  implementation review checks the wording.
+- The unit witness (`tests/unit/test_joint_panel_chunks.py`) forces a build chunk of 5 rows and a
+  forward chunk of 4 rows; fold 0 has 156 training and 157 held-out units, so each forced
+  chunking ends on a chunk of one unit. The prediction check compares against the pin's
+  `predict_heads` chunked at the same size, which is the pin's own behaviour at that
+  `predict_batch_size`. The ensemble-mean mutation needs `n_networks=3` (halving two logits is
+  exact, so a two-member mean cannot tell `acc / M` from `acc += h / M`); the witness uses three
+  networks.
+- **Runner A/B (change 8 (b)):** the forced small budget sets the **build** chunk to about 7 to 50
+  rows (n not a multiple of it) and leaves the **forward** chunk a power of two (64 rows, through
+  the same `_chunk_bytes()` value rounding down). The runner reports the maximum absolute
+  difference of every compared quantity whenever a comparison is not exact. Reading rule: the
+  default-budget comparison decides `study moved` (it is what the studies run). A forced-budget
+  non-identity confined to forward-pass rounding (build-only forcing exact, differences at the
+  float32-ulp level) is a kernel batch-size effect; the thread records it and brings it to the
+  implementation review, and it does not by itself make the change result-determining. Any
+  non-identity at the default budget, or in the NumPy part, follows the rule of change 8.
+
