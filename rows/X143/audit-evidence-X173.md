@@ -148,25 +148,29 @@ only to within that interval for J1 and B1; Q3 readouts are context; no code cha
 Context (Q3), not a route since nothing broke:
 
 - (a) interval too narrow: not seen. No nested cell's calibration differs from A0's.
-- (b) between-design movement: not seen. No between-minus-A0 CI excludes 0.
+- (b) between-design movement: not detected. No between-minus-A0 CI excludes 0; their upper
+  bounds are at most 1.0e-4, which bounds a between-design sd of the log ratio at about 0.01.
+  Injection (a) showed power only at sd 0.02, so smaller movement is not ruled out.
 - (c) mean shift: the four cross-fitted cells at n = 1,000 (G4, H1, J1, B1) show a mean log SE
   ratio 0.007 to 0.009 above A0's, with the excess fails on the upper SE-ratio edge (122 to 148
   high against 6 to 9 low). The reported SE runs about 0.8% above the draws' spread relative to
-  the Gaussian anchor in cross-fitted configurations, and the band's upper edge is the nearer one
-  on the log scale (+0.140 against -0.163). G4 against G1 isolates cross-fitting on the same law.
+  the Gaussian anchor in cross-fitted configurations at n = 1,000, and the band's upper edge is the nearer one
+  on the log scale (+0.140 against -0.163). G4 against G1 separates cross-fitting from
+  the outcome type on the same law (tentative: G4 has no nested cell of its own). Bias fails also
+  rose a little in J1 and B1 (145 and 138 against A0's 117).
   This is a small conditional overstatement of the SE, which errs toward wider intervals; the
   plan routes a (c) cause only when a cell breaks, so it goes to the docs as context.
 - G3 (rare outcome) sits 0.003 below A0, with more low-edge fails (21); its rate 0.064 holds.
 
 Q4 (descriptive): the binary dummy process shows no excess at either size (G1 0.069, G2 0.072, mean
 shift +0.0001 and +0.0020). The bounded cross-fitted process's shift halves from n = 1,000 to
-4,000 (H1 +0.0077, H2 +0.0041; rates 0.081 and 0.077).
+4,000, roughly halving (H1 +0.0077, H2 +0.0041; rates 0.081 and 0.077).
 
 Probe p01 (200 runs per law, tmle `828bb2c7`) read G (G1's law) at 22/200 = 0.110 and H (H1's law)
 at 24/200 = 0.120. Their 95% Wilson intervals (0.074 to 0.161, 0.082 to 0.172) sit just above the
 measured 0.069 and 0.081; the chance of a probe count that high at the measured rates is about 2%
 and 3%. #1121 changed only band validation in `_readings.py`, not how a reading is computed, so
-the code does not explain the gap. G and H were the two highest of eight probe laws, picked out
+the code does not explain the gap. G and H were the two highest of the eight probe laws (A to H in `p01_level.py`), picked out
 because they looked high, so an upward selection effect is expected; the study's 3,200 fresh runs
 per cell supersede the probe. Not run: multi-arm designs, the
 identity link with a covariate part, odds ratios, other learners; the docs say so.
