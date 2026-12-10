@@ -143,3 +143,11 @@ calls for a full-count T1 check.
 
 No other study needs regeneration. hazard-time-varying-multinode, which plan PR 3 expected,
 does not move: its bound resolves to exactly 0.01, and its clip stays far below 5%.
+
+## deep-ltmle-stack (added 2026-12-10)
+
+The dry run could not fit it: 5.5 h on one process without finishing one key. It does not need a fit:
+
+- Every arm fits `LTMLE(...)` at n = 2,000 (`PRIMARY_N`) with the default `g_bounds`, so `auto` resolves to exactly 0.01 and estimates are bitwise identical to main. T2 does not apply at this n (as for every n_eff ≤ 3,702 study above). Only T1 (more than 5% of a regimen's followers clipped) could change a status.
+- On the S-c law (`deep_ltmle_crossfit.sample`, 20 draws at n = 2,000), the true cumulative treatment probability among horizon-5 followers has a minimum of 0.047 (never) and 0.087 (always), and a 5th percentile of at least 0.119. T1 would need the fitted network's cumulative probability to be about 12 times too small on 5% of followers. Arm KS declares the true probabilities.
+- Verdict: **unmoved**, by argument. No regeneration.
