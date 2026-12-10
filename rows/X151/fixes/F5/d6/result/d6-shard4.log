@@ -173,3 +173,18 @@
 10:02:56 172/188 L0.1_noid 2750-3000 cpu/rep 0.204s errors 0 violations 0
 10:02:58 173/188 L0.1_noid 3750-4000 cpu/rep 0.207s errors 0 violations 0
 10:03:05 174/188 ct_equal100 1750-2000 cpu/rep 0.127s errors 0 violations 0
+10:03:30 175/188 ct_equal100 2750-3000 cpu/rep 0.132s errors 0 violations 0
+10:03:36 176/188 iid_equal100 750-1000 cpu/rep 0.140s errors 0 violations 0
+10:03:37 177/188 iid_equal100 1750-2000 cpu/rep 0.120s errors 0 violations 0
+10:03:39 178/188 ct_equal100 3750-4000 cpu/rep 0.161s errors 0 violations 0
+10:04:01 179/188 iid_equal100 2750-3000 cpu/rep 0.122s errors 0 violations 0
+10:04:05 180/188 iid_equal100 3750-4000 cpu/rep 0.115s errors 0 violations 0
+10:04:13 181/188 mix6_id 750-1000 cpu/rep 0.146s errors 0 violations 0
+10:04:20 182/188 mix6_id 1750-2000 cpu/rep 0.165s errors 0 violations 0
+10:04:37 183/188 mix6_id 2750-3000 cpu/rep 0.142s errors 0 violations 0
+10:04:41 184/188 mix6_id 3750-4000 cpu/rep 0.143s errors 0 violations 0
+10:05:15 185/188 mix6_noid 750-1000 cpu/rep 0.244s errors 0 violations 0
+10:05:21 186/188 mix6_noid 1750-2000 cpu/rep 0.240s errors 0 violations 0
+10:05:34 187/188 mix6_noid 2750-3000 cpu/rep 0.228s errors 0 violations 0
+10:05:37 188/188 mix6_noid 3750-4000 cpu/rep 0.224s errors 0 violations 0
+10:05:37 shard 4/4 finished
