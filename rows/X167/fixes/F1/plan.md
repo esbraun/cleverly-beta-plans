@@ -304,7 +304,7 @@ recursion phase's line is X137's and X136's.
     "after" block with the joint and recursion phases in separate columns. Pass: the target on
     every check cell's joint phase; the guard's rule on every check cell; the 1M extrapolation
     (one job) at or under 8 GB.
-12. **Time class.** See "Time class" below.
+12. **Time class.** See "Time class" below (decision rule from the R1 cell; X167-F3 filed only if R1 reads over 4 h).
 13. **Docs.** `docs/technical-reference/longitudinal-tmle.md` "Memory" (the guard covers the
     joint fit; generated table), `docs/user-guide/run-time-and-memory.md` "The joint network"
     (memory grows with n x data width, not n x S x widest token; levers `batch_size`,
@@ -331,7 +331,34 @@ suite runs in CI.
 
 ## Time class
 
-To be filled from `rows/X167/scale/default-*` and `ensemble-n2k` (audit phase cells, running).
+The usability class (audit plan "Usability of defaults") is judged on the default route at R1:
+`LTMLE(joint_learner=TDTransformer())` with the default `n_folds=10` and `n_jobs=1`
+(`longitudinal/estimator.py:11459`, `:11474`), the default network and `joint_initial`, on 4
+cores. It cannot be measured before this fix, because R1 runs out of memory at the pin (F1).
+
+Evidence so far (one thread, default network): 20 s at n = 1,500 and 87 s at n = 6,000 with two
+folds, about linear (findings review 1 item 4); the harness cell `default-n2k` (10 folds, p = 100)
+took 439 s end to end on a loaded machine (`rows/X167/scale/default-n2k.record.json`). Ten folds
+train on 0.9 n each against two folds on 0.5 n, nine times the work, so R1 extrapolates to about
+3.6 h of network time on one thread. Torch's intra-op threads on 4 cores shorten that by an
+unmeasured factor, so the provisional class is **slow (1 to 4 h), possibly unusable**.
+`full_path_ensemble` (five networks) is not a default and is judged by the thresholds only; it
+extrapolates to about 15 to 22 h at R1 on one thread. The ensemble cell `ensemble-n2k` was still
+running at plan time; its record is added to `rows/X167/scale/` when it finishes.
+
+Decision rule, applied by the fix thread from change 11's R1 cell (wall time recorded on 4
+cores; the change 8 A/B also records pin against branch wall time per fit):
+- under 4 h: the class (usable or slow) is recorded in the X137 evidence table and the docs
+  (`run-time-and-memory.md` "The joint network" gets the measured R1 time); no finding;
+- over 4 h: the thread files X167-F3 (major, class `time`) with a fix-table entry and fixes it in
+  this PR, as the audit plan allows: the fit states its cost before training (network count =
+  folds x `n_networks`, the epoch bound, and the measured per-epoch rate projected from the
+  first epoch, logged through the library's existing progress channel) and the docs name the
+  cheaper options (`max_epochs`, `patience`, a smaller `d_model`); it is then reported to Eric as
+  information, as the audit plan says.
+- The branch's wall time per fit must not exceed the pin's by more than section 4's overhead
+  line (max(2 min, 0.5 x the R1 learner time)); if the float32 cache (change 4) does not hold
+  that, the thread reports the measured overhead before the PR.
 
 ## Order and handoff
 
