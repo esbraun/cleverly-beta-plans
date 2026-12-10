@@ -1,11 +1,31 @@
 {
- "status": "running",
+ "status": "completed",
  "stages": {
   "import": 1.6872243881225586,
   "data": 5.391655921936035,
-  "build": 0.055620670318603516
+  "build": 0.055620670318603516,
+  "report": 0.01891636848449707
  },
- "fits": [],
+ "fits": [
+  {
+   "stage": "fit0",
+   "cold": true,
+   "wall": 532.9213891029358,
+   "cpu_self": 1440.742202751,
+   "learner_seconds_sum": 0,
+   "learner_seconds_union": 0.0,
+   "calls": 0,
+   "fit_calls": 0,
+   "fit_rows": 0,
+   "fit_seconds": 0,
+   "predict_calls": 0,
+   "predict_rows": 0,
+   "predict_seconds": 0,
+   "predict_proba_calls": 0,
+   "predict_proba_rows": 0,
+   "predict_proba_seconds": 0
+  }
+ ],
  "worker_env": {
   "thread_env": {
    "OMP_NUM_THREADS": null,
@@ -436,5 +456,48 @@
  "frame_bytes": 222331997,
  "design_bytes": 885600000,
  "rss_after_data": 533389312,
- "stage_in_progress": "build"
+ "estimates": [
+  {
+   "estimand": "ey_regimen[always]",
+   "psi": 0.5507581441,
+   "support": "experimental",
+   "support_reason": "No registered study covers this configuration. Nearest row: G02 (canonical-ltmle-crossfit), differing on treatment, options (joint_learner='deep_ltmle').",
+   "support_evidence": "",
+   "std_err": 0.0080557411,
+   "ci_lower": 0.5349232647,
+   "ci_upper": 0.5664908092,
+   "p_value": 0.0,
+   "scale": "level",
+   "interval_scale": "range_logit"
+  },
+  {
+   "estimand": "ey_regimen[never]",
+   "psi": 0.3732600854,
+   "support": "experimental",
+   "support_reason": "No registered study covers this configuration. Nearest row: G02 (canonical-ltmle-crossfit), differing on treatment, options (joint_learner='deep_ltmle').",
+   "support_evidence": "",
+   "std_err": 0.008776657,
+   "ci_lower": 0.356224591,
+   "ci_upper": 0.3906159451,
+   "p_value": 0.0,
+   "scale": "level",
+   "interval_scale": "range_logit"
+  },
+  {
+   "estimand": "ate_regimen[never vs always]",
+   "psi": -0.1774980587,
+   "support": "experimental",
+   "support_reason": "No registered study covers this configuration. Nearest row: G02 (canonical-ltmle-crossfit), differing on treatment, options (joint_learner='deep_ltmle').",
+   "support_evidence": "",
+   "std_err": 0.0119136207,
+   "ci_lower": -0.2006877445,
+   "ci_upper": -0.1540032313,
+   "p_value": 0.0,
+   "scale": "difference",
+   "interval_scale": "mover"
+  }
+ ],
+ "report_start_rss": 2192216064,
+ "failed_stage": null,
+ "stage_in_progress": "report"
 }
