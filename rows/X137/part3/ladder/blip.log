@@ -81,3 +81,6 @@ start harness cand blipc-n300k
 blipc-n300k: completed wall=768.7s learner=65.3s overhead=703.3s peak=6.26GB fits=740 planned=840
 /tmp/x137p3-ladder/cand/blipc-n300k
 start harness cand blipc-p300
+blipc-p300: completed wall=569.2s learner=23.8s overhead=545.4s peak=4.43GB fits=740 planned=840
+/tmp/x137p3-ladder/cand/blipc-p300
+start harness base blipc-p300
