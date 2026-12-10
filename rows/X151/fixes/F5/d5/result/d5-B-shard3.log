@@ -15,3 +15,8 @@
 07:07:22 14/20 SLcal_noid 380-390 cpu/rep 136.921s errors 0
 07:07:28 15/20 SLcal_noid 470-480 cpu/rep 135.892s errors 0
 07:07:29 16/20 SLcal_noid 440-450 cpu/rep 137.286s errors 0
+07:29:58 17/20 SLcal_noid 560-570 cpu/rep 133.404s errors 0
+07:29:59 18/20 SLcal_noid 530-540 cpu/rep 134.094s errors 0
+07:30:03 19/20 SLcal_noid 500-510 cpu/rep 134.815s errors 0
+07:30:08 20/20 SLcal_noid 590-600 cpu/rep 134.263s errors 0
+07:30:08 phase B shard 3/3 finished
