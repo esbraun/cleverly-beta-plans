@@ -2,33 +2,17 @@
 
 ## Current state
 
-- State: plan phase (full audit pass) done 2026-12-09. Coverage complete in
-  [coverage.md](coverage.md) for T10 and C1 to C7; promises in [promises.md](promises.md);
-  scale evidence in [rows/X143/audit-evidence-X173.md](../X143/audit-evidence-X173.md).
-- Findings (in `external-review/library-audit-2026-12-06/findings/`):
-  - X173-F5 blocker (scale): `reassignment` runs out of memory at R0, the default propensity
-    library's pairwise member. Fix-table row 1i. Plan [fixes/F5/plan.md](fixes/F5/plan.md)
-    (option A: skip a default expanding member above a size bound, report the skip).
-  - X173-F1 major (support label): a user `minimum_draws` below 400 licenses an L2 verdict.
-    Fix-table row 9n. Plan [fixes/F1/plan.md](fixes/F1/plan.md).
-  - X173-F2 minor (impossible `EquivalenceBands` accepted; `coverage="ab"` crashes after the
-    refits), X173-F3 nits (wording), X173-F4 minor docs (reassignment verdict needs exactly
-    R = 400, docs say at least 400), X173-F6 minor docs (the one-in-fifteen false-fail rate holds
-    only on Gaussian processes with an outcome model that fits the generated mean).
-  - Findings review 1 (Opus medium) done and remediated: [findings-review-1.md](findings-review-1.md).
-    Findings review 2 (F4, F5, F6 and the F5 plan) done and remediated:
-    [findings-review-2.md](findings-review-2.md).
-- Implementation phase (2026-12-09, same thread): F1 plan reviewed; F1, F2, F3, F4, F5, F6 all
-  fixed on cleverly-tmle `claude/project-thread-js8wuo`, tmle PR #1121 (one natural PR; breaking:
-  `EquivalenceBands.minimum_draws` removed). Opus implementation review: no blocker; major
-  (prose paragraph lengths) and minors remediated. Merges on green CI.
-- Branches: plans and tmle `claude/project-thread-js8wuo`.
-- Open PRs: plans #1517 (this phase), tmle #1121.
-- Running jobs: R1 runner (cells R1-plasmode, R1-sim) started 2026-12-09 18:27Z; reports to this
-  row's thread. R1-reassign needs its own runner after #1121 merges.
+- 2026-12-10: F1 to F6 fixed and merged (tmle #1121, 0af2a366). Plans #1517 (plan phase) and #1528
+  (reassign runner brief, `rows/X143/x173/brief-reassign.md`) merged.
+- R1-plasmode and R1-sim done and registered. R0-reassign and R1-reassign: runner requested from
+  the coordinator; reports to this thread; register in `rows/X143/audit-evidence-X173.md`.
+- F6 level study (does the one-in-fifteen false-fail rate hold for binary and bounded processes):
+  declared in [fixes/F6/plan.md](fixes/F6/plan.md), design review + confirmation review (Opus
+  medium) remediated; six runners per [fixes/F6/runner-brief.md](fixes/F6/runner-brief.md), branches
+  `claude/x173-f6-run-1..6`, report to this thread. Then: merge outputs, run `f6_analyze.py` over all
+  cells, apply plan section 5 decisions, register, tmle docs PR (validation-methods.md).
 - Open decisions: none for Eric.
-- Scratch: `/tmp/audit-X173` (probe logs, harness scale folder `/tmp/audit-X173/scale`); delete
-  at row close.
+- Scratch: `/tmp/audit-X173` (delete at row close); runners' `/tmp/x173-f6-<N>`.
 
 ## Next steps (implementation phase)
 
