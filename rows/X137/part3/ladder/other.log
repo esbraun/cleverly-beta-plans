@@ -1,0 +1,21 @@
+start harness base snmm-n10k
+snmm-n10k: completed wall=3.7s learner=1.1s overhead=2.6s peak=0.56GB fits=200 planned=200
+/tmp/x137p3-ladder/base/snmm-n10k
+start traced base snmm-n10k
+start harness cand snmm-n10k
+snmm-n10k: completed wall=5.9s learner=1.2s overhead=4.7s peak=0.53GB fits=200 planned=200
+/tmp/x137p3-ladder/cand/snmm-n10k
+start traced cand snmm-n10k
+start harness cand snmm-n30k
+snmm-n30k: completed wall=17.1s learner=2.8s overhead=14.3s peak=0.57GB fits=200 planned=200
+/tmp/x137p3-ladder/cand/snmm-n30k
+start traced cand snmm-n30k
+start harness base snmm-n30k
+snmm-n30k: completed wall=12.2s learner=2.8s overhead=9.5s peak=0.75GB fits=200 planned=200
+/tmp/x137p3-ladder/base/snmm-n30k
+start traced base snmm-n30k
+start harness base snmm-n100k
+snmm-n100k: completed wall=39.5s learner=8.0s overhead=31.5s peak=1.78GB fits=200 planned=200
+/tmp/x137p3-ladder/base/snmm-n100k
+start traced base snmm-n100k
+start harness cand snmm-n100k
