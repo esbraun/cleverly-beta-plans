@@ -16,9 +16,10 @@ file takes where the plan leaves a choice ("Readings"). In brief:
 
 - Supported at F: an unerrored fit with c_lab >= F. Coverage of the corrected interval at b: the
   truth inside [lo_b{b}, hi_b{b}] (d5.py); a missing interval is not covered.
-- Routing: routing.json (`d5.py routing`, written before phase A). The selection recomputes the
-  first percentile of t_c_fac per cross-fitted reading from the units and refuses on any
-  difference in the routed set.
+- Routing: routing.json (`d5.py routing`, written before phase A): routed when the first
+  percentiles of t_c_fac and of t_c_lab are both at least 400 (`d5cells.routed`). The selection
+  recomputes both per cross-fitted reading from the units and refuses on any difference in the
+  routed set.
 - Rule 1': per gated cell-estimand, bands [F, 2F), [2F, 4F), [4F, inf), [F, 4F/3) and, if clustered,
   c_fac < F; each band of >= 200 fits gives binom.cdf(x, n, 0.935) and Phi((r - 0.94) / s); Holm
   at 0.01 over all of them.
@@ -59,7 +60,7 @@ BAND_MIN, POOL_MIN, NF_POOL_MIN = 200, 400, 2000
 TAU, RATIO_BAR, POOL_NULL, CP_BAR = 0.935, 0.94, 0.95, 0.92
 CONTROL_SHARE = 0.99
 MULT_MEDIAN, MULT_P90 = 1.02, 1.06
-ROUTE_MIN = 400.0
+ROUTE_MIN = C.ROUTE_MIN
 ERROR_FLAG = 0.005
 B_BOOT = 2000
 Z = float(norm.ppf(0.975))
@@ -269,11 +270,11 @@ def routing(d, key, units_dir):
         R = json.load(fh)
     declared = {tuple(x) for x in R["routed"]}
     xf = d[d.cell.map(lambda c: C.BY_NAME[c]["cross_fit"]) & d.ok]
-    p1 = xf.groupby(["cell", "est"])["t_c_fac"].apply(lambda v: float(np.nanpercentile(v.astype(float), 1)))
-    recomputed = {k for k, v in p1.items()
-                  if v >= ROUTE_MIN and k[0] not in C.CONTROLS_CL and not C.BY_NAME[k[0]]["report_only"]}
+    q1 = lambda v: float(np.nanpercentile(v.astype(float), 1))  # noqa: E731
+    p1 = xf.groupby(["cell", "est"]).agg(fac=("t_c_fac", q1), lab=("t_c_lab", q1))
+    recomputed = {k for k, r in p1.iterrows() if C.routed(k[0], r.fac, r.lab)}
     if recomputed != declared:
-        raise SystemExit(f"routing.json disagrees with the units' t_c_fac: only in routing.json "
+        raise SystemExit(f"routing.json disagrees with the units' t_c_fac and t_c_lab: only in routing.json "
                          f"{sorted(declared - recomputed)}, only in the units {sorted(recomputed - declared)}")
     return declared, R
 
@@ -556,7 +557,8 @@ def rule5(d, routed, b, F):
         s = d[(d.cell == cell) & (d.est == est) & d.ok & (d.c_lab >= F)]
         n, x = len(s), int(s[f"cov{b}"].sum())
         if n:
-            rows.append((cell, est, n, x / n, cp_lo(x, n), float(s["xcov0"].mean()), float(s["t_c_fac"].quantile(0.01))))
+            rows.append((cell, est, n, x / n, cp_lo(x, n), float(s["xcov0"].mean()),
+                         float(min(s["t_c_fac"].quantile(0.01), s["t_c_lab"].quantile(0.01)))))
     return rows
 
 
@@ -699,7 +701,7 @@ def cmd_select(a):
     print("\nRule 5, routed readings (corrected interval at the selection, supported fits; at R = 2000 a CP99 "
           "lower end under 0.92 is a separate finding):")
     for cell, est, n, cov, lo, shipped, p1 in rule5(d, routed, b, F):
-        print(f"  {cell:16s} {est:16s} n {n:5d} cov {cov:.4f} CP {lo:.4f} shipped {shipped:.4f} t_c_fac p1 {p1:7.1f}"
+        print(f"  {cell:16s} {est:16s} n {n:5d} cov {cov:.4f} CP {lo:.4f} shipped {shipped:.4f} min p1 t_c_fac, t_c_lab {p1:7.1f}"
               + ("  ** SEPARATE FINDING" if lo < CP_BAR else ""))
     print("Rule 5, residual families of 6b.4 (at the selection):")
     for cell, est in RESIDUAL:

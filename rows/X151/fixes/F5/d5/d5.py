@@ -74,7 +74,7 @@ SEED_NAME = "x151-f5-d5"
 SMOKE_SEED = "x151-f5-d5-smoke"
 TRUTHS_PATH = os.path.join(HERE, "truths.json")
 PHASES = ("A", "SL", "B")
-ROUTE_MIN = 400.0                     # routed when p1 of the true-g factor count >= 400 (6b.5)
+ROUTE_MIN = C.ROUTE_MIN               # routed when min(p1 t_c_fac, p1 t_c_lab) >= 400 (C.routed)
 PLANS_PATHS = (HERE, D3DIR, os.path.join(L.L3.D2, "d2.py"), os.path.join(L.L3.D2, "cells.py"),
                os.path.join(L.L3.D2, "family.py"), os.path.join(L.L3.D2, "truths.json"),
                os.path.join(L.L3.S1, "_law.py"))
@@ -262,7 +262,8 @@ def one_rep(cell, rep, truths, seed_name):
 
 # ------------------------------------------------------------------------------- routing
 def route_rep(cell, rep, seed_name):
-    """The true-g counts of one replicate, from the draw alone (no fit, no outcome read)."""
+    """{est: (t_c_lab, t_c_fac)} of one replicate: the true-g counts, from the draw alone (no fit, no
+    outcome read)."""
     rng, _ = rep_seeds(cell["name"], rep, seed_name)
     d, _cov, P_true, arms = L.draw(cell, rng)
     A = d["A"].to_numpy().astype(float); w = d["w"].to_numpy().astype(float)
@@ -270,7 +271,7 @@ def route_rep(cell, rep, seed_name):
     cl = d["cl"].to_numpy() if clustered else None
     bounds, bounds_c = L.auto_bounds(w)          # w = 1 unless the law is weighted: n, else the Kish n
     t = L.true_counts(A, w, P_true, arms, cl, bounds, bounds_c)
-    return {est: L.label_factor(est, t, arms, clustered, prefix="t_")[1] for est in cell["estimands"]}
+    return {est: L.label_factor(est, t, arms, clustered, prefix="t_") for est in cell["estimands"]}
 
 
 def route_cell(args):
@@ -292,15 +293,14 @@ def routing(cells, reps, seed_name, jobs):
         with mp.get_context("fork").Pool(jobs) as pool:
             res = pool.map(route_cell, todo)
     out = []
+    p1 = lambda v: float(np.nanpercentile(v, 1)) if np.isfinite(v).any() else np.nan  # noqa: E731
     for name, vals in res:
-        cell = C.BY_NAME[name]
         for est, v in vals.items():
-            v = np.asarray(v, float)
-            p1 = float(np.nanpercentile(v, 1)) if np.isfinite(v).any() else np.nan
-            forced = name in C.CONTROLS_CL
-            routed = bool(p1 >= ROUTE_MIN) and not forced and not cell["report_only"]
-            out.append({"cell": name, "est": est, "n": int(v.size), "p1": p1, "median": float(np.nanmedian(v)),
-                        "routed": routed, "forced_gated": forced})
+            v = np.asarray(v, float)                  # (reps, 2): t_c_lab, t_c_fac
+            p1_lab, p1_fac = p1(v[:, 0]), p1(v[:, 1])
+            out.append({"cell": name, "est": est, "n": int(v.shape[0]), "p1": p1_fac, "p1_lab": p1_lab,
+                        "median": float(np.nanmedian(v[:, 1])), "median_lab": float(np.nanmedian(v[:, 0])),
+                        "routed": C.routed(name, p1_fac, p1_lab), "forced_gated": name in C.CONTROLS_CL})
     return out
 
 
@@ -445,7 +445,8 @@ def main(argv=None):
         cells = select_cells("A", a.cells)
         t0 = time.time()
         res = routing(cells, a.reps, a.seed_name, a.jobs)
-        doc = {"rule": f"routed when p1 of the declared factor count on the true bounded g >= {ROUTE_MIN:g}; "
+        doc = {"rule": f"routed when min(p1 t_c_fac, p1 t_c_lab), the declared factor and label counts on the "
+                       f"true bounded g, >= {ROUTE_MIN:g}; "
                        "clustered controls always gated; in-sample and report-only cells never routed",
                "seed_name": a.seed_name, "meta": meta, "readings": res,
                "routed": sorted([x["cell"], x["est"]] for x in res if x["routed"])}

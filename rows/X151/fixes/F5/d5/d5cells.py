@@ -143,6 +143,21 @@ CONTROL_3B = "iid_equal100_noid"                       # rule 3' (b)
 TWIN_STRATUM = tuple(c["name"] for c in D3CELLS if c["id"] and c["name"] not in CONTROLS_CL)
 assert len(TWIN_STRATUM) == 12, TWIN_STRATUM
 
+# Routing (plan 6b.4, 6b.5; declaration "The rules", Routing). A cross-fitted reading is routed when
+# both the first percentile of its factor count and that of its label count, on the true bounded g,
+# are at least ROUTE_MIN: the factor count bounds the multiplier, the label count the df cap. On
+# the ATT and the ATC the label reads the pooled count (D5), which can fall far below the factor
+# count where treatment is rare; routing on the factor alone would leave the df cap D5 changes
+# unread by rules 1' and 2' (design review F-1).
+ROUTE_MIN = 400.0
+
+
+def routed(name, p1_fac, p1_lab):
+    """True when the cross-fitted reading of cell `name` is routed: min(p1 t_c_fac, p1 t_c_lab) >=
+    ROUTE_MIN, never for a clustered control or a report-only cell. A NaN count never routes."""
+    cell = BY_NAME[name]
+    return bool(p1_fac >= ROUTE_MIN and p1_lab >= ROUTE_MIN) and name not in CONTROLS_CL and not cell["report_only"]
+
 
 if __name__ == "__main__":
     tot = 0.0

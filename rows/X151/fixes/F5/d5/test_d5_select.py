@@ -222,7 +222,7 @@ def _frame(cell, est, c_lab, cov, rng, *, clustered=False, c_fac=None, se=1.0):
     d = {"cell": cell, "rep": np.arange(n), "est": est, "truth": 0.0, "psi": psi, "lo": lo, "hi": hi, "err": "",
          "clustered": int(clustered), "c_lab": np.asarray(c_lab, float),
          "c_fac": np.asarray(c_lab if c_fac is None else c_fac, float), "t_c_fac": 50.0,
-         "const_cl": 0.0 if clustered else np.nan, "df_c": np.inf}
+         "t_c_lab": 50.0, "const_cl": 0.0 if clustered else np.nan, "df_c": np.inf}
     for b in C.BS:
         d[f"lo_b{b}"], d[f"hi_b{b}"] = lo, hi
     return pd.DataFrame(d)
@@ -428,3 +428,49 @@ def test_emulate_keeps_shape_and_caps_df(unclustered_fit, est, scale):
         comps = tuple(d5._with_df(dataclasses.replace(c, curve_t_reference=True), 9.0) for c in e.components)
         z = interval_reference(dataclasses.replace(e, components=comps))
         assert (z.lower, z.upper) == pytest.approx(tuple(map(float, e.ci)), rel=1e-4)
+
+
+# ------------------------------------------------------------------------------- routing (review F-1)
+def _factor_only(name, p1_fac, p1_lab):
+    """Mutation: D5's first routing, on the factor count alone."""
+    return bool(p1_fac >= C.ROUTE_MIN) and name not in C.CONTROLS_CL and not C.BY_NAME[name]["report_only"]
+
+
+def test_routing_reads_label_and_factor():
+    # witness: the smoke's S0.01_2 ATT, p1 t_c_fac 1101 and p1 pooled t_c_lab 50.2, is gated
+    assert not C.routed("S0.01_2", 1101.0, 50.2)
+    assert _factor_only("S0.01_2", 1101.0, 50.2)            # the mutation routes it
+    assert C.routed("S0.01_2", 1101.0, 450.0)
+    assert not C.routed("S0.01_2", 399.9, 1101.0)
+    assert not C.routed("S0.01_2", float("nan"), 1101.0) and not C.routed("S0.01_2", 1101.0, float("nan"))
+    assert not C.routed("iid_equal100", 1e4, 1e4)            # the clustered controls: always gated
+    assert not C.routed("W_cf", 1e4, 1e4)                    # report-only: never routed
+
+
+def test_selection_routing_check_reads_label(tmp_path):
+    rng = np.random.default_rng(5)
+    f = _frame("S0.01_2", "att", np.full(300, 900.0), np.ones(300, bool), rng)
+    f["t_c_fac"], f["t_c_lab"] = 1100.0, 60.0
+    d = S.prepare(f)
+    key = "k"
+    os.makedirs(tmp_path / key)
+
+    def write(routed):
+        with open(tmp_path / key / "routing.json", "w") as fh:
+            json.dump({"readings": [{"cell": "S0.01_2", "est": "att"}], "routed": routed}, fh)
+
+    write([])
+    assert S.routing(d, key, str(tmp_path))[0] == set()
+    write([["S0.01_2", "att"]])                               # a factor-only routing.json is refused
+    with pytest.raises(SystemExit):
+        S.routing(d, key, str(tmp_path))
+    d["t_c_lab"] = 1100.0
+    assert S.routing(d, key, str(tmp_path))[0] == {("S0.01_2", "att")}
+
+
+def test_routing_on_draws_gates_rare_treatment_att():
+    import d5
+    res = {(r["cell"], r["est"]): r for r in d5.routing([C.BY_NAME["S0.01_2"]], 100, "x151-f5-d5-test", 1)}
+    att = res[("S0.01_2", "att")]
+    assert att["p1"] >= C.ROUTE_MIN > att["p1_lab"] and not att["routed"]   # factor clears, label does not
+    assert _factor_only("S0.01_2", att["p1"], att["p1_lab"])
