@@ -163,8 +163,8 @@ Context (Q3), not a route since nothing broke:
 - G3 (rare outcome) sits 0.003 below A0, with more low-edge fails (21); its rate 0.064 holds.
 
 Q4 (descriptive): the binary dummy process shows no excess at either size (G1 0.069, G2 0.072, mean
-shift +0.0001 and +0.0020). The bounded cross-fitted process's shift halves from n = 1,000 to
-4,000, roughly halving (H1 +0.0077, H2 +0.0041; rates 0.081 and 0.077).
+shift +0.0001 and +0.0020). The bounded cross-fitted process's shift roughly halves from n = 1,000 to
+4,000 (H1 +0.0077, H2 +0.0041; rates 0.081 and 0.077).
 
 Probe p01 (200 runs per law, tmle `828bb2c7`) read G (G1's law) at 22/200 = 0.110 and H (H1's law)
 at 24/200 = 0.120. Their 95% Wilson intervals (0.074 to 0.161, 0.082 to 0.172) sit just above the
