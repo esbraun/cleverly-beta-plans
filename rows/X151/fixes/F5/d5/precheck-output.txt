@@ -1,0 +1,38 @@
+plumbing iid_equal100: 2000 of 2000 D4 ATT fits matched, max relative difference of vs_att 0.00e+00
+plumbing iid_equal100_noid: 2000 of 2000 D4 ATT fits matched, max relative difference of vs_att 0.00e+00
+plumbing ct_equal100: 2000 of 2000 D4 ATT fits matched, max relative difference of vs_att 0.00e+00
+plumbing: PASS (max relative difference 0.00e+00)
+
+OC stream x151-f5-d5-oc: {'ct_equal100': 2000, 'iid_equal100': 2000, 'iid_equal100_noid': 2000} fits a cell (propensity only)
+ATT counts on the OC stream, median (1st percentile): control-only vs_att / pooled vs_attpool / pooled cluster-sum vscl_attpool / n_t
+  ct_equal100        175.3 (23.9) / 375.7 (26.0) / 19.8 (1.4) / 1000
+  iid_equal100       113.5 (12.1) / 257.0 (21.9) / 74.3 (18.2) / 1000
+  iid_equal100_noid  112.8 (12.4) / 256.3 (24.8) / - / 1000
+  pooled below control-only in 0.0000 of ATT fits
+
+Rule 3' (a) law-average share on the OC stream (one draw of what the run would read), per F:
+ D4 count (control-only ATT)
+  F=10: ate 0.9991, att 0.9965, ey0 0.9998, ey1 0.9994   ATT cells: iid_equal100 0.9925, iid_equal100_noid 0.9935, ct_equal100 1.0000
+  F=15: ate 0.9983, att 0.9929, ey0 0.9991, ey1 0.9991   ATT cells: iid_equal100 0.9845, iid_equal100_noid 0.9870, ct_equal100 1.0000
+  F=20: ate 0.9969, att 0.9869, ey0 0.9985, ey1 0.9984   ATT cells: iid_equal100 0.9725, iid_equal100_noid 0.9750, ct_equal100 1.0000
+  F=25: ate 0.9898, att 0.9735, ey0 0.9955, ey1 0.9940   ATT cells: iid_equal100 0.9600, iid_equal100_noid 0.9640, ct_equal100 0.9850
+ D5 count (pooled ATT)
+  F=10: ate 0.9991, att 0.9988, ey0 0.9998, ey1 0.9994   ATT cells: iid_equal100 0.9980, iid_equal100_noid 0.9970, ct_equal100 1.0000
+  F=15: ate 0.9983, att 0.9978, ey0 0.9991, ey1 0.9991   ATT cells: iid_equal100 0.9945, iid_equal100_noid 0.9965, ct_equal100 1.0000
+  F=20: ate 0.9969, att 0.9961, ey0 0.9985, ey1 0.9984   ATT cells: iid_equal100 0.9915, iid_equal100_noid 0.9930, ct_equal100 1.0000
+  F=25: ate 0.9898, att 0.9914, ey0 0.9955, ey1 0.9940   ATT cells: iid_equal100 0.9895, iid_equal100_noid 0.9890, ct_equal100 0.9935
+  report-only, the ATT on the clustered controls at the cluster-sum pooled count: F=10 ct_equal100 0.7375, iid_equal100 0.9965; F=15 ct_equal100 0.6150, iid_equal100 0.9930; F=20 ct_equal100 0.4965, iid_equal100 0.9885; F=25 ct_equal100 0.4020, iid_equal100 0.9800
+
+OC (2000 simulated runs, seed 20261212): rules 1', 2', 3' (b) from probes/r52_oc.py's plug-in on D3 (ATT bands on the control-only count); rule 3' (a) from the OC stream's per-cell shares
+ plug-in    D4 count: P(3' (a)) by F 10: 1.000, 15: 0.999, 20: 0.006, 25: 0.000; P(rule 6') 0.003; P(F = 15) 0.982
+    selected: b=1,F=15 0.525, b=2,F=15 0.353, b=3,F=15 0.102, review (top of grid) 0.010, b=0,F=20 0.006, rule 6' 0.003
+    rules 1'/2'/3'(b) alone, P(pass) at F=15 and F=20 by b: b=0 0.000/0.957, b=1 0.531/0.993, b=2 0.750/0.987, b=3 0.888/0.998, b=4 0.936/0.999
+ plug-in    D5 count: P(3' (a)) by F 10: 1.000, 15: 1.000, 20: 1.000, 25: 0.412; P(rule 6') 0.000; P(F = 15) 0.015
+    selected: b=0,F=20 0.957, b=1,F=15 0.015, b=0,F=25 0.015, b=1,F=20 0.013
+    rules 1'/2'/3'(b) alone, P(pass) at F=15 and F=20 by b: b=0 0.000/0.957, b=1 0.531/0.993, b=2 0.750/0.987, b=3 0.888/0.998, b=4 0.936/0.999
+ D3 - 0.005 D4 count: P(3' (a)) by F 10: 1.000, 15: 0.999, 20: 0.005, 25: 0.000; P(rule 6') 0.026; P(F = 15) 0.822
+    selected: b=3,F=15 0.534, b=2,F=15 0.287, review (top of grid) 0.147, rule 6' 0.026, b=1,F=20 0.005, b=2,F=20 0.001
+    rules 1'/2'/3'(b) alone, P(pass) at F=15 and F=20 by b: b=0 0.000/0.009, b=1 0.000/0.866, b=2 0.289/0.974, b=3 0.741/0.989, b=4 0.866/0.994
+ D3 - 0.005 D5 count: P(3' (a)) by F 10: 1.000, 15: 1.000, 20: 1.000, 25: 0.395; P(rule 6') 0.000; P(F = 15) 0.035
+    selected: b=1,F=20 0.839, b=2,F=20 0.067, b=2,F=15 0.034, b=1,F=25 0.028, b=0,F=25 0.024, b=0,F=20 0.009, b=2,F=25 0.001, b=3,F=15 0.001, b=3,F=20 0.001
+    rules 1'/2'/3'(b) alone, P(pass) at F=15 and F=20 by b: b=0 0.000/0.009, b=1 0.000/0.866, b=2 0.289/0.974, b=3 0.741/0.989, b=4 0.866/0.994
