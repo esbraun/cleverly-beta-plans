@@ -34,79 +34,103 @@ estimator: new theory claims, new studies, outside 0.2.11. The estimand-preservi
 step is therefore about n x G, and the finding's second route applies: the n x G cost belongs to
 the estimator, so it is stated up front and the overhead the library adds on top is removed.
 
-## 3. Result-neutral speedups (bit-for-bit or float-tolerance identical results)
+## 3. Library overhead to remove (results equal to float rounding)
 
-Each item lands with a test that compares the new path to the old one on the existing fixtures
-(estimates, standard errors, influence curves, diagnostics), to 1e-12 relative, and a mutation
-witness where a term could vanish at the truth.
+Review 1 (Opus medium, 12-10, findings below as R1.n) corrected this section.
 
-- **S1. Final pass on the walk grid.** The switched predictable variation (`engine._Predictable`)
-  copies targeted jumps onto the full grid (event and censoring times). Between consecutive walk
-  grid times the event hazards are zero, so the cause-specific terms only change at walk grid
-  times; the censoring survival `S_c(u-)` at those times is read from the full grid by a gather
-  (one index array per arm). Expected saving: G_full / G_walk (about 1.5x on the final pass).
-  If a term in the switched variance is not piecewise constant between walk times, S1 keeps
-  that term on the full grid and records why.
-- **S2. Gathers instead of one-hot matrix products** in the off-grid diagnostic (`_OffGrid`) and in
-  point-weight targets: index into the per-unit rows rather than multiply by a one-hot (G x k)
-  matrix. Same floats when the one-hot product has exactly one nonzero per column (it does: the
-  product with 0.0 and 1.0 is exact).
-- **S3. Arm-local score terms.** Where `tilt="factual"` already restricts updates to the factual
-  arm, skip the counterfactual arm's blocks in passes whose result they cannot change. Checked
-  case by case against the bit-for-bit test; dropped if any differ.
+- **S1. Final pass on the walk grid.** At a time the walk grid drops every cause hazard jump is
+  0, so the switched variance term `sum c^2 dl - (sum c dl)^2` is 0 there
+  (`_targeting.py:709-741`); the censoring survival `S_c(u-)` at walk-grid times is gathered from
+  the full-grid product. Exact in the maths, but the BLAS summation order changes, so results
+  match to about 1e-12, not bit for bit (R1.1). Consequences:
+  - `tests/unit/test_continuous_survival_blocks.py:306,376` (`np.array_equal` of `predictable`
+    against the full-grid dense reference) move to a 1e-12 relative tolerance; the docstring at
+    `engine.py:2527-2529` is rewritten; `_continuous_dense_golden` comparisons are checked.
+  - NaN propagation is kept: a full-grid dropped time with a non-finite clever covariate gave NaN
+    (non-finite times 0). S1 checks the dropped columns for non-finite covariates and falls back
+    to the full grid for that block; a witness test pins it.
+  - Restricted-mean targets (R1.2): `initial.target_weights` sit on dropped times too
+    (`engine.py:2308-2312`). The weights of each run of dropped times are summed onto the
+    walk-grid time before it, for `W_q(u)`, the tail sums in `_martingale_block`
+    (`_targeting.py:780-797`) and the plug-ins (`_targeting.py:862`). Tests cover point and
+    restricted targets, each against the full-grid path.
+  - Expected saving: G_full / G_walk on the final pass (1.5x at 6k), about 8% of the fit.
+- **S2. Gathers instead of the one-hot product** in the off-grid diagnostic (`_OffGrid`): exact
+  for finite values; where a gathered value is non-finite the product's NaN is reproduced (R1.10).
+  Saves the 100-column product only; the weights are already on the walk grid.
+- **S3 dropped** (R1.3): the default is `tilt="all"`, so a factual-arm skip does nothing for it.
+- **S4 (measure first).** A retry with held pairs recomputes every row of a block
+  (`_chunked.py:701-725,1110-1114`) though the operations are per unit; only rows holding a low
+  pair need it. Count retries on the 6k profile; implement only if they are a material share.
 
-Expected total: about 25 to 40% off the walk at 6k. This does not bring R0 under the audit's
-30 min overhead line on one core (projected about 2.5 to 3 h after S1-S3, from 4.2 h). Rejected
-halvings (5 of 7 trial passes) are a large share, but changing the step search changes results
-and every registered survival study; not for 0.2.11.
+No measured total is claimed until the re-measure. Even optimistic savings leave R0's walk well
+above the 30 min overhead line on one core; the step search (5 of 7 trial passes rejected at 6k)
+is not touched, since changing it changes results and every registered survival study.
 
-## 4. State the cost before the fit (the finding's second route)
+## 4. State the cost before the fit
 
-- **C1. `planned_fits` note.** `ContinuousSurvivalTMLE._planned_fits` adds one sentence to
-  `PlannedFits.notes`: the walk grid size G (from the data, computed before any learner fit,
-  as the event-support grid already is), cells per pass `2 J n G`, the pass count bound
-  (`1 + LADDER * max_iter + 1`), and a one-core time range from a measured per-cell rate (two
-  rates recorded in a module constant with the measurement that set them; the sentence says
-  "about"). It names the cheaper options: a binned survival estimator via
-  `TimeToEvent(grid=...)` (linear in n at a fixed grid), and `n_jobs` for the walk's blocks.
-- **C2. Preview text.** The study preview prints the note (it already prints `PlannedFits.notes`;
-  verify).
-- **C3. Documents.** Technical reference `continuous-time-survival.md` (Memory and time section):
-  the fit grows as n x G, about n^2, with the measured table (6k, 10k, 30k, and R0 once
-  re-measured), and the cheaper options. User guide `survival-exact-times.md:56`: the same in one
-  paragraph, replacing "a few seconds at 1,000 people" with a growth statement.
-- **C4. Card to Eric.** With C1-C3 the audit plan section 4 makes the default's cost information
-  rather than a finding. The overhead line (blocker above 30 min) is a separate threshold; the
-  finding's own disposition offers the stated-cost route as a fix. Eric decides: accept the
-  stated intrinsic cost for 0.2.11 (F3 closes as information after S1-S3 and C1-C3), or hold the
-  release for a new fluctuation submodel (a new row after 0.2.11 in either case).
+- **C1. `planned_fits` note.** `_planned_fits` adds one sentence to `PlannedFits.notes`. The walk
+  grid is only known after the learners are fitted (`walk_grid` includes every time a fitted
+  initial hazard jumps, `engine.py:1936,2019,2671`), so the note states a range (R1.5): from the
+  event-support count before the last target (lower bound) to the full grid of distinct times
+  (upper bound; reached by a smooth hazard learner). It states cells per pass `2 J n G` at both
+  ends, the pass bound (`1 + LADDER * max_iter + 1`), and a one-core time range from the
+  measured per-cell rate (module constant with the measurement that set it; worded "about").
+- **C2. Cheaper options, stated honestly** (R1.6): a binned survival estimator via
+  `TimeToEvent(grid=...)` is linear in n at a fixed grid but targets a binned-time estimand;
+  `n_jobs` cuts wall time across the walk's blocks, not CPU time.
+- **C3. Preview and documents.** The preview prints the note (verify it prints `notes`).
+  Technical reference `continuous-time-survival.md` (Memory and time): the fit grows as n x G,
+  about n^2, with the measured table; user guide `survival-exact-times.md:56` says the same in a
+  paragraph instead of "a few seconds at 1,000 people".
+- **C4. Card to Eric** (R1.6). The stated-cost route of plan section 4 only turns an
+  unusable-default class from major into information. The overhead threshold is separate: wall
+  minus learner time includes the walk, so F3 stays a blocker after S1-S2 unless the threshold is
+  amended. The card offers: (a) a dated threshold amendment in the X137 form ("the TMLE walk's
+  intrinsic n x G cost, stated before the fit, counts as estimator cost, not library overhead";
+  library overhead is then measured with the walk's per-cell cost at its measured floor), F3
+  closing as information once C1-C3 and S1-S2 land; (b) hold 0.2.11 for a new fluctuation
+  submodel with linear-cost steps (new theory and studies); (c) ship with F3 open as a known
+  blocker. Recommended: (a), since section 2 shows the cost belongs to the estimator and the
+  audit README already says intrinsic cost is otherwise not a finding.
 
 ## 5. F4: the default budget
 
-The kept blocks bought no time at 10k and 30k (1 GB budget equal wall). The budget changes how
-often a block is rebuilt, never a result (bit-for-bit invariance is already tested across
-budgets). Fix: under the default (no `max_memory_bytes`) the resident budget becomes
-`min(RESIDENT_SHARE * available, DEFAULT_WALK_CAP)` with `DEFAULT_WALK_CAP = 1 GiB`, sized by
-the measured equal-wall cells; an explicit budget is unchanged. The technical reference sentence
-"The budget sets how many blocks are kept, so how long the walk runs" is corrected: it says what
-was measured (the walk is compute bound; kept blocks save the rebuild of a block, which costs
-less than the pass that uses it). The R0 re-measure checks the cap costs no time at R0; if it
-does, the plan returns to review with the measured trade-off.
+The point engine sizes kept blocks in `resident_count` (`_memory.py:1108`, from
+`engine.py:2700`), not `resident()`, which is the longitudinal engine's (R1.7); X171-F6 also
+edits `_memory.py`, so this lands after X171's change and builds on it.
 
-Tests: default budget under a monkeypatched `available_memory` (large value) picks the cap; an
-explicit budget overrides it; the memory model's prediction under the default matches the cap.
+- Under the default (no `max_memory_bytes`) the point engine's resident budget becomes
+  `min(RESIDENT_SHARE * available, cap)`; an explicit budget is unchanged. Where the platform
+  reports no available memory, the default uses the cap instead of keeping every block.
+- The cap is applied only where it was shown to cost nothing. The 1 GB equal-wall evidence is
+  for factored (Cox) sources. For model-calling sources (`calls_model`, `_chunked.py:1370`) every
+  rebuild reruns predict over n x G cells and replay grows with accepted steps. The re-measure
+  adds one model-calling learner cell at 10k and one `max_iter` larger cell; if either loses
+  time, the cap applies to factored sources only and the trade-off is stated.
+- The technical reference's sentence "The budget sets how many blocks are kept, so how long the
+  walk runs" is corrected to what was measured.
+- Tests: default under a monkeypatched large `available_memory` picks the cap; under `None`
+  available picks the cap; an explicit budget overrides; the memory model's prediction under
+  the default matches.
 
 ## 6. Studies
 
-No registered study result moves: S1-S3 are result-neutral (bit-for-bit tests), C1-C3 are text,
-F4 changes block retention only. One scale re-measure after the fix, run by a Sonnet runner after
-an Opus design review of its brief: R0 (n 100k, p 100, L0, one core) and n 10k/30k, default
-budget and `max_memory_bytes=1e9`; plus the skipped runners A (R1) and B (threads, n_jobs 4).
-It sets the measured per-cell rate for C1 and the R0 row in C3. Runner C's pre-fix R0, when it
-lands, is registered as the before cell.
+No committed artifact or verdict moves: verdicts are recomputed from committed artifacts, S1
+and S2 change switched standard errors only at float rounding (declared result-neutral in the
+PR), C1-C3 are text, and F4 changes block retention only. The slow notebook refit check runs if
+a tutorial reports switched standard errors. One scale re-measure after the fix, by a Sonnet
+runner after an Opus design review of its brief: R0 (n 100k, p 100, L0, one core), n 10k/30k
+at the default and `max_memory_bytes=1e9`, a model-calling learner cell at 10k, a larger
+`max_iter` cell, plus skipped runners A (R1) and B (threads). Each cell records wall, phase
+split, peak RSS against the 3 GB and 12 GB lines, the predicted `peak_bytes`, kept-block count
+(zero kept at R0 is reported as such), replay and retry counts, and the walk grid size. It sets
+the per-cell rate for C1 and the R0 row in C3. Runner C's pre-fix R0 is registered as the
+before cell.
 
 ## 7. Order
 
 1. Minors PR (F1, F2, shared memory helper) merges first.
-2. S2, S1, S3 with their tests; F4 cap; C1-C3 text with placeholder measured rows; card to Eric.
+2. Card to Eric (C4). S2, S1 (S4 if measured worthwhile) with their tests; C1-C3 text with
+   placeholder measured rows; F4 cap on top of X171-F6.
 3. Re-measure runner; fill the measured rows; implementation review (Opus medium); PR; merge.
