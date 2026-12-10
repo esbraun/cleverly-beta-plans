@@ -6,13 +6,13 @@ the thread "Work through unclaimed audit rows" (X160).
 
 ## Pass 2 (current): report-stage cells on the heap fix
 
-Status: waiting on cleverly-tmle #1127 (heap release after each candidate). PIN2 is filled in
-when #1127 merges. Pass 1 (below) is done: its records are in
+Status: ready. cleverly-tmle #1127 (heap release after each candidate) merged 2026-12-10 as 04d99a5e; PIN2 is filled in
+below. Pass 1 (below) is done: its records are in
 `rows/X160/probes/scale/records/F2-*` (plans #1535); do not rerun it. Pass 2 reruns three cells,
 judged by the restated rows in [plan.md](plan.md) "Rerun cells that confirm the fix" (Rev 3).
 
 ```bash
-PIN2=<filled in at #1127 merge>
+PIN2=04d99a5ea46247effb1777c6f430609f0b223ed3
 cd /home/user/cleverly-tmle && git fetch origin main && git checkout $PIN2
 uv venv --python 3.13 && uv sync --locked --extra dev && uv pip install psutil
 PY=/home/user/cleverly-tmle/.venv/bin/python
