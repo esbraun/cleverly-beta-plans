@@ -1,0 +1,66 @@
+[panel placebo_mode=permute]
+  plan:   CapabilityError: placebo_mode='permute' is a point-treatment draw. On a longitudinal panel a permuted or redrawn trajectory gives a unit at risk the missing treatment of a unit 
+  refute: CapabilityError: placebo_mode='permute' is a point-treatment draw. On a longitudinal panel a permuted or redrawn trajectory gives a unit at risk the missing treatment of a unit 
+[panel placebo_mode=draw]
+  plan:   CapabilityError: placebo_mode='draw' is a point-treatment draw. On a longitudinal panel a permuted or redrawn trajectory gives a unit at risk the missing treatment of a unit tha
+  refute: CapabilityError: placebo_mode='draw' is a point-treatment draw. On a longitudinal panel a permuted or redrawn trajectory gives a unit at risk the missing treatment of a unit tha
+[point placebo_mode=markov]
+  plan:   CapabilityError: placebo_mode='markov' draws treatment trajectories of a longitudinal panel; a point-treatment fit permutes ('permute') or draws ('draw') its treatment
+  refute: CapabilityError: placebo_mode='markov' draws treatment trajectories of a longitudinal panel; a point-treatment fit permutes ('permute') or draws ('draw') its treatment
+[point noise_nodes=True]
+  plan:   CapabilityError: noise_nodes=True appends a noise column to every node of a longitudinal fit; a point-treatment fit has no nodes. Leave noise_nodes=False
+  refute: CapabilityError: noise_nodes=True appends a noise column to every node of a longitudinal fit; a point-treatment fit has no nodes. Leave noise_nodes=False
+[point future_treatment]
+  plan:   CapabilityError: the future_treatment test reads a later treatment node of a longitudinal fit, and a point-treatment fit has none
+  refute: CapabilityError: the future_treatment test reads a later treatment node of a longitudinal fit, and a point-treatment fit has none
+[ft node out of range]
+  plan:   CapabilityError: future_treatment_node=2 has no later treatment node; choose a node below 2
+  refute: CapabilityError: future_treatment_node=2 has no later treatment node; choose a node below 2
+[ft node=0]
+  plan:   ValueError: future_treatment_node must be a positive integer
+  refute: ValueError: future_treatment_node must be a positive integer
+[ft node=-1]
+  plan:   ValueError: future_treatment_node must be a positive integer
+  refute: ValueError: future_treatment_node must be a positive integer
+[ft wrong length]
+  plan:   CapabilityError: future_treatment_control has 599 value(s); expected one per unit (600)
+  refute: CapabilityError: future_treatment_control has 599 value(s); expected one per unit (600)
+[ft inf control]
+  plan:   OK
+  refute: OK stat=None passed=None
+[ft control = L2]
+  plan:   CapabilityError: the control equals 'L2', a member of the history that the fit adjusts the treatment at node 2 for. A declared cause of that treatment is associated with it by d
+  refute: CapabilityError: the control equals 'L2', a member of the history that the fit adjusts the treatment at node 2 for. A declared cause of that treatment is associated with it by d
+[ft control = W1 + L2]
+  plan:   CapabilityError: the control is nearly a function of the history of the treatment at node 2: its cross-fitted residual variance is 2.69e-31 of its variance, below the floor 0.01
+  refute: CapabilityError: the control is nearly a function of the history of the treatment at node 2: its cross-fitted residual variance is 2.69e-31 of its variance, below the floor 0.01
+[ft constant control]
+  plan:   CapabilityError: the control is constant on the analysis rows, so its estimate is 0 by construction
+  refute: CapabilityError: the control is constant on the analysis rows, so its estimate is 0 by construction
+[ft control missing]
+  plan:   ValueError: the future_treatment test needs a control measured before the later treatment and outside its declared history; pass future_treatment_control=<array>
+  refute: ValueError: the future_treatment test needs a control measured before the later treatment and outside its declared history; pass future_treatment_control=<array>
+[ft control = A1 (earlier treatment)]
+  plan:   CapabilityError: the control equals 'A1=1.0', a member of the history that the fit adjusts the treatment at node 2 for. A declared cause of that treatment is associated with it 
+  refute: CapabilityError: the control equals 'A1=1.0', a member of the history that the fit adjusts the treatment at node 2 for. A declared cause of that treatment is associated with it 
+[ft string control]
+  plan:   ValueError: could not convert string to float: np.str_('a')
+  refute: ValueError: could not convert string to float: np.str_('a')
+[ft bool node]
+  plan:   ValueError: future_treatment_node must be a positive integer
+  refute: ValueError: future_treatment_node must be a positive integer
+[ft float node 0.5]
+  plan:   ValueError: future_treatment_node must be a positive integer
+  refute: ValueError: future_treatment_node must be a positive integer
+[panel noise_nodes=True]
+  plan:   OK
+  refute: OK stat=None passed=None
+[placebo n_replicates=1]
+  plan:   OK
+  refute: OK stat=None passed=None
+[placebo n_replicates=2]
+  plan:   OK
+  refute: OK stat=None passed=None
+[placebo markov explicit]
+  plan:   OK
+  refute: OK stat=None passed=None

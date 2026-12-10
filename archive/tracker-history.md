@@ -465,6 +465,11 @@ Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, que
 | order | row | status | owner | next step |
 | ---: | --- | --- | --- | --- |
 | 141 | X160 Targeting curves, external scores and exposure ranking (adversarial audit, wave 3) | fixing (thread "Work through unclaimed audit rows"); F2 (#1114) and minors (#1123) merged; pass 1 reruns done (plans #1535); heap fix #1127 merged; pass 2 done (plans #1546), its standalone timing read the cache (plan Rev 4) | cache card to Eric | pass 3 reruns |
+### X132 (closed 2026-12-10)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 113 | X132 Inverse-weight calibration and tested balance: binned inverse-weight identity and intervals on the balance tables, per mechanism and node; TMLE estimators only (Eric 2026-11-30); scope `rows/X132/scope.md` | Part A (`point`) merged 2026-12-04 (cleverly-tmle #998, 73047960; study `inverse-weight-calibration`, 19 gated cells pass). Parts B (`plan-B.md` rev B4, longitudinal and blip) and C (`plan-C.md` rev C4, remaining families and designs) planned and reviewed, final for implementation (Eric chose to plan them, 2026-12-04); progress and handoff `rows/X132/progress.md` | none (Eric chose separate families, 2026-12-04) | Part B merged 2026-12-05 (cleverly-tmle #1003, 7fec4e78; study `inverse-weight-calibration-longitudinal`, 106 gated cells pass); Part C families code reviewed, declared study `declared-C.md` rev 2 at tmle 7f60fe2863; next: declared run plus A and B reruns (`brief-declared-C.md`), then the families PR, law CS regeneration, designs PR (2.6)
 
 ### X173 (closed 2026-12-10)
 

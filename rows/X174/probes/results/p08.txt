@@ -1,0 +1,6 @@
+(a) stop after 1 draws, 2 json files stored, resume equals uninterrupted: True
+(a) stop after 5 draws, 6 json files stored, resume equals uninterrupted: True
+(a) stop after 9 draws, 10 json files stored, resume equals uninterrupted: True
+(b) subset: passed=None values[:3]=[-0.3986, -0.3911, -0.3572] expectation='scatter ~ 0.04856' detail='subsample estimates scatter by 0.050254 against 0.048563 from sampling 560 of 800 units alone'
+(b) dummy_outcome: passed=None values[:3]=[-0.0396, 0.2907, 0.0338] expectation='readings inside their bands around 0' detail='standardized bias 0.1363 [-0.4835, 0.7561] not shown inside [-0.2, 0.2]; se_ratio 1.104 [0.5791, 2.106] not shown inside [0.85, 1.15]; coverage 0.9 [0.555, 0.99'
+(b) simulated_outcome: passed=None values[:3]=[-1.9887, -1.9492, -1.9686] expectation='readings inside their bands around -2' detail='standardized bias 0.2355 [-0.3843, 0.8553] not shown inside [-0.2, 0.2]; se_ratio 1.578 [1.164, 2.139] outside [0.85, 1.15]; coverage 1 [0.6915, 1] not shown in'
