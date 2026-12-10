@@ -139,3 +139,6 @@ One dated entry per step, newest last.
   9029c60e = tmle head. Nothing launched.
 - 2026-12-10: D7 selected F_att=24; re-pin drafted and reviewed (review 1); 0.2.12 prep PAUSED
   at 21:00Z per Eric, handoff above. 0.2.11 regen continues.
+- 2026-12-10 22:36Z: regen A3 (omitted_variable_bound_plugin) received, rc 0, tmle b90f1578; collected
+  onto tmle claude/project-thread-rnoq4v as 18ea8056 (design/reading tests 51 pass). Collect each
+  results commit there as it reports (brief "After the runners" step 3).
