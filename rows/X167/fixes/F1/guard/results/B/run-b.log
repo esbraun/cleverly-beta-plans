@@ -1,0 +1,27 @@
+cal-n10000-p100-T5-R2-default-m1-j1-full-rss: completed wall=-s learner=-s overhead=-s peak=0.81GB fits=0 planned=None
+/tmp/x167-cal/out/cal-n10000-p100-T5-R2-default-m1-j1-full-rss
+cal-n10000-p100-T5-R2-default-m1-j1-full-rss completed 867213312 [502]
+cal-n10000-p100-T5-R2-default-m1-j1-rss: completed wall=-s learner=-s overhead=-s peak=0.81GB fits=0 planned=None
+/tmp/x167-cal/out/cal-n10000-p100-T5-R2-default-m1-j1-rss
+cal-n10000-p100-T5-R2-default-m1-j1-rss completed 866242560 [59]
+cal-n10000-p100-T5-R2-default-m1-j1-traced: completed wall=-s learner=-s overhead=-s peak=0.89GB fits=0 planned=None
+/tmp/x167-cal/out/cal-n10000-p100-T5-R2-default-m1-j1-traced
+cal-n10000-p100-T5-R2-default-m1-j1-traced completed 952860672 [81]
+cal-n10000-p100-T5-R2-tiny-m1-j1-rss: completed wall=-s learner=-s overhead=-s peak=0.82GB fits=0 planned=None
+/tmp/x167-cal/out/cal-n10000-p100-T5-R2-tiny-m1-j1-rss
+cal-n10000-p100-T5-R2-tiny-m1-j1-rss completed 881160192 [36]
+cal-n10000-p100-T5-R2-tiny-m1-j1-traced: completed wall=-s learner=-s overhead=-s peak=0.93GB fits=0 planned=None
+/tmp/x167-cal/out/cal-n10000-p100-T5-R2-tiny-m1-j1-traced
+cal-n10000-p100-T5-R2-tiny-m1-j1-traced completed 994488320 [51]
+cal-n2000-p100-T5-R2-default-m1-j1-rss: completed wall=-s learner=-s overhead=-s peak=0.73GB fits=0 planned=None
+/tmp/x167-cal/out/cal-n2000-p100-T5-R2-default-m1-j1-rss
+cal-n2000-p100-T5-R2-default-m1-j1-rss completed 780218368 [15]
+cal-n2000-p100-T5-R2-default-m1-j1-traced: completed wall=-s learner=-s overhead=-s peak=0.81GB fits=0 planned=None
+/tmp/x167-cal/out/cal-n2000-p100-T5-R2-default-m1-j1-traced
+cal-n2000-p100-T5-R2-default-m1-j1-traced completed 864501760 [23]
+cal-n2000-p100-T5-R2-tiny-m1-j1-rss: completed wall=-s learner=-s overhead=-s peak=0.75GB fits=0 planned=None
+/tmp/x167-cal/out/cal-n2000-p100-T5-R2-tiny-m1-j1-rss
+cal-n2000-p100-T5-R2-tiny-m1-j1-rss completed 806154240 [8]
+cal-n2000-p100-T5-R2-tiny-m1-j1-traced: completed wall=-s learner=-s overhead=-s peak=0.83GB fits=0 planned=None
+/tmp/x167-cal/out/cal-n2000-p100-T5-R2-tiny-m1-j1-traced
+cal-n2000-p100-T5-R2-tiny-m1-j1-traced completed 888774656 [16]
