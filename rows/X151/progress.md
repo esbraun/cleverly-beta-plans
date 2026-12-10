@@ -2,6 +2,15 @@
 
 ## Current state
 
+- F5 D6 DONE 2026-12-10: SELECTED A2 (`fixes/F5/d6/result/result.md`, plans 71d1882a). 4 shards,
+  0 errors/violations. A0 (D5 rule) and A1 fail the clustered stratum rules (pooled ~0.94); A2
+  passes (contrast 0.950, arm mean 0.948); T fails controls. Shipped on cleverly-tmle
+  claude/project-thread-rnoq4v 1fe9d85bfe: CLUSTER_ARM_ALLOWANCE = (z^2+1)/2, TRANSFER False,
+  LABEL False; inference.md updated; D6 TODOs removed. Rule 4' files L0.01_id ATE/EY1 (82 fits,
+  0.890; owner X151, scoped out like the small ATT stratum). Post-run twin-check fix (precedence of
+  few_cluster_plugin on 1 mix6 row) does not move the selection. Next: registered
+  `sparse-arm-support` declaration (pins b=0, F=20, F_is=160, kappa A2) + design review; joint
+  F1+F5 regen brief (sklearn<1.10 pin+assert); Eric's ship-sooner card pending.
 - F5 D6 AMENDED per the design review (2026-12-10; `fixes/F5/d6/design-review.md` applied; `RUN`
   unset until a confirming review). Five arms through the library's own rule (cleverly-tmle
   f07a51ada9, three constants at the D5 defaults), in selection order: A0 the null arm (D5 rule);
@@ -178,3 +187,6 @@ One dated entry per step, newest last.
   cleverly-tmle f07a51ada9 (TODO comment names A3; test_arm_leverage parametrised over A1-A3, 47
   pass); `test_d6_select.py` 15 pass. Smoke re-run (1200 fits, 49 s, 0 errors, 0 violations,
   0.15 s a fit). About 0.4 CPU-h for OC and smoke. Nothing launched; `RUN` unset.
+- 2026-12-10: F5 D6 run (4 runners, ~35-41 min each) and selection: SELECTED A2. tmle 94f84a48bb,
+  1fe9d85bfe set the constants (test_arm_leverage 47 pass; cluster/summary targeted tests: same 16
+  failures as the base, none new).
