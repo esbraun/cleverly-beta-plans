@@ -2,6 +2,13 @@
 
 ## Current state
 
+- F5 D7 DECLARED 2026-12-10 (`fixes/F5/d7/`), RUN unset: an ATT/ATC label floor selected from
+  {20, 24, 28, 32, 40} on stream `x151-f5-d7`. 16 cells (12 gated, 4 reported), 72,000 fits,
+  4.3 CPU-h, 2 shards. Library: provisional `ATT_ARM_FLOOR` = 40 (cleverly-tmle 17bbd63c2b), so
+  the registered study must be re-pinned after D7. Precheck: under the declared pooled Holm test
+  against 0.95, no candidate passes in about half of predictive draws (P(pass) at 40 is 0.44); the
+  raw control fails in every draw. Next: an independent design review of the pooled bar
+  (`d7/declaration.md` questions 1-6).
 - F5 REGISTERED STUDY REVIEWED, RUN SET 2026-12-10: `RUN` = cleverly-tmle
   d1832abbdbe16e06644e904b5b48c9d3c5aacfcd (claude/project-thread-rnoq4v). The design review's
   M1-M7 were answered there and in the brief:

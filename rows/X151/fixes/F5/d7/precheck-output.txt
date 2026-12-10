@@ -1,0 +1,62 @@
+D5 rows: 32000 ATT/ATC fits over 16 cells
+
+D5 per gated cell: R, share of c_lab in [20, 40), and coverage there (corrected, raw)
+  ATT15_0.85_noid  att D5 n  2000 D7 R   4000 share 0.230 cov 0.9499 raw 0.9390
+  ATT15_0.8_noid   att D5 n  2000 D7 R   4000 share 0.025 cov 0.9200 raw 0.9000
+  ATT30_0.9_noid   att D5 n  2000 D7 R   4000 share 0.072 cov 0.9375 raw 0.9236
+  ATT6_0.9_noid    att D5 n  2000 D7 R  10000 share 0.164 cov 0.9329 raw 0.8933
+  L0.01_noid       att D5 n  2000 D7 R   4000 share 0.102 cov 0.9314 raw 0.9167
+  L0.02_noid       att D5 n  2000 D7 R   4000 share 0.095 cov 0.9577 raw 0.9577
+  L0.03_noid       att D5 n  2000 D7 R   4000 share 0.064 cov 0.9370 raw 0.9213
+  SATT0.015_3      att D5 n  2000 D7 R   4000 share 0.018 cov 1.0000 raw 1.0000
+  SATT0.02_3       att D5 n  2000 D7 R   4000 share 0.055 cov 0.9364 raw 0.9364
+  SATT0.02_4       att D5 n  2000 D7 R   6000 share 0.854 cov 0.9356 raw 0.9063
+  SATT0.03_3       att D5 n  2000 D7 R   4000 share 0.216 cov 0.9745 raw 0.9468
+  mix6_noid        att D5 n  2000 D7 R  10000 share 0.172 cov 0.9329 raw 0.8892
+
+scenario predictive (400 simulations, R x 1)
+  F_att   20: P(pass) 0.020 P(selected) 0.020 E[pooled [F,2F) fits]   11986 P(raw control fails) 1.000
+  F_att   24: P(pass) 0.058 P(selected) 0.045 E[pooled [F,2F) fits]   18793 P(raw control fails) 1.000
+  F_att   28: P(pass) 0.072 P(selected) 0.033 E[pooled [F,2F) fits]   26094 P(raw control fails) 1.000
+  F_att   32: P(pass) 0.305 P(selected) 0.223 E[pooled [F,2F) fits]   29575 P(raw control fails) 1.000
+  F_att   40: P(pass) 0.435 P(selected) 0.177 E[pooled [F,2F) fits]   30821 P(raw control fails) 1.000
+  none passes (rule 6'): 0.502
+
+scenario design (400 simulations, R x 1)
+  F_att   20: P(pass) 0.000 P(selected) 0.000 E[pooled [F,2F) fits]   11988
+  F_att   24: P(pass) 0.000 P(selected) 0.000 E[pooled [F,2F) fits]   18793
+  F_att   28: P(pass) 0.077 P(selected) 0.077 E[pooled [F,2F) fits]   26095
+  F_att   32: P(pass) 0.482 P(selected) 0.405 E[pooled [F,2F) fits]   29566
+  F_att   40: P(pass) 0.990 P(selected) 0.510 E[pooled [F,2F) fits]   30817
+  none passes (rule 6'): 0.007
+
+scenario null (400 simulations, R x 1)
+  F_att   20: P(pass) 0.988 P(selected) 0.988 E[pooled [F,2F) fits]   11988
+  F_att   24: P(pass) 0.993 P(selected) 0.007 E[pooled [F,2F) fits]   18793
+  F_att   28: P(pass) 0.993 P(selected) 0.003 E[pooled [F,2F) fits]   26095
+  F_att   32: P(pass) 0.985 P(selected) 0.000 E[pooled [F,2F) fits]   29566
+  F_att   40: P(pass) 0.990 P(selected) 0.000 E[pooled [F,2F) fits]   30817
+  none passes (rule 6'): 0.003
+scenario predictive (400 simulations, R x 0.5)
+  F_att   20: P(pass) 0.095 P(selected) 0.095 E[pooled [F,2F) fits]    5992 P(raw control fails) 1.000
+  F_att   24: P(pass) 0.188 P(selected) 0.128 E[pooled [F,2F) fits]    9395 P(raw control fails) 1.000
+  F_att   28: P(pass) 0.260 P(selected) 0.095 E[pooled [F,2F) fits]   13049 P(raw control fails) 1.000
+  F_att   32: P(pass) 0.547 P(selected) 0.255 E[pooled [F,2F) fits]   14787 P(raw control fails) 1.000
+  F_att   40: P(pass) 0.520 P(selected) 0.102 E[pooled [F,2F) fits]   15412 P(raw control fails) 1.000
+  none passes (rule 6'): 0.325
+
+scenario design (400 simulations, R x 0.5)
+  F_att   20: P(pass) 0.003 P(selected) 0.003 E[pooled [F,2F) fits]    5993
+  F_att   24: P(pass) 0.077 P(selected) 0.075 E[pooled [F,2F) fits]    9396
+  F_att   28: P(pass) 0.352 P(selected) 0.278 E[pooled [F,2F) fits]   13052
+  F_att   32: P(pass) 0.782 P(selected) 0.432 E[pooled [F,2F) fits]   14787
+  F_att   40: P(pass) 0.932 P(selected) 0.198 E[pooled [F,2F) fits]   15413
+  none passes (rule 6'): 0.015
+
+scenario null (400 simulations, R x 0.5)
+  F_att   20: P(pass) 0.930 P(selected) 0.930 E[pooled [F,2F) fits]    5993
+  F_att   24: P(pass) 0.988 P(selected) 0.065 E[pooled [F,2F) fits]    9396
+  F_att   28: P(pass) 0.985 P(selected) 0.003 E[pooled [F,2F) fits]   13052
+  F_att   32: P(pass) 0.985 P(selected) 0.000 E[pooled [F,2F) fits]   14787
+  F_att   40: P(pass) 0.932 P(selected) 0.000 E[pooled [F,2F) fits]   15413
+  none passes (rule 6'): 0.003

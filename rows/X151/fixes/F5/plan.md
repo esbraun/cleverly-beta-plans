@@ -1,5 +1,14 @@
 # X151-F5 (with F4): fix plan, rev 5.2
 
+Rev 5.4 addendum, 2026-12-10, after Eric chose "Fix ATT/ATC floor first", written before any draw
+of the `x151-f5-d7` stream: D7 selects a cross-fitted ATT and ATC label floor F_att from
+{20, 24, 28, 32, 40}, the smallest that passes E4 (0.935 per cell, 0.95 pooled), with the A2
+clustered term and the pooled label count unchanged. The library carries `ATT_ARM_FLOOR` at a
+provisional 2F = 40 (cleverly-tmle 17bbd63c2b), so labels move before the run and the registered
+study must be re-pinned. D7's precheck forecasts no candidate meeting the family-pass target under
+the declared pooled test (D5 coverage rises smoothly with the floor). `d7/declaration.md` gives the
+design, the forecast and the questions for the design review. `RUN` is unset.
+
 Rev 5.3 addendum, 2026-12-10, after D4 returned rule 6' (`d4/review-rule6.md`, action 3), written
 before any draw of the `x151-f5-d5` stream: the ATT and ATC label count and df cap read the count
 of the contrast column pooled over both arms ("The ATT and ATC label count" in 6b.3, and 6b.7
