@@ -1,0 +1,57 @@
+# X174 coverage
+
+Pinned commit: cleverly-tmle `4b50873d`. Promises are in [promises.md](promises.md); probes in
+[probes/](probes/) with outputs in [probes/results/](probes/results/); scale evidence in
+[audit-evidence-X174.md](../X143/audit-evidence-X174.md).
+
+## Result
+
+No blocker or major. One minor, [X174-F1](../../external-review/library-audit-2026-12-06/findings/X174-F1.md)
+(the panel placebo, subset and random-common-cause tests cannot resume from a checkpoint, and
+`checkpoint=` is ignored without a warning when only those tests run).
+
+## T10 checklist
+
+| item | what was checked | outcome |
+| --- | --- | --- |
+| level | `future_treatment` z on a null law, 1,000 reps (p01 c); Markov placebo t on three configurations outside or beside the calibrated cells, 1,000 reps each: end-of-study in sample n=300, two folds n=1000, discrete survival in sample n=500 (p02, p06) | all within the Monte Carlo bound of 0.05 |
+| power (mutation controls) | anticipation: a control that responds to the later treatment, b = 0, 0.5, 1 (p01 a); a control driven by a treatment two nodes later (p01 b); leakage: a control that is a function of the history must not fire (p01 d). The placebo's power against an estimator leak is calibrated by the registered study `refuter_calibration_longitudinal` (cells L1, S1, I1, B1 to B3, SN1) | detects anticipation (z 2.85 at b = 0.5, 8.03 at b = 1); does not fire on the history function |
+| planned = counted | pilot and R0 harness cells for placebo, future_treatment and noise-node random common cause | equal; future_treatment counts 20 of 22 planned, the 2 being the residual check's least-squares fits that the TR (`validation-methods.md:4053`) counts and the harness does not see (the X173 precedent: an upper bound, not a finding) |
+| checkpoint resume | read `_refute_checkpoint.py`, `refute.py:6315` | the X174 tests are not stored (documented): X174-F1 |
+| refusals | p03, p03b: 14 `future_treatment` cases, panel `permute`/`draw`, point `markov`, `noise_nodes`, `future_treatment` | each refused before any refit, in `planned_refits` too, with the reason and the alternative |
+| per-refit cost | pilot n = 10,000 and R0 n = 100,000 | placebo refit 0.73x (pilot) and 0.97x (R0) the fit; see the scale evidence |
+
+## Modules
+
+| module | how covered |
+| --- | --- |
+| `refute:future_treatment`, `_structural_refute.py` | probes p01, p03; full read of `_refuse_future_treatment` and `_future_history` (`refute.py:1631-1720`) |
+| `_markov_placebo.py` | probes p02, p06; read |
+| `_longitudinal_plasmode.py` | probe p05: truth against a brute-force forced-regimen simulation at `history_effect` 0 and 1.5, contrast sign, one `refute(plasmode)` reading; read l. 1-540 |
+| `_level_placebo.py` | full read; the reference `E_W E(Y | Z = z, W)` is correct and the reading is descriptive; unit tests `tests/unit/test_learned_rule_intermediate.py:990-1183` |
+| `_band_placebo.py` | read; the exact-null derivation in the module docstring checks; calibrated by `refuter_calibration_band(_properties).py` |
+| `_continuous_survival_refute.py` | read; placebo null and subset fold handling correct; its calibration rerun is already tracked (`tests/canonical/reruns-pending.md:37`, Fix-21 fix 5), so not filed |
+| `validation/longitudinal.py` | probe p04: `n_followed` matches a hand count at each node, score rows read the solver's norms; the unsolved-score label overlaps X182-F10 and is left there |
+
+## C1 to C7
+
+- C1 promises: [promises.md](promises.md), 18 promises, all hold.
+- Docs: the user guide's "A later treatment as a control" and the TR negative-controls section
+  match the code, including the refusal table (each row reproduced in p03). The TR frames
+  `future_treatment` as a check of unmeasured confounding of `A_{t+1}` and lists "no feedback
+  from `A_{t+1}`" as a validity condition; p01 shows the test also fires on such feedback
+  (anticipation), which is the power plan T10 asks for. Not filed: the condition is stated and
+  the reading stays at `L0`.
+- Witnesses: `tests/unit/test_longitudinal_negative_controls.py` holds `future_treatment`
+  witnesses for an unmeasured cause of the later treatment (`|z| > 6` against a clean `|z| < 3`),
+  the same mechanism as anticipation (the later treatment depends on something outside its
+  history that moves with the control). No separate anticipation witness is needed; not filed.
+- Tutorials: the roster assigns none to X174.
+- Scale: pilot and R0 cells; R1 not run (see the scale evidence for why R0 settles it).
+
+## Not covered
+
+- The band placebo on a longitudinal continuous dose was not smoked; it is covered by its
+  registered calibration study.
+- R1 cells (L1 learner) were not run; the refit-to-fit ratio does not depend on the learner,
+  and the base LTMLE fit's own R1 cost belongs to the LTMLE scale rows.

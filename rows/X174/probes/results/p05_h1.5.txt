@@ -1,0 +1,7 @@
+estimands: ['ey_regimen[always]', 'ey_regimen[never]', 'ate_regimen[never vs always]']
+{'ey_regimen[always]': 0.74706, 'ey_regimen[never]': 0.38174, 'ate_regimen[never vs always]': -0.36532}
+enumerable: False
+always: truth=2.52905 (se 0.00083) mc400=2.53176 (se 0.00186) brute=2.52817 (se 0.00350) z=-0.24
+never: truth=-0.56766 (se 0.00083) mc400=-0.56496 (se 0.00186) brute=-0.56854 (se 0.00350) z=-0.24
+plasmode fields: {'statistic': None, 'statistic_pvalue': None, 'passed': True, 'rung': 'L2', 'expectation': 'readings inside their bands around -3.0973'}
+detail: standardized bias -0.05367 [-0.1541, 0.04672] inside [-0.2, 0.2]; se_ratio 0.9815 [0.916, 1.052] inside [0.85, 1.15]; coverage 0.95 [0.9238, 0.9692] inside [0.88, 0.99]
