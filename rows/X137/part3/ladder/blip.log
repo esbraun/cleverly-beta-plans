@@ -34,3 +34,12 @@ start harness base blipc-n10k
 blipc-n10k: completed wall=16.0s learner=2.6s overhead=13.3s peak=0.75GB fits=740 planned=840
 /tmp/x137p3-ladder/base/blipc-n10k
 start traced base blipc-n10k
+start harness cand blipc-n10k
+blipc-n10k: completed wall=10.8s learner=2.3s overhead=8.5s peak=0.53GB fits=740 planned=840
+/tmp/x137p3-ladder/cand/blipc-n10k
+start traced cand blipc-n10k
+start harness cand blipc-n30k
+blipc-n30k: completed wall=44.2s learner=5.4s overhead=38.8s peak=0.88GB fits=740 planned=840
+/tmp/x137p3-ladder/cand/blipc-n30k
+start traced cand blipc-n30k
+start harness base blipc-n30k
