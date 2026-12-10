@@ -1,0 +1,4 @@
+calibration cell, key 45d84bab81_a8e33bfe54, lo 0.02, b 0, F 20; provenance [('45d84bab81a5d259891afb560947526669916aa7', 'a8e33bfe54560aaab0459c1cd89ac5bfeda4e109', 'x151-f5-d5')]
+  ate: supported 542 of 600; cov 0.9428 CP upper 0.9654, lower 0.9121; SE ratio 0.939 upper 1.016
+  ey1: supported 542 of 600; cov 0.9520 CP upper 0.9725, lower 0.9232; SE ratio 0.953 upper 1.031
+no flag: b = 0 stands
