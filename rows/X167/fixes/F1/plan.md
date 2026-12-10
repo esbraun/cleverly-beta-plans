@@ -1,6 +1,6 @@
 # X167-F1 fix plan: a Deep LTMLE fit stores each token at its own width, builds padded chunks on demand, and the memory guard sees it
 
-Rev 3.2, 2026-12-10 (implementation-phase amendments A1 and A2 at the end; the changes above
+Rev 3.2, 2026-12-10 (implementation-phase amendments A1 to A4 at the end; the changes above
 stand except where an amendment says otherwise). Rev 2 answered [review 1](review-1.md); rev 3 answered
 [review 2](review-2.md) (ready after five must-fix items); rev 3.1 answers the delta check
 [review 3](review-3.md) (ready after three must-fix items, no further full review asked). "Review dispositions" at the end maps
@@ -504,3 +504,18 @@ of 1, 2, 4, 5, 6, 8, 9, 12, 16, 32, 64 and 100 matched. Review 1 measured invari
   implementation review, and it does not by itself make the change result-determining. Any
   non-identity at the default budget, or in the NumPy part, follows the rule of change 8.
 
+
+**A3. No 1,000-level categorical cell (changes 10 and 11).** `LongitudinalData.from_frame`
+refuses a covariate with more than 50 levels (`_MAX_COVARIATE_LEVELS = 50`, `DataError`: "encode
+it yourself"), so a 1,000-level column never reaches the joint fit. The harness layout already
+gives categorical columns 5 to 50 levels, so the widest one-hot expansion the joint path can see
+is in every cell, and token width is varied by p = 20, 100, 400 (calibration) and p = 300
+(held-out). The calibration grid drops its categorical cell (18 cells, 36 with twins) and the
+held-out set drops its 10k categorical cell.
+
+**A4. Calibration cells run `max_epochs=2`; the R1 time cell carries a sidecar (changes 10 and
+11).** Every shape the joint phase holds (compact cache, chunk buffers, parameters, optimizer and
+best-state copies, activations) exists from the first epoch, so the calibration cells train two
+epochs; the held-out check cells (change 11) run the default epochs and test that claim. The R1
+time cell records the joint and recursion phase walls apart, so F3, if needed, targets the slower
+phase. Runner brief: `rows/X167/fixes/F1/guard/runner-brief.md`.
