@@ -2,8 +2,8 @@
 
 ## Current state
 
-- State: fixing. F2 fix (option A) in cleverly-tmle #1114; minors F1, F3, F4, F5 on library
-  branch `claude/x160-minors` (PR after #1114 merges). R1 cells done (2026-12-09, at the pin).
+- State: fixing. F2 fix (option A) merged (cleverly-tmle #1114, `12dddda8`, 2026-12-10);
+  minors F1, F3, F4, F5 in cleverly-tmle #1123. R1 cells done (2026-12-09, at the pin).
   Pin cleverly-tmle `6547af18`.
 - Findings (plan `findings/` folder):
   - [X160-F1](../../external-review/library-audit-2026-12-06/findings/X160-F1.md) minor:
@@ -20,12 +20,10 @@
   - F6 (plan cost of `rank_exposures_plan`) dismissed: below every section 4 line; recorded in
     [coverage.md](coverage.md) C6 and `rows/X136/audit-evidence-X160.md`.
 - Coverage: [coverage.md](coverage.md); R1 cells done ([R1-table.md](probes/scale/records/R1-table.md)).
-- Branches: library `claude/x160-f2-keep-fits` (#1114), `claude/x160-minors`.
-- Running jobs: none.
-- Open decisions: Eric's F2 card (A keep fits and rebuild on read, recommended; B
-  `ranking.fit(candidate)`; C default `keep_fits=False`); work went ahead on A.
-- Next step: merge #1114 (after #1089, #1103 and the scikit-learn cap #1120), open the minors PR,
-  then the F2-confirmation reruns (R0-rank100, R0-rank20, both -nokeep, -validate, -assess,
+- Branches: library `claude/x160-minors` (#1123).
+- Running jobs: F2-confirmation rerun runner (requested 2026-12-10).
+- Open decisions: none. Eric chose F2 option A (keep fits, rebuild on read) 2026-12-10.
+- Next step: merge #1123 on green; the F2-confirmation reruns (R0-rank100, R0-rank20, both -nokeep, -validate, -assess,
   R1-rank20, R1-rank100; brief [fixes/F2/brief-rerun.md](fixes/F2/brief-rerun.md), PIN filled in at
   merge) on the merged fix; then remove fix row 1i and close.
 
