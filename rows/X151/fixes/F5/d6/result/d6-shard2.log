@@ -183,3 +183,8 @@
 09:58:25 182/188 mix6_id 1250-1500 cpu/rep 0.118s errors 0 violations 0
 09:58:45 183/188 mix6_id 2250-2500 cpu/rep 0.123s errors 0 violations 0
 09:58:49 184/188 mix6_id 3250-3500 cpu/rep 0.121s errors 0 violations 0
+09:59:15 185/188 mix6_noid 250-500 cpu/rep 0.192s errors 0 violations 0
+09:59:16 186/188 mix6_noid 1250-1500 cpu/rep 0.194s errors 0 violations 0
+09:59:34 187/188 mix6_noid 2250-2500 cpu/rep 0.191s errors 0 violations 0
+09:59:40 188/188 mix6_noid 3250-3500 cpu/rep 0.194s errors 0 violations 0
+09:59:40 shard 2/4 finished
