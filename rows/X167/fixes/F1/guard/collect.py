@@ -21,6 +21,8 @@ a sentinel, so no learner is fitted.  It writes one JSON line per cell to ``OUT_
 - ``per_worker``: at ``j > 1`` jobs, ``(pss_joint_peak - hwm_joint) / j``, one worker's share of
   the joint phase; ``None`` at one job;
 - ``sidecar``: the cell's last sidecar line, as written.
+
+A cell without a sidecar gets ``{"cell", "status"}`` only (the status from its ``record.json``).
 """
 
 from __future__ import annotations
@@ -101,6 +103,14 @@ def main() -> None:
     for cid in sorted(d for d in os.listdir(root) if d.startswith(prefix)):
         cell_dir = os.path.join(root, cid)
         spec = json.load(open(os.path.join(cell_dir, "spec.json")))
+        if not os.path.exists(os.path.join(cell_dir, "sidecar.jsonl")):
+            # A cell that ended before the joint phase (memory_guarded, error, timed_out, ...)
+            # has no sidecar: record its status so the line stays, and go on.
+            record = os.path.join(cell_dir, "record.json")
+            status = json.load(open(record)).get("status") if os.path.exists(record) else None
+            lines.append({"cell": cid, "status": status})
+            print(cid, status, flush=True)
+            continue
         side = json.loads(open(os.path.join(cell_dir, "sidecar.jsonl")).read().strip().splitlines()[-1])
         jobs = int(side["counts"]["effective_jobs"])
         joint, whole, per_worker = _readings(side, jobs)

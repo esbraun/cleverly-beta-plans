@@ -584,17 +584,41 @@ also covered the X163 guard invariants, since no live thread owns X163). Remedia
 - R1 time (runner C, plans #1561): cold wall 84.3 min on 4 cores (torch 2.15.0+cpu), under the
   4 h line, so F3 is not fixed in the F1 PR (it is not a finding at this wall).
 
-Held-out run (job H, `guard/runner-brief.md`; sets `heldout-1`, `heldout-2`; a two-fold cell
-added beside the one-fold cell). Records via `collect.py ... held-`. Acceptance, per cell, read
-with the guard at the run's commit:
+- A stacked initial fit (`joint_initial="stack"`) was never calibrated: the joint counts carry
+  it and the guard names it as extrapolation (tmle 99b2c364, unit test on the wiring). Job H's
+  stack cell checks the floors only.
 
-- Floors: the margined prediction is at least MARGIN x the traced reading (traced twins, one
-  job) and at least 1.10 x the resident reading; at four jobs, 1.10 x the tree's PSS reading and
-  each worker's share. A floor miss is a refit with the cell added to the fit and a new held-out
-  cell in its place, not an accepted red cell.
-- Ceiling: the margined prediction is at most FACTOR x the resident reading (one job) or the
-  PSS reading (four jobs), so the guard refuses no fit that fits.
-- Range: cells inside `JOINT_RANGE` must read `outside_range` None; the fold cells (1 and 2
-  folds) and the 100k cells must name their counts. A fold or n cell that meets both floor and
-  ceiling extends `JOINT_RANGE` to cover it (folds to 1-10; n to 100,000), stated in the
-  reference section; one that misses stays outside and named.
+Held-out run (job H, `guard/runner-brief.md`, sets `heldout-1` to `heldout-4`, torch 2.15.0+cpu
+as in job B). It restores change 11's check cells: 10k cells one count off the grid each (T 6,
+R 3, three networks, p 300, four jobs), folds 1 and 2 (and 2 folds at four jobs, the
+fewer-folds-than-workers branch), the 5k default network at batch 256 (the activation term),
+the 10k ensemble with 10 folds and 1 fold, the default network at R0 with one and four jobs, the
+tiny network at 100k (p 20, 100, 300) and 300k, the stacked initial at R1 with the R1 learners,
+and R2. Not restored: the 1,000-level cell (A3). Of the 10k cells, p 300 and T 6 are the real
+interior tests (memory is concave in p and T on the grid); the rest are sanity checks, and the
+fold cells move only small terms (about 1% at 10k tiny). Records via `collect.py ... held-`.
+
+Acceptance, cell by cell, read mechanically with the guard at the run's commit and the cell's
+collected counts (`joint`, `whole`, `per_worker` as `collect.py` defines them):
+
+1. Floors. MARGIN x `joint_bytes(counts)` against the `joint` reading, and
+   `predict(counts).predicted` against the `whole` reading: each at least MARGIN x a traced
+   reading (one job) and at least 1.10 x a resident reading; at four jobs at least 1.10 x the
+   tree's PSS reading, and the worker part at least 1.10 x `per_worker`.
+2. Ceiling. `predict(counts).predicted` at most FACTOR x the `whole` resident reading (one job)
+   or PSS reading (four jobs). A ceiling miss adds a joint branch to `_factor()` under change
+   10's rule (stated with the cell); it never lowers the prediction by a refit.
+3. Range. Cells inside `JOINT_RANGE` on the plain setup read `outside_range` None; every other
+   cell names its count. Extensions: n to 100,000 only if all three 100k-at-p-100 cells pass
+   (tiny one job, default one job, default four jobs); to 300,000 only if, in addition, the 300k
+   cell passes. Folds to 1-10 only if f1, f2 and f2-j4 pass; to 2-10 if f2 and f2-j4 pass and f1
+   does not; otherwise unchanged. Every extension is stated in the reference section. The
+   stack, ensemble and R2 cells check floors and the ceiling and extend nothing.
+4. Misses. A floor miss is fixed by one refit round only: the new held-out cell that replaces
+   the missed one is written into `cells.py` before the refit; the missed cell joins the fit;
+   after the refit every held-out cell is read again against the new constants. A cell that
+   joined the fit never justifies a range extension (a fresh cell at that count does). A second
+   miss leaves `JOINT_RANGE` at the calibration box and goes back to review. A stack floor miss
+   is answered by keeping the stack outside the joint setup (as now), not by a refit.
+5. Replication. One run per cell. A reading within 3% of a floor or the ceiling gets one more
+   RSS run on the same machine (pre-registered here), and the larger reading decides.
