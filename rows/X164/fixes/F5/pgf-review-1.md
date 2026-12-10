@@ -175,3 +175,24 @@ accepting the status, a hard-coded label, and a dropped supplies check.
 **Rerun brief: revise before launch.** M2 (exact expectations, a row-level and NaN-aware compare of
 every artifact, pinned libraries, a stop rule) and m5 to m8 are required. M3 lands with the results
 commit. Full regeneration is the right path; no blocker.
+
+## Remediation
+
+The code fixes are in `7223401a` on `claude/x164-f5-pgf`, and the brief is revised to name that
+commit.
+
+| finding | fix |
+| --- | --- |
+| M1 | `summarize_properties` gives each `shared_target` `LTMLE` cell five new columns (`WITHHELD_COLUMNS`): `withheld_replicates`, `shown_replicates`, and the shown coverage with its Clopper-Pearson interval. The withheld rows stay in the cell and are marked by `inference`. `document.py` prints "k of R replicates withheld, shown coverage lo to hi". The description and the evidence page's controls table say so, and the generated block is refreshed. Two unit tests cover the counts and the printed string. |
+| M2 | Brief section 0 pins all five libraries and asserts them. Brief B2 compares every CSV and parquet, keyed, exact and NaN-aware, including booleans and text. It allows only the two `shared_g2` `LTMLE` cells to move and only the new columns to appear. It checks the withheld counts (18/0/0/950/255), the failure counts, the manifest and the evidence-page lines. Deliberate mutations showed that it catches each case. The stop rule is stated. |
+| M3 | `test_the_committed_rows_label_their_inference` is in the code now. It skips only while the manifest records `b778e4dd`, and then it also asserts that the `inference` column is absent. On any other commit it requires `ROW_COLUMNS`, no missing status, NICE and the other arms at `influence_curve`, the pinned withheld counts, and the matching `properties.csv` columns. Brief B3 requires it to pass, not skip. |
+| m1 | The `budget=1` test pins every status of replicate 0, including the `target_g2_contrast__ltmle` withheld status. |
+| m2 | A comment on `BASELINE_STATUSES["ipsi"]` cites `truncation="off"`. |
+| m3 | The label is set explicitly on the `calibration_controls` rows. A row without a status raises an error, and a test covers it. |
+| m4 | The docstring says that the estimate is never read as *inference*, and that the row carries its plug-in interval as a labelled diagnostic. |
+| m5 | The brief gives a real clone URL and explicit `uv` commands. `PUSHED_HEAD` is gone, and every block has its own `cd`. A `uv pip freeze` and the Python version go up with each checkpoint, and a resume installs from them and requires an empty diff. |
+| m6 | The wait uses `--checkpoint-every 6 --max-minutes 8`. The brief notes the size of the tarball history. |
+| m7 | The brief states the failure counts (`shared_g1` 8, `paired_g1` 2, `shared_g2` 0, 10 in all), and `compare.py` checks them. |
+| m8 | B3 runs `tests/unit -k "parametric-gformula or parametric_gformula" -m "not slow"`. |
+| m9 | "After the rerun" in the brief: write the withheld counts into the README and the prose, and confirm that the figures 10, 8, 1.0022 and R = 1,192 are unchanged. |
+| nits | `require_status` returns `None`. The brief forbids merging without the results commit. |
