@@ -87,3 +87,11 @@ separable-n100k: completed wall=190.1s learner=14.0s overhead=176.2s peak=2.88GB
 /tmp/x137p3-ladder/cand/separable-n100k
 start traced cand separable-n100k
 start harness cand separable-p20
+separable-p20: completed wall=162.4s learner=12.1s overhead=150.0s peak=2.83GB fits=600 planned=600
+/tmp/x137p3-ladder/cand/separable-p20
+start traced cand separable-p20
+start harness base separable-p20
+separable-p20: completed wall=171.6s learner=12.4s overhead=158.9s peak=2.76GB fits=600 planned=600
+/tmp/x137p3-ladder/base/separable-p20
+start traced base separable-p20
+start harness base snmm-n300k
