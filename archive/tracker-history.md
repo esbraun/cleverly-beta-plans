@@ -460,6 +460,14 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### X173 (closed 2026-12-10)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 154 | X173 Refutation: generated-outcome tests (adversarial audit, wave 4) | fixing: F1-F6 merged (cleverly-tmle #1121); R1 plasmode and sim pass (`rows/X143/audit-evidence-X173.md`) | none | R0/R1 reassign cells (`rows/X143/x173/brief-reassign.md`), then the F6 level study, per `rows/X173/progress.md` |
+
+- 2026-12-10 05:1x: X173 F1-F6 merged (cleverly-tmle #1121); fix-table entries 1i (X173-F5) and 9n (X173-F1) removed.
+
 ### X152 (closed 2026-12-10)
 
 | order | row | status | owner | next step |

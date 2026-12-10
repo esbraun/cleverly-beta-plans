@@ -1,6 +1,6 @@
 """X173-F6 level study: false-fail rate of the generated-outcome readings on non-Gaussian processes.
 
-Declared in rows/X173/fixes/F6/plan.md. Two modes:
+Declared in rows/X143/x173/F6/plan.md. Two modes:
 
 * ``primary``: each run draws fresh data from ``_law``, fits the declared pipeline, runs one generated
   test at 400 draws on the default bands, and records the verdict, the readings, and every draw's

@@ -1,4 +1,4 @@
-"""X173-F6 analysis: the declared readouts of rows/X173/fixes/F6/plan.md section 5.
+"""X173-F6 analysis: the declared readouts of rows/X143/x173/F6/plan.md section 5.
 
 Usage: python -I f6_analyze.py OUTDIR
 Reads OUTDIR/f6_<CELL>.jsonl (primary), f6_<CELL>_nested.jsonl and f6_<CELL>_spare.jsonl, prints
