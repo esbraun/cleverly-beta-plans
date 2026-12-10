@@ -3,12 +3,19 @@
 The user guide says the stacked fit "is supported on any cross-fitted survival panel of five
 time points with censoring, always or never treat". Fit small stacked and network fits on
 panels inside and outside that statement and print each label.
+
+X167_RIDGE=1 swaps the GLM chain for a ridge regression: on this law a GLM chain is
+singular under non-constant static plans, also for the shipped LTMLE without the network.
 """
 from __future__ import annotations
 
 import warnings
 
 from _common import SMALL, fit_kwargs, simulate
+
+import os
+
+from sklearn.linear_model import Ridge
 
 from cleverly.learners import GLM
 from cleverly.learners.torch import TDTransformer
@@ -26,7 +33,8 @@ def label(res):
 def fit(regimens, n_nodes, *, censor=True, initial="stack", n=1500):
     frame = simulate(n, n_nodes=n_nodes, seed=4, censor=censor)
     kw = fit_kwargs(n_nodes, censor=censor)
-    extra = {"outcome_learner": GLM()} if initial == "stack" else {}
+    chain = Ridge(alpha=1.0) if os.environ.get("X167_RIDGE") else GLM()
+    extra = {"outcome_learner": chain} if initial == "stack" else {}
     est = LTMLE(
         regimens,
         n_folds=2,
