@@ -1,9 +1,11 @@
 # X173-F6 level study plan
 
 Finding: [X173-F6](../../../../external-review/library-audit-2026-12-06/findings/X173-F6.md).
-Written against tmle main `0af2a366` (cleverly-tmle #1121 merged). Status: under Opus-medium study
-design review. Scripts: [`f6_level.py`](f6_level.py) (runs), [`f6_analyze.py`](f6_analyze.py)
-(readouts), [`_law.py`](_law.py) (a copy of `rows/X173/probes/_law.py`).
+Written against tmle main `0af2a366` (cleverly-tmle #1121 merged). Status: revised after the first
+Opus-medium study design review (verdict "not ready", findings 1-12, each answered in section 7);
+awaiting confirmation review. Scripts: [`f6_level.py`](f6_level.py) (runs),
+[`f6_analyze.py`](f6_analyze.py) (readouts), [`_law.py`](_law.py) (a copy of
+`rows/X173/probes/_law.py` with a binary `intercept` argument, default -0.2 as in the probes).
 
 ## 1. Problem
 
@@ -20,104 +22,188 @@ bands"). Probe p01 (200 runs per law, correctly specified pipelines) measured:
 | G binary dummy_outcome | 22/200 = 0.110 | 10 | 12 | 0.041 |
 | H bounded simulated_outcome, flat, cross-fit | 24/200 = 0.120 | 10 | 14 | 0.038 |
 
-The bias rate is the same on every law. The excess on G and H is in the SE-ratio reading, whose
-run-to-run spread is larger there. #1121 changed the docs to say the rate on non-Gaussian processes
-is unmeasured and that a declared level study will set it. This is that study.
+The bias rate is the same on every law. The excess on G and H is in the SE-ratio reading: 42 of
+the 44 SE-ratio fails over all laws cross the upper edge (1.15), and the band is asymmetric on the
+log scale (+0.140 against -0.163), so a small upward shift of the log ratio (H: mean +0.0097) moves
+fails onto that edge. #1121 changed the docs to say the rate on non-Gaussian processes is
+unmeasured and that a declared level study will set it. This is that study.
 
 ## 2. Questions
 
-1. Q1: what is the false-fail rate (any reading) of each non-Gaussian process that reads the SE
-   ratio, on a correctly specified pipeline at n = 1,000 and 400 draws?
-2. Q2: does it break the 0.90 pass promise?
-3. Q3: where does the SE-ratio excess come from? Either the within-run delta-method interval of the
-   log ratio is too narrow for the draws (fixable inside a run), or the design-conditional SE ratio
-   really moves with the held design (between-design variance a single run cannot see).
-4. Q4: does the excess shrink with n (n = 4,000 cells)?
+1. Q1: what is the false-fail rate (any reading) of each non-Gaussian configuration below, on a
+   correctly specified pipeline at 400 draws on the default bands?
+2. Q2: does any break the 0.90 pass promise?
+3. Q3: where does an SE-ratio excess come from? Three causes, each with its own readout:
+   - **(a) interval too narrow**: on one held design, the reported delta interval of the log ratio
+     is narrower than the seed-to-seed spread of the reading;
+   - **(b) between-design movement**: the design-conditional SE ratio itself moves with the held
+     design, which no single run can see;
+   - **(c) mean shift**: the reported SE is biased for the draws' spread (mean log ratio not 0),
+     which shows as fails concentrated on one edge.
+4. Q4: does the excess shrink from n = 1,000 to n = 4,000?
 
 ## 3. Law and pipeline
 
-`_law.py`, unchanged from p01. W ~ N(0, I_2), A | W ~ Bernoulli(expit(0.4 W1 - 0.3 W2)); Gaussian
+`_law.py`. W ~ N(0, I_2), A | W ~ Bernoulli(expit(0.4 W1 - 0.3 W2)); Gaussian
 Y = 0.5 A + W1 - 0.5 W2 + N(0, 1) (clipped to [-5, 5] for the bounded cells), binary
-Y ~ Bernoulli(expit(-0.2 + 0.5 A + 0.5 W1 - 0.4 W2)). Linear or logistic outcome learner and
-logistic treatment learner, both correctly specified for the observed law. Every generated process
-below is one the learners fit exactly (the flat processes have no covariate part, so the SE ratio
-and coverage are read and the outcome learner is not misspecified for the generated mean; p01's E
-showed a covariate part breaks the bias reading for a linear learner on the bounded link, which is
-the documented misspecification case, not this study's).
+Y ~ Bernoulli(expit(b0 + 0.5 A + 0.5 W1 - 0.4 W2)) with b0 = -0.2 (prevalence about 0.45), or
+b0 = -3.4 (prevalence about 0.05) for the rare cell. Linear or logistic outcome learner and logistic
+treatment learner, correctly specified for the observed law (the clipped Gaussian is the one
+observed law the linear learner does not fit exactly; it is p01's law H).
+
+The generated processes are flat (no covariate part) or Bernoulli on the logit link with the
+default covariate part (the plasmode only, which reads unconditionally and resamples W). The
+estimand of a flat process does not depend on how the learner fits the covariates, so the learner
+is never misspecified for a generated mean in a cell that reads the SE ratio and coverage. Cells
+with a covariate part under `dummy_outcome` or `simulated_outcome` do not read those two readings
+(`covariate_part_vanishes`) and are out of scope.
 
 ## 4. Cells
 
-1,200 runs per cell (a multiple of 400, at least 1,000), each a fresh data set, fit and
-`refute(tests=(test,), n_replicates=400, random_state=seed)` on the default bands. Seed of run k in
-cell i: 174_000_000 + 100_000 i + k (X173 probes used 173_000_000 to 173_899_999). Each record keeps
-the verdict, the three readings, and every draw's estimate and reported SE.
+Primary runs: 3,200 per cell (a multiple of 400), each a fresh data set, fit and
+`refute(tests=(test,), n_replicates=400, random_state=seed)` on the default bands. Each record keeps
+the verdict, rung, the three readings, and every draw's estimate and reported SE.
 
-| i | cell | n | test | process | cross-fit | role | s/run (smoke) |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | A0_sim_gauss | 1,000 | simulated_outcome | Gaussian default | no | anchor, control | 6 |
-| 1 | G1_dummy_binary | 1,000 | dummy_outcome | Bernoulli, flat, no effect | no | primary | 10 |
-| 2 | G2_dummy_binary_n4000 | 4,000 | dummy_outcome | as G1 | no | Q4 | 8 |
-| 3 | K1_sim_binary_flat | 1,000 | simulated_outcome | Bernoulli, flat | no | primary | 6 |
-| 4 | P1_plasmode_binary | 1,000 | plasmode | Bernoulli default | no | primary | 6 |
-| 5 | H1_sim_bounded_cf_flat | 1,000 | simulated_outcome | bounded, flat | yes | primary | 17 |
-| 6 | H2_sim_bounded_cf_flat_n4000 | 4,000 | simulated_outcome | as H1 | yes | Q4 | 22 |
-| 7 | J1_dummy_bounded_cf | 1,000 | dummy_outcome | bounded, flat, no effect | yes | primary | 18 |
+| i | cell | n | test | process | estimand | cross-fit | role | s/run |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0 | A0_sim_gauss | 1,000 | simulated_outcome | Gaussian default | ATE | no | anchor | 6 |
+| 1 | G1_dummy_binary | 1,000 | dummy_outcome | Bernoulli flat, effect 0 | ATE | no | primary, nested | 10 |
+| 2 | G2_dummy_binary_n4000 | 4,000 | dummy_outcome | as G1 | ATE | no | primary, Q4 | 8 |
+| 3 | K1_sim_binary_flat | 1,000 | simulated_outcome | Bernoulli flat | ATE | no | primary, nested | 6 |
+| 4 | P1_plasmode_binary | 1,000 | plasmode | Bernoulli default | ATE | no | primary, nested | 6 |
+| 5 | H1_sim_bounded_cf_flat | 1,000 | simulated_outcome | bounded flat | ATE | yes | primary, nested | 17 |
+| 6 | H2_sim_bounded_cf_flat_n4000 | 4,000 | simulated_outcome | as H1 | ATE | yes | primary, Q4 | 22 |
+| 7 | J1_dummy_bounded_cf | 1,000 | dummy_outcome | bounded flat, effect 0 | ATE | yes | primary, nested | 18 |
+| 8 | G3_dummy_binary_rare | 1,000 | dummy_outcome | Bernoulli flat, intercept logit(0.05), effect 0; frame b0 -3.4 | ATE | no | primary | 7 |
+| 9 | G4_dummy_binary_cf | 1,000 | dummy_outcome | as G1 | ATE | yes | primary | 23 |
+| 10 | B1_plasmode_bounded_cf | 1,000 | plasmode | bounded flat | ATE | yes | primary, nested | 19 |
+| 11 | R1_dummy_binary_rr | 1,000 | dummy_outcome | as G1 | RiskRatio (log scale) | no | primary | 8 |
+| 12 | T1_dummy_binary_att | 1,000 | dummy_outcome | as G1 | ATT | no | primary | 8 |
 
-About 93 s per k over the eight cells, so about 31 core-hours; two cloud runners (binary cells
-0-4, bounded cells 5-7), each a few hours. Smoke runs at k = 0 of every cell completed on tmle
-`0af2a366` with scikit-learn 1.9.1 (the runner venv pins scikit-learn below 1.10).
+Bounded cells fit with `q_bounds=(-5, 5)`. The RiskRatio cell reads on the log scale (the readings
+use log ratios and log-scale SEs); `f6_analyze.py` does the same, and its recorded-interval check
+confirms it. The docs claim covers only these configurations: multi-arm designs, the identity link
+with a covariate part, odds ratios and other learners are not run and the docs say so.
+
+**Nested sub-study** (cells marked nested, A0 as reference): 40 designs per cell, each one data set
+and one fit, then the same test under 20 refute seeds on that fit (the loop reuses the fit). Each
+record keeps, per seed, the log SE ratio, its delta variance, verdict, rung and readings.
+
+**Seed streams** (`f6_level.py` docstring; X173 probes used 173_000_000 to 173_899_999):
+
+| stream | seed |
+| --- | --- |
+| primary run k of cell i | 174_000_000 + 100_000 i + k, k < 3,200 |
+| nested design d of cell i | 174_000_000 + 100_000 i + 50_000 + d, d < 40 |
+| nested refute seed j | 174_500_000 + 10_000 i + 100 d + j, j < 20 |
+| A0 spare anchor stream | 174_700_000 + k |
+| fix confirmation stream | 174_800_000 + 10_000 i + k |
+| analysis bootstrap / injection | 174_900_001 / 174_900_002 |
+
+One integer per primary run seeds the data, the folds and the refute; the refute's child seeds are
+hashed from it by `_generated_child_seeds`, so the three never share a stream position.
+
+**Cost.** Primaries about 140 core-hours (3,200 runs x the per-run seconds above), nested about 18
+(40 x 20 x per-run seconds over seven cells), so about 160 core-hours. Six cloud runners of four
+cores, about 7 hours each (assignment in the runner brief). Smoke runs of every cell and of an A0
+nested design completed on tmle `0af2a366` with scikit-learn 1.9.1 (the runner venv pins
+scikit-learn below 1.10).
 
 ### 4.1 Controls
 
-- **Anchor (A0).** The Gaussian rate must land within its Wilson interval of 1/15 = 0.067 (p01
-  measured 0.070 on the same law); otherwise the harness, not the process, is suspect and no other
-  cell is read.
+- **Anchor (A0).** 1/15 must lie inside A0's Wilson 95% interval. If not, the runner reruns A0 once
+  on the spare stream (3,200 runs). If the spare also misses, no other cell is read and the
+  harness is investigated.
+- **Run validity.** Every run must reach rung L2 with a verdict (`passed` not None) and raise no
+  exception. `f6_level.py` records an exception instead of dropping it; any error or non-L2 run is
+  investigated before its cell is read.
 - **Recorded-interval check.** `f6_analyze.py` recomputes each run's SE-ratio interval from the
-  stored draws; it must equal the recorded reading to 1e-12 in every run, so the offline
-  decomposition and mutation readouts use exactly the shipped interval (smoke: max difference
-  2.2e-16).
-- **Mutation control (offline).** On A0, every reported SE times 0.85 must fail the SE-ratio
-  reading in at least 0.90 of runs, showing the readout can see an SE that is 15% short.
+  stored draws; it must match the recorded reading to 1e-12 in every run (smoke: at most 2.2e-16,
+  including the RiskRatio cell on the log scale).
+- **Injection (a), between-design power (offline, nested cells).** Add a per-design log-SE shift
+  drawn from N(0, 0.02^2) to every seed of the design (it adds exactly to the log ratio and leaves
+  the delta variance unchanged). The between-design CI must then exclude 0. A between-design sd of
+  0.02 is the size that would take the total sd from about 0.035 to G's 0.041.
+- **Injection (b), mean-shift power (offline, primary cells).** Multiply every SE by exp(0.01). The
+  upper-edge SE-ratio crossings must rise and the mean-log-ratio CI half-width must be at most 0.005.
+- **Injection (c), calibration power (offline, nested cells).** Multiply every delta variance by 0.7
+  (the reported interval too narrow). The calibration CI must then exclude 1 from above.
+
+A cell whose injection fails has no power for that cause; the report says the cause is unresolved
+for that cell rather than absent.
 
 ## 5. Readouts and declared decisions
 
-### 5.1 Readouts per cell
+### 5.1 Readouts
 
-Fail rate with Wilson 95% interval; fails per reading; mean log SE ratio; across-run variance of
-the log ratio (total), mean within-run delta variance (within), their difference (between) with a
-2,000-resample run bootstrap interval; the variance of the within-standardized log ratio (z var,
-1 when the within interval accounts for all run-to-run spread).
+Per primary cell: fail rate with a Wilson interval at z = 2.865 (Bonferroni over the 12 primary
+cells, 1 - 0.05/12 two-sided; A0 at 1.96); fails per reading and per edge (low, high); mean log SE
+ratio with its CI at the same z; across-run variance of the log ratio and mean delta variance; the
+variance of the within-standardized log ratio (z var) divided by A0's (the reference, not 1).
+
+Per nested cell: the **calibration ratio**, mean over designs of the seed-to-seed variance of the
+log ratio divided by the mean delta variance (1 when the reported interval matches the spread on
+one design); the **between-design variance**, variance of the per-design mean log ratio minus the
+seed-to-seed variance over 20; each with a 2,000-resample design bootstrap CI at 1 - 0.05/6 (6
+tested cells; A0 at 95%).
 
 ### 5.2 Decisions (fixed before the run)
 
-Precision: at a rate of 0.11 and 1,200 runs the Wilson half-width is about 0.018.
+Branch probabilities at 3,200 runs and z = 2.865 (the broken bound needs at least 369 fails, holds
+at most 271): true rate 0.11 reads broken with probability 0.18, 0.12 with 0.80, 0.13 with 0.99;
+0.08 reads holds with probability 0.84, 0.09 with 0.15. Rates between about 0.09 and 0.11 mostly
+read inconclusive, which section 5.2.3 handles without hiding them.
 
-1. **Promise holds** (every primary cell's Wilson upper bound at or below 0.10): the docs replace
-   the "unmeasured" sentence with the measured rate per process and the study is registered. F6
-   closes as docs.
-2. **Promise broken** (any primary cell's Wilson lower bound above 0.10): a fix inside the row,
-   chosen by Q3 and reviewed by Opus before it is coded:
-   - if z var is above 1 with the between-design variance not distinguishable from 0, the
-     within-run interval is too narrow: replace the delta interval of the log ratio by one that
-     covers (candidate: a run-level bootstrap of the joint moments), evaluated offline on the
-     stored draws of this study;
-   - if the between-design variance is positive (bootstrap interval above 0), the held design moves
-     the conditional SE ratio. A single run cannot estimate that term, so the fix is a declared
-     between-design allowance on the log-ratio interval, calibrated on this study's cells and set
-     per outcome family; the docs say the allowance is calibrated on these laws only.
-   Either fix is then confirmed on a fresh seed stream (cells re-run at 174_800_000 + 10_000 i + k,
-   1,200 runs each, primary cells only) so the rule is not judged on the data that chose it; the
-   confirmation must meet decision 1. The fix lands in one tmle PR with the docs.
-3. **Inconclusive** (a Wilson interval straddles 0.10, none above): the docs state the measured
-   rate and interval per process and say the promise of 0.90 is met only to within that interval;
-   no code change. This keeps the promise honest without lowering a band.
-4. Q4 is descriptive: the docs say whether the excess shrinks from n = 1,000 to 4,000.
+1. **Promise holds** (every primary Wilson upper bound at or below 0.10): the docs replace the
+   "unmeasured" sentence with the measured rate per configuration. F6 closes as docs.
+2. **Promise broken** (any primary Wilson lower bound above 0.10): for each broken cell, Q3 routes:
+   - **(a) interval too narrow** (calibration CI above 1, in that cell or, for cells without a
+     nested study, in the nested cell of the same test and family): replace the delta interval of
+     the log ratio by one that covers the seed-to-seed spread (candidate: a run-level bootstrap of
+     the joint moments), evaluated offline on this study's stored draws, Opus-reviewed before it is
+     coded, then confirmed on the fresh stream (primary cells, 3,200 runs each), where it must meet
+     decision 1. The fix lands in one tmle PR with the docs.
+   - **(b) between-design movement** (between CI above 0): first read Q4. If the excess shrinks with
+     n, the exactness claim holds only asymptotically: correct the docs (and the theory note in
+     `validation-methods.md`) to say the conditional SE ratio varies across designs at finite n by
+     about the measured sd, with the rate per configuration. No interval change in this branch. Any
+     between-design allowance on the interval is a looser band in effect and changes what the
+     reading tests, so it needs its own Opus review and confirmation on a held-out law (different
+     prevalence, propensity and n), not only fresh seeds, before it is proposed to Eric.
+   - **(c) mean shift** (mean-log-ratio CI excludes 0, fails concentrated on one edge): the reported
+     SE is conditionally biased for this configuration. This routes to the docs and the theory note
+     (which estimator's SE is biased, by how much), with a fix to the SE itself if a derivation
+     shows one, never an interval change.
+   Causes can co-occur; each one found is acted on.
+3. **Inconclusive** (some Wilson interval straddles 0.10, none above): the docs state the measured
+   rate and interval per configuration and say the 0.90 promise is met only to within that
+   interval; Q3 readouts are reported as context. No code change.
+4. Q4 is descriptive: the docs say whether the excess shrinks from n = 1,000 to 4,000 (G1 against
+   G2, H1 against H2).
 
 No band, threshold or the 400-draw minimum changes in any branch without a further Opus review.
 
 ## 6. Outputs and registration
 
-Runs append to `rows/X173/fixes/F6/out/f6_<cell>.jsonl` on the runner branch (gzip on commit,
-`git add -f`), with hourly checkpoint pushes. The runner reports the `f6_analyze.py` table once.
-The row thread interprets per section 5, registers the table in `rows/X143/audit-evidence-X173.md`
-and edits `validation-methods.md` in a tmle PR.
+Runs append to `rows/X173/fixes/F6/out/f6_<cell>.jsonl` (primary), `f6_<cell>_nested.jsonl` and
+`f6_A0_sim_gauss_spare.jsonl` on the runner branch (gzip on commit, `git add -f`), with hourly
+checkpoint pushes. Each runner reports the `f6_analyze.py` output once. The row thread interprets
+per section 5, registers the table in `rows/X143/audit-evidence-X173.md` and edits
+`validation-methods.md` in a tmle PR.
+
+## 7. Review findings and answers
+
+| # | finding | answer |
+| --- | --- | --- |
+| 1 | blocker: decomposition cannot split a narrow interval from design movement | nested sub-study, calibration ratio and between-design variance (4, 5.1), routed in 5.2.2 |
+| 2 | per-edge fails, mean log ratio, mean-shift cause | 5.1 readouts; cause (c) in 2 and 5.2.2 |
+| 3 | between-design allowance is a looser band | 5.2.2(b): docs/theory first, allowance only with own review and held-out law |
+| 4 | coverage of configurations | G3 rare, G4 binary cross-fit, B1 bounded plasmode, R1 RiskRatio, T1 ATT; scope sentence in 4 |
+| 5 | 1,200 runs too few | 3,200 per primary; branch probabilities in 5.2 |
+| 6 | SE x 0.85 control tests nothing in question | replaced by injections (a), (b), (c) in 4.1 |
+| 7 | require L2 and a verdict | run-validity control in 4.1; exceptions recorded |
+| 8 | multiplicity | Bonferroni z = 2.865 for primaries, 1 - 0.05/6 for nested CIs |
+| 9 | anchor rule | 1/15 inside A0's Wilson interval; one spare-stream rerun (4.1) |
+| 10 | z var reference | reported against A0's z var (5.1) |
+| 11 | shared seed integer | stated in 4 (seed streams) |
+| 12 | section 3 overstated exact fit | section 3 rewritten |

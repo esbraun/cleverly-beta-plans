@@ -1,4 +1,4 @@
-"""Shared law for X173 probes.
+"""Shared law for X173 probes (F6 copy: adds the binary ``intercept``, default -0.2 as in the probes).
 
 W ~ N(0, I_p), A | W ~ Bernoulli(expit(0.4 W1 - 0.3 W2)), Y = 0.5 A + W1 - 0.5 W2 + N(0, 1)
 (``kind="gaussian"``) or Y ~ Bernoulli(expit(-0.2 + 0.5 A + 0.5 W1 - 0.4 W2)) (``"binary"``).
@@ -14,7 +14,7 @@ def expit(x):
     return 1.0 / (1.0 + np.exp(-x))
 
 
-def frame(n, seed, *, kind="gaussian", p=2, bounded=False, pcoef=(0.4, -0.3)):
+def frame(n, seed, *, kind="gaussian", p=2, bounded=False, pcoef=(0.4, -0.3), intercept=-0.2):
     rng = np.random.default_rng(seed)
     w = rng.standard_normal((n, p))
     a = (rng.uniform(size=n) < expit(pcoef[0] * w[:, 0] + pcoef[1] * w[:, 1])).astype(int)
@@ -23,7 +23,7 @@ def frame(n, seed, *, kind="gaussian", p=2, bounded=False, pcoef=(0.4, -0.3)):
         if bounded:
             y = np.clip(y, -5.0, 5.0)
     else:
-        y = (rng.uniform(size=n) < expit(-0.2 + 0.5 * a + 0.5 * w[:, 0] - 0.4 * w[:, 1])).astype(float)
+        y = (rng.uniform(size=n) < expit(intercept + 0.5 * a + 0.5 * w[:, 0] - 0.4 * w[:, 1])).astype(float)
     f = pd.DataFrame(w, columns=[f"W{j + 1}" for j in range(p)])
     f["A"] = a
     f["Y"] = y
