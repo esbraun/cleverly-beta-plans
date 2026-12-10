@@ -57,7 +57,7 @@ k = 3 SE unless stated; the smoke alarm rule is the plan's (coverage below 0.90,
 | one giant cluster; few clusters | SNMM pass (single cluster refused, 10 clusters `few_cluster_plugin`); BP **X165-F2** (fewer than 40 clusters crash at the default band; 60 clusters fit) |
 | p > n features | SNMM and BP: `GLM` singular `DataError` naming separation (p03, p08) |
 | ties at one time, no events in an arm (SEP) | pass (p07, p07b): no follower refused with a named regimen; no relapse in arm 1 gives `constant_node_plugin` with a warning |
-| a dataset generator outside its documented range | **X165-F8** (`make_point_survival(causes=3)` raw `KeyError`) |
+| a dataset generator outside its documented range | **X165-F8** (`make_point_survival(causes=3)` raw `KeyError`); fixed with X183 in cleverly-tmle #1116 |
 | user frame not mutated | pass (p03, p04, p07) |
 
 ## C4 errors and refusals
