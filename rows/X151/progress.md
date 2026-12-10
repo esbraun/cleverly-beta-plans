@@ -2,20 +2,22 @@
 
 ## Current state
 
-- F5 D5 DECLARED, NOT LAUNCHED (2026-12-10): D4 ran (phase A, SL) and selected none: rule 6'
-  (`fixes/F5/d4/result/`, commit 79cec5e2). At F = 20 rules 1', 2' and 3'(b) pass at every b;
-  3'(a) fails on the ATT only (law average 0.9876 < 0.99); F = 15 fails rule 1' (L0.01_noid EY1,
-  ATE near the floor). Phase B not run. Review `fixes/F5/d4/review-rule6.md` (fbfb2de5): rule 6'
-  stands, F5 does not ship on D4; the ATT/ATC label count must read the one-ε contrast column
-  pooled over both arms, (n_t + S_c)²/(n_t + Q_c); factor unchanged; no threshold moves; fresh
-  stream. Done: plan rev 5.3 addendum (6b.3, 6b.7 item 3); `fixes/F5/d5/` (code, witness and
-  mutation tests, outcome-blind precheck, declaration, runner brief, smoke). Precheck: ATT 3'(a)
-  law average at F = 20 0.9869 -> 0.9961; OC P(rule 6') 0.000, P(F = 15) 0.015-0.035, expected
-  selection F = 20 at b = 0-1. Clustered ATT label stays on the row pooled count (6b.3 lead rule),
-  a deviation from the review's "cluster-sum analogue" wording: for the pre-run design review.
-  Library: cleverly-tmle `db1ffa44cc` on `claude/project-thread-rnoq4v` (pooled label count,
-  factor unchanged, TODO(X151-F5) pointing at D5). Next: design review of d5, then set `RUN=` in
-  `fixes/F5/d5/runner-brief.md` and launch A (2 shards), SL (3), B (3) after selection; 60.3 CPU-h.
+- F5 D5 READY at RUN=9daf50e2236e299102083cba9758112bd57aad85 (2026-12-10), not launched. D4 ran
+  (phase A, SL) and selected none: rule 6' (`fixes/F5/d4/result/`, commit 79cec5e2); 3'(a) failed on
+  the ATT only at F = 20, F = 15 failed rule 1'. Review `fixes/F5/d4/review-rule6.md` (fbfb2de5):
+  the ATT/ATC label count reads the one-ε contrast column pooled over both arms; factor unchanged;
+  no threshold moves; fresh stream. Design review `fixes/F5/d5/design-review.md` (f9705ed2): ready
+  after F-1 and F-2, both applied. F-1: routing reads min(p1 t_c_fac, p1 t_c_lab) ≥ 400 (bar
+  unchanged); gates the ATT of S0.01_2, S0.02_2, S0.02_3 (smoke: 17 of 173 routed, was 20); tests
+  30/30 with a factor-only mutation failing 3; re-smoke at 0e7b3a60 clean. F-2: outcome-blind OC
+  band (`d5/precheck.py`, `precheck-output.txt`): P(rule 6') is conditional on the unknown
+  coverage p_new of the ~1.3-1.7k newly supported ATT fits: plug-in / D3 − 0.005 = 0.000 / 0.004
+  at p_new 0.95, 0.004 / 0.114 at 0.935, 0.17 / 0.47 at 0.92, 0.54 / 0.78 at 0.90, ≥ 0.86 at 0.87;
+  F = 25 fallback passes 3'(a) in only 0.41 of runs (ATE 0.9898). Clustered ATT label stays on the
+  row pooled count (design review F-3 agrees). Library: cleverly-tmle `db1ffa44cc`; the run pins
+  `a8e33bfe`. Shards (unchanged from D4, 60.3 CPU-h): A 2 × (240 units, 60,000 reps, 3.4 CPU-h) at
+  RUN; SL 3 × (21/21/20 units, 9.2/9.2/8.8 CPU-h) at RUN; B 3 × (20 units, 8.8 CPU-h) at RUN_B after
+  `d5_select.py select` and `calibration`. Next: row thread launches A and SL.
 - SHIP-SOONER CARD PENDING WITH ERIC (F5 for 0.2.11): (i) ship the correction as a stopgap,
   explicitly experimental, no validation claim, release note citing D4's rule 6' (recommended by
   the row thread for users now; shipped ATT coverage 0.84-0.90 at low counts is exploratory
