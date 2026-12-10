@@ -268,3 +268,10 @@ One dated entry per step, newest last.
   tests 9 pass; provenance, seed-roots, tiers and arm-leverage tests pass); smoke 4 reps a core
   cell and 1 SL fit, 0 errors, parity 0, safety 0 mismatches, C4 drop 0.5 / width 1.09. Runner
   brief written with `RUN` unset. Design review next.
+- 2026-12-10: Regen brief design review fixed (B1-B3, M1-M8, m1-m6) in `fixes/regen/`: OVB, OVB-plugin
+  and riesz_weak_overlap unconditional (OVB-plugin measured ~25 core-h, was 228); Docker rows local
+  (cloud dockerd starts but R images fail to build: CRAN blocked); sklearn<1.10 pin and RUN checks
+  in every set-up; env files, PID/done polling, scoped checkpoints, push retry, red-verdict rule,
+  asymmetric refresh step. M6 dropped riesz_direct (reproduces; no Riesz label column). M7 V3-vs-V0
+  byte check added lmtp_clustered_ltmle to S1. Total ~2,081 core-h; F5/regen-inventory.md historical.
+  Nothing launched.

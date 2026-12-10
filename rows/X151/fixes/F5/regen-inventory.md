@@ -1,5 +1,8 @@
 # X151-F5 regeneration inventory (at the F5 code)
 
+**Historical.** Superseded by `../regen/inventory.md` and `../regen/runner-brief.md`; do not run
+from this file.
+
 **Joint run:** `../regen/inventory.md` and `../regen/runner-brief.md` (2026-12-10) carry this
 inventory forward to the F5 head with F1 Part 2 and assign runners.
 
