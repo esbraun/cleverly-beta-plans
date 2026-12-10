@@ -1,0 +1,22 @@
+family / fitted / n: cells, min, median, max of MARGIN x draw / peak (fitted cells)
+hazard_separable        5000   48   1.35   1.75   2.50
+hazard_separable       20000   48   1.35   1.49   1.78
+hazard_separable      100000    2   1.35   1.38   1.41
+
+checked cells (not fitted): predicted_bytes / peak
+twin      hazard_separable     20000   1.46  est=hz_separable T=4 R=4 folds=3 H=4 J=2 P=2 B=None k=0 levels=2 censor=False repeats=1 boot=0
+variants  hazard_separable     20000   1.46  est=hz_separable T=4 R=4 folds=3 H=4 J=2 P=2 B=None k=0 levels=2 censor=False repeats=1 boot=0
+variants  hazard_separable      5000   1.74  est=hz_separable T=4 R=4 folds=3 H=4 J=2 P=2 B=None k=0 levels=2 censor=False repeats=1 boot=0
+
+over every fitted and checked cell (default-library cells apart): min 1.35, max 2.50
+
+constants: {
+ "hazard_separable": {
+  "FRT": 0.00203398437500291,
+  "RHJ": 12.8427764090402,
+  "RSJ": 18.526549142020087,
+  "T": 73.013057437221,
+  "Tp": 0.7070639783296108,
+  "c0": 15579414.785714269
+ }
+}
