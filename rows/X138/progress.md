@@ -2,7 +2,7 @@
 
 ## Current state
 
-- State: p02b calibration finished 12-11 05:38Z (plans #1574, merged into `claude/x138-plan`).
+- State (history): p02b calibration finished 12-11 05:38Z (plans #1574, merged into `claude/x138-plan`).
   p03b `--final` (one-thread forms; laptop arm not passed) FAILS the declared holdout gate for
   5 of 6 (member, task): only forest regression is within 1.5x on every holdout and engine
   design. Output: `probes/p03b-results.txt`, `probes/p03b-results.json`. Pattern: boosting
@@ -15,19 +15,21 @@
 - tmle `claude/x138-cost` d59c86c8 (PR #1098, CI green): also carries the X169-F1 serial-work
   hooks (`SerialWork`, `PlannedFits.serial_work`, `_cost_serial_work`). COSTS still the p03
   placeholder.
-- Open decisions: Eric's card (12-11) on the holdout failure: re-plan the forms (rev 6, fresh
-  holdouts), ship per the declared rule (forest regression priced only), or ship this fit
-  stating its miss. The 12-09 card (recalibrate / pilot / ship) is superseded.
-- Rev 6 (re-plan, recommended option, done while the card waits): `plan-a1-rev6.md` rev 6.2
-  (Fable draft; Opus design reviews 5, 6, 7 remediated; gate now stated as same-session,
-  SPREAD never widened). p02c harness `probes/p02c_calibrate.py`, queue/heavy/seeds and
-  engine designs committed (5f8ef1d); brief `brief-calibrate-c.md` pins tmle d59c86c8,
-  ~16.3 h, 20 h hard stop, checkpoints to `claude/x138-calibrate-c`.
-- Next step: the coordinator holds the p02c runner until Eric answers the card; it starts it
-  if he picks the re-plan. Then write p03c_fit.py (rules in rev 6.2), refit with --final,
-  put COSTS into `_cost.py` (+ SPREAD docstring per rev 6), re-execute learner-choice
-  notebook, witnesses, merge #1098. If he picks a ship option: put the p03b fit in per that
-  option and merge.
+- Decisions: Eric chose "Re-plan the cost formulas" (card, 12-11 14:30Z). No open decisions.
+- Rev 6.3 (`plan-a1-rev6.md`, section 7): p02c attempt 1 (runner on `claude/x138-calibrate-c`,
+  archive in plans #1589, NOT merged, kept as the record) stopped at ~6.3 h on the 25% discard
+  rule (6 of 8 windows). Diagnosis: closing sentinel sets read the state of the worker that ran
+  the window, not the machine; a real 12-16% slow phase (windows 2-5) went unseen. Fix: the
+  closing set runs in a fresh worker that then runs the next window; other-CPU accounting
+  fixed; records carry clock/pid/worker_seq; `archive --attempt N`. No gate, band or SPREAD
+  changed. Attempt 1 data not reused; its sealed.jsonl stays hashed and unopened
+  (sha256 7518fa57...). Review 8 (Opus): ready (d0d8ec5d); projection room is thin (~17.9 h
+  vs 18.22 h), disclosed in section 6.
+- Next step: attempt 2 runner (Sonnet medium) from `brief-calibrate-c.md` at d0d8ec5d or later,
+  results to `claude/x138-calibrate-d`, reports to "Finish X138 part A". Meanwhile write
+  p03c_fit.py. Then refit with --final, COSTS + SPREAD docstring into `_cost.py`, merge main
+  into #1098 (it has a conflict), re-execute learner-choice notebook, witnesses p04/p06/p08,
+  results plans PR, merge #1098.
 
 ## Log
 
@@ -44,3 +46,4 @@ One dated entry per step, newest last.
 - 12-09 18:20Z: p03b_fit.py written (plan-a1 rev 5 items 4, 6, 7 and review-4 rules; holdouts/engine only under --final). Smoke on the partial grid (classification core, 70 cells per member): (A) chosen for all three; lasso classifier LOCO RMSE 0.84 (beta at its 1.5 bound), watch on the full grid. Thread, laptop-agreement and factor paths exercised on substitute data; literals round-trip through _cost.
 - 12-11 05:45Z: p02b finished (#1574); p03b --final fails the holdout gate for 5 of 6 (member, task); card to Eric.
 - 2026-12-11 07:10Z: rev 6.2 plan through reviews 5-7; p02c harness and brief committed (5f8ef1d); runner held for Eric's card.
+- 2026-12-11: Eric picked the re-plan; p02c attempt 1 stopped (discards); rev 6.3 fix (c34efa06), review 8 ready (d0d8ec5d); attempt 2 requested.
