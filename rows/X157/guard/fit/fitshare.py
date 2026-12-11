@@ -16,7 +16,7 @@ pre-X137 code, and at the one re-measured shape (IPSI T8, F 10, 100k, j 4) curre
 Per family and fold count of the grid {3, 5, 10, 20}, a two-stage linear program:
   safety     M U >= max(FLOOR G, P, G) on every row of that fold count;
   stage 1    minimise the largest M U / G over the rows;
-  stage 2    at that largest ratio, minimise the sum of M U / G;
+  stage 2    at that largest ratio, minimise c (the term that does not grow with n);
 with m >= 1 and w, c >= 0.  w and m are then rounded up to three decimals and c up to a whole MiB,
 which keeps every constraint.  Rows at fold counts off the grid (SDR 7) are checked through
 ``share()``'s interpolation, not fitted.
