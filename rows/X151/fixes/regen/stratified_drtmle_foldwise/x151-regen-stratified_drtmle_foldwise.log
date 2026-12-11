@@ -31,3 +31,11 @@ run scratch: /root/.cache/cleverly/runs/stratified-drtmle-foldwise/e1964b1ac310
 regenerating DR-TMLE with baseline strata and fold-wise reduced regressions: 4000 x n=2000
 reusing the cached Python phase in /root/.cache/cleverly/runs/stratified-drtmle-foldwise/e1964b1ac310
 cleverly-drtmle-foldwise/properties: reusing 1923 checkpointed replicates
+/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/externals/loky/backend/resource_tracker.py:444: UserWarning: resource_tracker: There appear to be 10 leaked semlock objects to clean up at shutdown: {'/loky-494-ubmptazi': 1, '/loky-494-78y0g8ul': 1, '/loky-494-jkfz6sq3': 1, '/loky-494-lk_egw7h': 1, '/loky-494-k8b52ro8': 1, '/loky-494-649cfx3r': 1, '/loky-494-x85_pqgq': 1, '/loky-494-5s_pazs6': 1, '/loky-494-co1qn9za': 1, '/loky-494-ixrsl10l': 1}
+  warnings.warn(
+/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/externals/loky/backend/resource_tracker.py:444: UserWarning: resource_tracker: There appear to be 8 leaked folder objects to clean up at shutdown: {'/dev/shm/joblib_memmapping_folder_494_180274077a194eccb80d62fb464a8fb3_2dc6aad515884daeb3e658ca9ddc11cf': 1, '/dev/shm/joblib_memmapping_folder_494_dfbc84a7464a4915831757e040a91ed3_f498c169bf274c86a3e4e2a338335394': 1, '/dev/shm/joblib_memmapping_folder_494_87b0a199d20343e6b15a4027fc064bf2_fc3fe4ff01e74b58946d1effa0f33617': 1, '/dev/shm/joblib_memmapping_folder_494_f69c29e19ef8498eb9349af37bde6b56_e6d9236b9194479b9b3aa7c04e7d3dea': 1, '/dev/shm/joblib_memmapping_folder_494_96177f3b7473469186b509efe6f7db69_52cff5541d8743f98ab749af92941633': 1, '/dev/shm/joblib_memmapping_folder_494_61ea91797c3448b099b4f04431157fa7_b031027d88534d36b6de469ccff9e80c': 1, '/dev/shm/joblib_memmapping_folder_494_005c8e52b67f4ba3921128deb23b81db_abf2b62363cc4785a6a7e86047d4a5a6': 1, '/dev/shm/joblib_memmapping_folder_494_005c8e52b67f4ba3921128deb23b81db_d813993f444f4d43b15e7d9f1edb2b10': 1}
+  warnings.warn(
+run scratch: /root/.cache/cleverly/runs/stratified-drtmle-foldwise/e1964b1ac310
+regenerating DR-TMLE with baseline strata and fold-wise reduced regressions: 4000 x n=2000
+reusing the cached Python phase in /root/.cache/cleverly/runs/stratified-drtmle-foldwise/e1964b1ac310
+cleverly-drtmle-foldwise/properties: reusing 3421 checkpointed replicates
