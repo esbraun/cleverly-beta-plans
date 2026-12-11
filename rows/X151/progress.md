@@ -170,3 +170,13 @@ One dated entry per step, newest last.
   Rerun brief `fixes/regen/rerun-3.md` (local L-A2R, full refit, ~10 h) requested. Note for the
   implementation review: a withheld clustered weighted estimate keeps its builder's one-per-row
   centring for plugin_std_error (restamp_cluster_reference re-centres only shown intervals).
+
+### 2026-12-11 10:40Z: local joint-control crash, rerun-4
+
+- Collected L-D1 `drtmle_stratified` (tmle 150060010d, cherry-pick of b9aae2bb).
+- L-D1 `drtmle_mar_multi_arm` and L-D2 `adaptive_iptw` crashed on the joint-control assertion
+  at RUN 9029c60e. Cause: the local queue ran without 48b65a74 (`_normal_equivalent`), the fix
+  the cloud S1 reruns already carry. No new code; all remaining local rows move to
+  RUN daf64b25 (rerun-4.md). Scan at daf64b25: 2,400/2,400 multi-arm calibration fits read the
+  critical value exactly at both limits of every estimand.
+- Lesson: when a harness fix lands mid-regen, re-pin every queued runner that has not started.
