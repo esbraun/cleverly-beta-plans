@@ -4,3 +4,9 @@ regenerating point-treatment refutation verdict rules: 1000 x n=2000
   warnings.warn(
 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/externals/loky/backend/resource_tracker.py:444: UserWarning: resource_tracker: There appear to be 6 leaked folder objects to clean up at shutdown: {'/dev/shm/joblib_memmapping_folder_1721_81d2f97c30a54829aaed49b8c528df25_7a46416be1884473a14cb83015e82312': 1, '/dev/shm/joblib_memmapping_folder_1721_c32729113b5c4ba79f7bd59ddc6e1180_ebc5b1ccba2a46cd85e5d64bbf5cc56a': 1, '/dev/shm/joblib_memmapping_folder_1721_1b21d6b9aa634e98a5d6eb27cf88399e_956006d7587f4fa282a5ff58961341da': 1, '/dev/shm/joblib_memmapping_folder_1721_e6ac0b8e4cf64cf39a3acff6f099f277_1a986dfeaa054d37a0c97d93bf168cad': 1, '/dev/shm/joblib_memmapping_folder_1721_2711de7b58a74dc7bb9896d8cd2cd83e_0cd8d6f5a4e64b6ab800ef488f6536f2': 1, '/dev/shm/joblib_memmapping_folder_1721_81d2f97c30a54829aaed49b8c528df25_b882b4472e6547e1b0d7e99e27769652': 1}
   warnings.warn(
+refused: the scratch --output /tmp/claude-0/x151-regen-refuter_calibration_point-out is not empty
+run scratch: /root/.cache/cleverly/runs/refuter-calibration-point/e36aba64b0e8
+removed the lock of a dead driver (pid 1721) on /root/.cache/cleverly/runs/refuter-calibration-point/e36aba64b0e8/_lock
+regenerating point-treatment refutation verdict rules: 1000 x n=2000
+reusing the cached Python phase in /root/.cache/cleverly/runs/refuter-calibration-point/e36aba64b0e8
+cleverly-refute-point/properties: reusing 518 checkpointed replicates
