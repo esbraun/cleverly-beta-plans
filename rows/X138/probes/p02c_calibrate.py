@@ -1,4 +1,4 @@
-"""X138 p02c: calibration run of plan-a1-rev6.md (revision 6.2), section 3.
+"""X138 p02c: calibration run of plan-a1-rev6.md (revision 6.3), section 3.
 
 Usage (from the plans repo root, cleverly-tmle's venv; no OMP/BLAS thread variable set):
 
@@ -21,8 +21,9 @@ estimate, from p02b medians as in the plan's budget). Both are committed before 
 pair's hull are exactly the plan's list. Engine designs are reported, not compared.
 
 ``run`` is the one parent process (3.1). It checks the environment and the hull, runs the
-burn-in, then the blocks in windows closed by sentinel sets, with a worker process that is
-replaced after every set between windows and warmed up once per member. After block 1 it takes
+burn-in, then the blocks in windows closed by sentinel sets. Each set between windows runs in a
+fresh worker (spawn, then a warm-up once per member, then the set), and that worker then runs
+the next window's fits (rev 6.3: attempt 1's in-window sets read worker state, not the machine). After block 1 it takes
 the single projection and trims or stops (3.4). Rerun unchanged after any crash: it resumes
 from the ledger under the restart rules (2 h, same boot, settling, at most two restarts). On a
 stop it exits 2 and the attempt is over; ``archive`` moves its records to
@@ -601,7 +602,7 @@ def cmd_queue(args) -> None:
         for name in ENGINE:
             raw = (designs_dir / f"{name}.npz").read_bytes()
             engine_sha[name] = hashlib.sha256(raw).hexdigest()
-    queue = {"plan": "plan-a1-rev6.md rev 6.2", "mode": "dry" if args.dry else "real",
+    queue = {"plan": "plan-a1-rev6.md rev 6.3", "mode": "dry" if args.dry else "real",
              "config": config, "designs_dir": str(designs_dir), "engine_sha256": engine_sha,
              "trim_items": trims, "blocks": blocks, "seeds": seeds}
     (out / "queue.json").write_text(json.dumps(queue, indent=0) + "\n")
@@ -849,6 +850,9 @@ def pid_cpu_s(pid: int) -> float:
     return sum(int(v) for v in fields[11:15]) / os.sysconf("SC_CLK_TCK")
 
 
+HARNESS = "plan-a1-rev6.md rev 6.3"  # the queue may predate it; the launch records both
+
+
 class Run:
     def __init__(self, out: Path, inject: dict):
         self.out = out
@@ -862,6 +866,7 @@ class Run:
         self.f_sent = out / "sentinels.jsonl"
         self.f_prog = out / "progress.jsonl"
         self.worker = None
+        self.worker_seq = 0
         self.conn = None
         self.worker_born = 0.0
         self.set_count = 0
@@ -914,6 +919,7 @@ class Run:
                                   args=(child, self.queue["designs_dir"],
                                         self.cfg["short_fit_s"]), daemon=True)
         self.worker.start()
+        self.worker_seq += 1
         self.conn = parent
         self.call("warmup")
         self.worker_born = self.clock()
@@ -1083,7 +1089,7 @@ class Run:
             self.session = 0
             self.clock0 = 0.0
             self.ledger({"ev": "launch", "boot_id": boot_id(), "plan": self.queue["plan"],
-                         "mode": self.queue["mode"]})
+                         "harness": HARNESS, "mode": self.queue["mode"]})
         else:
             self.session = st["restarts"] + 1
             last = max(p.stat().st_mtime for p in (self.f_prog, self.f_sent, self.f_grid,
@@ -1155,9 +1161,11 @@ class Run:
                 self.sentinel_rec({"type": "block_start", "block": 1})
             while blocks[b]:
                 if self.window_start is None:
-                    # The set that closed the last window ran in the old worker; replace it, and
-                    # the new worker's warm-up precedes this window's first fit (3.1, R7-m1).
-                    self.new_worker()
+                    # The set that opens this window ran in a fresh worker (close_window, or
+                    # the burn-in or settling worker, which ran only sets); that worker runs
+                    # this window's fits (3.1, rev 6.3).
+                    if self.worker is None:
+                        self.new_worker()
                     self.ledger({"ev": "window_open", "window": window, "block": b,
                                  "open_pass": open_pass})
                     cur = {"window": window, "block": b, "fits": [], "open_pass": open_pass}
@@ -1186,7 +1194,8 @@ class Run:
         crash_at = self.inject.get("crash_after_fits")
         res = self.call("fit", it)
         base = {"id": it["id"], "cell": it["cell"], "block": it["block"],
-                "window": cur["window"], "session": self.session, "kind": it["kind"],
+                "window": cur["window"], "session": self.session, "clock": round(self.clock(), 1),
+                "pid": self.worker.pid, "worker_seq": self.worker_seq, "kind": it["kind"],
                 "task": it["task"], "member": it["member"], "design": it["design"]["key"],
                 "counts": res["counts"], "rows": res["rows"],
                 "encoded_width": res["encoded_width"], "observed_prev": res["observed_prev"]}
@@ -1208,13 +1217,19 @@ class Run:
             os._exit(3)
 
     def close_window(self, cur: dict, blocks: dict, closed: list) -> bool:
-        rec = self.run_set("window")
+        # The closing set runs in a fresh worker, never in the worker that ran the window's
+        # fits (3.1, rev 6.3); the fresh worker then runs the next window. Other-process CPU
+        # subtracts the old worker's share, the whole of the new worker and the parent.
         t0, busy0, w0, own0 = self.window_start
+        old_delta = pid_cpu_s(self.worker.pid) - w0
+        self.new_worker()
+        rec = self.run_set("window")
         wall = self.clock() - t0
         busy1 = proc_busy_s()
+        new_cpu = pid_cpu_s(self.worker.pid)
         other = None
         if busy0 is not None and busy1 is not None and wall > 0:
-            other = ((busy1 - busy0) - (pid_cpu_s(self.worker.pid) - w0)
+            other = ((busy1 - busy0) - old_delta - new_cpu
                      - (self._own_cpu() - own0)) / wall
         self.sentinel_rec({"type": "window_cpu", "window": cur["window"],
                            "other_cpu_frac": other})
@@ -1301,10 +1316,12 @@ def cmd_status(args) -> None:
 
 def cmd_archive(args) -> None:
     out = Path(args.out)
-    i = 1
-    while (out.parent / f"p02c-attempt-{i}").exists():
+    i = args.attempt or 1
+    while args.attempt is None and (out.parent / f"p02c-attempt-{i}").exists():
         i += 1
     dest = out.parent / f"p02c-attempt-{i}"
+    if dest.exists():
+        raise SystemExit(f"{dest} exists; choose another --attempt")
     dest.mkdir()
     sealed = out / "sealed.jsonl"
     digest = hashlib.sha256(sealed.read_bytes() if sealed.exists() else b"").hexdigest()
@@ -1400,8 +1417,12 @@ def main() -> None:
     p.add_argument("--designs", required=True)
     p.add_argument("--out", required=True)
     p.add_argument("--dry", action="store_true")
-    for name in ("hull", "status", "archive"):
+    for name in ("hull", "status"):
         sub.add_parser(name).add_argument("--out", required=True)
+    p = sub.add_parser("archive")
+    p.add_argument("--out", required=True)
+    p.add_argument("--attempt", type=int, help="attempt number of the folder; default the first "
+                   "free one (attempt 1's records are on claude/x138-calibrate-c, so pass 2 there)")
     p = sub.add_parser("run")
     p.add_argument("--out", required=True)
     p.add_argument("--inject", help="dry queues only: JSON with crash_after_fits, "

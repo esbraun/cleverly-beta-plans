@@ -1,7 +1,9 @@
-# X138 plan A1, revision 6.2: algorithm-shaped cost forms
+# X138 plan A1, revision 6.3: algorithm-shaped cost forms
 
-Status: for the runner. Nothing here has been run. Revision 6.1 resolves review 6, and revision
-6.2 applies review 7's minor fixes (tables at the end). Section 1 numbers, the witness margins in 5.4, the hull list in 3.3 and the budget in 3.4
+Status: for the runner. Revision 6.1 resolves review 6, and revision 6.2 applies review 7's
+minor fixes (tables at the end). Attempt 1 of p02c stopped on its discard rule; revision 6.3
+moves the closing sentinel set into a fresh worker and restates the budget (section 7). No
+sealed record has been read. Section 1 numbers, the witness margins in 5.4, the hull list in 3.3 and the budget in 3.4
 come from the p02b records and from scratch fits on them (scripts under `/tmp`, records only). "Local" means a 4-core container, not the calibration VM. Old
 holdout and engine ratios are quoted as diagnosis only. Those sets have been read, so they can
 never gate again.
@@ -251,11 +253,14 @@ p02b can choose candidates, as section 2 does, but it cannot set coefficients:
 
 - **Processes.**
   - One parent process runs the queue.
-  - Fits run in a worker process. A sentinel set between windows runs in the worker that ran
-    the window it closes; the parent then replaces the worker, and the new worker's warm-up
-    precedes the next window's first fit. The same set's readings also open the next window.
-    In the burn-in and in restart settling, one worker runs the sets and is replaced every 30
-    minutes.
+  - Fits run in a worker process. A sentinel set between windows runs in a fresh worker: the
+    parent ends the worker that ran the window, starts a new one, and the new worker's warm-up
+    precedes the set (rev 6.3, section 7). That worker then runs the next window's fits, so the
+    set's readings, which also open the next window, are taken in the worker that runs it. The
+    first window after the burn-in or restart settling runs in the worker that ran their last
+    set. In the burn-in and in restart settling, one worker runs the sets and is replaced every
+    30 minutes. Every set is therefore read in a worker that has run only warm-up fits and
+    sentinel sets, the same state as the burn-in sets that make the reference.
   - Each new worker runs one small warm-up fit of every member before it times anything.
 - **Thread limits.** Every fit, in the grid, the sealed designs, the thread triples and the
   sentinels, runs under `thread_limit(k)` from `cleverly`. The environment is the same
@@ -290,7 +295,8 @@ p02b can choose candidates, as section 2 does, but it cannot set coefficients:
     log-sd of about 0.05-0.06, and a 20-minute median of about 25 readings about 0.014. The
     difference of two such medians has a log-sd of about 0.02, so 1.05 is about 2.5 sd: a stable
     machine ends the burn-in at its first check with high probability, and a phase still drifting
-    by 5% in 20 minutes does not end it.
+    by 5% in 20 minutes does not end it. Attempt 1 measured a set log-sd of 0.015-0.021 on the
+    VM (section 7), well under this assumption, and its burn-in ended at the first check.
 - **Windows (review 6 M4.3).**
   - **Boundary rule.** A sentinel set runs after the first fit that ends 30 minutes or more after
     the end of the previous set, and after the last fit of each block. A window is the run of
@@ -298,8 +304,9 @@ p02b can choose candidates, as section 2 does, but it cannot set coefficients:
     also opens the next one.
   - **Discard.** A window is discarded if either set at its ends fails, or if CPU used by other
     processes exceeds 5% of one core over the window. The parent measures that CPU from
-    `/proc/stat` over the whole window (total busy time minus the worker's and its own), not from
-    fit records.
+    `/proc/stat` over the whole window, from its first fit to the end of its closing set: total
+    busy time minus the window worker's CPU over the window, the whole CPU of the fresh worker
+    that ran the closing set, and the parent's own. It does not use fit records.
   - **Set rule** (unchanged). A set fails if either holds:
     - the median over the three members of reading over reference is outside [1/1.10, 1.10];
     - any single member's reading over its reference is outside [1/1.20, 1.20].
@@ -563,6 +570,14 @@ predictions. Scratch: `/tmp/x138r61/budget.py`.
   and 70,000 x 180 (87). Together 0.97 h per pass.
 - With a 3 h burn-in the plan is about 18.3 h. p02b core times come from D2's slow state; at
   review 6's reference-session bias of about 1.25 the plan is about 15.5 h.
+- **Attempt 1's speed (rev 6.3, section 7).** On the 4-vCPU VM, block 1's wall time was 1.20x
+  the queue estimate of its fits. The estimate in `queue.json` (14.08 h for all three blocks)
+  counts fits only; the 1.20 includes sets, worker starts and the sealed-file fits. At that
+  speed attempt 2 takes about 1.0 + 14.08 x 1.20 = 17.9 h before requeue, and its projection is
+  about 17.9 h, under the 18 h limit without a trim. At 1.06 it takes about 15.9 h. The
+  projection, its 18 h limit and the 20 h hard stop are unchanged. After both trims the
+  projection stops the attempt when block 1 runs slower than about 1.23x its queue estimate
+  after a 1 h burn-in.
 - **The single projection (review 4 N7).** It is taken at the end of block 1: run-clock time plus
   block 1's wall time scaled by (planned estimate of the remaining fits) / (planned estimate of
   block 1's fits). It is printed as one number and uses no per-fit sealed time.
@@ -750,7 +765,13 @@ predictions. Scratch: `/tmp/x138r61/budget.py`.
   (D3), but the warning will look alarming.
 - **Long-lived workers.** A worker lives for one window, about 30 minutes and under an hour even
   when a heavy fit starts just before the 30-minute mark, so heap state carries between fits
-  inside a window. The warm-up and restarts bound this, and the sentinels would show it as drift.
+  inside a window. Attempt 1 showed that this state moved in-worker sentinel sets by up to 1.23x
+  (section 7), so rev 6.3 reads every set in a fresh worker. Attempt 1 showed no carry-over
+  into the fits themselves at the precision of its repeat cells.
+- **A slow phase during the blocks.** Attempt 1's grid fits ran about 12-16% slower over hours
+  2.5-5 than in its first and last windows, and its in-worker sets did not track this. If such a
+  phase recurs, the fresh-worker sets fail, those windows are discarded, and the 25% stop may
+  end the attempt. That is the intended outcome: no band is widened to keep a run going.
 - **A long burn-in can trip the projection stop.** At p02b speeds the plan is 15.3 h after the
   burn-in, and the trim saves 0.22 h. So the stop fires when the burn-in exceeds about 2.9 h at
   p02b speed, or when block 1 runs about 1.125x slower than p02b after a 1 h burn-in. No second
@@ -762,6 +783,79 @@ predictions. Scratch: `/tmp/x138r61/budget.py`.
 - **Thin witness margins.** Forest regression's (e) at 18,000 x 60 (2.5) and (h) on one p02b
   kappa point may fall below 2.25 in the frozen model. The outcome is then "cannot fail here" and
   a withdrawn claim, declared before unsealing.
+
+## 7. Attempt 1 and changes (rev 6.3)
+
+Attempt 1 of p02c ran rev 6.2 on a 4-vCPU cloud VM. It stopped after about 6.3 h when 6 of its
+first 8 windows were discarded, against the 25% limit. Its records are archived under
+`p02c-attempt-1/` on `claude/x138-calibrate-c` (PR #1589, not merged). This diagnosis reads only
+`grid.jsonl`, `sentinels.jsonl` and `progress.jsonl`. `sealed.jsonl` stays hashed and unopened.
+
+- **The run.**
+  - The burn-in ended at its first check, after 60 minutes.
+  - Block 1 ran 5.25 h and did 660 of its 1,069 fits.
+  - Other-process CPU was 0.4-1.0% in every window, and wall over CPU was 1.00-1.02 in every
+    set, so neither stray load nor extra threads caused the discards.
+- **The machine was stable in the burn-in.**
+  - The burn-in's 97 sets had a log-sd of 0.019 (boosting), 0.015 (forest) and 0.021 (lasso).
+  - Its first set in a newly started worker read 0.94-1.03 of the reference.
+- **The closing sets measured the window's worker, not the machine.**
+  - Closing sets, as reading over reference (boosting, forest, lasso), with the result:
+
+    | window | readings | result |
+    | --- | --- | --- |
+    | 0 | 1.22, 1.12, 1.21 | fail |
+    | 1 | 1.05, 1.04, 1.01 | pass |
+    | 2 | 1.12, 1.09, 1.21 | fail |
+    | 3 | 1.04, 1.02, 1.00 | pass |
+    | 4 | 1.09, 1.09, 1.23 | fail |
+    | 5 | 1.16, 1.00, 0.99 | pass |
+    | 6 | 0.98, 0.98, 0.97 | pass |
+    | 7 | 1.05, 1.02, 1.06 | pass |
+
+    Windows 1, 3 and 5 were discarded because the failing set before them also opened them.
+  - Lasso is bimodal across sets: 1.19-1.28 in failing sets against 0.96-1.09 in passing ones,
+    and consistent across the 3 fits inside a set. That is a state of the process, not timing
+    noise.
+  - The failures do not follow the machine. Fitting cell and window effects to the 210 repeated
+    grid cells gives a slow phase of 12-16% over windows 2-5. Window 0 was the fastest grid
+    window but its set failed. Window 3's fits were 12% slower but its set read about 1.02.
+  - In window 4, the grid cell that matches the lasso sentinel (classification 10k x 106 binary)
+    read 1.05 of the lasso reference. The closing set's lasso, in the same worker minutes later,
+    read 1.23.
+  - The failures do not follow the window's content either. Windows 1 and 7 held the heaviest
+    fits of the block, the 1,982 s forest regression 90k x 106 and the 90k x 355 lassos, and
+    their sets passed.
+- **No carry-over into fits.** Within windows, a fit's CPU over its estimate does not depend on
+  the previous fit's size (slope -0.009 +- 0.012 per decade of estimated seconds) or on the
+  largest fit before it in the window (-0.017 +- 0.014). Position in the window has slope +0.004
+  overall, +0.09 +- 0.04 in failing windows. The first 3 fits in a worker read +0.06 +- 0.04. So
+  rev 6.3 adds no refresh of the worker inside a window.
+- **Speed.** Block 1's wall time was 1.20x the queue estimate of its fits, and grid fits alone
+  were 1.19x. Section 3.4 states the budget.
+
+**Changes in rev 6.3.**
+1. Every set between windows runs in a fresh worker after its warm-up, and that worker runs the
+   next window (3.1). There is still one worker start per window. Sets, burn-in and settling
+   sets now share one worker state.
+2. Other-process CPU covers the closing set's fresh worker (3.1).
+3. Grid and sealed records carry the run clock, the worker pid and the worker's sequence number,
+   for diagnosis only.
+4. After the run, a diagnostic estimates window effects from repeated grid cells and sets them
+   beside the window's set readings. It does not gate.
+5. No gate, tolerance, range, band, threshold or `SPREAD` changes, and the budget limits do not
+   change.
+
+**Attempt 1's data is not reused.**
+- Only windows 6 and 7 passed, about 1.5 h, and their pass rests on in-worker sets, which this
+  diagnosis shows do not measure the machine.
+- Attempt 2 runs in another session with its own burn-in and reference. Section 3.4 forbids
+  mixing sessions within an attempt.
+- Attempt 1's `sealed.jsonl` is never opened. Its grid, sentinel and progress records serve
+  only this diagnosis.
+
+Attempt 2 is a fresh run from the same `queue.json`. Its records are archived as
+`p02c-attempt-2/`.
 
 ## Response to review 5
 

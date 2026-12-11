@@ -1,4 +1,8 @@
-# X138 runner brief: calibration run p02c (plan A1 rev 6.2, section 3)
+# X138 runner brief: calibration run p02c, attempt 2 (plan A1 rev 6.3, section 3)
+
+Attempt 1 (rev 6.2) stopped on its discard rule; its records are on `claude/x138-calibrate-c`
+(PR #1589). Plan section 7 gives the diagnosis. This brief runs attempt 2 on branch
+`claude/x138-calibrate-d`. Do not check out, merge or push to `claude/x138-calibrate-c`.
 
 Run-only, Sonnet 5.5 medium. Do not change code, the harness, `queue.json`, `heavy.json`, the
 designs or any setting; do not rerun anything to change a result. Never open, print, summarise,
@@ -16,7 +20,10 @@ else.
 section 3. One command, `run`, is one parent process that does everything in order: environment
 and hull checks, a burn-in of sentinel sets (at least 1 h, at most 3 h), then three blocks of fits
 in about 30-minute windows closed by sentinel sets, a single projection after block 1, then
-blocks 2 and 3. Planned about 16.3 h; it stops itself at 20 h of run clock. The queue
+blocks 2 and 3. Planned about 16-18 h: attempt 1's speed gives about 17.9 h plus requeue. The
+run stops itself at 20 h of run clock. Launch within 15 minutes of the session's start: a
+typical run then ends by about 18.5 h of session time, and a run that reaches the hard stop by
+about 20.3 h. The queue
 (`queue.json`, `heavy.json`) and the engine designs (`p02c-designs/`) are already committed;
 do not regenerate them.
 
@@ -28,7 +35,7 @@ cd /home/user/cleverly-tmle && git fetch origin claude/x138-cost \
 uv venv --python 3.13 && uv sync --locked --extra dev
 PY=/home/user/cleverly-tmle/.venv/bin/python
 cd /home/user/cleverly-beta-plans && git fetch origin claude/x138-plan \
-  && git checkout -B claude/x138-calibrate-c FETCH_HEAD
+  && git checkout -B claude/x138-calibrate-d FETCH_HEAD
 git fetch origin main && git show origin/main:tools/wait_run.py > /tmp/p02c-wait_run.py
 OUT=rows/X138/probes/p02c-records
 nproc --all
@@ -57,7 +64,7 @@ Scratch: `/tmp/p02c-run.log`, `/tmp/p02c-run.log.ckpt.log`, `/tmp/p02c-wait_run.
 
 ```bash
 cd /home/user/cleverly-beta-plans
-CKPT='git add -f rows/X138/probes/p02c-records; for d in rows/X138/probes/p02c-attempt-*; do [ -d "$d" ] && git add -f "$d"; done; git commit -qm "X138 p02c checkpoint"; git push -q origin claude/x138-calibrate-c'
+CKPT='git add -f rows/X138/probes/p02c-records; for d in rows/X138/probes/p02c-attempt-*; do [ -d "$d" ] && git add -f "$d"; done; git commit -qm "X138 p02c checkpoint"; git push -q origin claude/x138-calibrate-d'
 nohup $PY rows/X138/probes/p02c_calibrate.py run --out $OUT >> /tmp/p02c-run.log 2>&1 &
 echo $! > /tmp/p02c.pid
 ```
@@ -121,8 +128,11 @@ its records to `rows/X138/probes/p02c-attempt-<i>/` and hashes `sealed.jsonl` wi
 
 ```bash
 $PY rows/X138/probes/p02c_calibrate.py status --out $OUT
-$PY rows/X138/probes/p02c_calibrate.py archive --out $OUT
+$PY rows/X138/probes/p02c_calibrate.py archive --out $OUT --attempt 2
 ```
+
+`--attempt 2` is required: attempt 1's folder is on another branch, so the default would reuse
+the name `p02c-attempt-1`.
 
 Do not start a new attempt; the row thread decides that. Do not relaunch a stopped attempt
 either: the harness refuses, by design.
@@ -133,8 +143,8 @@ either: the harness refuses, by design.
 cd /home/user/cleverly-beta-plans && eval "$CKPT"
 ```
 
-Open one PR from `claude/x138-calibrate-c` into `claude/x138-plan`, titled "X138 calibration
-records (p02c)". Report to the X138 thread ("Finish X138 part A") once, with:
+Open one PR from `claude/x138-calibrate-d` into `claude/x138-plan`, titled "X138 calibration
+records (p02c attempt 2)". Report to the X138 thread ("Finish X138 part A") once, with:
 
 - the PR link and `nproc --all`;
 - `RUN COMPLETE`, or the `STOP:` line, or the traceback;
