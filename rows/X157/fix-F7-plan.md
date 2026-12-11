@@ -1,4 +1,4 @@
-# X157-F7 fix plan, rev 3: the parallel IPSI memory prediction
+# X157-F7 fix plan, rev 4: the parallel IPSI memory prediction
 
 Finding: [X157-F7](../../external-review/library-audit-2026-12-06/findings/X157-F7.md) (major).
 Hot file: `src/cleverly/longitudinal/_memory_guard.py`. X163 confirmed (2026-12-07) it has no
@@ -9,6 +9,8 @@ later. X137 and X168 are told before the code change.
 Calibration: archived `coldterm.py`, `workers.py`, `coldworkers.py` and records at plans
 `b0e199f`, `rows/X106/J2/evidence/2026-11-19-j2d/rev9/`. Reviews: `fix-F7-plan-review-1.md`
 (revise), `fix-F7-plan-review-2.md` (approve with changes); every finding of both is taken.
+Rev 4 (2026-12-11) adds "Run 2 and the route" from run 2's records (`guard/records/`, 95/95
+ok at main `a1d96b03`) and updates Acceptance and the regeneration chain.
 
 ## Diagnosis
 
@@ -92,7 +94,109 @@ and the comparison metric swapped from G to P (4, which changes the verdict, not
 A route is taken only for a cause whose share is at least 20% of the audit cell's excess
 (prediction minus measured peak) or whose correction is needed for safety on some row.
 
-## Fix (after the measurement; plan rev 4 names the route and is reviewed)
+## Run 2 and the route (rev 4)
+
+Run 2: 95 of 95 cells ok at main `a1d96b03` (4 cores, 15 GB, about 3.1 h), records in
+`guard/records/`. Ratios below are `predict()` / G unless stated.
+
+**What the current table does.** IPSI F 10, 100k: 1.4 to 1.5 at j 1, 1.9 to 2.6 at j 2, 2.1 to
+2.45 at j 4. Audit cell (3 repeats): 3.20 at j 2, 3.09 to 3.15 at j 4 (G 5.23 to 5.34 GiB,
+predicted 16.49 GiB). SDR F 10, 100k: 2.80 at j 2, 3.32 at j 4. **The current table is also
+unsafe**: IPSI 20k F 20 reads 1.17 to 1.18 at width 20 and 1.24 to 1.28 at width 55 (j 2 and 4),
+under the 1.29 floor. So F7 has a safety side as well as the sharpness side.
+
+**Drift anchor.** The archived IPSI T 8 F 10 100k j 4 cold cell (the calibration shape) reads
+G 3.17 GiB at `a1d96b03` against about 4.9 GiB in November (ratio 2.96 now, 1.78 then): current
+code uses about 35% less there (X137's node-wise refits came in between). The November reading
+does not reproduce, so an archived row is stale wherever run 2 measured its family, fold count
+and n again.
+
+**Cause 6 (new): a fixed per-call overhead carried as a multiple of the draw.** The share's w and
+m are multiples of the draw, fitted on rows at 5k and 20k where a fixed per-call overhead (the
+fold plan, the pickled design sent to each worker, loky's per-call state) is a large share of
+the draw. Applied at 100k, where the draw is 5 times larger, that overhead is multiplied with it.
+Run 2 shows it: per draw, the excess over the started workers is much higher at 20k than at
+100k at the same F and j, and a per-F intercept fitted across n reads about 0.3 GiB at F 5 and
+10 and 0.66 to 0.85 GiB at F 20. No single per-draw (F, w, m) meets both the floor at 20k and
+the sharpness target at 100k: refitted from the same rows with the fixed term held at 0, the
+audit cell reads 3.02 at j 2 (control (a) below).
+
+**Attribution at the audit cell, j 4** (excess 16.49 - 5.3 = 11.2 GiB):
+
+- Cause 1 (warm 1.39 point): a cold refit without the fixed term returns w = 1.36, m = 1.72 at
+  F 10, close to the warm point, because the 20k rows now demand that much per draw. Its own
+  share is small once cause 6 is separated; the warm rows still leave the fit (rev 3).
+- Cause 6: the per-F fixed term takes the audit cell from 3.1 to 1.82 (about 60% of the excess).
+- Cause 3 (draw): `draw_bytes` is 1.48 GiB at the audit shape against a traced serial peak of
+  0.81 GiB (1.82 times). Replacing d by the traced draw in the current formula alone would give
+  about 1.83, so its share is also above 20%. It is not routed separately: w, m and c are fitted
+  against `draw_bytes` itself, the quantity `predict()` multiplies, so the worker term is
+  calibrated end to end, and the narrow T 8 rows (where the draw fit is accurate) and the wide
+  rows (where it over-predicts) sit in the same fit. The serial over-prediction (2.0 GiB against
+  0.87, safe side) is outside F7's parallel term; the review decides whether it needs a row.
+- Causes 2 (width) and 5 (per j): after the refit, F 10 100k j 2 reads 1.29 to 1.36 at width 20
+  and 1.57 to 1.61 at width 155; the audit target holds without a width term, so neither route
+  is taken. Cause 4 (metric): P is below G on every row; safety is checked on both.
+
+**Route taken.** A per-F fixed term c (bytes) in the worker term:
+
+    workers = (m - 1) whole + min(j, F) w whole + c + j WORKER + HELPER
+
+`WORKER_SHARE` becomes `(F, w, m, c)` for every family; every family other than IPSI and SDR
+gets c = 0, so its prediction is unchanged byte for byte. `share()` returns `(w, m, c)`,
+interpolating c like w and m (linear between points, flat below the first, last-segment slope
+above the last with the largest measured value as a floor). IPSI's and SDR's points are refitted
+by `guard/fit/fitshare.py`:
+
+- Rows: every parallel (j 2, 4) row of run 2 (G and P) and the archived J2d rev 9 cold rows
+  (`guard/fit/archived/`, G only, d recomputed by the current `draw_bytes`), with an archived row
+  dropped when run 2 measured its family, F and n again (the drift anchor). That drops the
+  archived IPSI and SDR F 10 100k rows; IPSI F 10 100k j 2 at T 8 was not rerun, so it is
+  dropped by the drift inference, not by a direct reading. Kept, it binds the audit cell at
+  2.20 at j 2.
+- Grid F in {3, 5, 10, 20}; SDR's archived F 7 rows are checked through `share()`'s
+  interpolation, not fitted.
+- Per family and F, a two-stage linear program in (w, m, c): subject to 1.35 U >= max(1.29 G, P,
+  G) on every row, with m >= 1 and w, c >= 0, first minimise the largest ratio over the rows,
+  then, at that ratio, minimise c (the fixed term is the one that does not grow with n, so the
+  smallest c keeps the most of the prediction proportional to the draw for n above the
+  measured range). w and m are rounded up to 3 decimals and c up to a whole MiB, which keeps
+  every constraint.
+
+Result (`guard/fit/fit.out`):
+
+| family | F | w | m | c (MiB) |
+| --- | --- | --- | --- | --- |
+| ipsi | 3 | 0.388 | 1.497 | 0 |
+| ipsi | 5 | 0.557 | 1.000 | 102 |
+| ipsi | 10 | 0.704 | 1.000 | 446 |
+| ipsi | 20 | 0.743 | 1.681 | 727 |
+| sdr | 3 | 0.186 | 1.715 | 0 |
+| sdr | 5 | 0.172 | 2.420 | 0 |
+| sdr | 10 | 0.603 | 1.000 | 359 |
+| sdr | 20 | 0.254 | 5.303 | 0 |
+
+- Safety: every row at least 1.290 on G and above P (lowest 1.290; the former IPSI 20k F 20
+  rows now read 1.34 to 1.67).
+- Sharpness: audit cell 1.933 at j 2 and 1.81 to 1.85 at j 4 (predicted about 9.7 GiB at j 4,
+  admitted at `max_memory_bytes=15e9`). SDR F 10 100k: 1.64 at j 2, 1.85 at j 4.
+- SDR F 5 and F 20 have two archived rows each, so their points are loosely determined (m 2.42,
+  5.30); both predict less than the current table at every j and stay at least 1.29 on their
+  rows.
+
+**Mutation controls** (tests pinned from the records):
+
+- (a) cause 6: the same fit with c held at 0 puts the audit cell at 3.02 at j 2, failing the
+  1.94 sharpness witness.
+- (b) safety: the current table (F 20 point 0.94, 2.46, no c) reads 1.17 at IPSI 20k F 20 width
+  20 j 2, failing the 1.29 safety witness.
+- (c) cause 1: the warm 10-fold point (1.39, 1.96) reads 3.20 at the audit cell, failing the
+  sharpness witness.
+- A test reruns `fitshare.py`'s fit on the copied records and asserts it reproduces the IPSI and
+  SDR literals, and a test asserts every record row's ratio is at least 1.29 with the shipped
+  table.
+
+## Fix routes considered (rev 3)
 
 The measurement decides which of 1 to 5 carry the excess. Routes, alone or together:
 
@@ -119,18 +223,18 @@ The measurement decides which of 1 to 5 carry the excess. Routes, alone or toget
   is at most 1.94 at j 2 and 4, and the audit call is admitted at `max_memory_bytes=15e9`. If
   safety cannot hold with it, rev 4 says so and an Opus review decides.
 - `MARGIN`, `FACTOR`, `MAX_JOBS`, `WORKER_BYTES` and `HELPER_BYTES` do not move.
-- One deliberate-mutation control per route taken, each pinned from the new records: for width,
-  a share that ignores width fails a width-155 witness; for the draw, the old draw fit fails the
-  wide censored witness; for per-j terms, the max-over-j share fails a j 4 witness; for cause 1,
-  the warm 1.39 point fails the corrected 10-fold sharpness witness.
+- One deliberate-mutation control per route taken, each pinned from the new records (rev 4: the
+  fixed term, controls (a) to (c) in "Run 2 and the route").
 - Families other than IPSI and SDR keep their literals unless route 5 is taken. If the share
   rises with width, the other families are suspect at wide shapes, and a finding is filed for
   them.
 
 ## Regeneration chain
 
-New `coldterm` script and records in plans, copied byte for byte into
-`tests/diagnostics/x106_j2d_memory/`; literals regenerated by `generate.py` (never edited by
+Rev 4: `guard/fit/fitshare.py`, run 2's `records.jsonl` and `guard/fit/archived/` copied byte
+for byte into `tests/diagnostics/x106_j2d_memory/x157/`; `worker-share.json` rewritten from the
+fit (IPSI, SDR) with c = 0 added for the other families; `generate.workers()` and the literal
+writer take the 4-tuple; literals regenerated by `generate.py` (never edited by
 hand); the hand pin `SHARES[("ipsi", 30)]` in `tests/unit/test_longitudinal_memory_guard.py`
 updated (`share()` floors F > 20 at the largest measured point, so the corrected 10-fold point
 moves those too); the docs' (F, w, m) table and the "92 parallel runs ... 1.29 to 1.94"
