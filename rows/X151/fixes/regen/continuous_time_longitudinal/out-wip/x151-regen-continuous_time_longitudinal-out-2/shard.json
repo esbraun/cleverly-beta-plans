@@ -38,9 +38,13 @@
   {
    "seconds": 10.4,
    "started": "2026-12-11T17:17:23+00:00"
+  },
+  {
+   "seconds": 10.5,
+   "started": "2026-12-11T19:20:13+00:00"
   }
  ],
- "seconds": 1888.5,
+ "seconds": 1899.0,
  "shard": "2/3",
  "slug": "continuous-time-longitudinal",
  "total": 3

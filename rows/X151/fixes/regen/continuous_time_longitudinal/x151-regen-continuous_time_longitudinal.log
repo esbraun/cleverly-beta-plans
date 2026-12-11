@@ -94,3 +94,11 @@ cleverly-continuous-time-longitudinal/primary: reusing 464 checkpointed replicat
   warnings.warn(
 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/externals/loky/backend/resource_tracker.py:444: UserWarning: resource_tracker: There appear to be 7 leaked folder objects to clean up at shutdown: {'/dev/shm/joblib_memmapping_folder_7818_1100bbb8767d4594bc2574cacc46556d_e81f81572bab45f5b531464e23b68252': 1, '/dev/shm/joblib_memmapping_folder_7818_0838965d10714a4397c3307377561c4e_f0eb555daab3427595a15503708a62b8': 1, '/dev/shm/joblib_memmapping_folder_7818_9375d61bfd484f2fbe248db3fe43bad5_240af49719e449a8971a0025761ec1cc': 1, '/dev/shm/joblib_memmapping_folder_7818_2b91378012d2466fb04474ef3655851d_c1daa367c5ae417fbf7648005955e231': 1, '/dev/shm/joblib_memmapping_folder_7818_c96c2aaa1eaa471bbd3a7f77a56b0fd6_0dc8afc943a54fa99aee3dc9fa5ee589': 1, '/dev/shm/joblib_memmapping_folder_7818_a85dc196e9d1425198aae7daaa004e39_10d6b7234d6747a3adbf9e6753ca17bf': 1, '/dev/shm/joblib_memmapping_folder_7818_a85dc196e9d1425198aae7daaa004e39_9a3d849492c4406f9bfefa946915c920': 1}
   warnings.warn(
+shard 1/3: 2134 keys into /tmp/claude-0/x151-regen-continuous_time_longitudinal-out-1
+cleverly-continuous-time-longitudinal/primary: reusing 2134 checkpointed replicates
+shard 1/3 wrote /tmp/claude-0/x151-regen-continuous_time_longitudinal-out-1; complete: True
+shard 2/3: 2134 keys into /tmp/claude-0/x151-regen-continuous_time_longitudinal-out-2
+cleverly-continuous-time-longitudinal/primary: reusing 2134 checkpointed replicates
+shard 2/3 wrote /tmp/claude-0/x151-regen-continuous_time_longitudinal-out-2; complete: True
+shard 3/3: 2132 keys into /tmp/claude-0/x151-regen-continuous_time_longitudinal-out-3
+cleverly-continuous-time-longitudinal/primary: reusing 1307 checkpointed replicates
