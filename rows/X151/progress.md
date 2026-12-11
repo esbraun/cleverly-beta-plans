@@ -205,3 +205,5 @@ One dated entry per step, newest last.
 - 21:40Z P6 (property shards 48..55) done: 71/71 keys, rc 0, plans claude/x151-regen-property-P6
   ce313cdb, 68.9 CPU-h; 15 keys report lost > 0 (check at combine). P4 hit its 2h launch cap at 75 keys
   (6ad380357); told to resume from checkpoints.
+- 22:30Z C3R (replicate_weight_tmle s1 at aba633e7cc) done: plans -s1-r5 686764ab93; C4R merges.
+  P11 (shards 88..95) done: plans claude/x151-regen-property-P11 0fa46f19, 69.9 core-h, 12 rows lost > 0.
