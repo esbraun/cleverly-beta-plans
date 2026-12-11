@@ -1,0 +1,152 @@
+comparator drtmle is pending (the drtmle comparison ran in the study adaptive-iptw-pairing (X21-plan.md 3.6), on its own scenarios and seeds, with its R runner adaptive_iptw_pairing/run_study.R and the shared study_harness.R (its folds are drawn in Python) and the nuisance gate of the 1e-8 rule; its paired verdicts are published there. This gate study runs no R process, so its own paired cells read 0/0): no reference process runs
+run scratch: C:\Users\erics\AppData\Local\cleverly\runs\adaptive-iptw\ca311ccbd53f
+regenerating adaptive-propensity IPTW: 4400 x n=2000
+joblib.externals.loky.process_executor._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "C:\Users\erics\x151-regen\x151-regen-adaptive_iptw\.venv\Lib\site-packages\joblib\externals\loky\process_executor.py", line 490, in _process_worker
+    r = call_item()
+  File "C:\Users\erics\x151-regen\x151-regen-adaptive_iptw\.venv\Lib\site-packages\joblib\externals\loky\process_executor.py", line 291, in __call__
+    return self.fn(*self.args, **self.kwargs)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\erics\x151-regen\x151-regen-adaptive_iptw\.venv\Lib\site-packages\joblib\parallel.py", line 607, in __call__
+    return [func(*args, **kwargs) for func, args, kwargs in self.items]
+            ~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\erics\x151-regen\x151-regen-adaptive_iptw\tests\studies\evidence\replication.py", line 428, in _work
+    outcome = _fit(plan, task)
+  File "C:\Users\erics\x151-regen\x151-regen-adaptive_iptw\tests\studies\evidence\replication.py", line 370, in _fit
+    value = plan.fit_one(task.key, drawn)
+  File "C:\Users\erics\x151-regen\x151-regen-adaptive_iptw\tests\studies\evidence\replication.py", line 1044, in __call__
+    value = self.fit_one(key, drawn)
+  File "C:\Users\erics\x151-regen\x151-regen-adaptive_iptw\tests\studies\adaptive_iptw_properties.py", line 324, in _fit_key
+    return fit_drawn(key, frame)
+  File "C:\Users\erics\x151-regen\x151-regen-adaptive_iptw\tests\studies\adaptive_iptw_properties.py", line 311, in fit_drawn
+    row = _WRITERS[reader.kind](
+        reader,
+    ...<4 lines>...
+        requested=requested,
+    )
+  File "C:\Users\erics\x151-regen\x151-regen-adaptive_iptw\tests\studies\adaptive_iptw_properties.py", line 238, in _band_row
+    rows = joint_coverage_rows(
+        result,
+    ...<6 lines>...
+        pointwise_critical=CRITICAL,
+    )
+  File "C:\Users\erics\x151-regen\x151-regen-adaptive_iptw\tests\studies\evidence\simultaneous.py", line 473, in joint_coverage_rows
+    _judged_row(
+    ~~~~~~~~~~~^
+        cell=cell,
+        ^^^^^^^^^^
+    ...<6 lines>...
+        covered=covered,
+        ^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\erics\x151-regen\x151-regen-adaptive_iptw\tests\studies\evidence\simultaneous.py", line 269, in _judged_row
+    _checked(statistic, critical, covered, cell)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\erics\x151-regen\x151-regen-adaptive_iptw\tests\studies\evidence\simultaneous.py", line 223, in _checked
+    raise AssertionError(
+    ...<3 lines>...
+    )
+AssertionError: known_band__pointwise_joint_control: covered=True but the statistic 1.96353064 is outside the critical value 1.95996398; the statistic is not read on the scale of the row's intervals
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\erics\x151-regen\windows_map_release.py", line 90, in <module>
+    runpy.run_module(driver, run_name="__main__", alter_sys=True)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 231, in run_module
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\erics\x151-regen\x151-regen-adaptive_iptw\tests\canonical\adaptive_iptw\regenerate.py", line 57, in <module>
+    run(
+    ~~~^
+        canonical_adaptive_iptw,
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        reference=REFERENCE,
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\erics\x151-regen\x151-regen-adaptive_iptw\tests\canonical\declared_run.py", line 231, in run
+    declared(study, properties, here=here, arguments=[*rest, *forwarded], reference=reference)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\erics\x151-regen\x151-regen-adaptive_iptw\tests\canonical\declared_run.py", line 200, in declared
+    publish_run(
+    ~~~~~~~~~~~^
+        study,
+        ^^^^^^
+    ...<11 lines>...
+        warnings=warnings,
+        ^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\erics\x151-regen\x151-regen-adaptive_iptw\tests\canonical\declared_run.py", line 123, in publish_run
+    regenerate(study, properties, here=here, reference=reference)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\erics\x151-regen\x151-regen-adaptive_iptw\tests\canonical\regenerate.py", line 2434, in main
+    _regenerate(
+    ~~~~~~~~~~~^
+        study,
+        ^^^^^^
+    ...<6 lines>...
+        base_record=base,
+        ^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\erics\x151-regen\x151-regen-adaptive_iptw\tests\canonical\regenerate.py", line 2642, in _regenerate
+    property_summary, property_failure_names = _property_artifacts(
+                                               ~~~~~~~~~~~~~~~~~~~^
+        properties, arguments, here, paths, record
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\erics\x151-regen\x151-regen-adaptive_iptw\tests\canonical\regenerate.py", line 2172, in _property_artifacts
+    rows = properties.generate_property_rows(n_jobs=arguments.jobs)
+  File "C:\Users\erics\x151-regen\x151-regen-adaptive_iptw\tests\studies\adaptive_iptw_properties.py", line 369, in generate_property_rows
+    outcomes = fit_properties(
+        payloads(budget),
+    ...<5 lines>...
+        draw=_draw,
+    )
+  File "C:\Users\erics\x151-regen\x151-regen-adaptive_iptw\tests\studies\evidence\replication.py", line 1471, in fit_properties
+    return _property_loop(
+           ~~~~~~~~~~~~~~^
+        keys,
+        ^^^^^
+    ...<11 lines>...
+        checkpoint=checkpoint,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    ).values
+    ^
+  File "C:\Users\erics\x151-regen\x151-regen-adaptive_iptw\tests\studies\evidence\replication.py", line 1599, in _property_loop
+    outcomes = fit_replicates(
+        keys,
+    ...<11 lines>...
+        collector=collector,
+    )
+  File "C:\Users\erics\x151-regen\x151-regen-adaptive_iptw\tests\studies\evidence\replication.py", line 634, in fit_replicates
+    done.update(_run(plan, rest, n_jobs, keep))
+                ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\erics\x151-regen\x151-regen-adaptive_iptw\tests\studies\evidence\replication.py", line 530, in _run
+    for task, outcome in _pool(plan, remaining, jobs):
+                         ~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\erics\x151-regen\x151-regen-adaptive_iptw\tests\studies\evidence\replication.py", line 462, in _pool
+    yield from zip(tasks, outcomes, strict=True)
+  File "C:\Users\erics\x151-regen\x151-regen-adaptive_iptw\.venv\Lib\site-packages\joblib\parallel.py", line 1704, in _get_outputs
+    yield from self._retrieve()
+  File "C:\Users\erics\x151-regen\x151-regen-adaptive_iptw\.venv\Lib\site-packages\joblib\parallel.py", line 1806, in _retrieve
+    self._raise_error_fast()
+    ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\erics\x151-regen\x151-regen-adaptive_iptw\.venv\Lib\site-packages\joblib\parallel.py", line 1885, in _raise_error_fast
+    error_job.get_result(self.timeout)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\erics\x151-regen\x151-regen-adaptive_iptw\.venv\Lib\site-packages\joblib\parallel.py", line 780, in get_result
+    return self._return_or_raise()
+           ~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\erics\x151-regen\x151-regen-adaptive_iptw\.venv\Lib\site-packages\joblib\parallel.py", line 795, in _return_or_raise
+    raise self._result
+AssertionError: known_band__pointwise_joint_control: covered=True but the statistic 1.96353064 is outside the critical value 1.95996398; the statistic is not read on the scale of the row's intervals
