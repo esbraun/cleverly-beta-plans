@@ -38,4 +38,5 @@ One dated entry per step, newest last.
   runner brief; minors implemented, reviewed, #1073 opened.
 - 2026-12-11: F7 resumed for 0.2.11 (thread "Fix X157-F7 for 0.2.11"); recheck at main
   `a1d96b03`; run 2 brief written (run 1 stale after X137 parts 2a and 4).
-- 2026-12-11: run 2 recorded (95\/95, plans 6b3e55ae); plan rev 4: cause 6 (fixed overhead as a\n  multiple of the draw), route = per-F fixed term c refitted by `guard\/fit\/fitshare.py`.
+- 2026-12-11: run 2 recorded (95/95, plans 6b3e55ae); plan rev 4: cause 6 (fixed overhead as a
+  multiple of the draw), route = per-F fixed term c refitted by `guard/fit/fitshare.py`.

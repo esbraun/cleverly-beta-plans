@@ -105,7 +105,6 @@ def fit(group: list[dict], folds: int) -> tuple[float, float, float]:
     bounds = [(0, None), (1.0, None), (0, None), (0, None)]
     first = linprog([0, 0, 0, 1], A_ub=a, b_ub=b, bounds=bounds)
     assert first.status == 0, first.message
-    print(f"# {folds} stage 1 largest ratio {first.x[3]:.3f}", file=sys.stderr)
     bounds[3] = (0, first.x[3] * (1 + 1e-9))
     second = linprog([0, 0, 1, 0], A_ub=a, b_ub=b, bounds=bounds)
     assert second.status == 0, second.message
