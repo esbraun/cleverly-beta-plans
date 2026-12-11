@@ -1,6 +1,6 @@
 # X167-F1 fix plan: a Deep LTMLE fit stores each token at its own width, builds padded chunks on demand, and the memory guard sees it
 
-Rev 3.5, 2026-12-11 (implementation-phase amendments A1 to A7 at the end; the changes above
+Rev 3.6, 2026-12-11 (implementation-phase amendments A1 to A8 at the end; the changes above
 stand except where an amendment says otherwise). Rev 2 answered [review 1](review-1.md); rev 3 answered
 [review 2](review-2.md) (ready after five must-fix items); rev 3.1 answers the delta check
 [review 3](review-3.md) (ready after three must-fix items, no further full review asked). "Review dispositions" at the end maps
@@ -677,3 +677,30 @@ Read under A6 at 99b2c364:
   class (4 vCPU, same CPU vendor and family as the original's README, torch 2.15.0+cpu, at least
   14 GiB); the runner records the CPU model, and `held.jsonl` keeps both readings. Taking the
   larger reading only makes a floor harder to pass.
+
+### A8 (rev 3.6): H5/H6 readings, the second miss, and the review disposition
+
+- Readings at the 278c3f6e constants (plans #1573, #1575), all `completed`. Tiny 20k j4: joint
+  phase 1.34 x RSS, whole call 1.53 x, worker part 1.16 (pass). Tiny 10k f2-j4 replication:
+  worker part 1.11 at the larger reading (pass). Default 5k batch 256 replication: joint phase
+  1.11 at the larger reading (pass). Tiny 100k p 400: joint phase 1.05 x RSS (floor 1.10) and
+  1.29 x traced (floor 1.35): MISS. Default 100k p 400: joint phase 1.05 x RSS: MISS.
+- Under A7 this is the second miss. `JOINT_RANGE` is back to the calibration box (n 2,000-30,000,
+  folds 10; tmle 1c7ff34b), no held cell extends the range, and `held.jsonl` marks the three p 400
+  readings `missed`; a test pins each missed cell as failing its floor and reading outside the
+  range (tmle 3c77126f). The constants are unchanged; there is no third refit.
+- The test's traced floor was 1.0, laxer than rule 1 and the linear program's `_joint_floor`
+  (MARGIN); it is now MARGIN, and every non-missed cell still passes.
+- Review (Opus medium, after the miss): ship with the calibration box. The guard refuses on the
+  whole-call prediction (`MARGIN x (max(joint, recursion) + band + learner)`), not the joint
+  phase; on the missed 100k p 400 cells that prediction read 2.45 x RSS and 3.01 x traced, inside
+  the floors and the factor, and the recursion term drives it there. The R0 cell reads 2.65 x.
+  Refusals are safe; past 30,000 units or at other than ten folds the refusal names the fit as an
+  extrapolation.
+- The shortfall is in the residual term's form, not its constant: the readings grow convexly in
+  width x rows (log-log slope above 20M stored values 1.41 RSS, 2.11 traced; an `n_fit x cw^2`
+  term halves the residual RMSE). One wide series at large n cannot identify that term. The
+  in-box corner at 30k units and p 400 is unmeasured; its joint phase projects to 1.075-1.13 x
+  (possibly under the 1.10 floor) and its whole call to about 2.2 x. Follow-up (after 0.2.11,
+  under the save-usage rule): a residual term in width x rows, a new calibration with large-n
+  wide cells including that corner, then fresh held-out cells.
