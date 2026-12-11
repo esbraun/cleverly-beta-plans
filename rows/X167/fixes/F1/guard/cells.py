@@ -17,7 +17,10 @@ Sets:
 - ``smoke``: the base cell's two twins at n 2,000 (the runner's first step).
 - ``smoke-plain``: the base cell at n 2,000 without a sidecar (runs on the pin too).
 - ``heldout``: change 10's held-out cells and change 11's check cells (run after the
-  implementation review; never in the fit).
+  implementation review; never in the fit; amendment A6).  ``heldout-1`` to ``heldout-4``
+  split it across four machines: H1 the 10k cells and the 5k batch cell, H2 the R0
+  default-network cells, H3 the tiny network along n and p at 100k and 300k, H4 the stacked
+  initial (R1 learners) and R2.
 - ``time-r1``: change 11's time cell: R1 (n 100,000, p 100, L1), the default ``TDTransformer()``,
   ``joint_initial="network"``, the default 10 folds, ``n_jobs=1``, cold fit only, library thread
   defaults (``blas_threads`` unset, so torch uses every core), wall budget 6 h; with a sidecar, so
@@ -40,6 +43,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROUTE = os.path.normpath(os.path.join(HERE, "..", "..", "..", "probes", "deep_route.py")) + ":build"
 GB = 1024**3
+HELD_SETS = {"heldout-1": "H1", "heldout-2": "H2", "heldout-3": "H3", "heldout-4": "H4"}
 
 
 def _spec(cell_id: str, data: dict, options: dict, *, learner: str = "L0", n_jobs: int = 1,
@@ -94,25 +98,42 @@ def _calibration(base_n: int = 5000, smoke: bool = False) -> list[tuple[str, dic
     return out
 
 
-def _heldout() -> list[tuple[str, dict, dict, int, str, int]]:
-    """Change 10's held-out cells (one per fitted count, off the grid) and change 11's ladder
-    cells; never used in the fit.  Tiny-network cells keep two epochs, like the grid; the
-    default-network cells run the default epochs."""
+def _heldout() -> list[tuple[str, str, dict, dict, int, str, int]]:
+    """Change 10's held-out cells (one per fitted count, off the grid) and change 11's check
+    cells (amendment A6); never used in the fit.  Each entry names its machine (H1 to H4).
+    Tiny-network cells keep two epochs, like the grid; default-network cells run the default
+    epochs."""
     tiny = {"network": "tiny", "max_epochs": 2, "n_networks": 1, "regimens": 2, "joint_initial": "network"}
     default = {"network": "default", "n_networks": 1, "regimens": 2, "joint_initial": "network"}
+    ens = {"network": "ensemble", "regimens": 2, "joint_initial": "network"}
     d = {"n": 10000, "p": 100, "nodes": 5}
+    big = dict(d, n=100000)
     h = 3600
     return [
-        ("held-n10000-p100-T6-R2-tiny", dict(d, nodes=6), tiny, 1, "L0", 3 * h),
-        ("held-n10000-p100-T5-R3-tiny", d, dict(tiny, regimens=3), 1, "L0", 3 * h),
-        ("held-n10000-p100-T5-R2-tiny-m3", d, dict(tiny, n_networks=3), 1, "L0", 3 * h),
-        ("held-n10000-p300-T5-R2-tiny", dict(d, p=300), tiny, 1, "L0", 3 * h),
-        ("held-n10000-p100-T5-R2-tiny-j4", d, tiny, 4, "L0", 3 * h),
-        ("held-n10000-p100-T5-R2-tiny-stack", d, dict(tiny, joint_initial="stack"), 1, "L0", 3 * h),
-        ("held-n10000-p100-T5-R2-tiny-f1", d, dict(tiny, n_folds=1), 1, "L0", 3 * h),
-        ("held-n100000-p100-T5-R2-tiny", dict(d, n=100000), tiny, 1, "L0", 6 * h),
-        ("held-R0-default", dict(d, n=100000), default, 1, "L0", 8 * h),
-        ("held-R0-default-j4", dict(d, n=100000), default, 4, "L0", 8 * h),
+        # H1: 10k cells, one count off the grid each, and the network checks.
+        ("H1", "held-n10000-p100-T6-R2-tiny", dict(d, nodes=6), tiny, 1, "L0", 3 * h),
+        ("H1", "held-n10000-p100-T5-R3-tiny", d, dict(tiny, regimens=3), 1, "L0", 3 * h),
+        ("H1", "held-n10000-p100-T5-R2-tiny-m3", d, dict(tiny, n_networks=3), 1, "L0", 3 * h),
+        ("H1", "held-n10000-p300-T5-R2-tiny", dict(d, p=300), tiny, 1, "L0", 3 * h),
+        ("H1", "held-n10000-p100-T5-R2-tiny-j4", d, tiny, 4, "L0", 3 * h),
+        ("H1", "held-n10000-p100-T5-R2-tiny-f1", d, dict(tiny, n_folds=1), 1, "L0", 3 * h),
+        ("H1", "held-n10000-p100-T5-R2-tiny-f2", d, dict(tiny, n_folds=2), 1, "L0", 3 * h),
+        ("H1", "held-n10000-p100-T5-R2-tiny-f2-j4", d, dict(tiny, n_folds=2), 4, "L0", 3 * h),
+        ("H1", "held-n5000-p100-T5-R2-default-b256", dict(d, n=5000), dict(default, batch_size=256),
+         1, "L0", 4 * h),
+        ("H1", "held-n10000-p100-T5-R2-ensemble", d, ens, 1, "L0", 6 * h),
+        ("H1", "held-n10000-p100-T5-R2-ensemble-f1", d, dict(ens, n_folds=1), 1, "L0", 6 * h),
+        # H2: the default network at R0, one job and four.
+        ("H2", "held-R0-default", big, default, 1, "L0", 8 * h),
+        ("H2", "held-R0-default-j4", big, default, 4, "L0", 8 * h),
+        # H3: the tiny network along n (R0 = 100k) and p at 100k.
+        ("H3", "held-n100000-p100-T5-R2-tiny", big, tiny, 1, "L0", 6 * h),
+        ("H3", "held-n100000-p20-T5-R2-tiny", dict(big, p=20), tiny, 1, "L0", 6 * h),
+        ("H3", "held-n100000-p300-T5-R2-tiny", dict(big, p=300), tiny, 1, "L0", 6 * h),
+        ("H3", "held-n300000-p100-T5-R2-tiny", dict(big, n=300000), tiny, 1, "L0", 8 * h),
+        # H4: the stacked initial with the R1 learners, and R2 (memory only).
+        ("H4", "held-R1-stack", big, dict(default, joint_initial="stack"), 1, "L1", 8 * h),
+        ("H4", "held-R2-default", dict(big, p=300), default, 1, "L1", 8 * h),
     ]
 
 
@@ -137,11 +158,18 @@ def cells(name: str, out_root: str) -> list[dict]:
     elif name == "smoke-plain":
         specs.append(_spec("smoke-plain", {"n": 2000, "p": 100, "nodes": 5},
                            {"network": "tiny", "max_epochs": 2, "joint_initial": "network"}))
-    elif name == "heldout":
-        for cell_id, data, options, jobs, learner, wall in _heldout():
+    elif name == "heldout" or name in HELD_SETS:
+        # heldout-1 .. heldout-4 run on four machines (H1 to H4); "heldout" is all of them.
+        for machine, cell_id, data, options, jobs, learner, wall in _heldout():
+            if name != "heldout" and HELD_SETS[name] != machine:
+                continue
             for twin in ("rss", "traced"):
-                if twin == "traced" and data["n"] >= 100000:
-                    continue  # the traced twin at 100k would run hours longer; RSS decides there
+                # Traced twins wherever they run in minutes (every tiny-network cell, any n); the
+                # default network, the ensemble and the stack keep the RSS twin only, except the
+                # 5k batch cell, which tests the activation term in both readings.
+                slow = options["network"] != "tiny" and not cell_id.endswith("-b256")
+                if twin == "traced" and (slow or jobs > 1 and data["n"] >= 100000):
+                    continue
                 cid = f"{cell_id}-{twin}"
                 opts = dict(options, sidecar=os.path.join(out_root, cid, "sidecar.jsonl"))
                 if twin == "traced":

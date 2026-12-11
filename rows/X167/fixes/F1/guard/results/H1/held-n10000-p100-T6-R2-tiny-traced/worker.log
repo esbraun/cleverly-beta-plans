@@ -1,0 +1,2 @@
+/tmp/x167-cal/branch/src/cleverly/longitudinal/estimator.py:7511: PositivityWarning: Cumulative mechanism truncation exceeded 5% of scored rows: always at t=6: 10.0%; never at t=6: 12.5%. The fit divides by the truncated weights; material truncation can trade reduced weight extremes for truncation bias and can make plug-in influence-curve inference unreliable. Inspect res.diagnostics.support().to_frame(), report the configured bounds, and refit the full backward recursion under substantively justified alternatives.
+  return state.estimator._fit_preflighted(state)
