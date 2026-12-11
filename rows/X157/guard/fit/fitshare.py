@@ -15,13 +15,14 @@ pre-X137 code, and at the one re-measured shape (IPSI T8, F 10, 100k, j 4) curre
 
 Per family and fold count of the grid {3, 5, 10, 20}, a two-stage linear program:
   safety     M U >= max(FLOOR G, P, G) on every row of that fold count;
-  stage 1    minimise the largest M U / G over the rows;
-  stage 2    at that largest ratio, minimise c (the term that does not grow with n);
+  growth     M (m + k w) >= the conservative slope of G in d on every shape measured at two n;
+  stage 1    minimise the largest M U / G over the rows (the 200k linearity cell excepted);
+  then       at that largest ratio, minimise c (the term that does not grow with n), then m, then w;
 with m >= 1 and w, c >= 0.  w and m are then rounded up to three decimals and c up to a whole MiB,
 which keeps every constraint.  Rows at fold counts off the grid (SDR 7) are checked through
 ``share()``'s interpolation, not fitted.
 
-Usage: ``python fitshare.py [records.jsonl]``; prints the fit and every row's ratio, and the JSON
+Usage: ``python fitshare.py [records.jsonl ...]`` (default: run 2 and run 3's current-code records); prints the fit and every row's ratio, and the JSON
 points to stdout's last line.
 """
 
@@ -46,10 +47,10 @@ GIB = 2**30
 FAMILIES = ("ipsi", "sdr")
 
 
-def rows(records: Path) -> list[dict]:
+def rows(records: list[Path]) -> list[dict]:
     """Every parallel row, new and (not superseded) archived."""
     out = []
-    for line in records.read_text().splitlines():
+    for line in (line for path in records for line in path.read_text().splitlines()):
         r = json.loads(line)
         p = r["prediction"]
         if r["status"] != "ok" or p["jobs"] < 2 or p["family"] not in FAMILIES:
@@ -59,14 +60,20 @@ def rows(records: Path) -> list[dict]:
                 family=p["family"], folds=p["folds"], n=r["cell"]["n"], jobs=p["jobs"],
                 draw=p["draw"], band=p["band"], G=r["adjusted"], P=r["pss_rise_peak"],
                 source="run2", label=json.dumps(r["cell"].get("case", "audit"), sort_keys=True),
+                # The 200k linearity cell checks growth above the fitted range: it is held to
+                # the safety rule but does not enter the sharpness objective.
+                check=r["cell"].get("tag") == "linearity",
             )
         )
     measured = {(r["family"], r["folds"], r["n"]) for r in out}
     draws = json.loads((HERE / "archived" / "draw.json").read_text())
+    november = {}
     for path in sorted((HERE / "archived").glob("coldworkers*.jsonl")):
         for line in path.read_text().splitlines():
             r = json.loads(line)
             case = json.loads(r["case"])
+            if r["status"] == "ok":
+                november[(json.dumps(case, sort_keys=True), r["n"], r["n_jobs"])] = r["adjusted"]
             if (
                 r["status"] != "ok" or r["n_jobs"] < 2 or case.get("boot")
                 or case["est"] not in FAMILIES
@@ -80,13 +87,66 @@ def rows(records: Path) -> list[dict]:
                     source="J2d-rev9", label=r["case"],
                 )
             )
+    out.extend(drift(out, november))
     return out
+
+
+def drift(out: list[dict], november: dict) -> list[dict]:
+    """Rows for the environment part of the drift from the superseded archived rows.
+
+    The drift anchors (``../records-run3/pre-x137.jsonl``) rerun archived cells on the pre-X137
+    code (``86cadf0c``, the parent of X137 part 2a) with today's libraries and box.  The part of
+    the drop that is code is what supersedes the archived rows; the part that is not (November
+    over today, on the same code) could come back with another library or box, so every run 2 row
+    at an anchor shape is held to the safety rule again with G scaled by the largest parallel
+    environment ratio.
+    """
+    anchors = HERE.parent / "records-run3" / "pre-x137.jsonl"
+    ratios = []
+    for line in anchors.read_text().splitlines():
+        r = json.loads(line)
+        cell = r["cell"]
+        key = (json.dumps(cell["case"], sort_keys=True), cell["n"], cell["jobs"])
+        if r["status"] == "ok" and cell["jobs"] >= 2 and key in november:
+            ratios.append(november[key] / r["adjusted"])
+    env = max(ratios)
+    shapes = {(k[0], k[1]) for k in november}
+    return [
+        dict(r, G=r["G"] * env, P=0, source="drift")
+        for r in out
+        if r["source"] == "run2" and (json.loads(r["label"]) if r["label"] != '"audit"' else None)
+        and (json.dumps(json.loads(r["label"]), sort_keys=True), r["n"]) in shapes
+    ]
 
 
 def unmargined(point: tuple[float, float, float], row: dict) -> float:
     w, m, c = point
     k = min(row["jobs"], row["folds"])
     return (m + k * w) * row["draw"] + c + row["jobs"] * WORKER + HELPER + row["band"]
+
+
+def slopes(group: list[dict]) -> list[tuple[int, float]]:
+    """Conservative growth per draw byte, ``(k, slope)``, for every shape measured at two n.
+
+    For one shape (label and j) the slope is (largest G at the largest n - smallest G at the
+    smallest n) / (difference of the draws).  The prediction must grow at least that fast in d,
+    or the margin decays above the measured range.
+    """
+    out = []
+    shapes: dict[tuple[str, int], list[dict]] = {}
+    for r in group:
+        shapes.setdefault((r["label"], r["jobs"]), []).append(r)
+    for (_, jobs), rs in shapes.items():
+        lo, hi = min(r["n"] for r in rs), max(r["n"] for r in rs)
+        if lo == hi:
+            continue
+        small = [r for r in rs if r["n"] == lo]
+        large = [r for r in rs if r["n"] == hi]
+        d_small = min(r["draw"] for r in small)
+        d_large = max(r["draw"] for r in large)
+        rise = max(r["G"] for r in large) - min(r["G"] for r in small)
+        out.append((min(jobs, small[0]["folds"]), rise / (d_large - d_small)))
+    return out
 
 
 def fit(group: list[dict], folds: int) -> tuple[float, float, float]:
@@ -99,19 +159,32 @@ def fit(group: list[dict], folds: int) -> tuple[float, float, float]:
         fixed = (r["jobs"] * WORKER + HELPER + r["band"]) / r["G"]
         a_safe.append(np.r_[-coef, 0.0])
         b_safe.append(fixed - max(FLOOR * r["G"], r["P"], r["G"]) / MARGIN / r["G"])
-        a_ratio.append(np.r_[MARGIN * coef, -1.0])
-        b_ratio.append(-MARGIN * fixed)
+        if not r.get("check"):
+            a_ratio.append(np.r_[MARGIN * coef, -1.0])
+            b_ratio.append(-MARGIN * fixed)
+    # Growth: MARGIN (m + k w) >= slope on every shape measured at two n (review 3, finding 1).
+    for k, slope in slopes(group):
+        a_safe.append(np.array([-MARGIN * k, -MARGIN, 0.0, 0.0]))
+        b_safe.append(-slope)
     a, b = np.array(a_safe + a_ratio), np.array(b_safe + b_ratio)
     bounds = [(0, None), (1.0, None), (0, None), (0, None)]
     first = linprog([0, 0, 0, 1], A_ub=a, b_ub=b, bounds=bounds)
     assert first.status == 0, first.message
+    # Then, at that largest ratio, the smallest c, then the smallest m, then the smallest w, so
+    # the point is unique and a rerun reproduces it.
     bounds[3] = (0, first.x[3] * (1 + 1e-9))
-    second = linprog([0, 0, 1, 0], A_ub=a, b_ub=b, bounds=bounds)
-    assert second.status == 0, second.message
-    w, m, c, _ = second.x
+    x = first.x
+    for i in (2, 1, 0):
+        objective = [0.0] * 4
+        objective[i] = 1.0
+        step = linprog(objective, A_ub=a, b_ub=b, bounds=bounds)
+        assert step.status == 0, step.message
+        x = step.x
+        bounds[i] = (bounds[i][0], x[i] * (1 + 1e-9) + 1e-12)
+    w, m, c, _ = x
     c *= GIB
-    return (math.ceil(w * 1000 - 1e-9) / 1000, math.ceil(m * 1000 - 1e-9) / 1000,
-            math.ceil(c / MIB - 1e-9) * MIB)
+    return (math.ceil(w * 1000 - 1e-4) / 1000, math.ceil(m * 1000 - 1e-4) / 1000,
+            math.ceil(c / MIB - 1e-2) * MIB)
 
 
 def share(points: list[tuple[int, float, float, int]], folds: int) -> tuple[float, float, float]:
@@ -126,7 +199,7 @@ def share(points: list[tuple[int, float, float, int]], folds: int) -> tuple[floa
     return tuple(float(np.interp(folds, measured, [p[i] for p in points])) for i in (1, 2, 3))
 
 
-def main(records: Path) -> dict[str, list[list[float]]]:
+def main(records: list[Path]) -> dict[str, list[list[float]]]:
     every = rows(records)
     points: dict[str, list] = {}
     for family in FAMILIES:
@@ -155,4 +228,7 @@ def main(records: Path) -> dict[str, list[list[float]]]:
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]) if len(sys.argv) > 1 else HERE.parent / "records" / "records.jsonl")
+    main(
+        [Path(a) for a in sys.argv[1:]]
+        or [HERE.parent / "records" / "records.jsonl", HERE.parent / "records-run3" / "current.jsonl"]
+    )

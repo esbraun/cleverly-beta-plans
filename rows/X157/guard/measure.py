@@ -25,6 +25,8 @@ WIDTH_P = (11, 46, 146)
 
 
 def cells():
+    if os.environ.get("X157_RUN") == "3":
+        return run3_cells(os.environ.get("X157_CODE", "current"))
     out = []
     ladder = dict(est="ipsi", T=5, R=3, H=1, censor=True)
     # j 1 first (traced draws), narrow to wide
@@ -53,6 +55,25 @@ def cells():
     out.append(dict(kind="audit", n=100000, p=100, jobs=2, rep=0, tag="audit"))
     out.append(dict(kind="audit", n=100000, p=100, jobs=1, rep=0, tag="audit"))
     for c in out:
+        c["key"] = json.dumps({k: v for k, v in c.items() if k != "key"}, sort_keys=True)
+    return out
+
+
+def run3_cells(code):
+    """Plan rev 4 review checks (run 3).  ``X157_CODE=current``: two more audit j 2 repeats and
+    the 200k linearity cell; ``X157_CODE=pre-x137``: the drift anchors on the parent of
+    ``618890fe`` (X137 part 2a), IPSI j 1 and 4 and SDR j 2."""
+    if code == "current":
+        out = [dict(kind="audit", n=100000, p=100, jobs=2, rep=rep, tag="audit") for rep in (1, 2)]
+        ladder = dict(est="ipsi", T=5, R=3, H=1, censor=True, P=11, folds=10)
+        out += [dict(kind="case", case=ladder, n=200000, jobs=j, rep=0, tag="linearity") for j in (1, 2)]
+    else:
+        out = [dict(kind="case", case=dict(est="ipsi", T=8, R=2, folds=10, H=1), n=100000, jobs=j,
+                    rep=0, tag="anchor") for j in (1, 4)]
+        out.append(dict(kind="case", case=dict(est="sdr", T=8, R=2, folds=10, H=1), n=100000,
+                        jobs=2, rep=0, tag="sdr_archived"))
+    for c in out:
+        c["code"] = code
         c["key"] = json.dumps({k: v for k, v in c.items() if k != "key"}, sort_keys=True)
     return out
 

@@ -3,14 +3,19 @@
 Finding: [X157-F7](../../external-review/library-audit-2026-12-06/findings/X157-F7.md) (major).
 Hot file: `src/cleverly/longitudinal/_memory_guard.py`. X163 confirmed (2026-12-07) it has no
 change there, and no open cleverly-tmle PR touches it or `tests/diagnostics/x106_j2d_memory/`.
-X137's pooled refit (`d5efb460`, `e5b33c35`, merged) changed the guard and `generate.py`; the
-IPSI figures are unchanged (node-wise fit), and the fix branch starts from main `530661c9` or
-later. X137 and X168 are told before the code change.
+X137's pooled refit (`d5efb460`, `e5b33c35`, merged) changed the guard and `generate.py` but not
+IPSI's literals. X137 part 2a (`618890fe`) and part 4 (`7da5be38`) did change what IPSI and SDR
+use in the parallel term (node-wise refits and retained records), without a guard refit, so the
+archived J2d calibration rows no longer describe the shipped code (drift anchor, rev 4). The fix
+branch starts from main `a1d96b03` or later. X137 and X168 are told before the code change.
 Calibration: archived `coldterm.py`, `workers.py`, `coldworkers.py` and records at plans
 `b0e199f`, `rows/X106/J2/evidence/2026-11-19-j2d/rev9/`. Reviews: `fix-F7-plan-review-1.md`
 (revise), `fix-F7-plan-review-2.md` (approve with changes); every finding of both is taken.
 Rev 4 (2026-12-11) adds "Run 2 and the route" from run 2's records (`guard/records/`, 95/95
-ok at main `a1d96b03`) and updates Acceptance and the regeneration chain.
+ok at main `a1d96b03`) and updates Acceptance and the regeneration chain. Its Opus review
+(approve with changes, no blockers) asked for a direct drift attribution, a growth check above
+100k, more audit repeats and a unique fit; run 3 (`guard/records-run3/`) and the fit changes
+below take every finding.
 
 ## Diagnosis
 
@@ -106,10 +111,24 @@ unsafe**: IPSI 20k F 20 reads 1.17 to 1.18 at width 20 and 1.24 to 1.28 at width
 under the 1.29 floor. So F7 has a safety side as well as the sharpness side.
 
 **Drift anchor.** The archived IPSI T 8 F 10 100k j 4 cold cell (the calibration shape) reads
-G 3.17 GiB at `a1d96b03` against about 4.9 GiB in November (ratio 2.96 now, 1.78 then): current
-code uses about 35% less there (X137's node-wise refits came in between). The November reading
-does not reproduce, so an archived row is stale wherever run 2 measured its family, fold count
-and n again.
+G 3.17 GiB at `a1d96b03` against 4.89 GiB in November. Run 3 split the drop by rerunning the
+archived cells on the pre-X137 code (`86cadf0c`, the parent of `618890fe`) with today's
+libraries and box (`guard/records-run3/pre-x137.jsonl`):
+
+| cell (100k, F 10, T 8) | November | pre-X137 code today | `a1d96b03` |
+| --- | --- | --- | --- |
+| IPSI j 1 (G; traced) | 0.817 GB; 780 MB | 0.861 GB; 783 MB | not rerun |
+| IPSI j 4 (G) | 5.25 GB | 4.63 GB | 3.41 GB |
+| SDR j 2 (G) | 3.37 GB | 3.02 GB | 2.08 GB |
+
+Serial reproduces (traced 0.4%). In parallel the code accounts for most of the drop (IPSI j 4
+4.63 to 3.41 GB, a factor 1.36; SDR j 2 1.45), and the environment (libraries, box) for the rest
+(1.13 and 1.12), which is above the review's 5% bar. So the archived rows are superseded for the
+code part only: an archived row is dropped where run 2 measured its family, fold count and n
+again, and every current-code row at an anchor shape is held to the safety rule a second time
+with G multiplied by the largest environment ratio, 1.134 (the `drift` rows of `fit.out`; they
+read 1.44 to 1.67, so none binds). Kept instead, the archived rows would bind the audit cell at
+2.20 at j 2 while describing code that no longer ships.
 
 **Cause 6 (new): a fixed per-call overhead carried as a multiple of the draw.** The share's w and
 m are multiples of the draw, fitted on rows at 5k and 20k where a fixed per-call overhead (the
@@ -151,17 +170,20 @@ by `guard/fit/fitshare.py`:
 - Rows: every parallel (j 2, 4) row of run 2 (G and P) and the archived J2d rev 9 cold rows
   (`guard/fit/archived/`, G only, d recomputed by the current `draw_bytes`), with an archived row
   dropped when run 2 measured its family, F and n again (the drift anchor). That drops the
-  archived IPSI and SDR F 10 100k rows; IPSI F 10 100k j 2 at T 8 was not rerun, so it is
-  dropped by the drift inference, not by a direct reading. Kept, it binds the audit cell at
-  2.20 at j 2.
+  archived IPSI and SDR F 10 100k rows (code-part attribution above); the environment part is
+  carried by the `drift` rows. Run 3's two audit j 2 repeats and the 200k linearity cell (IPSI
+  T 5, width 20, F 10, j 2) join the rows. Rows that ran on pre-X137 code: every `J2d-rev9` row
+  (IPSI and SDR F 3, IPSI F 5 at 20k, SDR F 5, 7 and 20, the 5k and 20k SDR F 10 rows).
 - Grid F in {3, 5, 10, 20}; SDR's archived F 7 rows are checked through `share()`'s
   interpolation, not fitted.
-- Per family and F, a two-stage linear program in (w, m, c): subject to 1.35 U >= max(1.29 G, P,
-  G) on every row, with m >= 1 and w, c >= 0, first minimise the largest ratio over the rows,
-  then, at that ratio, minimise c (the fixed term is the one that does not grow with n, so the
-  smallest c keeps the most of the prediction proportional to the draw for n above the
-  measured range). w and m are rounded up to 3 decimals and c up to a whole MiB, which keeps
-  every constraint.
+- Per family and F, a linear program in (w, m, c): subject to 1.35 U >= max(1.29 G, P, G) on
+  every row, and the growth rule 1.35 (m + k w) >= s on every shape measured at two n, where s
+  is the conservative slope of G in d (largest G at the larger n minus smallest G at the smaller
+  n, over the difference of the draws), with m >= 1 and w, c >= 0. First minimise the largest
+  ratio over the rows (the 200k linearity cell is held to safety but not to this objective),
+  then, at that ratio, minimise c (the term that does not grow with n), then m, then w, so the
+  point is unique. w and m are rounded up to 3 decimals and c up to a whole MiB, which keeps
+  every constraint. The growth rule binds only at IPSI F 20 (w 0.743 to 1.083).
 
 Result (`guard/fit/fit.out`):
 
@@ -169,32 +191,51 @@ Result (`guard/fit/fit.out`):
 | --- | --- | --- | --- | --- |
 | ipsi | 3 | 0.388 | 1.497 | 0 |
 | ipsi | 5 | 0.557 | 1.000 | 102 |
-| ipsi | 10 | 0.704 | 1.000 | 446 |
-| ipsi | 20 | 0.743 | 1.681 | 727 |
+| ipsi | 10 | 0.700 | 1.000 | 453 |
+| ipsi | 20 | 1.083 | 1.000 | 727 |
 | sdr | 3 | 0.186 | 1.715 | 0 |
 | sdr | 5 | 0.172 | 2.420 | 0 |
 | sdr | 10 | 0.603 | 1.000 | 359 |
 | sdr | 20 | 0.254 | 5.303 | 0 |
 
-- Safety: every row at least 1.290 on G and above P (lowest 1.290; the former IPSI 20k F 20
-  rows now read 1.34 to 1.67).
-- Sharpness: audit cell 1.933 at j 2 and 1.81 to 1.85 at j 4 (predicted about 9.7 GiB at j 4,
-  admitted at `max_memory_bytes=15e9`). SDR F 10 100k: 1.64 at j 2, 1.85 at j 4.
-- SDR F 5 and F 20 have two archived rows each, so their points are loosely determined (m 2.42,
-  5.30); both predict less than the current table at every j and stay at least 1.29 on their
-  rows.
+- Safety: every row (93, of which 67 at current code, plus 3 `drift` rows) at least 1.290 on G
+  and above P. The former IPSI 20k F 20 rows now read 1.41 to 1.67.
+- Growth above 100k: the 200k linearity cell (IPSI width 20, F 10) reads G 1.42 GiB at j 1
+  (twice the 100k reading) but 2.75 GiB at j 2, against about 2.8 GiB at 100k: the parallel
+  excess did not grow with n there, and the cell reads 2.24. The review's concern (the ratio
+  decaying toward 1.16 to 1.2 above 100k) is not borne out at this shape; the growth rule keeps
+  the slope covered where it is measured.
+- Sharpness: the audit cell reads 1.93, 1.96 and 1.97 at j 2 (3 repeats; run 3's two repeats
+  measured G 3.14 and 3.16 GiB against run 2's 3.21) and 1.81 to 1.84 at j 4 (predicted about
+  9.7 GiB, admitted at `max_memory_bytes=15e9`). That misses the 1.94 target by 0.03 at j 2:
+  the fit is minimax, so 1.97 is the lowest largest ratio any (w, m, c) at F 10 reaches while
+  the 20k narrow rows stay at 1.29. Acceptance leaves this to the implementation review. The
+  current table reads 3.09 to 3.27 there.
+- SDR F 10 100k: 1.64 at j 2, 1.84 at j 4.
+- Single-n points: SDR F 5 and F 20 were measured at 20k only, so c is not identified there and
+  the fit puts it at 0 with a large m (2.42, 5.30). That over-predicts above 20k (every term
+  grows with the draw), so it is safe and loose; the same holds for the extrapolation above F 20
+  (SDR F 30: m 9.61). Both predict less than the current table at every measured row. A 100k
+  SDR F 20 cell would tighten them; it is not needed for safety and is left for after 0.2.11.
+- A per-j fixed term (c0 + min(j, F) c1, `fit/trial_cj.out`) lowers the largest ratio only at
+  SDR F 10 (1.84 to 1.67) and IPSI F 10 (1.972 to 1.966); the audit target is not reached
+  either way, and the extra column would change every family's schema, so c stays one term.
 
-**Mutation controls** (tests pinned from the records):
+**Mutation controls** (tests pinned from the records, on live `predict()`):
 
-- (a) cause 6: the same fit with c held at 0 puts the audit cell at 3.02 at j 2, failing the
-  1.94 sharpness witness.
-- (b) safety: the current table (F 20 point 0.94, 2.46, no c) reads 1.17 at IPSI 20k F 20 width
-  20 j 2, failing the 1.29 safety witness.
-- (c) cause 1: the warm 10-fold point (1.39, 1.96) reads 3.20 at the audit cell, failing the
-  sharpness witness.
-- A test reruns `fitshare.py`'s fit on the copied records and asserts it reproduces the IPSI and
-  SDR literals, and a test asserts every record row's ratio is at least 1.29 with the shipped
-  table.
+- (a) cause 6: the same fit with c held at 0 (IPSI F 10 w 1.450, m 1.549) puts the audit cell
+  at 3.09 at j 2, failing the sharpness witness (at most 2.0).
+- (b) safety: the current table (IPSI F 20 point 0.94, 2.46, no c) reads 1.17 at IPSI 20k F 20
+  width 20 j 4, failing the 1.29 safety witness.
+- (c) the fixed term dropped from `predict()` while keeping the new (w, m): IPSI 20k F 20 j 2
+  reads 0.97 and SDR 20k F 10 j 2 0.96, failing the safety witness (an under-prediction, so a
+  guard that loses c is caught).
+- Hand-pin witnesses for `share()` with c: SDR F 7 (interpolated c 143.6 MiB), SDR F 15 and
+  F 30 (c floored at 359 MiB), IPSI F 30 (c 1001 MiB by the last-segment slope).
+- A test reruns `fitshare.py`'s fit on the copied records and checks stage 1's largest ratio and
+  c against the shipped literals within tolerance, and that the shipped literals meet every
+  constraint; a test builds each record row's fit from `cases.py` and asserts live
+  `predict()` / G is at least 1.29 and above P with the shipped table.
 
 ## Fix routes considered (rev 3)
 
@@ -231,12 +272,19 @@ The measurement decides which of 1 to 5 carry the excess. Routes, alone or toget
 
 ## Regeneration chain
 
-Rev 4: `guard/fit/fitshare.py`, run 2's `records.jsonl` and `guard/fit/archived/` copied byte
-for byte into `tests/diagnostics/x106_j2d_memory/x157/`; `worker-share.json` rewritten from the
-fit (IPSI, SDR) with c = 0 added for the other families; `generate.workers()` and the literal
-writer take the 4-tuple; literals regenerated by `generate.py` (never edited by
-hand); the hand pin `SHARES[("ipsi", 30)]` in `tests/unit/test_longitudinal_memory_guard.py`
-updated (`share()` floors F > 20 at the largest measured point, so the corrected 10-fold point
-moves those too); the docs' (F, w, m) table and the "92 parallel runs ... 1.29 to 1.94"
-sentence regenerated; `python -m tests.docs_impact` and `nox -s docs` run. Study moved: none (a
-guard calibration; no estimate changes; no provenance entry).
+Rev 4: `guard/fit/fitshare.py`, run 2's `records.jsonl`, run 3's `current.jsonl` and
+`pre-x137.jsonl`, and `guard/fit/archived/` copied byte for byte into
+`tests/diagnostics/x106_j2d_memory/x157/`; `worker-share.json` rewritten from the fit (IPSI,
+SDR) with c = 0 added for the other families; `generate.workers()`, the literal writer,
+`_written_out` and `_mutated_share` take the 4-tuple; literals regenerated by `generate.py`
+(never edited by hand); the hand pins `SHARES[...]` in
+`tests/unit/test_longitudinal_memory_guard.py` updated and the c witnesses above added; the
+docs' (F, w, m) table gains c, and the "92 parallel runs ... 1.29 to 1.94" sentence is recounted
+from the new rows, with the binding rows named and the pre-X137 rows marked;
+`python -m tests.docs_impact` and `nox -s docs` run. Any later refit of IPSI's or SDR's draw
+(`draw_bytes`) reruns `fitshare.py`, because w, m and c are multiples of and offsets to that
+draw. Study moved: none (a guard calibration; no estimate changes; no provenance entry).
+
+The draw over-prediction at wide censored shapes (cause 3: `draw_bytes` 1.48 GiB against a
+traced 0.81 GiB at the audit shape) is on the safe side and is left to its own row after
+0.2.11.
