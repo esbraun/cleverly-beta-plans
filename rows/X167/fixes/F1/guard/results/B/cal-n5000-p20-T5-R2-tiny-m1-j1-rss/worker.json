@@ -1,0 +1,223 @@
+{
+ "status": "completed",
+ "stages": {
+  "import": 1.236619234085083,
+  "data": 0.9695918560028076,
+  "build": 0.003440380096435547,
+  "report": 0.01637887954711914
+ },
+ "fits": [
+  {
+   "stage": "fit0",
+   "cold": true,
+   "wall": 10.26501989364624,
+   "cpu_self": 33.266713881,
+   "learner_seconds_sum": 0,
+   "learner_seconds_union": 0.0,
+   "calls": 0,
+   "fit_calls": 0,
+   "fit_rows": 0,
+   "fit_seconds": 0,
+   "predict_calls": 0,
+   "predict_rows": 0,
+   "predict_seconds": 0,
+   "predict_proba_calls": 0,
+   "predict_proba_rows": 0,
+   "predict_proba_seconds": 0
+  }
+ ],
+ "worker_env": {
+  "thread_env": {
+   "OMP_NUM_THREADS": null,
+   "OPENBLAS_NUM_THREADS": null,
+   "MKL_NUM_THREADS": null,
+   "VECLIB_MAXIMUM_THREADS": null,
+   "NUMEXPR_NUM_THREADS": null
+  },
+  "loadavg_at_start": [
+   2.97802734375,
+   2.96728515625,
+   2.9326171875
+  ],
+  "memory_available_at_start": 16316313600
+ },
+ "cleverly_version": "0.2.10",
+ "truth": {
+  "law": {
+   "family": "longitudinal",
+   "n": 5000,
+   "p": 20,
+   "nodes": 5,
+   "time_varying": 10,
+   "outcome": "binary",
+   "censoring": true,
+   "overlap": "moderate",
+   "seed": 0,
+   "categorical": "category",
+   "n_truth": 400000
+  },
+  "values": {
+   "always": 0.5527505728772004,
+   "never": 0.37336802432093236,
+   "contrast": 0.1793825485562681
+  },
+  "mc_se": {
+   "always": 0.00016766371611795673,
+   "never": 0.0001584684857898766,
+   "contrast": 2.3345051767418674e-05
+  },
+  "sample_values": {},
+  "design": {
+   "outcome": "Y",
+   "treatment": [
+    "A0",
+    "A1",
+    "A2",
+    "A3",
+    "A4"
+   ],
+   "baseline": [
+    "x001",
+    "x002",
+    "x003",
+    "x004",
+    "x005",
+    "x006",
+    "x007",
+    "x008",
+    "x009",
+    "x010",
+    "x011",
+    "x012",
+    "x013",
+    "x014",
+    "b001",
+    "b002",
+    "b003",
+    "b004",
+    "c001",
+    "c002"
+   ],
+   "time_varying": [
+    [
+     "L0_1",
+     "L0_2",
+     "L0_3",
+     "L0_4",
+     "L0_5",
+     "L0_6",
+     "L0_7",
+     "L0_8",
+     "L0_9",
+     "L0_10"
+    ],
+    [
+     "L1_1",
+     "L1_2",
+     "L1_3",
+     "L1_4",
+     "L1_5",
+     "L1_6",
+     "L1_7",
+     "L1_8",
+     "L1_9",
+     "L1_10"
+    ],
+    [
+     "L2_1",
+     "L2_2",
+     "L2_3",
+     "L2_4",
+     "L2_5",
+     "L2_6",
+     "L2_7",
+     "L2_8",
+     "L2_9",
+     "L2_10"
+    ],
+    [
+     "L3_1",
+     "L3_2",
+     "L3_3",
+     "L3_4",
+     "L3_5",
+     "L3_6",
+     "L3_7",
+     "L3_8",
+     "L3_9",
+     "L3_10"
+    ],
+    [
+     "L4_1",
+     "L4_2",
+     "L4_3",
+     "L4_4",
+     "L4_5",
+     "L4_6",
+     "L4_7",
+     "L4_8",
+     "L4_9",
+     "L4_10"
+    ]
+   ],
+   "censoring": [
+    "C0",
+    "C1",
+    "C2",
+    "C3",
+    "C4"
+   ]
+  },
+  "key": "x001",
+  "notes": [
+   "Regime truths ignore censoring (the estimand removes it)."
+  ]
+ },
+ "frame_bytes": 2857826,
+ "design_bytes": 5080000,
+ "rss_after_data": 278085632,
+ "estimates": [
+  {
+   "estimand": "ey_regimen[always]",
+   "psi": 0.6443340443,
+   "support": "experimental",
+   "support_reason": "No registered study covers this configuration. Nearest row: G02 (canonical-ltmle-crossfit), differing on treatment, options (joint_learner='deep_ltmle').",
+   "support_evidence": "",
+   "std_err": 0.0830991039,
+   "ci_lower": 0.4709122744,
+   "ci_upper": 0.7866640432,
+   "p_value": 0.0,
+   "scale": "level",
+   "interval_scale": "range_logit"
+  },
+  {
+   "estimand": "ey_regimen[never]",
+   "psi": 0.3872274552,
+   "support": "experimental",
+   "support_reason": "No registered study covers this configuration. Nearest row: G02 (canonical-ltmle-crossfit), differing on treatment, options (joint_learner='deep_ltmle').",
+   "support_evidence": "",
+   "std_err": 0.0758847126,
+   "ci_lower": 0.2524113043,
+   "ci_upper": 0.5418592745,
+   "p_value": 0.0,
+   "scale": "level",
+   "interval_scale": "range_logit"
+  },
+  {
+   "estimand": "ate_regimen[never vs always]",
+   "psi": -0.2571065891,
+   "support": "experimental",
+   "support_reason": "No registered study covers this configuration. Nearest row: G02 (canonical-ltmle-crossfit), differing on treatment, options (joint_learner='deep_ltmle').",
+   "support_evidence": "",
+   "std_err": 0.1125342931,
+   "ci_lower": -0.4531506483,
+   "ci_upper": -0.0247573267,
+   "p_value": 0.0302806195,
+   "scale": "difference",
+   "interval_scale": "mover"
+  }
+ ],
+ "report_start_rss": 682139648,
+ "failed_stage": null,
+ "stage_in_progress": "report"
+}
