@@ -949,3 +949,6 @@
 {"ev": "fit", "id": "b1:grid|core|lasso|regression|coded|n30000|s0-12-0-0|pi-|L-|k1", "block": 1, "window": 7}
 {"ev": "fit", "id": "b1:grid|core|random_forest|classification|mixed|n5000|s285-0-0-70|pi0.05|L-|k1", "block": 1, "window": 7}
 {"ev": "fit", "id": "b1:grid|core|hist_gradient_boosting|regression|mixed|n2000|s6-0-0-6|pi-|L-|k1", "block": 1, "window": 7}
+{"ev": "fit", "id": "b1:grid|90k|random_forest|regression|continuous|n90000|s0-0-0-106|pi-|L-|k1", "block": 1, "window": 7}
+{"ev": "window_close", "window": 7, "block": 1, "status": "pass"}
+{"ev": "stop", "reason": "75% of 8 windows discarded (limit 25%)"}
