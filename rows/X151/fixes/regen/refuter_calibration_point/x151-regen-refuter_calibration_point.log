@@ -14,3 +14,8 @@ cleverly-refute-point/properties: reusing 518 checkpointed replicates
   warnings.warn(
 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/externals/loky/backend/resource_tracker.py:444: UserWarning: resource_tracker: There appear to be 8 leaked folder objects to clean up at shutdown: {'/dev/shm/joblib_memmapping_folder_2385_d3d1e37ad38442d0ae25fca2ba6f3a17_57d312da1ca3426cbaa3e96f68e5bcee': 1, '/dev/shm/joblib_memmapping_folder_2385_fd3c52cf5f3148ed8a2c498c287f972e_8a126da058b54ec485e82725c7eb42e7': 1, '/dev/shm/joblib_memmapping_folder_2385_0f2248530da848458153348b3d931425_072c0a07d073429ebbb27845faf5dd0c': 1, '/dev/shm/joblib_memmapping_folder_2385_536a7ef81039406d969975087bd94bd2_b202706650d846129f01caa6c3e900a2': 1, '/dev/shm/joblib_memmapping_folder_2385_d37cdcbe79b940f48853684a828610d6_8b4fcd9182244110a6271b2803a14ed2': 1, '/dev/shm/joblib_memmapping_folder_2385_402f8a1087044dbebcd283bb42d83544_8d31e882029e4e3aad00a70ad69cbcd4': 1, '/dev/shm/joblib_memmapping_folder_2385_636176fd8c764ae697bd2f1ce5ee2e17_968a0fccebab4b709fa90225d14948ce': 1, '/dev/shm/joblib_memmapping_folder_2385_636176fd8c764ae697bd2f1ce5ee2e17_d1a05ee3417a48589135a2436adb3337': 1}
   warnings.warn(
+run scratch: /root/.cache/cleverly/runs/refuter-calibration-point/e36aba64b0e8
+removed the lock of a dead driver (pid 2385) on /root/.cache/cleverly/runs/refuter-calibration-point/e36aba64b0e8/_lock
+regenerating point-treatment refutation verdict rules: 1000 x n=2000
+reusing the cached Python phase in /root/.cache/cleverly/runs/refuter-calibration-point/e36aba64b0e8
+cleverly-refute-point/properties: reusing 683 checkpointed replicates
