@@ -1,0 +1,27 @@
+0 recorded, 95 to run
+case 11 10 20000 1 ok 0.15 GiB adj 0.15 GiB pss 0.2 GiB pred
+case 11 10 20000 1 ok 0.15 GiB adj 0.15 GiB pss 0.2 GiB pred
+case 11 10 20000 1 ok 0.15 GiB adj 0.15 GiB pss 0.2 GiB pred
+case 11 20 20000 1 ok 0.22 GiB adj 0.22 GiB pss 0.32 GiB pred
+case 11 5 100000 1 ok 0.52 GiB adj 0.52 GiB pss 0.72 GiB pred
+case 11 10 100000 1 ok 0.72 GiB adj 0.72 GiB pss 1.01 GiB pred
+case 11 10 100000 1 ok 0.71 GiB adj 0.71 GiB pss 1.01 GiB pred
+case 11 10 100000 1 ok 0.72 GiB adj 0.72 GiB pss 1.01 GiB pred
+case 11 20 100000 1 ok 1.06 GiB adj 1.06 GiB pss 1.59 GiB pred
+case 46 10 20000 1 ok 0.18 GiB adj 0.18 GiB pss 0.25 GiB pred
+case 46 10 20000 1 ok 0.18 GiB adj 0.18 GiB pss 0.25 GiB pred
+case 46 10 20000 1 ok 0.18 GiB adj 0.18 GiB pss 0.25 GiB pred
+case 46 20 20000 1 ok 0.25 GiB adj 0.25 GiB pss 0.37 GiB pred
+case 46 5 100000 1 ok 0.67 GiB adj 0.66 GiB pss 0.98 GiB pred
+case 46 10 100000 1 ok 0.89 GiB adj 0.89 GiB pss 1.27 GiB pred
+case 46 10 100000 1 ok 0.89 GiB adj 0.89 GiB pss 1.27 GiB pred
+case 46 10 100000 1 ok 0.88 GiB adj 0.88 GiB pss 1.27 GiB pred
+case 46 20 100000 1 ok 1.23 GiB adj 1.23 GiB pss 1.84 GiB pred
+case 146 10 20000 1 ok 0.31 GiB adj 0.28 GiB pss 0.4 GiB pred
+case 146 10 20000 1 ok 0.3 GiB adj 0.29 GiB pss 0.4 GiB pred
+case 146 10 20000 1 ok 0.28 GiB adj 0.27 GiB pss 0.4 GiB pred
+case 146 20 20000 1 ok 0.35 GiB adj 0.35 GiB pss 0.52 GiB pred
+case 146 5 100000 1 ok 1.09 GiB adj 1.09 GiB pss 1.71 GiB pred
+case 146 10 100000 1 ok 1.3 GiB adj 1.3 GiB pss 2.0 GiB pred
+case 146 10 100000 1 ok 1.32 GiB adj 1.32 GiB pss 2.0 GiB pred
+case 146 10 100000 1 ok 1.31 GiB adj 1.31 GiB pss 2.0 GiB pred
