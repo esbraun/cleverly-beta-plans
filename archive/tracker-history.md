@@ -460,6 +460,14 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### Fix-21 (closed 2026-12-11)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 166 | Fix-21 Continuous-time hazards fitted on the window the targets read (bug from X131 Part C P0: censoring fit read the administrative end of follow-up) | plan rev 2.1 `rows/Fix-21/plan.md`; progress `rows/Fix-21/progress.md`; code branch `claude/project-thread-u176r5` | thread "Fix continuous-time censoring fit window" | implementation, PR next |
+
+- 2026-12-07 16:3x: Fix-21 is row order 166; Eric chose code first.
+
 ### X160 (closed 2026-12-10)
 
 | order | row | status | owner | next step |
