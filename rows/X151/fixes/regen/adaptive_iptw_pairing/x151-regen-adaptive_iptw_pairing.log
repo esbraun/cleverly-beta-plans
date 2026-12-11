@@ -2550,3 +2550,18 @@ Traceback (most recent call last):
     _os.unlink(base, dir_fd=dir_fd)
     ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
 PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\Users\\erics\\AppData\\Local\\cleverly\\runs\\adaptive-iptw-pairing\\d4b3bda2e8f5\\.columns-pg0nwcb2\\11.arrow'
+run scratch: C:\Users\erics\AppData\Local\cleverly\runs\adaptive-iptw-pairing\d4b3bda2e8f5
+regenerating Adaptive-propensity IPTW against drtmle: 1000 x n=2000
+scenario sizes: {'pd_known_arms': 2000, 'pd_known_arms_one_step': 2000, 'pd_known_regimes': 2000, 'pd_known_regimes_one_step': 2000, 'st_known': 3000, 'p_insample': 3000, 'p_rate_insample': 3000, 'm_insample': 2000, 'm_rate_insample': 2000, 'c_l1_insample': 2000, 'c_l3_insample': 2000, 'pd_regimes_insample': 2000, 'cn_insample': 2000, 'rm': 3000, 'ma_arms': 2000, 'ma_regime': 2000, 'c_l1_crossfit': 2000, 'c_l1_crossfit_one_step': 2000, 'c_l3_crossfit': 2000, 'c_l3_crossfit_one_step': 2000, 'cn_crossfit': 2000, 'cn_crossfit_one_step': 2000, 'ma_crossfit': 2000, 'ma_crossfit_one_step': 2000}
+reusing the cached Python phase in C:\Users\erics\AppData\Local\cleverly\runs\adaptive-iptw-pairing\d4b3bda2e8f5
+reusing the cached reference phase in C:\Users\erics\AppData\Local\cleverly\runs\adaptive-iptw-pairing\d4b3bda2e8f5
+recorded failure (1x): pd_regimes_insample/271/s1: a mechanism reached drtmle's trim [tolg, 1 - tolg]
+C:\Users\erics\x151-regen\windows_map_release.py:55: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  part = pd.read_csv(
+reporting policy: published scientific failures:
+failure accounting:
+table implementation scenario estimand  requested  failed  rate  bound  allowed  dropped_replications                           leg  complete_case  worst_case imputation  leg_passed  gate_passed              reason  witness_failed_error  witness_succeeded_error  subject_failed  reference_failed  witness_reference_error_on_subject_failed  witness_reference_error_on_shared
+ hook         drtmle      NaN      NaN       1000       1   NaN   0.01       10                     1 agreement (paired replicates)            6.0         NaN        NaN       False        False complete case fails                   NaN                      NaN               0                 1                                        NaN                                NaN
+wrote 9 artefacts and a manifest to C:\Users\erics\x151-regen\x151-regen-adaptive_iptw_pairing-out2
+kept the host scratch C:\Users\erics\AppData\Local\cleverly\runs\adaptive-iptw-pairing\d4b3bda2e8f5 for audit
+copied 11 files from C:\Users\erics\x151-regen\x151-regen-adaptive_iptw_pairing-out2 to C:\Users\erics\x151-regen\x151-regen-adaptive_iptw_pairing\tests\canonical\adaptive_iptw_pairing
