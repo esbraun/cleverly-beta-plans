@@ -1,2 +1,12 @@
 run scratch: /root/.cache/cleverly/runs/riesz-point/46cf68926215
 regenerating Riesz TMLE point means under both union-model halves: 1200 x n=2000
+/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/externals/loky/backend/resource_tracker.py:444: UserWarning: resource_tracker: There appear to be 10 leaked semlock objects to clean up at shutdown: {'/loky-1264-t0322azf': 1, '/loky-1264-9flzo1n1': 1, '/loky-1264-6regtvf3': 1, '/loky-1264-beza3b7g': 1, '/loky-1264-c8vejnok': 1, '/loky-1264-48bpagmf': 1, '/loky-1264-0e7gttfa': 1, '/loky-1264-ln4p7cfo': 1, '/loky-1264-e4mzxhyd': 1, '/loky-1264-mztc1xo_': 1}
+  warnings.warn(
+/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/externals/loky/backend/resource_tracker.py:444: UserWarning: resource_tracker: There appear to be 6 leaked folder objects to clean up at shutdown: {'/dev/shm/joblib_memmapping_folder_1264_e48ca7bdbb06403893e7c2cd3cb6e3a2_878b1c37a00f4f8c8a4c334de0fb1f35': 1, '/dev/shm/joblib_memmapping_folder_1264_3952c0c2f8574f03bea892c1d8de3a83_44446ad7e38f4b8f8715c8a5b3d53e55': 1, '/dev/shm/joblib_memmapping_folder_1264_bef3478022b0472cbd4f6a3f97f0fb17_0e78c56369434438b0a50c47b2a161da': 1, '/dev/shm/joblib_memmapping_folder_1264_9b278279a1c74e0dbcb4941e6c0ac25a_f812c3d6e14c4a549ac74c85050c653d': 1, '/dev/shm/joblib_memmapping_folder_1264_634edcb4888f42caadd64523c0365a68_5b6447963b3b46c0a189bdcce8e023d6': 1, '/dev/shm/joblib_memmapping_folder_1264_e48ca7bdbb06403893e7c2cd3cb6e3a2_1ac6f2155f1044b58c04e2eeca408977': 1}
+  warnings.warn(
+refused: the scratch --output /tmp/claude-0/x151-regen-riesz_point-out is not empty
+run scratch: /root/.cache/cleverly/runs/riesz-point/46cf68926215
+removed the lock of a dead driver (pid 1264) on /root/.cache/cleverly/runs/riesz-point/46cf68926215/_lock
+regenerating Riesz TMLE point means under both union-model halves: 1200 x n=2000
+reusing the cached Python phase in /root/.cache/cleverly/runs/riesz-point/46cf68926215
+cleverly-riesz-point/properties: reusing 11395 checkpointed replicates
