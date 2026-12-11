@@ -180,3 +180,30 @@ Study moved: none. The estimates do not depend on the budget (bit-equal at n = 5
 neither the warning nor the helper changes a registered result. The coarsening-gap probe is a doc
 number. R0 and R1 full fits are not run: the default stays unusable at R0 by design, and the README
 rule is met by the cost statement and a named cheaper option that runs.
+
+## 9. Implementation deviations (2026-12-11, tmle `claude/x171-f5`)
+
+Declared for the implementation review; none changes an estimate (the price, the warning and the
+helper are outside the estimator's arithmetic, and an uncoarsened fit is bit-equal to the base).
+
+1. **Per-cell constants.** The walk is priced per walked cell (`sum over nodes of rows x M`, per
+   regime) as `KEPT_SECONDS` over the whole fit plus `STREAMED_SECONDS` for each cell whose block
+   is rebuilt between passes, rather than per pass. The targeted step count varies little, so the
+   whole fit is calibrated per cell. The constants in `_walk_cost.py` are provisional until the
+   section 7 cells ([calibration-brief.md](calibration-brief.md), probe `p20_walk_calibrate.py`)
+   are fitted.
+2. **Serial work with a speedup.** The walk enters X138's check as a `SerialWork` item with a
+   measured `speedup` by `n_jobs` (`PlannedFits.serial_wall_hours`), not as undivided serial work.
+3. **Per-node kept share.** A node keeps its first `resident` blocks, so smaller nodes keep a larger
+   share; the price uses each node's own share.
+4. **The offer rule.** The warning offers the finest of 0.25, 0.5 and 1.0 whose walk is under one
+   hour, else the coarsest, and only resolutions on which every horizon lies.
+5. **`planned_fits` runs the memory check**, so a plan refuses what the fit would refuse.
+6. **The resolution goes to `summary()` and `to_dict()["record"]`**, not `to_frame`, whose rows are
+   per estimand.
+7. **`resolution=` and `strict=` are keywords of `fit` and `planned_fits`**, not estimator settings:
+   they change the data, not the method.
+8. **A public `ContinuousLongitudinalTMLE.planned_fits`.** The plan assumed a study route; the
+   study does not route this estimator, so the estimator gets its own method with `fit`'s
+   arguments.
+9. **The memory refusal names the 2 GiB ceiling** and that it bounds only the kept blocks.
