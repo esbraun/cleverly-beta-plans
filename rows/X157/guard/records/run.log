@@ -81,3 +81,5 @@ case 146 10 100000 4 ok 6.69 GiB adj 6.0 GiB pss 16.41 GiB pred
 case 146 10 100000 4 ok 6.73 GiB adj 6.06 GiB pss 16.41 GiB pred
 case 146 20 100000 4 ok 9.85 GiB adj 9.2 GiB pss 17.4 GiB pred
 uncensored 146 10 100000 1 ok 1.22 GiB adj 1.22 GiB pss 2.0 GiB pred
+two_tilts 146 10 100000 1 ok 1.15 GiB adj 1.15 GiB pss 1.74 GiB pred
+uncensored 146 10 100000 4 ok 5.8 GiB adj 5.17 GiB pss 16.41 GiB pred
