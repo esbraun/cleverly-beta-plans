@@ -771,7 +771,10 @@ predictions. Scratch: `/tmp/x138r61/budget.py`.
 - **A slow phase during the blocks.** Attempt 1's grid fits ran about 12-16% slower over hours
   2.5-5 than in its first and last windows, and its in-worker sets did not track this. If such a
   phase recurs, the fresh-worker sets fail, those windows are discarded, and the 25% stop may
-  end the attempt. That is the intended outcome: no band is widened to keep a run going.
+  end the attempt. That is the intended outcome: no band is widened to keep a run going. If
+  instead the phase does not reach the small sentinel fits even in a fresh worker, its windows
+  pass. Only the post-run window-effect diagnostic (section 7, change 4) would show that, and it
+  does not gate (review 8).
 - **A long burn-in can trip the projection stop.** At p02b speeds the plan is 15.3 h after the
   burn-in, and the trim saves 0.22 h. So the stop fires when the burn-in exceeds about 2.9 h at
   p02b speed, or when block 1 runs about 1.125x slower than p02b after a 1 h burn-in. No second
@@ -780,6 +783,12 @@ predictions. Scratch: `/tmp/x138r61/budget.py`.
   total only 0.18 h. The stop is kept and ends the attempt cleanly (3.4). A burn-in can also end
   on a stable slow phase that later speeds up. The window discards and the 25% stop then end
   the attempt in the same way.
+- **At attempt 1's speed the projection has almost no room (review 8).** The projection is about
+  B + 3.04 x (block 1 wall), where B is the burn-in and 3.04 = 14.08 / 4.63 h of queue estimate.
+  Block 1's wall includes the fits of its discarded windows. At 1.20x the projection is about
+  17.9 h against 18.22 h with both trims. So a burn-in past about 1.3 h, or one discarded window
+  in block 1 (about 0.5 h of fits run again, about +1.5 h of projection), stops the attempt at
+  that speed. This is the declared rule, unchanged, and the stop is clean (3.4).
 - **Thin witness margins.** Forest regression's (e) at 18,000 x 60 (2.5) and (h) on one p02b
   kappa point may fall below 2.25 in the frozen model. The outcome is then "cannot fail here" and
   a withdrawn claim, declared before unsealing.
