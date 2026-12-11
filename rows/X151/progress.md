@@ -161,3 +161,12 @@ One dated entry per step, newest last.
   applies main's fix in memory, tree and key unchanged, same bytes (checked). runner-brief.md
   section "Local rows on Windows": L-A2 reruns from its checkpoints; L-D1..D4, L-A1 use it from
   the start.
+- 2026-12-11 06:30Z: L-A2 collected onto tmle rnoq4v (1ed83d41). Targeted unit tests then
+  found two stale clustered-SE unit tests from F1 V3 (expected de-meaned J var(S_g)/n^2; now the
+  delete-one-cluster jackknife on size shares), fixed tmle 1486f13c. L-A2's record is RED: the
+  drtmle agreement fails pd_known_arms_one_step on se_gap (0.0043 vs 1e-4), exactly the F5
+  leverage factor sqrt(1.0076). Harness gap of the same class as S1's bug 1; fixed tmle daf64b25
+  (subject rows carry the multiplier; agreement divides it out; bound unchanged; witness test).
+  Rerun brief `fixes/regen/rerun-3.md` (local L-A2R, full refit, ~10 h) requested. Note for the
+  implementation review: a withheld clustered weighted estimate keeps its builder's one-per-row
+  centring for plugin_std_error (restamp_cluster_reference re-centres only shown intervals).
