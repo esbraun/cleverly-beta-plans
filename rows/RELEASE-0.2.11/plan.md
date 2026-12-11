@@ -36,6 +36,13 @@ What does **not** gate the release:
   A blocker or major filed before the tag holds the release until its fix merges, as Eric asked
   for all audit work to be finished first.
 
+**Scope cut (Eric, 2026-12-11 19:47Z, decision card "In-flight rows plus fixes").** G1 and G2
+apply to the rows with active work: X138, X151, X158, X161, X164, X169 and X171. They also apply
+to these small fixes, which get threads now: X147-F13, X157-F7, X168 minors and X182-F8. These rows
+move to 0.2.12 and do not hold this release: X153, X166 and X179, whose audits never ran, and X154,
+which waits on X141. X148-F11 also moves to 0.2.12. It is a rerun on the local queue, and the local
+queue item stays as it is. The rows that move stay open in TRACKER.
+
 ## 2. Gate status (keep current)
 
 Snapshot 2026-12-07 10:00Z, from TRACKER on plans main fe7e664 and the open PRs.
