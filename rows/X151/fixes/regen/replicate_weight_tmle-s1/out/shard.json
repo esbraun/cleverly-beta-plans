@@ -1,0 +1,51 @@
+{
+ "budget": null,
+ "cells": [
+  "A63",
+  "B63",
+  "U",
+  "R0"
+ ],
+ "complete": true,
+ "declared": true,
+ "head": "aba633e7cc383cb90ef06dacc62ac01aa8b23086",
+ "index": 1,
+ "key": "4d9556e6cdafe6aeeac278a2f9916e17312c8386bfc48e8bc5f6afcecc550db0",
+ "keys": 36800,
+ "machine": {
+  "blas": [
+   "openblas 0.3.31.dev",
+   "openblas 0.3.34.237.2"
+  ],
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz"
+ },
+ "run_key": {
+  "declaration": "06d8ff0b89ead371a91f29d98348adb47e3f959cce4c7360bf85e08ed795e7cf",
+  "git": {
+   "clean": true,
+   "head": "aba633e7cc383cb90ef06dacc62ac01aa8b23086"
+  },
+  "n": 1240,
+  "property_budget": null,
+  "property_stream": "property",
+  "replicates": 1000,
+  "versions": {
+   "numpy": "2.5.5",
+   "pandas": "3.1.2",
+   "python": "3.13.14",
+   "scikit_learn": "1.9.1",
+   "scipy": "1.18.1"
+  }
+ },
+ "runs": [
+  {
+   "seconds": 2429.3,
+   "started": "2026-12-11T21:28:10+00:00"
+  }
+ ],
+ "seconds": 2429.3,
+ "shard": "1/2",
+ "slug": "replicate-weight-tmle",
+ "stream": "property",
+ "total": 2
+}
