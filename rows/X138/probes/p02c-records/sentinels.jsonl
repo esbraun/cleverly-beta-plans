@@ -992,3 +992,14 @@
 {"type": "fit", "phase": "window", "set": "0:99", "member": "lasso", "i": 2, "cpu_s": 3.228403681, "wall_s": 3.247095651, "pid": 2331, "clock": 9586.812, "t_unix": 1797009169.8431368}
 {"type": "set", "phase": "window", "set": "0:99", "readings": {"hist_gradient_boosting": 6.797661302, "random_forest": 2.626180388, "lasso": 3.301155711}, "pass": true, "clock": 9586.812, "t_unix": 1797009169.843263}
 {"type": "window_cpu", "window": 1, "other_cpu_frac": 0.0053302459557010105, "clock": 9586.813, "t_unix": 1797009169.8435948}
+{"type": "fit", "phase": "window", "set": "0:100", "member": "hist_gradient_boosting", "i": 0, "cpu_s": 6.992108504, "wall_s": 7.067389472, "pid": 2661, "clock": 11410.978, "t_unix": 1797010994.0093446}
+{"type": "fit", "phase": "window", "set": "0:100", "member": "hist_gradient_boosting", "i": 1, "cpu_s": 7.246792146, "wall_s": 7.363033739, "pid": 2661, "clock": 11410.979, "t_unix": 1797010994.0098553}
+{"type": "fit", "phase": "window", "set": "0:100", "member": "hist_gradient_boosting", "i": 2, "cpu_s": 7.249551594, "wall_s": 7.347176186, "pid": 2661, "clock": 11410.979, "t_unix": 1797010994.0100965}
+{"type": "fit", "phase": "window", "set": "0:100", "member": "random_forest", "i": 0, "cpu_s": 2.703504446, "wall_s": 2.746925388, "pid": 2661, "clock": 11419.423, "t_unix": 1797011002.4538927}
+{"type": "fit", "phase": "window", "set": "0:100", "member": "random_forest", "i": 1, "cpu_s": 2.760611584, "wall_s": 2.830340989, "pid": 2661, "clock": 11419.424, "t_unix": 1797011002.4546201}
+{"type": "fit", "phase": "window", "set": "0:100", "member": "random_forest", "i": 2, "cpu_s": 2.805724766, "wall_s": 2.849272314, "pid": 2661, "clock": 11419.424, "t_unix": 1797011002.4548755}
+{"type": "fit", "phase": "window", "set": "0:100", "member": "lasso", "i": 0, "cpu_s": 3.883339449, "wall_s": 3.92964028, "pid": 2661, "clock": 11431.434, "t_unix": 1797011014.4646192}
+{"type": "fit", "phase": "window", "set": "0:100", "member": "lasso", "i": 1, "cpu_s": 3.95882247, "wall_s": 4.006784353, "pid": 2661, "clock": 11431.435, "t_unix": 1797011014.46562}
+{"type": "fit", "phase": "window", "set": "0:100", "member": "lasso", "i": 2, "cpu_s": 4.0348992, "wall_s": 4.063373832, "pid": 2661, "clock": 11431.435, "t_unix": 1797011014.465907}
+{"type": "set", "phase": "window", "set": "0:100", "readings": {"hist_gradient_boosting": 7.246792146, "random_forest": 2.760611584, "lasso": 3.95882247}, "pass": false, "clock": 11431.435, "t_unix": 1797011014.4661715}
+{"type": "window_cpu", "window": 2, "other_cpu_frac": 0.005807220505354789, "clock": 11431.436, "t_unix": 1797011014.4666083}
