@@ -142,3 +142,9 @@ One dated entry per step, newest last.
 - 2026-12-10 22:36Z: regen A3 (omitted_variable_bound_plugin) received, rc 0, tmle b90f1578; collected
   onto tmle claude/project-thread-rnoq4v as 18ea8056 (design/reading tests 51 pass). Collect each
   results commit there as it reports (brief "After the runners" step 3).
+- 2026-12-11 00:10Z: regen S1 received (15/20 rc 0, collected onto tmle rnoq4v, head a36a7e6b).
+  Five rows stopped in the property phase on two harness bugs, fixed in tmle 48b65a74 (joint
+  control statistic now on the normal scale under a t reference; CV preflight times the
+  leverage multiplier; witness tests in test_simultaneous_cells.py; provenance note). Rerun
+  brief `fixes/regen/rerun-1.md` (runner S1R, 5 rows, ~7.3 core-h) requested. Other runners at
+  9029c60e may hit the same two checks (e.g. S2 band_t_reference): batch those into rerun-2.
