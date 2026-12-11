@@ -1,0 +1,3 @@
+{"route": "X163-F10 LTMLE", "plan_seconds": 0.52, "priced_fits": 3600, "unpriced_fits": 0, "core_hours": [31.1, 9.2, 102.8], "extrapolated": false, "low_above_5": true, "largest_member": [["random_forest", 24.786704003036306]]}
+{"route": "X157 IPSI", "plan_seconds": 1.0, "priced_fits": 6300, "unpriced_fits": 0, "core_hours": [138.8, 40.7, 464.3], "extrapolated": false, "low_above_5": true, "largest_member": [["random_forest", 124.11062621157274]]}
+{"route": "X168 discrete survival", "plan_seconds": 1.87, "priced_fits": 21600, "unpriced_fits": 0, "core_hours": [202.3, 67.2, 609.2], "extrapolated": false, "low_above_5": true, "largest_member": [["random_forest", 190.62875205273318]]}
