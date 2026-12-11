@@ -1,6 +1,6 @@
 # X158-F6: npcausal dose-response regression after part A (triage and fix plan)
 
-Status: draft for Opus medium review, 2026-12-11. Code: cleverly-tmle row branch
+Rev 2, 2026-12-11: Opus medium review folded in (`review.md`); option 1 replaced by the vanishing cap (option 1b). Card to Eric posted 12-11. Code: cleverly-tmle row branch
 `claude/project-thread-gkxxdp` (cc68333e); the run was at the pinned regen commit 6152cce9.
 
 ## What failed
@@ -59,7 +59,45 @@ does not see the tail either: the SE ratio drops below one.
 On ordinary replicates 100 to 105 the 0.999 cap moves the point by 0.000 to 0.010 (one old SE is
 about 0.03); the 0.99 cap moves it by up to 0.012. Full logs: `probe_bad.log`, `probe_ok.log`.
 
-## Options
+
+## Rev 2: the vanishing cap (option 1b, recommended after review)
+
+The review (`review.md`) rejected the fixed 0.999 quantile: it binds on every fit, tends to a
+constant cap, and leaves a bias `E[(H - H_c)(Q0 - Q-hat)]` first order in the outcome error at
+every n (the library's own `longitudinal/ratio_trim.py` says so of a binding trim). The rule
+adopted instead is a Lindeberg-type cap that binds with probability tending to zero whenever
+`E[H^2]` is finite:
+
+- Per cell (pair x stratum), order rows by `|H|` descending and let `s_j = omega_j H_j^2`, each
+  row's share of the score's variance. Row `j` is an outlier when `s_j > tau * sum of s over the
+  rows below it`; the scan stops at the first row that is not. If any rows were outliers, every
+  `|H|` above the first non-outlier's is clipped to it, sign kept (`H w >= 0` stays, so the
+  linear and logistic scores stay monotone). `tau = 1`: one row may not carry more of the score
+  variance than every smaller row together.
+- The capped `H` is used in the fluctuation's score and in the influence curve (with its
+  centring), so the SE is the curve of the estimator actually computed. Under finite `E[H^2]`,
+  `max_i H_i^2 / sum_j H_j^2 -> 0`, so the cap binds with probability tending to zero and the
+  product-rate lemma of part A is untouched.
+- Anchor on the rows, not on the node pass's `Pn int w^2/g-hat` as the review preferred: the
+  fluctuation is solved once for every quadrature rule before any node pass, and a separate
+  density pre-pass would double the node reads. The row rule catches the observed failure (in
+  rep 12 the top row carries most of `sum H^2`; sample Kish about 4).
+- Binding rows are reported per pair (`PairSupport.capped_rows`). The inference label stays
+  `influence_curve`: a binding cap is a finite-sample event of vanishing probability, not a
+  fixed trim, so `trimmed_ratio_plugin`'s reasoning (a fixed remainder at every n) does not
+  apply. To be confirmed in the implementation review.
+- Scope: the dose-response curve's weighted fluctuation (`target_pair`, the tiled estimator
+  path). The continuous dose MSM fits covariate `h phi / g` (the old form, `H^2` in its
+  denominator), so a single small-density row cannot set its epsilon; its IC does contain
+  `H r`. Binding counts on the committed MSM and acceptance seeds decide whether those paths
+  take the cap and regenerate, or are declared result-neutral.
+- Witnesses: planted 100x-small density row (cap moves the point by less than a bound, no cap
+  by more); no-op bitwise when nothing binds; negative-H boundary row; IC built from uncapped H
+  fails; per-stratum cap (a pooled cap fails); tiles bitwise equal to `target_pair`.
+- Probe before regeneration: `probe2.py` (point and SE with the cap on both) on the bad and
+  ordinary replicates; binding counts; then the two studies regenerate and measure the SE ratio.
+
+## Options (Rev 1)
 
 1. **Cap the score weight `H` at its 0.999 sample quantile (recommended).** Applied to `H` in
    both the fluctuation's score and the influence curve, per pair, among rows with `w != 0`, in
