@@ -1,0 +1,148 @@
+# X138 runner brief: calibration run p02c (plan A1 rev 6.2, section 3)
+
+Run-only, Sonnet 5.5 medium. Do not change code, the harness, `queue.json`, `heavy.json`, the
+designs or any setting; do not rerun anything to change a result. Never open, print, summarise,
+`cat`, `head`, `grep` or diff `sealed.jsonl` (in `p02c-records/` or any `p02c-attempt-<i>/`):
+it is opened once, by the row thread, after its model is frozen. Report once, to the X138
+thread ("Finish X138 part A"), when the run finishes or stops.
+
+You may commit and push only the files the run writes (`rows/X138/probes/p02c-records/` and
+`rows/X138/probes/p02c-attempt-<i>/`), and open one results PR into `claude/x138-plan`. Nothing
+else.
+
+## What runs
+
+`rows/X138/probes/p02c_calibrate.py` (read its docstring), plan `rows/X138/plan-a1-rev6.md`
+section 3. One command, `run`, is one parent process that does everything in order: environment
+and hull checks, a burn-in of sentinel sets (at least 1 h, at most 3 h), then three blocks of fits
+in about 30-minute windows closed by sentinel sets, a single projection after block 1, then
+blocks 2 and 3. Planned about 16.3 h; it stops itself at 20 h of run clock. The queue
+(`queue.json`, `heavy.json`) and the engine designs (`p02c-designs/`) are already committed;
+do not regenerate them.
+
+## Setup
+
+```bash
+cd /home/user/cleverly-tmle && git fetch origin claude/x138-cost \
+  && git checkout d59c86c86ca579b6c26676357bb2cdab58c3b33a
+uv venv --python 3.13 && uv sync --locked --extra dev
+PY=/home/user/cleverly-tmle/.venv/bin/python
+cd /home/user/cleverly-beta-plans && git fetch origin claude/x138-plan \
+  && git checkout -B claude/x138-calibrate-c FETCH_HEAD
+git fetch origin main && git show origin/main:tools/wait_run.py > /tmp/p02c-wait_run.py
+OUT=rows/X138/probes/p02c-records
+nproc --all
+env | grep -E '^(OMP|OPENBLAS|MKL|VECLIB_MAXIMUM|NUMEXPR|BLIS)_NUM_THREADS=' || echo "no thread vars"
+$PY rows/X138/probes/p02c_calibrate.py hull --out $OUT
+```
+
+PIN: cleverly-tmle commit `d59c86c86ca579b6c26676357bb2cdab58c3b33a`. `nproc --all` should be 4
+or more (the thread triples use 1, 2 and 4 threads); write its value into the report. If it is
+less than 4, report that and do not launch.
+
+Thread variables: this run is the exception to the usual rule. Leave every OMP/BLAS thread
+variable **unset** (the harness limits threads itself with `thread_limit` and refuses to start
+if one is set). If the `env` line prints any, `unset` them in the shell that launches the run.
+
+`hull` must print `HULL OK` as its last line (it reproduces the plan's out-of-hull list). If it
+prints `HULL MISMATCH`, do not launch: report its output.
+
+Run nothing else on the machine during the run: other processes' CPU discards windows, and too
+many discards stop the run.
+
+Scratch: `/tmp/p02c-run.log`, `/tmp/p02c-run.log.ckpt.log`, `/tmp/p02c-wait_run.py`,
+`/tmp/p02c.pid`; delete them after the final push.
+
+## Launch
+
+```bash
+cd /home/user/cleverly-beta-plans
+CKPT='git add -f rows/X138/probes/p02c-records; for d in rows/X138/probes/p02c-attempt-*; do [ -d "$d" ] && git add -f "$d"; done; git commit -qm "X138 p02c checkpoint"; git push -q origin claude/x138-calibrate-c'
+nohup $PY rows/X138/probes/p02c_calibrate.py run --out $OUT >> /tmp/p02c-run.log 2>&1 &
+echo $! > /tmp/p02c.pid
+```
+
+Use `>>` (append) so a relaunch keeps the earlier log. The log prints `BURN-IN`, `BURN-IN END`,
+one line per grid fit, `sealed fit done (...)` for sealed fits (no timing, by design),
+`WINDOW <i> pass|discarded`, `BLOCK <b> END`, `PROJECTION <h> h`, possibly `TRIM ...`, and at the
+end `RUN COMPLETE` or `STOP: <reason>`.
+
+## Keep the session alive
+
+Cloud machines restart when a session sits idle, which kills background jobs. Keep the session
+active for the whole run: never end the turn while the run is going. Each check is one
+foreground call, with the Bash tool's timeout at 3300000; it polls the process every 3 minutes,
+pushes a checkpoint every hour, and returns after at most 50 minutes:
+
+```bash
+$PY /tmp/p02c-wait_run.py --pid $(cat /tmp/p02c.pid) --log /tmp/p02c-run.log \
+  --progress-cmd "$PY rows/X138/probes/p02c_calibrate.py status --out $OUT" \
+  --checkpoint-cmd "$CKPT" --checkpoint-every 60 --poll-seconds 180 --max-minutes 50
+```
+
+If the long timeout is refused or the session pauses during a check, use `--max-minutes 9` with
+timeout 600000 instead, and say so in the report.
+
+- `running`: call again at once.
+- `finished` or `stopped`: the process has ended. Read the last 30 lines of the log, then act by
+  the table below.
+- `ckpt-failed`: run `$CKPT` by hand and fix the git problem (never the data). If `git push`
+  fails server-side ("commit_refs"), push the files through the REST git data API
+  (`guide/environment.md`, cloud sessions).
+
+## When the process ends
+
+| log ends with | what it means | what you do |
+| --- | --- | --- |
+| `RUN COMPLETE` | finished | final push, PR, report |
+| `STOP: <reason>` (exit 2) | a stop rule fired (below) | `archive`, final push, PR, report; do not relaunch |
+| a Python traceback | a bug or a worker error | final push, PR, report the traceback; do not relaunch |
+| neither (killed, machine restart, out of memory) | crash | relaunch at once, unchanged |
+
+**Relaunch after a crash.** Redo the setup's `cd`s and the `PY`/`OUT` lines (not the checkouts if
+the trees are intact), check `git status -s` shows only files under `$OUT`, then run the Launch
+block unchanged. Do it as soon as you can: the harness resumes only within 2 h of the ledger's
+last line and on the same machine boot. It then settles for 40-60 minutes (`RESTART n`,
+`SETTLING`, `RESUME`) before it continues; that is planned. It allows at most two restarts.
+
+**Stop rules.** The harness enforces each one itself and prints `STOP: <reason>`; you never decide
+one. Each ends the attempt, and nothing in it is fitted:
+
+- the burn-in did not settle by 3 h, or a restart did not settle by 1 h or failed its
+  comparison with the original reference;
+- more than 25% of windows discarded (checked from the 8th window on);
+- the projection after block 1 exceeds 18 h even after trimming (it trims up to three heavy
+  cells first, which is planned and not a stop);
+- a restart more than 2 h after the ledger's last line, on a different boot, or a third restart;
+- the run clock reached 20 h.
+
+After any `STOP:`, save the `status` line for the report, then archive the attempt, which moves
+its records to `rows/X138/probes/p02c-attempt-<i>/` and hashes `sealed.jsonl` without opening it:
+
+```bash
+$PY rows/X138/probes/p02c_calibrate.py status --out $OUT
+$PY rows/X138/probes/p02c_calibrate.py archive --out $OUT
+```
+
+Do not start a new attempt; the row thread decides that. Do not relaunch a stopped attempt
+either: the harness refuses, by design.
+
+## Final push, PR and report
+
+```bash
+cd /home/user/cleverly-beta-plans && eval "$CKPT"
+```
+
+Open one PR from `claude/x138-calibrate-c` into `claude/x138-plan`, titled "X138 calibration
+records (p02c)". Report to the X138 thread ("Finish X138 part A") once, with:
+
+- the PR link and `nproc --all`;
+- `RUN COMPLETE`, or the `STOP:` line, or the traceback;
+- the `status` line (fits, windows passed, discarded, crash, restarts, projection; after a stop,
+  the one saved before `archive`);
+- the `PROJECTION` and any `TRIM` lines from the log;
+- the line count of `grid.jsonl`, `sentinels.jsonl` and `progress.jsonl` (`wc -l`, in `$OUT` or
+  the attempt folder; never touch `sealed.jsonl` beyond `git add`), and the content of
+  `sealed.sha256`.
+
+Do not report any sealed timing (the log has none). Then delete the scratch listed above.
