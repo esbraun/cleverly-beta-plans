@@ -6,7 +6,7 @@
   2b + 2c #1130), X163-F9 serial (#1097), X165-F11 (part 3 #1140), X157-F6 and X164-F6 (part 4
   #1143: a categorical policy node holds one design, arm designs are PlanRows over it; IPSI 8.96
   to 7.17 designs at 100k x 100, SDR 3.4 designs at 1M; `part4/evidence-part4.md`).
-- Eric's line for IPSI and SDR (card 12-11 07:45Z): 8 designs plus fold-mechanism records
+- Eric's line for IPSI and SDR (card 12-11 07:45Z, chosen 14:29Z): 8 designs plus fold-mechanism records
   recommended and implemented; if Eric picks another option, reopen part 4 from
   `part4/evidence-part4.md` ("What remains").
 - X164-F6's 1M clause: SDR at 1M x 100 is 11.2 GB above the data but 3.4 designs of a 415-column
@@ -14,7 +14,7 @@
   designs, likewise not a breach of the design line. X167-F1 (Deep LTMLE, X167 thread) supersedes
   this row's Deep LTMLE part.
 - Branches: none open (cleverly-tmle part branches deleted on merge).
-- Running jobs: none. Open decisions: the IPSI/SDR line card above.
+- Running jobs: none. Open decisions: none (Eric chose "8 designs + fold records" for IPSI and SDR on 12-11 14:29Z, as #1143 implements).
 - Next step: paused (Eric 12-10, usage) until 0.2.11 ships. Later scope parts, not release work:
   sequential baselines' guard and IPW scores, g-formula projections, panel ingestion loop, hazard
   walk time in T. Then close the row with `tools/plans.py close-row` (move `audit-evidence-X157.md`,
