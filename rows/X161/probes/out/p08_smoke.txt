@@ -1,0 +1,4 @@
+fe: reps 200 coverage 0.950 (MC SE 0.015) bias +0.0004 (MC SE 0.0011) SE/SD 0.988
+st: reps 200 coverage 0.950 (MC SE 0.015) bias +0.0004 (MC SE 0.0011) SE/SD 0.988
+opt: reps 200 coverage 0.950 (MC SE 0.015) bias -0.0006 (MC SE 0.0011) SE/SD 0.987 label supported
+con: reps 200 coverage 0.975 (MC SE 0.011) bias -0.0005 (MC SE 0.0011) SE/SD 1.061

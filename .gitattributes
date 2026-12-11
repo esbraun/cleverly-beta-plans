@@ -1,1 +1,3 @@
 * text=auto eol=lf
+archive/INDEX.md merge=union
+archive/tracker-history.md merge=union

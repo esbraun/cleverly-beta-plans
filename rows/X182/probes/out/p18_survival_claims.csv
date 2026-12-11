@@ -1,0 +1,15 @@
+probe,case,outcome,detail,message
+continuous,AdaptiveIPTWMethod,refused,CapabilityError:,method 'adaptive_iptw' cannot estimate RegimeContrast: on TimeToEvent(grid='continuous') only the one-step TMLE has a continuous-time form. X6 in docs/roadmap.md tracks this. Declare grid= on TimeToEv
+continuous,AdaptiveTMLEMethod,refused,CapabilityError:,method 'atmle' cannot estimate RegimeContrast: on TimeToEvent(grid='continuous') only the one-step TMLE has a continuous-time form. X6 in docs/roadmap.md tracks this. Declare grid= on TimeToEvent for 
+continuous,CollaborativeTMLEMethod,refused,CapabilityError:,method 'collaborative_tmle' cannot estimate RegimeContrast: on TimeToEvent(grid='continuous') only the one-step TMLE has a continuous-time form. X6 in docs/roadmap.md tracks this. Declare grid= on Tim
+continuous,DRTMLEMethod,refused,CapabilityError:,method 'drtmle' cannot estimate RegimeContrast: on TimeToEvent(grid='continuous') only the one-step TMLE has a continuous-time form. X6 in docs/roadmap.md tracks this. Declare grid= on TimeToEvent for
+continuous,EPMethod,refused,CapabilityError:,method 'ep' cannot estimate RegimeContrast: on TimeToEvent(grid='continuous') only the one-step TMLE has a continuous-time form. X6 in docs/roadmap.md tracks this. Declare grid= on TimeToEvent for the
+continuous,EstimationMethod,construct-fail,TypeError,Protocols cannot be instantiated
+continuous,GComputationMethod,refused,CapabilityError:,method 'gcomp' cannot estimate RegimeContrast: on TimeToEvent(grid='continuous') only the one-step TMLE has a continuous-time form. X6 in docs/roadmap.md tracks this. Declare grid= on TimeToEvent for 
+continuous,IPSIMethod,refused,CapabilityError:,method 'ipsi' cannot estimate RegimeContrast: on TimeToEvent(grid='continuous') only the one-step TMLE has a continuous-time form. X6 in docs/roadmap.md tracks this. Declare grid= on TimeToEvent for t
+continuous,IPWMethod,refused,CapabilityError:,method 'ipw' cannot estimate RegimeContrast: on TimeToEvent(grid='continuous') only the one-step TMLE has a continuous-time form. X6 in docs/roadmap.md tracks this. Declare grid= on TimeToEvent for th
+continuous,ParametricGFormulaMethod,refused,CapabilityError:,method 'parametric_gformula' cannot estimate RegimeContrast: on TimeToEvent(grid='continuous') only the one-step TMLE has a continuous-time form. X6 in docs/roadmap.md tracks this. Declare grid= on Ti
+continuous,RieszTMLEMethod,refused,CapabilityError:,method 'riesz_tmle' cannot estimate RegimeContrast: on TimeToEvent(grid='continuous') only the one-step TMLE has a continuous-time form. X6 in docs/roadmap.md tracks this. Declare grid= on TimeToEvent
+continuous,SDRMethod,refused,CapabilityError:,method 'sdr' cannot estimate RegimeContrast: on TimeToEvent(grid='continuous') only the one-step TMLE has a continuous-time form. X6 in docs/roadmap.md tracks this. Declare grid= on TimeToEvent for th
+continuous,TMLEMethod,fit,,
+ctmle_grid,-,error,CapabilityError,".ci is not defined here. The greedy, ordered, discrete, lasso and learners collaborative paths report no confidence interval, no p-value and no standard error, and so does SurvivalCTMLE's greedy selec"

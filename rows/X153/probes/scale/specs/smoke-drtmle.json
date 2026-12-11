@@ -1,0 +1,1 @@
+{"cell_id": "X153-smoke-drtmle", "route": "../../rows/X153/probes/scale/x153_route.py:build", "data": {"family": "point", "n": 2000, "p": 20, "outcome": "binary"}, "learner": "L0", "repeats": 0, "route_options": {"method": "drtmle"}, "wall_budget_s": 600}

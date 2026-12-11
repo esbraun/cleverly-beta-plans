@@ -1,0 +1,17 @@
+{
+ "cell_id": "X150-arm3-ate-R0",
+ "route": "../../rows/X136/X150-scale/x150_routes.py:options",
+ "data": {
+  "n": 100000,
+  "p": 100,
+  "outcome": "binary",
+  "family": "point",
+  "treatment": "multi"
+ },
+ "learner": "L0",
+ "repeats": 3,
+ "route_options": {
+  "estimand": "ate"
+ },
+ "wall_budget_s": 10800
+}

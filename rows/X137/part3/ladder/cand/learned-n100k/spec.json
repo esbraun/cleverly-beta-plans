@@ -1,0 +1,25 @@
+{
+ "repeats": 3,
+ "n_jobs": 1,
+ "blas_threads": 1,
+ "catboost_threads": 4,
+ "thread_limit": "default",
+ "seed": 0,
+ "wall_budget_s": 14400,
+ "memory_budget_bytes": 13958643712,
+ "max_memory_bytes": null,
+ "plan": true,
+ "poll_seconds": 0.2,
+ "learner": "L0",
+ "route_options": {},
+ "cell_id": "learned-n100k",
+ "group": "x137-p3",
+ "route": "../../rows/X165/probes/x165_routes.py:learned",
+ "data": {
+  "family": "longitudinal",
+  "nodes": 2,
+  "n": 100000,
+  "p": 100
+ },
+ "harness_root": "/home/user/cleverly-beta-plans/external-review/library-audit-2026-12-06"
+}

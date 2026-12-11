@@ -2,34 +2,28 @@
 
 ## Current state
 
-- State: three label fixes in flight on cleverly-tmle.
-  - X182-F5 (g_bounds truncation, blocker): PR #1010 on `claude/project-thread-luuit9`, reviewed;
-    CI rerunning after two test fixes (planned-fits parity counted the condition builder as a
-    deferred refusal; the G65 held fixture fits at (0.01, 0.9), narrower than its study's
-    (0.01, 1.0)) and a band fix (each condition stated once in a band's reason).
-  - X182-F7 (nuisance_bound floor): branch `claude/x182-f7` (builds on F5), implementation
-    reviewed (no blockers), targeted batches pass (6,750 and 3,674). PR after #1010 merges.
-  - X150-F6 (unsolved score equation reads experimental), taken from X150 on 2026-12-06: plan rev 2
-    in rows/X182/fixes/F6-X150/ after review 1; implementation on `claude/x182-f6` (builds on
-    F7), 11 new tests pass, targeted batch running. Needs its implementation review, then PR
-    after F7.
-- Branches: plans `claude/project-thread-luuit9`; cleverly-tmle `claude/project-thread-luuit9`
-  (#1010), `claude/x182-f7`, `claude/x182-f6`.
-- Open PRs: cleverly-tmle #1010. No plans PR yet (open one with the row's plans commits when F5
-  merges).
-- Running jobs: none outside this thread.
-- Open decisions: none.
-- Inbox: X151-F12 (blocker: a two-phase or case-control fit with user weights keys as unweighted
-  and reads supported) taken from X151 on 2026-12-07, after #1010 merges; finding and repro on
-  plans branch claude/project-thread-04a0pn; change its fix-table owner to X182 when started.
-  X182-F8 (in-sample clustered label not monotone at 40 clusters, from X151) filed
-  2026-12-07; triage after the label fixes. The in-sample case-control item from X145 is the B2 in-sample adaptive shortfall (not a
-  wrong label); add a record note in the minors batch. The dose-curve support classification
-  record (X145, confirmed by X148 on 2026-12-06) is X182's with X158.
-- Next step: merge #1010 when green; restart the branch from main for F7, PR, merge; then F6
-  review, PR, merge; then the minors batch (F2 citations, F4, kinds_of / T_REFERENCE_SLUGS,
-  p03 docstring, record note), the dose-curve record, the refusal-table cross-check against
-  X145's output, and A7 with a longer generator.
+- State (2026-12-09 ~11:15Z, implementation phase, implementation-phase thread
+  cmsg_01SGEzGjUnRawkmyRzYxJfL95GBj6v4bY8nzvCbCzJQBDk, plans branch claude/project-thread-iuib8q):
+  1. X182-F13: NOT STARTED. Waits on #1099 merging (thread "Land X182 findings and owed reruns")
+     and on Eric's equal-size card (strict measured sizes vs a tolerance) in thread "Finish audit
+     row X182". Plan `fixes/F13-cluster-limits/plan.md` Rev 3. F14 (minor, open) goes with F13.
+  2. X165-F6 (G47.three_node) plus X182-F15 docs: cleverly-tmle PR #1106 (branch
+     claude/project-thread-iuib8q, head e56b847f), MERGED 2026-12-09 (c75c392e).
+  3. Cross-checks: p17/p18 done (F15). p19 reference_df: 21 of 21 pass. p16 refusal table:
+     424 of 453 rows tied, reverse check passes, findings X182-F16 (rows 207/208 code, 210
+     stale) and X182-F17 (row 1160 bare ValueError). A3 stays pending on 29 rows listed in
+     coverage.md; scripts in `probes/p16/` (batch scripts read /tmp scratch paths of this
+     session; `assemble.py` documents the tie rules; the committed CSVs are the record).
+  4. Strict-p03 kinds_of / T_REFERENCE_SLUGS: already on cleverly-tmle main (44a18329, #1074);
+     no work. F16 doc fix + F17 coded errors: cleverly-tmle PR #1107 (branch
+     claude/x182-f16-f17) MERGED 2026-12-09 (f9c41e18).
+- Other open X182 PRs (thread "Land X182 findings and owed reruns"): #1099 (F8, row T12,
+  `large_clusters`), #1102 (F12). F10: #1105.
+- Not X182: the law CS regeneration of `learner_assessment_families` is left to X132.
+- Running jobs: none for X182.
+- Open decisions: F13 equal-size card (Eric).
+- Next step: F13 + F14 once unblocked; then the 29
+  pending A3 rows.
 
 ## Log
 
@@ -49,3 +43,20 @@ One dated entry per step, newest last.
 - 2026-12-07: filed X182-F8 from X151's coverage pass. F5: the studied bound became the narrowest
   any cell of the row ran (C12.greedy's LC1 cell ran (0.025, 0.975)); T02.binary, D12 and
   C12.greedy gain entries.
+- 2026-12-07: merged #1010 (F5), #1029 (F9), #1044 (X156-F8), #1060 (F7), #1072 (X150-F6), #1074
+  (minors). F8 study planned, reviewed three times, declared at 0778311f; brief Ready.
+- 2026-12-09: filed X182-F10 (from X164 q03: a `step_bound=` walk held short of its score reads
+  `supported`); plan `fixes/F10/plan.md`; implementation on cleverly-tmle
+  `claude/project-thread-8so6ov`; PR after #1093 (X164-F3) merges. Study moved: none.
+- 2026-12-09: F10 implemented, plan-reviewed and implementation-reviewed (`fixes/F10/impl-review-1.md`,
+  remediated at cleverly-tmle ccd9535a; also fixes a pre-existing shared-arm `SurvivalCTMLE`
+  report crash). Docs-impact passes and `nox -s docs` builds. Next step: open the cleverly-tmle PR once
+  #1093 merges, with body `fixes/F10/pr-body.md`.
+- 2026-12-09: plan phase for items 1 to 4: filed X182-F13 and X182-F14; plans F13 Rev 3,
+  X165-F6 Rev 3, cross-checks Rev 2, each Opus-reviewed to clean; equal-size card to Eric.
+  Studies moved: none. Next phase: implementation.
+- 2026-12-09: implementation phase: tmle #1106 (X165-F6 + F15) opened; p19 reference_df 21/21 pass; p16 refusal table 424/453 tied, reverse check pass, filed X182-F16 and X182-F17.
+- 2026-12-09: strict-p03 kinds_of found already on main (#1074); tmle #1107 (F16 doc fix, F17 coded errors) opened.
+- 2026-12-09 18:2x: F10 merged (cleverly-tmle #1105, 78e72bda), CI 33/33 green; opened ahead of #1093
+  on the coordinator's call (no conflict). Fix-table entry removed. Done.
+- 2026-12-09: tmle #1106 merged (c75c392e), #1107 merged (f9c41e18). F13/F14 wait on #1099 and Eric's card.

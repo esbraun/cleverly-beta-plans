@@ -27,7 +27,8 @@ and the PR. This runner only fits and merges.
    ```
 
    Set up the environment the way the repository's README says (`uv sync --extra dev` or the
-   equivalent). Do not pin or upgrade anything by hand. Record `python -c "import numpy, scipy,
+   equivalent; an unlocked install adds `"scikit-learn<1.10"`, see guide/environment.md). Do not
+   pin or upgrade anything else by hand. Record `python -c "import numpy, scipy,
    pandas, sklearn; print(numpy.__version__, scipy.__version__, pandas.__version__,
    sklearn.__version__)"`.
 

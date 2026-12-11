@@ -1,0 +1,72 @@
+{
+ "z_primary": 2.8652602385321333,
+ "q_nested": 0.0020833333333333333,
+ "primary": [
+  {
+   "cell": "H2_sim_bounded_cf_flat_n4000",
+   "runs": 3200,
+   "errors": 0,
+   "error_examples": [],
+   "not_l2": 0,
+   "fail": 247,
+   "rate": 0.0771875,
+   "wilson": [
+    0.06472527375890809,
+    0.09181365625342243
+   ],
+   "z": 2.8652602385321333,
+   "branch": "holds",
+   "fail_bias_low": 64,
+   "fail_bias_high": 74,
+   "fail_se_ratio_low": 11,
+   "fail_se_ratio_high": 102,
+   "fail_coverage_low": 1,
+   "fail_coverage_high": 4,
+   "log_ratio_mean": 0.0031243260630685154,
+   "log_ratio_ci": [
+    0.0013276422488626878,
+    0.004921009877274343
+   ],
+   "log_ratio_halfwidth": 0.0017966838142058276,
+   "var_total": 0.0012582447961973847,
+   "var_delta": 0.0012421170911073528,
+   "z_var": 1.0262888952386824,
+   "max_abs_diff_recorded": 2.220446049250313e-16,
+   "log_ratio_se": 0.0006270578113792083
+  },
+  {
+   "cell": "R1_dummy_binary_rr",
+   "runs": 3200,
+   "errors": 0,
+   "error_examples": [],
+   "not_l2": 0,
+   "fail": 239,
+   "rate": 0.0746875,
+   "wilson": [
+    0.06243295486288681,
+    0.08911877000539245
+   ],
+   "z": 2.8652602385321333,
+   "branch": "holds",
+   "fail_bias_low": 86,
+   "fail_bias_high": 55,
+   "fail_se_ratio_low": 12,
+   "fail_se_ratio_high": 90,
+   "fail_coverage_low": 0,
+   "fail_coverage_high": 6,
+   "log_ratio_mean": -0.00039436043508044483,
+   "log_ratio_ci": [
+    -0.002209365522356483,
+    0.0014206446521955937
+   ],
+   "log_ratio_halfwidth": 0.0018150050872760386,
+   "var_total": 0.0012840369621504133,
+   "var_delta": 0.0012510198033476318,
+   "z_var": 1.0392981191192088,
+   "max_abs_diff_recorded": 4.440892098500626e-16,
+   "log_ratio_se": 0.0006334520902736086
+  }
+ ],
+ "nested": [],
+ "anchor": null
+}

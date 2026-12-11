@@ -1,0 +1,24 @@
+mis n = 2000: R = 2000
+  interval tail (1.5, 4.0): truth 0.675055, -0.103365
+    intercept star 0.950(0.005) | init 0.956(0.005) | os 0.955(0.005) | paired init-star +0.0065 (0.0018) | bias +0.0003 sd/se star 1.011 init 0.985
+    slope     star 0.945(0.005) | init 0.955(0.005) | os 0.956(0.005) | paired init-star +0.0105 (0.0023) | bias +0.0000 sd/se star 1.019 init 0.988
+  interval interior (1.5, 3.5): truth 0.662436, -0.097697
+    intercept star 0.947(0.005) | init 0.952(0.005) | os 0.949(0.005) | paired init-star +0.0045 (0.0017) | bias +0.0009 sd/se star 1.025 init 1.012
+    slope     star 0.945(0.005) | init 0.949(0.005) | os 0.950(0.005) | paired init-star +0.0035 (0.0013) | bias -0.0003 sd/se star 1.025 init 1.013
+
+mis n = 8000: R = 2000
+  interval tail (1.5, 4.0): truth 0.675055, -0.103365
+    intercept star 0.949(0.005) | init 0.954(0.005) | os 0.951(0.005) | paired init-star +0.0050 (0.0016) | bias -0.0014 sd/se star 1.005 init 0.987
+    slope     star 0.951(0.005) | init 0.960(0.004) | os 0.956(0.005) | paired init-star +0.0085 (0.0021) | bias +0.0005 sd/se star 1.019 init 0.998
+  interval interior (1.5, 3.5): truth 0.662436, -0.097697
+    intercept star 0.951(0.005) | init 0.955(0.005) | os 0.953(0.005) | paired init-star +0.0035 (0.0013) | bias -0.0003 sd/se star 0.990 init 0.981
+    slope     star 0.950(0.005) | init 0.952(0.005) | os 0.949(0.005) | paired init-star +0.0025 (0.0013) | bias +0.0000 sd/se star 0.996 init 0.988
+
+oracle n = 2000: R = 2000
+  interval tail (1.5, 4.0): truth 0.675055, -0.103365
+    intercept star 0.947(0.005) | init 0.949(0.005) | os 0.948(0.005) | paired init-star +0.0020 (0.0010) | bias +0.0006 sd/se star 1.014 init 1.007
+    slope     star 0.947(0.005) | init 0.950(0.005) | os 0.951(0.005) | paired init-star +0.0030 (0.0012) | bias -0.0001 sd/se star 1.024 init 1.015
+  interval interior (1.5, 3.5): truth 0.662436, -0.097697
+    intercept star 0.946(0.005) | init 0.947(0.005) | os 0.949(0.005) | paired init-star +0.0010 (0.0007) | bias +0.0012 sd/se star 1.027 init 1.024
+    slope     star 0.944(0.005) | init 0.947(0.005) | os 0.946(0.005) | paired init-star +0.0025 (0.0011) | bias -0.0004 sd/se star 1.027 init 1.023
+

@@ -1,0 +1,9 @@
+row,cell,n,reference_df,note
+T37.clustered,clustered,2000,190,
+T37.few_cluster,clustered_few,1020,20,
+G26.clusters_20,clusters_20,2000,18,ey_regimen[never]
+G26.clusters_20,clusters_20,2000,18,ey_regimen[always]
+G26.clusters_20,clusters_20,2000,18,ate_regimen[always vs never]
+G26.clusters_200,clusters_200,2000,,ey_regimen[never]
+G26.clusters_200,clusters_200,2000,,ey_regimen[always]
+G26.clusters_200,clusters_200,2000,,ate_regimen[always vs never]
