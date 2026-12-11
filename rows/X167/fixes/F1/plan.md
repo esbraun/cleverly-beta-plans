@@ -1,6 +1,6 @@
 # X167-F1 fix plan: a Deep LTMLE fit stores each token at its own width, builds padded chunks on demand, and the memory guard sees it
 
-Rev 3.4, 2026-12-10 (implementation-phase amendments A1 to A6 at the end; the changes above
+Rev 3.5, 2026-12-11 (implementation-phase amendments A1 to A7 at the end; the changes above
 stand except where an amendment says otherwise). Rev 2 answered [review 1](review-1.md); rev 3 answered
 [review 2](review-2.md) (ready after five must-fix items); rev 3.1 answers the delta check
 [review 3](review-3.md) (ready after three must-fix items, no further full review asked). "Review dispositions" at the end maps
@@ -622,3 +622,37 @@ collected counts (`joint`, `whole`, `per_worker` as `collect.py` defines them):
    is answered by keeping the stack outside the joint setup (as now), not by a refit.
 5. Replication. One run per cell. A reading within 3% of a floor or the ceiling gets one more
    RSS run on the same machine (pre-registered here), and the larger reading decides.
+
+**A7. Held-out readings (job H), the one refit round and its replacement cells.** Jobs H1-H4
+(plans #1566, #1569, #1567, #1572; tmle 99b2c364, torch 2.15.0+cpu) completed all 32 cells.
+Read under A6 at 99b2c364:
+
+- Floors met by 26 cells. Misses (6 readings, 4 cells): tiny 10k at four jobs, worker part
+  1.08 x `per_worker` (floor 1.10); tiny 100k p 300, joint phase 0.92 x RSS and 1.11 x traced
+  (floor 1.35); tiny 300k p 100, joint phase 1.00 x RSS and 1.16 x traced; R2 (default network,
+  p 300, L1), joint phase 0.92 x RSS. Whole-call predictions held every floor (at most 3.21 x,
+  under FACTOR 3.5), so no ceiling branch. The 100k and 300k misses say the residual term
+  (bytes per training row and stored value) is too small at large n x width; the R0 default
+  cells (H2) and the stack cell (H4) passed.
+- Rule 4, one refit round: the six missed readings join the fit (tmle `joint/held.jsonl`,
+  `joined`); the replacement cells below are written into `cells.py` (sets `heldout-5`,
+  `heldout-6`) before the refit is committed. Refit: torch 294,949,719 B, torch_worker
+  15,281,033 B, activation 1.6906, residual 8.2833 (was 303,639,112 / 23,970,308 / 1.6906 /
+  3.6858). After it, all 41 calibration cells and all 32 held cells meet every floor and the
+  ceiling (whole call at most 3.21 x, joint phase at most about 2.98 x).
+- Rule 3 at the refit: the three 100k-at-p-100 cells (tiny j1, default j1, default j4) pass and
+  none joined, so n extends to 100,000; f1, f2 and f2-j4 pass, so folds extend to 1-10. The 300k
+  cell joined the fit, so 300,000 is not reached by it; the fresh 300k cell in `heldout-5` decides
+  it. Tmle `held.jsonl` marks the cells that justify an extension (`extends`); a test asserts no
+  cell is both joined and extending.
+- Replacement cells (each at a count no fitted cell has): tiny 20k at four jobs (for tiny 10k
+  j4); tiny 50k p 300 (for 100k p 300); tiny 300k p 150 (fresh, for the 300k extension); default
+  network 50k p 300 with the R1 learners (for R2). Rule 5 replications (RSS only), for the two
+  held cells within 3% of a floor after the refit: the 5k batch-256 default cell (1.12 x RSS) and
+  tiny 10k f2-j4 (worker part 1.12 x). The original machines are gone, so a replication runs on
+  a new machine of the same class (4 vCPU, at least 14 GiB) and the larger of the two readings
+  decides, as rule 5 says.
+- Acceptance of `heldout-5`/`heldout-6`: the A6 rules against the refit constants, with no further
+  refit. A floor miss is A6's second miss: `JOINT_RANGE` goes back to the calibration box (n
+  2,000-30,000, folds 10) and the guard goes back to review before the PR. If the 300k cell
+  passes, n extends to 300,000; if not (but no other miss), n stays at 100,000.
