@@ -57,7 +57,8 @@ If the long timeout is refused, use `--max-minutes 9` with timeout `600000` and 
 Before launching, set up the checkpoint worktree and script (never commit into the running tree):
 
     cd /home/user/cleverly-beta-plans
-    git worktree add -B claude/x157-guard-run2-ckpt /tmp/x157-ckpt claude/x157-guard-run2
+    git fetch origin claude/x157-guard-run2
+    git worktree add -B claude/x157-guard-run2-ckpt /tmp/x157-ckpt FETCH_HEAD
     cat > /tmp/x157-ckpt.sh <<'SH'
     set -e
     mkdir -p /tmp/x157-ckpt/rows/X157/guard/records
