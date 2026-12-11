@@ -46,3 +46,19 @@ exit code: 0
 sha256 rows.csv.gz: 297ae68da0ca411a8ed62aa25fc22f8cb17e553368117331f02e22c7ae02db61
 sha256 shard.json: cae44ae3e7a0d153649c726a817d8a59d1bc4f5cee19f2b7a558e9d13d09c02e
 
+=== continuous-time-longitudinal shard 2/3
+command: /home/user/cleverly-tmle/.venv/bin/python /tmp/claude-0/x151-regen-continuous_time_longitudinal/tests/canonical/continuous_time_longitudinal/regenerate.py --output /tmp/claude-0/x151-regen-continuous_time_longitudinal-out-2 --jobs 4 --shard 2/3
+commit: 9029c60edcc18b29f7da62a8c22462064330eaaa; upstream 9029c60edcc18b29f7da62a8c22462064330eaaa
+clean tree: True
+cleverly 0.2.10 from /tmp/claude-0/x151-regen-continuous_time_longitudinal/src/cleverly/__init__.py
+python 3.13.14; numpy 2.5.5; scipy 1.18.1; pandas 3.1.2; scikit-learn 1.9.1; joblib 1.6.0
+installed distributions: 121, sha256 21016288350f01c44e54c032f3888eca41e150412cb1ad59ffa2c48a086574dc
+threads: OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+cores: 4
+started: 2026-12-11T21:23:20+00:00
+finished: 2026-12-11T21:23:30+00:00
+wall seconds: 10.1
+exit code: 0
+sha256 rows.csv.gz: 297ae68da0ca411a8ed62aa25fc22f8cb17e553368117331f02e22c7ae02db61
+sha256 shard.json: 6490ed683d964f628502ebc05107caabe10923d5b0817a83a8fcfef15c0a183c
+

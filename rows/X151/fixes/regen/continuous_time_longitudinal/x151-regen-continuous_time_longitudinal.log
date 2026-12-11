@@ -106,3 +106,11 @@ cleverly-continuous-time-longitudinal/primary: reusing 1307 checkpointed replica
   warnings.warn(
 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/externals/loky/backend/resource_tracker.py:444: UserWarning: resource_tracker: There appear to be 11 leaked folder objects to clean up at shutdown: {'/dev/shm/joblib_memmapping_folder_8885_0ec7120c6b48452880123c5d1b90bc96_206bcb44530a4ccfb7b523a22d0f25a4': 1, '/dev/shm/joblib_memmapping_folder_8885_6be2070f521f4e81a0a3bf89489e2172_53e0c621859d4610a9b99bf9e97a654d': 1, '/dev/shm/joblib_memmapping_folder_8885_1229237cf9814116aed4c9f41e013631_584ee8d692844fd3b70fcadb4556541f': 1, '/dev/shm/joblib_memmapping_folder_8885_a9b76299b94c4237832797cc961b1447_3f5228b9aca84a5aa350a100e29cf90a': 1, '/dev/shm/joblib_memmapping_folder_8885_9fb2c58a3bdb40b299545933f7adf850_a917176112db49daa67432a5e0ffaba3': 1, '/dev/shm/joblib_memmapping_folder_8885_78e710c12cbe4a2387d618b3102749d1_28da7ffd514d45e696ceae0bacdb32cd': 1, '/dev/shm/joblib_memmapping_folder_8885_a65a501d77ee4e688e1e06e4b21bec80_d4f61151466b4b00a754728a143f19b6': 1, '/dev/shm/joblib_memmapping_folder_8885_16f6721aee8e4274b9afb560ed56c1a4_6b2aabb2667248aa9680790a3a2beac7': 1, '/dev/shm/joblib_memmapping_folder_8885_12458353c81f4f02942d0c871fb08fc4_01ae82790d0a4abf8a48f573b0d63201': 1, '/dev/shm/joblib_memmapping_folder_8885_b57d75c5283443fc95f460860cb4145e_b33719479bc54547abb58bd571ba0081': 1, '/dev/shm/joblib_memmapping_folder_8885_b57d75c5283443fc95f460860cb4145e_d893f69bb483466f9ecaa18052727113': 1}
   warnings.warn(
+shard 1/3: 2134 keys into /tmp/claude-0/x151-regen-continuous_time_longitudinal-out-1
+cleverly-continuous-time-longitudinal/primary: reusing 2134 checkpointed replicates
+shard 1/3 wrote /tmp/claude-0/x151-regen-continuous_time_longitudinal-out-1; complete: True
+shard 2/3: 2134 keys into /tmp/claude-0/x151-regen-continuous_time_longitudinal-out-2
+cleverly-continuous-time-longitudinal/primary: reusing 2134 checkpointed replicates
+shard 2/3 wrote /tmp/claude-0/x151-regen-continuous_time_longitudinal-out-2; complete: True
+shard 3/3: 2132 keys into /tmp/claude-0/x151-regen-continuous_time_longitudinal-out-3
+cleverly-continuous-time-longitudinal/primary: reusing 1632 checkpointed replicates
