@@ -5,3 +5,9 @@ shard 1/2: 36800 keys into /tmp/claude-0/x151-regen-replicate_weight_tmle-s1-out
   warnings.warn(
 shard 1/2: 36800 keys into /tmp/claude-0/x151-regen-replicate_weight_tmle-s1-out
 cleverly/properties: reusing 9751 checkpointed replicates
+/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/externals/loky/backend/resource_tracker.py:444: UserWarning: resource_tracker: There appear to be 10 leaked semlock objects to clean up at shutdown: {'/loky-3184-tw2nj_ei': 1, '/loky-3184-a8tqa89q': 1, '/loky-3184-nbj37h0y': 1, '/loky-3184-51936yjy': 1, '/loky-3184-vh8y07y5': 1, '/loky-3184-v__hto73': 1, '/loky-3184-7t3ntm7_': 1, '/loky-3184-u58asi_0': 1, '/loky-3184-0a9bmrrr': 1, '/loky-3184-m5bk3zrk': 1}
+  warnings.warn(
+/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/externals/loky/backend/resource_tracker.py:444: UserWarning: resource_tracker: There appear to be 7 leaked folder objects to clean up at shutdown: {'/dev/shm/joblib_memmapping_folder_3184_457911ac2a734e86b704f1c1d86b58d0_c2c0a9b48c204610878aac50391be618': 1, '/dev/shm/joblib_memmapping_folder_3184_4af315955c0049ce9408ad5f8bcfb3df_b8c8e5dafcc14e4196ff19e9222297ea': 1, '/dev/shm/joblib_memmapping_folder_3184_d2733f51f1f24773894d8114e788a6d0_d52454bf004a44159942bd5eab3baa2f': 1, '/dev/shm/joblib_memmapping_folder_3184_139d794286c44f4d85851bf8ad82a597_357b6fd29a15470a9e64788e6651d8a6': 1, '/dev/shm/joblib_memmapping_folder_3184_eee9d8f2fa5e4be3959201e5129989c2_21a0a87f7f254813bb8074bc1814b51b': 1, '/dev/shm/joblib_memmapping_folder_3184_251c6661b59742709661e048d11e4a18_7352b916c0b14e23a14d284bb8ead090': 1, '/dev/shm/joblib_memmapping_folder_3184_251c6661b59742709661e048d11e4a18_9394bf8fb1404b1fb21695b6f745a183': 1}
+  warnings.warn(
+shard 1/2: 36800 keys into /tmp/claude-0/x151-regen-replicate_weight_tmle-s1-out
+cleverly/properties: reusing 20040 checkpointed replicates
