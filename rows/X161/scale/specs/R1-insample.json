@@ -1,1 +1,0 @@
-{"cell_id": "X161-R1-insample", "route": "../../rows/X161/probes/rule_routes.py:build", "data": {"family": "point", "n": 100000, "p": 100, "outcome": "binary"}, "learner": "L1", "repeats": 3, "route_options": {"cross_fit": false}, "wall_budget_s": 18000}
