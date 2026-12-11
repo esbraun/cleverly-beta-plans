@@ -1,6 +1,0 @@
-held-R1-stack-rss: completed wall=-s learner=-s overhead=-s peak=2.29GB fits=200 planned=None
-/tmp/x167-cal/out/held-R1-stack-rss
-held-R1-stack-rss completed 2455371776 [5521]
-held-R2-default-rss: completed wall=-s learner=-s overhead=-s peak=3.23GB fits=0 planned=None
-/tmp/x167-cal/out/held-R2-default-rss
-held-R2-default-rss completed 3468324864 [4668]
