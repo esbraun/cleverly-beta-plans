@@ -78,3 +78,7 @@ shard 2/3: 2134 keys into /tmp/claude-0/x151-regen-continuous_time_longitudinal-
 cleverly-continuous-time-longitudinal/primary: reusing 2093 checkpointed replicates
 shard 2/3 wrote /tmp/claude-0/x151-regen-continuous_time_longitudinal-out-2; complete: True
 shard 3/3: 2132 keys into /tmp/claude-0/x151-regen-continuous_time_longitudinal-out-3
+/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/externals/loky/backend/resource_tracker.py:444: UserWarning: resource_tracker: There appear to be 10 leaked semlock objects to clean up at shutdown: {'/loky-7014-9bisp39h': 1, '/loky-7014-w0lilfam': 1, '/loky-7014-u9b_1116': 1, '/loky-7014-bfd2xwt3': 1, '/loky-7014-i2k5g8k0': 1, '/loky-7014-6xnz_uhm': 1, '/loky-7014-uutianr8': 1, '/loky-7014-6fu9j67m': 1, '/loky-7014-71xblj7g': 1, '/loky-7014-7mfs6ztv': 1}
+  warnings.warn(
+/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/externals/loky/backend/resource_tracker.py:444: UserWarning: resource_tracker: There appear to be 3 leaked folder objects to clean up at shutdown: {'/dev/shm/joblib_memmapping_folder_7014_c97d312d5d684a0a9e3645c8bafac917_932dd01514e445a0972b917f4f8159c2': 1, '/dev/shm/joblib_memmapping_folder_7014_2f74716c3509469d8d8ea4aaa39990c5_4063a83ae61c4b3394e6d549b44bb838': 1, '/dev/shm/joblib_memmapping_folder_7014_c97d312d5d684a0a9e3645c8bafac917_dc4829485bc94ef2a841c0122ac65f53': 1}
+  warnings.warn(
