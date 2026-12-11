@@ -6,3 +6,7 @@ def2-g63 729s
 pin1-g63 733s
 def2-sd 3210s
 pin1-sd 3267s
+forced-g63 710s
+build-g63 724s
+forced-sd 2951s
+build-sd 2964s
