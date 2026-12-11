@@ -19,3 +19,17 @@ shard 2/2: 150800 keys into /tmp/claude-0/x151-regen-replicate_weight_tmle-s2-ou
   warnings.warn(
 shard 2/2: 150800 keys into /tmp/claude-0/x151-regen-replicate_weight_tmle-s2-out
 cleverly/properties: reusing 24259 checkpointed replicates
+/tmp/claude-0/x151-regen-replicate_weight_tmle-s2/src/cleverly/data/causal_data.py:758: WeightingWarning: wt are concentrated: the effective sample size is 88 of 600 rows (design effect 6.8). The estimate rests on that much of the sample, sample-size-dependent settings such as g_bounds='auto' are resolved from it, and the asymptotics behind the interval have that many terms. Inspect data.weight_report() before trusting the interval.
+  built = cls._build(
+/tmp/claude-0/x151-regen-replicate_weight_tmle-s2/src/cleverly/data/causal_data.py:758: WeightingWarning: wt are concentrated: the effective sample size is 88 of 600 rows (design effect 6.8). The estimate rests on that much of the sample, sample-size-dependent settings such as g_bounds='auto' are resolved from it, and the asymptotics behind the interval have that many terms. Inspect data.weight_report() before trusting the interval.
+  built = cls._build(
+/tmp/claude-0/x151-regen-replicate_weight_tmle-s2/src/cleverly/data/causal_data.py:758: WeightingWarning: wt are concentrated: the effective sample size is 88 of 600 rows (design effect 6.8). The estimate rests on that much of the sample, sample-size-dependent settings such as g_bounds='auto' are resolved from it, and the asymptotics behind the interval have that many terms. Inspect data.weight_report() before trusting the interval.
+  built = cls._build(
+/tmp/claude-0/x151-regen-replicate_weight_tmle-s2/src/cleverly/data/causal_data.py:758: WeightingWarning: wt are concentrated: the effective sample size is 88 of 600 rows (design effect 6.8). The estimate rests on that much of the sample, sample-size-dependent settings such as g_bounds='auto' are resolved from it, and the asymptotics behind the interval have that many terms. Inspect data.weight_report() before trusting the interval.
+  built = cls._build(
+/tmp/claude-0/x151-regen-replicate_weight_tmle-s2/src/cleverly/data/causal_data.py:758: WeightingWarning: wt are concentrated: the effective sample size is 88 of 600 rows (design effect 6.8). The estimate rests on that much of the sample, sample-size-dependent settings such as g_bounds='auto' are resolved from it, and the asymptotics behind the interval have that many terms. Inspect data.weight_report() before trusting the interval.
+  built = cls._build(
+/tmp/claude-0/x151-regen-replicate_weight_tmle-s2/src/cleverly/data/causal_data.py:758: WeightingWarning: wt are concentrated: the effective sample size is 88 of 600 rows (design effect 6.8). The estimate rests on that much of the sample, sample-size-dependent settings such as g_bounds='auto' are resolved from it, and the asymptotics behind the interval have that many terms. Inspect data.weight_report() before trusting the interval.
+  built = cls._build(
+/tmp/claude-0/x151-regen-replicate_weight_tmle-s2/src/cleverly/data/causal_data.py:758: WeightingWarning: wt are concentrated: the effective sample size is 88 of 600 rows (design effect 6.8). The estimate rests on that much of the sample, sample-size-dependent settings such as g_bounds='auto' are resolved from it, and the asymptotics behind the interval have that many terms. Inspect data.weight_report() before trusting the interval.
+  built = cls._build(
