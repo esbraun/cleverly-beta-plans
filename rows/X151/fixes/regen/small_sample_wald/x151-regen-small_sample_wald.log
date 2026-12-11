@@ -12,3 +12,7 @@ cleverly-small-sample-wald/properties: reusing 26367 checkpointed replicates
   warnings.warn(
 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/externals/loky/backend/resource_tracker.py:444: UserWarning: resource_tracker: There appear to be 8 leaked folder objects to clean up at shutdown: {'/dev/shm/joblib_memmapping_folder_4787_976508dd36584d1b97ed368dd7952aae_204bf4704b7b4e58b501011982674bde': 1, '/dev/shm/joblib_memmapping_folder_4787_a6d3cf5562a74dc3be09b8bf97f6fe6d_62109d93fe6344b086bd81a2f28accaa': 1, '/dev/shm/joblib_memmapping_folder_4787_800e0c4cf62a44fab1b549463670b86a_9469c7939bd24e5e97c58c30a5f51c19': 1, '/dev/shm/joblib_memmapping_folder_4787_a8f744cc14b94a96918a383f15f6460b_9a42aa6d858f43cda4afa2a8802084e8': 1, '/dev/shm/joblib_memmapping_folder_4787_3321cf45d8374b659a3e332c0fd02e85_f5203291e40f495b8df923aa0478cfc9': 1, '/dev/shm/joblib_memmapping_folder_4787_22f4d099509c467ebd3bb095aabb4856_24379ba834e94102afd091d457f8dbab': 1, '/dev/shm/joblib_memmapping_folder_4787_df6f28e04d894654b5f83d7464f1be3f_643ae01b8cf04ee69a5e3ba7404b6266': 1, '/dev/shm/joblib_memmapping_folder_4787_df6f28e04d894654b5f83d7464f1be3f_bfbf6ce93286469b892d4c9a45767a10': 1}
   warnings.warn(
+run scratch: /root/.cache/cleverly/runs/small-sample-wald/093fa5bbd774
+regenerating Small-sample Wald intervals: 1000 x n=2000
+reusing the cached Python phase in /root/.cache/cleverly/runs/small-sample-wald/093fa5bbd774
+cleverly-small-sample-wald/properties: reusing 35827 checkpointed replicates
