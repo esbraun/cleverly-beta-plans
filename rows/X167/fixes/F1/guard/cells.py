@@ -138,16 +138,16 @@ def _heldout() -> list[tuple[str, str, dict, dict, int, str, int]]:
         ("H4", "held-R1-stack", big, dict(default, joint_initial="stack"), 1, "L1", 8 * h),
         ("H4", "held-R2-default", dict(big, p=300), default, 1, "L1", 8 * h),
         # A6 rule 4 replacements (amendment A7), written before the refit that joins the missed
-        # cells: each replaces a missed cell at an untouched count; the 300k cell is fresh, so it
-        # alone can extend n to 300k.  "-rep" cells are rule-5 replications (RSS twin only) of the
-        # two held cells that read within 3% of a floor after the refit.
+        # cells: each replaces a missed cell at a count no fitted cell has, at the missed scale,
+        # and at least as hard (100k at p 400 is the box's widest stored-value count, so it
+        # tests the residual term past every fitted n x width).  "-rep" cells are rule-5
+        # replications (RSS twin only) of the two held cells within 3% of a floor after the refit.
         ("H5", "held-n20000-p100-T5-R2-tiny-j4", dict(d, n=20000), tiny, 4, "L0", 3 * h),
-        ("H5", "held-n50000-p300-T5-R2-tiny", dict(big, n=50000, p=300), tiny, 1, "L0", 6 * h),
-        ("H5", "held-n300000-p150-T5-R2-tiny", dict(big, n=300000, p=150), tiny, 1, "L0", 8 * h),
+        ("H5", "held-n100000-p400-T5-R2-tiny", dict(big, p=400), tiny, 1, "L0", 6 * h),
         ("H5", "held-n10000-p100-T5-R2-tiny-f2-j4-rep", d, dict(tiny, n_folds=2), 4, "L0", 3 * h),
-        # H6: the default-network replacement for R2 (p 300, R1 learners, at 50k) and the
+        # H6: the default-network replacement for R2 (R1 learners) at 100k and p 400, and the
         # rule-5 replication of the 5k batch cell.
-        ("H6", "held-n50000-p300-T5-R2-default", dict(big, n=50000, p=300), default, 1, "L1", 8 * h),
+        ("H6", "held-n100000-p400-T5-R2-default", dict(big, p=400), default, 1, "L1", 8 * h),
         ("H6", "held-n5000-p100-T5-R2-default-b256-rep", dict(d, n=5000), dict(default, batch_size=256),
          1, "L0", 4 * h),
     ]

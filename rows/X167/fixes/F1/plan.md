@@ -640,19 +640,40 @@ Read under A6 at 99b2c364:
   15,281,033 B, activation 1.6906, residual 8.2833 (was 303,639,112 / 23,970,308 / 1.6906 /
   3.6858). After it, all 41 calibration cells and all 32 held cells meet every floor and the
   ceiling (whole call at most 3.21 x, joint phase at most about 2.98 x).
-- Rule 3 at the refit: the three 100k-at-p-100 cells (tiny j1, default j1, default j4) pass and
-  none joined, so n extends to 100,000; f1, f2 and f2-j4 pass, so folds extend to 1-10. The 300k
-  cell joined the fit, so 300,000 is not reached by it; the fresh 300k cell in `heldout-5` decides
-  it. Tmle `held.jsonl` marks the cells that justify an extension (`extends`); a test asserts no
-  cell is both joined and extending.
-- Replacement cells (each at a count no fitted cell has): tiny 20k at four jobs (for tiny 10k
-  j4); tiny 50k p 300 (for 100k p 300); tiny 300k p 150 (fresh, for the 300k extension); default
-  network 50k p 300 with the R1 learners (for R2). Rule 5 replications (RSS only), for the two
-  held cells within 3% of a floor after the refit: the 5k batch-256 default cell (1.12 x RSS) and
-  tiny 10k f2-j4 (worker part 1.12 x). The original machines are gone, so a replication runs on
-  a new machine of the same class (4 vCPU, at least 14 GiB) and the larger of the two readings
-  decides, as rule 5 says.
-- Acceptance of `heldout-5`/`heldout-6`: the A6 rules against the refit constants, with no further
-  refit. A floor miss is A6's second miss: `JOINT_RANGE` goes back to the calibration box (n
-  2,000-30,000, folds 10) and the guard goes back to review before the PR. If the 300k cell
-  passes, n extends to 300,000; if not (but no other miss), n stays at 100,000.
+- Rule 3 at the refit, provisional until H5 and H6 are accepted: the three 100k-at-p-100 cells
+  (tiny j1, default j1, default j4) pass and none joined, so n extends to 100,000; f1, f2 and
+  f2-j4 pass, so folds extend to 1-10. The 300k cell joined the fit, so it extends nothing, and
+  no fresh 300k cell is run: a 300k extension would admit 300k at p 400 (about 3x the joined
+  cell's residual load, a predicted 28 GiB that no runner machine holds), so n stays at most
+  100,000 and a larger fit gets the extrapolation clause. Tmle `held.jsonl` marks the cells that
+  justify an extension (`extends`); a test asserts no cell is both joined and extending.
+- Replacement cells (design review of A7, Opus medium, remediated): each at a count no fitted cell
+  has, at the missed scale and at least as hard as the missed cell. Tiny 20k at four jobs (for
+  tiny 10k j4; calibration j4 cells are at 5k and 30k), both twins; tiny 100k at p 400 (for 100k
+  p 300; p 400 is the box's widest stored-value count, 1,467 per row, so the cell tests the
+  residual term past every fitted n x width), both twins; default network 100k at p 400 with the
+  R1 learners (for R2; it is also the default network's corner check at 100k), RSS only. Rule 5
+  replications (RSS only), for the two non-joined held cells within 3% of a floor after the refit:
+  the 5k batch-256 default cell (joint phase 1.12 x RSS) and tiny 10k f2-j4 (worker part 1.12 x).
+  Predicted bytes at the refit constants stay under the cells' 13 GB budget (largest about 9.6
+  GiB), so the guard admits every cell.
+- Headroom: the refit lowered both intercepts (torch by 8.7 MB, torch_worker by 8.7 MB) while it
+  raised the residual slope, so the small-n cells moved toward their floors. The linear program
+  holds its binding cells at the floor by construction (calibration: tiny j4 worker part 1.10,
+  default batch 1,024 and five networks phase 1.10; held: tiny 10k j4 worker part 1.10, 100k p
+  300 traced 1.35). Every non-joined held cell within 10% of its floor: b256 1.12, f2-j4 worker
+  1.12, T6 1.15, R3 1.16, f2 1.18, m3 1.19, ensemble 1.19, p 300 at 10k 1.20 (each RSS phase or
+  worker part against 1.10).
+- Acceptance of `heldout-5`/`heldout-6`, mechanical: the A6 rules against the 278c3f6e constants,
+  with no further refit, and nothing else (no `_factor()` branch, no constant edit) may change the
+  guard's prediction for any of the 41 calibration or 32 + 7 held cells before the PR. A cell that
+  ends in any status other than `completed` (`memory_guarded`, `timed_out`, `error`,
+  `memory_budget`, ...) counts as a miss, with no rerun. For a replication the larger of its two
+  readings binds: if that reading misses a floor, it is a miss. Any miss is A6's second miss:
+  `JOINT_RANGE` goes back to the calibration box (n 2,000-30,000, folds 10) and the guard goes
+  back to review before the PR. The f2-j4 and b256 cells, and the n and fold extensions, stay
+  provisional until H5 and H6 are accepted; the tmle PR opens only after that.
+- Rule 5 amended: the H1-H4 machines are gone, so a replication runs on a new machine of the same
+  class (4 vCPU, same CPU vendor and family as the original's README, torch 2.15.0+cpu, at least
+  14 GiB); the runner records the CPU model, and `held.jsonl` keeps both readings. Taking the
+  larger reading only makes a floor harder to pass.

@@ -129,8 +129,10 @@ run-only threads, each on its own quiet machine, one set each:
 | H2 | `heldout-2` | the default network at n = 100,000, one job and four jobs: 2 cells | 4 to 12 h |
 | H3 | `heldout-3` | the tiny network at n = 100,000 (p 20, 100, 300) and n = 300,000: 8 cells | 2 to 6 h |
 | H4 | `heldout-4` | the stacked initial with the R1 learners at n = 100,000, and R2 (n = 100,000, p = 300, L1): 2 cells | 4 to 12 h |
-| H5 | `heldout-5` | plan A7 replacements, tiny network: 20k at four jobs, 50k p 300, 300k p 150 (rss and traced each), and the 10k two-fold four-job replication (RSS only): 7 cells | 2 to 6 h |
-| H6 | `heldout-6` | plan A7 replacements, default network: 50k p 300 with the R1 learners, and the 5k batch-256 replication (RSS only): 2 cells | 3 to 10 h |
+| H5 | `heldout-5` | plan A7 replacements, tiny network: 20k at four jobs and 100k at p 400 (rss and traced each), and the 10k two-fold four-job replication (RSS only): 5 cells | 2 to 5 h |
+| H6 | `heldout-6` | plan A7 replacements, default network: 100k at p 400 with the R1 learners, and the 5k batch-256 replication (RSS only): 2 cells | 4 to 12 h |
+
+H5 and H6 are rule-5 replications too, so their machine must match the original job H machines: 4 vCPU (`nproc` 4), the same CPU as `results/H1/README.md` records (Intel Xeon @ 2.30GHz, on branch `claude/x167-heldout-1-results` until plans #1566 merges), torch 2.15.0+cpu; record the CPU model in the README. If the CPU vendor or family differs, stop and report before running.
 
 Before starting, `free -g` must show at least 14 GiB total (H2 to H6 hold the largest
 panels); otherwise stop and report. A cell that ends `memory_guarded` or `memory_budget` is a
