@@ -1,6 +1,6 @@
 # X158-F6: npcausal dose-response regression after part A (triage and fix plan)
 
-Rev 2, 2026-12-11: Opus medium review folded in (`review.md`); option 1 replaced by the vanishing cap (option 1b). Card to Eric posted 12-11. Code: cleverly-tmle row branch
+Rev 4, 2026-12-11: implementation review amendments (per-pair, boundary, bias/RMSE tables; limits; MSM scope). Rev 2, 2026-12-11: Opus medium review folded in (`review.md`); option 1 replaced by the vanishing cap (option 1b). Card to Eric posted 12-11. Code: cleverly-tmle row branch
 `claude/project-thread-gkxxdp` (cc68333e); the run was at the pinned regen commit 6152cce9.
 
 ## What failed
@@ -149,6 +149,78 @@ with the cap off, so the comparison is paired. Raw lines `bindscan/bind150.jsonl
 - Coverage, paired: 16 fits go from miss to cover, 11 from cover to miss. Band coverage on/off
   (supported fits): [60,80) 0.9308/0.9316, [80,100) 0.9331/0.9328, [100,120) 0.9276/0.9261,
   [180,200) 0.9255/0.9172, >=200 0.9423/0.9426.
-- Reading: the floor-60 acceptance verdict does not move; the cap changes these numbers by less
-  than the bands' MCSE and in no consistent direction. The acceptance study is not regenerated;
-  this paired scan is its record at the new commit (Opus implementation review to confirm).
+- Reading: the floor-60 acceptance verdict does not move; the cap changes band coverage by less
+  than the bands' MCSE. (Rev 3 said "in no consistent direction"; that holds for coverage only.
+  The point moves consistently toward the truth, Rev 4.) The acceptance study is not regenerated;
+  this paired scan is its record at the new commit.
+
+## Rev 4: implementation review amendments (Opus medium, approve with changes)
+
+The implementation review (its findings are summarised here; `review.md` holds the earlier fix
+review) confirmed the cap is correct and identical in the score
+and the influence curve of both the tiled and untiled paths, kept tau = 1 and the
+`influence_curve` label, and accepted the paired scan as the acceptance record on the conditions
+below. Tables from `bindscan/bindpairs.py` (`bindscan/bind150-pairs.txt`).
+
+**Record status.** The committed acceptance artifacts (`../acceptance/results.md`, shards
+acc-s1..4) were recorded at tmle `dd485959`, before the cap, and stand as amended by this scan at
+tmle `ad3b1483` and later (code at `d04af48c`). A fit where the cap does not bind is bitwise unchanged, so the cap moves
+the acceptance numbers only through the binding fits, which the scan measures paired.
+
+**Per acceptance pair.** On the 150 scanned seeds the cap binds on up to 25% of a supported pair's
+fits (alarm-b up to 43% on pairs with fewer than 10 supported fits). Net flips per pair are 0 to
+2 of up to 150 supported fits, so the projected coverage shift is at most about 0.014 on a pair
+with 100+ supported fits and pooled about +0.005 (16 gained, 11 lost of 1,095 binding fits); the
+per-pair shifts at 150 seeds are single flips, noise next to the per-pair MCSE once read at 6,000
+seeds. Full table in `bind150-pairs.txt`.
+
+**Near-boundary pairs** (finding = coverage + 2 MCSE below 0.92):
+
+| pair | acceptance coverage (MCSE) | drop needed for a finding | scan: supported / binding / net flips |
+| --- | --- | --- | --- |
+| alarm-a-2000 (0.8, 3.88) | 0.926 (0.0049) | 0.016 | 63 / 6 / 0 |
+| alarm-a-2000 (1.2, 3.8) | 0.922 (0.0043) | 0.011 | 98 / 21 / 0 |
+| alarm-a-2000 (1.2, 3.88) | 0.919 (0.0144) | 0.028 | 8 / 0 / 0 |
+| alarm-a-4000 (1.2, 4.05) | 0.922 (0.0092) | 0.020 | 24 / 6 / 0 |
+| twin (0.8, 4.0) | 0.926 (0.0252) | 0.056 | 2 / 0 / 0 |
+
+None can cross: crossing needs a net loss of 1-3% of the pair's supported fits, and no
+near-boundary pair has a single flip among its binding fits. Pairs whose single-flip projection
+looks large (alarm-b (0.8, 4.0) and (1.2, 4.0), 10 and 7 supported fits) are below 10 scanned
+supported fits, already read in the 0.92 zone, and do not enter the band rule's verdict beyond
+their few fits; the band table in Rev 3 is the verdict-level reading.
+
+**Bias and RMSE against the truth** on binding supported fits (truths from
+`../acceptance/truths.py`; bias in units of each fit's capped SE; move toward truth clustered by seed):
+
+| cell | binding fits (seeds) | bias/SE cap on | cap off | RMSE on/off | move toward truth/SE (seed t) |
+| --- | --- | --- | --- | --- | --- |
+| alarm-a-1000 | 127 (41) | -0.49 | -0.77 | 0.81 | +0.19 (4.7) |
+| alarm-a-2000 | 124 (32) | -0.20 | -0.26 | 0.75 | +0.22 (2.7) |
+| alarm-a-4000 | 192 (39) | -0.19 | -0.45 | 0.86 | +0.14 (2.0) |
+| alarm-a-lin | 124 (32) | -0.21 | -0.25 | 0.78 | +0.18 (2.3) |
+| alarm-b | 191 (41) | -0.17 | -0.30 | 0.74 | +0.21 (2.6) |
+| alarm-mis-2000 | 124 (32) | -0.13 | -0.26 | 0.75 | +0.24 (2.8) |
+| dial | 95 (27) | +0.41 | +0.25 | 0.91 | +0.08 (1.0) |
+| twin | 118 (27) | -0.31 | -0.39 | 0.75 | +0.30 (3.3) |
+
+The cap lowers RMSE in every cell and moves the point toward the truth wherever the uncapped
+bias is visible: the clipped rows sit in the dose tail, where the uncapped point is pulled low.
+On the misspecified-Q cell the cap does not add bias (-0.13 against -0.26 SE).
+
+**Binding vanishes slowly with n** (the reviewer's count over all fits). At (0.8, 3.5) the cap binds on 19, 13 and 9 of 150 seeds at
+n = 1,000, 2,000 and 4,000; at (0.8, 4.25) on 56, 39 and 38. This fits a finite E[H^2] with heavy
+higher moments (E[H^4] is infinite on the alarm law). The docs state it.
+
+**Limits pinned by tests, documented.** The rule catches one dominating row, or a chain of rows
+each dominating everything below it; two bad rows of about the same size (omega H^2 differing by less than the ordinary rows' sum) are not
+clipped. Rows are ordered by |H| and tested on omega H^2, so under survey weights a row with a
+small weight and the largest |H| can stop the scan above a dominating row. A cell of two carrying
+rows of unequal |H| is always flattened (such cells are far below the floor). Each is pinned by a
+unit test so a change to the rule is deliberate.
+
+**Continuous MSM: no cap, result-neutral.** The continuous MSM (`msm.py`) fluctuates on
+h phi / g with H^2 in the denominator of its epsilon, so one row cannot set its point. Its
+influence curve carries H r, so such a row widens the SE (conservative) and cannot shrink an
+interval. The regenerated MSM entry (tmle `f8b0f0e9`, all 32 dose cells calibrated) stands; the
+MSM takes no cap and is not regenerated for it.
