@@ -1,0 +1,6 @@
+held-n100000-p400-T5-R2-default-rss: completed wall=-s learner=-s overhead=-s peak=4.50GB fits=0 planned=None
+/tmp/x167-cal/out/held-n100000-p400-T5-R2-default-rss
+held-n100000-p400-T5-R2-default-rss completed 4830347264 [5962]
+held-n5000-p100-T5-R2-default-b256-rep-rss: completed wall=-s learner=-s overhead=-s peak=0.81GB fits=0 planned=None
+/tmp/x167-cal/out/held-n5000-p100-T5-R2-default-b256-rep-rss
+held-n5000-p100-T5-R2-default-b256-rep-rss completed 874672128 [159]
