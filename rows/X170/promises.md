@@ -45,8 +45,8 @@ pinned commit (`probes/law.py` is the two-cause exponential law with closed-form
 | a declared cause with no event refused; data-driven rows raise `DataError` (TR refusals) | p02: no events at all raises a raw `IndexError` (`_chunked.py:1500`), [X170-F1](../../external-review/library-audit-2026-12-06/findings/X170-F1.md) |
 | target time past follow-up / before first event refused (TR) | p02 (correct `DataError`) |
 | user treatment learner in sample refused; >2 treatment levels refused; rmtl at undeclared tau refused; ratio / curve off target refused; survival view with several causes refused (TR) | p02, p04 (all `CapabilityError` with the documented reason) |
-| empty arm, `n_folds=1`, `learner_folds=1`, missing time column | p02: raw numpy / pandas errors, X170-F1 |
-| settings are validated (D parameter types) | p02: `g_bounds <= 0`, unknown `tilt`, `step_size <= 0` or overflowing, negative `tol`, empty `hazard_library` run silently, X170-F2 |
+| empty `baseline`, `n_folds=1`, `learner_folds=1`, missing time column | p02: raw numpy / pandas errors, X170-F1; a one-level drawn treatment raises `CapabilityError` instead of `DataError`, X170-F1 |
+| settings are validated (D parameter types) | p02: `g_bounds <= 0`, unknown `tilt`, `step_size <= 0` or overflowing, negative `tol`, empty `hazard_library`, and `n_folds` above the data all run (some with misleading warnings), X170-F2 |
 | predicted peak over budget refused with `MethodConfigurationError` (TR Memory) | p01 (60 MB budget refused with the prediction) |
 | nondeterministic user hazard learner refused (TR) | p04 (clear refusal) |
 | bootstrap: `bca` without replicates, bad `n_bootstrap` raise `ValueError` at construction (TR) | p02 |
@@ -58,6 +58,8 @@ pinned commit (`probes/law.py` is the two-cause exponential law with closed-form
 | `validate()`, `diagnostics.*`, `assess(include_refits=True)` run on a supported fit | p04 (3 rows passed; 17 rows, 0 need attention) |
 | sensitivity: E-value needs a contrast pair; omitted confounding refused naming its row | p04 (`CapabilityError` with guidance) |
 | a `CoxHazard` subclass is accepted as a hazard learner | p04 |
+| the study route (`TimeToEvent(grid="continuous")`) gives the engine's fit (UG) | p07: identical estimates, SEs and labels |
+| a fit leaves global state alone | p07 |
 
 ## Scale (C6)
 
@@ -66,4 +68,9 @@ pinned commit (`probes/law.py` is the two-cause exponential law with closed-form
 | default budget keeps blocks up to 3/4 of available memory less 15% (TR Memory) | scale pilot n = 10,000 p = 100: peak 4.3 to 4.5 GB on a 15 GB machine, by design |
 | with no block kept, about 0.3 GB (`influence_curve`) / 0.7 GB (`switched`) at n = 100,000, J = 1, two targets (TR Memory, UG) | scale cells with explicit `max_memory_bytes` (see `probes/scale/` and coverage.md) |
 | R0 / n ladder / p ladder / R1 within the audit wall and memory budgets | scale cells (see coverage.md) |
-| walk replays S(S+1)/2 steps per block not kept (TR Memory) | disclosed; scale cells record steps |
+| walk replays S(S+1)/2 steps per block not kept (TR Memory) | disclosed; scale cells record steps (2 at 10k and 30k) |
+| "a fit takes a few seconds at 1,000 people" (UG `survival-exact-times.md:56`) | p07: 3 s at n 1,000, holds; growth past it is X170-F3 |
+| "At n = 4,000 a cross-fitted default fit takes 60 to 120 s" (TR `continuous-time-survival.md:596`) | consistent with the 3k/6k profile (33 s, 95 s); the doc states no growth in n, X170-F3 |
+| "the budget sets how many blocks are kept, so how long the walk runs" (TR Memory) | a 1 GB budget runs in the same time as the default at 10k (4.5 GB) and 30k (9.4 GB), X170-F4 |
+| peak doubles about 2.5x when n doubles (TR Memory) | 10k to 30k peak 4.5 to 9.4 GB under the default cap (cap-bound, so not a test of the growth); the explicit-budget pair comes with the F3 re-measure |
+| bootstrap: one fit's memory per replicate under an explicit budget (TR Memory) | p04 at small n; scale re-measured with F3 |
