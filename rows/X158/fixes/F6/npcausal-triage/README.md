@@ -1,0 +1,96 @@
+# X158-F6: npcausal dose-response regression after part A (triage and fix plan)
+
+Status: draft for Opus medium review, 2026-12-11. Code: cleverly-tmle row branch
+`claude/project-thread-gkxxdp` (cc68333e); the run was at the pinned regen commit 6152cce9.
+
+## What failed
+
+The local `dose_response_npcausal` regeneration at 6152cce9 (results on tmle
+`claude/x158-f6-regen-results` 04455efb) turned two cells red: cleverly's SE ratio at
+`[h=2, a=3.5]` is 0.919 (CI 0.765 to 1.035) and at `[h=2.5, a=3.5]` 0.924 (CI 0.780 to 1.029).
+Both fail `se_calibrated`, and the equivalence rows against npcausal fail. Before part A the same
+cells read cleanly.
+
+- Empirical SD at a = 3.5 rose from 0.0305 to 0.0368 (h = 2) and 0.0295 to 0.035 (h = 2.5).
+- RMSE ratio against npcausal went from 1.026 to 1.235 (upper bound 1.53).
+- Replicates that moved by more than one old SE: 45 and 52 of 4,800 at a = 3.5, 15 and 18 at
+  a = 2.5. Dropping the five worst, the SD is still about 6% above the old one: a heavy tail, not
+  a handful of freak fits.
+
+The dose-response cloud runner (dd0bc4b5 checkpoint, no results) was stopped on this finding.
+
+## Diagnosis
+
+In every bad replicate checked (`diag2.py`), one row in the upper dose tail has a fitted
+conditional density 30 to 100 times below the true one (the study's pooled-logistic hazard
+learner underfits the tail):
+
+| rep | row | A | z | fitted g | true g |
+| --- | --- | --- | --- | --- | --- |
+| 12 | 1989 | 3.96 | 2.9 | 1.1e-4 | 4.0e-3 |
+| 3073 | 3686 | 2.99 | 2.11 | 2.9e-4 | 2.85e-2 |
+
+That row's score weight `H = w/g` is about 4,136, so it dominates both the numerator and the
+denominator of the linear weighted fluctuation `eps = Pn[omega H r] / Pn[omega H w]`, and
+`eps ~ r_i / w_i`: the whole curve near that dose is moved by one residual. Rep 12 at a = 3.5
+goes from 1.96 to 3.03 (truth about 1.95). The sample Kish of `H` for that pair is about 4; the
+node Kish (part B's label input) is about 1,244, so the pair is labelled `supported`.
+
+This is the part A estimator doing what its algebra says (a Hájek-normalised one-step, plan
+"The fix, part A"): it gives a single row with a near-zero fitted density the leverage the
+one-step gives it. The old fluctuation (covariate `H`, `eps ~ Sum H r / Sum H^2`) put such a row
+in the denominator squared and so ignored it. The influence curve shares the same `H`, so the SE
+does not see the tail either: the SE ratio drops below one.
+
+## Probe: cap the score weight at a quantile
+
+`probe.py` caps `h_obs` at the 0.999 (and 0.99) quantile of its nonzero values before
+`solve_fluctuation` (point only; the IC was not patched). Error against truth, cleverly at
+`[h=2, a=3.5]`:
+
+| rep | none | cap 0.999 | cap 0.99 |
+| --- | --- | --- | --- |
+| 12 | 1.076 | 0.004 | 0.005 |
+| 3073 | 0.431 | 0.067 | 0.061 |
+| 929 | 0.256 | -0.028 | -0.027 |
+| 2696 | 0.213 | 0.075 | 0.069 |
+| 1150 | 0.190 | 0.036 | 0.032 |
+
+On ordinary replicates 100 to 105 the 0.999 cap moves the point by 0.000 to 0.010 (one old SE is
+about 0.03); the 0.99 cap moves it by up to 0.012. Full logs: `probe_bad.log`, `probe_ok.log`.
+
+## Options
+
+1. **Cap the score weight `H` at its 0.999 sample quantile (recommended).** Applied to `H` in
+   both the fluctuation's score and the influence curve, per pair, among rows with `w != 0`, in
+   `target_pair`/`solve_fluctuation` and the tiled `_node_pass`/`solve_fluctuation` path held
+   bitwise to it. At n = 4,000 this caps about four rows; the cap rises with n, so the trimmed
+   mass shrinks like 1/n in rows and the target is the efficient score up to a term that
+   vanishes when `E[H^2]` is finite (the part A lemma's condition). Precedent: lmtp truncates
+   its density ratios at the 0.999 quantile by default (Díaz et al. 2023; `trim = 0.999`), the
+   direct continuous-treatment precedent part A already cites. Scale-free, unlike an absolute
+   density floor. The cap and the number of rows it touched go in the pair's diagnostics.
+2. **An absolute floor on `g-hat`** (for example the `5 / (sqrt(n) log n)` rule used for
+   propensity scores). Not scale-free for a density (its units are 1/dose), so it would trim a
+   different share of rows on a rescaled dose. Rejected.
+3. **Flag with the sample Kish.** Adding the score-weight sample Kish to the label would mark
+   these fits `unsupported` without fixing the estimate, and the dose is well supported: the
+   defect is the density fit, not the support. Worth reporting as a diagnostic (it already is:
+   `PairSupport.sample_kish`), not as the remedy.
+4. **Improve the study's hazard learner tail.** Would clear this study but not a user's learner
+   that underfits the same way. Not a library fix.
+5. **Revert part A.** Brings back the saturated plug-in shift that X158-F6 found (G1 failures on
+   the alarm and registered laws). Rejected.
+
+## What option 1 must re-run
+
+- Both dose-response studies regenerate (npcausal local, dose-response cloud) at a new pinned
+  commit, as already planned.
+- **Open question for review:** whether the cap also applies to the continuous MSM (its node
+  covariate `h phi / g` has the same structure; the MSM regeneration at dd48595 passed every
+  cell) and the stratified incremental path, and so whether the MSM regenerates again; and
+  whether the floor-60 acceptance study needs a re-check (it used the same estimator; a cap at
+  0.999 should move its fits little, but G1 is read at Kish near the floor, where the top rows
+  matter most).
+- A unit test: a planted row with `g-hat` 100 times too small must move the pair's point by less
+  than a stated bound with the cap and by more than it without (deliberate-mutation witness).
