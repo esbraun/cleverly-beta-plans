@@ -1,0 +1,2 @@
+{"set": "holdout", "task": "classification", "member": "hist_gradient_boosting", "family": "mixed", "rows": 90000, "width": 106, "prev": 0.5, "arm": "ones", "threads": 1, "repeat": 0, "encoded_width": 106, "counts": [85, 0, 21], "observed_prev": 0.5024, "cpu_s": 15.15, "wall_s": 15.191}
+{"set": "holdout", "task": "classification", "member": "random_forest", "family": "mixed", "rows": 90000, "width": 106, "prev": 0.5, "arm": "ones", "threads": 1, "repeat": 0, "encoded_width": 106, "counts": [85, 0, 21], "observed_prev": 0.5024, "cpu_s": 60.24, "wall_s": 60.323}
