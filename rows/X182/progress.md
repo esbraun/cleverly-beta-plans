@@ -17,8 +17,8 @@
   4. Strict-p03 kinds_of / T_REFERENCE_SLUGS: already on cleverly-tmle main (44a18329, #1074);
      no work. F16 doc fix + F17 coded errors: cleverly-tmle PR #1107 (branch
      claude/x182-f16-f17) MERGED 2026-12-09 (f9c41e18).
-- Other open X182 PRs (thread "Land X182 findings and owed reruns"): #1099 (F8, row T12,
-  `large_clusters`), #1102 (F12). F10: #1105.
+- F8: DONE. cleverly-tmle #1099 merged 2026-12-10 (3b2c9c21): study `clustered-in-sample-tmle`
+  (all 135 property rows pass) and row T12 (`large_clusters`). F12: #1102 merged. F10: #1105.
 - Not X182: the law CS regeneration of `learner_assessment_families` is left to X132.
 - Running jobs: none for X182.
 - Open decisions: F13 equal-size card (Eric).
@@ -60,3 +60,4 @@ One dated entry per step, newest last.
 - 2026-12-09 18:2x: F10 merged (cleverly-tmle #1105, 78e72bda), CI 33/33 green; opened ahead of #1093
   on the coordinator's call (no conflict). Fix-table entry removed. Done.
 - 2026-12-09: tmle #1106 merged (c75c392e), #1107 merged (f9c41e18). F13/F14 wait on #1099 and Eric's card.
+- 2026-12-11: X182-F8 checked for the 0.2.11 gate: #1099 on main (3b2c9c21), committed study passes every property row, T12 tests pass on main (`test_support_rows.py`, `test_clustered_in_sample_design.py`, 123 passed). F8 closed; nothing more to run.
