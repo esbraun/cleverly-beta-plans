@@ -1,6 +1,6 @@
 # X167-F1 runner brief: guard calibration grid, R1 time cell, pin-vs-branch wall pair, held-out cells
 
-Run-only threads, Sonnet 5.5 medium, one per job (B, C, D, H1 to H4), each on its own machine. Each
+Run-only threads, Sonnet 5.5 medium, one per job (B, C, D, H1 to H6), each on its own machine. Each
 reports to the X167 implementation thread "Implement X167 Deep LTMLE memory fix"
 (cmsg_01SGEzGjUnRawkmyRzYxJfL942XV9u2gAWaYe866EoizkY), once, at finish or failure. Do not change
 code, seeds, scripts, specs, thresholds or tests, and do not rerun a finished cell to change a
@@ -115,10 +115,10 @@ nohup sh -c 'PYTHONPATH=/tmp/x167-cal/pin/src python '$G'/run.py /tmp/x167-cal/o
 Expected about 2 to 3 h per tree (cold fit plus 3 warm repeats; wall budget 8 h per tree).
 Nothing else may run on the machine.
 
-## Job H: held-out cells (four machines, H1 to H4)
+## Job H: held-out cells (H1 to H4, then the A7 replacements H5 and H6)
 
 Run after the implementation review, from the branch commit in the start message (99b2c364 or
-later; record it). Same setup and smoke as above (no pin), with one change: install torch as
+later for H1-H4; H5 and H6 run at the refit commit the start message names; record it). Same setup and smoke as above (no pin), with one change: install torch as
 `uv pip install --python venv/bin/python torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu`
 (the version job B ran); if `torch.__version__` is not `2.15.0+cpu`, stop and report. Four
 run-only threads, each on its own quiet machine, one set each:
@@ -129,13 +129,17 @@ run-only threads, each on its own quiet machine, one set each:
 | H2 | `heldout-2` | the default network at n = 100,000, one job and four jobs: 2 cells | 4 to 12 h |
 | H3 | `heldout-3` | the tiny network at n = 100,000 (p 20, 100, 300) and n = 300,000: 8 cells | 2 to 6 h |
 | H4 | `heldout-4` | the stacked initial with the R1 learners at n = 100,000, and R2 (n = 100,000, p = 300, L1): 2 cells | 4 to 12 h |
+| H5 | `heldout-5` | plan A7 replacements, tiny network: 20k at four jobs and 100k at p 400 (rss and traced each), and the 10k two-fold four-job replication (RSS only): 5 cells | 2 to 5 h |
+| H6 | `heldout-6` | plan A7 replacements, default network: 100k at p 400 with the R1 learners, and the 5k batch-256 replication (RSS only): 2 cells | 4 to 12 h |
 
-Before starting, `free -g` must show at least 14 GiB total (H2, H3 and H4 hold the largest
+H5 and H6 are rule-5 replications too, so their machine must match the original job H machines: 4 vCPU (`nproc` 4), an Intel Xeon like `results/H1/README.md` records (any clock speed: the readings are memory, not time), torch 2.15.0+cpu; record the CPU model in the README. Record `lscpu` model name and flags in the README. If the CPU is not Intel, stop and report before running.
+
+Before starting, `free -g` must show at least 14 GiB total (H2 to H6 hold the largest
 panels); otherwise stop and report. A cell that ends `memory_guarded` or `memory_budget` is a
 result, not a failure: record it.
 
 ```bash
-python $G/cells.py heldout-<k> /tmp/x167-cal/out          # <k> = 1, 2, 3 or 4
+python $G/cells.py heldout-<k> /tmp/x167-cal/out          # <k> = 1 to 6
 cd /tmp/x167-cal && nohup env PYTHONPATH=/tmp/x167-cal/branch/src python $G/run.py /tmp/x167-cal/out > /tmp/x167-cal/run-h.log 2>&1 &
 ```
 
@@ -164,7 +168,7 @@ status other than `completed` (the harness writes `rejected`, `refused`, `memory
 rerun: record it with the record's `exception.message` if any.
 
 Push checkpoints during the run: after every few finished cells (B) or each finished cell (C, D,
-H1 to H4),
+H1 to H6),
 copy the finished cell directories (all small JSON files) into
 `plans/rows/X167/fixes/F1/guard/results/<job>/` and push to the job's plans branch:
 B `claude/x167-cal-results`, C `claude/x167-time-results`, D `claude/x167-pair-results`

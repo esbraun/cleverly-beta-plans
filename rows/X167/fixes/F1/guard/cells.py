@@ -20,7 +20,9 @@ Sets:
   implementation review; never in the fit; amendment A6).  ``heldout-1`` to ``heldout-4``
   split it across four machines: H1 the 10k cells and the 5k batch cell, H2 the R0
   default-network cells, H3 the tiny network along n and p at 100k and 300k, H4 the stacked
-  initial (R1 learners) and R2.
+  initial (R1 learners) and R2.  ``heldout-5`` and ``heldout-6`` (amendment A7) hold A6 rule 4's
+  replacement cells and rule 5's replications after the H1-H4 misses (H5 tiny network, H6 the
+  default network).
 - ``time-r1``: change 11's time cell: R1 (n 100,000, p 100, L1), the default ``TDTransformer()``,
   ``joint_initial="network"``, the default 10 folds, ``n_jobs=1``, cold fit only, library thread
   defaults (``blas_threads`` unset, so torch uses every core), wall budget 6 h; with a sidecar, so
@@ -43,7 +45,8 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROUTE = os.path.normpath(os.path.join(HERE, "..", "..", "..", "probes", "deep_route.py")) + ":build"
 GB = 1024**3
-HELD_SETS = {"heldout-1": "H1", "heldout-2": "H2", "heldout-3": "H3", "heldout-4": "H4"}
+HELD_SETS = {"heldout-1": "H1", "heldout-2": "H2", "heldout-3": "H3", "heldout-4": "H4",
+             "heldout-5": "H5", "heldout-6": "H6"}
 
 
 def _spec(cell_id: str, data: dict, options: dict, *, learner: str = "L0", n_jobs: int = 1,
@@ -134,6 +137,19 @@ def _heldout() -> list[tuple[str, str, dict, dict, int, str, int]]:
         # H4: the stacked initial with the R1 learners, and R2 (memory only).
         ("H4", "held-R1-stack", big, dict(default, joint_initial="stack"), 1, "L1", 8 * h),
         ("H4", "held-R2-default", dict(big, p=300), default, 1, "L1", 8 * h),
+        # A6 rule 4 replacements (amendment A7), written before the refit that joins the missed
+        # cells: each replaces a missed cell at a count no fitted cell has, at the missed scale,
+        # and at least as hard (100k at p 400 is the box's widest stored-value count, so it
+        # tests the residual term past every fitted n x width).  "-rep" cells are rule-5
+        # replications (RSS twin only) of the two held cells within 3% of a floor after the refit.
+        ("H5", "held-n20000-p100-T5-R2-tiny-j4", dict(d, n=20000), tiny, 4, "L0", 3 * h),
+        ("H5", "held-n100000-p400-T5-R2-tiny", dict(big, p=400), tiny, 1, "L0", 6 * h),
+        ("H5", "held-n10000-p100-T5-R2-tiny-f2-j4-rep", d, dict(tiny, n_folds=2), 4, "L0", 3 * h),
+        # H6: the default-network replacement for R2 (R1 learners) at 100k and p 400, and the
+        # rule-5 replication of the 5k batch cell.
+        ("H6", "held-n100000-p400-T5-R2-default", dict(big, p=400), default, 1, "L1", 8 * h),
+        ("H6", "held-n5000-p100-T5-R2-default-b256-rep", dict(d, n=5000), dict(default, batch_size=256),
+         1, "L0", 4 * h),
     ]
 
 
@@ -167,8 +183,9 @@ def cells(name: str, out_root: str) -> list[dict]:
                 # Traced twins wherever they run in minutes (every tiny-network cell, any n); the
                 # default network, the ensemble and the stack keep the RSS twin only, except the
                 # 5k batch cell, which tests the activation term in both readings.
-                slow = options["network"] != "tiny" and not cell_id.endswith("-b256")
-                if twin == "traced" and (slow or jobs > 1 and data["n"] >= 100000):
+                slow = options["network"] != "tiny" and "-b256" not in cell_id
+                rep = cell_id.endswith("-rep")
+                if twin == "traced" and (slow or rep or jobs > 1 and data["n"] >= 100000):
                     continue
                 cid = f"{cell_id}-{twin}"
                 opts = dict(options, sidecar=os.path.join(out_root, cid, "sidecar.jsonl"))
