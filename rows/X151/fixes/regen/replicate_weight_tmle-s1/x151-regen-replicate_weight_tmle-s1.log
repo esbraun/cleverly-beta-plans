@@ -23,3 +23,7 @@ cleverly/properties: reusing 23217 checkpointed replicates
   warnings.warn(
 shard 1/2: 36800 keys into /tmp/claude-0/x151-regen-replicate_weight_tmle-s1-out
 cleverly/properties: reusing 24960 checkpointed replicates
+/tmp/claude-0/x151-regen-replicate_weight_tmle-s1/src/cleverly/data/causal_data.py:758: WeightingWarning: wt are concentrated: the effective sample size is 109 of 620 rows (design effect 5.7). The estimate rests on that much of the sample, sample-size-dependent settings such as g_bounds='auto' are resolved from it, and the asymptotics behind the interval have that many terms. Inspect data.weight_report() before trusting the interval.
+  built = cls._build(
+/tmp/claude-0/x151-regen-replicate_weight_tmle-s1/src/cleverly/data/causal_data.py:758: WeightingWarning: wt are concentrated: the effective sample size is 109 of 620 rows (design effect 5.7). The estimate rests on that much of the sample, sample-size-dependent settings such as g_bounds='auto' are resolved from it, and the asymptotics behind the interval have that many terms. Inspect data.weight_report() before trusting the interval.
+  built = cls._build(
