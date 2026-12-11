@@ -202,3 +202,6 @@ One dated entry per step, newest last.
 - 16:45Z L-D1R collected: `drtmle_mar_multi_arm` rc=0 at daf64b25, 22 property rows, all
   performance and equivalence rows pass (tmle 46be711f33, cherry-pick of 8a322d69). Eric chose
   "Df cap and label only" for the replicate fix 15:34Z.
+- 21:40Z P6 (property shards 48..55) done: 71/71 keys, rc 0, plans claude/x151-regen-property-P6
+  ce313cdb, 68.9 CPU-h; 15 keys report lost > 0 (check at combine). P4 hit its 2h launch cap at 75 keys
+  (6ad380357); told to resume from checkpoints.
