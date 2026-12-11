@@ -153,3 +153,6 @@ One dated entry per step, newest last.
   control read std_error on constant-arm replicate 829), fixed in tmle ded3efe5 with a witness
   test in test_interval_audit.py. Rerun brief `fixes/regen/rerun-2.md` (runner S1R2, 1 row)
   requested. Further same-class failures from other runners go to rerun-3.
+- 2026-12-11 04:25Z: S1R2 received: tmle3_stratified rc 0 at ded3efe5 (12 min), collected onto
+  tmle rnoq4v (a585fcbc). Full regen replaces the record's earlier band-rerun `composite`
+  manifest, as expected. All of S1's 20 rows are now collected.
