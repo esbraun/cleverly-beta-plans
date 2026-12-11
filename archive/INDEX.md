@@ -10,6 +10,17 @@ cleverly-tmle PR merged (UTC).
 
 | completed | row | title | cleverly-tmle PRs | files at |
 | --- | --- | --- | --- | --- |
+| 2026-12-11 | X161 | Learned and optimal treatment rules (adversarial audit, wave 4) | #1091, #1094 | ae78ed6 |
+| 2026-12-11 | X167 | Deep LTMLE and the torch layer (adversarial audit, wave 5) | #1141, #1145 | a1ec91c |
+| 2026-12-11 | X174 | Refutation: longitudinal and survival structural tests (adversarial audit, wave 5) | #1136 | 4aa05d4 |
+| 2026-12-11 | Fix-21 | Continuous-time hazards fitted on the window the targets read (bug from X131 Part C P0: censoring fit read the administrative end of follow-up) | #1082, #1125, #1132 | dd96ef1 |
+| 2026-12-10 | X160 | Targeting curves, external scores and exposure ranking (adversarial audit, wave 3) | #1114, #1123, #1127, #1131 | 6e16818 |
+| 2026-12-10 | X132 | Inverse-weight calibration and tested balance: binned inverse-weight identity and intervals on the balance tables, per mechanism and node; TMLE estimators only (Eric 2026-11-30); scope `rows/X132/scope.md` | #998, #1003, #1118, #1126, #1128 | ae1962b |
+| 2026-12-10 | X173 | Refutation: generated-outcome tests (adversarial audit, wave 4) | #1121, #1129 | 920fa84 |
+| 2026-12-10 | X152 | Point estimand extensions (adversarial audit, wave 3) | #1089, #1103 | e2b4197 |
+| 2026-12-10 | X159 | Conditional effects and the EP learner (adversarial audit, wave 2) | #1027, #1036, #1040, #1092 | b70b0fd |
+| 2026-12-10 | X183 | Shipped datasets and their truths (adversarial audit, wave 4) | #1116 | 8548108 |
+| 2026-12-09 | X162 | Mediation (adversarial audit, wave 4) | #1095 | 5d856fc |
 | 2026-12-09 | X5 | Natural and interventional mediation effects | #948, #983 | 5be9116 |
 | 2026-12-09 | X2 | Replicate-weight designs | #951, #979 | 5be9116 |
 | 2026-12-09 | X6 | Continuous-time survival and competing risks: what X91 part G left open (roadmap X6 (a) to (f)) | #657, #664, #723, #725, #730, #732, #744, #746, #751, #863, #871, #872, #891, #897, #966, #967, #987 | 5be9116 |

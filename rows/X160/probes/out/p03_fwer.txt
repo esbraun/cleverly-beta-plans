@@ -1,2 +1,0 @@
-measured: R=200 FWER max-T 0.055  BH 0.060  unadjusted 0.130  (0.05 +- 0.046)  max-T label ['supported']
-witness: R=200 FWER max-T 0.840  BH 0.850  unadjusted 0.925  (0.05 +- 0.046)  max-T label ['supported']

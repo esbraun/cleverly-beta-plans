@@ -1,0 +1,295 @@
+[
+ {
+  "threads": "base",
+  "record": {
+   "env": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1"
+   },
+   "pools": [
+    {
+     "api": "openblas",
+     "threads": 1
+    }
+   ]
+  }
+ },
+ {
+  "threads": "cand-ed08",
+  "record": {
+   "env": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1"
+   },
+   "pools": [
+    {
+     "api": "openblas",
+     "threads": 1
+    }
+   ]
+  }
+ },
+ {
+  "study": "blip_projection",
+  "missing": [
+   "cand-ed08/blip_projection.csv.gz"
+  ]
+ },
+ {
+  "study": "blip_projection_ladder",
+  "missing": [
+   "cand-ed08/blip_projection_ladder.csv.gz"
+  ]
+ },
+ {
+  "study": "canonical_structural_nested_mean",
+  "missing": [
+   "cand-ed08/canonical_structural_nested_mean.csv.gz"
+  ]
+ },
+ {
+  "study": "learned_regimen_ltmle",
+  "rows": [
+   10,
+   10
+  ],
+  "skipped_timing_columns": [],
+  "worst_scaled_difference": {
+   "truth": 0.0,
+   "estimate": 0.0,
+   "inference_estimate": 0.0,
+   "std_error": 0.0,
+   "ci_lower": 0.0,
+   "ci_upper": 0.0,
+   "initial_estimate": 0.0,
+   "oracle_se": 0.0
+  },
+  "exceeding_1e-8": {},
+  "flips": [],
+  "bitwise": true,
+  "regenerate": false
+ },
+ {
+  "study": "learned_regimen_ltmle_three_node",
+  "rows": [
+   10,
+   10
+  ],
+  "skipped_timing_columns": [],
+  "worst_scaled_difference": {
+   "truth": 0.0,
+   "estimate": 0.0,
+   "inference_estimate": 0.0,
+   "std_error": 0.0,
+   "ci_lower": 0.0,
+   "ci_upper": 0.0,
+   "initial_estimate": 0.0,
+   "oracle_se": 0.0
+  },
+  "exceeding_1e-8": {},
+  "flips": [],
+  "bitwise": true,
+  "regenerate": false
+ },
+ {
+  "study": "separable_effects",
+  "missing": [
+   "cand-ed08/separable_effects.csv.gz"
+  ]
+ },
+ {
+  "study": "canonical_ltmle",
+  "rows": [
+   50,
+   50
+  ],
+  "skipped_timing_columns": [],
+  "worst_scaled_difference": {
+   "truth": 0.0,
+   "estimate": 0.0,
+   "inference_estimate": 0.0,
+   "std_error": 0.0,
+   "ci_lower": 0.0,
+   "ci_upper": 0.0,
+   "initial_estimate": 0.0
+  },
+  "exceeding_1e-8": {},
+  "flips": [],
+  "bitwise": true,
+  "regenerate": false
+ },
+ {
+  "study": "canonical_ltmle_crossfit",
+  "rows": [
+   50,
+   50
+  ],
+  "skipped_timing_columns": [],
+  "worst_scaled_difference": {
+   "truth": 0.0,
+   "estimate": 0.0,
+   "inference_estimate": 0.0,
+   "std_error": 0.0,
+   "ci_lower": 0.0,
+   "ci_upper": 0.0,
+   "initial_estimate": 0.0
+  },
+  "exceeding_1e-8": {},
+  "flips": [],
+  "bitwise": true,
+  "regenerate": false
+ },
+ {
+  "study": "canonical_longitudinal_msm",
+  "rows": [
+   20,
+   20
+  ],
+  "skipped_timing_columns": [],
+  "worst_scaled_difference": {
+   "truth": 0.0,
+   "estimate": 0.0,
+   "inference_estimate": 0.0,
+   "std_error": 0.0,
+   "ci_lower": 0.0,
+   "ci_upper": 0.0,
+   "initial_estimate": 0.0
+  },
+  "exceeding_1e-8": {},
+  "flips": [],
+  "bitwise": true,
+  "regenerate": false
+ },
+ {
+  "study": "canonical_longitudinal_sdr",
+  "rows": [
+   300,
+   300
+  ],
+  "skipped_timing_columns": [],
+  "worst_scaled_difference": {
+   "truth": 0.0,
+   "estimate": 0.0,
+   "inference_estimate": 0.0,
+   "std_error": 0.0,
+   "ci_lower": 0.0,
+   "ci_upper": 0.0,
+   "initial_estimate": 0.0
+  },
+  "exceeding_1e-8": {},
+  "flips": [],
+  "bitwise": true,
+  "regenerate": false
+ },
+ {
+  "study": "canonical_hazard_multinode",
+  "missing": [
+   "cand-ed08/canonical_hazard_multinode.csv.gz"
+  ]
+ },
+ {
+  "study": "canonical_hazard_time_varying",
+  "missing": [
+   "cand-ed08/canonical_hazard_time_varying.csv.gz"
+  ]
+ },
+ {
+  "study": "canonical_point_survival_curve",
+  "missing": [
+   "cand-ed08/canonical_point_survival_curve.csv.gz"
+  ]
+ },
+ {
+  "study": "canonical_categorical_ltmle",
+  "missing": [
+   "cand-ed08/canonical_categorical_ltmle.csv.gz"
+  ]
+ },
+ {
+  "study": "canonical_stochastic_categorical_ltmle",
+  "missing": [
+   "cand-ed08/canonical_stochastic_categorical_ltmle.csv.gz"
+  ]
+ },
+ {
+  "study": "canonical_option_markov_order",
+  "missing": [
+   "cand-ed08/canonical_option_markov_order.csv.gz"
+  ]
+ },
+ {
+  "study": "canonical_long_horizon_ltmle",
+  "missing": [
+   "cand-ed08/canonical_long_horizon_ltmle.csv.gz"
+  ]
+ },
+ {
+  "study": "canonical_ltmle_survival",
+  "rows": [
+   80,
+   80
+  ],
+  "skipped_timing_columns": [],
+  "worst_scaled_difference": {
+   "truth": 0.0,
+   "estimate": 0.0,
+   "inference_estimate": 0.0,
+   "std_error": 0.0,
+   "ci_lower": 0.0,
+   "ci_upper": 0.0,
+   "initial_estimate": 0.0
+  },
+  "exceeding_1e-8": {},
+  "flips": [],
+  "bitwise": true,
+  "regenerate": false
+ },
+ {
+  "study": "blip_projection_properties",
+  "missing": [
+   "cand-ed08/blip_projection_properties.csv.gz"
+  ]
+ },
+ {
+  "study": "structural_nested_mean_properties",
+  "missing": [
+   "cand-ed08/structural_nested_mean_properties.csv.gz"
+  ]
+ },
+ {
+  "study": "learned_regimen_ltmle_properties",
+  "rows": [
+   33,
+   33
+  ],
+  "skipped_timing_columns": [],
+  "worst_scaled_difference": {
+   "truth": 0.0,
+   "estimate": 0.0,
+   "std_error": 0.0,
+   "oracle_se": 0.0
+  },
+  "exceeding_1e-8": {},
+  "flips": [],
+  "bitwise": true,
+  "regenerate": false
+ },
+ {
+  "study": "separable_effects_properties",
+  "missing": [
+   "cand-ed08/separable_effects_properties.csv.gz"
+  ]
+ },
+ {
+  "study": "hazard_time_varying_multinode_properties",
+  "missing": [
+   "cand-ed08/hazard_time_varying_multinode_properties.csv.gz"
+  ]
+ }
+]

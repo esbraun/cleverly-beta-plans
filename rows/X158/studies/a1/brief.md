@@ -8,7 +8,7 @@ declaration, and must not rerun anything to change a result.
 ## Setup
 
 - cleverly-tmle: clone, `git checkout --detach 192fddd6` (on branch `claude/x158-f2`), make the
-  venv as the repo's README says (`pip install -e ".[dev]"`). The driver refuses any other commit
+  venv as the repo's README says (`pip install -e ".[dev]" "scikit-learn<1.10"`). The driver refuses any other commit
   or a modified `src/`.
 - cleverly-beta-plans: `git checkout -B claude/x158-a1-run origin/claude/x158-a1-run`. Results go
   to `rows/X158/studies/a1/results/` on that branch. Push nowhere else; open no PR.

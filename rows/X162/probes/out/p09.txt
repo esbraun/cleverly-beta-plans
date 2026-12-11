@@ -1,7 +1,0 @@
-OK   plotting.forest: Figure
-OK   plotting.overlap: Figure
-OK   plotting.calibration: Figure
-ERR  plotting.curve: CapabilityError: curve() draws a mean outcome over arms, doses or time; a mediation fit reports three building blocks and their effects, which have no axis to draw along. Draw the blocks and effects with forest(). @cleverly/plotting/_curves.py:412
-ERR  plotting.balance: CapabilityError: covariate_balance weighs the covariates by a point-treatment fit's treatment model; a mediation fit weighs its rows by g, h and r together, and no balance of the covariates under those weights is built. @cleverly/sensitivity/balance.py:1238
-ERR  plotting.weights: CapabilityError: weights() draws the cumulative inverse-probability weights of a longitudinal fit at each time point; this MediationResult has no sequential weights. @cleverly/plotting/_weights.py:290
-ERR  cleverly.sensitivity.covariate_balance: CapabilityError: covariate_balance weighs the covariates by a point-treatment fit's treatment model; a mediation fit weighs its rows by g, h and r together, and no balance of the covariates under those weights is built. @cleverly/sensitivity/balance.py:1238

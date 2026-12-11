@@ -1,0 +1,387 @@
+{
+ "cell_id": "learned-p20",
+ "group": "x137-p3",
+ "spec_hash": "6105e2624782868a",
+ "status": "completed",
+ "last_stage": "report",
+ "elapsed": 61.81476545333862,
+ "exit_code": 0,
+ "memory_measure": "rss",
+ "peak_rss": 632664064,
+ "shm_peak_growth": 0,
+ "baseline_memory": 492503040,
+ "baseline_stage": "plan",
+ "design_bytes": 75200000,
+ "frame_bytes": 30402826,
+ "stages": {
+  "import": 1.584925889968872,
+  "data": 0.94112229347229,
+  "build": 0.009291648864746094,
+  "plan": 0.824171781539917,
+  "report": 0.012468099594116211
+ },
+ "stage_peaks": {
+  "import": 232386560,
+  "data": 408182784,
+  "build": null,
+  "plan": 492503040,
+  "fit0": 626966528,
+  "fit1": 629837824,
+  "fit2": 632483840,
+  "fit3": 632664064,
+  "report": null
+ },
+ "fits": [
+  {
+   "stage": "fit0",
+   "cold": true,
+   "wall": 14.705751419067383,
+   "cpu_self": 14.580216699000001,
+   "learner_seconds_sum": 2.732345662998341,
+   "learner_seconds_union": 2.732344388961792,
+   "calls": 280,
+   "fit_calls": 120,
+   "fit_rows": 5933543,
+   "fit_seconds": 2.1504845220006246,
+   "predict_calls": 30,
+   "predict_rows": 3000000,
+   "predict_seconds": 0.16466048000029332,
+   "predict_proba_calls": 130,
+   "predict_proba_rows": 5800000,
+   "predict_proba_seconds": 0.41720066099742326,
+   "overhead": 11.97340703010559,
+   "peak_rss": 626966528,
+   "peak_above_data": 134463488,
+   "peak_above_data_in_designs": 1.7880782978723404
+  },
+  {
+   "stage": "fit1",
+   "cold": false,
+   "wall": 14.403520584106445,
+   "cpu_self": 14.306037282000002,
+   "learner_seconds_sum": 2.794776686003388,
+   "learner_seconds_union": 2.7947778701782227,
+   "calls": 280,
+   "fit_calls": 120,
+   "fit_rows": 5933543,
+   "fit_seconds": 2.213957403002496,
+   "predict_calls": 30,
+   "predict_rows": 3000000,
+   "predict_seconds": 0.17188237600157663,
+   "predict_proba_calls": 130,
+   "predict_proba_rows": 5800000,
+   "predict_proba_seconds": 0.4089369069993154,
+   "overhead": 11.608742713928223,
+   "peak_rss": 629837824,
+   "peak_above_data": 137334784,
+   "peak_above_data_in_designs": 1.8262604255319148
+  },
+  {
+   "stage": "fit2",
+   "cold": false,
+   "wall": 13.946871757507324,
+   "cpu_self": 13.837190721000006,
+   "learner_seconds_sum": 2.7195611739971355,
+   "learner_seconds_union": 2.719560384750366,
+   "calls": 280,
+   "fit_calls": 120,
+   "fit_rows": 5933543,
+   "fit_seconds": 2.176677846000075,
+   "predict_calls": 30,
+   "predict_rows": 3000000,
+   "predict_seconds": 0.15341930899876388,
+   "predict_proba_calls": 130,
+   "predict_proba_rows": 5800000,
+   "predict_proba_seconds": 0.3894640189982965,
+   "overhead": 11.227311372756958,
+   "peak_rss": 632483840,
+   "peak_above_data": 139980800,
+   "peak_above_data_in_designs": 1.8614468085106384
+  },
+  {
+   "stage": "fit3",
+   "cold": false,
+   "wall": 14.361253261566162,
+   "cpu_self": 14.233927015999996,
+   "learner_seconds_sum": 2.725766359997124,
+   "learner_seconds_union": 2.72576642036438,
+   "calls": 280,
+   "fit_calls": 120,
+   "fit_rows": 5933543,
+   "fit_seconds": 2.1707201699955476,
+   "predict_calls": 30,
+   "predict_rows": 3000000,
+   "predict_seconds": 0.15527940899937676,
+   "predict_proba_calls": 130,
+   "predict_proba_rows": 5800000,
+   "predict_proba_seconds": 0.3997667810021994,
+   "overhead": 11.635486841201782,
+   "peak_rss": 632664064,
+   "peak_above_data": 140161024,
+   "peak_above_data_in_designs": 1.8638434042553191
+  }
+ ],
+ "unfinished_fits": [],
+ "warm": {
+  "wall": {
+   "median": 14.361253261566162,
+   "min": 13.946871757507324,
+   "max": 14.403520584106445,
+   "iqr": 0.4566488265991211,
+   "n": 3
+  },
+  "learner": {
+   "median": 2.72576642036438,
+   "min": 2.719560384750366,
+   "max": 2.7947778701782227,
+   "iqr": 0.07521748542785645,
+   "n": 3
+  },
+  "overhead": {
+   "median": 11.608742713928223,
+   "min": 11.227311372756958,
+   "max": 11.635486841201782,
+   "iqr": 0.4081754684448242,
+   "n": 3
+  },
+  "peak_above_data": {
+   "median": 139980800,
+   "min": 137334784,
+   "max": 140161024,
+   "iqr": 2826240.0,
+   "n": 3
+  }
+ },
+ "cold": {
+  "stage": "fit0",
+  "cold": true,
+  "wall": 14.705751419067383,
+  "cpu_self": 14.580216699000001,
+  "learner_seconds_sum": 2.732345662998341,
+  "learner_seconds_union": 2.732344388961792,
+  "calls": 280,
+  "fit_calls": 120,
+  "fit_rows": 5933543,
+  "fit_seconds": 2.1504845220006246,
+  "predict_calls": 30,
+  "predict_rows": 3000000,
+  "predict_seconds": 0.16466048000029332,
+  "predict_proba_calls": 130,
+  "predict_proba_rows": 5800000,
+  "predict_proba_seconds": 0.41720066099742326,
+  "overhead": 11.97340703010559,
+  "peak_rss": 626966528,
+  "peak_above_data": 134463488,
+  "peak_above_data_in_designs": 1.7880782978723404
+ },
+ "planned": null,
+ "plan_exception": {
+  "type": "CapabilityError",
+  "message": "The planned-fit preview does not count a LearnedRegimen fit: CausalStudy.identify does not declare a learned regimen (X11 (b2) in docs/roadmap.md), so no estimate call fits one. Fit LTMLE(regimens=LearnedRegimen()) without a preview, or preview DynamicRegimen(..., rule_kind='known') through CausalStudy.planned_fits.",
+  "status": "refused",
+  "refusal_reason": "implementation_gap",
+  "refusal_roadmap": "X11"
+ },
+ "warm_skipped": null,
+ "counted_fits": 120,
+ "exception": null,
+ "estimates": [
+  {
+   "estimand": "ey_regimen[learned regimen]",
+   "psi": 0.459766489,
+   "support": "supported",
+   "support_limits": "The interval targets the stacked value of the fit's own learned rule pairs, sum_v (n_v / n) Psi_{d_nv}(P_0), not the value of the optimal pair.;The study measures one law at n = 2,000 with ten folds, two binary treatment nodes, censoring at each node and an end-of-study binary outcome. Neither n nor the fold count is in the key, so another n, another fold count or another law reads supported and rests on the theory alone.;The treatment and censoring models are correct main-terms logistic models in every cell, and coverage rests on them: the curve omits the treatment mechanism's term and is conservative when they are correct. The node-2 learner is a correct model of each stratum in the Q-learning that learns the rules. The estimator's own outcome regressions pool the followers' strata with no treatment column, so the logistic and the cubic node-1 learner are approximations there. A misspecified treatment or censoring model is not measured.;The primary cell reads coverage 0.954 and SE ratio 1.017 (1,200 draws). The calibration positive reads SE ratio 0.979 (99% interval 0.960 to 0.998) and coverage 0.939 (9,200 draws), and its controls read SE ratios 0.783 and 0.702.;A misspecified node-1 learner on (W1^2, W2), with g correct, claims coverage only: coverage 0.940 over 2,400 draws, against a control at 0.865.;Targeting removes the plug-in's bias for that misspecified node-1 learner (a limit bias, untargeted bias 0.060) and for the declared learners (a finite-sample bias at n = 2,000 whose limit is about 0, untargeted bias 0.016).;A learner whose limit rule has no margin gives a non-regular target, and its interval under-covers; no cell measures that regime. The fold-locality control (rules learned on the rows that evaluate them) reads bias 0.090, so the instrument resolves in-sample rule learning.;A continuous outcome with q_bounds=, declared node bounds, ratio_trim=, an uncensored panel and a known mechanism are keyed apart and read experimental; a stopping rule is keyed apart and reads experimental. More than two nodes are keyed apart (G47.three_node at three); repeats above 1, n_folds=1, weights and clusters refuse. No comparator: no maintained package fits a learned two-node regimen by cross-validated TMLE.",
+   "std_err": 0.0037261328,
+   "ci_lower": 0.4524725568,
+   "ci_upper": 0.4670776974,
+   "p_value": 0.0,
+   "scale": "level",
+   "interval_scale": "range_logit"
+  }
+ ],
+ "truth": {
+  "law": {
+   "family": "longitudinal",
+   "n": 100000,
+   "p": 20,
+   "nodes": 2,
+   "time_varying": 10,
+   "outcome": "binary",
+   "censoring": true,
+   "overlap": "moderate",
+   "seed": 0,
+   "categorical": "category",
+   "n_truth": 400000
+  },
+  "values": {
+   "always": 0.446219537189771,
+   "never": 0.3727666381649663,
+   "contrast": 0.0734528990248047
+  },
+  "mc_se": {
+   "always": 0.00016343261262283308,
+   "never": 0.0001538951193959299,
+   "contrast": 1.2778820629037146e-05
+  },
+  "sample_values": {},
+  "design": {
+   "outcome": "Y",
+   "treatment": [
+    "A0",
+    "A1"
+   ],
+   "baseline": [
+    "x001",
+    "x002",
+    "x003",
+    "x004",
+    "x005",
+    "x006",
+    "x007",
+    "x008",
+    "x009",
+    "x010",
+    "x011",
+    "x012",
+    "x013",
+    "x014",
+    "b001",
+    "b002",
+    "b003",
+    "b004",
+    "c001",
+    "c002"
+   ],
+   "time_varying": [
+    [
+     "L0_1",
+     "L0_2",
+     "L0_3",
+     "L0_4",
+     "L0_5",
+     "L0_6",
+     "L0_7",
+     "L0_8",
+     "L0_9",
+     "L0_10"
+    ],
+    [
+     "L1_1",
+     "L1_2",
+     "L1_3",
+     "L1_4",
+     "L1_5",
+     "L1_6",
+     "L1_7",
+     "L1_8",
+     "L1_9",
+     "L1_10"
+    ]
+   ],
+   "censoring": [
+    "C0",
+    "C1"
+   ]
+  },
+  "key": "x001",
+  "notes": [
+   "Regime truths ignore censoring (the estimand removes it)."
+  ]
+ },
+ "load": {
+  "loadavg_samples": [
+   1.080078125,
+   1.0732421875,
+   1.06689453125,
+   1.0615234375,
+   1.05615234375,
+   1.046875,
+   1.04296875,
+   1.0390625,
+   1.03564453125,
+   1.03271484375,
+   1.02978515625,
+   1.02734375,
+   1.02490234375
+  ],
+  "loadavg_max": 1.080078125,
+  "other_processes_cpu_cores": 0.019251063904759027,
+  "loaded": false
+ },
+ "worker_env": {
+  "thread_env": {
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1",
+   "VECLIB_MAXIMUM_THREADS": "1",
+   "NUMEXPR_NUM_THREADS": "1"
+  },
+  "loadavg_at_start": [
+   1.080078125,
+   1.0419921875,
+   0.9990234375
+  ],
+  "memory_available_at_start": 16297304064
+ },
+ "env": {
+  "host": "vm",
+  "platform": "Linux-6.18.44-fc-v1478-x86_64-with-glibc2.39",
+  "cpu_count": 4,
+  "affinity": 4,
+  "cpu_quota": null,
+  "cpu_model": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "memory_total": 16868720640,
+  "memory_available_at_start": 16260661248,
+  "cgroup_memory_max": "9223372036854771712",
+  "packages": {
+   "cleverly": "0.2.10",
+   "numpy": "2.5.4",
+   "pandas": "3.1.1",
+   "scipy": "1.18.1",
+   "scikit-learn": "1.9.1",
+   "catboost": null,
+   "threadpoolctl": "3.8.0",
+   "joblib": "1.6.0",
+   "polars": "2.1.0",
+   "pyarrow": "26.0.1",
+   "matplotlib": "3.11.2",
+   "psutil": "7.2.2",
+   "cleverly_path": "/tmp/x137p3-base/src/cleverly/__init__.py",
+   "cleverly_dirty": false,
+   "cleverly_commit": "c68e26fbc8379072047a71c6d35c908a63ca5c0f",
+   "python": "3.13.14"
+  },
+  "thread_env": {
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1",
+   "VECLIB_MAXIMUM_THREADS": "1",
+   "NUMEXPR_NUM_THREADS": "1"
+  }
+ },
+ "spec": {
+  "repeats": 3,
+  "n_jobs": 1,
+  "blas_threads": 1,
+  "catboost_threads": 4,
+  "thread_limit": "default",
+  "seed": 0,
+  "wall_budget_s": 14400,
+  "memory_budget_bytes": 13958643712,
+  "max_memory_bytes": null,
+  "plan": true,
+  "poll_seconds": 0.2,
+  "learner": "L0",
+  "route_options": {},
+  "cell_id": "learned-p20",
+  "group": "x137-p3",
+  "route": "../../rows/X165/probes/x165_routes.py:learned",
+  "data": {
+   "family": "longitudinal",
+   "nodes": 2,
+   "n": 100000,
+   "p": 20
+  },
+  "harness_root": "/home/user/cleverly-beta-plans/external-review/library-audit-2026-12-06"
+ }
+}

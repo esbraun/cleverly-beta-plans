@@ -1,7 +1,7 @@
 # X130 split review: rows X131, X132, X133 and the three X130 amendments
 
 2026-11-30. Independent review of the split proposed in `guide/learner-assessment/survey.md` sec. 4 and the
-scopes `rows/X131/scope.md`, `rows/X132/scope.md` and `rows/X133/scope.md` (all uncommitted in the
+scopes `rows/X131/scope.md`, `rows/X132/scope.md` (closed row; at plans ae1962b0f5) and `rows/X133/scope.md` (all uncommitted in the
 plans working tree at plans `main` f09c60a2). Code checked at cleverly-tmle main `69f2ff1e`. The
 four arXiv sources were downloaded and read first-hand at the locators named below.
 
@@ -111,7 +111,7 @@ Counts: 0 blocking, 7 major, 10 minor, 4 nits.
 
 ### M3. X132: the motivating claim and the study law are attributed to a source that does not say them
 
-- **Location.** `rows/X132/scope.md`, "Why" and "Validation study". Survey T4 and Row 3.
+- **Location.** `rows/X132/scope.md` (closed row; at plans ae1962b0f5), "Why" and "Validation study". Survey T4 and Row 3.
 - **Defect.**
   - **The "Why" sentence.** It says the existing slope "is on the logit scale, which is
     insensitive where overlap is weak (arXiv 2411.06342v3, sec. 2.2, eq. (2) and the remark after
@@ -159,7 +159,7 @@ Counts: 0 blocking, 7 major, 10 minor, 4 nits.
 ### M5. Family gaps: continuous-longitudinal weights and the conditional-density check have no owner
 
 - **Location.**
-  - `rows/X132/scope.md`, "Families".
+  - `rows/X132/scope.md` (closed row; at plans ae1962b0f5), "Families".
   - Survey sec. 3: the rows `continuous_longitudinal`, `longitudinal` and `dose_response`.
   - Survey sec. 4.1: amendment (a).
 - **Defect.**
@@ -183,7 +183,7 @@ Counts: 0 blocking, 7 major, 10 minor, 4 nits.
 
 - **Location.**
   - Survey sec. 4.1, amendment (b): SNMM out-of-fold loss and calibration "for any learner".
-  - `rows/X132/scope.md`, "Families": `structural` class probabilities and `longitudinal` per node,
+  - `rows/X132/scope.md` (closed row; at plans ae1962b0f5), "Families": `structural` class probabilities and `longitudinal` per node,
     which covers `gcomp`, `ipw` and `parametric_gformula`.
   - Survey sec. 3: the rows for `longitudinal` and `structural`.
 - **Defect.** `guide/decisions.md` (2026-11-14) says that no new work extends a non-TMLE estimator,
@@ -229,7 +229,7 @@ Kept major because it decides whether Eric sees three rows or a longer queue.
 
 ### m1. X132 folds in T5's baselines, which is not weight calibration
 
-- **Location.** `rows/X132/scope.md`, "What ships" bullet 3.
+- **Location.** `rows/X132/scope.md` (closed row; at plans ae1962b0f5), "What ships" bullet 3.
 - **Defect.** Risk against baselines covers every nuisance, not only weights. It adds fits to a
   row whose stated selling point is "no refit". It also duplicates X130 Part A's swaps, whose
   defaults already include `GLM` (plan sec. 2.5.3). T5's Riesz loss is dropped without a word.
@@ -238,7 +238,7 @@ Kept major because it decides whether Eric sees three rows or a longer queue.
 
 ### m2. X132's size
 
-- **Location.** `rows/X132/scope.md`, "Families".
+- **Location.** `rows/X132/scope.md` (closed row; at plans ae1962b0f5), "Families".
 - **Defect.** One PR covers five families, the per-node weights, the cumulative product and the
   balance intervals. The cumulative-product identity is not the single-score binned identity of L7
   sec. 2.2, so it needs its own derivation.
@@ -247,7 +247,7 @@ Kept major because it decides whether Eric sees three rows or a longer queue.
 
 ### m3. Dependencies on X130 understate which part each tool plugs into
 
-- **Location.** `rows/X131/scope.md` "Dependencies". `rows/X132/scope.md` "Dependencies".
+- **Location.** `rows/X131/scope.md` "Dependencies". `rows/X132/scope.md` (closed row; at plans ae1962b0f5) "Dependencies".
   Survey Row 2.
 - **Defect.** `learners()` reaches `continuous_survival` and `continuous_longitudinal` only in X130
   Part D, and `longitudinal` only in Part C. Before those parts it refuses (plan sec. 1, "What is
@@ -287,7 +287,7 @@ Kept major because it decides whether Eric sees three rows or a longer queue.
 
 ### m7. X132 storage and repeats
 
-- **Location.** `rows/X132/scope.md`, "What ships" and "Dependencies".
+- **Location.** `rows/X132/scope.md` (closed row; at plans ae1962b0f5), "What ships" and "Dependencies".
 - **Defect.** The test needs the unclipped out-of-fold score for every row and every mechanism. For
   some records that has not been shown:
   - `continuous_survival`'s treatment and censoring survival;
