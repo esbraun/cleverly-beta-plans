@@ -1,7 +1,8 @@
-# X138 plan A1, revision 6: algorithm-shaped cost forms
+# X138 plan A1, revision 6.1: algorithm-shaped cost forms
 
-Status: for the runner. Nothing here has been run. Section 1 numbers come from the p02b records
-and from scratch fits on them. "Local" means a 4-core container, not the calibration VM. Old
+Status: for the runner. Nothing here has been run. Revision 6.1 resolves review 6 (table at the
+end). Section 1 numbers, the witness margins in 5.4, the hull list in 3.3 and the budget in 3.4
+come from the p02b records and from scratch fits on them (scripts under `/tmp`, records only). "Local" means a 4-core container, not the calibration VM. Old
 holdout and engine ratios are quoted as diagnosis only. Those sets have been read, so they can
 never gate again.
 
@@ -154,8 +155,12 @@ prevalence term. p02b evidence: R2 has LOCO 0.111 and leave-30k-out 0.118; R1 ha
   1.06).
 - **The v0 rule, fixed now.**
   - v0 is the smallest value on the ladder {2, 3, 4, 6, 10} such that every grid cell with
-    v ≥ v0, in every family, has all repeats within 1.5x of LC1 refitted on the cells with
-    v ≥ v0.
+    v ≥ v0, in every family, has its cell median (the fitting unit below) within 1.5x of LC1
+    refitted on the cells with v ≥ v0.
+  - **Why cell medians (review 6 m3).** The gate compares cell medians, and this rule decides
+    where the gate applies, so it uses the same unit. Single repeats would decide the domain on
+    timing bursts: in p02b about 4% of single lasso fits sit more than 1.16x from their cell
+    mean, which leaves a few-hundred-repeat rule only about 1.25x of room.
   - If no ladder value qualifies, the pair is unpriced.
   - v0 is never lowered afterwards.
   - Rule S then chooses LC1 or LC5 on the cells with v ≥ v0.
@@ -164,11 +169,13 @@ prevalence term. p02b evidence: R2 has LOCO 0.111 and leave-30k-out 0.118; R1 ha
   - The warning says "not priced; the solver can take up to X seconds".
 - **The ceiling X.** X = (66,000 c_max + u_max) n p.
   - 66,000 = 2000 x (8 x 5 x 0.8 + 1).
-  - c_max is the largest per-fit c_ep among epoch-dominated grid fits (at least 5,000 recorded
-    epochs), with c_ep = (s - overhead) / (p x the sum of n_fit x epochs).
-  - u_max is the largest per-fit overhead allowance: (s - c_ep x the epoch work) / (n p), over all
-    grid fits.
-  - Both are maxima of measured values, not fits.
+  - Epoch work E of a fit is the sum over (C, fold) and the refit of n_fit x epochs, from the
+    recorded `n_iter_`.
+  - **c_max** is the maximum, over grid fits with E / n ≥ 5,000 epochs, of s / (p E). The
+    overhead is not subtracted, so c_max includes it and is conservative.
+  - **u_max** is the maximum, over grid fits with at most 200 total epochs, of s / (n p).
+  - Both are maxima of single measured fits, not fitted values, and neither is defined in terms
+    of the other (review 6 m4).
 - **Grid check on the ceiling.** Every recorded grid fit, in every repeat, lies below its ceiling.
   If any fit exceeds it, no bound is stated, and the message says only "not priced".
 
@@ -179,17 +186,25 @@ prevalence term. p02b evidence: R2 has LOCO 0.111 and leave-30k-out 0.118; R1 ha
 - **Below kappa = 2:** an explicit refusal that names rows per column.
 - **The kappa extension, fixed now.** The priced range extends to kappa ≥ 1.25 only if both hold:
   - LR2 wins rule S;
-  - every grid cell with 1.25 ≤ kappa < 2 has all repeats within 1.5x of LR2 (the v0 rule's
-    criterion).
+  - every grid cell with 1.25 ≤ kappa < 2 has its cell median within 1.5x of LR2 (the v0 rule's
+    criterion and unit).
+- **Sealed extension gates.** 500 x 250 (kappa 1.6) and 560 x 355 (kappa 1.26). If the extension
+  is not adopted, both are refusal checks.
 - **p02b evidence.** LR1 has LOCO 0.185 (0.232 without d) and leave-30k-out 0.298. That is why
   the 90k row and finer timing are needed.
 
 **Fitting (all pairs), restating review 4 N1 for rev 6.**
 - **Loss.** Least squares on log seconds. One observation per cell: the median over its
   measurements. Equal weight per cell.
-- **Starts.** 20 starts from the seed stream `x138-p03c-starts`.
-  - Each theta starts uniform within ±3 decades (±6.91) of a moment start, clipped to [-40, 5].
-  - Each exponent starts uniform within its bounds.
+- **Starts.** 20 starts from the seed stream `x138-p03c-starts`, parts (member, task, candidate).
+  - **The moment start (review 6 M4.7).** Write the candidate as K additive terms, each a
+    coefficient exp(theta_j) times a regressor x_j (for example n, w_dense, w_dense n, n p, or
+    p^(beta-1) w_j n log2(n/10)^d_j), with every exponent at the midpoint of its bounds. Then
+    theta_j's moment start is the median, over grid cells with x_j > 0, of log(s / (K x_j)): the
+    value at which term j alone would carry 1/K of the measured seconds.
+  - Start 1 is the moment start itself, with exponents at their midpoints. Starts 2-20 draw each
+    theta uniform within ±3 decades (±6.91) of its moment start, clipped to [-40, 5], and each
+    exponent uniform within its bounds.
 - **Winner.** The lowest-cost start with optimizer status > 0 and a Jacobian condition number
   below 1e8 after column scaling.
 - **Agreement among starts.** All starts within 1e-6 relative cost of the winner must agree within
@@ -232,8 +247,7 @@ p02b can choose candidates, as section 2 does, but it cannot set coefficients:
 
 - **Processes.**
   - One parent process runs the queue.
-  - Fits run in a worker process that the parent restarts at every sentinel set, about every
-    30 minutes.
+  - Fits run in a worker process that the parent restarts at every sentinel set.
   - Each new worker runs one small warm-up fit of every member before it times anything.
 - **Thread limits.** Every fit, in the grid, the sealed designs, the thread triples and the
   sentinels, runs under `thread_limit(k)` from `cleverly`. The environment is the same
@@ -242,8 +256,7 @@ p02b can choose candidates, as section 2 does, but it cannot set coefficients:
   - `time.process_time_ns` of the worker around `fit`, which gives ns resolution;
   - wall time;
   - `n_iter_` per C and fold for both lassos;
-  - load average;
-  - CPU used by other processes during the fit.
+  - load average.
 - **Short fits.** A fit under 0.5 s repeats in the same worker until 0.5 s, and the mean is
   recorded.
 - **Sentinels:**
@@ -251,33 +264,106 @@ p02b can choose candidates, as section 2 does, but it cannot set coefficients:
   - lasso classification 10k x 106 binary;
   - forest classification 5k x 106 mixed.
 
-  Each member's reading is the median of 3 fits.
-- **Burn-in.** The first 60 minutes run sentinel sets only. The reference for each member is the
-  median of its burn-in readings.
-- **Windows.** A window is the run between two sentinel sets. A window is discarded if either set
-  at its ends fails, or if CPU used by other processes exceeds 5% of one core over the window. A
-  set fails if either holds:
-  - the median over the three members of reading over reference is outside [1/1.10, 1.10];
-  - any single member's reading over its reference is outside [1/1.20, 1.20].
-- **Requeue.** The fits of a discarded window go back into random positions, drawn from a seeded
-  stream, in later windows of the same block.
+  A set is one reading per member; each member's reading is the median of 3 fits. A set takes
+  about 41 s at p02b speed.
+- **Burn-in (review 6 M1).** The burn-in runs sentinel sets only.
+  - It lasts at least 60 minutes.
+  - **End rule.** After each set from minute 60 on, the parent compares, for every member, the
+    median of the readings of the last 20 minutes with the median of the readings of the 20
+    minutes before them. The burn-in ends when that ratio lies in [1/1.05, 1.05] for all three
+    members.
+  - **Reference.** Each member's reference is the median of its readings over the last 40
+    minutes of the burn-in.
+  - **Cap.** If the end rule has not held by 3 h, the run stops and reports the machine
+    unsuitable.
+  - **Why this rule.** D2 shows a slow first hour and then a stable state, so a clock-ended
+    burn-in can take the slow phase as the reference, and every later set then fails. About 25
+    sets fall in 20 minutes. With p02b's single-fit log-sd of 0.06-0.08, a median of 3 has a
+    log-sd of about 0.05-0.06, and a 20-minute median of about 25 readings about 0.014. The
+    difference of two such medians has a log-sd of about 0.02, so 1.05 is about 2.5 sd: a stable
+    machine ends the burn-in at its first check with high probability, and a phase still drifting
+    by 5% in 20 minutes does not end it.
+- **Windows (review 6 M4.3).**
+  - **Boundary rule.** A sentinel set runs after the first fit that ends 30 minutes or more after
+    the end of the previous set, and after the last fit of each block. A window is the run of
+    fits between two consecutive sets. Windows never span blocks: the set that closes a block
+    also opens the next one.
+  - **Discard.** A window is discarded if either set at its ends fails, or if CPU used by other
+    processes exceeds 5% of one core over the window. The parent measures that CPU from
+    `/proc/stat` over the whole window (total busy time minus the worker's and its own), not from
+    fit records.
+  - **Set rule** (unchanged). A set fails if either holds:
+    - the median over the three members of reading over reference is outside [1/1.10, 1.10];
+    - any single member's reading over its reference is outside [1/1.20, 1.20].
 - **Why this band.** p02b core repeats give a pooled log-sd of single fits of 0.078 for boosting,
   0.077 for lasso and 0.060 for forest.
-  - Simulated with medians of 3, the rule discards a window from a stable machine with
-    probability 0.005-0.006.
-  - The member arm catches drift in one member, which D2 shows for boosting.
-- **Stop rules.** On a stop the machine is reported unsuitable, and nothing is fitted.
-  - More than 25% of windows are discarded.
-  - The single projection (3.4) exceeds 20 h after trimming.
-  - Elapsed time reaches 20 h.
-- **Checkpoints.**
-  - Every fit appends one line to `p02c-records/grid.jsonl` or `sealed.jsonl`.
-  - A timing-free ledger, `progress.jsonl`, appends each fit's queue position and window status.
+  - Resampling the empirical p02b repeat deviations (review 6 `band.py`), a stable machine fails
+    a set with probability about 1.0%, so a window, which needs two passing sets, is discarded
+    with probability about 2%. Rev 6 quoted 0.5-0.6% from a normal simulation; the empirical
+    tails are heavier.
+  - A drift of 1.1 on all members trips about 48% of sets, and 1.15 about 98%. A drift of 1.2 in
+    boosting alone trips about 53%, through the member arm, which D2 calls for.
+- **Requeue (review 6 M4.4).**
+  - The fits of a discarded window go back into the same block's queue, at positions drawn from
+    the stream `x138-p02c-requeue`, parts (block, window index), among the block's fits not yet
+    run.
+  - If the block has no fits left, the requeued fits form an appended window at the end of the
+    block, in an order drawn from the same stream, closed by a set.
+  - A fit is requeued until it lands in a passing window.
+  - Only measurements from passing windows enter any fit, gate or witness. Discarded measurements
+    stay in the records, and the ledger marks them.
+- **Crash (review 6 M4.5).** The window open at a crash has no closing set. It is discarded with
+  status `crash`, and its completed fits are requeued as above. A crash window does not count
+  toward the 25% stop, because it says nothing about machine state; a third restart stops the
+  run (below).
 - **Restart.**
-  - The parent reloads the committed order and the ledger.
-  - It runs 20 minutes of sentinel sets, and resumes at the next fit if the median of those
-    readings passes the set rule against the original reference. Otherwise it stops and reports.
+  - The parent reloads `queue.json` and the ledger, and starts a new worker.
+  - It runs sentinel sets for at least 40 minutes, under the burn-in end rule (last 20 minutes
+    against the 20 minutes before), capped at 1 h. If the cap is reached, the run stops.
+  - It then compares, for each member, the median of the last 20 minutes' readings with the
+    original reference, by the set rule. If that passes, the run resumes with a set that opens a
+    new window. Otherwise it stops and reports.
   - A fit interrupted mid-way is rerun.
+  - Deviation from review 6 M1: the restart settles for at least 40 minutes rather than 60,
+    because the 20-minute comparison needs two 20-minute halves and the reference is not reset;
+    the comparison with the original reference is what protects the gate.
+- **Stop rules (review 6 M4.6, m1).** On a stop the machine is reported unsuitable, and nothing is
+  fitted.
+  - More than 25% of windows are discarded. This is evaluated at each window close from the 8th
+    window on, over all windows closed so far, crash windows excluded.
+  - The single projection (3.4) exceeds 18 h after trimming.
+  - The burn-in does not end by 3 h, or a restart does not settle or fails its comparison.
+  - A third restart would be needed.
+  - The run clock reaches 20 h. The clock counts time the parent is running, from the start of
+    the burn-in, including restart settling; downtime between a crash and the restart is not
+    counted.
+- **Records and checkpoints (review 6 M4.8).** Every fit appends one line to exactly one file:
+
+  | file | holds | read by |
+  | --- | --- | --- |
+  | `p02c-records/grid.jsonl` | grid cells (core, interior, 90k, prevalence, `mid`, both lasso boundary sets) and thread triples | `p03c_fit.py` |
+  | `p02c-records/sealed.jsonl` | sealed designs, v brackets, engine designs, sealed thread checks | `--final` only |
+  | `p02c-records/sentinels.jsonl` | every sentinel fit: burn-in, windows, restarts | the window rules only |
+  | `p02c-records/progress.jsonl` | timing-free ledger: queue position, block, window index, cell key, window status (`pass`, `discarded`, `crash`) | the parent |
+
+  - `queue.json` (block orders, heavy allocation, data seeds) and `heavy.json` (the heavy
+    manifest with each cell's estimate) are committed before launch.
+  - Sentinels have their own file, not tagged lines in `grid.jsonl` as review 6 suggested, so
+    that no fit can read them by mistake.
+- **Seed streams (review 6 M4.9).** All use `p03b_fit.stream` (SHA-256 of the JSON list
+  [name, *parts], first 8 bytes little-endian, into `numpy.random.default_rng`):
+
+  | stream | parts | draws |
+  | --- | --- | --- |
+  | `x138-p02c-order` | block | the block's shuffle of its light cells and heavy share |
+  | `x138-p02c-heavy` | none | the heavy grid allocation (3.2) |
+  | `x138-p02c-requeue` | block, window index | requeue positions and appended-window order |
+  | `x138-p02c-data` | cell key | grid data |
+  | `x138-p02c-sealed-data` | design key | sealed and bracket data |
+  | `x138-p02c-sentinel-data` | member | sentinel data, the same in every set |
+  | `x138-p02c-p09` | none | the p09 engine dump |
+  | `x138-p03c-starts` | member, task, candidate | fitting starts (section 2) |
+
 - **Sealed output (review 4 N7).**
   - Sealed fits print only a done line.
   - `sealed.jsonl` is opened only by the fit script under `--final`.
@@ -285,26 +371,31 @@ p02b can choose candidates, as section 2 does, but it cannot set coefficients:
 
 ### 3.2 Blocks
 
-- **Three randomized complete blocks.** Each block holds every light cell once, in an order shuffled
-  from a per-block seed committed before the run. Light cells are:
-  - grid cells;
-  - sealed designs;
-  - engine designs;
+- **Three randomized complete blocks.** Each block holds once each of the following, plus its
+  share of the heavy grid cells, in an order shuffled from `x138-p02c-order`:
+  - grid cells under 60 s (light cells);
   - thread triples;
-  - sealed thread checks.
-- **Heavy cells.**
-  - Heavy cells are forest fits estimated at 60 s or more. A committed manifest lists them,
-    estimated from p02b.
-  - **Heavy grid cells** are measured once. A seeded cost-balanced allocation puts one third of
-    them in each block.
-  - **Heavy sealed cells** are measured twice, in a seeded rotation over block pairs (1-2, 2-3 or
-    1-3), so each block carries about the same heavy load.
-- **Why heavy cells get fewer measurements.**
-  - Forest cells of 60 s or more have repeat max/min of 1.005-1.08 in p02b, with two outliers at
-    1.31 and 1.45. A third measurement adds little.
-  - Randomized allocation keeps block state balanced in expectation.
-  - The 20 h cap forces the choice.
-- **Medians.** Each cell's value is the median over its measurements.
+  - every cell that goes to `sealed.jsonl`, whatever its cost: sealed designs, v brackets, engine
+    designs and sealed thread checks.
+- **Every sealed-file cell is measured three times, once per block, whatever its cost (review 6
+  M2).** That includes the 10 forest sealed cells of 60 s or more (3.4). With two measurements
+  the median is their mean, and one burst of up to 1.2x moves it by about 45% of the log
+  tolerance; with three, a single burst does not move the median past the other two.
+- **Heavy grid cells.**
+  - Heavy cells are forest grid fits estimated at 60 s or more. `heavy.json` lists them with
+    their estimates: p02b medians, and for 90k rows the p02b 30k median times the measured
+    p02b 90k/30k ratio of the mixed family (2.0-3.3).
+  - The 43 heavy grid cells are measured once.
+  - **Allocation.** Sort them by estimated cost, largest first, ties by cell key. Take them in
+    consecutive triples; each triple goes one to each block, by a permutation drawn from
+    `x138-p02c-heavy`. A leftover cell goes to a block drawn from the same stream. Each block's
+    share is then shuffled into its order with its light cells.
+- **Why heavy grid cells get one measurement.** Forest cells of 60 s or more have repeat
+  max/min of 1.005-1.08 in p02b, with two outliers at 1.31 and 1.45; grid cells are pooled by a
+  fit of several parameters across 43 or more cells, so one burst moves the fit far less than it
+  moves a gate ratio. Three measurements would add about 6.4 h and breach 20 h. This is a declared
+  deviation, kept from rev 6.
+- **Medians.** Each cell's value is the median over its measurements from passing windows.
 
 ### 3.3 Cells
 
@@ -317,7 +408,10 @@ p02b can choose candidates, as section 2 does, but it cannot set coefficients:
   at 90k x 355 runs only the mixed family.
   - Forest regression's form is theory-shaped, it passed at 60-90k in p03b, and forest has the
     lowest noise.
-  - The other three cells would cost about 2.7 h, measured once.
+  - The hull LP below puts every sealed design inside forest regression's hull without them.
+  - The three dropped cells would cost about 1.8 h measured once (binary about 554 s, coded
+    about 1,605 s, continuous about 4,261 s, scaled from p02b 30k by the mixed 90k/30k ratio).
+    Rev 6's 2.7 h was high (review 6 m1).
 - **Prevalence 0.02 and 0.05** (classification), for the binary, coded and continuous families:
   - widths 12 and 106 at rows 2k, 10k and 30k;
   - width 355 at 10k rows;
@@ -325,9 +419,27 @@ p02b can choose candidates, as section 2 does, but it cannot set coefficients:
 - **`mid` family**, at 64 and 200 integer levels:
   - boosting: widths 12 and 106 at rows 1k, 10k and 30k;
   - forest and lasso, both tasks: 10k x 106.
-- **Lasso classification boundary.** Mixed and binary families at v in {1.5, 2, 3, 4, 6, 10}, two
-  cells per v per family, built by varying pi at widths 106 and 355.
-- **Lasso regression boundary.** kappa in {1.1, 1.25, 1.5, 2, 3} at widths 106 and 355.
+- **Lasso classification boundary (review 6 M4.1): 24 cells.** Two families: `binary` (all
+  columns binary) and `mixed` (85/0/0/21 at width 106, 285/0/0/70 at width 355, binary/coded/
+  mid/dense). Each v is reached by pi = v p / (0.8 n) at fixed rows:
+
+  | width | rows | v = 1.5 | 2 | 3 | 4 | 6 | 10 |
+  | --- | --- | --- | --- | --- | --- | --- | --- |
+  | 106 | 5,000 | pi 0.0398 | 0.0530 | 0.0795 | 0.1060 | 0.1590 | 0.2650 |
+  | 355 | 10,000 | pi 0.0666 | 0.0888 | 0.1331 | 0.1775 | 0.2663 | 0.4438 |
+
+  Each (width, v) cell runs in both families: 2 x 6 x 2 = 24.
+- **Lasso regression boundary (review 6 M4.2): 10 cells**, `mixed` family, rows =
+  round(kappa p / 0.8):
+
+  | width | kappa 1.1 | 1.25 | 1.5 | 2 | 3 |
+  | --- | --- | --- | --- | --- | --- |
+  | 106 | 146 | 166 | 199 | 265 | 398 |
+  | 355 | 488 | 555 | 666 | 888 | 1,331 |
+
+  Rows below 500 are intended. At width 106 they are the only way to reach kappa < 2, and two
+  widths separate LR2's e term from the p^2 terms. They are grid cells only; no sealed gate has
+  fewer than 500 rows.
 - **Thread triples.** k = 1, 2 and 4 run back-to-back in one queue slot.
   - All members: the p02b thread-arm cells (rows 1k, 5k and 30k; widths 12, 106 and 355; four
     families).
@@ -335,26 +447,37 @@ p02b can choose candidates, as section 2 does, but it cannot set coefficients:
     binary at prevalence 0.05.
 - **Not rerun:** the plain (unweighted) arm.
 
-**Sealed holdouts, all tasks that apply.**
+**Sealed holdouts, all tasks that apply.** Mid columns take the level count in the last column
+(review 6 M4.10); every count lies within the grid's 64-200.
 
-| rows | width (b/c/mid/dense) | prevalence | note |
-| --- | --- | --- | --- |
-| 500 | 250 (0/50/0/200) | - | regression only; kappa 1.6 (LR2 extension) |
-| 700 | 24 (8/8/0/8) | 0.30 | small |
-| 1,400 | 180 (60/30/10/80) | 0.40 | wide; v about 2.5 |
-| 2,500 | 60 (0/0/60/0) | 0.50 | mid only, 128 levels; witness (e) |
-| 3,500 | 60 (0/0/0/60) | 0.15 | dense only; witness (a) |
-| 3,500 | 250 (200/40/0/10) | 0.08 | dummy-heavy, rare; witness (b) |
-| 5,000 | 40 (10/10/10/10) | 0.025 | rare; witness (c) |
-| 7,000 | 40 (5/5/20/10) | 0.50 | mid-heavy |
-| 15,000 | 24 (20/4/0/0) | 0.03 | rare, narrow |
-| 15,000 | 180 (20/20/0/140) | 0.25 | |
-| 22,000 | 250 (100/100/10/40) | 0.50 | |
-| 45,000 | 60 (30/10/0/20) | 0.10 | |
-| 45,000 | 250 (0/50/0/200) | 0.35 | largest forest regression design |
-| 70,000 | 24 (0/12/0/12) | 0.20 | |
-| 70,000 | 180 (120/30/10/20) | 0.06 | |
+| rows | width (b/c/mid/dense) | prevalence | mid levels | note |
+| --- | --- | --- | --- | --- |
+| 500 | 250 (0/50/0/200) | - | - | regression only; kappa 1.6 (LR2 extension) |
+| 560 | 355 (0/71/0/284) | - | - | regression only; kappa 1.26; second extension gate; witness (h) (review 6 M3) |
+| 700 | 24 (8/8/0/8) | 0.30 | - | small |
+| 1,400 | 180 (60/30/10/80) | 0.40 | 200 | wide; v about 2.5 |
+| 2,500 | 60 (0/0/60/0) | 0.50 | 128 | mid only; witness (e) on boosting |
+| 3,500 | 60 (0/0/0/60) | 0.15 | - | dense only; witness (a) |
+| 3,500 | 250 (200/40/0/10) | 0.08 | - | dummy-heavy, rare; witness (b) |
+| 5,000 | 40 (10/10/10/10) | 0.025 | 64 | rare; witness (c) |
+| 7,000 | 40 (5/5/20/10) | 0.50 | 128 | mid-heavy |
+| 15,000 | 24 (20/4/0/0) | 0.03 | - | rare, narrow |
+| 15,000 | 180 (20/20/0/140) | 0.25 | - | |
+| 18,000 | 60 (0/0/60/0) | 0.50 | 64 | mid only; witness (e) on forest (review 6 M3) |
+| 22,000 | 250 (100/100/10/40) | 0.50 | 200 | |
+| 45,000 | 60 (30/10/0/20) | 0.10 | - | |
+| 45,000 | 250 (0/50/0/200) | 0.35 | - | largest forest regression design |
+| 70,000 | 24 (0/12/0/12) | 0.20 | - | |
+| 70,000 | 180 (120/30/10/20) | 0.06 | 100 | |
 
+- **Why 18,000 x 60.** Forest "mid as coded" has r of 0.50 (classification) and 0.47
+  (regression) at 2,500 x 60 under p02b R2 fits, so 2,500 x 60 does not count for forest. At
+  18,000 x 60 it is 0.36 and 0.40 (form A: 0.33 and 0.37), max(r, 1/r) 2.5-3.0. Larger rows
+  barely help (0.39 at 30k, 0.38 at 45k for regression), so 18,000 is chosen as the smallest
+  design that clears 2.25 for both tasks.
+- **Why 560 x 355.** LR2 without its kappa term has r 0.57 at 500 x 250 (kappa 1.6), which does
+  not count. At 560 x 355 (kappa 1.26) r is 0.29 (1/r 3.45). It also tests the extension at the
+  low end of its range, at the second grid width.
 - **Lasso classification v brackets.**
   - All on mixed 140 wide (110/0/0/30), with pi = v p / (0.8 n).
   - Only the pair matching the chosen v0 gates.
@@ -368,22 +491,32 @@ p02b can choose candidates, as section 2 does, but it cannot set coefficients:
   | 6,500 | 10 | v 12 | v 6.67 |
 
 - **Engine designs.**
-  - Rerun p09 with a new seed and dump six fresh designs: IPSI treatment first and last, IPSI
-    outcome last, rare-survival hazard and censoring, and ATE outcome.
+  - Rerun p09 with seed stream `x138-p02c-p09` and dump six fresh designs: IPSI treatment first
+    and last, IPSI outcome last, rare-survival hazard and censoring, and ATE outcome.
   - Add two designs not used before: a longitudinal censoring design and a binary-outcome ATE
     design at 20k rows.
-- **Generators** are as in p02b, with new seeds. `mixed` uses the harness layout plus dummies.
-  Mid columns are integer-valued.
-- **Hull check, run before the launch on the design list only** (no timings).
-  - For each (sealed design, pair), a linear program tests membership in the convex hull of that
-    pair's grid cells in (log n, w_b, w_c, w_m, w_d), plus pi for classification.
-  - If 70,000 x 180 is outside forest regression's hull, the 90k x 355 binary cell for forest
-    regression is restored (1,481 s estimated).
-  - Any other design outside its hull is listed in the frozen file as extrapolation. It still
-    gates.
+- **Generators** are as in p02b, with the seed streams of 3.1. `mixed` uses the harness layout
+  plus dummies. Mid columns are integer-valued.
+- **Hull check (review 6 m5), run now on the design list only (no timings).**
+  - **Coordinates.** Boosting, whose form prices mid and dense separately, uses (log n, w_b, w_c,
+    w_m, w_d). Forest and both lassos pool mid with dense, so they use (log n, w_b, w_c,
+    w_m + w_d). Classification adds min(pi, 1 - pi).
+  - **Method.** For each (sealed design, pair), a linear program tests membership in the convex
+    hull of that pair's planned grid cells (classification excludes no cell; prevalence-free
+    designs enter regression only).
+  - **Result (scratch LP, `/tmp/x138r61/hull.py`).** Outside their pair's hull:
+    - boosting classification: 5,000 x 40 at 0.025, 70,000 x 24 at 0.20, 70,000 x 180 at 0.06;
+    - forest classification: 70,000 x 24 at 0.20;
+    - lasso classification: 70,000 x 24 at 0.20.
+
+    Every regression pair holds every sealed design in its hull, 70,000 x 180 and both
+    mid-only designs included, so rev 6's restore clause is removed as moot. The v brackets
+    are inside lasso classification's hull.
+  - The launch script recomputes the list from `queue.json` and stops before the burn-in if it
+    differs. Engine designs are added by the same LP after the p09 dump, before launch.
+  - Designs outside a hull are listed in the frozen file as extrapolation. They still gate.
 - **Rows per column.** A sealed design with v < v0 is a sanity check for lasso classification,
-  not a gate (section 5). A design with kappa < 2 that falls outside the adopted range is a
-  refusal check.
+  not a gate (section 5). A design with kappa below the adopted range is a refusal check.
 
 **Sealed thread checks.**
 - **Boosting**, k = 2 and 4: 700 x 24, 3,500 x 60, 15,000 x 180, 45,000 x 60, and three engine
@@ -392,30 +525,42 @@ p02b can choose candidates, as section 2 does, but it cannot set coefficients:
 
 ### 3.4 Budget and trimming
 
-Budget, estimated from p02b per-cell times, including a worker restart per window and warm-up:
+Budget from p02b per-cell wall medians: a 0.5 s floor plus 0.05 s per fit; 90k cells scaled from
+30k by the measured p02b mixed-family 90k/30k ratio (2.0-3.3); sealed designs by the p03b form A
+predictions. Scratch: `/tmp/x138r61/budget.py`.
 
 | part | hours |
 | --- | --- |
-| burn-in | 1.0 |
-| light cells, 3 passes (about 930 fits per pass) | 7.3 |
-| thread triples, 3 passes | 1.9 |
-| heavy grid cells, once (43 fits) | 3.4 |
-| heavy sealed cells, twice (8 fits) | 1.6 |
-| sentinel sets (about 32) | 0.4 |
+| burn-in (60 min minimum; up to 3 h) | 1.0 |
+| light cells, 3 passes (about 968 fits per pass, 2.32 h each) | 7.0 |
+| forest sealed cells of 60 s or more, three times (10 cells, 30 fits) | 2.9 |
+| heavy grid cells, once (43 fits) | 3.2 |
+| thread triples, 3 passes (0.33 h each) | 1.0 |
+| sentinel sets (about 36, plus burn-in sets counted above) | 0.45 |
 | parent and worker overhead | 0.4 |
-| **planned total** | **about 16.0** |
+| requeue after about 2% false discards | 0.3 |
+| **planned total** | **about 16.3** |
 
-- **The single projection (review 4 N7).** It is taken at the end of block 1: elapsed time plus
+- Light cells per pass: core 1.06 h, 90k 0.36, prevalence 0.40, `mid` 0.05, boundary 0.16,
+  sealed designs and brackets 0.23, engine 0.03, thread checks 0.03.
+- The ten sealed forest cells of 60 s or more (p03b form A predictions): regression 15,000 x 180
+  (252 s), 18,000 x 60 (130), 22,000 x 250 (268), 45,000 x 60 (188), 45,000 x 250 (1,502),
+  70,000 x 24 (202) and 70,000 x 180 (632); classification 45,000 x 250 (165), 70,000 x 24 (60)
+  and 70,000 x 180 (87). Together 0.97 h per pass.
+- With a 3 h burn-in the plan is about 18.3 h. p02b core times come from D2's slow state; at
+  review 6's reference-session bias of about 1.25 the plan is about 15.5 h.
+- **The single projection (review 4 N7).** It is taken at the end of block 1: run-clock time plus
   block 1's wall time scaled by (planned estimate of the remaining fits) / (planned estimate of
   block 1's fits). It is printed as one number and uses no per-fit sealed time.
-- **Trimming.** If the projection exceeds 18 h, which leaves 2 h for discards and a restart, trim
-  heavy grid cells in this order and recompute after each item:
-  1. forest regression 90k x 106, binary and coded;
-  2. forest classification 90k x 355, binary and coded;
-  3. forest regression 90k x 12, binary and coded.
+- **Trimming (review 6 m1).** If the projection exceeds 18 h, which leaves 2 h for discards and a
+  restart, trim heavy grid cells in this order and recompute after each item:
+  1. forest regression 90k x 106, binary and coded (about 170 s and 495 s);
+  2. forest classification 90k x 355, coded (about 124 s). Its binary cell (about 57 s) is light
+     and stays.
 
-  If the projection still exceeds 20 h, stop.
-- **Never trimmed:** sealed designs, light cells and thread triples.
+  Together they save about 0.22 h. Rev 6's item 3 (forest regression 90k x 12) is dropped: its
+  cells are light. If the projection still exceeds 18 h, stop.
+- **Never trimmed:** sealed-file cells, light cells and thread triples.
 - **After a trim** the hull check is rerun. Designs that fall outside are listed as extrapolation
   and still gate.
 
@@ -497,30 +642,53 @@ Budget, estimated from p02b per-cell times, including a worker restart per windo
      is evidence. Measured above the ceiling is reported as a ceiling failure and removes the
      bound.
    - lasso regression with kappa below the adopted range: a unit test checks the refusal.
-4. **Witnesses (review 4 N4, restored).** Shared rules:
+4. **Witnesses (review 4 N4, restored; outcomes named per review 6 m2).** Shared rules:
    - Each mutant is the frozen model with one component changed.
    - The script computes r = mutant / model per sealed design and writes it to the frozen file
      before `--final`.
-   - A design counts for a witness only where max(r, 1/r) ≥ 2.25 and the main model passed.
-   - A witness with no such design is "cannot fail here", recorded before unsealing.
-   - A witness fails as required if the mutant is outside 1.5x on at least one counting design.
-   - A witness that passes withdraws the component's claim in the docs and the statement. The
-     shipped model is never edited.
+   - **Counting design**, known before unsealing: a design whose r has max(r, 1/r) ≥ 2.25.
+   - **"Cannot fail here"**, known before unsealing: no design counts. It is recorded in the
+     frozen file.
+   - **After unsealing**, a witness **fails as required** if the mutant is outside 1.5x on at
+     least one counting design where the main model passed the gate.
+   - **"Uninformative"**, known after unsealing: the main model failed the gate on every counting
+     design.
+   - **Arithmetic (review 6 section 3).** Where the model passed, its ratio q lies in
+     [1/1.5, 1.5], and the mutant's ratio is r q. With max(r, 1/r) ≥ 2.25 that is at or beyond
+     1.5x, and the edge counts as outside. So a counting design where the model passed always
+     makes the witness fail as required, and the only other outcomes are the two named ones.
+   - **A witness that cannot fail here or is uninformative withdraws the component's claim** in
+     the docs and the statement. The shipped model is never edited.
+   - **Pre-run margins** below are r from scratch fits of the candidate forms on p02b records
+     (`/tmp/x138r61/witness.py`, `prev.py`, `thr.py`, `h.py`); the frozen model's r replaces them.
+     Where two numbers are given they are classification / regression, except in (c), which is
+     classification only and gives the two designs.
 
-   | witness | mutation | pairs | target design | pre-run margin (p02b candidates) |
-   | --- | --- | --- | --- | --- |
-   | (a) | a_dense = 0 | boosting | 3,500 x 60 dense | r about 0.18 |
-   | (b) | swap dense and binary counts | boosting, forest | 3,500 x 250 | boosting r about 5; forest from continuous/binary 3.5-9.9x. Lasso: cannot fail here (no class terms) |
-   | (c) | drop P1 (if chosen) | forest and boosting classification | 5,000 x 40 at 0.025, 15,000 x 24 at 0.03 | r ≤ 1.24 expected: likely cannot fail here |
-   | (d) | v0 = 0 (LC1 below v0) | lasso classification | below-v0 bracket for the chosen v0 | no r (the model refuses); see below |
-   | (e) | mid priced as dense; as coded (H4 only) | boosting; forest | 2,500 x 60 mid only; also 7,000 x 40 | as dense r about 7; others from the frozen model |
-   | (f) | D_k = 0 | boosting threads | 700 x 24 at k = 4 | r about 0.2 |
-   | (g) | o_k = 0 | lasso regression threads | 700 x 24 at k = 4 | r about 0.1 |
-   | (h) | kappa term removed (LR1) | lasso regression, if the extension is adopted | 500 x 250 | from the frozen model; otherwise cannot fail here |
+   | witness | mutation | pairs | design | pre-run r (p02b candidates) | counts? |
+   | --- | --- | --- | --- | --- | --- |
+   | (a) | a_dense = 0 | boosting | 3,500 x 60 dense | 0.26 / 0.27 (H3) | yes (1/r 3.8, 3.7) |
+   | (b) | swap dense and binary counts | boosting | 3,500 x 250 | 5.16 / 5.22 | yes |
+   | (b) | same | forest | 3,500 x 250 | 3.43 / 3.84 (R2, beta 0.56 / 0.97) | yes |
+   | (b) | same | both lassos | - | 1 (no class terms) | cannot fail here |
+   | (c) | drop P1 (if chosen) | boosting classification | 5,000 x 40 at 0.025; 15,000 x 24 at 0.03 | 1.20 (5,000 x 40) / 1.18 (15,000 x 24) at the median candidate h of 0.078; at most 1.49 / 1.44 | no: cannot fail here unless the frozen h ≥ 0.348 (5,000 x 40) or ≥ 0.377 (15,000 x 24) |
+   | (c) | same | forest classification | same | 1.17 / 1.15 (same designs) at the median candidate h of 0.066; at most 1.95 / 1.85 | as above |
+   | (d) | v0 = 0 (LC1 below v0) | lasso classification | below-v0 bracket for the chosen v0 | none (the model refuses) | refusal witness, below |
+   | (e) | mid priced as dense | boosting | 2,500 x 60 mid only; 18,000 x 60 mid only; 7,000 x 40 | 7.09 / 7.65; 4.56 / 4.97; 2.01 / 2.07 | yes, yes, no |
+   | (e) | mid priced as coded | boosting (H4 only) | same | 1.00 (p02b has no mid cells, so H4's mid terms are unidentified there) | from the frozen H4 fit on p02c `mid` cells |
+   | (e) | mid priced as coded | forest | 2,500 x 60; 18,000 x 60; 7,000 x 40 | 0.50 / 0.47; 0.36 / 0.40 (form A 0.33 / 0.37); 0.65 / 0.65 | no, yes (2.8 / 2.5), no |
+   | (f) | D_k = 0 | boosting threads | 700 x 24 at k = 4 | 0.14-0.20 (threads-vm s1/s4 at 1k x 12) | yes |
+   | (g) | o_k = 0 | lasso regression threads | 700 x 24 at k = 4 | 0.03-0.13 | yes |
+   | (h) | kappa term removed (LR1) | lasso regression, if the extension is adopted | 560 x 355 (kappa 1.26); 500 x 250 (kappa 1.6) | 0.29; 0.57 (LR2) | yes (1/r 3.45), no |
 
+   - **Thin margins, declared.** Forest regression's (e) margin at 18,000 x 60 is 2.5 against the
+     2.25 bar, and LR2's e term is identified in p02b only by the 500 x 355 cells (kappa 1.13);
+     p02c's kappa boundary cells (3.3) identify it at two widths. If the frozen r falls below
+     the bar, the witness is "cannot fail here" and the claim is withdrawn; no design is added
+     after the freeze.
    - **(d) is a refusal witness.** The model returns no point below v0, so N4's r is undefined.
      If LC1 fits the below-v0 bracket within 1.5x, the claim that cost is unpredictable below v0
-     is withdrawn from the docs. The refusal stays, because v0 is never lowered.
+     is withdrawn from the docs, and the refusal text says "outside the validated domain", not
+     "unpredictable". The refusal stays, because v0 is never lowered.
 5. **Unit tests** in `tests/unit`:
    - the four-count shape and the `max_bins` tie;
    - the 1,024-value prefix;
@@ -561,8 +729,17 @@ Budget, estimated from p02b per-cell times, including a worker restart per windo
   inside this row.
 - **Lasso classification's ceiling** can be 50x the regular price. That is what the solver can do
   (D3), but the warning will look alarming.
-- **Long-lived workers.** A worker lives up to 30 minutes, so heap state carries between fits
+- **Long-lived workers.** A worker lives for one window, about 30 minutes and under an hour even
+  when a heavy fit starts just before the 30-minute mark, so heap state carries between fits
   inside a window. The warm-up and restarts bound this, and the sentinels would show it as drift.
+- **A long burn-in can trip the projection stop.** At p02b speeds a 3 h burn-in puts the plan at
+  about 18.3 h, and trimming saves only 0.22 h, so the 18 h projection stop would end the run. A
+  burn-in that long means the machine is in D2's slow state; p02b's times are themselves from
+  that state, so a settled machine should run faster (about 15.5 h at review 6's 1.25 bias). The
+  stop is not loosened: a run without 2 h of slack would risk the 20 h hard stop.
+- **Thin witness margins.** Forest regression's (e) at 18,000 x 60 (2.5) and (h) on one p02b
+  kappa point may fall below 2.25 in the frozen model. The outcome is then "cannot fail here" and
+  a withdrawn claim, declared before unsealing.
 
 ## Response to review 5
 
@@ -580,3 +757,26 @@ Budget, estimated from p02b per-cell times, including a worker restart per windo
 | m2 | Deviation: one parent, plus a worker restarted every window and warmed up once per member, instead of a fresh child per fit. A fresh child costs 1.6-2.9 s of imports per fit (about 2 h over the run) and still times a cold first fit; the warm-up fixes the cold start for every cell. Restarts bound carry-over to 30 minutes, and the sentinels would show it. Wording fixed to "one parent process". | 3.1 |
 | m3 | Adopted: D2 reworded, and the environment-variable versus `thread_limit` confound named. | 1 |
 | Q3 | Adopted all four conditions: the gate statement in the plan, PR and docstring; the rev 5 failure on record; a non-gating replication with the 3.0 rule; the `SPREAD` docstring corrected; `SPREAD` and the tolerances never widened. | header, 3.6, 5.7 |
+
+## Response to review 6
+
+| finding | change made | section |
+| --- | --- | --- |
+| R6-M1 | Adopted: the burn-in runs at least 60 minutes and ends when, for every member, the last 20 minutes' median is within 1.05x of the previous 20 minutes' (about 2.5 sd of that difference); the reference is the median of the last 40 minutes; a 3 h cap stops the run. The restart uses the same settling rule before comparing with the original reference. Deviation: the restart settles for at least 40 minutes (two 20-minute halves), not 60, capped at 1 h, because it keeps the original reference rather than setting a new one. Budget: 1 h planned, up to 3 h. | 3.1, 3.4 |
+| R6-M2 | Adopted: every sealed-file cell is measured once per block, three times, whatever its cost; the block-pair rotation is removed. The heavy sealed set is now 10 cells (the two new designs add 18,000 x 60 regression), 30 fits, 2.9 h. Heavy grid cells stay at one measurement (declared deviation, unchanged). | 3.2, 3.4 |
+| R6-M3 | Adopted: sealed 18,000 x 60 mid-only (64 levels, prevalence 0.5, both tasks) and 560 x 355 regression (0/71/0/284, kappa 1.26), the latter also a second extension gate. Every margin is filled from scratch fits on p02b: forest (e) at 18,000 x 60 is r 0.36 / 0.40, (h) at 560 x 355 is r 0.29. Both clear 2.25; 2,500 x 60 (forest) and 500 x 250 (h) stay but do not count. 18,000 rows was chosen on merit: the forest r barely falls beyond it (0.39 at 30k, 0.38 at 45k). | 3.3, 5.4, 2 |
+| R6-M4.1 | Adopted: 24 tuples listed: binary and mixed (85/0/0/21, 285/0/0/70), width 106 at 5,000 rows and width 355 at 10,000 rows, pi = v p / (0.8 n) for v in {1.5, 2, 3, 4, 6, 10}. | 3.3 |
+| R6-M4.2 | Adopted: 10 tuples, mixed family, rows = round(kappa p / 0.8): 146-398 at width 106, 488-1,331 at width 355. Rows below 500 are intended (grid only). | 3.3 |
+| R6-M4.3 | Adopted: a set runs after the first fit that ends 30 minutes or more after the previous set ends, and after each block's last fit; windows never span blocks; other-process CPU from `/proc/stat` by the parent. | 3.1 |
+| R6-M4.4 | Adopted: requeue positions from `x138-p02c-requeue` (block, window) among the block's unrun fits; with none left, an appended window closed by a set; requeued until in a passing window. | 3.1 |
+| R6-M4.5 | Adopted: the crash window is discarded (status `crash`) and its fits requeued; the 20 h clock is parent-running time from the burn-in start, restart settling included, downtime excluded. Deviation: crash windows do not count toward the 25% stop, since they say nothing about machine state; a third restart stops the run instead. | 3.1 |
+| R6-M4.6 | Adopted: the 25% stop is evaluated at each window close from the 8th on, over all closed windows. | 3.1 |
+| R6-M4.7 | Adopted, with the moment start defined rather than dropped: each term's log-coefficient starts at the median over grid cells of log(s / (K x_j)), exponents at bound midpoints; start 1 is that point and starts 2-20 are uniform within 3 decades of it, clipped to the bounds. A log-linear least-squares start was not used because the forms are not log-linear in their terms. | 2 |
+| R6-M4.8 | Adopted with one change: `grid.jsonl` holds grid cells and thread triples; `sealed.jsonl` holds sealed designs, v brackets, engine designs and sealed thread checks; sentinels go to their own `sentinels.jsonl` instead of `grid.jsonl`, so no fit can read them by mistake. | 3.1 |
+| R6-M4.9 | Adopted: eight named streams (order, heavy, requeue, data, sealed data, sentinel data, p09 dump, starts), all through `p03b_fit.stream`. | 3.1 |
+| R6-M4.10 | Adopted: mid levels 200 (1,400 x 180), 128 (2,500 x 60), 64 (5,000 x 40), 128 (7,000 x 40), 64 (18,000 x 60), 200 (22,000 x 250), 100 (70,000 x 180), all within the grid's 64-200. | 3.3 |
+| R6-m1 | Adopted: stop if the projection after trimming exceeds 18 h; rev 6's item 3 dropped (light); item 2 now trims only the coded cell, because the binary one (about 57 s) is light. Rechecked: the three dropped 90k x 355 forest regression cells cost about 1.8 h, not 2.7 h; the restore estimate (554 s, not 1,481 s) is moot because the restore clause is removed (m5). | 3.3, 3.4 |
+| R6-m2 | Adopted: "cannot fail here" by r alone before unsealing; "uninformative" when the model failed on every counting design; both withdraw the claim; the edge-at-1.5x arithmetic stated. | 5.4 |
+| R6-m3 | Adopted: the v0 rule and the kappa extension use cell medians, as the gate does. | 2 |
+| R6-m4 | Adopted: c_max is the maximum of s / (p E) over grid fits with at least 5,000 epochs (overhead included, conservative); u_max is the maximum of s / (n p) over grid fits with at most 200 epochs. | 2 |
+| R6-m5 | Adopted: the LP was run now in pooled coordinates for forest and lasso (separate mid and dense for boosting). Outside: boosting classification 5,000 x 40, 70,000 x 24 and 70,000 x 180; forest and lasso classification 70,000 x 24. No regression design is outside; the restore clause is removed. The launch script must reproduce the list. | 3.3 |
