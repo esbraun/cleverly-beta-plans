@@ -389,3 +389,31 @@ restarts from pushed checkpoints).
    `tests/canonical/asymmetric-audit-screen.csv` with the `CURRENT` change.
 5. **Evidence pages and checks.** Regenerate the method-evidence pages with
    `$PY -m tests.studies.evidence.document`, then run the fast suite's verdict tests.
+
+## Local rows on Windows: the map-release wrapper (2026-12-11)
+
+L-A2 failed at its last step (`write_spooled_rows`, `PermissionError` WinError 32 on
+`.columns-*/11.arrow`): at RUN a column file stays memory-mapped when its scratch folder closes.
+Main fixed it in cleverly-tmle 9391a58e (#1087), result-neutral, but a commit on RUN would change
+the resume key and refuse every checkpoint. So every local row runs its driver through
+`rows/X151/fixes/regen/windows_map_release.py` (this branch), which applies main's fix in memory
+from outside the tree. It writes the same bytes (checked on a spooled frame: identical parquet
+sha256), so `RUN`, the clean tree and the key are unchanged.
+
+- **L-A2 rerun.** Keep the worktree, venv and run scratch (`d4b3bda2e8f5`, 24,000 checkpointed
+  groups). Confirm `git rev-parse HEAD` is RUN and `git status --porcelain` prints nothing
+  (restore `tests/canonical/adaptive_iptw_pairing` with `git checkout --` and `git clean -fd` if
+  the failed run left files). With an **empty new** output folder, same thread variables, Docker
+  running:
+
+  ```bash
+  $PY -u $PLANS/rows/X151/fixes/regen/windows_map_release.py tests.canonical.adaptive_iptw_pairing.regenerate --output $O2 --jobs $J
+  ```
+
+  It must reuse the checkpointed fits (minutes, not hours). If it starts fitting from scratch,
+  stop and report.
+- **L-D1 to L-D4 and L-A1.** Use the same form from the start: replace
+  `$PY -u -m tests.canonical.$DIR.regenerate` with
+  `$PY -u $PLANS/rows/X151/fixes/regen/windows_map_release.py tests.canonical.$DIR.regenerate`,
+  every other argument unchanged.
+- In each report, say the row used the wrapper. Finish, failure and cleanup rules as above.

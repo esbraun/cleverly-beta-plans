@@ -156,3 +156,8 @@ One dated entry per step, newest last.
 - 2026-12-11 04:25Z: S1R2 received: tmle3_stratified rc 0 at ded3efe5 (12 min), collected onto
   tmle rnoq4v (a585fcbc). Full regen replaces the record's earlier band-rerun `composite`
   manifest, as expected. All of S1's 20 rows are now collected.
+- 2026-12-11 05:00Z: L-A2 (local) failed at its last step on the Windows map-release defect
+  (WinError 32; fixed on main 9391a58e, not in RUN). Wrapper `fixes/regen/windows_map_release.py`
+  applies main's fix in memory, tree and key unchanged, same bytes (checked). runner-brief.md
+  section "Local rows on Windows": L-A2 reruns from its checkpoints; L-D1..D4, L-A1 use it from
+  the start.
