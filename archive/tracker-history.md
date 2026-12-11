@@ -460,6 +460,12 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### X167 (closed 2026-12-11)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 148 | X167 Deep LTMLE and the torch layer (adversarial audit, wave 5) | in progress 2026-12-10, thread "Deliver audit row X167"; scope `rows/X167/scope.md` | none | probes C2-C6, then findings and coverage |
+
 ### X174 (closed 2026-12-11)
 
 | order | row | status | owner | next step |

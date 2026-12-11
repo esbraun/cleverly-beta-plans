@@ -1,7 +1,7 @@
 # Audit evidence from X167 (Deep LTMLE) for X137
 
 Row X167 of the 2026-12-06 library audit, scale cells (plan section 4) on the audit harness.
-Route `rows/X167/probes/deep_route.py:build`: `LTMLE({"always": 1, "never": 0},
+Route X167's `probes/deep_route.py:build` (archived with X167, `archive/INDEX.md`): `LTMLE({"always": 1, "never": 0},
 joint_learner=TDTransformer(...)).fit(frame, ...)` (the study API refuses `joint_learner=`), every
 other setting at its default (10 folds; 5 nodes, 100 baseline covariates plus 10 time-varying per
 node, binary end-of-study outcome, censoring, moderate overlap, categoricals one-hot unless
@@ -9,7 +9,7 @@ stated). cleverly-tmle `4b50873d`, 4 cloud cores, `n_jobs=1`, one cold fit per c
 `d_model=8, n_heads=2, n_layers=1, d_ff=16, max_epochs=1` (memory and overhead only); "default" is
 `TDTransformer()`. The harness counts the network's training as overhead (it is not a fold
 learner). "Designs" is the widest history design, 8 x n x 411 bytes. Records in
-`rows/X167/scale/`.
+X167's `scale/` folder (archived).
 
 | cell | n | p | network | wall s | peak GB | above data GB | designs |
 | --- | --- | --- | --- | --- | --- | --- | --- |

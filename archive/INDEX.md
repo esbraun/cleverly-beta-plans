@@ -10,6 +10,7 @@ cleverly-tmle PR merged (UTC).
 
 | completed | row | title | cleverly-tmle PRs | files at |
 | --- | --- | --- | --- | --- |
+| 2026-12-11 | X167 | Deep LTMLE and the torch layer (adversarial audit, wave 5) | #1141, #1145 | a1ec91c |
 | 2026-12-11 | X174 | Refutation: longitudinal and survival structural tests (adversarial audit, wave 5) | #1136 | 4aa05d4 |
 | 2026-12-11 | Fix-21 | Continuous-time hazards fitted on the window the targets read (bug from X131 Part C P0: censoring fit read the administrative end of follow-up) | #1082, #1125, #1132 | dd96ef1 |
 | 2026-12-10 | X160 | Targeting curves, external scores and exposure ranking (adversarial audit, wave 3) | #1114, #1123, #1127, #1131 | 6e16818 |
