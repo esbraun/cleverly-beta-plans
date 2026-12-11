@@ -17,7 +17,7 @@
    "openblas 0.3.31.dev",
    "openblas 0.3.34.237.2"
   ],
-  "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz"
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz"
  },
  "run_key": {
   "declaration": "06d8ff0b89ead371a91f29d98348adb47e3f959cce4c7360bf85e08ed795e7cf",
