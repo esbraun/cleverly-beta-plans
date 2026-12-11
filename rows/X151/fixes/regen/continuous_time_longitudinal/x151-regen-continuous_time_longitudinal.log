@@ -35,3 +35,8 @@ shard 2/3: 2134 keys into /tmp/claude-0/x151-regen-continuous_time_longitudinal-
   warnings.warn(
 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/externals/loky/backend/resource_tracker.py:444: UserWarning: resource_tracker: There appear to be 3 leaked folder objects to clean up at shutdown: {'/dev/shm/joblib_memmapping_folder_2322_a5aef0337f3c4b1da118d49ce10284fa_b7aa7847d16e40f9a2ca47abaffe30eb': 1, '/dev/shm/joblib_memmapping_folder_2322_906d700f398b4e6eb0978bb6ef039f9a_4ab99646dc5c414d8ef17d1cd3b0d4e7': 1, '/dev/shm/joblib_memmapping_folder_2322_a5aef0337f3c4b1da118d49ce10284fa_7cbba2e9fc144ea2950c8511dc461a1e': 1}
   warnings.warn(
+shard 1/3: 2134 keys into /tmp/claude-0/x151-regen-continuous_time_longitudinal-out-1
+cleverly-continuous-time-longitudinal/primary: reusing 2134 checkpointed replicates
+shard 1/3 wrote /tmp/claude-0/x151-regen-continuous_time_longitudinal-out-1; complete: True
+shard 2/3: 2134 keys into /tmp/claude-0/x151-regen-continuous_time_longitudinal-out-2
+cleverly-continuous-time-longitudinal/primary: reusing 184 checkpointed replicates
