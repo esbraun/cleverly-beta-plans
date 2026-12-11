@@ -66,16 +66,16 @@ All local cells: one core, OMP 1, cold fits, 15 GB machine, route `probes/scale/
 
 | item | verdict |
 | --- | --- |
-| default usability, R0 | **X170-F3** (blocker on the overhead line). One-core fits take 212 s at 10k and 1,537 s at 30k. On the profiled split, nuisance is linear and the walk about quadratic. R0 is projected at about 4.2 h, almost all walk. Runner C records the measured R0 and n ladder. |
+| default usability, R0 | **X170-F3** (blocker on the overhead line). One-core fits take 212 s at 10k and 1,537 s at 30k. On the profiled split, nuisance is linear and the walk about quadratic. R0 is projected at about 4.2 h, almost all walk. Runner C: 153 s at 10k and 744 s at 30k (cloud), and R0 was killed at 3 h inside its first fit with 0.1 s learner time per fit at the smaller n. Blocker confirmed. |
 | R1 (runner A) and threads (runner B) | not run for 0.2.11, to save usage (release-only work rule). Neither can change F3: the overhead stays past max(30 min, 5 x R1 learner time) for any plausible Cox learner time, and threads do not change the walk's n x M work. Run both with the F3 fix's re-measure. |
 | `planned_fits` against the work | **X170-F3**. Its count is right: 40 fits and 690 candidate fits at n 2,000, exact; 456 fits at n 300 with `n_folds=500`, the folds actually used (the silent cut is X170-F2). It states no grid size, walk or variance cost. |
 | peak memory, explicit budget | pass: `max_memory_bytes=1e9` peaks at 1.1 GB in the same wall at 10k (211 s) and 30k (1,528 s against the default's 1,537 s). R0 under an explicit budget comes with the F3 re-measure. |
-| peak memory, default budget; design copies; 1M extrapolation | **X170-F4** (major, provisional). The peak is 4.5 GB at 10k and 9.4 GB at 30k, about 380 design copies. It is capped at about 0.65 x free RAM, so at 1M the machine sets it: no OOM thanks to the cap, but it fills two thirds of any machine. Runner C's R0 peak decides major against blocker. |
+| peak memory, default budget; design copies; 1M extrapolation | **X170-F4** (major, settled by runner C: R0 peak 8.9 GB, below the 12 GB blocker line, no OOM). The peak is 4.5 GB at 10k and 9.4 GB at 30k, about 380 design copies. It is capped at about 0.65 x free RAM, so at 1M the machine sets it: no OOM thanks to the cap, but it fills two thirds of any machine. Runner C: 4.0 GB at 10k, 8.8 GB at 30k, 8.9 GB at R0 on a 16.9 GB machine. |
 | growth in p | pass. At 10k, p 20, 100 and 300 take 126, 212 and 464 s, an exponent of about 0.5, below the 1.3 line. The peak is flat in p (4.3 to 4.5 GB). The 100k p group would exceed its 3 h budget on the n cost alone. |
 | `variance="influence_curve"` as the cheaper option | **X170-F3**: 168 s against 212 s at 10k (21% less). It walks the same grid and reads experimental, so it is not a cheaper supported option. |
 | bootstrap memory at scale | n/a for 0.2.11: the bootstrap is checked at small n (p04). It repeats F3's walk per replicate, so it is re-measured with the fix. |
 
-Runner brief: [brief-scale.md](brief-scale.md). Runner C (R0 and n) started 12-10 21:03Z. A and B were skipped for the release.
+Runner brief: [brief-scale.md](brief-scale.md). Runner C (R0 and n) ran 12-10 21:03Z to 12-11; cells registered in `scale/ladder-C/`. A and B were skipped for the release; they run with the F3 re-measure.
 
 ## C7 API consistency
 
