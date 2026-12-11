@@ -199,3 +199,6 @@ One dated entry per step, newest last.
   stale against F5, fix with the implementation review.
 - 15:35Z C3 collected: `refuter_calibration_point` rc=0, all 27 property rows pass (tmle 9156eeb079,
   cherry-pick of c891525964). C3's replicate_weight_tmle shard s1 (at 9029c60e) is superseded by rerun-5.
+- 16:45Z L-D1R collected: `drtmle_mar_multi_arm` rc=0 at daf64b25, 22 property rows, all
+  performance and equivalence rows pass (tmle 46be711f33, cherry-pick of 8a322d69). Eric chose
+  "Df cap and label only" for the replicate fix 15:34Z.
