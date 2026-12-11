@@ -1,0 +1,16 @@
+chunk 220760 done
+                                                      R  coverage      bias        sd   mean_se  se_ratio
+estimand                           est   bounds                                                          
+ate_regimen[always vs never @ t=5] LTMLE default    800   0.92500  0.002403  0.024004  0.022278  0.928104
+                                         unbounded  800   0.94875  0.002278  0.025439  0.025581  1.005597
+                                   SDR   default    800   0.92375  0.002409  0.023969  0.022267  0.928975
+                                         unbounded  800   0.95500  0.002291  0.025455  0.025587  1.005176
+ey_regimen[always @ t=5]           LTMLE default    800   0.94625  0.000646  0.011121  0.011291  1.015292
+                                         unbounded  800   0.94625  0.000625  0.011222  0.011392  1.015166
+                                   SDR   default    800   0.94625  0.000652  0.011126  0.011289  1.014670
+                                         unbounded  800   0.94625  0.000629  0.011228  0.011390  1.014411
+ey_regimen[never @ t=5]            LTMLE default    800   0.92625 -0.001756  0.021018  0.019210  0.913995
+                                         unbounded  800   0.95250 -0.001653  0.022533  0.022894  1.016002
+                                   SDR   default    800   0.92625 -0.001757  0.020981  0.019198  0.915048
+                                         unbounded  800   0.95375 -0.001662  0.022544  0.022901  1.015864
+followers 742.44375 share below 0.01 0.05730318007958881 max weight median 362.5334810995298
