@@ -1,0 +1,112 @@
+('hist_gradient_boosting', 'classification') A: 11/11 starts converged; in-sample RMSE 0.222; LOCO RMSE 0.251 (0 refits unconverged); cond 1.85e+02; at bound []
+('hist_gradient_boosting', 'classification') E: 9/11 starts converged; in-sample RMSE 0.291; LOCO RMSE 0.322 (0 refits unconverged); cond 3.20e+02; at bound ['ab']
+('hist_gradient_boosting', 'classification') L: 11/11 starts converged; in-sample RMSE 0.283; LOCO RMSE 0.315 (0 refits unconverged); cond 1.09e+03; at bound []
+('hist_gradient_boosting', 'classification'): chosen A on 88 cells
+('hist_gradient_boosting', 'classification'): prevalence LOCO RMSE without p1 0.238, with p1 0.239 (p1 0.012); p1 does not enter
+('hist_gradient_boosting', 'classification') cpu k=2: 27 cells, RMSE 0.128, converged True
+('hist_gradient_boosting', 'classification') wall k=2: 27 cells, RMSE 0.136, converged True
+('hist_gradient_boosting', 'classification') cpu k=4: 27 cells, RMSE 0.105, converged True
+('hist_gradient_boosting', 'classification') wall k=4: 27 cells, RMSE 0.101, converged True
+('hist_gradient_boosting', 'regression') A: 11/11 starts converged; in-sample RMSE 0.172; LOCO RMSE 0.195 (0 refits unconverged); cond 2.17e+02; at bound []
+('hist_gradient_boosting', 'regression') E: 10/11 starts converged; in-sample RMSE 0.245; LOCO RMSE 0.277 (0 refits unconverged); cond 1.41e+03; at bound []
+('hist_gradient_boosting', 'regression') L: 11/11 starts converged; in-sample RMSE 0.280; LOCO RMSE 0.311 (0 refits unconverged); cond 1.09e+03; at bound []
+('hist_gradient_boosting', 'regression'): chosen A on 88 cells
+('hist_gradient_boosting', 'regression') cpu k=2: 27 cells, RMSE 0.113, converged True
+('hist_gradient_boosting', 'regression') wall k=2: 27 cells, RMSE 0.101, converged True
+('hist_gradient_boosting', 'regression') cpu k=4: 27 cells, RMSE 0.079, converged True
+('hist_gradient_boosting', 'regression') wall k=4: 27 cells, RMSE 0.068, converged True
+('lasso', 'classification') A: 11/11 starts converged; in-sample RMSE 0.733; LOCO RMSE 0.840 (0 refits unconverged); cond 8.80e+01; at bound ['beta']
+('lasso', 'classification') E: 11/11 starts converged; in-sample RMSE 0.846; LOCO RMSE 0.929 (0 refits unconverged); cond 2.27e+02; at bound ['ab']
+('lasso', 'classification') L: 11/11 starts converged; in-sample RMSE 0.846; LOCO RMSE 0.929 (0 refits unconverged); cond 2.31e+02; at bound ['ab']
+('lasso', 'classification'): chosen A on 88 cells
+('lasso', 'classification'): prevalence LOCO RMSE without p1 0.943, with p1 0.870 (p1 -0.357); p1 does not enter
+('lasso', 'classification') k=2: composition check continuous/mixed at 5k: CPU 0.935, wall 0.941 -> PASS
+('lasso', 'classification') k=4: composition check continuous/mixed at 5k: CPU 1.012, wall 1.022 -> PASS
+('lasso', 'regression') A: 11/11 starts converged; in-sample RMSE 0.416; LOCO RMSE 0.554 (0 refits unconverged); cond 1.25e+02; at bound ['beta']
+('lasso', 'regression') E: 11/11 starts converged; in-sample RMSE 0.525; LOCO RMSE 0.587 (0 refits unconverged); cond 1.44e+03; at bound ['a']
+('lasso', 'regression') L: 11/11 starts converged; in-sample RMSE 0.528; LOCO RMSE 0.603 (0 refits unconverged); cond 1.09e+03; at bound []
+('lasso', 'regression'): chosen A on 88 cells
+('lasso', 'regression') k=2: composition check continuous/mixed at 5k: CPU 1.208, wall 1.221 -> PASS
+('lasso', 'regression') k=4: composition check continuous/mixed at 5k: CPU 1.402, wall 1.370 -> FAIL
+('random_forest', 'classification') A: 11/11 starts converged; in-sample RMSE 0.133; LOCO RMSE 0.147 (0 refits unconverged); cond 3.63e+02; at bound []
+('random_forest', 'classification') E: 10/11 starts converged; in-sample RMSE 0.292; LOCO RMSE 0.315 (0 refits unconverged); cond 3.51e+03; at bound ['b']
+('random_forest', 'classification') L: 11/11 starts converged; in-sample RMSE 0.244; LOCO RMSE 0.267 (0 refits unconverged); cond 9.11e+02; at bound ['b']
+('random_forest', 'classification'): chosen A on 88 cells
+('random_forest', 'classification'): prevalence LOCO RMSE without p1 0.152, with p1 0.143 (p1 0.047); p1 does not enter
+('random_forest', 'classification') k=2: composition check continuous/mixed at 5k: CPU 0.959, wall 0.905 -> PASS
+('random_forest', 'classification') k=4: composition check continuous/mixed at 5k: CPU 0.875, wall 0.682 -> FAIL
+('random_forest', 'regression') A: 11/11 starts converged; in-sample RMSE 0.095; LOCO RMSE 0.106 (0 refits unconverged); cond 4.23e+02; at bound []
+('random_forest', 'regression') E: 11/11 starts converged; in-sample RMSE 0.137; LOCO RMSE 0.154 (0 refits unconverged); cond 1.39e+03; at bound []
+('random_forest', 'regression') L: 11/11 starts converged; in-sample RMSE 0.177; LOCO RMSE 0.200 (0 refits unconverged); cond 1.09e+03; at bound []
+('random_forest', 'regression'): chosen A on 88 cells
+('random_forest', 'regression') k=2: composition check continuous/mixed at 5k: CPU 0.987, wall 0.980 -> PASS
+('random_forest', 'regression') k=4: composition check continuous/mixed at 5k: CPU 1.028, wall 1.012 -> PASS
+holdout hist_gradient_boosting|classification mixed 90000x106: measured 15.15s predicted 8.62s ratio 0.569 FAIL
+holdout random_forest|classification mixed 90000x106: measured 60.24s predicted 92.49s ratio 1.535 FAIL
+holdout lasso|classification mixed 90000x106: measured 31.09s predicted 10.88s ratio 0.350 FAIL
+holdout hist_gradient_boosting|classification mixed 90000x355: measured 52.08s predicted 28.06s ratio 0.539 FAIL
+holdout random_forest|classification mixed 90000x355: measured 131.92s predicted 183.19s ratio 1.389 PASS
+holdout lasso|classification mixed 90000x355: measured 78.00s predicted 36.99s ratio 0.474 FAIL
+holdout hist_gradient_boosting|classification q0.5 60000x213: measured 29.23s predicted 18.15s ratio 0.621 FAIL
+holdout random_forest|classification q0.5 60000x213: measured 102.99s predicted 146.83s ratio 1.426 PASS
+holdout lasso|classification q0.5 60000x213: measured 35.50s predicted 15.73s ratio 0.443 FAIL
+holdout hist_gradient_boosting|classification continuous 60000x213: measured 42.35s predicted 25.51s ratio 0.602 FAIL
+holdout random_forest|classification continuous 60000x213: measured 205.10s predicted 259.09s ratio 1.263 PASS
+holdout lasso|classification continuous 60000x213: measured 30.00s predicted 13.26s ratio 0.442 FAIL
+holdout hist_gradient_boosting|classification binary 3000x44: measured 0.23s predicted 0.45s ratio 1.939 FAIL
+holdout random_forest|classification binary 3000x44: measured 0.50s predicted 0.80s ratio 1.603 FAIL
+holdout lasso|classification binary 3000x44: measured 0.36s predicted 0.94s ratio 2.617 FAIL
+holdout hist_gradient_boosting|classification coded 2000x106: measured 0.43s predicted 0.71s ratio 1.641 FAIL
+holdout random_forest|classification coded 2000x106: measured 0.92s predicted 1.32s ratio 1.432 PASS
+holdout lasso|classification coded 2000x106: measured 0.59s predicted 1.58s ratio 2.676 FAIL
+holdout hist_gradient_boosting|regression mixed 90000x106: measured 15.30s predicted 8.36s ratio 0.546 FAIL
+holdout random_forest|regression mixed 90000x106: measured 384.64s predicted 501.02s ratio 1.303 PASS
+holdout lasso|regression mixed 90000x106: measured 1.18s predicted 0.33s ratio 0.276 FAIL
+holdout hist_gradient_boosting|regression mixed 90000x355: measured 50.75s predicted 26.94s ratio 0.531 FAIL
+holdout random_forest|regression mixed 90000x355: measured 1359.30s predicted 1639.24s ratio 1.206 PASS
+holdout lasso|regression mixed 90000x355: measured 3.70s predicted 1.47s ratio 0.398 FAIL
+holdout hist_gradient_boosting|regression q0.5 60000x213: measured 27.37s predicted 17.97s ratio 0.656 FAIL
+holdout random_forest|regression q0.5 60000x213: measured 1045.91s predicted 1176.49s ratio 1.125 PASS
+holdout lasso|regression q0.5 60000x213: measured 1.52s predicted 0.61s ratio 0.401 FAIL
+holdout hist_gradient_boosting|regression continuous 60000x213: measured 43.90s predicted 25.96s ratio 0.591 FAIL
+holdout random_forest|regression continuous 60000x213: measured 1734.67s predicted 2148.48s ratio 1.239 PASS
+holdout lasso|regression continuous 60000x213: measured 1.83s predicted 0.59s ratio 0.321 FAIL
+holdout hist_gradient_boosting|regression binary 3000x44: measured 0.27s predicted 0.37s ratio 1.388 PASS
+holdout random_forest|regression binary 3000x44: measured 1.45s predicted 1.63s ratio 1.122 PASS
+holdout lasso|regression binary 3000x44: measured 0.05s predicted 0.06s ratio 1.234 PASS
+holdout hist_gradient_boosting|regression coded 2000x106: measured 0.38s predicted 0.59s ratio 1.550 FAIL
+holdout random_forest|regression coded 2000x106: measured 5.66s predicted 6.67s ratio 1.179 PASS
+holdout lasso|regression coded 2000x106: measured 0.05s predicted 0.08s ratio 1.664 FAIL
+engine hist_gradient_boosting|regression ate_outcome 4500x61: measured 2.65s predicted 3.60s ratio 1.360 PASS
+engine random_forest|regression ate_outcome 4500x61: measured 19.59s predicted 21.88s ratio 1.117 PASS
+engine lasso|regression ate_outcome 4500x61: measured 0.06s predicted 0.08s ratio 1.259 PASS
+engine hist_gradient_boosting|classification ipsi_outcome_last 8508x53: measured 2.46s predicted 3.54s ratio 1.439 PASS
+engine random_forest|classification ipsi_outcome_last 8508x53: measured 7.77s predicted 8.31s ratio 1.070 PASS
+engine lasso|classification ipsi_outcome_last 8508x53: measured 1.34s predicted 1.35s ratio 1.009 PASS
+engine hist_gradient_boosting|classification ipsi_treatment_first 9000x30: measured 1.33s predicted 2.10s ratio 1.575 FAIL
+engine random_forest|classification ipsi_treatment_first 9000x30: measured 6.47s predicted 6.58s ratio 1.016 PASS
+engine lasso|classification ipsi_treatment_first 9000x30: measured 0.81s predicted 0.96s ratio 1.182 PASS
+engine hist_gradient_boosting|classification ipsi_treatment_last 8690x52: measured 2.61s predicted 3.55s ratio 1.359 PASS
+engine random_forest|classification ipsi_treatment_last 8690x52: measured 8.13s predicted 8.57s ratio 1.055 PASS
+engine lasso|classification ipsi_treatment_last 8690x52: measured 1.19s predicted 1.34s ratio 1.126 PASS
+engine hist_gradient_boosting|classification rare_survival_censoring 7168x16: measured 0.65s predicted 1.02s ratio 1.563 FAIL
+engine random_forest|classification rare_survival_censoring 7168x16: measured 3.21s predicted 3.30s ratio 1.030 PASS
+engine lasso|classification rare_survival_censoring 7168x16: measured 0.31s predicted 0.64s ratio 2.052 FAIL
+engine hist_gradient_boosting|classification rare_survival_hazard 3288x15: measured 0.53s predicted 0.80s ratio 1.517 FAIL
+engine random_forest|classification rare_survival_hazard 3288x15: measured 0.98s predicted 1.53s ratio 1.557 FAIL
+engine lasso|classification rare_survival_hazard 3288x15: measured 0.26s predicted 0.33s ratio 1.281 PASS
+hist_gradient_boosting|classification: SHIPS UNPRICED
+hist_gradient_boosting|regression: SHIPS UNPRICED
+lasso|classification: SHIPS UNPRICED
+lasso|regression: SHIPS UNPRICED
+random_forest|classification: SHIPS UNPRICED
+random_forest|regression: priced
+
+COSTS: dict[tuple[str, str], MemberCost] = {
+    ("hist_gradient_boosting", "classification"): MemberCost({1: Additive(f0=-4.631721, f1=0.352867, beta=1.014742, g0=(-10.466977, -9.280937, -4.931984), g1=(0.669524, 0.522932, 0.246511)), 2: Additive(f0=-2.205485, f1=0.118346, beta=1.049584, g0=(-12.804669, -11.095297, -4.482303), g1=(0.874373, 0.687095, 0.24037)), 4: Additive(f0=-1.33882, f1=0.109684, beta=1.07688, g0=(-12.455497, -9.339749, -2.985348), g1=(0.83671, 0.495381, 0.124792))}, wall={2: Additive(f0=-1.749609, f1=0.0, beta=1.043353, g0=(-14.255085, -12.951604, -4.429173), g1=(0.953798, 0.810931, 0.213494)), 4: Additive(f0=-2.77227, f1=0.118915, beta=1.056147, g0=(-12.176268, -9.723089, -2.928726), g1=(0.681676, 0.410068, 0.0927))}),
+    ("hist_gradient_boosting", "regression"): MemberCost({1: Additive(f0=-3.471659, f1=0.154748, beta=0.981854, g0=(-10.541945, -9.689212, -5.233299), g1=(0.687898, 0.577994, 0.29259)), 2: Additive(f0=-2.26956, f1=0.120986, beta=1.03343, g0=(-12.151359, -11.112495, -4.455355), g1=(0.824191, 0.697642, 0.241911)), 4: Additive(f0=-1.32745, f1=0.106439, beta=1.063423, g0=(-10.916673, -10.364575, -2.958889), g1=(0.693353, 0.616805, 0.137735))}, wall={2: Additive(f0=-2.819582, f1=0.109276, beta=1.022555, g0=(-12.55161, -11.438198, -4.278241), g1=(0.798373, 0.667543, 0.204197)), 4: Additive(f0=-2.602454, f1=0.097031, beta=1.047391, g0=(-11.424479, -10.89384, -2.947531), g1=(0.615461, 0.545879, 0.106532))}),
+    ("lasso", "classification"): MemberCost({1: Additive(f0=-9.236004, f1=0.963626, beta=1.5, g0=(-7.646357, -8.954473, -8.742699), g1=(0.205627, 0.304939, 0.266774))}, cpu_factor={2: ((1000, 1.0847), (5000, 0.9918), (30000, 1.2136)), 4: ((1000, 1.1017), (5000, 0.9478), (30000, 1.2869))}, wall_factor={2: ((1000, 0.7178), (5000, 0.6091), (30000, 0.6916)), 4: ((1000, 0.5263), (5000, 0.4003), (30000, 0.4807))}),
+    ("lasso", "regression"): MemberCost({1: Additive(f0=-4.753616, f1=0.216377, beta=1.5, g0=(-13.663242, -13.877647, -13.950575), g1=(0.454549, 0.477088, 0.47303))}, cpu_factor={2: ((1000, 3.1538), (5000, 2.6667), (30000, 1.5743)), 4: ((1000, 5.0), (5000, 6.381), (30000, 3.2871))}, wall_factor={2: ((1000, 1.5538), (5000, 1.019), (30000, 0.4832)), 4: ((1000, 1.4462), (5000, 1.6952), (30000, 0.8366))}),
+    ("random_forest", "classification"): MemberCost({1: Additive(f0=-2.824459, f1=0.286221, beta=0.574552, g0=(-14.850842, -11.942135, -12.156412), g1=(1.391003, 1.188433, 1.329554))}, cpu_factor={2: ((1000, 1.5556), (5000, 1.0384), (30000, 0.9625)), 4: ((1000, 2.1222), (5000, 1.1355), (30000, 0.9756))}, wall_factor={2: ((1000, 1.1244), (5000, 0.5578), (30000, 0.4855)), 4: ((1000, 1.49), (5000, 0.3808), (30000, 0.2519))}),
+    ("random_forest", "regression"): MemberCost({1: Additive(f0=-3.147153, f1=0.233271, beta=0.983943, g0=(-12.80512, -11.651709, -11.859099), g1=(1.171714, 1.173894, 1.295766))}, cpu_factor={2: ((1000, 1.1378), (5000, 1.0324), (30000, 0.9473)), 4: ((1000, 1.1131), (5000, 0.9957), (30000, 0.961))}, wall_factor={2: ((1000, 0.6018), (5000, 0.5208), (30000, 0.4755)), 4: ((1000, 0.3491), (5000, 0.2562), (30000, 0.2428))}),
+}

@@ -1,8 +1,7 @@
 # X138 runner brief: calibration of the default library's cost model (p02)
 
 Run-only. Do not change code, the probe, its cells or its settings; do not rerun a finished fit
-to change its number. Report back to the X138 thread ("Audit LTMLE regimes, MSMs and panels",
-which now carries X138).
+to change its number. Report back to the X138 thread ("Finish X138 part A").
 
 ## What runs
 
