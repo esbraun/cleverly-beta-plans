@@ -1,3 +1,0 @@
-simulated_outcome 200 draws: passed=None detail='standardized bias 0.04813 [-0.09046, 0.1867] inside [-0.2, 0.2]; se_ratio 1.003 [0.9026, 1.115] inside [0.85, 1.15]; coverage 0.96 [0.9227, 0.9826] inside [0.88, 0.99]; uncensored share by node 0.891, 0.819'
-plasmode 200 draws: passed=None detail='standardized bias -0.1138 [-0.2523, 0.02483] not shown inside [-0.2, 0.2]; se_ratio 0.9918 [0.8875, 1.108] inside [0.85, 1.15]; coverage 0.945 [0.9037, 0.9722] inside [0.88, 0.99]'
-62 s

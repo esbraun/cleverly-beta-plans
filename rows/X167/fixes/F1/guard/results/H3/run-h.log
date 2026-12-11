@@ -1,0 +1,31 @@
+held-n100000-p100-T5-R2-tiny-rss: completed wall=-s learner=-s overhead=-s peak=1.55GB fits=0 planned=None
+/tmp/x167-cal/out/held-n100000-p100-T5-R2-tiny-rss
+held-n100000-p100-T5-R2-tiny-rss completed 1666080768 [318]
+held-n100000-p100-T5-R2-tiny-traced: completed wall=-s learner=-s overhead=-s peak=1.65GB fits=0 planned=None
+/tmp/x167-cal/out/held-n100000-p100-T5-R2-tiny-traced
+held-n100000-p100-T5-R2-tiny-traced completed 1773125632 [431]
+held-n100000-p20-T5-R2-tiny-rss: completed wall=-s learner=-s overhead=-s peak=1.02GB fits=0 planned=None
+/tmp/x167-cal/out/held-n100000-p20-T5-R2-tiny-rss
+held-n100000-p20-T5-R2-tiny-rss completed 1092403200 [197]
+held-n100000-p20-T5-R2-tiny-traced: completed wall=-s learner=-s overhead=-s peak=1.09GB fits=0 planned=None
+/tmp/x167-cal/out/held-n100000-p20-T5-R2-tiny-traced
+held-n100000-p20-T5-R2-tiny-traced completed 1169805312 [292]
+held-n100000-p300-T5-R2-tiny-rss: completed wall=-s learner=-s overhead=-s peak=3.22GB fits=0 planned=None
+/tmp/x167-cal/out/held-n100000-p300-T5-R2-tiny-rss
+held-n100000-p300-T5-R2-tiny-rss completed 3458060288 [533]
+held-n100000-p300-T5-R2-tiny-traced: completed wall=-s learner=-s overhead=-s peak=3.48GB fits=0 planned=None
+/tmp/x167-cal/out/held-n100000-p300-T5-R2-tiny-traced
+held-n100000-p300-T5-R2-tiny-traced completed 3734568960 [638]
+held-n300000-p100-T5-R2-tiny-rss: completed wall=-s learner=-s overhead=-s peak=3.51GB fits=0 planned=None
+/tmp/x167-cal/out/held-n300000-p100-T5-R2-tiny-rss
+held-n300000-p100-T5-R2-tiny-rss completed 3765272576 [803]
+held-n100000-p100-T5-R2-tiny-rss skip
+held-n100000-p100-T5-R2-tiny-traced skip
+held-n100000-p20-T5-R2-tiny-rss skip
+held-n100000-p20-T5-R2-tiny-traced skip
+held-n100000-p300-T5-R2-tiny-rss skip
+held-n100000-p300-T5-R2-tiny-traced skip
+held-n300000-p100-T5-R2-tiny-rss skip
+held-n300000-p100-T5-R2-tiny-traced: completed wall=-s learner=-s overhead=-s peak=3.83GB fits=0 planned=None
+/tmp/x167-cal/out/held-n300000-p100-T5-R2-tiny-traced
+held-n300000-p100-T5-R2-tiny-traced completed 4111323136 [1092]
