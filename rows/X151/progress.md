@@ -197,3 +197,5 @@ One dated entry per step, newest last.
   test_each_composite_kind_supplies_an_influence_curve_interval[drtmle+composite] fails on this
   branch before and after the fix (status sparse_arm_plugin, test expects influence_curve):
   stale against F5, fix with the implementation review.
+- 15:35Z C3 collected: `refuter_calibration_point` rc=0, all 27 property rows pass (tmle 9156eeb079,
+  cherry-pick of c891525964). C3's replicate_weight_tmle shard s1 (at 9029c60e) is superseded by rerun-5.
