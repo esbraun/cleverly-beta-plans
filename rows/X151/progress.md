@@ -180,3 +180,20 @@ One dated entry per step, newest last.
   RUN daf64b25 (rerun-4.md). Scan at daf64b25: 2,400/2,400 multi-arm calibration fits read the
   critical value exactly at both limits of every estimand.
 - Lesson: when a harness fix lands mid-regen, re-pin every queued runner that has not started.
+
+### 2026-12-11 11:45Z: C4 collected; replicate_weight_tmle red, rerun-5
+
+- C4: `riesz_point` (tmle c3b11fc3ee) and `riesz_weak_overlap` (f98b6b4a36) rc=0, cherry-picked
+  to tmle `claude/project-thread-rnoq4v`.
+- `replicate_weight_tmle` (C3 + C4 merged, tmle 80ef1e30cf) RED: every linearized BRR cell
+  se_ratio 1.12-1.29 (was 0.97-1.02 pre-F5); refit cells unchanged. Cause: the linearized route
+  reads a design-df t AND took the clustered F5 multiplier (1.12-4.06; cluster Kish count + kappa).
+  Simulation (1,500 reps): no multiplier 0.98-1.01; row-level count without kappa 1.00-1.10.
+- Fix tmle aba633e7cc: a replicate variance (linearized or refit) takes the df cap + label only.
+  Tests test_arm_leverage / test_replicate_weights updated (t11 rewritten with mutation control;
+  t13 stale "effective clusters" wording). Card to Eric cmsg_01SGEzGjUnRawkmyRzYxJfL95Mchx615VpBBPqNuVCKSt5
+  (recommend "Df cap and label only"). rerun-5.md: C3R/C4R at RUN aba633e7cc, branches -r5.
+- Pre-PR item: tests/unit/test_composite_missing_data.py
+  test_each_composite_kind_supplies_an_influence_curve_interval[drtmle+composite] fails on this
+  branch before and after the fix (status sparse_arm_plugin, test expects influence_curve):
+  stale against F5, fix with the implementation review.
