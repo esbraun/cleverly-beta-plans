@@ -29,17 +29,19 @@
   change and layout rounding; the multi-block sums are covered by unit tests and the
   `--block-rows 512` witness.
 - Minors: cleverly-tmle PR #1133 (F3 inference row, F4 MethodConfigurationError in
-  SurvivalCTMLE and point CTMLE), reviewed, CI running; merges when green.
+  SurvivalCTMLE and point CTMLE) MERGED 12-11 (a814f328).
 - F1 item 1 + docs: cleverly-tmle PR #1134 (`claude/x169-f1-count`): `PlannedFits.search_work`
   counts pairs, solves (range) and Newton fits; summary table; cost paragraphs in the docstring,
   survival-fitting, collaborative-tmle, run-time-and-memory, methods-learners. Opus-medium
-  implementation review: no blockers, 2 majors (R0 n, timing settings) fixed. CI running; no
-  study needed. Base is main `f29d9f85`, not the F2 branch: expect a small conflict in
-  `_Mechanisms` at the second merge.
+  implementation review: no blockers, 2 majors (R0 n, timing settings) fixed. MERGED 12-11
+  (a1d96b03). Main merged into the F2 branch 12-11 (7d1beb65; docs conflict only, 593 targeted
+  tests pass, docs build clean).
 - Branches: tmle `claude/project-thread-67n30p` (F2), `claude/x169-minors` (#1133),
   `claude/x169-f1-count` (#1134); plans
   `claude/project-thread-67n30p`; runner results `claude/x169-f2-moves` (+ `-ckpt`).
-- Running jobs: the comparison runner, once the coordinator starts it.
+- Running jobs: the comparison runner. The first runner thread (12-10) never ran (settings-load
+  error); a new runner was requested from the coordinator 12-11 on the same brief (OLD 4b50873d,
+  NEW 4934a8ef: later F2 commits change only the guard and docs, so moves are unaffected).
 - Open decisions: none.
 - Next step: F2 PR after the
   comparison passes (or after a study regeneration if moves differ); F1 items 2-3 after F2 and
@@ -62,3 +64,4 @@ One dated entry per step, newest last.
 - 2026-12-10: F1 item 1 + docs implemented, reviewed (Opus medium), PR #1134 opened.
 - 12-10: F2 guard constants fitted (12 records), docs subsection written, calibration files in `fixes/F2/cal`; targeted tests pass.
 - 12-10: F2 implementation review remediated; guard refit over 25 records (factor 1.9); calibration moved into cleverly-tmle tests/diagnostics; #1133 re-running one CI shard (timing-budget noise, 1577 s vs ~750 s on main).
+- 2026-12-11: #1133 and #1134 merged; main merged into F2; comparison runner re-requested.
