@@ -1,0 +1,411 @@
+{
+ "cell_id": "ipsi-p20",
+ "group": null,
+ "spec_hash": "f7cb86b37a6eedc3",
+ "status": "completed",
+ "last_stage": "report",
+ "elapsed": 117.2205216884613,
+ "exit_code": 0,
+ "memory_measure": "rss",
+ "peak_rss": 1171189760,
+ "shm_peak_growth": 0,
+ "baseline_memory": 421859328,
+ "baseline_stage": "plan",
+ "design_bytes": 60800000,
+ "frame_bytes": 57300132,
+ "stages": {
+  "import": 1.8392438888549805,
+  "data": 1.6034762859344482,
+  "build": 1.0067720413208008,
+  "plan": 0.7570052146911621,
+  "report": 0.01820969581604004
+ },
+ "stage_peaks": {
+  "import": 231485440,
+  "data": 512839680,
+  "build": 425484288,
+  "plan": 422154240,
+  "fit0": 1160298496,
+  "fit1": 1171189760,
+  "report": null
+ },
+ "fits": [
+  {
+   "stage": "fit0",
+   "cold": true,
+   "wall": 56.78134846687317,
+   "cpu_self": 56.451790649,
+   "learner_seconds_sum": 13.136273111992978,
+   "learner_seconds_union": 13.136271715164185,
+   "calls": 1450,
+   "fit_calls": 350,
+   "fit_rows": 30020661,
+   "fit_seconds": 9.811674526994466,
+   "predict_calls": 240,
+   "predict_rows": 24000000,
+   "predict_seconds": 0.829172496006322,
+   "predict_proba_calls": 860,
+   "predict_proba_rows": 50000000,
+   "predict_proba_seconds": 2.4954260889921898,
+   "overhead": 43.645076751708984,
+   "peak_rss": 1160298496,
+   "peak_above_data": 738439168,
+   "peak_above_data_in_designs": 12.14538105263158
+  },
+  {
+   "stage": "fit1",
+   "cold": false,
+   "wall": 54.235803842544556,
+   "cpu_self": 53.871414381,
+   "learner_seconds_sum": 12.345642456005862,
+   "learner_seconds_union": 12.345639944076538,
+   "calls": 1450,
+   "fit_calls": 350,
+   "fit_rows": 30020661,
+   "fit_seconds": 9.284398275999592,
+   "predict_calls": 240,
+   "predict_rows": 24000000,
+   "predict_seconds": 0.7504429880041243,
+   "predict_proba_calls": 860,
+   "predict_proba_rows": 50000000,
+   "predict_proba_seconds": 2.3108011920021454,
+   "overhead": 41.89016389846802,
+   "peak_rss": 1171189760,
+   "peak_above_data": 749330432,
+   "peak_above_data_in_designs": 12.324513684210526
+  }
+ ],
+ "unfinished_fits": [],
+ "warm": {
+  "wall": {
+   "median": 54.235803842544556,
+   "min": 54.235803842544556,
+   "max": 54.235803842544556,
+   "iqr": 0.0,
+   "n": 1
+  },
+  "learner": {
+   "median": 12.345639944076538,
+   "min": 12.345639944076538,
+   "max": 12.345639944076538,
+   "iqr": 0.0,
+   "n": 1
+  },
+  "overhead": {
+   "median": 41.89016389846802,
+   "min": 41.89016389846802,
+   "max": 41.89016389846802,
+   "iqr": 0.0,
+   "n": 1
+  },
+  "peak_above_data": {
+   "median": 749330432,
+   "min": 749330432,
+   "max": 749330432,
+   "iqr": 0,
+   "n": 1
+  }
+ },
+ "cold": {
+  "stage": "fit0",
+  "cold": true,
+  "wall": 56.78134846687317,
+  "cpu_self": 56.451790649,
+  "learner_seconds_sum": 13.136273111992978,
+  "learner_seconds_union": 13.136271715164185,
+  "calls": 1450,
+  "fit_calls": 350,
+  "fit_rows": 30020661,
+  "fit_seconds": 9.811674526994466,
+  "predict_calls": 240,
+  "predict_rows": 24000000,
+  "predict_seconds": 0.829172496006322,
+  "predict_proba_calls": 860,
+  "predict_proba_rows": 50000000,
+  "predict_proba_seconds": 2.4954260889921898,
+  "overhead": 43.645076751708984,
+  "peak_rss": 1160298496,
+  "peak_above_data": 738439168,
+  "peak_above_data_in_designs": 12.14538105263158
+ },
+ "planned": {
+  "total_fits": 350,
+  "total_candidate_fits": 350,
+  "exact": false,
+  "min_fits": 230,
+  "folds": "realized",
+  "text": "PlannedFits(fits=at most 350, candidate fits=350, upper bound)"
+ },
+ "plan_exception": null,
+ "warm_skipped": null,
+ "counted_fits": 350,
+ "exception": null,
+ "estimates": [
+  {
+   "estimand": "ate_regimen[odds x2 vs natural course]",
+   "psi": 0.0460626399,
+   "support": "experimental",
+   "support_reason": "No registered study covers this configuration. Nearest row: G37.cross_fitted (longitudinal-repeated-ipsi), differing on family, treatment.",
+   "support_evidence": "",
+   "std_err": 0.0016307884,
+   "ci_lower": 0.0428660584,
+   "ci_upper": 0.0492584288,
+   "p_value": 0.0,
+   "scale": "difference",
+   "interval_scale": "mover"
+  },
+  {
+   "estimand": "ate_regimen[odds x0.5 vs natural course]",
+   "psi": -0.0465781592,
+   "support": "experimental",
+   "support_reason": "No registered study covers this configuration. Nearest row: G37.cross_fitted (longitudinal-repeated-ipsi), differing on family, treatment.",
+   "support_evidence": "",
+   "std_err": 0.0016349479,
+   "ci_lower": -0.049776714,
+   "ci_upper": -0.0433680135,
+   "p_value": 0.0,
+   "scale": "difference",
+   "interval_scale": "mover"
+  }
+ ],
+ "report_start_rss": 1142304768,
+ "measured": null,
+ "truth": {
+  "law": {
+   "family": "longitudinal",
+   "n": 100000,
+   "p": 20,
+   "nodes": 5,
+   "time_varying": 10,
+   "outcome": "binary",
+   "censoring": true,
+   "overlap": "moderate",
+   "seed": 0,
+   "categorical": "codes",
+   "n_truth": 400000
+  },
+  "values": {
+   "always": 0.5527505728772004,
+   "never": 0.37336802432093236,
+   "contrast": 0.1793825485562681
+  },
+  "mc_se": {
+   "always": 0.00016766371611795673,
+   "never": 0.0001584684857898766,
+   "contrast": 2.3345051767418674e-05
+  },
+  "sample_values": {},
+  "design": {
+   "outcome": "Y",
+   "treatment": [
+    "A0",
+    "A1",
+    "A2",
+    "A3",
+    "A4"
+   ],
+   "baseline": [
+    "x001",
+    "x002",
+    "x003",
+    "x004",
+    "x005",
+    "x006",
+    "x007",
+    "x008",
+    "x009",
+    "x010",
+    "x011",
+    "x012",
+    "x013",
+    "x014",
+    "b001",
+    "b002",
+    "b003",
+    "b004",
+    "c001",
+    "c002"
+   ],
+   "time_varying": [
+    [
+     "L0_1",
+     "L0_2",
+     "L0_3",
+     "L0_4",
+     "L0_5",
+     "L0_6",
+     "L0_7",
+     "L0_8",
+     "L0_9",
+     "L0_10"
+    ],
+    [
+     "L1_1",
+     "L1_2",
+     "L1_3",
+     "L1_4",
+     "L1_5",
+     "L1_6",
+     "L1_7",
+     "L1_8",
+     "L1_9",
+     "L1_10"
+    ],
+    [
+     "L2_1",
+     "L2_2",
+     "L2_3",
+     "L2_4",
+     "L2_5",
+     "L2_6",
+     "L2_7",
+     "L2_8",
+     "L2_9",
+     "L2_10"
+    ],
+    [
+     "L3_1",
+     "L3_2",
+     "L3_3",
+     "L3_4",
+     "L3_5",
+     "L3_6",
+     "L3_7",
+     "L3_8",
+     "L3_9",
+     "L3_10"
+    ],
+    [
+     "L4_1",
+     "L4_2",
+     "L4_3",
+     "L4_4",
+     "L4_5",
+     "L4_6",
+     "L4_7",
+     "L4_8",
+     "L4_9",
+     "L4_10"
+    ]
+   ],
+   "censoring": [
+    "C0",
+    "C1",
+    "C2",
+    "C3",
+    "C4"
+   ]
+  },
+  "key": "x001",
+  "notes": [
+   "Regime truths ignore censoring (the estimand removes it)."
+  ]
+ },
+ "load": {
+  "loadavg_samples": [
+   2.03564453125,
+   2.03271484375,
+   2.02978515625,
+   2.02734375,
+   2.02490234375,
+   2.0224609375,
+   2.0205078125,
+   2.0185546875,
+   2.0166015625,
+   2.01513671875,
+   2.013671875,
+   2.01220703125,
+   2.0107421875,
+   2.009765625,
+   2.0087890625,
+   2.0078125,
+   2.0068359375,
+   2.005859375,
+   2.00537109375,
+   2.0048828125,
+   2.00439453125,
+   2.00390625,
+   2.00341796875,
+   2.08349609375
+  ],
+  "loadavg_max": 2.08349609375,
+  "other_processes_cpu_cores": 1.0698638616649723,
+  "loaded": true
+ },
+ "worker_env": {
+  "thread_env": {
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1",
+   "VECLIB_MAXIMUM_THREADS": "1",
+   "NUMEXPR_NUM_THREADS": "1"
+  },
+  "loadavg_at_start": [
+   2.03564453125,
+   1.98095703125,
+   2.7265625
+  ],
+  "memory_available_at_start": 12330926080
+ },
+ "env": {
+  "host": "vm",
+  "platform": "Linux-6.18.44-fc-v1523-x86_64-with-glibc2.39",
+  "cpu_count": 4,
+  "affinity": 4,
+  "cpu_quota": null,
+  "cpu_model": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "memory_total": 16868691968,
+  "memory_available_at_start": 12102991872,
+  "cgroup_memory_max": "9223372036854771712",
+  "packages": {
+   "cleverly": "0.2.10",
+   "numpy": "2.5.5",
+   "pandas": "3.1.2",
+   "scipy": "1.18.1",
+   "scikit-learn": "1.9.1",
+   "catboost": "1.2.10",
+   "threadpoolctl": "3.8.0",
+   "joblib": "1.6.0",
+   "polars": "2.2.0",
+   "pyarrow": "26.0.1",
+   "matplotlib": "3.11.2",
+   "psutil": "7.2.2",
+   "cleverly_path": "/tmp/x137/wt-p4/src/cleverly/__init__.py",
+   "cleverly_dirty": false,
+   "cleverly_commit": "95d1732e2caa25516a2cb2cbcbe0f87f37e30312",
+   "python": "3.13.14"
+  },
+  "thread_env": {
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": null,
+   "MKL_NUM_THREADS": null,
+   "VECLIB_MAXIMUM_THREADS": null,
+   "NUMEXPR_NUM_THREADS": null
+  }
+ },
+ "spec": {
+  "repeats": 1,
+  "n_jobs": 1,
+  "blas_threads": 1,
+  "catboost_threads": 4,
+  "thread_limit": "default",
+  "seed": 0,
+  "wall_budget_s": 7200,
+  "memory_budget_bytes": 13958643712,
+  "max_memory_bytes": null,
+  "plan": true,
+  "poll_seconds": 0.2,
+  "learner": "L0",
+  "route_options": {},
+  "cell_id": "ipsi-p20",
+  "route": "../../rows/X157/probes/ipsi_route.py:build",
+  "data": {
+   "family": "longitudinal",
+   "categorical": "codes",
+   "n": 100000,
+   "p": 20
+  },
+  "harness_root": "/home/user/cleverly-beta-plans/external-review/library-audit-2026-12-06"
+ },
+ "planned_vs_counted": 1.0
+}
