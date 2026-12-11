@@ -994,6 +994,8 @@ def fit_threads(key, one: dict, trip: list[dict], log, laptop) -> tuple[dict, di
                 c = f.coef()
                 parts["wall_floor"][k] = f"({g(c['w0'])}, {g(c.get('w1', 0.0))})"
             else:
+                # A zero floor keeps k modelled, so the library prices wall_k = s_1 / k.
+                parts["wall_floor"][k] = "(0.0, 0.0)"
                 log.append(f"  floor k={k}: not identified (it binds on no triple, or the fit "
                            "is singular); wall_k = s_1 / k without a floor")
     elif task == "classification":
