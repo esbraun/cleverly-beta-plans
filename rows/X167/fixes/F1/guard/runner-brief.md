@@ -1,6 +1,6 @@
-# X167-F1 runner brief: guard calibration grid, R1 time cell, pin-vs-branch wall pair
+# X167-F1 runner brief: guard calibration grid, R1 time cell, pin-vs-branch wall pair, held-out cells
 
-Three run-only threads, Sonnet 5.5 medium, one per job (B, C, D), each on its own machine. Each
+Run-only threads, Sonnet 5.5 medium, one per job (B, C, D, H1 to H4), each on its own machine. Each
 reports to the X167 implementation thread "Implement X167 Deep LTMLE memory fix"
 (cmsg_01SGEzGjUnRawkmyRzYxJfL942XV9u2gAWaYe866EoizkY), once, at finish or failure. Do not change
 code, seeds, scripts, specs, thresholds or tests, and do not rerun a finished cell to change a
@@ -115,6 +115,42 @@ nohup sh -c 'PYTHONPATH=/tmp/x167-cal/pin/src python '$G'/run.py /tmp/x167-cal/o
 Expected about 2 to 3 h per tree (cold fit plus 3 warm repeats; wall budget 8 h per tree).
 Nothing else may run on the machine.
 
+## Job H: held-out cells (four machines, H1 to H4)
+
+Run after the implementation review, from the branch commit in the start message (99b2c364 or
+later; record it). Same setup and smoke as above (no pin), with one change: install torch as
+`uv pip install --python venv/bin/python torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu`
+(the version job B ran); if `torch.__version__` is not `2.15.0+cpu`, stop and report. Four
+run-only threads, each on its own quiet machine, one set each:
+
+| job | set | cells | expected |
+| --- | --- | --- | --- |
+| H1 | `heldout-1` | 10k tiny-network cells (one count off the grid each, folds 1 and 2, four jobs), the 5k default-network batch-256 cell, the 10k ensemble with 10 folds and with 1 fold: 20 cells | 3 to 8 h |
+| H2 | `heldout-2` | the default network at n = 100,000, one job and four jobs: 2 cells | 4 to 12 h |
+| H3 | `heldout-3` | the tiny network at n = 100,000 (p 20, 100, 300) and n = 300,000: 8 cells | 2 to 6 h |
+| H4 | `heldout-4` | the stacked initial with the R1 learners at n = 100,000, and R2 (n = 100,000, p = 300, L1): 2 cells | 4 to 12 h |
+
+Before starting, `free -g` must show at least 14 GiB total (H2, H3 and H4 hold the largest
+panels); otherwise stop and report. A cell that ends `memory_guarded` or `memory_budget` is a
+result, not a failure: record it.
+
+```bash
+python $G/cells.py heldout-<k> /tmp/x167-cal/out          # <k> = 1, 2, 3 or 4
+cd /tmp/x167-cal && nohup env PYTHONPATH=/tmp/x167-cal/branch/src python $G/run.py /tmp/x167-cal/out > /tmp/x167-cal/run-h.log 2>&1 &
+```
+
+Nothing else may run on the machine; never start a second `run.py`. The fold, ensemble, stack
+and 300k cells are meant to differ from the calibration grid; run them like any other cell.
+
+When `run.py` exits, write the guard records (no learner is fitted; a few minutes):
+
+```bash
+PYTHONPATH=/tmp/x167-cal/branch/src python $G/collect.py /tmp/x167-cal/out /tmp/x167-cal/out/held-cells.jsonl held-
+```
+
+Copy `held-cells.jsonl` into `results/H<k>/` with the cell directories. Results branch:
+`claude/x167-heldout-<k>-results`, into `results/H<k>/`.
+
 ## Polling, restart and checkpoints (all jobs)
 
 Keep the session active for the whole run: after starting the job with `nohup ... &`, poll in the
@@ -127,11 +163,13 @@ status other than `completed` (the harness writes `rejected`, `refused`, `memory
 `error`, `memory_error`, `timed_out`, `memory_budget`, `killed`) is a result, not something to
 rerun: record it with the record's `exception.message` if any.
 
-Push checkpoints during the run: after every few finished cells (B) or each finished cell (C, D),
+Push checkpoints during the run: after every few finished cells (B) or each finished cell (C, D,
+H1 to H4),
 copy the finished cell directories (all small JSON files) into
 `plans/rows/X167/fixes/F1/guard/results/<job>/` and push to the job's plans branch:
 B `claude/x167-cal-results`, C `claude/x167-time-results`, D `claude/x167-pair-results`
-(D: `results/D/pin/` and `results/D/branch/`). Push the run log with them.
+(D: `results/D/pin/` and `results/D/branch/`), H<k> `claude/x167-heldout-<k>-results`. Push the
+run log with them.
 
 ## Results
 
@@ -140,7 +178,7 @@ commits, the start and end times, and one line per cell (status, `peak_rss`, the
 printed). Commit the cell directories, the log and the README to the job's branch and open a
 results PR into cleverly-beta-plans main. Report to the X167 thread once: the PR link, the cell
 statuses, and for C the cold wall in minutes (and the repeats if run), for D the cold and warm
-walls of each tree. Do not interpret them.
+walls of each tree, for H each cell's status and `peak_rss`. Do not interpret them.
 
 ## Scratch
 

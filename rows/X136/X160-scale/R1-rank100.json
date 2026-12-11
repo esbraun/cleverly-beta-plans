@@ -1,0 +1,17 @@
+{
+ "cell_id": "X160-R1-rank100",
+ "route": "../../rows/X136/X160-scale/x160_routes.py:rank",
+ "data": {
+  "family": "point",
+  "p": 100,
+  "outcome": "binary",
+  "n": 100000
+ },
+ "learner": "L1",
+ "repeats": 3,
+ "route_options": {
+  "m": 100
+ },
+ "wall_budget_s": 21600,
+ "warm_limit_s": 1800
+}

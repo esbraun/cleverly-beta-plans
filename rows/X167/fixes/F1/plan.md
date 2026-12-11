@@ -1,6 +1,6 @@
 # X167-F1 fix plan: a Deep LTMLE fit stores each token at its own width, builds padded chunks on demand, and the memory guard sees it
 
-Rev 3.2, 2026-12-10 (implementation-phase amendments A1 to A4 at the end; the changes above
+Rev 3.4, 2026-12-10 (implementation-phase amendments A1 to A6 at the end; the changes above
 stand except where an amendment says otherwise). Rev 2 answered [review 1](review-1.md); rev 3 answered
 [review 2](review-2.md) (ready after five must-fix items); rev 3.1 answers the delta check
 [review 3](review-3.md) (ready after three must-fix items, no further full review asked). "Review dispositions" at the end maps
@@ -537,3 +537,88 @@ default cell (the remaining risk is allocator creep over epochs). Held-out tiny-
 keep two epochs like the grid; the default-network R0 cells run the default epochs. The R1
 time cell records the joint and recursion phase walls apart, so F3, if needed, targets the slower
 phase. Runner brief: `rows/X167/fixes/F1/guard/runner-brief.md`.
+
+**A5. The guard's joint family as fitted (change 10).** Recorded at tmle `claude/x167-f1` b202dd66
+(code 8ec5cf22). Differences from change 10 as planned:
+
+- Per worker, a fitted `torch_worker` intercept replaces `j * TORCH` (A1: the worker's PyTorch
+  pages are mostly shared, so a full parent intercept per worker overstates the tree).
+- One worker's computed part adds the forward chunk to the build chunk, prices parameters as
+  `4 P * 5` (weights, gradients, two Adam moments, best-epoch copy) per network, and adds the
+  fitted `activation * batch_size * a` and `residual * n_fit * c_w` features.
+- The constants stand alone (`JOINT`, `JOINT_RANGE`), not inside the family table.
+- Stage 1 of the linear program fits `torch`, `activation`, `residual` on the one-worker cells:
+  minimax of the margined prediction over the resident (rss) reading, floors MARGIN x traced and
+  1.10 x rss. Stage 2: `torch_worker` is the least value keeping each four-worker tree's PSS
+  reading and each worker's share at the 1.10 floor. Traced readings at four workers see only the
+  parent's Python allocations: floor only, not in the FACTOR ceiling or the quoted readings.
+- The fitted networks every fold returns are a resident term through the recursion; `predict`
+  takes max(joint phase, recursion + joint residue), where the residue is the stitched
+  predictions, the kept networks, PyTorch in the parent and, when the recursion runs workers,
+  `jobs * torch_worker`.
+- Folds are not a `JOINT_RANGE` field (every cell ran 10 folds); the held-out set's fold cell
+  checks them.
+- Fitted (`joint/constants.json`): torch 303,639,112 B, torch_worker 23,970,308 B, activation
+  1.6906, residual 3.6858. Box: n 2,000-30,000, T 3-8, regimens 1-4, stored values per unit
+  136-1,467, networks 1-5, batch 64-1,024, d_model 8-32, layers 1-2. Readings: joint phase
+  1.10-2.98x its reading, whole call 1.14-3.10x (FACTOR 3.5); without the joint terms the
+  guard's pre-margin estimate is 0.10-1.27 of the resident peak (mutation control).
+- A4 control: the default-epoch 10k cell read 531.9 MiB in the joint phase against 531.2 MiB at
+  two epochs, so two-epoch calibration holds.
+- Per-cell counts come from `rows/X167/fixes/F1/guard/collect.py`, which replays each cell's call
+  up to `check_fit` and records `fit_counts`; counts match the sidecars on every field.
+
+**A6. Implementation review remediation, R1 time and the held-out acceptance rule.** Opus medium
+implementation review of tmle `claude/x167-f1` at b202dd66 (no blocker, 2 major, 4 minor; it
+also covered the X163 guard invariants, since no live thread owns X163). Remediated at 0c4171f6:
+
+- `JOINT_RANGE` gains `heads` (2-4), `d_ff` (16-64) and `folds` (10-10): a fit with any of them
+  off the calibration is named as extrapolation (M1). This supersedes A5's "folds are not a
+  `JOINT_RANGE` field".
+- A joint fit inside the joint box on the plain setup (family ltmle, levels at most 2, one cause,
+  no MSM, no learned nodes, not pooled, no drift, no adaptive density) is no longer also held to
+  the recursion family's FITTED/EXTENSIONS box: the joint cells measured the whole call, so all
+  41 calibration cells read in range (M2). Off that setup the family box still applies (test).
+- Refusal figure test, test docstring and the edge-shape witnesses (single regimen, one-column
+  and zero-column nodes, budget-independence) added (m1-m3). m4 is the held-out run below.
+- R1 time (runner C, plans #1561): cold wall 84.3 min on 4 cores (torch 2.15.0+cpu), under the
+  4 h line, so F3 is not fixed in the F1 PR (it is not a finding at this wall).
+
+- A stacked initial fit (`joint_initial="stack"`) was never calibrated: the joint counts carry
+  it and the guard names it as extrapolation (tmle 99b2c364, unit test on the wiring). Job H's
+  stack cell checks the floors only.
+
+Held-out run (job H, `guard/runner-brief.md`, sets `heldout-1` to `heldout-4`, torch 2.15.0+cpu
+as in job B). It restores change 11's check cells: 10k cells one count off the grid each (T 6,
+R 3, three networks, p 300, four jobs), folds 1 and 2 (and 2 folds at four jobs, the
+fewer-folds-than-workers branch), the 5k default network at batch 256 (the activation term),
+the 10k ensemble with 10 folds and 1 fold, the default network at R0 with one and four jobs, the
+tiny network at 100k (p 20, 100, 300) and 300k, the stacked initial at R1 with the R1 learners,
+and R2. Not restored: the 1,000-level cell (A3). Of the 10k cells, p 300 and T 6 are the real
+interior tests (memory is concave in p and T on the grid); the rest are sanity checks, and the
+fold cells move only small terms (about 1% at 10k tiny). Records via `collect.py ... held-`.
+
+Acceptance, cell by cell, read mechanically with the guard at the run's commit and the cell's
+collected counts (`joint`, `whole`, `per_worker` as `collect.py` defines them):
+
+1. Floors. MARGIN x `joint_bytes(counts)` against the `joint` reading, and
+   `predict(counts).predicted` against the `whole` reading: each at least MARGIN x a traced
+   reading (one job) and at least 1.10 x a resident reading; at four jobs at least 1.10 x the
+   tree's PSS reading, and the worker part at least 1.10 x `per_worker`.
+2. Ceiling. `predict(counts).predicted` at most FACTOR x the `whole` resident reading (one job)
+   or PSS reading (four jobs). A ceiling miss adds a joint branch to `_factor()` under change
+   10's rule (stated with the cell); it never lowers the prediction by a refit.
+3. Range. Cells inside `JOINT_RANGE` on the plain setup read `outside_range` None; every other
+   cell names its count. Extensions: n to 100,000 only if all three 100k-at-p-100 cells pass
+   (tiny one job, default one job, default four jobs); to 300,000 only if, in addition, the 300k
+   cell passes. Folds to 1-10 only if f1, f2 and f2-j4 pass; to 2-10 if f2 and f2-j4 pass and f1
+   does not; otherwise unchanged. Every extension is stated in the reference section. The
+   stack, ensemble and R2 cells check floors and the ceiling and extend nothing.
+4. Misses. A floor miss is fixed by one refit round only: the new held-out cell that replaces
+   the missed one is written into `cells.py` before the refit; the missed cell joins the fit;
+   after the refit every held-out cell is read again against the new constants. A cell that
+   joined the fit never justifies a range extension (a fresh cell at that count does). A second
+   miss leaves `JOINT_RANGE` at the calibration box and goes back to review. A stack floor miss
+   is answered by keeping the stack outside the joint setup (as now), not by a refit.
+5. Replication. One run per cell. A reading within 3% of a floor or the ceiling gets one more
+   RSS run on the same machine (pre-registered here), and the larger reading decides.
