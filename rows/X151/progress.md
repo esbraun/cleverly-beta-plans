@@ -148,3 +148,8 @@ One dated entry per step, newest last.
   leverage multiplier; witness tests in test_simultaneous_cells.py; provenance note). Rerun
   brief `fixes/regen/rerun-1.md` (runner S1R, 5 rows, ~7.3 core-h) requested. Other runners at
   9029c60e may hit the same two checks (e.g. S2 band_t_reference): batch those into rerun-2.
+- 2026-12-11 04:10Z: S1R received: cvtmle_fold, zepid_cvtmle, default_bands, multi_arm_tmle3
+  rc 0, collected onto tmle rnoq4v. tmle3_stratified rc 1 on a third harness bug (necessity
+  control read std_error on constant-arm replicate 829), fixed in tmle ded3efe5 with a witness
+  test in test_interval_audit.py. Rerun brief `fixes/regen/rerun-2.md` (runner S1R2, 1 row)
+  requested. Further same-class failures from other runners go to rerun-3.
