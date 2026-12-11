@@ -125,3 +125,5 @@ completed 800/800 samples
 retry loop: 800 groups, workers 14, chunk 8
 drtmle 1.1.2
 R R version 4.5.2 (2025-10-31)
+C:\Users\erics\x151-regen\x151-regen-drtmle_stratified\src\cleverly\estimators\tmle.py:7938: ConvergenceWarning: the doubly-robust alternation of the 'mean' targeting step ran out of its 100 rounds without meeting its tolerance. The closing scores can still look solved while the state has not settled, so the standard errors may not describe this estimate. Inspect res.fluctuations['mean'].reduction.trace.
+  submodel, fluctuation, targeting_submodel = self._solve_reduction(
