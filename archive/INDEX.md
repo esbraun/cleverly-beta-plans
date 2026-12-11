@@ -10,6 +10,8 @@ cleverly-tmle PR merged (UTC).
 
 | completed | row | title | cleverly-tmle PRs | files at |
 | --- | --- | --- | --- | --- |
+| 2026-12-11 | Fix-21 | Continuous-time hazards fitted on the window the targets read (bug from X131 Part C P0: censoring fit read the administrative end of follow-up) | #1082, #1125, #1132 | dd96ef1 |
+| 2026-12-10 | X160 | Targeting curves, external scores and exposure ranking (adversarial audit, wave 3) | #1114, #1123, #1127, #1131 | 6e16818 |
 | 2026-12-10 | X132 | Inverse-weight calibration and tested balance: binned inverse-weight identity and intervals on the balance tables, per mechanism and node; TMLE estimators only (Eric 2026-11-30); scope `rows/X132/scope.md` | #998, #1003, #1118, #1126, #1128 | ae1962b |
 | 2026-12-10 | X173 | Refutation: generated-outcome tests (adversarial audit, wave 4) | #1121, #1129 | 920fa84 |
 | 2026-12-10 | X152 | Point estimand extensions (adversarial audit, wave 3) | #1089, #1103 | e2b4197 |
