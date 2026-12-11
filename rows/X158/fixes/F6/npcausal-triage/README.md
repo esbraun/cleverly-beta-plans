@@ -132,3 +132,23 @@ adopted instead is a Lindeberg-type cap that binds with probability tending to z
   matter most).
 - A unit test: a planted row with `g-hat` 100 times too small must move the pair's point by less
   than a stated bound with the cap and by more than it without (deliberate-mutation witness).
+
+## Rev 3: binding scan on the acceptance study's seeds (tmle ad3b1483)
+
+Eric chose the vanishing cap (card, 12-11 15:34Z). `bindscan/bindscan.py 150` fits each acceptance
+cell's first 150 declared seeds at ad3b1483 (cap on); every fit where the cap binds is refitted
+with the cap off, so the comparison is paired. Raw lines `bindscan/bind150.jsonl.gz`, reading
+`bindscan/bind150-reading.txt`.
+
+- The cap binds far more often than "vanishing" suggests at these sizes: on 1,095 of the supported
+  pair-fits (about 11% of supported fits with node Kish in [60, 100); the alarm and twin laws, whose
+  H is heavy-tailed near the floor by design; contrast 6 and strata 2 fits in all). It binds on
+  oracle-density cells too, so it is not only a bad-density catch there.
+- Where it binds it moves the point by a median 0.24 SE (max 0.81) and shrinks the SE by a
+  median 7% (ratio 0.31-0.99).
+- Coverage, paired: 16 fits go from miss to cover, 11 from cover to miss. Band coverage on/off
+  (supported fits): [60,80) 0.9308/0.9316, [80,100) 0.9331/0.9328, [100,120) 0.9276/0.9261,
+  [180,200) 0.9255/0.9172, >=200 0.9423/0.9426.
+- Reading: the floor-60 acceptance verdict does not move; the cap changes these numbers by less
+  than the bands' MCSE and in no consistent direction. The acceptance study is not regenerated;
+  this paired scan is its record at the new commit (Opus implementation review to confirm).
