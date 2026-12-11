@@ -18,8 +18,16 @@
 - Open decisions: Eric's card (12-11) on the holdout failure: re-plan the forms (rev 6, fresh
   holdouts), ship per the declared rule (forest regression priced only), or ship this fit
   stating its miss. The 12-09 card (recalibrate / pilot / ship) is superseded.
-- Next step: per Eric's choice. For rev 6: plan with algorithm-shaped forms fitted to the
-  existing p02b records, new untouched holdouts (these have been read), Opus review, runner.
+- Rev 6 (re-plan, recommended option, done while the card waits): `plan-a1-rev6.md` rev 6.2
+  (Fable draft; Opus design reviews 5, 6, 7 remediated; gate now stated as same-session,
+  SPREAD never widened). p02c harness `probes/p02c_calibrate.py`, queue/heavy/seeds and
+  engine designs committed (5f8ef1d); brief `brief-calibrate-c.md` pins tmle d59c86c8,
+  ~16.3 h, 20 h hard stop, checkpoints to `claude/x138-calibrate-c`.
+- Next step: the coordinator holds the p02c runner until Eric answers the card; it starts it
+  if he picks the re-plan. Then write p03c_fit.py (rules in rev 6.2), refit with --final,
+  put COSTS into `_cost.py` (+ SPREAD docstring per rev 6), re-execute learner-choice
+  notebook, witnesses, merge #1098. If he picks a ship option: put the p03b fit in per that
+  option and merge.
 
 ## Log
 
@@ -35,3 +43,4 @@ One dated entry per step, newest last.
 - 2026-12-09: plan-a1 rev 5 and p02b probe; CI fixes for the cost preview on #1098; laptop thread arm done.
 - 12-09 18:20Z: p03b_fit.py written (plan-a1 rev 5 items 4, 6, 7 and review-4 rules; holdouts/engine only under --final). Smoke on the partial grid (classification core, 70 cells per member): (A) chosen for all three; lasso classifier LOCO RMSE 0.84 (beta at its 1.5 bound), watch on the full grid. Thread, laptop-agreement and factor paths exercised on substitute data; literals round-trip through _cost.
 - 12-11 05:45Z: p02b finished (#1574); p03b --final fails the holdout gate for 5 of 6 (member, task); card to Eric.
+- 2026-12-11 07:10Z: rev 6.2 plan through reviews 5-7; p02c harness and brief committed (5f8ef1d); runner held for Eric's card.
