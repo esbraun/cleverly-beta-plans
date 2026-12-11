@@ -1,0 +1,3 @@
+comparator drtmle is pending (the drtmle comparison ran in the study adaptive-iptw-pairing (X21-plan.md 3.6), on its own scenarios and seeds, with its R runner adaptive_iptw_pairing/run_study.R and the shared study_harness.R (its folds are drawn in Python) and the nuisance gate of the 1e-8 rule; its paired verdicts are published there. This gate study runs no R process, so its own paired cells read 0/0): no reference process runs
+run scratch: C:\Users\erics\AppData\Local\cleverly\runs\adaptive-iptw\8623432a4856
+regenerating adaptive-propensity IPTW: 4400 x n=2000
