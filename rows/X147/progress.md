@@ -3,13 +3,13 @@
 ## Current state
 
 - State: C1 to C7 done; C4 and C5 wait for X145's fuzzer and cross-check follow-up (still "not
-  ready" in harness/HOWTO.md). Fixing: F13 (filed from the #1007 review).
+  ready" in harness/HOWTO.md). All findings F1-F13 merged.
 - Pinned cleverly-tmle commit: `7fec4e78` (main, 2026-12-05).
 - Venv: `uv venv --python 3.13 && uv pip install -e ".[dev]" catboost polars pyarrow` in the
   cleverly-tmle clone (pandas 3.1.2, numpy 2.5.5, scikit-learn 1.9.1, polars 2.2.0, pyarrow
   26.0.1, narwhals 2.30.0).
 - Branches: plans `claude/x147-audit` (PR #1378 merged); cleverly-tmle `claude/x147-f3-cluster-nan`.
-- Open PRs: cleverly-tmle #1147 (F13 remainder, branch `claude/project-thread-g7jm0i`). Merged: #1004 (F3), #1013 (F4-F12, merge commit 7cfd5397, 2026-12-07);
+- Open PRs: none. F13 merged in #1069 and #1147 (89a6a571, 2026-12-11). Merged: #1004 (F3), #1013 (F4-F12, merge commit 7cfd5397, 2026-12-07);
   F1/F2 merged by the fix thread (#1007).
 - Running jobs: none.
 - Scratch: `/tmp/audit-X147` (harness specs and cell outputs; delete when the row closes).
@@ -17,8 +17,7 @@
   covariates lost on dedup"; F3 (major, NaN cluster id) owned here; minors F4-F12 for one batch
   PR after the majors. Findings review 1 clean after remediation (`findings-review-1.md`).
 - Open decisions: none.
-- Next step: merge cleverly-tmle #1147 (F13 remainder) once CI is green (thread "Fix X147-F13
-  for 0.2.11"); then read the fuzzer and cross-check output for this surface when X145's
+- Next step: read the fuzzer and cross-check output for this surface when X145's
   follow-up lands.
 
 ## Log
@@ -49,3 +48,4 @@ One dated entry per step, newest last.
   categorical copies read as unknown in benchmark and simulated_confounding. Fixed in #1147
   (`CausalData.strata_covariates`), Opus implementation review: no blocker, major and minors
   fixed. Error paths only; no study.
+- 2026-12-11: #1147 merged (89a6a571) after green CI. F13 closed.
