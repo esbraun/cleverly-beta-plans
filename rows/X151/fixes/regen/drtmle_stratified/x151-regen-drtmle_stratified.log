@@ -1,0 +1,127 @@
+run scratch: C:\Users\erics\AppData\Local\cleverly\runs\canonical-stratified-drtmle\7f8171bfe285
+regenerating DR-TMLE with baseline strata: 800 x n=2000
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 519B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c
+#2 DONE 0.6s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/3] FROM docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c
+#4 resolve docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c 0.0s done
+#4 DONE 0.0s
+
+#5 [2/3] RUN install2.r --error --skipinstalled remotes     && Rscript -e "remotes::install_github('benkeser/drtmle@538a3a264c1ca984b6d88978ca7f96165f43152c', upgrade = 'never', dependencies = NA)"     && Rscript -e "stopifnot(as.character(packageVersion('drtmle')) == '1.1.2')"
+#5 CACHED
+
+#6 [3/3] WORKDIR /work
+#6 CACHED
+
+#7 exporting to image
+#7 exporting layers done
+#7 exporting manifest sha256:310ac6a5343df937cf8d2a22a713fb51a5c5a5278c728eae43be6c38d70afa8d done
+#7 exporting config sha256:01b3d6ce409e33914d70a48fb29517f99dcb23a468d95118014d055fd8ea7b9b done
+#7 naming to docker.io/library/cleverly-drtmle-reference:538a3a2 done
+#7 unpacking to docker.io/library/cleverly-drtmle-reference:538a3a2 done
+#7 DONE 0.0s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/5cebf4q95hke835s8qnbn88lk
+calibration g000000001: peak_growth 44 MB, private_after_gc 979 MB, per_worker 1024 MB
+calibration: parent private 1099 MB; MemTotal 24032 MB, MemAvailable 21652 MB, cgroup limit none
+MemTotal 24032 MB, MemAvailable 21541 MB, cgroup limit none
+calibration: group g000000001: peak_growth 44 MB, private_after_gc 979 MB, per_worker 1024 MB
+declared per-worker MB: none
+parent private MB: 1098
+worker plan: granted 16, worker cap none, per-worker 1024 MB, factor 1.25, share 0.84999999999999998, available 21541 MB, workers 14, binding memory
+fitting 800 samples on 14 cores
+cleared 0 stale start markers without counting them as kills
+resumed: reused 0 groups, fitting 800
+completed 10/800 samples
+completed 30/800 samples
+completed 20/800 samples
+completed 40/800 samples
+completed 50/800 samples
+completed 60/800 samples
+completed 80/800 samples
+completed 70/800 samples
+completed 90/800 samples
+completed 100/800 samples
+completed 110/800 samples
+completed 120/800 samples
+completed 130/800 samples
+completed 140/800 samples
+completed 150/800 samples
+completed 170/800 samples
+completed 160/800 samples
+completed 180/800 samples
+completed 190/800 samples
+completed 200/800 samples
+completed 210/800 samples
+completed 220/800 samples
+completed 240/800 samples
+completed 230/800 samples
+completed 250/800 samples
+completed 260/800 samples
+completed 270/800 samples
+completed 280/800 samples
+completed 290/800 samples
+completed 300/800 samples
+completed 310/800 samples
+completed 320/800 samples
+completed 330/800 samples
+completed 340/800 samples
+completed 350/800 samples
+completed 360/800 samples
+completed 370/800 samples
+completed 380/800 samples
+completed 390/800 samples
+completed 400/800 samples
+completed 410/800 samples
+completed 420/800 samples
+completed 430/800 samples
+completed 440/800 samples
+completed 450/800 samples
+completed 460/800 samples
+completed 470/800 samples
+completed 480/800 samples
+completed 500/800 samples
+completed 490/800 samples
+completed 510/800 samples
+completed 520/800 samples
+completed 530/800 samples
+completed 540/800 samples
+completed 550/800 samples
+completed 560/800 samples
+completed 570/800 samples
+completed 580/800 samples
+completed 590/800 samples
+completed 600/800 samples
+completed 610/800 samples
+completed 630/800 samples
+completed 620/800 samples
+completed 640/800 samples
+completed 650/800 samples
+completed 660/800 samples
+completed 670/800 samples
+completed 680/800 samples
+completed 700/800 samples
+completed 690/800 samples
+completed 710/800 samples
+completed 720/800 samples
+completed 730/800 samples
+completed 740/800 samples
+completed 760/800 samples
+completed 750/800 samples
+completed 770/800 samples
+completed 780/800 samples
+completed 790/800 samples
+completed 800/800 samples
+retry loop: 800 groups, workers 14, chunk 8
+drtmle 1.1.2
+R R version 4.5.2 (2025-10-31)
