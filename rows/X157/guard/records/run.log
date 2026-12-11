@@ -25,3 +25,9 @@ case 146 5 100000 1 ok 1.09 GiB adj 1.09 GiB pss 1.71 GiB pred
 case 146 10 100000 1 ok 1.3 GiB adj 1.3 GiB pss 2.0 GiB pred
 case 146 10 100000 1 ok 1.32 GiB adj 1.32 GiB pss 2.0 GiB pred
 case 146 10 100000 1 ok 1.31 GiB adj 1.31 GiB pss 2.0 GiB pred
+case 146 20 100000 1 ok 1.67 GiB adj 1.67 GiB pss 2.58 GiB pred
+case 11 10 20000 2 ok 1.22 GiB adj 1.01 GiB pss 1.67 GiB pred
+case 11 10 20000 2 ok 1.14 GiB adj 0.99 GiB pss 1.67 GiB pred
+case 11 10 20000 2 ok 1.21 GiB adj 1.07 GiB pss 1.67 GiB pred
+case 11 20 20000 2 ok 1.78 GiB adj 1.63 GiB pss 2.09 GiB pred
+case 11 5 100000 2 ok 1.81 GiB adj 1.65 GiB pss 2.99 GiB pred
