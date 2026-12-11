@@ -25,11 +25,19 @@
   changed. Attempt 1 data not reused; its sealed.jsonl stays hashed and unopened
   (sha256 7518fa57...). Review 8 (Opus): ready (d0d8ec5d); projection room is thin (~17.9 h
   vs 18.22 h), disclosed in section 6.
-- Next step: attempt 2 runner (Sonnet medium) from `brief-calibrate-c.md` at d0d8ec5d or later,
-  results to `claude/x138-calibrate-d`, reports to "Finish X138 part A". Meanwhile write
-  p03c_fit.py. Then refit with --final, COSTS + SPREAD docstring into `_cost.py`, merge main
-  into #1098 (it has a conflict), re-execute learner-choice notebook, witnesses p04/p06/p08,
-  results plans PR, merge #1098.
+- Attempt 2 runner thread "Run X138 cost calibration D" started 12-11 21:11Z (~18 h), results
+  to `claude/x138-calibrate-d`.
+- p03c_fit.py written (bc073cc8; forest floor fix 10569a04), smoke-tested on synthetic records.
+  Real run: `python rows/X138/probes/p03c_fit.py --records rows/X138/probes/p02c-attempt-2
+  --queue rows/X138/probes/p02c-records/queue.json --out rows/X138/probes --tmle <tmle>/src`,
+  commit p03c-frozen.json + p03c-fit.txt, then the same with `--final` once.
+- tmle #1098: main merged (9d98f57e) and rev 6.3 forms + four-count shape in the library
+  (26c5603b: form classes, NotPriced/UNPRICED, total suppressed when boosting unpriced,
+  test_cost_forms.py; targeted tests pass). COSTS empty until p03c. CI runs of that push
+  cancelled on purpose.
+- Next step: after attempt 2, p03c fit + --final, fill COSTS/UNPRICED/docstring, Opus
+  implementation review of 26c5603b + COSTS commit, docs_impact waivers in the PR body,
+  re-execute learner-choice notebook, witnesses p04/p06/p08, results plans PR, merge #1098.
 
 ## Log
 
@@ -47,3 +55,4 @@ One dated entry per step, newest last.
 - 12-11 05:45Z: p02b finished (#1574); p03b --final fails the holdout gate for 5 of 6 (member, task); card to Eric.
 - 2026-12-11 07:10Z: rev 6.2 plan through reviews 5-7; p02c harness and brief committed (5f8ef1d); runner held for Eric's card.
 - 2026-12-11: Eric picked the re-plan; p02c attempt 1 stopped (discards); rev 6.3 fix (c34efa06), review 8 ready (d0d8ec5d); attempt 2 requested.
+- 2026-12-11 22:00Z: p03c_fit.py (bc073cc8, 10569a04); library forms on #1098 (26c5603b); attempt 2 running.
