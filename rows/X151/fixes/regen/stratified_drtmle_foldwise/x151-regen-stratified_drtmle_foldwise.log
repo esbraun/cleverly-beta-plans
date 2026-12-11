@@ -39,3 +39,5 @@ run scratch: /root/.cache/cleverly/runs/stratified-drtmle-foldwise/e1964b1ac310
 regenerating DR-TMLE with baseline strata and fold-wise reduced regressions: 4000 x n=2000
 reusing the cached Python phase in /root/.cache/cleverly/runs/stratified-drtmle-foldwise/e1964b1ac310
 cleverly-drtmle-foldwise/properties: reusing 3421 checkpointed replicates
+/tmp/claude-0/x151-regen-stratified_drtmle_foldwise/src/cleverly/estimators/tmle.py:7938: ConvergenceWarning: the doubly-robust alternation of the 'mean' targeting step ran out of its 100 rounds without meeting its tolerance. The closing scores can still look solved while the state has not settled, so the standard errors may not describe this estimate. Inspect res.fluctuations['mean'].reduction.trace.
+  submodel, fluctuation, targeting_submodel = self._solve_reduction(
