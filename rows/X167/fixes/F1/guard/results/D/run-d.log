@@ -1,3 +1,6 @@
 pair10k: completed wall=675.1s learner=0.0s overhead=675.1s peak=4.34GB fits=0 planned=None
 /tmp/x167-cal/out-pin/pair10k
 pair10k completed 4655357952 [715, 671, 675, 679]
+pair10k: completed wall=551.2s learner=0.0s overhead=551.2s peak=0.85GB fits=0 planned=None
+/tmp/x167-cal/out-branch/pair10k
+pair10k completed 913227776 [557, 551, 544, 562]
