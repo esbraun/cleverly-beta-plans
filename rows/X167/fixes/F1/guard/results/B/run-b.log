@@ -1,0 +1,123 @@
+cal-n10000-p100-T5-R2-default-m1-j1-full-rss: completed wall=-s learner=-s overhead=-s peak=0.81GB fits=0 planned=None
+/tmp/x167-cal/out/cal-n10000-p100-T5-R2-default-m1-j1-full-rss
+cal-n10000-p100-T5-R2-default-m1-j1-full-rss completed 867213312 [502]
+cal-n10000-p100-T5-R2-default-m1-j1-rss: completed wall=-s learner=-s overhead=-s peak=0.81GB fits=0 planned=None
+/tmp/x167-cal/out/cal-n10000-p100-T5-R2-default-m1-j1-rss
+cal-n10000-p100-T5-R2-default-m1-j1-rss completed 866242560 [59]
+cal-n10000-p100-T5-R2-default-m1-j1-traced: completed wall=-s learner=-s overhead=-s peak=0.89GB fits=0 planned=None
+/tmp/x167-cal/out/cal-n10000-p100-T5-R2-default-m1-j1-traced
+cal-n10000-p100-T5-R2-default-m1-j1-traced completed 952860672 [81]
+cal-n10000-p100-T5-R2-tiny-m1-j1-rss: completed wall=-s learner=-s overhead=-s peak=0.82GB fits=0 planned=None
+/tmp/x167-cal/out/cal-n10000-p100-T5-R2-tiny-m1-j1-rss
+cal-n10000-p100-T5-R2-tiny-m1-j1-rss completed 881160192 [36]
+cal-n10000-p100-T5-R2-tiny-m1-j1-traced: completed wall=-s learner=-s overhead=-s peak=0.93GB fits=0 planned=None
+/tmp/x167-cal/out/cal-n10000-p100-T5-R2-tiny-m1-j1-traced
+cal-n10000-p100-T5-R2-tiny-m1-j1-traced completed 994488320 [51]
+cal-n2000-p100-T5-R2-default-m1-j1-rss: completed wall=-s learner=-s overhead=-s peak=0.73GB fits=0 planned=None
+/tmp/x167-cal/out/cal-n2000-p100-T5-R2-default-m1-j1-rss
+cal-n2000-p100-T5-R2-default-m1-j1-rss completed 780218368 [15]
+cal-n2000-p100-T5-R2-default-m1-j1-traced: completed wall=-s learner=-s overhead=-s peak=0.81GB fits=0 planned=None
+/tmp/x167-cal/out/cal-n2000-p100-T5-R2-default-m1-j1-traced
+cal-n2000-p100-T5-R2-default-m1-j1-traced completed 864501760 [23]
+cal-n2000-p100-T5-R2-tiny-m1-j1-rss: completed wall=-s learner=-s overhead=-s peak=0.75GB fits=0 planned=None
+/tmp/x167-cal/out/cal-n2000-p100-T5-R2-tiny-m1-j1-rss
+cal-n2000-p100-T5-R2-tiny-m1-j1-rss completed 806154240 [8]
+cal-n2000-p100-T5-R2-tiny-m1-j1-traced: completed wall=-s learner=-s overhead=-s peak=0.83GB fits=0 planned=None
+/tmp/x167-cal/out/cal-n2000-p100-T5-R2-tiny-m1-j1-traced
+cal-n2000-p100-T5-R2-tiny-m1-j1-traced completed 888774656 [16]
+cal-n30000-p100-T5-R2-default-m1-j1-rss: completed wall=-s learner=-s overhead=-s peak=0.96GB fits=0 planned=None
+/tmp/x167-cal/out/cal-n30000-p100-T5-R2-default-m1-j1-rss
+cal-n30000-p100-T5-R2-default-m1-j1-rss completed 1027047424 [145]
+cal-n30000-p100-T5-R2-default-m1-j1-traced: completed wall=-s learner=-s overhead=-s peak=1.03GB fits=0 planned=None
+/tmp/x167-cal/out/cal-n30000-p100-T5-R2-default-m1-j1-traced
+cal-n30000-p100-T5-R2-default-m1-j1-traced completed 1105510400 [201]
+cal-n30000-p100-T5-R2-default-m1-j4-rss: completed wall=-s learner=-s overhead=-s peak=2.61GB fits=0 planned=None
+/tmp/x167-cal/out/cal-n30000-p100-T5-R2-default-m1-j4-rss
+cal-n30000-p100-T5-R2-default-m1-j4-rss completed 2804002816 [84]
+cal-n30000-p100-T5-R2-default-m1-j4-traced: completed wall=-s learner=-s overhead=-s peak=2.69GB fits=0 planned=None
+/tmp/x167-cal/out/cal-n30000-p100-T5-R2-default-m1-j4-traced
+cal-n30000-p100-T5-R2-default-m1-j4-traced completed 2888700928 [86]
+cal-n30000-p100-T5-R2-tiny-m1-j1-rss: completed wall=-s learner=-s overhead=-s peak=1.01GB fits=0 planned=None
+/tmp/x167-cal/out/cal-n30000-p100-T5-R2-tiny-m1-j1-rss
+cal-n30000-p100-T5-R2-tiny-m1-j1-rss completed 1083211776 [90]
+cal-n30000-p100-T5-R2-tiny-m1-j1-traced: completed wall=-s learner=-s overhead=-s peak=1.12GB fits=0 planned=None
+/tmp/x167-cal/out/cal-n30000-p100-T5-R2-tiny-m1-j1-traced
+cal-n30000-p100-T5-R2-tiny-m1-j1-traced completed 1206362112 [120]
+cal-n5000-p100-T3-R2-tiny-m1-j1-rss: completed wall=-s learner=-s overhead=-s peak=0.76GB fits=0 planned=None
+/tmp/x167-cal/out/cal-n5000-p100-T3-R2-tiny-m1-j1-rss
+cal-n5000-p100-T3-R2-tiny-m1-j1-rss completed 813301760 [15]
+cal-n5000-p100-T3-R2-tiny-m1-j1-traced: completed wall=-s learner=-s overhead=-s peak=0.83GB fits=0 planned=None
+/tmp/x167-cal/out/cal-n5000-p100-T3-R2-tiny-m1-j1-traced
+cal-n5000-p100-T3-R2-tiny-m1-j1-traced completed 895733760 [22]
+cal-n5000-p100-T5-R1-tiny-m1-j1-rss: completed wall=-s learner=-s overhead=-s peak=0.77GB fits=0 planned=None
+/tmp/x167-cal/out/cal-n5000-p100-T5-R1-tiny-m1-j1-rss
+cal-n5000-p100-T5-R1-tiny-m1-j1-rss completed 831451136 [13]
+cal-n5000-p100-T5-R1-tiny-m1-j1-traced: completed wall=-s learner=-s overhead=-s peak=0.87GB fits=0 planned=None
+/tmp/x167-cal/out/cal-n5000-p100-T5-R1-tiny-m1-j1-traced
+cal-n5000-p100-T5-R1-tiny-m1-j1-traced completed 929742848 [21]
+cal-n5000-p100-T5-R2-default-m1-j1-b1024-rss: completed wall=-s learner=-s overhead=-s peak=0.90GB fits=0 planned=None
+/tmp/x167-cal/out/cal-n5000-p100-T5-R2-default-m1-j1-b1024-rss
+cal-n5000-p100-T5-R2-default-m1-j1-b1024-rss completed 963788800 [20]
+cal-n5000-p100-T5-R2-default-m1-j1-b1024-traced: completed wall=-s learner=-s overhead=-s peak=1.05GB fits=0 planned=None
+/tmp/x167-cal/out/cal-n5000-p100-T5-R2-default-m1-j1-b1024-traced
+cal-n5000-p100-T5-R2-default-m1-j1-b1024-traced completed 1128292352 [27]
+cal-n5000-p100-T5-R2-default-m1-j1-rss: completed wall=-s learner=-s overhead=-s peak=0.76GB fits=0 planned=None
+/tmp/x167-cal/out/cal-n5000-p100-T5-R2-default-m1-j1-rss
+cal-n5000-p100-T5-R2-default-m1-j1-rss completed 813137920 [25]
+cal-n5000-p100-T5-R2-default-m1-j1-traced: completed wall=-s learner=-s overhead=-s peak=0.84GB fits=0 planned=None
+/tmp/x167-cal/out/cal-n5000-p100-T5-R2-default-m1-j1-traced
+cal-n5000-p100-T5-R2-default-m1-j1-traced completed 901394432 [41]
+cal-n5000-p100-T5-R2-tiny-m1-j1-rss: completed wall=-s learner=-s overhead=-s peak=0.78GB fits=0 planned=None
+/tmp/x167-cal/out/cal-n5000-p100-T5-R2-tiny-m1-j1-rss
+cal-n5000-p100-T5-R2-tiny-m1-j1-rss completed 839319552 [18]
+cal-n5000-p100-T5-R2-tiny-m1-j1-traced: completed wall=-s learner=-s overhead=-s peak=0.86GB fits=0 planned=None
+/tmp/x167-cal/out/cal-n5000-p100-T5-R2-tiny-m1-j1-traced
+cal-n5000-p100-T5-R2-tiny-m1-j1-traced completed 928555008 [28]
+cal-n5000-p100-T5-R2-tiny-m1-j4-rss: completed wall=-s learner=-s overhead=-s peak=2.25GB fits=0 planned=None
+/tmp/x167-cal/out/cal-n5000-p100-T5-R2-tiny-m1-j4-rss
+cal-n5000-p100-T5-R2-tiny-m1-j4-rss completed 2417213440 [13]
+cal-n5000-p100-T5-R2-tiny-m1-j4-traced: completed wall=-s learner=-s overhead=-s peak=2.42GB fits=0 planned=None
+/tmp/x167-cal/out/cal-n5000-p100-T5-R2-tiny-m1-j4-traced
+cal-n5000-p100-T5-R2-tiny-m1-j4-traced completed 2601643008 [13]
+cal-n5000-p100-T5-R2-tiny-m5-j1-rss: completed wall=-s learner=-s overhead=-s peak=0.81GB fits=0 planned=None
+/tmp/x167-cal/out/cal-n5000-p100-T5-R2-tiny-m5-j1-rss
+cal-n5000-p100-T5-R2-tiny-m5-j1-rss completed 873771008 [78]
+cal-n5000-p100-T5-R2-tiny-m5-j1-traced: completed wall=-s learner=-s overhead=-s peak=0.90GB fits=0 planned=None
+/tmp/x167-cal/out/cal-n5000-p100-T5-R2-tiny-m5-j1-traced
+cal-n5000-p100-T5-R2-tiny-m5-j1-traced completed 970215424 [111]
+cal-n5000-p100-T5-R4-default-m1-j1-rss: completed wall=-s learner=-s overhead=-s peak=0.77GB fits=0 planned=None
+/tmp/x167-cal/out/cal-n5000-p100-T5-R4-default-m1-j1-rss
+cal-n5000-p100-T5-R4-default-m1-j1-rss completed 824545280 [38]
+cal-n5000-p100-T5-R4-default-m1-j1-traced: completed wall=-s learner=-s overhead=-s peak=0.84GB fits=0 planned=None
+/tmp/x167-cal/out/cal-n5000-p100-T5-R4-default-m1-j1-traced
+cal-n5000-p100-T5-R4-default-m1-j1-traced completed 901185536 [52]
+cal-n5000-p100-T5-R4-tiny-m1-j1-rss: completed wall=-s learner=-s overhead=-s peak=0.79GB fits=0 planned=None
+/tmp/x167-cal/out/cal-n5000-p100-T5-R4-tiny-m1-j1-rss
+cal-n5000-p100-T5-R4-tiny-m1-j1-rss completed 844496896 [24]
+cal-n5000-p100-T5-R4-tiny-m1-j1-traced: completed wall=-s learner=-s overhead=-s peak=0.88GB fits=0 planned=None
+/tmp/x167-cal/out/cal-n5000-p100-T5-R4-tiny-m1-j1-traced
+cal-n5000-p100-T5-R4-tiny-m1-j1-traced completed 943616000 [35]
+cal-n5000-p100-T8-R2-default-m1-j1-rss: completed wall=-s learner=-s overhead=-s peak=0.79GB fits=0 planned=None
+/tmp/x167-cal/out/cal-n5000-p100-T8-R2-default-m1-j1-rss
+cal-n5000-p100-T8-R2-default-m1-j1-rss completed 850448384 [35]
+cal-n5000-p100-T8-R2-default-m1-j1-traced: completed wall=-s learner=-s overhead=-s peak=0.88GB fits=0 planned=None
+/tmp/x167-cal/out/cal-n5000-p100-T8-R2-default-m1-j1-traced
+cal-n5000-p100-T8-R2-default-m1-j1-traced completed 947691520 [52]
+cal-n5000-p100-T8-R2-tiny-m1-j1-rss: completed wall=-s learner=-s overhead=-s peak=0.79GB fits=0 planned=None
+/tmp/x167-cal/out/cal-n5000-p100-T8-R2-tiny-m1-j1-rss
+cal-n5000-p100-T8-R2-tiny-m1-j1-rss completed 846151680 [23]
+cal-n5000-p100-T8-R2-tiny-m1-j1-traced: completed wall=-s learner=-s overhead=-s peak=0.89GB fits=0 planned=None
+/tmp/x167-cal/out/cal-n5000-p100-T8-R2-tiny-m1-j1-traced
+cal-n5000-p100-T8-R2-tiny-m1-j1-traced completed 954146816 [33]
+cal-n5000-p20-T5-R2-tiny-m1-j1-rss: completed wall=-s learner=-s overhead=-s peak=0.67GB fits=0 planned=None
+/tmp/x167-cal/out/cal-n5000-p20-T5-R2-tiny-m1-j1-rss
+cal-n5000-p20-T5-R2-tiny-m1-j1-rss completed 715911168 [10]
+cal-n5000-p20-T5-R2-tiny-m1-j1-traced: completed wall=-s learner=-s overhead=-s peak=0.78GB fits=0 planned=None
+/tmp/x167-cal/out/cal-n5000-p20-T5-R2-tiny-m1-j1-traced
+cal-n5000-p20-T5-R2-tiny-m1-j1-traced completed 836915200 [22]
+cal-n5000-p400-T5-R2-tiny-m1-j1-rss: completed wall=-s learner=-s overhead=-s peak=1.52GB fits=0 planned=None
+/tmp/x167-cal/out/cal-n5000-p400-T5-R2-tiny-m1-j1-rss
+cal-n5000-p400-T5-R2-tiny-m1-j1-rss completed 1634091008 [37]
+cal-n5000-p400-T5-R2-tiny-m1-j1-traced: completed wall=-s learner=-s overhead=-s peak=1.34GB fits=0 planned=None
+/tmp/x167-cal/out/cal-n5000-p400-T5-R2-tiny-m1-j1-traced
+cal-n5000-p400-T5-R2-tiny-m1-j1-traced completed 1434955776 [54]
