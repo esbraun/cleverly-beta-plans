@@ -2,20 +2,18 @@
 
 ## Current state
 
-- State: F7 is the only open finding (gates 0.2.11, Eric 12-11). Thread "Fix X157-F7 for 0.2.11"
-  owns it. Plan rev 3 (`fix-F7-plan.md`, two reviews) stands; its measurement run 1 (12-07, main
-  `530661c9`) stopped after 23 of 95 cells (`guard/records-530661c9/`). X137 parts 2a and 4
-  changed the IPSI and SDR fits since, so run 2 measures at main `a1d96b03`.
-- Recheck at `a1d96b03` (width 155, n 100k, F 10, censored, 3 tilts): j 4 predicted 16.41 GiB
-  against 6.75 GiB measured RSS (6.03 GiB PSS; 5 respawns); j 1 predicted 2.00 against 1.30.
-  Per worker about 0.79 draws (table: 1.39); parent rise 1.08 GiB (model (m-1) d = 1.42).
-- Findings: F1-F3, F10 fixed; F4, F5, F8, F9 merged (#1073); F6 fixed by X137 (#1143); F7 open.
-- Branches: plans `claude/project-thread-amct75` (thread), `claude/x157-guard-run2` (runner brief,
-  `guard/brief.md`), checkpoints `claude/x157-guard-run2-ckpt`; cleverly-tmle
-  `claude/project-thread-amct75`.
-- Running jobs: run 2 runner (asked of the coordinator 12-11).
-- Open decisions: none.
-- Next step: Opus review of plan rev 4 (fixed term c, `guard/fit/`), then implement, PR.
+- State: F7 implemented and reviewed; cleverly-tmle #1149 (branch `claude/project-thread-amct75`,
+  `7d57a623`) in CI, admin-merge when green. Plan rev 4 (`fix-F7-plan.md`): IPSI and SDR shares
+  refit as (w, m, c) with a fixed per-fold-count term c (`guard/fit/fitshare.py`, `fit.out`).
+  Over 96 rows the prediction reads 1.29 to 2.24 of the measured footprint; the audit cell
+  (IPSI F10 100k) reads 1.80 to 1.97 (was 3.4).
+- Findings: F1-F3, F10 fixed; F4, F5, F8, F9 merged (#1073); F6 fixed by X137 (#1143); F7 in #1149.
+- Known limits (in the reference): SDR F3/F5/F20 and IPSI F3 have no 100k rows, so c = 0 and they
+  may still over-predict at 100k; above 20 folds the per-component extrapolation steps up
+  (conservative). Follow-up after 0.2.11: measure those cells at 100k on current code.
+- Branches: plans `claude/project-thread-amct75`; cleverly-tmle `claude/project-thread-amct75`.
+- Running jobs: none. Open decisions: none.
+- Next step: merge #1149, close the row (`tools/plans.py close-row`), tell the coordinator.
 
 ## Log
 
@@ -40,3 +38,6 @@ One dated entry per step, newest last.
   `a1d96b03`; run 2 brief written (run 1 stale after X137 parts 2a and 4).
 - 2026-12-11: run 2 recorded (95/95, plans 6b3e55ae); plan rev 4: cause 6 (fixed overhead as a
   multiple of the draw), route = per-F fixed term c refitted by `guard/fit/fitshare.py`.
+- 2026-12-12: run 2 and run 3 recorded (`guard/records/`, `guard/records-run3/`); plan rev 4
+  (fixed term c) implemented; Opus implementation review (1 blocker: stale `1.96` allow-list
+  entry; 5 minors) remediated; cleverly-tmle #1149 opened.

@@ -9,9 +9,10 @@ large n (cause 6).
 Rows: every parallel (j >= 2) run of the X157 run 2 records (``records.jsonl``: G is the adjusted
 footprint, P the PSS rise) and the archived cold rows of X106 J2d rev 9 (``archived/``, G only,
 with ``d`` recomputed by the current ``draw_bytes`` in ``archived/draw.json``).  An archived row is
-superseded when run 2 measured its family, fold count and n again: the archived rows ran on
-pre-X137 code, and at the one re-measured shape (IPSI T8, F 10, 100k, j 4) current code uses about
-35% less.
+superseded when run 2 measured its family, fold count and n again, whatever the shape: the archived
+rows ran on pre-X137 code, and at the one re-measured shape (IPSI T8, F 10, 100k, j 4) current code
+uses about 35% less.  That drops four archived IPSI T8 rows (F 10 and 20, 20k, j 2 and 4) whose
+shape run 2 measured only at T5; at the installed points they would read 1.50 to 1.85.
 
 Per family and fold count of the grid {3, 5, 10, 20}, a two-stage linear program:
   safety     M U >= max(FLOOR G, P, G) on every row of that fold count;
@@ -19,7 +20,8 @@ Per family and fold count of the grid {3, 5, 10, 20}, a two-stage linear program
   stage 1    minimise the largest M U / G over the rows (the 200k linearity cell excepted);
   then       at that largest ratio, minimise c (the term that does not grow with n), then m, then w;
 with m >= 1 and w, c >= 0.  w and m are then rounded up to three decimals and c up to a whole MiB,
-which keeps every constraint.  Rows at fold counts off the grid (SDR 7) are checked through
+less a tolerance for solver noise (1e-7 and 10 KiB), and ``main()`` checks the floor again on the
+rounded points.  Rows at fold counts off the grid (SDR 7) are checked through
 ``share()``'s interpolation, not fitted.
 
 Usage: ``python fitshare.py [records.jsonl ...]`` (default: run 2 and run 3's current-code records); prints the fit and every row's ratio, and the JSON
@@ -56,14 +58,21 @@ def rows(records: list[Path]) -> list[dict]:
         if r["status"] != "ok" or p["jobs"] < 2 or p["family"] not in FAMILIES:
             continue
         out.append(
-            dict(
-                family=p["family"], folds=p["folds"], n=r["cell"]["n"], jobs=p["jobs"],
-                draw=p["draw"], band=p["band"], G=r["adjusted"], P=r["pss_rise_peak"],
-                source="run2", label=json.dumps(r["cell"].get("case", "audit"), sort_keys=True),
+            {
+                "family": p["family"],
+                "folds": p["folds"],
+                "n": r["cell"]["n"],
+                "jobs": p["jobs"],
+                "draw": p["draw"],
+                "band": p["band"],
+                "G": r["adjusted"],
+                "P": r["pss_rise_peak"],
+                "source": "run2",
+                "label": json.dumps(r["cell"].get("case", "audit"), sort_keys=True),
                 # The 200k linearity cell checks growth above the fitted range: it is held to
                 # the safety rule but does not enter the sharpness objective.
-                check=r["cell"].get("tag") == "linearity",
-            )
+                "check": r["cell"].get("tag") == "linearity",
+            }
         )
     measured = {(r["family"], r["folds"], r["n"]) for r in out}
     draws = json.loads((HERE / "archived" / "draw.json").read_text())
@@ -75,17 +84,26 @@ def rows(records: list[Path]) -> list[dict]:
             if r["status"] == "ok":
                 november[(json.dumps(case, sort_keys=True), r["n"], r["n_jobs"])] = r["adjusted"]
             if (
-                r["status"] != "ok" or r["n_jobs"] < 2 or case.get("boot")
+                r["status"] != "ok"
+                or r["n_jobs"] < 2
+                or case.get("boot")
                 or case["est"] not in FAMILIES
                 or (case["est"], case["folds"], r["n"]) in measured
             ):
                 continue
             out.append(
-                dict(
-                    family=case["est"], folds=case["folds"], n=r["n"], jobs=r["n_jobs"],
-                    draw=draws[f"{r['case']}|{r['n']}"], band=0.0, G=r["adjusted"], P=0,
-                    source="J2d-rev9", label=r["case"],
-                )
+                {
+                    "family": case["est"],
+                    "folds": case["folds"],
+                    "n": r["n"],
+                    "jobs": r["n_jobs"],
+                    "draw": draws[f"{r['case']}|{r['n']}"],
+                    "band": 0.0,
+                    "G": r["adjusted"],
+                    "P": 0,
+                    "source": "J2d-rev9",
+                    "label": r["case"],
+                }
             )
     out.extend(drift(out, november))
     return out
@@ -114,7 +132,8 @@ def drift(out: list[dict], november: dict) -> list[dict]:
     return [
         dict(r, G=r["G"] * env, P=0, source="drift")
         for r in out
-        if r["source"] == "run2" and (json.loads(r["label"]) if r["label"] != '"audit"' else None)
+        if r["source"] == "run2"
+        and (json.loads(r["label"]) if r["label"] != '"audit"' else None)
         and (json.dumps(json.loads(r["label"]), sort_keys=True), r["n"]) in shapes
     ]
 
@@ -149,8 +168,12 @@ def slopes(group: list[dict]) -> list[tuple[int, float]]:
     return out
 
 
-def fit(group: list[dict], folds: int) -> tuple[float, float, float]:
-    """``(w, m, c)`` at one fold count, rounded up."""
+def fit(group: list[dict], folds: int, *, fixed_term: bool = True) -> tuple[float, float, float]:
+    """``(w, m, c)`` at one fold count, rounded up.
+
+    ``fixed_term=False`` holds ``c`` at zero, the pure per-draw share that the guard carried
+    before X157-F7; the guard's tests use it as a control.
+    """
     # Every row is divided by its G and c is in GiB, so the program is well scaled.
     a_safe, b_safe, a_ratio, b_ratio = [], [], [], []
     for r in group:
@@ -167,7 +190,7 @@ def fit(group: list[dict], folds: int) -> tuple[float, float, float]:
         a_safe.append(np.array([-MARGIN * k, -MARGIN, 0.0, 0.0]))
         b_safe.append(-slope)
     a, b = np.array(a_safe + a_ratio), np.array(b_safe + b_ratio)
-    bounds = [(0, None), (1.0, None), (0, None), (0, None)]
+    bounds = [(0, None), (1.0, None), (0, None if fixed_term else 0), (0, None)]
     first = linprog([0, 0, 0, 1], A_ub=a, b_ub=b, bounds=bounds)
     assert first.status == 0, first.message
     # Then, at that largest ratio, the smallest c, then the smallest m, then the smallest w, so
@@ -183,8 +206,11 @@ def fit(group: list[dict], folds: int) -> tuple[float, float, float]:
         bounds[i] = (bounds[i][0], x[i] * (1 + 1e-9) + 1e-12)
     w, m, c, _ = x
     c *= GIB
-    return (math.ceil(w * 1000 - 1e-4) / 1000, math.ceil(m * 1000 - 1e-4) / 1000,
-            math.ceil(c / MIB - 1e-2) * MIB)
+    return (
+        math.ceil(w * 1000 - 1e-4) / 1000,
+        math.ceil(m * 1000 - 1e-4) / 1000,
+        math.ceil(c / MIB - 1e-2) * MIB,
+    )
 
 
 def share(points: list[tuple[int, float, float, int]], folds: int) -> tuple[float, float, float]:
@@ -220,8 +246,10 @@ def main(records: list[Path]) -> dict[str, list[list[float]]]:
         low = min(low, ratio)
         assert predicted >= r["P"] and ratio >= FLOOR - 1e-9, (r, ratio)
         p = f"{predicted / r['P']:9.2f}" if r["P"] else "        -"
-        print(f"{r['family']:5} {r['folds']:2} {r['source']:9} {r['n']:6} {r['jobs']}"
-              f"  {ratio:9.3f}  {p}  {r['label']}")
+        print(
+            f"{r['family']:5} {r['folds']:2} {r['source']:9} {r['n']:6} {r['jobs']}"
+            f"  {ratio:9.3f}  {p}  {r['label']}"
+        )
     print(f"\nlowest predict/G {low:.3f}")
     print(json.dumps(points))
     return points
@@ -230,5 +258,8 @@ def main(records: list[Path]) -> dict[str, list[list[float]]]:
 if __name__ == "__main__":
     main(
         [Path(a) for a in sys.argv[1:]]
-        or [HERE.parent / "records" / "records.jsonl", HERE.parent / "records-run3" / "current.jsonl"]
+        or [
+            HERE.parent / "records" / "records.jsonl",
+            HERE.parent / "records-run3" / "current.jsonl",
+        ]
     )
