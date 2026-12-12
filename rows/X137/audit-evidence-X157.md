@@ -4,15 +4,15 @@ X157 measured incremental fits through the study API with the X145 harness on cl
 `4e57880a`, 4 cloud cores, 16 GB, no other load. Two routes:
 
 - point: `IncrementalEffect` with tilts 1, 2 and 0.5 on a point design (binary treatment,
-  cross-fitted, 10 folds), route [`rows/X157/probes/incremental_route.py`](../X157/probes/incremental_route.py);
+  cross-fitted, 10 folds), route [`rows/X137/x157-evidence/incremental_route.py`](x157-evidence/incremental_route.py);
 - IPSI: the same tilts by `method="ipsi"` on the harness `longitudinal` family (5 nodes, 100
   baseline and 10 time-varying covariates per node, censoring, 10 folds), route
-  [`rows/X157/probes/ipsi_route.py`](../X157/probes/ipsi_route.py). A design is
+  [`rows/X137/x157-evidence/ipsi_route.py`](x157-evidence/ipsi_route.py). A design is
   8 x n x (widest history + 1) bytes.
 
 L0 is the cheap learner, one worker. Tables:
-[`rows/X157/scale/point-L0-table.md`](../X157/scale/point-L0-table.md) and
-[`rows/X157/scale/ipsi-L0-table.md`](../X157/scale/ipsi-L0-table.md). CatBoost cells (R1, R2,
+[`rows/X137/x157-evidence/point-L0-table.md`](x157-evidence/point-L0-table.md) and
+[`rows/X137/x157-evidence/ipsi-L0-table.md`](x157-evidence/ipsi-L0-table.md). CatBoost cells (R1, R2,
 threads, default) are on runner branches `claude/x157-scale-A` (plans #1448) and
 `claude/x157-scale-B`.
 
@@ -33,7 +33,9 @@ threads, default) are on runner branches `claude/x157-scale-A` (plans #1448) and
 - `planned_fits` equals the counted fits on every cell (20 point, 350 IPSI).
 - IPSI R1 with `thread_limit(4)`: 3,235 s, peak 2.18 GB (runner A).
 - Point R1 (CatBoost, one worker): 150 s wall, 139.8 s learner, 10.4 s overhead, peak 1.48 GB
-  (2.2 designs); [`rows/X157/scale/point-R1-table.md`](../X157/scale/point-R1-table.md).
+  (2.2 designs); [`rows/X137/x157-evidence/point-R1-table.md`](x157-evidence/point-R1-table.md).
 - IPSI R2 (CatBoost, 100k x 300, runner B, plans #1470): 6,928 s cold, peak 3.87 GB, 3.25 GB
   above the data, 11.4 designs: R2 also breaches the 8-design line (X157-F6). Fits 350 =
   planned.
+
+The X157 route and tables moved here when X157 closed (2026-12-12). Recorded `spec.json` and `record.json` files under `part4/ladder/` still name the old `rows/X157/probes/ipsi_route.py` path; rerun them with `rows/X137/x157-evidence/ipsi_route.py`.

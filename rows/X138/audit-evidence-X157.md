@@ -5,9 +5,9 @@ library: its cost belongs to X138.
 
 | cell | route | data | status | peak GB |
 | --- | --- | --- | --- | --- |
-| IPSI, every learner left at its default (default `SuperLearner` library) | `rows/X157/probes/ipsi_route.py:build`, three tilts, `n_jobs=1`, BLAS at one thread | longitudinal, n = 100,000, p = 100 | `timed_out` at the 18,000 s cell budget during the cold fit | 1.43 |
+| IPSI, every learner left at its default (default `SuperLearner` library) | `rows/X137/x157-evidence/ipsi_route.py:build`, three tilts, `n_jobs=1`, BLAS at one thread | longitudinal, n = 100,000, p = 100 | `timed_out` at the 18,000 s cell budget during the cold fit | 1.43 |
 
-Record and spec: `rows/X157/scale/ladder-B/build-default/` (plans #1470), X145 harness, 4 cloud
+Record and spec: `rows/X138/x157-evidence/build-default/` (plans #1470), X145 harness, 4 cloud
 cores. With CatBoost the same route fits in 3,340 s at R1 (runner A, plans #1448), so the default
 library is more than 5.4 times slower here.
 
