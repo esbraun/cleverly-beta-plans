@@ -245,3 +245,7 @@ One dated entry per step, newest last.
   records on shared seed roots (small-sample-wald, fold-targeted-cvtmle, weighted-tmle, multi-arm
   tmle/ctmle-selector/ctmle-oat); the regen keeps its declared seeds by design - decide the
   SHARED_ROOTS treatment at the implementation review.
+- 11:05Z S2R3 (band_t_reference at b9de19ae53) GREEN: 77/77 property rows pass, 0 lost replicates;
+  collected to tmle rnoq4v 42996262aa (cherry-pick of 546a91638d). S2 complete. Evidence page
+  band-t-reference.md Result table is stale (test_the_main_result_table_is_the_committed_reading) -
+  fix in the evidence-pages step. Left: P5, P8, C1, C2, S3, F, local L-D2..D4, L-A2R, L-A1.
