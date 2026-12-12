@@ -219,3 +219,5 @@ One dated entry per step, newest last.
   11 keys lost > 0. Property done: P1, P2, P4, P6, P7, P10, P11.
 - 01:38Z P9 (shards 72..79) done: plans claude/x151-regen-property-P9 8b04081ed, 56 keys, 76.4 core-h,
   8 keys lost > 0. Property done: P1, P2, P4, P6, P7, P9, P10, P11 (left: P0, P3, P5, P8).
+- 03:15Z C4R collected: replicate_weight_tmle GREEN at aba633e7cc (tmle 9bde4c5c4a, cherry-pick of
+  c765f90632): 56 property rows + 3 performance rows, none failing; linearized BRR se_ratio 0.966-1.017.
