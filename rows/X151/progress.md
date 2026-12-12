@@ -213,3 +213,5 @@ One dated entry per step, newest last.
   ~72 core-h, 14 keys lost > 0. Property done: P1, P6, P10, P11.
 - 00:57Z P2 (shards 16..23) done: plans claude/x151-regen-property-P2 a22fab16e, 48 keys, 73.2 core-h,
   7 keys lost > 0. Property done: P1, P2, P6, P10, P11.
+- 00:58Z P4 (shards 32..39) done: plans claude/x151-regen-property-P4 c3ea837ba, 80 keys, 73.5 core-h,
+  14 keys lost > 0. Property done: P1, P2, P4, P6, P10, P11.
