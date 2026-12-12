@@ -1,0 +1,399 @@
+run scratch: C:\Users\erics\AppData\Local\cleverly\runs\composite-missing-drtmle\5ebfddd849e2
+regenerating observational missing-data DR-TMLE with a composite indicator: 800 x n=2000
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 519B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/3] FROM docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c
+#4 resolve docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c 0.0s done
+#4 DONE 0.0s
+
+#5 [2/3] RUN install2.r --error --skipinstalled remotes     && Rscript -e "remotes::install_github('benkeser/drtmle@538a3a264c1ca984b6d88978ca7f96165f43152c', upgrade = 'never', dependencies = NA)"     && Rscript -e "stopifnot(as.character(packageVersion('drtmle')) == '1.1.2')"
+#5 CACHED
+
+#6 [3/3] WORKDIR /work
+#6 CACHED
+
+#7 exporting to image
+#7 exporting layers done
+#7 exporting manifest sha256:310ac6a5343df937cf8d2a22a713fb51a5c5a5278c728eae43be6c38d70afa8d done
+#7 exporting config sha256:01b3d6ce409e33914d70a48fb29517f99dcb23a468d95118014d055fd8ea7b9b done
+#7 naming to docker.io/library/cleverly-drtmle-reference:538a3a2 done
+#7 unpacking to docker.io/library/cleverly-drtmle-reference:538a3a2 done
+#7 DONE 0.0s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/lxlmkfm7fzpzjffa1qd6bwf6z
+calibration g000000001: peak_growth 3 MB, private_after_gc 410 MB, per_worker 413 MB
+calibration g000000002: peak_growth 9 MB, private_after_gc 418 MB, per_worker 426 MB
+calibration g000000003: peak_growth 130 MB, private_after_gc 612 MB, per_worker 742 MB
+calibration: parent private 1319 MB; MemTotal 24032 MB, MemAvailable 20881 MB, cgroup limit none
+MemTotal 24032 MB, MemAvailable 20875 MB, cgroup limit none
+calibration: group g000000003: peak_growth 130 MB, private_after_gc 612 MB, per_worker 742 MB
+declared per-worker MB: none
+parent private MB: 1374
+worker plan: granted 16, worker cap none, per-worker 742 MB, factor 1.25, share 0.84999999999999998, available 20875 MB, workers 16, binding cores
+fitting 2400 samples on 16 cores
+cleared 0 stale start markers without counting them as kills
+resumed: reused 0 groups, fitting 2400
+completed 10/2400 samples
+completed 30/2400 samples
+completed 20/2400 samples
+completed 40/2400 samples
+completed 60/2400 samples
+completed 80/2400 samples
+completed 50/2400 samples
+completed 70/2400 samples
+completed 90/2400 samples
+completed 100/2400 samples
+completed 110/2400 samples
+completed 120/2400 samples
+completed 140/2400 samples
+completed 150/2400 samples
+completed 170/2400 samples
+completed 160/2400 samples
+completed 180/2400 samples
+completed 130/2400 samples
+completed 190/2400 samples
+completed 200/2400 samples
+completed 230/2400 samples
+completed 220/2400 samples
+completed 210/2400 samples
+completed 260/2400 samples
+completed 250/2400 samples
+completed 270/2400 samples
+completed 310/2400 samples
+completed 280/2400 samples
+completed 290/2400 samples
+completed 240/2400 samples
+completed 330/2400 samples
+completed 340/2400 samples
+completed 300/2400 samples
+completed 350/2400 samples
+completed 360/2400 samples
+completed 390/2400 samples
+completed 320/2400 samples
+completed 380/2400 samples
+completed 440/2400 samples
+completed 410/2400 samples
+completed 420/2400 samples
+completed 370/2400 samples
+completed 490/2400 samples
+completed 460/2400 samples
+completed 500/2400 samples
+completed 520/2400 samples
+completed 430/2400 samples
+completed 470/2400 samples
+completed 400/2400 samples
+completed 510/2400 samples
+completed 570/2400 samples
+completed 480/2400 samples
+completed 600/2400 samples
+completed 450/2400 samples
+completed 540/2400 samples
+completed 580/2400 samples
+completed 550/2400 samples
+completed 530/2400 samples
+completed 590/2400 samples
+completed 680/2400 samples
+completed 620/2400 samples
+completed 560/2400 samples
+completed 650/2400 samples
+completed 660/2400 samples
+completed 630/2400 samples
+completed 700/2400 samples
+completed 730/2400 samples
+completed 670/2400 samples
+completed 610/2400 samples
+completed 710/2400 samples
+completed 760/2400 samples
+completed 740/2400 samples
+completed 640/2400 samples
+completed 780/2400 samples
+completed 810/2400 samples
+completed 820/2400 samples
+completed 790/2400 samples
+completed 840/2400 samples
+completed 860/2400 samples
+completed 690/2400 samples
+completed 720/2400 samples
+completed 750/2400 samples
+completed 940/2400 samples
+completed 920/2400 samples
+completed 890/2400 samples
+completed 770/2400 samples
+completed 870/2400 samples
+completed 900/2400 samples
+completed 830/2400 samples
+completed 800/2400 samples
+completed 970/2400 samples
+completed 950/2400 samples
+completed 1020/2400 samples
+completed 1000/2400 samples
+completed 850/2400 samples
+completed 880/2400 samples
+completed 980/2400 samples
+completed 1030/2400 samples
+completed 910/2400 samples
+completed 1100/2400 samples
+completed 1050/2400 samples
+completed 930/2400 samples
+completed 960/2400 samples
+completed 1180/2400 samples
+completed 1060/2400 samples
+completed 1080/2400 samples
+completed 1130/2400 samples
+completed 1110/2400 samples
+completed 990/2400 samples
+completed 1010/2400 samples
+completed 1140/2400 samples
+completed 1160/2400 samples
+completed 1070/2400 samples
+completed 1090/2400 samples
+completed 1190/2400 samples
+completed 1040/2400 samples
+completed 1260/2400 samples
+completed 1210/2400 samples
+completed 1170/2400 samples
+completed 1240/2400 samples
+completed 1220/2400 samples
+completed 1150/2400 samples
+completed 1270/2400 samples
+completed 1340/2400 samples
+completed 1120/2400 samples
+completed 1300/2400 samples
+completed 1230/2400 samples
+completed 1250/2400 samples
+completed 1290/2400 samples
+completed 1310/2400 samples
+completed 1420/2400 samples
+completed 1200/2400 samples
+completed 1350/2400 samples
+completed 1320/2400 samples
+completed 1280/2400 samples
+completed 1330/2400 samples
+completed 1380/2400 samples
+completed 1500/2400 samples
+completed 1400/2400 samples
+completed 1430/2400 samples
+completed 1370/2400 samples
+completed 1390/2400 samples
+completed 1360/2400 samples
+completed 1580/2400 samples
+completed 1480/2400 samples
+completed 1460/2400 samples
+completed 1510/2400 samples
+completed 1450/2400 samples
+completed 1660/2400 samples
+completed 1540/2400 samples
+completed 1410/2400 samples
+completed 1440/2400 samples
+completed 1470/2400 samples
+completed 1620/2400 samples
+completed 1590/2400 samples
+completed 1520/2400 samples
+completed 1560/2400 samples
+completed 1530/2400 samples
+completed 1670/2400 samples
+completed 1700/2400 samples
+completed 1490/2400 samples
+completed 1550/2400 samples
+completed 1640/2400 samples
+completed 1740/2400 samples
+completed 1750/2400 samples
+completed 1600/2400 samples
+completed 1820/2400 samples
+completed 1630/2400 samples
+completed 1780/2400 samples
+completed 1610/2400 samples
+completed 1900/2400 samples
+completed 1570/2400 samples
+completed 1710/2400 samples
+completed 1830/2400 samples
+completed 1720/2400 samples
+completed 1860/2400 samples
+completed 1680/2400 samples
+completed 1980/2400 samples
+completed 1760/2400 samples
+completed 1790/2400 samples
+completed 1910/2400 samples
+completed 1940/2400 samples
+completed 1650/2400 samples
+completed 1690/2400 samples
+completed 1800/2400 samples
+completed 1990/2400 samples
+completed 2060/2400 samples
+completed 1870/2400 samples
+completed 1840/2400 samples
+completed 1730/2400 samples
+completed 2020/2400 samples
+completed 1880/2400 samples
+completed 1770/2400 samples
+completed 2070/2400 samples
+completed 1920/2400 samples
+completed 1850/2400 samples
+completed 1950/2400 samples
+completed 2140/2400 samples
+completed 2150/2400 samples
+completed 1810/2400 samples
+completed 1960/2400 samples
+completed 2100/2400 samples
+completed 2000/2400 samples
+completed 1930/2400 samples
+completed 2220/2400 samples
+completed 2030/2400 samples
+completed 1890/2400 samples
+completed 2040/2400 samples
+completed 2230/2400 samples
+completed 2080/2400 samples
+completed 1970/2400 samples
+completed 2180/2400 samples
+completed 2110/2400 samples
+completed 2160/2400 samples
+completed 2010/2400 samples
+completed 2300/2400 samples
+completed 2260/2400 samples
+completed 2050/2400 samples
+completed 2310/2400 samples
+completed 2120/2400 samples
+completed 2090/2400 samples
+completed 2190/2400 samples
+completed 2340/2400 samples
+completed 2390/2400 samples
+completed 2240/2400 samples
+completed 2380/2400 samples
+completed 2270/2400 samples
+completed 2200/2400 samples
+completed 2130/2400 samples
+completed 2170/2400 samples
+completed 2280/2400 samples
+completed 2320/2400 samples
+completed 2210/2400 samples
+completed 2250/2400 samples
+completed 2350/2400 samples
+completed 2330/2400 samples
+completed 2360/2400 samples
+completed 2400/2400 samples
+completed 2290/2400 samples
+completed 2370/2400 samples
+retry loop: 2400 groups, workers 16, chunk 19
+drtmle 1.1.2
+commit 538a3a264c1ca984b6d88978ca7f96165f43152c
+R R version 4.5.2 (2025-10-31)
+C:\Users\erics\x151-regen\x151-regen-drtmle_composite-r4\src\cleverly\estimators\tmle.py:7938: ConvergenceWarning: the doubly-robust alternation of the 'mean' targeting step ran out of its 100 rounds without meeting its tolerance. The closing scores can still look solved while the state has not settled, so the standard errors may not describe this estimate. Inspect res.fluctuations['mean'].reduction.trace.
+  submodel, fluctuation, targeting_submodel = self._solve_reduction(
+C:\Users\erics\x151-regen\x151-regen-drtmle_composite-r4\src\cleverly\estimators\tmle.py:7938: ConvergenceWarning: the doubly-robust alternation of the 'mean' targeting step ran out of its 100 rounds without meeting its tolerance. The closing scores can still look solved while the state has not settled, so the standard errors may not describe this estimate. Inspect res.fluctuations['mean'].reduction.trace.
+  submodel, fluctuation, targeting_submodel = self._solve_reduction(
+C:\Users\erics\x151-regen\x151-regen-drtmle_composite-r4\src\cleverly\estimators\tmle.py:7938: ConvergenceWarning: the doubly-robust alternation of the 'mean' targeting step ran out of its 100 rounds without meeting its tolerance. The closing scores can still look solved while the state has not settled, so the standard errors may not describe this estimate. Inspect res.fluctuations['mean'].reduction.trace.
+  submodel, fluctuation, targeting_submodel = self._solve_reduction(
+C:\Users\erics\x151-regen\x151-regen-drtmle_composite-r4\src\cleverly\estimators\tmle.py:7938: ConvergenceWarning: the doubly-robust alternation of the 'mean' targeting step ran out of its 100 rounds without meeting its tolerance. The closing scores can still look solved while the state has not settled, so the standard errors may not describe this estimate. Inspect res.fluctuations['mean'].reduction.trace.
+  submodel, fluctuation, targeting_submodel = self._solve_reduction(
+C:\Users\erics\x151-regen\x151-regen-drtmle_composite-r4\src\cleverly\estimators\tmle.py:7938: ConvergenceWarning: the doubly-robust alternation of the 'mean' targeting step ran out of its 100 rounds without meeting its tolerance. The closing scores can still look solved while the state has not settled, so the standard errors may not describe this estimate. Inspect res.fluctuations['mean'].reduction.trace.
+  submodel, fluctuation, targeting_submodel = self._solve_reduction(
+C:\Users\erics\x151-regen\x151-regen-drtmle_composite-r4\src\cleverly\estimators\tmle.py:7938: ConvergenceWarning: the doubly-robust alternation of the 'mean' targeting step ran out of its 100 rounds without meeting its tolerance. The closing scores can still look solved while the state has not settled, so the standard errors may not describe this estimate. Inspect res.fluctuations['mean'].reduction.trace.
+  submodel, fluctuation, targeting_submodel = self._solve_reduction(
+C:\Users\erics\x151-regen\x151-regen-drtmle_composite-r4\src\cleverly\estimators\tmle.py:7938: ConvergenceWarning: the doubly-robust alternation of the 'mean' targeting step ran out of its 100 rounds without meeting its tolerance. The closing scores can still look solved while the state has not settled, so the standard errors may not describe this estimate. Inspect res.fluctuations['mean'].reduction.trace.
+  submodel, fluctuation, targeting_submodel = self._solve_reduction(
+C:\Users\erics\x151-regen\x151-regen-drtmle_composite-r4\src\cleverly\estimators\tmle.py:7938: ConvergenceWarning: the doubly-robust alternation of the 'mean' targeting step ran out of its 100 rounds without meeting its tolerance. The closing scores can still look solved while the state has not settled, so the standard errors may not describe this estimate. Inspect res.fluctuations['mean'].reduction.trace.
+  submodel, fluctuation, targeting_submodel = self._solve_reduction(
+C:\Users\erics\x151-regen\x151-regen-drtmle_composite-r4\src\cleverly\estimators\tmle.py:7938: ConvergenceWarning: the doubly-robust alternation of the 'mean' targeting step ran out of its 100 rounds without meeting its tolerance. The closing scores can still look solved while the state has not settled, so the standard errors may not describe this estimate. Inspect res.fluctuations['mean'].reduction.trace.
+  submodel, fluctuation, targeting_submodel = self._solve_reduction(
+C:\Users\erics\x151-regen\x151-regen-drtmle_composite-r4\src\cleverly\estimators\tmle.py:7938: ConvergenceWarning: the doubly-robust alternation of the 'mean' targeting step ran out of its 100 rounds without meeting its tolerance. The closing scores can still look solved while the state has not settled, so the standard errors may not describe this estimate. Inspect res.fluctuations['mean'].reduction.trace.
+  submodel, fluctuation, targeting_submodel = self._solve_reduction(
+C:\Users\erics\x151-regen\x151-regen-drtmle_composite-r4\src\cleverly\estimators\tmle.py:7938: ConvergenceWarning: the doubly-robust alternation of the 'mean' targeting step ran out of its 100 rounds without meeting its tolerance. The closing scores can still look solved while the state has not settled, so the standard errors may not describe this estimate. Inspect res.fluctuations['mean'].reduction.trace.
+  submodel, fluctuation, targeting_submodel = self._solve_reduction(
+C:\Users\erics\x151-regen\x151-regen-drtmle_composite-r4\src\cleverly\estimators\tmle.py:7938: ConvergenceWarning: the doubly-robust alternation of the 'mean' targeting step ran out of its 100 rounds without meeting its tolerance. The closing scores can still look solved while the state has not settled, so the standard errors may not describe this estimate. Inspect res.fluctuations['mean'].reduction.trace.
+  submodel, fluctuation, targeting_submodel = self._solve_reduction(
+C:\Users\erics\x151-regen\x151-regen-drtmle_composite-r4\src\cleverly\estimators\tmle.py:7938: ConvergenceWarning: the doubly-robust alternation of the 'mean' targeting step ran out of its 100 rounds without meeting its tolerance. The closing scores can still look solved while the state has not settled, so the standard errors may not describe this estimate. Inspect res.fluctuations['mean'].reduction.trace.
+  submodel, fluctuation, targeting_submodel = self._solve_reduction(
+C:\Users\erics\x151-regen\x151-regen-drtmle_composite-r4\src\cleverly\estimators\tmle.py:7938: ConvergenceWarning: the doubly-robust alternation of the 'mean' targeting step ran out of its 100 rounds without meeting its tolerance. The closing scores can still look solved while the state has not settled, so the standard errors may not describe this estimate. Inspect res.fluctuations['mean'].reduction.trace.
+  submodel, fluctuation, targeting_submodel = self._solve_reduction(
+C:\Users\erics\x151-regen\x151-regen-drtmle_composite-r4\src\cleverly\estimators\tmle.py:7938: ConvergenceWarning: the doubly-robust alternation of the 'mean' targeting step ran out of its 100 rounds without meeting its tolerance. The closing scores can still look solved while the state has not settled, so the standard errors may not describe this estimate. Inspect res.fluctuations['mean'].reduction.trace.
+  submodel, fluctuation, targeting_submodel = self._solve_reduction(
+C:\Users\erics\x151-regen\x151-regen-drtmle_composite-r4\src\cleverly\estimators\tmle.py:7938: ConvergenceWarning: the doubly-robust alternation of the 'mean' targeting step ran out of its 100 rounds without meeting its tolerance. The closing scores can still look solved while the state has not settled, so the standard errors may not describe this estimate. Inspect res.fluctuations['mean'].reduction.trace.
+  submodel, fluctuation, targeting_submodel = self._solve_reduction(
+C:\Users\erics\x151-regen\x151-regen-drtmle_composite-r4\src\cleverly\estimators\tmle.py:7938: ConvergenceWarning: the doubly-robust alternation of the 'mean' targeting step ran out of its 100 rounds without meeting its tolerance. The closing scores can still look solved while the state has not settled, so the standard errors may not describe this estimate. Inspect res.fluctuations['mean'].reduction.trace.
+  submodel, fluctuation, targeting_submodel = self._solve_reduction(
+C:\Users\erics\x151-regen\x151-regen-drtmle_composite-r4\src\cleverly\estimators\tmle.py:7938: ConvergenceWarning: the doubly-robust alternation of the 'mean' targeting step ran out of its 100 rounds without meeting its tolerance. The closing scores can still look solved while the state has not settled, so the standard errors may not describe this estimate. Inspect res.fluctuations['mean'].reduction.trace.
+  submodel, fluctuation, targeting_submodel = self._solve_reduction(
+C:\Users\erics\x151-regen\x151-regen-drtmle_composite-r4\src\cleverly\estimators\tmle.py:7938: ConvergenceWarning: the doubly-robust alternation of the 'mean' targeting step ran out of its 100 rounds without meeting its tolerance. The closing scores can still look solved while the state has not settled, so the standard errors may not describe this estimate. Inspect res.fluctuations['mean'].reduction.trace.
+  submodel, fluctuation, targeting_submodel = self._solve_reduction(
+C:\Users\erics\x151-regen\x151-regen-drtmle_composite-r4\src\cleverly\estimators\tmle.py:7938: ConvergenceWarning: the doubly-robust alternation of the 'mean' targeting step ran out of its 100 rounds without meeting its tolerance. The closing scores can still look solved while the state has not settled, so the standard errors may not describe this estimate. Inspect res.fluctuations['mean'].reduction.trace.
+  submodel, fluctuation, targeting_submodel = self._solve_reduction(
+C:\Users\erics\x151-regen\x151-regen-drtmle_composite-r4\src\cleverly\estimators\tmle.py:7938: ConvergenceWarning: the doubly-robust alternation of the 'mean' targeting step ran out of its 100 rounds without meeting its tolerance. The closing scores can still look solved while the state has not settled, so the standard errors may not describe this estimate. Inspect res.fluctuations['mean'].reduction.trace.
+  submodel, fluctuation, targeting_submodel = self._solve_reduction(
+C:\Users\erics\x151-regen\x151-regen-drtmle_composite-r4\src\cleverly\estimators\tmle.py:7938: ConvergenceWarning: the doubly-robust alternation of the 'mean' targeting step ran out of its 100 rounds without meeting its tolerance. The closing scores can still look solved while the state has not settled, so the standard errors may not describe this estimate. Inspect res.fluctuations['mean'].reduction.trace.
+  submodel, fluctuation, targeting_submodel = self._solve_reduction(
+C:\Users\erics\x151-regen\x151-regen-drtmle_composite-r4\src\cleverly\estimators\tmle.py:7938: ConvergenceWarning: the doubly-robust alternation of the 'mean' targeting step ran out of its 100 rounds without meeting its tolerance. The closing scores can still look solved while the state has not settled, so the standard errors may not describe this estimate. Inspect res.fluctuations['mean'].reduction.trace.
+  submodel, fluctuation, targeting_submodel = self._solve_reduction(
+C:\Users\erics\x151-regen\x151-regen-drtmle_composite-r4\src\cleverly\estimators\tmle.py:7938: ConvergenceWarning: the doubly-robust alternation of the 'mean' targeting step ran out of its 100 rounds without meeting its tolerance. The closing scores can still look solved while the state has not settled, so the standard errors may not describe this estimate. Inspect res.fluctuations['mean'].reduction.trace.
+  submodel, fluctuation, targeting_submodel = self._solve_reduction(
+C:\Users\erics\x151-regen\x151-regen-drtmle_composite-r4\src\cleverly\estimators\tmle.py:7938: ConvergenceWarning: the doubly-robust alternation of the 'mean' targeting step ran out of its 100 rounds without meeting its tolerance. The closing scores can still look solved while the state has not settled, so the standard errors may not describe this estimate. Inspect res.fluctuations['mean'].reduction.trace.
+  submodel, fluctuation, targeting_submodel = self._solve_reduction(
+C:\Users\erics\x151-regen\x151-regen-drtmle_composite-r4\src\cleverly\estimators\tmle.py:7938: ConvergenceWarning: the doubly-robust alternation of the 'mean' targeting step ran out of its 100 rounds without meeting its tolerance. The closing scores can still look solved while the state has not settled, so the standard errors may not describe this estimate. Inspect res.fluctuations['mean'].reduction.trace.
+  submodel, fluctuation, targeting_submodel = self._solve_reduction(
+C:\Users\erics\x151-regen\x151-regen-drtmle_composite-r4\src\cleverly\estimators\tmle.py:7938: ConvergenceWarning: the doubly-robust alternation of the 'mean' targeting step ran out of its 100 rounds without meeting its tolerance. The closing scores can still look solved while the state has not settled, so the standard errors may not describe this estimate. Inspect res.fluctuations['mean'].reduction.trace.
+  submodel, fluctuation, targeting_submodel = self._solve_reduction(
+C:\Users\erics\x151-regen\x151-regen-drtmle_composite-r4\src\cleverly\estimators\tmle.py:7938: ConvergenceWarning: the doubly-robust alternation of the 'mean' targeting step ran out of its 100 rounds without meeting its tolerance. The closing scores can still look solved while the state has not settled, so the standard errors may not describe this estimate. Inspect res.fluctuations['mean'].reduction.trace.
+  submodel, fluctuation, targeting_submodel = self._solve_reduction(
+C:\Users\erics\x151-regen\x151-regen-drtmle_composite-r4\src\cleverly\estimators\tmle.py:7938: ConvergenceWarning: the doubly-robust alternation of the 'mean' targeting step ran out of its 100 rounds without meeting its tolerance. The closing scores can still look solved while the state has not settled, so the standard errors may not describe this estimate. Inspect res.fluctuations['mean'].reduction.trace.
+  submodel, fluctuation, targeting_submodel = self._solve_reduction(
+C:\Users\erics\x151-regen\x151-regen-drtmle_composite-r4\src\cleverly\estimators\tmle.py:7938: ConvergenceWarning: the doubly-robust alternation of the 'mean' targeting step ran out of its 100 rounds without meeting its tolerance. The closing scores can still look solved while the state has not settled, so the standard errors may not describe this estimate. Inspect res.fluctuations['mean'].reduction.trace.
+  submodel, fluctuation, targeting_submodel = self._solve_reduction(
+C:\Users\erics\x151-regen\x151-regen-drtmle_composite-r4\src\cleverly\estimators\tmle.py:7938: ConvergenceWarning: the doubly-robust alternation of the 'mean' targeting step ran out of its 100 rounds without meeting its tolerance. The closing scores can still look solved while the state has not settled, so the standard errors may not describe this estimate. Inspect res.fluctuations['mean'].reduction.trace.
+  submodel, fluctuation, targeting_submodel = self._solve_reduction(
+C:\Users\erics\x151-regen\x151-regen-drtmle_composite-r4\src\cleverly\estimators\tmle.py:7938: ConvergenceWarning: the doubly-robust alternation of the 'mean' targeting step ran out of its 100 rounds without meeting its tolerance. The closing scores can still look solved while the state has not settled, so the standard errors may not describe this estimate. Inspect res.fluctuations['mean'].reduction.trace.
+  submodel, fluctuation, targeting_submodel = self._solve_reduction(
+C:\Users\erics\x151-regen\x151-regen-drtmle_composite-r4\src\cleverly\estimators\tmle.py:7938: ConvergenceWarning: the doubly-robust alternation of the 'mean' targeting step ran out of its 100 rounds without meeting its tolerance. The closing scores can still look solved while the state has not settled, so the standard errors may not describe this estimate. Inspect res.fluctuations['mean'].reduction.trace.
+  submodel, fluctuation, targeting_submodel = self._solve_reduction(
+C:\Users\erics\x151-regen\x151-regen-drtmle_composite-r4\src\cleverly\estimators\tmle.py:7938: ConvergenceWarning: the doubly-robust alternation of the 'mean' targeting step ran out of its 100 rounds without meeting its tolerance. The closing scores can still look solved while the state has not settled, so the standard errors may not describe this estimate. Inspect res.fluctuations['mean'].reduction.trace.
+  submodel, fluctuation, targeting_submodel = self._solve_reduction(
+C:\Users\erics\x151-regen\x151-regen-drtmle_composite-r4\src\cleverly\estimators\tmle.py:7938: ConvergenceWarning: the doubly-robust alternation of the 'mean' targeting step ran out of its 100 rounds without meeting its tolerance. The closing scores can still look solved while the state has not settled, so the standard errors may not describe this estimate. Inspect res.fluctuations['mean'].reduction.trace.
+  submodel, fluctuation, targeting_submodel = self._solve_reduction(
+C:\Users\erics\x151-regen\x151-regen-drtmle_composite-r4\src\cleverly\estimators\tmle.py:7938: ConvergenceWarning: the doubly-robust alternation of the 'mean' targeting step ran out of its 100 rounds without meeting its tolerance. The closing scores can still look solved while the state has not settled, so the standard errors may not describe this estimate. Inspect res.fluctuations['mean'].reduction.trace.
+  submodel, fluctuation, targeting_submodel = self._solve_reduction(
+C:\Users\erics\x151-regen\x151-regen-drtmle_composite-r4\src\cleverly\estimators\tmle.py:7938: ConvergenceWarning: the doubly-robust alternation of the 'mean' targeting step ran out of its 100 rounds without meeting its tolerance. The closing scores can still look solved while the state has not settled, so the standard errors may not describe this estimate. Inspect res.fluctuations['mean'].reduction.trace.
+  submodel, fluctuation, targeting_submodel = self._solve_reduction(
+C:\Users\erics\x151-regen\x151-regen-drtmle_composite-r4\src\cleverly\estimators\tmle.py:7938: ConvergenceWarning: the doubly-robust alternation of the 'mean' targeting step ran out of its 100 rounds without meeting its tolerance. The closing scores can still look solved while the state has not settled, so the standard errors may not describe this estimate. Inspect res.fluctuations['mean'].reduction.trace.
+  submodel, fluctuation, targeting_submodel = self._solve_reduction(
+C:\Users\erics\x151-regen\x151-regen-drtmle_composite-r4\src\cleverly\estimators\tmle.py:7938: ConvergenceWarning: the doubly-robust alternation of the 'mean' targeting step ran out of its 100 rounds without meeting its tolerance. The closing scores can still look solved while the state has not settled, so the standard errors may not describe this estimate. Inspect res.fluctuations['mean'].reduction.trace.
+  submodel, fluctuation, targeting_submodel = self._solve_reduction(
+C:\Users\erics\x151-regen\x151-regen-drtmle_composite-r4\src\cleverly\estimators\tmle.py:7938: ConvergenceWarning: the doubly-robust alternation of the 'mean' targeting step ran out of its 100 rounds without meeting its tolerance. The closing scores can still look solved while the state has not settled, so the standard errors may not describe this estimate. Inspect res.fluctuations['mean'].reduction.trace.
+  submodel, fluctuation, targeting_submodel = self._solve_reduction(
+C:\Users\erics\x151-regen\x151-regen-drtmle_composite-r4\src\cleverly\estimators\tmle.py:7938: ConvergenceWarning: the doubly-robust alternation of the 'mean' targeting step ran out of its 100 rounds without meeting its tolerance. The closing scores can still look solved while the state has not settled, so the standard errors may not describe this estimate. Inspect res.fluctuations['mean'].reduction.trace.
+  submodel, fluctuation, targeting_submodel = self._solve_reduction(
+C:\Users\erics\x151-regen\x151-regen-drtmle_composite-r4\src\cleverly\estimators\tmle.py:7938: ConvergenceWarning: the doubly-robust alternation of the 'mean' targeting step ran out of its 100 rounds without meeting its tolerance. The closing scores can still look solved while the state has not settled, so the standard errors may not describe this estimate. Inspect res.fluctuations['mean'].reduction.trace.
+  submodel, fluctuation, targeting_submodel = self._solve_reduction(
+C:\Users\erics\x151-regen\x151-regen-drtmle_composite-r4\src\cleverly\estimators\tmle.py:7938: ConvergenceWarning: the doubly-robust alternation of the 'mean' targeting step ran out of its 100 rounds without meeting its tolerance. The closing scores can still look solved while the state has not settled, so the standard errors may not describe this estimate. Inspect res.fluctuations['mean'].reduction.trace.
+  submodel, fluctuation, targeting_submodel = self._solve_reduction(
+C:\Users\erics\x151-regen\x151-regen-drtmle_composite-r4\src\cleverly\estimators\tmle.py:7938: ConvergenceWarning: the doubly-robust alternation of the 'mean' targeting step ran out of its 100 rounds without meeting its tolerance. The closing scores can still look solved while the state has not settled, so the standard errors may not describe this estimate. Inspect res.fluctuations['mean'].reduction.trace.
+  submodel, fluctuation, targeting_submodel = self._solve_reduction(
+C:\Users\erics\x151-regen\x151-regen-drtmle_composite-r4\src\cleverly\estimators\tmle.py:7938: ConvergenceWarning: the doubly-robust alternation of the 'mean' targeting step ran out of its 100 rounds without meeting its tolerance. The closing scores can still look solved while the state has not settled, so the standard errors may not describe this estimate. Inspect res.fluctuations['mean'].reduction.trace.
+  submodel, fluctuation, targeting_submodel = self._solve_reduction(
+C:\Users\erics\x151-regen\x151-regen-drtmle_composite-r4\src\cleverly\estimators\tmle.py:7938: ConvergenceWarning: the doubly-robust alternation of the 'mean' targeting step ran out of its 100 rounds without meeting its tolerance. The closing scores can still look solved while the state has not settled, so the standard errors may not describe this estimate. Inspect res.fluctuations['mean'].reduction.trace.
+  submodel, fluctuation, targeting_submodel = self._solve_reduction(
+C:\Users\erics\x151-regen\x151-regen-drtmle_composite-r4\src\cleverly\estimators\tmle.py:7938: ConvergenceWarning: the doubly-robust alternation of the 'mean' targeting step ran out of its 100 rounds without meeting its tolerance. The closing scores can still look solved while the state has not settled, so the standard errors may not describe this estimate. Inspect res.fluctuations['mean'].reduction.trace.
+  submodel, fluctuation, targeting_submodel = self._solve_reduction(
+C:\Users\erics\x151-regen\windows_map_release.py:55: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  part = pd.read_csv(
+reporting policy: published scientific failures:
+independent performance:
+           implementation                            scenario estimand  replicates  confidence_level inference_scale      bias  bias_ci_lower  bias_ci_upper  bias_margin  standardized_bias  bias_equivalent  coverage  coverage_ci_lower  coverage_ci_upper  coverage_floor  coverage_valid  over_covered  se_ratio  se_ratio_ci_lower  se_ratio_ci_upper  se_ratio_resolution  se_ratio_margin_lower  se_ratio_margin_upper  se_calibrated  passed
+cleverly-composite-drtmle three_arm_mar_outcome_and_treatment ey[high]         800              0.99        identity -0.002066      -0.005412       0.001280     0.009163          -0.056366             True   0.92625           0.899192           0.948077             0.9           False         False  0.934225           0.872953           1.005095             0.127047                    0.8                    1.2           True   False
+       drtmle-r-composite three_arm_mar_outcome_and_treatment ey[high]         800              0.99        identity -0.002070      -0.005415       0.001274     0.009160          -0.056509             True   0.92375           0.896344           0.945958             0.9           False         False  0.934892           0.874522           1.004906             0.125478                    0.8                    1.2           True   False
+
+reference validity:
+                           scenario estimand                   subject          reference  paired_replicates  dropped_replications  confidence_level  mean_difference  paired_se  paired_ci_lower  paired_ci_upper  mean_margin  margin_utilization  paired_similarity  rmse_ratio  rmse_ratio_upper  rmse_noninferiority_margin  coverage_difference  subject_coverage_shortfall  coverage_difference_lower  coverage_noninferiority_margin  se_comparable  se_ratio_difference  subject_calibration_excess  calibration_excess_upper  calibration_excess_resolution  calibration_resolved  calibration_noninferiority_margin  rmse_screen  coverage_shortfall_screen  subject_valid  reference_valid  coverage_superior  subject_not_inferior comparison_conclusion  passed
+three_arm_mar_outcome_and_treatment ey[high] cleverly-composite-drtmle drtmle-r-composite                800                     0              0.99         0.000004   0.000015        -0.000035         0.000044     0.005497            0.000791               True    1.000423          1.001356                         1.1               0.0025                         0.0                   -0.00875                          -0.025           True             0.000668                    0.000668                   0.00162                       0.000952                  True                               0.05         True                       True          False            False              False                  True            equivalent    True
+wrote 7 artefacts and a manifest to C:\Users\erics\x151-regen\x151-regen-drtmle_composite-r4-out
+kept the volume key cleverly-cache:/cache/composite-missing-drtmle/c415b167b865 for audit
+kept the host scratch C:\Users\erics\AppData\Local\cleverly\runs\composite-missing-drtmle\5ebfddd849e2 for audit
+copied 9 files from C:\Users\erics\x151-regen\x151-regen-drtmle_composite-r4-out to C:\Users\erics\x151-regen\x151-regen-drtmle_composite-r4\tests\canonical\drtmle_composite
