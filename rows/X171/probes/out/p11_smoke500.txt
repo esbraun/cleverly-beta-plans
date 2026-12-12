@@ -1,0 +1,132 @@
+{
+ "reps": 200,
+ "alarms": [],
+ "keys": {
+  "cif_regimen[never, cause1 @ t=10]": {
+   "bias": -0.00054,
+   "bias_mcse": -0.25,
+   "bias_sd": -0.018,
+   "mean_se_over_sd": 0.998,
+   "coverage": 0.945
+  },
+  "cif_regimen[never, cause1 @ t=20]": {
+   "bias": 0.00411,
+   "bias_mcse": 1.23,
+   "bias_sd": 0.087,
+   "mean_se_over_sd": 0.922,
+   "coverage": 0.925
+  },
+  "cif_regimen[never, cause1 @ t=30]": {
+   "bias": 0.00029,
+   "bias_mcse": 0.08,
+   "bias_sd": 0.005,
+   "mean_se_over_sd": 0.981,
+   "coverage": 0.94
+  },
+  "cif_regimen[never, cause2 @ t=10]": {
+   "bias": -0.00318,
+   "bias_mcse": -2.07,
+   "bias_sd": -0.146,
+   "mean_se_over_sd": 0.993,
+   "coverage": 0.925
+  },
+  "cif_regimen[never, cause2 @ t=20]": {
+   "bias": -0.00079,
+   "bias_mcse": -0.34,
+   "bias_sd": -0.024,
+   "mean_se_over_sd": 1.023,
+   "coverage": 0.945
+  },
+  "cif_regimen[never, cause2 @ t=30]": {
+   "bias": -0.00088,
+   "bias_mcse": -0.31,
+   "bias_sd": -0.022,
+   "mean_se_over_sd": 1.043,
+   "coverage": 0.94
+  },
+  "cif_regimen[always, cause1 @ t=10]": {
+   "bias": 0.00207,
+   "bias_mcse": 1.59,
+   "bias_sd": 0.112,
+   "mean_se_over_sd": 1.012,
+   "coverage": 0.945
+  },
+  "cif_regimen[always, cause1 @ t=20]": {
+   "bias": 0.0037,
+   "bias_mcse": 1.88,
+   "bias_sd": 0.133,
+   "mean_se_over_sd": 0.948,
+   "coverage": 0.945
+  },
+  "cif_regimen[always, cause1 @ t=30]": {
+   "bias": 0.00424,
+   "bias_mcse": 1.87,
+   "bias_sd": 0.132,
+   "mean_se_over_sd": 1.007,
+   "coverage": 0.945
+  },
+  "cif_regimen[always, cause2 @ t=10]": {
+   "bias": 0.0021,
+   "bias_mcse": 1.49,
+   "bias_sd": 0.105,
+   "mean_se_over_sd": 1.034,
+   "coverage": 0.95
+  },
+  "cif_regimen[always, cause2 @ t=20]": {
+   "bias": 0.00233,
+   "bias_mcse": 1.21,
+   "bias_sd": 0.086,
+   "mean_se_over_sd": 1.064,
+   "coverage": 0.95
+  },
+  "cif_regimen[always, cause2 @ t=30]": {
+   "bias": 0.00072,
+   "bias_mcse": 0.32,
+   "bias_sd": 0.023,
+   "mean_se_over_sd": 1.11,
+   "coverage": 0.95
+  },
+  "ate_regimen[always vs never, cause1 @ t=10]": {
+   "bias": 0.00261,
+   "bias_mcse": 1.04,
+   "bias_sd": 0.073,
+   "mean_se_over_sd": 1.004,
+   "coverage": 0.945
+  },
+  "ate_regimen[always vs never, cause1 @ t=20]": {
+   "bias": -0.00041,
+   "bias_mcse": -0.11,
+   "bias_sd": -0.008,
+   "mean_se_over_sd": 0.962,
+   "coverage": 0.94
+  },
+  "ate_regimen[always vs never, cause1 @ t=30]": {
+   "bias": 0.00395,
+   "bias_mcse": 0.92,
+   "bias_sd": 0.065,
+   "mean_se_over_sd": 1.008,
+   "coverage": 0.94
+  },
+  "ate_regimen[always vs never, cause2 @ t=10]": {
+   "bias": 0.00529,
+   "bias_mcse": 2.55,
+   "bias_sd": 0.18,
+   "mean_se_over_sd": 1.026,
+   "coverage": 0.96
+  },
+  "ate_regimen[always vs never, cause2 @ t=20]": {
+   "bias": 0.00312,
+   "bias_mcse": 1.04,
+   "bias_sd": 0.074,
+   "mean_se_over_sd": 1.052,
+   "coverage": 0.97
+  },
+  "ate_regimen[always vs never, cause2 @ t=30]": {
+   "bias": 0.0016,
+   "bias_mcse": 0.46,
+   "bias_sd": 0.033,
+   "mean_se_over_sd": 1.122,
+   "coverage": 0.985
+  }
+ }
+}

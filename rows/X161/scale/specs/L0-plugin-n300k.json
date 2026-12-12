@@ -1,1 +1,0 @@
-{"cell_id": "X161-plugin-n300k-L0", "route": "../../rows/X161/probes/rule_routes.py:build", "data": {"family": "point", "n": 300000, "p": 100, "outcome": "binary"}, "learner": "L0", "repeats": 3, "route_options": {}, "wall_budget_s": 3600}

@@ -1,0 +1,69 @@
+[OK ] baseline small fit: 16 estimates, first psi=0.1686 label=experimental; warns=["UserWarning: An estimated 0.061 of regime 'never''s followers visit more than K* = 3 times before 20. Visits after the cap "]
+interventions: ['DoseQuantile', 'FittedPolicy', 'IPSISet', 'Incremental', 'IncrementalSupport', 'Intervention', 'JointPolicy', 'LearnedRule', 'LearnedRuleRecord', 'LearnedRuleSplit', 'LinearQuantileRegression', 'ModifiedPolicy', 'NaturalCourse', 'POLICY_TYPES', 'Piece', 'Piecewise', 'Policy', 'PolicySet', 'PolicySupport', 'Randomizer', 'RegimeSet', 'RegimeSupport', 'RiskRatioTilt', 'Rule', 'Scale', 'Shift', 'Static', 'Stochastic', 'Support', 'SupportBoundary', 'SupportReport', 'annotations', 'as_interventions', 'base', 'check_incremental_support', 'check_policy_support', 'check_support', 'fitted', 'incremental', 'joint_density']
+[ERR] bare callable regime: cleverly.exceptions.CapabilityError: a treatment rule needs a declaration of what it is. A callable written inline in regimens= carries no declaration. A rule learned from the analysis sample is refused (docs/technical-reference/scope-and-refusals.md, Wrong by construction). Pass rule_kind='known' when every rule is a fixed rowwise fun
+[ERR] estimated rule: cleverly.exceptions.CapabilityError: a treatment rule learned from the analysis sample is refused. A realized learned rule defines a data-adaptive target, and inference for it needs conditions this API does not check. For a population-indexed rule, such as a threshold at a sample mean, the regime influence curve can omit a pathwise der
+[ERR] rule returning 2: cleverly.exceptions.DataError: rule 'r' returned 2 at 1429 visits; it must return one of the treatment levels [0.0, 1.0].
+[ERR] rule returning NaN: cleverly.exceptions.DataError: rule 'r' returned nan at 1429 visits; it must return one of the treatment levels [0.0, 1.0].
+[ERR] level 2 static: builtins.ValueError: regime 'r' sets the treatment to 2, which is not one of its levels [0.0, 1.0]
+Traceback (most recent call last):
+  File "/home/user/cleverly-beta-plans/rows/X171/probes/p08_refusals_edges.py", line 29, in case
+    r = build().fit(frame, **(cols or COLS))
+  File "/home/user/cleverly-tmle/src/cleverly/_warnings.py", line 386, in wrapper
+    result = func(*args, **kwargs)
+  File "/home/user/cleverly-tmle/src/cleverly/learners/_threads.py", line 468, in carried
+    return method(self, *args, **kwargs)
+ValueError: regime 'r' sets the treatment to 2, which is not one of its levels [0.0, 1.0]
+[ERR] level 0.5 static: builtins.ValueError: regime 'r' sets the treatment to 0.5, which is not one of its levels [0.0, 1.0]
+Traceback (most recent call last):
+  File "/home/user/cleverly-beta-plans/rows/X171/probes/p08_refusals_edges.py", line 29, in case
+    r = build().fit(frame, **(cols or COLS))
+  File "/home/user/cleverly-tmle/src/cleverly/_warnings.py", line 386, in wrapper
+    result = func(*args, **kwargs)
+  File "/home/user/cleverly-tmle/src/cleverly/learners/_threads.py", line 468, in carried
+    return method(self, *args, **kwargs)
+ValueError: regime 'r' sets the treatment to 0.5, which is not one of its levels [0.0, 1.0]
+[ERR] three treatment levels: cleverly.exceptions.CapabilityError: ContinuousLongitudinalTMLE fits a binary treatment: the treatment model at each visit is a binary logistic library (_fit_propensity, engine.py:372-405). A treatment with 3 levels is not built. No call in this package answers this request.
+[ERR] text baseline covariate: cleverly.exceptions.DataError: covariate 'W1' is String, and ContinuousLongitudinalTMLE reads numeric covariates only. Encode it as 0/1 indicator columns, or as a number where its levels are ordered
+[ERR] category time-varying covariate: cleverly.exceptions.DataError: covariate 'L' is Categorical, and ContinuousLongitudinalTMLE reads numeric covariates only. Encode it as 0/1 indicator columns, or as a number where its levels are ordered
+[ERR] horizon past follow-up: cleverly.exceptions.DataError: The units following regime 'always' at baseline are followed only to 30, before the last target time 45, so its risk there would be an extrapolation of the hazard model with no data behind it. Choose target times within every regime's follow-up.
+[ERR] user learner cross_fit=False: cleverly.exceptions.MethodConfigurationError: an in-sample fit takes the default finite libraries; Lemma S8 of Rytgaard et al. (2022) needs nuisances of bounded variation, which a user learner fitted in sample does not guarantee. Use cross_fit=True.
+[ERR] one cause only: cleverly.exceptions.DataError: event codes [2] are not named by causes
+[ERR] rmst: cleverly.exceptions.CapabilityError: A continuous-time longitudinal fit targets the risks at its target times only; a restricted mean is not one of its targets. Read the risks at the target times with curve().
+[ERR] rmtl: cleverly.exceptions.CapabilityError: A continuous-time longitudinal fit targets the risks at its target times only; a restricted mean is not one of its targets. Read the risks at the target times with curve().
+[ERR] refute: cleverly.exceptions.CapabilityError: refute() replays or refits a fit through an adapter, and no adapter replays the node passes of the continuous-time longitudinal TMLE. X105 in docs/roadmap.md tracks this. No call in this package answers this request.
+[ERR] refit: builtins.TypeError: ContinuousLongitudinalTMLE.refit() missing 1 required positional argument: 'data'
+[ERR] score_equations(tolerance): cleverly.exceptions.CapabilityError: score_equations(tolerance=...) does not apply to a continuous-time longitudinal fit: each node walk stops at s_n / N, with s_n = 1 / (sqrt(n) log n) or the tol the fit was given, and the report gates every target's |P_n D*| / sigma on s_n. A caller-c
+[ERR] sensitivity.evalue: cleverly.exceptions.CapabilityError: sensitivity 'evalue' is unavailable: The sensitivity analyses of this package bound the effect of one point exposure, and a sustained regime over decision visits is not one: an E-value reads one point exposure's risk ratio. Read the regimes' risks an
+[ERR] ratio: cleverly.exceptions.CapabilityError: ratio() compares the two arms' risks at one cause and one time, and 'cif_regimen[never, cause1 @ t=10]' and 'cif_regimen[never, cause1 @ t=10]' are not such a pair. For any other smooth function of reported estimates use contrast().
+[OK ] plot: Figure 'Figure(1640x1320)'
+[ERR] plot overlap: cleverly.exceptions.CapabilityError: overlap() draws a point-treatment fit's predicted probability of treatment; this ContinuousLongitudinalResult is not a point-treatment fit.
+[OK ] diagnostics.support: ContinuousLongitudinalSupport "ContinuousLongitudinalSupport(n=600, regimes=('always', 'never'), horizons=(10.0, 20.0), caps={'always': 4, 'never': 3}, past_cap_share={'always': (0."
+[OK ] diagnostics.score_equations: ContinuousLongitudinalScores "ContinuousLongitudinalScores(names=('cif_regimen[always, cause1 @ t=10]', 'cif_regimen[always, cause1 @ t=20]', 'cif_regimen[always, cause2 @ t=10]', "
+[OK ] diagnostics.nuisance_models: ContinuousLongitudinalNuisances 'ContinuousLongitudinalNuisances(rows=(NuisanceSelection(role=\'hazard of cause cause1\', members=("CoxHazard(\'main\')",), losses=(nan,), chosen="CoxHazar'
+[OK ] diagnostics.influence: InfluenceReport 'InfluenceReport(16 estimates, fewest effective rows=9.5, flagged=15)'
+[OK ] diagnostics.learners: LearnerAssessment 'LearnerAssessment(cif_regimen[never, cause1 @ t=10], 4 checks, ran)'
+[OK ] assess: AssessmentReport 'AssessmentReport(17 rows, 0 need attention)'
+[OK ] to_dict json: str '{"estimates": {"cif_regimen[never, cause1 @ t=10]": {"estimand": "cif_regimen[ne'
+[OK ] bootstrap_band/restricted: tuple '(None, ())'
+[ERR] NaN in L: cleverly.exceptions.DataError: every time-varying covariate value is a finite number
+[ERR] NaN in stop: cleverly.exceptions.DataError: every stop value is a finite number
+[ERR] inf in W2: cleverly.exceptions.DataError: every baseline covariate value is a finite number
+[ERR] first row starts at 0.5: cleverly.exceptions.DataError: every row ends at or after its start
+[ERR] gap between rows: cleverly.exceptions.DataError: the rows of a unit are contiguous: each row starts where the previous one stops, with no overlap and no gap
+[ERR] overlapping rows: cleverly.exceptions.DataError: the rows of a unit are contiguous: each row starts where the previous one stops, with no overlap and no gap
+[ERR] stop before start: cleverly.exceptions.DataError: every row ends at or after its start
+[ERR] zero-length rows: cleverly.exceptions.DataError: the rows of a unit are contiguous: each row starts where the previous one stops, with no overlap and no gap
+[ERR] event on a non-final row: cleverly.exceptions.DataError: an event code is nonzero only on a unit's last row
+[ERR] event code 3: cleverly.exceptions.DataError: event codes [3] are not named by causes
+[OK ] shuffled rows: 16 estimates, first psi=0.1686 label=experimental; warns=["UserWarning: An estimated 0.061 of regime 'never''s followers visit more than K* = 3 times before 20. Visits after the cap "]
+[OK ] string ids: 16 estimates, first psi=0.1686 label=experimental; warns=["UserWarning: An estimated 0.061 of regime 'never''s followers visit more than K* = 3 times before 20. Visits after the cap "]
+[OK ] float32 columns: 16 estimates, first psi=0.1686 label=experimental; warns=["UserWarning: An estimated 0.061 of regime 'never''s followers visit more than K* = 3 times before 20. Visits after the cap "]
+[OK ] bool treatment: 16 estimates, first psi=0.1686 label=experimental; warns=["UserWarning: An estimated 0.061 of regime 'never''s followers visit more than K* = 3 times before 20. Visits after the cap "]
+[OK ] nullable Int64 treatment: 16 estimates, first psi=0.1686 label=experimental; warns=["UserWarning: An estimated 0.061 of regime 'never''s followers visit more than K* = 3 times before 20. Visits after the cap "]
+[ERR] duplicate column in baseline/time_varying: cleverly.exceptions.DataError: the baseline covariate 'L' changes within unit 0; declare it under time_varying=
+[ERR] decision all False: cleverly.exceptions.DataError: the treatment changes at 237 visits that decision= marks as not a decision visit; at such a visit it is carried forward
+[OK ] decision all True: 16 estimates, first psi=0.1686 label=experimental; warns=["UserWarning: An estimated 0.061 of regime 'never''s followers visit more than K* = 3 times before 20. Visits after the cap "]
+[ERR] decision only at baseline (A varies at non-decision visits): cleverly.exceptions.DataError: the treatment changes at 237 visits that decision= marks as not a decision visit; at such a visit it is carried forward
+[ERR] whole-day ties (zero-length rows dropped?): cleverly.exceptions.DataError: only a unit's last row may have zero length
+[OK ] polars frame: 16 estimates, first psi=0.1686 label=experimental; warns=["UserWarning: An estimated 0.061 of regime 'never''s followers visit more than K* = 3 times before 20. Visits after the cap "]
+[OK ] pyarrow table: 16 estimates, first psi=0.1686 label=experimental; warns=["UserWarning: An estimated 0.061 of regime 'never''s followers visit more than K* = 3 times before 20. Visits after the cap "]

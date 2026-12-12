@@ -1,0 +1,1 @@
+{"law": "ct_day", "n": 1000, "p": 3, "rows": 2301, "regimes": ["always", "never"], "wall_s": 68.0, "learner_fit_s": 54.9, "grid_size": 30, "caps": [4, 4], "guard": "LongitudinalMemory(streamed=39528544, whole=39144544, kept_block=2472000, blocks=1)", "labels": ["experimental", "supported"], "peak_rss_mb": 263}

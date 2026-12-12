@@ -1,0 +1,20 @@
+{
+ "route": "../../rows/X143/x174/refute_route.py:build",
+ "data": {
+  "family": "longitudinal",
+  "n": 30000,
+  "p": 100,
+  "nodes": 5,
+  "outcome": "binary",
+  "n_truth": 20000
+ },
+ "learner": "L0",
+ "repeats": 1,
+ "wall_budget_s": 10800,
+ "warm_limit_s": 1800,
+ "cell_id": "X174-n30000-placebo",
+ "route_options": {
+  "test": "placebo",
+  "n_replicates": 4
+ }
+}

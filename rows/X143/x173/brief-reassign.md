@@ -57,7 +57,7 @@ report; do not rerun.
 After each cell finishes, write the table and push:
 
 ```bash
-$PY -m harness table $SCRATCH > ../../rows/X173/scale/reassign-table.md
+$PY -m harness table $SCRATCH > ../../rows/X143/x173/scale/reassign-table.md
 git add ../../rows/X173/scale && git commit -m "X173 reassign: <cell> table" && git push -u origin claude/x173-reassign-runner
 ```
 
@@ -66,7 +66,7 @@ After `R0-reassign` finishes, also copy its record (the R0 records are committed
 and commit it with the table.
 
 Push at least hourly while a cell runs (the partial table, else a one-line elapsed-time note in
-`rows/X173/scale/reassign-notes.md`). Do not open a PR: the X173 thread folds the results into
+`rows/X143/x173/scale/reassign-notes.md`). Do not open a PR: the X173 thread folds the results into
 its plans PR.
 
 ## Report

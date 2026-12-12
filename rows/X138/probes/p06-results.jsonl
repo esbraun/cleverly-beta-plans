@@ -1,0 +1,8 @@
+{"engine": "point TMLE", "plan_seconds": 0.08, "under_2s": true, "priced_fits": 360, "unpriced_fits": 0, "core_hours": [3.1, 1.0, 9.4], "extrapolated": false}
+{"engine": "EP (CATE)", "plan_seconds": 1.08, "under_2s": true, "priced_fits": 2160, "unpriced_fits": 0, "core_hours": [15.3, 5.1, 46.1], "extrapolated": false}
+{"engine": "natural mediation", "plan_seconds": 0.06, "under_2s": true, "priced_fits": 1080, "unpriced_fits": 0, "core_hours": [31.9, 10.5, 96.3], "extrapolated": false}
+{"engine": "dose-response", "plan_seconds": 0.24, "under_2s": true, "priced_fits": 360, "unpriced_fits": 0, "core_hours": [31.6, 10.5, 95.1], "extrapolated": true}
+{"engine": "BlipProjection", "plan_seconds": 4.5, "under_2s": false, "priced_fits": 8100, "unpriced_fits": 0, "core_hours": [75.7, 23.4, 242.8], "extrapolated": false}
+{"engine": "StructuralNestedMean", "plan_seconds": 1.83, "under_2s": true, "priced_fits": 3600, "unpriced_fits": 0, "core_hours": [35.9, 10.9, 116.6], "extrapolated": false}
+{"engine": "LTMLE", "plan_seconds": 0.62, "under_2s": true, "priced_fits": 3600, "unpriced_fits": 0, "core_hours": [31.1, 9.2, 102.8], "extrapolated": false}
+{"engine": "discrete survival", "plan_seconds": 1.88, "under_2s": true, "priced_fits": 21600, "unpriced_fits": 0, "core_hours": [202.3, 67.2, 609.2], "extrapolated": false}

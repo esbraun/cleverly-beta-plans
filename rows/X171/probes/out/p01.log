@@ -1,0 +1,255 @@
+rows 2332 units 1000 distinct stops 1941
+default fit (n_jobs=1): 232.1s; warnings: ["An estimated 0.063 of regime 'never''s followers visit more than K* = 4 times before 30. Visits after the cap are not mo"]
+labels {'experimental': 18, 'supported': 24}
+  cif_regimen[never, cause1 @ t=10]             psi=0.1694 se=0.0239 truth=0.1600 label=experimental The influence curve of this estimate is sparse: the relative standard deviation of its var
+  cif_regimen[never, cause1 @ t=20]             psi=0.2992 se=0.0303 truth=0.2801 label=supported 
+  cif_regimen[never, cause1 @ t=30]             psi=0.3869 se=0.0350 truth=0.3707 label=supported 
+  cif_regimen[never, cause2 @ t=10]             psi=0.0919 se=0.0155 truth=0.0844 label=supported 
+  cif_regimen[never, cause2 @ t=20]             psi=0.1294 se=0.0187 truth=0.1481 label=supported 
+  cif_regimen[never, cause2 @ t=30]             psi=0.2033 se=0.0284 truth=0.1962 label=experimental The influence curve of this estimate is sparse: the relative standard deviation of its var
+  cif_regimen[always, cause1 @ t=10]            psi=0.0963 se=0.0138 truth=0.0876 label=supported 
+  cif_regimen[always, cause1 @ t=20]            psi=0.1440 se=0.0170 truth=0.1545 label=supported 
+  cif_regimen[always, cause1 @ t=30]            psi=0.1808 se=0.0199 truth=0.2073 label=supported 
+  cif_regimen[always, cause2 @ t=10]            psi=0.1075 se=0.0153 truth=0.1037 label=supported 
+  cif_regimen[always, cause2 @ t=20]            psi=0.1709 se=0.0195 truth=0.1849 label=supported 
+  cif_regimen[always, cause2 @ t=30]            psi=0.2333 se=0.0244 truth=0.2498 label=supported 
+  cif_regimen[rule, cause1 @ t=10]              psi=0.1449 se=0.0204 truth=0.1149 label=experimental The influence curve of this estimate is sparse: the relative standard deviation of its var
+  cif_regimen[rule, cause1 @ t=20]              psi=0.2318 se=0.0280 truth=0.2055 label=experimental The influence curve of this estimate is sparse: the relative standard deviation of its var
+  cif_regimen[rule, cause1 @ t=30]              psi=0.3275 se=0.0337 truth=0.2769 label=supported 
+  cif_regimen[rule, cause2 @ t=10]              psi=0.0963 se=0.0139 truth=0.0965 label=supported 
+  cif_regimen[rule, cause2 @ t=20]              psi=0.1722 se=0.0214 truth=0.1721 label=experimental The influence curve of this estimate is sparse: the relative standard deviation of its var
+  cif_regimen[rule, cause2 @ t=30]              psi=0.2480 se=0.0271 truth=0.2316 label=supported 
+  ate_regimen[always vs never, cause1 @ t=10]   psi=-0.0732 se=0.0275 truth=-0.0724 label=supported 
+  rr_regimen[always vs never, cause1 @ t=10]    psi=0.5681 se=0.2001 truth=nan label=experimental No registered study measures a risk ratio of the continuous-time longitudinal TMLE.
+  ate_regimen[always vs never, cause1 @ t=20]   psi=-0.1553 se=0.0346 truth=-0.1256 label=supported 
+  rr_regimen[always vs never, cause1 @ t=20]    psi=0.4812 se=0.1548 truth=nan label=experimental No registered study measures a risk ratio of the continuous-time longitudinal TMLE.
+  ate_regimen[always vs never, cause1 @ t=30]   psi=-0.2061 se=0.0402 truth=-0.1634 label=supported 
+  rr_regimen[always vs never, cause1 @ t=30]    psi=0.4673 se=0.1419 truth=nan label=experimental No registered study measures a risk ratio of the continuous-time longitudinal TMLE.
+  ate_regimen[always vs never, cause2 @ t=10]   psi=0.0156 se=0.0218 truth=0.0194 label=supported 
+  rr_regimen[always vs never, cause2 @ t=10]    psi=1.1700 se=0.2206 truth=nan label=experimental No registered study measures a risk ratio of the continuous-time longitudinal TMLE.
+  ate_regimen[always vs never, cause2 @ t=20]   psi=0.0416 se=0.0270 truth=0.0367 label=supported 
+  rr_regimen[always vs never, cause2 @ t=20]    psi=1.3212 se=0.1842 truth=nan label=experimental No registered study measures a risk ratio of the continuous-time longitudinal TMLE.
+  ate_regimen[always vs never, cause2 @ t=30]   psi=0.0300 se=0.0374 truth=0.0536 label=supported 
+  rr_regimen[always vs never, cause2 @ t=30]    psi=1.1474 se=0.1743 truth=nan label=experimental No registered study measures a risk ratio of the continuous-time longitudinal TMLE.
+  ate_regimen[rule vs never, cause1 @ t=10]     psi=-0.0245 se=0.0285 truth=-0.0450 label=experimental The influence curve of this estimate is sparse: the relative standard deviation of its var
+  rr_regimen[rule vs never, cause1 @ t=10]      psi=0.8554 se=0.1807 truth=nan label=experimental No registered study measures a risk ratio of the continuous-time longitudinal TMLE.
+  ate_regimen[rule vs never, cause1 @ t=20]     psi=-0.0675 se=0.0379 truth=-0.0746 label=supported 
+  rr_regimen[rule vs never, cause1 @ t=20]      psi=0.7746 se=0.1449 truth=nan label=experimental No registered study measures a risk ratio of the continuous-time longitudinal TMLE.
+  ate_regimen[rule vs never, cause1 @ t=30]     psi=-0.0595 se=0.0449 truth=-0.0938 label=supported 
+  rr_regimen[rule vs never, cause1 @ t=30]      psi=0.8463 se=0.1266 truth=nan label=experimental No registered study measures a risk ratio of the continuous-time longitudinal TMLE.
+  ate_regimen[rule vs never, cause2 @ t=10]     psi=0.0044 se=0.0166 truth=0.0122 label=supported 
+  rr_regimen[rule vs never, cause2 @ t=10]      psi=1.0483 se=0.1777 truth=nan label=experimental No registered study measures a risk ratio of the continuous-time longitudinal TMLE.
+  ate_regimen[rule vs never, cause2 @ t=20]     psi=0.0428 se=0.0240 truth=0.0240 label=supported 
+  rr_regimen[rule vs never, cause2 @ t=20]      psi=1.3312 se=0.1608 truth=nan label=experimental No registered study measures a risk ratio of the continuous-time longitudinal TMLE.
+             Risk by time under regimes, irregular visits (TMLE)
+==============================================================================
+Question:     risk of each cause        Visit model:           Cox, main terms
+              (cause1, cause2) by each  Censoring model:       Cox, main terms
+              time under each regime    Treatment model:             lasso C=1
+Times:        10, 20, 30                Visits modelled:       never: first 4;
+Regimes:      always, rule, each                              always: first 4;
+              against never                                      rule: first 4
+Units:        1,000                     Update steps:           102, converged
+Method:       one-step TMLE, one walk
+              per visit, 10 folds
+Event model:  Cox, main terms; Cox,
+              treatment only
+==============================================================================
+                 estimate  std. error            95% CI  p-value  support
+------------------------------------------------------------------------------
+cif_regimen[        0.169       0.024    [0.128, 0.222]  <0.0001  experimental
+never, cause1
+@ t=10]
+cif_regimen[        0.299       0.030    [0.243, 0.362]  <0.0001
+never, cause1
+@ t=20]
+cif_regimen[        0.387       0.035    [0.321, 0.457]  <0.0001
+never, cause1
+@ t=30]
+cif_regimen[        0.092       0.015    [0.066, 0.127]  <0.0001
+never, cause2
+@ t=10]
+cif_regimen[        0.129       0.019    [0.097, 0.171]  <0.0001
+never, cause2
+@ t=20]
+cif_regimen[        0.203       0.028    [0.153, 0.265]  <0.0001  experimental
+never, cause2
+@ t=30]
+cif_regimen[        0.096       0.014    [0.072, 0.127]  <0.0001
+always, cause1
+@ t=10]
+cif_regimen[        0.144       0.017    [0.114, 0.181]  <0.0001
+always, cause1
+@ t=20]
+cif_regimen[        0.181       0.020    [0.145, 0.223]  <0.0001
+always, cause1
+@ t=30]
+cif_regimen[        0.108       0.015    [0.081, 0.141]  <0.0001
+always, cause2
+@ t=10]
+cif_regimen[        0.171       0.020    [0.136, 0.213]  <0.0001
+always, cause2
+@ t=20]
+cif_regimen[        0.233       0.024    [0.189, 0.284]  <0.0001
+always, cause2
+@ t=30]
+cif_regimen[        0.145       0.020    [0.109, 0.190]  <0.0001  experimental
+rule, cause1
+@ t=10]
+cif_regimen[        0.232       0.028    [0.182, 0.291]  <0.0001  experimental
+rule, cause1
+@ t=20]
+cif_regimen[        0.327       0.034    [0.265, 0.397]  <0.0001
+rule, cause1
+@ t=30]
+cif_regimen[        0.096       0.014    [0.072, 0.127]  <0.0001
+rule, cause2
+@ t=10]
+cif_regimen[        0.172       0.021    [0.134, 0.218]  <0.0001  experimental
+rule, cause2
+@ t=20]
+cif_regimen[        0.248       0.027    [0.199, 0.305]  <0.0001
+rule, cause2
+@ t=30]
+ate_regimen[       -0.073       0.027  [-0.127, -0.019]   0.0077
+always vs
+never, cause1
+@ t=10]
+rr_regimen[         0.568       0.200    [0.384, 0.841]   0.0047  experimental
+always vs
+never, cause1
+@ t=10]
+ate_regimen[       -0.155       0.035  [-0.223, -0.087]  <0.0001
+always vs
+never, cause1
+@ t=20]
+rr_regimen[         0.481       0.155    [0.355, 0.652]  <0.0001  experimental
+always vs
+never, cause1
+@ t=20]
+ate_regimen[       -0.206       0.040  [-0.285, -0.127]  <0.0001
+always vs
+never, cause1
+@ t=30]
+rr_regimen[         0.467       0.142    [0.354, 0.617]  <0.0001  experimental
+always vs
+never, cause1
+@ t=30]
+ate_regimen[        0.016       0.022   [-0.027, 0.058]   0.4731
+always vs
+never, cause2
+@ t=10]
+rr_regimen[         1.170       0.221    [0.759, 1.803]   0.4767  experimental
+always vs
+never, cause2
+@ t=10]
+ate_regimen[        0.042       0.027   [-0.011, 0.095]   0.1241
+always vs
+never, cause2
+@ t=20]
+rr_regimen[         1.321       0.184    [0.921, 1.896]   0.1304  experimental
+always vs
+never, cause2
+@ t=20]
+ate_regimen[        0.030       0.037   [-0.043, 0.103]   0.4228
+always vs
+never, cause2
+@ t=30]
+rr_regimen[         1.147       0.174    [0.815, 1.615]   0.4301  experimental
+always vs
+never, cause2
+@ t=30]
+ate_regimen[       -0.024       0.029   [-0.080, 0.031]   0.3906  experimental
+rule vs never,
+cause1 @ t=10]
+rr_regimen[rule     0.855       0.181    [0.600, 1.219]   0.3876  experimental
+vs never,
+cause1 @ t=10]
+ate_regimen[       -0.067       0.038   [-0.142, 0.007]   0.0749
+rule vs never,
+cause1 @ t=20]
+rr_regimen[rule     0.775       0.145    [0.583, 1.029]   0.0779  experimental
+vs never,
+cause1 @ t=20]
+ate_regimen[       -0.059       0.045   [-0.147, 0.028]   0.1850
+rule vs never,
+cause1 @ t=30]
+rr_regimen[rule     0.846       0.127    [0.660, 1.085]   0.1874  experimental
+vs never,
+cause1 @ t=30]
+ate_regimen[        0.004       0.017   [-0.028, 0.037]   0.7898
+rule vs never,
+cause2 @ t=10]
+rr_regimen[rule     1.048       0.178    [0.740, 1.485]   0.7908  experimental
+vs never,
+cause2 @ t=10]
+ate_regimen[        0.043       0.024   [-0.004, 0.090]   0.0738
+rule vs never,
+cause2 @ t=20]
+rr_regimen[rule     1.331       0.161    [0.971, 1.824]   0.0753  experimental
+vs never,
+cause2 @ t=20]
+ate_regimen[        0.045       0.035   [-0.025, 0.114]   0.2081
+rule vs never,
+cause2 @ t=30]
+rr_regimen[rule     1.220       0.161    [0.890, 1.671]   0.2168  experimental
+vs never,
+cause2 @ t=30]
+==============================================================================
+Warnings:
+[1] During the fit cleverly warned: An estimated 0.063 of regime 'never''s
+    followers visit more than K* = 4 times before 30. Visits after the cap are
+    not modelled, and that share bounds the gap between the reported risk and
+    the risk under the regime at every visit.
+Notes:
+[2] This fit has a feature the validation study of its kind does not cover, so
+    cleverly marks cif_regimen[never, cause1 @ t=10], cif_regimen[never,
+    cause2 @ t=30], cif_regimen[rule, cause1 @ t=10], cif_regimen[rule, cause1
+    @ t=20], cif_regimen[rule, cause2 @ t=20], ate_regimen[rule vs never,
+    cause1 @ t=10] experimental. No validation study covers this kind of fit,
+    so cleverly marks rr_regimen[always vs never, cause1 @ t=10],
+    rr_regimen[always vs never, cause1 @ t=20], rr_regimen[always vs never,
+    cause1 @ t=30], rr_regimen[always vs never, cause2 @ t=10],
+    rr_regimen[always vs never, cause2 @ t=20], rr_regimen[always vs never,
+    cause2 @ t=30], rr_regimen[rule vs never, cause1 @ t=10], rr_regimen[rule
+    vs never, cause1 @ t=20], rr_regimen[rule vs never, cause1 @ t=30],
+    rr_regimen[rule vs never, cause2 @ t=10], rr_regimen[rule vs never, cause2
+    @ t=20], rr_regimen[rule vs never, cause2 @ t=30] experimental. The
+    numbers are computed as for a validated fit; read the interval with more
+    caution. The full summary gives the reason.
+[3] The std. error of rr_regimen[always vs never, cause1 @ t=10],
+    rr_regimen[always vs never, cause1 @ t=20], rr_regimen[always vs never,
+    cause1 @ t=30], rr_regimen[always vs never, cause2 @ t=10],
+    rr_regimen[always vs never, cause2 @ t=20], rr_regimen[always vs never,
+    cause2 @ t=30], rr_regimen[rule vs never, cause1 @ t=10], rr_regimen[rule
+    vs never, cause1 @ t=20], rr_regimen[rule vs never, cause1 @ t=30],
+    rr_regimen[rule vs never, cause2 @ t=10], rr_regimen[rule vs never, cause2
+    @ t=20], rr_regimen[rule vs never, cause2 @ t=30] is on the log scale,
+    where the interval is computed before it is turned back to the scale of
+    the estimate.
+[4] The interval of cif_regimen[never, cause1 @ t=10], cif_regimen[never,
+    cause1 @ t=20], cif_regimen[never, cause1 @ t=30], cif_regimen[never,
+    cause2 @ t=10], cif_regimen[never, cause2 @ t=20], cif_regimen[never,
+    cause2 @ t=30], cif_regimen[always, cause1 @ t=10], cif_regimen[always,
+    cause1 @ t=20], cif_regimen[always, cause1 @ t=30], cif_regimen[always,
+    cause2 @ t=10], cif_regimen[always, cause2 @ t=20], cif_regimen[always,
+    cause2 @ t=30], cif_regimen[rule, cause1 @ t=10], cif_regimen[rule, cause1
+    @ t=20], cif_regimen[rule, cause1 @ t=30], cif_regimen[rule, cause2 @
+    t=10], cif_regimen[rule, cause2 @ t=20], cif_regimen[rule, cause2 @ t=30]
+    is built on the log-odds scale and turned back, so it stays inside the
+    possible range of a proportion and need not be centred on the estimate.
+['estimand', 'psi', 'support', 'support_reason', 'support_evidence', 'support_limits', 'std_err', 'ci_lower', 'ci_upper', 'p_value', 'scale', 'interval_scale', 'log_psi']
+                            estimand       psi  ... interval_scale  log_psi
+0  cif_regimen[never, cause1 @ t=10]  0.169449  ...    range_logit      NaN
+1  cif_regimen[never, cause1 @ t=20]  0.299239  ...    range_logit      NaN
+2  cif_regimen[never, cause1 @ t=30]  0.386918  ...    range_logit      NaN
+
+[3 rows x 13 columns]
+to_frame==mapping: True 42 42
+save/load equal psi/se/label: True
+loaded summary renders: True
+repeat equal: True (157.8s)
+n_jobs=4 equal: True (152.5s)
+max_memory_bytes=200MiB equal: True (357.5s)
+protocol members: {'covariance': False, 'influence_curves': False, 'psi': False, 'method': False, 'parameter_keys': False, 'provenance': False, 'identified_effect': False, 'fit_warnings': True}
+validate: ValidationReport(3 rows, passed)

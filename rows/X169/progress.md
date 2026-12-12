@@ -2,15 +2,63 @@
 
 ## Current state
 
-- State: audit not started.
-- Branches: none.
-- Open PRs: none.
-- Running jobs: none.
+- State: implementation phase (thread "Implement X169 survival C-TMLE fixes"). Plans Rev 2
+  merged (plans #1550).
+- F2: blocked g2 Newton fit and witness tests on cleverly-tmle `claude/project-thread-67n30p`
+  (`6497b537`, `4934a8ef`). p04 after-numbers (g2 full-set peak above start, before -> after):
+  10k x 100 0.52 -> 0.05 GB, 30k x 100 1.57 -> 0.16 GB, R0 100k x 100 5.24 -> 0.37 GB (57 s).
+  SurvivalCTMLE memory guard DONE on the same branch (`f5f796cd`, `6ff907a2`, `45b1a30d`):
+  own `_memory_check` -> `_memory_guard.check_selection`, LongitudinalMemoryError (plan said
+  MemoryLimitError: note in PR), preview note, technical-reference subsection "The collaborative
+  selection in the guard". Opus-medium implementation review (1 blocker, 2 majors, 4 minors) all
+  remediated (`e12eb146`, `eabfd120`, `b847ce41`): constants refit over 25 whole-fit peaks
+  (11 tracemalloc, 14 RSS; T 5-40, every horizon up to 40 kept arm-horizons, selection_folds=10
+  and penalty=False measured no extra peak): base 11.3, plan 34.64, kept 17.94, width 3.59,
+  stack 4 (fixed count of fitted censoring rows). Margined ratios traced 1.35-1.54, RSS
+  1.10-1.90; SELECTION_FACTOR 1.9. Range n 2k-30k, T 5-40, w 7-20, kept 1-40, folds 1-2. The
+  calibration now lives in cleverly-tmle `tests/diagnostics/x169_f2_memory/` (the copies in
+  `fixes/F2/cal` are superseded). Tiny-block whole fit equals dense. Docs build and docs_impact
+  pass (4 waivers drafted). Shared-test edits: engine-options refusal row for the
+  SurvivalCTMLE budget removed; retention rebuild test compares the streamed fit to the
+  one-piece reference at atol 1e-11 (worst 4.4e-16) and the cached rebuild to the bit.
+- F2 move comparison: script `fixes/F2/probes/compare_moves.py` (Opus-medium design review
+  applied: identity columns include clipped and n_steps, null, mutation and multi-block
+  controls); runner brief `fixes/F2/brief-moves.md` sent to the coordinator. Smoke run
+  (1 replicate per cell): identical moves, estimate gaps 1e-14, selftest PASS. Note: every
+  study fit is a single g2 block (stack at most 4,000 rows), so the comparison covers the alias
+  change and layout rounding; the multi-block sums are covered by unit tests and the
+  `--block-rows 512` witness.
+- Minors: cleverly-tmle PR #1133 (F3 inference row, F4 MethodConfigurationError in
+  SurvivalCTMLE and point CTMLE), reviewed, CI running; merges when green.
+- F1 item 1 + docs: cleverly-tmle PR #1134 (`claude/x169-f1-count`): `PlannedFits.search_work`
+  counts pairs, solves (range) and Newton fits; summary table; cost paragraphs in the docstring,
+  survival-fitting, collaborative-tmle, run-time-and-memory, methods-learners. Opus-medium
+  implementation review: no blockers, 2 majors (R0 n, timing settings) fixed. CI running; no
+  study needed. Base is main `f29d9f85`, not the F2 branch: expect a small conflict in
+  `_Mechanisms` at the second merge.
+- Branches: tmle `claude/project-thread-67n30p` (F2), `claude/x169-minors` (#1133),
+  `claude/x169-f1-count` (#1134); plans
+  `claude/project-thread-67n30p`; runner results `claude/x169-f2-moves` (+ `-ckpt`).
+- Running jobs: the comparison runner, once the coordinator starts it.
 - Open decisions: none.
-- Next step: read the plan and write promises.md.
+- Next step: F2 PR after the
+  comparison passes (or after a study regeneration if moves differ); F1 items 2-3 after F2 and
+  X138 part A (tmle `claude/x138-cost`, PR #1098).
 
 ## Log
 
 One dated entry per step, newest last.
 
 - 2026-12-06: row opened (roster approved by Eric).
+- 2026-12-10: thread "Deliver audit row X169" took the row. Audit run: promises.md, probes p01-p04
+  and an R0 harness cell, coverage.md, findings X169-F1, F2, F3; X140 evidence in
+  `rows/X140/audit-evidence-X169.md`.
+- 2026-12-10: findings review 1 (Opus medium): F1, F2 major confirmed, F3 minor, F4 minor added,
+  coverage corrections applied. Remediation plans F1, F2 written. R0 cell record summarised.
+- 2026-12-10: plan review 1 (Opus medium): both plans revise, 1 blocker, 10 majors; Rev 2 applies all.
+  F2 now never builds the stack. Plans PR opened.
+- 2026-12-10: implementation phase started. F2 blocked fit + witnesses pushed; minors PR #1133;
+  move-comparison script reviewed and smoke-tested; runner brief written.
+- 2026-12-10: F1 item 1 + docs implemented, reviewed (Opus medium), PR #1134 opened.
+- 12-10: F2 guard constants fitted (12 records), docs subsection written, calibration files in `fixes/F2/cal`; targeted tests pass.
+- 12-10: F2 implementation review remediated; guard refit over 25 records (factor 1.9); calibration moved into cleverly-tmle tests/diagnostics; #1133 re-running one CI shard (timing-budget noise, 1577 s vs ~750 s on main).

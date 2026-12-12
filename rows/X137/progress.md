@@ -2,26 +2,23 @@
 
 ## Current state
 
-- State: parts 1 (#1026) and 2a (#1097, X163-F9 serial) merged. Parts 2b + 2c (X168-F5 residuals
-  a, c; walk restructure) on cleverly-tmle `claude/x137-part2c` (main merged in, 32c6ddfd):
-  equivalence 17/17 bitwise, ladder judged (`evidence-2bc.md`: every cell and 1M extrapolation met).
-  PR body: regenerate from `evidence-2bc.md`; open when the 4-PR CI cap (Eric 12-09) frees a slot,
-  merge on green; X168-F5 then closes.
-- Part 3 (X165-F11): code on cleverly-tmle `claude/x137-part3` @ 5b9d1cb2 (base c68e26fb).
-  Studies pass (`part3/evidence-part3.md`): equivalence 36/36 route cases bitwise at one and four
-  BLAS threads, 23/23 slices bitwise after ed08a3c1; ladder 1M two-point extrapolations meet every
-  line (blip 14.16 of 22.27 GB, SNMM 2.98 of 11.29, learned 4.03 of 11.02, separable 6.90 of 8.51
-  after the row-blocked walk 1c0afbfb; separable rerun bitwise, `cand-1c0a`). Separable guard
-  constants refitted on the same 98 + 3 cells (`part3/guard-refit/`). Implementation review: one
-  test-only major + minors, remediated in 5b9d1cb2. Costs to state in the PR: SNMM 1.5-1.8x,
-  separable 1.29x at 100k / 0.67x at 300k, per-fold regimen history gather.
-- Branches: cleverly-tmle `claude/x137-part2c`, `claude/x137-part3`; plans `claude/x137-part3`
-  (this work, results branch `claude/x137-part3-results` merged in).
-- Running jobs: none.
-- Open decisions: none.
-- Next step: open the 2b + 2c PR when the 4-PR CI cap frees a slot (body from `evidence-2bc.md`),
-  merge on green (X168-F5 closes); then the part 3 PR (body `part3/pr-body-draft.md` + shared-test
-  edits + costs), merge on green (X165-F11 closes); close the row.
+- State: every audit finding X137 owns is fixed and merged. X168-F5 (parts 1 #1026, 2a #1097,
+  2b + 2c #1130), X163-F9 serial (#1097), X165-F11 (part 3 #1140), X157-F6 and X164-F6 (part 4
+  #1143: a categorical policy node holds one design, arm designs are PlanRows over it; IPSI 8.96
+  to 7.17 designs at 100k x 100, SDR 3.4 designs at 1M; `part4/evidence-part4.md`).
+- Eric's line for IPSI and SDR (card 12-11 07:45Z, chosen 14:29Z): 8 designs plus fold-mechanism records
+  recommended and implemented; if Eric picks another option, reopen part 4 from
+  `part4/evidence-part4.md` ("What remains").
+- X164-F6's 1M clause: SDR at 1M x 100 is 11.2 GB above the data but 3.4 designs of a 415-column
+  history (one design 3.3 GB); X174's relay (12-10) found base LTMLE at 1M on one-hot 11.2 GB = 4.37
+  designs, likewise not a breach of the design line. X167-F1 (Deep LTMLE, X167 thread) supersedes
+  this row's Deep LTMLE part.
+- Branches: none open (cleverly-tmle part branches deleted on merge).
+- Running jobs: none. Open decisions: none (Eric chose "8 designs + fold records" for IPSI and SDR on 12-11 14:29Z, as #1143 implements).
+- Next step: paused (Eric 12-10, usage) until 0.2.11 ships. Later scope parts, not release work:
+  sequential baselines' guard and IPW scores, g-formula projections, panel ingestion loop, hazard
+  walk time in T. Then close the row with `tools/plans.py close-row` (move `audit-evidence-X157.md`,
+  `-X164.md`, `-X167.md` to the rows that cite them first).
 
 ## Log
 
@@ -45,3 +42,6 @@ One dated entry per step, newest last.
   and ladder runs; separable missed its 1M line (23.0 GB), walk row-blocked bit-identically and
   its guard refitted (1c0afbfb); rerun bitwise, 6.90 GB meets 8.51. Implementation review
   remediated (5b9d1cb2).
+- 2026-12-11: 2b + 2c merged (#1130, X168-F5 closed); part 3 merged (#1140, X165-F11 closed).
+  Part 4 (X157-F6, X164-F6, coordinator 06:42Z): ladder on main and part 4, guard recheck (17 IPSI
+  cells, predicted / peak 1.52 to 2.08), Opus review READY; merged as #1143. Row paused for 0.2.11.

@@ -1,7 +1,7 @@
 # Audit evidence from X164 (SDR, repeated outcome) for X137
 
 Row X164 of the 2026-12-06 library audit, scale cells (plan section 4) on the audit harness.
-Route `rows/X164/probes/sdr_route.py:build` with `repeated=true`: `CausalStudy(...).estimate(
+Route `rows/X136/probes/sdr_route.py:build` with `repeated=true`: `CausalStudy(...).estimate(
 RegimeContrast(always vs never))` through `SDR` on a repeated outcome, every setting at its
 default (10 folds, 5 nodes, 100 baseline covariates plus 10 time-varying per node, binary outcome,
 censoring, moderate overlap, categoricals as pandas `category`, so one-hot encoded).
