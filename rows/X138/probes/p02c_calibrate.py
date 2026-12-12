@@ -1,4 +1,4 @@
-"""X138 p02c: calibration run of plan-a1-rev6.md (revision 6.4), section 3.
+"""X138 p02c: calibration run of plan-a1-rev7.md (revision 7.0) over rev 6.4's section 3.
 
 Usage (from the plans repo root, cleverly-tmle's venv; no OMP/BLAS thread variable set):
 
@@ -41,9 +41,23 @@ Timing: ``time.process_time_ns`` of the worker around ``fit_learner(..., follow_
 inside ``thread_limit(k)``, with ``sample_weight=np.ones(n)``; wall by ``perf_counter_ns``. A fit
 under 0.5 s of wall repeats in the same worker until 0.5 s and records the mean.
 
+Rev 7.0 (plan-a1-rev7.md section 3): a window's sets no longer discard it. ``window_close``
+records their verdict as ``set_flag``; the status is ``pass``, ``discarded`` (other-process CPU,
+requeued as before) or ``crash``. At every window close the parent fits the state model of
+``p02c_state.py`` on ``grid.jsonl`` and stops when more than 25% of the estimable and discarded
+windows (8 or more) are discarded or are excluded with certainty (60+ pooled repeat fits, or
+beyond the band by one se). A window short of 20 repeatable fits for a member is padded with
+filler fits (stream ``x138-p02c-filler``) before its closing set; fillers feed the state model
+only. V1 runs at the end of block 2. After block 3 the excluded and not-estimable windows'
+fits rerun once as block 4 (the top-up). The final state fit then fixes the retained windows
+and the measurement rule: two retained measurements per light or sealed-file cell (a sealed
+cell short of them stops the attempt), one per heavy cell (a grid cell short of them is dropped
+and the hull rerun).
+
 ``--dry`` on ``queue`` builds a tiny queue with shortened windows for a smoke test; ``--inject``
-on ``run`` (dry queues only) simulates a crash, slow sentinel sets, slow restart settling or a
-projection overrun. The environment variables ``P02C_TEST_BOOT_ID`` and ``P02C_TEST_CPU_MODEL``
+on ``run`` (dry queues only) simulates a crash, slow sentinel sets, slow restart settling, a
+projection overrun, slow windows (``window_factor``), per-fit noise (``window_noise``) or
+other config values (``config``). The environment variables ``P02C_TEST_BOOT_ID`` and ``P02C_TEST_CPU_MODEL``
 (dry queues only; a real queue refuses to start with either set) stand in for the boot id and
 the CPU model string, to simulate a VM reboot.
 """
@@ -56,6 +70,7 @@ import json
 import math
 import multiprocessing as mp
 import os
+import resource
 import shutil
 import statistics
 import sys
@@ -65,6 +80,8 @@ from pathlib import Path
 
 PROBES = Path(__file__).resolve().parent
 sys.path.insert(0, str(PROBES))
+
+import p02c_state as SM  # noqa: E402
 
 THREAD_VARS = ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS",
                "VECLIB_MAXIMUM_THREADS", "NUMEXPR_NUM_THREADS", "BLIS_NUM_THREADS")
@@ -141,11 +158,12 @@ REAL_CONFIG = {
 REBOOT_KEYS = ("reboot_gap_s", "reboot_settle_min_s", "reboot_settle_cap_s")
 TEST_ENV = ("P02C_TEST_BOOT_ID", "P02C_TEST_CPU_MODEL")
 DRY_CONFIG = {
-    **REAL_CONFIG, "window_s": 12, "burnin_min_s": 24, "half_s": 6, "burnin_cap_s": 120,
+    **REAL_CONFIG, "window_s": 6, "burnin_min_s": 24, "half_s": 6, "burnin_cap_s": 120,
     "settle_min_s": 12, "settle_cap_s": 60, "worker_replace_s": 10, "settle_band": 1.5,
-    "median_band": 1.5, "member_band": 2.0, "other_cpu": 10.0, "discard_from": 12,
+    "median_band": 1.5, "member_band": 2.0, "other_cpu": 10.0, "discard_from": 6,
     "sentinel_rows": 1_000, "sentinel_width": 12,
-    "projection_h": 1.0, "hard_h": 2.0, "reboot_settle_min_s": 24, "reboot_settle_cap_s": 120}
+    "projection_h": 1.0, "hard_h": 2.0, "reboot_settle_min_s": 24, "reboot_settle_cap_s": 120,
+    "short_fit_s": 0.1}
 
 
 class Stop(Exception):
@@ -507,7 +525,8 @@ def dry_items(designs_dir: Path) -> tuple[list[dict], list[dict], list[dict]]:
     grid = []
     for t in TASKS:
         for m in MEMBERS:
-            for f, n, w in (("binary", 500, 12), ("mixed", 500, 12)):
+            for f, n, w in [(f, n, 12) for f in ("binary", "coded", "continuous", "mixed")
+                            for n in (500, 800)]:
                 grid.append(_item("grid", "core", t, m, design_spec(t, f, n, FAM[(f, w)], 0.5,
                                                                     width=w), [1], 0.5))
     heavy = []
@@ -752,28 +771,37 @@ def worker_main(conn, designs_dir: str | None, short_fit_s: float) -> None:
             cache[spec["key"]] = make_design(spec, Path(designs_dir) if designs_dir else None, cut)
         return cache[spec["key"]]
 
-    def one(template, x, y, member, k):
+    def one(template, x, y, member, k, diag=None):
         w = np.ones(len(y))
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
             with thread_limit(k):
+                r0 = resource.getrusage(resource.RUSAGE_SELF)
                 c0, w0 = time.process_time_ns(), time.perf_counter_ns()
                 fitted = fit_learner(template, x, y, w, follow_threads=True)
                 c1, w1 = time.process_time_ns(), time.perf_counter_ns()
+                r1 = resource.getrusage(resource.RUSAGE_SELF)
+        if diag is not None:  # rev 7.0 diagnostics: user and system CPU, minor page faults
+            diag["user_s"] += r1.ru_utime - r0.ru_utime
+            diag["sys_s"] += r1.ru_stime - r0.ru_stime
+            diag["minflt"] += r1.ru_minflt - r0.ru_minflt
         return (c1 - c0) / 1e9, (w1 - w0) / 1e9, fitted
 
     def timed(template, x, y, member, k):
         cpus, walls, total = [], [], 0.0
+        diag = {"user_s": 0.0, "sys_s": 0.0, "minflt": 0}
         while True:
-            cpu, wall, fitted = one(template, x, y, member, k)
+            cpu, wall, fitted = one(template, x, y, member, k, diag)
             cpus.append(cpu)
             walls.append(wall)
             total += wall
             if total >= short_fit_s:
                 break
-        return {"cpu_s": sum(cpus) / len(cpus), "wall_s": sum(walls) / len(walls),
-                "reps": len(cpus), "n_iter": _n_iter(fitted, member),
-                "loadavg": list(os.getloadavg())}
+        n = len(cpus)
+        return {"cpu_s": sum(cpus) / n, "wall_s": sum(walls) / n,
+                "reps": n, "n_iter": _n_iter(fitted, member),
+                "loadavg": list(os.getloadavg()), "user_s": diag["user_s"] / n,
+                "sys_s": diag["sys_s"] / n, "minflt": diag["minflt"] / n}
 
     while True:
         try:
@@ -877,15 +905,64 @@ def pid_cpu_s(pid: int) -> float:
     return sum(int(v) for v in fields[11:15]) / os.sysconf("SC_CLK_TCK")
 
 
-HARNESS = "plan-a1-rev6.md rev 6.4"  # the queue may predate it; the launch records both
+HARNESS = "plan-a1-rev7.md rev 7.0"  # the queue may predate it; the launch records both
+
+
+def run_config(queue: dict, inject: dict | None = None) -> dict:
+    """The run's configuration: rev 6.4 and rev 7.0 keys the queue lacks come from this file
+    (dry or real defaults); a dry queue's ``--inject`` may override any key."""
+    dry = queue["mode"] == "dry"
+    base = DRY_CONFIG if dry else REAL_CONFIG
+    state = SM.STATE_DRY if dry else SM.STATE_REAL
+    cfg = {**{k: base[k] for k in REBOOT_KEYS}, **state, **queue["config"]}
+    return {**cfg, **((inject or {}).get("config") or {})}
+
+
+def item_lookup(queue: dict):
+    """Item of a ledger fit id: queue ids, ``t:<id>`` top-up reruns (block 4) and fillers."""
+    by_id = {it["id"]: it for blk in queue["blocks"] for it in blk}
+    by_cell = {it["cell"]: it for blk in queue["blocks"] for it in blk}
+
+    def item_of(ev_or_id):
+        ev = ev_or_id if isinstance(ev_or_id, dict) else {"id": ev_or_id}
+        i = ev["id"]
+        if ev.get("filler"):
+            return {**by_cell[ev["cell"]], "block": ev["block"], "id": i, "filler": True}
+        if i.startswith("t:"):
+            return {**by_id[i[2:]], "block": 4, "id": i}
+        return by_id[i]
+    return item_of
+
+
+def repeat_cells(queue: dict) -> set[str]:
+    """Cells queued in two or more blocks: light grid cells, triples and sealed-file cells."""
+    seen: dict[str, int] = {}
+    for blk in queue["blocks"]:
+        for c in {it["cell"] for it in blk}:
+            seen[c] = seen.get(c, 0) + 1
+    return {c for c, n in seen.items() if n >= 2}
+
+
+def filler_pool(queue: dict, cfg: dict) -> dict[str, list[dict]]:
+    """Filler cells per member: light single-thread grid cells (not triples) queued in every
+    block with an estimate of at most ``filler_max_est_s``, in block 1's items, sorted by cell."""
+    rep = repeat_cells(queue)
+    pool: dict[str, list[dict]] = {m: [] for m in MEMBERS}
+    for it in queue["blocks"][0]:
+        if (it["file"] == "grid" and not it["triple"] and it["threads"] == [1]
+                and it["cell"] in rep and it["est_s"] <= cfg["filler_max_est_s"]):
+            pool[it["member"]].append(it)
+    return {m: sorted(v, key=lambda it: it["cell"]) for m, v in pool.items()}
 
 
 class Run:
     def __init__(self, out: Path, inject: dict):
         self.out = out
         self.queue = json.loads((out / "queue.json").read_text())
-        base = DRY_CONFIG if self.queue["mode"] == "dry" else REAL_CONFIG
-        self.cfg = {**{k: base[k] for k in REBOOT_KEYS}, **self.queue["config"]}
+        self.cfg = run_config(self.queue, inject)
+        self.item_of = item_lookup(self.queue)
+        self.repeat = repeat_cells(self.queue)
+        self.pool = filler_pool(self.queue, self.cfg)
         self.inject = inject
         if inject and self.queue["mode"] != "dry":
             raise SystemExit("--inject is for dry queues only")
@@ -1040,11 +1117,13 @@ class Run:
 
     def replay(self) -> dict:
         blocks = {b + 1: [it for it in blk] for b, blk in enumerate(self.queue["blocks"])}
-        by_id = {it["id"]: it for blk in self.queue["blocks"] for it in blk}
+        blocks[4] = []
+        item_of = item_lookup(self.queue)
         st = {"launched": False, "burnin_done": False, "open": None, "windows": 0,
               "closed": [], "restarts": 0, "block_end": set(), "projection": None,
               "stopped": None, "finished": False, "trimmed": set(), "fits": 0, "boot": None,
-              "hw": None, "boot_seq": 0}
+              "hw": None, "boot_seq": 0, "topup": None, "v1_block2": None, "state_final": None,
+              "excluded": [], "fillers": 0, "dropped": []}
         for ev in _jsonl(self.f_prog):
             e = ev["ev"]
             if e == "launch":
@@ -1061,6 +1140,8 @@ class Run:
                 st["open"] = {"window": ev["window"], "block": ev["block"], "fits": [],
                               "open_pass": ev["open_pass"]}
                 st["windows"] = max(st["windows"], ev["window"] + 1)
+            elif e == "fit" and ev.get("filler"):
+                st["fillers"] += 1  # fillers are not queue items: nothing to pop or requeue
             elif e == "fit":
                 head = blocks[ev["block"]][0]
                 if head["id"] != ev["id"]:
@@ -1072,7 +1153,7 @@ class Run:
                 fits = st["open"]["fits"] if st["open"] else []
                 st["closed"].append(ev["status"])
                 if ev["status"] != "pass":
-                    self.requeue(blocks, ev["block"], ev["window"], [by_id[i] for i in fits])
+                    self.requeue(blocks, ev["block"], ev["window"], [item_of(i) for i in fits])
                 st["open"] = None
             elif e == "block_end":
                 st["block_end"].add(ev["block"])
@@ -1081,6 +1162,17 @@ class Run:
             elif e == "trim":
                 st["trimmed"].update(ev["cells"])
                 blocks[3] = [it for it in blocks[3] if it["cell"] not in ev["cells"]]
+            elif e == "v1_block2":
+                st["v1_block2"] = ev
+            elif e == "state_exclude":
+                st["excluded"] = ev["windows"]
+            elif e == "topup":
+                st["topup"] = ev
+                blocks[4] = [item_of("t:" + i) for i in ev["ids"]]
+            elif e == "state_final":
+                st["state_final"] = ev
+            elif e == "drop":
+                st["dropped"] = ev["cells"]
             elif e == "stop":
                 st["stopped"] = ev["reason"]
             elif e == "finish":
@@ -1112,9 +1204,8 @@ class Run:
                 if hashlib.sha256(f.read_bytes()).hexdigest() != sha:
                     raise SystemExit(f"engine design {name} differs from queue.json")
         st = self.replay()
-        by_id = {it["id"]: it for blk in self.queue["blocks"] for it in blk}
         self.sealed_done = sum(1 for ev in _jsonl(self.f_prog)
-                               if ev["ev"] == "fit" and by_id[ev["id"]]["file"] == "sealed")
+                               if ev["ev"] == "fit" and self.item_of(ev)["file"] == "sealed")
         if st["stopped"]:
             raise SystemExit(f"this attempt stopped ({st['stopped']}); archive it and start a "
                              "fresh attempt from the same queue.json")
@@ -1133,7 +1224,9 @@ class Run:
             self.ledger({"ev": "launch", "boot_id": boot_id(), "hw": hardware(),
                          "plan": self.queue["plan"], "harness": HARNESS,
                          "mode": self.queue["mode"],
-                         "rev64_config": {k: self.cfg[k] for k in REBOOT_KEYS}})
+                         "rev64_config": {k: self.cfg[k] for k in REBOOT_KEYS},
+                         "rev70_config": {k: self.cfg[k] for k in SM.STATE_KEYS},
+                         "config": self.cfg})
         else:
             self.session = st["restarts"] + 1
             last = max(p.stat().st_mtime for p in (self.f_prog, self.f_sent, self.f_grid,
@@ -1231,10 +1324,14 @@ class Run:
         blocks = st["blocks"]
         block1_start = next((r["clock"] for r in _jsonl(self.f_sent)
                              if r.get("type") == "block_start" and r["block"] == 1), None)
-        for b in (1, 2, 3):
+        for b in (1, 2, 3, 4):
+            if b == 4 and st["topup"] is None:
+                self.topup(blocks)
             if b in st["block_end"]:
                 if b == 1 and st["projection"] is None:
                     self.project(blocks, block1_start)  # crashed between block end and projection
+                if b == 2 and st["v1_block2"] is None:
+                    self.check_v1()
                 continue
             if b == 1 and block1_start is None:
                 block1_start = self.clock()
@@ -1257,11 +1354,16 @@ class Run:
                 cur["fits"].append(it)
                 self.check_hard()
                 if self.clock() - self.last_set_end >= cfg["window_s"] or not blocks[b]:
+                    self.pad(cur)
                     open_pass = self.close_window(cur, blocks, closed)
             self.ledger({"ev": "block_end", "block": b})
             print(f"BLOCK {b} END at clock {self.clock() / 3600:.2f} h", flush=True)
             if b == 1:
                 self.project(blocks, block1_start)
+            if b == 2:
+                self.check_v1()
+        if st["state_final"] is None:
+            self.finalize()
         self.ledger({"ev": "finish"})
         self.write_sha()
         print("RUN COMPLETE", flush=True)
@@ -1274,6 +1376,7 @@ class Run:
         crash_at = self.inject.get("crash_after_fits")
         res = self.call("fit", it)
         base = {"id": it["id"], "cell": it["cell"], "block": it["block"],
+                "filler": bool(it.get("filler")),
                 "window": cur["window"], "session": self.session, "boot_seq": self.boot_seq,
                 "clock": round(self.clock(), 1),
                 "pid": self.worker.pid, "worker_seq": self.worker_seq, "kind": it["kind"],
@@ -1281,11 +1384,22 @@ class Run:
                 "counts": res["counts"], "rows": res["rows"],
                 "encoded_width": res["encoded_width"], "observed_prev": res["observed_prev"]}
         path = self.f_sealed if it["file"] == "sealed" else self.f_grid
+        factor = float(self.inject.get("window_factor", {}).get(str(cur["window"]), 1.0))
+        noise = float(self.inject.get("window_noise", {}).get(str(cur["window"]), 0.0))
         for f in res["fits"]:
+            if factor != 1.0 or noise:  # dry injection only: a slow or noisy window
+                z = stream("x138-p02c-smoke-noise", it["id"], f["threads"]).standard_normal()
+                g = factor * math.exp(noise * z)
+                f = {**f, "cpu_s": f["cpu_s"] * g, "wall_s": f["wall_s"] * g}
             self._append(path, {**base, **f})
-        self.ledger({"ev": "fit", "id": it["id"], "block": it["block"], "window": cur["window"]})
+        ev = {"ev": "fit", "id": it["id"], "block": it["block"], "window": cur["window"]}
+        if it.get("filler"):
+            ev.update({"filler": True, "cell": it["cell"]})
+        self.ledger(ev)
         self.fits_this_session += 1
-        if it["file"] == "sealed":
+        if it.get("filler"):
+            print(f"filler {it['cell']} cpu {res['fits'][0]['cpu_s']:.3f}", flush=True)
+        elif it["file"] == "sealed":
             self.sealed_done += 1
             print(f"sealed fit done ({self.sealed_done} run, {self.n_sealed} queued); timing not "
                   "shown", flush=True)
@@ -1315,23 +1429,156 @@ class Run:
         self.sentinel_rec({"type": "window_cpu", "window": cur["window"],
                            "other_cpu_frac": other})
         noisy = other is not None and other > self.cfg["other_cpu"]
-        status = "pass" if (cur["open_pass"] and rec["pass"] and not noisy) else "discarded"
+        # Rev 7.0: the sets' verdict is recorded, not acted on; only other-process CPU discards.
+        set_flag = bool(cur["open_pass"] and rec["pass"])
+        status = "discarded" if noisy else "pass"
         self.ledger({"ev": "window_close", "window": cur["window"], "block": cur["block"],
-                     "status": status})
+                     "status": status, "set_flag": set_flag})
         if status != "pass":
-            self.requeue(blocks, cur["block"], cur["window"], cur["fits"])
+            self.requeue(blocks, cur["block"], cur["window"],
+                         [it for it in cur["fits"] if not it.get("filler")])
         closed.append(status)
-        print(f"WINDOW {cur['window']} {status} ({len(cur['fits'])} fits)", flush=True)
-        self.last_set_end = self.clock()
+        print(f"WINDOW {cur['window']} {status} ({len(cur['fits'])} fits, set flag "
+              f"{'pass' if set_flag else 'FAIL'})", flush=True)
         self.window_start = None
-        counted = [s for s in closed if s != "crash"]
-        if len(counted) >= self.cfg["discard_from"]:
-            frac = counted.count("discarded") / len(counted)
-            if frac > self.cfg["discard_frac"]:
-                self.stop(f"{frac:.0%} of {len(counted)} windows discarded (limit "
-                          f"{self.cfg['discard_frac']:.0%})")
+        self.state_check()
+        self.last_set_end = self.clock()
         self.check_hard()
         return rec["pass"]
+
+    # ---- rev 7.0: state model, filler, V1, top-up, final state ---------------------------
+
+    def grid_records(self) -> list[dict]:
+        return _jsonl(self.f_grid)
+
+    def pass_windows(self) -> set[int]:
+        return {w for w, s in SM.window_status(_jsonl(self.f_prog)).items() if s == "pass"}
+
+    def state_check(self) -> None:
+        """R10-M2: the 25% stop over estimable and discarded windows (8 or more), counting an
+        excluded window only when its exclusion is certain. Crash and not-estimable windows do
+        not count."""
+        status = SM.window_status(_jsonl(self.f_prog))
+        passing = {w for w, s in status.items() if s == "pass"}
+        discarded = sorted(w for w, s in status.items() if s == "discarded")
+        state = SM.fit_state(self.grid_records(), passing, self.cfg)
+        c = SM.classify(state, self.cfg, sorted(passing))
+        den = len(c["estimable"]) + len(discarded)
+        num = len(c["counted_excluded"]) + len(discarded)
+        self.ledger({"ev": "state_check", "estimable": len(c["estimable"]),
+                     "excluded": c["excluded"], "counted_excluded": c["counted_excluded"],
+                     "discarded": len(discarded), "not_estimable": len(c["not_estimable"])})
+        print(f"STATE estimable {len(c['estimable'])}, excluded {c['excluded']} (counted "
+              f"{c['counted_excluded']}), discarded {len(discarded)}, not estimable "
+              f"{len(c['not_estimable'])}", flush=True)
+        if den >= self.cfg["discard_from"] and num / den > self.cfg["discard_frac"]:
+            self.stop(f"{num} of {den} estimable or discarded windows excluded with certainty "
+                      f"or discarded (limit {self.cfg['discard_frac']:.0%})")
+
+    def pad(self, cur: dict) -> None:
+        """R10-M3: before its closing set, pad a window to ``filler_target`` repeatable fits per
+        member with filler fits from ``x138-p02c-filler`` (window, member)."""
+        target = self.cfg["filler_target"]
+        have = {m: 0 for m in MEMBERS}
+        for it in cur["fits"]:
+            if it["file"] == "grid" and 1 in it["threads"] and it["cell"] in self.repeat:
+                have[it["member"]] += 1
+        for m in MEMBERS:
+            need = target - have[m]
+            pool = self.pool[m]
+            if need <= 0 or not pool:
+                continue
+            rng = stream("x138-p02c-filler", cur["window"], m)
+            for idx in rng.choice(len(pool), size=min(need, len(pool)), replace=False):
+                it = {**pool[int(idx)], "block": cur["block"], "filler": True,
+                      "id": f"f{cur['window']}:{pool[int(idx)]['cell']}"}
+                self.run_fit(it, cur)
+                cur["fits"].append(it)
+                self.check_hard()
+
+    def retained_now(self, state: dict, windows) -> list[int]:
+        return [w for w in sorted(windows)
+                if w in state["table"] and SM.in_band(state["table"][w], self.cfg)]
+
+    def check_v1(self) -> None:
+        """R10-m10: V1 on the data at the end of block 2, over the pass windows the state is
+        fitted on (as at the freeze); a failure there stops the attempt."""
+        records, passing = self.grid_records(), self.pass_windows()
+        res = SM.v1(records, passing, self.cfg)
+        self.ledger({"ev": "v1_block2", "pass": res["pass"], "evaluable": res["evaluable"],
+                     "strata": [d["strata"] for d in res["directions"]],
+                     "rms": [d["rms"] for d in res["directions"]],
+                     "max_abs": [d["max_abs"] for d in res["directions"]]})
+        verdict = ("PASS" if res["pass"] else "FAIL" if res["evaluable"] else
+                   "not evaluable (no stratum in a direction): checked again at the freeze")
+        print(f"V1 at block 2 end: {verdict} (strata "
+              f"{[d['strata'] for d in res['directions']]}, rms "
+              f"{[d['rms'] for d in res['directions']]})", flush=True)
+        if res["evaluable"] and not res["pass"]:
+            self.stop("V1 failed at the end of block 2: one state per (window, member) does not "
+                      "describe the held-out repeats")
+
+    def topup(self, blocks: dict) -> None:
+        """Rev 7.0 3.4: exclude out-of-band and not-estimable windows and rerun their fits once,
+        as block 4, in an order from ``x138-p02c-requeue`` ("topup", 1)."""
+        progress = _jsonl(self.f_prog)
+        passing = {w for w, s in SM.window_status(progress).items() if s == "pass"}
+        state = SM.fit_state(self.grid_records(), passing, self.cfg)
+        c = SM.classify(state, self.cfg, sorted(passing))
+        reasons = {**{str(w): "band" for w in c["excluded"]},
+                   **{str(w): "not estimable" for w in c["not_estimable"]}}
+        excluded = sorted(int(w) for w in reasons)
+        self.ledger({"ev": "state_exclude", "windows": excluded, "reasons": reasons})
+        ids = [ev["id"] for ev in progress if ev.get("ev") == "fit" and not ev.get("filler")
+               and ev["window"] in excluded]
+        order = stream("x138-p02c-requeue", "topup", 1).permutation(len(ids))
+        ids = [ids[int(i)] for i in order]
+        self.ledger({"ev": "topup", "ids": ids})
+        blocks[4] = [self.item_of("t:" + i) for i in ids]
+        print(f"TOP-UP: windows {excluded} excluded ({reasons}); {len(ids)} fits rerun as "
+              "block 4", flush=True)
+
+    def finalize(self) -> None:
+        """The last state fit: retained windows, connectivity, the measurement rule."""
+        progress = _jsonl(self.f_prog)
+        passing = {w for w, s in SM.window_status(progress).items() if s == "pass"}
+        pre = [w for ev in progress if ev.get("ev") == "state_exclude" for w in ev["windows"]]
+        cand = sorted(passing - set(pre))
+        state = SM.fit_state(self.grid_records(), passing, self.cfg)
+        lost = [w for w in cand if w in state["disconnected"]]
+        if lost:
+            self.stop(f"windows {lost} are not connected to the others through shared cells")
+        retained = self.retained_now(state, cand)
+        state = SM.reanchor(state, retained)
+        final_excl = {str(w): ("band" if w in state["table"] else "not estimable")
+                      for w in cand if w not in retained}
+        self.ledger({"ev": "state_final", "retained": retained, "excluded": final_excl,
+                     "table_sha256": SM.table_sha256({w: state["table"][w] for w in retained})})
+        trimmed = {c for ev in progress if ev.get("ev") == "trim" for c in ev["cells"]}
+        got: dict[str, int] = {}
+        for ev in progress:
+            if ev.get("ev") == "fit" and not ev.get("filler") and ev["window"] in retained:
+                c = self.item_of(ev)["cell"]
+                got[c] = got.get(c, 0) + 1
+        cells = {it["cell"]: it for blk in self.queue["blocks"] for it in blk
+                 if it["cell"] not in trimmed}
+        short_sealed, dropped = [], []
+        for c, it in sorted(cells.items()):
+            need = 2 if c in self.repeat else 1
+            if got.get(c, 0) >= need:
+                continue
+            (short_sealed if it["file"] == "sealed" else dropped).append(c)
+        if short_sealed:
+            self.stop(f"{len(short_sealed)} sealed-file cell(s) have fewer than 2 retained "
+                      "measurements; no sealed design is dropped (rev 7.0 3.4)")
+        if dropped:
+            self.ledger({"ev": "drop", "cells": dropped})
+            sealed_out, _ = hull_lists(self.queue, trimmed | set(dropped))
+            self.ledger({"ev": "hull_after_drop",
+                         "outside": {f"{m}|{t}": v for (t, m), v in sealed_out.items()}})
+        print(f"FINAL STATE: retained {len(retained)} windows, excluded {final_excl or 'none'} "
+              f"(after top-up; state_exclude before it {sorted(set(pre)) or 'none'}); "
+              f"dropped grid cells {len(dropped)}", flush=True)
 
     def project(self, blocks: dict, start: float | None) -> None:
         q = self.queue["blocks"]
@@ -1346,7 +1593,8 @@ class Run:
 
         def value():
             rem = sum(it["est_s"] for blk in q[1:] for it in blk if it["cell"] not in trimmed)
-            return (self.clock() + wall_b1 * rem / est_b1) / 3600
+            # R10-m10: the top-up reserve is part of the single projection.
+            return (self.clock() + wall_b1 * rem / est_b1) / 3600 + self.cfg["topup_reserve_h"]
 
         if self.inject.get("projection_add_h"):
             base = value
@@ -1355,7 +1603,8 @@ class Run:
                 return base() + self.inject["projection_add_h"]
 
         proj = value()
-        self.ledger({"ev": "projection", "hours": round(proj, 3)})
+        self.ledger({"ev": "projection", "hours": round(proj, 3),
+                     "topup_reserve_h": self.cfg["topup_reserve_h"]})
         print(f"PROJECTION {proj:.2f} h", flush=True)
         for group in trims:
             if proj <= self.cfg["projection_h"]:
@@ -1397,7 +1646,11 @@ def cmd_status(args) -> None:
         "crash"), "restarts": st["restarts"], "boots": st["boot_seq"] + 1,
         "blocks_done": sorted(st["block_end"]),
         "projection": st["projection"] and st["projection"]["hours"],
-        "stopped": st["stopped"], "finished": st["finished"]}))
+        "fillers": st["fillers"], "state_exclude": st["excluded"],
+        "topup_fits": None if st["topup"] is None else len(st["topup"]["ids"]),
+        "v1_block2": st["v1_block2"] and st["v1_block2"]["pass"],
+        "retained": st["state_final"] and len(st["state_final"]["retained"]),
+        "dropped": len(st["dropped"]), "stopped": st["stopped"], "finished": st["finished"]}))
 
 
 def cmd_archive(args) -> None:
@@ -1512,7 +1765,9 @@ def main() -> None:
     p = sub.add_parser("run")
     p.add_argument("--out", required=True)
     p.add_argument("--inject", help="dry queues only: JSON with crash_after_fits, "
-                   "slow_window_sets, slow_factor, slow_settle_factor, projection_add_h")
+                   "slow_window_sets, slow_factor, slow_settle_factor, projection_add_h, "
+                   "window_factor {window: factor}, window_noise {window: log sd}, config {key: "
+                   "value}")
     args = parser.parse_args()
     sys.path.insert(0, str(PROBES.parents[2] / "external-review" / "library-audit-2026-12-06"))
     {"designs": cmd_designs, "queue": cmd_queue, "hull": cmd_hull, "run": cmd_run,
