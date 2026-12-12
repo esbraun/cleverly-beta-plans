@@ -1,3 +1,55 @@
 === refuter_sampled 22:51
 run scratch: /root/.cache/cleverly/runs/refuter-sampled/547846b632b2
 regenerating sampled refutation verdict rules: 1000 x n=2000
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/tmp/claude-0/x151-regen-S3/tests/canonical/refuter_sampled/regenerate.py", line 31, in <module>
+    run(refuter_sampled, refuter_sampled_properties, here=Path(__file__).resolve().parent)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/x151-regen-S3/tests/canonical/declared_run.py", line 231, in run
+    declared(study, properties, here=here, arguments=[*rest, *forwarded], reference=reference)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/x151-regen-S3/tests/canonical/declared_run.py", line 200, in declared
+    publish_run(
+    ~~~~~~~~~~~^
+        study,
+        ^^^^^^
+    ...<11 lines>...
+        warnings=warnings,
+        ^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/tmp/claude-0/x151-regen-S3/tests/canonical/declared_run.py", line 123, in publish_run
+    regenerate(study, properties, here=here, reference=reference)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/x151-regen-S3/tests/canonical/regenerate.py", line 2434, in main
+    _regenerate(
+    ~~~~~~~~~~~^
+        study,
+        ^^^^^^
+    ...<6 lines>...
+        base_record=base,
+        ^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/tmp/claude-0/x151-regen-S3/tests/canonical/regenerate.py", line 2642, in _regenerate
+    property_summary, property_failure_names = _property_artifacts(
+                                               ~~~~~~~~~~~~~~~~~~~^
+        properties, arguments, here, paths, record
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/tmp/claude-0/x151-regen-S3/tests/canonical/regenerate.py", line 2170, in _property_artifacts
+    rows, extras = properties.generate_property_artifacts(n_jobs=arguments.jobs)
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/x151-regen-S3/tests/studies/refuter_sampled_properties.py", line 464, in generate_property_artifacts
+    CELLS_FILE: cell_configurations(rows),
+                ~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/tmp/claude-0/x151-regen-S3/tests/studies/refuter_sampled_properties.py", line 326, in cell_configurations
+    raise RuntimeError(f"cell {name} fitted {len(axes)} configurations, expected one")
+RuntimeError: cell I1-F fitted 2 configurations, expected one
+=== refuter_sampled rc=1
+=== few_cluster_floor_stacked 23:36
+run scratch: /root/.cache/cleverly/runs/few-cluster-floor-stacked/5cea79af24d9
+regenerating the clustered interval floor of stacked cross-fitted TMLE: 1000 x n=100
