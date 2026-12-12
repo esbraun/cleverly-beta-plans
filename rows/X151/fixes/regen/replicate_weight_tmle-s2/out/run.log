@@ -1,0 +1,16 @@
+=== replicate-weight-tmle shard 2/2
+command: /home/user/cleverly-tmle/.venv/bin/python /tmp/claude-0/x151-regen-replicate_weight_tmle-s2/tests/canonical/replicate_weight_tmle/regenerate.py --output /tmp/claude-0/x151-regen-replicate_weight_tmle-s2-out --jobs 4 --shard 2/2
+commit: aba633e7cc383cb90ef06dacc62ac01aa8b23086; upstream aba633e7cc383cb90ef06dacc62ac01aa8b23086
+clean tree: True
+cleverly 0.2.10 from /tmp/claude-0/x151-regen-replicate_weight_tmle-s2/src/cleverly/__init__.py
+python 3.13.14; numpy 2.5.5; scipy 1.18.1; pandas 3.1.2; scikit-learn 1.9.1; joblib 1.6.0
+installed distributions: 121, sha256 80e3fa1b7a995a3cd77d2238d0cae441c191a17b26b5b9d706b0b2f4ae5741c8
+threads: OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+cores: 4
+started: 2026-12-12T00:43:19+00:00
+finished: 2026-12-12T02:24:56+00:00
+wall seconds: 6097.1
+exit code: 0
+sha256 rows.csv.gz: 1192c9fe9d77a3900d6fdc97c2b9dc8b4da4a53bb9dd04b6581a00e6c2f147cb
+sha256 shard.json: fdcca9d35fe61082fb677f295dd9225ee9eaf5dbb8a3b3ea35f42dd964a85697
+
