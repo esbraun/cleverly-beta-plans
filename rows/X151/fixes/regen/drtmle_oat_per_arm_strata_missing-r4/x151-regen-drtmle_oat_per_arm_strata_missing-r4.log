@@ -1,0 +1,599 @@
+run scratch: C:\Users\erics\AppData\Local\cleverly\runs\ctmle-oat-per-arm-strata-missing\189ede3ffdf1
+regenerating outcome-adaptive per-arm C-TMLE with strata and missing data (point estimates): 800 x n=2250
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 519B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/3] FROM docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c
+#4 resolve docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c 0.0s done
+#4 DONE 0.0s
+
+#5 [2/3] RUN install2.r --error --skipinstalled remotes     && Rscript -e "remotes::install_github('benkeser/drtmle@538a3a264c1ca984b6d88978ca7f96165f43152c', upgrade = 'never', dependencies = NA)"     && Rscript -e "stopifnot(as.character(packageVersion('drtmle')) == '1.1.2')"
+#5 CACHED
+
+#6 [3/3] WORKDIR /work
+#6 CACHED
+
+#7 exporting to image
+#7 exporting layers done
+#7 exporting manifest sha256:310ac6a5343df937cf8d2a22a713fb51a5c5a5278c728eae43be6c38d70afa8d done
+#7 exporting config sha256:01b3d6ce409e33914d70a48fb29517f99dcb23a468d95118014d055fd8ea7b9b done
+#7 naming to docker.io/library/cleverly-drtmle-reference:538a3a2 done
+#7 unpacking to docker.io/library/cleverly-drtmle-reference:538a3a2 done
+#7 DONE 0.0s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/y7r0k4lo9j0xxfohxzzmywpdx
+calibration g000000001: peak_growth 3 MB, private_after_gc 866 MB, per_worker 869 MB
+calibration g000000002: peak_growth 3 MB, private_after_gc 880 MB, per_worker 883 MB
+calibration g000000003: peak_growth 3 MB, private_after_gc 883 MB, per_worker 886 MB
+calibration g000000004: peak_growth 3 MB, private_after_gc 906 MB, per_worker 909 MB
+calibration: parent private 5541 MB; MemTotal 24032 MB, MemAvailable 16565 MB, cgroup limit none
+MemTotal 24032 MB, MemAvailable 16629 MB, cgroup limit none
+calibration: group g000000004: peak_growth 3 MB, private_after_gc 906 MB, per_worker 909 MB
+declared per-worker MB: none
+parent private MB: 5541
+worker plan: granted 16, worker cap none, per-worker 909 MB, factor 1.25, share 0.84999999999999998, available 16769 MB, workers 12, binding memory
+fitting 3200 samples on 12 cores
+cleared 0 stale start markers without counting them as kills
+resumed: reused 0 groups, fitting 3200
+completed 10/3200 samples
+completed 30/3200 samples
+completed 20/3200 samples
+completed 50/3200 samples
+completed 40/3200 samples
+completed 70/3200 samples
+completed 90/3200 samples
+completed 110/3200 samples
+completed 60/3200 samples
+completed 80/3200 samples
+completed 100/3200 samples
+completed 130/3200 samples
+completed 170/3200 samples
+completed 150/3200 samples
+completed 120/3200 samples
+completed 140/3200 samples
+completed 160/3200 samples
+completed 190/3200 samples
+completed 210/3200 samples
+completed 230/3200 samples
+completed 180/3200 samples
+completed 250/3200 samples
+completed 200/3200 samples
+completed 270/3200 samples
+completed 220/3200 samples
+completed 290/3200 samples
+completed 310/3200 samples
+completed 240/3200 samples
+completed 330/3200 samples
+completed 260/3200 samples
+completed 350/3200 samples
+completed 280/3200 samples
+completed 300/3200 samples
+completed 390/3200 samples
+completed 410/3200 samples
+completed 320/3200 samples
+completed 450/3200 samples
+completed 340/3200 samples
+completed 360/3200 samples
+completed 380/3200 samples
+completed 470/3200 samples
+completed 400/3200 samples
+completed 530/3200 samples
+completed 420/3200 samples
+completed 440/3200 samples
+completed 480/3200 samples
+completed 460/3200 samples
+completed 590/3200 samples
+completed 500/3200 samples
+completed 540/3200 samples
+completed 650/3200 samples
+completed 560/3200 samples
+completed 520/3200 samples
+completed 600/3200 samples
+completed 710/3200 samples
+completed 620/3200 samples
+completed 660/3200 samples
+completed 580/3200 samples
+completed 770/3200 samples
+completed 680/3200 samples
+completed 640/3200 samples
+completed 720/3200 samples
+completed 830/3200 samples
+completed 780/3200 samples
+completed 840/3200 samples
+completed 740/3200 samples
+completed 900/3200 samples
+completed 960/3200 samples
+completed 800/3200 samples
+completed 1020/3200 samples
+completed 700/3200 samples
+completed 860/3200 samples
+completed 1080/3200 samples
+completed 920/3200 samples
+completed 1140/3200 samples
+completed 980/3200 samples
+completed 890/3200 samples
+completed 1200/3200 samples
+completed 1040/3200 samples
+completed 1260/3200 samples
+completed 1100/3200 samples
+completed 1320/3200 samples
+completed 1380/3200 samples
+completed 1160/3200 samples
+completed 1440/3200 samples
+completed 1220/3200 samples
+completed 760/3200 samples
+completed 1500/3200 samples
+completed 1280/3200 samples
+completed 820/3200 samples
+completed 1560/3200 samples
+completed 1340/3200 samples
+completed 1620/3200 samples
+completed 1400/3200 samples
+completed 880/3200 samples
+completed 950/3200 samples
+completed 1680/3200 samples
+completed 1460/3200 samples
+completed 940/3200 samples
+completed 1740/3200 samples
+completed 1520/3200 samples
+completed 1000/3200 samples
+completed 1800/3200 samples
+completed 1580/3200 samples
+completed 1860/3200 samples
+completed 1060/3200 samples
+completed 1640/3200 samples
+completed 1920/3200 samples
+completed 1010/3200 samples
+completed 1120/3200 samples
+completed 1700/3200 samples
+completed 1980/3200 samples
+completed 1760/3200 samples
+completed 1070/3200 samples
+completed 1180/3200 samples
+completed 2040/3200 samples
+completed 1820/3200 samples
+completed 1240/3200 samples
+completed 1130/3200 samples
+completed 2100/3200 samples
+completed 1880/3200 samples
+completed 1300/3200 samples
+completed 1190/3200 samples
+completed 2160/3200 samples
+completed 1940/3200 samples
+completed 1360/3200 samples
+completed 1250/3200 samples
+completed 2220/3200 samples
+completed 2000/3200 samples
+completed 1420/3200 samples
+completed 1310/3200 samples
+completed 2280/3200 samples
+completed 1480/3200 samples
+completed 2060/3200 samples
+completed 1370/3200 samples
+completed 2340/3200 samples
+completed 2120/3200 samples
+completed 1430/3200 samples
+completed 1540/3200 samples
+completed 2400/3200 samples
+completed 2180/3200 samples
+completed 1600/3200 samples
+completed 1490/3200 samples
+completed 2460/3200 samples
+completed 2240/3200 samples
+completed 1550/3200 samples
+completed 1660/3200 samples
+completed 2520/3200 samples
+completed 1610/3200 samples
+completed 2300/3200 samples
+completed 1720/3200 samples
+completed 2580/3200 samples
+completed 1670/3200 samples
+completed 2360/3200 samples
+completed 1780/3200 samples
+completed 1730/3200 samples
+completed 2640/3200 samples
+completed 1790/3200 samples
+completed 2420/3200 samples
+completed 1840/3200 samples
+completed 2700/3200 samples
+completed 1850/3200 samples
+completed 2480/3200 samples
+completed 1900/3200 samples
+completed 1910/3200 samples
+completed 2760/3200 samples
+completed 2540/3200 samples
+completed 1970/3200 samples
+completed 2820/3200 samples
+completed 1960/3200 samples
+completed 2600/3200 samples
+completed 2030/3200 samples
+completed 2880/3200 samples
+completed 2660/3200 samples
+completed 2020/3200 samples
+completed 2090/3200 samples
+completed 2940/3200 samples
+completed 2150/3200 samples
+completed 2080/3200 samples
+completed 2720/3200 samples
+completed 3000/3200 samples
+completed 2210/3200 samples
+completed 2140/3200 samples
+completed 2780/3200 samples
+completed 2270/3200 samples
+completed 3060/3200 samples
+completed 2200/3200 samples
+completed 2330/3200 samples
+completed 2840/3200 samples
+completed 3120/3200 samples
+completed 2390/3200 samples
+completed 2260/3200 samples
+completed 2900/3200 samples
+completed 2450/3200 samples
+completed 3180/3200 samples
+completed 2960/3200 samples
+completed 2320/3200 samples
+completed 2510/3200 samples
+completed 3020/3200 samples
+completed 2570/3200 samples
+completed 2380/3200 samples
+completed 3080/3200 samples
+completed 2630/3200 samples
+completed 2440/3200 samples
+completed 2690/3200 samples
+completed 3140/3200 samples
+completed 2750/3200 samples
+completed 2500/3200 samples
+completed 2810/3200 samples
+completed 3200/3200 samples
+completed 2560/3200 samples
+completed 2870/3200 samples
+completed 2620/3200 samples
+completed 2930/3200 samples
+completed 2990/3200 samples
+completed 2680/3200 samples
+completed 3050/3200 samples
+completed 2740/3200 samples
+completed 3110/3200 samples
+completed 2800/3200 samples
+completed 3170/3200 samples
+completed 2860/3200 samples
+completed 2920/3200 samples
+completed 2980/3200 samples
+completed 3040/3200 samples
+completed 3100/3200 samples
+completed 3160/3200 samples
+Warning message:
+In parallel::mclapply(seq_along(groups), fit_group, mc.cores = cores,  :
+  scheduled cores 3, 5, 6, 9, 10 did not deliver results, all values of the jobs will be affected
+retry loop: 3200 groups, workers 12, chunk 34
+pass: 1145 pending, 5 killed, MemAvailable 19992 MB, workers 6, chunk 34
+drtmle 1.1.2
+commit 538a3a264c1ca984b6d88978ca7f96165f43152c
+R R version 4.5.2 (2025-10-31)
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\src\cleverly\estimators\targeting.py:640: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 24 iteration(s) (relative score = 1.7e-10): the iteration cap was reached with the score still above tolerance; the fit may simply need more iterations, or the tolerance may be tighter than the conditioning of the problem supports. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+  return solve_fluctuation(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\src\cleverly\estimators\targeting.py:640: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 23 iteration(s) (relative score = 1.16e-10): the iteration cap was reached with the score still above tolerance; the fit may simply need more iterations, or the tolerance may be tighter than the conditioning of the problem supports. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+  return solve_fluctuation(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\src\cleverly\estimators\targeting.py:640: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 100 iteration(s) (relative score = 5.61e-06): the iteration cap was reached with the score still above tolerance; the fit may simply need more iterations, or the tolerance may be tighter than the conditioning of the problem supports. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+  return solve_fluctuation(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\src\cleverly\estimators\targeting.py:640: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 100 iteration(s) (relative score = 2.73e-05): the iteration cap was reached with the score still above tolerance; the fit may simply need more iterations, or the tolerance may be tighter than the conditioning of the problem supports. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+  return solve_fluctuation(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\src\cleverly\estimators\targeting.py:640: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 57 iteration(s) (relative score = 2.84e-10): the iteration cap was reached with the score still above tolerance; the fit may simply need more iterations, or the tolerance may be tighter than the conditioning of the problem supports. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+  return solve_fluctuation(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\src\cleverly\estimators\targeting.py:640: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 18 iteration(s) (relative score = 1.06e-10): the iteration cap was reached with the score still above tolerance; the fit may simply need more iterations, or the tolerance may be tighter than the conditioning of the problem supports. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+  return solve_fluctuation(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\src\cleverly\estimators\targeting.py:640: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 100 iteration(s) (relative score = 4.07e-09): the iteration cap was reached with the score still above tolerance; the fit may simply need more iterations, or the tolerance may be tighter than the conditioning of the problem supports. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+  return solve_fluctuation(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\src\cleverly\estimators\targeting.py:640: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 28 iteration(s) (relative score = 2.02e-10): the iteration cap was reached with the score still above tolerance; the fit may simply need more iterations, or the tolerance may be tighter than the conditioning of the problem supports. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+  return solve_fluctuation(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\src\cleverly\estimators\targeting.py:640: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 100 iteration(s) (relative score = 6.74e-05): the iteration cap was reached with the score still above tolerance; the fit may simply need more iterations, or the tolerance may be tighter than the conditioning of the problem supports. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+  return solve_fluctuation(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\src\cleverly\estimators\targeting.py:640: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 40 iteration(s) (relative score = 3.19e-10): the iteration cap was reached with the score still above tolerance; the fit may simply need more iterations, or the tolerance may be tighter than the conditioning of the problem supports. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+  return solve_fluctuation(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\src\cleverly\estimators\targeting.py:640: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 100 iteration(s) (relative score = 9.84e-09): the iteration cap was reached with the score still above tolerance; the fit may simply need more iterations, or the tolerance may be tighter than the conditioning of the problem supports. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+  return solve_fluctuation(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\src\cleverly\estimators\targeting.py:640: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 100 iteration(s) (relative score = 4.57e-09): the iteration cap was reached with the score still above tolerance; the fit may simply need more iterations, or the tolerance may be tighter than the conditioning of the problem supports. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+  return solve_fluctuation(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\src\cleverly\estimators\targeting.py:640: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 43 iteration(s) (relative score = 2.59e-10): the iteration cap was reached with the score still above tolerance; the fit may simply need more iterations, or the tolerance may be tighter than the conditioning of the problem supports. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+  return solve_fluctuation(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\src\cleverly\estimators\targeting.py:640: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 33 iteration(s) (relative score = 1.77e-10): the iteration cap was reached with the score still above tolerance; the fit may simply need more iterations, or the tolerance may be tighter than the conditioning of the problem supports. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+  return solve_fluctuation(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\src\cleverly\estimators\targeting.py:640: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 100 iteration(s) (relative score = 1.3e-07): the iteration cap was reached with the score still above tolerance; the fit may simply need more iterations, or the tolerance may be tighter than the conditioning of the problem supports. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+  return solve_fluctuation(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\src\cleverly\estimators\targeting.py:640: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 74 iteration(s) (relative score = 3.7e-10): the iteration cap was reached with the score still above tolerance; the fit may simply need more iterations, or the tolerance may be tighter than the conditioning of the problem supports. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+  return solve_fluctuation(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\src\cleverly\estimators\targeting.py:640: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 100 iteration(s) (relative score = 0.000148): the iteration cap was reached with the score still above tolerance; the fit may simply need more iterations, or the tolerance may be tighter than the conditioning of the problem supports. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+  return solve_fluctuation(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\src\cleverly\estimators\targeting.py:640: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 100 iteration(s) (relative score = 5.14e-05): the iteration cap was reached with the score still above tolerance; the fit may simply need more iterations, or the tolerance may be tighter than the conditioning of the problem supports. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+  return solve_fluctuation(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\src\cleverly\estimators\targeting.py:640: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 48 iteration(s) (relative score = 2.51e-10): the iteration cap was reached with the score still above tolerance; the fit may simply need more iterations, or the tolerance may be tighter than the conditioning of the problem supports. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+  return solve_fluctuation(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\src\cleverly\estimators\targeting.py:640: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 100 iteration(s) (relative score = 1.63e-09): the iteration cap was reached with the score still above tolerance; the fit may simply need more iterations, or the tolerance may be tighter than the conditioning of the problem supports. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+  return solve_fluctuation(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\src\cleverly\estimators\targeting.py:640: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 25 iteration(s) (relative score = 1.02e-10): the iteration cap was reached with the score still above tolerance; the fit may simply need more iterations, or the tolerance may be tighter than the conditioning of the problem supports. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+  return solve_fluctuation(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\src\cleverly\estimators\targeting.py:640: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 32 iteration(s) (relative score = 2.28e-10): the iteration cap was reached with the score still above tolerance; the fit may simply need more iterations, or the tolerance may be tighter than the conditioning of the problem supports. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+  return solve_fluctuation(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\src\cleverly\estimators\targeting.py:640: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 100 iteration(s) (relative score = 1.14e-06): the iteration cap was reached with the score still above tolerance; the fit may simply need more iterations, or the tolerance may be tighter than the conditioning of the problem supports. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+  return solve_fluctuation(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\src\cleverly\estimators\targeting.py:640: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 56 iteration(s) (relative score = 2.85e-10): the iteration cap was reached with the score still above tolerance; the fit may simply need more iterations, or the tolerance may be tighter than the conditioning of the problem supports. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+  return solve_fluctuation(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\src\cleverly\estimators\targeting.py:640: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 41 iteration(s) (relative score = 2.71e-10): the iteration cap was reached with the score still above tolerance; the fit may simply need more iterations, or the tolerance may be tighter than the conditioning of the problem supports. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+  return solve_fluctuation(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\src\cleverly\estimators\targeting.py:640: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 80 iteration(s) (relative score = 2.67e-10): the iteration cap was reached with the score still above tolerance; the fit may simply need more iterations, or the tolerance may be tighter than the conditioning of the problem supports. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+  return solve_fluctuation(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 4. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 1.6577291855544175e-16.
+  warnings.warn(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 2. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 1.9178839175204752e-16.
+  warnings.warn(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 3. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 2.1019001138276038e-16.
+  warnings.warn(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 5. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 1.9643225617304936e-16.
+  warnings.warn(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 2. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 2.2051332879993655e-16.
+  warnings.warn(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\src\cleverly\estimators\targeting.py:640: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 18 iteration(s) (relative score = 1.42e-10): the iteration cap was reached with the score still above tolerance; the fit may simply need more iterations, or the tolerance may be tighter than the conditioning of the problem supports. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+  return solve_fluctuation(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\src\cleverly\estimators\targeting.py:640: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 34 iteration(s) (relative score = 1.83e-10): the iteration cap was reached with the score still above tolerance; the fit may simply need more iterations, or the tolerance may be tighter than the conditioning of the problem supports. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+  return solve_fluctuation(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\src\cleverly\estimators\targeting.py:640: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 100 iteration(s) (relative score = 9.02e-05): the iteration cap was reached with the score still above tolerance; the fit may simply need more iterations, or the tolerance may be tighter than the conditioning of the problem supports. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+  return solve_fluctuation(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\src\cleverly\estimators\targeting.py:640: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 81 iteration(s) (relative score = 7.87e-10): the iteration cap was reached with the score still above tolerance; the fit may simply need more iterations, or the tolerance may be tighter than the conditioning of the problem supports. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+  return solve_fluctuation(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\src\cleverly\estimators\targeting.py:640: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 87 iteration(s) (relative score = 2.78e-10): the iteration cap was reached with the score still above tolerance; the fit may simply need more iterations, or the tolerance may be tighter than the conditioning of the problem supports. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+  return solve_fluctuation(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\src\cleverly\estimators\targeting.py:640: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 42 iteration(s) (relative score = 1.81e-10): the iteration cap was reached with the score still above tolerance; the fit may simply need more iterations, or the tolerance may be tighter than the conditioning of the problem supports. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+  return solve_fluctuation(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\src\cleverly\estimators\targeting.py:640: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 49 iteration(s) (relative score = 1.88e-10): the iteration cap was reached with the score still above tolerance; the fit may simply need more iterations, or the tolerance may be tighter than the conditioning of the problem supports. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+  return solve_fluctuation(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 4. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 4.377652886977836e-17.
+  warnings.warn(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 2. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 1.5649430927432773e-16.
+  warnings.warn(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\src\cleverly\estimators\targeting.py:640: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 100 iteration(s) (relative score = 6.39e-08): the iteration cap was reached with the score still above tolerance; the fit may simply need more iterations, or the tolerance may be tighter than the conditioning of the problem supports. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+  return solve_fluctuation(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\src\cleverly\estimators\targeting.py:640: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 32 iteration(s) (relative score = 1.3e-10): the iteration cap was reached with the score still above tolerance; the fit may simply need more iterations, or the tolerance may be tighter than the conditioning of the problem supports. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+  return solve_fluctuation(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\src\cleverly\estimators\targeting.py:640: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 100 iteration(s) (relative score = 7.27e-05): the iteration cap was reached with the score still above tolerance; the fit may simply need more iterations, or the tolerance may be tighter than the conditioning of the problem supports. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+  return solve_fluctuation(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\src\cleverly\estimators\targeting.py:640: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 82 iteration(s) (relative score = 3.74e-10): the iteration cap was reached with the score still above tolerance; the fit may simply need more iterations, or the tolerance may be tighter than the conditioning of the problem supports. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+  return solve_fluctuation(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 1.5267597904580326e-17.
+  warnings.warn(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 1.0397502249434547e-17.
+  warnings.warn(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 2.960237616374962e-18.
+  warnings.warn(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 6.804039264827795e-17.
+  warnings.warn(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 2.524950536456147e-18.
+  warnings.warn(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 1.7280425657756513e-17.
+  warnings.warn(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 9.234264659938146e-18.
+  warnings.warn(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 5.6533732179903994e-18.
+  warnings.warn(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 1.949100710292231e-18.
+  warnings.warn(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 1.0346885833839165e-17.
+  warnings.warn(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 2.6884050824247933e-17.
+  warnings.warn(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\.venv\Lib\site-packages\sklearn\linear_model\_glm\_newton_solver.py:597: LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned Hessian matrix at iteration 1. It will now resort to lbfgs instead.
+Further options are to use another solver or to avoid such situation in the first place. Possible remedies are removing collinear features of X or increasing the penalization strengths.
+The original Linear Algebra message was:
+An ill-conditioned matrix detected: slice 0 has rcond = 1.1100240017196686e-17.
+  warnings.warn(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\src\cleverly\estimators\targeting.py:640: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 75 iteration(s) (relative score = 2.82e-10): the iteration cap was reached with the score still above tolerance; the fit may simply need more iterations, or the tolerance may be tighter than the conditioning of the problem supports. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+  return solve_fluctuation(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\src\cleverly\estimators\targeting.py:640: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 100 iteration(s) (relative score = 9.8e-05): the iteration cap was reached with the score still above tolerance; the fit may simply need more iterations, or the tolerance may be tighter than the conditioning of the problem supports. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+  return solve_fluctuation(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\src\cleverly\estimators\targeting.py:640: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 100 iteration(s) (relative score = 0.000265): the iteration cap was reached with the score still above tolerance; the fit may simply need more iterations, or the tolerance may be tighter than the conditioning of the problem supports. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+  return solve_fluctuation(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\src\cleverly\estimators\targeting.py:640: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 100 iteration(s) (relative score = 0.00026): the iteration cap was reached with the score still above tolerance; the fit may simply need more iterations, or the tolerance may be tighter than the conditioning of the problem supports. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+  return solve_fluctuation(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\src\cleverly\estimators\targeting.py:640: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 96 iteration(s) (relative score = 7.13e-10): the iteration cap was reached with the score still above tolerance; the fit may simply need more iterations, or the tolerance may be tighter than the conditioning of the problem supports. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+  return solve_fluctuation(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\src\cleverly\estimators\targeting.py:640: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 100 iteration(s) (relative score = 2.28e-06): the iteration cap was reached with the score still above tolerance; the fit may simply need more iterations, or the tolerance may be tighter than the conditioning of the problem supports. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+  return solve_fluctuation(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\src\cleverly\estimators\targeting.py:640: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 62 iteration(s) (relative score = 1.78e-10): the iteration cap was reached with the score still above tolerance; the fit may simply need more iterations, or the tolerance may be tighter than the conditioning of the problem supports. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+  return solve_fluctuation(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\src\cleverly\estimators\targeting.py:640: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 100 iteration(s) (relative score = 5.62e-05): the iteration cap was reached with the score still above tolerance; the fit may simply need more iterations, or the tolerance may be tighter than the conditioning of the problem supports. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+  return solve_fluctuation(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\src\cleverly\estimators\targeting.py:640: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 100 iteration(s) (relative score = 7.36e-06): the iteration cap was reached with the score still above tolerance; the fit may simply need more iterations, or the tolerance may be tighter than the conditioning of the problem supports. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+  return solve_fluctuation(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\src\cleverly\estimators\targeting.py:640: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 100 iteration(s) (relative score = 3.13e-06): the iteration cap was reached with the score still above tolerance; the fit may simply need more iterations, or the tolerance may be tighter than the conditioning of the problem supports. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+  return solve_fluctuation(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\src\cleverly\estimators\targeting.py:640: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 100 iteration(s) (relative score = 2.87e-05): the iteration cap was reached with the score still above tolerance; the fit may simply need more iterations, or the tolerance may be tighter than the conditioning of the problem supports. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+  return solve_fluctuation(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\src\cleverly\estimators\targeting.py:640: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 100 iteration(s) (relative score = 1.57e-07): the iteration cap was reached with the score still above tolerance; the fit may simply need more iterations, or the tolerance may be tighter than the conditioning of the problem supports. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+  return solve_fluctuation(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\src\cleverly\estimators\targeting.py:640: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 29 iteration(s) (relative score = 1.09e-10): the iteration cap was reached with the score still above tolerance; the fit may simply need more iterations, or the tolerance may be tighter than the conditioning of the problem supports. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+  return solve_fluctuation(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\src\cleverly\estimators\targeting.py:640: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 100 iteration(s) (relative score = 1.05e-08): the iteration cap was reached with the score still above tolerance; the fit may simply need more iterations, or the tolerance may be tighter than the conditioning of the problem supports. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+  return solve_fluctuation(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\src\cleverly\estimators\targeting.py:640: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 100 iteration(s) (relative score = 9.33e-06): the iteration cap was reached with the score still above tolerance; the fit may simply need more iterations, or the tolerance may be tighter than the conditioning of the problem supports. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+  return solve_fluctuation(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\src\cleverly\estimators\targeting.py:640: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 52 iteration(s) (relative score = 2.38e-10): the iteration cap was reached with the score still above tolerance; the fit may simply need more iterations, or the tolerance may be tighter than the conditioning of the problem supports. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+  return solve_fluctuation(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\src\cleverly\estimators\targeting.py:640: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 45 iteration(s) (relative score = 2.67e-10): the iteration cap was reached with the score still above tolerance; the fit may simply need more iterations, or the tolerance may be tighter than the conditioning of the problem supports. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+  return solve_fluctuation(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\src\cleverly\estimators\targeting.py:640: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 83 iteration(s) (relative score = 2.61e-10): the iteration cap was reached with the score still above tolerance; the fit may simply need more iterations, or the tolerance may be tighter than the conditioning of the problem supports. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+  return solve_fluctuation(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\src\cleverly\estimators\targeting.py:640: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 46 iteration(s) (relative score = 2.12e-10): the iteration cap was reached with the score still above tolerance; the fit may simply need more iterations, or the tolerance may be tighter than the conditioning of the problem supports. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+  return solve_fluctuation(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\src\cleverly\estimators\targeting.py:640: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 25 iteration(s) (relative score = 1.03e-10): the iteration cap was reached with the score still above tolerance; the fit may simply need more iterations, or the tolerance may be tighter than the conditioning of the problem supports. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+  return solve_fluctuation(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\src\cleverly\estimators\targeting.py:640: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 35 iteration(s) (relative score = 2.34e-10): the iteration cap was reached with the score still above tolerance; the fit may simply need more iterations, or the tolerance may be tighter than the conditioning of the problem supports. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+  return solve_fluctuation(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\src\cleverly\estimators\targeting.py:640: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 100 iteration(s) (relative score = 6.91e-08): the iteration cap was reached with the score still above tolerance; the fit may simply need more iterations, or the tolerance may be tighter than the conditioning of the problem supports. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+  return solve_fluctuation(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\src\cleverly\estimators\targeting.py:640: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 50 iteration(s) (relative score = 1.08e-10): the iteration cap was reached with the score still above tolerance; the fit may simply need more iterations, or the tolerance may be tighter than the conditioning of the problem supports. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+  return solve_fluctuation(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\src\cleverly\estimators\targeting.py:640: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 100 iteration(s) (relative score = 7.3e-05): the iteration cap was reached with the score still above tolerance; the fit may simply need more iterations, or the tolerance may be tighter than the conditioning of the problem supports. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+  return solve_fluctuation(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\src\cleverly\estimators\targeting.py:640: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 100 iteration(s) (relative score = 3.25e-10): the iteration cap was reached with the score still above tolerance; the fit may simply need more iterations, or the tolerance may be tighter than the conditioning of the problem supports. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+  return solve_fluctuation(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\src\cleverly\estimators\targeting.py:640: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 31 iteration(s) (relative score = 1.86e-10): the iteration cap was reached with the score still above tolerance; the fit may simply need more iterations, or the tolerance may be tighter than the conditioning of the problem supports. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+  return solve_fluctuation(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\src\cleverly\estimators\targeting.py:640: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 21 iteration(s) (relative score = 1.62e-10): the iteration cap was reached with the score still above tolerance; the fit may simply need more iterations, or the tolerance may be tighter than the conditioning of the problem supports. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+  return solve_fluctuation(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\src\cleverly\estimators\targeting.py:640: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 18 iteration(s) (relative score = 1.2e-10): the iteration cap was reached with the score still above tolerance; the fit may simply need more iterations, or the tolerance may be tighter than the conditioning of the problem supports. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+  return solve_fluctuation(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\src\cleverly\estimators\targeting.py:640: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 15 iteration(s) (relative score = 1.11e-10): the iteration cap was reached with the score still above tolerance; the fit may simply need more iterations, or the tolerance may be tighter than the conditioning of the problem supports. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+  return solve_fluctuation(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\src\cleverly\estimators\targeting.py:640: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 51 iteration(s) (relative score = 4.53e-10): the iteration cap was reached with the score still above tolerance; the fit may simply need more iterations, or the tolerance may be tighter than the conditioning of the problem supports. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+  return solve_fluctuation(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\src\cleverly\estimators\targeting.py:640: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 36 iteration(s) (relative score = 2.15e-10): the iteration cap was reached with the score still above tolerance; the fit may simply need more iterations, or the tolerance may be tighter than the conditioning of the problem supports. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+  return solve_fluctuation(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\src\cleverly\estimators\targeting.py:640: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 30 iteration(s) (relative score = 1.61e-10): the iteration cap was reached with the score still above tolerance; the fit may simply need more iterations, or the tolerance may be tighter than the conditioning of the problem supports. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+  return solve_fluctuation(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\src\cleverly\estimators\targeting.py:640: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 16 iteration(s) (relative score = 1.13e-10): the iteration cap was reached with the score still above tolerance; the fit may simply need more iterations, or the tolerance may be tighter than the conditioning of the problem supports. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+  return solve_fluctuation(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\src\cleverly\estimators\targeting.py:640: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 100 iteration(s) (relative score = 2.64e-06): the iteration cap was reached with the score still above tolerance; the fit may simply need more iterations, or the tolerance may be tighter than the conditioning of the problem supports. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+  return solve_fluctuation(
+C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4\src\cleverly\estimators\targeting.py:640: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 31 iteration(s) (relative score = 1.58e-10): the iteration cap was reached with the score still above tolerance; the fit may simply need more iterations, or the tolerance may be tighter than the conditioning of the problem supports. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+  return solve_fluctuation(
+C:\Users\erics\x151-regen\windows_map_release.py:55: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  part = pd.read_csv(
+reporting policy: published scientific failures:
+independent performance:
+                     implementation          scenario    estimand  replicates  confidence_level inference_scale      bias  bias_ci_lower  bias_ci_upper  bias_margin  standardized_bias  bias_equivalent  coverage  coverage_ci_lower  coverage_ci_upper  coverage_floor  coverage_valid  over_covered  se_ratio  se_ratio_ci_lower  se_ratio_ci_upper  se_ratio_resolution  se_ratio_margin_lower  se_ratio_margin_upper  se_calibrated  passed
+         cleverly-ctmle-oat-per-arm   missing_outcome         ate         800              0.99        identity -0.001552      -0.003979       0.000874     0.006645          -0.058396             True   0.88000           0.847490           0.907876             0.9           False         False  0.824852           0.777022           0.879959             0.222978                    0.8                    1.2          False   False
+         cleverly-ctmle-oat-per-arm   missing_outcome         ey0         800              0.99        identity  0.001547      -0.000251       0.003344     0.004923           0.078537             True   0.89875           0.868228           0.924399             0.9           False         False  0.842627           0.793104           0.900291             0.206896                    0.8                    1.2          False   False
+         cleverly-ctmle-oat-per-arm   missing_outcome         ey1         800              0.99        identity -0.000006      -0.001621       0.001610     0.004424          -0.000318             True   0.87625           0.843371           0.904542             0.9           False         False  0.809412           0.760989           0.863092             0.239011                    0.8                    1.2          False   False
+         cleverly-ctmle-oat-per-arm   missing_outcome          or         800              0.99             log -0.004823      -0.015210       0.005564     0.028446          -0.042386             True   0.88750           0.855755           0.914516             0.9           False         False  0.823729           0.775905           0.880252             0.224095                    0.8                    1.2          False   False
+         cleverly-ctmle-oat-per-arm   missing_outcome          rr         800              0.99             log -0.002868      -0.007611       0.001874     0.012988          -0.055208             True   0.88625           0.854374           0.913412             0.9           False         False  0.832306           0.784728           0.887028             0.215272                    0.8                    1.2          False   False
+         cleverly-ctmle-oat-per-arm missing_treatment         ate         800              0.99        identity  0.000437      -0.002276       0.003149     0.007429           0.014688             True   0.90125           0.871014           0.926581             0.9           False         False  0.823067           0.771762           0.881798             0.228238                    0.8                    1.2          False   False
+         cleverly-ctmle-oat-per-arm missing_treatment         ey0         800              0.99        identity  0.000189      -0.001737       0.002114     0.005273           0.008956             True   0.91250           0.883616           0.936333             0.9           False         False  0.875056           0.824973           0.934580             0.175027                    0.8                    1.2           True   False
+         cleverly-ctmle-oat-per-arm missing_treatment         ey1         800              0.99        identity  0.000625      -0.001308       0.002558     0.005294           0.029535             True   0.86875           0.835160           0.897847             0.9           False         False  0.757601           0.712305           0.811119             0.287695                    0.8                    1.2          False   False
+         cleverly-ctmle-oat-per-arm missing_treatment          or         800              0.99             log  0.004110      -0.007602       0.015822     0.032075           0.032035             True   0.89500           0.864060           0.921115             0.9           False         False  0.816300           0.766385           0.879029             0.233615                    0.8                    1.2          False   False
+         cleverly-ctmle-oat-per-arm missing_treatment          rr         800              0.99             log  0.001152      -0.004065       0.006368     0.014286           0.020157             True   0.90625           0.876601           0.930930             0.9           False         False  0.845252           0.792805           0.907218             0.207195                    0.8                    1.2          False   False
+         cleverly-ctmle-oat-per-arm            strata         ate         800              0.99        identity  0.001259      -0.000778       0.003297     0.005580           0.056415             True   0.92000           0.892086           0.942765             0.9           False         False  0.901350           0.850097           0.960549             0.149903                    0.8                    1.2           True   False
+         cleverly-ctmle-oat-per-arm            strata    ate[S=0]         800              0.99        identity  0.001501      -0.001258       0.004260     0.007555           0.049664             True   0.92500           0.897767           0.947018             0.9           False         False  0.917465           0.861611           0.983822             0.138389                    0.8                    1.2           True   False
+         cleverly-ctmle-oat-per-arm            strata         ey0         800              0.99        identity -0.001377      -0.002936       0.000181     0.004269          -0.080671             True   0.91250           0.883616           0.936333             0.9           False         False  0.873326           0.820478           0.932206             0.179522                    0.8                    1.2           True   False
+         cleverly-ctmle-oat-per-arm            strata         ey1         800              0.99        identity -0.000118      -0.001478       0.001242     0.003724          -0.007931             True   0.90625           0.876601           0.930930             0.9           False         False  0.900634           0.849234           0.960123             0.150766                    0.8                    1.2           True   False
+         cleverly-ctmle-oat-per-arm three_arm_missing ate[1 vs 0]         800              0.99        identity  0.000706      -0.002356       0.003769     0.008387           0.021057             True   0.90875           0.879402           0.933096             0.9           False         False  0.850980           0.800032           0.909720             0.199968                    0.8                    1.2           True   False
+         cleverly-ctmle-oat-per-arm three_arm_missing ate[2 vs 0]         800              0.99        identity  0.000609      -0.002512       0.003731     0.008549           0.017823             True   0.92125           0.893503           0.943831             0.9           False         False  0.905447           0.853535           0.965226             0.146465                    0.8                    1.2           True   False
+         cleverly-ctmle-oat-per-arm three_arm_missing       ey[1]         800              0.99        identity  0.001033      -0.001192       0.003258     0.006094           0.042382             True   0.85875           0.824263           0.888870             0.9           False         False  0.736374           0.691453           0.788029             0.308547                    0.8                    1.2          False   False
+         cleverly-ctmle-oat-per-arm three_arm_missing       ey[2]         800              0.99        identity  0.000936      -0.001501       0.003373     0.006673           0.035071             True   0.87875           0.846116           0.906766             0.9           False         False  0.801247           0.753861           0.855707             0.246139                    0.8                    1.2          False   False
+         cleverly-ctmle-oat-per-arm three_arm_missing  or[1 vs 0]         800              0.99             log  0.003570      -0.008877       0.016017     0.034087           0.026183             True   0.91000           0.880805           0.934176             0.9           False         False  0.853699           0.800550           0.912356             0.199450                    0.8                    1.2           True   False
+         cleverly-ctmle-oat-per-arm three_arm_missing  or[2 vs 0]         800              0.99             log  0.004297      -0.008591       0.017186     0.035296           0.030436             True   0.91875           0.890670           0.941698             0.9           False         False  0.904688           0.853022           0.964611             0.146978                    0.8                    1.2           True   False
+         cleverly-ctmle-oat-per-arm three_arm_missing  rr[1 vs 0]         800              0.99             log  0.001656      -0.005085       0.008397     0.018461           0.022428             True   0.91375           0.885024           0.937409             0.9           False         False  0.870393           0.820215           0.930267             0.179785                    0.8                    1.2           True   False
+drtmle-r-oat-per-arm-strata-missing   missing_outcome         ate         800              0.99        identity -0.001552      -0.003979       0.000874     0.006645          -0.058389             True   0.87500           0.842000           0.903429             0.9           False         False  0.824849           0.778439           0.880042             0.221561                    0.8                    1.2          False   False
+drtmle-r-oat-per-arm-strata-missing   missing_outcome         ey0         800              0.99        identity  0.001546      -0.000251       0.003344     0.004923           0.078527             True   0.89750           0.866838           0.923305             0.9           False         False  0.842625           0.792781           0.899763             0.207219                    0.8                    1.2          False   False
+drtmle-r-oat-per-arm-strata-missing   missing_outcome         ey1         800              0.99        identity -0.000006      -0.001621       0.001610     0.004424          -0.000318             True   0.87375           0.840630           0.902314             0.9           False         False  0.809412           0.762592           0.863497             0.237408                    0.8                    1.2          False   False
+drtmle-r-oat-per-arm-strata-missing   missing_outcome          or         800              0.99             log -0.004822      -0.015209       0.005565     0.028446          -0.042379             True   0.88750           0.855755           0.914516             0.9           False         False  0.823726           0.775783           0.879823             0.224217                    0.8                    1.2          False   False
+drtmle-r-oat-per-arm-strata-missing   missing_outcome          rr         800              0.99             log -0.002868      -0.007610       0.001875     0.012988          -0.055199             True   0.88625           0.854374           0.913412             0.9           False         False  0.832303           0.785226           0.887111             0.214774                    0.8                    1.2          False   False
+drtmle-r-oat-per-arm-strata-missing missing_treatment         ate         800              0.99        identity  0.000438      -0.002275       0.003151     0.007429           0.014732             True   0.90125           0.871014           0.926581             0.9           False         False  0.823057           0.772058           0.882219             0.227942                    0.8                    1.2          False   False
+drtmle-r-oat-per-arm-strata-missing missing_treatment         ey0         800              0.99        identity  0.000188      -0.001738       0.002113     0.005273           0.008895             True   0.91250           0.883616           0.936333             0.9           False         False  0.875044           0.823938           0.935392             0.176062                    0.8                    1.2           True   False
+drtmle-r-oat-per-arm-strata-missing missing_treatment         ey1         800              0.99        identity  0.000625      -0.001308       0.002558     0.005294           0.029536             True   0.86750           0.833795           0.896728             0.9           False         False  0.757601           0.712188           0.810107             0.287812                    0.8                    1.2          False   False
+drtmle-r-oat-per-arm-strata-missing missing_treatment          or         800              0.99             log  0.004115      -0.007597       0.015828     0.032075           0.032076             True   0.89500           0.864060           0.921115             0.9           False         False  0.816292           0.764346           0.875183             0.235654                    0.8                    1.2          False   False
+drtmle-r-oat-per-arm-strata-missing missing_treatment          rr         800              0.99             log  0.001155      -0.004062       0.006371     0.014286           0.020209             True   0.90625           0.876601           0.930930             0.9           False         False  0.845242           0.793101           0.907818             0.206899                    0.8                    1.2          False   False
+drtmle-r-oat-per-arm-strata-missing            strata         ate         800              0.99        identity  0.001266      -0.000772       0.003304     0.005581           0.056714             True   0.91875           0.890670           0.941698             0.9           False         False  0.901304           0.847197           0.960758             0.152803                    0.8                    1.2           True   False
+drtmle-r-oat-per-arm-strata-missing            strata    ate[S=0]         800              0.99        identity  0.001501      -0.001258       0.004260     0.007555           0.049665             True   0.92500           0.897767           0.947018             0.9           False         False  0.917463           0.860551           0.982156             0.139449                    0.8                    1.2           True   False
+drtmle-r-oat-per-arm-strata-missing            strata         ey0         800              0.99        identity -0.001383      -0.002942       0.000176     0.004269          -0.080996             True   0.91000           0.880805           0.934176             0.9           False         False  0.873254           0.822712           0.934439             0.177288                    0.8                    1.2           True   False
+drtmle-r-oat-per-arm-strata-missing            strata         ey1         800              0.99        identity -0.000117      -0.001477       0.001243     0.003724          -0.007858             True   0.90375           0.873804           0.928758             0.9           False         False  0.900634           0.850104           0.958026             0.149896                    0.8                    1.2           True   False
+drtmle-r-oat-per-arm-strata-missing three_arm_missing ate[1 vs 0]         800              0.99        identity  0.000711      -0.002352       0.003773     0.008387           0.021186             True   0.90625           0.876601           0.930930             0.9           False         False  0.851034           0.798816           0.908499             0.201184                    0.8                    1.2          False   False
+drtmle-r-oat-per-arm-strata-missing three_arm_missing ate[2 vs 0]         800              0.99        identity  0.000614      -0.002508       0.003736     0.008549           0.017949             True   0.91875           0.890670           0.941698             0.9           False         False  0.905395           0.854508           0.964519             0.145492                    0.8                    1.2           True   False
+drtmle-r-oat-per-arm-strata-missing three_arm_missing       ey[1]         800              0.99        identity  0.001035      -0.001190       0.003260     0.006094           0.042479             True   0.85750           0.822904           0.887744             0.9           False         False  0.736418           0.689845           0.788080             0.310155                    0.8                    1.2          False   False
+drtmle-r-oat-per-arm-strata-missing three_arm_missing       ey[2]         800              0.99        identity  0.000939      -0.001498       0.003375     0.006673           0.035160             True   0.88000           0.847490           0.907876             0.9           False         False  0.801232           0.756016           0.854261             0.243984                    0.8                    1.2          False   False
+drtmle-r-oat-per-arm-strata-missing three_arm_missing  or[1 vs 0]         800              0.99             log  0.003587      -0.008859       0.016033     0.034085           0.026312             True   0.91000           0.880805           0.934176             0.9           False         False  0.853753           0.802652           0.911262             0.197348                    0.8                    1.2           True   False
+drtmle-r-oat-per-arm-strata-missing three_arm_missing  or[2 vs 0]         800              0.99             log  0.004315      -0.008574       0.017204     0.035298           0.030562             True   0.91875           0.890670           0.941698             0.9           False         False  0.904636           0.852349           0.964489             0.147651                    0.8                    1.2           True   False
+drtmle-r-oat-per-arm-strata-missing three_arm_missing  rr[1 vs 0]         800              0.99             log  0.001666      -0.005075       0.008406     0.018460           0.022557             True   0.91375           0.885024           0.937409             0.9           False         False  0.870444           0.819099           0.927166             0.180901                    0.8                    1.2           True   False
+
+statistical property:
+             property   cell     role    n  replicates  failed_replicates    truth  mean_estimate     bias  bias_se  bias_ci_lower  bias_ci_upper  bias_margin  standardized_bias bias_equivalent bias_discriminated  root_n_bias  empirical_se  mean_std_error  se_ratio  coverage  coverage_ci_lower  coverage_ci_upper  rejection_rate  rejection_ci_lower  rejection_ci_upper  nominal_size rate_sizes  slope  slope_ci_lower  slope_ci_upper  se_ratio_ci_lower  se_ratio_ci_upper  passed  property_passed
+root_n_and_efficiency n_2000 positive 2000         800                  0 0.137311       0.138235 0.000923 0.000986      -0.001621       0.003468     0.006969           0.033125            True              False     0.041294      0.027875        0.025902  0.929221   0.92250           0.894923           0.944895           0.995            0.984342            0.999159          0.05        NaN    NaN             NaN             NaN                NaN                NaN   False            False
+root_n_and_efficiency n_4000 positive 4000         800                  0 0.137311       0.137777 0.000466 0.000691      -0.001319       0.002251     0.004889           0.023824            True              False     0.029466      0.019556        0.017513  0.895528   0.92625           0.899192           0.948077           1.000            0.993399            1.000000          0.05        NaN    NaN             NaN             NaN                NaN                NaN   False            False
+root_n_and_efficiency n_8000 positive 8000         800                  0 0.137311       0.137758 0.000447 0.000494      -0.000828       0.001721     0.003491           0.031988            True              False     0.039953      0.013964        0.012305  0.881195   0.92250           0.894923           0.944895           1.000            0.993399            1.000000          0.05        NaN    NaN             NaN             NaN                NaN                NaN   False            False
+
+reference validity:
+         scenario    estimand                    subject                           reference  paired_replicates  dropped_replications  confidence_level  mean_difference    paired_se  paired_ci_lower  paired_ci_upper  mean_margin  margin_utilization  paired_similarity  rmse_ratio  rmse_ratio_upper  rmse_noninferiority_margin  coverage_difference  subject_coverage_shortfall  coverage_difference_lower  coverage_noninferiority_margin  se_comparable  se_ratio_difference  subject_calibration_excess  calibration_excess_upper  calibration_excess_resolution  calibration_resolved  calibration_noninferiority_margin  rmse_screen  coverage_shortfall_screen  subject_valid  reference_valid  coverage_superior  subject_not_inferior comparison_conclusion  passed
+  missing_outcome         ate cleverly-ctmle-oat-per-arm drtmle-r-oat-per-arm-strata-missing                800                     0              0.99    -1.928290e-07 1.951355e-07    -6.966681e-07     3.110101e-07     0.003987        4.836287e-05               True    0.999997          1.000000                         1.1              0.00500                     0.00000                   -0.00125                          -0.025           True         3.180610e-06                0.000000e+00              1.415252e-07                   3.322136e-06                  True                               0.05         True                       True          False            False              False                  True            equivalent    True
+  missing_outcome         ey0 cleverly-ctmle-oat-per-arm drtmle-r-oat-per-arm-strata-missing                800                     0              0.99     1.929976e-07 1.951353e-07    -3.108410e-07     6.968362e-07     0.002954        6.533722e-05               True    0.999998          1.000000                         1.1              0.00125                     0.00000                   -0.00375                          -0.025           True         2.618576e-06                0.000000e+00              1.801735e-07                   2.798749e-06                  True                               0.05         True                       True          False            False              False                  True            equivalent    True
+  missing_outcome         ey1 cleverly-ctmle-oat-per-arm drtmle-r-oat-per-arm-strata-missing                800                     0              0.99     1.686087e-10 2.367034e-11     1.074920e-10     2.297254e-10     0.002654        6.351882e-08               True    1.000000          1.000000                         1.1              0.00250                     0.00000                   -0.00500                          -0.025           True         2.875877e-09                2.875877e-09              5.499202e-09                   2.623325e-09                  True                               0.05         True                       True          False            False              False                  True            equivalent    True
+  missing_outcome          or cleverly-ctmle-oat-per-arm drtmle-r-oat-per-arm-strata-missing                800                     0              0.99    -2.155121e-06 2.180650e-06    -7.785553e-06     3.475310e-06     0.044368        4.857420e-05               True    0.999996          1.000000                         1.1              0.00000                     0.00000                    0.00000                          -0.025           True         2.942534e-06                0.000000e+00              1.339384e-07                   3.076472e-06                  True                               0.05         True                       True          False            False              False                  True            equivalent    True
+  missing_outcome          rr cleverly-ctmle-oat-per-arm drtmle-r-oat-per-arm-strata-missing                800                     0              0.99    -6.894928e-07 6.974460e-07    -2.490296e-06     1.111310e-06     0.011857        5.815029e-05               True    0.999996          1.000000                         1.1              0.00000                     0.00000                    0.00000                          -0.025           True         3.155163e-06                0.000000e+00              1.680772e-07                   3.323240e-06                  True                               0.05         True                       True          False            False              False                  True            equivalent    True
+missing_treatment         ate cleverly-ctmle-oat-per-arm drtmle-r-oat-per-arm-strata-missing                800                     0              0.99    -1.305657e-06 7.063622e-07    -3.129481e-06     5.181680e-07     0.004458        2.929045e-04               True    0.999988          1.000017                         1.1              0.00000                     0.00000                   -0.00375                          -0.025           True         9.239052e-06                0.000000e+00              1.472392e-05                   2.396297e-05                  True                               0.05         True                       True          False            False              False                  True            equivalent    True
+missing_treatment         ey0 cleverly-ctmle-oat-per-arm drtmle-r-oat-per-arm-strata-missing                800                     0              0.99     1.280670e-06 7.059957e-07    -5.422087e-07     3.103548e-06     0.003164        4.047712e-04               True    0.999987          1.000018                         1.1              0.00000                     0.00000                   -0.00375                          -0.025           True         1.206478e-05                0.000000e+00              1.534814e-05                   2.741292e-05                  True                               0.05         True                       True          False            False              False                  True            equivalent    True
+missing_treatment         ey1 cleverly-ctmle-oat-per-arm drtmle-r-oat-per-arm-strata-missing                800                     0              0.99    -2.498707e-08 2.453288e-08    -8.833087e-08     3.835673e-08     0.003176        7.866842e-06               True    1.000001          1.000003                         1.1              0.00125                     0.00000                   -0.00750                          -0.025           True         7.699717e-07                7.699717e-07              2.633689e-06                   1.863718e-06                  True                               0.05         True                       True          False            False              False                  True            equivalent    True
+missing_treatment          or cleverly-ctmle-oat-per-arm drtmle-r-oat-per-arm-strata-missing                800                     0              0.99    -1.440422e-05 7.961136e-06    -3.495985e-05     6.151406e-06     0.051233        2.811488e-04               True    0.999985          1.000013                         1.1              0.00000                     0.00000                    0.00000                          -0.025           True         8.034336e-06                0.000000e+00              1.510550e-05                   2.313984e-05                  True                               0.05         True                       True          False            False              False                  True            equivalent    True
+missing_treatment          rr cleverly-ctmle-oat-per-arm drtmle-r-oat-per-arm-strata-missing                800                     0              0.99    -4.612792e-06 2.534233e-06    -1.115617e-05     1.930589e-06     0.013163        3.504409e-04               True    0.999985          1.000013                         1.1              0.00000                     0.00000                    0.00000                          -0.025           True         9.176401e-06                0.000000e+00              1.355432e-05                   2.273072e-05                  True                               0.05         True                       True          False            False              False                  True            equivalent    True
+           strata         ate cleverly-ctmle-oat-per-arm drtmle-r-oat-per-arm-strata-missing                800                     0              0.99    -6.747416e-06 1.991689e-06    -1.188995e-05    -1.604883e-06     0.003348        2.015170e-03               True    0.999930          1.000148                         1.1              0.00125                     0.00000                   -0.00625                          -0.025           True         4.681425e-05                0.000000e+00              1.496308e-04                   1.964451e-04                  True                               0.05         True                       True          False            False              False                  True            equivalent    True
+           strata    ate[S=0] cleverly-ctmle-oat-per-arm drtmle-r-oat-per-arm-strata-missing                800                     0              0.99    -1.936034e-08 3.164637e-08    -1.010712e-07     6.235047e-08     0.004533        4.270894e-06               True    0.999998          1.000001                         1.1              0.00000                     0.00000                   -0.00750                          -0.025           True         1.529404e-06                0.000000e+00              4.393237e-07                   1.968727e-06                  True                               0.05         True                       True          False            False              False                  True            equivalent    True
+           strata         ey0 cleverly-ctmle-oat-per-arm drtmle-r-oat-per-arm-strata-missing                800                     0              0.99     5.664723e-06 1.861985e-06     8.570851e-07     1.047236e-05     0.002561        2.211702e-03               True    0.999892          1.000163                         1.1              0.00250                     0.00000                    0.00000                          -0.025           True         7.154531e-05                0.000000e+00              1.654207e-04                   2.369660e-04                  True                               0.05         True                       True          False            False              False                  True            equivalent    True
+           strata         ey1 cleverly-ctmle-oat-per-arm drtmle-r-oat-per-arm-strata-missing                800                     0              0.99    -1.082693e-06 7.182195e-07    -2.937134e-06     7.717469e-07     0.002234        4.845849e-04               True    1.000001          1.000034                         1.1              0.00250                     0.00000                    0.00000                          -0.025           True         4.563774e-07                4.563774e-07              2.959640e-05                   2.914003e-05                  True                               0.05         True                       True          False            False              False                  True            equivalent    True
+three_arm_missing ate[1 vs 0] cleverly-ctmle-oat-per-arm drtmle-r-oat-per-arm-strata-missing                800                     0              0.99    -4.264154e-06 1.607269e-06    -8.414118e-06    -1.141905e-07     0.005032        8.473647e-04               True    1.000060          1.000179                         1.1              0.00250                     0.00000                   -0.00250                          -0.025           True         5.406528e-05                5.406528e-05              1.558830e-04                   1.018177e-04                  True                               0.05         True                       True          False            False              False                  True            equivalent    True
+three_arm_missing ate[2 vs 0] cleverly-ctmle-oat-per-arm drtmle-r-oat-per-arm-strata-missing                800                     0              0.99    -4.361400e-06 1.427469e-06    -8.047119e-06    -6.756808e-07     0.005129        8.502606e-04               True    0.999940          1.000013                         1.1              0.00250                     0.00000                   -0.00250                          -0.025           True         5.246328e-05                0.000000e+00              1.328930e-05                   6.575257e-05                  True                               0.05         True                       True          False            False              False                  True            equivalent    True
+three_arm_missing       ey[1] cleverly-ctmle-oat-per-arm drtmle-r-oat-per-arm-strata-missing                800                     0              0.99    -2.310232e-06 1.309295e-06    -5.690827e-06     1.070364e-06     0.003656        6.318523e-04               True    1.000056          1.000193                         1.1              0.00125                     0.00000                    0.00000                          -0.025           True         4.396965e-05                4.396965e-05              1.503571e-04                   1.063875e-04                  True                               0.05         True                       True          False            False              False                  True            equivalent    True
+three_arm_missing       ey[2] cleverly-ctmle-oat-per-arm drtmle-r-oat-per-arm-strata-missing                800                     0              0.99    -2.407477e-06 1.082409e-06    -5.202253e-06     3.872985e-07     0.004004        6.012963e-04               True    0.999978          1.000084                         1.1             -0.00125                     0.00125                   -0.00625                          -0.025           True         1.486119e-05                0.000000e+00              7.030940e-05                   8.517058e-05                  True                               0.05         True                       True          False            False              False                  True            equivalent    True
+three_arm_missing  or[1 vs 0] cleverly-ctmle-oat-per-arm drtmle-r-oat-per-arm-strata-missing                800                     0              0.99    -2.280701e-05 8.360981e-06    -4.439503e-05    -1.218984e-06     0.029146        7.825154e-04               True    1.000034          1.000130                         1.1              0.00000                     0.00000                    0.00000                          -0.025           True         5.362849e-05                5.362849e-05              1.586402e-04                   1.050117e-04                  True                               0.05         True                       True          False            False              False                  True            equivalent    True
+three_arm_missing  or[2 vs 0] cleverly-ctmle-oat-per-arm drtmle-r-oat-per-arm-strata-missing                800                     0              0.99    -3.798116e-05 1.196690e-05    -6.887965e-05    -7.082671e-06     0.042430        8.951469e-04               True    0.999912          0.999998                         1.1              0.00000                     0.00000                    0.00000                          -0.025           True         5.192369e-05                0.000000e+00              1.317477e-05                   6.509846e-05                  True                               0.05         True                       True          False            False              False                  True            equivalent    True
+three_arm_missing  rr[1 vs 0] cleverly-ctmle-oat-per-arm drtmle-r-oat-per-arm-strata-missing                800                     0              0.99    -1.097205e-05 4.012416e-06    -2.133210e-05    -6.120069e-07     0.013367        8.208224e-04               True    1.000040          1.000143                         1.1              0.00000                     0.00000                    0.00000                          -0.025           True         5.074398e-05                5.074398e-05              1.522860e-04                   1.015421e-04                  True                               0.05         True                       True          False            False              False                  True            equivalent    True
+wrote 8 artefacts and a manifest to C:\Users\erics\x151-regen\x151-regen-drtmle_oat_per_arm_strata_missing-r4-out
