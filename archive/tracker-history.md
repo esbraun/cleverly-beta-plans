@@ -460,6 +460,15 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### X164 (closed 2026-12-12)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 145 | X164 SDR and repeated outcomes (adversarial audit, wave 4) | fixing (thread "Deliver audit row X164"): F1-F4 merged (#1093, #1101); F6 to X137; F5 major (fix 9u): study `cumulative-bound-rate` passed and is registered on cleverly-tmle `claude/x164-f5`; scope `rows/X164/scope.md` | none | merge the F5 PR, close row |
+
+- 2026-12-09 03:4x: X164 claimed by thread "Deliver audit row X164" (re-points the claim in #1484).
+- 2026-12-09 05:2x: X164-F3 (blocker) and X164-F1 (major) filed; fix cleverly-tmle #1093 (fix-table 1e). Eric chose a declared study for X164 alarm A1.
+
 ### X157 (closed 2026-12-12)
 
 | order | row | status | owner | next step |
