@@ -25,10 +25,14 @@
   changed. Attempt 1 data not reused; its sealed.jsonl stays hashed and unopened
   (sha256 7518fa57...). Review 8 (Opus): ready (d0d8ec5d); projection room is thin (~17.9 h
   vs 18.22 h), disclosed in section 6.
-- Attempt 2 runner thread "Run X138 cost calibration D" started 12-11 21:11Z (~18 h), results
-  to `claude/x138-calibrate-d`.
+- Attempt 2 ("Run X138 cost calibration D") stopped 12-12 00:39Z at ~3.5 h: the cloud VM
+  rebooted and rev 6.3 resumed only on the same boot. Archive plans #1592 (NOT merged, record;
+  sealed.sha256 68bec555...). Rev 6.4 (690ba164, plan section 8): a new boot is a crash
+  restart, judged by sentinels against the launch reference, same hardware, <= 2 restarts.
+  Opus review 9: ready after fixes (ecd24617). Attempt 3 requested 12-12 ~01:10Z, results to
+  `claude/x138-calibrate-e`, ~14-18 h.
 - p03c_fit.py written (bc073cc8; forest floor fix 10569a04), smoke-tested on synthetic records.
-  Real run: `python rows/X138/probes/p03c_fit.py --records rows/X138/probes/p02c-attempt-2
+  Real run: `python rows/X138/probes/p03c_fit.py --records rows/X138/probes/p02c-attempt-3
   --queue rows/X138/probes/p02c-records/queue.json --out rows/X138/probes --tmle <tmle>/src`,
   commit p03c-frozen.json + p03c-fit.txt, then the same with `--final` once.
 - tmle #1098: main merged (9d98f57e) and rev 6.3 forms + four-count shape in the library
@@ -56,3 +60,4 @@ One dated entry per step, newest last.
 - 2026-12-11 07:10Z: rev 6.2 plan through reviews 5-7; p02c harness and brief committed (5f8ef1d); runner held for Eric's card.
 - 2026-12-11: Eric picked the re-plan; p02c attempt 1 stopped (discards); rev 6.3 fix (c34efa06), review 8 ready (d0d8ec5d); attempt 2 requested.
 - 2026-12-11 22:00Z: p03c_fit.py (bc073cc8, 10569a04); library forms on #1098 (26c5603b); attempt 2 running.
+- 2026-12-12: attempt 2 stopped on a VM reboot; rev 6.4 (reboot-tolerant), review 9; attempt 3 requested.
