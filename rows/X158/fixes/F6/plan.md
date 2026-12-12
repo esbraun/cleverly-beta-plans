@@ -1,5 +1,6 @@
 # X158-F6 fix plan: a dose-curve fluctuation with a bounded plug-in shift
 
+Rev 5, 2026-12-10 (acceptance design review folded in; see "Rev 5 changes" under the acceptance study).
 Rev 4, 2026-12-10 (plan review 2 folded in: band rule, acceptance redesign, MSM plumbing; `review2.md`).
 Rev 3, 2026-12-10 (pilot 2 read; floor measured in `floor/`; MSM residual probed in `msm-resid/`).
 Rev 2, 2026-12-07 (plan review 1 folded in; its scripts are in `review1/`). Status: plan review 2. Finding:
@@ -102,7 +103,7 @@ against 29.0), while the sample Kish runs 2.5 to 3 times high under the tail. It
 fitted density's values, so the no-nuisance-tracking rule holds. A1's rejection of a node-Kish
 floor at 50 was measured on the old TMLE and does not carry over.
 
-**Provisional floor: 60**, measured on A1 by the band rule and confirmed by the acceptance study
+**Floor: 60**, measured on A1 by the band rule and accepted by the acceptance study on fresh seeds (`acceptance/results.md`)
 (`floor/band.py`, `floor/band-reading.txt`; see "Floor reading" below).
 **The floor's value is measured, not chosen (L3):** pilot 2 reads coverage of the new estimator
 and variance against node Kish on every cell, fitted density, and the floor is the smallest value
@@ -133,7 +134,7 @@ candidate computed from the same fit: current TMLE, weighted TMLE with the initi
 | alarm (a) n = 2,000 and 4,000, dial, contrast | A1's gated cells |
 | alarm (b), the registered `hazard_learner(2)` | the fitted tail |
 | alarm, misspecified `Q` (logit without `sin a` and `W2`) | `eps = O(1)`: targeting does real work |
-| alarm, linear fluctuation | a `supported` configuration (A1: 0.54 to 0.58) |
+| alarm, linear fluctuation | a reading-only configuration (A1: 0.54 to 0.58); never labelled `supported` |
 | registered law, `strata=["V"]` | strata path |
 | alarm (a) n = 1,000 | the floor's low end |
 
@@ -191,7 +192,7 @@ Reading on A1 (coverage, MCSE, fits):
   conclusive band fails; alarm n = 1,000 [60, 80) sits at 0.922 (0.011), on the edge. So 60 is the
   lowest floor A1 does not reject, but A1 cannot accept it: A1's doses put almost no fits in
   [60, 120) on several laws (alarm n = 2,000, linear, twin), so those bands are inconclusive at
-  every floor up to 120. **60 is provisional; the acceptance study is designed to decide it.**
+  every floor up to 120. **60 was provisional; the acceptance study accepted it (12-10, `acceptance/results.md`).**
 - **The residual shortfall is one-sided.** At node Kish 30 to 120 on the alarm laws the misses are
   4.3 to 8.6% below the interval and 0 to 2.5% above; the estimate and its SE correlate (0.69 to
   0.75 at dose 4.0). Twin with the true `g` reads the same as with the fitted density (0.915
@@ -315,6 +316,21 @@ rates are reported for every pair and band. If 60 fails, the floor is re-measure
 on this study's data and confirmed on a further fresh seed block before it ships. The interior
 C-check and its controls carry over from A1. The registered study's regeneration is the grid
 evidence; its reading lists coverage at its node-Kish 60 to 75 pairs explicitly.
+
+### Rev 5 changes (acceptance design review, `acceptance/declaration.md`)
+
+- G1 is a screen, not a gate: a finding when coverage + 2 SE < 0.92 on supported fits at any
+  node-Kish share; 0.92 to 0.93 is reported and does not block. The band rule decides the floor.
+- Band rule: per band, fail when est + z_B MCSE < 0.93 with Bonferroni z_B over all bands read;
+  plus a pooled clause over fits with node Kish in [F, 2F), clustered by seed (so the well-covered
+  bands far above the floor cannot hide a shortfall near it). MCSE above 0.01,
+  refusals, or a cell with no bands read is inconclusive.
+- alarm-a-lin (linear fluctuation) is reading-only: it is never labelled `supported`, so it enters
+  neither G1 nor the band rule.
+- Doses 3.27 (n = 1,000) and 3.77 (n = 4,000) added so both laws populate [120, 200).
+- Validity adds an independent reimplementation of the weighted fluctuation (psi and SE) with
+  controls (score without 1/g, residual at the targeted Q, Kish without w, Kish with n); the oracle
+  density check also reads the worst node.
 
 ## Open questions for review 2
 
