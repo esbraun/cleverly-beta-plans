@@ -29,21 +29,22 @@
   change and layout rounding; the multi-block sums are covered by unit tests and the
   `--block-rows 512` witness.
 - Minors: cleverly-tmle PR #1133 (F3 inference row, F4 MethodConfigurationError in
-  SurvivalCTMLE and point CTMLE), reviewed, CI running; merges when green.
+  SurvivalCTMLE and point CTMLE) MERGED 12-11 (a814f328).
 - F1 item 1 + docs: cleverly-tmle PR #1134 (`claude/x169-f1-count`): `PlannedFits.search_work`
   counts pairs, solves (range) and Newton fits; summary table; cost paragraphs in the docstring,
   survival-fitting, collaborative-tmle, run-time-and-memory, methods-learners. Opus-medium
-  implementation review: no blockers, 2 majors (R0 n, timing settings) fixed. CI running; no
-  study needed. Base is main `f29d9f85`, not the F2 branch: expect a small conflict in
-  `_Mechanisms` at the second merge.
+  implementation review: no blockers, 2 majors (R0 n, timing settings) fixed. MERGED 12-11
+  (a1d96b03). Main merged into the F2 branch 12-11 (7d1beb65; docs conflict only, 593 targeted
+  tests pass, docs build clean).
 - Branches: tmle `claude/project-thread-67n30p` (F2), `claude/x169-minors` (#1133),
   `claude/x169-f1-count` (#1134); plans
   `claude/project-thread-67n30p`; runner results `claude/x169-f2-moves` (+ `-ckpt`).
-- Running jobs: the comparison runner, once the coordinator starts it.
+- F2 MERGED 12-12 18:28Z: cleverly-tmle #1150 (squash `eaae9225`), regenerated
+  survival-ctmle study included, all gates pass, CI green.
+- Running jobs: none.
 - Open decisions: none.
-- Next step: F2 PR after the
-  comparison passes (or after a study regeneration if moves differ); F1 items 2-3 after F2 and
-  X138 part A (tmle `claude/x138-cost`, PR #1098).
+- Next step: F1 items 2-3 (price the selection, cost warning) built on X138 part A's branch
+  (tmle `claude/x138-cost`, PR #1098) once it lands; see the x138 API notes in the F1 plan.
 
 ## Log
 
@@ -62,3 +63,12 @@ One dated entry per step, newest last.
 - 2026-12-10: F1 item 1 + docs implemented, reviewed (Opus medium), PR #1134 opened.
 - 12-10: F2 guard constants fitted (12 records), docs subsection written, calibration files in `fixes/F2/cal`; targeted tests pass.
 - 12-10: F2 implementation review remediated; guard refit over 25 records (factor 1.9); calibration moved into cleverly-tmle tests/diagnostics; #1133 re-running one CI shard (timing-budget noise, 1577 s vs ~750 s on main).
+- 2026-12-11: #1133 and #1134 merged; main merged into F2; comparison runner re-requested.
+
+## 12-12: comparison done, regeneration next
+- Comparison runner finished (plans #1595 merged): 188 of 30,400 records change selection identity, 0 errors; null control rounding only; block witness 5 flips. Opus-medium design review: rounding-driven near-tie flips (single-block regime is ulp-identical, max coef gap 1.3e-15), no defect, no design change. GO after brief fixes (applied).
+- Per plan rule the study regenerates: brief `rows/X169/fixes/F2/brief-regen.md` (tmle branch claude/x169-f2-regen at 7d1beb65; ckpt branch claude/x169-f2-regen-ckpt). Runner requested from coordinator.
+- Next: merge claude/x169-f2-regen into F2 branch, refresh method-evidence page (`python -m tests.studies.evidence.document`), targeted tests + docs_impact, open F2 PR. PR body: regenerated artifacts reflect everything since 659c05bf; only the 188-record move is attributed to F2.
+- Optional follow-up (not F2, after 0.2.11): greedy selection tie tolerance with fixed tie order (~2.2% of records flip under ulp noise).
+- 12-12 14:56Z: regen exit 0, all gates pass (tmle 08ffff43, 7h36m on 4 cores). Fast-forwarded into F2 branch, evidence page refreshed (5683494e). F2 PR tmle #1150 opened, in CI; merge when green, then F1 items 2-3 after X138 part A (#1098).
+- 12-12 18:28Z: CI fixes on #1150 (planted-collinearity draw kept away from the alias tolerance; interval-audit screen row; prose paragraph split); CI green; #1150 merged (`eaae9225`). TRACKER row 9q dropped.
