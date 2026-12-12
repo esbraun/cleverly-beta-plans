@@ -59,3 +59,72 @@ C:\Users\erics\x151-regen\x151-regen-drtmle-r4\src\cleverly\estimators\tmle.py:7
   submodel, fluctuation, targeting_submodel = self._solve_reduction(
 C:\Users\erics\x151-regen\x151-regen-drtmle-r4\src\cleverly\estimators\tmle.py:7938: ConvergenceWarning: the doubly-robust alternation of the 'mean' targeting step ran out of its 100 rounds without meeting its tolerance. The closing scores can still look solved while the state has not settled, so the standard errors may not describe this estimate. Inspect res.fluctuations['mean'].reduction.trace.
   submodel, fluctuation, targeting_submodel = self._solve_reduction(
+C:\Users\erics\x151-regen\x151-regen-drtmle-r4\src\cleverly\estimators\tmle.py:7938: ConvergenceWarning: the doubly-robust alternation of the 'mean' targeting step ran out of its 100 rounds without meeting its tolerance. The closing scores can still look solved while the state has not settled, so the standard errors may not describe this estimate. Inspect res.fluctuations['mean'].reduction.trace.
+  submodel, fluctuation, targeting_submodel = self._solve_reduction(
+C:\Users\erics\x151-regen\x151-regen-drtmle-r4\src\cleverly\estimators\tmle.py:7938: ConvergenceWarning: the doubly-robust alternation of the 'mean' targeting step ran out of its 100 rounds without meeting its tolerance. The closing scores can still look solved while the state has not settled, so the standard errors may not describe this estimate. Inspect res.fluctuations['mean'].reduction.trace.
+  submodel, fluctuation, targeting_submodel = self._solve_reduction(
+C:\Users\erics\x151-regen\windows_map_release.py:55: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  part = pd.read_csv(
+reporting policy: published scientific failures:
+statistical property:
+                 property                    cell     role    n  replicates  failed_replicates    truth  mean_estimate     bias  bias_se  bias_ci_lower  bias_ci_upper  bias_margin  standardized_bias bias_equivalent bias_discriminated  root_n_bias  empirical_se  mean_std_error  se_ratio  coverage  coverage_ci_lower  coverage_ci_upper  rejection_rate  rejection_ci_lower  rejection_ci_upper  nominal_size rate_sizes  slope  slope_ci_lower  slope_ci_upper  se_ratio_ci_lower  se_ratio_ci_upper  passed  property_passed
+double_robust_contraction treatment_correct_n1500 positive 1500         800                  0 0.038026       0.049511 0.011484 0.001019       0.008853       0.014116     0.007207           0.398387           False               True     0.444783      0.028827        0.028169  0.977169   0.92000           0.892086           0.942765         0.39375            0.349380            0.439405          0.05        NaN    NaN             NaN             NaN                NaN                NaN   False            False
+        double_robustness         outcome_correct positive 1500         800                  0 0.038026       0.043102 0.005076 0.000954       0.002611       0.007540     0.006749           0.188024           False              False     0.196583      0.026995        0.026728  0.990120   0.94875           0.925226           0.966734         0.36125            0.317821            0.406357          0.05        NaN    NaN             NaN             NaN                NaN                NaN   False            False
+        double_robustness       treatment_correct positive 1500         800                  0 0.038026       0.047465 0.009438 0.001023       0.006798       0.012079     0.007231           0.326293           False              False     0.365544      0.028926        0.028144  0.972974   0.93625           0.910665           0.956469         0.38875            0.344511            0.434334          0.05        NaN    NaN             NaN             NaN                NaN                NaN   False            False
+
+score audit (both implementations, shared bar):
+implementation          scenario  replicate    n    score_max  score_threshold  score_passed  solver_reported solver_passed  bound_active
+      drtmle-r      both_correct          8 3000 2.335774e-05     3.495225e-07         False            False           NaN         False
+      drtmle-r      both_correct         16 3000 5.879812e-07     3.581140e-07         False            False           NaN         False
+      drtmle-r      both_correct         26 3000 6.040773e-06     3.269928e-07         False            False           NaN         False
+      drtmle-r      both_correct         28 3000 5.435861e-07     3.697668e-07         False            False           NaN         False
+      drtmle-r      both_correct         74 3000 8.415209e-07     3.523917e-07         False            False           NaN         False
+      drtmle-r      both_correct        128 3000 1.321229e-06     3.656122e-07         False            False           NaN         False
+      drtmle-r      both_correct        200 3000 1.599554e-06     3.251839e-07         False            False           NaN         False
+      drtmle-r      both_correct        283 3000 4.687736e-07     3.393068e-07         False            False           NaN         False
+      drtmle-r      both_correct        329 3000 1.652532e-06     3.365130e-07         False            False           NaN         False
+      drtmle-r      both_correct        370 3000 4.482794e-06     3.353058e-07         False            False           NaN         False
+      drtmle-r      both_correct        455 3000 6.957422e-07     3.437003e-07         False            False           NaN         False
+      drtmle-r      both_correct        523 3000 7.208466e-06     3.613970e-07         False            False           NaN         False
+      cleverly   outcome_correct        143 3000 4.073672e-07     3.268342e-07         False             True         False         False
+      cleverly   outcome_correct        277 3000 1.093468e-04     3.437128e-07         False             True         False         False
+      cleverly   outcome_correct        309 3000 5.808857e-07     3.325521e-07         False             True         False         False
+      cleverly   outcome_correct        515 3000 8.663267e-07     3.298317e-07         False             True         False         False
+      cleverly   outcome_correct        522 3000 3.935782e-06     3.497866e-07         False             True         False         False
+      drtmle-r   outcome_correct        525 3000 4.783036e-07     3.317918e-07         False            False           NaN         False
+      cleverly   outcome_correct        563 3000 1.812963e-05     3.432287e-07         False             True         False         False
+      drtmle-r   outcome_correct        649 3000 8.090376e-07     3.445468e-07         False            False           NaN         False
+      cleverly   outcome_correct        770 3000 5.145165e-06     3.402546e-07         False             True         False         False
+      drtmle-r treatment_correct         23 3000 8.222728e-06     3.442706e-07         False            False           NaN         False
+      drtmle-r treatment_correct         83 3000 8.107329e-07     3.699767e-07         False            False           NaN         False
+      drtmle-r treatment_correct         85 3000 6.113167e-07     3.692947e-07         False            False           NaN         False
+      drtmle-r treatment_correct        132 3000 4.158570e-07     3.436925e-07         False            False           NaN         False
+      drtmle-r treatment_correct        134 3000 8.578552e-07     3.993043e-07         False            False           NaN         False
+      drtmle-r treatment_correct        165 3000 6.996568e-07     3.746186e-07         False            False           NaN         False
+      drtmle-r treatment_correct        186 3000 1.071213e-06     3.371523e-07         False            False           NaN         False
+      drtmle-r treatment_correct        195 3000 6.358558e-07     3.559782e-07         False            False           NaN         False
+      drtmle-r treatment_correct        221 3000 3.539032e-06     3.515770e-07         False            False           NaN         False
+      drtmle-r treatment_correct        247 3000 1.611692e-06     3.491672e-07         False            False           NaN         False
+      drtmle-r treatment_correct        283 3000 5.797813e-07     3.414712e-07         False            False           NaN         False
+      drtmle-r treatment_correct        333 3000 4.500851e-03     3.780571e-07         False            False           NaN         False
+      drtmle-r treatment_correct        386 3000 2.005518e-06     3.616830e-07         False            False           NaN         False
+      drtmle-r treatment_correct        403 3000 2.321678e-06     3.992041e-07         False            False           NaN         False
+      drtmle-r treatment_correct        429 3000 5.213685e-03     3.743754e-07         False            False           NaN         False
+      drtmle-r treatment_correct        467 3000 1.317158e-06     3.591347e-07         False            False           NaN         False
+      drtmle-r treatment_correct        483 3000 1.897548e-06     3.931082e-07         False            False           NaN         False
+      drtmle-r treatment_correct        495 3000 7.642682e-07     3.498310e-07         False            False           NaN         False
+      drtmle-r treatment_correct        528 3000 8.190526e-07     3.431823e-07         False            False           NaN         False
+      drtmle-r treatment_correct        547 3000 7.852263e-07     3.470982e-07         False            False           NaN         False
+      drtmle-r treatment_correct        604 3000 2.127728e-06     3.514205e-07         False            False           NaN         False
+      drtmle-r treatment_correct        636 3000 1.205886e-05     4.287883e-07         False            False           NaN         False
+
+solver health (subject only; the reference reports no flag):
+implementation        scenario  replicate    n    score_max  score_threshold  score_passed  solver_reported solver_passed  bound_active
+      cleverly outcome_correct        143 3000 4.073672e-07     3.268342e-07         False             True         False         False
+      cleverly outcome_correct        277 3000 1.093468e-04     3.437128e-07         False             True         False         False
+      cleverly outcome_correct        309 3000 5.808857e-07     3.325521e-07         False             True         False         False
+      cleverly outcome_correct        515 3000 8.663267e-07     3.298317e-07         False             True         False         False
+      cleverly outcome_correct        522 3000 3.935782e-06     3.497866e-07         False             True         False         False
+      cleverly outcome_correct        563 3000 1.812963e-05     3.432287e-07         False             True         False         False
+      cleverly outcome_correct        770 3000 5.145165e-06     3.402546e-07         False             True         False         False
+wrote 7 artefacts and a manifest to C:\Users\erics\x151-regen\x151-regen-drtmle-r4-out
