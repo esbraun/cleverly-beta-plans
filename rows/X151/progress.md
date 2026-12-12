@@ -209,3 +209,5 @@ One dated entry per step, newest last.
   P11 (shards 88..95) done: plans claude/x151-regen-property-P11 0fa46f19, 69.9 core-h, 12 rows lost > 0.
 - 23:40Z P1 (shards 8..15) done: plans claude/x151-regen-property-P1 b3a58c76f8b0, 49 keys, 70.8 core-h,
   9 rows lost > 0. Property runners done so far: P1, P6, P11 (P4 resuming).
+- 12-12 00:45Z P10 (shards 80..87) done: plans claude/x151-regen-property-P10 0c435305f, 56 keys,
+  ~72 core-h, 14 keys lost > 0. Property done: P1, P6, P10, P11.
