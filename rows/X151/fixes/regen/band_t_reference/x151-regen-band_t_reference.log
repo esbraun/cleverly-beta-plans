@@ -20644,3 +20644,56 @@ regenerating per-estimate t reference for the simultaneous band: 1000 x n=1000
   return _sdr(regimens, **settings).fit(frame, **COLUMNS)
 /tmp/claude-0/x151-regen-band_t_reference/tests/studies/longitudinal_sdr_properties.py:457: SparseInfluenceWarning: 2 estimate(s) read their influence curve from few rows, so the variance estimate's relative SD is above 0.125: ey_regimen[always] (Kish 44, relative SD 0.149, Edgeworth coverage loss 0.002); ey_regimen[always_rule] (Kish 44, relative SD 0.149, Edgeworth coverage loss 0.002). The Wald interval may under-cover. On an unclustered estimate of a continuous outcome the interval already takes a t at the capped degrees of freedom and widens the side a skewed outcome misses on; on any other estimate the reference does not widen for this noise. No validated interval exists for a cross-fitted fit in this regime: its full-refit bootstrap over-covers and is a diagnostic only (roadmap X20). Read the Wald interval with care, and see result.diagnostics.influence().
   return _sdr(regimens, **settings).fit(frame, **COLUMNS)
+/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/externals/loky/backend/resource_tracker.py:444: UserWarning: resource_tracker: There appear to be 10 leaked semlock objects to clean up at shutdown: {'/loky-2158-_ocvax45': 1, '/loky-2158-dnc4p4fi': 1, '/loky-2158-fyrd8a90': 1, '/loky-2158-mcph1cb8': 1, '/loky-2158-etb0jtod': 1, '/loky-2158-pb_sf65e': 1, '/loky-2158-r6a6zqtl': 1, '/loky-2158-046w9hvx': 1, '/loky-2158-t06t22lp': 1, '/loky-2158-pkn_7va9': 1}
+  warnings.warn(
+/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/externals/loky/backend/resource_tracker.py:444: UserWarning: resource_tracker: There appear to be 6 leaked folder objects to clean up at shutdown: {'/dev/shm/joblib_memmapping_folder_2158_759ce284a1af4715933d136e44e0a7af_6233d85bf92a483fb767c5907b90a3ed': 1, '/dev/shm/joblib_memmapping_folder_2158_c3b608b0a2174da8a44870754eb1bf92_36b8614c328e426a88251191274c0853': 1, '/dev/shm/joblib_memmapping_folder_2158_904e0be5a7ab40108d06a952c0c40b85_5558508ad1174b7c8c25bd57712fedf3': 1, '/dev/shm/joblib_memmapping_folder_2158_aaced79947984c52992ec0ce42664a4b_1f75618c5bb74cc2abe010160f1778cc': 1, '/dev/shm/joblib_memmapping_folder_2158_da8ef2517ae7476bb8b8bbcd5bd6bb99_b7677d0f6da64e3abca19a189bc44fc4': 1, '/dev/shm/joblib_memmapping_folder_2158_759ce284a1af4715933d136e44e0a7af_c72df2994c1341f38dd293d8b071cfbf': 1}
+  warnings.warn(
+refused: the scratch --output /tmp/claude-0/x151-regen-band_t_reference-out is not empty
+run scratch: /root/.cache/cleverly/runs/band-t-reference/74555883f228
+regenerating per-estimate t reference for the simultaneous band: 1000 x n=1000
+reusing the cached Python phase in /root/.cache/cleverly/runs/band-t-reference/74555883f228
+cleverly-band-t-reference/properties: reusing 56525 checkpointed replicates
+recorded property failure (2x): non-finite estimate for row (row 7)
+kept the host scratch /root/.cache/cleverly/runs/band-t-reference/74555883f228 for audit
+copied 12 files from /tmp/claude-0/x151-regen-band_t_reference-out to /tmp/claude-0/x151-regen-band_t_reference/tests/canonical/band_t_reference
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/tmp/claude-0/x151-regen-band_t_reference/tests/canonical/band_t_reference/regenerate.py", line 39, in <module>
+    run(band_t_reference, band_t_reference_properties, here=Path(__file__).resolve().parent)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/x151-regen-band_t_reference/tests/canonical/declared_run.py", line 231, in run
+    declared(study, properties, here=here, arguments=[*rest, *forwarded], reference=reference)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/x151-regen-band_t_reference/tests/canonical/declared_run.py", line 200, in declared
+    publish_run(
+    ~~~~~~~~~~~^
+        study,
+        ^^^^^^
+    ...<11 lines>...
+        warnings=warnings,
+        ^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/tmp/claude-0/x151-regen-band_t_reference/tests/canonical/declared_run.py", line 153, in publish_run
+    raise failure
+  File "/tmp/claude-0/x151-regen-band_t_reference/tests/canonical/declared_run.py", line 123, in publish_run
+    regenerate(study, properties, here=here, reference=reference)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/x151-regen-band_t_reference/tests/canonical/regenerate.py", line 2434, in main
+    _regenerate(
+    ~~~~~~~~~~~^
+        study,
+        ^^^^^^
+    ...<6 lines>...
+        base_record=base,
+        ^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/tmp/claude-0/x151-regen-band_t_reference/tests/canonical/regenerate.py", line 2769, in _regenerate
+    raise RuntimeError(
+    ...<4 lines>...
+    )
+RuntimeError: statistical property gates failed:
+             property                                      cell              role    n  replicates  failed_replicates  truth  mean_estimate     bias  bias_se  bias_ci_lower  bias_ci_upper  bias_margin  standardized_bias  bias_equivalent  bias_discriminated  root_n_bias  empirical_se  mean_std_error  se_ratio  coverage  coverage_ci_lower  coverage_ci_upper  rejection_rate  rejection_ci_lower  rejection_ci_upper  nominal_size  rate_sizes  slope  slope_ci_lower  slope_ci_upper  se_ratio_ci_lower  se_ratio_ci_upper  passed  property_passed  coverage_gain_ci_lower  coverage_gain_ci_upper
+simultaneous_coverage crossfit_strata__normal_reference_control reference_control 2000        5598                  2    0.0       1.755457 1.755457 0.007423        1.73633       1.774584     0.138849           3.160731            False                True    78.506428      0.555396        2.769313  4.986196  0.955341           0.947744           0.962152        0.044659            0.037848            0.052256          0.05         NaN    NaN             NaN             NaN                NaN                NaN   False            False                0.006074                0.012683
