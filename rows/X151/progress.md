@@ -237,3 +237,11 @@ One dated entry per step, newest last.
   False) - decide at implementation review.
 - 07:35Z P3 (shards 24..31) done: plans claude/x151-regen-property-P3 a62446b7, 62 keys, 86.4 core-h,
   12 keys lost > 0. Property done: P0, P1, P2, P3, P4, P6, P7, P9, P10, P11 (left: P5, P8).
+- 09:10Z S2R2 (band_t_reference at 2198ab0f6d; tmle 75d10a00cc on -r7) rc=1, gates failed: reps 1395,
+  5506 lost as non-finite (pointwise joint control statistic was inf when an estimate reports no
+  plug-in interval), which failed crossfit_strata__normal_reference_control (5598 reps). Fix tmle
+  b9de19ae53 (finite refused-band sentinel); rerun-8.md runner S2R3 at that RUN. Pre-PR item:
+  tests/unit/test_study_seed_roots.py test_a_rerun_draws_from_a_fresh_root fails for 6 regenerated
+  records on shared seed roots (small-sample-wald, fold-targeted-cvtmle, weighted-tmle, multi-arm
+  tmle/ctmle-selector/ctmle-oat); the regen keeps its declared seeds by design - decide the
+  SHARED_ROOTS treatment at the implementation review.
