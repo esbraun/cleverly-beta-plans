@@ -230,3 +230,8 @@ One dated entry per step, newest last.
   fail->pass; none moved pass->fail. Check its verdict gate at the implementation review.
   band_t_reference rc=1 on the joint-control t-vs-z harness bug (fixed 48b65a74): rerun-6.md, runner
   S2R at RUN aba633e7cc.
+- 06:50Z S2R (band_t_reference at aba633e7cc) rc=1: package skips its band over a constant arm cell
+  (crossfit_strata reps 1395, 5506, V=2|A=1); t_band_rows raised instead of the study's sentinel.
+  Harness fix tmle 2198ab0f6d; rerun-7.md runner S2R2. Pre-PR item: test_band_cell_mapping t14 fails on
+  the branch (regen'd tmle3_stratified strata__simultaneous_band, unmapped, now passes; test asserts
+  False) - decide at implementation review.
