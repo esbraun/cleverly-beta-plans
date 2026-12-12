@@ -550,3 +550,5 @@
 {"ev": "fit", "id": "b1:grid|core|random_forest|regression|mixed|n500|s285-0-0-70|pi-|L-|k1", "block": 1, "window": 4}
 {"ev": "fit", "id": "b1:grid|core|random_forest|classification|coded|n5000|s0-12-0-0|pi0.5|L-|k1", "block": 1, "window": 4}
 {"ev": "fit", "id": "b1:sealed|sealed|random_forest|regression|sealed|n1400|s60-30-10-80|pi-|L200|k1", "block": 1, "window": 4}
+{"ev": "restart", "n": 1}
+{"ev": "stop", "reason": "restart on a different VM boot (boot_id changed)"}
