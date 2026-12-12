@@ -235,3 +235,5 @@ One dated entry per step, newest last.
   Harness fix tmle 2198ab0f6d; rerun-7.md runner S2R2. Pre-PR item: test_band_cell_mapping t14 fails on
   the branch (regen'd tmle3_stratified strata__simultaneous_band, unmapped, now passes; test asserts
   False) - decide at implementation review.
+- 07:35Z P3 (shards 24..31) done: plans claude/x151-regen-property-P3 a62446b7, 62 keys, 86.4 core-h,
+  12 keys lost > 0. Property done: P0, P1, P2, P3, P4, P6, P7, P9, P10, P11 (left: P5, P8).
