@@ -871,7 +871,7 @@ def _jsonl(path: Path) -> list[dict]:
 
 
 # ---- platform layer (rev 7.2) --------------------------------------------------------------
-# Linux reads /proc. Windows (the laptop run, plan-a1-rev7.md section 13) uses psutil and the
+# Linux reads /proc. Windows (the laptop run, plan-a1-rev7.md section 12) uses psutil and the
 # processor topology: the parent and every worker are pinned to one logical processor on each of
 # four performance cores ("run cores"), and other-process CPU is read over all logical
 # processors of those four cores ("watch set"), so hybrid efficiency cores and the rest of the
@@ -955,11 +955,18 @@ def boot_id() -> str:
     if os.environ.get("P02C_TEST_BOOT_ID"):
         return os.environ["P02C_TEST_BOOT_ID"]
     if WIN:
-        import psutil
+        # The kernel's boot counter (review 12): psutil's boot time is the wall clock less the
+        # uptime, so a clock-sync step or rounding edge could turn a same-boot restart into a
+        # new boot.
+        import winreg
 
-        # Boot time to the minute: psutil derives it from the uptime counter, which jitters
-        # by a second; two boots within one minute cannot both precede a restart gap.
-        return f"win-{round(psutil.boot_time() / 60)}"
+        try:
+            with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE,
+                                r"SYSTEM\CurrentControlSet\Control\Session Manager"
+                                r"\Memory Management\PrefetchParameters") as key:
+                return f"win-boot-{winreg.QueryValueEx(key, 'BootId')[0]}"
+        except OSError as exc:
+            raise SystemExit(f"cannot read the Windows BootId counter: {exc}") from exc
     try:
         return Path("/proc/sys/kernel/random/boot_id").read_text().strip()
     except OSError:
@@ -1001,8 +1008,8 @@ def proc_busy_s(watch: list[int] | None = None) -> float | None:
         import psutil
 
         per = psutil.cpu_times(percpu=True)
-        # On Windows psutil's "system" is kernel time less idle; it already holds interrupt
-        # and DPC time.
+        # On Windows psutil's "system" is kernel time less idle. Interrupt and DPC time are
+        # part of kernel time; `idle` prints them separately so the run records their size.
         return sum(per[i].user + per[i].system for i in watch or range(len(per)))
     try:
         f = Path("/proc/stat").read_text().splitlines()[0].split()[1:]
@@ -1010,6 +1017,16 @@ def proc_busy_s(watch: list[int] | None = None) -> float | None:
         return None
     user, nice, system, idle, iowait, irq, softirq = (int(v) for v in f[:7])
     return (user + nice + system + irq + softirq) / os.sysconf("SC_CLK_TCK")
+
+
+def intr_dpc_s(watch: list[int] | None = None) -> float | None:
+    """Interrupt plus DPC seconds over the watch set (Windows only; reported by ``idle``)."""
+    if not WIN:
+        return None
+    import psutil
+
+    per = psutil.cpu_times(percpu=True)
+    return sum(per[i].interrupt + per[i].dpc for i in watch or range(len(per)))
 
 
 def pid_cpu_s(pid: int) -> float:
@@ -1028,7 +1045,7 @@ def pid_cpu_s(pid: int) -> float:
     return sum(int(v) for v in fields[11:15]) / os.sysconf("SC_CLK_TCK")
 
 
-HARNESS = "plan-a1-rev7.md rev 7.2"  # the queue may predate it; the launch records both
+HARNESS = "plan-a1-rev7.md rev 7.2 (review 12)"  # the queue may predate it; the launch records both
 
 
 def run_config(queue: dict, inject: dict | None = None) -> dict:
@@ -1918,7 +1935,7 @@ def cmd_designs(args) -> None:
 
 
 def cmd_idle(args) -> None:
-    """Rev 7.2 pre-flight (plan section 13): with nothing of ours running, read other-process
+    """Rev 7.2 pre-flight (plan section 12): with nothing of ours running, read other-process
     CPU over the watch set once a minute for ``--minutes`` and pass only if every minute is
     within the run's other-CPU limit. Also prints the core plan and the CPU clock's step."""
     hw = hardware()
@@ -1939,11 +1956,14 @@ def cmd_idle(args) -> None:
     worst = 0.0
     for minute in range(args.minutes):
         b0, o0, t0 = proc_busy_s(watch), sum(os.times()[:2]), time.monotonic()
+        i0 = intr_dpc_s(watch)
         time.sleep(60)
         b1, o1, t1 = proc_busy_s(watch), sum(os.times()[:2]), time.monotonic()
+        i1 = intr_dpc_s(watch)
         other = ((b1 - b0) - (o1 - o0)) / (t1 - t0)
         worst = max(worst, other)
-        print(f"minute {minute + 1}: other-process CPU {other:.3f} CPUs (limit {limit})",
+        extra = "" if i0 is None else f"; interrupt+DPC {(i1 - i0) / (t1 - t0):.3f} CPUs"
+        print(f"minute {minute + 1}: other-process CPU {other:.3f} CPUs (limit {limit}){extra}",
               flush=True)
     verdict = "PASS" if worst <= limit else "FAIL"
     print(f"IDLE {verdict}: worst minute {worst:.3f} CPUs, limit {limit}", flush=True)

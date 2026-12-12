@@ -26,10 +26,16 @@ windows, and too many discards stop the run.
 
 Before launch:
 
-- Mains power on; Windows power mode **Best performance** (Settings > System > Power).
-- Sleep and hibernate off while it runs:
-  `powercfg /change standby-timeout-ac 0; powercfg /change hibernate-timeout-ac 0`
-  (note the old values from `powercfg /query` first and restore them after the run).
+- Mains power on, lid open; Windows power mode **Best performance** (Settings > System > Power).
+- Sleep, hibernate and the lid-close action off while it runs (note the old values from
+  `powercfg /query` first and restore them after the run):
+  `powercfg /change standby-timeout-ac 0; powercfg /change hibernate-timeout-ac 0;`
+  `powercfg /setacvalueindex SCHEME_CURRENT SUB_BUTTONS LIDACTION 0; powercfg /setactive SCHEME_CURRENT`
+- Windows background work that starts when the machine looks idle: in an elevated shell, disable
+  Automatic Maintenance for the run (`Set-ItemProperty "HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Schedule\Maintenance" MaintenanceDisabled 1 -Type DWord`,
+  set back to 0 after), and run any Defender scan before launch rather than during it
+  (`Start-MpScan -ScanType QuickScan`, wait for it to finish). If a step needs admin rights the
+  session lacks, ask Eric through the coordinator before launch.
 - Pause Windows Update for a week (Settings > Windows Update > Pause updates). A reboot is
   survivable (below) but costs 1.2-2.5 h.
 - Stop Docker Desktop if it is running (`docker ps` shows nothing of ours; quit the app).
@@ -58,6 +64,10 @@ Get-ChildItem env: | Where-Object { $_.Name -match '^(OMP|OPENBLAS|MKL|VECLIB_MA
 Get-ChildItem $OUT    # only queue.json and heavy.json
 & $PY -c "import psutil; print(psutil.__version__)"
 & $PY rows/X138/probes/p02c_calibrate.py hull --out $OUT
+# Power throttling off for the interpreter (the venv's python.exe is a launcher for this one):
+$BASE = & $PY -c "import sys; print(sys._base_executable)"
+powercfg /powerthrottling disable /path $BASE
+powercfg /powerthrottling disable /path $PY
 ```
 
 PIN: cleverly-tmle commit `d59c86c86ca579b6c26676357bb2cdab58c3b33a`. PLANS_COMMIT: the head of
@@ -88,19 +98,43 @@ It prints the hardware record, including the core plan (`cpus`: `run`, four logi
 - A `SystemExit` about performance cores, or `perf_cores` not 6 or `all_cores` not 10 (the
   p02b record shows 10 physical cores): do not launch; report the output.
 
+## Pre-flight: dry smoke on Windows (about 5-10 minutes)
+
+None of the harness's Windows path except `idle` has run before. Run a dry queue in a temporary
+folder with an injected crash, then relaunch it:
+
+```powershell
+Set-Location $PW
+$DRY = "$env:TEMP\x138-dry"; Remove-Item -Recurse -Force $DRY -ErrorAction SilentlyContinue
+& $PY rows/X138/probes/p02c_calibrate.py queue --designs rows/X138/probes/p02c-designs --out $DRY --dry
+& $PY rows/X138/probes/p02c_calibrate.py run --out $DRY --inject '{\"crash_after_fits\": 30}'   # ends with INJECTED CRASH
+& $PY rows/X138/probes/p02c_calibrate.py run --out $DRY            # RESTART 1: ... same boot, then RUN COMPLETE
+Get-Process python -ErrorAction SilentlyContinue                  # no worker left over
+Remove-Item -Recurse -Force $DRY
+```
+
+The first run must end with `INJECTED CRASH`; the second must print `PINNED ...`, `RESTART 1:
+... same boot`, `RESUME` and end with `RUN COMPLETE` and no traceback. A dry window may print
+`discarded`; that is not a fault. Any traceback, `STOP:`, or `new boot` on the relaunch: do not
+launch; report the output. (In PowerShell 7, write the JSON as `'{"crash_after_fits": 30}'`.)
+
 ## Launch
 
-The run is one parent process, about 15-20 h. Start it detached so it survives the session:
+The run is one process, about 15-20 h. Start it through WMI so it is not a child of the
+session's process tree and survives the session ending:
 
 ```powershell
 Set-Location $PW
 $LOG = "$env:TEMP\p02c-run.log"; $ERR = "$env:TEMP\p02c-run.err"
-$p = Start-Process -FilePath $PY -ArgumentList "rows/X138/probes/p02c_calibrate.py","run","--out",$OUT `
-  -WorkingDirectory $PW -RedirectStandardOutput $LOG -RedirectStandardError $ERR -WindowStyle Hidden -PassThru
-$p.Id | Set-Content "$env:TEMP\p02c.pid"
+$cmd = "cmd.exe /c $PY rows/X138/probes/p02c_calibrate.py run --out $OUT > $LOG 2> $ERR"
+$r = Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{CommandLine = $cmd; CurrentDirectory = $PW}
+$r.ReturnValue          # must be 0
+$r.ProcessId | Set-Content "$env:TEMP\p02c.pid"
 ```
 
-`Start-Process` cannot append, so on a relaunch use new log names (`p02c-run-2.log`,
+The pid file holds the `cmd.exe` wrapper, which lives exactly as long as the run. In the **next**
+tool call, check the process is still there and the log has `PINNED` and `BURN-IN` lines; if it
+is gone, read the `.err` file and report. On a relaunch use new log names (`p02c-run-2.log`,
 `p02c-run-2.err`) and keep the old ones. The log's first lines are `PINNED to logical processors
 [...]` and `BURN-IN`; then one line per grid fit, `filler ...`, `sealed fit done (...)` (no
 timing, by design), `WINDOW <i> pass|discarded|crash (..., set flag ...)`, `STATE estimable ...`,
@@ -109,10 +143,12 @@ possibly `TOPUP CUT at clock ...`, `FINAL STATE: ...`, after a relaunch `RESTART
 `SETTLING`, `RESUME`, and at the end `RUN COMPLETE` or `STOP: <reason>`. A `set flag FAIL` is
 recorded only and is not a fault.
 
-## Checking and checkpoints
+## Waiting, checking and checkpoints
 
-Do not use `tools/wait_run.py` on Windows (its liveness check would kill the process). Check
-about every 30-50 minutes with one foreground command, and push a checkpoint every hour:
+Do not use `tools/wait_run.py` on Windows (its liveness check would kill the process). Never end
+your turn while the process is alive: an idle session stops. Wait with foreground calls of
+`Start-Sleep -Seconds 540` (each its own tool call, under the 10-minute limit). After every 4th
+sleep run the check below; after every 6th also push the checkpoint:
 
 ```powershell
 Set-Location $PW
@@ -126,9 +162,9 @@ Get-ChildItem rows/X138/probes -Directory -Filter "p02c-attempt-*" | ForEach-Obj
 git commit -qm "X138 p02c checkpoint"; git push -q origin claude/x138-calibrate-g
 ```
 
-If the checkpoint push fails, fix the git problem (never the data). Keep the queue session going
-for the whole run as the queue normally does; the process itself is detached and keeps running if
-the session drops.
+If the checkpoint push fails, fix the git problem (never the data). The process is detached and
+keeps running if the session drops, but a session that drops must resume the sleep-and-check
+loop as soon as it is back.
 
 ## When the process ends
 
@@ -140,9 +176,13 @@ the session drops.
 | neither (killed, Windows restart, out of memory) | crash | relaunch at once, unchanged |
 
 **Relaunch after a crash or a reboot.** The harness decides whether to resume, not you. As soon
-as you notice the process is gone (including after a Windows restart), redo `$PY`, `$PW`, `$OUT`,
-check the thread variables are unset and the power settings above still hold, check
-`git status -s` shows only files under `$OUT`, and run the Launch block with new log names. The
+as you notice the process is gone, set every variable again (`$TM`, `$PL`, `$TW`, `$PW`, `$PY`,
+`$OUT`, and new `$LOG`/`$ERR` names), check the thread variables are unset and the power and
+maintenance settings above still hold, check `git status -s` shows only files under `$OUT`, and
+check `Get-Process python` shows no worker left from the crashed run (if one is there, report
+it and do not kill or relaunch). Then run the Launch block. A Windows restart ends this session:
+the run can resume only if the queue session is reopened within 6 h of the restart, so if one
+happens, the coordinator tells Eric at once. The
 harness then:
 
 - on the same boot, resumes if the gap since the ledger's last line is at most 2 h, and settles
