@@ -249,3 +249,15 @@ One dated entry per step, newest last.
   collected to tmle rnoq4v 42996262aa (cherry-pick of 546a91638d). S2 complete. Evidence page
   band-t-reference.md Result table is stale (test_the_main_result_table_is_the_committed_reading) -
   fix in the evidence-pages step. Left: P5, P8, C1, C2, S3, F, local L-D2..D4, L-A2R, L-A1.
+- 12-12 ~23:30Z runner F triaged. Few-cluster rows (few_cluster_floor_ltmle, _arm_means_ltmle,
+  _crossfit_ltmle) failed harness checks reference_df == J-2: F1's effective-cluster df
+  max(K_df-2,1) lies below J-2 at unequal cluster sizes (leverage None on those fits, so not F5).
+  Fix tmle 7cb27a80ae (within_cluster_df helper in 7 harnesses + witness tests; stale pre-F1 tests
+  updated; provenance-revisions entry). learned_rule_stacked collected (tmle 7b31d2e0b3).
+  few-cluster-confirm passed (112/112 adequate; NOTE.md). continuous_time_longitudinal DROPPED from
+  X151: no clusters, no point-TMLE arm, so F1/F5 cannot move it; its red cont_cf row (1.0468) is the
+  Fix-21 row reproduced at a commit before X171-F7's window fix, and main's 627986d3 record passes.
+  rerun-9.md: C1R, C2R, FR (3 few-cluster rows), S3R at RUN 7b31d2e0b3 on -r9 branches; P5R, P8R
+  resume at 9029c60e on their original branches. Pre-PR (predate 7cb27a80ae; F1/F5 SE change):
+  test_few_cluster_fold_variance_design positive-arm variance, test_few_cluster_arm_means_design and
+  test_few_cluster_floor_stacked_design witness _se_over_sd 3.63 > 3.0.
