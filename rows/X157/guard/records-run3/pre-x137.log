@@ -1,4 +1,0 @@
-0 recorded, 3 to run
-anchor None 10 100000 1 ok 0.8 GiB adj 0.8 GiB pss 1.07 GiB pred
-anchor None 10 100000 4 ok 4.31 GiB adj 4.06 GiB pss 9.4 GiB pred
-sdr_archived None 10 100000 2 ok 2.82 GiB adj 2.76 GiB pss 5.43 GiB pred

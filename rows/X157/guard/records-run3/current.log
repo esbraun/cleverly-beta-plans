@@ -1,5 +1,0 @@
-0 recorded, 4 to run
-audit None None 100000 2 ok 3.14 GiB adj 2.94 GiB pss 10.29 GiB pred
-audit None None 100000 2 ok 3.16 GiB adj 2.91 GiB pss 10.29 GiB pred
-linearity 11 10 200000 1 ok 1.42 GiB adj 1.42 GiB pss 2.01 GiB pred
-linearity 11 10 200000 2 ok 2.75 GiB adj 2.57 GiB pss 10.26 GiB pred
