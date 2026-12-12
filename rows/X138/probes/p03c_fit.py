@@ -1,4 +1,4 @@
-"""X138 p03c: fit the algorithm-shaped cost forms of plan-a1 rev 6.3 to the p02c grid, freeze them,
+"""X138 p03c: fit the algorithm-shaped cost forms of plan-a1 rev 7.0 to the p02c grid, freeze them,
 and (once, with ``--final``) gate them on the sealed designs.
 
 Usage (from the plans repository root):
@@ -6,6 +6,17 @@ Usage (from the plans repository root):
     python rows/X138/probes/p03c_fit.py --records DIR [--queue QUEUE.json] [--out DIR]
         [--tmle SRC] [--laptop LAPTOP.jsonl] [--smoke]
     python rows/X138/probes/p03c_fit.py --records DIR --out DIR --final
+    python rows/X138/probes/p03c_fit.py --records DIR --state-only [--discarded-as-pass]
+
+Rev 7.0 (plan-a1-rev7.md sections 2 and 4): the state table of ``p02c_state.py`` is fitted on
+``grid.jsonl`` and the ledger; it must reproduce the harness's ``state_final`` line (retained
+windows and table hash). V1 and the slope check, with their mutation controls, run on grid
+records before the freeze, and a failure refuses the freeze. Every retained measurement (grid,
+triples at every k, and under ``--final`` the sealed file) has CPU and wall divided by its
+window's ``S(w, m)``; filler fits and dropped cells enter no cell. ``--final`` gates on adjusted
+sealed medians and on raw ones against the same predictions; a pair is priced only when both
+pass. ``--state-only`` prints the state table and checks of any records directory, including a
+stopped one, and writes nothing.
 
 Fit mode reads ``grid.jsonl``, ``progress.jsonl`` and ``sealed.sha256`` (the hash file only) from
 ``--records`` and ``queue.json`` from ``--queue``; it never opens ``sealed.jsonl``. It writes
@@ -14,10 +25,11 @@ Fit mode reads ``grid.jsonl``, ``progress.jsonl`` and ``sealed.sha256`` (the has
 ``sealed.jsonl``, and only then reads ``sealed.jsonl``. It writes ``p03c-results.txt`` and
 ``p03c-results.json``. Nothing is refitted under ``--final``.
 
-Rules (plan-a1-rev6.md, sections 2-5):
-- Only measurements from windows whose ``window_close`` status is ``pass`` enter anything. A cell
-  is a queue cell at one thread count; its value is the median of its measurements (CPU seconds,
-  and wall for threads). A run with a ``stop`` event or without ``finish`` is not fitted, except
+Rules (plan-a1-rev6.md, sections 2-5, as amended by rev 7.0):
+- Only measurements from retained windows enter anything: status ``pass``, no ``state_exclude``,
+  estimable and inside the band at the final state fit. A cell is a queue cell at one thread
+  count; its value is the median of its adjusted measurements (CPU seconds, and wall for
+  threads). A run with a ``stop`` event or without ``finish`` is not fitted, except
   under ``--smoke``, whose frozen file ``--final`` refuses.
 - Every coefficient is ``exp(theta)``, theta in [-40, 5]; exponents have their stated bounds.
   Least squares on log seconds, one observation per cell, equal weights.
@@ -55,8 +67,9 @@ ROOT = PROBES.parents[2]
 sys.path.insert(0, str(PROBES))
 
 import p02c_calibrate as harness
+import p02c_state as SM
 
-PLAN = "plan-a1-rev6.md rev 6.3"
+PLAN = "plan-a1-rev7.md rev 7.0"
 STARTS = "x138-p03c-starts"
 N_STARTS = 20
 DECADES = 6.91
@@ -326,22 +339,138 @@ def parse_design(key: str) -> dict:
             "nominal_pi": None if pi == "-" else float(pi)}
 
 
-def cells_of(records: list[dict], passing: set[int]) -> list[dict]:
+def cells_of(records: list[dict], retained: set[int], table: dict | None = None,
+             dropped: frozenset[str] = frozenset()) -> list[dict]:
+    """Cells of the retained windows' records. With ``table`` ({window: {member: S}}) CPU and
+    wall are divided by ``S``; ``cpu_raw`` and ``wall_raw`` are the unadjusted medians. Filler
+    fits and dropped cells enter no cell. A retained record whose window has no table entry is
+    refused."""
     groups: dict[tuple, list[dict]] = defaultdict(list)
     for r in records:
-        if r["window"] in passing:
+        if r["window"] in retained and not r.get("filler") and r["cell"] not in dropped:
             groups[(r["cell"], r["threads"])].append(r)
     out = []
     for (cell, k), rs in sorted(groups.items()):
         r0 = rs[0]
         cls = r0["task"] == "classification"
+        if table is not None:
+            missing = [r["window"] for r in rs if str(r["window"]) not in table]
+            if missing:
+                raise SystemExit(f"retained window(s) {sorted(set(missing))} have no state entry")
+            s = [table[str(r["window"])][r["member"]] for r in rs]
+        else:
+            s = [1.0] * len(rs)
         out.append({"cell": cell, "k": k, "kind": r0["kind"], "task": r0["task"],
                     "member": r0["member"], "design": r0["design"], **parse_design(r0["design"]),
                     "rows": int(r0["rows"]), "counts": tuple(int(c) for c in r0["counts"]),
                     "prev": statistics.median(r["observed_prev"] for r in rs) if cls else 0.5,
-                    "cpu": statistics.median(r["cpu_s"] for r in rs),
-                    "wall": statistics.median(r["wall_s"] for r in rs), "m": len(rs),
+                    "cpu": statistics.median(r["cpu_s"] / f for r, f in zip(rs, s)),
+                    "wall": statistics.median(r["wall_s"] / f for r, f in zip(rs, s)),
+                    "cpu_raw": statistics.median(r["cpu_s"] for r in rs),
+                    "wall_raw": statistics.median(r["wall_s"] for r in rs),
+                    "adjusted": [r["cpu_s"] / f for r, f in zip(rs, s)], "m": len(rs),
                     "records": rs})
+    return out
+
+
+# ------------------------------------------------------------------------------------------
+# Rev 7.0: the state table and its checks (p02c_state.py; grid and ledger only)
+# ------------------------------------------------------------------------------------------
+
+
+def state_config(progress: list[dict], queue: dict) -> dict:
+    """The run's state configuration from its launch line; a pre-7.0 ledger (attempts 1-3,
+    ``--state-only`` only) takes the rev 7.0 defaults for its mode."""
+    launch = next((e for e in progress if e.get("ev") == "launch"), {})
+    if "config" in launch:
+        return launch["config"]
+    base = SM.STATE_DRY if queue["mode"] == "dry" else SM.STATE_REAL
+    return {**base, **queue["config"]}
+
+
+def state_table(records: list[dict], progress: list[dict], cfg: dict,
+                discarded_as_pass: bool = False) -> dict:
+    """Rev 7.0 section 3.4-3.5: the final state fit on all pass windows; candidates are pass
+    windows without ``state_exclude``; retained are the estimable candidates inside the band,
+    with ``S`` re-anchored on their median."""
+    status = SM.window_status(progress)
+    ok = ("pass", "discarded") if discarded_as_pass else ("pass",)
+    passing = {w for w, s in status.items() if s in ok}
+    pre = sorted({w for e in progress if e.get("ev") == "state_exclude" for w in e["windows"]})
+    cand = sorted(passing - set(pre))
+    st = SM.fit_state(records, passing, cfg)
+    retained = [w for w in cand if w in st["table"] and SM.in_band(st["table"][w], cfg)]
+    st = SM.reanchor(st, retained)
+    excluded = {**{str(w): "state_exclude" for w in pre},
+                **{str(w): ("band" if w in st["table"] else "not estimable")
+                   for w in cand if w not in retained}}
+    return {"state": st, "passing": sorted(passing), "candidates": cand, "retained": retained,
+            "disconnected": [w for w in cand if w in st["disconnected"]],
+            "excluded": excluded,
+            "table": {str(w): st["table"][w] for w in retained},
+            "table_sha256": SM.table_sha256({w: st["table"][w] for w in retained})}
+
+
+def spell_share(records: list[dict], retained: list[int], table: dict) -> dict:
+    """Per retained window, the share of single-thread grid fits more than 1.15x above their
+    cell's adjusted value (reported, gates nothing)."""
+    rs = [r for r in records if r["window"] in retained and r["threads"] == 1
+          and not r.get("filler")]
+    adj = defaultdict(list)
+    for r in rs:
+        adj[r["cell"]].append(r["cpu_s"] / table[str(r["window"])][r["member"]])
+    med = {c: statistics.median(v) for c, v in adj.items()}
+    hit, n = defaultdict(int), defaultdict(int)
+    for r in rs:
+        if len(adj[r["cell"]]) < 2:
+            continue
+        n[r["window"]] += 1
+        hit[r["window"]] += r["cpu_s"] / table[str(r["window"])][r["member"]] > 1.15 * med[
+            r["cell"]]
+    return {str(w): round(hit[w] / n[w], 4) for w in sorted(n)}
+
+
+def level_a(sentinels: list[dict]) -> dict:
+    """``a(m)``: the median over window boundary sets of reading over the burn-in reference."""
+    ref = next((r["reference"] for r in sentinels if r.get("type") == "reference"), None)
+    if ref is None:
+        return {}
+    sets = [r for r in sentinels if r.get("type") == "set" and r.get("phase") == "window"]
+    return {m: statistics.median(r["readings"][m] / ref[m] for r in sets) if sets else None
+            for m in SM.MEMBERS}
+
+
+def state_report(ts: dict, validity: dict | None) -> list[str]:
+    st = ts["state"]
+    out = [(f"state: pass windows {len(ts['passing'])}, candidates {len(ts['candidates'])}, "
+            f"retained {len(ts['retained'])}, excluded {ts['excluded'] or 'none'}, "
+            f"disconnected {ts['disconnected'] or 'none'}; repeat records {st['records']}; "
+            f"table sha256 {ts['table_sha256']}")]
+    for w in sorted(st["table"]):
+        row = st["table"][w]
+        tag = "retained" if w in ts["retained"] else ts["excluded"].get(str(w), "")
+        out.append(f"  window {w}: " + ", ".join(
+            f"{m[:6]} {row[m]:.3f} ({st['source'][w][m][0]}, n {st['n'][w][m]})"
+            for m in SM.MEMBERS) + f"; median {statistics.median(row.values()):.3f} {tag}")
+    if validity:
+        for d in validity["v1"]["directions"]:
+            out.append(f"  V1 direction {d['direction']}: {d['strata']} strata, rms "
+                       f"{d['rms']}, max |median| {d['max_abs']}")
+        out.append(f"  V1 {'PASS' if validity['v1']['pass'] else 'FAIL'}; inverted-table "
+                   f"mutation {'fails' if validity['mutation_v1_inverted']['failed'] else 'PASSES'}"
+                   f" (rms {[d['rms'] for d in validity['mutation_v1_inverted']['detail']['directions']]})")
+        for g in validity["slope"]["groups"]:
+            out.append(f"  slope {g['member']} class {g['class']}: n {g['n']}, b {g['slope']:.3f}, "
+                       f"reach {g['reach']:.3f}, stat {g['stat']:.4f}"
+                       + (" tested" if g["tested"] else " reported") + (" FAIL" if g["fail"]
+                                                                       else ""))
+        out.append(f"  slope check {'PASS' if validity['slope']['pass'] else 'FAIL'} "
+                   f"({validity['slope']['tested_groups']} groups tested); unadjusted-class "
+                   "mutations: " + (", ".join(
+                       f"class {c} {'fails' if v['failed'] else 'passes'}"
+                       for c, v in validity["mutation_slope_unadjusted"].items()) or "none"))
+        if validity["slope_power_note"]:
+            out.append(f"  {validity['slope_power_note']}")
     return out
 
 
@@ -1336,17 +1465,44 @@ def cmd_fit(args) -> None:
         raise SystemExit(f"the run did not finish (stop events {state['stop_reasons']}, finish "
                          f"{state['finished']}): a stopped attempt is not fitted (3.4). Use "
                          "--smoke for a smoke fit, which --final refuses.")
-    passing = set(state["passing"])
-    log.append(f"{PLAN}; records {rec_dir}; windows {len(state['windows'])}, passing "
-               f"{len(passing)}; finished {state['finished']}, stopped {state['stopped']}"
-               + ("; SMOKE" if args.smoke else ""))
-    grid_path = rec_dir / "grid.jsonl"
-    records = read_jsonl(grid_path)
-    cells = cells_of(records, passing)
-    log.append(f"grid: {len(records)} records, {sum(r['window'] in passing for r in records)} "
-               f"from passing windows, {len(cells)} cells")
     queue_path = resolve_queue(args)
     queue = json.loads(queue_path.read_text())
+    grid_path = rec_dir / "grid.jsonl"
+    records = read_jsonl(grid_path)
+    cfg = state_config(progress, queue)
+    ts = state_table(records, progress, cfg)
+    retained = set(ts["retained"])
+    log.append(f"{PLAN}; records {rec_dir}; windows {len(state['windows'])}, pass "
+               f"{len(ts['passing'])}, retained {len(retained)}; finished {state['finished']}, "
+               f"stopped {state['stopped']}" + ("; SMOKE" if args.smoke else ""))
+    final = next((e for e in progress if e.get("ev") == "state_final"), None)
+    if final is None:
+        if not args.smoke:
+            raise SystemExit("the ledger has no state_final event (rev 7.0 3.5)")
+        log.append("no state_final event (unfinished smoke run): table recomputed here only")
+    elif final["retained"] != ts["retained"] or final["table_sha256"] != ts["table_sha256"]:
+        raise SystemExit(f"state table differs from the harness's state_final: retained "
+                         f"{final['retained']} vs {ts['retained']}, sha256 "
+                         f"{final['table_sha256']} vs {ts['table_sha256']}")
+    if ts["disconnected"] and not args.smoke:
+        raise SystemExit(f"candidate windows {ts['disconnected']} are disconnected")
+    validity = SM.validity(records, set(ts["passing"]), cfg, ts["state"]["table"],
+                           ts["retained"])
+    log.extend(state_report(ts, validity))
+    valid = validity["v1"]["pass"] and validity["slope"]["pass"]
+    if not valid:
+        msg = (f"state model checks fail (V1 {validity['v1']['pass']}, slope "
+               f"{validity['slope']['pass']}): nothing is frozen and the sealed file stays "
+               "closed (rev 7.0 3.6)")
+        if not args.smoke:
+            raise SystemExit(msg)
+        log.append("SMOKE: " + msg)
+    dropped = frozenset(c for e in progress if e.get("ev") == "drop" for c in e["cells"])
+    cells = cells_of(records, retained, ts["table"], dropped)
+    log.append(f"grid: {len(records)} records ({sum(bool(r.get('filler')) for r in records)} "
+               f"filler), {sum(r['window'] in retained and not r.get('filler') for r in records)}"
+               f" measurement fits from retained windows, {len(cells)} cells (adjusted by S); "
+               f"dropped cells {sorted(dropped) or 'none'}")
     ns_tmle = tmle_namespace(args.tmle, log)
 
     pairs: dict[str, dict] = {}
@@ -1430,7 +1586,7 @@ def cmd_fit(args) -> None:
     hull_queue = dict(queue)
     if not Path(hull_queue["designs_dir"]).is_absolute():
         hull_queue["designs_dir"] = str(ROOT / hull_queue["designs_dir"])
-    so, eo = harness.hull_lists(hull_queue, set(state["trimmed"]))
+    so, eo = harness.hull_lists(hull_queue, set(state["trimmed"]) | set(dropped))
     hull = {f"{m}|{t}": {"sealed_outside": so[(t, m)], "engine_outside": eo[(t, m)]}
             for t, m in harness.PAIRS}
     for k, v in hull.items():
@@ -1444,7 +1600,17 @@ def cmd_fit(args) -> None:
                     "progress_sha256": sha256_file(rec_dir / "progress.jsonl"),
                     "queue_sha256": sha256_file(queue_path),
                     "sealed_sha256": sha_file.read_text() if sha_file.exists() else None},
-        "passing_windows": sorted(passing), "trimmed": state["trimmed"],
+        "retained_windows": ts["retained"], "trimmed": state["trimmed"],
+        "dropped": sorted(dropped),
+        "state": {"table": ts["table"], "table_sha256": ts["table_sha256"],
+                  "pass_windows": ts["passing"], "excluded": ts["excluded"],
+                  "anchor": ts["state"]["anchor"],
+                  "reanchor_log_shift": ts["state"].get("reanchor_log_shift"),
+                  "source": {str(w): ts["state"]["source"][w] for w in ts["retained"]},
+                  "config": cfg, "validity": validity, "valid": valid,
+                  "spell_share": spell_share(records, ts["retained"], ts["table"]),
+                  "a_m": level_a(read_jsonl(rec_dir / "sentinels.jsonl"))
+                  if (rec_dir / "sentinels.jsonl").exists() else {}},
         "pairs": json.loads(json.dumps(pairs, default=_json_default)),
         "witnesses": witnesses, "hull": hull, "costs": literals,
     }
@@ -1492,11 +1658,26 @@ def cmd_final(args) -> None:
     sealed_path = rec_dir / "sealed.jsonl"
     if sha256_file(sealed_path) != sha_text.split()[0]:
         raise SystemExit("sealed.jsonl does not match sealed.sha256")
-    passing = set(frozen["passing_windows"])
-    cells = cells_of(read_jsonl(sealed_path), passing)
+    if not frozen["state"]["valid"]:
+        raise SystemExit("the frozen state table failed V1 or the slope check")
+    retained, table = set(frozen["retained_windows"]), frozen["state"]["table"]
+    if SM.table_sha256({int(w): v for w, v in table.items()}) != frozen["state"]["table_sha256"]:
+        raise SystemExit("the frozen state table does not match its sha256")
+    cells = cells_of(read_jsonl(sealed_path), retained, table)
+    short = [c["cell"] for c in cells if c["m"] < 2]
+    if short:
+        raise SystemExit(f"sealed cells with fewer than 2 retained measurements: {short}")
     models = {k: eval(v, dict(REFERENCE)) for k, v in frozen["costs"].items()}
     log = [(f"{PLAN} --final; frozen sha256 {frozen['sha256']}; sealed sha256 "
-            f"{sha_text.split()[0]}; {len(cells)} sealed cells from passing windows")]
+            f"{sha_text.split()[0]}; {len(cells)} sealed cells from retained windows "
+            f"{sorted(retained)}; state table {frozen['state']['table_sha256']}; gate: adjusted "
+            "and raw medians must both fall inside 1.5x (R10-m6)")]
+    for c in cells:
+        log.append(f"  sealed cell {c['cell']} k {c['k']} ({c['design']}): windows "
+                   f"{[r['window'] for r in c['records']]}, raw cpu "
+                   f"{[round(r['cpu_s'], 4) for r in c['records']]}, adjusted "
+                   f"{[round(x, 4) for x in c['adjusted']]}; median adjusted {c['cpu']:.4f}, "
+                   f"raw {c['cpu_raw']:.4f}")
     results: dict = {"pairs": {}, "witnesses": {}, "threads": {}}
     gate_q: dict[tuple[str, str], float] = {}  # (pair, design) -> model / measured
 
@@ -1520,7 +1701,8 @@ def cmd_final(args) -> None:
                 continue
             shape, n, pi = c["counts"], c["rows"], c["prev"]
             row = {"design": c["design"], "kind": c["kind"], "rows": n, "counts": shape,
-                   "prev": pi, "measured": c["cpu"], "m": c["m"]}
+                   "prev": pi, "measured": c["cpu"], "measured_raw": c["cpu_raw"],
+                   "m": c["m"]}
             if model is None:
                 row["status"] = "pair unpriced"
             elif n > CALIBRATED_ROWS:
@@ -1547,9 +1729,10 @@ def cmd_final(args) -> None:
                     row["lc1_ratio"] = ref / c["cpu"]
             else:
                 pred = model.seconds(n, shape, 1, pi)[0]
-                q = pred / c["cpu"]
-                row.update({"status": "gate", "predicted": pred, "ratio": q, "pass": band(q)})
-                gate_q[(key, c["design"])] = q
+                q, q_raw = pred / c["cpu"], pred / c["cpu_raw"]
+                row.update({"status": "gate", "predicted": pred, "ratio": q,
+                            "ratio_raw": q_raw, "pass": band(q) and band(q_raw)})
+                gate_q[(key, c["design"])] = (q, q_raw)
             rows.append(row)
         gated = [r for r in rows if r["status"] == "gate"]
         fails = [r for r in gated if not r["pass"]]
@@ -1566,8 +1749,8 @@ def cmd_final(args) -> None:
                       else ""))
         for r in rows:
             desc = r["status"] if r["status"] != "gate" else (
-                f"predicted {r['predicted']:.3f}s ratio {r['ratio']:.3f} "
-                f"{'PASS' if r['pass'] else 'FAIL'}")
+                f"predicted {r['predicted']:.3f}s ratio {r['ratio']:.3f} (raw "
+                f"{r['ratio_raw']:.3f}) {'PASS' if r['pass'] else 'FAIL'}")
             log.append(f"  {r['kind']} {r['design']}: measured {r['measured']:.3f}s; {desc}")
 
         # sealed thread checks
@@ -1583,9 +1766,12 @@ def cmd_final(args) -> None:
                     tres[k].append({"design": c["design"], "status": "no model at k"})
                     continue
                 qc, qw = cpu / c["cpu"], wall / c["wall"]
+                rc, rw = cpu / c["cpu_raw"], wall / c["wall_raw"]
+                both = band(qc) and band(rc)
                 tres[k].append({"design": c["design"], "cpu_ratio": qc, "wall_ratio": qw,
-                                "pass": band(qc) and band(qw), "cpu_pass": band(qc)})
-                gate_q[(key, c["design"], k)] = qc
+                                "cpu_ratio_raw": rc, "wall_ratio_raw": rw,
+                                "pass": both and band(qw) and band(rw), "cpu_pass": both})
+                gate_q[(key, c["design"], k)] = (qc, rc)
             for k, lst in sorted(tres.items()):
                 ok = all(x.get("pass") for x in lst)
                 results["threads"][f"{key}|k{k}"] = {"pass": ok, "checks": lst}
@@ -1622,12 +1808,15 @@ def cmd_final(args) -> None:
             if q is None:
                 detail.append({"design": x["design"], "status": "not measured or not gated"})
                 continue
-            model_pass = band(q)
-            mq = x["r"] * q
-            outside = mq >= TOL or mq <= 1 / TOL
+            # R10-m6: the model passes on both the adjusted and the raw median; the mutant
+            # fails the gate when either of its ratios leaves the band.
+            model_pass = band(q[0]) and band(q[1])
+            mq = (x["r"] * q[0], x["r"] * q[1])
+            outside = not (band(mq[0]) and band(mq[1]))
             passed_any |= model_pass
             fail_req |= model_pass and outside
-            detail.append({"design": x["design"], "model_ratio": q, "mutant_ratio": mq,
+            detail.append({"design": x["design"], "model_ratio": q[0], "model_ratio_raw": q[1],
+                           "mutant_ratio": mq[0], "mutant_ratio_raw": mq[1],
                            "model_pass": model_pass, "mutant_outside": outside})
         outcome = ("fails as required" if fail_req else
                    "uninformative (claim withdrawn)" if not passed_any else
@@ -1642,6 +1831,29 @@ def cmd_final(args) -> None:
     print(text)
 
 
+def cmd_state_only(args) -> None:
+    """The state model and its checks on a run's grid and ledger; never the sealed file, and
+    no frozen file. ``--discarded-as-pass`` counts set-rule discards as pass windows, for
+    ledgers written before rev 7.0 (attempt 3 discarded windows rev 7.0 would keep)."""
+    rec_dir = Path(args.records)
+    progress = read_jsonl(rec_dir / "progress.jsonl")
+    queue = json.loads(resolve_queue(args).read_text())
+    records = read_jsonl(rec_dir / "grid.jsonl")
+    cfg = state_config(progress, queue)
+    ts = state_table(records, progress, cfg, discarded_as_pass=args.discarded_as_pass)
+    validity = (SM.validity(records, set(ts["passing"]), cfg, ts["state"]["table"],
+                            ts["retained"]) if ts["retained"] else None)
+    lines = [f"{PLAN} --state-only; records {rec_dir}; {len(records)} grid records"
+             + ("; discarded windows counted as pass" if args.discarded_as_pass else ""),
+             *state_report(ts, validity)]
+    if ts["retained"]:
+        lines.append(f"  spell share (> 1.15x, single-thread grid): "
+                     f"{spell_share(records, ts['retained'], ts['table'])}")
+    if (rec_dir / "sentinels.jsonl").exists():
+        lines.append(f"  a(m): {level_a(read_jsonl(rec_dir / 'sentinels.jsonl'))}")
+    print("\n".join(lines))
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--records", required=True, help="p02c records directory")
@@ -1652,8 +1864,14 @@ def main() -> None:
     ap.add_argument("--smoke", action="store_true",
                     help="fit records of an unfinished run; the frozen file is marked smoke")
     ap.add_argument("--final", action="store_true", help="gate on sealed.jsonl, once")
+    ap.add_argument("--state-only", action="store_true",
+                    help="state table, V1 and the slope check only; reads no sealed file")
+    ap.add_argument("--discarded-as-pass", action="store_true",
+                    help="with --state-only: count set-rule discards as pass windows")
     args = ap.parse_args()
-    if args.final:
+    if args.state_only:
+        cmd_state_only(args)
+    elif args.final:
         cmd_final(args)
     else:
         cmd_fit(args)
