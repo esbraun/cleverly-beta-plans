@@ -45,3 +45,9 @@ parent private MB: 3140
 worker plan: granted 16, worker cap none, per-worker 2041 MB, factor 1.25, share 0.84999999999999998, available 19446 MB, workers 6, binding memory
 retry loop: 2400 groups, workers 6, chunk 50
 pass: 2400 pending, 0 killed, MemAvailable 19446 MB, workers 6, chunk 50
+[1] 6
+drtmle 1.1.2
+commit 538a3a264c1ca984b6d88978ca7f96165f43152c
+R R version 4.5.2 (2025-10-31)
+C:\Users\erics\x151-regen\x151-regen-drtmle-r4\src\cleverly\estimators\tmle.py:7938: ConvergenceWarning: the doubly-robust alternation of the 'mean' targeting step ran out of its 100 rounds without meeting its tolerance. The closing scores can still look solved while the state has not settled, so the standard errors may not describe this estimate. Inspect res.fluctuations['mean'].reduction.trace.
+  submodel, fluctuation, targeting_submodel = self._solve_reduction(
