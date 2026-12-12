@@ -15,7 +15,10 @@
 - tmle `claude/x138-cost` d59c86c8 (PR #1098, CI green): also carries the X169-F1 serial-work
   hooks (`SerialWork`, `PlannedFits.serial_work`, `_cost_serial_work`). COSTS still the p03
   placeholder.
-- Decisions: Eric chose "Re-plan the cost formulas" (card, 12-11 14:30Z). No open decisions.
+- Decisions: Eric chose "Re-plan the cost formulas" (card, 12-11 14:30Z). OPEN card (12-12
+  ~07:20Z, thread "Finish X138 part A"): "Choose how to finish the cost calibration after three
+  stopped runs": redesign the timing (rev 7, recommended) / run on the laptop / ship with
+  members not priced. Attempt 4 starts only if Eric picks the redesign.
 - Rev 6.3 (`plan-a1-rev6.md`, section 7): p02c attempt 1 (runner on `claude/x138-calibrate-c`,
   archive in plans #1589, NOT merged, kept as the record) stopped at ~6.3 h on the 25% discard
   rule (6 of 8 windows). Diagnosis: closing sentinel sets read the state of the worker that ran
@@ -39,8 +42,20 @@
   (26c5603b: form classes, NotPriced/UNPRICED, total suppressed when boosting unpriced,
   test_cost_forms.py; targeted tests pass). COSTS empty until p03c. CI runs of that push
   cancelled on purpose.
-- Next step: after attempt 2, p03c fit + --final, fill COSTS/UNPRICED/docstring, Opus
-  implementation review of 26c5603b + COSTS commit, docs_impact waivers in the PR body,
+- Attempt 3 ("Run X138 cost calibration E") stopped at ~5.4 h: 3 of 9 windows discarded by
+  short spells the 40 s sentinel sets caught but the grid did not (archive plans #1596, NOT
+  merged, record; sealed sha256 bb332b70...). Fable 5.2 (allowed: 2+ failed approaches) drafted
+  rev 7 (`plan-a1-rev7-draft.md`): a window's state is estimated from the grid's repeat cells
+  and every measurement is divided by it; sets no longer discard. Review 10: majors resolved in
+  rev 7.0 (bfc93a31, ce675292, e36911f4, brief 88cdeafd). Review 11 (cbea294d): slope check
+  could not gate (regression dilution). Rev 7.1 (5794a066): slope check reported only, V1 +
+  raw-also rule gate; section 7 hours corrected (stops at the projection at >= 1.20x pace);
+  20 h inside the top-up cuts it and finalizes. Dry smokes T/T2 pass.
+- Attempt 4 (if Eric picks the redesign): brief `rows/X138/brief-calibrate-f.md`, results
+  branch `claude/x138-calibrate-f`, ~13-18.5 h; then p03c with `--records
+  rows/X138/probes/p02c-attempt-4`.
+- Next step: Eric's card; then attempt 4, p03c fit + --final, fill COSTS/UNPRICED/docstring,
+  Opus implementation review of 26c5603b + COSTS commit, docs_impact waivers in the PR body,
   re-execute learner-choice notebook, witnesses p04/p06/p08, results plans PR, merge #1098.
 
 ## Log
@@ -61,3 +76,4 @@ One dated entry per step, newest last.
 - 2026-12-11: Eric picked the re-plan; p02c attempt 1 stopped (discards); rev 6.3 fix (c34efa06), review 8 ready (d0d8ec5d); attempt 2 requested.
 - 2026-12-11 22:00Z: p03c_fit.py (bc073cc8, 10569a04); library forms on #1098 (26c5603b); attempt 2 running.
 - 2026-12-12: attempt 2 stopped on a VM reboot; rev 6.4 (reboot-tolerant), review 9; attempt 3 requested.
+- 2026-12-12: attempt 3 stopped (spells); Fable rev 7 draft, reviews 10 and 11, rev 7.1 (5794a066); card to Eric on how to finish.
