@@ -238,7 +238,7 @@ instead of discarding on two set readings. The model, the band test and the chec
     `drop`, `hull_after_drop`; fit lines gain `filler`. The rev 6.4 lines are unchanged, so the
     discard count and the projection read them as before. The launch line records
     `harness: plan-a1-rev7.md rev 7.0` and the rev 7 configuration. `queue.json` keeps its
-    `plan` field (rev 6.3); it is not regenerated.
+    `plan` field (`plan-a1-rev6.md rev 6.2`); it is not regenerated.
 12. **Seed streams.** New: `x138-p02c-filler` (filler draws). Dry-run only:
     `x138-p02c-smoke-noise` (injected per-fit noise; a real queue refuses `--inject`). The top-up
     uses the existing `x138-p02c-requeue` with new parts ("topup", 1). Every rev 6.4 stream and
