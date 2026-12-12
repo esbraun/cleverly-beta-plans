@@ -11,7 +11,8 @@ Usage (from the plans repository root):
 Rev 7.0 (plan-a1-rev7.md sections 2 and 4): the state table of ``p02c_state.py`` is fitted on
 ``grid.jsonl`` and the ledger; it must reproduce the harness's ``state_final`` line (retained
 windows and table hash). V1 and the slope check, with their mutation controls, run on grid
-records before the freeze, and a failure refuses the freeze. Every retained measurement (grid,
+records before the freeze; a V1 failure refuses the freeze. Rev 7.1 (review 11): the slope
+check is reported only and gates nothing. Every retained measurement (grid,
 triples at every k, and under ``--final`` the sealed file) has CPU and wall divided by its
 window's ``S(w, m)``; filler fits and dropped cells enter no cell. ``--final`` gates on adjusted
 sealed medians and on raw ones against the same predictions; a pair is priced only when both
@@ -69,7 +70,7 @@ sys.path.insert(0, str(PROBES))
 import p02c_calibrate as harness
 import p02c_state as SM
 
-PLAN = "plan-a1-rev7.md rev 7.0"
+PLAN = "plan-a1-rev7.md rev 7.1"
 STARTS = "x138-p03c-starts"
 N_STARTS = 20
 DECADES = 6.91
@@ -464,7 +465,7 @@ def state_report(ts: dict, validity: dict | None) -> list[str]:
                        f"reach {g['reach']:.3f}, stat {g['stat']:.4f}"
                        + (" tested" if g["tested"] else " reported") + (" FAIL" if g["fail"]
                                                                        else ""))
-        out.append(f"  slope check {'PASS' if validity['slope']['pass'] else 'FAIL'} "
+        out.append(f"  slope diagnostic (reported, gates nothing) {'PASS' if validity['slope']['pass'] else 'FAIL'} "
                    f"({validity['slope']['tested_groups']} groups tested); unadjusted-class "
                    "mutations: " + (", ".join(
                        f"class {c} {'fails' if v['failed'] else 'passes'}"
@@ -1489,11 +1490,11 @@ def cmd_fit(args) -> None:
     validity = SM.validity(records, set(ts["passing"]), cfg, ts["state"]["table"],
                            ts["retained"])
     log.extend(state_report(ts, validity))
-    valid = validity["v1"]["pass"] and validity["slope"]["pass"]
+    # Rev 7.1 (review 11): V1 alone gates; the slope check is a reported diagnostic.
+    valid = validity["v1"]["pass"]
     if not valid:
-        msg = (f"state model checks fail (V1 {validity['v1']['pass']}, slope "
-               f"{validity['slope']['pass']}): nothing is frozen and the sealed file stays "
-               "closed (rev 7.0 3.6)")
+        msg = (f"state model check V1 fails (slope diagnostic {validity['slope']['pass']}, "
+               "reported only): nothing is frozen and the sealed file stays closed (rev 7.1 3.6)")
         if not args.smoke:
             raise SystemExit(msg)
         log.append("SMOKE: " + msg)
@@ -1659,7 +1660,7 @@ def cmd_final(args) -> None:
     if sha256_file(sealed_path) != sha_text.split()[0]:
         raise SystemExit("sealed.jsonl does not match sealed.sha256")
     if not frozen["state"]["valid"]:
-        raise SystemExit("the frozen state table failed V1 or the slope check")
+        raise SystemExit("the frozen state table failed V1")
     retained, table = set(frozen["retained_windows"]), frozen["state"]["table"]
     if SM.table_sha256({int(w): v for w, v in table.items()}) != frozen["state"]["table_sha256"]:
         raise SystemExit("the frozen state table does not match its sha256")
@@ -1865,7 +1866,7 @@ def main() -> None:
                     help="fit records of an unfinished run; the frozen file is marked smoke")
     ap.add_argument("--final", action="store_true", help="gate on sealed.jsonl, once")
     ap.add_argument("--state-only", action="store_true",
-                    help="state table, V1 and the slope check only; reads no sealed file")
+                    help="state table, V1 and the slope diagnostic only; reads no sealed file")
     ap.add_argument("--discarded-as-pass", action="store_true",
                     help="with --state-only: count set-rule discards as pass windows")
     args = ap.parse_args()

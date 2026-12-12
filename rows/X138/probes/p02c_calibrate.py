@@ -905,7 +905,7 @@ def pid_cpu_s(pid: int) -> float:
     return sum(int(v) for v in fields[11:15]) / os.sysconf("SC_CLK_TCK")
 
 
-HARNESS = "plan-a1-rev7.md rev 7.0"  # the queue may predate it; the launch records both
+HARNESS = "plan-a1-rev7.md rev 7.1"  # the queue may predate it; the launch records both
 
 
 def run_config(queue: dict, inject: dict | None = None) -> dict:
@@ -970,6 +970,9 @@ class Run:
             if os.environ.get(var) and self.queue["mode"] != "dry":
                 raise SystemExit(f"{var} is a dry-queue test hook; unset it")
         self.boot_seq = 0
+        # Rev 7.1 (review 11): inside block 4 the hard stop cuts the top-up and finalizes.
+        self.in_topup = False
+        self.cut = False
         self.f_grid = out / "grid.jsonl"
         self.f_sealed = out / "sealed.jsonl"
         self.f_sent = out / "sentinels.jsonl"
@@ -1110,8 +1113,18 @@ class Run:
                 self.stop(f"{phase} did not settle by its cap ({cap_s / 3600:.2f} h)")
 
     def check_hard(self) -> None:
-        if self.clock() >= self.cfg["hard_h"] * 3600:
-            self.stop(f"run clock reached {self.cfg['hard_h']} h")
+        if self.clock() < self.cfg["hard_h"] * 3600:
+            return
+        if self.in_topup:
+            # Rev 7.1 (review 11): abandon the rest of the top-up and finalize; the excluded
+            # windows stay excluded and the measurement rule decides. The open window still
+            # pads and closes as usual.
+            if not self.cut:
+                self.cut = True
+                self.ledger({"ev": "topup_cut", "clock": self.clock()})
+                print(f"TOPUP CUT at clock {self.clock() / 3600:.2f} h", flush=True)
+            return
+        self.stop(f"run clock reached {self.cfg['hard_h']} h")
 
     # ---- state from the ledger -----------------------------------------------------------
 
@@ -1123,7 +1136,7 @@ class Run:
               "closed": [], "restarts": 0, "block_end": set(), "projection": None,
               "stopped": None, "finished": False, "trimmed": set(), "fits": 0, "boot": None,
               "hw": None, "boot_seq": 0, "topup": None, "v1_block2": None, "state_final": None,
-              "excluded": [], "fillers": 0, "dropped": []}
+              "excluded": [], "fillers": 0, "dropped": [], "topup_cut": False}
         for ev in _jsonl(self.f_prog):
             e = ev["ev"]
             if e == "launch":
@@ -1169,6 +1182,8 @@ class Run:
             elif e == "topup":
                 st["topup"] = ev
                 blocks[4] = [item_of("t:" + i) for i in ev["ids"]]
+            elif e == "topup_cut":
+                st["topup_cut"] = True
             elif e == "state_final":
                 st["state_final"] = ev
             elif e == "drop":
@@ -1177,6 +1192,8 @@ class Run:
                 st["stopped"] = ev["reason"]
             elif e == "finish":
                 st["finished"] = True
+        if st["topup_cut"]:
+            blocks[4] = []  # crash closes after the cut requeue nothing into the top-up
         st["blocks"] = blocks
         return st
 
@@ -1283,6 +1300,18 @@ class Run:
 
     def drive(self, st: dict) -> None:
         cfg = self.cfg
+        if st["topup_cut"]:
+            # Rev 7.1: after a top-up cut only the finalize remains; it needs no settling.
+            self.cut = True
+            if 4 not in st["block_end"]:
+                self.ledger({"ev": "block_end", "block": 4})
+            if st["state_final"] is None:
+                self.finalize()
+            self.ledger({"ev": "finish"})
+            self.write_sha()
+            print("RUN COMPLETE", flush=True)
+            return
+        self.in_topup = st["topup"] is not None and 4 not in st["block_end"]
         if not st["burnin_done"]:
             print("BURN-IN", flush=True)
             self.reference = None
@@ -1333,10 +1362,15 @@ class Run:
                 if b == 2 and st["v1_block2"] is None:
                     self.check_v1()
                 continue
+            if b == 4:
+                self.in_topup = True
             if b == 1 and block1_start is None:
                 block1_start = self.clock()
                 self.sentinel_rec({"type": "block_start", "block": 1})
             while blocks[b]:
+                if self.cut and self.window_start is None:
+                    blocks[b].clear()
+                    break
                 if self.window_start is None:
                     # The set that opens this window ran in a fresh worker (close_window, or
                     # the burn-in or settling worker, which ran only sets); that worker runs
@@ -1353,7 +1387,8 @@ class Run:
                 self.run_fit(it, cur)
                 cur["fits"].append(it)
                 self.check_hard()
-                if self.clock() - self.last_set_end >= cfg["window_s"] or not blocks[b]:
+                if (self.clock() - self.last_set_end >= cfg["window_s"] or not blocks[b]
+                        or self.cut):
                     self.pad(cur)
                     open_pass = self.close_window(cur, blocks, closed)
             self.ledger({"ev": "block_end", "block": b})
@@ -1362,6 +1397,7 @@ class Run:
                 self.project(blocks, block1_start)
             if b == 2:
                 self.check_v1()
+        self.in_topup = False
         if st["state_final"] is None:
             self.finalize()
         self.ledger({"ev": "finish"})
@@ -1648,6 +1684,7 @@ def cmd_status(args) -> None:
         "projection": st["projection"] and st["projection"]["hours"],
         "fillers": st["fillers"], "state_exclude": st["excluded"],
         "topup_fits": None if st["topup"] is None else len(st["topup"]["ids"]),
+        "topup_cut": st["topup_cut"],
         "v1_block2": st["v1_block2"] and st["v1_block2"]["pass"],
         "retained": st["state_final"] and len(st["state_final"]["retained"]),
         "dropped": len(st["dropped"]), "stopped": st["stopped"], "finished": st["finished"]}))

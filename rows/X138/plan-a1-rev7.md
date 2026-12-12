@@ -1,10 +1,12 @@
-# X138 plan A1, revision 7.0: state-adjusted timing
+# X138 plan A1, revision 7.1: state-adjusted timing
 
 Status: for the runner. Revision 7.0 is the draft `plan-a1-rev7-draft.md` with every finding of
-review 10 resolved (table at the end). It changes section 3.1 (windows, discard, requeue, stop
+review 10 resolved; revision 7.1 resolves review 11 (both tables at the end): the slope check
+is reported and gates nothing, section 7's hours are corrected, and the 20 h stop inside the
+top-up cuts the top-up and finalizes (3.6). It changes section 3.1 (windows, discard, requeue, stop
 rules), 3.5 and the header's gate statement of `plan-a1-rev6.md` rev 6.4. Everything else in
 rev 6.4 stands. The harness (`p02c_calibrate.py`, new `p02c_state.py`) and `p03c_fit.py` carry
-rev 7.0. No `sealed.jsonl` was opened: this plan reads only `grid.jsonl`, `sentinels.jsonl` and
+rev 7.1. No `sealed.jsonl` was opened: this plan reads only `grid.jsonl`, `sentinels.jsonl` and
 `progress.jsonl` of attempts 1-3 (`claude/x138-calibrate-c`, `-d`, `-e`) and `queue.json`. The
 scratch scripts were in `/tmp` and are deleted; section 6 gives the method so the numbers can be
 recomputed.
@@ -112,13 +114,17 @@ instead of discarding on two set readings. The model, the band test and the chec
   - **V1.** Over (window, member) strata with 20 or more held-out fits, the medians of the
     held-out residuals have an rms of at most 0.03, and none is outside [1/1.10, 1.10]. Run at
     the end of block 2 on the data then available (3.5) and again at the freeze.
-  - **Slope check (replaces the draft's V2).** For each member and size class (cell median CPU
+  - **Slope check (replaces the draft's V2), a reported diagnostic since rev 7.1.** It gates
+    nothing (review 11): regression dilution from the noisy held-out `log S` biases `b` toward 0,
+    so a correct table failed it in 14 of 20 simulated null runs, and no slope estimator at
+    these sizes can gate at this tolerance. The raw-also rule already stops a wrong slope from
+    passing a pair; at most it misstates the price level by the few per cent review 10 bounded.
+    The frozen file records it as follows. For each member and size class (cell median CPU
     under 1 s, 1-10 s, over 10 s), both directions pooled: the Huber slope `b` of the
     cell-centred held-out raw log CPU on the held-out `log S`. Fail when
     `|b - 1| x max over retained windows |log S(w, m)|` exceeds log 1.03, in a group with 50 or
-    more held-out fits. Smaller groups are reported, not tested. The tolerance scales with what a
-    wrong slope can cost in this run: at a small realized spread the check cannot fail and need
-    not, because a wrong slope then moves no price by more than 3%.
+    more held-out fits; smaller groups are listed only. The outcome is recorded with `b`, the
+    reach and the statistic.
   - **Mutation controls, recorded in the frozen file.** V1 is rerun with the table inverted
     (`1/S`), and the slope check with each tested size class left unadjusted (target slope 0
     instead of 1). Each mutation is recorded with whether it failed. If no slope mutation fails,
@@ -129,7 +135,7 @@ instead of discarding on two set readings. The model, the band test and the chec
   - **Coverage, stated in the frozen file:** V1 and the slope check test light, single-thread
     grid records. Heavy grid cells, sealed fits and k = 2 or 4 fits are adjusted by assumption
     (section 8).
-  - **If V1 or the slope check fails:** no freeze, no `--final`, nothing fitted. The attempt is
+  - **If V1 fails:** no freeze, no `--final`, nothing fitted. The attempt is
     reported as not adjustable. The raw medians are not used as a fallback.
 - **Raw-also rule, mandatory.** `--final` computes each ratio twice with the same frozen
   predictions and no second fit: on adjusted sealed medians and on raw sealed medians (the same
@@ -210,7 +216,11 @@ instead of discarding on two set readings. The model, the band test and the chec
 6. **Top-up.** After block 3 the parent writes `state_exclude` lines for the excluded and
    not-estimable windows and reruns their fits (fillers excluded) as block 4, in an order drawn
    from `x138-p02c-requeue` with parts ("topup", 1), ids `t:<original id>`, under the same window,
-   set and filler protocol. One round.
+   set and filler protocol. One round. **Rev 7.1 (review 11):** if the 20 h run clock is reached
+   inside block 4, the parent writes a `topup_cut` line, pads and closes the open window as
+   usual, drops the rest of block 4 and goes on to the final state; the excluded windows stay
+   excluded and the measurement rule (3.7) decides. A restart after `topup_cut` skips settling
+   and only finalizes. Before block 4 the 20 h stop is unchanged.
 7. **Final state.** The parent fits the state model a last time on all pass windows.
    - The candidates are the pass windows not in `state_exclude`. If they are not one connected
      set through shared cells, the attempt stops. By design they are once block 2 has run.
@@ -235,9 +245,9 @@ instead of discarding on two set readings. The model, the band test and the chec
 10. **Diagnostics only:** per fit, user and system CPU separately and minor page faults (from
     `resource.getrusage` in the worker), to tell kernel memory work from contention.
 11. **Ledger.** New lines: `state_check`, `v1_block2`, `state_exclude`, `topup`, `state_final`,
-    `drop`, `hull_after_drop`; fit lines gain `filler`. The rev 6.4 lines are unchanged, so the
+    `drop`, `hull_after_drop`, `topup_cut` (rev 7.1); fit lines gain `filler`. The rev 6.4 lines are unchanged, so the
     discard count and the projection read them as before. The launch line records
-    `harness: plan-a1-rev7.md rev 7.0` and the rev 7 configuration. `queue.json` keeps its
+    `harness: plan-a1-rev7.md rev 7.1` and the rev 7 configuration. `queue.json` keeps its
     `plan` field (`plan-a1-rev6.md rev 6.2`); it is not regenerated.
 12. **Seed streams.** New: `x138-p02c-filler` (filler draws). Dry-run only:
     `x138-p02c-smoke-noise` (injected per-fit noise; a real queue refuses `--inject`). The top-up
@@ -248,8 +258,8 @@ instead of discarding on two set readings. The model, the band test and the chec
 
 1. `p03c_fit.py fit` requires a finished run with a `state_final` line, recomputes the state
    table on the pass windows, and refuses when the retained windows or the table hash differ,
-   when the candidates are disconnected, or when V1 or the slope check fails. It writes no
-   frozen file then.
+   when the candidates are disconnected, or when V1 fails (the slope check is reported only,
+   rev 7.1). It writes no frozen file then.
 2. `cells_of` takes retained windows (status `pass`, no `state_exclude`), drops the cells in
    `drop` lines, and takes medians of adjusted CPU and wall; it keeps the raw values beside them.
    `n_iter`, prevalence and counts are untouched. The hull check excludes trimmed and dropped
@@ -258,7 +268,7 @@ instead of discarding on two set readings. The model, the band test and the chec
    itself uses k = 1 records only.
 4. `p03c-frozen.json` adds `retained_windows`, `dropped`, and a `state` block: the table and its
    SHA-256, the pass windows, the excluded windows, the per-member anchor and re-anchor shift,
-   the configuration, V1 and the slope check with their strata and groups, both mutation
+   the configuration, V1 and the slope diagnostic with their strata and groups, both mutation
    controls and the power note, the coverage text, the spell share per window, and the level
    `a(m)`: the median over boundary sets of reading over reference, which says where the median
    state sat against the burn-in. `a(m)` is reported and gates nothing. The window-effect
@@ -279,7 +289,8 @@ instead of discarding on two set readings. The model, the band test and the chec
 - The 1.5x tolerance, the six pairs, every range, ladder, v0 and kappa rule, the witnesses' bands
   and `SPREAD = 3.0`.
 - The band numbers 1.10 and 1.20, the 25% stop from 8 windows, the 5% other-CPU rule, the 18 h
-  projection, the trims, the 20 h stop, the restart limits and gaps.
+  projection, the trims, the 20 h stop before the top-up (3.6 cuts the top-up instead), the
+  restart limits and gaps.
 - `queue.json`, `heavy.json`, all seeds, the designs, the sealed set and its handling (hash at
   the end, opened only by `--final`).
 - The burn-in and its reference. They still decide when the machine has settled and whether a
@@ -344,23 +355,26 @@ Held-out repeats (split by cell, both directions):
 | part | hours |
 | --- | --- |
 | burn-in | 1.0 (up to 3) |
-| three blocks, 14.08 h of queue estimate at 0.86-1.20x | 12.1-16.9 |
+| three blocks, 14.08 h of queue estimate at 0.86-1.19x (13.86 h after trims) | 12.1-16.5 |
 | filler, about 130 fits | about 0.03 |
 | top-up, 0-2 windows | 0-1.0 |
 | requeue for other-CPU discards and state fits | under 0.1 |
-| **total** | **13.1-18.9; about 13.5-14.5 at the pace of attempts 2 and 3 (0.86, 0.89)** |
+| **total** | **13.1-18.5 at 0.86-1.19x; about 13.5-14.5 at the pace of attempts 2 and 3 (0.86, 0.89)** |
 
 Each VM reboot adds 1.2-2.5 h. The 18 h projection after block 1 includes a 0.5 h top-up
-reserve; the 20 h stop is unchanged. Block 1's wall time no longer contains reruns, so the
-projection is about 1.5 h lower than under rev 6.4 for the same machine. At attempt 1's pace
-(1.20x) a projection just under 18 h, plus a full 1 h top-up, plus one reboot (1.2-2.5 h),
-crosses the 20 h stop: at that pace the run has almost no room, as rev 6.4 section 6 says.
+reserve. Block 1's wall time no longer contains reruns, so the projection is about 1.5 h lower
+than under rev 6.4 for the same machine. Corrected in rev 7.1 (review 11): trims save only
+0.22 h of estimate, so at attempt 1's pace (1.20x) the projection is 1 + 16.9 + 0.5 - 0.26 =
+18.1 h and the run **stops at the projection**, about 6.6 h in; the break-even pace is about
+1.19x. Below it the clock reaches at most about 18.5 h without a reboot, so 20 h is crossed
+only with a reboot, and then, if it falls in the top-up, the top-up is cut and the run
+finalizes (3.6).
 
 ## 8. Risks
 
 - **A wasted run is found later.** The state stop can first fire early in block 2, at about 6 h,
   where the set rule stopped at 5-6 h. V1 runs at the end of block 2 (about 10 h) so that only
-  the slope check and a second V1 failure remain for after 14 h.
+  a second V1 failure remains for after 14 h.
 - **Estimation noise early in block 2** is guarded by the certainty rule (3.3). A run that is
   truly slow in 25% of its windows on few fits stops later than it would on a sharper estimate.
 - **The anchor is the run, not the burn-in.** A run that drifts steadily by up to 21% end to
@@ -380,8 +394,8 @@ crosses the 20 h stop: at that pace the run has almost no room, as rev 6.4 secti
 - **Thread triples** at k = 2 and 4 are adjusted by a state measured at k = 1. All three k of
   a triple run in one window, so the fitted difference keeps its relation, but a state that
   hits four busy threads harder than one is not modelled.
-- **The slope check may have no power** when the realized spread is small. The frozen file
-  then says so; the cost of a wrong slope is then bounded by the spread itself.
+- **A wrong slope is not gated** (review 11). The raw-also rule keeps it from passing a pair;
+  the slope diagnostic and its power note are in the frozen file.
 - **Cause unknown.** Spells of 1.2-1.75x lasting seconds, clustered in phases, with wall over
   CPU at 1.00-1.01 and other-process CPU at 0.1-0.4%, fit contention from outside the VM
   (a shared core or memory bus). The new per-fit diagnostics may tell.
@@ -398,7 +412,9 @@ run. No real `sealed.jsonl` was opened.
 | A, crash and slow window | crash after 30 fits; window 10 at 1.25x | `RESTART 1` same boot, settled, completed; window 10 retained at S 1.258 and adjusted; 20 filler fits; V1 at block 2 passes; fit: V1 and slope pass, every mutation fails; `--final` prices 4 pairs |
 | B, spells and a slow window | slow sentinel set 3; window 5 at 3.0x, window 8 at 1.25x | set flags on windows 2-3 discard nothing; window 5 excluded, topped up as block 4 (23 fits); 33 filler fits; 11 windows retained; `--final` passes, ratios 0.913-1.108, raw ratios and per-cell measurements printed |
 | M, raw-also rule | sealed boosting records in 3 windows x1.8 with the frozen S x1.8 | boosting regression adjusted 1.108, raw 0.526: fails, ships unpriced |
-| freeze refusal | V1 and slope check forced to fail | `REFUSED: state model checks fail`, no frozen file; `--final` refuses a smoke frozen file |
+| freeze refusal | V1 and slope check forced to fail (rev 7.0; under 7.1 only V1 refuses) | `REFUSED: state model checks fail`, no frozen file; `--final` refuses a smoke frozen file |
+| T, top-up cut (rev 7.1) | case B with `hard_h` 0.0455 | `TOPUP CUT` inside block 4; window 11 padded and closed pass; block 4 ends; final state retains 11; `RUN COMPLETE`; fit and `--final` run |
+| T2, restart after the cut (rev 7.1) | case T's ledger cut at `topup_cut`, relaunched | `RESTART 1` closes window 11 as crash, no settling, finalizes, `RUN COMPLETE`; status `topup_cut: true` |
 | S, slow run | windows 1, 2, 4, 5, 6 at 3.0x | `STOP: 3 of 6 ... excluded with certainty`; `p03c_fit.py` refuses the stopped run |
 | N, noise alone | windows 2, 3, 5, 7 at 1.45x with per-fit noise 0.35; certainty count raised to 200 | window 0 excluded, not counted toward the stop; run completes |
 
@@ -426,7 +442,7 @@ with each tested class unadjusted.
 | repeat fits per (window, member) for a state; pooled fallback | 20; 20 | 2 |
 | pooled repeat fits for a certain exclusion; or beyond the band by | 60; 1 se | 3.3 |
 | V1 stratum size; rms; largest | 20; 0.03; log 1.10 | 2 |
-| slope check group size; tolerance; size classes | 50; log 1.03; 1 s and 10 s | 2 |
+| slope diagnostic group size; tolerance; size classes (reported, gates nothing) | 50; log 1.03; 1 s and 10 s | 2 |
 | filler target per member; filler cell estimate | 20; 2.0 s | 3.4 |
 | top-up reserve in the projection | 0.5 h | 3.8 |
 | retained measurements: light and sealed-file cell; heavy cell | 2; 1 | 3.7 |
@@ -448,3 +464,12 @@ with each tested class unadjusted.
 | 10 budget and late failure | Top-up reserve 0.5 h in the projection (3.8); the 20 h crossing at 1.20x is stated (7); V1 at the end of block 2 (3.5). |
 | 11 restart reference | Kept, with the reason (3.9). |
 | 12 counters | `set_flag` added to the rev 6.4 `window_close` line; requeue and records for other-CPU discards unchanged; the stop counts `discarded`, not `crash` or not-estimable (3.1, 3.3, 3.11). |
+
+## Response to review 11
+
+| finding | resolution |
+| --- | --- |
+| Slope check cannot gate (regression dilution; 14 of 20 null runs fail) | Reported only: `valid` in `p03c_fit.py` is V1 alone, and `--final` checks V1 alone (2, 4.1, 4.4, 8, 11). The check, its groups, mutations and power note stay in the frozen file. V1 and the raw-also rule are unchanged. |
+| Section 7 hours at 1.20x | Corrected: 18.1 h projected, the run stops at the projection about 6.6 h in; break-even about 1.19x; at most about 18.5 h without a reboot (7). |
+| Recommended: hard stop inside the top-up | Done: `topup_cut` cuts block 4 and finalizes; a restart after it only finalizes (3.6; smoke cases T and T2). |
+| Queue label | Fixed before this revision (60c9da08). |

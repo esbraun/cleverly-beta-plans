@@ -1,4 +1,4 @@
-# X138 runner brief: calibration run p02c, attempt 4 (plan A1 rev 7.0)
+# X138 runner brief: calibration run p02c, attempt 4 (plan A1 rev 7.1)
 
 Attempts 1-3 stopped (records on `claude/x138-calibrate-c`, `-d` and `-e`). Attempt 3 stopped
 when two 40 s sentinel sets caught short spells; `plan-a1-rev7.md` section 1 gives the
@@ -24,9 +24,10 @@ section 3 over `rows/X138/plan-a1-rev6.md` section 3. One command, `run`, is one
 and hull checks, a burn-in of sentinel sets (at least 1 h, at most 3 h), then three blocks of fits
 in about 30-minute windows closed by sentinel sets, a single projection after block 1, then
 blocks 2 and 3, a state check at every window close, V1 at the end of block 2, a top-up
-(block 4) for excluded windows, and the final state fit. Planned 13.1-18.9 h of run clock,
+(block 4) for excluded windows, and the final state fit. Planned 13.1-18.5 h of run clock,
 about 13.5-14.5 h at the pace of attempts 2 and 3, plus 1.2-2.5 h for each VM reboot. The run stops itself
-at 20 h of run clock; downtime during a reboot is not counted, so session time can be longer.
+at 20 h of run clock (inside the top-up it prints `TOPUP CUT` instead, skips the rest of the
+top-up and finishes normally); downtime during a reboot is not counted, so session time can be longer.
 Launch within 15 minutes of the session's start. The queue
 (`queue.json`, `heavy.json`) and the engine designs (`p02c-designs/`) are already committed;
 do not regenerate them.
@@ -81,7 +82,8 @@ Use `>>` (append) so a relaunch keeps the earlier log. The log prints `BURN-IN`,
 one line per grid fit, `filler <cell> ...` for filler fits, `sealed fit done (...)` for sealed
 fits (no timing, by design), `WINDOW <i> pass|discarded|crash (..., set flag ...)`,
 `STATE estimable ...` after each window, `BLOCK <b> END`, `PROJECTION <h> h`, possibly
-`TRIM ...`, `V1 at block 2 end: ...`, `TOP-UP: ...`, `FINAL STATE: ...`, after a relaunch
+`TRIM ...`, `V1 at block 2 end: ...`, `TOP-UP: ...`, possibly `TOPUP CUT at clock ...`,
+`FINAL STATE: ...`, after a relaunch
 `RESTART <n>: ... same boot|new boot <k>`, `SETTLING`, `RESUME`, and at the end `RUN COMPLETE`
 or `STOP: <reason>`. A `set flag FAIL` on a window is recorded only and is not a fault.
 
@@ -154,7 +156,7 @@ one. Each ends the attempt, and nothing in it is fitted:
   cells first, which is planned and not a stop);
 - a restart more than 2 h (same boot) or 6 h (new boot) after the ledger's last line, a
   restart with a different `nproc` or CPU model, or a third restart;
-- the run clock reached 20 h.
+- the run clock reached 20 h before the top-up (block 4) began.
 
 After any `STOP:`, save the `status` line for the report, then archive the attempt, which moves
 its records to `rows/X138/probes/p02c-attempt-<i>/` and hashes `sealed.jsonl` without opening it:
@@ -185,7 +187,7 @@ records (p02c attempt 4)". Report to the X138 thread ("Finish X138 part A") once
 - `RUN COMPLETE`, or the `STOP:` line, or the traceback;
 - the `status` line (fits, windows passed, discarded, crash, restarts, projection; after a stop,
   the one saved before `archive`);
-- the `PROJECTION` and any `TRIM` lines, the `V1 at block 2 end`, `TOP-UP` and `FINAL STATE`
+- the `PROJECTION` and any `TRIM` lines, the `V1 at block 2 end`, `TOP-UP`, any `TOPUP CUT` and the `FINAL STATE`
   lines, and the last `STATE` line from the log;
 - the line count of `grid.jsonl`, `sentinels.jsonl` and `progress.jsonl` (`wc -l`, in `$OUT` or
   the attempt folder; never touch `sealed.jsonl` beyond `git add`), and the content of
