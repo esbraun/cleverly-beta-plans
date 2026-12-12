@@ -1,0 +1,9 @@
+                                                      R  coverage      bias        sd   mean_se  se_ratio
+estimand                           est   bounds                                                          
+ate_regimen[always vs never @ t=5] LTMLE default    400    0.9175  0.003195  0.024873  0.022607  0.908874
+                                         unbounded  400    0.9400  0.002720  0.026713  0.026113  0.977554
+ey_regimen[always @ t=5]           LTMLE default    400    0.9525  0.000204  0.010963  0.011401  1.039960
+                                         unbounded  400    0.9525  0.000207  0.011054  0.011500  1.040279
+ey_regimen[never @ t=5]            LTMLE default    400    0.9150 -0.002990  0.022208  0.019526  0.879247
+                                         unbounded  400    0.9400 -0.002513  0.024194  0.023429  0.968355
+followers 742.64 share below 0.01 0.0566925884194741 max weight median 362.3614840790808

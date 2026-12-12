@@ -1,1 +1,0 @@
-{"cell_id": "X161-ate-R0-L0", "route": "point_tmle", "data": {"family": "point", "n": 100000, "p": 100, "outcome": "binary"}, "learner": "L0", "repeats": 3, "route_options": {"estimand": "ate"}, "wall_budget_s": 3600}

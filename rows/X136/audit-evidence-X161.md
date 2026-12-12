@@ -3,8 +3,8 @@
 X161 measured the point learned-rule value (`LearnedRuleValue`, binary treatment and outcome)
 through the study API with the X145 harness on cleverly-tmle `7f92b9e2`, 4 cloud cores, 15 GB.
 Data: the harness point law (100 covariates expand to a 285 MB design at 100k). Figures are warm
-medians of 3 fits at L0. Route, specs and tables: `rows/X161/probes/rule_routes.py`,
-`rows/X161/scale/`. R1 (CatBoost, 4 threads unless noted) cells: `rows/X161/scale/R1-table-a.md`; the rule learners' R1 cells: `rows/X161/scale/R1-table-b.md`.
+medians of 3 fits at L0. Route, specs and tables: X161's `probes/rule_routes.py` and
+`scale/` folder (archived with X161, `archive/INDEX.md`). R1 (CatBoost, 4 threads unless noted) cells: X161's `scale/R1-table-a.md`; the rule learners' R1 cells: X161's `scale/R1-table-b.md` (both archived).
 
 ## Chokepoints in scope
 
