@@ -1,0 +1,118 @@
+run scratch: /root/.cache/cleverly/runs/few-cluster-cross-fitted-ltmle/88a3e62a1460
+regenerating cross-fitted clustered longitudinal TMLE on a t reference at few clusters: 1000 x n=800
+joblib.externals.loky.process_executor._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/externals/loky/process_executor.py", line 490, in _process_worker
+    r = call_item()
+  File "/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/externals/loky/process_executor.py", line 291, in __call__
+    return self.fn(*self.args, **self.kwargs)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/parallel.py", line 607, in __call__
+    return [func(*args, **kwargs) for func, args, kwargs in self.items]
+            ~~~~^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/x151-regen-few_cluster_crossfit_ltmle/tests/studies/evidence/replication.py", line 428, in _work
+    outcome = _fit(plan, task)
+  File "/tmp/claude-0/x151-regen-few_cluster_crossfit_ltmle/tests/studies/evidence/replication.py", line 370, in _fit
+    value = plan.fit_one(task.key, drawn)
+  File "/tmp/claude-0/x151-regen-few_cluster_crossfit_ltmle/tests/studies/evidence/replication.py", line 1044, in __call__
+    value = self.fit_one(key, drawn)
+  File "/tmp/claude-0/x151-regen-few_cluster_crossfit_ltmle/tests/studies/few_cluster_crossfit_properties.py", line 182, in _cell_rows
+    raise AssertionError(f"J = {clusters} reports reference_df {estimate.reference_df}")
+AssertionError: J = 20 reports reference_df 11.404179735923664
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/tmp/claude-0/x151-regen-few_cluster_crossfit_ltmle/tests/canonical/few_cluster_crossfit_ltmle/regenerate.py", line 14, in <module>
+    run(
+    ~~~^
+        few_cluster_crossfit_ltmle,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        few_cluster_crossfit_properties,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        here=Path(__file__).resolve().parent,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/tmp/claude-0/x151-regen-few_cluster_crossfit_ltmle/tests/canonical/declared_run.py", line 231, in run
+    declared(study, properties, here=here, arguments=[*rest, *forwarded], reference=reference)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/x151-regen-few_cluster_crossfit_ltmle/tests/canonical/declared_run.py", line 200, in declared
+    publish_run(
+    ~~~~~~~~~~~^
+        study,
+        ^^^^^^
+    ...<11 lines>...
+        warnings=warnings,
+        ^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/tmp/claude-0/x151-regen-few_cluster_crossfit_ltmle/tests/canonical/declared_run.py", line 123, in publish_run
+    regenerate(study, properties, here=here, reference=reference)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/x151-regen-few_cluster_crossfit_ltmle/tests/canonical/regenerate.py", line 2434, in main
+    _regenerate(
+    ~~~~~~~~~~~^
+        study,
+        ^^^^^^
+    ...<6 lines>...
+        base_record=base,
+        ^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/tmp/claude-0/x151-regen-few_cluster_crossfit_ltmle/tests/canonical/regenerate.py", line 2642, in _regenerate
+    property_summary, property_failure_names = _property_artifacts(
+                                               ~~~~~~~~~~~~~~~~~~~^
+        properties, arguments, here, paths, record
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/tmp/claude-0/x151-regen-few_cluster_crossfit_ltmle/tests/canonical/regenerate.py", line 2172, in _property_artifacts
+    rows = properties.generate_property_rows(n_jobs=arguments.jobs)
+  File "/tmp/claude-0/x151-regen-few_cluster_crossfit_ltmle/tests/studies/few_cluster_crossfit_properties.py", line 240, in generate_property_rows
+    outcomes = fit_properties(
+        keys,
+    ...<5 lines>...
+        draw=_draw,
+    )
+  File "/tmp/claude-0/x151-regen-few_cluster_crossfit_ltmle/tests/studies/evidence/replication.py", line 1471, in fit_properties
+    return _property_loop(
+           ~~~~~~~~~~~~~~^
+        keys,
+        ^^^^^
+    ...<11 lines>...
+        checkpoint=checkpoint,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    ).values
+    ^
+  File "/tmp/claude-0/x151-regen-few_cluster_crossfit_ltmle/tests/studies/evidence/replication.py", line 1599, in _property_loop
+    outcomes = fit_replicates(
+        keys,
+    ...<11 lines>...
+        collector=collector,
+    )
+  File "/tmp/claude-0/x151-regen-few_cluster_crossfit_ltmle/tests/studies/evidence/replication.py", line 621, in fit_replicates
+    done = _run(plan, [task for cell in by_cell.values() for task in cell[:prefix]], n_jobs, keep)
+  File "/tmp/claude-0/x151-regen-few_cluster_crossfit_ltmle/tests/studies/evidence/replication.py", line 530, in _run
+    for task, outcome in _pool(plan, remaining, jobs):
+                         ~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/x151-regen-few_cluster_crossfit_ltmle/tests/studies/evidence/replication.py", line 462, in _pool
+    yield from zip(tasks, outcomes, strict=True)
+  File "/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/parallel.py", line 1704, in _get_outputs
+    yield from self._retrieve()
+  File "/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/parallel.py", line 1806, in _retrieve
+    self._raise_error_fast()
+    ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/parallel.py", line 1885, in _raise_error_fast
+    error_job.get_result(self.timeout)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/parallel.py", line 780, in get_result
+    return self._return_or_raise()
+           ~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/parallel.py", line 795, in _return_or_raise
+    raise self._result
+AssertionError: J = 20 reports reference_df 11.404179735923664
