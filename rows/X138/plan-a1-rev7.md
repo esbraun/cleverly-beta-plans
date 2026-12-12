@@ -1,9 +1,10 @@
-# X138 plan A1, revision 7.1: state-adjusted timing
+# X138 plan A1, revision 7.2: state-adjusted timing, run on the laptop
 
 Status: for the runner. Revision 7.0 is the draft `plan-a1-rev7-draft.md` with every finding of
 review 10 resolved; revision 7.1 resolves review 11 (both tables at the end): the slope check
 is reported and gates nothing, section 7's hours are corrected, and the 20 h stop inside the
-top-up cuts the top-up and finalizes (3.6). It changes section 3.1 (windows, discard, requeue, stop
+top-up cuts the top-up and finalizes (3.6). Revision 7.2 moves attempt 4 to the laptop, as Eric
+chose on 12-12 after three stopped cloud attempts (section 12); the design is unchanged. It changes section 3.1 (windows, discard, requeue, stop
 rules), 3.5 and the header's gate statement of `plan-a1-rev6.md` rev 6.4. Everything else in
 rev 6.4 stands. The harness (`p02c_calibrate.py`, new `p02c_state.py`) and `p03c_fit.py` carry
 rev 7.1. No `sealed.jsonl` was opened: this plan reads only `grid.jsonl`, `sentinels.jsonl` and
@@ -447,6 +448,73 @@ with each tested class unadjusted.
 | top-up reserve in the projection | 0.5 h | 3.8 |
 | retained measurements: light and sealed-file cell; heavy cell | 2; 1 | 3.7 |
 | Huber cut; sweeps; reweight | 1.5; 200; 10 | 2 |
+
+## 12. The laptop run (rev 7.2)
+
+Eric chose on 12-12 to run attempt 4 on the laptop (eudaimonia, the local queue) instead of a
+fourth cloud VM. The design (sections 2-4, 11), the queue, every seed, band, gate and stop rule
+are unchanged. What changes is the machine and how the harness reads it.
+
+**The calibration machine is the laptop.** `machine-eudaimonia.json` (p02b laptop arm) records
+Windows 11, an Intel family 6 model 186 processor (a hybrid part), 10 physical cores and 16
+logical processors. Prices therefore state the laptop's speed. Other machines stay with
+`SPREAD = 3.0`, as before; the `_cost.py` docstring names the laptop as the calibration machine.
+
+**It runs on Windows directly, not under WSL2 or Docker.** The harness read Linux `/proc`, so
+rev 7.2 adds a Windows path (psutil, the Windows processor topology call), chosen over a Linux
+VM for two reasons. A VM's virtual CPUs are scheduled by Windows across performance and
+efficiency cores, which a process inside the VM can neither see nor stop; and inside a VM,
+`/proc/stat` shows only the VM, so the other-CPU rule (5% of one CPU) would miss every Windows
+process. Natively, both are under the harness's control:
+
+- **Pinning.** The parent and every worker are pinned to one logical processor on each of four
+  performance cores (`cpu_plan()`). The performance cores are those of the highest efficiency
+  class; the first one is left to the system, which favours it for interrupts and deferred
+  calls, and the next four are used. This mirrors the 4-vCPU VMs of attempts 1-3: the thread
+  triples (1, 2, 4 threads) fit the four run cores, and efficiency cores never run a fit. A
+  machine with fewer than five performance cores refuses to start.
+- **Other-process CPU** is read over the **watch set**, all logical processors of the four run
+  cores (their hyperthread siblings included, since a sibling's load slows the core), from
+  per-processor busy time (user plus kernel less idle). The worker and the parent are pinned
+  inside it, so the 3.1 subtraction is exact. Load on the other cores is not counted: it does
+  not share the run cores. The 0.05 CPU limit is unchanged.
+- **Restart checks.** The boot id is the boot time to the minute. The hardware record adds the
+  run cores and watch set; a restart whose core plan differs from the launch's stops, like a
+  changed `nproc` or CPU model (3.9).
+- **Diagnostics.** Windows has no `getrusage` or load average: user and system CPU come from
+  psutil, page faults are all faults (Windows does not split minor ones), and `loadavg` is null.
+  None of these feeds a price or a gate.
+- **Files** are written with LF line endings, and `.gitattributes` marks the record folders
+  `-text`, so `sealed.sha256` matches the committed bytes on any checkout.
+
+**Clock resolution.** Windows charges process CPU time in scheduler ticks of about 15.6 ms (the
+p02b laptop records are multiples of 1/64 s). A timed fit lasts at least 0.5 s of wall (rev 6.4
+repeats short fits), so the quantization error of one measurement has an sd of about 6.4 ms per
+busy processor, about 1.3% at 0.5 s and 0.3% at 2 s; it is independent between measurements, so
+it adds to noise and moves no level. `short_fit_s` stays 0.5 s (raising it would change what a
+measurement means relative to attempts 1-3's design). The pre-flight records the clock's step.
+Sentinel fits are single fits of 1 s or more of CPU. V1's 0.03 rms already holds this noise if it
+passes; if it fails, the run stops before unsealing (3.5), so the gate does not weaken.
+
+**Pace.** At one thread, the p02b laptop arm's steady repeat (repeat 1, unpinned, Windows
+scheduling) against the cloud VM's p02b threads records on the same 16 cells gives a median
+laptop/VM ratio of 1.07 (range 0.75-1.74), inside section 7's 0.86-1.19x. The projection rule is
+unchanged: above 18 h after trims the run stops after block 1. Pinning to performance cores can
+only make the pace steadier.
+
+**Pre-flight (`idle`).** Before launch, with nothing else running, `p02c_calibrate.py idle`
+prints the core plan and the clock step and reads other-process CPU over the watch set once a
+minute for 15 minutes. It must pass (every minute at most 0.05 CPU). It is not part of the
+attempt and writes nothing.
+
+**Machine conditions** (brief): mains power, Windows power mode "Best performance", sleep and
+hibernate off, Windows Update paused for the run, nothing else from the local queue running,
+and no interactive use. A Windows reboot is a new boot under 3.9 (6 h gap, longer settling).
+
+**What is not changed.** The thread-check sets, holdouts, sealed list, hull, filler stream,
+windows, bands, V1, the raw-also rule, the projection, the 20 h stop and the top-up cut. The
+Linux path is byte-for-byte the rev 7.1 logic (a dry smoke run on Linux completed after the
+change).
 
 ## Response to review 10
 

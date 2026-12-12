@@ -70,13 +70,16 @@ import json
 import math
 import multiprocessing as mp
 import os
-import resource
 import shutil
 import statistics
 import sys
 import time
 import warnings
 from pathlib import Path
+
+WIN = sys.platform == "win32"
+if not WIN:
+    import resource
 
 PROBES = Path(__file__).resolve().parent
 sys.path.insert(0, str(PROBES))
@@ -756,7 +759,9 @@ def _n_iter(fitted, member: str):
     return None if n_iter is None else np.asarray(n_iter).tolist()
 
 
-def worker_main(conn, designs_dir: str | None, short_fit_s: float) -> None:
+def worker_main(conn, designs_dir: str | None, short_fit_s: float,
+                cpus: list[int] | None = None) -> None:
+    pin(cpus)  # rev 7.2: the laptop's worker runs on the run cores only
     from cleverly.learners import thread_limit
     from cleverly.learners._fitting import fit_learner
     from cleverly.learners.library import default_library
@@ -776,15 +781,15 @@ def worker_main(conn, designs_dir: str | None, short_fit_s: float) -> None:
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
             with thread_limit(k):
-                r0 = resource.getrusage(resource.RUSAGE_SELF)
+                r0 = own_usage()
                 c0, w0 = time.process_time_ns(), time.perf_counter_ns()
                 fitted = fit_learner(template, x, y, w, follow_threads=True)
                 c1, w1 = time.process_time_ns(), time.perf_counter_ns()
-                r1 = resource.getrusage(resource.RUSAGE_SELF)
-        if diag is not None:  # rev 7.0 diagnostics: user and system CPU, minor page faults
-            diag["user_s"] += r1.ru_utime - r0.ru_utime
-            diag["sys_s"] += r1.ru_stime - r0.ru_stime
-            diag["minflt"] += r1.ru_minflt - r0.ru_minflt
+                r1 = own_usage()
+        if diag is not None:  # rev 7.0 diagnostics: user and system CPU, page faults
+            diag["user_s"] += r1[0] - r0[0]
+            diag["sys_s"] += r1[1] - r0[1]
+            diag["minflt"] += r1[2] - r0[2]
         return (c1 - c0) / 1e9, (w1 - w0) / 1e9, fitted
 
     def timed(template, x, y, member, k):
@@ -800,7 +805,7 @@ def worker_main(conn, designs_dir: str | None, short_fit_s: float) -> None:
         n = len(cpus)
         return {"cpu_s": sum(cpus) / n, "wall_s": sum(walls) / n,
                 "reps": n, "n_iter": _n_iter(fitted, member),
-                "loadavg": list(os.getloadavg()), "user_s": diag["user_s"] / n,
+                "loadavg": loadavg(), "user_s": diag["user_s"] / n,
                 "sys_s": diag["sys_s"] / n, "minflt": diag["minflt"] / n}
 
     while True:
@@ -865,9 +870,96 @@ def _jsonl(path: Path) -> list[dict]:
     return out
 
 
+# ---- platform layer (rev 7.2) --------------------------------------------------------------
+# Linux reads /proc. Windows (the laptop run, plan-a1-rev7.md section 13) uses psutil and the
+# processor topology: the parent and every worker are pinned to one logical processor on each of
+# four performance cores ("run cores"), and other-process CPU is read over all logical
+# processors of those four cores ("watch set"), so hybrid efficiency cores and the rest of the
+# machine never enter a measurement.
+
+
+def _win_cores() -> list[dict]:
+    """Physical cores from GetLogicalProcessorInformationEx(RelationProcessorCore): each core's
+    efficiency class and logical processors (group 0 only; this laptop has one group)."""
+    import ctypes
+    from ctypes import wintypes
+
+    k32 = ctypes.WinDLL("kernel32", use_last_error=True)
+    size = wintypes.DWORD(0)
+    k32.GetLogicalProcessorInformationEx(0, None, ctypes.byref(size))
+    buf = ctypes.create_string_buffer(size.value)
+    if not k32.GetLogicalProcessorInformationEx(0, buf, ctypes.byref(size)):
+        raise OSError(ctypes.get_last_error(), "GetLogicalProcessorInformationEx")
+    cores, off = [], 0
+    while off < size.value:
+        rel, rsize = ctypes.c_uint32.from_buffer(buf, off).value, \
+            ctypes.c_uint32.from_buffer(buf, off + 4).value
+        if rel == 0:  # PROCESSOR_RELATIONSHIP: Flags, EfficiencyClass, Reserved[20], GroupCount
+            eff = ctypes.c_ubyte.from_buffer(buf, off + 9).value
+            ngroups = ctypes.c_uint16.from_buffer(buf, off + 30).value
+            lps = []
+            for g in range(ngroups):  # GROUP_AFFINITY: KAFFINITY Mask, WORD Group, WORD[3]
+                base = off + 32 + 16 * g
+                mask = ctypes.c_uint64.from_buffer(buf, base).value
+                group = ctypes.c_uint16.from_buffer(buf, base + 8).value
+                if group != 0:
+                    raise OSError("processor groups other than 0 are not supported")
+                lps += [i for i in range(64) if mask >> i & 1]
+            cores.append({"eff": eff, "lps": sorted(lps)})
+        off += rsize
+    return sorted(cores, key=lambda c: c["lps"][0])
+
+
+def cpu_plan() -> dict | None:
+    """Rev 7.2 (Windows only): the run cores and the watch set. Performance cores are those of
+    the highest efficiency class; the first is left to the system (interrupts and deferred
+    calls favour it) and the next four are used, one logical processor each."""
+    if not WIN:
+        return None
+    cores = _win_cores()
+    top = max(c["eff"] for c in cores)
+    perf = [c for c in cores if c["eff"] == top]
+    if len(perf) < 5:
+        raise SystemExit(f"{len(perf)} performance cores; the laptop run needs 5 (one left "
+                         "to the system, four to run on)")
+    use = perf[1:5]
+    return {"run": [c["lps"][0] for c in use], "watch": [lp for c in use for lp in c["lps"]],
+            "perf_cores": len(perf), "all_cores": len(cores)}
+
+
+def pin(cpus: list[int] | None) -> None:
+    if cpus:
+        import psutil
+
+        psutil.Process().cpu_affinity(list(cpus))
+
+
+def own_usage() -> tuple[float, float, float]:
+    """This process's user CPU, system CPU and page faults (minor faults on Linux; all page
+    faults on Windows, which does not split them). Diagnostics only."""
+    if WIN:
+        import psutil
+
+        p = psutil.Process()
+        t = p.cpu_times()
+        return t.user, t.system, float(p.memory_info().num_page_faults)
+    r = resource.getrusage(resource.RUSAGE_SELF)
+    return r.ru_utime, r.ru_stime, float(r.ru_minflt)
+
+
+def loadavg() -> list[float] | None:
+    return list(os.getloadavg()) if hasattr(os, "getloadavg") else None
+
+
 def boot_id() -> str:
     if os.environ.get("P02C_TEST_BOOT_ID"):
         return os.environ["P02C_TEST_BOOT_ID"]
+    if WIN:
+        import psutil
+
+        # Boot time to the minute: psutil derives it from the uptime counter, which jitters
+        # by a second; two boots within one minute cannot both precede a restart gap.
+        return f"win-{round(psutil.boot_time() / 60)}"
     try:
         return Path("/proc/sys/kernel/random/boot_id").read_text().strip()
     except OSError:
@@ -875,20 +967,43 @@ def boot_id() -> str:
 
 
 def hardware() -> dict:
-    """``nproc --all`` and the CPU model string(s) of /proc/cpuinfo (rev 6.4)."""
-    try:
-        models = sorted({line.split(":", 1)[1].strip()
-                         for line in Path("/proc/cpuinfo").read_text().splitlines()
-                         if line.startswith("model name")})
-    except OSError:
-        models = []
+    """``nproc --all`` and the CPU model string(s) of /proc/cpuinfo (rev 6.4); on Windows the
+    registry's processor name and, rev 7.2, the run cores and watch set."""
+    if WIN:
+        import winreg
+
+        try:
+            with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE,
+                                r"HARDWARE\DESCRIPTION\System\CentralProcessor\0") as key:
+                models = [str(winreg.QueryValueEx(key, "ProcessorNameString")[0]).strip()]
+        except OSError:
+            models = []
+    else:
+        try:
+            models = sorted({line.split(":", 1)[1].strip()
+                             for line in Path("/proc/cpuinfo").read_text().splitlines()
+                             if line.startswith("model name")})
+        except OSError:
+            models = []
     model = " | ".join(models) or "unknown"
     if os.environ.get("P02C_TEST_CPU_MODEL"):
         model = os.environ["P02C_TEST_CPU_MODEL"]
-    return {"nproc": os.cpu_count(), "cpu_model": model}
+    hw = {"nproc": os.cpu_count(), "cpu_model": model}
+    plan = cpu_plan()
+    if plan is not None:
+        hw["cpus"] = plan
+    return hw
 
 
-def proc_busy_s() -> float | None:
+def proc_busy_s(watch: list[int] | None = None) -> float | None:
+    """Busy CPU seconds of the machine (Linux) or of the watch set (Windows, rev 7.2)."""
+    if WIN:
+        import psutil
+
+        per = psutil.cpu_times(percpu=True)
+        # On Windows psutil's "system" is kernel time less idle; it already holds interrupt
+        # and DPC time.
+        return sum(per[i].user + per[i].system for i in watch or range(len(per)))
     try:
         f = Path("/proc/stat").read_text().splitlines()[0].split()[1:]
     except OSError:
@@ -898,6 +1013,14 @@ def proc_busy_s() -> float | None:
 
 
 def pid_cpu_s(pid: int) -> float:
+    if WIN:
+        import psutil
+
+        try:
+            t = psutil.Process(pid).cpu_times()
+        except psutil.Error:
+            return 0.0
+        return t.user + t.system
     try:
         fields = Path(f"/proc/{pid}/stat").read_text().rsplit(")", 1)[1].split()
     except OSError:
@@ -905,7 +1028,7 @@ def pid_cpu_s(pid: int) -> float:
     return sum(int(v) for v in fields[11:15]) / os.sysconf("SC_CLK_TCK")
 
 
-HARNESS = "plan-a1-rev7.md rev 7.1"  # the queue may predate it; the launch records both
+HARNESS = "plan-a1-rev7.md rev 7.2"  # the queue may predate it; the launch records both
 
 
 def run_config(queue: dict, inject: dict | None = None) -> dict:
@@ -985,6 +1108,8 @@ class Run:
         self.window_sets = 0
         self.fits_this_session = 0
         self.n_sealed = sum(1 for b in self.queue["blocks"] for it in b if it["file"] == "sealed")
+        # Rev 7.2: on Windows the parent and workers run on the run cores; Linux unpinned.
+        self.cpus = self.watch = None
 
     # ---- clock and files ---------------------------------------------------------------
 
@@ -992,7 +1117,7 @@ class Run:
         return self.clock0 + (time.monotonic() - self.mono0)
 
     def _append(self, path: Path, rec: dict) -> None:
-        with path.open("a") as h:
+        with path.open("a", newline="\n") as h:
             h.write(json.dumps(rec) + "\n")
             h.flush()
             os.fsync(h.fileno())
@@ -1012,7 +1137,7 @@ class Run:
     def write_sha(self) -> None:
         digest = hashlib.sha256(self.f_sealed.read_bytes()).hexdigest() if self.f_sealed.exists() \
             else hashlib.sha256(b"").hexdigest()
-        (self.out / "sealed.sha256").write_text(f"{digest}  sealed.jsonl\n")
+        (self.out / "sealed.sha256").write_text(f"{digest}  sealed.jsonl\n", newline="\n")
 
     # ---- worker ------------------------------------------------------------------------
 
@@ -1030,7 +1155,7 @@ class Run:
         parent, child = ctx.Pipe()
         self.worker = ctx.Process(target=worker_main,
                                   args=(child, self.queue["designs_dir"],
-                                        self.cfg["short_fit_s"]), daemon=True)
+                                        self.cfg["short_fit_s"], self.cpus), daemon=True)
         self.worker.start()
         self.worker_seq += 1
         self.conn = parent
@@ -1220,6 +1345,11 @@ class Run:
                 f = Path(self.queue["designs_dir"]) / f"{name}.npz"
                 if hashlib.sha256(f.read_bytes()).hexdigest() != sha:
                     raise SystemExit(f"engine design {name} differs from queue.json")
+        hw_now = hardware()
+        if "cpus" in hw_now:
+            self.cpus, self.watch = hw_now["cpus"]["run"], hw_now["cpus"]["watch"]
+            pin(self.cpus)
+            print(f"PINNED to logical processors {self.cpus}; watching {self.watch}", flush=True)
         st = self.replay()
         self.sealed_done = sum(1 for ev in _jsonl(self.f_prog)
                                if ev["ev"] == "fit" and self.item_of(ev)["file"] == "sealed")
@@ -1277,6 +1407,9 @@ class Run:
                 self.stop("the launch recorded no hardware (pre-6.4 ledger); start a fresh attempt")
             if hw["nproc"] != st["hw"]["nproc"]:
                 self.stop(f"restart with nproc {hw['nproc']}, launch had {st['hw']['nproc']}")
+            if hw.get("cpus") != st["hw"].get("cpus"):
+                self.stop(f"restart with cores {hw.get('cpus')}, launch had "
+                          f"{st['hw'].get('cpus')}")
             if hw["cpu_model"] != st["hw"]["cpu_model"]:
                 self.stop(f"restart on CPU model {hw['cpu_model']!r}, launch had "
                           f"{st['hw']['cpu_model']!r}")
@@ -1381,8 +1514,8 @@ class Run:
                                  "open_pass": open_pass})
                     cur = {"window": window, "block": b, "fits": [], "open_pass": open_pass}
                     window += 1
-                    self.window_start = (self.clock(), proc_busy_s(), pid_cpu_s(self.worker.pid),
-                                         self._own_cpu())
+                    self.window_start = (self.clock(), proc_busy_s(self.watch),
+                                         pid_cpu_s(self.worker.pid), self._own_cpu())
                 it = blocks[b].pop(0)
                 self.run_fit(it, cur)
                 cur["fits"].append(it)
@@ -1456,7 +1589,7 @@ class Run:
         self.new_worker()
         rec = self.run_set("window")
         wall = self.clock() - t0
-        busy1 = proc_busy_s()
+        busy1 = proc_busy_s(self.watch)
         new_cpu = pid_cpu_s(self.worker.pid)
         other = None
         if busy0 is not None and busy1 is not None and wall > 0:
@@ -1705,7 +1838,7 @@ def cmd_archive(args) -> None:
                  "sealed.sha256"):
         if (out / name).exists():
             shutil.move(str(out / name), dest / name)
-    (dest / "sealed.sha256").write_text(f"{digest}  sealed.jsonl\n")
+    (dest / "sealed.sha256").write_text(f"{digest}  sealed.jsonl\n", newline="\n")
     print(f"archived to {dest}; queue.json and heavy.json stay for the next attempt")
 
 
@@ -1784,6 +1917,39 @@ def cmd_designs(args) -> None:
                                     + "\n")
 
 
+def cmd_idle(args) -> None:
+    """Rev 7.2 pre-flight (plan section 13): with nothing of ours running, read other-process
+    CPU over the watch set once a minute for ``--minutes`` and pass only if every minute is
+    within the run's other-CPU limit. Also prints the core plan and the CPU clock's step."""
+    hw = hardware()
+    print(json.dumps(hw, indent=1), flush=True)
+    watch = hw["cpus"]["watch"] if "cpus" in hw else None
+    if watch:
+        pin(hw["cpus"]["run"])
+    # The smallest nonzero step of the process CPU clock (Windows counts in scheduler ticks).
+    steps, last, t_end = [], time.process_time_ns(), time.perf_counter() + 2.0
+    while time.perf_counter() < t_end and len(steps) < 50:
+        now = time.process_time_ns()
+        if now != last:
+            steps.append(now - last)
+            last = now
+    step_ms = statistics.median(steps) / 1e6 if steps else None
+    print(f"process CPU clock step: {step_ms} ms", flush=True)
+    limit = REAL_CONFIG["other_cpu"]
+    worst = 0.0
+    for minute in range(args.minutes):
+        b0, o0, t0 = proc_busy_s(watch), sum(os.times()[:2]), time.monotonic()
+        time.sleep(60)
+        b1, o1, t1 = proc_busy_s(watch), sum(os.times()[:2]), time.monotonic()
+        other = ((b1 - b0) - (o1 - o0)) / (t1 - t0)
+        worst = max(worst, other)
+        print(f"minute {minute + 1}: other-process CPU {other:.3f} CPUs (limit {limit})",
+              flush=True)
+    verdict = "PASS" if worst <= limit else "FAIL"
+    print(f"IDLE {verdict}: worst minute {worst:.3f} CPUs, limit {limit}", flush=True)
+    sys.exit(0 if verdict == "PASS" else 1)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     sub = parser.add_subparsers(dest="cmd", required=True)
@@ -1799,6 +1965,8 @@ def main() -> None:
     p.add_argument("--out", required=True)
     p.add_argument("--attempt", type=int, help="attempt number of the folder; default the first "
                    "free one (attempt 1's records are on claude/x138-calibrate-c, so pass 2 there)")
+    p = sub.add_parser("idle")
+    p.add_argument("--minutes", type=int, default=15)
     p = sub.add_parser("run")
     p.add_argument("--out", required=True)
     p.add_argument("--inject", help="dry queues only: JSON with crash_after_fits, "
@@ -1808,7 +1976,7 @@ def main() -> None:
     args = parser.parse_args()
     sys.path.insert(0, str(PROBES.parents[2] / "external-review" / "library-audit-2026-12-06"))
     {"designs": cmd_designs, "queue": cmd_queue, "hull": cmd_hull, "run": cmd_run,
-     "status": cmd_status, "archive": cmd_archive}[args.cmd](args)
+     "status": cmd_status, "archive": cmd_archive, "idle": cmd_idle}[args.cmd](args)
 
 
 if __name__ == "__main__":

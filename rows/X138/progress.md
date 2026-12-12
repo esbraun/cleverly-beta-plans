@@ -15,10 +15,17 @@
 - tmle `claude/x138-cost` d59c86c8 (PR #1098, CI green): also carries the X169-F1 serial-work
   hooks (`SerialWork`, `PlannedFits.serial_work`, `_cost_serial_work`). COSTS still the p03
   placeholder.
-- Decisions: Eric chose "Re-plan the cost formulas" (card, 12-11 14:30Z). OPEN card (12-12
-  ~07:20Z, thread "Finish X138 part A"): "Choose how to finish the cost calibration after three
-  stopped runs": redesign the timing (rev 7, recommended) / run on the laptop / ship with
-  members not priced. Attempt 4 starts only if Eric picks the redesign.
+- Decisions: Eric chose "Re-plan the cost formulas" (card, 12-11 14:30Z). Eric chose "Run it
+  on the laptop" (card cmsg_01SGEzGjUnRawkmyRzYxJfL95BBBYQedfkWU6rCaTmpq7Q, 12-12 16:49Z):
+  the reviewed rev 7.1 design runs on eudaimonia through the local queue; the cloud brief
+  `brief-calibrate-f.md` is NOT used.
+- Rev 7.2 (plan-a1-rev7.md section 12): native Windows run (no WSL/Docker), parent and workers
+  pinned to one logical processor on each of 4 performance cores (first P-core skipped),
+  other-CPU read over those cores, Windows boot id / CPU model / clock, `cpus` in the hardware
+  record, LF record files (.gitattributes -text), `idle --minutes 15` pre-flight must PASS.
+  Gates, bands, cells and seeds unchanged. Local brief `brief-calibrate-laptop.md`, results
+  branch `claude/x138-calibrate-g`. Opus review 12 of rev 7.2 next, then the brief goes to the
+  local queue via the coordinator.
 - Rev 6.3 (`plan-a1-rev6.md`, section 7): p02c attempt 1 (runner on `claude/x138-calibrate-c`,
   archive in plans #1589, NOT merged, kept as the record) stopped at ~6.3 h on the 25% discard
   rule (6 of 8 windows). Diagnosis: closing sentinel sets read the state of the worker that ran
@@ -51,12 +58,12 @@
   could not gate (regression dilution). Rev 7.1 (5794a066): slope check reported only, V1 +
   raw-also rule gate; section 7 hours corrected (stops at the projection at >= 1.20x pace);
   20 h inside the top-up cuts it and finalizes. Dry smokes T/T2 pass.
-- Attempt 4 (if Eric picks the redesign): brief `rows/X138/brief-calibrate-f.md`, results
-  branch `claude/x138-calibrate-f`, ~13-18.5 h; then p03c with `--records
-  rows/X138/probes/p02c-attempt-4`.
-- Next step: Eric's card; then attempt 4, p03c fit + --final, fill COSTS/UNPRICED/docstring,
-  Opus implementation review of 26c5603b + COSTS commit, docs_impact waivers in the PR body,
-  re-execute learner-choice notebook, witnesses p04/p06/p08, results plans PR, merge #1098.
+- Attempt 4 (laptop): after review 12, the local queue runs `brief-calibrate-laptop.md`;
+  then p03c with `--records rows/X138/probes/p02c-attempt-4`.
+- Next step: review 12; laptop run; p03c fit + --final, fill COSTS/UNPRICED/docstring (name the
+  laptop as the calibration machine), Opus implementation review of 26c5603b + COSTS commit,
+  docs_impact waivers in the PR body, re-execute learner-choice notebook, witnesses
+  p04/p06/p08, results plans PR, merge #1098.
 
 ## Log
 
@@ -77,3 +84,4 @@ One dated entry per step, newest last.
 - 2026-12-11 22:00Z: p03c_fit.py (bc073cc8, 10569a04); library forms on #1098 (26c5603b); attempt 2 running.
 - 2026-12-12: attempt 2 stopped on a VM reboot; rev 6.4 (reboot-tolerant), review 9; attempt 3 requested.
 - 2026-12-12: attempt 3 stopped (spells); Fable rev 7 draft, reviews 10 and 11, rev 7.1 (5794a066); card to Eric on how to finish.
+- 2026-12-12 16:49Z: Eric chose the laptop run; rev 7.2 (Windows, core pinning, idle pre-flight) and local brief written.
