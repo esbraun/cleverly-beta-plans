@@ -1,0 +1,4 @@
+run scratch: /root/.cache/cleverly/runs/drtmle-foldwise-n1500/d24a7840be89
+regenerating DR-TMLE fold-wise default on the binary complete-data law at 1,500 observations: 2000 x n=1500
+/tmp/claude-0/x151-regen-drtmle_foldwise_n1500/src/cleverly/estimators/tmle.py:7938: ConvergenceWarning: the doubly-robust alternation of the 'mean' targeting step ran out of its 100 rounds without meeting its tolerance. The closing scores can still look solved while the state has not settled, so the standard errors may not describe this estimate. Inspect res.fluctuations['mean'].reduction.trace.
+  submodel, fluctuation, targeting_submodel = self._solve_reduction(
