@@ -20648,3 +20648,12 @@ regenerating per-estimate t reference for the simultaneous band: 1000 x n=1000
   warnings.warn(
 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/externals/loky/backend/resource_tracker.py:444: UserWarning: resource_tracker: There appear to be 6 leaked folder objects to clean up at shutdown: {'/dev/shm/joblib_memmapping_folder_2177_715b4c749f40496796ac78b610bcb59c_76cec60616744303a30d7f9563144742': 1, '/dev/shm/joblib_memmapping_folder_2177_aa22e9a2294b49a38a45d86a74111693_8df872cf03f0420581bc18bf61a84e9c': 1, '/dev/shm/joblib_memmapping_folder_2177_702b7362df5d4370bf874e78bde7a4f3_9ec37459fe8b4c3d84dd49630975f738': 1, '/dev/shm/joblib_memmapping_folder_2177_4524f172d2964c2497cc7ba855e14b7e_b16b47e02db74df4a7cac8073add6bb1': 1, '/dev/shm/joblib_memmapping_folder_2177_b44e767f7adf43feb1f3cdc37fbd1a61_5e38fd6ddfcd44cfae7c681e746b4619': 1, '/dev/shm/joblib_memmapping_folder_2177_715b4c749f40496796ac78b610bcb59c_c418d0d90ff54f689754d346dbe3032b': 1}
   warnings.warn(
+refused: the scratch --output /tmp/claude-0/x151-regen-band_t_reference-out is not empty
+run scratch: /root/.cache/cleverly/runs/band-t-reference/c3ca6e290530
+removed the lock of a dead driver (pid 2177) on /root/.cache/cleverly/runs/band-t-reference/c3ca6e290530/_lock
+regenerating per-estimate t reference for the simultaneous band: 1000 x n=1000
+reusing the cached Python phase in /root/.cache/cleverly/runs/band-t-reference/c3ca6e290530
+cleverly-band-t-reference/properties: reusing 60508 checkpointed replicates
+wrote 7 artefacts and a manifest to /tmp/claude-0/x151-regen-band_t_reference-out
+kept the host scratch /root/.cache/cleverly/runs/band-t-reference/c3ca6e290530 for audit
+copied 9 files from /tmp/claude-0/x151-regen-band_t_reference-out to /tmp/claude-0/x151-regen-band_t_reference/tests/canonical/band_t_reference
