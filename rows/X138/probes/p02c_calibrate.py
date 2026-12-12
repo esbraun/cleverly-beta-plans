@@ -1126,6 +1126,7 @@ class Run:
                               None)
         self.mono0 = time.monotonic()
         self.new_boot = False
+        self.long_settle = False
         if not st["launched"]:
             self.session = 0
             self.clock0 = 0.0
@@ -1145,6 +1146,16 @@ class Run:
             now_boot, hw = boot_id(), hardware()
             self.new_boot = now_boot != st["boot"]
             self.boot_seq = st["boot_seq"] + (1 if self.new_boot else 0)
+            # A boot after the launch's keeps the long settling until one settling on it has
+            # completed, so a new-boot restart that dies mid-settle is not followed by a short
+            # one on the same boot (review 9).
+            self.long_settle = self.boot_seq > 0 and not any(
+                r.get("type") == "settle_span" and r.get("boot_seq") == self.boot_seq
+                for r in sents)
+            # Stamp the resumed clock before any other write: otherwise a session that dies
+            # before its first sentinel leaves the restart line's mtime as the latest stamp, and
+            # the next restart would count the downtime before it (review 9).
+            self.sentinel_rec({"type": "session_start", "new_boot": self.new_boot})
             self.ledger({"ev": "restart", "n": n, "boot_id": now_boot, "new_boot": self.new_boot,
                          "boot_seq": self.boot_seq, "hw": hw})
             if n > self.cfg["max_restarts"]:
@@ -1196,13 +1207,14 @@ class Run:
                 self.stop("no reference recorded")
             # Rev 6.4: a new boot settles as long as a burn-in (D2's slow first hour), capped at
             # 2 h; the reference stays the launch's burn-in reference.
-            lo, hi = ((cfg["reboot_settle_min_s"], cfg["reboot_settle_cap_s"]) if self.new_boot
+            lo, hi = ((cfg["reboot_settle_min_s"], cfg["reboot_settle_cap_s"]) if self.long_settle
                       else (cfg["settle_min_s"], cfg["settle_cap_s"]))
-            print("SETTLING" + (" (new boot)" if self.new_boot else ""), flush=True)
+            print("SETTLING" + (" (new boot)" if self.long_settle else ""), flush=True)
             t_settle = self.clock()
             _, last = self.settle("settle", lo, hi)
             recent = {m: statistics.median(r["readings"][m] for r in last) for m in MEMBERS}
             self.sentinel_rec({"type": "settle_compare", "new_boot": self.new_boot,
+                               "long_settle": self.long_settle,
                                "ratios": {m: recent[m] / self.reference[m] for m in MEMBERS}})
             if not self.set_pass(recent):
                 self.stop(("new-boot" if self.new_boot else "restart")

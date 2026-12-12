@@ -121,7 +121,11 @@ As soon as you notice the process is gone (including after the session itself co
 a VM restart), redo the setup's `cd`s and the `PY`/`OUT` lines (not the checkouts if the trees
 are intact), check the thread variables and `P02C_TEST_*` are unset, check `git status -s`
 shows only files under `$OUT`, then run the Launch block unchanged and go back to the polling
-loop. The harness then:
+loop. A reboot may empty `/tmp`: if `/tmp/p02c.pid` or `/tmp/p02c-run.log` is missing, treat
+the process as gone; if `/tmp/p02c-wait_run.py` is missing, rerun the setup's
+`git fetch origin main && git show ...` line before polling. A lost log loses only printed lines
+(the ledger keeps every restart); say in the report that the log before the reboot is lost.
+The harness then:
 
 - on the same machine boot, resumes if the gap since the ledger's last line is at most 2 h,
   and settles for 40-60 minutes;

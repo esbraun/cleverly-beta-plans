@@ -952,7 +952,8 @@ unopened.
 3. **Longer settling on a new boot:** at least 60 minutes (a burn-in's minimum, for D2's slow
    first hour), capped at 2 h, under the burn-in end rule, then the comparison of the last 20
    minutes' medians with the original reference by the set rule. A same-boot restart keeps 40
-   minutes, capped at 1 h.
+   minutes, capped at 1 h, unless no settling has yet completed on its boot (a new-boot restart
+   that died mid-settle); then it settles as a new boot (review 9).
 4. **Gap.** A new-boot restart must begin within 6 h of the ledger's last line (same boot: 2 h,
    unchanged). A reboot needs the cloud session to resume before the runner can relaunch, which
    may take longer than a crash. With at most two restarts and a 20 h run clock, an attempt
@@ -960,7 +961,9 @@ unopened.
 5. **Restarts.** At most two in all, of either kind, unchanged. Each costs 1-2 h of run clock,
    so a third would not fit the 20 h stop at any measured speed.
 6. **Clock.** Unchanged: run clock counts parent time, settling included, downtime excluded.
-   The 20 h hard stop applies to it.
+   The 20 h hard stop applies to it. Each restart stamps its resumed clock in
+   `sentinels.jsonl` before any other write, so a session that dies at once does not carry the
+   next gap into the clock (review 9).
 7. **Projection (3.4).** Restart settling inside block 1 is counted in the run clock but not
    scaled into blocks 2-3. Without this, a 1 h settle in block 1 would add about 3 h to the
    projection for 1 h of actual cost.
