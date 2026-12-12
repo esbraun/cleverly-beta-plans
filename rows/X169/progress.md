@@ -65,3 +65,9 @@ One dated entry per step, newest last.
 - 12-10: F2 guard constants fitted (12 records), docs subsection written, calibration files in `fixes/F2/cal`; targeted tests pass.
 - 12-10: F2 implementation review remediated; guard refit over 25 records (factor 1.9); calibration moved into cleverly-tmle tests/diagnostics; #1133 re-running one CI shard (timing-budget noise, 1577 s vs ~750 s on main).
 - 2026-12-11: #1133 and #1134 merged; main merged into F2; comparison runner re-requested.
+
+## 12-12: comparison done, regeneration next
+- Comparison runner finished (plans #1595 merged): 188 of 30,400 records change selection identity, 0 errors; null control rounding only; block witness 5 flips. Opus-medium design review: rounding-driven near-tie flips (single-block regime is ulp-identical, max coef gap 1.3e-15), no defect, no design change. GO after brief fixes (applied).
+- Per plan rule the study regenerates: brief `rows/X169/fixes/F2/brief-regen.md` (tmle branch claude/x169-f2-regen at 7d1beb65; ckpt branch claude/x169-f2-regen-ckpt). Runner requested from coordinator.
+- Next: merge claude/x169-f2-regen into F2 branch, refresh method-evidence page (`python -m tests.studies.evidence.document`), targeted tests + docs_impact, open F2 PR. PR body: regenerated artifacts reflect everything since 659c05bf; only the 188-record move is attributed to F2.
+- Optional follow-up (not F2, after 0.2.11): greedy selection tie tolerance with fixed tie order (~2.2% of records flip under ulp noise).
