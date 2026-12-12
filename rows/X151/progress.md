@@ -223,3 +223,10 @@ One dated entry per step, newest last.
   c765f90632): 56 property rows + 3 performance rows, none failing; linearized BRR se_ratio 0.966-1.017.
 - 03:50Z P0 (shards 0..7) done: plans claude/x151-regen-property-P0 7cacedf1fd, 62 keys, 81.4 core-h,
   14 keys lost > 0. Property done: P0, P1, P2, P4, P6, P7, P9, P10, P11 (left: P3, P5, P8).
+- 04:45Z S2 collected 5/6 (RUN 9029c60e; tmle fbd6e05314..adba83a59f): stratified_drtmle_foldwise,
+  small_sample_wald, marginal_bound_limit_coverage, drtmle_foldwise, drtmle_foldwise_n1500. All
+  performance rows pass. small_sample_wald has 19 failing property rows, every one also failing in the
+  pre-regen record (diagnostic controls, reported cells, 4 heldout_coverage cells); 5 cells moved
+  fail->pass; none moved pass->fail. Check its verdict gate at the implementation review.
+  band_t_reference rc=1 on the joint-control t-vs-z harness bug (fixed 48b65a74): rerun-6.md, runner
+  S2R at RUN aba633e7cc.
