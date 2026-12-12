@@ -1,0 +1,12 @@
+{
+ "tree": "/tmp/x169-moves/new",
+ "commit": "4934a8ef2a1286320db09316615f233b08ea8e3d",
+ "dirty": false,
+ "python": "3.13.14",
+ "numpy": "2.5.4",
+ "scipy": "1.18.1",
+ "sklearn": "1.9.1",
+ "blas": "scipy-openblas 0.3.34.106.0",
+ "cap": null,
+ "block_rows": null
+}
