@@ -71,3 +71,4 @@ One dated entry per step, newest last.
 - Per plan rule the study regenerates: brief `rows/X169/fixes/F2/brief-regen.md` (tmle branch claude/x169-f2-regen at 7d1beb65; ckpt branch claude/x169-f2-regen-ckpt). Runner requested from coordinator.
 - Next: merge claude/x169-f2-regen into F2 branch, refresh method-evidence page (`python -m tests.studies.evidence.document`), targeted tests + docs_impact, open F2 PR. PR body: regenerated artifacts reflect everything since 659c05bf; only the 188-record move is attributed to F2.
 - Optional follow-up (not F2, after 0.2.11): greedy selection tie tolerance with fixed tie order (~2.2% of records flip under ulp noise).
+- 12-12 14:56Z: regen exit 0, all gates pass (tmle 08ffff43, 7h36m on 4 cores). Fast-forwarded into F2 branch, evidence page refreshed (5683494e). F2 PR tmle #1150 opened, in CI; merge when green, then F1 items 2-3 after X138 part A (#1098).
