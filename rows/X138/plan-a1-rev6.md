@@ -1,9 +1,11 @@
-# X138 plan A1, revision 6.3: algorithm-shaped cost forms
+# X138 plan A1, revision 6.4: algorithm-shaped cost forms
 
 Status: for the runner. Revision 6.1 resolves review 6, and revision 6.2 applies review 7's
 minor fixes (tables at the end). Attempt 1 of p02c stopped on its discard rule; revision 6.3
-moves the closing sentinel set into a fresh worker and restates the budget (section 7). No
-sealed record has been read. Section 1 numbers, the witness margins in 5.4, the hull list in 3.3 and the budget in 3.4
+moves the closing sentinel set into a fresh worker and restates the budget (section 7).
+Attempt 2 stopped when the cloud VM rebooted; revision 6.4 lets an attempt continue across a
+VM reboot under the crash-restart rules, checked against the original reference (section 8).
+No sealed record has been read. Section 1 numbers, the witness margins in 5.4, the hull list in 3.3 and the budget in 3.4
 come from the p02b records and from scratch fits on them (scripts under `/tmp`, records only). "Local" means a 4-core container, not the calibration VM. Old
 holdout and engine ratios are quoted as diagnosis only. Those sets have been read, so they can
 never gate again.
@@ -15,6 +17,9 @@ never gate again.
     random_forest|regression was priced. That failure stays on record.
   - The rev 6 gate reads: every pair is within 1.5x of CPU seconds measured interleaved with the
     calibration fits on the calibration machine, on each untouched sealed design.
+  - "The calibration machine" is one attempt of p02c: one launch, one burn-in reference, one
+    CPU model and core count. Rev 6.4 lets the attempt span VM boots; every window on every boot
+    is held to that one reference (3.1, section 8).
   - A pair that misses ships unpriced.
 - **Fixed after any sealed design is read:** every tolerance, range, ladder and threshold.
 - **Other machines and other sessions:** they stay with `SPREAD = 3.0`. The replication in
@@ -332,29 +337,40 @@ p02b can choose candidates, as section 2 does, but it cannot set coefficients:
   toward the 25% stop, because it says nothing about machine state; a third restart stops the
   run (below).
 - **Restart.**
-  - A restart begins within 2 h of the ledger's last line and on the same VM boot (the same
-    /proc/sys/kernel/random/boot_id); otherwise the attempt stops and the next attempt is a
-    fresh run (3.4), because a later resume would mix sessions.
-  - The parent reloads `queue.json` and the ledger, and starts a new worker.
-  - It runs sentinel sets for at least 40 minutes, under the burn-in end rule (last 20 minutes
-    against the 20 minutes before), capped at 1 h. If the cap is reached, the run stops.
+  - There are two kinds, told apart by /proc/sys/kernel/random/boot_id against the boot of the
+    session that ended (rev 6.4, section 8):
+    - a **same-boot restart** (the parent died, the VM did not) begins within 2 h of the
+      ledger's last line;
+    - a **new-boot restart** (the VM rebooted) begins within 6 h of the ledger's last line;
+    - any later restart stops the attempt, and the next attempt is a fresh run (3.4).
+  - Either kind needs the launch's hardware: the same `nproc` and the same CPU model string
+    (the `model name` lines of /proc/cpuinfo), both recorded at launch. A change stops the
+    attempt, because a different processor is a different machine, not a machine state.
+  - The parent reloads `queue.json` and the ledger, and starts a new worker. The launch checks
+    (thread variables, hull, engine design hashes) run again.
+  - A same-boot restart runs sentinel sets for at least 40 minutes, under the burn-in end rule
+    (last 20 minutes against the 20 minutes before), capped at 1 h. A new-boot restart runs them
+    for at least 60 minutes, as long as a burn-in, because D2's slow first hour may recur on a
+    fresh boot, capped at 2 h. If the cap is reached, the run stops.
   - It then compares, for each member, the median of the last 20 minutes' readings with the
     original reference, by the set rule. If that passes, the run resumes with a set that opens a
-    new window. Otherwise it stops and reports.
+    new window. Otherwise it stops and reports. The reference is never reset, on any boot.
   - A fit interrupted mid-way is rerun.
-  - Deviation from review 6 M1: the restart settles for at least 40 minutes rather than 60,
+  - Deviation from review 6 M1: a same-boot restart settles for at least 40 minutes rather than 60,
     because the 20-minute comparison needs two 20-minute halves and the reference is not reset;
     the comparison with the original reference is what protects the gate.
-- **Stop rules (review 6 M4.6, m1).** On a stop the machine is reported unsuitable, and nothing is
-  fitted.
+- **Stop rules (review 6 M4.6, m1; rev 6.4).** On a stop the machine is reported unsuitable,
+  and nothing is fitted.
   - More than 25% of windows are discarded. This is evaluated at each window close from the 8th
     window on, over all windows closed so far, crash windows excluded.
   - The single projection (3.4) exceeds 18 h after trimming.
   - The burn-in does not end by 3 h, or a restart does not settle or fails its comparison.
-  - A third restart would be needed.
+  - A third restart, of either kind, would be needed.
+  - A restart comes later than its gap limit (2 h same boot, 6 h new boot), or on a different
+    `nproc` or CPU model string.
   - The run clock reaches 20 h. The clock counts time the parent is running, from the start of
-    the burn-in, including restart settling; downtime between a crash and the restart is not
-    counted.
+    the burn-in, including restart settling; downtime between a crash or a reboot and the
+    restart is not counted.
 - **Records and checkpoints (review 6 M4.8).** Every fit appends one line to exactly one file:
 
   | file | holds | read by |
@@ -362,12 +378,15 @@ p02b can choose candidates, as section 2 does, but it cannot set coefficients:
   | `p02c-records/grid.jsonl` | grid cells (core, interior, 90k, prevalence, `mid`, both lasso boundary sets) and thread triples | `p03c_fit.py` |
   | `p02c-records/sealed.jsonl` | sealed designs, v brackets, engine designs, sealed thread checks | `--final` only |
   | `p02c-records/sentinels.jsonl` | every sentinel fit: burn-in, windows, restarts | the window rules only |
-  | `p02c-records/progress.jsonl` | timing-free ledger: queue position, block, window index, cell key, window status (`pass`, `discarded`, `crash`) | the parent |
+  | `p02c-records/progress.jsonl` | timing-free ledger: queue position, block, window index, cell key, window status (`pass`, `discarded`, `crash`); the boot id, `nproc` and CPU model at launch and at each restart | the parent |
 
   - `queue.json` (block orders, heavy allocation, data seeds) and `heavy.json` (the heavy
     manifest with each cell's estimate) are committed before launch.
   - Sentinels have their own file, not tagged lines in `grid.jsonl` as review 6 suggested, so
     that no fit can read them by mistake.
+  - Grid, sealed and sentinel records carry the session (0 at launch, n after restart n) and
+    the boot sequence number (0 at launch, +1 at each new boot), for the diagnostic only
+    (section 8).
 - **Seed streams (review 6 M4.9).** All use `p03b_fit.stream` (SHA-256 of the JSON list
   [name, *parts], first 8 bytes little-endian, into `numpy.random.default_rng`):
 
@@ -578,9 +597,17 @@ predictions. Scratch: `/tmp/x138r61/budget.py`.
   projection, its 18 h limit and the 20 h hard stop are unchanged. After both trims the
   projection stops the attempt when block 1 runs slower than about 1.23x its queue estimate
   after a 1 h burn-in.
+- **Attempt 2's speed (rev 6.4, section 8).** Block 1 ran at 0.86x the queue estimate (set to
+  set, sets and worker starts included). At that speed an attempt takes about
+  1.0 + 14.08 x 0.86 = 13.1 h before requeue. The two attempts bracket attempt 3 at about
+  13-18 h, plus 1.2-2.5 h per VM reboot (3.1).
 - **The single projection (review 4 N7).** It is taken at the end of block 1: run-clock time plus
   block 1's wall time scaled by (planned estimate of the remaining fits) / (planned estimate of
   block 1's fits). It is printed as one number and uses no per-fit sealed time.
+  - Rev 6.4: restart settling inside block 1 counts in the run-clock term, once, and is left
+    out of block 1's scaled wall time, because it is not block work and does not recur in
+    blocks 2 and 3. The fits of a crash window stay in the scaled wall, as discarded windows'
+    fits do.
 - **Trimming (review 6 m1).** If the projection exceeds 18 h, which leaves 2 h for discards and a
   restart, trim heavy grid cells in this order and recompute after each item:
   1. forest regression 90k x 106, binary and coded (about 170 s and 495 s);
@@ -593,7 +620,9 @@ predictions. Scratch: `/tmp/x138r61/budget.py`.
   records are archived under p02c-attempt-<i>/ and nothing in them is fitted. Its sealed.jsonl
   is hashed and never opened, so the sealed designs stay sealed. The next attempt is a fresh
   run (new burn-in, all three blocks) from the same queue.json. It never resumes the stopped
-  attempt, because block 1 and blocks 2-3 would then come from different sessions.
+  attempt, because block 1 and blocks 2-3 would then rest on different burn-in references.
+  A restart within an attempt (3.1) is not a new attempt: it keeps the attempt's reference and
+  is held to it.
 - **Never trimmed:** sealed-file cells, light cells and thread triples.
 - **After a trim** the hull check is rerun. Designs that fall outside are listed as extrapolation
   and still gate.
@@ -607,6 +636,8 @@ predictions. Scratch: `/tmp/x138r61/budget.py`.
    - v0, the kappa range, c_max and u_max;
    - the witness ratios r per sealed design (section 5);
    - the hull list;
+   - the attempt's sessions and boots (from the ledger), and the boot effect of the
+     window-effect diagnostic (section 8), which does not gate;
    - a SHA-256 of all of the above.
 3. **Commit** `p03c-frozen.json` and `sealed.sha256` to git and push.
 4. **Run `--final` once.** It checks the hash of `sealed.jsonl` and the frozen hash, and writes
@@ -619,6 +650,8 @@ predictions. Scratch: `/tmp/x138r61/budget.py`.
   3 blocks: 700 x 24, 3,500 x 60, 15,000 x 180 and 45,000 x 60. About 1 h.
 - **Report.**
   - The session factor f per pair: the median over the four designs of replication over p02c.
+    p02c is one attempt even when it spans VM boots; its within-attempt boot effect (section 8)
+    is reported beside f, so a reader can see how much of f a reboot alone produces.
   - Each pair's predicted over measured on the replication.
 - **If max(f, 1/f) x 1.5 > 3.0 for any pair:** the cost warning and the `_cost.py` docstring say
   that the stated range does not cover the between-session variation observed on the calibration
@@ -733,7 +766,8 @@ predictions. Scratch: `/tmp/x138r61/budget.py`.
 6. **p08 engine rerun** with the shipped `COSTS`: stated cost within 1.5x of the engine's
    measured learner time per design.
 7. **`_cost.py` docstring and PR text.**
-   - **The gate statement** from the header.
+   - **The gate statement** from the header, including what "the calibration machine" means
+     and the number of boots the attempt spanned.
    - **`SPREAD`.** The factor of 2 covers machine state as well as hardware; p02b saw a state
      factor of up to about 1.5 on the calibration VM itself.
    - **The replication factor** from 3.6.
@@ -789,6 +823,19 @@ predictions. Scratch: `/tmp/x138r61/budget.py`.
   17.9 h against 18.22 h with both trims. So a burn-in past about 1.3 h, or one discarded window
   in block 1 (about 0.5 h of fits run again, about +1.5 h of projection), stops the attempt at
   that speed. This is the declared rule, unchanged, and the stop is clean (3.4).
+- **VM reboots (rev 6.4, section 8).** The cloud VM can reboot during a run of about 15-18 h;
+  attempt 2 met one at 3.3 h of run clock. Each new-boot restart costs 1-2 h of run clock
+  (settling) plus the open window's fits. Two restarts are allowed in all. At attempt 1's speed
+  (1.20x) a reboot in block 1 makes the projection exceed 18 h and stops the attempt cleanly;
+  at attempt 2's speed (0.86x) the plan absorbs two. A reboot can land the VM on another host
+  of the same CPU model at a slightly different speed. The set rule against the original
+  reference then decides, window by window, as it does for drift on one boot: a host within
+  the band passes, a host outside it fails its settling comparison or discards windows. The
+  boot effect of the post-run diagnostic reports the size of any such step; it does not gate.
+- **The restart record depends on the working tree.** The ledger and records must survive the
+  reboot on the VM's disk. If they are lost, the attempt cannot resume; the runner reports and
+  does not restore records from a checkpoint commit, because the restored ledger would end
+  before the last fits run and the gap would be measured from the restore.
 - **Thin witness margins.** Forest regression's (e) at 18,000 x 60 (2.5) and (h) on one p02b
   kappa point may fall below 2.25 in the frozen model. The outcome is then "cannot fail here" and
   a withdrawn claim, declared before unsealing.
@@ -866,6 +913,83 @@ first 8 windows were discarded, against the 25% limit. Its records are archived 
 Attempt 2 is a fresh run from the same `queue.json`. Its records are archived as
 `p02c-attempt-2/`.
 
+## 8. Attempt 2 and changes (rev 6.4)
+
+Attempt 2 of p02c ran rev 6.3 on a 4-vCPU cloud VM (its ledger did not record the CPU model). Its records are
+archived under `p02c-attempt-2/` on `claude/x138-calibrate-d` (PR #1592, not merged). This
+note reads only `progress.jsonl` and `sentinels.jsonl`; `sealed.jsonl` stays hashed and
+unopened.
+
+- **The run.**
+  - The burn-in ended at its first check, after 60 minutes.
+  - Windows 0-2 passed, with closing sets of 0.96-1.08 of the reference. Window 3's closing set
+    read 0.92, 0.91 and 0.89 (boosting, forest, lasso): a fast set, median 0.907 against the
+    1/1.10 = 0.909 edge, so window 3 was discarded. Other-process CPU was 0.05-0.4%.
+  - Block 1 ran at 0.86x the queue estimate of its fits (0.90, 0.90, 0.83, 0.81 by window),
+    against attempt 1's 1.20x. Window 4 was open with 43 fits when the VM rebooted, at 3.27 h of
+    run clock (about 00:39Z on 12-12). 541 fits had run.
+  - The runner relaunched; the harness stopped with "restart on a different VM boot (boot_id
+    changed)", as rev 6.3 required.
+- **Why the rule must change.** A run planned at 13-18 h of run clock, plus restarts, spans most
+  of a day of cloud time. If reboots like this one come every few hours, a rule that stops on
+  any reboot makes the attempt nearly impossible to finish, and a stop on a reboot says
+  nothing about machine state.
+- **Why a reboot can be a restart without weakening the gate.** The gate measures predicted
+  over measured on sealed designs whose fits ran in passing windows, and a window passes only
+  when both of its sets are within the band of the one burn-in reference. That holds on any
+  boot: the reference is not reset, so a new boot whose state differs from the reference fails
+  its settling comparison or discards windows, exactly as drift on one boot would. What a
+  reboot can change that the sentinels cannot see is the hardware, so the hardware must match.
+
+**Changes in rev 6.4.**
+1. **A new boot is a crash restart (3.1).** The open window is discarded with status `crash`
+   and its fits requeued; the crash window does not count toward the 25% stop. The reference
+   stays the launch's burn-in reference. Rejected: a new burn-in and reference on the new boot,
+   which would put windows judged against two references into one attempt.
+2. **Hardware must match.** The launch records `nproc` and the CPU model string; every restart
+   records them again and stops if either differs. A different processor may change members'
+   relative costs in ways three sentinels do not cover.
+3. **Longer settling on a new boot:** at least 60 minutes (a burn-in's minimum, for D2's slow
+   first hour), capped at 2 h, under the burn-in end rule, then the comparison of the last 20
+   minutes' medians with the original reference by the set rule. A same-boot restart keeps 40
+   minutes, capped at 1 h.
+4. **Gap.** A new-boot restart must begin within 6 h of the ledger's last line (same boot: 2 h,
+   unchanged). A reboot needs the cloud session to resume before the runner can relaunch, which
+   may take longer than a crash. With at most two restarts and a 20 h run clock, an attempt
+   spans at most about 32 h of wall time.
+5. **Restarts.** At most two in all, of either kind, unchanged. Each costs 1-2 h of run clock,
+   so a third would not fit the 20 h stop at any measured speed.
+6. **Clock.** Unchanged: run clock counts parent time, settling included, downtime excluded.
+   The 20 h hard stop applies to it.
+7. **Projection (3.4).** Restart settling inside block 1 is counted in the run clock but not
+   scaled into blocks 2-3. Without this, a 1 h settle in block 1 would add about 3 h to the
+   projection for 1 h of actual cost.
+8. **Records.** Grid, sealed and sentinel records carry the session and boot sequence number;
+   the ledger's launch and restart lines carry the boot id, `nproc` and CPU model. The post-run
+   window-effect diagnostic (section 7, change 4) estimates a boot effect beside the window
+   effects, from repeated grid cells. It does not gate; the frozen file records it (3.5), and
+   the replication (3.6) reports it beside the session factor.
+9. **Test hooks.** `P02C_TEST_BOOT_ID` and `P02C_TEST_CPU_MODEL` simulate a reboot on dry
+   queues; a real queue refuses to start with either set.
+10. **Unchanged:** every gate, tolerance, range, band, threshold and `SPREAD`; the seeds; the
+    queue (`queue.json`, `heavy.json`), which the rev 6.4 keys do not touch (the harness
+    supplies them and the launch line records them); the sealed-holdout handling; the
+    projection limit (18 h), trims and the 20 h hard stop.
+
+**Smoke test (dry queue, `/tmp`).** With the dry queue's shortened clocks, a same-boot crash
+resumed after the short settling and completed; a new boot with sentinels in band resumed after the longer settling and
+completed; a new boot whose settling sets read 3x the reference stopped on the comparison; a new
+boot with a different CPU model string stopped before settling; a real queue refused the test
+hooks.
+
+**Budget for attempt 3.** 1.0 h burn-in plus 14.08 h of queue estimate at 0.86-1.20x: about
+13.1-17.9 h of run clock, plus about 0.3 h of requeue, plus 1.2-2.5 h per reboot. At attempt
+2's speed two reboots fit under 20 h; at attempt 1's speed none does in block 1 (section 6).
+
+**Attempt 2's data is not reused.** Attempt 3 is a fresh run from the same `queue.json`, with
+its own burn-in and reference, archived as `p02c-attempt-3/` on `claude/x138-calibrate-e`.
+Attempt 2's `sealed.jsonl` is never opened.
+
 ## Response to review 5
 
 | finding | change made | section |
@@ -913,6 +1037,6 @@ Attempt 2 is a fresh run from the same `queue.json`. Its records are archived as
 | R7-m1 | Applied as given: a set between windows runs in the worker of the window it closes; the parent then replaces the worker, whose warm-up precedes the next window; burn-in and restart settling replace their worker every 30 minutes. | 3.1 |
 | R7-m2 | Applied as given: the three trim cells go to block 3 outside the triple draw (39 cells drawn); a projection stop archives the attempt under `p02c-attempt-<i>/`, hashes and never opens its `sealed.jsonl`, and the next attempt is a fresh run from the same `queue.json`; the long-burn-in risk restated with no second trim tier. | 3.2, 3.4, 6 |
 | R7-m3 | Applied as given: 11 heavy sealed-file cells (the forest regression 15,000 x 180 thread check at k = 4 added), 33 fits, 3.0 h; 42 heavy grid cells; the 60 s threshold is wall time. | 3.2, 3.4, response to review 6 |
-| R7-m4 | Applied as given: a restart must begin within 2 h of the ledger's last line and on the same `boot_id`, otherwise the attempt stops. | 3.1 |
+| R7-m4 | Applied as given: a restart must begin within 2 h of the ledger's last line and on the same `boot_id`, otherwise the attempt stops. Rev 6.4 keeps this for a same-boot restart and adds a new-boot restart (6 h, same hardware, 60-120 min settling, original reference; section 8). | 3.1 |
 | R7-m5 | Applied as given: LR1 and LR2 fitted and scored on kappa ≥ 1.25 first, then on kappa ≥ 2 if LR2 does not win and pass; kappa 1.1 cells enter no fit. | 2 |
 | nit | Applied: the review 5 M1 row notes that R6-M2 supersedes "twice (sealed)". | response to review 5 |

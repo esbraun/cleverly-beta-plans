@@ -1,4 +1,4 @@
-"""X138 p02c: calibration run of plan-a1-rev6.md (revision 6.3), section 3.
+"""X138 p02c: calibration run of plan-a1-rev6.md (revision 6.4), section 3.
 
 Usage (from the plans repo root, cleverly-tmle's venv; no OMP/BLAS thread variable set):
 
@@ -25,7 +25,10 @@ burn-in, then the blocks in windows closed by sentinel sets. Each set between wi
 fresh worker (spawn, then a warm-up once per member, then the set), and that worker then runs
 the next window's fits (rev 6.3: attempt 1's in-window sets read worker state, not the machine). After block 1 it takes
 the single projection and trims or stops (3.4). Rerun unchanged after any crash: it resumes
-from the ledger under the restart rules (2 h, same boot, settling, at most two restarts). On a
+from the ledger under the restart rules (3.1, rev 6.4): at most two restarts; a restart on the same
+VM boot within 2 h of the ledger's last line settles 40-60 min; a restart on a new boot (after a VM
+reboot) within 6 h, with the same ``nproc`` and CPU model string as the launch, settles 60-120 min;
+either then compares with the original burn-in reference and stops if that fails. On a
 stop it exits 2 and the attempt is over; ``archive`` moves its records to
 ``p02c-attempt-<i>/`` (hashing, never opening, ``sealed.jsonl``) before a fresh attempt.
 
@@ -39,7 +42,10 @@ inside ``thread_limit(k)``, with ``sample_weight=np.ones(n)``; wall by ``perf_co
 under 0.5 s of wall repeats in the same worker until 0.5 s and records the mean.
 
 ``--dry`` on ``queue`` builds a tiny queue with shortened windows for a smoke test; ``--inject``
-on ``run`` (dry queues only) simulates a crash, slow sentinel sets or a projection overrun.
+on ``run`` (dry queues only) simulates a crash, slow sentinel sets, slow restart settling or a
+projection overrun. The environment variables ``P02C_TEST_BOOT_ID`` and ``P02C_TEST_CPU_MODEL``
+(dry queues only; a real queue refuses to start with either set) stand in for the boot id and
+the CPU model string, to simulate a VM reboot.
 """
 
 from __future__ import annotations
@@ -128,13 +134,18 @@ REAL_CONFIG = {
     "settle_band": 1.05, "median_band": 1.10, "member_band": 1.20, "other_cpu": 0.05,
     "discard_frac": 0.25, "discard_from": 8, "projection_h": 18.0, "hard_h": 20.0,
     "restart_gap_s": 2 * 3600, "max_restarts": 2, "short_fit_s": 0.5, "sentinel_fits": 3,
-    "heavy_s": 60.0}
+    "heavy_s": 60.0, "reboot_gap_s": 6 * 3600, "reboot_settle_min_s": 3600,
+    "reboot_settle_cap_s": 2 * 3600}
+# Rev 6.4 keys. The committed queue.json (rev 6.2 config) predates them, so the run takes them
+# from here when the queue lacks them; the launch ledger line records the values used.
+REBOOT_KEYS = ("reboot_gap_s", "reboot_settle_min_s", "reboot_settle_cap_s")
+TEST_ENV = ("P02C_TEST_BOOT_ID", "P02C_TEST_CPU_MODEL")
 DRY_CONFIG = {
     **REAL_CONFIG, "window_s": 12, "burnin_min_s": 24, "half_s": 6, "burnin_cap_s": 120,
     "settle_min_s": 12, "settle_cap_s": 60, "worker_replace_s": 10, "settle_band": 1.5,
     "median_band": 1.5, "member_band": 2.0, "other_cpu": 10.0, "discard_from": 12,
     "sentinel_rows": 1_000, "sentinel_width": 12,
-    "projection_h": 1.0, "hard_h": 2.0}
+    "projection_h": 1.0, "hard_h": 2.0, "reboot_settle_min_s": 24, "reboot_settle_cap_s": 120}
 
 
 class Stop(Exception):
@@ -827,10 +838,26 @@ def _jsonl(path: Path) -> list[dict]:
 
 
 def boot_id() -> str:
+    if os.environ.get("P02C_TEST_BOOT_ID"):
+        return os.environ["P02C_TEST_BOOT_ID"]
     try:
         return Path("/proc/sys/kernel/random/boot_id").read_text().strip()
     except OSError:
         return "unknown"
+
+
+def hardware() -> dict:
+    """``nproc --all`` and the CPU model string(s) of /proc/cpuinfo (rev 6.4)."""
+    try:
+        models = sorted({line.split(":", 1)[1].strip()
+                         for line in Path("/proc/cpuinfo").read_text().splitlines()
+                         if line.startswith("model name")})
+    except OSError:
+        models = []
+    model = " | ".join(models) or "unknown"
+    if os.environ.get("P02C_TEST_CPU_MODEL"):
+        model = os.environ["P02C_TEST_CPU_MODEL"]
+    return {"nproc": os.cpu_count(), "cpu_model": model}
 
 
 def proc_busy_s() -> float | None:
@@ -850,17 +877,22 @@ def pid_cpu_s(pid: int) -> float:
     return sum(int(v) for v in fields[11:15]) / os.sysconf("SC_CLK_TCK")
 
 
-HARNESS = "plan-a1-rev6.md rev 6.3"  # the queue may predate it; the launch records both
+HARNESS = "plan-a1-rev6.md rev 6.4"  # the queue may predate it; the launch records both
 
 
 class Run:
     def __init__(self, out: Path, inject: dict):
         self.out = out
         self.queue = json.loads((out / "queue.json").read_text())
-        self.cfg = self.queue["config"]
+        base = DRY_CONFIG if self.queue["mode"] == "dry" else REAL_CONFIG
+        self.cfg = {**{k: base[k] for k in REBOOT_KEYS}, **self.queue["config"]}
         self.inject = inject
         if inject and self.queue["mode"] != "dry":
             raise SystemExit("--inject is for dry queues only")
+        for var in TEST_ENV:
+            if os.environ.get(var) and self.queue["mode"] != "dry":
+                raise SystemExit(f"{var} is a dry-queue test hook; unset it")
+        self.boot_seq = 0
         self.f_grid = out / "grid.jsonl"
         self.f_sealed = out / "sealed.jsonl"
         self.f_sent = out / "sentinels.jsonl"
@@ -889,7 +921,8 @@ class Run:
         self._append(self.f_prog, rec)
 
     def sentinel_rec(self, rec: dict) -> None:
-        self._append(self.f_sent, {**rec, "clock": round(self.clock(), 3), "t_unix": time.time()})
+        self._append(self.f_sent, {**rec, "clock": round(self.clock(), 3), "t_unix": time.time(),
+                                   "session": self.session, "boot_seq": self.boot_seq})
 
     def stop(self, reason: str):
         self.ledger({"ev": "stop", "reason": reason})
@@ -951,6 +984,8 @@ class Run:
                                           "fits": self.cfg["sentinel_fits"]})
             factor = self.inject.get("slow_factor", 3.0) if self.window_sets in slow and \
                 self.session == 0 else 1.0
+            if phase == "settle" and self.session > 0:
+                factor = self.inject.get("slow_settle_factor", 1.0)
             for i, (cpu, wall) in enumerate(fits):
                 self.sentinel_rec({"type": "fit", "phase": phase, "set": sid, "member": member,
                                    "i": i, "cpu_s": cpu * factor, "wall_s": wall * factor,
@@ -1008,15 +1043,20 @@ class Run:
         by_id = {it["id"]: it for blk in self.queue["blocks"] for it in blk}
         st = {"launched": False, "burnin_done": False, "open": None, "windows": 0,
               "closed": [], "restarts": 0, "block_end": set(), "projection": None,
-              "stopped": None, "finished": False, "trimmed": set(), "fits": 0, "boot": None}
+              "stopped": None, "finished": False, "trimmed": set(), "fits": 0, "boot": None,
+              "hw": None, "boot_seq": 0}
         for ev in _jsonl(self.f_prog):
             e = ev["ev"]
             if e == "launch":
                 st["launched"], st["boot"] = True, ev["boot_id"]
+                st["hw"] = ev.get("hw")
             elif e == "burnin_end":
                 st["burnin_done"] = True
             elif e == "restart":
                 st["restarts"] = ev["n"]
+                if ev.get("boot_id"):
+                    st["boot"] = ev["boot_id"]
+                    st["boot_seq"] = ev.get("boot_seq", st["boot_seq"])
             elif e == "window_open":
                 st["open"] = {"window": ev["window"], "block": ev["block"], "fits": [],
                               "open_pass": ev["open_pass"]}
@@ -1085,11 +1125,14 @@ class Run:
         self.reference = next((r["reference"] for r in sents if r.get("type") == "reference"),
                               None)
         self.mono0 = time.monotonic()
+        self.new_boot = False
         if not st["launched"]:
             self.session = 0
             self.clock0 = 0.0
-            self.ledger({"ev": "launch", "boot_id": boot_id(), "plan": self.queue["plan"],
-                         "harness": HARNESS, "mode": self.queue["mode"]})
+            self.ledger({"ev": "launch", "boot_id": boot_id(), "hw": hardware(),
+                         "plan": self.queue["plan"], "harness": HARNESS,
+                         "mode": self.queue["mode"],
+                         "rev64_config": {k: self.cfg[k] for k in REBOOT_KEYS}})
         else:
             self.session = st["restarts"] + 1
             last = max(p.stat().st_mtime for p in (self.f_prog, self.f_sent, self.f_grid,
@@ -1099,20 +1142,35 @@ class Run:
                            if stamped else 0.0)
             gap = time.time() - last
             n = st["restarts"] + 1
-            self.ledger({"ev": "restart", "n": n})
+            now_boot, hw = boot_id(), hardware()
+            self.new_boot = now_boot != st["boot"]
+            self.boot_seq = st["boot_seq"] + (1 if self.new_boot else 0)
+            self.ledger({"ev": "restart", "n": n, "boot_id": now_boot, "new_boot": self.new_boot,
+                         "boot_seq": self.boot_seq, "hw": hw})
             if n > self.cfg["max_restarts"]:
                 self.stop(f"a third restart would be needed (restart {n})")
-            if st["boot"] != boot_id():
-                self.stop("restart on a different VM boot (boot_id changed)")
-            if gap > self.cfg["restart_gap_s"]:
-                self.stop(f"restart {gap / 3600:.2f} h after the ledger's last line (limit "
-                          f"{self.cfg['restart_gap_s'] / 3600:.0f} h)")
+            # Rev 6.4: a new boot is a crash restart on (possibly) another host. The hardware
+            # must match the launch's; the longer settling and the comparison with the original
+            # reference (drive) decide whether the machine state matches.
+            if st["hw"] is None:
+                self.stop("the launch recorded no hardware (pre-6.4 ledger); start a fresh attempt")
+            if hw["nproc"] != st["hw"]["nproc"]:
+                self.stop(f"restart with nproc {hw['nproc']}, launch had {st['hw']['nproc']}")
+            if hw["cpu_model"] != st["hw"]["cpu_model"]:
+                self.stop(f"restart on CPU model {hw['cpu_model']!r}, launch had "
+                          f"{st['hw']['cpu_model']!r}")
+            limit = self.cfg["reboot_gap_s"] if self.new_boot else self.cfg["restart_gap_s"]
+            if gap > limit:
+                self.stop(f"{'new-boot' if self.new_boot else 'same-boot'} restart "
+                          f"{gap / 3600:.2f} h after the ledger's last line (limit "
+                          f"{limit / 3600:.0f} h)")
             if st["open"] is not None:
                 o = st["open"]
                 self.ledger({"ev": "window_close", "window": o["window"], "block": o["block"],
                              "status": "crash"})
                 st = self.replay()
-            print(f"RESTART {n}: clock {self.clock0 / 3600:.2f} h, gap {gap / 60:.1f} min",
+            print(f"RESTART {n}: clock {self.clock0 / 3600:.2f} h, gap {gap / 60:.1f} min, "
+                  f"{'new boot ' + str(self.boot_seq) if self.new_boot else 'same boot'}",
                   flush=True)
         try:
             self.drive(st)
@@ -1136,13 +1194,23 @@ class Run:
         else:
             if self.reference is None:
                 self.stop("no reference recorded")
-            print("SETTLING", flush=True)
-            _, last = self.settle("settle", cfg["settle_min_s"], cfg["settle_cap_s"])
+            # Rev 6.4: a new boot settles as long as a burn-in (D2's slow first hour), capped at
+            # 2 h; the reference stays the launch's burn-in reference.
+            lo, hi = ((cfg["reboot_settle_min_s"], cfg["reboot_settle_cap_s"]) if self.new_boot
+                      else (cfg["settle_min_s"], cfg["settle_cap_s"]))
+            print("SETTLING" + (" (new boot)" if self.new_boot else ""), flush=True)
+            t_settle = self.clock()
+            _, last = self.settle("settle", lo, hi)
             recent = {m: statistics.median(r["readings"][m] for r in last) for m in MEMBERS}
+            self.sentinel_rec({"type": "settle_compare", "new_boot": self.new_boot,
+                               "ratios": {m: recent[m] / self.reference[m] for m in MEMBERS}})
             if not self.set_pass(recent):
-                self.stop("restart settling failed its comparison with the original reference")
+                self.stop(("new-boot" if self.new_boot else "restart")
+                          + " settling failed its comparison with the original reference")
             opener = self.run_set("settle")
             open_pass = opener["pass"]
+            # The settling span is not block work: the projection does not scale it (3.4).
+            self.sentinel_rec({"type": "settle_span", "start": t_settle, "end": self.clock()})
             print("RESUME", flush=True)
         self.window_start = None
         self.last_set_end = self.clock()
@@ -1194,7 +1262,8 @@ class Run:
         crash_at = self.inject.get("crash_after_fits")
         res = self.call("fit", it)
         base = {"id": it["id"], "cell": it["cell"], "block": it["block"],
-                "window": cur["window"], "session": self.session, "clock": round(self.clock(), 1),
+                "window": cur["window"], "session": self.session, "boot_seq": self.boot_seq,
+                "clock": round(self.clock(), 1),
                 "pid": self.worker.pid, "worker_seq": self.worker_seq, "kind": it["kind"],
                 "task": it["task"], "member": it["member"], "design": it["design"]["key"],
                 "counts": res["counts"], "rows": res["rows"],
@@ -1255,7 +1324,11 @@ class Run:
     def project(self, blocks: dict, start: float | None) -> None:
         q = self.queue["blocks"]
         est_b1 = sum(it["est_s"] for it in q[0])
-        wall_b1 = self.clock() - (start if start is not None else 0.0)
+        start = start if start is not None else 0.0
+        # Rev 6.4: restart settling inside block 1 counts in the run clock but is not scaled.
+        settling = sum(r["end"] - r["start"] for r in _jsonl(self.f_sent)
+                       if r.get("type") == "settle_span" and r["start"] >= start)
+        wall_b1 = self.clock() - start - settling
         trims = self.queue["trim_items"]
         trimmed: list[str] = []
 
@@ -1309,7 +1382,8 @@ def cmd_status(args) -> None:
     left = {b: len(v) for b, v in st["blocks"].items()}
     print(json.dumps({"fits": st["fits"], "left_per_block": left, "windows": st["closed"].count(
         "pass"), "discarded": st["closed"].count("discarded"), "crash": st["closed"].count(
-        "crash"), "restarts": st["restarts"], "blocks_done": sorted(st["block_end"]),
+        "crash"), "restarts": st["restarts"], "boots": st["boot_seq"] + 1,
+        "blocks_done": sorted(st["block_end"]),
         "projection": st["projection"] and st["projection"]["hours"],
         "stopped": st["stopped"], "finished": st["finished"]}))
 
@@ -1426,7 +1500,7 @@ def main() -> None:
     p = sub.add_parser("run")
     p.add_argument("--out", required=True)
     p.add_argument("--inject", help="dry queues only: JSON with crash_after_fits, "
-                   "slow_window_sets, slow_factor, projection_add_h")
+                   "slow_window_sets, slow_factor, slow_settle_factor, projection_add_h")
     args = parser.parse_args()
     sys.path.insert(0, str(PROBES.parents[2] / "external-review" / "library-audit-2026-12-06"))
     {"designs": cmd_designs, "queue": cmd_queue, "hull": cmd_hull, "run": cmd_run,

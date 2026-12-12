@@ -1,8 +1,12 @@
-# X138 runner brief: calibration run p02c, attempt 2 (plan A1 rev 6.3, section 3)
+# X138 runner brief: calibration run p02c, attempt 3 (plan A1 rev 6.4, section 3)
 
 Attempt 1 (rev 6.2) stopped on its discard rule; its records are on `claude/x138-calibrate-c`
-(PR #1589). Plan section 7 gives the diagnosis. This brief runs attempt 2 on branch
-`claude/x138-calibrate-d`. Do not check out, merge or push to `claude/x138-calibrate-c`.
+(PR #1589), diagnosed in plan section 7. Attempt 2 (rev 6.3) stopped when the cloud VM
+rebooted; its records are on `claude/x138-calibrate-d` (PR #1592), and plan section 8 gives the
+change: the harness now resumes across a VM reboot when the hardware matches and the new boot's
+sentinels match the original reference. This brief runs attempt 3, a fresh run, on branch
+`claude/x138-calibrate-e`. Do not check out, merge or push to `claude/x138-calibrate-c` or
+`claude/x138-calibrate-d`, and do not use their records.
 
 Run-only, Sonnet 5.5 medium. Do not change code, the harness, `queue.json`, `heavy.json`, the
 designs or any setting; do not rerun anything to change a result. Never open, print, summarise,
@@ -20,10 +24,10 @@ else.
 section 3. One command, `run`, is one parent process that does everything in order: environment
 and hull checks, a burn-in of sentinel sets (at least 1 h, at most 3 h), then three blocks of fits
 in about 30-minute windows closed by sentinel sets, a single projection after block 1, then
-blocks 2 and 3. Planned about 16-18 h: attempt 1's speed gives about 17.9 h plus requeue. The
-run stops itself at 20 h of run clock. Launch within 15 minutes of the session's start: a
-typical run then ends by about 18.5 h of session time, and a run that reaches the hard stop by
-about 20.3 h. The queue
+blocks 2 and 3. Planned about 13-18 h of run clock: attempt 2's speed gives about 13.1 h,
+attempt 1's about 17.9 h, plus requeue, plus 1-2.5 h for each VM reboot. The run stops itself
+at 20 h of run clock; downtime during a reboot is not counted, so session time can be longer.
+Launch within 15 minutes of the session's start. The queue
 (`queue.json`, `heavy.json`) and the engine designs (`p02c-designs/`) are already committed;
 do not regenerate them.
 
@@ -35,11 +39,13 @@ cd /home/user/cleverly-tmle && git fetch origin claude/x138-cost \
 uv venv --python 3.13 && uv sync --locked --extra dev
 PY=/home/user/cleverly-tmle/.venv/bin/python
 cd /home/user/cleverly-beta-plans && git fetch origin claude/x138-plan \
-  && git checkout -B claude/x138-calibrate-d FETCH_HEAD
+  && git checkout -B claude/x138-calibrate-e FETCH_HEAD
 git fetch origin main && git show origin/main:tools/wait_run.py > /tmp/p02c-wait_run.py
 OUT=rows/X138/probes/p02c-records
 nproc --all
-env | grep -E '^(OMP|OPENBLAS|MKL|VECLIB_MAXIMUM|NUMEXPR|BLIS)_NUM_THREADS=' || echo "no thread vars"
+env | grep -E '^(OMP|OPENBLAS|MKL|VECLIB_MAXIMUM|NUMEXPR|BLIS)_NUM_THREADS=|^P02C_TEST_' || echo "no thread vars"
+grep -m1 'model name' /proc/cpuinfo
+ls $OUT   # only queue.json and heavy.json: no progress.jsonl from an earlier attempt
 $PY rows/X138/probes/p02c_calibrate.py hull --out $OUT
 ```
 
@@ -49,7 +55,9 @@ less than 4, report that and do not launch.
 
 Thread variables: this run is the exception to the usual rule. Leave every OMP/BLAS thread
 variable **unset** (the harness limits threads itself with `thread_limit` and refuses to start
-if one is set). If the `env` line prints any, `unset` them in the shell that launches the run.
+if one is set). If the `env` line prints any, `unset` them in the shell that launches the run. It also lists
+`P02C_TEST_*` variables, which are dry-test hooks: `unset` them too (the harness refuses a real
+run with one set). Write the `model name` line into the report.
 
 `hull` must print `HULL OK` as its last line (it reproduces the plan's out-of-hull list). If it
 prints `HULL MISMATCH`, do not launch: report its output.
@@ -64,20 +72,22 @@ Scratch: `/tmp/p02c-run.log`, `/tmp/p02c-run.log.ckpt.log`, `/tmp/p02c-wait_run.
 
 ```bash
 cd /home/user/cleverly-beta-plans
-CKPT='git add -f rows/X138/probes/p02c-records; for d in rows/X138/probes/p02c-attempt-*; do [ -d "$d" ] && git add -f "$d"; done; git commit -qm "X138 p02c checkpoint"; git push -q origin claude/x138-calibrate-d'
+CKPT='git add -f rows/X138/probes/p02c-records; for d in rows/X138/probes/p02c-attempt-*; do [ -d "$d" ] && git add -f "$d"; done; git commit -qm "X138 p02c checkpoint"; git push -q origin claude/x138-calibrate-e'
 nohup $PY rows/X138/probes/p02c_calibrate.py run --out $OUT >> /tmp/p02c-run.log 2>&1 &
 echo $! > /tmp/p02c.pid
 ```
 
 Use `>>` (append) so a relaunch keeps the earlier log. The log prints `BURN-IN`, `BURN-IN END`,
 one line per grid fit, `sealed fit done (...)` for sealed fits (no timing, by design),
-`WINDOW <i> pass|discarded`, `BLOCK <b> END`, `PROJECTION <h> h`, possibly `TRIM ...`, and at the
-end `RUN COMPLETE` or `STOP: <reason>`.
+`WINDOW <i> pass|discarded`, `BLOCK <b> END`, `PROJECTION <h> h`, possibly `TRIM ...`, after a
+relaunch `RESTART <n>: ... same boot|new boot <k>`, `SETTLING`, `RESUME`, and at the end
+`RUN COMPLETE` or `STOP: <reason>`.
 
 ## Keep the session alive
 
-Cloud machines restart when a session sits idle, which kills background jobs. Keep the session
-active for the whole run: never end the turn while the run is going. Each check is one
+Cloud machines restart when a session sits idle, which kills background jobs, and they can
+reboot even when it is active (attempt 2 met one). Keep the session active for the whole run:
+never end the turn while the run is going, and never run the check in the background. Each check is one
 foreground call, with the Bash tool's timeout at 3300000; it polls the process every 3 minutes,
 pushes a checkpoint every hour, and returns after at most 50 minutes:
 
@@ -104,23 +114,36 @@ timeout 600000 instead, and say so in the report.
 | `RUN COMPLETE` | finished | final push, PR, report |
 | `STOP: <reason>` (exit 2) | a stop rule fired (below) | `archive`, final push, PR, report; do not relaunch |
 | a Python traceback | a bug or a worker error | final push, PR, report the traceback; do not relaunch |
-| neither (killed, machine restart, out of memory) | crash | relaunch at once, unchanged |
+| neither (killed, machine restart or reboot, out of memory) | crash | relaunch at once, unchanged |
 
-**Relaunch after a crash.** Redo the setup's `cd`s and the `PY`/`OUT` lines (not the checkouts if
-the trees are intact), check `git status -s` shows only files under `$OUT`, then run the Launch
-block unchanged. Do it as soon as you can: the harness resumes only within 2 h of the ledger's
-last line and on the same machine boot. It then settles for 40-60 minutes (`RESTART n`,
-`SETTLING`, `RESUME`) before it continues; that is planned. It allows at most two restarts.
+**Relaunch after a crash or a reboot.** You do not decide whether to resume; the harness does.
+As soon as you notice the process is gone (including after the session itself comes back from
+a VM restart), redo the setup's `cd`s and the `PY`/`OUT` lines (not the checkouts if the trees
+are intact), check the thread variables and `P02C_TEST_*` are unset, check `git status -s`
+shows only files under `$OUT`, then run the Launch block unchanged and go back to the polling
+loop. The harness then:
+
+- on the same machine boot, resumes if the gap since the ledger's last line is at most 2 h,
+  and settles for 40-60 minutes;
+- on a new boot (after a VM reboot), resumes if the gap is at most 6 h and `nproc` and the CPU
+  model match the launch, and settles for 60-120 minutes (`SETTLING (new boot)`);
+- in both cases compares the settled sentinels with the original reference, then prints
+  `RESUME`, or stops with `STOP:`.
+
+Settling is planned, not a fault. At most two restarts of either kind are allowed. If `$OUT` or
+its `progress.jsonl` is gone after a reboot, do not restore it from a checkpoint commit: report
+that and stop.
 
 **Stop rules.** The harness enforces each one itself and prints `STOP: <reason>`; you never decide
 one. Each ends the attempt, and nothing in it is fitted:
 
-- the burn-in did not settle by 3 h, or a restart did not settle by 1 h or failed its
-  comparison with the original reference;
+- the burn-in did not settle by 3 h, or a restart did not settle by its cap (1 h same boot,
+  2 h new boot) or failed its comparison with the original reference;
 - more than 25% of windows discarded (checked from the 8th window on);
 - the projection after block 1 exceeds 18 h even after trimming (it trims up to three heavy
   cells first, which is planned and not a stop);
-- a restart more than 2 h after the ledger's last line, on a different boot, or a third restart;
+- a restart more than 2 h (same boot) or 6 h (new boot) after the ledger's last line, a
+  restart with a different `nproc` or CPU model, or a third restart;
 - the run clock reached 20 h.
 
 After any `STOP:`, save the `status` line for the report, then archive the attempt, which moves
@@ -128,11 +151,11 @@ its records to `rows/X138/probes/p02c-attempt-<i>/` and hashes `sealed.jsonl` wi
 
 ```bash
 $PY rows/X138/probes/p02c_calibrate.py status --out $OUT
-$PY rows/X138/probes/p02c_calibrate.py archive --out $OUT --attempt 2
+$PY rows/X138/probes/p02c_calibrate.py archive --out $OUT --attempt 3
 ```
 
-`--attempt 2` is required: attempt 1's folder is on another branch, so the default would reuse
-the name `p02c-attempt-1`.
+`--attempt 3` is required: attempts 1 and 2 are on other branches, so the default would reuse
+the name `p02c-attempt-1`. Archive only after a `STOP:`; a completed run stays in `$OUT`.
 
 Do not start a new attempt; the row thread decides that. Do not relaunch a stopped attempt
 either: the harness refuses, by design.
@@ -143,10 +166,12 @@ either: the harness refuses, by design.
 cd /home/user/cleverly-beta-plans && eval "$CKPT"
 ```
 
-Open one PR from `claude/x138-calibrate-d` into `claude/x138-plan`, titled "X138 calibration
-records (p02c attempt 2)". Report to the X138 thread ("Finish X138 part A") once, with:
+Open one PR from `claude/x138-calibrate-e` into `claude/x138-plan`, titled "X138 calibration
+records (p02c attempt 3)". Report to the X138 thread ("Finish X138 part A") once, with:
 
-- the PR link and `nproc --all`;
+- the PR link, `nproc --all` and the CPU `model name`;
+- every `RESTART` line from the log (same or new boot, gap), and whether the session itself
+  was interrupted;
 - `RUN COMPLETE`, or the `STOP:` line, or the traceback;
 - the `status` line (fits, windows passed, discarded, crash, restarts, projection; after a stop,
   the one saved before `archive`);
