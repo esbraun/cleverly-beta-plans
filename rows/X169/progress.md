@@ -39,9 +39,6 @@
 - Branches: tmle `claude/project-thread-67n30p` (F2), `claude/x169-minors` (#1133),
   `claude/x169-f1-count` (#1134); plans
   `claude/project-thread-67n30p`; runner results `claude/x169-f2-moves` (+ `-ckpt`).
-- Running jobs: the comparison runner. The first runner thread (12-10) never ran (settings-load
-  error); a new runner was requested from the coordinator 12-11 on the same brief (OLD 4b50873d,
-  NEW 4934a8ef: later F2 commits change only the guard and docs, so moves are unaffected).
 - F2 MERGED 12-12 18:28Z: cleverly-tmle #1150 (squash `eaae9225`), regenerated
   survival-ctmle study included, all gates pass, CI green.
 - Running jobs: none.
