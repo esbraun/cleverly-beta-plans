@@ -1,0 +1,17 @@
+{
+ "cell_id": "X160-pilot-rank20-nokeep",
+ "route": "../../rows/X136/X160-scale/x160_routes.py:rank",
+ "data": {
+  "family": "point",
+  "p": 100,
+  "outcome": "binary",
+  "n": 20000
+ },
+ "learner": "L0",
+ "repeats": 0,
+ "route_options": {
+  "m": 20,
+  "keep_fits": false
+ },
+ "wall_budget_s": 1800
+}

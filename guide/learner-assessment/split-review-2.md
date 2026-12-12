@@ -101,7 +101,7 @@ Counts: 0 blocking, 1 major, 6 minor, 2 nits.
 
 ### m5. X132: the slope-near-1 law has a comparison cell but no pilot gate
 
-- **Location.** `rows/X132/scope.md`, "Validation study". Review 1 M3 fix, last bullet.
+- **Location.** `rows/X132/scope.md` (closed row; at plans ae1962b0f5), "Validation study". Review 1 M3 fix, last bullet.
 - **Defect.** The law is the row's own construction. Nothing yet shows that an omitted interaction
   with weak overlap keeps the logistic recalibration slope near 1. The scope reads the slope only as
   a comparison cell, inside the main study. If the slope departs from 1 there, the study's

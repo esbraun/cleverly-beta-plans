@@ -460,6 +460,60 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### X164 (closed 2026-12-12)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 145 | X164 SDR and repeated outcomes (adversarial audit, wave 4) | fixing (thread "Deliver audit row X164"): F1-F4 merged (#1093, #1101); F6 to X137; F5 major (fix 9u): study `cumulative-bound-rate` passed and is registered on cleverly-tmle `claude/x164-f5`; scope `rows/X164/scope.md` | none | merge the F5 PR, close row |
+
+- 2026-12-09 03:4x: X164 claimed by thread "Deliver audit row X164" (re-points the claim in #1484).
+- 2026-12-09 05:2x: X164-F3 (blocker) and X164-F1 (major) filed; fix cleverly-tmle #1093 (fix-table 1e). Eric chose a declared study for X164 alarm A1.
+
+### X157 (closed 2026-12-12)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 138 | X157 Incremental and known stochastic interventions (adversarial audit, wave 3) | fixing (thread "Audit incremental interventions (X157)"); F1-F3, F10 fixed; minors #1073; F6 fixed by X137 (#1143); F7 in cleverly-tmle #1149 (CI) | none | F7 |
+
+### X161 (closed 2026-12-11)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 142 | X161 Learned and optimal treatment rules (adversarial audit, wave 4) | fixing (thread "Deliver audit row X161"): audit at tmle 7f92b9e2 done (promises P1-P32, probes, coverage, findings review 1, R0, R1, fuzzer); findings X161-F1 (major, memory) to F5 (blocker); F2-F5 in cleverly-tmle #1091, F1 in #1094; scope `rows/X161/scope.md` | none | merge #1091 and #1094 after red main (#1088); close-out |
+
+- 2026-12-09 05:xx: X161 fixing (thread "Deliver audit row X161"): X161-F5 blocker and F1 major in the fix table; fixes in cleverly-tmle #1091 (F2-F5) and #1094 (F1).
+
+### X167 (closed 2026-12-11)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 148 | X167 Deep LTMLE and the torch layer (adversarial audit, wave 5) | in progress 2026-12-10, thread "Deliver audit row X167"; scope `rows/X167/scope.md` | none | probes C2-C6, then findings and coverage |
+
+### X174 (closed 2026-12-11)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 155 | X174 Refutation: longitudinal and survival structural tests (adversarial audit, wave 5) | audit done 2026-12-10 by thread "Deliver audit row X174": no blocker or major; minors F1 (checkpoint), F2 (z label); R1 folded in (pass); scope `rows/X174/scope.md` | none | implementation phase: batched minors fix (F1, F2), then close-row |
+
+### Fix-21 (closed 2026-12-11)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 166 | Fix-21 Continuous-time hazards fitted on the window the targets read (bug from X131 Part C P0: censoring fit read the administrative end of follow-up) | plan rev 2.1 `rows/Fix-21/plan.md`; progress `rows/Fix-21/progress.md`; code branch `claude/project-thread-u176r5` | thread "Fix continuous-time censoring fit window" | implementation, PR next |
+
+- 2026-12-07 16:3x: Fix-21 is row order 166; Eric chose code first.
+
+### X160 (closed 2026-12-10)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 141 | X160 Targeting curves, external scores and exposure ranking (adversarial audit, wave 3) | fixing (thread "Work through unclaimed audit rows"); F2 (#1114) and minors (#1123) merged; pass 1 reruns done (plans #1535); heap fix #1127 merged; pass 2 done (plans #1546), its standalone timing read the cache (plan Rev 4) | cache card to Eric | pass 3 reruns |
+### X132 (closed 2026-12-10)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 113 | X132 Inverse-weight calibration and tested balance: binned inverse-weight identity and intervals on the balance tables, per mechanism and node; TMLE estimators only (Eric 2026-11-30); scope `rows/X132/scope.md` | Part A (`point`) merged 2026-12-04 (cleverly-tmle #998, 73047960; study `inverse-weight-calibration`, 19 gated cells pass). Parts B (`plan-B.md` rev B4, longitudinal and blip) and C (`plan-C.md` rev C4, remaining families and designs) planned and reviewed, final for implementation (Eric chose to plan them, 2026-12-04); progress and handoff `rows/X132/progress.md` | none (Eric chose separate families, 2026-12-04) | Part B merged 2026-12-05 (cleverly-tmle #1003, 7fec4e78; study `inverse-weight-calibration-longitudinal`, 106 gated cells pass); Part C families code reviewed, declared study `declared-C.md` rev 2 at tmle 7f60fe2863; next: declared run plus A and B reruns (`brief-declared-C.md`), then the families PR, law CS regeneration, designs PR (2.6)
+
 ### X173 (closed 2026-12-10)
 
 | order | row | status | owner | next step |

@@ -42,10 +42,12 @@
 - Running jobs: the comparison runner. The first runner thread (12-10) never ran (settings-load
   error); a new runner was requested from the coordinator 12-11 on the same brief (OLD 4b50873d,
   NEW 4934a8ef: later F2 commits change only the guard and docs, so moves are unaffected).
+- F2 MERGED 12-12 18:28Z: cleverly-tmle #1150 (squash `eaae9225`), regenerated
+  survival-ctmle study included, all gates pass, CI green.
+- Running jobs: none.
 - Open decisions: none.
-- Next step: F2 PR after the
-  comparison passes (or after a study regeneration if moves differ); F1 items 2-3 after F2 and
-  X138 part A (tmle `claude/x138-cost`, PR #1098).
+- Next step: F1 items 2-3 (price the selection, cost warning) built on X138 part A's branch
+  (tmle `claude/x138-cost`, PR #1098) once it lands; see the x138 API notes in the F1 plan.
 
 ## Log
 
@@ -72,3 +74,4 @@ One dated entry per step, newest last.
 - Next: merge claude/x169-f2-regen into F2 branch, refresh method-evidence page (`python -m tests.studies.evidence.document`), targeted tests + docs_impact, open F2 PR. PR body: regenerated artifacts reflect everything since 659c05bf; only the 188-record move is attributed to F2.
 - Optional follow-up (not F2, after 0.2.11): greedy selection tie tolerance with fixed tie order (~2.2% of records flip under ulp noise).
 - 12-12 14:56Z: regen exit 0, all gates pass (tmle 08ffff43, 7h36m on 4 cores). Fast-forwarded into F2 branch, evidence page refreshed (5683494e). F2 PR tmle #1150 opened, in CI; merge when green, then F1 items 2-3 after X138 part A (#1098).
+- 12-12 18:28Z: CI fixes on #1150 (planted-collinearity draw kept away from the alias tolerance; interval-audit screen row; prose paragraph split); CI green; #1150 merged (`eaae9225`). TRACKER row 9q dropped.

@@ -2,6 +2,8 @@
 
 ## Current state (2026-12-07 17:30Z)
 
+- 2026-12-11: **F1 and F3 merged** (cleverly-tmle #1146, f3f17919): the study route's step_bound refusal beside targeting='one_step' names targeting= (H13 under survival_model='hazard'); the survival guide row says a contrast loses its interval. F2 was fixed in #1116, F5 in X137 #1130. **All X168 findings are fixed.** Row close waits only on X136/X137/X138 moving or dropping their references to `scale/` and `probes/` files.
+
 - 2026-12-10: **F7 merged** (cleverly-tmle #1085, 828bb2c7) and **F4 merged** (#1104, 81851842: hazard fits read every unit at risk for the positivity check). Remaining: F5 (owner X137), minors F1-F3 PR.
 
 
