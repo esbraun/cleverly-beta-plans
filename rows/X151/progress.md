@@ -315,3 +315,14 @@ One dated entry per step, newest last.
   coverage 0.79 (F1 by design). Card cmsg_01SGEzGjUnRawkmyRzYxJfL98P9Reb2fGt9p5q686jupkM: [rec]
   cluster-assigned fits take label + df cap only (no multiplier), rerun ~6 clustered rows (floor_stacked,
   arm_means C1, floor_tmle C2, clustered_unequal_cvtmle, fold_variance, + check others); or ship as is.
+- 12-13 16:10Z CORRECTION to the F5 x cluster finding: few_cluster_floor_stacked's laws (and the
+  few-cluster-point-estimands laws) draw treatment per ROW, so it varies within clusters; the first card's
+  "cluster-assigned" premise was wrong and that card is withdrawn. Cause: F5's clustered term kappa=2.42
+  (D6, ~100-cluster laws, where F1's df was large) prices the small-c t penalty that F1's t at K_eff-2
+  already prices at few clusters; with CLUSTER_ARM_TRANSFER False the multiplier is 1+(4.42)/c_fac.
+  The property shards (P0-P11, plans branches claude/x151-regen-property-P*) show the same: plain
+  ate/ey0/ey1 on equal10/unequal_informative have SE ratio 1.21-1.42 at J<=10 (1.06-1.09 at J=39),
+  coverage 0.95-0.98, all passing their one-sided t_reference gate. New card
+  cmsg_01SGEzGjUnRawkmyRzYxJfL9QnUnnj7DnEA9eJSVFrT5Tx: (rec) ship as is, own floor_stacked reds under
+  X151-F5 with a docs note, fix in 0.2.12 by a declared selection study / alt: unstudied rule (label+df
+  only where the cluster df binds) + rerun P0-P11 and ~6 clustered rows (~1,100 core-h, ~3 days).
