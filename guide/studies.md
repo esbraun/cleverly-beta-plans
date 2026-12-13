@@ -157,11 +157,40 @@ someone notices a full disk.
   for a closed row (`x41/`, `X54-l-shard2/`) are deleted, open rows' are kept, and others idle 14
   days are listed (deleted too with `--delete-idle`, for folders that hold only run scratch). It
   deletes only with `--apply`. Every Monday the coordinator's weekly hygiene check runs it on
-  `/mnt/project-files/` (without `--delete-idle`); the local queue thread runs it with the
-  weekly Docker hygiene on `%LOCALAPPDATA%/cleverly/runs` and its outputs root (with
-  `--delete-idle`) and lists stray worktrees with `git worktree list`. Each reads the plan, then
-  reruns with `--apply`. Cloud containers are reclaimed when idle, so cloud scratch needs only the
-  end-of-job step.
+  `/mnt/project-files/` (without `--delete-idle`), reads the plan, then reruns with `--apply`.
+  The local machine sweeps itself (below). Cloud containers are reclaimed when idle, so cloud
+  scratch needs only the end-of-job step.
+
+### The local machine's weekly sweep
+
+Eric asked on 2026-12-13 for regular, organized cleanup of eudaimonia, after the disk fell to
+about 28 GB free. `tools/local_sweep.py` does it in one pass, and the Windows scheduled task
+"cleverly local sweep" runs it with `--apply` every Monday at 06:00 (or at the next logon after
+a missed run), from a detached checkout of `origin/main` at `~/local-queue/plans-main` that it
+refreshes first. It writes `~/local-queue/logs/sweep-<date>.log`.
+
+| step | deletes | keeps |
+| --- | --- | --- |
+| run scratch (`%LOCALAPPDATA%/cleverly/runs/<study>/<key>`) | a run key unchanged for 14 days (`scratch.py --delete-idle` on each study folder) | live keys; a study folder or key with `.keep-scratch`; a study folder in the keep list |
+| outputs roots (`~/x151-regen`) | top-level folders (smoke and `--output` copies) unchanged for 14 days | git worktrees (next step), files, marked or listed folders |
+| worktrees of cleverly-tmle and the plans repo | a worktree unchanged for 14 days, with a clean `git status` and HEAD on a remote branch | the main checkouts, locked worktrees, sessions' `.claude/worktrees`, the sweep's own checkouts, listed ones, anything dirty or unpushed (listed with the reason) |
+| Docker | `tests.canonical.docker_hygiene --apply` from `~/local-queue/tmle-main` at `origin/main` | volumes, running containers, images a study names |
+| caches | `uv cache prune` | archives over 100 MB are listed only |
+
+- **Keep list.** `~/local-queue/keep.txt` holds `<path>  # why, until when` lines. Use it for a git
+  worktree a queued job still needs (a `.keep-scratch` file there would dirty the tree the run
+  checks); use `.keep-scratch` for anything else. The local queue thread adds an entry when it
+  queues a job that resumes from a checkout or scratch, and removes it when the job's results are
+  pushed.
+- **Hold.** `~/local-queue/HOLD` (one line: why, until when) skips the sweep. A timing run such as
+  the X138 calibration writes it before launch and removes it at the end.
+- **End of job still comes first.** The sweep is the backstop for the end-of-job and row-close
+  steps above, not a replacement: the local queue thread still deletes a job's worktree, scratch
+  and outputs once its results are pushed and reported, and superseded runs' leftovers at once.
+- **Reading the log.** The local queue thread reads each Monday's log, deals with every `keep ...
+  (uncommitted changes)` and `(HEAD is on no remote branch)` line older than a month (push, or
+  ask the owner), and mentions the freed space in its next report. Run it by hand with
+  `python tools/local_sweep.py` (a dry run) before any large first sweep.
 
 ## Red cells
 
