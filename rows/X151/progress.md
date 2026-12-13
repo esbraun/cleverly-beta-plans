@@ -301,3 +301,17 @@ One dated entry per step, newest last.
   red already in red_cells.py (same estimate/SE as before; coverage moved 0.949 -> 0.969 with the CI
   change). L-D3R (rerun-10) started. Still waiting: C1R, C2R, S3R, P5R, P8R, L-D3R, L-A2R, L-A1, and
   Eric's arm_indexed card.
+- 12-13 ~15:30Z S3R partial (13/30 at 7b31d2e0b3): 10 rc=0 rows cherry-picked (tmle 6e742d0390); S3R
+  relaunching its 17 unfinished rows. 3 rc=1 harness stops fixed (tmle 76288f0616 refuter_sampled
+  F5 label; 2bb34771ae few_cluster_fold_variance F1 withheld df; 81dc61a847 fold_evaluated_strata
+  constant-arm SE + stale stored-curve witness; provenance entry). rerun-11.md (S3R2 at 81dc61a847)
+  requested. C1R out of disk (card cmsg_01SGEzGjUnRawkmyRzYxJfL92hK2TDBded5k7HhRdC1GTr).
+- 12-13 ~15:40Z FINDING (F5 x clusters): few_cluster_floor_stacked has 64 fails. Reference SE ratio 0.93-0.99
+  pre-F5 -> 1.06-1.43; refit of 25 draws/cell shows F5 multiplier is the whole jump (median 1.70 at
+  equal10 J=8, 1.85 unequal J=8, 1.20 at J=30). Treatment is cluster-assigned there; D6's law varied
+  treatment within clusters (ICC 0), so the clustered factor was never tested on cluster-assigned
+  designs, where CV3 already carries cluster leverage. iid_t_control and candidate_pooled fails follow
+  from the inflated positive. Separately unequal j4 withholds 794/4000 (F1 lead, K_eff<3): all-draw
+  coverage 0.79 (F1 by design). Card cmsg_01SGEzGjUnRawkmyRzYxJfL98P9Reb2fGt9p5q686jupkM: [rec]
+  cluster-assigned fits take label + df cap only (no multiplier), rerun ~6 clustered rows (floor_stacked,
+  arm_means C1, floor_tmle C2, clustered_unequal_cvtmle, fold_variance, + check others); or ship as is.
