@@ -213,3 +213,20 @@ AssertionError: equal10__v2_j4: the fit reports reference_df None, not in [1, J 
 run scratch: /root/.cache/cleverly/runs/missingness-tilt-inference/f5973ccddcaf
 regenerating targeted missingness tilt intervals: 8400 x n=1000
 scenario sizes: {'in_sample_4k': 4000}
+wrote 6 artefacts and a manifest to /tmp/claude-0/x151-regen-S3-out-missingness_tilt_inference
+kept the host scratch /root/.cache/cleverly/runs/missingness-tilt-inference/f5973ccddcaf for audit
+copied 8 files from /tmp/claude-0/x151-regen-S3-out-missingness_tilt_inference to /tmp/claude-0/x151-regen-S3/tests/canonical/missingness_tilt_inference
+=== missingness_tilt_inference rc=0
+=== fold_evaluated_strata 02:46
+warning: python is 3.13.14, not the declared 3.13.7
+warning: numpy is 2.5.5, not the declared 2.4.6
+warning: scipy is 1.18.1, not the declared 1.18.0
+warning: pandas is 3.1.2, not the declared 3.0.5
+warning: scikit_learn is 1.9.1, not the declared 1.9.0
+warning: joblib is 1.6.0, not the declared 1.5.3
+run scratch: /root/.cache/cleverly/runs/fold-evaluated-strata/85810d6ccc15
+regenerating Fold-evaluated CV-TMLE with baseline strata: 2000 x n=1000
+/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/externals/loky/backend/resource_tracker.py:444: UserWarning: resource_tracker: There appear to be 10 leaked semlock objects to clean up at shutdown: {'/loky-4251-jq1qol8j': 1, '/loky-4251-sodfest2': 1, '/loky-4251-mwii5wjv': 1, '/loky-4251-_vcieitf': 1, '/loky-4251-uc7k6zh1': 1, '/loky-4251-ztm9k5c3': 1, '/loky-4251-bcktirgw': 1, '/loky-4251-dqkyxxiw': 1, '/loky-4251-300bhqmh': 1, '/loky-4251-9u5gm2nz': 1}
+  warnings.warn(
+/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/externals/loky/backend/resource_tracker.py:444: UserWarning: resource_tracker: There appear to be 6 leaked folder objects to clean up at shutdown: {'/dev/shm/joblib_memmapping_folder_4251_a80d0a56ebd64ab790b0f153f16cbe8d_899d3ec452724224af40b8780ec4fd7c': 1, '/dev/shm/joblib_memmapping_folder_4251_25b2666282d6491f921b7d2395c9c69e_886143ae67c24e3da65cc5d7ae672c0a': 1, '/dev/shm/joblib_memmapping_folder_4251_0f3dabc9ba94458496f24c6616385954_263677ba076e46faa3b6eadb6e511d00': 1, '/dev/shm/joblib_memmapping_folder_4251_530d059d376b4d658ffec85585877aa0_ec53a595fef94936abf4a2bd2de7511a': 1, '/dev/shm/joblib_memmapping_folder_4251_251511cd129b4404aeef294d143982af_53780073fa844afaa41e96206afcd464': 1, '/dev/shm/joblib_memmapping_folder_4251_a80d0a56ebd64ab790b0f153f16cbe8d_f9d86904c256402ca7fa6688c7a4d032': 1}
+  warnings.warn(
