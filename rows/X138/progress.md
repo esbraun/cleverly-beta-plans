@@ -85,3 +85,4 @@ One dated entry per step, newest last.
 - 2026-12-12: attempt 2 stopped on a VM reboot; rev 6.4 (reboot-tolerant), review 9; attempt 3 requested.
 - 2026-12-12: attempt 3 stopped (spells); Fable rev 7 draft, reviews 10 and 11, rev 7.1 (5794a066); card to Eric on how to finish.
 - 2026-12-12 16:49Z: Eric chose the laptop run; rev 7.2 (Windows, core pinning, idle pre-flight) and local brief written.
+- 2026-12-13 23:00Z: laptop run not started; local queue order L-D3R, L-A2R, L-A1, then X138 (coordinator asks Eric to disable Windows Automatic Maintenance before launch). #1098 conflicts with main: merge main only with the COSTS commit. Remaining after the run: p03c fit + --final, COSTS, implementation review, notebook, witnesses, merge #1098.
