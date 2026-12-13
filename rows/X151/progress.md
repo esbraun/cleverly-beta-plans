@@ -370,3 +370,14 @@ One dated entry per step, newest last.
 - Card `cmsg_01SGEzGjUnRawkmyRzYxJfL9Ex5ZWpddoa49s2pDaHL6Pc` asks whether X151-F5 owns this and the learner-assessment-reassignment reds (recommended) or whether known design weights are exempted now.
 - S3R is relaunching the 4 rows left: `learner_assessment_point` (resume) and the three `ctmle_oat_per_arm_parametric*` rows, at the same RUN `7b31d2e0b3`.
 - 17:25Z S3R2 (rerun-11) all 3 rows rc=0, no reds: fold_evaluated_strata, few_cluster_fold_variance, refuter_sampled cherry-picked (tmle `7634036224`).
+
+### 2026-12-13 17:50Z: C1R few_cluster_arm_means collected
+
+- C1R `few_cluster_arm_means` rc=0, collected to tmle `35fe42bf05`. Its content is identical to runner commit `1430f0a3c7`. The run log is on plans branch `claude/x151-regen-few_cluster_arm_means-r9` `a43dda6a06`.
+- 21 positive cells are red, all `few_cluster_reference` `t_reference` cells at J=4 (and two at J=5). 16 of them were red in the prior record too, and 5 are new (`unequal_informative` j4 ey0/ey1, known and estimated).
+- The cause is that withheld draws count as uncovered, together with F5 over-width:
+  - F1 now withholds draws with fewer than 3 effective clusters (`no_cluster_variance`): 1,052 of 5,985 at `unequal_arms` j4, against 0 before.
+  - On the draws that report, coverage is 0.96-0.98 (before: 0.91-0.94), and the SE ratio is 1.3-1.8.
+  - So the intervals are not anti-conservative. The lower all-draw coverage is F1's refusal working as designed.
+- Ledger owners: X151-F5 for the over-width, as with floor_stacked. The J=4 withholding is the F1 refusal, so name X151-F1 in the CLAIMS reason. Check the existing few-cluster j4 owner entries for these cells at the ledger step.
+- Runner note: the few-cluster finalize spool needs about 6 GB of disk beside the checkpoints and about 9.7 GB of RAM.
