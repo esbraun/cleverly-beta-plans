@@ -326,3 +326,8 @@ One dated entry per step, newest last.
   cmsg_01SGEzGjUnRawkmyRzYxJfL9QnUnnj7DnEA9eJSVFrT5Tx: (rec) ship as is, own floor_stacked reds under
   X151-F5 with a docs note, fix in 0.2.12 by a declared selection study / alt: unstudied rule (label+df
   only where the cluster df binds) + rerun P0-P11 and ~6 clustered rows (~1,100 core-h, ~3 days).
+- 12-13 15:53Z Eric chose "Ship as is, own reds, fix in 0.2.12" (card cmsg_01SGEzGjUnRawkmyRzYxJfL9QnUnnj7DnEA9eJSVFrT5Tx).
+  Owed before the PR: register few_cluster_floor_stacked's reds (and any other F5 few-cluster width reds)
+  owned by X151-F5 in red_cells.py, a docs note that few-cluster arm intervals are conservative under F5
+  (SE up to ~1.4x at J<=10), and a 0.2.12 item: declared selection study for the clustered term at few
+  clusters (kappa vs F1's K_eff-2 t).
