@@ -331,3 +331,34 @@ One dated entry per step, newest last.
   owned by X151-F5 in red_cells.py, a docs note that few-cluster arm intervals are conservative under F5
   (SE up to ~1.4x at J<=10), and a 0.2.12 item: declared selection study for the clustered term at few
   clusters (kappa vs F1's K_eff-2 t).
+
+### 2026-12-13 16:40Z: arm_indexed registered; band-rerun list; red-cell ledger triage
+
+- tmle 0b690d0937: the arm_indexed_cvtmle record (Eric 15:53Z accepted its 2 interval cells as
+  X151-F5 reds). tmle 7fbea6aed4: `band_rerun.REGENERATED` lists the nine X151 full regens
+  (adaptive-iptw, canonical-multi-arm-tmle, canonical-stratified-tmle,
+  clustered-cross-fitted-ltmle, composite-missing-drtmle, ctmle-oat-per-arm,
+  default-simultaneous-bands, mar-attributable-tmle, multi-arm-mar-drtmle,
+  stacked-mar-arm-indexed-cvtmle) and deletes the 3 stale `band_rerun/complete-rerun.json`
+  sidecars. `test_band_rerun.py` + `test_study_provenance.py` pass (needs a NON-shallow clone:
+  a shallow one fails every ancestry check). Evidence pages owed: default-simultaneous-bands.md,
+  randomized-multi-arm-missing-outcome-dr-tmle.md and observational-missing-data-dr-tmle.md
+  still cite the deleted sidecars.
+- Red-cell ledger (`red_cells.findings`, 111 findings at 7fbea6aed4). Do the ledger ONCE after the
+  last record lands; this triage is the starting point:
+  - Owner X151-F5 (over-wide intervals; Eric's 15:53Z ship-as-is choice): few-cluster-floor-stacked
+    88 unowned reds (t_reference, iid_t_control, cluster_jackknife candidates, truth row SE ratio
+    1.64); clustered-unequal-cvtmle cluster_robust (SE ratio 1.05-1.11) and its iid control (joint
+    clause); stacked-mar-arm-indexed-cvtmle 2 cells (study must move to `reporting`).
+  - learner-assessment-reassignment truth L1/ate: SE ratio 1.041 -> 1.135, coverage 0.958 ->
+    0.986, n=1000, unclustered. F5 widening on Kish-small arm weights (heavy-weight law). NOT a
+    cluster case: confirm the cause at impl review, then owner X151-F5 (conservative).
+  - Pending reruns: adaptive-iptw-pairing hook agreement (L-A2R).
+  - canonical-stratified-drtmle paired ate[V=2] underpowered calibration leg (0.0618 vs 0.05):
+    check against the prior record at impl review.
+  - Stale owners to drop (now green): multi-arm-ctmle-selector x2, stratified-drtmle truth,
+    stratified-tmle x3, ctmle-derivative truth, few-cluster j4 t_reference x3, multi-arm-mar-drtmle
+    ate calibration, small-sample-wald lognormal06_ey1, stratified-drtmle-foldwise (owner +
+    exception).
+- C1R: disk full (40 MB); its safety check refuses deleting its plans clone. Eric 15:58Z: free disk
+  another way (caches, pushed tarballs, temp files), then finalize from checkpoints.
