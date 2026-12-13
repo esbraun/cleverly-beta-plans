@@ -126,3 +126,30 @@ retry loop: 800 groups, workers 14, chunk 8
 drtmle 1.1.2
 commit 538a3a264c1ca984b6d88978ca7f96165f43152c
 R R version 4.5.2 (2025-10-31)
+C:\Users\erics\x151-regen\windows_map_release.py:55: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  part = pd.read_csv(
+reporting policy: published scientific failures:
+statistical property:
+                 property                  cell     role    n  replicates  failed_replicates    truth  mean_estimate      bias  bias_se  bias_ci_lower  bias_ci_upper  bias_margin  standardized_bias bias_equivalent bias_discriminated  root_n_bias  empirical_se  mean_std_error  se_ratio  coverage  coverage_ci_lower  coverage_ci_upper  rejection_rate  rejection_ci_lower  rejection_ci_upper  nominal_size rate_sizes  slope  slope_ci_lower  slope_ci_upper  se_ratio_ci_lower  se_ratio_ci_upper  coverage_gain_ci_lower  coverage_gain_ci_upper  passed  property_passed
+double_robust_contraction outcome_correct_n4000 positive 4000         600                  0 0.263673       0.264573  0.000900 0.000826      -0.001235       0.003035     0.005059           0.044472            True              False     0.056919      0.020237        0.018947  0.936283  0.930000           0.898771           0.954158            1.00            0.991208            1.000000          0.05        NaN    NaN             NaN             NaN                NaN                NaN                     NaN                     NaN   False            False
+        double_robustness     treatment_correct positive 2000         600                  0 0.263673       0.267995  0.004323 0.001104       0.001469       0.007176     0.006763           0.159788           False              False     0.193312      0.027052        0.027113  1.002239  0.948333           0.920445           0.968809            1.00            0.991208            1.000000          0.05        NaN    NaN             NaN             NaN                NaN                NaN                     NaN                     NaN   False            False
+     interval_calibration   correctly_specified positive 2000        1600                  0 0.263673       0.263634 -0.000038 0.000689      -0.001816       0.001739     0.006892          -0.001389            True              False    -0.001713      0.027566        0.026729  0.969631  0.948125           0.932145           0.961366            1.00            0.996694            1.000000          0.05        NaN    NaN             NaN             NaN            0.92808           1.014804                     NaN                     NaN   False            False
+    root_n_and_efficiency                 n_500 positive  500         400                  0 0.263673       0.262771 -0.000902 0.002775      -0.008085       0.006282     0.013876          -0.016242            True              False    -0.020158      0.055506        0.055623  1.002111  0.935000           0.896523           0.962664            0.99            0.968851            0.998315          0.05        NaN    NaN             NaN             NaN                NaN                NaN                     NaN                     NaN   False            False
+
+score audit (both implementations, shared bar):
+           implementation                scenario  replicate    n  score_max  score_threshold  score_passed  solver_reported solver_passed  bound_active
+       drtmle-r-multi-arm multi_arm_binary_drtmle         17 2000   0.000005         0.000003         False            False           NaN         False
+cleverly-multi-arm-drtmle multi_arm_binary_drtmle         20 2000   0.000118         0.000003         False             True         False         False
+       drtmle-r-multi-arm multi_arm_binary_drtmle         20 2000   0.000003         0.000003         False            False           NaN         False
+       drtmle-r-multi-arm multi_arm_binary_drtmle        264 2000   0.000003         0.000003         False            False           NaN         False
+cleverly-multi-arm-drtmle multi_arm_binary_drtmle        589 2000   0.000018         0.000003         False             True         False         False
+       drtmle-r-multi-arm multi_arm_binary_drtmle        704 2000   0.000005         0.000003         False            False           NaN         False
+
+solver health (subject only):
+           implementation                scenario  replicate    n  score_max  score_threshold  score_passed  solver_reported solver_passed  bound_active
+cleverly-multi-arm-drtmle multi_arm_binary_drtmle         20 2000   0.000118         0.000003         False             True         False         False
+cleverly-multi-arm-drtmle multi_arm_binary_drtmle        589 2000   0.000018         0.000003         False             True         False         False
+wrote 7 artefacts and a manifest to C:\Users\erics\x151-regen\x151-regen-multi_arm_drtmle-r4-out
+kept the volume key cleverly-cache:/cache/canonical-multi-arm-drtmle/3c0ae9931f81 for audit
+kept the host scratch C:\Users\erics\AppData\Local\cleverly\runs\canonical-multi-arm-drtmle\3b55f072c722 for audit
+copied 9 files from C:\Users\erics\x151-regen\x151-regen-multi_arm_drtmle-r4-out to C:\Users\erics\x151-regen\x151-regen-multi_arm_drtmle-r4\tests\canonical\multi_arm_drtmle
