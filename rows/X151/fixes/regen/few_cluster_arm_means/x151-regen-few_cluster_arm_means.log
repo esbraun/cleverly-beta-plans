@@ -1,2 +1,19 @@
 run scratch: /root/.cache/cleverly/runs/few-cluster-arm-means/de7d54e608bf
 regenerating the clustered interval floor of the arm means: 3000 x n=200
+/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/externals/loky/backend/resource_tracker.py:444: UserWarning: resource_tracker: There appear to be 10 leaked semlock objects to clean up at shutdown: {'/loky-2163-xoyutj5z': 1, '/loky-2163-vpwo3yxv': 1, '/loky-2163-jrjjyq0c': 1, '/loky-2163-7yy4ixmc': 1, '/loky-2163-3b2144p1': 1, '/loky-2163-w9jhy21t': 1, '/loky-2163-i1u7v_ex': 1, '/loky-2163-8s9s4c5q': 1, '/loky-2163-v6fgp8f7': 1, '/loky-2163-a4sn7ux0': 1}
+  warnings.warn(
+/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/externals/loky/backend/resource_tracker.py:444: UserWarning: resource_tracker: There appear to be 6 leaked folder objects to clean up at shutdown: {'/dev/shm/joblib_memmapping_folder_2163_c29ce471233c4ed9b9fefba72cfb168c_5486b3f4c8f44a9cab65eb187acc1a39': 1, '/dev/shm/joblib_memmapping_folder_2163_a4da675f3998465fa5312ee5f508c404_59cec97331a94b818288c9a02d682ef2': 1, '/dev/shm/joblib_memmapping_folder_2163_e22ae7786e0b42479048e2ad976de16b_64a0874e774c40fe9fc02f8298079d28': 1, '/dev/shm/joblib_memmapping_folder_2163_356a525e709d48c58afbb63c6265c2a9_ea3995805c0446f09f202cc910dd4891': 1, '/dev/shm/joblib_memmapping_folder_2163_f875716ab8204b8a9073d174c1af8529_33c707bad16648f98123735048889716': 1, '/dev/shm/joblib_memmapping_folder_2163_c29ce471233c4ed9b9fefba72cfb168c_f849ee89cd7c4f289553e6700adec832': 1}
+  warnings.warn(
+refused: the scratch --output /tmp/claude-0/x151-regen-few_cluster_arm_means-out is not empty
+run scratch: /root/.cache/cleverly/runs/few-cluster-arm-means/de7d54e608bf
+regenerating the clustered interval floor of the arm means: 3000 x n=200
+reusing the cached Python phase in /root/.cache/cleverly/runs/few-cluster-arm-means/de7d54e608bf
+cleverly/properties: reusing 1052164 checkpointed replicates
+/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/externals/loky/backend/resource_tracker.py:444: UserWarning: resource_tracker: There appear to be 10 leaked semlock objects to clean up at shutdown: {'/loky-2998-qjnvj4xn': 1, '/loky-2998-vhvmw483': 1, '/loky-2998-o992ysat': 1, '/loky-2998-kd7aekp1': 1, '/loky-2998-9hpdmtau': 1, '/loky-2998-gn4k69kt': 1, '/loky-2998-dwf4d4or': 1, '/loky-2998-l2erpalx': 1, '/loky-2998-zevew6vx': 1, '/loky-2998-vclg_3is': 1}
+  warnings.warn(
+/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/externals/loky/backend/resource_tracker.py:444: UserWarning: resource_tracker: There appear to be 8 leaked folder objects to clean up at shutdown: {'/dev/shm/joblib_memmapping_folder_2998_cdc747620db44f5c825a74a529b8d1ae_b556b02d510844adaae7e082d410a8ae': 1, '/dev/shm/joblib_memmapping_folder_2998_db9dd1efba3c4a73a6ce253482df7923_a138cf51227d42a6923fa3bc09e93d9d': 1, '/dev/shm/joblib_memmapping_folder_2998_a96e4d47ff3b43ffaac4347925d44a52_05051f5ef5c044779691765caa33a931': 1, '/dev/shm/joblib_memmapping_folder_2998_14b48d8f8de548a89b75c29b69b7f36c_1cdb2b79f5d041429155aff33e8a2445': 1, '/dev/shm/joblib_memmapping_folder_2998_6da880fde4b64e028c78a7797f42c0c9_bb7ead149c054f3d9c09a74dfa0b15b2': 1, '/dev/shm/joblib_memmapping_folder_2998_c2afe99f4f1545eab23e2366957cefc1_61699dd833174a4aa8b9aba51b73a0f4': 1, '/dev/shm/joblib_memmapping_folder_2998_2b294d3f3f794bcca72fc40fd7800680_56536ea686c440f7a1d29a81c80b37a5': 1, '/dev/shm/joblib_memmapping_folder_2998_2b294d3f3f794bcca72fc40fd7800680_b5255f9acb584102a5fd5f24699a4a18': 1}
+  warnings.warn(
+run scratch: /root/.cache/cleverly/runs/few-cluster-arm-means/de7d54e608bf
+regenerating the clustered interval floor of the arm means: 3000 x n=200
+reusing the cached Python phase in /root/.cache/cleverly/runs/few-cluster-arm-means/de7d54e608bf
+cleverly/properties: reusing 1158653 checkpointed replicates
