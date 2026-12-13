@@ -1,2 +1,293 @@
 run scratch: C:\Users\erics\AppData\Local\cleverly\runs\two-phase-tmle\02d09d7ff9b0
 regenerating The augmented two-phase TMLE: 1200 x n=4000
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.38kB 0.0s done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c
+#2 DONE 0.7s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/3] FROM docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c
+#4 resolve docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c 0.0s done
+#4 CACHED
+
+#5 [2/3] RUN install2.r --error --skipinstalled       data.table stringr assertthat mvtnorm hal9001 haldensify lspline ggplot2 scales       latex2exp Rdpack     && Rscript -e "u <- sprintf('https://cran.r-project.org/src/contrib/%s/txshift_0.4.0.tar.gz', c('.', 'Archive/txshift')); ok <- FALSE; for (x in u) if (!ok) ok <- tryCatch({download.file(x, '/tmp/txshift.tar.gz', mode = 'wb'); TRUE}, error = function(e) FALSE); stopifnot(ok)"     && echo "b7d06e0dafcc0aecfececf70a794421d76968290d061453b43f25f737d15bc90  /tmp/txshift.tar.gz" | sha256sum -c -     && R CMD INSTALL /tmp/txshift.tar.gz     && Rscript -e "stopifnot(as.character(packageVersion('txshift')) == '0.4.0')"     && rm /tmp/txshift.tar.gz
+#5 1.746 also installing the dependencies ‘digest’, ‘parallelly’, ‘iterators’, ‘utf8’, ‘abind’, ‘future’, ‘listenv’, ‘foreach’, ‘shape’, ‘generics’, ‘pillar’, ‘tidyselect’, ‘pkgconfig’, ‘globals’, ‘cpp11’, ‘cli’, ‘glue’, ‘lifecycle’, ‘magrittr’, ‘rlang’, ‘stringi’, ‘vctrs’, ‘Rcpp’, ‘origami’, ‘glmnet’, ‘RcppEigen’, ‘dplyr’, ‘tibble’, ‘matrixStats’, ‘future.apply’, ‘gtable’, ‘isoband’, ‘S7’, ‘withr’, ‘farver’, ‘labeling’, ‘R6’, ‘RColorBrewer’, ‘viridisLite’, ‘rbibutils’
+#5 1.746 
+#5 1.779 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/digest_0.6.39.tar.gz'
+#5 1.779 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/parallelly_1.46.1.tar.gz'
+#5 1.779 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/iterators_1.0.14.tar.gz'
+#5 1.779 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/utf8_1.2.6.tar.gz'
+#5 1.779 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/abind_1.4-8.tar.gz'
+#5 1.779 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/future_1.69.0.tar.gz'
+#5 1.779 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/listenv_0.10.0.tar.gz'
+#5 1.779 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/foreach_1.5.2.tar.gz'
+#5 1.780 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/shape_1.4.6.1.tar.gz'
+#5 1.780 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/generics_0.1.4.tar.gz'
+#5 1.780 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/pillar_1.11.1.tar.gz'
+#5 1.780 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/tidyselect_1.2.1.tar.gz'
+#5 1.781 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/pkgconfig_2.0.3.tar.gz'
+#5 1.781 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/globals_0.19.0.tar.gz'
+#5 1.781 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/cpp11_0.5.3.tar.gz'
+#5 2.252 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/cli_3.6.5.tar.gz'
+#5 2.273 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/glue_1.8.0.tar.gz'
+#5 2.303 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/lifecycle_1.0.5.tar.gz'
+#5 2.307 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/magrittr_2.0.4.tar.gz'
+#5 2.322 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/rlang_1.1.7.tar.gz'
+#5 2.329 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/stringi_1.8.7.tar.gz'
+#5 2.356 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/vctrs_0.7.1.tar.gz'
+#5 2.380 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/Rcpp_1.1.1.tar.gz'
+#5 2.421 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/origami_1.0.7.tar.gz'
+#5 2.437 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/glmnet_4.1-10.tar.gz'
+#5 2.475 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/RcppEigen_0.3.4.0.2.tar.gz'
+#5 2.479 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/dplyr_1.2.0.tar.gz'
+#5 2.482 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/tibble_3.3.1.tar.gz'
+#5 2.490 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/matrixStats_1.5.0.tar.gz'
+#5 2.660 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/future.apply_1.20.2.tar.gz'
+#5 2.664 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/gtable_0.3.6.tar.gz'
+#5 2.690 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/isoband_0.3.0.tar.gz'
+#5 2.719 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/S7_0.2.1.tar.gz'
+#5 2.723 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/withr_3.0.2.tar.gz'
+#5 2.821 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/farver_2.1.2.tar.gz'
+#5 2.887 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/labeling_0.4.3.tar.gz'
+#5 2.896 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/R6_2.6.1.tar.gz'
+#5 2.936 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/RColorBrewer_1.1-3.tar.gz'
+#5 2.939 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/viridisLite_0.4.3.tar.gz'
+#5 2.944 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/rbibutils_2.4.1.tar.gz'
+#5 2.983 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/data.table_1.18.2.1.tar.gz'
+#5 3.065 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/stringr_1.6.0.tar.gz'
+#5 3.081 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/assertthat_0.2.1.tar.gz'
+#5 3.199 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/mvtnorm_1.3-3.tar.gz'
+#5 3.204 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/hal9001_0.4.6.tar.gz'
+#5 3.209 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/haldensify_0.2.8.tar.gz'
+#5 3.212 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/lspline_1.0-0.tar.gz'
+#5 3.229 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/ggplot2_4.0.2.tar.gz'
+#5 3.252 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/scales_1.4.0.tar.gz'
+#5 3.329 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/latex2exp_0.9.8.tar.gz'
+#5 3.385 trying URL 'https://p3m.dev/cran/__linux__/noble/2026-03-10/src/contrib/Rdpack_2.6.6.tar.gz'
+#5 4.627 * installing *binary* package ‘digest’ ...
+#5 4.633 * DONE (digest)
+#5 4.870 * installing *binary* package ‘parallelly’ ...
+#5 4.878 * DONE (parallelly)
+#5 5.076 * installing *binary* package ‘iterators’ ...
+#5 5.080 * DONE (iterators)
+#5 5.284 * installing *binary* package ‘utf8’ ...
+#5 5.287 * DONE (utf8)
+#5 5.476 * installing *binary* package ‘abind’ ...
+#5 5.479 * DONE (abind)
+#5 5.674 * installing *binary* package ‘listenv’ ...
+#5 5.677 * DONE (listenv)
+#5 5.868 * installing *binary* package ‘shape’ ...
+#5 5.872 * DONE (shape)
+#5 6.048 * installing *binary* package ‘generics’ ...
+#5 6.051 * DONE (generics)
+#5 6.232 * installing *binary* package ‘pkgconfig’ ...
+#5 6.235 * DONE (pkgconfig)
+#5 6.427 * installing *binary* package ‘globals’ ...
+#5 6.431 * DONE (globals)
+#5 6.653 * installing *binary* package ‘cpp11’ ...
+#5 6.657 * DONE (cpp11)
+#5 6.891 * installing *binary* package ‘cli’ ...
+#5 6.897 * DONE (cli)
+#5 7.076 * installing *binary* package ‘glue’ ...
+#5 7.080 * DONE (glue)
+#5 7.282 * installing *binary* package ‘magrittr’ ...
+#5 7.286 * DONE (magrittr)
+#5 7.502 * installing *binary* package ‘rlang’ ...
+#5 7.506 * DONE (rlang)
+#5 7.799 * installing *binary* package ‘stringi’ ...
+#5 7.805 * DONE (stringi)
+#5 8.205 * installing *binary* package ‘Rcpp’ ...
+#5 8.230 * DONE (Rcpp)
+#5 8.446 * installing *binary* package ‘matrixStats’ ...
+#5 8.452 * DONE (matrixStats)
+#5 8.649 * installing *binary* package ‘S7’ ...
+#5 8.654 * DONE (S7)
+#5 8.823 * installing *binary* package ‘withr’ ...
+#5 8.827 * DONE (withr)
+#5 9.063 * installing *binary* package ‘farver’ ...
+#5 9.067 * DONE (farver)
+#5 9.240 * installing *binary* package ‘labeling’ ...
+#5 9.244 * DONE (labeling)
+#5 9.403 * installing *binary* package ‘R6’ ...
+#5 9.406 * DONE (R6)
+#5 9.588 * installing *binary* package ‘RColorBrewer’ ...
+#5 9.591 * DONE (RColorBrewer)
+#5 9.793 * installing *binary* package ‘viridisLite’ ...
+#5 9.797 * DONE (viridisLite)
+#5 10.03 * installing *binary* package ‘rbibutils’ ...
+#5 10.04 * DONE (rbibutils)
+#5 10.35 * installing *binary* package ‘data.table’ ...
+#5 10.36 * DONE (data.table)
+#5 10.52 * installing *binary* package ‘assertthat’ ...
+#5 10.52 * DONE (assertthat)
+#5 10.70 * installing *binary* package ‘mvtnorm’ ...
+#5 10.70 * DONE (mvtnorm)
+#5 10.87 * installing *binary* package ‘lspline’ ...
+#5 10.87 * DONE (lspline)
+#5 11.06 * installing *binary* package ‘latex2exp’ ...
+#5 11.06 * DONE (latex2exp)
+#5 11.27 * installing *binary* package ‘future’ ...
+#5 11.28 * DONE (future)
+#5 11.45 * installing *binary* package ‘foreach’ ...
+#5 11.45 * DONE (foreach)
+#5 11.63 * installing *binary* package ‘lifecycle’ ...
+#5 11.63 * DONE (lifecycle)
+#5 12.10 * installing *binary* package ‘RcppEigen’ ...
+#5 12.13 * DONE (RcppEigen)
+#5 12.35 * installing *binary* package ‘isoband’ ...
+#5 12.35 * DONE (isoband)
+#5 12.53 * installing *binary* package ‘Rdpack’ ...
+#5 12.53 * DONE (Rdpack)
+#5 12.77 * installing *binary* package ‘vctrs’ ...
+#5 12.78 * DONE (vctrs)
+#5 12.99 * installing *binary* package ‘glmnet’ ...
+#5 12.99 * DONE (glmnet)
+#5 13.18 * installing *binary* package ‘future.apply’ ...
+#5 13.19 * DONE (future.apply)
+#5 13.36 * installing *binary* package ‘gtable’ ...
+#5 13.37 * DONE (gtable)
+#5 13.55 * installing *binary* package ‘scales’ ...
+#5 13.55 * DONE (scales)
+#5 13.75 * installing *binary* package ‘pillar’ ...
+#5 13.75 * DONE (pillar)
+#5 13.95 * installing *binary* package ‘tidyselect’ ...
+#5 13.95 * DONE (tidyselect)
+#5 14.12 * installing *binary* package ‘origami’ ...
+#5 14.13 * DONE (origami)
+#5 14.33 * installing *binary* package ‘stringr’ ...
+#5 14.33 * DONE (stringr)
+#5 14.74 * installing *binary* package ‘ggplot2’ ...
+#5 14.75 * DONE (ggplot2)
+#5 14.96 * installing *binary* package ‘tibble’ ...
+#5 14.96 * DONE (tibble)
+#5 15.15 * installing *binary* package ‘hal9001’ ...
+#5 15.15 * DONE (hal9001)
+#5 15.39 * installing *binary* package ‘dplyr’ ...
+#5 15.40 * DONE (dplyr)
+#5 15.60 * installing *binary* package ‘haldensify’ ...
+#5 15.60 * DONE (haldensify)
+#5 15.60 
+#5 15.60 The downloaded source packages are in
+#5 15.60 	‘/tmp/downloaded_packages’
+#5 15.76 trying URL 'https://cran.r-project.org/src/contrib/./txshift_0.4.0.tar.gz'
+#5 16.81 Content type 'application/x-gzip' length 74247 bytes (72 KB)
+#5 16.81 ==================================================
+#5 17.07 downloaded 72 KB
+#5 17.07 
+#5 17.08 /tmp/txshift.tar.gz: OK
+#5 17.25 * installing to library ‘/usr/local/lib/R/site-library’
+#5 17.25 * installing *source* package ‘txshift’ ...
+#5 17.25 ** this is package ‘txshift’ version ‘0.4.0’
+#5 17.26 ** package ‘txshift’ successfully unpacked and MD5 sums checked
+#5 17.26 ** using staged installation
+#5 17.27 ** R
+#5 17.27 ** inst
+#5 17.27 ** byte-compile and prepare package for lazy loading
+#5 18.67 ** help
+#5 18.70 *** installing help indices
+#5 18.73 ** building package indices
+#5 18.91 ** installing vignettes
+#5 18.91 ** testing if installed package can be loaded from temporary location
+#5 20.09 ** testing if installed package can be loaded from final location
+#5 21.19 ** testing if installed package keeps a record of temporary installation path
+#5 21.19 * DONE (txshift)
+#5 DONE 21.4s
+
+#6 [3/3] WORKDIR /work
+#6 DONE 0.0s
+
+#7 exporting to image
+#7 exporting layers
+#7 exporting layers 5.2s done
+#7 exporting manifest sha256:5bb57a349db9142ce0daeea4abf10b42f1c1f5f3de40b2e585d766a3adad37bd done
+#7 exporting config sha256:acd583aabbe1de5339933c347e980d1851e1466423f8062e96508969927249a4 done
+#7 naming to docker.io/library/cleverly-txshift:0.4.0 done
+#7 unpacking to docker.io/library/cleverly-txshift:0.4.0
+#7 unpacking to docker.io/library/cleverly-txshift:0.4.0 0.7s done
+#7 DONE 5.9s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/ffg9n8msilnax0rwlk8kbx01n
+Traceback (most recent call last):
+  File "C:\Users\erics\x151-regen\windows_map_release.py", line 90, in <module>
+    runpy.run_module(driver, run_name="__main__", alter_sys=True)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 231, in run_module
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\erics\x151-regen\x151-regen-two_phase_tmle-r4\tests\canonical\two_phase_tmle\regenerate.py", line 35, in <module>
+    entry(
+    ~~~~~^
+        two_phase_tmle,
+        ^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        reference=REFERENCE,
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\erics\x151-regen\x151-regen-two_phase_tmle-r4\tests\canonical\declared_run.py", line 231, in run
+    declared(study, properties, here=here, arguments=[*rest, *forwarded], reference=reference)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\erics\x151-regen\x151-regen-two_phase_tmle-r4\tests\canonical\declared_run.py", line 200, in declared
+    publish_run(
+    ~~~~~~~~~~~^
+        study,
+        ^^^^^^
+    ...<11 lines>...
+        warnings=warnings,
+        ^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\erics\x151-regen\x151-regen-two_phase_tmle-r4\tests\canonical\declared_run.py", line 123, in publish_run
+    regenerate(study, properties, here=here, reference=reference)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\erics\x151-regen\x151-regen-two_phase_tmle-r4\tests\canonical\regenerate.py", line 2434, in main
+    _regenerate(
+    ~~~~~~~~~~~^
+        study,
+        ^^^^^^
+    ...<6 lines>...
+        base_record=base,
+        ^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\erics\x151-regen\x151-regen-two_phase_tmle-r4\tests\canonical\regenerate.py", line 2518, in _regenerate
+    [phase.rows, _reference_rows(study, reference, arguments, here, phase, record)],
+                 ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\erics\x151-regen\x151-regen-two_phase_tmle-r4\tests\canonical\regenerate.py", line 1806, in _reference_rows
+    reference.run(
+    ~~~~~~~~~~~~~^
+        here,
+        ^^^^^
+    ...<5 lines>...
+        **({"env": environment} if environment else {}),  # type: ignore[arg-type]
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\erics\x151-regen\x151-regen-two_phase_tmle-r4\tests\canonical\regenerate.py", line 237, in run
+    _run_resumable(
+    ~~~~~~~~~~~~~~^
+        self, active, here, samples, truths, output, cores, selected_runner, env or {}
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\erics\x151-regen\x151-regen-two_phase_tmle-r4\tests\canonical\regenerate.py", line 828, in _run_resumable
+    fields = leaf_key(reference, context.key, here, samples, truths)
+  File "C:\Users\erics\x151-regen\x151-regen-two_phase_tmle-r4\tests\canonical\regenerate.py", line 491, in leaf_key
+    "samples": content_sha(samples),
+               ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\erics\x151-regen\x151-regen-two_phase_tmle-r4\tests\canonical\regenerate.py", line 387, in content_sha
+    with opener(path, "rb") as stream:
+         ~~~~~~^^^^^^^^^^^^
+  File "C:\Users\erics\AppData\Roaming\uv\python\cpython-3.13.18-windows-x86_64-none\Lib\gzip.py", line 66, in open
+    binary_file = GzipFile(filename, gz_mode, compresslevel)
+  File "C:\Users\erics\AppData\Roaming\uv\python\cpython-3.13.18-windows-x86_64-none\Lib\gzip.py", line 205, in __init__
+    fileobj = self.myfileobj = builtins.open(filename, mode or 'rb')
+                               ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\erics\\AppData\\Local\\cleverly\\runs\\two-phase-tmle\\02d09d7ff9b0\\samples.csv.gz'
