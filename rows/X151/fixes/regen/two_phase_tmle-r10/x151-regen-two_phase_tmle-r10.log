@@ -1,2 +1,299 @@
 run scratch: C:\Users\erics\AppData\Local\cleverly\runs\two-phase-tmle\669fb54b8933
 regenerating The augmented two-phase TMLE: 1200 x n=4000
+wrote 50/1200 paired samples
+wrote 100/1200 paired samples
+wrote 150/1200 paired samples
+wrote 200/1200 paired samples
+wrote 250/1200 paired samples
+wrote 300/1200 paired samples
+wrote 350/1200 paired samples
+wrote 400/1200 paired samples
+wrote 450/1200 paired samples
+wrote 500/1200 paired samples
+wrote 550/1200 paired samples
+wrote 600/1200 paired samples
+wrote 650/1200 paired samples
+wrote 700/1200 paired samples
+wrote 750/1200 paired samples
+wrote 800/1200 paired samples
+wrote 850/1200 paired samples
+wrote 900/1200 paired samples
+wrote 950/1200 paired samples
+wrote 1000/1200 paired samples
+wrote 1050/1200 paired samples
+wrote 1100/1200 paired samples
+wrote 1150/1200 paired samples
+wrote 1200/1200 paired samples
+reference run of shift
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.38kB 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c
+#2 DONE 0.7s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/3] FROM docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c
+#4 resolve docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c 0.0s done
+#4 DONE 0.0s
+
+#5 [2/3] RUN install2.r --error --skipinstalled       data.table stringr assertthat mvtnorm hal9001 haldensify lspline ggplot2 scales       latex2exp Rdpack     && Rscript -e "u <- sprintf('https://cran.r-project.org/src/contrib/%s/txshift_0.4.0.tar.gz', c('.', 'Archive/txshift')); ok <- FALSE; for (x in u) if (!ok) ok <- tryCatch({download.file(x, '/tmp/txshift.tar.gz', mode = 'wb'); TRUE}, error = function(e) FALSE); stopifnot(ok)"     && echo "b7d06e0dafcc0aecfececf70a794421d76968290d061453b43f25f737d15bc90  /tmp/txshift.tar.gz" | sha256sum -c -     && R CMD INSTALL /tmp/txshift.tar.gz     && Rscript -e "stopifnot(as.character(packageVersion('txshift')) == '0.4.0')"     && rm /tmp/txshift.tar.gz
+#5 CACHED
+
+#6 [3/3] WORKDIR /work
+#6 CACHED
+
+#7 exporting to image
+#7 exporting layers done
+#7 exporting manifest sha256:55e3ca0e75ed56277802ee22badad587cc77590385ec31ac10792f5f058fdfa9 done
+#7 exporting config sha256:e538b774b459b435b73237054a0f1b98ea72026c4f5745c15c46d33f3f407f6d done
+#7 naming to docker.io/library/cleverly-txshift:0.4.0 done
+#7 unpacking to docker.io/library/cleverly-txshift:0.4.0 done
+#7 DONE 0.0s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/m6v76mtvr193hivklcwls1v2j
+calibration r000000000: peak_growth 17 MB, private_after_gc 241 MB, per_worker 257 MB
+calibration: parent private 313 MB; MemTotal 24032 MB, MemAvailable 22584 MB, cgroup limit none
+cleared 0 stale start markers without counting them as kills
+resumed: reused 0 groups, fitting the rest
+MemTotal 24032 MB, MemAvailable 22498 MB, cgroup limit none
+calibration: group r000000000: peak_growth 17 MB, private_after_gc 241 MB, per_worker 257 MB; planned 1564 MB per worker for a read of 9 replicates
+declared per-worker MB: none
+parent private MB: 266
+worker plan: granted 16, worker cap none, per-worker 1564 MB, factor 1.25, share 0.84999999999999998, available 22498 MB, workers 9, binding memory
+fitting 1200 samples on 9 cores
+retry loop: 15 groups, workers 9, chunk 1
+pass: 15 pending, 0 killed, MemAvailable 22459 MB, workers 9, chunk 1
+completed 15/1200 samples
+retry loop: 16 groups, workers 9, chunk 1
+pass: 16 pending, 0 killed, MemAvailable 21778 MB, workers 9, chunk 1
+completed 31/1200 samples
+retry loop: 16 groups, workers 9, chunk 1
+pass: 16 pending, 0 killed, MemAvailable 21382 MB, workers 9, chunk 1
+completed 47/1200 samples
+retry loop: 16 groups, workers 9, chunk 1
+pass: 16 pending, 0 killed, MemAvailable 21355 MB, workers 9, chunk 1
+completed 63/1200 samples
+retry loop: 16 groups, workers 9, chunk 1
+pass: 16 pending, 0 killed, MemAvailable 21153 MB, workers 9, chunk 1
+completed 79/1200 samples
+retry loop: 16 groups, workers 9, chunk 1
+pass: 16 pending, 0 killed, MemAvailable 21057 MB, workers 9, chunk 1
+completed 95/1200 samples
+retry loop: 16 groups, workers 9, chunk 1
+pass: 16 pending, 0 killed, MemAvailable 20831 MB, workers 9, chunk 1
+completed 111/1200 samples
+retry loop: 16 groups, workers 9, chunk 1
+pass: 16 pending, 0 killed, MemAvailable 20952 MB, workers 9, chunk 1
+completed 127/1200 samples
+retry loop: 16 groups, workers 9, chunk 1
+pass: 16 pending, 0 killed, MemAvailable 21014 MB, workers 9, chunk 1
+completed 143/1200 samples
+retry loop: 16 groups, workers 9, chunk 1
+pass: 16 pending, 0 killed, MemAvailable 21068 MB, workers 9, chunk 1
+completed 159/1200 samples
+retry loop: 16 groups, workers 9, chunk 1
+pass: 16 pending, 0 killed, MemAvailable 21129 MB, workers 9, chunk 1
+completed 175/1200 samples
+retry loop: 16 groups, workers 9, chunk 1
+pass: 16 pending, 0 killed, MemAvailable 20608 MB, workers 9, chunk 1
+completed 191/1200 samples
+retry loop: 16 groups, workers 9, chunk 1
+pass: 16 pending, 0 killed, MemAvailable 20828 MB, workers 9, chunk 1
+completed 207/1200 samples
+retry loop: 16 groups, workers 9, chunk 1
+pass: 16 pending, 0 killed, MemAvailable 20754 MB, workers 9, chunk 1
+completed 223/1200 samples
+retry loop: 16 groups, workers 9, chunk 1
+pass: 16 pending, 0 killed, MemAvailable 20817 MB, workers 9, chunk 1
+completed 239/1200 samples
+retry loop: 16 groups, workers 9, chunk 1
+pass: 16 pending, 0 killed, MemAvailable 20767 MB, workers 9, chunk 1
+completed 255/1200 samples
+retry loop: 16 groups, workers 9, chunk 1
+pass: 16 pending, 0 killed, MemAvailable 20644 MB, workers 9, chunk 1
+completed 271/1200 samples
+retry loop: 16 groups, workers 9, chunk 1
+pass: 16 pending, 0 killed, MemAvailable 20591 MB, workers 9, chunk 1
+completed 287/1200 samples
+retry loop: 16 groups, workers 9, chunk 1
+pass: 16 pending, 0 killed, MemAvailable 20783 MB, workers 9, chunk 1
+completed 303/1200 samples
+retry loop: 16 groups, workers 9, chunk 1
+pass: 16 pending, 0 killed, MemAvailable 20743 MB, workers 9, chunk 1
+completed 319/1200 samples
+retry loop: 16 groups, workers 9, chunk 1
+pass: 16 pending, 0 killed, MemAvailable 20491 MB, workers 9, chunk 1
+completed 335/1200 samples
+retry loop: 16 groups, workers 9, chunk 1
+pass: 16 pending, 0 killed, MemAvailable 20564 MB, workers 9, chunk 1
+completed 351/1200 samples
+retry loop: 16 groups, workers 9, chunk 1
+pass: 16 pending, 0 killed, MemAvailable 20583 MB, workers 9, chunk 1
+completed 367/1200 samples
+retry loop: 16 groups, workers 9, chunk 1
+pass: 16 pending, 0 killed, MemAvailable 20649 MB, workers 9, chunk 1
+completed 383/1200 samples
+retry loop: 16 groups, workers 9, chunk 1
+pass: 16 pending, 0 killed, MemAvailable 20696 MB, workers 9, chunk 1
+completed 399/1200 samples
+retry loop: 16 groups, workers 9, chunk 1
+pass: 16 pending, 0 killed, MemAvailable 20719 MB, workers 9, chunk 1
+completed 415/1200 samples
+retry loop: 16 groups, workers 9, chunk 1
+pass: 16 pending, 0 killed, MemAvailable 20743 MB, workers 9, chunk 1
+completed 431/1200 samples
+retry loop: 16 groups, workers 9, chunk 1
+pass: 16 pending, 0 killed, MemAvailable 20773 MB, workers 9, chunk 1
+completed 447/1200 samples
+retry loop: 16 groups, workers 9, chunk 1
+pass: 16 pending, 0 killed, MemAvailable 20849 MB, workers 9, chunk 1
+completed 463/1200 samples
+retry loop: 16 groups, workers 9, chunk 1
+pass: 16 pending, 0 killed, MemAvailable 20740 MB, workers 9, chunk 1
+completed 479/1200 samples
+retry loop: 16 groups, workers 9, chunk 1
+pass: 16 pending, 0 killed, MemAvailable 20656 MB, workers 9, chunk 1
+completed 495/1200 samples
+retry loop: 16 groups, workers 9, chunk 1
+pass: 16 pending, 0 killed, MemAvailable 20592 MB, workers 9, chunk 1
+completed 511/1200 samples
+retry loop: 16 groups, workers 9, chunk 1
+pass: 16 pending, 0 killed, MemAvailable 20467 MB, workers 9, chunk 1
+completed 527/1200 samples
+retry loop: 16 groups, workers 9, chunk 1
+pass: 16 pending, 0 killed, MemAvailable 20591 MB, workers 9, chunk 1
+completed 543/1200 samples
+retry loop: 16 groups, workers 9, chunk 1
+pass: 16 pending, 0 killed, MemAvailable 20568 MB, workers 9, chunk 1
+completed 559/1200 samples
+retry loop: 16 groups, workers 9, chunk 1
+pass: 16 pending, 0 killed, MemAvailable 20667 MB, workers 9, chunk 1
+completed 575/1200 samples
+retry loop: 16 groups, workers 9, chunk 1
+pass: 16 pending, 0 killed, MemAvailable 20620 MB, workers 9, chunk 1
+completed 591/1200 samples
+retry loop: 16 groups, workers 9, chunk 1
+pass: 16 pending, 0 killed, MemAvailable 20689 MB, workers 9, chunk 1
+completed 607/1200 samples
+retry loop: 16 groups, workers 9, chunk 1
+pass: 16 pending, 0 killed, MemAvailable 20727 MB, workers 9, chunk 1
+completed 623/1200 samples
+retry loop: 16 groups, workers 9, chunk 1
+pass: 16 pending, 0 killed, MemAvailable 20822 MB, workers 9, chunk 1
+completed 639/1200 samples
+retry loop: 16 groups, workers 9, chunk 1
+pass: 16 pending, 0 killed, MemAvailable 20829 MB, workers 9, chunk 1
+completed 655/1200 samples
+retry loop: 16 groups, workers 9, chunk 1
+pass: 16 pending, 0 killed, MemAvailable 20780 MB, workers 9, chunk 1
+completed 671/1200 samples
+retry loop: 16 groups, workers 9, chunk 1
+pass: 16 pending, 0 killed, MemAvailable 20771 MB, workers 9, chunk 1
+completed 687/1200 samples
+retry loop: 16 groups, workers 9, chunk 1
+pass: 16 pending, 0 killed, MemAvailable 20850 MB, workers 9, chunk 1
+completed 703/1200 samples
+retry loop: 16 groups, workers 9, chunk 1
+pass: 16 pending, 0 killed, MemAvailable 20439 MB, workers 9, chunk 1
+completed 719/1200 samples
+retry loop: 16 groups, workers 9, chunk 1
+pass: 16 pending, 0 killed, MemAvailable 20556 MB, workers 9, chunk 1
+completed 735/1200 samples
+retry loop: 16 groups, workers 9, chunk 1
+pass: 16 pending, 0 killed, MemAvailable 20653 MB, workers 9, chunk 1
+completed 751/1200 samples
+retry loop: 16 groups, workers 9, chunk 1
+pass: 16 pending, 0 killed, MemAvailable 20782 MB, workers 9, chunk 1
+completed 767/1200 samples
+retry loop: 16 groups, workers 9, chunk 1
+pass: 16 pending, 0 killed, MemAvailable 20772 MB, workers 9, chunk 1
+completed 783/1200 samples
+retry loop: 16 groups, workers 9, chunk 1
+pass: 16 pending, 0 killed, MemAvailable 20699 MB, workers 9, chunk 1
+completed 799/1200 samples
+retry loop: 16 groups, workers 9, chunk 1
+pass: 16 pending, 0 killed, MemAvailable 20704 MB, workers 9, chunk 1
+completed 815/1200 samples
+retry loop: 16 groups, workers 9, chunk 1
+pass: 16 pending, 0 killed, MemAvailable 20806 MB, workers 9, chunk 1
+completed 831/1200 samples
+retry loop: 16 groups, workers 9, chunk 1
+pass: 16 pending, 0 killed, MemAvailable 20662 MB, workers 9, chunk 1
+completed 847/1200 samples
+retry loop: 16 groups, workers 9, chunk 1
+pass: 16 pending, 0 killed, MemAvailable 20606 MB, workers 9, chunk 1
+completed 863/1200 samples
+retry loop: 16 groups, workers 9, chunk 1
+pass: 16 pending, 0 killed, MemAvailable 20639 MB, workers 9, chunk 1
+completed 879/1200 samples
+retry loop: 16 groups, workers 9, chunk 1
+pass: 16 pending, 0 killed, MemAvailable 20674 MB, workers 9, chunk 1
+completed 895/1200 samples
+retry loop: 16 groups, workers 9, chunk 1
+pass: 16 pending, 0 killed, MemAvailable 20772 MB, workers 9, chunk 1
+completed 911/1200 samples
+retry loop: 16 groups, workers 9, chunk 1
+pass: 16 pending, 0 killed, MemAvailable 20857 MB, workers 9, chunk 1
+completed 927/1200 samples
+retry loop: 16 groups, workers 9, chunk 1
+pass: 16 pending, 0 killed, MemAvailable 20670 MB, workers 9, chunk 1
+completed 943/1200 samples
+retry loop: 16 groups, workers 9, chunk 1
+pass: 16 pending, 0 killed, MemAvailable 20712 MB, workers 9, chunk 1
+completed 959/1200 samples
+retry loop: 16 groups, workers 9, chunk 1
+pass: 16 pending, 0 killed, MemAvailable 20727 MB, workers 9, chunk 1
+completed 975/1200 samples
+retry loop: 16 groups, workers 9, chunk 1
+pass: 16 pending, 0 killed, MemAvailable 20669 MB, workers 9, chunk 1
+completed 991/1200 samples
+retry loop: 16 groups, workers 9, chunk 1
+pass: 16 pending, 0 killed, MemAvailable 20576 MB, workers 9, chunk 1
+completed 1007/1200 samples
+retry loop: 16 groups, workers 9, chunk 1
+pass: 16 pending, 0 killed, MemAvailable 20447 MB, workers 9, chunk 1
+completed 1023/1200 samples
+retry loop: 16 groups, workers 9, chunk 1
+pass: 16 pending, 0 killed, MemAvailable 20459 MB, workers 9, chunk 1
+completed 1039/1200 samples
+retry loop: 16 groups, workers 9, chunk 1
+pass: 16 pending, 0 killed, MemAvailable 20642 MB, workers 9, chunk 1
+completed 1055/1200 samples
+retry loop: 16 groups, workers 9, chunk 1
+pass: 16 pending, 0 killed, MemAvailable 20733 MB, workers 9, chunk 1
+completed 1071/1200 samples
+retry loop: 16 groups, workers 9, chunk 1
+pass: 16 pending, 0 killed, MemAvailable 20542 MB, workers 9, chunk 1
+completed 1087/1200 samples
+retry loop: 16 groups, workers 9, chunk 1
+pass: 16 pending, 0 killed, MemAvailable 20662 MB, workers 9, chunk 1
+completed 1103/1200 samples
+retry loop: 16 groups, workers 9, chunk 1
+pass: 16 pending, 0 killed, MemAvailable 20700 MB, workers 9, chunk 1
+completed 1119/1200 samples
+retry loop: 16 groups, workers 9, chunk 1
+pass: 16 pending, 0 killed, MemAvailable 20831 MB, workers 9, chunk 1
+completed 1135/1200 samples
+retry loop: 16 groups, workers 9, chunk 1
+pass: 16 pending, 0 killed, MemAvailable 20514 MB, workers 9, chunk 1
+completed 1151/1200 samples
+retry loop: 16 groups, workers 9, chunk 1
+pass: 16 pending, 0 killed, MemAvailable 20562 MB, workers 9, chunk 1
+completed 1167/1200 samples
+retry loop: 16 groups, workers 9, chunk 1
+pass: 16 pending, 0 killed, MemAvailable 20767 MB, workers 9, chunk 1
+completed 1183/1200 samples
+retry loop: 16 groups, workers 9, chunk 1
+pass: 16 pending, 0 killed, MemAvailable 20769 MB, workers 9, chunk 1
+completed 1199/1200 samples
+retry loop: 1 groups, workers 9, chunk 1
+pass: 1 pending, 0 killed, MemAvailable 20537 MB, workers 9, chunk 1
+completed 1200/1200 samples
+txshift 0.4.0
+R R version 4.5.2 (2025-10-31)
