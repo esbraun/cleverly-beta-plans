@@ -362,3 +362,10 @@ One dated entry per step, newest last.
     exception).
 - C1R: disk full (40 MB); its safety check refuses deleting its plans clone. Eric 15:58Z: free disk
   another way (caches, pushed tarballs, temp files), then finalize from checkpoints.
+
+### 2026-12-13 17:20Z: S3R partial 2 collected
+
+- S3R 26 of 30 rows done. The 13 new rows are cherry-picked to tmle `claude/project-thread-rnoq4v` `fb828d6ec1`.
+- `case_control_known_prevalence` rc=1: the gated `case_control_design_ii_j2_{ate,ey1,rr}` interval cells have SE ratio 1.039-1.048 (CI upper bounds 1.071-1.083). The prior record had 1.00-1.01. Empirical SE is identical and only `mean_std_error` grew, so this is F5 over-width from known heavy weights.
+- Card `cmsg_01SGEzGjUnRawkmyRzYxJfL9Ex5ZWpddoa49s2pDaHL6Pc` asks whether X151-F5 owns this and the learner-assessment-reassignment reds (recommended) or whether known design weights are exempted now.
+- S3R is relaunching the 4 rows left: `learner_assessment_point` (resume) and the three `ctmle_oat_per_arm_parametric*` rows, at the same RUN `7b31d2e0b3`.
