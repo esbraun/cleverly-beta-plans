@@ -1,0 +1,11 @@
+R = 1000 unique seeds 1000
+[tail] truth [ 0.67505 -0.10337]  edges all match True
+  max|beta-ref| 3.14e-11  max|se_star/ref-1| 5.98e-11
+  emp sd [0.06422 0.02448]  mean se init [0.06451 0.02458]  star [0.06296 0.02388]
+  coef 0: cov init 0.9490  star 0.9440  gain +0.0050 (MCSE 0.0022; discordant 5)  se ratio init/star 1.0245
+  coef 1: cov init 0.9550  star 0.9490  gain +0.0060 (MCSE 0.0024; discordant 6)  se ratio init/star 1.0295
+[interior] truth [ 0.66244 -0.0977 ]  edges all match True
+  max|beta-ref| 3.72e-11  max|se_star/ref-1| 6.07e-11
+  emp sd [0.07271 0.02877]  mean se init [0.07233 0.02872]  star [0.07145 0.02838]
+  coef 0: cov init 0.9470  star 0.9460  gain +0.0010 (MCSE 0.0017; discordant 3)  se ratio init/star 1.0126
+  coef 1: cov init 0.9530  star 0.9470  gain +0.0060 (MCSE 0.0024; discordant 6)  se ratio init/star 1.0123

@@ -45,9 +45,11 @@ The repo's CLAUDE.md is already in your context; read the guide/ file this step 
 section when it is long. They hold the working rules; this prompt adds only the step.
 Never print a data file (.jsonl, .csv, .parquet, .gz): summarize it with a script. Report the
 verdict, the findings and the path of any file you wrote; the detail stays in the file.
-Machine: 4 vCPU and 16 GB RAM. A foreground command stops at 10 minutes, so run anything longer in
-the background with its output redirected to a file, then check its exit status. Do not pipe a run
-into tail or head: the pipe reports tail's exit status and hides a traceback.
+Machine: 4 vCPU and 16 GB RAM. Run anything longer than a few minutes in the background with its
+output redirected to a file, then check its exit status. While you wait, check in foreground steps
+at most 4 minutes apart (`sleep 230; <one-line status>`): your prompt cache expires after 5 idle
+minutes, and the first call after that re-writes your whole context. Do not pipe a run into tail
+or head: the pipe reports tail's exit status and hides a traceback.
 {EXTRA_LIMITS}
 Scratch files go under {SCRATCH}, never under /mnt/project-files. Delete them before you return
 unless your report cites them.
@@ -589,11 +591,13 @@ After the merge:
 
 ## 12. Coordinator brief for a new row thread
 
-When: The coordinator starts a thread on an unblocked, unclaimed row.
+When: The coordinator starts a thread on an unblocked, unclaimed row, or on a row's next phase
+after its phase handoff.
 
 ```text
-Row {ROW} ({ROW_TITLE}) is unblocked and unclaimed in TRACKER.md (order {ORDER}).
-Deliver it end to end. Start with cleverly-beta-plans README.md. Use guide/step-prompts.md for each
+Row {ROW} ({ROW_TITLE}), TRACKER order {ORDER}, is ready for its {PHASE} phase
+(plan | implementation | studies | PR; guide/process.md, "Phase threads").
+Deliver this phase, then hand off as that section says. Start with cleverly-beta-plans README.md. Use guide/step-prompts.md for each
 subagent step, and Eric's project instructions for gates and merges.
 Where it stands: {STATE}  (plan revision and review files, branch, which dependencies are merged)
 Default I'm picking: {FORK_AND_CHOICE}

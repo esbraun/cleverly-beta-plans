@@ -318,6 +318,8 @@ def run_cell(spec: dict[str, Any], out_dir: str, python: str | None = None) -> d
         "counted_fits": fits[0]["fit_calls"] if fits else None,
         "exception": worker.get("exception"),
         "estimates": worker.get("estimates"),
+        "report_start_rss": worker.get("report_start_rss"),
+        "measured": worker.get("measured"),
         "truth": worker.get("truth"),
         "load": {
             "loadavg_samples": load_samples,

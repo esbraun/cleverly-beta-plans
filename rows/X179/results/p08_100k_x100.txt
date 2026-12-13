@@ -1,0 +1,3 @@
+n=100000 p=100 density-route fit 896.5s rss 5962 MB
+density: 28.0s status=ran flagged=True peak RSS 5962 MB (+0)
+ratio_balance: 1.4s status=ran flagged=True peak RSS 5962 MB (+0)

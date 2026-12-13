@@ -1,0 +1,1 @@
+{"route": "learned", "n": 30000, "p": 100, "family": "longitudinal", "data": {"nodes": 2}, "options": {}, "traced_peak_bytes": 288391129, "design_bytes": 90720000, "traced_peak_designs": 3.178914561287478, "traced_fit_seconds": 17.690265956999838, "retained_bytes": 103907024, "retained_designs": 1.1453596119929452}

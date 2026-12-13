@@ -1,0 +1,165 @@
+{
+ "passed": true,
+ "checks": [
+  {
+   "check": "no smoke replicate refused",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "alarm-a-2000: validity check passes on every fit",
+   "ok": true,
+   "detail": "max |re-target - library| 5.6e-17"
+  },
+  {
+   "check": "alarm-a-2000: validity mutation breaks the check (control fails)",
+   "ok": true,
+   "detail": "largest pair move per fit 8.8e-02, 7.6e-02; smallest 2.1e-04, 8.9e-05"
+  },
+  {
+   "check": "alarm-a-2000: oracle density check passes (median < 10%)",
+   "ok": true,
+   "detail": "per fit 1.873%, 2.633%; median 2.253%"
+  },
+  {
+   "check": "alarm-a-4000: validity check passes on every fit",
+   "ok": true,
+   "detail": "max |re-target - library| 1.1e-16"
+  },
+  {
+   "check": "alarm-a-4000: validity mutation breaks the check (control fails)",
+   "ok": true,
+   "detail": "largest pair move per fit 8.6e-03, 1.3e-02; smallest 1.6e-04, 3.2e-03"
+  },
+  {
+   "check": "alarm-a-4000: oracle density check passes (median < 10%)",
+   "ok": true,
+   "detail": "per fit 0.299%, 0.407%; median 0.353%"
+  },
+  {
+   "check": "alarm-a-1000: validity check passes on every fit",
+   "ok": true,
+   "detail": "max |re-target - library| 1.1e-16"
+  },
+  {
+   "check": "alarm-a-1000: validity mutation breaks the check (control fails)",
+   "ok": true,
+   "detail": "largest pair move per fit 4.8e-02, 2.1e-01; smallest 3.8e-04, 1.3e-03"
+  },
+  {
+   "check": "alarm-a-1000: oracle density check passes (median < 10%)",
+   "ok": true,
+   "detail": "per fit 1.294%, 1.674%; median 1.484%"
+  },
+  {
+   "check": "alarm-b: validity check passes on every fit",
+   "ok": true,
+   "detail": "max |re-target - library| 1.1e-16"
+  },
+  {
+   "check": "alarm-b: validity mutation breaks the check (control fails)",
+   "ok": true,
+   "detail": "largest pair move per fit 1.0e-01, 8.3e-02; smallest 6.8e-04, 1.2e-03"
+  },
+  {
+   "check": "alarm-b: density error (reading, learned density)",
+   "ok": true,
+   "detail": "per fit 34.693%, 407.468%; max ratio error 11.55, 62.61"
+  },
+  {
+   "check": "alarm-a-lin: validity check passes on every fit",
+   "ok": true,
+   "detail": "max |re-target - library| 0.0e+00"
+  },
+  {
+   "check": "alarm-a-lin: validity mutation breaks the check (control fails)",
+   "ok": true,
+   "detail": "largest pair move per fit 1.6e-01, 3.9e-01; smallest 1.6e-04, 4.6e-04"
+  },
+  {
+   "check": "alarm-a-lin: oracle density check passes (median < 10%)",
+   "ok": true,
+   "detail": "per fit 1.873%, 2.633%; median 2.253%"
+  },
+  {
+   "check": "twin: validity check passes on every fit",
+   "ok": true,
+   "detail": "max |re-target - library| 5.6e-17"
+  },
+  {
+   "check": "twin: validity mutation breaks the check (control fails)",
+   "ok": true,
+   "detail": "largest pair move per fit 1.3e-01, 1.8e-02; smallest 8.8e-04, 8.9e-05"
+  },
+  {
+   "check": "twin: oracle density check passes (median < 10%)",
+   "ok": true,
+   "detail": "per fit 3.461%, 3.077%; median 3.269%"
+  },
+  {
+   "check": "contrast: validity check passes on every fit",
+   "ok": true,
+   "detail": "max |re-target - library| 5.6e-17"
+  },
+  {
+   "check": "contrast: validity mutation breaks the check (control fails)",
+   "ok": true,
+   "detail": "largest pair move per fit 2.3e-02, 6.5e-02; smallest 1.4e-03, 5.9e-04"
+  },
+  {
+   "check": "contrast: oracle density check passes (median < 10%)",
+   "ok": true,
+   "detail": "per fit 0.103%, 0.067%; median 0.085%"
+  },
+  {
+   "check": "dial: validity check passes on every fit",
+   "ok": true,
+   "detail": "max |re-target - library| 1.1e-16"
+  },
+  {
+   "check": "dial: validity mutation breaks the check (control fails)",
+   "ok": true,
+   "detail": "largest pair move per fit 2.5e-02, 2.1e-02; smallest 3.8e-05, 1.6e-03"
+  },
+  {
+   "check": "dial: oracle density check passes (median < 10%)",
+   "ok": true,
+   "detail": "per fit 2.951%, 4.232%; median 3.592%"
+  },
+  {
+   "check": "dial with the b = 0.6 oracle fails the density check (control fails)",
+   "ok": true,
+   "detail": "per fit 67.5%, 85.3%, 72.3%, 55.2%, 73.5%, 58.8%, 84.7%, 61.7%, 79.7%, 73.7%; median 72.9%"
+  },
+  {
+   "check": "dial b = 0.6 control fits pass the validity check",
+   "ok": true,
+   "detail": "max |re-target - library| 1.1e-16"
+  },
+  {
+   "check": "C-interior per-draw clause, correct one-step (median < 0.1)",
+   "ok": true,
+   "detail": "median 0.0072"
+  },
+  {
+   "check": "C-interior mutated one-step without the residual fails the per-draw clause (control fails)",
+   "ok": true,
+   "detail": "median 0.515"
+  },
+  {
+   "check": "C-interior mutated one-step residual sign flipped fails the per-draw clause (control fails)",
+   "ok": true,
+   "detail": "median 1.022"
+  }
+ ],
+ "seconds": 45.7329580783844,
+ "finished": 1796646289.380054,
+ "cleverly_commit": "192fddd68bc3192288f54f3862ec18a55142707a",
+ "cleverly": "0.2.10",
+ "numpy": "2.5.5",
+ "scipy": "1.18.1",
+ "sklearn": "1.9.1",
+ "python": "3.13.18",
+ "code_sha256": "08cd3efb836ad9f1e93c1c15cc0c89e8e67df216405da999627b956f91f7ee01",
+ "host": "vm"
+}

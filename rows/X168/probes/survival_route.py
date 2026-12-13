@@ -1,7 +1,8 @@
 """X168 harness route: point-treatment discrete-time survival through the study API.
 
 ``route_options``:
-- ``model``: ``"iterated_mean"`` (default, the library default) or ``"hazard"`` (one-step targeting).
+- ``model``: ``"iterated_mean"`` (default, the library default), ``"hazard"`` (one-step targeting) or
+  ``"drtmle"`` (``SurvivalDRTMLE`` through ``method=DRTMLEMethod()``).
 - ``horizons``: ``"checkpoints"`` (default, 5, 10, 15, 20) or ``"all"`` (every grid time).
 - ``estimand``: ``"contrast"`` (default) or ``"mean"``.
 - ``pooled``: ``hazard_pooling="pooled"`` when true.
@@ -43,7 +44,11 @@ def build(ctx: Context) -> Workload:
     )
     if ctx.max_memory_bytes is not None:
         kw["max_memory_bytes"] = ctx.max_memory_bytes
-    if opts.get("model", "iterated_mean") == "hazard":
+    if opts.get("model") == "drtmle":
+        from cleverly.methods import DRTMLEMethod
+
+        kw.update(outcome_learner=ctx.outcome_learner(binary=True), method=DRTMLEMethod())
+    elif opts.get("model", "iterated_mean") == "hazard":
         kw.update(outcome_learner=ctx.outcome_learner(binary=True), survival_model="hazard",
                   targeting="one_step")
     else:

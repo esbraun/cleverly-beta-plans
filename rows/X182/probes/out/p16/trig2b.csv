@@ -1,0 +1,19 @@
+line,stated,got,status,message
+127,invalid_declaration,invalid_declaration,pass,"IPSI fits no fluctuation: Kennedy's estimator averages the influence function at the fitted nuisances, so it has no logistic shrink, iteration limit, score tolerance or submodel."
+161,inference_gap,inference_gap,pass,"sensitivity 'evalue' is unavailable: an E-value is built from the reported estimate and its interval. An estimate reports no confidence interval, no p-value and no standard error when a treatment arm it reads holds a single observed outcome"
+168,implementation_gap,other:KeyError,check,-1
+209,implementation_gap,implementation_gap,pass,"sensitivity 'evalue' is unavailable: derived risk ratios are unavailable for CV-evaluated fits; a finite positive reported reference-arm mean is also absent. X82 in docs/roadmap.md tracks this. Fit the risk ratio as an estimand, then call e"
+210,implementation_gap,no refusal,check,EValue
+277,api_redirection,different_estimand,check,"ATE is indexed by treatment arm, and on a continuous dose an arm is one fixed dose. The mean outcome under a fixed dose is not pathwise differentiable, so no regular estimator of it exists. Each of these pathwise-differentiable targets answ"
+290,inference_gap,other:RuntimeError,check,"def fit_iptw_repeats_known() -> Any:
+    """"""The declared-mechanism arm fit, cross-fitted on three folds over three draws (X81 (a)).
+
+    Each estimate is the median of the draws, with its Wald interval (H2). A band over the
+    three estima"
+971,implementation_gap,implementation_gap,pass,"diagnostic 'refute' is unavailable: dummy_outcome has no generated survival process for a fit that eliminates death; its truth would need the eliminated causes' hazards, which the generated processes do not declare. X91 in docs/roadmap.md t"
+207,invalid_declaration,no refusal,check,EValue
+208,invalid_declaration,inference_gap,check,"sensitivity 'evalue' is unavailable: an E-value is built from the reported estimate and its interval. An estimate reports no confidence interval, no p-value and no standard error when a treatment arm it reads holds a single observed outcome"
+1186,different_estimand,different_estimand,pass,"diagnostic 'truncation_curve' is unavailable: the propensity g is *inside* the estimand for an incremental intervention, so a propensity-bound curve would compare different parameters. Use diagnostics.support(), or pass mechanism=True when "
+1194,inference_gap,inference_gap,pass,simultaneous=True is not defined for median-combined repeats. The multiplier construction would use a central draw's curve rather than the split-adjusted median estimator. Leave simultaneous unset (or set it to False) for pointwise interval
+1275,implementation_gap,invalid_declaration,check,"marginal_sensitivity_bounds answers for one estimand, and this fit leaves a choice: pass estimand= with one of ['att[low vs high]', 'att[medium vs high]']. A call without it bounds only the one parameter the fit reported, never a parameter "
+1285,implementation_gap,implementation_gap,pass,"LearnedRule(loss='blip') over a treatment with 3 arms is refused. Its pseudo-outcome (2A - 1) / g(A | W) (Y - Qbar(A, W)) + Qbar(1, W) - Qbar(0, W) and its rule 1{score > threshold} compare two arms, and no multi-arm loss is implemented (Lu"

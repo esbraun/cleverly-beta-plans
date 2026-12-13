@@ -25,8 +25,10 @@ where a run goes is decided here ([Where a study runs](#where-a-study-runs)).
    declared run writes, push them to the named branch and open a results PR, without a further OK.
    It never changes code, thresholds, seeds, tests or artifacts, and never reruns to change a
    result.
-6. **Read and register.** The runner reports to the row thread, which reads the gates, routes red
-   cells, fixes defects and registers the result.
+6. **Read and register.** The runner sends the row thread one message, when its run finishes or
+   fails, and nothing before that. The row thread reads the gates, routes red cells, fixes defects
+   and registers the result. With several shards it acts once the last shard reports, and ends its
+   turn without a reply on the earlier reports.
 
 ## Runner briefs
 
@@ -43,16 +45,23 @@ A brief is mechanical: a runner follows it without design judgment. It gives:
   never into `$O`; every runner of the X99 declared run hit this;
 - the header "PRIORITY: fix study" when it is a fix row's study;
 - the keepalive rule: cloud runner machines restart when a session sits idle, killing background
-  jobs, so the runner keeps its session active for the whole run with foreground sleep-and-check
-  polling every few minutes, never ends its turn mid-run, and resumes from checkpoints after a
-  restart. Each check prints one short status line (process alive, done out of total, last log
-  line), not a log tail ([reading context](process.md#reading-context));
+  jobs, so the runner keeps its session active for the whole run, never ends its turn mid-run, and
+  resumes from checkpoints after a restart. Each check is one call of
+  `python /home/user/cleverly-beta-plans/tools/wait_run.py` with the Bash timeout at `3300000` and
+  `--max-minutes 50`: it blocks on the run, pushes checkpoints itself (`--checkpoint-cmd`) and
+  prints one status line, so a check costs one model turn an hour instead of one every few
+  minutes. The brief spells the exact call (`--pid`, `--log`, `--done-file`, `--progress-cmd`,
+  `--checkpoint-cmd`). Every runner turn re-reads the whole conversation, so turns, not wall time,
+  set a runner's token cost. If the long timeout is refused, or the session paused during a long
+  check, the runner uses `--max-minutes 9` with timeout `600000` instead and says so in its
+  report;
 - checkpoint pushes: the runner pushes the driver's checkpoints and each finished part or cell's
   files as the run goes, at least hourly and after each finished part, so a successor can resume
   from them if the runner's session stops. It pushes them to the checkpoint branch the brief names
   (`<run branch>-ckpt`), from a second worktree, never into the running tree, whose hash the run
   key reads. The brief says where each checkpoint file is and how a successor restores it before
-  relaunching. The runner also posts each push's commit to the row thread;
+  relaunching. The runner does not message the row thread about checkpoints: whoever needs them
+  reads the checkpoint branch. Each message wakes the row thread, which re-reads its whole context;
 - the relaunch trap: a regenerate run writes primary artifacts into `tests/canonical/<study>/`
   before its property phase ends, and the run key hashes the tree. Before relaunching, move those
   untracked files out of the tree, check `git status -s` is empty, and confirm the log reuses the
@@ -148,11 +157,40 @@ someone notices a full disk.
   for a closed row (`x41/`, `X54-l-shard2/`) are deleted, open rows' are kept, and others idle 14
   days are listed (deleted too with `--delete-idle`, for folders that hold only run scratch). It
   deletes only with `--apply`. Every Monday the coordinator's weekly hygiene check runs it on
-  `/mnt/project-files/` (without `--delete-idle`); the local queue thread runs it with the
-  weekly Docker hygiene on `%LOCALAPPDATA%/cleverly/runs` and its outputs root (with
-  `--delete-idle`) and lists stray worktrees with `git worktree list`. Each reads the plan, then
-  reruns with `--apply`. Cloud containers are reclaimed when idle, so cloud scratch needs only the
-  end-of-job step.
+  `/mnt/project-files/` (without `--delete-idle`), reads the plan, then reruns with `--apply`.
+  The local machine sweeps itself (below). Cloud containers are reclaimed when idle, so cloud
+  scratch needs only the end-of-job step.
+
+### The local machine's weekly sweep
+
+Eric asked on 2026-12-13 for regular, organized cleanup of eudaimonia, after the disk fell to
+about 28 GB free. `tools/local_sweep.py` does it in one pass, and the Windows scheduled task
+"cleverly local sweep" runs it with `--apply` every Monday at 06:00 (or at the next logon after
+a missed run), from a detached checkout of `origin/main` at `~/local-queue/plans-main` that it
+refreshes first. It writes `~/local-queue/logs/sweep-<date>.log`.
+
+| step | deletes | keeps |
+| --- | --- | --- |
+| run scratch (`%LOCALAPPDATA%/cleverly/runs/<study>/<key>`) | a run key with no change anywhere inside for 14 days | live keys of the same study; a study folder or key with `.keep-scratch` or in the keep list |
+| outputs roots (`~/x151-regen`) | top-level folders (smoke and `--output` copies) unchanged for 14 days | folders holding a git worktree at any depth (next step); a `<name>-out` folder while its worktree `<name>` exists; files; marked or listed folders |
+| worktrees of cleverly-tmle and the plans repo | a worktree unchanged for 14 days whose `git status --ignored` shows only tool caches (`.venv`, `__pycache__` and the like) and whose HEAD is on a remote branch, through `git worktree remove` only | the main checkouts, locked worktrees, sessions' `.claude/worktrees`, the sweep's own checkouts, listed ones, anything modified, untracked, ignored but not a cache, or unpushed, and anything git cannot check (each listed with the reason) |
+| Docker | `tests.canonical.docker_hygiene --apply` from `~/local-queue/tmle-main` at `origin/main` | volumes, running containers, images a study names |
+| caches | `uv cache prune` | archives over 100 MB are listed only |
+
+- **Keep list.** `~/local-queue/keep.txt` holds `<path>  # why, until when` lines. Use it for a git
+  worktree a queued job still needs (a `.keep-scratch` file there would dirty the tree the run
+  checks); use `.keep-scratch` for anything else. The local queue thread adds an entry when it
+  queues a job that resumes from a checkout or scratch, and removes it when the job's results are
+  pushed.
+- **Hold.** `~/local-queue/HOLD` (one line: why, until when) skips the sweep. A timing run such as
+  the X138 calibration writes it before launch and removes it at the end.
+- **End of job still comes first.** The sweep is the backstop for the end-of-job and row-close
+  steps above, not a replacement: the local queue thread still deletes a job's worktree, scratch
+  and outputs once its results are pushed and reported, and superseded runs' leftovers at once.
+- **Reading the log.** The local queue thread reads each Monday's log, deals with every `keep ...
+  (uncommitted changes)` and `(HEAD is on no remote branch)` line older than a month (push, or
+  ask the owner), and mentions the freed space in its next report. Run it by hand with
+  `python tools/local_sweep.py` (a dry run) before any large first sweep.
 
 ## Red cells
 

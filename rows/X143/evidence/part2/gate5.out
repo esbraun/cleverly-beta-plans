@@ -1,0 +1,143 @@
+4
+p2gate 590cdf767740b9c7096081f6d4c4e14214c250b7 dirty=0
+df7b3eca3029cb75276c76f53e4c39412554f209f778ee6dee15726999bda2a1  /tmp/claude-0/-home-user/5b2ac308-9873-57f8-a3ad-b2d9ab73ba19/scratchpad/p2gate/src/cleverly/sensitivity/balance_time.py
+315c7b3c6f6e83f365775106a5b482c5a02c9192e2f55492ed6caa5554ab647c  /tmp/claude-0/-home-user/5b2ac308-9873-57f8-a3ad-b2d9ab73ba19/scratchpad/p2gate/src/cleverly/sensitivity/_balance_time_bands.py
+1894095b9befd2f15b177f6d92b314c422072ecaadfb253230c3ca752a05c3c3  /tmp/claude-0/-home-user/5b2ac308-9873-57f8-a3ad-b2d9ab73ba19/scratchpad/p2gate/src/cleverly/sensitivity/_balance_bands.py
+p2audit 4e57880a0739bc129c4f112cf04093514d49396d dirty=0
+51d844cbdeb565055803c2939f329077e8721fc1ae04fdd48b7e5bc5a9086748  /tmp/claude-0/-home-user/5b2ac308-9873-57f8-a3ad-b2d9ab73ba19/scratchpad/p2audit/src/cleverly/sensitivity/balance_time.py
+38971371844f893939f92fbb4fc8719cf9ad7ca70ff9b949d839f406b7f0eeb1  /tmp/claude-0/-home-user/5b2ac308-9873-57f8-a3ad-b2d9ab73ba19/scratchpad/p2audit/src/cleverly/sensitivity/_balance_time_bands.py
+3c0ddd036b13bf09930b22b09d211c4fa16e5cb7629f654c6f45b8260582a460  /tmp/claude-0/-home-user/5b2ac308-9873-57f8-a3ad-b2d9ab73ba19/scratchpad/p2audit/src/cleverly/sensitivity/_balance_bands.py
+007913aef602edc079eb1be8d9125054e1ae232f0ec552bbb93c673d560dfc79  /tmp/claude-0/-home-user/5b2ac308-9873-57f8-a3ad-b2d9ab73ba19/scratchpad/p2proto/p03_scale.py
+== rep 1 audit long_balance_split load 0.38 1.94 2.02 16:08:18
+{"block": "long", "fit_s": 46.9}
+{"block": "long", "n": 100000, "p": 100, "plot": "covariate_balance_only", "draw_s": 114.44, "figsize_in": [6.4, 4.8], "png_s": 0.01, "png_MB": 0.0, "svg_s": 0.0, "svg_MB": 0.0, "peak_above_MB": 3332}
+{"block": "long", "n": 100000, "p": 100, "plot": "balance_from_table", "draw_s": 1.48, "figsize_in": [12.2, 19.6], "png_s": 0.61, "png_MB": 0.29, "svg_s": 0.61, "svg_MB": 0.27, "peak_above_MB": 1}
+{"table_rows": 37145, "table_sha256": "72ef0026159d4f5030dde415cce34141447f8d34e534a32b5a502e4c46b27fa5"}
+== rep 1 audit long load 1.18 1.61 1.87 16:11:08
+{"block": "long", "fit_s": 38.9}
+{"block": "long", "n": 100000, "p": 100, "plot": "overlap", "draw_s": 0.28, "figsize_in": [10.5, 12.7], "png_s": 0.7, "png_MB": 0.21, "svg_s": 0.61, "svg_MB": 0.42, "peak_above_MB": 2}
+{"block": "long", "n": 100000, "p": 100, "plot": "weights", "draw_s": 0.15, "figsize_in": [7.0, 6.4], "png_s": 0.16, "png_MB": 0.09, "svg_s": 0.16, "svg_MB": 0.09, "peak_above_MB": 1}
+{"block": "long", "n": 100000, "p": 100, "plot": "balance", "draw_s": 117.92, "figsize_in": [12.2, 19.6], "png_s": 0.64, "png_MB": 0.29, "svg_s": 0.56, "svg_MB": 0.27, "peak_above_MB": 3406}
+{"block": "long", "n": 100000, "p": 100, "plot": "calibration", "draw_s": 1.49, "figsize_in": [13.0, 17.1], "png_s": 0.62, "png_MB": 0.17, "svg_s": 0.53, "svg_MB": 0.28, "peak_above_MB": 0}
+{"block": "long", "n": 100000, "p": 100, "plot": "influence", "draw_s": 0.01, "figsize_in": [5.2, 5.6], "png_s": 0.07, "png_MB": 0.06, "svg_s": 0.06, "svg_MB": 0.05, "peak_above_MB": 0}
+{"block": "long", "n": 100000, "p": 100, "plot": "result.plot", "draw_s": 0.03, "figsize_in": [7.0, 5.0], "png_s": 0.1, "png_MB": 0.05, "svg_s": 0.1, "svg_MB": 0.06, "peak_above_MB": 0}
+== rep 1 new long_balance_split load 1.77 1.57 1.80 16:13:55
+{"block": "long", "fit_s": 40.8}
+{"block": "long", "n": 100000, "p": 100, "plot": "covariate_balance_only", "draw_s": 19.87, "figsize_in": [6.4, 4.8], "png_s": 0.01, "png_MB": 0.0, "svg_s": 0.0, "svg_MB": 0.0, "peak_above_MB": 651}
+{"block": "long", "n": 100000, "p": 100, "plot": "balance_from_table", "draw_s": 1.52, "figsize_in": [12.2, 19.6], "png_s": 0.59, "png_MB": 0.29, "svg_s": 0.59, "svg_MB": 0.27, "peak_above_MB": 39}
+{"table_rows": 37145, "table_sha256": "72ef0026159d4f5030dde415cce34141447f8d34e534a32b5a502e4c46b27fa5"}
+== rep 1 new long load 1.77 1.58 1.79 16:15:03
+{"block": "long", "fit_s": 44.2}
+{"block": "long", "n": 100000, "p": 100, "plot": "overlap", "draw_s": 0.33, "figsize_in": [10.5, 12.7], "png_s": 0.87, "png_MB": 0.21, "svg_s": 0.67, "svg_MB": 0.42, "peak_above_MB": 2}
+{"block": "long", "n": 100000, "p": 100, "plot": "weights", "draw_s": 0.17, "figsize_in": [7.0, 6.4], "png_s": 0.19, "png_MB": 0.09, "svg_s": 0.19, "svg_MB": 0.09, "peak_above_MB": 1}
+{"block": "long", "n": 100000, "p": 100, "plot": "balance", "draw_s": 25.62, "figsize_in": [12.2, 19.6], "png_s": 0.7, "png_MB": 0.29, "svg_s": 0.64, "svg_MB": 0.27, "peak_above_MB": 683}
+{"block": "long", "n": 100000, "p": 100, "plot": "calibration", "draw_s": 1.8, "figsize_in": [13.0, 17.1], "png_s": 0.69, "png_MB": 0.17, "svg_s": 0.57, "svg_MB": 0.28, "peak_above_MB": 0}
+{"block": "long", "n": 100000, "p": 100, "plot": "influence", "draw_s": 0.01, "figsize_in": [5.2, 5.6], "png_s": 0.08, "png_MB": 0.06, "svg_s": 0.07, "svg_MB": 0.05, "peak_above_MB": 0}
+{"block": "long", "n": 100000, "p": 100, "plot": "result.plot", "draw_s": 0.06, "figsize_in": [7.0, 5.0], "png_s": 0.11, "png_MB": 0.05, "svg_s": 0.1, "svg_MB": 0.06, "peak_above_MB": 0}
+== rep 2 audit long_balance_split load 1.61 1.54 1.75 16:16:26
+{"block": "long", "fit_s": 42.4}
+{"block": "long", "n": 100000, "p": 100, "plot": "covariate_balance_only", "draw_s": 121.42, "figsize_in": [6.4, 4.8], "png_s": 0.01, "png_MB": 0.0, "svg_s": 0.0, "svg_MB": 0.0, "peak_above_MB": 3381}
+{"block": "long", "n": 100000, "p": 100, "plot": "balance_from_table", "draw_s": 1.44, "figsize_in": [12.2, 19.6], "png_s": 0.6, "png_MB": 0.29, "svg_s": 0.6, "svg_MB": 0.27, "peak_above_MB": 1}
+{"table_rows": 37145, "table_sha256": "72ef0026159d4f5030dde415cce34141447f8d34e534a32b5a502e4c46b27fa5"}
+== rep 2 audit long load 1.71 1.49 1.68 16:19:18
+{"block": "long", "fit_s": 44.5}
+{"block": "long", "n": 100000, "p": 100, "plot": "overlap", "draw_s": 0.32, "figsize_in": [10.5, 12.7], "png_s": 0.87, "png_MB": 0.21, "svg_s": 0.67, "svg_MB": 0.42, "peak_above_MB": 2}
+{"block": "long", "n": 100000, "p": 100, "plot": "weights", "draw_s": 0.17, "figsize_in": [7.0, 6.4], "png_s": 0.19, "png_MB": 0.09, "svg_s": 0.2, "svg_MB": 0.09, "peak_above_MB": 2}
+{"block": "long", "n": 100000, "p": 100, "plot": "balance", "draw_s": 118.07, "figsize_in": [12.2, 19.6], "png_s": 0.61, "png_MB": 0.29, "svg_s": 0.66, "svg_MB": 0.27, "peak_above_MB": 3356}
+{"block": "long", "n": 100000, "p": 100, "plot": "calibration", "draw_s": 1.53, "figsize_in": [13.0, 17.1], "png_s": 0.64, "png_MB": 0.17, "svg_s": 0.54, "svg_MB": 0.28, "peak_above_MB": 0}
+{"block": "long", "n": 100000, "p": 100, "plot": "influence", "draw_s": 0.01, "figsize_in": [5.2, 5.6], "png_s": 0.07, "png_MB": 0.06, "svg_s": 0.06, "svg_MB": 0.05, "peak_above_MB": 0}
+{"block": "long", "n": 100000, "p": 100, "plot": "result.plot", "draw_s": 0.03, "figsize_in": [7.0, 5.0], "png_s": 0.09, "png_MB": 0.05, "svg_s": 0.08, "svg_MB": 0.06, "peak_above_MB": 0}
+== rep 2 new long_balance_split load 1.87 1.52 1.65 16:22:12
+{"block": "long", "fit_s": 39.2}
+{"block": "long", "n": 100000, "p": 100, "plot": "covariate_balance_only", "draw_s": 19.44, "figsize_in": [6.4, 4.8], "png_s": 0.01, "png_MB": 0.0, "svg_s": 0.0, "svg_MB": 0.0, "peak_above_MB": 653}
+{"block": "long", "n": 100000, "p": 100, "plot": "balance_from_table", "draw_s": 1.53, "figsize_in": [12.2, 19.6], "png_s": 0.67, "png_MB": 0.29, "svg_s": 0.62, "svg_MB": 0.27, "peak_above_MB": 78}
+{"table_rows": 37145, "table_sha256": "72ef0026159d4f5030dde415cce34141447f8d34e534a32b5a502e4c46b27fa5"}
+== rep 2 new long load 1.62 1.50 1.63 16:23:18
+{"block": "long", "fit_s": 42.8}
+{"block": "long", "n": 100000, "p": 100, "plot": "overlap", "draw_s": 0.28, "figsize_in": [10.5, 12.7], "png_s": 0.72, "png_MB": 0.21, "svg_s": 0.58, "svg_MB": 0.42, "peak_above_MB": 2}
+{"block": "long", "n": 100000, "p": 100, "plot": "weights", "draw_s": 0.14, "figsize_in": [7.0, 6.4], "png_s": 0.16, "png_MB": 0.09, "svg_s": 0.18, "svg_MB": 0.09, "peak_above_MB": 2}
+{"block": "long", "n": 100000, "p": 100, "plot": "balance", "draw_s": 22.32, "figsize_in": [12.2, 19.6], "png_s": 0.71, "png_MB": 0.29, "svg_s": 0.71, "svg_MB": 0.27, "peak_above_MB": 678}
+{"block": "long", "n": 100000, "p": 100, "plot": "calibration", "draw_s": 1.87, "figsize_in": [13.0, 17.1], "png_s": 0.69, "png_MB": 0.17, "svg_s": 0.58, "svg_MB": 0.28, "peak_above_MB": 0}
+{"block": "long", "n": 100000, "p": 100, "plot": "influence", "draw_s": 0.01, "figsize_in": [5.2, 5.6], "png_s": 0.07, "png_MB": 0.06, "svg_s": 0.07, "svg_MB": 0.05, "peak_above_MB": 0}
+{"block": "long", "n": 100000, "p": 100, "plot": "result.plot", "draw_s": 0.03, "figsize_in": [7.0, 5.0], "png_s": 0.11, "png_MB": 0.05, "svg_s": 0.1, "svg_MB": 0.06, "peak_above_MB": 0}
+== rep 3 audit long_balance_split load 1.70 1.51 1.62 16:24:35
+{"block": "long", "fit_s": 43.0}
+{"block": "long", "n": 100000, "p": 100, "plot": "covariate_balance_only", "draw_s": 107.08, "figsize_in": [6.4, 4.8], "png_s": 0.01, "png_MB": 0.0, "svg_s": 0.0, "svg_MB": 0.0, "peak_above_MB": 3337}
+{"block": "long", "n": 100000, "p": 100, "plot": "balance_from_table", "draw_s": 1.51, "figsize_in": [12.2, 19.6], "png_s": 0.61, "png_MB": 0.29, "svg_s": 0.62, "svg_MB": 0.27, "peak_above_MB": 1}
+{"table_rows": 37145, "table_sha256": "72ef0026159d4f5030dde415cce34141447f8d34e534a32b5a502e4c46b27fa5"}
+== rep 3 audit long load 1.40 1.39 1.55 16:27:13
+{"block": "long", "fit_s": 44.9}
+{"block": "long", "n": 100000, "p": 100, "plot": "overlap", "draw_s": 0.36, "figsize_in": [10.5, 12.7], "png_s": 0.76, "png_MB": 0.21, "svg_s": 0.64, "svg_MB": 0.42, "peak_above_MB": 2}
+{"block": "long", "n": 100000, "p": 100, "plot": "weights", "draw_s": 0.16, "figsize_in": [7.0, 6.4], "png_s": 0.18, "png_MB": 0.09, "svg_s": 0.17, "svg_MB": 0.09, "peak_above_MB": 1}
+{"block": "long", "n": 100000, "p": 100, "plot": "balance", "draw_s": 114.58, "figsize_in": [12.2, 19.6], "png_s": 0.66, "png_MB": 0.29, "svg_s": 0.57, "svg_MB": 0.27, "peak_above_MB": 3363}
+{"block": "long", "n": 100000, "p": 100, "plot": "calibration", "draw_s": 1.51, "figsize_in": [13.0, 17.1], "png_s": 0.63, "png_MB": 0.17, "svg_s": 0.53, "svg_MB": 0.28, "peak_above_MB": 0}
+{"block": "long", "n": 100000, "p": 100, "plot": "influence", "draw_s": 0.01, "figsize_in": [5.2, 5.6], "png_s": 0.07, "png_MB": 0.06, "svg_s": 0.06, "svg_MB": 0.05, "peak_above_MB": 0}
+{"block": "long", "n": 100000, "p": 100, "plot": "result.plot", "draw_s": 0.03, "figsize_in": [7.0, 5.0], "png_s": 0.09, "png_MB": 0.05, "svg_s": 0.08, "svg_MB": 0.06, "peak_above_MB": 0}
+== rep 3 new long_balance_split load 1.75 1.47 1.55 16:30:03
+{"block": "long", "fit_s": 42.1}
+{"block": "long", "n": 100000, "p": 100, "plot": "covariate_balance_only", "draw_s": 21.62, "figsize_in": [6.4, 4.8], "png_s": 0.01, "png_MB": 0.0, "svg_s": 0.0, "svg_MB": 0.0, "peak_above_MB": 658}
+{"block": "long", "n": 100000, "p": 100, "plot": "balance_from_table", "draw_s": 1.53, "figsize_in": [12.2, 19.6], "png_s": 0.65, "png_MB": 0.29, "svg_s": 0.62, "svg_MB": 0.27, "peak_above_MB": 77}
+{"table_rows": 37145, "table_sha256": "72ef0026159d4f5030dde415cce34141447f8d34e534a32b5a502e4c46b27fa5"}
+== rep 3 new long load 1.76 1.50 1.55 16:31:15
+{"block": "long", "fit_s": 40.1}
+{"block": "long", "n": 100000, "p": 100, "plot": "overlap", "draw_s": 0.35, "figsize_in": [10.5, 12.7], "png_s": 0.72, "png_MB": 0.21, "svg_s": 0.64, "svg_MB": 0.42, "peak_above_MB": 3}
+{"block": "long", "n": 100000, "p": 100, "plot": "weights", "draw_s": 0.15, "figsize_in": [7.0, 6.4], "png_s": 0.18, "png_MB": 0.09, "svg_s": 0.17, "svg_MB": 0.09, "peak_above_MB": 2}
+{"block": "long", "n": 100000, "p": 100, "plot": "balance", "draw_s": 23.63, "figsize_in": [12.2, 19.6], "png_s": 0.6, "png_MB": 0.29, "svg_s": 0.57, "svg_MB": 0.27, "peak_above_MB": 683}
+{"block": "long", "n": 100000, "p": 100, "plot": "calibration", "draw_s": 1.47, "figsize_in": [13.0, 17.1], "png_s": 0.58, "png_MB": 0.17, "svg_s": 0.48, "svg_MB": 0.28, "peak_above_MB": 0}
+{"block": "long", "n": 100000, "p": 100, "plot": "influence", "draw_s": 0.01, "figsize_in": [5.2, 5.6], "png_s": 0.07, "png_MB": 0.06, "svg_s": 0.06, "svg_MB": 0.05, "peak_above_MB": 0}
+{"block": "long", "n": 100000, "p": 100, "plot": "result.plot", "draw_s": 0.03, "figsize_in": [7.0, 5.0], "png_s": 0.1, "png_MB": 0.05, "svg_s": 0.09, "svg_MB": 0.06, "peak_above_MB": 0}
+== rep 4 audit long_balance_split load 1.74 1.51 1.55 16:32:29
+{"block": "long", "fit_s": 41.0}
+{"block": "long", "n": 100000, "p": 100, "plot": "covariate_balance_only", "draw_s": 111.74, "figsize_in": [6.4, 4.8], "png_s": 0.01, "png_MB": 0.0, "svg_s": 0.0, "svg_MB": 0.0, "peak_above_MB": 3344}
+{"block": "long", "n": 100000, "p": 100, "plot": "balance_from_table", "draw_s": 1.63, "figsize_in": [12.2, 19.6], "png_s": 0.67, "png_MB": 0.29, "svg_s": 0.64, "svg_MB": 0.27, "peak_above_MB": 1}
+{"table_rows": 37145, "table_sha256": "72ef0026159d4f5030dde415cce34141447f8d34e534a32b5a502e4c46b27fa5"}
+== rep 4 audit long load 1.29 1.37 1.48 16:35:10
+{"block": "long", "fit_s": 36.6}
+{"block": "long", "n": 100000, "p": 100, "plot": "overlap", "draw_s": 0.28, "figsize_in": [10.5, 12.7], "png_s": 0.69, "png_MB": 0.21, "svg_s": 0.56, "svg_MB": 0.42, "peak_above_MB": 2}
+{"block": "long", "n": 100000, "p": 100, "plot": "weights", "draw_s": 0.15, "figsize_in": [7.0, 6.4], "png_s": 0.16, "png_MB": 0.09, "svg_s": 0.18, "svg_MB": 0.09, "peak_above_MB": 1}
+{"block": "long", "n": 100000, "p": 100, "plot": "balance", "draw_s": 111.18, "figsize_in": [12.2, 19.6], "png_s": 0.67, "png_MB": 0.29, "svg_s": 0.62, "svg_MB": 0.27, "peak_above_MB": 3358}
+{"block": "long", "n": 100000, "p": 100, "plot": "calibration", "draw_s": 1.71, "figsize_in": [13.0, 17.1], "png_s": 0.68, "png_MB": 0.17, "svg_s": 0.56, "svg_MB": 0.28, "peak_above_MB": 0}
+{"block": "long", "n": 100000, "p": 100, "plot": "influence", "draw_s": 0.01, "figsize_in": [5.2, 5.6], "png_s": 0.07, "png_MB": 0.06, "svg_s": 0.08, "svg_MB": 0.05, "peak_above_MB": 0}
+{"block": "long", "n": 100000, "p": 100, "plot": "result.plot", "draw_s": 0.03, "figsize_in": [7.0, 5.0], "png_s": 0.09, "png_MB": 0.05, "svg_s": 0.1, "svg_MB": 0.06, "peak_above_MB": 0}
+== rep 4 new long_balance_split load 1.61 1.41 1.47 16:37:49
+{"block": "long", "fit_s": 46.5}
+{"block": "long", "n": 100000, "p": 100, "plot": "covariate_balance_only", "draw_s": 24.17, "figsize_in": [6.4, 4.8], "png_s": 0.01, "png_MB": 0.0, "svg_s": 0.0, "svg_MB": 0.0, "peak_above_MB": 659}
+{"block": "long", "n": 100000, "p": 100, "plot": "balance_from_table", "draw_s": 1.51, "figsize_in": [12.2, 19.6], "png_s": 0.61, "png_MB": 0.29, "svg_s": 0.58, "svg_MB": 0.27, "peak_above_MB": 77}
+{"table_rows": 37145, "table_sha256": "72ef0026159d4f5030dde415cce34141447f8d34e534a32b5a502e4c46b27fa5"}
+== rep 4 new long load 1.68 1.44 1.47 16:39:08
+{"block": "long", "fit_s": 43.1}
+{"block": "long", "n": 100000, "p": 100, "plot": "overlap", "draw_s": 0.29, "figsize_in": [10.5, 12.7], "png_s": 0.79, "png_MB": 0.21, "svg_s": 0.62, "svg_MB": 0.42, "peak_above_MB": 3}
+{"block": "long", "n": 100000, "p": 100, "plot": "weights", "draw_s": 0.15, "figsize_in": [7.0, 6.4], "png_s": 0.19, "png_MB": 0.09, "svg_s": 0.17, "svg_MB": 0.09, "peak_above_MB": 2}
+{"block": "long", "n": 100000, "p": 100, "plot": "balance", "draw_s": 20.48, "figsize_in": [12.2, 19.6], "png_s": 0.77, "png_MB": 0.29, "svg_s": 0.66, "svg_MB": 0.27, "peak_above_MB": 682}
+{"block": "long", "n": 100000, "p": 100, "plot": "calibration", "draw_s": 1.82, "figsize_in": [13.0, 17.1], "png_s": 0.74, "png_MB": 0.17, "svg_s": 0.59, "svg_MB": 0.28, "peak_above_MB": 0}
+{"block": "long", "n": 100000, "p": 100, "plot": "influence", "draw_s": 0.01, "figsize_in": [5.2, 5.6], "png_s": 0.08, "png_MB": 0.06, "svg_s": 0.07, "svg_MB": 0.05, "peak_above_MB": 0}
+{"block": "long", "n": 100000, "p": 100, "plot": "result.plot", "draw_s": 0.04, "figsize_in": [7.0, 5.0], "png_s": 0.11, "png_MB": 0.05, "svg_s": 0.11, "svg_MB": 0.06, "peak_above_MB": 0}
+== rep 5 audit long_balance_split load 1.29 1.37 1.44 16:40:24
+{"block": "long", "fit_s": 42.5}
+{"block": "long", "n": 100000, "p": 100, "plot": "covariate_balance_only", "draw_s": 116.19, "figsize_in": [6.4, 4.8], "png_s": 0.01, "png_MB": 0.0, "svg_s": 0.0, "svg_MB": 0.0, "peak_above_MB": 3382}
+{"block": "long", "n": 100000, "p": 100, "plot": "balance_from_table", "draw_s": 1.61, "figsize_in": [12.2, 19.6], "png_s": 0.65, "png_MB": 0.29, "svg_s": 0.63, "svg_MB": 0.27, "peak_above_MB": 1}
+{"table_rows": 37145, "table_sha256": "72ef0026159d4f5030dde415cce34141447f8d34e534a32b5a502e4c46b27fa5"}
+== rep 5 audit long load 1.62 1.41 1.44 16:43:10
+{"block": "long", "fit_s": 44.5}
+{"block": "long", "n": 100000, "p": 100, "plot": "overlap", "draw_s": 0.3, "figsize_in": [10.5, 12.7], "png_s": 0.7, "png_MB": 0.21, "svg_s": 0.6, "svg_MB": 0.42, "peak_above_MB": 3}
+{"block": "long", "n": 100000, "p": 100, "plot": "weights", "draw_s": 0.15, "figsize_in": [7.0, 6.4], "png_s": 0.16, "png_MB": 0.09, "svg_s": 0.16, "svg_MB": 0.09, "peak_above_MB": 2}
+{"block": "long", "n": 100000, "p": 100, "plot": "balance", "draw_s": 112.73, "figsize_in": [12.2, 19.6], "png_s": 0.58, "png_MB": 0.29, "svg_s": 0.56, "svg_MB": 0.27, "peak_above_MB": 3373}
+{"block": "long", "n": 100000, "p": 100, "plot": "calibration", "draw_s": 1.42, "figsize_in": [13.0, 17.1], "png_s": 0.61, "png_MB": 0.17, "svg_s": 0.51, "svg_MB": 0.28, "peak_above_MB": 0}
+{"block": "long", "n": 100000, "p": 100, "plot": "influence", "draw_s": 0.01, "figsize_in": [5.2, 5.6], "png_s": 0.07, "png_MB": 0.06, "svg_s": 0.06, "svg_MB": 0.05, "peak_above_MB": 0}
+{"block": "long", "n": 100000, "p": 100, "plot": "result.plot", "draw_s": 0.03, "figsize_in": [7.0, 5.0], "png_s": 0.09, "png_MB": 0.05, "svg_s": 0.09, "svg_MB": 0.06, "peak_above_MB": 0}
+== rep 5 new long_balance_split load 1.58 1.39 1.42 16:45:58
+{"block": "long", "fit_s": 43.6}
+{"block": "long", "n": 100000, "p": 100, "plot": "covariate_balance_only", "draw_s": 22.81, "figsize_in": [6.4, 4.8], "png_s": 0.01, "png_MB": 0.0, "svg_s": 0.0, "svg_MB": 0.0, "peak_above_MB": 659}
+{"block": "long", "n": 100000, "p": 100, "plot": "balance_from_table", "draw_s": 1.55, "figsize_in": [12.2, 19.6], "png_s": 0.63, "png_MB": 0.29, "svg_s": 0.63, "svg_MB": 0.27, "peak_above_MB": 39}
+{"table_rows": 37145, "table_sha256": "72ef0026159d4f5030dde415cce34141447f8d34e534a32b5a502e4c46b27fa5"}
+== rep 5 new long load 2.09 1.53 1.46 16:47:12
+{"block": "long", "fit_s": 43.3}
+{"block": "long", "n": 100000, "p": 100, "plot": "overlap", "draw_s": 0.32, "figsize_in": [10.5, 12.7], "png_s": 0.74, "png_MB": 0.21, "svg_s": 0.63, "svg_MB": 0.42, "peak_above_MB": 3}
+{"block": "long", "n": 100000, "p": 100, "plot": "weights", "draw_s": 0.15, "figsize_in": [7.0, 6.4], "png_s": 0.16, "png_MB": 0.09, "svg_s": 0.16, "svg_MB": 0.09, "peak_above_MB": 2}
+{"block": "long", "n": 100000, "p": 100, "plot": "balance", "draw_s": 21.56, "figsize_in": [12.2, 19.6], "png_s": 0.6, "png_MB": 0.29, "svg_s": 0.58, "svg_MB": 0.27, "peak_above_MB": 679}
+{"block": "long", "n": 100000, "p": 100, "plot": "calibration", "draw_s": 1.59, "figsize_in": [13.0, 17.1], "png_s": 0.62, "png_MB": 0.17, "svg_s": 0.5, "svg_MB": 0.28, "peak_above_MB": 0}
+{"block": "long", "n": 100000, "p": 100, "plot": "influence", "draw_s": 0.01, "figsize_in": [5.2, 5.6], "png_s": 0.07, "png_MB": 0.06, "svg_s": 0.06, "svg_MB": 0.05, "peak_above_MB": 0}
+{"block": "long", "n": 100000, "p": 100, "plot": "result.plot", "draw_s": 0.03, "figsize_in": [7.0, 5.0], "png_s": 0.1, "png_MB": 0.05, "svg_s": 0.09, "svg_MB": 0.06, "peak_above_MB": 0}
+p2gate after 590cdf767740b9c7096081f6d4c4e14214c250b7 dirty=0
+p2audit after 4e57880a0739bc129c4f112cf04093514d49396d dirty=0
+DONE

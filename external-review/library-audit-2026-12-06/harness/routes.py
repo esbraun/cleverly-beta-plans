@@ -73,6 +73,8 @@ class Workload:
     report: Callable[[Any], Any] | None = None
     plot: Callable[[Any], Any] | None = None
     design_bytes: int | None = None  # a route with a wider design than the covariates says so
+    # run after the report stage, outside its timer; its dict is recorded as ``measured``
+    measure: Callable[[Any], dict[str, Any]] | None = None
 
 
 def _runtime(ctx: Context) -> Any:

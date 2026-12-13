@@ -1,0 +1,39 @@
+cluster greedy -> CapabilityError after 0 treatment fits: C-TMLE has no clustered result. The search draws selection folds and, inside each of them, nested folds, and no reviewed result covers a grouped draw of those splits or the cluster-robust variance of the candidate the search then stops at. docs/roadmap.md X51 
+cluster derivative -> OK psi=0.9514 (learner fits 0)
+cluster oat -> CapabilityError after 0 treatment fits: C-TMLE has no clustered result. No reviewed result covers clustered inference for the outcome-adaptive mechanism. docs/roadmap.md X51 tracks the point estimate with a cluster as the unit, and docs/roadmap.md F22 the clustered interval. Drop id= from fit (Point
+available_methods cluster: [MethodAvailability(collaborative_tmle, fits)]
+fold targeting -> CapabilityError after 0 treatment fits: CTMLE implements the published pooled collaborative estimator only; targeting_scheme='fold' composes it with a different CV-TMLE estimator that has not been derived. F18 in docs/roadmap.md tracks this. Use targeting_scheme='pooled'.
+fold evaluation -> CapabilityError after 0 treatment fits: CTMLE does not support cv_evaluation=True: canonical CV-TMLE selection requires a separate fold-specific collaborative derivation. F18 in docs/roadmap.md tracks this. Use cv_evaluation=False.
+stratify treatment in sample -> MethodConfigurationError after 0 treatment fits: stratify_folds='treatment' requests stratification of the selection and nested folds a collaborative search draws at every setting on the treatment. A split drawn from those strata would make the partition a function of the data the fit then conditions on. No 
+stratify treatment oat in sample -> OK psi=1.0693 (learner fits 2)
+cross-fit continuous no q_bounds -> CapabilityError after 0 treatment fits: a cross-fitted fit of a continuous outcome (Y, family='gaussian') needs a declared q_bounds. With q_bounds=None the outcome scale is taken from every observed outcome, held-out rows included, so each fold's nuisance is fitted on a scale the rows it predicts he
+selection_estimand=rr on ATE -> MethodConfigurationError after 0 treatment fits: selection_estimand='rr' is not among the requested estimands ['ate']; the selection has to be made for an estimand you are actually reporting. Set selection_estimand to one of ['ate'], or leave it unset on a study fit, which selects for the identified estimand
+incremental -> CapabilityError after 0 treatment fits: method 'collaborative_tmle' cannot estimate IncrementalEffect: no collaborative score is evidenced for this functional. F5 in docs/roadmap.md tracks this. Fit method='tmle'.
+selection_split wrong length -> ValueError after 0 treatment fits: selection_split must hold one fold label for each of the 600 rows, with labels 0 to V-1 and V >= 2; got 20 labels with values [0, 1]
+selection_split ok, folds 3 -> OK psi=1.0687 (learner fits 100)
+selection_split ok, folds 5 (mismatch) -> ValueError after 0 treatment fits: selection_split= declares 3 folds, and selection_folds= is 5. The two must agree, so that the fit records the number of folds it used. Pass selection_folds=3 with this split
+selection_split labels 1..3 -> ValueError after 0 treatment fits: selection_split= declares 4 folds, and selection_folds= is 3. The two must agree, so that the fit records the number of folds it used. Pass selection_folds=4 with this split
+selection_split one fold empty of treated -> DataError after 0 treatment fits: C-TMLE selection cannot fit its nuisances because selection fold 0's training complement contains no row in arm 1. The split is drawn from the seed alone and reads no treatment or outcome, so trying fold counts or seeds until one fits would choose the partitio
+lambdas one penalty -> ValueError after 0 treatment fits: strategy='lasso' needs lambdas= with at least two penalties; got [0.1]. One penalty gives one candidate, so the fit selects nothing. Pass a strictly decreasing sequence of two or more penalties, or lambdas=None for the default grid
+lambdas negative -> ValueError after 0 treatment fits: lambdas must be a non-empty sequence of finite, non-negative penalties in strictly decreasing order, with 0 allowed only as the last value; got [0.1, -1.0]
+lambdas increasing -> ValueError after 0 treatment fits: lambdas must be a non-empty sequence of finite, non-negative penalties in strictly decreasing order, with 0 allowed only as the last value; got [0.01, 0.1, 1.0]
+patience 0 -> ValueError after 0 treatment fits: patience must be a positive integer; got 0
+patience True -> ValueError after 0 treatment fits: patience must be a positive integer; got True
+patience on oat -> ValueError after 0 treatment fits: patience= stops the cross-validated scoring of a candidate path, and strategy='oat' scores no path. It applies to 'greedy', 'ordered', 'discrete', 'lasso' and 'learners'
+selection_folds 1 -> ValueError after 0 treatment fits: selection_folds must be at least 2; got 1
+selection_folds 600 -> OK psi=1.0709 (learner fits 18010)
+selection_inner_folds 1 -> ValueError after 0 treatment fits: selection_inner_folds must be at least 2; got 1
+unknown strategy -> ValueError after 0 treatment fits: strategy must be 'greedy', 'ordered', 'discrete', 'lasso', 'learners', 'derivative' or 'oat'; got 'greedyy'
+ordering missing covariate -> ValueError after 0 treatment fits: ordering must cover every covariate; missing ['W3', 'W4']. Use strategy='discrete' to search a restricted set of models.
+ordering unknown name -> ValueError after 0 treatment fits: ordering names unknown covariate(s) ['W9']; available: ['W1', 'W2', 'W3', 'W4']
+ordering duplicate -> OK psi=1.0696 (learner fits 80)
+candidates empty -> ValueError after 0 treatment fits: strategy='discrete' needs an explicit candidates= list
+candidates unknown -> ValueError after 0 treatment fits: tuple.index(x): x not in tuple
+candidates duplicate set -> OK psi=1.0722 (learner fits 16)
+preorder on greedy -> ValueError after 0 treatment fits: preorder= only applies to strategy='ordered', not 'greedy'
+oat_design on greedy -> ValueError after 0 treatment fits: oat_design= only applies to strategy='oat', not 'greedy'
+oat with treatment_adjustment -> CapabilityError after 0 treatment fits: strategy='oat' fits the treatment mechanism on the outcome predictions, so treatment_adjustment= has no covariates to restrict. Use another strategy, or omit treatment_adjustment=.
+greedy with treatment_adjustment -> OK psi=1.0696 (learner fits 48)
+loss unknown -> ValueError after 0 treatment fits: loss must be 'auto', 'loglik' or 'squared'; got 'hinge'
+repeats=2 greedy -> OK psi=1.0708 (learner fits 400)
+n_bootstrap greedy -> OK psi=1.0696 (learner fits 3360)

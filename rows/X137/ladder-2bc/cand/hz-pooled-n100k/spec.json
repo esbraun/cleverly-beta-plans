@@ -1,0 +1,29 @@
+{
+ "repeats": 3,
+ "n_jobs": 1,
+ "blas_threads": 1,
+ "catboost_threads": 4,
+ "thread_limit": "default",
+ "seed": 0,
+ "wall_budget_s": 10800,
+ "memory_budget_bytes": 13958643712,
+ "max_memory_bytes": null,
+ "plan": true,
+ "poll_seconds": 0.2,
+ "learner": "L0",
+ "route_options": {
+  "model": "hazard",
+  "pooled": true
+ },
+ "cell_id": "hz-pooled-n100k",
+ "group": "x137-2c",
+ "route": "../../rows/X168/probes/survival_route.py:build",
+ "data": {
+  "family": "discrete_survival",
+  "categorical": "codes",
+  "n_truth": 100000,
+  "n": 100000,
+  "p": 100
+ },
+ "harness_root": "/home/user/cleverly-beta-plans/external-review/library-audit-2026-12-06"
+}

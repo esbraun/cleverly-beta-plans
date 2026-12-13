@@ -1,0 +1,18 @@
+{
+ "route": "../../rows/X179/probes/scale/ltmle_learners_route.py:build",
+ "data": {
+  "family": "longitudinal",
+  "n": 3000,
+  "p": 100
+ },
+ "learner": "L0",
+ "repeats": 0,
+ "warm_limit_s": 1800,
+ "wall_budget_s": 10800,
+ "cell_id": "X179-ltmle-history-smoke",
+ "route_options": {
+  "checks": [
+   "history"
+  ]
+ }
+}

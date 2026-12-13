@@ -1,0 +1,227 @@
+[
+ {
+  "threads": "/tmp/x137p3-eq/base",
+  "record": {
+   "env": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1"
+   },
+   "pools": [
+    {
+     "api": "openblas",
+     "threads": 1
+    }
+   ]
+  }
+ },
+ {
+  "threads": "/tmp/x137p3-eq/cand-1c0a",
+  "record": {
+   "env": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1"
+   },
+   "pools": [
+    {
+     "api": "openblas",
+     "threads": 1
+    }
+   ]
+  }
+ },
+ {
+  "study": "blip_projection",
+  "missing": [
+   "/tmp/x137p3-eq/base/blip_projection.csv.gz",
+   "/tmp/x137p3-eq/cand-1c0a/blip_projection.csv.gz"
+  ]
+ },
+ {
+  "study": "blip_projection_ladder",
+  "missing": [
+   "/tmp/x137p3-eq/base/blip_projection_ladder.csv.gz",
+   "/tmp/x137p3-eq/cand-1c0a/blip_projection_ladder.csv.gz"
+  ]
+ },
+ {
+  "study": "canonical_structural_nested_mean",
+  "missing": [
+   "/tmp/x137p3-eq/base/canonical_structural_nested_mean.csv.gz",
+   "/tmp/x137p3-eq/cand-1c0a/canonical_structural_nested_mean.csv.gz"
+  ]
+ },
+ {
+  "study": "learned_regimen_ltmle",
+  "missing": [
+   "/tmp/x137p3-eq/base/learned_regimen_ltmle.csv.gz",
+   "/tmp/x137p3-eq/cand-1c0a/learned_regimen_ltmle.csv.gz"
+  ]
+ },
+ {
+  "study": "learned_regimen_ltmle_three_node",
+  "missing": [
+   "/tmp/x137p3-eq/base/learned_regimen_ltmle_three_node.csv.gz",
+   "/tmp/x137p3-eq/cand-1c0a/learned_regimen_ltmle_three_node.csv.gz"
+  ]
+ },
+ {
+  "study": "separable_effects",
+  "rows": [
+   820,
+   820
+  ],
+  "skipped_timing_columns": [],
+  "worst_scaled_difference": {
+   "truth": 0.0,
+   "estimate": 0.0,
+   "inference_estimate": 0.0,
+   "std_error": 0.0,
+   "ci_lower": 0.0,
+   "ci_upper": 0.0,
+   "initial_estimate": 0.0,
+   "failure": 0.0,
+   "relative_score": 0.0
+  },
+  "exceeding_1e-8": {},
+  "flips": [],
+  "bitwise": true,
+  "regenerate": false
+ },
+ {
+  "study": "canonical_ltmle",
+  "missing": [
+   "/tmp/x137p3-eq/base/canonical_ltmle.csv.gz",
+   "/tmp/x137p3-eq/cand-1c0a/canonical_ltmle.csv.gz"
+  ]
+ },
+ {
+  "study": "canonical_ltmle_crossfit",
+  "missing": [
+   "/tmp/x137p3-eq/base/canonical_ltmle_crossfit.csv.gz",
+   "/tmp/x137p3-eq/cand-1c0a/canonical_ltmle_crossfit.csv.gz"
+  ]
+ },
+ {
+  "study": "canonical_longitudinal_msm",
+  "missing": [
+   "/tmp/x137p3-eq/base/canonical_longitudinal_msm.csv.gz",
+   "/tmp/x137p3-eq/cand-1c0a/canonical_longitudinal_msm.csv.gz"
+  ]
+ },
+ {
+  "study": "canonical_longitudinal_sdr",
+  "missing": [
+   "/tmp/x137p3-eq/base/canonical_longitudinal_sdr.csv.gz",
+   "/tmp/x137p3-eq/cand-1c0a/canonical_longitudinal_sdr.csv.gz"
+  ]
+ },
+ {
+  "study": "canonical_hazard_multinode",
+  "missing": [
+   "/tmp/x137p3-eq/base/canonical_hazard_multinode.csv.gz",
+   "/tmp/x137p3-eq/cand-1c0a/canonical_hazard_multinode.csv.gz"
+  ]
+ },
+ {
+  "study": "canonical_hazard_time_varying",
+  "missing": [
+   "/tmp/x137p3-eq/base/canonical_hazard_time_varying.csv.gz",
+   "/tmp/x137p3-eq/cand-1c0a/canonical_hazard_time_varying.csv.gz"
+  ]
+ },
+ {
+  "study": "canonical_point_survival_curve",
+  "missing": [
+   "/tmp/x137p3-eq/base/canonical_point_survival_curve.csv.gz",
+   "/tmp/x137p3-eq/cand-1c0a/canonical_point_survival_curve.csv.gz"
+  ]
+ },
+ {
+  "study": "canonical_categorical_ltmle",
+  "missing": [
+   "/tmp/x137p3-eq/base/canonical_categorical_ltmle.csv.gz",
+   "/tmp/x137p3-eq/cand-1c0a/canonical_categorical_ltmle.csv.gz"
+  ]
+ },
+ {
+  "study": "canonical_stochastic_categorical_ltmle",
+  "missing": [
+   "/tmp/x137p3-eq/base/canonical_stochastic_categorical_ltmle.csv.gz",
+   "/tmp/x137p3-eq/cand-1c0a/canonical_stochastic_categorical_ltmle.csv.gz"
+  ]
+ },
+ {
+  "study": "canonical_option_markov_order",
+  "missing": [
+   "/tmp/x137p3-eq/base/canonical_option_markov_order.csv.gz",
+   "/tmp/x137p3-eq/cand-1c0a/canonical_option_markov_order.csv.gz"
+  ]
+ },
+ {
+  "study": "canonical_long_horizon_ltmle",
+  "missing": [
+   "/tmp/x137p3-eq/base/canonical_long_horizon_ltmle.csv.gz",
+   "/tmp/x137p3-eq/cand-1c0a/canonical_long_horizon_ltmle.csv.gz"
+  ]
+ },
+ {
+  "study": "canonical_ltmle_survival",
+  "missing": [
+   "/tmp/x137p3-eq/base/canonical_ltmle_survival.csv.gz",
+   "/tmp/x137p3-eq/cand-1c0a/canonical_ltmle_survival.csv.gz"
+  ]
+ },
+ {
+  "study": "blip_projection_properties",
+  "missing": [
+   "/tmp/x137p3-eq/base/blip_projection_properties.csv.gz",
+   "/tmp/x137p3-eq/cand-1c0a/blip_projection_properties.csv.gz"
+  ]
+ },
+ {
+  "study": "structural_nested_mean_properties",
+  "missing": [
+   "/tmp/x137p3-eq/base/structural_nested_mean_properties.csv.gz",
+   "/tmp/x137p3-eq/cand-1c0a/structural_nested_mean_properties.csv.gz"
+  ]
+ },
+ {
+  "study": "learned_regimen_ltmle_properties",
+  "missing": [
+   "/tmp/x137p3-eq/base/learned_regimen_ltmle_properties.csv.gz",
+   "/tmp/x137p3-eq/cand-1c0a/learned_regimen_ltmle_properties.csv.gz"
+  ]
+ },
+ {
+  "study": "separable_effects_properties",
+  "rows": [
+   30,
+   30
+  ],
+  "skipped_timing_columns": [],
+  "worst_scaled_difference": {
+   "truth": 0.0,
+   "estimate": 0.0,
+   "std_error": 0.0,
+   "relative_score": 0.0,
+   "failure": 0.0
+  },
+  "exceeding_1e-8": {},
+  "flips": [],
+  "bitwise": true,
+  "regenerate": false
+ },
+ {
+  "study": "hazard_time_varying_multinode_properties",
+  "missing": [
+   "/tmp/x137p3-eq/base/hazard_time_varying_multinode_properties.csv.gz",
+   "/tmp/x137p3-eq/cand-1c0a/hazard_time_varying_multinode_properties.csv.gz"
+  ]
+ }
+]

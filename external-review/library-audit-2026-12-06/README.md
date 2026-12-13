@@ -384,6 +384,13 @@ the pooled n ladder. Every other stack-sized array, including a single-fold fit'
 prediction stack, counts against the 8 GB. The 3 GB line at R0 and R1 and the 8-copy rule are
 unchanged.
 
+Amendment (Eric, 2026-12-09, decision cards in X137's thread; `rows/X137/plan-f5-residuals.md`,
+`plan-f5-walk.md`): for a node-wise survival fit (X168-F5), the 8-copy rule counts 8 designs plus
+the per-node records the result itself returns (n x T arrays it must keep); for a node-wise
+hazard fit, also plus 4 arrays of n x T x L x J (the walk's floor: current and trial hazards,
+mechanism, events). Working copies above those are still cut and judged. The 3 GB line at R0 and
+R1 and the 8 GB line at 1M x 100 are unchanged.
+
 ## 5. How an audit row runs
 
 - **Models.** The audit thread runs on the review model and effort of the project instructions:

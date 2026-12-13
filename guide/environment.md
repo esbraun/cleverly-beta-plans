@@ -7,9 +7,16 @@ with its reason; the incident that taught it is in git history.
 
 - **Start.** Pull the plans repo (`git -C <plans clone> pull --rebase`); the container snapshot
   can be a week old. In the cleverly-tmle clone build a venv:
-  `uv venv --python 3.13 && uv pip install -e ".[dev,docs]"`, then use `.venv/bin/python`.
-  Install with `uv sync --locked` before trusting a local test failure: a newer pandas changes the
-  last digit of seven published tables.
+  `uv venv --python 3.13 && uv pip install -e ".[dev,docs]" "scikit-learn<1.10"`, then use
+  `.venv/bin/python`. Install with `uv sync --locked` before trusting a local test failure: a
+  newer pandas changes the last digit of seven published tables.
+- **scikit-learn 1.10.** Commits before the 1.10 port have no upper bound on scikit-learn, and
+  1.10 removed `LogisticRegression(penalty=...)` and changed newton-cg's stopping point, so a
+  fresh unlocked venv at such a commit refits differently or crashes. Every runner venv built
+  with `pip install -e` or `uv pip install -e` adds `"scikit-learn<1.10"` and then checks it:
+  `.venv/bin/python -c "import sklearn,sys; v=tuple(map(int,sklearn.__version__.split('.')[:2])); sys.exit(0 if v<(1,10) else 'STOP: scikit-learn>=1.10')"`.
+  `uv sync --locked` and `uv sync --extra dev` read `uv.lock` (1.9.1) and need no change. A
+  study's RUN pin stays as declared; this bound only reproduces the environment it ran in.
 - **Layout.** Both repos are cloned under `/home/user`. The session starts there, above both
   clones, so project hooks come from `/home/user/.claude/settings.json`, which the environment's
   setup script writes.
@@ -25,7 +32,8 @@ with its reason; the incident that taught it is in git history.
   returns 403); the repos delete merged branches automatically. When a push fails server-side
   ("commit_refs"), push the files through the REST git data API: `git/blobs`, then `git/trees`,
   then `git/commits`, then `-X PATCH git/refs/heads/<branch>`.
-- **Limits.** About 4 cores and 16 GB. A foreground command stops at 10 minutes. Never run the full
+- **Limits.** About 4 cores and 16 GB. A foreground command stops at the timeout you give it, at most 60 minutes (`BASH_MAX_TIMEOUT_MS`
+  on the Default environment since 2026-12-09; 10 minutes in a session started before that). Never run the full
   test suite in the cloud (about 6 hours on 4 cores); run the targeted tests and let CI run the
   rest. A container restarts after its session sits idle; see the keepalive rule in
   [studies](studies.md#runner-briefs).

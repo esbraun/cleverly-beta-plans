@@ -1,0 +1,4 @@
+{"cell_id": "X178-assess-R1", "route": "../../rows/X178/probes/assess_route.py:build",
+ "data": {"family": "point", "n": 100000, "p": 100, "outcome": "binary"},
+ "learner": "L1", "repeats": 1, "route_options": {"estimand": "ate", "ops_out": "/tmp/audit-X178/cells/ops-L1.json"},
+ "wall_budget_s": 7200}

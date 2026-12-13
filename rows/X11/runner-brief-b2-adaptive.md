@@ -10,7 +10,7 @@ included, so about 14 CPU-h, about 3.5 to 4 hours wall on 4 cores, plus setup an
 ## What to run
 
 - Code: cleverly-tmle branch `claude/project-thread-kw0z0u`, commit `13038353caf633a47216b0e0e72f1421c230369d` exactly, in a fresh
-  checkout with its `.venv` (`uv venv --python 3.13 && uv pip install -e ".[dev]"`). Check that
+  checkout with its `.venv` (`uv venv --python 3.13 && uv pip install -e ".[dev]" "scikit-learn<1.10"`). Check that
   `git rev-parse HEAD` equals that commit, that it equals `git rev-parse @{u}`, and that
   `git status -s` is empty.
 - Declaration, for reference only: cleverly-beta-plans `rows/X11/plan-b2.md` section 5b.

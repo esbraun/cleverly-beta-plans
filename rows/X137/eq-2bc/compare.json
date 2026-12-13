@@ -1,0 +1,324 @@
+[
+ {
+  "study": "canonical_hazard_msm",
+  "rows": [
+   120,
+   120
+  ],
+  "worst_scaled_difference": {
+   "truth": 0.0,
+   "estimate": 0.0,
+   "inference_estimate": 0.0,
+   "std_error": 0.0,
+   "ci_lower": 0.0,
+   "ci_upper": 0.0,
+   "initial_estimate": 0.0
+  },
+  "exceeding_1e-8": {},
+  "flips": [],
+  "bitwise": true,
+  "regenerate": false
+ },
+ {
+  "study": "canonical_hazard_multinode",
+  "rows": [
+   510,
+   510
+  ],
+  "worst_scaled_difference": {
+   "truth": 0.0,
+   "estimate": 0.0,
+   "inference_estimate": 0.0,
+   "std_error": 0.0,
+   "ci_lower": 0.0,
+   "ci_upper": 0.0,
+   "initial_estimate": 0.0
+  },
+  "exceeding_1e-8": {},
+  "flips": [],
+  "bitwise": true,
+  "regenerate": false
+ },
+ {
+  "study": "canonical_hazard_time_varying",
+  "rows": [
+   540,
+   540
+  ],
+  "worst_scaled_difference": {
+   "truth": 0.0,
+   "estimate": 0.0,
+   "inference_estimate": 0.0,
+   "std_error": 0.0,
+   "ci_lower": 0.0,
+   "ci_upper": 0.0,
+   "initial_estimate": 0.0
+  },
+  "exceeding_1e-8": {},
+  "flips": [],
+  "bitwise": true,
+  "regenerate": false
+ },
+ {
+  "study": "canonical_hazard_time_varying_multinode",
+  "rows": [
+   210,
+   210
+  ],
+  "worst_scaled_difference": {
+   "truth": 0.0,
+   "estimate": 0.0,
+   "inference_estimate": 0.0,
+   "std_error": 0.0,
+   "ci_lower": 0.0,
+   "ci_upper": 0.0,
+   "initial_estimate": 0.0
+  },
+  "exceeding_1e-8": {},
+  "flips": [],
+  "bitwise": true,
+  "regenerate": false
+ },
+ {
+  "study": "canonical_hazard_mtp",
+  "rows": [
+   480,
+   480
+  ],
+  "worst_scaled_difference": {
+   "truth": 0.0,
+   "estimate": 0.0,
+   "inference_estimate": 0.0,
+   "std_error": 0.0,
+   "ci_lower": 0.0,
+   "ci_upper": 0.0,
+   "initial_estimate": 0.0
+  },
+  "exceeding_1e-8": {},
+  "flips": [],
+  "bitwise": true,
+  "regenerate": false
+ },
+ {
+  "study": "canonical_option_ratio_trim_hazard",
+  "rows": [
+   10,
+   10
+  ],
+  "worst_scaled_difference": {
+   "truth": 0.0,
+   "estimate": 0.0,
+   "inference_estimate": 0.0,
+   "std_error": 0.0,
+   "ci_lower": 0.0,
+   "ci_upper": 0.0,
+   "initial_estimate": 0.0
+  },
+  "exceeding_1e-8": {},
+  "flips": [],
+  "bitwise": true,
+  "regenerate": false
+ },
+ {
+  "study": "canonical_point_survival_hazard",
+  "rows": [
+   210,
+   210
+  ],
+  "worst_scaled_difference": {
+   "truth": 0.0,
+   "estimate": 0.0,
+   "inference_estimate": 0.0,
+   "std_error": 0.0,
+   "ci_lower": 0.0,
+   "ci_upper": 0.0,
+   "initial_estimate": 0.0
+  },
+  "exceeding_1e-8": {},
+  "flips": [],
+  "bitwise": true,
+  "regenerate": false
+ },
+ {
+  "study": "canonical_point_survival_curve",
+  "rows": [
+   150,
+   150
+  ],
+  "worst_scaled_difference": {
+   "truth": 0.0,
+   "estimate": 0.0,
+   "inference_estimate": 0.0,
+   "std_error": 0.0,
+   "ci_lower": 0.0,
+   "ci_upper": 0.0,
+   "initial_estimate": 0.0
+  },
+  "exceeding_1e-8": {},
+  "flips": [],
+  "bitwise": true,
+  "regenerate": false
+ },
+ {
+  "study": "canonical_point_survival_curve_crossfit",
+  "rows": [
+   90,
+   90
+  ],
+  "worst_scaled_difference": {
+   "truth": 0.0,
+   "estimate": 0.0,
+   "inference_estimate": 0.0,
+   "std_error": 0.0,
+   "ci_lower": 0.0,
+   "ci_upper": 0.0,
+   "initial_estimate": 0.0
+  },
+  "exceeding_1e-8": {},
+  "flips": [],
+  "bitwise": true,
+  "regenerate": false
+ },
+ {
+  "study": "canonical_survival_node_bounds",
+  "rows": [
+   120,
+   120
+  ],
+  "worst_scaled_difference": {
+   "truth": 0.0,
+   "estimate": 0.0,
+   "inference_estimate": 0.0,
+   "std_error": 0.0,
+   "ci_lower": 0.0,
+   "ci_upper": 0.0,
+   "initial_estimate": 0.0
+  },
+  "exceeding_1e-8": {},
+  "flips": [],
+  "bitwise": true,
+  "regenerate": false
+ },
+ {
+  "study": "hazard_msm_properties",
+  "rows": [
+   180,
+   180
+  ],
+  "worst_scaled_difference": {
+   "truth": 0.0,
+   "estimate": 0.0,
+   "std_error": 0.0
+  },
+  "exceeding_1e-8": {},
+  "flips": [],
+  "bitwise": true,
+  "regenerate": false
+ },
+ {
+  "study": "hazard_multinode_properties",
+  "rows": [
+   207,
+   207
+  ],
+  "worst_scaled_difference": {
+   "truth": 0.0,
+   "estimate": 0.0,
+   "std_error": 0.0,
+   "final_score": 0.0
+  },
+  "exceeding_1e-8": {},
+  "flips": [],
+  "bitwise": true,
+  "regenerate": false
+ },
+ {
+  "study": "hazard_time_varying_properties",
+  "rows": [
+   159,
+   159
+  ],
+  "worst_scaled_difference": {
+   "truth": 0.0,
+   "estimate": 0.0,
+   "std_error": 0.0,
+   "final_score": 0.0,
+   "smallest_kish": 0.0,
+   "largest_relative_sd": 0.0,
+   "largest_edgeworth_loss": 0.0
+  },
+  "exceeding_1e-8": {},
+  "flips": [],
+  "bitwise": true,
+  "regenerate": false
+ },
+ {
+  "study": "hazard_time_varying_multinode_properties",
+  "rows": [
+   153,
+   153
+  ],
+  "worst_scaled_difference": {
+   "truth": 0.0,
+   "estimate": 0.0,
+   "std_error": 0.0,
+   "final_score": 0.0,
+   "smallest_kish": 0.0,
+   "largest_relative_sd": 0.0,
+   "largest_edgeworth_loss": 0.0
+  },
+  "exceeding_1e-8": {},
+  "flips": [],
+  "bitwise": true,
+  "regenerate": false
+ },
+ {
+  "study": "hazard_mtp_properties",
+  "rows": [
+   171,
+   171
+  ],
+  "worst_scaled_difference": {
+   "truth": 0.0,
+   "estimate": 0.0,
+   "std_error": 0.0,
+   "final_score": 0.0
+  },
+  "exceeding_1e-8": {},
+  "flips": [],
+  "bitwise": true,
+  "regenerate": false
+ },
+ {
+  "study": "point_survival_hazard_properties",
+  "rows": [
+   48,
+   48
+  ],
+  "worst_scaled_difference": {
+   "truth": 0.0,
+   "estimate": 0.0,
+   "std_error": 0.0
+  },
+  "exceeding_1e-8": {},
+  "flips": [],
+  "bitwise": true,
+  "regenerate": false
+ },
+ {
+  "study": "point_survival_curve_properties",
+  "rows": [
+   90,
+   90
+  ],
+  "worst_scaled_difference": {
+   "truth": NaN,
+   "estimate": NaN,
+   "std_error": 0.0
+  },
+  "exceeding_1e-8": {},
+  "flips": [],
+  "bitwise": true,
+  "regenerate": false
+ }
+]

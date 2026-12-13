@@ -1,0 +1,28 @@
+in-sample TMLEResult(ate=1.471, 95% CI [1.349, 1.592], n=1000, method=DR-TMLE, experimental) truth 1.5
+  type targeted.arms dict
+  arm 0.0: eq8 -1.11e-16 eq9 -2.85e-11 eq10 4.86e-20
+  arm 1.0: eq8 -2.66e-18 eq9 -6.28e-13 eq10 4.86e-20
+  psi 1.470593463434912 plug-in of Q* 1.4705934634349125 diff -4.440892098500626e-16
+  correction_check passed ScoreCheck(passed, 12 equations, worst ratio=2.02e-04)
+cross-fitted foldwise TMLEResult(ate=1.467, 95% CI [1.345, 1.588], n=1000, method=DR-TMLE, experimental) truth 1.5
+  type targeted.arms dict
+  arm 0.0: eq8 -3.33e-19 eq9 5.58e-12 eq10 2.78e-20
+  arm 1.0: eq8 -1.78e-18 eq9 -7.51e-11 eq10 3.02e-19
+  psi 1.4666961025849419 plug-in of Q* 1.4666961025849432 diff -1.3322676295501878e-15
+  correction_check passed ScoreCheck(passed, 12 equations, worst ratio=5.59e-04)
+cross-fitted pooled TMLEResult(ate=1.450, 95% CI [1.328, 1.573], n=1000, method=DR-TMLE, experimental) truth 1.5
+  type targeted.arms dict
+  arm 0.0: eq8 -3.33e-19 eq9 -4.41e-11 eq10 -1.67e-19
+  arm 1.0: eq8 -4.88e-18 eq9 3.53e-11 eq10 5.90e-20
+  psi 1.4504735278282344 plug-in of Q* 1.4504735278282341 diff 2.220446049250313e-16
+  correction_check passed ScoreCheck(passed, 12 equations, worst ratio=5.44e-04)
+empty guard psi 1.469768928088485 TMLE 1.469768928088485 equal True se 0.061799763517506975 0.061799763517506975
+guard ('Q',) 1.4699422846630772 {0.0: ('-6.2e-14', '7.9e-11', '-6.0e-07'), 1.0: ('1.7e-13', '7.8e-12', '-1.5e-06')}
+guard ('g',) 1.4703699118802886 {0.0: ('-4.6e-13', '-2.0e-06', '4.5e-16'), 1.0: ('8.8e-14', '4.0e-07', '7.1e-16')}
+
+== influence curve by hand (in sample, both guards)
+  D* only: se 0.061531  (0.061562 ddof1)
+  D* - D*_Q - D*_g: se 0.061709  (0.061739 ddof1)
+  D* + D*_Q + D*_g: se 0.061392  (0.061423 ddof1)
+  reported se 0.0617394788339966
+  max |lib IC - hand IC| 1.7763568394002505e-15
