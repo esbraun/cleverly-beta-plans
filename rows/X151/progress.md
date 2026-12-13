@@ -261,3 +261,12 @@ One dated entry per step, newest last.
   resume at 9029c60e on their original branches. Pre-PR (predate 7cb27a80ae; F1/F5 SE change):
   test_few_cluster_fold_variance_design positive-arm variance, test_few_cluster_arm_means_design and
   test_few_cluster_floor_stacked_design witness _se_over_sd 3.63 > 3.0.
+- 12-13 ~04:00Z L-D2 COLLECTED (local, RUN daf64b25): adaptive_iptw, drtmle_composite,
+  drtmle_oat_per_arm_strata_missing, drtmle, drtmle_oat_per_arm, multi_arm_drtmle cherry-picked to tmle
+  rnoq4v (tip 212cd1ea33). Every study's failing-row set is identical to its prior record (no new or fixed
+  reds); multi_arm_drtmle solver flags identical (5 score_max > 3e-6, max 1.18e-4). Pre-PR: 30 stale
+  committed-artifact readers newly fail (`-k "drtmle or adaptive_iptw"`: test_adaptive_iptw_repeats_design 6,
+  adaptive_iptw_study_design frozen-pilot draws 1, test_band_rerun 2, test_interval_audit 4,
+  test_method_evidence 17 for canonical-drtmle / canonical-multi-arm-drtmle / composite-missing-drtmle);
+  plus 72 older failures from earlier collected records. All fixed in the evidence-pages step.
+  Still waiting: rerun-9 runners (C1R, C2R, FR, S3R, P5R, P8R) and local L-D3, L-D4, L-A2R, L-A1.
