@@ -1,0 +1,21 @@
+run scratch: /root/.cache/cleverly/runs/few-cluster-floor-tmle/81a940b46132
+regenerating the clustered interval floor of point TMLE and in-sample LTMLE: 1000 x n=100
+/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/externals/loky/backend/resource_tracker.py:444: UserWarning: resource_tracker: There appear to be 10 leaked semlock objects to clean up at shutdown: {'/loky-2636-bkh5jpra': 1, '/loky-2636-oh84ft1x': 1, '/loky-2636-x_s0sg8n': 1, '/loky-2636-x_1f0c19': 1, '/loky-2636-0s8z4rqt': 1, '/loky-2636-6grhc_i5': 1, '/loky-2636-szep63l6': 1, '/loky-2636-z5gpx5_9': 1, '/loky-2636-h8lfsr1w': 1, '/loky-2636-_3arxnfl': 1}
+  warnings.warn(
+/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/externals/loky/backend/resource_tracker.py:444: UserWarning: resource_tracker: There appear to be 6 leaked folder objects to clean up at shutdown: {'/dev/shm/joblib_memmapping_folder_2636_ba5953da94a940929c94f34d17825815_dfcdb886799a4d9794eec8bf49eb2885': 1, '/dev/shm/joblib_memmapping_folder_2636_77cdb67affc24b2ab8ec1866fc11ba88_9db15869b8eb485496ce472a37e145fd': 1, '/dev/shm/joblib_memmapping_folder_2636_c9cb01713bbf40b58fda04b90265ba45_e684aeb8377649d9b63470a7be5d608e': 1, '/dev/shm/joblib_memmapping_folder_2636_2b113e06e046472f8f68cc6742f99652_3438ecc284164657ba3ddc7d9fc2954c': 1, '/dev/shm/joblib_memmapping_folder_2636_cefe6e51b59e4928b5b28f82feccb166_6458a52c68b0405eae4d0a5febf4654c': 1, '/dev/shm/joblib_memmapping_folder_2636_ba5953da94a940929c94f34d17825815_1614bc53276c40eea219f62fdb1ed06b': 1}
+  warnings.warn(
+refused: the scratch --output /tmp/claude-0/x151-regen-few_cluster_floor_tmle-out is not empty
+run scratch: /root/.cache/cleverly/runs/few-cluster-floor-tmle/81a940b46132
+removed the lock of a dead driver (pid 2636) on /root/.cache/cleverly/runs/few-cluster-floor-tmle/81a940b46132/_lock
+regenerating the clustered interval floor of point TMLE and in-sample LTMLE: 1000 x n=100
+reusing the cached Python phase in /root/.cache/cleverly/runs/few-cluster-floor-tmle/81a940b46132
+cleverly/properties: reusing 431786 checkpointed replicates
+/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/externals/loky/backend/resource_tracker.py:444: UserWarning: resource_tracker: There appear to be 10 leaked semlock objects to clean up at shutdown: {'/loky-3354-w5nqb2g5': 1, '/loky-3354-f9x9y0u1': 1, '/loky-3354-n_4_yxn8': 1, '/loky-3354-k4f840kc': 1, '/loky-3354-99m054cb': 1, '/loky-3354-tlmu_nm_': 1, '/loky-3354-i3hj73qw': 1, '/loky-3354-8doyudth': 1, '/loky-3354-6g0zyu0p': 1, '/loky-3354-ydpif95l': 1}
+  warnings.warn(
+/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/externals/loky/backend/resource_tracker.py:444: UserWarning: resource_tracker: There appear to be 8 leaked folder objects to clean up at shutdown: {'/dev/shm/joblib_memmapping_folder_3354_264184288f8545b6b47c011a5b171890_617a4588df9d404bbab5891108b00ef9': 1, '/dev/shm/joblib_memmapping_folder_3354_4baedbcd2f8d45f991ca6cf2614c5586_c9747747d5854c9da2190f8e4f5abbee': 1, '/dev/shm/joblib_memmapping_folder_3354_c918b39998c34016a6a0f9d1af9f65ab_a32a6a96d5c447feb98e03ade2ac5915': 1, '/dev/shm/joblib_memmapping_folder_3354_7ee2373627f44ec09ec9eb898098304d_e6de62b2851746f09f6ddb4d15807060': 1, '/dev/shm/joblib_memmapping_folder_3354_e9ca0c91f4534a6eb1ee113dd06a56d7_e9d5b0748169463b9daba3790a7d7fd2': 1, '/dev/shm/joblib_memmapping_folder_3354_ccf0a2ebd2864ec8a19497803570a3fe_51e2ba8414674e30a8611f626ebd0963': 1, '/dev/shm/joblib_memmapping_folder_3354_950f4177e66c4daea89743a77539a1a8_97d0ff867eb544f1aae5f0fc16b824d1': 1, '/dev/shm/joblib_memmapping_folder_3354_950f4177e66c4daea89743a77539a1a8_4c8e9a11b5f44ef487f4b507a46d7a50': 1}
+  warnings.warn(
+run scratch: /root/.cache/cleverly/runs/few-cluster-floor-tmle/81a940b46132
+removed the lock of a dead driver (pid 3354) on /root/.cache/cleverly/runs/few-cluster-floor-tmle/81a940b46132/_lock
+regenerating the clustered interval floor of point TMLE and in-sample LTMLE: 1000 x n=100
+reusing the cached Python phase in /root/.cache/cleverly/runs/few-cluster-floor-tmle/81a940b46132
+cleverly/properties: reusing 793461 checkpointed replicates
