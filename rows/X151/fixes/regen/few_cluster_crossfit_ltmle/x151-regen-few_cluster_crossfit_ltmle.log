@@ -1,0 +1,5 @@
+run scratch: /root/.cache/cleverly/runs/few-cluster-cross-fitted-ltmle/33f2582df847
+regenerating cross-fitted clustered longitudinal TMLE on a t reference at few clusters: 1000 x n=800
+wrote 6 artefacts and a manifest to /tmp/claude-0/x151-regen-few_cluster_crossfit_ltmle-out
+kept the host scratch /root/.cache/cleverly/runs/few-cluster-cross-fitted-ltmle/33f2582df847 for audit
+copied 8 files from /tmp/claude-0/x151-regen-few_cluster_crossfit_ltmle-out to /tmp/claude-0/x151-regen-few_cluster_crossfit_ltmle/tests/canonical/few_cluster_crossfit_ltmle
