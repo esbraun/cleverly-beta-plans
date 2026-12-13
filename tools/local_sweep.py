@@ -2,52 +2,51 @@
 
     python tools/local_sweep.py [--apply] [--idle-days 14] [--force]
 
-guide/studies.md ("Scratch and caches", "The local machine's weekly sweep") says what it keeps and
-who reads its log. It deletes only with ``--apply``; without it, it prints what it would do. Each
-step keeps anything holding a ``.keep-scratch`` file, anything changed in the last
-``--idle-days`` days, and anything not yet committed and pushed:
+guide/studies.md ("The local machine's weekly sweep") says what it keeps and who reads its log.
+It deletes only with ``--apply``; without it, it prints what it would do. Every step keeps
+anything holding a ``.keep-scratch`` file, anything listed in ``~/local-queue/keep.txt``,
+anything with a change anywhere inside it in the last ``--idle-days`` days, and anything not yet
+committed and pushed. When a check cannot be made (git fails, a file cannot be read), the thing
+is kept.
 
-1. **Run scratch.** ``tools/scratch.py --delete-idle`` on every ``<rslug>`` folder of
-   ``%LOCALAPPDATA%/cleverly/runs``, so each run key is judged on its own (an old key of a study
-   that is running again goes; the live key stays).
-2. **Outputs roots** (``--outputs``, default ``~/x151-regen``-style roots listed in ``ROOTS``):
-   top-level folders that are not git worktrees, idle for ``--idle-days``. Files and worktrees
-   there are left to the next step or listed.
-3. **Worktrees** of each ``--repo``: ``git worktree prune``; then a worktree is removed when it is
-   not the main checkout, not locked, not under ``.claude/worktrees`` (live sessions own those),
-   has no ``.keep-scratch``, is idle for ``--idle-days``, has a clean ``git status``, and its HEAD
-   is on a remote branch. Anything else is listed with the reason it stayed.
+1. **Run scratch.** Each run key ``%LOCALAPPDATA%/cleverly/runs/<study>/<key>`` is judged on its
+   own: an idle key goes, a live key of the same study stays.
+2. **Outputs roots** (``ROOTS``): top-level folders with no git worktree anywhere inside them.
+   A ``<name>-out`` (or ``-outN``) folder stays while its sibling worktree ``<name>`` exists.
+3. **Worktrees** of each repo: ``git worktree prune``; then a worktree is removed when it is not
+   the main checkout, not locked, not under ``.claude/worktrees`` (live sessions own those), not
+   the sweep's own, idle, ``git status --ignored`` shows nothing but tool caches, and its HEAD is
+   on a remote branch. Only ``git worktree remove`` removes one; a refusal is reported, never
+   forced past.
 4. **Docker**: ``python -m tests.canonical.docker_hygiene`` from a cleverly-tmle checkout of
-   ``origin/main`` (``--tmle-main``, refreshed each run). Never a volume.
-5. **Caches**: ``uv cache prune``. Big archives (``*.tar*``, ``*.tgz``, ``*.zip`` over 100 MB) in
-   the outputs roots and ``%TEMP%`` are listed only, since the sweep cannot tell if they were
-   pushed.
+   ``origin/main`` (refreshed each run). Never a volume.
+5. **Caches**: ``uv cache prune``. Archives over 100 MB are listed only, since the sweep cannot
+   tell whether they were pushed.
 
-A file named ``HOLD`` next to this machine's sweep log folder (``~/local-queue/HOLD``) skips the
-whole sweep: a timing run such as X138's calibration writes it so that no sweep competes for the
-CPU. ``--force`` ignores it.
+``~/local-queue/HOLD`` (one line: why, until when) skips the whole sweep: a timing run such as
+X138's calibration writes it. ``--force`` ignores it. A failure in one entry or one step is
+printed and the sweep goes on.
 """
 
 from __future__ import annotations
 
 import argparse
 import os
+import re
 import shutil
+import stat
 import subprocess
 import sys
 import time
+from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-
-import scratch  # noqa: E402
-
+MARKER = ".keep-scratch"
 HOME = Path.home()
 QUEUE = HOME / "local-queue"
 HOLD = QUEUE / "HOLD"
 KEEP = QUEUE / "keep.txt"
-MARKER = scratch.MARKER
 LOCAL = Path(os.environ.get("LOCALAPPDATA", HOME / "AppData" / "Local"))
 RUNS = LOCAL / "cleverly" / "runs"
 PROJECTS = HOME / "Documents" / "Projects"
@@ -56,6 +55,13 @@ ROOTS = (HOME / "x151-regen",)
 TMLE_MAIN = QUEUE / "tmle-main"
 ARCHIVE_SUFFIXES = (".tar", ".tgz", ".zip", ".gz")
 BIG = 100 * 2**20
+#: Ignored paths a worktree may hold and still be removed: rebuildable tool state only.
+CACHE_PARTS = {".venv", "__pycache__", ".pytest_cache", ".mypy_cache", ".ruff_cache", ".nox",
+               ".tox", ".hypothesis", "build", "dist", "_build", ".ipynb_checkpoints"}
+CACHE_SUFFIXES = (".egg-info", ".pyc")
+#: Folders whose contents say nothing about whether the owner is still in use.
+SKIP_WALK = {".venv", ".git", "node_modules", "__pycache__"}
+OUT_SUFFIX = re.compile(r"-out\d*$")
 
 
 @dataclass
@@ -66,19 +72,17 @@ class Tree:
     prunable: bool
 
 
-def git(repo: Path, *args: str, check: bool = True) -> str:
-    out = subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True,
-                         check=check)
-    return out.stdout.strip()
+def git(repo: Path, *args: str) -> subprocess.CompletedProcess[str]:
+    return subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True)
 
 
-def worktrees(repo: Path) -> list[Tree]:
-    """The repo's worktrees, from ``git worktree list --porcelain``."""
+def parse_worktrees(porcelain: str) -> list[Tree]:
+    """The worktrees in ``git worktree list --porcelain`` output; the first is the main one."""
     trees: list[Tree] = []
     block: dict[str, str] = {}
-    for line in [*git(repo, "worktree", "list", "--porcelain").splitlines(), ""]:
+    for line in [*porcelain.splitlines(), ""]:
         if not line:
-            if block:
+            if "worktree" in block:
                 trees.append(Tree(Path(block["worktree"]), block.get("HEAD", ""),
                                   "locked" in block, "prunable" in block))
             block = {}
@@ -88,24 +92,50 @@ def worktrees(repo: Path) -> list[Tree]:
     return trees
 
 
-def idle_days(path: Path, now: float, depth: int = 2) -> float:
-    """Days since the newest change in the top ``depth`` levels of ``path`` (cheap on big trees)."""
+def same(a: Path, b: Path) -> bool:
+    try:
+        return os.path.normcase(a.resolve()) == os.path.normcase(b.resolve())
+    except OSError:
+        return False
+
+
+def keep_entries() -> dict[str, str]:
+    """``keep.txt`` as {normalised path: reason}; BOM-tolerant, ``~`` and ``%VAR%`` expanded."""
+    if not KEEP.exists():
+        return {}
+    entries: dict[str, str] = {}
+    raw = KEEP.read_bytes()
+    text = raw.decode("utf-16") if raw[:2] in (b"\xff\xfe", b"\xfe\xff") else raw.decode("utf-8-sig")
+    for line in text.splitlines():
+        entry, _, reason = line.partition("#")
+        entry = entry.strip()
+        if entry:
+            path = Path(os.path.expandvars(os.path.expanduser(entry)))
+            entries[os.path.normcase(str(path.resolve()))] = reason.strip() or "no reason"
+    return entries
+
+
+def kept(path: Path) -> str | None:
+    """Why ``path`` must stay (a marker in it, or a keep-list line), or None."""
+    if (path / MARKER).exists():
+        return MARKER
+    try:
+        reason = keep_entries().get(os.path.normcase(str(path.resolve())))
+    except OSError:
+        return None
+    return f"{KEEP.name}: {reason}" if reason else None
+
+
+def idle_days(path: Path, now: float) -> float:
+    """Days since the newest change anywhere under ``path`` (tool caches and ``.git`` aside)."""
     newest = path.stat().st_mtime
-    level = [path]
-    for _ in range(depth):
-        nxt = []
-        for d in level:
+    for root, dirs, files in os.walk(path):
+        dirs[:] = [d for d in dirs if d not in SKIP_WALK]
+        for name in (*dirs, *files):
             try:
-                for p in d.iterdir():
-                    try:
-                        newest = max(newest, p.stat().st_mtime)
-                    except OSError:
-                        continue
-                    if p.is_dir() and not p.is_symlink() and p.name not in {".venv", ".git"}:
-                        nxt.append(p)
+                newest = max(newest, os.lstat(os.path.join(root, name)).st_mtime)
             except OSError:
                 continue
-        level = nxt
     return (now - newest) / 86400
 
 
@@ -120,58 +150,128 @@ def size_mb(path: Path) -> float:
     return total / 2**20
 
 
-def kept(path: Path) -> str | None:
-    """The reason ``KEEP`` gives for ``path``, if it lists it."""
-    if not KEEP.exists():
-        return None
-    for line in KEEP.read_text(encoding="utf-8").splitlines():
-        entry, _, reason = line.partition("#")
-        if entry.strip() and Path(entry.strip()).resolve() == path.resolve():
-            return reason.strip() or "no reason"
+def _writable_retry(func: Callable[..., object], path: str, _exc: object) -> None:
+    os.chmod(path, stat.S_IWRITE)
+    func(path)
+
+
+def remove_tree(path: Path) -> str | None:
+    """Delete ``path``; the error text if any of it could not go."""
+    try:
+        if path.is_dir() and not path.is_symlink():
+            shutil.rmtree(path, onerror=_writable_retry)
+        else:
+            path.unlink()
+    except OSError as exc:
+        return str(exc)
     return None
+
+
+def has_git(path: Path) -> bool:
+    """Whether a git checkout or worktree sits anywhere under ``path``."""
+    for root, dirs, files in os.walk(path):
+        if ".git" in dirs or ".git" in files:
+            return True
+        dirs[:] = [d for d in dirs if d not in SKIP_WALK]
+    return False
+
+
+def is_cache(path: str) -> bool:
+    parts = Path(path.rstrip("/")).parts
+    return any(p in CACHE_PARTS for p in parts) or path.rstrip("/").endswith(CACHE_SUFFIXES)
 
 
 def worktree_verdict(repo: Path, tree: Tree, *, main: Path, idle: float, now: float) -> str | None:
     """None when ``tree`` may be removed, else the reason it stays."""
-    if tree.path.resolve() == main.resolve():
+    if same(tree.path, main):
         return "main checkout"
     if tree.locked:
         return "locked"
-    if QUEUE in tree.path.resolve().parents:
-        return "the sweep's own checkout"
-    if ".claude" in tree.path.parts and "worktrees" in tree.path.parts:
+    parts = tree.path.parts
+    if any(a == ".claude" and b == "worktrees" for a, b in zip(parts, parts[1:])):
         return "a session's worktree"
-    if (tree.path / MARKER).exists():
-        return f"{MARKER}"
-    if kept(tree.path):
-        return f"listed in {KEEP.name}: {kept(tree.path)}"
+    if same(tree.path, QUEUE) or any(same(p, QUEUE) for p in tree.path.parents):
+        return "the sweep's own checkout"
+    reason = kept(tree.path)
+    if reason:
+        return reason
     days = idle_days(tree.path, now)
     if days < idle:
         return f"changed {days:.1f} days ago"
-    status = git(tree.path, "status", "--porcelain", check=False)
-    if status:
-        return f"uncommitted changes ({len(status.splitlines())} paths)"
-    if not git(repo, "branch", "-r", "--contains", tree.head, check=False):
+    status = git(tree.path, "status", "--porcelain", "-z", "--ignored", "--untracked-files=all")
+    if status.returncode != 0:
+        return f"git status failed: {status.stderr.strip()[:120]}"
+    unsaved = []
+    records = iter(status.stdout.split("\0"))
+    for record in records:
+        if not record:
+            continue
+        code, name = record[:2], record[3:]
+        if code[0] in "RC":
+            next(records, None)  # a rename's second field is its old path
+        if code == "!!" and is_cache(name):
+            continue
+        unsaved.append(name)
+    if unsaved:
+        return f"uncommitted, untracked or ignored files ({len(unsaved)}, e.g. {unsaved[0]})"
+    remote = git(repo, "branch", "-r", "--contains", tree.head)
+    if remote.returncode != 0 or not remote.stdout.strip():
         return "HEAD is on no remote branch"
     return None
 
 
 def sweep_worktrees(repo: Path, *, idle: float, apply: bool, now: float) -> None:
-    git(repo, "worktree", "prune", *([] if apply else ["--dry-run", "--verbose"]), check=False)
-    git(repo, "fetch", "-q", "--prune", "origin", check=False)
-    for tree in worktrees(repo):
+    git(repo, "worktree", "prune", *([] if apply else ["--dry-run"]))
+    git(repo, "fetch", "-q", "--prune", "origin")
+    listing = git(repo, "worktree", "list", "--porcelain")
+    if listing.returncode != 0:
+        print(f"git worktree list failed in {repo}: skipped")
+        return
+    trees = parse_worktrees(listing.stdout)
+    if not trees:
+        return
+    main = trees[0].path
+    for tree in trees:
         if tree.prunable or not tree.path.exists():
             continue
-        reason = worktree_verdict(repo, tree, main=repo, idle=idle, now=now)
-        if reason is None:
-            mb = size_mb(tree.path)
-            print(f"remove  {mb:9.0f} MB  {tree.path}")
-            if apply:
-                git(repo, "worktree", "remove", "--force", str(tree.path), check=False)
-                if tree.path.exists():
-                    shutil.rmtree(tree.path, ignore_errors=True)
-        else:
+        reason = worktree_verdict(repo, tree, main=main, idle=idle, now=now)
+        if reason is not None:
             print(f"keep              {tree.path}  ({reason})")
+            continue
+        print(f"remove  {size_mb(tree.path):9.0f} MB  {tree.path}")
+        if apply:
+            out = git(repo, "worktree", "remove", str(tree.path))
+            if out.returncode != 0:
+                print(f"  not removed: {out.stderr.strip()[:200]}")
+
+
+def sweep_runs(runs: Path, *, idle: float, apply: bool, now: float) -> None:
+    if not runs.is_dir():
+        return
+    for study in sorted(p for p in runs.iterdir() if p.is_dir()):
+        reason = kept(study)
+        if reason:
+            print(f"keep              {study}  (the whole study: {reason})")
+            continue
+        for key in sorted(study.iterdir()):
+            reason = kept(key) if key.is_dir() else None
+            if reason:
+                print(f"keep              {key}  ({reason})")
+                continue
+            try:
+                days = idle_days(key, now) if key.is_dir() else (now - key.stat().st_mtime) / 86400
+            except OSError as exc:
+                print(f"keep              {key}  (unreadable: {exc})")
+                continue
+            if days < idle:
+                continue
+            print(f"delete  {size_mb(key):9.0f} MB  {key}  (unchanged for {days:.0f} days)")
+            if apply:
+                err = remove_tree(key)
+                if err:
+                    print(f"  not fully deleted: {err[:200]}")
+        if apply and study.exists() and not any(study.iterdir()):
+            study.rmdir()
 
 
 def sweep_roots(roots: list[Path], *, idle: float, apply: bool, now: float) -> None:
@@ -179,25 +279,31 @@ def sweep_roots(roots: list[Path], *, idle: float, apply: bool, now: float) -> N
         if not root.is_dir():
             continue
         for p in sorted(root.iterdir()):
-            if not p.is_dir() or (p / ".git").exists():
+            if not p.is_dir():
                 continue
-            if (p / MARKER).exists() or kept(p):
-                print(f"keep              {p}  ({MARKER} or {KEEP.name})")
+            reason = kept(p)
+            if reason:
+                print(f"keep              {p}  ({reason})")
+                continue
+            base = OUT_SUFFIX.sub("", p.name)
+            if base != p.name and (root / base).is_dir():
+                continue
+            if has_git(p):
                 continue
             days = idle_days(p, now)
             if days < idle:
                 continue
-            mb = size_mb(p)
-            print(f"delete  {mb:9.0f} MB  {p}  (not a worktree; unchanged for {days:.0f} days)")
+            print(f"delete  {size_mb(p):9.0f} MB  {p}  (not a worktree; unchanged for {days:.0f} days)")
             if apply:
-                shutil.rmtree(p, ignore_errors=True)
+                err = remove_tree(p)
+                if err:
+                    print(f"  not fully deleted: {err[:200]}")
 
 
 def list_archives(roots: list[Path]) -> None:
     for root in roots:
-        if not root.is_dir():
-            continue
-        for dirpath, _dirs, files in os.walk(root):
+        for dirpath, dirs, files in os.walk(root):
+            dirs[:] = [d for d in dirs if d not in SKIP_WALK]
             for f in files:
                 if f.endswith(ARCHIVE_SUFFIXES):
                     p = Path(dirpath) / f
@@ -215,7 +321,9 @@ def docker_hygiene(tmle_main: Path, *, apply: bool) -> None:
     tmle = REPOS[0]
     if not tmle_main.exists():
         git(tmle, "worktree", "add", "--detach", str(tmle_main), "origin/main")
-    git(tmle_main, "checkout", "-q", "--detach", "origin/main")
+    if git(tmle_main, "checkout", "-q", "--detach", "origin/main").returncode != 0:
+        print(f"could not check out origin/main in {tmle_main}: skipped")
+        return
     env = {**os.environ, "PYTHONPATH": str(tmle_main)}
     cmd = [sys.executable, "-m", "tests.canonical.docker_hygiene", *(["--apply"] if apply else [])]
     out = subprocess.run(cmd, cwd=tmle_main, env=env, capture_output=True, text=True)
@@ -226,55 +334,42 @@ def free_gb() -> float:
     return shutil.disk_usage(HOME).free / 2**30
 
 
+def step(name: str, func: Callable[[], None]) -> None:
+    print(f"\n== {name}")
+    try:
+        func()
+    except Exception as exc:  # noqa: BLE001 - one failed step must not stop the others
+        print(f"step failed: {type(exc).__name__}: {exc}")
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--apply", action="store_true", help="delete (otherwise list only)")
     parser.add_argument("--idle-days", type=float, default=14.0)
-    parser.add_argument("--repo", action="append", type=Path, help="default: cleverly-tmle, plans")
-    parser.add_argument("--outputs", action="append", type=Path, help="default: ROOTS")
-    parser.add_argument("--tmle-main", type=Path, default=TMLE_MAIN)
     parser.add_argument("--force", action="store_true", help="sweep even when HOLD exists")
     args = parser.parse_args(argv)
     if HOLD.exists() and not args.force:
-        print(f"{HOLD} exists ({HOLD.read_text(encoding='utf-8').strip()}): sweep skipped")
+        print(f"{HOLD} exists ({HOLD.read_text(encoding='utf-8-sig', errors='replace').strip()}): "
+              "sweep skipped")
         return 0
-    now = time.time()
-    start = free_gb()
-    print(f"local sweep {time.strftime('%Y-%m-%dT%H:%M:%S')}  apply={args.apply}  "
-          f"free {start:.1f} GB")
-    roots = args.outputs or list(ROOTS)
-    print("\n== run scratch")
-    if RUNS.is_dir():
-        studies = []
-        for p in sorted(RUNS.iterdir()):
-            if not p.is_dir():
-                continue
-            if (p / MARKER).exists() or kept(p):
-                print(f"keep   {p}  (the whole study: {MARKER} or {KEEP.name})")
-                continue
-            studies.append(p)
-        scratch.main([*map(str, studies), "--delete-idle", "--idle-days", str(args.idle_days),
-                      *(["--apply"] if args.apply else [])])
-        if args.apply:
-            for p in studies:
-                if p.exists() and not any(p.iterdir()):
-                    p.rmdir()
-    print("\n== outputs roots")
-    sweep_roots(roots, idle=args.idle_days, apply=args.apply, now=now)
-    print("\n== worktrees")
-    for repo in args.repo or list(REPOS):
-        print(f"-- {repo}")
-        sweep_worktrees(repo, idle=args.idle_days, apply=args.apply, now=now)
-    print("\n== docker")
-    docker_hygiene(args.tmle_main, apply=args.apply)
-    print("\n== caches")
-    if shutil.which("uv"):
-        if args.apply:
+    now, start, idle, apply = time.time(), free_gb(), args.idle_days, args.apply
+    print(f"local sweep {time.strftime('%Y-%m-%dT%H:%M:%S')}  apply={apply}  free {start:.1f} GB")
+    roots = list(ROOTS)
+    step("run scratch", lambda: sweep_runs(RUNS, idle=idle, apply=apply, now=now))
+    step("outputs roots", lambda: sweep_roots(roots, idle=idle, apply=apply, now=now))
+    for repo in REPOS:
+        step(f"worktrees of {repo}", lambda r=repo: sweep_worktrees(r, idle=idle, apply=apply, now=now))
+    step("docker", lambda: docker_hygiene(TMLE_MAIN, apply=apply))
+
+    def caches() -> None:
+        if apply and shutil.which("uv"):
             out = subprocess.run(["uv", "cache", "prune"], capture_output=True, text=True)
             print((out.stderr or out.stdout).strip())
-        else:
+        elif shutil.which("uv"):
             print("would run: uv cache prune")
-    list_archives([*roots, Path(os.environ.get("TEMP", LOCAL / "Temp"))])
+        list_archives([*roots, Path(os.environ.get("TEMP", LOCAL / "Temp"))])
+
+    step("caches", caches)
     print(f"\nfree {free_gb():.1f} GB (was {start:.1f} GB)")
     return 0
 

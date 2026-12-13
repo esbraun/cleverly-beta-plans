@@ -171,9 +171,9 @@ refreshes first. It writes `~/local-queue/logs/sweep-<date>.log`.
 
 | step | deletes | keeps |
 | --- | --- | --- |
-| run scratch (`%LOCALAPPDATA%/cleverly/runs/<study>/<key>`) | a run key unchanged for 14 days (`scratch.py --delete-idle` on each study folder) | live keys; a study folder or key with `.keep-scratch`; a study folder in the keep list |
-| outputs roots (`~/x151-regen`) | top-level folders (smoke and `--output` copies) unchanged for 14 days | git worktrees (next step), files, marked or listed folders |
-| worktrees of cleverly-tmle and the plans repo | a worktree unchanged for 14 days, with a clean `git status` and HEAD on a remote branch | the main checkouts, locked worktrees, sessions' `.claude/worktrees`, the sweep's own checkouts, listed ones, anything dirty or unpushed (listed with the reason) |
+| run scratch (`%LOCALAPPDATA%/cleverly/runs/<study>/<key>`) | a run key with no change anywhere inside for 14 days | live keys of the same study; a study folder or key with `.keep-scratch` or in the keep list |
+| outputs roots (`~/x151-regen`) | top-level folders (smoke and `--output` copies) unchanged for 14 days | folders holding a git worktree at any depth (next step); a `<name>-out` folder while its worktree `<name>` exists; files; marked or listed folders |
+| worktrees of cleverly-tmle and the plans repo | a worktree unchanged for 14 days whose `git status --ignored` shows only tool caches (`.venv`, `__pycache__` and the like) and whose HEAD is on a remote branch, through `git worktree remove` only | the main checkouts, locked worktrees, sessions' `.claude/worktrees`, the sweep's own checkouts, listed ones, anything modified, untracked, ignored but not a cache, or unpushed, and anything git cannot check (each listed with the reason) |
 | Docker | `tests.canonical.docker_hygiene --apply` from `~/local-queue/tmle-main` at `origin/main` | volumes, running containers, images a study names |
 | caches | `uv cache prune` | archives over 100 MB are listed only |
 
