@@ -57,3 +57,159 @@ regenerating the clustered interval floor of stacked cross-fitted TMLE: 1000 x n
   warnings.warn(
 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/externals/loky/backend/resource_tracker.py:444: UserWarning: resource_tracker: There appear to be 5 leaked folder objects to clean up at shutdown: {'/dev/shm/joblib_memmapping_folder_2577_811196770d53488c890a6eac173e800c_03e219d107c84784a025beb3bec0ad02': 1, '/dev/shm/joblib_memmapping_folder_2577_0ca918648daf4aba9f299aa225264a4c_913b3d66c5ea44f69fbe8a0efc56377b': 1, '/dev/shm/joblib_memmapping_folder_2577_5c4c6a38761e4a61aa428aa19756871e_04f564c0a09b4763863416ec1d89aad5': 1, '/dev/shm/joblib_memmapping_folder_2577_56699fa0ed554f028bb3e851c453f60a_8778648d72aa486a95c00c7bfb1ba455': 1, '/dev/shm/joblib_memmapping_folder_2577_811196770d53488c890a6eac173e800c_9bfc4d32958e4bf98403b79281767beb': 1}
   warnings.warn(
+=== few_cluster_floor_stacked 00:57
+refused: the scratch --output /tmp/claude-0/x151-regen-S3-out-few_cluster_floor_stacked is not empty
+=== few_cluster_floor_stacked rc=1
+=== drtmle_one_wrong 00:57
+run scratch: /root/.cache/cleverly/runs/drtmle-one-wrong/8039b32fab2c
+regenerating DR-TMLE with one inconsistent nuisance: 4000 x n=4000
+wrote 6 artefacts and a manifest to /tmp/claude-0/x151-regen-S3-out-drtmle_one_wrong
+kept the host scratch /root/.cache/cleverly/runs/drtmle-one-wrong/8039b32fab2c for audit
+copied 8 files from /tmp/claude-0/x151-regen-S3-out-drtmle_one_wrong to /tmp/claude-0/x151-regen-S3/tests/canonical/drtmle_one_wrong
+=== drtmle_one_wrong rc=0
+=== option_patience 01:25
+run scratch: /root/.cache/cleverly/runs/option-patience/39dac31cb1ba
+regenerating Patience on the cross-validated C-TMLE path: 1600 x n=2000
+wrote 6 artefacts and a manifest to /tmp/claude-0/x151-regen-S3-out-option_patience
+kept the host scratch /root/.cache/cleverly/runs/option-patience/39dac31cb1ba for audit
+copied 8 files from /tmp/claude-0/x151-regen-S3-out-option_patience to /tmp/claude-0/x151-regen-S3/tests/canonical/option_patience
+=== option_patience rc=0
+=== option_stopping_point 01:54
+run scratch: /root/.cache/cleverly/runs/option-stopping-point/5dcbeb3d44c9
+regenerating Stopping rules on point TMLE: 3200 x n=2000
+wrote 6 artefacts and a manifest to /tmp/claude-0/x151-regen-S3-out-option_stopping_point
+kept the host scratch /root/.cache/cleverly/runs/option-stopping-point/5dcbeb3d44c9 for audit
+copied 8 files from /tmp/claude-0/x151-regen-S3-out-option_stopping_point to /tmp/claude-0/x151-regen-S3/tests/canonical/option_stopping_point
+=== option_stopping_point rc=0
+=== few_cluster_fold_variance 02:19
+run scratch: /root/.cache/cleverly/runs/few-cluster-fold-variance/8d91d776a011
+regenerating the centred fold cluster variance at few clusters per fold: 1000 x n=200
+joblib.externals.loky.process_executor._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/externals/loky/process_executor.py", line 490, in _process_worker
+    r = call_item()
+  File "/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/externals/loky/process_executor.py", line 291, in __call__
+    return self.fn(*self.args, **self.kwargs)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/parallel.py", line 607, in __call__
+    return [func(*args, **kwargs) for func, args, kwargs in self.items]
+            ~~~~^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/x151-regen-S3/tests/studies/evidence/replication.py", line 428, in _work
+    outcome = _fit(plan, task)
+  File "/tmp/claude-0/x151-regen-S3/tests/studies/evidence/replication.py", line 370, in _fit
+    value = plan.fit_one(task.key, drawn)
+  File "/tmp/claude-0/x151-regen-S3/tests/studies/evidence/replication.py", line 1044, in __call__
+    value = self.fit_one(key, drawn)
+  File "/tmp/claude-0/x151-regen-S3/tests/studies/few_cluster_fold_variance_properties.py", line 324, in _fit_key
+    return key_rows(name, replicate, study.draw_arms(frame, cell, truth), truth, wanted)
+                                     ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/x151-regen-S3/tests/studies/few_cluster_fold_variance.py", line 535, in draw_arms
+    estimate = _checked(result, cell)
+  File "/tmp/claude-0/x151-regen-S3/tests/studies/few_cluster_fold_variance.py", line 519, in _checked
+    raise AssertionError(
+        f"{cell.name}: the fit reports reference_df {estimate.reference_df}, not in [1, J - V]"
+    )
+AssertionError: equal10__v2_j4: the fit reports reference_df None, not in [1, J - V]
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/tmp/claude-0/x151-regen-S3/tests/canonical/few_cluster_fold_variance/regenerate.py", line 168, in <module>
+    run(
+    ~~~^
+        few_cluster_fold_variance,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+        few_cluster_fold_variance_properties,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        here=Path(__file__).resolve().parent,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/tmp/claude-0/x151-regen-S3/tests/canonical/declared_run.py", line 231, in run
+    declared(study, properties, here=here, arguments=[*rest, *forwarded], reference=reference)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/x151-regen-S3/tests/canonical/declared_run.py", line 200, in declared
+    publish_run(
+    ~~~~~~~~~~~^
+        study,
+        ^^^^^^
+    ...<11 lines>...
+        warnings=warnings,
+        ^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/tmp/claude-0/x151-regen-S3/tests/canonical/declared_run.py", line 123, in publish_run
+    regenerate(study, properties, here=here, reference=reference)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/x151-regen-S3/tests/canonical/regenerate.py", line 2434, in main
+    _regenerate(
+    ~~~~~~~~~~~^
+        study,
+        ^^^^^^
+    ...<6 lines>...
+        base_record=base,
+        ^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/tmp/claude-0/x151-regen-S3/tests/canonical/regenerate.py", line 2642, in _regenerate
+    property_summary, property_failure_names = _property_artifacts(
+                                               ~~~~~~~~~~~~~~~~~~~^
+        properties, arguments, here, paths, record
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/tmp/claude-0/x151-regen-S3/tests/canonical/regenerate.py", line 2172, in _property_artifacts
+    rows = properties.generate_property_rows(n_jobs=arguments.jobs)
+  File "/tmp/claude-0/x151-regen-S3/tests/studies/few_cluster_fold_variance_properties.py", line 397, in generate_property_rows
+    outcomes = fit_properties(
+        keys,
+    ...<5 lines>...
+        draw=_draw,
+    )
+  File "/tmp/claude-0/x151-regen-S3/tests/studies/evidence/replication.py", line 1471, in fit_properties
+    return _property_loop(
+           ~~~~~~~~~~~~~~^
+        keys,
+        ^^^^^
+    ...<11 lines>...
+        checkpoint=checkpoint,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    ).values
+    ^
+  File "/tmp/claude-0/x151-regen-S3/tests/studies/evidence/replication.py", line 1599, in _property_loop
+    outcomes = fit_replicates(
+        keys,
+    ...<11 lines>...
+        collector=collector,
+    )
+  File "/tmp/claude-0/x151-regen-S3/tests/studies/evidence/replication.py", line 634, in fit_replicates
+    done.update(_run(plan, rest, n_jobs, keep))
+                ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/x151-regen-S3/tests/studies/evidence/replication.py", line 530, in _run
+    for task, outcome in _pool(plan, remaining, jobs):
+                         ~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/x151-regen-S3/tests/studies/evidence/replication.py", line 462, in _pool
+    yield from zip(tasks, outcomes, strict=True)
+  File "/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/parallel.py", line 1704, in _get_outputs
+    yield from self._retrieve()
+  File "/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/parallel.py", line 1806, in _retrieve
+    self._raise_error_fast()
+    ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/parallel.py", line 1885, in _raise_error_fast
+    error_job.get_result(self.timeout)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/parallel.py", line 780, in get_result
+    return self._return_or_raise()
+           ~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/parallel.py", line 795, in _return_or_raise
+    raise self._result
+AssertionError: equal10__v2_j4: the fit reports reference_df None, not in [1, J - V]
+=== few_cluster_fold_variance rc=1
+=== missingness_tilt_inference 02:20
+run scratch: /root/.cache/cleverly/runs/missingness-tilt-inference/f5973ccddcaf
+regenerating targeted missingness tilt intervals: 8400 x n=1000
+scenario sizes: {'in_sample_4k': 4000}
