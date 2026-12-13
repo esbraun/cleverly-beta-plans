@@ -43,7 +43,7 @@
   survival-ctmle study included, all gates pass, CI green.
 - Running jobs: none.
 - Open decisions: none.
-- Next step: F1 items 2-3 (price the selection, cost warning) built on X138 part A's branch
+- State 12-13: PAUSED by Eric (non-release work). Next step on resume: F1 items 2-3 (price the selection, cost warning) built on X138 part A's branch
   (tmle `claude/x138-cost`, PR #1098) once it lands; see the x138 API notes in the F1 plan.
 
 ## Log
@@ -72,3 +72,4 @@ One dated entry per step, newest last.
 - Optional follow-up (not F2, after 0.2.11): greedy selection tie tolerance with fixed tie order (~2.2% of records flip under ulp noise).
 - 12-12 14:56Z: regen exit 0, all gates pass (tmle 08ffff43, 7h36m on 4 cores). Fast-forwarded into F2 branch, evidence page refreshed (5683494e). F2 PR tmle #1150 opened, in CI; merge when green, then F1 items 2-3 after X138 part A (#1098).
 - 12-12 18:28Z: CI fixes on #1150 (planted-collinearity draw kept away from the alias tolerance; interval-audit screen row; prose paragraph split); CI green; #1150 merged (`eaae9225`). TRACKER row 9q dropped.
+- 2026-12-13 23:05Z: PAUSED (Eric: non-release work pauses). Nothing running, no uncommitted work. Resume: F1 items 2-3 on tmle `claude/x138-cost` after X138 part A (#1098) lands.
