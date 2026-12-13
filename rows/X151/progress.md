@@ -270,3 +270,15 @@ One dated entry per step, newest last.
   test_method_evidence 17 for canonical-drtmle / canonical-multi-arm-drtmle / composite-missing-drtmle);
   plus 72 older failures from earlier collected records. All fixed in the evidence-pages step.
   Still waiting: rerun-9 runners (C1R, C2R, FR, S3R, P5R, P8R) and local L-D3, L-D4, L-A2R, L-A1.
+- 12-13 ~05:10Z FR COLLECTED (RUN 7b31d2e0b3): few_cluster_floor_ltmle, few_cluster_arm_means_ltmle,
+  few_cluster_crossfit_ltmle cherry-picked to tmle rnoq4v (be22fa5acd). New red: floor_ltmle
+  unequal40 j4 t_reference (all-draw 0.944 -> 0.879; 377/4000 draws withheld as K_eff < 3; shown
+  0.982). Arm means: new reds j4 always/never t_reference; old reds j4 control, j5-j8 cleared.
+  Measured floors: contrast 4 -> 5, arm means 9 -> 5. Eric's card 12-13 04:38Z: "Apply both"
+  (tmle 3da9abd26f: constants, ledgers, COMMITTED_CELLS, floor-pinning tests; snapshot test pins
+  PR 1's longitudinal floors; survival status witness takes F1 df tolerance). Impl review must
+  confirm the arm-floor lowering. Docs owed (evidence-pages step): user-guide/longitudinal.md:400,
+  roadmap.md:617, validation-grid rows 63/67, few-cluster-cross-fitted-longitudinal-tmle.md:7,
+  few-cluster-floor-cross-fitted-ltmle.md (186, 450-453). Pre-PR (pre-existing, F5):
+  test_estimand_floor_snapshot 10 point configurations move ate influence_curve -> sparse_arm_plugin,
+  not admitted by explained_move. Still waiting: C1R, C2R, S3R, P5R, P8R, local L-D3, L-D4, L-A2R, L-A1.
