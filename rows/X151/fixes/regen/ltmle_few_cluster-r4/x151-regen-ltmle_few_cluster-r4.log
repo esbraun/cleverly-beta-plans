@@ -1,0 +1,268 @@
+run scratch: C:\Users\erics\AppData\Local\cleverly\runs\clustered-few-cluster-tmle\65980451a2c6
+regenerating clustered TMLE intervals on a t reference at few clusters: 1000 x n=200
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 640B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/3] FROM docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c
+#4 resolve docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c 0.0s done
+#4 DONE 0.0s
+
+#5 [2/3] RUN install2.r --error --skipinstalled SuperLearner matrixStats     && Rscript -e "download.file('https://cloud.r-project.org/src/contrib/ltmle_1.3-0.tar.gz', '/tmp/ltmle.tar.gz', mode = 'wb')"     && echo "fb31d0dd6ab81687b81f3279b414c21e91c655e10aac12f73fc6723efd848aad  /tmp/ltmle.tar.gz" | sha256sum -c -     && R CMD INSTALL /tmp/ltmle.tar.gz     && Rscript -e "stopifnot(as.character(packageVersion('ltmle')) == '1.3.0')"     && rm /tmp/ltmle.tar.gz
+#5 CACHED
+
+#6 [3/3] WORKDIR /work
+#6 CACHED
+
+#7 exporting to image
+#7 exporting layers done
+#7 exporting manifest sha256:0d21632c8abbe9bae604a269adbc5381966558b72ff7b769fca8e90a22660d24 done
+#7 exporting config sha256:98c8df3dce7fecf4fd2057163c45c3fdb50c81bd12309b80461034be68bff129 done
+#7 naming to docker.io/library/cleverly-ltmle-reference:1.3-0 done
+#7 unpacking to docker.io/library/cleverly-ltmle-reference:1.3-0 0.0s done
+#7 DONE 0.0s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/mmyfbug9d15sm5ui8cj8zjt35
+calibration g000000001: peak_growth 6 MB, private_after_gc 132 MB, per_worker 138 MB
+calibration: parent private 168 MB; MemTotal 24032 MB, MemAvailable 21971 MB, cgroup limit none
+cleared 0 stale start markers without counting them as kills
+resumed: reused 0 groups, fitting 1000
+MemTotal 24032 MB, MemAvailable 21990 MB, cgroup limit none
+calibration: group g000000001: peak_growth 6 MB, private_after_gc 132 MB, per_worker 138 MB
+declared per-worker MB: none
+parent private MB: 168
+worker plan: granted 16, worker cap none, per-worker 138 MB, factor 1.25, share 0.84999999999999998, available 21990 MB, workers 16, binding cores
+fitting 1000 samples on 16 cores
+completed 10/1000 samples
+completed 20/1000 samples
+completed 30/1000 samples
+completed 40/1000 samples
+completed 50/1000 samples
+completed 60/1000 samples
+completed 70/1000 samples
+completed 90/1000 samples
+completed 80/1000 samples
+completed 100/1000 samples
+completed 110/1000 samples
+completed 120/1000 samples
+completed 130/1000 samples
+completed 140/1000 samples
+completed 150/1000 samples
+completed 170/1000 samples
+completed 160/1000 samples
+completed 180/1000 samples
+completed 190/1000 samples
+completed 200/1000 samples
+completed 210/1000 samples
+completed 220/1000 samples
+completed 230/1000 samples
+completed 240/1000 samples
+completed 250/1000 samples
+completed 260/1000 samples
+completed 270/1000 samples
+completed 280/1000 samples
+completed 290/1000 samples
+completed 300/1000 samples
+completed 310/1000 samples
+completed 320/1000 samples
+completed 330/1000 samples
+completed 340/1000 samples
+completed 350/1000 samples
+completed 360/1000 samples
+completed 370/1000 samples
+completed 380/1000 samples
+completed 390/1000 samples
+completed 400/1000 samples
+completed 410/1000 samples
+completed 420/1000 samples
+completed 430/1000 samples
+completed 440/1000 samples
+completed 450/1000 samples
+completed 460/1000 samples
+completed 470/1000 samples
+completed 480/1000 samples
+completed 490/1000 samples
+completed 500/1000 samples
+completed 510/1000 samples
+completed 520/1000 samples
+completed 530/1000 samples
+completed 540/1000 samples
+completed 550/1000 samples
+completed 560/1000 samples
+completed 570/1000 samples
+completed 580/1000 samples
+completed 590/1000 samples
+completed 600/1000 samples
+completed 610/1000 samples
+completed 620/1000 samples
+completed 630/1000 samples
+completed 640/1000 samples
+completed 650/1000 samples
+completed 660/1000 samples
+completed 670/1000 samples
+completed 680/1000 samples
+completed 690/1000 samples
+completed 700/1000 samples
+completed 710/1000 samples
+completed 720/1000 samples
+completed 730/1000 samples
+completed 740/1000 samples
+completed 750/1000 samples
+completed 760/1000 samples
+completed 770/1000 samples
+completed 780/1000 samples
+completed 790/1000 samples
+completed 800/1000 samples
+completed 810/1000 samples
+completed 820/1000 samples
+completed 840/1000 samples
+completed 830/1000 samples
+completed 850/1000 samples
+completed 860/1000 samples
+completed 870/1000 samples
+completed 880/1000 samples
+completed 890/1000 samples
+completed 900/1000 samples
+completed 910/1000 samples
+completed 920/1000 samples
+completed 930/1000 samples
+completed 940/1000 samples
+completed 950/1000 samples
+completed 960/1000 samples
+completed 970/1000 samples
+completed 980/1000 samples
+completed 990/1000 samples
+completed 1000/1000 samples
+retry loop: 1000 groups, workers 16, chunk 8
+ltmle 1.3.0
+R R version 4.5.2 (2025-10-31)
+joblib.externals.loky.process_executor._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "C:\Users\erics\x151-regen\x151-regen-ltmle_few_cluster-r4\.venv\Lib\site-packages\joblib\externals\loky\process_executor.py", line 490, in _process_worker
+    r = call_item()
+  File "C:\Users\erics\x151-regen\x151-regen-ltmle_few_cluster-r4\.venv\Lib\site-packages\joblib\externals\loky\process_executor.py", line 291, in __call__
+    return self.fn(*self.args, **self.kwargs)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\erics\x151-regen\x151-regen-ltmle_few_cluster-r4\.venv\Lib\site-packages\joblib\parallel.py", line 607, in __call__
+    return [func(*args, **kwargs) for func, args, kwargs in self.items]
+            ~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\erics\x151-regen\x151-regen-ltmle_few_cluster-r4\tests\studies\evidence\replication.py", line 428, in _work
+    outcome = _fit(plan, task)
+  File "C:\Users\erics\x151-regen\x151-regen-ltmle_few_cluster-r4\tests\studies\evidence\replication.py", line 370, in _fit
+    value = plan.fit_one(task.key, drawn)
+  File "C:\Users\erics\x151-regen\x151-regen-ltmle_few_cluster-r4\tests\studies\evidence\replication.py", line 1044, in __call__
+    value = self.fit_one(key, drawn)
+  File "C:\Users\erics\x151-regen\x151-regen-ltmle_few_cluster-r4\tests\studies\clustered_few_cluster_properties.py", line 281, in _cell_rows
+    raise AssertionError(
+        f"{fit} at J = {clusters} reports reference_df {estimate.reference_df}"
+    )
+AssertionError: tmle_crossfit at J = 30 reports reference_df 24.78404825737266
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\erics\x151-regen\windows_map_release.py", line 90, in <module>
+    runpy.run_module(driver, run_name="__main__", alter_sys=True)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 231, in run_module
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\erics\x151-regen\x151-regen-ltmle_few_cluster-r4\tests\canonical\ltmle_few_cluster\regenerate.py", line 27, in <module>
+    run(
+    ~~~^
+        clustered_few_cluster_tmle,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        reference=REFERENCE,
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\erics\x151-regen\x151-regen-ltmle_few_cluster-r4\tests\canonical\declared_run.py", line 231, in run
+    declared(study, properties, here=here, arguments=[*rest, *forwarded], reference=reference)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\erics\x151-regen\x151-regen-ltmle_few_cluster-r4\tests\canonical\declared_run.py", line 200, in declared
+    publish_run(
+    ~~~~~~~~~~~^
+        study,
+        ^^^^^^
+    ...<11 lines>...
+        warnings=warnings,
+        ^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\erics\x151-regen\x151-regen-ltmle_few_cluster-r4\tests\canonical\declared_run.py", line 123, in publish_run
+    regenerate(study, properties, here=here, reference=reference)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\erics\x151-regen\x151-regen-ltmle_few_cluster-r4\tests\canonical\regenerate.py", line 2434, in main
+    _regenerate(
+    ~~~~~~~~~~~^
+        study,
+        ^^^^^^
+    ...<6 lines>...
+        base_record=base,
+        ^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\erics\x151-regen\x151-regen-ltmle_few_cluster-r4\tests\canonical\regenerate.py", line 2642, in _regenerate
+    property_summary, property_failure_names = _property_artifacts(
+                                               ~~~~~~~~~~~~~~~~~~~^
+        properties, arguments, here, paths, record
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\erics\x151-regen\x151-regen-ltmle_few_cluster-r4\tests\canonical\regenerate.py", line 2172, in _property_artifacts
+    rows = properties.generate_property_rows(n_jobs=arguments.jobs)
+  File "C:\Users\erics\x151-regen\x151-regen-ltmle_few_cluster-r4\tests\studies\clustered_few_cluster_properties.py", line 359, in generate_property_rows
+    outcomes = fit_properties(
+        keys,
+    ...<5 lines>...
+        draw=_draw,
+    )
+  File "C:\Users\erics\x151-regen\x151-regen-ltmle_few_cluster-r4\tests\studies\evidence\replication.py", line 1471, in fit_properties
+    return _property_loop(
+           ~~~~~~~~~~~~~~^
+        keys,
+        ^^^^^
+    ...<11 lines>...
+        checkpoint=checkpoint,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    ).values
+    ^
+  File "C:\Users\erics\x151-regen\x151-regen-ltmle_few_cluster-r4\tests\studies\evidence\replication.py", line 1599, in _property_loop
+    outcomes = fit_replicates(
+        keys,
+    ...<11 lines>...
+        collector=collector,
+    )
+  File "C:\Users\erics\x151-regen\x151-regen-ltmle_few_cluster-r4\tests\studies\evidence\replication.py", line 621, in fit_replicates
+    done = _run(plan, [task for cell in by_cell.values() for task in cell[:prefix]], n_jobs, keep)
+  File "C:\Users\erics\x151-regen\x151-regen-ltmle_few_cluster-r4\tests\studies\evidence\replication.py", line 530, in _run
+    for task, outcome in _pool(plan, remaining, jobs):
+                         ~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\erics\x151-regen\x151-regen-ltmle_few_cluster-r4\tests\studies\evidence\replication.py", line 462, in _pool
+    yield from zip(tasks, outcomes, strict=True)
+  File "C:\Users\erics\x151-regen\x151-regen-ltmle_few_cluster-r4\.venv\Lib\site-packages\joblib\parallel.py", line 1704, in _get_outputs
+    yield from self._retrieve()
+  File "C:\Users\erics\x151-regen\x151-regen-ltmle_few_cluster-r4\.venv\Lib\site-packages\joblib\parallel.py", line 1806, in _retrieve
+    self._raise_error_fast()
+    ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\erics\x151-regen\x151-regen-ltmle_few_cluster-r4\.venv\Lib\site-packages\joblib\parallel.py", line 1885, in _raise_error_fast
+    error_job.get_result(self.timeout)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\erics\x151-regen\x151-regen-ltmle_few_cluster-r4\.venv\Lib\site-packages\joblib\parallel.py", line 780, in get_result
+    return self._return_or_raise()
+           ~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\erics\x151-regen\x151-regen-ltmle_few_cluster-r4\.venv\Lib\site-packages\joblib\parallel.py", line 795, in _return_or_raise
+    raise self._result
+AssertionError: tmle_crossfit at J = 30 reports reference_df 24.78404825737266
