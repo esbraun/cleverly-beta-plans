@@ -381,3 +381,4 @@ One dated entry per step, newest last.
   - So the intervals are not anti-conservative. The lower all-draw coverage is F1's refusal working as designed.
 - Ledger owners: X151-F5 for the over-width, as with floor_stacked. The J=4 withholding is the F1 refusal, so name X151-F1 in the CLAIMS reason. Check the existing few-cluster j4 owner entries for these cells at the ledger step.
 - Runner note: the few-cluster finalize spool needs about 6 GB of disk beside the checkpoints and about 9.7 GB of RAM.
+- 19:25Z S3R partial 3: learner_assessment_point resumed but made no progress in 2h (stuck at "reusing 16 checkpointed replicates"). Told S3R to run the 3 ctmle_oat_per_arm_parametric rows detached (nohup setsid, short polls), then relaunch learner_assessment_point detached with a CPU watch. If it hangs, it captures py-spy stacks and reports without retrying.
