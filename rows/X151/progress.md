@@ -282,3 +282,17 @@ One dated entry per step, newest last.
   few-cluster-floor-cross-fitted-ltmle.md (186, 450-453). Pre-PR (pre-existing, F5):
   test_estimand_floor_snapshot 10 point configurations move ate influence_curve -> sparse_arm_plugin,
   not admitted by explained_move. Still waiting: C1R, C2R, S3R, P5R, P8R, local L-D3, L-D4, L-A2R, L-A1.
+- 12-13 ~06:50Z local L-D3 both rc=1, harness only: two_phase_tmle full run handed over no samples, so
+  the txshift reference phase had no inputs (fix tmle 4be7f710c6: regenerate.py
+  _full_run_reference_inputs re-draws them; smoke reference prefix cut to the replicate count);
+  ltmle_few_cluster hit the J-2 df assert (already fixed 7cb27a80ae). rerun-10.md: L-D3R at 4be7f710,
+  queued after L-D4. L-D4, L-A2R, L-A1 stay at daf64b25.
+- 12-13 ~07:10Z L-D4 partial: tmle_mar_attributable collected (tmle 33ecf44ebe, 0 property fails).
+  tmle_mar_arm_indexed_cvtmle rc=1 on gates (record complete at 7a943ac9 on
+  claude/x151-regen-tmle_mar_arm_indexed_cvtmle-r4, NOT cherry-picked): interval_calibration
+  l3_ate_low / l3_rr_low learned_nuisances SE-ratio CI upper 1.0714 / 1.0737 > 1.07; estimates identical,
+  F5 raised SE 0.45%; coverage 0.957 / 0.9605 in band. Card to Eric
+  cmsg_01SGEzGjUnRawkmyRzYxJfL9DS2nAHNXjtUMrA4VocFUw1 (rec: accept as X151-F5 red cells until the
+  validated F5 in 0.2.12 + docs note). If accepted: cherry-pick 7a943ac9, add both cells to red_cells.py
+  under X151-F5. Still waiting: C1R, C2R, S3R, P5R, P8R, local ctmle_derivative/ctmle_sequences (L-D4),
+  L-D3R, L-A2R, L-A1.
