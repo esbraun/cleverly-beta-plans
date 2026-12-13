@@ -1,0 +1,461 @@
+run scratch: C:\Users\erics\AppData\Local\cleverly\runs\stacked-mar-arm-indexed-cvtmle\119b847e7d7e
+regenerating stacked arm-indexed missing-outcome CV-TMLE: 800 x n=2000
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 768B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/3] FROM docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c
+#4 resolve docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c 0.0s done
+#4 DONE 0.0s
+
+#5 [2/3] RUN install2.r --error --skipinstalled glmnet SuperLearner     && Rscript -e "download.file('https://cran.r-project.org/src/contrib/tmle_2.1.1.tar.gz', '/tmp/tmle.tar.gz', mode = 'wb')"     && echo "5e1fccaea7bf923456b8197d3eca5314db074dcbec8ca0510a15cb837883b133  /tmp/tmle.tar.gz" | sha256sum -c -     && R CMD INSTALL /tmp/tmle.tar.gz     && rm /tmp/tmle.tar.gz     && Rscript -e "stopifnot(as.character(packageVersion('tmle')) == '2.1.1')"
+#5 CACHED
+
+#6 [3/3] WORKDIR /work
+#6 CACHED
+
+#7 exporting to image
+#7 exporting layers done
+#7 exporting manifest sha256:4666dabc49f60ee49a700fd8bcf8b8376c785a0f2efff141d48fa9133516a178 done
+#7 exporting config sha256:c807d25d2d40d23131ec99c95fcbfa932efeadae35bb0dfa933ca8e5823d335a done
+#7 naming to docker.io/library/cleverly-tmle-mar-arm-indexed-cvtmle:2.1.1 done
+#7 unpacking to docker.io/library/cleverly-tmle-mar-arm-indexed-cvtmle:2.1.1 done
+#7 DONE 0.0s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/jmr1co4lb4sn4cu6b60so0j2c
+calibration g000000001: peak_growth 3 MB, private_after_gc 402 MB, per_worker 405 MB
+calibration g000000002: peak_growth 3 MB, private_after_gc 400 MB, per_worker 403 MB
+calibration g000000003: peak_growth 3 MB, private_after_gc 405 MB, per_worker 409 MB
+calibration g000000004: peak_growth 3 MB, private_after_gc 399 MB, per_worker 402 MB
+calibration: parent private 1232 MB; MemTotal 24032 MB, MemAvailable 20834 MB, cgroup limit none
+MemTotal 24032 MB, MemAvailable 20413 MB, cgroup limit none
+calibration: group g000000003: peak_growth 3 MB, private_after_gc 405 MB, per_worker 409 MB
+declared per-worker MB: none
+parent private MB: 1207
+worker plan: granted 16, worker cap none, per-worker 409 MB, factor 1.25, share 0.84999999999999998, available 20974 MB, workers 16, binding cores
+fitting 3200 samples on 16 cores
+cleared 0 stale start markers without counting them as kills
+resumed: reused 0 groups, fitting 3200
+completed 20/3200 samples
+completed 50/3200 samples
+completed 10/3200 samples
+completed 40/3200 samples
+completed 100/3200 samples
+completed 70/3200 samples
+completed 60/3200 samples
+completed 30/3200 samples
+completed 130/3200 samples
+completed 180/3200 samples
+completed 90/3200 samples
+completed 150/3200 samples
+completed 140/3200 samples
+completed 80/3200 samples
+completed 120/3200 samples
+completed 210/3200 samples
+completed 260/3200 samples
+completed 110/3200 samples
+completed 220/3200 samples
+completed 170/3200 samples
+completed 230/3200 samples
+completed 340/3200 samples
+completed 160/3200 samples
+completed 290/3200 samples
+completed 190/3200 samples
+completed 200/3200 samples
+completed 300/3200 samples
+completed 250/3200 samples
+completed 420/3200 samples
+completed 370/3200 samples
+completed 240/3200 samples
+completed 310/3200 samples
+completed 270/3200 samples
+completed 500/3200 samples
+completed 380/3200 samples
+completed 450/3200 samples
+completed 280/3200 samples
+completed 390/3200 samples
+completed 330/3200 samples
+completed 320/3200 samples
+completed 580/3200 samples
+completed 460/3200 samples
+completed 530/3200 samples
+completed 470/3200 samples
+completed 410/3200 samples
+completed 660/3200 samples
+completed 540/3200 samples
+completed 350/3200 samples
+completed 610/3200 samples
+completed 740/3200 samples
+completed 490/3200 samples
+completed 400/3200 samples
+completed 550/3200 samples
+completed 360/3200 samples
+completed 620/3200 samples
+completed 430/3200 samples
+completed 690/3200 samples
+completed 820/3200 samples
+completed 480/3200 samples
+completed 570/3200 samples
+completed 700/3200 samples
+completed 630/3200 samples
+completed 510/3200 samples
+completed 900/3200 samples
+completed 770/3200 samples
+completed 560/3200 samples
+completed 440/3200 samples
+completed 650/3200 samples
+completed 780/3200 samples
+completed 980/3200 samples
+completed 710/3200 samples
+completed 590/3200 samples
+completed 520/3200 samples
+completed 640/3200 samples
+completed 860/3200 samples
+completed 850/3200 samples
+completed 730/3200 samples
+completed 1060/3200 samples
+completed 790/3200 samples
+completed 670/3200 samples
+completed 720/3200 samples
+completed 940/3200 samples
+completed 1140/3200 samples
+completed 810/3200 samples
+completed 600/3200 samples
+completed 930/3200 samples
+completed 1020/3200 samples
+completed 870/3200 samples
+completed 750/3200 samples
+completed 1220/3200 samples
+completed 800/3200 samples
+completed 890/3200 samples
+completed 680/3200 samples
+completed 1010/3200 samples
+completed 1100/3200 samples
+completed 950/3200 samples
+completed 880/3200 samples
+completed 1300/3200 samples
+completed 830/3200 samples
+completed 970/3200 samples
+completed 760/3200 samples
+completed 1180/3200 samples
+completed 1090/3200 samples
+completed 960/3200 samples
+completed 1380/3200 samples
+completed 1030/3200 samples
+completed 910/3200 samples
+completed 840/3200 samples
+completed 1050/3200 samples
+completed 1260/3200 samples
+completed 1040/3200 samples
+completed 1170/3200 samples
+completed 1460/3200 samples
+completed 1110/3200 samples
+completed 990/3200 samples
+completed 1340/3200 samples
+completed 920/3200 samples
+completed 1120/3200 samples
+completed 1130/3200 samples
+completed 1540/3200 samples
+completed 1250/3200 samples
+completed 1420/3200 samples
+completed 1200/3200 samples
+completed 1070/3200 samples
+completed 1000/3200 samples
+completed 1190/3200 samples
+completed 1620/3200 samples
+completed 1330/3200 samples
+completed 1210/3200 samples
+completed 1500/3200 samples
+completed 1280/3200 samples
+completed 1150/3200 samples
+completed 1700/3200 samples
+completed 1080/3200 samples
+completed 1270/3200 samples
+completed 1290/3200 samples
+completed 1580/3200 samples
+completed 1410/3200 samples
+completed 1360/3200 samples
+completed 1780/3200 samples
+completed 1230/3200 samples
+completed 1160/3200 samples
+completed 1350/3200 samples
+completed 1660/3200 samples
+completed 1370/3200 samples
+completed 1440/3200 samples
+completed 1490/3200 samples
+completed 1860/3200 samples
+completed 1240/3200 samples
+completed 1310/3200 samples
+completed 1740/3200 samples
+completed 1430/3200 samples
+completed 1520/3200 samples
+completed 1940/3200 samples
+completed 1450/3200 samples
+completed 1570/3200 samples
+completed 1390/3200 samples
+completed 1820/3200 samples
+completed 1600/3200 samples
+completed 1320/3200 samples
+completed 1530/3200 samples
+completed 2020/3200 samples
+completed 1510/3200 samples
+completed 1900/3200 samples
+completed 1680/3200 samples
+completed 1650/3200 samples
+completed 1470/3200 samples
+completed 2100/3200 samples
+completed 1400/3200 samples
+completed 1610/3200 samples
+completed 1590/3200 samples
+completed 1980/3200 samples
+completed 1760/3200 samples
+completed 1730/3200 samples
+completed 2180/3200 samples
+completed 1550/3200 samples
+completed 1690/3200 samples
+completed 1480/3200 samples
+completed 2060/3200 samples
+completed 1840/3200 samples
+completed 1670/3200 samples
+completed 2260/3200 samples
+completed 1810/3200 samples
+completed 1770/3200 samples
+completed 1630/3200 samples
+completed 1560/3200 samples
+completed 1920/3200 samples
+completed 2140/3200 samples
+completed 1750/3200 samples
+completed 2340/3200 samples
+completed 2000/3200 samples
+completed 1850/3200 samples
+completed 1890/3200 samples
+completed 1640/3200 samples
+completed 2220/3200 samples
+completed 1710/3200 samples
+completed 2420/3200 samples
+completed 1830/3200 samples
+completed 2080/3200 samples
+completed 1930/3200 samples
+completed 1790/3200 samples
+completed 1970/3200 samples
+completed 2500/3200 samples
+completed 2300/3200 samples
+completed 1720/3200 samples
+completed 1910/3200 samples
+completed 2580/3200 samples
+completed 2160/3200 samples
+completed 2010/3200 samples
+completed 2050/3200 samples
+completed 2380/3200 samples
+completed 1800/3200 samples
+completed 1870/3200 samples
+completed 1990/3200 samples
+completed 2240/3200 samples
+completed 2660/3200 samples
+completed 2460/3200 samples
+completed 2090/3200 samples
+completed 1950/3200 samples
+completed 2130/3200 samples
+completed 2740/3200 samples
+completed 2320/3200 samples
+completed 2070/3200 samples
+completed 2540/3200 samples
+completed 1880/3200 samples
+completed 2170/3200 samples
+completed 2820/3200 samples
+completed 2210/3200 samples
+completed 2030/3200 samples
+completed 2400/3200 samples
+completed 2620/3200 samples
+completed 1960/3200 samples
+completed 2150/3200 samples
+completed 2900/3200 samples
+completed 2250/3200 samples
+completed 2480/3200 samples
+completed 2290/3200 samples
+completed 2700/3200 samples
+completed 2110/3200 samples
+completed 2040/3200 samples
+completed 2980/3200 samples
+completed 2230/3200 samples
+completed 2560/3200 samples
+completed 2330/3200 samples
+completed 2780/3200 samples
+completed 2190/3200 samples
+completed 3060/3200 samples
+completed 2120/3200 samples
+completed 2370/3200 samples
+completed 2310/3200 samples
+completed 2640/3200 samples
+completed 2410/3200 samples
+completed 2860/3200 samples
+completed 3140/3200 samples
+completed 2270/3200 samples
+completed 2200/3200 samples
+completed 2450/3200 samples
+completed 2390/3200 samples
+completed 2720/3200 samples
+completed 2490/3200 samples
+completed 2940/3200 samples
+completed 2350/3200 samples
+completed 2280/3200 samples
+completed 2800/3200 samples
+completed 2530/3200 samples
+completed 2570/3200 samples
+completed 2470/3200 samples
+completed 3020/3200 samples
+completed 2360/3200 samples
+completed 2430/3200 samples
+completed 2880/3200 samples
+completed 2610/3200 samples
+completed 2650/3200 samples
+completed 3100/3200 samples
+completed 2550/3200 samples
+completed 2960/3200 samples
+completed 2440/3200 samples
+completed 2510/3200 samples
+completed 2690/3200 samples
+completed 3180/3200 samples
+completed 2730/3200 samples
+completed 3040/3200 samples
+completed 2520/3200 samples
+completed 2630/3200 samples
+completed 2590/3200 samples
+completed 2810/3200 samples
+completed 3120/3200 samples
+completed 2770/3200 samples
+completed 2710/3200 samples
+completed 3200/3200 samples
+completed 2670/3200 samples
+completed 2890/3200 samples
+completed 2600/3200 samples
+completed 2850/3200 samples
+completed 2790/3200 samples
+completed 2750/3200 samples
+completed 2680/3200 samples
+completed 2970/3200 samples
+completed 2930/3200 samples
+completed 2870/3200 samples
+completed 2760/3200 samples
+completed 2830/3200 samples
+completed 3050/3200 samples
+completed 3010/3200 samples
+completed 2840/3200 samples
+completed 2950/3200 samples
+completed 2910/3200 samples
+completed 3130/3200 samples
+completed 3090/3200 samples
+completed 2920/3200 samples
+completed 3030/3200 samples
+completed 2990/3200 samples
+completed 3170/3200 samples
+completed 3000/3200 samples
+completed 3110/3200 samples
+completed 3070/3200 samples
+completed 3080/3200 samples
+completed 3150/3200 samples
+completed 3160/3200 samples
+completed 3190/3200 samples
+retry loop: 3200 groups, workers 16, chunk 25
+tmle 2.1.1
+source sha256 5e1fccaea7bf923456b8197d3eca5314db074dcbec8ca0510a15cb837883b133
+R R version 4.5.2 (2025-10-31)
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 768B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/3] FROM docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c
+#4 resolve docker.io/rocker/r-ver:4.5.2@sha256:fd4ccdd3a4a6f7ef805e2daeee2a0fe3bf126bc231f36351223baecf5a595a4c 0.0s done
+#4 DONE 0.0s
+
+#5 [2/3] RUN install2.r --error --skipinstalled glmnet SuperLearner     && Rscript -e "download.file('https://cran.r-project.org/src/contrib/tmle_2.1.1.tar.gz', '/tmp/tmle.tar.gz', mode = 'wb')"     && echo "5e1fccaea7bf923456b8197d3eca5314db074dcbec8ca0510a15cb837883b133  /tmp/tmle.tar.gz" | sha256sum -c -     && R CMD INSTALL /tmp/tmle.tar.gz     && rm /tmp/tmle.tar.gz     && Rscript -e "stopifnot(as.character(packageVersion('tmle')) == '2.1.1')"
+#5 CACHED
+
+#6 [3/3] WORKDIR /work
+#6 CACHED
+
+#7 exporting to image
+#7 exporting layers done
+#7 exporting manifest sha256:4666dabc49f60ee49a700fd8bcf8b8376c785a0f2efff141d48fa9133516a178 done
+#7 exporting config sha256:c807d25d2d40d23131ec99c95fcbfa932efeadae35bb0dfa933ca8e5823d335a done
+#7 naming to docker.io/library/cleverly-tmle-mar-arm-indexed-cvtmle:2.1.1 done
+#7 unpacking to docker.io/library/cleverly-tmle-mar-arm-indexed-cvtmle:2.1.1 done
+#7 DONE 0.0s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/4tqjvroh9z800rcqplj3qpod7
+                          scenario replicate  arm planted_scale_lower
+1   continuous_mar_two_arm_stacked         0 both                  -2
+2 continuous_mar_three_arm_stacked         0 high                  -2
+3 continuous_mar_three_arm_stacked         0  low                  -2
+4 continuous_mar_three_arm_stacked         0  mid                  -2
+  planted_scale_upper unplanted_scale_lower unplanted_scale_upper scale_exact
+1                   8   -1.9998951056379102    7.9905304001417097        TRUE
+2                   8   -1.0828541872895359    7.9999984772410340        TRUE
+3                   8   -1.9902699015190033    7.9166128127805013        TRUE
+4                   8   -1.9736735922177620    7.9819292034121396        TRUE
+  unplanted_scale_differs moved_rows_difference     rebuild_difference
+1                    TRUE                     0 0.0000000000000000e+00
+2                    TRUE                     0 7.1054273576010019e-15
+3                    TRUE                     0 7.1054273576010019e-15
+4                    TRUE                     0 7.1054273576010019e-15
+       rebuild_tolerance passed
+1 9.9999999999999998e-13   TRUE
+2 9.9999999999999998e-13   TRUE
+3 9.9999999999999998e-13   TRUE
+4 9.9999999999999998e-13   TRUE
+tmle 2.1.1
+C:\Users\erics\x151-regen\windows_map_release.py:55: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  part = pd.read_csv(
+Traceback (most recent call last):
+  File "C:\Users\erics\x151-regen\windows_map_release.py", line 90, in <module>
+    runpy.run_module(driver, run_name="__main__", alter_sys=True)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 231, in run_module
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\erics\x151-regen\x151-regen-tmle_mar_arm_indexed_cvtmle-r4\tests\canonical\tmle_mar_arm_indexed_cvtmle\regenerate.py", line 26, in <module>
+    main(
+    ~~~~^
+        study,
+        ^^^^^^
+    ...<2 lines>...
+        reference=REFERENCE,
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\erics\x151-regen\x151-regen-tmle_mar_arm_indexed_cvtmle-r4\tests\canonical\regenerate.py", line 2434, in main
+    _regenerate(
+    ~~~~~~~~~~~^
+        study,
+        ^^^^^^
+    ...<6 lines>...
+        base_record=base,
+        ^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\erics\x151-regen\x151-regen-tmle_mar_arm_indexed_cvtmle-r4\tests\canonical\regenerate.py", line 2769, in _regenerate
+    raise RuntimeError(
+    ...<4 lines>...
+    )
+RuntimeError: statistical property gates failed:
+            property                          cell     role    n  replicates  failed_replicates     truth  mean_estimate      bias  bias_se  bias_ci_lower  bias_ci_upper  bias_margin  standardized_bias  bias_equivalent  bias_discriminated  root_n_bias  empirical_se  mean_std_error  se_ratio  coverage  coverage_ci_lower  coverage_ci_upper  rejection_rate  rejection_ci_lower  rejection_ci_upper  nominal_size  rate_sizes  slope  slope_ci_lower  slope_ci_upper  se_ratio_ci_lower  se_ratio_ci_upper  coverage_gain_ci_lower  coverage_gain_ci_upper  passed  property_passed
+interval_calibration l3_ate_low__learned_nuisances positive 2000        2000                  0 -0.305000      -0.305224 -0.000224 0.000841      -0.002391       0.001944     0.009399          -0.005949             True               False    -0.010003      0.037597        0.038639  1.027717    0.9570           0.943932           0.967834             1.0            0.997354                 1.0          0.05         NaN    NaN             NaN             NaN           0.987898           1.071372                     NaN                     NaN   False            False
+interval_calibration  l3_rr_low__learned_nuisances positive 2000        2000                  0 -0.589248      -0.591738 -0.002491 0.001798      -0.007125       0.002144     0.020097          -0.030985             True               False    -0.111395      0.080388        0.082985  1.032304    0.9605           0.947886           0.970861             1.0            0.997354                 1.0          0.05         NaN    NaN             NaN             NaN           0.992172           1.073652                     NaN                     NaN   False            False
