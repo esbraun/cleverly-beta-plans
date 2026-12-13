@@ -53,3 +53,7 @@ RuntimeError: cell I1-F fitted 2 configurations, expected one
 === few_cluster_floor_stacked 23:36
 run scratch: /root/.cache/cleverly/runs/few-cluster-floor-stacked/5cea79af24d9
 regenerating the clustered interval floor of stacked cross-fitted TMLE: 1000 x n=100
+/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/externals/loky/backend/resource_tracker.py:444: UserWarning: resource_tracker: There appear to be 10 leaked semlock objects to clean up at shutdown: {'/loky-2577-k6lgxxql': 1, '/loky-2577-ioa4teli': 1, '/loky-2577-qo2iu91v': 1, '/loky-2577-kfcxb_c3': 1, '/loky-2577-1bbs_sxn': 1, '/loky-2577-mmym10x6': 1, '/loky-2577-xlklm0iu': 1, '/loky-2577-074doe8i': 1, '/loky-2577-fhb_jqlm': 1, '/loky-2577-yv3txov8': 1}
+  warnings.warn(
+/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/externals/loky/backend/resource_tracker.py:444: UserWarning: resource_tracker: There appear to be 5 leaked folder objects to clean up at shutdown: {'/dev/shm/joblib_memmapping_folder_2577_811196770d53488c890a6eac173e800c_03e219d107c84784a025beb3bec0ad02': 1, '/dev/shm/joblib_memmapping_folder_2577_0ca918648daf4aba9f299aa225264a4c_913b3d66c5ea44f69fbe8a0efc56377b': 1, '/dev/shm/joblib_memmapping_folder_2577_5c4c6a38761e4a61aa428aa19756871e_04f564c0a09b4763863416ec1d89aad5': 1, '/dev/shm/joblib_memmapping_folder_2577_56699fa0ed554f028bb3e851c453f60a_8778648d72aa486a95c00c7bfb1ba455': 1, '/dev/shm/joblib_memmapping_folder_2577_811196770d53488c890a6eac173e800c_9bfc4d32958e4bf98403b79281767beb': 1}
+  warnings.warn(
