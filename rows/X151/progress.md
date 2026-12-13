@@ -296,3 +296,8 @@ One dated entry per step, newest last.
   validated F5 in 0.2.12 + docs note). If accepted: cherry-pick 7a943ac9, add both cells to red_cells.py
   under X151-F5. Still waiting: C1R, C2R, S3R, P5R, P8R, local ctmle_derivative/ctmle_sequences (L-D4),
   L-D3R, L-A2R, L-A1.
+- 12-13 ~10:15Z L-D4 done: ctmle_derivative (21/21 pass) and ctmle_sequences collected (tmle d04a8f6ef9,
+  43da3fd8b3). ctmle_sequences' one red, selector_necessity/learners_collaborative, is the declared X16
+  red already in red_cells.py (same estimate/SE as before; coverage moved 0.949 -> 0.969 with the CI
+  change). L-D3R (rerun-10) started. Still waiting: C1R, C2R, S3R, P5R, P8R, L-D3R, L-A2R, L-A1, and
+  Eric's arm_indexed card.
