@@ -1,0 +1,4 @@
+comparison exit 1
+null exit 0
+blocks exit 1
+selftest exit 0

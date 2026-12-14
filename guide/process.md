@@ -58,6 +58,30 @@ review stays narrow so that it carries no unrelated context: it reads the previo
 remediation table and the diff since, checks each fix and whatever the fixes touched, and does not
 re-review unchanged work. It runs as a fresh subagent, never the one that did the remediation.
 
+### Phase threads
+
+A row runs as a sequence of phase threads, so no one conversation carries a whole row. Every tool
+call re-reads the whole conversation: on 2026-12-09, single-thread rows had reached 150K to 360K
+tokens and cost $110 to $622 each, about half of it spent re-reading context.
+
+| phase | from | to |
+| --- | --- | --- |
+| plan | claim | a clean plan review, the plan revision on plans main |
+| implementation | the reviewed plan | a clean implementation review, the branch pushed |
+| studies | the declaration | results registered and committed to the branch |
+| PR | the docs review | the merge, the post-merge checks and the row's close |
+
+A docs-only row starts at implementation. At the end of a phase the thread brings progress.md
+"Current state" up to date ([Handoffs](#handoffs)) and lands it through a plans PR. It then sends
+the coordinator one message naming the row and the next phase, and resolves. The coordinator
+starts the next phase thread from [step-prompts.md](step-prompts.md) section 12, with `{PHASE}`
+filled in. That thread starts from the handoff, not from the earlier thread's history.
+
+Two phases may share a thread only when the context is still small at the boundary: under about
+120K tokens, or when the next phase is a few steps (a one-cell study, a PR for an already-reviewed
+diff). A phase that waits hours on runners or CI with little to do keeps its thread, because a new
+thread costs more than an idle one. Remediation stays in the phase whose review it answers.
+
 ### Revising a plan
 
 A plan, a study design or a brief holds only its current revision. Git keeps the earlier ones, so

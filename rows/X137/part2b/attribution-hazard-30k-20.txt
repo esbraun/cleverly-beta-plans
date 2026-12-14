@@ -1,0 +1,32 @@
+model hazard n 30000 p 20 opts {'model': 'hazard', 'pooled': False, 'cross_fit': True}: peak 242.4 MB (48.09 designs), second run 242.4 MB, snapshot at 242.4 MB
+live 242.4 MB = 1010 n-vectors = 48.09 designs
+    97.0 n-vec   4.62 designs  estimators/_nuisance.py:1587
+    80.0 n-vec   3.81 designs  longitudinal/hazard.py:1092
+    80.0 n-vec   3.81 designs  longitudinal/sequential.py:538
+    80.0 n-vec   3.81 designs  longitudinal/hazard.py:1099
+    80.0 n-vec   3.81 designs  longitudinal/hazard.py:1070
+    80.0 n-vec   3.81 designs  longitudinal/hazard.py:1156
+    43.5 n-vec   2.07 designs  longitudinal/hazard.py:2753
+    40.0 n-vec   1.90 designs  longitudinal/hazard.py:1321
+    40.0 n-vec   1.90 designs  longitudinal/estimator.py:1644
+    40.0 n-vec   1.90 designs  longitudinal/data.py:4188
+    40.0 n-vec   1.90 designs  longitudinal/hazard.py:2658
+    40.0 n-vec   1.90 designs  longitudinal/hazard.py:731
+    40.0 n-vec   1.90 designs  longitudinal/hazard.py:1824
+    40.0 n-vec   1.90 designs  longitudinal/hazard.py:1472
+    20.0 n-vec   0.95 designs  longitudinal/hazard.py:2751
+    20.0 n-vec   0.95 designs  longitudinal/hazard.py:855
+    20.0 n-vec   0.95 designs  longitudinal/hazard.py:2688
+    20.0 n-vec   0.95 designs  longitudinal/hazard.py:2683
+    20.0 n-vec   0.95 designs  longitudinal/hazard.py:1383
+    20.0 n-vec   0.95 designs  longitudinal/estimator.py:4529
+    20.0 n-vec   0.95 designs  longitudinal/estimator.py:4528
+     8.0 n-vec   0.38 designs  longitudinal/hazard.py:2743
+     8.0 n-vec   0.38 designs  longitudinal/hazard.py:2735
+     8.0 n-vec   0.38 designs  longitudinal/hazard.py:2877
+     4.0 n-vec   0.19 designs  longitudinal/sequential.py:2833
+     4.0 n-vec   0.19 designs  longitudinal/hazard.py:1349
+     2.6 n-vec   0.13 designs  learners/_fitting.py:716
+     2.5 n-vec   0.12 designs  longitudinal/hazard.py:1378
+     2.0 n-vec   0.10 designs  longitudinal/hazard.py:698
+     2.0 n-vec   0.10 designs  longitudinal/hazard.py:2754

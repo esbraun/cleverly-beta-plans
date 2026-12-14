@@ -1,0 +1,28 @@
+line,record,stated,module,code,status,reason_cell
+898,SEQUENTIAL_REFUSAL,implementation_gap,cleverly.longitudinal.drift,implementation_gap,pass,SurvivalDRTMLE fits one baseline treatment held over every node with baseline covariates only.
+899,DECLARED_CENSORING_REFUSAL,implementation_gap,cleverly.longitudinal.drift,implementation_gap,pass,SurvivalDRTMLE with an estimated treatment model cannot read declared censoring probabilities.
+900,CAUSES_REFUSAL,implementation_gap,cleverly.longitudinal.drift,implementation_gap,pass,"SurvivalDRTMLE fits a time-to-event outcome with one event type, and this fit declares two or more causes."
+901,ARMS_REFUSAL,implementation_gap,cleverly.longitudinal.drift,implementation_gap,pass,SurvivalDRTMLE fits static arms of a binary baseline treatment.
+902,POLICY_REFUSAL,implementation_gap,cleverly.longitudinal.drift,implementation_gap,pass,SurvivalDRTMLE does not fit a modified treatment policy or an odds tilt.
+903,DOSE_REFUSAL,implementation_gap,cleverly.longitudinal.drift,implementation_gap,pass,SurvivalDRTMLE needs a categorical baseline treatment.
+904,OUTCOME_REFUSAL,implementation_gap,cleverly.longitudinal.drift,implementation_gap,pass,"SurvivalDRTMLE fits a time-to-event outcome, and this fit declares an end-of-study or repeated outcome."
+905,ELIMINATE_REFUSAL,implementation_gap,cleverly.longitudinal.drift,implementation_gap,pass,SurvivalDRTMLE does not take eliminate=.
+906,SEPARABLE_REFUSAL,implementation_gap,cleverly.longitudinal.drift,implementation_gap,pass,SurvivalDRTMLE does not fit a Separable regimen.
+907,SURVIVAL_MODEL_REFUSAL,api_redirection,cleverly.longitudinal.drift,api_redirection,pass,"SurvivalDRTMLE fluctuates the event hazard, as Díaz (2019) does, so survival_model is 'hazard' and there is no pseudo-ou"
+908,ONE_STEP_REFUSAL,implementation_gap,cleverly.longitudinal.drift,implementation_gap,pass,SurvivalDRTMLE runs the per-horizon iteration of three logistic submodels of Díaz (2019).
+909,Q_BOUNDS_REFUSAL,invalid_declaration,cleverly.longitudinal.drift,invalid_declaration,pass,SurvivalDRTMLE does not take q_bounds=.
+910,DOSE_SETTINGS_REFUSAL,invalid_declaration,cleverly.longitudinal.drift,invalid_declaration,pass,SurvivalDRTMLE does not take density_bins= or ratio='classifier'.
+911,COMPETING_LEARNER_REFUSAL,implementation_gap,cleverly.longitudinal.drift,implementation_gap,pass,SurvivalDRTMLE does not take competing_learner=.
+912,BAND_REFUSAL,inference_gap,cleverly.longitudinal.drift,inference_gap,pass,SurvivalDRTMLE builds no simultaneous band.
+913,ISOTONIC_REFUSAL,implementation_gap,cleverly.longitudinal.drift,implementation_gap,pass,SurvivalDRTMLE does not take isotonic=True.
+914,PROJECTION_REFUSAL,implementation_gap,cleverly.longitudinal.drift,implementation_gap,pass,"SurvivalDRTMLE does not take msm=, node_bounds= or ratio_trim=."
+915,RULES_REFUSAL,invalid_declaration,cleverly.longitudinal.drift,invalid_declaration,pass,"SurvivalDRTMLE stops by the rule of Díaz (2019), max \|epsilon\| below 1e-4 n^(-3/5), so stopping=, step_bound=, iterate"
+916,GUARD_REFUSAL,implementation_gap,cleverly.longitudinal.drift,implementation_gap,pass,"SurvivalDRTMLE fluctuates the treatment, censoring and event models together, or none of them (guard=())."
+917,POINT_SETTINGS_REFUSAL,invalid_declaration,cleverly.longitudinal.drift,invalid_declaration,pass,"SurvivalDRTMLE does not take the reduced-regression settings of point DRTMLE (reduction=, reduced_outcome_learner=, redu"
+918,RANDOMIZED_REFUSAL,api_redirection,cleverly.longitudinal.drift,api_redirection,pass,"SurvivalDRTMLE reads a known treatment mechanism from the design, not from randomized=."
+919,WEIGHTS_REFUSAL,implementation_gap,cleverly.longitudinal.drift,implementation_gap,pass,SurvivalDRTMLE does not take observation weights.
+920,REPLICATES_REFUSAL,implementation_gap,cleverly.longitudinal.drift,implementation_gap,pass,SurvivalDRTMLE does not take a replicate-weight design (replicates=).
+921,BOOTSTRAP_REFUSAL,implementation_gap,cleverly.longitudinal.drift,implementation_gap,pass,SurvivalDRTMLE draws no bootstrap and no repeated split.
+922,RMST_REFUSAL,inference_gap,cleverly.longitudinal.drift,inference_gap,pass,SurvivalDRTMLE reports no restricted mean.
+923,TRUNCATION_REFUSAL,implementation_gap,cleverly.longitudinal.drift,implementation_gap,pass,A SurvivalDRTMLE result has no truncation curve.
+924,REPLAY_REFUSAL,implementation_gap,cleverly.longitudinal.drift,implementation_gap,pass,"This replay reruns the reductions and the drift loop of a SurvivalDRTMLE result, and no study measures it."

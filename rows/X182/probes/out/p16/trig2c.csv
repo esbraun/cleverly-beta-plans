@@ -1,0 +1,4 @@
+line,stated,got,status,message
+168,implementation_gap,implementation_gap,pass,"diagnostic 'refute' is unavailable: the longitudinal placebo has no Markov kernel for a vector node with a continuous component, whose components a drawn code cannot replace. X82 in docs/roadmap.md tracks this. The random_common_cause, subs"
+290,inference_gap,inference_gap,pass,simultaneous=True is not defined for median-combined repeats. The multiplier construction would use a central draw's curve rather than the split-adjusted median estimator. Leave simultaneous unset (or set it to False) for pointwise interval
+1275,implementation_gap,implementation_gap,pass,"on more than two arms the model bounds the odds of each arm against all the others. The effect on the treated also needs E[Y(b) | A = a] for one other arm a, which that model does not bound. X87 in docs/roadmap.md tracks this. No call in th"

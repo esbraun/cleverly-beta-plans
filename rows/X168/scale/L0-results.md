@@ -54,3 +54,19 @@ Node-wise, then pooled. Guard prediction 1,582,736,160 bytes for both (no extrap
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | node-wise, R0 | completed | 100000 | 100 | L0 | 57.5 | 4.9 | 52.6 | 1.07 | 8.45 | 160 | 160 |
 | pooled, R0 | completed | 100000 | 100 | L0 | 57.1 | 5.0 | 52.0 | 4.30 | 51.34 | 30 | 30 |
+
+## SurvivalDRTMLE (`{"model": "drtmle"}`), 2026-12-07, cleverly-tmle main bcaa3232
+
+| cell | status | n | p | learner | wall s | learner s | overhead s | peak GB | peak above data, designs | fits counted | planned |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| build-n10000 | completed | 10000 | 100 | L0 | 32.0 | 1.9 | 30.1 | 0.42 | 24.05 | 400 | 400 |
+| build-n30000 | completed | 30000 | 100 | L0 | 73.3 | 3.9 | 69.1 | 0.77 | 20.77 | 400 | 400 |
+| build-n100000 | completed | 100000 | 100 | L0 | 325.9 | 9.9 | 316.6 | 2.00 | 20.40 | 400 | 400 |
+| build-n300000 | completed | 300000 | 100 | L0 | 824.4 | 28.2 | 796.4 | 5.36 | 19.51 | 400 | 400 |
+| build-p20 | completed | 100000 | 20 | L0 | 187.1 | 9.7 | 177.4 | 1.91 | 99.18 | 400 | 400 |
+| build-p100 | completed | 100000 | 100 | L0 | 324.6 | 10.0 | 314.5 | 2.05 | 20.99 | 400 | 400 |
+| build-p300 | completed | 100000 | 300 | L0 | 421.3 | 11.0 | 410.1 | 2.60 | 8.27 | 400 | 400 |
+
+Exponents: overhead n 0.99 (local 0.76, 1.26, 0.84), p 0.31; peak above data n 0.95, p 0.06.
+A separate R0 cell read 317.6 s wall, 308.0 s overhead and 2.04 GB. Phase split at 30k:
+`probes/p22_drift_memory.py`. Finding: X168-F7.

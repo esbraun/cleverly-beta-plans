@@ -1,0 +1,1 @@
+{"cell": "alarm-a-lin", "start": 0, "count": 200, "resumed_with": 0, "started": 1796662117.8984742, "cleverly_commit": "192fddd68bc3192288f54f3862ec18a55142707a", "cleverly": "0.2.10", "numpy": "2.5.5", "scipy": "1.18.1", "sklearn": "1.9.1", "python": "3.13.18", "code_sha256": "08cd3efb836ad9f1e93c1c15cc0c89e8e67df216405da999627b956f91f7ee01", "host": "vm"}

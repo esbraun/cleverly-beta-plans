@@ -1,7 +1,7 @@
 # X181 audit evidence for X143: diagnostic plots at scale
 
 Audit row X181 (diagnostic plots), cleverly-tmle main `4e57880a`, 4 cloud cores. Probe
-`rows/X181/probes/p03_scale.py` (plus `p11` profile and `p12` layout): one fit per block on the
+`rows/X143/X181-scale/p03_scale.py` (plus `p11_balance_time_profile.py` and `p12_balance_flagged_height.py` beside it): one fit per block on the
 harness's data (`point`, binary outcome, p = 100 or 300, 355 encoded columns at p = 100;
 `longitudinal`, 5 nodes, 100 baseline plus 10 time-varying per node) with the harness's L0
 learners, then each plot timed in the same process. Peak memory is the process RSS above its

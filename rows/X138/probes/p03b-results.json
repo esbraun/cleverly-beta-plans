@@ -1,0 +1,1717 @@
+{
+ "results": {
+  "hist_gradient_boosting|classification": {
+   "form": "A",
+   "cells_selection": 88,
+   "scores": {
+    "A": 0.2505190273824738,
+    "E": 0.32176464629863716,
+    "L": 0.3147860821083627
+   },
+   "loco_unconverged": {
+    "A": 0,
+    "E": 0,
+    "L": 0
+   },
+   "starts": {
+    "A": {
+     "starts": 11,
+     "converged": 11
+    },
+    "E": {
+     "starts": 11,
+     "converged": 9
+    },
+    "L": {
+     "starts": 11,
+     "converged": 11
+    }
+   },
+   "fit_selection": {
+    "A": [
+     -4.793151527511689,
+     0.371222316625771,
+     0.9952213392348407,
+     -10.158069961142727,
+     -9.126101443216337,
+     -4.902802336892733,
+     0.6447200567587971,
+     0.5166829157875455,
+     0.2557273225693936
+    ],
+    "E": [
+     -8.165059416842476,
+     0.5569681235517342,
+     0.8064173007088554,
+     1.1848392375113656e-11,
+     0.7911109345646399,
+     4.856744026661281,
+     -0.10192239838177719,
+     -0.34106655168941125
+    ],
+    "L": [
+     -7.041127435820045,
+     0.4329069502276747,
+     0.695193993271952,
+     0.0146231546872279,
+     0.009084662090184872,
+     3.5900820983377346,
+     -0.022507016203125427,
+     -0.2270999459925113
+    ]
+   },
+   "params": [
+    -4.631720748044258,
+    0.3528674052632834,
+    1.0147423292678293,
+    -10.46697710311219,
+    -9.280936548320604,
+    -4.931983676714702,
+    0.6695240843756196,
+    0.5229315127712855,
+    0.24651059280341178
+   ],
+   "p1": 0.0,
+   "prevalence": {
+    "without_p1": 0.23765579305394605,
+    "with_p1": 0.23873774390089386,
+    "p1": 0.011851264991202733
+   },
+   "cells_final": 106,
+   "threads": {
+    "cpu_2": {
+     "params": [
+      -2.205484959492001,
+      0.11834606608328467,
+      1.049584173265726,
+      -12.804668930491333,
+      -11.095297418185222,
+      -4.482302965786302,
+      0.8743729120684075,
+      0.687094872060181,
+      0.2403701338257465
+     ],
+     "rmse": 0.12839553030044462,
+     "converged": true,
+     "at_bound": []
+    },
+    "wall_2": {
+     "params": [
+      -1.7496094699813824,
+      2.1698948891310194e-15,
+      1.0433525690756216,
+      -14.255085106939491,
+      -12.951604188607945,
+      -4.429173032989474,
+      0.9537981668085357,
+      0.8109306412839964,
+      0.21349439438415999
+     ],
+     "rmse": 0.13617795538425742,
+     "converged": true,
+     "at_bound": [
+      "f1"
+     ]
+    },
+    "cpu_4": {
+     "params": [
+      -1.3388202511898684,
+      0.10968416159447773,
+      1.0768795099981716,
+      -12.455496561870559,
+      -9.339748609409531,
+      -2.9853482340320947,
+      0.8367100218402106,
+      0.49538134424396935,
+      0.12479222825053392
+     ],
+     "rmse": 0.10529047181237365,
+     "converged": true,
+     "at_bound": []
+    },
+    "wall_4": {
+     "params": [
+      -2.772270021891556,
+      0.1189149493745232,
+      1.0561468339479076,
+      -12.176267519194779,
+      -9.723088689933183,
+      -2.9287259359671625,
+      0.6816761509925405,
+      0.4100682417664278,
+      0.092700270438501
+     ],
+     "rmse": 0.10099294875075494,
+     "converged": true,
+     "at_bound": []
+    }
+   },
+   "holdout": [
+    {
+     "family": "mixed",
+     "rows": 90000,
+     "counts": [
+      85,
+      0,
+      21
+     ],
+     "measured": 15.15,
+     "predicted": 8.622301254521185,
+     "ratio": 0.5691287956779659,
+     "pass": false
+    },
+    {
+     "family": "mixed",
+     "rows": 90000,
+     "counts": [
+      285,
+      0,
+      70
+     ],
+     "measured": 52.08,
+     "predicted": 28.059923359490718,
+     "ratio": 0.5387850107429093,
+     "pass": false
+    },
+    {
+     "family": "q0.5",
+     "rows": 60000,
+     "counts": [
+      107,
+      0,
+      106
+     ],
+     "measured": 29.23,
+     "predicted": 18.146432452989448,
+     "ratio": 0.6208153422165394,
+     "pass": false
+    },
+    {
+     "family": "continuous",
+     "rows": 60000,
+     "counts": [
+      0,
+      0,
+      213
+     ],
+     "measured": 42.35,
+     "predicted": 25.512782963331652,
+     "ratio": 0.6024269885084215,
+     "pass": false
+    },
+    {
+     "family": "binary",
+     "rows": 3000,
+     "counts": [
+      44,
+      0,
+      0
+     ],
+     "measured": 0.23,
+     "predicted": 0.44602616342088575,
+     "ratio": 1.9392441887864598,
+     "pass": false
+    },
+    {
+     "family": "coded",
+     "rows": 2000,
+     "counts": [
+      0,
+      106,
+      0
+     ],
+     "measured": 0.43,
+     "predicted": 0.7055996308035597,
+     "ratio": 1.6409293739617667,
+     "pass": false
+    }
+   ],
+   "engine": [
+    {
+     "family": "ipsi_outcome_last",
+     "rows": 8508,
+     "counts": [
+      7,
+      1,
+      45
+     ],
+     "measured": 2.46,
+     "predicted": 3.540950279760342,
+     "ratio": 1.4394106828294073,
+     "pass": true
+    },
+    {
+     "family": "ipsi_treatment_first",
+     "rows": 9000,
+     "counts": [
+      4,
+      1,
+      25
+     ],
+     "measured": 1.33,
+     "predicted": 2.09532870926277,
+     "ratio": 1.5754351197464436,
+     "pass": false
+    },
+    {
+     "family": "ipsi_treatment_last",
+     "rows": 8690,
+     "counts": [
+      6,
+      1,
+      45
+     ],
+     "measured": 2.61,
+     "predicted": 3.5468753821391483,
+     "ratio": 1.358956085110785,
+     "pass": true
+    },
+    {
+     "family": "rare_survival_censoring",
+     "rows": 7168,
+     "counts": [
+      4,
+      1,
+      11
+     ],
+     "measured": 0.65,
+     "predicted": 1.015845438749,
+     "ratio": 1.562839136536923,
+     "pass": false
+    },
+    {
+     "family": "rare_survival_hazard",
+     "rows": 3288,
+     "counts": [
+      3,
+      1,
+      11
+     ],
+     "measured": 0.53,
+     "predicted": 0.8042223963214293,
+     "ratio": 1.5174007477762816,
+     "pass": false
+    }
+   ],
+   "priced": false
+  },
+  "hist_gradient_boosting|regression": {
+   "form": "A",
+   "cells_selection": 88,
+   "scores": {
+    "A": 0.19519270467211688,
+    "E": 0.2773973592339934,
+    "L": 0.3107206134883825
+   },
+   "loco_unconverged": {
+    "A": 0,
+    "E": 0,
+    "L": 0
+   },
+   "starts": {
+    "A": {
+     "starts": 11,
+     "converged": 11
+    },
+    "E": {
+     "starts": 11,
+     "converged": 10
+    },
+    "L": {
+     "starts": 11,
+     "converged": 11
+    }
+   },
+   "fit_selection": {
+    "A": [
+     -3.4716594155262803,
+     0.15474787235890605,
+     0.9818538067074921,
+     -10.54194475064406,
+     -9.689212031949952,
+     -5.233298628456172,
+     0.6878981488804605,
+     0.5779940519073973,
+     0.2925902428463406
+    ],
+    "E": [
+     -7.768066818354431,
+     0.47559751688516644,
+     0.6848525596750421,
+     0.017197501864171093,
+     0.7323049130137564,
+     4.894595255898372,
+     -0.09242203329745312,
+     -0.33853046007682447
+    ],
+    "L": [
+     -6.782406067231048,
+     0.3718246397419374,
+     0.6019635262315133,
+     0.029075270068917514,
+     0.02127565825991103,
+     3.412723472044172,
+     -0.028149359367427795,
+     -0.20785527988850291
+    ]
+   },
+   "params": [
+    -3.4716594155262803,
+    0.15474787235890605,
+    0.9818538067074921,
+    -10.54194475064406,
+    -9.689212031949952,
+    -5.233298628456172,
+    0.6878981488804605,
+    0.5779940519073973,
+    0.2925902428463406
+   ],
+   "p1": 0.0,
+   "prevalence": null,
+   "cells_final": 88,
+   "threads": {
+    "cpu_2": {
+     "params": [
+      -2.269560437167784,
+      0.12098634632814376,
+      1.0334304252456645,
+      -12.15135949728082,
+      -11.11249503019137,
+      -4.455354629185771,
+      0.8241908077910819,
+      0.697642009535241,
+      0.2419106986059089
+     ],
+     "rmse": 0.11301942008790254,
+     "converged": true,
+     "at_bound": []
+    },
+    "wall_2": {
+     "params": [
+      -2.8195818618609145,
+      0.10927642064905257,
+      1.022555151526352,
+      -12.55161020880122,
+      -11.438198438469385,
+      -4.278240975542036,
+      0.7983731567956409,
+      0.6675425733287408,
+      0.2041969691971081
+     ],
+     "rmse": 0.10110449660839638,
+     "converged": true,
+     "at_bound": []
+    },
+    "cpu_4": {
+     "params": [
+      -1.3274504688456013,
+      0.10643884629251456,
+      1.0634227262752993,
+      -10.916672776720954,
+      -10.364574874113993,
+      -2.958889329193405,
+      0.6933526680715869,
+      0.6168048307451592,
+      0.13773486421067935
+     ],
+     "rmse": 0.07868098101882996,
+     "converged": true,
+     "at_bound": []
+    },
+    "wall_4": {
+     "params": [
+      -2.60245391640313,
+      0.09703072623229325,
+      1.0473905075393786,
+      -11.424478625643827,
+      -10.89383986189222,
+      -2.9475305108930403,
+      0.615461032206891,
+      0.5458786552394369,
+      0.10653224995485286
+     ],
+     "rmse": 0.06750359671553559,
+     "converged": true,
+     "at_bound": []
+    }
+   },
+   "holdout": [
+    {
+     "family": "mixed",
+     "rows": 90000,
+     "counts": [
+      85,
+      0,
+      21
+     ],
+     "measured": 15.3,
+     "predicted": 8.357287235530451,
+     "ratio": 0.5462279238908792,
+     "pass": false
+    },
+    {
+     "family": "mixed",
+     "rows": 90000,
+     "counts": [
+      285,
+      0,
+      70
+     ],
+     "measured": 50.75,
+     "predicted": 26.944068450112585,
+     "ratio": 0.5309176049283268,
+     "pass": false
+    },
+    {
+     "family": "q0.5",
+     "rows": 60000,
+     "counts": [
+      107,
+      0,
+      106
+     ],
+     "measured": 27.37,
+     "predicted": 17.965278685590587,
+     "ratio": 0.6563857758710481,
+     "pass": false
+    },
+    {
+     "family": "continuous",
+     "rows": 60000,
+     "counts": [
+      0,
+      0,
+      213
+     ],
+     "measured": 43.9,
+     "predicted": 25.95601696963797,
+     "ratio": 0.5912532339325278,
+     "pass": false
+    },
+    {
+     "family": "binary",
+     "rows": 3000,
+     "counts": [
+      44,
+      0,
+      0
+     ],
+     "measured": 0.27,
+     "predicted": 0.37467991073014273,
+     "ratio": 1.3877033730746027,
+     "pass": true
+    },
+    {
+     "family": "coded",
+     "rows": 2000,
+     "counts": [
+      0,
+      106,
+      0
+     ],
+     "measured": 0.38,
+     "predicted": 0.5888735059398116,
+     "ratio": 1.549667120894241,
+     "pass": false
+    }
+   ],
+   "engine": [
+    {
+     "family": "ate_outcome",
+     "rows": 4500,
+     "counts": [
+      1,
+      0,
+      60
+     ],
+     "measured": 2.65,
+     "predicted": 3.6043876146749985,
+     "ratio": 1.3601462696886788,
+     "pass": true
+    }
+   ],
+   "priced": false
+  },
+  "lasso|classification": {
+   "form": "A",
+   "cells_selection": 88,
+   "scores": {
+    "A": 0.8403153493944842,
+    "E": 0.9294062579000515,
+    "L": 0.9289549081973086
+   },
+   "loco_unconverged": {
+    "A": 0,
+    "E": 0,
+    "L": 0
+   },
+   "starts": {
+    "A": {
+     "starts": 11,
+     "converged": 11
+    },
+    "E": {
+     "starts": 11,
+     "converged": 11
+    },
+    "L": {
+     "starts": 11,
+     "converged": 11
+    }
+   },
+   "fit_selection": {
+    "A": [
+     -9.703664919976399,
+     1.0357555669461114,
+     1.4999999999999998,
+     -8.367114471346856,
+     -8.747131779720288,
+     -8.790413869943112,
+     0.22848349919983682,
+     0.2752924627206602,
+     0.26341995670392926
+    ],
+    "E": [
+     -7.55082204450906,
+     0.47034215103655147,
+     1.0123414107152575,
+     4.960537811971106e-20,
+     -0.4283664056264358,
+     -0.6811937357014857,
+     0.054118692471665786,
+     0.06823489670210617
+    ],
+    "L": [
+     -7.567699275638325,
+     0.47353256594444326,
+     1.0120637402256292,
+     6.562642116891052e-19,
+     -0.4145782960470947,
+     -0.6369676474145393,
+     0.05182902576686619,
+     0.06052694530116173
+    ]
+   },
+   "params": [
+    -9.236003814460915,
+    0.9636256226584048,
+    1.4999999999999998,
+    -7.6463567313287175,
+    -8.95447253008035,
+    -8.74269893436715,
+    0.2056265355155133,
+    0.3049394687801746,
+    0.2667743464410766
+   ],
+   "p1": 0.0,
+   "prevalence": {
+    "without_p1": 0.9430659147747469,
+    "with_p1": 0.8696871645230138,
+    "p1": -0.357007241137292
+   },
+   "cells_final": 106,
+   "factors": {
+    "composition_2": {
+     "cpu": 0.935152092417662,
+     "wall": 0.9410904268564249,
+     "pass": true
+    },
+    "cpu_2": [
+     [
+      1000,
+      1.0847
+     ],
+     [
+      5000,
+      0.9918
+     ],
+     [
+      30000,
+      1.2136
+     ]
+    ],
+    "wall_2": [
+     [
+      1000,
+      0.7178
+     ],
+     [
+      5000,
+      0.6091
+     ],
+     [
+      30000,
+      0.6916
+     ]
+    ],
+    "composition_4": {
+     "cpu": 1.0118045078407167,
+     "wall": 1.0221686235707528,
+     "pass": true
+    },
+    "cpu_4": [
+     [
+      1000,
+      1.1017
+     ],
+     [
+      5000,
+      0.9478
+     ],
+     [
+      30000,
+      1.2869
+     ]
+    ],
+    "wall_4": [
+     [
+      1000,
+      0.5263
+     ],
+     [
+      5000,
+      0.4003
+     ],
+     [
+      30000,
+      0.4807
+     ]
+    ]
+   },
+   "holdout": [
+    {
+     "family": "mixed",
+     "rows": 90000,
+     "counts": [
+      85,
+      0,
+      21
+     ],
+     "measured": 31.09,
+     "predicted": 10.882044295065722,
+     "ratio": 0.3500175070783442,
+     "pass": false
+    },
+    {
+     "family": "mixed",
+     "rows": 90000,
+     "counts": [
+      285,
+      0,
+      70
+     ],
+     "measured": 78.0,
+     "predicted": 36.99449307370905,
+     "ratio": 0.47428837273985963,
+     "pass": false
+    },
+    {
+     "family": "q0.5",
+     "rows": 60000,
+     "counts": [
+      107,
+      0,
+      106
+     ],
+     "measured": 35.5,
+     "predicted": 15.734056521770848,
+     "ratio": 0.4432128597681929,
+     "pass": false
+    },
+    {
+     "family": "continuous",
+     "rows": 60000,
+     "counts": [
+      0,
+      0,
+      213
+     ],
+     "measured": 30.0,
+     "predicted": 13.259357919558807,
+     "ratio": 0.44197859731862693,
+     "pass": false
+    },
+    {
+     "family": "binary",
+     "rows": 3000,
+     "counts": [
+      44,
+      0,
+      0
+     ],
+     "measured": 0.36,
+     "predicted": 0.9419538492033352,
+     "ratio": 2.6165384700092646,
+     "pass": false
+    },
+    {
+     "family": "coded",
+     "rows": 2000,
+     "counts": [
+      0,
+      106,
+      0
+     ],
+     "measured": 0.59,
+     "predicted": 1.5790295345667629,
+     "ratio": 2.676321245028412,
+     "pass": false
+    }
+   ],
+   "engine": [
+    {
+     "family": "ipsi_outcome_last",
+     "rows": 8508,
+     "counts": [
+      7,
+      1,
+      45
+     ],
+     "measured": 1.34,
+     "predicted": 1.3525802399736058,
+     "ratio": 1.009388238786273,
+     "pass": true
+    },
+    {
+     "family": "ipsi_treatment_first",
+     "rows": 9000,
+     "counts": [
+      4,
+      1,
+      25
+     ],
+     "measured": 0.81,
+     "predicted": 0.9573394901794815,
+     "ratio": 1.1819006051598537,
+     "pass": true
+    },
+    {
+     "family": "ipsi_treatment_last",
+     "rows": 8690,
+     "counts": [
+      6,
+      1,
+      45
+     ],
+     "measured": 1.19,
+     "predicted": 1.3395167143359632,
+     "ratio": 1.1256442977613137,
+     "pass": true
+    },
+    {
+     "family": "rare_survival_censoring",
+     "rows": 7168,
+     "counts": [
+      4,
+      1,
+      11
+     ],
+     "measured": 0.31,
+     "predicted": 0.636022407947512,
+     "ratio": 2.051685186927458,
+     "pass": false
+    },
+    {
+     "family": "rare_survival_hazard",
+     "rows": 3288,
+     "counts": [
+      3,
+      1,
+      11
+     ],
+     "measured": 0.26,
+     "predicted": 0.33294958568108396,
+     "ratio": 1.2805753295426305,
+     "pass": true
+    }
+   ],
+   "priced": false
+  },
+  "lasso|regression": {
+   "form": "A",
+   "cells_selection": 88,
+   "scores": {
+    "A": 0.5542547415791694,
+    "E": 0.5871162585394203,
+    "L": 0.6028867925682847
+   },
+   "loco_unconverged": {
+    "A": 0,
+    "E": 0,
+    "L": 0
+   },
+   "starts": {
+    "A": {
+     "starts": 11,
+     "converged": 11
+    },
+    "E": {
+     "starts": 11,
+     "converged": 11
+    },
+    "L": {
+     "starts": 11,
+     "converged": 11
+    }
+   },
+   "fit_selection": {
+    "A": [
+     -4.7536155375651195,
+     0.21637677202156594,
+     1.4999999999999998,
+     -13.663242401907205,
+     -13.87764659906136,
+     -13.950574929415307,
+     0.4545490993110408,
+     0.47708774422039335,
+     0.47303030137982566
+    ],
+    "E": [
+     -4.418881724986272,
+     1.5482788399868144e-14,
+     0.039477053520152766,
+     0.061061758043914456,
+     -1.9283436774954674,
+     -1.9996128630314656,
+     0.22453187013338377,
+     0.22878707317019387
+    ],
+    "L": [
+     -5.593986824129287,
+     0.14152463743051638,
+     0.19137538607595891,
+     0.04288574791611009,
+     -0.2291772682192033,
+     0.028639811820914025,
+     0.02615084917626892,
+     -0.008042411251675458
+    ]
+   },
+   "params": [
+    -4.7536155375651195,
+    0.21637677202156594,
+    1.4999999999999998,
+    -13.663242401907205,
+    -13.87764659906136,
+    -13.950574929415307,
+    0.4545490993110408,
+    0.47708774422039335,
+    0.47303030137982566
+   ],
+   "p1": 0.0,
+   "prevalence": null,
+   "cells_final": 88,
+   "factors": {
+    "composition_2": {
+     "cpu": 1.2083333333333335,
+     "wall": 1.2211838006230529,
+     "pass": true
+    },
+    "cpu_2": [
+     [
+      1000,
+      3.1538
+     ],
+     [
+      5000,
+      2.6667
+     ],
+     [
+      30000,
+      1.5743
+     ]
+    ],
+    "wall_2": [
+     [
+      1000,
+      1.5538
+     ],
+     [
+      5000,
+      1.019
+     ],
+     [
+      30000,
+      0.4832
+     ]
+    ],
+    "composition_4": {
+     "cpu": 1.4017412935323383,
+     "wall": 1.3698501872659177,
+     "pass": false
+    },
+    "cpu_4": [
+     [
+      1000,
+      5.0
+     ],
+     [
+      5000,
+      6.381
+     ],
+     [
+      30000,
+      3.2871
+     ]
+    ],
+    "wall_4": [
+     [
+      1000,
+      1.4462
+     ],
+     [
+      5000,
+      1.6952
+     ],
+     [
+      30000,
+      0.8366
+     ]
+    ]
+   },
+   "holdout": [
+    {
+     "family": "mixed",
+     "rows": 90000,
+     "counts": [
+      85,
+      0,
+      21
+     ],
+     "measured": 1.18,
+     "predicted": 0.32543733644332623,
+     "ratio": 0.2757943529180731,
+     "pass": false
+    },
+    {
+     "family": "mixed",
+     "rows": 90000,
+     "counts": [
+      285,
+      0,
+      70
+     ],
+     "measured": 3.7,
+     "predicted": 1.4728309328555271,
+     "ratio": 0.3980624142852776,
+     "pass": false
+    },
+    {
+     "family": "q0.5",
+     "rows": 60000,
+     "counts": [
+      107,
+      0,
+      106
+     ],
+     "measured": 1.52,
+     "predicted": 0.6094146162952269,
+     "ratio": 0.4009306686152808,
+     "pass": false
+    },
+    {
+     "family": "continuous",
+     "rows": 60000,
+     "counts": [
+      0,
+      0,
+      213
+     ],
+     "measured": 1.83,
+     "predicted": 0.5876487376508295,
+     "ratio": 0.3211195287709451,
+     "pass": false
+    },
+    {
+     "family": "binary",
+     "rows": 3000,
+     "counts": [
+      44,
+      0,
+      0
+     ],
+     "measured": 0.05,
+     "predicted": 0.061678453653390336,
+     "ratio": 1.2335690730678066,
+     "pass": true
+    },
+    {
+     "family": "coded",
+     "rows": 2000,
+     "counts": [
+      0,
+      106,
+      0
+     ],
+     "measured": 0.05,
+     "predicted": 0.08318242300328021,
+     "ratio": 1.6636484600656043,
+     "pass": false
+    }
+   ],
+   "engine": [
+    {
+     "family": "ate_outcome",
+     "rows": 4500,
+     "counts": [
+      1,
+      0,
+      60
+     ],
+     "measured": 0.06,
+     "predicted": 0.0755168862793806,
+     "ratio": 1.25861477132301,
+     "pass": true
+    }
+   ],
+   "priced": false
+  },
+  "random_forest|classification": {
+   "form": "A",
+   "cells_selection": 88,
+   "scores": {
+    "A": 0.14668710813436836,
+    "E": 0.3154429936961969,
+    "L": 0.26743339644661895
+   },
+   "loco_unconverged": {
+    "A": 0,
+    "E": 0,
+    "L": 0
+   },
+   "starts": {
+    "A": {
+     "starts": 11,
+     "converged": 11
+    },
+    "E": {
+     "starts": 11,
+     "converged": 10
+    },
+    "L": {
+     "starts": 11,
+     "converged": 11
+    }
+   },
+   "fit_selection": {
+    "A": [
+     -2.5810931789108196,
+     0.25983599962787857,
+     0.5592562919981117,
+     -14.770621253418387,
+     -12.068746776640245,
+     -12.029349239826097,
+     1.391058788371247,
+     1.2091278916299404,
+     1.3251765967828562
+    ],
+    "E": [
+     -5.48078848738871,
+     0.5182599071929815,
+     4.406946999428869e-21,
+     0.04395856288626444,
+     -0.9545076035856858,
+     -2.619786573641568,
+     0.29592035966267294,
+     0.6708415285767511
+    ],
+    "L": [
+     -6.29119969767957,
+     0.6284071605468762,
+     3.747089299799806e-30,
+     0.04264481755350778,
+     0.08571008843169921,
+     -1.170798963348748,
+     0.052068561658634396,
+     0.30655582190218267
+    ]
+   },
+   "params": [
+    -2.824458602647576,
+    0.28622110024795394,
+    0.5745521400781026,
+    -14.850841903020706,
+    -11.942134528672431,
+    -12.15641200387335,
+    1.3910032676496853,
+    1.1884334977845172,
+    1.329553730427964
+   ],
+   "p1": 0.0,
+   "prevalence": {
+    "without_p1": 0.15215530153907983,
+    "with_p1": 0.14278071659960515,
+    "p1": 0.04678173663420857
+   },
+   "cells_final": 106,
+   "factors": {
+    "composition_2": {
+     "cpu": 0.959327197303604,
+     "wall": 0.9051195733487778,
+     "pass": true
+    },
+    "cpu_2": [
+     [
+      1000,
+      1.5556
+     ],
+     [
+      5000,
+      1.0384
+     ],
+     [
+      30000,
+      0.9625
+     ]
+    ],
+    "wall_2": [
+     [
+      1000,
+      1.1244
+     ],
+     [
+      5000,
+      0.5578
+     ],
+     [
+      30000,
+      0.4855
+     ]
+    ],
+    "composition_4": {
+     "cpu": 0.8751778093883359,
+     "wall": 0.6816832208122726,
+     "pass": false
+    },
+    "cpu_4": [
+     [
+      1000,
+      2.1222
+     ],
+     [
+      5000,
+      1.1355
+     ],
+     [
+      30000,
+      0.9756
+     ]
+    ],
+    "wall_4": [
+     [
+      1000,
+      1.49
+     ],
+     [
+      5000,
+      0.3808
+     ],
+     [
+      30000,
+      0.2519
+     ]
+    ]
+   },
+   "holdout": [
+    {
+     "family": "mixed",
+     "rows": 90000,
+     "counts": [
+      85,
+      0,
+      21
+     ],
+     "measured": 60.24,
+     "predicted": 92.49210314943888,
+     "ratio": 1.5353934785763426,
+     "pass": false
+    },
+    {
+     "family": "mixed",
+     "rows": 90000,
+     "counts": [
+      285,
+      0,
+      70
+     ],
+     "measured": 131.92,
+     "predicted": 183.1913988671341,
+     "ratio": 1.3886552370158742,
+     "pass": true
+    },
+    {
+     "family": "q0.5",
+     "rows": 60000,
+     "counts": [
+      107,
+      0,
+      106
+     ],
+     "measured": 102.99,
+     "predicted": 146.83209447585293,
+     "ratio": 1.4256927320696469,
+     "pass": true
+    },
+    {
+     "family": "continuous",
+     "rows": 60000,
+     "counts": [
+      0,
+      0,
+      213
+     ],
+     "measured": 205.1,
+     "predicted": 259.08773321932296,
+     "ratio": 1.263226393073247,
+     "pass": true
+    },
+    {
+     "family": "binary",
+     "rows": 3000,
+     "counts": [
+      44,
+      0,
+      0
+     ],
+     "measured": 0.5,
+     "predicted": 0.8013556451835046,
+     "ratio": 1.602711290367009,
+     "pass": false
+    },
+    {
+     "family": "coded",
+     "rows": 2000,
+     "counts": [
+      0,
+      106,
+      0
+     ],
+     "measured": 0.92,
+     "predicted": 1.3174784758141307,
+     "ratio": 1.4320418215370985,
+     "pass": true
+    }
+   ],
+   "engine": [
+    {
+     "family": "ipsi_outcome_last",
+     "rows": 8508,
+     "counts": [
+      7,
+      1,
+      45
+     ],
+     "measured": 7.77,
+     "predicted": 8.31114419666881,
+     "ratio": 1.0696453277566036,
+     "pass": true
+    },
+    {
+     "family": "ipsi_treatment_first",
+     "rows": 9000,
+     "counts": [
+      4,
+      1,
+      25
+     ],
+     "measured": 6.47,
+     "predicted": 6.576272142037166,
+     "ratio": 1.0164253697120813,
+     "pass": true
+    },
+    {
+     "family": "ipsi_treatment_last",
+     "rows": 8690,
+     "counts": [
+      6,
+      1,
+      45
+     ],
+     "measured": 8.13,
+     "predicted": 8.573601184802227,
+     "ratio": 1.0545634913655875,
+     "pass": true
+    },
+    {
+     "family": "rare_survival_censoring",
+     "rows": 7168,
+     "counts": [
+      4,
+      1,
+      11
+     ],
+     "measured": 3.21,
+     "predicted": 3.304849531173397,
+     "ratio": 1.0295481405524602,
+     "pass": true
+    },
+    {
+     "family": "rare_survival_hazard",
+     "rows": 3288,
+     "counts": [
+      3,
+      1,
+      11
+     ],
+     "measured": 0.98,
+     "predicted": 1.5258764698014518,
+     "ratio": 1.5570168059198488,
+     "pass": false
+    }
+   ],
+   "priced": false
+  },
+  "random_forest|regression": {
+   "form": "A",
+   "cells_selection": 88,
+   "scores": {
+    "A": 0.10586110237939629,
+    "E": 0.15353740206076327,
+    "L": 0.19970862878589926
+   },
+   "loco_unconverged": {
+    "A": 0,
+    "E": 0,
+    "L": 0
+   },
+   "starts": {
+    "A": {
+     "starts": 11,
+     "converged": 11
+    },
+    "E": {
+     "starts": 11,
+     "converged": 11
+    },
+    "L": {
+     "starts": 11,
+     "converged": 11
+    }
+   },
+   "fit_selection": {
+    "A": [
+     -3.147153056741241,
+     0.23327084178593346,
+     0.9839434278840293,
+     -12.80511982826346,
+     -11.651709053208943,
+     -11.859099433841322,
+     1.1717142714540723,
+     1.1738935973309925,
+     1.2957660749094682
+    ],
+    "E": [
+     -8.206229671398123,
+     0.6939569006669222,
+     0.2842558333284492,
+     0.07348168013539703,
+     1.1064225314739538,
+     1.0224951813380492,
+     0.00606112535758147,
+     0.11417637981749441
+    ],
+    "L": [
+     -8.34930546307041,
+     0.7274278411150396,
+     0.2584193116808019,
+     0.07774515083556839,
+     0.5364320238215539,
+     0.07875812349360872,
+     0.04004980983986274,
+     0.20263314517183806
+    ]
+   },
+   "params": [
+    -3.147153056741241,
+    0.23327084178593346,
+    0.9839434278840293,
+    -12.80511982826346,
+    -11.651709053208943,
+    -11.859099433841322,
+    1.1717142714540723,
+    1.1738935973309925,
+    1.2957660749094682
+   ],
+   "p1": 0.0,
+   "prevalence": null,
+   "cells_final": 88,
+   "factors": {
+    "composition_2": {
+     "cpu": 0.986612852746395,
+     "wall": 0.9802991275479472,
+     "pass": true
+    },
+    "cpu_2": [
+     [
+      1000,
+      1.1378
+     ],
+     [
+      5000,
+      1.0324
+     ],
+     [
+      30000,
+      0.9473
+     ]
+    ],
+    "wall_2": [
+     [
+      1000,
+      0.6018
+     ],
+     [
+      5000,
+      0.5208
+     ],
+     [
+      30000,
+      0.4755
+     ]
+    ],
+    "composition_4": {
+     "cpu": 1.0280919122854322,
+     "wall": 1.0124452840293092,
+     "pass": true
+    },
+    "cpu_4": [
+     [
+      1000,
+      1.1131
+     ],
+     [
+      5000,
+      0.9957
+     ],
+     [
+      30000,
+      0.961
+     ]
+    ],
+    "wall_4": [
+     [
+      1000,
+      0.3491
+     ],
+     [
+      5000,
+      0.2562
+     ],
+     [
+      30000,
+      0.2428
+     ]
+    ]
+   },
+   "holdout": [
+    {
+     "family": "mixed",
+     "rows": 90000,
+     "counts": [
+      85,
+      0,
+      21
+     ],
+     "measured": 384.64,
+     "predicted": 501.02213408946693,
+     "ratio": 1.3025741838848455,
+     "pass": true
+    },
+    {
+     "family": "mixed",
+     "rows": 90000,
+     "counts": [
+      285,
+      0,
+      70
+     ],
+     "measured": 1359.3,
+     "predicted": 1639.2377747416801,
+     "ratio": 1.2059425989418673,
+     "pass": true
+    },
+    {
+     "family": "q0.5",
+     "rows": 60000,
+     "counts": [
+      107,
+      0,
+      106
+     ],
+     "measured": 1045.91,
+     "predicted": 1176.490966785386,
+     "ratio": 1.1248491426464857,
+     "pass": true
+    },
+    {
+     "family": "continuous",
+     "rows": 60000,
+     "counts": [
+      0,
+      0,
+      213
+     ],
+     "measured": 1734.67,
+     "predicted": 2148.4822511102234,
+     "ratio": 1.2385538754404142,
+     "pass": true
+    },
+    {
+     "family": "binary",
+     "rows": 3000,
+     "counts": [
+      44,
+      0,
+      0
+     ],
+     "measured": 1.45,
+     "predicted": 1.6273383236812995,
+     "ratio": 1.1223022921939996,
+     "pass": true
+    },
+    {
+     "family": "coded",
+     "rows": 2000,
+     "counts": [
+      0,
+      106,
+      0
+     ],
+     "measured": 5.66,
+     "predicted": 6.673609338780983,
+     "ratio": 1.17908292204611,
+     "pass": true
+    }
+   ],
+   "engine": [
+    {
+     "family": "ate_outcome",
+     "rows": 4500,
+     "counts": [
+      1,
+      0,
+      60
+     ],
+     "measured": 19.59,
+     "predicted": 21.87532447832609,
+     "ratio": 1.1166577069079167,
+     "pass": true
+    }
+   ],
+   "priced": true
+  }
+ },
+ "log": [
+  "('hist_gradient_boosting', 'classification') A: 11/11 starts converged; in-sample RMSE 0.222; LOCO RMSE 0.251 (0 refits unconverged); cond 1.85e+02; at bound []",
+  "('hist_gradient_boosting', 'classification') E: 9/11 starts converged; in-sample RMSE 0.291; LOCO RMSE 0.322 (0 refits unconverged); cond 3.20e+02; at bound ['ab']",
+  "('hist_gradient_boosting', 'classification') L: 11/11 starts converged; in-sample RMSE 0.283; LOCO RMSE 0.315 (0 refits unconverged); cond 1.09e+03; at bound []",
+  "('hist_gradient_boosting', 'classification'): chosen A on 88 cells",
+  "('hist_gradient_boosting', 'classification'): prevalence LOCO RMSE without p1 0.238, with p1 0.239 (p1 0.012); p1 does not enter",
+  "('hist_gradient_boosting', 'classification') cpu k=2: 27 cells, RMSE 0.128, converged True",
+  "('hist_gradient_boosting', 'classification') wall k=2: 27 cells, RMSE 0.136, converged True",
+  "('hist_gradient_boosting', 'classification') cpu k=4: 27 cells, RMSE 0.105, converged True",
+  "('hist_gradient_boosting', 'classification') wall k=4: 27 cells, RMSE 0.101, converged True",
+  "('hist_gradient_boosting', 'regression') A: 11/11 starts converged; in-sample RMSE 0.172; LOCO RMSE 0.195 (0 refits unconverged); cond 2.17e+02; at bound []",
+  "('hist_gradient_boosting', 'regression') E: 10/11 starts converged; in-sample RMSE 0.245; LOCO RMSE 0.277 (0 refits unconverged); cond 1.41e+03; at bound []",
+  "('hist_gradient_boosting', 'regression') L: 11/11 starts converged; in-sample RMSE 0.280; LOCO RMSE 0.311 (0 refits unconverged); cond 1.09e+03; at bound []",
+  "('hist_gradient_boosting', 'regression'): chosen A on 88 cells",
+  "('hist_gradient_boosting', 'regression') cpu k=2: 27 cells, RMSE 0.113, converged True",
+  "('hist_gradient_boosting', 'regression') wall k=2: 27 cells, RMSE 0.101, converged True",
+  "('hist_gradient_boosting', 'regression') cpu k=4: 27 cells, RMSE 0.079, converged True",
+  "('hist_gradient_boosting', 'regression') wall k=4: 27 cells, RMSE 0.068, converged True",
+  "('lasso', 'classification') A: 11/11 starts converged; in-sample RMSE 0.733; LOCO RMSE 0.840 (0 refits unconverged); cond 8.80e+01; at bound ['beta']",
+  "('lasso', 'classification') E: 11/11 starts converged; in-sample RMSE 0.846; LOCO RMSE 0.929 (0 refits unconverged); cond 2.27e+02; at bound ['ab']",
+  "('lasso', 'classification') L: 11/11 starts converged; in-sample RMSE 0.846; LOCO RMSE 0.929 (0 refits unconverged); cond 2.31e+02; at bound ['ab']",
+  "('lasso', 'classification'): chosen A on 88 cells",
+  "('lasso', 'classification'): prevalence LOCO RMSE without p1 0.943, with p1 0.870 (p1 -0.357); p1 does not enter",
+  "('lasso', 'classification') k=2: composition check continuous/mixed at 5k: CPU 0.935, wall 0.941 -> PASS",
+  "('lasso', 'classification') k=4: composition check continuous/mixed at 5k: CPU 1.012, wall 1.022 -> PASS",
+  "('lasso', 'regression') A: 11/11 starts converged; in-sample RMSE 0.416; LOCO RMSE 0.554 (0 refits unconverged); cond 1.25e+02; at bound ['beta']",
+  "('lasso', 'regression') E: 11/11 starts converged; in-sample RMSE 0.525; LOCO RMSE 0.587 (0 refits unconverged); cond 1.44e+03; at bound ['a']",
+  "('lasso', 'regression') L: 11/11 starts converged; in-sample RMSE 0.528; LOCO RMSE 0.603 (0 refits unconverged); cond 1.09e+03; at bound []",
+  "('lasso', 'regression'): chosen A on 88 cells",
+  "('lasso', 'regression') k=2: composition check continuous/mixed at 5k: CPU 1.208, wall 1.221 -> PASS",
+  "('lasso', 'regression') k=4: composition check continuous/mixed at 5k: CPU 1.402, wall 1.370 -> FAIL",
+  "('random_forest', 'classification') A: 11/11 starts converged; in-sample RMSE 0.133; LOCO RMSE 0.147 (0 refits unconverged); cond 3.63e+02; at bound []",
+  "('random_forest', 'classification') E: 10/11 starts converged; in-sample RMSE 0.292; LOCO RMSE 0.315 (0 refits unconverged); cond 3.51e+03; at bound ['b']",
+  "('random_forest', 'classification') L: 11/11 starts converged; in-sample RMSE 0.244; LOCO RMSE 0.267 (0 refits unconverged); cond 9.11e+02; at bound ['b']",
+  "('random_forest', 'classification'): chosen A on 88 cells",
+  "('random_forest', 'classification'): prevalence LOCO RMSE without p1 0.152, with p1 0.143 (p1 0.047); p1 does not enter",
+  "('random_forest', 'classification') k=2: composition check continuous/mixed at 5k: CPU 0.959, wall 0.905 -> PASS",
+  "('random_forest', 'classification') k=4: composition check continuous/mixed at 5k: CPU 0.875, wall 0.682 -> FAIL",
+  "('random_forest', 'regression') A: 11/11 starts converged; in-sample RMSE 0.095; LOCO RMSE 0.106 (0 refits unconverged); cond 4.23e+02; at bound []",
+  "('random_forest', 'regression') E: 11/11 starts converged; in-sample RMSE 0.137; LOCO RMSE 0.154 (0 refits unconverged); cond 1.39e+03; at bound []",
+  "('random_forest', 'regression') L: 11/11 starts converged; in-sample RMSE 0.177; LOCO RMSE 0.200 (0 refits unconverged); cond 1.09e+03; at bound []",
+  "('random_forest', 'regression'): chosen A on 88 cells",
+  "('random_forest', 'regression') k=2: composition check continuous/mixed at 5k: CPU 0.987, wall 0.980 -> PASS",
+  "('random_forest', 'regression') k=4: composition check continuous/mixed at 5k: CPU 1.028, wall 1.012 -> PASS",
+  "holdout hist_gradient_boosting|classification mixed 90000x106: measured 15.15s predicted 8.62s ratio 0.569 FAIL",
+  "holdout random_forest|classification mixed 90000x106: measured 60.24s predicted 92.49s ratio 1.535 FAIL",
+  "holdout lasso|classification mixed 90000x106: measured 31.09s predicted 10.88s ratio 0.350 FAIL",
+  "holdout hist_gradient_boosting|classification mixed 90000x355: measured 52.08s predicted 28.06s ratio 0.539 FAIL",
+  "holdout random_forest|classification mixed 90000x355: measured 131.92s predicted 183.19s ratio 1.389 PASS",
+  "holdout lasso|classification mixed 90000x355: measured 78.00s predicted 36.99s ratio 0.474 FAIL",
+  "holdout hist_gradient_boosting|classification q0.5 60000x213: measured 29.23s predicted 18.15s ratio 0.621 FAIL",
+  "holdout random_forest|classification q0.5 60000x213: measured 102.99s predicted 146.83s ratio 1.426 PASS",
+  "holdout lasso|classification q0.5 60000x213: measured 35.50s predicted 15.73s ratio 0.443 FAIL",
+  "holdout hist_gradient_boosting|classification continuous 60000x213: measured 42.35s predicted 25.51s ratio 0.602 FAIL",
+  "holdout random_forest|classification continuous 60000x213: measured 205.10s predicted 259.09s ratio 1.263 PASS",
+  "holdout lasso|classification continuous 60000x213: measured 30.00s predicted 13.26s ratio 0.442 FAIL",
+  "holdout hist_gradient_boosting|classification binary 3000x44: measured 0.23s predicted 0.45s ratio 1.939 FAIL",
+  "holdout random_forest|classification binary 3000x44: measured 0.50s predicted 0.80s ratio 1.603 FAIL",
+  "holdout lasso|classification binary 3000x44: measured 0.36s predicted 0.94s ratio 2.617 FAIL",
+  "holdout hist_gradient_boosting|classification coded 2000x106: measured 0.43s predicted 0.71s ratio 1.641 FAIL",
+  "holdout random_forest|classification coded 2000x106: measured 0.92s predicted 1.32s ratio 1.432 PASS",
+  "holdout lasso|classification coded 2000x106: measured 0.59s predicted 1.58s ratio 2.676 FAIL",
+  "holdout hist_gradient_boosting|regression mixed 90000x106: measured 15.30s predicted 8.36s ratio 0.546 FAIL",
+  "holdout random_forest|regression mixed 90000x106: measured 384.64s predicted 501.02s ratio 1.303 PASS",
+  "holdout lasso|regression mixed 90000x106: measured 1.18s predicted 0.33s ratio 0.276 FAIL",
+  "holdout hist_gradient_boosting|regression mixed 90000x355: measured 50.75s predicted 26.94s ratio 0.531 FAIL",
+  "holdout random_forest|regression mixed 90000x355: measured 1359.30s predicted 1639.24s ratio 1.206 PASS",
+  "holdout lasso|regression mixed 90000x355: measured 3.70s predicted 1.47s ratio 0.398 FAIL",
+  "holdout hist_gradient_boosting|regression q0.5 60000x213: measured 27.37s predicted 17.97s ratio 0.656 FAIL",
+  "holdout random_forest|regression q0.5 60000x213: measured 1045.91s predicted 1176.49s ratio 1.125 PASS",
+  "holdout lasso|regression q0.5 60000x213: measured 1.52s predicted 0.61s ratio 0.401 FAIL",
+  "holdout hist_gradient_boosting|regression continuous 60000x213: measured 43.90s predicted 25.96s ratio 0.591 FAIL",
+  "holdout random_forest|regression continuous 60000x213: measured 1734.67s predicted 2148.48s ratio 1.239 PASS",
+  "holdout lasso|regression continuous 60000x213: measured 1.83s predicted 0.59s ratio 0.321 FAIL",
+  "holdout hist_gradient_boosting|regression binary 3000x44: measured 0.27s predicted 0.37s ratio 1.388 PASS",
+  "holdout random_forest|regression binary 3000x44: measured 1.45s predicted 1.63s ratio 1.122 PASS",
+  "holdout lasso|regression binary 3000x44: measured 0.05s predicted 0.06s ratio 1.234 PASS",
+  "holdout hist_gradient_boosting|regression coded 2000x106: measured 0.38s predicted 0.59s ratio 1.550 FAIL",
+  "holdout random_forest|regression coded 2000x106: measured 5.66s predicted 6.67s ratio 1.179 PASS",
+  "holdout lasso|regression coded 2000x106: measured 0.05s predicted 0.08s ratio 1.664 FAIL",
+  "engine hist_gradient_boosting|regression ate_outcome 4500x61: measured 2.65s predicted 3.60s ratio 1.360 PASS",
+  "engine random_forest|regression ate_outcome 4500x61: measured 19.59s predicted 21.88s ratio 1.117 PASS",
+  "engine lasso|regression ate_outcome 4500x61: measured 0.06s predicted 0.08s ratio 1.259 PASS",
+  "engine hist_gradient_boosting|classification ipsi_outcome_last 8508x53: measured 2.46s predicted 3.54s ratio 1.439 PASS",
+  "engine random_forest|classification ipsi_outcome_last 8508x53: measured 7.77s predicted 8.31s ratio 1.070 PASS",
+  "engine lasso|classification ipsi_outcome_last 8508x53: measured 1.34s predicted 1.35s ratio 1.009 PASS",
+  "engine hist_gradient_boosting|classification ipsi_treatment_first 9000x30: measured 1.33s predicted 2.10s ratio 1.575 FAIL",
+  "engine random_forest|classification ipsi_treatment_first 9000x30: measured 6.47s predicted 6.58s ratio 1.016 PASS",
+  "engine lasso|classification ipsi_treatment_first 9000x30: measured 0.81s predicted 0.96s ratio 1.182 PASS",
+  "engine hist_gradient_boosting|classification ipsi_treatment_last 8690x52: measured 2.61s predicted 3.55s ratio 1.359 PASS",
+  "engine random_forest|classification ipsi_treatment_last 8690x52: measured 8.13s predicted 8.57s ratio 1.055 PASS",
+  "engine lasso|classification ipsi_treatment_last 8690x52: measured 1.19s predicted 1.34s ratio 1.126 PASS",
+  "engine hist_gradient_boosting|classification rare_survival_censoring 7168x16: measured 0.65s predicted 1.02s ratio 1.563 FAIL",
+  "engine random_forest|classification rare_survival_censoring 7168x16: measured 3.21s predicted 3.30s ratio 1.030 PASS",
+  "engine lasso|classification rare_survival_censoring 7168x16: measured 0.31s predicted 0.64s ratio 2.052 FAIL",
+  "engine hist_gradient_boosting|classification rare_survival_hazard 3288x15: measured 0.53s predicted 0.80s ratio 1.517 FAIL",
+  "engine random_forest|classification rare_survival_hazard 3288x15: measured 0.98s predicted 1.53s ratio 1.557 FAIL",
+  "engine lasso|classification rare_survival_hazard 3288x15: measured 0.26s predicted 0.33s ratio 1.281 PASS",
+  "hist_gradient_boosting|classification: SHIPS UNPRICED",
+  "hist_gradient_boosting|regression: SHIPS UNPRICED",
+  "lasso|classification: SHIPS UNPRICED",
+  "lasso|regression: SHIPS UNPRICED",
+  "random_forest|classification: SHIPS UNPRICED",
+  "random_forest|regression: priced"
+ ],
+ "costs": {
+  "hist_gradient_boosting|classification": "MemberCost({1: Additive(f0=-4.631721, f1=0.352867, beta=1.014742, g0=(-10.466977, -9.280937, -4.931984), g1=(0.669524, 0.522932, 0.246511)), 2: Additive(f0=-2.205485, f1=0.118346, beta=1.049584, g0=(-12.804669, -11.095297, -4.482303), g1=(0.874373, 0.687095, 0.24037)), 4: Additive(f0=-1.33882, f1=0.109684, beta=1.07688, g0=(-12.455497, -9.339749, -2.985348), g1=(0.83671, 0.495381, 0.124792))}, wall={2: Additive(f0=-1.749609, f1=0.0, beta=1.043353, g0=(-14.255085, -12.951604, -4.429173), g1=(0.953798, 0.810931, 0.213494)), 4: Additive(f0=-2.77227, f1=0.118915, beta=1.056147, g0=(-12.176268, -9.723089, -2.928726), g1=(0.681676, 0.410068, 0.0927))})",
+  "hist_gradient_boosting|regression": "MemberCost({1: Additive(f0=-3.471659, f1=0.154748, beta=0.981854, g0=(-10.541945, -9.689212, -5.233299), g1=(0.687898, 0.577994, 0.29259)), 2: Additive(f0=-2.26956, f1=0.120986, beta=1.03343, g0=(-12.151359, -11.112495, -4.455355), g1=(0.824191, 0.697642, 0.241911)), 4: Additive(f0=-1.32745, f1=0.106439, beta=1.063423, g0=(-10.916673, -10.364575, -2.958889), g1=(0.693353, 0.616805, 0.137735))}, wall={2: Additive(f0=-2.819582, f1=0.109276, beta=1.022555, g0=(-12.55161, -11.438198, -4.278241), g1=(0.798373, 0.667543, 0.204197)), 4: Additive(f0=-2.602454, f1=0.097031, beta=1.047391, g0=(-11.424479, -10.89384, -2.947531), g1=(0.615461, 0.545879, 0.106532))})",
+  "lasso|classification": "MemberCost({1: Additive(f0=-9.236004, f1=0.963626, beta=1.5, g0=(-7.646357, -8.954473, -8.742699), g1=(0.205627, 0.304939, 0.266774))}, cpu_factor={2: ((1000, 1.0847), (5000, 0.9918), (30000, 1.2136)), 4: ((1000, 1.1017), (5000, 0.9478), (30000, 1.2869))}, wall_factor={2: ((1000, 0.7178), (5000, 0.6091), (30000, 0.6916)), 4: ((1000, 0.5263), (5000, 0.4003), (30000, 0.4807))})",
+  "lasso|regression": "MemberCost({1: Additive(f0=-4.753616, f1=0.216377, beta=1.5, g0=(-13.663242, -13.877647, -13.950575), g1=(0.454549, 0.477088, 0.47303))}, cpu_factor={2: ((1000, 3.1538), (5000, 2.6667), (30000, 1.5743)), 4: ((1000, 5.0), (5000, 6.381), (30000, 3.2871))}, wall_factor={2: ((1000, 1.5538), (5000, 1.019), (30000, 0.4832)), 4: ((1000, 1.4462), (5000, 1.6952), (30000, 0.8366))})",
+  "random_forest|classification": "MemberCost({1: Additive(f0=-2.824459, f1=0.286221, beta=0.574552, g0=(-14.850842, -11.942135, -12.156412), g1=(1.391003, 1.188433, 1.329554))}, cpu_factor={2: ((1000, 1.5556), (5000, 1.0384), (30000, 0.9625)), 4: ((1000, 2.1222), (5000, 1.1355), (30000, 0.9756))}, wall_factor={2: ((1000, 1.1244), (5000, 0.5578), (30000, 0.4855)), 4: ((1000, 1.49), (5000, 0.3808), (30000, 0.2519))})",
+  "random_forest|regression": "MemberCost({1: Additive(f0=-3.147153, f1=0.233271, beta=0.983943, g0=(-12.80512, -11.651709, -11.859099), g1=(1.171714, 1.173894, 1.295766))}, cpu_factor={2: ((1000, 1.1378), (5000, 1.0324), (30000, 0.9473)), 4: ((1000, 1.1131), (5000, 0.9957), (30000, 0.961))}, wall_factor={2: ((1000, 0.6018), (5000, 0.5208), (30000, 0.4755)), 4: ((1000, 0.3491), (5000, 0.2562), (30000, 0.2428))})"
+ }
+}

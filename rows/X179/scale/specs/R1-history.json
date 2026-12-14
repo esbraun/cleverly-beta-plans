@@ -1,0 +1,19 @@
+{
+ "route": "../../rows/X179/probes/scale/learners_route.py:build",
+ "data": {
+  "family": "point",
+  "n": 100000,
+  "p": 100,
+  "outcome": "binary"
+ },
+ "learner": "L1",
+ "repeats": 3,
+ "warm_limit_s": 1800,
+ "wall_budget_s": 3600,
+ "cell_id": "X179-R1-history",
+ "route_options": {
+  "checks": [
+   "history"
+  ]
+ }
+}

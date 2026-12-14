@@ -1,0 +1,1 @@
+{"n": 2400, "initial_max": 0.002071934934145092, "initial_key": "ate_regimen[always vs never, cause1 @ t=20]", "targeted_max": 0.0028800762003262648, "targeted_key": "rr_regimen[always vs never, cause2 @ t=10]", "targeted_max_over_se": 0.03152265433662547, "targeted_se_key": "ate_regimen[always vs never, cause1 @ t=10]", "initial_max_over_se": 0.09113720278009206}

@@ -62,7 +62,7 @@ git -C $CTMLE fetch origin
 [ -d $LIB ] || git -C $CTMLE worktree add --detach $LIB $CLEVERLY
 git -C $LIB rev-parse HEAD                    # must start with 7fec4e78
 # the venv: use $CTMLE/.venv if it exists; otherwise create it once:
-[ -x $PY ] || (cd $CTMLE && uv venv && uv pip install -e ".[dev]")
+[ -x $PY ] || (cd $CTMLE && uv venv && uv pip install -e ".[dev]" "scikit-learn<1.10")
 $PY -c "import cleverly, sklearn, scipy, pandas; print(cleverly.__file__)"   # must print $LIB/src/cleverly/__init__.py
 ```
 

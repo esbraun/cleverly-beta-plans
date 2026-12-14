@@ -1,0 +1,12 @@
+n=100000 p=100 fit 4.2s rss 648 MB
+nuisance_models 5.0s rss 648 MB
+inverse_weight_calibration 5.1s rss 648 MB
+type InverseWeightCalibration seed 1
+reference redraw draws 2000 family 4 omissions ()
+ member propensity[0] p 0.24587706146926536 passed None reference redraw draws 2000
+ member propensity[1] p 0.21689155422288856 passed None reference redraw draws 2000
+same p-values as nuisance_models(): True
+any passed=True: False
+draws=0: ok [None, None] None None
+draws=5: ValueError: draws must be 0 or at least 80 (20 times the 4 tests in the family); fewer redraws cannot reach a finding at the family level; got 5.
+draws=-1: ValueError: draws must be a non-negative integer or None; got -1.
