@@ -156,7 +156,7 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 129 | X148 Result surfaces, summaries and saved artifacts (adversarial audit, wave 1) | fixing; F1-F11 in `rows/X148/progress.md`; minors merged (#1015); F7 PR #1025 | none | merge #1025; X148-F11; C5 |
 | 130 | X149 Inference plumbing (adversarial audit, wave 1) | fixes merged (thread "Audit inference plumbing"): F1 (cleverly-tmle #1005); F2-F4, X163-F3, X159-F2 (#1017); C6 scale passed | X145 fuzzer, cross-check | C4 fuzzer and C5 cross-check readings |
 | 131 | X150 Point TMLE: core targets and targeting options (adversarial audit, wave 1) | fixing ("Audit point TMLE core targets"); F1-F7 minor/nit, F8 major (fix table); C6 done | X182 (F6) | minors PR (F1-F4, F7) |
-| 132 | X151 Point sampling designs (wave 3) | fixing | X151 | F1 D2 ran; selection waits on Eric |
+| 132 | X151 Point sampling designs (wave 3) | fixing | X151 | F1+F5 ship in 0.2.11 (tmle #1152); post-release reruns + 0.2.12 F5 study, see progress.md handoff |
 | 133 | X152 Point estimand extensions (adversarial audit, wave 3) | approved 2026-12-06; scope `rows/X152/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 134 | X153 Collaborative TMLE and DR-TMLE (adversarial audit, wave 3) | approved 2026-12-06; scope `rows/X153/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 135 | X154 Adaptive TMLE with external data, and adaptive IPTW (adversarial audit, wave 3) | audit (thread "Audit adaptive TMLE (X154)"), claimed 2026-12-07; scope `rows/X154/scope.md`; first: X176-reported atmle on incremental_mean runs instead of refusing (bug) | none | file and fix the atmle refusal bug; promises.md (C1), then probes at the pinned main commit |
