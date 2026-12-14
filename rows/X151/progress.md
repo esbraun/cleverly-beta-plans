@@ -2,6 +2,65 @@
 
 ## Current state
 
+## RELEASE PR STATE 2026-12-14 ~07:15Z (usage ends 07:45Z; all work stops)
+
+- Release PR: cleverly-tmle #1154, branch `claude/project-thread-rnoq4v` (head 1bf82eec35) (version 0.2.11, release
+  notes, tutorial re-exec; plots tutorial on weak_overlap 0.5 per Eric 02:27Z). Main was green at
+  608d54be after #1152 + #1153. #1154 is NOT merged: its CI was red on ~126 tests, all from the
+  regenerated X151 records meeting stale quotes, readers or notebooks (none is a library bug except
+  the OV fix below). Eric has given full PyPI permission (msg cmsg_01SGEzGjUnRawkmyRzYxJfL9GSksu65ouMdFVSj6Kw7znm).
+- Fixed and pushed on #1154 (this session): F5/F1 test fixtures; omitted-variable `_clamped_limit`
+  now takes the leverage multiplier (src fix); validation-grid headlines/counts with owners;
+  index.md matrix (case-control + stacked arm-indexed now `reporting`); failure-bound threshold
+  rows on 26 study pages; two manifests set to `reporting` (Eric card "Approve the manifest edit");
+  stale provenance-revisions row removed; release notes no longer name an X145 range
+  (roadmap_layout); plots + collaborative-tmle main paths trimmed under 2,000 words; composite
+  high-arm quotes moved to the regenerated record (0.9263 / 0.8992, tolerance-exit 0.925);
+  notebooks re-executed on 0.2.11 (see the commit list on the branch).
+- STILL RED on #1154 (fix approach for each; all are reading/quote/design updates, judge each, never
+  lower a floor or reseed):
+  1. `tests/unit/test_interval_audit.py` screen rows + `test_the_quoted_composite_numbers` and
+     `test_the_quoted_stratified_drtmle_foldwise_numbers`: regenerated records now carry the shipped
+     (logit/t) interval, so committed == shipped (composite 0.92625, foldwise committed 0.93975).
+     Refresh `tests/canonical/interval-audit-screen.csv` with
+     `python -m tests.studies.evidence.interval_audit --screen` (single-threaded: it did NOT finish in
+     50 min in the cloud, run it locally or with no timeout) and rewrite the two
+     quoted tests and the generated block of observational-missing-data-dr-tmle.md (lines 30-35) to say
+     the regenerated record already records the shipped interval. Also `shipped_columns` tests for
+     canonical-stratified-tmle, composite-missing-drtmle, stratified-drtmle-foldwise.
+  2. asymmetric_audit screen for canonical-stratified-tmle:
+     `python -m tests.studies.evidence.asymmetric_audit canonical-stratified-tmle --jobs 4`.
+  3. weighted_tmle (`test_weighted_tmle_method_study.py`): cleverly `rr` SE is 1.0079 x the exact bound
+     = the F5 multiplier; read the bound share with `estimate.leverage.multiplier` divided out (record
+     must carry it, else refit one rep), and the paired `or` verdict moved equivalent -> superior:
+     update the reading + page, owner X151-F5.
+  4. drtmle_foldwise_fix6 results: small-stratum row now reads `clean`, not `defect suspect` (F1/F5
+     regen fixed it): update the reading and the D13 experimental mark (Opus review: is the
+     experimental label still needed).
+  5. few_cluster_confirm: recomputed sandwich no longer equals the package SE (0.221 vs 0.311): the
+     package SE now includes the F5 multiplier and F1 df; divide out the multiplier in the witness.
+  6. refuter_sanity_sizing: refuter-sampled I2-F declared interval (0.95787, 1.08172) vs regenerated
+     (0.95953, 1.08360); refuter_sampled_registry (3) same cause. Re-declare from the regenerated
+     record (Opus review).
+  7. rm18 one_sided_bias: committed readings rebuilt differ from committed artefacts (regen'd input).
+  8. Design/registry readings that moved with the regen: adaptive_iptw frozen pilot,
+     asymmetric_wald_design, band_cell_mapping t14, band_t_reference_design (2),
+     clustered_in_sample_design (7), ctmle_derivative pilot rows (2), reassignment_pilot P-ins,
+     sensitivity_limit_coverage_registry (2), paper property verdicts ctmle-oat-per-arm-parametric
+     (+crossfit; these records are post-release S3R rows: keep the pre-regen record pinned instead).
+  9. property_differential witness tests (22): not re-run this session; rerun them first.
+  10. Notebooks: 11 of the 12 stale ones re-executed and pushed. `twins-causal-inference` FAILED to
+      execute on 0.2.11 (cell error, not investigated): run
+      `python scripts/execute_notebook.py docs/examples/twins-causal-inference.ipynb`, read the error
+      (likely an F1/F5 SE or label change the tutorial asserts), fix the tutorial or its semantics file.
+- After CI is green: merge #1154 (squash), tell the coordinator, then message the RC queue thread
+  "Run the local Study queue" with Eric's permission message attached: it pushes tag v0.2.11, approves
+  the PyPI environment, runs `gh release create`, and runs Pages. Then post-release records below.
+- Known F5 gaps owned X151-F5 (0.2.12): MSM coefficients do not take the F5 multiplier;
+  `multiplier.py` ~line 1693 may mix `_band_std_error` and `_critical_std_error` (check before 0.2.12).
+- Thread "Resolve X151 audit blockers" stops here at the usage deadline; leave it open until #1154
+  merges and v0.2.11 is on PyPI.
+
 ## HANDOFF 2026-12-14 (0.2.11 release; then all work stops, Eric 12-13 22:59Z)
 
 - Code PR: cleverly-tmle #1152 (branch `claude/project-thread-rnoq4v`, head 78b2ba08d2): F1
