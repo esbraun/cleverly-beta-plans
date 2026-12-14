@@ -2,6 +2,39 @@
 
 ## Current state
 
+## HANDOFF 2026-12-14 (0.2.11 release; then all work stops, Eric 12-13 22:59Z)
+
+- Code PR: cleverly-tmle #1152 (branch `claude/project-thread-rnoq4v`, head 78b2ba08d2): F1
+  effective-cluster t reference, F5 experimental leverage correction (`ATT_ARM_FLOOR`=40),
+  cross-fitted LTMLE floors contrast 5 / arm means 5, every collected regen record, red-cell
+  owners, docs refresh, implementation-review fixes. Eric 12-13 23:06Z: release WITHOUT the
+  in-flight rows; register them afterwards as post-release items.
+- Post-release (in flight or not run at release; each lands as its own records PR, re-pinned
+  to the post-release main): cloud C2R, P5R, P8R, the 4 S3R rows (learner_assessment_point and
+  the 3 `ctmle_oat_per_arm_parametric*`); local L-D3R (rerun-10), L-A2R (rerun-3), L-A1
+  (local queue paused, plans #1602); the IW/T12 reruns. Until each lands, its page keeps the
+  pre-regen record with a `tests/canonical/reruns-pending.md` row.
+- 0.2.12 F5 follow-ups (owner X151-F5):
+  - The registered F5 study: few-cluster over-width (kappa from D6 on ~100-cluster laws double
+    counts F1's t at small K_eff), unclustered over-width on known heavy weights
+    (case_control_known_prevalence j2, learner-assessment-reassignment L1/ate),
+    stacked-mar-arm-indexed-cvtmle 2 cells.
+  - The 6 X54 strict xfails in the few-cluster design tests (each reason names its moved value):
+    re-declare against the regenerated records.
+  - Shared seed roots: `test_study_seed_roots` RunPins for the regen's same-seed reruns; decide
+    SHARED_ROOTS or reseed.
+  - `replicate.py` `_plugin_variance` minor from the implementation review.
+  - `_support_rows.py` ~2927 still prints the old ctmle-derivative numbers (coverage 0.9263):
+    re-read the support row, then drop the 3 empty red-cell keys (ctmle-derivative-coverage-draws,
+    strata-boundary-mean, F4-calibration-draws).
+  - canonical-stratified-drtmle paired ate[V=2] efficiency/calibration red: compare with the prior
+    record; stale MEASURED_LIMITS in the few-cluster design.
+  - Findings F15 (ATT near floor), F16 (steep tails), F17 (L0.01) await Eric's acceptance.
+- Paused 0.2.12 work (unchanged, see PAUSED below): D7 floor 24 + registered re-pin patches in
+  `fixes/F5/registered/repin/`, re-pin review-1 remediation, its two open cards.
+- Resume only when Eric starts 0.2.12 work.
+
+
 - STOPGAP CHOSEN 2026-12-10 (Eric: "Ship F5 as experimental stopgap"): 0.2.11 ships the arm
   leverage correction as provisional. Below its floors the label is experimental
   (`sparse_arm_plugin`). The registered validation (X151-F5; F15-F17) follows in 0.2.12.
