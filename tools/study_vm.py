@@ -1,0 +1,121 @@
+"""Plan or launch one wave of study VMs. See guide/study-vm.md. Never prints settings."""
+import argparse
+from datetime import datetime, timedelta, timezone
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import tempfile
+from zoneinfo import ZoneInfo
+
+LIMIT = 100  # VM-hours, including setup. Reserve $0.40/hour against $40 of $50.
+SETTINGS = Path.home() / ".config" / "tmle-studies" / "settings.json"
+
+
+def wave(run, shards, indices):
+    if not re.fullmatch(r"[a-z][a-z0-9-]{0,29}", run):
+        raise ValueError("Use a short lowercase run label starting with a letter")
+    if not 1 <= shards <= 999:
+        raise ValueError("Invalid shard count")
+    selected = list(range(1, shards + 1)) if indices is None else indices
+    if not 1 <= len(selected) <= 4 or len(set(selected)) != len(selected):
+        raise ValueError("Select one to four distinct shard indices for this wave")
+    if not all(1 <= i <= shards for i in selected):
+        raise ValueError("Shard index out of range")
+    return [f"study-{run}-s{i}-of-{shards}" for i in selected]
+
+
+def reserve(ledger, month, names, hours):
+    if not 1 <= hours <= 12:
+        raise ValueError("Reserve 1 to 12 whole hours")
+    entries = ledger.get(month, {})
+    if any(name in entries for name in names):
+        raise ValueError("Already reserved. Check partial launches before any recovery")
+    total = sum(entries.values()) + hours * len(names)
+    if total > LIMIT:
+        raise ValueError("Monthly VM-hour allowance exceeded")
+    return {**ledger, month: {**entries, **dict.fromkeys(names, hours)}}, LIMIT - total
+
+
+def period(hours):
+    now = datetime.now(timezone.utc)
+    pacific = ZoneInfo("America/Los_Angeles")
+    month = now.astimezone(pacific).strftime("%Y-%m")
+    end = now + timedelta(hours=hours, minutes=15)
+    if end.astimezone(pacific).strftime("%Y-%m") != month:
+        raise ValueError("Wait for next month's allowance or shorten the wave")
+    return month
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("run")
+    parser.add_argument("--hours", required=True, type=int, choices=range(1, 13))
+    parser.add_argument("--shards", type=int, default=1)
+    parser.add_argument("--indices", nargs="+", type=int)
+    parser.add_argument("--launch", action="store_true", help="reserve hours and create VMs")
+    args = parser.parse_args()
+    names = wave(args.run, args.shards, args.indices)
+    month = period(args.hours)
+    path = Path(os.environ.get("TMLE_VM_SETTINGS", SETTINGS))
+    if not path.is_file():
+        raise SystemExit("No private settings. Route to a configured operator per guide/study-vm.md")
+    cfg = json.loads(path.read_text(encoding="utf-8-sig"))
+    cli = shutil.which("gcloud.cmd" if os.name == "nt" else "gcloud")
+    if not cli:
+        raise SystemExit("Google Cloud CLI unavailable")
+
+    def cloud(*args):
+        cmd = [cli, "--quiet", "--configuration=" + cfg["configuration"],
+               "--project=" + cfg["project"], *args]
+        result = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
+        if result.returncode:
+            # Provider output can contain account identifiers. Keep it out of public logs.
+            raise SystemExit(f"Failed at {' '.join(args[:2])}. Inspect privately before retrying")
+        return result.stdout.strip()
+
+    control = cfg["controls"]
+    ledger = control + "/reservations.json"
+
+    def check():
+        objects = cloud("storage", "ls", control + "/").splitlines()
+        if ledger not in objects or control + "/blocked-" + month in objects or period(args.hours) != month:
+            raise SystemExit("Budget lock or control state unavailable. Do not launch")
+
+    check()
+    template = cloud("compute", "instance-templates", "describe", cfg["template"], "--format=value(id)")
+    if template != cfg["template_id"]:
+        raise SystemExit("Template changed. Recheck the cost and runtime limits")
+    generation = cloud("storage", "objects", "describe", ledger, "--format=value(generation)")
+    if not generation.isdigit():
+        raise SystemExit("Missing reservation generation")
+    old = json.loads(cloud("storage", "cat", ledger + "#" + generation))
+    new, left = reserve(old, month, names, args.hours)
+    print(f"{month} Pacific | {len(names) * args.hours} VM-hours | {left} left after reservation")
+    for name in names:
+        print(name)
+    if not args.launch:
+        print("Preview only")
+        return
+    with tempfile.TemporaryDirectory() as tmp:
+        local = Path(tmp) / "reservations.json"
+        local.write_text(json.dumps(new), encoding="utf-8")
+        # Only one simultaneous update to this generation can succeed.
+        cloud("storage", "cp", str(local), ledger, "--if-generation-match=" + generation)
+        print("Hours reserved. Inspect the fleet before retrying any failed launch.", flush=True)
+        check()
+        cloud("compute", "instances", "create", *names, "--zone=" + cfg["zone"],
+              "--source-instance-template=" + cfg["template"],
+              f"--max-run-duration={args.hours}h", "--instance-termination-action=DELETE",
+              "--metadata=enable-oslogin=TRUE,block-project-ssh-keys=TRUE,study-artifacts=" + cfg["artifacts"],
+              "--metadata-from-file=startup-script=" + str(Path(__file__).with_name("study_vm_boot.sh")))
+    print("Created. Verify each boot marker before starting the declared commands.")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except ValueError as error:
+        raise SystemExit(str(error)) from None
