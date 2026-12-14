@@ -1,6 +1,6 @@
 # Release 0.2.11: the adversarial-audit release
 
-Rev 3, 2026-12-14 (plan review 1 remediated: `plan-review-1.md`). Owner: cloud thread "Plan release after audit work". Eric asked on
+Rev 4, 2026-12-14 (plan review 1 remediated: `plan-review-1.md`). Owner: coordinating Codex session on eudaimonia. Eric asked on
 2026-12-07 04:19Z: "lets prioritize all audit/remediation rows. plan the next pypi release for
 when all audit related work is finished." This plan says when the release may be cut (the gate),
 what it ships, and the steps. It is not cut until the gate in section 1 holds. The thread that
@@ -51,16 +51,10 @@ review, failed jobs, unexplained changes to results or a new release-blocking de
 
 ## 2. Gate status
 
-**Hold the tag.** At 16:48 UTC #1154 moved to `7cee077138`. CI run 49339378346,
-verification 49339378345 and docs-impact 49339442616 were outstanding. See the
-[release handoff](progress.md) for the current head and the twelve authorized deferrals
-that supersede the blanket regeneration claim in #1152.
-
-**Earlier snapshot, 2026-12-14 16:45 UTC.** The opened release
-[PR #1154](https://github.com/esbraun/cleverly-tmle/pull/1154) is also repairing red main.
-Its head was `1bf82eec35`. The separate integration branch `codex/x151-release` at
-`62211848e5` had not reached that PR. The handoff's statement that main was green is superseded
-by the job results below. No release SHA has been accepted.
+**Hold the tag.** At 20:20 UTC on December 14, [PR #1154](https://github.com/esbraun/cleverly-tmle/pull/1154)
+was at `139d7b36d9`. The implementation review, 28 notebook checks and 73 independent
+screen comparisons are complete. CI and verification are running. Main remains at
+`608d54be0a`. The [release handoff](progress.md) records the live gates and publication owner.
 
 | Gate | Finding and remaining work |
 | --- | --- |
@@ -70,7 +64,7 @@ by the job results below. No release SHA has been accepted.
 | G4 | The X150-F5 alarm was read in [X151 S1](../X151/studies/S1-cluster-mass/result.md). [D2](../X151/fixes/F1/d2/result/d2_select-output.txt) selected `lead` under the recorded decisions. Its `ct_equal40` EY0 coverage passed while X151-F6 retains the conservative ATE reading. The X158 A1 alarm led to F6. [Acceptance](../X158/fixes/F6/acceptance/results.md) selected floor 60 and #1151 registered the changes. |
 | G5 | Conditional on #1154. The [pending ledger at the integration commit](https://github.com/esbraun/cleverly-tmle/blob/8df9d039a6/tests/canonical/reruns-pending.md) pins 12 manifests with explicit post-release permission. Its reader and runtime disclosures must land. X151-F5 owns the conservative reds, including heavy known weights. The adaptive IPTW comparison has 77 of 82 judged keys passing. Five SE disagreements await the corrected comparison. Verify the final ledger, red owners and disclosure checks. Missing PR declarations and the evidence used in their place are recorded below. |
 | G6 | X145, X155, X156, X157, X162, X180 and X181 are archived. The [X151 coverage record](../X151/coverage.md) routes C5 to X182-F8 (#1099). X158 owns its remaining audit closeout. X153 and X166, including the X146-F9 referral, stay in the deferred scope. |
-| G7 | **Failed.** [Main push 49197866213](https://github.com/esbraun/cleverly-tmle/actions/runs/49197866213) at `608d54be0a24faa0d121275fe9775cd5fd017498` had 8 successes and 33 failures across all 41 jobs. Failures included typecheck, slow-tests, all 23 interpreter shards, six differential shards and both aggregates. PR [CI 49223761920](https://github.com/esbraun/cleverly-tmle/actions/runs/49223761920) had 9 successes and 26 failures. [Verification](https://github.com/esbraun/cleverly-tmle/actions/runs/49223761894) failed. The later docs-impact run 49224227840 passed. Check every job of the replacement PR head and the merged main SHA before tagging. |
+| G7 | **Failed.** [Main push 49197866213](https://github.com/esbraun/cleverly-tmle/actions/runs/49197866213) at `608d54be0a24faa0d121275fe9775cd5fd017498` had 8 successes and 33 failures across all 41 jobs. Failures included typecheck, slow-tests, all 23 interpreter shards, six differential shards and both aggregates. Earlier PR head `1bf82eec35` [CI 49223761920](https://github.com/esbraun/cleverly-tmle/actions/runs/49223761920) had 9 successes and 26 failures. [Verification](https://github.com/esbraun/cleverly-tmle/actions/runs/49223761894) failed. The later docs-impact run 49224227840 passed. Check every job of the replacement PR head and the merged main SHA before tagging. |
 | G8 | Scoped minors have merged fixes or owners. X151 #1038, X158 #1043, X161 #1091, X164 #1101, X168 #1146, X169 #1133 and X171 #1144 cover the minor batches. X151 owns the D13 and T13 support reassessments. Both registered checks now pass, with remaining SE or coverage shortfalls disclosed. |
 
 ### Merge ledger for the narrowed scope
@@ -203,14 +197,12 @@ Release notes skip the examples (decisions 2026-11-23).
 
 ## 6. Steps
 
-**Resume the existing PR.** The branch creation and opening steps below are historical
-for #1154. Finish remediation and the implementation review there. Verify all 28 notebook
-stamps and refits, notes against the merged diff, docs and package gates. After the PR
-is green and merged, check the full main push run for the exact merge SHA. A failure,
-cancellation or incomplete job blocks tagging. A different main head requires a new
-review of the cut. The local queue thread owns the authorized publication steps in 6.2.
+**Resume #1154.** Steps 6.1.2 through 6.1.7 describe the preparation already done.
+Check every required run and the final PR head before merging. Check the full main
+push run for the exact merge SHA. A failure, cancellation or incomplete job blocks
+tagging. A different main head requires a new review of the cut.
 
-### 6.1 When the gate holds (cloud release thread)
+### 6.1 Prepare and merge
 
 These steps carry out releases.md "Review a release" steps 1 to 5 (notes, version, notebooks,
 checks, merge); 6.2 carries out steps 6 to 8 (tag, both publishing environments, GitHub release).
@@ -241,13 +233,12 @@ checks, merge); 6.2 carries out steps 6 to 8 (tag, both publishing environments,
 8. Green CI (all checks success, package gates included): admin-merge as a **merge commit** (never
    squash). Record the merge SHA.
 
-### 6.2 Tag and publish (Remote Control session on Eric's laptop)
+### 6.2 Tag and publish on eudaimonia
 
-Cloud sessions cannot push tags (the proxy cuts the push), create tag refs, or create GitHub
-releases (403). Start a Remote Control session on `C:\Users\erics\Documents\Projects\cleverly-tmle`
-(eudaimonia). Eric's standing release permission (decisions 2026-11-23) covers these steps. The
-laptop's auto mode refuses some PowerShell steps; where it does, the thread posts the exact
-commands for Eric to run.
+In the December 14 session Eric authorized the coordinating Codex session to deploy
+0.2.11 directly ("you have full permission to deploy yourself"). That session owns
+publication after G7 passes on the exact merge SHA. This supersedes the earlier
+handoff to the local study queue. Study work stays with its existing owners.
 
 1. `git fetch origin main --tags`; check `origin/main` is the merge SHA and
    `git show <sha>:src/cleverly/_version.py` reads 0.2.11.
@@ -269,10 +260,8 @@ commands for Eric to run.
 
 ## 7. Keeping this plan current
 
-- The coordinator wakes this thread when an audit row closes or a blocker or major is filed or
-  merged. The thread updates section 2 and the notes candidates in a plans PR, at most once a day
-  unless the gate changes.
-- When the scoped release work is complete, the thread re-checks the gate (6.1 step 1) and starts the
-  release without a new go-ahead (standing permission), telling Eric in the thread when the PR
-  opens and when PyPI has it.
-- If this thread is gone, any cloud thread resumes from this file and `progress.md`.
+- The coordinator updates section 2 and the release notes through a plans PR when
+  the gate changes. Recheck the gate before merging and again at the release SHA.
+- Report the publication to Eric when PyPI has the release.
+- Resume from this file and `progress.md` on eudaimonia. Check the current tag,
+  deployment and package state before continuing an interrupted publication.

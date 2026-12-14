@@ -2,6 +2,18 @@
 
 ## Current state
 
+### 2026-12-14 20:20 UTC release checks
+
+[Release handoff](../RELEASE-0.2.11/progress.md) records the implementation review,
+28 verified notebooks and 73 matching interval screen rows. #1154 at `139d7b36d9`
+now guarantees band eligibility for both unseeded replay tests. CI and verification
+are running. Docs-impact passed. The coordinating Codex session on eudaimonia owns
+the merge commit and publication after green main under Eric's direct authorization.
+This supersedes the earlier squash and queue instructions. X151 retains the twelve
+deferred registrations and the 0.2.12 F5 and D13/T13 follow-up.
+
+## Earlier release snapshots
+
 ### 2026-12-14 16:48 UTC replacement PR head
 
 GitHub now shows #1154 at `7cee077138cee31e330b035ecd6018a6449b3765`.
@@ -29,8 +41,7 @@ though the first regeneration landed. X151 retains F5 and D13/T13 review for 0.2
 Next finish review, push the fixes to #1154, check every job on its final head and
 follow the [release plan](../RELEASE-0.2.11/plan.md#6-steps) for merge and publication.
 The merge-commit instruction there takes precedence over the old squash note below.
-No tag until the exact merged main commit passes. The local queue thread has the
-publication authority recorded below. No new studies started by the gate audit.
+No tag until the exact merged main commit passes. No new studies started by the gate audit.
 
 ### 2026-12-14 16:29 UTC release remediation
 
