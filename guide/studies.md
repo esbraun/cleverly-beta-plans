@@ -20,7 +20,7 @@ where a run goes is decided here ([Where a study runs](#where-a-study-runs)).
    replicates per group.
 4. **Place and brief.** The row thread decides where the run goes
    ([below](#where-a-study-runs)), writes a mechanical runner brief, and asks the coordinator to
-   start the cloud runner threads or files a local queue item in `TRACKER.md`.
+   start the assigned runner threads or files a local queue item in `TRACKER.md`.
 5. **Run.** A runner thread runs exactly the brief. It may commit the files the
    declared run writes, push them to the named branch and open a results PR, without a further OK.
    It never changes code, thresholds, seeds, tests or artifacts, and never reruns to change a
@@ -43,6 +43,9 @@ A brief is mechanical: a runner follows it without design judgment. It gives:
 - the output directory: a declared or sharded run refuses an `--output` that is not empty, so
   the brief sends stdout and any `nohup` log outside it (for example to `$O.stdout.log` beside it),
   never into `$O`; every runner of the X99 declared run hit this;
+- for a Google VM, copy the [VM instructions](study-vm.md) needed for that shard, including
+  the time limit, assigned index and total, snapshot and recovery steps, merge owner and cleanup.
+  Include only placeholders for private settings and never paste cloud identifiers or credentials;
 - the header "PRIORITY: fix study" when it is a fix row's study;
 - the keepalive rule: cloud runner machines restart when a session sits idle, killing background
   jobs, so the runner keeps its session active for the whole run, never ends its turn mid-run, and
@@ -74,10 +77,18 @@ A brief is mechanical: a runner follows it without design judgment. It gives:
 
 ## Where a study runs
 
-The row thread places each run when it writes the brief, and puts the two estimates below and the
-choice at the top of the brief, so the coordinator and the runners need not redo them. The aim is
-the earliest correct, registered result, so the estimate is wall-clock to a pushed result, not
-core count.
+The row thread chooses the machine when writing the brief. Put the placement, measured rate,
+estimated time to a pushed result and any fallback reason at the top. Include queue, setup,
+checkpoint and merge time. Compare feasible options within the following order.
+
+1. **Codex Cloud or Claude Cloud first for Python.** Use the available service with the earlier
+   reliable finish. Shard long runs where the driver supports it.
+2. **Google Compute Engine is the fallback** when neither primary service can take the job or
+   meet its resource or runtime needs. Use the [VM guide](study-vm.md) for private access,
+   the shared monthly limit, wave sizing, artifact review and cleanup. The coordinator assigns
+   one operator to reserve the wave and one runner per shard. Never launch from public CI.
+3. **Local Study queue** for Python when the cloud routes are unsuitable, unavailable or over
+   budget. Keep the laptop available for work that needs it. Leave started assignments in place.
 
 - **R phases run locally**, always: R package downloads are blocked in the cloud. They never block
   a merge, so they queue behind every Python item that gates one.
@@ -87,20 +98,17 @@ core count.
   quarter of the laptop's measured cost. Use the latest local rate the local Study queue thread
   recorded for a comparable study, and a cloud smoke for the cloud rate; when one is missing,
   smoke a few replicates there first.
-- **Cloud estimate:** the work divided by the cloud rate times the number of runners, plus about
-  an hour per runner to set up, register and push. A driver with `--shard` (for example
+- **Codex Cloud and Claude Cloud estimates.** For balanced shards divide the work by the sum of
+  the runners' measured rates. For uneven shards use the slowest finish. Allow about an hour
+  per runner to set up, register and push. A driver with `--shard` (for example
   `continuous-time-longitudinal`) splits across runners; use up to four by default, and more when
   the coordinator agrees. A runner whose own share would take over 24 hours is too exposed to
-  restarts and session limits: shard it further, or go local.
+  restarts and session limits. Shard it further or evaluate the fallback routes above.
 - **Local estimate:** the wait for the items ahead in the Study queue (their ETAs; one heavy job
   runs at a time), plus the wait for a launch, plus the work divided by the local rate. The launch
   wait is zero when the local Study queue thread can start the job itself. When a step needs
   Eric's hands (auto mode refuses PowerShell steps, or the machine is asleep), count the time to
   his next morning, about 8 AM Pacific, and say in the brief which step needs him.
-- **Choose the smaller estimate.** When they are within 20% of each other, go local if the job can
-  start within an hour without Eric and no Python item that gates a merge is waiting; otherwise go
-  cloud. Local runs save shared cloud capacity; cloud runs need no hands and do not hold the one
-  local slot.
 - **Check at the first checkpoint.** The runner or the queue thread compares its measured rate
   with the brief's. When the run is on track to finish more than 50% later than estimated
   (throttling, a sleeping laptop, repeated restarts), it tells the row thread, which re-estimates.

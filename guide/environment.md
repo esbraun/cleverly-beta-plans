@@ -3,6 +3,11 @@
 Setup, limits and known traps of the places the work runs. A line here states a fact or a rule
 with its reason; the incident that taught it is in git history.
 
+## Google study VMs
+
+Use the [placement rule](studies.md#where-a-study-runs) and [VM guide](study-vm.md).
+The following cloud session limits and preinstalled paths apply to hosted agent sessions.
+
 ## Cloud sessions
 
 - **Start.** Pull the plans repo (`git -C <plans clone> pull --rebase`); the container snapshot
