@@ -2,17 +2,34 @@
 
 ## Current state
 
+### 2026-12-14 coordinator handoff
+
+0.2.11 is published. [Release evidence](https://github.com/esbraun/cleverly-beta-plans/blob/1fe29fbf0391b7fa0ad816261fea7d0d4d4c7b5b/rows/RELEASE-0.2.11/progress.md#completed-on-2026-12-14)
+records #1154, the verified merge SHA, all 41 successful main jobs, both package
+indexes, the clean Python 3.12 pandas installation and Pages deployment.
+The merge freeze is lifted. Earlier instructions to merge, tag or publish are complete.
+
+**X151 stays open.** The [12 pending records](https://github.com/esbraun/cleverly-tmle/blob/v0.2.11/tests/canonical/reruns-pending.md)
+retain their earlier evidence. The [runner mapping](https://github.com/esbraun/cleverly-beta-plans/blob/1fe29fbf0391b7fa0ad816261fea7d0d4d4c7b5b/rows/RELEASE-0.2.11/plan.md#twelve-pending-records)
+lists the studies by work item. Register each replacement in its own records PR
+against post-release main and remove its manifest pin and disclosures together.
+Publication did not restart the paused queue.
+
+**Separate 0.2.12 work.** X151-F5 owns the validation study and width findings,
+including the MSM and multiplier checks below. Reassess D13 and T13 support
+separately. Both remain experimental pending that review.
+
+## Earlier release snapshots
+
 ### 2026-12-14 20:20 UTC release checks
 
-[Release handoff](../RELEASE-0.2.11/progress.md) records the implementation review,
+[Release handoff](https://github.com/esbraun/cleverly-beta-plans/blob/1fe29fbf0391b7fa0ad816261fea7d0d4d4c7b5b/rows/RELEASE-0.2.11/progress.md) records the implementation review,
 28 verified notebooks and 73 matching interval screen rows. #1154 at `139d7b36d9`
 now guarantees band eligibility for both unseeded replay tests. CI and verification
 are running. Docs-impact passed. The coordinating Codex session on eudaimonia owns
 the merge commit and publication after green main under Eric's direct authorization.
 This supersedes the earlier squash and queue instructions. X151 retains the twelve
 deferred registrations and the 0.2.12 F5 and D13/T13 follow-up.
-
-## Earlier release snapshots
 
 ### 2026-12-14 16:48 UTC replacement PR head
 
@@ -26,20 +43,20 @@ supersede #1152's claim that every affected study was regenerated.
 
 ### 2026-12-14 16:45 UTC release gate correction
 
-[Release audit](../RELEASE-0.2.11/plan.md#2-gate-status). Main `608d54be0a` is red.
+[Release audit](https://github.com/esbraun/cleverly-beta-plans/blob/1fe29fbf0391b7fa0ad816261fea7d0d4d4c7b5b/rows/RELEASE-0.2.11/plan.md#2-gate-status). Main `608d54be0a` is red.
 [Run 49197866213](https://github.com/esbraun/cleverly-tmle/actions/runs/49197866213)
 had 33 failed jobs. The earlier green-main statement below was wrong. #1154 still
 pointed to `1bf82eec35` with failed CI and verification. The integration branch
 `codex/x151-release` reached `62211848e5`. Check live refs and local logs before resuming.
 
 Eric's December 13 23:06 UTC instruction permits release with the twelve records
-listed in the [post-release table](../RELEASE-0.2.11/plan.md#twelve-pending-records).
+listed in the [post-release table](https://github.com/esbraun/cleverly-beta-plans/blob/1fe29fbf0391b7fa0ad816261fea7d0d4d4c7b5b/rows/RELEASE-0.2.11/plan.md#twelve-pending-records).
 The integration branch pins them at `8df9d039a6` and discloses the earlier evidence
 in support limits and docs. The adaptive IPTW comparison needs a replacement even
 though the first regeneration landed. X151 retains F5 and D13/T13 review for 0.2.12.
 
 Next finish review, push the fixes to #1154, check every job on its final head and
-follow the [release plan](../RELEASE-0.2.11/plan.md#6-steps) for merge and publication.
+follow the [release plan](https://github.com/esbraun/cleverly-beta-plans/blob/1fe29fbf0391b7fa0ad816261fea7d0d4d4c7b5b/rows/RELEASE-0.2.11/plan.md#6-steps) for merge and publication.
 The merge-commit instruction there takes precedence over the old squash note below.
 No tag until the exact merged main commit passes. No new studies started by the gate audit.
 
