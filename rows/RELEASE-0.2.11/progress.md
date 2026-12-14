@@ -2,6 +2,29 @@
 
 ## Current state
 
+2026-12-14 16:45 UTC. **Publication blocked.** [Gate audit](plan.md#2-gate-status)
+supersedes the December 7 snapshot. The main push run 49197866213 failed on
+`608d54be0a` (33 of 41 jobs failed). #1154 at `1bf82eec35` failed CI and
+verification. No tag exists. The remediation branch is `codex/x151-release` at
+`62211848e5`. Check live refs before resuming. No study jobs belong to this release thread.
+
+Eric authorized publishing 0.2.11 and deferring the in-flight registrations on December 13.
+The [X151 handoff](../X151/progress.md) records the permission and the post-release work.
+The ledger at `8df9d039a6` pins all twelve records. Rerun permission does not enter into
+the tag decision. The release does not restart the local queue.
+
+1. Finish #1154 remediation, review and CI. Recheck cost wording, TWINS and the pending
+   ledger on the actual PR head. Reconcile missing study-change statements against the
+   merge ledger. Tell the coordinator before merging.
+2. Use the release plan's merge commit. Record the SHA and full successful push run on
+   main, with no failed or cancelled jobs, before proceeding.
+3. The local queue thread verifies version and head, pushes annotated `v0.2.11`, watches
+   validation, build and TestPyPI, approves the PyPI deployment and verifies wheel and
+   sdist. It creates the GitHub release from the reviewed notes and confirms Pages.
+   Record the tag, publication and deployment links here before closing the release row.
+
+## Earlier snapshots
+
 2026-12-11 19:50Z: Eric narrowed the gate to the in-flight rows plus the small fixes listed in the
 plan (see plan.md, just above section 2). X153, X166, X179, X154 and X148-F11 move to 0.2.12. The
 release push thread, "Focus all work on the 0.2.11 release", merged tmle #1134 (X169-F1) and nudged
