@@ -1,6 +1,26 @@
 # RELEASE-0.2.11 progress
 
-## Current state
+## Completed on 2026-12-14
+
+[PR #1154](https://github.com/esbraun/cleverly-tmle/pull/1154) passed 37 checks
+before merging at `5535a74b62a626d1de2b75dcd0d9d20686870487`. All 41 jobs in
+[main CI](https://github.com/esbraun/cleverly-tmle/actions/runs/49391995064) passed on
+that SHA. The annotated tag [v0.2.11](https://github.com/esbraun/cleverly-tmle/releases/tag/v0.2.11)
+points to the same commit. The coordinating session published the GitHub release at
+22:19:08 UTC and lifted the merge freeze. The post-merge cleanup check passed.
+
+[Publish run 49405731580](https://github.com/esbraun/cleverly-tmle/actions/runs/49405731580)
+passed validation, build and publication to [TestPyPI](https://test.pypi.org/project/cleverly/0.2.11/)
+and [PyPI](https://pypi.org/project/cleverly/0.2.11/). The coordinator verified the wheel
+and source archive SHA-256 digests on both indexes. A clean Python 3.12 environment
+installed the production package from PyPI with only the pandas backend and passed
+`scripts/smoke_backend.py pandas`. [Pages](https://github.com/esbraun/cleverly-tmle/actions/runs/49407122766)
+deployed the [documentation](https://esbraun.github.io/cleverly-tmle/) from the release SHA.
+
+X151 remains open for the [12 deferred registrations](plan.md#twelve-pending-records)
+and its separate 0.2.12 work. Publication did not restart study runs.
+
+## Earlier release checks
 
 ### 2026-12-14 20:20 UTC release checks
 

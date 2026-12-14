@@ -155,7 +155,7 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 152 | X171 Continuous-time longitudinal TMLE (adversarial audit, wave 5) | fixing since 2026-12-10: F6, F8, minors F1-F4 and F7 and the F7 regeneration merged in cleverly-tmle #1144 (2026-12-11); F5 implemented on `claude/x171-f5`, waits on X138 #1098; scope `rows/X171/scope.md`, handoff `rows/X171/progress.md` | X138 part A (#1098) | F5 PR after #1098 merges |
 | 160 | X179 Nuisance validation tools (adversarial audit, wave 4) | auditing (thread "Audit nuisance validation tools", claimed 2026-12-07); scope `rows/X179/scope.md` | none | promises.md (C1), probes, findings; first finding from X156: `learners()` swaps check refits with the default Super Learner |
 | 163 | X182 Catalog, support-label and docs cross-check (adversarial audit, wave 1) | fixing (this thread): F5, F7, F8, F9, X151-F12, X156-F8, X150-F6 and minors merged (cleverly-tmle #1010, #1023, #1029, #1044, #1060, #1072, #1074; F8 with study `clustered-in-sample-tmle` and row T12 in #1099) | none | F13/F14; refusal-table cross-check against X145; A7 horizons |
-| 165 | RELEASE-0.2.11 PyPI release | blocked at G7, main 608d54be0a red, #1154 checks running on 139d7b36d9. See `rows/RELEASE-0.2.11/plan.md` | coordinating Codex session on eudaimonia | merge #1154 by merge commit when green, verify all jobs on that main SHA before tagging and publishing directly |
+| 165 | RELEASE-0.2.11 PyPI release | published v0.2.11 | coordinating Codex session on eudaimonia | #1154 merged, 41/41 main jobs passed, both indexes and Pages verified, merge freeze lifted |
 
 ## Study queue
 
@@ -208,3 +208,4 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-12-11: X171 cleverly-tmle #1144 merged (F6 2 GiB cache ceiling, F8 nuisance-phase cuts and `longitudinal_nuisance_bytes`, minors F1-F4 and F7, the `continuous_time_longitudinal` regeneration that closed the Fix-21-censoring-variance carried row); fix-table 9u and 9v removed; 9t now F5 only, waiting on X138 #1098.
 - 2026-12-11: X182-F8 confirmed done for 0.2.11: cleverly-tmle #1099 merged 2026-12-10 (3b2c9c21) with the `clustered-in-sample-tmle` study (135 of 135 property rows pass) and row T12.
 - 2026-12-11 20:4x: X161 closed: cleverly-tmle #1091 (F2-F5) and #1094 (F1) merged; fix-table 1g and 9j removed.
+- 2026-12-14: RELEASE-0.2.11 completed. cleverly-tmle #1154 merged at 5535a74b62a626d1de2b75dcd0d9d20686870487. Main CI 49391995064 passed 41/41. Tag v0.2.11, publish run 49405731580 (TestPyPI and PyPI), GitHub release and Pages 49407122766 succeeded. Production pandas smoke test passed. Merge freeze lifted.

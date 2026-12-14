@@ -51,6 +51,12 @@ review, failed jobs, unexplained changes to results or a new release-blocking de
 
 ## 2. Gate status
 
+**Released on December 14.** [Closeout](progress.md#completed-on-2026-12-14)
+records the checks, production installation and deployment for `v0.2.11`.
+G7 passed at the merge commit. The twelve deferred records remain with X151.
+
+### Before the release
+
 **Hold the tag.** At 20:20 UTC on December 14, [PR #1154](https://github.com/esbraun/cleverly-tmle/pull/1154)
 was at `139d7b36d9`. The implementation review, 28 notebook checks and 73 independent
 screen comparisons are complete. CI and verification are running. Main remains at
