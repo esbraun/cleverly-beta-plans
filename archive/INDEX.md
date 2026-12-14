@@ -10,6 +10,7 @@ cleverly-tmle PR merged (UTC).
 
 | completed | row | title | cleverly-tmle PRs | files at |
 | --- | --- | --- | --- | --- |
+| 2026-12-14 | RELEASE-0.2.11 | PyPI release | #1154 | 1fe29fb |
 | 2026-12-12 | X164 | SDR and repeated outcomes (adversarial audit, wave 4) | #1093, #1101, #1148 | 57e4e73 |
 | 2026-12-12 | X157 | Incremental and known stochastic interventions (adversarial audit, wave 3) | #1034, #1053, #1056, #1073, #1143, #1149 | 3dcb300 |
 | 2026-12-11 | X161 | Learned and optimal treatment rules (adversarial audit, wave 4) | #1091, #1094 | ae78ed6 |

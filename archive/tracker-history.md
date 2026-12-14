@@ -460,6 +460,14 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### RELEASE-0.2.11 (closed 2026-12-14)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 165 | RELEASE-0.2.11 PyPI release | published v0.2.11 | coordinating Codex session on eudaimonia | #1154 merged, 41/41 main jobs passed, both indexes and Pages verified, merge freeze lifted |
+
+- 2026-12-14: RELEASE-0.2.11 completed. cleverly-tmle #1154 merged at 5535a74b62a626d1de2b75dcd0d9d20686870487. Main CI 49391995064 passed 41/41. Tag v0.2.11, publish run 49405731580 (TestPyPI and PyPI), GitHub release and Pages 49407122766 succeeded. Production pandas smoke test passed. Merge freeze lifted.
+
 ### X164 (closed 2026-12-12)
 
 | order | row | status | owner | next step |
