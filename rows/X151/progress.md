@@ -2,6 +2,25 @@
 
 ## Current state
 
+### 2026-12-14 16:29 UTC release remediation
+
+The integration branch `codex/x151-release` starts from #1154 at `1bf82eec35`.
+Through `204a3cf8b0` it contains the two slow sensitivity tutorial fixes, repeated
+omitted-variable variance correction, weighted and few-cluster checks, derivative
+pilot replay, sampled-refuter verdict scope and sizing, RM18 readings, interval
+comparisons and D13. The S1 row passes but the SE ratio is 0.9106. Retain D13's
+experimental status for reassessment in 0.2.12. X130 withholds the subset verdict
+on point fits. Its p-value still determines the registered rejection count.
+
+Local worktree `~/x151-release`. In progress are TWINS execution, the interval
+screen, clause witness searches and targeted design and registry tests. Logs sit
+beside the worktree under `x151-*.log`. Check live processes before resuming.
+Next review the remaining changes, push the integration commits to #1154 and
+verify every required CI job. No publication or tag yet. The release authorization
+and deferred work below still apply.
+
+## Earlier handoff
+
 ## RELEASE PR STATE 2026-12-14 ~07:15Z (usage ends 07:45Z; all work stops)
 
 - Release PR: cleverly-tmle #1154, branch `claude/project-thread-rnoq4v` (head 1bf82eec35) (version 0.2.11, release

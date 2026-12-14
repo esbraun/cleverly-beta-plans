@@ -4,6 +4,13 @@ Audit row of the [adversarial library audit](../../external-review/library-audit
 (Eric, 2026-12-06, first priority; roster approved 2026-12-06 21:46Z). Wave 3. The plan is
 this row's plan: no separate plan or plan review for the audit phase (plan section 5).
 
+## Release checks
+
+Track 0.2.11 on [release PR 1154](https://github.com/esbraun/cleverly-tmle/pull/1154).
+The [handoff](progress.md) lists the outstanding checks. Preserve historical pilot inputs
+when reviewing regenerated records. Test the shipped estimator separately where the
+inference rule changed. The release excludes the deferred reruns listed in the handoff.
+
 ## Scope
 
 - Checklist types: T1, plus the common checklist C1 to C7 (plan sections 2 and 3).
