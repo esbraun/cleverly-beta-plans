@@ -1,6 +1,6 @@
 # cleverly plans
 
-Private planning repo for [esbraun/cleverly-tmle](https://github.com/esbraun/cleverly-tmle). It
+Public planning repo for [esbraun/cleverly-tmle](https://github.com/esbraun/cleverly-tmle). It
 holds the tracker of open work, the working rules, open rows' plans and reviews, and an archive of
 finished rows. Plans never enter a cleverly-tmle commit.
 
@@ -30,6 +30,7 @@ their step does not use.
 | What is open, who owns it, what is next, in what order? | [TRACKER.md](TRACKER.md) |
 | How does a row move from plan to merge? Who does what? How do I close a row? | [guide/process.md](guide/process.md) |
 | How do I design, review, brief, run or read a study? What do I do with a red cell? | [guide/studies.md](guide/studies.md) |
+| Where should Python studies run? How do I use the Google VM fallback? | [Placement](guide/studies.md#where-a-study-runs) and [VM instructions](guide/study-vm.md) |
 | Is this extension allowed? Which estimator form? How do I cite? | [guide/science.md](guide/science.md) |
 | Why does this command fail here? What are the machine limits and traps? | [guide/environment.md](guide/environment.md) |
 | What prompt do I give a subagent for this step? | [guide/step-prompts.md](guide/step-prompts.md) |
