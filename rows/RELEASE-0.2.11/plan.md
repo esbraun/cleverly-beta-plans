@@ -51,7 +51,12 @@ review, failed jobs, unexplained changes to results or a new release-blocking de
 
 ## 2. Gate status
 
-**Hold the tag.** Snapshot 2026-12-14 16:45 UTC. The opened release
+**Hold the tag.** At 16:48 UTC #1154 moved to `7cee077138`. CI run 49339378346,
+verification 49339378345 and docs-impact 49339442616 were outstanding. See the
+[release handoff](progress.md) for the current head and the twelve authorized deferrals
+that supersede the blanket regeneration claim in #1152.
+
+**Earlier snapshot, 2026-12-14 16:45 UTC.** The opened release
 [PR #1154](https://github.com/esbraun/cleverly-tmle/pull/1154) is also repairing red main.
 Its head was `1bf82eec35`. The separate integration branch `codex/x151-release` at
 `62211848e5` had not reached that PR. The handoff's statement that main was green is superseded

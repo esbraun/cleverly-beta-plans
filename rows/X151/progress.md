@@ -2,6 +2,16 @@
 
 ## Current state
 
+### 2026-12-14 16:48 UTC replacement PR head
+
+GitHub now shows #1154 at `7cee077138cee31e330b035ecd6018a6449b3765`.
+[CI](https://github.com/esbraun/cleverly-tmle/actions/runs/49339378346) and
+[verification](https://github.com/esbraun/cleverly-tmle/actions/runs/49339378345)
+started. Docs-impact run 49339378429 was followed by 49339442616. Check the
+latest required runs for this head before merging. The old PR failures below
+belong to the earlier head. Main still fails G7. The twelve pinned records
+supersede #1152's claim that every affected study was regenerated.
+
 ### 2026-12-14 16:45 UTC release gate correction
 
 [Release audit](../RELEASE-0.2.11/plan.md#2-gate-status). Main `608d54be0a` is red.

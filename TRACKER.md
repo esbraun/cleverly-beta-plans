@@ -155,7 +155,7 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 152 | X171 Continuous-time longitudinal TMLE (adversarial audit, wave 5) | fixing since 2026-12-10: F6, F8, minors F1-F4 and F7 and the F7 regeneration merged in cleverly-tmle #1144 (2026-12-11); F5 implemented on `claude/x171-f5`, waits on X138 #1098; scope `rows/X171/scope.md`, handoff `rows/X171/progress.md` | X138 part A (#1098) | F5 PR after #1098 merges |
 | 160 | X179 Nuisance validation tools (adversarial audit, wave 4) | auditing (thread "Audit nuisance validation tools", claimed 2026-12-07); scope `rows/X179/scope.md` | none | promises.md (C1), probes, findings; first finding from X156: `learners()` swaps check refits with the default Super Learner |
 | 163 | X182 Catalog, support-label and docs cross-check (adversarial audit, wave 1) | fixing (this thread): F5, F7, F8, F9, X151-F12, X156-F8, X150-F6 and minors merged (cleverly-tmle #1010, #1023, #1029, #1044, #1060, #1072, #1074; F8 with study `clustered-in-sample-tmle` and row T12 in #1099) | none | F13/F14; refusal-table cross-check against X145; A7 horizons |
-| 165 | RELEASE-0.2.11 PyPI release | blocked at G7, main 608d54be0a and #1154 red. See `rows/RELEASE-0.2.11/plan.md` | X151 release thread, local queue for publishing | finish #1154 review and CI, verify all jobs on the merged main SHA before tagging |
+| 165 | RELEASE-0.2.11 PyPI release | blocked at G7, main 608d54be0a red, #1154 checks started on 7cee077138. See `rows/RELEASE-0.2.11/plan.md` | X151 release thread, local queue for publishing | finish #1154 review and CI, verify all jobs on the merged main SHA before tagging |
 
 ## Study queue
 
