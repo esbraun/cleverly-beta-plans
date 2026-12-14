@@ -1,0 +1,98 @@
+Rev 5.2: operating characteristics of the fresh-run selection, in-sample cells excluded, with
+the rev 5.2 near-floor bands.
+
+EXPLORATORY: the plug-in truths are D3 phase A's (viewed) corrected coverages. This is
+`r51_oc.py` with two changes (plan 6b.5, rev 5.2):
+
+- C2 of the confirmation of rev 5.1: the in-sample cells W, W0.16, A3 and A3_0.12 are dropped
+  before the selection, which 6b.5 declares on the three cross-fitted groups only (the
+  reviewer's reading (ii); promoted from the review's scratch `oc_xf.py`);
+- C1: rule 1' gains, per gated cell-estimand, the near-floor band [F, 4F/3) on c_lab and, for a
+  clustered cell-estimand, the band c_fac < F (each tested when it holds >= 200 replicates); rule
+  2' gains, per group, the pooled near-floor band, read against the 99% Clopper-Pearson bar 0.92
+  only (tested when it holds >= 2000 replicates, where a calibrated band fails the bar with
+  probability 0.002; a smaller band is reported, not tested; not merged, not in the 0.95 Holm
+  family). At 400 replicates the bar fails a calibrated band in 0.62 of runs (r52_c1.txt).
+
+The overlapping bands are simulated from disjoint atoms (cell, estimand, c_lab band, near-floor,
+c_fac < F), so a replicate counts once in each band that holds it. Everything else is r51_oc.py:
+counts, multiplier, routing, rule 2' merging of the c_lab bands, rule 3' (a)-(c), selection,
+scenarios, NSIM and the seed.
+
+  .venv/bin/python r52_oc.py                         # out/r52_oc.txt
+  R5_TAU=0.95 .venv/bin/python r52_oc.py             # out/r52_oc_tau95.txt (b grid to 8)
+
+The C2 reproduction alone (no new bands, the reviewer's exact draws) is `r52_oc_xf.py`.
+
+Run `r51_cl.py` first (it writes the ignored `out/r51_cl_ratio.csv.gz`).
+
+Rule 1' null coverage TAU = 0.935; b grid (0, 1, 2, 3, 4); near-floor pooled bar at n >= 2000; in-sample cells W, W0.16, A3, A3_0.12 excluded from the selection.
+cross-fitted cell-estimands: 142, gated 125, routed 17
+
+At F = 15: 241 rule 1' bands of >= 200 (each gives two tests); near-floor pooled bands tested: ['armmean', 'contrast'], reported only: ['att']
+  b=0, F=15: pooled near-floor coverage armmean 0.932 (n 6380), att 0.984 (n 578, reported), contrast 0.936 (n 6387)
+  b=1, F=15: pooled near-floor coverage armmean 0.938 (n 6380), att 0.984 (n 578, reported), contrast 0.941 (n 6387)
+  b=2, F=15: pooled near-floor coverage armmean 0.942 (n 6380), att 0.986 (n 578, reported), contrast 0.944 (n 6387)
+  b=3, F=15: pooled near-floor coverage armmean 0.947 (n 6380), att 0.990 (n 578, reported), contrast 0.949 (n 6387)
+  b=4, F=15: pooled near-floor coverage armmean 0.953 (n 6380), att 0.990 (n 578, reported), contrast 0.953 (n 6387)
+
+== scenario plug-in, declared (rule 3' (a) and (b)): pass probability of each (b, F)
+      F=10     F=15     F=20     F=25     
+b=0:  0.000    0.000    0.051    0.000    
+b=1:  0.000    0.515    0.059    0.000    
+b=2:  0.000    0.723    0.054    0.000    
+b=3:  0.000    0.856    0.048    0.000    
+b=4:  0.000    0.907    0.037    0.000    
+selected: b=1,F=15 0.492, b=2,F=15 0.311, b=3,F=15 0.096, b=0,F=20 0.051, b=1,F=20 0.026, review (top of grid) 0.014, b=2,F=20 0.007, review 0.003, b=3,F=20 0.001
+
+== scenario plug-in, without rule 3' (b): pass probability of each (b, F)
+      F=10     F=15     F=20     F=25     
+b=0:  0.000    0.000    0.051    0.000    
+b=1:  0.000    0.515    0.059    0.000    
+b=2:  0.000    0.723    0.054    0.000    
+b=3:  0.000    0.856    0.048    0.000    
+b=4:  0.000    0.907    0.037    0.000    
+selected: b=1,F=15 0.492, b=2,F=15 0.311, b=3,F=15 0.096, b=0,F=20 0.051, b=1,F=20 0.026, review (top of grid) 0.014, b=2,F=20 0.007, review 0.003, b=3,F=20 0.001
+
+   plug-in: failure probability of rule 1' (all bands) / of the rule 2' near-floor CP bar, F = 15: b=0 0.732 / 0.193; b=1 0.411 / 0.000; b=2 0.253 / 0.000; b=3 0.118 / 0.000; b=4 0.062 / 0.000
+
+== scenario calibrated, declared (rule 3' (a) and (b)): pass probability of each (b, F)
+      F=10     F=15     F=20     F=25     
+b=0:  0.956    0.956    0.992    0.991    
+b=1:  0.949    0.952    0.987    0.986    
+b=2:  0.952    0.962    0.991    0.994    
+b=3:  0.957    0.958    0.990    0.988    
+b=4:  0.955    0.958    0.991    0.991    
+selected: b=0,F=10 0.956, b=0,F=15 0.043, b=0,F=20 0.002
+
+== scenario calibrated, without rule 3' (b): pass probability of each (b, F)
+      F=10     F=15     F=20     F=25     
+b=0:  0.956    0.956    0.992    0.991    
+b=1:  0.949    0.952    0.987    0.986    
+b=2:  0.952    0.962    0.991    0.994    
+b=3:  0.957    0.958    0.990    0.988    
+b=4:  0.955    0.958    0.991    0.991    
+selected: b=0,F=10 0.956, b=0,F=15 0.043, b=0,F=20 0.002
+
+   calibrated: failure probability of rule 1' (all bands) / of the rule 2' near-floor CP bar, F = 15: b=0 0.000 / 0.000; b=1 0.000 / 0.000; b=2 0.000 / 0.000; b=3 0.000 / 0.000; b=4 0.000 / 0.000
+
+== scenario D3 - 0.005, declared (rule 3' (a) and (b)): pass probability of each (b, F)
+      F=10     F=15     F=20     F=25     
+b=0:  0.000    0.000    0.000    0.000    
+b=1:  0.000    0.001    0.040    0.000    
+b=2:  0.000    0.290    0.043    0.000    
+b=3:  0.000    0.711    0.052    0.000    
+b=4:  0.000    0.834    0.051    0.000    
+selected: b=3,F=15 0.467, b=2,F=15 0.280, review (top of grid) 0.135, b=1,F=20 0.040, review 0.036, b=2,F=20 0.033, b=3,F=20 0.009, b=1,F=15 0.001
+
+== scenario D3 - 0.005, without rule 3' (b): pass probability of each (b, F)
+      F=10     F=15     F=20     F=25     
+b=0:  0.000    0.000    0.000    0.000    
+b=1:  0.000    0.001    0.040    0.000    
+b=2:  0.000    0.290    0.043    0.000    
+b=3:  0.000    0.711    0.052    0.000    
+b=4:  0.000    0.834    0.051    0.000    
+selected: b=3,F=15 0.467, b=2,F=15 0.280, review (top of grid) 0.135, b=1,F=20 0.040, review 0.036, b=2,F=20 0.033, b=3,F=20 0.009, b=1,F=15 0.001
+
+   D3 - 0.005: failure probability of rule 1' (all bands) / of the rule 2' near-floor CP bar, F = 15: b=0 0.904 / 0.795; b=1 0.625 / 0.120; b=2 0.471 / 0.007; b=3 0.260 / 0.000; b=4 0.130 / 0.000
+

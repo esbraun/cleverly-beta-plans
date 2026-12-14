@@ -1,0 +1,26 @@
+ATT control count, mix law (true g), k, hi -> median (p10,p90)
+6 0.9 [21.8 18.5 25.4]
+15 0.8 [77.3 69.3 87. ]
+30 0.9 [66.4 57.4 75.3]
+30 0.85 [100.1  89.2 111.1]
+30 0.8 [135.4 123.4 148.3]
+30 0.7 [203.7 190.7 219.5]
+smooth law g=expit(a+b*w0): treated count 1/g, ATT control g/(1-g), share of rows with g<0.0147
+1.5 -5.5 treated [7.5 3.6] ctrlATT 298.7 P(g<bound) 0.81 mean g 0.012
+1.5 -5 treated [10.   4.5] ctrlATT 328.4 P(g<bound) 0.7 mean g 0.018
+1.5 -4.5 treated [16.2  7.3] ctrlATT 319.7 P(g<bound) 0.58 mean g 0.029
+1.5 -4 treated [23.1 11.6] ctrlATT 342.8 P(g<bound) 0.45 mean g 0.044
+1.5 -3.5 treated [34.5 18.7] ctrlATT 352.8 P(g<bound) 0.32 mean g 0.066
+1.5 -3 treated [50.8 25.2] ctrlATT 359.8 P(g<bound) 0.21 mean g 0.097
+2.0 -5.5 treated [8.7 3.3] ctrlATT 147.5 P(g<bound) 0.74 mean g 0.022
+2.0 -5 treated [11.3  4.1] ctrlATT 159.4 P(g<bound) 0.65 mean g 0.032
+2.0 -4.5 treated [13.8  5.4] ctrlATT 170.9 P(g<bound) 0.56 mean g 0.047
+2.0 -4 treated [20.8  7.7] ctrlATT 180.4 P(g<bound) 0.46 mean g 0.067
+2.0 -3.5 treated [28.2 12.3] ctrlATT 197.5 P(g<bound) 0.36 mean g 0.095
+2.0 -3 treated [39.9 14.2] ctrlATT 184.4 P(g<bound) 0.27 mean g 0.129
+2.5 -5.5 treated [9.2 3.1] ctrlATT 95.2 P(g<bound) 0.7 mean g 0.037
+2.5 -5 treated [11.6  3.7] ctrlATT 100.4 P(g<bound) 0.63 mean g 0.052
+2.5 -4.5 treated [15.5  4.9] ctrlATT 109.2 P(g<bound) 0.55 mean g 0.071
+2.5 -4 treated [21.3  6.2] ctrlATT 121.2 P(g<bound) 0.47 mean g 0.096
+2.5 -3.5 treated [25.7  8.1] ctrlATT 112.2 P(g<bound) 0.39 mean g 0.126
+2.5 -3 treated [36.9 11. ] ctrlATT 110.9 P(g<bound) 0.32 mean g 0.163

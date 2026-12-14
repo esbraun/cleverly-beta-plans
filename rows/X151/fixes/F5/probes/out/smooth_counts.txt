@@ -1,0 +1,13 @@
+smooth law: logit g = logit(gmin) + b*Phi(w0); treated 1/g count, variance-share count, ATT control count, share g<0.0147
+0.01 2 gmax 0.07 treated med(p10) 48.4 (39.8) vs-count 28.5 ATTctrl 1473 bound-share(treated) 0.08
+0.01 3 gmax 0.17 treated med(p10) 68.1 (58.6) vs-count 24.9 ATTctrl 1122 bound-share(treated) 0.03
+0.01 4 gmax 0.36 treated med(p10) 84.9 (74.5) vs-count 20.2 ATTctrl 821 bound-share(treated) 0.01
+0.01 5 gmax 0.60 treated med(p10) 106.4 (91.9) vs-count 17.3 ATTctrl 564 bound-share(treated) 0.01
+0.02 2 gmax 0.13 treated med(p10) 90.0 (79.1) vs-count 46.3 ATTctrl 1428 bound-share(treated) 0.00
+0.02 3 gmax 0.29 treated med(p10) 121.5 (107.3) vs-count 38.2 ATTctrl 1054 bound-share(treated) 0.00
+0.02 4 gmax 0.53 treated med(p10) 156.3 (140.4) vs-count 32.8 ATTctrl 726 bound-share(treated) 0.00
+0.02 5 gmax 0.75 treated med(p10) 186.9 (162.6) vs-count 27.1 ATTctrl 462 bound-share(treated) 0.00
+0.03 2 gmax 0.19 treated med(p10) 132.0 (120.5) vs-count 69.7 ATTctrl 1385 bound-share(treated) 0.00
+0.03 3 gmax 0.38 treated med(p10) 178.7 (165.1) vs-count 59.3 ATTctrl 996 bound-share(treated) 0.00
+0.03 4 gmax 0.63 treated med(p10) 224.1 (208.6) vs-count 50.5 ATTctrl 658 bound-share(treated) 0.00
+0.03 5 gmax 0.82 treated med(p10) 268.2 (245.7) vs-count 44.1 ATTctrl 400 bound-share(treated) 0.00

@@ -1,0 +1,22 @@
+05:36:07 phase B shard 2/3: 20 units, jobs 4, key 45d84bab81_a8e33bfe54, {'plans_commit': '45d84bab81a5d259891afb560947526669916aa7', 'plans_dirty': False, 'cleverly_commit': 'a8e33bfe54560aaab0459c1cd89ac5bfeda4e109', 'cleverly_dirty': False, 'cleverly_path': '/tmp/x151-d5/wt/src/cleverly/__init__.py', 'python': '3.13.14', 'numpy': '2.5.5', 'pandas': '3.1.2', 'scipy': '1.18.1', 'sklearn': '1.9.1', 'nproc': 4, 'seed_name': 'x151-f5-d5', 'study': 'X151-F5 D5'}
+06:00:36 1/20 SLcal_noid 70-80 cpu/rep 144.901s errors 0
+06:00:45 2/20 SLcal_noid 100-110 cpu/rep 145.851s errors 0
+06:00:47 3/20 SLcal_noid 10-20 cpu/rep 145.934s errors 0
+06:00:51 4/20 SLcal_noid 40-50 cpu/rep 146.381s errors 0
+06:24:25 5/20 SLcal_noid 130-140 cpu/rep 141.183s errors 0
+06:24:39 6/20 SLcal_noid 190-200 cpu/rep 141.290s errors 0
+06:24:40 7/20 SLcal_noid 160-170 cpu/rep 141.651s errors 0
+06:24:41 8/20 SLcal_noid 220-230 cpu/rep 141.344s errors 0
+06:48:12 9/20 SLcal_noid 250-260 cpu/rep 140.950s errors 0
+06:48:28 10/20 SLcal_noid 280-290 cpu/rep 141.258s errors 0
+06:48:31 11/20 SLcal_noid 310-320 cpu/rep 141.195s errors 0
+06:48:41 12/20 SLcal_noid 340-350 cpu/rep 142.130s errors 0
+07:10:30 13/20 SLcal_noid 370-380 cpu/rep 132.630s errors 0
+07:10:35 14/20 SLcal_noid 400-410 cpu/rep 131.516s errors 0
+07:10:45 15/20 SLcal_noid 430-440 cpu/rep 132.178s errors 0
+07:10:46 16/20 SLcal_noid 460-470 cpu/rep 131.323s errors 0
+07:32:04 17/20 SLcal_noid 520-530 cpu/rep 128.170s errors 0
+07:32:08 18/20 SLcal_noid 490-500 cpu/rep 128.798s errors 0
+07:32:19 19/20 SLcal_noid 550-560 cpu/rep 128.506s errors 0
+07:32:22 20/20 SLcal_noid 580-590 cpu/rep 128.704s errors 0
+07:32:22 phase B shard 2/3 finished

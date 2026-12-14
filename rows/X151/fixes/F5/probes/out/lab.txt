@@ -1,0 +1,2 @@
+('ate', 'ey1', 'ey0', 'att') {'ate': ('supported', 'T02.binary'), 'ey1': ('supported', 'T02.binary'), 'ey0': ('supported', 'T02.binary'), 'att': ('supported', 'T02.binary')}
+('ate', 'ey1', 'ey0') {'ate': ('supported', 'T02.binary'), 'ey1': ('supported', 'T02.binary'), 'ey0': ('supported', 'T02.binary')}

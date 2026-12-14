@@ -1,0 +1,33 @@
+                           10%    50%
+cell    est                          
+A3      ate[1.0 vs 0.0]  820.4  853.3
+        ate[2.0 vs 0.0]   31.5   41.3
+        ey[0.0]          833.5  875.0
+        ey[1.0]          831.2  872.7
+        ey[2.0]           31.5   41.3
+A3_0.12 ate[1.0 vs 0.0]  790.5  815.9
+        ate[2.0 vs 0.0]  197.3  225.6
+        ey[0.0]          801.2  834.3
+        ey[1.0]          799.1  832.0
+        ey[2.0]          197.3  225.6
+W       ate               19.4   29.6
+        ey0               41.0   69.7
+        ey1               19.8   30.1
+W0.16   ate               43.0   70.1
+        ey0               44.0   73.7
+        ey1               70.6   94.5
+b=1 rung  15: n= 31860 pooled 0.944; worst cell-est ('W', 'ey1') 0.923 (n=1940)
+b=1 rung  30: n= 29509 pooled 0.946; worst cell-est ('W', 'ey1') 0.923 (n=1006)
+b=1 rung  60: n= 22120 pooled 0.947; worst cell-est ('W0.16', 'ey0') 0.935 (n=1443)
+b=1 rung 120: n= 16244 pooled 0.949; worst cell-est ('A3', 'ey[0.0]') 0.945 (n=2000)
+b=1 rung 240: n= 13026 pooled 0.950; worst cell-est ('A3', 'ey[0.0]') 0.945 (n=2000)
+b=2 rung  15: n= 31860 pooled 0.946; worst cell-est ('W', 'ey1') 0.930 (n=1940)
+b=2 rung  30: n= 29509 pooled 0.947; worst cell-est ('W', 'ey1') 0.929 (n=1006)
+b=2 rung  60: n= 22120 pooled 0.948; worst cell-est ('W0.16', 'ey0') 0.938 (n=1443)
+b=2 rung 120: n= 16244 pooled 0.949; worst cell-est ('A3', 'ey[0.0]') 0.945 (n=2000)
+b=2 rung 240: n= 13026 pooled 0.951; worst cell-est ('A3', 'ey[0.0]') 0.945 (n=2000)
+b=3 rung  15: n= 31860 pooled 0.947; worst cell-est ('W', 'ey1') 0.932 (n=1940)
+b=3 rung  30: n= 29509 pooled 0.948; worst cell-est ('W', 'ey1') 0.931 (n=1006)
+b=3 rung  60: n= 22120 pooled 0.949; worst cell-est ('W0.16', 'ey0') 0.940 (n=1443)
+b=3 rung 120: n= 16244 pooled 0.950; worst cell-est ('A3', 'ey[0.0]') 0.945 (n=2000)
+b=3 rung 240: n= 13026 pooled 0.951; worst cell-est ('A3', 'ey[0.0]') 0.945 (n=2000)

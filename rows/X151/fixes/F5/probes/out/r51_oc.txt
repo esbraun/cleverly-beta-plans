@@ -1,0 +1,100 @@
+Rev 5.1: operating characteristics of the fresh-run selection on the declared rev 5.1 counts.
+
+EXPLORATORY: the plug-in truths are D3 phase A's (viewed) corrected coverages per gated
+cell-estimand and band. Declared design read here (plan 6b.3 and 6b.5, rev 5.1):
+
+- label count c_lab = row vs of the bounding arm (ATE: minimum over arms); `sparse_arm_plugin`
+  below F; the bands [F, 2F), [2F, 4F), [4F, inf) are on c_lab;
+- factor count c_fac = c_lab for an unclustered fit, the cluster count vs_cl for a clustered fit
+  (ATE: minimum over arms), approximated per replicate as vs_fit x (t_vs_cl / t_vs) from
+  `out/r51_cl_ratio.csv.gz` (true g, seed-regenerated);
+- half-width multiplier sqrt(1 + (2 + b)/c_fac) x t(c_lab - 1)/z on the shipped interval;
+- routed: the declared factor count on the true bounded g has p1 >= 400 (t_ columns; for the fresh
+  run the same computation on the x151-f5-d4 seeds, before any fit); everything else is gated,
+  the two clustered controls included.
+
+Rules simulated: rule 1' (per cell-estimand and band with >= 200 replicates, Binomial H0 coverage
+>= TAU, Holm at FWER 0.01 over 2 x bins tests; the SE-ratio tests counted in m, not simulated);
+rule 2' (per group, pooled bands, < 400 merges down, no band of 400 = unresolved; Holm at 0.01 over
+one-sided Binomial tests of H0 coverage >= 0.95, and every band's 99% Clopper-Pearson lower end
+>= 0.92, which replaces rev 5's point >= 0.94 clause); rule 3' (a) label share c_lab >= F in
+>= 0.99 of 2000 control fits per estimand, simulated; (b) unclustered inertness, median multiplier
+<= 1.02 and p90 <= 1.06 on the row count of iid_equal100 (the stand-in for the new unclustered
+control), gated; and (c) the clustered controls' width, reported against a tentative cap (median
+<= 1.25, p90 <= 1.75) to show what such a cap would do, not gated. (b) and (c) are deterministic
+given the counts and are read, not simulated.
+Selection: smallest b, then smallest F; a selection at the top of the b grid returns to review.
+Scenarios: plug-in (D3 rates), calibrated (every band 0.95, shares 1), D3 - 0.005.
+
+  .venv/bin/python r51_oc.py                 # out/r51_oc.txt
+  R5_TAU=0.95 .venv/bin/python r51_oc.py     # out/r51_oc_tau95.txt (b grid to 8)
+
+Rule 1' null coverage TAU = 0.935; b grid (0, 1, 2, 3, 4).
+cell-estimands: 158, gated 135, routed 23; clustered cell-estimands gated: 42
+routed (declared factor count p1 >= 400 on the true g): A3:ate[1.0 vs 0.0], A3:ey[0.0], A3:ey[1.0], A3_0.12:ate[1.0 vs 0.0], A3_0.12:ey[0.0], A3_0.12:ey[1.0], ATT30_0.6_noid:ey0, ATT30_0.7_noid:ey0, S0.01_2:att, S0.01_2:ey0, S0.01_4:ey0, S0.02_2:att, S0.02_2:ey0, S0.02_3:att, S0.02_3:ey0, S0.02_4:ey0, S0.03_3:att, S0.03_3:ey0, S0.04_4:ey0, SATT0.01_3:ey1, SATT0.02_2:ey1, SATT0.02_3:ey1, SATT0.03_3:ey1
+
+Rule 3' (b), (c), deterministic: multiplier median / p90
+b=0: unclustered (iid row count) 1.009 / 1.028 ok; clustered controls worst p90 ('ct_equal100', 'att') 1.114 / 1.344 within the tentative cap
+b=1: unclustered (iid row count) 1.011 / 1.034 ok; clustered controls worst p90 ('ct_equal100', 'att') 1.163 / 1.479 within the tentative cap
+b=2: unclustered (iid row count) 1.013 / 1.040 ok; clustered controls worst p90 ('ct_equal100', 'att') 1.211 / 1.602 within the tentative cap
+b=3: unclustered (iid row count) 1.015 / 1.047 ok; clustered controls worst p90 ('ct_equal100', 'att') 1.257 / 1.717 over the tentative cap
+b=4: unclustered (iid row count) 1.017 / 1.053 ok; clustered controls worst p90 ('ct_equal100', 'att') 1.301 / 1.824 over the tentative cap
+
+Plug-in rates, gated clustered cell-estimands at b = 0 and 2 (F = 15, every band pooled):
+ b=0: ATT30_0.7_id:ate 0.939, ATT30_0.7_id:ey0 0.964, ATT30_0.7_id:ey1 0.936, ATT30_0.85_id:ate 0.938, ATT30_0.85_id:ey0 0.971, ATT30_0.85_id:ey1 0.936, ATT30_0.8_id:ate 0.943, ATT30_0.8_id:ey0 0.962, ATT30_0.8_id:ey1 0.933, L0.01_id:ate 0.919, L0.01_id:ey0 0.957, L0.01_id:ey1 0.913, L0.02_id:ate 0.953, L0.02_id:ey0 0.954, L0.02_id:ey1 0.943, L0.03_id:ate 0.961, L0.03_id:ey0 0.953, L0.03_id:ey1 0.956, L0.04_id:ate 0.962, L0.04_id:ey0 0.957, L0.04_id:ey1 0.958, L0.05_id:ate 0.963, L0.05_id:ey0 0.952, L0.05_id:ey1 0.961, L0.07_id:ate 0.968, L0.07_id:ey0 0.949, L0.07_id:ey1 0.959, L0.12_id:ate 0.958, L0.12_id:ey0 0.947, L0.12_id:ey1 0.956, L0.1_id:ate 0.956, L0.1_id:ey0 0.940, L0.1_id:ey1 0.949, ct_equal100:ate 0.966, ct_equal100:att 0.967, ct_equal100:ey0 0.959, ct_equal100:ey1 0.960, iid_equal100:ate 0.954, iid_equal100:att 0.955, iid_equal100:ey0 0.959, iid_equal100:ey1 0.946, mix6_id:ate 0.970
+ b=2: ATT30_0.7_id:ate 0.948, ATT30_0.7_id:ey0 0.966, ATT30_0.7_id:ey1 0.946, ATT30_0.85_id:ate 0.952, ATT30_0.85_id:ey0 0.976, ATT30_0.85_id:ey1 0.948, ATT30_0.8_id:ate 0.950, ATT30_0.8_id:ey0 0.969, ATT30_0.8_id:ey1 0.942, L0.01_id:ate 0.933, L0.01_id:ey0 0.962, L0.01_id:ey1 0.928, L0.02_id:ate 0.961, L0.02_id:ey0 0.959, L0.02_id:ey1 0.957, L0.03_id:ate 0.969, L0.03_id:ey0 0.961, L0.03_id:ey1 0.964, L0.04_id:ate 0.970, L0.04_id:ey0 0.963, L0.04_id:ey1 0.963, L0.05_id:ate 0.967, L0.05_id:ey0 0.958, L0.05_id:ey1 0.968, L0.07_id:ate 0.973, L0.07_id:ey0 0.956, L0.07_id:ey1 0.963, L0.12_id:ate 0.966, L0.12_id:ey0 0.953, L0.12_id:ey1 0.958, L0.1_id:ate 0.962, L0.1_id:ey0 0.950, L0.1_id:ey1 0.954, ct_equal100:ate 0.974, ct_equal100:att 0.980, ct_equal100:ey0 0.967, ct_equal100:ey1 0.967, iid_equal100:ate 0.956, iid_equal100:att 0.958, iid_equal100:ey0 0.963, iid_equal100:ey1 0.950, mix6_id:ate 0.975
+
+== scenario plug-in, declared (rule 3' (a) and (b)): pass probability of each (b, F)
+      F=10     F=15     F=20     F=25     
+b=0:  0.000    0.000    0.034    0.000    
+b=1:  0.000    0.458    0.044    0.000    
+b=2:  0.000    0.741    0.053    0.000    
+b=3:  0.000    0.878    0.052    0.000    
+b=4:  0.000    0.927    0.052    0.000    
+selected: b=1,F=15 0.441, b=2,F=15 0.382, b=3,F=15 0.099, b=0,F=20 0.034, b=1,F=20 0.024, review (top of grid) 0.015, b=2,F=20 0.004, b=3,F=20 0.002
+
+== scenario plug-in, without rule 3' (b): pass probability of each (b, F)
+      F=10     F=15     F=20     F=25     
+b=0:  0.000    0.000    0.034    0.000    
+b=1:  0.000    0.458    0.044    0.000    
+b=2:  0.000    0.741    0.053    0.000    
+b=3:  0.000    0.878    0.052    0.000    
+b=4:  0.000    0.927    0.052    0.000    
+selected: b=1,F=15 0.441, b=2,F=15 0.382, b=3,F=15 0.099, b=0,F=20 0.034, b=1,F=20 0.024, review (top of grid) 0.015, b=2,F=20 0.004, b=3,F=20 0.002
+
+== scenario calibrated, declared (rule 3' (a) and (b)): pass probability of each (b, F)
+      F=10     F=15     F=20     F=25     
+b=0:  0.962    0.959    0.989    0.986    
+b=1:  0.962    0.957    0.994    0.990    
+b=2:  0.960    0.955    0.991    0.989    
+b=3:  0.965    0.957    0.993    0.989    
+b=4:  0.947    0.949    0.988    0.991    
+selected: b=0,F=10 0.962, b=0,F=15 0.036, b=0,F=20 0.002
+
+== scenario calibrated, without rule 3' (b): pass probability of each (b, F)
+      F=10     F=15     F=20     F=25     
+b=0:  0.962    0.959    0.989    0.986    
+b=1:  0.962    0.957    0.994    0.990    
+b=2:  0.960    0.955    0.991    0.989    
+b=3:  0.965    0.957    0.993    0.989    
+b=4:  0.947    0.949    0.988    0.991    
+selected: b=0,F=10 0.962, b=0,F=15 0.036, b=0,F=20 0.002
+
+== scenario D3 - 0.005, declared (rule 3' (a) and (b)): pass probability of each (b, F)
+      F=10     F=15     F=20     F=25     
+b=0:  0.000    0.000    0.000    0.000    
+b=1:  0.000    0.000    0.015    0.000    
+b=2:  0.000    0.173    0.040    0.000    
+b=3:  0.000    0.723    0.050    0.000    
+b=4:  0.000    0.847    0.043    0.000    
+selected: b=3,F=15 0.563, review (top of grid) 0.180, b=2,F=15 0.170, b=2,F=20 0.035, review 0.029, b=1,F=20 0.015, b=3,F=20 0.009
+
+== scenario D3 - 0.005, without rule 3' (b): pass probability of each (b, F)
+      F=10     F=15     F=20     F=25     
+b=0:  0.000    0.000    0.000    0.000    
+b=1:  0.000    0.000    0.015    0.000    
+b=2:  0.000    0.173    0.040    0.000    
+b=3:  0.000    0.723    0.050    0.000    
+b=4:  0.000    0.847    0.043    0.000    
+selected: b=3,F=15 0.563, review (top of grid) 0.180, b=2,F=15 0.170, b=2,F=20 0.035, review 0.029, b=1,F=20 0.015, b=3,F=20 0.009
+

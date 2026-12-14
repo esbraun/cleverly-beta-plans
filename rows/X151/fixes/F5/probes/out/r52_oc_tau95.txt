@@ -1,0 +1,112 @@
+Rev 5.2: operating characteristics of the fresh-run selection, in-sample cells excluded, with
+the rev 5.2 near-floor bands.
+
+EXPLORATORY: the plug-in truths are D3 phase A's (viewed) corrected coverages. This is
+`r51_oc.py` with two changes (plan 6b.5, rev 5.2):
+
+- C2 of the confirmation of rev 5.1: the in-sample cells W, W0.16, A3 and A3_0.12 are dropped
+  before the selection, which 6b.5 declares on the three cross-fitted groups only (the
+  reviewer's reading (ii); promoted from the review's scratch `oc_xf.py`);
+- C1: rule 1' gains, per gated cell-estimand, the near-floor band [F, 4F/3) on c_lab and, for a
+  clustered cell-estimand, the band c_fac < F (each tested when it holds >= 200 replicates); rule
+  2' gains, per group, the pooled near-floor band, read against the 99% Clopper-Pearson bar 0.92
+  only (tested when it holds >= 2000 replicates, where a calibrated band fails the bar with
+  probability 0.002; a smaller band is reported, not tested; not merged, not in the 0.95 Holm
+  family). At 400 replicates the bar fails a calibrated band in 0.62 of runs (r52_c1.txt).
+
+The overlapping bands are simulated from disjoint atoms (cell, estimand, c_lab band, near-floor,
+c_fac < F), so a replicate counts once in each band that holds it. Everything else is r51_oc.py:
+counts, multiplier, routing, rule 2' merging of the c_lab bands, rule 3' (a)-(c), selection,
+scenarios, NSIM and the seed.
+
+  .venv/bin/python r52_oc.py                         # out/r52_oc.txt
+  R5_TAU=0.95 .venv/bin/python r52_oc.py             # out/r52_oc_tau95.txt (b grid to 8)
+
+The C2 reproduction alone (no new bands, the reviewer's exact draws) is `r52_oc_xf.py`.
+
+Run `r51_cl.py` first (it writes the ignored `out/r51_cl_ratio.csv.gz`).
+
+Rule 1' null coverage TAU = 0.95; b grid (0, 1, 2, 3, 4, 6, 8); near-floor pooled bar at n >= 2000; in-sample cells W, W0.16, A3, A3_0.12 excluded from the selection.
+cross-fitted cell-estimands: 142, gated 125, routed 17
+
+At F = 15: 241 rule 1' bands of >= 200 (each gives two tests); near-floor pooled bands tested: ['armmean', 'contrast'], reported only: ['att']
+  b=0, F=15: pooled near-floor coverage armmean 0.932 (n 6380), att 0.984 (n 578, reported), contrast 0.936 (n 6387)
+  b=1, F=15: pooled near-floor coverage armmean 0.938 (n 6380), att 0.984 (n 578, reported), contrast 0.941 (n 6387)
+  b=2, F=15: pooled near-floor coverage armmean 0.942 (n 6380), att 0.986 (n 578, reported), contrast 0.944 (n 6387)
+  b=3, F=15: pooled near-floor coverage armmean 0.947 (n 6380), att 0.990 (n 578, reported), contrast 0.949 (n 6387)
+  b=4, F=15: pooled near-floor coverage armmean 0.953 (n 6380), att 0.990 (n 578, reported), contrast 0.953 (n 6387)
+  b=6, F=15: pooled near-floor coverage armmean 0.961 (n 6380), att 0.990 (n 578, reported), contrast 0.960 (n 6387)
+  b=8, F=15: pooled near-floor coverage armmean 0.966 (n 6380), att 0.993 (n 578, reported), contrast 0.967 (n 6387)
+
+== scenario plug-in, declared (rule 3' (a) and (b)): pass probability of each (b, F)
+      F=10     F=15     F=20     F=25     
+b=0:  0.000    0.000    0.003    0.000    
+b=1:  0.000    0.003    0.025    0.000    
+b=2:  0.000    0.015    0.035    0.000    
+b=3:  0.000    0.095    0.033    0.000    
+b=4:  0.000    0.243    0.033    0.000    
+b=6:  0.000    0.000    0.000    0.000    
+b=8:  0.000    0.000    0.000    0.000    
+selected: review 0.590, b=4,F=15 0.200, b=3,F=15 0.084, b=2,F=20 0.034, b=3,F=20 0.026, b=1,F=20 0.025, b=4,F=20 0.021, b=2,F=15 0.015, b=0,F=20 0.003, b=1,F=15 0.003
+
+== scenario plug-in, without rule 3' (b): pass probability of each (b, F)
+      F=10     F=15     F=20     F=25     
+b=0:  0.000    0.000    0.003    0.000    
+b=1:  0.000    0.003    0.025    0.000    
+b=2:  0.000    0.015    0.035    0.000    
+b=3:  0.000    0.095    0.033    0.000    
+b=4:  0.000    0.243    0.033    0.000    
+b=6:  0.000    0.702    0.052    0.000    
+b=8:  0.000    0.898    0.045    0.000    
+selected: b=6,F=15 0.412, b=4,F=15 0.200, review (top of grid) 0.150, b=3,F=15 0.084, b=2,F=20 0.034, b=3,F=20 0.026, b=1,F=20 0.025, b=4,F=20 0.021, review 0.019, b=2,F=15 0.015, b=6,F=20 0.009, b=0,F=20 0.003, b=1,F=15 0.003
+
+   plug-in: failure probability of rule 1' (all bands) / of the rule 2' near-floor CP bar, F = 15: b=0 1.000 / 0.193; b=1 0.997 / 0.000; b=2 0.986 / 0.000; b=3 0.902 / 0.000; b=4 0.748 / 0.000; b=6 0.270 / 0.000; b=8 0.062 / 0.000
+
+== scenario calibrated, declared (rule 3' (a) and (b)): pass probability of each (b, F)
+      F=10     F=15     F=20     F=25     
+b=0:  0.945    0.950    0.986    0.987    
+b=1:  0.957    0.953    0.986    0.980    
+b=2:  0.951    0.957    0.989    0.984    
+b=3:  0.957    0.958    0.988    0.984    
+b=4:  0.948    0.948    0.983    0.990    
+b=6:  0.966    0.951    0.980    0.993    
+b=8:  0.953    0.952    0.984    0.986    
+selected: b=0,F=10 0.945, b=0,F=15 0.051, b=0,F=20 0.004
+
+== scenario calibrated, without rule 3' (b): pass probability of each (b, F)
+      F=10     F=15     F=20     F=25     
+b=0:  0.945    0.950    0.986    0.987    
+b=1:  0.957    0.953    0.986    0.980    
+b=2:  0.951    0.957    0.989    0.984    
+b=3:  0.957    0.958    0.988    0.984    
+b=4:  0.948    0.948    0.983    0.990    
+b=6:  0.966    0.951    0.980    0.993    
+b=8:  0.953    0.952    0.984    0.986    
+selected: b=0,F=10 0.945, b=0,F=15 0.051, b=0,F=20 0.004
+
+   calibrated: failure probability of rule 1' (all bands) / of the rule 2' near-floor CP bar, F = 15: b=0 0.002 / 0.000; b=1 0.002 / 0.000; b=2 0.002 / 0.000; b=3 0.004 / 0.000; b=4 0.003 / 0.000; b=6 0.005 / 0.000; b=8 0.005 / 0.000
+
+== scenario D3 - 0.005, declared (rule 3' (a) and (b)): pass probability of each (b, F)
+      F=10     F=15     F=20     F=25     
+b=0:  0.000    0.000    0.000    0.000    
+b=1:  0.000    0.000    0.004    0.000    
+b=2:  0.000    0.001    0.007    0.000    
+b=3:  0.000    0.009    0.017    0.000    
+b=4:  0.000    0.060    0.033    0.000    
+b=6:  0.000    0.000    0.000    0.000    
+b=8:  0.000    0.000    0.000    0.000    
+selected: review 0.875, b=4,F=15 0.058, b=4,F=20 0.030, b=3,F=20 0.016, b=3,F=15 0.008, b=2,F=20 0.007, b=1,F=20 0.004, b=2,F=15 0.001
+
+== scenario D3 - 0.005, without rule 3' (b): pass probability of each (b, F)
+      F=10     F=15     F=20     F=25     
+b=0:  0.000    0.000    0.000    0.000    
+b=1:  0.000    0.000    0.004    0.000    
+b=2:  0.000    0.001    0.007    0.000    
+b=3:  0.000    0.009    0.017    0.000    
+b=4:  0.000    0.060    0.033    0.000    
+b=6:  0.000    0.440    0.036    0.000    
+b=8:  0.000    0.844    0.047    0.000    
+selected: review (top of grid) 0.401, b=6,F=15 0.389, review 0.068, b=4,F=15 0.058, b=4,F=20 0.030, b=6,F=20 0.018, b=3,F=20 0.016, b=3,F=15 0.008, b=2,F=20 0.007, b=1,F=20 0.004, b=2,F=15 0.001
+
+   D3 - 0.005: failure probability of rule 1' (all bands) / of the rule 2' near-floor CP bar, F = 15: b=0 1.000 / 0.799; b=1 1.000 / 0.112; b=2 1.000 / 0.006; b=3 0.991 / 0.000; b=4 0.938 / 0.000; b=6 0.543 / 0.000; b=8 0.127 / 0.000
+

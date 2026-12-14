@@ -1,0 +1,885 @@
+D5 selection, key 9daf50e223_a8e33bfe54, provenance [('9daf50e2236e299102083cba9758112bd57aad85', 'a8e33bfe54560aaab0459c1cd89ac5bfeda4e109', 'x151-f5-d5')]
+errored replicates: 0
+routing.json: 173 cross-fitted readings, 17 routed; agrees with the units
+readings: contrast 46, arm mean 74, ATT 33, in-sample 47
+
+The grid (selection on the three cross-fitted groups):
+  b=0 F=10: FAIL; rule 1': m 456, min p 5.68e-135 vs 2.19e-05, Holm rejects 30; rule 2' Holm rejects 3; 3'(a) law-average share ate 0.9984, att 0.9984, ey0 0.9990, ey1 0.9994 fail [] (per cell: iid_equal100 ate 0.9955, iid_equal100 ey1 0.9985, iid_equal100 ey0 0.9970, iid_equal100 att 0.9960, iid_equal100_noid ate 0.9980, iid_equal100_noid ey1 0.9990, iid_equal100_noid ey0 0.9990, iid_equal100_noid att 0.9975, ct_equal100 ate 1.0000, ct_equal100 ey1 1.0000, ct_equal100 ey0 1.0000, ct_equal100 att 1.0000); 3'(b) median 1.0083 p90 1.0215
+      rule 2': contrast fail [[4F,inf) n 31629 cov 0.9553 CP 0.9522, [2F,4F) n 48154 cov 0.9502 CP 0.9476, [F,2F) n 11645 cov 0.9170 CP 0.9102] near n 2356 cov 0.8744 CP 0.8558
+      rule 2': arm mean fail [[4F,inf) n 89176 cov 0.9533 CP 0.9515, [2F,4F) n 46652 cov 0.9487 CP 0.9461, [F,2F) n 11638 cov 0.9109 CP 0.9039] near n 2354 cov 0.8641 CP 0.8449
+      rule 2': ATT fail [[4F,inf) n 57140 cov 0.9511 CP 0.9487, [2F,4F) n 5052 cov 0.9477 CP 0.9391, [F,2F) n 2738 cov 0.9116 CP 0.8967] near n 958 cov 0.9050 CP 0.8780 (reported)
+      rule 1' rejected: L0.01_noid ey1 [F,4F/3) SE ratio p 5.68e-135
+      rule 1' rejected: L0.01_noid ey1 [F,2F) SE ratio p 5.84e-131
+      rule 1' rejected: L0.01_id ey1 [F,2F) SE ratio p 5.24e-114
+      rule 1' rejected: L0.01_id ey1 [F,4F/3) SE ratio p 1.02e-111
+      rule 1' rejected: L0.01_noid ate [F,4F/3) SE ratio p 2.28e-106
+      rule 1' rejected: L0.01_noid ate [F,2F) SE ratio p 4.98e-94
+      rule 1' rejected: L0.01_id ate [F,2F) SE ratio p 2.18e-84
+      rule 1' rejected: L0.01_id ate [F,4F/3) SE ratio p 1.75e-82
+      rule 1' rejected: L0.01_id ey1 [F,2F) coverage p 1.15e-52
+      rule 1' rejected: L0.01_id ey1 c_fac<F SE ratio p 3.83e-45
+      rule 1' rejected: L0.01_id ey1 [F,4F/3) coverage p 2.81e-42
+      rule 1' rejected: L0.01_id ate [F,2F) coverage p 8.95e-39
+      rule 1' rejected: L0.01_id ate c_fac<F SE ratio p 6.03e-32
+      rule 1' rejected: L0.01_noid ey1 [F,2F) coverage p 2.66e-30
+      rule 1' rejected: L0.01_id ate [F,4F/3) coverage p 6.35e-29
+      rule 1' rejected: L0.01_noid ey1 [F,4F/3) coverage p 7.21e-28
+      rule 1' rejected: L0.01_noid ate [F,4F/3) coverage p 2.55e-26
+      rule 1' rejected: L0.01_noid ate [F,2F) coverage p 8.73e-24
+      rule 1' rejected: L0.01_id ey1 c_fac<F coverage p 3.00e-17
+      rule 1' rejected: ATT6_0.9_noid att [F,2F) SE ratio p 5.77e-17
+      rule 1' rejected: L0.01_id ate c_fac<F coverage p 7.54e-14
+      rule 1' rejected: ATT30_0.7_noid ey1 [F,2F) SE ratio p 1.81e-08
+      rule 1' rejected: ATT30_0.8_id ey1 [F,2F) SE ratio p 4.51e-08
+      rule 1' rejected: ATT6_0.9_noid att [F,4F/3) SE ratio p 5.17e-08
+      rule 1' rejected: ATT30_0.7_noid ate [F,2F) SE ratio p 8.79e-08
+      rule 1' rejected: ATT6_0.9_noid att [F,2F) coverage p 3.79e-07
+      rule 1' rejected: ATT30_0.8_id ate [F,2F) coverage p 8.95e-07
+      rule 1' rejected: mix6_noid att [F,2F) SE ratio p 1.00e-06
+      rule 1' rejected: ATT30_0.8_id ate [F,2F) SE ratio p 1.59e-06
+      rule 1' rejected: ATT30_0.8_id ey1 [F,2F) coverage p 2.29e-06
+  b=0 F=15: FAIL; rule 1': m 590, min p 2.37e-13 vs 1.69e-05, Holm rejects 23; rule 2' Holm rejects 2; 3'(a) law-average share ate 0.9979, att 0.9969, ey0 0.9986, ey1 0.9992 fail [] (per cell: iid_equal100 ate 0.9950, iid_equal100 ey1 0.9985, iid_equal100 ey0 0.9965, iid_equal100 att 0.9930, iid_equal100_noid ate 0.9965, iid_equal100_noid ey1 0.9985, iid_equal100_noid ey0 0.9980, iid_equal100_noid att 0.9945, ct_equal100 ate 1.0000, ct_equal100 ey1 1.0000, ct_equal100 ey0 1.0000, ct_equal100 att 1.0000); 3'(b) median 1.0083 p90 1.0215
+      rule 2': contrast fail [[4F,inf) n 20738 cov 0.9553 CP 0.9515, [2F,4F) n 27534 cov 0.9563 CP 0.9531, [F,2F) n 39146 cov 0.9437 CP 0.9406] near n 7635 cov 0.9318 CP 0.9240
+      rule 2': arm mean fail [[4F,inf) n 74904 cov 0.9533 CP 0.9513, [2F,4F) n 30279 cov 0.9543 CP 0.9511, [F,2F) n 38280 cov 0.9419 CP 0.9387] near n 7635 cov 0.9281 CP 0.9201
+      rule 2': ATT pass [[4F,inf) n 39398 cov 0.9536 CP 0.9508, [2F,4F) n 21108 cov 0.9458 CP 0.9417, [F,2F) n 2939 cov 0.9388 CP 0.9265] near n 1253 cov 0.9266 CP 0.9055 (reported)
+      rule 1' rejected: L0.01_id ey1 [F,4F/3) SE ratio p 2.37e-13
+      rule 1' rejected: L0.01_id ey1 [F,2F) SE ratio p 1.61e-12
+      rule 1' rejected: L0.01_noid ey1 [F,4F/3) SE ratio p 3.82e-12
+      rule 1' rejected: L0.01_noid ey1 [F,2F) SE ratio p 1.12e-09
+      rule 1' rejected: L0.01_id ate [F,4F/3) SE ratio p 1.39e-09
+      rule 1' rejected: L0.01_id ate [F,2F) SE ratio p 1.87e-09
+      rule 1' rejected: L0.01_id ey1 c_fac<F SE ratio p 6.89e-09
+      rule 1' rejected: ATT30_0.7_noid ey1 [F,4F/3) SE ratio p 2.18e-08
+      rule 1' rejected: L0.01_noid ate [F,4F/3) SE ratio p 5.10e-08
+      rule 1' rejected: ATT30_0.7_noid ate [F,4F/3) SE ratio p 1.53e-07
+      rule 1' rejected: L0.01_id ey1 [F,2F) coverage p 2.12e-07
+      rule 1' rejected: L0.01_id ey1 [F,4F/3) coverage p 2.16e-07
+      rule 1' rejected: L0.01_id ate [F,2F) coverage p 4.19e-07
+      rule 1' rejected: L0.01_id ate [F,4F/3) coverage p 4.34e-07
+      rule 1' rejected: ATT30_0.8_id ey1 [F,4F/3) SE ratio p 5.71e-07
+      rule 1' rejected: ATT30_0.8_id ate [F,4F/3) coverage p 1.89e-06
+      rule 1' rejected: L0.01_noid ate [F,2F) SE ratio p 1.90e-06
+      rule 1' rejected: L0.01_id ey1 c_fac<F coverage p 2.11e-06
+      rule 1' rejected: L0.01_id ate c_fac<F SE ratio p 2.60e-06
+      rule 1' rejected: ATT30_0.8_id ate [F,4F/3) SE ratio p 4.89e-06
+      rule 1' rejected: L0.01_id ate c_fac<F coverage p 5.84e-06
+      rule 1' rejected: ATT30_0.8_id ey1 [F,4F/3) coverage p 1.18e-05
+      rule 1' rejected: ATT30_0.8_noid ey1 [F,4F/3) SE ratio p 1.74e-05
+  b=0 F=20: PASS; rule 1': m 570, min p 2.12e-05 vs 1.75e-05, Holm rejects 0; rule 2' Holm rejects 0; 3'(a) law-average share ate 0.9966, att 0.9956, ey0 0.9980, ey1 0.9986 fail [] (per cell: iid_equal100 ate 0.9920, iid_equal100 ey1 0.9965, iid_equal100 ey0 0.9955, iid_equal100 att 0.9920, iid_equal100_noid ate 0.9945, iid_equal100_noid ey1 0.9980, iid_equal100_noid ey0 0.9965, iid_equal100_noid att 0.9905, ct_equal100 ate 1.0000, ct_equal100 ey1 1.0000, ct_equal100 ey0 1.0000, ct_equal100 att 1.0000); 3'(b) median 1.0083 p90 1.0215
+      rule 2': contrast pass [[4F,inf) n 13003 cov 0.9571 CP 0.9523, [2F,4F) n 18626 cov 0.9540 CP 0.9499, [F,2F) n 48154 cov 0.9502 CP 0.9476] near n 20690 cov 0.9434 CP 0.9391
+      rule 2': arm mean pass [[4F,inf) n 56532 cov 0.9543 CP 0.9520, [2F,4F) n 32644 cov 0.9516 CP 0.9485, [F,2F) n 46652 cov 0.9487 CP 0.9461] near n 20407 cov 0.9417 CP 0.9373
+      rule 2': ATT pass [[4F,inf) n 26189 cov 0.9555 CP 0.9521, [2F,4F) n 30951 cov 0.9474 CP 0.9440, [F,2F) n 5052 cov 0.9477 CP 0.9391] near n 941 cov 0.9458 CP 0.9239 (reported)
+  b=0 F=25: FAIL; rule 1': m 570, min p 3.25e-04 vs 1.75e-05, Holm rejects 0; rule 2' Holm rejects 1; 3'(a) law-average share ate 0.9898, att 0.9904, ey0 0.9935, ey1 0.9963 fail ['ate'] (per cell: iid_equal100 ate 0.9905, iid_equal100 ey1 0.9960, iid_equal100 ey0 0.9945, iid_equal100 att 0.9860, iid_equal100_noid ate 0.9935, iid_equal100_noid ey1 0.9980, iid_equal100_noid ey0 0.9955, iid_equal100_noid att 0.9885, ct_equal100 ate 0.9875, ct_equal100 ey1 0.9955, ct_equal100 ey0 0.9920, ct_equal100 att 0.9935); 3'(b) median 1.0083 p90 1.0215
+      rule 2': contrast pass [[4F,inf) n 7309 cov 0.9584 CP 0.9520, [2F,4F) n 18032 cov 0.9537 CP 0.9496, [F,2F) n 39436 cov 0.9535 CP 0.9507] near n 24636 cov 0.9518 CP 0.9482
+      rule 2': arm mean pass [[4F,inf) n 40377 cov 0.9537 CP 0.9509, [2F,4F) n 41608 cov 0.9527 CP 0.9500, [F,2F) n 38966 cov 0.9528 CP 0.9499] near n 23363 cov 0.9515 CP 0.9478
+      rule 2': ATT fail [[4F,inf) n 22231 cov 0.9556 CP 0.9519, [2F,4F) n 26747 cov 0.9505 CP 0.9469, [F,2F) n 12501 cov 0.9434 CP 0.9379] near n 1998 cov 0.9414 CP 0.9266 (reported)
+  b=1 F=10: FAIL; rule 1': m 456, min p 8.90e-114 vs 2.19e-05, Holm rejects 25; rule 2' Holm rejects 3; 3'(a) law-average share ate 0.9984, att 0.9984, ey0 0.9990, ey1 0.9994 fail [] (per cell: iid_equal100 ate 0.9955, iid_equal100 ey1 0.9985, iid_equal100 ey0 0.9970, iid_equal100 att 0.9960, iid_equal100_noid ate 0.9980, iid_equal100_noid ey1 0.9990, iid_equal100_noid ey0 0.9990, iid_equal100_noid att 0.9975, ct_equal100 ate 1.0000, ct_equal100 ey1 1.0000, ct_equal100 ey0 1.0000, ct_equal100 att 1.0000); 3'(b) median 1.0103 p90 1.0275
+      rule 2': contrast fail [[4F,inf) n 31629 cov 0.9577 CP 0.9547, [2F,4F) n 48154 cov 0.9541 CP 0.9516, [F,2F) n 11645 cov 0.9253 CP 0.9188] near n 2356 cov 0.8862 CP 0.8684
+      rule 2': arm mean fail [[4F,inf) n 89176 cov 0.9551 CP 0.9533, [2F,4F) n 46652 cov 0.9525 CP 0.9499, [F,2F) n 11638 cov 0.9184 CP 0.9116] near n 2354 cov 0.8760 CP 0.8575
+      rule 2': ATT fail [[4F,inf) n 57140 cov 0.9528 CP 0.9505, [2F,4F) n 5052 cov 0.9517 CP 0.9434, [F,2F) n 2738 cov 0.9229 CP 0.9089] near n 958 cov 0.9207 CP 0.8955 (reported)
+      rule 1' rejected: L0.01_noid ey1 [F,4F/3) SE ratio p 8.90e-114
+      rule 1' rejected: L0.01_noid ey1 [F,2F) SE ratio p 1.74e-107
+      rule 1' rejected: L0.01_id ey1 [F,4F/3) SE ratio p 1.63e-90
+      rule 1' rejected: L0.01_id ey1 [F,2F) SE ratio p 3.38e-89
+      rule 1' rejected: L0.01_noid ate [F,4F/3) SE ratio p 2.17e-88
+      rule 1' rejected: L0.01_noid ate [F,2F) SE ratio p 1.45e-75
+      rule 1' rejected: L0.01_id ate [F,4F/3) SE ratio p 1.41e-65
+      rule 1' rejected: L0.01_id ate [F,2F) SE ratio p 2.72e-64
+      rule 1' rejected: L0.01_id ey1 [F,2F) coverage p 1.26e-42
+      rule 1' rejected: L0.01_id ey1 c_fac<F SE ratio p 6.71e-36
+      rule 1' rejected: L0.01_id ey1 [F,4F/3) coverage p 3.77e-33
+      rule 1' rejected: L0.01_id ate [F,2F) coverage p 1.06e-26
+      rule 1' rejected: L0.01_id ate c_fac<F SE ratio p 7.96e-25
+      rule 1' rejected: L0.01_noid ey1 [F,2F) coverage p 3.95e-24
+      rule 1' rejected: L0.01_noid ey1 [F,4F/3) coverage p 7.51e-23
+      rule 1' rejected: L0.01_id ate [F,4F/3) coverage p 1.20e-21
+      rule 1' rejected: L0.01_noid ate [F,4F/3) coverage p 5.84e-21
+      rule 1' rejected: L0.01_noid ate [F,2F) coverage p 1.40e-18
+      rule 1' rejected: L0.01_id ey1 c_fac<F coverage p 6.00e-15
+      rule 1' rejected: L0.01_id ate c_fac<F coverage p 2.87e-12
+      rule 1' rejected: ATT6_0.9_noid att [F,2F) SE ratio p 2.60e-09
+      rule 1' rejected: ATT30_0.7_noid ey1 [F,2F) SE ratio p 5.26e-07
+      rule 1' rejected: ATT30_0.7_noid ate [F,2F) SE ratio p 2.28e-06
+      rule 1' rejected: ATT30_0.8_id ey1 [F,2F) SE ratio p 3.02e-06
+      rule 1' rejected: ATT30_0.8_id ey1 [F,2F) coverage p 1.37e-05
+  b=1 F=15: FAIL; rule 1': m 590, min p 1.33e-09 vs 1.69e-05, Holm rejects 13; rule 2' Holm rejects 1; 3'(a) law-average share ate 0.9979, att 0.9969, ey0 0.9986, ey1 0.9992 fail [] (per cell: iid_equal100 ate 0.9950, iid_equal100 ey1 0.9985, iid_equal100 ey0 0.9965, iid_equal100 att 0.9930, iid_equal100_noid ate 0.9965, iid_equal100_noid ey1 0.9985, iid_equal100_noid ey0 0.9980, iid_equal100_noid att 0.9945, ct_equal100 ate 1.0000, ct_equal100 ey1 1.0000, ct_equal100 ey0 1.0000, ct_equal100 att 1.0000); 3'(b) median 1.0103 p90 1.0275
+      rule 2': contrast pass [[4F,inf) n 20738 cov 0.9575 CP 0.9537, [2F,4F) n 27534 cov 0.9597 CP 0.9566, [F,2F) n 39146 cov 0.9483 CP 0.9453] near n 7635 cov 0.9388 CP 0.9314
+      rule 2': arm mean fail [[4F,inf) n 74904 cov 0.9550 CP 0.9530, [2F,4F) n 30279 cov 0.9571 CP 0.9540, [F,2F) n 38280 cov 0.9464 CP 0.9434] near n 7635 cov 0.9345 CP 0.9269
+      rule 2': ATT pass [[4F,inf) n 39398 cov 0.9552 CP 0.9524, [2F,4F) n 21108 cov 0.9484 CP 0.9443, [F,2F) n 2939 cov 0.9462 CP 0.9346] near n 1253 cov 0.9393 CP 0.9198 (reported)
+      rule 1' rejected: L0.01_id ey1 [F,4F/3) SE ratio p 1.33e-09
+      rule 1' rejected: L0.01_noid ey1 [F,4F/3) SE ratio p 3.47e-09
+      rule 1' rejected: L0.01_id ey1 [F,2F) SE ratio p 7.02e-09
+      rule 1' rejected: L0.01_noid ey1 [F,2F) SE ratio p 3.31e-07
+      rule 1' rejected: ATT30_0.7_noid ey1 [F,4F/3) SE ratio p 6.24e-07
+      rule 1' rejected: L0.01_id ey1 [F,4F/3) coverage p 8.60e-07
+      rule 1' rejected: L0.01_id ate [F,4F/3) SE ratio p 1.30e-06
+      rule 1' rejected: L0.01_id ey1 [F,2F) coverage p 1.57e-06
+      rule 1' rejected: L0.01_id ate [F,2F) SE ratio p 1.93e-06
+      rule 1' rejected: L0.01_id ey1 c_fac<F SE ratio p 2.49e-06
+      rule 1' rejected: ATT30_0.7_noid ate [F,4F/3) SE ratio p 3.55e-06
+      rule 1' rejected: L0.01_noid ate [F,4F/3) SE ratio p 7.71e-06
+      rule 1' rejected: L0.01_id ey1 c_fac<F coverage p 9.26e-06
+  b=1 F=20: PASS; rule 1': m 570, min p 2.73e-04 vs 1.75e-05, Holm rejects 0; rule 2' Holm rejects 0; 3'(a) law-average share ate 0.9966, att 0.9956, ey0 0.9980, ey1 0.9986 fail [] (per cell: iid_equal100 ate 0.9920, iid_equal100 ey1 0.9965, iid_equal100 ey0 0.9955, iid_equal100 att 0.9920, iid_equal100_noid ate 0.9945, iid_equal100_noid ey1 0.9980, iid_equal100_noid ey0 0.9965, iid_equal100_noid att 0.9905, ct_equal100 ate 1.0000, ct_equal100 ey1 1.0000, ct_equal100 ey0 1.0000, ct_equal100 att 1.0000); 3'(b) median 1.0103 p90 1.0275
+      rule 2': contrast pass [[4F,inf) n 13003 cov 0.9592 CP 0.9546, [2F,4F) n 18626 cov 0.9566 CP 0.9526, [F,2F) n 48154 cov 0.9541 CP 0.9516] near n 20690 cov 0.9482 CP 0.9441
+      rule 2': arm mean pass [[4F,inf) n 56532 cov 0.9556 CP 0.9533, [2F,4F) n 32644 cov 0.9541 CP 0.9511, [F,2F) n 46652 cov 0.9525 CP 0.9499] near n 20407 cov 0.9461 CP 0.9419
+      rule 2': ATT pass [[4F,inf) n 26189 cov 0.9567 CP 0.9534, [2F,4F) n 30951 cov 0.9495 CP 0.9462, [F,2F) n 5052 cov 0.9517 CP 0.9434] near n 941 cov 0.9511 CP 0.9301 (reported)
+  b=1 F=25: FAIL; rule 1': m 570, min p 1.52e-03 vs 1.75e-05, Holm rejects 0; rule 2' Holm rejects 0; 3'(a) law-average share ate 0.9898, att 0.9904, ey0 0.9935, ey1 0.9963 fail ['ate'] (per cell: iid_equal100 ate 0.9905, iid_equal100 ey1 0.9960, iid_equal100 ey0 0.9945, iid_equal100 att 0.9860, iid_equal100_noid ate 0.9935, iid_equal100_noid ey1 0.9980, iid_equal100_noid ey0 0.9955, iid_equal100_noid att 0.9885, ct_equal100 ate 0.9875, ct_equal100 ey1 0.9955, ct_equal100 ey0 0.9920, ct_equal100 att 0.9935); 3'(b) median 1.0103 p90 1.0275
+      rule 2': contrast pass [[4F,inf) n 7309 cov 0.9605 CP 0.9542, [2F,4F) n 18032 cov 0.9561 CP 0.9521, [F,2F) n 39436 cov 0.9569 CP 0.9542] near n 24636 cov 0.9553 CP 0.9518
+      rule 2': arm mean pass [[4F,inf) n 40377 cov 0.9550 CP 0.9523, [2F,4F) n 41608 cov 0.9548 CP 0.9521, [F,2F) n 38966 cov 0.9559 CP 0.9532] near n 23363 cov 0.9552 CP 0.9516
+      rule 2': ATT pass [[4F,inf) n 22231 cov 0.9568 CP 0.9532, [2F,4F) n 26747 cov 0.9524 CP 0.9490, [F,2F) n 12501 cov 0.9464 CP 0.9410] near n 1998 cov 0.9459 CP 0.9316 (reported)
+  b=2 F=10: FAIL; rule 1': m 456, min p 3.20e-96 vs 2.19e-05, Holm rejects 22; rule 2' Holm rejects 3; 3'(a) law-average share ate 0.9984, att 0.9984, ey0 0.9990, ey1 0.9994 fail [] (per cell: iid_equal100 ate 0.9955, iid_equal100 ey1 0.9985, iid_equal100 ey0 0.9970, iid_equal100 att 0.9960, iid_equal100_noid ate 0.9980, iid_equal100_noid ey1 0.9990, iid_equal100_noid ey0 0.9990, iid_equal100_noid att 0.9975, ct_equal100 ate 1.0000, ct_equal100 ey1 1.0000, ct_equal100 ey0 1.0000, ct_equal100 att 1.0000); 3'(b) median 1.0123 p90 1.0334
+      rule 2': contrast fail [[4F,inf) n 31629 cov 0.9596 CP 0.9567, [2F,4F) n 48154 cov 0.9576 CP 0.9551, [F,2F) n 11645 cov 0.9326 CP 0.9264] near n 2356 cov 0.8973 CP 0.8801
+      rule 2': arm mean fail [[4F,inf) n 89176 cov 0.9569 CP 0.9551, [2F,4F) n 46652 cov 0.9562 CP 0.9537, [F,2F) n 11638 cov 0.9253 CP 0.9188] near n 2354 cov 0.8883 CP 0.8705
+      rule 2': ATT fail [[4F,inf) n 57140 cov 0.9545 CP 0.9522, [2F,4F) n 5052 cov 0.9563 CP 0.9483, [F,2F) n 2738 cov 0.9306 CP 0.9171] near n 958 cov 0.9290 CP 0.9049 (reported)
+      rule 1' rejected: L0.01_noid ey1 [F,4F/3) SE ratio p 3.20e-96
+      rule 1' rejected: L0.01_noid ey1 [F,2F) SE ratio p 4.70e-88
+      rule 1' rejected: L0.01_noid ate [F,4F/3) SE ratio p 1.30e-73
+      rule 1' rejected: L0.01_id ey1 [F,4F/3) SE ratio p 1.70e-73
+      rule 1' rejected: L0.01_id ey1 [F,2F) SE ratio p 1.99e-69
+      rule 1' rejected: L0.01_noid ate [F,2F) SE ratio p 1.84e-60
+      rule 1' rejected: L0.01_id ate [F,4F/3) SE ratio p 3.68e-52
+      rule 1' rejected: L0.01_id ate [F,2F) SE ratio p 1.58e-48
+      rule 1' rejected: L0.01_id ey1 [F,2F) coverage p 7.08e-34
+      rule 1' rejected: L0.01_id ey1 c_fac<F SE ratio p 1.13e-28
+      rule 1' rejected: L0.01_id ey1 [F,4F/3) coverage p 2.12e-27
+      rule 1' rejected: L0.01_id ate [F,2F) coverage p 5.81e-20
+      rule 1' rejected: L0.01_id ate c_fac<F SE ratio p 2.43e-19
+      rule 1' rejected: L0.01_id ate [F,4F/3) coverage p 3.92e-18
+      rule 1' rejected: L0.01_noid ey1 [F,4F/3) coverage p 5.82e-17
+      rule 1' rejected: L0.01_noid ey1 [F,2F) coverage p 1.73e-16
+      rule 1' rejected: L0.01_noid ate [F,4F/3) coverage p 6.71e-15
+      rule 1' rejected: L0.01_id ey1 c_fac<F coverage p 8.72e-13
+      rule 1' rejected: L0.01_noid ate [F,2F) coverage p 6.83e-12
+      rule 1' rejected: L0.01_id ate c_fac<F coverage p 8.08e-10
+      rule 1' rejected: ATT30_0.7_noid ey1 [F,2F) SE ratio p 8.64e-06
+      rule 1' rejected: ATT30_0.8_id ey1 [F,2F) coverage p 1.37e-05
+  b=2 F=15: FAIL; rule 1': m 590, min p 7.28e-07 vs 1.69e-05, Holm rejects 5; rule 2' Holm rejects 0; 3'(a) law-average share ate 0.9979, att 0.9969, ey0 0.9986, ey1 0.9992 fail [] (per cell: iid_equal100 ate 0.9950, iid_equal100 ey1 0.9985, iid_equal100 ey0 0.9965, iid_equal100 att 0.9930, iid_equal100_noid ate 0.9965, iid_equal100_noid ey1 0.9985, iid_equal100_noid ey0 0.9980, iid_equal100_noid att 0.9945, ct_equal100 ate 1.0000, ct_equal100 ey1 1.0000, ct_equal100 ey0 1.0000, ct_equal100 att 1.0000); 3'(b) median 1.0123 p90 1.0334
+      rule 2': contrast pass [[4F,inf) n 20738 cov 0.9594 CP 0.9558, [2F,4F) n 27534 cov 0.9619 CP 0.9589, [F,2F) n 39146 cov 0.9525 CP 0.9497] near n 7635 cov 0.9442 CP 0.9371
+      rule 2': arm mean pass [[4F,inf) n 74904 cov 0.9567 CP 0.9548, [2F,4F) n 30279 cov 0.9595 CP 0.9565, [F,2F) n 38280 cov 0.9507 CP 0.9478] near n 7635 cov 0.9391 CP 0.9317
+      rule 2': ATT pass [[4F,inf) n 39398 cov 0.9566 CP 0.9539, [2F,4F) n 21108 cov 0.9507 CP 0.9467, [F,2F) n 2939 cov 0.9524 CP 0.9413] near n 1253 cov 0.9465 CP 0.9280 (reported)
+      rule 1' rejected: L0.01_noid ey1 [F,4F/3) SE ratio p 7.28e-07
+      rule 1' rejected: L0.01_id ey1 [F,4F/3) SE ratio p 8.73e-07
+      rule 1' rejected: L0.01_id ey1 [F,2F) SE ratio p 3.57e-06
+      rule 1' rejected: ATT30_0.7_noid ey1 [F,4F/3) SE ratio p 1.01e-05
+      rule 1' rejected: L0.01_id ey1 [F,4F/3) coverage p 1.13e-05
+  b=2 F=20: PASS; rule 1': m 570, min p 1.52e-03 vs 1.75e-05, Holm rejects 0; rule 2' Holm rejects 0; 3'(a) law-average share ate 0.9966, att 0.9956, ey0 0.9980, ey1 0.9986 fail [] (per cell: iid_equal100 ate 0.9920, iid_equal100 ey1 0.9965, iid_equal100 ey0 0.9955, iid_equal100 att 0.9920, iid_equal100_noid ate 0.9945, iid_equal100_noid ey1 0.9980, iid_equal100_noid ey0 0.9965, iid_equal100_noid att 0.9905, ct_equal100 ate 1.0000, ct_equal100 ey1 1.0000, ct_equal100 ey0 1.0000, ct_equal100 att 1.0000); 3'(b) median 1.0123 p90 1.0334
+      rule 2': contrast pass [[4F,inf) n 13003 cov 0.9609 CP 0.9563, [2F,4F) n 18626 cov 0.9587 CP 0.9548, [F,2F) n 48154 cov 0.9576 CP 0.9551] near n 20690 cov 0.9525 CP 0.9486
+      rule 2': arm mean pass [[4F,inf) n 56532 cov 0.9572 CP 0.9550, [2F,4F) n 32644 cov 0.9563 CP 0.9534, [F,2F) n 46652 cov 0.9562 CP 0.9537] near n 20407 cov 0.9509 CP 0.9468
+      rule 2': ATT pass [[4F,inf) n 26189 cov 0.9582 CP 0.9549, [2F,4F) n 30951 cov 0.9513 CP 0.9481, [F,2F) n 5052 cov 0.9563 CP 0.9483] near n 941 cov 0.9564 CP 0.9363 (reported)
+  b=2 F=25: FAIL; rule 1': m 570, min p 5.60e-03 vs 1.75e-05, Holm rejects 0; rule 2' Holm rejects 0; 3'(a) law-average share ate 0.9898, att 0.9904, ey0 0.9935, ey1 0.9963 fail ['ate'] (per cell: iid_equal100 ate 0.9905, iid_equal100 ey1 0.9960, iid_equal100 ey0 0.9945, iid_equal100 att 0.9860, iid_equal100_noid ate 0.9935, iid_equal100_noid ey1 0.9980, iid_equal100_noid ey0 0.9955, iid_equal100_noid att 0.9885, ct_equal100 ate 0.9875, ct_equal100 ey1 0.9955, ct_equal100 ey0 0.9920, ct_equal100 att 0.9935); 3'(b) median 1.0123 p90 1.0334
+      rule 2': contrast pass [[4F,inf) n 7309 cov 0.9618 CP 0.9557, [2F,4F) n 18032 cov 0.9582 CP 0.9543, [F,2F) n 39436 cov 0.9597 CP 0.9571] near n 24636 cov 0.9584 CP 0.9550
+      rule 2': arm mean pass [[4F,inf) n 40377 cov 0.9562 CP 0.9535, [2F,4F) n 41608 cov 0.9573 CP 0.9546, [F,2F) n 38966 cov 0.9588 CP 0.9561] near n 23363 cov 0.9584 CP 0.9550
+      rule 2': ATT pass [[4F,inf) n 22231 cov 0.9582 CP 0.9546, [2F,4F) n 26747 cov 0.9541 CP 0.9507, [F,2F) n 12501 cov 0.9494 CP 0.9442] near n 1998 cov 0.9515 CP 0.9377 (reported)
+  b=3 F=10: FAIL; rule 1': m 456, min p 1.44e-81 vs 2.19e-05, Holm rejects 20; rule 2' Holm rejects 2; 3'(a) law-average share ate 0.9984, att 0.9984, ey0 0.9990, ey1 0.9994 fail [] (per cell: iid_equal100 ate 0.9955, iid_equal100 ey1 0.9985, iid_equal100 ey0 0.9970, iid_equal100 att 0.9960, iid_equal100_noid ate 0.9980, iid_equal100_noid ey1 0.9990, iid_equal100_noid ey0 0.9990, iid_equal100_noid att 0.9975, ct_equal100 ate 1.0000, ct_equal100 ey1 1.0000, ct_equal100 ey0 1.0000, ct_equal100 att 1.0000); 3'(b) median 1.0143 p90 1.0392
+      rule 2': contrast fail [[4F,inf) n 31629 cov 0.9616 CP 0.9587, [2F,4F) n 48154 cov 0.9608 CP 0.9584, [F,2F) n 11645 cov 0.9395 CP 0.9336] near n 2356 cov 0.9041 CP 0.8874
+      rule 2': arm mean fail [[4F,inf) n 89176 cov 0.9584 CP 0.9567, [2F,4F) n 46652 cov 0.9591 CP 0.9566, [F,2F) n 11638 cov 0.9316 CP 0.9254] near n 2354 cov 0.8972 CP 0.8800
+      rule 2': ATT pass [[4F,inf) n 57140 cov 0.9562 CP 0.9540, [2F,4F) n 5052 cov 0.9602 CP 0.9526, [F,2F) n 2738 cov 0.9394 CP 0.9267] near n 958 cov 0.9363 CP 0.9132 (reported)
+      rule 1' rejected: L0.01_noid ey1 [F,4F/3) SE ratio p 1.44e-81
+      rule 1' rejected: L0.01_noid ey1 [F,2F) SE ratio p 6.42e-72
+      rule 1' rejected: L0.01_noid ate [F,4F/3) SE ratio p 2.22e-61
+      rule 1' rejected: L0.01_id ey1 [F,4F/3) SE ratio p 1.01e-59
+      rule 1' rejected: L0.01_id ey1 [F,2F) SE ratio p 1.24e-53
+      rule 1' rejected: L0.01_noid ate [F,2F) SE ratio p 4.37e-48
+      rule 1' rejected: L0.01_id ate [F,4F/3) SE ratio p 1.95e-41
+      rule 1' rejected: L0.01_id ate [F,2F) SE ratio p 3.64e-36
+      rule 1' rejected: L0.01_id ey1 [F,2F) coverage p 3.76e-28
+      rule 1' rejected: L0.01_id ey1 [F,4F/3) coverage p 1.68e-23
+      rule 1' rejected: L0.01_id ey1 c_fac<F SE ratio p 5.74e-23
+      rule 1' rejected: L0.01_id ate [F,2F) coverage p 2.41e-16
+      rule 1' rejected: L0.01_id ate [F,4F/3) coverage p 1.12e-15
+      rule 1' rejected: L0.01_id ate c_fac<F SE ratio p 4.43e-15
+      rule 1' rejected: L0.01_noid ey1 [F,4F/3) coverage p 1.39e-12
+      rule 1' rejected: L0.01_noid ate [F,4F/3) coverage p 3.26e-12
+      rule 1' rejected: L0.01_noid ey1 [F,2F) coverage p 2.13e-11
+      rule 1' rejected: L0.01_id ey1 c_fac<F coverage p 2.93e-11
+      rule 1' rejected: L0.01_id ate c_fac<F coverage p 2.33e-09
+      rule 1' rejected: L0.01_noid ate [F,2F) coverage p 5.00e-08
+  b=3 F=15: PASS; rule 1': m 590, min p 4.60e-05 vs 1.69e-05, Holm rejects 0; rule 2' Holm rejects 0; 3'(a) law-average share ate 0.9979, att 0.9969, ey0 0.9986, ey1 0.9992 fail [] (per cell: iid_equal100 ate 0.9950, iid_equal100 ey1 0.9985, iid_equal100 ey0 0.9965, iid_equal100 att 0.9930, iid_equal100_noid ate 0.9965, iid_equal100_noid ey1 0.9985, iid_equal100_noid ey0 0.9980, iid_equal100_noid att 0.9945, ct_equal100 ate 1.0000, ct_equal100 ey1 1.0000, ct_equal100 ey0 1.0000, ct_equal100 att 1.0000); 3'(b) median 1.0143 p90 1.0392
+      rule 2': contrast pass [[4F,inf) n 20738 cov 0.9613 CP 0.9577, [2F,4F) n 27534 cov 0.9646 CP 0.9616, [F,2F) n 39146 cov 0.9567 CP 0.9540] near n 7635 cov 0.9513 CP 0.9446
+      rule 2': arm mean pass [[4F,inf) n 74904 cov 0.9582 CP 0.9563, [2F,4F) n 30279 cov 0.9614 CP 0.9585, [F,2F) n 38280 cov 0.9544 CP 0.9515] near n 7635 cov 0.9441 CP 0.9370
+      rule 2': ATT pass [[4F,inf) n 39398 cov 0.9579 CP 0.9553, [2F,4F) n 21108 cov 0.9535 CP 0.9496, [F,2F) n 2939 cov 0.9599 CP 0.9496] near n 1253 cov 0.9569 CP 0.9399 (reported)
+  b=3 F=20: PASS; rule 1': m 570, min p 6.31e-03 vs 1.75e-05, Holm rejects 0; rule 2' Holm rejects 0; 3'(a) law-average share ate 0.9966, att 0.9956, ey0 0.9980, ey1 0.9986 fail [] (per cell: iid_equal100 ate 0.9920, iid_equal100 ey1 0.9965, iid_equal100 ey0 0.9955, iid_equal100 att 0.9920, iid_equal100_noid ate 0.9945, iid_equal100_noid ey1 0.9980, iid_equal100_noid ey0 0.9965, iid_equal100_noid att 0.9905, ct_equal100 ate 1.0000, ct_equal100 ey1 1.0000, ct_equal100 ey0 1.0000, ct_equal100 att 1.0000); 3'(b) median 1.0143 p90 1.0392
+      rule 2': contrast pass [[4F,inf) n 13003 cov 0.9624 CP 0.9579, [2F,4F) n 18626 cov 0.9611 CP 0.9573, [F,2F) n 48154 cov 0.9608 CP 0.9584] near n 20690 cov 0.9561 CP 0.9523
+      rule 2': arm mean pass [[4F,inf) n 56532 cov 0.9586 CP 0.9563, [2F,4F) n 32644 cov 0.9582 CP 0.9553, [F,2F) n 46652 cov 0.9591 CP 0.9566] near n 20407 cov 0.9544 CP 0.9505
+      rule 2': ATT pass [[4F,inf) n 26189 cov 0.9593 CP 0.9560, [2F,4F) n 30951 cov 0.9536 CP 0.9505, [F,2F) n 5052 cov 0.9602 CP 0.9526] near n 941 cov 0.9639 CP 0.9452 (reported)
+  b=3 F=25: FAIL; rule 1': m 570, min p 1.67e-02 vs 1.75e-05, Holm rejects 0; rule 2' Holm rejects 0; 3'(a) law-average share ate 0.9898, att 0.9904, ey0 0.9935, ey1 0.9963 fail ['ate'] (per cell: iid_equal100 ate 0.9905, iid_equal100 ey1 0.9960, iid_equal100 ey0 0.9945, iid_equal100 att 0.9860, iid_equal100_noid ate 0.9935, iid_equal100_noid ey1 0.9980, iid_equal100_noid ey0 0.9955, iid_equal100_noid att 0.9885, ct_equal100 ate 0.9875, ct_equal100 ey1 0.9955, ct_equal100 ey0 0.9920, ct_equal100 att 0.9935); 3'(b) median 1.0143 p90 1.0392
+      rule 2': contrast pass [[4F,inf) n 7309 cov 0.9629 CP 0.9569, [2F,4F) n 18032 cov 0.9605 CP 0.9566, [F,2F) n 39436 cov 0.9627 CP 0.9602] near n 24636 cov 0.9619 CP 0.9586
+      rule 2': arm mean pass [[4F,inf) n 40377 cov 0.9574 CP 0.9547, [2F,4F) n 41608 cov 0.9591 CP 0.9565, [F,2F) n 38966 cov 0.9612 CP 0.9586] near n 23363 cov 0.9613 CP 0.9580
+      rule 2': ATT pass [[4F,inf) n 22231 cov 0.9592 CP 0.9557, [2F,4F) n 26747 cov 0.9560 CP 0.9527, [F,2F) n 12501 cov 0.9525 CP 0.9474] near n 1998 cov 0.9540 CP 0.9405 (reported)
+  b=4 F=10: FAIL; rule 1': m 456, min p 2.95e-69 vs 2.19e-05, Holm rejects 19; rule 2' Holm rejects 1; 3'(a) law-average share ate 0.9984, att 0.9984, ey0 0.9990, ey1 0.9994 fail [] (per cell: iid_equal100 ate 0.9955, iid_equal100 ey1 0.9985, iid_equal100 ey0 0.9970, iid_equal100 att 0.9960, iid_equal100_noid ate 0.9980, iid_equal100_noid ey1 0.9990, iid_equal100_noid ey0 0.9990, iid_equal100_noid att 0.9975, ct_equal100 ate 1.0000, ct_equal100 ey1 1.0000, ct_equal100 ey0 1.0000, ct_equal100 att 1.0000); 3'(b) median 1.0162 p90 1.0451
+      rule 2': contrast fail [[4F,inf) n 31629 cov 0.9637 CP 0.9609, [2F,4F) n 48154 cov 0.9640 CP 0.9618, [F,2F) n 11645 cov 0.9447 CP 0.9390] near n 2356 cov 0.9121 CP 0.8961
+      rule 2': arm mean fail [[4F,inf) n 89176 cov 0.9602 CP 0.9585, [2F,4F) n 46652 cov 0.9618 CP 0.9595, [F,2F) n 11638 cov 0.9370 CP 0.9310] near n 2354 cov 0.9036 CP 0.8869
+      rule 2': ATT pass [[4F,inf) n 57140 cov 0.9581 CP 0.9559, [2F,4F) n 5052 cov 0.9640 CP 0.9567, [F,2F) n 2738 cov 0.9423 CP 0.9298] near n 958 cov 0.9384 CP 0.9156 (reported)
+      rule 1' rejected: L0.01_noid ey1 [F,4F/3) SE ratio p 2.95e-69
+      rule 1' rejected: L0.01_noid ey1 [F,2F) SE ratio p 1.71e-58
+      rule 1' rejected: L0.01_noid ate [F,4F/3) SE ratio p 3.37e-51
+      rule 1' rejected: L0.01_id ey1 [F,4F/3) SE ratio p 1.68e-48
+      rule 1' rejected: L0.01_id ey1 [F,2F) SE ratio p 5.15e-41
+      rule 1' rejected: L0.01_noid ate [F,2F) SE ratio p 6.01e-38
+      rule 1' rejected: L0.01_id ate [F,4F/3) SE ratio p 8.03e-33
+      rule 1' rejected: L0.01_id ate [F,2F) SE ratio p 1.66e-26
+      rule 1' rejected: L0.01_id ey1 [F,2F) coverage p 6.43e-21
+      rule 1' rejected: L0.01_id ey1 [F,4F/3) coverage p 5.49e-19
+      rule 1' rejected: L0.01_id ey1 c_fac<F SE ratio p 2.02e-18
+      rule 1' rejected: L0.01_id ate [F,4F/3) coverage p 4.00e-14
+      rule 1' rejected: L0.01_id ate [F,2F) coverage p 4.62e-13
+      rule 1' rejected: L0.01_id ate c_fac<F SE ratio p 9.48e-12
+      rule 1' rejected: L0.01_noid ey1 [F,4F/3) coverage p 8.69e-11
+      rule 1' rejected: L0.01_id ate c_fac<F coverage p 6.59e-09
+      rule 1' rejected: L0.01_noid ey1 [F,2F) coverage p 7.22e-09
+      rule 1' rejected: L0.01_noid ate [F,4F/3) coverage p 1.71e-08
+      rule 1' rejected: L0.01_id ey1 c_fac<F coverage p 1.82e-08
+  b=4 F=15: PASS; rule 1': m 590, min p 6.77e-04 vs 1.69e-05, Holm rejects 0; rule 2' Holm rejects 0; 3'(a) law-average share ate 0.9979, att 0.9969, ey0 0.9986, ey1 0.9992 fail [] (per cell: iid_equal100 ate 0.9950, iid_equal100 ey1 0.9985, iid_equal100 ey0 0.9965, iid_equal100 att 0.9930, iid_equal100_noid ate 0.9965, iid_equal100_noid ey1 0.9985, iid_equal100_noid ey0 0.9980, iid_equal100_noid att 0.9945, ct_equal100 ate 1.0000, ct_equal100 ey1 1.0000, ct_equal100 ey0 1.0000, ct_equal100 att 1.0000); 3'(b) median 1.0162 p90 1.0451
+      rule 2': contrast pass [[4F,inf) n 20738 cov 0.9632 CP 0.9597, [2F,4F) n 27534 cov 0.9674 CP 0.9646, [F,2F) n 39146 cov 0.9603 CP 0.9577] near n 7635 cov 0.9560 CP 0.9496
+      rule 2': arm mean pass [[4F,inf) n 74904 cov 0.9599 CP 0.9580, [2F,4F) n 30279 cov 0.9633 CP 0.9605, [F,2F) n 38280 cov 0.9580 CP 0.9553] near n 7635 cov 0.9493 CP 0.9425
+      rule 2': ATT pass [[4F,inf) n 39398 cov 0.9593 CP 0.9567, [2F,4F) n 21108 cov 0.9566 CP 0.9529, [F,2F) n 2939 cov 0.9629 CP 0.9530] near n 1253 cov 0.9585 CP 0.9418 (reported)
+  b=4 F=20: PASS; rule 1': m 570, min p 1.91e-02 vs 1.75e-05, Holm rejects 0; rule 2' Holm rejects 0; 3'(a) law-average share ate 0.9966, att 0.9956, ey0 0.9980, ey1 0.9986 fail [] (per cell: iid_equal100 ate 0.9920, iid_equal100 ey1 0.9965, iid_equal100 ey0 0.9955, iid_equal100 att 0.9920, iid_equal100_noid ate 0.9945, iid_equal100_noid ey1 0.9980, iid_equal100_noid ey0 0.9965, iid_equal100_noid att 0.9905, ct_equal100 ate 1.0000, ct_equal100 ey1 1.0000, ct_equal100 ey0 1.0000, ct_equal100 att 1.0000); 3'(b) median 1.0162 p90 1.0451
+      rule 2': contrast pass [[4F,inf) n 13003 cov 0.9639 CP 0.9595, [2F,4F) n 18626 cov 0.9635 CP 0.9599, [F,2F) n 48154 cov 0.9640 CP 0.9618] near n 20690 cov 0.9596 CP 0.9559
+      rule 2': arm mean pass [[4F,inf) n 56532 cov 0.9600 CP 0.9578, [2F,4F) n 32644 cov 0.9606 CP 0.9577, [F,2F) n 46652 cov 0.9618 CP 0.9595] near n 20407 cov 0.9580 CP 0.9542
+      rule 2': ATT pass [[4F,inf) n 26189 cov 0.9605 CP 0.9573, [2F,4F) n 30951 cov 0.9560 CP 0.9529, [F,2F) n 5052 cov 0.9640 CP 0.9567] near n 941 cov 0.9692 CP 0.9516 (reported)
+  b=4 F=25: FAIL; rule 1': m 570, min p 4.13e-02 vs 1.75e-05, Holm rejects 0; rule 2' Holm rejects 0; 3'(a) law-average share ate 0.9898, att 0.9904, ey0 0.9935, ey1 0.9963 fail ['ate'] (per cell: iid_equal100 ate 0.9905, iid_equal100 ey1 0.9960, iid_equal100 ey0 0.9945, iid_equal100 att 0.9860, iid_equal100_noid ate 0.9935, iid_equal100_noid ey1 0.9980, iid_equal100_noid ey0 0.9955, iid_equal100_noid att 0.9885, ct_equal100 ate 0.9875, ct_equal100 ey1 0.9955, ct_equal100 ey0 0.9920, ct_equal100 att 0.9935); 3'(b) median 1.0162 p90 1.0451
+      rule 2': contrast pass [[4F,inf) n 7309 cov 0.9646 CP 0.9586, [2F,4F) n 18032 cov 0.9625 CP 0.9587, [F,2F) n 39436 cov 0.9658 CP 0.9634] near n 24636 cov 0.9653 CP 0.9622
+      rule 2': arm mean pass [[4F,inf) n 40377 cov 0.9587 CP 0.9561, [2F,4F) n 41608 cov 0.9612 CP 0.9587, [F,2F) n 38966 cov 0.9635 CP 0.9610] near n 23363 cov 0.9641 CP 0.9608
+      rule 2': ATT pass [[4F,inf) n 22231 cov 0.9604 CP 0.9569, [2F,4F) n 26747 cov 0.9577 CP 0.9544, [F,2F) n 12501 cov 0.9564 CP 0.9515] near n 1998 cov 0.9590 CP 0.9461 (reported)
+
+SELECTED: b = 0, F = 20
+
+Rule 3' (c), clustered controls' width multiplier at b = 0 (median / p90; reported):
+  iid_equal100 ate: 1.018 / 1.029
+  iid_equal100 ey1: 1.016 / 1.023
+  iid_equal100 ey0: 1.016 / 1.023
+  iid_equal100 att: 1.023 / 1.044
+  ct_equal100 ate: 1.072 / 1.275
+  ct_equal100 ey1: 1.050 / 1.169
+  ct_equal100 ey0: 1.049 / 1.186
+  ct_equal100 att: 1.102 / 1.337
+
+Rule 1' bands at b = 0, F = 20:
+| cell | estimand | band | n | coverage | p cov | SE ratio | sd | p SE | no SE |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| ATT15_0.7_noid | ate | [F,2F) | 1934 | 0.9566 | 1.00e+00 | 0.958 | 0.015 | 8.92e-01 | 0 |
+| ATT15_0.7_noid | ate | [2F,4F) | 46 | 1.0000 | - | - | - | - | - |
+| ATT15_0.7_noid | ate | [F,4F/3) | 612 | 0.9493 | 9.40e-01 | 0.899 | 0.025 | 5.07e-02 | 0 |
+| ATT15_0.85_noid | ate | [F,2F) | 1940 | 0.9443 | 9.59e-01 | 0.917 | 0.015 | 6.71e-02 | 0 |
+| ATT15_0.85_noid | ate | [2F,4F) | 31 | 0.9032 | - | - | - | - | - |
+| ATT15_0.85_noid | ate | [F,4F/3) | 748 | 0.9278 | 2.31e-01 | 0.870 | 0.024 | 1.78e-03 | 0 |
+| ATT15_0.8_noid | ate | [F,2F) | 1948 | 0.9512 | 9.99e-01 | 0.942 | 0.016 | 5.50e-01 | 0 |
+| ATT15_0.8_noid | ate | [2F,4F) | 32 | 1.0000 | - | - | - | - | - |
+| ATT15_0.8_noid | ate | [F,4F/3) | 682 | 0.9296 | 3.05e-01 | 0.880 | 0.024 | 6.81e-03 | 0 |
+| ATT30_0.6_noid | ate | [F,2F) | 1808 | 0.9535 | 1.00e+00 | 0.963 | 0.015 | 9.36e-01 | 0 |
+| ATT30_0.6_noid | ate | [2F,4F) | 12 | 1.0000 | - | - | - | - | - |
+| ATT30_0.6_noid | ate | [F,4F/3) | 1084 | 0.9539 | 9.97e-01 | 0.955 | 0.018 | 7.84e-01 | 0 |
+| ATT30_0.7_id | ate | [F,2F) | 1779 | 0.9421 | 8.98e-01 | 0.960 | 0.017 | 8.78e-01 | 0 |
+| ATT30_0.7_id | ate | [2F,4F) | 6 | 1.0000 | - | - | - | - | - |
+| ATT30_0.7_id | ate | [F,4F/3) | 1074 | 0.9423 | 8.49e-01 | 0.944 | 0.021 | 5.71e-01 | 0 |
+| ATT30_0.7_id | ate | c_fac<F | 1086 | 0.9438 | 8.95e-01 | 0.971 | 0.021 | 9.26e-01 | 0 |
+| ATT30_0.7_noid | ate | [F,2F) | 1766 | 0.9411 | 8.63e-01 | 0.908 | 0.015 | 1.76e-02 | 0 |
+| ATT30_0.7_noid | ate | [2F,4F) | 7 | 0.8571 | - | - | - | - | - |
+| ATT30_0.7_noid | ate | [F,4F/3) | 1081 | 0.9417 | 8.31e-01 | 0.904 | 0.019 | 3.15e-02 | 0 |
+| ATT30_0.85_id | ate | [F,2F) | 1709 | 0.9479 | 9.89e-01 | 0.991 | 0.017 | 9.99e-01 | 0 |
+| ATT30_0.85_id | ate | [2F,4F) | 4 | 1.0000 | - | - | - | - | - |
+| ATT30_0.85_id | ate | [F,4F/3) | 1166 | 0.9425 | 8.66e-01 | 0.973 | 0.020 | 9.53e-01 | 0 |
+| ATT30_0.85_id | ate | c_fac<F | 1123 | 0.9466 | 9.52e-01 | 0.978 | 0.020 | 9.75e-01 | 0 |
+| ATT30_0.85_noid | ate | [F,2F) | 1712 | 0.9433 | 9.29e-01 | 0.928 | 0.017 | 2.42e-01 | 0 |
+| ATT30_0.85_noid | ate | [2F,4F) | 5 | 0.8000 | - | - | - | - | - |
+| ATT30_0.85_noid | ate | [F,4F/3) | 1174 | 0.9361 | 5.78e-01 | 0.913 | 0.018 | 6.57e-02 | 0 |
+| ATT30_0.8_id | ate | [F,2F) | 1728 | 0.9363 | 6.03e-01 | 0.952 | 0.017 | 7.69e-01 | 0 |
+| ATT30_0.8_id | ate | [2F,4F) | 4 | 1.0000 | - | - | - | - | - |
+| ATT30_0.8_id | ate | [F,4F/3) | 1127 | 0.9343 | 4.81e-01 | 0.956 | 0.020 | 7.88e-01 | 0 |
+| ATT30_0.8_id | ate | c_fac<F | 1112 | 0.9371 | 6.26e-01 | 0.962 | 0.021 | 8.51e-01 | 0 |
+| ATT30_0.8_noid | ate | [F,2F) | 1745 | 0.9387 | 7.47e-01 | 0.923 | 0.016 | 1.45e-01 | 0 |
+| ATT30_0.8_noid | ate | [2F,4F) | 2 | 1.0000 | - | - | - | - | - |
+| ATT30_0.8_noid | ate | [F,4F/3) | 1160 | 0.9371 | 6.29e-01 | 0.918 | 0.020 | 1.36e-01 | 0 |
+| ATT30_0.9_noid | ate | [F,2F) | 1640 | 0.9421 | 8.89e-01 | 0.951 | 0.018 | 7.35e-01 | 0 |
+| ATT30_0.9_noid | ate | [2F,4F) | 1 | 1.0000 | - | - | - | - | - |
+| ATT30_0.9_noid | ate | [F,4F/3) | 1184 | 0.9341 | 4.68e-01 | 0.936 | 0.021 | 4.23e-01 | 0 |
+| ATT6_0.9_noid | ate | [F,2F) | 1939 | 0.9484 | 9.94e-01 | 0.915 | 0.015 | 4.51e-02 | 0 |
+| ATT6_0.9_noid | ate | [2F,4F) | 50 | 1.0000 | - | - | - | - | - |
+| ATT6_0.9_noid | ate | [F,4F/3) | 378 | 0.9339 | 4.94e-01 | 0.829 | 0.031 | 1.46e-04 | 0 |
+| L0.01_id | ate | [F,2F) | 33 | 0.9091 | - | - | - | - | - |
+| L0.01_id | ate | [F,4F/3) | 33 | 0.9091 | - | - | - | - | - |
+| L0.01_id | ate | c_fac<F | 31 | 0.9032 | - | - | - | - | - |
+| L0.01_noid | ate | [F,2F) | 46 | 0.9565 | - | - | - | - | - |
+| L0.01_noid | ate | [F,4F/3) | 46 | 0.9565 | - | - | - | - | - |
+| L0.02_id | ate | [F,2F) | 1639 | 0.9250 | 5.72e-02 | 0.896 | 0.017 | 4.54e-03 | 0 |
+| L0.02_id | ate | [2F,4F) | 2 | 1.0000 | - | - | - | - | - |
+| L0.02_id | ate | [F,4F/3) | 1167 | 0.9160 | 6.48e-03 | 0.873 | 0.019 | 1.56e-04 | 0 |
+| L0.02_id | ate | c_fac<F | 1105 | 0.9176 | 1.35e-02 | 0.878 | 0.019 | 6.27e-04 | 0 |
+| L0.02_noid | ate | [F,2F) | 1630 | 0.9417 | 8.76e-01 | 0.914 | 0.017 | 6.30e-02 | 0 |
+| L0.02_noid | ate | [2F,4F) | 4 | 1.0000 | - | - | - | - | - |
+| L0.02_noid | ate | [F,4F/3) | 1188 | 0.9487 | 9.78e-01 | 0.918 | 0.020 | 1.43e-01 | 0 |
+| L0.03_id | ate | [F,2F) | 1522 | 0.9428 | 9.04e-01 | 0.975 | 0.018 | 9.73e-01 | 0 |
+| L0.03_id | ate | [2F,4F) | 473 | 0.9598 | 9.92e-01 | 1.033 | 0.035 | 9.96e-01 | 0 |
+| L0.03_id | ate | [F,4F/3) | 208 | 0.9135 | 1.33e-01 | 0.964 | 0.056 | 6.67e-01 | 0 |
+| L0.03_id | ate | c_fac<F | 414 | 0.9251 | 2.33e-01 | 0.947 | 0.036 | 5.78e-01 | 0 |
+| L0.03_noid | ate | [F,2F) | 1548 | 0.9554 | 1.00e+00 | 0.967 | 0.018 | 9.34e-01 | 0 |
+| L0.03_noid | ate | [2F,4F) | 450 | 0.9511 | 9.36e-01 | 1.021 | 0.036 | 9.88e-01 | 0 |
+| L0.03_noid | ate | [F,4F/3) | 222 | 0.9730 | 9.97e-01 | 0.988 | 0.051 | 8.27e-01 | 0 |
+| L0.04_id | ate | [F,2F) | 371 | 0.9461 | 8.34e-01 | 1.015 | 0.038 | 9.76e-01 | 0 |
+| L0.04_id | ate | [2F,4F) | 1629 | 0.9576 | 1.00e+00 | 1.003 | 0.018 | 1.00e+00 | 0 |
+| L0.04_id | ate | [F,4F/3) | 12 | 1.0000 | - | - | - | - | - |
+| L0.04_id | ate | c_fac<F | 101 | 0.9802 | - | - | - | - | - |
+| L0.04_noid | ate | [F,2F) | 385 | 0.9688 | 9.99e-01 | 0.998 | 0.034 | 9.58e-01 | 0 |
+| L0.04_noid | ate | [2F,4F) | 1615 | 0.9474 | 9.83e-01 | 0.977 | 0.019 | 9.75e-01 | 0 |
+| L0.04_noid | ate | [F,4F/3) | 15 | 1.0000 | - | - | - | - | - |
+| L0.05_id | ate | [F,2F) | 58 | 0.9483 | - | - | - | - | - |
+| L0.05_id | ate | [2F,4F) | 1893 | 0.9509 | 9.98e-01 | 0.996 | 0.016 | 1.00e+00 | 0 |
+| L0.05_id | ate | [4F,inf) | 49 | 0.9796 | - | - | - | - | - |
+| L0.05_id | ate | [F,4F/3) | 2 | 1.0000 | - | - | - | - | - |
+| L0.05_id | ate | c_fac<F | 39 | 0.9744 | - | - | - | - | - |
+| L0.05_noid | ate | [F,2F) | 63 | 0.9524 | - | - | - | - | - |
+| L0.05_noid | ate | [2F,4F) | 1892 | 0.9498 | 9.97e-01 | 0.992 | 0.017 | 9.99e-01 | 0 |
+| L0.05_noid | ate | [4F,inf) | 45 | 0.9333 | - | - | - | - | - |
+| L0.07_id | ate | [F,2F) | 3 | 1.0000 | - | - | - | - | - |
+| L0.07_id | ate | [2F,4F) | 1041 | 0.9520 | 9.91e-01 | 1.021 | 0.022 | 1.00e+00 | 0 |
+| L0.07_id | ate | [4F,inf) | 956 | 0.9529 | 9.92e-01 | 1.022 | 0.025 | 1.00e+00 | 0 |
+| L0.07_id | ate | c_fac<F | 18 | 1.0000 | - | - | - | - | - |
+| L0.07_noid | ate | [F,2F) | 5 | 0.6000 | - | - | - | - | - |
+| L0.07_noid | ate | [2F,4F) | 1056 | 0.9536 | 9.96e-01 | 0.988 | 0.020 | 9.91e-01 | 0 |
+| L0.07_noid | ate | [4F,inf) | 938 | 0.9520 | 9.88e-01 | 1.015 | 0.025 | 9.99e-01 | 0 |
+| L0.12_id | ate | [2F,4F) | 628 | 0.9459 | 8.84e-01 | 0.994 | 0.028 | 9.73e-01 | 0 |
+| L0.12_id | ate | [4F,inf) | 1372 | 0.9548 | 9.99e-01 | 1.016 | 0.019 | 1.00e+00 | 0 |
+| L0.12_id | ate | c_fac<F | 10 | 0.9000 | - | - | - | - | - |
+| L0.12_noid | ate | [F,2F) | 4 | 0.7500 | - | - | - | - | - |
+| L0.12_noid | ate | [2F,4F) | 615 | 0.9528 | 9.74e-01 | 1.037 | 0.029 | 1.00e+00 | 0 |
+| L0.12_noid | ate | [4F,inf) | 1381 | 0.9631 | 1.00e+00 | 1.027 | 0.020 | 1.00e+00 | 0 |
+| L0.12_noid | ate | [F,4F/3) | 1 | 1.0000 | - | - | - | - | - |
+| L0.1_id | ate | [F,2F) | 2 | 1.0000 | - | - | - | - | - |
+| L0.1_id | ate | [2F,4F) | 735 | 0.9605 | 9.99e-01 | 1.009 | 0.027 | 9.95e-01 | 0 |
+| L0.1_id | ate | [4F,inf) | 1263 | 0.9501 | 9.90e-01 | 1.003 | 0.021 | 9.99e-01 | 0 |
+| L0.1_id | ate | c_fac<F | 13 | 1.0000 | - | - | - | - | - |
+| L0.1_noid | ate | [F,2F) | 1 | 1.0000 | - | - | - | - | - |
+| L0.1_noid | ate | [2F,4F) | 703 | 0.9502 | 9.61e-01 | 1.015 | 0.029 | 9.96e-01 | 0 |
+| L0.1_noid | ate | [4F,inf) | 1296 | 0.9545 | 9.99e-01 | 0.998 | 0.019 | 9.99e-01 | 0 |
+| S0.01_2 | ate | [F,2F) | 1917 | 0.9656 | 1.00e+00 | 0.998 | 0.017 | 1.00e+00 | 0 |
+| S0.01_2 | ate | [2F,4F) | 83 | 0.9880 | - | - | - | - | - |
+| S0.01_2 | ate | [F,4F/3) | 78 | 0.9615 | - | - | - | - | - |
+| S0.01_4 | ate | [F,2F) | 1128 | 0.9326 | 3.90e-01 | 0.877 | 0.019 | 5.41e-04 | 0 |
+| S0.01_4 | ate | [2F,4F) | 66 | 0.9091 | - | - | - | - | - |
+| S0.01_4 | ate | [4F,inf) | 1 | 1.0000 | - | - | - | - | - |
+| S0.01_4 | ate | [F,4F/3) | 869 | 0.9344 | 4.91e-01 | 0.881 | 0.022 | 3.45e-03 | 0 |
+| S0.02_2 | ate | [F,2F) | 1114 | 0.9695 | 1.00e+00 | 1.074 | 0.023 | 1.00e+00 | 0 |
+| S0.02_2 | ate | [2F,4F) | 880 | 0.9591 | 9.99e-01 | 1.013 | 0.025 | 9.98e-01 | 0 |
+| S0.02_2 | ate | [4F,inf) | 6 | 1.0000 | - | - | - | - | - |
+| S0.02_2 | ate | [F,4F/3) | 37 | 0.9459 | - | - | - | - | - |
+| S0.02_3 | ate | [F,2F) | 1463 | 0.9542 | 9.99e-01 | 0.973 | 0.018 | 9.69e-01 | 0 |
+| S0.02_3 | ate | [2F,4F) | 403 | 0.9553 | 9.66e-01 | 0.954 | 0.030 | 6.75e-01 | 0 |
+| S0.02_3 | ate | [4F,inf) | 9 | 1.0000 | - | - | - | - | - |
+| S0.02_3 | ate | [F,4F/3) | 750 | 0.9653 | 1.00e+00 | 0.991 | 0.025 | 9.77e-01 | 0 |
+| S0.02_4 | ate | [F,2F) | 547 | 0.9525 | 9.64e-01 | 0.977 | 0.030 | 8.90e-01 | 0 |
+| S0.02_4 | ate | [2F,4F) | 178 | 0.9382 | - | - | - | - | - |
+| S0.02_4 | ate | [4F,inf) | 5 | 1.0000 | - | - | - | - | - |
+| S0.02_4 | ate | [F,4F/3) | 277 | 0.9531 | 9.16e-01 | 0.974 | 0.043 | 7.89e-01 | 0 |
+| S0.03_3 | ate | [F,2F) | 886 | 0.9594 | 9.99e-01 | 1.037 | 0.025 | 1.00e+00 | 0 |
+| S0.03_3 | ate | [2F,4F) | 769 | 0.9532 | 9.86e-01 | 1.017 | 0.024 | 9.99e-01 | 0 |
+| S0.03_3 | ate | [4F,inf) | 57 | 0.9474 | - | - | - | - | - |
+| S0.03_3 | ate | [F,4F/3) | 423 | 0.9740 | 1.00e+00 | 1.090 | 0.037 | 1.00e+00 | 0 |
+| S0.04_4 | ate | [F,2F) | 563 | 0.9680 | 1.00e+00 | 1.035 | 0.032 | 9.98e-01 | 0 |
+| S0.04_4 | ate | [2F,4F) | 269 | 0.9442 | 7.65e-01 | 0.929 | 0.038 | 3.89e-01 | 0 |
+| S0.04_4 | ate | [4F,inf) | 23 | 0.9565 | - | - | - | - | - |
+| S0.04_4 | ate | [F,4F/3) | 235 | 0.9745 | 9.98e-01 | 1.081 | 0.051 | 9.97e-01 | 0 |
+| SATT0.015_3 | ate | [F,2F) | 1705 | 0.9595 | 1.00e+00 | 0.986 | 0.018 | 9.95e-01 | 0 |
+| SATT0.015_3 | ate | [2F,4F) | 266 | 0.9511 | 8.87e-01 | 0.964 | 0.040 | 7.28e-01 | 0 |
+| SATT0.015_3 | ate | [F,4F/3) | 781 | 0.9577 | 9.97e-01 | 0.985 | 0.025 | 9.64e-01 | 0 |
+| SATT0.01_3 | ate | [F,2F) | 1916 | 0.9525 | 1.00e+00 | 0.978 | 0.016 | 9.91e-01 | 0 |
+| SATT0.01_3 | ate | [2F,4F) | 82 | 0.9512 | - | - | - | - | - |
+| SATT0.01_3 | ate | [F,4F/3) | 684 | 0.9474 | 9.21e-01 | 0.966 | 0.025 | 8.51e-01 | 0 |
+| SATT0.02_2 | ate | [F,2F) | 1114 | 0.9677 | 1.00e+00 | 1.028 | 0.021 | 1.00e+00 | 0 |
+| SATT0.02_2 | ate | [2F,4F) | 877 | 0.9669 | 1.00e+00 | 1.037 | 0.025 | 1.00e+00 | 0 |
+| SATT0.02_2 | ate | [4F,inf) | 9 | 1.0000 | - | - | - | - | - |
+| SATT0.02_2 | ate | [F,4F/3) | 30 | 0.9667 | - | - | - | - | - |
+| SATT0.02_3 | ate | [F,2F) | 1403 | 0.9672 | 1.00e+00 | 1.031 | 0.020 | 1.00e+00 | 0 |
+| SATT0.02_3 | ate | [2F,4F) | 464 | 0.9547 | 9.71e-01 | 0.944 | 0.035 | 5.47e-01 | 0 |
+| SATT0.02_3 | ate | [4F,inf) | 9 | 0.8889 | - | - | - | - | - |
+| SATT0.02_3 | ate | [F,4F/3) | 732 | 0.9604 | 9.99e-01 | 1.023 | 0.030 | 9.97e-01 | 0 |
+| SATT0.02_4 | ate | [F,2F) | 540 | 0.9685 | 1.00e+00 | 0.973 | 0.027 | 8.86e-01 | 0 |
+| SATT0.02_4 | ate | [2F,4F) | 187 | 0.9412 | - | - | - | - | - |
+| SATT0.02_4 | ate | [4F,inf) | 4 | 0.7500 | - | - | - | - | - |
+| SATT0.02_4 | ate | [F,4F/3) | 287 | 0.9756 | 1.00e+00 | 0.955 | 0.036 | 6.59e-01 | 0 |
+| SATT0.03_3 | ate | [F,2F) | 903 | 0.9701 | 1.00e+00 | 1.057 | 0.025 | 1.00e+00 | 0 |
+| SATT0.03_3 | ate | [2F,4F) | 735 | 0.9619 | 9.99e-01 | 0.999 | 0.025 | 9.90e-01 | 0 |
+| SATT0.03_3 | ate | [4F,inf) | 66 | 0.9394 | - | - | - | - | - |
+| SATT0.03_3 | ate | [F,4F/3) | 423 | 0.9787 | 1.00e+00 | 1.082 | 0.037 | 1.00e+00 | 0 |
+| ct_equal100 | ate | [F,2F) | 92 | 1.0000 | - | - | - | - | - |
+| ct_equal100 | ate | [2F,4F) | 173 | 0.9884 | - | - | - | - | - |
+| ct_equal100 | ate | [4F,inf) | 1735 | 0.9741 | 1.00e+00 | 1.112 | 0.018 | 1.00e+00 | 0 |
+| ct_equal100 | ate | [F,4F/3) | 34 | 1.0000 | - | - | - | - | - |
+| ct_equal100 | ate | c_fac<F | 1331 | 0.9767 | 1.00e+00 | 1.197 | 0.023 | 1.00e+00 | 0 |
+| iid_equal100 | ate | [F,2F) | 20 | 0.9500 | - | - | - | - | - |
+| iid_equal100 | ate | [2F,4F) | 86 | 0.9535 | - | - | - | - | - |
+| iid_equal100 | ate | [4F,inf) | 1878 | 0.9547 | 1.00e+00 | 1.022 | 0.016 | 1.00e+00 | 0 |
+| iid_equal100 | ate | [F,4F/3) | 5 | 1.0000 | - | - | - | - | - |
+| iid_equal100 | ate | c_fac<F | 3 | 1.0000 | - | - | - | - | - |
+| iid_equal100_noid | ate | [F,2F) | 16 | 1.0000 | - | - | - | - | - |
+| iid_equal100_noid | ate | [2F,4F) | 72 | 0.9583 | - | - | - | - | - |
+| iid_equal100_noid | ate | [4F,inf) | 1901 | 0.9532 | 1.00e+00 | 1.011 | 0.017 | 1.00e+00 | 0 |
+| iid_equal100_noid | ate | [F,4F/3) | 2 | 1.0000 | - | - | - | - | - |
+| mix6_id | ate | [F,2F) | 1935 | 0.9556 | 1.00e+00 | 0.946 | 0.015 | 6.54e-01 | 0 |
+| mix6_id | ate | [2F,4F) | 50 | 1.0000 | - | - | - | - | - |
+| mix6_id | ate | [F,4F/3) | 325 | 0.9169 | 1.16e-01 | 0.838 | 0.035 | 2.10e-03 | 0 |
+| mix6_id | ate | c_fac<F | 359 | 0.9610 | 9.87e-01 | 0.936 | 0.034 | 4.49e-01 | 0 |
+| mix6_noid | ate | [F,2F) | 1934 | 0.9457 | 9.77e-01 | 0.901 | 0.016 | 6.31e-03 | 0 |
+| mix6_noid | ate | [2F,4F) | 50 | 0.9000 | - | - | - | - | - |
+| mix6_noid | ate | [F,4F/3) | 354 | 0.9350 | 5.31e-01 | 0.814 | 0.034 | 9.85e-05 | 0 |
+| ATT15_0.7_noid | ey1 | [F,2F) | 1934 | 0.9524 | 1.00e+00 | 0.952 | 0.016 | 7.86e-01 | 0 |
+| ATT15_0.7_noid | ey1 | [2F,4F) | 46 | 1.0000 | - | - | - | - | - |
+| ATT15_0.7_noid | ey1 | [F,4F/3) | 612 | 0.9412 | 7.55e-01 | 0.905 | 0.025 | 8.20e-02 | 0 |
+| ATT15_0.85_noid | ey0 | [F,2F) | 7 | 0.8571 | - | - | - | - | - |
+| ATT15_0.85_noid | ey0 | [2F,4F) | 168 | 0.9702 | - | - | - | - | - |
+| ATT15_0.85_noid | ey0 | [4F,inf) | 1825 | 0.9436 | 9.40e-01 | 0.965 | 0.016 | 9.36e-01 | 0 |
+| ATT15_0.85_noid | ey1 | [F,2F) | 1940 | 0.9428 | 9.27e-01 | 0.914 | 0.016 | 4.98e-02 | 0 |
+| ATT15_0.85_noid | ey1 | [2F,4F) | 31 | 0.9355 | - | - | - | - | - |
+| ATT15_0.85_noid | ey1 | [F,4F/3) | 748 | 0.9211 | 7.44e-02 | 0.862 | 0.024 | 7.21e-04 | 0 |
+| ATT15_0.8_noid | ey0 | [2F,4F) | 8 | 0.8750 | - | - | - | - | - |
+| ATT15_0.8_noid | ey0 | [4F,inf) | 1992 | 0.9533 | 1.00e+00 | 0.992 | 0.016 | 1.00e+00 | 0 |
+| ATT15_0.8_noid | ey1 | [F,2F) | 1948 | 0.9533 | 1.00e+00 | 0.943 | 0.015 | 5.80e-01 | 0 |
+| ATT15_0.8_noid | ey1 | [2F,4F) | 32 | 1.0000 | - | - | - | - | - |
+| ATT15_0.8_noid | ey1 | [F,4F/3) | 682 | 0.9355 | 5.42e-01 | 0.876 | 0.025 | 5.42e-03 | 0 |
+| ATT30_0.6_noid | ey1 | [F,2F) | 1808 | 0.9530 | 1.00e+00 | 0.950 | 0.015 | 7.52e-01 | 0 |
+| ATT30_0.6_noid | ey1 | [2F,4F) | 12 | 1.0000 | - | - | - | - | - |
+| ATT30_0.6_noid | ey1 | [F,4F/3) | 1084 | 0.9511 | 9.89e-01 | 0.938 | 0.019 | 4.63e-01 | 0 |
+| ATT30_0.7_id | ey0 | [4F,inf) | 2000 | 0.9545 | 1.00e+00 | 1.004 | 0.016 | 1.00e+00 | 0 |
+| ATT30_0.7_id | ey1 | [F,2F) | 1779 | 0.9410 | 8.58e-01 | 0.956 | 0.017 | 8.19e-01 | 0 |
+| ATT30_0.7_id | ey1 | [2F,4F) | 6 | 1.0000 | - | - | - | - | - |
+| ATT30_0.7_id | ey1 | [F,4F/3) | 1074 | 0.9413 | 8.16e-01 | 0.942 | 0.022 | 5.42e-01 | 0 |
+| ATT30_0.7_id | ey1 | c_fac<F | 1086 | 0.9429 | 8.70e-01 | 0.971 | 0.022 | 9.21e-01 | 0 |
+| ATT30_0.7_noid | ey1 | [F,2F) | 1766 | 0.9422 | 9.02e-01 | 0.918 | 0.015 | 7.00e-02 | 0 |
+| ATT30_0.7_noid | ey1 | [2F,4F) | 7 | 0.8571 | - | - | - | - | - |
+| ATT30_0.7_noid | ey1 | [F,4F/3) | 1081 | 0.9380 | 6.74e-01 | 0.910 | 0.020 | 6.55e-02 | 0 |
+| ATT30_0.85_id | ey0 | [2F,4F) | 27 | 0.9259 | - | - | - | - | - |
+| ATT30_0.85_id | ey0 | [4F,inf) | 1973 | 0.9630 | 1.00e+00 | 1.010 | 0.015 | 1.00e+00 | 0 |
+| ATT30_0.85_id | ey1 | [F,2F) | 1709 | 0.9503 | 9.97e-01 | 0.978 | 0.016 | 9.90e-01 | 0 |
+| ATT30_0.85_id | ey1 | [2F,4F) | 4 | 1.0000 | - | - | - | - | - |
+| ATT30_0.85_id | ey1 | [F,4F/3) | 1166 | 0.9443 | 9.13e-01 | 0.963 | 0.019 | 8.77e-01 | 0 |
+| ATT30_0.85_id | ey1 | c_fac<F | 1123 | 0.9510 | 9.90e-01 | 0.968 | 0.020 | 9.22e-01 | 0 |
+| ATT30_0.85_noid | ey0 | [2F,4F) | 19 | 1.0000 | - | - | - | - | - |
+| ATT30_0.85_noid | ey0 | [4F,inf) | 1981 | 0.9631 | 1.00e+00 | 1.037 | 0.018 | 1.00e+00 | 0 |
+| ATT30_0.85_noid | ey1 | [F,2F) | 1712 | 0.9422 | 8.96e-01 | 0.922 | 0.016 | 1.32e-01 | 0 |
+| ATT30_0.85_noid | ey1 | [2F,4F) | 5 | 0.8000 | - | - | - | - | - |
+| ATT30_0.85_noid | ey1 | [F,4F/3) | 1174 | 0.9361 | 5.78e-01 | 0.905 | 0.019 | 3.20e-02 | 0 |
+| ATT30_0.8_id | ey0 | [2F,4F) | 1 | 1.0000 | - | - | - | - | - |
+| ATT30_0.8_id | ey0 | [4F,inf) | 1999 | 0.9550 | 1.00e+00 | 1.016 | 0.016 | 1.00e+00 | 0 |
+| ATT30_0.8_id | ey1 | [F,2F) | 1728 | 0.9306 | 2.40e-01 | 0.949 | 0.016 | 7.08e-01 | 0 |
+| ATT30_0.8_id | ey1 | [2F,4F) | 4 | 1.0000 | - | - | - | - | - |
+| ATT30_0.8_id | ey1 | [F,4F/3) | 1127 | 0.9326 | 3.87e-01 | 0.952 | 0.021 | 7.10e-01 | 0 |
+| ATT30_0.8_id | ey1 | c_fac<F | 1112 | 0.9344 | 4.82e-01 | 0.960 | 0.022 | 8.16e-01 | 0 |
+| ATT30_0.8_noid | ey0 | [2F,4F) | 1 | 1.0000 | - | - | - | - | - |
+| ATT30_0.8_noid | ey0 | [4F,inf) | 1999 | 0.9475 | 9.91e-01 | 0.994 | 0.015 | 1.00e+00 | 0 |
+| ATT30_0.8_noid | ey1 | [F,2F) | 1745 | 0.9421 | 8.97e-01 | 0.917 | 0.016 | 7.21e-02 | 0 |
+| ATT30_0.8_noid | ey1 | [2F,4F) | 2 | 1.0000 | - | - | - | - | - |
+| ATT30_0.8_noid | ey1 | [F,4F/3) | 1160 | 0.9422 | 8.56e-01 | 0.916 | 0.019 | 1.06e-01 | 0 |
+| ATT30_0.9_noid | ey0 | [F,2F) | 29 | 1.0000 | - | - | - | - | - |
+| ATT30_0.9_noid | ey0 | [2F,4F) | 1197 | 0.9532 | 9.97e-01 | 1.004 | 0.020 | 9.99e-01 | 0 |
+| ATT30_0.9_noid | ey0 | [4F,inf) | 773 | 0.9521 | 9.81e-01 | 0.996 | 0.025 | 9.87e-01 | 0 |
+| ATT30_0.9_noid | ey0 | [F,4F/3) | 2 | 1.0000 | - | - | - | - | - |
+| ATT30_0.9_noid | ey1 | [F,2F) | 1640 | 0.9470 | 9.80e-01 | 0.949 | 0.017 | 7.03e-01 | 0 |
+| ATT30_0.9_noid | ey1 | [2F,4F) | 1 | 1.0000 | - | - | - | - | - |
+| ATT30_0.9_noid | ey1 | [F,4F/3) | 1184 | 0.9417 | 8.41e-01 | 0.938 | 0.021 | 4.52e-01 | 0 |
+| ATT6_0.9_noid | ey0 | [F,2F) | 47 | 0.9574 | - | - | - | - | - |
+| ATT6_0.9_noid | ey0 | [2F,4F) | 345 | 0.9304 | 3.96e-01 | 0.874 | 0.032 | 2.07e-02 | 0 |
+| ATT6_0.9_noid | ey0 | [4F,inf) | 1598 | 0.9499 | 9.95e-01 | 0.973 | 0.018 | 9.70e-01 | 0 |
+| ATT6_0.9_noid | ey0 | [F,4F/3) | 7 | 1.0000 | - | - | - | - | - |
+| ATT6_0.9_noid | ey1 | [F,2F) | 1946 | 0.9502 | 9.98e-01 | 0.908 | 0.015 | 1.58e-02 | 0 |
+| ATT6_0.9_noid | ey1 | [2F,4F) | 52 | 1.0000 | - | - | - | - | - |
+| ATT6_0.9_noid | ey1 | [F,4F/3) | 376 | 0.9255 | 2.55e-01 | 0.818 | 0.031 | 3.46e-05 | 0 |
+| L0.01_id | ey0 | [F,2F) | 53 | 0.9245 | - | - | - | - | - |
+| L0.01_id | ey0 | [2F,4F) | 1268 | 0.9527 | 9.97e-01 | 0.972 | 0.019 | 9.49e-01 | 0 |
+| L0.01_id | ey0 | [4F,inf) | 678 | 0.9513 | 9.69e-01 | 1.025 | 0.030 | 9.98e-01 | 0 |
+| L0.01_id | ey0 | [F,4F/3) | 8 | 0.8750 | - | - | - | - | - |
+| L0.01_id | ey0 | c_fac<F | 77 | 0.9091 | - | - | - | - | - |
+| L0.01_id | ey1 | [F,2F) | 33 | 0.9091 | - | - | - | - | - |
+| L0.01_id | ey1 | [F,4F/3) | 33 | 0.9091 | - | - | - | - | - |
+| L0.01_id | ey1 | c_fac<F | 31 | 0.9032 | - | - | - | - | - |
+| L0.01_noid | ey0 | [F,2F) | 55 | 0.9273 | - | - | - | - | - |
+| L0.01_noid | ey0 | [2F,4F) | 1287 | 0.9549 | 9.99e-01 | 0.998 | 0.019 | 9.99e-01 | 0 |
+| L0.01_noid | ey0 | [4F,inf) | 654 | 0.9709 | 1.00e+00 | 1.050 | 0.028 | 1.00e+00 | 0 |
+| L0.01_noid | ey0 | [F,4F/3) | 9 | 1.0000 | - | - | - | - | - |
+| L0.01_noid | ey1 | [F,2F) | 46 | 0.9348 | - | - | - | - | - |
+| L0.01_noid | ey1 | [F,4F/3) | 46 | 0.9348 | - | - | - | - | - |
+| L0.02_id | ey0 | [F,2F) | 43 | 0.9302 | - | - | - | - | - |
+| L0.02_id | ey0 | [2F,4F) | 1213 | 0.9514 | 9.93e-01 | 0.993 | 0.020 | 9.96e-01 | 0 |
+| L0.02_id | ey0 | [4F,inf) | 743 | 0.9637 | 1.00e+00 | 1.003 | 0.025 | 9.94e-01 | 0 |
+| L0.02_id | ey0 | [F,4F/3) | 3 | 1.0000 | - | - | - | - | - |
+| L0.02_id | ey0 | c_fac<F | 60 | 0.9333 | - | - | - | - | - |
+| L0.02_id | ey1 | [F,2F) | 1639 | 0.9140 | 5.41e-04 | 0.896 | 0.017 | 4.70e-03 | 0 |
+| L0.02_id | ey1 | [2F,4F) | 2 | 1.0000 | - | - | - | - | - |
+| L0.02_id | ey1 | [F,4F/3) | 1167 | 0.9032 | 2.12e-05 | 0.876 | 0.019 | 3.25e-04 | 0 |
+| L0.02_id | ey1 | c_fac<F | 1095 | 0.9059 | 1.40e-04 | 0.876 | 0.019 | 3.07e-04 | 0 |
+| L0.02_noid | ey0 | [F,2F) | 35 | 1.0000 | - | - | - | - | - |
+| L0.02_noid | ey0 | [2F,4F) | 1224 | 0.9551 | 9.99e-01 | 1.020 | 0.022 | 1.00e+00 | 0 |
+| L0.02_noid | ey0 | [4F,inf) | 740 | 0.9622 | 1.00e+00 | 1.016 | 0.025 | 9.99e-01 | 0 |
+| L0.02_noid | ey1 | [F,2F) | 1631 | 0.9338 | 4.35e-01 | 0.902 | 0.017 | 1.34e-02 | 0 |
+| L0.02_noid | ey1 | [2F,4F) | 4 | 1.0000 | - | - | - | - | - |
+| L0.02_noid | ey1 | [F,4F/3) | 1188 | 0.9352 | 5.27e-01 | 0.904 | 0.020 | 3.70e-02 | 0 |
+| L0.03_id | ey0 | [F,2F) | 27 | 0.9259 | - | - | - | - | - |
+| L0.03_id | ey0 | [2F,4F) | 1185 | 0.9519 | 9.94e-01 | 0.988 | 0.019 | 9.94e-01 | 0 |
+| L0.03_id | ey0 | [4F,inf) | 786 | 0.9491 | 9.57e-01 | 0.979 | 0.026 | 9.34e-01 | 0 |
+| L0.03_id | ey0 | [F,4F/3) | 3 | 0.6667 | - | - | - | - | - |
+| L0.03_id | ey0 | c_fac<F | 60 | 0.9167 | - | - | - | - | - |
+| L0.03_id | ey1 | [F,2F) | 1523 | 0.9389 | 7.48e-01 | 0.965 | 0.017 | 9.22e-01 | 0 |
+| L0.03_id | ey1 | [2F,4F) | 474 | 0.9451 | 8.39e-01 | 1.009 | 0.035 | 9.77e-01 | 0 |
+| L0.03_id | ey1 | [F,4F/3) | 208 | 0.9231 | 2.79e-01 | 0.978 | 0.050 | 7.80e-01 | 0 |
+| L0.03_id | ey1 | c_fac<F | 375 | 0.9147 | 7.20e-02 | 0.940 | 0.037 | 5.00e-01 | 0 |
+| L0.03_noid | ey0 | [F,2F) | 27 | 0.9259 | - | - | - | - | - |
+| L0.03_noid | ey0 | [2F,4F) | 1149 | 0.9478 | 9.69e-01 | 0.985 | 0.021 | 9.82e-01 | 0 |
+| L0.03_noid | ey0 | [4F,inf) | 823 | 0.9478 | 9.44e-01 | 1.012 | 0.025 | 9.98e-01 | 0 |
+| L0.03_noid | ey0 | [F,4F/3) | 2 | 1.0000 | - | - | - | - | - |
+| L0.03_noid | ey1 | [F,2F) | 1548 | 0.9567 | 1.00e+00 | 0.969 | 0.018 | 9.49e-01 | 0 |
+| L0.03_noid | ey1 | [2F,4F) | 451 | 0.9601 | 9.92e-01 | 0.992 | 0.034 | 9.38e-01 | 0 |
+| L0.03_noid | ey1 | [F,4F/3) | 221 | 0.9457 | 7.78e-01 | 0.965 | 0.048 | 7.02e-01 | 0 |
+| L0.04_id | ey0 | [F,2F) | 15 | 0.9333 | - | - | - | - | - |
+| L0.04_id | ey0 | [2F,4F) | 1062 | 0.9586 | 1.00e+00 | 0.997 | 0.021 | 9.97e-01 | 0 |
+| L0.04_id | ey0 | [4F,inf) | 923 | 0.9675 | 1.00e+00 | 1.051 | 0.025 | 1.00e+00 | 0 |
+| L0.04_id | ey0 | [F,4F/3) | 1 | 1.0000 | - | - | - | - | - |
+| L0.04_id | ey0 | c_fac<F | 44 | 1.0000 | - | - | - | - | - |
+| L0.04_id | ey1 | [F,2F) | 365 | 0.9315 | 4.23e-01 | 0.958 | 0.037 | 6.85e-01 | 0 |
+| L0.04_id | ey1 | [2F,4F) | 1635 | 0.9505 | 9.96e-01 | 1.017 | 0.020 | 1.00e+00 | 0 |
+| L0.04_id | ey1 | [F,4F/3) | 11 | 1.0000 | - | - | - | - | - |
+| L0.04_id | ey1 | c_fac<F | 60 | 0.9500 | - | - | - | - | - |
+| L0.04_noid | ey0 | [F,2F) | 13 | 0.9231 | - | - | - | - | - |
+| L0.04_noid | ey0 | [2F,4F) | 1070 | 0.9523 | 9.93e-01 | 0.990 | 0.022 | 9.89e-01 | 0 |
+| L0.04_noid | ey0 | [4F,inf) | 917 | 0.9618 | 1.00e+00 | 1.009 | 0.023 | 9.99e-01 | 0 |
+| L0.04_noid | ey1 | [F,2F) | 383 | 0.9582 | 9.80e-01 | 0.989 | 0.034 | 9.26e-01 | 0 |
+| L0.04_noid | ey1 | [2F,4F) | 1617 | 0.9425 | 9.00e-01 | 0.969 | 0.019 | 9.33e-01 | 0 |
+| L0.04_noid | ey1 | [F,4F/3) | 15 | 1.0000 | - | - | - | - | - |
+| L0.05_id | ey0 | [F,2F) | 11 | 0.9091 | - | - | - | - | - |
+| L0.05_id | ey0 | [2F,4F) | 966 | 0.9565 | 9.98e-01 | 1.033 | 0.024 | 1.00e+00 | 0 |
+| L0.05_id | ey0 | [4F,inf) | 1023 | 0.9492 | 9.75e-01 | 0.987 | 0.022 | 9.83e-01 | 0 |
+| L0.05_id | ey0 | c_fac<F | 34 | 0.9118 | - | - | - | - | - |
+| L0.05_id | ey1 | [F,2F) | 49 | 0.9388 | - | - | - | - | - |
+| L0.05_id | ey1 | [2F,4F) | 1878 | 0.9499 | 9.97e-01 | 1.002 | 0.017 | 1.00e+00 | 0 |
+| L0.05_id | ey1 | [4F,inf) | 73 | 0.9589 | - | - | - | - | - |
+| L0.05_id | ey1 | [F,4F/3) | 2 | 1.0000 | - | - | - | - | - |
+| L0.05_id | ey1 | c_fac<F | 5 | 1.0000 | - | - | - | - | - |
+| L0.05_noid | ey0 | [F,2F) | 11 | 1.0000 | - | - | - | - | - |
+| L0.05_noid | ey0 | [2F,4F) | 1004 | 0.9522 | 9.91e-01 | 0.986 | 0.023 | 9.79e-01 | 0 |
+| L0.05_noid | ey0 | [4F,inf) | 985 | 0.9584 | 9.99e-01 | 1.017 | 0.022 | 1.00e+00 | 0 |
+| L0.05_noid | ey1 | [F,2F) | 52 | 0.9615 | - | - | - | - | - |
+| L0.05_noid | ey1 | [2F,4F) | 1889 | 0.9513 | 9.99e-01 | 1.001 | 0.017 | 1.00e+00 | 0 |
+| L0.05_noid | ey1 | [4F,inf) | 59 | 0.9322 | - | - | - | - | - |
+| L0.07_id | ey0 | [F,2F) | 3 | 1.0000 | - | - | - | - | - |
+| L0.07_id | ey0 | [2F,4F) | 876 | 0.9578 | 9.98e-01 | 1.020 | 0.024 | 1.00e+00 | 0 |
+| L0.07_id | ey0 | [4F,inf) | 1121 | 0.9500 | 9.85e-01 | 1.015 | 0.023 | 9.99e-01 | 0 |
+| L0.07_id | ey0 | c_fac<F | 18 | 1.0000 | - | - | - | - | - |
+| L0.07_id | ey1 | [2F,4F) | 419 | 0.9475 | 8.74e-01 | 1.007 | 0.036 | 9.68e-01 | 0 |
+| L0.07_id | ey1 | [4F,inf) | 1581 | 0.9608 | 1.00e+00 | 1.034 | 0.018 | 1.00e+00 | 0 |
+| L0.07_noid | ey0 | [F,2F) | 3 | 1.0000 | - | - | - | - | - |
+| L0.07_noid | ey0 | [2F,4F) | 892 | 0.9327 | 4.11e-01 | 0.935 | 0.022 | 4.11e-01 | 0 |
+| L0.07_noid | ey0 | [4F,inf) | 1104 | 0.9574 | 9.99e-01 | 1.028 | 0.021 | 1.00e+00 | 0 |
+| L0.07_noid | ey1 | [F,2F) | 2 | 0.5000 | - | - | - | - | - |
+| L0.07_noid | ey1 | [2F,4F) | 422 | 0.9597 | 9.89e-01 | 0.997 | 0.031 | 9.68e-01 | 0 |
+| L0.07_noid | ey1 | [4F,inf) | 1576 | 0.9581 | 1.00e+00 | 1.000 | 0.017 | 1.00e+00 | 0 |
+| L0.12_id | ey0 | [2F,4F) | 628 | 0.9347 | 5.11e-01 | 0.985 | 0.029 | 9.38e-01 | 0 |
+| L0.12_id | ey0 | [4F,inf) | 1372 | 0.9512 | 9.95e-01 | 1.016 | 0.019 | 1.00e+00 | 0 |
+| L0.12_id | ey0 | c_fac<F | 10 | 1.0000 | - | - | - | - | - |
+| L0.12_id | ey1 | [4F,inf) | 2000 | 0.9475 | 9.91e-01 | 0.996 | 0.016 | 1.00e+00 | 0 |
+| L0.12_noid | ey0 | [F,2F) | 4 | 0.7500 | - | - | - | - | - |
+| L0.12_noid | ey0 | [2F,4F) | 615 | 0.9528 | 9.74e-01 | 0.997 | 0.031 | 9.68e-01 | 0 |
+| L0.12_noid | ey0 | [4F,inf) | 1381 | 0.9522 | 9.97e-01 | 1.020 | 0.020 | 1.00e+00 | 0 |
+| L0.12_noid | ey0 | [F,4F/3) | 1 | 1.0000 | - | - | - | - | - |
+| L0.12_noid | ey1 | [4F,inf) | 2000 | 0.9575 | 1.00e+00 | 1.019 | 0.016 | 1.00e+00 | 0 |
+| L0.1_id | ey0 | [F,2F) | 2 | 1.0000 | - | - | - | - | - |
+| L0.1_id | ey0 | [2F,4F) | 735 | 0.9565 | 9.95e-01 | 1.014 | 0.026 | 9.98e-01 | 0 |
+| L0.1_id | ey0 | [4F,inf) | 1263 | 0.9414 | 8.37e-01 | 0.965 | 0.019 | 8.98e-01 | 0 |
+| L0.1_id | ey0 | c_fac<F | 13 | 0.8462 | - | - | - | - | - |
+| L0.1_id | ey1 | [2F,4F) | 4 | 0.5000 | - | - | - | - | - |
+| L0.1_id | ey1 | [4F,inf) | 1996 | 0.9534 | 1.00e+00 | 1.015 | 0.017 | 1.00e+00 | 0 |
+| L0.1_noid | ey0 | [F,2F) | 1 | 1.0000 | - | - | - | - | - |
+| L0.1_noid | ey0 | [2F,4F) | 703 | 0.9502 | 9.61e-01 | 1.002 | 0.026 | 9.92e-01 | 0 |
+| L0.1_noid | ey0 | [4F,inf) | 1296 | 0.9437 | 9.09e-01 | 0.970 | 0.019 | 9.47e-01 | 0 |
+| L0.1_noid | ey1 | [2F,4F) | 3 | 0.6667 | - | - | - | - | - |
+| L0.1_noid | ey1 | [4F,inf) | 1997 | 0.9599 | 1.00e+00 | 1.007 | 0.016 | 1.00e+00 | 0 |
+| S0.01_2 | ey1 | [F,2F) | 1917 | 0.9640 | 1.00e+00 | 0.999 | 0.017 | 1.00e+00 | 0 |
+| S0.01_2 | ey1 | [2F,4F) | 83 | 0.9880 | - | - | - | - | - |
+| S0.01_2 | ey1 | [F,4F/3) | 78 | 0.9487 | - | - | - | - | - |
+| S0.01_4 | ey1 | [F,2F) | 1128 | 0.9255 | 1.11e-01 | 0.878 | 0.020 | 7.89e-04 | 0 |
+| S0.01_4 | ey1 | [2F,4F) | 66 | 0.8939 | - | - | - | - | - |
+| S0.01_4 | ey1 | [4F,inf) | 1 | 1.0000 | - | - | - | - | - |
+| S0.01_4 | ey1 | [F,4F/3) | 869 | 0.9275 | 2.02e-01 | 0.882 | 0.022 | 4.68e-03 | 0 |
+| S0.02_2 | ey1 | [F,2F) | 1114 | 0.9722 | 1.00e+00 | 1.076 | 0.023 | 1.00e+00 | 0 |
+| S0.02_2 | ey1 | [2F,4F) | 880 | 0.9568 | 9.98e-01 | 1.002 | 0.024 | 9.94e-01 | 0 |
+| S0.02_2 | ey1 | [4F,inf) | 6 | 1.0000 | - | - | - | - | - |
+| S0.02_2 | ey1 | [F,4F/3) | 37 | 0.9459 | - | - | - | - | - |
+| S0.02_3 | ey1 | [F,2F) | 1463 | 0.9501 | 9.93e-01 | 0.970 | 0.018 | 9.57e-01 | 0 |
+| S0.02_3 | ey1 | [2F,4F) | 403 | 0.9504 | 9.17e-01 | 0.924 | 0.031 | 3.08e-01 | 0 |
+| S0.02_3 | ey1 | [4F,inf) | 9 | 1.0000 | - | - | - | - | - |
+| S0.02_3 | ey1 | [F,4F/3) | 750 | 0.9560 | 9.94e-01 | 0.991 | 0.025 | 9.78e-01 | 0 |
+| S0.02_4 | ey1 | [F,2F) | 547 | 0.9543 | 9.77e-01 | 0.990 | 0.030 | 9.52e-01 | 0 |
+| S0.02_4 | ey1 | [2F,4F) | 181 | 0.9337 | - | - | - | - | - |
+| S0.02_4 | ey1 | [4F,inf) | 5 | 1.0000 | - | - | - | - | - |
+| S0.02_4 | ey1 | [F,4F/3) | 278 | 0.9496 | 8.69e-01 | 0.982 | 0.042 | 8.40e-01 | 0 |
+| S0.03_3 | ey1 | [F,2F) | 886 | 0.9594 | 9.99e-01 | 1.040 | 0.025 | 1.00e+00 | 0 |
+| S0.03_3 | ey1 | [2F,4F) | 769 | 0.9558 | 9.94e-01 | 1.002 | 0.025 | 9.94e-01 | 0 |
+| S0.03_3 | ey1 | [4F,inf) | 57 | 0.9123 | - | - | - | - | - |
+| S0.03_3 | ey1 | [F,4F/3) | 423 | 0.9740 | 1.00e+00 | 1.102 | 0.038 | 1.00e+00 | 0 |
+| S0.04_4 | ey1 | [F,2F) | 575 | 0.9687 | 1.00e+00 | 1.045 | 0.031 | 1.00e+00 | 0 |
+| S0.04_4 | ey1 | [2F,4F) | 291 | 0.9347 | 5.26e-01 | 0.916 | 0.037 | 2.58e-01 | 0 |
+| S0.04_4 | ey1 | [4F,inf) | 23 | 0.9565 | - | - | - | - | - |
+| S0.04_4 | ey1 | [F,4F/3) | 236 | 0.9915 | 1.00e+00 | 1.086 | 0.042 | 1.00e+00 | 0 |
+| SATT0.015_3 | ey0 | [F,2F) | 1705 | 0.9607 | 1.00e+00 | 0.986 | 0.018 | 9.95e-01 | 0 |
+| SATT0.015_3 | ey0 | [2F,4F) | 266 | 0.9549 | 9.32e-01 | 0.978 | 0.042 | 8.13e-01 | 0 |
+| SATT0.015_3 | ey0 | [F,4F/3) | 781 | 0.9616 | 1.00e+00 | 0.992 | 0.025 | 9.82e-01 | 0 |
+| SATT0.01_3 | ey0 | [F,2F) | 1916 | 0.9535 | 1.00e+00 | 0.981 | 0.016 | 9.95e-01 | 0 |
+| SATT0.01_3 | ey0 | [2F,4F) | 82 | 0.9390 | - | - | - | - | - |
+| SATT0.01_3 | ey0 | [F,4F/3) | 684 | 0.9474 | 9.21e-01 | 0.963 | 0.026 | 8.10e-01 | 0 |
+| SATT0.02_2 | ey0 | [F,2F) | 1114 | 0.9668 | 1.00e+00 | 1.026 | 0.021 | 1.00e+00 | 0 |
+| SATT0.02_2 | ey0 | [2F,4F) | 877 | 0.9658 | 1.00e+00 | 1.024 | 0.024 | 1.00e+00 | 0 |
+| SATT0.02_2 | ey0 | [4F,inf) | 9 | 0.8889 | - | - | - | - | - |
+| SATT0.02_2 | ey0 | [F,4F/3) | 30 | 1.0000 | - | - | - | - | - |
+| SATT0.02_3 | ey0 | [F,2F) | 1403 | 0.9658 | 1.00e+00 | 1.039 | 0.020 | 1.00e+00 | 0 |
+| SATT0.02_3 | ey0 | [2F,4F) | 464 | 0.9634 | 9.97e-01 | 0.941 | 0.033 | 5.06e-01 | 0 |
+| SATT0.02_3 | ey0 | [4F,inf) | 9 | 0.8889 | - | - | - | - | - |
+| SATT0.02_3 | ey0 | [F,4F/3) | 732 | 0.9631 | 1.00e+00 | 1.043 | 0.031 | 1.00e+00 | 0 |
+| SATT0.02_4 | ey0 | [F,2F) | 539 | 0.9610 | 9.97e-01 | 0.961 | 0.027 | 7.88e-01 | 0 |
+| SATT0.02_4 | ey0 | [2F,4F) | 189 | 0.9418 | - | - | - | - | - |
+| SATT0.02_4 | ey0 | [4F,inf) | 4 | 0.7500 | - | - | - | - | - |
+| SATT0.02_4 | ey0 | [F,4F/3) | 288 | 0.9757 | 1.00e+00 | 0.955 | 0.035 | 6.62e-01 | 0 |
+| SATT0.03_3 | ey0 | [F,2F) | 903 | 0.9701 | 1.00e+00 | 1.056 | 0.025 | 1.00e+00 | 0 |
+| SATT0.03_3 | ey0 | [2F,4F) | 735 | 0.9537 | 9.87e-01 | 0.988 | 0.026 | 9.71e-01 | 0 |
+| SATT0.03_3 | ey0 | [4F,inf) | 66 | 0.9394 | - | - | - | - | - |
+| SATT0.03_3 | ey0 | [F,4F/3) | 423 | 0.9811 | 1.00e+00 | 1.092 | 0.034 | 1.00e+00 | 0 |
+| ct_equal100 | ey0 | [F,2F) | 54 | 1.0000 | - | - | - | - | - |
+| ct_equal100 | ey0 | [2F,4F) | 99 | 0.9798 | - | - | - | - | - |
+| ct_equal100 | ey0 | [4F,inf) | 1847 | 0.9626 | 1.00e+00 | 1.061 | 0.018 | 1.00e+00 | 0 |
+| ct_equal100 | ey0 | [F,4F/3) | 19 | 1.0000 | - | - | - | - | - |
+| ct_equal100 | ey0 | c_fac<F | 921 | 0.9783 | 1.00e+00 | 1.162 | 0.026 | 1.00e+00 | 0 |
+| ct_equal100 | ey1 | [F,2F) | 40 | 1.0000 | - | - | - | - | - |
+| ct_equal100 | ey1 | [2F,4F) | 91 | 1.0000 | - | - | - | - | - |
+| ct_equal100 | ey1 | [4F,inf) | 1869 | 0.9599 | 1.00e+00 | 1.099 | 0.019 | 1.00e+00 | 0 |
+| ct_equal100 | ey1 | [F,4F/3) | 15 | 1.0000 | - | - | - | - | - |
+| ct_equal100 | ey1 | c_fac<F | 957 | 0.9666 | 1.00e+00 | 1.193 | 0.032 | 1.00e+00 | 0 |
+| iid_equal100 | ey0 | [F,2F) | 7 | 1.0000 | - | - | - | - | - |
+| iid_equal100 | ey0 | [2F,4F) | 45 | 0.9556 | - | - | - | - | - |
+| iid_equal100 | ey0 | [4F,inf) | 1939 | 0.9582 | 1.00e+00 | 1.020 | 0.016 | 1.00e+00 | 0 |
+| iid_equal100 | ey0 | [F,4F/3) | 3 | 1.0000 | - | - | - | - | - |
+| iid_equal100 | ey0 | c_fac<F | 2 | 1.0000 | - | - | - | - | - |
+| iid_equal100 | ey1 | [F,2F) | 13 | 0.9231 | - | - | - | - | - |
+| iid_equal100 | ey1 | [2F,4F) | 42 | 0.9524 | - | - | - | - | - |
+| iid_equal100 | ey1 | [4F,inf) | 1938 | 0.9499 | 9.98e-01 | 1.014 | 0.016 | 1.00e+00 | 0 |
+| iid_equal100 | ey1 | [F,4F/3) | 2 | 1.0000 | - | - | - | - | - |
+| iid_equal100 | ey1 | c_fac<F | 1 | 1.0000 | - | - | - | - | - |
+| iid_equal100_noid | ey0 | [F,2F) | 11 | 0.8182 | - | - | - | - | - |
+| iid_equal100_noid | ey0 | [2F,4F) | 40 | 1.0000 | - | - | - | - | - |
+| iid_equal100_noid | ey0 | [4F,inf) | 1942 | 0.9557 | 1.00e+00 | 1.019 | 0.017 | 1.00e+00 | 0 |
+| iid_equal100_noid | ey0 | [F,4F/3) | 2 | 1.0000 | - | - | - | - | - |
+| iid_equal100_noid | ey1 | [F,2F) | 5 | 0.8000 | - | - | - | - | - |
+| iid_equal100_noid | ey1 | [2F,4F) | 35 | 1.0000 | - | - | - | - | - |
+| iid_equal100_noid | ey1 | [4F,inf) | 1956 | 0.9530 | 1.00e+00 | 1.009 | 0.016 | 1.00e+00 | 0 |
+| mix6_noid | ey0 | [F,2F) | 56 | 0.9464 | - | - | - | - | - |
+| mix6_noid | ey0 | [2F,4F) | 313 | 0.9265 | 3.02e-01 | 0.863 | 0.039 | 2.42e-02 | 0 |
+| mix6_noid | ey0 | [4F,inf) | 1621 | 0.9408 | 8.40e-01 | 0.942 | 0.017 | 5.43e-01 | 0 |
+| mix6_noid | ey0 | [F,4F/3) | 9 | 1.0000 | - | - | - | - | - |
+| mix6_noid | ey1 | [F,2F) | 1944 | 0.9486 | 9.95e-01 | 0.904 | 0.015 | 9.74e-03 | 0 |
+| mix6_noid | ey1 | [2F,4F) | 50 | 0.9000 | - | - | - | - | - |
+| mix6_noid | ey1 | [F,4F/3) | 353 | 0.9292 | 3.58e-01 | 0.812 | 0.033 | 5.33e-05 | 0 |
+| ATT15_0.7_noid | att | [F,2F) | 1 | 1.0000 | - | - | - | - | - |
+| ATT15_0.7_noid | att | [2F,4F) | 30 | 0.9333 | - | - | - | - | - |
+| ATT15_0.7_noid | att | [4F,inf) | 1969 | 0.9528 | 1.00e+00 | 0.999 | 0.016 | 1.00e+00 | 0 |
+| ATT15_0.85_noid | att | [F,2F) | 459 | 0.9499 | 9.22e-01 | 1.043 | 0.033 | 9.99e-01 | 0 |
+| ATT15_0.85_noid | att | [2F,4F) | 1495 | 0.9425 | 8.91e-01 | 0.966 | 0.017 | 9.35e-01 | 0 |
+| ATT15_0.85_noid | att | [4F,inf) | 24 | 0.8750 | - | - | - | - | - |
+| ATT15_0.85_noid | att | [F,4F/3) | 54 | 0.9259 | - | - | - | - | - |
+| ATT15_0.8_noid | att | [F,2F) | 50 | 0.9200 | - | - | - | - | - |
+| ATT15_0.8_noid | att | [2F,4F) | 1146 | 0.9415 | 8.31e-01 | 0.994 | 0.021 | 9.95e-01 | 0 |
+| ATT15_0.8_noid | att | [4F,inf) | 802 | 0.9389 | 6.93e-01 | 0.978 | 0.024 | 9.46e-01 | 0 |
+| ATT15_0.8_noid | att | [F,4F/3) | 10 | 0.9000 | - | - | - | - | - |
+| ATT30_0.6_noid | att | [4F,inf) | 2000 | 0.9595 | 1.00e+00 | 1.031 | 0.017 | 1.00e+00 | 0 |
+| ATT30_0.7_noid | att | [4F,inf) | 2000 | 0.9505 | 9.98e-01 | 0.989 | 0.016 | 9.99e-01 | 0 |
+| ATT30_0.85_noid | att | [F,2F) | 4 | 1.0000 | - | - | - | - | - |
+| ATT30_0.85_noid | att | [2F,4F) | 255 | 0.9804 | 1.00e+00 | 1.094 | 0.058 | 9.96e-01 | 0 |
+| ATT30_0.85_noid | att | [4F,inf) | 1741 | 0.9483 | 9.91e-01 | 1.009 | 0.017 | 1.00e+00 | 0 |
+| ATT30_0.8_noid | att | [2F,4F) | 9 | 1.0000 | - | - | - | - | - |
+| ATT30_0.8_noid | att | [4F,inf) | 1991 | 0.9543 | 1.00e+00 | 1.002 | 0.015 | 1.00e+00 | 0 |
+| ATT30_0.9_noid | att | [F,2F) | 144 | 0.9375 | - | - | - | - | - |
+| ATT30_0.9_noid | att | [2F,4F) | 1769 | 0.9514 | 9.98e-01 | 1.006 | 0.017 | 1.00e+00 | 0 |
+| ATT30_0.9_noid | att | [4F,inf) | 82 | 0.9512 | - | - | - | - | - |
+| ATT30_0.9_noid | att | [F,4F/3) | 9 | 1.0000 | - | - | - | - | - |
+| ATT6_0.9_noid | att | [F,2F) | 328 | 0.9329 | 4.71e-01 | 0.941 | 0.039 | 5.15e-01 | 0 |
+| ATT6_0.9_noid | att | [2F,4F) | 3 | 1.0000 | - | - | - | - | - |
+| ATT6_0.9_noid | att | [F,4F/3) | 269 | 0.9294 | 3.88e-01 | 0.939 | 0.042 | 4.93e-01 | 0 |
+| L0.01_noid | att | [F,2F) | 204 | 0.9314 | 4.56e-01 | 0.990 | 0.056 | 8.14e-01 | 0 |
+| L0.01_noid | att | [2F,4F) | 1719 | 0.9471 | 9.83e-01 | 0.984 | 0.017 | 9.95e-01 | 0 |
+| L0.01_noid | att | [4F,inf) | 63 | 0.9683 | - | - | - | - | - |
+| L0.01_noid | att | [F,4F/3) | 17 | 1.0000 | - | - | - | - | - |
+| L0.02_noid | att | [F,2F) | 189 | 0.9577 | - | - | - | - | - |
+| L0.02_noid | att | [2F,4F) | 1737 | 0.9499 | 9.96e-01 | 1.008 | 0.018 | 1.00e+00 | 0 |
+| L0.02_noid | att | [4F,inf) | 73 | 0.9589 | - | - | - | - | - |
+| L0.02_noid | att | [F,4F/3) | 20 | 0.9500 | - | - | - | - | - |
+| L0.03_noid | att | [F,2F) | 127 | 0.9370 | - | - | - | - | - |
+| L0.03_noid | att | [2F,4F) | 1770 | 0.9475 | 9.87e-01 | 1.004 | 0.018 | 1.00e+00 | 0 |
+| L0.03_noid | att | [4F,inf) | 101 | 0.9901 | - | - | - | - | - |
+| L0.03_noid | att | [F,4F/3) | 7 | 1.0000 | - | - | - | - | - |
+| L0.04_noid | att | [F,2F) | 80 | 0.9625 | - | - | - | - | - |
+| L0.04_noid | att | [2F,4F) | 1796 | 0.9427 | 9.16e-01 | 1.003 | 0.018 | 1.00e+00 | 0 |
+| L0.04_noid | att | [4F,inf) | 124 | 0.9435 | - | - | - | - | - |
+| L0.04_noid | att | [F,4F/3) | 7 | 0.8571 | - | - | - | - | - |
+| L0.05_noid | att | [F,2F) | 68 | 0.9559 | - | - | - | - | - |
+| L0.05_noid | att | [2F,4F) | 1757 | 0.9419 | 8.92e-01 | 0.992 | 0.017 | 9.99e-01 | 0 |
+| L0.05_noid | att | [4F,inf) | 175 | 0.9714 | - | - | - | - | - |
+| L0.05_noid | att | [F,4F/3) | 5 | 1.0000 | - | - | - | - | - |
+| L0.07_noid | att | [F,2F) | 32 | 1.0000 | - | - | - | - | - |
+| L0.07_noid | att | [2F,4F) | 1748 | 0.9405 | 8.37e-01 | 0.973 | 0.016 | 9.77e-01 | 0 |
+| L0.07_noid | att | [4F,inf) | 219 | 0.9726 | 9.96e-01 | 1.047 | 0.050 | 9.84e-01 | 0 |
+| L0.12_noid | att | [F,2F) | 12 | 0.8333 | - | - | - | - | - |
+| L0.12_noid | att | [2F,4F) | 1532 | 0.9556 | 1.00e+00 | 1.015 | 0.019 | 1.00e+00 | 0 |
+| L0.12_noid | att | [4F,inf) | 455 | 0.9582 | 9.87e-01 | 1.036 | 0.035 | 9.97e-01 | 0 |
+| L0.1_noid | att | [F,2F) | 12 | 0.9167 | - | - | - | - | - |
+| L0.1_noid | att | [2F,4F) | 1637 | 0.9432 | 9.21e-01 | 0.978 | 0.017 | 9.87e-01 | 0 |
+| L0.1_noid | att | [4F,inf) | 351 | 0.9487 | 8.78e-01 | 0.979 | 0.038 | 8.49e-01 | 0 |
+| S0.01_2 | att | [2F,4F) | 1764 | 0.9495 | 9.95e-01 | 0.993 | 0.017 | 9.99e-01 | 0 |
+| S0.01_2 | att | [4F,inf) | 236 | 0.9534 | 9.05e-01 | 1.018 | 0.049 | 9.45e-01 | 0 |
+| S0.01_4 | att | [F,2F) | 35 | 0.9429 | - | - | - | - | - |
+| S0.01_4 | att | [2F,4F) | 71 | 0.9859 | - | - | - | - | - |
+| S0.01_4 | att | [4F,inf) | 1860 | 0.9661 | 1.00e+00 | 1.050 | 0.016 | 1.00e+00 | 0 |
+| S0.01_4 | att | [F,4F/3) | 14 | 1.0000 | - | - | - | - | - |
+| S0.02_2 | att | [4F,inf) | 2000 | 0.9455 | 9.77e-01 | 0.994 | 0.016 | 1.00e+00 | 0 |
+| S0.02_3 | att | [2F,4F) | 4 | 1.0000 | - | - | - | - | - |
+| S0.02_3 | att | [4F,inf) | 1996 | 0.9559 | 1.00e+00 | 1.011 | 0.015 | 1.00e+00 | 0 |
+| S0.02_4 | att | [F,2F) | 131 | 0.9847 | - | - | - | - | - |
+| S0.02_4 | att | [2F,4F) | 261 | 0.9693 | 9.96e-01 | 1.095 | 0.044 | 1.00e+00 | 0 |
+| S0.02_4 | att | [4F,inf) | 1537 | 0.9649 | 1.00e+00 | 1.077 | 0.019 | 1.00e+00 | 0 |
+| S0.02_4 | att | [F,4F/3) | 43 | 1.0000 | - | - | - | - | - |
+| S0.04_4 | att | [F,2F) | 372 | 0.9812 | 1.00e+00 | 1.225 | 0.046 | 1.00e+00 | 0 |
+| S0.04_4 | att | [2F,4F) | 522 | 0.9674 | 1.00e+00 | 1.121 | 0.037 | 1.00e+00 | 0 |
+| S0.04_4 | att | [4F,inf) | 812 | 0.9655 | 1.00e+00 | 1.040 | 0.025 | 1.00e+00 | 0 |
+| S0.04_4 | att | [F,4F/3) | 108 | 0.9815 | - | - | - | - | - |
+| SATT0.015_3 | att | [F,2F) | 37 | 1.0000 | - | - | - | - | - |
+| SATT0.015_3 | att | [2F,4F) | 1962 | 0.9414 | 8.85e-01 | 0.945 | 0.015 | 6.30e-01 | 0 |
+| SATT0.015_3 | att | [4F,inf) | 1 | 1.0000 | - | - | - | - | - |
+| SATT0.01_3 | att | [F,2F) | 18 | 0.8889 | - | - | - | - | - |
+| SATT0.01_3 | att | [2F,4F) | 1982 | 0.9243 | 3.20e-02 | 0.915 | 0.014 | 3.88e-02 | 0 |
+| SATT0.02_2 | att | [2F,4F) | 1981 | 0.9596 | 1.00e+00 | 1.009 | 0.017 | 1.00e+00 | 0 |
+| SATT0.02_2 | att | [4F,inf) | 19 | 0.8947 | - | - | - | - | - |
+| SATT0.02_3 | att | [F,2F) | 110 | 0.9364 | - | - | - | - | - |
+| SATT0.02_3 | att | [2F,4F) | 1874 | 0.9509 | 9.98e-01 | 0.980 | 0.017 | 9.92e-01 | 0 |
+| SATT0.02_3 | att | [4F,inf) | 16 | 0.9375 | - | - | - | - | - |
+| SATT0.02_4 | att | [F,2F) | 1708 | 0.9356 | 5.54e-01 | 0.915 | 0.016 | 5.23e-02 | 0 |
+| SATT0.02_4 | att | [2F,4F) | 289 | 0.9516 | 9.01e-01 | 0.940 | 0.037 | 4.98e-01 | 0 |
+| SATT0.02_4 | att | [4F,inf) | 3 | 0.6667 | - | - | - | - | - |
+| SATT0.02_4 | att | [F,4F/3) | 51 | 0.9216 | - | - | - | - | - |
+| SATT0.03_3 | att | [F,2F) | 432 | 0.9745 | 1.00e+00 | 1.066 | 0.034 | 1.00e+00 | 0 |
+| SATT0.03_3 | att | [2F,4F) | 1499 | 0.9546 | 1.00e+00 | 1.012 | 0.019 | 1.00e+00 | 0 |
+| SATT0.03_3 | att | [4F,inf) | 69 | 0.9420 | - | - | - | - | - |
+| ct_equal100 | att | [F,2F) | 77 | 1.0000 | - | - | - | - | - |
+| ct_equal100 | att | [2F,4F) | 146 | 1.0000 | - | - | - | - | - |
+| ct_equal100 | att | [4F,inf) | 1777 | 0.9707 | 1.00e+00 | 1.119 | 0.019 | 1.00e+00 | 0 |
+| ct_equal100 | att | [F,4F/3) | 23 | 1.0000 | - | - | - | - | - |
+| ct_equal100 | att | c_fac<F | 1733 | 0.9740 | 1.00e+00 | 1.181 | 0.020 | 1.00e+00 | 0 |
+| iid_equal100 | att | [F,2F) | 43 | 0.9767 | - | - | - | - | - |
+| iid_equal100 | att | [2F,4F) | 91 | 0.9451 | - | - | - | - | - |
+| iid_equal100 | att | [4F,inf) | 1850 | 0.9562 | 1.00e+00 | 1.024 | 0.017 | 1.00e+00 | 0 |
+| iid_equal100 | att | [F,4F/3) | 15 | 0.9333 | - | - | - | - | - |
+| iid_equal100 | att | c_fac<F | 60 | 0.9833 | - | - | - | - | - |
+| iid_equal100_noid | att | [F,2F) | 36 | 0.9444 | - | - | - | - | - |
+| iid_equal100_noid | att | [2F,4F) | 102 | 0.9706 | - | - | - | - | - |
+| iid_equal100_noid | att | [4F,inf) | 1843 | 0.9457 | 9.75e-01 | 1.011 | 0.017 | 1.00e+00 | 0 |
+| iid_equal100_noid | att | [F,4F/3) | 8 | 0.8750 | - | - | - | - | - |
+| mix6_noid | att | [F,2F) | 343 | 0.9329 | 4.69e-01 | 0.881 | 0.033 | 3.72e-02 | 0 |
+| mix6_noid | att | [F,4F/3) | 281 | 0.9395 | 6.55e-01 | 0.893 | 0.039 | 1.12e-01 | 0 |
+
+Rule 4' at b = 0, F = 20: 14 cell-estimands and 5 bands filed (blocker severity):
+  FILE cell ATT30_0.8_id ate: n 1732 cov 0.9365 CP 0.9199
+  FILE cell L0.01_id ate: n 33 cov 0.9091 CP 0.7053
+  FILE cell L0.01_noid ate: n 46 cov 0.9565 CP 0.8137
+  FILE cell L0.02_id ate: n 1641 cov 0.9250 CP 0.9067
+  FILE cell S0.01_4 ate: n 1195 cov 0.9314 CP 0.9103
+  FILE cell ATT30_0.8_id ey1: n 1732 cov 0.9307 CP 0.9135
+  FILE cell L0.01_id ey1: n 33 cov 0.9091 CP 0.7053
+  FILE cell L0.01_noid ey1: n 46 cov 0.9348 CP 0.7812
+  FILE cell L0.02_id ey1: n 1641 cov 0.9141 CP 0.8947
+  FILE cell L0.02_noid ey1: n 1635 cov 0.9339 CP 0.9165
+  FILE cell S0.01_4 ey1: n 1195 cov 0.9238 CP 0.9019
+  FILE cell ATT6_0.9_noid att: n 331 cov 0.9335 CP 0.8901
+  FILE cell SATT0.01_3 att: n 2000 cov 0.9240 CP 0.9075
+  FILE cell mix6_noid att: n 343 cov 0.9329 CP 0.8903
+  FILE band L0.02_id ey1 [F,4F/3): n 1167 cov 0.9032 p 3.86e-11
+  FILE band L0.02_id ey1 [F,2F): n 1639 cov 0.9140 p 6.54e-10
+  FILE band L0.02_id ey1 c_fac<F: n 1095 cov 0.9059 p 1.28e-09
+  FILE band L0.02_id ate [F,4F/3): n 1167 cov 0.9160 p 6.63e-07
+  FILE band L0.02_id ate c_fac<F: n 1105 cov 0.9176 p 3.51e-06
+
+Twin test at b = 0, F = 20: d -0.00632 se 0.00303 upper bound +0.00074 -> no trigger; keys 223, matched 10590 of 10614
+
+In-sample floor F_is at b = 0:
+  rung 20: b=0 F=20: FAIL; rule 1': m 148, min p 6.38e-40 vs 6.76e-05, Holm rejects 20; rule 2' Holm rejects 3
+      rule 2': in-sample fail [[4F,inf) n 38904 cov 0.9449 CP 0.9418, [2F,4F) n 32078 cov 0.9338 CP 0.9301, [F,2F) n 14556 cov 0.9188 CP 0.9128] near n 5543 cov 0.9044 CP 0.8938
+      rule 1' rejected: IS_L0.02_noid ey1 [F,2F) SE ratio p 6.38e-40
+      rule 1' rejected: IS_L0.02_noid ate [F,2F) SE ratio p 1.07e-37
+      rule 1' rejected: IS_L0.02_noid ey1 [F,4F/3) SE ratio p 1.20e-30
+      rule 1' rejected: IS_L0.02_noid ate [F,4F/3) SE ratio p 6.67e-29
+      rule 1' rejected: W0.03 ey1 [F,2F) SE ratio p 4.73e-16
+      rule 1' rejected: W0.03 ate [F,2F) SE ratio p 4.29e-14
+      rule 1' rejected: IS_L0.02_noid ey1 [F,2F) coverage p 5.75e-13
+      rule 1' rejected: W0.03 ey1 [F,4F/3) SE ratio p 7.63e-13
+      rule 1' rejected: W0.03 ate [F,4F/3) SE ratio p 2.32e-12
+      rule 1' rejected: IS_L0.02_noid ey1 [F,4F/3) coverage p 9.35e-12
+      rule 1' rejected: IS_L0.02_noid ate [F,4F/3) coverage p 3.00e-10
+      rule 1' rejected: IS_L0.02_noid ate [F,2F) coverage p 1.08e-09
+      rule 1' rejected: W ey1 [F,2F) SE ratio p 1.15e-07
+      rule 1' rejected: W ate [F,2F) SE ratio p 1.55e-06
+      rule 1' rejected: W0.03 ey1 [F,2F) coverage p 4.23e-06
+      rule 1' rejected: IS_L0.02_noid att [2F,4F) SE ratio p 9.34e-06
+      rule 1' rejected: W0.03 ate [F,2F) coverage p 4.98e-05
+      rule 1' rejected: W0.03 ey1 [F,4F/3) coverage p 6.44e-05
+      rule 1' rejected: IS_L0.02_noid att [2F,4F) coverage p 6.87e-05
+      rule 1' rejected: IS_L0.05_noid att [2F,4F) SE ratio p 7.36e-05
+  rung 40: b=0 F=40: FAIL; rule 1': m 150, min p 8.32e-06 vs 6.67e-05, Holm rejects 3; rule 2' Holm rejects 2
+      rule 2': in-sample fail [[4F,inf) n 26913 cov 0.9484 CP 0.9448, [2F,4F) n 11991 cov 0.9370 CP 0.9310, [F,2F) n 32078 cov 0.9338 CP 0.9301] near n 9973 cov 0.9365 CP 0.9300
+      rule 1' rejected: IS_L0.02_noid att [F,2F) SE ratio p 8.32e-06
+      rule 1' rejected: IS_L0.02_noid att [F,4F/3) SE ratio p 5.38e-05
+      rule 1' rejected: IS_L0.05_noid att [F,2F) SE ratio p 5.49e-05
+  rung 80: b=0 F=80: FAIL; rule 1': m 92, min p 3.97e-03 vs 1.09e-04, Holm rejects 0; rule 2' Holm rejects 1
+      rule 2': in-sample fail [[4F,inf) n 19555 cov 0.9464 CP 0.9421, [2F,4F) n 7358 cov 0.9537 CP 0.9470, [F,2F) n 11991 cov 0.9370 CP 0.9310] near n 9291 cov 0.9364 CP 0.9296
+  rung 160: b=0 F=160: PASS; rule 1': m 44, min p 3.92e-01 vs 2.27e-04, Holm rejects 0; rule 2' Holm rejects 0
+      rule 2': in-sample pass [[4F,inf) n 14000 cov 0.9459 CP 0.9408, [2F,4F) n 5555 cov 0.9476 CP 0.9394, [F,2F) n 7358 cov 0.9537 CP 0.9470] near n 1927 cov 0.9559 CP 0.9424 (reported)
+F_is = 160
+
+Rule 4' at b = 0, in-sample rung 160: 4 cell-estimands and 0 bands filed (blocker severity):
+  FILE cell W ey0: n 2 cov 1.0000 CP 0.0707
+  FILE cell W0.03 ey0: n 1 cov 1.0000 CP 0.0050
+  FILE cell W0.08 ey0: n 1 cov 1.0000 CP 0.0050
+  FILE cell W0.16 ey0: n 3 cov 1.0000 CP 0.1710
+
+Rule 5, routed readings (corrected interval at the selection, supported fits; at R = 2000 a CP99 lower end under 0.92 is a separate finding):
+  ATT15_0.7_noid   ey0              n  2000 cov 0.9505 CP 0.9366 shipped 0.9495 min p1 t_c_fac, t_c_lab   567.1
+  ATT30_0.6_noid   ey0              n  2000 cov 0.9505 CP 0.9366 shipped 0.9500 min p1 t_c_fac, t_c_lab   774.3
+  ATT30_0.7_noid   ey0              n  2000 cov 0.9450 CP 0.9305 shipped 0.9450 min p1 t_c_fac, t_c_lab   480.7
+  S0.01_2          ey0              n  2000 cov 0.9465 CP 0.9322 shipped 0.9460 min p1 t_c_fac, t_c_lab  1916.7
+  S0.01_4          ey0              n  2000 cov 0.9480 CP 0.9339 shipped 0.9470 min p1 t_c_fac, t_c_lab  1650.0
+  S0.02_2          ey0              n  2000 cov 0.9490 CP 0.9350 shipped 0.9485 min p1 t_c_fac, t_c_lab  1845.1
+  S0.02_3          ey0              n  2000 cov 0.9470 CP 0.9327 shipped 0.9460 min p1 t_c_fac, t_c_lab  1693.6
+  S0.02_4          ey0              n  1994 cov 0.9504 CP 0.9365 shipped 0.9483 min p1 t_c_fac, t_c_lab  1311.2
+  S0.03_3          att              n  1999 cov 0.9540 CP 0.9405 shipped 0.9510 min p1 t_c_fac, t_c_lab   452.5
+  S0.03_3          ey0              n  2000 cov 0.9575 CP 0.9445 shipped 0.9570 min p1 t_c_fac, t_c_lab  1548.8
+  S0.04_4          ey0              n  1919 cov 0.9614 CP 0.9487 shipped 0.9599 min p1 t_c_fac, t_c_lab   825.6
+  SATT0.015_3      ey1              n  2000 cov 0.9495 CP 0.9355 shipped 0.9495 min p1 t_c_fac, t_c_lab  1765.0
+  SATT0.01_3       ey1              n  2000 cov 0.9495 CP 0.9355 shipped 0.9475 min p1 t_c_fac, t_c_lab  1840.8
+  SATT0.02_2       ey1              n  2000 cov 0.9445 CP 0.9300 shipped 0.9445 min p1 t_c_fac, t_c_lab  1846.7
+  SATT0.02_3       ey1              n  2000 cov 0.9445 CP 0.9300 shipped 0.9435 min p1 t_c_fac, t_c_lab  1691.8
+  SATT0.02_4       ey1              n  1995 cov 0.9544 CP 0.9410 shipped 0.9534 min p1 t_c_fac, t_c_lab  1313.0
+  SATT0.03_3       ey1              n  2000 cov 0.9625 CP 0.9502 shipped 0.9620 min p1 t_c_fac, t_c_lab  1545.8
+Rule 5, residual families of 6b.4 (at the selection):
+  W                  ate    fits  2000 supported     0 cov nan CP nan shipped cov nan SE ratio nan c_lab median 29.5
+  W                  ey1    fits  2000 supported     0 cov nan CP nan shipped cov nan SE ratio nan c_lab median 29.8
+  W                  ey0    fits  2000 supported     2 cov 1.0000 CP 0.0707 shipped cov 1.0000 SE ratio nan c_lab median 68.5
+  S0.01_4            ate    fits  2000 supported  1195 cov 0.9314 CP 0.9103 shipped cov 0.9079 SE ratio 0.875 c_lab median 20.9
+  S0.01_4            ey1    fits  2000 supported  1195 cov 0.9238 CP 0.9019 shipped cov 0.8937 SE ratio 0.872 c_lab median 20.9
+  SATT0.01_3         att    fits  2000 supported  2000 cov 0.9240 CP 0.9075 shipped cov 0.9095 SE ratio 0.912 c_lab median 48.5
+  ATT30_0.7_id       ey1    fits  2000 supported  1785 cov 0.9412 CP 0.9253 shipped cov 0.9210 SE ratio 0.956 c_lab median 24.8
+  ATT30_0.8_id       ey1    fits  2000 supported  1732 cov 0.9307 CP 0.9135 shipped cov 0.9140 SE ratio 0.949 c_lab median 24.4
+  ATT30_0.85_id      ey1    fits  2000 supported  1713 cov 0.9504 CP 0.9353 shipped cov 0.9305 SE ratio 0.978 c_lab median 23.8
+  L0.1_id            ey0    fits  2000 supported  2000 cov 0.9470 CP 0.9327 shipped cov 0.9340 SE ratio 0.982 c_lab median 85.6
+  L0.01_id           ate    fits  2000 supported    33 cov 0.9091 CP 0.7053 shipped cov 0.9091 SE ratio 0.915 c_lab median 13.5
+  L0.01_id           ey1    fits  2000 supported    33 cov 0.9091 CP 0.7053 shipped cov 0.9091 SE ratio 0.998 c_lab median 13.5
+
+Report-only cells:
+  W_cf               ey0    fits  2000 supported  1915 cov 0.9446 CP 0.9298 shipped cov 0.9326 SE ratio 0.975 c_lab median 55.7
+  W_cf               ey1    fits  2000 supported  1526 cov 0.9672 CP 0.9536 shipped cov 0.9495 SE ratio 1.022 c_lab median 26.1
+  W_cf               ate    fits  2000 supported  1461 cov 0.9658 CP 0.9516 shipped cov 0.9473 SE ratio 1.024 c_lab median 25.2
+  SL_S0.01_4         ate    fits   600 supported   420 cov 0.9452 CP 0.9101 shipped cov 0.9119 SE ratio 0.899 c_lab median 22.4
+  SL_S0.01_4         ey1    fits   600 supported   420 cov 0.9452 CP 0.9101 shipped cov 0.9119 SE ratio 0.891 c_lab median 22.4
+  SL_S0.01_4         ey0    fits   600 supported   600 cov 0.9517 CP 0.9245 shipped cov 0.9517 SE ratio 0.992 c_lab median 1610.6
+  SL_S0.01_4         att    fits   600 supported   598 cov 0.9465 CP 0.9182 shipped cov 0.9431 SE ratio 0.995 c_lab median 300.9
+  literal 6b.7 variant (reference_df on every estimate; R1): supported cov 0.9461 vs emulated 0.9484, missing 0.0000
+
+RULE 6': no condition holds

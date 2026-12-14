@@ -1,0 +1,28 @@
+('3arm', 'default', 'ate[1.0 vs 0.0]', 'experimental', 'None') 10
+('3arm', 'default', 'ate[2.0 vs 0.0]', 'experimental', 'None') 10
+('3arm', 'default', 'ey[0.0]', 'experimental', 'None') 10
+('3arm', 'default', 'ey[1.0]', 'experimental', 'None') 10
+('3arm', 'default', 'ey[2.0]', 'experimental', 'None') 10
+('3arm', 'default', 'or[1.0 vs 0.0]', 'experimental', 'None') 10
+('3arm', 'default', 'or[2.0 vs 0.0]', 'experimental', 'None') 10
+('3arm', 'default', 'rr[1.0 vs 0.0]', 'experimental', 'None') 10
+('3arm', 'default', 'rr[2.0 vs 0.0]', 'experimental', 'None') 10
+('3arm', 'in-sample', 'ate[1.0 vs 0.0]', 'supported', 'T08') 10
+('3arm', 'in-sample', 'ate[2.0 vs 0.0]', 'supported', 'T08') 10
+('3arm', 'in-sample', 'ey[0.0]', 'supported', 'T08') 10
+('3arm', 'in-sample', 'ey[1.0]', 'supported', 'T08') 10
+('3arm', 'in-sample', 'ey[2.0]', 'supported', 'T08') 10
+('3arm', 'in-sample', 'or[1.0 vs 0.0]', 'supported', 'T08') 10
+('3arm', 'in-sample', 'or[2.0 vs 0.0]', 'supported', 'T08') 10
+('3arm', 'in-sample', 'rr[1.0 vs 0.0]', 'supported', 'T08') 10
+('3arm', 'in-sample', 'rr[2.0 vs 0.0]', 'supported', 'T08') 10
+('weighted', 'default', 'ate', 'experimental', 'None') 10
+('weighted', 'default', 'att', 'experimental', 'None') 10
+('weighted', 'default', 'ey0', 'experimental', 'None') 10
+('weighted', 'default', 'ey1', 'experimental', 'None') 10
+('weighted', 'in-sample', 'ate', 'supported', 'T06') 10
+('weighted', 'in-sample', 'ey0', 'supported', 'T06') 10
+('weighted', 'in-sample', 'ey1', 'supported', 'T06') 10
+('weighted', 'in-sample', 'or', 'supported', 'T06') 10
+('weighted', 'in-sample', 'rr', 'supported', 'T06') 10
+cleverly-tmle f0ae0abd CPU s 7

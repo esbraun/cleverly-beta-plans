@@ -1,0 +1,6 @@
+(False, 'ate', 'supported', 'T02.binary') 20
+(False, 'ey0', 'supported', 'T02.binary') 20
+(False, 'ey1', 'supported', 'T02.binary') 20
+(True, 'ate', 'supported', 'T11.stacked') 20
+(True, 'ey0', 'supported', 'T11.stacked') 20
+(True, 'ey1', 'supported', 'T11.stacked') 20

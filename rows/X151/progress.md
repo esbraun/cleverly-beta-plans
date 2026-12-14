@@ -2,32 +2,96 @@
 
 ## Current state
 
-- State (2026-12-07 05:xx Z): X151-F2 fixed and merged (cleverly-tmle #1012). X151-F1: D1 ran
-  (no candidate passed), Fable proposal reviewed, plan rev 5.1 adopted with fixes (plan-review-3),
-  D2 built (61 cells, 207,600 fits) and design-reviewed (d2/design-review-1.md, fixes applied).
-  Runner brief `fixes/F1/d2/brief.md` (commit 5e35eaa3, RUN f66e5f82); two Sonnet runners
-  requested from the coordinator, results on `claude/x151-f1-d2-results-shard1` and `-shard2`.
-- Open decisions: Eric's card on D2's reading rules (a), (b), (c) ("Decisions for Eric" in
-  plan.md); answers go in `fixes/F1/d2/decisions.json` before anyone runs `d2_select.py` on `d2:`
-  units (it refuses until then; run it from the branch head). Eric chose to decide label changes
-  after D2: bring each with measured coverage and widths.
-- Filed: X151-F3 (small-n SE inflation, minor), F4 (clustered ATT, major), F5 (row-sparse arm,
-  blocker, in fix table with F1; coordinator: X151 owns it, note in X146 progress via plans #1410),
-  F6 (conservative variance at 40 clusters, minor).
-- Next for F1: merge D2 shards, record decisions, select, plan rev 6, implementation, registered
-  study.
-- Audit: C3 (p08), C4 (p10, fuzzer at /tmp/audit-X151/fuzz), C5 (p07, fuzzer labels), C6 (R0,
-  ladders, `rows/X136/audit-evidence-X151.md` draft: RETIME the 100k/300k rungs of weights and
-  two-phase on a quiet machine), C7 (p10), C2 extra (p11: ATT/ATC under case-control and two-phase
-  unbiased, mean z within 0.3, no alarm), tutorials sampling-weights and survey-nonresponse
-  reproduce their stored outputs and their text matches.
-- Routed, not refiled: case-control/two-phase availability mismatch appended to X147-F8; the C-TMLE
-  crash on rr/or/mean1 is X147-F2; point `result.plot()` leaves its figure registered with pyplot
-  (all five designs, p10) is for X181 (tell the coordinator).
-- Minors filed 2026-12-07 (coverage.md written): X151-F7 (text weights cast silently), F8
-  (classifier as `phase_one_learner`), F9 (docs: `replicates=` with `strata=` changes the
-  cross-fitted split), F10 (case-control + `cluster=` refusal text); the text case-control outcome
-  is X147-F6 (also-seen line added). All for the X151 minors PR.
+## HANDOFF 2026-12-14 (0.2.11 release; then all work stops, Eric 12-13 22:59Z)
+
+- Code PR: cleverly-tmle #1152 (branch `claude/project-thread-rnoq4v`, head 78b2ba08d2): F1
+  effective-cluster t reference, F5 experimental leverage correction (`ATT_ARM_FLOOR`=40),
+  cross-fitted LTMLE floors contrast 5 / arm means 5, every collected regen record, red-cell
+  owners, docs refresh, implementation-review fixes. Eric 12-13 23:06Z: release WITHOUT the
+  in-flight rows; register them afterwards as post-release items.
+- Post-release (in flight or not run at release; each lands as its own records PR, re-pinned
+  to the post-release main): cloud C2R, P5R, P8R, the 4 S3R rows (learner_assessment_point and
+  the 3 `ctmle_oat_per_arm_parametric*`); local L-D3R (rerun-10), L-A2R (rerun-3), L-A1
+  (local queue paused, plans #1602); the IW/T12 reruns. Until each lands, its page keeps the
+  pre-regen record with a `tests/canonical/reruns-pending.md` row.
+- 0.2.12 F5 follow-ups (owner X151-F5):
+  - The registered F5 study: few-cluster over-width (kappa from D6 on ~100-cluster laws double
+    counts F1's t at small K_eff), unclustered over-width on known heavy weights
+    (case_control_known_prevalence j2, learner-assessment-reassignment L1/ate),
+    stacked-mar-arm-indexed-cvtmle 2 cells.
+  - The 6 X54 strict xfails in the few-cluster design tests (each reason names its moved value):
+    re-declare against the regenerated records.
+  - Shared seed roots: `test_study_seed_roots` RunPins for the regen's same-seed reruns; decide
+    SHARED_ROOTS or reseed.
+  - `replicate.py` `_plugin_variance` minor from the implementation review.
+  - `_support_rows.py` ~2927 still prints the old ctmle-derivative numbers (coverage 0.9263):
+    re-read the support row, then drop the 3 empty red-cell keys (ctmle-derivative-coverage-draws,
+    strata-boundary-mean, F4-calibration-draws).
+  - canonical-stratified-drtmle paired ate[V=2] efficiency/calibration red: compare with the prior
+    record; stale MEASURED_LIMITS in the few-cluster design.
+  - Findings F15 (ATT near floor), F16 (steep tails), F17 (L0.01) await Eric's acceptance.
+- Paused 0.2.12 work (unchanged, see PAUSED below): D7 floor 24 + registered re-pin patches in
+  `fixes/F5/registered/repin/`, re-pin review-1 remediation, its two open cards.
+- Resume only when Eric starts 0.2.12 work.
+
+
+- STOPGAP CHOSEN 2026-12-10 (Eric: "Ship F5 as experimental stopgap"): 0.2.11 ships the arm
+  leverage correction as provisional. Below its floors the label is experimental
+  (`sparse_arm_plugin`). The registered validation (X151-F5; F15-F17) follows in 0.2.12.
+  - Docs: cleverly-tmle e6dc31285f. `technical-reference/inference.md`, roadmap F44 and the new
+    user-guide section "Treatment groups with few effective rows" say the constants (b=0, F=20,
+    F_is=160, kappa, `ATT_ARM_FLOOR`=40) came from exploratory development runs (D5/D6), not
+    registered validation. They also say no interval near a floor carries a validated claim.
+    No code or registry entry claimed validation: `_inference_status.py` already says provisional.
+  - Release note for the 0.2.11 release PR (release notes are written there): "The arm leverage
+    correction for sparse treatment groups ships provisional: estimates below its floors are
+    labelled experimental, and its registered validation (X151-F5) follows in 0.2.12."
+  - `docs_impact --worktree` still lists branch-wide pages from F1+F5 (notebooks,
+    `reading-output.md`, waivers such as `api/plotting.md`, `collaborative-tmle.md`). Fix or waive
+    them in the row PR.
+  - Joint F1+F5 regeneration brief: `fixes/regen/runner-brief.md` and `inventory.md`, design
+    review and confirming review fixed (plans 131d5a8f, 3b952a27). 85 directories + property +
+    `few-cluster-confirm`, about 2,081 core-h: 21 cloud runners (P0-P11, A3, C1-C4, S1-S3, F;
+    1,372 core-h) and a local queue L-A2, L-D1, L-D2, L-D3, L-D4, then L-A1 (709 core-h, about
+    46 h). It supersedes F1 Part 2 and `fixes/F1/property-brief.md`. `RUN`=9029c60edc (tmle head;
+    re-pin after any tmle commit). Ready to launch once the coordinator assigns runners.
+  - Ctmle per-arm status RESOLVED (cleverly-tmle be3d6cce): the `ctmle_oat_per_arm_parametric*`
+    studies admit `sparse_arm_plugin`, record a per-row flag, and report the labelled count and
+    coverage per cell beside the supported coverage. The gates still read every shown interval:
+    excluding labelled fits would empty cells and void the unit sizing and accounting, and the
+    unconditional gate is stricter. Thresholds and seeds are unchanged.
+  - Open before launch: a Docker-capable runner for 15 directories (about 333 core-h); the OVB
+    replay; final constants (a D7 or registered-study change moves every row again).
+  - Open for release sequencing: if 0.2.11 ships before the regeneration, every moved record
+    needs a `tests/canonical/reruns-pending.md` row and its page notes. Otherwise 0.2.11 waits
+    for the regeneration.
+- PAUSED 2026-12-10 21:00Z (Eric: "save usage by stopping work not needed to support the next
+  pypi release"). All 0.2.12 prep is stopped; only the 0.2.11 joint regeneration continues.
+  - D7 DONE: valid, selected F_att=24 (`fixes/F5/d7/result/result.md`). Not used by 0.2.11: the
+    tmle branch `claude/project-thread-rnoq4v` stays at `ATT_ARM_FLOOR`=40 (regen records carry
+    labels at 40).
+  - Floor-24 tmle commit and the registered sparse-arm re-pin exist only as patches:
+    `fixes/F5/registered/repin/0001-*.patch` (floor 24) and `0002-*.patch` (re-pin). Apply them
+    on a fresh tmle branch from the 0.2.11 head after 0.2.11 merges. The local branch
+    `claude/project-thread-rnoq4v-d7` was never pushed (blocked); the card asking for it is moot
+    once 0.2.11 merges.
+  - Re-pin design review 1 (`registered/repin/review-1.md`) is NOT yet remediated: B2 (the 12-cell
+    pool passes 0.62), M1-M5, m1-m6. Two Eric cards are open: ATT claim scope (rec: 8 cells, k=6
+    mixture and steep-tail mirror filed red under X151) and family bar (rec: run with the ~0.89
+    forecast stated, 2x R on rule 3' cells). Next on resume: apply the chosen options and the
+    review fixes, get a confirming Opus review, set `RUN` in `registered/runner-brief.md` (blank
+    now; its counts still say 140,000 replicates / 6.5 core-h, the re-pin's are 164,400 /
+    7.6 core-h core + 63.3 core-h sl), then request runners.
+  - Findings F15-F17 still await Eric's acceptance (add the k=6 and steep-tail families).
+- F5 D7 PINNED 2026-12-10 (`fixes/F5/d7/`, plan rev 5.5): plans content 3b952a27, `RUN` set in
+  the next brief-only commit; library 17bbd63c2b (src-identical to tmle 9029c60e). An ATT/ATC
+  label floor selected monotonically from {20, 24, 28, 32, 40} on stream `x151-f5-d7`. 16 cells
+  (12 gated, 4 reported), 49,600 fits, 2.9 CPU-h, 2 cloud shards of 62 units. Pooled null 0.945
+  (Eric, 12-10 17:53Z; Holm 0.01, per-cell 0.935, CP99 >= 0.92); `--pool-null` refuses other
+  values outside `--smoke`; the precheck's 0.95 block is a labelled sensitivity. Invalid if the raw
+  control passes, an in-sample flag fires (about a 1.8% chance under the plausible truth) or
+  errors exceed 0.005. Precheck at `BASE_R` 2400: plausible truth F=28; predictive P(pass) at
+  20/24/28/32/40 is .26/.41/.70/.85/.80, rule 6' .21.
 - Branches: plans `claude/project-thread-04a0pn` (PR #1404 open), `claude/project-thread-04a0pn-x146-note` (#1410).
 - Running jobs: none in the background besides reviews. Scratch: /tmp/audit-X151, /tmp/claude-0/x151-s1,
   /tmp/claude-0/x151-f1-plan, /tmp/claude-0/x151-f2.
@@ -45,6 +109,310 @@ One dated entry per step, newest last.
 - 2026-12-06: F1 plan rev 2 (Opus high), review 2 approve with fixes; rev 3 written.
 - 2026-12-06: fuzzer on point-cluster, point-weights, point-case-control; p10, p11; ladders done;
   tutorials re-executed.
+- 2026-12-07: D2 shards 1 and 2 ran and merged.
 - 2026-12-07: coverage.md written (C1 to C7, T1; probe outputs rerun at 7fec4e78 in probes/out, p12
   to p15 added, support cross-check run on the fuzz output); minors filed as X151-F7 to F10, the
   text case-control outcome added to X147-F6.
+- 2026-12-09: decision cards (a), (b), (c) posted to Eric.
+- 2026-12-09: Eric answered (a) i, (b) lead, (c) both; D2 selection run, `lead` selected.
+- 2026-12-09: plan rev 6 written; review 4 + re-review remediated; confirmation clean.
+- 2026-12-09: F5/F4 plan written (fixes/F5/plan.md): arm-Kish label floor, D3 then registered
+  study; probes and outputs in fixes/F5/probes/ (about 4.5 CPU-hours).
+- 2026-12-09: F5 plan rev 2 (review 1 remediated); R6 run: unclustered mix6 ATT 0.829 at R = 2000,
+  drafted as X151-F14; rev 2 probes in fixes/F5/probes/ (about 0.3 CPU-hours, `cd198b3d`).
+- 2026-12-09: F5 plan rev 3 (re-review items 1-11 remediated): Holm failure tests plus a pooled
+  boundary bar, fixed routed set, safety gate on the not-`supported` share, registered rows at
+  R >= 2000, SuperLearner detector block; probes `oc_floor.py` (no fits) and `lab_w3.py`
+  (cleverly-tmle `f0ae0abd`, 7 CPU-seconds). D3 about 28 / 67 CPU-hours, registered about 20 core
+  / 135 with both optional blocks.
+- 2026-12-09: F5 plan rev 4 (confirmation items 1-6 remediated): boundary rows at 8000 supported
+  replicates with an honest fallback; higher D3 rungs (43 cells) so calibration has readings at
+  every regular candidate; control 4 re-tuned (w/g 0.59F, power 0.995 at 0.92); bootstrap-SE
+  SE-ratio test (false fail 0.003-0.011 under t(5), against up to 0.32 for the fixed spread);
+  F = 300 unresolved, rule 6 = return to review; detector on supported replicates. Probes
+  `oc_floor2.py`, `se_sd_check.py`, `b2_holm.py` (no fits). D3 about 31 / 70 CPU-hours,
+  registered about 24 core / 29 with fallback / 144 with both optional blocks.
+- 2026-12-09: F5 D3 declaration, runner brief, code and tests (`fixes/F5/d3/`, run commit `9c733212`;
+  15 tests pass); smoke at cleverly-tmle `a8e33bfe` (all cells, 0 errors; selection runs end to
+  end, `review@60` at 20 replicates as expected). Measured `C=1` 0.24 s, bootstrap 4.7 / 29 s, one
+  SuperLearner fit 155 s: D3 22.4 CPU-h (phase A, 4 shards of 5.6), 62.8 with E2. Plan rev 4.1:
+  m1-m5 fixed, rule 3 statement corrected (ct_equal100), truths by quadrature. Probe
+  `m1_boundary.py` (no fits).
+- 2026-12-10: F5 D5 ran (phase A, SL, phase B). Selected b = 0, F = 20, F_is = 160; calibration
+  keeps b = 0; twin test no trigger. Rule 1'/4' reconciled (different null and level, no bug).
+  Result write-up and exploratory per-law readings of the committed units (`d5/result/`, plans
+  1126f4ec; nothing rerun). Constants set in cleverly-tmle 7850bdf692 with TODOs pointing to d5.
+- 2026-12-10: F5 D6 declared (`fixes/F5/d6/`: code, 12 tests passing, declaration, smoke, precheck,
+  runner brief with `RUN` unset). Library: cleverly-tmle 7985598c28 and 606979f13b
+  (`CLUSTER_ARM_*` constants and `ArmCount`, with TODOs citing D6; test_arm_leverage passes 46). The
+  smoke ran 1200 fits in 54 s with 0 errors and 0 violations. Nothing launched.
+- 2026-12-10: F5 D6 amended per the design review (A: stratum-gated rules 1-2 with A0 guard; B: A3
+  = allowance 4, no transfer; C: twin margin 0.015; D: OC re-run plain and shrunk; F: wording).
+  cleverly-tmle f07a51ada9 (TODO comment names A3; test_arm_leverage parametrised over A1-A3, 47
+  pass); `test_d6_select.py` 15 pass. Smoke re-run (1200 fits, 49 s, 0 errors, 0 violations,
+  0.15 s a fit). About 0.4 CPU-h for OC and smoke. Nothing launched; `RUN` unset.
+- 2026-12-10: F5 D6 run (4 runners, ~35-41 min each) and selection: SELECTED A2. tmle 94f84a48bb,
+  1fe9d85bfe set the constants (test_arm_leverage 47 pass; cluster/summary targeted tests: same 16
+  failures as the base, none new).
+- 2026-12-10: F5 registered `sparse-arm-support` declared at cleverly-tmle 15518d45bc (design
+  tests 9 pass; provenance, seed-roots, tiers and arm-leverage tests pass); smoke 4 reps a core
+  cell and 1 SL fit, 0 errors, parity 0, safety 0 mismatches, C4 drop 0.5 / width 1.09. Runner
+  brief written with `RUN` unset. Design review next.
+- 2026-12-10: Regen brief design review fixed (B1-B3, M1-M8, m1-m6) in `fixes/regen/`: OVB, OVB-plugin
+  and riesz_weak_overlap unconditional (OVB-plugin measured ~25 core-h, was 228); Docker rows local
+  (cloud dockerd starts but R images fail to build: CRAN blocked); sklearn<1.10 pin and RUN checks
+  in every set-up; env files, PID/done polling, scoped checkpoints, push retry, red-verdict rule,
+  asymmetric refresh step. M6 dropped riesz_direct (reproduces; no Riesz label column). M7 V3-vs-V0
+  byte check added lmtp_clustered_ltmle to S1. Total ~2,081 core-h; F5/regen-inventory.md historical.
+  Nothing launched.
+- 2026-12-10: Confirming review applied (plans 3b952a27). Regen: J in ENVF, done-check import,
+  shard out-wip push and same-O resume, `_lock` excluded and removed, worktree prune, RSLUG guard
+  for few-cluster-confirm, local CK under LOCALAPPDATA, inventory counts (57/28/16). D7: Eric's
+  0.945 recorded, contingency dropped, `--pool-null` gated; D7 RUN pinned at 3b952a27. Regen RUN
+  9029c60e = tmle head. Nothing launched.
+- 2026-12-10: D7 selected F_att=24; re-pin drafted and reviewed (review 1); 0.2.12 prep PAUSED
+  at 21:00Z per Eric, handoff above. 0.2.11 regen continues.
+- 2026-12-10 22:36Z: regen A3 (omitted_variable_bound_plugin) received, rc 0, tmle b90f1578; collected
+  onto tmle claude/project-thread-rnoq4v as 18ea8056 (design/reading tests 51 pass). Collect each
+  results commit there as it reports (brief "After the runners" step 3).
+- 2026-12-11 00:10Z: regen S1 received (15/20 rc 0, collected onto tmle rnoq4v, head a36a7e6b).
+  Five rows stopped in the property phase on two harness bugs, fixed in tmle 48b65a74 (joint
+  control statistic now on the normal scale under a t reference; CV preflight times the
+  leverage multiplier; witness tests in test_simultaneous_cells.py; provenance note). Rerun
+  brief `fixes/regen/rerun-1.md` (runner S1R, 5 rows, ~7.3 core-h) requested. Other runners at
+  9029c60e may hit the same two checks (e.g. S2 band_t_reference): batch those into rerun-2.
+- 2026-12-11 04:10Z: S1R received: cvtmle_fold, zepid_cvtmle, default_bands, multi_arm_tmle3
+  rc 0, collected onto tmle rnoq4v. tmle3_stratified rc 1 on a third harness bug (necessity
+  control read std_error on constant-arm replicate 829), fixed in tmle ded3efe5 with a witness
+  test in test_interval_audit.py. Rerun brief `fixes/regen/rerun-2.md` (runner S1R2, 1 row)
+  requested. Further same-class failures from other runners go to rerun-3.
+- 2026-12-11 04:25Z: S1R2 received: tmle3_stratified rc 0 at ded3efe5 (12 min), collected onto
+  tmle rnoq4v (a585fcbc). Full regen replaces the record's earlier band-rerun `composite`
+  manifest, as expected. All of S1's 20 rows are now collected.
+- 2026-12-11 05:00Z: L-A2 (local) failed at its last step on the Windows map-release defect
+  (WinError 32; fixed on main 9391a58e, not in RUN). Wrapper `fixes/regen/windows_map_release.py`
+  applies main's fix in memory, tree and key unchanged, same bytes (checked). runner-brief.md
+  section "Local rows on Windows": L-A2 reruns from its checkpoints; L-D1..D4, L-A1 use it from
+  the start.
+- 2026-12-11 06:30Z: L-A2 collected onto tmle rnoq4v (1ed83d41). Targeted unit tests then
+  found two stale clustered-SE unit tests from F1 V3 (expected de-meaned J var(S_g)/n^2; now the
+  delete-one-cluster jackknife on size shares), fixed tmle 1486f13c. L-A2's record is RED: the
+  drtmle agreement fails pd_known_arms_one_step on se_gap (0.0043 vs 1e-4), exactly the F5
+  leverage factor sqrt(1.0076). Harness gap of the same class as S1's bug 1; fixed tmle daf64b25
+  (subject rows carry the multiplier; agreement divides it out; bound unchanged; witness test).
+  Rerun brief `fixes/regen/rerun-3.md` (local L-A2R, full refit, ~10 h) requested. Note for the
+  implementation review: a withheld clustered weighted estimate keeps its builder's one-per-row
+  centring for plugin_std_error (restamp_cluster_reference re-centres only shown intervals).
+
+### 2026-12-11 10:40Z: local joint-control crash, rerun-4
+
+- Collected L-D1 `drtmle_stratified` (tmle 150060010d, cherry-pick of b9aae2bb).
+- L-D1 `drtmle_mar_multi_arm` and L-D2 `adaptive_iptw` crashed on the joint-control assertion
+  at RUN 9029c60e. Cause: the local queue ran without 48b65a74 (`_normal_equivalent`), the fix
+  the cloud S1 reruns already carry. No new code; all remaining local rows move to
+  RUN daf64b25 (rerun-4.md). Scan at daf64b25: 2,400/2,400 multi-arm calibration fits read the
+  critical value exactly at both limits of every estimand.
+- Lesson: when a harness fix lands mid-regen, re-pin every queued runner that has not started.
+
+### 2026-12-11 11:45Z: C4 collected; replicate_weight_tmle red, rerun-5
+
+- C4: `riesz_point` (tmle c3b11fc3ee) and `riesz_weak_overlap` (f98b6b4a36) rc=0, cherry-picked
+  to tmle `claude/project-thread-rnoq4v`.
+- `replicate_weight_tmle` (C3 + C4 merged, tmle 80ef1e30cf) RED: every linearized BRR cell
+  se_ratio 1.12-1.29 (was 0.97-1.02 pre-F5); refit cells unchanged. Cause: the linearized route
+  reads a design-df t AND took the clustered F5 multiplier (1.12-4.06; cluster Kish count + kappa).
+  Simulation (1,500 reps): no multiplier 0.98-1.01; row-level count without kappa 1.00-1.10.
+- Fix tmle aba633e7cc: a replicate variance (linearized or refit) takes the df cap + label only.
+  Tests test_arm_leverage / test_replicate_weights updated (t11 rewritten with mutation control;
+  t13 stale "effective clusters" wording). Card to Eric cmsg_01SGEzGjUnRawkmyRzYxJfL95Mchx615VpBBPqNuVCKSt5
+  (recommend "Df cap and label only"). rerun-5.md: C3R/C4R at RUN aba633e7cc, branches -r5.
+- Pre-PR item: tests/unit/test_composite_missing_data.py
+  test_each_composite_kind_supplies_an_influence_curve_interval[drtmle+composite] fails on this
+  branch before and after the fix (status sparse_arm_plugin, test expects influence_curve):
+  stale against F5, fix with the implementation review.
+- 15:35Z C3 collected: `refuter_calibration_point` rc=0, all 27 property rows pass (tmle 9156eeb079,
+  cherry-pick of c891525964). C3's replicate_weight_tmle shard s1 (at 9029c60e) is superseded by rerun-5.
+- 16:45Z L-D1R collected: `drtmle_mar_multi_arm` rc=0 at daf64b25, 22 property rows, all
+  performance and equivalence rows pass (tmle 46be711f33, cherry-pick of 8a322d69). Eric chose
+  "Df cap and label only" for the replicate fix 15:34Z.
+- 21:40Z P6 (property shards 48..55) done: 71/71 keys, rc 0, plans claude/x151-regen-property-P6
+  ce313cdb, 68.9 CPU-h; 15 keys report lost > 0 (check at combine). P4 hit its 2h launch cap at 75 keys
+  (6ad380357); told to resume from checkpoints.
+- 22:30Z C3R (replicate_weight_tmle s1 at aba633e7cc) done: plans -s1-r5 686764ab93; C4R merges.
+  P11 (shards 88..95) done: plans claude/x151-regen-property-P11 0fa46f19, 69.9 core-h, 12 rows lost > 0.
+- 23:40Z P1 (shards 8..15) done: plans claude/x151-regen-property-P1 b3a58c76f8b0, 49 keys, 70.8 core-h,
+  9 rows lost > 0. Property runners done so far: P1, P6, P11 (P4 resuming).
+- 12-12 00:45Z P10 (shards 80..87) done: plans claude/x151-regen-property-P10 0c435305f, 56 keys,
+  ~72 core-h, 14 keys lost > 0. Property done: P1, P6, P10, P11.
+- 00:57Z P2 (shards 16..23) done: plans claude/x151-regen-property-P2 a22fab16e, 48 keys, 73.2 core-h,
+  7 keys lost > 0. Property done: P1, P2, P6, P10, P11.
+- 00:58Z P4 (shards 32..39) done: plans claude/x151-regen-property-P4 c3ea837ba, 80 keys, 73.5 core-h,
+  14 keys lost > 0. Property done: P1, P2, P4, P6, P10, P11.
+- 01:36Z P7 (shards 56..63) done: plans claude/x151-regen-property-P7 776c5f6a, 60 keys, 81.0 core-h,
+  11 keys lost > 0. Property done: P1, P2, P4, P6, P7, P10, P11.
+- 01:38Z P9 (shards 72..79) done: plans claude/x151-regen-property-P9 8b04081ed, 56 keys, 76.4 core-h,
+  8 keys lost > 0. Property done: P1, P2, P4, P6, P7, P9, P10, P11 (left: P0, P3, P5, P8).
+- 03:15Z C4R collected: replicate_weight_tmle GREEN at aba633e7cc (tmle 9bde4c5c4a, cherry-pick of
+  c765f90632): 56 property rows + 3 performance rows, none failing; linearized BRR se_ratio 0.966-1.017.
+- 03:50Z P0 (shards 0..7) done: plans claude/x151-regen-property-P0 7cacedf1fd, 62 keys, 81.4 core-h,
+  14 keys lost > 0. Property done: P0, P1, P2, P4, P6, P7, P9, P10, P11 (left: P3, P5, P8).
+- 04:45Z S2 collected 5/6 (RUN 9029c60e; tmle fbd6e05314..adba83a59f): stratified_drtmle_foldwise,
+  small_sample_wald, marginal_bound_limit_coverage, drtmle_foldwise, drtmle_foldwise_n1500. All
+  performance rows pass. small_sample_wald has 19 failing property rows, every one also failing in the
+  pre-regen record (diagnostic controls, reported cells, 4 heldout_coverage cells); 5 cells moved
+  fail->pass; none moved pass->fail. Check its verdict gate at the implementation review.
+  band_t_reference rc=1 on the joint-control t-vs-z harness bug (fixed 48b65a74): rerun-6.md, runner
+  S2R at RUN aba633e7cc.
+- 06:50Z S2R (band_t_reference at aba633e7cc) rc=1: package skips its band over a constant arm cell
+  (crossfit_strata reps 1395, 5506, V=2|A=1); t_band_rows raised instead of the study's sentinel.
+  Harness fix tmle 2198ab0f6d; rerun-7.md runner S2R2. Pre-PR item: test_band_cell_mapping t14 fails on
+  the branch (regen'd tmle3_stratified strata__simultaneous_band, unmapped, now passes; test asserts
+  False) - decide at implementation review.
+- 07:35Z P3 (shards 24..31) done: plans claude/x151-regen-property-P3 a62446b7, 62 keys, 86.4 core-h,
+  12 keys lost > 0. Property done: P0, P1, P2, P3, P4, P6, P7, P9, P10, P11 (left: P5, P8).
+- 09:10Z S2R2 (band_t_reference at 2198ab0f6d; tmle 75d10a00cc on -r7) rc=1, gates failed: reps 1395,
+  5506 lost as non-finite (pointwise joint control statistic was inf when an estimate reports no
+  plug-in interval), which failed crossfit_strata__normal_reference_control (5598 reps). Fix tmle
+  b9de19ae53 (finite refused-band sentinel); rerun-8.md runner S2R3 at that RUN. Pre-PR item:
+  tests/unit/test_study_seed_roots.py test_a_rerun_draws_from_a_fresh_root fails for 6 regenerated
+  records on shared seed roots (small-sample-wald, fold-targeted-cvtmle, weighted-tmle, multi-arm
+  tmle/ctmle-selector/ctmle-oat); the regen keeps its declared seeds by design - decide the
+  SHARED_ROOTS treatment at the implementation review.
+- 11:05Z S2R3 (band_t_reference at b9de19ae53) GREEN: 77/77 property rows pass, 0 lost replicates;
+  collected to tmle rnoq4v 42996262aa (cherry-pick of 546a91638d). S2 complete. Evidence page
+  band-t-reference.md Result table is stale (test_the_main_result_table_is_the_committed_reading) -
+  fix in the evidence-pages step. Left: P5, P8, C1, C2, S3, F, local L-D2..D4, L-A2R, L-A1.
+- 12-12 ~23:30Z runner F triaged. Few-cluster rows (few_cluster_floor_ltmle, _arm_means_ltmle,
+  _crossfit_ltmle) failed harness checks reference_df == J-2: F1's effective-cluster df
+  max(K_df-2,1) lies below J-2 at unequal cluster sizes (leverage None on those fits, so not F5).
+  Fix tmle 7cb27a80ae (within_cluster_df helper in 7 harnesses + witness tests; stale pre-F1 tests
+  updated; provenance-revisions entry). learned_rule_stacked collected (tmle 7b31d2e0b3).
+  few-cluster-confirm passed (112/112 adequate; NOTE.md). continuous_time_longitudinal DROPPED from
+  X151: no clusters, no point-TMLE arm, so F1/F5 cannot move it; its red cont_cf row (1.0468) is the
+  Fix-21 row reproduced at a commit before X171-F7's window fix, and main's 627986d3 record passes.
+  rerun-9.md: C1R, C2R, FR (3 few-cluster rows), S3R at RUN 7b31d2e0b3 on -r9 branches; P5R, P8R
+  resume at 9029c60e on their original branches. Pre-PR (predate 7cb27a80ae; F1/F5 SE change):
+  test_few_cluster_fold_variance_design positive-arm variance, test_few_cluster_arm_means_design and
+  test_few_cluster_floor_stacked_design witness _se_over_sd 3.63 > 3.0.
+- 12-13 ~04:00Z L-D2 COLLECTED (local, RUN daf64b25): adaptive_iptw, drtmle_composite,
+  drtmle_oat_per_arm_strata_missing, drtmle, drtmle_oat_per_arm, multi_arm_drtmle cherry-picked to tmle
+  rnoq4v (tip 212cd1ea33). Every study's failing-row set is identical to its prior record (no new or fixed
+  reds); multi_arm_drtmle solver flags identical (5 score_max > 3e-6, max 1.18e-4). Pre-PR: 30 stale
+  committed-artifact readers newly fail (`-k "drtmle or adaptive_iptw"`: test_adaptive_iptw_repeats_design 6,
+  adaptive_iptw_study_design frozen-pilot draws 1, test_band_rerun 2, test_interval_audit 4,
+  test_method_evidence 17 for canonical-drtmle / canonical-multi-arm-drtmle / composite-missing-drtmle);
+  plus 72 older failures from earlier collected records. All fixed in the evidence-pages step.
+  Still waiting: rerun-9 runners (C1R, C2R, FR, S3R, P5R, P8R) and local L-D3, L-D4, L-A2R, L-A1.
+- 12-13 ~05:10Z FR COLLECTED (RUN 7b31d2e0b3): few_cluster_floor_ltmle, few_cluster_arm_means_ltmle,
+  few_cluster_crossfit_ltmle cherry-picked to tmle rnoq4v (be22fa5acd). New red: floor_ltmle
+  unequal40 j4 t_reference (all-draw 0.944 -> 0.879; 377/4000 draws withheld as K_eff < 3; shown
+  0.982). Arm means: new reds j4 always/never t_reference; old reds j4 control, j5-j8 cleared.
+  Measured floors: contrast 4 -> 5, arm means 9 -> 5. Eric's card 12-13 04:38Z: "Apply both"
+  (tmle 3da9abd26f: constants, ledgers, COMMITTED_CELLS, floor-pinning tests; snapshot test pins
+  PR 1's longitudinal floors; survival status witness takes F1 df tolerance). Impl review must
+  confirm the arm-floor lowering. Docs owed (evidence-pages step): user-guide/longitudinal.md:400,
+  roadmap.md:617, validation-grid rows 63/67, few-cluster-cross-fitted-longitudinal-tmle.md:7,
+  few-cluster-floor-cross-fitted-ltmle.md (186, 450-453). Pre-PR (pre-existing, F5):
+  test_estimand_floor_snapshot 10 point configurations move ate influence_curve -> sparse_arm_plugin,
+  not admitted by explained_move. Still waiting: C1R, C2R, S3R, P5R, P8R, local L-D3, L-D4, L-A2R, L-A1.
+- 12-13 ~06:50Z local L-D3 both rc=1, harness only: two_phase_tmle full run handed over no samples, so
+  the txshift reference phase had no inputs (fix tmle 4be7f710c6: regenerate.py
+  _full_run_reference_inputs re-draws them; smoke reference prefix cut to the replicate count);
+  ltmle_few_cluster hit the J-2 df assert (already fixed 7cb27a80ae). rerun-10.md: L-D3R at 4be7f710,
+  queued after L-D4. L-D4, L-A2R, L-A1 stay at daf64b25.
+- 12-13 ~07:10Z L-D4 partial: tmle_mar_attributable collected (tmle 33ecf44ebe, 0 property fails).
+  tmle_mar_arm_indexed_cvtmle rc=1 on gates (record complete at 7a943ac9 on
+  claude/x151-regen-tmle_mar_arm_indexed_cvtmle-r4, NOT cherry-picked): interval_calibration
+  l3_ate_low / l3_rr_low learned_nuisances SE-ratio CI upper 1.0714 / 1.0737 > 1.07; estimates identical,
+  F5 raised SE 0.45%; coverage 0.957 / 0.9605 in band. Card to Eric
+  cmsg_01SGEzGjUnRawkmyRzYxJfL9DS2nAHNXjtUMrA4VocFUw1 (rec: accept as X151-F5 red cells until the
+  validated F5 in 0.2.12 + docs note). If accepted: cherry-pick 7a943ac9, add both cells to red_cells.py
+  under X151-F5. Still waiting: C1R, C2R, S3R, P5R, P8R, local ctmle_derivative/ctmle_sequences (L-D4),
+  L-D3R, L-A2R, L-A1.
+- 12-13 ~10:15Z L-D4 done: ctmle_derivative (21/21 pass) and ctmle_sequences collected (tmle d04a8f6ef9,
+  43da3fd8b3). ctmle_sequences' one red, selector_necessity/learners_collaborative, is the declared X16
+  red already in red_cells.py (same estimate/SE as before; coverage moved 0.949 -> 0.969 with the CI
+  change). L-D3R (rerun-10) started. Still waiting: C1R, C2R, S3R, P5R, P8R, L-D3R, L-A2R, L-A1, and
+  Eric's arm_indexed card.
+- 12-13 ~15:30Z S3R partial (13/30 at 7b31d2e0b3): 10 rc=0 rows cherry-picked (tmle 6e742d0390); S3R
+  relaunching its 17 unfinished rows. 3 rc=1 harness stops fixed (tmle 76288f0616 refuter_sampled
+  F5 label; 2bb34771ae few_cluster_fold_variance F1 withheld df; 81dc61a847 fold_evaluated_strata
+  constant-arm SE + stale stored-curve witness; provenance entry). rerun-11.md (S3R2 at 81dc61a847)
+  requested. C1R out of disk (card cmsg_01SGEzGjUnRawkmyRzYxJfL92hK2TDBded5k7HhRdC1GTr).
+- 12-13 ~15:40Z FINDING (F5 x clusters): few_cluster_floor_stacked has 64 fails. Reference SE ratio 0.93-0.99
+  pre-F5 -> 1.06-1.43; refit of 25 draws/cell shows F5 multiplier is the whole jump (median 1.70 at
+  equal10 J=8, 1.85 unequal J=8, 1.20 at J=30). Treatment is cluster-assigned there; D6's law varied
+  treatment within clusters (ICC 0), so the clustered factor was never tested on cluster-assigned
+  designs, where CV3 already carries cluster leverage. iid_t_control and candidate_pooled fails follow
+  from the inflated positive. Separately unequal j4 withholds 794/4000 (F1 lead, K_eff<3): all-draw
+  coverage 0.79 (F1 by design). Card cmsg_01SGEzGjUnRawkmyRzYxJfL98P9Reb2fGt9p5q686jupkM: [rec]
+  cluster-assigned fits take label + df cap only (no multiplier), rerun ~6 clustered rows (floor_stacked,
+  arm_means C1, floor_tmle C2, clustered_unequal_cvtmle, fold_variance, + check others); or ship as is.
+- 12-13 16:10Z CORRECTION to the F5 x cluster finding: few_cluster_floor_stacked's laws (and the
+  few-cluster-point-estimands laws) draw treatment per ROW, so it varies within clusters; the first card's
+  "cluster-assigned" premise was wrong and that card is withdrawn. Cause: F5's clustered term kappa=2.42
+  (D6, ~100-cluster laws, where F1's df was large) prices the small-c t penalty that F1's t at K_eff-2
+  already prices at few clusters; with CLUSTER_ARM_TRANSFER False the multiplier is 1+(4.42)/c_fac.
+  The property shards (P0-P11, plans branches claude/x151-regen-property-P*) show the same: plain
+  ate/ey0/ey1 on equal10/unequal_informative have SE ratio 1.21-1.42 at J<=10 (1.06-1.09 at J=39),
+  coverage 0.95-0.98, all passing their one-sided t_reference gate. New card
+  cmsg_01SGEzGjUnRawkmyRzYxJfL9QnUnnj7DnEA9eJSVFrT5Tx: (rec) ship as is, own floor_stacked reds under
+  X151-F5 with a docs note, fix in 0.2.12 by a declared selection study / alt: unstudied rule (label+df
+  only where the cluster df binds) + rerun P0-P11 and ~6 clustered rows (~1,100 core-h, ~3 days).
+- 12-13 15:53Z Eric chose "Ship as is, own reds, fix in 0.2.12" (card cmsg_01SGEzGjUnRawkmyRzYxJfL9QnUnnj7DnEA9eJSVFrT5Tx).
+  Owed before the PR: register few_cluster_floor_stacked's reds (and any other F5 few-cluster width reds)
+  owned by X151-F5 in red_cells.py, a docs note that few-cluster arm intervals are conservative under F5
+  (SE up to ~1.4x at J<=10), and a 0.2.12 item: declared selection study for the clustered term at few
+  clusters (kappa vs F1's K_eff-2 t).
+
+### 2026-12-13 16:40Z: arm_indexed registered; band-rerun list; red-cell ledger triage
+
+- tmle 0b690d0937: the arm_indexed_cvtmle record (Eric 15:53Z accepted its 2 interval cells as
+  X151-F5 reds). tmle 7fbea6aed4: `band_rerun.REGENERATED` lists the nine X151 full regens
+  (adaptive-iptw, canonical-multi-arm-tmle, canonical-stratified-tmle,
+  clustered-cross-fitted-ltmle, composite-missing-drtmle, ctmle-oat-per-arm,
+  default-simultaneous-bands, mar-attributable-tmle, multi-arm-mar-drtmle,
+  stacked-mar-arm-indexed-cvtmle) and deletes the 3 stale `band_rerun/complete-rerun.json`
+  sidecars. `test_band_rerun.py` + `test_study_provenance.py` pass (needs a NON-shallow clone:
+  a shallow one fails every ancestry check). Evidence pages owed: default-simultaneous-bands.md,
+  randomized-multi-arm-missing-outcome-dr-tmle.md and observational-missing-data-dr-tmle.md
+  still cite the deleted sidecars.
+- Red-cell ledger (`red_cells.findings`, 111 findings at 7fbea6aed4). Do the ledger ONCE after the
+  last record lands; this triage is the starting point:
+  - Owner X151-F5 (over-wide intervals; Eric's 15:53Z ship-as-is choice): few-cluster-floor-stacked
+    88 unowned reds (t_reference, iid_t_control, cluster_jackknife candidates, truth row SE ratio
+    1.64); clustered-unequal-cvtmle cluster_robust (SE ratio 1.05-1.11) and its iid control (joint
+    clause); stacked-mar-arm-indexed-cvtmle 2 cells (study must move to `reporting`).
+  - learner-assessment-reassignment truth L1/ate: SE ratio 1.041 -> 1.135, coverage 0.958 ->
+    0.986, n=1000, unclustered. F5 widening on Kish-small arm weights (heavy-weight law). NOT a
+    cluster case: confirm the cause at impl review, then owner X151-F5 (conservative).
+  - Pending reruns: adaptive-iptw-pairing hook agreement (L-A2R).
+  - canonical-stratified-drtmle paired ate[V=2] underpowered calibration leg (0.0618 vs 0.05):
+    check against the prior record at impl review.
+  - Stale owners to drop (now green): multi-arm-ctmle-selector x2, stratified-drtmle truth,
+    stratified-tmle x3, ctmle-derivative truth, few-cluster j4 t_reference x3, multi-arm-mar-drtmle
+    ate calibration, small-sample-wald lognormal06_ey1, stratified-drtmle-foldwise (owner +
+    exception).
+- C1R: disk full (40 MB); its safety check refuses deleting its plans clone. Eric 15:58Z: free disk
+  another way (caches, pushed tarballs, temp files), then finalize from checkpoints.
+
+### 2026-12-13 17:20Z: S3R partial 2 collected
+
+- S3R 26 of 30 rows done. The 13 new rows are cherry-picked to tmle `claude/project-thread-rnoq4v` `fb828d6ec1`.
+- `case_control_known_prevalence` rc=1: the gated `case_control_design_ii_j2_{ate,ey1,rr}` interval cells have SE ratio 1.039-1.048 (CI upper bounds 1.071-1.083). The prior record had 1.00-1.01. Empirical SE is identical and only `mean_std_error` grew, so this is F5 over-width from known heavy weights.
+- Card `cmsg_01SGEzGjUnRawkmyRzYxJfL9Ex5ZWpddoa49s2pDaHL6Pc` asks whether X151-F5 owns this and the learner-assessment-reassignment reds (recommended) or whether known design weights are exempted now.
+- S3R is relaunching the 4 rows left: `learner_assessment_point` (resume) and the three `ctmle_oat_per_arm_parametric*` rows, at the same RUN `7b31d2e0b3`.
+- 17:25Z S3R2 (rerun-11) all 3 rows rc=0, no reds: fold_evaluated_strata, few_cluster_fold_variance, refuter_sampled cherry-picked (tmle `7634036224`).
+
+### 2026-12-13 17:50Z: C1R few_cluster_arm_means collected
+
+- C1R `few_cluster_arm_means` rc=0, collected to tmle `35fe42bf05`. Its content is identical to runner commit `1430f0a3c7`. The run log is on plans branch `claude/x151-regen-few_cluster_arm_means-r9` `a43dda6a06`.
+- 21 positive cells are red, all `few_cluster_reference` `t_reference` cells at J=4 (and two at J=5). 16 of them were red in the prior record too, and 5 are new (`unequal_informative` j4 ey0/ey1, known and estimated).
+- The cause is that withheld draws count as uncovered, together with F5 over-width:
+  - F1 now withholds draws with fewer than 3 effective clusters (`no_cluster_variance`): 1,052 of 5,985 at `unequal_arms` j4, against 0 before.
+  - On the draws that report, coverage is 0.96-0.98 (before: 0.91-0.94), and the SE ratio is 1.3-1.8.
+  - So the intervals are not anti-conservative. The lower all-draw coverage is F1's refusal working as designed.
+- Ledger owners: X151-F5 for the over-width, as with floor_stacked. The J=4 withholding is the F1 refusal, so name X151-F1 in the CLAIMS reason. Check the existing few-cluster j4 owner entries for these cells at the ledger step.
+- Runner note: the few-cluster finalize spool needs about 6 GB of disk beside the checkpoints and about 9.7 GB of RAM.
+- 19:25Z S3R partial 3: learner_assessment_point resumed but made no progress in 2h (stuck at "reusing 16 checkpointed replicates"). Told S3R to run the 3 ctmle_oat_per_arm_parametric rows detached (nohup setsid, short polls), then relaunch learner_assessment_point detached with a CPU watch. If it hangs, it captures py-spy stacks and reports without retrying.
+- 22:43Z Eric chose "Own as X151-F5, fix in 0.2.12" for the unclustered over-width (case_control_known_prevalence j2 cells, learner-assessment-reassignment L1/ate). Register both as X151-F5 owned reds at the ledger step; they join the 0.2.12 F5 study.
