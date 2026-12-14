@@ -2,6 +2,36 @@
 
 ## Current state
 
+### 2026-12-14 16:48 UTC replacement PR head
+
+GitHub now shows #1154 at `7cee077138cee31e330b035ecd6018a6449b3765`.
+[CI](https://github.com/esbraun/cleverly-tmle/actions/runs/49339378346) and
+[verification](https://github.com/esbraun/cleverly-tmle/actions/runs/49339378345)
+started. Docs-impact run 49339378429 was followed by 49339442616. Check the
+latest required runs for this head before merging. The old PR failures below
+belong to the earlier head. Main still fails G7. The twelve pinned records
+supersede #1152's claim that every affected study was regenerated.
+
+### 2026-12-14 16:45 UTC release gate correction
+
+[Release audit](../RELEASE-0.2.11/plan.md#2-gate-status). Main `608d54be0a` is red.
+[Run 49197866213](https://github.com/esbraun/cleverly-tmle/actions/runs/49197866213)
+had 33 failed jobs. The earlier green-main statement below was wrong. #1154 still
+pointed to `1bf82eec35` with failed CI and verification. The integration branch
+`codex/x151-release` reached `62211848e5`. Check live refs and local logs before resuming.
+
+Eric's December 13 23:06 UTC instruction permits release with the twelve records
+listed in the [post-release table](../RELEASE-0.2.11/plan.md#twelve-pending-records).
+The integration branch pins them at `8df9d039a6` and discloses the earlier evidence
+in support limits and docs. The adaptive IPTW comparison needs a replacement even
+though the first regeneration landed. X151 retains F5 and D13/T13 review for 0.2.12.
+
+Next finish review, push the fixes to #1154, check every job on its final head and
+follow the [release plan](../RELEASE-0.2.11/plan.md#6-steps) for merge and publication.
+The merge-commit instruction there takes precedence over the old squash note below.
+No tag until the exact merged main commit passes. The local queue thread has the
+publication authority recorded below. No new studies started by the gate audit.
+
 ### 2026-12-14 16:29 UTC release remediation
 
 The integration branch `codex/x151-release` starts from #1154 at `1bf82eec35`.

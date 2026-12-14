@@ -1,6 +1,6 @@
 # Release 0.2.11: the adversarial-audit release
 
-Rev 2, 2026-12-07 (plan review 1 remediated: `plan-review-1.md`). Owner: cloud thread "Plan release after audit work". Eric asked on
+Rev 3, 2026-12-14 (plan review 1 remediated: `plan-review-1.md`). Owner: cloud thread "Plan release after audit work". Eric asked on
 2026-12-07 04:19Z: "lets prioritize all audit/remediation rows. plan the next pypi release for
 when all audit related work is finished." This plan says when the release may be cut (the gate),
 what it ships, and the steps. It is not cut until the gate in section 1 holds. The thread that
@@ -43,51 +43,67 @@ move to 0.2.12 and do not hold this release: X153, X166 and X179, whose audits n
 which waits on X141. X148-F11 also moves to 0.2.12. It is a rerun on the local queue, and the local
 queue item stays as it is. The rows that move stay open in TRACKER.
 
-## 2. Gate status (keep current)
+**Later release direction, 2026-12-13 23:06 UTC.** Eric authorized shipping without the
+in-flight reruns and registering them after release. See the [X151 handoff](../X151/progress.md)
+and the 12 pinned manifests below. The release does not wait for those runs, the X138 laptop
+calibration or work paused outside the release. This narrows G1, G2 and G5. It does not waive
+review, failed jobs, unexplained changes to results or a new release-blocking defect.
 
-Snapshot 2026-12-07 10:00Z, from TRACKER on plans main fe7e664 and the open PRs.
+## 2. Gate status
 
-| wave | rows | state |
-| ---: | --- | --- |
-| 0 | X145 | closed (plans #1416) |
-| 1 | X146 (closed, plans #1415), X147, X148, X149, X150, X163, X168, X172, X182 | audits filed; fixing. X146 fixes all merged (#1018, 43bc455a; C4/C5 reading left). X163 fixes all merged (#1014, #1009, #1020; two scale runners left). X148 minors merged (#1015); F7 in #1025. X147 #1013 green, merge waits on Eric. X168-F6 merged (#1021). X168's default-learner 100k x 100 survival cell timed out at 5 h (possible finding). Merged: X146-F1/F2/F3/F8 (#1006, #1008), X147-F1/F2 (#1007), X147-F3 (#1004), X151-F2 (#1012), X163-F1 (#1014), X163-F4/F6/F7 (#1009). Open PRs: #1005 X149-F1, #1010 X182-F5, #1011 X172-F2, #1013 X147 minors, #1017 X149 minors, #1019 X150 minors, #1023 X151-F12, #1024 X151-F11, #1025 X148-F7 |
-| 2 | X156, X158, X159, X175, X176, X177, X178, X180, X181 | all staffed (09:37Z); X180 audit done, 7 minors (plans #1430) |
-| 3 | X151 (auditing early: F1 blocker open), X152, X153, X154, X155, X157, X160 | X151 auditing; the rest not started |
-| 4 | X161, X162, X164, X165, X170, X173, X179, X183 | not started |
-| 5 | X166, X167, X169, X171, X174 | not started |
+**Hold the tag.** At 16:48 UTC #1154 moved to `7cee077138`. CI run 49339378346,
+verification 49339378345 and docs-impact 49339442616 were outstanding. See the
+[release handoff](progress.md) for the current head and the twelve authorized deferrals
+that supersede the blanket regeneration claim in #1152.
 
-Blockers and majors (from the `Severity:` lines in `findings/`, 2026-12-07 10:00Z; wave-2 rows from their threads, files not yet on main):
+**Earlier snapshot, 2026-12-14 16:45 UTC.** The opened release
+[PR #1154](https://github.com/esbraun/cleverly-tmle/pull/1154) is also repairing red main.
+Its head was `1bf82eec35`. The separate integration branch `codex/x151-release` at
+`62211848e5` had not reached that PR. The handoff's statement that main was green is superseded
+by the job results below. No release SHA has been accepted.
 
-| finding | severity | state |
-| --- | --- | --- |
-| X147-F1 | blocker | merged #1007 |
-| X151-F1 | blocker | open (X151 thread; D2 shards done, reading next); X150-F5's alarm is this finding |
-| X151-F2 | blocker | merged #1012 |
-| X151-F6 | blocker (raised from minor) | open, X151 |
-| X151-F12 | blocker | PR #1023 in CI, X151: weighted two-phase reads `supported` with no registered evidence |
-| X182-F5 | blocker | PR #1010 open; added to the fix table with F7 (plans #1412) |
-| X146-F1, F2, F3, F8 | major | merged #1006, #1008 |
-| X146-F9 | major | open, owner X166 |
-| X147-F2 | major | merged #1007 |
-| X147-F3 | major | merged #1004 |
-| X149-F1 | major | PR #1005 open |
-| X151-F11 | major | PR #1024 in CI, X151: `keep_learners` crash on two-phase, case-control and replicate refits |
-| X150-F8 | major | handed to X136 (plan rev 1, plans #1408) |
-| X163-F1 | major | merged #1014 |
-| X163-F4 | major | merged #1009 (b90d68cc) |
-| X168-F4 | major | open, after X163-F4 |
-| X168-F5 | major | handed to X137 (plans #1409) |
-| X168-F6 | major | merged #1021 (519ab466) |
-| X172-F1 | major | open |
-| X172-F2 | major | PR #1011 open |
-| X172-F10 | major | open |
-| X158-F1 | blocker | X158 fixing: stratified dose MSM slopes read `supported` at 0.83 to 0.86 coverage |
-| X158-F2 | major | X158 fixing: dose MSM plug-in and influence function disagree |
-| X159-F1 | blocker | X159 fixing: EP learner reads `supported` on outcome types never measured |
-| X175-F1 | major | open: stratum benchmark crash |
-| X175-F2 | blocker | handed to X143 (new thread): `simulated_confounding` memory at 100k |
-| X176 (2 majors) | major | open: gamma license beyond the measured study; `tipping_gamma` on a ratio searches the wrong null |
-| X176 (scale) | major | handed to X143: continuous marginal bounds unusable at 100k |
+| Gate | Finding and remaining work |
+| --- | --- |
+| G1 | Partial under the original archive rule. X157, X161 and X164 have archive entries. The release work of the remaining rows and the named deferrals are separated below. X147 and X168 have their requested fixes on main. Their administrative closeouts remain with the row owners. |
+| G2 | Main contains the implemented fixes in the merge ledger below. X163-F10, X169-F1 pricing and X171-F5 remain open with the cost work. No completed warning calibration may be advertised. The X151-F5 validation study is a 0.2.12 item. |
+| G3 | No new unresolved theory-dependent claim identified in the narrowed findings. X151-F4 stays experimental, X151-F12 labels unmeasured weighted two-phase fits experimental (#1102) and X164-F5 identifies truncated cumulative products (#1148). Keep the limits in the notes and support rows. |
+| G4 | The X150-F5 alarm was read in [X151 S1](../X151/studies/S1-cluster-mass/result.md). [D2](../X151/fixes/F1/d2/result/d2_select-output.txt) selected `lead` under the recorded decisions. Its `ct_equal40` EY0 coverage passed while X151-F6 retains the conservative ATE reading. The X158 A1 alarm led to F6. [Acceptance](../X158/fixes/F6/acceptance/results.md) selected floor 60 and #1151 registered the changes. |
+| G5 | Conditional on #1154. The [pending ledger at the integration commit](https://github.com/esbraun/cleverly-tmle/blob/8df9d039a6/tests/canonical/reruns-pending.md) pins 12 manifests with explicit post-release permission. Its reader and runtime disclosures must land. X151-F5 owns the conservative reds, including heavy known weights. The adaptive IPTW comparison has 77 of 82 judged keys passing. Five SE disagreements await the corrected comparison. Verify the final ledger, red owners and disclosure checks. Missing PR declarations and the evidence used in their place are recorded below. |
+| G6 | X145, X155, X156, X157, X162, X180 and X181 are archived. The [X151 coverage record](../X151/coverage.md) routes C5 to X182-F8 (#1099). X158 owns its remaining audit closeout. X153 and X166, including the X146-F9 referral, stay in the deferred scope. |
+| G7 | **Failed.** [Main push 49197866213](https://github.com/esbraun/cleverly-tmle/actions/runs/49197866213) at `608d54be0a24faa0d121275fe9775cd5fd017498` had 8 successes and 33 failures across all 41 jobs. Failures included typecheck, slow-tests, all 23 interpreter shards, six differential shards and both aggregates. PR [CI 49223761920](https://github.com/esbraun/cleverly-tmle/actions/runs/49223761920) had 9 successes and 26 failures. [Verification](https://github.com/esbraun/cleverly-tmle/actions/runs/49223761894) failed. The later docs-impact run 49224227840 passed. Check every job of the replacement PR head and the merged main SHA before tagging. |
+| G8 | Scoped minors have merged fixes or owners. X151 #1038, X158 #1043, X161 #1091, X164 #1101, X168 #1146, X169 #1133 and X171 #1144 cover the minor batches. X151 owns the D13 and T13 support reassessments. Both registered checks now pass, with remaining SE or coverage shortfalls disclosed. |
+
+### Merge ledger for the narrowed scope
+
+Numbers in this table are cleverly-tmle PRs. The main history and first-parent diffs were
+checked through #1153, including changed `tests/canonical/*/manifest.json` paths. A changed
+manifest is evidence of a changed record, not proof of passing verdicts. Several PRs lack
+the literal study-moved declaration. The release owner should reconcile any unaccounted
+result change with the row owner before the tag.
+
+| Row | Merged evidence and remaining ownership |
+| --- | --- |
+| X138 | #1098 (`909efea757`) ships cost machinery with an empty price table. X138 retains X163-F10 and the paused laptop calibration. |
+| X151 | #1012, #1024, #1023 and #1102 address F2, F11 and F12. #1152 (`2e742e6a90`) carries F1 and provisional F5, changing 74 study manifests. The F4 and F6 readings are retained with X151. #1153 (`608d54be0a`) re-executed learner-choice. |
+| X158 | #1030, #1122 and #1151 (`14ca3dc2d8`) address F1, F2 and F6. #1122 changed the stratified incremental record. #1151 changed that record and both dose-response records. |
+| X161, X164 | #1091, #1094, #1093, #1101, #1143 and #1148. The last changed the cumulative-bound-rate and parametric g-formula records. X136 owns the parallel memory follow-up for X164-F6. |
+| X169 | #1134 counts selection work. #1150 (`eaae9225e8`) addresses F2 with the survival C-TMLE record. F1 items 2 and 3 remain with X169 after X138 calibration. |
+| X171 | #1144 (`8d4d538640`) includes F6, F8 and the continuous-time longitudinal regeneration. F5 remains on `claude/x171-f5` outside the release. |
+| Small fixes | X147-F13 #1069 and #1147, X157-F7 #1149 and X168 minors #1146. X182-F8 #1099 added the clustered in-sample record and T12. Its X151 rerun is deferred. |
+
+### Twelve pending records
+
+Each registered study has one entry, even when it has several runner shards. Register each
+replacement in its own records PR on post-release main. Remove the corresponding manifest
+pin and disclosures together. Do not restart paused runners as part of publication.
+
+| Work | Manifest directories |
+| --- | --- |
+| C2R, P5R and P8R | `few_cluster_floor_tmle`, `few_cluster_point_estimands` |
+| S3R | `learner_assessment_point`, `ctmle_oat_per_arm_parametric`, `ctmle_oat_per_arm_parametric_crossfit`, `ctmle_oat_per_arm_parametric_extensions` |
+| L-D3R | `two_phase_tmle`, `ltmle_few_cluster` |
+| L-A2R, L-A1 | `adaptive_iptw_pairing`, `few_cluster_adaptive_learners` |
+| IW, T12 | `inverse_weight_calibration`, `clustered_in_sample_tmle` |
 
 ## 3. Version
 
@@ -187,6 +203,13 @@ Release notes skip the examples (decisions 2026-11-23).
 
 ## 6. Steps
 
+**Resume the existing PR.** The branch creation and opening steps below are historical
+for #1154. Finish remediation and the implementation review there. Verify all 28 notebook
+stamps and refits, notes against the merged diff, docs and package gates. After the PR
+is green and merged, check the full main push run for the exact merge SHA. A failure,
+cancellation or incomplete job blocks tagging. A different main head requires a new
+review of the cut. The local queue thread owns the authorized publication steps in 6.2.
+
 ### 6.1 When the gate holds (cloud release thread)
 
 These steps carry out releases.md "Review a release" steps 1 to 5 (notes, version, notebooks,
@@ -249,7 +272,7 @@ commands for Eric to run.
 - The coordinator wakes this thread when an audit row closes or a blocker or major is filed or
   merged. The thread updates section 2 and the notes candidates in a plans PR, at most once a day
   unless the gate changes.
-- When the last audit row closes, the thread re-checks the gate (6.1 step 1) and starts the
+- When the scoped release work is complete, the thread re-checks the gate (6.1 step 1) and starts the
   release without a new go-ahead (standing permission), telling Eric in the thread when the PR
   opens and when PyPI has it.
 - If this thread is gone, any cloud thread resumes from this file and `progress.md`.
