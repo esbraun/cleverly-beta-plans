@@ -17,6 +17,14 @@
   (roadmap_layout); plots + collaborative-tmle main paths trimmed under 2,000 words; composite
   high-arm quotes moved to the regenerated record (0.9263 / 0.8992, tolerance-exit 0.925);
   notebooks re-executed on 0.2.11 (see the commit list on the branch).
+- slow-tests on head 1bf82eec35 (06:25Z): 2 failed, 22 passed. `test_tutorial_refits_at_documented_size`
+  for collaborative-tmle (tests/unit/tutorial_semantics/collaborative_tmle.py:480, omitted-variable
+  tipping/at-share limits quoted 1.2 / 0.48 / 0.025 / 0.0070) and survey-nonresponse
+  (survey_nonresponse.py:508, E-value/robustness-value quotes). Likely cause: the OV `_clamped_limit`
+  leverage fix moved the sensitivity limits. Fix: run each refit locally
+  (`pytest -q tests/unit/test_documentation_runtime.py -k "collaborative or survey" -m slow`), print
+  the new values, update the notebook prose + the semantics asserts to them (quotes only, no
+  tolerance loosening), re-execute both notebooks.
 - STILL RED on #1154 (fix approach for each; all are reading/quote/design updates, judge each, never
   lower a floor or reseed):
   1. `tests/unit/test_interval_audit.py` screen rows + `test_the_quoted_composite_numbers` and
