@@ -1,6 +1,6 @@
 # X136 plan: parallel nuisance fits memory, covariate copies, preflight and saved size
 
-Rev 6, 2026-12-07 (section 11, Part B1, base main `6afcef0f`). Base of rev 5: cleverly-tmle main `b6eec15a`. Harness: plans `3a6d3ab`
+Rev 7, 2026-12-15 (section 12, Part B2, base main `5535a74b`). Rev 6, 2026-12-07 (section 11, Part B1, base main `6afcef0f`; merged as #1086). Base of rev 5: cleverly-tmle main `b6eec15a`. Harness: plans `3a6d3ab`
 (`external-review/library-audit-2026-12-06/harness`).
 
 This row is a scaling row. It changes no estimand, influence curve or remainder; every fix in
@@ -408,6 +408,51 @@ repeat, main `6afcef0f`, harness PSS: `n_jobs=1` peaks 0.73 GB above the data (5
 `run_fold` (`longitudinal/sequential.py:5934-5962`) closes over, memory-mapped once, plus about
 1.9 designs per extra worker (its own per-fold history designs, X137's chokepoint 1). B2 finds
 which arrays make the 4 designs and whether the workers can be sent only what a fold reads.
+
+## 12. Part B2: mediation's designs and the `n_jobs` copies of fold jobs (rev 7; base main `5535a74b`)
+
+B1 merged (#1086). B2 takes the audit majors this row owns in the fix table: 9l (X162-F2,
+mediation memory), 9e (X163-F9, LTMLE `n_jobs`) and 9m (X164-F6, SDR `n_jobs`). The point memory
+preflight (A4) follows them; it is no audit finding.
+
+### 12.1 B2a: mediation builds one design buffer per block set (X162-F2)
+
+**Measured** (main `5535a74b`, X162's route `rows/X136/X162-scale/mediation_route.py`, natural
+effects, five continuous mediators, 10 folds, n = 100,000, p = 100, L0): harness peak 1.54 GB,
+3.6 designs above the data (unchanged from X162's 3.63). A tracemalloc probe
+(`/tmp/x136c/medprobe.py`, scratch) puts the peak in the static targeting
+(`_mediation_targeting.py:549-576`): the observed design `[A | W]` (1 design) and two
+`at_control` designs `[A* | W]` at once (line 555: the previous block's design is still bound
+while the next is built), 3.0 designs from `arm_design`'s `np.column_stack`
+(`_mediation_nuisance.py:180-182`), then each fold's training gather and the learner. The nuisance
+fits (`fit_fold`, `_mediation_nuisance.py:218-312`) build a new `[A | blocks]` design per arm and
+per role in the same way, and keep `mw` bound for the whole fold. Every one of these designs
+differs from the others of its block set only in the treatment-indicator columns.
+
+**Change (exact).** An `_ArmDesign` in `_mediation_nuisance.py` holds one C-ordered buffer
+`[treatment block | *blocks]`, allocated once with `np.result_type` of the parts, the blocks
+copied in once. `at(codes)` writes `data.treatment_block(codes)` into the leading columns and
+returns the buffer, so its bytes equal `arm_design(data, codes, *blocks)` exactly. Each site
+that builds several `arm_design`s over the same blocks takes one `_ArmDesign` instead:
+`fit_fold` (q at `[A | W]`, r and b at `[A | (Z) | M | W]`, u at `[A | W]`), `predict_u`,
+`fit_incremental_pseudo`, and the static targeting (observed and `at_control` from one buffer:
+set observed, gather the training rows, set control, predict, set observed, predict).
+`fit_learner` trains on `design[rows]`, a copy, so a later `at()` cannot reach a fitted model;
+no prediction call keeps its input. `mw` is released (`del`) after `h` is predicted. `arm_design`
+stays for single uses (`_learner_families.py:770`).
+
+Expected: the static fit's peak from 3.6 to about 2.0 designs (one buffer, one training gather,
+the learner), so 1M x 100 extrapolates to about 5.7 GB plus the per-fold views (0.5 designs,
+1.4 GB) against X162-F2's 8 GB line.
+
+**Tests** (`tests/unit/test_mediation_design_buffer.py`, library tier): `_ArmDesign.at` equals
+`arm_design` byte for byte on binary and three-arm treatments, with and without a confounder,
+after any sequence of `at` calls; natural, interventional and incremental fits (with and
+without a confounder, cross-fitted and in-sample) give `to_frame()` rows, influence curves and
+per-fold views identical to main's, pinned by golden digests computed on main; a mutation
+witness (an `at` that skips the indicator write) changes the at-control predictions, so the
+golden test fails; a traced-peak bound on a 20,000-row fit (under 2.5 designs; main 3.6). The
+existing mediation tests run unchanged. Study moved: none (every learner input is the same bytes).
 
 ## 9. Open questions
 
