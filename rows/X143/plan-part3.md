@@ -101,10 +101,12 @@ on both commits.
    raises. More generally the moments now run before `layout` and `smd`, so a call that warns
    (an overflow, a zero-weight arm) may give its warnings in another order, another count (fewer
    in the cases tried) and with numpy's text for another expression ("overflow encountered in
-   reduce" rather than "in matmul"). Values and exception types are unchanged, and in every case
-   tried so are the calls that warn at all (a means-only pass could in principle drop an overflow
-   warning that only a discarded weighted variance raised); the warnings' order, count and text
-   are not part of the contract. Through
+   reduce" rather than "in matmul"). Values and exception types are unchanged. One kind of call
+   no longer warns: main formed the weighted groups' variances and discarded them, and on a
+   covariate near 1e153 that variance alone can overflow (7 of 200 scales in implementation
+   review 2's sweep); the head forms means only, so that call returns the same table without a
+   warning, and under `error::RuntimeWarning` returns it rather than raising. The warnings'
+   order, count and text are not part of the contract. Through
    `covariate_balance` the means-only raise is reachable only by representer weights that sum to
    exactly zero; an empty arm raises earlier, in the arm pass, where main raised.
 8. **The representer (direct Riesz) path** uses `_group_moments` too: the same bitwise lever.
