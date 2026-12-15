@@ -16,7 +16,7 @@ A table copy is n x (table rows / contrasts) x 8 bytes.
 
 **Pass.** Both p = 300 cells hold at most 1.25 copies (1.06 and 1.07), the two readings agree
 within 0.01 copies, the head's median time is below main's (by 35% and 30%), and every digest
-matches between the commits. The p = 100 cell extrapolates to 3.2 GB at 1M x 100 (10 x 320 MB),
+matches between the commits. The p = 100 cell (the audit's 100k x 100 reference cell) extrapolates to 3.2 GB at 1M x 100 (10 x 320 MB),
 under 8 GB; main's reads 8.9 GB. Not judged: 1M x 300 at the head is about 9.1 GB.
 
 Other files: `gemv.py` (rev 1, column-blocked products are not bitwise), `plugin300.py`/`.out`

@@ -101,8 +101,10 @@ on both commits.
    raises. More generally the moments now run before `layout` and `smd`, so a call that warns
    (an overflow, a zero-weight arm) may give its warnings in another order, another count (fewer
    in the cases tried) and with numpy's text for another expression ("overflow encountered in
-   reduce" rather than "in matmul"). Values, exception types and which calls warn at all are
-   unchanged; the warnings' order, count and text are not part of the contract. Through
+   reduce" rather than "in matmul"). Values and exception types are unchanged, and in every case
+   tried so are the calls that warn at all (a means-only pass could in principle drop an overflow
+   warning that only a discarded weighted variance raised); the warnings' order, count and text
+   are not part of the contract. Through
    `covariate_balance` the means-only raise is reachable only by representer weights that sum to
    exactly zero; an empty arm raises earlier, in the arm pass, where main raised.
 8. **The representer (direct Riesz) path** uses `_group_moments` too: the same bitwise lever.
@@ -243,7 +245,8 @@ the input at most 8 designs and 3 GB, and the 30k-100k ladder extrapolated to 1M
   (`_matching_column` and `_control_residual_reason`: two two-fold `LinearRegression` fits on
   `matrix[rows]`) run twice, once in the capability read and once in the call: the scaling
   review's C11. The test then refits the estimator on the control. The two are timed apart: the
-  checks (the call's time less the control refit, read with a timer around the refit) by the
+  checks (the call's time less the control refit, read with a timer around the refit; this
+  also counts the call's other work, which is conservative against the line) by the
   audit's diagnostic line, at most max(60 s, 0.5 x the fit's wall time); the control refit by
   the per-refit line, at most 1.3x the fit. The longitudinal `future_treatment` check reads the
   same helpers on a node history; it is a longitudinal route, recorded and not run here.
@@ -259,8 +262,9 @@ the input at most 8 designs and 3 GB, and the 30k-100k ladder extrapolated to 1M
     `placebo_bands`, line 830): `result.refute(tests=("placebo",))` on the same fit with the
     support band its `Shift` declares.
   - `_validate_continuous_policy_state` (`sensitivity/_simulated_confounding_request.py:871`, the
-    frame at line 968, through `_validated_parameter`): `simulated_confounding(result, ...)` with
-    its default scenarios.
+    frame at line 968, through `_validated_parameter`, run only for an `ey_policy` or
+    `ate_policy` key): `simulated_confounding(result, ...)` on the fit's `ate_policy` key (the
+    first policy against the second), with its default scenarios.
 
   Three cells, one per call. Before timing, a counting probe confirms each call reaches its
   sites; a site a call does not reach gets its own call, named in part 5's plan before it runs.
