@@ -1,0 +1,27 @@
+wiring cf=0 ate                    vs main refusal None/None same text same  nu2 0.0e+00  correction 4.7e-16 (0.022121218831675227)  psi_nu2 5.1e-15  main 0.00s rev3 0.00s
+wiring cf=0 att                    vs main refusal None/None same text same  nu2 0.0e+00  correction 2.3e-15 (0.0428686558984597)  psi_nu2 1.5e-15  main 0.00s rev3 0.00s
+wiring cf=1 ate                    vs main refusal None/None same text same  nu2 0.0e+00  correction 4.8e-16 (0.08588898728396178)  psi_nu2 2.0e-15  main 0.03s rev3 0.01s
+wiring cf=1 att                    vs main refusal None/None same text same  nu2 1.9e-16  correction 2.9e-15 (0.1448612309374242)  psi_nu2 1.5e-15  main 0.03s rev3 0.01s
+cell (0.3, 0.7)                    vs main refusal truncation_active/truncation_active same text same  nu2 0.0e+00  correction - (None)  psi_nu2 0.0e+00  main 0.00s rev3 0.00s
+cell (0.15, 0.85)                  vs main refusal truncation_active/truncation_active same text same  nu2 0.0e+00  correction - (None)  psi_nu2 5.4e-14  main 0.00s rev3 0.00s
+cell (0.1, 0.9)                    vs main refusal None/None same text same  nu2 5.2e-16  correction 9.4e-14 (0.030387650972300253)  psi_nu2 5.4e-14  main 0.00s rev3 0.00s
+separated (test_singular's fit)    vs main refusal singular/singular same text same  nu2 0.0e+00  correction - (None)  psi_nu2 -  main 0.00s rev3 0.00s
+n2000_p20_f1_k2 ate                vs main refusal None/None same text same  nu2 0.0e+00  correction 4.3e-15 (0.0944492781834676)  psi_nu2 6.9e-14  main 0.23s rev3 0.01s
+n4000_p20_f2_k2 ate                vs main refusal correction_unstable/correction_unstable same text same  nu2 0.0e+00  correction - (None)  psi_nu2 6.6e-14  main 1.62s rev3 0.02s
+n4000_p20_f5_k2 ate                vs main refusal correction_unstable/correction_unstable same text same  nu2 0.0e+00  correction - (None)  psi_nu2 4.2e-14  main 9.23s rev3 0.06s
+n2000_p100_f10_k2_nc ate           vs main refusal truncation_active/truncation_active same text same  nu2 0.0e+00  correction - (None)  psi_nu2 4.6e-14  main 0.79s rev3 0.29s
+n20000_p20_f3_k2 ate               vs rev2 refusal None/None same text same  nu2 0.0e+00  correction 0.0e+00 (0.08215036532523629)  psi_nu2 0.0e+00  rev2 0.18s rev3 0.18s
+n8000_p20_f10_k2 ate               vs rev2 refusal None/None same text same  nu2 0.0e+00  correction 0.0e+00 (0.1575236094229276)  psi_nu2 0.0e+00  rev2 0.18s rev3 0.22s
+n4000_p20_f10_k3_nc ate[1.0 vs 0.0] vs rev2 refusal truncation_active/truncation_active same text same  nu2 0.0e+00  correction - (None)  psi_nu2 1.3e-18  rev2 0.18s rev3 0.19s
+n4000_p20_f10_k3_nc ate[2.0 vs 0.0] vs rev2 refusal correction_unstable/correction_unstable same text same  nu2 0.0e+00  correction - (None)  psi_nu2 0.0e+00  rev2 0.24s rev3 0.22s
+n20000_p20_f3_k3_tt ate[1.0 vs 0.0] vs rev2 refusal None/None same text same  nu2 0.0e+00  correction 0.0e+00 (0.2662403223241548)  psi_nu2 0.0e+00  rev2 0.35s rev3 0.34s
+n20000_p20_f3_k3_tt ate[2.0 vs 0.0] vs rev2 refusal None/None same text same  nu2 0.0e+00  correction 0.0e+00 (0.2635163790821948)  psi_nu2 0.0e+00  rev2 0.29s rev3 0.29s
+n20000_p20_f3_k3_tt att[1.0 vs 0.0] vs rev2 refusal None/None same text same  nu2 0.0e+00  correction 0.0e+00 (0.29198284013873754)  psi_nu2 0.0e+00  rev2 0.27s rev3 0.29s
+n20000_p20_f3_k3_tt att[2.0 vs 0.0] vs rev2 refusal None/None same text same  nu2 0.0e+00  correction 0.0e+00 (0.28031787626014193)  psi_nu2 0.0e+00  rev2 0.29s rev3 0.29s
+n20000_p20_f3_k3_tt atc[1.0 vs 0.0] vs rev2 refusal None/None same text same  nu2 0.0e+00  correction 0.0e+00 (0.24509481333098904)  psi_nu2 0.0e+00  rev2 0.26s rev3 0.28s
+n20000_p20_f3_k3_tt atc[2.0 vs 0.0] vs rev2 refusal None/None same text same  nu2 0.0e+00  correction 0.0e+00 (0.22792359306965151)  psi_nu2 0.0e+00  rev2 0.29s rev3 0.32s
+n8000_p20_f10_k2_inf_dup ate       vs rev2 refusal None/None same text same  nu2 0.0e+00  correction 0.0e+00 (0.1906890231485491)  psi_nu2 0.0e+00  rev2 0.38s rev3 0.43s
+n8000_p20_f10_k2_inf_dup att       vs rev2 refusal None/None same text same  nu2 0.0e+00  correction 0.0e+00 (0.2768050646578005)  psi_nu2 0.0e+00  rev2 0.37s rev3 0.41s
+n8000_p20_f10_k2_inf_dup atc       vs rev2 refusal None/None same text same  nu2 0.0e+00  correction 0.0e+00 (0.29020756131328257)  psi_nu2 0.0e+00  rev2 0.38s rev3 0.41s
+DONE
+n4000_p20_f5_k2_nc_cl400 ate       vs main refusal correction_unstable/correction_unstable same text same  nu2 0.0e+00  correction - (None)  psi_nu2 6.7e-14  main 10.92s rev3 0.09s

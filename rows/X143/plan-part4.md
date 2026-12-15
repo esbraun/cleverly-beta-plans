@@ -1,24 +1,32 @@
-# X143 part 4 plan: the plug-in nu^2 second-order stack, streamed in closed-form blocks (rev 2)
+# X143 part 4 plan: the plug-in nu^2 second-order stack, streamed in closed-form blocks (rev 3)
 
-**Rev 2** answers plan review 1 (`plan-part4-review-1.md`, REVISE: 3 major, 6 minor, 3 nit). The
+**Rev 3** answers plan review 2 (`plan-part4-review-2.md`, REVISE: 3 major, 3 minor, 1 nit). Its
 remediation table is appended to that file, one row per finding. What changed:
 
-* **Contract and D1 (M1).** The contract's domain is now defined by the largest fold condition
-  number. D1 and Risk 1 now state the shift users can reach: at most about 1e-6 relative,
-  bounded by `CONDITION_LIMIT`. A production-path invariance witness covers the reachable band.
-* **Gate threading (M2).** Every verdict cell runs with BLAS fixed at one thread. Calls and fits
-  are both timed as warm medians.
-* **Prototype redesign (M2).** At one thread the three-arm R0 cell missed its line, so the
-  prototype was redesigned before the gate:
-  * a shared information matrix;
-  * `_stacks` merged with pass 1;
-  * a joint factor that gives both quadratic forms from one GEMM;
-  * a test-row pass that serves the truncation check;
-  * numpy's BLAS only.
-* **p ladder and D4 (M3).** The p ladder (20, 100, 300) is measured. D4 is now an explicit
-  amendment request with a pre-fixed A4 line under each answer. The row does not close until
-  Eric decides.
-* **Minor findings and nits.** m1 to m6 and n1 to n3 are folded into the sections they concern.
+* **Main's seams are kept (R2-M1, R2-m2; section 2.12).**
+  * `LogisticStack.information` is the only code that forms J_k.
+  * `_stacks` keeps main's signature and returns main's fold list.
+  * The engine is a `PluginStack`, built by `_engine` after `_stacks` returns. Its `bias()` is
+    the method that `_corrected` calls.
+  * `truncation_refusal` is the function that `plugin_mechanism_term` calls.
+  * Every refusal text is main's, verbatim.
+
+  The rev 3 prototype (`proto3/stream3.py`) installs these seams. The whole plug-in suite
+  passes with it installed: four modules, 504 tests, 0 failures (`suite3.out`). Every mutation
+  floor reads the same on main and on the head (`floors3.out`). The cost is two more design
+  passes per fold: 3% to 15% over rev 2's times on the 100k and 300k cells. Every gate cell was
+  re-measured (`callq3.out`, `memq3.out`).
+* **Condition first (R2-M2, R2-n1).** `eigvalsh` gives κ first. Above 1e8, or at deficient
+  rank, the fold takes main's own `_pseudo_inverse`. So every decision near `CONDITION_LIMIT`
+  and `_RANK_CUTOFF` is main's to the bit, and `test_singular`'s fit refuses `singular` with
+  main's text. That fit is gate cell C7.
+* **Contract domain κ <= 1e4 (R2-M3; section 3).** Review 2 measured 1.3e-10 at κ = 9.1e4. The
+  rounding contract now holds at κ <= 1e4, where the worst reading is 5.9e-12. Above 1e4 the
+  deviation is main's rounding error, c x eps x κ with c measured at most 9.8. The replay
+  witness and the method-evidence page use the same edge.
+* **D3 re-argued and D4 extended (R2-m3, R2-m1; section 8).**
+
+Rev 2 answered plan review 1. That review's remediation table is in `plan-part4-review-1.md`.
 
 **Scope chokepoint** (`scope.md`; scaling review C2, `diagnostics.md` lines 52-60):
 `omitted_variable_bounds(result, ..., nu2_estimator="plugin")` and
@@ -63,8 +71,8 @@ from an 8-cell ladder). The refusal path holds 3.7 design copies at R0.
 
 * If Eric amends the time line (D4 "yes"), A4 is judged on the amended line.
 * If he declines, the row closes with A4's time breach filed as an open major against the
-  criterion. At one thread, on the numpy-only prototype, A4 reads 86.5 s against the current
-  72.2 s line, a factor of 1.20 (0.60 x the fit).
+  criterion. At one thread, on the rev 3 prototype, A4 reads 90.0 s against the current
+  72.2 s line, a factor of 1.25 (0.62 x the fit).
 
 The gate's main pass lines are:
 
@@ -86,10 +94,23 @@ carries a rounding error that grows with the fold condition number; the head doe
 checkout and replaces `plugin_mechanism_term`):
 
 * `proto/` is rev 1: `blockstack.py`, `stream.py` and their checks.
-* `proto2/` is rev 2, which this plan specifies:
-  * `blockstack3.py`: the engine, with the joint factor (2.9);
-  * `stream2.py`: the whole streamed path;
+* `proto2/` is rev 2:
+  * `blockstack3.py`: the engine, with the joint factor (2.9). Rev 3 keeps it.
+  * `stream2.py`: rev 2's fused path, which bypassed main's seams (review 2, R2-M1).
   * `blockstack2.py`: the intermediate step without the factor, kept for the record.
+* `proto3/` is rev 3, which this plan specifies:
+  * `stream3.py`: the path with main's seams (2.12);
+  * `headplug3.py`: a pytest plugin that installs it for the plug-in suite;
+  * `measure3.py`: the gate probe.
+
+  The rev 3 checks, each with its `.out`, are:
+  * `floors3.py`: every mutation floor on main and the head;
+  * `compare3.py`, with the queue `cmpq3.sh`: agreement and refusal texts;
+  * `scaled3.py`: the κ ladder of R2-M3;
+  * `sing3.py`: the `test_singular` fit.
+
+  The rev 3 readings are in `suite3.out`, `floors3.out`, `compare3.out`, `scaled3.out`,
+  `callq3.out` and `memq3.out`.
 
 The rev 2 checks, each with its `.out`, are:
 
@@ -103,9 +124,13 @@ The rev 2 checks, each with its `.out`, are:
 The probes are `measure2.py` (calls), `fitbench.py` and `fitc.py` (fits). The readings are in:
 
 * `fitq2.out` and `fit_A1_st.out`: fits at one thread;
-* `callq2.out`: calls at one thread and at default threads;
-* `memq.out`: memory after an import warm-up;
+* `callq2.out`: calls at one thread and at default threads (main's refusal-path times are
+  read from here);
+* `memq.out`: memory after an import warm-up (main's refusal-path copies are read from here);
 * `callq_scipyblas.out`: the run before the numpy-only change, kept for section 2.10.
+
+Rev 3's gate readings are `proto3/callq3.out` and `proto3/memq3.out`, taken with
+`proto3/measure3.py` (`measure2.py` with a `stream3` mode) by the queue `proto3/q3.sh`.
 
 The fit pickles in `scratchpad/p4/pk/` serve both commits.
 
@@ -120,7 +145,7 @@ loads a pickled fit in a fresh process and makes one cold
 * VmHWM after writing `5` to `/proc/self/clear_refs`;
 * the refusal key and the bound ends.
 
-For memory verdicts (`memq.out`), `P4_WARMUP` first makes one call on a 2,000-row fit. That
+For memory verdicts (`memq.out`, `memq3.out`), `P4_WARMUP` first makes one call on a 2,000-row fit. That
 loads the lazy imports, which is the audit's baseline ("data, learners and lazy imports
 loaded"), without leaving pages retained by a large call. The call measured next is the reading.
 Warm repeats are timed, but their peaks are not used: the allocator reuses pages that the
@@ -193,12 +218,13 @@ The P^2 law is measured up to P = 1,441.
 
 ### 1.2 The refusal path
 
-`callq2.out` and `memq.out`, `lbfgs` fits, at one thread:
+`lbfgs` fits, at one thread. Main: `callq2.out` and `memq.out`. Head (rev 3): `callq3.out` and
+`memq3.out`:
 
 | cell | main: s, MB above, copies | head: s, MB above, copies |
 | --- | --- | --- |
-| 100k x 100, `score_not_zero` at fold 0 | 2.83 s, 1,064 MB, 3.74 | 0.81 s, 75 MB, 0.26 |
-| 100k x 300 (part 3's cell) | 13.24 s, 3,062 MB, 3.64 | 4.48 s, 112 MB, 0.13 |
+| 100k x 100, `score_not_zero` at fold 0 | 2.83 s, 1,064 MB, 3.74 | 0.46 s, 56 MB, 0.20 |
+| 100k x 300 (part 3's cell) | 13.24 s, 3,062 MB, 3.64 | 2.55 s, 86 MB, 0.10 |
 
 Bounds and keys are equal on both cells: 0.11457001731738617 and 0.174226331654843 at
 100k x 300. Main's copies come from:
@@ -208,7 +234,9 @@ Bounds and keys are equal on both cells: 0.11457001731738617 and 0.1742263316548
 * `matrix_rank`'s weighted copy and its SVD workspace;
 * `score`'s `(n_train, K-1, d)` temporary.
 
-The head does fold 0's pass 1 as well, so a fold-0 refusal also pays for S_0 (section 2.8).
+The head refuses inside `_stacks`, in main's order: after fold 0's probabilities and score
+pass, its `information` pass, `eigvalsh` and the factor. The engine is never built, so the
+refusal does not pay for S_0 (rev 2 did).
 
 ### 1.3 The fit at one thread: the time lines
 
@@ -400,8 +428,11 @@ production regime.
 Main builds `_design(fit, data.covariates)` once per fold: F full `(n, d)` copies, 2.8 GB at
 100k x 100 with 10 folds. The head holds none.
 
-* `LogisticStack.design` becomes a `FoldDesign(fit, covariates)` with `shape` and
-  `rows(index)`, which returns `_design(fit, covariates[index])`.
+* `LogisticStack.design` becomes a `FoldDesign(fit, covariates)` with `shape`.
+  `design[rows]` returns `_design(fit, covariates[rows])`.
+* `np.asarray(design)`, and any tuple index such as `design[:, [j]]`, materializes the whole
+  `(n, d)` design through `__array__`. Production never does this. The limits suite's
+  finite-difference helpers do it on 200-row fits.
 * Contiguous blocks are sliced, not fancy-indexed: a view, then one `column_stack` copy.
 * A block's values equal main's full-design rows bit for bit, because every step is elementwise.
 * The M11 patch of `_design` still acts.
@@ -420,7 +451,7 @@ As rev 1:
 Clusters and strata use the unit route of 2.4, which runs a GEMM against M_k (rebuilt per fold as
 W W') over every row. The clustered R0 cell measures that route (section 2.10).
 
-### 2.8 `_stacks`: one pass per fold that also carries pass 1
+### 2.8 `_stacks`, the term and the engine, in main's order
 
 Main computes, per fold:
 
@@ -429,40 +460,68 @@ Main computes, per fold:
 * the information over `(n_train, d)` copies;
 * `_pseudo_inverse` (one eigh), then a second eigh of the same matrix for the null vectors.
 
-The head:
+The head keeps main's three stages and their boundaries, because main's mutation tests patch
+those boundaries (2.12):
+
+1. **`_stacks(fits, nuisance, data)`** runs per fold, in fold order, with main's checks and
+   texts:
+   * one pass over every row gives the probabilities (`(n, K)`, main's
+     `LogisticStack.probabilities`) and the training-row score sum;
+   * `stack.information(train, weights)` gives J_k (2.12);
+   * the rank, the condition, the score check, `singular` and `mismatch` come next.
+
+   It returns main's `_FoldStack` list. Each fold also records the information, the factor, and
+   the `train` and `penalty` objects that J_k was formed with.
+2. **The term** (`plugin_mechanism_term`): one pass over each fold's test rows gives the
+   gradient, as an axis-0 sum carried across blocks. That is bit for bit main's order
+   (`term_bits.py`). Then `direction = fold.inverse @ gradient`. The training-row part rides on
+   the engine's pass 2, through a `TermRider`. When the call refuses before pass 2, or a patched
+   `bias` skips it, the rider runs its own term pass.
+3. **The engine** (`_engine`, after `_stacks` returns): pass 1 (S_kk, S_kp, rho_k, own g),
+   dense, test rows, pass 2 (2.10).
+
+Details:
 
 * **Rank (D2):** skipped under L2, which gives the same decision bit for bit. Unpenalized, it
   uses the rank of sqrt(W) X_train from a row-blocked Householder QR, with main's tolerance
   s_max max(n_train, d) eps. `rank.py`: 14 of 14 designs agree; the Gram rank agrees on 9.
-* **One row pass per fold**, over contiguous blocks (cluster-aligned under `id=`), builds:
-  * the fold's probabilities (`(n, K)`, kept as main's `LogisticStack.probabilities`);
-  * the information J_k (syrk on its diagonal blocks, GEMM on the off-diagonal ones for K > 2);
-  * the score;
-  * the term's test-row gradient, as an axis-0 sum carried across blocks, bit for bit main's
-    order (`term_bits.py`);
-  * **the engine's pass 1:** S_kk, S_kp, rho_k, and the own-fold mechanism of the test rows.
-* **Shared J (D3).** The engine takes J_k from this pass instead of computing it again.
+* **Condition first (R2-M2, R2-n1).** `eigvalsh` of the symmetrized J_k gives κ.
+  * When the expected rank is full and κ <= `ROUTE_LIMIT` = 1e8, the inverse comes from one
+    Cholesky J_k = C C' and C^{-1}, shared with the engine's factor (2.9). Main's pseudo-inverse
+    equals it there. The condition and the count above `_RANK_CUTOFF` come from those
+    eigenvalues. `diag(M_k)` for the score check is the column sum of (C^{-1})^2.
+  * Otherwise (κ > 1e8, deficient rank, or a failed Cholesky), the fold calls main's own
+    `_pseudo_inverse` and main's eigh for the null vectors. Then the score check, `singular`
+    and their texts are main's, value for value.
+  * So a decision can differ only if `eigvalsh` and `eigh` disagree about whether κ is above
+    1e8 when the true value is near 1e10 or 1e12. Both are backward stable, and their relative
+    error in κ is about eps x κ, about 1e-8 there. So they cannot disagree by a factor of 100.
+  * Review 2's separated fit (κ = 2.3e133) now refuses `singular` with main's text
+    (`sing3.py`, gate cell C7). In `scaled3.out`, every s >= 1e4 (κ >= 1e8) takes main's route,
+    and there `psi_nu2` equals main's within 4e-15.
+* **Shared J (D3).** The engine takes J_k and its factor from the fold only when the fold is
+  the one `_stacks` built: the same `train` object and the same `penalty` object. A fold edited
+  after `_stacks` returns (M3, M10) gets its J_k again from `fold.stack.information`, as main's
+  engine forms its own A from the folds it receives.
+* **Rows read in order.** `information` reads the training rows as contiguous slices of the
+  design plus a mask when the indices increase, and gathers them only otherwise. A first rev 3
+  run that gathered every block in Fortran order took A1 to 17.2 s (`callq3_gather.out`).
+* **Release after dense.** The engine drops each fold's J_k and factor once its dense work is
+  done, and the term drops the fold list once the engine is built. The peak then holds F pairs
+  only while `_stacks` returns (2.10).
 * **One penalty matrix.** Main builds a dense (r, r) `_penalty_matrix` for every fold. The head
-  builds one for each distinct (penalty, C, intercept), and the folds share it read-only. At
-  p = 300 the F copies were 89 MB. Sharing took the 100k x 300 refusal cell from 0.26 copy to
-  0.13 (`memq_first.out` against `memq.out`). The information is symmetrized once, and that
-  matrix feeds both `eigvalsh` and the Cholesky.
-* **Decomposition.** When the expected rank is full (L2, or a full QR rank):
-  * eigenvalues from `eigvalsh` for main's rule (condition and the count above `_RANK_CUTOFF`);
-  * the inverse from one Cholesky J_k = C C' and C^{-1}, shared with the engine's factor (2.9);
-  * main's pseudo-inverse equals the inverse there.
-
-  When the rank is deficient, or Cholesky fails, the head uses main's eigh route, which gives
-  the null vectors. `diag(M_k)` for the score check is the column sum of (C^{-1})^2.
+  builds one for each distinct (penalty, C, intercept, d), through `_penalty_matrix` (the M5
+  seam), and the folds share it read-only. At p = 300 the F copies were 89 MB. Sharing took
+  the 100k x 300 refusal cell from 0.26 copy to 0.13 in rev 2 (`memq_first.out` against
+  `memq.out`).
 * **Refusal order is main's:**
   1. `_stacks`' checks, in fold order;
-  2. clipped rows;
-  3. the margin;
-  4. the correction.
+  2. clipped rows and the margin, inside `truncation_refusal`;
+  3. the correction.
 
-  When clipped rows will refuse (the count is known from the stored propensities before the
-  pass), the engine's sums are not accumulated at all. A refusal at fold k wastes at most fold
-  k's S_k, which costs one syrk pass (B1 measures it).
+  The engine is lazy. `truncation_refusal` returns on clipped rows before touching it. The
+  margin check runs the engine's pass 1, dense work and test rows. Only `bias()` runs pass 2.
+  A refusal at fold k of `_stacks` costs that fold's probability pass and information pass.
 * **Numpy's BLAS only.** `scipy.linalg.blas` and `scipy.linalg.solve_triangular` link a second
   OpenBLAS (`scipy.libs/libscipy_openblas`, besides `numpy.libs/libscipy_openblas64_`).
   Alternating calls between the two at default threads made the calls twice slower than at one
@@ -502,18 +561,28 @@ against rev 1's two. The test-row pass uses the same factor for its forms.
 
 Per fold:
 
-1. **Pass A** (in `_stacks`, all rows): J_k and S_kk by syrk on the training rows; the score,
-   rho_k, S_kp and the gradient by GEMV.
-2. **Dense:** Cholesky, C^{-1}, G, eigh(G), W_k; V_kp, Q_{nu theta_k} and the direction.
-3. **Test-row pass:** Y on the fold's test rows gives Omega and omega for the truncation check
+1. **`_stacks`** (2.8):
+   * the probability and score pass over all rows (GEMV);
+   * `LogisticStack.information` over the training rows (syrk);
+   * eigvalsh, then Cholesky and C^{-1}.
+2. **The term's gradient** over the test rows (GEMV), and the direction.
+3. **Engine pass 1** over all rows: S_kk by syrk on the training rows; S_kp, rho_k and the
+   own-fold g by GEMV.
+4. **Dense:** G, eigh(G), W_k; V_kp and Q_{nu theta_k}.
+5. **Test-row pass:** Y on the fold's test rows gives Omega and omega for the truncation check
    (SE^2 = c' Omega c) and for the nu row's curvature.
-4. **Pass 2:**
+6. **Pass 2:**
    * row-local case: the rows with tau != 0 only; Y gives the forms of M and V; GEMVs give
      t_i, the curve, d_nu and the term's training-row part;
    * unit route: every row.
 
 The mechanism term's training-row part rides on pass 2. When the engine refuses or does not run,
 a separate term-only pass forms it.
+
+The flops are rev 2's. What rev 3 adds is design building: five passes per fold build design
+blocks (probabilities, information, the gradient's test rows, engine pass 1, pass 2) where rev 2
+had three. The extra two cost about 14% at 30k x 100: 5.59 s against rev 2's 4.91 s, on the same
+machine with nothing else running. That is the price of keeping the seams (2.12).
 
 Flops per fold, in units of n d^2, with n_train = 0.9 n and row-local units:
 
@@ -552,56 +621,73 @@ moment tensor sum_i a_i x_i (x) x_i (x) x_i instead costs d^3 memory. The forms 
 one Newton step of the treatment model per fold. At K = 2 the head's 3.8 n d^2 per fold is
 about 2 syrk-equivalents above the information that `_stacks` builds anyway.
 
-**The prototype at scale** (`callq2.out` times, warm medians; `memq.out` memory). All cells use
+**The prototype at scale** (rev 3: `callq3.out` times, warm medians; `memq3.out` memory). All cells use
 the harness law with `nc` and 10 folds.
 
 | cell | n x p, d | K | call, warm median s | line s | copies (MB above) | VmHWM copies | default threads s (ratio) |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| A1 R0 | 100k x 100, 356 | 2 | **13.9** (13.24, 13.93, 14.06) | 60 | **0.48** (136) | 0.50 | 9.7 (0.70) |
-| A2 R0 | 100k x 100, 356 | 3 | **43.3** (41.91, 43.84, 43.30) | 65.0 | **0.80** (228) | 0.80 | 24.3 (0.56) |
-| A3 | 10k x 100 | 2 | 1.70 | | **2.67** (76) | 2.67 | |
-| A3 | 30k x 100 | 2 | 5.25 | | 0.97 (83) | 0.97 | |
-| A3 | 300k x 100 | 2 | 45.2 | | 0.36 (309) | 0.38 | |
-| A4 | 100k x 20, 72 | 2 | 2.37 | 60 | 2.22 (128) | 2.21 | |
-| A4 | 100k x 300, 1,052 | 2 | **86.5** (87.13, 86.45, 84.51) | 72.2 now; 144.5 under D4 | **0.30** (253) | 0.30 | 40.2 (0.47) |
-| A5 clustered | 100k x 100, 2,000 clusters | 2 | **26.7** (26.97, 25.94, 26.67) | 60 | **0.57** (161) | 0.58 | |
+| A1 R0 | 100k x 100, 356 | 2 | **16.0** (16.69, 15.87, 16.04) | 60 | 0.52 (148) | 0.54 | 9.5 (0.59) |
+| A2 R0 | 100k x 100, 356 | 3 | **46.2** (46.41, 46.24, 43.42) | 65.0 | 0.90 (257) | 0.90 | 24.2 (0.52) |
+| A3 | 10k x 100 | 2 | 1.73 |  | 2.77 (79) | 2.77 |  |
+| A3 | 30k x 100 | 2 | 4.56 |  | 1.19 (102) | 1.18 |  |
+| A3 | 300k x 100 | 2 | 49.6 |  | 0.37 (320) | 0.40 |  |
+| A4 | 100k x 20, 72 | 2 | 2.43 |  | 2.27 (131) | 2.27 |  |
+| A4 | 100k x 300, 1,052 | 2 | **90.0** (90.04, 90.72, 87.0) | 72.2 now; 144.5 under D4 | 0.44 (370) | 0.44 | 44.4 (0.49) |
+| A5 clustered | 100k x 100, 2,000 clusters | 2 | **27.4** (27.15, 27.37, 28.17) | 60 | 0.62 (176) | 0.64 |  |
 
 Fits for the lines are in 1.3. Rev 1's design at one thread, for comparison (`agq.out`, one cold
 call each): A1 39.5 s and 0.77 copy; A2 103.3 s and 1.51 copies, against the 65.0 s line.
 
 Growth and extrapolation:
 
-* **n:** the fitted exponent of time over the four ladder cells is **0.95** (line 1.3). The
-  least-squares line of peak on n is 61 MB + 0.82 KB per row, so **880 MB at 1M x 100** (line
-  8 GB).
-* **p:** over (20, 100, 300) the fitted exponent is **1.31** (1.32 against d) (line 1.5).
-* The highest copy counts are at small n and small d: 2.67 at 10k x 100 and 2.22 at 100k x 20.
-  There the fixed part dominates: the F (n, K) probability arrays, the (n, K, K) test-row forms,
-  and n-vectors, about 60 MB at n = 100k. All are far under 8 copies and 3 GB.
+* **n:** the fitted exponent of time over the four ladder cells is **0.99** (line 1.3). The
+  least-squares line of peak on n is 72 MB + 0.82 KB per row, so
+  **894 MB at 1M x 100** (line 8 GB).
+* **p:** over (20, 100, 300) the fitted exponent is **1.32** (1.33 against d) (line
+  1.5). Locally it is 1.17 from 20 to 100 and 1.57 from 100 to 300; the asymptotic law
+  is r^2. The fit's own exponent from 100 to 300 is 1.49 (section 1.3).
+* The highest copy counts are at small n and small d: 2.77 at 10k x 100 and
+  2.27 at 100k x 20. There the fixed part dominates: the F (n, K) probability arrays,
+  the (n, K, K) test-row forms, and n-vectors, about 60 MB at n = 100k. All are far under 8
+  copies and 3 GB.
 
-Provenance (n3). Every copy count is a `memq.out` reading on the final prototype (`blockstack3.py`;
-`stream2.py` with the folds sharing one penalty matrix), one measured call after the import
-warm-up, at one thread. Every time is a warm median of 3 from one process per cell with nothing
-else running: `callq2.out`, except A1 and A2 (`finq.out`) and the 10k cell (`finq3.out`).
-Those three were re-run alone because a concurrent probe overlapped their first run. The
-overlapped readings were 16.8 s, 50.5 s and 1.96 s; they are kept in `callq2.out` and not used.
-Rev 1's `trimmed.out` and `queue3.out` figures are retired.
+**Against rev 2.** The seams cost two more design passes per fold (2.12). Against rev 2's
+readings (`callq2.out`, `finq.out`, `finq3.out`) the rev 3 times are 1.15 x at A1,
+1.07 x at A2, 1.04 x at A4, 1.03 x at A5 and
+1.10 x at 300k; at 10k and 30k they are 1.02 x and
+0.87 x, inside the spread between queues. The copies rise by 0.01 to 0.22 against
+rev 2 (A1 0.48 to 0.52, A2 0.80 to 0.90, 30k 0.97 to 1.19, p = 300 0.30 to 0.44):
+`_stacks` returns all F folds, each holding J_k and its factor, before the engine runs. That is
+2 F r^2 floats, 177 MB at p = 300. The engine releases each fold's pair after its dense work
+(2.8), which took p = 300 from 0.49 copy to 0.44 and A1 from 0.60 to 0.52.
+Every cell stays far inside its line.
 
-**Where A4's time goes** (`callq2.out` sections; `floor.py` for the BLAS rates):
+Provenance (n3). Every copy count is a `memq3.out` reading on the final prototype
+(`proto3/stream3.py`, which reuses `proto2/blockstack3.py`), one measured call after the import
+warm-up, at one thread. Every time is a warm median of 3 from `callq3.out`: one process per cell,
+nothing else running, the final code. Two earlier rev 3 runs are kept and not used:
+`callq3_gather.out`, whose `information` gathered the training rows in Fortran order (A1
+17.2 s, replaced by the contiguous-slice reader of 2.8), and `memq3_retained.out`, taken before
+the per-fold release (A1 0.60 copy, p = 300 0.49). Rev 2's readings stay in `proto2/`.
 
-* The sections are `_stacks` with pass 1 and the dense work, 48.5 s; the test-row pass, 4.6 s;
-  and pass 2, 31.5 s.
+**Where A4's time goes** (`callq3.out` sections, the warm runs; `floor.py` for the BLAS rates):
+
+* `_stacks`: the probabilities and score pass, the `information` pass, `eigvalsh` and the
+  factor, about 25 s. The gradient, 1.6 s. The engine's pass 1, dense work and test rows,
+  about 29 s. Pass 2, about 33 s.
 * On one thread this machine runs a (997, 1,052) block syrk at 66 GFLOP/s and its GEMM at
   74 GFLOP/s. At those rates, ten folds of two syrk, the pass-2 GEMM, the test-row GEMM and the
-  dense work (0.47 s a fold at r = 1,052) take **64.6 s**.
-* The other 22 s are elementwise work on (B, d) and (B, r) blocks: the design block, the
-  training-row selection, the weighted copies fed to syrk, the softmax, and the row forms from Y.
-* The audit's line is 72.2 s. It leaves 7.6 s for that work over ten folds of 100k x 1,052,
-  which is about 25 GB of memory traffic at the prototype's count. Fusing the row-form work
-  (one product Y o Y, then one GEMM with [1, lambda]) and building the design block once per
-  pass could plausibly halve the 22 s. That gives an *estimate* of about 75 s, not a measured
-  figure, and still over 72.2 s. So the plan does not claim that a cut reaches the line, and it
-  asks D4.
+  dense work (0.47 s a fold at r = 1,052) take **64.6 s**, as in rev 2. Rev 3 adds one
+  `eigvalsh` per fold, 0.10 s at r = 1,052, so about 1 s.
+* The other 24 s are elementwise work on (B, d) and (B, r) blocks: the design block,
+  the training-row selection, the weighted copies fed to syrk, the softmax, and the row forms
+  from Y. Rev 2 spent 22 s there. The seams add two design passes per fold, which is the
+  difference.
+* The audit's line is 72.2 s. It leaves about 6.6 s for that work over ten folds of
+  100k x 1,052. Fusing the row-form work (one product Y o Y, then one GEMM with [1, lambda])
+  could plausibly halve the elementwise time. That gives an *estimate* of about 78 s, not a
+  measured figure, and still over 72.2 s. So the plan does not claim that a cut reaches the
+  line, and it asks D4.
 
 ### 2.11 Verified agreement
 
@@ -614,8 +700,13 @@ Rev 1's `trimmed.out` and `queue3.out` figures are retired.
   * Cox-Snell at m = 400;
   * the random design at n = 1e7;
   * the duplicate-column and training-only null families (ATE, ATT).
-* **Whole path, main against the head** (`compare_stream2.py`, `compare_keys.py`; `agq.out`,
-  `agq_redo.out`, single-threaded):
+* **Whole path, main against the head.** The table is rev 2's head against main
+  (`compare_stream2.py`, `compare_keys.py`; `agq.out`, `agq_redo.out`, single-threaded). Rev 3
+  is checked in `compare3.out`:
+  * directly against main on the small cells, the clustered cell and C7;
+  * against rev 2 on the pickled cells. There every key and every refusal text is equal, with
+    corrections within 6.3e-16 and `psi_nu2` within 5.7e-15. By the triangle inequality, rev 3
+    is within 1.5e-14 of main on the corrections and 4.0e-14 on `psi_nu2`.
 
 | cell | fit | key | refusal, main / head | correction (main's value) | `psi_nu2` | nu2 | main s | head s |
 | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: |
@@ -637,14 +728,88 @@ Rev 1's `trimmed.out` and `queue3.out` figures are retired.
 The small cells (`compare_stream2.py`, `cs3_small.out`) are the unit test's wiring fit
 (in sample and 2 folds, ATE and ATT), three `cell_fit` cells (two `truncation_active`), and
 fits with 2 and 5 folds (`correction_unstable`) and 2k x 100 with 10 folds (`truncation_active`).
-All of them have equal keys, corrections within 9.4e-14 and `psi_nu2` within 6.9e-14.
+All of them have equal keys, corrections within 9.4e-14 and `psi_nu2` within 6.9e-14, on rev 2
+and on rev 3 (`compare3.out`, directly against main).
+
+Rev 3 adds three cells against main (`compare3.out`). Each has the same key and the same whole
+refusal text on both commits:
+
+* **C7 (R2-M2):** `test_singular`'s separated fit, `LogisticRegression(C=1e12, tol=1e-14)`.
+  Both commits refuse `singular`, at condition number 2.3e+133.
+* **The clustered cell:** 4k x 20, 5 folds, 400 clusters. Both refuse `correction_unstable`,
+  and `psi_nu2` is within 6.7e-14.
+* **Refusal texts:** they are compared whole on every cell, not only the keys (R2-m2).
 
 The largest fold condition κ on the pickled cells is 993 (C4), 2.6e3 (C2), 2.1e3 (C1), 5.9e3 (C3),
-8.8e3 (C5) and 6.4e3 (C6), so every cell is inside the κ <= 1e5 domain (`kappa.py`). Every row
+8.8e3 (C5) and 6.4e3 (C6), so every cell is inside the κ <= 1e4 domain (`kappa.py`). C5 is
+the closest, at 0.88 of the edge. Every row
 was run on the final code. C1, C2 and C4 come from `agq_redo.out`. One key each of C3, C5 and C6
 was re-run on the final code in `finq.out`, and all agree to the digits shown. Main's times are
 single-threaded, but other probes were running at the same time, so they are not judged except
 for "head <= main".
+
+### 2.12 Main's seams, kept (R2-M1, R2-m2)
+
+Rev 2 fused `_stacks` with the engine's pass 1 and formed J_k outside
+`LogisticStack.information`. Review 2 ran the four plug-in modules with rev 2 installed and found
+six mutation controls blind, plus two text and seam failures. Rev 3 keeps every seam that an
+existing test patches. The shipped code keeps these names and signatures in
+`_mechanism_stack.py` and `_second_order.py`. The prototype reaches the same seams by installing
+them (`stream3.install`).
+
+| seam (main's name and signature) | what the head routes through it | mutations and tests that patch it |
+| --- | --- | --- |
+| `LogisticStack.information(self, rows, weights)` | J_k for `_stacks` (the score check and the inverse) and, shared, for the engine. It is streamed in row blocks and is the only code that forms J_k | M2, M7, M9; W6 calls it directly |
+| `_stacks(fits, nuisance, data)`, returning `_FoldStack`s | the term and `_engine` read the returned folds. An edited fold makes the engine form J_k again through `information` | M3 (`train=test`), M10 (zero penalty) |
+| `_engine(result, parameter, arms, folds, *, known=None)`, returning a `PluginStack` | the term and `truncation_refusal` get the engine from it | `elements_and_engine`'s spy (the curve and point tests) |
+| `PluginStack.bias(self)`, returning `SecondOrderBias(point, curve, root)` | `_corrected` takes `engine.bias().point`. The engine class stays `PluginStack`, rewritten in place | `test_a_correction_beyond_the_moment_is_nonpositive` |
+| `truncation_refusal(clipped, columns, bounds, engine)` | called by `plugin_mechanism_term` through the module; the SE comes from the engine's test-row forms | M20 |
+| `_penalty_matrix`, `_reference_form`, `_softmax_reference`, `_design`, `representer_g_derivative`, `ROOT_TOLERANCE`, `Propensity.truncate`, `_conditioning_share_influence` | all looked up through their modules at call time | M4, M5 (both), M6, M8, M11 |
+| `_second_order._training_mask` | the engine's training mask | M18 |
+| refusal texts | main's, verbatim, every clause | `test_treatment_design` and every text assertion |
+
+**Floors** (`floors3.py`, `floors3.out`). Each mutation is the test's own patch, run on main and
+with the head installed, in one process. Each cell gives the smallest deviation over the
+mutation's failing witness set, against its floor, then the largest deviation over its passing
+set, against its tolerance.
+
+| mutation | seam | failing set: floor, main, head | passing set: tolerance, main, head |
+| --- | --- | --- | --- |
+| M1 drop the term | `ov.plugin_mechanism_term` | W1-W3 exact 3.7: 3.731, 3.731; W5 jackknife 0.8: 0.8264, 0.8264 | W9 1e-9: 9.9e-14, 9.9e-14 |
+| M2 unweighted information | `LogisticStack.information` | W1w 0.02: 0.0233, 0.0233; W5 0.009: 0.009111, 0.009111 | W1 1e-9: 1.1e-13, 8.9e-14 |
+| M3 score on the test rows | `_stacks` fold list | cross-fit W5 0.7: 0.786, 0.786 | in sample 1e-6: 2.2e-10, 2.2e-10 |
+| M4 derivative on clipped cells | `Propensity.truncate` | W4 3.2: 3.28, 3.28; W5 clipped 2.4: 2.442, 2.442 | W1 1e-9: 1.1e-13, 8.9e-14 |
+| M6 no share term | `_conditioning_share_influence` | 7.5: 7.503, 7.503 | 1e-9: 6.8e-14, 7.6e-14 |
+| M7 scaled mean information | `LogisticStack.information` | cross-fit W5 0.19: 0.1917, 0.1917 | in sample 1e-6: 2.2e-10, 2.2e-10 |
+| M8 reference column frozen | `representer_g_derivative` | W1 3.7: 3.731, 3.731 | W1 ey1 1e-9: 4.8e-14, 1.8e-14 |
+| M9 information without the penalty | `LogisticStack.information` | W1r 4.8e-3: 0.004843, 0.004843; ridge W5 0.039: 0.03973, 0.03973 | W1 1e-9: 1.1e-13, 8.9e-14 |
+| M10 penalty dropped from the folds | `_stacks` fold list | ridge W5 3.6e-3: 0.003676, 0.003676 | binary 1e-6: 6.1e-10, 6.1e-10 |
+| M20 clipping ignored | `truncation_refusal` | the cell fit with bounds (0.3, 0.7): `truncation_active` unmutated on both; no refusal under the mutation on both, as the test asserts | |
+
+M5 (both tests), M11 and M12 run in the suite as written and pass on the head. `floors3.py` does
+not re-measure them, because their seams (`_penalty_matrix`, `_reference_form` with
+`_softmax_reference`, `_design`, `ov.plugin_mechanism_term`) are reached the same way on both
+commits.
+
+The failing minima are equal on main and the head to four digits. Each mutation acts on the
+mechanism term, which both commits form from the same mutated quantity. Under M2, M7 and M9 the
+head's correction moves too, because the engine shares J_k (D3). No witness reads the
+correction, so no floor changes.
+
+**The whole suite** (`suite3.out`):
+
+* run with `headplug3.py` installed: `test_omitted_variable_plugin_limits.py`,
+  `_second_order.py`, `_refusals.py` and `_design.py`, **504 passed, 0 failed**, in 12 s on 4
+  workers;
+* rev 2 under review 2's `headplug.py`, on the same four modules: 17 failed and 487 passed.
+  Review 2 reported 8 failures in 395 on its own selection. The 17 are:
+  * the five limits mutations M2, M3, M7, M9 and M10;
+  * M20;
+  * the eight curve and point tests, which need `_engine` to return the engine;
+  * `test_singular`, `test_treatment_design` and the `PluginStack.bias` patch test;
+* main with no plugin: 504 passed.
+
+The PR runs the same four modules against the shipped code, with no plugin.
 
 ## 3. Results contract
 
@@ -654,30 +819,54 @@ inverse, a factor and a trace for an eigen sum. **The contract's domain is a che
 (M1): κ, the largest fold condition number of J_k**, the number main's `_stacks` already computes
 for `CONDITION_LIMIT`.
 
-1. **κ <= 1e5: rounding.** Every reported float agrees with main within relative 1e-10 of its
+1. **κ <= 1e4: rounding.** Every reported float agrees with main within relative 1e-10 of its
    own magnitude, `psi_nu2` relative to its largest entry. The reported floats are
    `nu2_correction`, the corrected `nu2`, every entry of `psi_nu2`, the bound ends and limits,
    `rv` and `rva`. Every refusal key and count is equal.
-   * Measured: worst 9.4e-14 on the corrections and 7.1e-14 on `psi_nu2` on the agreement cells (2.11), whose κ is at most
-     8.8e3. In `scaled2`, main's deviation from the head moves with κ: 5.9e-12 at κ ≈ 1e4 (s = 1e2) and
-     6.1e-10 at κ ≈ 1e6 (s = 1e3). So the 1e-10 line falls between them, and κ <= 1e5 leaves
-     about a decade of margin.
+   * Measured: worst 9.4e-14 on the corrections and 7.1e-14 on `psi_nu2` on the agreement
+     cells (2.11), whose κ is at most 8.8e3.
+   * **Why 1e4 (R2-M3).** Main's deviation from the head is c x eps x κ. `scaled3.out` repeats
+     review 2's ladder on rev 3:
+
+     | s | 1e2 | 2e2 | 3e2 | 4e2 | 1e3 |
+     | --- | ---: | ---: | ---: | ---: | ---: |
+     | κ, in sample | 1.01e4 | 4.06e4 | 9.13e4 | 1.62e5 | 1.01e6 |
+     | correction, in sample ATT | 5.9e-12 | 4.8e-11 | **1.3e-10** | 3.5e-10 | 6.1e-10 |
+     | correction, in sample ATE | 1.3e-12 | 5.9e-12 | 7.1e-12 | 1.0e-10 | 2.8e-10 |
+     | correction, 5 folds, worst | 3.7e-13 | 3.0e-12 | 2.8e-12 | 7.3e-12 | 1.2e-11 |
+     | `psi_nu2`, worst | 1.8e-12 | 1.2e-11 | 2.0e-11 | 3.4e-11 | 2.8e-10 |
+     | c = deviation / (eps κ), worst | 2.6 | 5.4 | 6.5 | 9.8 | 2.7 |
+
+     At κ = 9.1e4 the 1e-10 line fails, as review 2 found. At κ <= 1e4 the worst reading is
+     5.9e-12, a margin of 17. With the worst c measured anywhere on the ladder, 9.8, the bound
+     at κ = 1e4 is 2.2e-11. c depends on the design, and this is a two-covariate fit. So the
+     edge is a measured one, not a proof, and the replay witness asserts it on the study's own
+     fits.
    * Discrete decisions are threshold comparisons of these values: `correction_unstable`,
      `corrected_nonpositive`, the margin, `ROOT_TOLERANCE`, `CONDITION_LIMIT`,
      `MISMATCH_TOLERANCE` and the rank. A flip needs the statistic within about 1e-10 relative
      of its threshold. The contract says so, and the replay witness checks the study's fits.
+   * **Eigenvalues from a different LAPACK driver (R2-n1).** The head's κ and count come from
+     `eigvalsh`, and main's from `eigh`. Their last digits can differ. Below 1e8 that cannot
+     move `CONDITION_LIMIT` (1e10) or the rank count (`_RANK_CUTOFF` = 1e-12). Above 1e8 the
+     head uses main's `_pseudo_inverse` itself (2.8). So this source is named, and it is
+     closed by construction.
    * The tests compare to tolerances, never bits.
-2. **1e5 < κ <= 1e10: main's rounding error.** The values differ by main's own error, which
-   grows as about eps x κ (measured at most 9.5e-7; bounded by about 2e-6 at the limit).
-   The head is the accurate side. **Witness:** the production-path invariance test of section 4.
-   This is decision D1, restated at its reachable size.
+2. **1e4 < κ <= 1e10: main's rounding error.** The correction differs by main's own error,
+   c x eps x κ: c measured at most 9.8, and the reading at most 9.5e-7 at κ = 3.7e9. With
+   c = 10, the bound at the limit is about 2e-5. The head is the accurate side.
+   * `psi_nu2` behaves the same up to κ = 1e8.
+   * Above 1e8 the head forms the term from main's own pseudo-inverse (2.8). So `psi_nu2`
+     equals main's within 4e-15 there (`scaled3.out`), and only the correction moves.
+   * **Witness:** the production-path invariance test of section 4. This is decision D1,
+     restated at its reachable size.
 3. **κ > 1e10:** both commits refuse `singular`. No value is reported.
 
 **Registered evidence that reads the plug-in path:**
 
 | evidence | reads | moves? |
 | --- | --- | --- |
-| `tests/canonical/omitted_variable_bound_plugin` (`omitted-variable-bound-plugin-se`; 8 scenarios, n = 1,000, in sample or 5 folds, `make_linear_ate` covariates on the N(0, 1) scale, d <= 4, 10,000 replicates; `LogisticRegression(C=np.inf, max_iter=2000)` on 7 of 8) | the whole path | rounding only: its fits have κ far inside 1e5 (the replay witness records κ per fit and asserts it) |
+| `tests/canonical/omitted_variable_bound_plugin` (`omitted-variable-bound-plugin-se`; 8 scenarios, n = 1,000, in sample or 5 folds, `make_linear_ate` covariates on the N(0, 1) scale, d <= 4, 10,000 replicates; `LogisticRegression(C=np.inf, max_iter=2000)` on 7 of 8) | the whole path | rounding only: its fits have κ inside 1e4. The replay witness records κ per fit and asserts it; a fit above 1e4 fails the witness rather than widening the tolerance |
 | `tests/canonical/asymmetric-refit/omitted-variable-bound-plugin-se/` (`capture.json`; `refits.csv`, 1,920 refit rows of the plug-in limits with a `replay` column) | the limits | no. These are committed records of a capture run, which no fast test refits. A future capture replays at `REPLAY_TOLERANCE` = 1e-9 x max(1, abs(committed)) (`band_rerun.py`), looser than this contract |
 | `tests/diagnostics/x26_crossfit_bias` (atol 1e-9) and `x26_red_cells` (rtol 1e-9) | the corrected nu2, its SE, refusals | no: standing replay witnesses, which must pass unchanged |
 | `omitted_variable_bound`, `ovb_limit_coverage` | `nu2_estimator="auto"` (doubly robust) | not on this path |
@@ -705,7 +894,7 @@ change cannot move it.
    * **Asserts:**
      * equal refusal keys;
      * every value within 1e-10;
-     * each fit's κ at most 1e5.
+     * each fit's κ at most 1e4.
    * **Declared before the run:** the tolerance, the replicates and the κ bound (testing
      strategy: "Declare any numerical replay tolerance before fitting").
 
@@ -736,9 +925,12 @@ rewritten, and no `provenance-revisions.md` row is needed.
 
   A structural test asserts that the oracle's A is exactly zero outside the arrowhead blocks.
 - **W11 and W12 run on the new engine** unchanged.
-- **Hooks.** `_assemble` and `_sandwich` take the block operator, built from the factor.
+- **Engine hooks.** `_assemble` and `_sandwich` take the block operator, built from the factor.
   `_parts` and M13-M17 are rewritten against it; M18 and M19 are unchanged. Their floors are
   re-measured and must stay above `LIMIT_RTOL`.
+- **Path seams (R2-M1).** The seams of 2.12 keep their names and signatures, so M2, M3, M7, M9,
+  M10, M20 and the `PluginStack.bias` patch run unchanged. No mutation test is edited. Their
+  floors are re-measured (`floors3.out`) and asserted unchanged.
 - **Mutation controls** (`mutations2.out`). The table gives the largest relative deviation of the
   point from main's engine per group; "null" is both null families.
 
@@ -774,26 +966,27 @@ rewritten, and no `provenance-revisions.md` row is needed.
       (measured 1.4e-13).
     * The oracle's moves by more than 1e-8 at s = 6e4 (measured 6.2e-8 to 9.5e-7 across the four cells): a deliberate
       control that fails when the eigen route is reinstated.
-    * The test asserts κ for each s, so the cell stays inside 1e5 < κ <= 1e10.
+    * The test asserts κ for each s, so the cell stays inside 1e4 < κ <= 1e10.
+    * At s = 3e4 (κ ≈ 9e8) the fold takes main's route (2.8), so the test also asserts that
+      `psi_nu2` equals the oracle's within 1e-12.
   * **Engine level** (kept from rev 1, relabelled): `cutoff.py`'s stacks at s = 1e7 hold the
     point within 1e-9, while the oracle fails by 0.17. The docstring says production refuses
     these stacks as `singular`.
 - **`_stacks` and the term.**
   * the 14 rank designs (the Gram rank as a mutation fails the five band cases);
   * a spy that L2 skips the rank;
-  * full rank uses `eigvalsh` + Cholesky, and its condition and count equal main's within
-    rounding;
-  * rank-deficient uses one eigh, with main's null vectors;
-  * `FoldDesign.rows` bit for bit;
+  * full rank with κ <= 1e8 uses `eigvalsh` + Cholesky, and its condition and count equal
+    main's within rounding;
+  * κ > 1e8, deficient rank or a failed Cholesky calls main's `_pseudo_inverse` (a spy), with
+    main's null vectors;
+  * `test_singular`'s fit refuses `singular` with main's text, through the whole path (C7);
+  * `FoldDesign[rows]` bit for bit, and `np.asarray(FoldDesign)` equal to `_design`;
   * the gradient bit for bit;
   * the term within 1e-10 inside the domain.
-- **Existing internal tests.**
-  * `test_omitted_variable_plugin_limits.py` W6 calls `fold.stack.design.rows(slice(None))`.
-  * M2, M7, M9 (`LogisticStack.information`): the shared J now carries a mutated information
-    into the engine too. Each mutation's witness (W6 and the limits) still sees it; the test
-    re-measures each floor.
-  * M3, M10, M5 and M11 keep their hooks.
-  * `test_omitted_variable_plugin_refusals.py` patches `PluginStack.bias`: unchanged.
+- **Existing internal tests.** None is edited. The four plug-in modules pass against the
+  prototype (`suite3.out`, 504 of 504). They must pass against the shipped code the same way.
+  The finite-difference helpers that read `fold.stack.design[:, [j]]` get the materialized
+  design through `__array__` (2.6).
 - **Whole-path oracle**, new module `tests/unit/test_plugin_stack_scale.py`. The frozen
   `plugin_mechanism_term` is compared with the head through `sensitivity_elements`, asserting
   equal keys and values within 1e-10. The cases are:
@@ -803,6 +996,7 @@ rewritten, and no `provenance-revisions.md` row is needed.
   * a clustered fit;
   * an **unpenalized rank-deficient fit** (a covariate equal to the sum of two others, so the QR
     branch runs; m2);
+  * `test_singular`'s separated fit: the key and the whole text equal (C7);
   * the scaled cells above.
 
   It imports no study code, so it is not in `tests/tiers.py`'s `ONCE`. It takes about 25 s
@@ -861,8 +1055,9 @@ the key, plus the raw values for the tolerance check.
 | A4 p ladder | 100k x 20, 100, 300 | head | fitted p exponent of time over the three <= 1.5; at p = 300: peak <= 1.25 copies (1,052 MB) and <= 3 GB, VmHWM within 0.1 copy, and time under D4 (below) |
 | A5 clustered | 100k x 100, 2,000 clusters, `id=` | head | time <= 60 s; peak <= 1.25 copies and <= 3 GB |
 | B1 refusal path | 100k x 300 (part 3's cell, rev 1's line) and 100k x 100, `lbfgs` | main and head, interleaved | at 100k x 300, head peak <= 0.25 copy; at 100k x 100, the audit's lines (<= 8 copies, <= 3 GB); on both, head time <= main's, and the refusal key and the digest of the bounds equal |
-| C agreement | see below | main and head, interleaved | refusal keys equal; every value within relative 1e-10 (κ <= 1e5 on every cell, asserted); head time <= main's, or both under 0.5 s (n2) |
-| C-scaled | wiring, W1 x s, s in {3e4, 6e4} | head and main | head correction within 1e-10 of its s = 1 value; κ recorded (1e5 < κ <= 1e10) |
+| C agreement | see below | main and head, interleaved | refusal keys and whole refusal texts equal; every value within relative 1e-10 (κ <= 1e4 on every cell, asserted); head time <= main's, or both under 0.5 s (n2) |
+| C-scaled | wiring, W1 x s, s in {3e4, 6e4} | head and main | head correction within 1e-10 of its s = 1 value; κ recorded (1e4 < κ <= 1e10) |
+| S suite | the four plug-in test modules | head | every test passes, with none edited |
 | D default threads | A1, A2, A4 at 4 threads | head | recorded, not judged: the warm median and its ratio to the one-thread time |
 
 **A4's time line is fixed under each answer to D4:**
@@ -883,27 +1078,32 @@ the key, plus the raw values for the tolerance check.
   keys. All six correct on both commits.
 * C6 (m2): 8k x 20, 10 folds, `C=np.inf`, with a covariate equal to x001 + x002 (QR rank 72 of
   d = 73), ATE, ATT and ATC.
+* C7 (R2-M2): `test_singular`'s separated fit (200 rows, `LogisticRegression(C=1e12,
+  tol=1e-14)`, κ = 2.3e133). The key `singular` and its text equal on both commits.
 
 **Expected from the prototype** (sections 1.2 and 2.10):
 
-* A1: 13.9 s against 60 s; 0.48 copy (136 MB), VmHWM 0.50; corrected (0.0657).
-* A2: 43.3 s against 65.0 s (0.67 of the line); 0.80 copy (228 MB); corrected (0.1990).
-* A3: copies 2.67, 0.97, 0.48 and 0.36; 880 MB at 1M; n exponent 0.95.
-* A4: 2.37 s, 13.9 s and 86.5 s, p exponent 1.31; at p = 300, 0.30 copy (253 MB), VmHWM 0.30. The time is 0.60 x the fit: it passes the D4-yes line (144.5 s) and misses the current line (72.2 s) by a factor of 1.20.
-* A5: 26.7 s against 60 s; 0.57 copy (161 MB).
-* B1: 100k x 300: head 4.48 s and 0.13 copy, main 13.24 s and 3.64 copies. 100k x 100: head 0.81 s and 0.26 copy, main 2.83 s and 3.74 copies. Keys `score_not_zero` and the bounds are equal on both.
-* C: every key equal; worst 9.4e-14 on the corrections and 7.1e-14 on `psi_nu2`
-* D: A1 9.7 s (0.70 of one thread), A2 24.3 s (0.56), A4 40.2 s (0.47).
+* A1: 16.0 s against 60 s; 0.52 copy (148 MB), VmHWM 0.54; corrected (0.0657).
+* A2: 46.2 s against 65.0 s (0.71 of the line); 0.90 copy (257 MB); corrected (0.1990).
+* A3: copies 2.77, 1.19, 0.52 and 0.37; 894 MB at 1M; n exponent 0.99.
+* A4: 2.43 s, 16.0 s and 90.0 s, p exponent 1.32 (local 1.17 and 1.57); at p = 300, 0.44 copy (370 MB), VmHWM 0.44. The time is 0.62 x the fit: it passes the D4-yes line (144.5 s) and misses the current line (72.2 s) by a factor of 1.25.
+* A5: 27.4 s against 60 s; 0.62 copy (176 MB).
+* B1: 100k x 300: head 2.55 s and 0.10 copy, main 13.24 s and 3.64 copies. 100k x 100: head 0.46 s and 0.20 copy, main 2.83 s and 3.74 copies. Keys `score_not_zero` and the bounds are equal on both.
+* C: every key and every refusal text equal; worst 9.4e-14 on the corrections and 7.1e-14 on `psi_nu2`. C7 refuses `singular` on both, with the same text.
+* C-scaled: the head within 1.4e-13 of its s = 1 value (`scaled3.out`).
+* S: the four plug-in modules, 504 passed, none edited (`suite3.out`).
+* D: A1 9.5 s (0.59 of one thread), A2 24.2 s (0.52), A4 44.4 s (0.49).
 
 A miss is reported and fixed before the PR, not re-read under a new rule. A4's time is the
 exception, and D4 decides it.
 
 ## 6. Studies
 
-`omitted-variable-bound-plugin-se` reads the path. Its fits are well inside the κ domain, so the
-movement is rounding only: **study moved: none**. The evidence is the contract tests and the
-declared replay witness of section 3: frozen `plugin_mechanism_term` and `_stacks`, one thread,
-50 replicates per scenario, κ asserted.
+`omitted-variable-bound-plugin-se` reads the path. Its fits are expected to be inside κ <= 1e4.
+It has N(0, 1) covariates, d <= 4 and n = 1,000, so the movement is rounding only: **study
+moved: none**. The evidence is the contract tests and the declared replay witness of section 3:
+frozen `plugin_mechanism_term` and `_stacks`, one thread, 50 replicates per scenario, each fit's
+κ <= 1e4 asserted. A fit above 1e4 fails the witness; it does not widen the tolerance.
 
 * The asymmetric-refit records and the x26 diagnostics are committed or standing witnesses at
   1e-9.
@@ -912,33 +1112,42 @@ declared replay witness of section 3: frozen `plugin_mechanism_term` and `_stack
 
 ## 7. Risks
 
-- **Badly conditioned fits read a different correction (D1).** Between κ = 1e5 and the
-  1e10 limit, a saved result reads a correction that differs by main's rounding error, at most
-  about 1e-6 relative (measured 9.5e-7 at κ ≈ 3.7e9). The head is invariant. The
-  method-evidence page states the domain. No production fit reaches rev 1's 19% regime.
+- **Badly conditioned fits read a different correction (D1).** Between κ = 1e4 and the 1e10
+  limit, a saved result reads a correction that differs by main's rounding error, c x eps x κ:
+  measured 9.5e-7 at κ ≈ 3.7e9, and about 2e-5 at the limit with c = 10. The head is
+  invariant. The method-evidence page states the domain. No production fit reaches rev 1's 19%
+  regime.
+- **A seam broken in the shipped code.** The suite run (S) is the check. Each seam of 2.12 has
+  a mutation test that patches it, and every one of those tests must fail its witness under
+  its mutation.
 - **Threshold decisions at rounding distance** can flip. The contract states it, and the replay
   witness checks the study's fits.
-- **The p = 300 time line (D4).** The call takes 86.5 s at one thread against a 72.2 s line.
-  Its BLAS products and dense work alone take 64.6 s at this machine's measured single-thread
-  rates. The prototype's other 22 s are elementwise block work. Fusing it is estimated to
-  reach about 75 s, which is still over the line (2.10).
-- **Three arms run at 0.67 of their line.** A2's margin rests on the shared J and the
-  joint factor. A regression in either shows in the gate.
+- **The p = 300 time line (D4).** The call takes 90.0 s at one thread against a 72.2 s line.
+  Its BLAS products and dense work alone take about 65.6 s at this machine's measured
+  single-thread rates. The other 24 s are elementwise block work, two design passes of
+  it added by the seams. Fusing it is estimated to reach about 78 s, which is still over the line
+  (2.10).
+- **Three arms run at 0.71 of their line** (18.8 s of margin). A2's margin rests on
+  the shared J and the joint factor. A regression in either shows in the gate.
+- **The seams cost time.** Keeping main's seams costs 15% at A1 and
+  4% at A4 against rev 2 (2.10). The plan pays it: every mutation control keeps
+  its reach.
 - **Two BLAS libraries.** The head must call numpy's BLAS only (2.8). A test spies that
   `scipy.linalg.blas` is not imported by the module, and the D cells show the default-thread
   ratio.
-- **Per-fold (r, r) memory** is one factor per fold: 89 MB at p = 300 with 10 folds, and about
-  1 GB at p = 1,000.
+- **Per-fold (r, r) memory** is J_k and its factor per fold until the engine's dense work
+  releases them: 177 MB at p = 300 with 10 folds, and about 2 GB at p = 1,000.
 - **A huge cluster** sets the block size. **The unit route** (clusters) costs about twice the
   row-local route (A5). **Strata with clusters** are refused (test-only arguments).
 
 ## 8. Open decisions for Eric
 
 - **D1. The exact factor and trace instead of main's eigen route.**
-  * Inside κ <= 1e5 the change is rounding only.
-  * Between 1e5 and the existing 1e10 refusal limit, the correction and `psi_nu2` change by
-    main's own rounding error. That error grows as about eps x κ: measured at most 9.5e-7
-    on the production path, and bounded by about 2e-6.
+  * Inside κ <= 1e4 the change is rounding only.
+  * Between 1e4 and the existing 1e10 refusal limit, the correction changes by main's own
+    rounding error, c x eps x κ. `psi_nu2` does the same up to 1e8 and equals main's above it
+    (2.8). Measured: at most 9.5e-7 on the production path, with c <= 9.8. The bound is about
+    2e-5 at the limit.
   * Above 1e10 both commits refuse.
   * Rev 1's "up to 19%" happens only on stacks that production refuses.
 
@@ -947,31 +1156,42 @@ declared replay witness of section 3: frozen `plugin_mechanism_term` and `_stack
   `(P, P)` sandwich and its eigendecomposition, which is the chokepoint.
 - **D2. The rank check.** Recommended: skip it under L2, and use the row-blocked QR when
   unpenalized: the same rule as `matrix_rank`, 14 of 14 designs, run on C6.
-- **D3. Share J_k between `_stacks` and the engine.** **Recommended: share (changed from rev 1).**
-  It removes one Gram per fold, 1.8 of rev 1's 9.4 n d^2 at K = 2 and 5.4 of 36 at K = 3, and
-  the three-arm cell needs that margin. The engine stops being an independent check on
-  `LogisticStack.information`. That information is tested directly (W6, M2, M7, M9), and the
-  oracle comparison covers the engine.
+- **D3. Share J_k between `_stacks` and the engine.** **Recommended: share, through the
+  information seam (re-argued for R2-m3).**
+  * Rev 3 routes production through `LogisticStack.information`: the only code that forms J_k
+    (2.12). W6, which tests that method against finite differences, therefore tests the J_k
+    that production uses. M2, M7 and M9 reach both the term and the engine. Their witnesses
+    fail with main's floors (`floors3.out`).
+  * The engine reuses J_k only for the unedited fold that `_stacks` built. An edited fold (M3,
+    M10) gets J_k again through the same method.
+  * What sharing gives up is an independent second computation of J_k inside the engine. The
+    frozen oracle supplies that: W10b compares the engine with the oracle, which forms A by
+    `jvp`.
+  * The gain is one syrk per fold: 0.9 of 3.8 n d^2 at K = 2, and 3.6 of 15.2 at K = 3. A2 needs
+    it: at 46.2 s against 65.0 s, it has 18.8 s of margin.
 - **D4. An amendment of the no-refit time line**, a threshold change that only a plan review or
   Eric may make. The exact question:
 
   > The audit's no-refit line is max(60 s, 0.5 x the fit's wall time). For the plug-in nu^2
   > bound at the audit's p = 300 cell (100k x 300, 10 folds, L0 learners, one BLAS thread), the
-  > streamed implementation takes 86.5 s against a 144.5 s fit, so 0.60 x the fit,
+  > streamed implementation takes 90.0 s against a 144.5 s fit, so 0.62 x the fit,
   > and the line is 72.2 s. Its floor is O(F n r^2): per fold, it forms the treatment model's
   > information, the score's meat, and one quadratic form per training row under the fold's
   > inverse information and sandwich. That is the order of one to two Newton steps of the
-  > treatment fit per fold. The cells at p = 100 pass: two arms 13.9 s and three arms
-  > 43.3 s, against 60 s and 65 s. The fitted p exponent is 1.31, under the 1.5 line.
+  > treatment fit per fold. The cells at p = 100 pass: two arms 16.0 s and three arms
+  > 46.2 s, against 60 s and 65 s. Over p = 20, 100 and 300 the fitted exponent is
+  > 1.32, under the 1.5 line. Locally it is 1.17 from 20 to 100 and 1.57 from
+  > 100 to 300. The asymptotic law is r^2, an exponent of 2, and the fit's own exponent from
+  > 100 to 300 is 1.49.
   > Should the time line for this analysis be **max(60 s, 1.0 x the fit's single-threaded wall
   > time)** (yes), or stay at 0.5 x (no, and the p = 300 overage is filed as an open major)?
 
   **Recommended: yes.** The call's cost is a fixed number of Gram-sized products per fold. That
-  is less than the fit's own Newton iterations, and the measured ratio is 0.60. The BLAS
-  products and dense work alone take 64.6 s on one thread, which leaves 7.6 s under the
-  72.2 s line for ten folds of elementwise work over 100k x 1,052. The prototype spends 22 s
-  there. The plan's estimate for a fused kernel is about 75 s. That is an estimate, not a
-  measurement, and the plan does not count on reaching 72.2 s. The row stays open until Eric
-  answers.
+  is less than the fit's own Newton iterations, and the measured ratio is 0.62. The BLAS
+  products and dense work alone take about 65.6 s on one thread, which leaves about 6.6 s under
+  the 72.2 s line for ten folds of elementwise work over 100k x 1,052. The prototype spends
+  24 s there, two design passes of it for main's seams. The plan's estimate for a fused
+  kernel is about 78 s. That is an estimate, not a measurement, and the plan does not count on
+  reaching 72.2 s. The row stays open until Eric answers.
 - **D5. Where the frozen code lives.** Recommended: `tests/unit/_plugin_stack_frozen/`, as part
   3's frozen balance module, with W10 moved onto it.
