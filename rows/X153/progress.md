@@ -2,16 +2,21 @@
 
 ## Current state
 
-- 2026-12-07: auditing (thread "Audit C-TMLE and DR-TMLE (X153)"), pinned cleverly-tmle `952a8ccf`.
-  `promises.md` written. Probes p01 (DR-TMLE equations and curve by hand: pass), p02 (C-TMLE
-  strategies, fit counts, targets: pass), p03 (refusals and argument edges) in `probes/`.
-- Scale: route `probes/scale/x153_route.py`; planned fits in `probes/results/plan_counts.txt`
-  (default greedy: 1.58M fits at n = 100k, p = 100; 13.8M at p = 300). Smoke cells, then R0.
-- Scratch: /tmp/x153
-- Next: refusal findings, C-TMLE correctness spot checks (p04), DR-TMLE edges (p05), save/load
-  and API (p06), R0 cells, coverage.md, findings review.
+- 2026-12-15: audit phase done at cleverly-tmle `5535a74b`; fixing. Findings X153-F1 (blocker,
+  greedy cache memory), F2 (major, default greedy time with no cost statement), F8 (major, the
+  selector path keeps every candidate's arrays, 3.1 GB at R0), F3-F7 (minors); findings review
+  by a fresh subagent confirmed all seven and corrected wording (the R0 pool is 355 encoded
+  columns; fold selectors are freed per fold except under `patience=`). Coverage in
+  `coverage.md`, X140 evidence in `rows/X140/audit-evidence-X153.md`.
+- F1 fix: cleverly-tmle branch `claude/x153-f1-cache` (plan `fixes/F1/plan.md`): cache eviction,
+  one trial at a time, lazy fold scoring; targeted tests pass; R0 rerun
+  (`/tmp/x153/scale/R0-greedy-default-fixed`) running before the PR.
+- Next: F1 PR and merge; F8 plan and review (exact path trim, or X140); F2 (cost statement and
+  docs; ask X138 why `default_core_hours` is None at R0); minors PR (F3-F7; F7 first settles
+  stall vs no solution).
+- Scratch: /tmp/x153, worktree /tmp/wt-x153.
 
-## Candidate findings (not yet filed)
+## Candidate findings (now filed as X153-F3 to F6)
 
 - `candidates=` naming an unknown covariate fails after the outcome fit with the raw
   `ValueError: tuple.index(x): x not in tuple` (`ctmle.py:4507`); `ordering=` validates names.
