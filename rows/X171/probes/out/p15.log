@@ -1,0 +1,16 @@
+global RNG unchanged: True
+warning filters unchanged: True
+rcParams unchanged: True
+open figures: 0
+thread pools unchanged: True
+relabel identical: False max abs diff: 0.001747087901257105
+ate keys ['ate_regimen[always vs never, cause1 @ t=10]'] ['ate_regimen[never vs always, cause1 @ t=10]']
+swap antisymmetric: 4 pairs, max |a + b| = 0.0
+dotted identical: True
+[ERR] no events: cleverly.exceptions.DataError: the event column holds no event
+[ERR] no cause-2 events: cleverly.exceptions.CapabilityError: The declared causes ['cause2'] have no event in the data, so their risks are zero by construction and have no interval. No call in this package answers this request.
+[ERR] never regime has no baseline followers: cleverly.exceptions.DataError: The units following regime 'never' at baseline have no event of cause 'cause1' at or before the first target time 10, so that risk's influence curve is zero and its interval undefined. Choose a later first target time.
+[ERR] 3 treated units, cross-fitted: cleverly.exceptions.DataError: The units following regime 'always' at baseline have no event of cause 'cause1' at or before the first target time 10, so that risk's influence curve is zero and its interval undefined. Choose a later first target time.
+max stop: 30.0 censored at 30: 241
+[OK ] horizon 30 = end of follow-up: 8 estimates; warns=[]
+{'cif_regimen[never, cause1 @ t=30]': (0.3866, 'experimental'), 'cif_regimen[never, cause2 @ t=30]': (0.2269, 'experimental'), 'cif_regimen[always, cause1 @ t=30]': (0.2217, 'experimental'), 'cif_regimen[always, cause2 @ t=30]': (0.1947, 'experimental')}

@@ -1,0 +1,3 @@
+cross_fit=False: frame unchanged = True
+cross_fit=True: frame unchanged = True
+first row at 0.5 (valid stop): cleverly.exceptions.DataError: every unit's first row starts at 0, its baseline visit

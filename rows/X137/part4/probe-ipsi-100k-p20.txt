@@ -1,0 +1,41 @@
+ipsi n 100000 p 20 {}: traced peak 744.5 MB (12.25 designs of 76 n-vectors), snapshot at 739.7 MB
+live 739.7 MB = 925 n-vectors = 12.17 designs
+   300.0 n-vec   3.95 designs  estimators/_nuisance.py:1819
+   165.0 n-vec   2.17 designs  longitudinal/sequential.py:2978
+    75.0 n-vec   0.99 designs  longitudinal/sequential.py:3823
+    75.0 n-vec   0.99 designs  longitudinal/data.py:505
+    30.0 n-vec   0.39 designs  estimators/_nuisance.py:1608
+    27.0 n-vec   0.36 designs  longitudinal/ipsi.py:472
+    20.0 n-vec   0.26 designs  longitudinal/sequential.py:4137
+    15.0 n-vec   0.20 designs  longitudinal/ipsi.py:327
+    15.0 n-vec   0.20 designs  longitudinal/estimator.py:1666
+    15.0 n-vec   0.20 designs  longitudinal/regimen.py:1191
+    13.5 n-vec   0.18 designs  longitudinal/ipsi.py:474
+    13.5 n-vec   0.18 designs  longitudinal/ipsi.py:471
+    13.5 n-vec   0.18 designs  longitudinal/ipsi.py:470
+    13.5 n-vec   0.18 designs  longitudinal/ipsi.py:469
+    13.5 n-vec   0.18 designs  longitudinal/ipsi.py:473
+    13.5 n-vec   0.18 designs  longitudinal/ipsi.py:482
+    10.0 n-vec   0.13 designs  longitudinal/ipsi.py:429
+    10.0 n-vec   0.13 designs  longitudinal/ipsi.py:415
+    10.0 n-vec   0.13 designs  longitudinal/sequential.py:4143
+    10.0 n-vec   0.13 designs  longitudinal/sequential.py:538
+    10.0 n-vec   0.13 designs  longitudinal/regimen.py:647
+    10.0 n-vec   0.13 designs  longitudinal/ipsi.py:150
+    10.0 n-vec   0.13 designs  longitudinal/ipsi.py:451
+     9.0 n-vec   0.12 designs  learners/crossfit.py:482
+     4.5 n-vec   0.06 designs  longitudinal/data.py:4596
+     3.0 n-vec   0.04 designs  longitudinal/sequential.py:3584
+     2.7 n-vec   0.04 designs  longitudinal/ipsi.py:481
+     2.3 n-vec   0.03 designs  longitudinal/data.py:3470
+     2.0 n-vec   0.03 designs  longitudinal/sequential.py:3953
+     2.0 n-vec   0.03 designs  longitudinal/ipsi.py:457
+callers of estimators/_nuisance.py:1819:
+     200.0 n-vec  _nuisance.py:1819 < _nuisance.py:1492 < _nuisance.py:1499 < _nuisance.py:1523 < _nuisance.py:1567
+     100.0 n-vec  _nuisance.py:1819 < _nuisance.py:1493 < _nuisance.py:1499 < _nuisance.py:1523 < _nuisance.py:1567
+       0.0 n-vec  _nuisance.py:1819 < _nuisance.py:1492 < _nuisance.py:1499 < _nuisance.py:1523 < _nuisance.py:1595
+callers of longitudinal/sequential.py:2978:
+     150.0 n-vec  sequential.py:2978 < sequential.py:1938 < sdr.py:514 < sdr.py:505 < _warnings.py:243
+      15.0 n-vec  sequential.py:2978 < sequential.py:1938 < estimator.py:7092 < estimator.py:9487 < _fit_cache.py:102
+callers of longitudinal/sequential.py:3823:
+      75.0 n-vec  sequential.py:3823 < sequential.py:4021 < ipsi.py:394 < ipsi.py:547 < ipsi.py:576

@@ -1,0 +1,14 @@
+{
+ "fit": {
+  "bytes": 65681808,
+  "rows": 88282,
+  "cols": 93,
+  "learner": "L0Classifier"
+ },
+ "predict": {
+  "bytes": 72800000,
+  "rows": 100000,
+  "cols": 91,
+  "learner": "L0Classifier"
+ }
+}

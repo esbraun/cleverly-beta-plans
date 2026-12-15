@@ -1,0 +1,8 @@
+{"n": 10000, "nuisance_models": 0.639, "validate": 0.640, "assess": 0.692, "support": 0.0075}
+{"n": 30000, "nuisance_models": 1.607, "validate": 1.896, "assess": 1.584, "support": 0.0164}
+{"n": 100000, "nuisance_models": 5.216, "validate": 5.338, "assess": 5.560, "support": 0.0623}
+{"n": 300000, "nuisance_models": 15.629, "validate": 15.934, "assess": 15.640, "support": 0.1653}
+nuisance_models local slopes [0.84, 0.98, 1.0]
+validate local slopes [0.99, 0.86, 1.0]
+assess local slopes [0.75, 1.04, 0.94]
+support local slopes [0.71, 1.11, 0.89]

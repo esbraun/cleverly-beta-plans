@@ -398,7 +398,7 @@ change.
 ### 1.5 The X132 note
 
 The shared-null note is a plans-file change, not an implementation-commit change (m10): this
-revision's commit adds it to `rows/X132/scope.md` ("Shared null with X130 Part D"), pending Eric's
+revision's commit adds it to `rows/X132/scope.md` (closed row; at plans ae1962b0f5) ("Shared null with X130 Part D"), pending Eric's
 answers to plan-C Q1 and plan-D Q8. X132 Parts A and C reuse Part D's basis and family for the
 same mechanisms and state their sandwich reference inside it.
 

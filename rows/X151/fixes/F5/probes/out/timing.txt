@@ -1,0 +1,11 @@
+# timing.py at cleverly-tmle cd198b3d (one run each; 4-core box with other probe jobs running)
+TMLE(cross_fit=False)                       0.20 s
+TMLE(cross_fit=False, n_bootstrap=20)       0.51 s
+TMLE(n_bootstrap=20)  (cross-fitted)        3.08 s
+TMLE()  D2 learners, cross-fitted           0.57 s
+TMLE(cross_fit=False, n_bootstrap=100)      2.85 s   att: IC se 0.0766, bootstrap sd 0.11, BootstrapSummary label experimental
+TMLE(n_bootstrap=100) (cross-fitted)       14.95 s   att: IC se 0.0887, bootstrap sd 0.11, experimental
+TMLE(cross_fit=False, n_bootstrap=100), id 2.60 s    att: IC se 0.0558, bootstrap sd 0.073, diagnostic, experimental
+default SuperLearner TMLE(), seed 3       143.7 s   ate/ey1/att supported
+default SuperLearner TMLE(), seed 4       153.1 s   ate/ey1/att supported
+Per bootstrap replicate: in-sample about 0.027 s, cross-fitted about 0.14 s.

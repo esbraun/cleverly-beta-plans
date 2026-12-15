@@ -1,0 +1,89 @@
+start harness base blip-n10k
+blip-n10k: completed wall=12.9s learner=2.0s overhead=11.0s peak=0.75GB fits=450 planned=450
+/tmp/x137p3-ladder/base/blip-n10k
+start traced base blip-n10k
+start harness cand blip-n10k
+blip-n10k: completed wall=7.4s learner=1.6s overhead=5.8s peak=0.56GB fits=450 planned=450
+/tmp/x137p3-ladder/cand/blip-n10k
+start traced cand blip-n10k
+start harness cand blip-n30k
+blip-n30k: completed wall=28.9s learner=3.8s overhead=25.0s peak=0.78GB fits=450 planned=450
+/tmp/x137p3-ladder/cand/blip-n30k
+start traced cand blip-n30k
+start harness base blip-n30k
+blip-n30k: completed wall=53.5s learner=3.7s overhead=49.8s peak=1.26GB fits=450 planned=450
+/tmp/x137p3-ladder/base/blip-n30k
+start traced base blip-n30k
+start harness base blip-n100k
+blip-n100k: completed wall=227.9s learner=11.3s overhead=216.4s peak=3.33GB fits=450 planned=450
+/tmp/x137p3-ladder/base/blip-n100k
+start traced base blip-n100k
+start harness cand blip-n100k
+blip-n100k: completed wall=96.4s learner=10.8s overhead=85.5s peak=1.81GB fits=450 planned=450
+/tmp/x137p3-ladder/cand/blip-n100k
+start traced cand blip-n100k
+start harness cand blip-p20
+blip-p20: completed wall=36.0s learner=9.0s overhead=27.0s peak=1.11GB fits=450 planned=450
+/tmp/x137p3-ladder/cand/blip-p20
+start traced cand blip-p20
+start harness base blip-p20
+blip-p20: completed wall=61.8s learner=9.1s overhead=52.7s peak=1.63GB fits=450 planned=450
+/tmp/x137p3-ladder/base/blip-p20
+start traced base blip-p20
+start harness base blipc-n10k
+blipc-n10k: completed wall=16.0s learner=2.6s overhead=13.3s peak=0.75GB fits=740 planned=840
+/tmp/x137p3-ladder/base/blipc-n10k
+start traced base blipc-n10k
+start harness cand blipc-n10k
+blipc-n10k: completed wall=10.8s learner=2.3s overhead=8.5s peak=0.53GB fits=740 planned=840
+/tmp/x137p3-ladder/cand/blipc-n10k
+start traced cand blipc-n10k
+start harness cand blipc-n30k
+blipc-n30k: completed wall=44.2s learner=5.4s overhead=38.8s peak=0.88GB fits=740 planned=840
+/tmp/x137p3-ladder/cand/blipc-n30k
+start traced cand blipc-n30k
+start harness base blipc-n30k
+blipc-n30k: completed wall=80.3s learner=6.0s overhead=74.3s peak=1.38GB fits=740 planned=840
+/tmp/x137p3-ladder/base/blipc-n30k
+start traced base blipc-n30k
+start harness base blipc-n100k
+blipc-n100k: completed wall=320.0s learner=17.2s overhead=302.8s peak=3.76GB fits=740 planned=840
+/tmp/x137p3-ladder/base/blipc-n100k
+start traced base blipc-n100k
+start harness cand blipc-n100k
+blipc-n100k: completed wall=168.8s learner=16.7s overhead=152.1s peak=2.27GB fits=740 planned=840
+/tmp/x137p3-ladder/cand/blipc-n100k
+start traced cand blipc-n100k
+start harness cand blipc-p20
+blipc-p20: completed wall=70.5s learner=17.1s overhead=53.5s peak=1.44GB fits=740 planned=840
+/tmp/x137p3-ladder/cand/blipc-p20
+start traced cand blipc-p20
+start harness base blipc-p20
+blipc-p20: completed wall=88.9s learner=16.3s overhead=72.6s peak=1.91GB fits=740 planned=840
+/tmp/x137p3-ladder/base/blipc-p20
+start traced base blipc-p20
+start harness base blip-n300k
+blip-n300k: memory_guarded wall=-s learner=-s overhead=-s peak=7.90GB fits=None planned=450
+/tmp/x137p3-ladder/base/blip-n300k
+start harness cand blip-n300k
+blip-n300k: completed wall=321.0s learner=29.2s overhead=291.7s peak=4.69GB fits=450 planned=450
+/tmp/x137p3-ladder/cand/blip-n300k
+start harness cand blip-p300
+blip-p300: completed wall=245.1s learner=11.8s overhead=233.3s peak=3.58GB fits=450 planned=450
+/tmp/x137p3-ladder/cand/blip-p300
+start harness base blip-p300
+blip-p300: completed wall=835.7s learner=11.7s overhead=824.0s peak=7.61GB fits=450 planned=450
+/tmp/x137p3-ladder/base/blip-p300
+start harness base blipc-n300k
+blipc-n300k: memory_guarded wall=-s learner=-s overhead=-s peak=8.07GB fits=None planned=840
+/tmp/x137p3-ladder/base/blipc-n300k
+start harness cand blipc-n300k
+blipc-n300k: completed wall=768.7s learner=65.3s overhead=703.3s peak=6.26GB fits=740 planned=840
+/tmp/x137p3-ladder/cand/blipc-n300k
+start harness cand blipc-p300
+blipc-p300: completed wall=569.2s learner=23.8s overhead=545.4s peak=4.43GB fits=740 planned=840
+/tmp/x137p3-ladder/cand/blipc-p300
+start harness base blipc-p300
+blipc-p300: completed wall=1519.5s learner=23.7s overhead=1495.9s peak=8.43GB fits=740 planned=840
+/tmp/x137p3-ladder/base/blipc-p300
+LANEDONE

@@ -244,9 +244,17 @@ def main(spec_path: str, out_dir: str) -> int:
                 record["estimates"] = _estimates(result)
             if workload.report is not None and result is not None:
                 stage = "report"
+                record["report_start_rss"] = _rss()
                 t0 = markers.mark("report", "start")
                 workload.report(result)
                 record["stages"]["report"] = markers.mark("report", "end") - t0
+                save()
+                if workload.measure is not None:
+                    stage = "measure"
+                    t0 = markers.mark("measure", "start")
+                    record["measured"] = workload.measure(result)
+                    record["stages"]["measure"] = markers.mark("measure", "end") - t0
+                    save()
             if workload.plot is not None and result is not None:
                 stage = "plot"
                 t0 = markers.mark("plot", "start")

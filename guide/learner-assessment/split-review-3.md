@@ -23,7 +23,7 @@ Counts: 0 blocking, 2 major, 4 minor, 2 nits.
 
 ### M1. X132: the balance-table change meets non-TMLE fits that the tables serve today
 
-- **Location.** `rows/X132/scope.md`, "What ships", "Tested balance" ("giving `covariate_balance`
+- **Location.** `rows/X132/scope.md` (closed row; at plans ae1962b0f5), "What ships", "Tested balance" ("giving `covariate_balance`
   and `balance_over_time` an interval"), and "Scope of estimators" ("`structural` and the non-TMLE
   longitudinal methods are refused with `API_REDIRECTION`").
 - **Defect.**

@@ -1,0 +1,104 @@
+r51_regen: committed studies the F5 leverage correction moves (cleverly-tmle a8e33bfe)
+directories with replicates.parquet: 220; of 242 directories
+moved: 75 (69 point-only, 6 mixed); label-only (no g_n): riesz_direct, riesz_point, riesz_weak_overlap
+timed rate source: 44 timed moved directories; core-seconds per (scenario, replicate) unit: p25 1.07, median 3.42, p75 18.13
+
+directory                                      class    units   core-h basis     F1
+few_cluster_point_estimands                    point     3000    919.0 recorded  F1
+few_cluster_adaptive_learners                  point     1200    376.1 recorded  F1
+adaptive_tmle_selective                        point     4800    370.3 recorded  
+adaptive_iptw_pairing                          mixed    24000    153.7 recorded  
+adaptive_tmle_trial                            mixed    47600    109.9 recorded  
+few_cluster_arm_means                          point     3000     63.8 recorded  F1
+replicate_weight_tmle                          point     1000     53.0 recorded  F1
+drtmle_stratified                              point      800     50.6 recorded  
+two_phase_tmle                                 mixed     2400     42.8 recorded  
+refuter_calibration_point                      point     2000     38.4 recorded  
+drtmle_mar_multi_arm                           point      800     26.6 recorded  
+stratified_drtmle_foldwise                     point     4000     16.1 recorded  
+adaptive_iptw                                  point     4400     15.4 recorded  
+drtmle_composite                               mixed     2400     12.4 recorded  
+small_sample_wald                              point     1000     12.4 recorded  
+drtmle_foldwise                                point    18000      7.0 recorded  
+band_t_reference                               point     1000      7.0 recorded  
+drtmle_foldwise_n1500                          point     2000      6.7 recorded  
+tmle_cde                                       point     6400      6.1 estimated 
+tmle_mar_attributable                          point     5600      5.3 estimated 
+ctmle_oat_per_arm_parametric_crossfit          point     1200      5.1 recorded  
+known_mechanism_drtmle                         point     5000      4.8 estimated 
+ctmle_oat_per_arm_parametric                   point      800      4.0 recorded  
+refuter_sampled                                point     1000      3.5 recorded  
+tmle_mar_arm_indexed_cvtmle                    point     3200      3.0 estimated 
+cvtmle_fold                                    point     3200      3.0 estimated 
+drtmle_oat_per_arm_strata_missing              point     3200      3.0 estimated 
+tmle3_cvtmle                                   point     3200      3.0 estimated 
+tmle3                                          point     3200      3.0 estimated 
+few_cluster_floor_stacked                      point     1000      3.0 recorded  F1
+drtmle_one_wrong                               point     4000      2.8 recorded  
+multi_arm_ctmle_selector                       point     2400      2.3 estimated 
+drtmle                                         point     2400      2.3 estimated 
+ctmle_selector                                 point     2400      2.3 estimated 
+ctmle_derivative                               point     2400      2.3 estimated 
+option_patience                                point     1600      2.1 recorded  
+ctmle_oat_per_arm_parametric_extensions        point     3200      1.9 recorded  
+known_mechanism                                point     2000      1.9 estimated 
+option_stopping_point                          point     6400      1.6 recorded  
+few_cluster_fold_variance                      point     1000      1.6 recorded  
+drtmle_oat_per_arm                             point     1600      1.5 estimated 
+zepid_cvtmle                                   point     1600      1.5 estimated 
+ctmle_sequences                                point     1600      1.5 estimated 
+missingness_tilt_inference                     mixed    50400      1.4 recorded  
+fold_evaluated_strata                          point     8000      1.4 recorded  
+clustered_unequal_cvtmle                       point     2400      1.3 recorded  F1
+two_phase_tmle_small                           mixed     2400      1.2 recorded  
+refuter_calibration_band                       point     1000      1.2 recorded  
+learner_assessment_reassignment                point     2000      1.1 recorded  
+adaptive_iptw_repeats                          point     1000      1.0 estimated 
+tmle3_stratified                               point     1000      1.0 estimated 
+inverse_weight_calibration                     point     1000      1.0 estimated 
+default_bands                                  point     1000      1.0 estimated 
+tmle_weighted                                  point      800      0.8 estimated 
+lmtp_clustered_tmle                            point      800      0.8 estimated 
+tmle_learned_weighted                          point      800      0.8 estimated 
+tmle_mar                                       point      800      0.8 estimated 
+ctmle3_oat                                     point      800      0.8 estimated 
+drtmle_mar                                     point      800      0.8 estimated 
+multi_arm_ctmle3_oat                           point      800      0.8 estimated 
+multi_arm_drtmle                               point      800      0.8 estimated 
+multi_arm_tmle3                                point      800      0.8 estimated 
+case_control_known_prevalence                  point     3600      0.7 recorded  F1
+refuter_calibration_longitudinal               point     2000      0.6 recorded  
+known_sample_weights                           point     2000      0.6 recorded  
+band_t_reference_held_out                      point     1000      0.5 recorded  
+repeated_crossfit                              point     1600      0.5 recorded  
+asymmetric_wald                                point     1000      0.5 recorded  
+multi_arm_drtmle_foldwise                      point     1200      0.5 recorded  
+evalue_limit_coverage                          point     3200      0.4 recorded  
+option_outcome_by_arm                          point     2800      0.2 recorded  
+known_score_att                                point     2400      0.2 recorded  
+option_treatment_adjustment                    point     2400      0.2 recorded  
+case_control_known_prevalence_small            point     3600      0.1 recorded  
+learner_assessment_point                       point     1000      0.0 recorded  
+
+recorded: 46 directories, 2320 core-h (of which few_cluster_point_estimands property record 919)
+estimated: 29 directories, 58 core-h (range 18-305)
+TOTAL moved: 2377 core-h (range 2338-2625); point-only 2056, mixed 322
+largest: few_cluster_point_estimands 919, few_cluster_adaptive_learners 376, adaptive_tmle_selective 370, adaptive_iptw_pairing 154, adaptive_tmle_trial 110, few_cluster_arm_means 64
+
+F1 Part 2 rows the F5 correction also moves (each reruns again after F5 if F1 regenerates first):
+  clustered_unequal_cvtmle                           1.3 core-h (runner-brief)
+  few_cluster_floor_stacked                          3.0 core-h (runner-brief)
+  few_cluster_point_estimands                        0.1 core-h (runner-brief)
+  few_cluster_point_estimands (property)           919.0 core-h (runner-brief)
+  replicate_weight_tmle                             53.0 core-h (runner-brief)
+  few_cluster_adaptive_learners                    376.0 core-h (runner-brief)
+  few_cluster_arm_means                             64.0 core-h (runner-brief)
+  case_control_known_prevalence                      0.7 core-h (runner-brief)
+  few-cluster-confirm (no directory)                 1.5 core-h (runner-brief)
+  overlap total 1419 of F1's 1539 core-h
+F1 rows F5 does not move: ltmle_few_cluster, continuous_time_longitudinal, few_cluster_floor_tmle, learned_rule_stacked, few_cluster_arm_means_ltmle, few_cluster_crossfit_ltmle, few_cluster_floor_ltmle
+Sequencing F5's code before F1's fold-in and regenerating once saves about 1419 core-h; F5's own regeneration then costs about 959 core-h beyond the F1 runs.
+
+Overrides: replicate_weight_tmle 53.0 (F1 brief: 23,186 + 24,713 s wall at 4 jobs)
+Conditional: adaptive_tmle_selective (370 core-h) moves only if AdaptiveTMLE exposes g_n (6b.7 item 3, classified at code time); otherwise it is label-only.
+Neutral (no IPW arm on treatment): ey_obs. Not counted (no replicates.parquet; fixtures, witnesses or comparator caches): asymmetric-refit, concrete, ctmle_derivative_witness, ctmle_logistic_plugin, ctmle_sequence_witness, deep_ltmle_crossfit, econml_dynamic_dml, harness_fixture, hte3_ep, lmtp_9996b04, lmtp_crossfit, longitudinal_option_fixtures, medoutcon, medshift, option_fixtures, reassignment_pilot, sequential_baselines, stremr, survtmle, tmle3_survival, txshift, x59_sizing

@@ -2,16 +2,18 @@
 
 ## Current state
 
-- State: Part A1 merged (cleverly-tmle #1022, merge 5c33b94a). Part A2 (user-set threads per
-  fit) in cleverly-tmle PR #1057, implementation review 3 remediated; CI running.
-- Branches: cleverly-tmle `claude/project-thread-8jhxx3-a2` (A2); plans `claude/project-thread-8jhxx3`.
-- Open PRs: cleverly-tmle #1057.
-- Running jobs: none.
-- Open decisions: meaning of `threads_per_fit=None` (Eric's card; #1057 implements the
-  recommended "library sets nothing beyond joblib's per-worker share").
-- Next step: merge #1057 when green; then plan Part B (memory preflight, copies on every fit, and
-  X163-F9: LTMLE at 100k x 100, CatBoost, n_jobs=4 holds 21.8 designs; its outer-fold fan-out
-  closes over the whole LongitudinalData) and Part C (saved size, Eric's call).
+- State: A1 (#1022) and A2 (#1057) merged. Part B1 (fingerprint and construction copies; plan
+  section 11, plan review 5, implementation review 4 remediated) is cleverly-tmle PR #1086. A
+  red-main fix found on the way (`RepeatFit.projection`, mypy and a runtime crash) is #1083.
+- Branches: cleverly-tmle `claude/project-thread-8jhxx3-b1` (B1), `claude/main-mypy-repeat-estimates`
+  (#1083); plans `claude/project-thread-8jhxx3`.
+- Open PRs: cleverly-tmle #1083, #1086 (typecheck red until #1083 merges).
+- Running jobs: none. Scratch: `/tmp/x136b` (probe.py, LTMLE R0 records).
+- Open decisions: meaning of `threads_per_fit=None` (Eric's card; main implements "library sets
+  nothing").
+- Next step: merge #1083 then #1086 on green; then plan B2 (section 11.5 has the LTMLE `n_jobs`
+  first reading; also memory preflight A4, mediation per-fold full predictions, exposure ranking
+  kept data, `to_frame` per tuned-policy fit), then Part C (Eric's call).
 
 ## Log
 
@@ -23,3 +25,4 @@ One dated entry per step, newest last.
 - 2026-12-07: implementation reviews 1 (fix then ready) and 2 (ready); cleverly-tmle PR #1022 opened.
 - 2026-12-07: Eric asked for user-set threads per fit; plan reviews 3 and 4; plan revs 4 and 5; A2 implemented on its branch.
 - 2026-12-07: #1022 merged; implementation review 3 of A2 remediated; A2 rebased on main and opened as #1057; X163-F9 taken into Part B.
+- 2026-12-07: #1057 merged; Part B assessed; B1 plan rev 6, plan review 5, implementation review 4; #1083 (red main) and #1086 (B1) opened.

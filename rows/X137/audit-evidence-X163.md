@@ -1,7 +1,7 @@
 # Audit evidence from X163 (LTMLE end of study) for X137
 
 Row X163 of the 2026-12-06 library audit, scale cells (plan section 4) on the audit harness.
-Route `rows/X163/probes/ltmle_route.py:build`: `CausalStudy(...).estimate(RegimeContrast(always
+Route `rows/X137/X163-scale/ltmle_route.py:build`: `CausalStudy(...).estimate(RegimeContrast(always
 vs never))` through `LongitudinalTreatment`, every setting at its default (10 folds, 5 nodes, 100
 baseline covariates plus 10 time-varying per node, binary outcome, censoring, moderate overlap,
 categoricals as codes). cleverly-tmle `7fec4e78`, 4 cloud cores, `n_jobs=1`, BLAS at one thread.
@@ -38,9 +38,10 @@ No threshold is crossed by the L0 cells.
 
 ## CatBoost (L1) and default cells
 
-Run under `rows/X163/brief-scale-L1.md` at cleverly-tmle `b90d68cc`, 4 cloud cores, BLAS at one
-thread, CatBoost 500 iterations, none loaded. Records in `rows/X163/scale/ladder-A/` and
-`ladder-B/`. Warm medians of 3 repeats, except R2 (its 45-minute cold fit passed the 30-minute
+Run under the X163 runner brief (archived with the row, `archive/INDEX.md`) at cleverly-tmle `b90d68cc`, 4 cloud cores, BLAS at one
+thread, CatBoost 500 iterations, none loaded. Records in `rows/X137/X163-scale/ladder-A/` and
+`ladder-B/` (moved from `rows/X163/` at the row's close; each record keeps the route path it ran
+with). Warm medians of 3 repeats, except R2 (its 45-minute cold fit passed the 30-minute
 warm limit, so one cold fit) and default (stopped at the 5 h budget). Memory is RSS, and PSS over
 the process tree for `n_jobs=4`; GB is 10^9 bytes.
 

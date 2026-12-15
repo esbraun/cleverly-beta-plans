@@ -1,0 +1,15 @@
+{
+ "plans_commit": "3b952a27cfc02810f432c8163da6b4a3e7ccb47d",
+ "plans_dirty": false,
+ "cleverly_commit": "17bbd63c2be637550b2496021972c181e866dbc5",
+ "cleverly_dirty": false,
+ "cleverly_path": "/tmp/x151-d7/wt/src/cleverly/__init__.py",
+ "python": "3.13.14",
+ "numpy": "2.5.5",
+ "pandas": "3.1.2",
+ "scipy": "1.18.1",
+ "sklearn": "1.9.1",
+ "nproc": 4,
+ "seed_name": "x151-f5-d7",
+ "study": "X151-F5 D7"
+}

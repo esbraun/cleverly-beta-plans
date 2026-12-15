@@ -1,4 +1,0 @@
-n=2000 reps=200 wall=240s outcome sd=1.297
-+0.5: truth=0.3193 mean=0.3212 bias=+0.0019 mcse=0.0025 sd=0.0353 mean_se=0.0338 se/sd=0.96 cov=0.960 label=supported ok
-+0.5 cap1.5: truth=0.2531 mean=0.2547 bias=+0.0016 mcse=0.0023 sd=0.0330 mean_se=0.0323 se/sd=0.98 cov=0.960 label=supported ok
-x1.2: truth=0.1447 mean=0.1470 bias=+0.0023 mcse=0.0025 sd=0.0352 mean_se=0.0316 se/sd=0.90 cov=0.945 label=supported ok

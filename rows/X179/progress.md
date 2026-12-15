@@ -2,15 +2,31 @@
 
 ## Current state
 
-- State: audit not started.
-- Branches: none.
-- Open PRs: none.
-- Running jobs: none.
+- State: auditing, resumed 2026-12-15 after the usage pause (thread "Audit nuisance validation
+  tools (X179)").
+- Branches: plans `claude/x179-audit` (rebuilt from main 12-15); cleverly-tmle
+  `claude/project-thread-hl16lg` (minors PR, worktree `/home/user/x179-minors`).
+- Findings (all reviewed): F1 major (default swaps' cost, owner X179, fix table 9u); F4 + F7
+  major (history basis/SVD memory and time, owner X142, 9v); F2, F3, F5, F6 minor (9w; F3's
+  censored PIT half fixed on X131's Part C branch `claude/x131c-on21` 39c185dd, not yet merged;
+  F5 mostly fixed on main by `with_article`).
+- Minors PR (in progress): `flagged` is `True` or `None` on every check (F3 learner half),
+  classifier-route parametric swap takes a penalized logistic treatment classifier (F2), TR
+  sentence on continuous-time survival (F6); new test `tests/unit/test_learner_check_flags.py`.
+- Running jobs: scale runners A and B requested again 12-15 (brief `scale/brief.md`, pinned
+  5535a74b, branches `claude/x179-scale2-a`/`-b`). The 12-07 runners died with no results.
+- Done locally: R0 LTMLE history cell (`scale/local/R0-ltmle-history/record.json`) -> F7.
 - Open decisions: none.
-- Next step: read the plan and write promises.md.
+- Next step: open the minors PR after targeted tests; read the runners' records into
+  coverage.md C6 and F1; write the F1 fix plan (cost statement before the swaps; default
+  flexible alternative) for plan review.
 
 ## Log
 
 One dated entry per step, newest last.
 
 - 2026-12-06: row opened (roster approved by Eric).
+- 2026-12-07: claimed by the X172 thread after X172 closed.
+- 2026-12-07: promises.md (P1-P26); probes p01-p05; findings F1-F3 filed; X131 takes the PIT half of F3.
+- 2026-12-07: F4-F6 filed; findings review (F3 to minor); coverage.md; X142 evidence.
+- 2026-12-15: resumed; F7 filed and reviewed; fix table 9u-9w; minors PR started; runners re-requested.

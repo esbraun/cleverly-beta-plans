@@ -1,0 +1,23 @@
+start harness cand separable-n10k
+separable-n10k: completed LOADED wall=26.3s learner=1.9s overhead=24.2s peak=0.56GB fits=600 planned=600
+/tmp/x137p3-ladder/cand/separable-n10k
+start traced cand separable-n10k
+start harness cand separable-n30k
+separable-n30k: completed LOADED wall=70.0s learner=4.0s overhead=66.5s peak=0.58GB fits=600 planned=600
+/tmp/x137p3-ladder/cand/separable-n30k
+start traced cand separable-n30k
+start harness cand separable-n100k
+separable-n100k: completed wall=260.4s learner=14.6s overhead=245.8s peak=1.29GB fits=600 planned=600
+/tmp/x137p3-ladder/cand/separable-n100k
+start traced cand separable-n100k
+start harness cand separable-p20
+separable-p20: completed wall=208.0s learner=11.8s overhead=195.6s peak=1.18GB fits=600 planned=600
+/tmp/x137p3-ladder/cand/separable-p20
+start traced cand separable-p20
+start harness cand separable-n300k
+separable-n300k: completed wall=702.5s learner=34.9s overhead=667.6s peak=3.09GB fits=600 planned=600
+/tmp/x137p3-ladder/cand/separable-n300k
+start harness cand separable-p300
+separable-p300: completed wall=316.7s learner=13.7s overhead=303.0s peak=1.61GB fits=600 planned=600
+/tmp/x137p3-ladder/cand/separable-p300
+LANEDONE

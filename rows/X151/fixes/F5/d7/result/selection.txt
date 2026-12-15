@@ -1,0 +1,42 @@
+key 3b952a27cf_17bbd63c2b: 49600 ATT/ATC rows, 0 errored, 0 without an interval; error flag share 0.0000 (at most 0.005)
+F_att 20: fail; supported share 0.848; rule 1' 1 of 19 rejected (min p 0.00019254311235301618); rule 2' rejected [['[F,2F)']] cp_fail False
+    pooled [4F,inf): 2326/2453 = 0.9482 CP99 lo 0.9356 p 0.77
+    pooled [2F,4F): 20855/22079 = 0.9446 CP99 lo 0.9405 p 0.392
+    pooled [F,2F): 8469/9040 = 0.9368 CP99 lo 0.9300 p 0.000459
+    rule 1' rejects ('mix6_noid', 'att', '[F,2F)', 0.00019254311235301618)
+F_att 24: pass; supported share 0.827; rule 1' 0 of 27 rejected (min p 0.0005895136111332758); rule 2' rejected [] cp_fail False
+    pooled [2F,4F)+[4F,inf): 17158/18159 = 0.9449 CP99 lo 0.9404 p 0.475
+    pooled [F,2F): 13726/14580 = 0.9414 CP99 lo 0.9362 p 0.0313
+F_att 28: pass; supported share 0.801; rule 1' 0 of 22 rejected (min p 0.33682266448235726); rule 2' rejected [] cp_fail False
+    pooled [2F,4F)+[4F,inf): 11428/12057 = 0.9478 CP99 lo 0.9424 p 0.918
+    pooled [F,2F): 18531/19682 = 0.9415 CP99 lo 0.9371 p 0.0174
+F_att 32: pass; supported share 0.740; rule 1' 0 of 25 rejected (min p 0.059451660318037156); rule 2' rejected [] cp_fail False
+    pooled [2F,4F)+[4F,inf): 7163/7552 = 0.9485 CP99 lo 0.9416 p 0.913
+    pooled [F,2F): 20529/21767 = 0.9431 CP99 lo 0.9390 p 0.116
+F_att 40: pass; supported share 0.619; rule 1' 0 of 21 rejected (min p 0.2996361146094699); rule 2' rejected [] cp_fail False
+    pooled [2F,4F)+[4F,inf): 2326/2453 = 0.9482 CP99 lo 0.9356 p 0.77
+    pooled [F,2F): 20855/22079 = 0.9446 CP99 lo 0.9405 p 0.392
+control raw at 24: fail (must be fail)
+rule 4' at F_att 24: 11 of 66 filed
+    SATT0.015_3 att whole: 2241/2400 = 0.9337 p 0.000272
+    SATT0.015_3 att [F,2F): 1056/1143 = 0.9239 p 9.42e-05
+    SATT0.01_3 att whole: 3686/4000 = 0.9215 p 1.07e-14
+    SATT0.01_3 att [F,2F): 1656/1821 = 0.9094 p 4.45e-13
+    SATT0.01_3 att [2F,4F): 2030/2179 = 0.9316 p 0.000105
+    SATT0.02_4 att whole: 5598/5991 = 0.9344 p 6.5e-08
+    SATT0.02_4 att [F,2F): 5354/5724 = 0.9354 p 6.08e-07
+    SATT0.02_4 att [F,4F/3): 2322/2496 = 0.9303 p 1.08e-05
+    mix6_noid att whole: 233/265 = 0.8792 p 4.47e-06
+    mix6_noid att [F,2F): 233/265 = 0.8792 p 4.47e-06
+    mix6_noid att [F,4F/3): 207/234 = 0.8846 p 5.29e-05
+  reported IS_S0.03_3 att whole: 1858/1966 = 0.9451 CP99 lo 0.9305
+  reported IS_S0.03_3 att [F,2F): 146/155 = 0.9419 CP99 lo 0.8755
+  reported IS_S0.03_3 att [2F,4F): 1712/1811 = 0.9453 CP99 lo 0.9301
+  reported SATT0.01_3 att whole: 3686/4000 = 0.9215 CP99 lo 0.9099
+  reported SATT0.01_3 att [F,2F): 1656/1821 = 0.9094 CP99 lo 0.8907
+  reported SATT0.01_3 att [2F,4F): 2030/2179 = 0.9316 CP99 lo 0.9165
+  reported iid_equal100 att whole: 1906/1979 = 0.9631 CP99 lo 0.9508
+  reported iid_equal100 att [F,2F): 42/43 = 0.9767 CP99 lo 0.8396
+  reported iid_equal100 att [2F,4F): 134/139 = 0.9640 CP99 lo 0.9015
+  reported iid_equal100 att [4F,inf): 1730/1797 = 0.9627 CP99 lo 0.9496
+SELECTED F_att = 24

@@ -1,0 +1,27 @@
+line,stated,got,status,message
+167,invalid_declaration,other:TypeError,check,TMLEResult.validate() got an unexpected keyword argument 'tests'
+205,invalid_declaration,invalid_declaration,pass,diagnostic 'corrections' is not_applicable: the fitted method does not use the correction system
+209,implementation_gap,no refusal,check,NoneType
+281,implementation_gap,implementation_gap,pass,"AdaptiveIPTW targets the propensity once on all rows, as drtmle does. targeting_scheme='fold' replaces that pooled update with one update per fold, and no reviewed result covers it. X61 in docs/roadmap.md tracks this. Us"
+282,implementation_gap,implementation_gap,pass,"AdaptiveIPTW reports the pooled estimate. cv_evaluation=True evaluates each fold on its own, and no reviewed result covers that for the targeted propensity. X61 in docs/roadmap.md tracks this. Use cv_evaluation=False."
+283,inference_gap,inference_gap,pass,"AdaptiveIPTW reports a Wald interval from its influence curve only when the treatment mechanism is known. No registered study measures a bootstrap of the targeted propensity, so n_bootstrap= is refused. X55 in docs/roadm"
+279,api_redirection,api_redirection,pass,"method 'adaptive_iptw' cannot estimate ATT: AdaptiveIPTW reports arm means, the means of known regimes, the natural-course mean, and the targets built from them. For att, use TMLE, which estimates it. Use TMLE, which est"
+299,api_redirection,api_redirection,pass,"sensitivity 'omitted_confounding' is unavailable: the omitted-variable bound needs the outcome regression's residual, and AdaptiveIPTW fits no outcome regression. Use TMLE, which estimates it."
+300,api_redirection,api_redirection,pass,"sensitivity 'missingness' is unavailable: missingness() and tipping_gamma() refit or tilt the outcome regression, and AdaptiveIPTW fits no outcome regression. Use TMLE, which estimates it."
+517,invalid_declaration,invalid_declaration,pass,repeats must be at least 1; got 0
+522,invalid_declaration,invalid_declaration,pass,"repeats combines independent cross-fitting splits, and enabled=False makes no split to draw or repeat. Enable cross-fitting or set repeats=1. For LearnedRuleValue, CrossFitting(enabled=False) fits the value of the full-s"
+523,invalid_declaration,invalid_declaration,pass,"enabled=True with n_folds=1 leaves one fold, so every nuisance is fitted on the rows it predicts while the fit reports the cross-fitted estimator's name and variance rule. Set n_folds to at least 2, or fit in sample with"
+524,implementation_gap,implementation_gap,pass,stratify_folds='treatment' requests stratification of the outer folds on the treatment. A split drawn from those strata would make the partition a function of the data the fit then conditions on. No shipped result covers
+521,invalid_declaration,invalid_declaration,pass,split_plan must be a SplitPlan
+518,invalid_declaration,invalid_declaration,pass,split_plan must be a SplitPlan
+172,invalid_declaration,invalid_declaration,pass,"type='JK2' is the paired-PSU jackknife of some agency files, and its constants differ by agency. Declare type='JKn' with rscales= from the agency's documentation, or type='other' with scale= and rscales=."
+175,invalid_declaration,invalid_declaration,pass,"The degrees of freedom of a JKn design are the PSUs minus the strata, and adjusted replicate weights do not reveal the strata. Pass strata= with the design strata (a constant column for an unstratified design), or declar"
+176,invalid_declaration,invalid_declaration,pass,"n_bootstrap resamples rows or clusters independently, which ignores the strata the replicate weights encode, and the fit would report two variances for one interval. Use the replicate variance alone (n_bootstrap=0)."
+822,invalid_declaration,invalid_declaration,pass,"tilt='factual' reproduces the concrete 1.0.5 update, which tilts only each unit's received arm. That update loses the double robustness of the walk: the factual-tilt controls of the continuous-survival-causes study stay "
+813,invalid_declaration,invalid_declaration,pass,"max_memory_bytes= is the budget of the memory guard of the LTMLE, SDR and IPSI fits and of the continuous-time TMLE. A point-treatment fit runs no memory guard, so the setting would change nothing. The max_memory_bytes= "
+817,inference_gap,inference_gap,pass,cluster_variance='jackknife' refits every nuisance with one cluster left out and redoes the targeting. Its variance agrees with the influence-curve variance to first order when each nuisance is a finite-dimensional model
+837,implementation_gap,other:AttributeError,check,'TMLEMethod' object has no attribute '_refuse_fold_policy'
+1205,invalid_declaration,invalid_declaration,pass,"frequency (count) weights are not supported. They mean the sample contains sum(weights) independent units rather than 10 rows, so the variance would have to divide by that total and every fold, cluster sum and bootstrap "
+1207,invalid_declaration,invalid_declaration,pass,"estimand(s) ['ey1'] are defined for a binary treatment only, but this fit has 5 arms. They name one of exactly two arms, or their intervention does, as an incremental tilt of the odds of treatment does, so with more arms"
+148,implementation_gap,implementation_gap,pass,stratify_folds='blocked_temporal' requests stratification of the outer folds on the treatment. A split drawn from those strata would make the partition a function of the data the fit then conditions on. No shipped result
+1191,invalid_declaration,no refusal,check,NoneType

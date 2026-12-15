@@ -1,0 +1,4 @@
+ate 2000 r 0.906 boot sd*sqrt(n) 0.679 IF 0.666 kurt 3.03 cv(se) 0.111 corr(se,|z|) -0.10
+att 2000 r 0.739 boot sd*sqrt(n) 0.564 IF 0.557 kurt 2.93 cv(se) 0.188 corr(se,|z|) -0.19
+ey0 2000 r 0.957 boot sd*sqrt(n) 0.679 IF 0.673 kurt 2.97 cv(se) 0.052 corr(se,|z|) -0.00
+ey1 2000 r 0.908 boot sd*sqrt(n) 0.679 IF 0.669 kurt 3.04 cv(se) 0.113 corr(se,|z|) -0.11

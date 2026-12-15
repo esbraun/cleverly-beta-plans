@@ -4,8 +4,8 @@ X150 measured the point TMLE engine through the study API with the X145 harness 
 `7fec4e78`, 4 cloud cores, 16 GB, with no other load on the machine. Data: the harness point law
 (100 covariates expand to 355 design columns; a 100k x 100 design is 285 MB, 100k x 300 is
 842 MB). Figures are warm medians of 3 fits. L0 is the cheap learner, L1 CatBoost (500
-iterations, depth 6). Route and specs: `rows/X150/probes/scale/`; the full table is in
-[coverage.md C6](../X150/coverage.md#c6-scale).
+iterations, depth 6). Route and specs: `rows/X136/X150-scale/`, moved there when X150 closed;
+the full table is in [coverage.md C6](X150-scale/coverage.md#c6-scale).
 
 ## Chokepoints in scope
 

@@ -1,0 +1,185 @@
+EXPLORATORY (row thread, after SELECTED: none): SE inflation se*sqrt(1+c/count), c fitted on alternate half of cells (pooled coverage of count<150 replicates = 0.95), read on the other half. count = Kish or variance-share (vs) of the bounding arm(s). D3 phase A C=1 cells, bootstrap rows excluded. Script /tmp/f5_c.py (copied below). Not a selection.
+
+== kish A->B c=24.0
+                             n    raw    adj
+kish                                        
+(20.0, 25.0]               2.0  1.000  1.000
+(25.0, 30.0]              60.0  0.817  0.900
+(30.0, 40.0]            3520.0  0.748  0.842
+(40.0, 60.0]           16102.0  0.901  0.949
+(60.0, 100.0]          36987.0  0.925  0.955
+(100.0, 200.0]         32452.0  0.934  0.954
+(200.0, 1000000000.0]  72877.0  0.946  0.950
+worst adj cells:
+                      raw    adj      w
+cell           est                     
+L0.01_noid     ey1  0.734  0.826  1.269
+               ate  0.744  0.843  1.269
+S0.01_4        ate  0.888  0.920  1.109
+               ey1  0.886  0.920  1.109
+W              ey1  0.896  0.924  1.125
+               ate  0.902  0.928  1.125
+               ey0  0.922  0.928  1.018
+ATT30_0.8_noid ey0  0.936  0.940  1.013
+most inflated (over 0.965):
+                       raw    adj      w
+cell            est                     
+ATT30_0.6_noid  att  0.960  0.969  1.042
+ATT30_0.7_noid  att  0.952  0.964  1.057
+ATT30_0.85_noid att  0.950  0.972  1.117
+ATT30_0.8_noid  att  0.948  0.965  1.087
+L0.01_noid      att  0.942  0.972  1.177
+L0.02_noid      att  0.942  0.970  1.173
+L0.03_noid      att  0.940  0.966  1.167
+L0.04_noid      att  0.937  0.967  1.158
+L0.05_noid      att  0.941  0.970  1.152
+L0.12_noid      ey1  0.956  0.963  1.037
+L0.1_noid       att  0.940  0.966  1.122
+mix6_id         ate  0.919  0.970  1.266
+== kish B->A c=25.5
+                             n    raw    adj
+kish                                        
+(10.0, 15.0]              11.0  0.818  0.909
+(15.0, 20.0]              90.0  0.756  0.900
+(20.0, 25.0]             319.0  0.762  0.871
+(25.0, 30.0]             653.0  0.827  0.920
+(30.0, 40.0]            6113.0  0.806  0.888
+(40.0, 60.0]           19875.0  0.907  0.957
+(60.0, 100.0]          25826.0  0.928  0.960
+(100.0, 200.0]         21687.0  0.943  0.960
+(200.0, 1000000000.0]  79426.0  0.943  0.948
+worst adj cells:
+                 raw    adj      w
+cell      est                     
+L0.01_id  ey1  0.735  0.826  1.284
+          ate  0.758  0.846  1.284
+mix6_noid att  0.840  0.924  1.364
+L0.1_id   ey0  0.928  0.932  1.024
+W0.16     ey0  0.930  0.935  1.021
+L0.04_id  ey0  0.929  0.936  1.024
+L0.02_id  ey0  0.930  0.936  1.024
+L0.01_id  ey0  0.932  0.938  1.024
+most inflated (over 0.965):
+                      raw    adj      w
+cell           est                     
+ATT15_0.8_noid ate  0.912  0.970  1.251
+               att  0.935  0.970  1.149
+               ey1  0.915  0.968  1.251
+L0.03_id       ate  0.930  0.964  1.145
+L0.05_id       ey1  0.942  0.962  1.091
+L0.07_id       ate  0.954  0.968  1.066
+S0.01_2        ate  0.932  0.972  1.234
+               ey1  0.934  0.970  1.234
+S0.02_2        ate  0.942  0.976  1.135
+               ey1  0.944  0.974  1.135
+S0.04_4        att  0.964  0.970  1.037
+SATT0.02_2     ate  0.953  0.974  1.135
+               att  0.950  0.971  1.130
+               ey0  0.956  0.971  1.135
+mix6_noid      ate  0.916  0.968  1.280
+               ey1  0.910  0.969  1.280
+== vs A->B c=8.5
+                             n    raw    adj
+vs                                          
+(0.0, 10.0]              625.0  0.653  0.758
+(10.0, 15.0]            2542.0  0.743  0.851
+(15.0, 20.0]            7064.0  0.882  0.934
+(20.0, 25.0]           15024.0  0.912  0.950
+(25.0, 30.0]           14058.0  0.921  0.950
+(30.0, 40.0]           15724.0  0.926  0.951
+(40.0, 60.0]           27301.0  0.935  0.954
+(60.0, 100.0]          29322.0  0.944  0.955
+(100.0, 200.0]         17697.0  0.947  0.954
+(200.0, 1000000000.0]  32643.0  0.949  0.951
+worst adj cells:
+                       raw    adj      w
+cell            est                     
+L0.01_noid      ey1  0.734  0.832  1.288
+                ate  0.744  0.850  1.288
+W               ey1  0.896  0.930  1.144
+SATT0.01_3      att  0.912  0.932  1.093
+W               ate  0.902  0.932  1.146
+S0.01_4         ey1  0.886  0.934  1.182
+                ate  0.888  0.934  1.182
+ATT30_0.85_noid ate  0.906  0.938  1.165
+most inflated (over 0.965):
+                      raw    adj      w
+cell           est                     
+ATT30_0.6_noid att  0.960  0.962  1.021
+S0.01_4        att  0.948  0.968  1.127
+S0.02_3        ey1  0.941  0.964  1.136
+S0.03_3        ate  0.934  0.966  1.127
+SATT0.02_3     ate  0.947  0.967  1.136
+               ey0  0.944  0.966  1.136
+== vs B->A c=9.0
+                             n    raw    adj
+vs                                          
+(0.0, 10.0]             2636.0  0.800  0.908
+(10.0, 15.0]            5513.0  0.846  0.917
+(15.0, 20.0]            6684.0  0.902  0.953
+(20.0, 25.0]           10578.0  0.904  0.948
+(25.0, 30.0]           12799.0  0.916  0.950
+(30.0, 40.0]           20183.0  0.934  0.961
+(40.0, 60.0]           21058.0  0.942  0.960
+(60.0, 100.0]          28341.0  0.938  0.952
+(100.0, 200.0]         15383.0  0.944  0.952
+(200.0, 1000000000.0]  30825.0  0.949  0.951
+worst adj cells:
+                     raw    adj      w
+cell          est                     
+L0.01_id      ey1  0.735  0.832  1.304
+              ate  0.758  0.855  1.304
+ATT30_0.7_id  ey1  0.900  0.937  1.169
+ATT30_0.8_id  ey1  0.890  0.937  1.171
+ATT30_0.85_id ey1  0.894  0.938  1.175
+L0.1_id       ey0  0.928  0.941  1.052
+ATT30_0.7_id  ate  0.900  0.942  1.169
+ATT30_0.85_id ate  0.904  0.943  1.175
+most inflated (over 0.965):
+                  raw    adj      w
+cell       est                     
+L0.07_id   ate  0.954  0.969  1.057
+S0.01_2    ate  0.932  0.964  1.132
+S0.02_2    ate  0.942  0.970  1.109
+           ey1  0.944  0.969  1.109
+S0.02_4    ate  0.930  0.966  1.212
+           att  0.954  0.974  1.170
+S0.04_4    ate  0.934  0.975  1.232
+           att  0.964  0.982  1.233
+           ey1  0.932  0.966  1.223
+SATT0.02_2 ate  0.953  0.972  1.109
+           ey0  0.956  0.969  1.109
+SATT0.03_3 ate  0.950  0.967  1.133
+           ey0  0.948  0.970  1.133
+
+---- script
+import pandas as pd, numpy as np
+df=pd.read_pickle('/tmp/f5_units.pkl')
+df=df[df.boot_se.isna() & df.err.isna()].copy()
+def cnt(r,p):
+    e=r.est
+    if e in('ey1','ey[1.0]'): return r[p+'_a1']
+    if e in('ey0','ey[0.0]'): return r[p+'_a0']
+    if e=='ey[2.0]': return r[p+'_a2']
+    if e=='att': return r[p+'_att']
+    if e in('ate','ate[1.0 vs 0.0]'): return min(r[p+'_a0'],r[p+'_a1'])
+    if e=='ate[2.0 vs 0.0]': return min(r[p+'_a0'],r[p+'_a2'])
+for p in ('kish','vs'):
+    df[p]=[cnt(r,p) for r in df.itertuples(index=False) for _ in [0]] if False else df.apply(lambda r: cnt(r,p),axis=1)
+z=1.959964
+df['err2']=(df.psi-df.truth)**2
+cells=sorted(df.cell.unique()); A=set(cells[0::2]); B=set(cells[1::2])
+def cov(d,c,p): s=d.se*np.sqrt(1+c/d[p]); return (np.abs(d.psi-d.truth)<=z*s).mean()
+def fitc(d,p):
+    # pick c so that pooled coverage of replicates with count<150 hits 0.95
+    dd=d[d[p]<150]; grid=np.linspace(0,200,401)
+    cs=[cov(dd,c,p) for c in grid]; return grid[int(np.argmin(np.abs(np.array(cs)-0.95)))]
+for p in ('kish','vs'):
+    for tr,te,nm in ((A,B,'A->B'),(B,A,'B->A')):
+        c=fitc(df[df.cell.isin(tr)],p); d=df[df.cell.isin(te)]
+        pc=d.groupby(['cell','est']).apply(lambda g: pd.Series({'raw':cov(g,0,p),'adj':cov(g,c,p),'w':np.mean(np.sqrt(1+c/g[p]))}))
+        bins=pd.cut(d[p],[0,10,15,20,25,30,40,60,100,200,1e9])
+        pb=d.groupby(bins,observed=True).apply(lambda g: pd.Series({'n':len(g),'raw':cov(g,0,p),'adj':cov(g,c,p)}))
+        print(f'== {p} {nm} c={c:.1f}'); print(pb.round(3).to_string())
+        print('worst adj cells:'); print(pc.sort_values('adj').head(8).round(3).to_string())
+        print('most inflated (over 0.965):'); print(pc[pc.adj>0.962].round(3).to_string())

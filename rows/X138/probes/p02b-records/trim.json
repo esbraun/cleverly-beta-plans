@@ -1,0 +1,18 @@
+{
+ "elapsed_core_h": 5.068,
+ "projected_h": {
+  "0": 10.83,
+  "1": 10.23,
+  "2": 10.19,
+  "3": 10.19
+ },
+ "trim_level": 0,
+ "ratios": {
+  "classification/hist_gradient_boosting": 3.658,
+  "classification/random_forest": 1.63,
+  "classification/lasso": 3.614,
+  "regression/hist_gradient_boosting": 3.353,
+  "regression/random_forest": 1.698,
+  "regression/lasso": 1.664
+ }
+}

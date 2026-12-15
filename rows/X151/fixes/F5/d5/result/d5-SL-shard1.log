@@ -1,0 +1,23 @@
+03:18:24 phase SL shard 1/3: 21 units, jobs 4, key 9daf50e223_a8e33bfe54, {'plans_commit': '9daf50e2236e299102083cba9758112bd57aad85', 'plans_dirty': False, 'cleverly_commit': 'a8e33bfe54560aaab0459c1cd89ac5bfeda4e109', 'cleverly_dirty': False, 'cleverly_path': '/tmp/x151-d5/wt/src/cleverly/__init__.py', 'python': '3.13.14', 'numpy': '2.5.5', 'pandas': '3.1.2', 'scipy': '1.18.1', 'sklearn': '1.9.1', 'nproc': 4, 'seed_name': 'x151-f5-d5', 'study': 'X151-F5 D5'}
+03:35:27 1/21 SL_S0.01_4 0-10 cpu/rep 101.835s errors 0
+03:35:29 2/21 SL_S0.01_4 90-100 cpu/rep 102.123s errors 0
+03:35:33 3/21 SL_S0.01_4 30-40 cpu/rep 102.521s errors 0
+03:35:37 4/21 SL_S0.01_4 60-70 cpu/rep 102.968s errors 0
+03:52:30 5/21 SL_S0.01_4 120-130 cpu/rep 101.861s errors 0
+03:52:31 6/21 SL_S0.01_4 150-160 cpu/rep 101.742s errors 0
+03:52:37 7/21 SL_S0.01_4 180-190 cpu/rep 101.948s errors 0
+03:52:37 8/21 SL_S0.01_4 210-220 cpu/rep 101.529s errors 0
+04:09:17 9/21 SL_S0.01_4 240-250 cpu/rep 100.347s errors 0
+04:09:21 10/21 SL_S0.01_4 270-280 cpu/rep 100.705s errors 0
+04:09:27 11/21 SL_S0.01_4 330-340 cpu/rep 100.817s errors 0
+04:09:30 12/21 SL_S0.01_4 300-310 cpu/rep 100.925s errors 0
+04:26:22 13/21 SL_S0.01_4 360-370 cpu/rep 102.040s errors 0
+04:26:22 14/21 SL_S0.01_4 390-400 cpu/rep 101.809s errors 0
+04:26:29 15/21 SL_S0.01_4 420-430 cpu/rep 101.605s errors 0
+04:26:34 16/21 SL_S0.01_4 450-460 cpu/rep 101.823s errors 0
+04:43:16 17/21 SL_S0.01_4 480-490 cpu/rep 101.004s errors 0
+04:43:20 18/21 SL_S0.01_4 510-520 cpu/rep 101.346s errors 0
+04:43:25 19/21 SL_S0.01_4 540-550 cpu/rep 101.198s errors 0
+04:43:32 20/21 SL_S0.01_4 570-580 cpu/rep 101.519s errors 0
+04:59:24 21/21 SLpre_L0.015_noid 0-10 cpu/rep 96.551s errors 0
+04:59:24 phase SL shard 1/3 finished

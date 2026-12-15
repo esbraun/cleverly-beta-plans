@@ -28,7 +28,7 @@ result.
   `3cc5126e05c0b6718ae2457457f3e7e6d5a31bf6` for stage 1 (the frozen limits head `1600256`
   merged in, and the second to fourth design reviews' fixes on top). Stage 2 uses the commit the X11 thread
   names when it hands back after the pilot.
-- Venv: `uv venv --python 3.13 && uv pip install -e ".[dev,docs]"`; use `.venv/bin/python`.
+- Venv: `uv venv --python 3.13 && uv pip install -e ".[dev,docs]" "scikit-learn<1.10"`; use `.venv/bin/python`.
 - Jobs: `J=$(nproc --all)`.
 - Every command runs with
   `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1`.

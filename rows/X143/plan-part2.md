@@ -38,7 +38,7 @@ All layer matrices stayed alive until the bands finished: about 3.0 GB at 100k.
 ### Where the time went at `09de6309` (100k, default threads, cProfile)
 
 A profile from before the last speed commits, kept for where the time sits; the timing that
-decides is section 4's gate, on which the head takes 23.5 to 25 s on this machine.
+decides is section 4's gate, on which the head's medians are 21.6 s (`covariate_balance`) and 22.3 s (the plot) on this machine.
 `covariate_balance` took 21.3 s without the profiler in that run. Under cProfile (22.2 s):
 
 | part | s |

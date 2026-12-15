@@ -1,0 +1,8 @@
+mix6 ate R 1000 SE ratio 0.900 coverage 0.905
+mix6 ey1 R 1000 SE ratio 0.909 coverage 0.905
+mix6 ey0 R 1000 SE ratio 0.926 coverage 0.926
+mix6 att R 1000 SE ratio 0.735 coverage 0.820
+mix30 ate R 1000 SE ratio 0.907 coverage 0.910
+mix30 ey1 R 1000 SE ratio 0.903 coverage 0.904
+mix30 ey0 R 1000 SE ratio 0.956 coverage 0.929
+mix30 att R 1000 SE ratio 0.951 coverage 0.929

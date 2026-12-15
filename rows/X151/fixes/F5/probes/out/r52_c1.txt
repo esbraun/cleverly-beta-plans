@@ -1,0 +1,180 @@
+Rev 5.2 (C1 of the confirmation of rev 5.1): what the clustered sparse-arm stratum vs_cl < 15
+is, and the operating characteristics of the rev 5.2 rules that read it.
+
+EXPLORATORY: D3 phase A (viewed), the declared rev 5.1 counts and multiplier of `r51_oc.py`
+(c_lab = row vs of the bounding arm, c_fac = vs_cl for a clustered fit). Sections:
+
+1. Coverage by fine c_lab bin for the clustered sparse cells (the twelve `_id` laws: L, ATT30,
+   mix6), split at c_fac 15, against their unclustered `_noid` twins at the same c_lab.
+2. Matched comparison: the clustered c_fac < 15 stratum against its twins matched on law,
+   estimand and fine c_lab bin (twin rate per key, weighted by the stratum's key counts), with the
+   standard error and the one-sided 99% upper bound of (clustered - twin). This is the rev 5.2
+   twin test (plan 6b.5); its trigger is an upper bound under 0.
+3. The twin test's trigger probability, simulated on the D3 key sizes: calibrated (every key at
+   0.95 on both sides), equal (both sides at the twin's D3 rate per key) and plug-in (each side at
+   its own D3 rate per key).
+4. Per gated cell-estimand at F = 15: the near-floor band [F, 4F/3) on c_lab and, for a clustered
+   cell, the band c_fac < F, with coverage at b = 0..2 (bands of >= 200 replicates).
+5. Rule 4' per band: calibrated (true 0.95) probability that a band of n is filed under the
+   review's literal reading (99% Clopper-Pearson lower end under 0.92) and under a point bar
+   (coverage under 0.92), with their family-wise calibrated false-file probability over the D3
+   rule 1' bands at F = 15; then the declared rev 5.2 per-band bar (point under 0.92 and rejected
+   by Holm at family-wise 0.05 over the bands, one-sided Binomial H0 coverage >= 0.95): detection
+   by n, its simulated calibrated false-file probability, and its D3 and plug-in filings. The
+   CP-bar column also fixes the rule 2' near-floor pooled minimum at 2000.
+6. Cost of the contingency label (`sparse_arm_plugin` on c_fac < F for a clustered fit whose
+   treatment varies within clusters): supported share lost per clustered cell at F = 15 and the
+   coverage of what stays supported; ct_equal100 is untouched (treatment constant within every
+   cluster); iid_equal100's loss is the one rule 3' (a) would see if it read the label.
+
+  .venv/bin/python r52_c1.py      # out/r52_c1.txt
+
+Run `r51_cl.py` first (it writes the ignored `out/r51_cl_ratio.csv.gz`).
+
+== 1. Coverage by fine c_lab bin: clustered sparse cells by c_fac, and the unclustered twins
+b = 0
+  c_lab [  15, 17.5): clustered c_fac < 15 n  1031 0.900 | c_fac >= 15 n   317 0.937 | unclustered twins n  1439 0.894
+  c_lab [17.5,   20): clustered c_fac < 15 n  1031 0.930 | c_fac >= 15 n   984 0.957 | unclustered twins n  2115 0.931
+  c_lab [  20,   25): clustered c_fac < 15 n  1394 0.938 | c_fac >= 15 n  6150 0.940 | unclustered twins n  7705 0.939
+  c_lab [  25,   30): clustered c_fac < 15 n   207 0.937 | c_fac >= 15 n  6346 0.945 | unclustered twins n  7725 0.945
+  c_lab [  30,   60): clustered c_fac < 15 n   229 0.965 | c_fac >= 15 n 13456 0.958 | unclustered twins n 29047 0.949
+  c_lab [  60,  inf): clustered c_fac < 15 n     1 1.000 | c_fac >= 15 n 34101 0.956 | unclustered twins n 43292 0.951
+b = 2
+  c_lab [  15, 17.5): clustered c_fac < 15 n  1031 0.916 | c_fac >= 15 n   317 0.940 | unclustered twins n  1439 0.905
+  c_lab [17.5,   20): clustered c_fac < 15 n  1031 0.941 | c_fac >= 15 n   984 0.964 | unclustered twins n  2115 0.938
+  c_lab [  20,   25): clustered c_fac < 15 n  1394 0.949 | c_fac >= 15 n  6150 0.952 | unclustered twins n  7705 0.950
+  c_lab [  25,   30): clustered c_fac < 15 n   207 0.952 | c_fac >= 15 n  6346 0.956 | unclustered twins n  7725 0.951
+  c_lab [  30,   60): clustered c_fac < 15 n   229 0.965 | c_fac >= 15 n 13456 0.965 | unclustered twins n 29047 0.954
+  c_lab [  60,  inf): clustered c_fac < 15 n     1 1.000 | c_fac >= 15 n 34101 0.962 | unclustered twins n 43292 0.953
+
+== 2. Matched twin comparison (law, estimand, fine c_lab bin), F = 15
+  b = 0: stratum n 3876 of 3893 matched, coverage 0.927; matched twins 0.923; difference +0.0045 (SE 0.0052), one-sided 99% upper bound +0.0165 -> no trigger
+  b = 1: stratum n 3876 of 3893 matched, coverage 0.934; matched twins 0.930; difference +0.0046 (SE 0.0050), one-sided 99% upper bound +0.0162 -> no trigger
+  b = 2: stratum n 3876 of 3893 matched, coverage 0.939; matched twins 0.933; difference +0.0057 (SE 0.0048), one-sided 99% upper bound +0.0170 -> no trigger
+  for comparison, clustered c_fac >= 15, b = 0: n 61348, difference +0.0057 (SE 0.0012)
+  for comparison, clustered c_fac >= 15, b = 2: n 61348, difference +0.0083 (SE 0.0012)
+  per law, supported fits (c_lab >= 15), clustered vs twin, b = 0 / 2:
+    ATT30_0.7   ey1  id 0.936 / 0.946 (n 1998, c_fac < 15 share 0.13)   noid 0.935 / 0.950 (n 1998)
+    ATT30_0.7   ate  id 0.939 / 0.948 (n 1998, c_fac < 15 share 0.13)   noid 0.946 / 0.956 (n 1998)
+    ATT30_0.8   ey1  id 0.933 / 0.942 (n 1994, c_fac < 15 share 0.14)   noid 0.949 / 0.954 (n 1988)
+    ATT30_0.8   ate  id 0.943 / 0.950 (n 1994, c_fac < 15 share 0.14)   noid 0.947 / 0.952 (n 1988)
+    ATT30_0.85  ey1  id 0.936 / 0.948 (n 1994, c_fac < 15 share 0.17)   noid 0.939 / 0.947 (n 1995)
+    ATT30_0.85  ate  id 0.938 / 0.952 (n 1994, c_fac < 15 share 0.17)   noid 0.936 / 0.943 (n 1995)
+    L0.01       ey1  id 0.913 / 0.928 (n 656, c_fac < 15 share 0.68)   noid 0.893 / 0.907 (n 680)
+    L0.01       ate  id 0.919 / 0.933 (n 655, c_fac < 15 share 0.69)   noid 0.901 / 0.909 (n 680)
+    L0.02       ey1  id 0.943 / 0.957 (n 1985, c_fac < 15 share 0.20)   noid 0.939 / 0.950 (n 1984)
+    L0.02       ate  id 0.953 / 0.961 (n 1985, c_fac < 15 share 0.22)   noid 0.937 / 0.949 (n 1983)
+    L0.03       ey1  id 0.956 / 0.964 (n 2000, c_fac < 15 share 0.02)   noid 0.941 / 0.945 (n 2000)
+    L0.03       ate  id 0.961 / 0.969 (n 1999, c_fac < 15 share 0.03)   noid 0.944 / 0.949 (n 1999)
+    L0.04       ey1  id 0.958 / 0.963 (n 2000, c_fac < 15 share 0.00)   noid 0.955 / 0.961 (n 2000)
+    L0.04       ate  id 0.962 / 0.970 (n 2000, c_fac < 15 share 0.01)   noid 0.953 / 0.958 (n 2000)
+    L0.05       ey1  id 0.961 / 0.968 (n 2000, c_fac < 15 share 0.00)   noid 0.949 / 0.952 (n 2000)
+    L0.05       ate  id 0.963 / 0.967 (n 2000, c_fac < 15 share 0.01)   noid 0.945 / 0.950 (n 2000)
+    L0.07       ey1  id 0.959 / 0.963 (n 2000, c_fac < 15 share 0.00)   noid 0.955 / 0.958 (n 2000)
+    L0.07       ate  id 0.968 / 0.973 (n 2000, c_fac < 15 share 0.00)   noid 0.954 / 0.958 (n 2000)
+    L0.1        ey1  id 0.949 / 0.954 (n 2000, c_fac < 15 share 0.00)   noid 0.956 / 0.958 (n 2000)
+    L0.1        ate  id 0.956 / 0.962 (n 2000, c_fac < 15 share 0.00)   noid 0.951 / 0.956 (n 2000)
+    mix6        ate  id 0.970 / 0.975 (n 1997, c_fac < 15 share 0.03)   noid 0.950 / 0.955 (n 1997)
+
+== 3. Twin-test trigger probability on the D3 key sizes (one-sided 99% upper bound < 0)
+  b = 0: calibrated 0.0111; equal (twin D3 rate both sides) 0.0123; plug-in (own D3 rates) 0.0007; clustered 0.02 below twins 0.9122
+  b = 1: calibrated 0.0112; equal (twin D3 rate both sides) 0.0106; plug-in (own D3 rates) 0.0004; clustered 0.02 below twins 0.9318
+  b = 2: calibrated 0.0114; equal (twin D3 rate both sides) 0.0100; plug-in (own D3 rates) 0.0001; clustered 0.02 below twins 0.9399
+
+== 4. Per gated cell-estimand, F = 15: near-floor band [15, 20) and c_fac < 15 band (n >= 200)
+           cell est       band    n    b0    b1    b2
+       L0.01_id ate  c_fac < F  452 0.903 0.916 0.923
+       L0.01_id ey1  c_fac < F  449 0.906 0.915 0.924
+   ATT30_0.7_id ate  c_fac < F  261 0.923 0.923 0.927
+   ATT30_0.8_id ey1  c_fac < F  273 0.923 0.927 0.927
+   ATT30_0.7_id ey1  c_fac < F  261 0.920 0.927 0.931
+       L0.02_id ey1  c_fac < F  406 0.909 0.924 0.931
+   ATT30_0.8_id ate  c_fac < F  273 0.934 0.934 0.938
+  ATT30_0.85_id ey1  c_fac < F  336 0.932 0.938 0.943
+       L0.02_id ate  c_fac < F  431 0.942 0.944 0.944
+  ATT30_0.85_id ate  c_fac < F  339 0.941 0.950 0.956
+    ct_equal100 ey1  c_fac < F  704 0.973 0.976 0.980
+    ct_equal100 att  c_fac < F 1566 0.968 0.976 0.981
+    ct_equal100 ey0  c_fac < F  699 0.974 0.984 0.986
+    ct_equal100 ate  c_fac < F 1078 0.979 0.983 0.988
+     L0.01_noid ey1 near-floor  649 0.891 0.901 0.904
+     L0.01_noid ate near-floor  649 0.900 0.904 0.908
+ATT30_0.85_noid ate near-floor  294 0.918 0.918 0.918
+     L0.02_noid ey1 near-floor  342 0.909 0.915 0.921
+   ATT30_0.7_id ate near-floor  209 0.919 0.923 0.923
+   ATT30_0.8_id ey1 near-floor  222 0.923 0.923 0.923
+   ATT30_0.7_id ey1 near-floor  209 0.928 0.928 0.928
+       L0.01_id ey1 near-floor  618 0.914 0.921 0.929
+        S0.01_4 ey1 near-floor  825 0.921 0.931 0.931
+ATT30_0.85_noid ey1 near-floor  294 0.922 0.925 0.932
+       L0.01_id ate near-floor  617 0.919 0.929 0.934
+        S0.01_4 ate near-floor  825 0.925 0.931 0.935
+ ATT30_0.6_noid ate near-floor  206 0.937 0.937 0.937
+     L0.02_noid ate near-floor  343 0.924 0.936 0.939
+   ATT30_0.8_id ate near-floor  222 0.941 0.941 0.941
+ ATT30_0.6_noid ey1 near-floor  206 0.927 0.942 0.942
+ ATT30_0.8_noid ey1 near-floor  257 0.934 0.938 0.946
+  ATT30_0.85_id ate near-floor  280 0.932 0.943 0.950
+        S0.04_4 ey1 near-floor  270 0.944 0.952 0.952
+ ATT30_0.8_noid ate near-floor  257 0.949 0.953 0.953
+  ATT30_0.85_id ey1 near-floor  280 0.936 0.946 0.954
+       L0.02_id ey1 near-floor  345 0.945 0.951 0.957
+       L0.02_id ate near-floor  348 0.954 0.960 0.960
+     SATT0.03_3 ate near-floor  268 0.966 0.966 0.966
+        S0.03_3 ate near-floor  278 0.957 0.964 0.968
+        S0.02_4 ate near-floor  831 0.959 0.966 0.969
+        S0.02_4 ey1 near-floor  833 0.960 0.964 0.970
+     SATT0.03_3 ey0 near-floor  268 0.970 0.970 0.970
+        S0.04_4 ate near-floor  276 0.960 0.967 0.971
+        S0.03_3 ey1 near-floor  278 0.971 0.975 0.978
+        S0.04_4 att near-floor  234 0.987 0.987 0.991
+  b = 0: 45 sub-bands; point under 0.92: 11: ATT30_0.7_id ate near-floor, ATT30_0.7_id ey1 c_fac < F, ATT30_0.85_noid ate near-floor, L0.01_id ate near-floor, L0.01_id ate c_fac < F, L0.01_id ey1 near-floor, L0.01_id ey1 c_fac < F, L0.01_noid ate near-floor, L0.01_noid ey1 near-floor, L0.02_id ey1 c_fac < F, L0.02_noid ey1 near-floor
+  b = 1: 45 sub-bands; point under 0.92: 6: ATT30_0.85_noid ate near-floor, L0.01_id ate c_fac < F, L0.01_id ey1 c_fac < F, L0.01_noid ate near-floor, L0.01_noid ey1 near-floor, L0.02_noid ey1 near-floor
+  b = 2: 45 sub-bands; point under 0.92: 3: ATT30_0.85_noid ate near-floor, L0.01_noid ate near-floor, L0.01_noid ey1 near-floor
+  all rule 1' bands at F = 15 (c_lab bands and sub-bands, each >= 200): 241
+
+== 5. Filing bars by band size (exact Binomial)
+   n     P(CP99 lower < 0.92 | 0.95)  P(point < 0.92 | 0.95)  P(point < 0.92 | 0.92)  P(point < 0.92 | 0.90)
+    200  0.8763                       0.0238                  0.4340                  0.7925
+    300  0.7388                       0.0093                  0.4460                  0.8561
+    400  0.6229                       0.0038                  0.4531                  0.8970
+    600  0.3795                       0.0006                  0.4617                  0.9446
+   1000  0.1106                       0.0000                  0.4703                  0.9824
+   1200  0.0521                       0.0000                  0.4729                  0.9898
+   1500  0.0165                       0.0000                  0.4757                  0.9954
+   2000  0.0018                       0.0000                  0.4790                  0.9988
+   4000  0.0000                       0.0000                  0.4851                  1.0000
+  family-wise over the 241 D3 rule 1' bands at F = 15 (calibrated, bands treated as independent): point bar alone P(any filed) 0.725, expected files 1.28; literal per-band CP bar P(any filed) 1.000, expected files 75.7
+  declared per-band bar: point coverage under 0.92 AND rejected by Holm at family-wise 0.05 over the m = 241
+  bands, one-sided Binomial H0 coverage >= 0.95. Detection of a lone short band of n (first Holm step):
+    n   200: filed at <= 177 (0.885); P(filed) at true 0.95 / 0.92 / 0.90 / 0.88: 0.0002 / 0.051 / 0.271 / 0.618
+    n   300: filed at <= 269 (0.897); P(filed) at true 0.95 / 0.92 / 0.90 / 0.88: 0.0001 / 0.087 / 0.452 / 0.836
+    n   400: filed at <= 362 (0.905); P(filed) at true 0.95 / 0.92 / 0.90 / 0.88: 0.0001 / 0.155 / 0.655 / 0.951
+    n   600: filed at <= 549 (0.915); P(filed) at true 0.95 / 0.92 / 0.90 / 0.88: 0.0002 / 0.347 / 0.904 / 0.998
+    n   800: filed at <= 735 (0.919); P(filed) at true 0.95 / 0.92 / 0.90 / 0.88: 0.0001 / 0.467 / 0.969 / 1.000
+    n  1500: filed at <= 1379 (0.919); P(filed) at true 0.95 / 0.92 / 0.90 / 0.88: 0.0000 / 0.476 / 0.995 / 1.000
+    n  2000: filed at <= 1839 (0.919); P(filed) at true 0.95 / 0.92 / 0.90 / 0.88: 0.0000 / 0.479 / 0.999 / 1.000
+    calibrated P(any band filed), simulated on the D3 sizes: 0.0170
+    D3 at b = 0: filed 9: L0.01_id ate c_fac < F 0.903 (n 452), L0.01_id ey1 c_lab band 0 0.913 (n 656), L0.01_id ey1 near-floor 0.914 (n 618), L0.01_id ey1 c_fac < F 0.906 (n 449), L0.01_noid ate c_lab band 0 0.901 (n 680), L0.01_noid ate near-floor 0.900 (n 649), L0.01_noid ey1 c_lab band 0 0.893 (n 680), L0.01_noid ey1 near-floor 0.891 (n 649), S0.01_4 ate c_lab band 1 0.890 (n 236)
+      plug-in at b = 0: expected bands filed 11.02; most often: L0.01_noid ey1 near-floor 0.98, L0.01_noid ey1 c_lab band 0 0.98, L0.01_noid ate near-floor 0.92, L0.01_noid ate c_lab band 0 0.92, L0.01_id ate c_fac < F 0.71, L0.01_id ey1 c_lab band 0 0.63
+    D3 at b = 1: filed 5: L0.01_noid ate c_lab band 0 0.906 (n 680), L0.01_noid ate near-floor 0.904 (n 649), L0.01_noid ey1 c_lab band 0 0.904 (n 680), L0.01_noid ey1 near-floor 0.901 (n 649), S0.01_4 ate c_lab band 1 0.890 (n 236)
+      plug-in at b = 1: expected bands filed 7.24; most often: L0.01_noid ey1 near-floor 0.89, L0.01_noid ey1 c_lab band 0 0.86, L0.01_noid ate near-floor 0.84, L0.01_noid ate c_lab band 0 0.83, S0.01_4 ate c_lab band 1 0.53, L0.01_id ey1 c_lab band 0 0.41
+    D3 at b = 2: filed 4: L0.01_noid ate c_lab band 0 0.909 (n 680), L0.01_noid ate near-floor 0.908 (n 649), L0.01_noid ey1 c_lab band 0 0.907 (n 680), L0.01_noid ey1 near-floor 0.904 (n 649)
+      plug-in at b = 2: expected bands filed 5.35; most often: L0.01_noid ey1 near-floor 0.84, L0.01_noid ey1 c_lab band 0 0.81, L0.01_noid ate c_lab band 0 0.77, L0.01_noid ate near-floor 0.77, S0.01_4 ate c_lab band 1 0.45, S0.01_4 ey1 c_lab band 1 0.28
+
+== 6. Contingency label cost, F = 15 (label on c_fac < F where treatment varies within clusters)
+  ATT30_0.7_id  supported 0.999 -> 0.912 (loses 0.087 of supported); coverage b = 0 / 2 before 0.946 / 0.953, after 0.949 / 0.956
+  ATT30_0.85_id supported 0.998 -> 0.885 (loses 0.113 of supported); coverage b = 0 / 2 before 0.948 / 0.959, after 0.950 / 0.960
+  ATT30_0.8_id  supported 0.998 -> 0.907 (loses 0.091 of supported); coverage b = 0 / 2 before 0.946 / 0.953, after 0.948 / 0.956
+  L0.01_id      supported 0.552 -> 0.391 (loses 0.292 of supported); coverage b = 0 / 2 before 0.941 / 0.950, after 0.955 / 0.960
+  L0.02_id      supported 0.995 -> 0.849 (loses 0.147 of supported); coverage b = 0 / 2 before 0.950 / 0.959, after 0.953 / 0.962
+  L0.03_id      supported 1.000 -> 0.979 (loses 0.021 of supported); coverage b = 0 / 2 before 0.957 / 0.965, after 0.957 / 0.964
+  L0.04_id      supported 1.000 -> 0.991 (loses 0.009 of supported); coverage b = 0 / 2 before 0.959 / 0.965, after 0.958 / 0.965
+  L0.05_id      supported 1.000 -> 0.994 (loses 0.006 of supported); coverage b = 0 / 2 before 0.958 / 0.964, after 0.958 / 0.964
+  L0.07_id      supported 1.000 -> 0.998 (loses 0.002 of supported); coverage b = 0 / 2 before 0.958 / 0.964, after 0.958 / 0.964
+  L0.12_id      supported 1.000 -> 1.000 (loses 0.000 of supported); coverage b = 0 / 2 before 0.953 / 0.959, after 0.953 / 0.959
+  L0.1_id       supported 1.000 -> 1.000 (loses 0.000 of supported); coverage b = 0 / 2 before 0.948 / 0.955, after 0.948 / 0.955
+  ct_equal100   treatment constant within every cluster: untouched (supported share 1.000)
+  iid_equal100  supported 0.995 -> 0.980 (loses 0.014 of supported); coverage b = 0 / 2 before 0.953 / 0.956, after 0.953 / 0.956
+  mix6_id       supported 0.999 -> 0.964 (loses 0.035 of supported); coverage b = 0 / 2 before 0.970 / 0.975, after 0.970 / 0.975
+  iid_equal100 share with c_lab >= F and c_fac < F, per estimand: ate 0.021, att 0.033, ey0 0.011, ey1 0.010

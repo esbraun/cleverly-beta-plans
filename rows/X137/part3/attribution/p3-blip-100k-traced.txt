@@ -1,0 +1,36 @@
+blip n 100000 p 100 {}: traced peak 1740.1 MB (5.29 designs of 411 n-vectors), snapshot at 1723.9 MB
+live 1723.9 MB = 2155 n-vectors = 5.24 designs
+   408.0 n-vec   0.99 designs  learners/_fitting.py:604
+   408.0 n-vec   0.99 designs  longitudinal/data.py:3471
+   398.0 n-vec   0.97 designs  longitudinal/data.py:3844
+   355.0 n-vec   0.86 designs  data/validate.py:739
+    60.0 n-vec   0.15 designs  longitudinal/msm.py:839
+    56.0 n-vec   0.14 designs  longitudinal/sequential.py:538
+    50.0 n-vec   0.12 designs  utils/frames.py:234
+    28.0 n-vec   0.07 designs  longitudinal/sequential.py:1806
+    28.0 n-vec   0.07 designs  longitudinal/sequential.py:2823
+    28.0 n-vec   0.07 designs  estimators/_nuisance.py:1547
+    28.0 n-vec   0.07 designs  longitudinal/data.py:4119
+    28.0 n-vec   0.07 designs  longitudinal/estimator.py:1643
+    24.0 n-vec   0.06 designs  longitudinal/sequential.py:5969
+    24.0 n-vec   0.06 designs  longitudinal/sequential.py:5968
+    24.0 n-vec   0.06 designs  longitudinal/sequential.py:4302
+    24.0 n-vec   0.06 designs  utils/bounds.py:74
+    18.0 n-vec   0.04 designs  longitudinal/msm.py:774
+    16.0 n-vec   0.04 designs  longitudinal/blip.py:483
+    16.0 n-vec   0.04 designs  longitudinal/msm.py:413
+    15.0 n-vec   0.04 designs  longitudinal/sequential.py:5826
+    11.3 n-vec   0.03 designs  fluctuation/_score.py:120
+    10.0 n-vec   0.02 designs  longitudinal/data.py:2731
+     9.0 n-vec   0.02 designs  learners/crossfit.py:482
+     8.0 n-vec   0.02 designs  longitudinal/msm.py:414
+     7.0 n-vec   0.02 designs  longitudinal/sequential.py:3429
+     6.0 n-vec   0.01 designs  longitudinal/msm.py:1149
+     6.0 n-vec   0.01 designs  longitudinal/msm.py:1118
+     5.0 n-vec   0.01 designs  longitudinal/blip.py:1279
+     5.0 n-vec   0.01 designs  longitudinal/blip.py:1277
+     5.0 n-vec   0.01 designs  longitudinal/data.py:2726
+callers of learners/_fitting.py:604:
+     408.0 n-vec  _fitting.py:604 < _fitting.py:709 < _nuisance.py:1456 < _nuisance.py:1462 < _nuisance.py:1506 < _nuisance.py:1301 < sequential.py:3898 < sequential.py:5649 < sequential.py:5798 < sequential.py:5941 < _warnings.py:243 < parallel.py:171
+callers of longitudinal/data.py:3471:
+     408.0 n-vec  data.py:3471 < data.py:3458 < _fit_cache.py:175 < data.py:3458 < sequential.py:3650 < sequential.py:3835 < sequential.py:5649 < sequential.py:5798 < sequential.py:5941 < _warnings.py:243 < parallel.py:171 < sequential.py:5962

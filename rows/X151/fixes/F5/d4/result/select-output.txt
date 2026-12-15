@@ -1,0 +1,222 @@
+D4 selection, key 5bae430c62_a8e33bfe54, provenance [('5bae430c623fc7603a253826cbde3374c2e3bf20', 'a8e33bfe54560aaab0459c1cd89ac5bfeda4e109', 'x151-f5-d4')]
+errored replicates: 0
+routing.json: 173 cross-fitted readings, 20 routed; agrees with the units
+readings: contrast 46, arm mean 74, ATT 30, in-sample 47
+
+The grid (selection on the three cross-fitted groups):
+  b=0 F=10: FAIL; rule 1': m 466, min p 1.88e-143 vs 2.15e-05, Holm rejects 24; rule 2' Holm rejects 2; 3'(a) law-average share ate 0.9990, att 0.9968, ey0 0.9991, ey1 0.9999 fail [] (per cell: iid_equal100 ate 0.9990, iid_equal100 ey1 1.0000, iid_equal100 ey0 0.9990, iid_equal100 att 0.9940, iid_equal100_noid ate 0.9970, iid_equal100_noid ey1 0.9995, iid_equal100_noid ey0 0.9975, iid_equal100_noid att 0.9930, ct_equal100 ate 1.0000, ct_equal100 ey1 1.0000, ct_equal100 ey0 1.0000, ct_equal100 att 1.0000); 3'(b) median 1.0088 p90 1.0280
+      rule 2': contrast fail [[4F,inf) n 31677 cov 0.9531 CP 0.9500, [2F,4F) n 48117 cov 0.9506 CP 0.9480, [F,2F) n 11541 cov 0.9156 CP 0.9087] near n 2305 cov 0.8633 CP 0.8439
+      rule 2': arm mean fail [[4F,inf) n 89210 cov 0.9521 CP 0.9503, [2F,4F) n 46625 cov 0.9484 CP 0.9457, [F,2F) n 11545 cov 0.9107 CP 0.9036] near n 2309 cov 0.8515 CP 0.8314
+      rule 2': ATT pass [[4F,inf) n 42496 cov 0.9518 CP 0.9490, [2F,4F) n 11823 cov 0.9516 CP 0.9463, [F,2F) n 2432 cov 0.9548 CP 0.9428] near n 1425 cov 0.9460 CP 0.9286 (reported)
+      rule 1' rejected: L0.01_noid ey1 [F,4F/3) SE ratio p 1.88e-143
+      rule 1' rejected: L0.01_noid ey1 [F,2F) SE ratio p 2.15e-143
+      rule 1' rejected: L0.01_noid ate [F,2F) SE ratio p 1.75e-109
+      rule 1' rejected: L0.01_noid ate [F,4F/3) SE ratio p 7.79e-106
+      rule 1' rejected: L0.01_id ey1 [F,4F/3) SE ratio p 1.69e-104
+      rule 1' rejected: L0.01_id ey1 [F,2F) SE ratio p 5.23e-103
+      rule 1' rejected: L0.01_id ate [F,2F) SE ratio p 4.79e-86
+      rule 1' rejected: L0.01_id ate [F,4F/3) SE ratio p 1.20e-84
+      rule 1' rejected: L0.01_id ey1 [F,2F) coverage p 1.89e-45
+      rule 1' rejected: L0.01_id ey1 [F,4F/3) coverage p 7.83e-39
+      rule 1' rejected: L0.01_noid ey1 [F,4F/3) coverage p 2.69e-37
+      rule 1' rejected: L0.01_id ate [F,2F) coverage p 6.19e-36
+      rule 1' rejected: L0.01_noid ey1 [F,2F) coverage p 2.58e-35
+      rule 1' rejected: L0.01_id ey1 c_fac<F SE ratio p 3.01e-33
+      rule 1' rejected: L0.01_id ate [F,4F/3) coverage p 5.19e-32
+      rule 1' rejected: L0.01_noid ate [F,4F/3) coverage p 1.76e-29
+      rule 1' rejected: L0.01_noid ate [F,2F) coverage p 1.46e-27
+      rule 1' rejected: L0.01_id ate c_fac<F SE ratio p 1.10e-23
+      rule 1' rejected: L0.01_id ey1 c_fac<F coverage p 8.69e-12
+      rule 1' rejected: ATT30_0.8_noid ey1 [F,2F) SE ratio p 1.48e-08
+      rule 1' rejected: L0.01_id ate c_fac<F coverage p 2.03e-08
+      rule 1' rejected: ATT30_0.8_noid ate [F,2F) SE ratio p 4.49e-08
+      rule 1' rejected: ATT30_0.8_id ate [F,2F) SE ratio p 4.66e-06
+      rule 1' rejected: ATT30_0.8_id ey1 [F,2F) coverage p 1.76e-05
+  b=0 F=15: FAIL; rule 1': m 568, min p 2.81e-18 vs 1.76e-05, Holm rejects 12; rule 2' Holm rejects 2; 3'(a) law-average share ate 0.9979, att 0.9926, ey0 0.9985, ey1 0.9994 fail [] (per cell: iid_equal100 ate 0.9975, iid_equal100 ey1 0.9990, iid_equal100 ey0 0.9985, iid_equal100 att 0.9850, iid_equal100_noid ate 0.9940, iid_equal100_noid ey1 0.9985, iid_equal100_noid ey0 0.9955, iid_equal100_noid att 0.9855, ct_equal100 ate 1.0000, ct_equal100 ey1 1.0000, ct_equal100 ey0 1.0000, ct_equal100 att 1.0000); 3'(b) median 1.0088 p90 1.0280
+      rule 2': contrast fail [[4F,inf) n 20601 cov 0.9522 CP 0.9483, [2F,4F) n 27734 cov 0.9570 CP 0.9538, [F,2F) n 39065 cov 0.9434 CP 0.9403] near n 7606 cov 0.9314 CP 0.9236
+      rule 2': arm mean fail [[4F,inf) n 74754 cov 0.9521 CP 0.9500, [2F,4F) n 30514 cov 0.9542 CP 0.9510, [F,2F) n 38175 cov 0.9415 CP 0.9383] near n 7608 cov 0.9294 CP 0.9215
+      rule 2': ATT pass [[4F,inf) n 18149 cov 0.9547 CP 0.9506, [2F,4F) n 32481 cov 0.9494 CP 0.9462, [F,2F) n 4355 cov 0.9594 CP 0.9510] near n 666 cov 0.9685 CP 0.9466 (reported)
+      rule 1' rejected: L0.01_noid ey1 [F,4F/3) SE ratio p 2.81e-18
+      rule 1' rejected: L0.01_noid ey1 [F,2F) SE ratio p 6.70e-17
+      rule 1' rejected: L0.01_noid ate [F,4F/3) SE ratio p 2.76e-14
+      rule 1' rejected: L0.01_noid ate [F,2F) SE ratio p 1.99e-13
+      rule 1' rejected: L0.01_id ey1 [F,4F/3) SE ratio p 5.28e-08
+      rule 1' rejected: L0.01_id ey1 [F,2F) SE ratio p 6.00e-07
+      rule 1' rejected: ATT30_0.8_noid ey1 [F,4F/3) SE ratio p 6.23e-07
+      rule 1' rejected: L0.01_id ey1 c_fac<F SE ratio p 9.01e-07
+      rule 1' rejected: S0.01_4 ey1 [2F,4F) SE ratio p 9.67e-07
+      rule 1' rejected: S0.01_4 ate [2F,4F) SE ratio p 9.73e-07
+      rule 1' rejected: ATT30_0.8_noid ate [F,4F/3) SE ratio p 4.89e-06
+      rule 1' rejected: ATT30_0.8_id ate [F,4F/3) SE ratio p 1.11e-05
+  b=0 F=20: FAIL; rule 1': m 580, min p 4.84e-04 vs 1.72e-05, Holm rejects 0; rule 2' Holm rejects 0; 3'(a) law-average share ate 0.9964, att 0.9876, ey0 0.9981, ey1 0.9983 fail ['att'] (per cell: iid_equal100 ate 0.9930, iid_equal100 ey1 0.9960, iid_equal100 ey0 0.9970, iid_equal100 att 0.9760, iid_equal100_noid ate 0.9925, iid_equal100_noid ey1 0.9970, iid_equal100_noid ey0 0.9955, iid_equal100_noid att 0.9745, ct_equal100 ate 1.0000, ct_equal100 ey1 1.0000, ct_equal100 ey0 1.0000, ct_equal100 att 1.0000); 3'(b) median 1.0088 p90 1.0280
+      rule 2': contrast pass [[4F,inf) n 12872 cov 0.9543 CP 0.9494, [2F,4F) n 18805 cov 0.9523 CP 0.9482, [F,2F) n 48117 cov 0.9506 CP 0.9480] near n 20675 cov 0.9431 CP 0.9388
+      rule 2': arm mean pass [[4F,inf) n 56373 cov 0.9532 CP 0.9508, [2F,4F) n 32837 cov 0.9503 CP 0.9472, [F,2F) n 46625 cov 0.9484 CP 0.9457] near n 20369 cov 0.9411 CP 0.9368
+      rule 2': ATT pass [[4F,inf) n 11952 cov 0.9560 CP 0.9509, [2F,4F) n 30544 cov 0.9501 CP 0.9468, [F,2F) n 11823 cov 0.9516 CP 0.9463] near n 2021 cov 0.9574 CP 0.9445
+  b=0 F=25: FAIL; rule 1': m 590, min p 2.89e-05 vs 1.69e-05, Holm rejects 0; rule 2' Holm rejects 0; 3'(a) law-average share ate 0.9900, att 0.9740, ey0 0.9955, ey1 0.9945 fail ['att'] (per cell: iid_equal100 ate 0.9900, iid_equal100 ey1 0.9945, iid_equal100 ey0 0.9955, iid_equal100 att 0.9625, iid_equal100_noid ate 0.9920, iid_equal100_noid ey1 0.9965, iid_equal100_noid ey0 0.9955, iid_equal100_noid att 0.9635, ct_equal100 ate 0.9890, ct_equal100 ey1 0.9935, ct_equal100 ey0 0.9955, ct_equal100 att 0.9850); 3'(b) median 1.0088 p90 1.0280
+      rule 2': contrast pass [[4F,inf) n 7232 cov 0.9544 CP 0.9477, [2F,4F) n 18108 cov 0.9521 CP 0.9479, [F,2F) n 39591 cov 0.9546 CP 0.9518] near n 24731 cov 0.9529 CP 0.9493
+      rule 2': arm mean pass [[4F,inf) n 40314 cov 0.9539 CP 0.9512, [2F,4F) n 41664 cov 0.9505 CP 0.9477, [F,2F) n 39119 cov 0.9525 CP 0.9496] near n 23506 cov 0.9513 CP 0.9476
+      rule 2': ATT pass [[4F,inf) n 9105 cov 0.9564 CP 0.9506, [2F,4F) n 18991 cov 0.9527 CP 0.9486, [F,2F) n 24948 cov 0.9490 CP 0.9453] near n 4332 cov 0.9536 CP 0.9447
+  b=1 F=10: FAIL; rule 1': m 466, min p 6.86e-122 vs 2.15e-05, Holm rejects 22; rule 2' Holm rejects 2; 3'(a) law-average share ate 0.9990, att 0.9968, ey0 0.9991, ey1 0.9999 fail [] (per cell: iid_equal100 ate 0.9990, iid_equal100 ey1 1.0000, iid_equal100 ey0 0.9990, iid_equal100 att 0.9940, iid_equal100_noid ate 0.9970, iid_equal100_noid ey1 0.9995, iid_equal100_noid ey0 0.9975, iid_equal100_noid att 0.9930, ct_equal100 ate 1.0000, ct_equal100 ey1 1.0000, ct_equal100 ey0 1.0000, ct_equal100 att 1.0000); 3'(b) median 1.0107 p90 1.0342
+      rule 2': contrast fail [[4F,inf) n 31677 cov 0.9558 CP 0.9527, [2F,4F) n 48117 cov 0.9539 CP 0.9513, [F,2F) n 11541 cov 0.9224 CP 0.9157] near n 2305 cov 0.8720 CP 0.8531
+      rule 2': arm mean fail [[4F,inf) n 89210 cov 0.9541 CP 0.9523, [2F,4F) n 46625 cov 0.9524 CP 0.9498, [F,2F) n 11545 cov 0.9182 CP 0.9114] near n 2309 cov 0.8640 CP 0.8447
+      rule 2': ATT pass [[4F,inf) n 42496 cov 0.9537 CP 0.9510, [2F,4F) n 11823 cov 0.9544 CP 0.9492, [F,2F) n 2432 cov 0.9601 CP 0.9488] near n 1425 cov 0.9530 CP 0.9366 (reported)
+      rule 1' rejected: L0.01_noid ey1 [F,4F/3) SE ratio p 6.86e-122
+      rule 1' rejected: L0.01_noid ey1 [F,2F) SE ratio p 3.64e-119
+      rule 1' rejected: L0.01_noid ate [F,2F) SE ratio p 5.41e-89
+      rule 1' rejected: L0.01_noid ate [F,4F/3) SE ratio p 2.60e-88
+      rule 1' rejected: L0.01_id ey1 [F,4F/3) SE ratio p 5.03e-85
+      rule 1' rejected: L0.01_id ey1 [F,2F) SE ratio p 2.44e-80
+      rule 1' rejected: L0.01_id ate [F,4F/3) SE ratio p 6.25e-68
+      rule 1' rejected: L0.01_id ate [F,2F) SE ratio p 1.71e-65
+      rule 1' rejected: L0.01_id ey1 [F,2F) coverage p 4.07e-35
+      rule 1' rejected: L0.01_noid ey1 [F,4F/3) coverage p 4.29e-31
+      rule 1' rejected: L0.01_id ey1 [F,4F/3) coverage p 6.32e-31
+      rule 1' rejected: L0.01_id ate [F,2F) coverage p 1.31e-29
+      rule 1' rejected: L0.01_noid ey1 [F,2F) coverage p 2.67e-28
+      rule 1' rejected: L0.01_id ate [F,4F/3) coverage p 9.24e-28
+      rule 1' rejected: L0.01_id ey1 c_fac<F SE ratio p 5.28e-26
+      rule 1' rejected: L0.01_noid ate [F,4F/3) coverage p 7.43e-25
+      rule 1' rejected: L0.01_noid ate [F,2F) coverage p 1.24e-21
+      rule 1' rejected: L0.01_id ate c_fac<F SE ratio p 3.64e-18
+      rule 1' rejected: L0.01_id ey1 c_fac<F coverage p 2.03e-08
+      rule 1' rejected: L0.01_id ate c_fac<F coverage p 1.50e-07
+      rule 1' rejected: ATT30_0.8_noid ey1 [F,2F) SE ratio p 5.91e-07
+      rule 1' rejected: ATT30_0.8_noid ate [F,2F) SE ratio p 1.46e-06
+  b=1 F=15: FAIL; rule 1': m 568, min p 1.58e-14 vs 1.76e-05, Holm rejects 7; rule 2' Holm rejects 1; 3'(a) law-average share ate 0.9979, att 0.9926, ey0 0.9985, ey1 0.9994 fail [] (per cell: iid_equal100 ate 0.9975, iid_equal100 ey1 0.9990, iid_equal100 ey0 0.9985, iid_equal100 att 0.9850, iid_equal100_noid ate 0.9940, iid_equal100_noid ey1 0.9985, iid_equal100_noid ey0 0.9955, iid_equal100_noid att 0.9855, ct_equal100 ate 1.0000, ct_equal100 ey1 1.0000, ct_equal100 ey0 1.0000, ct_equal100 att 1.0000); 3'(b) median 1.0107 p90 1.0342
+      rule 2': contrast pass [[4F,inf) n 20601 cov 0.9548 CP 0.9509, [2F,4F) n 27734 cov 0.9595 CP 0.9564, [F,2F) n 39065 cov 0.9477 CP 0.9448] near n 7606 cov 0.9374 CP 0.9299
+      rule 2': arm mean fail [[4F,inf) n 74754 cov 0.9539 CP 0.9519, [2F,4F) n 30514 cov 0.9572 CP 0.9541, [F,2F) n 38175 cov 0.9461 CP 0.9430] near n 7608 cov 0.9349 CP 0.9273
+      rule 2': ATT pass [[4F,inf) n 18149 cov 0.9567 CP 0.9527, [2F,4F) n 32481 cov 0.9514 CP 0.9483, [F,2F) n 4355 cov 0.9626 CP 0.9545] near n 666 cov 0.9730 CP 0.9523 (reported)
+      rule 1' rejected: L0.01_noid ey1 [F,4F/3) SE ratio p 1.58e-14
+      rule 1' rejected: L0.01_noid ey1 [F,2F) SE ratio p 2.44e-13
+      rule 1' rejected: L0.01_noid ate [F,4F/3) SE ratio p 3.86e-11
+      rule 1' rejected: L0.01_noid ate [F,2F) SE ratio p 2.20e-10
+      rule 1' rejected: S0.01_4 ey1 [2F,4F) SE ratio p 4.29e-06
+      rule 1' rejected: S0.01_4 ate [2F,4F) SE ratio p 4.34e-06
+      rule 1' rejected: ATT30_0.8_noid ey1 [F,4F/3) SE ratio p 1.37e-05
+  b=1 F=20: FAIL; rule 1': m 580, min p 4.21e-03 vs 1.72e-05, Holm rejects 0; rule 2' Holm rejects 0; 3'(a) law-average share ate 0.9964, att 0.9876, ey0 0.9981, ey1 0.9983 fail ['att'] (per cell: iid_equal100 ate 0.9930, iid_equal100 ey1 0.9960, iid_equal100 ey0 0.9970, iid_equal100 att 0.9760, iid_equal100_noid ate 0.9925, iid_equal100_noid ey1 0.9970, iid_equal100_noid ey0 0.9955, iid_equal100_noid att 0.9745, ct_equal100 ate 1.0000, ct_equal100 ey1 1.0000, ct_equal100 ey0 1.0000, ct_equal100 att 1.0000); 3'(b) median 1.0107 p90 1.0342
+      rule 2': contrast pass [[4F,inf) n 12872 cov 0.9565 CP 0.9517, [2F,4F) n 18805 cov 0.9553 CP 0.9513, [F,2F) n 48117 cov 0.9539 CP 0.9513] near n 20675 cov 0.9478 CP 0.9436
+      rule 2': arm mean pass [[4F,inf) n 56373 cov 0.9547 CP 0.9524, [2F,4F) n 32837 cov 0.9531 CP 0.9500, [F,2F) n 46625 cov 0.9524 CP 0.9498] near n 20369 cov 0.9459 CP 0.9417
+      rule 2': ATT pass [[4F,inf) n 11952 cov 0.9574 CP 0.9524, [2F,4F) n 30544 cov 0.9522 CP 0.9490, [F,2F) n 11823 cov 0.9544 CP 0.9492] near n 2021 cov 0.9604 CP 0.9479
+  b=1 F=25: FAIL; rule 1': m 590, min p 1.78e-04 vs 1.69e-05, Holm rejects 0; rule 2' Holm rejects 0; 3'(a) law-average share ate 0.9900, att 0.9740, ey0 0.9955, ey1 0.9945 fail ['att'] (per cell: iid_equal100 ate 0.9900, iid_equal100 ey1 0.9945, iid_equal100 ey0 0.9955, iid_equal100 att 0.9625, iid_equal100_noid ate 0.9920, iid_equal100_noid ey1 0.9965, iid_equal100_noid ey0 0.9955, iid_equal100_noid att 0.9635, ct_equal100 ate 0.9890, ct_equal100 ey1 0.9935, ct_equal100 ey0 0.9955, ct_equal100 att 0.9850); 3'(b) median 1.0107 p90 1.0342
+      rule 2': contrast pass [[4F,inf) n 7232 cov 0.9556 CP 0.9490, [2F,4F) n 18108 cov 0.9553 CP 0.9512, [F,2F) n 39591 cov 0.9572 CP 0.9545] near n 24731 cov 0.9555 CP 0.9520
+      rule 2': arm mean pass [[4F,inf) n 40314 cov 0.9553 CP 0.9526, [2F,4F) n 41664 cov 0.9528 CP 0.9500, [F,2F) n 39119 cov 0.9560 CP 0.9532] near n 23506 cov 0.9550 CP 0.9514
+      rule 2': ATT pass [[4F,inf) n 9105 cov 0.9578 CP 0.9521, [2F,4F) n 18991 cov 0.9546 CP 0.9505, [F,2F) n 24948 cov 0.9514 CP 0.9478] near n 4332 cov 0.9554 CP 0.9467
+  b=2 F=10: FAIL; rule 1': m 466, min p 6.05e-104 vs 2.15e-05, Holm rejects 20; rule 2' Holm rejects 2; 3'(a) law-average share ate 0.9990, att 0.9968, ey0 0.9991, ey1 0.9999 fail [] (per cell: iid_equal100 ate 0.9990, iid_equal100 ey1 1.0000, iid_equal100 ey0 0.9990, iid_equal100 att 0.9940, iid_equal100_noid ate 0.9970, iid_equal100_noid ey1 0.9995, iid_equal100_noid ey0 0.9975, iid_equal100_noid att 0.9930, ct_equal100 ate 1.0000, ct_equal100 ey1 1.0000, ct_equal100 ey0 1.0000, ct_equal100 att 1.0000); 3'(b) median 1.0127 p90 1.0404
+      rule 2': contrast fail [[4F,inf) n 31677 cov 0.9580 CP 0.9551, [2F,4F) n 48117 cov 0.9575 CP 0.9551, [F,2F) n 11541 cov 0.9299 CP 0.9236] near n 2305 cov 0.8846 CP 0.8664
+      rule 2': arm mean fail [[4F,inf) n 89210 cov 0.9558 CP 0.9540, [2F,4F) n 46625 cov 0.9555 CP 0.9530, [F,2F) n 11545 cov 0.9265 CP 0.9200] near n 2309 cov 0.8774 CP 0.8589
+      rule 2': ATT pass [[4F,inf) n 42496 cov 0.9558 CP 0.9531, [2F,4F) n 11823 cov 0.9575 CP 0.9525, [F,2F) n 2432 cov 0.9646 CP 0.9538] near n 1425 cov 0.9600 CP 0.9447 (reported)
+      rule 1' rejected: L0.01_noid ey1 [F,4F/3) SE ratio p 6.05e-104
+      rule 1' rejected: L0.01_noid ey1 [F,2F) SE ratio p 5.71e-99
+      rule 1' rejected: L0.01_noid ate [F,4F/3) SE ratio p 7.14e-74
+      rule 1' rejected: L0.01_noid ate [F,2F) SE ratio p 4.00e-72
+      rule 1' rejected: L0.01_id ey1 [F,4F/3) SE ratio p 2.33e-69
+      rule 1' rejected: L0.01_id ey1 [F,2F) SE ratio p 2.74e-62
+      rule 1' rejected: L0.01_id ate [F,4F/3) SE ratio p 1.37e-54
+      rule 1' rejected: L0.01_id ate [F,2F) SE ratio p 2.25e-49
+      rule 1' rejected: L0.01_id ey1 [F,2F) coverage p 2.25e-27
+      rule 1' rejected: L0.01_id ey1 [F,4F/3) coverage p 9.95e-26
+      rule 1' rejected: L0.01_noid ey1 [F,4F/3) coverage p 2.19e-23
+      rule 1' rejected: L0.01_id ate [F,2F) coverage p 8.41e-21
+      rule 1' rejected: L0.01_id ate [F,4F/3) coverage p 1.79e-20
+      rule 1' rejected: L0.01_id ey1 c_fac<F SE ratio p 2.16e-20
+      rule 1' rejected: L0.01_noid ate [F,4F/3) coverage p 1.19e-19
+      rule 1' rejected: L0.01_noid ey1 [F,2F) coverage p 2.24e-19
+      rule 1' rejected: L0.01_noid ate [F,2F) coverage p 9.03e-16
+      rule 1' rejected: L0.01_id ate c_fac<F SE ratio p 6.00e-14
+      rule 1' rejected: L0.01_id ey1 c_fac<F coverage p 5.97e-06
+      rule 1' rejected: ATT30_0.8_noid ey1 [F,2F) SE ratio p 1.22e-05
+  b=2 F=15: FAIL; rule 1': m 568, min p 1.79e-11 vs 1.76e-05, Holm rejects 6; rule 2' Holm rejects 0; 3'(a) law-average share ate 0.9979, att 0.9926, ey0 0.9985, ey1 0.9994 fail [] (per cell: iid_equal100 ate 0.9975, iid_equal100 ey1 0.9990, iid_equal100 ey0 0.9985, iid_equal100 att 0.9850, iid_equal100_noid ate 0.9940, iid_equal100_noid ey1 0.9985, iid_equal100_noid ey0 0.9955, iid_equal100_noid att 0.9855, ct_equal100 ate 1.0000, ct_equal100 ey1 1.0000, ct_equal100 ey0 1.0000, ct_equal100 att 1.0000); 3'(b) median 1.0127 p90 1.0404
+      rule 2': contrast pass [[4F,inf) n 20601 cov 0.9571 CP 0.9533, [2F,4F) n 27734 cov 0.9619 CP 0.9588, [F,2F) n 39065 cov 0.9523 CP 0.9495] near n 7606 cov 0.9436 CP 0.9364
+      rule 2': arm mean pass [[4F,inf) n 74754 cov 0.9554 CP 0.9534, [2F,4F) n 30514 cov 0.9601 CP 0.9571, [F,2F) n 38175 cov 0.9501 CP 0.9472] near n 7608 cov 0.9419 CP 0.9346
+      rule 2': ATT pass [[4F,inf) n 18149 cov 0.9582 CP 0.9543, [2F,4F) n 32481 cov 0.9542 CP 0.9511, [F,2F) n 4355 cov 0.9646 CP 0.9568] near n 666 cov 0.9745 CP 0.9542 (reported)
+      rule 1' rejected: L0.01_noid ey1 [F,4F/3) SE ratio p 1.79e-11
+      rule 1' rejected: L0.01_noid ey1 [F,2F) SE ratio p 1.89e-10
+      rule 1' rejected: L0.01_noid ate [F,4F/3) SE ratio p 1.29e-08
+      rule 1' rejected: L0.01_noid ate [F,2F) SE ratio p 5.93e-08
+      rule 1' rejected: S0.01_4 ey1 [2F,4F) SE ratio p 1.65e-05
+      rule 1' rejected: S0.01_4 ate [2F,4F) SE ratio p 1.68e-05
+  b=2 F=20: FAIL; rule 1': m 580, min p 2.24e-02 vs 1.72e-05, Holm rejects 0; rule 2' Holm rejects 0; 3'(a) law-average share ate 0.9964, att 0.9876, ey0 0.9981, ey1 0.9983 fail ['att'] (per cell: iid_equal100 ate 0.9930, iid_equal100 ey1 0.9960, iid_equal100 ey0 0.9970, iid_equal100 att 0.9760, iid_equal100_noid ate 0.9925, iid_equal100_noid ey1 0.9970, iid_equal100_noid ey0 0.9955, iid_equal100_noid att 0.9745, ct_equal100 ate 1.0000, ct_equal100 ey1 1.0000, ct_equal100 ey0 1.0000, ct_equal100 att 1.0000); 3'(b) median 1.0127 p90 1.0404
+      rule 2': contrast pass [[4F,inf) n 12872 cov 0.9584 CP 0.9537, [2F,4F) n 18805 cov 0.9578 CP 0.9539, [F,2F) n 48117 cov 0.9575 CP 0.9551] near n 20675 cov 0.9521 CP 0.9482
+      rule 2': arm mean pass [[4F,inf) n 56373 cov 0.9560 CP 0.9537, [2F,4F) n 32837 cov 0.9554 CP 0.9524, [F,2F) n 46625 cov 0.9555 CP 0.9530] near n 20369 cov 0.9496 CP 0.9455
+      rule 2': ATT pass [[4F,inf) n 11952 cov 0.9590 CP 0.9541, [2F,4F) n 30544 cov 0.9545 CP 0.9513, [F,2F) n 11823 cov 0.9575 CP 0.9525] near n 2021 cov 0.9634 CP 0.9512
+  b=2 F=25: FAIL; rule 1': m 590, min p 8.43e-04 vs 1.69e-05, Holm rejects 0; rule 2' Holm rejects 0; 3'(a) law-average share ate 0.9900, att 0.9740, ey0 0.9955, ey1 0.9945 fail ['att'] (per cell: iid_equal100 ate 0.9900, iid_equal100 ey1 0.9945, iid_equal100 ey0 0.9955, iid_equal100 att 0.9625, iid_equal100_noid ate 0.9920, iid_equal100_noid ey1 0.9965, iid_equal100_noid ey0 0.9955, iid_equal100_noid att 0.9635, ct_equal100 ate 0.9890, ct_equal100 ey1 0.9935, ct_equal100 ey0 0.9955, ct_equal100 att 0.9850); 3'(b) median 1.0127 p90 1.0404
+      rule 2': contrast pass [[4F,inf) n 7232 cov 0.9569 CP 0.9503, [2F,4F) n 18108 cov 0.9579 CP 0.9539, [F,2F) n 39591 cov 0.9602 CP 0.9576] near n 24731 cov 0.9589 CP 0.9555
+      rule 2': arm mean pass [[4F,inf) n 40314 cov 0.9565 CP 0.9538, [2F,4F) n 41664 cov 0.9548 CP 0.9521, [F,2F) n 39119 cov 0.9588 CP 0.9561] near n 23506 cov 0.9578 CP 0.9543
+      rule 2': ATT pass [[4F,inf) n 9105 cov 0.9591 CP 0.9535, [2F,4F) n 18991 cov 0.9567 CP 0.9527, [F,2F) n 24948 cov 0.9541 CP 0.9506] near n 4332 cov 0.9580 CP 0.9495
+  b=3 F=10: FAIL; rule 1': m 466, min p 6.82e-89 vs 2.15e-05, Holm rejects 18; rule 2' Holm rejects 2; 3'(a) law-average share ate 0.9990, att 0.9968, ey0 0.9991, ey1 0.9999 fail [] (per cell: iid_equal100 ate 0.9990, iid_equal100 ey1 1.0000, iid_equal100 ey0 0.9990, iid_equal100 att 0.9940, iid_equal100_noid ate 0.9970, iid_equal100_noid ey1 0.9995, iid_equal100_noid ey0 0.9975, iid_equal100_noid att 0.9930, ct_equal100 ate 1.0000, ct_equal100 ey1 1.0000, ct_equal100 ey0 1.0000, ct_equal100 att 1.0000); 3'(b) median 1.0147 p90 1.0465
+      rule 2': contrast fail [[4F,inf) n 31677 cov 0.9601 CP 0.9571, [2F,4F) n 48117 cov 0.9606 CP 0.9583, [F,2F) n 11541 cov 0.9373 CP 0.9312] near n 2305 cov 0.8941 CP 0.8766
+      rule 2': arm mean fail [[4F,inf) n 89210 cov 0.9575 CP 0.9558, [2F,4F) n 46625 cov 0.9584 CP 0.9560, [F,2F) n 11545 cov 0.9324 CP 0.9261] near n 2309 cov 0.8870 CP 0.8690
+      rule 2': ATT pass [[4F,inf) n 42496 cov 0.9571 CP 0.9545, [2F,4F) n 11823 cov 0.9597 CP 0.9549, [F,2F) n 2432 cov 0.9696 CP 0.9594] near n 1425 cov 0.9649 CP 0.9504 (reported)
+      rule 1' rejected: L0.01_noid ey1 [F,4F/3) SE ratio p 6.82e-89
+      rule 1' rejected: L0.01_noid ey1 [F,2F) SE ratio p 4.53e-82
+      rule 1' rejected: L0.01_noid ate [F,4F/3) SE ratio p 6.83e-62
+      rule 1' rejected: L0.01_noid ate [F,2F) SE ratio p 3.33e-58
+      rule 1' rejected: L0.01_id ey1 [F,4F/3) SE ratio p 1.19e-56
+      rule 1' rejected: L0.01_id ey1 [F,2F) SE ratio p 6.82e-48
+      rule 1' rejected: L0.01_id ate [F,4F/3) SE ratio p 7.31e-44
+      rule 1' rejected: L0.01_id ate [F,2F) SE ratio p 9.70e-37
+      rule 1' rejected: L0.01_id ey1 [F,2F) coverage p 8.70e-22
+      rule 1' rejected: L0.01_id ey1 [F,4F/3) coverage p 6.25e-21
+      rule 1' rejected: L0.01_noid ey1 [F,4F/3) coverage p 6.89e-18
+      rule 1' rejected: L0.01_id ate [F,4F/3) coverage p 1.48e-16
+      rule 1' rejected: L0.01_id ey1 c_fac<F SE ratio p 5.27e-16
+      rule 1' rejected: L0.01_noid ate [F,4F/3) coverage p 2.23e-15
+      rule 1' rejected: L0.01_id ate [F,2F) coverage p 4.78e-15
+      rule 1' rejected: L0.01_noid ey1 [F,2F) coverage p 7.93e-14
+      rule 1' rejected: L0.01_id ate c_fac<F SE ratio p 1.05e-10
+      rule 1' rejected: L0.01_noid ate [F,2F) coverage p 4.49e-10
+  b=3 F=15: FAIL; rule 1': m 568, min p 5.38e-09 vs 1.76e-05, Holm rejects 4; rule 2' Holm rejects 0; 3'(a) law-average share ate 0.9979, att 0.9926, ey0 0.9985, ey1 0.9994 fail [] (per cell: iid_equal100 ate 0.9975, iid_equal100 ey1 0.9990, iid_equal100 ey0 0.9985, iid_equal100 att 0.9850, iid_equal100_noid ate 0.9940, iid_equal100_noid ey1 0.9985, iid_equal100_noid ey0 0.9955, iid_equal100_noid att 0.9855, ct_equal100 ate 1.0000, ct_equal100 ey1 1.0000, ct_equal100 ey0 1.0000, ct_equal100 att 1.0000); 3'(b) median 1.0147 p90 1.0465
+      rule 2': contrast pass [[4F,inf) n 20601 cov 0.9593 CP 0.9556, [2F,4F) n 27734 cov 0.9641 CP 0.9611, [F,2F) n 39065 cov 0.9563 CP 0.9536] near n 7606 cov 0.9499 CP 0.9431
+      rule 2': arm mean pass [[4F,inf) n 74754 cov 0.9568 CP 0.9549, [2F,4F) n 30514 cov 0.9629 CP 0.9600, [F,2F) n 38175 cov 0.9536 CP 0.9507] near n 7608 cov 0.9466 CP 0.9396
+      rule 2': ATT pass [[4F,inf) n 18149 cov 0.9595 CP 0.9556, [2F,4F) n 32481 cov 0.9559 CP 0.9529, [F,2F) n 4355 cov 0.9669 CP 0.9593] near n 666 cov 0.9790 CP 0.9601 (reported)
+      rule 1' rejected: L0.01_noid ey1 [F,4F/3) SE ratio p 5.38e-09
+      rule 1' rejected: L0.01_noid ey1 [F,2F) SE ratio p 4.04e-08
+      rule 1' rejected: L0.01_noid ate [F,4F/3) SE ratio p 1.33e-06
+      rule 1' rejected: L0.01_noid ate [F,2F) SE ratio p 4.97e-06
+  b=3 F=20: FAIL; rule 1': m 580, min p 7.93e-02 vs 1.72e-05, Holm rejects 0; rule 2' Holm rejects 0; 3'(a) law-average share ate 0.9964, att 0.9876, ey0 0.9981, ey1 0.9983 fail ['att'] (per cell: iid_equal100 ate 0.9930, iid_equal100 ey1 0.9960, iid_equal100 ey0 0.9970, iid_equal100 att 0.9760, iid_equal100_noid ate 0.9925, iid_equal100_noid ey1 0.9970, iid_equal100_noid ey0 0.9955, iid_equal100_noid att 0.9745, ct_equal100 ate 1.0000, ct_equal100 ey1 1.0000, ct_equal100 ey0 1.0000, ct_equal100 att 1.0000); 3'(b) median 1.0147 p90 1.0465
+      rule 2': contrast pass [[4F,inf) n 12872 cov 0.9602 CP 0.9556, [2F,4F) n 18805 cov 0.9600 CP 0.9561, [F,2F) n 48117 cov 0.9606 CP 0.9583] near n 20675 cov 0.9562 CP 0.9524
+      rule 2': arm mean pass [[4F,inf) n 56373 cov 0.9573 CP 0.9550, [2F,4F) n 32837 cov 0.9580 CP 0.9550, [F,2F) n 46625 cov 0.9584 CP 0.9560] near n 20369 cov 0.9529 CP 0.9490
+      rule 2': ATT pass [[4F,inf) n 11952 cov 0.9603 CP 0.9555, [2F,4F) n 30544 cov 0.9559 CP 0.9528, [F,2F) n 11823 cov 0.9597 CP 0.9549] near n 2021 cov 0.9654 CP 0.9535
+  b=3 F=25: FAIL; rule 1': m 590, min p 3.18e-03 vs 1.69e-05, Holm rejects 0; rule 2' Holm rejects 0; 3'(a) law-average share ate 0.9900, att 0.9740, ey0 0.9955, ey1 0.9945 fail ['att'] (per cell: iid_equal100 ate 0.9900, iid_equal100 ey1 0.9945, iid_equal100 ey0 0.9955, iid_equal100 att 0.9625, iid_equal100_noid ate 0.9920, iid_equal100_noid ey1 0.9965, iid_equal100_noid ey0 0.9955, iid_equal100_noid att 0.9635, ct_equal100 ate 0.9890, ct_equal100 ey1 0.9935, ct_equal100 ey0 0.9955, ct_equal100 att 0.9850); 3'(b) median 1.0147 p90 1.0465
+      rule 2': contrast pass [[4F,inf) n 7232 cov 0.9588 CP 0.9524, [2F,4F) n 18108 cov 0.9599 CP 0.9560, [F,2F) n 39591 cov 0.9628 CP 0.9603] near n 24731 cov 0.9619 CP 0.9586
+      rule 2': arm mean pass [[4F,inf) n 40314 cov 0.9576 CP 0.9549, [2F,4F) n 41664 cov 0.9569 CP 0.9543, [F,2F) n 39119 cov 0.9614 CP 0.9588] near n 23506 cov 0.9604 CP 0.9570
+      rule 2': ATT pass [[4F,inf) n 9105 cov 0.9607 CP 0.9551, [2F,4F) n 18991 cov 0.9580 CP 0.9541, [F,2F) n 24948 cov 0.9558 CP 0.9524] near n 4332 cov 0.9605 CP 0.9523
+  b=4 F=10: FAIL; rule 1': m 466, min p 3.49e-76 vs 2.15e-05, Holm rejects 18; rule 2' Holm rejects 2; 3'(a) law-average share ate 0.9990, att 0.9968, ey0 0.9991, ey1 0.9999 fail [] (per cell: iid_equal100 ate 0.9990, iid_equal100 ey1 1.0000, iid_equal100 ey0 0.9990, iid_equal100 att 0.9940, iid_equal100_noid ate 0.9970, iid_equal100_noid ey1 0.9995, iid_equal100_noid ey0 0.9975, iid_equal100_noid att 0.9930, ct_equal100 ate 1.0000, ct_equal100 ey1 1.0000, ct_equal100 ey0 1.0000, ct_equal100 att 1.0000); 3'(b) median 1.0166 p90 1.0526
+      rule 2': contrast fail [[4F,inf) n 31677 cov 0.9618 CP 0.9589, [2F,4F) n 48117 cov 0.9635 CP 0.9612, [F,2F) n 11541 cov 0.9426 CP 0.9368] near n 2305 cov 0.9028 CP 0.8859
+      rule 2': arm mean fail [[4F,inf) n 89210 cov 0.9592 CP 0.9574, [2F,4F) n 46625 cov 0.9612 CP 0.9588, [F,2F) n 11545 cov 0.9369 CP 0.9309] near n 2309 cov 0.8935 CP 0.8759
+      rule 2': ATT pass [[4F,inf) n 42496 cov 0.9585 CP 0.9560, [2F,4F) n 11823 cov 0.9618 CP 0.9570, [F,2F) n 2432 cov 0.9741 CP 0.9646] near n 1425 cov 0.9684 CP 0.9545 (reported)
+      rule 1' rejected: L0.01_noid ey1 [F,4F/3) SE ratio p 3.49e-76
+      rule 1' rejected: L0.01_noid ey1 [F,2F) SE ratio p 6.90e-68
+      rule 1' rejected: L0.01_noid ate [F,4F/3) SE ratio p 6.84e-52
+      rule 1' rejected: L0.01_noid ate [F,2F) SE ratio p 1.06e-46
+      rule 1' rejected: L0.01_id ey1 [F,4F/3) SE ratio p 2.87e-46
+      rule 1' rejected: L0.01_id ey1 [F,2F) SE ratio p 2.05e-36
+      rule 1' rejected: L0.01_id ate [F,4F/3) SE ratio p 3.46e-35
+      rule 1' rejected: L0.01_id ate [F,2F) SE ratio p 7.11e-27
+      rule 1' rejected: L0.01_id ey1 [F,4F/3) coverage p 1.09e-18
+      rule 1' rejected: L0.01_id ey1 [F,2F) coverage p 5.70e-18
+      rule 1' rejected: L0.01_noid ey1 [F,4F/3) coverage p 2.23e-15
+      rule 1' rejected: L0.01_id ate [F,4F/3) coverage p 2.21e-13
+      rule 1' rejected: L0.01_id ey1 c_fac<F SE ratio p 1.48e-12
+      rule 1' rejected: L0.01_noid ate [F,4F/3) coverage p 6.24e-12
+      rule 1' rejected: L0.01_noid ey1 [F,2F) coverage p 2.92e-11
+      rule 1' rejected: L0.01_id ate [F,2F) coverage p 1.22e-10
+      rule 1' rejected: L0.01_id ate c_fac<F SE ratio p 3.35e-08
+      rule 1' rejected: L0.01_noid ate [F,2F) coverage p 6.49e-07
+  b=4 F=15: FAIL; rule 1': m 568, min p 5.38e-07 vs 1.76e-05, Holm rejects 2; rule 2' Holm rejects 0; 3'(a) law-average share ate 0.9979, att 0.9926, ey0 0.9985, ey1 0.9994 fail [] (per cell: iid_equal100 ate 0.9975, iid_equal100 ey1 0.9990, iid_equal100 ey0 0.9985, iid_equal100 att 0.9850, iid_equal100_noid ate 0.9940, iid_equal100_noid ey1 0.9985, iid_equal100_noid ey0 0.9955, iid_equal100_noid att 0.9855, ct_equal100 ate 1.0000, ct_equal100 ey1 1.0000, ct_equal100 ey0 1.0000, ct_equal100 att 1.0000); 3'(b) median 1.0166 p90 1.0526
+      rule 2': contrast pass [[4F,inf) n 20601 cov 0.9608 CP 0.9572, [2F,4F) n 27734 cov 0.9661 CP 0.9632, [F,2F) n 39065 cov 0.9599 CP 0.9572] near n 7606 cov 0.9541 CP 0.9476
+      rule 2': arm mean pass [[4F,inf) n 74754 cov 0.9584 CP 0.9565, [2F,4F) n 30514 cov 0.9647 CP 0.9619, [F,2F) n 38175 cov 0.9569 CP 0.9542] near n 7608 cov 0.9506 CP 0.9438
+      rule 2': ATT pass [[4F,inf) n 18149 cov 0.9604 CP 0.9566, [2F,4F) n 32481 cov 0.9576 CP 0.9547, [F,2F) n 4355 cov 0.9701 CP 0.9629] near n 666 cov 0.9850 CP 0.9681 (reported)
+      rule 1' rejected: L0.01_noid ey1 [F,4F/3) SE ratio p 5.38e-07
+      rule 1' rejected: L0.01_noid ey1 [F,2F) SE ratio p 2.99e-06
+  b=4 F=20: FAIL; rule 1': m 580, min p 2.00e-01 vs 1.72e-05, Holm rejects 0; rule 2' Holm rejects 0; 3'(a) law-average share ate 0.9964, att 0.9876, ey0 0.9981, ey1 0.9983 fail ['att'] (per cell: iid_equal100 ate 0.9930, iid_equal100 ey1 0.9960, iid_equal100 ey0 0.9970, iid_equal100 att 0.9760, iid_equal100_noid ate 0.9925, iid_equal100_noid ey1 0.9970, iid_equal100_noid ey0 0.9955, iid_equal100_noid att 0.9745, ct_equal100 ate 1.0000, ct_equal100 ey1 1.0000, ct_equal100 ey0 1.0000, ct_equal100 att 1.0000); 3'(b) median 1.0166 p90 1.0526
+      rule 2': contrast pass [[4F,inf) n 12872 cov 0.9616 CP 0.9570, [2F,4F) n 18805 cov 0.9619 CP 0.9582, [F,2F) n 48117 cov 0.9635 CP 0.9612] near n 20675 cov 0.9600 CP 0.9564
+      rule 2': arm mean pass [[4F,inf) n 56373 cov 0.9588 CP 0.9566, [2F,4F) n 32837 cov 0.9597 CP 0.9568, [F,2F) n 46625 cov 0.9612 CP 0.9588] near n 20369 cov 0.9566 CP 0.9527
+      rule 2': ATT pass [[4F,inf) n 11952 cov 0.9611 CP 0.9563, [2F,4F) n 30544 cov 0.9575 CP 0.9545, [F,2F) n 11823 cov 0.9618 CP 0.9570] near n 2021 cov 0.9668 CP 0.9552
+  b=4 F=25: FAIL; rule 1': m 590, min p 9.82e-03 vs 1.69e-05, Holm rejects 0; rule 2' Holm rejects 0; 3'(a) law-average share ate 0.9900, att 0.9740, ey0 0.9955, ey1 0.9945 fail ['att'] (per cell: iid_equal100 ate 0.9900, iid_equal100 ey1 0.9945, iid_equal100 ey0 0.9955, iid_equal100 att 0.9625, iid_equal100_noid ate 0.9920, iid_equal100_noid ey1 0.9965, iid_equal100_noid ey0 0.9955, iid_equal100_noid att 0.9635, ct_equal100 ate 0.9890, ct_equal100 ey1 0.9935, ct_equal100 ey0 0.9955, ct_equal100 att 0.9850); 3'(b) median 1.0166 p90 1.0526
+      rule 2': contrast pass [[4F,inf) n 7232 cov 0.9602 CP 0.9539, [2F,4F) n 18108 cov 0.9617 CP 0.9578, [F,2F) n 39591 cov 0.9652 CP 0.9628] near n 24731 cov 0.9646 CP 0.9615
+      rule 2': arm mean pass [[4F,inf) n 40314 cov 0.9589 CP 0.9563, [2F,4F) n 41664 cov 0.9587 CP 0.9561, [F,2F) n 39119 cov 0.9637 CP 0.9612] near n 23506 cov 0.9629 CP 0.9597
+      rule 2': ATT pass [[4F,inf) n 9105 cov 0.9613 CP 0.9558, [2F,4F) n 18991 cov 0.9593 CP 0.9555, [F,2F) n 24948 cov 0.9579 CP 0.9545] near n 4332 cov 0.9640 CP 0.9561
+
+SELECTED: none
+RULE 6': no (b, F) passes on the cross-fitted groups

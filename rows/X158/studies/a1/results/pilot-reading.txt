@@ -1,0 +1,11 @@
+
+CONTRAST PILOT (1000/1000 replicates, refused 0/1000 (0.00%))
+  Kish about 32 (0.4, 0.1): pilot gap 0.110 (0.0104), TMLE 0.845, one-step 0.955; at R = 4,000: general 1.000, not general 0.000, inconclusive -0.000
+  Kish about 32 (0.4, 4.9): pilot gap 0.060 (0.0084), TMLE 0.889, one-step 0.949; at R = 4,000: general 0.991, not general 0.000, inconclusive 0.009
+  Kish about 32 band (pairs taken as independent): common general 0.991, common not general 0.000, common inconclusive -0.000, mixed not general + inconclusive 0.000, mixed involving general 0.009
+  Kish about 175 (1.0, 0.5): pilot gap 0.027 (0.0060), TMLE 0.921, one-step 0.948; at R = 4,000: general 0.000, not general 0.010, inconclusive 0.990
+  Kish about 175 (1.0, 4.5): pilot gap 0.016 (0.0042), TMLE 0.940, one-step 0.956; at R = 4,000: general 0.000, not general 0.971, inconclusive 0.029
+  Kish about 175 band (pairs taken as independent): common general 0.000, common not general 0.010, common inconclusive 0.029, mixed not general + inconclusive 0.962, mixed involving general 0.000
+  reading (0.5, 0.25): TMLE 0.903, gap 0.051 (0.0080), supported 100%
+  reading (0.5, 4.75): TMLE 0.930, gap 0.025 (0.0049), supported 100%
+  reading (1.0, 0.1): TMLE 0.888, gap 0.067 (0.0088), supported 99%

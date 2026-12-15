@@ -1,0 +1,4 @@
+/tmp/claude-0/x151-regen-few-cluster-confirm-out/rows-0.csv.gz
+/tmp/claude-0/x151-regen-few-cluster-confirm/tests/studies/few_cluster_confirm.py:583: DtypeWarning: Columns (7: error, 8: trace, 13: trigger, 15: covered, 16: covered_reduced_df, 18: oracle_covered) have mixed types. Specify dtype option on import or set low_memory=False.
+  [pd.read_csv(part, keep_default_na=False, na_values=[""]) for part in parts],
+not confirmed; readings {'adequate': 112}; gating cells 112; defect rows 670755 (max sandwich gap 0.775); lost fits 26

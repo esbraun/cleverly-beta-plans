@@ -1,6 +1,6 @@
 # cleverly plans
 
-Private planning repo for [esbraun/cleverly-tmle](https://github.com/esbraun/cleverly-tmle). It
+Public planning repo for [esbraun/cleverly-tmle](https://github.com/esbraun/cleverly-tmle). It
 holds the tracker of open work, the working rules, open rows' plans and reviews, and an archive of
 finished rows. Plans never enter a cleverly-tmle commit.
 
@@ -30,10 +30,12 @@ their step does not use.
 | What is open, who owns it, what is next, in what order? | [TRACKER.md](TRACKER.md) |
 | How does a row move from plan to merge? Who does what? How do I close a row? | [guide/process.md](guide/process.md) |
 | How do I design, review, brief, run or read a study? What do I do with a red cell? | [guide/studies.md](guide/studies.md) |
+| Where should Python studies run? How do I use the Google VM fallback? | [Placement](guide/studies.md#where-a-study-runs) and [VM instructions](guide/study-vm.md) |
 | Is this extension allowed? Which estimator form? How do I cite? | [guide/science.md](guide/science.md) |
 | Why does this command fail here? What are the machine limits and traps? | [guide/environment.md](guide/environment.md) |
 | What prompt do I give a subagent for this step? | [guide/step-prompts.md](guide/step-prompts.md) |
 | What did Eric decide about X? | [guide/decisions.md](guide/decisions.md) |
+| How do I keep token use down? What is on trial? | [guide/tokens.md](guide/tokens.md) |
 | Which model and effort for this step? | Eric's project instructions |
 | What is the spec of an open roadmap item? | cleverly-tmle `docs/roadmap.md` |
 | What happened to a finished row, and where are its files? | [archive/INDEX.md](archive/INDEX.md) |
@@ -53,6 +55,7 @@ tools/               plans_check.py (layout checker), plans.py (new-row, close-r
                      branches.py and branch-keep.txt (weekly stale-branch cleanup),
                      scratch.py (weekly leftover-scratch sweep),
                      tracker_drift.py (TRACKER against git and GitHub, every three hours)
+                     wait_run.py (a runner's hour-long blocking check)
 .claude/             Claude Code hooks that run the checker during a session
 cloud-setup.sh       the cloud environment's setup script
 ```
