@@ -105,7 +105,7 @@ below copy them, and [audit-evidence-X166.md](../X137/audit-evidence-X166.md) ho
 | g-formula R0 (100k x 100), extrapolated | about 5,200 (slow class) | about 13 | | X166-F1 (memory); the time is the method's own GLM fits and simulation, a note to X137 |
 | gcomp R0 (100k x 100), cold / warm | 413 / 392 | 2.85 | 5.8 | pass (usable) |
 | ipw R0 (100k x 100), cold / warm | 401 / 411 | 8.15 | 21.9 | X166-F9 (memory; time usable) |
-| g-formula 20k x 100 after the F1 fix (#1158) | 773 | 1.41 | 14.8 | the chunk tables, capped near 1 GB; 40k x 100 confirms the slope |
+| g-formula 20k x 100 / 40k x 100 after the F1 fix (#1158) | 778 / 1,589 | 1.41 / 1.60 | 14.7 / 8.2 | F1 fixed: the peak grows about 0.19 GB per 20k units, so R0 extrapolates to about 2.2 GB (about 5 designs), under the major line |
 
 R1 (CatBoost) reaches only gcomp's outcome and pseudo-outcome and ipw's treatment and censoring
 models, and the g-formula's outcome model; its learner time is the cell's, and the overhead is the
