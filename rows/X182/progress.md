@@ -2,23 +2,19 @@
 
 ## Current state
 
-- State (2026-12-15 ~19:00Z, this thread cmsg_013CscbJrJhves7imeu355zq1eqc9xsgThGZRYT71btgv6,
-  plans branch `claude/x182-plans-f13`):
-  1. X182-F13: Eric chose STRICT 2026-12-15 (card). Implemented on cleverly-tmle
-     `claude/x182-f13`, PR #1160 (CI running): `cluster_size` key option, `CLUSTER_LIMITS` for
-     all 31 clustered rows recomputed by `tests/studies/evidence/cluster_limits.py`. Review 1
-     (Opus): no blocker; M1 fixed (G05.cross_fitted kept at (1.0, 1.0): its band and dynamic
-     contrast were measured only on equal clusters). Merge on green.
-  2. X182-F18 (filed from C5; score assessment ignores cluster sizes): fix on
-     `claude/x182-f18` (stacked on F13), tests pass; implementation review running. PR after
+- State (2026-12-15 ~20:00Z, this thread cmsg_013CscbJrJhves7imeu355zq1eqc9xsgThGZRYT71btgv6,
+  plans branch `claude/x182-a3`):
+  1. X182-F13 (strict, Eric 12-15): cleverly-tmle PR #1160 `claude/x182-f13`, CI running.
+     Merge on green.
+  2. X182-F18: `claude/x182-f18` (F13 merged in), review 1 minors fixed (73041c17). PR after
      #1160 merges.
-  3. C5 X145 cross-check: read (coverage.md); only F18 found.
-  4. F14 (minor): open; needs a design choice with evidence (cluster count at fixed imbalance).
-  5. A3: 29 pending refusal-table rows (coverage.md).
-- F8, F10, F12, F15-F17, X165-F6: done (see log).
+  3. A3 done: p17 triggered the last 29 rows; four rows corrected in X182-F19, PR #1164.
+  4. F14 (minor): needs Eric's choice (per-row smallest measured cluster count, or keep the
+     library-wide 40 floor); asked on a card 2026-12-15.
+- F8, F10, F12, F15-F17, X165-F6: done (see log). Plans #1619 merged (F18 filed, fix rows 9x/9y).
 - Running jobs: none for X182.
-- Open decisions: none.
-- Next step: merge #1160 on green; open and merge the F18 PR; F14; the 29 A3 rows; close the row.
+- Open decisions: F14 (card to Eric).
+- Next step: merge #1160, F18 PR, #1164; F14 per Eric; close the row.
 
 ## Log
 
@@ -59,3 +55,6 @@ One dated entry per step, newest last.
 - 2026-12-15: resumed after the usage pause. Eric chose strict cluster sizes for F13. F13
   implemented and reviewed (PR #1160). C5 cross-check read (X145 harness, no mismatches);
   filed X182-F18 and wrote its fix (`claude/x182-f18`).
+- 2026-12-15: plans #1619 merged. F18 review 1: no blocker; minors fixed (cluster_sizes code only
+  where the clustered cell was measured, weight-mass witness, docs). A3: p17 triggered the 29
+  remaining refusal rows; all raise their code; X182-F19 (four row texts) fixed in #1164.
