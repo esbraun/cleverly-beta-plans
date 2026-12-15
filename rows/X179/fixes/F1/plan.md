@@ -1,7 +1,7 @@
 # X179-F1 fix plan: state the learner checks' cost before they run
 
-Rev 2, 2026-12-15 (plan review 1: 1 blocker, 4 major, 4 minor, all taken; see "Review 1" at the
-end). Finding:
+Rev 3, 2026-12-15 (plan review 1: 1 blocker, 4 major, 4 minor; review 2 of rev 2: 1 major,
+3 minor; all taken, see the review tables at the end). Finding:
 [X179-F1](../../../../external-review/library-audit-2026-12-06/findings/X179-F1.md) (major, time;
 fix table 9u). Code at cleverly-tmle `0452affd` (main after #1157):
 `src/cleverly/validation/_learner_assessment.py` (`learner_assessment` line 2746, the check order
@@ -31,10 +31,13 @@ Runner A's `R1-default` (default swaps) is still running.
   `_swaps_check` would arrive after drift had already run.
 - **What is priced, per refitting check.** Each check already knows its refit count before it
   runs. The new step turns each count into one learner-fit record:
-  - `overfit_gap`, `drift`: refits of the fit's own estimator. One refit is priced with
-    `refit_plan(result)` and counted at the check's planned refits (drift at its upper bound,
-    80 or 81, stated as "at most"). Drift refits train on half or a quarter of the rows, so the
-    full-data price is an upper bound, and the text says so.
+  - `overfit_gap`: its refit flips `cross_fit` (an in-sample fit gets a cross-fitted refit, and
+    the reverse), so it is priced from the gap's own configured estimator, the one
+    `_overfit_gap_check` builds, with its `_planned_refit` and the fit's `frozen_seeds`.
+  - `drift`: refits of the fit's own estimator, one priced with `refit_plan(result)` and
+    counted at the check's upper bound (`DRIFT_MAX_DRAWS` per share, plus 1 when the fit set no
+    `random_state`), stated as "at most". Drift refits train on half or a quarter of the rows,
+    so the full-data price is a further upper bound, and the text says so.
   - `swaps`: each set (the baseline and each alternative) is priced from its own estimator's
     preview, at the swap's first seed (`random_state=seeds[0]`, which the survival preview
     requires; the swaps pass no frozen folds), counted `SWAP_SEEDS` times.
@@ -80,7 +83,7 @@ Runner A's `R1-default` (default swaps) is still running.
 
 The warning and the statements change no number.
 
-## 3. The default flexible swap: the default library, in every family
+## 3. The default flexible swap: the default library on point and mediation fits
 
 - **Point fits keep the default library.** The swap's purpose is the one single-data sign of a
   learner that is inconsistent for its target: a move under a flexible learner. The default
@@ -91,15 +94,23 @@ The warning and the statements change no number.
   cheaper, poorer option. When the user's own learner is boosting, the library may lean on its
   boosting member, so the swap can still miss a boosting-specific error. That limit is stated in
   the check's `cannot_show` text.
-- **Mediation and continuous-time survival gain the default library.** Their default sets are
-  main-terms only (`mediation_default_alternatives`: GLM in every role; `cs_default_alternatives`:
-  main-terms Cox and a GLM propensity). The code says the library was left out for cost alone
-  ("its refits take minutes where the GLM's take seconds"). With the cost now stated and warned,
-  that reason no longer holds, and a parametric-only swap cannot show dependence on a flexible
-  learner. Each family's default set becomes {main-terms set, "default library"}, the library
-  dropped where the fit already uses it in every role. `MEDIATION_DEFAULT_SWAPS_LINE` is removed.
-  Tests that run these swaps with defaults on unit data pass explicit `alternatives=` so the
-  fast suite does not refit the library.
+- **Mediation gains the default library.** Its default set is a GLM in every role
+  (`mediation_default_alternatives`), and the code says the library was left out for cost
+  alone ("its refits take minutes where the GLM's take seconds"). With the cost now stated and
+  warned, that reason no longer holds, and a parametric-only swap cannot show dependence on a
+  flexible learner. Mediation cross-fits by default. The default set becomes {"GLM", "default
+  library"}, the library dropped where every role already uses it, and
+  `MEDIATION_DEFAULT_SWAPS_LINE` is removed. Unit tests that run mediation swaps pass explicit
+  `alternatives=` to stay fast, and a `plan_only` test asserts the default set's composition
+  (section 5), so the default stays tested.
+- **Continuous-time survival keeps its set, and the gap is stated.** In that engine the
+  "default library" is three Cox models and the treatment default is a main-terms and L1
+  logistic selection (`survival/cox.py`, `engine.py`), so a library swap adds no flexible
+  learner, and a single swapped learner sets only the treatment role. The library has no
+  flexible hazard learner to swap in. The swaps' reading on a continuous-time fit says so ("no
+  flexible hazard learner is available to swap in; the swap reads dependence on main-terms
+  choices only"), and the check's `cannot_show` text names it. The set is priced like the
+  others.
 
 ## 4. Docs
 
@@ -118,14 +129,16 @@ The warning and the statements change no number.
 
 ## 5. Tests (`tests/unit/test_learner_check_cost.py`, new)
 
-1. **Independent price.** On a point fit with `LogisticRegression` learners,
+1. **Independent swap price.** On a point fit with `LogisticRegression` learners,
    `learners(plan_only=True)["swaps"].values["default_library_fits"]` equals `SWAP_SEEDS` times
-   the priced fits of a fresh estimator of the same class with every learner at `None`, priced
-   with its own `_planned_fits(data)` (a path the implementation does not use).
-2. **Mutation control, automated.** On the same fit, the swaps' priced fits differ from
-   `SWAP_SEEDS` times `refit_plan(result)` (the baseline), so pricing the baseline in place of
-   the swapped set fails test 1. A second fit whose own learners are the default library has
-   `default_library_fits` equal to that baseline price times the drift count on `drift`.
+   the priced fits of a fresh estimator built with the fit's configuration (`n_folds`,
+   `cross_fit`, seed) and `outcome_learner` and `treatment_learner` at `None`, priced with its
+   own `_planned_fits(data)`, a path the implementation does not use. Pricing the baseline in
+   place of the swapped set gives 0 here and fails the test.
+2. **Independent drift price.** On a fit whose own learners are the default library (small
+   data, plan only), `drift`'s `default_library_fits` equals that fresh estimator's priced fits
+   times `DRIFT_MAX_DRAWS` times the number of shares, plus one when no `random_state` was set.
+   A wrong count or a missing share fails it.
 3. **Warning order.** With `LINE_HOURS` monkeypatched to a tiny value, a default
    `learners()` raises one `CostWarning` before any check runs: a patched `_refit` and a patched
    calibration step that record calls show none ran before the warning. The message names
@@ -135,13 +148,16 @@ The warning and the statements change no number.
 5. **Every family is priced or says why.** Point, mediation (default set), LTMLE, continuous-time
    survival (where the preview needs `random_state`) and an augmented trial each produce a plan
    whose swaps either carry `default_library_fits` or name the set not priced. None raises.
-6. **Report and assess.** `LearnerAssessment.summary()` and the `assess()` row print the call's
+6. **Default sets.** `plan_only` on a mediation fit lists the swaps {"GLM", "default
+   library"}; on a continuous-time fit it lists the main-terms set and carries the no-flexible-
+   hazard sentence.
+7. **Report and assess.** `LearnerAssessment.summary()` and the `assess()` row print the call's
    priced cost on a plan.
-7. Hand-run extra, recorded in the PR body: with the warning call removed, test 3 fails.
+8. Hand-run extra, recorded in the PR body: with the warning call removed, test 3 fails.
 
 Study moved: none. Every `learners()` call in `tests/studies/*_cells.py` passes explicit
-`checks=`, and none includes swaps (review 1, item 9). The mediation and survival default-set
-change moves no registered study for the same reason.
+`checks=`, and none includes swaps (review 1, item 9). The mediation default-set change moves no
+registered study for the same reason.
 
 ## 6. Scale evidence
 
@@ -171,3 +187,12 @@ coverage.md C6.
 | 7 | minor: section 3's reason wrong; mediation and survival left without a flexible default | oracle-inequality reason; mediation and survival gain the library (sec. 3) |
 | 8 | minor: `-W error` low risk | unit tests that run family default swaps pass explicit `alternatives=` (sec. 3) |
 | 9 | confirmed: no study moves | kept (sec. 5) |
+
+## Review 2 (2026-12-15, of rev 2) and what changed
+
+| # | finding | change |
+| --- | --- | --- |
+| 1 | major: survival's "default library" is three Cox models; a single swap sets only the treatment role, so the change adds no flexible learner | survival change dropped; the missing flexible hazard learner is stated in the reading and `cannot_show` (sec. 3) |
+| 2 | minor: mediation tests would stop testing the default set | `plan_only` composition test (sec. 5, test 6) |
+| 3 | minor: `refit_plan(result)` misprices the overfit gap, whose refit flips `cross_fit` | gap priced from its own configured estimator (sec. 1) |
+| 4 | minor: test 1 needs the fit's configuration; test 2 trivial and tautological | test 1 copies the configuration; test 2 checks drift against an independent price (sec. 5) |
