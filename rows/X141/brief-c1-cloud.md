@@ -1,6 +1,6 @@
 # X141 C1 runner brief (cloud, sharded): adaptive TMLE primary replicates with the dense hook
 
-Status: READY once C1 design review 9 agrees (2026-12-15). Replaces `brief-c1-2.md` for the rest
+Status: READY (2026-12-15). C1 design review 9: ready. Replaces `brief-c1-2.md` for the rest
 of C1. The laptop is offline, and the selective study stopped there at 1,186 of 4,800
 replicates (all matching), with its records and checkpoints on the laptop. The trial study
 passed on the laptop at `874e935c` (47,600 of 47,600 match, plans branch
@@ -108,7 +108,7 @@ git add -A -f x141-c1
 git diff --cached --quiet || git commit -qm "X141 C1 $S shard $I/$K checkpoint"
 git push -q origin HEAD:$B
 ondisk=$(find $W/checkpoints -name '*.pkl.gz' | wc -l)
-[ "$(git rev-parse HEAD)" = "$(git ls-remote origin refs/heads/$B | cut -f1)" ]
+[ "$(git rev-parse HEAD)" = "$(git ls-remote origin refs/heads/$B | cut -f1)" ] || { echo "branch tip is not the pushed commit"; exit 1; }
 tracked=$(git ls-files x141-c1 | grep -c '\.pkl\.gz$' || true)
 [ "$tracked" -eq "$ondisk" ] || { echo "checkpoints tracked $tracked, on disk $ondisk"; exit 1; }
 EOF
@@ -158,7 +158,8 @@ python /home/user/cleverly-beta-plans/tools/wait_run.py --pid $(cat $D/pid) --lo
   --checkpoint-cmd "bash /tmp/x141/push.sh"
 ```
 
-- `running`: call again.
+- `running`: call again. If the long Bash timeout is refused, use `--max-minutes 9` with timeout
+  `600000` and keep `--checkpoint-every 45` (pushes then come every 45 minutes across calls).
 - **Rate check**: note each call's `progress`. Expected growth per 50-minute call is about 100
   (selective) or 2,600 (trial). If two calls in a row grow by less than half that, tell the X141
   thread once, with the two counts (and keep running).
@@ -181,6 +182,9 @@ tail -50 $D/stdout.log > $W/stdout-tail.txt
 cd /tmp/x141/ckpt-$S-$I && git add -A -f x141-c1 && git commit -qm "X141 C1 $S shard $I/$K results" && git push -q origin HEAD:$B
 git rev-parse HEAD
 ```
+
+If any line of this block fails, it is safe to run the whole block again; report only once it
+prints a commit.
 
 Report to the X141 thread in one message: from `summary.json`, `complete`, `match`,
 `replicates`, `expected`, `replicates_failed`, `replicates_mismatched` and the length of

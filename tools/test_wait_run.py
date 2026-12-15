@@ -7,6 +7,7 @@ import io
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 from pathlib import Path
 
@@ -47,6 +48,16 @@ class WaitRunTest(unittest.TestCase):
             proc.wait()
         self.assertIn("ckpt=ok", second)
         self.assertTrue(marker.exists())
+
+    def test_a_timed_out_command_loses_its_children(self) -> None:
+        marker = self.tmp / "late"
+        started = time.monotonic()
+        ok, text = wait_run.run_shell(f"(sleep 3; touch {marker}) & wait", timeout=0.5)
+        self.assertFalse(ok)
+        self.assertEqual(text, "timeout")
+        self.assertLess(time.monotonic() - started, 2.5)
+        time.sleep(3.5)
+        self.assertFalse(marker.exists())
 
     def test_running_returns_at_deadline(self) -> None:
         proc = self.spawn(30)

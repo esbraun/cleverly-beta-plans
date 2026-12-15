@@ -285,3 +285,9 @@ Brief, `tools/wait_run.py`, `rows/X141/c1/refit_keys.py`; code unchanged (`12913
   fit writes no row (it goes to `failures.csv`), and neither committed parquet has a missing
   value, so a NaN can only come from a non-failing fit with a missing standard error, which the
   row-thread reading checks by eye. 5: `progress.md` updated.
+- **Nits.** 1: `wait_run.py` now creates the log's directory before its stamp. 2: `run_shell`
+  runs the command in its own session and kills the process group on timeout (test added); a
+  push gets the reserve less a minute (240 s at 50 minutes). 3: `refit_keys.py` takes the first
+  50 of `over_tolerance`. 4: the selective smoke showed the run-commit refit equal to the shard
+  row; the plan's reading keeps that check. 5: step 5 names the 9-minute fallback with
+  `--checkpoint-every 45`.
