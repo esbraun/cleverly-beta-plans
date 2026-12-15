@@ -41,10 +41,9 @@ Read first:
   - `CensoredPIT.curve` and `LocalCalibration.curve` take `"visit"`, and `LocalCalibration` gains
     `form`. Part A's and Part B's callers, tests, docs and plot paths use the mapping.
   - Refusals and withheld clocks follow plan-C section 2.6.
-  - Fail-only verdicts (X179-F3, decision 2026-12-02): a covered reading of Part A's, Part B's or
-    Part C's prints `passed=False` on a rejection at 5% and `passed=None` otherwise, with its
-    `scope_sentence`. Plot and assessment wording key on the scope sentence. This is result-neutral,
-    because the studies read rejections only.
+  - Fail-only verdicts (X179-F3): Part B (#1156) brought them to Parts A and B; this extends them
+    to the path readings, so a licensed non-rejection prints `passed=None` with its
+    `scope_sentence`.
 - **Licence.**
   - Two new instruments, `path_pit` and `path_step`, with one rule per clock and nine L2 rows.
   - A row covers a composition only where the study ran both a passing fitted size cell and a
@@ -58,28 +57,35 @@ Read first:
   - P0 fixed the effect sizes on Fix-21's windowed fits and moved the continuous-time drift cells
     to $n = 4000$ and $n = 8000$.
   - An Opus study design review and a post-window check came first.
-  - Three cloud shards ran the declared run at b07f56f7, and the merge is f31e6f09.
+  - Three cloud shards ran the declared run at b07f56f7 (merge f31e6f09). After it, X171-F7
+    (#1144) changed the `ContinuousLongitudinalTMLE` window (baseline previous treatment 0.5 and a
+    `1{k=0}` column), so CF1's refit no longer reproduced. An Opus check
+    (`rows/X131/study-C-f7-check.md`) chose a full rerun with no pilot. The rerun ran at 041cd884,
+    which pins the window width and the column the laws read, and a plain-likelihood
+    `LogisticRegression` mechanism; its merged result is 21a66c04.
+  - The LTMLE cells (LF*, LO1, L1LD, LC, M1 to M3) and the true-hazard CT cells (CO1, CO2)
+    reproduce the first run. Every fitted CT cell moved; the table below gives the rerun.
 - **Registration.** The study joins:
   - the evidence registry, descriptions, measured cell, interval and asymmetric audits;
   - `EXEMPT_STUDIES` and the endpoint-gated verdict check;
   - the validation grid and the method-evidence index, with its own page and fixture README.
   The design (`rows/X131/registration-C.md`) had an Opus review: 6 majors, all adopted in rev 2.
 
-### Result
+#### Result
 
 Every one of the 62 gated cells passes. No reading is a defect suspect.
 
 | reading | rates |
 | --- | --- |
-| size, fitted hazards (LF1, LF5 to LF7, CF1; 3,000 each) | 0.0003 to 0.018 |
+| size, fitted hazards (LF1, LF5 to LF7, CF1; 3,000 each) | 0.0003 to 0.018 (CF1 0.0007 to 0.0143) |
 | size, true hazards (LO1, CO1, CO2; 6,000 each) | 0.044 to 0.057 |
-| per-step power, omitted covariate (LF2, LF3, CF2 to CF4) | 0.965, 0.992, 0.899, 0.858, 0.900 |
+| per-step power, omitted covariate (LF2, LF3, CF2 to CF4) | 0.965, 0.992, 0.888, 0.849, 0.891 |
 | global power, quadratic term (LF4h, LF4c) | 0.984, 0.875 |
-| global power, change of effect at day 10 (CF5d at n = 4,000, CF5c at n = 8,000) | 0.947, 0.969 |
+| global power, change of effect at day 10 (CF5d at n = 4,000, CF5c at n = 8,000) | 0.948, 0.967 |
 | mutations M1 to M3 (3,000 each) | at least 0.9993 |
 | M4 controls, baseline history or permuted rows | 0.011 to 0.046 |
 | LC, cluster sums / unit sums (global, per-step) | 0.0525, 0.0535 / 0.172, 0.068 |
-| L1LD, L1CT at n = 8,000 (500 each) | at most 0.018 |
+| L1LD, L1CT at n = 8,000 (500 each) | at most 0.024 |
 
 The primary sanity row passes: bias -0.0002, coverage 0.952, SE ratio 1.006.
 
@@ -110,7 +116,9 @@ Descriptive, because no power cell ran them:
   passed.
 - A smoke of LF1, LO1 and CF1 keys through `key_record` after the licence wiring reproduces their
   committed records exactly.
-- Regenerated: `longitudinal-calibration` (f31e6f09) at the declared commit b07f56f7.
+- Regenerated: `longitudinal-calibration` (21a66c04) at 041cd884, after X171-F7 moved the CT fits.
+- The interval and asymmetric audit screens and the clause bindings gain the study's rows
+  (`path_calibration`: control rejection/0.5, power se_low, size rejection/0.1).
 - Implementation reviews (Opus):
   - the library part: `rows/X131/impl-review-C.md`, remediated;
   - the registration design: `rows/X131/registration-C-review.md`, remediated in rev 2;
@@ -127,26 +135,29 @@ Descriptive, because no power cell ran them:
 - `docs/roadmap.md` and `docs/roadmap-delivered.md`: X131 moves to the delivered items.
 - `docs/user-guide/plots.md`, `survival-exact-times.md`, `docs/api/methods.md`.
 
-Docs-waiver: docs/development/pull-requests.md: the only change is a test module joining the artifact tier list in tests/tiers.py; the page's rules are unchanged.
-Docs-waiver: docs/development/testing-strategy.md: the tier rules are unchanged; one module joins an existing tier.
-Docs-waiver: docs/user-guide/assessment.md: assessment.py only iterates the readings' new mapping; the page does not describe the censored PIT pair or its type.
-Docs-waiver: docs/user-guide/refutation.md: it does not mention the censored PIT or the path readings; the change adds verdict rows for nuisance-hazard diagnostics, not a refutation.
+Docs-waiver: docs/development/pull-requests.md: the only change is two test modules joining the artifact tier list in tests/tiers.py; the page's rules are unchanged.
+Docs-waiver: docs/development/testing-strategy.md: the tier rules are unchanged; two modules join an existing tier.
+Docs-waiver: docs/user-guide/refutation.md: it does not mention the censored PIT or the path readings; the change adds verdict rows for a nuisance-hazard diagnostic, not a refutation.
 Docs-waiver: docs/user-guide/survival-exact-times.md: its continuous-time survival readings and their licences are unchanged; it does not index the readings, so the mapping needs no change there.
+Docs-waiver: docs/user-guide/assessment.md: assessment.py only iterates the readings' new mapping; the page does not describe the censored PIT pair or its type.
 
-`python -m tests.docs_impact --worktree` passes against Part B's branch. `sphinx-build -W` passes.
+`python -m tests.docs_impact --worktree` passes against main. `sphinx-build -W` passes.
 
 ### Shared-test edits
+
 
 - `tests/unit/test_method_evidence.py`: `path_calibration` joins `ENDPOINT_GATED_PROPERTIES`.
   Each published row's verdict is recomputed from its own count through the driver's
   `reading_verdict`. A reading must carry the diagnostic role, and a gated row must not.
-- `tests/unit/test_survival_calibration_local_registry.py` reads `local_calibration`'s mapping.
-- `tests/unit/test_survival_calibration_continuous_registry.py`, `test_survival_calibration_local_registry.py`,
-  `test_censored_pit.py` and `test_local_calibration.py` now pin the fail-only verdict. A licensed
-  non-rejection is `None` with its scope sentence, where it used to be `True`.
+- `tests/unit/test_survival_calibration_local_registry.py` and Part A's and Part B's callers read
+  the readings' mapping.
+- `tests/unit/test_assessment_cache_budget.py`: `_DIRECT_FITS` counts two direct fits in
+  `survival/_pit.py` (`split_test`, `step_test`); `tests/unit/test_keep_learners_sites.py` allows
+  `step_test`; the quantile allow-list of `test_few_cluster_reference.py` names both tests. Each is
+  a regressor fit inside a calibration reading, not a nuisance fit of the estimator.
 - No threshold was changed and no assertion was loosened.
 
-Merge order: after Fix-21, Part A and Part B, which this branch contains.
+Merge order: after Part B (#1156).
 
 ## Checks
 
