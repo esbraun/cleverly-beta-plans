@@ -8,8 +8,8 @@ A runner calls this once per check instead of a ``sleep``-and-look loop, with th
 timeout set above ``--max-minutes`` (for 50 minutes: ``timeout: 3300000``). It returns when the
 run's process ends, when ``--max-minutes`` pass, or when a checkpoint push fails, so a 20-hour run
 costs about 20 model turns instead of 200. While it waits it runs ``--checkpoint-cmd`` (the
-brief's checkpoint push, from the second worktree) every ``--checkpoint-every`` minutes, and once
-at ``--max-minutes`` if it has not pushed yet in this call, writing
+brief's checkpoint push, from the second worktree) every ``--checkpoint-every`` minutes, counted
+across calls from the last push (kept in ``<log>.ckpt.stamp``), writing
 that command's output to ``<log>.ckpt.log``.
 
 It prints exactly one line:
@@ -94,10 +94,21 @@ def main(argv: list[str] | None = None) -> int:
 
     start = time.monotonic()
     deadline = start + args.max_minutes * 60
-    next_ckpt = start + args.checkpoint_every * 60
     ckpt = "none"
     state = "running"
     ckpt_log = args.log.with_name(args.log.name + ".ckpt.log")
+    # The last push's wall time is kept between calls, so --checkpoint-every counts across
+    # calls: with --max-minutes 50 and --checkpoint-every 60 the second call pushes, and with
+    # --max-minutes 9 a call pushes only once an hour has passed since the last push.
+    stamp = args.log.with_name(args.log.name + ".ckpt.stamp")
+
+    def due() -> bool:
+        try:
+            last = float(stamp.read_text().strip())
+        except (OSError, ValueError):
+            stamp.write_text(f"{time.time()}\n")  # the first call starts the clock
+            return False
+        return time.time() - last >= args.checkpoint_every * 60
 
     while True:
         if not alive(args.pid):
@@ -105,21 +116,14 @@ def main(argv: list[str] | None = None) -> int:
             state = "finished" if done else "stopped"
             break
         now = time.monotonic()
-        if args.checkpoint_cmd and now >= next_ckpt:
+        if args.checkpoint_cmd and due():
             ok, _ = run_shell(args.checkpoint_cmd, ckpt_log)
             ckpt = "ok" if ok else "failed"
-            next_ckpt = now + args.checkpoint_every * 60
+            stamp.write_text(f"{time.time()}\n")
             if not ok:
                 state = "ckpt-failed"
                 break
         if now >= deadline:
-            # A call that ends before its first timed push (--checkpoint-every at or above
-            # --max-minutes) still pushes, so a long run is never left without checkpoints.
-            if args.checkpoint_cmd and ckpt == "none":
-                ok, _ = run_shell(args.checkpoint_cmd, ckpt_log)
-                ckpt = "ok" if ok else "failed"
-                if not ok:
-                    state = "ckpt-failed"
             break
         time.sleep(min(args.poll_seconds, max(0.0, deadline - now)))
 

@@ -30,20 +30,22 @@ class WaitRunTest(unittest.TestCase):
     def spawn(self, seconds: float) -> subprocess.Popen:
         return subprocess.Popen([sys.executable, "-c", f"import time; time.sleep({seconds})"])
 
-    def test_a_call_shorter_than_the_push_interval_still_pushes(self) -> None:
-        # --checkpoint-every 60 with --max-minutes 50 would otherwise never push mid-run.
+    def test_the_push_interval_counts_across_calls(self) -> None:
+        # --checkpoint-every longer than --max-minutes once never pushed mid-run.
         marker = self.tmp / "pushed"
         proc = self.spawn(30)
+        argv = ["--pid", str(proc.pid), "--log", str(self.log), "--max-minutes", "0.01",
+                "--poll-seconds", "0.1", "--checkpoint-every", "0.015",
+                "--checkpoint-cmd", f"touch {marker}"]
         try:
-            code, line = call(["--pid", str(proc.pid), "--log", str(self.log),
-                               "--max-minutes", "0.02", "--poll-seconds", "0.2",
-                               "--checkpoint-every", "60",
-                               "--checkpoint-cmd", f"touch {marker}"])
+            _, first = call(argv)
+            self.assertIn("ckpt=none", first)
+            self.assertFalse(marker.exists())
+            _, second = call(argv)
         finally:
             proc.kill()
             proc.wait()
-        self.assertEqual(code, 0)
-        self.assertIn("ckpt=ok", line)
+        self.assertIn("ckpt=ok", second)
         self.assertTrue(marker.exists())
 
     def test_running_returns_at_deadline(self) -> None:

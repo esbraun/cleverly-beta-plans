@@ -1,6 +1,6 @@
 # X141 C1 runner brief (cloud, sharded): adaptive TMLE primary replicates with the dense hook
 
-Status: READY once C1 design review 7 agrees (2026-12-15). Replaces `brief-c1-2.md` for the rest
+Status: READY once C1 design review 8 agrees (2026-12-15). Replaces `brief-c1-2.md` for the rest
 of C1. The laptop is offline, and the selective study stopped there at 1,186 of 4,800
 replicates (all matching), with its records and checkpoints on the laptop. The trial study
 passed on the laptop at `874e935c` (47,600 of 47,600 match, plans branch
@@ -30,9 +30,9 @@ and `WorkingDictionary.fit` call against the dense `bcf54f01` code. It runs no d
 writes nothing into the repository. A relaunch reuses the checkpoints, refits any checkpointed
 replicate that has no record line, and refuses another commit or a dirty tree.
 
-- Repository: cleverly-tmle, **frozen run branch `claude/x141-c1-run-5`** at commit
-  `5134d28c`. (`claude/x141-c1-run-4` is an unused earlier freeze.) The row thread never moves
-  this branch. Never fetch, pull or reset the code clone during the run.
+- Repository: cleverly-tmle, **frozen run branch `claude/x141-c1-run-6`** at commit
+  `129134cb`. (`-run-4` and `-run-5` are unused earlier freezes.) The row thread never moves
+  this branch. Step 1 fetches it once; after that never fetch, pull or reset the code clone.
 - Shards, one runner each: selective `1/4`, `2/4`, `3/4`, `4/4`; trial `1/2`, `2/2`. Never run
   the same shard in two places at once.
 - Checkpoint branch per shard on cleverly-beta-plans: `claude/x141-c1-<study>-s<i>` (one branch
@@ -60,8 +60,8 @@ export PYTHONPATH=/home/user/cleverly-tmle
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1
 EOF
 source /tmp/x141/env.sh && cd /home/user/cleverly-tmle
-git fetch origin claude/x141-c1-run-5
-git checkout --detach 5134d28c
+git fetch origin claude/x141-c1-run-6
+git checkout --detach 129134cb
 git status --porcelain                     # must print nothing
 UV_PROJECT_ENVIRONMENT=/tmp/x141/venv uv sync --locked --extra dev
 $PY -c "import cleverly; print(cleverly.__file__)"   # must be /home/user/cleverly-tmle/src/cleverly/__init__.py
@@ -77,19 +77,28 @@ report; do not install anything else.
 ```bash
 source /tmp/x141/env.sh && cd /home/user/cleverly-beta-plans
 git worktree prune
-if git fetch origin $B 2>/dev/null; then
-  git worktree add -B $B /tmp/x141/ckpt-$S-$I FETCH_HEAD
+if [ -d /tmp/x141/ckpt-$S-$I ]; then
+  echo "worktree already there"
 else
-  git fetch origin main && git worktree add -B $B /tmp/x141/ckpt-$S-$I origin/main
+  git ls-remote --exit-code origin refs/heads/$B > /dev/null; code=$?
+  if [ $code -eq 0 ]; then
+    git fetch origin $B && git worktree add -B $B /tmp/x141/ckpt-$S-$I FETCH_HEAD
+  elif [ $code -eq 2 ]; then
+    git fetch origin main && git worktree add -B $B /tmp/x141/ckpt-$S-$I origin/main
+  else
+    echo "STOP: could not reach the remote; run this block again in a minute"
+  fi
 fi
 cat > /tmp/x141/push.sh <<'EOF'
 set -eu
 source /tmp/x141/env.sh
-[ -n "$R" ] && [ -n "$O" ] && [ -n "$B" ]
+: "${R:?}" "${O:?}" "${B:?}" "${W:?}"
 rm -rf $W.new && mkdir -p $W.new/checkpoints $W.new/records
 # Checkpoints first, then records: every checkpoint in the snapshot then has its record.
-(cd $O/checkpoints && find . -name '*.pkl.gz' -exec cp --parents {} $W.new/checkpoints/ \;)
-for f in $R/*.jsonl; do gzip -1 -c $f > $W.new/records/$(basename $f).gz; done
+(cd $O/checkpoints && find . -name '*.pkl.gz' -exec cp --parents -t $W.new/checkpoints/ {} +)
+for f in $R/*.jsonl; do gzip -1 -n < $f > $W.new/records/$(basename $f).gz; done
+if [ -d $R/mismatch ]; then cp -a $R/mismatch $W.new/records/mismatch; fi
+cp $O/shard-start.json $W.new/
 rm -rf $W && mv $W.new $W
 cd /tmp/x141/ckpt-$S-$I
 git add -A x141-c1
@@ -99,14 +108,18 @@ EOF
 echo ok
 ```
 
+A `STOP` line means the branch's existence could not be checked. Never create the branch from
+main then: an existing branch would be overwritten by a fresh start.
+
 **3. Restore, before every launch.** On a first launch nothing exists and this does nothing.
 In a successor container (or after `/tmp` was cleared) it brings back the last snapshot.
 
 ```bash
 source /tmp/x141/env.sh && cd /home/user/cleverly-tmle
 if [ -d $W/checkpoints ] && [ ! -e $O/checkpoints ]; then
-  mkdir -p $O $R && cp -a $W/checkpoints $O/checkpoints
+  mkdir -p $O $R && cp -a $W/checkpoints $O/checkpoints && cp $W/shard-start.json $O/
   for f in $W/records/*.jsonl.gz; do gunzip -c $f > $R/$(basename $f .gz); done
+  if [ -d $W/records/mismatch ]; then cp -a $W/records/mismatch $R/mismatch; fi
   echo restored $(find $O/checkpoints -name '*.pkl.gz' | wc -l) checkpoints
 fi
 ```
@@ -115,9 +128,13 @@ fi
 
 ```bash
 source /tmp/x141/env.sh && cd /home/user/cleverly-tmle && mkdir -p $D
-nohup $PY -m tests.canonical.atmle_equivalence shard $S --record $R --shard $I/$K --output $O \
-  --jobs $(nproc --all) >> $D/stdout.log 2>&1 &
-echo $! > $D/pid; sleep 30; tail -3 $D/stdout.log
+if [ -f $D/pid ] && kill -0 $(cat $D/pid) 2>/dev/null; then
+  echo "already running as $(cat $D/pid): do not launch again, go to step 5"
+else
+  nohup $PY -m tests.canonical.atmle_equivalence shard $S --record $R --shard $I/$K --output $O \
+    --jobs $(nproc --all) >> $D/stdout.log 2>&1 &
+  echo $! > $D/pid; sleep 30; tail -3 $D/stdout.log
+fi
 ```
 
 A relaunch logs `reusing N checkpointed replicates` with N about the last progress count.
@@ -134,8 +151,9 @@ python /home/user/cleverly-beta-plans/tools/wait_run.py --pid $(cat $D/pid) --lo
 ```
 
 - `running`: call again.
-- **Rate check** at the first `running` after 2 hours: if progress / elapsed hours projects past
-  20 hours for `$N` replicates, tell the X141 thread once (and keep running).
+- **Rate check**: note each call's `progress`. Expected growth per 50-minute call is about 100
+  (selective) or 2,600 (trial). If two calls in a row grow by less than half that, tell the X141
+  thread once, with the two counts (and keep running).
 - `stopped`: read `tail -30 $D/stdout.log`, then steps 4 and 5 again. If it stops twice with the
   same error, report the error to the X141 thread and stop.
 - `ckpt-failed`: run `bash /tmp/x141/push.sh` by hand to see why; if `git push` fails
@@ -145,6 +163,7 @@ python /home/user/cleverly-beta-plans/tools/wait_run.py --pid $(cat $D/pid) --lo
 **6. On `finished`.**
 
 ```bash
+set -e
 source /tmp/x141/env.sh && cd /home/user/cleverly-tmle
 bash /tmp/x141/push.sh
 $PY -m tests.canonical.atmle_equivalence summarize $S $R --shard $I/$K > $W/summary.json
@@ -172,4 +191,6 @@ the code PR merges.
 Checks that every `shard.json` has the same `commit`, `installed_distributions` and `modules`;
 runs `summarize <study> DIR1 ... DIRk` (gunzipped records of every shard) for plan section 5's
 verdict; runs `compare` against main's committed `replicates.parquet` and attributes any key
-over the tolerance as plan section 5 says.
+over the tolerance as plan section 5 says. A record line torn by a snapshot shows in
+`broken_lines` and is harmless: its replicate's checkpoint was not in that snapshot, so it was
+refitted and recorded again.

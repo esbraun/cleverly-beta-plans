@@ -529,9 +529,9 @@ perturbed dictionary value and a candidate refusal. Declared before the run:
   artifacts stay and the run's own artifacts are discarded. The committed artifacts predate
   later changes to the lasso fallback (review minor 5), so the row thread also diffs the run's
   `replicates.parquet` against the committed one on `estimate`, `std_error`, `ci_lower` and
-  `ci_upper`, on the venv the committed runs used. Equal values are end-to-end evidence. Values
-  that differ while every C1 call matches are a change that predates this row; they are
-  reported to Eric, not attributed to X141.
+  `ci_upper`, on the venv the committed runs used. Equal values are end-to-end evidence. For the
+  cloud run, the tolerance and baseline attribution of "C1 in the cloud, sharded" below
+  replace this leg.
 - Any replicate mismatches: the study is regenerated in this PR from this run's artifacts
   ("<study> regenerated in #N"), and each mismatch is listed with its cause. The regenerated
   document states that the timing columns include the hook. For `adaptive_tmle_selective`,
@@ -557,15 +557,18 @@ replicates whose replicate number is `i - 1` modulo `k`, with the hook, on `k` c
 shard's records must be complete at 4,800 and 47,600, with no failure and every call matching.
 A shard writes no declared artifacts, so the end-to-end check compares the shards' replicate
 rows (`compare`) with main's committed `replicates.parquet` on `estimate`, `std_error`,
-`ci_lower` and `ci_upper`, at a tolerance of `1e-10` relative. The hook covers only the
-selection and dictionary calls, and main's committed rows (X148-F11 at `65a9ed7f`) predate later
-learner and inference changes on main, so a key over the tolerance is attributed by a baseline:
-it is refitted without the hook at `5535a74b` (the main merged into the branch, without X141)
-and at the run commit, on one machine. Equal values (to `1e-12` relative) mean the gap is main's
-own drift, not X141's; different values mean X141 moved that study, and "study moved: none"
-fails for it (the regeneration route below applies). Above 50 such keys, the 50 largest gaps are
-refitted. The selective smoke already shows this: `(s6_cv, 0)` differs from main's parquet by
-3e-9 relative, and its baseline refit at `5535a74b` equals the candidate to the last digit. There
+`ci_lower` and `ci_upper`. Each gap is measured in the committed row's standard errors, so a bound
+near zero does not turn rounding into a large gap, and a key is flagged above `1e-10` standard
+errors. The hook covers only the selection and dictionary calls, and main's committed rows
+(X148-F11 at `65a9ed7f`) predate later learner and inference changes on main, so flagged keys are
+attributed by a baseline: `rows/X141/c1/refit_keys.py` refits them without the hook at
+`5535a74b` (the main merged into the branch, without X141) and at the run commit, on one
+machine. If every refitted key agrees between the two within the same `1e-10` standard errors,
+the gaps are main's own drift, not X141's; a key that differs means X141 moved that study, and
+"study moved: none" fails for it (the regeneration route below applies). Above 50 flagged keys,
+the 50 largest are refitted as a sample, and the reading says so. The selective smoke already
+shows the route: `(s6_cv, 0)` is 5e-8 standard errors from main's parquet, and its refit at
+`5535a74b` equals the candidate in every printed digit. There
 is no property cell, and every control is fitted inside `_primary`, so the shards record every
 call a declared run records. The "no `failures.csv`" leg reads each shard's `failures.csv` and
 the summary's `replicates_failed`; `summarize` checks the declared key set and slug, not a count.
