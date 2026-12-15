@@ -180,3 +180,20 @@ evidence misreads the gemv experiment.**
 5. Add the plugin p = 300 reading or bound and the policy-refuter evidence before claiming
    closure (M4).
 6. Fold in m1 to m7.
+
+## Remediation (rev 2; code `16289576`)
+
+| # | change |
+| --- | --- |
+| M1 | One-copy route adopted (item 5: `refill` on the layout, in-place squared deviations, `finally` refill); section 3 rewritten, with the BLAS thread-setting meaning of "bitwise". |
+| M2 | Target 1.25 table copies, two- and three-arm cells, time no worse, fixed in rev 2 before any head is measured against it; the yardstick and X177's reading reconciled in the header. |
+| M3 | New frozen folder `_balance_frozen_point/` from `5535a74b` (three modules). |
+| M4 | C2 measured at p = 300 (3.1 GB, 3.6 copies; 16 GB extrapolated at 1M from p = 100) and made part 4; C9 cites X173; C11 and C12 get cells before close. |
+| m1 | Representer path uses `_group_moments` (item 6). |
+| m2 | Oracle fits above 8,192 rows; guard up to 20,000 rows. |
+| m3 | Mutation controls through patched twins, plus a row-permutation mutant. |
+| m4 | `data.covariates` byte-identity witness and a repeat-call witness. |
+| m5 | Section 6 lists every study caller. |
+| m6 | Risks section (6b). |
+| m7 | Probe prints the digest and takes an arm count; three-arm cell. |
+| n1-n3 | n2 stated in item 4; n3 in section 4; n1 left (names only, small). |
