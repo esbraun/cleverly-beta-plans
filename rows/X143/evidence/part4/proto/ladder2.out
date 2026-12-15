@@ -1,0 +1,9 @@
+{"fit_s": 48.5, "n": 300000, "p": 100, "folds": 10, "cols": 355}
+{"fit_s": 0.6, "n": 2000, "p": 100, "folds": 10, "cols": 355}
+== stream 300k x 100
+{"call_s": 70.56, "refusal": null, "nu2_correction": 0.02137734384700757, "lower": 0.11827168745984652, "upper": 0.17641485526246345, "ci_lower": 0.1153431086775101, "ci_upper": 0.1793215493455342, "peak_above_MB": 428, "hwm_above_MB": 429, "pre_call_MB": 1306, "n": 300000, "d": 356, "F": 10, "K": 2, "P": 3561, "design_MB": 854.4, "nP_MB": 8546}
+== stream 2k x 100
+{"call_s": 2.55, "refusal": "truncation_active", "nu2_correction": null, "lower": 0.07843865176369685, "upper": 0.22339972281687243, "ci_lower": null, "ci_upper": null, "peak_above_MB": 101, "hwm_above_MB": 116, "pre_call_MB": 242, "n": 2000, "d": 356, "F": 10, "K": 2, "P": 3561, "design_MB": 5.7, "nP_MB": 57}
+== main 2k x 100
+{"call_s": 0.83, "refusal": "truncation_active", "nu2_correction": null, "lower": 0.07843865176369685, "upper": 0.22339972281687243, "ci_lower": null, "ci_upper": null, "peak_above_MB": 116, "hwm_above_MB": 116, "pre_call_MB": 242, "n": 2000, "d": 356, "F": 10, "K": 2, "P": 3561, "design_MB": 5.7, "nP_MB": 57}
+DONE
