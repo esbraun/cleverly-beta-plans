@@ -1,125 +1,173 @@
-# X179-F1 fix plan: state the swap set's cost before it runs
+# X179-F1 fix plan: state the learner checks' cost before they run
 
-Rev 1, 2026-12-15. Finding:
+Rev 2, 2026-12-15 (plan review 1: 1 blocker, 4 major, 4 minor, all taken; see "Review 1" at the
+end). Finding:
 [X179-F1](../../../../external-review/library-audit-2026-12-06/findings/X179-F1.md) (major, time;
 fix table 9u). Code at cleverly-tmle `0452affd` (main after #1157):
-`src/cleverly/validation/_learner_assessment.py` (`_default_alternatives` line 1747,
-`_swaps_check` line 1849, `_refit` line 688), `src/cleverly/_cost_check.py` (`check`,
-`best_wall_hours`, `LINE_HOURS = 1.0`, `nested`), `src/cleverly/_planned_fits.py` (`refit_plan`
-line 1925, each engine's `_planned_refit`), `src/cleverly/learners/_cost.py` (`warning_text`).
+`src/cleverly/validation/_learner_assessment.py` (`learner_assessment` line 2746, the check order
+and dispatch near lines 92 and 3125, `_default_alternatives` 1747, `_swaps_check` 1849,
+`_drift_check` 1420, `_refit` 688), `_learner_families.py` (mediation and continuous-time
+survival default sets, 1291 to 1326), `src/cleverly/_cost_check.py` (`check`, `best_wall_hours`,
+`_plan_quietly`, `LINE_HOURS = 1.0`, `nested`), `src/cleverly/_planned_fits.py` (`PlannedFits`,
+`refit_plan` 1925, `plan_trial_effect`), `src/cleverly/learners/_cost.py` (`warning_text`,
+`cost_lines`), `src/cleverly/assessment.py` (`_learners_item` 5641).
 
-The finding breaks two plan rules. One is the usability rule: the default call's cost is not
-stated before it runs, and no cheaper option is named. The other is the refit rule: each
-default-library swap refit costs about 365 to 650 times the fit. The refit rule's line is a
-severity line, not a design target: a swap to a flexible library costs what a fit with that
-library costs. The fix makes the cost visible and avoidable. It does not hide the check.
+The finding breaks two audit rules. The usability rule: the default call's cost is not stated
+before it runs, and no cheaper option is named. The refit rule: each default-library swap refit
+costs about 365 to 650 times the fit. A swap to a flexible library costs what a fit with that
+library costs. The fix makes that cost visible before any refit, and avoidable. It keeps the
+check.
 
-## 1. Price the swap set
+Scale evidence so far (runner B, 100k x 100, at `5535a74b`): with a CatBoost fit of 155 s,
+`learners(alternatives={"glm": GLM()})` took 8,853 s (2.46 h, 1,662 learner fits; plan: 1 + 80
++ 6 refits), about 102 s per refit, and the plan printed refit counts only. That is under the
+4 h line, but it is the same promise broken at a smaller size: the plan states counts, not time.
+Runner A's `R1-default` (default swaps) is still running.
 
-- **What is priced.** `_swaps_check` builds its learner sets (`sets`: the baseline and each
-  alternative) before any refit, as now. It moves the pricing ahead of `plan_only`. For each set
-  it prices one refit with the engine's own refit preview, `estimator._planned_refit(result.data,
-  **_intermediate_option(result))`, the preview `refit_plan` uses. That covers point, mediation,
-  longitudinal and continuous-time engines alike. Each set's record counts `SWAP_SEEDS` times.
-- **The unit priced.** The library prices only default-library members
-  (`PlannedFits.default_core_hours`, `member_hours`). A user learner is not priced, and the
-  statement says so. Its refits are the fit's own, which the user has already timed.
-- **The statement.** The `plan_only` reading becomes, for example: "Plans 9 refits (default
-  library, GLM). The 3 default-library refits make 2,430 candidate fits, estimated at
-  <cpu range>; at least <wall> on 4 cores. The other sets' learners are not priced: each of
-  their refits costs about one fit." The text comes from `learners._cost`'s helpers
-  (`cost_lines`, `duration_text`), not new arithmetic. `LearnerCheck.values` gains
-  `default_library_fits` and `default_library_wall_hours` (point, low), on the plan and the run
-  alike.
-- **A preview that raises or is missing** (`CapabilityError` from an engine with no
-  `_planned_refit`): the statement says the set could not be priced, and why. The check still
-  runs, as now. A preview never stops the check.
+## 1. One priced plan for the whole call, before the first check
 
-## 2. Warn before a long swap set
+- **Where.** `learner_assessment`, after the requested checks are resolved and before the first
+  check runs (calibration, overfit_gap, drift, swaps, ... in that order). A warning inside
+  `_swaps_check` would arrive after drift had already run.
+- **What is priced, per refitting check.** Each check already knows its refit count before it
+  runs. The new step turns each count into one learner-fit record:
+  - `overfit_gap`, `drift`: refits of the fit's own estimator. One refit is priced with
+    `refit_plan(result)` and counted at the check's planned refits (drift at its upper bound,
+    80 or 81, stated as "at most"). Drift refits train on half or a quarter of the rows, so the
+    full-data price is an upper bound, and the text says so.
+  - `swaps`: each set (the baseline and each alternative) is priced from its own estimator's
+    preview, at the swap's first seed (`random_state=seeds[0]`, which the survival preview
+    requires; the swaps pass no frozen folds), counted `SWAP_SEEDS` times.
+  - `subsample`, `reassignment` (opt-in): `planned_refits(...)` already prices them; the step
+    reads its record.
+  - Augmented trial fits refit through `ATMLERefitter`, which has no `_planned_refit`. Their
+    swaps are priced through `plan_trial_effect` with the swapped learners, as `refit_plan`
+    does for the fit itself.
+- **Combining.** `PlannedFits` has no addition. A new `combined(records_with_counts)` in
+  `_planned_fits.py` builds one record with `dataclasses.replace(first, rows=<every record's
+  rows, each repeated its count>, serial_work=<the same>, notes=<union>)`. Every rows-based
+  property (`priced_fits`, `default_core_hours`, `member_hours`, `unpriced_members`) then sums
+  exactly, and `best_wall_hours`, `check` and `warning_text` are reused unchanged.
+- **A preview that fails.** Any exception from a preview is read as "not priced" for that set,
+  never as a failure of the call. `_plan_quietly` catches only `CleverlyError`, so the new step
+  wraps each preview itself. The statement names each set not priced, and why.
+- **What only the library prices.** Only default-library members carry a price
+  (`default_core_hours`). A user learner is not priced, and the statement says so: its refits
+  cost about what the user's own fit cost. With `total_suppressed` (a member that cannot be
+  priced, such as gradient boosting at an unmeasured size) no total is stated, as `warning_text`
+  already does, and the `values` keys below are absent.
 
-- Before its first refit, when the default-library refits' best wall time exceeds `LINE_HOURS`
-  (1 h, the library's line from X138, `best_wall_hours` on the fit's thread settings),
-  `_swaps_check` raises a `CostWarning` (`record=False`, the user's stack level). It goes
-  through `_cost_check`'s machinery, so the line and the arithmetic stay in one place: a new
-  `check_refits(estimator, records, times)` beside `check` sums the per-set records.
-- **The warning names the cheaper routes, for swaps:** `alternatives=` with one flexible learner
-  of a family the fit does not use (named by example: a gradient-boosting learner when the fit
-  uses forests or GLMs, a random forest when it uses boosting), `checks=` without `"swaps"`, and
-  `plan_only=True` to price a choice first. It reuses `warning_text`'s lead sentence (the priced
-  fits, CPU and wall range), and adds a swap-specific options sentence in place of the fit's.
-- The refits themselves run inside `nested` (engines' `refit`), so no per-refit warning fires.
-  The user sees one warning per call.
-- The warning changes no number. Under `pytest -W error`, tests that run default swaps on cheap
-  data stay under the line, and the new tests set the line through a monkeypatched
-  `LINE_HOURS`.
+## 2. Where the cost is stated
 
-## 3. The default flexible alternative: keep the default library
+- **The checks.** Each refitting `LearnerCheck` reading on a plan gains its priced line, for
+  example "Plans 9 refits (default library, GLM): 3 default-library refits make 2,430 candidate
+  fits, estimated at <cpu range>, at least <wall> on 4 cores; the other sets' learners are not
+  priced." The text comes from `learners._cost` (`cost_lines`, `duration_text`). Every number
+  printed is also in `LearnerCheck.values` (`default_library_fits`,
+  `default_library_wall_hours`, `default_library_wall_hours_low`), so the summary fidelity
+  fixture (`tests/unit/summary_fixtures/learners.py`, `planned()`) can read them back.
+- **The report.** `LearnerAssessment` gains a `cost` field, the combined record's statement for
+  the whole call. The summary headline prints it beside "N refits planned", and
+  `assess()`'s `_learners_item` row prints it in place of "planned N refits; nothing was run".
+- **The warning.** When the whole call's default-library best wall time exceeds `LINE_HOURS`
+  (1 h, X138's line, from `best_wall_hours` on the fit's thread settings), `learner_assessment`
+  raises one `CostWarning` (`record=False`, the user's stack level) before the first check, on
+  a run and not on `plan_only`. It reuses `warning_text`'s lead (the priced fits, CPU and wall
+  range) with an options sentence for the checks: `alternatives=` with one learner of a family
+  the fit does not use, `checks=` without `"swaps"` (or without `"drift"` when the fit itself
+  uses the default library), and `plan_only=True` to price a choice first. The refits run inside
+  `nested`, so no per-refit warning fires.
 
-The finding offered a single histogram gradient-boosting learner as a cheaper default. The plan
-keeps the default library, on merits:
+The warning and the statements change no number.
 
-- **What the swap is for.** A move under a learner from another family is the one single-data
-  sign of an inconsistent learner. The default library is a cross-validated ensemble of three
-  families (random forest, gradient boosting, penalized logistic or linear). By the Super
-  Learner's oracle property it does about as well as its best member. So it differs from the
-  user's learner in family whatever that learner is.
-- **One boosting learner fails exactly at scale.** At 100k rows the realistic user learner is
-  boosting (the audit's L1 is CatBoost). A histogram boosting swap shares that family's
-  inductive bias, so it cannot show the family-level inconsistency the check exists for. Picking
-  the family per fit would need a family classifier for arbitrary user learners, which is not
-  reliable.
-- **Cheaper with poorer results is ruled out** by the project's "Choices" rule. The cost becomes
-  visible (section 1), avoidable (section 2), and the same as a default-library fit, which the
-  library already states the same way.
-- **Mediation is different and stays as is.** Mediation's default set is GLM only, with the
-  library through `alternatives=` (`MEDIATION_DEFAULT_SWAPS_LINE`). Its six roles make a
-  library swap cost six library fits per refit. The plan does not change it, but its swap set
-  is priced too (section 1).
+## 3. The default flexible swap: the default library, in every family
 
-Plan review should confirm or overturn this choice. If it is overturned, the pricing and the
-warning still apply, unchanged.
+- **Point fits keep the default library.** The swap's purpose is the one single-data sign of a
+  learner that is inconsistent for its target: a move under a flexible learner. The default
+  library is a cross-validated Super Learner over random forest, gradient boosting and penalized
+  GLM members. Its risk is asymptotically at least as good as its best member's (the oracle
+  inequality). A single histogram gradient-boosting learner is one of those members, so it is
+  cheaper and no better as a flexible comparator. The project's "Choices" rule rules out the
+  cheaper, poorer option. When the user's own learner is boosting, the library may lean on its
+  boosting member, so the swap can still miss a boosting-specific error. That limit is stated in
+  the check's `cannot_show` text.
+- **Mediation and continuous-time survival gain the default library.** Their default sets are
+  main-terms only (`mediation_default_alternatives`: GLM in every role; `cs_default_alternatives`:
+  main-terms Cox and a GLM propensity). The code says the library was left out for cost alone
+  ("its refits take minutes where the GLM's take seconds"). With the cost now stated and warned,
+  that reason no longer holds, and a parametric-only swap cannot show dependence on a flexible
+  learner. Each family's default set becomes {main-terms set, "default library"}, the library
+  dropped where the fit already uses it in every role. `MEDIATION_DEFAULT_SWAPS_LINE` is removed.
+  Tests that run these swaps with defaults on unit data pass explicit `alternatives=` so the
+  fast suite does not refit the library.
 
 ## 4. Docs
 
-- `docs/user-guide/methods-learners.md`, the checks paragraph and table: the plan states the
-  swaps' priced time, not only their refits. A swap to the default library costs as much as
-  three fits with it, and `alternatives=` with one learner is the cheaper route. The `swaps`
-  row's refit cell says so.
-- `docs/technical-reference/nuisance-learners.md`: the swaps entry states the pricing (engine
-  refit preview, default-library members only) and the 1 h line, with a link to the cost
-  check's page.
-- The API docstring of `learners()` (`plan_only`, `alternatives`) says the plan prices the
-  default-library refits.
+- `docs/user-guide/methods-learners.md`: the checks paragraph says the plan states each check's
+  priced time, not only its refits. The `swaps` row's refit cell says a swap to the default
+  library costs as much as three fits with it, and names `alternatives=` as the cheaper route.
+- `docs/user-guide/run-time-and-memory.md` (near line 62) and `docs/user-guide/mediation.md`
+  (near line 110): the learner checks' cost and the new mediation default.
+- `docs/technical-reference/nuisance-learners.md` and `validation-methods.md` (near line 4651):
+  the pricing (each engine's refit preview, default-library members only, drift as an upper
+  bound), the 1 h line, and the default sets per family.
+- `docs/examples/learner-choice.ipynb` (near cell output line 1162): refresh the stored
+  `plan_only` output, then run `pytest -q tests/unit/test_documentation_runtime.py -k
+  learner-choice -m slow`.
+- The `learners()` docstring (`plan_only`, `alternatives`).
 
-## 5. Tests (`tests/unit/test_learner_swap_cost.py`, new)
+## 5. Tests (`tests/unit/test_learner_check_cost.py`, new)
 
-1. On a point fit with cheap learners, `learners(plan_only=True)` states the swaps'
-   default-library fits and a wall range, and `values["default_library_fits"]` equals
-   `SWAP_SEEDS` times `refit_plan` of the swapped estimator's priced fits.
-2. With `LINE_HOURS` monkeypatched to a tiny value, a default `learners(checks=("swaps",))`
-   raises a `CostWarning` before the first refit. A patched `_refit` that fails the test on
-   first call proves the order. The message names `alternatives=` and `checks=`.
-3. With `alternatives={"glm": GLM()}`, no warning: no default-library member is priced.
-4. Mutation control: with the warning call removed (monkeypatched to a no-op), test 2 fails.
-   This is run by hand and recorded in the PR body.
-5. The same statement on a longitudinal fit (LTMLE, logistic learners) and on a mediation fit
-   with `alternatives={"default library": None}`.
+1. **Independent price.** On a point fit with `LogisticRegression` learners,
+   `learners(plan_only=True)["swaps"].values["default_library_fits"]` equals `SWAP_SEEDS` times
+   the priced fits of a fresh estimator of the same class with every learner at `None`, priced
+   with its own `_planned_fits(data)` (a path the implementation does not use).
+2. **Mutation control, automated.** On the same fit, the swaps' priced fits differ from
+   `SWAP_SEEDS` times `refit_plan(result)` (the baseline), so pricing the baseline in place of
+   the swapped set fails test 1. A second fit whose own learners are the default library has
+   `default_library_fits` equal to that baseline price times the drift count on `drift`.
+3. **Warning order.** With `LINE_HOURS` monkeypatched to a tiny value, a default
+   `learners()` raises one `CostWarning` before any check runs: a patched `_refit` and a patched
+   calibration step that record calls show none ran before the warning. The message names
+   `alternatives=` and `checks=`.
+4. **No warning without library members.** With `alternatives={"glm": GLM()}` on a fit with
+   cheap learners, no `CostWarning` and no `default_library_*` keys on `swaps`.
+5. **Every family is priced or says why.** Point, mediation (default set), LTMLE, continuous-time
+   survival (where the preview needs `random_state`) and an augmented trial each produce a plan
+   whose swaps either carry `default_library_fits` or name the set not priced. None raises.
+6. **Report and assess.** `LearnerAssessment.summary()` and the `assess()` row print the call's
+   priced cost on a plan.
+7. Hand-run extra, recorded in the PR body: with the warning call removed, test 3 fails.
 
-No estimate, check value or reading changes beyond the new sentences and `values` keys. Study
-moved: none. No registered study runs `learners()` swaps with defaults (check
-`tests/studies` before the PR).
+Study moved: none. Every `learners()` call in `tests/studies/*_cells.py` passes explicit
+`checks=`, and none includes swaps (review 1, item 9). The mediation and survival default-set
+change moves no registered study for the same reason.
 
 ## 6. Scale evidence
 
-- Runner A's `R1-default` cell (100k x 100, CatBoost fit, default `learners()`) measures the
-  swap set at scale. Section 1's priced wall range for that cell is printed in the same run
-  (`plan_only` first, recorded in the cell's report stage). The fix is accepted when the
-  measured swap time falls within the priced range, or the gap is explained by unpriced members.
-- At R0 (logistic fit), the plan statement is checked against the 159 s GLM-swap measurement
-  (GLM refits are not priced, so the statement says so).
+- Runner A's `R1-default` cell (CatBoost fit, default `learners()`) measures the default swaps
+  at scale. After the fix, a `plan_only` call on the same cell prints the priced range, and the
+  fix is accepted when the measured swap time falls inside it, or the gap is explained by
+  members not priced. Runner B's `R1-glm` (2.46 h) checks the drift statement the same way.
+- R0 (logistic fit): the statement says the GLM and own-learner refits are not priced, and the
+  measured 159 s of GLM swaps stays out of the total.
 
 ## 7. Order
 
-Plan review (Opus medium), then implementation on a cleverly-tmle branch from main, targeted
-tests, implementation review, PR, merge on green. After the merge, fix table 9u closes when
-runner A's R1-default record is read into coverage.md C6.
+Implementation on a cleverly-tmle branch from main, targeted tests, implementation review, PR,
+merge on green. Fix table 9u closes when the merge is in and runner A's record is read into
+coverage.md C6.
+
+## Review 1 (2026-12-15) and what changed
+
+| # | finding | change |
+| --- | --- | --- |
+| 1 | blocker: the survival preview needs `random_state`; ATMLE has no `_planned_refit`; `_plan_quietly` lets a `TypeError` through | swaps priced at `seeds[0]`; ATMLE through `plan_trial_effect`; any preview error reads "not priced" (sec. 1) |
+| 2 | major: a warning inside `_swaps_check` fires after drift ran | one plan and one warning in `learner_assessment` before the first check (sec. 1, 2) |
+| 3 | major: only swaps priced; headline and `assess()` still print refit counts | every refitting check priced; report `cost` field, headline and `_learners_item` (sec. 1, 2) |
+| 4 | major: `PlannedFits` has no addition | `combined()` by `dataclasses.replace` over rows (sec. 1) |
+| 5 | major: test 1 not independent; mutation control by hand only | tests 1 and 2 use an independent path and an automated mutation (sec. 5) |
+| 6 | minor: docs list incomplete; summary fidelity fixture | four pages and the notebook added; every printed number in `values` (sec. 2, 4) |
+| 7 | minor: section 3's reason wrong; mediation and survival left without a flexible default | oracle-inequality reason; mediation and survival gain the library (sec. 3) |
+| 8 | minor: `-W error` low risk | unit tests that run family default swaps pass explicit `alternatives=` (sec. 3) |
+| 9 | confirmed: no study moves | kept (sec. 5) |
