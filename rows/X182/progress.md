@@ -2,28 +2,19 @@
 
 ## Current state
 
-- State (2026-12-09 ~11:15Z, implementation phase, implementation-phase thread
-  cmsg_01SGEzGjUnRawkmyRzYxJfL95GBj6v4bY8nzvCbCzJQBDk, plans branch claude/project-thread-iuib8q):
-  1. X182-F13: NOT STARTED. Waits on #1099 merging (thread "Land X182 findings and owed reruns")
-     and on Eric's equal-size card (strict measured sizes vs a tolerance) in thread "Finish audit
-     row X182". Plan `fixes/F13-cluster-limits/plan.md` Rev 3. F14 (minor, open) goes with F13.
-  2. X165-F6 (G47.three_node) plus X182-F15 docs: cleverly-tmle PR #1106 (branch
-     claude/project-thread-iuib8q, head e56b847f), MERGED 2026-12-09 (c75c392e).
-  3. Cross-checks: p17/p18 done (F15). p19 reference_df: 21 of 21 pass. p16 refusal table:
-     424 of 453 rows tied, reverse check passes, findings X182-F16 (rows 207/208 code, 210
-     stale) and X182-F17 (row 1160 bare ValueError). A3 stays pending on 29 rows listed in
-     coverage.md; scripts in `probes/p16/` (batch scripts read /tmp scratch paths of this
-     session; `assemble.py` documents the tie rules; the committed CSVs are the record).
-  4. Strict-p03 kinds_of / T_REFERENCE_SLUGS: already on cleverly-tmle main (44a18329, #1074);
-     no work. F16 doc fix + F17 coded errors: cleverly-tmle PR #1107 (branch
-     claude/x182-f16-f17) MERGED 2026-12-09 (f9c41e18).
-- F8: DONE. cleverly-tmle #1099 merged 2026-12-10 (3b2c9c21): study `clustered-in-sample-tmle`
-  (all 135 property rows pass) and row T12 (`large_clusters`). F12: #1102 merged. F10: #1105.
-- Not X182: the law CS regeneration of `learner_assessment_families` is left to X132.
+- State (2026-12-15 ~20:00Z, this thread cmsg_013CscbJrJhves7imeu355zq1eqc9xsgThGZRYT71btgv6,
+  plans branch `claude/x182-a3`):
+  1. X182-F13 (strict, Eric 12-15): cleverly-tmle PR #1160 `claude/x182-f13`, CI running.
+     Merge on green.
+  2. X182-F18: `claude/x182-f18` (F13 merged in), review 1 minors fixed (73041c17). PR after
+     #1160 merges.
+  3. A3 done: p17 triggered the last 29 rows; four rows corrected in X182-F19, PR #1164.
+  4. F14 (minor): needs Eric's choice (per-row smallest measured cluster count, or keep the
+     library-wide 40 floor); asked on a card 2026-12-15.
+- F8, F10, F12, F15-F17, X165-F6: done (see log). Plans #1619 merged (F18 filed, fix rows 9x/9y).
 - Running jobs: none for X182.
-- Open decisions: F13 equal-size card (Eric).
-- Next step: F13 + F14 once unblocked; then the 29
-  pending A3 rows.
+- Open decisions: F14 (card to Eric).
+- Next step: merge #1160, F18 PR, #1164; F14 per Eric; close the row.
 
 ## Log
 
@@ -61,3 +52,9 @@ One dated entry per step, newest last.
   on the coordinator's call (no conflict). Fix-table entry removed. Done.
 - 2026-12-09: tmle #1106 merged (c75c392e), #1107 merged (f9c41e18). F13/F14 wait on #1099 and Eric's card.
 - 2026-12-11: X182-F8 checked for the 0.2.11 gate: #1099 on main (3b2c9c21), committed study passes every property row, T12 tests pass on main (`test_support_rows.py`, `test_clustered_in_sample_design.py`, 123 passed). F8 closed; nothing more to run.
+- 2026-12-15: resumed after the usage pause. Eric chose strict cluster sizes for F13. F13
+  implemented and reviewed (PR #1160). C5 cross-check read (X145 harness, no mismatches);
+  filed X182-F18 and wrote its fix (`claude/x182-f18`).
+- 2026-12-15: plans #1619 merged. F18 review 1: no blocker; minors fixed (cluster_sizes code only
+  where the clustered cell was measured, weight-mass witness, docs). A3: p17 triggered the 29
+  remaining refusal rows; all raise their code; X182-F19 (four row texts) fixed in #1164.

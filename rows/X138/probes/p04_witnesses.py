@@ -47,7 +47,7 @@ WITNESSES = {
     "ltmle": ("rows/X163/probes/ltmle_route.py:build",
               {"family": "longitudinal", "categorical": "codes", "n": 10_000, "p": 20, "nodes": 3},
               {}, {"threads_per_fit": 4}),
-    "survival": ("rows/X168/probes/survival_route.py:build",
+    "survival": ("external-review/library-audit-2026-12-06/evidence/X168/probes/survival_route.py:build",
                  {"family": "discrete_survival", "categorical": "codes", "n": 10_000, "p": 20,
                   "intervals": 5, "n_truth": 20_000},
                  {"model": "iterated_mean"}, {"n_jobs": 4}),

@@ -1,0 +1,1 @@
+{"cell_id": "X153-R0-ordered-instrumented", "route": "../../rows/X153/probes/scale/x153_route.py:build", "data": {"family": "point", "n": 100000, "p": 100, "outcome": "binary"}, "learner": "L0", "repeats": 0, "route_options": {"method": "ctmle", "strategy": "ordered", "instrument": "/tmp/x153/scale/ordered-branches.jsonl"}, "wall_budget_s": 3600}

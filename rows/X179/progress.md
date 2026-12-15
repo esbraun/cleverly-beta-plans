@@ -2,24 +2,33 @@
 
 ## Current state
 
-- State: auditing (claimed 2026-12-07 by the thread "Audit nuisance validation tools").
-- Branches: plans `claude/x179-audit`; cleverly-tmle `claude/project-thread-hl16lg` (#1076,
-  untracks `catboost_info/`, a coordinator-assigned chore, not an X179 fix).
-- Open PRs: plans #1474 (claim, promises, probes, findings F1 to F3); cleverly-tmle #1076.
-- Findings filed: F1 (major, time: default swaps refit the default library 3 times, ~365x the
-  fit, plan counts refits only), F2 (minor: default GLM swap always fails on the classifier
-  ratio route), F3 (major, label: pass-shaped outputs; censored PIT half taken by X131 on
-  `claude/x131c-on21` 39c185dd, learner `flagged=False` half stays here).
-- Running jobs: p05 history-check memory ladder (n 30k, 300k at p 100; p 300 at 100k), output
-  appended to `results/p05_100k_x100.txt`. At R0 the history check (and `plan_only`, which
-  runs it) adds 1.15 GB over the fit, about 14 copies of X: likely F4 (memory) once the ladder
-  is read.
-- Scale so far at R0 (100k x 100, logistic nuisances, 4 cores): fit 4.3 s; nuisance_models and
-  inverse_weight_calibration 5 s, no extra memory; drift 63.5 s (20 refits); GLM swaps 159 s;
-  history 10 s.
+- State: auditing, resumed 2026-12-15 after the usage pause (thread "Audit nuisance validation
+  tools (X179)").
+- Branches: plans `claude/x179-audit` (rebuilt from main 12-15); cleverly-tmle
+  `claude/project-thread-hl16lg` (minors PR, worktree `/home/user/x179-minors`).
+- Findings (all reviewed): F1 major (default swaps' cost, owner X179, fix table 9u); F4 + F7
+  major (history basis/SVD memory and time, owner X142, 9v); F2, F3, F5, F6 minor (9w; F3's
+  censored PIT half fixed on X131's Part C branch `claude/x131c-on21` 39c185dd, not yet merged;
+  F5 mostly fixed on main by `with_article`).
+- Minors merged: cleverly-tmle #1157 (merge 0452affd, 12-15): `flagged` is `True` or `None` on
+  every check (F3 learner half), classifier-route parametric swap takes a penalized logistic
+  treatment classifier (F2), TR sentence on continuous-time survival (F6); test
+  `tests/unit/test_learner_check_flags.py`. Worktree `/home/user/x179-minors` can go.
+- Running jobs: runner A (R1-default) still running on `claude/x179-scale2-a`. Runner B finished
+  12-15 (records in `scale/b/`): R1-glm default checks with a GLM swap took 8,853 s (2.46 h,
+  1,662 learner fits) on a 155 s CatBoost fit; R0-glm 1,137 s; R1-history 23.6 s, 3.11 GB. Requested 12-15 (brief `scale/brief.md`, pinned
+  5535a74b, branches `claude/x179-scale2-a`/`-b`). The 12-07 runners died with no results.
+- Done locally: R0 LTMLE history cell (`scale/local/R0-ltmle-history/record.json`) -> F7.
 - Open decisions: none.
-- Next step: read the p05 ladder and file F4; density checks (P23, P24) on a dose fit; P10, P11
-  (assess() and reassignment refusals); coverage.md; findings review (Opus medium); fix table.
+- F1: plan `fixes/F1/plan.md` rev 3; implemented, implementation-reviewed and fixed on
+  cleverly-tmle `claude/project-thread-hl16lg` (bfeac4cb, worktree `/home/user/x179-f1`);
+  targeted tests 4,852 passed, mypy clean, docs_impact passes with the body in
+  `fixes/F1/pr-body.md`. The PR is NOT open: the coordinator put a hold on new cleverly-tmle PRs
+  (CI pool saturated, 12-15 21:19Z). Open it with that body once the hold lifts.
+  Time pricing is inert until X138's COSTS land; the fix states fit counts meanwhile.
+- Next step: open the F1 PR when the hold lifts, merge on green; read the runners' records into
+  coverage.md C6 and F1; write the F1 fix plan (cost statement before the swaps; default
+  flexible alternative) for plan review.
 
 ## Log
 
@@ -28,3 +37,8 @@ One dated entry per step, newest last.
 - 2026-12-06: row opened (roster approved by Eric).
 - 2026-12-07: claimed by the X172 thread after X172 closed.
 - 2026-12-07: promises.md (P1-P26); probes p01-p05; findings F1-F3 filed; X131 takes the PIT half of F3.
+- 2026-12-07: F4-F6 filed; findings review (F3 to minor); coverage.md; X142 evidence.
+- 2026-12-15: resumed; F7 filed and reviewed; fix table 9u-9w; minors PR started; runners re-requested.
+- 2026-12-15: minors PR #1157 reviewed (route-wiring test added) and merged; runners A/B running.
+- 2026-12-15: F1 plan rev 1-3 (two reviews); F1 implemented; runner B records added.
+- 2026-12-15: F1 implementation reviewed and fixed; PR held for the CI queue.
