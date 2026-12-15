@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State (2026-12-15): Part A merged with Fix-21 (cleverly-tmle #1082, 2026-12-07). Parts B and C are on `claude/x131c-on21` (contains B), merged with main 5535a74b (merge 071e946e). They go as one cleverly-tmle PR, with body `pr-body-bc.md`. Part C also carries the X179-F3 fail-only fix (39c185dd): a licensed non-rejection prints `passed=None` with its scope sentence, for A, B and C. It also cites Haslinger et al. (2010) for the fired clock (`sources-5.md`).
+- State (2026-12-15): Part A merged with Fix-21 (cleverly-tmle #1082, 2026-12-07). Part B: PR #1156 (branch `claude/x131b-on21`, merged with main, X179-F3 fix c50e9dad), merge after green CI. Part C: X171-F7 (#1144) changed the continuous-time window, so the CF cells no longer reproduce. The Opus check `study-C-f7-check.md` says go: a full rerun at pin 041cd884 (`claude/x131c-f7`, checkpoints `claude/x131c-f7-ckpt`), with brief `brief-c-f7.md` and three cloud runners. After the rerun, register it on `claude/x131c-on21` and open Part C's PR (body from `pr-body-bc.md`, minus Part B). Part C also carries the X179-F3 fail-only fix (39c185dd): a licensed non-rejection prints `passed=None` with its scope sentence, for A, B and C. It also cites Haslinger et al. (2010) for the fired clock (`sources-5.md`).
 - Thread: "Resume X131 Parts B and C" (cmsg_013CscbJrJhves7imeu355zqMXWbTALDQx337NB4mEGL5p).
 - Branches: plans `claude/project-thread-a3gr5k`; cleverly-tmle `claude/x131c-on21`. Delete after merge: `claude/x131a-window`, `claude/x131b-on21`, `claude/x131b-rerun`, `claude/x131b-declared`, `claude/x131c`, `claude/x131c-declared`, `claude/ct-window-patch`.
-- Open PRs: the B+C cleverly-tmle PR (once opened).
-- Running jobs: none.
+- Open PRs: cleverly-tmle #1156 (Part B).
+- Running jobs: Part C rerun (runners started by the coordinator).
 - Open decisions: none.
-- Next step: admin-merge the B+C PR after green CI, tell the coordinator, close the TRACKER row.
+- Next step: merge #1156 on green. When the rerun reports, read the gates, re-register C (rates on the page, grid, sentences), and open its PR.
 
 ## Log
 
@@ -90,3 +90,4 @@ One dated entry per step, newest last.
 - 2026-12-07: Part C declared run merged by runner C (cleverly-tmle f31e6f09 on `claude/x131c-declared`): every gate passes, no defect suspect, M1-M4 green, LC green (unit-sum contrast 0.172). Fast-forwarded into `claude/x131c-on21`, Part B's registration merged in (0a97e349), Part B registry test reads the new mapping (02662171). Registration design `registration-C.md` under Opus review.
   Handoff: next, adopt the review, implement the rows and wiring per registration-C.md on `claude/x131c-on21`, registry test, page and docs, implementation review, PR body; PRs A, B, C open in that order once Fix-21 is on main.
 - 2026-12-15: resumed after the pause. Part A on main via #1082. Merged main into the Part C branch (conflicts in roadmap, index, grid and longitudinal.py `step_runs`/`clocks`, all resolved by keeping both sides). Parts B and C go as one PR.
+- 2026-12-15: Part B PR #1156 opened. Part C's CF1 refit stopped reproducing after the main merge, because of X171-F7. The Opus rerun check is go. Pinned 041cd884 with the check's minors (window-width guard, C=inf), and wrote `brief-c-f7.md`.
