@@ -460,6 +460,23 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### X158 (closed 2026-12-15)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 139 | X158 Dose-response curve and MSM projections (adversarial audit, wave 2) | audit and fixing (thread "Audit dose-response curves (X158)"): C1 promises, probes p01-p11 at 4e57880a; F1 blocker fixed (cleverly-tmle #1030, merged); F2 major fixed with the integral dose-MSM targeting, `T16.dose_identity` and `T16.dose_logit` licensed "calibrated at n = 8,000" (#1122, merged); minors F3-F5 fixed (#1043, merged); A1 alarm ran and filed F6 major, fixed with the weighted fluctuation, node-Kish floor 60 and vanishing score-weight cap (#1151, merged); idle cleverly-tmle branches `claude/x158-f2-ckpt`, `claude/x158-f2-mapfix` (prune) | none | F6 merged (cleverly-tmle #1151, 14ca3dc2; fix-table 9d closed); prune the F6 run, checkpoint and results branches listed in `rows/X158/progress.md`; scale cells; findings review |
+
+| wave | rows |
+| ---: | --- |
+| 2 | X158 dose-response and MSM, X159 EP learner |
+
+- 2026-12-07 09:3x: X158 claimed (thread "Audit dose-response curves (X158)").
+- 2026-12-07 10:4x: X158-F1 (blocker, T16.dose_identity label) and X158-F2 (major, continuous-dose MSM estimand) filed.
+- 2026-12-07 late: X158-F6 (major, dose-curve TMLE under-covers at `supported` pairs) filed from the A1 alarm study.
+- 2026-12-07 10:3x: X158 F1 fix PR cleverly-tmle #1030 opened; F2 plan Rev 2; minors F3-F5 filed.
+- 2026-12-10 13:0x: X158-F2 merged (cleverly-tmle #1122, dose MSM licensed calibrated at n = 8,000); fix-table 1d (F1, #1030), 9c (F2) and 9f (F3-F5, #1043) removed.
+- 2026-12-15: X158-F6 fix-table 9d removed (cleverly-tmle #1151 merged 2026-12-12); X158 findings review run, scale cells measuring.
+
 ### X148 (closed 2026-12-10)
 
 | order | row | status | owner | next step |

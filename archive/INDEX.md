@@ -10,6 +10,7 @@ cleverly-tmle PR merged (UTC).
 
 | completed | row | title | cleverly-tmle PRs | files at |
 | --- | --- | --- | --- | --- |
+| 2026-12-15 | X158 | Dose-response curve and MSM projections (adversarial audit, wave 2) | #1030, #1043, #1078, #1122, #1151, #1167 | 67d3d5b |
 | 2026-12-15 | X168 | Discrete-time survival and competing risks (adversarial audit, wave 1) | #1021, #1085, #1104, #1116, #1130, #1146 | 0ed75c5 |
 | 2026-12-14 | RELEASE-0.2.11 | PyPI release | #1154 | 1fe29fb |
 | 2026-12-12 | X164 | SDR and repeated outcomes (adversarial audit, wave 4) | #1093, #1101, #1148 | 57e4e73 |

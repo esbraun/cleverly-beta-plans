@@ -93,7 +93,7 @@ All from p03 (its output was scratch and is not committed; rerun `probes/p03_edg
 | section 4 cells (L0, R1 at 10k / 30k / 100k, p = 100) | **X158-F9** (major, owner X142; 5535a74b): defaults refused at 100k for both routes; at 17 bins the curve's overhead is 1,641 s and peak 6.9 GB (22 designs), the MSM's 8.8 GB (29 designs); n exponents 1.4-1.6. L0 only, LOADED; R1 handed to X142. Evidence `rows/X142/audit-evidence-X158.md` |
 | profile at n = 20k, p = 20 | report: p08, wall 309 s mostly learner time; library overhead predict 51 s (`CausalData.rows` 31 s, vstack 11.5 s), density long expansion 16 s, node pass 15 s |
 | `planned_fits` against counted fits | pass: exact on every cell run (20 of 20) |
-| band cost at n = 100k; `DoseSecondOrder` copies | in X158-F9: the 100k direct cell includes the band at 10,000 draws (overhead dominated by node predictions, not the band); `DoseSecondOrder` copies are X142's scope |
+| band cost at n = 100k; `DoseSecondOrder` copies | in X158-F9: the 100k direct cell includes the default band (10,000 draws); the 10k profile puts the overhead in node predictions and the density, not the band; `DoseSecondOrder` copies are X142's scope |
 
 ## C7 API consistency
 
