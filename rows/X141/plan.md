@@ -547,6 +547,22 @@ perturbed dictionary value and a candidate refusal. Declared before the run:
   `tests/unit/test_atmle_streamed.py`; the summary's `solver_paths` counts how
   often the LARS starts and the Newton fallback ran.
 
+**C1 in the cloud, sharded (2026-12-15).** The trial ran on the laptop at `874e935c` and
+matched in full (47,600 of 47,600, `claude/x141-c1-results`); the selective stopped there at
+1,186 of 4,800 (all matching) and the laptop is offline. The code branch has since merged main
+(refusal wording, an outcome-learner refusal, `threads_per_fit` plumbing), so both studies rerun
+on the final code. Neither driver shards, so the hook's `shard` command fits the declared primary
+replicates whose replicate number is `i - 1` modulo `k`, with the hook, on `k` cloud runners
+(selective 4, trial 2; `brief-c1-cloud.md`). The C1 rule is unchanged: `summarize` over every
+shard's records must be complete at 4,800 and 47,600, with no failure and every call matching.
+A shard writes no declared artifacts, so the end-to-end check compares the shards' replicate
+rows (`compare`) with main's committed `replicates.parquet` (X148-F11 at `65a9ed7f`, cloud Linux,
+the runners' platform) on `estimate`, `std_error`, `ci_lower` and `ci_upper`; gaps are reported,
+and a gap with every call matching predates this row. Only the primary loop carries the hook, as
+before: the properties and controls of a declared run record nothing, so skipping them loses no
+C1 evidence. The "no `failures.csv`" leg reads each shard's `failures.csv` and the summary's
+`replicates_failed`.
+
 Cost: one side of each study, about 110 and 370 CPU hours from the run logs, plus the reference
 selection (seconds per replicate at these sizes). It runs where it finishes soonest per
 `guide/studies.md` ("Where a study runs"), after the study-design review, in run-only threads
