@@ -480,58 +480,103 @@ serial working sets plus the workers, and no library copy is left to remove. Eri
 guide's `n_jobs` paragraph gains the per-worker cost (in #1161). 9e and 9m close when #1161
 merges.
 
-### 12.3 B3: a memory preflight on point-treatment fits (A4)
+### 12.3 B3: a memory preflight on point-treatment fits (A4) (rev 9, per plan review 7)
 
-**Gap.** A point-treatment fit (`estimators/tmle.py`, `_preflight_fit_configuration`) refuses
-`max_memory_bytes=` outside a continuous-dose MSM, and an oversize fit dies mid-run with no
+**Gap.** A point-treatment fit refuses `max_memory_bytes=` outside a continuous-dose MSM
+(`TMLE._resolve_estimands_for_data`, `tmle.py:5514`), and an oversize fit dies mid-run with no
 statement of its cost. This is the scaling review's "no byte preflight" chokepoint; it is no
 audit finding.
 
-**Calibration** (main `85c8b395`, harness route `point_tmle`, binary treatment, 10 folds, L0,
-records `/tmp/x136c/pt`, to be copied to `rows/X136/A4-calibration/`):
+**Calibration so far** (main `85c8b395`, harness route `point_tmle`, binary treatment, 10 folds,
+L0; records `rows/X136/A4-calibration/`; `n_jobs=1` cells are RSS, the `n_jobs=4` cell is PSS
+over the process tree):
 
 | cell | above data GB | designs (284.8 MB at 100k) |
 | --- | --- | --- |
-| n 30k / 100k / 300k, `n_jobs=1`, L0 | 0.08 / 0.30 / 0.81 | 0.93 / 1.05 / 0.95 |
-| 100k, `n_jobs=4`, L0 (PSS) | 2.21 | 7.74 (of it `/dev/shm` 1.0) |
+| n 30k / 100k (two records) / 300k, `n_jobs=1`, L0 | 0.08 / 0.30, 0.30 / 0.81 | 0.92 / 1.05-1.07 / 0.95 |
+| 100k, `n_jobs=4`, L0 | 2.21 | 7.74: 4 gathers 3.6, `/dev/shm` 1.0, 4 workers at about 224 MB, 3.1 |
 | 100k, `n_jobs=1`, L1 CatBoost | 0.54 | 1.90 |
 
-After B1 the library's own working set at `n_jobs=1` is one training gather (about 0.95
-designs); the learner adds its own (CatBoost 0.9 designs here), which the library cannot know.
+**Where the guard runs (review 7, finding 1).** Once, from `TMLE._fit_prepared` (the single entry
+of `fit` and `_fit_levels`), as the last step before `_nuisances`, after the configuration
+refusals and the fold draw. `refit`, `_bootstrap_point_estimates`, the jackknife and replicate
+refits, `two_phase`'s design passes, refuter and assessment refits, and
+`_refit_configuration_refusal` never run it, so no nested refusal can be swallowed into a failed
+refit or a dropped replicate, and replay and assessment stay machine-independent. The check
+draws no random number. `planned_fits` shows the prediction as a preview line and never refuses.
 
-**Proposal.** Make the point fit's `max_memory_bytes=` a guard rather than a refusal:
+**Prediction (findings 2, 3, 5).** A frozen counts record (n, train rows, widths, keys, repeats,
+`delta`/intermediate, bootstrap B, cluster count, effective jobs, backend, band on or off) feeds
+`point_fit_memory(counts)` in a shared module (`estimators/_memory.py`), which also takes
+`band_bytes`, `training_rows` and `WORKER_BYTES` from the longitudinal guard (moved there, not
+copied). The prediction is `MARGIN x max(nuisance phase, band phase)`:
 
-1. `point_fit_memory(n_rows, width, n_jobs, fold_rows)` in `estimators/_nuisance.py` predicts
-   the bytes the fit adds above the arrays already held: one training gather of the largest
-   fold (`8 * fold_rows * width`) per concurrent job, plus, with `n_jobs > 1` on a process
-   backend, one shared copy of the design and a per-worker constant (measured, stated as a
-   constant in the module with its source cell). `width` is the encoded `[A | W]` width the
-   fit will build. Learner memory is not counted, and the refusal says so.
-2. Every point fit runs `check_memory_budget` with that prediction before any learner, with the
-   budget `max_memory_bytes` or, when `None`, the memory available now (the same contract as
-   the continuous MSM and the longitudinal guards). The refusal text names the learner
-   exclusion and the factor.
-3. `memory_budget_refusal`'s list of guarded fits adds the point fit; the continuous-MSM guard
-   stays, and a continuous-MSM fit runs both checks (the larger binds).
-4. Scope: the fits that build their designs through `fit_nuisances` (TMLE, its fold and repeat
-   variants, DR-TMLE and C-TMLE where they share it). Each other route keeps its own refusal;
-   the plan review should confirm the list from the method registry, not from this text.
+- nuisance phase = `held + k x gather + shared + workers + c_vec x 8n + msm`:
+  - `held`: one `[A | W]` design while a whole mechanism design is live (`delta=` or an
+    intermediate);
+  - `gather = 8 x train_rows x width`, `train_rows` the largest training fold (n in sample and
+    with clusters), `width` the larger of the outcome and mechanism widths;
+  - `k = min(effective jobs, folds)` (1 in sample);
+  - `shared`: with a process backend and `k > 1`, the memmapped copies (1 design, 3 with `delta=`
+    or an intermediate); zero under the threading backend, read from joblib's active backend;
+  - `workers = k x WORKER_BYTES` on a process backend;
+  - `c_vec x 8n`: the per-key fold predictions and the kept per-repeat estimates and nuisances;
+  - `msm`: `continuous_msm_memory(...) x copies` on a continuous-dose MSM, summed here (the phases
+    overlap), with one refusal naming both parts; `refuse_continuous_msm_memory` becomes the
+    term's source, not a second check;
+  - bootstrap: `min(j, B) x (data copy + min(j, F) x gather)` plus workers; cluster jackknife:
+    `min(j, G) x (subset copy + gather)`.
+- band phase = `band_bytes + c_vec x 8n`.
 
-**Tests.** The prediction bounds the traced library peak from above, within a factor of 1.5,
-on small cells (20,000 x 50 at `n_jobs=1`, learners that keep no copy), and is linear in rows
-and width; a budget below the prediction refuses before any learner fits (a counting learner
-sees zero fits); the refusal names learner exclusion; `max_memory_bytes=None` with
-`available_memory()` patched low refuses; the old refusal tests are updated.
+`MARGIN` and `FACTOR` are read off the records by a generator script (as
+`tests/diagnostics/x106_j2d_memory/generate.py` does), and a test checks the literals.
 
-**Docs.** "Set a memory limit" in `run-time-and-memory.md` adds the point fit and says what the
-guard counts. Study moved: none (a refusal before fitting moves no result).
+**Calibration cells to add** (cloud, harness, L0 unless named): 300k `n_jobs=4`; 100k
+`n_jobs=2`; `delta=` at `n_jobs=1` and 4; bootstrap B = 4 at `n_jobs=4`; an intermediate cell;
+one default-library cell at 100k x 100 `n_jobs=1` (its ratio to the prediction is reported; an
+allowance is added only above 2, finding 6b). A brief goes to a Sonnet runner if the cells pass
+an hour.
 
-**Open questions for the plan review.** (a) An always-on guard (budget = available memory) can
-refuse a fit that would have fitted if the OS swaps or frees cache; the continuous MSM and
-LTMLE already behave so. (b) Whether to count a per-learner allowance (for example one more
-design per concurrent job) so the guard is closer to the true peak, at the cost of refusing
-fits that would have fitted with lean learners. Recommended: no; count only what the library
-holds, and state it.
+**Scope (finding 4).** A class flag `_point_memory_guard` on `TMLE` (False on `CTMLE`,
+`RieszTMLE`, `AdaptiveIPTW`). `_resolve_estimands_for_data` keeps refusing an explicit budget
+when the flag is false or the composition is out of scope, naming it:
+
+| route | after B3 |
+| --- | --- |
+| `TMLE`, scalar binary or categorical treatment; cross-fitted or in sample; repeats; fold targeting; strata; clusters; `delta=`; intermediate; bootstrap; jackknife | guarded |
+| `TMLE` with a continuous-dose MSM | guarded, MSM term summed |
+| `TMLE` with a continuous treatment (density) or a policy | guarded for the gathers; the binned-density check reads the budget (threaded into `_density_checks`) |
+| `TMLE` with a vector treatment or `learned_rule=` | explicit budget refused by name; the always-on check skipped |
+| `DRTMLE` without `evaluation=`, not foldwise | guarded if one measured cell agrees, otherwise refused |
+| `CTMLE`, `RieszTMLE`, EP, `AdaptiveIPTW`, ATMLE | refuse as now (CTMLE text at `ctmle.py:875-878` updated) |
+| `DoseResponseTMLE`, mediation | unchanged; the check is not put inside `fit_nuisances` |
+
+**Defaults (finding 6).** Always on at the outermost fit (budget = memory available now), with
+`max_memory_bytes=` as the escape hatch; the guide notes that some hosts under-report reclaimable
+memory and that warm loky workers are counted again (conservative). No allowance for user
+learners.
+
+**Error (finding 7).** `PointMemoryError(MethodConfigurationError)` with `predicted` and
+`budget`, `RefusalReason.INVALID_DECLARATION`, and a shared sentence for the refusal and the
+preview: it counts the arrays the fit holds; a learner's own working memory, the default
+library's included, is not counted, so a fit that passes can still run out of memory.
+
+**Tests (finding 8).** Traced peak <= prediction <= `FACTOR` x traced peak on 20,000 x 400 cells
+(binary, three arms, in sample, `delta=`, intermediate, `repeats=2`, strata, clusters) and one
+20,000 x 10 cell where band and vectors set the peak; a counting learner (outcome, treatment and
+missingness) sees zero fits one byte below the prediction and fits one byte above; hand-computed
+golden predictions and mutants (no `held`, n/F rows, no `k`, no band, no shared copy) each break
+a golden value or a bound; exactly one check per `fit`, zero from every nested path, and with
+`available_memory` patched low after the outer check a jackknife and a bootstrap fit return the
+unpatched intervals; budget threading into the density check and the MSM sum; each out-of-scope
+engine and composition refuses by name; `available_memory` `None` checks nothing. Library tier;
+the module joins `tests/docs_map.py`.
+
+**Docs (finding 9).** `run-time-and-memory.md` "Set a memory limit" (the point fit, what it
+counts, what it leaves out, the engines that still refuse); `settings.md` `max_memory_bytes` row;
+`memory_budget_refusal`'s list; a "Memory" section in the point-TMLE technical reference with the
+formula, constants and calibration records. Study moved: none (the check consumes no RNG and sits
+outside `_preflight_fit_configuration`).
 
 ## 9. Open questions
 
