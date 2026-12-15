@@ -20,10 +20,13 @@
   5535a74b, branches `claude/x179-scale2-a`/`-b`). The 12-07 runners died with no results.
 - Done locally: R0 LTMLE history cell (`scale/local/R0-ltmle-history/record.json`) -> F7.
 - Open decisions: none.
-- F1: fix plan `fixes/F1/plan.md` rev 3 (two plan reviews); implementation on cleverly-tmle
-  `claude/project-thread-hl16lg` (worktree `/home/user/x179-f1`), implementation review running.
+- F1: plan `fixes/F1/plan.md` rev 3; implemented, implementation-reviewed and fixed on
+  cleverly-tmle `claude/project-thread-hl16lg` (bfeac4cb, worktree `/home/user/x179-f1`);
+  targeted tests 4,852 passed, mypy clean, docs_impact passes with the body in
+  `fixes/F1/pr-body.md`. The PR is NOT open: the coordinator put a hold on new cleverly-tmle PRs
+  (CI pool saturated, 12-15 21:19Z). Open it with that body once the hold lifts.
   Time pricing is inert until X138's COSTS land; the fix states fit counts meanwhile.
-- Next step: F1 PR after review; read the runners' records into
+- Next step: open the F1 PR when the hold lifts, merge on green; read the runners' records into
   coverage.md C6 and F1; write the F1 fix plan (cost statement before the swaps; default
   flexible alternative) for plan review.
 
@@ -38,3 +41,4 @@ One dated entry per step, newest last.
 - 2026-12-15: resumed; F7 filed and reviewed; fix table 9u-9w; minors PR started; runners re-requested.
 - 2026-12-15: minors PR #1157 reviewed (route-wiring test added) and merged; runners A/B running.
 - 2026-12-15: F1 plan rev 1-3 (two reviews); F1 implemented; runner B records added.
+- 2026-12-15: F1 implementation reviewed and fixed; PR held for the CI queue.
