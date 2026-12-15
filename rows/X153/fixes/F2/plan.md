@@ -21,7 +21,9 @@ Branch: cleverly-tmle `claude/x153-f2-f8`. Rev 2 folds in the plan review (`revi
    preorder), not planned again. With the default library the per-member count is stated too.
 3. **One warning per fit**: when the priced time check would also warn, the two statements go
    in one `CostWarning`.
-4. **The line** is a count: the default greedy search at 100 numeric covariates plans about 126k
+4. **The line** is a count (implementation: the empty set fits no learner, so the search fits
+   p'(p'+1)/2 sets per branch and the default greedy search crosses the line at about 90 numeric
+   covariates; at 100 it plans 126,250): the default greedy search at 100 numeric covariates plans about 126k
    top-level fits, so the warning names the quadratic search at the width where it first
    matters. It makes no claim about time below the line (a slow learner can take hours under it).
 5. `CostWarning` docstring and the docs: `methods-learners.md` strategy table (greedy:
