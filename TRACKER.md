@@ -196,7 +196,6 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-12-07 10:1x: X143 claimed (thread "Cut sensitivity analysis memory (X143)"); first part fixes X175-F2 and X176-F2.
 - 2026-12-07 16:3x: X143 part 1 merged (cleverly-tmle #1048, plans #1442): X175-F2 and X176-F2 fixed; fix-table entry 9e (X175-F2) removed.
 - 2026-12-07 17:2x: X143 part 2 merged (cleverly-tmle #1068): X181-F4 fixed, balance over time at 100k 22 s median, 0.68 GB, values bitwise.
-- 2026-12-15 23:0x: X143 part 3 merged (cleverly-tmle #1159): point `covariate_balance` at 1.06 table copies (main 3.04), values bitwise.
 - 2026-12-07 18:3x: X153 claimed (thread "Audit C-TMLE and DR-TMLE (X153)").
 - 2026-12-07 02:3x: Fix-21 opened (row order 166) from X131 Part C P0: continuous-time hazards read follow-up past the last target; plan rev 1, thread "Fix continuous-time censoring fit window".
 - 2026-12-09 04:xx: plans PR backlog folded (27 PRs from 12-07) with the 12-07 hygiene fixes: X2, X5 and X6 closed (R comparators for X2 and X5 queued as items 82 and 83), closed rows dropped from the audit wave table, stale queue note and rank 19d list trimmed, X130 archive cite 48ba2db.
@@ -211,3 +210,4 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-12-11: X182-F8 confirmed done for 0.2.11: cleverly-tmle #1099 merged 2026-12-10 (3b2c9c21) with the `clustered-in-sample-tmle` study (135 of 135 property rows pass) and row T12.
 - 2026-12-11 20:4x: X161 closed: cleverly-tmle #1091 (F2-F5) and #1094 (F1) merged; fix-table 1g and 9j removed.
 - 2026-12-15: X153 audit done (thread "Audit C-TMLE and DR-TMLE (X153)"): blocker F1 (greedy cache memory), majors F2, F8, minors F3-F7; fix-table 1l and 9x; X140 evidence `rows/X140/audit-evidence-X153.md`.
+- 2026-12-15 23:0x: X143 part 3 merged (cleverly-tmle #1159): point `covariate_balance` at 1.06 table copies (main 3.04), values bitwise.
