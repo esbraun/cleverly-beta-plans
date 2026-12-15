@@ -1,0 +1,62 @@
+[
+ {
+  "T": 2,
+  "R": 2,
+  "H": 1,
+  "default": "glm",
+  "id": "f-mtp-n7500-B40-F3-P6-j1-traced",
+  "est": "mtp",
+  "n": 7500,
+  "B": 40,
+  "folds": 3,
+  "P": 6,
+  "jobs": 1,
+  "mode": "traced",
+  "cost": 204.4
+ },
+ {
+  "T": 2,
+  "R": 2,
+  "H": 1,
+  "default": "glm",
+  "id": "f-sdr_mtp-n15000-B50-F1-P2-j1-traced",
+  "est": "sdr_mtp",
+  "n": 15000,
+  "B": 50,
+  "folds": 1,
+  "P": 2,
+  "jobs": 1,
+  "mode": "traced",
+  "cost": 412.5
+ },
+ {
+  "T": 2,
+  "R": 2,
+  "H": 1,
+  "default": "glm",
+  "id": "f-mtp-n3000-B80-F3-P10-j1-traced",
+  "est": "mtp",
+  "n": 3000,
+  "B": 80,
+  "folds": 3,
+  "P": 10,
+  "jobs": 1,
+  "mode": "traced",
+  "cost": 310.3
+ },
+ {
+  "T": 2,
+  "R": 2,
+  "H": 1,
+  "default": "glm",
+  "id": "f-mtp-n7500-B40-F3-P6-j1-rss",
+  "est": "mtp",
+  "n": 7500,
+  "B": 40,
+  "folds": 3,
+  "P": 6,
+  "jobs": 1,
+  "mode": "rss",
+  "cost": 204.4
+ }
+]

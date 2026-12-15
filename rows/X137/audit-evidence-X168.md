@@ -6,9 +6,9 @@ cleverly-tmle `7fec4e78`, 4 cloud cores, 16 GB, no other load. Data: the harness
 codes; the design is n x 101 float64 (80.8 MB at 100k x 100). The fit is the library default
 (cross-fitted, 10 folds) for a `RegimeContrast` at grid times 5, 10, 15 and 20, on the iterated
 mean (the default model) and on the hazard model with one-step targeting. L0 is the cheap learner;
-figures are warm medians of 3. Tables: [`rows/X168/scale/L0-results.md`](../X168/scale/L0-results.md).
+figures are warm medians of 3. Tables: [`external-review/library-audit-2026-12-06/evidence/X168/scale/L0-results.md`](../../external-review/library-audit-2026-12-06/evidence/X168/scale/L0-results.md).
 CatBoost (R1, R2), thread and default cells are with a runner and land in
-`rows/X168/scale/R1-results.md`.
+`external-review/library-audit-2026-12-06/evidence/X168/scale/R1-results.md`.
 
 ## Chokepoints in scope
 

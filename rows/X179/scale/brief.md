@@ -1,5 +1,7 @@
 # X179 runner brief: `learners()` at R0 and R1 (100k x 100)
 
+> Reissued 2026-12-15: the first runners (12-07) died without results. Pinned to cleverly-tmle main `5535a74b`; the audited modules are unchanged since `90ae450c` for findings F1 and F4.
+
 Run-only. Model: Sonnet 5.5, medium effort. Report back to the X179 thread ("Audit nuisance
 validation tools (X179)"). Do not change code, specs, thresholds, seeds or the route; do not
 rerun a finished cell to change a result. You may commit the files your run writes, push them to
@@ -10,8 +12,8 @@ Two runners, one machine each, because each cell must have the machine to itself
 
 | runner | branch | cells, in order |
 | --- | --- | --- |
-| A | `claude/x179-scale-a` | `R1-default` |
-| B | `claude/x179-scale-b` | `R1-history`, `R0-glm`, `R1-glm` |
+| A | `claude/x179-scale2-a` | `R1-default` |
+| B | `claude/x179-scale2-b` | `R1-history`, `R0-glm`, `R1-glm` |
 
 ## What runs
 
@@ -33,10 +35,10 @@ the R1 cells and 3 h for R0).
 ## Setup
 
 ```bash
-cd /home/user/cleverly-tmle && git fetch origin && git checkout --detach 90ae450c
+cd /home/user/cleverly-tmle && git fetch origin && git checkout --detach 5535a74b
 uv venv --python 3.13 && uv sync --locked --extra dev && uv pip install catboost psutil
 cd /home/user/cleverly-beta-plans && git fetch origin claude/x179-audit && git checkout --detach FETCH_HEAD
-git checkout -b claude/x179-scale-<a or b>
+git checkout -b claude/x179-scale2-<a or b>
 PY=/home/user/cleverly-tmle/.venv/bin/python
 SCRATCH=/tmp/audit-X179
 ```
@@ -71,7 +73,7 @@ Every hour, and after each cell finishes, copy the records and push:
 mkdir -p ../../rows/X179/scale/<a or b>
 for d in $SCRATCH/*/; do c=$(basename $d); mkdir -p ../../rows/X179/scale/<a or b>/$c; cp $d/record.json $d/markers.jsonl ../../rows/X179/scale/<a or b>/$c/ 2>/dev/null; done
 $PY -m harness table $SCRATCH > ../../rows/X179/scale/<a or b>/table.md
-git add ../../rows/X179/scale && git commit -m "X179 scale <a or b>: checkpoint" && git push -u origin claude/x179-scale-<a or b>
+git add ../../rows/X179/scale && git commit -m "X179 scale <a or b>: checkpoint" && git push -u origin claude/x179-scale2-<a or b>
 ```
 
 ## Report

@@ -123,7 +123,7 @@ def _survival() -> Callable[[], Any]:
     learners = learnmod.learner_set("default", truth=name, seed=0, instrumented=False)
     ctx = routemod.Context(frame=frame, truth=truth, learners=learners,
                            options={"model": "iterated_mean"})
-    build = routemod.resolve("rows/X168/probes/survival_route.py:build", str(ROOT))
+    build = routemod.resolve("external-review/library-audit-2026-12-06/evidence/X168/probes/survival_route.py:build", str(ROOT))
     return build(ctx).plan
 
 
