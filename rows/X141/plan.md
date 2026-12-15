@@ -550,18 +550,25 @@ perturbed dictionary value and a candidate refusal. Declared before the run:
 **C1 in the cloud, sharded (2026-12-15).** The trial ran on the laptop at `874e935c` and
 matched in full (47,600 of 47,600, `claude/x141-c1-results`); the selective stopped there at
 1,186 of 4,800 (all matching) and the laptop is offline. The code branch has since merged main
-(refusal wording, an outcome-learner refusal, `threads_per_fit` plumbing), so both studies rerun
+(refusal wording, an outcome-learner refusal, `threads_per_fit` plumbing, and learner and nuisance changes that feed every selection), so both studies rerun
 on the final code. Neither driver shards, so the hook's `shard` command fits the declared primary
 replicates whose replicate number is `i - 1` modulo `k`, with the hook, on `k` cloud runners
 (selective 4, trial 2; `brief-c1-cloud.md`). The C1 rule is unchanged: `summarize` over every
 shard's records must be complete at 4,800 and 47,600, with no failure and every call matching.
 A shard writes no declared artifacts, so the end-to-end check compares the shards' replicate
-rows (`compare`) with main's committed `replicates.parquet` (X148-F11 at `65a9ed7f`, cloud Linux,
-the runners' platform) on `estimate`, `std_error`, `ci_lower` and `ci_upper`; gaps are reported,
-and a gap with every call matching predates this row. Only the primary loop carries the hook, as
-before: the properties and controls of a declared run record nothing, so skipping them loses no
-C1 evidence. The "no `failures.csv`" leg reads each shard's `failures.csv` and the summary's
-`replicates_failed`.
+rows (`compare`) with main's committed `replicates.parquet` on `estimate`, `std_error`,
+`ci_lower` and `ci_upper`, at a tolerance of `1e-10` relative. The hook covers only the
+selection and dictionary calls, and main's committed rows (X148-F11 at `65a9ed7f`) predate later
+learner and inference changes on main, so a key over the tolerance is attributed by a baseline:
+it is refitted without the hook at `5535a74b` (the main merged into the branch, without X141)
+and at the run commit, on one machine. Equal values (to `1e-12` relative) mean the gap is main's
+own drift, not X141's; different values mean X141 moved that study, and "study moved: none"
+fails for it (the regeneration route below applies). Above 50 such keys, the 50 largest gaps are
+refitted. The selective smoke already shows this: `(s6_cv, 0)` differs from main's parquet by
+3e-9 relative, and its baseline refit at `5535a74b` equals the candidate to the last digit. There
+is no property cell, and every control is fitted inside `_primary`, so the shards record every
+call a declared run records. The "no `failures.csv`" leg reads each shard's `failures.csv` and
+the summary's `replicates_failed`; `summarize` checks the declared key set and slug, not a count.
 
 Cost: one side of each study, about 110 and 370 CPU hours from the run logs, plus the reference
 selection (seconds per replicate at these sizes). It runs where it finishes soonest per
