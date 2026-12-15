@@ -1,4 +1,4 @@
-# X143 part 3 plan: point `covariate_balance` at wide p (rev 3)
+# X143 part 3 plan: point `covariate_balance` at wide p (rev 4)
 
 **Scope chokepoint** (`scope.md`): point `covariate_balance` makes three copies of X and runs four
 masked moment passes per covariate. The audit measured it (X181 evidence, `audit-evidence-X181.md`)
@@ -25,8 +25,12 @@ this mark, after review 1 showed a one-copy route; no head has been measured aga
 
 Code: cleverly-tmle branch `claude/x143-part3`. Prototype history: `93ed4090` (items 1-3 below)
 measured 12.1 s and +1,746 MB (2.0 copies) once, which is why rev 1 called two copies the floor;
-`16289576` adds item 5. Both give the same tables, bit for bit, as main on 16 fits (ATE/ATT/ATC,
-two and three arms, data weights, a categorical covariate, clusters, with and without bands).
+`16289576` adds item 5; `972f31a5` adds items 6 and 8 and the clip check first; `cb1dea1f` adds
+item 7; `d66d2c42` (rev 4) puts the means-only raise after the means, as main warns first, and adds
+the tests of section 4. Every one gives the same tables, bit for bit, as main: 16 of 16 fits in
+`p3proto/digest.py` (ATE/ATT/ATC, two and three arms, data weights, a categorical covariate,
+clusters, with and without bands), 45 of 45 cells in review 3's `oracle3.py`, and the oracle
+module of section 4 (17 fits by three calls).
 
 "Copies" here are copies of the table (recorded rows x table columns x 8 bytes, 0.87 GB at
 100k x 300) above the RSS before the call. X177 read main at "about 2.1 copies of the 842 MB
@@ -63,7 +67,8 @@ on both commits.
    from the uncentred table first, then `layout(..., owned=True)` centres the same array in place
    (`owned` exists since part 2) and the function drops its own reference. The centred values are
    `matrix - centre` either way. `refill` survives a `replace` of the layout; no code replaces a
-   point layout's matrix.
+   point layout's matrix, and the field's docstring says a `replace` that swaps the matrix must
+   drop or replace the `refill` too.
 4. Row construction reads the precomputed means; the row values, order and SMD formulas are
    today's. `smd`'s refusal of a zero or unbounded probability (`check_clipped`) runs before the
    moment pass, so the first error a bad call raises is today's.
@@ -75,15 +80,22 @@ on both commits.
    whole-matrix product, and then refills it (in a `finally`). No second `(n, p)` array is held.
    The refill's centre is the one `layout` subtracted (stored on the layout as `centre`). The
    over-time layouts and the studies' direct `layout` calls pass no `refill` and keep today's path.
-7. **Each arm's spread moments once per call.** An arm's spread moments read the treatment, the
+6. **Each arm's spread moments once per call.** An arm's spread moments read the treatment, the
    base weights and the table only, so `null_form`, `design_form` and `influence` keep them per
-   call (`spreads`) and every later contrast reuses the same values: one refill per arm (two for
-   a binary ATE, three for a three-arm ATE), not one per arm and contrast.
-8. **No repeated group passes.** A contrast's plain moments on one arm's rows are that arm's
+   call (`spreads`) and every later contrast reuses the same values: one refill per spread arm,
+   not one per arm and contrast. Per `covariate_balance` call: 2 for a binary ATE, 1 for a
+   binary ATT or ATC, 3 for a three-arm ATE (main's pattern was 9), 2 for a three-arm ATT (each
+   contrast spreads over its own focal arm and the reference), 1 for a three-arm ATC, 2 for a
+   replicate design.
+7. **No repeated group passes.** A contrast's plain moments on one arm's rows are that arm's
    (already read for the spreads); where only means are read (the weighted groups, the plain
    rest of a multi-arm contrast, the representer path), the pass forms means only. A zero weight
-   total still raises where the per-column call raised.
-6. **The representer (direct Riesz) path** uses `_group_moments` too: the same bitwise lever.
+   total warns on the mean and then raises `ZeroDivisionError` at the spread's division, in that
+   order as the per-column call did, so under `error::RuntimeWarning` both raise the warning. The
+   warning comes once per block rather than once per column, which changes no value. Through
+   `covariate_balance` the means-only raise is reachable only by representer weights that sum to
+   exactly zero; an empty arm raises earlier, in the arm pass, where main raised.
+8. **The representer (direct Riesz) path** uses `_group_moments` too: the same bitwise lever.
 
 ## 3. The floor, and what "bitwise" means here
 
@@ -104,18 +116,28 @@ means bitwise at the same thread setting, which is how the oracle and the gate c
   `_balance_frozen/` is the pre-part-2 copy and cannot serve: it lacks `BandDesign` and the
   `design=` argument). Bitwise comparison (floats as bytes, NaN equal) of the whole
   `CovariateBalance` (rows, bands, notes) between the new and frozen `covariate_balance` on fitted
-  point results: ATE, ATT, ATC; two and three arms; data weights; a categorical covariate with a
+  point results: ATE, ATT, ATC; two and three arms; data weights (a two-arm ATT and a three-arm
+  ATE fitted with `weights=`, besides the replicate and case-control designs' own weights); a categorical covariate with a
   restored level; declared functions; a cluster column; missing treatment rows (`recorded` not
   all True); the direct (representer) path; `draws=0` and default draws. Sizes include fits above
   8,192 rows (numpy's reduction buffer), and `_GROUP_ELEMENTS` is shrunk in one run so every group
   splits into several blocks with a short last one.
 - **Witnesses**, compared with the frozen copy: a constant covariate (zero spread), a group with
   one row (nonpositive spread), zero weights on one arm (both copies raise `ZeroDivisionError`),
-  and a direct `_group_moments` test with NaN and inf columns. `result.data.covariates` is
+  and a direct `_group_moments` test with NaN and inf columns. Under warnings as errors a zero
+  total raises the same `RuntimeWarning` in the full pass, the means-only pass and the frozen
+  per-column call. `result.data.covariates` is
   byte-identical before and after a call (the in-place centring and the refill never touch it),
   and a second call returns the same table.
 - **Refill**: after `null_form`, `lay.matrix` is byte-identical to a freshly built centred
   table; an exception raised inside the product still leaves it refilled.
+- **Refill count** (`test_spreads_are_computed_once_per_arm`): the refills in one whole call
+  equal item 6's counts on a binary ATE, ATT and ATC, a three-arm ATE, ATT and ATC, and the
+  replicate design. A cache that recomputed a spread would move no value, so this count is item
+  6's only witness.
+- Declared functions need no input witness of their own: their values are fresh arrays held in
+  the refill's source and never centred in place, and the oracle's `functions=` calls cover
+  their table values.
 - **Mutation controls**, each through a patched twin that runs (not a refused input): a C-ordered
   block reduction in `_group_moments` (row-by-row sums), the group rows in a permuted order, the
   moments read after the centring, a refill that skips `- centre`. Each must fail the oracle.
@@ -125,30 +147,36 @@ means bitwise at the same thread setting, which is how the oracle and the gate c
 - The missing-treatment refill branch (`recorded` not all True) cannot carry bands in a fitted
   result (a missing treatment needs `cross_fit=False`, and in-sample fits get no bands), so a
   direct test drives `_refill` with a partial `rows` and compares with a fresh build.
-- The new module imports no study code, so it joins the library tier that runs on every
-  interpreter (`tests/tiers.py`, the same list as `test_balance_time_scale.py`) and the same
-  `tests/ci-budget.json` group; `balance.py` stays in its `tests/docs_map.py` area; the PR runs
+- The new module imports no study code, so it is not listed in `tests/tiers.py`'s `ONCE` and runs
+  on every interpreter, as `test_balance_time_scale.py` does. It takes about 15 s serially here,
+  most of it the fits above 8,192 rows, inside its `tests/ci-budget.json` group; `balance.py` stays in its `tests/docs_map.py` area; the PR runs
   `tests.docs_impact` and `nox -s docs`.
 
 ## 5. Measurement (the gate, fixed before any head is measured against it)
 
-The X181 probe (`rows/X143/evidence/part2/p03_scale.py`, `balance_split` block, extended to print
-the table digest and to take an arm count) at n = 100k, default threads, on main `5535a74b` and
-the head, both pinned detached checkouts, interleaved, five repeats each, medians, nothing else
-running. Cells: p = 300 two-arm (binary ATE) and p = 300 three-arm (ATE); p = 100 two-arm reported
-against the plot thresholds (30 s, 1 GB).
+The probe is `rows/X143/evidence/part3/p3_gate.py`, the X181 `balance_split` block's fit and
+measurement split in two. `fit` fits the harness `point` law (binary outcome, L0 learners,
+`random_state=0`) once per cell and pickles the result; the fit runs no code this part changes,
+so one pickle serves both commits. `call` loads a pickle in a fresh process and makes one default
+`covariate_balance` call. Cells, at n = 100k: p = 300 two-arm (binary ATE), p = 300 three-arm
+(ATE; `data.make("point", ..., treatment="multi")`, arms 0, 1, 2), and p = 100 two-arm. Main
+`5535a74b` and the head, both pinned detached checkouts, interleaved, five repeats each, default
+threads, medians, nothing else running. The digest is a sha256 over every field of the returned
+table (rows, bands, notes and the scalar fields), floats as their bytes.
 
-Three arms come from the harness `point` law with a three-level treatment (the probe's arm
-option; `data.make("point", ..., arms=3)` or, if the harness has none, a three-level treatment
-coded from the same linear predictor, written into the probe before any run). The digest covers
-every field of the table (rows, bands, notes and the scalar fields), not a named subset.
+Two memory readings per call: the RSS peak above the pre-call RSS from a psutil sampler (0.05 s),
+and the kernel's high-water mark: `5` is written to `/proc/self/clear_refs` just before the call,
+which resets `VmHWM` to the current RSS, and `VmHWM` minus the pre-call RSS is read after it. The
+reset keeps the load's (or a fit's) own peak out of the reading, which `ru_maxrss` cannot.
+A table copy is n x (table rows / contrasts) x 8 bytes.
 
-Pass, per p = 300 cell: the head's median RSS peak above the pre-call level (psutil, 0.05 s) is at
-most 1.25 table copies, and a second reading in a fresh process per repeat (`ru_maxrss` minus the
-RSS before the call) agrees within 0.1 copies; its median time is at most main's median; the
-digests agree between the commits in every run. The p = 100 two-arm cell: ten times the head's
-median peak is at most 8 GB. A miss is reported and fixed before the PR, not re-read under a new
-rule.
+Pass, per p = 300 cell: the head's median psutil peak is at most 1.25 table copies, and its
+median `VmHWM` reading agrees with it within 0.1 copies; its median time is at most main's median;
+the digests agree between the commits in every run. The p = 100 two-arm cell: ten times the
+head's median peak is at most 8 GB, a one-point linear extrapolation (the table is n x p; with
+about 3.6 GB at 1.25 copies against 8 GB, the margin is wide). The 1M x 300 figure (about 10.9 GB
+at 1.25 copies) is written once and not judged: the line is at p = 100. A miss is reported and
+fixed before the PR, not re-read under a new rule.
 
 ## 6. Studies
 
@@ -179,16 +207,33 @@ setting, so "study moved: none", citing the oracle.
 | C7 `sample_limit` duplicate check | X172: 0.68 designs at R0 with 20k sampled units | no change: passes |
 | C9 plasmode | X173: 2.37 designs at R0, about 5.7 GB at 1M | no change: passes |
 | C11 pre-treatment negative-control checks | not measured by any audit | **part 5 cell**, rule below |
-| C12 policy refuters rebuild a frame per draw | not measured by any audit | **part 5 cell**, rule below |
-| C13 `learners()` refit multipliers | a refit count, stated before the run by its plan | no X143 change: a count, not a copy; X143's criterion does not read it |
+| C12 policy refuters rebuild a frame per draw | not measured by any audit | **part 5 cells**, rule below |
+| C13 `learners()` refit multipliers | X179-F1 (major, open): on a point MTP, `result.diagnostics.learners()` refits its swap set with the default Super Learner, about 365-650 times the fit's cost, which breaks the criterion's per-refit line and its usability rule | not fixed in X143: X179's fix-table entry (`rows/X179/fixes/F1/`) owns it under the audit's README section 6. X143 does not close this chokepoint as passing; it records it as open under X179-F1 |
 | C14 `plotting.balance` height | X181: readability only, `page=` caps it | no change (display) |
 | `tipping_gamma` | X176-F4 | X176's (fixed there) |
 
-**Part 5 cells (C11, C12), fixed now.** Each runs the call path the scaling review names
-(`validation/refute.py`'s pre-treatment negative-control check; a policy refuter on a
-modified-treatment-policy fit) through the X172 refute route on the harness `point` law at R0
-(100k x 100, L0, 4 cores) and at 30k x 100 for the ladder, three warm repeats. Pass: the audit's
-section 4 lines (per-refit cost at most 1.3x the fit; peak above the input at most 8 designs and
-3 GB; the 30k-100k ladder extrapolated to 1M at most 8 GB). A miss is fixed in this row.
+**Part 5 cells (C11, C12), fixed now.** All on the harness `point` law at R0 (100k x 100, L0,
+4 cores) and at 30k x 100 for the ladder, three warm repeats. Memory for every cell: peak above
+the input at most 8 designs and 3 GB, and the 30k-100k ladder extrapolated to 1M at most 8 GB.
+
+- **C11.** `result.refute(tests=("negative_control_outcome",), negative_control_outcome=W)` on
+  the binary ATE fit, with `W` a pre-treatment variable the law draws from the covariates plus
+  noise. It is not in the default battery, so the call names it. It runs the pre-treatment
+  control check twice (`_matching_column` and `_control_residual_reason`, two two-fold
+  `LinearRegression` fits on `matrix[rows]`, once in the capability read and once in the call),
+  which is the scaling review's C11. It is a check with no refit, so its time line is the
+  audit's diagnostic line: at most max(60 s, 0.5 x the fit's wall time). The longitudinal
+  `future_treatment` check reads the same helper on a node history; it is a longitudinal
+  route, recorded and not run here.
+- **C12.** The five sites the scaling review names have moved and most now build their frame
+  lazily (`interventions.policy.lazy_frame`). Part 5's first step maps each site on main to the
+  public call that reaches it (the policy laws of `refute()`'s policy tests, the placebo band's
+  `_covariate_frame` and `_vector_frame_with`, `simulated_confounding`'s request) and runs one
+  cell per distinct call on a point modified-treatment-policy fit (two `Shift` policies, L0
+  learners), or states, per site, why another cell's call bounds it. A refuter refits, so its
+  time line is the per-refit cost at most 1.3x the fit; `simulated_confounding`'s is its own
+  line in the audit's table.
+
+A miss is fixed in this row.
 
 The row closes when parts 3 and 4 merge and the part 5 cells pass (or their fixes merge here).
