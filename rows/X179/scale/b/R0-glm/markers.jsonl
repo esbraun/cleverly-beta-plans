@@ -7,3 +7,12 @@
 {"stage": "plan", "event": "start", "t": 1797357817.9306126, "rss": 691695616}
 {"stage": "plan", "event": "end", "t": 1797357835.503144, "rss": 708055040}
 {"stage": "fit0", "event": "start", "t": 1797357835.6062672, "rss": 708055040}
+{"stage": "fit0", "event": "end", "t": 1797358972.8972554, "rss": 690847744}
+{"stage": "fit1", "event": "start", "t": 1797358972.9939413, "rss": 690847744}
+{"stage": "fit1", "event": "end", "t": 1797358972.995347, "rss": 690847744}
+{"stage": "fit2", "event": "start", "t": 1797358973.066836, "rss": 690847744}
+{"stage": "fit2", "event": "end", "t": 1797358973.0681152, "rss": 690847744}
+{"stage": "fit3", "event": "start", "t": 1797358973.1627164, "rss": 690847744}
+{"stage": "fit3", "event": "end", "t": 1797358973.16794, "rss": 690847744}
+{"stage": "report", "event": "start", "t": 1797358973.3936667, "rss": 701149184}
+{"stage": "report", "event": "end", "t": 1797358973.3956578, "rss": 701173760}
