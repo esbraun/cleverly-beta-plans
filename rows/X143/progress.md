@@ -11,7 +11,12 @@
   22.32 s vs 24.35 s, 0.68 GB, 100k table digests equal), `evidence/part2/README.md`.
 - Running jobs: none.
 - Open decisions: none.
-- Open PRs: plans #1468. Next step: the remaining chokepoints of `scope.md` (next part plan).
+- Part 3 (point `covariate_balance` at wide p): plan `plan-part3.md` rev 2 in review (plans
+  branch `claude/x143-part3-plan`); code on cleverly-tmle `claude/x143-part3` (16289576), bitwise
+  on 16 fits. Main at 100k x 300: 16-18 s, +2.6 GB (3.0 table copies); target 1.25 copies.
+- Part 4 (next): C2 plug-in nu2 stack, 3.1 GB at 100k x 300 on main (`evidence/part3/plugin300.out`).
+  Then C11 and C12 cells, then close the row.
+- Open PRs: none. Next step: plan review 2, then oracle tests and the gate.
 - For X132: keyless layer rows (a pair with no finite row on one side, or a dropped stratum)
   still count toward the candidates, `e_min` and the family, as before (9 and 17 of 97
   candidates on the part 2 witnesses). Whether they belong in the family is a band-design
@@ -26,3 +31,4 @@ One dated entry per step, newest last.
 - 2026-12-07: implementation pushed; plan review 1 REVISE; rev 2 written; X181-F4 handed over.
 - 2026-12-07: part 2 gate 3 missed by 0.23 s on the plot; X181 owner set the median-of-five rule; plan rev 7, implementation review 2 remediated (590cdf76).
 - 2026-12-07: part 2 merged (#1068); X181 thread told to close fix-table row 11b.
+- 2026-12-15: resumed after the pause; part 3 planned (review 1 REVISE, rev 2); C2 measured at p = 300.
