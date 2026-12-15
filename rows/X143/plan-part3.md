@@ -1,4 +1,4 @@
-# X143 part 3 plan: point `covariate_balance` at wide p (rev 4)
+# X143 part 3 plan: point `covariate_balance` at wide p (rev 5)
 
 **Scope chokepoint** (`scope.md`): point `covariate_balance` makes three copies of X and runs four
 masked moment passes per covariate. The audit measured it (X181 evidence, `audit-evidence-X181.md`)
@@ -21,7 +21,12 @@ copy is the price of identical bits.
 call holds at most **1.25 copies** of the table above the input, its median time is no longer
 than main's in the same cell, the 100k x 100 two-arm cell extrapolates to at most 8 GB at 1M,
 and **every value is bitwise unchanged** (at the same BLAS thread setting; section 3). Rev 2 set
-this mark, after review 1 showed a one-copy route; no head has been measured against it yet.
+this mark, after review 1 showed a one-copy route (rev 3 added the 8 GB line). One head reading
+at 100k x 300 (`d66d2c42`: 10.7 s, 1.06 copies) was taken while rev 4 was written and before it
+was committed; rev 4 changed only the second memory reading, the three-arm construction and the
+probe, not a threshold. **The gate passed** on `d66d2c42` (`evidence/part3/README.md`): 1.06 and
+1.07 copies, 35% and 30% faster than main, every digest equal, 3.2 GB at 1M x 100. The head after
+it (`58d1416c`) changes only tests, the docs row and a return annotation.
 
 Code: cleverly-tmle branch `claude/x143-part3`. Prototype history: `93ed4090` (items 1-3 below)
 measured 12.1 s and +1,746 MB (2.0 copies) once, which is why rev 1 called two copies the floor;
@@ -30,7 +35,7 @@ item 7; `d66d2c42` (rev 4) puts the means-only raise after the means, as main wa
 the tests of section 4. Every one gives the same tables, bit for bit, as main: 16 of 16 fits in
 `p3proto/digest.py` (ATE/ATT/ATC, two and three arms, data weights, a categorical covariate,
 clusters, with and without bands), 45 of 45 cells in review 3's `oracle3.py`, and the oracle
-module of section 4 (17 fits by three calls).
+module of section 4 (16 fits by three calls, 48 cells).
 
 "Copies" here are copies of the table (recorded rows x table columns x 8 bytes, 0.87 GB at
 100k x 300) above the RSS before the call. X177 read main at "about 2.1 copies of the 842 MB
@@ -91,8 +96,13 @@ on both commits.
    (already read for the spreads); where only means are read (the weighted groups, the plain
    rest of a multi-arm contrast, the representer path), the pass forms means only. A zero weight
    total warns on the mean and then raises `ZeroDivisionError` at the spread's division, in that
-   order as the per-column call did, so under `error::RuntimeWarning` both raise the warning. The
-   warning comes once per block rather than once per column, which changes no value. Through
+   order as the per-column call did, so under `error::RuntimeWarning` both raise the warning. Main
+   warned once and then raised at the first column; the head warns once per block and then
+   raises. More generally the moments now run before `layout` and `smd`, so a call that warns
+   (an overflow, a zero-weight arm) may give its warnings in another order, another count (fewer
+   in the cases tried) and with numpy's text for another expression ("overflow encountered in
+   reduce" rather than "in matmul"). Values, exception types and which calls warn at all are
+   unchanged; the warnings' order, count and text are not part of the contract. Through
    `covariate_balance` the means-only raise is reachable only by representer weights that sum to
    exactly zero; an empty arm raises earlier, in the arm pass, where main raised.
 8. **The representer (direct Riesz) path** uses `_group_moments` too: the same bitwise lever.
@@ -131,6 +141,11 @@ means bitwise at the same thread setting, which is how the oracle and the gate c
   and a second call returns the same table.
 - **Refill**: after `null_form`, `lay.matrix` is byte-identical to a freshly built centred
   table; an exception raised inside the product still leaves it refilled.
+- **Clip check first** (`test_the_clip_check_runs_before_the_moments`): the clip check runs
+  before any moment pass, so where a bad score and an empty arm meet the first error is main's.
+- **Refill after an error**: `np.square` is made to fail after the in-place subtract has written
+  the table; the test asserts the error and the table's bytes, and fails when the `finally` is
+  removed (checked on a scratch copy).
 - **Refill count** (`test_spreads_are_computed_once_per_arm`): the refills in one whole call
   equal item 6's counts on a binary ATE, ATT and ATC, a three-arm ATE, ATT and ATC, and the
   replicate design. A cache that recomputed a spread would move no value, so this count is item
@@ -149,7 +164,8 @@ means bitwise at the same thread setting, which is how the oracle and the gate c
   direct test drives `_refill` with a partial `rows` and compares with a fresh build.
 - The new module imports no study code, so it is not listed in `tests/tiers.py`'s `ONCE` and runs
   on every interpreter, as `test_balance_time_scale.py` does. It takes about 15 s serially here,
-  most of it the fits above 8,192 rows, inside its `tests/ci-budget.json` group; `balance.py` stays in its `tests/docs_map.py` area; the PR runs
+  most of it the fits above 8,192 rows; it has no xdist group, and each test stays far under
+  `tests/ci-budget.json`'s per-test `unit_seconds` cap; `balance.py` stays in its `tests/docs_map.py` area; the PR runs
   `tests.docs_impact` and `nox -s docs`.
 
 ## 5. Measurement (the gate, fixed before any head is measured against it)
@@ -161,7 +177,11 @@ so one pickle serves both commits. `call` loads a pickle in a fresh process and 
 `covariate_balance` call. Cells, at n = 100k: p = 300 two-arm (binary ATE), p = 300 three-arm
 (ATE; `data.make("point", ..., treatment="multi")`, arms 0, 1, 2), and p = 100 two-arm. Main
 `5535a74b` and the head, both pinned detached checkouts, interleaved, five repeats each, default
-threads, medians, nothing else running. The digest is a sha256 over every field of the returned
+threads, medians, nothing else running. Each call is timed cold in its fresh process, on both
+commits alike; the audit's protocol asks for warm medians at fixed threads, which matters for an
+absolute time but not for head against main, and the memory readings do not depend on the BLAS
+thread count (the table and its blocks are the same arrays at any setting). The p = 100 cell is
+the audit's 100k x 100 reference cell. The digest is a sha256 over every field of the returned
 table (rows, bands, notes and the scalar fields), floats as their bytes.
 
 Two memory readings per call: the RSS peak above the pre-call RSS from a psutil sampler (0.05 s),
@@ -208,7 +228,7 @@ setting, so "study moved: none", citing the oracle.
 | C9 plasmode | X173: 2.37 designs at R0, about 5.7 GB at 1M | no change: passes |
 | C11 pre-treatment negative-control checks | not measured by any audit | **part 5 cell**, rule below |
 | C12 policy refuters rebuild a frame per draw | not measured by any audit | **part 5 cells**, rule below |
-| C13 `learners()` refit multipliers | X179-F1 (major, open): on a point MTP, `result.diagnostics.learners()` refits its swap set with the default Super Learner, about 365-650 times the fit's cost, which breaks the criterion's per-refit line and its usability rule | not fixed in X143: X179's fix-table entry (`rows/X179/fixes/F1/`) owns it under the audit's README section 6. X143 does not close this chokepoint as passing; it records it as open under X179-F1 |
+| C13 `learners()` refit multipliers | X179-F1 (major, open): on a point MTP, `result.diagnostics.learners()` refits its swap set with the default Super Learner, about 365-650 times the fit's cost, which breaks the criterion's per-refit line and its usability rule | not fixed in X143: X179's fix-table entry (TRACKER row 9u, owner X179; no `rows/X179/fixes/F1/` folder or `audit-evidence-X179.md` exists yet) owns it under the audit's README section 6. X143 does not close this chokepoint as passing; it records it as open under X179-F1 |
 | C14 `plotting.balance` height | X181: readability only, `page=` caps it | no change (display) |
 | `tipping_gamma` | X176-F4 | X176's (fixed there) |
 
@@ -216,24 +236,39 @@ setting, so "study moved: none", citing the oracle.
 4 cores) and at 30k x 100 for the ladder, three warm repeats. Memory for every cell: peak above
 the input at most 8 designs and 3 GB, and the 30k-100k ladder extrapolated to 1M at most 8 GB.
 
-- **C11.** `result.refute(tests=("negative_control_outcome",), negative_control_outcome=W)` on
-  the binary ATE fit, with `W` a pre-treatment variable the law draws from the covariates plus
-  noise. It is not in the default battery, so the call names it. It runs the pre-treatment
-  control check twice (`_matching_column` and `_control_residual_reason`, two two-fold
-  `LinearRegression` fits on `matrix[rows]`, once in the capability read and once in the call),
-  which is the scaling review's C11. It is a check with no refit, so its time line is the
-  audit's diagnostic line: at most max(60 s, 0.5 x the fit's wall time). The longitudinal
-  `future_treatment` check reads the same helper on a node history; it is a longitudinal
-  route, recorded and not run here.
-- **C12.** The five sites the scaling review names have moved and most now build their frame
-  lazily (`interventions.policy.lazy_frame`). Part 5's first step maps each site on main to the
-  public call that reaches it (the policy laws of `refute()`'s policy tests, the placebo band's
-  `_covariate_frame` and `_vector_frame_with`, `simulated_confounding`'s request) and runs one
-  cell per distinct call on a point modified-treatment-policy fit (two `Shift` policies, L0
-  learners), or states, per site, why another cell's call bounds it. A refuter refits, so its
-  time line is the per-refit cost at most 1.3x the fit; `simulated_confounding`'s is its own
-  line in the audit's table.
+- **C11.** `result.refute(tests=("negative_control_outcome",), negative_control_outcome=W,
+  negative_control_kind="pre_treatment")` on the binary ATE fit, with `W` a pre-treatment
+  variable the law draws from the covariates plus noise. It is not in the default battery, so
+  the call names it. The pre-treatment kind runs `_refuse_negative_control_design`, whose checks
+  (`_matching_column` and `_control_residual_reason`: two two-fold `LinearRegression` fits on
+  `matrix[rows]`) run twice, once in the capability read and once in the call: the scaling
+  review's C11. The test then refits the estimator on the control. The two are timed apart: the
+  checks (the call's time less the control refit, read with a timer around the refit) by the
+  audit's diagnostic line, at most max(60 s, 0.5 x the fit's wall time); the control refit by
+  the per-refit line, at most 1.3x the fit. The longitudinal `future_treatment` check reads the
+  same helpers on a node history; it is a longitudinal route, recorded and not run here.
+- **C12.** The five sites the scaling review names have moved, and most now build their frame
+  lazily (`interventions.policy.lazy_frame`). On main `5535a74b` they are, with the public call
+  that reaches each, all on one point modified-treatment-policy fit (a continuous dose, two
+  `Shift` policies, L0 learners):
+  - `_policy_laws` (`validation/refute.py:3565`, reached through
+    `_validate_generated_eligibility`, line 3424, twice per call): `result.refute(tests=
+    ("dummy_outcome", "simulated_outcome"))`.
+  - `_band_extremes_check` (`refute.py:5925`, through `_band_placebo_states`, line 5845) and the
+    placebo band's builders (`validation/_band_placebo.py:415`, `455`, `540`, through
+    `placebo_bands`, line 830): `result.refute(tests=("placebo",))` on the same fit with the
+    support band its `Shift` declares.
+  - `_validate_continuous_policy_state` (`sensitivity/_simulated_confounding_request.py:871`, the
+    frame at line 968, through `_validated_parameter`): `simulated_confounding(result, ...)` with
+    its default scenarios.
+
+  Three cells, one per call. Before timing, a counting probe confirms each call reaches its
+  sites; a site a call does not reach gets its own call, named in part 5's plan before it runs.
+  Every one refits, so each is judged by the per-refit line (at most 1.3x the fit per refit),
+  plus the memory lines above.
 
 A miss is fixed in this row.
 
 The row closes when parts 3 and 4 merge and the part 5 cells pass (or their fixes merge here).
+C13 stays open under X179-F1 (TRACKER row 9u, owner X179): X143 records it, and does not report
+it as passing.
