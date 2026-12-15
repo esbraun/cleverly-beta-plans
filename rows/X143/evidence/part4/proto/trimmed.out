@@ -1,0 +1,55 @@
+== n100000_p100_f10_k2_nc block 8 MiB (trimmed: Q_kk, V_kk kept per fold)
+section stacks 3.84s
+section term 3.50s
+section engine_init 0.61s
+section engine_pass1 8.35s
+section truncation 0.71s
+section engine_pass2 7.13s
+{"call_s": 24.22, "refusal": null, "nu2_correction": 0.06572179737683043, "lower": 0.1234660448163816, "upper": 0.18156002162058169, "ci_lower": 0.11836145438864794, "ci_upper": 0.18662059972051123, "peak_above_MB": 229, "hwm_above_MB": 229, "pre_call_MB": 592, "n": 100000, "d": 356, "F": 10, "K": 2, "P": 3561, "design_MB": 284.8, "nP_MB": 2849}
+== n100000_p100_f10_k3_nc block 8 MiB (trimmed: Q_kk, V_kk kept per fold)
+section stacks 8.24s
+section term 5.17s
+section engine_init 0.52s
+section engine_pass1 16.73s
+section truncation 1.62s
+section engine_pass2 15.06s
+{"call_s": 47.44, "refusal": null, "nu2_correction": 0.19903597530452202, "lower": 0.04862172407348943, "upper": 0.12202060599578955, "ci_lower": 0.04208616461013486, "ci_upper": 0.12852602893269147, "peak_above_MB": 436, "hwm_above_MB": 435, "pre_call_MB": 598, "n": 100000, "d": 356, "F": 10, "K": 3, "P": 7121, "design_MB": 284.8, "nP_MB": 5697}
+== n100000_p300_f10_k2_nc block 8 MiB (trimmed: Q_kk, V_kk kept per fold)
+section stacks 16.51s
+section term 8.56s
+section engine_init 1.43s
+section engine_pass1 33.87s
+section truncation 2.41s
+section engine_pass2 28.75s
+{"call_s": 91.55, "refusal": "correction_unstable", "nu2_correction": null, "lower": 0.114516875970677, "upper": 0.17418438744621406, "ci_lower": null, "ci_upper": null, "peak_above_MB": 768, "hwm_above_MB": 767, "pre_call_MB": 1267, "n": 100000, "d": 1052, "F": 10, "K": 2, "P": 10521, "design_MB": 841.6, "nP_MB": 8417}
+== n100000_p300_f10_k2_nc block 32 MiB (trimmed: Q_kk, V_kk kept per fold)
+section stacks 15.91s
+section term 10.43s
+section engine_init 1.21s
+section engine_pass1 32.72s
+section truncation 2.38s
+section engine_pass2 30.14s
+{"call_s": 92.82, "refusal": "correction_unstable", "nu2_correction": null, "lower": 0.114516875970677, "upper": 0.17418438744621406, "ci_lower": null, "ci_upper": null, "peak_above_MB": 850, "hwm_above_MB": 850, "pre_call_MB": 1267, "n": 100000, "d": 1052, "F": 10, "K": 2, "P": 10521, "design_MB": 841.6, "nP_MB": 8417}
+== n30000_p100_f10_k2_nc block 8 MiB (trimmed: Q_kk, V_kk kept per fold)
+section stacks 1.15s
+section term 0.78s
+section engine_init 0.11s
+section engine_pass1 2.18s
+section truncation 0.19s
+section engine_pass2 2.17s
+{"call_s": 6.58, "refusal": "correction_unstable", "nu2_correction": null, "lower": 0.12263571252326452, "upper": 0.18249508168418452, "ci_lower": null, "ci_upper": null, "peak_above_MB": 155, "hwm_above_MB": 155, "pre_call_MB": 342, "n": 30000, "d": 356, "F": 10, "K": 2, "P": 3561, "design_MB": 85.4, "nP_MB": 855}
+== n300000_p100_f10_k2_nc block 8 MiB (trimmed: Q_kk, V_kk kept per fold)
+section stacks 11.54s
+section term 8.81s
+section engine_init 1.48s
+section engine_pass1 23.54s
+section truncation 2.02s
+section engine_pass2 22.31s
+{"call_s": 69.93, "refusal": null, "nu2_correction": 0.02137734384700757, "lower": 0.11827168745984652, "upper": 0.17641485526246345, "ci_lower": 0.1153431086775101, "ci_upper": 0.1793215493455342, "peak_above_MB": 377, "hwm_above_MB": 396, "pre_call_MB": 1306, "n": 300000, "d": 356, "F": 10, "K": 2, "P": 3561, "design_MB": 854.4, "nP_MB": 8546}
+== realfits three-arm
+wiring cf=0 ate              P     4  B +2.212122e-02  point 1.6e-15  root 1.6e-15  curve 1.2e-15  Vkk 1.2e-15  main   0.00s  block  0.00s  refusal None
+wiring cf=0 att              P     5  B +4.286866e-02  point 4.2e-15  root 4.2e-15  curve 2.0e-15  Vkk 1.0e-15  main   0.00s  block  0.00s  refusal None
+wiring cf=1 ate              P    16  B +8.588899e-02  point 4.8e-16  root 4.8e-16  curve 2.5e-15  Vkk 4.5e-15  main   0.01s  block  0.00s  refusal None
+wiring cf=1 att              P    17  B +1.448612e-01  point 3.6e-15  root 3.6e-15  curve 1.1e-15  Vkk 3.5e-15  main   0.01s  block  0.00s  refusal None
+n4000_p20_f10_k3_nc          P  1441  B +1.280114e+00  point 1.9e-15  root 1.9e-14  curve 8.2e-16  Vkk 1.8e-14  main  92.78s  block  0.19s  refusal truncation_active
+DONE

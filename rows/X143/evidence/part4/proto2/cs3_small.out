@@ -1,0 +1,21 @@
+wiring cf=0 ate            refusal None/None same  nu2 0.0e+00  correction 4.7e-16  psi_nu2 5.1e-15  main 0.00s stream 0.00s
+wiring cf=0 att            refusal None/None same  nu2 0.0e+00  correction 2.3e-15  psi_nu2 1.5e-15  main 0.00s stream 0.00s
+wiring cf=1 ate            refusal None/None same  nu2 0.0e+00  correction 4.8e-16  psi_nu2 2.0e-15  main 0.02s stream 0.01s
+wiring cf=1 att            refusal None/None same  nu2 1.9e-16  correction 2.9e-15  psi_nu2 1.5e-15  main 0.02s stream 0.01s
+cell (0.3, 0.7)            refusal truncation_active/truncation_active same  nu2 0.0e+00  correction -  psi_nu2 0.0e+00  main 0.00s stream 0.00s
+cell (0.15, 0.85)          refusal truncation_active/truncation_active same  nu2 0.0e+00  correction -  psi_nu2 5.4e-14  main 0.00s stream 0.00s
+cell (0.1, 0.9)            refusal None/None same  nu2 5.2e-16  correction 9.4e-14  psi_nu2 5.4e-14  main 0.00s stream 0.00s
+n2000_p20_f1_k2 ate        refusal None/None same  nu2 0.0e+00  correction 4.3e-15  psi_nu2 6.9e-14  main 0.21s stream 0.01s
+n2000_p20_f1_k2.pkl att CapabilityError estimand 'att' was not requested in this fit. The bound is available for ['ate']
+n2000_p20_f1_k2.pkl atc CapabilityError estimand 'atc' was not requested in this fit. The bound is available for ['ate']
+n4000_p20_f2_k2 ate        refusal correction_unstable/correction_unstable same  nu2 0.0e+00  correction -  psi_nu2 6.6e-14  main 1.91s stream 0.03s
+n4000_p20_f2_k2.pkl att CapabilityError estimand 'att' was not requested in this fit. The bound is available for ['ate']
+n4000_p20_f2_k2.pkl atc CapabilityError estimand 'atc' was not requested in this fit. The bound is available for ['ate']
+n4000_p20_f5_k2 ate        refusal correction_unstable/correction_unstable same  nu2 0.0e+00  correction -  psi_nu2 4.2e-14  main 9.68s stream 0.05s
+n4000_p20_f5_k2.pkl att CapabilityError estimand 'att' was not requested in this fit. The bound is available for ['ate']
+n4000_p20_f5_k2.pkl atc CapabilityError estimand 'atc' was not requested in this fit. The bound is available for ['ate']
+n2000_p100_f10_k2_nc ate   refusal truncation_active/truncation_active same  nu2 0.0e+00  correction -  psi_nu2 4.6e-14  main 0.72s stream 0.24s
+n2000_p100_f10_k2_nc.pkl att CapabilityError estimand 'att' was not requested in this fit. The bound is available for ['ate']
+n2000_p100_f10_k2_nc.pkl atc CapabilityError estimand 'atc' was not requested in this fit. The bound is available for ['ate']
+exit 0
+DONE

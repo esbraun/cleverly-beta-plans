@@ -1,0 +1,2 @@
+d 356 block 2945: gemm 4.9 ms (151 GFLOP/s), syrk 6.1 ms, ratio 1.23, max rel diff 3.9e-16
+d 1052 block 996: gemm 10.5 ms (210 GFLOP/s), syrk 11.0 ms, ratio 1.04, max rel diff 3.5e-16

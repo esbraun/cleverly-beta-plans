@@ -1,0 +1,7 @@
+wiring cf=0 ate              P     4  B +2.212122e-02  point 1.6e-15  root 1.6e-15  curve 1.2e-15  Vkk 1.2e-15  main   0.00s  block  0.00s  refusal None
+wiring cf=0 att              P     5  B +4.286866e-02  point 4.2e-15  root 4.2e-15  curve 2.0e-15  Vkk 1.0e-15  main   0.00s  block  0.00s  refusal None
+wiring cf=1 ate              P    16  B +8.588899e-02  point 4.8e-16  root 4.8e-16  curve 2.5e-15  Vkk 4.5e-15  main   0.01s  block  0.00s  refusal None
+wiring cf=1 att              P    17  B +1.448612e-01  point 3.6e-15  root 3.6e-15  curve 1.1e-15  Vkk 3.5e-15  main   0.02s  block  0.00s  refusal None
+n2000_p20_f1_k2              P    73  B +9.444928e-02  point 4.4e-15  root 5.6e-15  curve 6.0e-15  Vkk 2.0e-15  main   0.12s  block  0.01s  refusal None
+n4000_p20_f2_k2              P   145  B +5.866565e-01  point 9.5e-16  root 1.4e-14  curve 3.7e-15  Vkk 2.8e-15  main   1.22s  block  0.02s  refusal correction_unstable
+n4000_p20_f5_k2              P   361  B +3.809605e-01  point 1.5e-15  root 1.0e-14  curve 5.7e-15  Vkk 1.0e-14  main   6.37s  block  0.05s  refusal correction_unstable

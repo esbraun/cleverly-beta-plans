@@ -1,0 +1,6 @@
+mutation     floor   main min   head min       tol   main max   head max
+theta-edit in sample ate: main 0.02702960654754827 (None), head 0.02526746056376116 (None), relative 6.5e-02
+theta-edit in sample att: main 0.05790591352629381 (None), head 0.053605165673816235 (None), relative 7.4e-02
+theta-edit 5 folds ate: main 0.10037027630229528 (None), head 0.09720457064412194 (None), relative 3.2e-02
+theta-edit 5 folds att: main 0.1909322591112558 (None), head 0.18305814375953225 (None), relative 4.1e-02
+stream3 from /tmp/claude-0/-home-user/5b2ac308-9873-57f8-a3ad-b2d9ab73ba19/scratchpad/p4/proto3/oldkey/stream3.py

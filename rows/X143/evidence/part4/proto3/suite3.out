@@ -1,0 +1,24 @@
+# the four plug-in modules, one BLAS thread per worker, 4 workers; main checkout 5535a74b (p3base)
+== main, no plugin 22:47:34
+504 passed, 6 warnings in 12.65s
+== rev 3 prototype, -p headplug3 22:47:48
+504 passed, 6 warnings in 11.80s
+== rev 2 prototype, review 2's -p headplug 22:48:03
+FAILED tests/unit/test_omitted_variable_plugin_limits.py::TestTheWitnessHasTeeth::test_m2_an_unweighted_information_fails_w1w_and_w5
+FAILED tests/unit/test_omitted_variable_plugin_limits.py::TestTheWitnessHasTeeth::test_m3_the_score_on_the_test_rows_fails_the_cross_fitted_w5
+FAILED tests/unit/test_omitted_variable_plugin_limits.py::TestTheWitnessHasTeeth::test_m7_a_scaled_mean_information_fails_the_cross_fitted_w5
+FAILED tests/unit/test_omitted_variable_plugin_limits.py::TestTheWitnessHasTeeth::test_m9_an_information_without_the_penalty_fails_w1r_and_ridge_w5
+FAILED tests/unit/test_omitted_variable_plugin_limits.py::TestTheWitnessHasTeeth::test_m10_dropping_the_penalty_allocation_fails_ridge_w5
+FAILED tests/unit/test_omitted_variable_plugin_second_order.py::TestThePackageReadsTheStack::test_the_stack_curve_is_the_shipped_curve[att-cf0]
+FAILED tests/unit/test_omitted_variable_plugin_second_order.py::TestThePackageReadsTheStack::test_the_stack_curve_is_the_shipped_curve[ate-cf1]
+FAILED tests/unit/test_omitted_variable_plugin_second_order.py::TestThePackageReadsTheStack::test_the_stack_curve_is_the_shipped_curve[att-cf1]
+FAILED tests/unit/test_omitted_variable_plugin_second_order.py::TestThePackageReadsTheStack::test_the_point_is_the_moment_less_the_correction[ate-cf0]
+FAILED tests/unit/test_omitted_variable_plugin_second_order.py::TestThePackageReadsTheStack::test_the_point_is_the_moment_less_the_correction[att-cf0]
+FAILED tests/unit/test_omitted_variable_plugin_second_order.py::TestThePackageReadsTheStack::test_the_point_is_the_moment_less_the_correction[ate-cf1]
+FAILED tests/unit/test_omitted_variable_plugin_second_order.py::TestThePackageReadsTheStack::test_the_point_is_the_moment_less_the_correction[att-cf1]
+FAILED tests/unit/test_omitted_variable_plugin_second_order.py::TestTheWitnessHasTeeth::test_m20_a_clipped_cell_read_as_unclipped_passes_the_rule
+FAILED tests/unit/test_omitted_variable_plugin_second_order.py::TestThePackageReadsTheStack::test_the_stack_curve_is_the_shipped_curve[ate-cf0]
+FAILED tests/unit/test_omitted_variable_plugin_refusals.py::TestEveryLearnerClauseHasAQualifyingTwin::test_a_correction_beyond_the_moment_is_nonpositive
+FAILED tests/unit/test_omitted_variable_plugin_refusals.py::TestEveryFoldClauseCarriesNoRoadmapItem::test_singular
+FAILED tests/unit/test_omitted_variable_plugin_refusals.py::TestEveryFoldClauseCarriesNoRoadmapItem::test_treatment_design
+17 failed, 487 passed, 6 warnings in 11.83s

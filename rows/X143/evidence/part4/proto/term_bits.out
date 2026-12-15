@@ -1,0 +1,26 @@
+5000 1 72 1000 term bitwise True max rel 0.0 | gradient bitwise True
+5000 1 72 4096 term bitwise True max rel 0.0 | gradient bitwise True
+5000 1 72 7777 term bitwise True max rel 0.0 | gradient bitwise True
+20011 1 356 1000 term bitwise True max rel 0.0 | gradient bitwise True
+20011 1 356 4096 term bitwise True max rel 0.0 | gradient bitwise True
+20011 1 356 7777 term bitwise False max rel 1.0143504879027767e-16 | gradient bitwise True
+9000 2 143 1000 term bitwise True max rel 0.0 | gradient bitwise True
+9000 2 143 4096 term bitwise True max rel 0.0 | gradient bitwise True
+9000 2 143 7777 term bitwise False max rel 8.034073986569186e-17 | gradient bitwise True
+70000 1 101 1000 term bitwise True max rel 0.0 | gradient bitwise True
+70000 1 101 4096 term bitwise True max rel 0.0 | gradient bitwise True
+70000 1 101 7777 term bitwise False max rel 3.9244278157095993e-17 | gradient bitwise True
+threads=1 term 9/12 gradient 12/12
+5000 1 72 1000 term bitwise True max rel 0.0 | gradient bitwise True
+5000 1 72 4096 term bitwise True max rel 0.0 | gradient bitwise True
+5000 1 72 7777 term bitwise True max rel 0.0 | gradient bitwise True
+20011 1 356 1000 term bitwise False max rel 1.0143504879027767e-16 | gradient bitwise True
+20011 1 356 4096 term bitwise False max rel 8.114803903222213e-17 | gradient bitwise True
+20011 1 356 7777 term bitwise False max rel 1.4200906830638874e-16 | gradient bitwise True
+9000 2 143 1000 term bitwise False max rel 1.6068147973138373e-16 | gradient bitwise True
+9000 2 143 4096 term bitwise False max rel 1.6068147973138373e-16 | gradient bitwise True
+9000 2 143 7777 term bitwise False max rel 2.4102221959707555e-16 | gradient bitwise True
+70000 1 101 1000 term bitwise True max rel 0.0 | gradient bitwise True
+70000 1 101 4096 term bitwise True max rel 0.0 | gradient bitwise True
+70000 1 101 7777 term bitwise False max rel 7.848855631419199e-17 | gradient bitwise True
+threads=default term 5/12 gradient 12/12

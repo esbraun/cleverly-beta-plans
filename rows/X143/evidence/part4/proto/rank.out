@@ -1,0 +1,16 @@
+design              smin/smax  main  tsqr  gram
+random                8.4e-01    40    40    40
+duplicate             2.8e-16    39    39    39
+onehot                1.5e-16    39    39    39
+near 1e-2             5.0e-03    40    40    40
+near 1e-4             4.9e-05    40    40    40
+near 1e-6             5.0e-07    40    40    40
+near 1e-7             4.9e-08    40    40    39
+near 1e-8             4.9e-09    40    40    39
+near 1e-9             5.0e-10    40    40    39
+near 1e-10            5.0e-11    40    40    39
+near 1e-11            5.0e-12    40    40    39
+near 1e-12            5.0e-13    39    39    39
+near 1e-13            5.0e-14    39    39    39
+near 1e-14            5.0e-15    39    39    39
+tsqr agrees in 14/14, gram in 9/14
