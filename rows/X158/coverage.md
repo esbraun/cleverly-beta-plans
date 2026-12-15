@@ -1,6 +1,7 @@
 # X158 coverage (plan sections 2 and 3)
 
-Pinned cleverly-tmle `main` 4e57880a. Verdicts: **pass**, a finding id, **n/a** with the reason,
+Pinned cleverly-tmle `main` 4e57880a; lines marked (5535a74b) were rechecked at the close on
+`main` 5535a74b, after the F1-F6 fixes merged. Verdicts: **pass**, a finding id, **n/a** with the reason,
 or **pending** with what it waits on. Probes are in `probes/` (run from that folder with the
 cleverly venv); each prints its own evidence. Exact checks hold to numerical tolerance;
 asymptotic ones use the plan's smoke alarm rule. Promise ids (D1-D21, M1-M9) are in
@@ -19,22 +20,23 @@ asymptotic ones use the plan's smoke alarm rule. Promise ids (D1-D21, M1-M9) are
 | item | verdict |
 | --- | --- |
 | known truth, dose curve (D2, D3) | pass at interior pairs: p05 smoke, oracle `Q`, truths by independent quadrature of `DoseResponse.weight`. Alarm A1 at the tail pairs (below) |
-| known truth, continuous-dose MSM (M1, M3, M4) | **X158-F2** (major): p06, the plug-in is a trapezoid sum while the clever covariate targets the integral; spread 1.8-2.2 x SE at n = 8,000 with oracle `Q`; a wrong `Q` misses by 5 MCSE; a 41-dose grid restores SE ratio 0.97-1.01 |
+| known truth, continuous-dose MSM (M1, M3, M4) | **X158-F2** (major), fixed (#1122, #1151): the estimand is now the integral (Gauss-Legendre with a doubling check). (5535a74b) `tests/unit/test_continuous_msm_integral.py` `test_identity_linear_recovers_the_integral_truth_exactly`, the Gateaux oracle and the #1122/#1151 calibration cells |
 | known truth, finite-arm MSM (M1, M2) | pass: p12, a saturated design equals `CounterfactualMean` per arm to 1e-6 (exact); identity, logit and log links fit |
-| exact identities with oracle nuisances | pass (dose curve): p05 oracle `Q` solves the score; unit tests cited in TR-D (exact law) rerun green. Continuous MSM: the missing exact witness is part of X158-F2's fix plan |
-| TMLE against one-step ladder | pending: X145's harness and its statistical review |
+| exact identities with oracle nuisances | pass (dose curve): p05 oracle `Q` solves the score; unit tests cited in TR-D (exact law) rerun green. Continuous MSM (5535a74b): `test_identity_linear_recovers_the_integral_truth_exactly` |
+| TMLE against one-step ladder | n/a for the harness ladder: X145's harness has no dose route. Weaker substitute (5535a74b): `test_the_linear_fluctuation_is_the_hajek_one_step`, `test_the_fluctuation_solves_the_efficient_score`, and A1 plus the X158-F6 acceptance study, which ran the paired one-step on every replicate. The continuous MSM has no TMLE-against-one-step check; its calibration cells cover it instead |
 | invariances: row order (in sample), column order, index, dtypes, dotted names | pass: p02b, within solver tolerance (2e-7 with `tol=1e-12` lbfgs; 6e-4 at default tolerance is the solver) |
+| invariances, rerun (5535a74b) | pass: p02b, 23/23: in-sample invariances 0 or within 3.9e-7; cross-fitted row order with the folds replayed: curve 4.7e-7, MSM 5.6e-7; a noise covariate moves estimates at most 0.043 SE, a duplicated covariate 0; outcome shift and scale with the linear fluctuation equivariant to 1e-8 |
 | invariances: integer column names | X147-F5 (also seen; not refiled) |
 | path agreement: study route vs direct (D9), `summary`/`to_frame`, save/load (D18), `n_jobs`, `keep_learners`, `random_state` (D16) | pass: p02, p02_paths (bit for bit) |
 | path agreement: `max_memory_bytes` | pass: p02_paths, 500 MB against unconstrained, bit for bit (the pass is always tiled); a 2 MB budget refuses before fitting |
 | quadrature doubling check (D5) | pass: p03 (tiny bandwidth: shift 22 SE warns), p04 |
 | logistic vs linear fluctuation (D20) | pass: p04, logistic stays in range; linear leaves it at the tail pair (documented; that pair reads `experimental`) |
-| nonzero witness for vanishing terms | pass (dose curve): the cited wrong-`Q` unit test. Continuous MSM: X158-F2 plan (wrong `Q`, true density, four mutations) |
-| Monte Carlo smoke | dose curve, alarm **A1**: p05, oracle `Q` with the study's sieve hazard, n = 2,000, 200 reps: interior pairs pass; pairs at dose 4 (Kish about 76, mostly `supported`) cover 0.82-0.84, SE ratio 0.75; band joint coverage 0.81. Design review 2: with oracle nuisances the TMLE plug-in covers 0.79-0.80 where the paired one-step covers 0.92-0.93, and still 0.77-0.81 at n = 4,000 above the Kish floor. Study [A1-plan.md](studies/A1-plan.md) Rev 9 ran (4,000 replicates per gated cell, plans `claude/x158-a1-run` `b24c3715`): **X158-F6** (major), the TMLE plug-in under-covers at `supported` pairs on the alarm and the registered laws; the one-step covers. Continuous MSM: X158-F2 |
+| nonzero witness for vanishing terms | pass (dose curve): the cited wrong-`Q` unit test. Continuous MSM (5535a74b): `test_each_mutation_misses_the_truth` |
+| Monte Carlo smoke | dose curve, alarm **A1**: p05, oracle `Q` with the study's sieve hazard, n = 2,000, 200 reps: interior pairs pass; pairs at dose 4 (Kish about 76, mostly `supported`) cover 0.82-0.84, SE ratio 0.75; band joint coverage 0.81. Design review 2: with oracle nuisances the TMLE plug-in covers 0.79-0.80 where the paired one-step covers 0.92-0.93, and still 0.77-0.81 at n = 4,000 above the Kish floor. Study [A1-plan.md](studies/A1-plan.md) Rev 9 ran (4,000 replicates per gated cell, plans `claude/x158-a1-run` `b24c3715`): **X158-F6** (major), the TMLE plug-in under-covers at `supported` pairs on the alarm and the registered laws; the one-step covers. Fixed by #1151 (weighted fluctuation, score-weight cap, node-Kish floor 60), studies regenerated there. Continuous MSM: X158-F2, fixed |
 
 ## C3 Input edge cases
 
-All from p03 (`p03.out` reproduces), dose curve unless noted.
+All from p03 (its output was scratch and is not committed; rerun `probes/p03_edges.py`), dose curve unless noted.
 
 | item | verdict |
 | --- | --- |
@@ -53,6 +55,7 @@ All from p03 (`p03.out` reproduces), dose curve unless noted.
 | polars, Arrow, `pyarrow.Table` | n/a here: the shared data layer, covered by X147 |
 | finite-arm MSM: string labels with `MSM.linear` | pass: p12, `DataError` naming the label |
 | times, panels, clusters of one | n/a: no time or panel input on this surface |
+| more edges (5535a74b): collinear covariates, p > n, extreme weights, a category held out of a fold, nullable boolean / Int64 / Float64, perfect separation, finite-arm MSM edges | pass: p14_edges2 (p > n reads `experimental`; a 1e6 weight is refused; integer column names are X147-F5) |
 
 ## C4 Errors and refusals
 
@@ -74,6 +77,10 @@ All from p03 (`p03.out` reproduces), dose curve unless noted.
 | item | verdict |
 | --- | --- |
 | dose-curve labels (D11-D13) | pass: p01, p03, p10; the label reads the declared configuration, not the law |
+| floor-60 labels after F6 (5535a74b) | pass: `test_dose_response.py:353-387`, `test_dose_response_study.py:269` |
+| a lowered `support_floor` | **X158-F7** (blocker): p15_floor, floor 0 lets pairs at node Kish 0.19 and 0.03 read `supported`; fix cleverly-tmle #1167 |
+| a kernel the study did not declare | **X158-F8** (blocker): p15_floor, `triweight` and `uniform` read `supported`; fix cleverly-tmle #1167 |
+| non-default band settings, `nodes_per_piece` | pass: p15_floor, the band settings read `experimental`; `nodes_per_piece` only changes the quadrature, which the doubling check guards |
 | continuous-dose MSM labels (M9) | **X158-F1** (blocker): `T16.dose_identity` read `supported` on bias-only cells covering 0.83-0.86; fix cleverly-tmle #1030 |
 | finite-arm MSM labels | pass: p12, identity MSM on a binary outcome reads `experimental` with the nearest row named (T18 covers a continuous outcome) |
 | summary text agrees with the label | **X158-F4** (minor): the short summary's band note does not say an `experimental` band is experimental |
