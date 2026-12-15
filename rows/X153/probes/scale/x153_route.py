@@ -14,11 +14,58 @@ import pandas as pd
 from harness.routes import Context, Workload, _estimand, _report, _runtime
 
 
+def _instrument(path: str) -> None:
+    """Log, per C-TMLE branch, the bytes its path and selector cache hold, with the RSS."""
+    import json, resource
+    import numpy as np
+    import cleverly.estimators.ctmle as ct
+
+    def size(obj, seen, depth=0):
+        if id(obj) in seen or depth > 6:
+            return 0
+        seen.add(id(obj))
+        if isinstance(obj, np.ndarray):
+            return obj.nbytes if obj.base is None else 0
+        if isinstance(obj, (str, bytes, int, float, bool, type(None))):
+            return 0
+        if isinstance(obj, dict):
+            return sum(size(v, seen, depth + 1) for v in obj.values())
+        if isinstance(obj, (list, tuple, set)):
+            return sum(size(v, seen, depth + 1) for v in obj)
+        d = getattr(obj, "__dict__", None)
+        return sum(size(v, seen, depth + 1) for v in d.values()) if d else 0
+
+    def rss():
+        with open("/proc/self/status") as fh:
+            for line in fh:
+                if line.startswith("VmRSS"):
+                    return int(line.split()[1]) * 1024
+        return 0
+
+    orig = ct._Selector.build_path
+
+    def build_path(self, train, tag):
+        before = rss()
+        out = orig(self, train, tag)
+        seen = set()
+        rec = {"tag": tag, "len": len(out), "path_bytes": sum(size(c, seen) for c in out),
+               "selector_bytes": size(self, set()), "cache_bytes": sum(v.nbytes for v in self._cache.values()),
+               "rss_before": before, "rss_after": rss(),
+               "maxrss": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * 1024}
+        with open(path, "a") as fh:
+            fh.write(json.dumps(rec) + "\n")
+        return out
+
+    ct._Selector.build_path = build_path
+
+
 def build(ctx: Context) -> Workload:
     import cleverly
     from cleverly.methods import CrossFitting, ModelSpec, Targeting
 
     opts = ctx.options
+    if opts.get("instrument"):
+        _instrument(opts["instrument"])
     y = ctx.frame[ctx.truth.design["outcome"]]
     binary = set(pd.unique(y.dropna())) <= {0, 1}
     design = dict(ctx.truth.design)
