@@ -1,0 +1,6 @@
+# plugin300.py 100000 300: omitted_variable_bounds(nu2_estimator="plugin"), harness point law, binary
+# outcome, L0 outcome learner, LogisticRegression treatment; cleverly-tmle main 5535a74b, default
+# threads (4 cores), psutil 0.05 s peak above the pre-call RSS.
+fit_s 89.0
+{'rep': 0, 's': 8.69, 'peak_above_MB': 3126}
+{'rep': 1, 's': 7.01, 'peak_above_MB': 3125}

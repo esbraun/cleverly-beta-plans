@@ -1,0 +1,8 @@
+== redo 10k 22:24:00 load 0.94
+{"call_s": 1.69, "refusal": "correction_unstable", "nu2_correction": null, "lower": 0.10927103631443937, "upper": 0.17232116282664478, "ci_lower": null, "ci_upper": null, "peak_MB": 81, "hwm_MB": 83, "pre_MB": 271, "sections": {"stacks_pass1": 1.03, "test_pass": 0.07, "pass2": 0.58}, "rep": 0}
+{"call_s": 1.67, "refusal": "correction_unstable", "nu2_correction": null, "lower": 0.10927103631443937, "upper": 0.17232116282664478, "ci_lower": null, "ci_upper": null, "peak_MB": 29, "hwm_MB": 32, "pre_MB": 322, "sections": {"stacks_pass1": 1.01, "test_pass": 0.07, "pass2": 0.59}, "rep": 1}
+{"call_s": 1.7, "refusal": "correction_unstable", "nu2_correction": null, "lower": 0.10927103631443937, "upper": 0.17232116282664478, "ci_lower": null, "ci_upper": null, "peak_MB": 42, "hwm_MB": 42, "pre_MB": 315, "sections": {"stacks_pass1": 1.02, "test_pass": 0.07, "pass2": 0.61}, "rep": 2}
+{"call_s": 1.75, "refusal": "correction_unstable", "nu2_correction": null, "lower": 0.10927103631443937, "upper": 0.17232116282664478, "ci_lower": null, "ci_upper": null, "peak_MB": 43, "hwm_MB": 42, "pre_MB": 315, "sections": {"stacks_pass1": 1.07, "test_pass": 0.07, "pass2": 0.6}, "rep": 3}
+SUMMARY {"mode": "stream2", "pickle": "n10000_p100_f10_k2_nc.pkl", "key": "ate", "n": 10000, "d": 356, "F": 10, "K": 2, "design_MB": 28.5, "cold_s": 1.69, "warm_s": [1.67, 1.7, 1.75], "warm_median_s": 1.7, "peak_max_MB": 81, "hwm_max_MB": 83, "peak_copies": 2.84, "threads": "1"}
+exit 0
+DONE 22:24:09

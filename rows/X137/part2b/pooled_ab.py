@@ -9,7 +9,7 @@ import hashlib, json, sys, warnings
 import numpy as np
 
 sys.path.insert(0, "/home/user/cleverly-beta-plans/external-review/library-audit-2026-12-06")
-sys.path.insert(0, "/home/user/cleverly-beta-plans/rows/X168/probes")
+sys.path.insert(0, "/home/user/cleverly-beta-plans/external-review/library-audit-2026-12-06/evidence/X168/probes")
 from harness import data as hdata  # noqa: E402
 from harness.learners import learner_set  # noqa: E402
 from harness.routes import Context  # noqa: E402

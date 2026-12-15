@@ -1,0 +1,10 @@
+candidates (('W1',), ('W1', 'W2')): chosen ('W1',) psi lib 0.171438 hand 0.171438 diff -3.83e-15
+candidates (('W1', 'W3'),): chosen ('W1', 'W3') psi lib 0.171520 hand 0.171520 diff -3.58e-15
+candidates (('W2',),): chosen ('W2',) psi lib 0.188857 hand 0.188857 diff -1.20e-13
+
+== Monte Carlo, 200 draws, n = 1000 (truth by MC below)
+truth 0.17998309839574925
+tmle_all: bias +0.0016 (MC se 0.0035) sd 0.0490
+ctmle_greedy: bias +0.0004 (MC se 0.0026) sd 0.0369
+ctmle_oat: bias +0.0013 (MC se 0.0024) sd 0.0333
+tmle mean se 0.0398598656829416 oat se reported on 0 draws

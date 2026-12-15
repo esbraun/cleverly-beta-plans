@@ -276,17 +276,23 @@ conflicts (2026-12-07): no thread asks him first, and a thread that owns a PR dr
   (running, queued or cancelled is not green), and the PR shows no conflict. Never merge a PR whose
   CI has not run: on 2026-12-07 about fifteen PRs merged in twenty minutes before their runs
   finished, and main went red on a duplicate key and two unreviewed refusals.
-- **Red main comes first.** When main is red, the thread that sees it opens one small fix PR
+- **Red main comes first.** A red `push` or `full` run on main opens a `Red main: ci <profile>
+  run` issue in cleverly-tmle, and the next green run of that profile closes it. When main is
+  red, the thread that sees it opens one small fix PR
   (taking an owner's fix commit when one exists) and tells the coordinator; other threads hold
   their merges until it lands, then merge main into their branch so their next run tests a green
   main. A run that started against a red main fails for that reason alone.
 - **TRACKER budget.** When a merge leaves TRACKER over its byte budget, take out the finished
   fix-table entries and rows that the merge's own row closes, or wait for the pending close-row
   PRs; never shorten another row's live text to fit.
-- **CI capacity.** Both repositories share one account's pool of Actions jobs (about nine to
-  twenty at once), and a cleverly-tmle PR run takes about thirty jobs. Push to a PR branch in
-  batches, cancel runs on merged, closed or superseded heads, and expect plans-check to wait
-  behind cleverly-tmle CI.
+- **CI capacity.** Both repositories share one account's pool of Actions jobs (about twenty at
+  once). Since cleverly-tmle #1168 a PR runs the `pr` profile (3.11 `every` tier, 3.13 `once`
+  tier, the property differential only on its summary path; about 440 runner-minutes), and the
+  full interpreter matrix runs on main every four hours. Its "CI profiles and the runner budget"
+  section in `docs/development/testing-strategy.md` is the policy. Push to a PR branch in batches,
+  open a PR only when ready (a draft runs nothing), label it `full-ci` when the change can differ
+  by interpreter or dependency version, and expect plans-check to wait behind cleverly-tmle CI.
+  Superseded and closed-PR runs cancel themselves.
 - **Refused merges.** If the session's permission check refuses a merge, do not retry a variant.
   Ask the coordinator to send the exact `gh api` command to the local laptop thread ("Read blocked
   papers for roadmap rows"), which Eric cleared for git admin actions on 2026-12-07, with his

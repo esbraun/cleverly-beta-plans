@@ -46,6 +46,10 @@ Read first: the docstring of `cleverly.survival.diagnostics.local_calibration`, 
     survival 0.1735 to 0.5685 and censoring 0.2355 to 0.636.
   - A verdict prints only with the default regressor. Any other reading prints its p-value with
     `passed=None` and a reason.
+  - Fail-only verdicts (X179-F3, decision 2026-12-02): a covered reading of Part A's or Part B's
+    prints `passed=False` on a rejection at 5% and `passed=None` otherwise, with its
+    `scope_sentence`. Plot and assessment wording key on the scope sentence. This is result-neutral,
+    because the studies read rejections only.
 - **Study.**
   - P0 fixed the interaction sizes: INT55 0.55, INT55c 0.7, CINT and CINTc 0.55. It reran on the
     windowed fits and selected the same sizes.
@@ -105,20 +109,24 @@ The primary sanity row passes: bias 0.00008, coverage 0.946, SE ratio 0.966.
 
 Docs-waiver: docs/development/pull-requests.md: the only change is two test modules joining the artifact tier list in tests/tiers.py; the page's rules are unchanged.
 Docs-waiver: docs/development/testing-strategy.md: the tier rules are unchanged; two modules join an existing tier.
+Docs-waiver: docs/user-guide/assessment.md: assessment.py only changes how the nuisance_models detail words a censored PIT verdict; the page does not describe the censored PIT readings or their wording.
 Docs-waiver: docs/user-guide/refutation.md: it does not mention the censored PIT or the local test; the change adds verdict rows for a nuisance-curve diagnostic, not a refutation.
 Docs-waiver: permute_x: a value of the study-only private `_mutation` hook of `_pit.split_test`; users never pass it.
 Docs-waiver: same_half: a value of the study-only private `_mutation` hook of `_pit.split_test`; users never pass it.
 
-`python -m tests.docs_impact --worktree` passes against Part A's branch. `sphinx-build -W` passes.
+`python -m tests.docs_impact --worktree` passes against main. `sphinx-build -W` passes.
 
 ### Shared-test edits
 
 - `tests/unit/test_method_evidence.py`: `censored_pit_local` joins `ENDPOINT_GATED_PROPERTIES`.
   Each published row's verdict is recomputed from its own count through the driver's
   `reading_verdict`. A reading must carry the diagnostic role, and a gated row must not.
+- `tests/unit/test_survival_calibration_continuous_registry.py`, `test_censored_pit.py` and the
+  Part B tests pin the fail-only verdict. A licensed non-rejection is now `None` with its scope
+  sentence, where it used to be `True`.
 - No threshold was changed and no assertion was loosened.
 
-Merge order: after Fix-21 and Part A, which this branch contains.
+Merge order: after Fix-21 (#1082), which carried Part A and is on main. Part C follows in its own pull request.
 
 ## Checks
 
