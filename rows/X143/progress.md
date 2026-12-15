@@ -9,14 +9,17 @@
   implementation reviews 1 and 2 answered; plan review 7 APPROVE. Gate 3 at 958323b8 missed by
   0.23 s on the plot; gate 5 under the X181 owner's median-of-five rule passes (plot median
   22.32 s vs 24.35 s, 0.68 GB, 100k table digests equal), `evidence/part2/README.md`.
-- Running jobs: none.
+- Running jobs: part 3 gate (`evidence/part3/gate3.sh`, five interleaved repeats at 100k) in
+  the thread's cloud session; output goes to `evidence/part3/gate3.out` when done.
 - Open decisions: none.
-- Part 3 (point `covariate_balance` at wide p): plan `plan-part3.md` rev 2 in review (plans
-  branch `claude/x143-part3-plan`); code on cleverly-tmle `claude/x143-part3` (16289576), bitwise
-  on 16 fits. Main at 100k x 300: 16-18 s, +2.6 GB (3.0 table copies); target 1.25 copies.
+- Part 3 (point `covariate_balance` at wide p): plan `plan-part3.md` rev 4 (reviews 1-3
+  answered; plans branch `claude/x143-part3-plan`); code on cleverly-tmle `claude/x143-part3`
+  (d66d2c42), bitwise on 16 digest fits, review 3's 45 cells and the oracle module
+  (`tests/unit/test_balance_point_scale.py`, 71 tests). Main at 100k x 300: 16-18 s, +2.6 GB (3.0
+  table copies); one head reading 10.7 s, +0.91 GB (1.06 copies). Gate rule: section 5.
 - Part 4 (next): C2 plug-in nu2 stack, 3.1 GB at 100k x 300 on main (`evidence/part3/plugin300.out`).
-  Then C11 and C12 cells, then close the row.
-- Open PRs: none. Next step: plan review 2, then oracle tests and the gate.
+  Then the C11 and C12 cells (part 5), then close the row. C13 stays open under X179-F1.
+- Open PRs: none. Next step: read the gate, plan review 4, implementation review, then the PR.
 - For X132: keyless layer rows (a pair with no finite row on one side, or a dropped stratum)
   still count toward the candidates, `e_min` and the family, as before (9 and 17 of 97
   candidates on the part 2 witnesses). Whether they belong in the family is a band-design
@@ -32,3 +35,4 @@ One dated entry per step, newest last.
 - 2026-12-07: part 2 gate 3 missed by 0.23 s on the plot; X181 owner set the median-of-five rule; plan rev 7, implementation review 2 remediated (590cdf76).
 - 2026-12-07: part 2 merged (#1068); X181 thread told to close fix-table row 11b.
 - 2026-12-15: resumed after the pause; part 3 planned (review 1 REVISE, rev 2); C2 measured at p = 300.
+- 2026-12-15: resumed after the pause. Oracle tests written; plan review 3 (REVISE, 2 major in the plan's text) answered in rev 4 and code d66d2c42; gate started.
