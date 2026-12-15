@@ -98,10 +98,10 @@ WITNESSES: dict[str, dict[str, Any]] = {
     "ate": {"data": _ate, "route": "point_tmle", "options": {"q_bounds": "law"},
             "threads_per_fit": 1, "n_jobs": 4},
     "survival": {"data": lambda: _survival(-3.0, 13_802),
-                 "route": "rows/X168/probes/survival_route.py:build",
+                 "route": "external-review/library-audit-2026-12-06/evidence/X168/probes/survival_route.py:build",
                  "options": {"model": "iterated_mean"}, "threads_per_fit": 1, "n_jobs": 1},
     "rare_survival": {"data": lambda: _survival(-5.2, 13_803),
-                      "route": "rows/X168/probes/survival_route.py:build",
+                      "route": "external-review/library-audit-2026-12-06/evidence/X168/probes/survival_route.py:build",
                       "options": {"model": "iterated_mean"}, "threads_per_fit": None,
                       "n_jobs": 4},
 }

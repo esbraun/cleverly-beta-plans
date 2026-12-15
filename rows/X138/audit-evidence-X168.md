@@ -13,4 +13,4 @@ iterated mean (the default model), cross-fitted with 10 folds (the default), 1,2
 | the same route with CatBoost (`iterations=500`, `depth=6`, `thread_count=4`) | 3,669 s cold, of which 3,533 s learner time |
 
 So the default stack takes more than 5 h, against about one hour with CatBoost, on this design.
-Tables: [`rows/X168/scale/R1-results.md`](../X168/scale/R1-results.md).
+Tables: [`external-review/library-audit-2026-12-06/evidence/X168/scale/R1-results.md`](../../external-review/library-audit-2026-12-06/evidence/X168/scale/R1-results.md).

@@ -35,7 +35,7 @@ ROUTES = [
      {"family": "longitudinal", "categorical": "codes"}, {}),
     ("X157 IPSI", "rows/X157/probes/ipsi_route.py:build",
      {"family": "longitudinal", "categorical": "codes"}, {}),
-    ("X168 discrete survival", "rows/X168/probes/survival_route.py:build",
+    ("X168 discrete survival", "external-review/library-audit-2026-12-06/evidence/X168/probes/survival_route.py:build",
      {"family": "discrete_survival", "categorical": "codes", "n_truth": 100000},
      {"model": "iterated_mean"}),
 ]
