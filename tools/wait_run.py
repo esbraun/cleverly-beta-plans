@@ -116,7 +116,10 @@ def main(argv: list[str] | None = None) -> int:
             state = "finished" if done else "stopped"
             break
         now = time.monotonic()
-        if args.checkpoint_cmd and due():
+        # A push needs time to finish inside the call, so none starts in the last fifth of
+        # the call (at most 5 minutes); it falls to the next call instead.
+        reserve = min(300.0, 0.2 * args.max_minutes * 60)
+        if args.checkpoint_cmd and deadline - now > reserve and due():
             ok, _ = run_shell(args.checkpoint_cmd, ckpt_log)
             ckpt = "ok" if ok else "failed"
             stamp.write_text(f"{time.time()}\n")

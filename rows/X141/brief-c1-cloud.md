@@ -1,6 +1,6 @@
 # X141 C1 runner brief (cloud, sharded): adaptive TMLE primary replicates with the dense hook
 
-Status: READY once C1 design review 8 agrees (2026-12-15). Replaces `brief-c1-2.md` for the rest
+Status: READY once C1 design review 9 agrees (2026-12-15). Replaces `brief-c1-2.md` for the rest
 of C1. The laptop is offline, and the selective study stopped there at 1,186 of 4,800
 replicates (all matching), with its records and checkpoints on the laptop. The trial study
 passed on the laptop at `874e935c` (47,600 of 47,600 match, plans branch
@@ -77,22 +77,24 @@ report; do not install anything else.
 ```bash
 source /tmp/x141/env.sh && cd /home/user/cleverly-beta-plans
 git worktree prune
-if [ -d /tmp/x141/ckpt-$S-$I ]; then
+if git -C /tmp/x141/ckpt-$S-$I rev-parse --is-inside-work-tree > /dev/null 2>&1; then
   echo "worktree already there"
 else
+  rm -rf /tmp/x141/ckpt-$S-$I
   git ls-remote --exit-code origin refs/heads/$B > /dev/null; code=$?
   if [ $code -eq 0 ]; then
-    git fetch origin $B && git worktree add -B $B /tmp/x141/ckpt-$S-$I FETCH_HEAD
+    git fetch origin $B && git worktree add -B $B /tmp/x141/ckpt-$S-$I FETCH_HEAD || { echo "STOP: worktree failed"; exit 1; }
   elif [ $code -eq 2 ]; then
-    git fetch origin main && git worktree add -B $B /tmp/x141/ckpt-$S-$I origin/main
+    git fetch origin main && git worktree add -B $B /tmp/x141/ckpt-$S-$I origin/main || { echo "STOP: worktree failed"; exit 1; }
   else
-    echo "STOP: could not reach the remote; run this block again in a minute"
+    echo "STOP: could not reach the remote; run this block again in a minute"; exit 1
   fi
 fi
 cat > /tmp/x141/push.sh <<'EOF'
 set -eu
 source /tmp/x141/env.sh
 : "${R:?}" "${O:?}" "${B:?}" "${W:?}"
+git -C /tmp/x141/ckpt-$S-$I rev-parse --is-inside-work-tree > /dev/null
 rm -rf $W.new && mkdir -p $W.new/checkpoints $W.new/records
 # Checkpoints first, then records: every checkpoint in the snapshot then has its record.
 (cd $O/checkpoints && find . -name '*.pkl.gz' -exec cp --parents -t $W.new/checkpoints/ {} +)
@@ -101,15 +103,21 @@ if [ -d $R/mismatch ]; then cp -a $R/mismatch $W.new/records/mismatch; fi
 cp $O/shard-start.json $W.new/
 rm -rf $W && mv $W.new $W
 cd /tmp/x141/ckpt-$S-$I
-git add -A x141-c1
+# -f: the plans .gitignore ignores *.gz, *.parquet and *.npz.
+git add -A -f x141-c1
 git diff --cached --quiet || git commit -qm "X141 C1 $S shard $I/$K checkpoint"
 git push -q origin HEAD:$B
+ondisk=$(find $W/checkpoints -name '*.pkl.gz' | wc -l)
+[ "$(git rev-parse HEAD)" = "$(git ls-remote origin refs/heads/$B | cut -f1)" ]
+tracked=$(git ls-files x141-c1 | grep -c '\.pkl\.gz$' || true)
+[ "$tracked" -eq "$ondisk" ] || { echo "checkpoints tracked $tracked, on disk $ondisk"; exit 1; }
 EOF
 echo ok
 ```
 
-A `STOP` line means the branch's existence could not be checked. Never create the branch from
-main then: an existing branch would be overwritten by a fresh start.
+A `STOP` line ends the block with an error: run the block again a minute later, and never go
+on to step 3 before it prints `ok`. Never create the branch from main by hand: an existing
+branch would be overwritten by a fresh start.
 
 **3. Restore, before every launch.** On a first launch nothing exists and this does nothing.
 In a successor container (or after `/tmp` was cleared) it brings back the last snapshot.
@@ -128,7 +136,7 @@ fi
 
 ```bash
 source /tmp/x141/env.sh && cd /home/user/cleverly-tmle && mkdir -p $D
-if [ -f $D/pid ] && kill -0 $(cat $D/pid) 2>/dev/null; then
+if [ -f $D/pid ] && ps -p $(cat $D/pid) -o args= 2>/dev/null | grep -q atmle_equivalence; then
   echo "already running as $(cat $D/pid): do not launch again, go to step 5"
 else
   nohup $PY -m tests.canonical.atmle_equivalence shard $S --record $R --shard $I/$K --output $O \
@@ -170,7 +178,7 @@ $PY -m tests.canonical.atmle_equivalence summarize $S $R --shard $I/$K > $W/summ
 cp $O/shard.json $O/shard-start.json $O/rows.parquet $W/
 [ -f $O/failures.csv ] && cp $O/failures.csv $W/
 tail -50 $D/stdout.log > $W/stdout-tail.txt
-cd /tmp/x141/ckpt-$S-$I && git add -A x141-c1 && git commit -qm "X141 C1 $S shard $I/$K results" && git push -q origin HEAD:$B
+cd /tmp/x141/ckpt-$S-$I && git add -A -f x141-c1 && git commit -qm "X141 C1 $S shard $I/$K results" && git push -q origin HEAD:$B
 git rev-parse HEAD
 ```
 

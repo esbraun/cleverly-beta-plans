@@ -9,12 +9,12 @@
 - C1: trial passed on the laptop at `874e935c` (47,600 of 47,600, plans `claude/x141-c1-results`);
   selective stopped at 1,186 of 4,800 (all matching) and the laptop is offline. Both rerun on the
   final code in the cloud, sharded (selective 4, trial 2): `brief-c1-cloud.md`, plan section 5
-  "C1 in the cloud, sharded". Design review 6 amend (remediated), review 7 pending.
+  "C1 in the cloud, sharded". Design reviews 6, 7 and 8 amend (all remediated), review 9 pending.
 - Branches: plans `claude/x141-c1-cloud` (this update); cleverly-tmle `claude/project-thread-dy0om6`
-  at `5134d28c`, frozen for C1 as `claude/x141-c1-run-5` (`-run-4` unused). Shard checkpoints:
+  at `129134cb`, frozen for C1 as `claude/x141-c1-run-6` (`-run-4`, `-run-5` unused). Shard checkpoints:
   plans `claude/x141-c1-<study>-s<i>`.
 - Open PRs: none yet (plans PR for this branch to follow).
-- Running jobs: none in this thread; six C1 runners start after review 7.
+- Running jobs: none in this thread; six C1 runners start after review 9.
 - Next step: review 7, coordinator starts six Sonnet runners, then summarize/compare, docs impact,
   code PR "study moved: none".
 - C2 notes: n 600 x 10 passes; n 1,000 x 20 at about 290 s misses the 2 min bar (X154-F2, second PR).
@@ -59,3 +59,6 @@ One dated entry per step, newest last.
   `summarize` and `compare`; smokes match. C1 design review 6 (amend: 2 blockers, 3 majors)
   remediated at `5134d28c`; plans `tools/wait_run.py` now pushes at the deadline (review 6 B1:
   `--checkpoint-every 60` with `--max-minutes 50` never pushed mid-run in any brief).
+- 2026-12-15: design reviews 7 (2 majors) and 8 (1 blocker: plans `.gitignore` drops `*.gz`, so
+  checkpoint pushes need `git add -f`; 1 major) remediated; `wait_run.py` keeps its push clock
+  across calls and starts no push in a call's last fifth. Docs build (`nox -s docs`) passes.
