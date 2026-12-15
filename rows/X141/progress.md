@@ -2,23 +2,22 @@
 
 ## Current state
 
-- State: claimed 2026-12-07 by thread "Cut adaptive TMLE memory (X141)". Part 1 (adaptive TMLE:
-  X154-F1 blocker, X154-F2, X154-F3, and the up-front byte guard, which X154 handed over) is being
-  planned. Parts 2 (Riesz direct representer) and 3 (blip kron design) wait for the X155, X159 and
-  X165 audit evidence. Part 4 (projection TMLE on wide `interactions(...)` bases, X159-F5, major,
-  TRACKER fix row 9e; evidence in `rows/X141/audit-evidence-X159.md` via plans #1423) was routed
-  here on 2026-12-07 and is planned after part 1.
-- Branches: plans `claude/project-thread-dy0om6`; cleverly-tmle `claude/project-thread-dy0om6`
-  at `f05b5fe5`, frozen for C1 as `claude/x141-c1-run` (never moved).
-- Open PRs: plans #1445.
-- Running jobs: C2 cells in this thread's cloud session (n 10,000 x 20, then 10,000 x 100
-  default and additive); C1 items 80 and 81 queued (after X148-F11, about 2026-12-08 17:30Z) for the local thread.
-- Open decisions: Eric, ship part 1 now with X154-F2 still over its 2 min bar (n 1,000 x 20
-  at about 290 s, from over 28 min) or hold until it passes (decision card, 2026-12-07).
-- Next step: C1 locally; C2 records under `rows/X141/comparison/`; C2 runner brief for the
-  100k+ cells; docs impact and `nox -s docs`; code PR after C1 passes; F2 solver work.
-- Audit evidence: X154's `audit-evidence-X154.md` and findings X154-F1/F2/F3 (plans branch
-  `claude/project-thread-0lvstd` until X154's plans PR merges).
+- State (2026-12-15): part 1 code done and merged with main (8 conflicts resolved, 1,159
+  targeted tests pass). Eric chose "ship now, finish speed after" (2026-12-07): the code PR opens
+  once C1 passes; X154-F2 speed follows in a second PR. Parts 2 (Riesz), 3 (blip) and 4 (X159-F5)
+  follow.
+- C1: trial passed on the laptop at `874e935c` (47,600 of 47,600, plans `claude/x141-c1-results`);
+  selective stopped at 1,186 of 4,800 (all matching) and the laptop is offline. Both rerun on the
+  final code in the cloud, sharded (selective 4, trial 2): `brief-c1-cloud.md`, plan section 5
+  "C1 in the cloud, sharded". Design review 6 amend (remediated), review 7 pending.
+- Branches: plans `claude/x141-c1-cloud` (this update); cleverly-tmle `claude/project-thread-dy0om6`
+  at `5134d28c`, frozen for C1 as `claude/x141-c1-run-5` (`-run-4` unused). Shard checkpoints:
+  plans `claude/x141-c1-<study>-s<i>`.
+- Open PRs: none yet (plans PR for this branch to follow).
+- Running jobs: none in this thread; six C1 runners start after review 7.
+- Next step: review 7, coordinator starts six Sonnet runners, then summarize/compare, docs impact,
+  code PR "study moved: none".
+- C2 notes: n 600 x 10 passes; n 1,000 x 20 at about 290 s misses the 2 min bar (X154-F2, second PR).
 
 ## Log
 
@@ -54,3 +53,9 @@ One dated entry per step, newest last.
   factor's follow 89 s), Newton fallback 59 s, LARS starts 49 s. A step cap of 32 gave 307 s and
   16 gave 695 s (loaded), so remedy (iii) fails; (ii) cannot help, since LARS runs from the top
   of the path. Column removal moved to LAPACK `qr_delete` (`f05b5fe5`, about 3x faster there).
+- 2026-12-09 (other subscription's thread): laptop C1 trial at `874e935c` (spooled-write fix
+  #1087 and the hook-nesting fix) passed 47,600 of 47,600; selective reached 1,186 of 4,800.
+- 2026-12-15: resumed in the cloud. Merged main; added the hook's `shard`, multi-directory
+  `summarize` and `compare`; smokes match. C1 design review 6 (amend: 2 blockers, 3 majors)
+  remediated at `5134d28c`; plans `tools/wait_run.py` now pushes at the deadline (review 6 B1:
+  `--checkpoint-every 60` with `--max-minutes 50` never pushed mid-run in any brief).
