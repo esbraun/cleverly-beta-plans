@@ -1,0 +1,57 @@
+W10 K2-ey-folds1 b7                point 5.21e-16  root 5.21e-16  curve 1.05e-15  Vkk 1.39e-15
+W10 K2-ey-folds1 cl b7             point 4.07e-16  root 4.07e-16  curve 6.58e-16  Vkk 3.86e-16
+W10 K2-ey-folds3 b7                point 2.56e-16  root 2.56e-16  curve 4.33e-16  Vkk 6.50e-16
+W10 K2-ey-folds3 cl b7             point 4.09e-16  root 4.09e-16  curve 7.34e-16  Vkk 6.50e-16
+W10 K2-ate-folds1 b7               point 2.80e-15  root 2.80e-15  curve 9.20e-16  Vkk 1.39e-15
+W10 K2-ate-folds1 cl b7            point 1.69e-15  root 1.69e-15  curve 8.05e-16  Vkk 6.43e-16
+W10 K2-ate-folds3 b7               point 3.73e-16  root 3.73e-16  curve 5.00e-16  Vkk 6.50e-16
+W10 K2-ate-folds3 cl b7            point 5.93e-16  root 5.93e-16  curve 7.00e-16  Vkk 5.42e-16
+W10 K2-att-folds1 b7               point 7.29e-15  root 7.29e-15  curve 2.02e-15  Vkk 1.39e-15
+W10 K2-att-folds1 cl b7            point 4.52e-15  root 4.52e-15  curve 6.93e-16  Vkk 5.14e-16
+W10 K2-att-folds3 b7               point 9.84e-16  root 9.84e-16  curve 4.85e-16  Vkk 6.50e-16
+W10 K2-att-folds3 cl b7            point 4.99e-16  root 4.99e-16  curve 8.89e-16  Vkk 7.22e-16
+W10 K2-atc-folds1 b7               point 1.08e-14  root 1.08e-14  curve 1.48e-15  Vkk 1.57e-15
+W10 K2-atc-folds1 cl b7            point 5.83e-15  root 5.83e-15  curve 2.16e-15  Vkk 5.14e-16
+W10 K2-atc-folds3 b7               point 5.92e-16  root 5.92e-16  curve 8.04e-16  Vkk 6.50e-16
+W10 K2-atc-folds3 cl b7            point 1.21e-15  root 1.21e-15  curve 9.04e-16  Vkk 1.06e-15
+W10 K3-ey-folds1 b7                point 5.84e-16  root 5.84e-16  curve 1.59e-15  Vkk 2.62e-15
+W10 K3-ey-folds1 cl b7             point 1.27e-15  root 1.27e-15  curve 7.42e-16  Vkk 1.01e-15
+W10 K3-ey-folds3 b7                point 3.90e-16  root 3.90e-16  curve 1.05e-15  Vkk 2.05e-15
+W10 K3-ey-folds3 cl b7             point 1.50e-15  root 1.50e-15  curve 8.44e-16  Vkk 1.82e-15
+W10 K3-ate-folds1 b7               point 2.61e-15  root 2.61e-15  curve 1.40e-15  Vkk 2.29e-15
+W10 K3-ate-folds1 cl b7            point 5.40e-16  root 5.40e-16  curve 9.31e-16  Vkk 8.49e-16
+W10 K3-ate-folds3 b7               point 1.76e-15  root 1.76e-15  curve 1.40e-15  Vkk 2.67e-15
+W10 K3-ate-folds3 cl b7            point 0.00e+00  root 1.77e-16  curve 8.28e-16  Vkk 2.09e-15
+W10 K3-att-folds1 b7               point 9.56e-16  root 9.56e-16  curve 1.14e-15  Vkk 3.11e-15
+W10 K3-att-folds1 cl b7            point 3.05e-16  root 3.05e-16  curve 1.69e-15  Vkk 1.16e-15
+W10 K3-att-folds3 b7               point 1.62e-16  root 1.62e-16  curve 5.50e-16  Vkk 1.64e-15
+W10 K3-att-folds3 cl b7            point 1.58e-16  root 1.58e-16  curve 8.89e-16  Vkk 1.54e-15
+W10 K3-atc-folds1 b7               point 2.03e-15  root 2.03e-15  curve 8.86e-16  Vkk 2.62e-15
+W10 K3-atc-folds1 cl b7            point 4.77e-16  root 4.77e-16  curve 1.06e-15  Vkk 1.08e-15
+W10 K3-atc-folds3 b7               point 5.90e-16  root 5.90e-16  curve 8.54e-16  Vkk 1.85e-15
+W10 K3-atc-folds3 cl b7            point 1.67e-15  root 1.67e-15  curve 9.97e-16  Vkk 1.54e-15
+W12a-in-sample                     point 1.28e-15  root 1.28e-15  curve 5.34e-16  Vkk 1.30e-15
+W12a-in-sample off-law             point 5.53e-15  root 5.53e-15  curve 6.58e-16  Vkk 5.77e-16
+W12a-cross-fitted                  point 2.22e-15  root 2.22e-15  curve 1.47e-15  Vkk 1.90e-15
+W12a-cross-fitted off-law          point 1.50e-15  root 1.50e-15  curve 4.93e-16  Vkk 9.24e-16
+W12b-weighted-in-sample            point 2.56e-16  root 2.56e-16  curve 4.45e-16  Vkk 1.90e-16
+W12b-weighted-in-sample off-law    point 1.57e-15  root 1.57e-15  curve 1.10e-15  Vkk 4.62e-16
+W12b-weighted-cross-fitted         point 1.36e-16  root 4.77e-16  curve 5.34e-16  Vkk 1.06e-15
+W12b-weighted-cross-fitted off-law point 6.53e-16  root 6.53e-16  curve 6.58e-16  Vkk 9.85e-16
+W12c-att-share                     point 3.00e-15  root 3.00e-15  curve 1.23e-15  Vkk 3.56e-16
+W12c-att-share off-law             point 3.16e-15  root 3.16e-15  curve 1.18e-15  Vkk 3.85e-16
+W12c-atc-share                     point 2.83e-15  root 2.83e-15  curve 1.36e-15  Vkk 9.49e-16
+W12c-atc-share off-law             point 1.35e-15  root 1.35e-15  curve 1.54e-15  Vkk 5.77e-16
+W12d-known-att                     point 1.23e-16  root 1.23e-16  curve 1.12e-16  Vkk 0.00e+00
+W12e-three-arms                    point 3.92e-15  root 3.92e-15  curve 1.34e-15  Vkk 4.95e-16
+W12e-three-arms off-law            point 2.21e-15  root 2.21e-15  curve 4.45e-16  Vkk 1.30e-15
+W12f-ridge                         point 1.71e-16  root 3.42e-16  curve 4.68e-16  Vkk 1.13e-15
+W12f-ridge off-law                 point 5.87e-16  root 5.87e-16  curve 6.72e-16  Vkk 1.99e-16
+known-ate                          point 0.00e+00  root 0.00e+00  curve 0.00e+00  Vkk 0.00e+00
+W11 cox-snell m=400                point 8.38e-16  root 8.38e-16  curve 1.47e-15  Vkk 1.40e-15
+W11 random design                  point 6.62e-16  root 6.62e-16  curve 1.49e-16  Vkk 3.31e-16
+null duplicate ATE                 point 2.21e-16  root 1.78e-15  curve 7.34e-16  Vkk 4.06e-15
+null duplicate ATT                 point 7.47e-16  root 7.47e-16  curve 1.08e-15  Vkk 3.89e-15
+null train-only ATE                point 0.00e+00  root 8.42e-17  curve 1.22e-15  Vkk 1.30e-15
+null train-only ATT                point 1.33e-15  root 1.33e-15  curve 1.64e-15  Vkk 1.30e-15
+cases 88  worst relative deviation 1.08e-14

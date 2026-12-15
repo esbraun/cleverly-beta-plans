@@ -1,0 +1,32 @@
+== n2000_p20_f1_k2
+{"call_s": 0.18, "refusal": null, "nu2_correction": 0.09444927818346725, "peak_above_MB": 14, "hwm_above_MB": 15, "pre_call_MB": 236, "n": 2000, "d": 72, "F": 1, "K": 2, "P": 73, "design_MB": 1.2, "nP_MB": 1}
+== n4000_p20_f2_k2
+{"call_s": 1.41, "refusal": "correction_unstable", "nu2_correction": null, "peak_above_MB": 38, "hwm_above_MB": 39, "pre_call_MB": 238, "n": 4000, "d": 72, "F": 2, "K": 2, "P": 145, "design_MB": 2.3, "nP_MB": 5}
+== n4000_p20_f5_k2
+{"call_s": 9.55, "refusal": "correction_unstable", "nu2_correction": null, "peak_above_MB": 86, "hwm_above_MB": 98, "pre_call_MB": 238, "n": 4000, "d": 72, "F": 5, "K": 2, "P": 361, "design_MB": 2.3, "nP_MB": 12}
+== n20000_p20_f3_k2
+{"call_s": 21.44, "refusal": null, "nu2_correction": 0.08215036532523626, "peak_above_MB": 231, "hwm_above_MB": 243, "pre_call_MB": 251, "n": 20000, "d": 72, "F": 3, "K": 2, "P": 217, "design_MB": 11.5, "nP_MB": 35}
+== n4000_p20_f10_k2
+{"call_s": 39.67, "refusal": "correction_unstable", "nu2_correction": null, "peak_above_MB": 163, "hwm_above_MB": 186, "pre_call_MB": 238, "n": 4000, "d": 72, "F": 10, "K": 2, "P": 721, "design_MB": 2.3, "nP_MB": 23}
+== n8000_p20_f10_k2
+{"call_s": 84.8, "refusal": null, "nu2_correction": 0.15752360942292684, "peak_above_MB": 308, "hwm_above_MB": 311, "pre_call_MB": 242, "n": 8000, "d": 72, "F": 10, "K": 2, "P": 721, "design_MB": 4.6, "nP_MB": 46}
+== n4000_p20_f10_k3
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user/5b2ac308-9873-57f8-a3ad-b2d9ab73ba19/scratchpad/p4/proto/measure.py", line 57, in <module>
+    b = omitted_variable_bounds(res, "ate", nu2_estimator="plugin")
+  File "/tmp/claude-0/-home-user/5b2ac308-9873-57f8-a3ad-b2d9ab73ba19/scratchpad/p3base/src/cleverly/sensitivity/omitted_variable.py", line 3653, in omitted_variable_bounds
+    draws = _bound_draws(
+        result,
+    ...<3 lines>...
+        mechanism_learner=mechanism_learner,
+    )
+  File "/tmp/claude-0/-home-user/5b2ac308-9873-57f8-a3ad-b2d9ab73ba19/scratchpad/p3base/src/cleverly/sensitivity/omitted_variable.py", line 1468, in _bound_draws
+    parameter = resolve_parameter(result, estimand)
+  File "/tmp/claude-0/-home-user/5b2ac308-9873-57f8-a3ad-b2d9ab73ba19/scratchpad/p3base/src/cleverly/sensitivity/omitted_variable.py", line 1684, in resolve_parameter
+    raise CapabilityError(
+    ...<4 lines>...
+    )
+cleverly.exceptions.CapabilityError: estimand 'ate' was not requested in this fit. The bound is available for ['ate[1.0 vs 0.0]', 'ate[2.0 vs 0.0]'], one per contrast, since nu^2 is the second moment of that contrast's own Riesz representer.
+== n4000_p40_f10_k2
+{"call_s": 174.48, "refusal": "correction_unstable", "nu2_correction": null, "peak_above_MB": 377, "hwm_above_MB": 385, "pre_call_MB": 241, "n": 4000, "d": 143, "F": 10, "K": 2, "P": 1431, "design_MB": 4.6, "nP_MB": 46}
+DONE

@@ -1,0 +1,7 @@
+# the four plug-in modules, 4 workers, one BLAS thread; rev 3.1 prototype (reuse keyed on the LogisticStack)
+== rev 3.1, -p headplug3 23:27:41
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+504 passed, 6 warnings in 10.36s
+== floors 23:27:54
+DONE 23:28:01

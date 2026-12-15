@@ -1,0 +1,77 @@
+== /tmp/claude-0/-home-user/5b2ac308-9873-57f8-a3ad-b2d9ab73ba19/scratchpad/p4/pk/n2000_p20_f1_k2.pkl ate 21:28:13
+n2000_p20_f1_k2 ate              refusal None/None same  nu2 0.0e+00  correction 2.6e-15 (0.0944492781834676)  psi_nu2 6.8e-14  main 0.23s head 0.02s
+exit 0
+== /tmp/claude-0/-home-user/5b2ac308-9873-57f8-a3ad-b2d9ab73ba19/scratchpad/p4/pk/n20000_p20_f3_k2.pkl ate 21:28:15
+n20000_p20_f3_k2 ate              refusal None/None same  nu2 0.0e+00  correction 1.4e-15 (0.0821503653252364)  psi_nu2 7.1e-14  main 36.44s head 0.14s
+exit 0
+== /tmp/claude-0/-home-user/5b2ac308-9873-57f8-a3ad-b2d9ab73ba19/scratchpad/p4/pk/n8000_p20_f10_k2.pkl ate 21:28:57
+n8000_p20_f10_k2 ate              refusal None/None same  nu2 0.0e+00  correction 2.6e-15 (0.15752360942292715)  psi_nu2 1.0e-14  main 109.09s head 0.16s
+exit 0
+== /tmp/claude-0/-home-user/5b2ac308-9873-57f8-a3ad-b2d9ab73ba19/scratchpad/p4/pk/n4000_p20_f10_k3_nc.pkl ate[1.0 vs 0.0] 21:30:48
+n4000_p20_f10_k3_nc ate[1.0 vs 0.0]  refusal truncation_active/truncation_active same  nu2 0.0e+00  correction - (None)  psi_nu2 3.1e-15  main 45.94s head 0.15s
+exit 0
+== /tmp/claude-0/-home-user/5b2ac308-9873-57f8-a3ad-b2d9ab73ba19/scratchpad/p4/pk/n4000_p20_f10_k3_nc.pkl ate[2.0 vs 0.0] 21:31:35
+n4000_p20_f10_k3_nc ate[2.0 vs 0.0]  refusal correction_unstable/correction_unstable same  nu2 0.0e+00  correction - (None)  psi_nu2 8.2e-15  main 158.75s head 0.25s
+exit 0
+== /tmp/claude-0/-home-user/5b2ac308-9873-57f8-a3ad-b2d9ab73ba19/scratchpad/p4/pk/n20000_p20_f3_k3_tt.pkl ate[1.0 vs 0.0],ate[2.0 vs 0.0] 21:34:16
+n20000_p20_f3_k3_tt ate[1.0 vs 0.0]  refusal None/None same  nu2 0.0e+00  correction 2.1e-16 (0.26624032232415473)  psi_nu2 6.8e-15  main 90.47s head 0.35s
+n20000_p20_f3_k3_tt ate[2.0 vs 0.0]  refusal None/None same  nu2 0.0e+00  correction 2.5e-15 (0.26351637908219544)  psi_nu2 6.3e-15  main 95.33s head 0.30s
+exit 0
+== /tmp/claude-0/-home-user/5b2ac308-9873-57f8-a3ad-b2d9ab73ba19/scratchpad/p4/pk/n20000_p20_f3_k3_tt.pkl att[1.0 vs 0.0],att[2.0 vs 0.0] 21:37:24
+n20000_p20_f3_k3_tt att[1.0 vs 0.0]  refusal None/None same  nu2 5.3e-16  correction 1.3e-14 (0.2919828401387336)  psi_nu2 1.0e-14  main 89.73s head 0.28s
+n20000_p20_f3_k3_tt att[2.0 vs 0.0]  refusal None/None same  nu2 1.3e-16  correction 4.6e-15 (0.28031787626014065)  psi_nu2 3.4e-14  main 96.25s head 0.31s
+exit 0
+== /tmp/claude-0/-home-user/5b2ac308-9873-57f8-a3ad-b2d9ab73ba19/scratchpad/p4/pk/n20000_p20_f3_k3_tt.pkl atc[1.0 vs 0.0],atc[2.0 vs 0.0] 21:40:32
+n20000_p20_f3_k3_tt atc[1.0 vs 0.0]  refusal None/None same  nu2 1.3e-16  correction 2.9e-15 (0.24509481333098976)  psi_nu2 9.6e-15  main 95.72s head 0.35s
+n20000_p20_f3_k3_tt atc[2.0 vs 0.0]  refusal None/None same  nu2 4.1e-16  correction 1.4e-14 (0.2279235930696547)  psi_nu2 2.3e-14  main 95.17s head 0.26s
+exit 0
+== /tmp/claude-0/-home-user/5b2ac308-9873-57f8-a3ad-b2d9ab73ba19/scratchpad/p4/pk/n8000_p20_f10_k2_inf_dup.pkl ate,att 21:43:46
+n8000_p20_f10_k2_inf_dup ate              refusal None/None same  nu2 2.1e-16  correction 7.3e-16 (0.19068902314854924)  psi_nu2 3.4e-14  main 98.10s head 0.40s
+n8000_p20_f10_k2_inf_dup att              refusal None/None same  nu2 3.9e-16  correction 5.2e-15 (0.27680506465780197)  psi_nu2 1.5e-14  main 95.63s head 0.33s
+exit 0
+== /tmp/claude-0/-home-user/5b2ac308-9873-57f8-a3ad-b2d9ab73ba19/scratchpad/p4/pk/n8000_p20_f10_k2_inf_dup.pkl atc 21:47:02
+n8000_p20_f10_k2_inf_dup atc              refusal None/None same  nu2 1.9e-16  correction 3.6e-15 (0.2902075613132815)  psi_nu2 7.2e-15  main 97.84s head 0.36s
+exit 0
+== scaled2 21:48:42
+cf=0 s=  1e+00 ate cond 1.28e+00 keys None/None main 0.022115815422407665 head 0.02211581542240745 main_vs_s1 0.0e+00 head_vs_s1 0.0e+00 main_vs_head 9.7e-15 psi 8.2e-15
+cf=0 s=  1e+00 att cond 1.28e+00 keys None/None main 0.04285111416615177 head 0.04285111416615217 main_vs_s1 0.0e+00 head_vs_s1 0.0e+00 main_vs_head 9.4e-15 psi 3.3e-15
+cf=0 s=  1e+02 ate cond 1.01e+04 keys None/None main 0.022115815422435632 head 0.02211581542240728 main_vs_s1 1.3e-12 head_vs_s1 7.7e-15 main_vs_head 1.3e-12 psi 1.8e-12
+cf=0 s=  1e+02 att cond 1.01e+04 keys None/None main 0.0428511141658976 head 0.04285111416615157 main_vs_s1 5.9e-12 head_vs_s1 1.4e-14 main_vs_head 5.9e-12 psi 6.4e-13
+cf=0 s=  1e+03 ate cond 1.01e+06 keys None/None main 0.02211581541630657 head 0.022115815422408404 main_vs_s1 2.8e-10 head_vs_s1 4.3e-14 main_vs_head 2.8e-10 psi 2.8e-10
+cf=0 s=  1e+03 att cond 1.01e+06 keys None/None main 0.04285111419217132 head 0.04285111416615411 main_vs_s1 6.1e-10 head_vs_s1 4.5e-14 main_vs_head 6.1e-10 psi 9.8e-11
+cf=0 s=  3e+03 ate cond 9.13e+06 keys None/None main 0.022115815372049895 head 0.022115815422408563 main_vs_s1 2.3e-09 head_vs_s1 5.0e-14 main_vs_head 2.3e-09 psi 3.7e-09
+cf=0 s=  3e+03 att cond 9.13e+06 keys None/None main 0.04285111384056094 head 0.042851114166154614 main_vs_s1 7.6e-09 head_vs_s1 5.7e-14 main_vs_head 7.6e-09 psi 1.3e-09
+cf=0 s=  1e+04 ate cond 1.01e+08 keys None/None main 0.02211581553777665 head 0.022115815422408553 main_vs_s1 5.2e-09 head_vs_s1 5.0e-14 main_vs_head 5.2e-09 psi 3.5e-08
+cf=0 s=  1e+04 att cond 1.01e+08 keys None/None main 0.04285111777892385 head 0.0428511141661545 main_vs_s1 8.4e-08 head_vs_s1 5.4e-14 main_vs_head 8.4e-08 psi 1.2e-08
+cf=0 s=  3e+04 ate cond 9.13e+08 keys None/None main 0.022115813945316653 head 0.02211581542240867 main_vs_s1 6.7e-08 head_vs_s1 5.5e-14 main_vs_head 6.7e-08 psi 2.7e-08
+cf=0 s=  3e+04 att cond 9.13e+08 keys None/None main 0.04285112253232193 head 0.04285111416615488 main_vs_s1 2.0e-07 head_vs_s1 6.3e-14 main_vs_head 2.0e-07 psi 9.3e-09
+cf=0 s=  6e+04 ate cond 3.65e+09 keys None/None main 0.0221158363954242 head 0.02211581542240867 main_vs_s1 9.5e-07 head_vs_s1 5.5e-14 main_vs_head 9.5e-07 psi 2.7e-08
+cf=0 s=  6e+04 att cond 3.65e+09 keys None/None main 0.042851073405504855 head 0.04285111416615488 main_vs_s1 9.5e-07 head_vs_s1 6.3e-14 main_vs_head 9.5e-07 psi 9.3e-09
+cf=0 s=  1e+05 ate cond 1.01e+10 keys singular/singular main None head None main_vs_s1 nan head_vs_s1 nan main_vs_head nan psi nan
+cf=0 s=  1e+05 att cond 1.01e+10 keys singular/singular main None head None main_vs_s1 nan head_vs_s1 nan main_vs_head nan psi nan
+cf=1 s=  1e+00 ate cond 1.32e+00 keys None/None main 0.08582691196928986 head 0.08582691196928982 main_vs_s1 0.0e+00 head_vs_s1 0.0e+00 main_vs_head 4.9e-16 psi 1.5e-15
+cf=1 s=  1e+00 att cond 1.32e+00 keys None/None main 0.14476536653372088 head 0.14476536653372035 main_vs_s1 0.0e+00 head_vs_s1 0.0e+00 main_vs_head 3.6e-15 psi 1.1e-15
+cf=1 s=  1e+02 ate cond 1.05e+04 keys None/None main 0.0858269119693255 head 0.08582691196929368 main_vs_s1 4.2e-13 head_vs_s1 4.5e-14 main_vs_head 3.7e-13 psi 7.0e-13
+cf=1 s=  1e+02 att cond 1.05e+04 keys None/None main 0.14476536653374833 head 0.14476536653372835 main_vs_s1 1.9e-13 head_vs_s1 5.5e-14 main_vs_head 1.4e-13 psi 3.6e-13
+cf=1 s=  1e+03 ate cond 1.05e+06 keys None/None main 0.0858269119698739 head 0.08582691196929959 main_vs_s1 6.8e-12 head_vs_s1 1.1e-13 main_vs_head 6.7e-12 psi 1.0e-10
+cf=1 s=  1e+03 att cond 1.05e+06 keys None/None main 0.14476536653542582 head 0.1447653665337399 main_vs_s1 1.2e-11 head_vs_s1 1.3e-13 main_vs_head 1.2e-11 psi 5.7e-11
+cf=1 s=  3e+03 ate cond 9.45e+06 keys None/None main 0.0858269120039315 head 0.08582691196929987 main_vs_s1 4.0e-10 head_vs_s1 1.2e-13 main_vs_head 4.0e-10 psi 7.6e-10
+cf=1 s=  3e+03 att cond 9.45e+06 keys None/None main 0.14476536654585706 head 0.14476536653374072 main_vs_s1 8.4e-11 head_vs_s1 1.4e-13 main_vs_head 8.4e-11 psi 3.8e-10
+cf=1 s=  1e+04 ate cond 1.05e+08 keys None/None main 0.08582691268235079 head 0.08582691196929977 main_vs_s1 8.3e-09 head_vs_s1 1.2e-13 main_vs_head 8.3e-09 psi 1.0e-08
+cf=1 s=  1e+04 att cond 1.05e+08 keys None/None main 0.14476536566041937 head 0.1447653665337405 main_vs_s1 6.0e-09 head_vs_s1 1.4e-13 main_vs_head 6.0e-09 psi 6.0e-09
+cf=1 s=  3e+04 ate cond 9.45e+08 keys None/None main 0.08582690893443873 head 0.0858269119692999 main_vs_s1 3.5e-08 head_vs_s1 1.2e-13 main_vs_head 3.5e-08 psi 1.0e-07
+cf=1 s=  3e+04 att cond 9.45e+08 keys None/None main 0.14476536707017085 head 0.14476536653374075 main_vs_s1 3.7e-09 head_vs_s1 1.4e-13 main_vs_head 3.7e-09 psi 6.7e-08
+cf=1 s=  6e+04 ate cond 3.78e+09 keys None/None main 0.0858269173140773 head 0.0858269119692999 main_vs_s1 6.2e-08 head_vs_s1 1.2e-13 main_vs_head 6.2e-08 psi 7.4e-07
+cf=1 s=  6e+04 att cond 3.78e+09 keys None/None main 0.14476539137677855 head 0.14476536653374075 main_vs_s1 1.7e-07 head_vs_s1 1.4e-13 main_vs_head 1.7e-07 psi 4.4e-07
+cf=1 s=  1e+05 ate cond 1.05e+10 keys singular/singular main None head None main_vs_s1 nan head_vs_s1 nan main_vs_head nan psi nan
+cf=1 s=  1e+05 att cond 1.05e+10 keys singular/singular main None head None main_vs_s1 nan head_vs_s1 nan main_vs_head nan psi nan
+exit 0
+== rev1 n100000_p100_f10_k2_nc 21:48:44
+{"call_s": 39.54, "refusal": null, "nu2_correction": 0.06572179737683045, "lower": 0.1234660448163816, "upper": 0.18156002162058169, "ci_lower": 0.11836145438864794, "ci_upper": 0.18662059972051123, "peak_MB": 218, "hwm_MB": 218, "pre_MB": 592, "rep": 0}
+SUMMARY {"mode": "stream", "pickle": "n100000_p100_f10_k2_nc.pkl", "key": "ate", "n": 100000, "d": 356, "F": 10, "K": 2, "design_MB": 284.8, "cold_s": 39.54, "warm_s": [39.54], "warm_median_s": 39.54, "peak_max_MB": 218, "hwm_max_MB": 218, "peak_copies": 0.77, "threads": "1"}
+exit 0
+== rev1 n100000_p100_f10_k3_nc 21:49:26
+{"call_s": 103.32, "refusal": null, "nu2_correction": 0.19903597530452205, "lower": 0.04862172407348943, "upper": 0.12202060599578955, "ci_lower": 0.04208616461013486, "ci_upper": 0.12852602893269147, "peak_MB": 431, "hwm_MB": 431, "pre_MB": 598, "rep": 0}
+SUMMARY {"mode": "stream", "pickle": "n100000_p100_f10_k3_nc.pkl", "key": "ate[1.0 vs 0.0]", "n": 100000, "d": 356, "F": 10, "K": 3, "design_MB": 284.8, "cold_s": 103.32, "warm_s": [103.32], "warm_median_s": 103.32, "peak_max_MB": 431, "hwm_max_MB": 431, "peak_copies": 1.51, "threads": "1"}
+exit 0
+DONE 21:51:11

@@ -1,0 +1,10 @@
+== /tmp/claude-0/-home-user/5b2ac308-9873-57f8-a3ad-b2d9ab73ba19/scratchpad/p4/pk/n2000_p20_f1_k2.pkl ate 21:46:53
+n2000_p20_f1_k2 ate              refusal None/None same  nu2 0.0e+00  correction 4.3e-15 (0.0944492781834676)  psi_nu2 6.9e-14  main 0.21s head 0.01s
+exit 0
+== /tmp/claude-0/-home-user/5b2ac308-9873-57f8-a3ad-b2d9ab73ba19/scratchpad/p4/pk/n20000_p20_f3_k2.pkl ate 21:46:55
+n20000_p20_f3_k2 ate              refusal None/None same  nu2 0.0e+00  correction 1.4e-15 (0.0821503653252364)  psi_nu2 7.1e-14  main 23.03s head 0.16s
+exit 0
+== /tmp/claude-0/-home-user/5b2ac308-9873-57f8-a3ad-b2d9ab73ba19/scratchpad/p4/pk/n8000_p20_f10_k2.pkl ate 21:47:20
+n8000_p20_f10_k2 ate              refusal None/None same  nu2 0.0e+00  correction 2.8e-15 (0.15752360942292715)  psi_nu2 1.0e-14  main 97.97s head 0.20s
+exit 0
+DONE 21:49:00

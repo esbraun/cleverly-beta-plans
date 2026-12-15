@@ -1,0 +1,44 @@
+== fit 100k x 100 three-arm nc
+{"fit_s": 68.3, "n": 100000, "p": 100, "folds": 10, "cols": 355}
+== fit 100k x 300 nc
+{"fit_s": 67.3, "n": 100000, "p": 300, "folds": 10, "cols": 1051}
+== fit 100k x 300 lbfgs
+{"fit_s": 85.9, "n": 100000, "p": 300, "folds": 10, "cols": 1051}
+== stream 100k x 100 three-arm
+section stacks 8.07s
+section term 5.32s
+section engine_init 0.51s
+section engine_pass1 17.20s
+section truncation 1.71s
+section engine_pass2 14.83s
+{"call_s": 47.73, "refusal": null, "nu2_correction": 0.19903597530452202, "lower": 0.04862172407348943, "upper": 0.12202060599578955, "ci_lower": 0.04208616461013486, "ci_upper": 0.12852602893269147, "peak_above_MB": 543, "hwm_above_MB": 543, "pre_call_MB": 597, "n": 100000, "d": 356, "F": 10, "K": 3, "P": 7121, "design_MB": 284.8, "nP_MB": 5697}
+== stream 100k x 300 nc
+section stacks 21.12s
+section term 8.78s
+section engine_init 1.42s
+section engine_pass1 34.58s
+section truncation 2.47s
+section engine_pass2 28.92s
+{"call_s": 97.32, "refusal": "correction_unstable", "nu2_correction": null, "lower": 0.114516875970677, "upper": 0.17418438744621406, "ci_lower": null, "ci_upper": null, "peak_above_MB": 875, "hwm_above_MB": 875, "pre_call_MB": 1267, "n": 100000, "d": 1052, "F": 10, "K": 2, "P": 10521, "design_MB": 841.6, "nP_MB": 8417}
+== main 100k x 300 lbfgs (refusal)
+{"call_s": 7.08, "refusal": "score_not_zero", "nu2_correction": null, "lower": 0.11457001731738617, "upper": 0.174226331654843, "ci_lower": null, "ci_upper": null, "peak_above_MB": 3188, "hwm_above_MB": 3194, "pre_call_MB": 1267, "n": 100000, "d": 1052, "F": 10, "K": 2, "P": 10521, "design_MB": 841.6, "nP_MB": 8417}
+== stream 100k x 300 lbfgs (refusal)
+{"call_s": 1.82, "refusal": "score_not_zero", "nu2_correction": null, "lower": 0.11457001731738617, "upper": 0.174226331654843, "ci_lower": null, "ci_upper": null, "peak_above_MB": 118, "hwm_above_MB": 117, "pre_call_MB": 1267, "n": 100000, "d": 1052, "F": 10, "K": 2, "P": 10521, "design_MB": 841.6, "nP_MB": 8417}
+== main 4k x 20 three-arm
+{"call_s": 50.49, "refusal": "truncation_active", "nu2_correction": null, "lower": 0.03237948307388528, "upper": 0.11465696040485485, "ci_lower": null, "ci_upper": null, "peak_above_MB": 186, "hwm_above_MB": 186, "pre_call_MB": 239, "n": 4000, "d": 72, "F": 10, "K": 3, "P": 1441, "design_MB": 2.3, "nP_MB": 46}
+== stream 4k x 20 three-arm
+{"call_s": 0.26, "refusal": "truncation_active", "nu2_correction": null, "lower": 0.03237948307388528, "upper": 0.11465696040485485, "ci_lower": null, "ci_upper": null, "peak_above_MB": 42, "hwm_above_MB": 42, "pre_call_MB": 238, "n": 4000, "d": 72, "F": 10, "K": 3, "P": 1441, "design_MB": 2.3, "nP_MB": 46}
+== compare_stream three-arm
+wiring cf=0 ate            refusal None/None same  nu2 0.0e+00  correction 1.6e-15  psi_nu2 0.0e+00  main 0.00s stream 0.00s
+wiring cf=0 att            refusal None/None same  nu2 0.0e+00  correction 4.2e-15  psi_nu2 0.0e+00  main 0.00s stream 0.00s
+wiring cf=1 ate            refusal None/None same  nu2 0.0e+00  correction 4.8e-16  psi_nu2 0.0e+00  main 0.02s stream 0.01s
+wiring cf=1 att            refusal None/None same  nu2 1.9e-16  correction 3.6e-15  psi_nu2 0.0e+00  main 0.03s stream 0.01s
+cell (0.3, 0.7)            refusal truncation_active/truncation_active same  nu2 0.0e+00  correction -  psi_nu2 0.0e+00  main 0.00s stream 0.00s
+cell (0.15, 0.85)          refusal truncation_active/truncation_active same  nu2 0.0e+00  correction -  psi_nu2 0.0e+00  main 0.00s stream 0.00s
+cell (0.1, 0.9)            refusal None/None same  nu2 5.2e-16  correction 7.6e-14  psi_nu2 0.0e+00  main 0.00s stream 0.00s
+n4000_p20_f10_k3_nc ate[1.0 vs 0.0] refusal truncation_active/truncation_active same  nu2 0.0e+00  correction -  psi_nu2 0.0e+00  main 54.45s stream 0.26s
+n4000_p20_f10_k3_nc ate[2.0 vs 0.0] refusal correction_unstable/correction_unstable same  nu2 0.0e+00  correction -  psi_nu2 0.0e+00  main 165.48s stream 0.39s
+n8000_p20_f10_k2 ate       refusal None/None same  nu2 0.0e+00  correction 2.3e-15  psi_nu2 0.0e+00  main 90.43s stream 0.36s
+n8000_p20_f10_k2.pkl att CapabilityError estimand 'att' was not requested in this fit. The bound is available for ['ate']
+n8000_p20_f10_k2.pkl atc CapabilityError estimand 'atc' was not requested in this fit. The bound is available for ['ate']
+DONE
