@@ -55,7 +55,7 @@ none to X148.
 | summary support column agrees with each estimate's label | pass, 101 families |
 | `to_dict` keys, `to_frame` support column, `repr` marker | X148-F2 (dose-response frame), X148-F9 (marker text) |
 | derived ratio labels | pass on T01 binary (`rr`, `or` read supported, matching the registered estimands) |
-| labels against support rows and evidence | pending: X182 cross-check (X145, not ready) |
+| labels against support rows and evidence | pass for the result surfaces: X145's `harness crosscheck` at cleverly-tmle main 5535a74b (2026-12-15) lists no label that disagrees with its row, study or grid page (457 rows, 221 studies, 212 grid pages; only the information list of reporting-policy intervals and one non-study grid page, `how-to-read.md`). The display layer (`plotting/_curves.py`, `plotting/_core.py`, `_summary/_effect_curve.py`, `_dose_response_summary.py`) only reads `Support.label`, which has two values, and every estimate defaults to `UNCLASSIFIED` (experimental), so no surface promotes a label. The 41 emitters outside the row machinery are X182's reading |
 | `config.support_key` kept across save and load | pass (findings review) |
 
 ## C6 Scale
