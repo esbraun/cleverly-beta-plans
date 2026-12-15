@@ -37,6 +37,12 @@ for est in ESTS:
     # No classifier-route cell: GLM() as the classifier ratio's learner is singular on this law at
     # n 2,000 and 20,000 (smoke of 2026-12-15), so the GLM allowance covers the binned route only.
 check.append(cell("check", "traced", "mtp", 20000, 55, 1, P=50))
+# Second pass (implementation review of 2026-12-15): four regimens, as on the audit's own law, so
+# that GLM_RANGE reaches the plan counts the registered MTP fits use.
+for est in ESTS:
+    base += [cell("base", "traced", est, n, DEFAULT_B[n], folds, R=4)
+             for n in (5000, 20000) for folds in (1, 3)]
+    base.append(cell("base", "rss", est, 20000, DEFAULT_B[20000], 3, R=4))
 final += [
     cell("final", "traced", "mtp", 7500, 40, 3, P=6),
     cell("final", "traced", "sdr_mtp", 15000, 50, 1),
