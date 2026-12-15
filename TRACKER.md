@@ -48,7 +48,6 @@ rule holds: no margin, law, budget or cell changes to pass a test.
 | 1 | X147-F1 | blocker: `treatment_adjustment` naming a column dropped as a duplicate empties the treatment model; biased estimate reads `supported` (`findings/X147-F1.md`) | fix merged with a regression witness | none |
 | 1b | X151-F1, F5, F6 | blockers: short `supported` CIs (`findings/X151-F*`), X151; F2 fixed (#1012) | merged | none |
 | 9e | X159-F5 | major: a projection on `interactions(..., order=2)` of 30 modifiers peaks at 4.47 GB at R0 (about 9 copies of its 466-term basis); 70 modifiers passes 14 GB and is killed ([finding](external-review/library-audit-2026-12-06/findings/X159-F5.md)). Owner: X141 (wide dictionaries) | R0 peak under 3 GB, or under 8 basis copies, at 30 and 70 modifiers, merged | none |
-| 9d | X158-F6 | major: dose-curve TMLE intervals under-cover at pairs that read `supported` (0.76 to 0.90 on the alarm law at n = 2,000 and 4,000; 0.887 to 0.921 on the registered law at Kish about 73), while the paired one-step covers 0.925 to 0.953; the targeting plug-in drives it ([finding](external-review/library-audit-2026-12-06/findings/X158-F6.md)). Owner: X158 | remediation plan, review, estimator fix accepted on the A1 cells and seeds, label answers the one-step shortfall at dose 4.0, merged (cleverly-tmle #1151, 14ca3dc2, 2026-12-12); closed | none |
 | 4 | X147-F2 | major: C-TMLE listed for RR, OR and EY crashes at its default `selection_estimand` (`findings/X147-F2.md`) | fix merged (same thread as X147-F1) | none |
 | 5 | X151-F11 | major: `keep_learners` crashes designs, X151; fixed (#1024) | tests, merged | none |
 | 6 | X146-F9 | major, X166 (X146-F1-3, F8 merged) | merged, tests | none |
@@ -207,3 +206,4 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-12-11: X171 cleverly-tmle #1144 merged (F6 2 GiB cache ceiling, F8 nuisance-phase cuts and `longitudinal_nuisance_bytes`, minors F1-F4 and F7, the `continuous_time_longitudinal` regeneration that closed the Fix-21-censoring-variance carried row); fix-table 9u and 9v removed; 9t now F5 only, waiting on X138 #1098.
 - 2026-12-11: X182-F8 confirmed done for 0.2.11: cleverly-tmle #1099 merged 2026-12-10 (3b2c9c21) with the `clustered-in-sample-tmle` study (135 of 135 property rows pass) and row T12.
 - 2026-12-11 20:4x: X161 closed: cleverly-tmle #1091 (F2-F5) and #1094 (F1) merged; fix-table 1g and 9j removed.
+- 2026-12-15: X158-F6 fix-table 9d removed (cleverly-tmle #1151 merged 2026-12-12); X158 findings review run, scale cells measuring.

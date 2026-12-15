@@ -43,7 +43,7 @@ Probes live in `probes/` (run from that folder with the cleverly venv; `common.p
 | --- | --- | --- | --- |
 | M1 | the coefficient is the projection of the counterfactual surface on the declared working model and weight, under identity, log and logit links | TR-M algorithm | p06 (continuous dose), p11 (arms) |
 | M2 | a saturated model reproduces the per-arm report exactly | TR-M | unit tests; p11 |
-| M3 | on a continuous dose a trapezoid sum over the declared grid `doses=` replaces the sum over arms; "the grid is part of the estimand"; the clever covariate divides by the density at the observed dose and at each grid dose | TR-M, `MSM` docstring | p06 |
+| M3 | on a continuous dose the estimand is the integral over `[d_1, d_K]` (since cleverly-tmle #1122; at 4e57880a it was a trapezoid sum over the grid `doses=`, X158-F2), evaluated on a composite Gauss-Legendre rule with a doubling check; the fluctuation is the weighted one (covariate `h phi`, weights `1/g`, since #1151, X158-F6) | TR-M, `MSM` docstring | p06; `tests/unit/test_continuous_msm_integral.py` |
 | M4 | identity link: a correct mechanism drives the remainder to exactly zero; a correct outcome regression gives zero under every link | TR-M "Under a link" | p06 (wrong Q, consistent density) |
 | M5 | refusals: undeclared design or weight, estimated design or weight, array weight, continuous dose with missing outcome or intermediate, continuous dose with declared support or atoms, `MSM.linear` on non-numeric labels | TR-M tables | p11 |
 | M6 | `working_model_means` reads the model back at each level with a link-scale interval; refuses continuous, modifier designs and median-of-draws fits | docstring | p11 |
