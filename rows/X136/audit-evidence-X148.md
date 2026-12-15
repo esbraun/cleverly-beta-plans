@@ -2,7 +2,7 @@
 
 Chokepoint: "`result.save()` writes X twice (`result.data` and the study's `_source` frame)", from
 X136's scope. Measured on cleverly-tmle main 7fec4e78 with the X145 harness (plans 1daec295),
-route `rows/X148/probes/save_route.py` (the harness's point TMLE route, ATE, binary outcome,
+route `rows/X136/save_route_X148.py` (the harness's point TMLE route, ATE, binary outcome,
 default cross-fitting; its report stage saves the result and loads it in a fresh subprocess that
 samples its own RSS every 0.02 s). Point family at n = 100,000, p = 100 (encoded design 356
 columns, `design_bytes` 285 MB; the frame is 59 MB with categorical columns). Cloud, 4 cores.
