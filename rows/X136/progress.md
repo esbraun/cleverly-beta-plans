@@ -2,22 +2,22 @@
 
 ## Current state
 
-- State: A1 #1022, A2 #1057, B1 #1086 and red-main fix #1083 merged. B2a (mediation design
-  buffer, fix-table 9l; plan section 12.1 amended per plan review 6) is on cleverly-tmle branch
-  `claude/project-thread-8jhxx3-b2` (1728c40e); targeted tests pass (1214 mediation tests).
-  Opus implementation review 5 running (`impl-review-5.md`).
-- 9e and 9m (`n_jobs` memory of LTMLE and SDR): Eric (card, 2026-12-15) accepted the per-worker
-  cost as documented, as for X150-F8. Measured: `n_jobs=4` holds about 4 times the serial fit's
-  working set (LTMLE 1.8, SDR 6.2 designs per fit) plus about 170 MB per worker; the data is
-  memmapped, so no library copy is left. The guide paragraph is in the B2a branch
-  (`docs/user-guide/run-time-and-memory.md`). Close 9e, 9l, 9m in TRACKER when B2a merges.
-- Running jobs: acceptance cells on the B2a branch (`/tmp/x136c/acc/run.sh`, log
-  `/tmp/x136c/acc/run.log`): natural multi R0 and n ladder, natural binary, interventional and
-  incremental R0, then R1 (CatBoost, about 30 min). Rerun with the same script after a restart.
-- Open decisions: meaning of `threads_per_fit=None` (Eric's card; main implements "library sets
-  nothing").
-- Next step: remediate review 5, open the B2a PR with the acceptance table, merge on green, close
-  9e/9l/9m; then the memory preflight on point routes (A4), then Part C options (Eric's call).
+- State: A1 #1022, A2 #1057, B1 #1086 merged. B2a (mediation design buffer, 9l) is cleverly-tmle
+  PR #1161 (branch `claude/project-thread-8jhxx3-b2`), implementation review 5 remediated,
+  acceptance cells in `rows/X136/X162-scale/b2a/` (1M x 100 extrapolates to 7.4 GB). CI running;
+  merge on green.
+- 9e and 9m: Eric (card, 2026-12-15) accepted the `n_jobs` memory as a documented cost; the guide
+  sentence is in #1161. Close 9e, 9l, 9m in TRACKER when #1161 merges.
+- B3 (point memory guard, plan 12.3 rev 9, plan review 7, implementation review 6 with its
+  remediation check: merge) is on branch `claude/project-thread-8jhxx3-b3` (8dec317d), no PR yet:
+  the coordinator put a hold on new cleverly-tmle PRs (2026-12-15 21:19Z, Actions pool saturated).
+  Open it when the hold lifts; PR body needs `rows/X136/b3-deviations.md` and the docs waivers
+  (user-guide conditional-effects.md, data-design.md, estimands.md need no change).
+- Running jobs: default-library calibration cell (`/tmp/x136c/cal/default-100k-j1`, reported
+  only; review 7 finding 6b). Scratch `/tmp/x136c`.
+- Open decisions: meaning of `threads_per_fit=None` (Eric's card).
+- Next step: merge #1161, plans PR with TRACKER closures; open and merge B3; then Part C (saved
+  size) options for Eric.
 
 ## Log
 
@@ -31,3 +31,4 @@ One dated entry per step, newest last.
 - 2026-12-07: #1022 merged; implementation review 3 of A2 remediated; A2 rebased on main and opened as #1057; X163-F9 taken into Part B.
 - 2026-12-07: #1057 merged; Part B assessed; B1 plan rev 6, plan review 5, implementation review 4; #1083 (red main) and #1086 (B1) opened.
 - 2026-12-15: resumed after the pause; 9b closed (X150-F8); B2a implemented (plan rev 7, review 6); 9e/9m accepted as documented cost by Eric.
+- 2026-12-15: #1161 opened (B2a); A4 calibrated, plan rev 9, review 7; B3 implemented, implementation review 6 remediated (merge).

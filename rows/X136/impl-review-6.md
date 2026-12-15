@@ -230,3 +230,40 @@ implementer's list omits it, and it is what drives finding 2.
 5. **Docs numbers.** 240 and 64 MiB, 1.35, 2.0, and the band at about 64 MiB from 16,000 to 1M rows
    (block = 32 MiB / 8n, clamped to 4..256) match the constants. The calibration table ratios match
    `records.json`. Correct the claims named in findings 1 to 5.
+
+## Remediation check (commits 2611ac40, 85aa4c08 on 22e78e0a)
+
+Verdict: **merge**. I checked every finding against the diff (`git diff 22e78e0a`) and
+`rows/X136/b3-deviations.md`, and ran targeted tests at `-n 3`:
+- `test_point_memory_guard`, `test_continuous_msm_integral` and `test_method_engine_options`:
+  154 passed in 69 s.
+- `test_targeting_curves`: 87 passed.
+
+| finding | status |
+| --- | --- |
+| 1 continuous treatment | Fixed by option (b). `_point_memory_scope` returns a named subject for every continuous-treatment fit except a continuous-dose MSM with no policy, `incremental=` or `interventions=` (`_continuous_msm_only`). An explicit budget is refused at `_resolve_estimands_for_data`, and the always-on arm predicts nothing. Both ratio routes are tested with the memory patched to 1 byte. This matches main for an explicit budget, since main refused it there too. The MSM fit's refusal and preview now say that the density's hazard table is not counted. |
+| 2 warm workers | Fixed. `warm_workers()` only reads `joblib.externals.loky.reusable_executor._executor` (with `getattr`, plus the `_flags.broken`/`shutdown` check and `len(_processes)`). It never calls `get_reusable_executor`, so it starts no executor. `started_bytes` subtracts the warm workers and drops the helper while they run. Golden values cover 4 of 4 and 2 of 4 warm. A fake executor (cold, warm, one warm, broken) is tested, and one test reads a real executor after `Parallel(n_jobs=2)` and shuts it down. If a warm executor is larger than `j`, loky shrinks it, and the count stays 0. |
+| 3 MSM margin | Fixed. `predicted = ceil(MARGIN (peak - msm) + msm)`, and the golden value was updated. `MSM_FACTOR` = 1.7 is stated in the refusal and the docs. |
+| 4 tuner before the check | Resolved by scope. Tuned-cap policies exist only on continuous or vector treatments, and both are now out of scope. Not moving the check ahead of the fold draw was the right call: it keeps the RNG stream. |
+| 5 targeting-curve ATE fit | Fixed. `_memory.suppressed()` sets the turn to `[]`, so `outer_check` adds no turn and `take_outer_check` returns `False`. The token is reset in `finally`. It wraps both the external (`study.py`) and split (`_curve_assessment.py`) ATE fits. The memory-patched test shows no check, and no fit result changes. |
+| 6 untraced compositions | Partly addressed. Traced cells were added for `interventions=` (1.11), effect modification (1.08) and an in-sample missing treatment (1.28), and the remaining gaps are documented. |
+| 7 copy for the width | Fixed. The width is read from `len(mechanism_covariate_names) or 1`, which matches the property's one zero column for an empty subset. |
+| 8 shared levels | Fixed. `levels=len(levels)` is passed on the `_prepare_shared` path and tested (2x the estimates of a one-level fit). |
+| 9 CI cost | Fixed. The cells are traced at 10,000 rows: 14 cells in about 16 s. |
+| 10, 11 | Accepted. Recorded in the deviations file. |
+
+**Results never change.** The new code reads module attributes and counts only. It draws no random
+number and runs in the same place as before: after the draw, at the outer fit only.
+
+**Remaining nits (none blocks the merge)**
+
+- **N1.** Dropping `held` for a missing treatment also lowers the shared copies of a parallel
+  missing-treatment fit from three designs to one. No process-tree record covers that case. Either
+  add a `treatment_delta=` record at `n_jobs=4` when the next cloud calibration runs, or state the
+  gap in the Memory section.
+- **N2.** The `tmle.py` comment on `held` ("traced: an in-sample fit peaks at 1.24 designs") does
+  not match the deviations file's 1.11 and 1.28 figures. Use one figure.
+- **N3.** `test_the_warm_reading_finds_a_real_executor` replaces `_executor` with `None` while it
+  runs. An executor already alive on that xdist worker is left running and restored by
+  `monkeypatch` afterwards. That is harmless, but the test briefly holds two loky pools on one
+  worker (about 0.5 GB). It is fine under `LIMIT_MIB`.
