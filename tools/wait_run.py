@@ -8,7 +8,8 @@ A runner calls this once per check instead of a ``sleep``-and-look loop, with th
 timeout set above ``--max-minutes`` (for 50 minutes: ``timeout: 3300000``). It returns when the
 run's process ends, when ``--max-minutes`` pass, or when a checkpoint push fails, so a 20-hour run
 costs about 20 model turns instead of 200. While it waits it runs ``--checkpoint-cmd`` (the
-brief's checkpoint push, from the second worktree) every ``--checkpoint-every`` minutes, writing
+brief's checkpoint push, from the second worktree) every ``--checkpoint-every`` minutes, counted
+across calls from the last push (kept in ``<log>.ckpt.stamp``), writing
 that command's output to ``<log>.ckpt.log``.
 
 It prints exactly one line:
@@ -27,7 +28,9 @@ guide/studies.md ("Runner briefs") says when to use it.
 from __future__ import annotations
 
 import argparse
+import contextlib
 import os
+import signal
 import subprocess
 import sys
 import time
@@ -65,12 +68,21 @@ def last_line(log: Path, width: int = 160) -> str:
     return (lines[-1] if lines else "<empty>")[:width]
 
 
-def run_shell(cmd: str, out: Path | None = None, timeout: int = 600) -> tuple[bool, str]:
+def run_shell(cmd: str, out: Path | None = None, timeout: float = 600) -> tuple[bool, str]:
+    # Its own process group, so a timeout kills the command's children (a stalled git push
+    # would otherwise outlive the shell and hold the index lock).
+    proc = subprocess.Popen(
+        cmd, shell=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+        start_new_session=True,
+    )
     try:
-        proc = subprocess.run(cmd, shell=True, capture_output=True, text=True, timeout=timeout)
+        stdout, stderr = proc.communicate(timeout=timeout)
     except subprocess.TimeoutExpired:
+        with contextlib.suppress(ProcessLookupError):
+            os.killpg(proc.pid, signal.SIGKILL)
+        proc.communicate()
         return False, "timeout"
-    text = (proc.stdout or "") + (proc.stderr or "")
+    text = (stdout or "") + (stderr or "")
     if out is not None:
         with out.open("a") as fh:
             fh.write(f"--- {time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())} rc={proc.returncode}\n{text}")
@@ -93,10 +105,25 @@ def main(argv: list[str] | None = None) -> int:
 
     start = time.monotonic()
     deadline = start + args.max_minutes * 60
-    next_ckpt = start + args.checkpoint_every * 60
     ckpt = "none"
     state = "running"
     ckpt_log = args.log.with_name(args.log.name + ".ckpt.log")
+    # The last push's wall time is kept between calls, so --checkpoint-every counts across
+    # calls: with --max-minutes 50 and --checkpoint-every 60 the second call pushes, and with
+    # --max-minutes 9 a call pushes only once an hour has passed since the last push.
+    stamp = args.log.with_name(args.log.name + ".ckpt.stamp")
+    stamp.parent.mkdir(parents=True, exist_ok=True)
+    # A push must end inside the call: it gets the reserve less a minute, at most 10 minutes.
+    reserve = min(300.0, 0.2 * args.max_minutes * 60)
+    push_timeout = max(30.0, min(600.0, reserve - 60.0))
+
+    def due() -> bool:
+        try:
+            last = float(stamp.read_text().strip())
+        except (OSError, ValueError):
+            stamp.write_text(f"{time.time()}\n")  # the first call starts the clock
+            return False
+        return time.time() - last >= args.checkpoint_every * 60
 
     while True:
         if not alive(args.pid):
@@ -104,10 +131,12 @@ def main(argv: list[str] | None = None) -> int:
             state = "finished" if done else "stopped"
             break
         now = time.monotonic()
-        if args.checkpoint_cmd and now >= next_ckpt:
-            ok, _ = run_shell(args.checkpoint_cmd, ckpt_log)
+        # A push needs time to finish inside the call, so none starts in the last fifth of
+        # the call (at most 5 minutes); it falls to the next call instead.
+        if args.checkpoint_cmd and deadline - now > reserve and due():
+            ok, _ = run_shell(args.checkpoint_cmd, ckpt_log, timeout=push_timeout)
             ckpt = "ok" if ok else "failed"
-            next_ckpt = now + args.checkpoint_every * 60
+            stamp.write_text(f"{time.time()}\n")
             if not ok:
                 state = "ckpt-failed"
                 break
@@ -116,7 +145,7 @@ def main(argv: list[str] | None = None) -> int:
         time.sleep(min(args.poll_seconds, max(0.0, deadline - now)))
 
     if state in ("finished", "stopped") and args.checkpoint_cmd:
-        ok, _ = run_shell(args.checkpoint_cmd, ckpt_log)
+        ok, _ = run_shell(args.checkpoint_cmd, ckpt_log, timeout=push_timeout)
         ckpt = "ok" if ok else "failed"
 
     progress = "-"

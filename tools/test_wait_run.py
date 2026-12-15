@@ -7,6 +7,7 @@ import io
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 from pathlib import Path
 
@@ -29,6 +30,34 @@ class WaitRunTest(unittest.TestCase):
 
     def spawn(self, seconds: float) -> subprocess.Popen:
         return subprocess.Popen([sys.executable, "-c", f"import time; time.sleep({seconds})"])
+
+    def test_the_push_interval_counts_across_calls(self) -> None:
+        # --checkpoint-every longer than --max-minutes once never pushed mid-run.
+        marker = self.tmp / "pushed"
+        proc = self.spawn(30)
+        argv = ["--pid", str(proc.pid), "--log", str(self.log), "--max-minutes", "0.01",
+                "--poll-seconds", "0.1", "--checkpoint-every", "0.015",
+                "--checkpoint-cmd", f"touch {marker}"]
+        try:
+            _, first = call(argv)
+            self.assertIn("ckpt=none", first)
+            self.assertFalse(marker.exists())
+            _, second = call(argv)
+        finally:
+            proc.kill()
+            proc.wait()
+        self.assertIn("ckpt=ok", second)
+        self.assertTrue(marker.exists())
+
+    def test_a_timed_out_command_loses_its_children(self) -> None:
+        marker = self.tmp / "late"
+        started = time.monotonic()
+        ok, text = wait_run.run_shell(f"(sleep 3; touch {marker}) & wait", timeout=0.5)
+        self.assertFalse(ok)
+        self.assertEqual(text, "timeout")
+        self.assertLess(time.monotonic() - started, 2.5)
+        time.sleep(3.5)
+        self.assertFalse(marker.exists())
 
     def test_running_returns_at_deadline(self) -> None:
         proc = self.spawn(30)
