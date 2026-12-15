@@ -529,9 +529,9 @@ perturbed dictionary value and a candidate refusal. Declared before the run:
   artifacts stay and the run's own artifacts are discarded. The committed artifacts predate
   later changes to the lasso fallback (review minor 5), so the row thread also diffs the run's
   `replicates.parquet` against the committed one on `estimate`, `std_error`, `ci_lower` and
-  `ci_upper`, on the venv the committed runs used. Equal values are end-to-end evidence. Values
-  that differ while every C1 call matches are a change that predates this row; they are
-  reported to Eric, not attributed to X141.
+  `ci_upper`, on the venv the committed runs used. Equal values are end-to-end evidence. For the
+  cloud run, the tolerance and baseline attribution of "C1 in the cloud, sharded" below
+  replace this leg.
 - Any replicate mismatches: the study is regenerated in this PR from this run's artifacts
   ("<study> regenerated in #N"), and each mismatch is listed with its cause. The regenerated
   document states that the timing columns include the hook. For `adaptive_tmle_selective`,
@@ -546,6 +546,32 @@ perturbed dictionary value and a candidate refusal. Declared before the run:
   arm-dependent case and the controls-only case rest on tests 7 and 9 and
   `tests/unit/test_atmle_streamed.py`; the summary's `solver_paths` counts how
   often the LARS starts and the Newton fallback ran.
+
+**C1 in the cloud, sharded (2026-12-15).** The trial ran on the laptop at `874e935c` and
+matched in full (47,600 of 47,600, `claude/x141-c1-results`); the selective stopped there at
+1,186 of 4,800 (all matching) and the laptop is offline. The code branch has since merged main
+(refusal wording, an outcome-learner refusal, `threads_per_fit` plumbing, and learner and nuisance changes that feed every selection), so both studies rerun
+on the final code. Neither driver shards, so the hook's `shard` command fits the declared primary
+replicates whose replicate number is `i - 1` modulo `k`, with the hook, on `k` cloud runners
+(selective 4, trial 2; `brief-c1-cloud.md`). The C1 rule is unchanged: `summarize` over every
+shard's records must be complete at 4,800 and 47,600, with no failure and every call matching.
+A shard writes no declared artifacts, so the end-to-end check compares the shards' replicate
+rows (`compare`) with main's committed `replicates.parquet` on `estimate`, `std_error`,
+`ci_lower` and `ci_upper`. Each gap is measured in the committed row's standard errors, so a bound
+near zero does not turn rounding into a large gap, and a key is flagged above `1e-10` standard
+errors. The hook covers only the selection and dictionary calls, and main's committed rows
+(X148-F11 at `65a9ed7f`) predate later learner and inference changes on main, so flagged keys are
+attributed by a baseline: `rows/X141/c1/refit_keys.py` refits them without the hook at
+`5535a74b` (the main merged into the branch, without X141) and at the run commit, on one
+machine. If every refitted key agrees between the two within the same `1e-10` standard errors,
+the gaps are main's own drift, not X141's; a key that differs means X141 moved that study, and
+"study moved: none" fails for it (the regeneration route below applies). Above 50 flagged keys,
+the 50 largest are refitted as a sample, and the reading says so. The selective smoke already
+shows the route: `(s6_cv, 0)` is 5e-8 standard errors from main's parquet, and its refit at
+`5535a74b` equals the candidate in every printed digit. There
+is no property cell, and every control is fitted inside `_primary`, so the shards record every
+call a declared run records. The "no `failures.csv`" leg reads each shard's `failures.csv` and
+the summary's `replicates_failed`; `summarize` checks the declared key set and slug, not a count.
 
 Cost: one side of each study, about 110 and 370 CPU hours from the run logs, plus the reference
 selection (seconds per replicate at these sizes). It runs where it finishes soonest per
