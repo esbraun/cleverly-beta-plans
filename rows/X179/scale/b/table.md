@@ -1,0 +1,3 @@
+| cell | status | n | p | learner | wall s | learner s | overhead s | peak GB | peak above data, designs | fits counted | planned |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| X179-R1-history | completed | 100000 | 100 | L1 | 0.0 | 0.0 | 0.0 | 2.89 | - | 0 | None |
