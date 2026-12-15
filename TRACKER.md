@@ -163,7 +163,6 @@ A finished item leaves this table in the PR that registers its result.
 
 | # | row / study | branch @ commit | command | budget | reading | status |
 | ---: | --- | --- | --- | --- | --- | --- |
-| 69 | X148-F11 `adaptive-tmle-selective` declared rerun | tmle `claude/x148-f11` @ 65a9ed7f | `rows/X148/fixes/F11/brief.md` (selective) | about 23 h at 16 jobs | X148 thread | queued |
 | 80 | X141 C1 / `adaptive-tmle-trial` with the equivalence hook | cleverly-tmle `claude/x141-c1-run` @ `f05b5fe5` | [rows/X141/brief-c1.md](rows/X141/brief-c1.md) steps 1-4 | about 7.5 h on 16 cores | X141 thread | ready |
 | 81 | X141 C1 / `adaptive-tmle-selective` with the equivalence hook | cleverly-tmle `claude/x141-c1-run` @ `f05b5fe5` | [rows/X141/brief-c1.md](rows/X141/brief-c1.md) steps 5-6 (after 80) | about 25 h on 16 cores | X141 thread | ready |
 | 82 | X2 R `survey` 4.5 comparator of the replicate variance arithmetic, `replicate-weight-tmle` (S1) and `replicate-weight-ltmle` (S2) | driver not written | X2 plan rev 6.1, S1 and S2 "Comparator" | small (variance arithmetic only) | next free thread | needs driver |
