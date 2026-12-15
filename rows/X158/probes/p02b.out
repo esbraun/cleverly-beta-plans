@@ -1,0 +1,38 @@
+== A. in-sample invariances, dose curve (binary Y, n=1500, lbfgs tol 1e-12)
+row order (in sample)                                      maxdiff=3.47e-07 PASS (tol 1e-06)
+column order                                               maxdiff=0 PASS (tol 1e-10)
+non-default index                                          maxdiff=0 PASS (tol 1e-10)
+covariate order                                            maxdiff=3.88e-07 PASS (tol 1e-06)
+dotted / spaced names                                      maxdiff=0 PASS (tol 1e-10)
+int covariate                                              maxdiff=0 PASS (tol 1e-10)
+bool covariate                                             maxdiff=0 PASS (tol 1e-10)
+int outcome                                                maxdiff=0 PASS (tol 1e-10)
+nullable Int64 outcome                                     maxdiff=0 PASS (tol 1e-10)
+float32 dose (rounding of the dose)                        maxdiff=4.44e-07 PASS (tol 0.0001)
+
+== B. row order under cross-fitting, folds permuted with the rows (n=1500, 5 folds)
+dose curve: rows + folds permuted together (pairs psi, SE) maxdiff=4.68e-07 PASS (tol 1e-06)
+  band critical value (multipliers attach to rows: MC-level) 0.018805675963187607
+dose curve: rows permuted, folds redrawn (fold noise)      max|dpsi|/SE=0.250 mean=0.128 SE ratio [1.0010, 1.0366]
+continuous MSM: rows + folds permuted together             maxdiff=5.63e-07 PASS (tol 1e-06)
+continuous MSM: rows permuted, folds redrawn (fold noise)  max|dpsi|/SE=0.057 mean=0.055 SE ratio [1.0098, 1.0139]
+
+== C. pure-noise and duplicated covariate (continuous Y, correctly specified Q)
+dose curve: + noise covariate N(0,1) (Q and density read it) max|dpsi|/SE=0.043 mean=0.023 SE ratio [0.9322, 1.0065]
+dose curve: + duplicate of W1                              max|dpsi|/SE=0.000 mean=0.000 SE ratio [1.0000, 1.0000]
+dose curve: + duplicate of W1 (exact?)                     maxdiff=0 PASS (tol 1e-06)
+continuous MSM: + noise covariate                          max|dpsi|/SE=0.041 mean=0.035 SE ratio [0.9404, 0.9544]
+continuous MSM: + duplicate of W1                          max|dpsi|/SE=0.000 mean=0.000 SE ratio [1.0000, 1.0000]
+continuous MSM: + duplicate of W1 (exact?)                 maxdiff=0 PASS (tol 1e-06)
+
+== D. outcome shift and scale, linear fluctuation with q_bounds (expect psi' = c + s psi, SE' = |s| SE)
+dose curve: Y -> 10 + 1 Y                                  max|diff|/(|s| SE)=1.37e-16 PASS
+continuous MSM: Y -> 10 + 1 Y (b0 -> c+s b0, b1 -> s b1)   max|diff|/(|s| SE)=3.56e-10 PASS
+dose curve: Y -> 0 + 1000 Y                                max|diff|/(|s| SE)=2.59e-14 PASS
+continuous MSM: Y -> 0 + 1000 Y (b0 -> c+s b0, b1 -> s b1) max|diff|/(|s| SE)=6.76e-13 PASS
+dose curve: Y -> -3 + 0.01 Y                               max|diff|/(|s| SE)=3.94e-15 PASS
+continuous MSM: Y -> -3 + 0.01 Y (b0 -> c+s b0, b1 -> s b1) max|diff|/(|s| SE)=1.06e-08 PASS
+dose curve: Y -> 5 + -2 Y                                  max|diff|/(|s| SE)=1.31e-13 PASS
+continuous MSM: Y -> 5 + -2 Y (b0 -> c+s b0, b1 -> s b1)   max|diff|/(|s| SE)=9.19e-11 PASS
+dose curve, in sample, no q_bounds: Y -> 7 + 3 Y           max|diff|/(|s| SE)=9.15e-15 PASS
+elapsed 36.6

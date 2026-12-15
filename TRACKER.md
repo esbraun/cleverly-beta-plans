@@ -47,6 +47,7 @@ rule holds: no margin, law, budget or cell changes to pass a test.
 | ---: | --- | --- | --- | --- |
 | 1 | X147-F1 | blocker: `treatment_adjustment` naming a column dropped as a duplicate empties the treatment model; biased estimate reads `supported` (`findings/X147-F1.md`) | fix merged with a regression witness | none |
 | 1b | X151-F1, F5, F6 | blockers: short `supported` CIs (`findings/X151-F*`), X151; F2 fixed (#1012) | merged | none |
+| 1c | X158-F7, F8 | blockers: a dose-response curve with `support_floor` below 60, or a `triweight`/`uniform` kernel, reads `supported` though the registered study measured neither ([F7](external-review/library-audit-2026-12-06/findings/X158-F7.md), [F8](external-review/library-audit-2026-12-06/findings/X158-F8.md)). Owner: X158, cleverly-tmle #1167 | both read experimental, witnesses, merged | none |
 | 9e | X159-F5 | major: a projection on `interactions(..., order=2)` of 30 modifiers peaks at 4.47 GB at R0 (about 9 copies of its 466-term basis); 70 modifiers passes 14 GB and is killed ([finding](external-review/library-audit-2026-12-06/findings/X159-F5.md)). Owner: X141 (wide dictionaries) | R0 peak under 3 GB, or under 8 basis copies, at 30 and 70 modifiers, merged | none |
 | 4 | X147-F2 | major: C-TMLE listed for RR, OR and EY crashes at its default `selection_estimand` (`findings/X147-F2.md`) | fix merged (same thread as X147-F1) | none |
 | 5 | X151-F11 | major: `keep_learners` crashes designs, X151; fixed (#1024) | tests, merged | none |
