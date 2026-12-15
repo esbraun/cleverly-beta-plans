@@ -467,6 +467,72 @@ against 3.28). At p = 100 the per-row nuisance vectors, not the design, set the 
 test is wide. The existing mutation anchors in `test_mediation_crossfit.py` stay. The
 existing mediation tests run unchanged. Study moved: none (every learner input is the same bytes).
 
+
+### 12.2 B2b: `n_jobs` copies of fold jobs (9e, 9m): closed as a documented cost
+
+Measured (main `5535a74b`, harness PSS, L0): LTMLE `n_jobs=1` 1.81 designs above the data,
+`n_jobs=4` 11.24 at 100k (5.8 data-scaled designs from the 100k and 300k cells, the rest about
+170 MB per worker); SDR repeated outcome 6.16 and 30.47. `map_parallel` hands the panel to
+workers as read-only memmaps (`/dev/shm` growth 0.13 to 0.43 GB, one copy), and each concurrent
+fold job holds its own working set, the same as a serial fit's. So `n_jobs=k` holds about k
+serial working sets plus the workers, and no library copy is left to remove. Eric (card,
+2026-12-15) accepted this as the documented cost of a user-chosen `n_jobs`, as for X150-F8; the
+guide's `n_jobs` paragraph gains the per-worker cost (in #1161). 9e and 9m close when #1161
+merges.
+
+### 12.3 B3: a memory preflight on point-treatment fits (A4)
+
+**Gap.** A point-treatment fit (`estimators/tmle.py`, `_preflight_fit_configuration`) refuses
+`max_memory_bytes=` outside a continuous-dose MSM, and an oversize fit dies mid-run with no
+statement of its cost. This is the scaling review's "no byte preflight" chokepoint; it is no
+audit finding.
+
+**Calibration** (main `85c8b395`, harness route `point_tmle`, binary treatment, 10 folds, L0,
+records `/tmp/x136c/pt`, to be copied to `rows/X136/A4-calibration/`):
+
+| cell | above data GB | designs (284.8 MB at 100k) |
+| --- | --- | --- |
+| n 30k / 100k / 300k, `n_jobs=1`, L0 | 0.08 / 0.30 / 0.81 | 0.93 / 1.05 / 0.95 |
+| 100k, `n_jobs=4`, L0 (PSS) | 2.21 | 7.74 (of it `/dev/shm` 1.0) |
+| 100k, `n_jobs=1`, L1 CatBoost | 0.54 | 1.90 |
+
+After B1 the library's own working set at `n_jobs=1` is one training gather (about 0.95
+designs); the learner adds its own (CatBoost 0.9 designs here), which the library cannot know.
+
+**Proposal.** Make the point fit's `max_memory_bytes=` a guard rather than a refusal:
+
+1. `point_fit_memory(n_rows, width, n_jobs, fold_rows)` in `estimators/_nuisance.py` predicts
+   the bytes the fit adds above the arrays already held: one training gather of the largest
+   fold (`8 * fold_rows * width`) per concurrent job, plus, with `n_jobs > 1` on a process
+   backend, one shared copy of the design and a per-worker constant (measured, stated as a
+   constant in the module with its source cell). `width` is the encoded `[A | W]` width the
+   fit will build. Learner memory is not counted, and the refusal says so.
+2. Every point fit runs `check_memory_budget` with that prediction before any learner, with the
+   budget `max_memory_bytes` or, when `None`, the memory available now (the same contract as
+   the continuous MSM and the longitudinal guards). The refusal text names the learner
+   exclusion and the factor.
+3. `memory_budget_refusal`'s list of guarded fits adds the point fit; the continuous-MSM guard
+   stays, and a continuous-MSM fit runs both checks (the larger binds).
+4. Scope: the fits that build their designs through `fit_nuisances` (TMLE, its fold and repeat
+   variants, DR-TMLE and C-TMLE where they share it). Each other route keeps its own refusal;
+   the plan review should confirm the list from the method registry, not from this text.
+
+**Tests.** The prediction bounds the traced library peak from above, within a factor of 1.5,
+on small cells (20,000 x 50 at `n_jobs=1`, learners that keep no copy), and is linear in rows
+and width; a budget below the prediction refuses before any learner fits (a counting learner
+sees zero fits); the refusal names learner exclusion; `max_memory_bytes=None` with
+`available_memory()` patched low refuses; the old refusal tests are updated.
+
+**Docs.** "Set a memory limit" in `run-time-and-memory.md` adds the point fit and says what the
+guard counts. Study moved: none (a refusal before fitting moves no result).
+
+**Open questions for the plan review.** (a) An always-on guard (budget = available memory) can
+refuse a fit that would have fitted if the OS swaps or frees cache; the continuous MSM and
+LTMLE already behave so. (b) Whether to count a per-learner allowance (for example one more
+design per concurrent job) so the guard is closer to the true peak, at the cost of refusing
+fits that would have fitted with lean learners. Recommended: no; count only what the library
+holds, and state it.
+
 ## 9. Open questions
 
 1. Answered (Eric 2026-12-06 8:41 PM PT): (a), documented cost of a user-chosen setting. Was: How X150-F8 closes (Eric). Its own cell reads 10.6-10.7 designs on the default process pool
