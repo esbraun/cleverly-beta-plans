@@ -23,7 +23,7 @@ below take the audit's 100k x 100 evidence per chokepoint (plan section 7).
 
 | wave | rows |
 | ---: | --- |
-| 1 | X147 study API and data, X148 results and saved artifacts, X168 discrete survival, X182 catalog and label cross-check |
+| 1 | X147 study API and data, X168 discrete survival, X182 catalog and label cross-check |
 | 2 | X158 dose-response and MSM, X159 EP learner |
 | 3 | X151 sampling designs, X152 estimand extensions, X153 C-TMLE and DR-TMLE, X154 adaptive TMLE, X157 incremental, X160 targeting curves and ranking |
 | 4 | X162 mediation, X164 SDR, X165 learned regimens and blips, X170 continuous-time survival, X173 generated refutations, X179 nuisance validation tools, X183 datasets |
@@ -145,7 +145,6 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 124 | X143 Sensitivity, balance and refutation at wide p (scaling review 2026-12-03) | in progress (thread "Cut sensitivity analysis memory (X143)", claimed 2026-12-07); part 1 merged: X175-F2 and X176-F2 fixed (cleverly-tmle #1048, plans #1442); part 2: X181-F4 balance over time at 100k, bitwise rewrite on branch `claude/x143-part2` over #1046, plan rev 7 `rows/X143/plan-part2.md`, median-of-five gate passed; merged as cleverly-tmle #1068 (85d4d087), X181-F4 fixed | thread "Cut sensitivity analysis memory (X143)" | X181 thread closes fix-table row 11b; X143 next: the remaining chokepoints from `rows/X143/scope.md` |
 | 125 | X144 Opt-in double cross-fitting for point TMLE: each nuisance on its own split, targeting on a third, roles rotated; other routes refuse; scope `rows/X144/scope.md` | queued: Eric approved 2026-12-04 (decision card in thread "Assess paper for nuisance handling") to start after the no-new-rows pause lifts | none | when rows reopen: read McClean et al. (arXiv 2403.15175) and Newey and Robins (arXiv 1801.09138) first-hand via the local research thread, then the plan |
 | 128 | X147 Study API and data ingestion (adversarial audit, wave 1) | waiting on X145 (thread "Audit Study API and data ingestion"); C1-C3, C6, C7 done; F1-F3 fixed (#1007, #1004); minors F4-F12 merged (#1013); F13 merged (#1069, #1147) | X145 fuzzer | read C4/C5 when the X145 fuzzer lands |
-| 129 | X148 Result surfaces, summaries and saved artifacts (adversarial audit, wave 1) | fixing; F1-F11 in `rows/X148/progress.md`; #1015, #1025 merged; F11 reruns `rows/X148/fixes/F11/brief.md` | none | F11 runs, then PR; C5 |
 | 132 | X151 Point sampling designs (wave 3) | #1152 and #1154 merged, v0.2.11 published, row open | X151 | Register the 12 deferred records after release. Separate 0.2.12 work covers F5 validation and D13/T13 support. See `rows/X151/progress.md`. |
 | 134 | X153 Collaborative TMLE and DR-TMLE (adversarial audit, wave 3) | auditing (thread "Audit C-TMLE and DR-TMLE (X153)"); scope `rows/X153/scope.md` | X153 thread | promises.md (C1), then probes |
 | 135 | X154 Adaptive TMLE with external data, and adaptive IPTW (adversarial audit, wave 3) | fixing (thread "Audit adaptive TMLE (X154)"); audit done (`rows/X154/coverage.md`); minors (#1047) and F6 (#1063) merged; F1-F3 with X141 | X141 | close when X141 merges F1-F3 |
@@ -165,7 +164,6 @@ A finished item leaves this table in the PR that registers its result.
 
 | # | row / study | branch @ commit | command | budget | reading | status |
 | ---: | --- | --- | --- | --- | --- | --- |
-| 69 | X148-F11 `adaptive-tmle-selective` declared rerun | tmle `claude/x148-f11` @ 65a9ed7f | `rows/X148/fixes/F11/brief.md` (selective) | about 23 h at 16 jobs | X148 thread | queued |
 | 80 | X141 C1 / `adaptive-tmle-trial` with the equivalence hook | cleverly-tmle `claude/x141-c1-run` @ `f05b5fe5` | [rows/X141/brief-c1.md](rows/X141/brief-c1.md) steps 1-4 | about 7.5 h on 16 cores | X141 thread | ready |
 | 81 | X141 C1 / `adaptive-tmle-selective` with the equivalence hook | cleverly-tmle `claude/x141-c1-run` @ `f05b5fe5` | [rows/X141/brief-c1.md](rows/X141/brief-c1.md) steps 5-6 (after 80) | about 25 h on 16 cores | X141 thread | ready |
 | 82 | X2 R `survey` 4.5 comparator of the replicate variance arithmetic, `replicate-weight-tmle` (S1) and `replicate-weight-ltmle` (S2) | driver not written | X2 plan rev 6.1, S1 and S2 "Comparator" | small (variance arithmetic only) | next free thread | needs driver |
