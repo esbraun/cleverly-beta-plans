@@ -123,6 +123,34 @@ def m20(head):
     return None if mutated is None else mutated.key, None if e.limit_refusal is None else e.limit_refusal.key
 
 
+def theta_edit(head):
+    """R3-m2: a _stacks wrapper that shifts theta (and the probabilities) but keeps the train and
+    penalty objects. The engine must form J_k at the edited fold, as main's does."""
+    out = {}
+    for cross_fit in (False, True):
+        res = S.wiring_fit(cross_fit)
+        for key in ("ate", "att"):
+            with pytest.MonkeyPatch.context() as p:
+                if head:
+                    stream3.install(p)
+                o = ms._stacks
+
+                def f(*a):
+                    folds = o(*a)
+                    if isinstance(folds, ms.MechanismRefusal):
+                        return folds
+                    return [replace(x, stack=replace(
+                        x.stack, theta=x.stack.theta + 0.05,
+                        probabilities=ms._softmax_reference(np.asarray(x.stack.design),
+                                                            x.stack.theta + 0.05)))
+                        for x in folds]
+                p.setattr(ms, "_stacks", f)
+                e = ov.sensitivity_elements(res, key, nu2_estimator="plugin")
+            out[(cross_fit, key)] = (e.nu2_correction,
+                                     None if e.limit_refusal is None else e.limit_refusal.key)
+    return out
+
+
 names = sys.argv[1:] or list(MUTATIONS)
 print(f"{'mutation':8s} {'floor':>9s} {'main min':>10s} {'head min':>10s}   {'tol':>7s} {'main max':>10s} {'head max':>10s}")
 for name in names:
@@ -133,3 +161,9 @@ for name in names:
     for i in range(len(tl)):
         print(f"{name:8s} {'':9s} {'':10s} {'':10s}   {tl[i]:7.0e} {pm[i]:10.2e} {ph[i]:10.2e}", flush=True)
 print("M20 key under the mutation (main, head) / unmutated:", m20(False), m20(True))
+tm, th = theta_edit(False), theta_edit(True)
+for c in tm:
+    (a, ka), (b, kb) = tm[c], th[c]
+    rel = abs(a - b) / abs(a) if a is not None and b is not None else None
+    print(f"theta-edit {'5 folds' if c[0] else 'in sample'} {c[1]}: main {a!r} ({ka}), "
+          f"head {b!r} ({kb}), relative {rel if rel is None else f'{rel:.1e}'}", flush=True)

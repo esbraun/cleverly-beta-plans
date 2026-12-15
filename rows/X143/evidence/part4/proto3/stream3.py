@@ -126,8 +126,8 @@ class CholeskyInverse:
 class StreamFold(ms._FoldStack):
     information: Any = None
     factor: Any = None
+    checked_stack: Any = None  # the LogisticStack J_k was formed at
     checked_train: Any = None
-    checked_penalty: Any = None
 
 
 # ---------------------------------------------------------------- _stacks
@@ -252,8 +252,8 @@ def _stacks(fits, nuisance, data):
         else:
             null = np.zeros((r, 0))
         out.append(StreamFold(stack=stack, train=train, test=test, inverse=inverse, null=null,
-                              information=information_k, factor=factor, checked_train=train,
-                              checked_penalty=penalty))
+                              information=information_k, factor=factor, checked_stack=stack,
+                              checked_train=train))
     return out
 
 
@@ -329,8 +329,10 @@ def _engine(result, parameter, arms, folds, *, known=None):
     )
     shared = []
     for f in folds:
-        reusable = (isinstance(f, StreamFold) and f.train is f.checked_train
-                    and f.stack.penalty is f.checked_penalty)
+        # Reuse only the fold _stacks built: the same LogisticStack (theta, probabilities,
+        # design, penalty) and the same train.  Any replace() forms J_k again.
+        reusable = (isinstance(f, StreamFold) and f.stack is f.checked_stack
+                    and f.train is f.checked_train)
         if reusable:
             shared.append((f.information, f.factor))
         else:  # a fold edited after _stacks: J again, through the same seam

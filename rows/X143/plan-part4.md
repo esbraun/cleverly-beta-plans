@@ -1,4 +1,4 @@
-# X143 part 4 plan: the plug-in nu^2 second-order stack, streamed in closed-form blocks (rev 3)
+# X143 part 4 plan: the plug-in nu^2 second-order stack, streamed in closed-form blocks (rev 3.1)
 
 **Rev 3** answers plan review 2 (`plan-part4-review-2.md`, REVISE: 3 major, 3 minor, 1 nit). Its
 remediation table is appended to that file, one row per finding. What changed:
@@ -22,9 +22,20 @@ remediation table is appended to that file, one row per finding. What changed:
   main's text. That fit is gate cell C7.
 * **Contract domain κ <= 1e4 (R2-M3; section 3).** Review 2 measured 1.3e-10 at κ = 9.1e4. The
   rounding contract now holds at κ <= 1e4, where the worst reading is 5.9e-12. Above 1e4 the
-  deviation is main's rounding error, c x eps x κ with c measured at most 9.8. The replay
+  deviation is main's rounding error, c x eps x κ with c measured at most 9.8 (over κ >= 1e4). The replay
   witness and the method-evidence page use the same edge.
 * **D3 re-argued and D4 extended (R2-m3, R2-m1; section 8).**
+
+**Rev 3.1** applies plan review 3 (`plan-part4-review-3.md`, APPROVE: 2 minor, 2 nit) as a text
+edit, with one prototype change. Its remediation table is appended to that file.
+
+* R3-m1: section 2.5 now uses the κ <= 1e4 domain, prints `scaled3.out`'s table, and states the
+  per-fold routing of `psi_nu2` above 1e8.
+* R3-m2: the engine reuses a fold's J_k only when the fold's `LogisticStack` and `train` are the
+  objects `_stacks` built (2.8). `floors3.py` gains a theta-editing control
+  (`floors31.out`). The suite still passes 504 of 504 (`suite31.out`).
+* R3-n1: the c = 9.8 maximum is stated over κ >= 1e4 (section 3).
+* R3-n2: D1 names the trade-off between 1e8 and 1e10.
 
 Rev 2 answered plan review 1. That review's remediation table is in `plan-part4-review-1.md`.
 
@@ -109,6 +120,7 @@ checkout and replaces `plugin_mechanism_term`):
   * `scaled3.py`: the κ ladder of R2-M3;
   * `sing3.py`: the `test_singular` fit.
 
+  Rev 3.1 adds `suite31.out`, `floors31.out` and `floors31_oldkey.out` (R3-m2).
   The rev 3 readings are in `suite3.out`, `floors3.out`, `compare3.out`, `scaled3.out`,
   `callq3.out` and `memq3.out`.
 
@@ -389,35 +401,45 @@ runs, on both commits**. That includes all of the 1.7e-2 to 0.19 deviations and 
 "raw covariate in the 1e6-1e7 range" example: effect 2 is unreachable in production. Effect 1 is
 reachable.
 
-`proto2/scaled2.py` repeats the review's probe on the production path: the wiring fit with W1
-scaled by s, C = inf, `newton-cholesky` with tol 1e-12, in sample and 5 folds, ATE and ATT. It
-also prints each fit's largest fold condition. Results are in `agq.out`:
+`proto3/scaled3.py` repeats the review's probe on the rev 3 production path: the wiring fit
+with W1 scaled by s, C = inf, `newton-cholesky` with tol 1e-12, in sample and 5 folds, ATE and
+ATT. It also prints each fit's largest fold condition. Results are in `scaled3.out` (rev 2's
+`scaled2.py` table in `agq.out` is superseded: it predates the routing above 1e8):
 
-| s | 1 | 1e2 | 1e3 | 3e3 | 1e4 | 3e4 | 6e4 | 1e5 |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| κ, in sample | 1.3 | 1.0e4 | 1.0e6 | 9.1e6 | 1.0e8 | 9.1e8 | 3.7e9 | 1.0e10: both `singular` |
-| κ, 5 folds | 1.3 | 1.1e4 | 1.1e6 | 9.5e6 | 1.1e8 | 9.5e8 | 3.8e9 | 1.1e10: both `singular` |
-| main against the head, correction, in sample ATE | 9.7e-15 | 1.3e-12 | 2.8e-10 | 2.3e-9 | 5.2e-9 | 6.7e-8 | 9.5e-7 | |
-| the same, in sample ATT | 9.4e-15 | 5.9e-12 | 6.1e-10 | 7.6e-9 | 8.4e-8 | 2.0e-7 | 9.5e-7 | |
-| the same, 5 folds ATE | 4.9e-16 | 3.7e-13 | 6.7e-12 | 4.0e-10 | 8.3e-9 | 3.5e-8 | 6.2e-8 | |
-| the same, 5 folds ATT | 3.6e-15 | 1.4e-13 | 1.2e-11 | 8.4e-11 | 6.0e-9 | 3.7e-9 | 1.7e-7 | |
-| main against the head, `psi_nu2`, worst of the four | 9.7e-15 | 1.8e-12 | 2.8e-10 | 3.7e-9 | 3.5e-8 | 1.0e-7 | 7.4e-7 | |
-| the head against its own s = 1 value, worst of the four | 0 | 5.5e-14 | 1.3e-13 | 1.4e-13 | 1.4e-13 | 1.4e-13 | 1.4e-13 | |
+| s | 1 | 1e2 | 1e3 | 1e4 | 3e4 | 6e4 | 1e5 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| κ, in sample | 1.3 | 1.0e4 | 1.0e6 | 1.0e8 | 9.1e8 | 3.6e9 | 1.0e10: both `singular` |
+| κ, 5 folds (largest fold) | 1.3 | 1.1e4 | 1.1e6 | 1.1e8 | 9.5e8 | 3.8e9 | 1.1e10: both `singular` |
+| main against the head, correction, in sample ATE | 9.7e-15 | 1.3e-12 | 2.8e-10 | 5.2e-9 | 6.7e-8 | 9.5e-7 | |
+| the same, in sample ATT | 9.4e-15 | 5.9e-12 | 6.1e-10 | 8.4e-8 | 2.0e-7 | 9.5e-7 | |
+| the same, 5 folds ATE | 4.9e-16 | 3.7e-13 | 6.7e-12 | 8.3e-9 | 3.5e-8 | 6.2e-8 | |
+| the same, 5 folds ATT | 3.6e-15 | 1.4e-13 | 1.2e-11 | 6.0e-9 | 3.7e-9 | 1.7e-7 | |
+| main against the head, `psi_nu2`, in sample, worst of two | 8.2e-15 | 1.8e-12 | 2.8e-10 | 3.5e-15 | 3.5e-15 | 1.2e-15 | |
+| the same, 5 folds, worst of two | 1.5e-15 | 7.0e-13 | 1.0e-10 | 5.2e-9 | 2.0e-15 | 2.5e-15 | |
+| the head against its own s = 1 value, worst of the four | 0 | 5.5e-14 | 1.3e-13 | 1.4e-13 | 1.4e-13 | 1.4e-13 | |
 
 Values are relative deviations: of the correction, and of `psi_nu2` to its largest entry. The
-5-fold ATE correction reads 0.0858269119692999 on the head at every s from 1 to 6e4. Main's
-reads 0.0858269089 at s = 3e4 and 0.0858269173 at s = 6e4.
+5-fold ATE correction reads 0.0858269119692999 on the head at every s from 3e4 to 6e4, and
+within 1.4e-13 of it from s = 1. Main's reads 0.0858269089 at s = 3e4 and 0.0858269173 at
+s = 6e4.
 
-The head's correction is invariant to s within 1.4e-13 wherever both commits pass
-`_stacks`. The head is the accurate side, because Cholesky factors and triangular solves are
-covariant under a diagonal rescaling (2.9). Main's correction moves with the fold condition, up
-to 9.5e-7 at s = 6e4. The shipped term `psi_nu2` moves with it, since main forms the term
-from an `eigh` pseudo-inverse (2.8). So:
+The head's correction is invariant to s within 1.4e-13 wherever both commits pass `_stacks`.
+For the correction the head is the accurate side, because Cholesky factors and triangular
+solves are covariant under a diagonal rescaling (2.9). Main's correction moves with the fold
+condition, up to 9.5e-7 at s = 6e4.
 
-* **inside the contract's domain**, largest fold condition at most 1e5 (section 3), the head and
-  main agree at rounding level;
-* **between 1e5 and 1e10**, they differ by main's own rounding error, measured at most
-  9.5e-7 and bounded by about eps x `CONDITION_LIMIT` ~ 2e-6;
+`psi_nu2` is routed per fold (2.8). A fold with κ <= 1e8 forms the term from its Cholesky
+factor, so up to 1e8 the term differs from main's by main's rounding error, as the correction
+does. A fold above 1e8 forms the term from main's own `_pseudo_inverse`, so when every fold is
+above 1e8 `psi_nu2` equals main's within 4e-15 (in sample from s = 1e4, 5 folds from s = 3e4).
+The 5-fold fit at s = 1e4 is mixed: its largest fold is at 1.05e8, the others are below the
+route, and the term reads 5.2e-9, main's error on those folds. So:
+
+* **inside the contract's domain**, largest fold condition at most 1e4 (section 3), the head and
+  main agree at rounding level (at most 5.9e-12 at κ = 1.01e4);
+* **between 1e4 and 1e10**, the correction differs by main's own rounding error, c x eps x κ,
+  measured at most 9.5e-7 and about 2e-5 at the limit with c = 10. `psi_nu2` does the same on
+  folds up to 1e8 and equals main's on folds above it;
 * **above 1e10**, both refuse.
 
 Rev 1's 19% figures remain an engine-level fact (`proto/cutoff.py`) and an engine test, not a
@@ -471,7 +493,7 @@ those boundaries (2.12):
    * the rank, the condition, the score check, `singular` and `mismatch` come next.
 
    It returns main's `_FoldStack` list. Each fold also records the information, the factor, and
-   the `train` and `penalty` objects that J_k was formed with.
+   the `LogisticStack` and `train` objects that J_k was formed with.
 2. **The term** (`plugin_mechanism_term`): one pass over each fold's test rows gives the
    gradient, as an axis-0 sum carried across blocks. That is bit for bit main's order
    (`term_bits.py`). Then `direction = fold.inverse @ gradient`. The training-row part rides on
@@ -500,8 +522,10 @@ Details:
     (`sing3.py`, gate cell C7). In `scaled3.out`, every s >= 1e4 (κ >= 1e8) takes main's route,
     and there `psi_nu2` equals main's within 4e-15.
 * **Shared J (D3).** The engine takes J_k and its factor from the fold only when the fold is
-  the one `_stacks` built: the same `train` object and the same `penalty` object. A fold edited
-  after `_stacks` returns (M3, M10) gets its J_k again from `fold.stack.information`, as main's
+  the one `_stacks` built: the same `LogisticStack` object and the same `train` object (R3-m2).
+  The stack carries theta, the probabilities, the design and the penalty, so any `replace` of
+  it, or of `train`, counts as an edit. A fold edited after `_stacks` returns (M3, M10, or a
+  wrapper that shifts theta) gets its J_k again from `fold.stack.information`, as main's
   engine forms its own A from the folds it receives.
 * **Rows read in order.** `information` reads the training rows as contiguous slices of the
   design plus a mask when the indices increase, and gathers them only otherwise. A first rev 3
@@ -760,7 +784,7 @@ them (`stream3.install`).
 | seam (main's name and signature) | what the head routes through it | mutations and tests that patch it |
 | --- | --- | --- |
 | `LogisticStack.information(self, rows, weights)` | J_k for `_stacks` (the score check and the inverse) and, shared, for the engine. It is streamed in row blocks and is the only code that forms J_k | M2, M7, M9; W6 calls it directly |
-| `_stacks(fits, nuisance, data)`, returning `_FoldStack`s | the term and `_engine` read the returned folds. An edited fold makes the engine form J_k again through `information` | M3 (`train=test`), M10 (zero penalty) |
+| `_stacks(fits, nuisance, data)`, returning `_FoldStack`s | the term and `_engine` read the returned folds. An edited fold (another `LogisticStack` or `train` object) makes the engine form J_k again through `information` | M3 (`train=test`), M10 (zero penalty), the theta-edit control (R3-m2) |
 | `_engine(result, parameter, arms, folds, *, known=None)`, returning a `PluginStack` | the term and `truncation_refusal` get the engine from it | `elements_and_engine`'s spy (the curve and point tests) |
 | `PluginStack.bias(self)`, returning `SecondOrderBias(point, curve, root)` | `_corrected` takes `engine.bias().point`. The engine class stays `PluginStack`, rewritten in place | `test_a_correction_beyond_the_moment_is_nonpositive` |
 | `truncation_refusal(clipped, columns, bounds, engine)` | called by `plugin_mechanism_term` through the module; the SE comes from the engine's test-row forms | M20 |
@@ -785,6 +809,14 @@ set, against its tolerance.
 | M9 information without the penalty | `LogisticStack.information` | W1r 4.8e-3: 0.004843, 0.004843; ridge W5 0.039: 0.03973, 0.03973 | W1 1e-9: 1.1e-13, 8.9e-14 |
 | M10 penalty dropped from the folds | `_stacks` fold list | ridge W5 3.6e-3: 0.003676, 0.003676 | binary 1e-6: 6.1e-10, 6.1e-10 |
 | M20 clipping ignored | `truncation_refusal` | the cell fit with bounds (0.3, 0.7): `truncation_active` unmutated on both; no refusal under the mutation on both, as the test asserts | |
+
+**Theta-edit control (R3-m2; `floors31.out`).** A `_stacks` wrapper shifts every fold's theta by
+0.05 and recomputes its probabilities, keeping the `train` and `penalty` objects. This is
+review 3's `stale.py`. On the wiring fit, in sample and 5 folds, ATE and ATT, the head equals
+main within 1.2e-14 relative. Under rev 3's narrower key (train and penalty only;
+`floors31_oldkey.out`) the head reads a stale J_k and misses main by 3.2e-2 to 7.4e-2, so the
+control has teeth. The PR adds it to the limits suite's mutation tests with a 1e-9 tolerance.
+Rev 3.1's floors are otherwise identical to `floors3.out`.
 
 M5 (both tests), M11 and M12 run in the suite as written and pass on the head. `floors3.py` does
 not re-measure them, because their seams (`_penalty_matrix`, `_reference_form` with
@@ -838,7 +870,7 @@ for `CONDITION_LIMIT`.
      | c = deviation / (eps κ), worst | 2.6 | 5.4 | 6.5 | 9.8 | 2.7 |
 
      At κ = 9.1e4 the 1e-10 line fails, as review 2 found. At κ <= 1e4 the worst reading is
-     5.9e-12, a margin of 17. With the worst c measured anywhere on the ladder, 9.8, the bound
+     5.9e-12, a margin of 17. With the worst c measured over κ >= 1e4, 9.8, the bound
      at κ = 1e4 is 2.2e-11. c depends on the design, and this is a two-covariate fit. So the
      edge is a measured one, not a proof, and the replay witness asserts it on the study's own
      fits.
@@ -853,11 +885,15 @@ for `CONDITION_LIMIT`.
      closed by construction.
    * The tests compare to tolerances, never bits.
 2. **1e4 < κ <= 1e10: main's rounding error.** The correction differs by main's own error,
-   c x eps x κ: c measured at most 9.8, and the reading at most 9.5e-7 at κ = 3.7e9. With
-   c = 10, the bound at the limit is about 2e-5. The head is the accurate side.
+   c x eps x κ: c measured at most 9.8 over κ >= 1e4, and the reading at most 9.5e-7 at
+   κ = 3.7e9. (At s = 1, κ is about 1.3 and `scaled3.out` prints c = 12.4 and 34.2; there c is
+   rounding noise divided by eps, not a measure of the trend.) With c = 10, the bound at the
+   limit is about 2e-5. For the correction the head is the accurate side.
    * `psi_nu2` behaves the same up to κ = 1e8.
    * Above 1e8 the head forms the term from main's own pseudo-inverse (2.8). So `psi_nu2`
-     equals main's within 4e-15 there (`scaled3.out`), and only the correction moves.
+     equals main's within 4e-15 when every fold is above 1e8 (`scaled3.out`), and only the
+     correction moves. The routing is per fold: a fit with folds on both sides reads main's
+     rounding error on the folds below 1e8 (5.2e-9 on the 5-fold fit at s = 1e4, 2.5).
    * **Witness:** the production-path invariance test of section 4. This is decision D1,
      restated at its reachable size.
 3. **κ > 1e10:** both commits refuse `singular`. No value is reported.
@@ -930,7 +966,8 @@ rewritten, and no `provenance-revisions.md` row is needed.
   re-measured and must stay above `LIMIT_RTOL`.
 - **Path seams (R2-M1).** The seams of 2.12 keep their names and signatures, so M2, M3, M7, M9,
   M10, M20 and the `PluginStack.bias` patch run unchanged. No mutation test is edited. Their
-  floors are re-measured (`floors3.out`) and asserted unchanged.
+  floors are re-measured (`floors3.out`, `floors31.out`) and asserted unchanged. One control is
+  added: the theta-edit wrapper of 2.12 (R3-m2), with the head equal to main within 1e-9.
 - **Mutation controls** (`mutations2.out`). The table gives the largest relative deviation of the
   point from main's engine per group; "null" is both null families.
 
@@ -1146,8 +1183,13 @@ frozen `plugin_mechanism_term` and `_stacks`, one thread, 50 replicates per scen
   * Inside κ <= 1e4 the change is rounding only.
   * Between 1e4 and the existing 1e10 refusal limit, the correction changes by main's own
     rounding error, c x eps x κ. `psi_nu2` does the same up to 1e8 and equals main's above it
-    (2.8). Measured: at most 9.5e-7 on the production path, with c <= 9.8. The bound is about
-    2e-5 at the limit.
+    (2.8). Measured: at most 9.5e-7 on the production path, with c <= 9.8 over κ >= 1e4. The
+    bound is about 2e-5 at the limit.
+  * **The trade-off between 1e8 and 1e10 (R3-n2).** On a fold above 1e8 the term `psi_nu2`
+    deliberately carries main's `eigh` error, because it is formed from main's own
+    `_pseudo_inverse`. That keeps the term's decisions (`score_not_zero`, `singular`, the
+    rank) main's. The correction stays exact there. So in that band the term follows main, and
+    only the correction is the accurate side.
   * Above 1e10 both commits refuse.
   * Rev 1's "up to 19%" happens only on stacks that production refuses.
 
@@ -1162,8 +1204,9 @@ frozen `plugin_mechanism_term` and `_stacks`, one thread, 50 replicates per scen
     (2.12). W6, which tests that method against finite differences, therefore tests the J_k
     that production uses. M2, M7 and M9 reach both the term and the engine. Their witnesses
     fail with main's floors (`floors3.out`).
-  * The engine reuses J_k only for the unedited fold that `_stacks` built. An edited fold (M3,
-    M10) gets J_k again through the same method.
+  * The engine reuses J_k only for the unedited fold that `_stacks` built: the same
+    `LogisticStack` and `train` objects (R3-m2). An edited fold (M3, M10, the theta-edit
+    control) gets J_k again through the same method.
   * What sharing gives up is an independent second computation of J_k inside the engine. The
     frozen oracle supplies that: W10b compares the engine with the oracle, which forms A by
     `jvp`.
