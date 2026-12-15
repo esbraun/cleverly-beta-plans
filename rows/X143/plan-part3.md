@@ -142,7 +142,7 @@ setting, so "study moved: none", citing the oracle.
 | C3 continuous `marginal_bounds` quantile LP | X176-F2 | fixed, part 1 (#1048) |
 | C10 balance over time | X181-F4 | fixed, part 2 (#1068) |
 | point `covariate_balance` | X181, X177 | this part |
-| C2 `omitted_confounding(nu2_estimator="plugin")` | X175 at p = 100 (P = 356): 2.6-3.1 s, 3-3.4 copies | measured at p = 300 here (`evidence/part3/plugin300.out`) before the row closes; fixed in this row if over a threshold |
+| C2 `omitted_confounding(nu2_estimator="plugin")` | X175 at p = 100 (P = 356): 2.6-3.1 s, 3-3.4 copies, 1.64 GB. Measured here on main at 100k x 300 (`evidence/part3/plugin300.out`, LogisticRegression treatment model as X175): 7.0-8.7 s, **+3.1 GB, 3.6 copies**. Linear in n, the p = 100 cell reads about 16 GB at 1M, over the audit's 8 GB line | **part 4 of this row**: its own plan (stream the plug-in stack in row blocks), with its own bitwise or contract decision |
 | refute noise and subset draws | X172: one extra copy per noise draw, all cells pass | no change |
 | C9 plasmode | X173: 2.37 designs at R0, 5.7 GB at 1M, passes | no change |
 | C11 pre-treatment negative-control checks | not measured by any audit | a 100k x 300 cell before the row closes |
@@ -150,5 +150,5 @@ setting, so "study moved: none", citing the oracle.
 | C14 `plotting.balance` height | X181: readability only, `page=` caps it | no change (display) |
 | `tipping_gamma` | X176-F4 | X176's (fixed there) |
 
-The row closes when this part merges and the C2, C11 and C12 cells read under the audit's
-thresholds (or their fixes merge in this row).
+The row closes when this part and part 4 (C2) merge and the C11 and C12 cells read under the
+audit's thresholds (or their fixes merge in this row).
