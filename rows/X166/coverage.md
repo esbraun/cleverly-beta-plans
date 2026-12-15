@@ -5,7 +5,7 @@ fit helpers; the scale scripts in `probes/scale/` run from the audit folder, whe
 `harness`). Verdicts: pass, a finding id, or n/a with the reason. "exact" and "asymptotic" as in
 plan section 2; asymptotic checks judge |z| <= 3 Monte Carlo SE.
 
-Findings: X166-F1 (major, scale), X166-F2 to F7 (minor). Owned from X146: X146-F9 (major, fixed by
+Findings: X166-F1 (major, g-formula memory), X166-F8 (major, the longitudinal memory guard with a `GLM` density learner), X166-F2 to F7 (minor). The F1 and F8 measurements were repeated on main `5535a74b`: since the pin only #1084 has touched `gformula.py`. Owned from X146: X146-F9 (major, fixed by
 cleverly-tmle #1084). Known and not refiled: X146-F8 (X146 fixes it).
 
 ## C1 Promise inventory
@@ -82,11 +82,29 @@ pass: [promises.md](promises.md), P1 to P29, each with its check. Tutorial `mode
 | P26 simulated common-cause surface | pass by the library's tests (`test_simulated_confounding_longitudinal.py` runs it on all three) | |
 | P27 `planned_fits` against counted fits | pass for gcomp and ipw (equal); g-formula: the counting GLM cannot see its template-built GLMs, so the count was checked by reading `plan_models` | p07 |
 | P28 the memory guard does not cover these estimators | pass as documented; this leaves X166-F1's peak unguarded | p03 |
+| longitudinal MTP memory guard (owned): prediction against the traced peak, density route, in range | pass with `LogisticRegression` (1.33 at 20,000 x 10, the documented floor); X166-F8 with `GLM()` (0.30 at 20,000 x 10, 0.32 at 5,000 x 10) | p14 on main `5535a74b` |
 | P29 fixed and rule-set dose rows | pass (unit tests `TestFixedDose`, `TestRuleSetDose`) | |
 
 ## C7 Scale (plan section 4)
 
-SCALE_PLACEHOLDER
+Harness longitudinal law (5 nodes, 10 Gaussian covariates per node), route
+`probes/scale/baseline_route.py`, every read model a `GLM` (the methods' defaults), one cold fit,
+4-core cloud session. Records in `/tmp/audit-X166` on the session (not committed: the tables
+below copy them, and [audit-evidence-X166.md](../X137/audit-evidence-X166.md) holds the specs).
+
+| cell | wall s | peak RSS GB | peak above data, designs | verdict |
+| --- | ---: | ---: | ---: | --- |
+| gcomp 20k x 20 | 13 | 0.46 | 9.5 | pass |
+| ipw 20k x 20 | 14 | 0.81 | 27.9 | pass at this size; R0 below |
+| g-formula 5k x 20 / 20k x 20 / 40k x 20 | 56 / 254 / 515 | 0.91 / 2.35 / 3.11 | 100 / 101 / 68 | time linear in n |
+| g-formula 5k x 50 / 5k x 100 / 20k x 100 | 122 / 212 / 1,043 | 1.49 / 2.33 / 4.00 | 132 / 125 / 55 | X166-F1 |
+| g-formula R0 (100k x 100), extrapolated | about 5,200 (slow class) | about 13 | | X166-F1 (memory); the time is the method's own GLM fits and simulation, a note to X137 |
+| gcomp, ipw R0 | R0_GC / R0_IPW | | | R0_VERDICT |
+
+R1 (CatBoost) reaches only gcomp's outcome and pseudo-outcome and ipw's treatment and censoring
+models, and the g-formula's outcome model; its learner time is the cell's, and the overhead is the
+L0 row's. The g-formula's Gaussian covariate models must be `GLM`, so R1 does not change F1.
+The harness counts no `GLM` fit (fits 0), so `planned_fits` was checked against a counting learner in p07 instead.
 
 ## Global state
 

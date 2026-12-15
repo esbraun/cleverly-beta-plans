@@ -25,6 +25,7 @@ from cleverly.longitudinal import LTMLE  # noqa: E402
 guard = importlib.import_module("cleverly.longitudinal._memory_guard")
 n, k = int(sys.argv[1]), int(sys.argv[2])
 folds = int(sys.argv[3]) if len(sys.argv) > 3 else 1
+treat = sys.argv[4] if len(sys.argv) > 4 else "logistic"
 frame = common.sample_continuous(n, 0)
 rng = np.random.default_rng(1)
 noise = pd.DataFrame(rng.normal(size=(n, k)), columns=[f"X{j}" for j in range(k)])
@@ -42,7 +43,7 @@ def spy(*args, **kwargs):
 guard.check_fit = spy
 estimator = LTMLE(
     common.continuous_regimens(), reference="natural",
-    outcome_learner=GLM(), pseudo_learner=LinearRegression(), treatment_learner=LogisticRegression(max_iter=200),
+    outcome_learner=GLM(), pseudo_learner=LinearRegression(), treatment_learner=GLM() if treat == "glm" else LogisticRegression(max_iter=200),
     n_folds=folds, ratio="density", random_state=0, simultaneous=False,
 )
 tracemalloc.start()
@@ -51,9 +52,10 @@ estimator.fit(frame, outcome="Y", treatment=["A1", "A2"], baseline=["W", *noise.
               time_varying=[[], ["L2"]], continuous_treatment=["A1", "A2"])
 _, peak = tracemalloc.get_traced_memory()
 p = captured[0] if captured else None
-print(f"n={n} k={k} folds={folds} wall={time.time() - t:.0f}s")
+print(f"n={n} k={k} folds={folds} treatment={treat} wall={time.time() - t:.0f}s")
 if p is not None:
     c = p.counts
     print(f"counts: n={c.n} p={getattr(c, 'p', '?')} bins={getattr(c, 'bins', '?')} plans={getattr(c, 'plans', '?')}")
+    print("outside calibrated range:", guard.outside_range(c), "| family:", c.family)
     print(f"predicted={p.predicted / 1e9:.2f} GB (draw {p.draw / 1e9:.2f}, learner {p.learner / 1e9:.2f})")
 print(f"traced peak={peak / 1e9:.2f} GB; ratio predicted/peak={(p.predicted / peak) if p else float('nan'):.2f}")
