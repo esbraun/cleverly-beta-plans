@@ -20,7 +20,7 @@ by fresh Opus subagents.
   [X168-F6](../../external-review/library-audit-2026-12-06/findings/X168-F6.md),
   [audit-evidence-X168.md](audit-evidence-X168.md) (on 7fec4e78), and X163's evidence
   (plans branch `claude/project-thread-tv7w2e`, `rows/X137/audit-evidence-X163.md`).
-- Baseline on b8768726, X145 harness, X168's route `rows/X168/probes/survival_route.py`,
+- Baseline on b8768726, X145 harness, X168's route `external-review/library-audit-2026-12-06/evidence/X168/probes/survival_route.py`,
   `discrete_survival` family, 20 intervals, 100k x 100 (design 80.8 MB), L0, cross-fitted,
   one worker, warm medians of 3 (cells ran beside a profiling process, so times are LOADED and
   read only as a guide; memory is not affected). Memory is the largest of the 3 warm fits, the
@@ -100,7 +100,7 @@ tolerance changes. Nothing is refused that was accepted.
   would save nothing at the peak. The cumulative products are already shared inside a fit
   (`sequential.py:470-497`).
 - **E. Memory guard.** X168's F6 fix (cleverly-tmle branch `claude/project-thread-xf4rn5`
-  at 4b03d2a7, in review; plans `rows/X168/fixes/F6/plan.md`) adds the pooled term:
+  at 4b03d2a7, in review; X168's F6 plan, removed when X168 closed and kept in git history) adds the pooled term:
   `pooled_phases()` in `_memory_guard.py` returns one (stacks, nodes) pair per phase,
   `pooled_bytes()` prices it from `POOLED = {c0, stack, rows}` (generated from
   `tests/diagnostics/x106_j2d_memory/pooled/constants.json`; fitted c_stack 1.068, c_rows 7.79

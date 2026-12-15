@@ -2,7 +2,7 @@
 
 One threads cell from X168's CatBoost runner (cleverly-tmle `7fec4e78`, 4 cloud cores, 16 GB):
 `TimeToEvent`, 20 intervals, n 100,000, p 100, iterated mean, cross-fitted with 10 folds,
-1,200 fits. Tables: [`rows/X168/scale/R1-results.md`](../X168/scale/R1-results.md).
+1,200 fits. Tables: [`external-review/library-audit-2026-12-06/evidence/X168/scale/R1-results.md`](../../external-review/library-audit-2026-12-06/evidence/X168/scale/R1-results.md).
 
 | configuration | cold wall s | learner s | peak RSS GB |
 | --- | --- | --- | --- |

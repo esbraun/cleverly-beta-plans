@@ -465,6 +465,15 @@ Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, que
 | order | row | status | owner | next step |
 | ---: | --- | --- | --- | --- |
 | 129 | X148 Result surfaces, summaries and saved artifacts (adversarial audit, wave 1) | fixing; F1-F11 in `rows/X148/progress.md`; #1015, #1025 merged; F11 reruns `rows/X148/fixes/F11/brief.md` | none | F11 runs, then PR; C5 |
+### X168 (closed 2026-12-15)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 149 | X168 Discrete-time survival and competing risks (adversarial audit, wave 1) | all findings fixed: F1 + F3 (cleverly-tmle #1146, merged 2026-12-11), F2 (#1116), F4 (#1104), F5 (X137 #1130), F6 (#1021), F7 (#1085); handoff `rows/X168/progress.md` | none | close the row once X136, X137 and X138 stop naming its scale and probe files (close-row refuses while they do) |
+
+- 2026-12-10 05:2x: X168-F7 merged (cleverly-tmle #1085); fix-table 9g removed.
+- 2026-12-10 06:4x: X168-F4 merged (cleverly-tmle #1104); fix-table 3b removed.
+- 2026-12-11 21:2x: X168-F1/F3 merged (cleverly-tmle #1146); all X168 findings fixed.
 
 ### RELEASE-0.2.11 (closed 2026-12-14)
 
