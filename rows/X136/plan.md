@@ -429,29 +429,42 @@ fits (`fit_fold`, `_mediation_nuisance.py:218-312`) build a new `[A | blocks]` d
 per role in the same way, and keep `mw` bound for the whole fold. Every one of these designs
 differs from the others of its block set only in the treatment-indicator columns.
 
-**Change (exact).** An `_ArmDesign` in `_mediation_nuisance.py` holds one C-ordered buffer
-`[treatment block | *blocks]`, allocated once with `np.result_type` of the parts, the blocks
-copied in once. `at(codes)` writes `data.treatment_block(codes)` into the leading columns and
+**Change (exact).** An `_ArmDesign` in `_mediation_nuisance.py` holds one buffer
+`[treatment block | *blocks]`, built once by `arm_design` itself so its dtype and memory order
+(Fortran, since B1's covariates are F-ordered) are main's; a C-ordered buffer with the same values
+moved the fits' last bits (review 6, finding 1). With a confounder, `at(codes, lead=level)` also
+writes the z-level column. `at(codes)` writes `data.treatment_block(codes)` into the leading columns and
 returns the buffer, so its bytes equal `arm_design(data, codes, *blocks)` exactly. Each site
 that builds several `arm_design`s over the same blocks takes one `_ArmDesign` instead:
 `fit_fold` (q at `[A | W]`, r and b at `[A | (Z) | M | W]`, u at `[A | W]`), `predict_u`,
 `fit_incremental_pseudo`, and the static targeting (observed and `at_control` from one buffer:
 set observed, gather the training rows, set control, predict, set observed, predict).
 `fit_learner` trains on `design[rows]`, a copy, so a later `at()` cannot reach a fitted model;
-no prediction call keeps its input. `mw` is released (`del`) after `h` is predicted. `arm_design`
+no prediction call keeps its input, and the observed targeting prediction is copied before the
+buffer moves. The docstring states the contract: no learner keeps or writes its input, the buffer
+is not thread-safe, and mediation refuses `n_jobs`. `mw` is released (`del`) after `h` is predicted. `arm_design`
 stays for single uses (`_learner_families.py:770`).
 
-Expected: the static fit's peak from 3.6 to about 2.0 designs (one buffer, one training gather,
-the learner), so 1M x 100 extrapolates to about 5.7 GB plus the per-fold views (0.5 designs,
-1.4 GB) against X162-F2's 8 GB line.
+Expected: the static fit's peak from 3.6 to about 2.6 designs (one buffer, one training gather,
+the kept per-fold nuisances), so 1M x 100 extrapolates to about 7.35 GB against X162-F2's 8 GB
+line (about 8% margin; review 6, finding 3). Measured on the branch: 2.58 designs at 100,000 x 100
+with L0 (main 3.63). The next lever, if the ladder misses, is the kept views and out-of-fold
+arrays (about 0.5 designs).
+
+**Acceptance (PR body).** The X162-F2 n ladder (10,000 to 300,000) with its slope and the 1M x 100
+extrapolation, R0, R1 (CatBoost, about 30 minutes) and the other three R0 cells, all rerun in the
+cloud on the branch.
 
 **Tests** (`tests/unit/test_mediation_design_buffer.py`, library tier): `_ArmDesign.at` equals
 `arm_design` byte for byte on binary and three-arm treatments, with and without a confounder,
 after any sequence of `at` calls; natural, interventional and incremental fits (with and
 without a confounder, cross-fitted and in-sample) give `to_frame()` rows, influence curves and
-per-fold views identical to main's, pinned by golden digests computed on main; a mutation
-witness (an `at` that skips the indicator write) changes the at-control predictions, so the
-golden test fails; a traced-peak bound on a 20,000-row fit (under 2.5 designs; main 3.6). The
+per-fold views identical to main's, checked against an in-session reference that builds a fresh `arm_design` per
+call (review 6, finding 4); main's point design is F-ordered; mutants (a C-ordered buffer, an
+`at` that skips the level write) change the fit; a traced-peak bound on an 8,000 x 400 fit with
+prior-only learners (under 2.85 designs and at least 0.75 below the fresh path; measured 2.39
+against 3.28). At p = 100 the per-row nuisance vectors, not the design, set the peak, so the
+test is wide. The existing mutation anchors in `test_mediation_crossfit.py` stay. The
 existing mediation tests run unchanged. Study moved: none (every learner input is the same bytes).
 
 ## 9. Open questions
