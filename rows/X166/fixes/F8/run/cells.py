@@ -34,7 +34,8 @@ for est in ESTS:
     base += [cell("base", "rss", est, n, DEFAULT_B[n], 3) for n in (2000, 5000, 20000)]
     check += [cell("check", "traced", est, n, DEFAULT_B[n], 3, P) for n in (2500, 10000) for P in (2, 12)]
     check.append(cell("check", "rss", est, 10000, DEFAULT_B[10000], 3))
-    check.append(cell("check", "traced", est, 5000, 0, 3, density="classifier"))
+    # No classifier-route cell: GLM() as the classifier ratio's learner is singular on this law at
+    # n 2,000 and 20,000 (smoke of 2026-12-15), so the GLM allowance covers the binned route only.
 check.append(cell("check", "traced", "mtp", 20000, 55, 1, P=50))
 final += [
     cell("final", "traced", "mtp", 7500, 40, 3, P=6),

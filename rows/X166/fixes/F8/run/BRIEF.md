@@ -6,7 +6,7 @@ thread, which now works X166) when done or blocked.
 
 ## What
 
-85 cells (68 base, 13 check, 4 sealed final) of a memory measurement. Each cell fits an MTP
+83 cells (68 base, 11 check, 4 sealed final) of a memory measurement. Each cell fits an MTP
 `LTMLE` or `SDR` with `treatment_learner=GLM()` on the binned density route, in a fresh process.
 It records the guard's `FitCounts` beside the traced peak (`tracemalloc`) or the resident rise
 (psutil). The cell runner is a copy of the X106 D allowance runner. It is not a registered study,
@@ -53,7 +53,7 @@ then start the three drivers again. Finished cells are skipped.
 
 ## Done
 
-All 85 ids in `cells-*.json` have an `out/<id>.json`. Commit and push. Then tell the X166 thread:
+All 83 ids in `cells-*.json` have an `out/<id>.json`. Commit and push. Then tell the X166 thread:
 - the branch and commit;
 - the count per set;
 - any cell that failed twice, with its `out/failed/` log tail. A `DataError` such as a singular
