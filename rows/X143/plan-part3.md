@@ -1,4 +1,4 @@
-# X143 part 3 plan: point `covariate_balance` at wide p (rev 2)
+# X143 part 3 plan: point `covariate_balance` at wide p (rev 3)
 
 **Scope chokepoint** (`scope.md`): point `covariate_balance` makes three copies of X and runs four
 masked moment passes per covariate. The audit measured it (X181 evidence, `audit-evidence-X181.md`)
@@ -8,11 +8,20 @@ X143's to fix). On main `5535a74b` (after part 2's shared `null_form` work) it i
 and +2,609 MB at 100k x 300 (L0, harness `point` law, binary outcome, about 1,090 table columns,
 0.87 GB per copy): **3.0 copies of the table above the input.**
 
+**The row's criterion** (one for every chokepoint, review 2): the audit's section 4 thresholds
+(`external-review/library-audit-2026-12-06/README.md`, "peak memory above the input": more than 8
+copies of the largest design, or more than 3 GB at R0, or a ladder extrapolation above 8 GB at
+n = 1M, p = 100; and its time lines). Point balance on main breaks the third: 0.88 GB at
+100k x 100, linear in n, reads about 8.8 GB at 1M x 100. One copy of the table (about 0.29 GB at
+100k x 100) reads about 2.9 GB. The p = 300 cells below are the wide-p evidence the scope asks
+for; one copy of the table is also the least any bitwise route holds (section 3), so the last
+copy is the price of identical bits.
+
 **Closes when:** section 5's gate passes: at 100k x 300, in a two-arm and a three-arm cell, the
 call holds at most **1.25 copies** of the table above the input, its median time is no longer
-than main's in the same cell, and **every value is bitwise unchanged** (at the same BLAS thread
-setting; section 3). Rev 2 sets this mark, after review 1 showed a one-copy route; no head has
-been measured against it yet.
+than main's in the same cell, the 100k x 100 two-arm cell extrapolates to at most 8 GB at 1M,
+and **every value is bitwise unchanged** (at the same BLAS thread setting; section 3). Rev 2 set
+this mark, after review 1 showed a one-copy route; no head has been measured against it yet.
 
 Code: cleverly-tmle branch `claude/x143-part3`. Prototype history: `93ed4090` (items 1-3 below)
 measured 12.1 s and +1,746 MB (2.0 copies) once, which is why rev 1 called two copies the floor;
@@ -36,11 +45,11 @@ on both commits.
 
 ## 2. Changes
 
-1. **One table copy.** `_table_columns(data, declared, rows)` allocates one C-ordered
-   `(recorded rows, columns)` array and fills it a column at a time from the data's columns read
-   in place (a categorical covariate's restored reference level is computed as today, on all
-   rows, then copied). The covariate path and the representer path both call it.
-   `_covariate_columns` keeps its signature for `_declared_columns` and the over-time helper.
+1. **One table copy.** `_table_source` lists the table's columns read in place (a categorical
+   covariate's restored reference level computed as today, on all rows) and `_fill_table` writes
+   them on the recorded rows into one C-ordered array; the covariate path calls the two (it keeps
+   the source for the refill), the representer path calls `_table_columns`, which wraps them.
+   `_covariate_columns` keeps its signature for `_declared_columns` and an existing test.
 2. **Group moments in blocks.** For each arm (the spreads) and each contrast's inside and outside
    rows, plain and weighted, `_group_moments(matrix, rows, weights)` gathers the rows of
    `max(1, 2^18 // rows)` columns at a time into an F-ordered block (`np.take(..., out=)`) and
@@ -53,19 +62,27 @@ on both commits.
 3. **Moments before the layout; the layout centres the table in place.** The moments are read
    from the uncentred table first, then `layout(..., owned=True)` centres the same array in place
    (`owned` exists since part 2) and the function drops its own reference. The centred values are
-   `matrix - centre` either way.
+   `matrix - centre` either way. `refill` survives a `replace` of the layout; no code replaces a
+   point layout's matrix.
 4. Row construction reads the precomputed means; the row values, order and SMD formulas are
-   today's. The moments now run before `smd`'s checks, so a call that `smd` refuses does the
-   moment pass first; the error raised is the same.
+   today's. `smd`'s refusal of a zero or unbounded probability (`check_clipped`) runs before the
+   moment pass, so the first error a bad call raises is today's.
 5. **One copy through the spread pass.** `BalanceLayout` gains `refill`, a callable that writes
    the centred table again into a given array from the data's columns, by the same operations
    that built it (`_fill_table`, then `out -= centre`, with the `centre` the layout used). With a
    `refill`, `_moments` squares each arm's deviations in the layout's own array (`np.subtract` and
    `np.square` with `out=`: the same elementwise steps as `matrix - mean`), runs the same
    whole-matrix product, and then refills it (in a `finally`). No second `(n, p)` array is held.
-   The over-time layouts pass no `refill` and keep today's path. Cost: one fill per arm in each
-   contrast's spread per `null_form` call (two for a binary ATE, nine for a three-arm ATE);
-   about 0.8 s each at 100k x 300.
+   The refill's centre is the one `layout` subtracted (stored on the layout as `centre`). The
+   over-time layouts and the studies' direct `layout` calls pass no `refill` and keep today's path.
+7. **Each arm's spread moments once per call.** An arm's spread moments read the treatment, the
+   base weights and the table only, so `null_form`, `design_form` and `influence` keep them per
+   call (`spreads`) and every later contrast reuses the same values: one refill per arm (two for
+   a binary ATE, three for a three-arm ATE), not one per arm and contrast.
+8. **No repeated group passes.** A contrast's plain moments on one arm's rows are that arm's
+   (already read for the spreads); where only means are read (the weighted groups, the plain
+   rest of a multi-arm contrast, the representer path), the pass forms means only. A zero weight
+   total still raises where the per-column call raised.
 6. **The representer (direct Riesz) path** uses `_group_moments` too: the same bitwise lever.
 
 ## 3. The floor, and what "bitwise" means here
@@ -81,8 +98,9 @@ means bitwise at the same thread setting, which is how the oracle and the gate c
 ## 4. Tests
 
 - **Oracle** (`tests/unit/test_balance_point_scale.py`): a new frozen folder,
-  `tests/unit/_balance_frozen_point/`, holds `balance.py`, `_balance_bands.py` and
-  `balance_time.py` copied whole from main `5535a74b`, imports rewritten to one another (part 2's
+  `tests/unit/_balance_frozen_point/`, holds `balance.py` and `_balance_bands.py` copied whole
+  from main `5535a74b`, imports rewritten to each other (`balance.py` imports `balance_time` only
+  for a fit over time, which the oracle does not reach) (part 2's
   `_balance_frozen/` is the pre-part-2 copy and cannot serve: it lacks `BandDesign` and the
   `design=` argument). Bitwise comparison (floats as bytes, NaN equal) of the whole
   `CovariateBalance` (rows, bands, notes) between the new and frozen `covariate_balance` on fitted
@@ -104,8 +122,12 @@ means bitwise at the same thread setting, which is how the oracle and the gate c
 - **Guards**: `_group_moments` equals `_weighted_moments` per column for random row subsets up to
   20,000 rows, widths 1 to 300; `_table_columns` equals the old stack-and-index.
 - The longitudinal oracle (`test_balance_time_scale.py`) keeps passing with `_block_moments` moved.
-- The new module imports no study code, so it runs on every interpreter (`tests/tiers.py`), within
-  `tests/ci-budget.json`; `balance.py` stays in its `tests/docs_map.py` area; the PR runs
+- The missing-treatment refill branch (`recorded` not all True) cannot carry bands in a fitted
+  result (a missing treatment needs `cross_fit=False`, and in-sample fits get no bands), so a
+  direct test drives `_refill` with a partial `rows` and compares with a fresh build.
+- The new module imports no study code, so it joins the library tier that runs on every
+  interpreter (`tests/tiers.py`, the same list as `test_balance_time_scale.py`) and the same
+  `tests/ci-budget.json` group; `balance.py` stays in its `tests/docs_map.py` area; the PR runs
   `tests.docs_impact` and `nox -s docs`.
 
 ## 5. Measurement (the gate, fixed before any head is measured against it)
@@ -116,15 +138,24 @@ the head, both pinned detached checkouts, interleaved, five repeats each, median
 running. Cells: p = 300 two-arm (binary ATE) and p = 300 three-arm (ATE); p = 100 two-arm reported
 against the plot thresholds (30 s, 1 GB).
 
-Pass, per p = 300 cell: the head's median RSS peak above the pre-call level is at most 1.25 table
-copies; its median time is at most main's median; the digests agree between the commits in every
-run. A miss is reported and fixed before the PR, not re-read under a new rule.
+Three arms come from the harness `point` law with a three-level treatment (the probe's arm
+option; `data.make("point", ..., arms=3)` or, if the harness has none, a three-level treatment
+coded from the same linear predictor, written into the probe before any run). The digest covers
+every field of the table (rows, bands, notes and the scalar fields), not a named subset.
+
+Pass, per p = 300 cell: the head's median RSS peak above the pre-call level (psutil, 0.05 s) is at
+most 1.25 table copies, and a second reading in a fresh process per repeat (`ru_maxrss` minus the
+RSS before the call) agrees within 0.1 copies; its median time is at most main's median; the
+digests agree between the commits in every run. The p = 100 two-arm cell: ten times the head's
+median peak is at most 8 GB. A miss is reported and fixed before the PR, not re-read under a new
+rule.
 
 ## 6. Studies
 
 Point `covariate_balance` is called by `tests/studies/inverse_weight_calibration.py` (and
-`null_form` directly), `inverse_weight_calibration_designs_pilot.py` (with `functions=`),
-`_families.py` and `_families_pilot.py`. Every value is bitwise unchanged at the same thread
+`null_form` directly), `inverse_weight_calibration_pilot.py`, `inverse_weight_calibration_designs_pilot.py`
+(with `functions=`), `_inverse_weight_laws.py`, `_families.py`, `_families_pilot.py` and the
+tutorial notebooks that print a balance table. Every value is bitwise unchanged at the same thread
 setting, so "study moved: none", citing the oracle.
 
 ## 6b. Risks
@@ -132,23 +163,32 @@ setting, so "study moved: none", citing the oracle.
 - **Reduction order.** If a numpy version changes how an `axis=0` sum of an F-ordered block is
   ordered, the oracle fails on CI; a float-order contract would then need its own plan, as in
   part 2.
-- **Refill cost.** Nine refills for a three-arm ATE; the gate's three-arm cell measures it.
+- **Refill cost.** One fill per arm per `null_form` call, about 0.8 s each at 100k x 300; the
+  gate's three-arm cell measures it.
 
-## 7. The rest of the scope
+## 7. The rest of the scope, against the row's criterion
 
 | chokepoint (scaling review) | evidence | disposition |
 | --- | --- | --- |
 | C1 benchmark covariates, separation LP | X175-F2 | fixed, part 1 (#1048) |
 | C3 continuous `marginal_bounds` quantile LP | X176-F2 | fixed, part 1 (#1048) |
 | C10 balance over time | X181-F4 | fixed, part 2 (#1068) |
-| point `covariate_balance` | X181, X177 | this part |
-| C2 `omitted_confounding(nu2_estimator="plugin")` | X175 at p = 100 (P = 356): 2.6-3.1 s, 3-3.4 copies, 1.64 GB. Measured here on main at 100k x 300 (`evidence/part3/plugin300.out`, LogisticRegression treatment model as X175): 7.0-8.7 s, **+3.1 GB, 3.6 copies**. Linear in n, the p = 100 cell reads about 16 GB at 1M, over the audit's 8 GB line | **part 4 of this row**: its own plan (stream the plug-in stack in row blocks), with its own bitwise or contract decision |
-| refute noise and subset draws | X172: one extra copy per noise draw, all cells pass | no change |
-| C9 plasmode | X173: 2.37 designs at R0, 5.7 GB at 1M, passes | no change |
-| C11 pre-treatment negative-control checks | not measured by any audit | a 100k x 300 cell before the row closes |
-| C12 policy refuters rebuild a frame per draw | not measured by any audit | a 100k x 300 cell before the row closes |
+| C5 point `covariate_balance` | X181, X177; main 8.8 GB at 1M x 100 | this part |
+| C2 `omitted_confounding(nu2_estimator="plugin")` | X175 at 100k x 100: 1.64 GB, 3-3.4 copies, so about 16 GB at 1M x 100, over 8 GB. Here on main `5535a74b` at 100k x 300 (default threads, LogisticRegression treatment model as X175, `evidence/part3/plugin300.out`): 7.0-8.7 s, +3.1 GB, 3.6 copies | **part 4**: its own plan |
+| C6 `refute()` noise and subset draws | X172: at most 3.24 designs (0.92 GB) at R0, 5.8 GB at 1M x 100; X173 and X174 the same battery's other tests, all under the lines | no change: passes the criterion. At 1M x 500 a noise draw's hstack is one extra design (about 4 GB) on top of the refit's own, a cost of the refit design, not a multiple |
+| C7 `sample_limit` duplicate check | X172: 0.68 designs at R0 with 20k sampled units | no change: passes |
+| C9 plasmode | X173: 2.37 designs at R0, about 5.7 GB at 1M | no change: passes |
+| C11 pre-treatment negative-control checks | not measured by any audit | **part 5 cell**, rule below |
+| C12 policy refuters rebuild a frame per draw | not measured by any audit | **part 5 cell**, rule below |
+| C13 `learners()` refit multipliers | a refit count, stated before the run by its plan | no X143 change: a count, not a copy; X143's criterion does not read it |
 | C14 `plotting.balance` height | X181: readability only, `page=` caps it | no change (display) |
 | `tipping_gamma` | X176-F4 | X176's (fixed there) |
 
-The row closes when this part and part 4 (C2) merge and the C11 and C12 cells read under the
-audit's thresholds (or their fixes merge in this row).
+**Part 5 cells (C11, C12), fixed now.** Each runs the call path the scaling review names
+(`validation/refute.py`'s pre-treatment negative-control check; a policy refuter on a
+modified-treatment-policy fit) through the X172 refute route on the harness `point` law at R0
+(100k x 100, L0, 4 cores) and at 30k x 100 for the ladder, three warm repeats. Pass: the audit's
+section 4 lines (per-refit cost at most 1.3x the fit; peak above the input at most 8 designs and
+3 GB; the 30k-100k ladder extrapolated to 1M at most 8 GB). A miss is fixed in this row.
+
+The row closes when parts 3 and 4 merge and the part 5 cells pass (or their fixes merge here).
