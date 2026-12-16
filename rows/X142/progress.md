@@ -35,3 +35,5 @@ One dated entry per step, newest last.
   check's stated cost (card).
 - 2026-12-16: part 2 plan rev 1 (pilot `part2-pilot/`); review 1 NOT READY (three majors, five
   minors, two nits; text only); rev 2 applies it. Review 2 READY with minors; rev 2.1 takes them.
+- 2026-12-16: 9y planned (three plan reviews, plans #1654; fix-table 9ab added), implemented,
+  implementation review taken, measured (`9y-measurements/`).
