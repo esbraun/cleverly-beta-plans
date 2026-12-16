@@ -2,8 +2,9 @@
 
 Rev 3, 2026-12-16. Plan review 1 found it NOT READY (3 majors, 7 minors, 4 nits), and rev 2
 took every finding. Plan review 2 found rev 2 NOT READY (4 majors, 3 minors, 3 nits), and rev 3
-took every finding. Plan review 3 found rev 3 NOT READY (2 majors, 3 minors), and rev 4 takes
-every finding. Owner: X142.
+took every finding. Plan review 3 found rev 3 NOT READY (2 majors, 3 minors), and rev 4 took
+every finding. Plan review 4 found rev 4 READY WITH NITS (1 minor, 3 nits), and rev 4.1 takes
+them. Owner: X142.
 
 The source is X136's handover (`audit-evidence-X136.md`). B3 (cleverly-tmle #1172) refuses
 `max_memory_bytes` on a point fit of a continuous treatment, and the default memory check skips
@@ -23,8 +24,8 @@ of a continuous treatment, except a continuous-dose MSM alone. For those fits:
   alone against the available memory.
 
 The pilot is in `part3-pilot/`: `table_sizes.py` and `peak_binned.py`, with outputs `pilot0.out`
-and `pilot1.out`, plus the reviews' `bound.py`, `phases.py`, `bound2.py` and `bound3.py` (rev 2's and rev 3's
-models on traced cells), and `cls.py` (the classifier route's peak, call by call). It ran X136 B4's cell: a
+and `pilot1.out`, plus the reviews' `bound.py`, `phases.py`, `bound2.py` and `bound3.py` and `bound4.py` (rev 2's to
+rev 4's models on traced cells), and `cls.py` (the classifier route's peak, call by call). It ran X136 B4's cell: a
 continuous `A`, two `Shift` policies, 3 folds, `LogisticRegression(max_iter=200)` and
 `n_jobs=1`, on main 49e97c4d (the classifier route on the 9y branch). Peaks are traced and given
 in designs of `8 n p` bytes.
@@ -70,7 +71,10 @@ The rev 1 model misses three terms:
        per-record vectors `fit_on` holds (`density.py:2124-2140`): target, source, weight and
        units, and groups with clusters, at `8 records` each. Add the transients of the build:
        the `w[rows]` gather that `fit_on` passes into `_long_expansion` (`8 r p`,
-       `density.py:2124`) and one fill block (`8 _FILL_ELEMENTS`, `density.py:1545`).
+       `density.py:2124`) and one fill block's covariate gather,
+       `8 p min(records, _fill_records(p, width))` (`density.py:1552-1554`), not the
+       `_FILL_ELEMENTS` constant, which would over-predict small narrow fits (review 4 read
+       0.58 at 20k x 5 with the constant).
      - **Classifier route.** `PolicySet.evaluate_by_classifier` (`policy.py:4715`) fits one
        `classifier_ratio` per branch, one after another, and each fit stacks the observed dose
        and that one branch. Its stack is `2 r (t + p) 8` bytes, where `t` is 1 plus the dose's
@@ -79,7 +83,11 @@ The rev 1 model misses three terms:
        unit), and the stacking block `8 min(r p, 2^22)`: `_stacked_design` gathers
        `h[keep[start:stop]]` (`density_ratio.py:300`) one block of up to `_STACK_ELEMENTS`
        entries at a time, so at 20k rows the whole `r x p` gather is one block (review 3 traced
-       the build at 2.43 designs, against 1.77 at its return).
+       the build at 2.43 designs, against 1.77 at its return). Add the policy-step arrays
+       `fit_on` builds (`density_ratio.py:217-226`): the `parts` after their `column_stack` and
+       the step blocks `columns`, `8 x 2r (t + S)`, referenced through `fit_learner`, with `S`
+       the step columns; and the `_retained_steps` vstack transient, `8 x 2r (S + t)`, during
+       its call (review 4: the missing 0.35 designs at 20k x 5, where the cell read 1.03).
    - `kept_ratio`: the classifier route's `ratio_at`, `n x count^2` doubles per draw
      (`policy.py:4686`), kept in the `PolicySet` through the outcome phase. It is 0 on the
      density route.
@@ -106,11 +114,13 @@ The rev 1 model misses three terms:
    - `R x (kept_density + kept_ratio)` (every draw's) joins the nuisance and band phases,
      because it is live there.
    - A bootstrap replicate refits the mechanism and then the outcome, one after the other, and
-     keeps its own density while its outcome runs. Its phase carries the outer fit's
-     `R x kept_density` plus, for each of the `running` replicates,
-     `design + max(k gather + kept_density, mechanism_jobs x mechanism, reading + kept_density)`.
-     The jackknife and replicate refits carry the outer `R x kept_density` plus, per running
-     refit, `design + max(gather + kept_density, mechanism, reading + kept_density)`.
+     keeps its own density and ratio while its outcome runs. With `kept = kept_density +
+     kept_ratio`, its phase carries the outer fit's `R x kept` plus, for each of the `running`
+     replicates, `design + max(k gather + kept, mechanism_jobs x mechanism, reading +
+     2 kept_density + kept_ratio)`. The jackknife and replicate refits carry the outer `R x kept`
+     plus, per running refit, `design + max(gather + kept, mechanism, reading + 2 kept_density +
+     kept_ratio)`. One helper writes the mechanism term `max(jobs x mechanism, reading +
+     2 kept_density + kept_ratio)` for every phase, so one mutation covers them all.
    - For a binary or discrete treatment every new term is 0, so the existing predictions are
      unchanged (pinned by the golden values) unless `MARGIN` moves.
 3. **Scope.** `_point_memory_scope` stops refusing a continuous treatment, with three
@@ -262,8 +272,12 @@ Mutations, each of which must break a golden value or a bound:
   fail);
 - the earlier draws' kept densities dropped from the mechanism phase (the `repeats = 2` golden
   value must move);
-- the stacking block, the `w[rows]` gather or `kept_ratio` dropped (the 20k x 100 classifier and
-  density traced cells, and the classifier golden value, must catch each);
+- the stacking block dropped (the 20k x 100 classifier traced cell, which reads 1.02 without it,
+  is the witness);
+- the `w[rows]` gather, the fill block's gather, `kept_ratio`, or the step arrays dropped (each
+  breaks a golden value; the step arrays also the 20k x 5 classifier traced cell);
+- the shared mechanism helper bypassed in the bootstrap phase (the bootstrap golden value must
+  move);
 - `kept_density` dropped from the nuisance phase.
 
 `test_the_traced_peak_lies_in_the_bound` gains the four traced cells.
