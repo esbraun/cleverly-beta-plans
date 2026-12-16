@@ -1,6 +1,6 @@
 # X142 9y plan: the point MTP fit's classifier-ratio memory
 
-Rev 1, 2026-12-16. Owner: X142. Fix-table entry 9y (X143-C12). Comparison plan under the scaling
+Rev 2, 2026-12-16 (plan review 1: NOT READY, 2 majors, 7 minors, 3 nits; all taken). Owner: X142. Fix-table entry 9y (X143-C12). Comparison plan under the scaling
 rules of `external-review/library-audit-2026-12-06/README.md` (time and memory lines, section 4).
 Ordered before part 3 (the continuous-treatment memory budget), because part 3 models this fit's
 peak and should calibrate on the peak this plan leaves.
@@ -23,6 +23,10 @@ The pilot (`9y-pilot/ratio_breakdown.py`, `entry_snapshot.py`, tracemalloc, 30k 
 | the same design's blocks while `np.vstack([np.column_stack([part, h[keep]]) ...])` builds it | 1.80 |
 | kept vectors, folds, the learner | about 0.25 |
 
+(These are traced allocations inside the fit. TRACKER 9y's note that X136's point floor of about
+3.1 copies is part of the 4.94 counts resident copies of the whole call against the frame; the
+policy frame and the fold vectors are among those copies.)
+
 So two copies are avoidable: the stacking temporaries and the frame copy. The stacked design
 itself is the classifier's training matrix (the method: a learner needs it as one matrix).
 
@@ -35,23 +39,39 @@ from `h[keep[s:e]]` in row blocks of `max(1, _STACK_ELEMENTS // p)` rows, `_STAC
 1 << 22` (32 MB at most a block). The design is byte-identical to the `vstack` it replaces.
 The steps path (`np.vstack(columns)` of the step columns) is untouched: those are a few columns.
 
-**B. The policy frame without a copy.** A new `CausalData.covariate_frame()` returns the
-covariates as a dataframe in the data's backend. On pandas it is
-`pd.DataFrame(view, columns=covariate_names, copy=False)` over a read-only view of
-`data.covariates`: no `n x p` copy, the same float64 values, names and RangeIndex as the
-`frame_like` frame it replaces. Other backends (polars) keep the `frame_like` copy. The twelve
-sites that build the whole-covariate policy frame through
+**B. The policy frame without a copy.** `interventions/base.py`'s `_covariate_frame(data)`, already
+the documented covariate frame (`longitudinal/data.py`, `longitudinal/regimen.py`), becomes the one
+builder. On pandas it returns `pd.DataFrame(view, columns=covariate_names, copy=False)` over a
+read-only view of `data.covariates` (the flag on the view; the base array stays writable): no
+`n x p` copy, the same float64 values, column names and RangeIndex as the `frame_like` frame. On
+polars `frame_like` already shares the F-order columns (immutable; about 2 MB RSS for an 800 MB
+array, review 1), so it is kept. The twelve sites that build the same frame through
 `lazy_frame(lambda: data.frame_like({name: data.covariates[:, j] ...}))` (six in
-`interventions/policy.py`, and `_nuisance.py`, `_tuned_policies.py`, `_band_placebo.py`,
-`refute.py` (two), `_simulated_confounding_request.py`), and the frame builder in
-`interventions/base.py`, call it. The `frame_with(extra)` builders, which add vector components
-and so need a new frame, keep their path.
+`interventions/policy.py`, and `estimators/_nuisance.py`, `estimators/_tuned_policies.py`,
+`validation/_band_placebo.py`, `validation/refute.py` (two: lines near 3587 and 5959),
+`sensitivity/_simulated_confounding_request.py`) call `_covariate_frame`, as do its existing
+callers (`Rule.rule`, `Stochastic.density_fn`, the MSM `design` and `weights` callables,
+`msm.py`, and `_band_placebo.py`). The four `frame_with(extra)` builders, all on the vector path,
+keep their copy. No library code writes to the frame it receives (review 1 grepped every
+consumer).
 
-The view is read-only: a policy callable that writes into the frame it is given now raises
-numpy's read-only error on pandas below 3 (on pandas 3, copy-on-write copies on write, as
-before). Such a callable already corrupted the frame every other policy read, since the frame is
-built once and shared; a read-only view makes that visible instead. The docstring of
-`covariate_frame` and the policy pages that describe the frame a callable receives say so.
+**Each caller gets its own shallow frame.** `lazy_frame` caches one frame per fit, and policies
+share it. On pandas, each call of the cached source returns `cache[0].copy(deep=False)`: a new
+frame over the same read-only block, so a callable's column replacement or `drop(inplace=True)`
+no longer leaks into the frame the next policy reads (before, the shared frame carried it). On
+pandas 3, copy-on-write then copies on any write (review 1 checked `.loc`, column replace and
+`fillna(inplace=True)` on the shallow copy: all succeed, and neither the base array nor the
+cached frame changes), so well-behaved and misbehaving callables both behave as before, without
+the cross-policy leak. Below pandas 3, an in-place write to existing values (`.loc`/`.iloc`
+setitem, `fillna(inplace=True)`, writes through a column Series, `.values` or `to_numpy()`)
+raises numpy's read-only error, where before it silently corrupted the shared frame. That change
+is stated in `_covariate_frame`'s docstring and on the pages that say what a callable receives
+(section 8).
+
+The layout differs in one case: covariates from `subset()` (fancy indexing) are C-order, so the
+view's columns are strided where `frame_like`'s were contiguous. Values and every reduction a
+callable might take are the same (review 1 checked dot, means, std, var, cumsum, quantile,
+einsum: byte-identical).
 
 Every estimate, standard error and saved result is unchanged bit for bit: A copies the same
 float64 entries into the same positions, and B hands the callables the same values.
@@ -68,11 +88,12 @@ block: the prototype (`9y-pilot/prototype.diff`) measured, at 30k x 100,
 | fit time, s | 5.7 | 4.5 |
 
 At 1M x 100 that is about 2.0 designs, about 5.7 GB, under the 8 GB line. The vector cell of
-the same diagnostic (`diag_fitmem.py 30000 vec`, C12d) is unchanged at 4.27 designs: its peak is
-after the ratio fits (4.16 traced), in the vector route's whole counterfactual designs, which
-`_point_memory_scope` already names. 9y covers only the point MTP; the vector peak is recorded
-as a new fix-table entry for X142 (9ab), planned with part 3, since that is where vector
-treatments are modelled.
+the same diagnostic (`diag_fitmem.py 30000 vec`, C12d) is unchanged at 4.27 designs (4.31 at
+100k, about 12.3 GB at 1M): its peak comes after the ratio fits (4.16 traced), in the vector
+route's whole counterfactual prediction designs. That is a different mechanism whose fix
+(chunked prediction) needs its own value-preservation argument, so it is a new fix-table entry,
+9ab, owned by X142 with its own plan (done line: the vector point MTP fit under 8 GB at
+1M x 100, results equal, merged). Part 3 (the budget) then models whatever peak 9ab leaves.
 
 ## 4. Alternatives considered
 
@@ -91,36 +112,48 @@ base, B = the branch.
 
 | cell | entry | n | runs | measure |
 | --- | --- | --- | --- | --- |
-| M-30, M-100 | X143 `diag_fitmem.py <n> mtp` | 30k, 100k | A, B, B, A | RSS designs, VmHWM, fit time |
-| M-1M | the same | 1M | B once (A would need about 14 GB) | VmHWM in GB |
-| V-30 | `diag_fitmem.py 30000 vec` | 30k | A, B | designs (non-regression) |
-| Q-eq | X143's C12 fit (`diag_fitmem.py` law) at 30k with `LogisticRegression(max_iter=200)` on every column, saving `to_frame()` numbers | 30k | A, B | byte-identical estimates and SEs |
-| S-eq | `_stacked_design` against the `vstack` reference | unit | test | bytes |
+| M-30, M-100 | X143 `diag_fitmem.py <n> mtp` | 30k, 100k | A, B, A, B, A, B | `designs`, `hwm_MB`, fit time (medians, min and max) |
+| M-1M | the same | 1M | B once (A would need about 14 GB above the frame) | `hwm_MB`, plus the pre-fit RSS and the absolute peak |
+| V-30 | `diag_fitmem.py 30000 vec` | 30k | A, B | `designs` (non-regression) |
+| Q-eq | the C12 law of `diag_fitmem.py` at 30k, `LogisticRegression(max_iter=200)` on every column, saving the `to_frame()` numbers | 30k | A, B | byte-identical estimates and SEs |
 
 Acceptance:
 
 - **Equivalence:** Q-eq numbers byte-identical (`tobytes()`), and the unit tests below.
-- **Memory:** M-100 B at most 2.6 designs (A: 4.94); M-1M B VmHWM under 8 GB; V-30 B at most
-  A + 0.05 designs.
-- **Time:** M-30 and M-100 B no slower than A by more than 5% (ratio of means).
+- **Memory:** M-100 B median `designs` at most 2.6 (A: 4.94). M-1M B `hwm_MB` (VmHWM above the
+  pre-fit RSS, as `diag_fitmem.py` prints, the "peak memory above the input" of the threshold)
+  under 8,000 MB; its pre-fit RSS and absolute peak are recorded (expected about 4-4.5 GB
+  resident plus about 6 GB from the fit, on a 15 GB machine). The 30k-100k ladder's 1M
+  extrapolation, as X143 computed it, is reported too. V-30 B at most A + 0.05 designs.
+- **Time:** M-30 and M-100 B median no slower than A's by more than 5%.
+- **Pandas floor:** the new tests and one callable-cap MTP fit run once in scratch venvs with
+  pandas 2.2 and 1.5 (CI runs only the locked 3.1.1 and latest); the PR records the result.
 
 ## 6. Tests
 
-- `tests/unit/test_density_ratio_stack.py` (new): `_stacked_design` against
+- In the existing `tests/unit/test_density_ratio*.py` family: `_stacked_design` against
   `np.vstack([np.column_stack([part, h[keep]]) ...])` by `tobytes()`, dtype and shape, with
   `_STACK_ELEMENTS` monkeypatched so blocks are 1, 3 and 7 rows (asserting the block count), one
-  and three parts, `keep` a strict subset, `k = 0` and 1, float32 parts, p = 1.
-- A memory test: with 16-row blocks, the tracemalloc peak of `_stacked_design` is the design plus
-  two blocks plus 1 KB; a second design-sized copy would fail it.
-- `tests/unit/test_covariate_frame.py` (new): on pandas, `covariate_frame()` equals the
-  `frame_like` frame (`pandas.testing.assert_frame_equal`, dtypes and index), shares memory with
-  `data.covariates` (`np.shares_memory`), and rejects in-place writes to the array behind it; on
-  polars it equals the `frame_like` frame. A policy whose callable reads covariates (a `Shift`
-  with a callable cap, a callable `Support`) gives the same estimates through the classifier
-  route as before (exact equality against a pinned run built with the old frame in the test).
+  and three parts, `keep` a strict subset, `k = 0` and 1, float32 parts, p = 1. A memory test:
+  with 16-row blocks, the tracemalloc peak of `_stacked_design` is the design plus two blocks
+  plus 1 KB; a second design-sized copy would fail it.
+- `tests/unit/test_covariate_frame.py` (new), on an F-order (`from_frame`) and a C-order
+  (`subset()`) data:
+  - equal to the `frame_like` frame with `assert_frame_equal(check_exact=True)` and
+    `to_numpy().tobytes()`, dtypes, index and columns; on polars equal to it too;
+  - shares memory with `data.covariates` (`np.shares_memory`);
+  - a write through it (`frame.iloc[0, 0] = 1.0`) either raises `ValueError` (pandas below 3) or
+    leaves the base untouched (pandas 3); either way `data.covariates` is byte-unchanged
+    afterwards and still writable;
+  - two calls of the cached policy source give distinct frames: a column replaced in one is
+    absent from the next.
+  - A witness callable that reads by label alignment (`h.index`) and by position
+    (`h.iloc[:, 0]`), as a `Shift` cap and a `Support` bound, gives the expected per-row values
+    on both layouts; a `Rule` and an MSM design function receive the view (`shares_memory`).
 - Mutation controls (one-off, recorded in the PR): a block seam off by one row in
-  `_stacked_design`, and `covariate_frame` with `copy=True`, which the memory assertion of the
-  covariate frame test must catch (`shares_memory` false).
+  `_stacked_design`; `copy=True` in `_covariate_frame` (caught by `shares_memory`); and the
+  `writeable = False` line removed, which the write test must catch on pandas 3 (the base array
+  changes).
 
 ## 7. Studies
 
@@ -129,6 +162,9 @@ nothing; the Q-eq cell is the end-to-end check.
 
 ## 8. Docs
 
-The memory paragraph of `docs/technical-reference/point-treatment-tmle.md` that names "the
-classifier density ratio's stacked training copies" is updated to one stacked design, and the
-policy pages that say what frame a callable receives note that it is read-only.
+- `docs/technical-reference/point-treatment-tmle.md`: the memory paragraph that names "the
+  classifier density ratio's stacked training copies" says one stacked design.
+- The frame a callable receives (read-only view below pandas 3, copy-on-write on 3, a separate
+  shallow frame per call): `docs/user-guide/estimands.md` and `policies.md` where they describe
+  callables, and the docstrings of `Shift` (callable caps), `Support`, `Rule`, `Stochastic` and
+  the MSM `design`/`weights` arguments.
