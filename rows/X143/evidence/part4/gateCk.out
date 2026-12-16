@@ -1,0 +1,14 @@
+kappa as _stacks computes it (the probe of gateC.out took the eigvalsh ratio on every fold); head 479592f3ba5ec958f0eb007e18bc9d01317ca726
+e3d259b6f7d41167a9059c08844c61fd09098f6ad1a056c7f2962c83fe3bc495  p4_gate.py
+== head kappa /tmp/claude-0/-home-user/5b2ac308-9873-57f8-a3ad-b2d9ab73ba19/scratchpad/p4/pk/n8000_p20_f10_k2.pkl load 0.26 0.77 0.91
+{"pickle": "n8000_p20_f10_k2.pkl", "kappa": 2090.174900412887, "folds": [["cholesky", 2036.8225807349174], ["cholesky", 2083.704094206081], ["cholesky", 2088.1778328514774], ["cholesky", 2018.0568805557339], ["cholesky", 2020.129755955747], ["cholesky", 2047.8815365143296], ["cholesky", 2033.584577916359], ["cholesky", 2059.6928722279054], ["cholesky", 2040.0964640435147], ["cholesky", 2090.174900412887]]}
+== head kappa /tmp/claude-0/-home-user/5b2ac308-9873-57f8-a3ad-b2d9ab73ba19/scratchpad/p4/pk/n20000_p20_f3_k2.pkl load 0.32 0.77 0.91
+{"pickle": "n20000_p20_f3_k2.pkl", "kappa": 2622.1173696051806, "folds": [["cholesky", 2622.1173696051806], ["cholesky", 2620.8790205694213], ["cholesky", 2483.343658413537]]}
+== head kappa /tmp/claude-0/-home-user/5b2ac308-9873-57f8-a3ad-b2d9ab73ba19/scratchpad/p4/pk/n4000_p20_f10_k3_nc.pkl load 0.32 0.77 0.91
+{"pickle": "n4000_p20_f10_k3_nc.pkl", "kappa": 5919.634146058713, "folds": [["cholesky", 5919.634146058713], ["cholesky", 5613.029887352954], ["cholesky", 5758.050231969312], ["cholesky", 5869.276010909756], ["cholesky", 5796.021543912172], ["cholesky", 5819.02922808641], ["cholesky", 5715.419295070158], ["cholesky", 5760.737398618132], ["cholesky", 5697.540202325159], ["cholesky", 5803.968640688509]]}
+== head kappa /tmp/claude-0/-home-user/5b2ac308-9873-57f8-a3ad-b2d9ab73ba19/scratchpad/p4/pk/n2000_p20_f1_k2.pkl load 0.32 0.77 0.91
+{"pickle": "n2000_p20_f1_k2.pkl", "kappa": 992.7323111908224, "folds": [["cholesky", 992.7323111908224]]}
+== head kappa /tmp/claude-0/-home-user/5b2ac308-9873-57f8-a3ad-b2d9ab73ba19/scratchpad/p4/pk/n20000_p20_f3_k3_tt.pkl load 0.38 0.78 0.91
+{"pickle": "n20000_p20_f3_k3_tt.pkl", "kappa": 8775.261216835468, "folds": [["cholesky", 8775.261216835468], ["cholesky", 8694.588180170083], ["cholesky", 8094.642763431629]]}
+== head kappa /tmp/claude-0/-home-user/5b2ac308-9873-57f8-a3ad-b2d9ab73ba19/scratchpad/p4/pk/n8000_p20_f10_k2_inf_dup.pkl load 0.38 0.78 0.91
+{"pickle": "n8000_p20_f10_k2_inf_dup.pkl", "kappa": 6354.5089403001975, "folds": [["pseudo_inverse", 6042.302136309045], ["pseudo_inverse", 6217.578372577463], ["pseudo_inverse", 6354.5089403001975], ["pseudo_inverse", 5996.917408491092], ["pseudo_inverse", 6034.262723809969], ["pseudo_inverse", 6084.694021977], ["pseudo_inverse", 5894.969636397114], ["pseudo_inverse", 6220.41471210284], ["pseudo_inverse", 6021.917173257586], ["pseudo_inverse", 6187.6687331523735]]}
