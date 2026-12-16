@@ -9,12 +9,12 @@
   plan stage 127 to 7 s; coverage test 1,540 to 664 MB. Misses: plan stage 7 s against 5 s (4.5 s
   is the history windows built twice, outside 9v), H-L memory target (the factor Q alone is about
   2 designs). Study moved: none (dose supplement replay exact).
-- Open decision (Eric, card in the thread 2026-12-16): whether the history check's stated,
-  bounded cost meets the 0.5 x fit time line, or F7 stays open for a cheaper null (part 1b).
-- Branches: cleverly-tmle `claude/x142-part1`; plans `claude/x142-part1-results`.
-- Open PRs: cleverly-tmle #1184.
+- Decided (Eric, card 2026-12-16 14:58Z): the history check's stated, bounded cost is accepted;
+  F7 closes with part 1. No part 1b.
+- Branches: none open.
+- Open PRs: none (cleverly-tmle #1184 merged 2026-12-16; fix-table 9v closed).
 - Running jobs: none.
-- Next step: merge #1184 on green, update fix-table 9v, then plans for 9z (depends on X95), the
+- Next step: plans for 9z (depends on X95), the
   density hazard table (X136/X156) and 9y.
 
 ## Log
@@ -25,3 +25,5 @@ One dated entry per step, newest last.
 - 2026-12-16: X136 handed over a point shift reading (binned density, 13.5 designs at 50k x 100, `n_jobs=1`): `audit-evidence-X136.md`.
 - 2026-12-16: part 1 plan reviewed three rounds (READY rev 3.1, plans #1644); implemented, two
   implementation review rounds; measured (`part1-measurements/`); PR cleverly-tmle #1184.
+- 2026-12-16: cleverly-tmle #1184 merged (part 1); fix-table 9v closed; Eric accepted the history
+  check's stated cost (card).
