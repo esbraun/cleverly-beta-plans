@@ -1,6 +1,6 @@
 # X136 plan: parallel nuisance fits memory, covariate copies, preflight and saved size
 
-Rev 6, 2026-12-07 (section 11, Part B1, base main `6afcef0f`). Base of rev 5: cleverly-tmle main `b6eec15a`. Harness: plans `3a6d3ab`
+Rev 7, 2026-12-15 (section 12, Part B2, base main `5535a74b`). Rev 6, 2026-12-07 (section 11, Part B1, base main `6afcef0f`; merged as #1086). Base of rev 5: cleverly-tmle main `b6eec15a`. Harness: plans `3a6d3ab`
 (`external-review/library-audit-2026-12-06/harness`).
 
 This row is a scaling row. It changes no estimand, influence curve or remainder; every fix in
@@ -408,6 +408,175 @@ repeat, main `6afcef0f`, harness PSS: `n_jobs=1` peaks 0.73 GB above the data (5
 `run_fold` (`longitudinal/sequential.py:5934-5962`) closes over, memory-mapped once, plus about
 1.9 designs per extra worker (its own per-fold history designs, X137's chokepoint 1). B2 finds
 which arrays make the 4 designs and whether the workers can be sent only what a fold reads.
+
+## 12. Part B2: mediation's designs and the `n_jobs` copies of fold jobs (rev 7; base main `5535a74b`)
+
+B1 merged (#1086). B2 takes the audit majors this row owns in the fix table: 9l (X162-F2,
+mediation memory), 9e (X163-F9, LTMLE `n_jobs`) and 9m (X164-F6, SDR `n_jobs`). The point memory
+preflight (A4) follows them; it is no audit finding.
+
+### 12.1 B2a: mediation builds one design buffer per block set (X162-F2)
+
+**Measured** (main `5535a74b`, X162's route `rows/X136/X162-scale/mediation_route.py`, natural
+effects, five continuous mediators, 10 folds, n = 100,000, p = 100, L0): harness peak 1.54 GB,
+3.6 designs above the data (unchanged from X162's 3.63). A tracemalloc probe
+(`/tmp/x136c/medprobe.py`, scratch) puts the peak in the static targeting
+(`_mediation_targeting.py:549-576`): the observed design `[A | W]` (1 design) and two
+`at_control` designs `[A* | W]` at once (line 555: the previous block's design is still bound
+while the next is built), 3.0 designs from `arm_design`'s `np.column_stack`
+(`_mediation_nuisance.py:180-182`), then each fold's training gather and the learner. The nuisance
+fits (`fit_fold`, `_mediation_nuisance.py:218-312`) build a new `[A | blocks]` design per arm and
+per role in the same way, and keep `mw` bound for the whole fold. Every one of these designs
+differs from the others of its block set only in the treatment-indicator columns.
+
+**Change (exact).** An `_ArmDesign` in `_mediation_nuisance.py` holds one buffer
+`[treatment block | *blocks]`, built once by `arm_design` itself so its dtype and memory order
+(Fortran, since B1's covariates are F-ordered) are main's; a C-ordered buffer with the same values
+moved the fits' last bits (review 6, finding 1). With a confounder, `at(codes, lead=level)` also
+writes the z-level column. `at(codes)` writes `data.treatment_block(codes)` into the leading columns and
+returns the buffer, so its bytes equal `arm_design(data, codes, *blocks)` exactly. Each site
+that builds several `arm_design`s over the same blocks takes one `_ArmDesign` instead:
+`fit_fold` (q at `[A | W]`, r and b at `[A | (Z) | M | W]`, u at `[A | W]`), `predict_u`,
+`fit_incremental_pseudo`, and the static targeting (observed and `at_control` from one buffer:
+set observed, gather the training rows, set control, predict, set observed, predict).
+`fit_learner` trains on `design[rows]`, a copy, so a later `at()` cannot reach a fitted model;
+no prediction call keeps its input, and the observed targeting prediction is copied before the
+buffer moves. The docstring states the contract: no learner keeps or writes its input, the buffer
+is not thread-safe, and mediation refuses `n_jobs`. `mw` is released (`del`) after `h` is predicted. `arm_design`
+stays for single uses (`_learner_families.py:770`).
+
+Expected: the static fit's peak from 3.6 to about 2.6 designs (one buffer, one training gather,
+the kept per-fold nuisances), so 1M x 100 extrapolates to about 7.35 GB against X162-F2's 8 GB
+line (about 8% margin; review 6, finding 3). Measured on the branch: 2.58 designs at 100,000 x 100
+with L0 (main 3.63). The next lever, if the ladder misses, is the kept views and out-of-fold
+arrays (about 0.5 designs).
+
+**Acceptance (PR body).** The X162-F2 n ladder (10,000 to 300,000) with its slope and the 1M x 100
+extrapolation, R0, R1 (CatBoost, about 30 minutes) and the other three R0 cells, all rerun in the
+cloud on the branch.
+
+**Tests** (`tests/unit/test_mediation_design_buffer.py`, library tier): `_ArmDesign.at` equals
+`arm_design` byte for byte on binary and three-arm treatments, with and without a confounder,
+after any sequence of `at` calls; natural, interventional and incremental fits (with and
+without a confounder, cross-fitted and in-sample) give `to_frame()` rows, influence curves and
+per-fold views identical to main's, checked against an in-session reference that builds a fresh `arm_design` per
+call (review 6, finding 4); main's point design is F-ordered; mutants (a C-ordered buffer, an
+`at` that skips the level write) change the fit; a traced-peak bound on an 8,000 x 400 fit with
+prior-only learners (under 2.85 designs and at least 0.75 below the fresh path; measured 2.39
+against 3.28). At p = 100 the per-row nuisance vectors, not the design, set the peak, so the
+test is wide. The existing mutation anchors in `test_mediation_crossfit.py` stay. The
+existing mediation tests run unchanged. Study moved: none (every learner input is the same bytes).
+
+
+### 12.2 B2b: `n_jobs` copies of fold jobs (9e, 9m): closed as a documented cost
+
+Measured (main `5535a74b`, harness PSS, L0): LTMLE `n_jobs=1` 1.81 designs above the data,
+`n_jobs=4` 11.24 at 100k (5.8 data-scaled designs from the 100k and 300k cells, the rest about
+170 MB per worker); SDR repeated outcome 6.16 and 30.47. `map_parallel` hands the panel to
+workers as read-only memmaps (`/dev/shm` growth 0.13 to 0.43 GB, one copy), and each concurrent
+fold job holds its own working set, the same as a serial fit's. So `n_jobs=k` holds about k
+serial working sets plus the workers, and no library copy is left to remove. Eric (card,
+2026-12-15) accepted this as the documented cost of a user-chosen `n_jobs`, as for X150-F8; the
+guide's `n_jobs` paragraph gains the per-worker cost (in #1161). 9e and 9m close when #1161
+merges.
+
+### 12.3 B3: a memory preflight on point-treatment fits (A4) (rev 9, per plan review 7)
+
+**Gap.** A point-treatment fit refuses `max_memory_bytes=` outside a continuous-dose MSM
+(`TMLE._resolve_estimands_for_data`, `tmle.py:5514`), and an oversize fit dies mid-run with no
+statement of its cost. This is the scaling review's "no byte preflight" chokepoint; it is no
+audit finding.
+
+**Calibration so far** (main `85c8b395`, harness route `point_tmle`, binary treatment, 10 folds,
+L0; records `rows/X136/A4-calibration/`; `n_jobs=1` cells are RSS, the `n_jobs=4` cell is PSS
+over the process tree):
+
+| cell | above data GB | designs (284.8 MB at 100k) |
+| --- | --- | --- |
+| n 30k / 100k (two records) / 300k, `n_jobs=1`, L0 | 0.08 / 0.30, 0.30 / 0.81 | 0.92 / 1.05-1.07 / 0.95 |
+| 100k, `n_jobs=4`, L0 | 2.21 | 7.74: 4 gathers 3.6, `/dev/shm` 1.0, 4 workers at about 224 MB, 3.1 |
+| 100k, `n_jobs=1`, L1 CatBoost | 0.54 | 1.90 |
+
+**Where the guard runs (review 7, finding 1).** Once, from `TMLE._fit_prepared` (the single entry
+of `fit` and `_fit_levels`), as the last step before `_nuisances`, after the configuration
+refusals and the fold draw. `refit`, `_bootstrap_point_estimates`, the jackknife and replicate
+refits, `two_phase`'s design passes, refuter and assessment refits, and
+`_refit_configuration_refusal` never run it, so no nested refusal can be swallowed into a failed
+refit or a dropped replicate, and replay and assessment stay machine-independent. The check
+draws no random number. `planned_fits` shows the prediction as a preview line and never refuses.
+
+**Prediction (findings 2, 3, 5).** A frozen counts record (n, train rows, widths, keys, repeats,
+`delta`/intermediate, bootstrap B, cluster count, effective jobs, backend, band on or off) feeds
+`point_fit_memory(counts)` in a shared module (`estimators/_memory.py`), which also takes
+`band_bytes`, `training_rows` and `WORKER_BYTES` from the longitudinal guard (moved there, not
+copied). The prediction is `MARGIN x max(nuisance phase, band phase)`:
+
+- nuisance phase = `held + k x gather + shared + workers + c_vec x 8n + msm`:
+  - `held`: one `[A | W]` design while a whole mechanism design is live (`delta=` or an
+    intermediate);
+  - `gather = 8 x train_rows x width`, `train_rows` the largest training fold (n in sample and
+    with clusters), `width` the larger of the outcome and mechanism widths;
+  - `k = min(effective jobs, folds)` (1 in sample);
+  - `shared`: with a process backend and `k > 1`, the memmapped copies (1 design, 3 with `delta=`
+    or an intermediate); zero under the threading backend, read from joblib's active backend;
+  - `workers = k x WORKER_BYTES` on a process backend;
+  - `c_vec x 8n`: the per-key fold predictions and the kept per-repeat estimates and nuisances;
+  - `msm`: `continuous_msm_memory(...) x copies` on a continuous-dose MSM, summed here (the phases
+    overlap), with one refusal naming both parts; `refuse_continuous_msm_memory` becomes the
+    term's source, not a second check;
+  - bootstrap: `min(j, B) x (data copy + min(j, F) x gather)` plus workers; cluster jackknife:
+    `min(j, G) x (subset copy + gather)`.
+- band phase = `band_bytes + c_vec x 8n`.
+
+`MARGIN` and `FACTOR` are read off the records by a generator script (as
+`tests/diagnostics/x106_j2d_memory/generate.py` does), and a test checks the literals.
+
+**Calibration cells to add** (cloud, harness, L0 unless named): 300k `n_jobs=4`; 100k
+`n_jobs=2`; `delta=` at `n_jobs=1` and 4; bootstrap B = 4 at `n_jobs=4`; an intermediate cell;
+one default-library cell at 100k x 100 `n_jobs=1` (its ratio to the prediction is reported; an
+allowance is added only above 2, finding 6b). A brief goes to a Sonnet runner if the cells pass
+an hour.
+
+**Scope (finding 4).** A class flag `_point_memory_guard` on `TMLE` (False on `CTMLE`,
+`RieszTMLE`, `AdaptiveIPTW`). `_resolve_estimands_for_data` keeps refusing an explicit budget
+when the flag is false or the composition is out of scope, naming it:
+
+| route | after B3 |
+| --- | --- |
+| `TMLE`, scalar binary or categorical treatment; cross-fitted or in sample; repeats; fold targeting; strata; clusters; `delta=`; intermediate; bootstrap; jackknife | guarded |
+| `TMLE` with a continuous-dose MSM | guarded, MSM term summed |
+| `TMLE` with a continuous treatment (density) or a policy | guarded for the gathers; the binned-density check reads the budget (threaded into `_density_checks`) |
+| `TMLE` with a vector treatment or `learned_rule=` | explicit budget refused by name; the always-on check skipped |
+| `DRTMLE` without `evaluation=`, not foldwise | guarded if one measured cell agrees, otherwise refused |
+| `CTMLE`, `RieszTMLE`, EP, `AdaptiveIPTW`, ATMLE | refuse as now (CTMLE text at `ctmle.py:875-878` updated) |
+| `DoseResponseTMLE`, mediation | unchanged; the check is not put inside `fit_nuisances` |
+
+**Defaults (finding 6).** Always on at the outermost fit (budget = memory available now), with
+`max_memory_bytes=` as the escape hatch; the guide notes that some hosts under-report reclaimable
+memory and that warm loky workers are counted again (conservative). No allowance for user
+learners.
+
+**Error (finding 7).** `PointMemoryError(MethodConfigurationError)` with `predicted` and
+`budget`, `RefusalReason.INVALID_DECLARATION`, and a shared sentence for the refusal and the
+preview: it counts the arrays the fit holds; a learner's own working memory, the default
+library's included, is not counted, so a fit that passes can still run out of memory.
+
+**Tests (finding 8).** Traced peak <= prediction <= `FACTOR` x traced peak on 20,000 x 400 cells
+(binary, three arms, in sample, `delta=`, intermediate, `repeats=2`, strata, clusters) and one
+20,000 x 10 cell where band and vectors set the peak; a counting learner (outcome, treatment and
+missingness) sees zero fits one byte below the prediction and fits one byte above; hand-computed
+golden predictions and mutants (no `held`, n/F rows, no `k`, no band, no shared copy) each break
+a golden value or a bound; exactly one check per `fit`, zero from every nested path, and with
+`available_memory` patched low after the outer check a jackknife and a bootstrap fit return the
+unpatched intervals; budget threading into the density check and the MSM sum; each out-of-scope
+engine and composition refuses by name; `available_memory` `None` checks nothing. Library tier;
+the module joins `tests/docs_map.py`.
+
+**Docs (finding 9).** `run-time-and-memory.md` "Set a memory limit" (the point fit, what it
+counts, what it leaves out, the engines that still refuse); `settings.md` `max_memory_bytes` row;
+`memory_budget_refusal`'s list; a "Memory" section in the point-TMLE technical reference with the
+formula, constants and calibration records. Study moved: none (the check consumes no RNG and sits
+outside `_preflight_fit_configuration`).
 
 ## 9. Open questions
 

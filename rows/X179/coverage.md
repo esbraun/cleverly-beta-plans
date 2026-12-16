@@ -86,12 +86,26 @@ ATE only) is checked under C2.
 | density / ratio_balance on the density route (density_bins=40) | 28 s / 1.4 s | under the fit's own 6 GB peak |
 
 Harness cells (route `probes/scale/learners_route.py`, specs in `scale/specs/`, brief
-`scale/brief.md`): R1-default, R1-history, R0-glm, R1-glm, pending runners. LTMLE history at R0
-(route `probes/scale/ltmle_learners_route.py`, 5 nodes, p = 100, L0): first run `LOADED` (another
-probe ran beside it) took 610 s for the history call against a 122 s fit, with a 175 s plan stage
-whose estimate said "at most 230 s"; an unloaded rerun is pending. The default density
-route refuses at 100k x 100 through its memory guard with a named remedy (`density_bins=44` or
-fewer): a fit-side guard, X156/X158's surface, not filed here.
+`scale/brief.md`, cleverly-tmle 5535a74b, 4 cloud cores, none `LOADED`; records in `scale/a/`
+and `scale/b/`):
+
+| cell | fit (build) | `learners()` cold call | learner fits | peak RSS |
+| --- | --- | --- | --- | --- |
+| R1-default (CatBoost fit, default checks and swaps) | 187 s | **did not finish in 17,783 s** (cell killed at its 5 h budget): X179-F1 at scale, past the 4 h usability line with no cost stated | not counted (censored) | 3.11 GB (plan stage) |
+| R1-glm (CatBoost fit, default checks, `alternatives={"glm": GLM()}`) | 155 s | 8,853 s (2.46 h, 57 times the fit; 87 refits, about 102 s each, under 1.3 times the fit) | 1,662 | 3.06 GB |
+| R0-glm (logistic fit, the same call) | | 1,137 s | 262 | 2.77 GB |
+| R1-history (CatBoost fit, history test only) | 167 s | 23.6 s | 0 | 3.11 GB |
+
+R1-glm stays under the 4 h line and each refit under the refit rule, so drift's 80 refits at R1
+are its normal cost; the F1 fix states that cost on the plan (default-library fits counted,
+time where X138's cost model prices it). R1 calibration flags the CatBoost propensity (slope
+0.846, interval 0.819 to 0.874) and outcome (0.919, 0.898 to 0.940): a reading at n = 100k,
+not a tool defect.
+
+LTMLE history at R0 (route `probes/scale/ltmle_learners_route.py`, 5 nodes, p = 100, L0): 566 s
+unloaded against a 133 s fit (`scale/local/R0-ltmle-history/record.json`): X179-F7. The default
+density route refuses at 100k x 100 through its memory guard with a named remedy
+(`density_bins=44` or fewer): a fit-side guard, X156/X158's surface, not filed here.
 
 ## C7 API consistency
 

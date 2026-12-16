@@ -124,6 +124,12 @@ Docs-waiver: same_half: a value of the study-only private `_mutation` hook of `_
 - `tests/unit/test_survival_calibration_continuous_registry.py`, `test_censored_pit.py` and the
   Part B tests pin the fail-only verdict. A licensed non-rejection is now `None` with its scope
   sentence, where it used to be `True`.
+- Guards main added while this waited, each with its reason:
+  - `tests/unit/test_few_cluster_reference.py` `ALLOWED`: `survival/_pit.py`'s one-sided normal p-value, a diagnostic and not an interval.
+  - `tests/unit/test_assessment_cache_budget.py`: the split's seeding sites, which take a `SeedSequence` from `_local_seed` and never `None`, and the split regressor's direct fit, a post-fit check that is never cached.
+  - `tests/unit/test_keep_learners_sites.py` `ALLOWED`: `split_test`, a post-fit check that keeps nothing.
+  - `tests/canonical/clause-bindings.csv`: the three witnesses the property-differential search found for `survival-calibration-local`.
+  - `interval-audit-screen.csv` and `asymmetric-audit-screen.csv`: the study's rows from `screen_row`.
 - No threshold was changed and no assertion was loosened.
 
 Merge order: after Fix-21 (#1082), which carried Part A and is on main. Part C follows in its own pull request.
