@@ -25,15 +25,19 @@
   byte-identical; 30k fit time +11% (0.5 s, row gathers from F-ordered covariates; +3% at 100k).
   Fix-table 9ab closed.
 - Part 3 (point `max_memory_bytes` for continuous treatments, X136's handover): plan
-  `plan-part3.md` rev 4.1, READY after four reviews (review 4 READY WITH NITS, taken). Pilot and
-  the reviews' model checks in `part3-pilot/`. Next: wait for #1189, then the term pilot on the
-  four traced cells (L0), implementation, calibration run, PR.
+  `plan-part3.md` rev 4.1 (plans #1663). Term pilot passed (`part3-pilot/term-pilot.out`, all
+  four traced cells under 1.0). Code PR cleverly-tmle #1192 (branch `claude/x142-part3`), CI
+  running. Calibration: 17 A4 cells via `point_mtp_route.py` (records in
+  `external-review/.../evidence/X136/A4-calibration/C-*.json`, specs and summary in
+  `part3-measurements/`); every checked record at or under its prediction, MARGIN 1.35 and
+  FACTOR 2.0 unchanged. Deviations: C-d300 at 300k x 20, C-d100-j3 as C-d50-j3 (15 GB machine).
+  Implementation review NOT READY (one major: earlier draws' MSM arrays), all findings taken.
 - Follow-up noted by part 2 review 1: learner copies (R1 CatBoost at 33.8 designs) and a
   ScreenedLearner route are outside part 2's table claim; part 3 or 9z re-baselines them.
-- Open PRs: none.
+- Open PRs: cleverly-tmle #1192.
 - Running jobs: none.
-- Next step: part 3 term pilot on the four traced cells (L0, plan section 3), then implement
-  on cleverly-tmle `claude/x142-part3`; then plan 9z (depends on X95, re-baselines after part 2).
+- Next step: merge #1192 on green CI, open the part 3 results plans PR from
+  `claude/x142-part3-results`, then plan 9z (depends on X95, re-baselines after part 2).
 
 ## Log
 
@@ -59,3 +63,5 @@ One dated entry per step, newest last.
 - 2026-12-16: part 3 planned: rev 1 to rev 4.1 over four reviews (model terms for the hazard
   table, knot reading, kept density, classifier stack, block and step arrays); READY.
 - 2026-12-16: cleverly-tmle #1189 merged (9y); fix-table 9y closed.
+- 2026-12-16: part 3 term pilot passed; implemented; calibration run (17 cells); implementation
+  review taken; PR cleverly-tmle #1192.
