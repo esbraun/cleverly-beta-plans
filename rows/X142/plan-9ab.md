@@ -1,6 +1,6 @@
 # X142 9ab plan: the vector point MTP fit's whole designs
 
-Rev 2, 2026-12-16 (plan review 1: NOT READY, 1 major, 4 minors, 3 nits; all taken). Owner: X142. Fix-table entry 9ab (X143-C12d, found by the 9y plan). Comparison
+Rev 2.1, 2026-12-16 (plan review 1: NOT READY, 1 major, 4 minors, 3 nits; review 2: READY WITH NITS, 2 minors, 3 nits; all taken). Owner: X142. Fix-table entry 9ab (X143-C12d, found by the 9y plan). Comparison
 plan under the scaling rules of `external-review/library-audit-2026-12-06/README.md` section 4.
 It builds on 9y (cleverly-tmle #1189): the two together bring the vector fit under the line.
 
@@ -11,7 +11,9 @@ peaks at 4.31 designs above its frame at 100k x 100 (`diag_fitmem3.out`), about 
 1M x 100 against the 8 GB line. A design is `8 n w` bytes with `w = 357` encoded columns.
 
 The pilot (`9ab-pilot/peak_snapshot.py`: a profile hook that snapshots tracemalloc each time
-the traced memory passes its last high by 5%) at 5k x 100 on the 9y branch found, at the peak:
+the traced memory passes its last high by 5%) at 5k x 100 on the 9y branch found, at the peak
+(output in `9ab-pilot/snap5k.out`, which also holds the 9y + 9ab run: 4.80 designs traced
+become 2.73):
 
 | what is live | designs |
 | --- | --- |
@@ -51,8 +53,11 @@ vector treatment `counterfactual_design` (whole arrays), with a comment citing
 mechanism design, one whole counterfactual design per policy component and a gather during the
 missingness or intermediate cross-fit, about 4 designs. The branch is removed, so a vector takes
 the scalar's `counterfactual_rows` line. `tests/unit/test_point_vector_coarsened.py`'s controls
-mc1 and mc2 slice these designs (`value[:, 1:]`, `np.delete(value, 1, axis=1)`) and read them
-through `.rows()` instead; mc3, which matches the source line, follows the new line.
+mc1 and mc2 slice these designs (`value[:, 1:]`, `np.delete(value, 1, axis=1)`). After the
+change `_mechanism_designs` returns a mixed dict (the `"observed"` key an array, the shifted keys
+`RowDesign`s), so the mutated lines read every value through `_design_rows(value, None)`
+(`_design_rows(value, None)[:, 1:]`, `np.delete(_design_rows(value, None), 1, axis=1)`), which
+works on both and is already in `_nuisance`'s globals for the `mutate` recompilation; mc3, which matches the source line, follows the new line.
 
 Consumers: only `_nuisance.py` calls the two methods (near 2520, 2527, 3292, 3328, 3333, 4122,
 4125), and everything downstream goes through `_design_rows` or the prediction helpers, which
@@ -92,7 +97,7 @@ not merged), B = this branch.
 
 | cell | entry | n | runs | measure |
 | --- | --- | --- | --- | --- |
-| V-30, V-100 | X143 `diag_fitmem.py <n> vec` (with base and absolute VmHWM, `9y-measurements/diag_fitmem_abs.py`) | 30k, 100k | A, B x3 | `designs`, `hwm_MB`, fit time (medians) |
+| V-30, V-100 | X143 `diag_fitmem.py <n> vec` (with base and absolute VmHWM, `9ab-pilot/diag_fitmem_abs.py`) | 30k, 100k | A, B x3 | `designs`, `hwm_MB`, fit time (medians) |
 | V-1M | the same | 1M | B once | `hwm_MB`, base RSS, absolute VmHWM |
 | M-30 | `diag_fitmem.py 30000 mtp` | 30k | A, B | non-regression of the scalar fit |
 | Q-eq | the C12d law at 30k, `LogisticRegression(max_iter=200)` on every column | 30k | A, B | byte-identical estimates and SEs |
@@ -111,19 +116,28 @@ The harness gains:
 
 - vector cases (binary + continuous and categorical + continuous, with and without an
   intermediate) in `_row_cases`, `_observed_cases` and `_refusing_cases`. The counterfactual
-  values are a shift that differs from the observed components on every row, and the
-  intermediate level differs from the observed `Z`, so a block built from the wrong source shows;
+  values differ from the observed components on every row (the continuous component shifted and
+  the categorical or binary component set to another level on every row, so a swapped or wrong
+  indicator block shows too), and the intermediate level differs from the observed `Z`, so a
+  block built from the wrong source shows;
 - a vector classifier-route MTP fit and a vector `delta=` + `intermediate=` fit in `FITS`, whose
   whole-fit results the harness compares bitwise with `_materialized` (the fast suite's
   end-to-end check);
-- a vector fit in `_backend_fits`, so a process pool pickles the vector `RowDesign`.
+- a vector fit in `_backend_fits`, so a process pool pickles the vector `RowDesign`;
+- a committed route check that the vector mechanism branch is gone (the bitwise comparison is
+  blind to it, since both routes would agree if the branch kept `counterfactual_design`): it spies
+  on `_nuisance.cross_fit_predictions` during the vector `delta=` + `intermediate=` fit and asserts
+  every shifted `predict_designs` value is a `RowDesign`; the vector fits also join
+  `SECONDARY_ROUTES`;
+- `test_a_dropped_intermediate_column_is_caught` parametrized over the vector intermediate fit,
+  so that control is committed rather than one-off.
 
 `tests/unit/test_point_vector_coarsened.py`'s mc1-mc3 are updated as in section 2.
 
 Mutation controls (one-off, recorded in the PR): the observed component block placed in the
-counterfactual `RowDesign`; the vector `level` dropped (the fit-level check, as
-`test_a_dropped_intermediate_column_is_caught` does for a scalar, on the vector fit); the block
-order swapped.
+counterfactual `RowDesign`; the vector `level` dropped (now also caught by the committed
+parametrized test above); the block order swapped; the vector mechanism branch restored (the
+route check must fail).
 
 Targeted runs: `test_counterfactual_row_designs.py`, `test_point_vector_coarsened.py`, every
 vector, joint and component module (564 tests on the prototype), and the MTP and policy modules
