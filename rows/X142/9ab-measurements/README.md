@@ -11,7 +11,7 @@ docstrings and the shape of `observed_rows`' level code). `run.sh` ran every cel
 | V-30 designs (median of 3) | 4.25 | 2.52 | - |
 | V-100 designs (median of 3) | 4.34 (1,236 MB) | 2.24 (637 MB) | B at most 2.6: met |
 | V-1M `hwm_MB` (B once) | - | 5,621 (1.97 designs; base RSS 3,812, absolute VmHWM 9,433) | under 8,000: met |
-| V-1M from the 30k-100k ladder (linear) | 14,100 | 6,060 | reported |
+| V-1M from the 30k-100k ladder (linear) | 12,460 | 6,050 | reported |
 | V-100 fit time (median) | 18.94 s | 19.53 s (+3.1%) | within 5%: met |
 | V-30 fit time (median of 5, `v30-rerun.out`) | 4.13 s | 4.60 s (+11%) | within 5%: missed by 0.47 s |
 | M-30 designs (scalar MTP) | 2.44 | 2.44 | B within A + 0.05: met |
