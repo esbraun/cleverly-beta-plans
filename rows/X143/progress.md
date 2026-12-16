@@ -9,7 +9,7 @@
   implementation reviews 1 and 2 answered; plan review 7 APPROVE. Gate 3 at 958323b8 missed by
   0.23 s on the plot; gate 5 under the X181 owner's median-of-five rule passes (plot median
   22.32 s vs 24.35 s, 0.68 GB, 100k table digests equal), `evidence/part2/README.md`.
-- Running jobs: none. Part 3 gate PASSED (`evidence/part3/README.md`).
+- Running jobs: part 5 C12 cells (thread scratchpad `p5/`). Part 3 gate PASSED (`evidence/part3/README.md`).
 - Open decisions: none.
 - Part 3 (point `covariate_balance` at wide p): MERGED as cleverly-tmle #1159 (284e64dd). One
   table copy (gate: 1.06 / 1.07 copies against main's 3.04, 30-35% faster, digests equal;
@@ -21,7 +21,11 @@
   (two arms) and 46 s (three arms) at one thread, about 0.5 copies, agreeing to 1e-13 within
   the kappa <= 1e4 contract domain. Open decision D4 (card in the thread): the no-refit time line
   at p = 300 (90 s against a 72.2 s line, 0.62 x the fit). Next: plan review 3, then code.
-- Part 5: C11 and C12 cells (`plan-part3.md` section 7). C13 stays open under X179-F1.
+- Part 5: C11 and C12 cells (`plan-part3.md` section 7), plans branch `claude/x143-part5`,
+  evidence `evidence/part5/README.md`, on cleverly-tmle main 3ca2c22a. Counting probe: every
+  named site reached; the placebo band's vector builders got their own cell, C12d. C11 PASS
+  (control refit 0.95x the fit, checks 3.98 s, 2.59 designs, ladder 7.36 GB at 1M). C12a-d
+  running. C13 stays open under X179-F1.
 - Open PRs: none on cleverly-tmle. Coordinator hold (12-15 21:19Z): no new cleverly-tmle PRs or
   pushes until lifted.
 - For X132: keyless layer rows (a pair with no finite row on one side, or a dropped stratum)

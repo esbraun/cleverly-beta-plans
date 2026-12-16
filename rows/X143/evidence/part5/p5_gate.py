@@ -15,7 +15,8 @@ plan's "4 cores"): no thread variable is set.
       The counting probe: one call with every named site wrapped, printing how often each ran,
       how many policy frames lazy_frame built, and the refits.
   p5_gate.py call <pickle> <cell> <warm repeats>
-      One cold call and <warm repeats> warm calls.  Per call: wall time, the refits (count and
+      One cold call and <warm repeats> warm calls, each on a fresh load of the pickle (the
+      result's assessment cache answers a repeated call on one object without running it).  Per call: wall time, the refits (count and
       time inside TMLE.refit), the psutil peak above the pre-call RSS (0.05 s sampler) and
       VmHWM above the pre-call RSS after a clear_refs reset.  P5_WARMUP=<small pickle>: one
       call of the same cell on it first (the memory reading: P5_WARMUP set, 0 warm repeats).
@@ -72,7 +73,9 @@ def fit(kind, n, reps, out):
         rng = np.random.default_rng(11)
         frame = frame.rename(columns={truth.design["treatment"]: "F"})
         frame["F"] = frame["F"].astype(float)
-        frame["D"] = p5_law.dose_mean(frame) + 0.5 * frame["F"] + rng.standard_normal(len(frame))
+        # The noise is clipped at +-4 so that D + 1 stays inside the +-6 band at every n.
+        noise = np.clip(rng.standard_normal(len(frame)), -4.0, 4.0)
+        frame["D"] = p5_law.dose_mean(frame) + 0.5 * frame["F"] + noise
         declared = dict(truth.design)
         declared.update(treatment=["F", "D"], continuous_treatment=["D"],
                         treatment_support={"D": Support(p5_law.lower, p5_law.upper)})
@@ -348,6 +351,13 @@ if os.environ.get("P5_WARMUP"):
     del small
 records = []
 for rep in range(reps + 1):
+    # A fresh copy of the fit for every call: the result's assessment cache would otherwise
+    # answer a repeated call without running it.
+    if rep:
+        del payload
+        gc.collect()
+        with open(sys.argv[2], "rb") as fh:
+            payload = pickle.load(fh)
     record = measured(cell, payload)
     record["rep"] = rep
     records.append(record)

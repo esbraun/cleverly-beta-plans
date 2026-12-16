@@ -1,0 +1,24 @@
+cleverly-tmle 3ca2c22a565214d1b0068a78947eb19a2b9a5bfb dirty=0 nproc=4 2026-12-16T03:37:53Z
+26a5d3d6700919ca31dc15bd9a0d2c1eb4703d274862ea5d1ffc2c95a032c1d4  /home/user/cleverly-beta-plans/rows/X143/evidence/part5/p5_gate.py
+a1c03d0d9aca018fa222800a39de5cddd17535fe29b6119cec7cb65762b2ed69  /home/user/cleverly-beta-plans/rows/X143/evidence/part5/p5_law.py
+42c7311b7f4a2ed1a631df011a5354ea94c1384eb9e7d214ab371a299383c7c3  /tmp/claude-0/-home-user/5b2ac308-9873-57f8-a3ad-b2d9ab73ba19/scratchpad/p5/fits/ate_100k.pkl
+== c11 100k timing load 2.69 2.08 1.83 03:37:53
+{"call_s": 11.752, "refits": 1, "refit_s": 7.228, "outside_refits_s": 4.524, "peak_MB": 595, "hwm_MB": 737, "pre_MB": 594, "error": null, "result": "RefutationResult", "rep": 0}
+{"call_s": 2.142, "refits": 0, "refit_s": 0.0, "outside_refits_s": 2.142, "peak_MB": 590, "hwm_MB": 732, "pre_MB": 603, "error": null, "result": "RefutationResult", "rep": 1}
+{"call_s": 2.069, "refits": 0, "refit_s": 0.0, "outside_refits_s": 2.069, "peak_MB": 568, "hwm_MB": 710, "pre_MB": 625, "error": null, "result": "RefutationResult", "rep": 2}
+{"call_s": 1.845, "refits": 0, "refit_s": 0.0, "outside_refits_s": 1.845, "peak_MB": 568, "hwm_MB": 710, "pre_MB": 625, "error": null, "result": "RefutationResult", "rep": 3}
+SUMMARY {"cell": "c11", "pickle": "ate_100k.pkl", "n": 100000, "design_MB": 284.8, "fit_warm_median_s": 7.15501153400146, "cold_s": 11.752, "warm_s": [2.142, 2.069, 1.845], "warm_median_s": 2.069, "refits": [1, 0, 0, 0], "warm_median_refit_s": 0.0, "warm_median_outside_s": 2.069, "peak_max_MB": 595, "hwm_max_MB": 737, "peak_designs": 2.089, "errors": ["None"]}
+== c11 100k memory load 2.41 2.06 1.82 03:38:14
+{"call_s": 10.883, "refits": 1, "refit_s": 6.849, "outside_refits_s": 4.034, "peak_MB": 581, "hwm_MB": 723, "pre_MB": 614, "error": null, "result": "RefutationResult", "rep": 0}
+SUMMARY {"cell": "c11", "pickle": "ate_100k.pkl", "n": 100000, "design_MB": 284.8, "fit_warm_median_s": 7.15501153400146, "cold_s": 10.883, "warm_s": [10.883], "warm_median_s": 10.883, "refits": [1], "warm_median_refit_s": 6.849, "warm_median_outside_s": 4.034, "peak_max_MB": 581, "hwm_max_MB": 723, "peak_designs": 2.04, "errors": ["None"]}
+cea9e71f5966b0d267c641997fce53b472636f629dc053378b2b955b3356fda1  /tmp/claude-0/-home-user/5b2ac308-9873-57f8-a3ad-b2d9ab73ba19/scratchpad/p5/fits/ate_30k.pkl
+== c11 30k timing load 2.32 2.06 1.83 03:38:28
+{"call_s": 3.025, "refits": 1, "refit_s": 1.707, "outside_refits_s": 1.319, "peak_MB": 181, "hwm_MB": 223, "pre_MB": 343, "error": null, "result": "RefutationResult", "rep": 0}
+{"call_s": 0.669, "refits": 0, "refit_s": 0.0, "outside_refits_s": 0.669, "peak_MB": 170, "hwm_MB": 213, "pre_MB": 365, "error": null, "result": "RefutationResult", "rep": 1}
+{"call_s": 0.608, "refits": 0, "refit_s": 0.0, "outside_refits_s": 0.608, "peak_MB": 170, "hwm_MB": 213, "pre_MB": 365, "error": null, "result": "RefutationResult", "rep": 2}
+{"call_s": 0.686, "refits": 0, "refit_s": 0.0, "outside_refits_s": 0.686, "peak_MB": 170, "hwm_MB": 213, "pre_MB": 365, "error": null, "result": "RefutationResult", "rep": 3}
+SUMMARY {"cell": "c11", "pickle": "ate_30k.pkl", "n": 30000, "design_MB": 85.4, "fit_warm_median_s": 1.6721514370001387, "cold_s": 3.025, "warm_s": [0.669, 0.608, 0.686], "warm_median_s": 0.669, "refits": [1, 0, 0, 0], "warm_median_refit_s": 0.0, "warm_median_outside_s": 0.669, "peak_max_MB": 181, "hwm_max_MB": 223, "peak_designs": 2.118, "errors": ["None"]}
+== c11 30k memory load 2.78 2.15 1.86 03:38:35
+{"call_s": 3.131, "refits": 1, "refit_s": 1.726, "outside_refits_s": 1.404, "peak_MB": 170, "hwm_MB": 213, "pre_MB": 363, "error": null, "result": "RefutationResult", "rep": 0}
+SUMMARY {"cell": "c11", "pickle": "ate_30k.pkl", "n": 30000, "design_MB": 85.4, "fit_warm_median_s": 1.6721514370001387, "cold_s": 3.131, "warm_s": [3.131], "warm_median_s": 3.131, "refits": [1], "warm_median_refit_s": 1.726, "warm_median_outside_s": 1.404, "peak_max_MB": 170, "hwm_max_MB": 213, "peak_designs": 1.99, "errors": ["None"]}
+DONE 3ca2c22a565214d1b0068a78947eb19a2b9a5bfb dirty=0 03:38:41

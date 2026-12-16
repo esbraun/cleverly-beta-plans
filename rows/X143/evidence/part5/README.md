@@ -32,9 +32,12 @@ argument, and none changes what a cell measures.
   vector builders of the placebo band, `PointBands._prepare_vector` and `_draw_vector`
   (`_band_placebo.py:438`, `535`; 455 and 540 at 5535a74b). A scalar dose never reaches them.
   They get their own call, **C12d**: `refute(tests=("placebo",))` on a point vector treatment, a
-  binary flag `F` (the law's binary treatment) and a dose `D = m(x) + 0.5 F + N(0, 1)`. Its
-  policies are `JointPolicy` shifts of `D` by 0.5 and 1.0, and `D` declares the same band. The
-  per-refit line and the memory lines judge it, as they judge C12b.
+  binary flag `F` (the law's binary treatment) and a dose `D = m(x) + 0.5 F + e`, with `e`
+  standard normal clipped at +-4. Its policies are `JointPolicy` shifts of `D` by 0.5 and 1.0,
+  and `D` declares the same band. (Amended before the timed run: the probe's unclipped `e` put
+  one row of the 30k fit past the band under the 1.0 shift, which the library refuses as
+  unidentified. The clip keeps `D + 1` inside the band; `count.out` repeats C12d on the
+  clipped law.) The per-refit line and the memory lines judge it, as they judge C12b.
 - **The judged quantities.** Refits are counted and timed inside `TMLE.refit`. The per-refit cost
   is the call's wall time over its refits, which counts the per-draw work outside the refit, C12's
   concern. C11 judges its one control refit by the per-refit line. The rest of the call (its wall
@@ -44,3 +47,25 @@ argument, and none changes what a cell measures.
   then one measured call. The memory readings are the psutil peak above the pre-call RSS, the
   input, and `VmHWM`. A design is the harness's `design_bytes` (n x (encoded width + 1) x 8).
   The fit's time is the warm median of one cold fit and 3 warm fits.
+
+## Run notes
+
+- **Fits** (`fits.out`, `fits_vec.out`; `gate5.sh fits`). Fit warm medians at 100k: ate 7.16 s,
+  mtp 25.77 s, vec 25.36 s; at 30k: 1.67, 5.45, 5.44 s. A design is 284.8 MB at 100k and
+  85.4 MB at 30k. The first vec fits in `fits.out` were refused (the band, see the C12d note) and
+  were redrawn on the clipped law in `fits_vec.out`.
+- **Fresh fit per call.** The first C11 run (`c11_cached.out`) reused one result object for the
+  repeats, and the result's assessment cache answered the warm calls without the control refit
+  (0 refits, 2 s). It is superseded. Every call now runs on a fresh load of the pickle.
+- **Judging** (`judge5.py <cell>.out`). Memory is the larger of the psutil peak and `VmHWM` above
+  the pre-call RSS, the maximum over a size's timing and memory processes. `VmHWM` is the larger
+  in every run so far: the 0.05 s sampler misses a short spike. The ladder is the straight line
+  through the 30k and 100k maxima, extrapolated to 1M rows.
+
+## Cells
+
+Verdicts at R0 (100k x 100); the ladder uses 30k x 100. Times are warm medians of three calls.
+
+| cell | call | fit | refits | judged time | line | memory at 100k | ladder at 1M | verdict |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| C11 | negative_control_outcome, pre-treatment (ate) | 7.16 s | 1 | refit 6.76 s (0.95x); checks 3.98 s | refit <= 9.30 s; checks <= 60 s | 738 MB, 2.59 designs | 7.36 GB | PASS |
