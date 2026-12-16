@@ -1,6 +1,6 @@
 # X142 9z plan: the dose-response curve and the continuous-dose MSM at 100k rows (X158-F9)
 
-Rev 4, 2026-12-16. Fix-table entry 9z, finding
+Rev 4.1, 2026-12-16. Fix-table entry 9z, finding
 [X158-F9](../../external-review/library-audit-2026-12-06/findings/X158-F9.md), evidence
 `audit-evidence-X158.md`, re-baseline `9z-pilot/README.md` (cleverly-tmle main 7deec9b9, after
 part 2's table fill and part 3's guard). Rev 4 answers the reviews of revs 1 to 3: the MSM's targeting
@@ -227,7 +227,7 @@ every per-node quantity is formed a row tile at a time and reduced.
   | `sensitivity/omitted_variable.py:2743, 2894-2975, 4445-4446` | read `msm.design`, `msm.weights`, `submodel.arms[level]` | none reached: `omitted_variable.py:559-565` refuses a continuous MSM; a test pins that refusal |
   | per-stratum estimates (`_stratum_estimates`, `tmle.py:10216-10234`, called for every group under strata at `tmle.py:8812-8816`) | builds each stratum's conditional submodel from `unscale_block(values[:, block], probability)` over every grid arm, then `_estimates_for(index=stratum rows)` slices the targeted fit and the submodel (`tmle.py:9947-9950`) | `msm_coefficients` reads only the submodel's observed block (`influence.py:5074-5098`), so the conditional submodel's grid arms become a pending `block(columns, scale)` operation on `NodeCovariates` that is never formed; the stratum's targeted values are a pending `restrict` read tile by tile, inside the tile set B5 counts |
   | `validation/_simulated_confounding_fixed.py:315-330, 365` | compares `fine_weights`, copies the design, `replace(state)` | compares and copies the compact arrays |
-  | `nuisance.outcome.shrunk(alpha)` to read `.observed` (`tmle.py:9938-9946`) | shrinks every arm | a pending `map`; only `.observed` is computed |
+  | `nuisance.outcome.shrunk(alpha)` to read `.observed` (`tmle.py:9938-9946`) | shrinks every arm | a pending `shrink`; only `.observed` is computed |
   | fold-wise targeting (`tmle.py:9365-9380`, `9700-9720`) | `_slice_fit`, `restrict`, then reassembles full arms | pending `restrict` and `stitch` |
   | fold evaluation (`tmle.py:9947-9960`) | `_slice_fit(targeted, index)`, `restrict(submodel, index)` | the same pending operations |
   | strata (`tmle.py:8755-8768`, `9300-9345`; `submodel.py:1670`, `1690`, `1875-1927`) | `S + 1` submodels, `stratify` stacks `K` blocks of `S p` columns | `NodeCovariates.stratify`, formed per tile |
@@ -236,9 +236,11 @@ every per-node quantity is formed a row tile at a time and reduced.
   Not sites: the `allclose` refusal at `msm.py:2144` (`working_model_means` refuses a continuous
   MSM at `msm.py:2137`); `_fold_evaluated_strata` (`tmle.py:10340`) and `_stratum_natural_course`
   (`tmle.py:10430`), because an MSM refuses fold evaluation
-  (`tests/unit/test_fold_evaluated_strata_refusals.py:150`); the band and bootstrap
-  (`validation/refute.py:1888` returns before the arms when `dose_values` is set). A test pins each
-  refusal.
+  (`tests/unit/test_fold_evaluated_strata_refusals.py:150`); bootstrap replicates and repeats,
+  which refit through the same fit path (`msm.py:1640-1645`) and so reach only the listed sites;
+  the simultaneous band, which reads influence curves only; and the placebo reference
+  (`validation/refute.py:1888`, `_msm_reference`), which returns before the arms when
+  `dose_values` is set. A test pins each refusal.
 - **B5. The count.** `continuous_msm_memory(n, K, p, strata, fold, layout)` is rewritten from
   the itemization in cause 3, checked by a traced pilot before the rewrite:
   - held: the per-fold initial predictions (1 per cell) and the targeted copy (1);
@@ -346,7 +348,10 @@ Acceptance:
   read from the fit, not from a prediction:
   - table: `8 x R x (c + h)` bytes, where `R` is the largest fold's record count
     (`sum(min(bin, h - 1) + 1)` over its training rows), `c` the design columns and `h` the
-    hazard indicators (1 on the index-only route), plus `8 x R x 4` for the target, source,
+    hazard indicators (1 on the index-only route; on the sparse route, `_sparse_route` at
+    `density.py:1455-1473`, the per-record width is `_record_columns(c, h, False, True)` as
+    `density_fit_memory` counts it; the probe records which route L0's and L1's treatment
+    learners took), plus `8 x R x 4` for the target, source,
     weight and unit vectors; times the folds fitted at once (1 at `n_jobs=1`). At R0, 17 bins:
     about 5.9 GB.
   - nodes: `8 n K` per copy; the curve one copy (`K` = 1,824 at R0, 1.46 GB), the MSM two
