@@ -2,6 +2,18 @@
 
 ## Current state
 
+### 2026-12-16 22:5x: Eric resumed all of X151 (card "Resume all of X151 now")
+
+- Three decision cards posted in the thread: ATT claim scope (rec E1, floor 24, 8 cells), family
+  bar (rec: run with the ~0.89 forecast stated, 2x R on rule 3' cells), F15-F17 acceptance (rec:
+  accept, add the k=6 and steep-tail families).
+- The floor-24 and re-pin patches apply cleanly to main 7deec9b9: cleverly-tmle branch
+  `claude/x151-f5-floor24` (6c811966 floor 24, 779c639e re-pin); `test_arm_leverage.py` passes.
+  No PR yet: the re-pin waits on the cards and the review-1 remediation.
+- Sequencing: `ATT_ARM_FLOOR` moves the ATT/ATC labels every post-release record carries, so the
+  twelve reruns pin `RUN` only after the floor is final (floor-24 commit merged, or floor 40
+  chosen). Otherwise they would run twice.
+
 ### 2026-12-16 resumed (thread "Audit positivity, truncation and balance (X177)")
 
 - No record of the twelve has usable output (see `fixes/regen/post-release.md`): every run was at
