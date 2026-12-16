@@ -3,7 +3,8 @@
 Written 2026-12-16 against `cleverly-tmle` `f152f0ce` and plans `rows/X141/plan.md` rev 9.
 Rev 2 (same day) folds in plan review 1 (`plan-review-1.md`: 0 blockers, 4 majors, 8 minors);
 rev 3 folds in plan review 2 (`plan-review-2.md`: 0 blockers, 3 majors, 6 minors); rev 4 folds
-in plan review 3 (`plan-review-3.md`: 0 blockers, 1 major, 3 minors).
+in plan review 3 (`plan-review-3.md`: 0 blockers, 1 major, 3 minors); rev 5 folds in plan
+review 4 (`plan-review-4.md`: 0 blockers, 1 major, 2 minors).
 Nothing in either repository was changed. Prototypes and the 10,000 profile are in this
 folder (`homotopy_prototype.py` is `homotopy3.py`; `homotopy2.py`, which ran the whole fits, is
 kept beside it); larger captures stayed in scratch. The implementation adds the prototype's
@@ -90,14 +91,15 @@ columns. One step (Efron et al. 2004, section 3.1; `sources-solver.md` section 1
 4. Move by the smallest of the entering time, the leaving time and the distance to the next
    grid penalty: `c_A += d w`, `r_I -= d v`, `lam -= d`.
 5. A column that enters takes `s_j = sign(r_j)`; after the next direction solve, `sign(w_j)`
-   must equal `s_j`; a mismatch means the column leaves at time 0 (the rule below), not a bail. A column
+   must equal `s_j`; a mismatch is a bail (the penalty is certified by today's route and the
+   homotopy restarts from that point). Review 4 showed that "leave at time 0" instead loops
+   until the knot cap. A column
    that leaves is set to exactly zero and gets `r = sign * lam`. Entering times are taken over
    non-negative values only (a time below zero is no time; one at zero enters now). There is no
    re-entry bar: in exact arithmetic a column that just left gets no entering time on the next
    step, and the rounding case (a just-dropped column re-entering at time 0) is caught by the
-   `sign(w_j)` check above, which bails and restarts from a certified point. An active column with
-   `c_i = 0` and `s_i w_i < 0` leaves at time 0; the knot cap bounds any 0-length enter/leave
-   cycle.
+   `sign(w_j)` check above, which bails and restarts from a certified point. Any other active column with `c_i = 0` and `s_i w_i < 0` leaves at time 0, and
+   may not re-enter at the same penalty (a narrow bar on that column only).
 
 The homotopy runs on the partialled problem `_RLoss` builds (the unpenalized columns already
 projected out), so it never sees them. When a grid penalty falls within rounding of a knot,
@@ -129,13 +131,11 @@ of 0 and a one-penalty grid keep today's code.
 rank-deficient binary fold, feature-sign grows the active set past the rank. Its singular
 active-set solve does not raise, it returns `|x| = 1.6e24`, and `_lasso` then starts `_newton`
 from that point. Started from the previous certified point, Newton certifies every penalty. The
-fix has two parts:
-
-1. `_lasso` starts Newton from whichever of feature-sign's input and output has the smaller
-   optimality residual.
-2. Feature-sign rejects a step whose active-set solve is singular or non-finite.
-
-With no bail budget, every bail goes through this route, so it must be sound. The details are
+fix: `_lasso` starts Newton from whichever of feature-sign's input and output has the smaller
+optimality residual. Review 4 prototyped it: alone it certifies penalties 94-99 (KKT/slack at
+most 0.93, `|x|` about 10). A second part (feature-sign rejecting singular steps) is not taken:
+it is not needed for the probe, and it moved fold risks by up to 1.1e-9 on near-duplicate
+designs that today's code solves. With no bail budget, every bail goes through this route, so it must be sound. The details are
 in `rows/X141/findings/X141-F1.md`.
 
 ### 3.2 Linear algebra (where the speed comes from)
@@ -427,9 +427,8 @@ and counters (`_homotopy(...)` returns them; `_RLoss.path` exposes `knots`, `bai
 7c. **X141-F1.** On the fold in `rows/X141/findings/X141-F1/bad_fold4.pkl` (copied into the test
    data), with the homotopy off, today's route certifies every penalty: KKT within the slack and
    `|x|` below 1e3.
-   - Mutation control: start Newton from feature-sign's output again. The test must fail, with
-     the refusal or the divergence.
-   - A second control: let feature-sign accept the singular step. The test must also fail.
+   - Mutation control: start Newton from feature-sign's output again. The test must fail at
+     penalty 94, with the refusal or the divergence (review 4 confirmed it does).
 7b. **Non-unique solutions.** A fixture with exact dependence among one fold's training columns:
    every accepted point meets the slack, and the hook's non-unique category classifies a
    homotopy-versus-feature-sign difference there (same fit and l1 norm, different
