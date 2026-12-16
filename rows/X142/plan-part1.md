@@ -1,6 +1,7 @@
 # X142 part 1 plan: the density checks' basis and projection (fix-table 9v: X179-F4, X179-F7)
 
-Rev 2, 2026-12-16 (plan review 1: NOT READY, 2 blockers, 4 majors, 5 minor/nit; all taken). Comparison plan under the scaling
+Rev 3, 2026-12-16 (plan review 1: NOT READY, 11 findings, taken in rev 2; plan review 2: NOT READY,
+6 findings, taken here). Comparison plan under the scaling
 [review procedure](../../external-review/scaling-assessment-2026-11-14/review-procedure.md).
 Owner: X142 thread. Baseline: cleverly-tmle main `e211f7cd`.
 
@@ -34,15 +35,18 @@ One object, `_Projection`, replaces `_orthonormal` and the pinv:
 1. **Build the basis in row blocks.** `coverage_basis` keeps its form choice (splines, linear, PCs;
    the spline transformers and PC loadings are fitted on all rows exactly as now) but returns the
    row map and `c` without materialising the design. Blocks of `b = max(4c, 8192)` rows are built
-   by the same map (`transform(rows)`) into a preallocated `(b, c)` buffer. A remainder block with
-   fewer than `c` rows is merged into the block before it, so every `Q_i` is `m_i x c` with
+   by the same map (`transform(rows)`). The block boundaries are fixed first: a remainder block with
+   fewer than `c` rows is merged into the block before it, and the buffer is then allocated at the
+   largest block, `(b + c - 1, c)` at most, so every `Q_i` is `m_i x c` with
    `m_i >= c`. When `n < c` (a user basis wider than the rows), there is one block and the reduced
    QR gives `Q` of `n x n`; the rank rule then runs on the `n x c` `R` unchanged.
 2. **Blocked Householder TSQR, without the back-multiply.** Each block `B_i = Q_i R_i`
    (`np.linalg.qr`, reduced); `Q_i` is written into a preallocated `(n, c)` array. The `R_i` are
    stacked and reduced by one more QR, `[R_1; ...; R_k] = Q_2 R`. `Q` is never formed as one
    matrix: `Q^T E = sum_i Q_2,i^T (Q_i^T E_i)` and `Q x = [Q_i (Q_2,i x)]`, both on `c`-row
-   operands, which saves the `2 n c^2` back-multiply. The stacked `R` and `Q_2` are `k c x c`, about
+   operands, which saves the `2 n c^2` back-multiply. Its price is the `Q_2` products inside every
+   redraw chunk, about `2 k c^2` per redraw (`k = n / b`), roughly `c / b` of the redraw work (5-10%
+   at `c` 401 to 771, `b = 8192`); since `M <= 3,999 < b` this is still a net saving. The stacked `R` and `Q_2` are `k c x c`, about
    `c / b` of `Q` each (under 10%; 0.6 GB at 1M x c = 771, stated in the reading). One block
    (`n <= b`) is one `np.linalg.qr` with `Q_2 = I`.
 3. **Rank rule on R.** `R = U_r diag(s) V^T` (SVD of a `c x c` matrix). `keep = s > s.max() *
@@ -73,13 +77,14 @@ One object, `_Projection`, replaces `_orthonormal` and the pinv:
 7. **One pass per node.** `run_history` takes `c` from the basis map's column count without
    building the design and passes it to the estimate; `dim(B)` in the plan reading becomes "at most
    c" (the test's own reading keeps the kept count; nothing reads `dim(B)` as the kept count,
-   review 1 item 9). `plan_only=True` builds no basis and no projection. A callable `history_basis`
-   is called on a slice of `min(n, 64)` rows to read `c`; if that raises or the width differs from
-   the full call's width, the plan reading says the width is unknown and the estimate is given
-   after the basis is built (the full call checks the width and refuses a mismatch, as now).
+   review 1 item 9). `plan_only=True` builds no projection. For the built-in basis it builds no
+   basis either (`c` is known from the form). A callable `history_basis` is called on all rows in
+   `plan_only` (the basis only, no QR, freed at once) to read `c`, since a callable fitted on its
+   input can change width on a slice without an error; in a full call the width is read from the
+   basis that is built anyway.
 8. **The estimate bounds the call.** `redraw_seconds` becomes `history_seconds`: the redraws as
-   now plus the basis and TSQR, priced at a measured rate the way `redraw_rate()` is (`2 n c^2`
-   flops for the QR, the basis at a per-cell rate from a one-off small timing, cached). The reading
+   now plus the basis and TSQR, priced at a measured rate the way `redraw_rate()` is (`4 n c^2`
+   flops for the QR, geqrf plus orgqr; `2 k c^2` per redraw for the `Q_2` products, the basis at a per-cell rate from a one-off small timing, cached). The reading
    says "at most N s" for the whole call. The warning moves from per node to per call (the sum over
    nodes) and is raised before the first node runs.
 
@@ -137,19 +142,20 @@ Acceptance, fixed now:
   10k/100k/300k/1M linear with slope at most half the baseline's 11.6 KB/row; H-P under 1 copy;
   H-L under 2 widest-history-designs above the fit.
 - **Time (F7):** H-L history stage at most 0.70 x the baseline's 566 s (one pass removed, the
-  back-multiply skipped; arithmetic gives about 0.64, the margin covers noise from the pilot);
+  back-multiply skipped; arithmetic gives about 0.67 after the per-redraw `Q_2` products, the
+  margin covers noise sized by the pilot);
   H-S at 10k at most 1.1 x the baseline; `plan_only` under 5 s at R0; the printed bound at least
   the measured call on every cell, and at most 3x it on calls whose nodes run to `M` (where the
   sequential stop fires the bound is the stated maximum, not a prediction).
 - **Equivalence:** on the study and acceptance cells, the statistic, `null_mean`, `draws`,
   `stopped`, `columns` and the coverage global statistics equal the baseline to `rtol = 1e-9` and
-  the p-values exactly, on the same seed stream, provided the smallest kept singular value is at
-  least `1e3 max(n, c) eps s_max` (checked and printed per cell). Nearer the cut both codes are at
-  noise level (a kept direction's angle error is about `eps ||B|| / s`): there the statistic is
-  compared to a reference computed in extended precision (`mpmath` QR of a small fixture) with
-  tolerance `100 eps kappa_kept |stat|`, a kept count may differ only when a singular value lies
-  within `10 eps s_max` of the cut, and p-values may differ by the draws whose tie comparison
-  (rtol 1e-10) flips. Coverage local statistics are compared separately (section 6), since they
+  the p-values exactly, on the same seed stream, provided `kappa_kept = s_max / s_min_kept <= 1e6`
+  (printed per cell; review 2 measured 1e-8 differences already at `1e3` times the cut, the error
+  scaling as `eps kappa_kept`). Above `1e6` both codes are at noise level: the statistic must agree
+  with the baseline within `10 eps kappa_kept |stat|`, a kept count may differ only when a singular
+  value lies within `10 eps s_max` of the cut, and p-values may differ by the draws whose tie or
+  exceedance comparison flips. Near-cut correctness is checked against an exact reference
+  (section 6), not against the baseline. Coverage local statistics are compared separately (section 6), since they
   change by design where `pinv` kept a sub-cut direction.
 
 ## 6. Tests
@@ -158,11 +164,14 @@ Acceptance, fixed now:
   random spline, linear and PC bases, well conditioned; an exactly duplicated column; `n <= b` (one
   block), `n` a non-multiple of `b`, a remainder block shorter than `c` (merged), and `n < c`;
   binary and three-level history; coverage global.
-- Near-cut witnesses against the extended-precision reference: two columns differing by 1e-9
-  (kept: `s_min / s_max` about 3e-10, above the cut) and by 1e-13 (dropped), calibrated so the
-  first stays kept and the second drops at the test's `n`.
+- Near-cut witnesses against an exact reference: a small fixture (n about 50) with dyadic,
+  exactly representable entries, two columns differing by `2^-j` times an integer vector, the
+  projection and statistic computed in `fractions.Fraction` arithmetic (no new dependency). Two
+  values of `j`, calibrated at the fixture's `n` (cut about 1.1e-14 there): one with the
+  difference's singular value well above the cut (kept, matches the exact value with the
+  direction kept) and one well below it (dropped, matches the exact value with it dropped).
 - The local-statistic correction: a spline basis with a full one-hot set plus the intercept, where
-  the new local coefficients match the extended-precision minimum-norm solution with the
+  the new local coefficients match the exact (`Fraction`, dyadic fixture) minimum-norm solution with the
   collinear direction dropped, and a mutation control (the old `np.linalg.pinv` operator) that
   must fail it. Well-conditioned bases: local statistics equal the old operator to `rtol 1e-9`.
 - Mutation controls: skipping the `Q_2` application must fail the equivalence test; drawing the
@@ -171,8 +180,8 @@ Acceptance, fixed now:
   `b`.
 - Memory: `tests/memory_budget.py` gate on `history_test` at n = 40,000, p = 50 (peak under 4
   copies of the basis), and `plan_only` builds no basis (spy).
-- A callable `history_basis` that fits on its input (a standardising transformer): the slice read
-  either gives the true width or the plan says unknown; never a wrong width.
+- A callable `history_basis` that fits on its input and changes width with the rows (a PCA keeping
+  a variance share): `plan_only` reports the width of the full-row call.
 - The printed bound covers a measured call on a small fixture run to `M` (a timing test with
   slack).
 - Existing tests that change: `test_t5j` (asserts "Estimated redraw time" and
@@ -197,7 +206,7 @@ regenerated in the same PR under a design review first (project rule), and the P
 
 ## 8. Rollback
 
-If a cell misses the time target but meets memory and equivalence, ship memory and the bound and
-record the time cell as stated-cost (section 3). If equivalence fails on a fixture, the TSQR route
+If a cell misses the time target but meets memory and equivalence, ship memory and the bound; F7's
+time line stays open pending Eric's decision (section 3). If equivalence fails on a fixture, the TSQR route
 is withdrawn and the fallback is the single-pass change (2.7, 2.8) and the blocked redraws (2.5)
 on the current SVD, with the local-statistic correction kept.
