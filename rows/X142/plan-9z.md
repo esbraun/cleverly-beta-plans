@@ -1,9 +1,9 @@
 # X142 9z plan: the dose-response curve and the continuous-dose MSM at 100k rows (X158-F9)
 
-Rev 3, 2026-12-16. Fix-table entry 9z, finding
+Rev 4, 2026-12-16. Fix-table entry 9z, finding
 [X158-F9](../../external-review/library-audit-2026-12-06/findings/X158-F9.md), evidence
 `audit-evidence-X158.md`, re-baseline `9z-pilot/README.md` (cleverly-tmle main 7deec9b9, after
-part 2's table fill and part 3's guard). Rev 3 answers both reviews (rev 1 and rev 2): the MSM's targeting
+part 2's table fill and part 3's guard). Rev 4 answers the reviews of revs 1 to 3: the MSM's targeting
 becomes a row-tiled node pass (Part B), the curve's budget covers the density table (Part C), the
 17-bin ladder gets its own cells, and the plan carries the 100k x 17-bin re-baseline and peak
 sites. That re-baseline shows the density's hazard table is the curve's peak at R0 (cause 6), so
@@ -125,8 +125,11 @@ is true, so the finding's "refuses only what truly would not fit" holds for it.
 
 Each row's design bytes are the same, and the learner sees the same rows, so the predictions
 are the same. Only the grouping of rows into calls changes, as it already does with `n`. At one
-BLAS thread each row's prediction is the same bytes; the contract in `cleverly.learners._threads`
-already says a multi-threaded library can differ in the last digit.
+BLAS thread each row's prediction is expected to be the same bytes; the contract in
+`cleverly.learners._threads` already says a multi-threaded library can differ in the last digit.
+A BLAS kernel can treat a chunk's remainder rows differently, so a row's position inside a chunk
+could change its last bit: exact equality is checked, and if a last bit differs, relative 1e-12
+(absolute floor 1e-14) governs and the PR says so.
 
 ### Part B: the continuous MSM targeted a row tile at a time
 
@@ -147,15 +150,20 @@ every per-node quantity is formed a row tile at a time and reduced.
   pickle at their own size for `n_jobs > 1` workers and `result.save()`, and load back the
   same, so a retarget after `loads()` sees the same layout. `__post_init__`'s checks run on the
   stored arrays, so they allocate nothing at `(n, K, p)` in the row-constant case, and per tile
-  in the other.
+  in the other. `MSMSet` stores `n` itself: `n` and `n_arms` read `design.shape` today
+  (`msm.py:1359-1365`), which a `(K, p)` block would answer wrongly. `check_stratified_msm_design`
+  (`_strata.py:504-510`), which evaluates and then subsets per stratum before the fit, reads the
+  compact arrays through `subset`.
 - **B3. Lazy node arms.** For this group the outcome's arms and the submodel's arms stop being
   `K` full-length vectors:
   - `nuisance.outcome` is an `InitialFit` whose `arms` is a `NodeArms` (a read-only
     `Mapping[float, FloatArray]` keyed by the same arm codes) over the per-fold initial
-    `NodePredictions` and a list of pending operations. The operations are the ones the
-    targeting code applies to arms today: `map` (as `shrunk(alpha)`), `stepped` (a logistic or
-    linear step along a covariate source and an `epsilon`), `restrict(rows)` and `stitch`.
-    Each appends to the list in O(1) and holds no array.
+    `NodePredictions` and a list of pending operations. The operations are named, never
+    opaque functions: `shrink(alpha)`, `stepped` (a logistic or linear step along the fitting
+    form's covariate source and an `epsilon`), `restrict(rows)` (rows of the data, mapped to
+    positions when a tile is read) and `stitch`. Each appends in O(1) and holds no array.
+    `NodeArms` is persistent: an operation returns a new object that shares the earlier prefix,
+    so a rejected one-step candidate or a best iterate keeps exactly the steps it was formed by.
   - The submodel's grid covariates are a `NodeCovariates` mapping of the same kind: `h phi` per
     node from the layout (the `(K, p)` block times the `(K,)` weight row, or a by-row tile), and
     the scoring `h phi / g` from the density at the nodes, per tile. It supports `restrict`,
@@ -168,16 +176,38 @@ every per-node quantity is formed a row tile at a time and reduced.
     iterating `.values()` raises `TypeError` naming the reader, so a reader this plan missed
     fails loudly in the tests instead of building the `(n, K)` matrix silently. The
     `check_arms` and `check_matching_arms` checks read the mapping's declared shape and keys.
-  - The solver changes in two places only: its two step functions (`iterative.py:1381-1386`,
-    logistic, and `1519-1521`, linear) call `stepped` on a `NodeArms` instead of looping over the
-    arms; the linear escape check (`iterative.py:1528`) runs as a tile pass at `materialize()`.
+  - The sites that iterate arms today, and how each dispatches on a `NodeArms` or
+    `NodeCovariates`:
+    - `InitialFit.map_arms` (`iterative.py:213-228`): `shrunk(alpha)` appends `shrink`; any other
+      function on a lazy mapping raises `TypeError`. Every logistic solver reaches `shrunk` before
+      its first step (`iterative.py:692`, `697`, `844`, `846`, `1183`, `1185`; `one_step.py:132`,
+      `244`) and after each step (`iterative.py:1385`).
+    - `_slice_fit` (`tmle.py:10586-10588`) and `_slice` (`targeting.py:988-990`) call
+      `map_arms(lambda values: values[index])` today; they call `restrict(index)` instead, so a
+      tile is never indexed with full-length row numbers.
+    - `check_arms` (`submodel.py:172-191`, from `InitialFit.__post_init__` and `Submodel`) and
+      `check_matching_arms` take the declared keys and row count from the mapping.
+    - `restrict`, `stitch`, `stratify` (`submodel.py:1670-1745`, `1875-1927`) dispatch to the
+      lazy operations.
+    - The two step functions (`iterative.py:1381-1386`, logistic; `1519-1521`, linear) call
+      `stepped` instead of looping over the arms.
+    - The linear escape warning (`iterative.py:1528`): `materialize()` takes the solve's method
+      and, under `"linear"`, scans the targeted values (not carried fits) tile by tile and warns
+      once per solve, as today (once per fold under fold-wise targeting).
+    - `materialize()` returns a new object and never writes into the initial
+      `NodePredictions`, so a retarget (`_retarget_detailed` solves again from
+      `nuisance.outcome`) and a re-truncation (which rebuilds the `NodeCovariates`) start from
+      the untouched initial values.
     No branch reads the arms for its step, score or classification (`iterative.py:700-735`,
     `870-900`, `1200-1240`, `one_step.py:144-165`, `_classify` at `iterative.py:1312`;
     `_rule_state` reads arms only for the `"mean"` group, `iterative.py:780-785`). The best
     iterate is a prefix of the recorded steps, and one-step targeting records only accepted
     candidates, so the pending list is the path the fit took.
   - The zero-density refusals (`targeting.py:454-472`) run as a tile pass over `g` at the nodes
-    before the solve, as today, and hold nothing.
+    before the solve, as today, and hold nothing. The tile reads `g` on a row subset through
+    `ConditionalDensity._density_on` (`density.py:1176`); `MixedDensity` (`density.py:1298-1390`)
+    gains the same method, or a test pins that a continuous MSM with `dose_atoms` is refused,
+    whichever the code shows is reached.
 - **B4. Every reader of the arrays or the arms, and its replacement.**
 
   | site | today | replacement |
@@ -194,7 +224,8 @@ every per-node quantity is formed a row tile at a time and reduced.
   | quadrature shift (`tmle.py:4990-5040`, `quadrature_shift` at `msm.py:1538`) | `column_stack` of the targeted arms | the coarse and fine projections from tile passes |
   | `_coefficients_on_constant_cells` via `_modifier_cells` (`tmle.py:10101`, `10146-10185`, `10835-10905`) | reshapes `msm.design` to `(n, K p)`, joins the weights, calls `subset` | the cells read the layout: one cell for a row-constant design and weights, by-row tiles otherwise |
   | exponentiated view (`estimators/base.py:1637`) | `_is_intercept(msm.design[:, :, column])` | the block's column, or a tile scan for a by-row design |
-  | `sensitivity/omitted_variable.py:2743, 2902-2975, 4445-4446` | read and compare `msm.design`, `msm.weights` | compare the stored arrays (the same layout on both sides), and tiles where it computes |
+  | `sensitivity/omitted_variable.py:2743, 2894-2975, 4445-4446` | read `msm.design`, `msm.weights`, `submodel.arms[level]` | none reached: `omitted_variable.py:559-565` refuses a continuous MSM; a test pins that refusal |
+  | per-stratum estimates (`_stratum_estimates`, `tmle.py:10216-10234`, called for every group under strata at `tmle.py:8812-8816`) | builds each stratum's conditional submodel from `unscale_block(values[:, block], probability)` over every grid arm, then `_estimates_for(index=stratum rows)` slices the targeted fit and the submodel (`tmle.py:9947-9950`) | `msm_coefficients` reads only the submodel's observed block (`influence.py:5074-5098`), so the conditional submodel's grid arms become a pending `block(columns, scale)` operation on `NodeCovariates` that is never formed; the stratum's targeted values are a pending `restrict` read tile by tile, inside the tile set B5 counts |
   | `validation/_simulated_confounding_fixed.py:315-330, 365` | compares `fine_weights`, copies the design, `replace(state)` | compares and copies the compact arrays |
   | `nuisance.outcome.shrunk(alpha)` to read `.observed` (`tmle.py:9938-9946`) | shrinks every arm | a pending `map`; only `.observed` is computed |
   | fold-wise targeting (`tmle.py:9365-9380`, `9700-9720`) | `_slice_fit`, `restrict`, then reassembles full arms | pending `restrict` and `stitch` |
@@ -202,8 +233,12 @@ every per-node quantity is formed a row tile at a time and reduced.
   | strata (`tmle.py:8755-8768`, `9300-9345`; `submodel.py:1670`, `1690`, `1875-1927`) | `S + 1` submodels, `stratify` stacks `K` blocks of `S p` columns | `NodeCovariates.stratify`, formed per tile |
   | missingness tilt (`sensitivity/_tilt_targeting.py:515-528`, through `missingness.py:1155`) | reads every targeted level | a test pins that it refuses a continuous MSM, or it reads tiles if it reaches one |
 
-  The `allclose` refusal at `msm.py:2144` is not a site: `working_model_means` refuses a
-  continuous MSM at `msm.py:2137`.
+  Not sites: the `allclose` refusal at `msm.py:2144` (`working_model_means` refuses a continuous
+  MSM at `msm.py:2137`); `_fold_evaluated_strata` (`tmle.py:10340`) and `_stratum_natural_course`
+  (`tmle.py:10430`), because an MSM refuses fold evaluation
+  (`tests/unit/test_fold_evaluated_strata_refusals.py:150`); the band and bootstrap
+  (`validation/refute.py:1888` returns before the arms when `dose_values` is set). A test pins each
+  refusal.
 - **B5. The count.** `continuous_msm_memory(n, K, p, strata, fold, layout)` is rewritten from
   the itemization in cause 3, checked by a traced pilot before the rewrite:
   - held: the per-fold initial predictions (1 per cell) and the targeted copy (1);
@@ -307,20 +342,34 @@ Acceptance:
   concurrent fit) and Eric's X168-F5 amendment (8 designs plus the per-node records the fit must
   keep): each line counts, on top, the density's largest training table (once per fold fitted at
   the same time) and the fit's node predictions (the initial and, for the MSM, the targeted
-  `(n, K)` values, one copy each). Every other copy is cut and judged.
+  `(n, K)` values, one copy each). Every other copy is cut and judged. The allowance, as a number
+  read from the fit, not from a prediction:
+  - table: `8 x R x (c + h)` bytes, where `R` is the largest fold's record count
+    (`sum(min(bin, h - 1) + 1)` over its training rows), `c` the design columns and `h` the
+    hazard indicators (1 on the index-only route), plus `8 x R x 4` for the target, source,
+    weight and unit vectors; times the folds fitted at once (1 at `n_jobs=1`). At R0, 17 bins:
+    about 5.9 GB.
+  - nodes: `8 n K` per copy; the curve one copy (`K` = 1,824 at R0, 1.46 GB), the MSM two
+    (`K` = 504, 0.81 GB).
 - **How the peak is measured:** one instrument, process RSS. The probe
-  (`rows/X142/9z-measurements/phase_peak.py`) reads `VmHWM` before the fit (the baseline, after
-  the data are prepared), resets it through `/proc/self/clear_refs` (value 5) when the density
-  fit of every fold returns (at `n_jobs=1` that is before the outcome stage:
-  `_nuisance.py:3020` then `3404`), and reads it again at the end. Then:
+  (`rows/X142/9z-measurements/phase_peak.py`), at `n_jobs=1`:
+  1. at the start of the fit: `malloc_trim(0)`, write 5 to `/proc/self/clear_refs`, check that
+     `VmHWM` now equals `VmRSS` (abort the probe otherwise), and take `VmRSS` as the baseline;
+  2. when the density fit of every fold returns (before the outcome stage: `_nuisance.py:3020`
+     then `3404`): read `VmHWM` (the density phase's peak), then `malloc_trim(0)` (so the heap
+     glibc keeps after freeing the table is not charged to the next phase), reset and check the
+     same way;
+  3. at the end: read `VmHWM` (the post-density peak).
+  Then:
   - the whole-fit peak minus the baseline, less the allowance, is under the lines (8 designs and
     3 GB at R0 and R1);
   - the post-density high-water mark minus the baseline, less the node allowance, is under the
     same lines; at R0 this is the part 9z's code moves;
   - the density phase's peak minus the baseline is at or under `density_fit_memory`'s
     prediction (the guard stays an upper bound);
-  - the 1M line is a fit of the post-density reading less the allowance over the 17-bin n
-    ladder, extrapolated to 1M, at most 8 GB.
+  - the 1M line, per route: a log-log line through the 30k and 100k points of the 17-bin series
+    (where `K` is fixed), of the post-density reading less the node allowance, extrapolated to
+    1M, at most 8 GB.
   tracemalloc is used only to locate sites. RSS includes native learner memory, so R1 (CatBoost)
   is read the same way.
 - **Peak, 100k x 20, 17 bins (72 columns, 8 designs is 461 MB):** the same reading; with the
