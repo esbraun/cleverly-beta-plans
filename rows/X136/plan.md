@@ -588,21 +588,23 @@ and so the study, so a 41 MB frame gives an 82 MB file: the data is stored twice
 **Decision (Eric).** The study keeps only the frame's columns that the design does not use, so
 a saved result stores the data once and no feature is lost.
 
-**Change.** `_source` holds the unused columns of a pandas or polars input to a design whose
-prepared data is `CausalData` (`PointTreatment`, `TrialWithExternalData`), selected by name
-(no copy of the used columns), or `None` when every column is used, the input is already
-prepared, or the design's data is not `CausalData` (nothing else reads `_source`). The used
-columns are every column the design names in a role, replicate and case-control declarations
-included. A score that names a design column is read from the prepared data when it is a numeric
-adjustment column held there as supplied (a duplicate reads its twin; a two-phase column filled
-outside phase two refuses as a non-finite score did); any other role is refused by name, since a
-score computed from adjustment columns cannot be the outcome, treatment, weights and the like.
+**Change (after implementation review 7).** `_source` holds the unused columns of a pandas or
+polars input to a `PointTreatment` study (pandas: a copy of only those columns), or `None` when
+every column is used, the input is already prepared, or the design is another one (nothing else
+reads `_source`; trial and mediation studies cannot take an external score). The used columns are
+the columns the design names in a role, replicate and case-control declarations included, except
+`phase_one=` columns and known `treatment_probabilities=` columns, which stay usable as a score.
+A score that names an adjustment column is read from the prepared covariates, bit-identical to
+main (a duplicate reads its twin; a phase-two-only column asks the user to name it in
+`phase_one=` if recorded on every row); the outcome, treatment, weights and other roles are
+refused by name, since a score computed from adjustment columns cannot be one of them.
 
 **Tests (library tier).** A saved point result on a 20,000 x 50 numeric frame is under 1.3x the
 frame's bytes (main about 2x), with a deliberate-mutation control that keeps the whole frame and
 fails the bound; the existing external-score tests stay green; polars input; a frame with no
-unused column keeps none and names that in the error; an adjustment column as the score; another
-role refused.
+unused column keeps none and names that in the error; adjustment columns (float, int, bool) as
+the score; another role refused; a structural test classifies every `PointTreatment` field; the
+phase-one, known-probability, trial and mediation cases.
 
 ## 9. Open questions
 
