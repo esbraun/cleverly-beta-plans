@@ -1,6 +1,6 @@
 # X142 9y plan: the point MTP fit's classifier-ratio memory
 
-Rev 3, 2026-12-16 (plan review 1: NOT READY, 2 majors, 7 minors, 3 nits; review 2: NOT READY, 1 major, 3 minors, 2 nits; all taken). Owner: X142. Fix-table entry 9y (X143-C12). Comparison plan under the scaling
+Rev 3.1, 2026-12-16 (plan review 1: NOT READY, 2 majors, 7 minors, 3 nits; review 2: NOT READY, 1 major, 3 minors, 2 nits; review 3: READY with 2 minors and a nit; all taken). Owner: X142. Fix-table entry 9y (X143-C12). Comparison plan under the scaling
 rules of `external-review/library-audit-2026-12-06/README.md` (time and memory lines, section 4).
 Ordered before part 3 (the continuous-treatment memory budget), because part 3 models this fit's
 peak and should calibrate on the peak this plan leaves.
@@ -53,7 +53,9 @@ array, review 1), so it is kept. The twelve sites that build the same frame thro
 callers (`Rule.rule`, `Stochastic.density_fn`, the MSM `design` and `weights` callables,
 `msm.py`, and `_band_placebo.py`); those direct callers now hold a source for the duration of
 the call (`source = lazy_frame(partial(_covariate_frame, data)); self.rule(source())`), so they
-get the same frame as every other callable (below). The four `frame_with(extra)` builders, all on the vector path,
+get the same frame as every other callable (below). In `msm.py`, `_arm_design` and
+`_arm_weights` take the source and call `source()` once per user-callable call, since one fit
+calls them for every dose node. The four `frame_with(extra)` builders, all on the vector path,
 keep their copy. No library code writes to the frame it receives (review 1 grepped every
 consumer).
 
@@ -62,24 +64,26 @@ frame per source, and policies share it. On pandas, each call of a source return
 `cache[0].copy(deep=False)` (detected by `type(frame).__module__.startswith("pandas")`, so a
 polars-only install imports no pandas; polars frames are immutable and are returned as cached).
 `lazy_frame` has 22 call sites, including the longitudinal `policy_frame` sources and the
-g-formula, so longitudinal callables gain the same isolation (section 8). The vector path's
-`GuardedSource` keeps its single `_frame`, whose accumulated violations depend on it, and is not
-changed; no caller relies on getting the same object from repeated calls (review 2 grepped).
-Each call returns a new
-frame over the same read-only block, so a callable's column replacement or `drop(inplace=True)`
-no longer leaks into the frame the next policy reads (before, the shared frame carried it). On
-pandas 3, copy-on-write then copies on any write (review 1 checked `.loc`, column replace and
-`fillna(inplace=True)` on the shallow copy: all succeed, and neither the base array nor the
-cached frame changes), so well-behaved and misbehaving callables both behave as before, without
-the cross-policy leak. (The shallow copy is what makes this work: pandas 3 copies before a write
-only while the parent `cache[0]` is alive; a frame over the read-only view with no live parent
-raises on a write.) The metadata per call is O(p). A callable that writes now costs one block
-copy (about one design, freed after the call) on each call, where it used to write in place into
-the shared frame; the acceptance cells use non-writing policies. Below pandas 3, an in-place write to existing values (`.loc`/`.iloc`
-setitem, `fillna(inplace=True)`, writes through a column Series, `.values` or `to_numpy()`)
-raises numpy's read-only error, where before it silently corrupted the shared frame. That change
-is stated in `_covariate_frame`'s docstring and on the pages that say what a callable receives
-(section 8).
+g-formula, so longitudinal callables gain the same isolation on pandas 3 (section 8). Their
+`policy_frame` is a writable copy, not the read-only view, so below pandas 3 a longitudinal
+callable's in-place value writes still reach the shared frame, as before; only column replacement
+and dropping are isolated there. The vector path's `GuardedSource` keeps its single `_frame`,
+whose accumulated violations depend on it, and is not changed; no caller relies on getting the
+same object from repeated calls (review 2 grepped). Each call returns a new frame over the same
+read-only block, so a callable's column replacement or `drop(inplace=True)` no longer leaks into
+the frame the next policy reads (before, the shared frame carried it). On pandas 3, copy-on-write
+then copies on any write (review 1 checked `.loc`, column replace and `fillna(inplace=True)` on
+the shallow copy: all succeed, and neither the base array nor the cached frame changes), so well-
+behaved and misbehaving callables both behave as before, without the cross-policy leak. (The
+shallow copy is what makes this work: pandas 3 copies before a write only while the parent
+`cache[0]` is alive; a frame over the read-only view with no live parent raises on a write.) The
+metadata per call is O(p). A callable that writes now costs one block copy (about one design,
+freed after the call) on each call, where it used to write in place into the shared frame; the
+acceptance cells use non-writing policies. Below pandas 3, an in-place write to existing values
+(`.loc`/`.iloc` setitem, `fillna(inplace=True)`, writes through a column Series, `.values` or
+`to_numpy()`) raises numpy's read-only error, where before it silently corrupted the shared frame.
+That change is stated in `_covariate_frame`'s docstring and on the pages that say what a callable
+receives (section 8).
 
 The layout differs in one case: covariates from `subset()` (fancy indexing) are C-order, so the
 view's columns are strided where `frame_like`'s were contiguous. Values and every reduction a
@@ -183,5 +187,6 @@ nothing; the Q-eq cell is the end-to-end check.
 - The frame a callable receives (a separate shallow frame per call over a read-only view: on
   pandas 3 a write copies first, as before; below pandas 3 a write to existing values raises):
   `docs/user-guide/estimands.md` and `policies.md` where they describe callables, the
-  longitudinal policy pages that describe `policy_frame` callables, and the docstrings of `Shift` (callable caps), `Support`, `Rule`, `Stochastic` and
+  longitudinal policy pages that describe `policy_frame` callables (isolated on pandas 3; below
+  it, value writes still reach the shared frame), and the docstrings of `Shift` (callable caps), `Support`, `Rule`, `Stochastic` and
   the MSM `design`/`weights` arguments.
