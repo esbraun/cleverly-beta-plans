@@ -37,7 +37,14 @@
   ScreenedLearner route are outside part 2's table claim; part 3 or 9z re-baselines them.
 - Open PRs: this plans results PR.
 - Running jobs: none.
-- Next step: plan 9z (X158-F9; depends on X95, re-baselines after part 2 and part 3).
+- 9z (X158-F9): plan `plan-9z.md` rev 4.1, READY after four Opus reviews (this plans PR).
+  Re-baseline at 100k x 17 bins in `9z-pilot/`: MSM 260 s and 27.8 designs; curve 1,155 s
+  (learner 17 s) and 22.4 designs, its peak the density's hazard table (5.9 GB). Open decision:
+  Eric's card (2026-12-16) on a memory-line allowance for the table and the node predictions, as
+  for X137 and X168-F5; work proceeds on the recommended option. Parts: A (one gather per fold,
+  64 MiB chunk), C (curve budget counts the table; study route takes `max_memory_bytes`), B (MSM
+  lazy node arms, row-tiled targeting).
+- Next step: 9z Part A (code branch `claude/x142-9z`, worktree on main 7deec9b9).
 
 ## Log
 
