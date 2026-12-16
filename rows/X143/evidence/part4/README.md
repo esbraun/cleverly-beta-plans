@@ -1,6 +1,6 @@
 # X143 part 4 evidence
 
-Gate of `plan-part4.md` rev 3.1 section 5, run 2026-12-16 00:55-03:00Z on a 4-core cloud
+Gate of `plan-part4.md` section 5 (rev 3.1; row S as amended in rev 3.2), run 2026-12-16 00:55-03:00Z on a 4-core cloud
 session. Nothing else ran, and the 1-minute load stayed at or below 1.12. The runner is
 `gate4.sh`, with the probe `p4_gate.py` (promoted from `proto2/measure2.py`). It compared main
 `5535a74b` (`p3base`) with the head `479592f3` (`p4gate`). Both were pinned, clean, detached
@@ -19,10 +19,10 @@ checkouts. Every out file records their commits and a sha256 of the probe.
 - **Fits:** the pickles of the thread's `p4/pk`; their sha256 sums are in the out files.
 - **Judging:** `judge4.py` applies the plan's lines to the out files.
 
-**Verdict: stopped at S, before D.** A1 to A5, B1, C1 to C7 and C-scaled pass. A4's time misses
-only the current 72.2 s line, which D4 decides. S runs, but it misses the clause "with none
-edited", as the S row below explains. Under the gate's rule a miss stops the run, so D, which is
-recorded and not judged, did not run.
+**Verdict: pass.** A1 to A5, B1, C1 to C7, C-scaled and S pass. A4's time passes the D4-yes
+line (144.5 s) and misses the current 72.2 s line, which D4 decides. The run first stopped at S
+on the clause "with none edited". The ruling `../../plan-part4-gate-s-ruling.md` found that clause
+a drafting error against section 4, and rev 3.2 amended the line. D was then recorded.
 
 | cell | line (plan section 5) | measured | expected (prototype) | verdict |
 | --- | --- | --- | --- | --- |
@@ -37,7 +37,7 @@ recorded and not judged, did not run.
 | C1 to C6, 14 keys | keys and whole texts equal; values within 1e-10; kappa <= 1e4; head time <= main, or both under 0.5 s | keys and texts equal on every key; worst 1.3e-14; kappa 993 to 8.8e3; head 0.02 to 0.52 s, main 0.25 to 200 s | worst 9.4e-14; kappa 993 to 8.8e3 | pass |
 | C7 separated fit | `singular` and its text equal on both | `singular`, one text, both commits | the same | pass |
 | C-scaled, s = 3e4 and 6e4 | head within 1e-10 of s = 1; 1e4 < kappa <= 1e10 | head drift at most 1.4e-13; main drift 3.7e-9 to 9.5e-7; kappa 9.1e8 to 3.8e9 | 1.4e-13 | pass |
-| S suite | the four plug-in modules pass, with none edited | 506 passed at the head, but two of the four modules are edited (below) | 504 passed, none edited | **miss: "none edited"** |
+| S suite | every test passes; the only edits are section 4's, each keeping main's value assertions at the same tolerance and floor (rev 3.2) | 506 passed at the head; two modules carry section 4's edits (below) | 504 passed, none edited | pass (ruling `plan-part4-gate-s-ruling.md`) |
 | D, 4 threads | recorded, not judged | A1 14.51 s (0.77 of one thread), A2 30.86 s (0.59), A4 55.67 s (0.53); OpenBLAS and OpenMP at 4 (`gateD.out`, run after the stop on the coordinator's request) | A1 9.5 s (0.59), A2 24.2 s (0.52), A4 44.4 s (0.49) | recorded |
 
 **C, per key** (`gateC.out`, `gateCk.out`).
@@ -61,7 +61,7 @@ kappa with the `_stacks` definition and gives 6.35e3 for C6, which matches secti
 6.4e3. It leaves the other cells unchanged. This change touches only the probe's `kappa` mode,
 so the `call` mode that produced `gateC.out`'s values and times is unchanged.
 
-**S: the miss and its diagnosis** (`gateS.out`, `gateS_main_modules.out`). The four modules pass
+**S: the first stop and its diagnosis** (`gateS.out`, `gateS_main_modules.out`). The four modules pass
 at the head: 506 tests, about 22 s. Two of them differ from main:
 
 - `test_omitted_variable_plugin_second_order.py` has 36 insertions and 14 deletions. W10 runs on
