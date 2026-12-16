@@ -1,6 +1,6 @@
 # X142 part 2 plan: the binned density's hazard table, filled in row blocks
 
-Rev 2, 2026-12-16 (plan review 1: NOT READY, 3 majors, 5 minors, 2 nits; all taken). Comparison plan under the scaling
+Rev 2.1, 2026-12-16 (plan review 1: NOT READY, 3 majors, 5 minors, 2 nits; all taken. Review 2: READY with three minors and three nits, all taken in 2.1). Comparison plan under the scaling
 [review procedure](../../external-review/scaling-assessment-2026-11-14/review-procedure.md).
 Owner: X142 thread. Baseline: cleverly-tmle main `69c0b783` (after part 1, #1184; part 1 did not
 touch `density.py`, so the pilot's `528e136b` and the baseline have the same `_long_expansion`).
@@ -35,8 +35,9 @@ Every density-route fit (a continuous treatment's binned density: point shifts, 
 ## 2. The change (bitwise-preserving)
 
 `_long_expansion`'s dense branch fills the table in row blocks of
-`m = max(1, 2^22 // (p + width))` records, from a module constant `_FILL_ELEMENTS = 1 << 22`
-(32 MB per block at most, at any width):
+`m = _fill_records(p, width) = max(1, _FILL_ELEMENTS // (p + width))` records, from a module
+constant `_FILL_ELEMENTS = 1 << 22` (32 MB per block at most, at any width). Tests patch
+`_fill_records` itself, so the block length in records is what they set:
 
 ```
 design[s:e, :p] = covariates[rows[s:e]]          # contiguous row writes
@@ -47,9 +48,10 @@ design[s:e, p + 1 :] = index[s:e, None] == arange(1, width)   # bool to float: 0
 Every entry gets the value it gets now (`np.take` and fancy indexing copy the same float64s;
 `np.equal(..., casting="unsafe")` into float writes 0.0 and 1.0, as the bool assignment does),
 so the table is byte-identical (`tobytes()`) to the current one, and every fit and estimate is
-unchanged bit for bit. A preallocated `m x p` buffer takes each block through
-`np.take(covariates, rows[s:e], axis=0, out=buffer)`, so no allocation per block; the bound is
-32 MB. The review's prototype matched the current table byte for byte on float64, float32,
+unchanged bit for bit. Each block's covariates come from `covariates[rows[s:e]]`, one block-sized
+temporary (no preallocated buffer: review 2 measured that `np.take(..., out=)` with the default
+`mode="raise"` buffers `out` and so allocates a second block). The fill's transient peak is one
+block plus its bool temporary, at most about 36 MB. The review's prototype matched the current table byte for byte on float64, float32,
 int64, int32, bool and float16 covariates, `index_only` both ways, n = 0, 1, 7, 50, 200, capped
 bins, block sizes 1, 3, 7, `-0.0` and NaN entries, F-order input and p = 0. The comments at
 `density.py:1573-1580`, which describe the column loop, are rewritten. The sparse
@@ -80,7 +82,7 @@ budget keep their X95 dependency.
 
 **Relation to 9z.** The dose curve and the MSM call the same `_long_expansion`, and X158 measured
 1,641 s of overhead for the 17-bin curve. Part 2 claims none of 9z's closing criteria; the 9z plan
-re-baselines after part 2 merges. This change is recorded in the fix table as a new X142 entry
+re-baselines after part 2 merges. This change is recorded in the fix table as entry 9aa
 (the hazard table fill, from X156's evidence, which filed no finding).
 
 ## 4. Alternatives considered
@@ -99,13 +101,17 @@ Same machine (4 cores), seeds and dependency versions; baseline `69c0b783` again
 | cell | entry | n | p | bins | runs | measure |
 | --- | --- | --- | --- | --- | --- | --- |
 | E-fill | `_long_expansion` alone: `rng = default_rng(0)`, covariates `rng.normal(size=(60000, 355))`, `bins = rng.integers(0, 34, 60000)`, `n_hazards = 34` | 60k | 355 | 34 | 5 A B B A pairs | wall (median of paired ratios), peak |
-| Q-eq | X136's probe cell (`part2-pilot/breakdown.py`): point TMLE, two shifts, `LogisticRegression` on every column, 3 folds | 20k | 100 | 10 | 1 each | estimate, SE, out-of-fold densities (equivalence) |
-| D-small | X156's pilot-den: point MTP, `ratio="density"`, default bins, L0 | 10k | 100 | default (167) | A B B A | wall (non-regression) |
-| D-30 | the same at `density_bins=17` | 30k | 100 | 17 | A B B A | wall; cProfile share in a separate diagnostic run |
+| Q-eq | `part2-pilot/q_eq.py`, derived from this plan's pilot `breakdown.py` (not X136's `fitted_probe.py`): point TMLE, two shifts, `LogisticRegression` on every column, 3 folds, BLAS threads 1 | 20k | 100 | 10 | 1 each | estimate, SE, out-of-fold densities (equivalence) |
+| D-small | X156's pilot-den: point MTP, `ratio="density"`, default bins, L0 | 10k | 100 | default (167) | one A B B A pair | wall, ratio of means (non-regression) |
+| D-30 | the same at `density_bins=17` | 30k | 100 | 17 | one A B B A pair | wall, ratio of means; cProfile share in a separate diagnostic run |
 | D-R0 | X156's R0-den17 harness cell (`rows/X142/X156-scale/specs/`) | 100k | 100 | 17 | baseline twice, candidate once | wall, overhead, peak |
 
 The L0 learner reads only `X[:, :5]` (`harness/learners.py:86-89`), so the D cells time the
 route and Q-eq, whose learner reads the whole table, carries the end-to-end equivalence.
+Q-eq captures the densities by wrapping `fit_conditional_density` and saving each returned
+`ConditionalDensity.probabilities` per call, and compares them with `tobytes()`. E-fill's table
+is about 1.05M records x 389 columns, about 3.3 GB per run over 20 runs: check free memory
+before it starts.
 
 Acceptance, fixed now:
 
@@ -122,7 +128,8 @@ Acceptance, fixed now:
 
 - Extend the existing bitwise `_stacked` test in `tests/unit/test_density_long_design.py` (no
   second reference copy), comparing with `tobytes()` (`array_equal` treats `-0.0` and `0.0` as
-  equal): `_FILL_ELEMENTS` monkeypatched to 1, 3 and 7 so blocks end inside a unit's records,
+  equal): `_fill_records` monkeypatched to return 1, 3 and 7 records (the test asserts the block length
+  it sees), so blocks end inside a unit's records,
   `index_only` both ways, an int and a float32 input, capped bins, n = 0 and 1.
 - The mutation control is a one-off run, recorded in the PR (a test cannot mutate production
   code): an off-by-one block end (`s:e - 1`) on a fixture whose skipped rows have nonzero
