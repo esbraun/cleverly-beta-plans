@@ -42,13 +42,13 @@ commands.
 cd /home/user/cleverly-tmle && git fetch origin claude/project-thread-8jhxx3-x170 \
   && git checkout 9cfc0cd6
 uv venv --python 3.13 && uv sync --locked --extra dev && uv pip install catboost psutil
-cd /home/user/cleverly-beta-plans && git fetch origin main && git checkout -B x170-remeasure PLANS_PIN
+cd /home/user/cleverly-beta-plans && git fetch origin claude/project-thread-8jhxx3-x170-brief main && git checkout -B x170-remeasure 13347602d
 mkdir -p /tmp/audit-X170-remeasure
-git worktree add -B claude/x170-remeasure /home/user/x170-results PLANS_PIN
+git worktree add -B claude/x170-remeasure /home/user/x170-results 13347602d
 ```
 
-PIN: cleverly-tmle `9cfc0cd6`; plans `PLANS_PIN` (on plans main). Results go to
-`/home/user/x170-results` (branch `claude/x170-remeasure`, from `PLANS_PIN`), never the checkout
+PIN: cleverly-tmle `9cfc0cd6`; plans `13347602d` (branch `claude/project-thread-8jhxx3-x170-brief`, kept until the cells are registered; its content is on main once the brief merges). Results go to
+`/home/user/x170-results` (branch `claude/x170-remeasure`, from `13347602d`), never the checkout
 the cells run from. `max_memory_bytes` in a spec is an integer; do not edit specs.
 
 ## Command (resumable)
