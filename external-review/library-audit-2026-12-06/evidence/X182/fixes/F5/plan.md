@@ -1,7 +1,7 @@
 # X182-F5 fix plan: a narrow `g_bounds` on an estimated mechanism reads experimental
 
 Rev 3 (plan reviews 1 and 2 remediated: [review-1.md](review-1.md), [review-2.md](review-2.md)). Finding:
-[X182-F5](../../../../external-review/library-audit-2026-12-06/findings/X182-F5.md) (blocker).
+[X182-F5](../../../../findings/X182-F5.md) (blocker).
 Base: cleverly-tmle `7fec4e78`. Branch: `claude/project-thread-luuit9` in both repositories.
 
 ## The rule

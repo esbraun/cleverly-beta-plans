@@ -1,7 +1,7 @@
 # X182-F8 study plan: in-sample clustered TMLE on the normal reference at 40 or more clusters
 
 Rev 3 (remediated declaration; awaits the third design review of guide/studies.md step 2).
-Finding: [X182-F8](../../../../external-review/library-audit-2026-12-06/findings/X182-F8.md) and
+Finding: [X182-F8](../../../../findings/X182-F8.md) and
 its triage. Declaration: cleverly-tmle branch `claude/x182-f8-study` at `882bc541` (Rev 1 was
 `7ea4b395`, Rev 2 `5f74bb8b`; off main `90ae450c`). Runner brief: [brief.md](brief.md).
 Reviews: [review-1.md](review-1.md), [review-2.md](review-2.md), [review-3.md](review-3.md) (clean; four minor brief fixes applied).

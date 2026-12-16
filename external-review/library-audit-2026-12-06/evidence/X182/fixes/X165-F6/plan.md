@@ -1,7 +1,7 @@
 # X165-F6 fix plan: one id per row family (G66)
 
 Rev 3, 2026-12-09 (reviews 1 and 2 remediated: [review-1.md](review-1.md)). Finding:
-[X165-F6](../../../../external-review/library-audit-2026-12-06/findings/X165-F6.md) (owner X182,
+[X165-F6](../../../../findings/X165-F6.md) (owner X182,
 the hot file `_support_rows.py`).
 
 ## Rule

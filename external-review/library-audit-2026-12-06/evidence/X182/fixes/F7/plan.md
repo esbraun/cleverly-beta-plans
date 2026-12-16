@@ -1,6 +1,6 @@
 # X182-F7 fix plan: a narrow `nuisance_bound` reads experimental
 
-Rev 2 (plan review 1 remediated: [review-1.md](review-1.md)). Finding: [X182-F7](../../../../external-review/library-audit-2026-12-06/findings/X182-F7.md)
+Rev 2 (plan review 1 remediated: [review-1.md](review-1.md)). Finding: [X182-F7](../../../../findings/X182-F7.md)
 (major, confirmed by probe p15). Builds on the X182-F5 fix (cleverly-tmle PR #1010); branch from
 main after it merges.
 
