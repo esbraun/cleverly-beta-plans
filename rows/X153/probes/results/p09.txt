@@ -1,9 +1,0 @@
-# p09_cost_warning.py at cleverly-tmle 5535a74b, default learner library, n = 100,000, p = 100
-tmle PlannedFits(fits=20, candidate fits=360, exact) default_core_hours None
-ctmle PlannedFits(fits=at most 126275, candidate fits=2272950, upper bound) default_core_hours None
-ctmle_ordered PlannedFits(fits=at most 5025, candidate fits=47950, upper bound) default_core_hours None
-drtmle PlannedFits(fits=at most 3170, candidate fits=57060, upper bound) default_core_hours None
-# An earlier version of this probe ran the default greedy fit with CostWarning raised to an
-# error: after more than 9 minutes it had raised no CostWarning (stopped by hand). With
-# default_core_hours None the cost check has nothing to price, so it never warns.
-# ctmle.py and drtmle.py carry no @cost_checked of their own; CTMLE and DRTMLE subclass TMLE.

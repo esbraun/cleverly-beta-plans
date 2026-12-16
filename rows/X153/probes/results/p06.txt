@@ -1,3 +1,0 @@
-n=5000 p=20: 47s mechanism_fits=(211, 211, 211, 211, 211, 211) cache entries=211 cache MB=16.9 (n*8*entries=8.4) hits=115 misses=1266 traced peak MB=132 selected size=12
-n=20000 p=20: 67s mechanism_fits=(211, 211, 211, 211, 211, 211) cache entries=211 cache MB=67.5 (n*8*entries=33.8) hits=161 misses=1266 traced peak MB=515 selected size=2
-n=20000 p=40: 296s mechanism_fits=(821, 821, 821, 821, 821, 821) cache entries=821 cache MB=262.7 (n*8*entries=131.4) hits=272 misses=4926 traced peak MB=1783 selected size=3
