@@ -2,22 +2,16 @@
 
 ## Current state
 
-- State: A1 #1022, A2 #1057, B1 #1086 merged. B2a (mediation design buffer, 9l) is cleverly-tmle
-  PR #1161 (branch `claude/project-thread-8jhxx3-b2`), implementation review 5 remediated,
-  acceptance cells in `rows/X136/X162-scale/b2a/` (1M x 100 extrapolates to 7.4 GB). CI running;
-  merge on green.
-- 9e and 9m: Eric (card, 2026-12-15) accepted the `n_jobs` memory as a documented cost; the guide
-  sentence is in #1161. Close 9e, 9l, 9m in TRACKER when #1161 merges.
-- B3 (point memory guard, plan 12.3 rev 9, plan review 7, implementation review 6 with its
-  remediation check: merge) is on branch `claude/project-thread-8jhxx3-b3` (8dec317d), no PR yet:
-  the coordinator put a hold on new cleverly-tmle PRs (2026-12-15 21:19Z, Actions pool saturated).
-  Open it when the hold lifts; PR body needs `rows/X136/b3-deviations.md` and the docs waivers
-  (user-guide conditional-effects.md, data-design.md, estimands.md need no change).
-- Running jobs: default-library calibration cell (`/tmp/x136c/cal/default-100k-j1`, reported
-  only; review 7 finding 6b). Scratch `/tmp/x136c`.
-- Open decisions: meaning of `threads_per_fit=None` (Eric's card).
-- Next step: merge #1161, plans PR with TRACKER closures; open and merge B3; then Part C (saved
-  size) options for Eric.
+- State: A1 #1022, A2 #1057, B1 #1086, B2a #1161, B3 #1172 (point memory guard, merge commit
+  443ce1d6) and C #1174 (a saved result stores the data once, merge commit 92c6f7a2) merged.
+  Every audit entry this row owned (9b, 9e, 9l, 9m) is closed.
+- Open decisions: meaning of `threads_per_fit=None` (Eric's card, still open).
+- Running jobs: none. Scratch `/tmp/x136c` can go.
+- Next step: Part B4, the scope's remaining copies, none of them audit findings: mediation's
+  per-fold full predictions, exposure ranking's kept per-candidate data at `keep_fits=True`,
+  and `CausalData.to_frame` per tuned-policy fit. Assess each against main with the X145 harness
+  at 100k x 100 before writing its plan section. Close the row if the assessment finds nothing
+  worth fixing.
 
 ## Log
 
@@ -32,3 +26,4 @@ One dated entry per step, newest last.
 - 2026-12-07: #1057 merged; Part B assessed; B1 plan rev 6, plan review 5, implementation review 4; #1083 (red main) and #1086 (B1) opened.
 - 2026-12-15: resumed after the pause; 9b closed (X150-F8); B2a implemented (plan rev 7, review 6); 9e/9m accepted as documented cost by Eric.
 - 2026-12-15: #1161 opened (B2a); A4 calibrated, plan rev 9, review 7; B3 implemented, implementation review 6 remediated (merge).
+- 2026-12-16: main brought into #1172 and #1174; B3 one-column treatment reader fixed (19d91cc0); #1174 (C) and #1172 (B3) merged on green.
