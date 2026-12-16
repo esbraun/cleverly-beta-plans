@@ -4,7 +4,7 @@ X147 measured the study entry (ingestion through `CausalStudy`) and the default 
 the study API with the X145 harness on cleverly-tmle `7fec4e78`, 4 cloud cores, about 15 GB.
 Data: the harness point law (70% continuous, 20% binary, 10% categorical with 5 to 50 string
 levels; 100 covariates expand to 355 design columns). Figures are warm medians of 3 unless marked.
-Routes: `rows/X147/probes/study_entry_route.py` (`entry`: study, identify, available_methods,
+Routes: `external-review/library-audit-2026-12-06/evidence/X147/probes/study_entry_route.py` (`entry`: study, identify, available_methods,
 summary, planned_fits, no learner fits; `point_backend`: the default cross-fitted ATE TMLE with
 the study built from a native frame).
 

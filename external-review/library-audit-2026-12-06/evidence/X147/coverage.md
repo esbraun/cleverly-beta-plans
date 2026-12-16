@@ -83,7 +83,7 @@ applicable with the reason. Pinned cleverly-tmle commit `7fec4e78`. Probes are i
 
 | item | verdict |
 | --- | --- |
-| unsupported compositions refuse before work and name what is missing | pass on every case probed (p08, p13, p16); X145's fuzzer output to be read when it lands (pending) |
+| unsupported compositions refuse before work and name what is missing | pass on every case probed (p08, p13, p16). Full X145 fuzz on cleverly-tmle e211f7cd (2026-12-16, n = 600, L0; `fuzz-2026-12-16/fuzz.md`): 7,200 attempted fits, 950 fit, 6,247 refused, 0 crashes, 3 timeouts; no refusal after learner work and no `planned_fits`/`estimate` disagreement. The 112 refusals under default options of methods `available_methods` lists are configuration refusals before any learner (a cross-fitted continuous outcome needs `q_bounds`, the Riesz default dictionary, case-control corrections, harness learners a method takes none of), which the `available_methods` docstring allows ("a configuration of an available method can still refuse before any learner"). The 4 "no estimates" EP CATE fits return an `EffectCurveResult` whose `to_frame()` is per-row predictions (probe `probes/c45/c4_ep_cate.py`): a harness reading, not a defect. The 3 timeouts are multi-arm C-TMLE with `n_bootstrap=20`: `planned_fits` states 48,300 fits (21 x 2,300) before the fit. `ipw` and `parametric_gformula` never fitted only because the harness passes learners they take none of: `ipw` fits with its own learners, and the g-formula refuses a non-binary time-varying column without `covariate_types=`, naming the fix (`probes/c45/c4_never_fitted.py`) |
 | `planned_fits` raises the refusal `estimate` raises | pass on every route probed (p08, p13, p16) |
 | listed methods fit at their defaults | X147-F2 (C-TMLE on RR, OR, EY), X147-F8 (IPSI on TimeToEvent; C-TMLE on a conditional contrast without its `only` note) |
 | errors are `CleverlyError` | X147-F10 (protocol, utils), X147-F2, X147-F5, X147-F6 |
@@ -94,7 +94,7 @@ applicable with the reason. Pinned cleverly-tmle commit `7fec4e78`. Probes are i
 
 | item | verdict |
 | --- | --- |
-| labels of study-API fits match the support rows | pending X145's support cross-check and X182; spot checks: README fit `supported` as documented (p01), two-cluster fit drops its interval as documented (p19) |
+| labels of study-API fits match the support rows | pass. X145 cross-check with the fuzz run (`fuzz-2026-12-16/crosscheck.md`): 119 fits read `supported`, each from a classification record naming its row, except the dose curve and interventional mediation, whose labels come from their own measured-study tables with evidence (`probes/c45/c5_labels.py`). The 53 fits matched to a row but read `experimental` each state the reason: in-sample with a learner outside the Donsker classes, or an arm under the effective-row floor (`probes/c45/c5_experimental.py`). Earlier spot checks: README fit `supported` as documented (p01), two-cluster fit drops its interval as documented (p19) |
 | a wrong number reading `supported` | X147-F1, X147-F3 |
 | `available_methods` agrees with what fits | X147-F2, X147-F8; the rest of the listing previews cleanly (p16) |
 
@@ -102,7 +102,7 @@ applicable with the reason. Pinned cleverly-tmle commit `7fec4e78`. Probes are i
 
 | item | verdict |
 | --- | --- |
-| R0 and R1 at 100k x 100 (default point TMLE via the study API) | pass: R0 overhead 5.5 s, R1 learner 124.9 s and overhead 5.3 s ([evidence](../../external-review/library-audit-2026-12-06/evidence/X136/audit-evidence-X147.md)) |
+| R0 and R1 at 100k x 100 (default point TMLE via the study API) | pass: R0 overhead 5.5 s, R1 learner 124.9 s and overhead 5.3 s ([evidence](../X136/audit-evidence-X147.md)) |
 | study-entry ladders (n 100k to 1M; p 100 to 1000) | X147-F12 (minor, time): linear, 26.5 s and 6.1 GB above data at 1M x 100 |
 | copies of X at ingestion | reproduces X136's chokepoint (1.04 designs at 100k, 2.14 at 1M); below the plan's thresholds |
 | `planned_fits` against counted calls at scale | pass: 20 = 20 exact on every cell (L0, L1, n_jobs 1, 2, 4, thread_limit 1) |
