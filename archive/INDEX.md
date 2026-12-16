@@ -10,6 +10,7 @@ cleverly-tmle PR merged (UTC).
 
 | completed | row | title | cleverly-tmle PRs | files at |
 | --- | --- | --- | --- | --- |
+| 2026-12-16 | X143 | Sensitivity, balance and refutation at wide p (scaling review 2026-12-03) | #1048, #1068, #1159, #1176, #1182 | bad9539 |
 | 2026-12-16 | X147 | Study API and data ingestion (adversarial audit, wave 1) | none | d48bafe |
 | 2026-12-16 | X153 | Collaborative TMLE and DR-TMLE (adversarial audit, wave 3) | none | 6093982 |
 | 2026-12-16 | X136 | Covariate-matrix copies, memory preflight and saved size on point-treatment routes at 1M rows x hundreds of features (scaling review 2026-12-03) | #1022, #1057, #1086, #1161, #1172, #1174 | 3d263a2 |
