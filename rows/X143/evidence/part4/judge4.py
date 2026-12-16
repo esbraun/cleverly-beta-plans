@@ -169,6 +169,8 @@ def relative(a, b):
 
 def judge_c(group="C", pairs=None):
     t, kappa = blocks(group)
+    if (HERE / f"gate{group}k.out").exists():  # kappa as _stacks computes it (see README)
+        kappa.update(blocks(f"{group}k")[1])
     rows = []
     seen = []
     for (commit, mode, pk, kind, key), value in t.items():

@@ -25,6 +25,7 @@ byte for byte, so the timed call is the shipped call plus one attribute read.
 import gc
 import hashlib
 import json
+import math
 import os
 import pickle
 import statistics
@@ -61,18 +62,39 @@ with open(sys.argv[2], "rb") as fh:
 nu = res.repeats[0].nuisance
 
 if mode == "kappa":
+    # kappa is the condition number _stacks computes for each fold: the eigvalsh ratio of J_k on
+    # the Cholesky route, and _pseudo_inverse's condition over the expected rank on the other
+    # route (a rank-deficient design), recorded by wrapping both inside one _stacks call.
     import cleverly.sensitivity._mechanism_stack as ms
 
+    readings = []
+    _eigvalsh, _pseudo = np.linalg.eigvalsh, ms._pseudo_inverse
+
+    def eigvalsh(matrix, *args, **kwargs):
+        values = _eigvalsh(matrix, *args, **kwargs)
+        readings.append(["cholesky", float(values[-1] / values[0]) if values[0] > 0 else math.inf])
+        return values
+
+    def pseudo(matrix, expected):
+        out = _pseudo(matrix, expected)
+        readings[-1] = ["pseudo_inverse", float(out[1])]
+        return out
+
+    np.linalg.eigvalsh, ms._pseudo_inverse = eigvalsh, pseudo
     folds = ms._stacks(nu.treatment_fits, nu, res.data)
+    np.linalg.eigvalsh, ms._pseudo_inverse = _eigvalsh, _pseudo
     if isinstance(folds, ms.MechanismRefusal):
         print(json.dumps({"kappa": None, "refusal": folds.key}))
         sys.exit(0)
-    weights = np.asarray(res.data.weights, dtype=float)
-    worst = 0.0
-    for fold in folds:
-        values = np.linalg.eigvalsh(fold.stack.information(fold.train, weights))
-        worst = max(worst, float(values[-1] / values[0]))
-    print(json.dumps({"pickle": os.path.basename(sys.argv[2]), "kappa": worst}))
+    print(
+        json.dumps(
+            {
+                "pickle": os.path.basename(sys.argv[2]),
+                "kappa": max(r[1] for r in readings),
+                "folds": readings,
+            }
+        )
+    )
     sys.exit(0)
 
 assert mode == "call", mode
