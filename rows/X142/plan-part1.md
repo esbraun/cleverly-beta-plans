@@ -1,7 +1,7 @@
 # X142 part 1 plan: the density checks' basis and projection (fix-table 9v: X179-F4, X179-F7)
 
-Rev 3, 2026-12-16 (plan review 1: NOT READY, 11 findings, taken in rev 2; plan review 2: NOT READY,
-6 findings, taken here). Comparison plan under the scaling
+Rev 3.1, 2026-12-16 (plan review 1: NOT READY, 11 findings, taken in rev 2; plan review 2: NOT READY,
+6 findings, taken in rev 3; plan review 3: READY, one minor and one nit, taken here). Comparison plan under the scaling
 [review procedure](../../external-review/scaling-assessment-2026-11-14/review-procedure.md).
 Owner: X142 thread. Baseline: cleverly-tmle main `e211f7cd`.
 
@@ -80,8 +80,11 @@ One object, `_Projection`, replaces `_orthonormal` and the pinv:
    review 1 item 9). `plan_only=True` builds no projection. For the built-in basis it builds no
    basis either (`c` is known from the form). A callable `history_basis` is called on all rows in
    `plan_only` (the basis only, no QR, freed at once) to read `c`, since a callable fitted on its
-   input can change width on a slice without an error; in a full call the width is read from the
-   basis that is built anyway.
+   input can change width on a slice without an error. A full call with a callable does the same
+   for every node before the first node runs, so the one warning can cover the call: the
+   callable's basis is built twice per node (once to read `c`, once for the test), which the
+   reading states; the built-in basis reads `c` from its form. On a clustered fit the `c` read on
+   all rows is an upper bound for the subset the test uses.
 8. **The estimate bounds the call.** `redraw_seconds` becomes `history_seconds`: the redraws as
    now plus the basis and TSQR, priced at a measured rate the way `redraw_rate()` is (`4 n c^2`
    flops for the QR, geqrf plus orgqr; `2 k c^2` per redraw for the `Q_2` products, the basis at a per-cell rate from a one-off small timing, cached). The reading
@@ -169,10 +172,11 @@ Acceptance, fixed now:
   projection and statistic computed in `fractions.Fraction` arithmetic (no new dependency). Two
   values of `j`, calibrated at the fixture's `n` (cut about 1.1e-14 there): one with the
   difference's singular value well above the cut (kept, matches the exact value with the
-  direction kept) and one well below it (dropped, matches the exact value with it dropped).
+  direction kept, within `10 eps kappa_kept` relative as in section 5) and one well below it
+  (dropped, matches the exact value with it dropped to `rtol 1e-9`).
 - The local-statistic correction: a spline basis with a full one-hot set plus the intercept, where
   the new local coefficients match the exact (`Fraction`, dyadic fixture) minimum-norm solution with the
-  collinear direction dropped, and a mutation control (the old `np.linalg.pinv` operator) that
+  collinear direction dropped (`rtol 1e-9`), and a mutation control (the old `np.linalg.pinv` operator) that
   must fail it. Well-conditioned bases: local statistics equal the old operator to `rtol 1e-9`.
 - Mutation controls: skipping the `Q_2` application must fail the equivalence test; drawing the
   uniforms in a different block order must fail the seed-stream test.
