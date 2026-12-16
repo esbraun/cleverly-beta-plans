@@ -460,6 +460,22 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### X143 (closed 2026-12-16)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 124 | X143 Sensitivity, balance and refutation at wide p (scaling review 2026-12-03) | in progress (thread "Cut sensitivity analysis memory (X143)", claimed 2026-12-07); part 1 merged: X175-F2 and X176-F2 fixed (cleverly-tmle #1048, plans #1442); part 2: X181-F4 balance over time at 100k, bitwise rewrite on branch `claude/x143-part2` over #1046, plan rev 7 `external-review/library-audit-2026-12-06/evidence/X143/plan-part2.md`, median-of-five gate passed; merged as cleverly-tmle #1068 (85d4d087), X181-F4 fixed; part 3: point `covariate_balance` at one table copy, merged as cleverly-tmle #1159 (284e64dd); part 4 (plug-in nu2 stack) plan rev 3 in review, `external-review/library-audit-2026-12-06/evidence/X143/plan-part4.md`, decision D4 with Eric | thread "Cut sensitivity analysis memory (X143)" | X181 thread closes fix-table row 11b; X143 next: part 4 PR (cleverly-tmle #1176); part 5 cells measured on `claude/x143-part5` (C11 passes; C12a-d pass on the increment over one refit under the amended rule, the MTP fit's own 14.2 GB ladder open under X142 as fix-table 9y); C13 open under X179-F1 |
+
+| wave | rows |
+| ---: | --- |
+| S5 | X143 Sensitivity, balance and refutation | benchmark-covariate calibration about 50 copies of X, plugin nu2 stack, quantile LP, balance copies, refuter per-draw copies | first diagnostics users run |
+
+- 2026-12-07 10:1x: X143 claimed (thread "Cut sensitivity analysis memory (X143)"); first part fixes X175-F2 and X176-F2.
+- 2026-12-07 16:3x: X143 part 1 merged (cleverly-tmle #1048, plans #1442): X175-F2 and X176-F2 fixed; fix-table entry 9e (X175-F2) removed.
+- 2026-12-07 17:2x: X143 part 2 merged (cleverly-tmle #1068): X181-F4 fixed, balance over time at 100k 22 s median, 0.68 GB, values bitwise.
+- 2026-12-10 15:xx: X173 closed (cleverly-tmle #1121 F1-F6, #1129 F6 level-study docs; F6 inconclusive per plan 5.2 branch 3, J1/B1 straddle 0.10); evidence, F5/F6 plans, F6 study code and outputs, and scale tables moved to external-review/library-audit-2026-12-06/evidence/X143/x173/.
+- 2026-12-15 23:0x: X143 part 3 merged (cleverly-tmle #1159): point `covariate_balance` at 1.06 table copies (main 3.04), values bitwise.
+
 ### X147 (closed 2026-12-16)
 
 | order | row | status | owner | next step |
