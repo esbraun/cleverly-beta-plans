@@ -5,3 +5,10 @@
 11:23:46 walk plan {"kept_blocks": 192, "blocks": 4286, "block_units": 7, "walk_grid": 11506, "predicted_peak_bytes": 334560784, "predicted_phase": "off_grid", "peak_rss_before_walk": 2158600192}
 11:24:46 continuous-time walk pass 1 (initial, after 0 accepted steps): 60.101 s, 0 steps replayed so far, 192 of 4286 blocks kept
 11:28:12 continuous-time walk pass 2 (step, after 1 accepted steps): 205.884 s, 0 steps replayed so far, 192 of 4286 blocks kept
+11:32:34 continuous-time walk pass 3 (final, after 1 accepted steps): 262.253 s, 4094 steps replayed so far, 192 of 4286 blocks kept
+11:37:57 walk plan {"kept_blocks": 192, "blocks": 4286, "block_units": 7, "walk_grid": 11506, "predicted_peak_bytes": 334560784, "predicted_phase": "off_grid", "peak_rss_before_walk": 2251063296}
+11:38:50 continuous-time walk pass 1 (initial, after 0 accepted steps): 53.878 s, 0 steps replayed so far, 192 of 4286 blocks kept
+11:42:11 continuous-time walk pass 2 (step, after 1 accepted steps): 200.635 s, 0 steps replayed so far, 192 of 4286 blocks kept
+11:46:49 continuous-time walk pass 3 (final, after 1 accepted steps): 277.613 s, 4094 steps replayed so far, 192 of 4286 blocks kept
+11:52:49 walk plan {"kept_blocks": 192, "blocks": 4286, "block_units": 7, "walk_grid": 11506, "predicted_peak_bytes": 334560784, "predicted_phase": "off_grid", "peak_rss_before_walk": 2251063296}
+11:53:55 continuous-time walk pass 1 (initial, after 0 accepted steps): 65.715 s, 0 steps replayed so far, 192 of 4286 blocks kept
