@@ -109,3 +109,16 @@ refits do not accumulate: the peak is one refit's, at 5.1 designs at both sizes.
 the point MTP fit (the classifier ratio route at n x 100), not in `_validated_parameter` or
 `_validate_continuous_policy_state`, and every C12 cell refits that fit. C12a, C12b and C12d would
 read the same ladder unless their own work adds more.
+
+## C12 cells under the amendment
+
+`judge5.py <cell>.out diag_fitmem3.out`. R0 is 100k x 100; the ladders run through 30k and 100k.
+The refit peak is the median plain fit of the same law and size (`diag_fitmem3.out`): mtp 1406 MB
+at 100k and 413 MB at 30k, vec 1228 and 362 MB. Growth is the no-accumulation check (each refit's
+own VmHWM, the last third of the refits against the first), the largest over every call of the
+cell; the line is 0.5 design (142 MB at 100k, 43 MB at 30k). The time line is 1.3x the fit per
+refit. The total ladder is reported, not judged.
+
+| cell | fit | refits | per refit (x fit) | total at R0 | total ladder | increment 100k / 30k | increment ladder | growth | original rule | amended rule |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| C12b placebo (mtp) | 25.77 s | 20 | 25.62 s (0.99x) | 1435 MB, 5.04 designs | 14.16 GB | 29 / 32 MB | about 0 (-0.01 GB) | 0 MB | MISS (total ladder) | **PASS** |
