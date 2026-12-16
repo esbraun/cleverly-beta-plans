@@ -32,12 +32,12 @@
   `part3-measurements/`); every checked record at or under its prediction, MARGIN 1.35 and
   FACTOR 2.0 unchanged. Deviations: C-d300 at 300k x 20, C-d100-j3 as C-d50-j3 (15 GB machine).
   Implementation review NOT READY (one major: earlier draws' MSM arrays), all findings taken.
+  DONE: cleverly-tmle #1192 merged 2026-12-16 (7deec9b9).
 - Follow-up noted by part 2 review 1: learner copies (R1 CatBoost at 33.8 designs) and a
   ScreenedLearner route are outside part 2's table claim; part 3 or 9z re-baselines them.
-- Open PRs: cleverly-tmle #1192.
+- Open PRs: this plans results PR.
 - Running jobs: none.
-- Next step: merge #1192 on green CI, open the part 3 results plans PR from
-  `claude/x142-part3-results`, then plan 9z (depends on X95, re-baselines after part 2).
+- Next step: plan 9z (X158-F9; depends on X95, re-baselines after part 2 and part 3).
 
 ## Log
 
@@ -65,3 +65,5 @@ One dated entry per step, newest last.
 - 2026-12-16: cleverly-tmle #1189 merged (9y); fix-table 9y closed.
 - 2026-12-16: part 3 term pilot passed; implemented; calibration run (17 cells); implementation
   review taken; PR cleverly-tmle #1192.
+- 2026-12-16: part 3 merged (cleverly-tmle #1192, 7deec9b9); one CI fix (the guard counts a
+  non-policy declaration as one branch and leaves its refusal to the fit).
