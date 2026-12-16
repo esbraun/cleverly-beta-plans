@@ -12,6 +12,12 @@
   No PR yet: the re-pin waits on the cards and the review-1 remediation.
 - Eric 23:07Z: F15-F17 accepted, families added (card). Findings filed as
   `findings/X151-F15.md` to `X151-F17.md`.
+- Eric 23:07Z also chose E1 (floor 24, 8 clean ATT cells) and "run, state the ~0.89 forecast"
+  (FAMILY_BAR 0.95, rule 3' cells at 2x R). Remediation on tmle `claude/x151-f5-floor24`
+  9b25b9a3: ATT_POOL = 8 cells, ATT_FILED (4, reported at D7's R), ATT_POOL_D7 (12, reported),
+  ATT rule 1' gate, family 0.888 stated, 172,400 replicates, core 8.0 core-h. Opus confirming
+  review running (writes `fixes/F5/registered/repin/review-2.md`). D13/T13 label assessment by
+  an Opus reviewer running (writes `d13-t13-review.md`).
 - Sequencing: `ATT_ARM_FLOOR` moves the ATT/ATC labels every post-release record carries, so the
   twelve reruns pin `RUN` only after the floor is final (floor-24 commit merged, or floor 40
   chosen). Otherwise they would run twice.
