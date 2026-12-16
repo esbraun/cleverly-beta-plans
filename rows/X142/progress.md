@@ -11,11 +11,17 @@
   2 designs). Study moved: none (dose supplement replay exact).
 - Decided (Eric, card 2026-12-16 14:58Z): the history check's stated, bounded cost is accepted;
   F7 closes with part 1. No part 1b.
-- Branches: none open.
+- Part 2 (density hazard table fill, X136/X156 evidence): plan `plan-part2.md` rev 2.1, READY (plans branch `claude/x142-part2-plan`); pilot in `part2-pilot/`. The row-block fill is
+  byte-identical and about 7x faster on the fill; it claims no part of 9z.
+- Part 3 (owned here, not yet planned): the point route's `max_memory_bytes` refusal for
+  continuous treatments, so a budget covers the density table. Independent of X95.
+- Follow-up noted by review 1: learner copies (R1 CatBoost at 33.8 designs) and a
+  ScreenedLearner route are outside part 2's table claim; part 3 or 9z re-baselines them.
+- Branches: plans `claude/x142-part2-plan`; cleverly-tmle `claude/x142-part2` (no code yet).
 - Open PRs: none (cleverly-tmle #1184 merged 2026-12-16; fix-table 9v closed).
 - Running jobs: none.
-- Next step: plans for 9z (depends on X95), the
-  density hazard table (X136/X156) and 9y.
+- Next step: plan review 2 of part 2, then implement; then plans for part 3, 9y and 9z
+  (9z depends on X95 and re-baselines after part 2).
 
 ## Log
 
@@ -27,3 +33,5 @@ One dated entry per step, newest last.
   implementation review rounds; measured (`part1-measurements/`); PR cleverly-tmle #1184.
 - 2026-12-16: cleverly-tmle #1184 merged (part 1); fix-table 9v closed; Eric accepted the history
   check's stated cost (card).
+- 2026-12-16: part 2 plan rev 1 (pilot `part2-pilot/`); review 1 NOT READY (three majors, five
+  minors, two nits; text only); rev 2 applies it. Review 2 READY with minors; rev 2.1 takes them.
