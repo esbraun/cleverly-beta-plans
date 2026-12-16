@@ -69,3 +69,16 @@ Verdicts at R0 (100k x 100); the ladder uses 30k x 100. Times are warm medians o
 | cell | call | fit | refits | judged time | line | memory at 100k | ladder at 1M | verdict |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | C11 | negative_control_outcome, pre-treatment (ate) | 7.16 s | 1 | refit 6.76 s (0.95x); checks 3.98 s | refit <= 9.30 s; checks <= 60 s | 738 MB, 2.59 designs | 7.36 GB | PASS |
+| C12c | simulated_confounding on `ate_policy[one vs half]` (mtp) | 25.77 s | 8 | 25.26 s per refit (0.98x) | <= 33.50 s | 1452 MB, 5.10 designs | **14.21 GB** | **MISS** (ladder) |
+
+The run stopped at C12c's miss, as the task says; C12a, C12b and C12d have not run.
+
+**C12c diagnosis** (`diag_fitmem.out`, `diag_fitmem.py`). Time and the R0 memory lines pass. The
+ladder misses: 460 MB at 30k and 1452 MB at 100k, 14.2 MB per 1,000 rows, so 14.2 GB at 1M
+against 8 GB. The memory is the MTP fit's own working set, not the call's. A plain fit of the
+same law peaks at 1406 MB above its frame at 100k (4.94 designs) and 413 MB at 30k (4.84). Its
+own ladder reaches 14.2 GB at 1M too. The call adds 46 MB at 100k (3%) over one refit, and the
+refits do not accumulate: the peak is one refit's, at 5.1 designs at both sizes. So the miss sits in
+the point MTP fit (the classifier ratio route at n x 100), not in `_validated_parameter` or
+`_validate_continuous_policy_state`, and every C12 cell refits that fit. C12a, C12b and C12d would
+read the same ladder unless their own work adds more.
