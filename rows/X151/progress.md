@@ -2,6 +2,18 @@
 
 ## Current state
 
+### 2026-12-16 resumed (thread "Audit positivity, truncation and balance (X177)")
+
+- No record of the twelve has usable output (see `fixes/regen/post-release.md`): every run was at
+  a pre-release `RUN` and none finished. Each reruns at post-release main. The brief groups them
+  Q1 to Q5, at about 1,580 core-h, or about 813 if the step 0 replay for the property shards passes.
+- Q4 (L-A1) and Q5 (L-D3R, L-A2R) need the laptop (R Docker references, CRAN blocked in the
+  cloud) or a GCE VM for L-A1. The laptop is offline.
+- Coordinator 12-16 15:13Z: briefs only, no runners until Eric answers on the large runs and on
+  resuming the parked 0.2.12 F5 work (D13/T13 included; paused by Eric 12-10, two cards and
+  F15-F17 acceptance still open).
+- Next: on Eric's go, set `RUN`, request Q1 and Q2 runners, and get the step 0 design review.
+
 ### 2026-12-14 coordinator handoff
 
 0.2.11 is published. [Release evidence](https://github.com/esbraun/cleverly-beta-plans/blob/1fe29fbf0391b7fa0ad816261fea7d0d4d4c7b5b/rows/RELEASE-0.2.11/progress.md#completed-on-2026-12-14)
