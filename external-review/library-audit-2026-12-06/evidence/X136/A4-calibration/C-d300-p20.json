@@ -1,0 +1,328 @@
+{
+ "cell_id": "C-d300-p20",
+ "group": null,
+ "spec_hash": "93c71e345c0b6b3a",
+ "status": "completed",
+ "last_stage": "measure",
+ "elapsed": 23.06173276901245,
+ "exit_code": 0,
+ "memory_measure": "rss",
+ "peak_rss": 3137474560,
+ "shm_peak_growth": 0,
+ "baseline_memory": 502915072,
+ "baseline_stage": "plan",
+ "design_bytes": 172800000,
+ "frame_bytes": 38102826,
+ "stages": {
+  "import": 1.240513801574707,
+  "data": 0.8135297298431396,
+  "build": 0.28014159202575684,
+  "plan": 0.19109153747558594,
+  "report": 0.014337301254272461,
+  "measure": 0.00019288063049316406
+ },
+ "stage_peaks": {
+  "import": 232775680,
+  "data": 388739072,
+  "build": 383979520,
+  "plan": 502915072,
+  "fit0": 3137474560,
+  "report": null,
+  "measure": null
+ },
+ "fits": [
+  {
+   "stage": "fit0",
+   "cold": true,
+   "wall": 19.86137843132019,
+   "cpu_self": 19.76915258,
+   "learner_seconds_sum": 3.574345442999629,
+   "learner_seconds_union": 3.574345350265503,
+   "calls": 93,
+   "fit_calls": 6,
+   "fit_rows": 9299252,
+   "fit_seconds": 3.105201458000238,
+   "predict_calls": 0,
+   "predict_rows": 0,
+   "predict_seconds": 0,
+   "predict_proba_calls": 87,
+   "predict_proba_rows": 8700000,
+   "predict_proba_seconds": 0.46914398499939125,
+   "overhead": 16.287033081054688,
+   "peak_rss": 3137474560,
+   "peak_above_data": 2634559488,
+   "peak_above_data_in_designs": 15.246293333333334
+  }
+ ],
+ "unfinished_fits": [],
+ "warm": {
+  "wall": null,
+  "learner": null,
+  "overhead": null,
+  "peak_above_data": null
+ },
+ "cold": {
+  "stage": "fit0",
+  "cold": true,
+  "wall": 19.86137843132019,
+  "cpu_self": 19.76915258,
+  "learner_seconds_sum": 3.574345442999629,
+  "learner_seconds_union": 3.574345350265503,
+  "calls": 93,
+  "fit_calls": 6,
+  "fit_rows": 9299252,
+  "fit_seconds": 3.105201458000238,
+  "predict_calls": 0,
+  "predict_rows": 0,
+  "predict_seconds": 0,
+  "predict_proba_calls": 87,
+  "predict_proba_rows": 8700000,
+  "predict_proba_seconds": 0.46914398499939125,
+  "overhead": 16.287033081054688,
+  "peak_rss": 3137474560,
+  "peak_above_data": 2634559488,
+  "peak_above_data_in_designs": 15.246293333333334
+ },
+ "planned": {
+  "total_fits": 6,
+  "total_candidate_fits": 6,
+  "exact": true,
+  "min_fits": 6,
+  "folds": "realized",
+  "text": "PlannedFits(fits=6, candidate fits=6, exact)"
+ },
+ "plan_exception": null,
+ "warm_skipped": null,
+ "counted_fits": 6,
+ "exception": null,
+ "estimates": [
+  {
+   "estimand": "ey_policy[capped]",
+   "psi": 0.5530078782,
+   "support": "experimental",
+   "support_reason": "No registered study covers this configuration. Nearest row: T22 (policy-point-mtp), differing on splitting, options (density_bins=10 and density_learner='learned' and density_learner_family).",
+   "support_evidence": "",
+   "std_err": 0.0013973899,
+   "ci_lower": 0.5502674628,
+   "ci_upper": 0.5557450765,
+   "p_value": 0.0,
+   "scale": "level",
+   "interval_scale": "range_logit"
+  },
+  {
+   "estimand": "ey_policy[half]",
+   "psi": 0.5829020196,
+   "support": "experimental",
+   "support_reason": "No registered study covers this configuration. Nearest row: T22 (policy-point-mtp), differing on splitting, options (density_bins=10 and density_learner='learned' and density_learner_family).",
+   "support_evidence": "",
+   "std_err": 0.0010381424,
+   "ci_lower": 0.5808658971,
+   "ci_upper": 0.5849353188,
+   "p_value": 0.0,
+   "scale": "level",
+   "interval_scale": "range_logit"
+  },
+  {
+   "estimand": "ate_policy[half vs capped]",
+   "psi": 0.0298941414,
+   "support": "experimental",
+   "support_reason": "No registered study covers this configuration. Nearest row: T22 (policy-point-mtp), differing on splitting, options (density_bins=10 and density_learner='learned' and density_learner_family).",
+   "support_evidence": "",
+   "std_err": 0.0006137374,
+   "ci_lower": 0.0286929771,
+   "ci_upper": 0.0310987573,
+   "p_value": 0.0,
+   "scale": "difference",
+   "interval_scale": "mover"
+  }
+ ],
+ "report_start_rss": 951517184,
+ "measured": {
+  "counts": {
+   "n": 300000,
+   "width": 72,
+   "folds": 3,
+   "keys": 7,
+   "estimates": 2,
+   "repeats": 1,
+   "held": false,
+   "jobs": 1,
+   "processes": true,
+   "clustered": false,
+   "bootstrap": 0,
+   "jackknife": 0,
+   "refits": 0,
+   "band": false,
+   "n_multiplier": 10000,
+   "msm": 0,
+   "msm_copies": 0,
+   "warm": 0,
+   "mechanism": 2481206800,
+   "reading": 120000000,
+   "kept_density": 194400000,
+   "kept_ratio": 0
+  },
+  "phases": {
+   "nuisance": 396000000.0,
+   "mechanism": 2567606800.0,
+   "band": 0.0,
+   "bootstrap": 0.0,
+   "jackknife": 0.0,
+   "msm": 0.0,
+   "workers": 0.0
+  },
+  "predicted": 3466269180,
+  "checks": 2
+ },
+ "truth": {
+  "law": {
+   "family": "point",
+   "n": 300000,
+   "p": 20,
+   "treatment": "continuous",
+   "outcome": "binary",
+   "overlap": "moderate",
+   "big_category": false,
+   "clusters": null,
+   "missing_outcome": false,
+   "seed": 0,
+   "categorical": "category",
+   "n_truth": 1000000
+  },
+  "values": {
+   "ey": 0.5385612611162975,
+   "shift0.5": 0.5803446802776396,
+   "shift1.0": 0.6193450846307358
+  },
+  "mc_se": {
+   "ey": 0.00020135783005093062,
+   "shift0.5": 0.00020349627864619106,
+   "shift1.0": 0.00020341717624038704
+  },
+  "sample_values": {
+   "ey": 0.538306804201378,
+   "shift0.5": 0.580099451924748,
+   "shift1.0": 0.6191112600413524
+  },
+  "design": {
+   "outcome": "Y",
+   "treatment": "A",
+   "adjustment": [
+    "x001",
+    "x002",
+    "x003",
+    "x004",
+    "x005",
+    "x006",
+    "x007",
+    "x008",
+    "x009",
+    "x010",
+    "x011",
+    "x012",
+    "x013",
+    "x014",
+    "b001",
+    "b002",
+    "b003",
+    "b004",
+    "c001",
+    "c002"
+   ],
+   "treatment_kind": "continuous"
+  },
+  "key": "x001",
+  "notes": []
+ },
+ "load": {
+  "loadavg_samples": [
+   0.9931640625,
+   0.994140625,
+   0.99462890625,
+   0.9951171875,
+   0.99560546875
+  ],
+  "loadavg_max": 0.99560546875,
+  "other_processes_cpu_cores": 0.016911131696215984,
+  "loaded": false
+ },
+ "worker_env": {
+  "thread_env": {
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1",
+   "VECLIB_MAXIMUM_THREADS": "1",
+   "NUMEXPR_NUM_THREADS": "1"
+  },
+  "loadavg_at_start": [
+   0.9931640625,
+   0.9755859375,
+   0.703125
+  ],
+  "memory_available_at_start": 16123875328
+ },
+ "env": {
+  "host": "vm",
+  "platform": "Linux-6.18.44-fc-v2641-x86_64-with-glibc2.39",
+  "cpu_count": 4,
+  "affinity": 4,
+  "cpu_quota": null,
+  "cpu_model": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+  "memory_total": 16868507648,
+  "memory_available_at_start": 16193216512,
+  "cgroup_memory_max": "9223372036854771712",
+  "packages": {
+   "cleverly": "0.2.10",
+   "numpy": "2.5.4",
+   "pandas": "3.1.1",
+   "scipy": "1.18.1",
+   "scikit-learn": "1.9.1",
+   "catboost": "1.2.10",
+   "threadpoolctl": "3.8.0",
+   "joblib": "1.6.0",
+   "polars": "2.1.0",
+   "pyarrow": "26.0.1",
+   "matplotlib": "3.11.2",
+   "psutil": "7.2.2",
+   "cleverly_path": "/tmp/wt-x142g/src/cleverly/__init__.py",
+   "cleverly_dirty": true,
+   "cleverly_commit": "07d296a66d4aac86fcd826f0c16e1714e475bfa6",
+   "python": "3.13.14"
+  },
+  "thread_env": {
+   "OMP_NUM_THREADS": null,
+   "OPENBLAS_NUM_THREADS": null,
+   "MKL_NUM_THREADS": null,
+   "VECLIB_MAXIMUM_THREADS": null,
+   "NUMEXPR_NUM_THREADS": null
+  }
+ },
+ "spec": {
+  "repeats": 0,
+  "n_jobs": 1,
+  "blas_threads": 1,
+  "catboost_threads": 4,
+  "thread_limit": "default",
+  "seed": 0,
+  "wall_budget_s": 10800,
+  "memory_budget_bytes": 13958643712,
+  "max_memory_bytes": null,
+  "plan": true,
+  "poll_seconds": 0.2,
+  "learner": "L0",
+  "route_options": {
+   "density_bins": 10
+  },
+  "cell_id": "C-d300-p20",
+  "route": "evidence/X136/A4-calibration/point_mtp_route.py:build",
+  "data": {
+   "family": "point",
+   "n": 300000,
+   "p": 20,
+   "treatment": "continuous",
+   "outcome": "binary"
+  },
+  "harness_root": "/home/user/cleverly-beta-plans/external-review/library-audit-2026-12-06"
+ },
+ "planned_vs_counted": 1.0
+}
