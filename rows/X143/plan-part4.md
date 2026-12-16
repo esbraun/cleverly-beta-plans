@@ -1,5 +1,7 @@
 # X143 part 4 plan: the plug-in nu^2 second-order stack, streamed in closed-form blocks (rev 3.2)
 
+**Erratum (2026-12-16).** Above 1e8, `psi_nu2` agrees with main to a multiple of κ·eps (4.9 κ·eps measured on CI 3.11 at κ 3.7e9), not within 4e-15: the 3.5e-15 in the `scaled3.out` table and the 4e-15 in sections 2.8, 3 and 4 were one build's reading, since the head forms the information by another formula than main's (the routed-tolerance review of cleverly-tmle PR #1176).
+
 **Rev 3** answers plan review 2 (`plan-part4-review-2.md`, REVISE: 3 major, 3 minor, 1 nit). Its
 remediation table is appended to that file, one row per finding. What changed:
 

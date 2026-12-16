@@ -1,0 +1,13 @@
+MTP and vec fit memory, three fresh processes each, cleverly-tmle 3ca2c22a dirty=0 2026-12-16T04:05:55Z
+FITMEM {"kind": "mtp", "n": 100000, "fit_s": 25.783, "peak_MB": 1354, "hwm_MB": 1406, "designs": 4.94}
+FITMEM {"kind": "mtp", "n": 100000, "fit_s": 26.633, "peak_MB": 1353, "hwm_MB": 1406, "designs": 4.94}
+FITMEM {"kind": "mtp", "n": 100000, "fit_s": 26.273, "peak_MB": 1382, "hwm_MB": 1406, "designs": 4.94}
+FITMEM {"kind": "mtp", "n": 30000, "fit_s": 5.633, "peak_MB": 413, "hwm_MB": 413, "designs": 4.84}
+FITMEM {"kind": "mtp", "n": 30000, "fit_s": 8.019, "peak_MB": 408, "hwm_MB": 413, "designs": 4.84}
+FITMEM {"kind": "mtp", "n": 30000, "fit_s": 5.495, "peak_MB": 411, "hwm_MB": 414, "designs": 4.84}
+FITMEM {"kind": "vec", "n": 100000, "fit_s": 25.885, "peak_MB": 1228, "hwm_MB": 1228, "designs": 4.31}
+FITMEM {"kind": "vec", "n": 100000, "fit_s": 25.893, "peak_MB": 1228, "hwm_MB": 1228, "designs": 4.31}
+FITMEM {"kind": "vec", "n": 100000, "fit_s": 25.893, "peak_MB": 1228, "hwm_MB": 1228, "designs": 4.31}
+FITMEM {"kind": "vec", "n": 30000, "fit_s": 5.519, "peak_MB": 362, "hwm_MB": 362, "designs": 4.24}
+FITMEM {"kind": "vec", "n": 30000, "fit_s": 5.695, "peak_MB": 362, "hwm_MB": 362, "designs": 4.24}
+FITMEM {"kind": "vec", "n": 30000, "fit_s": 5.687, "peak_MB": 362, "hwm_MB": 362, "designs": 4.24}

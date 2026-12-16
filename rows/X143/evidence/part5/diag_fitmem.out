@@ -1,0 +1,3 @@
+MTP fit memory, cleverly-tmle 3ca2c22a dirty=0 2026-12-16T04:03:59Z
+FITMEM {"n": 100000, "fit_s": 25.766, "peak_MB": 1367, "hwm_MB": 1406, "designs": 4.94}
+FITMEM {"n": 30000, "fit_s": 5.848, "peak_MB": 402, "hwm_MB": 413, "designs": 4.84}
