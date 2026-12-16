@@ -1,0 +1,5 @@
+# 9y-measurements/diag_fitmem_abs.py 30000 vec, one run each, 2026-12-16; main f152f0ce, 9y 5901e854d8, 9ab = main + prototype.diff, both = 9y + prototype.diff
+main FITMEM {"kind": "vec", "n": 30000, "fit_s": 5.389, "peak_MB": 362, "hwm_MB": 362, "designs": 4.24, "base_MB": 384, "hwm_abs_MB": 746}
+9ab FITMEM {"kind": "vec", "n": 30000, "fit_s": 5.575, "peak_MB": 306, "hwm_MB": 338, "designs": 3.95, "base_MB": 382, "hwm_abs_MB": 719}
+9y FITMEM {"kind": "vec", "n": 30000, "fit_s": 4.23, "peak_MB": 361, "hwm_MB": 361, "designs": 4.23, "base_MB": 384, "hwm_abs_MB": 745}
+both FITMEM {"kind": "vec", "n": 30000, "fit_s": 4.16, "peak_MB": 216, "hwm_MB": 216, "designs": 2.53, "base_MB": 384, "hwm_abs_MB": 600}
