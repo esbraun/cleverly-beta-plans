@@ -25,7 +25,7 @@ below take the audit's 100k x 100 evidence per chokepoint (plan section 7).
 | ---: | --- |
 | 3 | X151 sampling designs, X152 estimand extensions, X153 C-TMLE and DR-TMLE, X154 adaptive TMLE, X157 incremental, X160 targeting curves and ranking |
 | 4 | X162 mediation, X164 SDR, X165 learned regimens and blips, X170 continuous-time survival, X173 generated refutations, X179 nuisance validation tools, X183 datasets |
-| 5 | X166 non-TMLE auxiliaries, X167 Deep LTMLE, X169 survival C-TMLE, X171 continuous-time longitudinal, X174 structural refutations |
+| 5 | X167 Deep LTMLE, X169 survival C-TMLE, X171 continuous-time longitudinal, X174 structural refutations |
 
 ### Fixes first (Eric, 2026-11-11)
 
@@ -138,7 +138,6 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 132 | X151 Point sampling designs (wave 3) | #1152 and #1154 merged, v0.2.11 published, row open | X151 | Register the 12 deferred records after release. Separate 0.2.12 work covers F5 validation and D13/T13 support. See `rows/X151/progress.md`. |
 | 135 | X154 Adaptive TMLE with external data, and adaptive IPTW (adversarial audit, wave 3) | fixing (thread "Audit adaptive TMLE (X154)"); audit done (`rows/X154/coverage.md`); minors (#1047) and F6 (#1063) merged; F1-F3 with X141 | X141 | close when X141 merges F1-F3 |
 | 146 | X165 Learned regimens, separable effects, blip projections and the SNMM (adversarial audit, wave 4) | release work done (thread "Deliver audit row X165"): findings F1-F10 fixed in cleverly-tmle #1090, #1096, #1138, #1142 (F6 with X182, F8 with X168-F2) | none | after 0.2.11: the few-fold study (`snmm_few_folds`, design review, runner, `G42.repeated` support row), then close; handoff `rows/X165/progress.md` |
-| 147 | X166 Non-TMLE auxiliaries (adversarial audit, wave 5) | fixing (thread "Audit positivity, truncation and balance (X177)", claimed 2026-12-07; findings F1-F4, F6-F9, F5 merged into X182-F4); scope `rows/X166/scope.md` | none | F1 #1158, F9, F8 (runner grid), minors PR (F2, F3, F4, F6, F7); then close |
 | 150 | X169 Survival C-TMLE, the risk-curve C-TMLE and SurvivalDRTMLE (adversarial audit, wave 5) | fixing (thread "Deliver audit row X169"): audit at tmle 4b50873d done (promises, probes, coverage); findings X169-F1, F2 major, F3, F4 minor (findings review 1 done); plans `rows/X169/fixes/F1/plan.md`, `F2/plan.md`; scope `rows/X169/scope.md` | none | F2 merged (cleverly-tmle #1150), F3/F4 (#1133) and F1 item 1 (#1134) merged; F1 items 2-3 wait on X138 part A (cleverly-tmle #1098); handoff `rows/X169/progress.md` |
 | 151 | X170 Continuous-time survival and competing risks (adversarial audit, wave 4) | auditing (thread "Deliver audit row X170"): audit at tmle f29d9f85 done except scale runner cells (promises, probes p01-p06, coverage); findings X170-F1, F2 minor, F3 time blocker, F4 memory major (settled by runner C); scope `rows/X170/scope.md` | none (runner C registered in `rows/X170/scale/ladder-C/`; A and B skipped for the release) | implementation (minors PR F1+F2, F3 fix after 0.2.11); handoff `rows/X170/progress.md` |
 | 152 | X171 Continuous-time longitudinal TMLE (adversarial audit, wave 5) | fixing since 2026-12-10: F6, F8, minors F1-F4 and F7 and the F7 regeneration merged in cleverly-tmle #1144 (2026-12-11); F5 implemented on `claude/x171-f5`, waits on X138 #1098; scope `rows/X171/scope.md`, handoff `rows/X171/progress.md` | X138 part A (#1098) | F5 PR after #1098 merges |
@@ -168,7 +167,6 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 
 
 - 2026-12-07 09:3x: X177 claimed (thread "Audit positivity, truncation and balance (X177)").
-- 2026-12-07 18:2x: X166 claimed (thread "Audit positivity, truncation and balance (X177)").
 - 2026-12-07 02:3x: Fix-21 opened (row order 166) from X131 Part C P0: continuous-time hazards read follow-up past the last target; plan rev 1, thread "Fix continuous-time censoring fit window".
 - 2026-12-09 04:xx: plans PR backlog folded (27 PRs from 12-07) with the 12-07 hygiene fixes: X2, X5 and X6 closed (R comparators for X2 and X5 queued as items 82 and 83), closed rows dropped from the audit wave table, stale queue note and rank 19d list trimmed, X130 archive cite 48ba2db.
 - 2026-12-09 04:3x: X152, X160 and the other unclaimed audit rows claimed by thread "Work through unclaimed audit rows"; 15:0x X170, X173, X183 to their own threads.
@@ -180,4 +178,3 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-12-16: X143 part 5: the point MTP fit's memory ladder (14.2 GB at 1M x 100, 4.94 designs at R0), found by C12c, to X142 as fix-table 9y; X143's C12 memory rule amended to the increment over one refit (`external-review/library-audit-2026-12-06/evidence/X143/plan-part5-memory-ruling.md`).
 - 2026-12-16 08:2x: X179-F1 merged (cleverly-tmle #1169, 90cf30d4): `learners()` prices its refitting checks before they run (default-library fit counts, time once X138 COSTS land) and names `alternatives=`, `checks=`, `plan_only=True`; fix-table 9u (X179-F1) removed.
 - 2026-12-16 08:3x: X153 closed: F1 fixed (cleverly-tmle #1165), F3-F7 (#1170), F8 and F2 (#1171); R0 evidence in plans #1626, archived with the row.
-- 2026-12-16 15:1x: X166 closed: F1 (cleverly-tmle #1158), F9 (#1163; R0 8.15 GB to 2.45 GB), F8 (#1166, GLM density allowance on 93 cells), minors F2, F3, F4, F6, F7 (#1162), all merged 2026-12-15; fix-table 1k, 9t, 9u and 6 (X146-F9, #1084) removed; evidence moved to the audit folder.

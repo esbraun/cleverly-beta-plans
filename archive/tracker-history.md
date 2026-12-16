@@ -460,6 +460,15 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### X166 (closed 2026-12-16)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 147 | X166 Non-TMLE auxiliaries (adversarial audit, wave 5) | fixing (thread "Audit positivity, truncation and balance (X177)", claimed 2026-12-07; findings F1-F4, F6-F9, F5 merged into X182-F4); scope `rows/X166/scope.md` | none | F1 #1158, F9, F8 (runner grid), minors PR (F2, F3, F4, F6, F7); then close |
+
+- 2026-12-07 18:2x: X166 claimed (thread "Audit positivity, truncation and balance (X177)").
+- 2026-12-16 15:1x: X166 closed: F1 (cleverly-tmle #1158), F9 (#1163; R0 8.15 GB to 2.45 GB), F8 (#1166, GLM density allowance on 93 cells), minors F2, F3, F4, F6, F7 (#1162), all merged 2026-12-15; fix-table 1k, 9t, 9u and 6 (X146-F9, #1084) removed; evidence moved to the audit folder.
+
 ### X143 (closed 2026-12-16)
 
 | order | row | status | owner | next step |
