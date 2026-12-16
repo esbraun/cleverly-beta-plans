@@ -4,7 +4,8 @@ Written 2026-12-16 against `cleverly-tmle` `f152f0ce` and plans `rows/X141/plan.
 Rev 2 (same day) folds in plan review 1 (`plan-review-1.md`: 0 blockers, 4 majors, 8 minors);
 rev 3 folds in plan review 2 (`plan-review-2.md`: 0 blockers, 3 majors, 6 minors); rev 4 folds
 in plan review 3 (`plan-review-3.md`: 0 blockers, 1 major, 3 minors); rev 5 folds in plan
-review 4 (`plan-review-4.md`: 0 blockers, 1 major, 2 minors).
+review 4 (`plan-review-4.md`: 0 blockers, 1 major, 2 minors). Plan review 5: implement (0 blockers,
+0 majors; its minor and nits are fixed in place).
 Nothing in either repository was changed. Prototypes and the 10,000 profile are in this
 folder (`homotopy_prototype.py` is `homotopy3.py`; `homotopy2.py`, which ran the whole fits, is
 kept beside it); larger captures stayed in scratch. The implementation adds the prototype's
@@ -96,7 +97,7 @@ columns. One step (Efron et al. 2004, section 3.1; `sources-solver.md` section 1
    until the knot cap. A column
    that leaves is set to exactly zero and gets `r = sign * lam`. Entering times are taken over
    non-negative values only (a time below zero is no time; one at zero enters now). There is no
-   re-entry bar: in exact arithmetic a column that just left gets no entering time on the next
+   general re-entry bar: in exact arithmetic a column that just left gets no entering time on the next
    step, and the rounding case (a just-dropped column re-entering at time 0) is caught by the
    `sign(w_j)` check above, which bails and restarts from a certified point. Any other active column with `c_i = 0` and `s_i w_i < 0` leaves at time 0, and
    may not re-enter at the same penalty (a narrow bar on that column only).
@@ -129,7 +130,7 @@ of 0 and a one-penalty grid keep today's code.
 
 **Pre-existing defect found by reviews 2 and 3 (X141-F1, X141's own, fixed in this PR).** On a
 rank-deficient binary fold, feature-sign grows the active set past the rank. Its singular
-active-set solve does not raise, it returns `|x| = 1.6e24`, and `_lasso` then starts `_newton`
+active-set solve does not raise, it returns `|x|` of order 1e24, and `_lasso` then starts `_newton`
 from that point. Started from the previous certified point, Newton certifies every penalty. The
 fix: `_lasso` starts Newton from whichever of feature-sign's input and output has the smaller
 optimality residual. Review 4 prototyped it: alone it certifies penalties 94-99 (KKT/slack at
