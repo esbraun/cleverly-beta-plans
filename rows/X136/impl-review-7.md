@@ -150,3 +150,34 @@ a working external score on main and is now refused (finding 1). The other findi
   are readable from the covariates.
 - **Tiers.** The new module imports `tests.unit.test_score_assessment_tmle`, not
   `tests.studies`, so it belongs in the `every` tier. `test_test_tiers.py` passes.
+
+## Remediation check (commit `97b77c86`)
+
+**Verdict: merge.** All six findings are resolved, and I found nothing new broken.
+
+I re-ran both earlier probes against the new commit: the `_external_score` matrix and the
+end-to-end two-phase and memory script.
+
+| finding | resolution | checked |
+| --- | --- | --- |
+| 1 phase-one auxiliary | `phase_one` is no longer in `PointTreatment._role_columns`. A phase-one column with another role stays listed through that role. The refusal of a filled adjustment column is scoped to `column in design.adjustment`. Its message now says that the column is "recorded in phase two only ... name it in phase_one=". | The probe score `Aux` is read again. End to end, its psi (1.679068, -0.087223, 0.080607) equals that of the identical column `S`, as on main. Filled columns `Wi` and `X` give the new message. A filled outcome or treatment still falls through to the role refusal. The new tests cover both the witness and the refusal. |
+| 2 keep for designs that can read | `_unused_columns` and `_design_score` gate on `isinstance(design, PointTreatment)`. The trial and mediation `_role_columns` are removed. No subclass of `PointTreatment` exists in `src`. | The new test asserts `None` for trial and mediation studies. |
+| 3 known probabilities | The known-probability columns are left out of the role list, so they are kept in `_source`. | The probe reads `P1` as a score again, and a test covers it. |
+| 4 pandas pin | The pandas selection is copied with `nw.dependencies.is_pandas_dataframe`, which exists in narwhals 2.28. | `np.shares_memory` is now False for pandas and still True for polars. The copy holds only the unused columns. The size test still passes. |
+| 5 tests | A structural test classifies every `dataclasses.fields(PointTreatment)` entry. A new field fails until someone classifies it. A field is classified as a role, a score column or a field that names no column. Each role and score field is checked with a fresh column `N`. New int and bool adjustment-score tests check against float copies. | The test passes. The field set equals the dataclass's 26 fields. |
+| 6 docs | The technical reference names `PointTreatment`, boolean adjustment columns, phase-one columns and known-probability columns. The refusal table has a role row and a separate phase-two row. The long line in the user guide is rewrapped. The user guide's "for a point-treatment design" is now accurate. | No line in the user guide exceeds 100 characters. `ruff format --check` is clean. |
+
+Everything else that the earlier probes compared reads as it did in the first pass. That
+includes float32, int64 above 2**53, nullable Int64, polars, arrow input and the duplicate
+twin. The Categorical and constant-column refusals are unchanged and acceptable.
+
+**Commands run:**
+
+- `test_study_source_columns.py`, `test_test_tiers.py` and `test_score_assessment_tmle.py`:
+  114 passed.
+- `test_known_mechanism_study_design.py`, `test_case_control_known_prevalence_design.py` and
+  `test_serialization.py`: 101 passed.
+- `ruff check` and `ruff format --check` on the changed files: clean.
+- `mypy cleverly/study.py`: clean.
+
+**Not run:** `nox -s docs` and `tests.docs_impact`. They belong to the handoff gate.
