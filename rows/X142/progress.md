@@ -17,10 +17,12 @@
   continuous treatments, so a budget covers the density table. Independent of X95.
 - Follow-up noted by review 1: learner copies (R1 CatBoost at 33.8 designs) and a
   ScreenedLearner route are outside part 2's table claim; part 3 or 9z re-baselines them.
-- Branches: plans `claude/x142-part2-plan`; cleverly-tmle `claude/x142-part2` (no code yet).
+- Part 2 code: cleverly-tmle #1187 (branch `claude/x142-part2`), implementation review READY;
+  measurements `part2-measurements/` all pass (fill 7.0x, R0 overhead 0.17x, results identical).
+- Branches: cleverly-tmle `claude/x142-part2`.
 - Open PRs: none (cleverly-tmle #1184 merged 2026-12-16; fix-table 9v closed).
 - Running jobs: none.
-- Next step: plan review 2 of part 2, then implement; then plans for part 3, 9y and 9z
+- Next step: merge #1187 on green and close 9aa; then plans for part 3, 9y and 9z
   (9z depends on X95 and re-baselines after part 2).
 
 ## Log
@@ -35,3 +37,5 @@ One dated entry per step, newest last.
   check's stated cost (card).
 - 2026-12-16: part 2 plan rev 1 (pilot `part2-pilot/`); review 1 NOT READY (three majors, five
   minors, two nits; text only); rev 2 applies it. Review 2 READY with minors; rev 2.1 takes them.
+- 2026-12-16: part 2 plan READY (plans #1652); implemented, implementation review READY, measured
+  (`part2-measurements/`); PR cleverly-tmle #1187.
