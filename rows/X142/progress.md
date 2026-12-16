@@ -24,8 +24,10 @@
   100k 4.34 to 2.24 designs, 1M 5.6 GB above the frame (was about 12.3 GB), estimates
   byte-identical; 30k fit time +11% (0.5 s, row gathers from F-ordered covariates; +3% at 100k).
   Fix-table 9ab closed.
-- Part 3 (owned here, not yet planned): the point route's `max_memory_bytes` refusal for
-  continuous treatments, so a budget covers the density table. Independent of X95.
+- Part 3 (point `max_memory_bytes` for continuous treatments, X136's handover): plan
+  `plan-part3.md` rev 4.1, READY after four reviews (review 4 READY WITH NITS, taken). Pilot and
+  the reviews' model checks in `part3-pilot/`. Next: wait for #1189, then the term pilot on the
+  four traced cells (L0), implementation, calibration run, PR.
 - Follow-up noted by part 2 review 1: learner copies (R1 CatBoost at 33.8 designs) and a
   ScreenedLearner route are outside part 2's table claim; part 3 or 9z re-baselines them.
 - Open PRs: cleverly-tmle #1189 (9y); its results plans PR follows the merge (closes 9y).
@@ -52,3 +54,5 @@ One dated entry per step, newest last.
 - 2026-12-16: cleverly-tmle #1187 merged (part 2); fix-table 9aa closed.
 - 2026-12-16: 9ab implemented (cleverly-tmle #1190, two review findings taken), measured
   (`9ab-measurements/`), merged; fix-table 9ab closed.
+- 2026-12-16: part 3 planned: rev 1 to rev 4.1 over four reviews (model terms for the hazard
+  table, knot reading, kept density, classifier stack, block and step arrays); READY.
