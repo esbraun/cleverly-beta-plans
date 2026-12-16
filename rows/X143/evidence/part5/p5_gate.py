@@ -18,7 +18,10 @@ plan's "4 cores"): no thread variable is set.
       One cold call and <warm repeats> warm calls, each on a fresh load of the pickle (the
       result's assessment cache answers a repeated call on one object without running it).  Per call: wall time, the refits (count and
       time inside TMLE.refit), the psutil peak above the pre-call RSS (0.05 s sampler) and
-      VmHWM above the pre-call RSS after a clear_refs reset.  P5_WARMUP=<small pickle>: one
+      VmHWM above the pre-call RSS after a clear_refs reset.  VmHWM is also read and reset around
+      every refit: `refit_hwm_MB` is each refit's own high-water mark above the pre-call RSS, in
+      refit order, and `growth_MB` is the largest over the last third of the refits less the
+      largest over the first third (the no-accumulation check).  P5_WARMUP=<small pickle>: one
       call of the same cell on it first (the memory reading: P5_WARMUP set, 0 warm repeats).
 
 Cells: c11 (negative_control_outcome, pre-treatment), c12a (dummy_outcome + simulated_outcome),
@@ -174,7 +177,7 @@ def run_cell(cell, payload):
 
 # ------------------------------------------------------------------------------- the wrappers
 
-REFITS = {"count": 0, "seconds": 0.0, "each": []}
+REFITS = {"count": 0, "seconds": 0.0, "each": [], "gaps": [], "refit_hwm": []}
 SITES: dict[str, int] = {}
 
 
@@ -185,11 +188,18 @@ def _install_refit_timer():
 
     @functools.wraps(original)
     def timed(self, *args, **kwargs):
+        # The no-accumulation record: VmHWM over each refit alone (read and reset around it; the
+        # readings between refits go to REFITS["gaps"], so the call's high-water mark is the
+        # largest of all of them).
+        REFITS["gaps"].append(hwm())
+        reset_hwm()
         t0 = time.perf_counter()
         try:
             return original(self, *args, **kwargs)
         finally:
             dt = time.perf_counter() - t0
+            REFITS["refit_hwm"].append(hwm())
+            reset_hwm()
             REFITS["count"] += 1
             REFITS["seconds"] += dt
             REFITS["each"].append(round(dt, 3))
@@ -286,10 +296,15 @@ def hwm():
         return next(int(line.split()[1]) * 1024 for line in fh if line.startswith("VmHWM:"))
 
 
+def reset_hwm():
+    with open("/proc/self/clear_refs", "w") as fh:
+        fh.write("5")
+
+
 def measured(cell, payload):
     proc = psutil.Process()
     gc.collect()
-    REFITS.update(count=0, seconds=0.0, each=[])
+    REFITS.update(count=0, seconds=0.0, each=[], gaps=[], refit_hwm=[])
     base = proc.memory_info().rss
     peak, stop = [base], [False]
 
@@ -300,8 +315,7 @@ def measured(cell, payload):
 
     th = threading.Thread(target=sample, daemon=True)
     th.start()
-    with open("/proc/self/clear_refs", "w") as fh:
-        fh.write("5")
+    reset_hwm()
     t0 = time.perf_counter()
     error = None
     try:
@@ -311,8 +325,13 @@ def measured(cell, payload):
     wall = time.perf_counter() - t0
     stop[0] = True
     th.join()
-    high = hwm()
+    high = max([hwm(), *REFITS["gaps"], *REFITS["refit_hwm"]])
+    per_refit = [round((h - base) / 1e6) for h in REFITS["refit_hwm"]]
+    third = max(1, len(per_refit) // 3)
+    growth = (max(per_refit[-third:]) - max(per_refit[:third])) if per_refit else None
     return {
+        "refit_hwm_MB": per_refit,
+        "growth_MB": growth,
         "call_s": round(wall, 3),
         "refits": REFITS["count"],
         "refit_s": round(REFITS["seconds"], 3),
@@ -382,6 +401,8 @@ print(
             "warm_median_outside_s": statistics.median(r["outside_refits_s"] for r in warm),
             "peak_max_MB": max(r["peak_MB"] for r in records),
             "hwm_max_MB": max(r["hwm_MB"] for r in records),
+            "growth_max_MB": max((r["growth_MB"] for r in records if r["growth_MB"] is not None),
+                                 default=None),
             "peak_designs": round(max(r["peak_MB"] for r in records) / design_mb, 3),
             "errors": sorted({str(r["error"]) for r in records}),
         }

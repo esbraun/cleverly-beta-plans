@@ -1,4 +1,6 @@
-# X143 part 4 plan: the plug-in nu^2 second-order stack, streamed in closed-form blocks (rev 3.1)
+# X143 part 4 plan: the plug-in nu^2 second-order stack, streamed in closed-form blocks (rev 3.2)
+
+**Erratum (2026-12-16).** Above 1e8, `psi_nu2` agrees with main to a multiple of κ·eps (4.9 κ·eps measured on CI 3.11 at κ 3.7e9), not within 4e-15: the 3.5e-15 in the `scaled3.out` table and the 4e-15 in sections 2.8, 3 and 4 were one build's reading, since the head forms the information by another formula than main's (the routed-tolerance review of cleverly-tmle PR #1176).
 
 **Rev 3** answers plan review 2 (`plan-part4-review-2.md`, REVISE: 3 major, 3 minor, 1 nit). Its
 remediation table is appended to that file, one row per finding. What changed:
@@ -36,6 +38,11 @@ edit, with one prototype change. Its remediation table is appended to that file.
   (`floors31.out`). The suite still passes 504 of 504 (`suite31.out`).
 * R3-n1: the c = 9.8 maximum is stated over κ >= 1e4 (section 3).
 * R3-n2: D1 names the trade-off between 1e8 and 1e10.
+
+**Rev 3.2** amends gate row S (section 5) after the gate stopped on it. The clause "with none
+edited" contradicted section 4, which requires the W10, `_parts` and M16 edits and the
+theta-edit control. The ruling (`plan-part4-gate-s-ruling.md`) found that every value assertion
+of main's modules survives at the same tolerance and floor. Nothing else changes.
 
 Rev 2 answered plan review 1. That review's remediation table is in `plan-part4-review-1.md`.
 
@@ -1094,7 +1101,7 @@ the key, plus the raw values for the tolerance check.
 | B1 refusal path | 100k x 300 (part 3's cell, rev 1's line) and 100k x 100, `lbfgs` | main and head, interleaved | at 100k x 300, head peak <= 0.25 copy; at 100k x 100, the audit's lines (<= 8 copies, <= 3 GB); on both, head time <= main's, and the refusal key and the digest of the bounds equal |
 | C agreement | see below | main and head, interleaved | refusal keys and whole refusal texts equal; every value within relative 1e-10 (κ <= 1e4 on every cell, asserted); head time <= main's, or both under 0.5 s (n2) |
 | C-scaled | wiring, W1 x s, s in {3e4, 6e4} | head and main | head correction within 1e-10 of its s = 1 value; κ recorded (1e4 < κ <= 1e10) |
-| S suite | the four plug-in test modules | head | every test passes, with none edited |
+| S suite | the four plug-in test modules | head | every test passes; the only edits are those section 4 requires, each confirmed by review to keep every value assertion of main's version at the same tolerance and floor |
 | D default threads | A1, A2, A4 at 4 threads | head | recorded, not judged: the warm median and its ratio to the one-thread time |
 
 **A4's time line is fixed under each answer to D4:**
@@ -1128,7 +1135,9 @@ the key, plus the raw values for the tolerance check.
 * B1: 100k x 300: head 2.55 s and 0.10 copy, main 13.24 s and 3.64 copies. 100k x 100: head 0.46 s and 0.20 copy, main 2.83 s and 3.74 copies. Keys `score_not_zero` and the bounds are equal on both.
 * C: every key and every refusal text equal; worst 9.4e-14 on the corrections and 7.1e-14 on `psi_nu2`. C7 refuses `singular` on both, with the same text.
 * C-scaled: the head within 1.4e-13 of its s = 1 value (`scaled3.out`).
-* S: the four plug-in modules, 504 passed, none edited (`suite3.out`).
+* S: the four plug-in modules, 504 passed, none edited (`suite3.out`, the prototype, which kept main's engine methods).
+
+Row S changed in rev 3.2: its first wording, "with none edited", excluded the edits section 4 requires (`plan-part4-gate-s-ruling.md`).
 * D: A1 9.5 s (0.59 of one thread), A2 24.2 s (0.52), A4 44.4 s (0.49).
 
 A miss is reported and fixed before the PR, not re-read under a new rule. A4's time is the
