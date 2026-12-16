@@ -578,6 +578,34 @@ counts, what it leaves out, the engines that still refuse); `settings.md` `max_m
 formula, constants and calibration records. Study moved: none (the check consumes no RNG and sits
 outside `_preflight_fit_configuration`).
 
+### 12.4 C: a saved result stores the data once (Eric 2026-12-16)
+
+**Measured.** `CausalStudy.__init__` keeps the caller's whole input frame as `_source` beside the
+prepared data. Its only reader is `IdentifiedEffect._external_score` (`assess_score` and
+`targeting_curve` with `score_kind="external"`). `result.save()` pickles the identified effect
+and so the study, so a 41 MB frame gives an 82 MB file: the data is stored twice.
+
+**Decision (Eric).** The study keeps only the frame's columns that the design does not use, so
+a saved result stores the data once and no feature is lost.
+
+**Change (after implementation review 7).** `_source` holds the unused columns of a pandas or
+polars input to a `PointTreatment` study (pandas: a copy of only those columns), or `None` when
+every column is used, the input is already prepared, or the design is another one (nothing else
+reads `_source`; trial and mediation studies cannot take an external score). The used columns are
+the columns the design names in a role, replicate and case-control declarations included, except
+`phase_one=` columns and known `treatment_probabilities=` columns, which stay usable as a score.
+A score that names an adjustment column is read from the prepared covariates, bit-identical to
+main (a duplicate reads its twin; a phase-two-only column asks the user to name it in
+`phase_one=` if recorded on every row); the outcome, treatment, weights and other roles are
+refused by name, since a score computed from adjustment columns cannot be one of them.
+
+**Tests (library tier).** A saved point result on a 20,000 x 50 numeric frame is under 1.3x the
+frame's bytes (main about 2x), with a deliberate-mutation control that keeps the whole frame and
+fails the bound; the existing external-score tests stay green; polars input; a frame with no
+unused column keeps none and names that in the error; adjustment columns (float, int, bool) as
+the score; another role refused; a structural test classifies every `PointTreatment` field; the
+phase-one, known-probability, trial and mediation cases.
+
 ## 9. Open questions
 
 1. Answered (Eric 2026-12-06 8:41 PM PT): (a), documented cost of a user-chosen setting. Was: How X150-F8 closes (Eric). Its own cell reads 10.6-10.7 designs on the default process pool

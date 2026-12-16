@@ -84,3 +84,8 @@ Branch `claude/project-thread-8jhxx3-b3`. Each item states the plan's version, w
   They hold the same held design and shared copies as `delta=`, whose four-worker process-tree
   record reads 1.79, so they stay guarded.
 - **Replicate-weight refits are not traced.** They share the jackknife phase's formula.
+- **Default-library cell not measured.** The 100k x 100 `n_jobs=1` default-library cell
+  (review 7, finding 6b) ran its first fit for over 2 h 20 min without finishing and was stopped by a
+  session restart. The default library's cost at this size is X138's (X163-F10). The CatBoost record
+  (0.70 of the prediction) is the learner evidence; no allowance is added, and the docs say learner
+  memory is not counted.
