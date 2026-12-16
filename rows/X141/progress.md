@@ -2,17 +2,18 @@
 
 ## Current state
 
-- State (2026-12-16): part 1 merged (cleverly-tmle #1185). X154-F2 plan (`f2/plan-fable.md`,
-  Fable medium, rev 5) passed plan review 5 (implement) after reviews 1-4 (4, 3, 1, 1 majors).
-  Stage A (exact homotopy path, prototype 290 s to about 80 s at 1,000 x 20) and the X141-F1
-  fix (`findings/X141-F1.md`) are next. Stage B is gated on the 100,000 cell; stage C waits for
-  Eric's choice on the 10,000+ bars (decision card in the thread, 2026-12-16).
-- Branches: plans `claude/x141-f2-plan` (this update); cleverly-tmle
-  `claude/project-thread-dy0om6` restarted at main `f152f0ce`.
+- State (2026-12-16): F2 stage A and the X141-F1 fix are implemented on cleverly-tmle
+  `claude/project-thread-dy0om6` at `5fe99ecb`, frozen as `claude/x141-c1-run-7`
+  (implementation reviews 1-2: approve; 1,000 x 20 default fit 366 s to about 55 s, results
+  bit-identical). C1 pre-flight passed (`f2/c1/`). Full C1: eight runners per
+  `f2/brief-c1-f2.md` (selective 6 shards, trial 2), checkpoint branches
+  `claude/x141-f2c1-<study>-s<i>`.
+- Stage B is gated on the 100,000 x 20 C2 cell; stage C waits for Eric's choice on the
+  10,000+ bars (decision card in the thread).
 - Open PRs: this plans PR.
-- Running jobs: none.
-- Next step: implement stage A and the X141-F1 fix with tests 1-8, 7b, 7c; implementation
-  review; pre-flight C1 shard; full C1 in the cloud; C2 cells; F2 PR.
+- Running jobs: the C1 runners once started.
+- Next step: summarize and compare the shards (attribution baseline `f152f0ce`), C2 cells,
+  then the F2 code PR.
 
 ## Log
 
@@ -69,3 +70,6 @@ One dated entry per step, newest last.
 - 2026-12-16: F2 plan by Fable medium (two speed remedies had failed); plan reviews 1-5,
   verdict implement at rev 5. Review 2 found X141-F1 (feature-sign diverges on a singular
   active block and Newton starts from it), fixed in the F2 PR.
+- 2026-12-16: stage A and X141-F1 implemented (`8ab50aa3`, `5fe99ecb`); implementation review 1
+  (1 blocker: tier listing; 1 major: homotopy acceptance gates untested) remediated, review 2
+  approve. C1 pre-flight (1-in-50 of both studies, run in the thread) complete and matching.
