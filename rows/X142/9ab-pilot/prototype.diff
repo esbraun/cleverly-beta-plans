@@ -1,0 +1,35 @@
+diff --git a/src/cleverly/data/causal_data.py b/src/cleverly/data/causal_data.py
+index 30a305a086..0a592bcc2b 100644
+--- a/src/cleverly/data/causal_data.py
++++ b/src/cleverly/data/causal_data.py
+@@ -1795,11 +1795,7 @@ class CausalData:
+         RowDesign or ndarray
+             The design, built on demand; the full design for a vector treatment.
+         """
+-        if self.treatment_kind == "vector":
+-            return self.counterfactual_design(
+-                treatment_value, intermediate_value=intermediate_value
+-            )
+-        if np.asarray(treatment_value).size == 1:
++        if np.asarray(treatment_value).size == 1 and self.treatment_kind != "vector":
+             # One value for everybody: every row of the treatment block is the same row, so
+             # the block is that row broadcast to n rows, read-only, rather than n copies of
+             # it.  A dose-response fit asks for thousands of such designs.  The checks and the
+@@ -1841,9 +1837,14 @@ class CausalData:
+             The design, built on demand; the full design for a vector treatment.
+         """
+         if self.treatment_kind == "vector":
+-            return self.treatment_design(
+-                include_intermediate=include_intermediate, missing_as=missing_as
+-            )
++            if missing_as is not None:
++                self._refuse_vector("treatment_design(missing_as=...)")
++            level = None
++            if include_intermediate:
++                if self.intermediate is None:
++                    raise DataError("no intermediate variable was supplied")
++                level = self.intermediate
++            return RowDesign(self.component_design(), self.covariates, level)
+         codes = self.treatment
+         if missing_as is not None:
+             self.arm_label(float(missing_as))  # validates the code against the support

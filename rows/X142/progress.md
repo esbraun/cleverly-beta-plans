@@ -11,17 +11,29 @@
   2 designs). Study moved: none (dose supplement replay exact).
 - Decided (Eric, card 2026-12-16 14:58Z): the history check's stated, bounded cost is accepted;
   F7 closes with part 1. No part 1b.
-- Part 2 (density hazard table fill, X136/X156 evidence): plan `plan-part2.md` rev 2.1, READY (plans branch `claude/x142-part2-plan`); pilot in `part2-pilot/`. The row-block fill is
-  byte-identical and about 7x faster on the fill; it claims no part of 9z.
-- Part 3 (owned here, not yet planned): the point route's `max_memory_bytes` refusal for
-  continuous treatments, so a budget covers the density table. Independent of X95.
-- Follow-up noted by review 1: learner copies (R1 CatBoost at 33.8 designs) and a
+- Part 2 (9aa, density hazard table fill, X136/X156 evidence): DONE. Plan `plan-part2.md` rev 2.1
+  (plans #1652); cleverly-tmle #1187 merged 2026-12-16 (c6c7c4bb); measurements
+  `part2-measurements/`: fill 7.0x faster, table byte-identical, R0 overhead 199.6 to 34.1 s.
+  Fix-table 9aa closed. Claims no part of 9z.
+- 9y (point MTP classifier-ratio memory, X143-C12/9y): DONE. Plan `plan-9y.md` rev 3.1
+  (plans #1654); cleverly-tmle #1189 merged 2026-12-16 (369ba1eb); measurements
+  `9y-measurements/`: M-100 4.94 to 2.15 designs, M-1M 5.6 GB HWM (about 14 GB before),
+  estimates identical. Fix-table 9y closed.
+- 9ab (vector point MTP whole designs, X143-C12d): DONE. Plan `plan-9ab.md` rev 2.1 (plans
+  #1659); cleverly-tmle #1190 merged 2026-12-16 (49e97c4d); measurements `9ab-measurements/`:
+  100k 4.34 to 2.24 designs, 1M 5.6 GB above the frame (was about 12.3 GB), estimates
+  byte-identical; 30k fit time +11% (0.5 s, row gathers from F-ordered covariates; +3% at 100k).
+  Fix-table 9ab closed.
+- Part 3 (point `max_memory_bytes` for continuous treatments, X136's handover): plan
+  `plan-part3.md` rev 4.1, READY after four reviews (review 4 READY WITH NITS, taken). Pilot and
+  the reviews' model checks in `part3-pilot/`. Next: wait for #1189, then the term pilot on the
+  four traced cells (L0), implementation, calibration run, PR.
+- Follow-up noted by part 2 review 1: learner copies (R1 CatBoost at 33.8 designs) and a
   ScreenedLearner route are outside part 2's table claim; part 3 or 9z re-baselines them.
-- Branches: plans `claude/x142-part2-plan`; cleverly-tmle `claude/x142-part2` (no code yet).
-- Open PRs: none (cleverly-tmle #1184 merged 2026-12-16; fix-table 9v closed).
+- Open PRs: none.
 - Running jobs: none.
-- Next step: plan review 2 of part 2, then implement; then plans for part 3, 9y and 9z
-  (9z depends on X95 and re-baselines after part 2).
+- Next step: part 3 term pilot on the four traced cells (L0, plan section 3), then implement
+  on cleverly-tmle `claude/x142-part3`; then plan 9z (depends on X95, re-baselines after part 2).
 
 ## Log
 
@@ -37,3 +49,13 @@ One dated entry per step, newest last.
   minors, two nits; text only); rev 2 applies it. Review 2 READY with minors; rev 2.1 takes them.
 - 2026-12-16: 9y planned (three plan reviews, plans #1654; fix-table 9ab added), implemented,
   implementation review taken, measured (`9y-measurements/`).
+- 2026-12-16: part 2 plan READY (plans #1652); implemented, implementation review READY, measured
+  (`part2-measurements/`); PR cleverly-tmle #1187.
+- 2026-12-16: 9ab plan rev 1, review 1 NOT READY (1 major, 4 minors, 3 nits); rev 2 takes them;
+  review 2 READY WITH NITS (2 minors, 3 nits); rev 2.1 takes them. 5k pilot record `9ab-pilot/snap5k.out`.
+- 2026-12-16: cleverly-tmle #1187 merged (part 2); fix-table 9aa closed.
+- 2026-12-16: 9ab implemented (cleverly-tmle #1190, two review findings taken), measured
+  (`9ab-measurements/`), merged; fix-table 9ab closed.
+- 2026-12-16: part 3 planned: rev 1 to rev 4.1 over four reviews (model terms for the hazard
+  table, knot reading, kept density, classifier stack, block and step arrays); READY.
+- 2026-12-16: cleverly-tmle #1189 merged (9y); fix-table 9y closed.

@@ -1,0 +1,89 @@
+== 9y (5901e854d8)
+peak traced 4.80 designs at the return of /tmp/wt-x142c/src/cleverly/estimators/_nuisance.py:1790 _design_rows
+2.01 designs
+    File "/tmp/wt-x142c/src/cleverly/study.py", line 7365
+    File "/tmp/wt-x142c/src/cleverly/_warnings.py", line 386
+    File "/tmp/wt-x142c/src/cleverly/study.py", line 8865
+    File "/tmp/wt-x142c/src/cleverly/study.py", line 9272
+    File "/tmp/wt-x142c/src/cleverly/_warnings.py", line 386
+    File "/tmp/wt-x142c/src/cleverly/learners/_keeping.py", line 259
+    File "/tmp/wt-x142c/src/cleverly/learners/_threads.py", line 468
+    File "/tmp/wt-x142c/src/cleverly/_cost_check.py", line 429
+    File "/tmp/wt-x142c/src/cleverly/estimators/tmle.py", line 2608
+    File "/tmp/wt-x142c/src/cleverly/estimators/tmle.py", line 2641
+    File "/tmp/wt-x142c/src/cleverly/estimators/tmle.py", line 2646
+    File "/tmp/wt-x142c/src/cleverly/estimators/tmle.py", line 4631
+    File "/tmp/wt-x142c/src/cleverly/estimators/tmle.py", line 8026
+    File "/tmp/wt-x142c/src/cleverly/estimators/tmle.py", line 7700
+    File "/tmp/wt-x142c/src/cleverly/estimators/_nuisance.py", line 3333
+    File "/tmp/wt-x142c/src/cleverly/data/causal_data.py", line 1799
+    File "/tmp/wt-x142c/src/cleverly/data/causal_data.py", line 1708
+1.00 designs
+    File "/tmp/wt-x142c/src/cleverly/study.py", line 7365
+    File "/tmp/wt-x142c/src/cleverly/_warnings.py", line 386
+    File "/tmp/wt-x142c/src/cleverly/study.py", line 8865
+    File "/tmp/wt-x142c/src/cleverly/study.py", line 9272
+    File "/tmp/wt-x142c/src/cleverly/_warnings.py", line 386
+    File "/tmp/wt-x142c/src/cleverly/learners/_keeping.py", line 259
+    File "/tmp/wt-x142c/src/cleverly/learners/_threads.py", line 468
+    File "/tmp/wt-x142c/src/cleverly/_cost_check.py", line 429
+    File "/tmp/wt-x142c/src/cleverly/estimators/tmle.py", line 2608
+    File "/tmp/wt-x142c/src/cleverly/estimators/tmle.py", line 2641
+    File "/tmp/wt-x142c/src/cleverly/estimators/tmle.py", line 2646
+    File "/tmp/wt-x142c/src/cleverly/estimators/tmle.py", line 4631
+    File "/tmp/wt-x142c/src/cleverly/estimators/tmle.py", line 8026
+    File "/tmp/wt-x142c/src/cleverly/estimators/tmle.py", line 7700
+    File "/tmp/wt-x142c/src/cleverly/estimators/_nuisance.py", line 3292
+    File "/tmp/wt-x142c/src/cleverly/data/causal_data.py", line 1844
+    File "/tmp/wt-x142c/src/cleverly/data/causal_data.py", line 1676
+0.90 designs
+    File "/tmp/wt-x142c/src/cleverly/study.py", line 7365
+    File "/tmp/wt-x142c/src/cleverly/_warnings.py", line 386
+    File "/tmp/wt-x142c/src/cleverly/study.py", line 8865
+    File "/tmp/wt-x142c/src/cleverly/study.py", line 9272
+    File "/tmp/wt-x142c/src/cleverly/_warnings.py", line 386
+    File "/tmp/wt-x142c/src/cleverly/learners/_keeping.py", line 259
+    File "/tmp/wt-x142c/src/cleverly/learners/_threads.py", line 468
+    File "/tmp/wt-x142c/src/cleverly/_cost_check.py", line 429
+    File "/tmp/wt-x142c/src/cleverly/estimators/tmle.py", line 2608
+    File "/tmp/wt-x142c/src/cleverly/estimators/tmle.py", line 2641
+    File "/tmp/wt-x142c/src/cleverly/estimators/tmle.py", line 2646
+    File "/tmp/wt-x142c/src/cleverly/estimators/tmle.py", line 4631
+    File "/tmp/wt-x142c/src/cleverly/estimators/tmle.py", line 8026
+    File "/tmp/wt-x142c/src/cleverly/estimators/tmle.py", line 7700
+    File "/tmp/wt-x142c/src/cleverly/estimators/_nuisance.py", line 3408
+    File "/tmp/wt-x142c/src/cleverly/estimators/_nuisance.py", line 1608
+    File "/tmp/wt-x142c/src/cleverly/utils/parallel.py", line 181
+    File "/tmp/wt-x142c/src/cleverly/_warnings.py", line 243
+    File "/tmp/wt-x142c/src/cleverly/estimators/_nuisance.py", line 1597
+    File "/tmp/wt-x142c/src/cleverly/estimators/_nuisance.py", line 1489
+    File "/tmp/wt-x142c/src/cleverly/estimators/_nuisance.py", line 1845
+    File "/tmp/wt-x142c/src/cleverly/estimators/_nuisance.py", line 1790
+0.05 designs
+== both (5901e854d8 + prototype.diff)
+peak traced 2.73 designs at the return of /tmp/wt-x142e/src/cleverly/learners/density_ratio.py:301 _stacked_design
+1.81 designs
+    File "/tmp/wt-x142e/src/cleverly/study.py", line 7365
+    File "/tmp/wt-x142e/src/cleverly/_warnings.py", line 386
+    File "/tmp/wt-x142e/src/cleverly/study.py", line 8865
+    File "/tmp/wt-x142e/src/cleverly/study.py", line 9272
+    File "/tmp/wt-x142e/src/cleverly/_warnings.py", line 386
+    File "/tmp/wt-x142e/src/cleverly/learners/_keeping.py", line 259
+    File "/tmp/wt-x142e/src/cleverly/learners/_threads.py", line 468
+    File "/tmp/wt-x142e/src/cleverly/_cost_check.py", line 429
+    File "/tmp/wt-x142e/src/cleverly/estimators/tmle.py", line 2608
+    File "/tmp/wt-x142e/src/cleverly/estimators/tmle.py", line 2641
+    File "/tmp/wt-x142e/src/cleverly/estimators/tmle.py", line 2646
+    File "/tmp/wt-x142e/src/cleverly/estimators/tmle.py", line 4631
+    File "/tmp/wt-x142e/src/cleverly/estimators/tmle.py", line 8026
+    File "/tmp/wt-x142e/src/cleverly/estimators/tmle.py", line 7700
+    File "/tmp/wt-x142e/src/cleverly/estimators/_nuisance.py", line 2983
+    File "/tmp/wt-x142e/src/cleverly/interventions/policy.py", line 4592
+    File "/tmp/wt-x142e/src/cleverly/interventions/policy.py", line 4792
+    File "/tmp/wt-x142e/src/cleverly/learners/density_ratio.py", line 270
+    File "/tmp/wt-x142e/src/cleverly/utils/parallel.py", line 181
+    File "/tmp/wt-x142e/src/cleverly/_warnings.py", line 243
+    File "/tmp/wt-x142e/src/cleverly/learners/density_ratio.py", line 267
+    File "/tmp/wt-x142e/src/cleverly/learners/density_ratio.py", line 230
+    File "/tmp/wt-x142e/src/cleverly/learners/density_ratio.py", line 293
+0.05 designs
