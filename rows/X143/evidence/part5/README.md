@@ -92,9 +92,13 @@ Verdicts at R0 (100k x 100); the ladder uses 30k x 100. Times are warm medians o
 | cell | call | fit | refits | judged time | line | memory at 100k | ladder at 1M | verdict |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | C11 | negative_control_outcome, pre-treatment (ate) | 7.16 s | 1 | refit 6.76 s (0.95x); checks 3.98 s | refit <= 9.30 s; checks <= 60 s | 738 MB, 2.59 designs | 7.36 GB | PASS |
-| C12c | simulated_confounding on `ate_policy[one vs half]` (mtp) | 25.77 s | 8 | 25.26 s per refit (0.98x) | <= 33.50 s | 1452 MB, 5.10 designs | **14.21 GB** | **MISS** (ladder) |
+| C12c (first run, `c12c_first.out`) | simulated_confounding on `ate_policy[one vs half]` (mtp) | 25.77 s | 8 | 25.26 s per refit (0.98x) | <= 33.50 s | total 1452 MB, 5.10 designs | total **14.21 GB** | **MISS** under the original rule (total ladder) |
 
-The run stopped at C12c's miss, as the task says; C12a, C12b and C12d have not run.
+The first run stopped at C12c's miss. C12c is recorded as measured, a total-ladder miss under
+the original rule. Under the amendment, its increment is 46 MB at 100k (0.16 design) and 47 MB at
+30k, against a plain fit's 1406 and 413 MB (`diag_fitmem3.out`, three processes each, all within
+5 MB). The increment ladder is 0.03 GB at 1M: PASS under the amendment, with no-accumulation
+not recorded in that run. C12c is rerun with the refit record (`c12c.out`).
 
 **C12c diagnosis** (`diag_fitmem.out`, `diag_fitmem.py`). Time and the R0 memory lines pass. The
 ladder misses: 460 MB at 30k and 1452 MB at 100k, 14.2 MB per 1,000 rows, so 14.2 GB at 1M
