@@ -2,7 +2,8 @@
 
 Written 2026-12-16 against `cleverly-tmle` `f152f0ce` and plans `rows/X141/plan.md` rev 9.
 Rev 2 (same day) folds in plan review 1 (`plan-review-1.md`: 0 blockers, 4 majors, 8 minors);
-rev 3 folds in plan review 2 (`plan-review-2.md`: 0 blockers, 3 majors, 6 minors).
+rev 3 folds in plan review 2 (`plan-review-2.md`: 0 blockers, 3 majors, 6 minors); rev 4 folds
+in plan review 3 (`plan-review-3.md`: 0 blockers, 1 major, 3 minors).
 Nothing in either repository was changed. Prototypes and the 10,000 profile are in this
 folder (`homotopy_prototype.py` is `homotopy3.py`; `homotopy2.py`, which ran the whole fits, is
 kept beside it); larger captures stayed in scratch. The implementation adds the prototype's
@@ -89,7 +90,7 @@ columns. One step (Efron et al. 2004, section 3.1; `sources-solver.md` section 1
 4. Move by the smallest of the entering time, the leaving time and the distance to the next
    grid penalty: `c_A += d w`, `r_I -= d v`, `lam -= d`.
 5. A column that enters takes `s_j = sign(r_j)`; after the next direction solve, `sign(w_j)`
-   must equal `s_j` (a mismatch is a bail: the column would move against its sign). A column
+   must equal `s_j`; a mismatch means the column leaves at time 0 (the rule below), not a bail. A column
    that leaves is set to exactly zero and gets `r = sign * lam`. Entering times are taken over
    non-negative values only (a time below zero is no time; one at zero enters now). There is no
    re-entry bar: in exact arithmetic a column that just left gets no entering time on the next
@@ -124,12 +125,18 @@ that route diverges. Binary designs with duplicated columns may rebuild at every
 (slower than today in 5 of 126 fuzz selections, by small amounts); that is accepted. A penalty
 of 0 and a one-penalty grid keep today's code.
 
-**Pre-existing defect found by review 2 (X141's own, fixed in this PR).** Today's warm-start
-route (feature-sign, then Newton) can diverge on rank-deficient binary folds (|x| = 3.7e24),
-and the resulting refusal blames the dictionary. It is filed as X141-F1 in
-`rows/X141/findings/` with review 2's probe as the repro. With the homotopy that route is the
-fallback only; the fix bounds the Newton iterate (a non-finite or growing objective ends the
-solve as inexact) and the refusal names the solver, with a regression test on the probe.
+**Pre-existing defect found by reviews 2 and 3 (X141-F1, X141's own, fixed in this PR).** On a
+rank-deficient binary fold, feature-sign grows the active set past the rank. Its singular
+active-set solve does not raise, it returns `|x| = 1.6e24`, and `_lasso` then starts `_newton`
+from that point. Started from the previous certified point, Newton certifies every penalty. The
+fix has two parts:
+
+1. `_lasso` starts Newton from whichever of feature-sign's input and output has the smaller
+   optimality residual.
+2. Feature-sign rejects a step whose active-set solve is singular or non-finite.
+
+With no bail budget, every bail goes through this route, so it must be sound. The details are
+in `rows/X141/findings/X141-F1.md`.
 
 ### 3.2 Linear algebra (where the speed comes from)
 
@@ -208,10 +215,9 @@ with test 10's tracemalloc instrument.
 
 - The LARS term (`7 q^2` at `min(q, W)`) and `W` go away. `_lasso_bytes` loses `starting`;
   `searching` stays at `5 q^2` until measured lower. The prediction can only fall.
-- Test 10's tightness bound (`prediction <= 1.5 x measured`) is rerun. Its fixture must stay
-  one where the dictionary phase sets the peak; if the `5 q^2` lasso term sets it instead, the
-  fixture's width is raised so the bound tests the dictionary model, and the lasso term is
-  checked by test 8's witness.
+- Test 10's tightness bound (`prediction <= 1.5 x measured`) is rerun. Review 3 checked that the
+  dictionary phase sets its fixture's prediction (by about 2 MiB); the test asserts that, and
+  the lasso term is checked by test 8's witness.
 - The path array of scikit-learn LARS, the reason for plan review 5's cap, no longer exists.
 
 ## 4. Stage B: one streamed pass per selection problem (for n >= 100,000; not prototyped)
@@ -306,11 +312,14 @@ The `K` fold paths of a problem are independent. With `Runtime.n_jobs > 1` they 
   `lazy=True` mode to it that passes a generator to joblib with `pre_dispatch="n_jobs"`: at most
   `w` fold problems exist at once outside the workers. joblib's memory-mapped copies live in
   `/dev/shm`, which is RAM, so each in-flight Gram counts twice (parent's and mapped copy).
+  The bound needs joblib to unlink each copy when its task ends; the stage C test asserts that
+  `/dev/shm` usage returns to its start after the pool. `w = 1` is the sequential path, budgeted
+  at `5 q^2` (no pool, no copy).
 - Gate on width (proposed `q >= 1,000`), so the registered studies and small fits never start
   a pool.
 - Memory: each worker may fall back, so it is budgeted at `5 q^2` like the sequential path;
-  with its mapped Gram, `6 q^2` per worker, plus the parent's full problem (`q^2`) and the `w`
-  payloads being built (`w q^2`). The guard's lasso term becomes `(7 w + 1) q^2`, and `w` is the
+  with its mapped Gram, `6 q^2` per worker, plus `w q^2` for the payloads being built and `q^2` of margin (the
+  full problem is deleted before the fold loop). The guard's lasso term becomes `(7 w + 1) q^2`, and `w` is the
   largest `n_jobs`-bounded count that keeps the term within the dictionary phase; a smaller
   `w` is used, never a refusal. `planned_fits` notes the worker count.
 - Projection at 10,000 with four workers: paths about 320 s instead of 800 s. The default
@@ -360,7 +369,8 @@ How C1 is rerun (plan section 5, unchanged rule):
    and both points optimal); then the non-unique category (both points optimal with the same
    fit `G c` and the same l1 norm to `1e-10` relative, different coefficients). The hook flags
    it with the equicorrelation set `E` (columns with `|r_j| >= lam (1 - 1e-9)`) of each
-   accepted point: the solution can be non-unique only if `rank(G_EE) < |E|` (T13 Lemmas 2 and
+   accepted point: the solution can be non-unique only if `rank(G_EE) < |E|`, with the rank
+   taken by pivoted Cholesky at the pivot rule's `1e-12 max diag(G_EE)` (T13 Lemmas 2 and
    16). The active block itself is always full rank under the pivot rule, so its rank says
    nothing; then a replay of the saved call
    at `f152f0ce` itself (today's code, LARS starts included) and at the run commit, then with
@@ -414,9 +424,12 @@ and counters (`_homotopy(...)` returns them; `_RLoss.path` exposes `knots`, `bai
    0 bails, at most 2 restarts, 0 grid points needing polish, exactly one allocation of `L` and
    of `GI` per path and no factorization outside a restart (both counters). Deterministic, so
    it fits the CI budget. Any further per-knot cost regression is left to C2's timed cells.
-7c. **X141-F1.** Review 2's diverging binary fold: the fallback ends as inexact or refuses
-   naming the solver, never returns a non-finite or huge iterate; with the homotopy the path
-   is certified.
+7c. **X141-F1.** On the fold in `rows/X141/findings/X141-F1/bad_fold4.pkl` (copied into the test
+   data), with the homotopy off, today's route certifies every penalty: KKT within the slack and
+   `|x|` below 1e3.
+   - Mutation control: start Newton from feature-sign's output again. The test must fail, with
+     the refusal or the divergence.
+   - A second control: let feature-sign accept the singular step. The test must also fail.
 7b. **Non-unique solutions.** A fixture with exact dependence among one fold's training columns:
    every accepted point meets the slack, and the hook's non-unique category classifies a
    homotopy-versus-feature-sign difference there (same fit and l1 norm, different
