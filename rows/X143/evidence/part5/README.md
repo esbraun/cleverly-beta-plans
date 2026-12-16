@@ -48,6 +48,29 @@ argument, and none changes what a cell measures.
   input, and `VmHWM`. A design is the harness's `design_bytes` (n x (encoded width + 1) x 8).
   The fit's time is the warm median of one cold fit and 3 warm fits.
 
+## Amendment to the C12 memory rule (2026-12-16, after C12c missed)
+
+This is an amendment to the rule. It is not a re-reading of the plan, and it was made after
+C12c's total ladder missed (14.21 GB at 1M against 8 GB). That cell charged the analysis for the
+fit's own working set: a plain fit of the same law, with no X143 call, reaches the same 14.2 GB
+ladder (`diag_fitmem.out`). The ruling is `rows/X143/plan-part5-memory-ruling.md`. The amendment
+is written and committed before C12a, C12b and C12d are judged.
+
+- **The increment.** The memory line of a refitting C12 cell is judged on the increment: the
+  call's peak above the pre-call RSS, less one refit's peak. The refit's peak is a plain fit of
+  the same law above its frame at the same size, in its own process (`diag_fitmem.py`).
+- **Its lines.** The increment must stay within 8 designs and 3 GB at R0, and its 30k-100k
+  ladder must stay within 8 GB at 1M.
+- **The total.** The total peak is still reported and still held to 8 designs and 3 GB at R0.
+  The total ladder is reported and not judged for X143. The fit's ladder stays open under X142
+  (TRACKER fix table), as C13 stays open under X179-F1, so X143 does not report C12 as passing the
+  original criterion outright.
+- **No accumulation.** An increment measured against one refit hides a leak only if each
+  refit's memory is freed. Each C12 cell therefore also records RSS sampled against a refit
+  counter. A cell fails if the peak grows with the refit count by more than 0.5 design (the
+  peak over the last third of the refits against the first third). C12a, with its 20 Bernoulli
+  replicates and both tests (40 refits), is the main case.
+
 ## Run notes
 
 - **Fits** (`fits.out`, `fits_vec.out`; `gate5.sh fits`). Fit warm medians at 100k: ate 7.16 s,
