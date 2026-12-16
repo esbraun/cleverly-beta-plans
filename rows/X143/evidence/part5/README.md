@@ -122,3 +122,4 @@ refit. The total ladder is reported, not judged.
 | cell | fit | refits | per refit (x fit) | total at R0 | total ladder | increment 100k / 30k | increment ladder | growth | original rule | amended rule |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | C12b placebo (mtp) | 25.77 s | 20 | 25.62 s (0.99x) | 1435 MB, 5.04 designs | 14.16 GB | 29 / 32 MB | about 0 (-0.01 GB) | 0 MB | MISS (total ladder) | **PASS** |
+| C12d placebo (vec) | 25.36 s | 20 | 25.62 s (1.01x) | 1255 MB, 4.41 designs | 12.38 GB | 27 / 28 MB | 0.01 GB | 3 MB | MISS (total ladder) | **PASS** |
