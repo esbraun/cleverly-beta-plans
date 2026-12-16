@@ -8,7 +8,9 @@
 - Calibration: [scale/calibration-c1/](scale/calibration-c1/README.md).
 - Open decision: card to Eric 12-16 on how F3 closes (amend threshold and state cost, recommended / new linear-cost estimator / keep open).
 - F4: X171-F6's 2 GiB default cap is on main (#1144); verify at R0 in the re-measure.
-- Next: wait for #1180 to merge; Opus implementation review; re-measure brief and design review; PR (Study moved: none).
+- Implementation review (Opus medium) done and remediated on 9cfc0cd6: bootstrap replicates priced on their workers, one-pass arguments kept for the fit, memory-test term, fixture, docs.
+- Re-measure: [brief-remeasure.md](brief-remeasure.md), design review (Opus medium) remediated; read rules registered in the brief. Runner (Sonnet medium) requested from the coordinator; results to plans branch claude/x170-remeasure.
+- Next: wait for #1180 to merge and the runner's cells; read them by the brief's rules; PR (Study moved: none).
 
 ## Log
 
@@ -21,3 +23,4 @@ One dated entry per step, newest last.
 - 2026-12-10: impl phase. Minors PR tmle #1135. F3 plan written and its Opus review remediated. Decision card; Eric chose to ship 0.2.11 with F3 open. S2 parked on tmle claude/x170-f3. F4 is covered by the X171-F6 2 GiB cap (pending verification).
 - 2026-12-11: runner C registered (plans claude/x170-scale-C). R0 killed at 3 h inside its first fit: F3 confirmed. R0 peak 8.9 GB: F4 settled as major.
 - 2026-12-16: resumed in the X136 thread. S1, memory model, C1, C3 on tmle claude/project-thread-8jhxx3-x170; calibration-c1 recorded.
+- 2026-12-16: implementation review remediated (tmle 9cfc0cd6); re-measure brief written, design-reviewed and pinned (plans 13347602d); R0 price from the plan alone recorded.
