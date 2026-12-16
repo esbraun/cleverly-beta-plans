@@ -233,7 +233,7 @@ grep -o "errors [0-9]*" $LOG | awk '{s+=$2} END {print "errored replicates:", s+
 ```
 
 Push (section 6). Then send one message, once, to the row thread
-`cmsg_01SGEzGjUnRawkmyRzYxJfL9KVJxEJRMa3Uicmqt1v8LnR` (with `message_thread`). It holds:
+`cmsg_013CscbJrJhves7imeu355zqK4qysP7NHDfcEpbg2dn886` (with `message_thread`). It holds:
 
 - the block and shard;
 - the final commit hash on `$BR`;
