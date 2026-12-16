@@ -38,7 +38,7 @@ recorded and not judged, did not run.
 | C7 separated fit | `singular` and its text equal on both | `singular`, one text, both commits | the same | pass |
 | C-scaled, s = 3e4 and 6e4 | head within 1e-10 of s = 1; 1e4 < kappa <= 1e10 | head drift at most 1.4e-13; main drift 3.7e-9 to 9.5e-7; kappa 9.1e8 to 3.8e9 | 1.4e-13 | pass |
 | S suite | the four plug-in modules pass, with none edited | 506 passed at the head, but two of the four modules are edited (below) | 504 passed, none edited | **miss: "none edited"** |
-| D, 4 threads | recorded, not judged | not run: the gate stopped at S | | not run |
+| D, 4 threads | recorded, not judged | A1 14.51 s (0.77 of one thread), A2 30.86 s (0.59), A4 55.67 s (0.53); OpenBLAS and OpenMP at 4 (`gateD.out`, run after the stop on the coordinator's request) | A1 9.5 s (0.59), A2 24.2 s (0.52), A4 44.4 s (0.49) | recorded |
 
 **C, per key** (`gateC.out`, `gateCk.out`).
 
@@ -95,6 +95,6 @@ every line. A4's time ratio to the fit moves from 0.62 to 0.72.
 
 - `gate4.sh`, `p4_gate.py`, `judge4.py`: the runner, the probe and the judge.
 - `fitbench.py`, `fitc.py`: the fit scripts that made the pickles.
-- `gateA.out`, `gateB.out`, `gateC.out`, `gateCk.out`, `gateCs.out`, `gateS.out` and
-  `gateS_main_modules.out`: the raw records.
+- `gateA.out`, `gateB.out`, `gateC.out`, `gateCk.out`, `gateCs.out`, `gateS.out`,
+  `gateS_main_modules.out` and `gateD.out`: the raw records.
 - `proto/`, `proto2/`, `proto3/`: the prototypes the plan measured.
