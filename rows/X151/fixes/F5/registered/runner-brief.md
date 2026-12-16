@@ -52,7 +52,7 @@ the pushed branch, so it stays in this exact form. It is set after the design re
 the declaration (see "For the row thread").
 
 ```text
-RUN=
+RUN=c3eaa04e3ad9671adc14b79b5d5ef6f8949ef955
 ```
 
 Put this block at the top of every command you run:
