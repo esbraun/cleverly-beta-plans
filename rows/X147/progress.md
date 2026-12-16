@@ -2,8 +2,10 @@
 
 ## Current state
 
-- State: C1 to C7 done; C4 and C5 wait for X145's fuzzer and cross-check follow-up (still "not
-  ready" in harness/HOWTO.md). All findings F1-F13 merged.
+- 2026-12-16: picked up by thread "Audit C-TMLE and DR-TMLE (X153)". The X145 fuzzer and support
+  cross-check are ready; full fuzz running on cleverly-tmle e211f7cd (n = 600, L0), scratch
+  `/tmp/audit-X147b` (cloud; about 2.5 h). Next: crosscheck with `--fuzz`, read study-API lines.
+- State: C1 to C7 done except the fuzzer and cross-check reads of C4 and C5. All findings F1-F13 merged.
 - Pinned cleverly-tmle commit: `7fec4e78` (main, 2026-12-05).
 - Venv: `uv venv --python 3.13 && uv pip install -e ".[dev]" catboost polars pyarrow` in the
   cleverly-tmle clone (pandas 3.1.2, numpy 2.5.5, scikit-learn 1.9.1, polars 2.2.0, pyarrow
