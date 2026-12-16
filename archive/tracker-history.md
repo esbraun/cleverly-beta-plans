@@ -460,6 +460,14 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### X171 (closed 2026-12-16)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 152 | X171 Continuous-time longitudinal TMLE (adversarial audit, wave 5) | fixing since 2026-12-10: F6, F8, minors F1-F4 and F7 and the F7 regeneration merged in cleverly-tmle #1144 (2026-12-11); F5 implemented on `claude/x171-f5`, waits on X138 #1098; scope `rows/X171/scope.md`, handoff `rows/X171/progress.md` | X138 part A (#1098) | F5 PR after #1098 merges |
+
+- 2026-12-10: X171 audit done (thread "Deliver audit row X171"): majors F5, F6 (plan rows/X171/fixes/F5/plan.md rev 2), F8; minors F1-F4, F7; fix-table 9t, 9u, 9v added; row status fixing.
+
 ### X166 (closed 2026-12-16)
 
 | order | row | status | owner | next step |
