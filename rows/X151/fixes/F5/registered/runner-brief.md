@@ -61,7 +61,7 @@ Put this block at the top of every command you run:
 BLOCK=<core or sl>; I=<shard number>; K=<4 for core, 3 for sl>
 PLANS=/home/user/cleverly-beta-plans   # plans clone (else: git clone https://github.com/esbraun/cleverly-beta-plans.git $PLANS)
 CTMLE=/home/user/cleverly-tmle         # cleverly-tmle clone (else: git clone https://github.com/esbraun/cleverly-tmle.git $CTMLE)
-BR=claude/project-thread-rnoq4v        # plans branch; results and checkpoints are pushed here
+BR=claude/x151-sas-run                 # plans branch; results and checkpoints are pushed here
 S=/tmp/x151-sas                        # scratch root
 LIB=$S/wt                              # cleverly-tmle worktree at $RUN (never write into it)
 V=$S/venv; PY=$V/bin/python
