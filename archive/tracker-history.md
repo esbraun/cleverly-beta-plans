@@ -460,6 +460,18 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### X147 (closed 2026-12-16)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 128 | X147 Study API and data ingestion (adversarial audit, wave 1) | auditing C4/C5 (thread "Audit C-TMLE and DR-TMLE (X153)", claimed 2026-12-16; X145 fuzzer and cross-check running on cleverly-tmle e211f7cd); C1-C3, C6, C7 done; F1-F3 fixed (#1007, #1004); minors F4-F12 merged (#1013); F13 merged (#1069, #1147) | none | read the fuzz and cross-check lines for the study API, file findings, close |
+
+| wave | rows |
+| ---: | --- |
+| 1 | X147 study API and data, X168 discrete survival, X182 catalog and label cross-check |
+
+- 2026-12-16: X147 closed: C4/C5 read from the full X145 fuzz and support cross-check on cleverly-tmle e211f7cd (0 crashes, no refusal after learner work, no plan/fit disagreement, every `supported` label traced; no new finding). Evidence kept in `external-review/library-audit-2026-12-06/evidence/X147/`.
+
 ### X153 (closed 2026-12-16)
 
 | order | row | status | owner | next step |
