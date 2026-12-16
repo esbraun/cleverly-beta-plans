@@ -1,0 +1,24 @@
+09:47:39 walk plan {"kept_blocks": 203, "blocks": 455, "block_units": 22, "walk_grid": 3790, "predicted_peak_bytes": 186285824, "predicted_phase": "off_grid", "peak_rss_before_walk": 664489984}
+09:47:45 continuous-time walk pass 1 (initial, after 0 accepted steps): 6.209 s, 0 steps replayed so far, 203 of 455 blocks kept
+09:48:04 continuous-time walk pass 2 (step, after 1 accepted steps): 19.037 s, 0 steps replayed so far, 203 of 455 blocks kept
+09:48:27 continuous-time walk pass 3 (step, after 1 accepted steps): 22.081 s, 252 steps replayed so far, 203 of 455 blocks kept
+09:48:48 continuous-time walk pass 4 (step, after 2 accepted steps): 21.069 s, 504 steps replayed so far, 203 of 455 blocks kept
+09:49:15 continuous-time walk pass 5 (final, after 2 accepted steps): 27.702 s, 1008 steps replayed so far, 203 of 455 blocks kept
+09:50:25 walk plan {"kept_blocks": 203, "blocks": 455, "block_units": 22, "walk_grid": 3790, "predicted_peak_bytes": 186285824, "predicted_phase": "off_grid", "peak_rss_before_walk": 2177912832}
+09:50:32 continuous-time walk pass 1 (initial, after 0 accepted steps): 6.548 s, 0 steps replayed so far, 203 of 455 blocks kept
+09:50:51 continuous-time walk pass 2 (step, after 1 accepted steps): 19.000 s, 0 steps replayed so far, 203 of 455 blocks kept
+09:51:14 continuous-time walk pass 3 (step, after 1 accepted steps): 23.009 s, 252 steps replayed so far, 203 of 455 blocks kept
+09:51:35 continuous-time walk pass 4 (step, after 2 accepted steps): 20.935 s, 504 steps replayed so far, 203 of 455 blocks kept
+09:52:03 continuous-time walk pass 5 (final, after 2 accepted steps): 28.624 s, 1008 steps replayed so far, 203 of 455 blocks kept
+09:53:11 walk plan {"kept_blocks": 203, "blocks": 455, "block_units": 22, "walk_grid": 3790, "predicted_peak_bytes": 186285824, "predicted_phase": "off_grid", "peak_rss_before_walk": 2178088960}
+09:53:17 continuous-time walk pass 1 (initial, after 0 accepted steps): 6.178 s, 0 steps replayed so far, 203 of 455 blocks kept
+09:53:36 continuous-time walk pass 2 (step, after 1 accepted steps): 19.085 s, 0 steps replayed so far, 203 of 455 blocks kept
+09:53:57 continuous-time walk pass 3 (step, after 1 accepted steps): 21.110 s, 252 steps replayed so far, 203 of 455 blocks kept
+09:54:17 continuous-time walk pass 4 (step, after 2 accepted steps): 20.040 s, 504 steps replayed so far, 203 of 455 blocks kept
+09:54:44 continuous-time walk pass 5 (final, after 2 accepted steps): 26.973 s, 1008 steps replayed so far, 203 of 455 blocks kept
+09:55:48 walk plan {"kept_blocks": 203, "blocks": 455, "block_units": 22, "walk_grid": 3790, "predicted_peak_bytes": 186285824, "predicted_phase": "off_grid", "peak_rss_before_walk": 2178318336}
+09:55:55 continuous-time walk pass 1 (initial, after 0 accepted steps): 6.608 s, 0 steps replayed so far, 203 of 455 blocks kept
+09:56:13 continuous-time walk pass 2 (step, after 1 accepted steps): 18.278 s, 0 steps replayed so far, 203 of 455 blocks kept
+09:56:36 continuous-time walk pass 3 (step, after 1 accepted steps): 22.460 s, 252 steps replayed so far, 203 of 455 blocks kept
+09:56:56 continuous-time walk pass 4 (step, after 2 accepted steps): 20.559 s, 504 steps replayed so far, 203 of 455 blocks kept
+09:57:23 continuous-time walk pass 5 (final, after 2 accepted steps): 26.654 s, 1008 steps replayed so far, 203 of 455 blocks kept
