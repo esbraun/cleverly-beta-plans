@@ -12,3 +12,5 @@
 11:46:49 continuous-time walk pass 3 (final, after 1 accepted steps): 277.613 s, 4094 steps replayed so far, 192 of 4286 blocks kept
 11:52:49 walk plan {"kept_blocks": 192, "blocks": 4286, "block_units": 7, "walk_grid": 11506, "predicted_peak_bytes": 334560784, "predicted_phase": "off_grid", "peak_rss_before_walk": 2251063296}
 11:53:55 continuous-time walk pass 1 (initial, after 0 accepted steps): 65.715 s, 0 steps replayed so far, 192 of 4286 blocks kept
+11:57:32 continuous-time walk pass 2 (step, after 1 accepted steps): 217.076 s, 0 steps replayed so far, 192 of 4286 blocks kept
+12:01:57 continuous-time walk pass 3 (final, after 1 accepted steps): 264.993 s, 4094 steps replayed so far, 192 of 4286 blocks kept
