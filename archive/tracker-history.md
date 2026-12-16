@@ -460,6 +460,14 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### X153 (closed 2026-12-16)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 134 | X153 Collaborative TMLE and DR-TMLE (adversarial audit, wave 3) | fixing (thread "Audit C-TMLE and DR-TMLE (X153)"): F1-F8 filed, coverage `rows/X153/coverage.md`; X140 evidence `rows/X140/audit-evidence-X153.md` | X153 thread | F1 fix PR, then F2/F8, then the minors PR (F3-F7)
+
+- 2026-12-07 18:3x: X153 claimed (thread "Audit C-TMLE and DR-TMLE (X153)").
+
 ### X136 (closed 2026-12-16)
 
 | order | row | status | owner | next step |
