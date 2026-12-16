@@ -1,0 +1,25 @@
+cleverly-tmle 3ca2c22a565214d1b0068a78947eb19a2b9a5bfb dirty=0 nproc=4 2026-12-16T03:35:36Z
+26a5d3d6700919ca31dc15bd9a0d2c1eb4703d274862ea5d1ffc2c95a032c1d4  /home/user/cleverly-beta-plans/rows/X143/evidence/part5/p5_gate.py
+a1c03d0d9aca018fa222800a39de5cddd17535fe29b6119cec7cb65762b2ed69  /home/user/cleverly-beta-plans/rows/X143/evidence/part5/p5_law.py
+== fit vec 100000 load 0.93 1.60 1.65 03:35:36
+{"rep": 0, "fit_s": 25.199}
+{"rep": 1, "fit_s": 25.358}
+{"rep": 2, "fit_s": 25.366}
+{"rep": 3, "fit_s": 25.103}
+FIT {"kind": "vec", "n": 100000, "design_MB": 284.8, "cold_s": 25.199, "warm_s": [25.358, 25.366, 25.103], "warm_median_s": 25.358, "keys": ["ate_policy[one vs half]"]}
+== fit vec 30000 load 2.57 2.00 1.79 03:37:24
+{"rep": 0, "fit_s": 5.676}
+{"rep": 1, "fit_s": 5.441}
+{"rep": 2, "fit_s": 5.437}
+{"rep": 3, "fit_s": 5.317}
+FIT {"kind": "vec", "n": 30000, "design_MB": 85.4, "cold_s": 5.676, "warm_s": [5.441, 5.437, 5.317], "warm_median_s": 5.437, "keys": ["ate_policy[one vs half]"]}
+42c7311b7f4a2ed1a631df011a5354ea94c1384eb9e7d214ab371a299383c7c3  /tmp/claude-0/-home-user/5b2ac308-9873-57f8-a3ad-b2d9ab73ba19/scratchpad/p5/fits/ate_100k.pkl
+9dd818a9b1069b20d1e6aa50a95f85d9fdb1fd255f9ce3a7cf22f1dc09e84adc  /tmp/claude-0/-home-user/5b2ac308-9873-57f8-a3ad-b2d9ab73ba19/scratchpad/p5/fits/mtp_100k.pkl
+6e28202b8132e5dc0dd986e71141003fff411804576ee720b2ad51b1d8a87224  /tmp/claude-0/-home-user/5b2ac308-9873-57f8-a3ad-b2d9ab73ba19/scratchpad/p5/fits/vec_100k.pkl
+cea9e71f5966b0d267c641997fce53b472636f629dc053378b2b955b3356fda1  /tmp/claude-0/-home-user/5b2ac308-9873-57f8-a3ad-b2d9ab73ba19/scratchpad/p5/fits/ate_30k.pkl
+638172fe88cd64ea31fcd65630f8e0c9890ddccd978eae1e93c7790686f3adaf  /tmp/claude-0/-home-user/5b2ac308-9873-57f8-a3ad-b2d9ab73ba19/scratchpad/p5/fits/mtp_30k.pkl
+62df1b80077671d6d4df92560387d9c3c14daef20324ac04522d1f88dc4edbb9  /tmp/claude-0/-home-user/5b2ac308-9873-57f8-a3ad-b2d9ab73ba19/scratchpad/p5/fits/vec_30k.pkl
+d8f3ca3d7f4bf18857e5e432debb59cd2417d802ffe8dc4a1f257cc946323649  /tmp/claude-0/-home-user/5b2ac308-9873-57f8-a3ad-b2d9ab73ba19/scratchpad/p5/fits/ate_2k.pkl
+b06522f53372feb0224576f7d3f7c283d93069f9d4e080996709d46887ea920a  /tmp/claude-0/-home-user/5b2ac308-9873-57f8-a3ad-b2d9ab73ba19/scratchpad/p5/fits/mtp_2k.pkl
+64460860b3d4685a748f65ba2df16adf6d0f615f297d0cafba0697fa89be1513  /tmp/claude-0/-home-user/5b2ac308-9873-57f8-a3ad-b2d9ab73ba19/scratchpad/p5/fits/vec_2k.pkl
+DONE 3ca2c22a565214d1b0068a78947eb19a2b9a5bfb dirty=0 03:37:53

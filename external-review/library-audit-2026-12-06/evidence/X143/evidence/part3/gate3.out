@@ -1,0 +1,70 @@
+4
+p3base 5535a74b62a626d1de2b75dcd0d9d20686870487 dirty=0
+p3gate d66d2c42a64d9a7f835b23bc8e8673ef0c8e2811 dirty=0
+f78d05fd5c3a617221590ea1a76c4de5261774ad43dd25033d8c72fd66a6f1eb  /tmp/claude-0/-home-user/5b2ac308-9873-57f8-a3ad-b2d9ab73ba19/scratchpad/p3g/p3_gate.py
+a679af52aad5c4ebcbd38833462d6b06e7411550a44f949578368c36e2df2733  /tmp/claude-0/-home-user/5b2ac308-9873-57f8-a3ad-b2d9ab73ba19/scratchpad/p3g/c300_2.pkl
+617b9a231e1746c7279f477eccc583bad4f061f363711c32674b96a815e62c82  /tmp/claude-0/-home-user/5b2ac308-9873-57f8-a3ad-b2d9ab73ba19/scratchpad/p3g/c300_3.pkl
+572ef5e4470aa7a47139bd2c24d29326d629508f0210737b87e523f4362eaa44  /tmp/claude-0/-home-user/5b2ac308-9873-57f8-a3ad-b2d9ab73ba19/scratchpad/p3g/c100_2.pkl
+== rep 1 p3base c300_2 load 0.48 1.54 1.55 18:33:15
+{"call_s": 16.69, "peak_above_MB": 2626, "hwm_above_MB": 2626, "hwm_reset_above_MB": 0, "pre_call_MB": 1267, "table_rows": 1081, "contrasts": 1, "copy_MB": 865, "table_sha256": "53f37e511381b58ffc48474f500bfe51dc8dce4110b7ed20c40d7e08d17a0bbe"}
+== rep 1 p3gate c300_2 load 0.71 1.52 1.54 18:33:34
+{"call_s": 10.87, "peak_above_MB": 914, "hwm_above_MB": 915, "hwm_reset_above_MB": 0, "pre_call_MB": 1267, "table_rows": 1081, "contrasts": 1, "copy_MB": 865, "table_sha256": "53f37e511381b58ffc48474f500bfe51dc8dce4110b7ed20c40d7e08d17a0bbe"}
+== rep 1 p3base c300_3 load 1.14 1.58 1.56 18:33:47
+{"call_s": 40.55, "peak_above_MB": 2628, "hwm_above_MB": 2628, "hwm_reset_above_MB": 0, "pre_call_MB": 1273, "table_rows": 3243, "contrasts": 3, "copy_MB": 865, "table_sha256": "b04fa3416ca25d35ac042d762d06c98b920bdaa4d4428f0711947e31728fc060"}
+== rep 1 p3gate c300_3 load 1.07 1.50 1.53 18:34:30
+{"call_s": 27.04, "peak_above_MB": 925, "hwm_above_MB": 926, "hwm_reset_above_MB": 0, "pre_call_MB": 1273, "table_rows": 3243, "contrasts": 3, "copy_MB": 865, "table_sha256": "b04fa3416ca25d35ac042d762d06c98b920bdaa4d4428f0711947e31728fc060"}
+== rep 1 p3base c100_2 load 1.24 1.50 1.53 18:35:00
+{"call_s": 5.88, "peak_above_MB": 893, "hwm_above_MB": 893, "hwm_reset_above_MB": 0, "pre_call_MB": 592, "table_rows": 365, "contrasts": 1, "copy_MB": 292, "table_sha256": "6bd2370154134bbafe8612b334668bf818f4c2e14dbe0fcd15f5545364788fd1"}
+== rep 1 p3gate c100_2 load 1.45 1.54 1.54 18:35:08
+{"call_s": 3.99, "peak_above_MB": 320, "hwm_above_MB": 320, "hwm_reset_above_MB": 0, "pre_call_MB": 592, "table_rows": 365, "contrasts": 1, "copy_MB": 292, "table_sha256": "6bd2370154134bbafe8612b334668bf818f4c2e14dbe0fcd15f5545364788fd1"}
+== rep 2 p3base c300_2 load 1.65 1.58 1.56 18:35:14
+{"call_s": 16.84, "peak_above_MB": 2626, "hwm_above_MB": 2625, "hwm_reset_above_MB": 0, "pre_call_MB": 1267, "table_rows": 1081, "contrasts": 1, "copy_MB": 865, "table_sha256": "53f37e511381b58ffc48474f500bfe51dc8dce4110b7ed20c40d7e08d17a0bbe"}
+== rep 2 p3gate c300_2 load 1.47 1.54 1.54 18:35:33
+{"call_s": 10.48, "peak_above_MB": 914, "hwm_above_MB": 915, "hwm_reset_above_MB": 0, "pre_call_MB": 1267, "table_rows": 1081, "contrasts": 1, "copy_MB": 865, "table_sha256": "53f37e511381b58ffc48474f500bfe51dc8dce4110b7ed20c40d7e08d17a0bbe"}
+== rep 2 p3base c300_3 load 1.63 1.57 1.55 18:35:46
+{"call_s": 39.93, "peak_above_MB": 2628, "hwm_above_MB": 2628, "hwm_reset_above_MB": 0, "pre_call_MB": 1273, "table_rows": 3243, "contrasts": 3, "copy_MB": 865, "table_sha256": "b04fa3416ca25d35ac042d762d06c98b920bdaa4d4428f0711947e31728fc060"}
+== rep 2 p3gate c300_3 load 1.30 1.49 1.53 18:36:28
+{"call_s": 29.4, "peak_above_MB": 925, "hwm_above_MB": 926, "hwm_reset_above_MB": 0, "pre_call_MB": 1273, "table_rows": 3243, "contrasts": 3, "copy_MB": 865, "table_sha256": "b04fa3416ca25d35ac042d762d06c98b920bdaa4d4428f0711947e31728fc060"}
+== rep 2 p3base c100_2 load 1.18 1.44 1.51 18:37:00
+{"call_s": 5.72, "peak_above_MB": 893, "hwm_above_MB": 893, "hwm_reset_above_MB": 0, "pre_call_MB": 592, "table_rows": 365, "contrasts": 1, "copy_MB": 292, "table_sha256": "6bd2370154134bbafe8612b334668bf818f4c2e14dbe0fcd15f5545364788fd1"}
+== rep 2 p3gate c100_2 load 1.15 1.43 1.50 18:37:07
+{"call_s": 3.67, "peak_above_MB": 320, "hwm_above_MB": 320, "hwm_reset_above_MB": 0, "pre_call_MB": 592, "table_rows": 365, "contrasts": 1, "copy_MB": 292, "table_sha256": "6bd2370154134bbafe8612b334668bf818f4c2e14dbe0fcd15f5545364788fd1"}
+== rep 3 p3base c300_2 load 1.38 1.47 1.52 18:37:13
+{"call_s": 16.43, "peak_above_MB": 2626, "hwm_above_MB": 2625, "hwm_reset_above_MB": 0, "pre_call_MB": 1267, "table_rows": 1081, "contrasts": 1, "copy_MB": 865, "table_sha256": "53f37e511381b58ffc48474f500bfe51dc8dce4110b7ed20c40d7e08d17a0bbe"}
+== rep 3 p3gate c300_2 load 1.27 1.44 1.51 18:37:32
+{"call_s": 10.05, "peak_above_MB": 914, "hwm_above_MB": 915, "hwm_reset_above_MB": 0, "pre_call_MB": 1267, "table_rows": 1081, "contrasts": 1, "copy_MB": 865, "table_sha256": "53f37e511381b58ffc48474f500bfe51dc8dce4110b7ed20c40d7e08d17a0bbe"}
+== rep 3 p3base c300_3 load 1.23 1.42 1.50 18:37:44
+{"call_s": 40.02, "peak_above_MB": 2628, "hwm_above_MB": 2628, "hwm_reset_above_MB": 0, "pre_call_MB": 1273, "table_rows": 3243, "contrasts": 3, "copy_MB": 865, "table_sha256": "b04fa3416ca25d35ac042d762d06c98b920bdaa4d4428f0711947e31728fc060"}
+== rep 3 p3gate c300_3 load 1.18 1.38 1.48 18:38:26
+{"call_s": 28.14, "peak_above_MB": 925, "hwm_above_MB": 926, "hwm_reset_above_MB": 0, "pre_call_MB": 1273, "table_rows": 3243, "contrasts": 3, "copy_MB": 865, "table_sha256": "b04fa3416ca25d35ac042d762d06c98b920bdaa4d4428f0711947e31728fc060"}
+== rep 3 p3base c100_2 load 1.10 1.34 1.46 18:38:57
+{"call_s": 5.76, "peak_above_MB": 893, "hwm_above_MB": 893, "hwm_reset_above_MB": 0, "pre_call_MB": 592, "table_rows": 365, "contrasts": 1, "copy_MB": 292, "table_sha256": "6bd2370154134bbafe8612b334668bf818f4c2e14dbe0fcd15f5545364788fd1"}
+== rep 3 p3gate c100_2 load 1.09 1.33 1.46 18:39:05
+{"call_s": 3.69, "peak_above_MB": 320, "hwm_above_MB": 320, "hwm_reset_above_MB": 0, "pre_call_MB": 592, "table_rows": 365, "contrasts": 1, "copy_MB": 292, "table_sha256": "6bd2370154134bbafe8612b334668bf818f4c2e14dbe0fcd15f5545364788fd1"}
+== rep 4 p3base c300_2 load 1.09 1.33 1.46 18:39:10
+{"call_s": 16.42, "peak_above_MB": 2626, "hwm_above_MB": 2626, "hwm_reset_above_MB": 0, "pre_call_MB": 1267, "table_rows": 1081, "contrasts": 1, "copy_MB": 865, "table_sha256": "53f37e511381b58ffc48474f500bfe51dc8dce4110b7ed20c40d7e08d17a0bbe"}
+== rep 4 p3gate c300_2 load 1.06 1.31 1.45 18:39:29
+{"call_s": 11.03, "peak_above_MB": 914, "hwm_above_MB": 915, "hwm_reset_above_MB": 0, "pre_call_MB": 1267, "table_rows": 1081, "contrasts": 1, "copy_MB": 865, "table_sha256": "53f37e511381b58ffc48474f500bfe51dc8dce4110b7ed20c40d7e08d17a0bbe"}
+== rep 4 p3base c300_3 load 1.27 1.34 1.45 18:39:42
+{"call_s": 40.01, "peak_above_MB": 2628, "hwm_above_MB": 2628, "hwm_reset_above_MB": 0, "pre_call_MB": 1273, "table_rows": 3243, "contrasts": 3, "copy_MB": 865, "table_sha256": "b04fa3416ca25d35ac042d762d06c98b920bdaa4d4428f0711947e31728fc060"}
+== rep 4 p3gate c300_3 load 1.27 1.34 1.45 18:40:25
+{"call_s": 28.08, "peak_above_MB": 925, "hwm_above_MB": 926, "hwm_reset_above_MB": 0, "pre_call_MB": 1273, "table_rows": 3243, "contrasts": 3, "copy_MB": 865, "table_sha256": "b04fa3416ca25d35ac042d762d06c98b920bdaa4d4428f0711947e31728fc060"}
+== rep 4 p3base c100_2 load 1.16 1.31 1.43 18:40:55
+{"call_s": 5.74, "peak_above_MB": 893, "hwm_above_MB": 893, "hwm_reset_above_MB": 0, "pre_call_MB": 592, "table_rows": 365, "contrasts": 1, "copy_MB": 292, "table_sha256": "6bd2370154134bbafe8612b334668bf818f4c2e14dbe0fcd15f5545364788fd1"}
+== rep 4 p3gate c100_2 load 1.14 1.30 1.43 18:41:02
+{"call_s": 3.89, "peak_above_MB": 320, "hwm_above_MB": 320, "hwm_reset_above_MB": 0, "pre_call_MB": 592, "table_rows": 365, "contrasts": 1, "copy_MB": 292, "table_sha256": "6bd2370154134bbafe8612b334668bf818f4c2e14dbe0fcd15f5545364788fd1"}
+== rep 5 p3base c300_2 load 1.13 1.29 1.43 18:41:08
+{"call_s": 16.84, "peak_above_MB": 2626, "hwm_above_MB": 2626, "hwm_reset_above_MB": 0, "pre_call_MB": 1267, "table_rows": 1081, "contrasts": 1, "copy_MB": 865, "table_sha256": "53f37e511381b58ffc48474f500bfe51dc8dce4110b7ed20c40d7e08d17a0bbe"}
+== rep 5 p3gate c300_2 load 1.09 1.27 1.42 18:41:27
+{"call_s": 11.2, "peak_above_MB": 914, "hwm_above_MB": 915, "hwm_reset_above_MB": 0, "pre_call_MB": 1267, "table_rows": 1081, "contrasts": 1, "copy_MB": 865, "table_sha256": "53f37e511381b58ffc48474f500bfe51dc8dce4110b7ed20c40d7e08d17a0bbe"}
+== rep 5 p3base c300_3 load 1.32 1.31 1.43 18:41:41
+{"call_s": 41.8, "peak_above_MB": 2628, "hwm_above_MB": 2628, "hwm_reset_above_MB": 0, "pre_call_MB": 1273, "table_rows": 3243, "contrasts": 3, "copy_MB": 865, "table_sha256": "b04fa3416ca25d35ac042d762d06c98b920bdaa4d4428f0711947e31728fc060"}
+== rep 5 p3gate c300_3 load 1.28 1.31 1.42 18:42:25
+{"call_s": 29.5, "peak_above_MB": 925, "hwm_above_MB": 926, "hwm_reset_above_MB": 0, "pre_call_MB": 1273, "table_rows": 3243, "contrasts": 3, "copy_MB": 865, "table_sha256": "b04fa3416ca25d35ac042d762d06c98b920bdaa4d4428f0711947e31728fc060"}
+== rep 5 p3base c100_2 load 1.41 1.34 1.43 18:42:57
+{"call_s": 5.47, "peak_above_MB": 893, "hwm_above_MB": 893, "hwm_reset_above_MB": 0, "pre_call_MB": 592, "table_rows": 365, "contrasts": 1, "copy_MB": 292, "table_sha256": "6bd2370154134bbafe8612b334668bf818f4c2e14dbe0fcd15f5545364788fd1"}
+== rep 5 p3gate c100_2 load 1.37 1.33 1.43 18:43:04
+{"call_s": 4.0, "peak_above_MB": 320, "hwm_above_MB": 320, "hwm_reset_above_MB": 0, "pre_call_MB": 592, "table_rows": 365, "contrasts": 1, "copy_MB": 292, "table_sha256": "6bd2370154134bbafe8612b334668bf818f4c2e14dbe0fcd15f5545364788fd1"}
+p3base after 5535a74b62a626d1de2b75dcd0d9d20686870487 dirty=0
+p3gate after d66d2c42a64d9a7f835b23bc8e8673ef0c8e2811 dirty=0
+DONE

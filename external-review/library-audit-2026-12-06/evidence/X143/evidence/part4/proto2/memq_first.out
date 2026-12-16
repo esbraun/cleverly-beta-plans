@@ -1,0 +1,14 @@
+# memq.out from the first run (21:42-21:46), copied from the session record before a duplicate waiter
+# overwrote the file. Code: stream2 before the shared penalty. Cold call after the import warm-up.
+SUMMARY {"mode": "stream2", "pickle": "n10000_p100_f10_k2_nc.pkl", "design_MB": 28.5, "cold_s": 1.83, "peak_max_MB": 83, "hwm_max_MB": 83, "peak_copies": 2.91}
+SUMMARY {"mode": "stream2", "pickle": "n30000_p100_f10_k2_nc.pkl", "design_MB": 85.4, "cold_s": 5.31, "peak_max_MB": 93, "hwm_max_MB": 92, "peak_copies": 1.09}
+SUMMARY {"mode": "stream2", "pickle": "n100000_p100_f10_k2_nc.pkl", "design_MB": 284.8, "cold_s": 16.33, "peak_max_MB": 152, "hwm_max_MB": 152, "peak_copies": 0.53}
+SUMMARY {"mode": "stream2", "pickle": "n300000_p100_f10_k2_nc.pkl", "design_MB": 854.4, "cold_s": 47.95, "peak_max_MB": 315, "hwm_max_MB": 339, "peak_copies": 0.37}
+SUMMARY {"mode": "stream2", "pickle": "n100000_p100_f10_k3_nc.pkl", "design_MB": 284.8, "cold_s": 48.17, "peak_max_MB": 260, "hwm_max_MB": 260, "peak_copies": 0.91}
+SUMMARY {"mode": "stream2", "pickle": "n100000_p20_f10_k2_nc.pkl", "design_MB": 57.6, "cold_s": 2.55, "peak_max_MB": 120, "hwm_max_MB": 120, "peak_copies": 2.08}
+SUMMARY {"mode": "stream2", "pickle": "n100000_p300_f10_k2_nc.pkl", "design_MB": 841.6, "cold_s": 91.07, "peak_max_MB": 323, "hwm_max_MB": 323, "peak_copies": 0.38}
+SUMMARY {"mode": "stream2", "pickle": "n100000_p100_f10_k2_nc_cl2000.pkl", "design_MB": 284.8, "cold_s": 27.85, "peak_max_MB": 180, "hwm_max_MB": 180, "peak_copies": 0.63}
+SUMMARY {"mode": "stream2", "pickle": "n100000_p300_f10_k2_lbfgs.pkl", "design_MB": 841.6, "cold_s": 5.07, "peak_max_MB": 215, "hwm_max_MB": 215, "peak_copies": 0.26}
+SUMMARY {"mode": "stream2", "pickle": "n100000_p100_f10_k2_lbfgs.pkl", "design_MB": 284.8, "cold_s": 0.97, "peak_max_MB": 83, "hwm_max_MB": 101, "peak_copies": 0.29}
+SUMMARY {"mode": "main", "pickle": "n100000_p300_f10_k2_lbfgs.pkl", "design_MB": 841.6, "cold_s": 13.36, "peak_max_MB": 3121, "hwm_max_MB": 3184, "peak_copies": 3.71}
+SUMMARY {"mode": "main", "pickle": "n100000_p100_f10_k2_lbfgs.pkl", "design_MB": 284.8, "cold_s": 2.59, "peak_max_MB": 997, "hwm_max_MB": 1082, "peak_copies": 3.5}

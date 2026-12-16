@@ -1,0 +1,16 @@
+group S 2026-12-16T02:58:16Z nproc 1
+p3base 5535a74b62a626d1de2b75dcd0d9d20686870487 tracked-dirty=0
+p4gate 479592f3ba5ec958f0eb007e18bc9d01317ca726 tracked-dirty=0
+e3d259b6f7d41167a9059c08844c61fd09098f6ad1a056c7f2962c83fe3bc495  /home/user/cleverly-beta-plans/rows/X143/evidence/part4/p4_gate.py
+== S suite load 0.18 0.51 0.78 02:58:17
+test_omitted_variable_plugin_limits vs main:  1 file changed, 62 insertions(+)
+test_omitted_variable_plugin_second_order vs main:  1 file changed, 36 insertions(+), 14 deletions(-)
+test_omitted_variable_plugin_refusals vs main: 
+test_omitted_variable_plugin_design vs main: 
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+506 passed, 6 warnings in 21.71s
+exit 0
+p3base after 5535a74b62a626d1de2b75dcd0d9d20686870487 tracked-dirty=0
+p4gate after 479592f3ba5ec958f0eb007e18bc9d01317ca726 tracked-dirty=0
+DONE 2026-12-16T02:58:44Z

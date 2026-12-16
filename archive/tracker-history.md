@@ -460,6 +460,83 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### X143 (closed 2026-12-16)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 124 | X143 Sensitivity, balance and refutation at wide p (scaling review 2026-12-03) | in progress (thread "Cut sensitivity analysis memory (X143)", claimed 2026-12-07); part 1 merged: X175-F2 and X176-F2 fixed (cleverly-tmle #1048, plans #1442); part 2: X181-F4 balance over time at 100k, bitwise rewrite on branch `claude/x143-part2` over #1046, plan rev 7 `external-review/library-audit-2026-12-06/evidence/X143/plan-part2.md`, median-of-five gate passed; merged as cleverly-tmle #1068 (85d4d087), X181-F4 fixed; part 3: point `covariate_balance` at one table copy, merged as cleverly-tmle #1159 (284e64dd); part 4 (plug-in nu2 stack) plan rev 3 in review, `external-review/library-audit-2026-12-06/evidence/X143/plan-part4.md`, decision D4 with Eric | thread "Cut sensitivity analysis memory (X143)" | X181 thread closes fix-table row 11b; X143 next: part 4 PR (cleverly-tmle #1176); part 5 cells measured on `claude/x143-part5` (C11 passes; C12a-d pass on the increment over one refit under the amended rule, the MTP fit's own 14.2 GB ladder open under X142 as fix-table 9y); C13 open under X179-F1 |
+
+| wave | rows |
+| ---: | --- |
+| S5 | X143 Sensitivity, balance and refutation | benchmark-covariate calibration about 50 copies of X, plugin nu2 stack, quantile LP, balance copies, refuter per-draw copies | first diagnostics users run |
+
+- 2026-12-07 10:1x: X143 claimed (thread "Cut sensitivity analysis memory (X143)"); first part fixes X175-F2 and X176-F2.
+- 2026-12-07 16:3x: X143 part 1 merged (cleverly-tmle #1048, plans #1442): X175-F2 and X176-F2 fixed; fix-table entry 9e (X175-F2) removed.
+- 2026-12-07 17:2x: X143 part 2 merged (cleverly-tmle #1068): X181-F4 fixed, balance over time at 100k 22 s median, 0.68 GB, values bitwise.
+- 2026-12-10 15:xx: X173 closed (cleverly-tmle #1121 F1-F6, #1129 F6 level-study docs; F6 inconclusive per plan 5.2 branch 3, J1/B1 straddle 0.10); evidence, F5/F6 plans, F6 study code and outputs, and scale tables moved to external-review/library-audit-2026-12-06/evidence/X143/x173/.
+- 2026-12-15 23:0x: X143 part 3 merged (cleverly-tmle #1159): point `covariate_balance` at 1.06 table copies (main 3.04), values bitwise.
+
+### X147 (closed 2026-12-16)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 128 | X147 Study API and data ingestion (adversarial audit, wave 1) | auditing C4/C5 (thread "Audit C-TMLE and DR-TMLE (X153)", claimed 2026-12-16; X145 fuzzer and cross-check running on cleverly-tmle e211f7cd); C1-C3, C6, C7 done; F1-F3 fixed (#1007, #1004); minors F4-F12 merged (#1013); F13 merged (#1069, #1147) | none | read the fuzz and cross-check lines for the study API, file findings, close |
+
+| wave | rows |
+| ---: | --- |
+| 1 | X147 study API and data, X168 discrete survival, X182 catalog and label cross-check |
+
+- 2026-12-16: X147 closed: C4/C5 read from the full X145 fuzz and support cross-check on cleverly-tmle e211f7cd (0 crashes, no refusal after learner work, no plan/fit disagreement, every `supported` label traced; no new finding). Evidence kept in `external-review/library-audit-2026-12-06/evidence/X147/`.
+
+### X153 (closed 2026-12-16)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 134 | X153 Collaborative TMLE and DR-TMLE (adversarial audit, wave 3) | fixing (thread "Audit C-TMLE and DR-TMLE (X153)"): F1-F8 filed, coverage `rows/X153/coverage.md`; X140 evidence `rows/X140/audit-evidence-X153.md` | X153 thread | F1 fix PR, then F2/F8, then the minors PR (F3-F7)
+
+- 2026-12-07 18:3x: X153 claimed (thread "Audit C-TMLE and DR-TMLE (X153)").
+
+### X136 (closed 2026-12-16)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 117 | X136 Covariate-matrix copies, memory preflight and saved size on point-treatment routes at 1M rows x hundreds of features (scaling review 2026-12-03) | in progress (thread "Cut memory of parallel nuisance fits (X136)"): A1 #1022, A2 #1057, B1 #1086, B2a #1161, B3 #1172 (point memory guard), C #1174 (saved result stores the data once) merged; audit entries done; handoff `rows/X136/progress.md` | none | B4: assess the remaining copies (mediation per-fold predictions, exposure-ranking kept data, `to_frame` per tuned policy) |
+
+| wave | rows |
+| ---: | --- |
+| S2 | X136 Covariate-matrix copies, memory preflight and saved size on point routes | about 3.1 copies of X plus the frame on every point fit, no preflight, `n_jobs` copies, fingerprint copies, X saved twice | every user's default path |
+
+- 2026-12-09 23:2x: X162 closed: cleverly-tmle #1095 merged (F1, F9, F3-F8); fix-table 1g and 9k removed; 9l (X162-F2 memory) stays with X136, its scale cells in `rows/X136/X162-scale/`.
+- 2026-12-10: X152 closed (cleverly-tmle #1089 F2, #1103 F1/F3/F4); fix-table 1f, 9j and 1h removed; scale cells moved to rows/X136/X152-scale.
+- 2026-12-15: X150-F8 (fix-table 9b) closed: Eric 2026-12-06 chose a documented cost of a user-chosen `n_jobs`; X136 A1 #1022 and A2 #1057 merged.
+- 2026-12-15: X162-F2 (9l), X163-F9 (9e), X164-F6 (9m) closed: X136 B2a #1161 merged (mediation 2.6 designs, 1M x 100 extrapolates to 7.4 GB; R0/R1 reruns in `rows/X136/X162-scale/b2a/`); Eric 2026-12-15 accepted the `n_jobs` memory of LTMLE and SDR as a documented cost (guide sentence in #1161).
+
+### X182 (closed 2026-12-16)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 163 | X182 Catalog, support-label and docs cross-check (adversarial audit, wave 1) | fixing (this thread): F5, F7, F8, F9, X151-F12, X156-F8, X150-F6 and minors merged (cleverly-tmle #1010, #1023, #1029, #1044, #1060, #1072, #1074; F8 with study `clustered-in-sample-tmle` and row T12 in #1099) | none | F13/F14; refusal-table cross-check against X145; A7 horizons |
+
+- 2026-12-09 20:1x: fix-table entries whose fix merged removed for the byte budget: 1e X164-F3, F1 (#1093), 1g X182-F10 (#1105).
+- 2026-12-11: X182-F8 confirmed done for 0.2.11: cleverly-tmle #1099 merged 2026-12-10 (3b2c9c21) with the `clustered-in-sample-tmle` study (135 of 135 property rows pass) and row T12.
+
+### X158 (closed 2026-12-15)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 139 | X158 Dose-response curve and MSM projections (adversarial audit, wave 2) | audit and fixing (thread "Audit dose-response curves (X158)"): C1 promises, probes p01-p11 at 4e57880a; F1 blocker fixed (cleverly-tmle #1030, merged); F2 major fixed with the integral dose-MSM targeting, `T16.dose_identity` and `T16.dose_logit` licensed "calibrated at n = 8,000" (#1122, merged); minors F3-F5 fixed (#1043, merged); A1 alarm ran and filed F6 major, fixed with the weighted fluctuation, node-Kish floor 60 and vanishing score-weight cap (#1151, merged); idle cleverly-tmle branches `claude/x158-f2-ckpt`, `claude/x158-f2-mapfix` (prune) | none | F6 merged (cleverly-tmle #1151, 14ca3dc2; fix-table 9d closed); prune the F6 run, checkpoint and results branches listed in `rows/X158/progress.md`; scale cells; findings review |
+
+| wave | rows |
+| ---: | --- |
+| 2 | X158 dose-response and MSM, X159 EP learner |
+
+- 2026-12-07 09:3x: X158 claimed (thread "Audit dose-response curves (X158)").
+- 2026-12-07 10:4x: X158-F1 (blocker, T16.dose_identity label) and X158-F2 (major, continuous-dose MSM estimand) filed.
+- 2026-12-07 late: X158-F6 (major, dose-curve TMLE under-covers at `supported` pairs) filed from the A1 alarm study.
+- 2026-12-07 10:3x: X158 F1 fix PR cleverly-tmle #1030 opened; F2 plan Rev 2; minors F3-F5 filed.
+- 2026-12-10 13:0x: X158-F2 merged (cleverly-tmle #1122, dose MSM licensed calibrated at n = 8,000); fix-table 1d (F1, #1030), 9c (F2) and 9f (F3-F5, #1043) removed.
+- 2026-12-15: X158-F6 fix-table 9d removed (cleverly-tmle #1151 merged 2026-12-12); X158 findings review run, scale cells measuring.
+
 ### X148 (closed 2026-12-10)
 
 | order | row | status | owner | next step |

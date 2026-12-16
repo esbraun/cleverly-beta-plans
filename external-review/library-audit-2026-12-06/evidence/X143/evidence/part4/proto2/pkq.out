@@ -1,0 +1,25 @@
+== 20000 20 3 3 nc 0 0 /tmp/claude-0/-home-user/5b2ac308-9873-57f8-a3ad-b2d9ab73ba19/scratchpad/p4/pk/n20000_p20_f3_k3_nc_tt.pkl ate,att,atc
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user/5b2ac308-9873-57f8-a3ad-b2d9ab73ba19/scratchpad/p4/proto2/fitbench.py", line 25, in <module>
+    eff = cleverly.CausalStudy(frame, design=cleverly.PointTreatment(**truth.design)).identify(*[names[e] for e in estimands])
+TypeError: CausalStudy.identify() takes 2 positional arguments but 4 were given
+exit 1
+== 8000 20 10 2 inf 0 0 /tmp/claude-0/-home-user/5b2ac308-9873-57f8-a3ad-b2d9ab73ba19/scratchpad/p4/pk/n8000_p20_f10_k2_inf.pkl ate,att,atc
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user/5b2ac308-9873-57f8-a3ad-b2d9ab73ba19/scratchpad/p4/proto2/fitbench.py", line 25, in <module>
+    eff = cleverly.CausalStudy(frame, design=cleverly.PointTreatment(**truth.design)).identify(*[names[e] for e in estimands])
+TypeError: CausalStudy.identify() takes 2 positional arguments but 4 were given
+exit 1
+== 10000 100 10 2 nc 0 0 /tmp/claude-0/-home-user/5b2ac308-9873-57f8-a3ad-b2d9ab73ba19/scratchpad/p4/pk/n10000_p100_f10_k2_nc.pkl
+{"rep": 0, "fit_s": 2.46}
+{"n": 10000, "p": 100, "folds": 10, "arms": 2, "clusters": null, "cold_s": 2.46, "warm_s": [], "warm_median_s": null, "blas": [["openblas", 1], ["openmp", 1], ["openblas", 1]]}
+exit 0
+== 100000 20 10 2 nc 0 0 /tmp/claude-0/-home-user/5b2ac308-9873-57f8-a3ad-b2d9ab73ba19/scratchpad/p4/pk/n100000_p20_f10_k2_nc.pkl
+{"rep": 0, "fit_s": 3.77}
+{"n": 100000, "p": 20, "folds": 10, "arms": 2, "clusters": null, "cold_s": 3.77, "warm_s": [], "warm_median_s": null, "blas": [["openmp", 1], ["openblas", 1], ["openblas", 1]]}
+exit 0
+== 100000 100 10 2 nc 0 2000 /tmp/claude-0/-home-user/5b2ac308-9873-57f8-a3ad-b2d9ab73ba19/scratchpad/p4/pk/n100000_p100_f10_k2_nc_cl2000.pkl
+{"rep": 0, "fit_s": 27.33}
+{"n": 100000, "p": 100, "folds": 10, "arms": 2, "clusters": 2000, "cold_s": 27.33, "warm_s": [], "warm_median_s": null, "blas": [["openblas", 1], ["openmp", 1], ["openblas", 1]]}
+exit 0
+DONE

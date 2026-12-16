@@ -114,7 +114,7 @@ def build(ctx: Context) -> Workload:
                     report=lambda r: r.summary())
 ```
 
-Name it in the spec as `"route": "../../rows/X147/probes/att_route.py:build"` (relative to the
+Name it in the spec as `"route": "evidence/X147/probes/att_route.py:build"` (relative to the
 audit folder). `ctx.learner_for(binary)` returns the cell's classifier or regressor, already
 instrumented; `ctx.options` is the spec's `route_options`. Clone nothing yourself: the library
 clones. Build the learners into the fit only through `ctx`, so their calls are timed.

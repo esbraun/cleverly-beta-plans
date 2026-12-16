@@ -2,21 +2,20 @@
 
 ## Current state
 
-- State (2026-12-15): part 1 code done and merged with main (8 conflicts resolved, 1,159
-  targeted tests pass). Eric chose "ship now, finish speed after" (2026-12-07): the code PR opens
-  once C1 passes; X154-F2 speed follows in a second PR. Parts 2 (Riesz), 3 (blip) and 4 (X159-F5)
-  follow.
-- C1: trial passed on the laptop at `874e935c` (47,600 of 47,600, plans `claude/x141-c1-results`);
-  selective stopped at 1,186 of 4,800 (all matching) and the laptop is offline. Both rerun on the
-  final code in the cloud, sharded (selective 4, trial 2): `brief-c1-cloud.md`, plan section 5
-  "C1 in the cloud, sharded". Design reviews 6, 7 and 8 amend (all remediated), review 9 pending.
-- Branches: plans `claude/x141-c1-cloud` (this update); cleverly-tmle `claude/project-thread-dy0om6`
-  at `129134cb`, frozen for C1 as `claude/x141-c1-run-6` (`-run-4`, `-run-5` unused). Shard checkpoints:
-  plans `claude/x141-c1-<study>-s<i>`.
-- Open PRs: none yet (plans PR for this branch to follow).
-- Running jobs: none in this thread; six C1 runners start after review 9.
-- Next step: review 7, coordinator starts six Sonnet runners, then summarize/compare, docs impact,
-  code PR "study moved: none".
+- State (2026-12-16): C1 passed in the cloud on `129134cb` (six shards). Part 1 code is ready
+  for its PR, "study moved: none". Eric chose "ship now, finish speed after" (2026-12-07):
+  X154-F2 speed follows in a second PR with its own C1. Parts 2 (Riesz), 3 (blip) and 4
+  (X159-F5) follow.
+- C1 results (`c1/cloud/`): trial 47,600 of 47,600 and selective 4,800 of 4,800 complete, all
+  match, 0 failed, 0 inexact; trial rows equal main's within 1.6e-11 SE. Selective has 86 keys over
+  1e-10 SE against main's parquet (largest 2.1e-7 SE); the attribution refits of the 50 largest
+  give baseline `5535a74b` = X141 `129134cb` within 4.4e-13 SE, and the X141 refits equal the shard
+  rows exactly, so the gaps are main's drift since `65a9ed7f`, not X141's.
+- Branches: plans `claude/x141-c1-cloud-results` (this update); cleverly-tmle
+  `claude/project-thread-dy0om6` at `129134cb`.
+- Open PRs: this plans PR; the cleverly-tmle part 1 PR next.
+- Running jobs: none.
+- Next step: open and merge the part 1 code PR; then the X154-F2 speed PR, then parts 2-4.
 - C2 notes: n 600 x 10 passes; n 1,000 x 20 at about 290 s misses the 2 min bar (X154-F2, second PR).
 
 ## Log
@@ -62,3 +61,8 @@ One dated entry per step, newest last.
 - 2026-12-15: design reviews 7 (2 majors) and 8 (1 blocker: plans `.gitignore` drops `*.gz`, so
   checkpoint pushes need `git add -f`; 1 major) remediated; `wait_run.py` keeps its push clock
   across calls and starts no push in a call's last fifth. Docs build (`nox -s docs`) passes.
+- 2026-12-16: design review 9 ready; six Sonnet runners ran C1 on `129134cb` (shards: trial
+  `269815ae`, `a142a7f5`; selective `3ad2f716`, `4d13d237`, `aea76e7a`, `f9142c1d`). Both studies
+  complete and match (`c1/cloud/*-summary.json`). Compare against main: trial 0 keys over
+  tolerance; selective 86, attributed to main's drift by 50 hook-free refits at `5535a74b` and
+  `129134cb` (`c1/cloud/selective-attribution.json`). Part 1: study moved: none.

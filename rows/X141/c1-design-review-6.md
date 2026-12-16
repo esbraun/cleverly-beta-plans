@@ -92,9 +92,9 @@ restore and relaunch cycle (minutes) is advisable.
 - **Fix:** add `--checkpoint-every 45` (any value below `--max-minutes`) to the step 5 call.
 - **Same defect elsewhere (outside X141):** the same pairing, `--checkpoint-every 60
   --max-minutes 50`, is in these briefs:
-  - `rows/X158/fixes/F6/regen/brief-cloud-dose-response.md`, `brief-cloud-dose-response-2.md`
+  - `external-review/library-audit-2026-12-06/evidence/X158/fixes/F6/regen/brief-cloud-dose-response.md`, `brief-cloud-dose-response-2.md`
     and `brief-msm-parts.md`;
-  - `rows/X158/fixes/F6/acceptance/runner-brief.md` and `rows/X158/fixes/F2/brief.md`;
+  - `external-review/library-audit-2026-12-06/evidence/X158/fixes/F6/acceptance/runner-brief.md` and `external-review/library-audit-2026-12-06/evidence/X158/fixes/F2/brief.md`;
   - `rows/X138/brief-calibrate-b.md`, `brief-calibrate-c.md` and `brief-calibrate-f.md`;
   - `rows/X169/fixes/F2/brief-regen.md` and `brief-moves.md`.
 

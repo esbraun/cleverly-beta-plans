@@ -1,0 +1,49 @@
+== /tmp/claude-0/-home-user/5b2ac308-9873-57f8-a3ad-b2d9ab73ba19/scratchpad/p4/pk/n10000_p100_f10_k2_nc.pkl stream2 0 22:09:35
+{"call_s": 1.75, "refusal": "correction_unstable", "nu2_correction": null, "lower": 0.10927103631443937, "upper": 0.17232116282664478, "ci_lower": null, "ci_upper": null, "peak_MB": 76, "hwm_MB": 76, "pre_MB": 282, "sections": {"stacks_pass1": 1.05, "test_pass": 0.08, "pass2": 0.62}, "rep": 0}
+SUMMARY {"mode": "stream2", "pickle": "n10000_p100_f10_k2_nc.pkl", "key": "ate", "n": 10000, "d": 356, "F": 10, "K": 2, "design_MB": 28.5, "cold_s": 1.75, "warm_s": [1.75], "warm_median_s": 1.75, "peak_max_MB": 76, "hwm_max_MB": 76, "peak_copies": 2.67, "threads": "1"}
+exit 0
+== /tmp/claude-0/-home-user/5b2ac308-9873-57f8-a3ad-b2d9ab73ba19/scratchpad/p4/pk/n30000_p100_f10_k2_nc.pkl stream2 0 22:09:38
+{"call_s": 4.87, "refusal": "correction_unstable", "nu2_correction": null, "lower": 0.12263571252326452, "upper": 0.18249508168418452, "ci_lower": null, "ci_upper": null, "peak_MB": 83, "hwm_MB": 83, "pre_MB": 353, "sections": {"stacks_pass1": 2.68, "test_pass": 0.31, "pass2": 1.88}, "rep": 0}
+SUMMARY {"mode": "stream2", "pickle": "n30000_p100_f10_k2_nc.pkl", "key": "ate", "n": 30000, "d": 356, "F": 10, "K": 2, "design_MB": 85.4, "cold_s": 4.87, "warm_s": [4.87], "warm_median_s": 4.87, "peak_max_MB": 83, "hwm_max_MB": 83, "peak_copies": 0.97, "threads": "1"}
+exit 0
+== /tmp/claude-0/-home-user/5b2ac308-9873-57f8-a3ad-b2d9ab73ba19/scratchpad/p4/pk/n100000_p100_f10_k2_nc.pkl stream2 0 22:09:45
+{"call_s": 14.11, "refusal": null, "nu2_correction": 0.06572179737683045, "lower": 0.1234660448163816, "upper": 0.18156002162058169, "ci_lower": 0.11836145438864794, "ci_upper": 0.18662059972051123, "peak_MB": 136, "hwm_MB": 142, "pre_MB": 603, "sections": {"stacks_pass1": 7.65, "test_pass": 0.99, "pass2": 5.41}, "rep": 0}
+SUMMARY {"mode": "stream2", "pickle": "n100000_p100_f10_k2_nc.pkl", "key": "ate", "n": 100000, "d": 356, "F": 10, "K": 2, "design_MB": 284.8, "cold_s": 14.11, "warm_s": [14.11], "warm_median_s": 14.11, "peak_max_MB": 136, "hwm_max_MB": 142, "peak_copies": 0.48, "threads": "1"}
+exit 0
+== /tmp/claude-0/-home-user/5b2ac308-9873-57f8-a3ad-b2d9ab73ba19/scratchpad/p4/pk/n300000_p100_f10_k2_nc.pkl stream2 0 22:10:01
+{"call_s": 42.21, "refusal": null, "nu2_correction": 0.021377343847007593, "lower": 0.11827168745984652, "upper": 0.17641485526246345, "ci_lower": 0.1153431086775101, "ci_upper": 0.1793215493455342, "peak_MB": 309, "hwm_MB": 328, "pre_MB": 1317, "sections": {"stacks_pass1": 22.36, "test_pass": 2.58, "pass2": 17.05}, "rep": 0}
+SUMMARY {"mode": "stream2", "pickle": "n300000_p100_f10_k2_nc.pkl", "key": "ate", "n": 300000, "d": 356, "F": 10, "K": 2, "design_MB": 854.4, "cold_s": 42.21, "warm_s": [42.21], "warm_median_s": 42.21, "peak_max_MB": 309, "hwm_max_MB": 328, "peak_copies": 0.36, "threads": "1"}
+exit 0
+== /tmp/claude-0/-home-user/5b2ac308-9873-57f8-a3ad-b2d9ab73ba19/scratchpad/p4/pk/n100000_p100_f10_k3_nc.pkl stream2 0 22:10:45
+{"call_s": 42.28, "refusal": null, "nu2_correction": 0.19903597530452205, "lower": 0.04862172407348943, "upper": 0.12202060599578955, "ci_lower": 0.04208616461013486, "ci_upper": 0.12852602893269147, "peak_MB": 228, "hwm_MB": 228, "pre_MB": 609, "sections": {"stacks_pass1": 21.78, "test_pass": 2.08, "pass2": 18.34}, "rep": 0}
+SUMMARY {"mode": "stream2", "pickle": "n100000_p100_f10_k3_nc.pkl", "key": "ate[1.0 vs 0.0]", "n": 100000, "d": 356, "F": 10, "K": 3, "design_MB": 284.8, "cold_s": 42.28, "warm_s": [42.28], "warm_median_s": 42.28, "peak_max_MB": 228, "hwm_max_MB": 228, "peak_copies": 0.8, "threads": "1"}
+exit 0
+== /tmp/claude-0/-home-user/5b2ac308-9873-57f8-a3ad-b2d9ab73ba19/scratchpad/p4/pk/n100000_p20_f10_k2_nc.pkl stream2 0 22:11:30
+{"call_s": 2.25, "refusal": null, "nu2_correction": 0.011602610656845164, "lower": 0.1122000987770165, "upper": 0.1705281133035789, "ci_lower": 0.10712341080617335, "ci_upper": 0.17556395860325164, "peak_MB": 128, "hwm_MB": 127, "pre_MB": 328, "sections": {"stacks_pass1": 1.25, "test_pass": 0.12, "pass2": 0.81}, "rep": 0}
+SUMMARY {"mode": "stream2", "pickle": "n100000_p20_f10_k2_nc.pkl", "key": "ate", "n": 100000, "d": 72, "F": 10, "K": 2, "design_MB": 57.6, "cold_s": 2.25, "warm_s": [2.25], "warm_median_s": 2.25, "peak_max_MB": 128, "hwm_max_MB": 127, "peak_copies": 2.22, "threads": "1"}
+exit 0
+== /tmp/claude-0/-home-user/5b2ac308-9873-57f8-a3ad-b2d9ab73ba19/scratchpad/p4/pk/n100000_p300_f10_k2_nc.pkl stream2 0 22:11:34
+{"call_s": 84.27, "refusal": "correction_unstable", "nu2_correction": null, "lower": 0.114516875970677, "upper": 0.17418438744621406, "ci_lower": null, "ci_upper": null, "peak_MB": 253, "hwm_MB": 252, "pre_MB": 1278, "sections": {"stacks_pass1": 46.98, "test_pass": 4.63, "pass2": 32.65}, "rep": 0}
+SUMMARY {"mode": "stream2", "pickle": "n100000_p300_f10_k2_nc.pkl", "key": "ate", "n": 100000, "d": 1052, "F": 10, "K": 2, "design_MB": 841.6, "cold_s": 84.27, "warm_s": [84.27], "warm_median_s": 84.27, "peak_max_MB": 253, "hwm_max_MB": 252, "peak_copies": 0.3, "threads": "1"}
+exit 0
+== /tmp/claude-0/-home-user/5b2ac308-9873-57f8-a3ad-b2d9ab73ba19/scratchpad/p4/pk/n100000_p100_f10_k2_nc_cl2000.pkl stream2 0 22:13:00
+{"call_s": 23.79, "refusal": null, "nu2_correction": 0.06573944726193749, "lower": 0.116242330113104, "upper": 0.1743867929040296, "ci_lower": 0.11114493240033055, "ci_upper": 0.17946158092100664, "peak_MB": 161, "hwm_MB": 166, "pre_MB": 605, "sections": {"stacks_pass1": 10.42, "test_pass": 0.87, "pass2": 12.48}, "rep": 0}
+SUMMARY {"mode": "stream2", "pickle": "n100000_p100_f10_k2_nc_cl2000.pkl", "key": "ate", "n": 100000, "d": 356, "F": 10, "K": 2, "design_MB": 284.8, "cold_s": 23.79, "warm_s": [23.79], "warm_median_s": 23.79, "peak_max_MB": 161, "hwm_max_MB": 166, "peak_copies": 0.57, "threads": "1"}
+exit 0
+== /tmp/claude-0/-home-user/5b2ac308-9873-57f8-a3ad-b2d9ab73ba19/scratchpad/p4/pk/n100000_p300_f10_k2_lbfgs.pkl stream2 0 22:13:26
+{"call_s": 4.27, "refusal": "score_not_zero", "nu2_correction": null, "lower": 0.11457001731738617, "upper": 0.174226331654843, "ci_lower": null, "ci_upper": null, "peak_MB": 112, "hwm_MB": 121, "pre_MB": 1278, "sections": {"stacks_pass1": 4.26}, "rep": 0}
+SUMMARY {"mode": "stream2", "pickle": "n100000_p300_f10_k2_lbfgs.pkl", "key": "ate", "n": 100000, "d": 1052, "F": 10, "K": 2, "design_MB": 841.6, "cold_s": 4.27, "warm_s": [4.27], "warm_median_s": 4.27, "peak_max_MB": 112, "hwm_max_MB": 121, "peak_copies": 0.13, "threads": "1"}
+exit 0
+== /tmp/claude-0/-home-user/5b2ac308-9873-57f8-a3ad-b2d9ab73ba19/scratchpad/p4/pk/n100000_p100_f10_k2_lbfgs.pkl stream2 0 22:13:32
+{"call_s": 0.83, "refusal": "score_not_zero", "nu2_correction": null, "lower": 0.12326308988843412, "upper": 0.18179614004614011, "ci_lower": null, "ci_upper": null, "peak_MB": 75, "hwm_MB": 92, "pre_MB": 603, "sections": {"stacks_pass1": 0.82}, "rep": 0}
+SUMMARY {"mode": "stream2", "pickle": "n100000_p100_f10_k2_lbfgs.pkl", "key": "ate", "n": 100000, "d": 356, "F": 10, "K": 2, "design_MB": 284.8, "cold_s": 0.83, "warm_s": [0.83], "warm_median_s": 0.83, "peak_max_MB": 75, "hwm_max_MB": 92, "peak_copies": 0.26, "threads": "1"}
+exit 0
+== /tmp/claude-0/-home-user/5b2ac308-9873-57f8-a3ad-b2d9ab73ba19/scratchpad/p4/pk/n100000_p300_f10_k2_lbfgs.pkl main 0 22:13:35
+{"call_s": 13.49, "refusal": "score_not_zero", "nu2_correction": null, "lower": 0.11457001731738617, "upper": 0.174226331654843, "ci_lower": null, "ci_upper": null, "peak_MB": 3062, "hwm_MB": 3184, "pre_MB": 1276, "rep": 0}
+SUMMARY {"mode": "main", "pickle": "n100000_p300_f10_k2_lbfgs.pkl", "key": "ate", "n": 100000, "d": 1052, "F": 10, "K": 2, "design_MB": 841.6, "cold_s": 13.49, "warm_s": [13.49], "warm_median_s": 13.49, "peak_max_MB": 3062, "hwm_max_MB": 3184, "peak_copies": 3.64, "threads": "1"}
+exit 0
+== /tmp/claude-0/-home-user/5b2ac308-9873-57f8-a3ad-b2d9ab73ba19/scratchpad/p4/pk/n100000_p100_f10_k2_lbfgs.pkl main 0 22:13:51
+{"call_s": 2.75, "refusal": "score_not_zero", "nu2_correction": null, "lower": 0.12326308988843412, "upper": 0.18179614004614011, "ci_lower": null, "ci_upper": null, "peak_MB": 1064, "hwm_MB": 1082, "pre_MB": 601, "rep": 0}
+SUMMARY {"mode": "main", "pickle": "n100000_p100_f10_k2_lbfgs.pkl", "key": "ate", "n": 100000, "d": 356, "F": 10, "K": 2, "design_MB": 284.8, "cold_s": 2.75, "warm_s": [2.75], "warm_median_s": 2.75, "peak_max_MB": 1064, "hwm_max_MB": 1082, "peak_copies": 3.74, "threads": "1"}
+exit 0
+DONE 22:13:55

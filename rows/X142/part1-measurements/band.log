@@ -1,0 +1,7 @@
+('replay', 'dose_coverage', 'Q-ok', 0) {"projections": 3, "in_band": 0, "min_ratio": 0.0014377620669081836, "nc": [[1000, 1, 1], [1000, 14, 14], [1000, 18, 18]]}
+('replay', 'dose_coverage', 'Q-ok', 1) {"projections": 3, "in_band": 0, "min_ratio": 0.0012969378795092284, "nc": [[1000, 1, 1], [1000, 14, 14], [1000, 18, 18]]}
+('replay', 'dose_coverage', 'Q-drop', 0) {"projections": 3, "in_band": 0, "min_ratio": 0.0011100938829292706, "nc": [[1000, 1, 1], [1000, 14, 14], [1000, 18, 18]]}
+('replay', 'dose_coverage', 'Q-drop', 1) {"projections": 3, "in_band": 0, "min_ratio": 0.0012888557381802836, "nc": [[1000, 1, 1], [1000, 14, 14], [1000, 18, 18]]}
+('large', 'supplement', 'Q-ok', 0) {"projections": 3, "in_band": 0, "min_ratio": 0.0007524509655970768, "nc": [[4000, 1, 1], [4000, 14, 14], [4000, 18, 18]]}
+('large', 'supplement', 'Q-ok', 1) {"projections": 3, "in_band": 0, "min_ratio": 0.0007896973870129192, "nc": [[4000, 1, 1], [4000, 14, 14], [4000, 18, 18]]}
+TOTAL in_band 0 of 18 projections

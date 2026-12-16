@@ -1,0 +1,12 @@
+('replay', 'dose_coverage', 'Q-ok', 0) readings 24 matched 24
+('replay', 'dose_coverage', 'Q-ok', 1) readings 24 matched 24
+('replay', 'dose_coverage', 'Q-ok', 2) readings 24 matched 24
+('replay', 'dose_coverage', 'Q-drop', 0) readings 24 matched 24
+('replay', 'dose_coverage', 'Q-drop', 1) readings 24 matched 24
+('replay', 'dose_coverage', 'Q-drop', 2) readings 24 matched 24
+('large', 'supplement', 'Q-ok', 0) readings 24 matched 24
+('large', 'supplement', 'Q-ok', 1) readings 24 matched 24
+('large', 'supplement', 'Q-ok', 2) readings 24 matched 24
+compared 216 worst relative difference 2.3071822230491534e-16 p-value exact misses 0
+
+[exited with code 0]

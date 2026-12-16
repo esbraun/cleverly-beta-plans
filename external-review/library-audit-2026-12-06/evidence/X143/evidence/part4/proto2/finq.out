@@ -1,0 +1,25 @@
+== redo n100000_p100_f10_k2_nc 22:13:55 load 1.03
+{"call_s": 14.42, "refusal": null, "nu2_correction": 0.06572179737683045, "lower": 0.1234660448163816, "upper": 0.18156002162058169, "ci_lower": 0.11836145438864794, "ci_upper": 0.18662059972051123, "peak_MB": 144, "hwm_MB": 151, "pre_MB": 592, "sections": {"stacks_pass1": 7.87, "test_pass": 0.99, "pass2": 5.49}, "rep": 0}
+{"call_s": 13.24, "refusal": null, "nu2_correction": 0.06572179737683045, "lower": 0.1234660448163816, "upper": 0.18156002162058169, "ci_lower": 0.11836145438864794, "ci_upper": 0.18662059972051123, "peak_MB": 62, "hwm_MB": 64, "pre_MB": 679, "sections": {"stacks_pass1": 7.31, "test_pass": 0.83, "pass2": 5.03}, "rep": 1}
+{"call_s": 13.93, "refusal": null, "nu2_correction": 0.06572179737683045, "lower": 0.1234660448163816, "upper": 0.18156002162058169, "ci_lower": 0.11836145438864794, "ci_upper": 0.18662059972051123, "peak_MB": 61, "hwm_MB": 64, "pre_MB": 679, "sections": {"stacks_pass1": 7.45, "test_pass": 0.85, "pass2": 5.56}, "rep": 2}
+{"call_s": 14.06, "refusal": null, "nu2_correction": 0.06572179737683045, "lower": 0.1234660448163816, "upper": 0.18156002162058169, "ci_lower": 0.11836145438864794, "ci_upper": 0.18662059972051123, "peak_MB": 68, "hwm_MB": 68, "pre_MB": 679, "sections": {"stacks_pass1": 7.37, "test_pass": 0.98, "pass2": 5.64}, "rep": 3}
+SUMMARY {"mode": "stream2", "pickle": "n100000_p100_f10_k2_nc.pkl", "key": "ate", "n": 100000, "d": 356, "F": 10, "K": 2, "design_MB": 284.8, "cold_s": 14.42, "warm_s": [13.24, 13.93, 14.06], "warm_median_s": 13.93, "peak_max_MB": 144, "hwm_max_MB": 151, "peak_copies": 0.51, "threads": "1"}
+exit 0
+== redo n100000_p100_f10_k3_nc 22:14:53 load 1.01
+{"call_s": 45.33, "refusal": null, "nu2_correction": 0.19903597530452205, "lower": 0.04862172407348943, "upper": 0.12202060599578955, "ci_lower": 0.04208616461013486, "ci_upper": 0.12852602893269147, "peak_MB": 250, "hwm_MB": 250, "pre_MB": 598, "sections": {"stacks_pass1": 24.47, "test_pass": 2.12, "pass2": 18.66}, "rep": 0}
+{"call_s": 41.91, "refusal": null, "nu2_correction": 0.19903597530452205, "lower": 0.04862172407348943, "upper": 0.12202060599578955, "ci_lower": 0.04208616461013486, "ci_upper": 0.12852602893269147, "peak_MB": 80, "hwm_MB": 80, "pre_MB": 765, "sections": {"stacks_pass1": 21.43, "test_pass": 2.1, "pass2": 18.3}, "rep": 1}
+{"call_s": 43.84, "refusal": null, "nu2_correction": 0.19903597530452205, "lower": 0.04862172407348943, "upper": 0.12202060599578955, "ci_lower": 0.04208616461013486, "ci_upper": 0.12852602893269147, "peak_MB": 86, "hwm_MB": 86, "pre_MB": 756, "sections": {"stacks_pass1": 22.96, "test_pass": 2.27, "pass2": 18.52}, "rep": 2}
+{"call_s": 43.3, "refusal": null, "nu2_correction": 0.19903597530452205, "lower": 0.04862172407348943, "upper": 0.12202060599578955, "ci_lower": 0.04208616461013486, "ci_upper": 0.12852602893269147, "peak_MB": 62, "hwm_MB": 62, "pre_MB": 789, "sections": {"stacks_pass1": 22.71, "test_pass": 2.33, "pass2": 18.18}, "rep": 3}
+SUMMARY {"mode": "stream2", "pickle": "n100000_p100_f10_k3_nc.pkl", "key": "ate[1.0 vs 0.0]", "n": 100000, "d": 356, "F": 10, "K": 3, "design_MB": 284.8, "cold_s": 45.33, "warm_s": [41.91, 43.84, 43.3], "warm_median_s": 43.3, "peak_max_MB": 250, "hwm_max_MB": 250, "peak_copies": 0.88, "threads": "1"}
+exit 0
+== /tmp/claude-0/-home-user/5b2ac308-9873-57f8-a3ad-b2d9ab73ba19/scratchpad/p4/pk/n8000_p20_f10_k2_inf_dup.pkl ate,att 22:17:50
+n8000_p20_f10_k2_inf_dup ate              refusal None/None same  nu2 2.1e-16  correction 7.3e-16 (0.19068902314854924)  psi_nu2 3.4e-14  main 88.64s head 0.39s
+n8000_p20_f10_k2_inf_dup att              refusal None/None same  nu2 3.9e-16  correction 5.2e-15 (0.27680506465780197)  psi_nu2 1.5e-14  main 94.52s head 0.41s
+exit 0
+== /tmp/claude-0/-home-user/5b2ac308-9873-57f8-a3ad-b2d9ab73ba19/scratchpad/p4/pk/n20000_p20_f3_k3_tt.pkl att[2.0 vs 0.0] 22:20:56
+n20000_p20_f3_k3_tt att[2.0 vs 0.0]  refusal None/None same  nu2 1.3e-16  correction 4.6e-15 (0.28031787626014065)  psi_nu2 3.4e-14  main 104.01s head 0.28s
+exit 0
+== /tmp/claude-0/-home-user/5b2ac308-9873-57f8-a3ad-b2d9ab73ba19/scratchpad/p4/pk/n4000_p20_f10_k3_nc.pkl ate[1.0 vs 0.0] 22:22:42
+n4000_p20_f10_k3_nc ate[1.0 vs 0.0]  refusal truncation_active/truncation_active same  nu2 0.0e+00  correction - (None)  psi_nu2 3.1e-15  main 55.46s head 0.14s
+exit 0
+DONE 22:23:39
