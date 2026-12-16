@@ -1,6 +1,6 @@
 # X142 9ab plan: the vector point MTP fit's whole designs
 
-Rev 1, 2026-12-16. Owner: X142. Fix-table entry 9ab (X143-C12d, found by the 9y plan). Comparison
+Rev 2, 2026-12-16 (plan review 1: NOT READY, 1 major, 4 minors, 3 nits; all taken). Owner: X142. Fix-table entry 9ab (X143-C12d, found by the 9y plan). Comparison
 plan under the scaling rules of `external-review/library-audit-2026-12-06/README.md` section 4.
 It builds on 9y (cleverly-tmle #1189): the two together bring the vector fit under the line.
 
@@ -31,29 +31,47 @@ returned, whatever is returned, and C12d shows the fits are not small.
 `counterfactual_rows` and `observed_rows` return a `RowDesign` for a vector treatment too:
 `RowDesign(component block, covariates, level)`, where the component block is
 `component_design(assigned)` (counterfactual) or `component_design()` (observed), and the level
-is the intermediate as for a scalar (a vector with `missing_as=` is refused as before). The
-vector design's column order is `[component block, W, (Z)]`, the order `RowDesign.rows` builds,
-so `rows(index)` is byte for byte `counterfactual_design(...)[index]` and
-`treatment_design(...)[index]` (the property `RowDesign` already guarantees for a scalar). The
-docstrings that say a vector gets the full design are rewritten.
+is the intermediate as for a scalar (a vector with `missing_as=` is refused as before).
+`observed_rows` computes the treatment block per kind and then shares the scalar's level code.
+The vector design's column order is `[component block, W, (Z)]`, the order `RowDesign.rows`
+builds, so `rows(index)` is byte for byte `counterfactual_design(...)[index]` and
+`treatment_design(...)[index]` (review 1 checked binary + continuous, categorical + continuous,
+two continuous components, atoms and an intermediate, for `None`, permuted, empty, boolean and
+repeated indexes, `block()`, a pickle round trip and F-order covariates). Both methods then
+always return a `RowDesign`: their annotations narrow to `-> RowDesign` and their Returns
+sections and the `RowDesign` class docstring (the block may be a vector's component block) are
+rewritten. Validation is unchanged: a value of the wrong shape (including one value for
+everybody, which `component_design` refuses), NaN values, and an intermediate level with no
+intermediate raise the same error at the same call; the size-1 broadcast branch is skipped for a
+vector only so that `component_design`'s refusal is reached.
 
-Consumers: every caller of the two methods (`_nuisance.py` near 2520, 2527, 3292, 3328, 3333,
-4122, 4125) already takes a `Design` (array or row source) through `_design_rows` and the
-companion predictor, which handle both. `longitudinal/sequential.py:4006` asserts an array but
-builds its own design, not through these methods. A single value for everybody keeps the whole
-`n x d` component block (no broadcast row, unlike a scalar's): it is `d` columns, not a design.
+**The vector mechanism branch too.** `_point_mechanism_designs` (`_nuisance.py` near 2523) gives a
+vector treatment `counterfactual_design` (whole arrays), with a comment citing
+`counterfactual_rows`. A vector fit with `delta=` or `intermediate=` therefore holds the
+mechanism design, one whole counterfactual design per policy component and a gather during the
+missingness or intermediate cross-fit, about 4 designs. The branch is removed, so a vector takes
+the scalar's `counterfactual_rows` line. `tests/unit/test_point_vector_coarsened.py`'s controls
+mc1 and mc2 slice these designs (`value[:, 1:]`, `np.delete(value, 1, axis=1)`) and read them
+through `.rows()` instead; mc3, which matches the source line, follows the new line.
+
+Consumers: only `_nuisance.py` calls the two methods (near 2520, 2527, 3292, 3328, 3333, 4122,
+4125), and everything downstream goes through `_design_rows` or the prediction helpers, which
+take any row source (review 1). Of these, 2527 (now also the vector branch), 3292, 3328 and 3333
+see a vector; 2520, 4122 and 4125 never do (the foldwise DR-TMLE path refuses a vector first).
+`joint_density` and the vector ratio build their own designs.
 
 The memory guard (`_point_memory_scope`) still refuses a budget for a vector treatment; part 3
-models what this leaves.
+models what this leaves. Its docstring ("A vector treatment builds every counterfactual design
+whole") is rewritten.
 
 ## 3. Expected result
 
-| at 30k x 100, `diag_fitmem.py 30000 vec` (RSS above the frame) | designs |
+| at 30k x 100, `9ab-pilot/vec30.out` (one run each; RSS above the frame) | designs |
 | --- | --- |
-| main | 4.24 |
-| this change alone | 3.94 |
-| 9y alone | 4.23 |
-| 9y and this change | 2.55 (0.37 of it the 9y fill block, which shrinks with n) |
+| main f152f0ce | 4.24 |
+| this change alone | 3.95 |
+| 9y alone (5901e854) | 4.23 |
+| 9y and this change | 2.53 (0.37 of it the 9y fill block, which shrinks with n) |
 
 At 1M that is about 2.2 designs, about 6.3 GB, under the 8 GB line. The remaining peak is the
 classifier ratio's stacked design (1.8 designs), which 9y leaves as the method's own matrix.
@@ -80,21 +98,36 @@ not merged), B = this branch.
 | Q-eq | the C12d law at 30k, `LogisticRegression(max_iter=200)` on every column | 30k | A, B | byte-identical estimates and SEs |
 
 Acceptance: Q-eq byte-identical; V-100 B median at most 2.6 designs; V-1M `hwm_MB` under
-8,000 MB; V-30 and V-100 time within 5% of A; M-30 B within A + 0.05 designs.
+8,000 MB, and the 30k-100k ladder's linear extrapolation to 1M reported beside it (as 9y did);
+V-30 and V-100 time within 5% of A; M-30 B within A + 0.05 designs. One extra cell, VD-30: the
+C12d law with `delta=` (a missing-outcome indicator) at 30k, A and B, peak `designs`
+(non-regression, and the mechanism-branch change shown).
 
 ## 6. Tests
 
-- In `tests/unit/test_counterfactual_rows.py` (or the existing `RowDesign` test module): for a
-  vector treatment with a continuous component, with and without an intermediate, `rows(index)`
-  of `counterfactual_rows(value)` and `observed_rows()` against `counterfactual_design(value)
-  [index]` and `treatment_design()[index]` by `tobytes()`, dtype and shape, for `index` None, a
-  permutation and an empty array; the return is a `RowDesign`, and it shares memory with
-  `data.covariates` (no copy).
-- A bad component value is refused at `counterfactual_rows` with the same error as before.
-- Mutation control (one-off, in the PR): swap the order of the component and covariate blocks in
-  the vector `RowDesign`; the bitwise test must fail.
-- Targeted runs: every vector, joint and component test module (564 tests on the prototype),
-  and the MTP and policy modules 9y ran.
+`tests/unit/test_counterfactual_row_designs.py` holds the existing `RowDesign` harness; its
+`test_a_vector_treatment_gets_its_whole_observed_design` asserts the old array and is replaced.
+The harness gains:
+
+- vector cases (binary + continuous and categorical + continuous, with and without an
+  intermediate) in `_row_cases`, `_observed_cases` and `_refusing_cases`. The counterfactual
+  values are a shift that differs from the observed components on every row, and the
+  intermediate level differs from the observed `Z`, so a block built from the wrong source shows;
+- a vector classifier-route MTP fit and a vector `delta=` + `intermediate=` fit in `FITS`, whose
+  whole-fit results the harness compares bitwise with `_materialized` (the fast suite's
+  end-to-end check);
+- a vector fit in `_backend_fits`, so a process pool pickles the vector `RowDesign`.
+
+`tests/unit/test_point_vector_coarsened.py`'s mc1-mc3 are updated as in section 2.
+
+Mutation controls (one-off, recorded in the PR): the observed component block placed in the
+counterfactual `RowDesign`; the vector `level` dropped (the fit-level check, as
+`test_a_dropped_intermediate_column_is_caught` does for a scalar, on the vector fit); the block
+order swapped.
+
+Targeted runs: `test_counterfactual_row_designs.py`, `test_point_vector_coarsened.py`, every
+vector, joint and component module (564 tests on the prototype), and the MTP and policy modules
+9y ran.
 
 ## 7. Studies
 
@@ -102,6 +135,7 @@ No result moves: study moved: none.
 
 ## 8. Docs
 
-`causal_data.py` docstrings of `counterfactual_rows` and `observed_rows`; the memory scope's
-docstring in `tmle.py` ("A vector treatment builds every counterfactual design whole") and the
-matching row of `docs/technical-reference/point-treatment-tmle.md`'s memory table, if it says so.
+`causal_data.py` docstrings of `counterfactual_rows`, `observed_rows` and `RowDesign`; the
+`_nuisance.py` mechanism-branch comment (removed with the branch); the memory scope's docstring
+in `tmle.py`. `docs/technical-reference/point-treatment-tmle.md`'s memory table does not claim
+whole vector designs and needs no edit (review 1).
