@@ -11,10 +11,10 @@
   2 designs). Study moved: none (dose supplement replay exact).
 - Decided (Eric, card 2026-12-16 14:58Z): the history check's stated, bounded cost is accepted;
   F7 closes with part 1. No part 1b.
-- Part 2 (9aa, density hazard table fill, X136/X156 evidence): plan `plan-part2.md` rev 2.1
-  (plans #1652). Code PR cleverly-tmle #1187 (branch `claude/x142-part2`), CI running after two
-  flaky-test fixes. Measurements on plans branch `claude/x142-part2-results`: fill 7.0x faster,
-  table byte-identical, R0 overhead 199.6 to 34.1 s. Claims no part of 9z.
+- Part 2 (9aa, density hazard table fill, X136/X156 evidence): DONE. Plan `plan-part2.md` rev 2.1
+  (plans #1652); cleverly-tmle #1187 merged 2026-12-16 (c6c7c4bb); measurements
+  `part2-measurements/`: fill 7.0x faster, table byte-identical, R0 overhead 199.6 to 34.1 s.
+  Fix-table 9aa closed. Claims no part of 9z.
 - 9y (point MTP classifier-ratio memory, X143-C12/9y): plan `plan-9y.md` rev 3.1 (plans #1654).
   Code PR cleverly-tmle #1189 (branch `claude/x142-9y`, label full-ci), CI running.
   Measurements on plans branch `claude/x142-9y-results`: M-100 4.94 to 2.15 designs; M-1M
@@ -27,10 +27,10 @@
   continuous treatments, so a budget covers the density table. Independent of X95.
 - Follow-up noted by part 2 review 1: learner copies (R1 CatBoost at 33.8 designs) and a
   ScreenedLearner route are outside part 2's table claim; part 3 or 9z re-baselines them.
-- Open PRs: cleverly-tmle #1187, #1189; plans PRs for the two results branches follow their
-  merges (they close 9aa and 9y in TRACKER).
+- Open PRs: cleverly-tmle #1189 (9y), #1190 (9ab); the 9y and 9ab results plans PRs follow
+  their merges (they close 9y and 9ab in TRACKER).
 - Running jobs: none.
-- Next step: merge #1187 and #1189 on green; land the results plans PRs; implement 9ab; then
+- Next step: merge #1189 and #1190 on green; land their results plans PRs; then
   plan part 3 and 9z (9z depends on X95 and re-baselines after part 2).
 
 ## Log
@@ -45,5 +45,8 @@ One dated entry per step, newest last.
   check's stated cost (card).
 - 2026-12-16: part 2 plan rev 1 (pilot `part2-pilot/`); review 1 NOT READY (three majors, five
   minors, two nits; text only); rev 2 applies it. Review 2 READY with minors; rev 2.1 takes them.
+- 2026-12-16: part 2 plan READY (plans #1652); implemented, implementation review READY, measured
+  (`part2-measurements/`); PR cleverly-tmle #1187.
 - 2026-12-16: 9ab plan rev 1, review 1 NOT READY (1 major, 4 minors, 3 nits); rev 2 takes them;
   review 2 READY WITH NITS (2 minors, 3 nits); rev 2.1 takes them. 5k pilot record `9ab-pilot/snap5k.out`.
+- 2026-12-16: cleverly-tmle #1187 merged (part 2); fix-table 9aa closed.
