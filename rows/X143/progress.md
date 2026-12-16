@@ -9,7 +9,7 @@
   implementation reviews 1 and 2 answered; plan review 7 APPROVE. Gate 3 at 958323b8 missed by
   0.23 s on the plot; gate 5 under the X181 owner's median-of-five rule passes (plot median
   22.32 s vs 24.35 s, 0.68 GB, 100k table digests equal), `evidence/part2/README.md`.
-- Running jobs: part 5 C12 cells (thread scratchpad `p5/`). Part 3 gate PASSED
+- Running jobs: none. Part 3 gate PASSED
   (`evidence/part3/README.md`). Part 4 gate passed (below).
 - Open decisions: D4 (A4's time line).
 - Part 3 (point `covariate_balance` at wide p): MERGED as cleverly-tmle #1159 (284e64dd). One
@@ -26,12 +26,13 @@
 - Part 5: C11 and C12 cells (`plan-part3.md` section 7), plans branch `claude/x143-part5`,
   evidence `evidence/part5/README.md`, on cleverly-tmle main 3ca2c22a. Counting probe: every
   named site reached; the placebo band's vector builders got their own cell, C12d. C11 PASS
-  (control refit 0.95x the fit, checks 3.98 s, 2.59 designs, ladder 7.36 GB at 1M). C12c missed
-  the total ladder (14.2 GB at 1M); the memory is the MTP fit's own (a plain fit: 4.94 designs,
-  the same ladder). Ruling `plan-part5-memory-ruling.md`: the C12 memory rule is amended to the
-  increment over one refit plus a no-accumulation check (README amendment, committed before
-  C12a, C12b, C12d); the fit's ladder is routed to X142 (TRACKER fix table). C12a, C12b, C12d
-  running. C13 stays open under X179-F1.
+  (control refit 0.95x the fit, checks 3.98 s, 2.59 designs, ladder 7.36 GB at 1M). C12 under
+  the amended rule (`plan-part5-memory-ruling.md`; README amendment, committed before C12a, b,
+  d ran): C12a, C12b, C12c, C12d PASS on the increment over one refit (27-46 MB, increment
+  ladders <= 0.08 GB at 1M), per refit 0.99-1.06x the fit, no accumulation (growth <= 15 MB).
+  Under the original rule each misses the total ladder (12.4-14.25 GB at 1M): the MTP fit's own
+  working set (4.94 designs), open under X142 as fix-table 9y. X143 does not report C12 as
+  passing the original criterion. C13 stays open under X179-F1.
 - Open PRs: none on cleverly-tmle. Coordinator hold (12-15 21:19Z): no new cleverly-tmle PRs or
   pushes until lifted.
 - For X132: keyless layer rows (a pair with no finite row on one side, or a dropped stratum)
@@ -54,3 +55,4 @@ One dated entry per step, newest last.
 - 2026-12-15: part 3 merged (#1159). Part 4 plan rev 3 after reviews 1-2.
 - 2026-12-16: part 4 implementation reviews 1 (REVISE, answered) and 2 (APPROVE); gate run on 479592f3: every cell through C-scaled passes (A4 under D4-yes only); stopped at S on "none edited"; D not run.
 - 2026-12-16: S ruled a drafting error (`plan-part4-gate-s-ruling.md`); plan rev 3.2 amends row S; D recorded; gate passed except A4 under the 72.2 s line, pending D4.
+- 2026-12-16: part 5 measured. C11 passes; C12c missed the total ladder (the MTP fit's own memory); rule amended per `plan-part5-memory-ruling.md`; C12a-d pass on the increment; the fit's ladder to X142 (9y); part 4 erratum on `psi_nu2` above 1e8.

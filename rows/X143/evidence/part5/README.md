@@ -124,3 +124,11 @@ refit. The total ladder is reported, not judged.
 | C12b placebo (mtp) | 25.77 s | 20 | 25.62 s (0.99x) | 1435 MB, 5.04 designs | 14.16 GB | 29 / 32 MB | about 0 (-0.01 GB) | 0 MB | MISS (total ladder) | **PASS** |
 | C12d placebo (vec) | 25.36 s | 20 | 25.62 s (1.01x) | 1255 MB, 4.41 designs | 12.38 GB | 27 / 28 MB | 0.01 GB | 3 MB | MISS (total ladder) | **PASS** |
 | C12a dummy + simulated outcome, 20 replicates each (mtp) | 25.77 s | 40 | 25.97 s (1.01x) | 1445 MB, 5.07 designs | 14.25 GB | 39 / 36 MB | 0.08 GB | 0 MB (40 refits flat, e.g. 1442 then 1444 MB x 39) | MISS (total ladder) | **PASS** |
+| C12c simulated_confounding (mtp), rerun with the refit record | 25.77 s | 8 | 27.22 s (1.06x) | 1452 MB, 5.10 designs | 14.22 GB | 46 / 46 MB | 0.05 GB | 15 MB at 30k, 1 MB at 100k | MISS (total ladder) | **PASS** |
+| C11 (not a refitting C12 cell; original rule) | 7.16 s | 1 | refit 6.76 s (0.95x), checks 3.98 s | 738 MB, 2.59 designs | 7.36 GB | - | - | - | **PASS** | - |
+
+Every C12 cell passes under the amended rule. Under the original rule each misses the total
+ladder (12.4 to 14.25 GB at 1M) by the fit's own working set, which stays open under X142
+(TRACKER fix table 9y). X143 does not report C12 as passing the original criterion outright.
+The C12c rerun reads 1.06x per refit against the first run's 0.98x; the per-refit VmHWM reset
+(two `clear_refs` per refit on a 1.4 GB process) is part of that.
