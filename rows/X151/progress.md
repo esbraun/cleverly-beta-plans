@@ -10,6 +10,8 @@
 - The floor-24 and re-pin patches apply cleanly to main 7deec9b9: cleverly-tmle branch
   `claude/x151-f5-floor24` (6c811966 floor 24, 779c639e re-pin); `test_arm_leverage.py` passes.
   No PR yet: the re-pin waits on the cards and the review-1 remediation.
+- Eric 23:07Z: F15-F17 accepted, families added (card). Findings filed as
+  `findings/X151-F15.md` to `X151-F17.md`.
 - Sequencing: `ATT_ARM_FLOOR` moves the ATT/ATC labels every post-release record carries, so the
   twelve reruns pin `RUN` only after the floor is final (floor-24 commit merged, or floor 40
   chosen). Otherwise they would run twice.
