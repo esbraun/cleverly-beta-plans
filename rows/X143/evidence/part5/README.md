@@ -131,4 +131,4 @@ Every C12 cell passes under the amended rule. Under the original rule each misse
 ladder (12.4 to 14.25 GB at 1M) by the fit's own working set, which stays open under X142
 (TRACKER fix table 9y). X143 does not report C12 as passing the original criterion outright.
 The C12c rerun reads 1.06x per refit against the first run's 0.98x; the per-refit VmHWM reset
-(two `clear_refs` per refit on a 1.4 GB process) is part of that.
+(two `clear_refs` per refit on a 1.4 GB process) may account for part of it; it was not measured apart.
