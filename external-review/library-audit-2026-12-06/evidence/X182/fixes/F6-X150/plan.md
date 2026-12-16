@@ -1,7 +1,7 @@
 # X150-F6 fix plan (taken by X182): an unsolved score equation reads experimental
 
 Rev 2 (plan review 1 remediated: [review-1.md](review-1.md)). Finding:
-[X150-F6](../../../../external-review/library-audit-2026-12-06/findings/X150-F6.md) (minor,
+[X150-F6](../../../../findings/X150-F6.md) (minor,
 label), handed to X182 by X150 on 2026-12-06 because the fix sits in `_support.py`. Builds on
 X182-F5 (#1010) and X182-F7; branch from main after both merge.
 

@@ -1,6 +1,6 @@
 # X182 cross-checks plan: refusal table, A7 horizons, strict p03
 
-Rev 2, 2026-12-09 (review 1 remediated, see "Review 1" below). Probes, not code fixes: each writes a probe under `rows/X182/probes/`, a
+Rev 2, 2026-12-09 (review 1 remediated, see "Review 1" below). Probes, not code fixes: each writes a probe under `external-review/library-audit-2026-12-06/evidence/X182/probes/`, a
 result line in `coverage.md`, and a finding file for every miss (fixed in this row, per the
 project rule).
 

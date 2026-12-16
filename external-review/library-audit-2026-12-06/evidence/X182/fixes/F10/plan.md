@@ -1,6 +1,6 @@
 # X182-F10 fix plan: an unsolved longitudinal score reads experimental
 
-Rev 2 (review 1 remediated: [review-1.md](review-1.md)). Finding: [X182-F10](../../../../external-review/library-audit-2026-12-06/findings/X182-F10.md)
+Rev 2 (review 1 remediated: [review-1.md](review-1.md)). Finding: [X182-F10](../../../../findings/X182-F10.md)
 (blocker, witness X164 q03). Precedent: X150-F6 (`../F6-X150/`), the point-treatment score
 condition. Builds on main after X164-F3 (cleverly-tmle #1093) merges; it touches the bootstrap fast
 path, not the label, so the two do not overlap.

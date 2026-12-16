@@ -1,7 +1,7 @@
 # X182-F10 implementation review 1
 
 Branch `claude/project-thread-8so6ov`, merge-base 7f92b9e2. Reviewed commits: 3e1367c0, e0c82f1a, 776cb43d.
-Inputs: plan rev 2 (`rows/X182/fixes/F10/plan.md`) and review-1 (`rows/X182/fixes/F10/review-1.md`).
+Inputs: plan rev 2 (`external-review/library-audit-2026-12-06/evidence/X182/fixes/F10/plan.md`) and review-1 (`external-review/library-audit-2026-12-06/evidence/X182/fixes/F10/review-1.md`).
 
 ## What I checked and ran
 

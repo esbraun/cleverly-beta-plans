@@ -1,6 +1,6 @@
 # X182-F13 fix plan: every clustered row declares the cluster sizes it measured
 
-Rev 3, 2026-12-09 (review 1 remediated: [review-1.md](review-1.md); review 2 clean, its minors applied: [review-2.md](review-2.md)). Finding: [X182-F13](../../../../external-review/library-audit-2026-12-06/findings/X182-F13.md)
+Rev 3, 2026-12-09 (review 1 remediated: [review-1.md](review-1.md); review 2 clean, its minors applied: [review-2.md](review-2.md)). Finding: [X182-F13](../../../../findings/X182-F13.md)
 (major, label). Builds on #1099 (`claude/x182-f8-study`, T12 and `large_clusters`); branch from
 main once #1099 merges, else from that branch. Labels only: no study, threshold or seed moves.
 
@@ -147,7 +147,7 @@ affected support cases in the PR body.
   measured one. The plan review should judge whether that needs a `clusters` lower bound in the
   same option (cheap: a third number, fit J >= row smallest measured J); Rev 1 leaves it out
   because it would demote every 40-199 cluster fit on the large-J rows. Review 1 agreed; filed as
-  [X182-F14](../../../../external-review/library-audit-2026-12-06/findings/X182-F14.md) with the
+  [X182-F14](../../../../findings/X182-F14.md) with the
   second limit of max/mean below.
 - Max/mean does not bound the spread of sizes: a mix of 1s and 18s at imbalance 2.08 has a
   coefficient of variation near 0.98 against 0.49 measured. Each row's limits text says the

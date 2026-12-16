@@ -54,7 +54,7 @@ None. The change only touches labels. No estimate, interval or score moves, and 
 - **G51 DRTMLE**, first 200 draws of `both_1k` and `known_1k`: all supported. The worst relative score was 9.1e-4.
 - **Separable effects and survival node bounds:** relative scores were at most 2.3e-5.
 
-Plan: plans `rows/X182/fixes/F10/plan.md` (rev 2), with plan review 1 and implementation review 1 beside it.
+Plan: plans `external-review/library-audit-2026-12-06/evidence/X182/fixes/F10/plan.md` (rev 2), with plan review 1 and implementation review 1 beside it.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
