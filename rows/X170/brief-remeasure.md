@@ -20,7 +20,7 @@ names them. At 10k the default cap keeps 203 of 455 blocks, `1e9` keeps 82 and `
 | after-n10000 | 10k | defaults (2 GiB cap) | 3 | all-n10000 (F4, default walk) |
 | b1g-n10000 | 10k | `1e9` | 1 | all-n10000 |
 | model-n10000, model-all-n10000 | 10k | the walk calls the hazard models to rebuild a block (a `CoxHazard` subclass), default cap / `8e9` | 3 | each other (F4, model-calling) |
-| long-n10000, long-all-n10000 | 10k | `step_size=0.00125`, a walk of tens of steps, default cap / `8e9` | 1 | each other (F4, replay) |
+| long-n10000, long-all-n10000 | 10k | `step_size=0.00125`: 17 accepted steps at 10k (X170 thread, all blocks kept, 290 s), default cap / `8e9` | 1 | each other (F4, replay) |
 | after-n30000 | 30k | defaults | 3 | ladder-C build-n30000 (744 s), ret-n30000 |
 | ret-n30000 | 30k | `12e9`: about ladder-C's retention | 3 | ladder-C build-n30000 (F3 at 30k) |
 | b1g-n30000 | 30k | `1e9` | 1 | after-n30000 |
