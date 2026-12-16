@@ -5,15 +5,15 @@ X166 measured `SequentialGComputation` (`method="gcomp"`), `SequentialIPW` (`met
 on the `longitudinal` family: 5 nodes, 10 Gaussian time-varying covariates per node, and `p`
 baseline columns. Every read model is a `GLM`, the methods' default.
 
-- Route: [`rows/X166/probes/scale/baseline_route.py`](../X166/probes/scale/baseline_route.py),
+- Route: [`external-review/library-audit-2026-12-06/evidence/X166/probes/scale/baseline_route.py`](../X166/probes/scale/baseline_route.py),
   with `route_options.method`.
 - Code: cleverly-tmle `f89da19b` for the audit cells, and main `5535a74b` for the g-formula ladder
   and the fix cells.
 - Machine: 4 cloud cores, 16 GB, one worker.
 
-Cell spec form: `{"cell_id": ..., "route": "../../rows/X166/probes/scale/baseline_route.py:build",
+Cell spec form: `{"cell_id": ..., "route": "../../external-review/library-audit-2026-12-06/evidence/X166/probes/scale/baseline_route.py:build",
 "data": {"family": "longitudinal", "n": N, "p": P}, "learner": "L0", "repeats": 1,
-"route_options": {"method": M}}`. The table is in [`rows/X166/coverage.md`](../X166/coverage.md),
+"route_options": {"method": M}}`. The table is in [`external-review/library-audit-2026-12-06/evidence/X166/coverage.md`](../X166/coverage.md),
 section C7.
 
 ## Chokepoints in scope

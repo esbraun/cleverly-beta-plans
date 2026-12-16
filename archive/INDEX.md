@@ -10,6 +10,7 @@ cleverly-tmle PR merged (UTC).
 
 | completed | row | title | cleverly-tmle PRs | files at |
 | --- | --- | --- | --- | --- |
+| 2026-12-16 | X166 | Non-TMLE auxiliaries (adversarial audit, wave 5) | #1158, #1162, #1163, #1166 | cd919bc |
 | 2026-12-16 | X143 | Sensitivity, balance and refutation at wide p (scaling review 2026-12-03) | #1048, #1068, #1159, #1176, #1182 | bad9539 |
 | 2026-12-16 | X147 | Study API and data ingestion (adversarial audit, wave 1) | none | d48bafe |
 | 2026-12-16 | X153 | Collaborative TMLE and DR-TMLE (adversarial audit, wave 3) | none | 6093982 |
