@@ -13,8 +13,7 @@
  "learner": "L0",
  "route_options": {
   "treatment": "cell",
-  "tol": 1e-10,
-  "max_iter": 40
+  "step_size": 0.00125
  },
  "cell_id": "long-n10000",
  "group": "n",

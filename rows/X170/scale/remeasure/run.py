@@ -16,11 +16,14 @@ ORDER = (
     "long-n10000",
     "long-all-n10000",
     "after-n30000",
+    "ret-n30000",
     "b1g-n30000",
     "after-R0",
 )
 
 if __name__ == "__main__":
+    # Run from the audit folder: the harness package sits there, not beside this script.
+    sys.path.insert(0, os.getcwd())
     from harness import ladders
 
     here = os.path.dirname(os.path.abspath(__file__))
