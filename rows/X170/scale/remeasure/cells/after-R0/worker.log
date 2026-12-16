@@ -4,3 +4,4 @@
 14:11:35 continuous-time walk pass 1 (initial, after 0 accepted steps): 633.709 s, 0 steps replayed so far, 135 of 50000 blocks kept
 14:50:10 continuous-time walk pass 2 (step, after 0 accepted steps): 2314.506 s, 0 steps replayed so far, 135 of 50000 blocks kept
 15:29:17 continuous-time walk pass 3 (step, after 1 accepted steps): 2347.287 s, 0 steps replayed so far, 135 of 50000 blocks kept
+16:15:30 continuous-time walk pass 4 (step, after 2 accepted steps): 2772.580 s, 49865 steps replayed so far, 135 of 50000 blocks kept
