@@ -2,17 +2,17 @@
 
 ## Current state
 
-- State (2026-12-16): part 1 MERGED (cleverly-tmle #1185, merge `f152f0ce`), study moved: none.
-  X154-F1 (byte guard) and X154-F3 (BLAS threads) are fixed; X154-F2 (lasso time: 1,000 x 20 at
-  about 290 s against the 2 min bar) is the next PR, with its own C1, plus the C2 cells at
-  10,000 x 100 and 100,000 x 100 (plan section 5, "C2"). Parts 2 (Riesz), 3 (blip) and 4
-  (X159-F5) follow.
-- C1 results: `c1/cloud/` (plans #1646).
-- Branches: cleverly-tmle `claude/project-thread-dy0om6` (merged; restart from main for F2).
+- State (2026-12-16): part 1 merged (cleverly-tmle #1185). X154-F2 plan (`f2/plan-fable.md`,
+  Fable medium, rev 5) passed plan review 5 (implement) after reviews 1-4 (4, 3, 1, 1 majors).
+  Stage A (exact homotopy path, prototype 290 s to about 80 s at 1,000 x 20) and the X141-F1
+  fix (`findings/X141-F1.md`) are next. Stage B is gated on the 100,000 cell; stage C waits for
+  Eric's choice on the 10,000+ bars (decision card in the thread, 2026-12-16).
+- Branches: plans `claude/x141-f2-plan` (this update); cleverly-tmle
+  `claude/project-thread-dy0om6` restarted at main `f152f0ce`.
 - Open PRs: this plans PR.
 - Running jobs: none.
-- Next step: X154-F2 speed (profile notes in the log of 2026-12-07: feature-sign steps 180 s of
-  309, Newton fallback 59 s, LARS starts 49 s at 1,000 x 20).
+- Next step: implement stage A and the X141-F1 fix with tests 1-8, 7b, 7c; implementation
+  review; pre-flight C1 shard; full C1 in the cloud; C2 cells; F2 PR.
 
 ## Log
 
@@ -66,3 +66,6 @@ One dated entry per step, newest last.
   conflicts on the memory-guard pages); CI found 5 tests from main pinning A-TMLE internals
   (export roster, fit sites, divisions, seeding site), fixed by a single `fit_basis` site in
   `_working_basis` and updated pins. Green, merged as `f152f0ce`.
+- 2026-12-16: F2 plan by Fable medium (two speed remedies had failed); plan reviews 1-5,
+  verdict implement at rev 5. Review 2 found X141-F1 (feature-sign diverges on a singular
+  active block and Newton starts from it), fixed in the F2 PR.
