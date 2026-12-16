@@ -2,17 +2,57 @@
 
 ## Current state
 
-- State: fixing. Audit done at tmle 7f92b9e2: promises P1-P34, probes, findings F1-F11, findings review 1, coverage C1-C7 (C6 done at L0 with an estimated R1 learner time).
-- Branches: plans `claude/project-thread-295nza`; tmle `claude/project-thread-295nza` (F1 + F2, worktree /home/user/tmle-fix) and `claude/x165-minors` (F3, F4, F5, F7, F9, worktree /home/user/tmle-minors, built on the first).
-- Merged: cleverly-tmle #1090 (F1 + F2 + joint cell rule, 86cadf0c, 12-09), #1096 (minors, 6bf876bf, 12-10) and #1138 (F10 cell floor K = 5 with its registered study, 039eb2e5, 12-11). and #1142 (F10b refusal + repeated cross-fitting, bc294897, 12-11). No open tmle PR.
-- Running jobs: none. F10 primary finished 12-11 (results 8c202b3a): K = 5, all bands pass, boundary holds; registered in #1138.
-- F10: DONE. Merged as tmle #1138 (039eb2e5); branch claude/x165-f10 deleted. CI fixes on the PR: legacy seed-root entries for 2026120901/02 (shared with inverse-weight-calibration-families), `population_fit` moved out of the oracle file into tests/studies/structural_nested_mean_laws.py, two modules added to the study-import tier.
-- Open decisions: Eric chose "Split into floor + 2-fold fix" on the split card (12-10 17:53Z), as implemented. Two older cards (how K is judged; close-call cells) still open, recommended options implemented. Eric rated F1 and F10 major, fix after audit phase (cards, 2026-12-09).
-- F10b (2-fold interval defect): plan rev 3 at `fixes/F10b/plan.md` (Eric chose B 12-10 17:52Z: refuse single splits below 5 realized folds + `repeats` with the median rule, valid at 2-4 folds with repeats >= 11). Implemented on tmle `claude/x165-f10b` (worktree /home/user/tmle-f10b, from c9da6c5a; tests need `PYTHONPATH=src` with the tmle-f10 venv): part A c9ec73ed/dc995be6, part B 97ccad95/5c1a4b78/2da4de85, review remediation 224f047a. Implementation review 1 at `fixes/F10b/impl-review-1.md` (0 blockers, 1 major, 8 minors, all fixed). Repeated fits read experimental until the few-fold study registers (then add a `G42.repeated` row). BlipProjection draws its own folds (not covered; D7). PAUSED (Eric 12-10 20:59Z: stop work not needed for the next PyPI release): the few-fold study (declaration `tests/studies/snmm_few_folds.py`, design review, runner brief, plan section 5 / Rev 3) waits until after 0.2.11. The code ships in 0.2.11: after the F10 PR merges, open the F10b tmle PR (stacked on claude/x165-f10; merge main, targeted tests, docs-impact waivers: pull-requests, testing-strategy, technical-reference/index, refutation, results-assessment) stating the 5-fold threshold rests on Remark 3.1 plus the measured 10-fold arms and that repeated fits read experimental until the study registers. D7 asked of the coordinator.
-- Scratch: /tmp/audit-X165, /tmp/x165-review, /tmp/x165-planreview, /tmp/x165-implreview, /tmp/x165-minreview, /tmp/x165-f10-designreview{,2,3}, /tmp/x165-f10-remed, /tmp/x165-f10-remed2 (delete at row close, with worktrees /home/user/tmle-fix, /home/user/tmle-minors, /home/user/tmle-f10, /home/user/tmle-f10b).
-- F10 constraint: registered SP at n=500 has min k_eff 8.6 (rows/X165/fixes/F10/registered_keff.py); a floor K <= 8 moves no registered study, K = 10 would need an SP n=500 rerun.
-- TRACKER: X165-F10 is row 9n, X165-F3..F9 row 9o (renumbered after X162 took 9k/9l and X164-F6 9m).
-- Next step (PAUSED until 0.2.11 ships, Eric 12-10 20:59Z): the F10b few-fold study: declaration tests/studies/snmm_few_folds.py, Opus design review, runner brief, run, then a `G42.repeated` support row and drop the experimental label on repeated fits; then close the row. Worktrees and scratch are deleted; start from tmle main. F10b release notes are in docs/development/release-notes-0.2.10.md (the file merged PRs since 0.2.10 use for the next notes). F6 (G66 id) with X182. F8 goes with X168-F2 / X183. F11 is X137's; missing SNMM/BP guard noted to X141. D7 cross-estimator check is queued with the coordinator (after 0.2.11).
+- **State:** fixing. The F10b few-fold study is declared, design-reviewed and briefed. The run
+  is on HOLD until Eric confirms D9. F10 and the F10b code are done and merged (tmle #1090,
+  #1096, #1138, #1142).
+- **Branches:**
+  - tmle `claude/x165-few-folds`: the declaration, driver, design test and the D9 (b) library
+    change. Heads 1d1f5d2ba6 (review 2 fixes) and df6db2e799 (slim kept fits per arm); the
+    run pins **df6db2e799**.
+  - tmle `claude/x165-few-folds-ckpt`: the checkpoint branch, created at df6db2e799.
+  - plans `claude/x165-finish`.
+  - No open PR. The tmle PR opens after the results; the body draft is in the X165 scratch
+    notes, `pr-body.md`.
+- **Reviews:** design review 1 (REVISE, all fixed) and design review 2 (READY WITH CHANGES,
+  r2-m1/m2/m3 and n1/n2 folded in).
+  - The library change: a repeated fit redraws a split whose nuisance learner raises a
+    `DataError`, within the 3S cap, recording `fold_redraws` and `learner_redraws` separately.
+  - The pilot gates before the primary:
+    - the joint coverage-and-failure family pass at 0.95;
+    - every cell's own failure-bound pass at 0.5;
+    - each single-split gated arm's predictive G2 pass at 0.8;
+    - each witness's predicted chance of failing G2 at 0.9;
+    - the k3 arms enter the primary only if both predict a G2 pass of at least 0.5.
+- **Outputs decision** (the coordinator's call, taking the recommended option of Eric's card):
+  commit the summaries and slim kept tables (`kept/<arm>.csv.gz`). The raw chunks go to the
+  `-ckpt` branch only, with their sha256 in `sizing.json` and `decision.json`.
+- **Open decisions:**
+  - The D9 card to Eric (learner redraw; option b recommended and implemented). The brief does
+    not start until the coordinator confirms Eric's choice.
+  - The two older F10 cards (how K is judged; close-call cells) are still open, with their
+    recommended options implemented.
+- **Running jobs:** none.
+  - Brief: `fixes/F10b/runner-brief.md`. Claude or Codex Cloud: Part 1 is the pilot (2
+    shards) then size; Part 2 the primary (6 shards); Part 3 decide.
+  - About 230–330 CPU-h plus 20–50 for top-ups, and about 24–40 h to a pushed result.
+  - GCP VMs do not fit better (two waves, about 60 VM-hours).
+- **Scratch:**
+  - runner: `/home/user/x165ff-run`, `/home/user/x165ff-ckpt`, `/home/user/x165ff-results`;
+  - thread: `/tmp/claude-0/-home-user/5b2ac308-9873-57f8-a3ad-b2d9ab73ba19/scratchpad/x165`
+    and `.../x165ff` (the tmle worktree), and the smoke run `.../smoke2`.
+- **Other rows:**
+  - F10 constraint: registered SP at n = 500 has min k_eff 8.6; a floor K <= 8 moves no
+    registered study.
+  - TRACKER: X165-F10 is row 9n, X165-F3..F9 row 9o.
+  - F6 (G66 id) goes with X182. F8 goes with X168-F2 / X183. F11 is X137's.
+  - The D7 cross-estimator check is queued with the coordinator.
+- **Next step:**
+  1. Eric answers D9.
+  2. The coordinator starts brief Part 1.
+  3. Read `sizing.json` and start Part 2, then Part 3.
+  4. Read `decision.json`, add a `G42.repeated` support row if the repeated route passes, and
+     open the tmle PR from the draft body with the release-notes line.
+  5. Close the row.
 
 ## Log
 
@@ -39,3 +79,4 @@ One dated entry per step, newest last.
 - 2026-12-10 21:05Z: Eric paused non-release work. F10 primary keeps running; F10b code lands for 0.2.11 after the F10 PR; the few-fold study is paused until after the release.
 - 2026-12-11: F10 primary passed (K = 5); registered; tmle #1138 merged (039eb2e5) after three CI fixes. F10b merged main, 1,436 targeted tests pass, docs-impact passes with three waivers; tmle #1142 opened.
 - 2026-12-11: tmle #1142 merged (bc294897) after two CI fixes (seed-site audit entry; a history-rows witness fit moved to in-sample). Release work for X165 done; few-fold study waits for 0.2.11.
+- 2026-12-16: F10b few-fold study declared on tmle claude/x165-few-folds (1d13fcf33a). Design review 1 REVISE: D9 (b) learner redraw implemented as a library change, with environment checks, predictive G2 and failure-bound gates, conditional k3 and the slim layout (396027b053). Design review 2 READY WITH CHANGES, folded in (1d1f5d2ba6, df6db2e799). Checkpoint branch created; runner brief written (fixes/F10b/runner-brief.md), on HOLD for Eric's D9 card.

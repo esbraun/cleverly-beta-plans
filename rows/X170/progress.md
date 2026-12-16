@@ -10,7 +10,8 @@
 - F4: X171-F6's 2 GiB default cap is on main (#1144); verify at R0 in the re-measure.
 - Implementation review (Opus medium) done and remediated on 9cfc0cd6: bootstrap replicates priced on their workers, one-pass arguments kept for the fit, memory-test term, fixture, docs.
 - Re-measure: [brief-remeasure.md](brief-remeasure.md), design review (Opus medium) remediated; read rules registered in the brief. Runner (Sonnet medium) requested from the coordinator; results to plans branch claude/x170-remeasure.
-- Next: wait for #1180 to merge and the runner's cells; read them by the brief's rules; PR (Study moved: none).
+- Re-measure done (plans #1655) and read: [scale/remeasure/reading.md](scale/remeasure/reading.md). F4 fixed (R0 peak 1.86 GB; cap cost inside the line on default walks; long-walk trade-off stated in the TR). F3: 7% faster fit at 10k, still quadratic; R0 walk unfinished at 3 h. Open decision: Eric's card on F3's close.
+- Next: #1180 merges, then the X170 code PR (Study moved: none).
 
 ## Log
 
@@ -24,3 +25,4 @@ One dated entry per step, newest last.
 - 2026-12-11: runner C registered (plans claude/x170-scale-C). R0 killed at 3 h inside its first fit: F3 confirmed. R0 peak 8.9 GB: F4 settled as major.
 - 2026-12-16: resumed in the X136 thread. S1, memory model, C1, C3 on tmle claude/project-thread-8jhxx3-x170; calibration-c1 recorded.
 - 2026-12-16: implementation review remediated (tmle 9cfc0cd6); re-measure brief written, design-reviewed and pinned (plans 13347602d); R0 price from the plan alone recorded.
+- 2026-12-16: re-measure cells registered (plans #1655) and read; TR states the cap's measured cost.
