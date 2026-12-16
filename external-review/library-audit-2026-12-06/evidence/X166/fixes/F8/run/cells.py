@@ -3,7 +3,7 @@
 Every cell runs ``treatment_learner=GLM()`` on the binned density of an MTP fit (``default="glm"``,
 ``cases_ext.py``), on the X106 D law (``tfix.py``).  ``B`` is the requested density bins: 20, or the
 library default at that ``n`` (``default_density_bins``), or a high count; ``P`` sets the width
-(``width = P + 3`` at two nodes).  The plan is plans ``rows/X166/fixes/F8/plan.md``.
+(``width = P + 3`` at two nodes).  The plan is plans ``external-review/library-audit-2026-12-06/evidence/X166/fixes/F8/plan.md``.
 """
 import itertools
 import json

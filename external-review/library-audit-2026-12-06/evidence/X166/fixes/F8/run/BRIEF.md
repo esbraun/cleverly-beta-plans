@@ -19,13 +19,13 @@ so no manifest is needed.
    Create a venv and install `-e ".[dev]"` (or reuse a venv that imports cleverly from this
    checkout). `psutil` and `scipy` must import.
 2. cleverly-beta-plans: branch `claude/x166-audit`, commit named in the thread message. Work in
-   `rows/X166/fixes/F8/run/`.
+   `external-review/library-audit-2026-12-06/evidence/X166/fixes/F8/run/`.
 3. Push results to a NEW branch `claude/x166-f8-grid`, created from that commit. Don't push to
    `claude/x166-audit`, because the row thread pushes there.
 
 ## Run
 
-From `rows/X166/fixes/F8/run/`, start three drivers in the background. Each drains the shared
+From `external-review/library-audit-2026-12-06/evidence/X166/fixes/F8/run/`, start three drivers in the background. Each drains the shared
 queue, longest cells first:
 
 ```
