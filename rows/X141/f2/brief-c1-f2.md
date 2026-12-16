@@ -1,6 +1,6 @@
 # X141 F2 C1 runner brief (cloud, sharded): adaptive TMLE primary replicates with the dense hook
 
-Status: READY once the pre-flight passes (2026-12-16). This is the C1 equivalence check for X141's
+Status: READY (2026-12-16): the pre-flight passed. This is the C1 equivalence check for X141's
 second PR (X154-F2: the homotopy path, plan `f2/plan-fable.md` section 7, and the X141-F1
 fix). The procedure is the one C1 design reviews 6-9 approved for part 1 (`brief-c1-cloud.md`,
 passed 2026-12-16); only the run commit, branch names and solver counters change.
@@ -8,16 +8,18 @@ passed 2026-12-16); only the run commit, branch names and solver counters change
 Smoke on the run commit (2026-12-16, 4-core cloud container): selective shard 1/1200 (4
 replicates) complete and matching, 26,805 raw homotopy accepts, 0 bails, 0 fallbacks.
 Pre-flight (plan section 7 step 3): a 1-in-50 shard of both studies, run by the row thread;
-its result is recorded in `f2/c1/` before the runners start.
+it passed (`f2/c1/preflight-*`): trial 952 of 952 and selective 96 of 96 complete and
+matching, every grid point a raw homotopy accept (0 bails, 0 polishes, 0 fallbacks), no
+non-unique point, largest coefficient gap 1.6e-12.
 
 ## Placement
 
 | study | primary core-seconds | shards (4 cores each) | hours per shard |
 | --- | --- | --- | --- |
-| selective | 2,400 replicate pairs x about 235 s (s6_cv about 170 s, s6_pooled about 60 s, reference about 4 s) = about 156 core-hours | 4 | about 10 |
-| trial | 47,600 replicates x about 4.4 s (34 in 40 s wall on 4 cores, reference included) = about 58 core-hours; main's own declared trial took 7.9 h on 4 cores | 2 | about 7.5 |
+| selective | pre-flight: 96 replicates in 3,463 s wall on 4 cores, so 4,800 take about 48 h of 4-core wall | 6 | about 8 |
+| trial | pre-flight: 952 replicates in 1,156 s wall on 4 cores, so 47,600 take about 16 h of 4-core wall | 2 | about 8 |
 
-Choice: **cloud**, six run-only Sonnet medium runners in parallel, one per shard, each well
+Choice: **cloud**, eight run-only Sonnet medium runners in parallel, one per shard, each well
 under the 24 h runner limit.
 
 ## What runs
@@ -32,10 +34,10 @@ replicate that has no record line, and refuses another commit or a dirty tree.
 - Repository: cleverly-tmle, **frozen run branch `claude/x141-c1-run-7`** at commit
   `5fe99ecb`. The row thread never moves
   this branch. Step 1 fetches it once; after that never fetch, pull or reset the code clone.
-- Shards, one runner each: selective `1/4`, `2/4`, `3/4`, `4/4`; trial `1/2`, `2/2`. Never run
+- Shards, one runner each: selective `1/6` to `6/6`; trial `1/2`, `2/2`. Never run
   the same shard in two places at once.
 - Checkpoint branch per shard on cleverly-beta-plans: `claude/x141-f2c1-<study>-s<i>` (one branch
-  per shard instead of the guide's `<run branch>-ckpt`, so six runners never race on one branch).
+  per shard instead of the guide's `<run branch>-ckpt`, so eight runners never race on one branch).
 
 Every code block below is one Bash call, and each starts by sourcing the env file, because
 shell variables do not carry between calls.
@@ -43,10 +45,10 @@ shell variables do not carry between calls.
 ## Sequence
 
 **1. Setup, once per container.** Replace the first line's values with your shard's
-(selective: `S=selective K=4 N=1200`; trial: `S=trial K=2 N=23800`; `I` is your shard number).
+(selective: `S=selective K=6 N=800`; trial: `S=trial K=2 N=23800`; `I` is your shard number).
 
 ```bash
-S=selective; I=2; K=4; N=1200
+S=selective; I=2; K=6; N=800
 mkdir -p /tmp/x141
 cat > /tmp/x141/env.sh <<EOF
 export S=$S I=$I K=$K N=$N
@@ -159,8 +161,8 @@ python /home/user/cleverly-beta-plans/tools/wait_run.py --pid $(cat $D/pid) --lo
 
 - `running`: call again. If the long Bash timeout is refused, use `--max-minutes 9` with timeout
   `600000` and keep `--checkpoint-every 45` (pushes then come every 45 minutes across calls).
-- **Rate check**: note each call's `progress`. Expected growth per 50-minute call is about 100
-  (selective) or 2,600 (trial). If two calls in a row grow by less than half that, tell the X141
+- **Rate check**: note each call's `progress`. Expected growth per 50-minute call is about 80
+  (selective) or 2,400 (trial). If two calls in a row grow by less than half that, tell the X141
   thread once, with the two counts (and keep running).
 - `stopped`: read `tail -30 $D/stdout.log`, then steps 4 and 5 again. If it stops twice with the
   same error, report the error to the X141 thread and stop.
