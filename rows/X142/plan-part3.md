@@ -1,151 +1,221 @@
 # X142 part 3 plan: the point memory budget for continuous treatments
 
-Rev 1, 2026-12-16. Owner: X142. Source: X136's handover (`audit-evidence-X136.md`): B3
-(cleverly-tmle #1172) refuses `max_memory_bytes` on a point fit of a continuous treatment, and
-the default memory check skips that fit. The reason given was that "its density table and
-density-ratio stacks are not modelled". Part 2 (#1187) and 9y (#1189) changed how the fill and
-the stacks are built, but not the arrays' sizes, so the gap is still open. This is a guard
-change: no estimate moves.
+Rev 2, 2026-12-16. Plan review 1 found it NOT READY (3 majors, 7 minors, 4 nits), and rev 2
+takes every finding. Owner: X142.
+
+The source is X136's handover (`audit-evidence-X136.md`). B3 (cleverly-tmle #1172) refuses
+`max_memory_bytes` on a point fit of a continuous treatment, and the default memory check skips
+such a fit, because "its density table and density-ratio stacks are not modelled". Part 2
+(#1187) and 9y (#1189) changed how the table and stacks are built, but not their sizes.
+
+This is a guard change only: no estimate moves.
 
 ## 1. The gap and the pilot
 
 `TMLE._point_memory_scope` (`tmle.py` near 5416) returns a refusal subject for every point fit
-whose treatment is continuous, unless it is a continuous-dose MSM alone. For such fits:
+of a continuous treatment, except a continuous-dose MSM alone. For those fits:
 
 - `max_memory_bytes=` is refused;
-- the default check (which compares the prediction with the available memory) does not run;
-- only the binned density's own check, `_refuse_unaffordable`, runs. It counts the hazard
-  table alone against the available memory and ignores `max_memory_bytes`.
+- the default available-memory check does not run;
+- only the binned density's own `_refuse_unaffordable` runs, which counts the hazard table
+  alone against the available memory.
 
-Pilot (`part3-pilot/`, main 49e97c4d, X136 B4's cell: continuous `A`, two `Shift` policies,
-3 folds, `LogisticRegression(max_iter=200)`, `n_jobs=1`, traced peak in designs of `8 n p` bytes):
+The pilot is in `part3-pilot/`: `table_sizes.py` and `peak_binned.py`, with outputs `pilot0.out`
+and `pilot1.out`, plus review 1's `bound.py` and `phases.py`. It ran X136 B4's cell: a
+continuous `A`, two `Shift` policies, 3 folds, `LogisticRegression(max_iter=200)` and
+`n_jobs=1`, on main 49e97c4d (the classifier route on the 9y branch). Peaks are traced and given
+in designs of `8 n p` bytes.
 
-| route | n x p | peak | largest live array |
+| route | n x p | peak | what dominates |
 | --- | --- | --- | --- |
 | binned density, `density_bins=10` | 20k x 100 | 15.48 | each fold's hazard table, 11.25 designs (13.3k rows, 25 hazards, 180k x 125) |
-| binned density, `density_bins=10` | 50k x 100 | 14.05 | the table, 10.96 designs (24 hazards, 442k x 124) |
-| classifier ratio (the default) | 20k x 100 | 4.28 (3.57 on the 9y branch) | the stacked design |
-| classifier ratio | 20k x 20 | 6.72 | the stacked design (relative to a narrow design) |
+| binned density, `density_bins=10` | 50k x 100 | 14.05 | the table, 10.96 designs (24 hazards) |
+| classifier ratio (the default) | 20k x 100 | 4.28 (3.57 on 9y) | one branch's stacked design |
 
-The table is about 0.73 of the peak, and the density already knows its exact size before the
-first learner. `_density_checks` computes the grid (core count refined to the hazards, here 10
-to 24 or 25) and `_table_size` computes the records and columns, from which the refusal reads
-`records x columns x 8`. The classifier's stack is `B r (t + p) 8` bytes, where `B` is the number of
-stacked blocks `_stacked_design` takes (the observed treatment and each policy branch, as
-`plan_classifier_ratio` counts them). The size is known once the folds are drawn. So nothing new has to be estimated. The guard only has to read these numbers
-and calibrate its margin on them.
+At p = 100 the table is about 0.73 of the peak. At small p it is not.
+
+Review 1 compared the traced peak with a table-only model, `1.35 x (table or stack + vectors)`,
+which is the rev 1 model. The ratios were:
+
+- density at 20k x 100: 0.92;
+- density at 20k x 5: **1.93**;
+- density at 100k x 5: 0.97;
+- classifier on 9y at 20k x 5, x 20 and x 100: 1.15, 1.05 and 1.09.
+
+The rev 1 model misses three terms:
+
+- **The density's knot reading.** `density.integrated()` (`density.py:2215`, `_knots_by_block`,
+  `_log_exp_integral`) holds about 30 temporaries of `min(n B, 500k)` doubles.
+- **What the fitted density keeps.** It holds about `3 n B` doubles (probabilities, knot values,
+  secants and links, `density.py:1082-1089`) per draw, and these stay live through the outcome
+  phase.
+- **The classifier's real stack and per-record vectors.** Rev 1 counted the stack wrong; see
+  section 2.
 
 ## 2. The change
 
-1. **Counts.** `PointCounts` gains `mechanism: int`, the bytes the treatment mechanism's
-   largest single fold fit holds beside the data:
-   - on the density route, the largest fold's hazard table, from the `_density_checks` grid and
-     `_table_size` on that fold's training rows (exact, not the `n (K + 1) / 2` approximation of
-     `hazard_design_bytes`);
-   - on the classifier route, the largest fold's stacked design, `B r (t + p) 8`, with `B`
-     taken from the plan's block count.
+1. **Counts.** `PointCounts` gains three fields. A new `_memory.mechanism_terms(...)` helper
+   computes them from `TMLE._point_memory_prediction` with every drawn split, so the guard and
+   the fit read the same grid. The helper draws no random number, raises no warning and fits no
+   learner: the grid is `_grid` / `bin_edges` on the observed doses.
+   - `mechanism`: the bytes the treatment mechanism's largest single fold fit holds, over
+     every draw's folds, with the `fit_mask` applied as `fit_on` applies it
+     (`density.py:2121`).
+     - **Density route.** The largest fold's hazard table, from the `_density_checks` grid and
+       `_table_size`. On the dense route this is `records x columns x 8`. On the sparse route
+       (`_sparse_route`, a liblinear learner) it is the CSR's data, indices and indptr. Add the
+       per-record vectors (target, weight, units, and groups with clusters: `8 records` each),
+       and the knot-reading term `30 x 8 x min(n_test B, 500k)`.
+     - **Classifier route.** `PolicySet.evaluate_by_classifier` (`policy.py:4715`) fits one
+       `classifier_ratio` per branch, one after another, and each fit stacks the observed dose
+       and that one branch. Its stack is `2 r (t + p) 8` bytes, where `t` is 1 plus the dose's
+       atom columns plus every policy-step column (bounding the retained ones,
+       `density_ratio.py:218-226`). Add three per-record vectors `3 x 2r x 8` (target, weight,
+       unit) and the kept `ratio_at`, `n x count^2` doubles (`policy.py:4686`).
+   - `kept_density`: what the fitted density keeps through the later phases, `3 x 8 n B x
+     repeats` on the density route, and 0 on the classifier route.
+   - `mechanism_jobs`: the density's concurrent fold fits. Both this and the guard's `k` come
+     from one shared helper (`_concurrent_folds` and `fold_jobs` agree on `min(jobs, F)`, and
+     the helper settles `resolve_n_jobs` against `effective_n_jobs` in one place).
+2. **Prediction.** `predict` gains a mechanism phase:
+   `mechanism_phase = mechanism_jobs x mechanism + shared + workers + vec`.
+   - The phase does not count `held` or the MSM arrays. The missingness design is built after
+     the density (`_nuisance.py:3205-3230`) and the MSM arrays are filled in the outcome loop,
+     so leaving them out is accurate, not optimistic.
+   - `kept_density` joins the nuisance, band and bootstrap phases, because it is live there.
+   - A bootstrap replicate refits the mechanism and then the outcome, one after the other. Its
+     phase becomes `running x (design + max(k gather, mechanism_jobs x mechanism)) + ...`. The
+     jackknife and replicate phases take `max(gather, mechanism)` in the same way.
+   - For a binary or discrete treatment every new term is 0, so the existing predictions are
+     unchanged (pinned by the golden values) unless `MARGIN` moves.
+3. **Scope.** `_point_memory_scope` stops refusing a continuous treatment, with three
+   exceptions that keep the refusal:
+   - a fit whose policies include a tuned value (`_tuned_policies(data, folds)` is non-empty),
+     because its tuner fits run in the preflight before the check;
+   - a vector treatment, for its per-component densities, retained evaluations and
+     `PredictionMemory`;
+   - a mixed dose with `dose_atoms`, fitted by `fit_mixed_density` (`_nuisance.py:3000`),
+     whose atom model and continuous part this plan does not count.
+   The refusal sentence names these three.
+   - **MSM-only fits.** A continuous-dose MSM with no policy also fits the density. It gets the
+     same mechanism terms, and `_msm_sentence` (`_memory.py:612`, which says the table "is not
+     counted") is rewritten.
+   - **Reporting.** `_phase` and `_described` (`_memory.py:520-541`) name the new phase, and the
+     preview (`tmle.py:2895`) reports it.
+4. **The density's own check stays.** It covers nested and refit density fits and reads the
+   available memory. The docstrings of `_refuse_unaffordable` and `max_memory_bytes` say how the
+   two checks divide the work.
+5. **Learners.** A Super Learner's inner folds gather `x[train]` (`super_learner.py:569`), which
+   is nearly a second table or stack. The `LEARNERS` sentence already says that a learner's own
+   memory is not counted. On the continuous routes the docs say outright that the default
+   library's inner folds can add about one table, and one default-learner record shows the size
+   of that gap. The record is reported, not checked, as the existing default-learner record is.
+6. **Docs.** The "Memory" section of `point-treatment-tmle.md` gains:
+   - the mechanism phase and the kept-density term;
+   - the three refusals that remain;
+   - the Super Learner sentence;
+   - the evidence.
 
-   A new `_memory.mechanism_bytes(...)` helper computes both. It is called from
-   `TMLE._point_memory_prediction` with the drawn folds, so the guard and the fit read the
-   same grid. The helper draws no random numbers and fits no learner (the density's bin edges
-   come from the observed doses only).
-2. **Prediction.** `predict` gains a mechanism phase,
-   `mechanism = held + k mechanism_bytes + shared + workers + vec + msm`, with `k` the fold fits
-   running at once (as the nuisance phase counts them). The peak becomes
-   `max(nuisance, mechanism, band, bootstrap, jackknife)`. A bootstrap replicate refits the
-   density too, so the bootstrap phase adds `running * k * mechanism_bytes`. The jackknife and
-   replicate phases add `running * mechanism_bytes`. For a binary or discrete treatment,
-   `mechanism = 0`, so every existing prediction is unchanged (pinned by the golden values).
-3. **Scope.** `_point_memory_scope` stops refusing a continuous treatment, with two exceptions
-   that keep the refusal:
-   - **tuned-cap policies**, whose tuner fits run in the preflight before the check;
-   - **vector treatments**, which keep their own refusal because their per-component joint
-     densities and `PredictionMemory` designs are a different model. Section 4 says why they
-     stay out.
-
-   The refusal sentence names what remains refused.
-4. **The density's own check stays.** It covers every nested density fit, refits included, and
-   reads the available memory. The docstring of `_refuse_unaffordable` and the
-   `max_memory_bytes` docs state how the two checks divide the work.
-5. **Docs.** The "Memory" section of `point-treatment-tmle.md`:
-   - adds a row for the mechanism phase and its evidence;
-   - states that continuous treatments are checked, apart from tuned caps and vectors;
-   - updates `max_memory_bytes` in the `TMLE` docstring, the scope docstring and the
-     `_memory` module docstring.
+   The `TMLE.max_memory_bytes` docstring, the scope docstring and the `_memory` module
+   docstring change to match.
 
 ## 3. Calibration and measurements
 
-The margin is recalibrated rather than assumed. New calibration cells are run through X136 A4's
-harness (`external-review/.../evidence/X136/A4-calibration/`), with a `point_mtp_route.py`
-beside its `point_route.py`. Each cell uses `p = 100`, L0 learners, two `Shift` policies, a
-continuous dose, and records its resident (`n_jobs = 1`) or proportional (`n_jobs > 1`) set
-peak above the prepared data:
+New calibration cells run through X136 A4's harness
+(`external-review/library-audit-2026-12-06/evidence/X136/A4-calibration/`), with a
+`point_mtp_route.py` beside its `point_route.py`. Every cell uses:
 
-| cell | route | n | folds | jobs |
+- L0 learners, two `Shift` policies and a continuous dose;
+- the resident set (`n_jobs = 1`) or the proportional set (`n_jobs > 1`) peak above the
+  prepared data.
+
+| cell | route | n x p | folds | jobs |
 | --- | --- | --- | --- | --- |
-| C-d30, C-d100, C-d300 | density, `density_bins=10` | 30k, 100k, 300k | 3 | 1 |
-| C-d100-j3 | density, `density_bins=10` | 100k | 3 | 3 (processes) |
-| C-d100-dflt | density, default bins | 100k | 10 | 1 |
-| C-c30, C-c100, C-c300 | classifier (default) | 30k, 100k, 300k | 10 | 1 |
-| C-c100-j4 | classifier | 100k | 10 | 4 (processes) |
-| C-dboot | density, `n_bootstrap=2` | 30k | 3 | 2 |
+| C-d30, C-d100, C-d300 | density, `density_bins=10` | 30k, 100k, 300k x 100 | 3 | 1 |
+| C-d30-p5, C-d100-p5 | density, `density_bins=10` | 30k, 100k x 5 | 3 | 1 |
+| C-d30-p20 | density, `density_bins=10` | 30k x 20 | 3 | 1 |
+| C-d100-j3 | density, `density_bins=10` | 100k x 100 | 3 | 3 (processes) |
+| C-d30-dflt | density, default bins | 30k x 100 | 10 | 1 |
+| C-c30, C-c100, C-c300 | classifier | 30k, 100k, 300k x 100 | 10 | 1 |
+| C-c30-p5, C-c30-p20 | classifier | 30k x 5, x 20 | 10 | 1 |
+| C-c100-j4 | classifier | 100k x 100 | 10 | 4 (processes) |
+| C-dboot | density, `n_bootstrap=2` | 30k x 100 | 3 | 2 |
+| C-msm | continuous-dose MSM alone, density | 30k x 100 | 3 | 1 |
+| C-SL (reported, not checked) | density, default library | 30k x 20 | 3 | 1 |
 
-The records join `records.json`. Two new small cells, a density one and a classifier one at 20k x 100, join `CELLS`, the
-traced cells of the bound test. `generate.py` regenerates `MARGIN` and `FACTOR`.
+Default bins at 100k with 10 folds refine to about 168 hazards, a table of about 16 GB, which
+`_refuse_unaffordable` refuses on this machine. That is why the default-bins cell runs at 30k,
+where the table is about 2.4 GB.
+
+The records join `records.json`. Four new traced cells join `CELLS`, the bound test's cells:
+density and classifier, each at 20k x 100 and 20k x 5. `generate.py` regenerates `MARGIN` and
+`FACTOR`.
 
 Acceptance:
 
 - every checked record lies at or under its margined prediction;
-- `FACTOR` is at most 2.5 (it is 2.0 now). If the continuous cells need more, the plan comes back
-  for review rather than accepting a looser guard;
-- the existing records' ratios move only by any change to `MARGIN`;
-- the golden predictions of the binary cells are unchanged where `MARGIN` is unchanged.
+- `FACTOR` is at most 2.5 (it is 2.0 now), and `MARGIN` does not rise above 1.35 to cover the
+  new cells. If it would, the model is missing a term, and the plan comes back for review;
+- the existing records' ratios are unchanged.
 
-These cells run on the cloud machine, which has 15 GB and 4 cores. The 300k density cell is
-about 11 x 240 MB = 2.6 GB of table. The run is about 40 minutes, in one foreground run of this
-thread. That is short enough that no runner brief is needed.
+The cells run on the cloud machine (15 GB, 4 cores) in this thread's foreground. The largest is
+C-d300: about 11 x 240 MB of table plus the kept density. The run is about 75 minutes, so no
+runner brief is needed. A pilot of the new terms on the four traced cells runs first, and the
+full set runs only if the pilot reads under 1.0 against the new model.
 
 ## 4. Alternatives considered
 
-- **Model the table as `hazard_design_bytes(n, K, p)`.** This is wrong when the grid refines,
-  because 10 core bins become 24 or 25 hazards. The exact grid is already computed, so it is
-  read instead.
-- **Fold vector treatments in.** A vector node fits one density per component, holds the earlier
-  components' evaluated densities (`retained`), and holds `PredictionMemory` designs (9ab built
-  the outcome designs by rows, not these). Modelling them is a separate count with its own
-  calibration cells, and X143-C12d now reads 2.2 designs at 100k under the 8 GB line. Vectors
-  stay refused, and the refusal says so. The plan review may decide otherwise.
-- **Drop the density's own check in favour of the guard.** It would leave nested and refit fits
-  unchecked, so both checks stay.
+- **Model the table as `hazard_design_bytes(n, K, p)`.** This is wrong when the grid refines
+  (10 core bins became 24 or 25 hazards), so the plan reads the exact grid.
+- **Raise `MARGIN` to absorb the missing terms.** Review 1 measured 1.93 against the table-only
+  model at p = 5. A margin that covers that would inflate every binary prediction and push
+  `FACTOR` past 2.5. The terms are counted instead.
+- **Fold in vectors and mixed doses now.** Each has its own structure (per-component tables
+  with retained evaluations, or an atom model beside the continuous part) and would need its
+  own counts and cells. X143-C12d now reads 2.2 designs at 100k, under the 8 GB line. Both stay
+  refused, and the refusal says so.
+- **Drop the density's own check.** That would leave nested and refit fits unchecked.
 
 ## 5. Tests
 
-- `tests/unit/test_point_memory_guard.py`:
-  - **Predictions.** Golden predictions cover a density cell and a classifier cell.
-  - **Refusals.** A continuous fit with `max_memory_bytes` below its prediction refuses before
-    any learner (spy on `fit_learner`), and one above it runs.
-  - **Scope.** A tuned-cap policy and a vector still refuse the budget. Rewrite
-    `test_a_continuous_treatment_refuses_the_budget_and_skips_the_check` to say what is still
-    refused.
-  - **Grid and stack bytes.** The mechanism bytes equal the bytes of the table the density
-    actually builds (wrap `_long_expansion`, as the pilot does) for the largest fold, on a grid
-    that refines. They also equal the stacked design `_stacked_design` builds.
-- **Mutations** (each must break a golden value or a bound):
-  - the table counted on all `n` rows rather than the largest training fold;
-  - `k` dropped from the mechanism phase;
-  - `hazard_design_bytes` used in place of the exact grid;
-  - the classifier's block count `B` off by one.
-- `test_the_traced_peak_lies_in_the_bound` gains the two continuous traced cells.
+`tests/unit/test_point_memory_guard.py`:
+
+- **Golden predictions**, each with `jobs > 1` in its counts, so a dropped `k` shows:
+  - a density cell;
+  - a sparse-route density cell;
+  - an index-only density cell;
+  - a classifier cell with policy steps;
+  - an MSM-only cell.
+- **Exact bytes.** The mechanism term equals the bytes of the table the density actually builds
+  (wrap `_long_expansion`) for the largest fold over two draws. The grid refines, `fit_mask`
+  drops rows, and the sparse and index-only learners are covered. It also equals the stack each
+  branch's `_stacked_design` builds.
+- **Refusal and pass.** A continuous fit with `max_memory_bytes` below its prediction refuses
+  before any learner (a spy on `fit_learner`), and one above it runs.
+- **Remaining refusals.** A tuned-cap policy, a vector and `dose_atoms` still refuse the budget.
+  This rewrites `test_a_continuous_treatment_refuses_the_budget_and_skips_the_check`.
+- **The preview** names the mechanism phase.
+
+Mutations, each of which must break a golden value or a bound:
+
+- the table counted on all `n` rows, or on the first draw only;
+- `mechanism_jobs` dropped;
+- `hazard_design_bytes` in place of the exact grid;
+- the classifier's factor 2 dropped;
+- the per-record vectors dropped;
+- the knot-reading term dropped (the p = 5 traced cell must fail);
+- `kept_density` dropped from the nuisance phase.
+
+`test_the_traced_peak_lies_in_the_bound` gains the four traced cells.
 
 ## 6. Studies and docs
 
-**Studies.** No study moves: the guard changes no estimate and draws no random number.
-`docs_impact` runs before the PR.
-
-**Docs.** Section 2 item 5 lists the pages and docstrings to update.
+No study moves: the guard changes no estimate and draws no random number. `docs_impact` runs
+before the PR. The docs are listed in section 2, items 5 and 6.
 
 ## 7. Order
 
-Part 3 waits for #1189 (9y): the classifier stack's size and the calibration cells must be
-read on code with one stacked copy. Then come implementation, the calibration run, the
-regenerated constants, implementation review, and the PR. 9z follows, and depends on X95.
+Part 3 waits for #1189 (9y), because the classifier's stack must be measured on code that
+builds one stacked copy. After that come the term pilot on the traced cells, the
+implementation, the calibration run, the regenerated constants, the implementation review and
+the PR. 9z follows, and it depends on X95.
