@@ -11,7 +11,8 @@
 - Implementation review (Opus medium) done and remediated on 9cfc0cd6: bootstrap replicates priced on their workers, one-pass arguments kept for the fit, memory-test term, fixture, docs.
 - Re-measure: [brief-remeasure.md](brief-remeasure.md), design review (Opus medium) remediated; read rules registered in the brief. Runner (Sonnet medium) requested from the coordinator; results to plans branch claude/x170-remeasure.
 - Re-measure done (plans #1655) and read: [scale/remeasure/reading.md](scale/remeasure/reading.md). F4 fixed (R0 peak 1.86 GB; cap cost inside the line on default walks; long-walk trade-off stated in the TR). F3: 7% faster fit at 10k, still quadratic; R0 walk unfinished at 3 h. Open decision: Eric's card on F3's close.
-- Next: #1180 merges, then the X170 code PR (Study moved: none).
+- Code merged: cleverly-tmle #1191 (74db1283, 2026-12-16), after X171-F5 #1180. F4 closed (fix-table 9s dropped).
+- Next: Eric's card on F3 (9r). Amend: record the amended threshold in the finding and close the row. New estimator: plan a linear-cost route (binned walk on a data-driven grid) as a new part. Keep open: leave 9r with this evidence.
 
 ## Log
 
@@ -26,3 +27,4 @@ One dated entry per step, newest last.
 - 2026-12-16: resumed in the X136 thread. S1, memory model, C1, C3 on tmle claude/project-thread-8jhxx3-x170; calibration-c1 recorded.
 - 2026-12-16: implementation review remediated (tmle 9cfc0cd6); re-measure brief written, design-reviewed and pinned (plans 13347602d); R0 price from the plan alone recorded.
 - 2026-12-16: re-measure cells registered (plans #1655) and read; TR states the cap's measured cost.
+- 2026-12-16: cleverly-tmle #1191 merged; 9s closed; 9r waits on Eric.
