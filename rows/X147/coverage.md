@@ -102,7 +102,7 @@ applicable with the reason. Pinned cleverly-tmle commit `7fec4e78`. Probes are i
 
 | item | verdict |
 | --- | --- |
-| R0 and R1 at 100k x 100 (default point TMLE via the study API) | pass: R0 overhead 5.5 s, R1 learner 124.9 s and overhead 5.3 s ([evidence](../X136/audit-evidence-X147.md)) |
+| R0 and R1 at 100k x 100 (default point TMLE via the study API) | pass: R0 overhead 5.5 s, R1 learner 124.9 s and overhead 5.3 s ([evidence](../../external-review/library-audit-2026-12-06/evidence/X136/audit-evidence-X147.md)) |
 | study-entry ladders (n 100k to 1M; p 100 to 1000) | X147-F12 (minor, time): linear, 26.5 s and 6.1 GB above data at 1M x 100 |
 | copies of X at ingestion | reproduces X136's chokepoint (1.04 designs at 100k, 2.14 at 1M); below the plan's thresholds |
 | `planned_fits` against counted calls at scale | pass: 20 = 20 exact on every cell (L0, L1, n_jobs 1, 2, 4, thread_limit 1) |

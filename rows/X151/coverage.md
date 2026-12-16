@@ -106,7 +106,7 @@ All from p08 unless noted.
 ## C6 Scale
 
 X145 harness cells, route [probes/sampling_route.py](probes/sampling_route.py), L0, n = 100,000,
-p = 100; evidence in [`rows/X136/audit-evidence-X151.md`](../X136/audit-evidence-X151.md).
+p = 100; evidence in [`external-review/library-audit-2026-12-06/evidence/X136/audit-evidence-X151.md`](../../external-review/library-audit-2026-12-06/evidence/X136/audit-evidence-X151.md).
 
 | item | verdict |
 | --- | --- |
