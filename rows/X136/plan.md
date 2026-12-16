@@ -578,6 +578,32 @@ counts, what it leaves out, the engines that still refuse); `settings.md` `max_m
 formula, constants and calibration records. Study moved: none (the check consumes no RNG and sits
 outside `_preflight_fit_configuration`).
 
+### 12.4 C: a saved result stores the data once (Eric 2026-12-16)
+
+**Measured.** `CausalStudy.__init__` keeps the caller's whole input frame as `_source` beside the
+prepared data. Its only reader is `IdentifiedEffect._external_score` (`assess_score` and
+`targeting_curve` with `score_kind="external"`). `result.save()` pickles the identified effect
+and so the study, so a 41 MB frame gives an 82 MB file: the data is stored twice.
+
+**Decision (Eric).** The study keeps only the frame's columns that the design does not use, so
+a saved result stores the data once and no feature is lost.
+
+**Change.** `_source` holds the unused columns of a pandas or polars input to a design whose
+prepared data is `CausalData` (`PointTreatment`, `TrialWithExternalData`), selected by name
+(no copy of the used columns), or `None` when every column is used, the input is already
+prepared, or the design's data is not `CausalData` (nothing else reads `_source`). The used
+columns are every column the design names in a role, replicate and case-control declarations
+included. A score that names a design column is read from the prepared data when it is a numeric
+adjustment column held there as supplied (a duplicate reads its twin; a two-phase column filled
+outside phase two refuses as a non-finite score did); any other role is refused by name, since a
+score computed from adjustment columns cannot be the outcome, treatment, weights and the like.
+
+**Tests (library tier).** A saved point result on a 20,000 x 50 numeric frame is under 1.3x the
+frame's bytes (main about 2x), with a deliberate-mutation control that keeps the whole frame and
+fails the bound; the existing external-score tests stay green; polars input; a frame with no
+unused column keeps none and names that in the error; an adjustment column as the score; another
+role refused.
+
 ## 9. Open questions
 
 1. Answered (Eric 2026-12-06 8:41 PM PT): (a), documented cost of a user-chosen setting. Was: How X150-F8 closes (Eric). Its own cell reads 10.6-10.7 designs on the default process pool
