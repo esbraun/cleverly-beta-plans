@@ -24,7 +24,6 @@ below take the audit's 100k x 100 evidence per chokepoint (plan section 7).
 | wave | rows |
 | ---: | --- |
 | 1 | X147 study API and data, X168 discrete survival, X182 catalog and label cross-check |
-| 2 | X158 dose-response and MSM, X159 EP learner |
 | 3 | X151 sampling designs, X152 estimand extensions, X153 C-TMLE and DR-TMLE, X154 adaptive TMLE, X157 incremental, X160 targeting curves and ranking |
 | 4 | X162 mediation, X164 SDR, X165 learned regimens and blips, X170 continuous-time survival, X173 generated refutations, X179 nuisance validation tools, X183 datasets |
 | 5 | X166 non-TMLE auxiliaries, X167 Deep LTMLE, X169 survival C-TMLE, X171 continuous-time longitudinal, X174 structural refutations |
@@ -48,7 +47,6 @@ rule holds: no margin, law, budget or cell changes to pass a test.
 | 1 | X147-F1 | blocker: `treatment_adjustment` naming a column dropped as a duplicate empties the treatment model; biased estimate reads `supported` (`findings/X147-F1.md`) | fix merged with a regression witness | none |
 | 1b | X151-F1, F5, F6 | blockers: short `supported` CIs (`findings/X151-F*`), X151; F2 fixed (#1012) | merged | none |
 | 9e | X159-F5 | major: a projection on `interactions(..., order=2)` of 30 modifiers peaks at 4.47 GB at R0 (about 9 copies of its 466-term basis); 70 modifiers passes 14 GB and is killed ([finding](external-review/library-audit-2026-12-06/findings/X159-F5.md)). Owner: X141 (wide dictionaries) | R0 peak under 3 GB, or under 8 basis copies, at 30 and 70 modifiers, merged | none |
-| 9d | X158-F6 | major: dose-curve TMLE intervals under-cover at pairs that read `supported` (0.76 to 0.90 on the alarm law at n = 2,000 and 4,000; 0.887 to 0.921 on the registered law at Kish about 73), while the paired one-step covers 0.925 to 0.953; the targeting plug-in drives it ([finding](external-review/library-audit-2026-12-06/findings/X158-F6.md)). Owner: X158 | remediation plan, review, estimator fix accepted on the A1 cells and seeds, label answers the one-step shortfall at dose 4.0, merged (cleverly-tmle #1151, 14ca3dc2, 2026-12-12); closed | none |
 | 4 | X147-F2 | major: C-TMLE listed for RR, OR and EY crashes at its default `selection_estimand` (`findings/X147-F2.md`) | fix merged (same thread as X147-F1) | none |
 | 5 | X151-F11 | major: `keep_learners` crashes designs, X151; fixed (#1024) | tests, merged | none |
 | 6 | X146-F9 | major, X166 (X146-F1-3, F8 merged) | merged, tests | none |
@@ -75,6 +73,7 @@ rule holds: no margin, law, budget or cell changes to pass a test.
 | 9w | X179-F2, F3, F5, F6 | minor: the default GLM swap fails on the classifier ratio route; `flagged=False` and the censored PIT's `passed=True` read as a pass; refusal article; a TR sentence says `learners()` refuses continuous-time survival ([F2](external-review/library-audit-2026-12-06/findings/X179-F2.md), [F3](external-review/library-audit-2026-12-06/findings/X179-F3.md), [F5](external-review/library-audit-2026-12-06/findings/X179-F5.md), [F6](external-review/library-audit-2026-12-06/findings/X179-F6.md)). F2, F6 and F3's learner half fixed by cleverly-tmle #1157 (merged 2026-12-15); F5 fixed on main by `with_article` ("a snmm" kept, pinned by its test). Open: F3's censored PIT half, owner X131 Part C (`claude/x131c-on21` 39c185dd) | X131 Part C merged | none |
 | 9x | X182-F13 | major: clustered rows other than T12 key no cluster size ([finding](external-review/library-audit-2026-12-06/findings/X182-F13.md)). Owner: X182, tmle `claude/x182-f13` (strict, Eric 12-15) | merged, recompute test | none |
 | 9y | X182-F18 | major: a clustered score assessment ignores cluster sizes ([finding](external-review/library-audit-2026-12-06/findings/X182-F18.md)). Owner: X182 | merged, witness | X182-F13 |
+| 9z | X158-F9 | major: the dose-response curve and the continuous-dose MSM are refused at 100k x 100 by default; at 17 bins the curve takes 1,641 s overhead and 6.9 GB (22 designs), the MSM 8.8 GB (29 designs) ([finding](external-review/library-audit-2026-12-06/findings/X158-F9.md), evidence `rows/X142/audit-evidence-X158.md`). Owner: X142 | both fit at R0 by default or refuse only what would not fit; 17-bin overhead and peak under the section 4 lines; R1 confirmed; merged | X95 (curve route `max_memory_bytes`) |
 
 Not scheduled as fix work: owners whose reading finds no defect and whose interval errs wide or
 already reads experimental or refused. They close only when their study regenerates for another
@@ -151,7 +150,6 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 132 | X151 Point sampling designs (wave 3) | #1152 and #1154 merged, v0.2.11 published, row open | X151 | Register the 12 deferred records after release. Separate 0.2.12 work covers F5 validation and D13/T13 support. See `rows/X151/progress.md`. |
 | 134 | X153 Collaborative TMLE and DR-TMLE (adversarial audit, wave 3) | fixing (thread "Audit C-TMLE and DR-TMLE (X153)"): F1-F8 filed, coverage `rows/X153/coverage.md`; X140 evidence `rows/X140/audit-evidence-X153.md` | X153 thread | F1 fix PR, then F2/F8, then the minors PR (F3-F7)
 | 135 | X154 Adaptive TMLE with external data, and adaptive IPTW (adversarial audit, wave 3) | fixing (thread "Audit adaptive TMLE (X154)"); audit done (`rows/X154/coverage.md`); minors (#1047) and F6 (#1063) merged; F1-F3 with X141 | X141 | close when X141 merges F1-F3 |
-| 139 | X158 Dose-response curve and MSM projections (adversarial audit, wave 2) | audit and fixing (thread "Audit dose-response curves (X158)"): C1 promises, probes p01-p11 at 4e57880a; F1 blocker fixed (cleverly-tmle #1030, merged); F2 major fixed with the integral dose-MSM targeting, `T16.dose_identity` and `T16.dose_logit` licensed "calibrated at n = 8,000" (#1122, merged); minors F3-F5 fixed (#1043, merged); A1 alarm ran and filed F6 major, fixed with the weighted fluctuation, node-Kish floor 60 and vanishing score-weight cap (#1151, merged); idle cleverly-tmle branches `claude/x158-f2-ckpt`, `claude/x158-f2-mapfix` (prune) | none | F6 merged (cleverly-tmle #1151, 14ca3dc2; fix-table 9d closed); prune the F6 run, checkpoint and results branches listed in `rows/X158/progress.md`; scale cells; findings review |
 | 146 | X165 Learned regimens, separable effects, blip projections and the SNMM (adversarial audit, wave 4) | release work done (thread "Deliver audit row X165"): findings F1-F10 fixed in cleverly-tmle #1090, #1096, #1138, #1142 (F6 with X182, F8 with X168-F2) | none | after 0.2.11: the few-fold study (`snmm_few_folds`, design review, runner, `G42.repeated` support row), then close; handoff `rows/X165/progress.md` |
 | 147 | X166 Non-TMLE auxiliaries (adversarial audit, wave 5) | fixing (thread "Audit positivity, truncation and balance (X177)", claimed 2026-12-07; findings F1-F4, F6-F9, F5 merged into X182-F4); scope `rows/X166/scope.md` | none | F1 #1158, F9, F8 (runner grid), minors PR (F2, F3, F4, F6, F7); then close |
 | 150 | X169 Survival C-TMLE, the risk-curve C-TMLE and SurvivalDRTMLE (adversarial audit, wave 5) | fixing (thread "Deliver audit row X169"): audit at tmle 4b50873d done (promises, probes, coverage); findings X169-F1, F2 major, F3, F4 minor (findings review 1 done); plans `rows/X169/fixes/F1/plan.md`, `F2/plan.md`; scope `rows/X169/scope.md` | none | F2 merged (cleverly-tmle #1150), F3/F4 (#1133) and F1 item 1 (#1134) merged; F1 items 2-3 wait on X138 part A (cleverly-tmle #1098); handoff `rows/X169/progress.md` |
@@ -184,11 +182,7 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 
 
 - 2026-12-07 09:3x: X177 claimed (thread "Audit positivity, truncation and balance (X177)").
-- 2026-12-07 09:3x: X158 claimed (thread "Audit dose-response curves (X158)").
-- 2026-12-07 10:4x: X158-F1 (blocker, T16.dose_identity label) and X158-F2 (major, continuous-dose MSM estimand) filed.
 - 2026-12-07 18:2x: X166 claimed (thread "Audit positivity, truncation and balance (X177)").
-- 2026-12-07 late: X158-F6 (major, dose-curve TMLE under-covers at `supported` pairs) filed from the A1 alarm study.
-- 2026-12-07 10:3x: X158 F1 fix PR cleverly-tmle #1030 opened; F2 plan Rev 2; minors F3-F5 filed.
 - 2026-12-07 10:1x: X143 claimed (thread "Cut sensitivity analysis memory (X143)"); first part fixes X175-F2 and X176-F2.
 - 2026-12-07 16:3x: X143 part 1 merged (cleverly-tmle #1048, plans #1442): X175-F2 and X176-F2 fixed; fix-table entry 9e (X175-F2) removed.
 - 2026-12-07 17:2x: X143 part 2 merged (cleverly-tmle #1068): X181-F4 fixed, balance over time at 100k 22 s median, 0.68 GB, values bitwise.
@@ -198,13 +192,13 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-12-09 04:3x: X152, X160 and the other unclaimed audit rows claimed by thread "Work through unclaimed audit rows"; 15:0x X170, X173, X183 to their own threads.
 - 2026-12-09 20:1x: fix-table entries whose fix merged removed for the byte budget: 1e X164-F3, F1 (#1093), 1g X182-F10 (#1105).
 - 2026-12-09 23:2x: X162 closed: cleverly-tmle #1095 merged (F1, F9, F3-F8); fix-table 1g and 9k removed; 9l (X162-F2 memory) stays with X136, its scale cells in `rows/X136/X162-scale/`.
-- 2026-12-10 13:0x: X158-F2 merged (cleverly-tmle #1122, dose MSM licensed calibrated at n = 8,000); fix-table 1d (F1, #1030), 9c (F2) and 9f (F3-F5, #1043) removed.
 - 2026-12-10: X152 closed (cleverly-tmle #1089 F2, #1103 F1/F3/F4); fix-table 1f, 9j and 1h removed; scale cells moved to rows/X136/X152-scale.
 - 2026-12-10 15:xx: X173 closed (cleverly-tmle #1121 F1-F6, #1129 F6 level-study docs; F6 inconclusive per plan 5.2 branch 3, J1/B1 straddle 0.10); evidence, F5/F6 plans, F6 study code and outputs, and scale tables moved to rows/X143/x173/.
 - 2026-12-10: X171 audit done (thread "Deliver audit row X171"): majors F5, F6 (plan rows/X171/fixes/F5/plan.md rev 2), F8; minors F1-F4, F7; fix-table 9t, 9u, 9v added; row status fixing.
 - 2026-12-11: X171 cleverly-tmle #1144 merged (F6 2 GiB cache ceiling, F8 nuisance-phase cuts and `longitudinal_nuisance_bytes`, minors F1-F4 and F7, the `continuous_time_longitudinal` regeneration that closed the Fix-21-censoring-variance carried row); fix-table 9u and 9v removed; 9t now F5 only, waiting on X138 #1098.
 - 2026-12-11: X182-F8 confirmed done for 0.2.11: cleverly-tmle #1099 merged 2026-12-10 (3b2c9c21) with the `clustered-in-sample-tmle` study (135 of 135 property rows pass) and row T12.
 - 2026-12-11 20:4x: X161 closed: cleverly-tmle #1091 (F2-F5) and #1094 (F1) merged; fix-table 1g and 9j removed.
+- 2026-12-15 23:4x: X158-F7, F8 (blockers, dose-curve label with a lowered floor or an unmeasured kernel) fixed by cleverly-tmle #1167 (ec7e03db). X158-F9 (scale major) to X142 as fix-table 9z. X158 closed; evidence kept in `external-review/library-audit-2026-12-06/evidence/X158/`.
 - 2026-12-15: X150-F8 (fix-table 9b) closed: Eric 2026-12-06 chose a documented cost of a user-chosen `n_jobs`; X136 A1 #1022 and A2 #1057 merged.
 - 2026-12-15: X153 audit done (thread "Audit C-TMLE and DR-TMLE (X153)"): blocker F1 (greedy cache memory), majors F2, F8, minors F3-F7; fix-table 1l and 9x; X140 evidence `rows/X140/audit-evidence-X153.md`.
 - 2026-12-15: X162-F2 (9l), X163-F9 (9e), X164-F6 (9m) closed: X136 B2a #1161 merged (mediation 2.6 designs, 1M x 100 extrapolates to 7.4 GB; R0/R1 reruns in `rows/X136/X162-scale/b2a/`); Eric 2026-12-15 accepted the `n_jobs` memory of LTMLE and SDR as a documented cost (guide sentence in #1161).

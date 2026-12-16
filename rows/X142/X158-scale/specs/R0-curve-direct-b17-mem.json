@@ -1,0 +1,1 @@
+{"cell_id": "X158-R0-curve-direct-b17-mem", "route": "../../rows/X142/X158-scale/dose_routes.py:curve_direct", "data": {"family": "point", "n": 100000, "p": 100, "treatment": "continuous", "outcome": "binary"}, "learner": "L0", "repeats": 0, "route_options": {"density_bins": 17}, "wall_budget_s": 10800, "max_memory_bytes": 13000000000, "plan": false}
