@@ -1,5 +1,0 @@
-cleverly-tmle 3ca2c22a565214d1b0068a78947eb19a2b9a5bfb dirty=0 nproc=4 2026-12-16T03:41:00Z
-d2715da13c79ba911ee82f1128e7ec815b70924ee65d2dc388622a8d679572ea  /home/user/cleverly-beta-plans/rows/X143/evidence/part5/p5_gate.py
-a1c03d0d9aca018fa222800a39de5cddd17535fe29b6119cec7cb65762b2ed69  /home/user/cleverly-beta-plans/rows/X143/evidence/part5/p5_law.py
-9dd818a9b1069b20d1e6aa50a95f85d9fdb1fd255f9ce3a7cf22f1dc09e84adc  /tmp/claude-0/-home-user/5b2ac308-9873-57f8-a3ad-b2d9ab73ba19/scratchpad/p5/fits/mtp_100k.pkl
-== c12c 100k timing load 1.32 1.77 1.75 03:41:01
