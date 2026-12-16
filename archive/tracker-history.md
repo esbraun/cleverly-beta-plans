@@ -460,6 +460,21 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### X136 (closed 2026-12-16)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 117 | X136 Covariate-matrix copies, memory preflight and saved size on point-treatment routes at 1M rows x hundreds of features (scaling review 2026-12-03) | in progress (thread "Cut memory of parallel nuisance fits (X136)"): A1 #1022, A2 #1057, B1 #1086, B2a #1161, B3 #1172 (point memory guard), C #1174 (saved result stores the data once) merged; audit entries done; handoff `rows/X136/progress.md` | none | B4: assess the remaining copies (mediation per-fold predictions, exposure-ranking kept data, `to_frame` per tuned policy) |
+
+| wave | rows |
+| ---: | --- |
+| S2 | X136 Covariate-matrix copies, memory preflight and saved size on point routes | about 3.1 copies of X plus the frame on every point fit, no preflight, `n_jobs` copies, fingerprint copies, X saved twice | every user's default path |
+
+- 2026-12-09 23:2x: X162 closed: cleverly-tmle #1095 merged (F1, F9, F3-F8); fix-table 1g and 9k removed; 9l (X162-F2 memory) stays with X136, its scale cells in `rows/X136/X162-scale/`.
+- 2026-12-10: X152 closed (cleverly-tmle #1089 F2, #1103 F1/F3/F4); fix-table 1f, 9j and 1h removed; scale cells moved to rows/X136/X152-scale.
+- 2026-12-15: X150-F8 (fix-table 9b) closed: Eric 2026-12-06 chose a documented cost of a user-chosen `n_jobs`; X136 A1 #1022 and A2 #1057 merged.
+- 2026-12-15: X162-F2 (9l), X163-F9 (9e), X164-F6 (9m) closed: X136 B2a #1161 merged (mediation 2.6 designs, 1M x 100 extrapolates to 7.4 GB; R0/R1 reruns in `rows/X136/X162-scale/b2a/`); Eric 2026-12-15 accepted the `n_jobs` memory of LTMLE and SDR as a documented cost (guide sentence in #1161).
+
 ### X182 (closed 2026-12-16)
 
 | order | row | status | owner | next step |
