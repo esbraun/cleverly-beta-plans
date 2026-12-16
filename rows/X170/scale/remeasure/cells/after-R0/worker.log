@@ -2,3 +2,4 @@
   return ContinuousSurvivalTMLE(horizons, **kw).fit(
 14:01:02 walk plan {"kept_blocks": 135, "blocks": 50000, "block_units": 2, "walk_grid": 37913, "predicted_peak_bytes": 1070706784, "predicted_phase": "nuisance", "peak_rss_before_walk": 990519296}
 14:11:35 continuous-time walk pass 1 (initial, after 0 accepted steps): 633.709 s, 0 steps replayed so far, 135 of 50000 blocks kept
+14:50:10 continuous-time walk pass 2 (step, after 0 accepted steps): 2314.506 s, 0 steps replayed so far, 135 of 50000 blocks kept
