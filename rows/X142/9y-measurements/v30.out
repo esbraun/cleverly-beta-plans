@@ -1,0 +1,2 @@
+A FITMEM {"kind": "vec", "n": 30000, "fit_s": 5.547, "peak_MB": 361, "hwm_MB": 361, "designs": 4.23, "base_MB": 384, "hwm_abs_MB": 745}
+B FITMEM {"kind": "vec", "n": 30000, "fit_s": 4.191, "peak_MB": 361, "hwm_MB": 361, "designs": 4.23, "base_MB": 384, "hwm_abs_MB": 745}
