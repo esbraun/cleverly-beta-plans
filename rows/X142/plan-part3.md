@@ -2,7 +2,8 @@
 
 Rev 3, 2026-12-16. Plan review 1 found it NOT READY (3 majors, 7 minors, 4 nits), and rev 2
 took every finding. Plan review 2 found rev 2 NOT READY (4 majors, 3 minors, 3 nits), and rev 3
-takes every finding. Owner: X142.
+took every finding. Plan review 3 found rev 3 NOT READY (2 majors, 3 minors), and rev 4 takes
+every finding. Owner: X142.
 
 The source is X136's handover (`audit-evidence-X136.md`). B3 (cleverly-tmle #1172) refuses
 `max_memory_bytes` on a point fit of a continuous treatment, and the default memory check skips
@@ -22,8 +23,8 @@ of a continuous treatment, except a continuous-dose MSM alone. For those fits:
   alone against the available memory.
 
 The pilot is in `part3-pilot/`: `table_sizes.py` and `peak_binned.py`, with outputs `pilot0.out`
-and `pilot1.out`, plus the reviews' `bound.py`, `phases.py` and `bound2.py` (rev 2's model on
-traced cells). It ran X136 B4's cell: a
+and `pilot1.out`, plus the reviews' `bound.py`, `phases.py`, `bound2.py` and `bound3.py` (rev 2's and rev 3's
+models on traced cells), and `cls.py` (the classifier route's peak, call by call). It ran X136 B4's cell: a
 continuous `A`, two `Shift` policies, 3 folds, `LogisticRegression(max_iter=200)` and
 `n_jobs=1`, on main 49e97c4d (the classifier route on the 9y branch). Peaks are traced and given
 in designs of `8 n p` bytes.
@@ -67,17 +68,28 @@ The rev 1 model misses three terms:
        `_table_size`. On the dense route this is `records x columns x 8`. On the sparse route
        (`_sparse_route`, a liblinear learner) it is the CSR's data, indices and indptr. Add the
        per-record vectors `fit_on` holds (`density.py:2124-2140`): target, source, weight and
-       units, and groups with clusters, at `8 records` each.
+       units, and groups with clusters, at `8 records` each. Add the transients of the build:
+       the `w[rows]` gather that `fit_on` passes into `_long_expansion` (`8 r p`,
+       `density.py:2124`) and one fill block (`8 _FILL_ELEMENTS`, `density.py:1545`).
      - **Classifier route.** `PolicySet.evaluate_by_classifier` (`policy.py:4715`) fits one
        `classifier_ratio` per branch, one after another, and each fit stacks the observed dose
        and that one branch. Its stack is `2 r (t + p) 8` bytes, where `t` is 1 plus the dose's
        atom columns plus every policy-step column (bounding the retained ones,
        `density_ratio.py:218-226`). Add three per-record vectors `3 x 2r x 8` (target, weight,
-       unit) and the kept `ratio_at`, `n x count^2` doubles (`policy.py:4686`).
+       unit), and the stacking block `8 min(r p, 2^22)`: `_stacked_design` gathers
+       `h[keep[start:stop]]` (`density_ratio.py:300`) one block of up to `_STACK_ELEMENTS`
+       entries at a time, so at 20k rows the whole `r x p` gather is one block (review 3 traced
+       the build at 2.43 designs, against 1.77 at its return).
+   - `kept_ratio`: the classifier route's `ratio_at`, `n x count^2` doubles per draw
+     (`policy.py:4686`), kept in the `PolicySet` through the outcome phase. It is 0 on the
+     density route.
    - `reading`: the knot reading of `density.integrated()`, which runs once in the parent over
      all `n` rows of the assembled density after the fold loop (`density.py:2214-2216`):
      `30 x 8 x min(n B, 500k)`. It is not multiplied by the fold jobs. It is 0 on the
-     classifier route.
+     classifier route. When `n B > 500k`, `_knots_by_block` holds the per-block parts and
+     their stacked copy at once (`density.py:876-894`), so the reading phase is written
+     `reading + 2 kept_density` (it never binds today, since the table dominates whenever
+     `p + B > 16`, but the bound is stated rather than assumed).
    - `kept_density`: what one draw's fitted density keeps through the later phases, `3 x 8 n B`
      on the density route, and 0 on the classifier route.
    - `mechanism_jobs`: the density's concurrent fold fits. Both this and the guard's `k` come
@@ -86,13 +98,13 @@ The rev 1 model misses three terms:
 2. **Prediction.** `predict` gains a mechanism phase. For a fit with `R` draws, the earlier
    draws' kept densities are live while draw `R` fits its mechanism:
 
-   `mechanism_phase = max(mechanism_jobs x mechanism, reading + kept_density) +
-   (R - 1) kept_density + shared + workers + vec`.
+   `mechanism_phase = max(mechanism_jobs x mechanism, reading + 2 kept_density) +
+   (R - 1) (kept_density + kept_ratio) + shared + workers + vec`.
    - The phase does not count `held` or the MSM arrays. The missingness design is built after
      the density (`_nuisance.py:3205-3230`) and the MSM arrays are filled in the outcome loop,
      so leaving them out is accurate, not optimistic.
-   - `R x kept_density` (every draw's) joins the nuisance and band phases, because it is live
-     there.
+   - `R x (kept_density + kept_ratio)` (every draw's) joins the nuisance and band phases,
+     because it is live there.
    - A bootstrap replicate refits the mechanism and then the outcome, one after the other, and
      keeps its own density while its outcome runs. Its phase carries the outer fit's
      `R x kept_density` plus, for each of the `running` replicates,
@@ -103,16 +115,22 @@ The rev 1 model misses three terms:
      unchanged (pinned by the golden values) unless `MARGIN` moves.
 3. **Scope.** `_point_memory_scope` stops refusing a continuous treatment, with three
    exceptions that keep the refusal:
-   - a fit whose policies declare a tuned value, read from the declaration alone with
-     `declares_tuned(self.policies)` (`tmle.py:3065`), because its tuner fits run before the
-     check. `_tuned_policies(data, folds)` would itself fit the tuners (`tmle.py:7806`) and
-     needs folds that the scope check does not have;
+   - a fit whose policies are data-dependent, a tuned value or a `FittedPolicy`, read from the
+     declaration alone with `declares_data_dependent(self.policies)`
+     (`_tuned_policies.py:127`). They are resolved after the check, in `_fit_nuisances`
+     (`tmle.py:7697-7699`, `resolve_point_policies`), but the tuners' fits, a `FittedPolicy`'s
+     call of the user's fit on each fold's frame copy and the per-fold maps (`by_fold`,
+     `policy.py:4673-4685`) are not modelled. `declares_tuned` alone would miss a
+     `FittedPolicy`, and `_tuned_policies(data, folds)` would fit the tuners. The comment near
+     `tmle.py:5413`, which says tuned caps fit "during the preflight", is corrected;
    - a vector treatment, for its per-component densities, retained evaluations and
      `PredictionMemory`;
    - a mixed dose with `dose_atoms` on the density route, fitted by `fit_mixed_density`
      (`_nuisance.py:3000`), whose atom model and continuous part this plan does not count. On
      the classifier route `dose_atoms` never calls it (`_nuisance.py:2966-2985`). Its atom
-     columns are already in `t`, so that route is checked.
+     columns are already in `t`, so that route is checked. The guard branches on the resolved
+     route (`self._route`), not the raw `ratio=`, so a default `None` is read as the route it
+     resolves to.
    The refusal sentence names these three.
    - **MSM-only fits.** A continuous-dose MSM with no policy also fits the density. It gets the
      same mechanism terms, and `_msm_sentence` (`_memory.py:612`, which says the table "is not
@@ -179,19 +197,17 @@ Acceptance:
   new cells. If it would, the model is missing a term, and the plan comes back for review;
 - the existing records' ratios are unchanged.
 
-**Learner working memory (review 2, major D).** The guard's contract leaves a learner's own
-working memory uncounted (`LEARNERS`). The calibration and traced cells therefore use the
-harness's L0 learner, which holds no copy of the design. Review 2 read rev 2's model on the
-classifier route with `LogisticRegression(max_iter=200)` at 1.02 at 20k x 100. Its extra peak
-lies inside sklearn's `loss_gradient`, with no Python frame that the hook could catch.
+**The classifier's extra peak (reviews 2 and 3, major D).** Rev 3 put rev 2's 1.02 on the
+classifier route down to learner working memory. Review 3 showed that was wrong: with L0 the
+cell still read 1.02, and the peak sits inside `_stacked_design`, whose history gather block
+(`8 min(r p, 2^22)`) the model did not count. A fit of L0 on the stack adds 0.10 of it, and
+`fit_learner` 0.15 designs. Section 2.1 now counts the block. The calibration and traced cells
+use L0, as the guard's contract leaves a learner's own memory uncounted (`LEARNERS`).
 
-A direct trace of `LogisticRegression(max_iter=200).fit` on a C-ordered 26.7k x 101 stack reads
-0.23 of the stack without weights and 0.05 with them. That is learner working memory, about
-0.3 designs here, and it accounts for the 2% overshoot. The term pilot reads every traced cell
-twice, with L0 and with `LogisticRegression`. It checks that the L0 reading lies under the
-model, and it records the gap that `LogisticRegression` adds. The docs state that gap beside
-the Super Learner sentence. If the L0 reading of any cell exceeds 1.0, the pilot finds the
-missing term and the plan returns for review before implementation.
+The term pilot runs every traced cell with L0 against the rev 4 model before any
+implementation. If any reads above 1.0, it finds the missing term, and the plan returns for
+review. It also reads each cell with `LogisticRegression(max_iter=200)` and records the gap that
+learner adds, which the docs state beside the Super Learner sentence.
 
 The cells run on the cloud machine (15 GB, 4 cores) in this thread's foreground. The largest is
 C-d300: about 11 x 240 MB of table plus the kept density. The run is about 75 minutes, so no
@@ -228,8 +244,10 @@ full set runs only if the pilot reads under 1.0 against the new model.
   branch's `_stacked_design` builds.
 - **Refusal and pass.** A continuous fit with `max_memory_bytes` below its prediction refuses
   before any learner (a spy on `fit_learner`), and one above it runs.
-- **Remaining refusals.** A tuned-cap policy, a vector and `dose_atoms` on the density route
-  still refuse the budget, and the scope check fits no tuner (a spy on the tuner).
+- **Remaining refusals.** A tuned-cap policy, a `FittedPolicy`, a vector and `dose_atoms` on the
+  density route still refuse the budget, and the scope check fits no tuner and calls no
+  policy fit (spies on both). A default `ratio=None` that resolves to each route is read as
+  that route.
   This rewrites `test_a_continuous_treatment_refuses_the_budget_and_skips_the_check`.
 - **The preview** names the mechanism phase.
 
@@ -244,6 +262,8 @@ Mutations, each of which must break a golden value or a bound:
   fail);
 - the earlier draws' kept densities dropped from the mechanism phase (the `repeats = 2` golden
   value must move);
+- the stacking block, the `w[rows]` gather or `kept_ratio` dropped (the 20k x 100 classifier and
+  density traced cells, and the classifier golden value, must catch each);
 - `kept_density` dropped from the nuisance phase.
 
 `test_the_traced_peak_lies_in_the_bound` gains the four traced cells.
