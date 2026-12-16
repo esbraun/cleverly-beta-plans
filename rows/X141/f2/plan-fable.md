@@ -1,9 +1,11 @@
 # Plan: an exact homotopy path for the working-model lasso (X154-F2 speed, X141 second PR)
 
 Written 2026-12-16 against `cleverly-tmle` `f152f0ce` and plans `rows/X141/plan.md` rev 9.
-Nothing in either repository was changed. Prototypes, captures and logs are in the folder of
-this file (`homotopy3.py` is the latest prototype, the whole fits ran `homotopy2.py`;
-`patch/sitecustomize.py` holds the probes). All times are on the 4-core cloud box with BLAS on
+Rev 2 (same day) folds in plan review 1 (`plan-review-1.md`: 0 blockers, 4 majors, 8 minors).
+Nothing in either repository was changed. Prototypes and the 10,000 profile are in this
+folder (`homotopy_prototype.py` is `homotopy3.py`; `homotopy2.py`, which ran the whole fits, is
+kept beside it); larger captures stayed in scratch. The implementation adds the prototype's
+missing non-finite bail and entering-sign check. All times are on the 4-core cloud box with BLAS on
 one thread. Two or three jobs ran at once for most measurements, so absolute times are 15-25%
 slow; paired figures share the load.
 
@@ -85,8 +87,16 @@ columns. One step (Efron et al. 2004, section 3.1; `sources-solver.md` section 1
 3. Leaving time for `i` in `A`: `-c_i / w_i` where `c_i w_i < 0` (the lasso modification).
 4. Move by the smallest of the entering time, the leaving time and the distance to the next
    grid penalty: `c_A += d w`, `r_I -= d v`, `lam -= d`.
-5. A column that enters takes `sign(r_j)`. A column that leaves is set to exactly zero, gets
-   `r = sign * lam`, and may not re-enter on the next step.
+5. A column that enters takes `sign(r_j)`, checked against the branch that gave its time (a
+   mismatch is a bail). A column that leaves is set to exactly zero and gets `r = sign * lam`.
+   Negative entering times are clamped to zero. In exact arithmetic a column that just left
+   gets no entering time on the next step, so there is no re-entry bar: the knot cap below
+   bounds any cycling that rounding could cause.
+
+The homotopy runs on the partialled problem `_RLoss` builds (the unpenalized columns already
+projected out), so it never sees them. When a grid penalty falls within rounding of a knot,
+the fixed-support solve at the grid penalty uses the support after the knot's event; the
+certifier accepts either side.
 
 At a grid penalty the candidate is the fixed-support solve `c_A = G_AA^{-1}(b_A - lam s)`, with
 `r_I` recomputed from it. That is the same formula as feature-sign search's last step, so the
@@ -103,12 +113,15 @@ The homotopy stops ("bails") for the current segment on any of: an entering pivo
 implement it), a non-finite number, or a knot count above a fixed cap (proposed `8 q + 100` per
 path, a count so the hand-over is the same on every machine). The penalty is then solved as
 today from the previous solution, and the homotopy restarts from the result when its active
-block passes the pivot rule. A penalty of 0 and a one-penalty grid keep today's code.
+block passes the pivot rule. A path that has bailed 3 times hands all its remaining penalties
+to today's route, so binary designs with duplicated columns (where the review saw a rebuild at
+every grid point, slower than today in 5 of 126 selections) cost no more than today. A penalty of 0 and a one-penalty grid keep today's code.
 
 ### 3.2 Linear algebra (where the speed comes from)
 
 - **Factor.** Lower `L` with `G_AA = L L'` in entry order, in a square Fortran-ordered buffer
-  padded with the identity and grown 64 columns at a time. BLAS then reads the buffer in place.
+  padded with the identity, allocated once per path at width `q` (review 1 M1: growing it by
+  copies made transient peaks), and factored in place on a rebuild. BLAS then reads the buffer in place.
   A view `L[:a, :a]` of a larger buffer is copied by f2py on every call, which was 0.49 ms of
   each 0.6 ms solve in my first prototype.
 - **Entering:** one `dtrsv` gives the new row; `u = L^{-1} s` gains one entry in `O(a)`, so the
@@ -161,14 +174,23 @@ about 5 s (bar 1.25 x baseline + 2 s). n = 10,000: about 1,100-1,350 s (bar 300 
 
 ### 3.4 Memory (plan section 3 model)
 
-Per path: Gram `q^2`, `L` at most `q^2`, `GI` at most `q^2`: `3 q^2`. To hold the model, the
-homotopy releases `L` and `GI` before a candidate that misses the slack goes to `_lasso`, and
-rebuilds afterwards. That happened 0, 1 and 5 times in the three whole fits here. The fallback
+Per path: Gram `q^2`, `L` `q^2`, `GI` `q^2`, each allocated once at width `q`: `3 q^2`. To hold
+the model, the homotopy releases `L` and `GI` before a candidate that misses the slack goes to
+`_lasso`, rebuilds afterwards in the same buffers, and the `_ActiveCholesky` of a fallback is
+released before the homotopy resumes.
+
+Review 1 M1 measured the prototype at 3.6-4.0 `q^2` above the Gram (about 5 `q^2` in all), from
+copies while buffers grew, rebuild temporaries and a fallback factor that outlived its solve.
+The implementation removes each cause, but the model keeps the lasso phase's `5 q^2` term
+until a measurement shows less: the guard's prediction stays where part 1 has it, minus the
+`7 q^2` LARS term. Test 8 below adds a memory witness on a fixture whose active set reaches at
+least 90% of `q` with one forced restart, checked against the model with test 10's
+tracemalloc instrument. That happened 0, 1 and 5 times in the three whole fits here. The fallback
 then holds the Gram and its own `3 q^2` as now. Lasso phase: `max(2 q^2 building, 4 q^2
 solving)`, plus the step chunk.
 
-- The LARS term (`7 q^2` at `min(q, W)`) and `W` go away. `_lasso_bytes` loses `starting`, and
-  `searching` becomes `4 q^2`. The prediction can only fall.
+- The LARS term (`7 q^2` at `min(q, W)`) and `W` go away. `_lasso_bytes` loses `starting`;
+  `searching` stays at `5 q^2` until measured lower. The prediction can only fall.
 - Test 10's tightness bound (`prediction <= 1.5 x measured`) is rerun; `4 / 3` holds without
   the fallback. The implementer measures the increments with test 10's own instrument.
 - The path array of scikit-learn LARS, the reason for plan review 5's cap, no longer exists.
@@ -192,7 +214,9 @@ Change: `_RLoss` moments are built per inner fold from one pair of passes, then 
    partialling-out that `_RLoss.__init__` already ends with (`schur = moments - cross' solved`)
    removes what the reference centring left in the unpenalized span, so the algebra equals
    centring on `T`'s own span. The spread becomes
-   `sum_T w (x - ref)^2 - W_T (mean_T - ref)^2`. Ranges are the folds' minima and maxima.
+   `sum_T w (x - ref)^2 - W_T (mean_T - ref)^2`, clamped at zero (it can round slightly
+   negative for a near-constant column; test 9 has a witness). Ranges are the folds' minima and
+   maxima.
 4. The `n x k` unpenalized columns are kept (they are 16 bytes a row) and factored per `T` by
    the same QR, so the collinearity rule and `factor` are bit-identical. A `k x k` Gram could
    not reproduce the `1e-10` rule.
@@ -244,7 +268,9 @@ Every exact method must grow a factor to that size 25 times per fit.
   gave 1.0 times the throughput of one). Processes work (stage C).
 - **Not the lasso:** at 10,000 the dictionary screen (about 48 s a selection, 36 s in two
   pivoted QRs) and the moments (32 s) are about 400 s a fit on one thread. With zero-cost
-  paths the cell would still miss 300 s. The screen is X141 part 1 code and outside X154-F2.
+  paths the cell would still miss 300 s without stage B. Not measured: BLAS threads on the
+  wide paths' triangular solves, and glmnet-style early stopping along the grid (a definition
+  change, section 9). The screen is X141 part 1 code; this row owns it and takes it after F2.
 
 ## 6. Stage C (optional, needs Eric): fold paths in parallel processes
 
@@ -253,6 +279,14 @@ The `K` fold paths of a problem are independent. With `Runtime.n_jobs > 1` they 
 `(G, b, grid)` on one BLAS thread each and return the 100 standardized solutions.
 
 - Results are bit-identical to the sequential fit, because each path is deterministic.
+  `tests/unit/test_threads_per_fit.py` gains a case with the width gate lowered by a test-only
+  parameter, comparing `n_jobs=1` and `n_jobs=2` bit for bit, since C1's study widths never
+  reach the gate. Workers return the solutions with `inexact` and `worst`, and refusals are
+  raised in fold order.
+- Payloads are built lazily per fold (a generator through `map_parallel` is not enough: it
+  lists its payloads), so the parent never holds all `K` fold Grams; joblib's memory-mapping of
+  large arrays is counted as one more `q^2` per worker on disk-backed pages, and the guard's
+  term is `(3 w + 2) q^2` plus the parent's one in-flight fold Gram.
 - Gate on width (proposed `q >= 1,000`), so the registered studies and small fits never start
   a pool.
 - Memory: `w` paths at `3 q^2` each beside the parent's problem. The guard's lasso term
@@ -268,6 +302,13 @@ What protects the results:
 1. Acceptance is the same code: `_slack`, `_lasso`, the path's KKT tolerance, `_not_optimal`,
    the final `problem.kkt` check. No tolerance changes.
 2. Where the solution is unique, an accepted point is the same solution up to conditioning.
+   Uniqueness needs only general position (Tibshirani 2013, T13), so rank below `q` alone does
+   not make it non-unique: the 1,000 cell's continuous covariates give unique solutions. The
+   non-unique case is exact dependence among a fold's training rows' columns (duplicates or
+   sums that the full-row screen keeps because they differ on other rows). There the homotopy
+   reaches the LARS solution and feature-sign may reach another, equally optimal one, with
+   a different held-out risk (review 1 M3 measured coefficient gaps of 0.84 and 4.2e-2 with the
+   same chosen index).
    Measured: `1e-13` typical. The final path of a selection is on the screened, full-rank
    problem, and that is where test 9's `1e-8` coefficient tolerance applies.
 3. The top of the grid returns exact zeros, so identical coefficient vectors still get
@@ -283,16 +324,23 @@ How C1 is rerun (plan section 5, unchanged rule):
 2. Smoke: one `--fresh` replicate of every scenario, hooked and unhooked, identical apart from
    the three timing columns.
 3. Pre-flight (new, cheap): a 1-in-50 shard of both studies with the hook, about 10 CPU-hours,
-   before the full run. Run it after stage A and again after stage B.
+   before the full run, after stage A and again after stage B. It covers every scenario (the
+   summary lists keys per scenario). Pass: complete, every call matching, the hook's counters
+   show the homotopy route on at least 90% of the paths, and no call in the non-unique
+   category. Stop: any mismatch that is not a near-tie, or a homotopy share below 90%; the
+   cause is diagnosed before the full run.
 4. Full C1 in the cloud on the frozen PR branch, sharded as on 2026-12-16
    (`brief-c1-cloud.md`): complete at 47,600 and 4,800, no failure, every call matching;
    `compare` against main's parquet at `1e-10` standard errors. The attribution baseline is
    `f152f0ce`: the 86 drift keys of the first run are expected again, and a key counts against
    this PR only if its refit differs between `f152f0ce` and the run commit.
 5. A mismatch follows "If C1 mismatches": near-tie first (two risks within `1e-10` relative
-   and both points optimal), then a replay of the saved call with the homotopy off
-   (the knot cap set to 0, which is today's route without its LARS starts), then with stage B
-   off.
+   and both points optimal); then the non-unique category (both points optimal with the same
+   fit `G c` and the same l1 norm to `1e-10` relative, different coefficients), which the hook
+   flags by recording each fold Gram's rank on the active set; then a replay of the saved call
+   at `f152f0ce` itself (today's code, LARS starts included) and at the run commit, then with
+   stage B off. A non-unique mismatch in a registered study is reported to Eric before any
+   regeneration, since the selection then depends on the solver's choice among optima.
 6. C2 pairs: the 600 cell's five pairs and one 1,000 pair must show equal estimates, standard
    errors and selected names at test 9's tolerances. They did in the prototype.
 
@@ -312,14 +360,19 @@ and counters (`_homotopy(...)` returns them; `_RLoss.path` exposes `knots`, `bai
      before the next grid point;
    - second entering branch `(lam + r) / (1 + v)` off: fixture where a column enters with a
      negative sign;
-   - re-entry bar after a drop off: the knot cap must end the homotopy (a bail), not a hang;
    - `r = sign * lam` of a dropped column given the wrong sign: fixture where a dropped column
      re-enters later;
    - compacted-row bookkeeping: `swap-with-last` replaced by no swap; fixture with at least
      three entries so a moved row is read again.
-   In each control the accepted path must still pass (the certifier repairs it), which also
-   shows the certifier is independent of the homotopy.
-3. **Degenerate inputs end in the fallback, not a wrong answer.** Exact duplicates, a sum
+   Grid-point candidates alone can hide a defect made between grid points (review 1 M2: two
+   controls passed on a fixture whose drop was the last knot before a grid point). So
+   `_homotopy(..., trace=True)` also returns every knot, and each control asserts at every knot:
+   the coefficients equal the fixed-support solve to `1e-10`, every inactive `|r| <= lam (1 +
+   1e-10)`, and the signs agree. Under each mutation some knot must fail that check. In each
+   control the accepted path must still pass (the certifier repairs it), which also shows the
+   certifier is independent of the homotopy.
+3. **Degenerate inputs end in the fallback, not a wrong answer.** A path that bails 3 times
+   uses today's route for the rest (counter checked on the duplicated-binary fixture). Exact duplicates, a sum
    column, tied binary columns, more columns than rows; near-duplicates `1e-8` apart (expected
    to bail on the pivot rule). Every accepted point meets the slack. A mutation that ignores
    the pivot rule must still return accepted points.
@@ -331,15 +384,25 @@ and counters (`_homotopy(...)` returns them; `_RLoss.path` exposes `knots`, `bai
    `1e-12` norm-relative and the padding is the identity; one test at a width that crosses a
    64-column growth.
 7. **Work counters as the speed guard.** On a q = 300, rank 250 fixture: knots below `8 q + 100`,
-   0 bails, at most 2 restarts. Deterministic, so it fits the CI budget.
-8. **Guard.** Test 10 with the new lasso term; `planned_fits` notes; the tightness bound.
+   0 bails, at most 2 restarts, and rotations per drop at most the active width (a counter, so
+   a per-knot cost regression is visible). Deterministic, so it fits the CI budget.
+7b. **Non-unique solutions.** A fixture with exact dependence among one fold's training columns:
+   every accepted point meets the slack, and the hook's non-unique category classifies a
+   homotopy-versus-feature-sign difference there (same fit and l1 norm, different
+   coefficients).
+8. **Guard.** Test 10 with the new lasso term; `planned_fits` notes; the tightness bound; and
+   the memory witness of section 3.4 (active set at least 90% of `q`, one forced restart).
 9. **Stage B, if built.** Per-fold moments summed over all folds equal the one-problem moments
    to `1e-12` norm-relative, for one block and `block_rows = 7`. Witnesses with mutations: a
    column whose mean differs by fold (drop the `W_T (mean_T - ref)^2` correction: the scale must
    be wrong by more than `1e-6`); a column nonzero only on one fold's rows (use global ranges:
    `usable` must be wrong for that fold's training set); the existing centring witnesses of
    test 2 rerun per training set; zero-weight rows in one fold.
-10. Docs: the lasso section of the technical reference and the docstrings of `_RLoss.path`,
+10. Collateral edits named up front: the pinned division roster in
+    `tests/unit/test_weight_calibration.py`, the LARS tests in `test_atmle_streamed.py` (replaced
+    by tests 1-7), the `_atmle_laws.py` LARS stub, `docs/references.md` (EHJT in, LARS-start
+    wording out), test 10's LARS forcing, and the C1 hook's `solver_paths` keys.
+11. Docs: the lasso section of the technical reference and the docstrings of `_RLoss.path`,
     `_lasso` and `lasso_solutions` (LARS starts out, homotopy in; cite EHJT section 3.1 for the
     step and T13 for why ties are left to the certifier); `tests.docs_impact` before the PR.
 
