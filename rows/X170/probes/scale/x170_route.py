@@ -14,7 +14,11 @@ before the last target time.
 - ``treatment``: ``"default"`` (the engine's selection, the R0 cell) or ``"cell"`` (the cell's
   treatment learner through ctx, the R1 CatBoost cell);
 - ``n_folds``: default 10 (the engine default);
-- ``variance``: passed to the engine when given (default: the engine's ``"switched"``).
+- ``variance``: passed to the engine when given (default: the engine's ``"switched"``);
+- ``hazard``: ``"default"`` (the engine's Cox library) or ``"subclass"`` (one
+  ``CoxHazard("main")`` subclass for every cause and censoring: the same fit, but the walk calls
+  the model to rebuild a block, the model-calling cell of plan-f3 section 5);
+- ``tol``, ``max_iter``: passed to the engine when given (the long-walk cell).
 """
 
 from __future__ import annotations
@@ -27,6 +31,24 @@ from harness.routes import Context, Workload
 
 B = {1: (-1.5, (0.5, 0.3), -1.0), 2: (-2.0, (-0.5, 0.2), -0.5)}
 K = (-1.9, (0.2, 0.0))
+
+
+def _called(terms: str) -> Any:
+    """``CoxHazard(terms)`` as a subclass: the same fit, but the walk's blocks call its model."""
+    from cleverly.survival import CoxHazard
+
+    global _CALLED
+    if _CALLED is None:
+
+        class Called(CoxHazard):
+            """``CoxHazard`` itself under another class, so the walk rebuilds a block by calling
+            the model (``_chunked`` kind ``"model"``) rather than from its factors."""
+
+        _CALLED = Called
+    return _CALLED(terms)
+
+
+_CALLED: Any = None
 
 
 def frame_for(ctx: Context) -> tuple[Any, list[str]]:
@@ -64,6 +86,13 @@ def build(ctx: Context) -> Workload:
         kw["treatment_learner"] = ctx.treatment_learner()
     if "variance" in opts:
         kw["variance"] = str(opts["variance"])
+    if opts.get("hazard", "default") == "subclass":
+        kw["hazard_library"] = (_called("main"),)
+        kw["censoring_library"] = (_called("main"),)
+    if "tol" in opts:
+        kw["tol"] = float(opts["tol"])
+    if "max_iter" in opts:
+        kw["max_iter"] = int(opts["max_iter"])
     if ctx.max_memory_bytes is not None:
         kw["max_memory_bytes"] = ctx.max_memory_bytes
     horizons = tuple(opts.get("horizons", (0.5, 1.0, 2.0)))
