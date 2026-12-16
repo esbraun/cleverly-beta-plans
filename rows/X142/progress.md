@@ -19,18 +19,18 @@
   Code PR cleverly-tmle #1189 (branch `claude/x142-9y`, label full-ci), CI running.
   Measurements on plans branch `claude/x142-9y-results`: M-100 4.94 to 2.15 designs; M-1M
   5.6 GB HWM (was about 14 GB extrapolated).
-- 9ab (vector point MTP whole designs, X143-C12d): plan `plan-9ab.md` rev 2.1 (review 1 NOT
-  READY, review 2 READY WITH NITS, all taken). Pilot `9ab-pilot/` (9y + 9ab at 30k: 4.24 to 2.53
-  designs). Prototype uncommitted in a scratch worktree; implement on `claude/x142-9ab` from
-  main after #1189 merges.
+- 9ab (vector point MTP whole designs, X143-C12d): DONE. Plan `plan-9ab.md` rev 2.1 (plans
+  #1659); cleverly-tmle #1190 merged 2026-12-16 (49e97c4d); measurements `9ab-measurements/`:
+  100k 4.34 to 2.24 designs, 1M 5.6 GB above the frame (was about 12.3 GB), estimates
+  byte-identical; 30k fit time +11% (0.5 s, row gathers from F-ordered covariates; +3% at 100k).
+  Fix-table 9ab closed.
 - Part 3 (owned here, not yet planned): the point route's `max_memory_bytes` refusal for
   continuous treatments, so a budget covers the density table. Independent of X95.
 - Follow-up noted by part 2 review 1: learner copies (R1 CatBoost at 33.8 designs) and a
   ScreenedLearner route are outside part 2's table claim; part 3 or 9z re-baselines them.
-- Open PRs: cleverly-tmle #1189 (9y), #1190 (9ab); the 9y and 9ab results plans PRs follow
-  their merges (they close 9y and 9ab in TRACKER).
+- Open PRs: cleverly-tmle #1189 (9y); its results plans PR follows the merge (closes 9y).
 - Running jobs: none.
-- Next step: merge #1189 and #1190 on green; land their results plans PRs; then
+- Next step: merge #1189 on green; land its results plans PR; then
   plan part 3 and 9z (9z depends on X95 and re-baselines after part 2).
 
 ## Log
@@ -50,3 +50,5 @@ One dated entry per step, newest last.
 - 2026-12-16: 9ab plan rev 1, review 1 NOT READY (1 major, 4 minors, 3 nits); rev 2 takes them;
   review 2 READY WITH NITS (2 minors, 3 nits); rev 2.1 takes them. 5k pilot record `9ab-pilot/snap5k.out`.
 - 2026-12-16: cleverly-tmle #1187 merged (part 2); fix-table 9aa closed.
+- 2026-12-16: 9ab implemented (cleverly-tmle #1190, two review findings taken), measured
+  (`9ab-measurements/`), merged; fix-table 9ab closed.
