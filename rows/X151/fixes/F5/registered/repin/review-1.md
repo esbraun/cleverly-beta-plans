@@ -17,3 +17,20 @@ Reviewed tmle 9029c60edc..1c0fea8348 (patches in this folder). RUN blanked in th
   declare first-N design weights; confirm att_weight mutation count at 24 in the smoke; note
   mix6/ATT6 lose ~360 supported fits between 20 and 24; label the clustered ATT stratum report-only.
 - Decisions for Eric: scope (E1 or floor 40) and how FAMILY_BAR treats the ATT gates.
+
+## Remediation (2026-12-16, after Eric's three cards)
+
+| finding | resolution |
+| --- | --- |
+| B1 | `RUN` stays blank until the floor-24 commit merges; the row thread sets it then. |
+| B2, E1 | Eric chose E1: `ATT_POOL` holds the 8 cells; the k=6 mixture and steep-tail families are reported cells (`ATT_FILED`, X151-F15/F16); D7's rule 1' gates the 8 cells (forecast 0.974), the pool 0.975 (tmle 9b25b9a3). |
+| M2 | The 8-cell and D7's 12-cell `[F_att, 4F_att/3)` bands are reported (`att_reported`, 210b5f3f). |
+| M3 | Eric chose to keep `FAMILY_BAR` 0.95 and state the forecast: 0.888 in the declaration, pinned by `test_the_family_forecast_is_the_stated_one`. |
+| M4 | The rule 3' cells run at twice `R` (rule 3' (a) on the ATT 0.984). |
+| M1, M5 | Covered by E1 (pool membership and weights) and the re-read of the bands at `F_att`. |
+| m1 | The docstring lists the pool cells. |
+| m2 | Immaterial (0.617 vs 0.609), noted in the docstring. |
+| m3 | First-`N` design weights declared in the docstring. |
+| m4 | See review 2, M1: `att_weight` now reads the fits it newly supports. |
+| m5 | The loss of about 360 supported mix6/ATT6 fits between 20 and 24 is noted. |
+| m6 | The clustered ATT stratum is labelled report-only. |
