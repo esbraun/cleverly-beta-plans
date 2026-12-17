@@ -3,3 +3,7 @@
 00:07:30 2/67 SL_L0.02_noid 90-100 cpu/rep 135.325s errors 0
 00:07:33 3/67 SL_L0.02_noid 60-70 cpu/rep 135.511s errors 0
 00:07:41 4/67 SL_L0.02_noid 0-10 cpu/rep 136.386s errors 0
+00:27:00 5/67 SL_L0.02_noid 120-130 cpu/rep 116.635s errors 0
+00:27:04 6/67 SL_L0.02_noid 150-160 cpu/rep 116.624s errors 0
+00:27:09 7/67 SL_L0.02_noid 180-190 cpu/rep 116.863s errors 0
+00:27:20 8/67 SL_L0.02_noid 210-220 cpu/rep 117.320s errors 0
