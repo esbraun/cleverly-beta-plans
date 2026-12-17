@@ -98,9 +98,9 @@
   (about 0.8 x the float64 table bytes, the same for float32 input) and its allocator keeps that
   memory after the model is deleted. The R1 excess is that learner copy, which the library does
   not hold and cannot cut.
-- Open decision (Eric, card 2026-12-17): whether the R1 lines count the treatment learner's own
-  copy of the density table as learner memory. With it counted, every 9z line passes; 9z then
-  closes, subject also to the 2026-12-16 allowance card.
+- Decided (Eric, card 2026-12-17 17:33Z): the R1 lines count the treatment learner's own copy of
+  the density table as learner memory. With it, every 9z line passes at R0 and R1. Still open:
+  Eric's 2026-12-16 card on the table and node allowance; 9z closes on option 0 there.
 - Open PRs: none on cleverly-tmle. Plans branch `claude/x142-9z-results` holds the results.
 - Running jobs: none.
 - Next step: on Eric's answers, open the results plans PR that closes 9z (TRACKER fix-table 9z,
