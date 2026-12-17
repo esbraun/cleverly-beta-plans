@@ -513,7 +513,7 @@ covariate block of a row range is the same in every node design, and only the tr
 (and the level column, where there is one) differs. Part E stops rewriting it.
 
 Expected, from the profile: E1 removes about 94 of the 96 s (`_fill_edges`, 2.1 s, stays),
-E2 about 13 s, E3 about 8 s: about 104 s of overhead at R0, against 120. A probe of `Z-c100-b17`
+E2 about 13 s, E3 about 4 to 6 s: about 106 to 108 s of overhead at R0, against 120. A probe of `Z-c100-b17`
 on the PR head reads it before the PR opens; the expectation after E1 alone is about 123 s, so
 a shortfall shows at the probe and not at the ladder.
 
@@ -539,16 +539,22 @@ a shortfall shows at the probe and not at the ladder.
   read-only array through instead of copying it, for this call and every nested `predict_mean`
   or `predict_probabilities` (a `SuperLearner`'s candidates). Elsewhere `owned` keeps today's
   copy. The library's contract that a learner may write to its input holds on this route
-  through a retry: any exception from `predict` on the read-only chunk is followed by one retry
+  through a retry: any exception from `predict` on the read-only chunk (an `Exception`, except
+  `MemoryError`, which is raised as it is) is followed by one retry
   on a writable copy of the chunk; if the retry succeeds, the rest of the call runs by today's
   fill (no slot reuse); if it raises, the retry's error is raised. There is no message match. A
   learner that writes through a C pointer ignores the read-only flag, so after each `predict`
   the slots' covariates are checked on a sample (every 64th row of each slot, all columns,
-  against the base): a mismatch refills, repredicts that chunk and finishes the call by today's
+  compared as bytes, viewed as `uint64`, against the base cast to the buffer's dtype, so NaN and
+  `-0.0` compare equal to themselves; about 1 to 2 s at R0, every 256th row if the probe reads
+  more): a mismatch refills, repredicts that chunk and finishes the call by today's
   fill. This is best-effort for such a learner (a write confined to unsampled rows is missed);
   scikit-learn's estimators, CatBoost, LightGBM, HistGradientBoosting, a `StandardScaler(copy=
   False)` pipeline and the torch learners (which copy their input) read it without writing (the
   review's probes). The contract text in `owned`'s docstring and the learners page says so.
+  The context variable does not reach joblib workers (a `SuperLearner` predicting with
+  `n_jobs > 1`): a thread worker's `owned` copies again (slower, still correct), and a process
+  worker receives a writable copy anyway.
 - *Memory.* The buffer, the base gather and so `node_memory` are unchanged; with the context
   variable no chunk copy is made, and the sample check holds `size / 64` rows.
 - *Workers.* At `n_jobs > 1` the fold's designs reach the worker in one pickle, whose memo keeps
@@ -570,9 +576,13 @@ values)` today builds `np.repeat(rows, K)` and `np.tile(values, n)` and reads ev
 `_read_at`, whose bin search and edge reads are the same for every row of a node. It finds each
 node's bin once (`searchsorted` over the `K` values) and reads the knots by broadcast
 `(rows[:, None], index[None, :])` indexing; the closing-edge correction, the support clip and
-the polygon or flat value stay entrywise, in the same order, so the reading is byte-identical
-(a test compares it with `_read_at` on supported and unsupported rows, edge values and values
-outside the range). Expected about half of the 16.5 s.
+the polygon or flat value stay entrywise, in the same order, so the reading is byte-identical.
+Every transcendental (`np.exp`) runs on a freshly computed C-contiguous `(r, K)` array, never on
+a broadcast `(1, K)` or `(r, 1)` view, so numpy takes the same loop as today (a test compares the
+reading with `_read_at` at `K` = 37 and `r` = 129, so SIMD remainder lanes are exercised, on
+supported and unsupported rows, rows whose support cuts a bin away (the closing path), edge
+values and values outside the range). Expected 4 to 6 s: the six `(r, K)` gathers and the
+`exp` stay.
 
 **Acceptance for E.** On the PR head, before the PR: `Z-c100-b17` overhead under 120 s, read by
 the harness, with the machine otherwise idle. After merge: the curve and MSM 17-bin series again
