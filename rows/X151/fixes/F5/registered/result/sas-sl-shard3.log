@@ -60,3 +60,7 @@
 04:58:29 58/66 SL_L0.02_noid 1730-1740 cpu/rep 132.736s errors 0
 04:58:50 59/66 SL_L0.02_noid 1760-1770 cpu/rep 133.107s errors 0
 04:59:10 60/66 SL_L0.02_noid 1790-1800 cpu/rep 133.371s errors 0
+05:20:24 61/66 SL_L0.02_noid 1820-1830 cpu/rep 131.243s errors 0
+05:20:39 62/66 SL_L0.02_noid 1850-1860 cpu/rep 131.657s errors 0
+05:20:55 63/66 SL_L0.02_noid 1880-1890 cpu/rep 131.079s errors 0
+05:21:31 64/66 SL_L0.02_noid 1910-1920 cpu/rep 132.532s errors 0
