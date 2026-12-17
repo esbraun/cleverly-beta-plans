@@ -1,7 +1,7 @@
 # Plan: X141 F2 stage C, parallel work in the adaptive TMLE fit, and documented times
 
-Status: rev 3 (2026-12-17), after plan reviews 1 (2 blockers, 7 majors) and 2 (2 majors,
-6 minors), all taken. Eric chose "Speed up all stages, document times"
+Status: rev 4 (2026-12-17), ready to implement. Plan reviews 1 (2 blockers, 7 majors), 2 (2
+majors, 6 minors) and 3 (0 blockers, 0 majors, 3 minors) all taken. Eric chose "Speed up all stages, document times"
 on the 10,000+ bars card (2026-12-17 17:33Z): every exact speed-up goes in, the default
 dictionary and the grid stay as they are, and the docs state the times that remain.
 
@@ -47,11 +47,14 @@ documented.
    np.arange(m), ...)`, which reads the same values, so the screen, the TSQR, the moments,
    the paths and the held-out loss all run `w` at a time (about 2.5 times at `K = 5, w = 4`:
    `ceil(5 / 4) = 2` rounds). The returned `WorkingDictionary` holds a pickled copy of the
-   basis; nothing downstream relies on its identity (checked in the implementation). A
-   user basis that cannot be pickled runs on one worker, with a note in the diagnostics.
-   Results come back in selection order. Each task returns its value or its held error with
-   its warning records, and the parent emits the records only up to and including the first
-   error in selection order, so a refusing fit warns exactly as the sequential one does.
+   basis; nothing downstream relies on its identity (checked in the implementation). The
+   basis is tried once with `cloudpickle.dumps` before the route is chosen; one that cannot
+   be pickled runs on one worker, with a note in the diagnostics.
+   Results come back in selection order. Each task runs its body inside its own nested
+   `recording()` (so `map_parallel`'s `run_recorded` merges nothing of it) and returns its
+   value or held error with those records; the parent calls `merge(records, foreign=True)`
+   for the tasks up to and including the first error in selection order, so a refusing fit
+   records exactly what the sequential one does.
    The pooled-form selection on every row and the final steps stay in the parent.
 4. **Inner fold paths in processes (pooled form, or when memory allows only one selection
    at a time).** Inside `select_working_model`, when the fit runs one selection at a time,
@@ -69,7 +72,8 @@ documented.
 5. **Worker count from the memory budget.** The refusal check stays at one worker. Each
    route's peak adds a per-worker process base `B` (the RSS of a fresh loky worker after
    importing cleverly, measured in the implementation and stored as a constant with its
-   measurement in a comment and a test that re-measures it within a factor of 2). For
+   measurement in a comment, and a one-sided test that a fresh measurement is at or below
+   `B`, with a loose ceiling of `3 B`, in one CI tier). For
    selections, `peak(w)` is the held data plus `w` times (the per-selection peak that
    `selection_budget` computes plus `B`); for inner paths it is the packed moments plus
    `(w + 3.5) q^2` in the parent and `w (5 q^2 + B)` in the workers. For each route the
@@ -108,7 +112,8 @@ All bitwise tests run at `threads_per_fit=1`.
   the kept learners (`keep_learners=True`) and the merged warnings; once with complete
   outcomes and once with missing outcomes. The test asserts the recorded route is
   "selections, w = 2", so it cannot pass on the sequential route.
-- A refusing cv fit warns the same at `n_jobs` 1 and 2 (records up to the first error).
+- A refusing cv fit records the same warnings at `n_jobs` 1 and 2, compared through
+  `collected()` (records up to the first error), not `pytest.warns`.
 - A pooled fit with the inner-path width gate lowered by a test-only module constant (read in
   the parent), bit for bit across `n_jobs`; and the gate boundary (`q` one below and at it).
 - Refusal order: two refusing selections (or folds) where the later finishes first; an
@@ -116,8 +121,9 @@ All bitwise tests run at `threads_per_fit=1`.
 - Worker count: `w` falls as `max_memory_bytes` shrinks, moves from selections to inner
   paths, and reaches 1 before the fit refuses; a pinned witness that the inner-path term is
   not below the measured peak of a two-worker solve at `q = 1,200`, and that the selection
-  term `peak(2)` is not below the measured peak RSS (parent plus workers) of a two-worker
-  cv fit.
+  term `peak(2)` is not below the measured peak of a two-worker cv fit: the parent's peak
+  above its level just before the fit plus each worker's peak, sampled during the fit, by
+  USS or PSS where available and RSS otherwise.
 - The `ATMLE_FIELDS` route test and the unread-field refusal tests gain `runtime.n_jobs`;
   `test_threads_per_fit` gains adaptive TMLE cases; cost-preview tests updated for the
   nuisance price divided by `n_jobs`.
