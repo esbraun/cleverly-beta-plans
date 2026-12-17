@@ -16,3 +16,11 @@
 01:14:38 14/67 SL_L0.02_noid 450-460 cpu/rep 103.150s errors 0
 01:14:43 15/67 SL_L0.02_noid 420-430 cpu/rep 104.052s errors 0
 01:14:49 16/67 SL_L0.02_noid 390-400 cpu/rep 104.651s errors 0
+01:33:16 17/67 SL_L0.02_noid 480-490 cpu/rep 111.426s errors 0
+01:33:17 18/67 SL_L0.02_noid 510-520 cpu/rep 111.080s errors 0
+01:33:31 19/67 SL_L0.02_noid 540-550 cpu/rep 111.953s errors 0
+01:33:38 20/67 SL_L0.02_noid 570-580 cpu/rep 112.028s errors 0
+01:52:46 21/67 SL_L0.02_noid 630-640 cpu/rep 116.071s errors 0
+01:52:50 22/67 SL_L0.02_noid 600-610 cpu/rep 116.709s errors 0
+01:53:07 23/67 SL_L0.02_noid 660-670 cpu/rep 116.887s errors 0
+01:53:15 24/67 SL_L0.02_noid 690-700 cpu/rep 117.029s errors 0
