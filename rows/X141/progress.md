@@ -2,16 +2,22 @@
 
 ## Current state
 
-- State (2026-12-17): F2 stage A and X141-F1 passed C1 (`f2/c1/`, study moved: none). The F2
-  code PR (stage A) is next. C2 after stage A (`f2/c2-stage-a.md`): 1,000 x 20 passes its bar
-  (about 55 s against 120 s); 10,000 x 20 653 s and 100,000 x 20 2,133 s still miss. At 100,000
+- State (2026-12-17): the F2 code PR (stage A, the exact homotopy, and X141-F1) merged as
+  cleverly-tmle #1196 (merge 83608012). C1 passed (`f2/c1/`, study moved: none). C2 after
+  stage A (`f2/c2-stage-a.md`): 1,000 x 20 passes its bar (about 55 s against 120 s), so X154-F2
+  is fixed; 10,000 x 20 653 s and 100,000 x 20 2,133 s still miss X141's own bars. At 100,000
   the moment passes take 47% of the time, so stage B's gate is met; the dictionary screen is
   the next largest share. Stage B and the screen follow in their own PR with their own C1.
   Stage C waits for Eric's choice on the 10,000+ bars (decision card, 2026-12-16).
-- Branches: cleverly-tmle `claude/project-thread-dy0om6` at `5fe99ecb`.
-- Open PRs: this plans PR; the F2 code PR next.
+- Carry into the stage B PR (review minors on #1196's test fixes): the near-duplicate test
+  docstring says the point "is counted as inexact" without asserting it; the X141-F1 replay
+  checks the fixed point against the tolerance only (measured 0.93 of the slack); call the
+  near-duplicate stall "observed".
+- Branches: cleverly-tmle `claude/project-thread-dy0om6` (merged; restart from main for stage B).
+- Open PRs: this plans PR.
 - Running jobs: none.
-- Next step: open, CI and merge the F2 PR; then stage B and the screen.
+- Next step: stage B (one-pass per-fold moments) and the dictionary-screen speed-up, plan
+  section for stage B, then C1 and C2.
 
 ## Log
 
@@ -74,3 +80,4 @@ One dated entry per step, newest last.
 - 2026-12-17: F2 C1 in eight cloud shards: both studies complete and matching; selective rows
   identical to part 1's (the 86 drift keys of main again); 0 bails or fallbacks. C2 10k and
   100k x 20 measured; 100k profile meets stage B's gate.
+- 2026-12-17: F2 PR #1196 merged after CI found four tests whose witnesses depended on rounding (fixed with forced or replayed witnesses, two Opus reviews) and one long docs paragraph.
