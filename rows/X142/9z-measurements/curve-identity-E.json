@@ -1,0 +1,23 @@
+{
+ "fits": 12,
+ "worst_relative": {
+  "bandwidth": 0.0,
+  "dose": 0.0,
+  "psi": 0.0,
+  "std_err": 0.0,
+  "ci_lower": 0.0,
+  "ci_upper": 0.0,
+  "p_value": 0.0,
+  "band_lower": 0.0,
+  "band_upper": 0.0,
+  "kish": 0.0,
+  "quadrature_shift": 0.0,
+  "plug_in": 0.0
+ },
+ "failures": [],
+ "tolerance": {
+  "rtol": 1e-10,
+  "floor": 1e-12,
+  "quadrature_shift_atol": 1e-08
+ }
+}

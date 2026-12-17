@@ -4,29 +4,29 @@
  "spec_hash": "c666a4e0b1b72f5c",
  "status": "completed",
  "last_stage": "measure",
- "elapsed": 47.99995732307434,
+ "elapsed": 40.28704595565796,
  "exit_code": 0,
  "memory_measure": "rss",
- "peak_rss": 2276327424,
+ "peak_rss": 2276536320,
  "shm_peak_growth": 0,
- "baseline_memory": 354205696,
+ "baseline_memory": 354312192,
  "baseline_stage": "plan",
  "design_bytes": 57600000,
  "frame_bytes": 12702826,
  "stages": {
-  "import": 1.5419597625732422,
-  "data": 0.8466606140136719,
-  "build": 0.15825176239013672,
-  "plan": 0.4575974941253662,
-  "report": 0.007668495178222656,
-  "measure": 0.0001857280731201172
+  "import": 1.5048465728759766,
+  "data": 0.764456033706665,
+  "build": 0.11067366600036621,
+  "plan": 0.3498237133026123,
+  "report": 0.010792255401611328,
+  "measure": 0.00023651123046875
  },
  "stage_peaks": {
-  "import": 225746944,
-  "data": 360116224,
-  "build": 289263616,
-  "plan": 354205696,
-  "fit0": 2276327424,
+  "import": 226816000,
+  "data": 360214528,
+  "build": null,
+  "plan": 354312192,
+  "fit0": 2276536320,
   "report": null,
   "measure": null
  },
@@ -34,24 +34,24 @@
   {
    "stage": "fit0",
    "cold": true,
-   "wall": 44.38731408119202,
-   "cpu_self": 44.048140436999994,
-   "learner_seconds_sum": 9.448786610000298,
-   "learner_seconds_union": 9.44879150390625,
-   "calls": 750,
+   "wall": 36.74919652938843,
+   "cpu_self": 36.551063285999994,
+   "learner_seconds_sum": 8.900234690999696,
+   "learner_seconds_union": 8.900232791900635,
+   "calls": 760,
    "fit_calls": 20,
    "fit_rows": 19792035,
-   "fit_seconds": 7.5929465019994495,
+   "fit_seconds": 7.351179579000188,
    "predict_calls": 0,
    "predict_rows": 0,
    "predict_seconds": 0,
-   "predict_proba_calls": 730,
+   "predict_proba_calls": 740,
    "predict_proba_rows": 42400000,
-   "predict_proba_seconds": 1.855840108000848,
-   "overhead": 34.93852257728577,
-   "peak_rss": 2276327424,
-   "peak_above_data": 1922121728,
-   "peak_above_data_in_designs": 33.37016888888889
+   "predict_proba_seconds": 1.5490551119995075,
+   "overhead": 27.848963737487793,
+   "peak_rss": 2276536320,
+   "peak_above_data": 1922224128,
+   "peak_above_data_in_designs": 33.371946666666666
   }
  ],
  "unfinished_fits": [],
@@ -64,24 +64,24 @@
  "cold": {
   "stage": "fit0",
   "cold": true,
-  "wall": 44.38731408119202,
-  "cpu_self": 44.048140436999994,
-  "learner_seconds_sum": 9.448786610000298,
-  "learner_seconds_union": 9.44879150390625,
-  "calls": 750,
+  "wall": 36.74919652938843,
+  "cpu_self": 36.551063285999994,
+  "learner_seconds_sum": 8.900234690999696,
+  "learner_seconds_union": 8.900232791900635,
+  "calls": 760,
   "fit_calls": 20,
   "fit_rows": 19792035,
-  "fit_seconds": 7.5929465019994495,
+  "fit_seconds": 7.351179579000188,
   "predict_calls": 0,
   "predict_rows": 0,
   "predict_seconds": 0,
-  "predict_proba_calls": 730,
+  "predict_proba_calls": 740,
   "predict_proba_rows": 42400000,
-  "predict_proba_seconds": 1.855840108000848,
-  "overhead": 34.93852257728577,
-  "peak_rss": 2276327424,
-  "peak_above_data": 1922121728,
-  "peak_above_data_in_designs": 33.37016888888889
+  "predict_proba_seconds": 1.5490551119995075,
+  "overhead": 27.848963737487793,
+  "peak_rss": 2276536320,
+  "peak_above_data": 1922224128,
+  "peak_above_data_in_designs": 33.371946666666666
  },
  "planned": {
   "total_fits": 20,
@@ -127,14 +127,14 @@
    "simultaneous_upper": 0.1142870024
   }
  ],
- "report_start_rss": 1143832576,
+ "report_start_rss": 1132830720,
  "measured": {
-  "baseline": 345387008,
-  "density_peak": 1934217216,
+  "baseline": 345546752,
+  "density_peak": 1934475264,
   "density_returns": 1,
-  "after_density": 103653376,
-  "post_density_peak": 829054976,
-  "whole_fit_peak": 1934217216,
+  "after_density": 103665664,
+  "post_density_peak": 817950720,
+  "whole_fit_peak": 1934475264,
   "n_nodes": 384
  },
  "truth": {
@@ -199,19 +199,17 @@
  },
  "load": {
   "loadavg_samples": [
-   1.240234375,
-   1.220703125,
-   1.20263671875,
-   1.18603515625,
-   1.1708984375,
-   1.15673828125,
-   1.14404296875,
-   1.13232421875,
-   1.12158203125,
-   1.11181640625
+   1.01513671875,
+   1.013671875,
+   1.01220703125,
+   1.0107421875,
+   1.009765625,
+   1.0087890625,
+   1.0078125,
+   1.0068359375
   ],
-  "loadavg_max": 1.240234375,
-  "other_processes_cpu_cores": 0.020000017782057528,
+  "loadavg_max": 1.01513671875,
+  "other_processes_cpu_cores": 0.017871749663465306,
   "loaded": false
  },
  "worker_env": {
@@ -223,11 +221,11 @@
    "NUMEXPR_NUM_THREADS": "1"
   },
   "loadavg_at_start": [
-   1.240234375,
-   1.0498046875,
-   1.01611328125
+   1.01513671875,
+   0.6162109375,
+   0.26806640625
   ],
-  "memory_available_at_start": 16289411072
+  "memory_available_at_start": 16284626944
  },
  "env": {
   "host": "vm",
@@ -237,7 +235,7 @@
   "cpu_quota": null,
   "cpu_model": "Intel(R) Xeon(R) Processor @ 2.30GHz",
   "memory_total": 16868503552,
-  "memory_available_at_start": 16376590336,
+  "memory_available_at_start": 16270475264,
   "cgroup_memory_max": "9223372036854771712",
   "packages": {
    "cleverly": "0.2.10",
@@ -252,9 +250,9 @@
    "pyarrow": "26.0.1",
    "matplotlib": "3.11.2",
    "psutil": "7.2.2",
-   "cleverly_path": "/tmp/wt-main9z/src/cleverly/__init__.py",
+   "cleverly_path": "/tmp/wt-main9e/src/cleverly/__init__.py",
    "cleverly_dirty": false,
-   "cleverly_commit": "baa3424cd0b811e75a4a2146754553c272c3b294",
+   "cleverly_commit": "7bd1f3b7090e2dcffaf1fb3931e945a4e3993029",
    "python": "3.13.14"
   },
   "thread_env": {

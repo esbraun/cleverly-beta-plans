@@ -1,0 +1,156 @@
+{
+ "tolerance": {
+  "relative": 1e-10,
+  "absolute": 1e-13,
+  "fixtures": {
+   "relative": 1e-12,
+   "absolute": 1e-14
+  },
+  "columns": {
+   "quadrature_shift": 1e-08
+  }
+ },
+ "compared": 3270,
+ "keys": 32,
+ "largest": {
+  "relative": 0.0,
+  "absolute": 0.0,
+  "where": null
+ },
+ "by_label": {
+  "psi": {
+   "absolute": 0.0,
+   "relative": 0.0,
+   "largest": 2.731584284069511
+  },
+  "variance": {
+   "absolute": 0.0,
+   "relative": 0.0,
+   "largest": 0.09805323153418664
+  },
+  "ic_norm": {
+   "absolute": 0.0,
+   "relative": 0.0,
+   "largest": 1087.426498273957
+  },
+  "replicate": {
+   "absolute": 0.0,
+   "relative": 0.0,
+   "largest": 2.0
+  },
+  "n": {
+   "absolute": 0.0,
+   "relative": 0.0,
+   "largest": 8000.0
+  },
+  "requested_replicates": {
+   "absolute": 0.0,
+   "relative": 0.0,
+   "largest": 4000.0
+  },
+  "failed_replicates": {
+   "absolute": 0.0,
+   "relative": 0.0,
+   "largest": 0.0
+  },
+  "truth": {
+   "absolute": 0.0,
+   "relative": 0.0,
+   "largest": 2.65
+  },
+  "estimate": {
+   "absolute": 0.0,
+   "relative": 0.0,
+   "largest": 2.731584284069511
+  },
+  "std_error": {
+   "absolute": 0.0,
+   "relative": 0.0,
+   "largest": 0.31313452625698535
+  },
+  "covered": {
+   "absolute": 0.0,
+   "relative": 0.0,
+   "largest": 1.0
+  },
+  "rejected": {
+   "absolute": 0.0,
+   "relative": 0.0,
+   "largest": 1.0
+  },
+  "quadrature_shift": {
+   "absolute": 0.0,
+   "relative": 0.0,
+   "largest": 3.4979324540732e-11
+  },
+  "hazard_converged": {
+   "absolute": 0.0,
+   "relative": 0.0,
+   "largest": 1.0
+  },
+  "remainder": {
+   "absolute": 0.0,
+   "relative": 0.0,
+   "largest": 0.015973829106212933
+  }
+ },
+ "base_raised": {},
+ "misses": [],
+ "passed": false,
+ "frozen_copy": {
+  "tolerance": {
+   "relative": 1e-10,
+   "absolute": 1e-13,
+   "fixtures": {
+    "relative": 1e-12,
+    "absolute": 1e-14
+   },
+   "columns": {
+    "quadrature_shift": 1e-08
+   }
+  },
+  "compared": 102,
+  "keys": 8,
+  "largest": {
+   "relative": 7.297726589796494e-12,
+   "absolute": 1.5247678675223142e-09,
+   "where": "fixture/in sample, linear, identity/fit0/msm[(intercept)]/ic_norm"
+  },
+  "by_label": {
+   "psi": {
+    "absolute": 5.37403455069807e-13,
+    "relative": 2.6905692719093777e-12,
+    "largest": 0.42609752674697987
+   },
+   "variance": {
+    "absolute": 2.3240957769399273e-15,
+    "relative": 0.0,
+    "largest": 0.002425978285953057
+   },
+   "ic_norm": {
+    "absolute": 1.5247678675223142e-09,
+    "relative": 7.297726589796494e-12,
+    "largest": 777.8264732579881
+   }
+  },
+  "base_raised": {},
+  "misses": [
+   "fixture/bounded step/fit0/msm[(intercept)]/psi: base 0.012660157034761742, head 0.012660157034849278",
+   "fixture/bounded step/fit0/msm[(intercept)]/ic_norm: base 204.5510873969249, head 204.55108739833875",
+   "fixture/cross-fitted, logistic, modifier/fit0/msm[(intercept)]/psi: base 0.012660159557225013, head 0.012660159557313198",
+   "fixture/cross-fitted, logistic, modifier/fit0/msm[(intercept)]/ic_norm: base 204.5510873969006, head 204.55108739831448",
+   "fixture/fold-wise/fit0/msm[(intercept)]/psi: base 0.013354001541499991, head 0.013354001541597518",
+   "fixture/fold-wise/fit0/msm[(intercept)]/ic_norm: base 208.9505426320137, head 208.95054263353848",
+   "fixture/in sample, linear, identity/fit0/msm[(intercept)]/psi: base 0.01292517982417856, head 0.012925179824271993",
+   "fixture/in sample, linear, identity/fit0/msm[(intercept)]/ic_norm: base 207.52753478405404, head 207.52753478556852",
+   "fixture/one-step/fit0/msm[(intercept)]/psi: base 0.013560722491929184, head 0.013560722492027808",
+   "fixture/one-step/fit0/msm[(intercept)]/ic_norm: base 208.8505233545595, head 208.8505233560836",
+   "fixture/strata, modifier/fit0/msm[(intercept)]/psi: base 0.19973596691247264, head 0.19973596691301004",
+   "fixture/strata, modifier/fit0/msm[(intercept)]/ic_norm: base 143.29804543348462, head 143.2980454338739"
+  ],
+  "passed": false
+ },
+ "base": "/tmp/wt-main9z/src",
+ "head": "/tmp/wt-x142-9ze/src",
+ "replicates": 3
+}
