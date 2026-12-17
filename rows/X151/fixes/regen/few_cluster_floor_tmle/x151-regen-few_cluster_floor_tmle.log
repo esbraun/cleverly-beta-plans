@@ -1,2 +1,12 @@
 run scratch: /root/.cache/cleverly/runs/few-cluster-floor-tmle/816e657125c5
 regenerating the clustered interval floor of point TMLE and in-sample LTMLE: 1000 x n=100
+/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/externals/loky/backend/resource_tracker.py:444: UserWarning: resource_tracker: There appear to be 10 leaked semlock objects to clean up at shutdown: {'/loky-2357-ey8cauzd': 1, '/loky-2357-6wybo6mg': 1, '/loky-2357-job30krq': 1, '/loky-2357-a1re6eq6': 1, '/loky-2357-s50b9tp1': 1, '/loky-2357-my30qrx6': 1, '/loky-2357-6mmdph1n': 1, '/loky-2357-h1gu9gey': 1, '/loky-2357-x_ugf88o': 1, '/loky-2357-mbkgba9o': 1}
+  warnings.warn(
+/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/externals/loky/backend/resource_tracker.py:444: UserWarning: resource_tracker: There appear to be 6 leaked folder objects to clean up at shutdown: {'/dev/shm/joblib_memmapping_folder_2357_0c41b30d04ad47778ec41a04c5c9dcf1_e2561830cf7f40fab50a875052b7b8c0': 1, '/dev/shm/joblib_memmapping_folder_2357_ee155604a4ea4a88baa75fcdd26edccb_4b4f03ab03ac4d19adfa17bc8ff64535': 1, '/dev/shm/joblib_memmapping_folder_2357_0db5bc8905cc4a4a97791797b5dd2f01_0b75f5f5ce1343a18de7d1eb446de448': 1, '/dev/shm/joblib_memmapping_folder_2357_2b514010e09d42fab1bc4d5f00954492_0d73a9a718b641c086d963e95f248a3c': 1, '/dev/shm/joblib_memmapping_folder_2357_7361bb205988477baf125aa242beb9ef_8011f0f8f64a4f58b60bfc00b0716954': 1, '/dev/shm/joblib_memmapping_folder_2357_0c41b30d04ad47778ec41a04c5c9dcf1_f190716a132945b895544911dcba12d8': 1}
+  warnings.warn(
+refused: the scratch --output /tmp/claude-0/x151-regen-few_cluster_floor_tmle-out is not empty
+run scratch: /root/.cache/cleverly/runs/few-cluster-floor-tmle/816e657125c5
+removed the lock of a dead driver (pid 2357) on /root/.cache/cleverly/runs/few-cluster-floor-tmle/816e657125c5/_lock
+regenerating the clustered interval floor of point TMLE and in-sample LTMLE: 1000 x n=100
+reusing the cached Python phase in /root/.cache/cleverly/runs/few-cluster-floor-tmle/816e657125c5
+cleverly/properties: reusing 455690 checkpointed replicates
