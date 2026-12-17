@@ -71,14 +71,18 @@
   probabilities uncounted). Plan rev 4.4 adds Part D (D1 defer the MSM build behind
   `MSMSet.precheck`, D2 margin the curve's density phase and count its probabilities, D3 no
   worker term in sample); Opus review READY.
-- 9z Part D: implemented on cleverly-tmle branch `claude/x142-9z-d` (code, tests, docs; 1462
-  targeted tests pass; traced cell deferred 0.856, eager 1.113). Opus implementation review
-  running; PR follows on READY.
-- Open PRs: this plans PR (plan rev 4.4, ladder tooling `9z-ladder/`, recalibration results).
+- 9z Part D DONE: cleverly-tmle #1197 merged 2026-12-17 (baa3424c). Recalibration on baa3424c
+  (`9z-ladder/recalibration-D.json`): all 59 cells under 1.0, largest 0.971.
+- R0 ladder on baa3424c (`9z-ladder/out/`, 17 cells): every line passes except `Z-c100-b17`
+  overhead, 219 s (wall 242.1, learner 23.0) against 120 s. MSM 100k overhead 81 s. Exponents
+  1.18/1.07 (curve), 1.05/1.00 (MSM). Defaults at 100k refused by both guards. Profile
+  `9z-ladder/profile-c100.txt`: 96 s covariate copies per node design, 27 s `_fluctuate`.
+- Plan rev 4.5 adds Part E (E1 row-block layout reusing each slot's covariates, read-only
+  predict view with a fallback; E2 one logit per tile). Opus plan review running.
+- Open PRs: none (plans branch `claude/x142-9z-recal` holds rev 4.5 and the ladder records).
 - Running jobs: none.
-- Next step: merge Part D on green; rerun the recalibration grid on the new main (every
-  n_jobs = 1 cell under 1.0 raw); then run the ladder (`9z-ladder/run_ladder.sh`, 19 cells,
-  unloaded machine, R1 cells last) and open the results PR that closes 9z.
+- Next step: Part E after review READY (code, tests, study replay, PR, merge); then rerun the
+  curve and MSM cells, then R1 (`17-*`, `18-*`), then the results PR that closes 9z.
 
 ## Log
 
