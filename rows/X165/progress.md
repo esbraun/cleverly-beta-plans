@@ -2,32 +2,19 @@
 
 ## Current state
 
-- **State:** fixing. The F10b few-fold study ran and decided (tmle `claude/x165-few-folds`,
-  pilot 6b597c39, primary f24838c2): 5-fold single splits pass (floor_5_measured); 2-fold with
-  11 repeats is supported (glm_k2_r11, spline_k2_r11 pass G1 and G2; witnesses fail as
-  designed). Checkpoint branch `claude/x165-few-folds-ckpt` f43904fa.
-- **Branches:**
-  - tmle `claude/x165-few-folds`: study, D9 redraw change, docs; main merged at e28cb03249;
-    implementation review 1 READY WITH CHANGES (major: committed tables not re-readable, no
-    recompute test), being remediated. Then open the results PR (body draft in the thread
-    scratch `x165/pr-body.md`). Repeated fits stay `experimental` in it.
-  - plans `claude/x165-decision-records`: [plan-decision-records.md](fixes/F10b/plan-decision-records.md)
-    rev 3 (two plan reviews, all findings folded in).
-- **How the support row is earned:** support rows cannot cite decision-file studies. Plan rev 3
-  recommends (c) docs and key options now (PR-1, stacked on the results branch), then (d): rerun
-  the `structural-nested-mean` licensing scenarios at 2 folds x 11 as an ordinary study record
-  (about 8.5 CPU-h, paired with the base study's seeds) licensing `G42.repeated` and
-  `G42.repeated_covariate_feature`. The few-fold study is cited in limits only. The decision-record
-  kind (b) waits for a TMLE consumer.
-- **Open decisions:** Eric's card on route (d) (2026-12-17); defaults E1-E6 in the plan's
-  section 11 proceed as recommended unless he says otherwise. The two older F10 cards remain
-  open with their recommended options implemented.
-- **Running jobs:** none.
-- **Next step:**
-  1. Finish remediation, open and merge the few-fold results tmle PR.
-  2. PR-1 (docs, key options, distinct-split rule) per the plan; implementation review; merge.
-  3. PR-2: declare (d), design review, runner brief, run, register `G42.repeated` rows.
-  4. Close X165 (move cited evidence to the audit `evidence/X165/`, then `close-row`).
+- **State:** fixing, running the 2x11 rerun (route (d) of
+  [plan-decision-records.md](fixes/F10b/plan-decision-records.md); Eric chose it 2026-12-17 21:01Z).
+- **Merged:** few-fold results and D9 redraw (tmle #1199, a477ceaa); distinct-split rule and
+  repeated key options (tmle #1201, f0df0f63); plan (plans #1678).
+- **Study:** `structural-nested-mean-repeated`, tmle branch `claude/x165-repeated-study`; PIN 1
+  c1e096a417 (= run branch `claude/x165-repeated-run`, ckpt `claude/x165-repeated-ckpt`).
+  Declaration and design review 1 (READY WITH CHANGES, all fixed) done.
+- **Running jobs:** brief [runner-brief-repeated.md](fixes/F10b/runner-brief-repeated.md):
+  Part 1 pilot + size (1 runner), Part 2 two shards, Part 3 decide. About 11 CPU-h.
+- **Next step:** read sizing.json after Part 1 and start Part 2; after Part 3, register the record
+  (registered(), SHARED_ROOTS owner to slug, support measurement units as a range, doc page) and add
+  `G42.repeated` and `G42.repeated_covariate_feature` in the results PR; then close X165 (move cited
+  evidence to the audit `evidence/X165/`, `close-row`).
 
 ## Log
 
@@ -56,3 +43,4 @@ One dated entry per step, newest last.
 - 2026-12-11: tmle #1142 merged (bc294897) after two CI fixes (seed-site audit entry; a history-rows witness fit moved to in-sample). Release work for X165 done; few-fold study waits for 0.2.11.
 - 2026-12-16: F10b few-fold study declared on tmle claude/x165-few-folds (1d13fcf33a). Design review 1 REVISE: D9 (b) learner redraw implemented as a library change, with environment checks, predictive G2 and failure-bound gates, conditional k3 and the slim layout (396027b053). Design review 2 READY WITH CHANGES, folded in (1d1f5d2ba6, df6db2e799). Checkpoint branch created; runner brief written (fixes/F10b/runner-brief.md), on HOLD for Eric's D9 card.
 - 2026-12-17: few-fold study decided (f24838c2); decision-records plan rev 1-3 with two Opus plan reviews; route (d) on a card to Eric.
+- 2026-12-17: tmle #1199 and #1201 merged; 2x11 rerun declared, design-reviewed, pinned (c1e096a4); brief ready.
