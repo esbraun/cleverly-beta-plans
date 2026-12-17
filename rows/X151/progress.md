@@ -2,6 +2,24 @@
 
 ## Current state
 
+### 2026-12-17 20:30Z (handoff note)
+
+- **Merged:** cleverly-tmle #1200 (D13/T13 supported with limits; Eric's card 17:34Z) and #1202
+  (ATT_ARM_FLOOR 24 plus the record `tests/canonical/sparse_arm_support/`, main 08a5e5ac).
+- **sparse-arm-support:** ran at c3eaa04e (172,400 replicates, 0 errors). Registered verdict:
+  fail, on the wrong_arm control only. Amended pass accepted by Eric at 17:42Z. Deviation record
+  in `fixes/F5/registered/diagnosis/`. The units stay on plans branch `claude/x151-sas-run`
+  (keep it).
+- **New finding X151-F18** (major, `findings/X151-F18.md`): scale cells at n = 8,000 under-cover
+  (0.91-0.92). Probes p01 to p03 (`fixes/F18/`) show the IC SE is short when the propensity model
+  carries noise covariates in a fixed-count sparse region. The SD is unaffected, and a known or
+  correctly specified g restores SE/SD to 1.0. **Next:** an F18 fix plan (Opus), then review.
+- **Post-release reruns:** RUN pinned at 08a5e5ac (`fixes/regen/post-release.md`). The
+  coordinator was asked for 2 runners, Q1 and Q2, which report to this thread. Q3 step 0 needs an
+  Opus design review. Q4 and Q5 need the laptop (or a VM for Q4).
+- Other open follow-ups for 0.2.12 are in the older notes below (X54 xfails, seed roots, MSM
+  multiplier and the others).
+
 ### 2026-12-16 22:5x: Eric resumed all of X151 (card "Resume all of X151 now")
 
 - Three decision cards posted in the thread: ATT claim scope (rec E1, floor 24, 8 cells), family
