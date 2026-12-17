@@ -35,7 +35,7 @@
   DONE: cleverly-tmle #1192 merged 2026-12-16 (7deec9b9).
 - Follow-up noted by part 2 review 1: learner copies (R1 CatBoost at 33.8 designs) and a
   ScreenedLearner route are outside part 2's table claim; part 3 or 9z re-baselines them.
-- Open PRs: this plans results PR.
+- Open PRs: cleverly-tmle #1194 (9z Part C, branch `claude/x142-9z-c`).
 - Running jobs: none.
 - 9z (X158-F9): plan `plan-9z.md` rev 4.1, READY after four Opus reviews (this plans PR).
   Re-baseline at 100k x 17 bins in `9z-pilot/`: MSM 260 s and 27.8 designs; curve 1,155 s
@@ -44,7 +44,14 @@
   for X137 and X168-F5; work proceeds on the recommended option. Parts: A (one gather per fold,
   64 MiB chunk), C (curve budget counts the table; study route takes `max_memory_bytes`), B (MSM
   lazy node arms, row-tiled targeting).
-- Next step: 9z Part A (code branch `claude/x142-9z`, worktree on main 7deec9b9).
+- 9z Part A DONE: cleverly-tmle #1193 merged 2026-12-17 (f34ccbcf). 10k x 100 pilot: curve 132
+  to 34 s, MSM 34 to 22 s; tests at rtol 1e-12 against the frozen path (OpenBLAS rounds by
+  address, so byte identity is not promised); in-sample MSM keeps its per-design path.
+- 9z Part C: cleverly-tmle #1194 (review READY). The curve's check runs after the fold draw in
+  `fit` and `planned_fits`: max(density phase `max(k M, reading + 2 kept)`, node phase
+  `kept + node_memory`) against `max_memory_bytes` or the free memory; `NODE_MEMORY_BUDGET`
+  removed; study route passes `Runtime(max_memory_bytes=)`.
+- Next step: merge #1194 on green; then 9z Part B (branch from main after #1194).
 
 ## Log
 
@@ -74,3 +81,6 @@ One dated entry per step, newest last.
   review taken; PR cleverly-tmle #1192.
 - 2026-12-16: part 3 merged (cleverly-tmle #1192, 7deec9b9); one CI fix (the guard counts a
   non-policy declaration as one branch and leaves its refusal to the fit).
+- 2026-12-17: 9z Part A merged (#1193; one CI fix: the mixed-node reader allow-list swaps
+  `RowDesign._gather` for `RowDesign.dtype`). Part C implemented, review NOT READY (settings
+  table column, `planned_fits` lost the check, refusal text), fixed, READY; PR #1194.
