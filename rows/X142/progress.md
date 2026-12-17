@@ -35,8 +35,6 @@
   DONE: cleverly-tmle #1192 merged 2026-12-16 (7deec9b9).
 - Follow-up noted by part 2 review 1: learner copies (R1 CatBoost at 33.8 designs) and a
   ScreenedLearner route are outside part 2's table claim; part 3 or 9z re-baselines them.
-- Open PRs: none (9z Part B goes to Opus review on branch `claude/x142-9z-b`).
-- Running jobs: none.
 - 9z (X158-F9): plan `plan-9z.md` rev 4.1, READY after four Opus reviews (this plans PR).
   Re-baseline at 100k x 17 bins in `9z-pilot/`: MSM 260 s and 27.8 designs; curve 1,155 s
   (learner 17 s) and 22.4 designs, its peak the density's hazard table (5.9 GB). Open decision:
@@ -64,8 +62,23 @@
   fixtures at n = 20,000 bit-identical to main with the head at one tile, within 7.3e-12 at
   the default tile (ruling 4.3); main raises on the weight-function fixture (read-only mask,
   fixed in Part B). Opus implementation re-review READY with both rulings accepted.
-- Next step: open the Part B tmle PR from `claude/x142-9z-b` (head 1ac2408a), merge on green;
-  then the ladder cells, recalibration and the results PR that closes 9z.
+- 9z Part B DONE: cleverly-tmle #1195 merged 2026-12-17 (62208b6f).
+- 9z recalibration on main 62208b6f (`9z-ladder/recalibrate.py`, `recalibration.json`, 59
+  cells, tracemalloc against each guard's prediction): every n_jobs = 1 cell 0.53 to 0.96 except
+  four misses: MSM 20k default bins, modifier 1.337 and weight function 1.211 (the by-row MSM
+  arrays were built before the density fit and sat beside the hazard table); curve 20k default
+  bins in sample 1.063 and bins 17 in sample at p = 500 1.047 (density phase unmargined, output
+  probabilities uncounted). Plan rev 4.4 adds Part D (D1 defer the MSM build behind
+  `MSMSet.precheck`, D2 margin the curve's density phase and count its probabilities, D3 no
+  worker term in sample); Opus review READY.
+- 9z Part D: implemented on cleverly-tmle branch `claude/x142-9z-d` (code, tests, docs; 1462
+  targeted tests pass; traced cell deferred 0.856, eager 1.113). Opus implementation review
+  running; PR follows on READY.
+- Open PRs: this plans PR (plan rev 4.4, ladder tooling `9z-ladder/`, recalibration results).
+- Running jobs: none.
+- Next step: merge Part D on green; rerun the recalibration grid on the new main (every
+  n_jobs = 1 cell under 1.0 raw); then run the ladder (`9z-ladder/run_ladder.sh`, 19 cells,
+  unloaded machine, R1 cells last) and open the results PR that closes 9z.
 
 ## Log
 
