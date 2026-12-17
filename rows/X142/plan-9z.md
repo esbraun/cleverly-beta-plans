@@ -330,7 +330,7 @@ estimand, rule, seed or threshold changes.
 - The refusal message names which term is over (nodes or density table) and the memory it
   compared against, and keeps its ways out.
 
-### Part D (rev 4.4): the MSM's by-row arrays wait for the treatment mechanism
+### Part D (rev 4.4): the MSM's by-row arrays wait for the treatment mechanism; the density count's output arrays
 
 Found by the recalibration grid on merged main 62208b6f
 (`9z-ladder/recalibration.json`). An `MSM.linear` with a weight function, at n = 20,000 with
@@ -357,6 +357,26 @@ prediction:
   Discrete MSMs and the other callers keep passing the evaluated set. The by-row arrays then
   coexist with the outcome fold loop's gathers, which is the nuisance phase that already
   counts `msm`, and no longer with the hazard table.
+- A second recalibration miss: the curve fitted in sample at n = 20,000 with default bins
+  traced 880 MB against the 828 MB of its density phase (ratio 1.063). The sites at the
+  sampled peak (`scratchpad` probe `curvepeak.py`) were:
+  - the hazard table, 792 MB;
+  - the four record vectors, 4 x 7.7 MB, which are counted;
+  - the fill's `index` vector, 7.7 MB (`density.py:1582`), which is not counted;
+  - the fit's output probability matrix `(n, n_total)`, 15 MB (`density.py:2255`), which is
+    allocated before the fold loop and not counted in `mechanism`;
+  - the learner's own working arrays, 24 MB (sklearn and scipy frames), which the guard
+    states it leaves out.
+  `density_fit_memory`'s `mechanism` (X142 part 3, `density.py:1765`) adds `8 R` for the
+  index vector and `8 n n_total` for the probability matrix. The matrix is counted inside `M`,
+  so it is counted `k` times under `n_jobs > 1` where it is held once. That over-count is at
+  most `(k - 1) 8 n n_total` and is accepted for simplicity. Its docstring lists both.
+- How the recalibration reads a cell: the guard leaves out a learner's own working memory
+  (stated in every refusal). So `recalibrate.py` also samples a snapshot at the traced peak
+  and reports `traced_less_learner`: the peak less the allocations whose traceback passes
+  through sklearn or scipy. The acceptance of section 3 ("every recalibration cell reads
+  under its prediction") is read on `traced_less_learner`. The raw ratio is reported beside
+  it, and a raw ratio above 1.10 is investigated even when the adjusted one passes.
 - `_plan_draw` (`tmle.py:3103`) evaluates the whole `MSMSet` for its refusals and drops it, so
   `planned_fits` holds the by-row arrays for a moment (about 0.8 GB per 100,000 rows at
   `K` = 1,000 with a weight function). It keeps that call: the refusals are the reason for

@@ -388,5 +388,45 @@
   "density": 154560000,
   "nodes": 997200000,
   "ratio": 0.348
+ },
+ "curve/n20000/binsdefault/cross-fitted/jobs1": {
+  "traced": 776081590,
+  "wall": 73.7,
+  "predicted": 808880000,
+  "density": 663667952,
+  "nodes": 808880000,
+  "ratio": 0.959
+ },
+ "curve/n20000/binsdefault/cross-fitted/jobs2": {
+  "traced": 993772757,
+  "wall": 57.8,
+  "predicted": 1475160000,
+  "density": 1327335904,
+  "nodes": 1475160000,
+  "ratio": 0.674
+ },
+ "curve/n20000/binsdefault/in sample/jobs1": {
+  "traced": 879920175,
+  "wall": 34.4,
+  "predicted": 827560136,
+  "density": 827560136,
+  "nodes": 808880000,
+  "ratio": 1.063
+ },
+ "curve/n20000/binsdefault/in sample/jobs2": {
+  "traced": 879919104,
+  "wall": 34.6,
+  "predicted": 2449680000,
+  "density": 827560136,
+  "nodes": 2449680000,
+  "ratio": 0.359
+ },
+ "curve/n20000/bins17/in sample/jobs1/design above the cap": {
+  "traced": 1812857870,
+  "wall": 133.5,
+  "predicted": 1731831472,
+  "density": 1731831472,
+  "nodes": 663622320,
+  "ratio": 1.047
  }
 }
