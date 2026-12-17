@@ -330,67 +330,157 @@ estimand, rule, seed or threshold changes.
 - The refusal message names which term is over (nodes or density table) and the memory it
   compared against, and keeps its ways out.
 
-### Part D (rev 4.4): the MSM's by-row arrays wait for the treatment mechanism; the density count's output arrays
+### Part D (rev 4.4): the counts the recalibration grid found short
 
-Found by the recalibration grid on merged main 62208b6f
-(`9z-ladder/recalibration.json`). An `MSM.linear` with a weight function, at n = 20,000 with
-default bins, traced 1,076 MB against a guard prediction of 889 MB (ratio 1.21). Every other
-cell read 0.60 to 0.95. The peak-site probe puts the peak 8.8 s into a 141 s fit, inside the
-density's fold loop. The hazard table was 626 MB there, and the `MSMSet`'s by-row arrays were
-358 MB beside it: the clever weights `(n, K)` (`msm.py:1408`), the massed weights
-(`msm.py:1424`) and the fine weights (`msm.py:1433`). `TMLE._nuisances` evaluates the
-`MSMSet` (`tmle.py:7784`) before `fit_nuisances` fits the mechanism. The guard's mechanism
-phase, `MARGIN * mechanism + (R - 1) msm_one` (`_memory.py:8-9`), says that "the phase holds
-no array of the current draw's MSM". That has been false since the MSM was first evaluated
-there. Before Part B, every layout held its full arrays at that point. After Part B, only
-by-row layouts (modifiers, weight functions) hold anything, so the miss now shows only on
-them.
+The recalibration grid on merged main 62208b6f (`9z-ladder/recalibration.json`,
+`9z-ladder/recalibrate.py`) read three kinds of cell above, or far below, their predictions.
+Every other cell read 0.53 to 0.96.
+
+**D1. The MSM's by-row arrays sit beside the hazard table.** Two cells at n = 20,000 with
+default bins:
+
+| layout | traced peak | prediction | ratio |
+| --- | ---: | ---: | ---: |
+| `MSM.linear` with a modifier | 1,255 MB | 939 MB | 1.34 |
+| with a weight function | 1,076 MB | 889 MB | 1.21 |
+
+The peak-site probe (`scratchpad` `wfpeak.py`, under tracemalloc, 140 s against the grid's
+111 s) puts the weight-function cell's peak 8.8 s in, inside the density's fold loop. The
+hazard table is 626 MB there. Beside it sit the `MSMSet`'s by-row arrays, 358 MB: the clever
+weights `(n, K)` (`msm.py:1408`), their massed copy (`msm.py:1424`) and the fine weights
+(`msm.py:1433`). The modifier cell holds a 538 MB `(n, K, 4)` design (`msm.py:1399`) there.
+
+`TMLE._fit_nuisances` evaluates the `MSMSet` (`tmle.py:7784`) before `fit_nuisances` fits
+the mechanism. The guard's mechanism phase, `MARGIN * mechanism + (R - 1) msm_one`
+(`_memory.py:8-9`), states that "the phase holds no array of the current draw's MSM". That
+has never been true. Before Part B every layout held its arrays at that point. Since Part B
+only by-row layouts do, so the miss now shows only on them.
 
 The fix brings the code in line with the count, and lowers the peak instead of raising the
 prediction:
 
-- `fit_nuisances` takes `msm` as an `MSMSet` or a zero-argument callable that builds one. It
-  reads the MSM only in the outcome stage (`_nuisance.py:3412-3565`: `continuous`, `arms`,
-  `dose_values`, the node arms) and stores it on the `NuisanceEstimates` (`3630`). A callable
-  is called once, at the start of the outcome stage, after the treatment mechanism and every
-  other mechanism have returned. `TMLE._nuisances` passes `partial(self._msm, data)`.
-  Discrete MSMs and the other callers keep passing the evaluated set. The by-row arrays then
-  coexist with the outcome fold loop's gathers, which is the nuisance phase that already
-  counts `msm`, and no longer with the hazard table.
-- A second recalibration miss: the curve fitted in sample at n = 20,000 with default bins
-  traced 880 MB against the 828 MB of its density phase (ratio 1.063). The sites at the
-  sampled peak (`scratchpad` probe `curvepeak.py`) were:
-  - the hazard table, 792 MB;
-  - the four record vectors, 4 x 7.7 MB, which are counted;
-  - the fill's `index` vector, 7.7 MB (`density.py:1582`), which is not counted;
-  - the fit's output probability matrix `(n, n_total)`, 15 MB (`density.py:2255`), which is
-    allocated before the fold loop and not counted in `mechanism`;
-  - the learner's own working arrays, 24 MB (sklearn and scipy frames), which the guard
-    states it leaves out.
-  `density_fit_memory`'s `mechanism` (X142 part 3, `density.py:1765`) adds `8 R` for the
-  index vector and `8 n n_total` for the probability matrix. The matrix is counted inside `M`,
-  so it is counted `k` times under `n_jobs > 1` where it is held once. That over-count is at
-  most `(k - 1) 8 n n_total` and is accepted for simplicity. Its docstring lists both.
-- How the recalibration reads a cell: the guard leaves out a learner's own working memory
-  (stated in every refusal). So `recalibrate.py` also samples a snapshot at the traced peak
-  and reports `traced_less_learner`: the peak less the allocations whose traceback passes
-  through sklearn or scipy. The acceptance of section 3 ("every recalibration cell reads
-  under its prediction") is read on `traced_less_learner`. The raw ratio is reported beside
-  it, and a raw ratio above 1.10 is investigated even when the adjusted one passes.
-- `_plan_draw` (`tmle.py:3103`) evaluates the whole `MSMSet` for its refusals and drops it, so
-  `planned_fits` holds the by-row arrays for a moment (about 0.8 GB per 100,000 rows at
-  `K` = 1,000 with a weight function). It keeps that call: the refusals are the reason for
-  it, `planned_fits` makes no fit, and the arrays are freed before it returns. This is
-  recorded as a known transient, not changed here.
-- Tests:
-  - A traced bound cell where the mechanism phase is the largest: a weight function, many
-    density bins, the guard's `predicted` above the traced peak. A mutant that passes the
-    evaluated set where the callable is (the eager order) must break it.
-  - The fit's estimates are unchanged: byte-identical against main on the identity
-    script's weight-function and modifier fixtures, at one tile. The order of construction
-    changes no arithmetic.
-- The recalibration cell is rerun on the fix, together with the grid's other by-row cells,
-  and must read under 1.0.
+- `fit_nuisances` takes `msm` as an `MSMSet` or a zero-argument callable that returns one.
+  It reads the MSM only from the outcome stage on (`_nuisance.py:3412-3565`; stored at
+  `3630`). A callable is resolved once, just before the `if not fit_outcome` branch
+  (`3371`), after every mechanism has returned, so that every path stores an `MSMSet`.
+- `TMLE._fit_nuisances` passes `partial(MSMSet.evaluate, self.msm, data, density_bins=...,
+  rule=rule)` on a continuous dose. It reads `estimates.msm` afterwards wherever it read the
+  local: `check_density_breaks` (`tmle.py:7883-7884`) and the `replace(..., msm=...)` at
+  `7891`. The discrete branch of the same method keeps passing the evaluated set, and no
+  other caller passes `msm` (`_inner_rule_nuisances` and the curve pass none). The comment
+  at `tmle.py:7883` and the docstring at `msm.py:1666` are corrected.
+- The refusals stay before any learner. A new `MSMSet.precheck(msm, data, density_bins)`
+  runs everything `evaluate` checks before it fills arrays, and returns the rule:
+  - `refuse_msm_functions`, the data-bound functions' `check_data` and `_check_support`;
+  - the dose-range refusal and `msm_rule`;
+  - the design and the weights at the first node and at the observed dose, which run
+    `_arm_design`'s and `_arm_weights`' shape and finiteness checks on the user's
+    functions.
+
+  `_fit_nuisances` calls it eagerly and hands its rule to the deferred `evaluate`.
+  `evaluate` keeps its own checks, so a direct call is unchanged. A user function that fails
+  only at a later node still raises after the mechanism fit. That is stated in the
+  docstring.
+- `_plan_draw` (`tmle.py:3103`) calls `precheck` in place of `evaluate`. Today
+  `planned_fits()`, which the memory guard never checks, builds every by-row array for a
+  moment:
+  - with a weight function, the clever weights, their massed copy and the fine weights:
+    358 MB at 20,000 rows with `K` = 840, about 2.1 GB at 100,000 rows with `K` = 1,000;
+  - with a modifier design, `(n, K, p)` more: about 3.2 GB at `p` = 4.
+
+  `precheck` holds four `(n, p)` arrays at most.
+- Prototype: a scratch copy with the deferral, built by the reviewer. Under tracemalloc at
+  n = 20,000 with default bins, the weight-function cell read 743 MB against 889 (0.84) and
+  the modifier cell 924 MB against 939 (0.98). Each peak moved to targeting and inference,
+  where the nuisance phase's unmargined `msm` term governs. 0.98 is under the 1.0 a bound
+  needs. The `msm` term is an upper bound of its own (Part B's count measured 0.93 to 1.003
+  of its held part), so a ratio near 1 where it dominates is expected and accepted.
+
+**D2. The curve's density phase has no margin.** Two in-sample curve cells at n = 20,000 read
+above their density phase:
+
+| cell | traced peak | density phase | ratio |
+| --- | ---: | ---: | ---: |
+| default bins, `p` = 10 | 880 MB | 828 MB | 1.06 |
+| 17 bins, `p` = 500 (a design above the chunk cap) | 1,813 MB | 1,732 MB | 1.05 |
+
+The second cell's sites near the peak (the same probe with `p` = 500 and 17 bins): the table
+1,608 MB; the covariate gather, 80.2 MB (counted); the prepared data, 80.0 MB (`tmle.py:4064`
+via `causal_data.py`, which the guards leave out by definition, "above the prepared data");
+the target vector, 31.4 MB; the probability matrix, 5.8 MB; and no learner frames. Less the
+prepared data, it reads 1,734 MB against 1,732, so this cell's miss is mostly the
+recalibration's own reading (it traces from before the data is prepared). What remains is the
+probability matrix.
+
+
+The probe of the first (`scratchpad` `curvepeak.py`, re-run by the reviewer: true peak 881 MB)
+finds, at a sampled point near the peak:
+
+- the table, 792 MB, and its four record vectors (`density.py:1582` source, `1609` target,
+  `2216` weights, `2219` units, 7.7 MB each), all counted;
+- the fit's output probability matrix `(n, n_total)`, 15 MB (`density.py:2255`). It is
+  allocated before the fold loop and is not counted in `mechanism`;
+- the learner's working arrays, 24 to 32 MB between runs: LogisticRegression's input
+  validation and lbfgs's vectors, each about `R` doubles.
+
+The point guard multiplies its mechanism phase by `MARGIN` (1.35, `_memory.py:534`), which
+covers a learner's working memory. The curve's composition, `max(k M, reading + 2 kept)`
+(`dose_response.py:1852`), has none, though its docstring says it is "composed as the point
+guard composes them". The curve's refusal also never says that learner memory is left out:
+the `LEARNERS` sentence (`_memory.py:125`) is in the point guard's message only. Part C now
+compares this phase against `available_memory()`, so an under-prediction there is an
+out-of-memory crash instead of a refusal.
+
+The fix:
+
+- the curve's density phase is `MARGIN * max(k M, reading + 2 kept)`, as the point guard's;
+- `density_fit_memory`'s `mechanism` adds `8 n n_total` for the probability matrix, and its
+  docstring lists it. It is held once but sits inside `M`, which the guards multiply by the
+  `k` concurrent folds. That over-counts by at most `(k - 1) 8 n n_total`, which is
+  accepted;
+- the curve's refusal carries the `LEARNERS` sentence.
+
+The node phase keeps its unmargined count. Its measured ratios are 0.80 to 0.96, the same as
+Part A's.
+
+**D3. The curve's node count charges workers to an in-sample fit.** `node_memory`
+(`dose_response.py:337`) adds the parallel jobs' term whenever `n_jobs > 1`. In sample
+(`n_folds` = 1) no worker runs. The in-sample cells at `n_jobs` = 2 predicted 2.7 to 2.9 times
+the same cells at `n_jobs` = 1 (997 against 374 MB at 20,000 rows and 17 bins), and their
+traced peaks and wall times were the same. Under Part C's default budget that refuses fits
+that would fit. The term applies only when `n_folds > 1`.
+
+**How the grid is read.** On the traced peak less the prepared data, because the guards
+predict the peak "above the prepared data". `recalibrate.py` takes a snapshot whenever the
+traced peak rises by 0.5% (checked every 50 ms), and it subtracts the allocations at the last
+snapshot whose traceback passes through `cleverly/data` or `causal_data.py`. It reports `traced`,
+`data` and `ratio = (traced - data) / predicted`. Learner memory is not subtracted: the guards
+are upper bounds of the whole fit, learner memory included through the margin. The cross-fitted
+`n_jobs` = 2 curve cells run their folds in loky workers, which tracemalloc cannot see, so they
+are reported but bound nothing. The grid's bound claims rest on the `n_jobs` = 1 cells.
+
+**Tests:**
+
+- An ordering spy: on a continuous MSM fit, `MSMSet.evaluate` is entered only after
+  `fit_conditional_density` returns, and `precheck` before it is called. It is fast, and the
+  eager mutant breaks it.
+- A traced bound cell, sized from a measurement taken before the PR: a modifier design with
+  several terms and a wide `W`, many density bins, n of at most 5,000. It reads above 1.0
+  with the eager order and below with the deferred one. The PR records both readings, and if
+  no cell that size separates them, the ordering spy stands alone and the PR says so.
+- `precheck` raises every refusal `evaluate` raises before its arrays: a logit link with an
+  outcome outside [0, 1], a missing dose range, a weight function returning the wrong shape
+  or a non-finite value, a refused function declaration. `_plan_draw` makes no `(n, K)`
+  array: a spy on `MSMSet.evaluate` sees no call from `planned_fits`.
+- D2: golden values of `density_fit_memory` move by the matrix term; the curve's refusal at a
+  1-byte budget names the margined density phase and carries the `LEARNERS` sentence.
+- D3: `node_memory` in sample is the same at `n_jobs` 1 and 2.
+- Values: the fit's estimates are byte-identical to main 62208b6f on the identity script's
+  modifier and weight-function fixtures, at one tile. Building later changes no arithmetic.
+
+The grid is rerun whole on the fix, and every `n_jobs` = 1 cell must read under 1.0 on its
+raw traced peak. The four cells that missed are probed again, with a snapshot taken whenever
+the traced peak rises (not a sampled one), and the PR reports their sites.
 
 ## 3. Measurements and acceptance
 
