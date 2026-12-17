@@ -8,8 +8,8 @@ them:
   (``predicted``, the whole guard figure with its margin, and ``msm``, the MSM term);
 - the curve (``DoseResponseTMLE``): the two phases ``_preflight_memory`` composes, from the same
   calls (``density_fit_memory``, ``node_memory`` and ``_concurrent_folds`` as
-  ``cleverly.estimators.dose_response`` looks them up): ``max(k M, reading + 2 kept)`` and
-  ``kept + node_memory``.
+  ``cleverly.estimators.dose_response`` looks them up): ``max(k M, reading + 2 kept)``, times
+  ``MARGIN`` where the module has it (Part D), and ``kept + node_memory``.
 
 The traced peak is read above the traced memory when the fit starts (the frame is built
 before), so it includes the prepared data, which the predictions do not: the ratio leans high.
@@ -23,6 +23,7 @@ A rerun keeps the cells already in ``out.json``.
 from __future__ import annotations
 
 import json
+import math
 import sys
 import time
 import tracemalloc
@@ -160,6 +161,8 @@ def curve_cell(n: int, bins: int | None, cross_fit: bool, n_jobs: int, p: int = 
             setattr(dose_response, name, originals[name])
     mechanism, reading, kept = seen["density_fit_memory"]
     density = max(seen["_concurrent_folds"] * mechanism, reading + 2 * kept)
+    # Part D (D2) margins the density phase; a source that predates it has no MARGIN there.
+    density = math.ceil(getattr(dose_response, "MARGIN", 1.0) * density)
     after = kept + seen["node_memory"]
     predicted = max(density, after)
     return {"traced": traced, "wall": round(wall, 1), "predicted": int(predicted),
