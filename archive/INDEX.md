@@ -10,6 +10,7 @@ cleverly-tmle PR merged (UTC).
 
 | completed | row | title | cleverly-tmle PRs | files at |
 | --- | --- | --- | --- | --- |
+| 2026-12-17 | X179 | Nuisance validation tools (adversarial audit, wave 4) | #1157, #1169 | ba9ea23 |
 | 2026-12-17 | X170 | Continuous-time survival and competing risks (adversarial audit, wave 4) | #1135, #1191 | 3b49d2b |
 | 2026-12-17 | X154 | Adaptive TMLE with external data, and adaptive IPTW (adversarial audit, wave 3) | #1047, #1063, #1185, #1196 | 880616f |
 | 2026-12-16 | X171 | Continuous-time longitudinal TMLE (adversarial audit, wave 5) | #1144, #1180 | 6be4b1c |

@@ -460,6 +460,16 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### X179 (closed 2026-12-17)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 160 | X179 Nuisance validation tools (adversarial audit, wave 4) | fixing (thread "Audit nuisance validation tools", claimed 2026-12-07; resumed 2026-12-15); findings F1-F7 filed and reviewed; F1 fixed (cleverly-tmle #1169), F4/F7 fixed by X142 (#1184), minors merged (#1157); fix table 9w (X131 Part C, cleverly-tmle #1173); coverage `external-review/library-audit-2026-12-06/evidence/X179/coverage.md`; handoff `rows/X179/progress.md` | none | waits on X131 Part C (9w: F3's PIT half, #1173) |
+
+- 2026-12-16 08:2x: X179-F1 merged (cleverly-tmle #1169, 90cf30d4): `learners()` prices its refitting checks before they run (default-library fit counts, time once X138 COSTS land) and names `alternatives=`, `checks=`, `plan_only=True`; fix-table 9u (X179-F1) removed.
+- 2026-12-16 15:2x: X179 confirmed F4 and F7 fixed by X142 part 1 (cleverly-tmle #1184): point history 443 MB above the fit at 100k x 100 (was 1,232), plan only 58 MB, the printed estimate covers the whole call, remaining redraw time accepted by Eric; fix-table 9v removed.
+- 2026-12-17 23:5x: X179 closed: F1 (cleverly-tmle #1169), F2/F6 and F3's learner half (#1157), F3's censored PIT half (X131 Part C #1173, e067329e), F4/F7 (X142 part 1 #1184), F5 (`with_article` on main). Evidence kept in `external-review/library-audit-2026-12-06/evidence/X179/`.
+
 ### X170 (closed 2026-12-17)
 
 | order | row | status | owner | next step |

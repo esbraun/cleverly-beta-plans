@@ -9,9 +9,9 @@ builds the full `n x (1 + 4p)` spline design, and `_orthonormal` takes its thin 
 
 Measured on cleverly-tmle `90ae450c` (identical to `87a787f8` for these modules), 4 cloud cores,
 a binary-treatment point ATE with logistic nuisances, one fresh process per call
-(`rows/X179/probes/p05_memory.py`; outputs in `rows/X179/results/p05_100k_x100.txt`). These are
+(`external-review/library-audit-2026-12-06/evidence/X179/probes/p05_memory.py`; outputs in `external-review/library-audit-2026-12-06/evidence/X179/results/p05_100k_x100.txt`). These are
 informal probe timings, not harness cells; the harness cell `X179-R1-history` (CatBoost, R1) is
-in `rows/X179/scale/` once its runner reports.
+in `external-review/library-audit-2026-12-06/evidence/X179/scale/` once its runner reports.
 
 | n | p | history time | peak RSS above the fit |
 | --- | --- | --- | --- |
@@ -24,7 +24,7 @@ Linear in n (11.6 KB per row at p = 100): about 11.6 GB at n = 1M, p = 100. The 
 split the R0 peak: basis construction +619 MB, `_orthonormal` +615 MB, redraws nothing extra.
 `learners(plan_only=True)` runs the test too (+1,153 MB). Not measured: the widest longitudinal
 history design, which is likely larger. The density coverage test on the density route at R0
-(`density_bins=40`) took 28 s under the fit's own 6 GB peak (`rows/X179/results/p08_100k_x100.txt`).
+(`density_bins=40`) took 28 s under the fit's own 6 GB peak (`external-review/library-audit-2026-12-06/evidence/X179/results/p08_100k_x100.txt`).
 
 Fix direction (X179-F4): build the basis in row blocks, blocked TSQR, then the current SVD rank
 rule on the small R factor (not a Gram/Cholesky route, which squares the condition number), never
