@@ -116,7 +116,7 @@ Verdict: **amend then implement**
 
    "About 4.8 GB" and "at most 2.2 GB" are right for the model. `W` is 8,674 (nit 2).
 5. **Source of the C2 widths.** `git show 805e254:rows/X141/audit-evidence-X154.md` gives
-   `| 100 | 5,448 | 10,898 |`. Its probe, `rows/X154/probes/p02_dictionary_width.py`, takes
+   `| 100 | 5,448 | 10,898 |`. Its probe, `rows/X141/X154-probes/p02_dictionary_width.py`, takes
    `J = phi.shape[1]` from `basis.transform`, without the constant, and sets `Jpsi = 2 * J + 2`.
 
 ## New findings
