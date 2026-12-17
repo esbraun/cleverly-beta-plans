@@ -88,3 +88,4 @@ One dated entry per step, newest last.
 - 2026-12-17: F2 PR #1196 merged after CI found four tests whose witnesses depended on rounding (fixed with forced or replayed witnesses, two Opus reviews) and one long docs paragraph.
 - 2026-12-17: stage B code reviewed four times; C2 100k x 20 1,143 s; C1 pre-flight passed; stage B C1 brief written.
 - 2026-12-17: Eric chose to speed up all stages and document times; stage C plan rev 4 passed three plan reviews.
+- 2026-12-17: stage C implemented on cleverly-tmle `claude/x141-f2c` (two implementation reviews remediated); C2 `f2/c2-stage-c.md`: 10k x 20 cv 518 s serial, 237 s at n_jobs=4; 100k x 20 954 s / 460 s. Bitwise shard against stage B's pre-flight running.
