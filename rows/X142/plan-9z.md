@@ -453,7 +453,8 @@ that would fit. The term applies only when `n_folds > 1`.
 **How the grid is read.** On the traced peak less the prepared data, because the guards
 predict the peak "above the prepared data". `recalibrate.py` takes a snapshot whenever the
 traced peak rises by 0.5% (checked every 50 ms), and it subtracts the allocations at the last
-snapshot whose traceback passes through `cleverly/data` or `causal_data.py`. It reports `traced`,
+snapshot whose innermost `cleverly` frame is in `causal_data.py` (the prepared
+data's own arrays; a fit's gather of them is allocated in the fit's frames and stays counted). It reports `traced`,
 `data` and `ratio = (traced - data) / predicted`. Learner memory is not subtracted: the guards
 are upper bounds of the whole fit, learner memory included through the margin. The cross-fitted
 `n_jobs` = 2 curve cells run their folds in loky workers, which tracemalloc cannot see, so they
