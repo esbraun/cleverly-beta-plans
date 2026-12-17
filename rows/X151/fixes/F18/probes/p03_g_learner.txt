@@ -1,0 +1,8 @@
+d2      ey1 n=1200 cov=0.932 se/sd=0.908 sd=0.0528 bias/sd=-0.034
+d2      ate n=1200 cov=0.927 se/sd=0.897 sd=0.0546 bias/sd=-0.034
+v_only  ey1 n=1200 cov=0.955 se/sd=1.021 sd=0.0526 bias/sd=-0.031
+v_only  ate n=1200 cov=0.953 se/sd=1.004 sd=0.0545 bias/sd=-0.031
+d2_is   ey1 n=1200 cov=0.919 se/sd=0.852 sd=0.0524 bias/sd=-0.040
+d2_is   ate n=1200 cov=0.907 se/sd=0.844 sd=0.0542 bias/sd=-0.039
+v_is    ey1 n=1200 cov=0.949 se/sd=0.974 sd=0.0519 bias/sd=-0.041
+v_is    ate n=1200 cov=0.944 se/sd=0.960 sd=0.0537 bias/sd=-0.040

@@ -32,8 +32,8 @@ a 4-core, 16 GB runner.
 
 | group | manifest directories | core-h | where | wall | blocked on |
 | --- | --- | --- | --- | --- | --- |
-| Q1 (IW, T12, S3R) | `inverse_weight_calibration`, `clustered_in_sample_tmle`, `ctmle_oat_per_arm_parametric`, `ctmle_oat_per_arm_parametric_crossfit`, `ctmle_oat_per_arm_parametric_extensions`, `learner_assessment_point` | about 13 | 1 cloud runner | about 4 h | Eric's go |
-| Q2 (C2R) | `few_cluster_floor_tmle` | 61 | 1 cloud runner | about 15 h | Eric's go |
+| Q1 (IW, T12, S3R) | `inverse_weight_calibration`, `clustered_in_sample_tmle`, `ctmle_oat_per_arm_parametric`, `ctmle_oat_per_arm_parametric_crossfit`, `ctmle_oat_per_arm_parametric_extensions`, `learner_assessment_point` | about 13 | 1 cloud runner | about 4 h | none (Eric 12-16 "Resume all of X151 now") |
+| Q2 (C2R) | `few_cluster_floor_tmle` | 61 | 1 cloud runner | about 15 h | none (Eric 12-16 "Resume all of X151 now") |
 | Q3 (P5R, P8R and primary) | `few_cluster_point_estimands` | 919 for a full property rerun, or 154 after step 0 | step 0 first | see step 0 | Eric's go, and a design review of step 0 |
 | Q4 (L-A1) | `few_cluster_adaptive_learners` | 376 | local (about 23.5 h), else a GCE VM (study-vm.md), because one 4-core cloud runner would take about 94 h, beyond the 24 h limit, and the driver has no `--shard` | 23.5 h local | the laptop, or Eric's go for a VM |
 | Q5 (L-D3R, L-A2R) | `two_phase_tmle`, `ltmle_few_cluster`, `adaptive_iptw_pairing` | 43 + 12 + 154 | local only: each declared run builds an R Docker image in the same run (no `--skip-reference`), and the cloud blocks CRAN (`runner-brief.md`, Before launch 2) | about 13.5 h local | the laptop |
@@ -68,7 +68,7 @@ Follow `runner-brief.md` exactly for set-up, launch, foreground polling, hourly 
 restart and resume, and finish. Use these values:
 
 ```bash
-RUN=<cleverly-tmle origin/main head; the row thread writes it here before launch>
+RUN=08a5e5acfd881c0c0b6c08a80c859da3f2d8a831   # cleverly-tmle main after #1202 (ATT_ARM_FLOOR 24), pinned 2026-12-17
 BR=claude/x151-post-$SLUG            # new results branch in cleverly-tmle and in plans
 ```
 

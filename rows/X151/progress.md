@@ -2,6 +2,44 @@
 
 ## Current state
 
+### 2026-12-17 20:30Z (handoff note)
+
+- **Merged:** cleverly-tmle #1200 (D13/T13 supported with limits; Eric's card 17:34Z) and #1202
+  (ATT_ARM_FLOOR 24 plus the record `tests/canonical/sparse_arm_support/`, main 08a5e5ac).
+- **sparse-arm-support:** ran at c3eaa04e (172,400 replicates, 0 errors). Registered verdict:
+  fail, on the wrong_arm control only. Amended pass accepted by Eric at 17:42Z. Deviation record
+  in `fixes/F5/registered/diagnosis/`. The units stay on plans branch `claude/x151-sas-run`
+  (keep it).
+- **New finding X151-F18** (major, `findings/X151-F18.md`): scale cells at n = 8,000 under-cover
+  (0.91-0.92). Probes p01 to p03 (`fixes/F18/`) show the IC SE is short when the propensity model
+  carries noise covariates in a fixed-count sparse region. The SD is unaffected, and a known or
+  correctly specified g restores SE/SD to 1.0. **Next:** an F18 fix plan (Opus), then review.
+- **Post-release reruns:** RUN pinned at 08a5e5ac (`fixes/regen/post-release.md`). The
+  coordinator was asked for 2 runners, Q1 and Q2, which report to this thread. Q3 step 0 needs an
+  Opus design review. Q4 and Q5 need the laptop (or a VM for Q4).
+- Other open follow-ups for 0.2.12 are in the older notes below (X54 xfails, seed roots, MSM
+  multiplier and the others).
+
+### 2026-12-16 22:5x: Eric resumed all of X151 (card "Resume all of X151 now")
+
+- Three decision cards posted in the thread: ATT claim scope (rec E1, floor 24, 8 cells), family
+  bar (rec: run with the ~0.89 forecast stated, 2x R on rule 3' cells), F15-F17 acceptance (rec:
+  accept, add the k=6 and steep-tail families).
+- The floor-24 and re-pin patches apply cleanly to main 7deec9b9: cleverly-tmle branch
+  `claude/x151-f5-floor24` (6c811966 floor 24, 779c639e re-pin); `test_arm_leverage.py` passes.
+  No PR yet: the re-pin waits on the cards and the review-1 remediation.
+- Eric 23:07Z: F15-F17 accepted, families added (card). Findings filed as
+  `findings/X151-F15.md` to `X151-F17.md`.
+- Eric 23:07Z also chose E1 (floor 24, 8 clean ATT cells) and "run, state the ~0.89 forecast"
+  (FAMILY_BAR 0.95, rule 3' cells at 2x R). Remediation on tmle `claude/x151-f5-floor24`
+  9b25b9a3: ATT_POOL = 8 cells, ATT_FILED (4, reported at D7's R), ATT_POOL_D7 (12, reported),
+  ATT rule 1' gate, family 0.888 stated, 172,400 replicates, core 8.0 core-h. Opus confirming
+  review running (writes `fixes/F5/registered/repin/review-2.md`). D13/T13 label assessment by
+  an Opus reviewer running (writes `d13-t13-review.md`).
+- Sequencing: `ATT_ARM_FLOOR` moves the ATT/ATC labels every post-release record carries, so the
+  twelve reruns pin `RUN` only after the floor is final (floor-24 commit merged, or floor 40
+  chosen). Otherwise they would run twice.
+
 ### 2026-12-16 resumed (thread "Audit positivity, truncation and balance (X177)")
 
 - No record of the twelve has usable output (see `fixes/regen/post-release.md`): every run was at
