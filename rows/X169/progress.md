@@ -2,49 +2,16 @@
 
 ## Current state
 
-- State: implementation phase (thread "Implement X169 survival C-TMLE fixes"). Plans Rev 2
-  merged (plans #1550).
-- F2: blocked g2 Newton fit and witness tests on cleverly-tmle `claude/project-thread-67n30p`
-  (`6497b537`, `4934a8ef`). p04 after-numbers (g2 full-set peak above start, before -> after):
-  10k x 100 0.52 -> 0.05 GB, 30k x 100 1.57 -> 0.16 GB, R0 100k x 100 5.24 -> 0.37 GB (57 s).
-  SurvivalCTMLE memory guard DONE on the same branch (`f5f796cd`, `6ff907a2`, `45b1a30d`):
-  own `_memory_check` -> `_memory_guard.check_selection`, LongitudinalMemoryError (plan said
-  MemoryLimitError: note in PR), preview note, technical-reference subsection "The collaborative
-  selection in the guard". Opus-medium implementation review (1 blocker, 2 majors, 4 minors) all
-  remediated (`e12eb146`, `eabfd120`, `b847ce41`): constants refit over 25 whole-fit peaks
-  (11 tracemalloc, 14 RSS; T 5-40, every horizon up to 40 kept arm-horizons, selection_folds=10
-  and penalty=False measured no extra peak): base 11.3, plan 34.64, kept 17.94, width 3.59,
-  stack 4 (fixed count of fitted censoring rows). Margined ratios traced 1.35-1.54, RSS
-  1.10-1.90; SELECTION_FACTOR 1.9. Range n 2k-30k, T 5-40, w 7-20, kept 1-40, folds 1-2. The
-  calibration now lives in cleverly-tmle `tests/diagnostics/x169_f2_memory/` (the copies in
-  `fixes/F2/cal` are superseded). Tiny-block whole fit equals dense. Docs build and docs_impact
-  pass (4 waivers drafted). Shared-test edits: engine-options refusal row for the
-  SurvivalCTMLE budget removed; retention rebuild test compares the streamed fit to the
-  one-piece reference at atol 1e-11 (worst 4.4e-16) and the cached rebuild to the bit.
-- F2 move comparison: script `fixes/F2/probes/compare_moves.py` (Opus-medium design review
-  applied: identity columns include clipped and n_steps, null, mutation and multi-block
-  controls); runner brief `fixes/F2/brief-moves.md` sent to the coordinator. Smoke run
-  (1 replicate per cell): identical moves, estimate gaps 1e-14, selftest PASS. Note: every
-  study fit is a single g2 block (stack at most 4,000 rows), so the comparison covers the alias
-  change and layout rounding; the multi-block sums are covered by unit tests and the
-  `--block-rows 512` witness.
-- Minors: cleverly-tmle PR #1133 (F3 inference row, F4 MethodConfigurationError in
-  SurvivalCTMLE and point CTMLE) MERGED 12-11 (a814f328).
-- F1 item 1 + docs: cleverly-tmle PR #1134 (`claude/x169-f1-count`): `PlannedFits.search_work`
-  counts pairs, solves (range) and Newton fits; summary table; cost paragraphs in the docstring,
-  survival-fitting, collaborative-tmle, run-time-and-memory, methods-learners. Opus-medium
-  implementation review: no blockers, 2 majors (R0 n, timing settings) fixed. MERGED 12-11
-  (a1d96b03). Main merged into the F2 branch 12-11 (7d1beb65; docs conflict only, 593 targeted
-  tests pass, docs build clean).
-- Branches: tmle `claude/project-thread-67n30p` (F2), `claude/x169-minors` (#1133),
-  `claude/x169-f1-count` (#1134); plans
-  `claude/project-thread-67n30p`; runner results `claude/x169-f2-moves` (+ `-ckpt`).
-- F2 MERGED 12-12 18:28Z: cleverly-tmle #1150 (squash `eaae9225`), regenerated
-  survival-ctmle study included, all gates pass, CI green.
-- Running jobs: none.
-- Open decisions: none.
-- State 12-13: PAUSED by Eric (non-release work). Next step on resume: F1 items 2-3 (price the selection, cost warning) built on X138 part A's branch
-  (tmle `claude/x138-cost`, PR #1098) once it lands; see the x138 API notes in the F1 plan.
+- State 12-17: F1 items 2-3 in cleverly-tmle PR #1205 (`claude/x169-f1-price`), thread "Finish X169
+  audit row". Selection priced as serial work (`longitudinal/_selection_cost.py`, calibration
+  `fixes/F1/probes/p05_*`, timings `fixes/F1/calibration/`, held-out and R0 checks within
+  0.79-1.31x), `SurvivalCTMLE._cost_serial_work`, CostWarning before the selection with any
+  learner. R0 price about 12,000 core-hours (4,500 to 63,000). Opus-medium implementation
+  review: no blocker, 1 major + 9 minors, all remediated. Study moved: none.
+- Next: CI green on #1205, admin merge (merge commit), then close the row: drop fix-table 9p,
+  TRACKER row 150 and Open rows entry via plans close-row, tell the coordinator.
+- Earlier work (F2 #1150, F3/F4 #1133, F1 item 1 #1134) all merged; see Log.
+- Running jobs: none. Open decisions: none.
 
 ## Log
 
@@ -73,3 +40,5 @@ One dated entry per step, newest last.
 - 12-12 14:56Z: regen exit 0, all gates pass (tmle 08ffff43, 7h36m on 4 cores). Fast-forwarded into F2 branch, evidence page refreshed (5683494e). F2 PR tmle #1150 opened, in CI; merge when green, then F1 items 2-3 after X138 part A (#1098).
 - 12-12 18:28Z: CI fixes on #1150 (planted-collinearity draw kept away from the alias tolerance; interval-audit screen row; prose paragraph split); CI green; #1150 merged (`eaae9225`). TRACKER row 9q dropped.
 - 2026-12-13 23:05Z: PAUSED (Eric: non-release work pauses). Nothing running, no uncommitted work. Resume: F1 items 2-3 on tmle `claude/x138-cost` after X138 part A (#1098) lands.
+
+- 2026-12-17: resumed (thread "Finish X169 audit row"). X138 part A (#1098) on main with serial-work hooks. p05 calibration (12 cells + R0 check), price + warning implemented, review remediated, PR #1205 opened.
