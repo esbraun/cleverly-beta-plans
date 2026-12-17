@@ -35,7 +35,7 @@
   DONE: cleverly-tmle #1192 merged 2026-12-16 (7deec9b9).
 - Follow-up noted by part 2 review 1: learner copies (R1 CatBoost at 33.8 designs) and a
   ScreenedLearner route are outside part 2's table claim; part 3 or 9z re-baselines them.
-- Open PRs: cleverly-tmle #1194 (9z Part C, branch `claude/x142-9z-c`).
+- Open PRs: none (9z Part B goes to Opus review on branch `claude/x142-9z-b`).
 - Running jobs: none.
 - 9z (X158-F9): plan `plan-9z.md` rev 4.1, READY after four Opus reviews (this plans PR).
   Re-baseline at 100k x 17 bins in `9z-pilot/`: MSM 260 s and 27.8 designs; curve 1,155 s
@@ -47,11 +47,24 @@
 - 9z Part A DONE: cleverly-tmle #1193 merged 2026-12-17 (f34ccbcf). 10k x 100 pilot: curve 132
   to 34 s, MSM 34 to 22 s; tests at rtol 1e-12 against the frozen path (OpenBLAS rounds by
   address, so byte identity is not promised); in-sample MSM keeps its per-design path.
-- 9z Part C: cleverly-tmle #1194 (review READY). The curve's check runs after the fold draw in
-  `fit` and `planned_fits`: max(density phase `max(k M, reading + 2 kept)`, node phase
-  `kept + node_memory`) against `max_memory_bytes` or the free memory; `NODE_MEMORY_BUDGET`
-  removed; study route passes `Runtime(max_memory_bytes=)`.
-- Next step: merge #1194 on green; then 9z Part B (branch from main after #1194).
+- 9z Part C DONE: cleverly-tmle #1194 merged 2026-12-17 (95b862a8). The curve's check runs
+  after the fold draw in `fit` and `planned_fits`: max(density phase `max(k M, reading + 2
+  kept)`, node phase `kept + node_memory`) against `max_memory_bytes` or the free memory;
+  `NODE_MEMORY_BUDGET` removed; study route passes `Runtime(max_memory_bytes=)`.
+- 9z Part B: implemented on `claude/x142-9z-b` (d39ccd9f; based on Part C). Lazy `NodeArms` /
+  `NodeCovariates` (`src/cleverly/fluctuation/node_arms.py`), compact `(K, p)` layout for
+  row-constant designs and weights (`msm_layout`), projection, quadrature check and influence
+  curve summed over row tiles. B5 count from the traced pilot (`9z-measurements/pilot_*`):
+  `8 n K (2 + p_row + 3 w_row)` plus one stratum's and fold's by-row share plus one tile; held
+  part measured 0.93 to 1.08. Tiles now sized for the traced arrays (`TILE_ARRAYS` 20,
+  projection `3 p`): the density reading ran 2.8x over 64 MiB before. 20k time probe
+  (`time-probe-20k.json`): peak 3.1 GB to 0.74 GB, iterative 92 to 101 s, one-step 108 to 91 s.
+  Base-vs-head (`identity.json`, 24 dose fits): estimates and IC norms within 3.6e-12 relative;
+  the identity-link `quadrature_shift` reading (values below 1e-9, a difference of two
+  projections that agree to rounding, over an SE) misses the declared 1e-10/1e-13 at 7e-10
+  absolute. That miss goes to the Opus implementation review before any PR.
+- Next step: Opus implementation review of Part B (with the `quadrature_shift` ruling); PR;
+  then the ladder cells, recalibration and the results PR that closes 9z.
 
 ## Log
 
@@ -84,3 +97,5 @@ One dated entry per step, newest last.
 - 2026-12-17: 9z Part A merged (#1193; one CI fix: the mixed-node reader allow-list swaps
   `RowDesign._gather` for `RowDesign.dtype`). Part C implemented, review NOT READY (settings
   table column, `planned_fits` lost the check, refusal text), fixed, READY; PR #1194.
+- 2026-12-17: Part C merged (#1194). Part B implemented; B5 pilot, tile resizing, base-vs-head
+  identity script (`9z-measurements/msm_tile_identity.py`) and the 20k time probe done.
