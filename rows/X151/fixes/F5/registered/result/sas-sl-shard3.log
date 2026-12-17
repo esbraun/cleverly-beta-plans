@@ -64,3 +64,6 @@
 05:20:39 62/66 SL_L0.02_noid 1850-1860 cpu/rep 131.657s errors 0
 05:20:55 63/66 SL_L0.02_noid 1880-1890 cpu/rep 131.079s errors 0
 05:21:31 64/66 SL_L0.02_noid 1910-1920 cpu/rep 132.532s errors 0
+05:43:18 65/66 SL_L0.02_noid 1940-1950 cpu/rep 136.491s errors 0
+05:43:23 66/66 SL_L0.02_noid 1970-1980 cpu/rep 135.343s errors 0
+05:43:23 sl shard 3/3 finished
