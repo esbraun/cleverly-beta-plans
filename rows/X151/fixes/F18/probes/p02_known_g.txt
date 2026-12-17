@@ -1,0 +1,8 @@
+n2000 est   ey1 n=1500 cov=0.947 se/sd=0.986 bias/sd=-0.022
+n2000 est   ate n=1500 cov=0.949 se/sd=1.000 bias/sd=-0.027
+n2000 known ey1 n=1500 cov=0.954 se/sd=1.031 bias/sd=-0.011
+n2000 known ate n=1500 cov=0.955 se/sd=1.044 bias/sd=-0.016
+n8000 est   ey1 n=1500 cov=0.911 se/sd=0.866 bias/sd=-0.005
+n8000 est   ate n=1500 cov=0.918 se/sd=0.875 bias/sd=-0.005
+n8000 known ey1 n=1500 cov=0.940 se/sd=1.006 bias/sd=0.001
+n8000 known ate n=1500 cov=0.948 se/sd=1.012 bias/sd=0.002

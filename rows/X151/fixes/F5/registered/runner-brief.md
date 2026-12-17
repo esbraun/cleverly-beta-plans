@@ -7,10 +7,10 @@ Each thread runs only its shard.
 
 | block | shards `K` | each shard | wall on 4 cores | start when |
 | --- | --- | --- | --- | --- |
-| `core` | 4 | 177-178 units, 34,400-34,600 replicates, about 1.6 core-hours | about 25-35 min, plus about 20 min setup and pushes | only once `RUN` below is a hash |
+| `core` | 4 | 218 units, 42,600 replicates, about 2.0 core-hours | about 25-35 min, plus about 20 min setup and pushes | only once `RUN` below is a hash |
 | `sl` | 3 | 66-67 units, 660-670 SuperLearner fits, about 21 core-hours | about 5.5-6 h, plus pushes | only once `RUN` below is a hash |
 
-The whole study is 140,000 replicates: about 6.5 core-hours for the core block (0.17 CPU-seconds
+The whole study is 172,400 replicates (re-pin at `F_att` = 24, scope E1, review 2): about 8.0 core-hours for the core block (0.17 CPU-seconds
 a cross-fitted fit, 0.14 in-sample, 0.45 at n = 8000) and about 63 for the 2,000 SuperLearner fits
 (114 CPU-seconds each), measured in the 2026-12-10 smoke on a 4-core container, one thread a
 process. The declaration is the module docstring of `tests/studies/sparse_arm_support.py` at `RUN`,
@@ -52,7 +52,7 @@ the pushed branch, so it stays in this exact form. It is set after the design re
 the declaration (see "For the row thread").
 
 ```text
-RUN=
+RUN=c3eaa04e3ad9671adc14b79b5d5ef6f8949ef955
 ```
 
 Put this block at the top of every command you run:
@@ -61,7 +61,7 @@ Put this block at the top of every command you run:
 BLOCK=<core or sl>; I=<shard number>; K=<4 for core, 3 for sl>
 PLANS=/home/user/cleverly-beta-plans   # plans clone (else: git clone https://github.com/esbraun/cleverly-beta-plans.git $PLANS)
 CTMLE=/home/user/cleverly-tmle         # cleverly-tmle clone (else: git clone https://github.com/esbraun/cleverly-tmle.git $CTMLE)
-BR=claude/project-thread-rnoq4v        # plans branch; results and checkpoints are pushed here
+BR=claude/x151-sas-run                 # plans branch; results and checkpoints are pushed here
 S=/tmp/x151-sas                        # scratch root
 LIB=$S/wt                              # cleverly-tmle worktree at $RUN (never write into it)
 V=$S/venv; PY=$V/bin/python
@@ -91,7 +91,7 @@ git -C $LIB status --porcelain --untracked-files=no                 # must print
 [ -x $PY ] || (uv venv --python 3.13 $V && uv pip install -p $V -e "$LIB[all]" "scikit-learn<1.10")
 $PY -c "import sklearn; v=tuple(map(int, sklearn.__version__.split('.')[:2])); assert v < (1, 10), v"   # must pass
 cd $LIB && $PY -c "import cleverly, sklearn, scipy, pandas; print(cleverly.__file__)"   # must print $LIB/src/cleverly/__init__.py
-cd $LIB && $SAS plan | tail -n 9                                    # core 6.5 and sl 63.3 core-hours
+cd $LIB && $SAS plan | tail -n 9                                    # core 8.0 and sl 63.3 core-hours
 ```
 
 - **The scikit-learn pin.** scikit-learn 1.10 deprecates `C` in `LogisticRegression`, and the
@@ -132,7 +132,7 @@ The first log line prints the provenance. It must show:
 - `'cleverly_path': '$LIB/src/cleverly/__init__.py'`
 - `'sklearn': '1.9…'` or lower (never `1.10` or later)
 - `'seed_prefix': 'sparse-arm-support'`
-- `'pins': {'ARM_LEVERAGE_ALLOWANCE': 0.0, 'ARM_SUPPORT_FLOOR': 20.0, 'ARM_SUPPORT_FLOOR_IN_SAMPLE': 160.0, 'CLUSTER_ARM_ALLOWANCE': 2.4207294103470627, 'CLUSTER_ARM_TRANSFER': False, 'CLUSTER_ARM_LABEL': False}`
+- `'pins': {'ARM_LEVERAGE_ALLOWANCE': 0.0, 'ARM_SUPPORT_FLOOR': 20.0, 'ARM_SUPPORT_FLOOR_IN_SAMPLE': 160.0, 'ATT_ARM_FLOOR': 24.0, 'CLUSTER_ARM_ALLOWANCE': 2.4207294103470627, 'CLUSTER_ARM_TRANSFER': False, 'CLUSTER_ARM_LABEL': False}`
 
 The run guard refuses to start on a dirty tree, without a commit, or when the library's constants
 are not the pins. If it refuses, stop and report.
@@ -233,7 +233,7 @@ grep -o "errors [0-9]*" $LOG | awk '{s+=$2} END {print "errored replicates:", s+
 ```
 
 Push (section 6). Then send one message, once, to the row thread
-`cmsg_01SGEzGjUnRawkmyRzYxJfL9KVJxEJRMa3Uicmqt1v8LnR` (with `message_thread`). It holds:
+`cmsg_013CscbJrJhves7imeu355zqK4qysP7NHDfcEpbg2dn886` (with `message_thread`). It holds:
 
 - the block and shard;
 - the final commit hash on `$BR`;
