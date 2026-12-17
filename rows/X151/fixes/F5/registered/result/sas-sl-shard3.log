@@ -1,1 +1,10 @@
 23:45:04 sl shard 3/3: 66 units, {'study': 'sparse-arm-support', 'head': 'c3eaa04e3ad9671adc14b79b5d5ef6f8949ef955', 'dirty': False, 'cleverly': '0.2.11', 'cleverly_path': '/tmp/x151-sas/wt/src/cleverly/__init__.py', 'python': '3.13.14', 'numpy': '2.5.5', 'pandas': '3.1.2', 'scipy': '1.18.1', 'sklearn': '1.9.1', 'seed_prefix': 'sparse-arm-support', 'pins': {'ARM_LEVERAGE_ALLOWANCE': 0.0, 'ARM_SUPPORT_FLOOR': 20.0, 'ARM_SUPPORT_FLOOR_IN_SAMPLE': 160.0, 'ATT_ARM_FLOOR': 24.0, 'CLUSTER_ARM_ALLOWANCE': 2.4207294103470627, 'CLUSTER_ARM_TRANSFER': False, 'CLUSTER_ARM_LABEL': False}}
+00:01:03 1/66 SL_L0.02_noid 80-90 cpu/rep 95.470s errors 0
+00:01:08 2/66 SL_L0.02_noid 110-120 cpu/rep 96.048s errors 0
+00:01:08 3/66 SL_L0.02_noid 20-30 cpu/rep 95.999s errors 0
+00:01:11 4/66 SL_L0.02_noid 50-60 cpu/rep 96.366s errors 0
+00:16:35 5/66 SL_L0.02_noid 200-210 cpu/rep 92.467s errors 0
+00:16:42 6/66 SL_L0.02_noid 170-180 cpu/rep 93.122s errors 0
+00:16:42 7/66 SL_L0.02_noid 140-150 cpu/rep 93.626s errors 0
+00:16:46 8/66 SL_L0.02_noid 230-240 cpu/rep 93.191s errors 0
+00:23:21 sl shard 3/3: 66 units, {'study': 'sparse-arm-support', 'head': 'c3eaa04e3ad9671adc14b79b5d5ef6f8949ef955', 'dirty': False, 'cleverly': '0.2.11', 'cleverly_path': '/tmp/x151-sas/wt/src/cleverly/__init__.py', 'python': '3.13.14', 'numpy': '2.5.5', 'pandas': '3.1.2', 'scipy': '1.18.1', 'sklearn': '1.9.1', 'seed_prefix': 'sparse-arm-support', 'pins': {'ARM_LEVERAGE_ALLOWANCE': 0.0, 'ARM_SUPPORT_FLOOR': 20.0, 'ARM_SUPPORT_FLOOR_IN_SAMPLE': 160.0, 'ATT_ARM_FLOOR': 24.0, 'CLUSTER_ARM_ALLOWANCE': 2.4207294103470627, 'CLUSTER_ARM_TRANSFER': False, 'CLUSTER_ARM_LABEL': False}}
