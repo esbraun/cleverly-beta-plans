@@ -83,11 +83,28 @@
   Probe on the head: `Z-c100-b17` overhead 72.3 s (wall 87.7, learner 15.5; was 219). Replays
   main against head: curve study 12 fits identical (`9z-measurements/curve-identity-E.json`),
   MSM 3,270 values identical (`msm-identity-E.json`).
-- Open PRs: cleverly-tmle #1198 (CI). Plans branch `claude/x142-9z-results` holds the replays.
+- 9z Part E DONE: cleverly-tmle #1198 merged 2026-12-17 (7bd1f3b7).
+- Ladder on main 7bd1f3b7 (`9z-ladder/out/`; the 17-bin, p20 and chunk cells rerun, defaults
+  kept from baa3424c): overhead at 100k curve 76.0 s (was 219), MSM 52.0 s; 17-bin exponents
+  curve 0.83/1.11, MSM 1.04/1.05; peaks unchanged (density phase 6.29 GB above baseline at R0,
+  0.39 GB over the 5.9 GB table allowance; post-density curve 1.72 GB, 0.26 over its 1.46 GB node
+  allowance; MSM 0.90, 0.09 over 0.81). 1M line from 30k/100k post-density less nodes: curve
+  about 0.8 GB, MSM about 0.1 GB.
+- R1 on 7bd1f3b7 (CatBoost): curve wall 1,561 s, learner 1,480, overhead 82 s (line 740 s); MSM
+  wall 1,212, learner 1,160, overhead 52 s (line 580 s). Peaks: density phase 9.59 / 9.60 GB above
+  baseline (3.7 GB over the table allowance, against 3 GB); after the density fit 3.3 GB stays
+  resident (0.1 GB at R0); post-density curve 3.62 GB (2.16 over nodes, passes), MSM 3.99 GB (3.18
+  over nodes). `9z-ladder/catboost-probe/`: CatBoost keeps its own copy of the training table
+  (about 0.8 x the float64 table bytes, the same for float32 input) and its allocator keeps that
+  memory after the model is deleted. The R1 excess is that learner copy, which the library does
+  not hold and cannot cut.
+- Open decision (Eric, card 2026-12-17): whether the R1 lines count the treatment learner's own
+  copy of the density table as learner memory. With it counted, every 9z line passes; 9z then
+  closes, subject also to the 2026-12-16 allowance card.
+- Open PRs: none on cleverly-tmle. Plans branch `claude/x142-9z-results` holds the results.
 - Running jobs: none.
-- Next step: merge #1198 on green; rerun the curve and MSM 17-bin cells and Z-chunk on the
-  merged main (`run_ladder.sh` with a fresh out/ for those ids), then R1 (`17-*`, `18-*`), then
-  the results PR that closes 9z.
+- Next step: on Eric's answers, open the results plans PR that closes 9z (TRACKER fix-table 9z,
+  row 123, X158-F9 status), or, if R1 is held to 3 GB as read, re-plan with the excess named.
 
 ## Log
 
@@ -124,3 +141,5 @@ One dated entry per step, newest last.
   identity script (`9z-measurements/msm_tile_identity.py`) and the 20k time probe done.
 - 2026-12-17: Part B review fixes (tile sizing, preallocated blocks, subset term); Opus
   re-review READY; identity rerun passed with rulings 4.2 and 4.3 (plan rev 4.3).
+- 2026-12-17: Part E merged (#1198). Ladder and R1 rerun on 7bd1f3b7; every overhead and
+  exponent line passes; the R1 peak is over 3 GB by CatBoost's own table copy (probe); card to Eric.
