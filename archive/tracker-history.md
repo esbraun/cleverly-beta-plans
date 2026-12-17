@@ -460,6 +460,14 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### X170 (closed 2026-12-17)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 151 | X170 Continuous-time survival and competing risks (adversarial audit, wave 4) | fixing (thread "Speed up continuous-time survival fits (X170)"): F1, F2 merged (#1135); F4 fixed and F3's cost statement merged in #1191 (2026-12-16); re-measure registered in `rows/X170/scale/remeasure/`; scope `rows/X170/scope.md` | Eric's decision on F3's close (fix-table 9r) | close F3 per that choice, then close the row; handoff `rows/X170/progress.md` |
+
+- 2026-12-09 04:3x: X152, X160 and the other unclaimed audit rows claimed by thread "Work through unclaimed audit rows"; 15:0x X170, X173, X183 to their own threads.
+
 ### X154 (closed 2026-12-17)
 
 | order | row | status | owner | next step |
