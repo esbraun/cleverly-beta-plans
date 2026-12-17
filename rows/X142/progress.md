@@ -59,11 +59,12 @@
   part measured 0.93 to 1.08. Tiles now sized for the traced arrays (`TILE_ARRAYS` 20,
   projection `3 p`): the density reading ran 2.8x over 64 MiB before. 20k time probe
   (`time-probe-20k.json`): peak 3.1 GB to 0.74 GB, iterative 92 to 101 s, one-step 108 to 91 s.
-  Base-vs-head (`identity.json`, 24 dose fits): estimates and IC norms within 3.6e-12 relative;
-  the identity-link `quadrature_shift` reading (values below 1e-9, a difference of two
-  projections that agree to rounding, over an SE) misses the declared 1e-10/1e-13 at 7e-10
-  absolute. That miss goes to the Opus implementation review before any PR.
-- Next step: Opus implementation review of Part B (with the `quadrature_shift` ruling); PR;
+  Base-vs-head (`identity.json`, rerun 2026-12-17 after review fixes, plan rev 4.3): 24
+  study dose fits within 6.5e-12 relative (`quadrature_shift` read at 1e-8 SE, ruling 4.2);
+  fixtures at n = 20,000 bit-identical to main with the head at one tile, within 7.3e-12 at
+  the default tile (ruling 4.3); main raises on the weight-function fixture (read-only mask,
+  fixed in Part B). Opus implementation re-review READY with both rulings accepted.
+- Next step: open the Part B tmle PR from `claude/x142-9z-b` (head 1ac2408a), merge on green;
   then the ladder cells, recalibration and the results PR that closes 9z.
 
 ## Log
@@ -99,3 +100,5 @@ One dated entry per step, newest last.
   table column, `planned_fits` lost the check, refusal text), fixed, READY; PR #1194.
 - 2026-12-17: Part C merged (#1194). Part B implemented; B5 pilot, tile resizing, base-vs-head
   identity script (`9z-measurements/msm_tile_identity.py`) and the 20k time probe done.
+- 2026-12-17: Part B review fixes (tile sizing, preallocated blocks, subset term); Opus
+  re-review READY; identity rerun passed with rulings 4.2 and 4.3 (plan rev 4.3).

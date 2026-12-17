@@ -1,6 +1,6 @@
 # X142 9z plan: the dose-response curve and the continuous-dose MSM at 100k rows (X158-F9)
 
-Rev 4.2, 2026-12-17. Fix-table entry 9z, finding
+Rev 4.3, 2026-12-17. Fix-table entry 9z, finding
 [X158-F9](../../external-review/library-audit-2026-12-06/findings/X158-F9.md), evidence
 `audit-evidence-X158.md`, re-baseline `9z-pilot/README.md` (cleverly-tmle main 7deec9b9, after
 part 2's table fill and part 3's guard). Rev 4 answers the reviews of revs 1 to 3: the MSM's targeting
@@ -282,7 +282,7 @@ estimand, rule, seed or threshold changes.
   coefficient, standard error and influence-curve norm:
   `python rows/X142/9z-measurements/msm_tile_identity.py --base <base worktree>/src --head <head worktree>/src --out rows/X142/9z-measurements/identity.json`.
   The PR body records the largest difference. A miss stops the PR and returns to review.
-- Implementation-review rulings (rev 4.2, 2026-12-17):
+- Implementation-review rulings (revs 4.2 and 4.3, 2026-12-17):
   - The first identity run missed only on the identity-link `quadrature_shift` record (the
     largest coarse-against-doubled-rule coefficient change over its standard error): its base
     values are themselves rounding noise (1e-11 to 7e-10), so a relative tolerance means nothing
@@ -295,7 +295,12 @@ estimand, rule, seed or threshold changes.
     read-only array, a defect Part B fixes), so that one fixture is recorded as a base raise and
     checked only by the many-tiles test; any other raise on either side is a miss), compared at relative
     1e-12 with an absolute floor of 1e-14 on every coefficient, variance and influence-curve
-    norm. The unit test `tests/unit/test_msm_node_tiles.py` compares many tiles with one tile
+    norm. The frozen copy is the head run as one tile, so its reductions keep the eager order;
+    the head at its default 64 MiB tile meets the fixtures at the study tolerance instead. (Rev
+    4.3, an implementation-review ruling after the first fixture run: 12 values missed 1e-12, the
+    intercept's estimate and influence norm on 6 fixtures, by up to 7e-12 relative and 9e-14
+    absolute beside a 0.42 slope, from sums reordered by the tiles; with the head at one tile
+    (asserted to hold every row) all 96 fixture values matched main bit for bit.) The unit test `tests/unit/test_msm_node_tiles.py` compares many tiles with one tile
     within the head (influence curves at 1e-12 of their scale, since their entries can cancel
     to zero).
   - Arm-coded MSMs keep their `(n, K, p)` layout (B2 covers the continuous dose only).

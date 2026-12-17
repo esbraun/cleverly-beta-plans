@@ -27,7 +27,10 @@ from pathlib import Path
 
 RTOL, ATOL = 1e-10, 1e-13
 #: The unit fixtures' tolerance, plan-9z.md's "frozen copy" comparison: relative 1e-12 with an
-#: absolute floor of 1e-14.
+#: absolute floor of 1e-14, between base and the head run as one tile (no tiled sum, so the
+#: head's arithmetic order is the eager one). The head at its default tile is compared with
+#: base at the study tolerance above: a tiled sum reorders the reductions, and an intercept
+#: near zero beside a slope of 0.4 reads that rounding at about 7e-12 relative.
 FIXTURE_RTOL, FIXTURE_ATOL = 1e-12, 1e-14
 #: Column tolerances the implementation review ruled on (plan-9z.md rev 4.2): the
 #: identity-link ``quadrature_shift`` record is a difference of two rules' coefficients that
@@ -106,8 +109,12 @@ def _fixtures():  # type: ignore[no-untyped-def]
         )
 
 
-def _side(src: str, replicates: int, dump: str) -> None:
-    """Run in a child process: fit the dose keys with the worktree whose ``src`` is given."""
+ONE_TILE = 2**40
+
+
+def _side(src: str, replicates: int, dump: str, one_tile: bool = False) -> None:
+    """Run in a child process: fit the dose keys with the worktree whose ``src`` is given;
+    with ``one_tile``, only the fixtures, with the node tiles as large as the data."""
     root = str(Path(src).resolve().parent)
     sys.path[:0] = [src, root]
     os.chdir(root)
@@ -119,6 +126,17 @@ def _side(src: str, replicates: int, dump: str) -> None:
     from tests.studies import stratified_incremental_msm_properties as study
 
     warnings.simplefilter("ignore")
+    if one_tile:
+        import cleverly.fluctuation.node_arms as node_arms
+
+        node_arms.TILE_BYTES = ONE_TILE
+        # Every tiled pass sizes its rows through node_arms.tile_rows (projection_tile_rows
+        # included), which reads the module's TILE_BYTES at call time: one tile must then hold
+        # every fixture row at far more nodes and a far wider covariate than any fixture has.
+        assert node_arms.tile_rows(10_000, 3 * 16) >= FIXTURE_N
+        from cleverly.msm import projection_tile_rows
+
+        assert projection_tile_rows(10_000, 16) >= FIXTURE_N
     captured: list[dict[str, list[float]]] = []
     original = TMLE.fit
 
@@ -152,6 +170,8 @@ def _side(src: str, replicates: int, dump: str) -> None:
             continue
         records[f"fixture/{label}"] = {"fits": list(captured), "rows": []}
         print(f"fixture/{label}: {len(captured)} fit(s)", flush=True)
+    if one_tile:
+        configurations = ()
     for key in study._payloads(replicates, configurations=configurations):
         family, batch, replicate, *_ = key[0]
         captured.clear()
@@ -166,7 +186,7 @@ def _side(src: str, replicates: int, dump: str) -> None:
         pickle.dump(records, handle)
 
 
-def _compare(base: dict, head: dict) -> dict:
+def _compare(base: dict, head: dict, fixture_tolerance: bool = False) -> dict:
     worst = {"relative": 0.0, "absolute": 0.0, "where": None}
     by_label: dict[str, dict[str, float]] = {}
     misses: list[str] = []
@@ -181,7 +201,7 @@ def _compare(base: dict, head: dict) -> dict:
         if column in COLUMN_ATOL:
             if gap > COLUMN_ATOL[column]:
                 misses.append(f"{where}: base {a!r}, head {b!r}")
-        elif where.startswith("fixture/"):
+        elif fixture_tolerance and where.startswith("fixture/"):
             if gap > FIXTURE_ATOL + FIXTURE_RTOL * abs(a):
                 misses.append(f"{where}: base {a!r}, head {b!r}")
         elif gap > ATOL + RTOL * abs(a):
@@ -200,7 +220,7 @@ def _compare(base: dict, head: dict) -> dict:
         if relative > worst["relative"] and gap > ATOL:
             worst["relative"], worst["where"] = relative, where
 
-    if set(base) != set(head):
+    if not fixture_tolerance and set(base) != set(head):
         misses.append(f"keys differ: {sorted(set(base) ^ set(head))}")
     for key in sorted(set(base) & set(head)):
         b, h = base[key], head[key]
@@ -250,30 +270,50 @@ def main() -> None:
     parser.add_argument("--side")
     parser.add_argument("--dump")
     parser.add_argument("--keep", help="a directory to keep each side's records in")
+    parser.add_argument("--one-tile", action="store_true")
+    parser.add_argument(
+        "--reuse", action="store_true", help="keep a side whose records are already in --keep"
+    )
     arguments = parser.parse_args()
     if arguments.side:
-        _side(arguments.side, arguments.replicates, arguments.dump)
+        _side(arguments.side, arguments.replicates, arguments.dump, arguments.one_tile)
         return
     env = {**os.environ, "OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "MKL_NUM_THREADS": "1"}
     env.pop("PYTHONPATH", None)
     dumps = {}
     with tempfile.TemporaryDirectory() as temporary:
         scratch = arguments.keep or temporary
-        for label, src in (("base", arguments.base), ("head", arguments.head)):
+        sides = (
+            ("base", arguments.base, []),
+            ("head", arguments.head, []),
+            ("head-one-tile", arguments.head, ["--one-tile"]),
+        )
+        for label, src, extra in sides:
             dumps[label] = str(Path(scratch) / f"{label}.pkl")
+            if arguments.reuse and Path(dumps[label]).exists():
+                continue
             subprocess.run(
                 [sys.executable, "-I", __file__, "--side", src, "--dump", dumps[label],
-                 "--replicates", str(arguments.replicates)],
+                 "--replicates", str(arguments.replicates), *extra],
                 check=True,
                 env=env,
             )
-        with open(dumps["base"], "rb") as a, open(dumps["head"], "rb") as b:
-            report = _compare(pickle.load(a), pickle.load(b))
+        loaded = {}
+        for label, path in dumps.items():
+            with open(path, "rb") as handle:
+                loaded[label] = pickle.load(handle)
+        report = _compare(loaded["base"], loaded["head"])
+        fixtures = {k: v for k, v in loaded["base"].items() if k.startswith("fixture/")}
+        report["frozen_copy"] = _compare(fixtures, loaded["head-one-tile"], fixture_tolerance=True)
+        report["passed"] = report["passed"] and report["frozen_copy"]["passed"]
     report["base"], report["head"] = arguments.base, arguments.head
     report["replicates"] = arguments.replicates
     Path(arguments.out).write_text(json.dumps(report, indent=1) + "\n")
     print(json.dumps({k: report[k] for k in ("compared", "keys", "largest", "passed")}, indent=1))
     print(f"{len(report['misses'])} miss(es)")
+    frozen = report["frozen_copy"]
+    print(f"frozen copy: {frozen['compared']} compared, largest {frozen['largest']}, "
+          f"{len(frozen['misses'])} miss(es)")
 
 
 if __name__ == "__main__":
