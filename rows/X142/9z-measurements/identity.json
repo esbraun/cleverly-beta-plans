@@ -1,29 +1,36 @@
 {
  "tolerance": {
   "relative": 1e-10,
-  "absolute": 1e-13
+  "absolute": 1e-13,
+  "fixtures": {
+   "relative": 1e-12,
+   "absolute": 1e-14
+  },
+  "columns": {
+   "quadrature_shift": 1e-08
+  }
  },
- "compared": 3168,
- "keys": 24,
+ "compared": 3264,
+ "keys": 32,
  "largest": {
-  "relative": 0.9799537297476915,
-  "absolute": 6.966600281982661e-10,
-  "where": "interval_calibration/dose_identity_n8000/2/row0/quadrature_shift"
+  "relative": 7.297726589743238e-12,
+  "absolute": 1.5247678675223142e-09,
+  "where": "fixture/in sample, linear, identity/fit0/msm[(intercept)]/ic_norm"
  },
  "by_label": {
   "psi": {
-   "absolute": 6.211475778172826e-12,
-   "relative": 3.450905266068362e-12,
+   "absolute": 5.895950394574356e-12,
+   "relative": 3.3722537033842023e-12,
    "largest": 2.731584284069511
   },
   "variance": {
-   "absolute": 4.589644636565637e-15,
+   "absolute": 4.453902524570452e-15,
    "relative": 0.0,
    "largest": 0.09805323153418664
   },
   "ic_norm": {
-   "absolute": 4.5628212319570594e-10,
-   "relative": 3.592955344670139e-12,
+   "absolute": 1.5247678675223142e-09,
+   "relative": 7.297726589743238e-12,
    "largest": 1087.4264982739605
   },
   "replicate": {
@@ -52,12 +59,12 @@
    "largest": 2.65
   },
   "estimate": {
-   "absolute": 6.211475778172826e-12,
-   "relative": 3.450905266068362e-12,
+   "absolute": 5.895950394574356e-12,
+   "relative": 3.3722537033842023e-12,
    "largest": 2.731584284069511
   },
   "std_error": {
-   "absolute": 5.694056337546272e-14,
+   "absolute": 5.525441215681326e-14,
    "relative": 0.0,
    "largest": 0.31313452625698535
   },
@@ -72,8 +79,8 @@
    "largest": 1.0
   },
   "quadrature_shift": {
-   "absolute": 6.966600281982661e-10,
-   "relative": 0.9799537297476915,
+   "absolute": 6.966600281982632e-10,
+   "relative": 0.9799537297476932,
    "largest": 7.121301474202031e-10
   },
   "hazard_converged": {
@@ -87,105 +94,53 @@
    "largest": 0.015973829106212933
   }
  },
- "misses": [
-  "double_robustness/dose_wrong_identity/0/row0/quadrature_shift: base 2.8988591749446992e-11, head 3.126453107305927e-11",
-  "double_robustness/dose_wrong_identity/0/row1/quadrature_shift: base 2.8988591749446992e-11, head 3.126453107305927e-11",
-  "double_robustness/dose_wrong_identity/0/row2/quadrature_shift: base 2.8988591749446992e-11, head 3.126453107305927e-11",
-  "double_robustness/dose_wrong_identity/0/row3/quadrature_shift: base 2.8988591749446992e-11, head 3.126453107305927e-11",
-  "double_robustness/dose_wrong_identity/0/row4/quadrature_shift: base 2.8988591749446992e-11, head 3.126453107305927e-11",
-  "double_robustness/dose_wrong_identity/0/row5/quadrature_shift: base 2.8988591749446992e-11, head 3.126453107305927e-11",
-  "double_robustness/dose_wrong_identity/0/row6/quadrature_shift: base 2.8988591749446992e-11, head 3.126453107305927e-11",
-  "double_robustness/dose_wrong_identity/0/row7/quadrature_shift: base 2.8988591749446992e-11, head 3.126453107305927e-11",
-  "double_robustness/dose_wrong_identity/0/row8/quadrature_shift: base 2.8988591749446992e-11, head 3.126453107305927e-11",
-  "double_robustness/dose_wrong_identity/0/row9/quadrature_shift: base 2.8988591749446992e-11, head 3.126453107305927e-11",
-  "double_robustness/dose_wrong_identity/0/row10/quadrature_shift: base 2.8988591749446992e-11, head 3.126453107305927e-11",
-  "double_robustness/dose_wrong_identity/0/row11/quadrature_shift: base 2.8988591749446992e-11, head 3.126453107305927e-11",
-  "double_robustness/dose_wrong_identity/0/row12/quadrature_shift: base 2.8988591749446992e-11, head 3.126453107305927e-11",
-  "double_robustness/dose_wrong_identity/0/row13/quadrature_shift: base 2.8988591749446992e-11, head 3.126453107305927e-11",
-  "double_robustness/dose_wrong_identity/0/row14/quadrature_shift: base 2.8988591749446992e-11, head 3.126453107305927e-11",
-  "double_robustness/dose_wrong_identity/0/row15/quadrature_shift: base 2.8988591749446992e-11, head 3.126453107305927e-11",
-  "double_robustness/dose_wrong_identity/1/row0/quadrature_shift: base 1.6596027406768496e-11, head 4.140163439136629e-12",
-  "double_robustness/dose_wrong_identity/1/row1/quadrature_shift: base 1.6596027406768496e-11, head 4.140163439136629e-12",
-  "double_robustness/dose_wrong_identity/1/row2/quadrature_shift: base 1.6596027406768496e-11, head 4.140163439136629e-12",
-  "double_robustness/dose_wrong_identity/1/row3/quadrature_shift: base 1.6596027406768496e-11, head 4.140163439136629e-12",
-  "double_robustness/dose_wrong_identity/1/row4/quadrature_shift: base 1.6596027406768496e-11, head 4.140163439136629e-12",
-  "double_robustness/dose_wrong_identity/1/row5/quadrature_shift: base 1.6596027406768496e-11, head 4.140163439136629e-12",
-  "double_robustness/dose_wrong_identity/1/row6/quadrature_shift: base 1.6596027406768496e-11, head 4.140163439136629e-12",
-  "double_robustness/dose_wrong_identity/1/row7/quadrature_shift: base 1.6596027406768496e-11, head 4.140163439136629e-12",
-  "double_robustness/dose_wrong_identity/1/row8/quadrature_shift: base 1.6596027406768496e-11, head 4.140163439136629e-12",
-  "double_robustness/dose_wrong_identity/1/row9/quadrature_shift: base 1.6596027406768496e-11, head 4.140163439136629e-12",
-  "double_robustness/dose_wrong_identity/1/row10/quadrature_shift: base 1.6596027406768496e-11, head 4.140163439136629e-12",
-  "double_robustness/dose_wrong_identity/1/row11/quadrature_shift: base 1.6596027406768496e-11, head 4.140163439136629e-12",
-  "double_robustness/dose_wrong_identity/1/row12/quadrature_shift: base 1.6596027406768496e-11, head 4.140163439136629e-12",
-  "double_robustness/dose_wrong_identity/1/row13/quadrature_shift: base 1.6596027406768496e-11, head 4.140163439136629e-12",
-  "double_robustness/dose_wrong_identity/1/row14/quadrature_shift: base 1.6596027406768496e-11, head 4.140163439136629e-12",
-  "double_robustness/dose_wrong_identity/1/row15/quadrature_shift: base 1.6596027406768496e-11, head 4.140163439136629e-12",
-  "double_robustness/dose_wrong_identity/2/row0/quadrature_shift: base 3.1886005296252623e-11, head 2.5002873996330535e-11",
-  "double_robustness/dose_wrong_identity/2/row1/quadrature_shift: base 3.1886005296252623e-11, head 2.5002873996330535e-11",
-  "double_robustness/dose_wrong_identity/2/row2/quadrature_shift: base 3.1886005296252623e-11, head 2.5002873996330535e-11",
-  "double_robustness/dose_wrong_identity/2/row3/quadrature_shift: base 3.1886005296252623e-11, head 2.5002873996330535e-11",
-  "double_robustness/dose_wrong_identity/2/row4/quadrature_shift: base 3.1886005296252623e-11, head 2.5002873996330535e-11",
-  "double_robustness/dose_wrong_identity/2/row5/quadrature_shift: base 3.1886005296252623e-11, head 2.5002873996330535e-11",
-  "double_robustness/dose_wrong_identity/2/row6/quadrature_shift: base 3.1886005296252623e-11, head 2.5002873996330535e-11",
-  "double_robustness/dose_wrong_identity/2/row7/quadrature_shift: base 3.1886005296252623e-11, head 2.5002873996330535e-11",
-  "double_robustness/dose_wrong_identity/2/row8/quadrature_shift: base 3.1886005296252623e-11, head 2.5002873996330535e-11",
-  "double_robustness/dose_wrong_identity/2/row9/quadrature_shift: base 3.1886005296252623e-11, head 2.5002873996330535e-11",
-  "double_robustness/dose_wrong_identity/2/row10/quadrature_shift: base 3.1886005296252623e-11, head 2.5002873996330535e-11",
-  "double_robustness/dose_wrong_identity/2/row11/quadrature_shift: base 3.1886005296252623e-11, head 2.5002873996330535e-11",
-  "double_robustness/dose_wrong_identity/2/row12/quadrature_shift: base 3.1886005296252623e-11, head 2.5002873996330535e-11",
-  "double_robustness/dose_wrong_identity/2/row13/quadrature_shift: base 3.1886005296252623e-11, head 2.5002873996330535e-11",
-  "double_robustness/dose_wrong_identity/2/row14/quadrature_shift: base 3.1886005296252623e-11, head 2.5002873996330535e-11",
-  "double_robustness/dose_wrong_identity/2/row15/quadrature_shift: base 3.1886005296252623e-11, head 2.5002873996330535e-11",
-  "interval_calibration/dose_identity_n2000/0/row0/quadrature_shift: base 5.7189225644969264e-11, head 2.4906528516673793e-11",
-  "interval_calibration/dose_identity_n2000/0/row1/quadrature_shift: base 5.7189225644969264e-11, head 2.4906528516673793e-11",
-  "interval_calibration/dose_identity_n2000/0/row2/quadrature_shift: base 5.7189225644969264e-11, head 2.4906528516673793e-11",
-  "interval_calibration/dose_identity_n2000/0/row3/quadrature_shift: base 5.7189225644969264e-11, head 2.4906528516673793e-11",
-  "interval_calibration/dose_identity_n2000/0/row4/quadrature_shift: base 5.7189225644969264e-11, head 2.4906528516673793e-11",
-  "interval_calibration/dose_identity_n2000/0/row5/quadrature_shift: base 5.7189225644969264e-11, head 2.4906528516673793e-11",
-  "interval_calibration/dose_identity_n2000/0/row6/quadrature_shift: base 5.7189225644969264e-11, head 2.4906528516673793e-11",
-  "interval_calibration/dose_identity_n2000/0/row7/quadrature_shift: base 5.7189225644969264e-11, head 2.4906528516673793e-11",
-  "interval_calibration/dose_identity_n2000/1/row0/quadrature_shift: base 2.2824488548105184e-11, head 8.83140836325412e-12",
-  "interval_calibration/dose_identity_n2000/1/row1/quadrature_shift: base 2.2824488548105184e-11, head 8.83140836325412e-12",
-  "interval_calibration/dose_identity_n2000/1/row2/quadrature_shift: base 2.2824488548105184e-11, head 8.83140836325412e-12",
-  "interval_calibration/dose_identity_n2000/1/row3/quadrature_shift: base 2.2824488548105184e-11, head 8.83140836325412e-12",
-  "interval_calibration/dose_identity_n2000/1/row4/quadrature_shift: base 2.2824488548105184e-11, head 8.83140836325412e-12",
-  "interval_calibration/dose_identity_n2000/1/row5/quadrature_shift: base 2.2824488548105184e-11, head 8.83140836325412e-12",
-  "interval_calibration/dose_identity_n2000/1/row6/quadrature_shift: base 2.2824488548105184e-11, head 8.83140836325412e-12",
-  "interval_calibration/dose_identity_n2000/1/row7/quadrature_shift: base 2.2824488548105184e-11, head 8.83140836325412e-12",
-  "interval_calibration/dose_identity_n2000/2/row0/quadrature_shift: base 1.6813981710399627e-11, head 1.529097907651877e-11",
-  "interval_calibration/dose_identity_n2000/2/row1/quadrature_shift: base 1.6813981710399627e-11, head 1.529097907651877e-11",
-  "interval_calibration/dose_identity_n2000/2/row2/quadrature_shift: base 1.6813981710399627e-11, head 1.529097907651877e-11",
-  "interval_calibration/dose_identity_n2000/2/row3/quadrature_shift: base 1.6813981710399627e-11, head 1.529097907651877e-11",
-  "interval_calibration/dose_identity_n2000/2/row4/quadrature_shift: base 1.6813981710399627e-11, head 1.529097907651877e-11",
-  "interval_calibration/dose_identity_n2000/2/row5/quadrature_shift: base 1.6813981710399627e-11, head 1.529097907651877e-11",
-  "interval_calibration/dose_identity_n2000/2/row6/quadrature_shift: base 1.6813981710399627e-11, head 1.529097907651877e-11",
-  "interval_calibration/dose_identity_n2000/2/row7/quadrature_shift: base 1.6813981710399627e-11, head 1.529097907651877e-11",
-  "interval_calibration/dose_identity_n8000/0/row0/quadrature_shift: base 3.124199196818893e-10, head 3.4979324540736945e-11",
-  "interval_calibration/dose_identity_n8000/0/row1/quadrature_shift: base 3.124199196818893e-10, head 3.4979324540736945e-11",
-  "interval_calibration/dose_identity_n8000/0/row2/quadrature_shift: base 3.124199196818893e-10, head 3.4979324540736945e-11",
-  "interval_calibration/dose_identity_n8000/0/row3/quadrature_shift: base 3.124199196818893e-10, head 3.4979324540736945e-11",
-  "interval_calibration/dose_identity_n8000/0/row4/quadrature_shift: base 3.124199196818893e-10, head 3.4979324540736945e-11",
-  "interval_calibration/dose_identity_n8000/0/row5/quadrature_shift: base 3.124199196818893e-10, head 3.4979324540736945e-11",
-  "interval_calibration/dose_identity_n8000/0/row6/quadrature_shift: base 3.124199196818893e-10, head 3.4979324540736945e-11",
-  "interval_calibration/dose_identity_n8000/0/row7/quadrature_shift: base 3.124199196818893e-10, head 3.4979324540736945e-11",
-  "interval_calibration/dose_identity_n8000/1/row0/quadrature_shift: base 7.121301474202031e-10, head 1.5470119221937072e-11",
-  "interval_calibration/dose_identity_n8000/1/row1/quadrature_shift: base 7.121301474202031e-10, head 1.5470119221937072e-11",
-  "interval_calibration/dose_identity_n8000/1/row2/quadrature_shift: base 7.121301474202031e-10, head 1.5470119221937072e-11",
-  "interval_calibration/dose_identity_n8000/1/row3/quadrature_shift: base 7.121301474202031e-10, head 1.5470119221937072e-11",
-  "interval_calibration/dose_identity_n8000/1/row4/quadrature_shift: base 7.121301474202031e-10, head 1.5470119221937072e-11",
-  "interval_calibration/dose_identity_n8000/1/row5/quadrature_shift: base 7.121301474202031e-10, head 1.5470119221937072e-11",
-  "interval_calibration/dose_identity_n8000/1/row6/quadrature_shift: base 7.121301474202031e-10, head 1.5470119221937072e-11",
-  "interval_calibration/dose_identity_n8000/1/row7/quadrature_shift: base 7.121301474202031e-10, head 1.5470119221937072e-11",
-  "interval_calibration/dose_identity_n8000/2/row0/quadrature_shift: base 5.672855272984941e-10, head 1.1371958990449022e-11",
-  "interval_calibration/dose_identity_n8000/2/row1/quadrature_shift: base 5.672855272984941e-10, head 1.1371958990449022e-11",
-  "interval_calibration/dose_identity_n8000/2/row2/quadrature_shift: base 5.672855272984941e-10, head 1.1371958990449022e-11",
-  "interval_calibration/dose_identity_n8000/2/row3/quadrature_shift: base 5.672855272984941e-10, head 1.1371958990449022e-11",
-  "interval_calibration/dose_identity_n8000/2/row4/quadrature_shift: base 5.672855272984941e-10, head 1.1371958990449022e-11",
-  "interval_calibration/dose_identity_n8000/2/row5/quadrature_shift: base 5.672855272984941e-10, head 1.1371958990449022e-11",
-  "interval_calibration/dose_identity_n8000/2/row6/quadrature_shift: base 5.672855272984941e-10, head 1.1371958990449022e-11",
-  "interval_calibration/dose_identity_n8000/2/row7/quadrature_shift: base 5.672855272984941e-10, head 1.1371958990449022e-11"
- ],
- "passed": false,
+ "base_raised": {
+  "fixture/weight function": "ValueError: output array is read-only"
+ },
+ "misses": [],
+ "passed": true,
+ "frozen_copy": {
+  "tolerance": {
+   "relative": 1e-10,
+   "absolute": 1e-13,
+   "fixtures": {
+    "relative": 1e-12,
+    "absolute": 1e-14
+   },
+   "columns": {
+    "quadrature_shift": 1e-08
+   }
+  },
+  "compared": 96,
+  "keys": 8,
+  "largest": {
+   "relative": 0.0,
+   "absolute": 0.0,
+   "where": null
+  },
+  "by_label": {
+   "psi": {
+    "absolute": 0.0,
+    "relative": 0.0,
+    "largest": 0.42609752674681256
+   },
+   "variance": {
+    "absolute": 0.0,
+    "relative": 0.0,
+    "largest": 0.0024259782859530257
+   },
+   "ic_norm": {
+    "absolute": 0.0,
+    "relative": 0.0,
+    "largest": 777.8264732580071
+   }
+  },
+  "base_raised": {
+   "fixture/weight function": "ValueError: output array is read-only"
+  },
+  "misses": [],
+  "passed": true
+ },
  "base": "/tmp/wt-x142zc/src",
  "head": "/tmp/wt-x142z/src",
  "replicates": 3

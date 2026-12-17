@@ -1,6 +1,6 @@
 # X142 9z plan: the dose-response curve and the continuous-dose MSM at 100k rows (X158-F9)
 
-Rev 4.1, 2026-12-16. Fix-table entry 9z, finding
+Rev 4.3, 2026-12-17. Fix-table entry 9z, finding
 [X158-F9](../../external-review/library-audit-2026-12-06/findings/X158-F9.md), evidence
 `audit-evidence-X158.md`, re-baseline `9z-pilot/README.md` (cleverly-tmle main 7deec9b9, after
 part 2's table fill and part 3's guard). Rev 4 answers the reviews of revs 1 to 3: the MSM's targeting
@@ -282,6 +282,33 @@ estimand, rule, seed or threshold changes.
   coefficient, standard error and influence-curve norm:
   `python rows/X142/9z-measurements/msm_tile_identity.py --base <base worktree>/src --head <head worktree>/src --out rows/X142/9z-measurements/identity.json`.
   The PR body records the largest difference. A miss stops the PR and returns to review.
+- Implementation-review rulings (revs 4.2 and 4.3, 2026-12-17):
+  - The first identity run missed only on the identity-link `quadrature_shift` record (the
+    largest coarse-against-doubled-rule coefficient change over its standard error): its base
+    values are themselves rounding noise (1e-11 to 7e-10), so a relative tolerance means nothing
+    there. That column is read at an absolute 1e-8 standard errors, seven orders below the
+    study's own 0.05 reading; every other column keeps relative 1e-10, absolute 1e-13.
+  - The "frozen copy" fixture comparison runs in the same script, base worktree against head:
+    the unit fixtures above at n = 20,000 (plus the bounded-step solver; the three-stratum fixture at
+    10,000, since main's guard predicts 13.8 GiB for it at 20,000, above the cloud machine;
+    main raises on the weight-function fixture (its observed weights were masked in place on a
+    read-only array, a defect Part B fixes), so that one fixture is recorded as a base raise and
+    checked only by the many-tiles test; any other raise on either side is a miss), compared at relative
+    1e-12 with an absolute floor of 1e-14 on every coefficient, variance and influence-curve
+    norm. The frozen copy is the head run as one tile, so its reductions keep the eager order;
+    the head at its default 64 MiB tile meets the fixtures at the study tolerance instead. (Rev
+    4.3, an implementation-review ruling after the first fixture run: 12 values missed 1e-12, the
+    intercept's estimate and influence norm on 6 fixtures, by up to 7e-12 relative and 9e-14
+    absolute beside a 0.42 slope, from sums reordered by the tiles; with the head at one tile
+    (asserted to hold every row) all 96 fixture values matched main bit for bit.) The unit test `tests/unit/test_msm_node_tiles.py` compares many tiles with one tile
+    within the head (influence curves at 1e-12 of their scale, since their entries can cancel
+    to zero).
+  - Arm-coded MSMs keep their `(n, K, p)` layout (B2 covers the continuous dose only).
+  - The count is `8 n K (2 + p_row + 3 w_row)`, plus 9 bytes per value of the largest stratum's
+    and the largest fold's (fold-wise targeting) by-row arrays (a subset and its finiteness
+    mask), plus one tile. `MSM_FACTOR` (1.7) leaves the point guard: the term exceeds the
+    held arrays' traced growth by at most 7% (a weight function's fine weights) and adds one
+    64 MiB tile.
 - Tests that pin bytes of a continuous MSM fit move to the same fixture tolerance, each named in
   the PR body (shared-test edits); the implementation review checks that none loosens anything
   else.
