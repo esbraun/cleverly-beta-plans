@@ -15,7 +15,11 @@
   checks the fixed point against the tolerance only (measured 0.93 of the slack); call the
   near-duplicate stall "observed". Pinned-test edits to note in the PR body: the additive
   basis range (now 120-140 MiB) and the selection-peak assertion (`prediction >= lasso`).
-- Open decision: stage C (Eric's card on the 10,000+ bars, 2026-12-16).
+- Decision: Eric chose "Speed up all stages, document times" (2026-12-17 17:33Z). Stage C
+  plan `f2/plan-stage-c.md` rev 4 passed plan review (three rounds): adaptive TMLE reads
+  `Runtime.n_jobs`; nuisance fits, outer selections, and (pooled form) inner fold paths run
+  in processes, sized by the memory budget; the docs state measured times. Code on
+  cleverly-tmle `claude/x141-f2c` (from stage B).
 - Running jobs: eight C1 runners (selective 1-6/6, trial 1-2/2), checkpoint branches
   `claude/x141-f2bc1-<study>-s<i>`, once the coordinator starts them.
 - Next step: read the runners' results (brief's last section), then open the stage B PR.
@@ -83,3 +87,4 @@ One dated entry per step, newest last.
   100k x 20 measured; 100k profile meets stage B's gate.
 - 2026-12-17: F2 PR #1196 merged after CI found four tests whose witnesses depended on rounding (fixed with forced or replayed witnesses, two Opus reviews) and one long docs paragraph.
 - 2026-12-17: stage B code reviewed four times; C2 100k x 20 1,143 s; C1 pre-flight passed; stage B C1 brief written.
+- 2026-12-17: Eric chose to speed up all stages and document times; stage C plan rev 4 passed three plan reviews.
