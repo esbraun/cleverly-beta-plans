@@ -18,16 +18,16 @@ Two runners, one machine each, because each cell must have the machine to itself
 ## What runs
 
 X145 harness cells (`external-review/library-audit-2026-12-06/harness/HOWTO.md`), route
-`rows/X179/probes/scale/learners_route.py`: a point TMLE ATE fit on the harness's binary point law
+`external-review/library-audit-2026-12-06/evidence/X179/probes/scale/learners_route.py`: a point TMLE ATE fit on the harness's binary point law
 (100,000 rows, 100 covariates) runs once in the build stage; each timed fit stage is one
 `result.diagnostics.learners()` call; the plan stage is `learners(plan_only=True)`.
 
 | cell | spec | what it measures | expected |
 | --- | --- | --- | --- |
-| `R1-default` | `rows/X179/scale/specs/R1-default.json` | the default checks with the default swap set (default library and GLM) on a CatBoost fit: the usability class of the default call (finding X179-F1) | likely `timed_out` at the 5 h budget; a timeout is a result, not a failure |
-| `R1-history` | `rows/X179/scale/specs/R1-history.json` | the history check alone on a CatBoost fit: time and peak memory (finding X179-F4) | minutes |
-| `R0-glm` | `rows/X179/scale/specs/R0-glm.json` | the default checks with `alternatives={"glm": GLM()}`, logistic learners (L0) | under 1 h |
-| `R1-glm` | `rows/X179/scale/specs/R1-glm.json` | the same on a CatBoost fit | 1 to 5 h |
+| `R1-default` | `external-review/library-audit-2026-12-06/evidence/X179/scale/specs/R1-default.json` | the default checks with the default swap set (default library and GLM) on a CatBoost fit: the usability class of the default call (finding X179-F1) | likely `timed_out` at the 5 h budget; a timeout is a result, not a failure |
+| `R1-history` | `external-review/library-audit-2026-12-06/evidence/X179/scale/specs/R1-history.json` | the history check alone on a CatBoost fit: time and peak memory (finding X179-F4) | minutes |
+| `R0-glm` | `external-review/library-audit-2026-12-06/evidence/X179/scale/specs/R0-glm.json` | the default checks with `alternatives={"glm": GLM()}`, logistic learners (L0) | under 1 h |
+| `R1-glm` | `external-review/library-audit-2026-12-06/evidence/X179/scale/specs/R1-glm.json` | the same on a CatBoost fit | 1 to 5 h |
 
 A cell whose cold call passes 1800 s gets no warm repeats. Wall budget is in each spec (5 h for
 the R1 cells and 3 h for R0).
@@ -50,7 +50,7 @@ Runner A:
 ```bash
 cd /home/user/cleverly-beta-plans/external-review/library-audit-2026-12-06
 for c in R1-default; do
-  $PY -m harness cell ../../rows/X179/scale/specs/$c.json --out $SCRATCH/$c
+  $PY -m harness cell ../../external-review/library-audit-2026-12-06/evidence/X179/scale/specs/$c.json --out $SCRATCH/$c
 done > $SCRATCH.log 2>&1
 ```
 
@@ -70,10 +70,10 @@ the report; do not rerun.
 Every hour, and after each cell finishes, copy the records and push:
 
 ```bash
-mkdir -p ../../rows/X179/scale/<a or b>
-for d in $SCRATCH/*/; do c=$(basename $d); mkdir -p ../../rows/X179/scale/<a or b>/$c; cp $d/record.json $d/markers.jsonl ../../rows/X179/scale/<a or b>/$c/ 2>/dev/null; done
-$PY -m harness table $SCRATCH > ../../rows/X179/scale/<a or b>/table.md
-git add ../../rows/X179/scale && git commit -m "X179 scale <a or b>: checkpoint" && git push -u origin claude/x179-scale2-<a or b>
+mkdir -p ../../external-review/library-audit-2026-12-06/evidence/X179/scale/<a or b>
+for d in $SCRATCH/*/; do c=$(basename $d); mkdir -p ../../external-review/library-audit-2026-12-06/evidence/X179/scale/<a or b>/$c; cp $d/record.json $d/markers.jsonl ../../external-review/library-audit-2026-12-06/evidence/X179/scale/<a or b>/$c/ 2>/dev/null; done
+$PY -m harness table $SCRATCH > ../../external-review/library-audit-2026-12-06/evidence/X179/scale/<a or b>/table.md
+git add ../../external-review/library-audit-2026-12-06/evidence/X179/scale && git commit -m "X179 scale <a or b>: checkpoint" && git push -u origin claude/x179-scale2-<a or b>
 ```
 
 ## Report

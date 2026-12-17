@@ -7,7 +7,7 @@ cleverly-tmle PR #1184. Same 4-core, 15 GB cloud machine, same seeds, one cell a
   `measure.sh` with `p05_memory.py` (X179's probe, JSON output) and `coverage_probe.py`. Its
   H-S-100k candidate row overlapped a test run on the same machine and is void;
   `cells-H-S-100k-rerun.jsonl` is the A B B A rerun on an idle machine.
-- `H-L-{A,B}-record.json`: X145 harness cell `rows/X179/scale/specs/R0-ltmle-history.json` from
+- `H-L-{A,B}-record.json`: X145 harness cell `external-review/library-audit-2026-12-06/evidence/X179/scale/specs/R0-ltmle-history.json` from
   `measure_hl.sh`. `H-L-B2-record.json`: the candidate after the plan-stage column checks.
 - `band.py` / `band.log`: plan section 7: no committed local-p-value design has a singular value
   between pinv's cut and the rank cut. `replay.py` / `replay.log`: 9 supplement keys replayed on the

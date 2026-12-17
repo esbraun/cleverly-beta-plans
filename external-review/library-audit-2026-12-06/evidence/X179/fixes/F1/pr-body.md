@@ -3,7 +3,7 @@ _Requested by **Eric** · [project thread](https://claude.ai/code/project/chan_0
 
 ## What this changes
 
-Fixes audit finding X179-F1 (major, time). `result.diagnostics.learners()` with its defaults refits the default learner library three times in the swaps, about 365 to 650 times the user's fit, but its plan counted only "9 refits". Plan: cleverly-beta-plans `rows/X179/fixes/F1/plan.md` rev 3, after two plan reviews. Read `src/cleverly/validation/_learner_cost.py` first.
+Fixes audit finding X179-F1 (major, time). `result.diagnostics.learners()` with its defaults refits the default learner library three times in the swaps, about 365 to 650 times the user's fit, but its plan counted only "9 refits". Plan: cleverly-beta-plans `external-review/library-audit-2026-12-06/evidence/X179/fixes/F1/plan.md` rev 3, after two plan reviews. Read `src/cleverly/validation/_learner_cost.py` first.
 
 - **Every refitting check is priced before the first check runs** (`_learner_cost.price_checks`), from the refit preview of the estimator that check refits:
   - the overfit gap's other-mode estimator, once;

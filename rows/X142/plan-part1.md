@@ -125,10 +125,10 @@ cores), dependency versions.
 
 | cell | entry | n | p | measure |
 | --- | --- | --- | --- | --- |
-| H-S | point binary ATE, logistic nuisances, `learners(checks=("history",))` (`rows/X179/probes/p05_memory.py`) | 10k (control), 100k, 300k | 100 | peak RSS above the fit, wall |
+| H-S | point binary ATE, logistic nuisances, `learners(checks=("history",))` (`external-review/library-audit-2026-12-06/evidence/X179/probes/p05_memory.py`) | 10k (control), 100k, 300k | 100 | peak RSS above the fit, wall |
 | H-P | same, `plan_only=True` | 100k | 100 | peak, wall |
 | H-W | same | 100k | 300 | peak, wall |
-| H-L | LTMLE history, harness spec `rows/X179/scale/specs/R0-ltmle-history.json` | 100k | 100 | stage walls, peak |
+| H-L | LTMLE history, harness spec `external-review/library-audit-2026-12-06/evidence/X179/scale/specs/R0-ltmle-history.json` | 100k | 100 | stage walls, peak |
 | C-D | density coverage check, continuous-treatment point fit, `density_bins=17` | 100k | 100 | peak, wall of the check |
 
 Procedure: a noise pilot first (H-S at 10k, five paired repetitions, to size the wall noise),
