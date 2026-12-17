@@ -2,18 +2,16 @@
 
 ## Current state
 
-- State (2026-12-16): F2 stage A and the X141-F1 fix are implemented on cleverly-tmle
-  `claude/project-thread-dy0om6` at `5fe99ecb`, frozen as `claude/x141-c1-run-7`
-  (implementation reviews 1-2: approve; 1,000 x 20 default fit 366 s to about 55 s, results
-  bit-identical). C1 pre-flight passed (`f2/c1/`). Full C1: eight runners per
-  `f2/brief-c1-f2.md` (selective 6 shards, trial 2), checkpoint branches
-  `claude/x141-f2c1-<study>-s<i>`.
-- Stage B is gated on the 100,000 x 20 C2 cell; stage C waits for Eric's choice on the
-  10,000+ bars (decision card in the thread).
-- Open PRs: this plans PR.
-- Running jobs: the C1 runners once started.
-- Next step: summarize and compare the shards (attribution baseline `f152f0ce`), C2 cells,
-  then the F2 code PR.
+- State (2026-12-17): F2 stage A and X141-F1 passed C1 (`f2/c1/`, study moved: none). The F2
+  code PR (stage A) is next. C2 after stage A (`f2/c2-stage-a.md`): 1,000 x 20 passes its bar
+  (about 55 s against 120 s); 10,000 x 20 653 s and 100,000 x 20 2,133 s still miss. At 100,000
+  the moment passes take 47% of the time, so stage B's gate is met; the dictionary screen is
+  the next largest share. Stage B and the screen follow in their own PR with their own C1.
+  Stage C waits for Eric's choice on the 10,000+ bars (decision card, 2026-12-16).
+- Branches: cleverly-tmle `claude/project-thread-dy0om6` at `5fe99ecb`.
+- Open PRs: this plans PR; the F2 code PR next.
+- Running jobs: none.
+- Next step: open, CI and merge the F2 PR; then stage B and the screen.
 
 ## Log
 
@@ -73,3 +71,6 @@ One dated entry per step, newest last.
 - 2026-12-16: stage A and X141-F1 implemented (`8ab50aa3`, `5fe99ecb`); implementation review 1
   (1 blocker: tier listing; 1 major: homotopy acceptance gates untested) remediated, review 2
   approve. C1 pre-flight (1-in-50 of both studies, run in the thread) complete and matching.
+- 2026-12-17: F2 C1 in eight cloud shards: both studies complete and matching; selective rows
+  identical to part 1's (the 86 drift keys of main again); 0 bails or fallbacks. C2 10k and
+  100k x 20 measured; 100k profile meets stage B's gate.
