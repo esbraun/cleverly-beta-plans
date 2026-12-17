@@ -2,22 +2,23 @@
 
 ## Current state
 
-- State (2026-12-17): the F2 code PR (stage A, the exact homotopy, and X141-F1) merged as
-  cleverly-tmle #1196 (merge 83608012). C1 passed (`f2/c1/`, study moved: none). C2 after
-  stage A (`f2/c2-stage-a.md`): 1,000 x 20 passes its bar (about 55 s against 120 s), so X154-F2
-  is fixed; 10,000 x 20 653 s and 100,000 x 20 2,133 s still miss X141's own bars. At 100,000
-  the moment passes take 47% of the time, so stage B's gate is met; the dictionary screen is
-  the next largest share. Stage B and the screen follow in their own PR with their own C1.
-  Stage C waits for Eric's choice on the 10,000+ bars (decision card, 2026-12-16).
+- State (2026-12-17): stage A and X141-F1 merged as cleverly-tmle #1196. Stage B (per-fold
+  streamed moments, each fold centred on its own span and shifted exactly to a union's span;
+  the tpqrt dictionary screen; the vectorized transform) is done on cleverly-tmle
+  `claude/project-thread-dy0om6` at bb54610e, after four Opus medium reviews (last: no
+  blocker or major left after its fixes). C2 at 100,000 x 20: 1,143 s (stage A 2,133 s, bar
+  900 s); 10,000 x 20 is unchanged at about 650 s (its time is in the path loop, which is
+  stage C's). C1 pre-flight passed (`f2/c1b/`); the C1 brief is `f2/brief-c1-f2b.md`, run
+  branch `claude/x141-c1-run-8` (frozen at bb54610e).
 - Carry into the stage B PR (review minors on #1196's test fixes): the near-duplicate test
   docstring says the point "is counted as inexact" without asserting it; the X141-F1 replay
   checks the fixed point against the tolerance only (measured 0.93 of the slack); call the
-  near-duplicate stall "observed".
-- Branches: cleverly-tmle `claude/project-thread-dy0om6` (merged; restart from main for stage B).
-- Open PRs: this plans PR.
-- Running jobs: none.
-- Next step: stage B (one-pass per-fold moments) and the dictionary-screen speed-up, plan
-  section for stage B, then C1 and C2.
+  near-duplicate stall "observed". Pinned-test edits to note in the PR body: the additive
+  basis range (now 120-140 MiB) and the selection-peak assertion (`prediction >= lasso`).
+- Open decision: stage C (Eric's card on the 10,000+ bars, 2026-12-16).
+- Running jobs: eight C1 runners (selective 1-6/6, trial 1-2/2), checkpoint branches
+  `claude/x141-f2bc1-<study>-s<i>`, once the coordinator starts them.
+- Next step: read the runners' results (brief's last section), then open the stage B PR.
 
 ## Log
 
@@ -81,3 +82,4 @@ One dated entry per step, newest last.
   identical to part 1's (the 86 drift keys of main again); 0 bails or fallbacks. C2 10k and
   100k x 20 measured; 100k profile meets stage B's gate.
 - 2026-12-17: F2 PR #1196 merged after CI found four tests whose witnesses depended on rounding (fixed with forced or replayed witnesses, two Opus reviews) and one long docs paragraph.
+- 2026-12-17: stage B code reviewed four times; C2 100k x 20 1,143 s; C1 pre-flight passed; stage B C1 brief written.
