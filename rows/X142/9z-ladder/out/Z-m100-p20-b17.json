@@ -1,0 +1,296 @@
+{
+ "cell_id": "Z-m100-p20-b17",
+ "group": null,
+ "spec_hash": "c666a4e0b1b72f5c",
+ "status": "completed",
+ "last_stage": "measure",
+ "elapsed": 47.99995732307434,
+ "exit_code": 0,
+ "memory_measure": "rss",
+ "peak_rss": 2276327424,
+ "shm_peak_growth": 0,
+ "baseline_memory": 354205696,
+ "baseline_stage": "plan",
+ "design_bytes": 57600000,
+ "frame_bytes": 12702826,
+ "stages": {
+  "import": 1.5419597625732422,
+  "data": 0.8466606140136719,
+  "build": 0.15825176239013672,
+  "plan": 0.4575974941253662,
+  "report": 0.007668495178222656,
+  "measure": 0.0001857280731201172
+ },
+ "stage_peaks": {
+  "import": 225746944,
+  "data": 360116224,
+  "build": 289263616,
+  "plan": 354205696,
+  "fit0": 2276327424,
+  "report": null,
+  "measure": null
+ },
+ "fits": [
+  {
+   "stage": "fit0",
+   "cold": true,
+   "wall": 44.38731408119202,
+   "cpu_self": 44.048140436999994,
+   "learner_seconds_sum": 9.448786610000298,
+   "learner_seconds_union": 9.44879150390625,
+   "calls": 750,
+   "fit_calls": 20,
+   "fit_rows": 19792035,
+   "fit_seconds": 7.5929465019994495,
+   "predict_calls": 0,
+   "predict_rows": 0,
+   "predict_seconds": 0,
+   "predict_proba_calls": 730,
+   "predict_proba_rows": 42400000,
+   "predict_proba_seconds": 1.855840108000848,
+   "overhead": 34.93852257728577,
+   "peak_rss": 2276327424,
+   "peak_above_data": 1922121728,
+   "peak_above_data_in_designs": 33.37016888888889
+  }
+ ],
+ "unfinished_fits": [],
+ "warm": {
+  "wall": null,
+  "learner": null,
+  "overhead": null,
+  "peak_above_data": null
+ },
+ "cold": {
+  "stage": "fit0",
+  "cold": true,
+  "wall": 44.38731408119202,
+  "cpu_self": 44.048140436999994,
+  "learner_seconds_sum": 9.448786610000298,
+  "learner_seconds_union": 9.44879150390625,
+  "calls": 750,
+  "fit_calls": 20,
+  "fit_rows": 19792035,
+  "fit_seconds": 7.5929465019994495,
+  "predict_calls": 0,
+  "predict_rows": 0,
+  "predict_seconds": 0,
+  "predict_proba_calls": 730,
+  "predict_proba_rows": 42400000,
+  "predict_proba_seconds": 1.855840108000848,
+  "overhead": 34.93852257728577,
+  "peak_rss": 2276327424,
+  "peak_above_data": 1922121728,
+  "peak_above_data_in_designs": 33.37016888888889
+ },
+ "planned": {
+  "total_fits": 20,
+  "total_candidate_fits": 20,
+  "exact": true,
+  "min_fits": 20,
+  "folds": "realized",
+  "text": "PlannedFits(fits=20, candidate fits=20, exact)"
+ },
+ "plan_exception": null,
+ "warm_skipped": null,
+ "counted_fits": 20,
+ "exception": null,
+ "estimates": [
+  {
+   "estimand": "msm[(intercept)]",
+   "psi": 0.5165732417,
+   "support": "experimental",
+   "support_reason": "No registered study covers this configuration. Nearest row: T02.binary (canonical-cvtmle), differing on family, treatment.",
+   "support_evidence": "",
+   "std_err": 0.0046883029,
+   "ci_lower": 0.507384337,
+   "ci_upper": 0.5257621465,
+   "p_value": 0.0,
+   "scale": "level",
+   "interval_scale": "identity",
+   "simultaneous_lower": 0.5060473626,
+   "simultaneous_upper": 0.5270991208
+  },
+  {
+   "estimand": "msm[a]",
+   "psi": 0.1022099963,
+   "support": "experimental",
+   "support_reason": "No registered study covers this configuration. Nearest row: T02.binary (canonical-cvtmle), differing on family, treatment.",
+   "support_evidence": "",
+   "std_err": 0.0053791861,
+   "ci_lower": 0.0916669853,
+   "ci_upper": 0.1127530073,
+   "p_value": 1.672776902e-80,
+   "scale": "level",
+   "interval_scale": "identity",
+   "simultaneous_lower": 0.0901329901,
+   "simultaneous_upper": 0.1142870024
+  }
+ ],
+ "report_start_rss": 1143832576,
+ "measured": {
+  "baseline": 345387008,
+  "density_peak": 1934217216,
+  "density_returns": 1,
+  "after_density": 103653376,
+  "post_density_peak": 829054976,
+  "whole_fit_peak": 1934217216,
+  "n_nodes": 384
+ },
+ "truth": {
+  "law": {
+   "family": "point",
+   "n": 100000,
+   "p": 20,
+   "treatment": "continuous",
+   "outcome": "binary",
+   "overlap": "moderate",
+   "big_category": false,
+   "clusters": null,
+   "missing_outcome": false,
+   "seed": 0,
+   "categorical": "category",
+   "n_truth": 1000000
+  },
+  "values": {
+   "ey": 0.5385612611162975,
+   "shift0.5": 0.5803446802776396,
+   "shift1.0": 0.6193450846307358
+  },
+  "mc_se": {
+   "ey": 0.00020135783005093062,
+   "shift0.5": 0.00020349627864619106,
+   "shift1.0": 0.00020341717624038704
+  },
+  "sample_values": {
+   "ey": 0.5379253567132746,
+   "shift0.5": 0.5796772647019534,
+   "shift1.0": 0.6186608426965906
+  },
+  "design": {
+   "outcome": "Y",
+   "treatment": "A",
+   "adjustment": [
+    "x001",
+    "x002",
+    "x003",
+    "x004",
+    "x005",
+    "x006",
+    "x007",
+    "x008",
+    "x009",
+    "x010",
+    "x011",
+    "x012",
+    "x013",
+    "x014",
+    "b001",
+    "b002",
+    "b003",
+    "b004",
+    "c001",
+    "c002"
+   ],
+   "treatment_kind": "continuous"
+  },
+  "key": "x001",
+  "notes": []
+ },
+ "load": {
+  "loadavg_samples": [
+   1.240234375,
+   1.220703125,
+   1.20263671875,
+   1.18603515625,
+   1.1708984375,
+   1.15673828125,
+   1.14404296875,
+   1.13232421875,
+   1.12158203125,
+   1.11181640625
+  ],
+  "loadavg_max": 1.240234375,
+  "other_processes_cpu_cores": 0.020000017782057528,
+  "loaded": false
+ },
+ "worker_env": {
+  "thread_env": {
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1",
+   "VECLIB_MAXIMUM_THREADS": "1",
+   "NUMEXPR_NUM_THREADS": "1"
+  },
+  "loadavg_at_start": [
+   1.240234375,
+   1.0498046875,
+   1.01611328125
+  ],
+  "memory_available_at_start": 16289411072
+ },
+ "env": {
+  "host": "vm",
+  "platform": "Linux-6.18.44-fc-v2771-x86_64-with-glibc2.39",
+  "cpu_count": 4,
+  "affinity": 4,
+  "cpu_quota": null,
+  "cpu_model": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+  "memory_total": 16868503552,
+  "memory_available_at_start": 16376590336,
+  "cgroup_memory_max": "9223372036854771712",
+  "packages": {
+   "cleverly": "0.2.10",
+   "numpy": "2.5.4",
+   "pandas": "3.1.1",
+   "scipy": "1.18.1",
+   "scikit-learn": "1.9.1",
+   "catboost": "1.2.10",
+   "threadpoolctl": "3.8.0",
+   "joblib": "1.6.0",
+   "polars": "2.1.0",
+   "pyarrow": "26.0.1",
+   "matplotlib": "3.11.2",
+   "psutil": "7.2.2",
+   "cleverly_path": "/tmp/wt-main9z/src/cleverly/__init__.py",
+   "cleverly_dirty": false,
+   "cleverly_commit": "baa3424cd0b811e75a4a2146754553c272c3b294",
+   "python": "3.13.14"
+  },
+  "thread_env": {
+   "OMP_NUM_THREADS": null,
+   "OPENBLAS_NUM_THREADS": null,
+   "MKL_NUM_THREADS": null,
+   "VECLIB_MAXIMUM_THREADS": null,
+   "NUMEXPR_NUM_THREADS": null
+  }
+ },
+ "spec": {
+  "repeats": 0,
+  "n_jobs": 1,
+  "blas_threads": 1,
+  "catboost_threads": 4,
+  "thread_limit": "default",
+  "seed": 0,
+  "wall_budget_s": 10800,
+  "memory_budget_bytes": 13958643712,
+  "max_memory_bytes": null,
+  "plan": true,
+  "poll_seconds": 0.2,
+  "learner": "L0",
+  "route_options": {
+   "density_bins": 17
+  },
+  "cell_id": "Z-m100-p20-b17",
+  "route": "../../rows/X142/9z-measurements/phase_routes.py:msm",
+  "data": {
+   "family": "point",
+   "n": 100000,
+   "p": 20,
+   "treatment": "continuous",
+   "outcome": "binary"
+  },
+  "harness_root": "/tmp/wt-plans-9z/external-review/library-audit-2026-12-06"
+ },
+ "planned_vs_counted": 1.0
+}

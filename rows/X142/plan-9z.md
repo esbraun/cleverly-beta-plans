@@ -1,6 +1,6 @@
 # X142 9z plan: the dose-response curve and the continuous-dose MSM at 100k rows (X158-F9)
 
-Rev 4.4, 2026-12-17. Fix-table entry 9z, finding
+Rev 4.5, 2026-12-17. Fix-table entry 9z, finding
 [X158-F9](../../external-review/library-audit-2026-12-06/findings/X158-F9.md), evidence
 `audit-evidence-X158.md`, re-baseline `9z-pilot/README.md` (cleverly-tmle main 7deec9b9, after
 part 2's table fill and part 3's guard). Rev 4 answers the reviews of revs 1 to 3: the MSM's targeting
@@ -489,6 +489,81 @@ The grid is rerun whole on the fix, and every `n_jobs` = 1 cell must read under 
 raw traced peak. The four cells that missed are probed again, with a snapshot taken whenever
 the traced peak rises (not a sampled one), and the PR reports their sites.
 
+### Part E (rev 4.5): the curve's overhead at R0
+
+The R0 ladder on main baa3424c (`9z-ladder/out/`, harness RSS, L0, one thread) passes every
+line of section 3 but one: `Z-c100-b17`, the curve at 100k x 100 and 17 bins, ran 242.1 s with
+23.0 s of learner time, so 219 s of overhead against the 2-minute line. The MSM at the same size
+has 81 s. The growth exponents (wall, 17-bin series) are 1.18 and 1.07 for the curve and 1.05 and
+1.00 for the MSM.
+
+A cProfile of the same cell (`9z-ladder/profile-c100.txt`; 229 s under the profiler) puts the
+time here:
+
+| site | s | what it is |
+| --- | ---: | --- |
+| `RowDesign.fill_rows` (`causal_data.py:388`), from `_stacked_predictions.flush` | 96.2 | copying the fold's gathered covariates into the stacked chunk once per node design: 25,990 calls of 10,000 rows x 356 columns, about 740 GB written at the machine's ~7 GB/s (an in-situ probe at 30k timed the covariate copy alone at 26.5 of 27.7 s, 1.25 ms per 8.5 MB, i.e. memory bandwidth) |
+| `_fluctuate` (`dose_response.py:599`), from `_node_pass` | 27.4 | `expit(logit(clip(q)) + eps h)` on each tile for each solved cell; the clip and the logit are the same for every cell of a tile |
+| `_long_expansion` (`density.py:1564`) | 27.1 | the hazard table fill (part 2's; written once per fold) |
+| `_read_at` and `take` (`density.py:915`, `720`) | 16.5 | the density read at the nodes in each tile |
+| `predict_mean` | 16.5 | the learner's predictions (learner time) |
+
+The covariate copy is the one cost that grows with `n K width` without doing arithmetic: the
+covariate block of a row range is the same in every node design, and only the treatment column
+(and the level column, where there is one) differs. Part E stops rewriting it.
+
+**E1. Write a row block's covariates once, then only the edges, node after node.**
+`_stacked_predictions` lays its chunks out by row block instead of by design: with `B` the rows
+of one block (`min(size, chunk_rows)`) and `m = chunk_rows // B` slots of `B` rows in the
+buffer, it walks the row blocks of `rows`, and within a block it fills the `RowDesign`s that
+share one covariate source `m` at a time. A slot's covariate columns are copied from the
+block's gather when the slot is first used for that block (`RowDesign.fill_rows`), and after
+that only `RowDesign._fill_edges` writes the slot (the treatment block, and the level column).
+A design that is not a `RowDesign` (a matrix, a `StackedRows`) keeps today's fill: its rows are
+written whole into its slot, and the slot is marked as holding no reusable covariates. Each
+design's predictions land in the same `out[name][start:stop]` (or `matrix[start:stop, column]`)
+as today. The buffer passed to `predict` is a read-only view (`flags.writeable = False`), so a
+learner that writes into its input raises instead of silently changing the next node's
+covariates; `predict` is caught for that one error (numpy's "read-only" `ValueError`) and the
+whole call falls back to today's per-chunk fill, which never reuses a slot. scikit-learn's own
+estimators copy a read-only input before any in-place step (`force_writeable`, since 1.5), so
+they never take the fallback.
+
+What moves: a row's prediction is made from the same bytes, but in a chunk of different
+neighbours. As Part A states, OpenBLAS can round the same row differently at another address,
+so the node predictions are equal to Part A's tolerance (fixtures 1e-12 relative), not
+byte-identical; the study replay of Part B (24 dose fits, 1e-10 relative) is rerun on the head
+against main.
+
+Expected: the covariate copies fall from one per node design to one per slot and block (from
+about 740 GB to under 1 GB at R0); about 95 s.
+
+**E2. One logit per tile.** In `_node_pass`, under `fluctuation="logistic"`, compute
+`logit(clip(q_block, BOUND, 1 - BOUND))` once per tile and give each cell
+`expit(lq + epsilon w)` (a new `_fluctuate_from_logit`, which `_fluctuate` also calls, so the
+two share one expression). The operations and their order are those of `_fluctuate`, so each
+targeted value is byte-identical. The linear fluctuation is unchanged. Expected: about half of
+the 27 s.
+
+**What E does not touch.** The table fill and the density reading are part 2's and the
+density's own, under the lines already; the learner's predictions are learner time.
+
+**Acceptance for E.** `Z-c100-b17` (and the 10k and 30k curve cells, to keep the exponent) run
+again on the merged head: overhead under 120 s; the MSM cells run again too, since E1 also
+serves the MSM's node predictions, and must stay under their lines. If the curve at R0 is still
+over 120 s after E1 and E2, the next site is the density read at the nodes in each tile, which
+both node passes repeat (16.5 s); that would come back to this plan as a revision, not be
+waived.
+
+**Tests (E).** In `tests/unit/test_stacked_node_predictions.py` (Part A's module): the row-block layout against the per-design path on a curve-shaped
+case (many nodes, two folds, a level column, a matrix design among `RowDesign`s, a block
+larger than a chunk and one smaller), at 1e-12 relative; a counting spy on `fill_rows` that
+pins one covariate copy per slot and block (a mutation that copies per design fails it); a
+learner that writes into its input in `predict` gets the same predictions as on main (the
+fallback), and a learner whose `predict` raises another `ValueError` still raises it. In
+`tests/unit/test_dose_response*.py`: `_fluctuate_from_logit` against `_fluctuate` byte for byte,
+and a node pass with two cells per pair equal to main's byte for byte.
+
 ## 3. Measurements and acceptance
 
 The cells run on the cloud machine (4 cores, 15 GB) through the X145 harness and the X158 routes,
@@ -650,6 +725,9 @@ table); `settings.md` (`max_memory_bytes` on the curve and the study route); the
 2. Part C (small; its own PR, which can open beside Part A's).
 3. Part B, with the fixture comparison and the study replay, then its PR.
 4. Part D (rev 4.4), found by the recalibration grid, with its traced cell, then its PR.
-5. The ladder on the merged code, R1 last, then the results PR, which closes 9z.
+5. The R0 ladder on the merged code (done on baa3424c: every line but the curve's overhead).
+6. Part E (rev 4.5), with its tests and the study replay, then its PR.
+7. The curve and MSM cells again on the merged code, then R1, then the results PR, which
+   closes 9z.
 
 Each PR is measured before it opens.
