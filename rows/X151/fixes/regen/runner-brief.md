@@ -1,7 +1,9 @@
 # Runner brief: the joint X151 F1 + F5 regeneration
 
-**Status: design-review findings B1 to B3, M1 to M8 and m1 to m6, and the confirming review's findings, fixed. Launch nothing
-until the row thread clears it and the items under "Before launch" are settled.**
+**Status: design-review findings B1 to B3, M1 to M8 and m1 to m6, and the confirming review's findings, fixed. Cleared
+2026-12-17 for the post-release groups Q1 and Q2 only (`post-release.md`), at the `RUN` and `BR`
+that `post-release.md` gives; those values override the `RUN=` line below. Every other group
+still waits for the row thread.**
 
 This brief replaces F1 Part 2 (`fixes/F1/runner-brief.md`, "Part 2", runners G1 to G11) and the
 F1 property brief (`fixes/F1/property-brief.md`, R0 to R11). Both were pinned at `a8e33bfe`, which
@@ -10,7 +12,7 @@ its runner, and `slugs.tsv` maps each directory to its record slug.
 
 These are run-only jobs (Sonnet, medium effort). Do not change code, seeds, thresholds, floors,
 tests or replicate counts, and do not rerun or reseed to change a result. Report once, at finish
-or failure, to the X151 row thread `cmsg_01SGEzGjUnRawkmyRzYxJfL9KVJxEJRMa3Uicmqt1v8LnR`.
+or failure, to the X151 row thread `cmsg_013CscbJrJhves7imeu355zqK4qysP7NHDfcEpbg2dn886`.
 
 ## Before launch (row thread)
 
