@@ -1,6 +1,6 @@
 # Plan: X141 F2 stage C, parallel work in the adaptive TMLE fit, and documented times
 
-Status: rev 1 (2026-12-17), for review. Eric chose "Speed up all stages, document times"
+Status: rev 2 (2026-12-17), after plan review 1 (2 blockers, 7 majors, all taken). Eric chose "Speed up all stages, document times"
 on the 10,000+ bars card (2026-12-17 17:33Z): every exact speed-up goes in, the default
 dictionary and the grid stay as they are, and the docs state the times that remain.
 
@@ -18,82 +18,118 @@ builds on that branch and opens its own PR after stage B merges.
 Section 5 of `plan-fable.md` shows the paths cannot get much faster on one thread with an
 exact method (memory traffic floor about 25 s a path against 17 s now). So the remaining
 exact gains are parallel ones, which only a fit with `Runtime.n_jobs > 1` or
-`threads_per_fit > 1` gets. The default fit (`n_jobs=1`) is unchanged; its times are
+`threads_per_fit > 1` gets. The screen's two pivoted QRs (about 36 s a selection, 180 s a
+fit) are sequential within a selection (the bias screen reads the effect screen's columns),
+so only whole selections in parallel speed them up. The default fit (`n_jobs=1`) is unchanged; its times are
 documented.
 
 ## 2. Changes
 
 1. **Accept `Runtime.n_jobs` on `AdaptiveTMLEMethod`.** Today it is refused as unread
-   (`ATMLE_FIELDS` in `methods.py`). Add `("runtime", "n_jobs")`, pass it through
-   `estimator_kwargs` to `fit_adaptive_tmle(n_jobs=...)` and `_fit_kept`, and record it on the
-   fit's settings. Its meaning is the library's: how many fits or solves run at once. Results
-   are bitwise equal across `n_jobs` (the Runtime docstring's promise), which the tests below
-   check.
-2. **Nuisance fits across folds** go through `cleverly.utils.parallel.map_parallel` with
-   `n_jobs`, as the other TMLE estimators' fold fits do (same payload order, same warning
-   merge, same `threads_per_fit` hand-over). Each fold's learner is cloned from the same
-   seed as today, so the fits are unchanged.
-3. **Fold paths in processes** (`plan-fable.md` section 6, as approved there): inside
-   `select_working_model`, when `n_jobs > 1` and the problem width `q >= 1,000`, the `K`
-   fold problems are built lazily and solved by `map_parallel(..., lazy=True)` with joblib
-   `pre_dispatch="n_jobs"`; workers run `_RLoss.path` on one BLAS thread and return the
-   solutions, counts, `inexact` and `worst`. Refusals are raised in fold order. The
-   sequential path (`n_jobs = 1` or `q < 1,000`) is the current code, not a second copy, so
-   C1's studies (widths below 1,000, `n_jobs = 1`) run the same arithmetic.
-4. **The two arms' screens in parallel.** `WorkingDictionary.fit` runs the pivoted QR of the
-   control and the treated factors one after the other (about 90 s each at 10,000 x 20). With
-   `n_jobs > 1` and width `>= 1,000` they run as two `map_parallel` tasks. Same results bit
-   for bit (each QR is deterministic on its input).
-5. **Memory guard.** The lasso term for `w` path workers becomes `(7 w + 1) q^2`
-   (`plan-fable.md` section 6) beside stage B's packed moments; `w` is the largest count up
-   to `n_jobs` that keeps the term within the dictionary phase, never a refusal.
-   `selection_budget` and `check_selection_budget` take `n_jobs`; `planned_fits` (or the
-   fit's settings) notes the worker count used. The screen's two tasks add one factor
-   (`8 q^2`) for the duration of the screen; budgeted the same way.
-6. **BLAS threads on the streamed parts.** The moments (`dsyrk`), the tpqrt screen, the
-   transform and the held-out loss already run under the fit's `threads_per_fit`; only the
-   homotopy solves are held to one thread (X154-F3). Nothing changes in code. C2 measures
-   `threads_per_fit=4` at 100,000 to give the docs a number.
+   (`ATMLE_FIELDS`, `_ATMLE_UNREAD_REASONS` in `methods.py`). Add `("runtime", "n_jobs")`,
+   pass it through `estimator_kwargs` to `fit_adaptive_tmle(n_jobs=...)`, `_fit_kept`,
+   `refit_trial_effect` and the `working_models` entry of the learner tools, and record it on
+   the fit's settings. `n_jobs` is resolved (`resolve_n_jobs`, `-1` and `None` through
+   `available_cpus`) before any worker count is computed.
+2. **Nuisance fits in one map.** All `_nuisances_on` calls of a fit (in cv form at `K = 5`:
+   5 fold fits and 10 pair fits) go through one `map_parallel` with `n_jobs`, in today's
+   order. Each task enters `held_out(...)` and `kept_as(...)` itself, as
+   `_nuisance.run_fold` does, so `keep_learners=True` keeps the same learners. `fit_learner`
+   fits a clone with the same seed, so each fit is today's.
+3. **Selections in processes (the main gain, cv form).** Once the nuisances are fitted, the
+   `K` outer selections (dictionary, effect selection, bias selection) are independent.
+   With `w > 1` workers they go through `map_parallel` with a small payload: the selection's
+   rows, its `Nuisances`, its inner split, its fitted basis (`budget.bases`), `W, A, S, Y`
+   on its rows, and the settings. A worker runs today's `_select` unchanged, so the screen,
+   the TSQR, the moments, the paths and the held-out loss all run `w` at a time (about
+   2.5 times at `K = 5, w = 4`: `ceil(5 / 4) = 2` rounds). Results come back in selection
+   order; a refusal is held as a value and the first in selection order is raised. The
+   pooled-form selection on every row and the final steps stay in the parent.
+4. **Inner fold paths in processes (pooled form, or when memory allows only one selection
+   at a time).** Inside `select_working_model`, when the fit runs one selection at a time,
+   `n_jobs > 1` and `q >= 1,000`: the parent assembles up to `w` fold problems in its main
+   thread (`_RLoss.from_moments`, errors held as values), runs an ordinary `map_parallel`
+   over slim payloads, and repeats until the `K` folds are done (`ceil(K / w)` rounds). The
+   slim payload carries only what `_RLoss.path` and `_accept` read (`gram, linear, usable,
+   scale, k, factor, ku, fixed_response, lambda_max`); the worker calls the same
+   `_RLoss.path` on a slim `_RLoss` and returns solutions, counts, `inexact` and `worst`,
+   which the parent adds to its own. The call passes `max_nbytes=None`, so each Gram goes by
+   pickle to a private, writable copy and no memory map or `/dev/shm` is involved. The first
+   error in fold order is raised, whether from assembly or a worker. The C1 hook, which
+   patches `_RLoss.path` in the parent, refuses when this route is taken.
+5. **Worker count from the memory budget.** The refusal check stays at one worker. The worker
+   count is the largest `w <= min(n_jobs, K)` with `1.5 * peak(w) <= budget`, where for
+   selections `peak(w)` is the held data plus `w` times the per-selection peak that
+   `selection_budget` already computes, and for inner paths it is the packed moments plus
+   `(w + 3.5) q^2` in the parent and `5 w q^2` in the workers. Selection level is tried first;
+   if it gives `w = 1`, inner paths are tried. The chosen route and `w` are computed in the
+   pre-learner check, carried into the fit, recorded on the fit's settings, and used by
+   `planned_fits.peak_bytes` and `plan_trial_effect`.
+6. **BLAS threads on the streamed parts.** The moments, the tpqrt screen, the transform and
+   the held-out loss already run under `threads_per_fit`; only the homotopy solves are held
+   to one thread (X154-F3). No code change; C2 measures it.
 
-Not done, with reasons (section 5 of `plan-fable.md` holds the measurements): blocked or
-semismooth path solvers (2-3 times the flops, fragile), screening rules (the path ends with
-every column active), solving fewer penalties (a change of the estimator), threads for the
-fold paths (scipy's BLAS wrappers hold the GIL), a compiled rotation loop (about 25% of the
-path time at most, and a compiled extension the package does not otherwise need).
+**Determinism.** As everywhere in the library, results are bitwise equal across `n_jobs` at
+an integer `threads_per_fit` (the Runtime docstring, `docs/architecture-invariants.md`
+"Parallelism and performance"). With `threads_per_fit=None` a worker keeps joblib's
+per-worker cap while the parent does not, so a screen's pivots can flip on a near-tie; the
+inner fold paths alone are unconditional, since they always run on one thread. The docs say
+this.
+
+Not done, with reasons (`plan-fable.md` section 5): the two screens of a selection in
+parallel (the bias screen needs the effect screen's result), blocked or semismooth path
+solvers, screening rules, solving fewer penalties (a change of the estimator), threads for
+the fold paths (the GIL), a compiled rotation loop (at most 25% of path time, and a compiled
+extension the package does not otherwise need). Inside a study worker joblib may fall back to
+threads for nested pools; that costs time, not correctness, and is documented.
 
 ## 3. Tests
 
-- `n_jobs=1` against `n_jobs=2` bit for bit on a fit whose width is above a gate lowered by a
-  test-only module constant (C1's widths never reach 1,000): estimate, selections, risks,
-  counts.
-- The fold-path workers' refusal order: a fold that refuses in a worker raises the same error
-  as the sequential fit.
-- `/dev/shm` usage returns to its start after the pool (joblib unlinks each mapped Gram).
-- The guard: `w` falls as `max_memory_bytes` shrinks and reaches 1 (the sequential path)
-  before it refuses; a pinned witness that the `(7 w + 1) q^2` term is not below the
-  measured peak of a 2-worker solve at `q = 1,200`.
-- The `ATMLE_FIELDS` route test and the unread-field refusal list gain `runtime.n_jobs`.
+All bitwise tests run at `threads_per_fit=1`.
+
+- A cv fit at `n_jobs=1` and `n_jobs=2`, bit for bit: estimate, selections, risks, counts,
+  the kept learners (`keep_learners=True`) and the merged warnings.
+- A pooled fit with the inner-path width gate lowered by a test-only module constant (read in
+  the parent), bit for bit across `n_jobs`; and the gate boundary (`q` one below and at it).
+- Refusal order: two refusing selections (or folds) where the later finishes first; an
+  assembly refusal in a later fold beside a path refusal in an earlier one.
+- Worker count: `w` falls as `max_memory_bytes` shrinks, moves from selections to inner
+  paths, and reaches 1 before the fit refuses; a pinned witness that the inner-path term is
+  not below the measured peak of a two-worker solve at `q = 1,200`.
+- The `ATMLE_FIELDS` route test and the unread-field refusal tests gain `runtime.n_jobs`;
+  `test_threads_per_fit` gains adaptive TMLE cases; cost-preview tests updated for the
+  nuisance price divided by `n_jobs`.
+- The new tests join a tier in `tests/tiers.py` within `tests/ci-budget.json` (pool start-up
+  plus small fits).
 
 ## 4. Evidence
 
-- **C1**: not needed for the default fit, since the sequential path is unchanged and the
-  bitwise test covers `n_jobs > 1`. A smoke shard (selective 1/1200) on the PR's head checks
-  the hook still matches.
-- **C2** (row thread, 4-core cloud): 10,000 x 20 and 100,000 x 20 at `n_jobs=1` and at
-  `n_jobs=4` (both `threads_per_fit=1`), and 100,000 x 20 at `n_jobs=1, threads_per_fit=4`
-  for the streamed parts alone. Peak RSS recorded with each.
+- **Default fit identity.** The `n_jobs=1` route changes shape (nuisances through
+  `map_parallel`, a restructured selection loop), so the PR's head runs a 1-in-50 shard of
+  both C1 studies and compares every key **bitwise** with stage B's C1 records of the same
+  keys. With that, and no study artifact recording warning order (checked), the registered
+  studies need no rerun.
+- **C2** (row thread, 4-core cloud, peak RSS with each): 10,000 x 20 and 100,000 x 20 in cv
+  form at `n_jobs` 1, 4 and 5 (to show the `ceil(K / w)` rounds), `threads_per_fit=1`; one
+  pooled-form 10,000 x 20 cell at `n_jobs` 1 and 4; 100,000 x 20 at `n_jobs=1,
+  threads_per_fit=4`.
 
-## 5. Docs
+## 5. Docs and contracts
 
-`docs/technical-reference/adaptive-tmle.md` gains a "Time" paragraph and table: the measured
-C2 times at 1,000, 10,000 and 100,000 rows by `n_jobs`, the machine, and what grows with `n`
-(moments, screen TSQR, held-out loss) and what grows with the dictionary width (the paths and
-pivoted QRs). The user-guide page for adaptive TMLE links it and says `Runtime(n_jobs=...)`
-now applies. X141's bars are then read against the documented times: the 10,000 and 100,000
-cells are reported as measured, not as passed, and the TRACKER row says so.
+- `docs/technical-reference/adaptive-tmle.md`: a "Time" paragraph and table of the measured
+  C2 times by `n_jobs`, the machine, what grows with `n` (moments, TSQR, held-out loss) and
+  what with the dictionary width (paths, pivoted QRs), the determinism condition and the
+  nested-pool note. X141's 10,000 and 100,000 bars are reported as measured, not passed,
+  and the TRACKER row says so.
+- The `Runtime.n_jobs` docstring (it says "nuisance-model fits") and the
+  `architecture-invariants.md` parallelism paragraph name the adaptive TMLE selections and
+  fold paths. The `AdaptiveTMLEMethod` docstring's list of Runtime fields it reads is brought
+  up to date (`n_jobs`, `threads_per_fit`, `keep_learners`, `max_memory_bytes`).
+- The user-guide page on adaptive TMLE says `Runtime(n_jobs=...)` now applies.
 
 ## 6. Order
 
 1. Wait for stage B's C1, open and merge the stage B PR.
-2. Implement stage C on a branch from it; reviews until no blocker or major; C2; docs.
+2. Implement stage C on a branch from it; reviews until no blocker or major; the bitwise
+   shard; C2; docs.
 3. Stage C PR; then parts 2-4 of X141 (Riesz, blip, X159-F5 projection basis copies).
