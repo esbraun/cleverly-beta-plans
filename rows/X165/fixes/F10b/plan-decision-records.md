@@ -1,51 +1,65 @@
-# X165-F10b follow-up plan, rev 1: decision-study records, and the `G42.repeated` support row
+# X165-F10b follow-up plan: a support row for repeated SNMM fits
 
-Status: rev 1, for plan review. Nothing implemented. Written 2026-12-17 against tmle
-`claude/x165-few-folds` at f24838c2 (worktree `.../scratchpad/x165ff`). Library code read there;
-it carries the D9 (b) learner redraw on top of `main` at 29eb23d4.
+Rev 2, 2026-12-17
 
-Question: the few-fold study (`tests/studies/snmm_few_folds.py`) passed every declared gate
-(`actions.single_split = floor_5_measured`, `actions.repeated = repeats_supported`), but it is a
-decision-file study, so no support row may cite it and repeated SNMM fits still read
-`experimental`. This plan covers option (b): a narrow evidence-framework kind, the *decision
-record*, that a support row may cite. Then the `G42.repeated` rows, the support-key options they
-need, whether the F10 cell-floor study should become a decision record too, and the comparison
-with (a) a standard record and (c) documentation only.
+Status: for plan review. Nothing implemented. Library code read on tmle `claude/x165-few-folds`
+(worktree `.../scratchpad/x165ff`): f24838c2 for the study results, and f095258506 (f24838c2 with
+`main` 7bd1f3b709 merged) for the line numbers below. Line numbers move with every merge, so each
+citation also names its function.
 
-**Recommendation: (b), conditional on D1 (below). If Eric declines D1, do (c).** Register F10
-as a decision record in a follow-up PR (section 8). Do not do (a).
+**Question.** The few-fold study (`tests/studies/snmm_few_folds.py`) passed every declared gate
+(`actions.single_split = floor_5_measured`, `actions.repeated = repeats_supported`). It is a
+decision-file study, so no support row may cite it, and repeated SNMM fits still read
+`experimental`. Eric's F10b option-B card (2026-12-10) asked for a `G42.repeated` row covering
+2 folds with at least 11 repeats. This plan compares four routes to that row:
 
-## 0. What was verified (and where the implementer's analysis needed correcting)
+- (a) reshape the few-fold study into a standard `StudyRecord`;
+- (b) a new evidence kind, the *decision record*, that a support row may cite;
+- (c) documentation only;
+- (d) a standard repeated-split supplement of `structural-nested-mean`: its licensing scenarios
+  refitted at 2 outer folds x 11 splits, registered as an ordinary `StudyRecord`.
 
-Reproduced from the committed files, with no refit (scratch script
+**Recommendation: (c) now, then (d).** (d) is the only route that measures every estimate the
+row would cover, so it is the only one that meets the coverage rule (section 1) without an
+exception. It needs no new evidence kind and has a direct precedent. It costs about 6 to 9
+CPU-hours (section 2.6) and 4 to 5 agent days. Do not do (a). Do not build (b) for this row. Build
+(b) only when a TMLE row (the D7 two-fold audits) needs a decision study as row evidence.
+F10 becomes a decision record only then (section 8).
+
+## 0. What was verified
+
+Reproduced from the committed few-fold files, with no refit (scratch script
 `.../scratchpad/timing.py`):
 
 - From the committed `primary/kept/<arm>.csv.gz` tables plus each law's exact `truth` from
   the declaration, the `covered` flag of all 2,419,200 kept fits recomputes with 0 mismatches.
   The `(kept, covered)` counts of all 912 cells of `cells_final.csv` match exactly. Every
   reading in `g2.json` (pairs, difference, pass) matches exactly, including the variants built by
-  `variant_rows`. A single-threaded naive pass takes about 32 s and peaks at 5.2 GB RSS. The
-  peak is from holding every arm and variant at once (section 6.4 streams per arm).
+  `variant_rows`. A single-threaded naive pass takes about 32 s and peaks at 5.2 GB RSS.
 - Gated arms (`glm_k5`, `spline_k5`, `glm_k2_r11`, `spline_k2_r11`): 192/192 G1 cells pass at
-  R = 7,200 kept fits per cell. Every arm floor and both reference floors read 5. G1 passes for
-  all four, and G2 at n = 500 passes for all four. Lower ends of the paired 99% interval:
-  glm_k5 -0.00097, spline_k5 -0.0024, glm_k2_r11 +0.0050, spline_k2_r11 +0.0222. The margin
-  is -0.005.
-- Witnesses fail as declared. `glm_k2` reads -0.0064 (low -0.0073) and `spline_k2` -0.0142.
-  The draw-0 variants read -0.0070 and -0.0143. Both `indep` variants fail G1 in all 48 cells.
+  R = 7,200 kept fits per cell. Every arm floor and both reference floors read 5. G2 at n = 500
+  passes for all four. Lower ends of the paired 99% interval: glm_k5 -0.00097, spline_k5
+  -0.0024, glm_k2_r11 +0.0050, spline_k2_r11 +0.0222, against the margin -0.005.
+- Witnesses fail as declared. `glm_k2` reads -0.0064 (low -0.0073) and `spline_k2` -0.0142. The
+  draw-0 variants read -0.0070 and -0.0143. Both `indep` variants fail G1 in all 48 cells.
   `inconclusive = []`, `return_to_review = []`, `repair_credit = aggregation`: the no-spread
   variants pass G1 and G2 (lows -0.00012 and +0.0071).
-- The repeated spline arm over-covers at n = 500: cell coverage runs 0.9575 to 0.9724
-  (exact 99% upper end at most 0.9771, so no cell needs the declared conservative reading). Its
-  paired median interval width is 1.05 to 1.13 times the 10-fold arm's. At n = 2,000 the figures
-  are 0.9458 to 0.9606 and 1.01 to 1.05. The GLM repeated arm reads 0.9378 to 0.9603, with
-  widths 1.00 to 1.05.
-- **Correction 1 (direction of the (a) problem).** The implementer expected the conservative
-  repeated spline arm to read red against the framework's calibration SE band [0.93, 1.07]. That
-  arm is the *best* inside the band: 19/24 cells at n = 500 and 13/24 at n = 2,000, and no cell is
-  wholly above 1.07. The arms the band would turn red are the single splits, including the
-  10-fold references, which are the configuration the shipped `G42` rows already support. Count
-  of cells whose 99% bootstrap SE-ratio interval lies inside the band:
+- The repeated spline arm over-covers at n = 500: cell coverage 0.9575 to 0.9724, paired median
+  interval width 1.05 to 1.13 times the 10-fold arm's. At n = 2,000: 0.9458 to 0.9606 and 1.01 to
+  1.05. The GLM repeated arm reads 0.9378 to 0.9603, widths 1.00 to 1.05.
+- **The few-fold study measured one estimate per law.** `fit_arm` reads only
+  `to_frame().loc[spec.target]` (`snmm_few_folds.py:556`), and `_SLIM_READING`
+  (`snmm_few_folds_run.py:95`) keeps only that row: the node-2 blip coefficient of the
+  least-informed cell. Support is fit-level: `support_for` runs once per fit in `_estimates`
+  (`structural.py:2476`, restamped at 2532), so a row licenses node-1 blips, `ey_reference`,
+  regimen levels and contrasts as well. The key carries `regimens`/`static`
+  (`_support_rows.py:6786-6788`).
+- **The framework's calibration SE band would turn the few-fold references red.** The band
+  `Margins.calibration_se_ratio` (0.93, 1.07) is the property rule. In the few-fold study's thin
+  cells the arms it turns red are the single splits, including the 10-fold references, the
+  configuration the shipped `G42` rows support. The repeated spline arm is the best inside the
+  band (19/24 cells at n = 500, 13/24 at n = 2,000). Cells whose 99% bootstrap SE-ratio interval
+  lies inside the band:
 
   | arm | inside, n = 500 | inside, n = 2,000 | wholly below 0.93, n = 500 / 2,000 |
   | --- | --- | --- | --- |
@@ -54,581 +68,693 @@ Reproduced from the committed files, with no refit (scratch script
   | glm_k5 | 7/24 | 6/24 | 4 / 7 |
   | spline_k5 | 3/24 | 3/24 | 13 / 9 |
 
-  The reason is by design: the Wald SE ratio is anti-conservative at small Satterthwaite df, and
-  the shipped skew-t interval makes up for it (`snmm_cell_floor.se_gate`). Both studies declared
-  that the SE ratio gates nothing.
-- **Correction 2 (which band).** That band (`Margins.calibration_se_ratio`) is the
-  *property* calibration rule, not the truth-row rule. Truth rows use the sanity band
-  (0.80, 1.20) and the 0.90 coverage floor. Under the sanity band, eight spline single-split cells
-  at n = 500 have a 99% lower end below 0.80. They are on the product, r04 and balanced laws
-  (spline_k10 r04 6-12: 0.385), with coverage 0.933 to 0.947 each, from heavy-tailed spline SEs.
-  The conclusion holds and is stronger than stated. Either rule would publish verdicts outside
-  the declaration, and red ones on configurations that are already supported.
-- **Correction 3 (support is fit-level and the study measured one estimand).** `support_for` is
-  called once per fit (`structural.py` `_estimates`), so a row licenses every estimate of the fit:
-  blips at every node, `ey_reference`, regimen levels and contrasts. The few-fold study measured
-  one estimand per law: the node-2 blip coefficient of the least-informed cell. This is the main
-  statistical question of the row, put to Eric as D1.
-- **Correction 4 (keys reached).** I fitted `glm` at 2 folds x 11 splits on one draw of each
-  law. r04, complement, product and balanced reach the `G42.two_nodes` key. additive reaches
-  `G42.covariate_feature`.
-  three_level reaches `("2", "3")`, which **no** `G42` row covers even at 10 folds: its 10-fold
-  fit reads experimental today ("differing on treatment"). Each now reads "Nearest row:
-  G42.two_nodes (structural-nested-mean), differing on splitting".
-- The key point of the implementer's support-key analysis stands. Today a repeated key is
-  `splitting=("cross_fitted", "repeated")` with no fold count, split count or n. The
-  classification runs after `_draws` (`structural.py` line 1628), so realized folds are known
-  when the key is read.
-- Provenance already in the run: `run.json` `key.code` holds the git tree hashes of `src`
-  (926e2a8c) and `tests/studies` (386cbdd1). They equal the trees at the run head df6db2e7 and
-  at f24838c2, with `"tree": ""` (clean). The declaration commit 1d13fcf3, review fixes 396027b0
-  and 1d1f5d2b, and the slim layout df6db2e7 all precede the pilot results (6b597c39) and the
-  primary results (f24838c2). Both stages ran on df6db2e7. The raw chunks are *not* committed
-  (slim layout). Only their SHA-256 is recorded (`decision.json` `checkpoint`), and the chunks
-  live on `claude/x165-few-folds-ckpt`.
+  The Wald SE ratio is anti-conservative at small Satterthwaite df, and the shipped skew-t
+  interval makes up for it (`snmm_cell_floor.se_gate`). Both studies declared that the SE ratio
+  gates nothing. Truth rows use the sanity band (0.80, 1.20) and the 0.90 coverage floor; under it,
+  eight spline single-split cells at n = 500 have a 99% lower end below 0.80 (spline_k10 r04 6-12:
+  0.385), with coverage 0.933 to 0.947. This is why (a) fails (section 9). It does not affect
+  (d), whose laws are the base study's thick laws, where the 10-fold fits pass the band.
+- **Keys reached.** `glm` at 2 folds x 11 splits on one draw of each few-fold law: r04,
+  complement, product and balanced reach the `G42.two_nodes` key; additive reaches
+  `G42.covariate_feature`; three_level reaches `("2", "3")`, which no `G42` row covers even at 10
+  folds. Each reads "Nearest row: G42.two_nodes (structural-nested-mean), differing on splitting".
+- **The repeated key today** is `splitting=("cross_fitted", "repeated")`, with no fold count,
+  split count or n. `structural_key` reads the repeated flag from `getattr(estimator, "repeats",
+  1)` (`_support.py:2745`), not from the realized draws.
+- **(d) smoke and pilot** (this revision; scratch `.../scratchpad/f10b-d-smoke/`, tree exported
+  from f24838c2, four cores, single-threaded BLAS, CPU seconds per fit by `time.process_time`).
+  The base study's own fit (`canonical_structural_nested_mean.fit`) with `n_folds=2, repeats=11`
+  patched in:
 
-## 1. D1 first: may a repeated row license the whole fit?
+  | setup | n | 10 folds, s/fit | 2 x 11, s/fit | ratio |
+  | --- | --- | --- | --- | --- |
+  | S2 | 2,000 | 0.141 | 0.288 | 2.04 |
+  | H | 2,000 | 0.193 | 0.445 | 2.31 |
+  | P | 2,000 | 0.169 | 0.388 | 2.29 |
+  | M | 2,000 | 0.166 | 0.340 | 2.05 |
+  | L | 2,000 | 0.141 | 0.328 | 2.33 |
+  | S2 | 500 / 8,000 | 0.082 / 0.352 | 0.161 / 0.644 | 1.96 / 1.83 |
+  | H | 500 / 8,000 | 0.106 / 0.428 | 0.218 / 0.939 | 2.05 / 2.19 |
 
-A row licenses every estimate of a fit, and the study measured one node-2 blip per law. Two
-honest readings:
+  This container is about 1.6 times slower than the base study's pilot machine (S2 at 10 folds:
+  0.141 s here, 0.0872 s in `PILOT_COST`). A paired pilot of 800 draws per setup at n = 2,000
+  (both arms on each draw) reads:
 
-- **License, with a stated transfer (recommended).** The row cites both studies:
-  `structural-nested-mean`, for absolute calibration of every estimand kind at 10 folds on this
-  key, and the few-fold record, for paired non-inferiority of 2 x 11 against 10 folds (G2) and
-  the absolute cell rule (G1) on the hardest estimand. The median rule (Chernozhukov et al. 2018,
-  eq. 3.14, Theorem 3.3) holds per estimand, and the code applies it per estimand
-  (`median_estimates`; levels and contrasts are per-draw medians). The excess it repairs is split
-  noise in the nuisance remainder, which is largest in the thin cell the study targets. So no
-  theory is missing. The transfer is an argument, not a measurement, and the row's limits say
-  so in one sentence.
-- **Do not license.** Keep repeated fits experimental until a study measures levels, contrasts
-  and node-1 blips. That needs refits, so it is a new study, and (c) applies meanwhile.
+  | setup (labels) | 10 folds: coverage, SE/SD | 2 x 11: coverage, SE/SD | SE/SD shift, 2 x 11 minus 10 folds |
+  | --- | --- | --- | --- |
+  | s2 (6) | 0.941 to 0.954, 0.969 to 1.019 | 0.941 to 0.956, 0.973 to 1.023 | +0.001 to +0.011 |
+  | h (9) | 0.939 to 0.959, 0.968 to 1.015 | 0.944 to 0.959, 0.971 to 1.024 | +0.003 to +0.010 |
+  | p (6) | 0.941 to 0.953, 0.988 to 1.015 | 0.943 to 0.955, 0.994 to 1.021 | +0.005 to +0.012 |
+  | m (4) | 0.950 to 0.965, 1.013 to 1.038 | 0.952 to 0.966, 1.017 to 1.042 | +0.004 to +0.010 |
+  | l (4) | 0.949 to 0.954, 0.974 to 0.989 | 0.950 to 0.958, 0.982 to 0.994 | +0.005 to +0.009 |
 
-If D1 is "do not license", the framework has no consumer that justifies its cost now; do (c).
+  Every label's standardized bias stays within 0.12 SD in both arms. One fit of law M failed in
+  each arm (a singular `GLM` matrix), as in the base study's run. At 800 draws an SE ratio has a
+  standard error of about 0.025, so these are pilot figures, not readings. The CPU seconds per
+  five-setup draw at 2 x 11 were 1.63 here, under the 1.79 of the timing table above.
 
-## 2. The record kind
+## 1. The coverage rule, and what each route licenses
 
-### 2.1 What a decision record is
+**Eric's rule: a row covers only what its licensing cells measured.** A support row licenses
+every estimate of a fit, so its licensing cells must measure every estimate kind the key admits,
+on that key.
 
-A study whose gates, witnesses and outcomes (actions) are declared in its own module before the
-run, whose committed *decision files* hold every fit-level reading the gates read, and whose
-verdicts the fast suite recomputes from those files with the module's own gate functions and
-without a refit. It is gated only: a decision record with a non-empty `inconclusive` or
-`return_to_review` licenses nothing.
+What each route's licensing cells measure, for the key `G42.two_nodes` with splitting
+`("cross_fitted", "repeated")`:
 
-New framework module `tests/studies/evidence/decision.py`:
-
-- `DecisionRecord`, a frozen dataclass separate from `StudyRecord`. The 70-odd consumers of
-  `registered()` keep reading standard records only. Its fields are:
-  - `name`, `slug`, `artifacts` (`tests/canonical/snmm_few_folds`), `document`, `anchor`;
-  - `module` (the declared study module) and `adapter` (section 2.3);
-  - `modules`, the declared and driver modules that ran, for the manifest;
-  - `stages` (`("pilot", "primary")`);
-  - `licenses`, mapping an action unit and its licensing value to the support-row ids it may back,
-    for example `{("action/repeated", "repeats_supported"): ("G42.repeated",
-    "G42.repeated_covariate_feature")}`;
-  - `constants`, mapping a dotted library constant to the unit and value that set it (section 2.5);
-  - `depends_on`, the decision records whose decision this one reads (section 8).
-- `registered_decisions()`, and `evidence_slugs()` = standard and decision slugs, which the
-  support tests read.
-- `write(record)` (CLI: `python -m tests.studies.evidence.decision --write <slug>`). It runs the
-  adapter on the committed files and writes `verdicts.csv` and `manifest.json` (section 2.4). It
-  runs once at registration. A later run is only ever a comparison.
-
-### 2.2 What it must commit
-
-Already committed by the run, and to be hash-pinned:
-
-- `primary/decision.json`, `primary/g2.json`, `primary/cells_first.csv`, `primary/cells_final.csv`;
-- `primary/failures.csv`, `primary/folds.csv`, `primary/refusals.csv`, `primary/run.json`;
-- `primary/kept/<arm>.csv.gz` (8 files, 216 MB);
-- every file under `pilot/`, including `sizing.json` and `pilot/kept/` (12 arms);
-- `tests/canonical/snmm_cell_floor/tune/tuning.csv`, which the module already pins as
-  `TUNING_SHA256`.
-
-New, written at registration:
-
-- `verdicts.csv`: one row per *unit* (section 2.3), with `unit`, `kind`, `arm`, `law`, `n`,
-  `band`, `role`, `status`, `green`, the gate numbers (`kept`, `covered`, `coverage`,
-  `coverage_low`, `coverage_high`, `failure_share`, `width_ratio`, `pairs`, `difference`, `low`,
-  `high`, `se_ratio`) and `measured` text. Committing it keeps the citation test and the page
-  generator cheap. A fast test checks that it equals the recomputation.
-- `manifest.json`, with these blocks:
-  - `sha256` of every file listed above and of `verdicts.csv`;
-  - `declaration`, the snapshot of section 3 (G1 below);
-  - `run`, copied from `primary/run.json`: the code tree hashes, libraries, lock hash, head and
-    clean flag;
-  - `study_module_sha256` of the modules that ran (`snmm_few_folds.py`, `snmm_few_folds_run.py`,
-    `snmm_cell_floor.py`, `snmm_cell_floor_run.py`). They are taken from git at the run head,
-    and their bytes are unchanged since: same `tests/studies` tree;
-  - `checkpoint`, copied from `decision.json` (the chunk digest);
-  - `declared_at` (1d13fcf3) and `results_at` (f24838c2).
-- Optional but recommended, `primary/draws.csv.gz` (D4). It has one row per drawn draw and arm
-  (`stream, law, n, gen_band, draw, arm, status, k_eff, credited/band admission`), about 2.5
-  million rows and a few MB gzipped. It is derived *without refits* from the checkpoint chunks,
-  whose digest `decision.json` already records. The derivation script checks that digest first.
-  With it, the fast suite recomputes the kept-fit admission (`floor.kept_rows`) and the failure
-  shares instead of trusting `failures.csv` (section 2.3, trust boundary). It adds an audit file
-  derived from the run's own output. It changes no gate.
-
-Not committed and not emulated: `replicates.parquet`, `summary.csv`, `properties.csv` and
-`equivalence.csv`. The kind does not pretend to be a standard record.
-
-### 2.3 How the fast suite recomputes the verdicts without trusting `decision.json`
-
-The adapter is a new module `tests/studies/snmm_few_folds_record.py`. It imports the declared
-module and calls its gate functions on committed files, so no byte of the declared module
-changes. The adapter is a reader, like the framework's verdict recomputation, so the manifest's
-module list does not name it. Inputs are the kept tables, the law truths
-(`LAWS[law].truth`), the failure aggregates, `pilot/sizing.json` and, under D4, `draws.csv.gz`.
-It never reads `decision.json`, `g2.json`, `cells_*.csv` or `verdicts.csv` as input. The steps:
-
-1. **Fits.** Read each arm's kept table (only the columns a gate reads). Recompute `covered`
-   from `ci_lower`, `ci_upper` and the declared truth. The stored `covered` column is ignored.
-2. **Variants.** `study.variant_rows` for each repeated arm builds the descriptive and mutation
-   virtual arms.
-3. **Cells.** For each `(law, n, band, arm)`: `kept`, `covered`, the exact 99% Clopper-Pearson
-   interval (`clopper_pearson`), `failure_share` from `failures.csv` (from `draws.csv.gz` under
-   D4), the paired `width_ratio` against the reference (`study.paired`, `study.width_ratio`),
-   and the point SE ratio that the `indep` witness reads. Then `status =
-   study.gated_status(...)` for gated and repeated arms, and `floor.cell_status` for the others.
-   Every cell must hold exactly `R` kept fits, where `R` is the pilot's sizing (step 6).
-4. **G1.** `study.arm_floor` and `study.g1_outcome` for every sized arm and variant.
-5. **G2 and witnesses.** `study.g2_reading` at n = 500. `study.inconclusive_reasons`,
-   `study.repair_credit`, `study.actions`, `study.decisive_unresolved` (must be empty: no
-   top-up), and the confirmation rule (must be empty: no sized arm fails G1).
-6. **Sizing chain.** Recompute the pilot cells from `pilot/kept/` the same way, then
-   `study.sizing(cells)["replicates"]` must equal 7,200, the per-cell `kept` and
-   `decision.json` `replicates`. If `sizing` costs too much for the fast tier, check the stored
-   `sizing.json` value instead and note it on the page.
-7. **Compare.** The recomputed units must equal the committed `verdicts.csv`: exact on statuses,
-   counts and actions, and floats within a 1e-9 relative tolerance (CP intervals go through
-   `scipy.stats.beta`, whose rounding may move under floating versions; CLAUDE.md). Separately, the
-   recomputation must equal every gate field of `decision.json` (`floors`, `g1`, `g2`, `actions`,
-   `inconclusive`, `return_to_review`, `repair_credit`, `failing_cells`, `conservative_cells`,
-   `topped_up_*`, `confirmed`, `replicates`) and every committed cell's gate columns in
-   `cells_final.csv`. A disagreement fails, and its message names the file. `decision.json` is
-   therefore only ever an output that is checked, never an input.
-
-Descriptive columns of `cells_final.csv` that need a 10,000-draw bootstrap per cell (the SE-ratio
-interval, `ratio_spread`) are hash-pinned and published as reported, not recomputed. No gate
-reads them. The page labels them as descriptive.
-
-**Trust boundary without D4.** The kept set (which draws were admitted to which band) and the
-failure counts are committed aggregates. The fast suite then checks consistency only:
-
-- each cell holds exactly R kept rows, and every kept row's `k_eff` lies in its band;
-- the lower-half share is at or above `floor.LOWER_SHARE`;
-- G2 pairs come from one stream;
-- `failure_share <= floor.FAILURE_BOUND` (largest committed share 0.0035).
-
-The seed audit (section 3) ties kept rows to the published streams. With D4, admission and
-failure shares are recomputed too, and the boundary is the checkpoint digest, as it is for every
-other study.
-
-### 2.4 What a cited "cell" is
-
-A decision record publishes *units*, each with a `green` flag set by the declared reading for its
-role. Unit ids are `/`-separated:
-
-| unit | example | green when |
+| estimate kind on the key | (b) few-fold decision record | (d) repeated supplement |
 | --- | --- | --- |
-| G1 cell | `g1/glm_k2_r11/r04/n500/5-10` | `pass`, or `conservative` for a repeated arm (the declared reading) |
-| G1 arm outcome | `g1/spline_k2_r11` | `pass` |
-| G2 reading | `g2/glm_k2_r11` | `pass` (lower end >= -0.005) |
-| witness | `witness/glm_k2`, `witness/spline_k2_r11:draw0`, `witness/glm_k2_r11:indep` | the witness *fails* as declared: G2 for the unfixed arms and draw0, G1 plus SE ratio < 0.5 in every cell for indep |
-| action | `action/repeated` | its value is a licensing value in `DecisionRecord.licenses` (`repeats_supported`) |
-| study | `inconclusive`, `return_to_review` | the list is empty |
-| descriptive | `g1/spline_k2_r11:mean/...`, `g1/glm_k2/...`, threshold and stratified pilot arms | never green or red: `role = descriptive`, not citable |
+| node-2 blip coefficient | measured, weak cell only (k_eff 5 to 20) | measured, every label of s2, h, p, m |
+| node-1 blips | not measured | measured |
+| `ey_reference`, regimen levels | not measured | measured |
+| regimen contrasts | not measured | measured, with the root-n ladder at 500, 2,000, 8,000 (s2, h) |
+| covariate-feature key (blips, reference mean) | one law (additive), one blip | the `l` setup's four labels |
+| n | 500 and 2,000 | 2,000, plus 500 and 8,000 on the ladders |
+| k_eff | bands [5, 10) and [10, 20) | the thick cells of the base laws |
 
-So both are units: the `(law, n, band, arm)` G1 cell and the arm-level G2 reading. Neither alone
-licenses. A row that cites a decision record must cite:
+So (b) meets the rule only through one of two further steps:
 
-- the action unit, which carries the composition-level conclusion from G1, G2 and the witnesses;
-- every witness unit, and the `inconclusive` unit;
-- the G1 and G2 arm units of each gated arm the action reads;
-- the G1 cells of the laws that reach the row's key, as `/`-bounded stems such as
-  `g1/glm_k2_r11/r04/`.
+- **Per-estimand licensing.** A `SupportRow` field naming the estimates a row licenses. None
+  exists. `kind_families` (`_support.py:2874`) is per kind and per fit, not per estimate. The
+  row would then license only node-2 blip coefficients, so a user's levels and contrasts on the
+  same fit would stay `experimental`. That is a library change to `support_for` for one row, and
+  a label most users would not reach.
+- **An explicit exception from Eric** licensing the whole fit by transfer. The transfer is a
+  sound argument: the median rule (Chernozhukov et al. 2018, Definition 3.3 and equation 3.14,
+  Theorem 3.3) holds per estimand; `median_estimates` applies it per estimand (levels and
+  contrasts are per-draw medians); and the split noise it repairs is largest in the thin cell the
+  study targeted. Under the rule an argument is not evidence, though, so the exception would be a
+  standing departure, and the row's limits would have to state all four transfers:
+  - estimates: node-1 blips, the reference mean, levels and contrasts were not measured;
+  - `k_eff >= 20`: the study admitted only bands [5, 10) and [10, 20);
+  - n above 2,000 (a `units >= 500` option is open-ended);
+  - pooling: the cells of two laws cited under a G2 reading pooled over all six laws, including
+    `three_level`, which reaches no row.
 
-G2 has no finer unit: it was declared pooled over laws and bands at n = 500, so a per-law G2 is
-not a unit and cannot be cited. Reading it as a gate now would change the instrument after the
-result.
+**Default: no exception.** (d) needs none. Under (d) the few-fold decision study keeps the role
+it was declared for: thin-cell, paired evidence that 2 x 11 is not worse than 10 folds where the
+defect is largest. The row's page and limits cite it as information. It licenses nothing.
 
-Resolution rule (`test_support_row_citations`, extended): a citation `<slug>:<unit>` of a decision
-record resolves when it is a unit id of `verdicts.csv`, or a stem that ends at `/` and covers at
-least one unit. The standard records' `_`-boundary stems are not used here, because `g1/glm_k2`
-would also match `g1/glm_k2_r11`. A new test requires every unit a decision citation expands to
-be green and citable (not descriptive). Unlike a standard record, a decision record has no
-shortfall route: a red cited unit means no row.
+## 2. Option (d): the repeated-split supplement of `structural-nested-mean`
 
-### 2.5 Constants a decision record sets
+### 2.1 Precedent and scope
 
-`DecisionRecord.constants` binds library constants to the decision. For the few-fold record:
+`repeated-cross-fitted-longitudinal` (`tests/studies/longitudinal_repeated_crossfit.py`, page in
+the "Cross-fitting and CV-TMLE" toctree of `method-evidence/index.md`) is a standard
+`StudyRecord` that measures repeated fits of estimators whose single-split rows come from other
+studies. (d) does the same for the SNMM.
 
-- `structural._MIN_SINGLE_SPLIT_FOLDS == 5`, from `action/single_split = floor_5_measured`;
-- `structural._MIN_REPEATS == 11`, the repeated arms' `REPEATS`, from
-  `action/repeated = repeats_supported`.
+(d) adds no estimator capability: `repeats` shipped in F10b. It validates a shipped path for the
+row Eric's option-B card asked for. So the 2026-11-14 line on non-TMLE work does not bar it.
+That line does argue for the cheapest sound route, and against building a new evidence framework
+whose only consumer is the SNMM (section 9).
 
-For F10 (section 8): `structural.CELL_INFORMATION_FLOOR == 5`. A fast test asserts each
-equality. This makes the existing hand-written F10 check generic.
+### 2.2 Design
 
-## 3. The guarantees, and how this kind keeps each one
+New modules `tests/studies/structural_nested_mean_repeated.py` (record, primary phase, labels)
+and `tests/studies/structural_nested_mean_repeated_properties.py` (property families). Slug
+`structural-nested-mean-repeated`. They reuse, unchanged:
 
-| guarantee for standard records | how a decision record keeps it |
-| --- | --- |
-| **Pre-declared gates** (`Margins` in the record, manifest `configuration.margins` compared with the record) | The adapter exposes `declaration()`, a JSON snapshot of every constant a gate reads. From the study module: `G2_MARGIN`, `G2_RECORD`, `CONSERVATIVE_WIDTH`, `INDEP_SE_RATIO`, `LEVEL`, `REPEATS`, the arms and roles, `VARIANTS`, `CANDIDATES`, `REGISTERED_FLOOR`, `CLAIM_SCOPE`, the seed roots. From the floor module: `MARGINS.calibration_coverage`, `FAILURE_BOUND`, `LOWER_SHARE`, `NOMINAL`. Also `TUNING_SHA256`. `manifest.declaration` stores it at registration, and a fast test requires equality. Logic changes that move an outcome fail the recomputation in step 7. A result-neutral refactor passes, as for standard records. That the declaration predates the results is checked once at registration, from git: the run head df6db2e7 descends from the declaration 1d13fcf3 and precedes both results commits, and `run.json` `key.code` equals the trees at the run head. CI checkouts are shallow, so the fast tier checks the recorded `declared_at`/`results_at` and the tree hashes, not the ancestry |
-| **Provenance hashes** | `manifest.sha256` covers every decision file, and any difference fails (the `sha256` group). `study_module_sha256` is recorded and not gated, as for standard records. The decision record joins `test_study_provenance.py`: the import walk from `snmm_few_folds_run.py` must equal `modules`. The run environment (libraries, lock hash, clean flag) is recorded from `run.json`. Do not rewrite a recorded hash. A result-neutral edit to the declared module goes in `provenance-revisions.md` |
-| **Seed audit** | (1) `test_study_seed_roots.py` already scans `*_SEED` constants under `tests/` statically. The decision record becomes an owner (its `module` is treated as a runner), so its roots 2026121001 to 2026121006 must stay distinct from every other owner, F10's 2026120901 and up included. (2) An analog of `test_each_study_draws_from_the_seed_it_publishes`, with no fit: for two kept draws per `(law, n, band)` (96 draws), redraw the data with `study.draw_data(stream, law, n, band, draw, c)` and the declared tuning `c`, recompute `k_eff` with `floor.node_information` (counts, no learner), and require it to equal the kept row's `k_eff`. (3) Paired arms share a draw by design, as the study declares. G2 needs it. No other registered study may hold the same `(stream root, law)` |
-| **No post-hoc change to the instrument** | The record publishes only the declared gates. It has no `Margins`, no truth rows, no property families, and no framework SE band, which is the reason for the kind. A fast test refuses a decision record that defines any of them. `licenses` may name only action values the declaration's `actions()` can return, and `CLAIM_SCOPE` must name the rows' key limits. The row ids themselves are new, but the module docstring declared before the run that `repeats_supported` means "a G42.repeated row" |
-| **Red-cell owner** | `red_cells.red_rows` gains a decision branch. A red *gated* or *reference* unit is a red row. That covers a G1 cell of a gated arm that fails or is unresolved, a G1 or G2 arm outcome that does not pass, a witness that passes, and a non-empty `inconclusive`. Each needs an owner in the roadmap's Red-cell owners table. Descriptive, threshold and stratified units are never red, like diagnostic rows. Today the few-fold record has no red row, so it appears in the "gated, no red" part of the ledger. Since the kind is gated-only, a red unit after a future regeneration also blocks `licenses` (section 2.4): an owner row records the work, and the support row goes |
-| **Comparator state** | No comparator: the page and grid say "none claimed; paired against `cleverly`'s own 10-fold fit". The kind has no `pending_reference`, and a test refuses one. Theory and comparators: a missing comparator blocks nothing |
+- the setups, laws, exact truths and samplers of `structural_nested_mean_laws.py` and
+  `tests/discrete_law_structural.py`;
+- `canonical_structural_nested_mean.fit`, `learners`, `result_rows` and the property readers.
 
-## 4. Support-key changes
+`fit` gains a keyword `repeats: int = 1`, passed to `StructuralNestedMean`, with
+`n_folds=2` given through its existing `folds`. That edit is result-neutral for the base study.
+Declare it in `tests/canonical/provenance-revisions.md` and do not rewrite the base manifest's
+recorded hash.
 
-### 4.1 New options, on repeated SNMM keys only
+| part | content | declared R | n |
+| --- | --- | --- | --- |
+| primary | scenarios s2, h, p, m, l, every estimand (truth rows) | 1,600 (`PRIMARY_REPLICATES`) | 2,000 |
+| `interval_calibration` | every label of s2, h, p, m (25 cells) and l (4 cells), with the two derived controls of each label from the same fits | from the sizing rule, 8,000 expected (section 2.4) | 2,000 |
+| `root_n_and_efficiency`, `root_n_rate` | `ate_r11` of s2 and h | 1,000 per rung (`LADDER_REPLICATES`) | 500, 2,000, 8,000 |
 
-`structural_key` (`_support.py`) gains, **only when `splitting == ("cross_fitted",
-"repeated")`**, three options after `covariate_features`:
+Every fit is `GLM`, correct on these laws, at `n_folds=2, repeats=11`, with the base study's
+learner settings, Gaussian outcome and Rademacher multiplier. It reads the shared rules: the
+calibration rule (SE-ratio interval inside (0.93, 1.07), coverage interval inside (0.92, 0.98)),
+`bias_equivalent` at 0.25 SD, and the shared ladder rule. No negative control, model check,
+positivity report or law N: no `G42.repeated` row would cite them. The repeated rows also cover
+the base rows' other setups (s3, k, c, weighted, clustered) only if those setups are added. This
+plan adds none (section 4.2).
+
+Comparator: none claimed. The EconML `DynamicDML` reference of the base study is still pending,
+and it has no repeated-split mode to compare. A missing comparator blocks nothing.
+
+Seeds: new roots, distinct from every owner in `test_study_seed_roots.py`, the base study's
+20261444 family and the few-fold 2026121001 to 2026121006 included.
+
+Support records: run with `CLEVERLY_SUPPORT_RECORD` set, as for the base study
+(`structural_nested_mean_study/README.md`). `SUPPORT_KEYS` declares the repeated key with its new
+options (section 3), so the key options must merge before the run.
+
+### 2.3 Optional: a 5-fold single-split arm (m7)
+
+The shipped `G42` rows cover single splits of 5 folds and more. Their cells are at 10 folds. The
+only 5-fold measurement is the few-fold study's `action/single_split`, which no row may cite.
+`n_folds` is in `OPTION_ALLOWLIST` with the reason "a study covers the target at every value"
+(`_support_rows.py:9032-9046`), so the gap is real under the strict rule. Adding an
+`interval_calibration` fit set at `n_folds=5` for s2, h, p, m and l closes it, and lets
+`G42.two_nodes` and `G42.covariate_feature` cite cells at both 5 and 10 folds. Cost: about
+1.3 CPU-hours at R = 8,000 (section 2.6). Recommended (E5).
+
+### 2.4 Sizing and the median rule's conservatism
+
+The base study sized its calibration R by a rule: the smallest multiple of 400 at which all
+cells pass with chance at least 0.95, from each cell's pilot SE ratio shrunk toward its setup
+mean (`test_structural_nested_mean_design.py`, `BUDGET_CPU_HOURS`). (d) reuses the rule on its
+own pilot. The risk is the upper SE band. The median variance (equation 3.14) adds the between-
+split spread to the within-split variance, so a 2 x 11 SE runs above the empirical SD. At an SE
+ratio near 1.05 the 99% interval at R = 8,000 (half-width about 2.58/sqrt(2R) = 0.020) still
+fits under 1.07. At 1.06 or more no reasonable R passes. The pilot in section 0 reads the ratio:
+the 2 x 11 SE ratio sits 0.001 to 0.012 above the 10-fold ratio on the same draws (mean
+about +0.006), and the largest is 1.042 (m, `ey_reference`), against 1.038 at 10 folds. The
+base study passed law M at 10 folds at R = 8,000. So the repeated arm is expected to pass at a
+similar R, with the m labels the closest to the edge. The declared pilot (2,000 draws per setup,
+section 2.6) feeds the sizing rule.
+
+If the declared pilot finds a label whose ratio is too close to 1.07, the design review chooses
+before the run, not after it. Either that label is declared diagnostic (reported, licensing
+nothing, and the row's limits name the estimate), or the row is narrowed to the setups that pass.
+It is never decided after the result.
+
+### 2.5 What (d) licenses
+
+`G42.repeated` and `G42.repeated_covariate_feature` (section 4) cite (d)'s cells only:
+
+- `structural-nested-mean-repeated:interval_calibration/<setup>_<label>__correctly_specified` for
+  s2, h, p, m (and l for the covariate-feature row);
+- the ladder and rate cells of s2 and h.
+
+The few-fold decision study is cited in limits and on the page. The rows then carry the same
+evidence for repeated fits that `G42.two_nodes` and `G42.covariate_feature` carry for single
+splits: every estimand label of the key, at n = 2,000, with a root-n ladder. They also carry the
+same open transfer as the base rows, to thin cells and to other laws on the key, and the cell
+floor (`CELL_INFORMATION_FLOOR`, F10) protects that transfer in the same way.
+
+### 2.6 Cost
+
+From the timings in section 0 (this container; the base study's pilot machine is about 1.6 times
+faster):
+
+| part | fits | s/fit (2 x 11) | CPU-hours |
+| --- | --- | --- | --- |
+| pilot, 2,000 draws per setup (sizing) | 10,000 | 1.789 per five-setup draw | 1.0 |
+| primary, 1,600 x 5 scenarios | 8,000 | 1.789 per five-setup draw | 0.8 |
+| calibration, 8,000 x 5 setups | 40,000 | 1.789 per five-setup draw | 4.0 |
+| ladders, 1,000 x 3 rungs x 2 setups | 6,000 | 1.093 (s2) + 1.602 (h) per rung triple | 0.75 |
+| **subtotal** | | | **6.5** |
+| optional 5-fold arm (2.3), 8,000 x 5 | 40,000 | about 0.6 per five-setup draw | 1.3 |
+
+Allow 1.3 times for drawing, writing and support records: **about 8.5 CPU-hours, or 10 with the
+5-fold arm** (2.5 to 3 hours on four cores). If the sizing rule asks for R = 16,000, the
+calibration part doubles, to about 14 CPU-hours in all. For scale: the base study's budget is
+11.45 CPU-hours on the faster machine, and the few-fold study used about 604 (22 pilot, 582
+primary).
+
+## 3. Support-key changes
+
+These apply under (d) and under (b). They merge first, in PR-1, with no label change: repeated
+SNMM fits read `experimental` today, and still do until a row exists.
+
+### 3.1 New options, on repeated SNMM keys only
+
+`structural_key` (`_support.py`) gains, only when `splitting == ("cross_fitted", "repeated")`,
+four options after `covariate_features`:
 
 | option | value on the fit | value on the row | comparison |
 | --- | --- | --- | --- |
-| `outer_folds` | the realized fold count of the splits, read from `draws` (they share it; take the minimum to be safe) | 2 | equality |
-| `repeats` | the number of splits combined (`len(draws)`) | 11 | range: the fit has at least the row's (`option_covered`, like `cluster_count`) |
-| `units` | `data.n` | 500 | range: the fit has at least the row's |
+| `split_source` | `"drawn"` for splits the fit drew from seeds (its own, or `frozen_seeds`), and for a refuter's `_FitSplits` slice of such a fit; `"frozen"` for user-supplied `frozen_folds` | `"drawn"` | equality |
+| `outer_folds` | the realized fold count of the drawn splits (they share it; take the minimum) | 2 | equality |
+| `repeats` | the number of **distinct** splits (distinct fold-label vectors) | 11 | the fit's count is at least the row's **and odd** |
+| `units` | `data.n` | 500 | the fit has at least the row's |
 
-Single-split and in-sample keys are unchanged, so no `G42` row and no other estimator's key moves.
-Plumbing: `classify_structural_fit` takes `outer_folds` and `splits` from `fit` (line 1628, after
-`_draws`) and from both refit paths (lines 2080 and 2356), never from the requested `n_folds`.
-A capped split (10 requested over 3 clusters) reads 3.
+**Odd counts only (M1).** `median_estimates` combines influence curves differently for an even
+count: it takes the mean of the two central curves (`influence.py:3959-3961`). The F10b rev 3 plan
+chose 11 as "odd so one central draw", and the df of a median estimate is the central curve's df
+(F10b D5). No registered repeated study uses an even count: every `repeats=` in `tests/studies`
+is 3, 5 or 11. So `option_covered("repeats", fit, row)` returns `int(fit) >= int(row) and
+int(fit) % 2 == 1`. An even count reads `experimental` with the sentence "The fit combines {R}
+splits, an even count; the nearest row's study measured odd counts (one central split) only."
+Odd counts above 11 are a range by theory: more splits only shrink the split noise that the
+median rule repairs. This matches the other repeated rows, which key `repeated` with no count.
+Even counts stay `experimental` until a study measures one (E3).
+
+**Distinct splits; frozen splits stay out (M2).** `refit(frozen_folds=...)` sets `repeats =
+len(folds)` (`_refit_settings`, `structural.py:2205` at f095258506) and accepts any folds, so 11
+identical 2-fold splits pass `_refuse_few_fold_split` (`structural.py:2980`). `frozen_seeds` with
+repeated seeds does the same: `_draws` uses the given seeds as they are and does not refuse
+duplicates (verified in `_draws`). Keyed by `len(draws)`, either would read `outer_folds=2,
+repeats=11` and `supported`, while the median averages nothing: the `draw0` witness that fails
+G2. Fixes:
+
+- `repeats` keys the number of distinct fold-label vectors among the draws;
+- the refusal reads the same count: `_draws` and `_refit_settings` pass the distinct count to
+  `_refuse_few_fold_split`, so 11 copies of one 2-fold split are refused as a single 2-fold split
+  is. A refuter's `_FitSplits` slice stays exempt, as today;
+- a user's `frozen_folds` keys `split_source="frozen"` and so leaves the repeated rows: the
+  library cannot tell how they were drawn. A refuter's `_FitSplits` keys `"drawn"`.
+
+**Plumbing (M3).** `classify_structural_fit` has one call site, `StructuralNestedMean.fit` at
+`structural.py:1628`, after `_draws`. `refit` reaches it through `settings.fit(data)`
+(`refit`, 2180). Pass `outer_folds`, the distinct split count and the split source into
+`classify_structural_fit` and `structural_key` from that call only. `structural_key` derives the
+`repeated` flag from the distinct count (`> 1`) and the `repeats` option from the same value, so
+the two cannot disagree. It no longer reads `getattr(estimator, "repeats", 1)` for the SNMM
+(`_support.py:2745`; the same expression in the longitudinal key builder above it, about
+line 2547, serves the other estimators and is unchanged). A
+capped split (10 requested over 3 clusters) reads `outer_folds=3`. A split replaced after a learner
+failure (`_replacement_split`) is drawn from the same pool and keeps the count.
+
+**Allowlist (m1).** `n_folds` sits in `OPTION_ALLOWLIST` with the reason "a study covers the
+target at every value" (`_support_rows.py:9032-9046`).
+`test_no_allowlisted_option_is_a_key_option` (`test_support_rows.py:880`) passes only because the
+new option is named `outer_folds`. Amend the allowlist comment, and
+`docs/technical-reference/cv-tmle.md`, to say that repeated SNMM keys key the realized fold count.
 
 In `_support.py`:
 
 - add `repeats` and `units` to `RANGE_OPTIONS`, not to `_ROW_ONLY_RANGE_OPTIONS`, so a fit with
   either matches no row that lacks it;
-- `option_covered`: `int(fit) >= int(row)` for both;
-- `range_reason` gains three sentences:
+- `option_covered`: the parity clause for `repeats`; `int(fit) >= int(row)` for `units`;
+- `range_reason` sentences:
   - "The fit has {n} units; the nearest row's study measured no fewer than {row}."
-  - "The fit combines {R} splits; the nearest row's study measured no fewer than {row}."
-  - `outer_folds` is an equality option, so `_named_axis` already prints `outer_folds=5`. Add
-    "The fit's splits have {k} folds; the nearest row's study measured repeated fits of
-    {row} folds only." so a reader learns the measured value.
+  - "The fit combines {R} splits; the nearest row's study measured no fewer than {row}." and the
+    even-count sentence above;
+  - for `outer_folds`, which `_named_axis` prints as `outer_folds=3`: "The fit's splits have {k}
+    folds; the nearest row's study measured repeated fits of {row} folds only.";
+  - for `split_source="frozen"`: "The fit's splits were supplied as frozen folds; the rows cover
+    splits the fit draws."
 
-### 4.2 Which fits get `supported`
+Single-split and in-sample keys are unchanged, so no `G42` row and no other estimator's key moves.
 
-Rows, in `_structural_rows`, mirroring the base rows whose keys the few-fold laws reach:
+### 3.2 Consistency note
 
-| row | key | few-fold cells | base cells |
-| --- | --- | --- | --- |
-| `G42.repeated` | `G42.two_nodes`'s key with splitting `("cross_fitted", "repeated")` and options `covariate_features=False, outer_folds=2, repeats=11, units=500` | r04, complement, product, balanced | `structural-nested-mean:` cells of `G42.two_nodes` |
-| `G42.repeated_covariate_feature` (D2) | `G42.covariate_feature`'s key, the same way | additive | `structural-nested-mean:` cells of `G42.covariate_feature` |
+Other repeated rows (`C05.repeated`, `C11.repeated`, the `G41` repeated rows, `AI.*.repeated`) key
+only `repeated`. These options are scoped to the SNMM because only the SNMM refuses few folds and
+has a measured few-fold defect. Do not retrofit them here. The D7 audit (F10b rev 3) owns the other
+estimators, including the even-count and frozen-split questions for them.
 
-`evidence = ("structural-nested-mean-few-folds", "structural-nested-mean")`. The decision slug
-comes first because `support_for` names `evidence[0]` in "Nearest row" text. `kinds = _LONG_WALD`
-(point and Wald), as for `G42`: the study fits no band, so a repeated fit's band stays
-experimental through `band_support`. Limits are the `G42` limits plus:
+## 4. Rows
 
-- "Measured at two folds with 11 splits, at n = 500 and 2,000, on i.i.d. unweighted data with
-  binary nodes, GLM and spline nuisances (structural-nested-mean-few-folds)."
-- "The few-fold study measured the node-2 blip coefficient of the least-informed cell on each law;
-  the other estimates rest on the median rule's theory and on the ten-fold rows."
-- "With a spline learner at n = 500 the interval is conservative: coverage 0.958 to 0.972 and
-  intervals up to 13% wider than a ten-fold fit."
-- "More than 11 splits was not measured." (D3)
+### 4.1 Which fits get `supported`
 
-The numbers are quoted through the claims module, not typed by hand (section 5).
+In `_structural_rows`:
 
-**Supported:** a cross-fitted SNMM fit inside one of those two keys, with 2 realized folds, at
-least 11 splits and at least 500 units.
+| row | key | cells |
+| --- | --- | --- |
+| `G42.repeated` | `G42.two_nodes`'s key, splitting `("cross_fitted", "repeated")`, options `covariate_features=False, split_source="drawn", outer_folds=2, repeats=11, units=500` | (d): s2, h, p, m calibration cells, s2 and h ladders |
+| `G42.repeated_covariate_feature` (E2) | `G42.covariate_feature`'s key, the same way | (d): l calibration cells |
+
+`evidence = ("structural-nested-mean-repeated",)`. `kinds = _LONG_WALD` (point and Wald), as for
+`G42`: no band is fitted, so a band stays `experimental` through `band_support`. Limits are the
+`G42` limits plus:
+
+- "Measured at two folds with 11 splits, at n = 2,000 (and 500 to 8,000 on the contrast ladder),
+  on i.i.d. unweighted data with GLM nuisances (structural-nested-mean-repeated)."
+- "An even number of splits, and repeated fits of three folds or more, were not measured."
+- "On thin cells the few-fold study (structural-nested-mean-few-folds, a decision study)
+  measured the node-2 blip at two folds with 11 splits against ten folds: no worse at n = 500
+  and 2,000. With a spline learner at n = 500 the interval was conservative: coverage 0.958 to
+  0.972 and intervals up to 13% wider than a ten-fold fit."
+- "Below n = 500 the two-fold defect is larger (few-fold study scope); fits below 500 units are
+  not covered."
+
+The measured numbers are quoted through the claims module (`tests/studies/evidence/claims.py`),
+not typed by hand. The few-fold figures need a claims entry that reads the decision files. Since
+`claims` is bound to `StudyRecord` (`claims.py:24`), that entry reads `decision.json` directly,
+or the figures are hand-quoted with a test that compares them to `decision.json`.
+
+**`units >= 500`** comes from the few-fold study's declared `CLAIM_SCOPE`, which places the
+two-fold defect below 500, and from (d)'s lowest ladder rung. It is the same scoping as the base
+rows, whose ladder starts at 500.
+
+**Supported:** a cross-fitted SNMM fit on one of those two keys, with drawn splits of 2 realized
+folds, an odd count of at least 11 distinct splits, and at least 500 units.
 
 **Still experimental**, each with the generated reason:
 
-- 3 or 4 folds with repeats >= 11: "Nearest row: G42.repeated (structural-nested-mean-few-folds),
-  differing on options (outer_folds=3). The fit's splits have 3 folds; the nearest row's study
-  measured repeated fits of 2 folds only."
-- 5 or more folds with repeats > 1: same, `outer_folds=5`. Theory holds, but nothing was
-  measured, as the plan rev 3 said.
-- 2 folds x 11 at n < 500: "... differing on options (units). The fit has 300 units; the nearest
-  row's study measured no fewer than 500." The study's `CLAIM_SCOPE` says the defect is larger
-  below 500.
+- 3 or 4 folds with repeats >= 11: "... differing on options (outer_folds=3). The fit's splits
+  have 3 folds; the nearest row's study measured repeated fits of 2 folds only."
+- 5 or more folds with repeats > 1: the same, `outer_folds=5`. Theory holds, but nothing was
+  measured (F10b rev 3).
+- 2 x 12, or any even count: the even-count sentence.
+- 2 x 11 from user `frozen_folds`: the frozen sentence.
+- 2 x 11 at n < 500: "The fit has 300 units; the nearest row's study measured no fewer than 500."
 - three_level and any other treatment key, dose, three nodes, categorical, weighted, clustered:
-  "differing on treatment" (or on weighting or dependence). The three_level law was measured, but
-  its base key has no row even at 10 folds, so a repeated row there would license a fit whose
-  single-split version is experimental on the strength of one blip. Recorded as a limit.
-- 2 folds with fewer than 11 splits stays refused (`_refuse_few_fold_split`), unchanged. The
-  `repeats` range is defence in depth: if `_MIN_REPEATS` ever drops, the label does not follow
-  it silently.
+  "differing on treatment" (or on weighting or dependence).
+- 2 folds with fewer than 11 distinct splits stays refused (`_refuse_few_fold_split`, now on the
+  distinct count). The `repeats` range is defence in depth: if `_MIN_REPEATS` ever drops, the
+  label does not follow it silently.
 
-**Refusal text.** No new refusal. The few-fold refusal message and its row in the refusals table
-of `structural-dynamic-effects.md` replace the pilot figures (0.942 and 0.931 against 0.951 and
-0.948) with the primary's: unfixed 2-fold G2 offsets of -0.0064 (GLM) and -0.0142 (spline) at
-n = 500, against 10 folds. They also say that the repeated route at 2 folds is measured and
-supported on the `G42.repeated` keys.
+**Refusal text.** No new refusal message. The library message (`structural.py:2983-2996`) holds
+no pilot figures. The refusals row of `structural-dynamic-effects.md` (line 437) quotes the
+cell-floor pilot ("0.942 with `GLM` and 0.931 with a spline learner, against 0.951 and 0.948 at
+ten folds"). Replace those with the few-fold primary's unfixed 2-fold G2 offsets: -0.0064 (GLM)
+and -0.0142 (spline) at n = 500 against 10 folds. Add that the repeated route at 2 folds is
+supported on the `G42.repeated` keys, and that duplicate splits count once.
 
-### 4.3 Consistency note
+### 4.2 Not covered by this plan
 
-Other repeated rows (`C05.repeated`, `C11.repeated`, the `G41` repeated rows, `AI.*.repeated`)
-key only `repeated`. These SNMM options are scoped to SNMM because only the SNMM refuses few folds
-and has a measured few-fold defect. Do not retrofit them elsewhere in this row. The D7 audit
-(the plan rev 3) owns the other estimators.
+The repeated rows mirror two base rows. Repeated fits on the `three_nodes`, `categorical`, `dose`,
+`weighted` and `clustered` keys stay `experimental`. Adding them means adding the s3, k, c, s2w
+and s2c setups to (d), at about 1 to 3.5 CPU-hours each. That is not proposed: Eric's card names
+the two-node row, and the 2026-11-14 line argues against widening non-TMLE work without a need.
 
-## 5. Documentation
+## 5. Option (c): documentation now
+
+PR-1 ships (c) together with the key options of section 3 (no label change). Under (d) the docs
+are rewritten again when the rows land, but (c) is not wasted: the page section and the refusal
+text stay.
+
+- `structural-dynamic-effects.md`:
+  - "Repeated splits" (lines 264-288 on the branch): a repeated fit reads `experimental`; the
+    few-fold study measured 2 x 11 on thin cells and found it no worse than 10 folds; it is a
+    decision study, so no support row cites it; a repeated-split study of the full estimand set
+    is planned (row id once filed);
+  - "Support label": the new options and their reasons;
+  - "Refusals" row (line 437): the primary figures of section 4.1;
+  - "Validation": W12 rows for the new label tests.
+- `docs/user-guide/longitudinal-estimators.md:291` currently reads "A repeated fit reads
+  `experimental` until a support row covers it. A study measured two folds with 11 splits at n =
+  500 and 2,000 on discrete-node laws: the intervals covered at or above nominal, conservatively
+  with a spline learner". Add that the count must be odd and the splits drawn. Leave the rest.
+- `docs/technical-reference/cv-tmle.md` and the `OPTION_ALLOWLIST` comment (m1).
+- Release notes: v0.2.11 was tagged on 2026-12-14 (5535a74b62), and `main` has no 0.2.12 notes.
+  Create the next version's notes from `release-notes-template.md` if they do not exist, and add:
+  "A repeated `StructuralNestedMean` fit that combines an even number of splits, or 11 copies of
+  one split, now reads `experimental` with a reason, and duplicate splits count once in the
+  few-fold refusal." Under (d), PR-2 adds: "A `StructuralNestedMean` fit of two folds and an odd
+  number of at least 11 splits at n >= 500 reads `supported` on the two-node binary and
+  covariate-feature keys; other repeated fits read `experimental`, and the reason names the fold
+  count, the split count, the split source or n."
+
+Effort: about 0.5 day for the docs, plus the key options (section 3), 1 day.
+
+## 6. Option (d): documentation and tests
+
+### 6.1 Documentation (PR-2)
 
 Run `python -m tests.docs_impact --worktree --body-file <draft>` and `nox -s docs` before
 handoff.
 
-- **Evidence page** `docs/technical-reference/method-evidence/structural-nested-mean-few-folds.md`.
-  Its level-one heading is the record name in sentence case. Its sections:
-  - claim and scope;
-  - design (arms and roles, laws, bands, R and the sizing chain, seeds);
-  - gates as declared, with links to the module functions;
-  - generated blocks between sentinels, which `python -m tests.studies.evidence.document` fills
-    from `verdicts.csv` through a new decision branch: the G1 cell table per arm and n
-    (passing/total, coverage range, CP range, width ratio), the G2 table, the witness table, the
-    actions table, the constants table;
-  - descriptive readings (no-spread, mean rule, `between_df`, the threshold and stratified pilot
-    arms, the redraw difference-in-differences), labelled descriptive;
-  - a measured-values table resolved through the claims module;
-  - limitations, including the D1 transfer sentence and the trust boundary of section 2.3.
-- **Placement.** Rule 1 of "Adding a method row" puts a cross-cutting option in its option's
-  family, so the page goes in the "Cross-fitting and CV-TMLE" toctree of
-  `method-evidence/index.md`. The grid row goes in that family. Plan review should confirm this
-  against the alternative, the longitudinal family beside `structural-nested-mean`.
-- **Grid row** in `validation-grid.md`. The decision kind derives its columns from `verdicts.csv`:
-  - canonical implementation: "none claimed; paired against `cleverly`'s ten-fold fit on the
-    same draws";
-  - accuracy vs known truth: "192/192 gated cell tests pass the cell rule (exact 99% coverage
-    interval inside [0.92, 0.98]) at 7,200 fits per cell";
-  - `cleverly` vs canonical: "0/0 external comparisons; 4/4 paired offset tests (G2) pass";
-  - theory properties: "6/6 declared witnesses fail as declared; aggregation alone repairs the
-    split (no-spread variant)";
-  - design: "7,200 kept fits x 48 cells per arm, n = 500 and 2,000, six laws";
-  - limitations.
+- Evidence page `docs/technical-reference/method-evidence/structural-nested-mean-repeated.md`,
+  generated through the standard path (`python -m tests.studies.evidence.document --slug
+  structural-nested-mean-repeated`). Its limitations section names the few-fold study as thin-cell
+  evidence and states the sizing choice of section 2.4.
+- Placement: "Cross-fitting and CV-TMLE" toctree of `method-evidence/index.md`, beside
+  `repeated-cross-fitted-longitudinal`. Rule 1 of "Adding a method row" (`method-benchmarking.md:
+  782-784`) puts a cross-cutting option in its option's family, and the precedent is in that
+  toctree (`method-evidence/index.md:78-88`). Rule 6 (a composition is a separate row) is met:
+  `G42.repeated` is its own row, keyed apart from `G42.two_nodes` by `splitting`.
+- Grid row in `validation-grid.md` through the standard derivation.
+- Matrix `docs/technical-reference/index.md`, the "Structural nested mean model" row: add the
+  repeated-split study.
+- `docs/technical-reference/evidence.md`, the SNMM row: the new study under its repeated-sampling
+  column.
+- `structural-dynamic-effects.md` "Repeated splits" and "Support label": the supported scope and
+  the reasons of section 4.1. User guide line 291: the supported scope.
+- Release notes: the PR-2 line of section 5.
+- `tests/studies/evidence/descriptions.py`: entries for the new scenarios' fit sets.
+- `tests/docs_map.py`: the two new modules join the SNMM area.
+- Generated pages (`red-cells.md`, navigation) are regenerated last, after a `main` merge.
 
-  `test_method_evidence`'s "one row per registered study" test reads `evidence_slugs()`. A new
-  decision-grid check derives and compares those strings, and the standard grid derivation is
-  not touched.
-- **Matrix** `docs/technical-reference/index.md`: the "Structural nested mean model" row
-  (line 42) adds "gated [few-fold decision study](...)".
-- **`docs/technical-reference/evidence.md`**: the SNMM row (line 599) names the decision record
-  under its repeated-sampling column.
-- **Technical-reference SNMM page** `structural-dynamic-effects.md`:
-  - "Repeated splits" (lines 264-265): replace "A repeated fit reads `experimental` on its
-    splitting" with the supported scope and the reasons above;
-  - "Support label": the new options;
-  - "Refusals" row (line 414): primary figures;
-  - "Validation": a W12 row for the label tests (section 6.3) and a paragraph on the decision
-    record.
-- **User guide** `docs/user-guide/longitudinal-estimators.md` line 291: "A repeated fit reads
-  `experimental`, since no registered study covers it" becomes the supported scope.
-- **Release notes** `release-notes-0.2.11.md` lines 117-119 if 0.2.11 is still unreleased when
-  this lands (it is untagged today), else the next version's notes. Text: "A
-  `StructuralNestedMean` fit of two folds and at least 11 splits at n >= 500 reads `supported` on
-  the two-node binary and covariate-feature keys; other repeated fits read `experimental`, and
-  the reason names the fold count, the split count or n." Also add the evidence-framework note
-  under development changes.
-- **Development docs:**
-  - `method-benchmarking.md`: new section "Decision studies". It states what one commits, how the
-    fast suite recomputes it, the unit table, the citation rule, gated-only, no shortfall route,
-    constants, and the registration command.
-  - `testing-strategy.md`, "The two checks": decision records are recomputed from their decision
-    files.
-  - `architecture-invariants.md`, under Validation and evidence: "A decision record licenses only
-    what a declared action names". *Reconsider when* the framework's property families can express
-    paired-against-own-arm gates.
-- **Generated pages:**
-  - `red-cells.md`: regenerated, with the record listed as gated with no red;
-  - `navigation`: no off-grid entry, since the record is on the grid.
-- `tests/studies/evidence/descriptions.py`: plain-English entries for every arm, variant, law,
-  band, unit kind and action of the record.
-- `tests/docs_map.py`: the new modules join an area (evidence framework; SNMM).
-- Plans repo: `guide/studies.md` gains a short "Decision studies" paragraph that points to
-  `method-benchmarking.md`. That is a separate plans PR.
+### 6.2 Tests
 
-## 6. Tests
-
-All new modules that read committed artifacts go in `tests/tiers.py` `ONCE`.
-
-### 6.1 Framework controls on a toy decision record (fast, `tests/unit/test_decision_records.py`)
-
-A fabricated two-law, two-arm decision study in `tmp_path`: a tiny declared module, kept tables,
-`decision.json`, `verdicts.csv`, `manifest.json`. Each control must make the check fail:
-
-1. **Decision edited to pass while the cells fail.** Lower one gated cell's coverage below 0.92
-   in the kept table, keep `decision.json` and `verdicts.csv` saying `pass`. The recomputation
-   disagrees on that cell, on G1 and on the action. The manifest check also fails.
-2. **Decision edited, cells intact.** Flip `g2.<witness>.pass` to `true` in `decision.json`.
-   The comparison fails, naming `decision.json`.
-3. **`verdicts.csv` edited.** A status flipped fails both the hash and the recomputation.
-4. **Cited cell missing.** A row citing `<slug>:g1/arm/lawX/n500/5-10` (no such unit) fails
-   resolution, and so does a stem that ends inside a name (`g1/glm_k2`).
-5. **Cited cell red.** A row citing a descriptive unit, or a G1 cell that fails, fails the
-   greenness test.
-6. **Row without its action.** A row citing G1 cells but not `action/...` fails. So does a row
-   whose action value is not in `licenses`.
-7. **Gate flipped.** Monkeypatch the toy `G2_MARGIN` from -0.005 to +0.01. The declaration
-   snapshot differs from the manifest and fails. Separately, with the manifest re-written, the
-   recomputed action changes and disagrees with `decision.json`.
-8. **Witness neutralized (nonzero witness, CLAUDE.md).** Replace the toy `draw0` variant with
-   the repeated arm's own interval. The witness passes G2, `inconclusive` becomes non-empty, and
-   the licensing check fails.
-9. **Truth enters.** Add 0.05 to the toy law's truth. Coverage moves and the recomputation
-   disagrees. This guards against a recomputation that reads the stored `covered`.
-10. **Seed.** Shift a kept row's `draw` index by one. The `k_eff` redraw check fails.
-11. **Kind purity.** A `DecisionRecord` that sets margins, a comparator, or an empty
-    `licenses` key fails construction.
-12. **Inconclusive record licensing.** A record with `inconclusive != []` cited by a row fails.
-13. **Ledger.** A failing gated unit appears as a red row and needs an owner. A failing
-    descriptive unit does not.
-
-### 6.2 The real few-fold record (`tests/unit/test_snmm_few_folds_record.py`, ONCE)
-
-- Manifest hashes. Declaration equality. Constants (`_MIN_SINGLE_SPLIT_FOLDS == 5`,
-  `_MIN_REPEATS == 11`).
-- The full recomputation (section 2.3) equals `verdicts.csv`, `decision.json` and the gate
-  columns of `cells_final.csv`. It reads one arm at a time with gate columns only and
-  categorical keys, and builds G2 pairs per `(arm, reference)` at n = 500 only. Target: under
-  1.5 GiB over the worker start and about 30 s. If the measured rise is over 1.5 GiB, split the
-  test by arm (parametrized, one `xdist_group`) or list it in `HEAVY` with its rise.
-- Sizing chain to R = 7,200 (or its consistency fallback).
-- The `k_eff` redraw on 96 draws. Its cost is one data draw and one `node_information` per draw,
-  with no learner.
-- Real-data mutation controls, done in memory, not on disk:
-  - flip the `covered` truth for 5% of one gated cell's rows: the cell and the action change;
-  - shift `G2_MARGIN` to 0: glm_k5 and spline_k5 fail G2 (their lows are -0.00097 and -0.0024),
-    and `action/single_split` changes;
-  - drop the spread term (use `nospread` as the shipped arm): it still passes. Recorded as the
-    `repair_credit = aggregation` reading, not as a control. A control must fail, and this one
-    cannot.
-
-### 6.3 Support key and rows
-
-- `support_cases.py`: one case per new row and evidence slug. `G42.repeated` uses r04 and
-  `G42.repeated_covariate_feature` uses additive, both at 2 folds x 11, n = 500, GLM, read
-  through the real `classify_structural_fit`. The cases also cover the other evidence slug, as
-  `test_each_row_has_a_case_for_each_evidence_slug` requires.
+- `tests/unit/test_structural_nested_mean_repeated_design.py`: every declared number, the pilot
+  pins, the sizing rule's R, the CPU-hour budget, and a smoke at two replicates. It joins the
+  tier list in `tests/tiers.py` (it imports study code) and its group stays within
+  `tests/ci-budget.json`.
+- The standard record checks (provenance, seed roots, verdict recomputation, citations) pick the
+  record up through `registered()`. `test_study_provenance.py` checks that the module list is
+  complete. Derive it from the import walk (`_required_from`) when registering.
+- `support_cases.py`: one case per new row, read through the real `classify_structural_fit`:
+  r04-like s2 at 2 x 11, n = 500, and l at 2 x 11.
 - `test_structural_support.py` (W12), each with its reason text:
-  - supported at 2 x 11, n = 500;
-  - supported at 2 x 13 and at 2 x 12 (the even split count, D3);
+  - supported at 2 x 11 and 2 x 13, n = 500;
+  - experimental at 2 x 12 (even count), with the even-count sentence;
   - experimental at n = 499;
   - experimental at 3 x 11, 4 x 11, 5 x 11 and 10 x 11;
-  - experimental at 2 x 11 on three_level;
-  - experimental at 2 x 11 weighted and clustered;
-  - a capped split (10 requested, 3 clusters, repeats 11) reads `outer_folds=3`.
+  - experimental at 2 x 11 on three_level, weighted and clustered;
+  - a capped split (10 requested, 3 clusters, repeats 11) reads `outer_folds=3`;
+  - `frozen_seeds` of 11 equal seeds at 2 folds is refused (one distinct split);
+  - `frozen_folds` of 11 equal 2-fold splits is refused; 11 distinct user splits read
+    `experimental` with the frozen sentence;
+  - a refuter's `_FitSplits` slice of a 2 x 11 fit keys `split_source="drawn"`.
 - Mutation controls. Each must fail when its condition is removed:
   - remove `units` from the `G42.repeated` key: the n = 300 fit reads `supported`;
   - remove `outer_folds`: the 5-fold repeated fit reads `supported`;
-  - make `repeats` an equality option: the 2 x 13 fit reads experimental (pins the range
-    semantics);
-  - read `n_folds` instead of the realized count: the capped-cluster case reads `outer_folds=10`.
-- `option_covered` and `range_reason` doctests and unit tests for `units` and `repeats`. A
-  boundary witness: 500 is covered and 499 is not.
-- Existing gates that must keep passing: `test_no_two_longitudinal_rows_cover_the_same_fit` (the
-  new rows differ on `splitting` from the `G42` rows), the citation tests, the dispositions table
-  (no positive red row), and the sweep and plotting matrices if they enumerate SNMM keys.
+  - drop the parity clause: the 2 x 12 fit reads `supported`;
+  - make `repeats` an equality option: the 2 x 13 fit reads `experimental` (pins the range);
+  - key `len(draws)` instead of the distinct count: the 11-equal-seeds fit, with the refusal
+    bypassed, reads `repeats=11`;
+  - drop `split_source`: the user-frozen fit reads `supported`;
+  - read `n_folds` instead of the realized count: the capped-cluster case reads
+    `outer_folds=10`.
+- `option_covered` and `range_reason` doctests and unit tests for `units`, `repeats` (parity
+  included) and `split_source`. Boundary witnesses: 500 covered and 499 not; 11 covered, 12 not,
+  13 covered.
+- Existing gates that must keep passing: `test_no_two_longitudinal_rows_cover_the_same_fit`, the
+  citation tests, the dispositions table, `test_no_allowlisted_option_is_a_key_option`, and the
+  sweep and plotting matrices if they enumerate SNMM keys.
 
-## 7. Effort and risks
+Only targeted tests are run while developing, then the fast suite (`pytest -q -n auto --dist
+loadgroup`) at handoff.
 
-Honest effort, in agent working days with reviews:
+## 7. Option (b): the decision-record kind (not recommended for this row)
+
+Kept here, with the review's corrections, for the case where Eric grants the exception of
+section 1, or a TMLE row later needs a decision study as row evidence (the D7 audits). Under the
+default (no exception), (b) for this row also needs per-estimand licensing (section 1).
+
+### 7.1 What a decision record is
+
+A study whose gates, witnesses and outcomes (actions) are declared in its own module before the
+run, whose committed decision files hold every fit-level reading the gates read, and whose
+verdicts the fast suite recomputes from those files with the module's own gate functions and
+without a refit. It is gated only: a record with a non-empty `inconclusive` or
+`return_to_review` licenses nothing.
+
+New framework module `tests/studies/evidence/decision.py`:
+
+- `DecisionRecord`, a frozen dataclass separate from `StudyRecord`, with `name`, `slug`,
+  `artifacts`, `document`, `anchor`, `module`, `adapter`, `modules`, `stages`, `licenses` (an
+  action unit and licensing value to the row ids it may back), `constants` (a dotted library
+  constant to the unit and value that set it) and `depends_on`.
+- `modules` is derived from the import walk (`_required_from`) of the run module at
+  registration, not listed by hand (M4). For the few-fold record the walk reaches
+  `snmm_few_folds.py`, `snmm_few_folds_run.py`, `snmm_cell_floor.py`, `snmm_cell_floor_run.py`,
+  `known_sample_weights_pilot.py` (imported at `snmm_cell_floor.py:264`; its
+  `calibration.coverage_half_pass` feeds sizing at `snmm_cell_floor.py:1275`),
+  `known_sample_weights_law.py` and `repeated_sizing.py` (`known_sample_weights_pilot.py:33-34`),
+  plus the framework modules the walk exempts. `test_study_provenance.py` checks the set.
+- `registered_decisions()`, and `evidence_slugs()` = standard and decision slugs. Every
+  `registered()` consumer that must see decision slugs switches to it (m4):
+  `test_every_evidence_slug_is_a_registered_study` (`test_support_rows.py:221`), the exempt test
+  (`test_support_rows.py:255-265`), `_records()` (`test_support_row_citations.py:23`),
+  `test_study_provenance.STUDIES`, `seed_roots` (`test_study_seed_roots.py:640`), and the
+  `claims` module (`claims.py:24`, bound to `StudyRecord`), which gains a decision branch.
+- `write(record)` (CLI `python -m tests.studies.evidence.decision --write <slug>`) runs the
+  adapter on the committed files once at registration and writes `verdicts.csv` and
+  `manifest.json`. A later run is only a comparison.
+
+### 7.2 What it commits
+
+Hash-pinned, already committed by the few-fold run: `primary/decision.json`, `g2.json`,
+`cells_first.csv`, `cells_final.csv`, `failures.csv`, `folds.csv`, `refusals.csv`, `run.json`,
+`primary/kept/<arm>.csv.gz` (8 files, 216 MB), every file under `pilot/`, and
+`tests/canonical/snmm_cell_floor/tune/tuning.csv` (`TUNING_SHA256`). New at registration:
+`verdicts.csv` (one row per unit, with `status` and `green` columns and the gate numbers) and
+`manifest.json` (hashes, the declaration snapshot, the run block from `run.json`, module hashes,
+the checkpoint digest, `declared_at` 1d13fcf3, `results_at` f24838c2).
+
+The adapter writes no `passed` or `property_passed` column:
+`test_every_verdict_writer_is_read_by_a_property_module` (`test_method_evidence.py:6211`) scans
+`tests/studies/*.py` for writes to those names (m8). A comment at the column definitions says so.
+
+`primary/draws.csv.gz` (recommended if (b) is built): one row per drawn draw and arm (`stream, law, n, gen_band, draw,
+arm, status, k_eff`, admission), about 2.5 million rows, derived without refits from the
+checkpoint chunks after checking their digest. With it, the fast suite recomputes kept-fit
+admission and failure shares. It narrows the trust boundary but does not close it: CI never sees
+the chunks, so it still trusts each draw's `status` and `k_eff` (m9). Bound that by:
+
+- a `k_eff` redraw audit that samples non-admitted draws as well as kept rows, so a falsified
+  exclusion is caught;
+- recomputing the kept set as exact draw ids in canonical order;
+- recording the derivation script in the manifest's `modules`.
+
+### 7.3 Recomputation
+
+The adapter `tests/studies/snmm_few_folds_record.py` imports the declared module and calls its
+gate functions on committed files. Inputs: the kept tables, the law truths, the failure
+aggregates (or `draws.csv.gz`), `pilot/sizing.json`. It never reads `decision.json`, `g2.json`,
+`cells_*.csv` or `verdicts.csv` as input. Steps: recompute `covered` from `ci_lower`, `ci_upper`
+and the declared truth (the stored column is ignored); build the variants (`variant_rows`);
+cells (`kept`, `covered`, `clopper_pearson`, `failure_share`, paired `width_ratio`, point SE
+ratio; `gated_status` or `floor.cell_status`; exactly R kept fits per cell); G1 (`arm_floor`,
+`g1_outcome`); G2 and witnesses at n = 500 (`g2_reading`, `inconclusive_reasons`,
+`repair_credit`, `actions`, `decisive_unresolved` empty, confirmation empty); the sizing chain to
+R = 7,200; then compare with `verdicts.csv` (exact on statuses and counts, 1e-9 relative on
+floats) and with every gate field of `decision.json` and `cells_final.csv`. Bootstrap-only
+descriptive columns are hash-pinned and labelled descriptive. Streamed per arm: the naive pass
+peaks at 5.2 GB, over the 1,536 MiB per-test limit (`tests/memory_budget.py:64`).
+
+### 7.4 Units and citations
+
+Unit ids are `/`-separated and contain no `:`, because citations are split with
+`partition(":")` (`test_support_row_citations.py:54`) (m2). Variants use `@`:
+
+| unit | example | green when |
+| --- | --- | --- |
+| G1 cell | `g1/glm_k2_r11/r04/n500/5-10` | `pass`, or `conservative` for a repeated arm |
+| G1 arm outcome | `g1/spline_k2_r11` | `pass` |
+| G2 reading | `g2/glm_k2_r11` | `pass` (lower end >= -0.005) |
+| witness | `witness/glm_k2`, `witness/spline_k2_r11@draw0`, `witness/glm_k2_r11@indep` | the witness fails as declared |
+| action | `action/repeated` | its value is a licensing value |
+| study | `inconclusive`, `return_to_review` | the list is empty |
+| descriptive | `g1/spline_k2_r11@mean/...`, threshold and stratified pilot arms | never green or red; not citable |
+
+A citing row must cite the action unit, every witness, `inconclusive`, the G1 and G2 arm units of
+each gated arm, and the G1 cells of the laws on its key as `/`-bounded stems. G2 was declared
+pooled over laws at n = 500, so it has no per-law unit; per-law G2 is reported descriptively on
+the page. A cited unit must be green and citable. There is no shortfall route.
+
+`constants`: `structural._MIN_SINGLE_SPLIT_FOLDS == 5` from `action/single_split`,
+`structural._MIN_REPEATS == 11` from `action/repeated`. A fast test asserts each.
+
+Under (b), cite the few-fold `action/single_split` unit on `G42.two_nodes` and
+`G42.covariate_feature` as the 5-fold measurement, which makes the `_MIN_SINGLE_SPLIT_FOLDS`
+binding a real license (m7). Under (d) the optional 5-fold arm (2.3) does this instead.
+
+### 7.5 Guarantees
+
+| guarantee for standard records | how a decision record keeps it |
+| --- | --- |
+| pre-declared gates | `declaration()` snapshots every constant a gate reads; `manifest.declaration` stores it; a fast test requires equality. That the declaration predates the results is checked once at registration from git (run head df6db2e7 descends from 1d13fcf3 and precedes both results commits; `run.json` `key.code` equals the trees there). The snapshot covers constants, not gate logic: every verdict currently passes, so a loosened `gated_status` or `g1_outcome` would change no output and pass CI. That is the same as for standard records, so it is acceptable; the real-data mutation controls (7.6) are the sensitivity check (m10) |
+| provenance hashes | `manifest.sha256` covers every decision file; module hashes are recorded and not gated; result-neutral edits go in `provenance-revisions.md` |
+| seed audit | the record's module is a seed owner in `test_study_seed_roots.py` (roots 2026121001 to 2026121006); a `k_eff` redraw audit with no fit on kept and non-admitted draws |
+| no post-hoc instrument | no `Margins`, truth rows, property families or framework SE band; a test refuses a record that defines one; `licenses` names only values `actions()` can return |
+| red-cell owner | `red_cells.red_rows` gains a decision branch: a red gated or reference unit is a red row with an owner |
+| comparator | none; a test refuses `pending_reference` |
+
+### 7.6 Tests for (b)
+
+A toy decision record in `tmp_path` (`tests/unit/test_decision_records.py`, `ONCE`), with
+controls that must each fail: a decision edited to pass while a cell fails; `decision.json`
+edited with cells intact; `verdicts.csv` edited; a missing cited unit and a stem ending inside a
+name (`g1/glm_k2`); a cited descriptive or failing unit; a row without its action; `G2_MARGIN`
+flipped (snapshot and recomputation); the `draw0` witness neutralized; 0.05 added to a truth; a
+kept row's `draw` shifted; a record with margins or a comparator; an inconclusive record cited; a
+red gated unit without an owner.
+
+The real record (`tests/unit/test_snmm_few_folds_record.py`, `ONCE`): hashes, declaration,
+constants, full recomputation streamed per arm (target under 1.5 GiB rise and about 30 s), the
+sizing chain, the `k_eff` audit, and in-memory mutation controls:
+
+- shift `ci_lower`/`ci_upper` of 5% of one gated cell's rows off the truth, or move that law's
+  truth: the cell and the action change (the stored `covered` column is ignored, so it is not
+  mutated) (m3);
+- `G2_MARGIN` to 0: glm_k5 and spline_k5 fail G2 and `action/single_split` changes;
+- the no-spread arm passing is recorded as `repair_credit = aggregation`, not as a control.
+
+### 7.7 PRs and effort for (b)
+
+The kind has no consumer until a row cites it, and `evidence_slugs()` feeds
+`test_every_registered_study_is_row_evidence_or_exempt`. So either one PR carries the kind and the
+rows, or the kind's PR adds a temporary `EXEMPT_STUDIES` entry for the record that the rows' PR
+removes (m4). Recommended: one PR for the kind and the registration, one for the rows.
 
 | part | days |
 | --- | --- |
-| framework kind: dataclass, registry union, manifest writer and reader, unit table, citation and greenness tests, red-cell ledger branch, constants, seed-audit hook, controls on the toy record (section 6.1) | 2.0 to 2.5 |
-| few-fold adapter, memory-bounded recomputation, sizing chain, `k_eff` redraw, registration (`verdicts.csv`, `manifest.json`), real-record tests; D4 `draws.csv.gz` from the checkpoint branch +0.5 | 1.0 to 1.5 |
-| support-key options, two rows, support cases, label tests and controls | 1.0 |
-| docs: evidence page with generated blocks, grid derivation for the decision kind (the gnarliest part: `test_method_evidence` is 6,478 lines), matrix, evidence.md, SNMM page, user guide, release notes, `method-benchmarking`, invariants, descriptions, claims, docs-impact, `nox -s docs` | 1.5 to 2.0 |
-| plan review, implementation review, CI fixes (tiers, budget, memory) | 1.0 to 1.5 |
-| **total** | **6.5 to 8.5** |
+| framework kind, registry union and every `registered()` consumer, claims branch, manifest, unit grammar, citation and greenness tests, red-cell branch, constants, seed hook, toy controls | 2.5 to 3.0 |
+| few-fold adapter, streamed recomputation, sizing chain, `k_eff` audit, registration; `draws.csv.gz` +0.5 | 1.0 to 1.5 |
+| key options, rows, cases, label tests (section 3; shared with (d)) | 1.0 |
+| docs: evidence page with a decision branch of the generator, decision grid derivation (`test_method_evidence.py` is 6,478 lines), matrix, SNMM page, user guide, release notes, `method-benchmarking` "Decision studies" section, invariants, descriptions | 1.5 to 2.0 |
+| reviews and CI | 1.0 to 1.5 |
+| **total, with Eric's exception** | **7.0 to 9.0** |
+| per-estimand licensing on `SupportRow` and `support_for`, if no exception | +1.5 to 2.5 |
 
-Two PRs, stacked on the few-fold results PR, which must merge first (it also carries the D9 (b)
-library change):
+## 8. F10 (cell floor) as a decision record
 
-- PR-A: the kind and the few-fold registration, with no label change;
-- PR-B: the key options, the rows and the label docs.
-
-F10 (section 8) is PR-C, at +1 to 1.5 days.
-
-Risks:
-
-- **D1 transfer.** The main scientific risk. One estimand per law licenses a whole fit. It is
-  mitigated by theory, by the worst-case choice of estimand, by citing the base study and by a
-  stated limit, but it is still an extrapolation. If a later study of levels and contrasts reads
-  red, the row goes and the label falls back.
-- **Framework creep.** A second evidence kind tends to grow toward the first. Keep it narrow: no
-  emulated standard artifacts, gated-only, no shortfall route, licensing only through declared
-  actions, a fixed unit grammar. Review against that list.
-- **Precedent.** Decision studies are cheaper to declare than standard records. The kind must
-  not become a way around the framework's calibration rules. Mitigations:
-  - the record requires witnesses that must fail, a recorded design review (the plans review
-    files) and empty inconclusive;
-  - `method-benchmarking.md` says a decision record fits when the claim is a *decision* (a
-    floor, a paired non-inferiority against the shipped default, a constant), not an absolute
-    calibration claim the standard properties already express.
-- **CI cost.** About 30 s and, if done naively, 5 GB. Streaming per arm is a requirement, not an
-  optimization. The 216 MB of kept tables are read once per CI run in the `once` tier.
-- **Float drift.** CP intervals and `norm.ppf` go through floating library versions. Use
-  tolerances on floats and exactness on counts and statuses. Flip-prone variant `covered`
-  values (about 0.002 expected flips over two million rows, per the `slim` docstring) touch
-  only descriptive variants, so the comparison of variant G2 readings needs a tolerance of a
-  few pairs, or variants compared at the status level only.
-- **Trust boundary without D4.** Admission and failure counts are aggregates. This is mitigated
-  by consistency checks and the seed audit. D4 closes it.
-- **Dependency on F10.** The bands are centred on F10's floor and use its tuning. If F10 is ever
-  regenerated with another floor, this record is stale. `depends_on` plus a test that
-  `REGISTERED_FLOOR` equals F10's recomputed floor makes that visible (simplest with section 8).
-- **Spline efficiency cost.** It is not a validity risk. Users choosing 2 x 11 with flexible
-  learners at n near 500 get intervals up to 13% wider than 10 folds. The limits say so. 10 folds
-  remains the default and the cheaper valid choice.
-
-## 8. Should F10 (cell floor) become a decision record?
-
-Yes, as PR-C after the kind lands, not as row evidence. Reasons:
-
-- It sets a library constant (`CELL_INFORMATION_FLOOR = 5`) that every supported SNMM fit sits
-  behind. The few-fold record's bands and its inconclusive check read that floor.
-- Its only fast check today (`test_registered_primary_sets_the_shipped_floor`) recomputes
-  statuses from the committed cell *readings*, so it trusts their coverage counts. As a decision
-  record it recomputes from `primary/kept.csv.gz` (28 MB) and the committed chunks (full layout:
-  59 MB, so admission is recomputable without D4), and hash-pins everything.
-- It uses `constants` and `depends_on` (section 2.5), so the few-fold record's dependency on its
-  floor becomes a checked relation.
-
-It licenses no support row, so it joins `EXEMPT_STUDIES` with the reason "sets a refusal constant
-and licenses no label". Effort: 1 to 1.5 days, mostly its adapter (boundary and confirmation
-stages) and its page. It is a stand-alone improvement. If PR-C slips, PR-A and PR-B do not depend
-on it, except for the `depends_on` check, which then reads F10's `decision.json` floor as a pinned
-value.
+Only if (b) lands for a TMLE consumer, as an optional follow-up. It should not gate any repeated
+row. F10's floor is already checked by `test_registered_primary_sets_the_shipped_floor`
+(`test_snmm_cell_floor_design.py:674`). As a decision record it would recompute from
+`primary/kept.csv.gz` and its committed chunks (full layout, so admission is recomputable) and
+bind `CELL_INFORMATION_FLOOR == 5` through `constants`. That is worth 1 to 1.5 days only once the
+kind exists. It would join `EXEMPT_STUDIES` ("sets a refusal constant and licenses no label").
 
 ## 9. Comparison
 
-| | (a) standard record, truth rows reported-only | (b) decision record (this plan) | (c) document only |
-| --- | --- | --- | --- |
-| instrument | the framework's truth rows and calibration property rule, which the study never declared. G2 (paired against the shipped 10-fold arm, margin -0.005) has no framework analog: paired rows are against an external implementation with margin -0.025. Witnesses that must *fail* G2 have no analog. The k_eff band admission and crediting have no analog in `replicates` | exactly the declared instrument | exactly the declared instrument, unrecomputed by the label system |
-| post-hoc risk | high. Truth rows and the SE band must be declared reported-only after the result, or they publish red (section 0: most single-split cells, including the 10-fold references that `G42.two_nodes` already supports) | none: snapshot, recomputation and pre-run declaration | none |
-| statistical strength of the label | weaker than (b): loses G2 or mis-maps it | full declared strength, recomputed from fits on every CI run | no label |
-| user-visible result | `supported`, on an instrument that is partly post hoc | `supported` on the two measured keys, `experimental` elsewhere with a precise reason | `experimental`, with a reason that can cite the study ("measured, no support row") |
-| effort | 4 to 7 days: reshape 2.4 million kept rows into replicates, invent scenario and property mappings, plus owners for the red rows it creates | 6.5 to 8.5 days, plus 1 to 1.5 for F10 | about 0.5 day: page section, SNMM docs, release note, reason text |
-| reuse | none: the next decision study hits the same wall | F10 now, and the D7 audits of LTMLE, SDR, IPSI and TMLE at 2 folds are likely decision studies | none |
+Statistical merit first, then effort (project rule: choose on theoretical and statistical
+merit, not on cost).
 
-On statistical merit, (b) is the only option that both licenses the label and keeps the
-instrument as declared. (a) is strictly worse than (b): it is post hoc, loses G2, and publishes
-red verdicts on supported configurations. (c) is fully honest and cheap, and the right answer
-whenever the claim behind the row (D1) is not accepted. On engineering merit, (b) costs about
-7 days. That buys F10's stronger check, a constants binding, and a route for the likely D7 audit
-studies. Spent only to flip one label, it would be expensive.
+| | (a) standard record from the few-fold data | (b) decision record | (c) documentation only | (d) repeated supplement |
+| --- | --- | --- | --- | --- |
+| what the licensing cells measure | the node-2 weak-cell blip only | the node-2 weak-cell blip only | nothing licensed | every estimand label on both keys, plus a contrast ladder |
+| meets the coverage rule | no | no, unless per-estimand licensing (a label few fits reach) or Eric's exception | yes (licenses nothing) | yes |
+| instrument | post hoc: truth rows and the SE band were never declared, and turn the 10-fold references red; G2 and the must-fail witnesses have no analog | exactly as declared, recomputed every CI run | as declared, not recomputed by the label system | the base study's declared rules, the same instrument as the `G42` rows it extends |
+| thin-cell evidence (k_eff 5 to 20) | yes | yes | cited on the page | no new measurement; the few-fold study is cited, as the base rows rely on F10 |
+| statistical risk | high | the transfer to unmeasured estimands, k_eff, n and pooled laws | none | the SE band under the median rule's conservatism (2.4), settled by the pilot before the run |
+| user-visible result | `supported`, on a partly post-hoc instrument | `supported` on the two keys (exception) or for one estimate kind (per-estimand) | `experimental`, with a reason that cites the study | `supported` on the two keys, `experimental` elsewhere with a precise reason |
+| compute | none | none | none | about 8.5 CPU-hours (10 with the 5-fold arm) |
+| effort | 4 to 7 days | 7 to 9 days, or 8.5 to 11.5 without the exception | 0.5 day, plus 1 day of key options shared with (b) and (d) | 4 to 5 days after (c) |
+| reuse | none | F10, and the D7 audits if they are decision studies | none | the pattern of `repeated-cross-fitted-longitudinal` |
+| fits the 2026-11-14 line | no | weakly: a new framework whose only consumer now is non-TMLE | yes | yes: it validates a shipped path on the row Eric asked for, with standard machinery |
 
-## 10. Open decisions for Eric (recommended first)
+**Recommendation: (c) now, then (d).** On statistical merit (d) is the only route whose licensing
+cells measure every estimate the row covers, so it satisfies the coverage rule outright. It uses
+the same declared instrument as the `G42` rows it extends, so the repeated and single-split rows
+mean the same thing. (b) keeps the few-fold instrument exactly, but that instrument measured one
+estimate per law. It can license the fit only by an exception that states four transfers, or
+license one estimate kind through new library machinery. (a) is post hoc and strictly worse than
+(b). (c) is honest but licenses nothing. The few-fold study's thin-cell paired result adds what
+(d) lacks, and it is cited as information. On effort, (d) is also cheaper than (b) (4 to 5 days
+and about 8.5 CPU-hours, against 7 to 11.5 days), so merit and cost agree. Build (b) only when a
+TMLE row needs it.
 
-- **D1 transfer:** license the whole repeated fit (blips, reference mean, levels, contrasts) on
-  the measured keys, citing both studies with the stated limit (recommended); or do not license,
-  and do (c).
-- **D2 covariate-feature key:** add `G42.repeated_covariate_feature` from the additive law's
-  cells under the pooled G2 (recommended); or license the two-node binary key only.
-- **D3 split count:** `repeats >= 11`, odd and even, as a range (recommended: the median rule
-  stays valid as S grows, and the limits say only 11 was measured); or 11 only.
-- **D4 draws table:** commit `primary/draws.csv.gz`, derived from the checkpoint chunks with
-  their digest checked, so admission and failure shares recompute (recommended); or accept the
-  aggregate trust boundary.
-- **D5 F10:** register the cell-floor study as a decision record in PR-C (recommended); or leave
-  its hand-written check.
-- **D6 grid family:** "Cross-fitting and CV-TMLE" by the placement rule (recommended); or the
-  longitudinal family beside `structural-nested-mean`.
+## 10. Effort, PRs and risks
+
+| PR | content | days |
+| --- | --- | --- |
+| PR-1 | (c) docs; key options of section 3 with their refusal fix (distinct splits), cases and label tests; no row | 1.5 |
+| PR-2 | (d) declaration and design test, plans design review, pilot and sizing, run (about 8.5 to 10 CPU-hours), registration with support records, the two rows, docs (section 6.1) | 3.5 to 4.5 |
+| **total** | | **5 to 6** (of which (d) proper is 4 to 5) |
+
+Both stack on the few-fold results PR, which must merge first (it carries the D9 (b) library
+change and the decision files the limits cite). PR-1's library diff is small (key options and the
+distinct-count refusal). Hot files: `_support_rows.py`, `_support.py`, `validation-grid.md`,
+generated `red-cells.md`, `tests/tiers.py`, `tests/docs_map.py`. Generated pages are regenerated
+last, after a `main` merge.
+
+Risks:
+
+- **SE band (d).** The median variance adds the split spread, so an SE ratio above about 1.05
+  on a label would fail the upper band at any affordable R. The pilot measures it before the
+  design is declared (section 2.4). If a label is too close, the design review narrows the row
+  or makes that label diagnostic before the run.
+- **Transfer to thin cells (d).** (d) measures thick cells. The repeated rows then rest on the
+  cell floor for thin cells, as the base rows do, and the few-fold study measured that regime at
+  2 x 11 for the node-2 blip. The limits say so.
+- **Library behaviour change (PR-1).** Counting distinct splits makes the refusal stricter for
+  duplicate frozen splits or seeds. That is a fix, not a compatibility issue (no backward
+  compatibility). It is a refusal of a composition the code computed wrongly as 11 splits.
+- **Spline efficiency.** Not a validity risk. Users choosing 2 x 11 with flexible learners near
+  n = 500 got intervals up to 13% wider than 10 folds in the few-fold study. The limits say so.
+  10 folds stays the default.
+- **Float drift.** None special: (d) reads through the standard framework's tolerances.
+
+## 11. Decisions for Eric
+
+- **E1. Should a repeated SNMM row cover only what its cells measured (no whole-fit exception)?**
+  Recommended: yes, keep the rule, and license through (d).
+- **E2. Should the covariate-feature key get a repeated row too (`G42.repeated_covariate_feature`,
+  from the `l` setup)?** Recommended: yes. It costs about 1 CPU-hour of the (d) run (the `l` setup), with no
+  other work.
+- **E3. Should the split-count range cover odd counts of at least 11, with even counts left
+  `experimental`?** Recommended: yes.
+- **E4. Should repeated fits from user-supplied `frozen_folds` stay out of the repeated rows, with
+  duplicate splits counted once?** Recommended: yes.
+- **E5. Should (d) also measure 5-fold single splits, so the shipped `G42` rows' 5-fold floor rests
+  on cited cells?** Recommended: yes, for about 1.3 CPU-hours more.
+- **E6. Should the decision-record kind (b) wait for a TMLE consumer (the D7 audits), with F10's
+  conversion only after it?** Recommended: yes.
