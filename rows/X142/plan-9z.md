@@ -373,14 +373,18 @@ prediction:
   runs everything `evaluate` checks before it fills arrays, and returns the rule:
   - `refuse_msm_functions`, the data-bound functions' `check_data` and `_check_support`;
   - the dose-range refusal and `msm_rule`;
-  - the design and the weights at the first node and at the observed dose, which run
-    `_arm_design`'s and `_arm_weights`' shape and finiteness checks on the user's
-    functions.
+  - the design and the weights at the observed dose and at every coarse node, one node at a
+    time. These run `_arm_design`'s and `_arm_weights`' shape checks, plus the refusals that
+    `MSMSet.__post_init__` makes on the arrays (`msm.py:1271-1284`): a non-finite design, and
+    a non-finite or negative weight;
+  - the rank of the projection (`_check_rank`, `msm.py:1321-1325`), from a Gram matrix
+    summed over the coarse nodes as they are evaluated, as `MSMSet.gram` sums it.
 
   `_fit_nuisances` calls it eagerly and hands its rule to the deferred `evaluate`.
   `evaluate` keeps its own checks, so a direct call is unchanged. A user function that fails
-  only at a later node still raises after the mechanism fit. That is stated in the
-  docstring.
+  only at a fine (doubled-rule) node still raises after the mechanism fit, and the
+  docstring says so. `precheck` evaluates the user's functions once more per coarse node,
+  `(n, p)` at a time, which is small beside the fit.
 - `_plan_draw` (`tmle.py:3103`) calls `precheck` in place of `evaluate`. Today
   `planned_fits()`, which the memory guard never checks, builds every by-row array for a
   moment:
@@ -440,25 +444,26 @@ The fix:
   accepted;
 - the curve's refusal carries the `LEARNERS` sentence.
 
-The node phase keeps its unmargined count. Its measured ratios are 0.80 to 0.96, the same as
-Part A's.
+The node phase keeps its own 1.25 margin (`_MEMORY_MARGIN`, `dose_response.py:346`). Its
+measured ratios are 0.80 to 0.96, the same as Part A's. The margin moves Part C's admission
+point: the 100k x 17-bin table, about 5.9 GB, is predicted at about 8 GB, still under the 15 GB
+machine. Section 3's defaults cells are read on the margined figure.
 
 **D3. The curve's node count charges workers to an in-sample fit.** `node_memory`
 (`dose_response.py:337`) adds the parallel jobs' term whenever `n_jobs > 1`. In sample
 (`n_folds` = 1) no worker runs. The in-sample cells at `n_jobs` = 2 predicted 2.7 to 2.9 times
 the same cells at `n_jobs` = 1 (997 against 374 MB at 20,000 rows and 17 bins), and their
 traced peaks and wall times were the same. Under Part C's default budget that refuses fits
-that would fit. The term applies only when `n_folds > 1`.
+that would fit. The term gets an explicit `n_folds > 1` guard (`min(n_jobs, n_folds)` is already
+1 in sample, but the term is still added once), and a golden pins it.
 
-**How the grid is read.** On the traced peak less the prepared data, because the guards
-predict the peak "above the prepared data". `recalibrate.py` takes a snapshot whenever the
-traced peak rises by 0.5% (checked every 50 ms), and it subtracts the allocations at the last
-snapshot whose innermost `cleverly` frame is in `causal_data.py` (the prepared
-data's own arrays; a fit's gather of them is allocated in the fit's frames and stays counted). It reports `traced`,
-`data` and `ratio = (traced - data) / predicted`. Learner memory is not subtracted: the guards
-are upper bounds of the whole fit, learner memory included through the margin. The cross-fitted
+**How the grid is read.** On the raw traced peak, which includes the prepared data and the
+learner's working memory: the guards are upper bounds of the whole fit, learner memory
+included through the margin. `recalibrate.py` reports the raw ratio. The cross-fitted
 `n_jobs` = 2 curve cells run their folds in loky workers, which tracemalloc cannot see, so they
-are reported but bound nothing. The grid's bound claims rest on the `n_jobs` = 1 cells.
+are reported but bound nothing. The grid's bound claims rest on the `n_jobs` = 1 cells. With
+the margin, both D2 cells read about 0.77 raw (880 against 1.35 x 842.6 MB, and 1,813 against
+1.35 x 1,737.6 MB).
 
 **Tests:**
 
@@ -470,8 +475,9 @@ are reported but bound nothing. The grid's bound claims rest on the `n_jobs` = 1
   with the eager order and below with the deferred one. The PR records both readings, and if
   no cell that size separates them, the ordering spy stands alone and the PR says so.
 - `precheck` raises every refusal `evaluate` raises before its arrays: a logit link with an
-  outcome outside [0, 1], a missing dose range, a weight function returning the wrong shape
-  or a non-finite value, a refused function declaration. `_plan_draw` makes no `(n, K)`
+  outcome outside [0, 1], a missing dose range, a weight function returning the wrong shape,
+  a non-finite value or a negative weight, a non-finite design, a rank-deficient design, a
+  refused function declaration. Each one is raised before any learner fits. `_plan_draw` makes no `(n, K)`
   array: a spy on `MSMSet.evaluate` sees no call from `planned_fits`.
 - D2: golden values of `density_fit_memory` move by the matrix term; the curve's refusal at a
   1-byte budget names the margined density phase and carries the `LEARNERS` sentence.
