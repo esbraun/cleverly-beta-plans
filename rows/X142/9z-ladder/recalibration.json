@@ -229,5 +229,164 @@
   "predicted": 212760000,
   "msm": 159268864.0,
   "ratio": 0.852
+ },
+ "msm/n20000/bins17/logit": {
+  "traced": 180363942,
+  "wall": 65.1,
+  "predicted": 212760000,
+  "msm": 159268864.0,
+  "ratio": 0.848
+ },
+ "msm/n20000/bins17/in sample": {
+  "traced": 166799895,
+  "wall": 6.2,
+  "predicted": 212760000,
+  "msm": 159268864.0,
+  "ratio": 0.784
+ },
+ "msm/n20000/binsdefault/base": {
+  "traced": 717464404,
+  "wall": 105.8,
+  "predicted": 888799749,
+  "msm": 335908864.0,
+  "ratio": 0.807
+ },
+ "msm/n20000/binsdefault/modifier": {
+  "traced": 1255425352,
+  "wall": 112.5,
+  "predicted": 938654464,
+  "msm": 873508864.0,
+  "ratio": 1.337
+ },
+ "msm/n20000/binsdefault/weight function": {
+  "traced": 1075918643,
+  "wall": 111.4,
+  "predicted": 888799749,
+  "msm": 739108864.0,
+  "ratio": 1.211
+ },
+ "msm/n20000/binsdefault/strata 3": {
+  "traced": 778264444,
+  "wall": 154.2,
+  "predicted": 968536613,
+  "msm": 335908864.0,
+  "ratio": 0.804
+ },
+ "msm/n20000/binsdefault/fold-wise": {
+  "traced": 717458996,
+  "wall": 107.3,
+  "predicted": 888799749,
+  "msm": 335908864.0,
+  "ratio": 0.807
+ },
+ "msm/n20000/binsdefault/logit": {
+  "traced": 717462594,
+  "wall": 111.5,
+  "predicted": 888799749,
+  "msm": 335908864.0,
+  "ratio": 0.807
+ },
+ "msm/n20000/binsdefault/in sample": {
+  "traced": 779555084,
+  "wall": 20.7,
+  "predicted": 986101733,
+  "msm": 335908864.0,
+  "ratio": 0.791
+ },
+ "curve/n5000/bins17/cross-fitted/jobs1": {
+  "traced": 129461212,
+  "wall": 7.3,
+  "predicted": 143136000,
+  "density": 46080000,
+  "nodes": 143136000,
+  "ratio": 0.904
+ },
+ "curve/n5000/bins17/cross-fitted/jobs2": {
+  "traced": 129732708,
+  "wall": 7.9,
+  "predicted": 218250000,
+  "density": 60758080,
+  "nodes": 218250000,
+  "ratio": 0.594
+ },
+ "curve/n5000/bins17/in sample/jobs1": {
+  "traced": 129451305,
+  "wall": 4.7,
+  "predicted": 143136000,
+  "density": 46080000,
+  "nodes": 143136000,
+  "ratio": 0.904
+ },
+ "curve/n5000/bins17/in sample/jobs2": {
+  "traced": 129450435,
+  "wall": 4.6,
+  "predicted": 291180000,
+  "density": 46080000,
+  "nodes": 291180000,
+  "ratio": 0.445
+ },
+ "curve/n5000/binsdefault/cross-fitted/jobs1": {
+  "traced": 183207338,
+  "wall": 12.0,
+  "predicted": 193324800,
+  "density": 80640000,
+  "nodes": 193324800,
+  "ratio": 0.948
+ },
+ "curve/n5000/binsdefault/cross-fitted/jobs2": {
+  "traced": 183403223,
+  "wall": 10.2,
+  "predicted": 313290000,
+  "density": 136011088,
+  "nodes": 313290000,
+  "ratio": 0.585
+ },
+ "curve/n5000/binsdefault/in sample/jobs1": {
+  "traced": 183202767,
+  "wall": 10.0,
+  "predicted": 193324800,
+  "density": 83201512,
+  "nodes": 193324800,
+  "ratio": 0.948
+ },
+ "curve/n5000/binsdefault/in sample/jobs2": {
+  "traced": 183202390,
+  "wall": 9.5,
+  "predicted": 455340000,
+  "density": 83201512,
+  "nodes": 455340000,
+  "ratio": 0.402
+ },
+ "curve/n20000/bins17/cross-fitted/jobs1": {
+  "traced": 347047082,
+  "wall": 32.1,
+  "predicted": 374000000,
+  "density": 154560000,
+  "nodes": 374000000,
+  "ratio": 0.928
+ },
+ "curve/n20000/bins17/cross-fitted/jobs2": {
+  "traced": 389764166,
+  "wall": 20.6,
+  "predicted": 633240000,
+  "density": 246028560,
+  "nodes": 633240000,
+  "ratio": 0.616
+ },
+ "curve/n20000/bins17/in sample/jobs1": {
+  "traced": 347034645,
+  "wall": 15.5,
+  "predicted": 374000000,
+  "density": 154560000,
+  "nodes": 374000000,
+  "ratio": 0.928
+ },
+ "curve/n20000/bins17/in sample/jobs2": {
+  "traced": 347035413,
+  "wall": 15.1,
+  "predicted": 997200000,
+  "density": 154560000,
+  "nodes": 997200000,
+  "ratio": 0.348
  }
 }

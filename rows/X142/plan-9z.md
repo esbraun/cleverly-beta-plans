@@ -1,6 +1,6 @@
 # X142 9z plan: the dose-response curve and the continuous-dose MSM at 100k rows (X158-F9)
 
-Rev 4.3, 2026-12-17. Fix-table entry 9z, finding
+Rev 4.4, 2026-12-17. Fix-table entry 9z, finding
 [X158-F9](../../external-review/library-audit-2026-12-06/findings/X158-F9.md), evidence
 `audit-evidence-X158.md`, re-baseline `9z-pilot/README.md` (cleverly-tmle main 7deec9b9, after
 part 2's table fill and part 3's guard). Rev 4 answers the reviews of revs 1 to 3: the MSM's targeting
@@ -330,6 +330,48 @@ estimand, rule, seed or threshold changes.
 - The refusal message names which term is over (nodes or density table) and the memory it
   compared against, and keeps its ways out.
 
+### Part D (rev 4.4): the MSM's by-row arrays wait for the treatment mechanism
+
+Found by the recalibration grid on merged main 62208b6f
+(`9z-ladder/recalibration.json`). An `MSM.linear` with a weight function, at n = 20,000 with
+default bins, traced 1,076 MB against a guard prediction of 889 MB (ratio 1.21). Every other
+cell read 0.60 to 0.95. The peak-site probe puts the peak 8.8 s into a 141 s fit, inside the
+density's fold loop. The hazard table was 626 MB there, and the `MSMSet`'s by-row arrays were
+358 MB beside it: the clever weights `(n, K)` (`msm.py:1408`), the massed weights
+(`msm.py:1424`) and the fine weights (`msm.py:1433`). `TMLE._nuisances` evaluates the
+`MSMSet` (`tmle.py:7784`) before `fit_nuisances` fits the mechanism. The guard's mechanism
+phase, `MARGIN * mechanism + (R - 1) msm_one` (`_memory.py:8-9`), says that "the phase holds
+no array of the current draw's MSM". That has been false since the MSM was first evaluated
+there. Before Part B, every layout held its full arrays at that point. After Part B, only
+by-row layouts (modifiers, weight functions) hold anything, so the miss now shows only on
+them.
+
+The fix brings the code in line with the count, and lowers the peak instead of raising the
+prediction:
+
+- `fit_nuisances` takes `msm` as an `MSMSet` or a zero-argument callable that builds one. It
+  reads the MSM only in the outcome stage (`_nuisance.py:3412-3565`: `continuous`, `arms`,
+  `dose_values`, the node arms) and stores it on the `NuisanceEstimates` (`3630`). A callable
+  is called once, at the start of the outcome stage, after the treatment mechanism and every
+  other mechanism have returned. `TMLE._nuisances` passes `partial(self._msm, data)`.
+  Discrete MSMs and the other callers keep passing the evaluated set. The by-row arrays then
+  coexist with the outcome fold loop's gathers, which is the nuisance phase that already
+  counts `msm`, and no longer with the hazard table.
+- `_plan_draw` (`tmle.py:3103`) evaluates the whole `MSMSet` for its refusals and drops it, so
+  `planned_fits` holds the by-row arrays for a moment (about 0.8 GB per 100,000 rows at
+  `K` = 1,000 with a weight function). It keeps that call: the refusals are the reason for
+  it, `planned_fits` makes no fit, and the arrays are freed before it returns. This is
+  recorded as a known transient, not changed here.
+- Tests:
+  - A traced bound cell where the mechanism phase is the largest: a weight function, many
+    density bins, the guard's `predicted` above the traced peak. A mutant that passes the
+    evaluated set where the callable is (the eager order) must break it.
+  - The fit's estimates are unchanged: byte-identical against main on the identity
+    script's weight-function and modifier fixtures, at one tile. The order of construction
+    changes no arithmetic.
+- The recalibration cell is rerun on the fix, together with the grid's other by-row cells,
+  and must read under 1.0.
+
 ## 3. Measurements and acceptance
 
 The cells run on the cloud machine (4 cores, 15 GB) through the X145 harness and the X158 routes,
@@ -490,6 +532,7 @@ table); `settings.md` (`max_memory_bytes` on the curve and the study route); the
 1. Part A, with its 10k pilot and a 100k x 17-bin peak probe, then its PR.
 2. Part C (small; its own PR, which can open beside Part A's).
 3. Part B, with the fixture comparison and the study replay, then its PR.
-4. The ladder on the merged code, R1 last, then the results PR, which closes 9z.
+4. Part D (rev 4.4), found by the recalibration grid, with its traced cell, then its PR.
+5. The ladder on the merged code, R1 last, then the results PR, which closes 9z.
 
 Each PR is measured before it opens.
