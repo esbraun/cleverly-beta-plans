@@ -77,12 +77,17 @@
   overhead, 219 s (wall 242.1, learner 23.0) against 120 s. MSM 100k overhead 81 s. Exponents
   1.18/1.07 (curve), 1.05/1.00 (MSM). Defaults at 100k refused by both guards. Profile
   `9z-ladder/profile-c100.txt`: 96 s covariate copies per node design, 27 s `_fluctuate`.
-- Plan rev 4.5 adds Part E (E1 row-block layout reusing each slot's covariates, read-only
-  predict view with a fallback; E2 one logit per tile). Opus plan review running.
-- Open PRs: none (plans branch `claude/x142-9z-recal` holds rev 4.5 and the ladder records).
+- Plan rev 4.6 Part E (plans #1675): E1 node designs by row block (covariates once per slot,
+  read-only chunk with retry and sampled byte check), E2 one logit per tile, E3 density read per
+  node. Code on cleverly-tmle branch `claude/x142-9z-e`, PR #1198 (implementation review READY).
+  Probe on the head: `Z-c100-b17` overhead 72.3 s (wall 87.7, learner 15.5; was 219). Replays
+  main against head: curve study 12 fits identical (`9z-measurements/curve-identity-E.json`),
+  MSM 3,270 values identical (`msm-identity-E.json`).
+- Open PRs: cleverly-tmle #1198 (CI). Plans branch `claude/x142-9z-results` holds the replays.
 - Running jobs: none.
-- Next step: Part E after review READY (code, tests, study replay, PR, merge); then rerun the
-  curve and MSM cells, then R1 (`17-*`, `18-*`), then the results PR that closes 9z.
+- Next step: merge #1198 on green; rerun the curve and MSM 17-bin cells and Z-chunk on the
+  merged main (`run_ladder.sh` with a fresh out/ for those ids), then R1 (`17-*`, `18-*`), then
+  the results PR that closes 9z.
 
 ## Log
 
