@@ -469,6 +469,13 @@ Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, que
 - 2026-12-16 08:2x: X179-F1 merged (cleverly-tmle #1169, 90cf30d4): `learners()` prices its refitting checks before they run (default-library fit counts, time once X138 COSTS land) and names `alternatives=`, `checks=`, `plan_only=True`; fix-table 9u (X179-F1) removed.
 - 2026-12-16 15:2x: X179 confirmed F4 and F7 fixed by X142 part 1 (cleverly-tmle #1184): point history 443 MB above the fit at 100k x 100 (was 1,232), plan only 58 MB, the printed estimate covers the whole call, remaining redraw time accepted by Eric; fix-table 9v removed.
 - 2026-12-17 23:5x: X179 closed: F1 (cleverly-tmle #1169), F2/F6 and F3's learner half (#1157), F3's censored PIT half (X131 Part C #1173, e067329e), F4/F7 (X142 part 1 #1184), F5 (`with_article` on main). Evidence kept in `external-review/library-audit-2026-12-06/evidence/X179/`.
+### X131 (closed 2026-12-17)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 112 | X131 Survival nuisance calibration: censored PIT (D-calibration) of the fitted survival and censoring curves, global then local, then longitudinal and continuous-longitudinal forms; TMLE estimators only (Eric 2026-11-30); scope `rows/X131/scope.md` | in progress (thread "Resume X131 Parts B and C"); Part A done: censored PIT merged 2026-12-04 (cleverly-tmle #991, ee5d248d; study `survival-calibration-continuous`, all gates pass), engine underflow fixes #986 and #989, bootstrap underflow screen and rerun of the 52 flagged bootstrap fits #1000 (db62f9e7; no verdict moved); plan `rows/X131/plan.md`, rerun plan `rows/X131/plan-bootstrap-rerun.md`; progress `rows/X131/progress.md` | #981, #986, #989, #991, #1000 | Parts B and C resumed 2026-12-06 (thread "Resume X131 Parts B and C"); Part B plan `rows/X131/plan-B.md` rev 1, plan review next; then Part C plan |
+
+- 2026-12-07 02:3x: Fix-21 opened (row order 166) from X131 Part C P0: continuous-time hazards read follow-up past the last target; plan rev 1, thread "Fix continuous-time censoring fit window".
 
 ### X170 (closed 2026-12-17)
 
