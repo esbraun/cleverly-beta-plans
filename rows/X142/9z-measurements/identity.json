@@ -1,0 +1,147 @@
+{
+ "tolerance": {
+  "relative": 1e-10,
+  "absolute": 1e-13,
+  "fixtures": {
+   "relative": 1e-12,
+   "absolute": 1e-14
+  },
+  "columns": {
+   "quadrature_shift": 1e-08
+  }
+ },
+ "compared": 3264,
+ "keys": 32,
+ "largest": {
+  "relative": 7.297726589743238e-12,
+  "absolute": 1.5247678675223142e-09,
+  "where": "fixture/in sample, linear, identity/fit0/msm[(intercept)]/ic_norm"
+ },
+ "by_label": {
+  "psi": {
+   "absolute": 5.895950394574356e-12,
+   "relative": 3.3722537033842023e-12,
+   "largest": 2.731584284069511
+  },
+  "variance": {
+   "absolute": 4.453902524570452e-15,
+   "relative": 0.0,
+   "largest": 0.09805323153418664
+  },
+  "ic_norm": {
+   "absolute": 1.5247678675223142e-09,
+   "relative": 7.297726589743238e-12,
+   "largest": 1087.4264982739605
+  },
+  "replicate": {
+   "absolute": 0.0,
+   "relative": 0.0,
+   "largest": 2.0
+  },
+  "n": {
+   "absolute": 0.0,
+   "relative": 0.0,
+   "largest": 8000.0
+  },
+  "requested_replicates": {
+   "absolute": 0.0,
+   "relative": 0.0,
+   "largest": 4000.0
+  },
+  "failed_replicates": {
+   "absolute": 0.0,
+   "relative": 0.0,
+   "largest": 0.0
+  },
+  "truth": {
+   "absolute": 0.0,
+   "relative": 0.0,
+   "largest": 2.65
+  },
+  "estimate": {
+   "absolute": 5.895950394574356e-12,
+   "relative": 3.3722537033842023e-12,
+   "largest": 2.731584284069511
+  },
+  "std_error": {
+   "absolute": 5.525441215681326e-14,
+   "relative": 0.0,
+   "largest": 0.31313452625698535
+  },
+  "covered": {
+   "absolute": 0.0,
+   "relative": 0.0,
+   "largest": 1.0
+  },
+  "rejected": {
+   "absolute": 0.0,
+   "relative": 0.0,
+   "largest": 1.0
+  },
+  "quadrature_shift": {
+   "absolute": 6.966600281982632e-10,
+   "relative": 0.9799537297476932,
+   "largest": 7.121301474202031e-10
+  },
+  "hazard_converged": {
+   "absolute": 0.0,
+   "relative": 0.0,
+   "largest": 1.0
+  },
+  "remainder": {
+   "absolute": 0.0,
+   "relative": 0.0,
+   "largest": 0.015973829106212933
+  }
+ },
+ "base_raised": {
+  "fixture/weight function": "ValueError: output array is read-only"
+ },
+ "misses": [],
+ "passed": true,
+ "frozen_copy": {
+  "tolerance": {
+   "relative": 1e-10,
+   "absolute": 1e-13,
+   "fixtures": {
+    "relative": 1e-12,
+    "absolute": 1e-14
+   },
+   "columns": {
+    "quadrature_shift": 1e-08
+   }
+  },
+  "compared": 96,
+  "keys": 8,
+  "largest": {
+   "relative": 0.0,
+   "absolute": 0.0,
+   "where": null
+  },
+  "by_label": {
+   "psi": {
+    "absolute": 0.0,
+    "relative": 0.0,
+    "largest": 0.42609752674681256
+   },
+   "variance": {
+    "absolute": 0.0,
+    "relative": 0.0,
+    "largest": 0.0024259782859530257
+   },
+   "ic_norm": {
+    "absolute": 0.0,
+    "relative": 0.0,
+    "largest": 777.8264732580071
+   }
+  },
+  "base_raised": {
+   "fixture/weight function": "ValueError: output array is read-only"
+  },
+  "misses": [],
+  "passed": true
+ },
+ "base": "/tmp/wt-x142zc/src",
+ "head": "/tmp/wt-x142z/src",
+ "replicates": 3
+}

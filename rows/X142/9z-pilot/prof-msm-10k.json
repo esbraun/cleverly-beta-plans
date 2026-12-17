@@ -1,0 +1,1 @@
+{"cell_id": "z0-prof-msm-10k", "route": "../../rows/X142/X158-scale/dose_routes.py:msm", "data": {"family": "point", "n": 10000, "p": 100, "treatment": "continuous", "outcome": "binary"}, "learner": "L0", "repeats": 0, "route_options": {}, "wall_budget_s": 10800, "profile": true}

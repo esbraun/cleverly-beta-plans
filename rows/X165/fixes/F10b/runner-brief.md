@@ -39,7 +39,7 @@ Scratch: `/home/user/x165ff-run`, plus worktrees `/home/user/x165ff-ckpt` and
 | --- | --- | --- | --- |
 | 1 pilot | 2 (shards 1/2, 2/2) | 20.8, 18.7 | 5–6 h |
 | 1 size | runner A | 0.5–3 | 0.5–3 h |
-| 2 primary | 6 (shards 1/6 … 6/6) | 32–44 (29–41 without k3) | 10–13 h |
+| 2 primary | 12 (shards 1/12 … 12/12; rev 2026-12-17, R = 7,200) | about 582 in all; 30–40 per n = 2,000 shard | 9–13 h |
 | 3 decide | 1 | 20–50 (top-ups) | 3–13 h |
 
 Notes on the estimates:
@@ -228,7 +228,9 @@ $PY -c "import json,sys; from pathlib import Path; from tests.studies.snmm_few_f
 
 **Stop here.** Part 2 starts only on the coordinator's message.
 
-## Part 2: primary (runners 1 to 6, one shard each)
+## Part 2: primary (runners 1 to 12, one shard each)
+
+**Rev 2026-12-17.** The pilot's sizing rule set R = 7,200, not the 2,800 planned. The primary needs about 582 CPU-h (`sizing.json` `primary_cpu_hours`), so it runs on 12 shards, one `(law, n)` each, to keep every runner's share under 24 h. Sharding never changes a draw (`shard_of`).
 
 **Gates.** Do not start unless the coordinator's start message says so. `primary` refuses to
 start in two cases, and either refusal is a **STOP** to report:
@@ -238,35 +240,36 @@ start in two cases, and either refusal is a **STOP** to report:
 **`--accept-review`.** It is allowed only when the coordinator's start message quotes Eric's
 decision to run anyway.
 - Pass that quote verbatim as `--accept-review "<quote>"`.
-- The text must be byte-identical on all six shards: it enters the run key.
+- The text must be byte-identical on all twelve shards: it enters the run key.
 - Never write your own note.
 
 ```bash
-i=1   # runner k: i=k, k = 1..6
+i=1   # runner k: i=k, k = 1..12
 export DIRS="primary-$i"
 git -C /home/user/cleverly-tmle show origin/claude/x165-few-folds:tests/canonical/snmm_few_folds/pilot/sizing.json \
   > $OUT/sizing.json
-nohup $PY $M primary --sizing $OUT/sizing.json --output $OUT/primary-$i --shard $i/6 \
+nohup $PY $M primary --sizing $OUT/sizing.json --output $OUT/primary-$i --shard $i/12 \
   --jobs $(nproc --all) > $OUT/primary-$i.log 2>&1 & echo $! > $OUT/primary-$i.pid
 # only with Eric's quoted decision: add  --accept-review "<quote>"  (same text on every shard)
 ```
 
 - Done file: `$OUT/primary-$i/done.json`.
 - Progress: `"ls $OUT/primary-$i/chunks | wc -l"`.
-- Shard i draws one law at both n: 1 r04, 2 complement, 3 three_level, 4 product, 5 additive,
-  6 balanced.
+- Shard i draws one `(law, n)`: shards 1-6 are n = 500 and shards 7-12 are n = 2,000, each in
+  the declaration's `LAWS` order (`shard_of(law, n, 12)`). An n = 2,000 shard takes the most time,
+  about 30-40 CPU-h (9-13 h on 4 cores).
 - After `done.json`, run `$CKPT`.
 - **Report:** the shard, CPU-h, and the checkpoint commit. Then finish.
 
 ## Part 3: decide (one runner)
 
-1. **Restore the shards.** Start on the coordinator's message, after all six shards report. Then
-   pull the checkpoint branch and check that all six `done.json` exist.
+1. **Restore the shards.** Start on the coordinator's message, after all twelve shards report. Then
+   pull the checkpoint branch and check that all twelve `done.json` exist.
 
 ```bash
 export DIRS="primary-merge"
 git -C /home/user/x165ff-ckpt pull -q --no-rebase origin claude/x165-few-folds-ckpt
-for i in 1 2 3 4 5 6; do test -f /home/user/x165ff-ckpt/ckpt/snmm_few_folds/primary-$i/done.json \
+for i in $(seq 1 12); do test -f /home/user/x165ff-ckpt/ckpt/snmm_few_folds/primary-$i/done.json \
   || echo "STOP: shard $i not done"; mkdir -p $OUT/primary-$i \
   && cp -a /home/user/x165ff-ckpt/ckpt/snmm_few_folds/primary-$i/. $OUT/primary-$i/; done
 git -C /home/user/cleverly-tmle show origin/claude/x165-few-folds:tests/canonical/snmm_few_folds/pilot/sizing.json \
@@ -276,8 +279,7 @@ git -C /home/user/cleverly-tmle show origin/claude/x165-few-folds:tests/canonica
 2. **Run decide.**
 
 ```bash
-nohup $PY $M decide --inputs $OUT/primary-1 $OUT/primary-2 $OUT/primary-3 $OUT/primary-4 \
-  $OUT/primary-5 $OUT/primary-6 --sizing $OUT/sizing.json --output $OUT/primary \
+nohup $PY $M decide --inputs $(for i in $(seq 1 12); do echo $OUT/primary-$i; done) --sizing $OUT/sizing.json --output $OUT/primary \
   --checkpoint $OUT/primary-merge --jobs $(nproc --all) > $OUT/primary.log 2>&1 \
   & echo $! > $OUT/primary.pid
 ```

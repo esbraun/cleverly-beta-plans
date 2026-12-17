@@ -391,6 +391,15 @@ hazard fit, also plus 4 arrays of n x T x L x J (the walk's floor: current and t
 mechanism, events). Working copies above those are still cut and judged. The 3 GB line at R0 and
 R1 and the 8 GB line at 1M x 100 are unchanged.
 
+Amendment (Eric, 2026-12-17, decision cards in X142's thread; `rows/X142/plan-9z.md` section 4):
+for the dose-response curve and the continuous-dose MSM (X158-F9), each line (8 designs, 3 GB at
+R0 and R1, 8 GB at 1M x 100) counts, on top, the treatment density's largest training table
+(`8 x R x (c + h)` bytes plus `8 x R x 4` for its vectors, `R` the largest fold's record count,
+once per fold fitted at the same time) and the fit's node predictions (`8 n K` per copy: the
+curve one, the MSM two). At R1 the treatment learner's own copy of that table (CatBoost keeps
+about 0.8 x its bytes resident, `rows/X142/9z-ladder/catboost-probe/`) counts as learner memory.
+Every other copy is still cut and judged.
+
 ## 5. How an audit row runs
 
 - **Models.** The audit thread runs on the review model and effort of the project instructions:

@@ -1,0 +1,40 @@
+Thu Dec 17 11:02:26 2026    /tmp/claude-0/-home-user/0bbf6847-b4f9-52bd-aa82-a05f38628af9/scratchpad/9z/prof/c100/profile.prof
+
+         8846624 function calls (8778554 primitive calls) in 229.059 seconds
+
+   Ordered by: internal time
+   List reduced from 9646 to 30 due to restriction <30>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+    25990   96.206    0.004   97.754    0.004 cleverly/data/causal_data.py:388(fill_rows)
+     4781   27.414    0.006   29.723    0.006 cleverly/dose_response.py:599(_fluctuate)
+       10   27.133    2.713   27.252    2.725 cleverly/learners/density.py:1564(_long_expansion)
+      482   10.935    0.023   11.197    0.023 cleverly/learners/density.py:720(take)
+    16487    5.302    0.000    5.302    0.000 {method 'reduce' of 'numpy.ufunc' objects}
+     7750    3.691    0.000  118.023    0.015 cleverly/estimators/_nuisance.py:1828(flush)
+      474    3.475    0.007   16.524    0.035 cleverly/learners/density.py:915(_read_at)
+        6    3.329    0.555    4.069    0.678 /tmp/wt-plans-9z/external-review/library-audit-2026-12-06/harness/data.py:97(covariates)
+    13553    3.015    0.000    3.020    0.000 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/numpy/_core/_methods.py:96(_clip)
+     8140    2.602    0.000    2.730    0.000 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/sklearn/utils/extmath.py:166(safe_sparse_dot)
+     2648    2.436    0.001    2.439    0.001 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/numpy/lib/_shape_base_impl.py:607(column_stack)
+        8    2.295    0.287    4.352    0.544 cleverly/learners/density.py:764(_knots)
+      180    2.254    0.013    2.254    0.013 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/sklearn/_loss/loss.py:224(loss_gradient)
+    26000    2.091    0.000    2.111    0.000 cleverly/data/causal_data.py:410(_fill_edges)
+     1904    1.946    0.001    1.946    0.001 {method 'searchsorted' of 'numpy.ndarray' objects}
+      250    1.820    0.007    3.073    0.012 cleverly/inference/multiplier.py:590(_fill_multipliers)
+        2    1.786    0.893   49.164   24.582 cleverly/estimators/dose_response.py:229(_node_pass)
+       10    1.670    0.167   35.696    3.570 cleverly/learners/density.py:2209(fit_on)
+      180    1.645    0.009    1.654    0.009 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/sklearn/linear_model/_linear_loss.py:186(weight_intercept_raw)
+       10    1.522    0.152    2.087    0.209 cleverly/data/causal_data.py:424(_gather)
+        1    1.495    1.495    4.574    4.574 cleverly/inference/multiplier.py:763(_two_point_statistics)
+      180    1.295    0.007    5.559    0.031 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/sklearn/linear_model/_linear_loss.py:291(loss_gradient)
+     8140    1.246    0.000    1.298    0.000 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/sklearn/utils/_array_api.py:638(_expit)
+      250    1.239    0.005    1.253    0.005 cleverly/inference/multiplier.py:557(_uint32_words)
+      248    1.153    0.005    1.170    0.005 cleverly/learners/density.py:654(_phi)
+76286/76252    1.106    0.000    1.168    0.000 {built-in method numpy.asarray}
+     8160    0.774    0.000    0.795    0.000 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/numpy/_core/shape_base.py:378(stack)
+      103    0.619    0.006    0.619    0.006 {method 'update' of '_blake2.blake2b' objects}
+       10    0.582    0.058   39.427    3.943 cleverly/learners/density.py:2281(run_fold)
+       18    0.506    0.028    0.507    0.028 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/pandas/core/internals/managers.py:2488(_stack_arrays)
+
+

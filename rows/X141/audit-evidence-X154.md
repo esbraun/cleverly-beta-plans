@@ -3,12 +3,12 @@
 Measured by audit row X154 at cleverly-tmle `bcf54f01` (plan section 7), on a 4-core, 15 GB cloud
 machine, harness "point" law, L0 learners, default `AdaptiveTMLEMethod` (`form="cv"`, 5 folds),
 `TrialATE(population="pooled")`, S drawn with P(S = 1) = 0.5. Routes in
-`rows/X154/probes/routes_x154.py`.
+`rows/X141/X154-probes/routes_x154.py`.
 
 ## Chokepoint 1: dictionary width and dense copies (scope bullet 1). Worse than scoped at 100k x 100
 
 Harness law (10% categoricals with 5 to 50 levels, one-hot encoded by cleverly before the
-dictionary), probe `rows/X154/probes/p02_dictionary_width.py`:
+dictionary), probe `rows/X141/X154-probes/p02_dictionary_width.py`:
 
 | p | encoded inputs | effect columns (phi) | bias columns (psi = 2(phi + 1)) | one psi copy at n = 100k | psi Gram |
 | --- | --- | --- | --- | --- | --- |

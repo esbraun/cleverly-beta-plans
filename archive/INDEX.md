@@ -10,6 +10,7 @@ cleverly-tmle PR merged (UTC).
 
 | completed | row | title | cleverly-tmle PRs | files at |
 | --- | --- | --- | --- | --- |
+| 2026-12-17 | X154 | Adaptive TMLE with external data, and adaptive IPTW (adversarial audit, wave 3) | #1047, #1063, #1185, #1196 | 880616f |
 | 2026-12-16 | X171 | Continuous-time longitudinal TMLE (adversarial audit, wave 5) | #1144, #1180 | 6be4b1c |
 | 2026-12-16 | X166 | Non-TMLE auxiliaries (adversarial audit, wave 5) | #1158, #1162, #1163, #1166 | cd919bc |
 | 2026-12-16 | X143 | Sensitivity, balance and refutation at wide p (scaling review 2026-12-03) | #1048, #1068, #1159, #1176, #1182 | bad9539 |
