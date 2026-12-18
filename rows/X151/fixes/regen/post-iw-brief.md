@@ -25,9 +25,10 @@ run one shard. IW-1 also runs the merge, after the other three shards are pushed
 - **Expect stops.** A background task ends at its 2-hour limit, and the machine can restart. After
   either, relaunch from the checkpoints ([Relaunch](#relaunch)). A relaunch loses only the keys in
   flight.
-- **Push checkpoints at least hourly** to this shard's plans branch, with `git add -f`, because
-  the plans `.gitignore` drops `*.gz`, `*.parquet` and `*.npz`. The poll call pushes them
-  itself (`--checkpoint-every 8` with `--max-minutes 9`).
+- **Push checkpoints at least hourly** to this shard's plans branch, with `x151-push.sh` (set-up
+  step 4). Its work tree is the stage, which holds no `.gitignore`, so the plans `.gitignore`
+  (which drops `*.gz`) does not apply. The poll call pushes them itself (`--checkpoint-every 8`
+  with `--max-minutes 9`).
 - **Write the env file and source it.** Shell variables do not carry from one Bash call to the
   next, so every block below starts with `. $ENVF`. Write `ENVF` once (set-up step 1) and again
   after a restart.
@@ -77,7 +78,7 @@ This is how the code at `RUN` handles them (`tests/canonical/sharded_run.py`,
 - A shard resumes only from an `--output` that already holds its `shard.json` (the shard, its key
   and its commit). It refuses an `--output` that holds anything other than `shard.json`,
   `checkpoints/` and `run.log`. So each shard first **primes** its empty `--output`. It starts the
-  shard, waits for `shard.json`, then interrupts the shard. Next it checks `shard.json`, copies in
+  shard, waits for `shard.json`, then kills the shard. Next it checks `shard.json`, copies in
   only its own seeded files (the table above), and launches the shard for real. The prime fits at
   most a few keys, and they are the same keys the full run fits.
 
@@ -165,15 +166,23 @@ cat > $S/x151-push.sh <<'EOF'
 #!/bin/bash
 # Usage: x151-push.sh ENVFILE. Commits $STAGE/$Q and $STAGE/$LQ onto the plans branch $PBR and
 # pushes it. No worktree: a private index over $PLANS/.git, so the plans checkout is untouched.
+# The work tree is $STAGE, which holds no .gitignore; x151-push.ignore leaves out the files a
+# live run writes and removes. Not an ':(exclude)' pathspec: with one, git 2.43's `add -A`
+# adds nothing below a directory this deep, and the script would report "nothing new".
 set -eo pipefail
 . "$1"
 export GIT_DIR=$PLANS/.git GIT_WORK_TREE=$STAGE GIT_INDEX_FILE=$IDX
+printf '%s\n' '*.tmp' '*_lock' > "$S/x151-push.ignore"
 mkdir -p "$STAGE/$(dirname "$LQ")"; cp "$LOG" "$STAGE/$LQ"
-if [ -n "$CK" ] && [ -d "$CK" ]; then mkdir -p "$STAGE/$Q/runs" && cp -ru "$CK/." "$STAGE/$Q/runs/"; fi
 if git fetch -q origin "$PBR" 2>/dev/null; then base=$(git rev-parse FETCH_HEAD)
 else git fetch -q origin "$BASEREF"; base=$(git rev-parse FETCH_HEAD); fi
-git read-tree "$base"
-git add -f -A -- "$Q" "$LQ" ':(exclude)*.tmp' ':(exclude)*_lock'
+added=
+for t in 1 2 3; do  # a file the run removes while it is read fails one attempt
+  if [ -n "$CK" ] && [ -d "$CK" ]; then mkdir -p "$STAGE/$Q/runs" && cp -ru "$CK/." "$STAGE/$Q/runs/" || { sleep 2; continue; }; fi
+  git read-tree "$base" && git -c core.excludesFile="$S/x151-push.ignore" add -A -- "$Q" "$LQ" && { added=1; break; }
+  sleep 2
+done
+[ -n "$added" ] || { echo "add failed"; exit 1; }
 tree=$(git write-tree)
 if [ "$tree" = "$(git rev-parse "$base^{tree}")" ]; then echo "nothing new"; exit 0; fi
 c=$(git commit-tree "$tree" -p "$base" -m "X151 post-release $NAME: checkpoint")
@@ -186,7 +195,11 @@ chmod +x $S/x151-push.sh
 ## Prime and seed (once per shard, while `$O/shard.json` does not exist)
 
 Skip this section when `$O/shard.json` exists: after a restart you restore it instead
-([Relaunch](#relaunch)).
+([Relaunch](#relaunch)). Run the first block with the Bash timeout at 600,000 ms.
+
+A background job of a non-interactive shell ignores SIGINT, so the prime kills the driver instead.
+That is safe: a checkpoint is written to a `.tmp` file and renamed, so a killed worker leaves no
+half-written `.pkl.gz`, and the next run clears its `.tmp` and `.started` files.
 
 ```bash
 . $ENVF; cd $R
@@ -194,9 +207,8 @@ if [ ! -f $O/shard.json ]; then
   rm -rf $O && mkdir -p $O
   $PY -u -m tests.canonical.$DIR.regenerate --shard $I/4 --output $O --jobs 1 >> $LOG 2>&1 &
   p=$!
-  for t in $(seq 180); do [ -s $O/shard.json ] && break; kill -0 $p 2>/dev/null || break; sleep 1; done
-  kill -INT $p 2>/dev/null; for t in $(seq 60); do kill -0 $p 2>/dev/null || break; sleep 1; done
-  pkill -KILL -P $p 2>/dev/null; kill -KILL $p 2>/dev/null; sleep 2
+  for t in $(seq 300); do [ -s $O/shard.json ] && break; kill -0 $p 2>/dev/null || break; sleep 1; done
+  c=$(pgrep -P $p | tr '\n' ' '); kill -KILL $p 2>/dev/null; [ -n "$c" ] && kill -KILL $c 2>/dev/null; sleep 2
 fi
 pgrep -f "tests.canonical.$DIR.regenerate" && echo "a driver is still alive: stop and report"
 ls -A $O        # only shard.json, run.log and checkpoints may be listed
@@ -226,8 +238,9 @@ EOF
 
 `seeded` plus `already held` must be at least the table's seeded count: 17,395 for shard 1,
 16,437 for shard 2, 16,125 for shard 3, and 17,125 for shard 4, which includes the primary. Then
-push once by hand (`. $ENVF; $S/x151-push.sh $ENVF`), so that the primed and seeded shard is on
-`$PBR` before the long run.
+push once by hand (`. $ENVF; $S/x151-push.sh $ENVF`, Bash timeout 600,000 ms), so that the
+primed and seeded shard is on `$PBR` before the long run. It must print `pushed <commit>`; on
+`nothing new` or a failure, stop and report.
 
 ## Launch
 
@@ -247,8 +260,9 @@ chmod +x $S/x151-iw-s$I.run.sh
 Start it as a tracked background Bash task (`run_in_background`, timeout 7,200,000 ms):
 `/tmp/claude-0/x151-iw-s<i>.run.sh`. The log must show
 `cleverly-inverse-weight-calibration/properties: reusing N checkpointed replicates` with `N` at
-least the seeded count. If `N` is far lower, the seed did not land: stop the launcher by its PID
-and report.
+least the table's property seed: 17,395, 16,437, 16,125 and 16,125 for shards 1 to 4. Shard 4
+logs the primary's 1,000 on its own `…/primary: reusing` line, after its property phase. If `N`
+is far lower, the seed did not land: stop the launcher by its PID and report.
 
 ## Poll
 
@@ -287,7 +301,8 @@ pgrep -f "tests.canonical.$DIR.regenerate" && echo "a driver is still alive: wai
 If neither line printed, start the launcher again as a background task, then poll.
 
 **After a machine restart** (`/tmp/claude-0` is empty), redo set-up steps 1 to 4, then restore
-this shard's `--output` from its plans branch to the same path, and relaunch:
+this shard's `--output` from its plans branch to the same path. Write the launcher again
+([Launch](#launch)) and start it:
 
 ```bash
 . $ENVF
@@ -317,7 +332,7 @@ $S/x151-push.sh $ENVF; git -C $PLANS ls-remote origin $PBR
 ## Merge (IW-1 only)
 
 1. **Wait for the other shards.** Check every few minutes, in foreground calls of at most 9
-   minutes, until shards 2, 3 and 4 each show `complete True`:
+   minutes (Bash timeout 600,000 ms), until shards 2, 3 and 4 each show `complete True`:
 
 ```bash
 . $ENVF; for k in 1 2 3; do

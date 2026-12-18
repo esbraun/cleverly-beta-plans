@@ -28,8 +28,9 @@ its checkpoints across relay runners, at about 50 h.
 - **Expect stops.** A background task ends at its 2-hour limit, and the machine can restart.
   After either, relaunch: the driver resumes from its checkpoints ([Relaunch](#relaunch)).
 - **Push checkpoints at least hourly** to the plans branch `claude/x151-post-learner_assessment_point`
-  with `git add -f`, because the plans `.gitignore` drops `*.gz`, `*.parquet` and `*.npz`. The poll
-  call pushes them itself (`--checkpoint-every 8` with `--max-minutes 9`).
+  with `x151-push.sh` (set-up step 4). Its work tree is the stage, which holds no `.gitignore`, so
+  the plans `.gitignore` (which drops `*.gz`) does not apply. The poll call pushes them itself
+  (`--checkpoint-every 8` with `--max-minutes 9`).
 - **Write the env file and source it.** Shell variables do not carry from one Bash call to the
   next, so every block below starts with `. $ENVF`.
 - **Disk is small.** The push uses no worktree: it commits through a private index over the plans
@@ -117,15 +118,23 @@ cat > $S/x151-push.sh <<'EOF'
 #!/bin/bash
 # Usage: x151-push.sh ENVFILE. Commits $STAGE/$Q and $STAGE/$LQ onto the plans branch $PBR and
 # pushes it. No worktree: a private index over $PLANS/.git, so the plans checkout is untouched.
+# The work tree is $STAGE, which holds no .gitignore; x151-push.ignore leaves out the files a
+# live run writes and removes. Not an ':(exclude)' pathspec: with one, git 2.43's `add -A`
+# adds nothing below a directory this deep, and the script would report "nothing new".
 set -eo pipefail
 . "$1"
 export GIT_DIR=$PLANS/.git GIT_WORK_TREE=$STAGE GIT_INDEX_FILE=$IDX
+printf '%s\n' '*.tmp' '*_lock' > "$S/x151-push.ignore"
 mkdir -p "$STAGE/$(dirname "$LQ")"; cp "$LOG" "$STAGE/$LQ"
-if [ -n "$CK" ] && [ -d "$CK" ]; then mkdir -p "$STAGE/$Q/runs" && cp -ru "$CK/." "$STAGE/$Q/runs/"; fi
 if git fetch -q origin "$PBR" 2>/dev/null; then base=$(git rev-parse FETCH_HEAD)
 else git fetch -q origin "$BASEREF"; base=$(git rev-parse FETCH_HEAD); fi
-git read-tree "$base"
-git add -f -A -- "$Q" "$LQ" ':(exclude)*.tmp' ':(exclude)*_lock'
+added=
+for t in 1 2 3; do  # a file the run removes while it is read fails one attempt
+  if [ -n "$CK" ] && [ -d "$CK" ]; then mkdir -p "$STAGE/$Q/runs" && cp -ru "$CK/." "$STAGE/$Q/runs/" || { sleep 2; continue; }; fi
+  git read-tree "$base" && git -c core.excludesFile="$S/x151-push.ignore" add -A -- "$Q" "$LQ" && { added=1; break; }
+  sleep 2
+done
+[ -n "$added" ] || { echo "add failed"; exit 1; }
 tree=$(git write-tree)
 if [ "$tree" = "$(git rev-parse "$base^{tree}")" ]; then echo "nothing new"; exit 0; fi
 c=$(git commit-tree "$tree" -p "$base" -m "X151 post-release $NAME: checkpoint")
@@ -221,8 +230,9 @@ A runner whose session must end before the run finishes hands over. This applies
 is about to stop, or after about 20 hours of its own. The handover:
 
 1. Wait for the next `running` line with `ckpt=ok`, or push by hand.
-2. Stop the launcher by its PID: `kill "$(cat $PIDF)"`. Then stop the driver: its PID is
-   `pgrep -P "$(cat $PIDF)"`.
+2. Stop the launcher, then the driver. Read the driver's PID first: once the launcher is gone,
+   the driver is no longer its child, and `pgrep -P` finds nothing.
+   `. $ENVF; L=$(cat $PIDF); D=$(pgrep -P $L); kill $L; kill $D`
 3. Push once more.
 4. Report a relay ([Report](#report)).
 
