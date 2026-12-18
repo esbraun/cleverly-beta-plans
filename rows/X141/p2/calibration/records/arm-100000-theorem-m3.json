@@ -1,0 +1,65 @@
+{
+ "cell": "arm-100000-theorem-m3",
+ "family": "arm",
+ "n": 100000,
+ "d": 3,
+ "tuning": "theorem",
+ "members": 3,
+ "declared_columns": 0,
+ "nodes": 0,
+ "before": 281677824,
+ "whole": 478142464,
+ "wall": 125.61300908300001,
+ "error": null,
+ "phases": [
+  {
+   "kind": "point",
+   "stage": "",
+   "entry": 328638464,
+   "above": 431181824,
+   "traced": 0,
+   "wall": 110.045096177,
+   "columns": [
+    730,
+    730,
+    730,
+    730,
+    730,
+    730,
+    730,
+    730,
+    730,
+    730
+   ],
+   "n_train": [
+    90000,
+    90000,
+    90000,
+    90000,
+    90000,
+    90000,
+    90000,
+    90000,
+    90000,
+    90000
+   ],
+   "folds": 10,
+   "rows": 100000,
+   "members": 3,
+   "calls": {
+    "linprog": 0,
+    "eigh": 180,
+    "blocks": 10,
+    "cached": 0
+   }
+  }
+ ],
+ "block_bytes": 67108864,
+ "threads": {
+  "OMP_NUM_THREADS": "1",
+  "OPENBLAS_NUM_THREADS": "1"
+ },
+ "cpus": 4,
+ "python": "3.13.14",
+ "numpy": "2.5.4"
+}

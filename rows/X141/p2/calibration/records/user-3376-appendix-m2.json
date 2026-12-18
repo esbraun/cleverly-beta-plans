@@ -1,0 +1,49 @@
+{
+ "cell": "user-3376-appendix-m2",
+ "family": "user",
+ "n": 20000,
+ "d": 3,
+ "tuning": "appendix",
+ "members": 2,
+ "declared_columns": 3376,
+ "nodes": 0,
+ "before": 243679232,
+ "whole": 3253194752,
+ "wall": 278.0014372200003,
+ "error": null,
+ "phases": [
+  {
+   "kind": "point",
+   "stage": "",
+   "entry": 248807424,
+   "above": 3248066560,
+   "traced": 0,
+   "wall": 268.14913526499913,
+   "columns": [
+    3377,
+    3377
+   ],
+   "n_train": [
+    10000,
+    10000
+   ],
+   "folds": 2,
+   "rows": 20000,
+   "members": 2,
+   "calls": {
+    "linprog": 0,
+    "eigh": 24,
+    "blocks": 2,
+    "cached": 2
+   }
+  }
+ ],
+ "block_bytes": 67108864,
+ "threads": {
+  "OMP_NUM_THREADS": "1",
+  "OPENBLAS_NUM_THREADS": "1"
+ },
+ "cpus": 4,
+ "python": "3.13.14",
+ "numpy": "2.5.4"
+}

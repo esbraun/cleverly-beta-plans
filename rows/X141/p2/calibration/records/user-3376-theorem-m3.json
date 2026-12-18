@@ -1,0 +1,49 @@
+{
+ "cell": "user-3376-theorem-m3",
+ "family": "user",
+ "n": 20000,
+ "d": 3,
+ "tuning": "theorem",
+ "members": 3,
+ "declared_columns": 3376,
+ "nodes": 0,
+ "before": 240766976,
+ "whole": 1211887616,
+ "wall": 3757.015929948,
+ "error": null,
+ "phases": [
+  {
+   "kind": "point",
+   "stage": "",
+   "entry": 246693888,
+   "above": 1205960704,
+   "traced": 0,
+   "wall": 3741.5790679230013,
+   "columns": [
+    3377,
+    3377
+   ],
+   "n_train": [
+    10000,
+    10000
+   ],
+   "folds": 2,
+   "rows": 20000,
+   "members": 3,
+   "calls": {
+    "linprog": 0,
+    "eigh": 36,
+    "blocks": 2,
+    "cached": 0
+   }
+  }
+ ],
+ "block_bytes": 67108864,
+ "threads": {
+  "OMP_NUM_THREADS": "1",
+  "OPENBLAS_NUM_THREADS": "1"
+ },
+ "cpus": 4,
+ "python": "3.13.14",
+ "numpy": "2.5.4"
+}

@@ -1,0 +1,188 @@
+{
+ "cell": "ltmle-2-n2000",
+ "family": "ltmle",
+ "n": 2000,
+ "d": 3,
+ "tuning": "theorem",
+ "members": 2,
+ "declared_columns": 0,
+ "nodes": 2,
+ "before": 271712256,
+ "whole": 25911296,
+ "wall": 19.735423784000204,
+ "error": null,
+ "phases": [
+  {
+   "kind": "node",
+   "stage": "stage=0,paper_index=2",
+   "entry": 276426752,
+   "above": 8380416,
+   "traced": 1823858,
+   "wall": 8.555543602999933,
+   "columns": [
+    129,
+    129,
+    129,
+    129,
+    129,
+    129,
+    129,
+    129,
+    129,
+    129
+   ],
+   "n_train": [
+    887,
+    881,
+    892,
+    901,
+    896,
+    893,
+    886,
+    887,
+    882,
+    887
+   ],
+   "folds": 10,
+   "rows": 2000,
+   "members": 1,
+   "calls": {
+    "linprog": 0,
+    "eigh": 60,
+    "blocks": 10,
+    "cached": 0
+   }
+  },
+  {
+   "kind": "node",
+   "stage": "stage=1,paper_index=1",
+   "entry": 284807168,
+   "above": 53248,
+   "traced": 1644031,
+   "wall": 2.1921294880000914,
+   "columns": [
+    65,
+    65,
+    65,
+    65,
+    65,
+    65,
+    65,
+    65,
+    65,
+    65
+   ],
+   "n_train": [
+    1800,
+    1800,
+    1800,
+    1800,
+    1800,
+    1800,
+    1800,
+    1800,
+    1800,
+    1800
+   ],
+   "folds": 10,
+   "rows": 2000,
+   "members": 1,
+   "calls": {
+    "linprog": 0,
+    "eigh": 60,
+    "blocks": 10,
+    "cached": 0
+   }
+  },
+  {
+   "kind": "node",
+   "stage": "stage=0,paper_index=2",
+   "entry": 286474240,
+   "above": 2043904,
+   "traced": 1801637,
+   "wall": 5.670607653999923,
+   "columns": [
+    129,
+    129,
+    129,
+    129,
+    129,
+    129,
+    129,
+    129,
+    129,
+    129
+   ],
+   "n_train": [
+    913,
+    919,
+    908,
+    899,
+    904,
+    907,
+    914,
+    913,
+    918,
+    913
+   ],
+   "folds": 10,
+   "rows": 2000,
+   "members": 1,
+   "calls": {
+    "linprog": 0,
+    "eigh": 60,
+    "blocks": 10,
+    "cached": 0
+   }
+  },
+  {
+   "kind": "node",
+   "stage": "stage=1,paper_index=1",
+   "entry": 288522240,
+   "above": 368640,
+   "traced": 1631339,
+   "wall": 2.2288644529999146,
+   "columns": [
+    65,
+    65,
+    65,
+    65,
+    65,
+    65,
+    65,
+    65,
+    65,
+    65
+   ],
+   "n_train": [
+    1800,
+    1800,
+    1800,
+    1800,
+    1800,
+    1800,
+    1800,
+    1800,
+    1800,
+    1800
+   ],
+   "folds": 10,
+   "rows": 2000,
+   "members": 1,
+   "calls": {
+    "linprog": 0,
+    "eigh": 60,
+    "blocks": 10,
+    "cached": 0
+   }
+  }
+ ],
+ "block_bytes": 67108864,
+ "threads": {
+  "OMP_NUM_THREADS": "1",
+  "OPENBLAS_NUM_THREADS": "1"
+ },
+ "cpus": 4,
+ "python": "3.13.14",
+ "numpy": "2.5.4"
+}
