@@ -60,13 +60,14 @@ plus the solver's working arrays), results equal to rounding.
 Partly fixed: the basis and its QR are built in row blocks (`projection`,
 `_density_checks.py:484`). Still held: the full `Q` (n x c, c = 4p + 1 for the spline basis,
 16 GB at 1M x 500), and `default_points` takes a full SVD of the standardized n x p matrix.
-Measured peak 9.2 designs at 40k x 100 and 14.1 at 20k x 50 (`probe1.py cov`). Each null draw
-costs `O(n c A)` (A = 9 levels): about 0.15 s a draw at 40k x 100, about an hour for 199 draws at
-1M x 500 by n c scaling. Exact fixes: the statistic needs only `z = Q' 1{u < alpha}`, and the
-nested indicators give all `A` columns in one pass over rows sorted by `u` (O(n c) a draw); the
-default points need only the first principal component (a Gram eigenvector, p x p, or a few
-power steps), not a full SVD. Keeping `Q` (or rebuilding the basis block by block each draw) is
-a memory/time trade to measure.
+Measured peak 9.2 designs at 40k x 100 and 14.1 at 20k x 50 (`probe1.py cov`). Profile at
+100k x 100, 19 draws (`prof.py`): setup 6 s (QR 3.4, spline transform 2.0, SVD 0.6), then
+0.06 s a draw, split between `Q' 1{u < alpha}` and the fitted values `Q z`. That is about 18 s
+at the default 199 draws. By scaling, 1M x 500 is about 14 min of QR and 10 min of draws, with
+`Q` alone 16 GB. Exact fixes: the default points need only the first principal component (a
+`p x p` Gram eigenvector), not a full SVD; and the global statistic follows from `z` alone
+because the projection's columns are orthonormal, which drops the `Q z` pass from every draw.
+`Q` is the declared spline basis's own cost.
 
 ## Next
 
