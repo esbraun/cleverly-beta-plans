@@ -29,24 +29,31 @@
   projection basis copies) is PR #1209 (branch `claude/x141-p4`, reviews `p4/impl-review-*.md`),
   in CI; merge on green, then mark TRACKER 9e fixed.
 - Part 2 (Riesz direct representer): plan `p2/plan.md` rev 4.1 merged (plans #1691). Code on
-  cleverly-tmle `claude/x141-p2` (a7433121a4): streamed solver (`riesz/_moments.py`,
+  cleverly-tmle `claude/x141-p2`: streamed solver (`riesz/_moments.py`,
   `min_distance.fit_members`/`fit_streamed`), one block pass for every member, streamed
-  prediction and diagnostics; dense baseline `tests/unit/_riesz_dense.py` (now also holds the
-  dense `column_scales`, `moments`, `riesz_loss`) with golden records; tests
-  `tests/unit/test_riesz_streamed.py`. Every Riesz capability fit matches main to 4e-16. 100,000 x
-  3: 70 s, 0.67 GB (main 372 s, 3.41 GB). Implementation review 1 (FIX, tests only) answered in
-  a7433121a4; the plan's loss-from-moments mutation was dropped (no fixture separates it: the
-  L1 solver's coefficients keep the two forms within rounding; reason in the test module
-  docstring). Implementation review 2 running.
-- Part 3 (blip, SNMM): plan `p3/plan.md` rev 3.1 after three Opus medium reviews
-  (`p3/plan-review-{1,2,3}.md`; review 3 asked for text fixes only). Stacked solver code started on
-  cleverly-tmle `claude/x141-p3` (`fluctuation/_stacked.py`).
-- Running jobs: none durable.
-- Next step: part 2 review 2 fixes, then steps 2b (guard calibration, plan section 7), 3 (guard
-  after R-D4, cache threshold, `max_memory_bytes`, docs) and 4 (implementation reviews, C2, C1
-  brief). The four Riesz studies' module lists gain `riesz/_moments.py` at the PR, declared in
-  `tests/canonical/provenance-revisions.md`. Part 3: stacked solver and its tests, then the
-  guards' phase-traced pilot.
+  prediction and diagnostics; dense baseline `tests/unit/_riesz_dense.py` with golden records;
+  tests `tests/unit/test_riesz_streamed.py` (122 tests, about 2 min on 4 workers). Every Riesz
+  capability fit matches main to 4e-16. 100,000 x 3: 70 s, 0.67 GB (main 372 s, 3.41 GB).
+  Implementation reviews 1 and 2 (`p2/impl-review-{1,2}.md`; library correct, tests only)
+  answered (6b723dbfda; the loss-from-moments control is back, on the rounding bound).
+  Note: the member fixture stays at n = 1,500; at n = 600 its cross-validated paths near the
+  unbounded region take minutes in `coordinate_descent`'s `_finish` (main's code too).
+- Part 2 step 2b (guard calibration) in progress: harness `tests/diagnostics/x141_riesz_memory/`
+  (`cases.py` grid, `run.py` one cell per process, reading each stage fit's peak above entry by
+  resetting `VmHWM`, `fit.py` the linear-program fit of the plan's term shape). Pilot cells run
+  in the cloud; the full grid goes to a Sonnet runner on a brief.
+- Part 3 (blip, SNMM): plan `p3/plan.md` rev 3.1 (`p3/plan-review-{1,2,3}.md`). Stacked solver
+  on cleverly-tmle `claude/x141-p3` (`fluctuation/_stacked.py`; `target_prefix` calls it, no
+  kron design). Implementation review 1 (`p3/impl-review-1.md`): no blocker; equivalent to the
+  kron path on 9,000 fuzzed problems; its test gaps fixed in 9d31456e4c (1,500-problem seeded
+  differential, line-search mutations). Carry into the guards: the stacked solve peaks at about
+  13 `(r, n)` double arrays above its inputs (review minor 3), so `P_stack` is `13 q_t`, not `q_t`.
+- Running jobs: none durable (calibration pilots are scratch).
+- Next step: part 2 calibration pilot, fit, runner brief; then step 3 (guard after R-D4, cache
+  threshold, `max_memory_bytes`, docs) and 4 (reviews, C2, C1 brief). The four Riesz studies'
+  module lists gain `riesz/_moments.py` at the PR, declared in
+  `tests/canonical/provenance-revisions.md`. Part 3: the guards (plan section 3) and their
+  phase-traced pilot.
 
 ## Log
 
@@ -115,3 +122,4 @@ One dated entry per step, newest last.
 - 2026-12-17: stage C implemented on cleverly-tmle `claude/x141-f2c` (two implementation reviews remediated); C2 `f2/c2-stage-c.md`: 10k x 20 cv 518 s serial, 237 s at n_jobs=4; 100k x 20 954 s / 460 s. Bitwise shard against stage B's pre-flight running.
 - 2026-12-18: stage B C1 read: 8 shards complete and matching; rows equal stage A's; study moved: none (`f2/c1b/attribution.md`).
 - 2026-12-18: stage C merged (#1207). Part 2 plan rev 4.1 merged (plans #1691); part 2 step 2 implemented on `claude/x141-p2`.
+- 2026-12-18: part 2 review 2 answered; part 3 stacked solver reviewed (no blocker) and its test gaps fixed; part 2 calibration harness started.
