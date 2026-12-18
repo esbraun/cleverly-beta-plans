@@ -39,7 +39,7 @@ The row's progress log is in git history before the close (`archive/INDEX.md` gi
 | F6 | handed off to X182: #1106 renamed the learned three-node row `G47.three_node` (with X182-F15) |
 | F8 | handed off to X183 with X168-F2: #1116 |
 | F10 | fixed here: floor #1138; F10b in #1142, #1199, #1201 and #1214 |
-| F11 | handed off: the history-design memory to X137 (part 3, #1140); the missing outer memory guard on SNMM and `BlipProjection` stays with X141 (`rows/X141/audit-evidence-X165.md`) |
+| F11 | handed off: the history-design memory to X137 (part 3, #1140); the missing outer memory guard on SNMM and `BlipProjection` stays with X141 (`external-review/library-audit-2026-12-06/evidence/X141/audit-evidence-X165.md`) |
 
 ## Eric's decisions on this row
 
