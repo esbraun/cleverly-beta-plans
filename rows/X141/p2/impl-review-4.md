@@ -72,4 +72,17 @@ Test gaming: none found. The `test_riesz_streamed.py` change is a legitimate fix
 
 ## Answers
 
-(Filled in when the fixes land.)
+On cleverly-tmle `claude/x141-p2` 2c906153d0, with the program term revised in 9b0140045c and
+44ba04f62c (review 5).
+
+| finding | answer |
+| --- | --- |
+| B1 | Fixed. Six review cells added to `cases.py` (`REVIEW4_CELLS`: uncached appendix at 1,729 and 3,376 columns, `inner_folds` 10 and 20, theorem at k20, n = 6,000), so `problems` is identified apart from the cache; 42 records refit (`records.jsonl`). Every reading is covered before the margin. |
+| M1 | Fixed. `transient` is `32 p^2` (eigh copy, eigenvectors, `dsyevd` workspace) at a floor of 1. The program is measured alone (`program.py`, `program.jsonl`, 17 cells to 4,096 columns) and, after review 5, checked when it runs instead of counted upfront. |
+| M2 | Fixed. `largest_phase` prices each planned dictionary with its own columns, training rows and cache decision. |
+| m1 | Fixed: policy history `8 n d (2 + members)`. |
+| m2 | Fixed: a clustered stage's block holds every training row. |
+| m3 | Fixed: the dropped-term test covers every term but `solver` (no reading exercises it). |
+| m4 | Fixed: `ceil(x * 100 - 1e-9) / 100`. |
+| m5 | Fixed: the Riesz page states the margin, the factor and the 64 MiB floor. |
+| m6 | Fixed with m1 (members from the planned policies). |
