@@ -309,7 +309,7 @@ The part `target_prefix` builds, `P_run`:
 | `P_jobs` | `K q_t` | the K `(n, q)` targets of `jobs`, all built before `map_parallel` (`:566-571`) |
 | `P_fold` | `2 K (t - 1) q_t` | `outcomes` and the stacked `fold_initial`, both alive (`:572-580`) |
 | `P_node` | `2 (t - 1) q_t` | `initial` and `targeted` |
-| `P_stack` | `q_t` | one stacked solve's O(n r) vectors, after section 2 |
+| `P_stack` | `13 q_t` | one stacked solve's peak above its inputs, about 13 `(r, n)` vectors (implementation review 1, minor 3) |
 | `P_flu` | `(t - 1) q_t` | each earlier node's `Fluctuation.targeted`, held while the stage runs |
 | `P_tmp` | `q_t` | the per-node `np.where` temporaries and the curve loop's (`_prefix.py:597-660`) |
 
