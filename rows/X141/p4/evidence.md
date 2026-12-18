@@ -21,14 +21,14 @@ The next phases peaked just below: the influence curves (plug-in, contribution, 
 copies), the projection's closed form (four weighted copies), `score_scale` (four), and the
 observed covariate's einsum temporary.
 
-## The fix (exact)
+## The fix (exact up to rounding in the influence curves)
 
 - The pattern scan reads rows through `positions` (no subset copy) a block of 4,096 rows at a
   time, keyed by each row's bytes after `+ 0.0` (so `-0.0` equals `0.0`, as `np.unique`
   compares), and stops at the first pattern past the term count.
 - The influence curves are built a block of rows at a time against one LU factorization of the
-  Jacobian; an exactly singular Jacobian still raises `LinAlgError("Singular matrix")`, with
-  scipy's `LinAlgWarning` silenced.
+  Jacobian (LAPACK `getrf`/`getrs`); an exactly singular Jacobian still raises
+  `LinAlgError("Singular matrix")`, with no warning first.
 - The projection's closed form keeps one weighted copy (Gram, moment, residual), then reuses it
   for the absolute values.
 - `score_scale` and `absolute_score_weights` fill their output a block at a time; the observed
@@ -70,4 +70,9 @@ and the curves).
 
 - Implementation review 1 (`impl-review-1.md`): 0 blockers, 1 major (the bitwise claim for the
   influence curves, corrected above), 2 minors (singular-Jacobian warning; scan tests that cross
-  the block boundary), nits. All fixed on the code branch.
+  the block boundary), nits. The minors and three nits are fixed on the code branch; the
+  DR-TMLE corrections across blocks are covered by an existing test (review 2 checked it with a
+  mutant).
+- Implementation review 2 (`impl-review-2.md`): 0 blockers, 0 majors, 0 minors, 3 nits (this
+  heading; the first commit message's "bitwise"; process-wide warning state, fixed by calling
+  `getrf`/`getrs` directly).
