@@ -1,5 +1,5 @@
 {
- "complete": false,
+ "complete": true,
  "declared": true,
  "head": "08a5e5acfd881c0c0b6c08a80c859da3f2d8a831",
  "index": 4,
@@ -29,8 +29,13 @@
    "scipy": "1.18.1"
   }
  },
- "runs": [],
- "seconds": 0,
+ "runs": [
+  {
+   "seconds": 777.6,
+   "started": "2026-12-18T15:47:26+00:00"
+  }
+ ],
+ "seconds": 777.6,
  "shard": "4/4",
  "slug": "inverse-weight-calibration",
  "total": 4

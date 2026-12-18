@@ -1,0 +1,15 @@
+=== inverse-weight-calibration shard 4/4
+command: /home/user/cleverly-tmle/.venv/bin/python /tmp/claude-0/x151-iw-tmle-s4/tests/canonical/inverse_weight_calibration/regenerate.py --shard 4/4 --output /tmp/claude-0/x151-iw-stage-s4/rows/X151/fixes/regen/post/inverse_weight_calibration/shard-4 --jobs 4
+commit: 08a5e5acfd881c0c0b6c08a80c859da3f2d8a831; upstream 08a5e5acfd881c0c0b6c08a80c859da3f2d8a831
+clean tree: True
+cleverly 0.2.11 from /tmp/claude-0/x151-iw-tmle-s4/src/cleverly/__init__.py
+python 3.13.14; numpy 2.5.5; scipy 1.18.1; pandas 3.1.2; scikit-learn 1.9.1; joblib 1.6.0
+installed distributions: 117, sha256 989e2f328cc72205dd234c1b9a516f3c39cf6718a53a7b56c449895b60e19351
+threads: OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+cores: 4
+started: 2026-12-18T15:47:26+00:00
+finished: 2026-12-18T16:00:23+00:00
+wall seconds: 777.5
+exit code: 0
+sha256 shard.json: 32102c522bc6eec77c47ca7812c2f66cb89e744f002ac38e72ae0b5b32c4833f
+
