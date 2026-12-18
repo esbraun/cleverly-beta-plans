@@ -1,4 +1,4 @@
-# X142 remaining, Part I: a table-free pooled logistic hazard learner (rev 2)
+# X142 remaining, Part I: a table-free pooled logistic hazard learner (rev 2.1)
 
 Eric chose on 2026-12-18 (card, 15:04Z): ship it as an opt-in learner, not the default.
 Source: `remaining/assessment.md` section 1 (C6): the pooled hazard table of the binned density
@@ -43,16 +43,23 @@ Per Newton step, in row blocks of units (`BLOCK_UNITS`, so no `n x K` array is h
 
 Then map to `theta`: `g_theta = M' g_alpha`, `H_bt = H_ba M` and `H_tt = M' H_aa M`. Add the
 penalty (`I/C` on beta and the penalized part of theta) and solve the `(p + 1 + q)` system by
-Cholesky. Use a step-halving line search on the objective. Stop when the Newton decrement
-`g' H^{-1} g / 2` falls below `tol` times the objective's scale (`C * sum_i s_i (m_i + 1)`), or
-after `max_iter` steps with a `ConvergenceWarning`. The same rule as scikit-learn's
-`newton-cholesky`, so the two agree at a tight `tol` (review 1 probe: 2e-14 relative).
+Cholesky. Use a step-halving line search on the objective. Convergence follows scikit-learn's
+`newton-cholesky` (`_newton_solver.py`, `check_convergence`): on the objective written as
+`sum s loss + ||w||^2 / (2C)` and divided by `sw_sum = sum_i s_i (m_i + 1)` (finite at
+`C = inf`), stop when `max |g| <= tol` and then `0.5 g' H^{-1} g <= tol`. After `max_iter` steps
+it stops with a `ConvergenceWarning`.
 
 **No estimate exists.** With `C = inf` and one-hot bins, a bin with no event among its records
 (or no record that continues past it) has `alpha_b` at infinity. As scikit-learn does, the fit
 then warns (`ConvergenceWarning`) and returns the iterate at `max_iter`; the clip in
 `_hazard_matrix` bounds the hazard. A test pins the warning. Index-only has no such bin
 effect.
+
+**A singular Hessian.** Plain `fit` at `C = inf` on a one-hot table (the index column and the
+indicators are collinear, e.g. through a SuperLearner) gives a singular Hessian. Like
+scikit-learn, the learner then warns and solves with a least-squares (pseudo-inverse) step,
+which reaches the same hazards; the coefficients are the minimum-norm ones. A test pins the
+warning and the hazards.
 
 **Cost.** Memory is `O(n p + BLOCK_UNITS * K + (p + K)^2)`. The design is the caller's `x`; no
 record is materialized. Time per step is `O(n p^2 + n K + p K^2)`. The table route's lbfgs costs
@@ -68,35 +75,48 @@ record is materialized. Time per step is `O(n p^2 + n K + p K^2)`. The table rou
 exported from `cleverly.learners` and added to `tests/docs_map.py`. `get_params`/`set_params`
 follow scikit-learn's estimator contract, so `clone_learner` round-trips it (tested).
 
-- **Protocol.** `fit_hazards(covariates, bins, n_hazards, sample_weight, units)` fits from the
-  units' rows, and `predict_hazards(covariates)` returns `(n, K)` hazards. `units` is the
-  originating row of each unit, for the wrappers below.
-- **The seam in `learners/density.py`.** `_table_free(learner)` tests the type
-  (`isinstance(learner, (PooledHazardLogistic, _TrainingShare-of-it, ScreenedLearner-of-it))`
-  through each wrapper's declared inner learner), never `hasattr`, because
-  `ScreenedLearner.__getattr__` (`screeners.py:570-578`) forwards attributes and a `hasattr`
-  test would fit without the screen. When it holds, `fit_on` calls `fit_hazards` on a clone and
-  skips `_long_expansion`. `_hazard_matrix` branches on how the model was fitted (a fitted flag
-  `hazards_fitted_`), not on its class, so a model fitted on a table is never asked for
-  `predict_hazards`.
+- **Protocol.** `fit_hazards(covariates, bins, n_hazards, sample_weight, units, groups)` fits
+  from the units' rows, and `predict_hazards(covariates)` returns `(n, K)` hazards. `units` is
+  each unit's originating row and `groups` its cluster (or `None`), for the wrappers below.
+- **The seam in `learners/density.py`.** `_table_free(learner)` is a type test, never
+  `hasattr`, because `ScreenedLearner.__getattr__` (`screeners.py:570-578`) forwards attributes
+  and a `hasattr` test would fit without the screen. It recurses through the wrappers the code
+  nests, each of which exposes its inner learner: `_TrainingShare` (its wrapped role learner,
+  `_learner_assessment.py:542`) and `ScreenedLearner` (its `learner`), in either order, to a
+  `PooledHazardLogistic`. It is tested on the learner `fit_on` receives, before
+  `learner_for_rows` turns a `ScreenedLearner` into `_ScreenPipeline`. When it holds, `fit_on`
+  calls `fit_hazards` on a clone, passing `units=rows` and `groups`, and skips
+  `_long_expansion`.
+- **The fitted flag.** `_hazard_matrix` branches on a fitted flag (`hazards_fitted_`) on the
+  object it receives, not on its class, so a model fitted on a table is never asked for
+  `predict_hazards`. That object is the outermost fitted wrapper (the fitted `_TrainingShare`
+  or the screened adapter below), which sets the flag and delegates `predict_hazards`.
 - **Plain `fit(X, y)`** is an ordinary logistic regression on whatever columns it is given,
   fitted by the same Newton solver with an identity bin map. That is exactly the table model
   when it receives a table, so it detects nothing. The pooled survival hazards
   (`longitudinal/pooled_hazards.py`), the stacked classifier design and any outcome role
   therefore work and need no refusal; they just hold their own tables.
 - **Wrappers.**
-  - `_TrainingShare` (`_training_share.py:59, 140`), which the learner assessment's share
-    refits use: it gains `fit_hazards`, which thins whole units (and the `unit_groups` /
-    `unit_strata` thinning, from `units`) and delegates. Without it a share refit would build
-    the table and be refused at the sizes the learner is for.
-  - `ScreenedLearner`: `fit_hazards` passes `covariates[:, support]` and delegates;
-    `predict_hazards` does the same.
+  - `_TrainingShare` (`_training_share.py:59, 140, 274-324`), which the learner assessment's
+    share refits use: it gains `fit_hazards`, which thins as `fit` thins (whole groups when
+    `groups` is given, else whole units, with the `unit_groups` / `unit_strata` thinning read
+    from `units`) and delegates.
+  - `ScreenedLearner`: the screened branch of `fit_on` computes the support from the training
+    rows (`screen.support(rows)`, as `learner_for_rows` does), fits the inner clone on
+    `covariates[:, support]`, and returns a fitted adapter that holds the support and slices at
+    prediction.
+  - `_TrainingShare(ScreenedLearner(PooledHazardLogistic))` combines the two, the share
+    outermost. Today `_TrainingShare(ScreenedLearner)` calls `ScreenedLearner.fit`, which raises.
+    The protocol path makes this nesting work for this learner only, and a test covers it.
   - `SuperLearner` and other wrappers receive the table through plain `fit`. That is correct,
     but saves no memory; the docs say so.
 - **Route declarations.** A table-free learner counts as a density-route declaration:
   `_declares_bin_design` (`_ratio_route.py:89-90`), `refuse_classifier_settings` (`:115`) and
-  `resolve_ratio` (`:168`) read it, so a policy fit on a continuous dose resolves to the
-  binned density and `ratio="classifier"` with it is refused, as with a `bin_design` learner.
+  `resolve_ratio` (`:168`) read it through the same wrapper-aware type test (swaps re-resolve
+  the route with wrapped learners), so a policy fit on a continuous dose resolves to the binned
+  density and `ratio="classifier"` with it is refused, as with a `bin_design` learner. The
+  refusal names it in its own phrase ("a table-free hazard learner,
+  PooledHazardLogistic"), not as `bin_design=None`.
   `_UNREAD_ON_ROUTE` and `_route_sentences` (`_learner_assessment.py:1817`) name it on the
   classifier route.
 - It declares `cleverly_learner_family = "donsker"` (a parametric GLM, read as
@@ -142,6 +162,9 @@ at rtol 1e-3.
      one-hot and index-only, C in {1, 0.05, inf} (inf on index-only, and on one-hot with every
      bin holding events).
    - Coefficients (beta, intercept, bin block) and hazards at rtol 1e-6 and atol 1e-8.
+   - One-hot at `C = inf`: `newton-cholesky` on the full table meets a singular Hessian and
+     falls back to lbfgs, so the reference drops the index column (intercept plus the `K - 1`
+     indicators is full rank), and only the hazards are compared.
 2. **Nonzero witnesses and mutation controls.** Each of these mutations must fail a test:
    - the penalty scaled by n instead of C, through the C = 0.05 case;
    - the intercept penalized, through a baseline hazard far from 1/2 (logit about -4);
@@ -150,8 +173,9 @@ at rtol 1e-3.
    - weights ignored (unequal weights; zero-weight units too);
    - drop-first broken (bin 0 given an indicator);
    - `_hazard_matrix` skipping `predict_hazards` while keeping the clip;
-   - the wrapper forwarding of `_TrainingShare` and `ScreenedLearner` dropped. A share refit and
-     a screened fit must equal the same fit on the thinned or screened table.
+   - the wrapper forwarding of `_TrainingShare` and `ScreenedLearner` dropped. A share refit
+     (unclustered and clustered) and a screened fit must equal the same fit on the thinned or
+     screened table.
 
    Two behaviours get their own tests:
    - unreached top bins: a training fold where no unit reaches bin `K - 1`, so its indicator
@@ -200,10 +224,16 @@ New behaviour only on opt-in. No estimate moves for an existing call, and no stu
 
 Order:
 1. **I-a.** The class, the density seam, the wrappers, the route declarations, the point
-   guard, and witnesses 1 to 5. One cleverly-tmle PR. Until I-b lands, the longitudinal guard
-   refuses (does not silently over-count) a longitudinal fit with this learner, with a message
-   naming I-b's calibration, so a large MTP fit is refused rather than misread. Users get the
-   point route first.
+   guard, and witnesses 1 to 5. One cleverly-tmle PR.
+
+   Until I-b lands, the longitudinal guard reads this learner under the existing table
+   families (`""` or `_index`). That count is conservative but not silent: a fit within the
+   budget runs.
+   - When the prediction passes the budget, the refusal says that it counts a table this
+     learner does not build, and offers `max_memory_bytes`.
+   - The density's own `_density_checks`, with the table-free count, still guards the fit
+     itself.
+   - No user-facing message names I-b.
 2. **I-b.** The `_tablefree` longitudinal families, calibrated by a runner grid after Part H's
    grid lands. A second PR, built on Part H's branch, since both touch `_memory_guard.py` and the
    diagnostics.
@@ -222,3 +252,12 @@ Order:
   - docs_map, clone and the allowance wording.
 
   The "no study" call was agreed.
+- Rev 2, review 2: READY WITH MINORS. Taken in rev 2.1:
+  - scikit-learn's two-part stopping rule on the `sw_sum` scale;
+  - a full-rank reference at one-hot `C = inf`, and the singular-Hessian behaviour of plain
+    `fit`;
+  - I-a reads longitudinal fits under the table families, with no blanket refusal;
+  - `groups` in the protocol;
+  - the screened seam order and adapter;
+  - the fitted flag on the outermost wrapper;
+  - the route phrase.
