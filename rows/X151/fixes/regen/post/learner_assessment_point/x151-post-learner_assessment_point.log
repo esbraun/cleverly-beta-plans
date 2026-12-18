@@ -4,3 +4,7 @@ regenerating learner-assessment readings: 1000 x n=1000
   warnings.warn(
 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/externals/loky/backend/resource_tracker.py:444: UserWarning: resource_tracker: There appear to be 5 leaked folder objects to clean up at shutdown: {'/dev/shm/joblib_memmapping_folder_2735_60bdee1290354efdb356554e5db1d1ff_3fa310458d39416f80a414154bfeb730': 1, '/dev/shm/joblib_memmapping_folder_2735_16eab37663e4461cb4d718585eb1f122_c79972ac2a084498ac1b1903fdfb7f95': 1, '/dev/shm/joblib_memmapping_folder_2735_64ad6b9ddf6d4e06b4a6c867e99b478c_f604095c004a4d1d86108564cc809124': 1, '/dev/shm/joblib_memmapping_folder_2735_4f5b202041e2465fad0358a72b2e741d_8bab294177e74d0eb0b44a6c3120c831': 1, '/dev/shm/joblib_memmapping_folder_2735_60bdee1290354efdb356554e5db1d1ff_f8740d959b9b4b46b63b241a5faa5baf': 1}
   warnings.warn(
+run scratch: /root/.cache/cleverly/runs/learner-assessment-point/f4c480843c74
+regenerating learner-assessment readings: 1000 x n=1000
+reusing the cached Python phase in /root/.cache/cleverly/runs/learner-assessment-point/f4c480843c74
+cleverly-learner-assessment/properties: reusing 300 checkpointed replicates
