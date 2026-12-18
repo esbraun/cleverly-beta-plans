@@ -1,0 +1,37 @@
+{
+ "complete": false,
+ "declared": true,
+ "head": "08a5e5acfd881c0c0b6c08a80c859da3f2d8a831",
+ "index": 1,
+ "key": "6a4ff3530a8541a28d020c2ecdcdb3e2429cebca6d3c91ab712fc27b3afbd2e9",
+ "keys": 27375,
+ "machine": {
+  "blas": [
+   "openblas 0.3.31.dev SkylakeX",
+   "openblas 0.3.34.237.2 SkylakeX"
+  ],
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz"
+ },
+ "replicates": 1000,
+ "run_key": {
+  "declaration": "0ce358fd3df285ed9879742f5454ea8d03c600b42d3da453bb64f67ef3c6d96c",
+  "git": {
+   "clean": true,
+   "head": "08a5e5acfd881c0c0b6c08a80c859da3f2d8a831"
+  },
+  "n": 2000,
+  "replicates": 1000,
+  "versions": {
+   "numpy": "2.5.5",
+   "pandas": "3.1.2",
+   "python": "3.13.14",
+   "scikit_learn": "1.9.1",
+   "scipy": "1.18.1"
+  }
+ },
+ "runs": [],
+ "seconds": 0,
+ "shard": "1/4",
+ "slug": "inverse-weight-calibration",
+ "total": 4
+}
