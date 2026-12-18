@@ -25,9 +25,22 @@
   done on cleverly-tmle `claude/x141-f2c` at a2a8ddeb after two Opus medium reviews; its bitwise
   shard matches stage B and its C2 times are in `f2/c2-stage-c.md` (10k cv 518 s to 237 s at
   n_jobs=4; 100k cv 954 s to 460 s).
-- Running jobs: none.
-- Next step: open the stage B PR (`claude/project-thread-dy0om6`), merge on green, then the
-  stage C PR from `claude/x141-f2c`; then X141 parts 2-4.
+- 2026-12-18: stage B merged (#1206), stage C merged (#1207, aafe5f1d). Part 4 (X159-F5,
+  projection basis copies) is PR #1209 (branch `claude/x141-p4`, reviews `p4/impl-review-*.md`),
+  in CI; merge on green, then mark TRACKER 9e fixed.
+- Part 2 (Riesz direct representer): plan `p2/plan.md` rev 4.1 merged (plans #1691, review 4
+  IMPLEMENT). Step 2 is on cleverly-tmle `claude/x141-p2` (e9064c4d): streamed solver
+  (`riesz/_moments.py`, `min_distance.fit_streamed`), streamed fit, prediction, diagnostics;
+  dense baseline `tests/unit/_riesz_dense.py` with golden records; tests
+  `tests/unit/test_riesz_streamed.py` (62 pass). Every Riesz capability fit matches main to
+  4e-16. First probe at 100,000 x 3: 172 s, 0.52 GB (main 372 s, 3.41 GB).
+- Part 3 (blip, SNMM): R0 at 100,000 x 100 on main peaks at 1.73 GB (blip) and 1.15 GB
+  (SNMM); plan not yet written.
+- Running jobs: none durable.
+- Next step: part 2 shared arm evaluation (one dictionary pass for every arm), then steps 2b
+  (guard calibration, plan section 7), 3 (guard after R-D4, cache threshold, `max_memory_bytes`,
+  docs) and 4 (implementation reviews, C2, C1 brief). The four Riesz studies' module lists gain
+  `riesz/_moments.py` at the PR, declared in `tests/canonical/provenance-revisions.md`.
 
 ## Log
 
@@ -95,3 +108,4 @@ One dated entry per step, newest last.
 - 2026-12-17: Eric chose to speed up all stages and document times; stage C plan rev 4 passed three plan reviews.
 - 2026-12-17: stage C implemented on cleverly-tmle `claude/x141-f2c` (two implementation reviews remediated); C2 `f2/c2-stage-c.md`: 10k x 20 cv 518 s serial, 237 s at n_jobs=4; 100k x 20 954 s / 460 s. Bitwise shard against stage B's pre-flight running.
 - 2026-12-18: stage B C1 read: 8 shards complete and matching; rows equal stage A's; study moved: none (`f2/c1b/attribution.md`).
+- 2026-12-18: stage C merged (#1207). Part 2 plan rev 4.1 merged (plans #1691); part 2 step 2 implemented on `claude/x141-p2`.
