@@ -1,3 +1,6 @@
 r-n100000-004-sdr_mtp ok 742 s
 w-mtp-binned-w100-B93 ok 141 s
 w-sdr_mtp-binned-w100-B93 ok 297 s
+r-n5000-047-mtp ok 125 s
+r-n5000-079-sdr_mtp ok 127 s
+r-n20000-027-mtp ok 1165 s
