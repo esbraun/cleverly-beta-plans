@@ -13,7 +13,7 @@ Sets (``cells-SET.json``):
   The rule, fixed before the run: the term is ``TpB`` if the T 4 rise (peak at width 60 less peak
   at width 17) is more than 1.5 times the T 2 rise, else ``pB``.
 - ``allow``: learner-allowance cells at width 60 and 100, bins 40 and 93, traced and resident:
-  the default library (``default=True``) at n 2,000 and the main-terms ``GLM``
+  the default library (``default=True``; traced at n 500, resident at n 500 and 2,000) and the main-terms ``GLM``
   (``default="glm"``) at n 5,000 and 20,000.
 
 Cells whose expected traced peak is above :data:`HEAVY` bytes go to ``cells-heavy.json``, which
@@ -74,10 +74,15 @@ for (est, density), (T, P) in itertools.product(ROUTES, ((4, 53), (4, 10), (2, 1
     cell = dict(id=f"t-{est}-{density}-T{T}-w{width}-B40", est=est, density=density, T=T, R=2, folds=3, H=1,
                 B=40, P=P, n=20000, mode="traced", family="h_tpair")
     add("tpair", cell, width_peak(20000, 40, P, T, 3))
+# The default library under tracemalloc did not finish one n 2,000, width 60, B 40 cell in 50
+# minutes (pilot of 2026-12-18), so its traced cells run at n 500 and its resident cells (no
+# tracemalloc) at n 500 and 2,000.
+for est, P, B in itertools.product(("mtp", "sdr_mtp"), (57, 97), (40, 93)):
+    for n, mode in ((500, "traced"), (500, "rss"), (2000, "rss")):
+        cell = dict(id=f"a-lib-{est}-w{P + 3}-B{B}-n{n}-{mode}", est=est, T=2, R=2, folds=3, H=1, B=B, P=P,
+                    n=n, mode=mode, default=True, family="h_allow_lib")
+        add("allow", cell, width_peak(n, B, P, 2, 3) * 3)
 for est, P, B, mode in itertools.product(("mtp", "sdr_mtp"), (57, 97), (40, 93), ("traced", "rss")):
-    cell = dict(id=f"a-lib-{est}-w{P + 3}-B{B}-n2000-{mode}", est=est, T=2, R=2, folds=3, H=1, B=B, P=P,
-                n=2000, mode=mode, default=True, family="h_allow_lib")
-    add("allow", cell, width_peak(2000, B, P, 2, 3) * 3)
     for n in (5000, 20000):
         cell = dict(id=f"a-glm-{est}-w{P + 3}-B{B}-n{n}-{mode}", est=est, T=2, R=2, folds=3, H=1, B=B, P=P,
                     n=n, mode=mode, default="glm", family="h_allow_glm")

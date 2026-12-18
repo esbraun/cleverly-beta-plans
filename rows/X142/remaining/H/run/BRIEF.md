@@ -17,7 +17,7 @@ copy of the X166-F8 runner (itself a copy of the X106 D allowance runner). The c
 | rerun | 745 | the X106 part D continuous cells, on current main |
 | width | 36 | widths 30, 60, 100 at bins 20, 40, 93, n 20,000 |
 | tpair | 12 | the T = 4 pairing cells |
-| allow | 44 | default-library (n 2,000) and GLM (n 5,000, 20,000) cells at widths 60 and 100 |
+| allow | 52 | default-library (traced n 500, resident n 500 and 2,000) and GLM (n 5,000, 20,000) cells at widths 60 and 100 |
 
 ## Setup
 
@@ -41,7 +41,7 @@ From `rows/X142/remaining/H/run/`, with `export PYTHONPATH=/path/to/cleverly-tml
    start three drivers on the rest; each drains the shared longest-first queue:
    `for i in 1 2 3; do nohup python run.py width tpair allow rerun > driver-$i.log 2>&1 & done`
    Expected: about 20 to 25 CPU-hours, so 7 to 9 hours on three drivers. The default-library
-   `allow` cells are the slowest (about an hour each under tracemalloc). Use three drivers, not
+   `allow` cells are the slowest (tens of minutes each). Use three drivers, not
    four.
 
 `run.py` pins BLAS and OpenMP threads to 1 for each cell, writes `out/<id>.json` for each
