@@ -36,3 +36,5 @@ r-n20000-137-sdr_mtp ok 211 s
 w-mtp-binned-w100-B40 ok 59 s
 w-mtp-index-w100-B40 ok 25 s
 w-sdr_mtp-index-w100-B40 ok 51 s
+x-mtp-binned-w100-B40-T8 ok 347 s
+r-n5000-180-sdr_mtp ok 54 s

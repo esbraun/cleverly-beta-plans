@@ -28,3 +28,7 @@ r-n2000-135-sdr_mtp ok 193 s
 r-n2000-257-sdr_mtp ok 81 s
 r-n2000-248-sdr_mtp ok 76 s
 w-sdr_mtp-binned-w100-B40 ok 124 s
+x-sdr_mtp-binned-w100-B40-T8 ok 727 s
+r-n2000-127-mtp ok 218 s
+r-n2000-119-mtp ok 213 s
+r-n2000-110-mtp ok 98 s

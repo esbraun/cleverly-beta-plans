@@ -30,3 +30,5 @@ r-n2000-151-sdr_mtp ok 188 s
 r-n20000-143-sdr_mtp ok 216 s
 r-n2000-013-mtp ok 185 s
 x-mtp-index-w100-B40-T8 ok 101 s
+x-sdr_mtp-index-w100-B40-T8 ok 230 s
+r-n5000-171-sdr_mtp ok 49 s
