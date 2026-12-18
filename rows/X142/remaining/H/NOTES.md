@@ -14,3 +14,14 @@ width 5 (part_d/allowance.jsonl), so wide default-library cells need a cost pilo
 
 Next: the cell list (width, T = 4 pair, allowance), a pilot of the largest cells, the design
 review, then a runner brief.
+
+## Pilot (main f1be1d38, n 20,000, T 2, R 2, 3 folds, P 97 so width 100, B 93; pilot-20000.jsonl)
+
+| est | family | traced peak | seconds | draw / peak | predicted / peak | outside_range |
+| --- | --- | --- | --- | --- | --- | --- |
+| mtp | ltmle_continuous | 1.96 GiB | 157 | 0.92 | 1.24 | 100 design columns |
+| sdr_mtp | sdr_continuous | 2.35 GiB | 378 | 0.91 | 1.22 | 100 design columns |
+
+The guard's draw falls under the peak at width 100 (0.92; fitted cells read 1.35 to 1.96 times
+MARGIN x draw), which is the missing width x bins term Part H adds. Both cells are cheap
+enough that the width grid (36 cells at T 2, 6 at T 4) fits in about 3 CPU-hours.
