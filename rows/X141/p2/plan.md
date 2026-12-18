@@ -44,6 +44,14 @@ held-out losses), `moments` 7.0 s, dictionary evaluation 12.5 s, `einsum` 5.4 s.
 `Boundedness`, `linprog` and the Python coordinate descent grow with `p` and streaming does not
 touch them.
 
+Step 0 done (2026-12-18, main `f1be1d38`, 100,000 x 3, 730 columns, cProfile, 373 s): own time
+in `fit_direct` 109 s (inner-set row copies), `moments` 77 s, `einsum` (the dictionary's
+tensor product) 37 s, `column_stack` 31 s, `_path` 34 s (scaling copies), `_columns` 24 s,
+`column_scales` 18 s, diagnostics 33 s cumulative; `eigh` 6 s, coordinate descent 7 s, `lstsq`
+3 s, `linprog` under 1 s. So about 330 s of 373 s is dense evaluation, copying and the repeated
+Grams that streaming and the shared evaluation remove; the `p`-bound solver parts are about 17 s
+here.
+
 ## 2. Theory
 
 On a training set `T` (an inner training set, or the outer fold's training rows) with mean-one
