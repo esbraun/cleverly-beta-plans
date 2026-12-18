@@ -3,6 +3,18 @@
 Status 2026-12-16: **briefs only, no runner started.** The coordinator asked Eric whether to spend
 the large runs (12-16 15:13Z). Launch nothing until the row thread records his answer here.
 
+Status 2026-12-18: Q1 to Q3 ran. Q1 stopped `inverse_weight_calibration` (IW) and
+`learner_assessment_point` (LAP) partway, because they need about 60 h and 50 h on 4 cores. Eric
+approved both in the cloud on 2026-12-18 15:04Z ("Run both in the cloud now"). They run from
+their own briefs:
+
+- [`post-iw-brief.md`](post-iw-brief.md): 4 shards that reuse the 67,082 checkpoints of the Q1
+  attempt, then `--merge`.
+- [`post-lap-brief.md`](post-lap-brief.md): one runner at a time, relayed through pushed
+  checkpoints.
+
+Those two briefs replace this file's Q1 entries for IW and LAP.
+
 ## Why every record reruns
 
 The [release plan](https://github.com/esbraun/cleverly-beta-plans/blob/1fe29fbf0391b7fa0ad816261fea7d0d4d4c7b5b/rows/RELEASE-0.2.11/plan.md#twelve-pending-records)
