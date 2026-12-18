@@ -1,1 +1,1 @@
-{"key": "unequal_informative__tilt__j15", "error": "FileNotFoundError: /tmp/claude-0/store/rows/X151/fixes/regen/property/unequal_informative__tilt__j15/property-audit-rows.parquet", "equal": false}
+{"key": "unequal_informative__tilt__j15", "audit_rows": 2000, "audit_equal": true, "replaced_equal": true, "lost_new": 0, "lost_old": 0, "lost_equal": true, "equal": true}
