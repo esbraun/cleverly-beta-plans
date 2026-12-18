@@ -1,0 +1,65 @@
+{
+ "cell": "arm-2000-appendix-m3",
+ "family": "arm",
+ "n": 2000,
+ "d": 3,
+ "tuning": "appendix",
+ "members": 3,
+ "declared_columns": 0,
+ "nodes": 0,
+ "before": 271605760,
+ "whole": 25448448,
+ "wall": 9.31568762400002,
+ "error": null,
+ "phases": [
+  {
+   "kind": "point",
+   "stage": "",
+   "entry": 277950464,
+   "above": 13643776,
+   "traced": 8147389,
+   "wall": 8.575369840999997,
+   "columns": [
+    65,
+    65,
+    65,
+    65,
+    65,
+    65,
+    65,
+    65,
+    65,
+    65
+   ],
+   "n_train": [
+    1800,
+    1800,
+    1800,
+    1800,
+    1800,
+    1800,
+    1800,
+    1800,
+    1800,
+    1800
+   ],
+   "folds": 10,
+   "rows": 2000,
+   "members": 3,
+   "calls": {
+    "linprog": 0,
+    "eigh": 180,
+    "blocks": 10,
+    "cached": 10
+   }
+  }
+ ],
+ "block_bytes": 67108864,
+ "threads": {
+  "OMP_NUM_THREADS": "1",
+  "OPENBLAS_NUM_THREADS": "1"
+ },
+ "cpus": 4,
+ "python": "3.13.14",
+ "numpy": "2.5.4"
+}
