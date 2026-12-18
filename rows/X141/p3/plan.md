@@ -606,6 +606,25 @@ than 1% of replicates carry a near tie, that is reported as a finding.
 
 Any other mismatch fails C1, and the PR waits for a fix.
 
+**As run (C1 design reviews 1-3, 2026-12-18).** The harness is
+`tests/diagnostics/x141_p3_c1/run.py`; its module docstring states the rules as implemented, and
+`brief-c1.md` the run. Where it departs from the text above:
+
+- The near-tie band is the kron path's own rounding, not the gap between the two paths (that band
+  would call every differing decision a tie: review 1, blocker 1). A calibration solve, the kron
+  path on a fixed permutation of the units, gives each statistic's self gap; a differing decision
+  is a near tie when the kron statistic is within `max(4 * self, 1e-12 * scale)` of its threshold
+  and the stacked one within the same band of the kron one. The same calibration bounds every
+  field (`4 * max(self, floor)`).
+- Every numeric field of the fluctuation is compared, not only `epsilon` and the targeted values;
+  the scores and the trace on the relative-score scale with a `1e-15` floor (review 2, blocker 1).
+- Three deliberate defects (`score`, `final-score`, `weights`) are run as controls, and each must
+  be caught on every key; synthetic witnesses in `tests/unit/test_x141_p3_traced.py` reach the
+  unconverged, multi-iteration and separation branches the real keys do not.
+- A near-tie share above 1% fails the run rather than being reported only.
+- Replicates: q_cf and n_sl 200, d_pi, d_r and l_1000 500 (more than 100 where a key costs
+  seconds, so the tie share reads finer); about 12 core-hours.
+
 The cost comes from `smoke_keys` timings in the C1 brief, doubled for the two fits; expected under
 20 CPU-hours. A Sonnet medium runner runs it under the C1 design review.
 
@@ -639,7 +658,7 @@ The censored layout is the centre of section 3: 3 nodes, width 10, K = 10.
 
 | cell | runs | bar |
 | --- | --- | --- |
-| censored, k = 4 and 8, `n` 30k and 100k | paired | median time ratio <= 1.0 with every pair <= 1.15; whole-fit `VmHWM` candidate <= main + max(1%, 20 MB); prefix-phase increment within its prediction on both commits, and the candidate's <= 50% of main's at k = 4 and <= 25% at k = 8 |
+| censored, k = 4 and 8, `n` 30k and 100k | paired | median time ratio <= 1.0 with every pair <= 1.15; whole-fit `VmHWM` candidate <= main + max(1%, 20 MB); prefix-phase increment within its prediction on both commits, and the candidate's below main's at every node, its ratio reported beside the predicted one (`c2-predictions.md`: the 50% and 25% figures predated the fitted `P_run` constants) |
 | censored, k = 8, 300k | candidate only; main's allocation bound recorded (4.6 GB per design copy) | completes; `peak <= prediction <= FACTOR * peak` |
 | censored, k = 8, 1M | candidate only. It runs only if the guard predicts at most 13 GB **and** the measured 300k peak, scaled by 10/3, is at most 13 GB; otherwise K = 2, then k = 4, chosen before the run and recorded. It runs in a cgroup with `MemoryMax` 14 GB (`systemd-run --scope -p MemoryMax=14G`, or a child cgroup where systemd is absent), so an out-of-memory kill can't take the shared container down. `prlimit --as` is not used: it caps virtual memory and can raise `MemoryError` well below the resident limit. | completes; `peak <= prediction <= FACTOR * peak`, with the extrapolation clause expected (`n` past 100k); main's allocation bound recorded (15.5 GB per copy) |
 | R0 blip and SNMM (100k x 100, no censoring) | paired | median time ratio within `[0.9, 1.1]`; `VmHWM` within 5% (guard only) |
