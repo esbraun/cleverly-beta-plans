@@ -1,2 +1,5 @@
 run scratch: /root/.cache/cleverly/runs/clustered-in-sample-tmle/29e7d8283fb5
 regenerating clustered in-sample TMLE on the normal reference at 40 to 100 clusters: 2000 x n=400
+wrote 6 artefacts and a manifest to /tmp/claude-0/x151-post-clustered_in_sample_tmle-out
+kept the host scratch /root/.cache/cleverly/runs/clustered-in-sample-tmle/29e7d8283fb5 for audit
+copied 8 files from /tmp/claude-0/x151-post-clustered_in_sample_tmle-out to /tmp/claude-0/x151-post-clustered_in_sample_tmle/tests/canonical/clustered_in_sample_tmle
