@@ -142,10 +142,12 @@ penalty or the estimate (min_distance.DirectFit docstring; rep 604's rows above)
 ## Verdict
 
 C1 does not pass as declared: the declared rule fails on six keys of the first runs, and the
-amended rule fails on one of the 600 held-out keys. Every one of these seven keys was traced to
-the rounding of solves on singular or ill-conditioned inner-fold Grams that stop at, or just
-clear, their sweep limit, which main's dense solver shows at the same rate under reordering or
-rounding-sized noise. In six of them the final estimates agree to 1e-14; in the seventh (rep
+amended rule fails on one of the 600 held-out keys. Six of these seven keys were traced to the
+rounding of inner-fold solves that stop at, or just clear, their sweep limit on singular or
+ill-conditioned Grams, which main's dense solver shows at the same rate under reordering or
+rounding-sized noise; the seventh (regimen rep 176) is a held-out loss gap of 4.36 times the
+1e-12 floor with nothing discrete, as are the held-out regimen keys 404 and 417 that the
+amended rule settled. In six of them the final estimates agree to 1e-14; in the seventh (rep
 88) they differ because the declared dense run is main's minority outcome. Every other key
 matches: 9,994 of the 10,000 direct keys of the first round under the declared rule, and 599 of
 the 600 held-out keys under the declared or amended rule. On that evidence the streamed solver is judged
