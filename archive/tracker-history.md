@@ -460,6 +460,12 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### X169 (closed 2026-12-18)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 150 | X169 Survival C-TMLE, the risk-curve C-TMLE and SurvivalDRTMLE (adversarial audit, wave 5) | fixing (thread "Deliver audit row X169"): audit at tmle 4b50873d done (promises, probes, coverage); findings X169-F1, F2 major, F3, F4 minor (findings review 1 done); plans `rows/X169/fixes/F1/plan.md`, `F2/plan.md`; scope `rows/X169/scope.md` | none | F2 merged (cleverly-tmle #1150), F3/F4 (#1133) and F1 item 1 (#1134) merged; F1 items 2-3 wait on X138 part A (cleverly-tmle #1098); handoff `rows/X169/progress.md` |
+
 ### X179 (closed 2026-12-17)
 
 | order | row | status | owner | next step |

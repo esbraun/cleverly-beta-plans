@@ -4,7 +4,7 @@ X169 audited `SurvivalCTMLE` at cleverly-tmle `4b50873d` (cloud, 4 cores, 16 GB,
 per BLAS). The X140 scope's SurvivalCTMLE chokepoint reproduces, and it is worse at 100k x 100
 than its 2p^2 count suggests, because each solve also grows with n. Section 7 of the audit plan
 makes the two threshold breaches audit findings too: X169-F1 (time) and X169-F2 (memory), both
-with fix-table entries. Probes: [`rows/X169/probes/`](../X169/probes/).
+with fix-table entries. Probes: [`rows/X140/X169-probes/`](X169-probes/) (moved from rows/X169 when X169 closed).
 
 ## Selection cost (X169-F1)
 
@@ -27,7 +27,7 @@ R0 (n 100k, w 100, M 201): 20,302 pairs per path at about 2.8 s a solve is about
 horizon and about 158 days at the default 20 horizons. The n 10k rung gives about 21 h per
 horizon.
 
-R0 harness cell `X169-ctmle-R0-probe` (30 min budget): timed out at 30 min (status `timed_out`, last stage `fit0`, exit -9). Learner calls ended 20 s in, then 29.6 min of greedy selection without finishing. Peak RSS 2.33 GB, baseline 0.50 GB, design 81 MB. Summary: rows/X169/probes/scale/R0-probe-record.md.
+R0 harness cell `X169-ctmle-R0-probe` (30 min budget): timed out at 30 min (status `timed_out`, last stage `fit0`, exit -9). Learner calls ended 20 s in, then 29.6 min of greedy selection without finishing. Peak RSS 2.33 GB, baseline 0.50 GB, design 81 MB. Summary: rows/X140/X169-probes/scale/R0-probe-record.md.
 
 ## g2 censoring-candidate memory (X169-F2)
 
@@ -58,3 +58,12 @@ holds; the cache is not a chokepoint.
 - The quadratic search is the analysis. X169-F1 states its cost before it runs and names the
   cheaper estimators; making the search itself cheaper (screening, a capped path) is an analysis
   change for Eric under X140.
+
+## Selection price (X169-F1 items 2-3, cleverly-tmle #1205)
+
+`planned_fits` now prices the selection as serial work from three calibrated single-core terms
+(`cleverly/longitudinal/_selection_cost.py`): solve `c (nT)^a`, build `c (nTL)^a (1 + beta k2)`,
+Newton `c rows^a k^b`. At R0 (harness law, 20 horizons, 10 outer folds) it states about 12,000
+core-hours (4,500 to 63,000); builds are the largest term there, not solves. The calibration
+timings and fit are at the plans commit `archive/INDEX.md` gives for X169
+(`rows/X169/fixes/F1/calibration/`). A cheaper search X140 proposes can be priced with the same terms.

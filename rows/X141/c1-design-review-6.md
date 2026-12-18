@@ -96,7 +96,7 @@ restore and relaunch cycle (minutes) is advisable.
     and `brief-msm-parts.md`;
   - `external-review/library-audit-2026-12-06/evidence/X158/fixes/F6/acceptance/runner-brief.md` and `external-review/library-audit-2026-12-06/evidence/X158/fixes/F2/brief.md`;
   - `rows/X138/brief-calibrate-b.md`, `brief-calibrate-c.md` and `brief-calibrate-f.md`;
-  - `rows/X169/fixes/F2/brief-regen.md` and `brief-moves.md`.
+  - X169-F2's `brief-regen.md` and `brief-moves.md` (archived with X169: `archive/INDEX.md` gives the commit).
 
   None of those runners pushed mid-run. The durable fix belongs in `tools/wait_run.py`:
   - run the checkpoint command at the deadline too, or keep the last push time in
