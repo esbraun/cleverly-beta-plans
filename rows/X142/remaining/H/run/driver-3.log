@@ -46,3 +46,14 @@ r-n20000-029-sdr_mtp ok 30 s
 r-n5000-073-sdr_mtp ok 123 s
 r-n5000-058-sdr_mtp ok 132 s
 r-n20000-153-sdr_mtp ok 192 s
+r-n5000-046-mtp ok 46 s
+r-n5000-086-sdr_mtp ok 44 s
+r-n5000-038-mtp ok 45 s
+r-n5000-078-sdr_mtp ok 46 s
+x-mtp-binned-w100-B93-n5000 ok 44 s
+x-mtp-index-w100-B93-n5000 ok 12 s
+x-sdr_mtp-index-w100-B93-n5000 ok 23 s
+x-sdr_mtp-binned-w100-B93-n5000 ok 94 s
+r-n2000-272-sdr_mtp ok 57 s
+r-n20000-034-sdr_mtp ok 34 s
+r-n2000-263-sdr_mtp ok 57 s
