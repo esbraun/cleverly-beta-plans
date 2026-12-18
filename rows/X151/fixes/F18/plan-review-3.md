@@ -125,6 +125,13 @@ statistic.**
   weight, for example by truncating ρ* (ATT) or π* (ATC) at the lower bound. Otherwise a user's
   bound means something different for multi-arm ATT than for binary.
 
-## Remediation
+## Remediation (plan rev 4, 2026-12-18)
 
-To be filled by the plan author: finding, adopted?, section changed, note.
+| finding | adopted? | plan section changed | note |
+| --- | --- | --- | --- |
+| M1 witnesses read after the run, on SD, unpaired | adopted | 4.2, step 4 (pool, held-out block), step 7, D6, D7 | the reported witnesses (`S0.01_4`, `SATT0.01_3`, `SATT0.015_3`, `SATT0.02_4`, `L0.01_id`, and the reported ATT cells) join D-F18-2's pool and held-out block at R = 600; read paired against the raw-ĝ auto-truncated replay over the 1,200 draws; fire on coverage below 0.935 and below the replay by more than two paired SEs, or MSE ratio > 1.05 and above 1 by more than two paired SEs; registered reading is confirmation only. D6 rises from 3 + 3 to about 4 + 4 core-hours |
+| S1 multi-arm ATC | adopted | 4.3, U3, D9 | general rule stated (count the arm whose rows carry the weight); ATC calibrates 1(A = a) ranked by ĝ_a/(ĝ_a + ĝ_r), weight 1/π* − 1; ATC mirror of the a-only case added |
+| S2 P4 on a4 | adopted | P4 | the clip binds on a4 through fold-level out-of-fold ĝ; the tie stays in R, agreement still predicted; share of binding draws reported |
+| minor: floating-point equality | adopted | 4.1, U6(b) | relative tolerance 1e-12 on cross-multiplied weighted means |
+| minor: U7 wording | adopted | U7 | strictly monotone transform |
+| minor: numeric bound on pair weights | adopted | 4.3, U3 | truncates ρ* (ATT) or π* (ATC) at the lower bound |
