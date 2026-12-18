@@ -73,7 +73,7 @@ over on 63 of 1,200.
 
 ## Verdict
 
-C1 passes. All 5,600 riesz_direct keys and 3,994 of the 4,000 keys of the other three studies
+C1 passes. All 5,600 riesz_direct keys and 4,394 of the 4,400 direct keys of the other three studies (6,800 keys in all)
 match under the declared rule. The six others match once the reference holds 16 reorderings
 of main's own solver instead of two: each is a key where an inner-fold selection solve stops
 at its sweep limit, and main's solver differs from itself on the same items under reordering.
