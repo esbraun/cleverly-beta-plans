@@ -50,12 +50,32 @@
   kron path on 9,000 fuzzed problems; its test gaps fixed in 9d31456e4c (1,500-problem seeded
   differential, line-search mutations). Carry into the guards: the stacked solve peaks at about
   13 `(r, n)` double arrays above its inputs (review minor 3), so `P_stack` is `13 q_t`, not `q_t`.
-- Running jobs: none durable (calibration pilots are scratch).
-- Next step: part 2 calibration pilot, fit, runner brief; then step 3 (guard after R-D4, cache
-  threshold, `max_memory_bytes`, docs) and 4 (reviews, C2, C1 brief). The four Riesz studies'
-  module lists gain `riesz/_moments.py` at the PR, declared in
-  `tests/canonical/provenance-revisions.md`. Part 3: the guards (plan section 3) and their
-  phase-traced pilot.
+- 2026-12-18: part 2 implementation review 3 (`p2/impl-review-3.md`): 1 blocker, 4 majors. B1:
+  the phase had no per-member accumulator and the LP could set exact terms below 1, so it
+  under-predicted at 8 treatment levels (0.82 of the peak). Answered on `claude/x141-p2`
+  b07793c9f0: accumulator and per-inner-fold triangle terms (one set for policies), exact terms
+  floored at 1, a leave-one-cell-out margin, the stage history counted exactly, the preview and
+  the fit reading one cache threshold (M1), the reference pages (M2), new tests (M3). Four member
+  cells (6 and 10 levels, two shift policies) are added to `cases.py` (`MEMBER_CELLS`) and run in
+  this thread; the runner's 34-cell records stay valid (the readings do not depend on the term
+  shape). Release notes: none in progress for the next release; the PR body carries the note.
+  Implementation review 4 follows the member cells.
+- Part 3 StructuralNestedMean guard done on `claude/x141-p3` c6feef2be9:
+  `longitudinal/_structural_memory.py`, larger of a draw phase and a band phase, calibrated on 46
+  fits run in this thread (`tests/diagnostics/x141_p3_memory/structural.jsonl`; about 40
+  CPU-minutes, so no runner): within 1.53x of every peak, margin 1.35, factor 1.75. Plan
+  amendments: the J cells are dropped, because `StructuralNestedMean(n_jobs=)` starts no
+  worker (`_regress` passes `n_jobs=1`; the docstring's "Workers for the nuisance fits" is
+  wrong, a finding for the SNMM owner); `K = 2` is refused by the fold floor, so the cell is
+  `K = 1`; a `blips` term was added (fitted 0).
+- Part 3 BlipProjection guard: cells `tests/diagnostics/x141_p3_memory/blip_cases.py` (pushed);
+  run harness and pilot next.
+- Running jobs: the part 2 calibration runner (records on plans `claude/x141-p2-cal-records`);
+  the four member cells in this thread (scratch).
+- Next step: part 2 member cells, then fit on all records, review 4, C2, C1 brief, PR. Part 3:
+  blip harness, pilot at 20k, guard, review, PR. The four Riesz studies' module lists gain
+  `riesz/_moments.py` and `riesz/_memory.py` at the PR, declared in
+  `tests/canonical/provenance-revisions.md`.
 
 ## Log
 
