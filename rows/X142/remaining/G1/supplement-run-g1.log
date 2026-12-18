@@ -1,0 +1,19 @@
+=== learner-assessment-dose-supplement declared run
+command: /home/user/cleverly-tmle/.venv/bin/python /tmp/wt-x142g1/tests/canonical/learner_assessment_dose/supplement.py --output /tmp/claude-0/-home-user/0bbf6847-b4f9-52bd-aa82-a05f38628af9/scratchpad/g1sup/out1 --jobs 4
+commit: ebe6599b09aabc24e8e04a2996ca25c3657d9823; upstream ebe6599b09aabc24e8e04a2996ca25c3657d9823
+clean tree: True
+cleverly 0.2.11 from /tmp/wt-x142g1/src/cleverly/__init__.py
+python 3.13.14; numpy 2.5.4; scipy 1.18.1; pandas 3.1.1; scikit-learn 1.9.1; joblib 1.6.0
+installed distributions: 121, sha256 408e69c6b9cb0af0d31436bbd92fe62b99ad8a38bc3b8194f48bad225bf42eba
+threads: OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+cores: 4
+started: 2026-12-18T04:44:31+00:00
+finished: 2026-12-18T04:51:56+00:00
+wall seconds: 444.9
+exit code: 0
+sha256 manifest.json: fcf4bf4dbf2ccf135386dbe57ee076b4273bfadcb96d2263a524e264d54e402f
+sha256 readings.parquet: e9b5b04da4903696abdda9de0548395aef8986f8081718dc3bd6691995216ea2
+sha256 replay.csv: 23250a1360f03c43059c26d2f9728e61f10c07ff63c62b0ea0ac7151cd5fbc16
+sha256 rows.parquet: dcd4a3faddfbc101c07287d7a782347e804c3e602dd95d7b4103515b0ce735c9
+sha256 summary.csv: 012489ad8ff25d42b391168be64f0cd16787e9f914f7943f904c0c8e2ab07ecb
+
