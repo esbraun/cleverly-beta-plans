@@ -10,3 +10,12 @@ removed the lock of a dead driver (pid 2357) on /root/.cache/cleverly/runs/few-c
 regenerating the clustered interval floor of point TMLE and in-sample LTMLE: 1000 x n=100
 reusing the cached Python phase in /root/.cache/cleverly/runs/few-cluster-floor-tmle/816e657125c5
 cleverly/properties: reusing 455690 checkpointed replicates
+/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/externals/loky/backend/resource_tracker.py:444: UserWarning: resource_tracker: There appear to be 10 leaked semlock objects to clean up at shutdown: {'/loky-3474-i7ng3rkq': 1, '/loky-3474-201zny8z': 1, '/loky-3474-ni99d6e4': 1, '/loky-3474-puzjjybv': 1, '/loky-3474-ce17ahp8': 1, '/loky-3474-gvabo371': 1, '/loky-3474-w02i9_zh': 1, '/loky-3474-q0w9dwus': 1, '/loky-3474-tp9cgx1c': 1, '/loky-3474-fz54z666': 1}
+  warnings.warn(
+/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/externals/loky/backend/resource_tracker.py:444: UserWarning: resource_tracker: There appear to be 8 leaked folder objects to clean up at shutdown: {'/dev/shm/joblib_memmapping_folder_3474_6852fdd2ad7749aa98ea3457473c1e22_3a0d96e3c49c422f800f0ec3c072ad6d': 1, '/dev/shm/joblib_memmapping_folder_3474_a0cbdcbc3bd243bf815492b2cc507ef8_2ae7184dc1924deab31bc753cee40112': 1, '/dev/shm/joblib_memmapping_folder_3474_31a03e6f699149fb91feb3006c5bdcc8_e9ab77a82cbc4775b6806b967807c3cd': 1, '/dev/shm/joblib_memmapping_folder_3474_3f31dbab4e6e4584be8b8a6bb53a5c7b_889e92991be3495095049466ad607ab3': 1, '/dev/shm/joblib_memmapping_folder_3474_13bd9246e7084bd0ae0bf989f7b8e590_27ae52a9aa104f2fa991209a511568d7': 1, '/dev/shm/joblib_memmapping_folder_3474_576fead8acd54fb2925b84d4c7d68281_c1585b8421234b479e41f54998d8ce1f': 1, '/dev/shm/joblib_memmapping_folder_3474_08600f7e9016483a8cec0168c8385fcd_8ffcb1bf1d854eeab74c57962b4ec9bc': 1, '/dev/shm/joblib_memmapping_folder_3474_08600f7e9016483a8cec0168c8385fcd_746993b4b8cd4f4dab27e1eea8358b0b': 1}
+  warnings.warn(
+run scratch: /root/.cache/cleverly/runs/few-cluster-floor-tmle/816e657125c5
+removed the lock of a dead driver (pid 3474) on /root/.cache/cleverly/runs/few-cluster-floor-tmle/816e657125c5/_lock
+regenerating the clustered interval floor of point TMLE and in-sample LTMLE: 1000 x n=100
+reusing the cached Python phase in /root/.cache/cleverly/runs/few-cluster-floor-tmle/816e657125c5
+cleverly/properties: reusing 795564 checkpointed replicates
