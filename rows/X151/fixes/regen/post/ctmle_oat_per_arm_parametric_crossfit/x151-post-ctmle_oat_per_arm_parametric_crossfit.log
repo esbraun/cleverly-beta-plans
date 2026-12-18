@@ -1,0 +1,5 @@
+run scratch: /root/.cache/cleverly/runs/ctmle-oat-per-arm-parametric-crossfit/571b1893cb41
+regenerating cross-fitted outcome-adaptive per-arm C-TMLE with a parametric outcome: 1200 x n=1500
+wrote 6 artefacts and a manifest to /tmp/claude-0/x151-post-ctmle_oat_per_arm_parametric_crossfit-out
+kept the host scratch /root/.cache/cleverly/runs/ctmle-oat-per-arm-parametric-crossfit/571b1893cb41 for audit
+copied 8 files from /tmp/claude-0/x151-post-ctmle_oat_per_arm_parametric_crossfit-out to /tmp/claude-0/x151-post-ctmle_oat_per_arm_parametric_crossfit/tests/canonical/ctmle_oat_per_arm_parametric_crossfit
