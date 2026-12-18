@@ -35,3 +35,16 @@ Every decision and p-value is equal; numbers agree to 1.1e-13. The density cells
 `result.diagnostics.learners()`, the public route. Deviation: the plan's public cell at 100k x 100
 (`learners()` on a continuous-dose fit) was not run; the replay covers the public route's
 identity and the kernel cells its cost, and G2 changes no held array.
+
+Further deviations, recorded after implementation review 1:
+- The kernel memory cells ran at 19 draws rather than 199. G2 holds no array per draw, so peaks
+  do not depend on the draw count; per-draw time was measured separately (41 against 1 draw).
+- 1M x 100 was not run. Review 1's probe at 1M rows (c = 3 and c = 21): the closed form is within
+  5.4e-11 of the row pass, and both forms are within 3.4e-11 of a centred reference.
+- The 1M x 500 extrapolation belongs to G1, which changes the held arrays.
+
+Implementation review 1 (Opus medium): READY WITH MINORS. Taken: a basis with no columns now
+reads r = n (it read 0 at n <= BLOCK_ROWS and raised IndexError above, also on main), with a
+witness at 50 rows and above BLOCK_ROWS; the comment on why r is summed directly; these notes.
+The whole-test comparison covers 9 fixtures (4 shapes x sequential, the no-intercept basis, and
+the zero-column basis twice); the closed-form test covers p = 1 and the rank-deficient basis.
