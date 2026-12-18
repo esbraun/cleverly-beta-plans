@@ -260,3 +260,20 @@ later in the docs.**
 
 R1 is the best-on-merits choice, not the cheapest one. Its cost is regeneration, and the plan says
 so.
+
+## Remediation (plan rev 2, 2026-12-18)
+
+| finding | adopted? | plan section changed | note |
+| --- | --- | --- | --- |
+| B1 bound order | adopted | 4.2, step 1 (P4), U7, D7 | auto bound clips raw ĝ before calibration only; a numeric bound truncates the calibrated g. Re-truncation probability recomputed as P(t_R ≤ 34) = 0.386 under Binomial(5600, 0.0065), not 45% |
+| B2 control-only level sets | adopted | 3, 4.1, P6, U6, D8 | hard invariant by a constrained PAVA with a stated merge rule. Correction to the review's witness: with treated rows not tied, the constrained fit gives Σ_treated α* = N_R and Σ α*² ≥ N_R²/t_R, not α* = N_R/t_R on each row (a 2,000-row scratch check put weight 1,981 on one treated row); that over-width is what k_min > 1 prices |
+| B3 unpaired seeds | adopted | step 1 | data and folds by `[18, 4, rep]` shared by arms; contrasts as paired ratios of mean SE against a8; paired SD ≤ 0.0052 at R = 600 from p01's per-replicate SE CV of 0.09; P0-P7 filed with numbers |
+| M1 R1v direction | adopted | 3, P3, D1 | R1v conservative where ĝ is biased up; the case for R1 is consistency |
+| M2 theorem scope | adopted | 2, 7 | C2 fails by design; no IC-TMLE or variance theorem; min-count constraint is the plan's; ACIC setting 18 cited under over-width (6) |
+| M3 default learner | adopted | step 1 (a10, a10k, P7), D2, D6 | |
+| M4 multi-arm ATT | adopted | 4.3, U3, `A3_ATT`, D9 | pair-propensity calibration recommended |
+| M5 one run | adopted | 5 (step order), 6, D10 | |
+| M6 SE basis | adopted | 1, step 1, P2 | raw IC SE, factor and t quantile read separately; p01's factor is 1.067 at n = 8,000 |
+| should-fix 1-9 | adopted | step 7, 4.3, 1 | 7: reported `scale_n32000` cell added and the extrapolation claim made a hypothesis |
+| minors | adopted | 2, 3, 4.3, step 3, 7 (D11 text) | |
+| D7-D11, D2 re-ask | adopted | 8 | |
