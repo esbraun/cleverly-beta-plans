@@ -1,10 +1,10 @@
 # X151-F18 fix plan: the influence-curve SE is short in a fixed-count sparse region
 
-Rev 2, 2026-12-18
+Rev 3, 2026-12-18
 
 Status: plan only, for a repeat review and then the owner (Eric). Library base: cleverly-tmle
 main 08a5e5ac. Inputs: `findings/X151-F18.md` (plans `external-review/library-audit-2026-12-06/`),
-`fixes/F18/diagnosis.md`, probes p01 to p03 here, and `plan-review-1.md`.
+`fixes/F18/diagnosis.md`, probes p01 to p03 here, `plan-review-1.md` and `plan-review-2.md`.
 
 ## 1. What the probes establish, and what they rule out
 
@@ -123,10 +123,14 @@ estimator and its variance read the same α*, and is backed for the estimator by
   control inside R drives α* → 1 on the treated rows (review 1 found up to 655 such rows, 12% of
   R). (ii) A level set that **straddles** R and the high region reverses the inequality: a
   coarser partition gives a smaller Σ N_L²/t_L, so the plug-in is short. Straddling needs ĝ to
-  mis-rank R against the high region; mutation M2 (shuffled ranks) is its control. (iii) Under
-  D8 with k_min = 1, a separating learner concentrates R's weight on one treated row (a block of
-  all R's controls plus one treated row): balanced but very wide. That over-width is what
-  D-F18-2's k_min > 1 candidates price.
+  mis-rank R against the high region; mutation M2 (shuffled ranks) is its control. (iii) With
+  level sets defined as runs of equal fitted value (section 4.1), a learner that ranks every
+  treated row of R above every control gives one level set and α* = N_R/t_R on every treated
+  row, the balanced value. What remains is a large control block ranked next to a lone treated
+  row whose other neighbour has a higher frequency: at k_min = 1 the merge gives that one row the
+  whole block's weight (N_L up to a large share of n), balanced but very wide and noisy, with a
+  relative error near 1/√t_L. That over-width, and the loss of the old weight ceiling (D7), are
+  what D-F18-2's k_min > 1 candidates price.
 
 **What R1 costs.** It changes point estimates wherever g is estimated, so it is
 result-determining across the library (sections 5 and 6, D2, D10).
@@ -137,40 +141,71 @@ result-determining across the library (sections 5 and 6, D2, D10).
 
 For each arm a, separately: sort rows by the pooled out-of-fold ĝ_a (in sample on a
 `cross_fit=False` fit), pool ties into initial blocks, and run weighted pooled-adjacent-violators
-(PAVA) on y = 1(A = a) with the sampling weights as case weights. Then apply the **merge rule**:
+(PAVA) on y = 1(A = a) with the sampling weights as case weights.
 
-1. While some block holds less than k_min weight of arm-a rows, take the deficient block with the
-   smallest ĝ.
+**Level sets.** A block is a maximal run of equal fitted value, as in vdL's definition (the level
+sets of the fitted function). PAVA pools adjacent blocks on a violation **or on equal values**,
+and the merge rule re-pools equal values after every merge. The fitted values are the same under
+either pooling convention, but the blocks are not: on U6(a)'s witness, strict pooling puts weight
+1,981 on one treated row (Σα*² = 3.92M), while equal-value pooling gives α* = 100 = N_R/t_R on
+every treated row (Σα*² = 200,000).
+
+**Counts.** A block's count is the number of rows with A = a and w > 0 (distinct such clusters
+under `cluster=`). Its value and the balance stay in weights: the value is Σ_L wA/Σ_L w. So a lone
+treated row of weight 0.3 satisfies k_min = 1, and a treated row of weight 0 does not. Rows of
+weight 0 take the value of the level set they fall in.
+
+Then apply the **merge rule**:
+
+1. While some block's count is below k_min, take the deficient block with the smallest ĝ.
 2. Merge it with the adjacent block whose merge raises the weighted squared error least,
-   w₁w₂/(w₁ + w₂)·(m₁ − m₂)², taking the lower-ĝ neighbour on a tie.
-3. If the arm's total is below k_min, one block holds every row.
+   w₁w₂/(w₁ + w₂)·(m₁ − m₂)², taking the lower-ĝ neighbour on a tie; then re-pool equal values.
+3. If the arm's total count is below k_min, one block holds every row.
 
-Merging adjacent blocks of a monotone sequence keeps it monotone, so no re-pooling is needed.
-Each block's value is its weighted mean, so balance Σ_{i∈L} w_i(1(A_i = a)α*_i − 1) = 0 holds on
-every level set, and every α* is finite: Algorithm 1's truncation has nothing left to do. Under
-`cluster=`, k_min counts treated clusters (D-F18-2) while the invariant k_min ≥ 1 is automatic
-once a block holds a treated row. A 300-case randomized check of this rule (ties, weights,
-k_min 1-3) gave monotone output, ≥ k_min treated weight per block, exact per-block balance, and
-equality with sklearn's `IsotonicRegression` wherever the unconstrained solution already met the
-constraint (scratch script, not kept).
+Merging adjacent blocks of a monotone sequence gives a value between theirs, so the output stays
+monotone, and each merge removes a block, so the rule terminates. The rule is a greedy heuristic,
+not the constrained least-squares optimum; nothing here needs the optimum. Each block's value is
+its weighted mean, so balance Σ_{i∈L} w_i(1(A_i = a)α*_i − 1) = 0 holds on every level set, and
+every α* is finite: Algorithm 1's truncation has nothing left to do. A 300-case randomized check
+of this rule (ties, exponential weights, k_min 1-3, both input orders) gave monotone output, the
+count in every block, exact per-block balance, the same output under reversed input order, and
+equality with sklearn's `IsotonicRegression` at k_min = 0 (scratch script, not kept).
 
 The result is stored as a second `Propensity` with `simplex=False`: per-arm fits under the
 constraint need not sum to one, and `Propensity.bounded` then clips column by column. The raw
 `Propensity` is kept for diagnostics and for D4's column.
 
-### 4.2 Bounds (D7, recommended option)
+### 4.2 Bounds (D7)
 
-- `g_bounds="auto"` clips the raw ĝ **before** calibration and nothing after. Clipping is
-  monotone, so it only pools the rows below the bound into one tie. The calibrated weight is
-  then bounded by the level-set structure, α* ≤ N_L/k_min, which does the auto bound's job of
-  controlling 1/g; the ATT's fixed 0.025 auto bound follows the same rule.
-- A numeric `g_bounds` truncates the **calibrated** propensity, so a user's bound still bounds
-  the weights. The docs say that such a bound can cut the sparse weights and re-create F18.
-- Why not calibrate then auto-bound: at n = 8,000 the auto bound is 0.00622, and the region's
-  calibrated value t_R/N_R falls below it whenever t_R ≤ 34, P = 0.386 under
-  Binomial(5600, 0.0065), and more often per level set. Review 1 read plug-in ratios of 0.54-0.84
-  on exactly those draws. Today this is invisible because D2's raw ĝ (about 0.008) sits above the
-  bound.
+**What changes.** Isotonic calibration depends only on the ranks of ĝ, so clipping raw ĝ before
+calibration bounds no weight: it only forces the rows below the bound into one tie, and that tie
+can itself create the straddling case (ii) on a law whose true g is below the bound. Any rule
+that leaves the calibrated weights untruncated therefore **removes the library's default
+positivity guard as a weight bound**: the ATE family's 5/(√n ln n) and the ATT/ATC's fixed 0.025,
+which `bounds.py` justifies by the ATT IC's sensitivity to small 1 − g. No a priori ceiling then
+remains below N_L/k_min, and at k_min = 1 that ceiling can approach n.
+
+**Recommended rule (D7 option 1).**
+- `g_bounds="auto"` applies **no** clip, before or after calibration. The weight is the inverse
+  of an observed level-set frequency, N_L/t_L, backed by at least k_min treated rows, rather than
+  an extrapolated 1/ĝ; its relative error is about 1/√t_L. The positivity guard becomes k_min,
+  chosen in D-F18-2, plus the support label's counts.
+- A numeric `g_bounds` truncates the **calibrated** propensity, with no forced tie before
+  calibration, so a user's bound still bounds the weights. The docs say that such a bound can
+  cut the sparse weights and re-create F18.
+- **Diagnostics.** Every fit records max α* × (auto bound) per arm, the ratio of the largest
+  weight to the ceiling the old guard allowed, as a reported column; P04 and the study report
+  its quantiles per cell.
+- **Witnesses that removing the guard costs nothing.** The rerun's `smooth` cells (`SATT*`,
+  `S0.01_4`, `IS_S0.03_3`), the low-`lo` cells (`L0.01_*`) and every ATT cell, read against main
+  on coverage, SE/SD and the SD of the estimate. If any of them loses coverage below its gate or
+  its SD rises by more than 5% over main, D7 is re-asked before the run is recorded.
+
+**Why not calibrate then auto-bound (option 2).** At n = 8,000 the auto bound is 0.00622. The
+region's calibrated value t_R/N_R falls below it whenever t_R ≤ 34, P = 0.386 under
+Binomial(5600, 0.0065), and some level set in R falls below it more often still when R splits into
+several level sets, so 39% is a floor. Review 1 read plug-in ratios of 0.54-0.84 on those draws.
+Today this is invisible because D2's raw ĝ (about 0.008) sits above the bound.
 
 ### 4.3 Scope and wiring
 
@@ -180,9 +215,12 @@ constraint need not sum to one, and `Propensity.bounded` then clips column by co
   calibration; Σ over r rows in L of (α*_r − 1) = t_L(a), the ATT balance. This is my
   derivation, gated by the ATT cells.
 - **Multi-arm ATT/ATC (D9).** The weight is g_a/g_r, and α*_r − 1 is the odds against r, not
-  against a, so the binary identity fails. Recommended: calibrate the pair propensity
-  π = g_a/(g_a + g_r) by the same routine on the rows with A ∈ {a, r}; the binary identity then
-  holds on that subsample, giving weight π*/(1 − π*). Gated by a new three-arm ATT cell.
+  against a, so the binary identity fails. Recommended: on the rows with A ∈ {a, r}, rank by
+  ĝ_r/(ĝ_a + ĝ_r) and calibrate ρ = 1(A = r) by the routine of 4.1, with k_min counted on **r
+  rows**, because the ATT weight falls on reference rows. The weight is 1/ρ* − 1 = π*/(1 − π*),
+  and Σ_{r rows in L}(1/ρ* − 1) = t_L(a) on every level set. Counting a rows instead would leave
+  level sets with a rows and no r rows, which cannot balance: the ATT's own F18, where reference
+  rows are sparse because arm a is common. Gated by a new three-arm ATT cell.
 - **Known propensities pass through.** `treatment_probabilities=` is used unchanged.
 - **Bootstrap.** `bootstrap=` refits re-run calibration inside each resample, or the bootstrap
   measures a different estimator.
@@ -192,6 +230,8 @@ constraint need not sum to one, and `Propensity.bounded` then clips column by co
   calibrated. `AdaptiveIPTW` targets its own propensity and falls under the 2026-11-14 rule on
   non-TMLE methods; `CTMLE`'s collaborative g and `RieszTMLE`'s representer have no theory for
   post-calibration. Those three keep their g, and the docs state the F18 limit for them.
+  `DRTMLE`'s own validation-grid rows regenerate under R1 and gate it; its scale cell is
+  reported.
 - **Counts.** `_arm_leverage.py` reads h from α*, with no formula change; the ATT label's flat
   block is unchanged. A sensitivity sweep re-truncates the calibrated propensity without a refit.
 
@@ -220,42 +260,54 @@ The order puts every development selection before **one** registered run (D10).
 | a10 | default learner library, g and Q | cross-fitted | default | 200 |
 | a10k | known g | n/a | default | 200 |
 
-Variants (no refit): raw (shipped); R1 with k_min = 1 under each bound setting of D7 (auto
-guards input, calibrate-then-auto, no bound 1e-4), on a1 and a4; R1 unconstrained (no D8), on a1
-and a5; R1 (recommended setting) and the R1v replay on a3, a5, a6, a7 and a10; mutations M2
-(shuffled ĝ ranks) and M3 (calibration against 1(A ≠ a)) on a1.
+Variants (no refit): raw (shipped); R1 with k_min = 1 under each bound setting of D7 (option 1,
+no clip under auto; option 2, calibrate then auto-bound; option 3, clip raw ĝ at the auto bound
+then calibrate), on a1 and a4; R1 unconstrained (no D8), on a1 and a5; R1 at k_min = 5, on a1 and
+a5, for the weight ceiling; R1 (recommended setting) and the R1v replay on a3, a5, a6, a7 and a10;
+mutations M2 (shuffled ĝ ranks), M3 (calibration against 1(A ≠ a)) and strict pooling (section
+4.1) on a1. The prototype pools equal values, as section 4.1 defines level sets.
 
 Read on every fit: the estimate; the **raw IC SE, the factor 1 + 2/c with its c, and the t
-quantile, separately**, and the shipped half-width; B; t_R; whether the calibrated t_R/N_R falls
-below the auto bound; the level sets in R, their treated counts, and the rows in control-only
-blocks; the replayed plug-in SE at raw ĝ, at α* and at the true g.
+quantile, separately**, and the shipped half-width; B = Σ_T 1/ĝ / N_R and B_g = Σ_T 1/ĝ /
+Σ_T 1/g over R's treated rows; t_R; whether the region-wide t_R/N_R, and whether any level set's
+t_L/N_L in R, falls below the auto bound; the level sets in R, their treated counts, and the rows
+in control-only blocks; max α* × (auto bound) per arm; the replayed plug-in SE at raw ĝ, at α*
+and at the true g.
 
 **How contrasts are read.** On common draws, an arm contrast is the ratio of mean SE, x over a8
 (or a10 over a10k). Where the estimator does not move, the SD cancels. Per-replicate SE has a CV
 of about 0.09 at n = 8,000 (p01), so the SD of a ratio of means is at most 0.09·√2/√R: **0.0052
 at R = 600 and 0.009 at R = 200** (at zero correlation; positive correlation shrinks it). A
-tolerance of ± 0.016 is three paired SDs at R = 600. Absolute SE/SD carries the SD estimate's
-relative error 1/√(2R) = 0.029, common to every arm on one Q, so absolute bands are wider.
+tolerance of ± 0.016 is three paired SDs at R = 600. That assumes the p01 CV in every arm; R1
+at k_min = 1 and a10 may have heavier tails. So each contrast is reported with its **measured**
+paired SD next to the filed tolerance, and a prediction counts as failed only when it fails
+against both. Absolute SE/SD carries the SD estimate's relative error 1/√(2R) = 0.029, common to
+every arm on one Q, so absolute bands are wider.
 
 Predictions, filed before the run (shipped basis unless named):
 
-- **P0, absorbing Q.** The SD of the estimate on a1-a5 and a7 is within ± 0.02 of a8's (p03:
-  0.0519-0.0528).
+- **P0, absorbing Q.** The paired ratio SD(x)/SD(a8) lies in [0.98, 1.02] for x in a1-a5 and
+  a7 (p03's arm SDs: 0.0519-0.0528).
 - **P1, raw shortfall per arm** (mean SE over a8): a1 0.90 ± 0.03; a3 0.91 ± 0.04 (the penalty
   alone); a5 0.85 ± 0.03; a2 1.01 ± 0.04; a4 1.01 ± 0.03; a7 ≤ 0.90. The tolerances are three
-  paired SDs plus an allowance for p03's different draws. Mechanistic form: per arm, the mean
-  replay ratio (raw ĝ over true g) is at least mean √(1 − s + sB²) − 0.01, with s the region's
-  share of the true-g plug-in variance, and exceeds it by at most 0.06 (Jensen).
+  paired SDs plus an allowance for p03's different draws. Mechanistic form, on one
+  normalization: per arm, the mean replay ratio (plug-in SE at raw ĝ over that at the true g) is
+  at least mean √(1 − s + sB_g²) − 0.01, with s the region's share of the true-g plug-in
+  variance, and exceeds it by at most 0.06. The lower bound is Jensen's, Σ_T 1/ĝ² ≥
+  (Σ_T 1/ĝ)²/t_R, up to the residual weighting; the slack is the dispersion of 1/ĝ within R.
 - **P2, R1 fixes it.** Under D7's recommended setting and k_min = 1, mean SE over a8 lies in
   [0.97, 1.10] on a1, a3, a5 and a7, on both the shipped and the raw IC basis.
 - **P3, rigid Q (M1, review should-fix 9).** On a6: (i) raw shipped SE/SD lies in
   [0.94, 1.10], with no F18 shortfall, because estimator and plug-in both read ĝ; (ii) SD(a6
   raw)/SD(a1) lies in [0.82, 0.97]; (iii) SD(a6 R1)/SD(a1) lies in [0.95, 1.05]; (iv) R1v's mean
   SE over raw a6's is ≥ 1.05, so R1v is conservative here (sign: positive).
-- **P4, bound order (B1).** On a1 and a4, in draws with calibrated t_R/N_R below the auto bound
-  (about 39%), calibrate-then-auto reads mean SE over a8 at least 0.06 below the recommended
-  setting; in the other draws they agree within 0.02. No-bound agrees with the recommended
-  setting within 0.02 on all draws.
+- **P4, bound order (B1).** On a1 and a4, split draws by the event "some level set in R has
+  t_L/N_L below the auto bound", and report that event's share on each arm (at least 39%, and
+  more on a1, where R splits into 2-7 level sets). In draws with the event, option 2 reads mean SE
+  over a8 at least 0.06 below option 1 (a single-level-set calculation gives 0.89-0.92 for
+  s = 0.7-0.9); in draws without it they agree within 0.02. On a4, where ĝ is nearly constant in
+  R, the region-wide split (t_R ≤ 34) is reported as well and gives the same reading. Option 3
+  agrees with option 1 within 0.02 on all draws (D2's raw ĝ sits above the bound).
 - **P5, cross-fit vs in sample.** B on a1 and a5 agrees within 0.03 (paired), and the dispersion
   t_R·Σ(1/ĝ²)/(Σ1/ĝ)² over R's treated rows is larger on a1 by at least 0.05.
 - **P6, the invariant (B2).** The unconstrained fit leaves control-only rows in R in more than
@@ -264,15 +316,20 @@ Predictions, filed before the run (shipped basis unless named):
 - **P7, default library (no prediction of sign).** Reported: a10's mean SE over a10k's, with its
   paired SD. The shortfall counts as **shown** if the ratio plus three paired SDs is below 0.98.
   If it is shown, R1 on a10 reads in [0.97, 1.10].
+- **P8, the estimator under R1 (for D2).** On a1, a5, a7 and a10, paired: SD(R1)/SD(raw) ≤ 1.05
+  and MSE(R1)/MSE(raw) ≤ 1.05, with the 50th, 90th and 99th percentiles of max α* × (auto bound)
+  at k_min = 1 and 5. vdL Theorem 2 does not cover this regime (C2 fails), so this is read, not
+  assumed. Filed next to P7 on the D2 card.
 - **Mutations.** M2 reads mean SE over a8 ≤ 0.90; M3 fails grossly. These feed the forecasts of
   the controls in step 7.
 
 Stop rules: P2 fails, stop and re-plan. P3(i) fails (a rigid Q also falls short), the mechanism
 is wrong; re-plan. P4 fails, re-ask D7 with the numbers. P3(iv) has the wrong sign, re-ask D1.
-P7 decides how D2 is re-asked. Output: `fixes/F18/probes/p04_mechanism.{py,txt}`, a compact
+P8 fails at k_min = 1, D-F18-2 drops 1 from its candidates. P7 and P8 decide how D2 is
+re-asked. Output: `fixes/F18/probes/p04_mechanism.{py,txt}`, a compact
 per-replicate `.json` under 5 MB, and a note in the diagnosis.
 
-**Step 2: owner card.** D1, D2 (re-asked with P7 and the regeneration list from the study
+**Step 2: owner card.** D1, D2 (re-asked with P7, P8 and the regeneration list from the study
 registry), D5, D7, D8, D9 and D10, with P04's numbers. D11 can go first, before P04 (section 7).
 
 **Step 3: library implementation (branch `claude/x151-f18-calibrated-g`).**
@@ -283,7 +340,8 @@ registry), D5, D7, D8, D9 and D10, with P04's numbers. D11 can go first, before 
   column if chosen.
 - Join `tests/docs_map.py` and a tier list in `tests/tiers.py` for the new unit module. Record in
   `docs/architecture-invariants.md` that one calibrated α* feeds targeting, the IC and the counts,
-  and that the auto bound acts before calibration.
+  that the auto setting truncates neither before nor after calibration, and that a numeric bound
+  truncates the calibrated propensity (D7).
 - `PROPENSITY_CALIBRATION_MIN_TREATED` in `_inference_status.py` carries the provenance comment
   the other constants carry (filled at step 4).
 
@@ -295,24 +353,31 @@ Unit tests (`tests/unit/test_propensity_calibration.py`):
   within 1e-12.
 - **U3, ATT.** The binary weight is α*_r − 1 on reference rows, plus the arm-flip identity of the
   existing ATC test. A three-arm case where α*_r − 1 ≠ g_a/g_r fails under the binary identity
-  and passes pairwise balance Σ_{r rows in L} w = t_L(a) under D9's pair calibration.
+  and passes pairwise balance Σ_{r rows in L} w = t_L(a) under D9's pair calibration. A second
+  three-arm case has a level set of π̂ holding a rows only: the routine with k_min counted on a
+  rows must fail the balance there, and the one counted on r rows must pass.
 - **U4, mutations that must fail.** M1 identity calibration; M2 shuffled ĝ ranks (the low-block
   weight moves by more than 20% on the two-block law); M3 calibration against 1(A ≠ a).
-- **U5, weights.** Weighted balance on a weighted law.
+- **U5, weights.** Weighted balance on a weighted law. A lone treated row of weight 0.3 at
+  k_min = 1 does not trigger a merge; a lone treated row of weight 0 does.
 - **U6, the invariant (B2).** (a) Witness: one region of 2,000 rows with 20 treated, and a ĝ
-  that ranks every treated row above every control. Unconstrained, Σ_treated α* = 20 (α* = 1);
-  constrained, Σ_treated α* = 2,000 = N_R and Σ α*² ≥ N_R²/t_R. (b) Randomized inputs with ties
-  and weights: the output is monotone, each block holds ≥ k_min treated weight, the fitted
-  values are block means, and the output equals `IsotonicRegression` wherever the unconstrained
-  fit already meets the constraint. (c) The merge rule is deterministic under ties. (d) An arm
-  below k_min gives one block.
+  that ranks every treated row above every control. Unconstrained, α* = 1 on every treated row;
+  constrained, α* = 100 = N_R/t_R on every treated row. The strict-pooling output (one row at
+  1,981) is a mutation that must fail. (b) Randomized inputs with ties and weights: the output is
+  monotone, each block's count (rows with A = a and w > 0) is at least k_min, the fitted values
+  are weighted block means, no two adjacent blocks share a value, and the output equals
+  `IsotonicRegression` at k_min = 0. (c) The output is the same under reversed input order and
+  under ties (section 4.1's convention). (d) An arm below k_min gives one block.
 - **U7, bound order (B1).** At n = 8,000, a level set of N_L = 4,000 with t_L = 10 calibrates to
   0.0025, below the auto bound 0.00622. Under `"auto"` its treated weight is exactly 400; under
   `g_bounds=0.01` it is exactly 100. Applying the auto bound after calibration (weight 160.8) must
-  fail the test. Rows of ĝ below the auto bound are pooled into one tie before calibration.
+  fail the test. Neither `"auto"` nor a numeric bound clips or ties the raw ĝ before
+  calibration: permuting the raw values below the bound (ranks kept) leaves α* unchanged, and
+  clipping them first (D7 option 3) must fail. The fit records max α* × (auto bound).
 - **U8, known g.** A supplied `treatment_probabilities=` is used unchanged.
-- **U9, bootstrap.** Each resample recalibrates: calibration runs once per resample, and a
-  resample's α* differs from the full-data α* on its rows.
+- **U9, bootstrap.** Each resample recalibrates: U1's per-level-set balance holds on each
+  resample's own rows, which is true only if calibration ran on that resample (a resample that
+  refits ĝ without calibrating also moves α*, so a difference test would not tell them apart).
 - **U10, storage.** The calibrated binary propensity has `simplex=False` and `bounded` clips per
   column; the ATE reads each arm's own calibration.
 
@@ -326,19 +391,26 @@ Run the new module's tests and the touched modules' tests locally; CI runs the f
 - Pool: the sparse-arm-support gated cells, the two scale cells, `scale_IS`, `scale_rigidQ` and
   `scale_noise30`, on development seeds `[18, 5, ...]`, R = 600 per cell. One fit per draw; the
   candidates are post-processings with re-targeting.
-- Rule: the smallest k_min where every cell meets the per-cell bar of 0.935, the pooled bar of
-  0.945 holds, and the median shipped SE/SD on the gated cells rises by no more than 0.03 over
-  main. Report per cell the share of fits whose SE exceeds the cell's SD by more than 15%, so F5
-  gets a distribution, not a median.
+- Rule: the smallest k_min where every cell's coverage is at least 0.940 (a margin of 0.005
+  over the gate's 0.935, about half a coverage SE at R = 600), the pooled bar of 0.945 holds, the
+  median shipped SE/SD on the gated cells rises by no more than 0.03 over main, and P8's SD and
+  MSE bounds hold. Report per cell the share of fits whose SE exceeds the cell's SD by more than
+  15%, and the quantiles of max α* × (auto bound), so F5 gets distributions, not medians.
 - If F5's 0.2.12 selection (step 5) is ready to run, select k_min jointly with its multiplier as
-  one more factor; otherwise k_min first, on today's multiplier.
+  one more factor. Otherwise select k_min first on today's multiplier, and **after F5's selection
+  re-read the k_min rule under the final multiplier** on the same development draws (a
+  post-processing, so cheap); if the chosen k_min no longer passes, take the smallest that does.
+- **Held-out forecast.** A separate block of development seeds `[18, 6, ...]`, R = 600 per cell,
+  is fitted once at the chosen k_min and the final multiplier. The registered forecast (step 6)
+  is filed from it, not from the draws that selected k_min.
 - Output: `fixes/F18/d1/`, a select output, and the constant with its provenance.
 
 **Step 5: F5's 0.2.12 multiplier selection on the calibrated SE** (owned by X151-F5; section 6).
 
 **Step 6: declaration and forecast.** Draft the amended sparse-arm-support declaration (revision
-F18, carrying F5's replacement). File the forecast from D-F18-2's development readings, not from
-nominal (section 5, pass probability), and get an Opus design review.
+F18, carrying F5's replacement). File the forecast from D-F18-2's held-out block, not from
+nominal or from the selecting draws (section 5, pass probability), and get an Opus design
+review.
 
 **Step 7: one registered run (amend `sparse-arm-support` as revision F18).** R1 and F5's
 replacement move every cell, so the whole study reruns on fresh seeds: 172,400 replicates plus
@@ -369,9 +441,11 @@ clusters, and they are the witness for cluster-assigned treatment.
 
 **Pass probability.** At a true coverage of 0.95 and R = 2,000, the coverage SE is 0.0049 and
 P(cov ≥ 0.935) = 0.999 per test. A perfect fix is not assumed: if R1 reaches SE/SD 0.97
-(coverage about 0.943), P is about 0.95 per test, and over 14 tests the independent bound falls
-near 0.5 (correlation helps somewhat). The declaration therefore files each test's probability
-from D-F18-2's development coverage and SE/SD, and states the joint figure **together with the
+(coverage 0.9427, SE 0.0052), P is 0.931 per coverage test, and 0.931¹⁴ = 0.37 over the 14
+coverage tests (independent). The 14 SE/SD ≥ 0.93 tests double the count; each passes with
+P ≈ 0.995 at 0.97 (relative SE 0.016), so the joint figure is about 0.34, somewhat better under
+correlation. The declaration therefore files each test's probability from D-F18-2's held-out
+coverage and SE/SD, and states the joint figure **together with the
 existing gates' forecasts, recomputed under R1 and F5**, since every cell moves. If the joint
 figure is under the owner's bar, the new cells' R rises; the gates do not loosen.
 
@@ -387,7 +461,9 @@ basis; forecasts are refiled after F5's selection.
 - **Null, the `v`-only unpenalized g**, R = 1,000: SE/SD stays in [0.95, 1.10].
 
 Reported, not gated: per cell, the share of fits whose SE exceeds the SD by more than 15%, and
-SE/SD > 1.20, both to the X151-F5 ledger; the reported cells above.
+SE/SD > 1.20, both to the X151-F5 ledger; the quantiles of max α* × (auto bound) per cell; the
+reported cells above. D7's witness cells (section 4.2) are read against main on coverage, SE/SD
+and the SD of the estimate before the run is recorded.
 
 **Step 8: regeneration and docs.**
 
@@ -421,12 +497,13 @@ cross-fit noise in ĝ inflated the weights.
 ## 7. Recommended route
 
 Take **R1, isotonic-calibrated propensity weights** under the treated-row invariant (D8), with
-the auto bound acting before calibration and a user bound after (D7), used for targeting, the IC
-and the counts. Choose k_min by D-F18-2 and F5's multiplier on the calibrated SE, then run the
+no truncation under the auto setting and a user bound applied after calibration (D7), used for
+targeting, the IC and the counts. Choose k_min by D-F18-2 and F5's multiplier on the calibrated SE, then run the
 amended sparse-arm-support study once with both. Ship D11's interim doc text now.
 
 R1 is learner-agnostic (a 1-D post-processing of ĝ, whatever the learner), has a first-hand
-source for its balance and for the estimator's efficiency, keeps the estimator and its variance
+source for its balance, and for the estimator's efficiency under strong positivity (vdL C2),
+which F18's law violates by design. It keeps the estimator and its variance
 on one nuisance, and removes the propensity-shrinkage term that the F5 allowance only
 approximated. Its interval claim rests on this plan's derivation and the registered study, not on
 the source. Its cost is regeneration, not computation.
@@ -435,35 +512,34 @@ the source. Its cost is regeneration, not computation.
 a law with 120 sparse covariate strata, supported ATE and treated-mean intervals with counts well
 above 20 covered 0.913 to 0.919, with an SE ratio near 0.87 (X151-F18). The shortfall comes from
 the propensity fit where a small, fixed number of treated rows (about 36 here) sits in a large
-low-propensity region. A penalized propensity model, or one that includes covariates that do not
-affect treatment, overstates the propensity there, and the influence-curve variance inherits the
-error. With the true propensity the same fits covered 0.940 to 0.948. The count behind the
+low-propensity region. A penalized propensity model (here scikit-learn's default L2 penalty)
+overstates the propensity there, and out-of-fold noise in the fitted propensity can add to the
+shortfall; the influence-curve variance inherits both errors. With the true propensity the same fits covered 0.940 to 0.948. The count behind the
 support label is computed from the same fitted propensity and cannot detect this, so a supported
 interval can be short when few treated rows inform a large low-propensity region."
 
 ## 8. Decisions for Eric
 
 Each decision is written for a card: the question, options with a label and a one-sentence
-consequence, the recommended option, and the reason.
+consequence, the recommended option, and a one-sentence reason.
 
 **D1. Which remedy: calibrated weights for the estimate and the SE (R1), or the SE only (R1v)?**
-1. *R1: calibrate estimate and SE.* Point estimates move wherever g is estimated; the estimator and
-   its SE read one calibrated propensity, so the SE is right whichever way the learner errs.
+1. *R1: calibrate estimate and SE.* Point estimates move wherever g is estimated; the SE tracks the
+   weights the estimator uses, exact or conservative unless level sets straddle regions.
 2. *R1v: calibrate the SE only.* No point estimate moves and less regenerates, but the SE and the
    estimator read different weights: wide where g is biased up, short where it is biased down.
 
-Recommend 1: consistency of estimator and variance, backed by vdL Theorems 2-3 for the
-estimator; R1v has no sign guarantee (section 3).
+Recommend 1: one nuisance feeds the estimator and its variance, and vdL Theorems 2-3 back the
+calibrated estimator under positivity; R1v has no sign guarantee.
 
-**D2. Should calibration be on by default? (Re-asked with P04's default-library numbers.)**
+**D2. Should calibration be on by default? (Re-asked with P04's P7 and P8.)**
 1. *On by default.* Every estimated-g TMLE result moves and regenerates; every user's propensity
    learner gets the protection.
 2. *Opt-in keyword.* `calibrate_propensity=True`; defaults are unchanged, but supported default
    fits can stay short and need an R5 label rule to be honest.
 
-Recommend 1, provisionally: calibration is learner-agnostic and users bring their own propensity
-learners (2026-11-30), so the library cannot know which fits are affected. Re-ask with P7 and the
-regeneration list.
+Recommend 1, provisionally: users bring their own propensity learners, so the library cannot tell
+which fits are affected; re-ask with P7's SE and P8's SD, MSE and max-weight readings.
 
 **D3. Calibrate the missing-outcome observation probability too?**
 1. *No: file a follow-up finding.* Missing-outcome fits keep a raw observation weight and the docs
@@ -479,57 +555,58 @@ shortfall there yet.
    raw g) shows per fit how far calibration moved the SE; it is not a label rule.
 2. *No column.* Less output; the shift is visible only by refitting without calibration.
 
-Recommend 1: it lets a user see when their learner's propensity was off where it mattered.
+Recommend 1: it shows a user when their learner's propensity was off where it mattered.
 
 **D5. Which estimators that fit their own g get calibration?**
-1. *TMLE and DRTMLE; limit for others.* DRTMLE is calibrated with a reported cell; AdaptiveIPTW,
-   CTMLE and RieszTMLE keep their g and the docs state the F18 limit for them.
+1. *TMLE and DRTMLE; limit for others.* DRTMLE is calibrated and its grid rows regenerate and gate
+   it; AdaptiveIPTW, CTMLE and RieszTMLE keep their g with a stated F18 limit.
 2. *TMLE only; limit for the rest.* DRTMLE keeps its raw g with a stated limit; less to validate.
 3. *All four.* Also post-calibrates CTMLE's collaborative g, AdaptiveIPTW's targeted g and a Riesz
    representer, none of which has theory for it.
 
 Recommend 1: DRTMLE's initial g enters the same clever covariate; the other three target or
-select their own g, and AdaptiveIPTW also falls under the 2026-11-14 rule.
+select their own g, and AdaptiveIPTW falls under the 2026-11-14 rule.
 
 **D6. Approve the development compute before the registered run?**
 1. *P04 with the default arm, D-F18-2.* About 6 core-hours for P04's D2 arms, up to 10 for the
-   default-library arms (timed on 5 draws first, capped), and about 3 for D-F18-2.
+   default arms (timed first, capped), about 3 for D-F18-2 and 3 for its held-out block.
 2. *P04 without the default arm.* Saves up to 10 core-hours, but D2 is then decided without
    knowing whether default fits show the shortfall.
 
 Recommend 1: D2 moves every estimated-g result in the library and should rest on that number.
 
 **D7. What does `g_bounds` mean once the propensity is calibrated?**
-1. *Auto guards input; user bound after.* The auto bound clips raw g before calibration only, so
-   sparse weights stay N/t; a numeric g_bounds truncates calibrated g and keeps its meaning.
-2. *Any bound after calibration.* One meaning for every bound, but the auto bound re-truncates the
-   sparse region in about 39% of scale-law draws, and F18 returns there.
-3. *Any bound before calibration.* Sparse weights are never cut, but a user's g_bounds no longer
-   bounds the weights: they can reach N_L/t_L.
+1. *Auto: no clip; user bound after.* Sparse weights stay N_L/t_L, but the auto bound no longer
+   bounds weights (ATE family or the ATT's 0.025); k_min is the guard; a numeric bound truncates.
+2. *Any bound after calibration.* Keeps the default weight ceiling, but the auto bound re-truncates
+   the sparse region in at least 39% of scale-law draws, and F18 returns there.
+3. *Clip raw g, then calibrate.* Clipping before a rank-only calibration bounds no weight and can
+   pool the sparse region with its neighbours; a user's g_bounds stops bounding weights.
 
-Recommend 1: under D8 the calibrated weight is bounded by its level set (≤ N_L/k_min), which does
-the auto bound's job, while a user who sets a number gets the truncation asked for.
+Recommend 1: the weight is an observed level-set frequency, not an extrapolated 1/g; witness
+cells and max-weight readings must show that losing the old ceiling costs nothing.
 
 **D8. How are level sets with no treated row handled?**
-1. *Every level set holds a treated row.* A constrained PAVA merges deficient blocks into the
-   nearer neighbour; balance holds on every level set and the plug-in is at least the balanced one.
+1. *Every level set holds a treated row.* A constrained PAVA merges each deficient block into the
+   neighbour with the smaller merge cost; balance holds on every level set.
 2. *The paper's truncation only.* Control-only blocks get the largest finite weight; treated
    weights can sum to less than N_R and the SE collapses under a separating learner.
 3. *A minimum of rows per segment.* The paper's xgboost option counts all rows, not treated ones,
    so a large control-only segment can still occur.
 
-Recommend 1: it is the only option under which the conservativeness argument holds; k_min above
-1 is then tuned in D-F18-2.
+Recommend 1: only it keeps the plug-in at or above the balanced value, given no level set
+straddles R and σ² is constant in R; k_min above 1 is tuned in D-F18-2.
 
 **D9. How are multi-arm ATT/ATC weights calibrated?**
-1. *Calibrate the pair propensity.* Calibrate P(A=a | W, A in {a, r}) on the a and r rows, so the
-   binary identity holds pairwise; this plan's derivation, gated by a new three-arm ATT cell.
+1. *Calibrate the pair, counting r rows.* Calibrate 1(A=r) on the a and r rows with k_min on r
+   rows, weight 1/ρ* − 1; balance holds pairwise. Plan's derivation, gated by a three-arm cell.
 2. *Multiply per-arm calibrations.* Uses calibrated g_a times α*_r; no balance property and no
    source, and it needs the same three-arm ATT cell.
 3. *Leave multi-arm ATT uncalibrated.* Multi-arm ATT/ATC keep raw g with a stated F18 limit;
    binary ATT and every other estimand are calibrated.
 
-Recommend 1: it reduces to the binary case, where balance holds exactly.
+Recommend 1: it reduces to the binary case, where balance holds exactly, and counts the reference
+rows that carry the ATT weight.
 
 **D10. Run the registered study once, with F5's replacement, or twice?**
 1. *One joint run with F5's change.* One sparse-arm-support run (about 14 core-hours) and one
@@ -537,15 +614,15 @@ Recommend 1: it reduces to the binary case, where balance holds exactly.
 2. *Two runs: F18 now, F5 later.* F18 ships sooner, but the study and every study R1 moves
    regenerate again once F5 re-selects its multiplier on the calibrated SE.
 
-Recommend 1: F5 must re-select on the calibrated SE, so a separate F18 run is invalidated by it.
+Recommend 1: F5 must re-select on the calibrated SE, so a separate F18 run would be invalidated.
 
 **D11. What should `inference.md` say about F18 until the fix ships?**
 1. *State the measured limit and cause.* Replace "under diagnosis" with section 7's text: the
-   shortfall, its cause, and that the count label cannot see it.
-2. *Limit plus a learner hint.* Option 1 plus a note that a smaller propensity model avoided it
-   here; users might drop confounders from g on that hint.
+   shortfall, its cause (a penalized propensity fit), and that the count label cannot see it.
+2. *Limit plus a learner hint.* Option 1 plus a note that an unpenalized propensity model avoided
+   it here; users might drop the penalty or confounders on that hint.
 3. *Keep "under diagnosis".* No doc change until the fix; users get no description of when a
    supported interval can be short.
 
-Recommend 1: the diagnosis is done, and users need the limit now; a learner hint risks
-confounding bias.
+Recommend 1: the diagnosis is done and users need the limit now; a learner hint rests on one law
+and could push users toward unstable or confounded propensity fits.

@@ -266,7 +266,7 @@ so.
 | finding | adopted? | plan section changed | note |
 | --- | --- | --- | --- |
 | B1 bound order | adopted | 4.2, step 1 (P4), U7, D7 | auto bound clips raw ĝ before calibration only; a numeric bound truncates the calibrated g. Re-truncation probability recomputed as P(t_R ≤ 34) = 0.386 under Binomial(5600, 0.0065), not 45% |
-| B2 control-only level sets | adopted | 3, 4.1, P6, U6, D8 | hard invariant by a constrained PAVA with a stated merge rule. Correction to the review's witness: with treated rows not tied, the constrained fit gives Σ_treated α* = N_R and Σ α*² ≥ N_R²/t_R, not α* = N_R/t_R on each row (a 2,000-row scratch check put weight 1,981 on one treated row); that over-width is what k_min > 1 prices |
+| B2 control-only level sets | adopted | 3, 4.1, P6, U6, D8 | hard invariant by a constrained PAVA with a stated merge rule. The review's witness (α* = N_R/t_R on every treated row) is right once level sets are runs of equal fitted value, vdL's definition, which plan rev 3 adopts (review 2 M2); rev 2's "correction" held only under strict pooling and is withdrawn |
 | B3 unpaired seeds | adopted | step 1 | data and folds by `[18, 4, rep]` shared by arms; contrasts as paired ratios of mean SE against a8; paired SD ≤ 0.0052 at R = 600 from p01's per-replicate SE CV of 0.09; P0-P7 filed with numbers |
 | M1 R1v direction | adopted | 3, P3, D1 | R1v conservative where ĝ is biased up; the case for R1 is consistency |
 | M2 theorem scope | adopted | 2, 7 | C2 fails by design; no IC-TMLE or variance theorem; min-count constraint is the plan's; ACIC setting 18 cited under over-width (6) |

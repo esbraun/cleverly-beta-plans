@@ -212,6 +212,21 @@ on it.**
 - **U6(c).** Determinism under ties needs M2's convention stated first. Test the reverse input
   order as well.
 
-## Remediation
+## Remediation (plan rev 3, 2026-12-18)
 
-To be filled by the plan author: finding, adopted?, section changed, note.
+
+| finding | adopted? | plan section changed | note |
+| --- | --- | --- | --- |
+| M1 multi-arm ATT counts the wrong arm | adopted | 4.3, U3, D9 | calibrate 1(A = r) on the {a, r} rows ranked by ĝ_r/(ĝ_a + ĝ_r), k_min on r rows, weight 1/ρ* − 1; U3 adds a case with an a-only level set |
+| M2 level-set convention | adopted | 3 (iii), 4.1, U6, P04 variants, review-1 table | blocks are maximal runs of equal fitted value; equal values re-pooled after each merge. A scratch check confirms α* = 100 on every treated row of U6(a) and reversed-order determinism; strict pooling becomes a mutation. Review 1's B2 remediation note corrected |
+| M3 D7's reason | adopted | 4.2, 7, U7, P04 reads, step 7, D7 | on reconsideration the pre-calibration clip is dropped as well: it bounds nothing and can create straddling. Option 1 is now "no truncation under auto; numeric bound after calibration, with no forced tie"; the card states that the ATE-family and ATT 0.025 guards stop bounding weights. Max α* × (auto bound) reported per fit; `SATT*`, `S0.01_4`, `IS_S0.03_3`, `L0.01_*` and every ATT cell are the witnesses, with a re-ask rule. Option 1 stays recommended on the merits (an observed frequency rather than an extrapolated 1/ĝ), conditional on those witnesses |
+| M4 P4's event | adopted | P4, 4.2, D7 | conditioned on any level set in R below the bound, share reported; region-wide split kept for a4; "at least 39%" |
+| M5 rows vs weight | adopted | 4.1, U5, U6 | count rows with A = a and w > 0 (clusters under `cluster=`); values and balance in weights; 0.3 and 0 weight cases checked by scratch script |
+| S1 P1 normalization | adopted | step 1 (reads, P1) | B_g = Σ_T 1/ĝ / Σ_T 1/g; B kept for the balance reading |
+| S2 P0 as ratio | adopted | P0 | |
+| S3 U9 | adopted | U9 | |
+| S4 D2 needs the estimator | adopted | P8, stop rules, step 2, step 4 rule, D2 | |
+| S5 D11 text | adopted | 7, D11 | names the penalty and out-of-fold noise |
+| S6 k_min after F5, winner's curse | adopted | step 4, step 6, pass probability | both: a 0.940 selection margin and a held-out block `[18, 6, ...]` for the forecast; D6 budget adds 3 core-hours |
+| S7 card overclaims | adopted | D1, D8 | |
+| minors | adopted | step 7 pass probability, step 1 tolerances, 7, D5 and 4.3, U6(c) | 0.931 per test, 0.37 over 14, about 0.34 with the SE/SD gates |
