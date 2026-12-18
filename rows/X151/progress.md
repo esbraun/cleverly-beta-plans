@@ -2,6 +2,22 @@
 
 ## Current state
 
+### 2026-12-18 21:00Z (handoff note)
+
+- **Merged today:** cleverly-tmle #1208 (Q3), #1215 (clustered in-sample), #1217 (Q2 few-cluster
+  floors, shipped floors kept under X151-F5), #1221 (IW record fe589404, 19/19 gated pass; main
+  bb849fd1) and #1220 (three C-TMLE records; main b15c782d). #1220 admits the parametric
+  `kappa_cubic__ate__corrected` over-wide red as an `ACCEPTED_BY_EXCEPTION` entry owned by X151-F5
+  (Eric's card, 2026-12-18 15:04Z), with a C11.binary measured limit, and re-searched that
+  subject's clause witnesses (coverage now `shift/0.7`, in-band SE ratio `none`).
+- **IW** finished in minutes, not 15-17 h: its `L1_large` keys fit no model. Results checked as
+  genuine (sampled checkpoints recomputed locally, 0 failures).
+- **LAP** runner (LAP-1) is running from zero on `rows/X151/fixes/regen/post-lap-brief.md`
+  (about 52 h; earlier checkpoints never pushed). When it reports "LAP relay needed", the
+  coordinator starts LAP-2 on the same brief. Register its record when it reports.
+- **F18:** ten cards (D1, D3-D11) still with Eric; P04 runner brief once answered.
+- **Q4/Q5** need the laptop.
+
 ### 2026-12-18 07:30Z (handoff note)
 
 - **Q3 merged:** cleverly-tmle #1208 (main 7080b8f6). Package floors kept as registered
