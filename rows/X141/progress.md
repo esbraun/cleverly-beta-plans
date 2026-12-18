@@ -68,14 +68,29 @@
   worker (`_regress` passes `n_jobs=1`; the docstring's "Workers for the nuisance fits" is
   wrong, a finding for the SNMM owner); `K = 2` is refused by the fold floor, so the cell is
   `K = 1`; a `blips` term was added (fitted 0).
-- Part 3 BlipProjection guard: cells `tests/diagnostics/x141_p3_memory/blip_cases.py` (pushed);
-  run harness and pilot next.
-- Running jobs: the part 2 calibration runner (records on plans `claude/x141-p2-cal-records`);
-  the four member cells in this thread (scratch).
-- Next step: part 2 member cells, then fit on all records, review 4, C2, C1 brief, PR. Part 3:
-  blip harness, pilot at 20k, guard, review, PR. The four Riesz studies' module lists gain
-  `riesz/_moments.py` and `riesz/_memory.py` at the PR, declared in
-  `tests/canonical/provenance-revisions.md`.
+- Part 2, 2026-12-18 later: runner records merged (plans #1701; 33 of 34 cells,
+  `arm4-33614-theorem-m3` hit its 90-minute cap). First fit on those plus two member cells was
+  loose (factor 6.25): a Riesz block never spans two inner folds, so below 64 MiB it holds one
+  inner fold's rows. Fixed on `claude/x141-p2` 9bc9b82a1b; fit on 35 records: margin 1.4,
+  factor 2.75. Member cells `user-1500-theorem-m6` and `-m10` still running in this thread
+  (scratch, 4-hour cap; `appendix-m6` and `policy-33614-theorem-m2` done). Then: final fit,
+  commit records and constants, implementation review 4, C2, C1 brief, PR.
+- Part 3 guards done and reviewed on `claude/x141-p3` 269bc69075 (blip implementation review 1:
+  1 major, answered; implementation review 2 of both guards: 4 majors, answered; confirmation
+  pass: none left). SNMM: 54 fits incl. 90 blips over 40 columns and 64 regimens, band counts
+  its curves, margin 1.35, factor 1.75; a test pins that `_regress` passes `n_jobs=1`, so
+  tmle #1216 (X165, SNMM honours `n_jobs`) cannot merge after this without a worker term; if
+  #1216 merges first, part 3 adds the term (share fitted from `--tree` cells) before its PR.
+  Blip: pre-pass reads each node's stage-A LTMLE counts before any learner, node fits run no
+  guard of their own; 86 fits from 5,000 to 300,000 units incl. late declared nodes (`[8]`,
+  `[7, 8]` on 8 nodes), margin 1.35, worker share 0.1, factor 2.0. Records in
+  `tests/diagnostics/x141_p3_memory/{structural,blip}.jsonl`.
+- Part 3 remaining (plan sections 5-8): docs of section 7 (longitudinal-tmle.md Memory,
+  scope-and-refusals l.802-811 and l.840, `methods.py` `memory_budget_refusal`, the
+  `_memory_guard.py` docstring, longitudinal.md, settings.md, C2 times), C2 predictions then C2
+  runs, C1 harness (kron vs stacked on `q_cf`, `d_pi`, `d_r`, `n_sl`, ladder primary, 100
+  replicates each, near-tie rule) with its design review, brief and runner, then the PR.
+- Running jobs: the two part 2 theorem member cells in this thread.
 
 ## Log
 
