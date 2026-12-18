@@ -27,3 +27,9 @@ trace-k4-n100000-main
 trace-k4-n100000-cand
 trace-k8-n100000-main
 trace-k8-n100000-cand
+big-k8-n300000
+big-k4-n300000-K2
+big-k4-n1000000-K2
+r0-blip-main-1
+r0-blip-cand-1
+r0-blip-cand-2
