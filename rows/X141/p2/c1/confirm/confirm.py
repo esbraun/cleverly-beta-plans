@@ -77,7 +77,7 @@ def one(item):
 
 
 def summary(out_dir):
-    recs = [json.load(open(os.path.join(out_dir, f))) for f in sorted(os.listdir(out_dir)) if f.endswith(".json") and f != "summary.json"]
+    recs = [json.load(open(os.path.join(out_dir, f))) for f in sorted(os.listdir(out_dir)) if f.startswith("riesz_") and f.endswith(".json")]
     s = {"keys": len(recs), "crashed": sum("crash" in r for r in recs),
          "declared_match": sum(bool(r.get("match")) for r in recs),
          "unsettled_keys": sum("unsettled" in (r.get("branches") or []) for r in recs),
