@@ -1,0 +1,82 @@
+{
+ "keys": 1600,
+ "direct": 1200,
+ "match": false,
+ "mismatched": [
+  "[\"riesz_weak_overlap\", \"property\", [[\"reported\", \"severe_n2000\", 63, 2000, 3200, 1680307864, 979717454]]]",
+  "[\"riesz_weak_overlap\", \"property\", [[\"reported\", \"severe_n2000\", 219, 2000, 3200, 2297634890, 701572382]]]",
+  "[\"riesz_weak_overlap\", \"property\", [[\"reported\", \"severe_n2000\", 308, 2000, 3200, 2986146669, 415896889]]]",
+  "[\"riesz_weak_overlap\", \"property\", [[\"reported\", \"severe_n2000\", 50, 2000, 3200, 639515533, 2650871455]]]",
+  "[\"riesz_weak_overlap\", \"property\", [[\"reported\", \"severe_n2000\", 88, 2000, 3200, 2224203895, 3007269396]]]"
+ ],
+ "crashed": 0,
+ "ties": 0,
+ "settled": 8,
+ "worst_ratio": {
+  "streamed.losses": 12537973277.43413,
+  "streamed.scales": 0.0011016497455536762,
+  "streamed.level": 16971482167.268747,
+  "streamed.alpha": 61903387310.76506,
+  "streamed.alpha_star": 65484282031.70326,
+  "streamed.row.c1_high_edge": 34482758620.68965,
+  "streamed.row.c1_low_edge": 0.0,
+  "streamed.row.estimate": 119494245.9882785,
+  "streamed.row.kish_share": 70718938.37401958,
+  "streamed.row.max_over_median": 66586781542.53605,
+  "streamed.row.oracle": 0.0,
+  "streamed.row.oracle_m2": 0.0,
+  "streamed.row.oracle_m4": 0.0,
+  "streamed.row.share_above_20": 0.0,
+  "streamed.row.std_error": 62104327743.26635,
+  "streamed.row.tails_ess_share": 70718938.37402001,
+  "streamed.row.tails_extreme": 0.0,
+  "streamed.row.tails_leverage": 19634440.731454514,
+  "streamed.row.truth": 0.0,
+  "small.losses": 4311808792.009312,
+  "small.scales": 0.0010974369203879339,
+  "small.level": 16971482167.268747,
+  "small.alpha": 61903387310.620804,
+  "small.alpha_star": 65484282031.573425,
+  "small.row.c1_high_edge": 34482758620.68965,
+  "small.row.c1_low_edge": 0.0,
+  "small.row.estimate": 119494245.98804592,
+  "small.row.kish_share": 70718938.37381399,
+  "small.row.max_over_median": 66586781542.406975,
+  "small.row.oracle": 0.0,
+  "small.row.oracle_m2": 0.0,
+  "small.row.oracle_m4": 0.0,
+  "small.row.share_above_20": 0.0,
+  "small.row.std_error": 62104327743.13139,
+  "small.row.tails_ess_share": 70718938.37381442,
+  "small.row.tails_extreme": 0.0,
+  "small.row.tails_leverage": 19634440.73134347,
+  "small.row.truth": 0.0
+ },
+ "coverage": {
+  "riesz_weak_overlap:coverage_floor/moderate_n2000": {
+   "theorem/cv": 400,
+   "keys": 400
+  },
+  "riesz_weak_overlap:reported/weak_n2000": {
+   "theorem/cv": 400,
+   "keys": 400
+  },
+  "riesz_weak_overlap:reported/severe_n2000": {
+   "theorem/cv": 400,
+   "keys": 400,
+   "unsettled": 39,
+   "reversed": 39
+  }
+ },
+ "readout": {
+  "riesz_weak_overlap": {
+   "compared": 4800,
+   "over": 2,
+   "missing": 0,
+   "worst": 0.08399939366751097
+  }
+ },
+ "commits": [
+  "69ac9df02b5c1aaef8186c211d93f42ab99b7334"
+ ]
+}
