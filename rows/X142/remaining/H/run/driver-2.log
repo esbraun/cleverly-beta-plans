@@ -19,3 +19,11 @@ x-sdr_mtp-index-w100-B40-R4 ok 53 s
 a-glm-mtp-w100-B40-n5000-traced ok 43 s
 a-glm-sdr_mtp-w100-B40-n5000-traced ok 87 s
 r-n2000-266-sdr_mtp ok 221 s
+a-glm-mtp-w60-B40-n5000-traced ok 30 s
+a-glm-sdr_mtp-w60-B40-n5000-rss ok 59 s
+a-glm-sdr_mtp-w60-B40-n5000-traced ok 58 s
+r-n5000-191-sdr_mtp ok 122 s
+x-mtp-index-w100-B40-F10 ok 88 s
+x-sdr_mtp-index-w100-B40-F10 ok 189 s
+r-n2000-167-sdr_mtp ok 467 s
+r-n2000-012-mtp ok 135 s

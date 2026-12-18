@@ -16,3 +16,5 @@ x-mtp-index-w100-B40-R4 ok 28 s
 a-glm-mtp-w100-B40-n5000-rss ok 44 s
 a-glm-sdr_mtp-w100-B40-n5000-rss ok 85 s
 r-n5000-198-sdr_mtp ok 149 s
+r-n100000-002-mtp ok 332 s
+x-sdr_mtp-binned-w100-B40-F10 ok 530 s

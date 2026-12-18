@@ -14,3 +14,11 @@ w-mtp-index-w30-B93 ok 27 s
 w-sdr_mtp-index-w30-B93 ok 65 s
 x-sdr_mtp-binned-w100-B40-R4 ok 130 s
 r-n2000-275-sdr_mtp ok 223 s
+r-n5000-189-sdr_mtp ok 143 s
+a-glm-mtp-w60-B40-n5000-rss ok 30 s
+r-n5000-200-sdr_mtp ok 124 s
+x-mtp-binned-w100-B40-F10 ok 252 s
+r-n2000-015-sdr_mtp ok 395 s
+r-n5000-165-sdr_mtp ok 76 s
+r-n5000-156-sdr_mtp ok 71 s
+r-n2000-014-sdr_mtp ok 132 s
