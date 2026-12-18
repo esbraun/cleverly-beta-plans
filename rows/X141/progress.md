@@ -40,8 +40,10 @@
   unbounded region take minutes in `coordinate_descent`'s `_finish` (main's code too).
 - Part 2 step 2b (guard calibration) in progress: harness `tests/diagnostics/x141_riesz_memory/`
   (`cases.py` grid, `run.py` one cell per process, reading each stage fit's peak above entry by
-  resetting `VmHWM`, `fit.py` the linear-program fit of the plan's term shape). Pilot cells run
-  in the cloud; the full grid goes to a Sonnet runner on a brief.
+  resetting `VmHWM`, `fit.py` the linear-program fit of the plan's term shape). Pilot (16
+  cells): the shape fits every reading over 32 MiB within 1.5x. Grid of 34 cells: brief
+  `p2/brief-calibration.md`, frozen run branch `claude/x141-p2-cal-run` (2161ec079d), records to
+  plans `claude/x141-p2-cal-records`; runner requested from the coordinator.
 - Part 3 (blip, SNMM): plan `p3/plan.md` rev 3.1 (`p3/plan-review-{1,2,3}.md`). Stacked solver
   on cleverly-tmle `claude/x141-p3` (`fluctuation/_stacked.py`; `target_prefix` calls it, no
   kron design). Implementation review 1 (`p3/impl-review-1.md`): no blocker; equivalent to the
@@ -123,3 +125,4 @@ One dated entry per step, newest last.
 - 2026-12-18: stage B C1 read: 8 shards complete and matching; rows equal stage A's; study moved: none (`f2/c1b/attribution.md`).
 - 2026-12-18: stage C merged (#1207). Part 2 plan rev 4.1 merged (plans #1691); part 2 step 2 implemented on `claude/x141-p2`.
 - 2026-12-18: part 2 review 2 answered; part 3 stacked solver reviewed (no blocker) and its test gaps fixed; part 2 calibration harness started.
+- 2026-12-18: part 2 calibration pilot done; runner brief written.
