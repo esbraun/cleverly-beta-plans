@@ -25,6 +25,13 @@
   done on cleverly-tmle `claude/x141-f2c` at a2a8ddeb after two Opus medium reviews; its bitwise
   shard matches stage B and its C2 times are in `f2/c2-stage-c.md` (10k cv 518 s to 237 s at
   n_jobs=4; 100k cv 954 s to 460 s).
+- 2026-12-18 (latest): part 2 on cleverly-tmle `claude/x141-p2` at 44ba04f62c. Reviews 4 and 5
+  answered (`p2/impl-review-4.md`, `p2/impl-review-5.md`): 42 calibration records, the program
+  measured alone (`program.jsonl`), checked when it runs (`riesz_memory.check_program`) rather
+  than counted upfront; MARGIN 1.35, FACTOR 2.75. Eric's card on that choice is open; work went
+  ahead on the recommended "Check it when it runs". Next: the confirmation review, then part 2's
+  C2/C1 and PR. The m10 member cell (user-1500-theorem-m10) is not in the records (it ran past
+  four hours). Part 3 (`claude/x141-p3` cf33e1d954) waits on its C1 runner, then its PR.
 - 2026-12-18: stage B merged (#1206), stage C merged (#1207, aafe5f1d). Part 4 (X159-F5,
   projection basis copies) is PR #1209 (branch `claude/x141-p4`, reviews `p4/impl-review-*.md`),
   in CI; merge on green, then mark TRACKER 9e fixed.
