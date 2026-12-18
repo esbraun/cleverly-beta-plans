@@ -11,7 +11,7 @@ equivalence checks. Not a fix study's validation run; no study artifacts change.
 - cleverly-tmle candidate: `e2f2e78c` (branch `claude/x137-part3`).
 - cleverly-beta-plans: branch `claude/x137-part3` at the commit that adds this brief (drivers
   `rows/X137/part3/study/{equivalence,route_eq,design_eq,ladder,traced}.py`, X165 routes
-  `rows/X165/probes/x165_routes.py`, harness `external-review/library-audit-2026-12-06`).
+  `external-review/library-audit-2026-12-06/evidence/X165/probes/x165_routes.py`, harness `external-review/library-audit-2026-12-06`).
 - Results branch (plans): `claude/x137-part3-results`; checkpoint pushes go to the same branch.
 
 ## Setup (every runner)

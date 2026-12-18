@@ -1,6 +1,6 @@
 # X165-F1 fix plan: refuse an SNMM blip column the data cannot identify
 
-Rev 2, 2026-12-09 (plan review 1 in [plan-review-1.md](plan-review-1.md)). Finding: [X165-F1](../../../../external-review/library-audit-2026-12-06/findings/X165-F1.md).
+Rev 2, 2026-12-09 (plan review 1 in [plan-review-1.md](plan-review-1.md)). Finding: [X165-F1](../../../../findings/X165-F1.md).
 Code: cleverly-tmle `src/cleverly/longitudinal/structural.py` (`_check_positivity`, line 1792;
 `_smallest_eigenvalue`, line 984). Branch: cleverly-tmle `claude/project-thread-295nza` (shared with
 the F2 fix).

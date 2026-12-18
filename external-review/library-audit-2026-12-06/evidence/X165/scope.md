@@ -1,6 +1,6 @@
 # X165 Learned regimens, separable effects, blip projections and the SNMM
 
-Audit row of the [adversarial library audit](../../external-review/library-audit-2026-12-06/README.md)
+Audit row of the [adversarial library audit](../../README.md)
 (Eric, 2026-12-06, first priority; roster approved 2026-12-06 21:46Z). Wave 4. The plan is
 this row's plan: no separate plan or plan review for the audit phase (plan section 5).
 
@@ -9,8 +9,8 @@ this row's plan: no separate plan or plan review for the audit phase (plan secti
 - Checklist types: T8, T6, plus the common checklist C1 to C7 (plan sections 2 and 3).
 - Owns: `longitudinal/learned.py`, `separable.py`, `blip.py`, `_blip_*`, `structural.py`.
 - Symbols and modules: the `## X165` section of
-  [symbol-map.md](../../external-review/library-audit-2026-12-06/symbol-map.md); tutorials as the
-  [roster](../../external-review/library-audit-2026-12-06/roster.md#tutorials) assigns them.
+  [symbol-map.md](../../symbol-map.md); tutorials as the
+  [roster](../../roster.md#tutorials) assigns them.
 - Extra focus: blip kron design width; separable refusals.
 - Its scale evidence feeds X137, X141: write `rows/<X13x>/audit-evidence-X165.md` (plan section 7).
 

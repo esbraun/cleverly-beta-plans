@@ -9,7 +9,7 @@ Rev 5, 2026-12-09: the Study section now follows the declaration as it stands af
 study design reviews ([1](design-review-1.md), [2](design-review-2.md), [3](design-review-3.md));
 see "What changed from rev 4". Rev 4 answered [plan review 3](plan-review-3.md), rev 3
 [plan review 2](plan-review-2.md), rev 2 [plan review 1](plan-review-1.md). Finding:
-[X165-F10](../../../../external-review/library-audit-2026-12-06/findings/X165-F10.md). Builds on
+[X165-F10](../../../../findings/X165-F10.md). Builds on
 [the F1 plan](../F1/plan.md) rev 3, which is cleverly-tmle #1090: the per-feature level count, the
 cell rule (`_refuse_unidentified_cells`, joint across levels) and the identification-ratio warning.
 Code: `src/cleverly/longitudinal/structural.py`. Severity: major, fix after the audit phase (Eric,

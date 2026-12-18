@@ -3,7 +3,7 @@ from cleverly.longitudinal import StructuralNestedMean
 from cleverly.learners import GLM
 warnings.simplefilter("ignore")
 ex = lambda x: 1 / (1 + np.exp(-x)); n=2000; c=6.4
-q=pd.read_csv('/home/user/cleverly-beta-plans/rows/X165/fixes/F10/q01_c6.4_n2000.csv')
+q=pd.read_csv('/home/user/cleverly-beta-plans/external-review/library-audit-2026-12-06/evidence/X165/fixes/F10/q01_c6.4_n2000.csv')
 def law(seed):
     rng = np.random.default_rng(seed)
     W = rng.normal(size=n); A1 = rng.binomial(1, ex(W))

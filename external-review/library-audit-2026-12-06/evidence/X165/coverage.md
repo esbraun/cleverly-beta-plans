@@ -3,7 +3,7 @@
 Pinned cleverly-tmle commit `7f92b9e2` (main, 2026-12-07). Verdicts: pass, a finding id, pending
 (with what it waits on), or n/a with the reason. Probes are in `probes/`; each runs in the cloud
 venv (`cleverly[dev]` plus CatBoost, Python 3.13, cleverly 0.2.10 at the pin) as
-`python <plans>/rows/X165/probes/pNN_*.py` from the cleverly-tmle clone. Asymptotic checks use
+`python <plans>/external-review/library-audit-2026-12-06/evidence/X165/probes/pNN_*.py` from the cleverly-tmle clone. Asymptotic checks use
 k = 3 SE unless stated; the smoke alarm rule is the plan's (coverage below 0.90, or |bias| above
 4 MCSE and above 0.1 SD). The four families: SNMM (`StructuralNestedMean`, `snmm`), BP
 (`BlipProjection`, `blip_projection`), LR (`LTMLE(regimens=LearnedRegimen())`), SEP (`Separable`).
@@ -95,7 +95,7 @@ the counted fits; no R1 cell ran.
 
 | route | R0 overhead | R1 learner time (est.) | overhead verdict | R0 peak (above data, designs) | top of n ladder | 1M x 100 (linear from the top rungs) | memory verdict |
 | --- | ---: | ---: | --- | --- | --- | --- | --- |
-| SNMM | 26.6 s | about 1,050 s (200 fits) | pass | 1.75 GB (2.9) | 300k: 4.72 GB, 2.9 designs | about 15 GB | major (1M line): [X165-F11](../../external-review/library-audit-2026-12-06/findings/X165-F11.md) |
+| SNMM | 26.6 s | about 1,050 s (200 fits) | pass | 1.75 GB (2.9) | 300k: 4.72 GB, 2.9 designs | about 15 GB | major (1M line): [X165-F11](../../findings/X165-F11.md) |
 | BlipProjection | 176 s | about 2,400 s (450 fits) | pass (< 0.5 x R1) | 4.19 GB (7.2 to 9.8) | 300k: harness guard at 9.6 GB, no library guard | about 38 GB | major (3 GB at R0, 8 designs, 1M line): X165-F11 |
 | learned regimen LTMLE | 49.9 s | about 640 s (120 fits) | pass | 1.92 GB (3.0) | R0 only | about 19 GB if proportional | major (1M line, proportional estimate): X165-F11 |
 | hazard-separable survival | 161 s | about 3,200 s (600 fits) | pass | 2.83 GB (42.9 wide-data designs; the pooled stack is the larger design) | R0 only | about 28 GB if proportional | to X137 under its pooled amendment (M_train not measured here) |
@@ -105,8 +105,8 @@ to 100k), p 0.80 (20 to 100). All under the 1.3 and 1.5 lines. Estimated R1 wall
 43 min and separable about 56 min, so both defaults are usable (under 1 h on 4 cores) by the
 estimate, separable at the edge. SNMM, BlipProjection and learned regimens have no public
 `planned_fits`; SNMM and BlipProjection take no `max_memory_bytes` and have no memory guard
-(evidence to X141). Evidence notes: [X137](../X137/audit-evidence-X165.md),
-[X141](../X141/audit-evidence-X165.md).
+(evidence to X141). Evidence notes: [X137](../../../../rows/X137/audit-evidence-X165.md),
+[X141](../../../../rows/X141/audit-evidence-X165.md).
 
 ## C7 API consistency
 

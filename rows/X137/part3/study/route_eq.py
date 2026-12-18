@@ -4,7 +4,7 @@ usage:
     route_eq.py run OUT_JSON            # from a cleverly-tmle worktree, PYTHONPATH=<worktree>/src
     route_eq.py compare BASE_JSON CAND_JSON
 
-``run`` fits each case below once (X165's routes, ``rows/X165/probes/x165_routes.py``, learner set
+``run`` fits each case below once (X165's routes, ``external-review/library-audit-2026-12-06/evidence/X165/probes/x165_routes.py``, learner set
 L0, the harness's seeded data) and stores every number of ``result.to_frame()`` as
 ``float.hex`` strings, plus a SHA-256 of the numeric block.  Cases already in OUT_JSON are skipped,
 so a relaunch resumes.  BLAS threads come from the environment: the brief runs the file once with
@@ -23,7 +23,7 @@ import warnings
 
 PLANS = "/home/user/cleverly-beta-plans"
 sys.path.insert(0, f"{PLANS}/external-review/library-audit-2026-12-06")
-sys.path.insert(0, f"{PLANS}/rows/X165/probes")
+sys.path.insert(0, f"{PLANS}/external-review/library-audit-2026-12-06/evidence/X165/probes")
 
 #: (route, data family keywords, route options, n, p).  Blip with 5 declared features stresses
 #: the projection design; learned at 3 nodes and censored blip are the variants X165 named.
