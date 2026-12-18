@@ -50,7 +50,7 @@ All three bars pass:
 | SNMM, time per fit | 61.0 s | 60.6 s | 1.01 | pass |
 | SNMM, peak RSS | 1.24 GB | 1.24 GB | 1.00 | pass |
 
-Nit n3 is settled. On the same spec, SNMM runs 35 s with a peak of 1.91 GB at `7f92b9e2` (#1073), and 61 s with a peak of 1.25 GB at `f1be1d38` (#1206) and later. Learner time is the same on both (6.9 s); the overhead outside the learners grew from 28 s to 54 s. So X165's 33 s figure predates a change between those commits that traded time for 35% less memory. The likeliest cause is X142's row-block node designs (9y/9z in `_nuisance`), which this row does not own. The docs quote 61 s, the current code. The coordinator is told.
+Nit n3 is settled. On the same spec, SNMM runs 35 s with a peak of 1.91 GB at `7f92b9e2` (#1073), and 61 s with a peak of 1.25 GB at `f1be1d38` (#1206) and later. Learner time is the same on both (6.9 s); the overhead outside the learners grew from 28 s to 54 s. So X165's 33 s figure predates #1140 (X137 part 3 / X165-F11), which gathers history rows block by block; its stated cost of 1.5 to 1.8 times (`structural.py` docstring, structural-dynamic-effects.md) covers the 1.74 times measured here (X142 confirmed, 2026-12-18). Nothing to fix. The docs quote 61 s, the current code.
 
 ## Docs
 
