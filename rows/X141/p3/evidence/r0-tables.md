@@ -1,4 +1,4 @@
-# R0 tables, main f1be1d38, X145 harness ladder (`python -m harness ladder --route rows/X165/probes/x165_routes.py:<route> --data {"family":"longitudinal","censoring":false} --groups R0`)
+# R0 tables, main f1be1d38, X145 harness ladder (`python -m harness ladder --route external-review/library-audit-2026-12-06/evidence/X165/probes/x165_routes.py:<route> --data {"family":"longitudinal","censoring":false} --groups R0`)
 
 | cell | status | n | p | learner | wall s | learner s | overhead s | peak GB | peak above data, designs | fits counted | planned |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |

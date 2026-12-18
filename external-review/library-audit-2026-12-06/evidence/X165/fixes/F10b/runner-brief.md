@@ -55,7 +55,7 @@ Notes on the estimates:
   - about 24–40 h in all, plus the row thread's reading between parts.
 - Every runner's share is under 24 h.
 
-**Why not the GCP study VMs** ([study-vm.md](../../../../guide/study-vm.md)). They do not fit
+**Why not the GCP study VMs** ([study-vm.md](../../../../../../guide/study-vm.md)). They do not fit
 this run better.
 - An 8-vCPU VM, at about 5.5 effective cores, runs a primary shard in about 8 h, so each needs a
   10-hour reservation.

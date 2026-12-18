@@ -1,7 +1,7 @@
 # X165-F10b plan, rev 3: 2-fold under-coverage of StructuralNestedMean
 
 Status: rev 2 after plan review 1 (plan-review-1.md: 0 blockers, 6 majors, 12 minors). Split from F10
-per the pilot gate (rows/X165/fixes/F10/pilot-gate-review.md); F10 sets K from the 1- and 10-fold
+per the pilot gate (external-review/library-audit-2026-12-06/evidence/X165/fixes/F10/pilot-gate-review.md); F10 sets K from the 1- and 10-fold
 arms only. Rev 1 (Opus high) recommended repeated 2-fold cross-fitting plus a few-fold refusal;
 rev 2 recommends the simpler complete fix (refuse single splits below 5 realized folds, measure
 5-fold properly) and puts repeats to Eric as option B (card), see "What changed from rev 1".

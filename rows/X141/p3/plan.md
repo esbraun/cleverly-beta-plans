@@ -35,7 +35,7 @@ The working model's cell weight is written `w_cell`, never `w`.
 
 ### Routes without censoring
 
-R0 on main `f1be1d38` (X145 harness, `rows/X165/probes/x165_routes.py`, 100,000 x 100, the
+R0 on main `f1be1d38` (X145 harness, `external-review/library-audit-2026-12-06/evidence/X165/probes/x165_routes.py`, 100,000 x 100, the
 longitudinal family without censoring, L0 learners, 4 cores; tables in `evidence/`):
 
 | route | wall | peak | peak above data, in designs | fits |

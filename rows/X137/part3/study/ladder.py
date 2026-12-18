@@ -4,7 +4,7 @@ usage: ladder.py LANE CELL...   (LANE names the log; cells below)
 
 Base is tmle main at part 3's branch point, candidate the part 3 head; each side runs from its
 own worktree's src (``SRC``).  Every cell runs the X145 harness on X165's route
-(``rows/X165/probes/x165_routes.py``, learner set L0, one worker, one BLAS thread, RSS judged,
+(``external-review/library-audit-2026-12-06/evidence/X165/probes/x165_routes.py``, learner set L0, one worker, one BLAS thread, RSS judged,
 warm repeats 3 unless the cell names 1).  A cell marked ``traced`` also runs ``traced.py`` on each
 side (tracemalloc peak of one warm fit, in designs).  Results go to ``OUT/{base,cand}/<cell>/``
 (harness ``record.json`` + ``spec.json``; ``m_train.json``, the largest learner fit call's
@@ -24,7 +24,7 @@ import sys
 PY = "/home/user/cleverly-tmle/.venv/bin/python"
 PLANS = "/home/user/cleverly-beta-plans"
 ROOT = f"{PLANS}/external-review/library-audit-2026-12-06"
-ROUTES = "../../rows/X165/probes/x165_routes.py"
+ROUTES = "../../external-review/library-audit-2026-12-06/evidence/X165/probes/x165_routes.py"
 TRACED = f"{PLANS}/rows/X137/part3/study/traced.py"
 OUT = "/tmp/x137p3-ladder"
 SRC = {"base": "/tmp/x137p3-base/src", "cand": "/tmp/x137p3-cand/src"}

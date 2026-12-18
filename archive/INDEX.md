@@ -10,6 +10,7 @@ cleverly-tmle PR merged (UTC).
 
 | completed | row | title | cleverly-tmle PRs | files at |
 | --- | --- | --- | --- | --- |
+| 2026-12-18 | X165 | Learned regimens, separable effects, blip projections and the SNMM (adversarial audit, wave 4) | #1090, #1096, #1138, #1142, #1199, #1201, #1214 | 291f2c1 |
 | 2026-12-18 | X169 | Survival C-TMLE, the risk-curve C-TMLE and SurvivalDRTMLE (adversarial audit, wave 5) | #1133, #1134, #1150, #1205 | 579b79c |
 | 2026-12-17 | X179 | Nuisance validation tools (adversarial audit, wave 4) | #1157, #1169 | ba9ea23 |
 | 2026-12-17 | X131 | Survival nuisance calibration: censored PIT (D-calibration) of the fitted survival and censoring curves, global then local, then longitudinal and continuous-longitudinal forms; TMLE estimators only (Eric 2026-11-30); scope `rows/X131/scope.md` | #981, #986, #1082, #1156, #1173 | ba9ea23 |
