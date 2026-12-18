@@ -18,3 +18,13 @@ a-glm-sdr_mtp-w100-B40-n5000-rss ok 85 s
 r-n5000-198-sdr_mtp ok 149 s
 r-n100000-002-mtp ok 332 s
 x-sdr_mtp-binned-w100-B40-F10 ok 530 s
+r-n2000-159-sdr_mtp ok 456 s
+r-n2000-123-mtp ok 62 s
+r-n2000-163-sdr_mtp ok 62 s
+r-n2000-115-mtp ok 62 s
+r-n2000-155-sdr_mtp ok 61 s
+r-n20000-149-sdr_mtp ok 207 s
+r-n2000-135-sdr_mtp ok 193 s
+r-n2000-257-sdr_mtp ok 81 s
+r-n2000-248-sdr_mtp ok 76 s
+w-sdr_mtp-binned-w100-B40 ok 124 s
