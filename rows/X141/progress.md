@@ -85,12 +85,19 @@
   guard of their own; 86 fits from 5,000 to 300,000 units incl. late declared nodes (`[8]`,
   `[7, 8]` on 8 nodes), margin 1.35, worker share 0.1, factor 2.0. Records in
   `tests/diagnostics/x141_p3_memory/{structural,blip}.jsonl`.
-- Part 3 remaining (plan sections 5-8): docs of section 7 (longitudinal-tmle.md Memory,
-  scope-and-refusals l.802-811 and l.840, `methods.py` `memory_budget_refusal`, the
-  `_memory_guard.py` docstring, longitudinal.md, settings.md, C2 times), C2 predictions then C2
-  runs, C1 harness (kron vs stacked on `q_cf`, `d_pi`, `d_r`, `n_sl`, ladder primary, 100
-  replicates each, near-tie rule) with its design review, brief and runner, then the PR.
-- Running jobs: the two part 2 theorem member cells in this thread.
+- Part 3, 2026-12-18 later: docs of section 7 done (21bf6f84bd; settings.md waived, neither
+  estimator has a study route). C1 harness `tests/diagnostics/x141_p3_c1/` (kron vs stacked,
+  calibration on a unit permutation, field floors, near-tie and self-tie rules, three controls)
+  passed design reviews 1-3 (third: no blocker; its major and minors answered in a0d2657022).
+  C2 script `tests/diagnostics/x141_p3_c2/`; predictions and the ratio-bar amendment in
+  `p3/c2-predictions.md` (the 50%/25% bars cannot hold while the K fold arrays remain; the bar
+  is now "candidate below main at every node, ratio reported"). Frozen run branch
+  `claude/x141-p3-run` = 727b72c529. Briefs `p3/brief-c1.md` (records branch
+  `claude/x141-p3-c1-records`) and `p3/brief-c2.md` (fresh quiet container, records branch
+  `claude/x141-p3-c2-records`); runners requested from the coordinator. Then: interpret, put
+  C2 times into run-time-and-memory.md, the PR (add the SNMM worker term if #1216 merges first).
+- Running jobs: part 2 member cell `user-1500-theorem-m10` in this thread (relaunched about
+  11:23Z after a worker restart; `theorem-m6` done, 764 MB, 5,737 s).
 
 ## Log
 
@@ -161,3 +168,5 @@ One dated entry per step, newest last.
 - 2026-12-18: stage C merged (#1207). Part 2 plan rev 4.1 merged (plans #1691); part 2 step 2 implemented on `claude/x141-p2`.
 - 2026-12-18: part 2 review 2 answered; part 3 stacked solver reviewed (no blocker) and its test gaps fixed; part 2 calibration harness started.
 - 2026-12-18: part 2 calibration pilot done; runner brief written.
+- 2026-12-18: part 3 docs, C1 harness (three design reviews), C2 script and predictions, C1 and
+  C2 briefs; run branch `claude/x141-p3-run` at 727b72c529.
