@@ -1,6 +1,6 @@
 # X141 part 3 plan: blip projection and SNMM memory
 
-Rev 3, 2026-12-18. Code cited at cleverly-tmle main `aafe5f1d`. The files cited don't differ from
+Rev 3.1, 2026-12-18. Code cited at cleverly-tmle main `aafe5f1d`. The files cited don't differ from
 `f1be1d38`. Scope comes from two places:
 
 - `../scope.md` chokepoint 3: the blip projection's stacked design.
@@ -14,6 +14,7 @@ X165-F11 (history-design copies) was fixed by X137 (#1140) and is not in scope. 
 - Reviews: Opus medium review agents of that thread.
 - Plan review 1: `plan-review-1.md` (REVISE), answered in rev 2.
 - Plan review 2: `plan-review-2.md` (REVISE), answered in rev 3.
+- Plan review 3: `plan-review-3.md` (REVISE, text fixes only), answered in rev 3.1.
 - The tables at the end map each finding to its section.
 
 Symbols:
@@ -170,7 +171,7 @@ convergence flags and failure labels match except on a near tie (section 5).
 Each is a test fixture in section 4:
 
 - inner `max_iter` 50 and `tol=min(tol, 1e-12)`;
-- `total_weight = sum over stacked observed rows of loss`, which is `r * sum(loss[mask])`;
+- `total_weight`, the sum of the flat masked weight (section 2, Layout);
 - the early return on `total_weight <= 0`. The all-zero design return cannot be reached:
   `target_prefix` solves only under `if active` and `solve_fluctuation` requires `mask.any()`
   (`_prefix.py:614`, `iterative.py:701`). So the mirror asserts both preconditions instead;
@@ -273,7 +274,7 @@ Entry, resident throughout:
 
 | term | count | arrays |
 | --- | --- | --- |
-| `E_phi` | `sum over t of (n_t / n) (q_t + 1)` | `phis`, `node_weights` (`_evaluate`) |
+| `E_phi` | `sum over t of (n_t / n) (L_t H_t k_t + 1)` | `phis`, `node_weights` (`_evaluate`) |
 | `E_ret` | `(t_max - 1)(1 + causes)` when prefixed | the retention factors |
 
 Resident from earlier nodes `s < t`, written `R_t`:
@@ -281,8 +282,8 @@ Resident from earlier nodes `s < t`, written `R_t`:
 | term | count | arrays |
 | --- | --- | --- |
 | `R_slim` | `sum over s < t of D_s` | each slim fit: the whole stage-A result minus `data` (`msm_fits`, steps, mechanism, replay recipe, MSM design, curves). Measured 0.55 to 0.77 of `D_s`. |
-| `R_pref` | `sum over prefixed s < t of ((2K + 2)(s - 1) + K + 3) q_s + (s - 1) q_s` | each `PrefixFit`: `fold_initial`, `initial`, `targeted`, `target`, `curve`, `pool`-sized bounds, and each kept `Fluctuation.targeted` (`(s - 1) r_s`). With B1's `None` there is no `absolute_score_weights`. |
-| `R_piece` | `sum over s < t of (n_s / n)(2 + q_s)` | each `_NodePieces`: the curve, kappa and coefficients |
+| `R_pref` | `sum over prefixed s < t of ((K + 2)(s - 1) + 2) q_s + (s - 1) r_s` | each `PrefixFit`: `fold_initial`, `initial`, `targeted`, `target`, `curve`, and each kept `Fluctuation.targeted` (`(s - 1) r_s`). `outcomes`, `pool` and `jobs` are locals of `target_prefix`, freed when it returns. With B1's `None` there is no `absolute_score_weights`. Plan review 3 reconciled this with the probe's 81 units. |
+| `R_piece` | `sum over s < t of (n_s / n)(2 + H_s C_s k_s)` (C the contrasts) | each `_NodePieces`: the curve, kappa and coefficients |
 
 Phase A_t, the stage-A fit of node `t`:
 
@@ -309,12 +310,17 @@ The part `target_prefix` builds, `P_run`:
 | `P_fold` | `2 K (t - 1) q_t` | `outcomes` and the stacked `fold_initial`, both alive (`:572-580`) |
 | `P_node` | `2 (t - 1) q_t` | `initial` and `targeted` |
 | `P_stack` | `q_t` | one stacked solve's O(n r) vectors, after section 2 |
+| `P_flu` | `(t - 1) q_t` | each earlier node's `Fluctuation.targeted`, held while the stage runs |
+| `P_tmp` | `q_t` | the per-node `np.where` temporaries and the curve loop's (`_prefix.py:597-660`) |
+
+The retention phase (`fit_prefix_retention`, before node 1) is its own phase: `E` plus `ret_fit` per
+retention node and fold, a fitted term in `(t_max - 1) K`.
 
 Final phase F: `_estimates`, `NodeFits` and the result.
 
 | term | count | arrays |
 | --- | --- | --- |
-| `F_curve` | `sum over t of q_t` | the estimates' curves |
+| `F_curve` | `sum over t of H_t C_t k_t` | the estimates' curves |
 | `F_band` | `band_bytes` of the joint covariance, as J2d (`_memory_guard.py:1805-1826`) | the simultaneous band. `simultaneous=True` is the default (`blip.py:944`). |
 
 **The call.**
@@ -323,9 +329,10 @@ Final phase F: `_estimates`, `NodeFits` and the result.
 
 Two parts are added outside the phases:
 
-- `workers`: at `J > 1`, `J` fold workers of `target_prefix` and of stage A. Each is a
-  fitted per-worker share of its phase plus the shared baseline (`WORKER_BYTES`,
-  `HELPER_BYTES`), as `WORKER_SHARE` does.
+- `workers`: at `J > 1`, the fold workers of `target_prefix` and of stage A. The phases run one
+  after another, so `workers` is the largest over phases (not a sum) of `min(J, K)` times that
+  phase's fitted per-worker share, plus the shared baseline (`WORKER_BYTES`, `HELPER_BYTES`), as
+  `WORKER_SHARE` does.
 - `MARGIN`: re-measured on these cells. If their worst resident-set over traced-prediction ratio
   exceeds 1.35, the family uses its own measured margin.
 
@@ -349,7 +356,7 @@ these counts:
 | `KT` | folds x nodes | the fold predictions |
 | `levels` | treatment levels | |
 | `Rg` | declared static regimens `R` (up to `2^T`) | each regimen's level curve and two estimate curves (`structural.py:2620-2634`) |
-| `Rp` | `R * sum over t of p_t` | `_regimen_inputs`' `n x p_t` per node and regimen, all built in one comprehension (`structural.py:768-806`) |
+| `Rp` | `sum over t of p_t` | `_regimen_inputs`' `n x p_t` per node, for one regimen at a time (`structural.py:768-806`, `:2619-2622`) |
 
 The whole call is
 
@@ -501,8 +508,10 @@ The fixtures cover every branch:
 - an exact zero pivot (the `pinv` route);
 - `total_weight` 0;
 - no observed row (the `ValueError`);
-- bitwise equality of `loglik`, `score`, `score_initial` and `score_scale` with the kron path on a
-  fixture with one Newton iteration, where only the reductions of section 2 apply.
+- bitwise equality with the kron path where the inputs are identical: `score_initial`,
+  `score_scale`, the initial `quasi_loglik` and `total_weight`, at `max_iter=0` and through the
+  reduction helpers. After a Newton step the BLAS gradient differs by rounding (plan review 3,
+  30 of 30 trials), so later fields are held to the rounding bound.
 
 ### Mutations
 
@@ -560,8 +569,11 @@ These do not reach it, and need no C1:
   moves no result.
 
 **The run.** One pin. The first 100 replicates of each of `q_cf`, `d_pi`, `d_r` and `n_sl`, and
-of the ladder's primary rung. Each replicate is fitted twice: once with the kron path (a private
-switch `_prefix._STACKED = False`) and once with the stacked one. That doubles the cost.
+of the ladder's primary rung. Each replicate is fitted twice: once with the kron path and once
+with the stacked one. That doubles the cost. The kron path stays out of `src/`: the C1 runner
+patches `_prefix.solve_stacked` with a test-side reference
+(`tests/unit/_prefix_kron.py`, which builds the kron design and calls `solve_fluctuation`, and
+which the section 4 tests also use).
 
 Within the stacked fit, a hook also runs the kron solve beside every stacked solve on the same
 inputs. It records the solve-level gaps and tie statistics.
@@ -583,8 +595,9 @@ iteration, and never less than `1e-12` relative. The statistics:
   sticky;
 - `_classify`'s thresholds: the pinned share of 0.01 and the separation test (`:1346-1356`).
 
-Every solve records these statistics and its band, so a near tie is identified from the record,
-not judged afterwards.
+Every solve records these statistics and its band. A near tie is a decision that actually
+differed between the two paths and whose statistic lay within its band; a statistic inside its
+band with the same decision on both paths is not a tie.
 
 **Fit level.** For each replicate, the two fits' estimates, standard errors and intervals are
 compared under the same calibrated rule. A replicate with no near tie must meet it. A replicate
@@ -614,8 +627,13 @@ Before the runs, `c2-predictions.md` records each commit's predicted increment f
 section 3 `P_run` terms:
 
 - main adds the kron part: about `3.75 D` during the solve and `0.85 D` retained, per earlier
-  node;
-- the candidate uses the terms as they stand.
+  node. Its constants come from one probe, so main's bar is a band: measured within 0.7 to 1.3
+  times the prediction;
+- the candidate uses the terms as they stand, and its bar is `<=` the prediction.
+
+Resident-set peaks are measured as RSS above the RSS at the start of the fit. Cgroup
+`memory.peak` readings exclude page cache (`memory.stat` `file` subtracted). Main's k = 8, 100k
+cell (about 10-11 GB) runs alone.
 
 The censored layout is the centre of section 3: 3 nodes, width 10, K = 10.
 
@@ -623,13 +641,13 @@ The censored layout is the centre of section 3: 3 nodes, width 10, K = 10.
 | --- | --- | --- |
 | censored, k = 4 and 8, `n` 30k and 100k | paired | median time ratio <= 1.0 with every pair <= 1.15; whole-fit `VmHWM` candidate <= main + max(1%, 20 MB); prefix-phase increment within its prediction on both commits, and the candidate's <= 50% of main's at k = 4 and <= 25% at k = 8 |
 | censored, k = 8, 300k | candidate only; main's allocation bound recorded (4.6 GB per design copy) | completes; `peak <= prediction <= FACTOR * peak` |
-| censored, k = 8, 1M | candidate only. It runs only if the guard predicts at most 13 GB **and** the measured 300k peak, scaled by 10/3, is at most 13 GB; otherwise K = 2, then k = 4, chosen before the run and recorded. It runs under `prlimit --as` at 14 GB, so an out-of-memory kill can't take the shared container down. | completes; `peak <= prediction <= FACTOR * peak`, with the extrapolation clause expected (`n` past 100k); main's allocation bound recorded (15.5 GB per copy) |
+| censored, k = 8, 1M | candidate only. It runs only if the guard predicts at most 13 GB **and** the measured 300k peak, scaled by 10/3, is at most 13 GB; otherwise K = 2, then k = 4, chosen before the run and recorded. It runs in a cgroup with `MemoryMax` 14 GB (`systemd-run --scope -p MemoryMax=14G`, or a child cgroup where systemd is absent), so an out-of-memory kill can't take the shared container down. `prlimit --as` is not used: it caps virtual memory and can raise `MemoryError` well below the resident limit. | completes; `peak <= prediction <= FACTOR * peak`, with the extrapolation clause expected (`n` past 100k); main's allocation bound recorded (15.5 GB per copy) |
 | R0 blip and SNMM (100k x 100, no censoring) | paired | median time ratio within `[0.9, 1.1]`; `VmHWM` within 5% (guard only) |
 | SNMM R0 | once each on main `f1be1d38` and on `7f92b9e2` | settles nit n3 before a time is quoted |
 
 ## 7. Docs
 
-- `docs/technical-reference/longitudinal-tmle.md` ("Memory"): the blip's composed prediction and
+- `docs/technical-reference/longitudinal-tmle.md` ("Memory"): the blip's phase-by-phase family and
   the SNMM family, with their counts, ranges and evidence.
 - `docs/technical-reference/scope-and-refusals.md`: "The longitudinal memory guard"
   (l.802-811: the message template and its count list) and l.840 (every estimator that takes a
@@ -647,7 +665,7 @@ Study `modules=` lists change only if a study regenerates. C1 expects none. If o
 
 ## 8. Order
 
-1. Plan review 3 (Opus medium).
+1. Plan reviews 1-3 (Opus medium); rev 3.1 makes review 3's text fixes.
 2. Stacked solver, its tests and mutations; implementation review.
 3. Guard code and its tests, with placeholder constants; the phase-traced pilot and its
    reconciliation; the runner brief and the cells; the fit; constants pinned; implementation
@@ -697,3 +715,18 @@ Rollback: revert the PR. No study artifact changes unless C1 shows a moved key.
 | m4 | 2, Branches: an assertion in place of the fixture |
 | m5 | 6, the 1M row |
 | m6 | 6, the `VmHWM` tolerance |
+
+## Plan review 3: where each finding is answered
+
+| finding | section |
+| --- | --- |
+| M1 | 3, `R_pref` |
+| M2 | 4, the bitwise test limited to identical inputs |
+| m1 | 3, `E_phi`, `R_piece`, `F_curve` in features |
+| m2 | 3, SNMM `Rp` |
+| m3 | 2, Branches; 7 |
+| m4 | 3, `P_flu`, `P_tmp`, the retention phase, `workers` as a maximum |
+| m5 | 5, the kron reference in tests; the near-tie definition |
+| m6 | 6, the cgroup cap; main's 100k k = 8 cell alone |
+| m7 | 6, RSS above start; page cache excluded |
+| m8 | 6, main's band |

@@ -28,19 +28,25 @@
 - 2026-12-18: stage B merged (#1206), stage C merged (#1207, aafe5f1d). Part 4 (X159-F5,
   projection basis copies) is PR #1209 (branch `claude/x141-p4`, reviews `p4/impl-review-*.md`),
   in CI; merge on green, then mark TRACKER 9e fixed.
-- Part 2 (Riesz direct representer): plan `p2/plan.md` rev 4.1 merged (plans #1691, review 4
-  IMPLEMENT). Step 2 is on cleverly-tmle `claude/x141-p2` (e9064c4d): streamed solver
-  (`riesz/_moments.py`, `min_distance.fit_streamed`), streamed fit, prediction, diagnostics;
-  dense baseline `tests/unit/_riesz_dense.py` with golden records; tests
-  `tests/unit/test_riesz_streamed.py` (62 pass). Every Riesz capability fit matches main to
-  4e-16. First probe at 100,000 x 3: 172 s, 0.52 GB (main 372 s, 3.41 GB).
-- Part 3 (blip, SNMM): R0 at 100,000 x 100 on main peaks at 1.73 GB (blip) and 1.15 GB
-  (SNMM); plan not yet written.
+- Part 2 (Riesz direct representer): plan `p2/plan.md` rev 4.1 merged (plans #1691). Code on
+  cleverly-tmle `claude/x141-p2` (a7433121a4): streamed solver (`riesz/_moments.py`,
+  `min_distance.fit_members`/`fit_streamed`), one block pass for every member, streamed
+  prediction and diagnostics; dense baseline `tests/unit/_riesz_dense.py` (now also holds the
+  dense `column_scales`, `moments`, `riesz_loss`) with golden records; tests
+  `tests/unit/test_riesz_streamed.py`. Every Riesz capability fit matches main to 4e-16. 100,000 x
+  3: 70 s, 0.67 GB (main 372 s, 3.41 GB). Implementation review 1 (FIX, tests only) answered in
+  a7433121a4; the plan's loss-from-moments mutation was dropped (no fixture separates it: the
+  L1 solver's coefficients keep the two forms within rounding; reason in the test module
+  docstring). Implementation review 2 running.
+- Part 3 (blip, SNMM): plan `p3/plan.md` rev 3.1 after three Opus medium reviews
+  (`p3/plan-review-{1,2,3}.md`; review 3 asked for text fixes only). Stacked solver code started on
+  cleverly-tmle `claude/x141-p3` (`fluctuation/_stacked.py`).
 - Running jobs: none durable.
-- Next step: part 2 shared arm evaluation (one dictionary pass for every arm), then steps 2b
-  (guard calibration, plan section 7), 3 (guard after R-D4, cache threshold, `max_memory_bytes`,
-  docs) and 4 (implementation reviews, C2, C1 brief). The four Riesz studies' module lists gain
-  `riesz/_moments.py` at the PR, declared in `tests/canonical/provenance-revisions.md`.
+- Next step: part 2 review 2 fixes, then steps 2b (guard calibration, plan section 7), 3 (guard
+  after R-D4, cache threshold, `max_memory_bytes`, docs) and 4 (implementation reviews, C2, C1
+  brief). The four Riesz studies' module lists gain `riesz/_moments.py` at the PR, declared in
+  `tests/canonical/provenance-revisions.md`. Part 3: stacked solver and its tests, then the
+  guards' phase-traced pilot.
 
 ## Log
 
