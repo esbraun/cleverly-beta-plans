@@ -1,4 +1,4 @@
-# X142 remaining scope: comparison plan (rev 2, 2026-12-18)
+# X142 remaining scope: comparison plan (rev 3, 2026-12-18)
 
 Owner: X142's thread. Baseline: cleverly-tmle main f1be1d38. Assessment: `assessment.md` (same
 folder). The plan follows the scaling review procedure
@@ -6,7 +6,8 @@ folder). The plan follows the scaling review procedure
 exact except G1, which changes the local tests' points (its own PR). Part I waits on Eric's card
 (2026-12-18, table-free logistic hazard learner) and is only outlined here. Each part is its own
 cleverly-tmle PR, merged in the order F, G2, G1, H (I last). The parts touch different files.
-Plan review 1 (Opus, NOT READY, 11 findings) is answered in rev 2; its probes are kept in
+Plan review 1 (Opus, NOT READY, 11 findings) is answered in rev 2, and review 2 (NOT READY, two
+majors and four minors in the plan text) in rev 3. Review 1's probes are in
 `review-1-probes/`.
 
 Common to every part:
@@ -39,9 +40,11 @@ is three copies of the `3p + 2`-column features:
 - `LogisticRegression`'s C-order copy of the scaled F-ordered features.
 
 **Change.**
-- `_features` writes every part into one preallocated buffer with `np.hstack`'s layout: F-order,
-  or C-order when the design has no `h` columns. Each part uses the same elementwise expression
-  as today (`(a_j ** 2) * h`, never `a_j * (a_j * h)`).
+- `_features` writes every part into one preallocated buffer. Its memory order is the layout
+  `np.hstack` gives for the same parts built on the first `min(n, 2)` rows (a two-row probe),
+  not a hand-coded rule. Review 2 found C-order for p = 2 with one covariate, for designs whose
+  `h` columns are all owned, and for a dose-only x; F-order otherwise. Each part uses the same
+  elementwise expression as today (`(a_j ** 2) * h`, never `a_j * (a_j * h)`).
 - The scaler step uses `StandardScaler(copy=False)`. `model_` therefore standardizes in place any
   array passed to `model_.transform` or `model_.predict_proba`. No library caller uses `model_`
   directly (review 1 checked), and the docstring says so. The scaler takes no sample weight, so
@@ -60,7 +63,9 @@ differences are and bounds them at rtol 1e-12.
 **Witnesses.**
 - An oracle: the old `np.hstack` builder, kept in the test. The new features must equal it
   exactly, with the same contiguity.
-- Inputs: C-ordered, F-ordered and DataFrame; a dose-only design; n = 1; one dose and two doses
+- Inputs: C-ordered, F-ordered and DataFrame; a dose-only design; p = 2 with one dose and one
+  covariate; every `h` column owned; a dose-only x with two doses and no other columns; the dose
+  as the last column; n = 1; one dose and two doses
   (the `a_j a_k` products); atom columns present and absent (the `owned` exclusion); sample
   weights given and not given.
 - Coefficients and `predict_proba` must be `np.array_equal` to the baseline (review 1 measured
@@ -113,8 +118,12 @@ regenerate only if a registered number moves.
 the first principal component of the standardized columns' `p x p` Gram, accumulated over row
 blocks (`numpy.linalg.eigh`). The scores are then computed block by block, with no standardized
 copy and no `n x p` `U`.
-- Sign rule: the loading largest in absolute value is positive, the earlier column on a tie.
-- Point rule: for each quantile, the row whose score is nearest, the lower row index on a tie.
+- Sign rule: the loading largest in absolute value is positive. Loadings within
+  `1e-9 * max|loading|` of the largest count as tied, and the earliest such column decides.
+- Point rule: for each quantile, the rows whose distance to it is within `1e-9 * max|score|` of
+  the smallest distance are tied, and the lowest row index wins.
+- Docs: the `default_points` docstring states both rules. G1's docs-impact list includes it and
+  `learner-assessment-dose.md:278-284`, whose registered local values may move.
 - Why it changes results: on 35 of 160 review fixtures the baseline's SVD selected a different
   row set from any eigh computation. The median of an even n is a midpoint, so the nearest row is
   decided by rounding, and the SVD's sign swaps the 10th and 90th points. The local p-values are
@@ -134,8 +143,12 @@ per draw.
 **Witnesses.**
 - G2:
   - Observed and null statistics, and the global and local p-values, equal the baseline at
-    rtol 1e-10. This covers 20 seeded fixtures (n in {50, 2,000, 20,000, 300,000}, p in
-    {1, 3, 30}), all three basis kinds, the sequential stop on and off, and a rank-deficient basis.
+    rtol 1e-10. This covers 20 seeded fixtures (n in {50, 2,000, 20,000}, p in {1, 3, 30},
+    19 draws), all three basis kinds, the sequential stop on and off, and a rank-deficient basis.
+    The baseline statistic is kept as a frozen function in the test, as
+    `tests/unit/test_density_projection.py` keeps the old `coverage_test`.
+  - The n = 300,000 fixtures run in the comparison evidence (a diagnostic), not in the fast
+    suite.
   - A user basis with no intercept (`r` nonzero, about 3e4 in review 1's probe). Dropping the
     `alpha^2 r` term must fail; so must dropping `alpha w`.
   - Replay of the two study modules that call `coverage_test`
@@ -144,7 +157,7 @@ per draw.
     the head: global and local p-values at rtol 1e-10, with identical decisions.
 - G1:
   - An oracle in the test applies the sign and point rules by brute force (full SVD, sign fixed,
-    nearest rows). The new points must equal it as rows.
+    nearest rows), with the same tolerances. The new points must equal it as rows.
   - Fixtures: an exact-midpoint median (even n with a tie); p = 1; a duplicated column; constant
     columns.
   - Equal top eigenvalues (an arbitrary PC) are checked separately: the points must be three rows
@@ -183,12 +196,20 @@ not fit.
 - Rerun these families' part D cells (plans `rows/X106/D/evidence/2026-11-25-j2d-recal/`
   `grid.py`, `fit.py`) on current main, adding width cells at 30, 60 and 100 with B in
   {20, 40, 93}, T = 2, n = 20k.
-- Refit with a new term `pB` (width x bins; `TpB` if the cells show it scales with nodes).
+- Add width 60, B = 40 at T = 4, paired with the same cell at T = 2. The term is `TpB` if the
+  T = 4 cell's width-driven rise is more than 1.5x the T = 2 cell's, else `pB`. This rule is
+  fixed before the refit.
 - Keep the records in a new subdirectory, read by `generate.constants()` the way `separable/` is,
   with these families added to `RETRACED`.
-- Regenerate `FITTED` and `EXTENSIONS` through `extbox`, and the "Memory" tables of
-  `docs/technical-reference/longitudinal-tmle.md`.
-- Add default-library and GLM allowance cells at widths 60 and 100, refit them with
+- Rerun `extbox.py` in the plans repository over every family's records, and copy its output in
+  (`extbox.out` is a byte-for-byte copy). That regenerates `FITTED` and `EXTENSIONS`; the
+  time-to-event censoring correction in `generate.py`'s docstring is kept.
+- Regenerate the "Memory" tables of `docs/technical-reference/longitudinal-tmle.md` and its
+  accuracy phrases. The new `RETRACED` families leave `accuracy_readings` from `part_d/fit.out`.
+- Add default-library and GLM allowance cells at widths 60 and 100. They run at n within the
+  current ranges (default library 500 to 10,000; GLM 2,000 to 20,000), with B in {40, 93}. They
+  are measured by RSS rise as well as traced peak, and must also meet
+  `LEARNER_RESIDENT_FLOOR`. Refit them with
   `generate.allowance_fit` and `glm_allowance_fit`, and move `LEARNER_RANGE` and `GLM_RANGE`
   width to 100 only if the refit holds its factor.
 - Memory safety: the largest cell's node table is about 2.9 GB (20k x 93 bins x 193 columns).
