@@ -1,7 +1,8 @@
 # X141 part 2 plan: the direct Riesz representer at large n
 
-Rev 3, 2026-12-18 (rev 1 reviewed in `plan-review-1.md`: 2 blockers, 10 majors; rev 2 in
-`plan-review-2.md`: 0 blockers, 7 majors; all taken up below). Code cited at cleverly-tmle main `f1be1d38`. Scope chokepoint 2 of `../scope.md` (the
+Rev 4, 2026-12-18 (rev 1 reviewed in `plan-review-1.md`: 2 blockers, 10 majors; rev 2 in
+`plan-review-2.md`: 0 blockers, 7 majors; rev 3 in `plan-review-3.md`: 0 blockers, 3 majors,
+step 2 cleared to start; all taken up below). Code cited at cleverly-tmle main `f1be1d38`. Scope chokepoint 2 of `../scope.md` (the
 Riesz direct representer's tensor-cosine dictionary) and `../audit-evidence-X155.md`. A
 comparison plan under `external-review/scaling-assessment-2026-11-14/review-procedure.md`.
 Owner: X141. Eric 2026-12-17: exact speedups only; the default dictionary, the penalty grid, the
@@ -12,7 +13,8 @@ tunings and `DICTIONARY_LIMIT` stay; the docs state the remaining times.
 Point design, binary treatment and outcome, `d` continuous covariates, default
 `RieszTMLEMethod` (direct representer; per stage `p = 1 + L J^d` columns with `L = 1` for an
 arm history, which holds only the covariates, and `J = floor(n_train^{1/5})`), logistic outcome
-learner, 4-core cloud machine, 15 GB (probe `evidence/probe.py`, `python probe.py <n> <d> fit`):
+learner, 4-core cloud machine, 15 GB (probe `evidence/probe.py`, `python probe.py <n> <d> fit`;
+environment record and the step-0 profiles in `evidence/`):
 
 | n | d | columns (`fit_dictionary`) | wall | max RSS |
 | --- | --- | --- | --- | --- |
@@ -22,8 +24,8 @@ learner, 4-core cloud machine, 15 GB (probe `evidence/probe.py`, `python probe.p
 | 100,000 | 3 | 730 | 372 s | 3.41 GB |
 | 400,000 | 3 | 1,729 | killed (out of memory) | > 14 GB |
 
-R-D4 (4,096 columns, no `n` term) admits the default with three continuous columns up to about
-1.31M rows (3,376 columns at 1M). So between about 300k and 1.31M rows the default is admitted and
+R-D4 (4,096 columns, no `n` term) admits the default with three continuous columns up to
+`n_train = 16^5 = 1,048,576`, about 1.165M rows with the default 10 folds (3,376 columns at 1M). So between about 300k and 1.165M rows the default is admitted and
 cannot be held: at 400k one dense `n_train x p` copy is 5.0 GB (`n_train` = 360,000 with the
 default 10 folds, 1,729 columns), and the fit holds about eight.
 The scoped 1M x 3 cell (`../scope.md`) is admitted, not refused.
@@ -33,8 +35,8 @@ Where the copies are, per member and outer fold:
 - the fit (`riesz/direct.py:fit_point`, `riesz/longitudinal.py:317`): `_columns(...)` on all `n`
   rows then `[rows]` at both states (4 copies); `fit_direct` indexes each inner training set
   (2), `_path` scales them (2) and `moments` forms `b * w[:, None]` (1);
-- prediction (`_evaluate`): the dictionary on all `n` rows per fold, `L (1 + L) K` whole
-  evaluations;
+- prediction (`_evaluate`): the dictionary on all `n` rows per fold, `m (1 + m) K` whole
+  evaluations for `m` members;
 - the diagnostics (`riesz/diagnostics.py:direct_diagnostics`, run on every fit,
   `engine.py:156`, `longitudinal.py:741`): `DirectRepresenter.columns` at both states on all
   rows per fold, and `held_out_balance` on the scaled test rows (about 4 more).
@@ -103,8 +105,9 @@ pairwise sum, `dsyrk` on `sqrt(w) b` instead of `(b w)' b`, a gemm of the held-o
 against the `p x |grid|` coefficient matrix instead of one gemv per grid value, and a gemv
 result that depends on the block length. Each differs from the dense form by a few ulps per
 accumulated term; the tests state relative bounds (section 4) and per-fold losses are added in
-fold order over a stable row permutation. Row-wise values that need no reduction (`alpha` at a
-row, a loading's per-row term) are the same expression. Rounding can still
+fold order over a stable row permutation. Row-wise values (`alpha` at a row, a loading's per-row
+term) are the same formula and equal to rounding (a length-`p` dot product rounds differently in
+gemm and gemv); only dictionary evaluation and `evaluate` against a stored `alpha` are bitwise. Rounding can still
 flip a discrete decision on a near tie: the penalty argmin, the boundedness threshold and the
 theorem path's early stop, `_finish`'s acceptance, the `MAX_SWEEPS` flag (which withholds the
 interval) and the appendix pass count; and a duplicated column makes the split of a coefficient
@@ -126,21 +129,33 @@ that reads batch statistics would change results across blocks).
   - the training rows ordered once by inner fold (an index permutation), so each block lies in
     one fold and gets one `dsyrk`;
   - for an arm history `q(W)` is shared by every member and state (`b = q * cell_member`, `b* =
-    q`), so one dictionary evaluation per block serves all `L` members (memory `L` packed
-    triangles per fold; dictionary evaluations cut from `L (1 + L) K` to `K` per pass); policies
+    q`), so one dictionary evaluation per block serves all `m` members (memory `m` packed
+    triangles per fold; dictionary evaluations cut from `m (1 + m) K` to `K` per pass); policies
     evaluate each member's states;
   - per fold `S_f`, `m_f`, `W_f`, `N_f`, combined per training set;
   - members that share observed columns share one `S_f`: policy members have the same observed
     columns, and arm members' observed columns are `q` restricted to their cell's rows, so their
-    Grams are disjoint row subsets of one accumulation (an exact cut of the Gram cost by `L`).
+    Grams are disjoint row subsets of one accumulation (an exact cut of the Gram cost by `m`).
+    Every member's scales and Gram divide by the training set's `W_f` and count `N_f`, never by
+    its cell's weight (`column_scales`, `moments` use the whole training set's `sum w`);
 - **Solver** (`riesz/min_distance.py`): `fit_direct` takes the moment record and a block source;
-  `_path` and the lockstep appendix loop as in section 2. The dense forms move to the C1 hook
-  (section 5) as the baseline; the library keeps only the streamed forms.
+  `_path` and the lockstep appendix loop as in section 2. The library keeps only the streamed
+  forms. The dense forms move to one test module (`tests/support/riesz_dense.py`), imported by
+  both the section 4 tests and the C1 hook. Before the solver changes, golden records from main
+  `f1be1d38` (`DirectFit` fields and `alpha`, `alpha*` on the section 4 fixtures, both tunings)
+  are committed beside it, and a test checks the dense module against them bitwise.
+- **Block cache** (appendix tuning). Kept when its bytes are at most a quarter of the guard's
+  budget and at most 2 GiB (the hard cap the continuous-time guard uses for its reusable
+  blocks); with `max_memory_bytes=None` the budget is the available memory read once by the
+  guard. The decision is made once in the outer fit and stored on the method's fitted state, so a
+  refit (which runs no point guard) reuses it. The guard predicts the peak of the arm the rule
+  picks; the rule reads the guard's budget, not its prediction, so there is no circularity.
+  Values never depend on it (section 2).
 - **Fit, prediction, diagnostics** (`riesz/direct.py`, `riesz/longitudinal.py`,
   `riesz/diagnostics.py`): block sources instead of `_columns(...)[rows]`; `_evaluate` and
   `direct_diagnostics` per block; `DirectRepresenter.columns` replaced by a block iterator over a
   fold's rows.
-- **Memory guard, not R-D4.** R-D4 stays a column count (a capability refusal that does not
+- **Memory guard, after R-D4.** R-D4 stays a column count (a capability refusal that does not
   depend on the machine). The memory check is the existing guards: the point guard
   (`estimators/_memory.py`), which `RieszTMLE` turns off today (`_point_memory_guard = False`,
   `engine.py:215`), and the LTMLE guard, which `RieszLTMLE` runs but which counts no Riesz array.
@@ -148,25 +163,35 @@ that reads batch statistics would change results across blocks).
   outer fit only; the LTMLE guard wherever LTMLE runs it today (its `refit` calls `fit` with the
   check on; bootstrap replicates turn it off). The guard reads `p` from `default_columns` (or the
   declared basis's width), the count R-D4 reads, before `plan_dictionaries` and any learner.
-  The phase is calibrated, not assumed (plan review 2, M3): step 2b fits its coefficients on
-  RSS measurements (section 6) of the parts below, and the margin covers the fit's error.
-  - per member and fold, while the six lockstep problems are live: `K + 1` packed triangles
-    (`4 p^2` bytes each), and per live problem its `G`, `M`, scales and `Boundedness`
-    eigendecomposition (`eigh` and its `syevd` workspace), `linprog`'s `A_ub` and HiGHS's own
-    memory, `_finish`'s block and `lstsq`: about 90 to 110 `p^2` bytes per problem by the
-    reviewer's count, to be measured;
+  It runs the R-D4 check first, through the same `dictionary_size_refusal` on its `p`, so a fit
+  over 4,096 columns gets the R-D4 capability refusal on both routes, never a memory refusal
+  (today the point guard runs before `plan_dictionaries`, `tmle.py:4608`, `engine.py:322`, and
+  the LTMLE guard inside `super()._preflight`, `longitudinal.py:982`, before R-D4 at `:996`).
+  The phase is calibrated, not assumed: step 2b fits its coefficients on RSS measurements of the
+  parts below on a declared grid, and the margin covers the fit's error. Shape (plan review 3,
+  M3):
+  - persistent per live problem: its unpacked `G` and its `Boundedness` basis, about `16 p^2`
+    bytes; plus `K + 1` packed triangles per member and fold (`4 p^2` bytes each);
+  - one transient at a time, the largest of `eigh` with its `syevd` workspace, `linprog`'s
+    `A_ub` with HiGHS, and `_finish`'s block with `lstsq`: about 60 to 90 `p^2` bytes, since the
+    problems are solved one after another;
+  - live problems: on the appendix route the six lockstep problems of every member that shares
+    the block pass, `6 m`; on the theorem route one problem at a time per member, read from the
+    summed triangles, so `1` (each member's triangles still count);
   - one block of both states and the low basis; on the appendix route the block cache when kept;
   - the stage history and its states (policies hstack one copy per policy), every member's
     `alpha` and `alpha*`, the inner-fold indices the result keeps, `RieszStageFit`'s per-member
     vectors, repeats, and on the longitudinal route every node's history;
   - the outcome regression's predictions, already counted by the point guard.
-  The refusal names `max_memory_bytes=` and the R-D4 alternatives.
+  The refusal names `max_memory_bytes=` and the R-D4 alternatives. On the direct route
+  `RieszTMLE` fits no treatment mechanism (`fit_treatment=False`, `engine.py:323-331`), so the
+  point model drops the mechanism's terms there; the analytic route keeps them.
 - **`max_memory_bytes` for `RieszTMLEMethod`**: today refused. Changes:
-  `RieszTMLEMethod.__post_init__` (`methods.py:4171`), the `memory_budget_refusal` text, the
+  `RieszTMLEMethod.__post_init__` (`methods.py:4114`, refusal at `:4159-4162`), the `memory_budget_refusal` text, the
   `Runtime` docstring, `_point_memory_guard` and `_point_memory_scope`,
   `tests/unit/test_point_memory_guard.py:920`, `run-time-and-memory.md`, `settings.md:159`,
   `methods-learners.md:362`, the R-D4 section of `docs/technical-reference/riesz-tmle.md`, the
-  release notes. The method's refusal is at `methods.py:4160`. The analytic route runs the point
+  release notes. The analytic route runs the point
   guard plus `RieszStageFit`'s per-member vectors (no dictionary term).
 - No change to the default dictionary, the grid, the tunings or `DICTIONARY_LIMIT`.
 
@@ -174,85 +199,136 @@ that reads batch statistics would change results across blocks).
 
 Fixtures make every term nonzero: non-uniform weights, clusters larger than one, empty cells,
 policies with a missing outcome (so the observed cell carries `seen`), and a duplicated column.
+The appendix fixture has one categorical column (three levels) and two continuous columns, so
+`low_columns` (ECDF main terms and indicators) differs from every prefix of the main basis. Unit
+fixtures have `n` at most 4,000.
 
 - Block evaluation of `StageDictionary.evaluate` and `low_columns` equals whole evaluation
   bitwise, at block sizes 1, 7 and the default (row-wise maps, no reduction).
-- Moments: per inner training set and the outer fold, the streamed `G`, `M`, `s` equal the
-  dense forms within `1e-12 (1 + |entry|)` scaled by the column norms, `N_T` exactly; held-out
-  losses and loadings within `1e-12` of the summed magnitude of their terms; at block sizes 1,
-  7, 999 and the default.
-- `fit_direct` streamed against the dense baseline (test copy, itself shown to reproduce main
-  bitwise) on the theorem and appendix tunings, `"cv"` and fixed penalties, on fixtures away from
+- Moments: per inner training set and the outer fold, `|dG_ij| <= c n eps s_i s_j` and the
+  same form for `M` and `s` (Cauchy-Schwarz on `sum w |b_i b_j|`, `c = 4`), `N_T` exactly; per
+  row `|d alpha| <= 2 p eps sum_k |b_k / s_k| |rho_k|`; per held-out loss and loading the sum of
+  `w (2 |alpha| |d alpha| + 2 |d alpha*|)` plus `n eps sum w (alpha^2 + 2 |alpha*|)`; at block
+  sizes 1, 7, 999 and the default.
+- `fit_direct` streamed against the dense baseline (`tests/support/riesz_dense.py`, checked
+  bitwise against main's golden records) on the theorem and appendix tunings, `"cv"` and fixed penalties, on fixtures away from
   ties: same penalty, flags, ranks and pass counts, representer within the C1 tolerance.
 - Mutation controls, each with a fixture where it changes the answer: drop a fold's `S_f` from a
   union; skip a block; outer-fold scales used for an inner set; the penalty's `n` read from
   `W_f`; held-out rows scaled by their own scales; the observed cell applied at the intervention
   state; another arm's state not exactly 0 (`cell_at = 0`); inner folds by row rather than unit;
-  a dropped weight; the loss from moments instead of rows on a near-collinear fixture.
-- Memory witness: with a private block-size override (rows per block fixed small), at fixed
-  `p` the traced peak of one stage fit grows by less than 1.3 times from `n` to `4n`; the dense
-  baseline grows about 4 times on the same fixture (under the 1,536 MiB per-test limit).
+  a dropped weight; an arm's Gram or scales divided by its cell's weight instead of `W_T` (two
+  arms); the loss from moments instead of rows on a near-collinear fixture, failing on the loss
+  values against the bound above (not on a changed penalty).
+- Memory witness: `fit_direct` on one outer fold, `p = 126`, block override 300 rows, `n` =
+  2,000 and 8,000. The traced increment `peak(4n) - peak(n)` is at most `3 n 8 c` bytes plus one
+  block, with `c` the declared count of per-row vectors (assignment, fold permutation, masks,
+  `alpha`, `alpha*`); the dense module's increment on the same fixture is at least `3 n p 8`.
+  Under the 1,536 MiB per-test limit.
 - Guard: refuses before any learner below the prediction, admits above, `planned_fits` reports
-  the same figure; runs where its host guard runs (point: outer fit only; LTMLE: as LTMLE).
+  the same figure; runs where its host guard runs (point: outer fit only; LTMLE: as LTMLE). On
+  both routes, a dictionary over 4,096 columns with a tiny `max_memory_bytes` gets the R-D4
+  refusal, and `planned_fits` agrees. A refit reuses the outer fit's cache decision.
 
 ## 5. C1: equivalence against a live dense baseline
 
 The four canonical Riesz studies (`riesz_direct`, `riesz_point`, `riesz_regimen`,
-`riesz_weak_overlap`) at one pin with a hook (as X141 F2's C1) that runs the dense baseline (the
-current code, moved into the hook) beside the streamed fit on every stage fit and compares:
+`riesz_weak_overlap`) at one pin with a hook (as X141 F2's C1). Per replicate, three end-to-end
+pipelines with the same seeds and outer folds, each feeding its own representer to targeting
+(plan review 3, M2; the studies run at `n <= 4,000`, so three times the cost is affordable):
 
-- per member and fold: the chosen penalty, the boundedness of each grid value, `_finish`
-  acceptance, the `MAX_SWEEPS` and selection-convergence flags, the appendix pass counts;
-- the `Boundedness` and `lstsq` ranks, `held_out_balance` and the `HeldOutLoss` flag;
-- the representer `alpha` and `alpha*` at every row, and per estimand the estimate, standard
-  error, interval endpoints, withheld-interval flags and warnings. The tolerance is calibrated,
-  not derived (the default dictionary repeats column 0, so `G` is singular and a condition-number
-  bound is infinite; the stopping rules `SOLVER_TOL = 1e-12` and `PASS_TOL` dominate rounding):
-  the hook also runs the dense baseline on the same rows in a fixed random permutation, and the
-  streamed-versus-dense gap of each quantity must be at most 4 times the larger of that
-  dense-versus-permuted gap and `1e-12` relative, per replicate. A coefficient split on a
-  duplicated column is compared through the representer only.
+- **streamed**: the candidate;
+- **dense**: `tests/support/riesz_dense.py` on the same rows;
+- **permuted dense**: the dense module on the rows in a fixed random permutation, with `units`,
+  weights and both states permuted together (so `inner_assignment`, which deals folds over the
+  sorted unit labels, gives the same folds); the hook asserts that the permuted run's inner
+  assignment, mapped back, equals the original. Where a solve ends by the sweep rule or with a
+  final `moved` within 10 times `PASS_TOL`, a second permutation (the reversal) also runs and the
+  reference gap is the larger of the two.
 
-A discrete decision that differs is a defect suspect unless the permuted dense run also
-flips it or the deciding gap is within the calibrated tolerance (a near tie); the run records it. Secondary readout: each
-replicate against the committed `replicates.parquet` (1e-10 standard errors), with keys over it
-attributed to main drift or this change as in F2. Shards, sizes and the runner brief follow a C1
-design review.
+The streamed fit runs in two arms per shard, both judged by the same rule: the default block
+size, and a private override of 97 rows per block with the appendix block cache forced off (so
+C1 exercises several `dsyrk` partials per fold, block boundaries in the loss, loading and balance
+passes, and the uncached appendix path; at `n <= 4,000` a default block holds a whole training
+set). The override and the cache switch change no value, so the small-block arm must pass the
+same rule.
+
+Compared, per member and fold:
+
+- discrete: the chosen penalty, the boundedness of each grid value, `_finish` acceptance,
+  `_in_range`, the `MAX_SWEEPS` and selection-convergence flags, the appendix pass counts, the
+  `Boundedness` and `lstsq` ranks, `held_out_balance`'s `sd > 0` mask and the `HeldOutLoss` flag;
+- continuous, stage level: `alpha` and `alpha*` (gap `max_i |d| / max_i |value|`),
+  `held_out_balance` and the losses (gap `|d| / (1 + |value|)`);
+- per estimand: estimate, standard error and interval endpoints (gap `|d| / (1 + |value|)`), and
+  withheld-interval flags and warnings (identical).
+
+Rule: each streamed-versus-dense gap is at most 4 times the larger of the dense-versus-permuted
+gap and `1e-12`. The tolerance is calibrated, not derived: the default dictionary repeats column
+0, so `G` is singular and a condition-number bound is infinite, and the stopping rules
+(`SOLVER_TOL = 1e-12`, `PASS_TOL`) dominate rounding. In the review's experiment the reference
+gap was 1e-15 to 9e-15 (`plan-review-3.md`), so the `1e-12` floor sets the rule in practice. A
+coefficient split on a duplicated column is compared through the representer only.
+
+A discrete decision that differs is a defect suspect unless a permuted dense run also flips it
+or the deciding gap is within the calibrated tolerance (a near tie); the run records it.
+Secondary readout: each replicate against the committed `replicates.parquet` (1e-10 standard
+errors), with keys over it attributed to main drift or this change as in F2. The first shard
+also checks the dense pipeline against pinned main bitwise. Shards, sizes and the runner brief
+follow a C1 design review.
 
 ## 6. C2: times and peaks (paired, review procedure)
 
-Baseline (main at the pin) and candidate at the same pin, the same machine, BLAS and
-`threads_per_fit` at one thread, RSS polled every 0.2 s by the X145 harness with its stage
-markers (guard, nuisances, representer, targeting, diagnostics). Every cell records
-`n_columns` per stage (each LTMLE node too). Noise pilot: 5 paired runs at 30,000 x 3, giving
-the paired ratio's spread; cells up to 100,000 rows run 5 paired repeats, alternating, and are
-judged on the median paired ratio candidate / baseline.
+Baseline (main at the pin) and candidate at the same pin, the same machine and BLAS, one thread
+(`threads_per_fit = 1`, and `OMP_NUM_THREADS`, `OPENBLAS_NUM_THREADS`, `MKL_NUM_THREADS` and
+HiGHS's thread count recorded), no other heavy job running during any cell. RSS polled every
+0.2 s by the X145 harness with its stage markers (guard, nuisances, representer, targeting,
+diagnostics) for stage attribution only; peaks are judged on the process high-water mark
+(`VmHWM`). "Data RSS" is RSS after import and data creation, read at the guard marker; "RSS above
+data" is `VmHWM` minus it (main's figure is measured in the baseline runs, not assumed). Times
+are taken between the fit markers, not over the subprocess. Every cell records `n_columns` per
+stage (each LTMLE node too). Noise pilot: 5 paired runs at 30,000 x 3; its spread is the larger
+of the IQR of the five paired ratios and 0.05. Cells up to 100,000 rows run 5 paired repeats,
+alternating, judged on the median paired ratio candidate / baseline.
 
 | cell | route | columns | baseline | bar |
 | --- | --- | --- | --- | --- |
 | 2,000 x 3, 8,000 x 3 | point arm | 65, 126 | yes | median ratio at most 1.10 (small-n control) |
 | 30,000 x 3 | point arm | 344 | yes | median ratio at most 1.0 plus the pilot's spread |
-| 100,000 x 3 | point arm | 730 | yes | median ratio at most 0.5; RSS above data at most 1.5 GB (main 3.4) |
-| 400,000 x 3 | point arm | 1,729 | out of memory | completes once, RSS under 8 GB and within the prediction; cap 3 h |
-| 1,000,000 x 3 | point arm | 3,376 | not run | completes once, RSS within the prediction; cap 8 h, run last and alone |
+| 100,000 x 3 | point arm | 730 | yes | median ratio at most 0.5; total `VmHWM` at most 1.5 GB (main 3.4) |
+| 400,000 x 3 | point arm | 1,729 | out of memory | completes once, `VmHWM` under 8 GB and within the prediction; cap 3 h |
+| 1,000,000 x 3 | point arm | 3,376 | not run | completes once, `VmHWM` within the prediction; cap 8 h, run last and alone |
 | 1,000,000 x 2 | point arm | 226 | not run | completes once; cap 2 h |
-| 100,000 x 2 | a `Shift` policy | about 730 | yes | median ratio at most 1.0; RSS within the prediction |
-| 30,000 x 3 | `tuning="appendix"`, cache kept and forced off | 344 | yes | median ratio at most 1.0 with the cache; time recorded without |
-| 30,000 x 3, two nodes | `RieszLTMLE` | per node | yes | median ratio at most 1.0; RSS within the prediction |
+| 100,000 x 2 | a `Shift` policy, both covariates continuous | 730 | yes | median ratio at most 1.0; within the prediction |
+| 30,000 x 3 | `tuning="appendix"`, cache kept and forced off | 344 | yes | cached: median ratio at most 1.0; uncached: median ratio at most 3 against the cached arm |
+| 30,000 x 3, two nodes | `RieszLTMLE`, three continuous baseline covariates, one binary time-varying covariate | per node, recorded before the run | yes | median ratio at most 1.0; within the prediction |
 
-"Within the prediction": measured RSS above the process baseline at most the guard's
-prediction. The guard is calibrated first (step 2b) on separate fixtures, not on these cells.
-Wall budget: about 16 h on one 4-core machine, run by a runner thread on a brief.
+The LTMLE fixture is fixed now: a node's history is `[W, L_1, ..., L_t]` with no treatment
+(`longitudinal.py:230-252`), so a continuous time-varying covariate would give node 2 `d_c = 5`
+and 16,808 columns, refused by R-D4. Each node's `n_columns` from `plan_regimen_dictionaries`
+is recorded in `evidence/` before any run.
+
+"Within the prediction": `VmHWM` minus data RSS at most the guard's prediction, and the
+prediction at most `FACTOR` times that measured peak. Before any C2 run, the guard's prediction
+for every C2 cell is recorded in `evidence/c2-predictions.json`. The guard is calibrated first
+(step 2b) on separate fixtures, not on these cells. Wall budget: about 16 h on one 4-core
+machine, run by a runner thread on a brief.
 
 ## 7. Order
 
 0. Profile 100,000 x 3 on main (time by function) to set expectations; record (done).
-1. Plan review rev 3 (Opus medium).
-2. Moments module, solver, fit, prediction, diagnostics; tests of section 4.
-2b. Guard calibration: RSS of each phase on fixtures across `n`, `p`, members and nodes; fit the
-   phase coefficients; record in `evidence/`.
-3. Guard terms and `max_memory_bytes`; docs.
-4. Implementation reviews; C2 (section 6); C1 design review, brief and runs; PR.
+1. Plan reviews (Opus medium): rev 3 cleared step 2; rev 4 for steps 2b to 4.
+2. Golden records from main and `tests/support/riesz_dense.py`; moments module, solver, fit,
+   prediction, diagnostics; tests of section 4.
+2b. Guard calibration on a declared grid, in X136's form (a generator, `records.json`, a pinned
+   test calibrating `MARGIN` and checking `FACTOR`, `_memory.py:117-123`). Grid: point arm
+   `d_c = 3` at `n` = 8,000, 30,000, 100,000 (`p` = 126, 344, 730); `d_c = 4` at `n_train` =
+   16,807 (`p` = 2,402) and a declared `UserBasis` of 1,729 and 3,376 columns at `n` = 20,000;
+   each under both tunings and with one and two members; `RieszLTMLE` with two and three nodes.
+   Record measurements and fitted coefficients in `evidence/`.
+3. Guard terms (R-D4 first), block cache rule and `max_memory_bytes`; docs.
+4. Implementation reviews; record C2 predictions; C2 (section 6); C1 design review, brief and
+   runs; PR.
 
 Library alternatives: none needed (blocked BLAS through numpy, `dsyrk` and packed storage as in
 X141 F2; no new dependency). Rollback: revert the PR; no artifact or study changes until C1
