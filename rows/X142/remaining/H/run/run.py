@@ -6,7 +6,9 @@ result only when the child exits 0 and the last line of ``out/<id>.jsonl`` parse
 ``ok``; then it adds the cell id, the threads setting, the code commit and library versions to the
 row (``out/<id>.json``).  Anything else is moved aside to ``out/failed/`` and the cell is free
 again.  ``run.py --reset`` (before restarting every driver after a machine restart) removes the
-claims of cells with no ``out/<id>.json``.
+claims of cells with no ``out/<id>.json``.  A cell is tried at most :data:`ATTEMPTS` times: each try
+writes ``out/<id>.attempt.N`` first, so a try that a crash or an out-of-memory kill ends still
+counts; the child's output and traceback are in ``out/<id>.log``.
 
 ``threads: 1`` pins BLAS and OpenMP to one thread (as every earlier record); ``threads:
 "default"`` drops the variables and lifts the learners' own limit (``ALLOWANCE_UNPIN``).
@@ -25,6 +27,8 @@ OUT = os.path.join(HERE, "out")
 PINNED = {k: "1" for k in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS",
                            "VECLIB_MAXIMUM_THREADS", "NUMEXPR_NUM_THREADS")}
 SKIP = {"id", "mode", "n", "jobs", "threads", "cost", "origin"}
+#: Tries per cell (X142 H review): each try leaves ``out/<id>.attempt.N``, kept across restarts.
+ATTEMPTS = 2
 os.makedirs(os.path.join(OUT, "failed"), exist_ok=True)
 
 if sys.argv[1] == "--reset":
@@ -55,10 +59,17 @@ for cell in cells:
     claim = os.path.join(OUT, cell["id"] + ".claim")
     if os.path.exists(final):
         continue
+    if len(glob.glob(os.path.join(OUT, cell["id"] + ".attempt.*"))) >= ATTEMPTS:
+        continue
     try:
         os.close(os.open(claim, os.O_CREAT | os.O_EXCL | os.O_WRONLY))
     except FileExistsError:
         continue
+    attempt = len(glob.glob(os.path.join(OUT, cell["id"] + ".attempt.*"))) + 1
+    if attempt > ATTEMPTS:
+        os.remove(claim)
+        continue
+    open(os.path.join(OUT, f"{cell['id']}.attempt.{attempt}"), "w").close()
     raw = os.path.join(OUT, cell["id"] + ".jsonl")
     if os.path.exists(raw):
         shutil.move(raw, os.path.join(OUT, "failed", f"{cell['id']}.{int(time.time())}.jsonl"))

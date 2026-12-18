@@ -25,3 +25,24 @@ review, then a runner brief.
 The guard's draw falls under the peak at width 100 (0.92; fitted cells read 1.35 to 1.96 times
 MARGIN x draw), which is the missing width x bins term Part H adds. Both cells are cheap
 enough that the width grid (36 cells at T 2, 6 at T 4) fits in about 3 CPU-hours.
+
+## Design review (Opus medium, 2026-12-18): NOT READY, all findings taken
+
+1. GLM cells were costed from the logistic pilot; GLM holds about 4.5 design copies. Now costed
+   from the GLM records on the high side; every n 20,000 GLM cell and the n 5,000 B 93 ones run
+   in `heavy` (alone, above 6 GiB) or `mid` (two drivers). At n 20,000 the GLM cells declare B 85
+   (counted about 132 bins, inside GLM_RANGE's 140) rather than 93 (144).
+2. The X106 refused cell r-n20000-039 (11 GiB, stopped by the density's own check) dropped: a
+   rerun cell needs an X106 record with status ok.
+3. Retries bounded: each try leaves `out/<id>.attempt.N`, two tries per cell, across restarts;
+   a second single-driver pass per phase; the brief commits `out/*.log` (tracebacks).
+4. Off-shape width cells added: width 100, B 40 at folds 1 and 10, R 1 and 4, T 8; and an
+   n 5,000 slice at width 100, B 20/40/93 (20 + 12 cells). The T rule is per family, on rises
+   per counted bin.
+5. Rerun and patches confirmed (max_memory_bytes reaches only the guard here).
+6. Six sealed `final` cells held out of every fit. Default-library wide cells reach n 2,000
+   only (as the width-43 precedent, from n 1,000 cells): the docs say so.
+7. Before the refit (thread's own work): `fit.py` and `packet10.py` must count `h_width` and
+   `h_tpair` as fitted; `packet10.py` copied here for `extbox.py`; add pB/TpB to the guard's
+   TERMS; the allowance refit runs after the draw refit; add the new files to
+   `ALLOWANCE_FILES` and `GLM_ALLOWANCE_FILES`.

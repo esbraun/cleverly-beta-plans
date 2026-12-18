@@ -9,15 +9,17 @@ A memory measurement, not a registered study (no manifest). Each cell fits an MT
 `SDR` on the binned or index-only density route in a fresh process and records the guard's
 `FitCounts` beside the traced peak (`tracemalloc`) or the resident rise (psutil). The runner is a
 copy of the X166-F8 runner (itself a copy of the X106 D allowance runner). The cells are in
-`cells-{heavy,rerun,width,tpair,allow}.json` (written by `cells.py`; do not regenerate them):
+`cells-{heavy,mid,rerun,width,tpair,allow,final}.json` (written by `cells.py`; do not regenerate them):
 
 | set | cells | what |
 | --- | --- | --- |
-| heavy | 10 | cells expected above 3 GiB traced (up to 11 GiB) |
+| heavy | 8 | GLM cells at n 20,000, expected 6 to 12 GiB: one driver alone |
+| mid | 21 | cells expected at 3 to 6 GiB: two drivers |
 | rerun | 745 | the X106 part D continuous cells, on current main |
-| width | 36 | widths 30, 60, 100 at bins 20, 40, 93, n 20,000 |
+| width | 66 | widths 30, 60, 100 at bins 20, 40, 93, n 20,000, and off-shape width-100 cells |
 | tpair | 12 | the T = 4 pairing cells |
-| allow | 52 | default-library (traced n 500, resident n 500 and 2,000) and GLM (n 5,000, 20,000) cells at widths 60 and 100 |
+| allow | 28 | default-library and GLM allowance cells at widths 60 and 100 |
+| final | 6 | sealed cells, run like the rest |
 
 ## Setup
 
@@ -32,20 +34,25 @@ copy of the X166-F8 runner (itself a copy of the X106 D allowance runner). The c
 
 ## Run
 
-From `rows/X142/remaining/H/run/`, with `export PYTHONPATH=/path/to/cleverly-tmle/src`:
+From `rows/X142/remaining/H/run/`, with `export PYTHONPATH=/path/to/cleverly-tmle/src`. Run the
+three phases in order, each in the background and polled as below:
 
-1. Heavy cells first, ONE driver alone (two of them would not fit in memory together):
-   `python run.py heavy > driver-heavy.log 2>&1` (in the background, polled as below). About
-   2 hours.
-2. When `cells-heavy.json`'s ids all have `out/<id>.json` (or have failed twice, see below),
-   start three drivers on the rest; each drains the shared longest-first queue:
-   `for i in 1 2 3; do nohup python run.py width tpair allow rerun > driver-$i.log 2>&1 & done`
-   Expected: about 20 to 25 CPU-hours, so 7 to 9 hours on three drivers. The default-library
-   `allow` cells are the slowest (tens of minutes each). Use three drivers, not
-   four.
+1. `heavy`, ONE driver alone: `python run.py heavy > driver-heavy.log 2>&1`. Two of these cells
+   would not fit in memory together. About 2 to 4 hours.
+2. `mid`, TWO drivers: `for i in 1 2; do nohup python run.py mid > driver-mid-$i.log 2>&1 & done`.
+   About 2 hours.
+3. The rest, THREE drivers:
+   `for i in 1 2 3; do nohup python run.py width tpair allow final rerun > driver-$i.log 2>&1 & done`.
+   About 20 CPU-hours, so 7 hours on three drivers.
 
-`run.py` pins BLAS and OpenMP threads to 1 for each cell, writes `out/<id>.json` for each
-finished cell, and moves a failed cell to `out/failed/` so the queue frees it for one more try.
+Start a phase only when every driver of the one before has exited. When a phase's drivers have
+all exited, start that phase's command once more with ONE driver (for example
+`python run.py heavy > driver-heavy-pass2.log 2>&1`): it retries any cell that failed once.
+
+`run.py` pins BLAS and OpenMP threads to 1 for each cell and writes `out/<id>.json` for each
+finished cell. Each try of a cell leaves `out/<id>.attempt.N`, and a cell is tried at most twice,
+even across restarts. A failed try's raw output moves to `out/failed/`; its traceback is in
+`out/<id>.log`.
 
 ## Keep the session alive and checkpoint
 
@@ -53,20 +60,21 @@ Cloud machines restart when a session sits idle, and a restart kills background 
 session active for the whole run: poll in the foreground with `sleep 240`, then check
 `ls out/*.json | wc -l` and `tail -2 driver-*.log`. Never end the turn mid-run.
 
-At least every 30 minutes, commit `out/*.json`, `out/failed/`, and `driver-*.log` (use
+At least every 30 minutes, commit `out/` (every file in it, logs and attempt markers too) and
+`driver-*.log` (use
 `git add -f`, the plans .gitignore drops some extensions) and push to `claude/x142-h-grid`.
 
 After a restart, run `python run.py --reset` once (it releases the claims of unfinished cells),
-then start the drivers again as in Run (heavy alone if any heavy cell is unfinished). Finished
-cells are skipped.
+then start the phase that was running again, with its own number of drivers. Finished cells, and
+cells already tried twice, are skipped.
 
 ## Done
 
-Every id in the five `cells-*.json` has an `out/<id>.json`, or has failed twice. Commit and
+Every id in the seven `cells-*.json` has an `out/<id>.json`, or has two attempt markers. Commit and
 push. Then tell the X142 thread:
 - the branch and commit;
 - the count of finished cells per set;
-- each cell that failed twice, with the tail of its `out/failed/` log. A guard refusal, a
+- each cell that failed twice, with the tail of its `out/<id>.log`. A guard refusal, a
   `DataError` (such as a singular GLM) or a `MemoryError` is a result to report, not a cell to
   retry a third time.
 
