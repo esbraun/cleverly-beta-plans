@@ -1,8 +1,9 @@
 # X141 part 2 plan: the direct Riesz representer at large n
 
-Rev 4, 2026-12-18 (rev 1 reviewed in `plan-review-1.md`: 2 blockers, 10 majors; rev 2 in
+Rev 4.1, 2026-12-18 (rev 1 reviewed in `plan-review-1.md`: 2 blockers, 10 majors; rev 2 in
 `plan-review-2.md`: 0 blockers, 7 majors; rev 3 in `plan-review-3.md`: 0 blockers, 3 majors,
-step 2 cleared to start; all taken up below). Code cited at cleverly-tmle main `f1be1d38`. Scope chokepoint 2 of `../scope.md` (the
+step 2 cleared to start; rev 4 in `plan-review-4.md`: IMPLEMENT, its minors folded in as
+rev 4.1; all taken up below). Code cited at cleverly-tmle main `f1be1d38`. Scope chokepoint 2 of `../scope.md` (the
 Riesz direct representer's tensor-cosine dictionary) and `../audit-evidence-X155.md`. A
 comparison plan under `external-review/scaling-assessment-2026-11-14/review-procedure.md`.
 Owner: X141. Eric 2026-12-17: exact speedups only; the default dictionary, the penalty grid, the
@@ -140,15 +141,21 @@ that reads batch statistics would change results across blocks).
     its cell's weight (`column_scales`, `moments` use the whole training set's `sum w`);
 - **Solver** (`riesz/min_distance.py`): `fit_direct` takes the moment record and a block source;
   `_path` and the lockstep appendix loop as in section 2. The library keeps only the streamed
-  forms. The dense forms move to one test module (`tests/support/riesz_dense.py`), imported by
+  forms. The dense forms move to one test module (`tests/unit/_riesz_dense.py`), imported by
   both the section 4 tests and the C1 hook. Before the solver changes, golden records from main
   `f1be1d38` (`DirectFit` fields and `alpha`, `alpha*` on the section 4 fixtures, both tunings)
-  are committed beside it, and a test checks the dense module against them bitwise.
-- **Block cache** (appendix tuning). Kept when its bytes are at most a quarter of the guard's
-  budget and at most 2 GiB (the hard cap the continuous-time guard uses for its reusable
-  blocks); with `max_memory_bytes=None` the budget is the available memory read once by the
-  guard. The decision is made once in the outer fit and stored on the method's fitted state, so a
-  refit (which runs no point guard) reuses it. The guard predicts the peak of the arm the rule
+  are committed beside it. The dense module is checked against them bit for bit once, when they
+  are written; the committed test checks discrete fields exactly and continuous ones to 1e-10
+  relative, since CI resolves other BLAS and library versions. The dense module also keeps
+  main's `direct_diagnostics` (cell baseline, `held_out_balance` and its `sd > 0` mask), and a
+  section 4 test compares the streamed diagnostics with it.
+- **Block cache** (appendix tuning). Kept when its bytes are at most a threshold of
+  `min(budget / 4, 2 GiB)` (2 GiB is the hard cap the continuous-time guard uses for its
+  reusable blocks); with `max_memory_bytes=None` the budget is the available memory read once
+  by the guard, and where the platform reports none the threshold is 2 GiB. The threshold, not
+  the yes-or-no decision, is stored on the estimator and applied per fit, so a refit with a
+  different `p` (a refutation that adds a column) decides afresh. The LTMLE route applies the
+  same rule with its own guard's budget. The guard predicts the peak of the arm the rule
   picks; the rule reads the guard's budget, not its prediction, so there is no circularity.
   Values never depend on it (section 2).
 - **Fit, prediction, diagnostics** (`riesz/direct.py`, `riesz/longitudinal.py`,
@@ -161,13 +168,14 @@ that reads batch statistics would change results across blocks).
   `engine.py:215`), and the LTMLE guard, which `RieszLTMLE` runs but which counts no Riesz array.
   Each gains a Riesz phase and follows its host's rule for when it runs: the point guard in the
   outer fit only; the LTMLE guard wherever LTMLE runs it today (its `refit` calls `fit` with the
-  check on; bootstrap replicates turn it off). The guard reads `p` from `default_columns` (or the
-  declared basis's width), the count R-D4 reads, before `plan_dictionaries` and any learner.
-  It runs the R-D4 check first, through the same `dictionary_size_refusal` on its `p`, so a fit
+  check on; bootstrap replicates turn it off). The guard reads each fold's `p` by calling `plan_dictionaries` (or
+  `plan_regimen_dictionaries`), which reads only the history and the fold plan, before any
+  learner. That call runs R-D4 first, so a fit
   over 4,096 columns gets the R-D4 capability refusal on both routes, never a memory refusal
   (today the point guard runs before `plan_dictionaries`, `tmle.py:4608`, `engine.py:322`, and
   the LTMLE guard inside `super()._preflight`, `longitudinal.py:982`, before R-D4 at `:996`).
-  The phase is calibrated, not assumed: step 2b fits its coefficients on RSS measurements of the
+  The phase is calibrated, not assumed, with its own `MARGIN` and `FACTOR` (the point guard's
+  global constants, `_memory.py:117-123`, stay as X136 set them): step 2b fits its coefficients on RSS measurements of the
   parts below on a declared grid, and the margin covers the fit's error. Shape (plan review 3,
   M3):
   - persistent per live problem: its unpacked `G` and its `Boundedness` basis, about `16 p^2`
@@ -210,7 +218,7 @@ fixtures have `n` at most 4,000.
   row `|d alpha| <= 2 p eps sum_k |b_k / s_k| |rho_k|`; per held-out loss and loading the sum of
   `w (2 |alpha| |d alpha| + 2 |d alpha*|)` plus `n eps sum w (alpha^2 + 2 |alpha*|)`; at block
   sizes 1, 7, 999 and the default.
-- `fit_direct` streamed against the dense baseline (`tests/support/riesz_dense.py`, checked
+- `fit_direct` streamed against the dense baseline (`tests/unit/_riesz_dense.py`, checked
   bitwise against main's golden records) on the theorem and appendix tunings, `"cv"` and fixed penalties, on fixtures away from
   ties: same penalty, flags, ranks and pass counts, representer within the C1 tolerance.
 - Mutation controls, each with a fixture where it changes the answer: drop a fold's `S_f` from a
@@ -238,13 +246,17 @@ pipelines with the same seeds and outer folds, each feeding its own representer 
 (plan review 3, M2; the studies run at `n <= 4,000`, so three times the cost is affordable):
 
 - **streamed**: the candidate;
-- **dense**: `tests/support/riesz_dense.py` on the same rows;
+- **dense**: `tests/unit/_riesz_dense.py` on the same rows;
 - **permuted dense**: the dense module on the rows in a fixed random permutation, with `units`,
   weights and both states permuted together (so `inner_assignment`, which deals folds over the
   sorted unit labels, gives the same folds); the hook asserts that the permuted run's inner
   assignment, mapped back, equals the original. Where a solve ends by the sweep rule or with a
-  final `moved` within 10 times `PASS_TOL`, a second permutation (the reversal) also runs and the
-  reference gap is the larger of the two.
+  final `moved` within 10 times `PASS_TOL`, a fourth end-to-end run on a second permutation (the
+  reversal) sets the reference gap as the larger of the two.
+
+The seam is the per-fold solve that returns `{member: DirectFit}`; the hook swaps it and
+permutes there, so nothing needs un-permuting. Below the seam every pipeline uses the streamed
+diagnostics, so their equivalence rests on the section 4 test against the dense module's.
 
 The streamed fit runs in two arms per shard, both judged by the same rule: the default block
 size, and a private override of 97 rows per block with the appendix block cache forced off (so
@@ -295,7 +307,7 @@ alternating, judged on the median paired ratio candidate / baseline.
 | --- | --- | --- | --- | --- |
 | 2,000 x 3, 8,000 x 3 | point arm | 65, 126 | yes | median ratio at most 1.10 (small-n control) |
 | 30,000 x 3 | point arm | 344 | yes | median ratio at most 1.0 plus the pilot's spread |
-| 100,000 x 3 | point arm | 730 | yes | median ratio at most 0.5; total `VmHWM` at most 1.5 GB (main 3.4) |
+| 100,000 x 3 | point arm | 730 | yes | median ratio at most 0.5; total `VmHWM` at most 1.5 GB (main 3.4 at 4 BLAS threads; remeasured at one) |
 | 400,000 x 3 | point arm | 1,729 | out of memory | completes once, `VmHWM` under 8 GB and within the prediction; cap 3 h |
 | 1,000,000 x 3 | point arm | 3,376 | not run | completes once, `VmHWM` within the prediction; cap 8 h, run last and alone |
 | 1,000,000 x 2 | point arm | 226 | not run | completes once; cap 2 h |
@@ -318,13 +330,15 @@ machine, run by a runner thread on a brief.
 
 0. Profile 100,000 x 3 on main (time by function) to set expectations; record (done).
 1. Plan reviews (Opus medium): rev 3 cleared step 2; rev 4 for steps 2b to 4.
-2. Golden records from main and `tests/support/riesz_dense.py`; moments module, solver, fit,
+2. Golden records from main and `tests/unit/_riesz_dense.py`; moments module, solver, fit,
    prediction, diagnostics; tests of section 4.
 2b. Guard calibration on a declared grid, in X136's form (a generator, `records.json`, a pinned
    test calibrating `MARGIN` and checking `FACTOR`, `_memory.py:117-123`). Grid: point arm
    `d_c = 3` at `n` = 8,000, 30,000, 100,000 (`p` = 126, 344, 730); `d_c = 4` at `n_train` =
    16,807 (`p` = 2,402) and a declared `UserBasis` of 1,729 and 3,376 columns at `n` = 20,000;
-   each under both tunings and with one and two members; `RieszLTMLE` with two and three nodes.
+   each under both tunings and with one and two members; a rank-deficient `UserBasis` cell
+   that reaches `linprog` (so HiGHS's transient is measured); `RieszLTMLE` with two and three
+   nodes. Wall budget about 6 h.
    Record measurements and fitted coefficients in `evidence/`.
 3. Guard terms (R-D4 first), block cache rule and `max_memory_bytes`; docs.
 4. Implementation reviews; record C2 predictions; C2 (section 6); C1 design review, brief and
