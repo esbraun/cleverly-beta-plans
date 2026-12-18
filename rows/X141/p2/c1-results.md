@@ -92,8 +92,10 @@ Values over, of estimate and std_error: the D-sieve and R-additive cells, most o
 `C-invalid_ate_n4000__plugin_only_control` 800 of 800; primary `dl_point_n4000` 794 of 800;
 `D-appendix` 126 of 2,400 (96 at n = 1,000, 30 at n = 2,000, none at 4,000); `C-fixed` (fixed
 penalty, no inner folds) none. The D-appendix values are not traced key by key; the rule above
-covers them, because dense reproduces them. Moving committed rows under a seeding-only label is
-a main issue outside this row, reported to the coordinator for its owner.
+covers them, because dense reproduces them. Under the project rule that seeding-only changes never
+trigger study reruns, the coordinator confirmed (12-18) that `riesz_direct`, `riesz_point` and
+`riesz_weak_overlap` stay as committed and are not regenerated; C1's baseline is main's dense
+solver after #1052, not the committed rows.
 
 ## Held-out confirmation of the amended rule (declared before it runs)
 
