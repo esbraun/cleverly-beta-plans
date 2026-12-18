@@ -1,4 +1,4 @@
-# X142 remaining scope: comparison plan (rev 3, 2026-12-18)
+# X142 remaining scope: comparison plan (rev 3.1, 2026-12-18)
 
 Owner: X142's thread. Baseline: cleverly-tmle main f1be1d38. Assessment: `assessment.md` (same
 folder). The plan follows the scaling review procedure
@@ -7,7 +7,8 @@ exact except G1, which changes the local tests' points (its own PR). Part I wait
 (2026-12-18, table-free logistic hazard learner) and is only outlined here. Each part is its own
 cleverly-tmle PR, merged in the order F, G2, G1, H (I last). The parts touch different files.
 Plan review 1 (Opus, NOT READY, 11 findings) is answered in rev 2, and review 2 (NOT READY, two
-majors and four minors in the plan text) in rev 3. Review 1's probes are in
+majors and four minors in the plan text) in rev 3. Review 3 (READY) left three nits, taken in
+rev 3.1. Review 1's probes are in
 `review-1-probes/`.
 
 Common to every part:
@@ -43,7 +44,7 @@ is three copies of the `3p + 2`-column features:
 - `_features` writes every part into one preallocated buffer. Its memory order is the layout
   `np.hstack` gives for the same parts built on the first `min(n, 2)` rows (a two-row probe),
   not a hand-coded rule. Review 2 found C-order for p = 2 with one covariate, for designs whose
-  `h` columns are all owned, and for a dose-only x; F-order otherwise. Each part uses the same
+  `h` columns are all owned, and for an x whose only columns are doses; F-order otherwise. Each part uses the same
   elementwise expression as today (`(a_j ** 2) * h`, never `a_j * (a_j * h)`).
 - The scaler step uses `StandardScaler(copy=False)`. `model_` therefore standardizes in place any
   array passed to `model_.transform` or `model_.predict_proba`. No library caller uses `model_`
@@ -197,8 +198,9 @@ not fit.
   `grid.py`, `fit.py`) on current main, adding width cells at 30, 60 and 100 with B in
   {20, 40, 93}, T = 2, n = 20k.
 - Add width 60, B = 40 at T = 4, paired with the same cell at T = 2. The term is `TpB` if the
-  T = 4 cell's width-driven rise is more than 1.5x the T = 2 cell's, else `pB`. This rule is
-  fixed before the refit.
+  T = 4 cell's width-driven rise is more than 1.5x the T = 2 cell's, else `pB`. The rise is the
+  peak at width 60 less the peak at width 17 at the same T and B, so a width-17, B = 40, T = 4
+  cell runs too. This rule is fixed before the refit.
 - Keep the records in a new subdirectory, read by `generate.constants()` the way `separable/` is,
   with these families added to `RETRACED`.
 - Rerun `extbox.py` in the plans repository over every family's records, and copy its output in
@@ -208,8 +210,8 @@ not fit.
   accuracy phrases. The new `RETRACED` families leave `accuracy_readings` from `part_d/fit.out`.
 - Add default-library and GLM allowance cells at widths 60 and 100. They run at n within the
   current ranges (default library 500 to 10,000; GLM 2,000 to 20,000), with B in {40, 93}. They
-  are measured by RSS rise as well as traced peak, and must also meet
-  `LEARNER_RESIDENT_FLOOR`. Refit them with
+  are measured by RSS rise as well as traced peak. The default-library cells must also meet
+  `LEARNER_RESIDENT_FLOOR`; the GLM cells meet `GLM_FACTOR` only. Refit them with
   `generate.allowance_fit` and `glm_allowance_fit`, and move `LEARNER_RANGE` and `GLM_RANGE`
   width to 100 only if the refit holds its factor.
 - Memory safety: the largest cell's node table is about 2.9 GB (20k x 93 bins x 193 columns).

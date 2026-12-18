@@ -101,10 +101,16 @@
 - Decided (Eric, card 2026-12-17 17:33Z): the R1 lines count the treatment learner's own copy of
   the density table as learner memory. With it, every 9z line passes at R0 and R1. Eric chose the table and node allowance (2026-12-16 card, answered 2026-12-17 17:34Z);
   both amendments are in the audit README section 4. 9z CLOSED (this plans PR).
-- Open PRs: none on cleverly-tmle; the 9z results plans PR.
+- Remaining scope (Eric, card 2026-12-18 03:00Z: continue X142): assessment and comparison plan
+  in `remaining/` (`assessment.md`, `plan.md` rev 3.1, READY after three Opus reviews). Parts, one
+  cleverly-tmle PR each, in order: F (`DoseSecondOrder` feature buffer, bit-identical), G2
+  (coverage test statistic from `z`, rtol 1e-10), G1 (default points from a Gram PC; moves the
+  registered local p-values of `learner_assessment_dose_supplement`, which replays and may
+  regenerate), H (longitudinal guard `pB`/`TpB` term, recalibration). Part I (table-free logistic
+  hazard learner) waits on Eric's card of 2026-12-18.
+- Open PRs: the remaining-scope plans PR.
 - Running jobs: none.
-- Next step: no fix-table entry left for X142; confirm at 1M x 500 and write the comparison plan
-  (audit plan section 7), per `scope.md`.
+- Next step: implement Part F on cleverly-tmle branch `claude/x142-f`.
 
 ## Log
 
@@ -143,3 +149,4 @@ One dated entry per step, newest last.
   re-review READY; identity rerun passed with rulings 4.2 and 4.3 (plan rev 4.3).
 - 2026-12-17: Part E merged (#1198). Ladder and R1 rerun on 7bd1f3b7; every overhead and
   exponent line passes; the R1 peak is over 3 GB by CatBoost's own table copy (probe); card to Eric.
+- 2026-12-18: remaining scope assessed on main f1be1d38; comparison plan rev 1 to rev 3.1 over three Opus reviews (NOT READY, NOT READY, READY); card to Eric on a table-free hazard learner.
