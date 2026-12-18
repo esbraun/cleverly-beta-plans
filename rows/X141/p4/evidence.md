@@ -27,17 +27,22 @@ observed covariate's einsum temporary.
   time, keyed by each row's bytes after `+ 0.0` (so `-0.0` equals `0.0`, as `np.unique`
   compares), and stops at the first pattern past the term count.
 - The influence curves are built a block of rows at a time against one LU factorization of the
-  Jacobian; an exactly singular Jacobian still raises `LinAlgError("Singular matrix")`.
+  Jacobian; an exactly singular Jacobian still raises `LinAlgError("Singular matrix")`, with
+  scipy's `LinAlgWarning` silenced.
 - The projection's closed form keeps one weighted copy (Gram, moment, residual), then reuses it
   for the absolute values.
 - `score_scale` and `absolute_score_weights` fill their output a block at a time; the observed
   covariate is scaled in place.
 
-Every elementwise value is computed with the same operations in the same order. A/B against
+Every elementwise value is computed with the same operations in the same order. The blocked LU
+solve of the influence curves agrees with `np.linalg.solve` to rounding, not bitwise, on wide
+bases: implementation review 1 found 412 of 1,477 numbers different at 20 modifiers (211 terms,
+n = 3,000), largest relative difference 9.2e-15; at 11 and 56 terms they were equal. A/B against
 main `f1be1d38` on 14 fits (difference and log-ratio scales, missing outcomes, weights,
 continuous outcome, strata, DR-TMLE projection, per-arm C-TMLE, cosine basis, cross-fitting,
 three sample sizes up to 9,000 with several influence blocks), each with its effect curve where
-defined: every number of `to_frame()` and the curve bitwise equal. Study moved: none.
+defined: every number of `to_frame()` and the curve bitwise equal. Rounding-level differences
+move no study row: study moved: none.
 
 ## After
 
@@ -60,3 +65,9 @@ and the curves).
   with `K` arms) goes with the guard-coverage work of part 3 (X165's missing blip guard).
 - The report stage at 100k x 100 with 30 modifiers took about 250 s here (curve, band and
   heterogeneity test); time is not part of X159-F5's bar.
+
+## Reviews
+
+- Implementation review 1 (`impl-review-1.md`): 0 blockers, 1 major (the bitwise claim for the
+  influence curves, corrected above), 2 minors (singular-Jacobian warning; scan tests that cross
+  the block boundary), nits. All fixed on the code branch.
