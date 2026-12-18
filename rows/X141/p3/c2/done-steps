@@ -16,3 +16,14 @@ pair-k4-n100000-4
 pair-k4-n100000-5
 pair-k8-n100000-1
 pair-k8-n100000-2
+pair-k8-n100000-3
+pair-k8-n100000-4
+pair-k8-n100000-5
+trace-k4-n30000-main
+trace-k4-n30000-cand
+trace-k8-n30000-main
+trace-k8-n30000-cand
+trace-k4-n100000-main
+trace-k4-n100000-cand
+trace-k8-n100000-main
+trace-k8-n100000-cand
