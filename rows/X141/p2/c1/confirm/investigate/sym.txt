@@ -1,0 +1,19 @@
+solves 72 72 streamed not converged [16, 17] dense not []
+16 start same? 6.509253580588847e-09 r equal True
+   streamed exact 10000 False
+   streamed symG 1 True
+   streamed upper-sym 1 True
+   streamed symG, dense m 1 True
+   dense G, streamed m 1 True
+   dense exact 1 True
+   streamed symG, dense start 1 True
+  N 1000 dense+symnoise 12 dense+symnoise+streamed antisym part 16 symmetrized streamed+symnoise 16
+17 start same? 74.20593298526774 r equal True
+   streamed exact 10000 False
+   streamed symG 1 True
+   streamed upper-sym 1 True
+   streamed symG, dense m 1 True
+   dense G, streamed m 1 True
+   dense exact 1 True
+   streamed symG, dense start 1 True
+  N 1000 dense+symnoise 29 dense+symnoise+streamed antisym part 39 symmetrized streamed+symnoise 38

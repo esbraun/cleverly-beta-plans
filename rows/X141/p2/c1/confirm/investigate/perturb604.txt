@@ -1,0 +1,8 @@
+16 dense sweeps/converged 1 True max|dG|/max|G| 9.9920072216264e-16 asymmetry streamed 2.220446049250313e-16 dense 0.0
+  smallest eigenvalues dense [-2.81479219e-16  6.29325370e-05  1.25358165e-02] streamed [4.21259972e-16 6.29325370e-05 1.25358165e-02]
+  dense + symmetric noise of that size: 2 of 200 at the sweep limit
+  streamed + symmetric noise of that size: 1 of 200 at the sweep limit
+17 dense sweeps/converged 1 True max|dG|/max|G| 9.9920072216264e-16 asymmetry streamed 2.220446049250313e-16 dense 0.0
+  smallest eigenvalues dense [-2.81479219e-16  6.29325370e-05  1.25358165e-02] streamed [4.21259972e-16 6.29325370e-05 1.25358165e-02]
+  dense + symmetric noise of that size: 5 of 200 at the sweep limit
+  streamed + symmetric noise of that size: 7 of 200 at the sweep limit
