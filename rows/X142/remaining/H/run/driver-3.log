@@ -32,3 +32,17 @@ x-sdr_mtp-binned-w100-B40-T8 ok 727 s
 r-n2000-127-mtp ok 218 s
 r-n2000-119-mtp ok 213 s
 r-n2000-110-mtp ok 98 s
+r-n2000-095-mtp ok 94 s
+r-n2000-111-mtp ok 91 s
+r-n5000-182-sdr_mtp ok 51 s
+r-n20000-022-mtp ok 116 s
+r-n20000-020-mtp ok 121 s
+r-n20000-021-mtp ok 29 s
+r-n20000-033-sdr_mtp ok 31 s
+r-n5000-173-sdr_mtp ok 54 s
+r-n5000-072-sdr_mtp ok 134 s
+r-n20000-019-mtp ok 31 s
+r-n20000-029-sdr_mtp ok 30 s
+r-n5000-073-sdr_mtp ok 123 s
+r-n5000-058-sdr_mtp ok 132 s
+r-n20000-153-sdr_mtp ok 192 s
