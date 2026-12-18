@@ -119,7 +119,10 @@ one worker restart that the run survived; the control caught every arm first.
 The confirmation fails its declared pass rule on one key: weak_overlap `severe_n2000`
 replicate 604. Streamed reports `selection_converged=False` in seam call 9, where dense and all
 17 references report `True`; the chosen `c1` (1.25) is the same in every pipeline, and the rows
-agree to 1.1e-15 (estimate 0.216752 for the direct arm). As declared, it was investigated as a
+agree to 1.1e-15 (estimate 0.216752 for the direct arm). Two outputs do differ: streamed's
+held-out loss gap is 0.0599 (inside the 16 reorderings' 0.150, so only the discrete flag
+fails), and streamed raises the penalty search's "reached 10,000 sweeps" `ConvergenceWarning`
+(`direct.py`), which dense does not. As declared, it was investigated as a
 defect suspect (`c1/confirm/investigate/`):
 
 - In call 9 two inner-fold solves (the third inner fold, the two smallest penalties) stop at
@@ -129,23 +132,35 @@ defect suspect (`c1/confirm/investigate/`):
   moment); penalties are equal. Streamed's Gram is symmetric to 2.2e-16, dense's exactly.
 - Refitting the first of the two solves on dense's inputs plus symmetric noise of that 1e-15
   size leaves it at the sweep limit in 2 of 200 draws (1 of 200 on streamed's inputs); the
-  second, warm-started from the first, in 5 and 7 of 200. Main's own solver therefore stops at
-  the limit on rounding-sized changes of this input at about the rate streamed hit it.
+  second, warm-started from the first, in 5 and 7 of 200 (`perturb604.py`, which perturbs the
+  Gram only).
+- What tips this key is the asymmetry (`sym.py` and `sym.txt`, from the review). Every streamed
+  Gram is symmetric only to 5.6e-17 to 2.2e-16, because `_moments.py` `training()` divides by
+  the column scales in two steps, which round G_ij and G_ji differently. Making streamed's Gram
+  symmetric, with nothing else changed, lets both solves finish in one sweep; dense's Gram with
+  streamed's moment also finishes. The asymmetry does not raise the rate, though. Over 1,000
+  draws of symmetric noise the solves stop at the limit in 12 and 29 draws on dense's inputs,
+  16 and 39 with streamed's antisymmetric part added, and 16 and 38 on the symmetrized streamed
+  Gram (Fisher p about 0.4 and 0.2). It acts as one more rounding-sized perturbation of a solve
+  whose convergence is a matter of chance on this Gram, and main's own solver stops at the
+  limit under such changes at about the rate streamed hit it.
 - The same mechanism (a singular inner-fold Gram whose active-set step is accepted or not at
   rounding) is behind call 4 of this key, where streamed, `small` and dense all stop at the
   limit on one solve and streamed on a second.
 
 Finding: no defect. The flag `selection_converged` of an inner-fold search on a singular Gram is
-not reproducible under rounding in either solver, and it does not move `rho`, the chosen
-penalty or the estimate (min_distance.DirectFit docstring; rep 604's rows above).
+not reproducible under rounding in either solver. The flag itself does not move `rho`
+(DirectFit docstring: only the outer solve gives it). The unconverged inner solve's held-out
+loss does enter the penalty search's totals, so the same event can move the chosen penalty and
+the estimate, as on first-round rep 88; on rep 604 it moved neither. Held-out rep 761 is a
+second flip of the same kind (call 5) that the amended rule settled.
 
 ## Verdict
 
 C1 does not pass as declared: the declared rule fails on six keys of the first runs, and the
-amended rule fails on one of the 600 held-out keys. Six of these seven keys were traced to the
-rounding of inner-fold solves that stop at, or just clear, their sweep limit on singular or
-ill-conditioned Grams, which main's dense solver shows at the same rate under reordering or
-rounding-sized noise; the seventh (regimen rep 176) is a held-out loss gap of 4.36 times the
+amended rule fails on one of the 600 held-out keys. Six of these seven keys were traced to
+inner-fold solves that stop at, or just clear, their sweep limit (a singular Gram shown on rep
+604), whose outcome main's dense solver also changes under reordering or rounding-sized noise; the seventh (regimen rep 176) is a held-out loss gap of 4.36 times the
 1e-12 floor with nothing discrete, as are the held-out regimen keys 404 and 417 that the
 amended rule settled. In six of them the final estimates agree to 1e-14; in the seventh (rep
 88) they differ because the declared dense run is main's minority outcome. Every other key
