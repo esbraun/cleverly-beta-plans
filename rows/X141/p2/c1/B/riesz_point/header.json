@@ -1,0 +1,1 @@
+{"commit": "69ac9df02b5c1aaef8186c211d93f42ab99b7334", "python": "3.13.14", "numpy": "2.5.4", "scipy": "1.18.1", "threads": {"OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "MKL_NUM_THREADS": "1"}, "study": "riesz_point", "shard": [1, 1], "replicates": 400}

@@ -1,0 +1,70 @@
+{
+ "caught": true,
+ "mutations": {
+  "riesz_weak_overlap:perturb": {
+   "match": false,
+   "direct": true,
+   "worst_ratio": 231.48347186162005,
+   "arms": {
+    "streamed": true,
+    "small": true
+   }
+  },
+  "riesz_weak_overlap:reverse": {
+   "match": false,
+   "direct": true,
+   "worst_ratio": 1252358074627.9077,
+   "arms": {
+    "streamed": true,
+    "small": true
+   }
+  },
+  "riesz_weak_overlap:raise": {
+   "match": false,
+   "direct": true,
+   "worst_ratio": 0.0,
+   "arms": {
+    "streamed": true,
+    "small": true
+   }
+  },
+  "riesz_direct:perturb": {
+   "match": false,
+   "direct": true,
+   "worst_ratio": 331.8990103683063,
+   "arms": {
+    "streamed": true,
+    "small": true,
+    "nocache": true
+   }
+  },
+  "riesz_direct:reverse": {
+   "match": false,
+   "direct": true,
+   "worst_ratio": 4864368978799.211,
+   "arms": {
+    "streamed": true,
+    "small": true,
+    "nocache": true
+   }
+  },
+  "riesz_direct:raise": {
+   "match": false,
+   "direct": true,
+   "worst_ratio": 0.0,
+   "arms": {
+    "streamed": true,
+    "small": true
+   }
+  }
+ },
+ "commit": "69ac9df02b5c1aaef8186c211d93f42ab99b7334",
+ "python": "3.13.14",
+ "numpy": "2.5.4",
+ "scipy": "1.18.1",
+ "threads": {
+  "OMP_NUM_THREADS": "1",
+  "OPENBLAS_NUM_THREADS": "1",
+  "MKL_NUM_THREADS": "1"
+ }
+}
