@@ -20,9 +20,14 @@
   `Runtime.n_jobs`; nuisance fits, outer selections, and (pooled form) inner fold paths run
   in processes, sized by the memory budget; the docs state measured times. Code on
   cleverly-tmle `claude/x141-f2c` (from stage B).
-- Running jobs: eight C1 runners (selective 1-6/6, trial 1-2/2), checkpoint branches
-  `claude/x141-f2bc1-<study>-s<i>`, once the coordinator starts them.
-- Next step: read the runners' results (brief's last section), then open the stage B PR.
+- C1 for stage B passed (`f2/c1b/attribution.md`): all 52,400 replicates complete and
+  matching, every row equal to stage A's; study moved: none. Stage C (`Runtime.n_jobs`) is
+  done on cleverly-tmle `claude/x141-f2c` at a2a8ddeb after two Opus medium reviews; its bitwise
+  shard matches stage B and its C2 times are in `f2/c2-stage-c.md` (10k cv 518 s to 237 s at
+  n_jobs=4; 100k cv 954 s to 460 s).
+- Running jobs: none.
+- Next step: open the stage B PR (`claude/project-thread-dy0om6`), merge on green, then the
+  stage C PR from `claude/x141-f2c`; then X141 parts 2-4.
 
 ## Log
 
@@ -89,3 +94,4 @@ One dated entry per step, newest last.
 - 2026-12-17: stage B code reviewed four times; C2 100k x 20 1,143 s; C1 pre-flight passed; stage B C1 brief written.
 - 2026-12-17: Eric chose to speed up all stages and document times; stage C plan rev 4 passed three plan reviews.
 - 2026-12-17: stage C implemented on cleverly-tmle `claude/x141-f2c` (two implementation reviews remediated); C2 `f2/c2-stage-c.md`: 10k x 20 cv 518 s serial, 237 s at n_jobs=4; 100k x 20 954 s / 460 s. Bitwise shard against stage B's pre-flight running.
+- 2026-12-18: stage B C1 read: 8 shards complete and matching; rows equal stage A's; study moved: none (`f2/c1b/attribution.md`).
