@@ -58,9 +58,17 @@ Proposal: replay a stratified sample of finished draw keys at main and compare t
     `tests/canonical/provenance-revisions.md`.
 - **If any row differs:** the full property rerun runs at main.
 
-The replay is only cheap evidence. It cannot prove that unsampled keys are unaffected. An Opus
-study design review decides before it runs whether that evidence is enough for a registered
-record. Until then, Q3 is a full rerun.
+**Revised after the design review (2026-12-17, `step0/review.md`).**
+
+- **Scope.** Every finished key's full 100-draw audit block is replayed at `RUN` 08a5e5ac
+  (`step0/replay.py`, brief `step0/brief.md`).
+- **What must match.** Bytewise on every audit column, plus the replacement records and lost
+  counts. No tolerance.
+- **If every key is equal:** P5 and P8 finish at 9029c60e, split over 4 runners (about 154
+  core-h, about 13 h). The primary runs at `RUN`. The records PR declares the property commit as
+  `step0/review.md` requires.
+- **If any key differs:** the full property rerun runs at `RUN` (919 core-h, 16 runners × 6
+  shards).
 
 ## How (each group)
 

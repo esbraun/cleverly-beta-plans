@@ -2,6 +2,24 @@
 
 ## Current state
 
+### 2026-12-18 03:30Z (handoff note)
+
+- **Q3 step 0 passed** (736 of 736 keys equal at 08a5e5ac; `fixes/regen/step0/result.md`).
+- **Q3 registration** is on cleverly-tmle `claude/x151-post-few_cluster_point_estimands`
+  (combine e6c2d14a, primary 09588d60, registration a7773d91). Opus implementation review
+  running; then the records PR, CI and merge.
+- **Q3 finding.** Positive reds fall (2,749 to 1,149), but the F5 leverage widening pushes
+  positive SE-ratio ends past the clause-2 ceiling of 1.20. The record's floor rule therefore
+  raises 62 keys (up to 30-40 clusters) on IID-control reds alone, with no positive red at or
+  above a package entry. The primary ATT over-covers (0.981, SE ratio 1.78). Under Eric's 12-13
+  15:53Z over-width ownership, the package floors are kept; the package-table test is a strict
+  xfail owned by X151-F5, pinned by `test_every_raise_over_the_package_tables_is_over_width`.
+  The 0.2.12 F5 study must re-declare these floors.
+- **Q1:** the IW record needs about 60 h on 4 cores (109,500 property keys), not 1 core-h. The
+  runner was told to stop IW (keep checkpoints) and run the other Q1 rows. IW needs a sharded
+  plan (`--shard i/4`, then `--merge`) and a budget go. **Q2** runner is running.
+- **Next:** Q3 PR, Q1/Q2 records PRs as their runners report, IW plan, F18 fix plan.
+
 ### 2026-12-17 20:30Z (handoff note)
 
 - **Merged:** cleverly-tmle #1200 (D13/T13 supported with limits; Eric's card 17:34Z) and #1202
