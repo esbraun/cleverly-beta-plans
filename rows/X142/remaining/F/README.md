@@ -33,3 +33,13 @@ Deviation from the plan: the public-route cell was to be the 9y point MTP fit `M
 uses L0 treatment learners, which never reach `DoseSecondOrder`. The package default library
 (random forests, boosting) did not finish a 5k fit in 15 minutes here. The route replay above
 runs the candidates through the ratio route instead, at 20k x 50 and 50k x 100.
+
+Public-route witness (`public.py`, from implementation review 1): a point MTP
+`TMLE(ratio="classifier", policies=[Shift(0.3)])` at 5k x 20, with the treatment Super Learner's
+base cut to a logistic regression, so 12 `DoseSecondOrder` fits run. Base and head (72f45a55)
+print the same psi 0.5647872723108676, variance 5.222038318090423e-05, and the same coefficient
+sums for every candidate fit. The route replay above calls `classifier_ratio` directly.
+
+Implementation review 1 (Opus medium): READY WITH MINORS. Taken: a check that every feature
+column is written, more layout cases (three doses, a strided view, n = 0, a mixed-dtype frame),
+this witness, and the two docs waivers.
