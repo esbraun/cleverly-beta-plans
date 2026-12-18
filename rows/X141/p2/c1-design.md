@@ -58,3 +58,23 @@ All keys: about 265 core-hours, eight 4-core runners for about 8 hours each. Pro
 primary replicate, and property draws with replicate below 400 in every group (every cell,
 every n, every arm, about 1/12 of `riesz_direct`'s and 1/8 of the others'), about 30
 core-hours: two runners of about 4 hours. The review decides.
+
+## Design review 1 (Opus medium, 2026-12-18) and answers
+
+Not ready: one blocker, seven majors, all answered on cleverly-tmle `claude/x141-p2` dc1ebb310b.
+
+| finding | answer |
+| --- | --- |
+| B1: a candidate that raised in its first seam call was recorded as a non-direct match | Seam entries are counted before the call; a streamed error makes the key direct; `summarize` lists non-direct keys with errors. |
+| M1: no mutation control | `control` (a 1e-9 change to member 0's observed columns on the first 50 rows, the members reversed, an error in the first call) on two keys, one with the appendix tuning; every shard runs it first and refuses if any mutation matches. Smoke: all six caught. |
+| M2: the cache never held several blocks per fold | `small` keeps the cache; a `nocache` arm (97 rows, cache forbidden) runs on keys that use the appendix tuning. |
+| M3: no near-tie clause | A `c1` flip is settled when dense's losses at the two values lie within the loss rule; that member's `alpha`, `level` and the key's rows are then left out. |
+| M4: losses floor | `max(1e-12, 4 n eps S / (1 + |L|))`, `S = sum w (alpha^2 + 2 |alpha*|)` at the dense fit. |
+| M5: subsample not implemented | `--replicates R`; `summarize` counts keys per study and group with tunings and branches reached. |
+| M6: the fold assertion was swallowed | `FoldMismatch` is re-raised and becomes a crash record. |
+| M7: no end-to-end link to main | `summarize` reads the streamed rows against the committed parquets (estimate, standard error, 1e-10). |
+
+Departures: 1 accepted with `scales` and `level` added; 2 accepted; 3 accepted with M7; 4 done
+in `summarize`; 5 accepted with `rejected` added to the derived fields. Minors answered (member
+counts, the override's reach stated, crash records refitted, the header checks the setup,
+non-finite numbers written as strings). Size: the subsample, two runners (`brief-c1.md`).
