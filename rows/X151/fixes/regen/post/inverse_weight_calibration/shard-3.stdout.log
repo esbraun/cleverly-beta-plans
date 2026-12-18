@@ -1,1 +1,3 @@
 shard 3/4: 27375 keys into /tmp/claude-0/x151-iw-stage-s3/rows/X151/fixes/regen/post/inverse_weight_calibration/shard-3
+shard 3/4: 27375 keys into /tmp/claude-0/x151-iw-stage-s3/rows/X151/fixes/regen/post/inverse_weight_calibration/shard-3
+cleverly-inverse-weight-calibration/properties: reusing 16125 checkpointed replicates
