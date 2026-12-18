@@ -25,7 +25,18 @@
   done on cleverly-tmle `claude/x141-f2c` at a2a8ddeb after two Opus medium reviews; its bitwise
   shard matches stage B and its C2 times are in `f2/c2-stage-c.md` (10k cv 518 s to 237 s at
   n_jobs=4; 100k cv 954 s to 460 s).
-- 2026-12-18 (latest): part 2 on cleverly-tmle `claude/x141-p2` at 44ba04f62c. Reviews 4 and 5
+- 2026-12-18 20:40Z (latest): part 2 code on cleverly-tmle `claude/x141-p2` at 2cbfdf0345 (docs
+  for the program check added; PR body draft passes docs_impact). Eric chose "Check it when it
+  runs" (16:07Z). C2 PASSED (`p2/c2-results.md`; 100k x 3 7.3x faster, 3.5 GB to 0.69 GB; 1M x 3
+  completes in 1 h at 1.9 GB; no cell over its prediction). C1 (`p2/c1-results.md`, plans
+  #1713): runner A all 5,600 keys match; runner B 6 keys off the declared rule, settled by 16
+  reference reorderings (Opus review: no defect; amendment needs a held-out check). The
+  held-out confirmation runner is requested (`p2/brief-c1-confirm.md`, results to
+  `claude/x141-p2-c1-confirm`). Next: read it, write the C1 verdict, open the part 2 PR (note
+  shared-test edits; Docs-waiver lines are in the draft). Committed Riesz artifacts moved by
+  the seeding-only #1052 stay as committed (coordinator, 12-18). Part 3 still waits on its C1
+  runner.
+- 2026-12-18: part 2 on cleverly-tmle `claude/x141-p2` at 44ba04f62c. Reviews 4 and 5
   answered (`p2/impl-review-4.md`, `p2/impl-review-5.md`): 42 calibration records, the program
   measured alone (`program.jsonl`), checked when it runs (`riesz_memory.check_program`) rather
   than counted upfront; MARGIN 1.35, FACTOR 2.75. Eric's card on that choice is open; work went
