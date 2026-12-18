@@ -1,6 +1,6 @@
 # X141 part 2: C1 runner brief (cloud): streamed against dense Riesz representers, end to end
 
-Status: READY once the C1 design confirmation passes (`p2/c1-design.md`). Plan `p2/plan.md`
+Status: READY (2026-12-18). C1 design review 1 and its confirmation passed (`p2/c1-design.md`). Plan `p2/plan.md`
 section 5. The commands only compare: no study artifact, no verdict. The row thread interprets.
 
 ## Placement
@@ -14,7 +14,7 @@ cell, arm and n).
 | `A` | `riesz_direct` | about 5 hours |
 | `B` | `riesz_point`, `riesz_regimen`, `riesz_weak_overlap` | about 3 hours |
 
-- Code: cleverly-tmle **frozen run branch `claude/x141-p2-c1-run`** at `RUNCOMMIT`. The row
+- Code: cleverly-tmle **frozen run branch `claude/x141-p2-c1-run`** at `69ac9df02b`. The row
   thread never moves it. After step 1 never fetch, pull or reset the code clone.
 - Results and checkpoints: cleverly-beta-plans branch `claude/x141-p2-c1-<runner>`
   (`claude/x141-p2-c1-A` or `claude/x141-p2-c1-B`), folder `rows/X141/p2/c1/<runner>/`.
@@ -49,7 +49,7 @@ if [ "$RUNNER" = A ]; then echo "export STUDIES='riesz_direct'" >> /tmp/x141c1/e
 else echo "export STUDIES='riesz_point riesz_regimen riesz_weak_overlap'" >> /tmp/x141c1/env.sh; fi
 source /tmp/x141c1/env.sh && cd /home/user/cleverly-tmle
 git fetch origin claude/x141-p2-c1-run
-git checkout --detach RUNCOMMIT
+git checkout --detach 69ac9df02b
 git status --porcelain --untracked-files=no      # must print nothing
 UV_PROJECT_ENVIRONMENT=$D/venv uv sync --locked --extra dev
 $PY -c "import cleverly; print(cleverly.__file__)"   # must be /home/user/cleverly-tmle/src/cleverly/__init__.py

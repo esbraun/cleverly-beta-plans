@@ -78,3 +78,8 @@ Departures: 1 accepted with `scales` and `level` added; 2 accepted; 3 accepted w
 in `summarize`; 5 accepted with `rejected` added to the derived fields. Minors answered (member
 counts, the override's reach stated, crash records refitted, the header checks the setup,
 non-finite numbers written as strings). Size: the subsample, two runners (`brief-c1.md`).
+
+Confirmation (2026-12-18): no blocker or major. Its minors answered at 69ac9df02b: the control
+requires every candidate arm to fail on each mutation (all caught), a refit's record outranks a
+crash record in `summarize`, and the empty `not_direct_with_error` count is dropped. Run branch
+`claude/x141-p2-c1-run` at 69ac9df02b.
