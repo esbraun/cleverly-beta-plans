@@ -2,6 +2,25 @@
 
 ## Current state
 
+### 2026-12-18 07:30Z (handoff note)
+
+- **Q3 merged:** cleverly-tmle #1208 (main 7080b8f6). Package floors kept as registered
+  (`point-floors-registered.csv`); the record's raised table is `point-floors.csv`, owned by X151-F5.
+- **Q1 clustered in-sample:** PR #1215 open (branch `claude/x151-post-clustered_in_sample_tmle`),
+  Opus implementation review done and fixed; merge on green.
+- **Q1 C-TMLE (three studies):** branch `claude/x151-post-ctmle_oat_per_arm_parametric_crossfit`
+  (cc438021, built on the #1215 branch), reviewed and fixed. The gated parametric study has one
+  over-wide red (`kappa_cubic__ate__corrected`, SE ratio 1.068, CI to 1.082). It needs an
+  `ACCEPTED_BY_EXCEPTION` entry (owner X151-F5) once Eric answers card
+  cmsg_013CscbJrJhves7imeu355zqEgDZxwne3v3kPnJ3J85pNf; then open its PR after #1215 merges.
+- **IW / LAP:** waiting on Eric's card cmsg_013CscbJrJhves7imeu355zqR2ntUJsJH88FWoXTJWRrkM
+  (run IW ~240 core-h in 4 shards, LAP ~200 core-h). Checkpoints on plans branches
+  `claude/x151-post-inverse_weight_calibration` and `claude/x151-post-learner_assessment_point`.
+- **F18:** plan rev 4 merged (plans #1694, `fixes/F18/plan.md`, three review rounds). Ten decision
+  cards (D1, D3-D11) are with Eric; D2 (default on) is re-asked after P04. Next: P04 runner brief
+  once the cards are answered.
+- **Q2** runner still running; Q4/Q5 need the laptop.
+
 ### 2026-12-18 03:30Z (handoff note)
 
 - **Q3 step 0 passed** (736 of 736 keys equal at 08a5e5ac; `fixes/regen/step0/result.md`).
