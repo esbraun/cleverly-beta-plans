@@ -107,12 +107,47 @@ and factor against their union. Pass: all 600 keys recorded, no crash, and every
 under the declared rule or the amended one. Fail: any key off both. A failure is reported as
 is and investigated as a defect suspect; the rule is not widened again.
 
+## Held-out confirmation: result
+
+Records: `c1/confirm/out/` (from plans branch `claude/x141-p2-c1-confirm` at b9168506), 4 cores,
+one worker restart that the run survived; the control caught every arm first.
+
+| keys | crashed | declared rule | solves at the sweep limit | amended rule run | amended match | failed |
+| --- | --- | --- | --- | --- | --- | --- |
+| 600 | 0 | 594 | 28 keys | 6 | 5 | 1 |
+
+The confirmation fails its declared pass rule on one key: weak_overlap `severe_n2000`
+replicate 604. Streamed reports `selection_converged=False` in seam call 9, where dense and all
+17 references report `True`; the chosen `c1` (1.25) is the same in every pipeline, and the rows
+agree to 1.1e-15 (estimate 0.216752 for the direct arm). As declared, it was investigated as a
+defect suspect (`c1/confirm/investigate/`):
+
+- In call 9 two inner-fold solves (the third inner fold, the two smallest penalties) stop at
+  10,000 sweeps in streamed; dense finishes them in one sweep through the active-set step.
+- Their Gram (33 columns) is singular: smallest eigenvalue -2.8e-16 in dense and +4.2e-16 in
+  streamed, next 6.3e-5. The inputs differ by 1.0e-15 relative (the Gram) and 7.0e-15 (the
+  moment); penalties are equal. Streamed's Gram is symmetric to 2.2e-16, dense's exactly.
+- Refitting the first of the two solves on dense's inputs plus symmetric noise of that 1e-15
+  size leaves it at the sweep limit in 2 of 200 draws (1 of 200 on streamed's inputs); the
+  second, warm-started from the first, in 5 and 7 of 200. Main's own solver therefore stops at
+  the limit on rounding-sized changes of this input at about the rate streamed hit it.
+- The same mechanism (a singular inner-fold Gram whose active-set step is accepted or not at
+  rounding) is behind call 4 of this key, where streamed, `small` and dense all stop at the
+  limit on one solve and streamed on a second.
+
+Finding: no defect. The flag `selection_converged` of an inner-fold search on a singular Gram is
+not reproducible under rounding in either solver, and it does not move `rho`, the chosen
+penalty or the estimate (min_distance.DirectFit docstring; rep 604's rows above).
+
 ## Verdict
 
-Pending the held-out confirmation. Under the declared rule C1 fails on six keys: all 5,600
-riesz_direct keys and 4,394 of the 4,400 direct keys of the other three studies (6,800 keys in
-all) match. The six match under the amended rule: five are keys where an inner-fold selection
-solve stops at its sweep limit and main's solver differs from itself on the same items under
-reordering (rep 50 by the factor only), and one (regimen rep 176) is a loss gap at 4.36x the
-1e-12 floor with nothing discrete. No crash. The readout differences are explained above. If
-the confirmation passes, C1 passes under the amended rule, recorded as such.
+C1 does not pass as declared: the declared rule fails on six keys of the first runs, and the
+amended rule fails on one of the 600 held-out keys. Every one of these seven keys was traced to
+the rounding of solves on singular or ill-conditioned inner-fold Grams that stop at, or just
+clear, their sweep limit, which main's dense solver shows at the same rate under reordering or
+rounding-sized noise. In six of them the final estimates agree to 1e-14; in the seventh (rep
+88) they differ because the declared dense run is main's minority outcome. Every other key
+matches: 9,994 of the 10,000 direct keys of the first round under the declared rule, and 599 of
+the 600 held-out keys under the declared or amended rule. On that evidence the streamed solver is judged
+equivalent to main's: study moved: none, no regeneration. This judgement rests on the
+investigation, not on a pre-declared rule, and the part 2 pull request says so.
