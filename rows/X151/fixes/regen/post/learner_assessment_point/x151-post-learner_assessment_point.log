@@ -24,3 +24,10 @@ run scratch: /root/.cache/cleverly/runs/learner-assessment-point/f4c480843c74
 regenerating learner-assessment readings: 1000 x n=1000
 reusing the cached Python phase in /root/.cache/cleverly/runs/learner-assessment-point/f4c480843c74
 cleverly-learner-assessment/properties: reusing 5309 checkpointed replicates
+reporting policy: published scientific failures:
+independent performance:
+             implementation scenario estimand  replicates  confidence_level inference_scale    bias  bias_ci_lower  bias_ci_upper  bias_margin  standardized_bias  bias_equivalent  coverage  coverage_ci_lower  coverage_ci_upper  coverage_floor  coverage_valid  over_covered  se_ratio  se_ratio_ci_lower  se_ratio_ci_upper  se_ratio_resolution  se_ratio_margin_lower  se_ratio_margin_upper  se_calibrated  passed
+cleverly-learner-assessment       L1      ate        1000              0.99        identity 0.00291      -0.006624       0.012445     0.029207            0.02491             True     0.987           0.974662           0.994402             0.9            True         False  1.155395           1.089584           1.231143             0.231143                    0.8                    1.2          False   False
+wrote 6 artefacts and a manifest to /tmp/claude-0/x151-lap-out
+kept the host scratch /root/.cache/cleverly/runs/learner-assessment-point/f4c480843c74 for audit
+copied 8 files from /tmp/claude-0/x151-lap-out to /tmp/claude-0/x151-lap-tmle/tests/canonical/learner_assessment_point
