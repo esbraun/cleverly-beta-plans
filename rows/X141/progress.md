@@ -25,7 +25,11 @@
   done on cleverly-tmle `claude/x141-f2c` at a2a8ddeb after two Opus medium reviews; its bitwise
   shard matches stage B and its C2 times are in `f2/c2-stage-c.md` (10k cv 518 s to 237 s at
   n_jobs=4; 100k cv 954 s to 460 s).
-- 2026-12-18 20:40Z (latest): part 2 code on cleverly-tmle `claude/x141-p2` at 2cbfdf0345 (docs
+- 2026-12-18 22:45Z (latest): part 2 MERGED (cleverly-tmle #1222; C1 verdict plans #1716, C2
+  #1714). Part 3 C1 PASSED (plans #1710, `p3/c1-results.md`); next: merge main into
+  `claude/x141-p3`, docs_impact, open the part 3 PR, merge on green. Then X141 is done except
+  closing the row.
+- 2026-12-18 20:40Z: part 2 code on cleverly-tmle `claude/x141-p2` at 2cbfdf0345 (docs
   for the program check added; PR body draft passes docs_impact). Eric chose "Check it when it
   runs" (16:07Z). C2 PASSED (`p2/c2-results.md`; 100k x 3 7.3x faster, 3.5 GB to 0.69 GB; 1M x 3
   completes in 1 h at 1.9 GB; no cell over its prediction). C1 (`p2/c1-results.md`, plans
