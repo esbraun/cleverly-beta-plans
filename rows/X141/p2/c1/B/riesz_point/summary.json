@@ -1,0 +1,70 @@
+{
+ "keys": 2800,
+ "direct": 2000,
+ "match": true,
+ "mismatched": [],
+ "crashed": 0,
+ "ties": 0,
+ "settled": 0,
+ "worst_ratio": {
+  "streamed.losses": 2.679402400195934,
+  "streamed.scales": 0.0011704990264943432,
+  "streamed.level": 0.0,
+  "streamed.alpha": 1.3620677279090425,
+  "streamed.alpha_star": 1.4052483555617883,
+  "streamed.row.c1_high_edge": 0.0,
+  "streamed.row.c1_low_edge": 0.0,
+  "streamed.row.estimate": 0.009191300625513838,
+  "streamed.row.oracle": 0.0,
+  "streamed.row.oracle_m2": 0.0,
+  "streamed.row.oracle_m4": 0.0,
+  "streamed.row.std_error": 0.028081010226931248,
+  "streamed.row.truth": 0.0,
+  "small.losses": 2.679402400195934,
+  "small.scales": 0.001133263864951622,
+  "small.level": 0.0,
+  "small.alpha": 1.3348812233162681,
+  "small.alpha_star": 1.3752860850837425,
+  "small.row.c1_high_edge": 0.0,
+  "small.row.c1_low_edge": 0.0,
+  "small.row.estimate": 0.009191300625513838,
+  "small.row.oracle": 0.0,
+  "small.row.oracle_m2": 0.0,
+  "small.row.oracle_m4": 0.0,
+  "small.row.std_error": 0.028081010226931248,
+  "small.row.truth": 0.0
+ },
+ "coverage": {
+  "riesz_point:reported/ladder_n500": {
+   "theorem/cv": 400,
+   "keys": 400
+  },
+  "riesz_point:union_bias/ladder_n1000": {
+   "theorem/cv": 400,
+   "keys": 400
+  },
+  "riesz_point:union_bias/ladder_n2000": {
+   "theorem/cv": 400,
+   "keys": 400
+  },
+  "riesz_point:union_bias/ladder_n4000": {
+   "theorem/cv": 400,
+   "keys": 400
+  },
+  "riesz_point:union_bias/bothwrong_n4000": {
+   "theorem/cv": 400,
+   "keys": 400
+  }
+ },
+ "readout": {
+  "riesz_point": {
+   "compared": 118400,
+   "over": 0,
+   "missing": 0,
+   "worst": 2.8081010226931247e-14
+  }
+ },
+ "commits": [
+  "69ac9df02b5c1aaef8186c211d93f42ab99b7334"
+ ]
+}
