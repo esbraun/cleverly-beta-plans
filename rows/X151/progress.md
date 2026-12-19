@@ -2,6 +2,27 @@
 
 ## Current state
 
+### 2026-12-19 22:15Z (handoff note)
+
+- **Step 3 done** on cleverly-tmle `claude/x151-f18-calibrated-g` @ `26f467c0` (pushed; the PR
+  opens with the step-7 registered run). The Opus implementation review found no blocker; its
+  fixes are in: each stratum calibrates on its own rows and the marginal curve aligns within
+  strata (mixture identity kept); arm counts read the mechanism each group's curve stored
+  (DR-TMLE reads its targeted one; missing-outcome DR-TMLE stays raw); DR-TMLE ranks by the
+  fitted mechanism; `raw_propensity_variance` only where calibration would apply; doc fixes;
+  witnesses (weighted zero-weight rows, three-arm ATT/ATC from `pair_odds`, stratified balance,
+  DR-TMLE counts). Exact-law and golden checks that read the fitted mechanism are pinned to it.
+  All touched modules pass locally; `nox -s docs` and docs_impact run at PR time.
+- **Step 4 (D-F18-2):** script and brief on plans `claude/x151-f18-d1` @ `e25303a1` (script
+  `b6d96c59`), Opus design-reviewed and fixed; the `raw` variant reproduces main bit for bit.
+  Two Sonnet runners requested (shards 0 and 1, outputs on `claude/x151-f18-d1-out-<shard>`).
+  Read with `select` (dev only), then `d7 <k>` and `forecast <k>` over both shard roots.
+- **Open with Eric:** card on how the per-cell bars read noise at R = 600 (recommended: with
+  their SE, plus a no-pass fallback; the script's `BAR_FORM = "se"`). The review's M5 (which
+  reading the step-6/7 gates use) must be settled before step 6.
+- **Next:** read the runners' output under Eric's bar choice, then step 5 (F5 joint). Q4/Q5
+  still need the laptop.
+
 ### 2026-12-19 23:10Z (handoff note)
 
 - **Step 3 nearly done** on cleverly-tmle `claude/x151-f18-calibrated-g` (pushed, no PR yet: the
