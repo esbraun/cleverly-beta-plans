@@ -1,0 +1,168 @@
+Population ATEs .4, .8. Independent email and sms both zero.
+plan, expect 18 PlannedFits(fits=18, candidate fits=18, exact) warnings []
+expect experimental Support(label='experimental', reason="The `variable-importance` study measures a binary outcome only. The `variable-importance` study fits LogisticRegression for the outcome and the treatment, and this run uses another learner. The `variable-importance` study cross-fits with 5 folds, and this run uses 3. The run has 600 rows, and the `variable-importance` study measures n = 4,000; at n = 2,000 its design probe found the per-candidate tests liberal enough to lift the family-wise error rate to 0.080 at level 0.05. A candidate's own estimate is experimental.", evidence=(), row=None, limits=()) candidate       parameter       psi      support  std_err  ci_lower  ci_upper  p_value  p_value_adjusted   adjustment_set
+        a ate[2.0 vs 0.0]  0.879493 experimental 0.193097  0.490986  1.263021 0.000024            0.0002 x, w, email, sms
+        a ate[1.0 vs 0.0]  0.537413 experimental 0.197328  0.141222  0.947864 0.008834            0.0275 x, w, email, sms
+    email             ate -0.287991    supported 0.142190 -0.572943 -0.007792 0.044011            0.0896     x, w, a, sms
+      sms             ate  0.115013    supported 0.145942 -0.174587  0.403139 0.433281            0.4410   x, w, a, email
+                                      Exposure ranking
+===========================================================================================
+Question:       effect of each candidate on   Treatment model:           CatBoostClassifier
+                y, one fit per candidate      Rows:                                     600
+Outcome:        y (continuous)                Candidates:                                 3
+Method:         targeted maximum likelihood   Multiple testing:    step-down max-T, 4 tests
+                (TMLE)                                             (family-wise error rate)
+Outcome model:  CatBoostRegressor
+===========================================================================================
+       estimate  std. error          95% CI  p-value     df  support       adjusted p-value
+-------------------------------------------------------------------------------------------
+a:         0.88        0.19    [0.49, 1.26]  <0.0001   91.6  experimental            0.0002
+ate[
+2.0
+vs
+0.0]
+a:         0.54        0.20    [0.14, 0.95]   0.0088   50.8  experimental            0.0275
+ate[
+1.0
+vs
+0.0]
+email     -0.29        0.14  [-0.57, -0.01]   0.0440  224.3                          0.0896
+sms        0.12        0.15   [-0.17, 0.40]   0.4333  167.3                          0.4410
+===========================================================================================
+Notes:
+[1] No validation study covers this kind of fit, so cleverly marks a: ate[2.0
+    vs 0.0], a: ate[1.0 vs 0.0] experimental. The numbers are computed as for
+    a validated fit; read the interval with more caution. The full summary
+    gives the reason.
+[2] The interval of a: ate[2.0 vs 0.0], a: ate[1.0 vs 0.0], email, sms is
+    built from a t distribution with the degrees of freedom in the df column,
+    which widens it when a few rows carry most of the uncertainty, and it is
+    widened further on the side where a skewed outcome makes misses more
+    likely, so it need not be centred on the estimate. The p-value is the
+    level at which the interval would just reach the null value.
+[3] The interval of a: ate[2.0 vs 0.0], a: ate[1.0 vs 0.0], email, sms is
+    built from a t distribution whose degrees of freedom fall as fewer rows
+    carry the estimate's uncertainty (the df column shows them below 250), so
+    it is wider than a normal interval where events are few.
+[4] The adjusted p-values control the family-wise error rate, the chance of
+    any false finding among the 4 tests. They use the correlation of the
+    candidates' fits, and they also bound the false discovery rate. The
+    intervals and the unadjusted p-values are each candidate's own. This claim
+    is experimental. The `variable-importance` study measures a binary outcome
+    only. The `variable-importance` study fits LogisticRegression for the
+    outcome and the treatment, and this run uses another learner. The
+    `variable-importance` study cross-fits with 5 folds, and this run uses 3.
+    The run has 600 rows, and the `variable-importance` study measures n =
+    4,000; at n = 2,000 its design probe found the per-candidate tests liberal
+    enough to lift the family-wise error rate to 0.080 at level 0.05. A
+    candidate's own estimate is experimental.
+[5] Each row comes from its own fit with that candidate as the treatment; the
+    full summary lists what each fit adjusts for. Each row needs its own
+    no-unmeasured-confounding and positivity conditions, and a row is not the
+    candidate's share of one effect.
+expect same numeric rows, max abs diff {'psi': 0.0, 'std_err': 0.0, 'ci_lower': 0.0, 'ci_upper': 0.0, 'p_value': 0.0, 'p_value_adjusted': 0.0}
+adjustments ['x, w, email, sms', 'x, w, email, sms', 'x, w, a, sms', 'x, w, a, email']
+adjusted p (original, comparison) [(0.0275, 0.0275), (0.0002, 0.0002), (0.0896, 0.0896), (0.441, 0.441)]
+drop fits True warnings []
+expect same numeric rows, max abs diff {'psi': 0.026461665323318284, 'std_err': 0.0018706104798301981, 'ci_lower': 0.021017760699411747, 'ci_upper': 0.03489768579004249, 'p_value': 0.0023909450884805773, 'p_value_adjusted': 0.007799999999999998}
+adjustments ['x, w, sms, email', 'x, w, sms, email', 'x, w, sms, a', 'x, w, email, a']
+adjusted p (original, comparison) [(0.0275, 0.0353), (0.0002, 0.0002), (0.0896, 0.089), (0.441, 0.4411)]
+reverse candidates AssertionError DataFrame.iloc[:, 2] (column name="psi") are different
+
+DataFrame.iloc[:, 2] (column name="psi") values are different (50.0 %)
+[index]: [0, 1, 2, 3]
+[left]:  [0.5374129333380016, 0.8794931475119669, -0.2879907606218482, 0.11501348310494153]
+[right]: [0.5109512680146833, 0.8982885597902651, -0.2879907606218482, 0.11501348310494153]
+expect same numeric rows, max abs diff {'psi': 0.0, 'std_err': 0.0, 'ci_lower': 0.0, 'ci_upper': 0.0, 'p_value': 0.0, 'p_value_adjusted': 0.0}
+adjustments ['x, w', 'x, w', 'x, w', 'x, w']
+adjusted p (original, comparison) [(0.0383, 0.0383), (0.0001, 0.0001), (0.1122, 0.1122), (0.1375, 0.1375)]
+fixed adjustments, reverse True warnings []
+expect same numeric rows, max abs diff {'psi': 0.0, 'std_err': 0.0, 'ci_lower': 0.0, 'ci_upper': 0.0, 'p_value': 0.0, 'p_value_adjusted': 0.0}
+adjustments ['x, w, email, sms', 'x, w, email, sms', 'x, w, a, sms', 'x, w, a, email']
+adjusted p (original, comparison) [(0.0275, 0.0275), (0.0002, 0.0002), (0.0896, 0.0896), (0.441, 0.441)]
+same named adjustment order, reverse True warnings []
+native arm vs direct, expect True True warnings []
+swapped pair control, expect False False warnings []
+validate                            Quick checks of the fit
+==============================================================================
+Result:      needs attention            Need attention:                      1
+Checks run:  3                          Not run:                             0
+==============================================================================
+check                          result            finding
+------------------------------------------------------------------------------
+equations solved               passed            see report.report('score_equa
+                   warnings []
+assess                             Assessment of the fit
+==============================================================================
+Result:      needs attention            Need attention:                      1
+Checks run:  3                          Not run:                            14
+==============================================================================
+Results
+analysis   finding
+------------------------------------------------------------------------------
+overlap    see report.report('support')
+==============================================================================
+Checks
+ch warnings []
+plot ('ate[1.0 vs 0.0], ate[2.0 vs 0.0]: experimental. No validation study covers this kind of fit. The nearest validated kind of fit differs in the treatment type.',) warnings []
+saved candidate TMLEResult(ate[1.0 vs 0.0]=0.54, 95% CI [0.14, 0.95], +1 more, n=600, method=TMLE, experimental) warnings []
+candidate sensitivity SensitivityBounds(ate[2.0 vs 0.0]=0.8795, range [0.8795, 0.8795], cf_y=0, cf_d=0) warnings []
+candidate refute (smoke only)                                Refutation tests
+==============================================================================
+Estimate tested:  ate[2.0 vs 0.0] =     Repeats per test:                    3
+                  0.879                 Result:                no pass or fail
+Tests run:        3
+==============================================================================
+test                     mean         SD   expected          result
+------------------------------------------------------------------------------
+shuffled treatment     -0.021      0.083   about 0           no pass  warnings []
+expected arms 0/1/2 ('0.0', '1.0', '2.0') [ 54 129 417]
+held-out means under assigned action, oracle best, align-broken control 0.9071316828533723 0.9923996890312313 0.686949799299126
+population optimal .98, learned rule may do worse                      estimand      psi      support                                                                                                                      support_reason support_evidence  std_err  ci_lower  ci_upper      p_value  effective_df scale interval_scale
+ey_learned_rule[learned rule] 1.030226 experimental No registered study covers this configuration. Nearest row: T03.continuous (fold-evaluated-cvtmle), differing on family, treatment.                  0.127711  0.776784  1.288257 2.154435e-12     97.892818 level         skew_t
+learned summary                               Effect estimate (TMLE)
+=================================================================================
+Question:      value of a treatment      Rows:                                600
+               rule learned from the     Arm shares:        0.0=0.365, 1.0=0.338,
+               data                                                     2.0=0.297
+Outcome:       y (continuous)            Out-of-fold predictions:         3 folds
+Adjusted for:  x, w                      Outcome model:         CatBoostRegressor
+Method:        targeted maximum          Treatment mode warnings []
+learned plot ('ey_learned_rule[learned rule]: experimental. No validation study covers this kind of fit. The nearest validated kind of fit differs in the estimands, the treatment type.',) warnings []
+saved rule, expect True True warnings []
+learned sensitivity zero SensitivityBounds(ey_learned_rule[learned rule]=1.030, range [1.030, 1.030], cf_y=0, cf_d=0) warnings []
+learned refute (smoke only)                                Refutation tests
+==============================================================================
+Tests run:  3                           Repeats per test:                    3
+                                        Result:                no pass or fail
+Estimate tested:  ey_learned_rule[learned rule] = 1.030
+==============================================================================
+test                     mean         SD   expected           result
+------------------------------------------------------------------------------
+shuffled treatment      0.591    warnings []
+learned refute without placebo (smoke only)                                Refutation tests
+==============================================================================
+Tests run:  2                           Repeats per test:                    3
+                                        Result:                no pass or fail
+Estimate tested:  ey_learned_rule[learned rule] = 1.030
+==============================================================================
+test                     mean         SD   expected           result
+------------------------------------------------------------------------------
+added noise column      1.027    warnings []
+                                  estimand      psi      support                                                                                                                                                   support_reason support_evidence  std_err  ci_lower  ci_upper      p_value  effective_df      scale interval_scale
+             ey_learned_rule[learned rule] 1.027699 experimental No registered study covers this configuration. Nearest row: T41.continuous (learned-rule-strata), differing on treatment, qualifiers (known_regimes and strata).                  0.127404  0.774891  1.284751 2.154435e-12     98.660011      level         skew_t
+                 ey_known_regime[always 0] 0.070279 experimental No registered study covers this configuration. Nearest row: T41.continuous (learned-rule-strata), differing on treatment, qualifiers (known_regimes and strata).                  0.132713 -0.194151  0.335596 5.980027e-01     74.116946      level         skew_t
+                 ey_known_regime[always 2] 0.954455 experimental No registered study covers this configuration. Nearest row: T41.continuous (learned-rule-strata), differing on treatment, qualifiers (known_regimes and strata).                  0.130762  0.694493  1.217775 1.379804e-10     85.613500      level         skew_t
+ate_learned_rule[learned rule vs always 0] 0.957420 experimental No registered study covers this configuration. Nearest row: T41.continuous (learned-rule-strata), differing on treatment, qualifiers (known_regimes and strata).                  0.176824  0.608033  1.308458 2.387451e-07    150.034900 difference         skew_t
+ate_learned_rule[learned rule vs always 2] 0.073244 experimental No registered study covers this configuration. Nearest row: T41.continuous (learned-rule-strata), differing on treatment, qualifiers (known_regimes and strata).                  0.091031 -0.109935  0.258132 4.251386e-01     46.537423 difference         skew_t
+same assignments True
+expected differences learned minus comparator [0.95742029 0.07324437]
+fixed 0 and 2 TMLEResult(ey_learned_rule[learned rule]=1.03, 95% CI [0.77, 1.28], +4 more, n=600, method=TMLE...) warnings []
+                                        estimand      psi      support                                                                                                                                                                      support_reason support_evidence  std_err  ci_lower  ci_upper      p_value  effective_df      scale interval_scale
+                   ey_learned_rule[learned rule] 1.030226 experimental No registered study covers this configuration. Nearest row: T41.continuous (learned-rule-strata), differing on treatment, qualifiers (known_regimes and natural_course and strata).                  0.127711  0.776784  1.288257 2.154435e-12     97.892818      level         skew_t
+               ey_natural_course[natural course] 0.449451 experimental No registered study covers this configuration. Nearest row: T41.continuous (learned-rule-strata), differing on treatment, qualifiers (known_regimes and natural_course and strata).                  0.071418  0.308867  0.591800 1.194177e-09    280.213989      level         skew_t
+ate_learned_rule[learned rule vs natural course] 0.580775 experimental No registered study covers this configuration. Nearest row: T41.continuous (learned-rule-strata), differing on treatment, qualifiers (known_regimes and natural_course and strata).                  0.108856  0.364971  0.795921 4.234924e-07    145.300340 difference         skew_t
+same assignments True
+expected differences learned minus comparator [0.58077491]
+current practice, observed mean 0.4494510951991569 TMLEResult(ey_learned_rule[learned rule]=1.03, 95% CI [0.78, 1.29], +2 more, n=600, method=TMLE...) warnings []
+input unchanged

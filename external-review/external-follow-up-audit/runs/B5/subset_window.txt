@@ -1,0 +1,5 @@
+only early treated relapse at row 3 in subset 1, outside subset 2
+CapabilityError subset draw 2 of 2 leaves arm 'treated' with no event of cause 'relapse' by the first target time. Raise subset_fraction, or drop subset from tests=.
+horizons (2, 4) restricted=(2,) refits 0 expected 0 before refusal
+DataError on subset refit 2 of 2: Arm 'treated' has no event of cause 'relapse' at or before the first restricted horizon 2, so that restricted mean's influence curve is zero and its interval undefined. Choose a later first restricted horizon.
+horizons (4,) restricted=(2,) refits 2 expected 0 before refusal
