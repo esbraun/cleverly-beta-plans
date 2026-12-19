@@ -8,3 +8,7 @@ m-mtp-tablefree-w17-B40-n1000000-rss ok 288 s
 j-sdr_mtp-tablefree-w17-n100000-F10-j2-rss ok 201 s
 s-sdr_mtp-tablefree-T4-F3-w17-B40-n200000 ok 489 s
 s-mtp-tablefree-T4-F3-w17-B160-n300000 ok 599 s
+s-sdr_mtp-tablefree-w17-B40-n500000 ok 607 s
+m-sdr_mtp-tablefree-w17-B40-n500000-rss ok 539 s
+j-sdr_mtp-tablefree-w17-n100000-F3-j4-rss ok 67 s
+j-sdr_mtp-tablefree-w17-n100000-F10-j4-rss ok 139 s
