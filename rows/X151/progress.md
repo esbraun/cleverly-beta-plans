@@ -2,7 +2,20 @@
 
 ## Current state
 
-### 2026-12-19 16:30Z (handoff note)
+### 2026-12-19 19:35Z (handoff note)
+
+- **D1 and D2 answered** (Eric 19:19Z): R1s, on by default for TMLE and DRTMLE.
+- **Plan rev 5 as reviewed** (R1s, P04c with a10) lands in this PR. #1726 had merged at its
+  earlier R1v state; the R1s commits were not pushed then.
+- **Step 3 started:** library branch `claude/x151-f18-calibrated-g` (cleverly-tmle, from main
+  fce36a9b). New module `estimators/_propensity_calibration.py` (constrained PAVA with the k_min
+  merge, R1s variance propensity, binary ATT/ATC matrices, D9 pair calibration), a variance
+  submodel passed to the influence curve only, `arm_counts` on the variance propensity, keyword
+  `calibrate_propensity=True`, D4 column, unit tests U1-U11.
+- **Next:** finish step 3, Opus implementation review, then the D-F18-2 brief (step 4). Q4/Q5
+  still need the laptop.
+
+### 2026-12-19 12:55Z (handoff note)
 
 - **P04 done** (all 9 arms, plans `fixes/F18/probes/p04_out/`), plus P04b (misspecified-Q arm a9)
   and P04c (replay-only R1s vs R1v, 6 arms x 600 and a10 x 40), run in this thread. Plan rev 5

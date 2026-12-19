@@ -8,9 +8,10 @@ main 08a5e5ac. Inputs: `findings/X151-F18.md` (plans `external-review/library-au
 cards were answered on 2026-12-19 (all as recommended). P04, P04b and P04c then showed the
 estimator does not read the **level** of the fitted propensity in the sparse region, only its
 shape, so the recommended remedy moves from R1 to **R1s**: calibrate the level of the variance's
-weights on each level set and keep ĝ's shape inside it; the estimate is untouched. D1 is
-re-asked (R1s, R1v or R1) beside D2. Sections 3-8 are written for R1s; "the calibrated SE" means
-R1s.
+weights on each level set and keep ĝ's shape inside it; the estimate is untouched. D1 was
+re-asked (R1s, R1v or R1) beside D2. Eric answered both on 2026-12-19 19:19Z: D1 "R1s: fix SE
+level, keep shape" and D2 "On by default". Sections 3-8 are written for R1s; "the calibrated SE"
+means R1s.
 
 ## 1. What the probes establish, and what they rule out
 
@@ -715,6 +716,8 @@ Recommend 1: the estimator ignores the fitted propensity's level in the sparse r
 its shape, and R1s is the SE that matches that. (The first answer, 2026-12-19 06:40Z, chose R1
 on rev 4's premise, which P04 refuted; a second card for R1v was withdrawn after review.)
 
+*Answered 2026-12-19 19:19Z: R1s.*
+
 **D2 (asked 2026-12-19 with P04's numbers). Turn the calibrated SE on by default for TMLE and DRTMLE?**
 1. *On by default.* Every estimated-propensity TMLE/DRTMLE interval changes, about 61 studies
    (F5's `probes/r51_regen.py` list less AdaptiveIPTW, C-TMLE and known-mechanism studies, about
@@ -725,6 +728,8 @@ on rev 4's premise, which P04 refuted; a second card for R1v was withdrawn after
 
 Recommend 1: the default learner library also falls short, and the library cannot tell which
 user learners are affected.
+
+*Answered 2026-12-19 19:19Z: on by default.*
 
 **D3. Calibrate the missing-outcome observation probability too?**
 1. *No: file a follow-up finding.* Missing-outcome fits keep a raw observation weight and the docs
