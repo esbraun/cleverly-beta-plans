@@ -5,7 +5,7 @@
 - cleverly-tmle commit: e42b72ba6b8aea7dde178f4c02ab8eb85654a62e
 - PyPI version checked: 0.2.11, clean `cleverly[all]` environment
 - Machine: 16 logical CPUs, 31.7 GiB RAM, Windows 11 build 26300. Python 3.13.18, NumPy 2.5.5, SciPy 1.18.1, pandas 3.1.2, polars 2.2.0, scikit-learn 1.10.0, narwhals 2.31.0, matplotlib 3.11.2 on both. OMP, MKL and OPENBLAS threads 1, Agg backend, bytecode writes disabled.
-- Time spent: approximately 0.22 hours so far; workstreams run: A
+- Time spent: approximately 0.25 hours; workstreams run: A
 
 ## Summary
 
@@ -76,7 +76,7 @@ Observed `3.520173 2.051475 Could explain the estimate away 3.002088 4.320616`. 
 - **Lens:** seam
 - **Area:** DOCS
 - **Component:** Choosing an estimator for the ATE
-- **Location:** [Quickstart, Other methods for the same question](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/getting-started/quickstart.md#L372-L374), `docs/getting-started/quickstart.md:372-374`
+- **Location:** [Quickstart, Other methods for the same question](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/getting-started/quickstart.md#L372-L374), `docs/getting-started/quickstart.md:372-374` and `docs/user-guide/capabilities.md:151-155` (Weights learned without a treatment model)
 
 **What is wrong.** The capabilities page says that a default direct cross-fitted binary ATE without weights or clusters “reads supported”. The quickstart gives the opposite label for the wrong reason. It says “No validation study covers it yet, so its results read experimental”. It follows examples with both continuous and binary outcomes.
 
@@ -99,11 +99,11 @@ print(s.label, s.row)
 
 The capabilities page predicts `supported`. The probe returned `experimental RZ01`. The [arm leverage correction](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/inference.md#L377-L379) explains why. Without an arm propensity the final label is `sparse_arm_plugin`, even when a study row matches. See also `tests/unit/test_riesz_direct.py:1151-1160`, which disables the leverage check for its supported-label assertion. This is a documentation conflict, distinct from the known X151 leverage work.
 
-**Impact.** A reader could rule out a studied estimator based on the introductory comparison.
+**Impact.** A reader could promise a supported result after reading the catalog or rule out a studied estimator based on the introductory comparison.
 
 **Suggested fix.** Distinguish the matched study row from the final label in both pages, including the no-arm-count override.
 
-**Related.** X147-F11 concerned the count in the same guide. The Riesz evidence statement is separate.
+**Related.** X147-F11 concerned the count in the same guide. The Riesz evidence statement is separate. The leverage override is part of X151-F5.
 
 ---
 
@@ -168,15 +168,15 @@ Outside A.
 
 | workstream | covered in depth | skimmed | not covered (and why) |
 | --- | --- | --- | --- |
-| A | README, installation, 9 point estimands via available_methods, catalog and quickstart | Prior audits screened for overlap | No statistical study or scale run, both outside A |
+| A | README, installation, quickstart, assessment, conditional-effects, data-design, estimands on both installations (47 blocks each), nine estimands via available_methods, five group signatures on checkout | Prior audits screened for overlap | 61 pages per install await A-1. No statistical study or scale run, both outside A |
 
 `pages.py` discovers the Python fences and notebook cells at the pinned checkout. It uses the input fixtures in `tests/unit/test_documentation_runtime.py` for incomplete fragments, including the synthetic trial CSV, without its sample-size reductions. It runs ordinary Python with fresh page namespaces and temporary working folders. It allows 900 seconds per cell, including refit cells. It compares notebook stdout and plain display text with stored output using `tests/notebook_freshness.py`, checking that changes to a count and an ATE are detected. Differences in rich representation need manual review.
 
 ## Areas that look sound
 
-The README estimate, row count, population truth, covariate list and method count matched on both installations. Changing an expected count from 2,000 to 1,999 and changing an ATE from 1.513 to 1.113 both triggered the text comparator.
+The 66 default values in the five group signatures matched the main settings tables after separating method-specific overrides. All nine arm and population estimands checked listed TMLE. The binary quickstart's two separate plans count 360 candidate fits at defaults and 20 with the explicit learners. The page says that the 360 refers to the omitted-learner case. The README estimate, row count, population truth, covariate list and method count matched on both installations. Changing an expected count from 2,000 to 1,999 and changing an ATE from 1.513 to 1.113 both triggered the text comparator.
 
 ## Open questions
 
-Running 68 pages, including 28 notebooks, in each environment. Only completed examples count toward coverage.
+The Windows pilot completed seven pages on both installations with no exceptions. Both pilots were stopped by the auditor during `docs/user-guide/inference.md` to hand off the longer run. That page has no verdict. [A-1](briefs/A-1.md) covers all remaining 61 pages (594 cells per environment), including every notebook and all remaining executable Markdown from `inference.md` onward in discovery order. Outputs are unreviewed until that run is completed. Method-specific overrides and all prose return-type claims were not exhaustively checked. No claim is made about notebook rendering or the TWINS download.
 
