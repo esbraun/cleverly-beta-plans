@@ -1,0 +1,19 @@
+P04b a9 (rigid Q without W0, D2's g, cross-fitted): 600 draws
+
+ey1: truth 0.5613; a8 SD 0.0545
+  raw       bias +0.0005  SD 0.0548  SE/SD 0.877  coverage 0.925  MSE/raw 1.000  slope on a8 0.940
+  known     bias +0.0007  SD 0.0561  SE/SD 1.001  coverage 0.955  MSE/raw 1.050  slope on a8 0.960
+  o1k1      bias +0.0006  SD 0.0584  SE/SD 1.008  coverage 0.965  MSE/raw 1.135  slope on a8 0.982
+  o1k5      bias +0.0004  SD 0.0569  SE/SD 1.018  coverage 0.963  MSE/raw 1.080  slope on a8 0.971
+  R1v@k1    bias +0.0005  SD 0.0548  SE/SD 1.074  coverage 0.972  MSE/raw 1.000  slope on a8 0.940
+  R1v@k5    bias +0.0005  SD 0.0548  SE/SD 1.057  coverage 0.968  MSE/raw 1.000  slope on a8 0.940
+
+ate: truth 0.1446; a8 SD 0.0553
+  raw       bias +0.0007  SD 0.0553  SE/SD 0.890  coverage 0.938  MSE/raw 1.000  slope on a8 0.938
+  known     bias +0.0010  SD 0.0569  SE/SD 1.005  coverage 0.950  MSE/raw 1.061  slope on a8 0.958
+  o1k1      bias +0.0009  SD 0.0587  SE/SD 1.020  coverage 0.965  MSE/raw 1.127  slope on a8 0.975
+  o1k5      bias +0.0007  SD 0.0574  SE/SD 1.026  coverage 0.968  MSE/raw 1.081  slope on a8 0.968
+  R1v@k1    bias +0.0007  SD 0.0553  SE/SD 1.082  coverage 0.972  MSE/raw 1.000  slope on a8 0.938
+  R1v@k5    bias +0.0007  SD 0.0553  SE/SD 1.066  coverage 0.968  MSE/raw 1.000  slope on a8 0.938
+
+EY1 plug-in at the true g (a9's Q residuals) over raw SD: 1.012

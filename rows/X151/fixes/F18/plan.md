@@ -1,10 +1,14 @@
 # X151-F18 fix plan: the influence-curve SE is short in a fixed-count sparse region
 
-Rev 4, 2026-12-18
+Rev 5, 2026-12-19 (P04's readings folded in; step 1 "Outcome")
 
 Status: plan only, for a repeat review and then the owner (Eric). Library base: cleverly-tmle
 main 08a5e5ac. Inputs: `findings/X151-F18.md` (plans `external-review/library-audit-2026-12-06/`),
-`fixes/F18/diagnosis.md`, probes p01 to p03 here, and plan reviews 1 to 3.
+`fixes/F18/diagnosis.md`, probes p01 to p04 here, and plan reviews 1 to 3. The D1 and D3-D11
+cards were answered on 2026-12-19 (all as recommended). P04 and P04b then showed the estimator
+never reads the fitted propensity, so the recommended remedy moves from R1 to R1v (calibrate the
+SE only) and D1 is re-asked beside D2 (cards of 2026-12-19). Sections 3-8 are written for R1v;
+where they say "the calibrated SE" they mean R1v, and R1 survives only as option 2 of D1.
 
 ## 1. What the probes establish, and what they rule out
 
@@ -12,7 +16,9 @@ main 08a5e5ac. Inputs: `findings/X151-F18.md` (plans `external-review/library-au
   0.0519 to 0.0528 in all four propensity arms, and |bias|/SD is under 0.05. Only the reported SE
   moves: SE/SD is 0.908 cross-fitted and 0.852 in sample with D2's propensity learner, and 1.021
   and 0.974 with an unpenalized logistic on `v` alone. With the true propensity (p02), SE/SD is
-  1.006.
+  1.006. P04, on 600 shared draws, reads 0.850 cross-fitted and 0.801 in sample with D2's
+  learner, and 0.963 with the unpenalized `v`-only logistic, against 1.000 with the true
+  propensity.
 - **Two SE bases.** Those ratios use the shipped interval (half-width / 1.96), which carries the
   leverage factor 1 + 2/c and the t quantile at c − 1. From p01's saved `raw_lo`/`raw_hi` at
   n = 8,000, that factor is 1.067 at the median, and the raw IC SE/SD is 0.80 (0.92 at
@@ -40,8 +46,18 @@ about β_v/I_v ≈ 0.2, so Σ_R(ĝ − A) ≈ β̂_v ≈ 7 and the squared weigh
 Review 1's check on six draws confirms the kind: B = Σ_{treated, v=0}(1/ĝ)/N_R reads 0.79-0.94,
 and the low-region plug-in reads 0.63-0.92 of its balanced value. The same check found B no
 better cross-fitted than in sample, so the cross-fit vs in-sample gap in p03 (0.908 vs 0.852)
-is **predicted** to come mostly from the dispersion of out-of-fold 1/ĝ² (Jensen), not from the
-leverage of the noise covariates (P04, P5).
+was predicted to come mostly from the dispersion of out-of-fold 1/ĝ² (Jensen). P04 refuted that
+(P5): B and the dispersion agree cross-fitted and in sample, and the in-sample fit's own Q
+residuals shrink its plug-in even at the true g (0.936 of the SD, against 0.972 cross-fitted).
+
+**What P04 established about the mechanism.** The plug-in IC reads ĝ, and the estimator does
+not, whenever Q is correct in R. That holds for the absorbing Q and also for a rigid, correct
+parametric Q (a6): there the estimator's SD is 0.95 of a8's, and the plug-in at the true g with
+a6's own Q residuals matches it (SE/SD 1.002), while the replay at the bounded raw ĝ reads 0.856
+(the shipped raw IC, 0.842). Across
+every arm the replay ratio sits on the Jensen bound √(1 − s + sB_g²) to within 0.03 on its
+bounded replay (0.01 on a1, a3, a4 and a5; P1-mech). Both a penalty and the auto bound's clip
+bias ĝ up in R (step 1, Outcome).
 
 **The defect, stated generally.** The plug-in IC variance is consistent only when ĝ is accurate,
 in relative terms, where the IC weight concentrates. In a region with a fixed treated count a
@@ -71,7 +87,7 @@ it. Whether this grows at larger n with more covariates is a hypothesis; the rep
     `min_child_weight`, a Hessian-weight sum), offered to ensure a treated row per level set. A
     minimum *treated* count, and the exact pooled-adjacent-violators routine of section 4.1, are
     this plan's.
-  - *So:* the claim that R1 restores coverage at a fixed sparse count rests on this plan's
+  - *So:* the claim that the calibrated SE restores coverage at a fixed sparse count rests on this plan's
     derivation (balance per level set under D8's invariant, plus the Cauchy-Schwarz bound of
     section 3), verified by the registered study. That meets CLAUDE.md's theory rule for the
     support label, which is already empirical. The docs cite vdL for the balance property and
@@ -94,8 +110,8 @@ constrained routine of section 4.1 is one sort plus two linear passes; its cost 
 
 | id | remedy | theory for this defect | fixes p03's arms? | cost at 100k × 100 | verdict |
 | --- | --- | --- | --- | --- | --- |
-| R1 | **Isotonic-calibrated propensity weights (IC-TMLE)**: calibrate ĝ once, after cross-fitting, under D8's invariant; α* feeds targeting, the IC and the counts | balance on every level set (vdL eq. 4 under D8) restores what the `v`-only MLE gives; estimator and variance read one nuisance | predicted yes: the penalty and in-sample shifts are monotone within R | one sort and two passes per arm, independent of p and the learner | **recommended** |
-| R1v | the same calibration in the **variance only** | estimator reads ĝ, variance reads α*: conservative where ĝ is biased up in R, anti-conservative where biased down | yes on this law (ĝ biased up) | same | rejected (D1) |
+| R1 | Isotonic-calibrated propensity weights (IC-TMLE): calibrate ĝ once, after cross-fitting, under D8's invariant; α* feeds targeting, the IC and the counts | balance on every level set (vdL eq. 4 under D8); estimator and variance read one nuisance | yes (P04 P2), but the estimator gains nothing and loses 2-9% MSE at k_min = 5 (P8, P04b) | one sort and two passes per arm | D1 option 2 |
+| R1v | **Calibrated variance**: the same calibration, used by the **IC and the counts only**; targeting keeps the raw, auto-bounded ĝ | the estimator does not read ĝ (P04, P04b: slopes on a8 0.93-1.00 on every arm, a misspecified Q included), so its variance is the true-g plug-in; α* balances every level set, and Cauchy-Schwarz makes the plug-in at α* exact or conservative for it | yes: coverage 0.95-0.97 and SE/SD 1.01-1.07 at k_min = 5 on all eight estimated-g arms; MSE unchanged | same | **recommended** |
 | R2 | DR-inference g-term (Benkeser 2017, van der Laan 2014; in `DRTMLE`) | zero to first order under a correct Q, which this law has | predicted no | 2 univariate fits per arm | rejected unless P04 contradicts it |
 | R3 | leverage or jackknife on the g fit (HC3 on ĝ, leave-one-out ĝ_i) | addresses in-sample overfit only; the shift is a penalty effect present out of fold too (cross-fitted shipped SE/SD 0.908) | partial | 1.1 s for a GLM; undefined for a stacked learner | rejected |
 | R4 | bootstrap: full refit, or g-only refit | targets the spread directly; Tran §4.2 holds ĝ fixed and so misses this; §3.2 questions the full refit with adaptive nuisances | likely yes | B × (Q + g fit), minutes each at 100k | offered (`bootstrap=`), not the default |
@@ -103,16 +119,27 @@ constrained routine of section 4.1 is one sort plus two linear passes; its cost 
 | R6 | refuse, or label every supported fit at large n | honest, but removes a claim the probes show is recoverable | n/a | 0 | rejected |
 | R7 | Tran §3 plug-in TMLE of σ² over all W | linear in 1/ĝ, so it keeps about 0.8 of the penalty shift; §5.3 reads it as conservative for TMLE | partial | one more learner fit | rejected as primary |
 
-**Why R1 and not R1v: consistency, not a sign.** On a rigid Q the estimator's sparse-region term
-is Σ r_i/(nĝ_i), so its variance reads ĝ. R1v puts α* in the variance only. Where ĝ is biased up
-in R (D2's penalty), α* > 1/ĝ and R1v is conservative; where ĝ is biased down (out-of-fold noise
-with few training treated rows), it is too short. R1v has no sign guarantee. R1 makes the
-estimator and its variance read the same α*, and is backed for the estimator by vdL Theorem 2
-(MSE no worse than the best monotone transform of ĝ) and Theorem 3 (IC-AIPW efficiency).
+**Why R1v and not R1 (rev 5, from P04 and P04b).** Rev 4 chose R1 on the premise that a rigid
+Q's sparse-region term is Σ r_i/(nĝ_i), so the estimator's variance reads ĝ, and R1v would then
+have no sign guarantee. P04 refuted the premise. Regressing each arm's estimate on a8's (known g)
+over the shared draws gives slopes of 0.98-1.01 on the absorbing-Q arms and 0.93 on the rigid
+Q, flat across B; P04b's a9, a rigid Q with W0 dropped (misspecified everywhere), reads 0.94,
+and its known-g variant 0.96. The estimator's variance is the plug-in at the **true** g with
+its own Q residuals (SE/SD 1.002 on a6, 1.012 on a9), not at ĝ. So the quantity to estimate is
+the true-g plug-in, and α* estimates it: balance puts Σ_{treated in L} 1/α* = N_L on every level
+set, and Cauchy-Schwarz over level sets makes the plug-in at α* exact or conservative for it
+(next paragraph). R1v's sign therefore does not depend on ĝ's bias. R1 changes the estimator to
+one with larger variance and no measured gain: at k_min = 5 its MSE rises 2-3% cross-fitted, 5%
+on the default library, 8% on a9 and 9% in sample, and at k_min = 1 up to 20%
+(`probes/p04_out/p04b_r1v.txt`). vdL's Theorem 2 (calibration does not hurt MSE) assumes C2,
+which this law violates by design, and P04 shows the cost. On every arm R1v's coverage matches
+R1's (0.950-0.972), and its SE/SD reads 1.01-1.08 (P04b table). The open case for R1 is an
+estimator that does read ĝ; no arm built so far shows one, and D1's option 2 keeps it
+available.
 
-**Why the R1 plug-in is exact or conservative, and when it is not.**
-- **Rigid Q.** The plug-in is conditionally unbiased for the variance the α* weights give the
-  estimator.
+**Why the calibrated plug-in is exact or conservative, and when it is not.**
+- **Rigid Q.** The estimator's variance is the true-g plug-in (P04 a6, P04b a9); the plug-in at
+  α* reads it within the Cauchy-Schwarz slack below (1.06-1.08 at k_min = 1, P04b).
 - **Absorbing Q.** The region's true term is (N_R/n)²σ²/t_R. Under D8 every level set holds a
   treated row and balances, so the treated weights in R sum to N_R. If R is a union of level sets
   L, Σ_L N_L²/t_L ≥ (Σ_L N_L)²/Σ_L t_L by Cauchy-Schwarz: the plug-in is exact with one level
@@ -132,10 +159,12 @@ estimator and its variance read the same α*, and is backed for the estimator by
   relative error near 1/√t_L. That over-width, and the loss of the old weight ceiling (D7), are
   what D-F18-2's k_min > 1 candidates price.
 
-**What R1 costs.** It changes point estimates wherever g is estimated, so it is
-result-determining across the library (sections 5 and 6, D2, D10).
+**What R1v costs.** No point estimate moves. Every interval of an estimated-g TMLE or DRTMLE
+fit moves (D2), so it is still result-determining for intervals and support verdicts across the
+library (sections 5 and 6, D10). It is conservative by the Cauchy-Schwarz slack, 1-3% at
+k_min = 5 on the cross-fitted arms and up to 7% on the misspecified rigid Q.
 
-## 4. Design of R1
+## 4. Design of the calibrated variance (R1v)
 
 ### 4.1 Calibration under the level-set invariant (D8)
 
@@ -175,16 +204,19 @@ count in every block, exact per-block balance, the same output under reversed in
 equality with sklearn's `IsotonicRegression` at k_min = 0 (scratch script, not kept).
 
 The result is stored as a second `Propensity` with `simplex=False`: per-arm fits under the
-constraint need not sum to one, and `Propensity.bounded` then clips column by column. The raw
-`Propensity` is kept for diagnostics and for D4's column.
+constraint need not sum to one, and `Propensity.bounded` then clips column by column. It feeds
+the influence curve and the support counts only. Targeting, and so the point estimate, keep the
+raw `Propensity` with today's bounds, and D4's column compares the two plug-ins.
 
 ### 4.2 Bounds (D7)
 
-**What changes.** Isotonic calibration depends only on the ranks of ĝ, so clipping raw ĝ before
+**What changes.** Under R1v the estimator keeps today's bounds on raw ĝ, so its weight ceiling
+is unchanged; the rule below governs only the weights inside the IC. Isotonic calibration
+depends only on the ranks of ĝ, so clipping raw ĝ before
 calibration bounds no weight: it only forces the rows below the bound into one tie, and that tie
 can itself create the straddling case (ii) on a law whose true g is below the bound. Any rule
 that leaves the calibrated weights untruncated therefore **removes the library's default
-positivity guard as a weight bound**: the ATE family's 5/(√n ln n) and the ATT/ATC's fixed 0.025,
+positivity guard from the variance's weights** (not from the estimator's): the ATE family's 5/(√n ln n) and the ATT/ATC's fixed 0.025,
 which `bounds.py` justifies by the ATT IC's sensitivity to small 1 − g. No a priori ceiling then
 remains below N_L/k_min, and at k_min = 1 that ceiling can approach n.
 
@@ -207,10 +239,10 @@ remains below N_L/k_min, and at k_min = 1 that ceiling can approach n.
   the guard binds hardest. Each is compared **paired, on the same draws**, against the raw-ĝ
   auto-truncated replay (today's estimator), at the chosen k_min, over the 1,200 draws of the two
   blocks. The rule fires, and D7 is re-asked before step 6, if on any witness and estimand:
-  (a) R1's coverage is below the gate's 0.935 and below the replay's by more than two paired SEs
-  (from the per-draw discordant covers); or (b) the MSE ratio R1/replay exceeds 1.05 and exceeds
-  1 by more than two paired SEs (delta method on per-draw squared errors). The SD alone is not
-  read: removing a binding truncation is meant to trade bias for variance. Each statistic is
+  the calibrated interval's coverage is below the gate's 0.935 and below the replay's by more
+  than two paired SEs (from the per-draw discordant covers). Under R1v the estimate is the
+  replay's, so no MSE comparison remains; under D1's option 2 (R1) the MSE trigger of rev 4
+  returns (the ratio R1/replay above 1.05 and above 1 by two paired SEs). Each statistic is
   reported with its paired SE. The registered run reports the same comparison as confirmation
   only; it is not a re-ask trigger.
 
@@ -222,7 +254,7 @@ Today this is invisible because D2's raw ĝ (about 0.008) sits above the bound.
 
 ### 4.3 Scope and wiring
 
-- **Point-treatment `TMLE`**, where the clever covariate is built: EY_a, the ATE, RR and OR,
+- **Point-treatment `TMLE`**, where the influence curve is built: EY_a, the ATE, RR and OR,
   binary ATT and ATC, multi-arm EY_a and contrasts, weighted, clustered and missing-outcome fits.
 - **Binary ATT/ATC.** The weight (1 − g_r)/g_r = α*_r − 1 on reference rows, from arm r's own
   calibration; Σ over r rows in L of (α*_r − 1) = t_L(a), the ATT balance. This is my
@@ -240,15 +272,15 @@ Today this is invisible because D2's raw ĝ (about 0.008) sits above the bound.
   truncates g*_r in the binary case, so a user's bound means the same thing for both. Gated by a
   new three-arm ATT cell, which reads the ATC too.
 - **Known propensities pass through.** `treatment_probabilities=` is used unchanged.
-- **Bootstrap.** `bootstrap=` refits re-run calibration inside each resample, or the bootstrap
-  measures a different estimator.
+- **Bootstrap.** `bootstrap=` intervals read the spread of the unchanged estimator, so
+  calibration does not enter them; only the IC-based interval and the counts use α*.
 - **Observation probability (D3).** The missing-outcome Δ weight is not calibrated; a follow-up
   finding covers it.
-- **Other estimators (D5).** `DRTMLE`'s initial ĝ enters the same clever covariate and is
-  calibrated. `AdaptiveIPTW` targets its own propensity and falls under the 2026-11-14 rule on
+- **Other estimators (D5).** `DRTMLE`'s IC reads the same initial ĝ and gets the calibrated
+  variance. `AdaptiveIPTW` targets its own propensity and falls under the 2026-11-14 rule on
   non-TMLE methods; `CTMLE`'s collaborative g and `RieszTMLE`'s representer have no theory for
   post-calibration. Those three keep their g, and the docs state the F18 limit for them.
-  `DRTMLE`'s own validation-grid rows regenerate under R1 and gate it; its scale cell is
+  `DRTMLE`'s own validation-grid rows regenerate under the calibrated SE and gate it; its scale cell is
   reported.
 - **Counts.** `_arm_leverage.py` reads h from α*, with no formula change; the ATT label's flat
   block is unchanged. A sensitivity sweep re-truncates the calibrated propensity without a refit.
@@ -352,19 +384,73 @@ P8 fails at k_min = 1, D-F18-2 drops 1 from its candidates. P7 and P8 decide how
 re-asked. Output: `fixes/F18/probes/p04_mechanism.{py,txt}`, a compact
 per-replicate `.json` under 5 MB, and a note in the diagnosis.
 
+**Outcome (P04, 2026-12-19; RUN 5126151d, PROBES_REV 220ffca8; `probes/p04_out/`,
+`probes/p04_extra.{py}` and `p04_out/p04_extra.txt`).** Draws: 600 per arm, 120 on a10 (its
+known-g baseline is a10's own `known` variant).
+
+- **P0, P2, P4, P6 and M2 pass.** R1 at k_min = 1 under D7's option 1 reads mean SE over a8 of
+  1.047 (a1), 1.014 (a3), 1.072 (a5) and 1.058 (a7), shipped basis, with coverage 0.955-0.968.
+  P4: the event share is 0.74 on a1 and 0.39 on a4; option 2 reads 0.153-0.159 below option 1
+  in event draws and agrees otherwise; option 3 agrees with option 1 within 0.007. D7 stands.
+  Contrary to the filed text, the auto clip binds on a1's raw ĝ in R in 98% of draws (about 5
+  treated rows); option 3's agreement holds anyway. The clip matters for the cause (next item).
+- **P1 fails on its filed centres, not on its mechanism.** Mean shipped SE over a8: a1 0.854,
+  a3 0.837, a5 0.794, a2 0.962, a4 0.961, a7 0.871: 0.05-0.07 below the filed centres (taken
+  from p03's draws). **The shortfall has two sources, not one.** The penalty biases ĝ up in R
+  (B_g before the clip: a1 0.879, a3 0.849, a5 0.851). The auto bound then clips the out-of-fold
+  ĝ that falls below 0.00622 (binding in 98-100% of draws on a1, a2, a5 and a7, 57% on a4), which
+  also biases it up: B_g falls from 1.090 to 0.963 on a2, 1.038 to 0.967 on a4 and 0.996 to
+  0.853 on a7. Unclipped, the unpenalized and noise arms' plug-in reads at or above the SD (a2
+  1.056, a4 1.002, a7 1.003); clipped, 0.93-0.94 and 0.83. So nearly all of a7's shortfall is
+  the clip. A correctly specified, unpenalized g still reads short under the shipped auto bound,
+  which is why D7's option 1 (no clip under auto) matters for any remedy, R1 or R1v. P1-mech:
+  the replay ratio sits on the bound to within 0.01 on a1, a3, a4 and a5 bounded; a2 unbounded
+  exceeds it by 0.014, a7 bounded by 0.021-0.027 and a7 unbounded by 0.071-0.074 (allowed
+  0.06), the extra dispersion of 30 noise covariates.
+- **P3(i) fails, and the stop rule fired.** Raw a6 reads shipped SE/SD 0.866, not
+  [0.94, 1.10]. Its premise, that a rigid Q makes the estimator read ĝ, was wrong: a correct Q
+  leaves the targeting step near zero, so the estimator does not read ĝ (section 1, "What P04
+  established"). The working mechanism (the plug-in reads ĝ) is confirmed, but the premise
+  behind rev 4's choice of R1 is not, so the re-plan moves to R1v (section 3, "Why R1v"): on a6,
+  R1v reads SE/SD 1.060 and coverage 0.965 at the raw estimator's SD, while R1 reaches 0.997 only
+  by raising the SD 6.5%. P3(ii)-(iv) pass. `scale_rigidQ` stays a gated cell: it witnesses a
+  correct Q that is not absorbing.
+- **P04b, a misspecified Q (added after the rev 5 review; `probes/p04b_misspecified_q.py`,
+  `p04_out/a9.jsonl.gz`, `p04b_summary.txt`, `p04b_r1v.txt`).** a9 is a6's rigid Q without W0
+  (the truth has 0.8·W0), 600 draws on P04's seeds. Raw: bias +0.0005, SD 0.0548, SE/SD 0.877,
+  coverage 0.925 (EY1). Known g: SD 0.0561, MSE 1.05 of raw. R1 at k_min = 5: SE/SD 1.018,
+  coverage 0.963, MSE 1.080 of raw. R1v at k_min = 5: SE/SD 1.057, coverage 0.968, MSE
+  unchanged. The ATE reads alike. Even with a wrong Q the estimate's slope on a8's is 0.94 and
+  does not follow ĝ, so no arm shows R1 improving the estimator.
+- **P5 dispersion fails** (a1 minus a5: 0.005, not ≥ 0.05); section 1 is corrected.
+- **P7: the default library shows the shortfall.** a10 reads 0.918 (EY1) and 0.921 (ATE) of its
+  known-g fit, paired SD 0.010; R1 reads 1.043 and 1.042. That is relative to known g: the
+  known-g default fit is itself short here (shipped SE/SD 0.931, coverage 0.908), and R1 reads
+  SE/SD 0.942. a10 ran 120 draws, not 200, under D6's 10 core-hour cap.
+- **P8 fails at k_min = 1,** so 1 leaves D-F18-2's candidates. SD(R1)/SD(raw) and MSE ratio:
+  a1 1.035 / 1.071, a5 (in sample) 1.097 / 1.202, a7 1.041 / 1.085, a10 1.037 / 1.074. At
+  k_min = 5 (`p04_extra`): a1 1.015 / 1.030, a7 1.012 / 1.023, a10 1.025 / 1.051 (R = 120,
+  MSE paired SD about 0.03), a5 1.045 / 1.091. On a6, R1 at k_min = 1 raises the SD by 6.5%, to
+  a8's level: calibration gives up the extra efficiency of a correct parametric Q. The cost is
+  the weight on few treated rows: max α* × (auto bound) has its 99th percentile at 4.9 (a1) and
+  7.9 (a5) at k_min = 1, and 2.2 and 2.6 at k_min = 5.
+- **Mutations.** M2 reads 0.18-0.21 of a8 (coverage 0.30); M3 0.08-0.29. Both fire grossly. The
+  strict-pooling mutation equals R1 on this law (no level set straddles R and the high region in
+  93.5% of draws), so it is not a witness here; U6(a)'s synthetic witness carries it.
+
 **Step 2: owner card.** D1, D2 (re-asked with P7, P8 and the regeneration list from the study
 registry), D5, D7, D8, D9 and D10, with P04's numbers. D11 can go first, before P04 (section 7).
 
 **Step 3: library implementation (branch `claude/x151-f18-calibrated-g`).**
 
 - New module `src/cleverly/estimators/_propensity_calibration.py`: the constrained PAVA of
-  section 4.1, the bound rule of 4.2, and D9's pair calibration. Wire it as section 4.3 lists,
-  including `bootstrap=` resamples and the `treatment_probabilities=` pass-through. Add D4's
-  column if chosen.
+  section 4.1, the bound rule of 4.2, and D9's pair calibration. Wire it as section 4.3 lists
+  (the IC and the counts read α*; targeting reads raw ĝ), including the
+  `treatment_probabilities=` pass-through. Add D4's column.
 - Join `tests/docs_map.py` and a tier list in `tests/tiers.py` for the new unit module. Record in
-  `docs/architecture-invariants.md` that one calibrated α* feeds targeting, the IC and the counts,
-  that the auto setting truncates neither before nor after calibration, and that a numeric bound
-  truncates the calibrated propensity (D7).
+  `docs/architecture-invariants.md` that one calibrated α* feeds the IC and the counts while
+  targeting keeps the raw, bounded ĝ, that the auto setting truncates α* neither before nor after
+  calibration, and that a numeric bound truncates both ĝ (as today) and α* (D7).
 - `PROPENSITY_CALIBRATION_MIN_TREATED` in `_inference_status.py` carries the provenance comment
   the other constants carry (filled at step 4).
 
@@ -403,9 +489,9 @@ Unit tests (`tests/unit/test_propensity_calibration.py`):
   unchanged, and
   clipping them first (D7 option 3) must fail. The fit records max α* × (auto bound).
 - **U8, known g.** A supplied `treatment_probabilities=` is used unchanged.
-- **U9, bootstrap.** Each resample recalibrates: U1's per-level-set balance holds on each
-  resample's own rows, which is true only if calibration ran on that resample (a resample that
-  refits ĝ without calibrating also moves α*, so a difference test would not tell them apart).
+- **U9, the estimate does not move.** On a fixture with a penalized ĝ, the point estimate with
+  calibration on equals the one with it off to 1e-12, while the IC variance differs; a mutation
+  that feeds α* to targeting must fail. A `bootstrap=` fit's interval is unchanged by the switch.
 - **U10, storage.** The calibrated binary propensity has `simplex=False` and `bounded` clips per
   column; the ATE reads each arm's own calibration.
 
@@ -414,17 +500,25 @@ Run the new module's tests and the touched modules' tests locally; CI runs the f
 
 **Step 4: development selection D-F18-2 (k_min).**
 
-- Candidates: k_min ∈ {1, 5, 10, 20}, treated rows (treated clusters on clustered fits). The
-  value 1 means the invariant alone. The bound rule is fixed by D7, not tuned.
+- Candidates: k_min ∈ {1, 5, 10, 20}, treated rows (treated clusters on clustered fits). P8's
+  stop rule dropped 1 for R1, whose estimator it degrades; under R1v the estimator does not move,
+  so 1 returns, and over-width decides instead. No candidate reaches a cell's typical t_R (27 / 36 / 47 at the 5th /
+  50th / 95th percentile on the scale law), where a level set would have to straddle R and the
+  high region (section 4.1's failure mode (ii)); a candidate above a cell's 5th-percentile t_R is
+  read on that cell as a straddle witness only. Each candidate reports its straddle share per
+  cell. Under D1's option 2 (R1), P8's MSE bound joins the rule, and a cell where no candidate
+  meets it (P04: a5 in sample at 1.09 and a10 at 1.051 at k_min = 5) goes to the owner as a card.
+  The bound rule is fixed by D7, not tuned.
 - Pool: the sparse-arm-support gated cells, the two scale cells, `scale_IS`, `scale_rigidQ`,
   `scale_noise30`, and D7's reported witness cells (section 4.2), on development seeds
   `[18, 5, ...]`, R = 600 per cell. One fit per draw; the candidates, and the raw-ĝ
   auto-truncated replay that D7's rule reads against, are post-processings with re-targeting.
   The reported witnesses enter D7's rule, not the k_min rule's bars.
-- Rule: the smallest k_min where every cell's coverage is at least 0.940 (a margin of 0.005
-  over the gate's 0.935, about half a coverage SE at R = 600), the pooled bar of 0.945 holds, the
-  median shipped SE/SD on the gated cells rises by no more than 0.03 over main, and P8's SD and
-  MSE bounds hold. Report per cell the share of fits whose SE exceeds the cell's SD by more than
+- Rule: among candidates where every cell's coverage is at least 0.940 (a margin of 0.005 over
+  the gate's 0.935, about half a coverage SE at R = 600), the pooled bar of 0.945 holds and the
+  median shipped SE/SD on the gated cells rises by no more than 0.03 over main, take the one with
+  the smallest pooled mean shipped SE/SD (the narrowest valid interval; P04b reads k_min = 5
+  1-5% narrower than 1); ties go to the smaller k_min. Report per cell the share of fits whose SE exceeds the cell's SD by more than
   15%, and the quantiles of max α* × (auto bound), so F5 gets distributions, not medians.
 - If F5's 0.2.12 selection (step 5) is ready to run, select k_min jointly with its multiplier as
   one more factor. Otherwise select k_min first on today's multiplier, and **after F5's selection
@@ -443,7 +537,7 @@ F18, carrying F5's replacement). File the forecast from D-F18-2's held-out block
 nominal or from the selecting draws (section 5, pass probability), and get an Opus design
 review.
 
-**Step 7: one registered run (amend `sparse-arm-support` as revision F18).** R1 and F5's
+**Step 7: one registered run (amend `sparse-arm-support` as revision F18).** R1v and F5's
 replacement move every cell, so the whole study reruns on fresh seeds: 172,400 replicates plus
 the SL block, about 8 core-hours plus SL, and about 6 more for the cells and controls below.
 Added cells, cross-fitted unless stated:
@@ -463,7 +557,7 @@ Added cells, cross-fitted unless stated:
 
 The D2-learner ladder stops at 8,000 because at 16,000 the auto bound (0.0041) exceeds the scaled
 true propensity (0.00325), a truncation-bias law on main. `scale_n32000` keeps `lo` above the
-bound so main and R1 read the same law.
+bound so main and R1v read the same law.
 
 Gates per new gated cell, on supported fits of EY1 and the ATE (the ATT on `A3_ATT`): coverage
 ≥ 0.935 and shipped SE/SD ≥ 0.93. The existing gates are unchanged. Clustered cells, including
@@ -471,13 +565,13 @@ the `ct` cells kept from the registered study, report the level-set count per fi
 clusters, and they are the witness for cluster-assigned treatment.
 
 **Pass probability.** At a true coverage of 0.95 and R = 2,000, the coverage SE is 0.0049 and
-P(cov ≥ 0.935) = 0.999 per test. A perfect fix is not assumed: if R1 reaches SE/SD 0.97
+P(cov ≥ 0.935) = 0.999 per test. A perfect fix is not assumed: if R1v reaches SE/SD 0.97
 (coverage 0.9427, SE 0.0052), P is 0.931 per coverage test, and 0.931¹⁴ = 0.37 over the 14
 coverage tests (independent). The 14 SE/SD ≥ 0.93 tests double the count; each passes with
 P ≈ 0.995 at 0.97 (relative SE 0.016), so the joint figure is about 0.34, somewhat better under
 correlation. The declaration therefore files each test's probability from D-F18-2's held-out
 coverage and SE/SD, and states the joint figure **together with the
-existing gates' forecasts, recomputed under R1 and F5**, since every cell moves. If the joint
+existing gates' forecasts, recomputed under R1v and F5**, since every cell moves. If the joint
 figure is under the owner's bar, the new cells' R rises; the gates do not loosen.
 
 **Controls** on `scale_L0.0065_noid`. Each fires on **both** EY1 and the ATE, read on the gate's
@@ -503,43 +597,43 @@ registered draws as confirmation; it does not re-ask D7.
   rule, the bound semantics of D7, and the scopes left out (D3, D5, D9). Cite vdL et al. in
   `docs/references.md` for balance and the estimator only (section 2). Close the finding and
   update the roadmap.
-- The library-wide regeneration runs **once**, for R1 and F5's replacement together, after the
+- The library-wide regeneration runs **once**, for R1v and F5's replacement together, after the
   post-release reruns Q1 to Q5 (RUN pinned at 08a5e5ac), which validate 0.2.11 and stay valid for
   it. The PR body lists the regenerated studies from the study registry.
 
 ## 6. Interaction with the 0.2.12 F5 multiplier replacement
 
 The F5 factor m = 1 + (2 + b)/c and its allowance b were selected against today's plug-in SE,
-and the docs say b covers "learner shrinkage of the propensity in the sparse stratum", which R1
-removes at the source. R1 changes both inputs of the factor: the base SE rises where ĝ is
+and the docs say b covers "learner shrinkage of the propensity in the sparse stratum", which R1v
+removes from the variance. R1v changes both inputs of the factor: the base SE rises where ĝ is
 unbalanced, and c reads α*'s flatter weights, moving toward the treated count. The over-width reds
-(SE/SD 1.09-1.3 at few clusters, up to 1.2 on case-control) are owned by X151-F5. R1 can raise
+(SE/SD 1.09-1.3 at few clusters, up to 1.2 on case-control) are owned by X151-F5. R1v can raise
 them through fragmentation (review 1 read calibrated plug-ins up to 1.17 of balanced, about 1.08
 in SE, before the factor; vdL's ACIC setting 18 IC-TMLE covers 1.00), and lower them where
 cross-fit noise in ĝ inflated the weights.
 
 - **Rule:** F5's 0.2.12 selection runs on the calibrated SE, after D-F18-2 or jointly with k_min.
   It must not tune against the uncalibrated SE.
-- `ARM_SUPPORT_FLOOR_IN_SAMPLE` = 160 exists because in-sample g overfits a sparse arm. R1
+- `ARM_SUPPORT_FLOOR_IN_SAMPLE` = 160 exists because in-sample g overfits a sparse arm. R1v
   addresses that cause, so F5's selection re-reads the in-sample rungs.
 - F18 therefore ships when F5's 0.2.12 work ships (D10), and D11's interim text covers 0.2.11
   users until then.
 
 ## 7. Recommended route
 
-Take **R1, isotonic-calibrated propensity weights** under the treated-row invariant (D8), with
-no truncation under the auto setting and a user bound applied after calibration (D7), used for
-targeting, the IC and the counts. Choose k_min by D-F18-2 and F5's multiplier on the calibrated SE, then run the
-amended sparse-arm-support study once with both. Ship D11's interim doc text now.
+Take **R1v, the calibrated variance**: isotonic-calibrated propensity weights under the
+treated-row invariant (D8), with no truncation of α* under the auto setting and a user bound
+applied after calibration (D7), used by the IC and the counts, while targeting keeps the raw,
+bounded ĝ. Choose k_min by D-F18-2 and F5's multiplier on the calibrated SE, then run the amended
+sparse-arm-support study once with both. D11's interim doc text has shipped (#1225).
 
-R1 is learner-agnostic (a 1-D post-processing of ĝ, whatever the learner), has a first-hand
-source for its balance, and for the estimator's efficiency under strong positivity (vdL C2),
-which F18's law violates by design. It keeps the estimator and its variance
-on one nuisance, and removes the propensity-shrinkage term that the F5 allowance only
-approximated. Its interval claim rests on this plan's derivation and the registered study, not on
-the source. Its cost is regeneration, not computation.
+R1v is learner-agnostic (a 1-D post-processing of ĝ, whatever the learner) and has a first-hand
+source for its balance. It estimates the variance the estimator actually has, the true-g
+plug-in (P04, P04b), and leaves the estimate alone, so it costs no precision. Its interval claim
+rests on this plan's derivation and the registered study, not on the source. Its cost is
+regeneration, not computation.
 
-**D11 interim text** for `inference.md`, replacing "(X151-F18, under diagnosis)": "At n = 8,000 on
+**D11 interim text** (merged in cleverly-tmle #1225) for `inference.md`, replacing "(X151-F18, under diagnosis)": "At n = 8,000 on
 a law with 120 sparse covariate strata, supported ATE and treated-mean intervals with counts well
 above 20 covered 0.913 to 0.919, with an SE ratio near 0.87 (X151-F18). The shortfall comes from
 the propensity fit where a small, fixed number of treated rows (about 36 here) sits in a large
@@ -554,23 +648,26 @@ interval can be short when few treated rows inform a large low-propensity region
 Each decision is written for a card: the question, options with a label and a one-sentence
 consequence, the recommended option, and a one-sentence reason.
 
-**D1. Which remedy: calibrated weights for the estimate and the SE (R1), or the SE only (R1v)?**
-1. *R1: calibrate estimate and SE.* Point estimates move wherever g is estimated; the SE tracks the
-   weights the estimator uses, exact or conservative unless level sets straddle regions.
-2. *R1v: calibrate the SE only.* No point estimate moves and less regenerates, but the SE and the
-   estimator read different weights: wide where g is biased up, short where it is biased down.
+**D1 (re-asked 2026-12-19 after P04 and P04b). Switch the F18 fix to calibrating only the SE (R1v)?**
+1. *R1v: calibrate the SE only.* Estimates stay as they are; coverage 0.95-0.97 on all 8 arms,
+   a misspecified outcome model included; SE/SD 1.01-1.07 at a minimum of 5 treated rows.
+2. *Keep R1: estimate and SE.* Same coverage, but estimates lose precision: MSE 2-9% higher at
+   k_min 5, up to 20% at 1; no arm showed a gain.
 
-Recommend 1: one nuisance feeds the estimator and its variance, and vdL Theorems 2-3 back the
-calibrated estimator under positivity; R1v has no sign guarantee.
+Recommend 1: P04 and P04b show the estimator ignores the fitted propensity, even with a wrong
+outcome model, so recalibrating the estimate only adds variance. (The first answer, 2026-12-19
+06:40Z, chose R1 on rev 4's premise that P04 refuted.)
 
-**D2. Should calibration be on by default? (Re-asked with P04's P7 and P8.)**
-1. *On by default.* Every estimated-g TMLE result moves and regenerates; every user's propensity
-   learner gets the protection.
-2. *Opt-in keyword.* `calibrate_propensity=True`; defaults are unchanged, but supported default
-   fits can stay short and need an R5 label rule to be honest.
+**D2 (asked 2026-12-19 with P04's numbers). Turn the calibrated SE on by default for TMLE and DRTMLE?**
+1. *On by default.* Every estimated-propensity TMLE/DRTMLE interval changes, about 61 studies
+   (F5's `probes/r51_regen.py` list less AdaptiveIPTW, C-TMLE and known-mechanism studies, about
+   2,180 of its 2,400 core-hours), all inside F5's joint rerun, so no extra compute.
+2. *Opt-in keyword.* Defaults are unchanged, but supported default fits stay short (the default
+   library reads 0.92 of its known-propensity SE, P7) and need an R5 label rule. A correctly
+   specified, unpenalized g still reads short under the auto bound's clip (step 1, Outcome).
 
-Recommend 1, provisionally: users bring their own propensity learners, so the library cannot tell
-which fits are affected; re-ask with P7's SE and P8's SD, MSE and max-weight readings.
+Recommend 1: the default learner library also falls short, and the library cannot tell which
+user learners are affected.
 
 **D3. Calibrate the missing-outcome observation probability too?**
 1. *No: file a follow-up finding.* Missing-outcome fits keep a raw observation weight and the docs
@@ -589,7 +686,7 @@ shortfall there yet.
 Recommend 1: it shows a user when their learner's propensity was off where it mattered.
 
 **D5. Which estimators that fit their own g get calibration?**
-1. *TMLE and DRTMLE; limit for others.* DRTMLE is calibrated and its grid rows regenerate and gate
+1. *TMLE and DRTMLE; limit for others.* DRTMLE's SE is calibrated and its grid rows regenerate and gate
    it; AdaptiveIPTW, CTMLE and RieszTMLE keep their g with a stated F18 limit.
 2. *TMLE only; limit for the rest.* DRTMLE keeps its raw g with a stated limit; less to validate.
 3. *All four.* Also post-calibrates CTMLE's collaborative g, AdaptiveIPTW's targeted g and a Riesz
@@ -607,15 +704,16 @@ select their own g, and AdaptiveIPTW falls under the 2026-11-14 rule.
 Recommend 1: D2 moves every estimated-g result in the library and should rest on that number.
 
 **D7. What does `g_bounds` mean once the propensity is calibrated?**
-1. *Auto: no clip; user bound after.* Sparse weights stay N_L/t_L, but the auto bound no longer
-   bounds weights (ATE family or the ATT's 0.025); k_min is the guard; a numeric bound truncates.
+1. *Auto: no clip; user bound after.* The variance's sparse weights stay N_L/t_L, and the auto
+   bound no longer bounds them (the estimator keeps it); k_min is the guard; a numeric bound truncates.
 2. *Any bound after calibration.* Keeps the default weight ceiling, but the auto bound re-truncates
    the sparse region in at least 39% of scale-law draws, and F18 returns there.
 3. *Clip raw g, then calibrate.* Clipping before a rank-only calibration bounds no weight and can
    pool the sparse region with its neighbours; a user's g_bounds stops bounding weights.
 
 Recommend 1: the weight is an observed level-set frequency, not an extrapolated 1/g; D7 is
-re-asked before the run if a witness cell loses coverage or MSE against today's estimator.
+re-asked before the run if a witness cell loses coverage against today's interval. (Answered
+2026-12-19, option 1. Under R1v it governs only the variance's weights, so it stands.)
 
 **D8. How are level sets with no treated row handled?**
 1. *Every level set holds a treated row.* A constrained PAVA merges each deficient block into the
@@ -642,7 +740,7 @@ that carry the weight: reference rows for the ATT, arm-a rows for the ATC.
 **D10. Run the registered study once, with F5's replacement, or twice?**
 1. *One joint run with F5's change.* One sparse-arm-support run (about 14 core-hours) and one
    library regeneration (about 2,400 core-hours, shared with F5); F18 waits for F5's selection.
-2. *Two runs: F18 now, F5 later.* F18 ships sooner, but the study and every study R1 moves
+2. *Two runs: F18 now, F5 later.* F18 ships sooner, but the study and every study R1v moves
    regenerate again once F5 re-selects its multiplier on the calibrated SE.
 
 Recommend 1: F5 must re-select on the calibrated SE, so a separate F18 run would be invalidated.
