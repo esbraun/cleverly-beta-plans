@@ -12,7 +12,7 @@ from cleverly._support import registered_rows
 random.seed(712)
 root = Path(cleverly.__file__).resolve().parents[2]
 sys.path.insert(0, str(root))
-from tests.studies.evidence.registry import registered
+
 
 def plain(x):
     if isinstance(x,type):
@@ -32,28 +32,32 @@ def records(path, cols):
         return []
     with path.open(encoding='utf-8-sig', newline='') as f:
         return [{k:r[k] for k in cols if r.get(k)} for r in csv.DictReader(f)
-                if r.get("implementation","cleverly") == "cleverly"]
+                if r.get("implementation","cleverly") in (subject, "cleverly")]
 
 rows = registered_rows()
 refs = {s for r in rows for s in r.evidence}
-reg = {s.slug:s for s in registered()}
+reg = {}
+for m in (root/'tests/canonical').glob('*/manifest.json'):
+    meta = json.loads(m.read_text(encoding='utf8'))
+    if meta.get("slug") in refs:
+        reg[meta["slug"]] = m
 out = Path(__file__).resolve().parents[2] / 'runs/D'
 out.mkdir(parents=True, exist_ok=True)
-print("Expected 459 unique rows, observed",len(rows),len({r.id for r in rows}),"studies",len(refs),"expected no unregistered",sorted(refs-reg.keys()),flush=True)
+print("Expected 459 unique rows, observed",len(rows),len({r.id for r in rows}),"studies",len(refs),"expected no unmatched slugs",sorted(refs-reg.keys()),flush=True)
 grid = {}
 for slug in sorted(refs & reg.keys()):
-    s = reg[slug]
-    path = s.artifacts
+    path = reg[slug].parent
     manifest = path/'manifest.json'
-    config = json.loads(manifest.read_text(encoding='utf8')).get('configuration',{}) if manifest.exists() else {}
+    meta = json.loads(manifest.read_text(encoding='utf8'))
+    config = meta.get('configuration',{}).copy()
+    sources = [f for f in meta.get("study_module_sha256",{}) if "evidence/" not in f]
+    subject = meta.get("generated_with",{}).get("subject",{}).get("implementation","cleverly")
     for key in ['seed','resampling_seed','margins','failure_bound','scenario_seed_owners']:
         config.pop(key, None)
     primary = records(path/'summary.csv', ('scenario','estimand','n','replicates'))
     props = records(path/'properties.csv', ('property','cell','role','n','rate_sizes','replicates','passed'))
-    grid[slug] = dict(folder=path.relative_to(root).as_posix(), runner=s.runner_module,
-                      properties_module=s.properties_module, declared_n=s.n, scenarios=s.scenarios,
-                      scenario_n=s.scenario_n, property_cells=s.property_cells, config=config,
-                      primary=primary, props=props)
+    grid[slug] = dict(folder=path.relative_to(root).as_posix(), sources=sources,
+                      declared_n=config.get("n"), config=config, primary=primary, props=props)
     if not props and not primary:
         print("custom",slug, sorted(p.name for p in path.glob('*.csv')))
 for name, table in [('rows',{r.id:r for r in rows}),('studies',grid)]:
