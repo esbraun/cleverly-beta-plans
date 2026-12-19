@@ -2,6 +2,19 @@
 
 ## Current state
 
+### 2026-12-19 16:30Z (handoff note)
+
+- **P04 done** (all 9 arms, plans `fixes/F18/probes/p04_out/`), plus P04b (misspecified-Q arm a9)
+  and P04c (replay-only R1s vs R1v, 6 arms x 600 and a10 x 40), run in this thread. Plan rev 5
+  merged (plans #1726, three Opus review rounds): the estimator self-normalizes in R, so the
+  remedy moved from R1 to **R1s** (variance weights: calibrated level per level set, shape of the
+  auto-bounded ĝ; estimate unchanged).
+- **Cards waiting on Eric:** D1 re-asked (R1s / R1v / R1, recommend R1s), D2 (default on). The
+  earlier R1v D1 card was withdrawn.
+- **Next:** on the answers, write the D-F18-2 brief (step 4; candidates k_min 1/5/10/20, rule in
+  plan step 4) and start step 3 (library branch `claude/x151-f18-calibrated-g`). Q4/Q5 still need
+  the laptop.
+
 ### 2026-12-19 08:35Z (handoff note)
 
 - **F18 cards all answered** (Eric 06:40Z, every recommended option; D2 re-asked after P04).
