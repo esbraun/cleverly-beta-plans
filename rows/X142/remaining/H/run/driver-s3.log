@@ -14,3 +14,4 @@ r-n20000-152-mtp ok 88 s
 a-lib-mtp-w60-B93-n500-rss ok 6886 s
 a-lib-sdr_mtp-w60-B93-n500-rss ok 13605 s
 a-lib-sdr_mtp-w100-B40-n500-rss ok 1273 s
+a-lib-sdr_mtp-w100-B40-n500-traced ok 1913 s
