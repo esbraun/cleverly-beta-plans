@@ -9,15 +9,75 @@
 
 ## Summary
 
-Pilots complete for the original design. Main checks pending. No pilot-based findings.
+An ordinary point TMLE interval labelled supported gave a confident wrong sign under randomized treatment and a rare, high-cost outcome. In the lognormal case it covered the true effect in 74% of samples. The same learner specifications and sample size gave 95.6% coverage with Gaussian noise. The models represent the true conditional means in both cases. The evidence gap concerns the interval's finite-sample reliability for this outcome distribution. Review pending.
+
+| id | severity | confidence | lens | area | title |
+| --- | --- | --- | --- | --- | --- |
+| E-001 | S1 | confirmed | validity | POINT | Supported point ATE intervals can reverse the sign of a rare-cost effect |
 
 ## Confidence scorecard
 
-Pending.
+| family or tool | high-stakes ready? (yes / with stated caveats / no) | validity | seams | scale envelope reached? | decisive findings |
+| --- | --- | --- | --- | --- | --- |
+| Ordinary point TMLE for an unbounded continuous ATE | no for rare-cost outcomes | 74% coverage under lognormal shocks, 95.6% in the normal comparator | The result gives no tail caveat | see H1 | E-001 |
 
 ## Findings
 
-Pending.
+### E-001: Supported point ATE intervals can reverse the sign of a rare-cost effect
+
+- **Severity:** S1
+- **Confidence:** confirmed
+- **Lens:** validity
+- **Area:** POINT
+- **Component:** Ordinary point TMLE with an unbounded continuous outcome, in-sample linear outcome and logistic treatment fits, skew-widened 95% interval.
+- **Location:** `src/cleverly/_support_rows.py:72,342-345` defines `CONTINUOUS` as `("gaussian", "unbounded")` and maps it to `point_row("T01", ["canonical-tmle"], ...)`. `src/cleverly/_support.py:1992` assigns `"unbounded"` when no bounds are provided. `src/cleverly/inference/influence.py:2085-2096` invokes `skew_widened_ci` using the sample curve's df and acceleration.
+
+**What is wrong.** The lognormal-shock cell covered in 370/500 draws (.740, MCSE .0196, one-sided exact p=5.50×10⁻⁵⁵). Every interval read supported. No population subgroup, rare treatment, sparse arm weights or model misspecification are needed. The support reason says “Row T01.continuous covers this configuration” and mentions nuisance convergence. The returned limits tuple is empty. All 130 misses occurred without an inference warning.
+
+**Why it is wrong.** [Read the support label](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/user-guide/reading-output.md#read-the-support-label) says a supported setup has passed a similar simulation. The [licensing study](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/canonical-point-treatment-tmle.md#accuracy-against-known-truth) measured a **bounded** continuous law. The [quickstart](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/getting-started/quickstart.md#what-the-result-means) acknowledges the gap. [Asymmetric intervals, Limitations](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/asymmetric-wald-intervals.md#limitations) reports 0.922 coverage for lognormal skewness 11.2 in a subgroup of about 200. The added evidence is much greater loss for the whole population at n=2,000, without the caveat reaching the result.
+
+**Reproduction.**
+
+```python
+import numpy as np, pandas as pd
+from sklearn.linear_model import LinearRegression, LogisticRegression
+from cleverly import CausalStudy, PointTreatment, ATE
+
+def draw(cell, r):
+    s = np.random.SeedSequence([20261219, cell, r])
+    g = np.random.default_rng(s)
+    w = g.normal(size=2000)
+    a = g.binomial(1, .5, 2000)
+    y = w + .25*a + .1*g.normal(size=2000)
+    if cell == 1:
+        y += a*(np.exp(3*g.normal(size=2000)-4.5)-1)
+    if cell == 10:
+        y += 1000*a*g.binomial(1, .001, 2000)-a
+    d = PointTreatment(outcome="Y", treatment="A", adjustment=("W1",))
+    f = pd.DataFrame(dict(W1=w, A=a, Y=y))
+    e = CausalStudy(f, design=d).identify(ATE(reference=0)).estimate(
+        outcome_learner=LinearRegression(),
+        treatment_learner=LogisticRegression(C=np.inf, max_iter=1000),
+        cross_fit=False, random_state=int(s.generate_state(1)[0]))["ate"]
+    return e.support.label, e.psi, *e.ci
+
+for i in (0, 1, 10):
+    draws = [draw(i, r) for r in range(500)]
+    print(i, sum(label == "supported" for label, *_ in draws),
+          sum(lo <= .25 <= hi for _, _, lo, hi in draws))
+```
+
+Run `../efa-env/Scripts/python.exe -B external-review/external-follow-up-audit/probes/E/stress.py main 0 1 10` from the plans root with the thread settings in the header. Expected coverage is about 475/500. In cell 1, r=4 gives −.325 with interval [−.489, −.121] against truth +.25. The matched Gaussian control covered in 478/500.
+
+The truth is .25 in all three cells. The shock has conditional mean zero. Completing the square gives exp(3z−4.5)φ(z)=φ(z−3), integrating to 1, with half the mass above z=3. The binary shock has expectation 1000 × .001 − 1 = 0. The probability of observing no treated binary shock is (1−.5 × .001)^2000 ≈ .368. In those draws the observed treatment contrast is centered near −.75. No estimator can infer the size of this unobserved component just from those samples. This finding concerns the confidence communicated by the interval label.
+
+**Impact.** A cost analysis can report a statistically significant saving even though the intervention increases expected cost. The example uses randomized treatment and correctly specified low-dimensional models.
+
+**Suggested fix.** Limit the support claim to measured outcome regimes and explain rare-cost risk where the estimate is displayed. An empirical skewness check alone cannot detect a component that was never sampled.
+
+**Related.** X151-F5 and X151-F18 concern arm-weight concentration. Here each row has propensity .5 and the rare component is in the outcome.
+
+---
 
 ## Scale-envelope table
 
@@ -25,7 +85,9 @@ See H1 and H2.
 
 ## Support-label scope table
 
-See D.
+| support row | dimensions the label conditions on | grid its study measured | unmeasured dimensions a user can vary | probed? | finding |
+| --- | --- | --- | --- | --- | --- |
+| T01.continuous | in-sample point TMLE, unbounded Gaussian family on this route | canonical-tmle bounded continuous outcome with effect modification | tail weight, rare treatment-specific outcome shocks | yes | E-001 |
 
 ## Journey reports
 
@@ -33,9 +95,15 @@ See B1–B6.
 
 ## Regression of earlier fixes
 
-Cell 3 extends X151-F5/F18. The pinned version returned an experimental label in the pilot.
+| earlier id | still reproduces? | close variant fails? | EFA id |
+| --- | --- | --- | --- |
+| X151-F5, X151-F18 | see R for original cells | Cell 3 addresses weak overlap separately. E-001 has no rare treatment arm. | — |
 
 ## Coverage
+
+| workstream | covered in depth | skimmed | not covered (and why) |
+| --- | --- | --- | --- |
+| E | Ordinary point TMLE ATE, inference stress checks | Prior X151 fixes | Generalization to other estimands or methods requires separate laws and checks |
 
 ### Design and pilot exclusions
 
@@ -45,10 +113,22 @@ The preregistrations are [E-1](briefs/E-1.md), [E-2](briefs/E-2.md) and [E-3](br
 * Cell 7 labelled the result experimental. Reading .ci raised CapabilityError explaining the three-effective-cluster minimum. With sizes 19 × 10 and 310, 500²/(19 × 10² + 310²) = 2.55. Cell 11 instead uses sizes 19 × 20 and 120, with 11.36 effective clusters overall.
 * All remaining cells keep their assigned draws without replacement. The C argument to scikit-learn produced a FutureWarning about deprecation. The JSON counts it separately from inference warnings.
 
+### Monte Carlo results
+
+Each main cell uses 500 independent draws. Coverage h has MCSE sqrt(h(1−h)/m), with m the usable intervals, .00975 at nominal coverage and m=500. The one-sided exact lower-tail Binomial(m,.95) alarm is p<.001. A p in [.0001,.01] triggers one 2,000-draw repeat, with p<.001 required on that repeat. Bias is the mean estimate minus truth and has MCSE sample SD/sqrt(m), with an alarm above 3.5 MCSE absolute. Groups under 500 and lognormal bias are descriptive. The width mutation halves both distances to the point estimate. The bias mutation shifts estimates by ten sample SD away from truth. See the [per-cell summaries](probes/E/) for exact probabilities, labels, warnings and control results.
+
+| id | stress | labels | hits/m | coverage (MCSE) | bias (MCSE) | half-width hits |
+| --- | --- | --- | --- | --- | --- | --- |
+| 0 | normal comparator | supported | 478/500 | .956 (.0092) | .000115 (.000196) | 337 |
+| 1 | lognormal | supported | 370/500 | .740 (.0196) | .0694 (.0841) | 280 |
+
+| 9 | 50 categorical levels | supported | 474/500 | .948 (.0099) | .00405 (.00282) | 339 |
+Further cells underway.
+
 ## Areas that look sound
 
-The two pilot exclusions agreed with documented limits.
+The normal comparator and 50-level cell both passed their coverage and bias checks. Their halved intervals both triggered the alarm, as did the planted bias. The two pilot exclusions agreed with documented limits.
 
 ## Open questions
 
-Does the continuous interval's coverage hold far beyond the skewness reported under asymmetric-wald-intervals, Limitations?
+What tail assumptions can users substantiate before analysis for an outcome whose most expensive events may never occur in the sample?
