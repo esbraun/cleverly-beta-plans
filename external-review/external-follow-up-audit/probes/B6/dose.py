@@ -12,11 +12,12 @@ logit = LogisticRegression(max_iter=500)
 from cleverly.interventions import Shift
 from cleverly.dose_response import DoseResponse
 a = rng.uniform(0,5,n)
-m = .25*a + x + rng.normal(size=n)
-f = pd.DataFrame(dict(x=x,a=a,m=m,y=.5*a+.4*m+x+rng.normal(size=n)),index=range(n,2*n))
+m = .25*a + x + rng.uniform(-1,1,n)
+f = pd.DataFrame(dict(x=x,a=a,m=m,y=.5*a+.4*m+x+rng.uniform(-1,1,n)),index=range(n,2*n))
 design = dict(outcome='y', treatment='a',adjustment=('x',))
 s = cl.CausalStudy(f,design=cl.PointTreatment(**design,treatment_kind='continuous'))
-opts = dict(outcome_learner=LinearRegression(),treatment_learner=logit,n_folds=3,random_state=119)
+opts = dict(outcome_learner=LinearRegression(),treatment_learner=logit,n_folds=3,random_state=119,
+            q_bounds=(-3.,6.))
 shift = cl.ModifiedTreatmentPolicyEffect((Shift(0.,cap=None),Shift(.25,cap=4.)))
 r = look('shift, slope .6',lambda:s.identify(shift).estimate(**opts))
 inspect_result(r,refits=False)
@@ -30,3 +31,4 @@ def mediation():
     return study.identify(cl.InterventionalMediation()).estimate(**opts)
 med=look('continuous mediation expect explicit refusal',mediation)
 inspect_result(med)
+look('follow advice',lambda:cl.MediatedTreatment(**design,mediators=('m',),treatment_kind='continuous'))
