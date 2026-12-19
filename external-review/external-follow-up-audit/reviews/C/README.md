@@ -34,3 +34,19 @@ X157-F4 concerns a specific tilt requiring 0/1 coding. X151-F4 and X151-F15 conc
 coverage under difficult cluster mixtures. None describes a change on relabelling the
 same units. The scope, hard-stop, extension, evidence, few-cluster point estimands and
 runtime pages give no exception for explicit arm labels here.
+
+The [labels.py](../../probes/C/labels.py) [rerun](labels.txt) isolates clustering.
+The text and numeric ATE points matched exactly without clustering, including with
+sampling weights. With clustering, reference `'no'` raised `ValueError` in both cases at
+`tmle.py:10707`, before the estimate name is tested. The corresponding 0/1 ATE was
+0.0811963909 (`supported`) without weights and 0.0719256528 (`experimental`) with weights.
+The supported control did not return a wrong number. Retain S2 for the crash and for the
+experimental conditional intervals. The numeric example added to C agrees with the reruns.
+
+## C-002 · S3 confirmed
+
+I also reran [unused.py](../../probes/C/unused.py). The [output](unused.txt) shows that
+only the unused column label changed. Label `unused` succeeds and integer 1 raises
+`InvalidIntoExprError` inside `study.py:7181,9816`. The exception names a type but omits
+the offending label. X147-F5 used integers in specified model roles. This is the distinct
+unused-column path, an incomplete fix under the audit's named-error rule.
