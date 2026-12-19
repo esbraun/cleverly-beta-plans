@@ -48,7 +48,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 17.9,
+  "cost": 12.7,
   "origin": "rerun"
  },
  {
@@ -100,7 +100,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 37.9,
+  "cost": 26.8,
   "origin": "rerun"
  },
  {
@@ -126,7 +126,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 12.7,
+  "cost": 12.8,
   "origin": "rerun"
  },
  {
@@ -152,7 +152,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 17.9,
+  "cost": 12.8,
   "origin": "rerun"
  },
  {
@@ -204,7 +204,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 37.9,
+  "cost": 26.8,
   "origin": "rerun"
  },
  {
@@ -230,7 +230,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 23.2,
+  "cost": 34.9,
   "origin": "rerun"
  },
  {
@@ -256,7 +256,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 32.9,
+  "cost": 34.9,
   "origin": "rerun"
  },
  {
@@ -282,7 +282,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 49.2,
+  "cost": 73.8,
   "origin": "rerun"
  },
  {
@@ -308,7 +308,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 69.5,
+  "cost": 73.8,
   "origin": "rerun"
  },
  {
@@ -334,7 +334,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 42.1,
+  "cost": 204.3,
   "origin": "rerun"
  },
  {
@@ -360,7 +360,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 28.4,
+  "cost": 51.1,
   "origin": "rerun"
  },
  {
@@ -386,7 +386,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 77.2,
+  "cost": 306.5,
   "origin": "rerun"
  },
  {
@@ -412,7 +412,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 52.1,
+  "cost": 76.6,
   "origin": "rerun"
  },
  {
@@ -438,7 +438,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 9.0,
+  "cost": 12.7,
   "origin": "rerun"
  },
  {
@@ -464,7 +464,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 9.0,
+  "cost": 12.7,
   "origin": "rerun"
  },
  {
@@ -490,7 +490,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 11.2,
+  "cost": 15.8,
   "origin": "rerun"
  },
  {
@@ -516,7 +516,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 11.2,
+  "cost": 15.8,
   "origin": "rerun"
  },
  {
@@ -542,7 +542,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 14.2,
+  "cost": 20.1,
   "origin": "rerun"
  },
  {
@@ -568,7 +568,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 14.2,
+  "cost": 20.1,
   "origin": "rerun"
  },
  {
@@ -594,7 +594,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 17.9,
+  "cost": 12.7,
   "origin": "rerun"
  },
  {
@@ -620,7 +620,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 17.9,
+  "cost": 12.7,
   "origin": "rerun"
  },
  {
@@ -646,7 +646,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 22.3,
+  "cost": 15.8,
   "origin": "rerun"
  },
  {
@@ -672,7 +672,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 22.3,
+  "cost": 15.8,
   "origin": "rerun"
  },
  {
@@ -698,7 +698,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 28.4,
+  "cost": 20.1,
   "origin": "rerun"
  },
  {
@@ -724,7 +724,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 28.4,
+  "cost": 20.1,
   "origin": "rerun"
  },
  {
@@ -750,7 +750,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 19.0,
+  "cost": 26.8,
   "origin": "rerun"
  },
  {
@@ -776,7 +776,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 19.0,
+  "cost": 26.8,
   "origin": "rerun"
  },
  {
@@ -802,7 +802,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 23.6,
+  "cost": 33.4,
   "origin": "rerun"
  },
  {
@@ -828,7 +828,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 23.6,
+  "cost": 33.4,
   "origin": "rerun"
  },
  {
@@ -854,7 +854,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 30.1,
+  "cost": 42.5,
   "origin": "rerun"
  },
  {
@@ -880,7 +880,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 30.1,
+  "cost": 42.5,
   "origin": "rerun"
  },
  {
@@ -906,7 +906,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 37.9,
+  "cost": 26.8,
   "origin": "rerun"
  },
  {
@@ -932,7 +932,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 37.9,
+  "cost": 26.8,
   "origin": "rerun"
  },
  {
@@ -958,7 +958,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 47.3,
+  "cost": 33.4,
   "origin": "rerun"
  },
  {
@@ -984,7 +984,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 47.3,
+  "cost": 33.4,
   "origin": "rerun"
  },
  {
@@ -1010,7 +1010,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 60.1,
+  "cost": 42.5,
   "origin": "rerun"
  },
  {
@@ -1036,7 +1036,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 60.1,
+  "cost": 42.5,
   "origin": "rerun"
  },
  {
@@ -1062,7 +1062,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 42.1,
+  "cost": 59.5,
   "origin": "rerun"
  },
  {
@@ -1088,7 +1088,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 42.1,
+  "cost": 59.5,
   "origin": "rerun"
  },
  {
@@ -1114,7 +1114,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 52.4,
+  "cost": 74.2,
   "origin": "rerun"
  },
  {
@@ -1140,7 +1140,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 52.4,
+  "cost": 74.2,
   "origin": "rerun"
  },
  {
@@ -1166,7 +1166,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 66.7,
+  "cost": 94.3,
   "origin": "rerun"
  },
  {
@@ -1192,7 +1192,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 66.7,
+  "cost": 94.3,
   "origin": "rerun"
  },
  {
@@ -1218,7 +1218,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 84.2,
+  "cost": 59.5,
   "origin": "rerun"
  },
  {
@@ -1244,7 +1244,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 84.2,
+  "cost": 59.5,
   "origin": "rerun"
  },
  {
@@ -1270,7 +1270,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 104.9,
+  "cost": 74.2,
   "origin": "rerun"
  },
  {
@@ -1296,7 +1296,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 104.9,
+  "cost": 74.2,
   "origin": "rerun"
  },
  {
@@ -1322,7 +1322,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 133.4,
+  "cost": 94.3,
   "origin": "rerun"
  },
  {
@@ -1348,7 +1348,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 133.4,
+  "cost": 94.3,
   "origin": "rerun"
  },
  {
@@ -1374,7 +1374,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 16.4,
+  "cost": 34.9,
   "origin": "rerun"
  },
  {
@@ -1400,7 +1400,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 16.4,
+  "cost": 34.9,
   "origin": "rerun"
  },
  {
@@ -1426,7 +1426,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 20.5,
+  "cost": 43.4,
   "origin": "rerun"
  },
  {
@@ -1452,7 +1452,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 20.5,
+  "cost": 43.4,
   "origin": "rerun"
  },
  {
@@ -1478,7 +1478,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 26.0,
+  "cost": 55.3,
   "origin": "rerun"
  },
  {
@@ -1504,7 +1504,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 26.0,
+  "cost": 55.3,
   "origin": "rerun"
  },
  {
@@ -1530,7 +1530,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 32.9,
+  "cost": 34.9,
   "origin": "rerun"
  },
  {
@@ -1556,7 +1556,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 32.9,
+  "cost": 34.9,
   "origin": "rerun"
  },
  {
@@ -1582,7 +1582,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 40.9,
+  "cost": 43.4,
   "origin": "rerun"
  },
  {
@@ -1608,7 +1608,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 40.9,
+  "cost": 43.4,
   "origin": "rerun"
  },
  {
@@ -1634,7 +1634,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 52.1,
+  "cost": 55.3,
   "origin": "rerun"
  },
  {
@@ -1660,7 +1660,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 52.1,
+  "cost": 55.3,
   "origin": "rerun"
  },
  {
@@ -1686,7 +1686,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 34.8,
+  "cost": 73.8,
   "origin": "rerun"
  },
  {
@@ -1712,7 +1712,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 34.8,
+  "cost": 73.8,
   "origin": "rerun"
  },
  {
@@ -1738,7 +1738,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 43.3,
+  "cost": 91.9,
   "origin": "rerun"
  },
  {
@@ -1764,7 +1764,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 43.3,
+  "cost": 91.9,
   "origin": "rerun"
  },
  {
@@ -1790,7 +1790,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 55.1,
+  "cost": 116.9,
   "origin": "rerun"
  },
  {
@@ -1816,7 +1816,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 55.1,
+  "cost": 116.9,
   "origin": "rerun"
  },
  {
@@ -1842,7 +1842,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 69.5,
+  "cost": 73.8,
   "origin": "rerun"
  },
  {
@@ -1868,7 +1868,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 69.5,
+  "cost": 73.8,
   "origin": "rerun"
  },
  {
@@ -1894,7 +1894,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 86.6,
+  "cost": 91.9,
   "origin": "rerun"
  },
  {
@@ -1920,7 +1920,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 86.6,
+  "cost": 91.9,
   "origin": "rerun"
  },
  {
@@ -1946,7 +1946,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 110.2,
+  "cost": 116.9,
   "origin": "rerun"
  },
  {
@@ -1972,7 +1972,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 110.2,
+  "cost": 116.9,
   "origin": "rerun"
  },
  {
@@ -1998,7 +1998,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 77.2,
+  "cost": 163.7,
   "origin": "rerun"
  },
  {
@@ -2024,7 +2024,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 77.2,
+  "cost": 163.7,
   "origin": "rerun"
  },
  {
@@ -2050,7 +2050,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 96.1,
+  "cost": 203.9,
   "origin": "rerun"
  },
  {
@@ -2076,7 +2076,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 96.1,
+  "cost": 203.9,
   "origin": "rerun"
  },
  {
@@ -2102,7 +2102,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 122.3,
+  "cost": 259.5,
   "origin": "rerun"
  },
  {
@@ -2128,7 +2128,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 122.3,
+  "cost": 259.5,
   "origin": "rerun"
  },
  {
@@ -2154,7 +2154,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 154.3,
+  "cost": 163.7,
   "origin": "rerun"
  },
  {
@@ -2180,7 +2180,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 154.3,
+  "cost": 163.7,
   "origin": "rerun"
  },
  {
@@ -2206,7 +2206,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 192.3,
+  "cost": 203.9,
   "origin": "rerun"
  },
  {
@@ -2232,7 +2232,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 192.3,
+  "cost": 203.9,
   "origin": "rerun"
  },
  {
@@ -2258,7 +2258,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 244.6,
+  "cost": 259.5,
   "origin": "rerun"
  },
  {
@@ -2284,7 +2284,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 244.6,
+  "cost": 259.5,
   "origin": "rerun"
  },
  {
@@ -2310,7 +2310,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 9.0,
+  "cost": 12.7,
   "origin": "rerun"
  },
  {
@@ -2336,7 +2336,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 9.0,
+  "cost": 12.8,
   "origin": "rerun"
  },
  {
@@ -2362,7 +2362,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 9.0,
+  "cost": 25.5,
   "origin": "rerun"
  },
  {
@@ -2388,7 +2388,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 9.0,
+  "cost": 51.1,
   "origin": "rerun"
  },
  {
@@ -2414,7 +2414,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 12.4,
+  "cost": 17.5,
   "origin": "rerun"
  },
  {
@@ -2440,7 +2440,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 12.4,
+  "cost": 17.5,
   "origin": "rerun"
  },
  {
@@ -2466,7 +2466,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 12.4,
+  "cost": 25.5,
   "origin": "rerun"
  },
  {
@@ -2492,7 +2492,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 12.4,
+  "cost": 51.1,
   "origin": "rerun"
  },
  {
@@ -2518,7 +2518,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 17.9,
+  "cost": 12.7,
   "origin": "rerun"
  },
  {
@@ -2544,7 +2544,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 17.7,
+  "cost": 12.5,
   "origin": "rerun"
  },
  {
@@ -2570,7 +2570,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 17.9,
+  "cost": 12.8,
   "origin": "rerun"
  },
  {
@@ -2596,7 +2596,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 17.7,
+  "cost": 12.8,
   "origin": "rerun"
  },
  {
@@ -2622,7 +2622,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 17.9,
+  "cost": 25.5,
   "origin": "rerun"
  },
  {
@@ -2648,7 +2648,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 17.7,
+  "cost": 25.5,
   "origin": "rerun"
  },
  {
@@ -2674,7 +2674,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 17.9,
+  "cost": 51.1,
   "origin": "rerun"
  },
  {
@@ -2700,7 +2700,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 17.7,
+  "cost": 51.1,
   "origin": "rerun"
  },
  {
@@ -2726,7 +2726,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 24.7,
+  "cost": 17.5,
   "origin": "rerun"
  },
  {
@@ -2752,7 +2752,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 24.4,
+  "cost": 17.2,
   "origin": "rerun"
  },
  {
@@ -2778,7 +2778,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 24.7,
+  "cost": 17.5,
   "origin": "rerun"
  },
  {
@@ -2804,7 +2804,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 24.4,
+  "cost": 17.2,
   "origin": "rerun"
  },
  {
@@ -2830,7 +2830,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 24.7,
+  "cost": 25.5,
   "origin": "rerun"
  },
  {
@@ -2856,7 +2856,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 24.4,
+  "cost": 25.5,
   "origin": "rerun"
  },
  {
@@ -2882,7 +2882,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 24.7,
+  "cost": 51.1,
   "origin": "rerun"
  },
  {
@@ -2908,7 +2908,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 24.4,
+  "cost": 51.1,
   "origin": "rerun"
  },
  {
@@ -2934,7 +2934,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 19.0,
+  "cost": 26.8,
   "origin": "rerun"
  },
  {
@@ -2960,7 +2960,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 19.0,
+  "cost": 26.8,
   "origin": "rerun"
  },
  {
@@ -2986,7 +2986,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 19.0,
+  "cost": 51.1,
   "origin": "rerun"
  },
  {
@@ -3012,7 +3012,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 19.0,
+  "cost": 102.2,
   "origin": "rerun"
  },
  {
@@ -3038,7 +3038,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 26.2,
+  "cost": 37.0,
   "origin": "rerun"
  },
  {
@@ -3064,7 +3064,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 26.2,
+  "cost": 37.0,
   "origin": "rerun"
  },
  {
@@ -3090,7 +3090,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 26.2,
+  "cost": 51.1,
   "origin": "rerun"
  },
  {
@@ -3116,7 +3116,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 26.2,
+  "cost": 102.2,
   "origin": "rerun"
  },
  {
@@ -3142,7 +3142,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 37.9,
+  "cost": 26.8,
   "origin": "rerun"
  },
  {
@@ -3168,7 +3168,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 37.9,
+  "cost": 26.8,
   "origin": "rerun"
  },
  {
@@ -3194,7 +3194,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 37.9,
+  "cost": 51.1,
   "origin": "rerun"
  },
  {
@@ -3220,7 +3220,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 37.9,
+  "cost": 102.2,
   "origin": "rerun"
  },
  {
@@ -3246,7 +3246,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 52.3,
+  "cost": 37.0,
   "origin": "rerun"
  },
  {
@@ -3272,7 +3272,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 52.3,
+  "cost": 37.0,
   "origin": "rerun"
  },
  {
@@ -3298,7 +3298,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 52.3,
+  "cost": 51.1,
   "origin": "rerun"
  },
  {
@@ -3324,7 +3324,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 52.3,
+  "cost": 102.2,
   "origin": "rerun"
  },
  {
@@ -3350,7 +3350,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 16.4,
+  "cost": 34.9,
   "origin": "rerun"
  },
  {
@@ -3376,7 +3376,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 16.4,
+  "cost": 34.9,
   "origin": "rerun"
  },
  {
@@ -3402,7 +3402,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 16.4,
+  "cost": 38.3,
   "origin": "rerun"
  },
  {
@@ -3428,7 +3428,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 16.4,
+  "cost": 76.6,
   "origin": "rerun"
  },
  {
@@ -3454,7 +3454,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 22.7,
+  "cost": 48.1,
   "origin": "rerun"
  },
  {
@@ -3480,7 +3480,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 22.7,
+  "cost": 48.1,
   "origin": "rerun"
  },
  {
@@ -3506,7 +3506,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 22.7,
+  "cost": 48.1,
   "origin": "rerun"
  },
  {
@@ -3532,7 +3532,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 22.7,
+  "cost": 76.6,
   "origin": "rerun"
  },
  {
@@ -3558,7 +3558,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 32.9,
+  "cost": 34.9,
   "origin": "rerun"
  },
  {
@@ -3584,7 +3584,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 32.4,
+  "cost": 34.4,
   "origin": "rerun"
  },
  {
@@ -3610,7 +3610,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 32.9,
+  "cost": 34.9,
   "origin": "rerun"
  },
  {
@@ -3636,7 +3636,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 32.4,
+  "cost": 34.4,
   "origin": "rerun"
  },
  {
@@ -3662,7 +3662,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 32.9,
+  "cost": 38.3,
   "origin": "rerun"
  },
  {
@@ -3688,7 +3688,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 32.4,
+  "cost": 38.3,
   "origin": "rerun"
  },
  {
@@ -3714,7 +3714,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 32.9,
+  "cost": 76.6,
   "origin": "rerun"
  },
  {
@@ -3740,7 +3740,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 32.4,
+  "cost": 76.6,
   "origin": "rerun"
  },
  {
@@ -3766,7 +3766,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 45.4,
+  "cost": 48.1,
   "origin": "rerun"
  },
  {
@@ -3792,7 +3792,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 44.7,
+  "cost": 47.4,
   "origin": "rerun"
  },
  {
@@ -3818,7 +3818,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 45.4,
+  "cost": 48.1,
   "origin": "rerun"
  },
  {
@@ -3844,7 +3844,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 44.7,
+  "cost": 47.4,
   "origin": "rerun"
  },
  {
@@ -3870,7 +3870,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 45.4,
+  "cost": 48.1,
   "origin": "rerun"
  },
  {
@@ -3896,7 +3896,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 44.7,
+  "cost": 47.4,
   "origin": "rerun"
  },
  {
@@ -3922,7 +3922,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 45.4,
+  "cost": 76.6,
   "origin": "rerun"
  },
  {
@@ -3948,7 +3948,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 44.7,
+  "cost": 76.6,
   "origin": "rerun"
  },
  {
@@ -3974,7 +3974,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 34.8,
+  "cost": 73.8,
   "origin": "rerun"
  },
  {
@@ -4000,7 +4000,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 34.8,
+  "cost": 73.8,
   "origin": "rerun"
  },
  {
@@ -4026,7 +4026,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 34.8,
+  "cost": 76.6,
   "origin": "rerun"
  },
  {
@@ -4052,7 +4052,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 34.8,
+  "cost": 153.3,
   "origin": "rerun"
  },
  {
@@ -4078,7 +4078,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 48.0,
+  "cost": 101.8,
   "origin": "rerun"
  },
  {
@@ -4104,7 +4104,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 48.0,
+  "cost": 101.8,
   "origin": "rerun"
  },
  {
@@ -4130,7 +4130,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 48.0,
+  "cost": 101.8,
   "origin": "rerun"
  },
  {
@@ -4156,7 +4156,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 48.0,
+  "cost": 153.3,
   "origin": "rerun"
  },
  {
@@ -4182,7 +4182,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 69.5,
+  "cost": 73.8,
   "origin": "rerun"
  },
  {
@@ -4208,7 +4208,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 69.5,
+  "cost": 73.8,
   "origin": "rerun"
  },
  {
@@ -4234,7 +4234,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 69.5,
+  "cost": 76.6,
   "origin": "rerun"
  },
  {
@@ -4260,7 +4260,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 69.5,
+  "cost": 153.3,
   "origin": "rerun"
  },
  {
@@ -4286,7 +4286,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 96.0,
+  "cost": 101.8,
   "origin": "rerun"
  },
  {
@@ -4312,7 +4312,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 96.0,
+  "cost": 101.8,
   "origin": "rerun"
  },
  {
@@ -4338,7 +4338,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 96.0,
+  "cost": 101.8,
   "origin": "rerun"
  },
  {
@@ -4364,7 +4364,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 96.0,
+  "cost": 153.3,
   "origin": "rerun"
  },
  {
@@ -4390,7 +4390,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 9.0,
+  "cost": 12.7,
   "origin": "rerun"
  },
  {
@@ -4416,7 +4416,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 9.0,
+  "cost": 12.8,
   "origin": "rerun"
  },
  {
@@ -4442,7 +4442,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 9.0,
+  "cost": 51.1,
   "origin": "rerun"
  },
  {
@@ -4468,7 +4468,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 11.2,
+  "cost": 15.8,
   "origin": "rerun"
  },
  {
@@ -4494,7 +4494,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 11.2,
+  "cost": 15.8,
   "origin": "rerun"
  },
  {
@@ -4520,7 +4520,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 11.2,
+  "cost": 51.1,
   "origin": "rerun"
  },
  {
@@ -4546,7 +4546,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 14.2,
+  "cost": 20.1,
   "origin": "rerun"
  },
  {
@@ -4572,7 +4572,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 14.2,
+  "cost": 20.1,
   "origin": "rerun"
  },
  {
@@ -4598,7 +4598,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 14.2,
+  "cost": 51.1,
   "origin": "rerun"
  },
  {
@@ -4624,7 +4624,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 17.9,
+  "cost": 12.7,
   "origin": "rerun"
  },
  {
@@ -4650,7 +4650,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 17.9,
+  "cost": 12.8,
   "origin": "rerun"
  },
  {
@@ -4676,7 +4676,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 17.9,
+  "cost": 51.1,
   "origin": "rerun"
  },
  {
@@ -4702,7 +4702,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 22.3,
+  "cost": 15.8,
   "origin": "rerun"
  },
  {
@@ -4728,7 +4728,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 22.3,
+  "cost": 15.8,
   "origin": "rerun"
  },
  {
@@ -4754,7 +4754,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 22.3,
+  "cost": 51.1,
   "origin": "rerun"
  },
  {
@@ -4780,7 +4780,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 28.4,
+  "cost": 20.1,
   "origin": "rerun"
  },
  {
@@ -4806,7 +4806,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 28.4,
+  "cost": 20.1,
   "origin": "rerun"
  },
  {
@@ -4832,7 +4832,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 28.4,
+  "cost": 51.1,
   "origin": "rerun"
  },
  {
@@ -4858,7 +4858,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 19.0,
+  "cost": 26.8,
   "origin": "rerun"
  },
  {
@@ -4884,7 +4884,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 19.0,
+  "cost": 26.8,
   "origin": "rerun"
  },
  {
@@ -4910,7 +4910,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 19.0,
+  "cost": 102.2,
   "origin": "rerun"
  },
  {
@@ -4936,7 +4936,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 23.6,
+  "cost": 33.4,
   "origin": "rerun"
  },
  {
@@ -4962,7 +4962,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 23.6,
+  "cost": 33.4,
   "origin": "rerun"
  },
  {
@@ -4988,7 +4988,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 23.6,
+  "cost": 102.2,
   "origin": "rerun"
  },
  {
@@ -5014,7 +5014,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 30.1,
+  "cost": 42.5,
   "origin": "rerun"
  },
  {
@@ -5040,7 +5040,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 30.1,
+  "cost": 42.5,
   "origin": "rerun"
  },
  {
@@ -5066,7 +5066,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 30.1,
+  "cost": 102.2,
   "origin": "rerun"
  },
  {
@@ -5092,7 +5092,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 37.9,
+  "cost": 26.8,
   "origin": "rerun"
  },
  {
@@ -5118,7 +5118,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 37.9,
+  "cost": 26.8,
   "origin": "rerun"
  },
  {
@@ -5144,7 +5144,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 37.9,
+  "cost": 102.2,
   "origin": "rerun"
  },
  {
@@ -5170,7 +5170,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 47.3,
+  "cost": 33.4,
   "origin": "rerun"
  },
  {
@@ -5196,7 +5196,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 47.3,
+  "cost": 33.4,
   "origin": "rerun"
  },
  {
@@ -5222,7 +5222,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 47.3,
+  "cost": 102.2,
   "origin": "rerun"
  },
  {
@@ -5248,7 +5248,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 60.1,
+  "cost": 42.5,
   "origin": "rerun"
  },
  {
@@ -5274,7 +5274,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 60.1,
+  "cost": 42.5,
   "origin": "rerun"
  },
  {
@@ -5300,7 +5300,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 60.1,
+  "cost": 102.2,
   "origin": "rerun"
  },
  {
@@ -5326,7 +5326,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 42.1,
+  "cost": 59.5,
   "origin": "rerun"
  },
  {
@@ -5352,7 +5352,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 42.1,
+  "cost": 59.5,
   "origin": "rerun"
  },
  {
@@ -5378,7 +5378,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 42.1,
+  "cost": 204.3,
   "origin": "rerun"
  },
  {
@@ -5404,7 +5404,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 52.4,
+  "cost": 74.2,
   "origin": "rerun"
  },
  {
@@ -5430,7 +5430,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 52.4,
+  "cost": 74.2,
   "origin": "rerun"
  },
  {
@@ -5456,7 +5456,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 52.4,
+  "cost": 204.3,
   "origin": "rerun"
  },
  {
@@ -5482,7 +5482,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 66.7,
+  "cost": 94.3,
   "origin": "rerun"
  },
  {
@@ -5508,7 +5508,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 66.7,
+  "cost": 94.3,
   "origin": "rerun"
  },
  {
@@ -5534,7 +5534,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 66.7,
+  "cost": 204.3,
   "origin": "rerun"
  },
  {
@@ -5560,7 +5560,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 84.2,
+  "cost": 59.5,
   "origin": "rerun"
  },
  {
@@ -5586,7 +5586,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 84.2,
+  "cost": 59.5,
   "origin": "rerun"
  },
  {
@@ -5612,7 +5612,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 84.2,
+  "cost": 204.3,
   "origin": "rerun"
  },
  {
@@ -5638,7 +5638,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 104.9,
+  "cost": 74.2,
   "origin": "rerun"
  },
  {
@@ -5664,7 +5664,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 104.9,
+  "cost": 74.2,
   "origin": "rerun"
  },
  {
@@ -5690,7 +5690,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 104.9,
+  "cost": 204.3,
   "origin": "rerun"
  },
  {
@@ -5716,7 +5716,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 133.4,
+  "cost": 94.3,
   "origin": "rerun"
  },
  {
@@ -5742,7 +5742,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 133.4,
+  "cost": 94.3,
   "origin": "rerun"
  },
  {
@@ -5768,7 +5768,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 133.4,
+  "cost": 204.3,
   "origin": "rerun"
  },
  {
@@ -5794,7 +5794,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 16.4,
+  "cost": 34.9,
   "origin": "rerun"
  },
  {
@@ -5820,7 +5820,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 16.4,
+  "cost": 34.9,
   "origin": "rerun"
  },
  {
@@ -5846,7 +5846,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 16.4,
+  "cost": 76.6,
   "origin": "rerun"
  },
  {
@@ -5872,7 +5872,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 20.5,
+  "cost": 43.4,
   "origin": "rerun"
  },
  {
@@ -5898,7 +5898,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 20.5,
+  "cost": 43.4,
   "origin": "rerun"
  },
  {
@@ -5924,7 +5924,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 20.5,
+  "cost": 76.6,
   "origin": "rerun"
  },
  {
@@ -5950,7 +5950,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 26.0,
+  "cost": 55.3,
   "origin": "rerun"
  },
  {
@@ -5976,7 +5976,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 26.0,
+  "cost": 55.3,
   "origin": "rerun"
  },
  {
@@ -6002,7 +6002,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 26.0,
+  "cost": 76.6,
   "origin": "rerun"
  },
  {
@@ -6028,7 +6028,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 32.9,
+  "cost": 34.9,
   "origin": "rerun"
  },
  {
@@ -6054,7 +6054,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 32.9,
+  "cost": 34.9,
   "origin": "rerun"
  },
  {
@@ -6080,7 +6080,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 32.9,
+  "cost": 76.6,
   "origin": "rerun"
  },
  {
@@ -6106,7 +6106,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 40.9,
+  "cost": 43.4,
   "origin": "rerun"
  },
  {
@@ -6132,7 +6132,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 40.9,
+  "cost": 43.4,
   "origin": "rerun"
  },
  {
@@ -6158,7 +6158,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 40.9,
+  "cost": 76.6,
   "origin": "rerun"
  },
  {
@@ -6184,7 +6184,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 52.1,
+  "cost": 55.3,
   "origin": "rerun"
  },
  {
@@ -6210,7 +6210,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 52.1,
+  "cost": 55.3,
   "origin": "rerun"
  },
  {
@@ -6236,7 +6236,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 52.1,
+  "cost": 76.6,
   "origin": "rerun"
  },
  {
@@ -6262,7 +6262,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 34.8,
+  "cost": 73.8,
   "origin": "rerun"
  },
  {
@@ -6288,7 +6288,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 34.8,
+  "cost": 73.8,
   "origin": "rerun"
  },
  {
@@ -6314,7 +6314,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 34.8,
+  "cost": 153.3,
   "origin": "rerun"
  },
  {
@@ -6340,7 +6340,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 43.3,
+  "cost": 91.9,
   "origin": "rerun"
  },
  {
@@ -6366,7 +6366,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 43.3,
+  "cost": 91.9,
   "origin": "rerun"
  },
  {
@@ -6392,7 +6392,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 43.3,
+  "cost": 153.3,
   "origin": "rerun"
  },
  {
@@ -6418,7 +6418,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 55.1,
+  "cost": 116.9,
   "origin": "rerun"
  },
  {
@@ -6444,7 +6444,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 55.1,
+  "cost": 116.9,
   "origin": "rerun"
  },
  {
@@ -6470,7 +6470,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 55.1,
+  "cost": 153.3,
   "origin": "rerun"
  },
  {
@@ -6496,7 +6496,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 69.5,
+  "cost": 73.8,
   "origin": "rerun"
  },
  {
@@ -6522,7 +6522,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 69.5,
+  "cost": 73.8,
   "origin": "rerun"
  },
  {
@@ -6548,7 +6548,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 69.5,
+  "cost": 153.3,
   "origin": "rerun"
  },
  {
@@ -6574,7 +6574,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 86.6,
+  "cost": 91.9,
   "origin": "rerun"
  },
  {
@@ -6600,7 +6600,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 86.6,
+  "cost": 91.9,
   "origin": "rerun"
  },
  {
@@ -6626,7 +6626,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 86.6,
+  "cost": 153.3,
   "origin": "rerun"
  },
  {
@@ -6652,7 +6652,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 110.2,
+  "cost": 116.9,
   "origin": "rerun"
  },
  {
@@ -6678,7 +6678,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 110.2,
+  "cost": 116.9,
   "origin": "rerun"
  },
  {
@@ -6704,7 +6704,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 110.2,
+  "cost": 153.3,
   "origin": "rerun"
  },
  {
@@ -6730,7 +6730,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 77.2,
+  "cost": 163.7,
   "origin": "rerun"
  },
  {
@@ -6756,7 +6756,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 77.2,
+  "cost": 163.7,
   "origin": "rerun"
  },
  {
@@ -6782,7 +6782,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 77.2,
+  "cost": 306.5,
   "origin": "rerun"
  },
  {
@@ -6808,7 +6808,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 96.1,
+  "cost": 203.9,
   "origin": "rerun"
  },
  {
@@ -6834,7 +6834,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 96.1,
+  "cost": 203.9,
   "origin": "rerun"
  },
  {
@@ -6860,7 +6860,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 96.1,
+  "cost": 306.5,
   "origin": "rerun"
  },
  {
@@ -6886,7 +6886,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 122.3,
+  "cost": 259.5,
   "origin": "rerun"
  },
  {
@@ -6912,7 +6912,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 122.3,
+  "cost": 259.5,
   "origin": "rerun"
  },
  {
@@ -6938,7 +6938,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 122.3,
+  "cost": 306.5,
   "origin": "rerun"
  },
  {
@@ -6964,7 +6964,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 154.3,
+  "cost": 163.7,
   "origin": "rerun"
  },
  {
@@ -6990,7 +6990,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 154.3,
+  "cost": 163.7,
   "origin": "rerun"
  },
  {
@@ -7016,7 +7016,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 154.3,
+  "cost": 306.5,
   "origin": "rerun"
  },
  {
@@ -7042,7 +7042,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 192.3,
+  "cost": 203.9,
   "origin": "rerun"
  },
  {
@@ -7068,7 +7068,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 192.3,
+  "cost": 203.9,
   "origin": "rerun"
  },
  {
@@ -7094,7 +7094,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 192.3,
+  "cost": 306.5,
   "origin": "rerun"
  },
  {
@@ -7120,7 +7120,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 244.6,
+  "cost": 259.5,
   "origin": "rerun"
  },
  {
@@ -7146,7 +7146,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 244.6,
+  "cost": 259.5,
   "origin": "rerun"
  },
  {
@@ -7172,7 +7172,7 @@
   "n": 2000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 244.6,
+  "cost": 306.5,
   "origin": "rerun"
  },
  {
@@ -7224,7 +7224,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 44.8,
+  "cost": 31.7,
   "origin": "rerun"
  },
  {
@@ -7276,7 +7276,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 94.8,
+  "cost": 67.1,
   "origin": "rerun"
  },
  {
@@ -7302,7 +7302,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 31.7,
+  "cost": 31.9,
   "origin": "rerun"
  },
  {
@@ -7328,7 +7328,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 44.8,
+  "cost": 31.9,
   "origin": "rerun"
  },
  {
@@ -7380,7 +7380,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 94.8,
+  "cost": 67.1,
   "origin": "rerun"
  },
  {
@@ -7406,7 +7406,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 58.1,
+  "cost": 87.2,
   "origin": "rerun"
  },
  {
@@ -7432,7 +7432,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 82.2,
+  "cost": 87.2,
   "origin": "rerun"
  },
  {
@@ -7458,7 +7458,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 122.9,
+  "cost": 184.4,
   "origin": "rerun"
  },
  {
@@ -7484,7 +7484,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 173.9,
+  "cost": 184.4,
   "origin": "rerun"
  },
  {
@@ -7510,7 +7510,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 22.4,
+  "cost": 31.7,
   "origin": "rerun"
  },
  {
@@ -7536,7 +7536,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 22.4,
+  "cost": 31.9,
   "origin": "rerun"
  },
  {
@@ -7562,7 +7562,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 22.4,
+  "cost": 63.9,
   "origin": "rerun"
  },
  {
@@ -7588,7 +7588,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 22.4,
+  "cost": 127.7,
   "origin": "rerun"
  },
  {
@@ -7614,7 +7614,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 30.9,
+  "cost": 43.7,
   "origin": "rerun"
  },
  {
@@ -7640,7 +7640,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 30.9,
+  "cost": 43.7,
   "origin": "rerun"
  },
  {
@@ -7666,7 +7666,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 30.9,
+  "cost": 63.9,
   "origin": "rerun"
  },
  {
@@ -7692,7 +7692,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 30.9,
+  "cost": 127.7,
   "origin": "rerun"
  },
  {
@@ -7718,7 +7718,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 44.8,
+  "cost": 31.7,
   "origin": "rerun"
  },
  {
@@ -7744,7 +7744,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 44.2,
+  "cost": 31.2,
   "origin": "rerun"
  },
  {
@@ -7770,7 +7770,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 44.8,
+  "cost": 31.9,
   "origin": "rerun"
  },
  {
@@ -7796,7 +7796,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 44.2,
+  "cost": 31.9,
   "origin": "rerun"
  },
  {
@@ -7822,7 +7822,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 44.8,
+  "cost": 63.9,
   "origin": "rerun"
  },
  {
@@ -7848,7 +7848,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 44.2,
+  "cost": 63.9,
   "origin": "rerun"
  },
  {
@@ -7874,7 +7874,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 44.8,
+  "cost": 127.7,
   "origin": "rerun"
  },
  {
@@ -7900,7 +7900,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 44.2,
+  "cost": 127.7,
   "origin": "rerun"
  },
  {
@@ -7926,7 +7926,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 61.8,
+  "cost": 43.7,
   "origin": "rerun"
  },
  {
@@ -7952,7 +7952,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 60.9,
+  "cost": 43.1,
   "origin": "rerun"
  },
  {
@@ -7978,7 +7978,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 61.8,
+  "cost": 43.7,
   "origin": "rerun"
  },
  {
@@ -8004,7 +8004,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 60.9,
+  "cost": 43.1,
   "origin": "rerun"
  },
  {
@@ -8030,7 +8030,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 61.8,
+  "cost": 63.9,
   "origin": "rerun"
  },
  {
@@ -8056,7 +8056,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 60.9,
+  "cost": 63.9,
   "origin": "rerun"
  },
  {
@@ -8082,7 +8082,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 61.8,
+  "cost": 127.7,
   "origin": "rerun"
  },
  {
@@ -8108,7 +8108,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 60.9,
+  "cost": 127.7,
   "origin": "rerun"
  },
  {
@@ -8134,7 +8134,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 47.4,
+  "cost": 67.1,
   "origin": "rerun"
  },
  {
@@ -8160,7 +8160,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 47.4,
+  "cost": 67.1,
   "origin": "rerun"
  },
  {
@@ -8186,7 +8186,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 47.4,
+  "cost": 127.7,
   "origin": "rerun"
  },
  {
@@ -8212,7 +8212,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 47.4,
+  "cost": 255.4,
   "origin": "rerun"
  },
  {
@@ -8238,7 +8238,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 65.4,
+  "cost": 92.5,
   "origin": "rerun"
  },
  {
@@ -8264,7 +8264,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 65.4,
+  "cost": 92.5,
   "origin": "rerun"
  },
  {
@@ -8290,7 +8290,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 65.4,
+  "cost": 127.7,
   "origin": "rerun"
  },
  {
@@ -8316,7 +8316,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 65.4,
+  "cost": 255.4,
   "origin": "rerun"
  },
  {
@@ -8342,7 +8342,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 94.8,
+  "cost": 67.1,
   "origin": "rerun"
  },
  {
@@ -8368,7 +8368,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 94.8,
+  "cost": 67.1,
   "origin": "rerun"
  },
  {
@@ -8394,7 +8394,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 94.8,
+  "cost": 127.7,
   "origin": "rerun"
  },
  {
@@ -8420,7 +8420,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 94.8,
+  "cost": 255.4,
   "origin": "rerun"
  },
  {
@@ -8446,7 +8446,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 130.9,
+  "cost": 92.5,
   "origin": "rerun"
  },
  {
@@ -8472,7 +8472,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 130.9,
+  "cost": 92.5,
   "origin": "rerun"
  },
  {
@@ -8498,7 +8498,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 130.9,
+  "cost": 127.7,
   "origin": "rerun"
  },
  {
@@ -8524,7 +8524,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 130.9,
+  "cost": 255.4,
   "origin": "rerun"
  },
  {
@@ -8550,7 +8550,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 41.1,
+  "cost": 87.2,
   "origin": "rerun"
  },
  {
@@ -8576,7 +8576,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 41.1,
+  "cost": 87.2,
   "origin": "rerun"
  },
  {
@@ -8602,7 +8602,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 41.1,
+  "cost": 95.8,
   "origin": "rerun"
  },
  {
@@ -8628,7 +8628,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 41.1,
+  "cost": 191.6,
   "origin": "rerun"
  },
  {
@@ -8654,7 +8654,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 56.7,
+  "cost": 120.3,
   "origin": "rerun"
  },
  {
@@ -8680,7 +8680,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 56.7,
+  "cost": 120.3,
   "origin": "rerun"
  },
  {
@@ -8706,7 +8706,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 56.7,
+  "cost": 120.3,
   "origin": "rerun"
  },
  {
@@ -8732,7 +8732,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 56.7,
+  "cost": 191.6,
   "origin": "rerun"
  },
  {
@@ -8758,7 +8758,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 82.2,
+  "cost": 87.2,
   "origin": "rerun"
  },
  {
@@ -8784,7 +8784,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 81.0,
+  "cost": 85.9,
   "origin": "rerun"
  },
  {
@@ -8810,7 +8810,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 82.2,
+  "cost": 87.2,
   "origin": "rerun"
  },
  {
@@ -8836,7 +8836,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 81.0,
+  "cost": 85.9,
   "origin": "rerun"
  },
  {
@@ -8862,7 +8862,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 82.2,
+  "cost": 95.8,
   "origin": "rerun"
  },
  {
@@ -8888,7 +8888,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 81.0,
+  "cost": 95.8,
   "origin": "rerun"
  },
  {
@@ -8914,7 +8914,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 82.2,
+  "cost": 191.6,
   "origin": "rerun"
  },
  {
@@ -8940,7 +8940,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 81.0,
+  "cost": 191.6,
   "origin": "rerun"
  },
  {
@@ -8966,7 +8966,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 113.4,
+  "cost": 120.3,
   "origin": "rerun"
  },
  {
@@ -8992,7 +8992,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 111.7,
+  "cost": 118.5,
   "origin": "rerun"
  },
  {
@@ -9018,7 +9018,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 113.4,
+  "cost": 120.3,
   "origin": "rerun"
  },
  {
@@ -9044,7 +9044,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 111.7,
+  "cost": 118.5,
   "origin": "rerun"
  },
  {
@@ -9070,7 +9070,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 113.4,
+  "cost": 120.3,
   "origin": "rerun"
  },
  {
@@ -9096,7 +9096,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 111.7,
+  "cost": 118.5,
   "origin": "rerun"
  },
  {
@@ -9122,7 +9122,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 113.4,
+  "cost": 191.6,
   "origin": "rerun"
  },
  {
@@ -9148,7 +9148,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 111.7,
+  "cost": 191.6,
   "origin": "rerun"
  },
  {
@@ -9174,7 +9174,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 86.9,
+  "cost": 184.4,
   "origin": "rerun"
  },
  {
@@ -9200,7 +9200,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 86.9,
+  "cost": 184.4,
   "origin": "rerun"
  },
  {
@@ -9226,7 +9226,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 86.9,
+  "cost": 191.6,
   "origin": "rerun"
  },
  {
@@ -9252,7 +9252,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 86.9,
+  "cost": 383.1,
   "origin": "rerun"
  },
  {
@@ -9278,7 +9278,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 120.0,
+  "cost": 254.5,
   "origin": "rerun"
  },
  {
@@ -9304,7 +9304,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 120.0,
+  "cost": 254.5,
   "origin": "rerun"
  },
  {
@@ -9330,7 +9330,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 120.0,
+  "cost": 254.5,
   "origin": "rerun"
  },
  {
@@ -9356,7 +9356,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 120.0,
+  "cost": 383.1,
   "origin": "rerun"
  },
  {
@@ -9382,7 +9382,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 173.9,
+  "cost": 184.4,
   "origin": "rerun"
  },
  {
@@ -9408,7 +9408,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 173.9,
+  "cost": 184.4,
   "origin": "rerun"
  },
  {
@@ -9434,7 +9434,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 173.9,
+  "cost": 191.6,
   "origin": "rerun"
  },
  {
@@ -9460,7 +9460,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 173.9,
+  "cost": 383.1,
   "origin": "rerun"
  },
  {
@@ -9486,7 +9486,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 239.9,
+  "cost": 254.5,
   "origin": "rerun"
  },
  {
@@ -9512,7 +9512,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 239.9,
+  "cost": 254.5,
   "origin": "rerun"
  },
  {
@@ -9538,7 +9538,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 239.9,
+  "cost": 254.5,
   "origin": "rerun"
  },
  {
@@ -9564,7 +9564,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 239.9,
+  "cost": 383.1,
   "origin": "rerun"
  },
  {
@@ -9590,7 +9590,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 55.8,
+  "cost": 39.5,
   "origin": "rerun"
  },
  {
@@ -9616,7 +9616,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 102.4,
+  "cost": 108.6,
   "origin": "rerun"
  },
  {
@@ -9642,7 +9642,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 22.4,
+  "cost": 31.7,
   "origin": "rerun"
  },
  {
@@ -9668,7 +9668,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 22.4,
+  "cost": 31.9,
   "origin": "rerun"
  },
  {
@@ -9694,7 +9694,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 22.4,
+  "cost": 127.7,
   "origin": "rerun"
  },
  {
@@ -9720,7 +9720,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 27.9,
+  "cost": 39.5,
   "origin": "rerun"
  },
  {
@@ -9746,7 +9746,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 27.9,
+  "cost": 39.5,
   "origin": "rerun"
  },
  {
@@ -9772,7 +9772,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 27.9,
+  "cost": 127.7,
   "origin": "rerun"
  },
  {
@@ -9798,7 +9798,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 35.5,
+  "cost": 50.2,
   "origin": "rerun"
  },
  {
@@ -9824,7 +9824,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 35.5,
+  "cost": 50.2,
   "origin": "rerun"
  },
  {
@@ -9850,7 +9850,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 35.5,
+  "cost": 127.7,
   "origin": "rerun"
  },
  {
@@ -9876,7 +9876,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 44.8,
+  "cost": 31.7,
   "origin": "rerun"
  },
  {
@@ -9902,7 +9902,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 44.8,
+  "cost": 31.9,
   "origin": "rerun"
  },
  {
@@ -9928,7 +9928,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 44.8,
+  "cost": 127.7,
   "origin": "rerun"
  },
  {
@@ -9954,7 +9954,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 55.8,
+  "cost": 39.5,
   "origin": "rerun"
  },
  {
@@ -9980,7 +9980,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 55.8,
+  "cost": 39.5,
   "origin": "rerun"
  },
  {
@@ -10006,7 +10006,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 55.8,
+  "cost": 127.7,
   "origin": "rerun"
  },
  {
@@ -10032,7 +10032,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 71.0,
+  "cost": 50.2,
   "origin": "rerun"
  },
  {
@@ -10058,7 +10058,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 71.0,
+  "cost": 50.2,
   "origin": "rerun"
  },
  {
@@ -10084,7 +10084,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 71.0,
+  "cost": 127.7,
   "origin": "rerun"
  },
  {
@@ -10110,7 +10110,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 47.4,
+  "cost": 67.1,
   "origin": "rerun"
  },
  {
@@ -10136,7 +10136,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 47.4,
+  "cost": 67.1,
   "origin": "rerun"
  },
  {
@@ -10162,7 +10162,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 47.4,
+  "cost": 255.4,
   "origin": "rerun"
  },
  {
@@ -10188,7 +10188,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 59.1,
+  "cost": 83.5,
   "origin": "rerun"
  },
  {
@@ -10214,7 +10214,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 59.1,
+  "cost": 83.5,
   "origin": "rerun"
  },
  {
@@ -10240,7 +10240,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 59.1,
+  "cost": 255.4,
   "origin": "rerun"
  },
  {
@@ -10266,7 +10266,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 75.2,
+  "cost": 106.3,
   "origin": "rerun"
  },
  {
@@ -10292,7 +10292,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 75.2,
+  "cost": 106.3,
   "origin": "rerun"
  },
  {
@@ -10318,7 +10318,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 75.2,
+  "cost": 255.4,
   "origin": "rerun"
  },
  {
@@ -10344,7 +10344,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 94.8,
+  "cost": 67.1,
   "origin": "rerun"
  },
  {
@@ -10370,7 +10370,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 94.8,
+  "cost": 67.1,
   "origin": "rerun"
  },
  {
@@ -10396,7 +10396,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 94.8,
+  "cost": 255.4,
   "origin": "rerun"
  },
  {
@@ -10422,7 +10422,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 118.1,
+  "cost": 83.5,
   "origin": "rerun"
  },
  {
@@ -10448,7 +10448,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 118.1,
+  "cost": 83.5,
   "origin": "rerun"
  },
  {
@@ -10474,7 +10474,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 118.1,
+  "cost": 255.4,
   "origin": "rerun"
  },
  {
@@ -10500,7 +10500,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 150.3,
+  "cost": 106.3,
   "origin": "rerun"
  },
  {
@@ -10526,7 +10526,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 150.3,
+  "cost": 106.3,
   "origin": "rerun"
  },
  {
@@ -10552,7 +10552,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 150.3,
+  "cost": 255.4,
   "origin": "rerun"
  },
  {
@@ -10578,7 +10578,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 105.2,
+  "cost": 148.8,
   "origin": "rerun"
  },
  {
@@ -10604,7 +10604,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 105.2,
+  "cost": 148.8,
   "origin": "rerun"
  },
  {
@@ -10630,7 +10630,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 105.2,
+  "cost": 510.9,
   "origin": "rerun"
  },
  {
@@ -10656,7 +10656,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 131.1,
+  "cost": 185.4,
   "origin": "rerun"
  },
  {
@@ -10682,7 +10682,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 131.1,
+  "cost": 185.4,
   "origin": "rerun"
  },
  {
@@ -10708,7 +10708,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 131.1,
+  "cost": 510.9,
   "origin": "rerun"
  },
  {
@@ -10734,7 +10734,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 166.8,
+  "cost": 235.9,
   "origin": "rerun"
  },
  {
@@ -10760,7 +10760,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 166.8,
+  "cost": 235.9,
   "origin": "rerun"
  },
  {
@@ -10786,7 +10786,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 166.8,
+  "cost": 510.9,
   "origin": "rerun"
  },
  {
@@ -10812,7 +10812,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 210.5,
+  "cost": 148.8,
   "origin": "rerun"
  },
  {
@@ -10838,7 +10838,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 210.5,
+  "cost": 148.8,
   "origin": "rerun"
  },
  {
@@ -10864,7 +10864,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 210.5,
+  "cost": 510.9,
   "origin": "rerun"
  },
  {
@@ -10890,7 +10890,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 262.2,
+  "cost": 185.4,
   "origin": "rerun"
  },
  {
@@ -10916,7 +10916,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 262.2,
+  "cost": 185.4,
   "origin": "rerun"
  },
  {
@@ -10942,7 +10942,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 262.2,
+  "cost": 510.9,
   "origin": "rerun"
  },
  {
@@ -10968,7 +10968,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 333.6,
+  "cost": 235.9,
   "origin": "rerun"
  },
  {
@@ -10994,7 +10994,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 333.6,
+  "cost": 235.9,
   "origin": "rerun"
  },
  {
@@ -11020,7 +11020,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 333.6,
+  "cost": 510.9,
   "origin": "rerun"
  },
  {
@@ -11046,7 +11046,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 41.1,
+  "cost": 87.2,
   "origin": "rerun"
  },
  {
@@ -11072,7 +11072,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 41.1,
+  "cost": 87.2,
   "origin": "rerun"
  },
  {
@@ -11098,7 +11098,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 41.1,
+  "cost": 191.6,
   "origin": "rerun"
  },
  {
@@ -11124,7 +11124,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 51.2,
+  "cost": 108.6,
   "origin": "rerun"
  },
  {
@@ -11150,7 +11150,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 51.2,
+  "cost": 108.6,
   "origin": "rerun"
  },
  {
@@ -11176,7 +11176,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 51.2,
+  "cost": 191.6,
   "origin": "rerun"
  },
  {
@@ -11202,7 +11202,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 65.1,
+  "cost": 138.1,
   "origin": "rerun"
  },
  {
@@ -11228,7 +11228,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 65.1,
+  "cost": 138.1,
   "origin": "rerun"
  },
  {
@@ -11254,7 +11254,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 65.1,
+  "cost": 191.6,
   "origin": "rerun"
  },
  {
@@ -11280,7 +11280,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 82.2,
+  "cost": 87.2,
   "origin": "rerun"
  },
  {
@@ -11306,7 +11306,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 82.2,
+  "cost": 87.2,
   "origin": "rerun"
  },
  {
@@ -11332,7 +11332,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 82.2,
+  "cost": 191.6,
   "origin": "rerun"
  },
  {
@@ -11358,7 +11358,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 102.4,
+  "cost": 108.6,
   "origin": "rerun"
  },
  {
@@ -11384,7 +11384,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 102.4,
+  "cost": 108.6,
   "origin": "rerun"
  },
  {
@@ -11410,7 +11410,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 102.4,
+  "cost": 191.6,
   "origin": "rerun"
  },
  {
@@ -11436,7 +11436,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 130.2,
+  "cost": 138.1,
   "origin": "rerun"
  },
  {
@@ -11462,7 +11462,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 130.2,
+  "cost": 138.1,
   "origin": "rerun"
  },
  {
@@ -11488,7 +11488,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 130.2,
+  "cost": 191.6,
   "origin": "rerun"
  },
  {
@@ -11514,7 +11514,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 86.9,
+  "cost": 184.4,
   "origin": "rerun"
  },
  {
@@ -11540,7 +11540,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 86.9,
+  "cost": 184.4,
   "origin": "rerun"
  },
  {
@@ -11566,7 +11566,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 86.9,
+  "cost": 383.1,
   "origin": "rerun"
  },
  {
@@ -11592,7 +11592,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 108.3,
+  "cost": 229.7,
   "origin": "rerun"
  },
  {
@@ -11618,7 +11618,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 108.3,
+  "cost": 229.7,
   "origin": "rerun"
  },
  {
@@ -11644,7 +11644,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 108.3,
+  "cost": 383.1,
   "origin": "rerun"
  },
  {
@@ -11670,7 +11670,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 137.8,
+  "cost": 292.3,
   "origin": "rerun"
  },
  {
@@ -11696,7 +11696,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 137.8,
+  "cost": 292.3,
   "origin": "rerun"
  },
  {
@@ -11722,7 +11722,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 137.8,
+  "cost": 383.1,
   "origin": "rerun"
  },
  {
@@ -11748,7 +11748,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 173.9,
+  "cost": 184.4,
   "origin": "rerun"
  },
  {
@@ -11774,7 +11774,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 173.9,
+  "cost": 184.4,
   "origin": "rerun"
  },
  {
@@ -11800,7 +11800,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 173.9,
+  "cost": 383.1,
   "origin": "rerun"
  },
  {
@@ -11826,7 +11826,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 216.6,
+  "cost": 229.7,
   "origin": "rerun"
  },
  {
@@ -11852,7 +11852,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 216.6,
+  "cost": 229.7,
   "origin": "rerun"
  },
  {
@@ -11878,7 +11878,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 216.6,
+  "cost": 383.1,
   "origin": "rerun"
  },
  {
@@ -11904,7 +11904,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 275.6,
+  "cost": 292.3,
   "origin": "rerun"
  },
  {
@@ -11930,7 +11930,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 275.6,
+  "cost": 292.3,
   "origin": "rerun"
  },
  {
@@ -11956,7 +11956,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 275.6,
+  "cost": 383.1,
   "origin": "rerun"
  },
  {
@@ -11982,7 +11982,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 192.9,
+  "cost": 409.3,
   "origin": "rerun"
  },
  {
@@ -12008,7 +12008,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 192.9,
+  "cost": 409.3,
   "origin": "rerun"
  },
  {
@@ -12034,7 +12034,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 192.9,
+  "cost": 766.3,
   "origin": "rerun"
  },
  {
@@ -12060,7 +12060,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 240.3,
+  "cost": 509.8,
   "origin": "rerun"
  },
  {
@@ -12086,7 +12086,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 240.3,
+  "cost": 509.8,
   "origin": "rerun"
  },
  {
@@ -12112,7 +12112,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 240.3,
+  "cost": 766.3,
   "origin": "rerun"
  },
  {
@@ -12138,7 +12138,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 305.8,
+  "cost": 648.6,
   "origin": "rerun"
  },
  {
@@ -12164,7 +12164,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 305.8,
+  "cost": 648.6,
   "origin": "rerun"
  },
  {
@@ -12190,7 +12190,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 305.8,
+  "cost": 766.3,
   "origin": "rerun"
  },
  {
@@ -12216,7 +12216,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 385.9,
+  "cost": 409.3,
   "origin": "rerun"
  },
  {
@@ -12242,7 +12242,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 385.9,
+  "cost": 409.3,
   "origin": "rerun"
  },
  {
@@ -12268,7 +12268,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 385.9,
+  "cost": 766.3,
   "origin": "rerun"
  },
  {
@@ -12294,7 +12294,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 480.7,
+  "cost": 509.8,
   "origin": "rerun"
  },
  {
@@ -12320,7 +12320,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 480.7,
+  "cost": 509.8,
   "origin": "rerun"
  },
  {
@@ -12346,7 +12346,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 480.7,
+  "cost": 766.3,
   "origin": "rerun"
  },
  {
@@ -12372,7 +12372,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 611.5,
+  "cost": 648.6,
   "origin": "rerun"
  },
  {
@@ -12398,7 +12398,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 611.5,
+  "cost": 648.6,
   "origin": "rerun"
  },
  {
@@ -12424,7 +12424,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 611.5,
+  "cost": 766.3,
   "origin": "rerun"
  },
  {
@@ -12450,7 +12450,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 92.5,
+  "cost": 127.7,
   "origin": "rerun"
  },
  {
@@ -12476,7 +12476,7 @@
   "n": 5000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 169.6,
+  "cost": 254.5,
   "origin": "rerun"
  },
  {
@@ -12526,7 +12526,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 194.9,
+  "cost": 292.3,
   "origin": "rerun"
  },
  {
@@ -12551,7 +12551,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 22.4,
+  "cost": 31.7,
   "origin": "rerun"
  },
  {
@@ -12576,7 +12576,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 27.9,
+  "cost": 39.5,
   "origin": "rerun"
  },
  {
@@ -12601,7 +12601,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 22.4,
+  "cost": 31.7,
   "origin": "rerun"
  },
  {
@@ -12626,7 +12626,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 27.9,
+  "cost": 39.5,
   "origin": "rerun"
  },
  {
@@ -12651,7 +12651,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 22.4,
+  "cost": 31.7,
   "origin": "rerun"
  },
  {
@@ -12676,7 +12676,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 27.9,
+  "cost": 39.5,
   "origin": "rerun"
  },
  {
@@ -12851,7 +12851,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 44.8,
+  "cost": 31.7,
   "origin": "rerun"
  },
  {
@@ -12876,7 +12876,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 55.8,
+  "cost": 39.5,
   "origin": "rerun"
  },
  {
@@ -12901,7 +12901,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 44.8,
+  "cost": 31.7,
   "origin": "rerun"
  },
  {
@@ -12926,7 +12926,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 55.8,
+  "cost": 39.5,
   "origin": "rerun"
  },
  {
@@ -12951,7 +12951,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 44.8,
+  "cost": 31.7,
   "origin": "rerun"
  },
  {
@@ -12976,7 +12976,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 55.8,
+  "cost": 39.5,
   "origin": "rerun"
  },
  {
@@ -13001,7 +13001,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 47.4,
+  "cost": 67.1,
   "origin": "rerun"
  },
  {
@@ -13026,7 +13026,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 59.1,
+  "cost": 83.5,
   "origin": "rerun"
  },
  {
@@ -13051,7 +13051,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 47.4,
+  "cost": 67.1,
   "origin": "rerun"
  },
  {
@@ -13076,7 +13076,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 59.1,
+  "cost": 83.5,
   "origin": "rerun"
  },
  {
@@ -13101,7 +13101,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 47.4,
+  "cost": 67.1,
   "origin": "rerun"
  },
  {
@@ -13126,7 +13126,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 59.1,
+  "cost": 83.5,
   "origin": "rerun"
  },
  {
@@ -13301,7 +13301,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 94.8,
+  "cost": 67.1,
   "origin": "rerun"
  },
  {
@@ -13326,7 +13326,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 118.1,
+  "cost": 83.5,
   "origin": "rerun"
  },
  {
@@ -13351,7 +13351,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 94.8,
+  "cost": 67.1,
   "origin": "rerun"
  },
  {
@@ -13376,7 +13376,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 118.1,
+  "cost": 83.5,
   "origin": "rerun"
  },
  {
@@ -13401,7 +13401,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 94.8,
+  "cost": 67.1,
   "origin": "rerun"
  },
  {
@@ -13426,7 +13426,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 118.1,
+  "cost": 83.5,
   "origin": "rerun"
  },
  {
@@ -13451,7 +13451,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 105.2,
+  "cost": 148.8,
   "origin": "rerun"
  },
  {
@@ -13476,7 +13476,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 131.1,
+  "cost": 185.4,
   "origin": "rerun"
  },
  {
@@ -13501,7 +13501,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 105.2,
+  "cost": 148.8,
   "origin": "rerun"
  },
  {
@@ -13526,7 +13526,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 131.1,
+  "cost": 185.4,
   "origin": "rerun"
  },
  {
@@ -13551,7 +13551,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 105.2,
+  "cost": 148.8,
   "origin": "rerun"
  },
  {
@@ -13576,7 +13576,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 131.1,
+  "cost": 185.4,
   "origin": "rerun"
  },
  {
@@ -13751,7 +13751,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 210.5,
+  "cost": 148.8,
   "origin": "rerun"
  },
  {
@@ -13776,7 +13776,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 262.2,
+  "cost": 185.4,
   "origin": "rerun"
  },
  {
@@ -13801,7 +13801,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 210.5,
+  "cost": 148.8,
   "origin": "rerun"
  },
  {
@@ -13826,7 +13826,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 262.2,
+  "cost": 185.4,
   "origin": "rerun"
  },
  {
@@ -13851,7 +13851,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 210.5,
+  "cost": 148.8,
   "origin": "rerun"
  },
  {
@@ -13876,7 +13876,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 262.2,
+  "cost": 185.4,
   "origin": "rerun"
  },
  {
@@ -13901,7 +13901,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 41.1,
+  "cost": 87.2,
   "origin": "rerun"
  },
  {
@@ -13926,7 +13926,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 51.2,
+  "cost": 108.6,
   "origin": "rerun"
  },
  {
@@ -13951,7 +13951,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 41.1,
+  "cost": 87.2,
   "origin": "rerun"
  },
  {
@@ -13976,7 +13976,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 51.2,
+  "cost": 108.6,
   "origin": "rerun"
  },
  {
@@ -14001,7 +14001,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 41.1,
+  "cost": 87.2,
   "origin": "rerun"
  },
  {
@@ -14026,7 +14026,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 51.2,
+  "cost": 108.6,
   "origin": "rerun"
  },
  {
@@ -14051,7 +14051,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 58.1,
+  "cost": 87.2,
   "origin": "rerun"
  },
  {
@@ -14076,7 +14076,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 72.4,
+  "cost": 108.6,
   "origin": "rerun"
  },
  {
@@ -14101,7 +14101,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 58.1,
+  "cost": 87.2,
   "origin": "rerun"
  },
  {
@@ -14126,7 +14126,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 72.4,
+  "cost": 108.6,
   "origin": "rerun"
  },
  {
@@ -14151,7 +14151,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 58.1,
+  "cost": 87.2,
   "origin": "rerun"
  },
  {
@@ -14176,7 +14176,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 72.4,
+  "cost": 108.6,
   "origin": "rerun"
  },
  {
@@ -14201,7 +14201,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 82.2,
+  "cost": 87.2,
   "origin": "rerun"
  },
  {
@@ -14226,7 +14226,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 102.4,
+  "cost": 108.6,
   "origin": "rerun"
  },
  {
@@ -14251,7 +14251,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 82.2,
+  "cost": 87.2,
   "origin": "rerun"
  },
  {
@@ -14276,7 +14276,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 102.4,
+  "cost": 108.6,
   "origin": "rerun"
  },
  {
@@ -14301,7 +14301,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 82.2,
+  "cost": 87.2,
   "origin": "rerun"
  },
  {
@@ -14326,7 +14326,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 102.4,
+  "cost": 108.6,
   "origin": "rerun"
  },
  {
@@ -14351,7 +14351,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 86.9,
+  "cost": 184.4,
   "origin": "rerun"
  },
  {
@@ -14376,7 +14376,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 108.3,
+  "cost": 229.7,
   "origin": "rerun"
  },
  {
@@ -14401,7 +14401,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 86.9,
+  "cost": 184.4,
   "origin": "rerun"
  },
  {
@@ -14426,7 +14426,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 108.3,
+  "cost": 229.7,
   "origin": "rerun"
  },
  {
@@ -14451,7 +14451,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 86.9,
+  "cost": 184.4,
   "origin": "rerun"
  },
  {
@@ -14476,7 +14476,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 108.3,
+  "cost": 229.7,
   "origin": "rerun"
  },
  {
@@ -14501,7 +14501,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 122.9,
+  "cost": 184.4,
   "origin": "rerun"
  },
  {
@@ -14526,7 +14526,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 153.2,
+  "cost": 229.7,
   "origin": "rerun"
  },
  {
@@ -14551,7 +14551,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 122.9,
+  "cost": 184.4,
   "origin": "rerun"
  },
  {
@@ -14576,7 +14576,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 153.2,
+  "cost": 229.7,
   "origin": "rerun"
  },
  {
@@ -14601,7 +14601,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 122.9,
+  "cost": 184.4,
   "origin": "rerun"
  },
  {
@@ -14626,7 +14626,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 153.2,
+  "cost": 229.7,
   "origin": "rerun"
  },
  {
@@ -14651,7 +14651,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 173.9,
+  "cost": 184.4,
   "origin": "rerun"
  },
  {
@@ -14676,7 +14676,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 216.6,
+  "cost": 229.7,
   "origin": "rerun"
  },
  {
@@ -14701,7 +14701,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 173.9,
+  "cost": 184.4,
   "origin": "rerun"
  },
  {
@@ -14726,7 +14726,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 216.6,
+  "cost": 229.7,
   "origin": "rerun"
  },
  {
@@ -14751,7 +14751,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 173.9,
+  "cost": 184.4,
   "origin": "rerun"
  },
  {
@@ -14776,7 +14776,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 216.6,
+  "cost": 229.7,
   "origin": "rerun"
  },
  {
@@ -14801,7 +14801,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 192.9,
+  "cost": 409.3,
   "origin": "rerun"
  },
  {
@@ -14826,7 +14826,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 240.3,
+  "cost": 509.8,
   "origin": "rerun"
  },
  {
@@ -14851,7 +14851,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 192.9,
+  "cost": 409.3,
   "origin": "rerun"
  },
  {
@@ -14876,7 +14876,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 240.3,
+  "cost": 509.8,
   "origin": "rerun"
  },
  {
@@ -14901,7 +14901,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 192.9,
+  "cost": 409.3,
   "origin": "rerun"
  },
  {
@@ -14926,7 +14926,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 240.3,
+  "cost": 509.8,
   "origin": "rerun"
  },
  {
@@ -14951,7 +14951,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 272.8,
+  "cost": 409.3,
   "origin": "rerun"
  },
  {
@@ -14976,7 +14976,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 339.9,
+  "cost": 509.8,
   "origin": "rerun"
  },
  {
@@ -15001,7 +15001,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 272.8,
+  "cost": 409.3,
   "origin": "rerun"
  },
  {
@@ -15026,7 +15026,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 339.9,
+  "cost": 509.8,
   "origin": "rerun"
  },
  {
@@ -15051,7 +15051,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 272.8,
+  "cost": 409.3,
   "origin": "rerun"
  },
  {
@@ -15076,7 +15076,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 339.9,
+  "cost": 509.8,
   "origin": "rerun"
  },
  {
@@ -15101,7 +15101,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 385.9,
+  "cost": 409.3,
   "origin": "rerun"
  },
  {
@@ -15126,7 +15126,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 480.7,
+  "cost": 509.8,
   "origin": "rerun"
  },
  {
@@ -15151,7 +15151,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 385.9,
+  "cost": 409.3,
   "origin": "rerun"
  },
  {
@@ -15176,7 +15176,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 480.7,
+  "cost": 509.8,
   "origin": "rerun"
  },
  {
@@ -15201,7 +15201,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 385.9,
+  "cost": 409.3,
   "origin": "rerun"
  },
  {
@@ -15226,59 +15226,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 480.7,
-  "origin": "rerun"
- },
- {
-  "J": 1,
-  "P": 2,
-  "censor": false,
-  "repeats": 1,
-  "boot": 0,
-  "n_jobs": 1,
-  "B": 20,
-  "k": 0,
-  "levels": 2,
-  "surv": false,
-  "default": true,
-  "outcome": "glm",
-  "est": "mtp",
-  "T": 2,
-  "R": 2,
-  "folds": 3,
-  "H": 1,
-  "id": "r-n5000-314-mtp",
-  "n": 5000,
-  "mode": "traced",
-  "family": "ib_rerun",
-  "density": "tablefree",
-  "cost": 39.5,
-  "origin": "rerun"
- },
- {
-  "J": 1,
-  "P": 2,
-  "censor": false,
-  "repeats": 1,
-  "boot": 0,
-  "n_jobs": 1,
-  "B": 20,
-  "k": 0,
-  "levels": 2,
-  "surv": false,
-  "default": true,
-  "outcome": "glm",
-  "est": "sdr_mtp",
-  "T": 2,
-  "R": 2,
-  "folds": 3,
-  "H": 1,
-  "id": "r-n5000-315-sdr_mtp",
-  "n": 5000,
-  "mode": "traced",
-  "family": "ib_rerun",
-  "density": "tablefree",
-  "cost": 72.4,
+  "cost": 509.8,
   "origin": "rerun"
  },
  {
@@ -15330,7 +15278,7 @@
   "n": 20000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 179.3,
+  "cost": 126.8,
   "origin": "rerun"
  },
  {
@@ -15382,7 +15330,7 @@
   "n": 20000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 379.4,
+  "cost": 268.3,
   "origin": "rerun"
  },
  {
@@ -15408,7 +15356,7 @@
   "n": 20000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 126.8,
+  "cost": 127.7,
   "origin": "rerun"
  },
  {
@@ -15434,7 +15382,7 @@
   "n": 20000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 179.3,
+  "cost": 127.7,
   "origin": "rerun"
  },
  {
@@ -15486,7 +15434,7 @@
   "n": 20000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 379.4,
+  "cost": 268.3,
   "origin": "rerun"
  },
  {
@@ -15512,7 +15460,7 @@
   "n": 20000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 232.4,
+  "cost": 348.6,
   "origin": "rerun"
  },
  {
@@ -15538,7 +15486,7 @@
   "n": 20000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 328.7,
+  "cost": 348.6,
   "origin": "rerun"
  },
  {
@@ -15564,7 +15512,7 @@
   "n": 20000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 491.8,
+  "cost": 737.7,
   "origin": "rerun"
  },
  {
@@ -15590,7 +15538,7 @@
   "n": 20000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 695.5,
+  "cost": 737.7,
   "origin": "rerun"
  },
  {
@@ -15616,7 +15564,7 @@
   "n": 20000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 89.6,
+  "cost": 126.8,
   "origin": "rerun"
  },
  {
@@ -15642,7 +15590,7 @@
   "n": 20000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 142.1,
+  "cost": 200.9,
   "origin": "rerun"
  },
  {
@@ -15668,7 +15616,7 @@
   "n": 20000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 179.3,
+  "cost": 126.8,
   "origin": "rerun"
  },
  {
@@ -15694,7 +15642,7 @@
   "n": 20000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 284.2,
+  "cost": 200.9,
   "origin": "rerun"
  },
  {
@@ -15720,7 +15668,7 @@
   "n": 20000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 420.9,
+  "cost": 595.3,
   "origin": "rerun"
  },
  {
@@ -15746,7 +15694,7 @@
   "n": 20000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 667.1,
+  "cost": 943.5,
   "origin": "rerun"
  },
  {
@@ -15772,7 +15720,7 @@
   "n": 20000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 841.9,
+  "cost": 595.3,
   "origin": "rerun"
  },
  {
@@ -15798,7 +15746,7 @@
   "n": 20000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 89.6,
+  "cost": 510.9,
   "origin": "rerun"
  },
  {
@@ -15824,7 +15772,7 @@
   "n": 20000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 142.1,
+  "cost": 510.9,
   "origin": "rerun"
  },
  {
@@ -15850,7 +15798,7 @@
   "n": 20000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 179.3,
+  "cost": 510.9,
   "origin": "rerun"
  },
  {
@@ -15876,7 +15824,7 @@
   "n": 20000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 284.2,
+  "cost": 510.9,
   "origin": "rerun"
  },
  {
@@ -15902,7 +15850,7 @@
   "n": 20000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 420.9,
+  "cost": 2043.5,
   "origin": "rerun"
  },
  {
@@ -15928,7 +15876,7 @@
   "n": 20000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 667.1,
+  "cost": 2043.5,
   "origin": "rerun"
  },
  {
@@ -15954,7 +15902,7 @@
   "n": 20000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 841.9,
+  "cost": 2043.5,
   "origin": "rerun"
  },
  {
@@ -15980,7 +15928,7 @@
   "n": 20000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 1334.3,
+  "cost": 943.5,
   "origin": "rerun"
  },
  {
@@ -16006,7 +15954,7 @@
   "n": 20000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 1334.3,
+  "cost": 2043.5,
   "origin": "rerun"
  },
  {
@@ -16032,7 +15980,7 @@
   "n": 20000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 164.3,
+  "cost": 348.6,
   "origin": "rerun"
  },
  {
@@ -16058,7 +16006,7 @@
   "n": 20000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 164.3,
+  "cost": 766.3,
   "origin": "rerun"
  },
  {
@@ -16084,7 +16032,7 @@
   "n": 20000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 260.5,
+  "cost": 552.5,
   "origin": "rerun"
  },
  {
@@ -16110,7 +16058,7 @@
   "n": 20000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 260.5,
+  "cost": 766.3,
   "origin": "rerun"
  },
  {
@@ -16136,7 +16084,7 @@
   "n": 20000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 328.7,
+  "cost": 348.6,
   "origin": "rerun"
  },
  {
@@ -16162,7 +16110,7 @@
   "n": 20000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 328.7,
+  "cost": 766.3,
   "origin": "rerun"
  },
  {
@@ -16188,7 +16136,7 @@
   "n": 20000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 520.9,
+  "cost": 552.5,
   "origin": "rerun"
  },
  {
@@ -16214,7 +16162,7 @@
   "n": 20000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 520.9,
+  "cost": 766.3,
   "origin": "rerun"
  },
  {
@@ -16240,7 +16188,7 @@
   "n": 20000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 771.7,
+  "cost": 1637.1,
   "origin": "rerun"
  },
  {
@@ -16266,7 +16214,7 @@
   "n": 20000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 771.7,
+  "cost": 3065.2,
   "origin": "rerun"
  },
  {
@@ -16292,7 +16240,7 @@
   "n": 20000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 1223.1,
+  "cost": 2594.6,
   "origin": "rerun"
  },
  {
@@ -16318,7 +16266,7 @@
   "n": 20000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 1543.4,
+  "cost": 1637.1,
   "origin": "rerun"
  },
  {
@@ -16344,7 +16292,7 @@
   "n": 20000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 1543.4,
+  "cost": 3065.2,
   "origin": "rerun"
  },
  {
@@ -16370,7 +16318,7 @@
   "n": 20000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 2446.2,
+  "cost": 2594.6,
   "origin": "rerun"
  },
  {
@@ -16395,7 +16343,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 89.6,
+  "cost": 126.8,
   "origin": "rerun"
  },
  {
@@ -16420,7 +16368,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 111.7,
+  "cost": 157.9,
   "origin": "rerun"
  },
  {
@@ -16445,7 +16393,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 89.6,
+  "cost": 126.8,
   "origin": "rerun"
  },
  {
@@ -16470,7 +16418,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 111.7,
+  "cost": 157.9,
   "origin": "rerun"
  },
  {
@@ -16495,7 +16443,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 89.6,
+  "cost": 126.8,
   "origin": "rerun"
  },
  {
@@ -16520,7 +16468,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 111.7,
+  "cost": 157.9,
   "origin": "rerun"
  },
  {
@@ -16695,7 +16643,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 179.3,
+  "cost": 126.8,
   "origin": "rerun"
  },
  {
@@ -16720,7 +16668,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 223.3,
+  "cost": 157.9,
   "origin": "rerun"
  },
  {
@@ -16745,7 +16693,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 179.3,
+  "cost": 126.8,
   "origin": "rerun"
  },
  {
@@ -16770,7 +16718,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 223.3,
+  "cost": 157.9,
   "origin": "rerun"
  },
  {
@@ -16795,7 +16743,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 179.3,
+  "cost": 126.8,
   "origin": "rerun"
  },
  {
@@ -16820,7 +16768,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 223.3,
+  "cost": 157.9,
   "origin": "rerun"
  },
  {
@@ -16845,7 +16793,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 189.7,
+  "cost": 268.3,
   "origin": "rerun"
  },
  {
@@ -16870,7 +16818,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 236.3,
+  "cost": 334.2,
   "origin": "rerun"
  },
  {
@@ -16895,7 +16843,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 189.7,
+  "cost": 268.3,
   "origin": "rerun"
  },
  {
@@ -16920,7 +16868,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 236.3,
+  "cost": 334.2,
   "origin": "rerun"
  },
  {
@@ -16945,7 +16893,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 189.7,
+  "cost": 268.3,
   "origin": "rerun"
  },
  {
@@ -16970,7 +16918,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 236.3,
+  "cost": 334.2,
   "origin": "rerun"
  },
  {
@@ -17145,7 +17093,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 379.4,
+  "cost": 268.3,
   "origin": "rerun"
  },
  {
@@ -17170,7 +17118,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 472.6,
+  "cost": 334.2,
   "origin": "rerun"
  },
  {
@@ -17195,7 +17143,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 379.4,
+  "cost": 268.3,
   "origin": "rerun"
  },
  {
@@ -17220,7 +17168,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 472.6,
+  "cost": 334.2,
   "origin": "rerun"
  },
  {
@@ -17245,7 +17193,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 379.4,
+  "cost": 268.3,
   "origin": "rerun"
  },
  {
@@ -17270,7 +17218,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 472.6,
+  "cost": 334.2,
   "origin": "rerun"
  },
  {
@@ -17295,7 +17243,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 420.9,
+  "cost": 595.3,
   "origin": "rerun"
  },
  {
@@ -17320,7 +17268,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 524.4,
+  "cost": 741.6,
   "origin": "rerun"
  },
  {
@@ -17345,7 +17293,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 420.9,
+  "cost": 595.3,
   "origin": "rerun"
  },
  {
@@ -17370,7 +17318,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 524.4,
+  "cost": 741.6,
   "origin": "rerun"
  },
  {
@@ -17395,7 +17343,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 420.9,
+  "cost": 595.3,
   "origin": "rerun"
  },
  {
@@ -17420,7 +17368,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 524.4,
+  "cost": 741.6,
   "origin": "rerun"
  },
  {
@@ -17595,7 +17543,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 841.9,
+  "cost": 595.3,
   "origin": "rerun"
  },
  {
@@ -17620,7 +17568,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 1048.7,
+  "cost": 741.6,
   "origin": "rerun"
  },
  {
@@ -17645,7 +17593,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 841.9,
+  "cost": 595.3,
   "origin": "rerun"
  },
  {
@@ -17670,7 +17618,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 1048.7,
+  "cost": 741.6,
   "origin": "rerun"
  },
  {
@@ -17695,7 +17643,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 841.9,
+  "cost": 595.3,
   "origin": "rerun"
  },
  {
@@ -17720,7 +17668,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 1048.7,
+  "cost": 741.6,
   "origin": "rerun"
  },
  {
@@ -17745,7 +17693,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 164.3,
+  "cost": 348.6,
   "origin": "rerun"
  },
  {
@@ -17770,7 +17718,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 204.7,
+  "cost": 434.3,
   "origin": "rerun"
  },
  {
@@ -17795,7 +17743,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 164.3,
+  "cost": 348.6,
   "origin": "rerun"
  },
  {
@@ -17820,7 +17768,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 204.7,
+  "cost": 434.3,
   "origin": "rerun"
  },
  {
@@ -17845,7 +17793,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 164.3,
+  "cost": 348.6,
   "origin": "rerun"
  },
  {
@@ -17870,7 +17818,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 204.7,
+  "cost": 434.3,
   "origin": "rerun"
  },
  {
@@ -17895,7 +17843,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 232.4,
+  "cost": 348.6,
   "origin": "rerun"
  },
  {
@@ -17920,7 +17868,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 289.5,
+  "cost": 434.3,
   "origin": "rerun"
  },
  {
@@ -17945,7 +17893,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 232.4,
+  "cost": 348.6,
   "origin": "rerun"
  },
  {
@@ -17970,7 +17918,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 289.5,
+  "cost": 434.3,
   "origin": "rerun"
  },
  {
@@ -17995,7 +17943,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 232.4,
+  "cost": 348.6,
   "origin": "rerun"
  },
  {
@@ -18020,7 +17968,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 289.5,
+  "cost": 434.3,
   "origin": "rerun"
  },
  {
@@ -18045,7 +17993,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 328.7,
+  "cost": 348.6,
   "origin": "rerun"
  },
  {
@@ -18070,7 +18018,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 409.5,
+  "cost": 434.3,
   "origin": "rerun"
  },
  {
@@ -18095,7 +18043,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 328.7,
+  "cost": 348.6,
   "origin": "rerun"
  },
  {
@@ -18120,7 +18068,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 409.5,
+  "cost": 434.3,
   "origin": "rerun"
  },
  {
@@ -18145,7 +18093,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 328.7,
+  "cost": 348.6,
   "origin": "rerun"
  },
  {
@@ -18170,7 +18118,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 409.5,
+  "cost": 434.3,
   "origin": "rerun"
  },
  {
@@ -18195,7 +18143,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 347.7,
+  "cost": 737.7,
   "origin": "rerun"
  },
  {
@@ -18220,7 +18168,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 433.2,
+  "cost": 919.0,
   "origin": "rerun"
  },
  {
@@ -18245,7 +18193,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 347.7,
+  "cost": 737.7,
   "origin": "rerun"
  },
  {
@@ -18270,7 +18218,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 433.2,
+  "cost": 919.0,
   "origin": "rerun"
  },
  {
@@ -18295,7 +18243,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 347.7,
+  "cost": 737.7,
   "origin": "rerun"
  },
  {
@@ -18320,7 +18268,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 433.2,
+  "cost": 919.0,
   "origin": "rerun"
  },
  {
@@ -18345,7 +18293,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 491.8,
+  "cost": 737.7,
   "origin": "rerun"
  },
  {
@@ -18370,7 +18318,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 612.6,
+  "cost": 919.0,
   "origin": "rerun"
  },
  {
@@ -18395,7 +18343,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 491.8,
+  "cost": 737.7,
   "origin": "rerun"
  },
  {
@@ -18420,7 +18368,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 612.6,
+  "cost": 919.0,
   "origin": "rerun"
  },
  {
@@ -18445,7 +18393,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 491.8,
+  "cost": 737.7,
   "origin": "rerun"
  },
  {
@@ -18470,7 +18418,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 612.6,
+  "cost": 919.0,
   "origin": "rerun"
  },
  {
@@ -18495,7 +18443,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 695.5,
+  "cost": 737.7,
   "origin": "rerun"
  },
  {
@@ -18520,7 +18468,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 866.4,
+  "cost": 919.0,
   "origin": "rerun"
  },
  {
@@ -18545,7 +18493,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 695.5,
+  "cost": 737.7,
   "origin": "rerun"
  },
  {
@@ -18570,7 +18518,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 866.4,
+  "cost": 919.0,
   "origin": "rerun"
  },
  {
@@ -18595,7 +18543,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 695.5,
+  "cost": 737.7,
   "origin": "rerun"
  },
  {
@@ -18620,7 +18568,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 866.4,
+  "cost": 919.0,
   "origin": "rerun"
  },
  {
@@ -18645,7 +18593,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 771.7,
+  "cost": 1637.1,
   "origin": "rerun"
  },
  {
@@ -18670,7 +18618,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 961.4,
+  "cost": 2039.3,
   "origin": "rerun"
  },
  {
@@ -18695,7 +18643,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 771.7,
+  "cost": 1637.1,
   "origin": "rerun"
  },
  {
@@ -18720,7 +18668,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 961.4,
+  "cost": 2039.3,
   "origin": "rerun"
  },
  {
@@ -18745,7 +18693,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 771.7,
+  "cost": 1637.1,
   "origin": "rerun"
  },
  {
@@ -18770,7 +18718,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 961.4,
+  "cost": 2039.3,
   "origin": "rerun"
  },
  {
@@ -18795,7 +18743,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 1091.4,
+  "cost": 1637.1,
   "origin": "rerun"
  },
  {
@@ -18820,7 +18768,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 1359.6,
+  "cost": 2039.3,
   "origin": "rerun"
  },
  {
@@ -18845,7 +18793,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 1091.4,
+  "cost": 1637.1,
   "origin": "rerun"
  },
  {
@@ -18870,7 +18818,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 1359.6,
+  "cost": 2039.3,
   "origin": "rerun"
  },
  {
@@ -18895,7 +18843,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 1091.4,
+  "cost": 1637.1,
   "origin": "rerun"
  },
  {
@@ -18920,7 +18868,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 1359.6,
+  "cost": 2039.3,
   "origin": "rerun"
  },
  {
@@ -18945,7 +18893,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 1543.4,
+  "cost": 1637.1,
   "origin": "rerun"
  },
  {
@@ -18970,7 +18918,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 1922.7,
+  "cost": 2039.3,
   "origin": "rerun"
  },
  {
@@ -18995,7 +18943,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 1543.4,
+  "cost": 1637.1,
   "origin": "rerun"
  },
  {
@@ -19020,7 +18968,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 1922.7,
+  "cost": 2039.3,
   "origin": "rerun"
  },
  {
@@ -19045,7 +18993,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 1543.4,
+  "cost": 1637.1,
   "origin": "rerun"
  },
  {
@@ -19070,7 +19018,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 1922.7,
+  "cost": 2039.3,
   "origin": "rerun"
  },
  {
@@ -19120,7 +19068,7 @@
   "mode": "traced",
   "family": "ib_rerun",
   "density": "tablefree",
-  "cost": 779.4,
+  "cost": 1169.2,
   "origin": "rerun"
  },
  {
@@ -19146,33 +19094,7 @@
   "n": 100000,
   "mode": "traced",
   "family": "ib_rerun",
-  "cost": 1670.8,
-  "origin": "rerun"
- },
- {
-  "J": 1,
-  "P": 2,
-  "censor": false,
-  "repeats": 1,
-  "boot": 0,
-  "n_jobs": 1,
-  "B": 80,
-  "k": 0,
-  "levels": 2,
-  "surv": false,
-  "default": false,
-  "outcome": "glm",
-  "density": "tablefree_index",
-  "est": "sdr_mtp",
-  "T": 4,
-  "R": 2,
-  "folds": 3,
-  "H": 1,
-  "id": "r-n100000-001-sdr_mtp",
-  "n": 100000,
-  "mode": "traced",
-  "family": "ib_rerun",
-  "cost": 3063.2,
+  "cost": 1730.3,
   "origin": "rerun"
  },
  {
@@ -19225,58 +19147,6 @@
   "family": "ib_rerun",
   "density": "tablefree",
   "cost": 1670.8,
-  "origin": "rerun"
- },
- {
-  "J": 1,
-  "P": 2,
-  "censor": false,
-  "repeats": 1,
-  "boot": 0,
-  "n_jobs": 1,
-  "B": 20,
-  "k": 0,
-  "levels": 2,
-  "surv": false,
-  "default": false,
-  "outcome": "glm",
-  "est": "sdr_mtp",
-  "T": 4,
-  "R": 2,
-  "folds": 3,
-  "H": 1,
-  "id": "r-n100000-004-sdr_mtp",
-  "n": 100000,
-  "mode": "traced",
-  "family": "ib_rerun",
-  "density": "tablefree",
-  "cost": 3063.2,
-  "origin": "rerun"
- },
- {
-  "J": 1,
-  "P": 2,
-  "censor": false,
-  "repeats": 1,
-  "boot": 0,
-  "n_jobs": 1,
-  "B": 0,
-  "k": 0,
-  "levels": 2,
-  "surv": false,
-  "default": false,
-  "outcome": "glm",
-  "est": "sdr_mtp",
-  "T": 4,
-  "R": 2,
-  "folds": 3,
-  "H": 1,
-  "id": "r-n100000-005-sdr_mtp",
-  "n": 100000,
-  "mode": "traced",
-  "family": "ib_rerun",
-  "density": "tablefree",
-  "cost": 3063.2,
   "origin": "rerun"
  }
 ]

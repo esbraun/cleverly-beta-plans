@@ -60,23 +60,7 @@
   "n": 100000,
   "mode": "traced",
   "family": "ib_scale",
-  "cost": 1699.4,
-  "origin": "scale"
- },
- {
-  "id": "s-sdr_mtp-tablefree-w60-B40-n100000",
-  "est": "sdr_mtp",
-  "density": "tablefree",
-  "T": 2,
-  "R": 2,
-  "folds": 3,
-  "H": 1,
-  "B": 40,
-  "P": 57,
-  "n": 100000,
-  "mode": "traced",
-  "family": "ib_scale",
-  "cost": 2601.6,
+  "cost": 2549.2,
   "origin": "scale"
  },
  {

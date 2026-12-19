@@ -18,7 +18,7 @@ Sets (``cells-SET.json``):
 - ``rss``: resident-rise checks (``rss_gap.py``) at width 17 and 100, n 20,000 and 100,000, both
   estimators, ``tablefree``.
 
-``final`` holds the sealed cells (:data:`FINAL`), out of every fit and read against it after.
+The sealed cells (:data:`FINAL`) carry ``seal: "final"`` and run in whichever list their cost puts them.
 
 Costs come from the pilots (``pilot/``, ``pilot100k/``): about 220 bytes per unit per (width + 64)
 at T 2, R 2 for ``SDR`` (``LTMLE`` about half), scaled by T / 2 and sqrt(R / 2).  A cell expected
@@ -46,9 +46,22 @@ def x106_ok(n):
     return out
 
 
-def cost(est, n, width, T=2, R=2, folds=3):
+def counted(n, B):
+    """Roughly the refined bins the density counts for ``B`` declared (None: the default 20)."""
+    B = B or 20
+    return B * (1.55 if n <= 20000 else 2.1)
+
+
+def cost(est, n, width, T=2, R=2, folds=3, B=40):
+    """The expected traced peak, on the high side of the pilots (design review finding 2).
+
+    A width part (``SDR`` 220, ``LTMLE`` 120 bytes per unit per (width + 64), times T / 2) and a
+    refined-bins part of 27 bytes per unit per node per counted bin (``pilotbig/``: 1.64 GiB at
+    n 20,000, T 8, B 320).  No R factor: the B 320 pilots read 1,636 and 1,657 MiB at R 1 and 4.
+    """
     per = 220 if est == "sdr_mtp" else 120
-    return per * n * (width + 64) * (T / 2) * (R / 2) ** 0.5 * (folds / 3) ** 0.2
+    width_part = per * n * (width + 64) * (T / 2) * (folds / 3) ** 0.2
+    return max(width_part, 27 * n * T * counted(n, B)) * (1.5 if est == "sdr_mtp" else 1.0)
 
 
 sets = {"rerun": [], "width": [], "scale": [], "rss": []}
@@ -70,13 +83,16 @@ for n in (2000, 5000, 20000, 100000):
         cell = {k: v for k, v in case.items() if k != "family"}
         cell.update(id=f"r-n{n}-{index:03d}-{case['est']}", n=n, mode="traced", family="ib_rerun",
                     density=ROUTE[full["density"]])
-        add("rerun", cell, cost(case["est"], n, full["P"] + 2 * case["T"] - 1, case["T"], case["R"], case["folds"]))
+        if full["default"]:
+            continue  # the default library: not a table-free fit (design review finding 10)
+        add("rerun", cell, cost(case["est"], n, full["P"] + 2 * case["T"] - 1, case["T"], case["R"], case["folds"],
+                                full["B"]))
 
 ROUTES = list(itertools.product(ESTS, ("tablefree", "tablefree_index")))
 for (est, density), P, B in itertools.product(ROUTES, (27, 57, 97), (20, 40, 93)):
     cell = dict(id=f"w-{est}-{density}-w{P + 3}-B{B}", est=est, density=density, T=2, R=2, folds=3, H=1, B=B,
                 P=P, n=20000, mode="traced", family="ib_width")
-    add("width", cell, cost(est, 20000, P + 3))
+    add("width", cell, cost(est, 20000, P + 3, B=B))
 for (est, density), (T, P) in itertools.product(ROUTES, ((4, 53), (4, 10), (2, 14))):
     width = P + (7 if T == 4 else 3)
     cell = dict(id=f"t-{est}-{density}-T{T}-w{width}-B40", est=est, density=density, T=T, R=2, folds=3, H=1,
@@ -89,12 +105,18 @@ for (est, density), (tag, extra) in itertools.product(ROUTES, (
     shape.update(extra)
     cell = dict(id=f"x-{est}-{density}-w100-B40-{tag}", est=est, density=density, H=1, B=40, n=20000,
                 mode="traced", family="ib_width", **shape)
-    add("width", cell, cost(est, 20000, 100, shape["T"], shape["R"], shape["folds"]))
+    add("width", cell, cost(est, 20000, 100, shape["T"], shape["R"], shape["folds"], 40))
 for (est, density), B in itertools.product(ROUTES, (20, 40, 93)):
     cell = dict(id=f"x-{est}-{density}-w100-B{B}-n5000", est=est, density=density, T=2, R=2, folds=3, H=1,
                 B=B, P=97, n=5000, mode="traced", family="ib_width")
-    add("width", cell, cost(est, 5000, 100))
+    add("width", cell, cost(est, 5000, 100, B=B))
 
+# The bins-heavy corner on both bin designs, including the cells X106's table made infeasible
+# (design review finding 4): T 8, 10 folds, B 320 at n 20,000, R 1 and 4.
+for (est, density), R in itertools.product(ROUTES, (1, 4)):
+    cell = dict(id=f"c-{est}-{density}-T8-R{R}-F10-B320", est=est, density=density, T=8, R=R, folds=10, H=1,
+                B=320, P=2, n=20000, mode="traced", family="ib_corner")
+    add("width", cell, cost(est, 20000, 17, 8, R, 10, 320))
 SCALE = [(est, 100000, P) for est in ESTS for P in (14, 57, 97)]
 SCALE += [("mtp", 300000, 14), ("sdr_mtp", 300000, 14), ("mtp", 300000, 57), ("sdr_mtp", 500000, 14),
           ("mtp", 1000000, 14)]
@@ -102,20 +124,60 @@ for est, n, P in SCALE:
     cell = dict(id=f"s-{est}-tablefree-w{P + 3}-B40-n{n}", est=est, density="tablefree", T=2, R=2, folds=3,
                 H=1, B=40, P=P, n=n, mode="traced", family="ib_scale")
     add("scale", cell, cost(est, n, P + 3))
+# Large-n shapes off T 2 / B 40 (design review finding 7), each about 5 GiB or less.
+# ``SDR`` holds about three times ``LTMLE``'s peak (pilot100k/), so its T 4 cell runs at n 200,000.
+for est, density, T, B, folds, P, n in (("mtp", "tablefree", 4, 160, 3, 10, 300000),
+                                        ("mtp", "tablefree", 4, 40, 10, 10, 300000),
+                                        ("sdr_mtp", "tablefree", 4, 40, 3, 10, 200000),
+                                        ("mtp", "tablefree_index", 4, 40, 3, 53, 300000),
+                                        ("mtp", "tablefree", 2, 93, 10, 14, 300000)):
+    width = P + 2 * T - 1
+    cell = dict(id=f"s-{est}-{density}-T{T}-F{folds}-w{width}-B{B}-n{n}", est=est, density=density, T=T, R=2,
+                folds=folds, H=1, B=B, P=P, n=n, mode="traced", family="ib_scale")
+    add("scale", cell, cost(est, n, width, T, 2, folds, B))
 for est, n, P in itertools.product(ESTS, (20000, 100000), (14, 97)):
     cell = dict(id=f"m-{est}-tablefree-w{P + 3}-B40-n{n}-rss", est=est, density="tablefree", T=2, R=2, folds=3,
                 H=1, B=40, P=P, n=n, mode="rss", family="ib_rss")
     add("rss", cell, cost(est, n, P + 3))
+# Resident checks at the corners (design review finding 8): B 320 on both designs, the two
+# largest scale shapes, and one cell with BLAS threads unpinned.
+for est, density in ROUTES:
+    cell = dict(id=f"m-{est}-{density}-T8-R1-F10-B320-rss", est=est, density=density, T=8, R=1, folds=10, H=1,
+                B=320, P=2, n=20000, mode="rss", family="ib_rss")
+    add("rss", cell, cost(est, 20000, 17, 8, 1, 10, 320))
+for est, n in (("mtp", 1000000), ("sdr_mtp", 500000)):
+    cell = dict(id=f"m-{est}-tablefree-w17-B40-n{n}-rss", est=est, density="tablefree", T=2, R=2, folds=3, H=1,
+                B=40, P=14, n=n, mode="rss", family="ib_rss")
+    add("rss", cell, cost(est, n, 17))
+for est in ESTS:
+    cell = dict(id=f"m-{est}-tablefree-w100-B40-n20000-rss-threads", est=est, density="tablefree", T=2, R=2,
+                folds=3, H=1, B=40, P=97, n=20000, mode="rss", threads="default", family="ib_rss")
+    add("rss", cell, cost(est, 20000, 100))
+# The worker term (design review finding 1): cold parallel fits, resident, jobs 2 and 4 at 3 and 10
+# folds, widths 17 and 100, n 20,000, both estimators.  Each worker holds its fold's fit, so the
+# expected resident peak is the parent's plus one fit per worker.
+sets["jobs"] = []
+for est, jobs, folds, P in itertools.product(ESTS, (2, 4), (3, 10), (14, 97)):
+    cell = dict(id=f"j-{est}-tablefree-w{P + 3}-F{folds}-j{jobs}-rss", est=est, density="tablefree", T=2, R=2,
+                folds=folds, H=1, B=40, P=P, n=20000, mode="rss", jobs=jobs, family="ib_jobs")
+    sets["jobs"].append(dict(cell, origin="jobs", cost=round(cost(est, 20000, P + 3, folds=folds) * (1 + jobs) / 2**20, 1)))
 
 # Sealed final cells: held out of every fit, read against it after.
-FINAL = {"x-sdr_mtp-tablefree-w100-B93-n5000", "x-mtp-tablefree_index-w100-B40-R4",
-         "s-mtp-tablefree-w60-B40-n300000"}
-sets["final"] = []
-for which in [w for w in sets if w != "final"]:
-    sets["final"] += [c for c in sets[which] if c["id"] in FINAL]
-    sets[which][:] = [c for c in sets[which] if c["id"] not in FINAL]
-assert {c["id"] for c in sets["final"]} == FINAL
-# Memory tiers for the runner: above 6 GiB alone, 3 to 6 GiB two at a time ("mid").
+# Sealed final cells (design review finding 3): corners with no fitted twin on the other bin design,
+# held out of every fit and read against it after.  Each carries ``seal: "final"``, which the
+# runner records as the cell's set whatever tier it runs in.
+FINAL = {"c-sdr_mtp-tablefree-T8-R4-F10-B320", "s-mtp-tablefree_index-T4-F3-w60-B40-n300000"}
+sealed = [c for cells in sets.values() for c in cells if c["id"] in FINAL]
+assert {c["id"] for c in sealed} == FINAL
+for c in sealed:
+    c["seal"] = "final"
+twins = {c["id"].replace("tablefree_index", "tablefree") for c in sealed} | {
+    c["id"].replace("tablefree", "tablefree_index") for c in sealed if "tablefree_index" not in c["id"]}
+# A sealed cell's twin on the other bin design reads the same peak, so it leaves the grid too.
+for name in sets:
+    sets[name] = [c for c in sets[name] if c["id"] not in twins - FINAL]
+# Memory tiers for the runner, by expected peak and apart from the set: above 6 GiB alone ("heavy"),
+# 3 to 6 GiB two at a time ("mid"); every other cell in its set's list.
 everything = [c for cells in sets.values() for c in cells]
 heavy = [c for c in everything if c["cost"] > 6 * 1024]
 mid = [c for c in everything if 3 * 1024 < c["cost"] <= 6 * 1024]

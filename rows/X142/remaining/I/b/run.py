@@ -1,4 +1,6 @@
-"""Driver: ``run.py SET [SET ...]`` with SET ``base``, ``check`` or ``final`` (``cells-SET.json``).
+"""Driver: ``run.py SET [SET ...]`` with SET ``heavy``, ``mid``, ``rerun``, ``width``, ``scale``, ``rss``, ``jobs``
+(``cells-SET.json``).  A cell with ``seal: "final"`` is recorded with ``set: "final"``
+whichever list it runs from (X142 I-b design review finding 3).
 
 Start one driver per core; they share one longest-first queue.  A driver claims a cell by
 creating ``out/<id>.claim`` exclusively, runs it in a fresh process (``child.py``), and keeps the
@@ -26,7 +28,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "out")
 PINNED = {k: "1" for k in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS",
                            "VECLIB_MAXIMUM_THREADS", "NUMEXPR_NUM_THREADS")}
-SKIP = {"id", "mode", "n", "jobs", "threads", "cost", "origin"}
+SKIP = {"id", "mode", "n", "jobs", "threads", "cost", "origin", "seal"}
 #: Tries per cell (X142 H review): each try leaves ``out/<id>.attempt.N``, kept across restarts.
 ATTEMPTS = 2
 os.makedirs(os.path.join(OUT, "failed"), exist_ok=True)
@@ -52,7 +54,7 @@ def provenance():
 PROV = provenance()
 cells = []
 for which in sys.argv[1:]:
-    cells += [dict(c, set=which) for c in json.load(open(os.path.join(HERE, f"cells-{which}.json")))]
+    cells += [dict(c, set=c.get("seal", which)) for c in json.load(open(os.path.join(HERE, f"cells-{which}.json")))]
 cells.sort(key=lambda c: -c["cost"])
 for cell in cells:
     final = os.path.join(OUT, cell["id"] + ".json")
@@ -98,7 +100,7 @@ for cell in cells:
     except (OSError, ValueError, IndexError):
         pass
     if code == 0 and row is not None and row.get("status") == "ok":
-        row.update(id=cell["id"], set=cell["set"], mode=cell["mode"], threads=cell.get("threads", 1),
+        row.update(id=cell["id"], set=cell["set"], origin=cell.get("origin"), mode=cell["mode"], threads=cell.get("threads", 1),
                    wall=round(time.time() - start, 1), **PROV)
         with open(final + ".tmp", "w") as fh:
             fh.write(json.dumps(row) + "\n")
