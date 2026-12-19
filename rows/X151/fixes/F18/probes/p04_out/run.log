@@ -49,3 +49,55 @@ a1: 320/600
 a1: 340/600
 a1: 360/600
 a1: 380/600
+a1: 400/600
+a1: 420/600
+a1: 440/600
+a1: 460/600
+a1: 480/600
+a1: 500/600
+a1: 520/600
+a1: 540/600
+a1: 560/600
+a1: 580/600
+a1: 600/600
+a2: 600 draws to run
+concurrent.futures.process._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/root/.local/share/uv/python/cpython-3.13.14-linux-x86_64-gnu/lib/python3.13/concurrent/futures/process.py", line 254, in _process_worker
+    r = call_item.fn(*call_item.args, **call_item.kwargs)
+  File "/root/.local/share/uv/python/cpython-3.13.14-linux-x86_64-gnu/lib/python3.13/concurrent/futures/process.py", line 203, in _process_chunk
+    return [fn(*args) for args in chunk]
+            ~~^^^^^^^
+  File "/tmp/claude-0/x151-p04-probes/p04_mechanism.py", line 372, in one
+    d, kw, est_kw = _setup(arm, rep)
+                    ~~~~~~^^^^^^^^^^
+  File "/tmp/claude-0/x151-p04-probes/p04_mechanism.py", line 296, in _setup
+    g = LogisticRegression(penalty=None, max_iter=2000)
+TypeError: LogisticRegression.__init__() got an unexpected keyword argument 'penalty'
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/tmp/claude-0/x151-p04-probes/p04_mechanism.py", line 503, in <module>
+    run(sys.argv[2], int(sys.argv[3]), int(sys.argv[4]), sys.argv[5])
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/x151-p04-probes/p04_mechanism.py", line 483, in run
+    for k, rec in enumerate(ex.map(one, todo, chunksize=1)):
+                  ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.local/share/uv/python/cpython-3.13.14-linux-x86_64-gnu/lib/python3.13/concurrent/futures/process.py", line 617, in _chain_from_iterable_of_lists
+    for element in iterable:
+                   ^^^^^^^^
+  File "/root/.local/share/uv/python/cpython-3.13.14-linux-x86_64-gnu/lib/python3.13/concurrent/futures/_base.py", line 625, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/root/.local/share/uv/python/cpython-3.13.14-linux-x86_64-gnu/lib/python3.13/concurrent/futures/_base.py", line 318, in _result_or_cancel
+    return fut.result(timeout)
+           ~~~~~~~~~~^^^^^^^^^
+  File "/root/.local/share/uv/python/cpython-3.13.14-linux-x86_64-gnu/lib/python3.13/concurrent/futures/_base.py", line 460, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/root/.local/share/uv/python/cpython-3.13.14-linux-x86_64-gnu/lib/python3.13/concurrent/futures/_base.py", line 402, in __get_result
+    raise self._exception
+TypeError: LogisticRegression.__init__() got an unexpected keyword argument 'penalty'
