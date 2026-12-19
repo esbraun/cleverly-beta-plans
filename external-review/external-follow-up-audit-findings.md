@@ -1,11 +1,11 @@
 # External follow-up audit findings
 
-- Auditor: Codex, Astra 6.3 high
+- Auditor: Codex (GPT-6), Astra 6.3 high reviewers, Sol 6.2 documentation runner
 - Date: 2026-12-19
 - cleverly-tmle commit: e42b72ba6b8aea7dde178f4c02ab8eb85654a62e
 - PyPI version checked: 0.2.11 in A. All other probes used the pinned 0.2.11 source.
 - Machine: Windows 11 build 26300, 10 cores / 16 logical processors, 31.7 GiB RAM. Python 3.13.18, NumPy 2.5.5, pandas 3.1.2, SciPy 1.18.1, scikit-learn 1.10.0, CatBoost 1.2.10, LightGBM 4.7.0, PyArrow 26.0.1, polars 2.2.0, matplotlib 3.11.2. Native BLAS, MKL and OpenMP threads set to 1.
-- Time spent: approximately 1.2 hours of elapsed work across concurrent tasks; workstreams run: A, B1–B6, C, D, E, F, G, H1, H2 and R, with partial scope as recorded below.
+- Time spent: approximately 1.3 hours of elapsed work across concurrent tasks; workstreams run: A, B1–B6, C, D, E, F, G, H1, H2 and R, with partial scope as recorded below.
 
 ## Summary
 
@@ -56,7 +56,7 @@ A “no” with insufficient evidence means I would withhold clearance. A journe
 | Longitudinal MSM, blip and structural methods | no | B4 slope near target at 50k, other families insufficient | truncation flagged | no | B4 |
 | Longitudinal policies, pooled and deep models | no | scope table only for many routes | incomplete | no | D |
 | Discrete survival and competing risks | with stated caveats | committed truth identities, single journey | selection advice fails | pilot 10k × 100 | EFA-009 |
-| Continuous survival, competing risks and RMST | with stated caveats | tied event pilot, distinct times untested | horizon and band caveats visible | no | B5 |
+| Continuous survival, competing risks and RMST | with stated caveats | four tied times, dense time grid untested | horizon and band caveats visible | 100k × 1 | B5 |
 | Auxiliary IPW, adaptive IPTW, g-computation, parametric g-formula | no | no independent clearance | partial inventory only | no | A |
 | Ingestion, learners and execution options | with stated caveats | checked changes of representation | two label problems | no | EFA-003, EFA-011 |
 | Support and interval status | no | misses outcome tails and correction setting | see grid below | no | EFA-001, EFA-002 |
@@ -657,7 +657,7 @@ These are grouped estimates of algorithmic work. For unmeasured methods the entr
 | Longitudinal policies, IPSI, deep or pooled models | histories across visits × policies, training cost varies with architecture | — | — | — | unjudged | — |
 | G-formula and sequential baselines | visit recursion, multiply by simulated paths for Monte Carlo integration | — | — | — | unjudged | — |
 | Discrete survival, competing risks | risk sets × times × causes and interventions plus fits | — | 10k × 100, 2 times L0 | 309.57 MiB, 5.81 incremental | 10/10 fits | EFA-009 |
-| Exact time survival, RMST | n × distinct times for full prediction grid, integrate in time | — | n=1,800 journey, 4 times | — | unjudged | — |
+| Exact time survival, RMST | n × distinct times for full prediction grid, integrate in time | — | n=100,000 journey, 4 times | — | unjudged | — |
 | Combined assessment / nuisance calibration | n × redraws per calibrated member plus other checks | 0.620 / -0.302 for battery | 300k × 100 and 100k × 300 L0 | — | first call understated in guide | EFA-006 |
 | Support / positivity | scan relevant arm weights, cached reads possible | 0.071 / -0.530 after assess | 300k × 100 and 100k × 300 L0 | — | cache order limits interpretation | — |
 | Balance, influence, score and learner diagnostics | np for dense moments, n per score, multiply for redraws or refits | — | parts of assessment and B1 | — | unjudged | — |
@@ -1338,7 +1338,7 @@ The [50,000-person analysis](external-follow-up-audit/runs/B4/visits-50000.txt) 
 
 ### B5. Time to event
 
-At n=1,800, four possible event times, two causes and administrative censoring, the known four-period relapse risk ratio was 0.6992. Continuous time gave 0.6617. The two restricted-mean differences were 0.5427 and 0.5451. Continuous plot notes distinguished support at time 2, experimental at 4, and the experimental band. Two placebo draws were descriptive. The discrete contrast fit reported no arm risks and requested a cause for plotting. Summary and table round trips matched. A careful reader could hedge, but the suggested E-value selection was impossible (EFA-009).
+At [100,000 patients](external-follow-up-audit/runs/B5/ties-100000.txt), with four tied event times, two competing causes and administrative censoring, continuous time gave a four-period relapse risk ratio of 0.6853 against 0.6992. The restricted-mean differences were 0.4483 in continuous time and 0.4490 on the discrete grid. The truth is 0.45225 from summing 0.85^k − 0.75^k for k=0 through 3. The 1,800-person pilot had given 0.6617, 0.5427 and 0.5451 respectively. Continuous plot notes distinguished supported inference at time 2 from experimental inference at 4 and an experimental band. Two placebo draws were descriptive only. The discrete contrast fit reported no arm risks and requested a cause for plotting. Summary and table round trips matched for both designs. A careful reader could hedge the effect, but the E-value guidance led to an impossible selection (EFA-009).
 
 [Probe files](external-follow-up-audit/probes/B5/). [Observed output](external-follow-up-audit/runs/B5/).
 
@@ -1350,7 +1350,7 @@ For 1,250 independent uniform doses with mean response 0.6 times dose, the bound
 
 ## Regression of earlier fixes
 
-Across the 115 prior blockers and majors, 671 targeted pytest cases passed. The test-to-topic index links them to 80 IDs. The other 35 have no completed test in this index. Each ID is shown below, including the ones without evidence. These counts describe partial regression coverage.
+Across the 115 prior blockers and majors, 686 targeted pytest cases passed. The test-to-topic index links them to 85 IDs. The other 30 have no completed test in this index. Each ID is shown below, including the ones without evidence. These counts describe partial regression coverage.
 
 R uses the original finding ID as the unit of accounting. [First batch](external-follow-up-audit/runs/R/witnesses.tsv), [continuation](external-follow-up-audit/runs/R/remaining.tsv), [additional cases](external-follow-up-audit/runs/R/focused.tsv) and [final selections](external-follow-up-audit/runs/R/tail.tsv) list the exact test selectors and outcomes. Each result can concern more than one ID. File-level associations include neighboring cases and measure test activity only. They do not establish that the historical scripts ran or all variants passed.
 
@@ -1361,22 +1361,22 @@ Run `python -B external-review/external-follow-up-audit/probes/R/variants.py` fo
 | earlier id | still reproduces? | close variant fails? | EFA id |
 | --- | --- | --- | --- |
 | X146-F1 | Related checks 18 passed, full replay unverified | Unverified | — |
-| X146-F2 | Unrun | Unverified | — |
+| X146-F2 | Related checks 4 passed, full replay unverified | Unverified | — |
 | X146-F3 | Related checks 18 passed, full replay unverified | Unverified | — |
-| X146-F8 | Unrun | Unverified | — |
+| X146-F8 | Related checks 4 passed, full replay unverified | Unverified | — |
 | X146-F9 | Unrun | Unverified | — |
-| X147-F1 | Unrun | Unverified | — |
+| X147-F1 | Related checks 1 passed, full replay unverified | Unverified | — |
 | X147-F2 | Related checks 4 passed, full replay unverified | Unverified | — |
 | X147-F3 | Related checks 3 passed, full replay unverified | No in numeric NaN, nullable integer and polars null cases | — |
 | X149-F1 | Related checks 7 passed, full replay unverified | Unverified | — |
 | X150-F8 | Unrun | Unverified | — |
 | X151-F1 | Unrun | Unverified | — |
-| X151-F2 | Related checks 2 passed, full replay unverified | Unverified | — |
+| X151-F2 | Related checks 2 passed, full replay unverified | No with BRR mismatch and variance-collapse mutation | — |
 | X151-F4 | Unrun | Unverified | — |
 | X151-F5 | Known open per brief, no independent rerun | Unverified | — |
 | X151-F6 | Unrun | Unverified | — |
 | X151-F11 | Unrun | Unverified | — |
-| X151-F12 | Unrun | Unverified | — |
+| X151-F12 | Related checks 2 passed, full replay unverified | Unverified | — |
 | X151-F15 | Related checks 1 passed, full replay unverified | Unverified | — |
 | X151-F16 | Unrun | Unverified | — |
 | X151-F17 | Unrun | Unverified | — |
@@ -1391,14 +1391,14 @@ Run `python -B external-review/external-follow-up-audit/probes/R/variants.py` fo
 | X154-F2 | Unrun | Unverified | — |
 | X154-F6 | Related checks 1 passed, full replay unverified | Unverified | — |
 | X155-F1 | Related checks 1 passed, full replay unverified | Unverified | — |
-| X155-F2 | Related checks 2 passed, full replay unverified | Unverified | — |
+| X155-F2 | Related checks 2 passed, full replay unverified | No in point and regimen dictionary checks | — |
 | X155-F4 | Related checks 2 passed, full replay unverified | Unverified | — |
 | X155-F5 | Related checks 1 passed, full replay unverified | Unverified | — |
 | X156-F1 | Related checks 4 passed, full replay unverified | Unverified | — |
 | X156-F6 | Related checks 11 passed, full replay unverified | Unverified | — |
 | X156-F8 | Related checks 19 passed, full replay unverified | Unverified | — |
 | X157-F1 | Related checks 4 passed, full replay unverified | Unverified | — |
-| X157-F2 | Related checks 4 passed, full replay unverified | Unverified | — |
+| X157-F2 | Related checks 4 passed, full replay unverified | No in checked string or boolean labels and missing-label refusal | — |
 | X157-F3 | Related checks 21 passed, full replay unverified | Unverified | — |
 | X157-F6 | Unrun | Unverified | — |
 | X157-F7 | Unrun | Unverified | — |
@@ -1416,7 +1416,7 @@ Run `python -B external-review/external-follow-up-audit/probes/R/variants.py` fo
 | X159-F6 | Related checks 1 passed, full replay unverified | Unverified | — |
 | X160-F2 | Related checks 4 passed, full replay unverified | Unverified | — |
 | X161-F1 | Related checks 2 passed, full replay unverified | No in two- and three-arm rule design checks | — |
-| X161-F5 | Related checks 4 passed, full replay unverified | Unverified | — |
+| X161-F5 | Related checks 4 passed, full replay unverified | No in reversed-row replay, original order control succeeds | — |
 | X162-F1 | Related checks 2 passed, full replay unverified | Unverified | — |
 | X162-F2 | Related checks 12 passed, full replay unverified | Unverified | — |
 | X162-F9 | Related checks 4 passed, full replay unverified | Unverified | — |
@@ -1461,7 +1461,7 @@ Run `python -B external-review/external-follow-up-audit/probes/R/variants.py` fo
 | X176-F1 | Related checks 2 passed, full replay unverified | Unverified | — |
 | X176-F2 | Related checks 1 passed, full replay unverified | Unverified | — |
 | X176-F3 | Related checks 4 passed, full replay unverified | Unverified | — |
-| X176-F4 | Related checks 1 passed, full replay unverified | Unverified | — |
+| X176-F4 | Related checks 4 passed, full replay unverified | Unverified | — |
 | X177-F4 | Related checks 63 passed, full replay unverified | Unverified | — |
 | X178-F1 | Related checks 28 passed, full replay unverified | Unverified | — |
 | X178-F2 | Related checks 1 passed, full replay unverified | Unverified | — |
@@ -1470,8 +1470,8 @@ Run `python -B external-review/external-follow-up-audit/probes/R/variants.py` fo
 | X179-F4 | Unrun | Unverified | — |
 | X179-F7 | Unrun | Unverified | — |
 | X181-F4 | Related checks 101 passed, full replay unverified | Unverified | — |
-| X182-F5 | Related checks 2 passed, full replay unverified | Unverified | — |
-| X182-F7 | Unrun | Unverified | — |
+| X182-F5 | Related checks 7 passed, full replay unverified | Unverified | — |
+| X182-F7 | Related checks 5 passed, full replay unverified | Unverified | — |
 | X182-F10 | Related checks 1 passed, full replay unverified | Unverified | — |
 | X182-F13 | Related checks 32 passed, full replay unverified | Unverified | — |
 | X182-F18 | Related checks 2 passed, full replay unverified | No in unequal-cluster and weight-mass checks | — |
@@ -1485,7 +1485,7 @@ Run `python -B external-review/external-follow-up-audit/probes/R/variants.py` fo
 | [B2](external-follow-up-audit/B2.md) | Unbounded refusal, bounded-law multi-arm CatBoost, EP, learned rule, score, ranking | Post-fit tools on the ATE | 1M × 300, full CatBoost workload and full refutations. The input alone is 2.4 GB in float64 before copies and refits. |
 | [B3](external-follow-up-audit/B3.md) | Trial vs adaptive comparison, support, overlap, assessment, sensitivity and refutation refusals, save/load | — | No repeated-sampling check of model selection in this single journey. |
 | [B4](external-follow-up-audit/B4.md) | Static and dynamic contrasts, SDR, regimen MSM, memory refusal, serialization | Two-draw named placebo on pilot | Full-size longitudinal refutations and death as a separate absorbing state. The law encoded terminal death in the endpoint. |
-| [B5](external-follow-up-audit/B5.md) | Tied competing risks, RMST, risk ratio selection, placebo, diagnostic reports, plots and serialization | — | 100k and distinct-time scaling not established by the 1,800-person pilot. |
+| [B5](external-follow-up-audit/B5.md) | Tied competing risks, RMST, risk ratio selection, placebo, diagnostic reports, plots and serialization | — | Many distinct event times. The full 100k analysis used four tied times. |
 | [B6](external-follow-up-audit/B6.md) | Continuous shift, two bandwidths, simultaneous and pointwise table, plot, same-frame mediation request | — | No direct or indirect estimate because the design requires discrete treatment. |
 | [C](external-follow-up-audit/C.md) | String, categorical, boolean, nullable and numeric treatment, weights × clusters, index, order, learner retention, Arrow and polars | — | Incomplete crossing of repeated CV, nuisance pipelines and parallelism. |
 | [D](external-follow-up-audit/D.md) | 459 registered rows, 157 study declarations and committed grids, individual T01.binary and T02.binary fits | Earlier audit and limits by relevant topic, default expressions and route-specific caveats | No full runtime sweep or independent semantic validation of every law, alias, composite citation or interacting default. Static flags can include refused combinations. Bias and coverage simulations belong to E |
@@ -1494,13 +1494,13 @@ Run `python -B external-review/external-follow-up-audit/probes/R/variants.py` fo
 | [G](external-follow-up-audit/G.md) | Binary point ATE, benchmark, negative controls and E-value worked examples | refutation guide and point calibration study | No new Monte Carlo size or power estimates pending design review. No full replication of the 401(k) or catheterization empirical analyses. |
 | [H1](external-follow-up-audit/H1.md) | Point timing and RSS, fit count, L0 columns and repeated fit equality | CatBoost cold pilot, journey families | Largest sizes, CatBoost warm ladder, other families, paper-by-paper complexity derivations, thread and parallelism audit. Limited shared RAM and pilot cost. |
 | [H2](external-follow-up-audit/H2.md) | Two-node LTMLE and survival timing pilots, combined point assessment with call profile and independent timing | Post-fit cached operations and plotting | Long and survival ladders, joint wide sizes, individual tool peaks, L1 panel fits, complete refit campaign and paper derivations. Limited shared execution capacity. |
-| [R](external-follow-up-audit/R.md) | Two close coding reproductions with positive controls, 671 targeted existing cases | Related tests mapped to 80 prior IDs | No exhaustive independent replay of every original case or variant. Large memory cells and repeated-sampling laws would need separate execution and review. |
+| [R](external-follow-up-audit/R.md) | Two close coding reproductions with positive controls, 686 targeted existing cases | Related tests mapped to 85 prior IDs | No exhaustive independent replay of every original case or variant. Large memory cells and repeated-sampling laws would need separate execution and review. |
 
 [Calculation script](external-follow-up-audit/probes/H1/summarize.py) and [timing summaries](external-follow-up-audit/runs/H1/summary.txt) reproduce the elapsed-time and memory slopes.
 
 The requested cloud environment could not be provisioned. The cloud client rejected the available base environment and the separate app tasks stopped at approval. Local work used the pinned source and a separate clean wheel. The workstream files record what was actually run. Local concurrency was limited. [Direct import and signature checks](external-follow-up-audit/reviews/signatures.md) spanned all 68 executable pages. Runtime checks covered 55 of 641 blocks per installation, leaving 586 blocks including every notebook without a runtime verdict. The B journeys were run by the lead in separate scripts. A run-only worker completed the next paired documentation checkpoint. Fresh reviewers had no author history. No source edits, registered study regeneration or full-suite runs were made.
 
-The six requested journeys were attempted. The largest B5 run and the final set of regression checks are in progress in this checkpoint. B1 reached full size for the two estimates, with post-fit work on a smaller sample. B2 used a reduced size. B4 ran the full 50k panel and used the smaller pilot for the named placebo. B4 scored death as terminal failure. No large joint CatBoost campaign or complete refutation calibration was possible on this host in the observed execution window. Absolute memory copy counts, exhaustive method-by-method complexity derivations from primary papers, and a full concurrency and RNG audit remain open. The 459-row table records evidence and candidate gaps. It cannot establish that every combination of options is reachable or enumerate every semantic mismatch. Unchecked entries give no assurance.
+The six requested journeys were attempted. B1 reached full size for the two estimates, with post-fit work on a smaller sample. B2 used a reduced size. B4 ran the full 50k panel and used the smaller pilot for the named placebo. B5 ran at 100k with four tied event times. B4 scored death as terminal failure. No large joint CatBoost campaign or complete refutation calibration was possible on this host in the observed execution window. Absolute memory copy counts, exhaustive method-by-method complexity derivations from primary papers, and a full concurrency and RNG audit remain open. The 459-row table records evidence and candidate gaps. It cannot establish that every combination of options is reachable or enumerate every semantic mismatch. Unchecked entries give no assurance.
 
 ### Independent review
 
