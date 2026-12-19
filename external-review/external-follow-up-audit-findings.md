@@ -1,0 +1,1600 @@
+# External follow-up audit findings
+
+- Auditor: Codex, Astra 6.3 high
+- Date: 2026-12-19
+- cleverly-tmle commit: e42b72ba6b8aea7dde178f4c02ab8eb85654a62e
+- PyPI version checked: 0.2.11 in A. All other probes used the pinned 0.2.11 source.
+- Machine: Windows 11 build 26300, 10 cores / 16 logical processors, 31.7 GiB RAM. Python 3.13.18, NumPy 2.5.5, pandas 3.1.2, SciPy 1.18.1, scikit-learn 1.10.0, CatBoost 1.2.10, LightGBM 4.7.0, PyArrow 26.0.1, polars 2.2.0, matplotlib 3.11.2. Native BLAS, MKL and OpenMP threads set to 1.
+- Time spent: approximately 1.2 hours of elapsed work across concurrent tasks; workstreams run: A, B1–B6, C, D, E, F, G, H1, H2 and R, with partial scope as recorded below.
+
+## Summary
+
+I would not use a `supported` label alone to authorize a high-stakes decision. In two randomized cost examples with a true increase of 0.25, nominal 95% intervals covered only 64% and 74% of the time, with no inference warning on any miss. The ordinary Gaussian comparison covered 95.6%. A binary point estimate retained support after a substantial change to an untested targeting setting. A clustered analysis crashed on text treatment labels, and numeric relabelling changed some experimental intervals. Two pieces of sensitivity guidance can make confounding look less plausible than the calculations justify. The first default assessment took longer than a lightweight point fit in both the primary comparison and an independent repeat. In the checked examples the point influence curve, fold separation, selected sensitivity formulas and several explicit refusals behaved as expected. This is a partial audit on a local Windows host, with important gaps in example execution, prior-finding replays and large-data coverage.
+
+| id | severity | confidence | lens | area | title |
+| --- | --- | --- | --- | --- | --- |
+| EFA-001 | S1 | confirmed | validity | POINT | Supported point ATE intervals can reverse the sign of a rare-cost effect |
+| EFA-002 | S1 | confirmed | validity | SUPPORT | The logistic correction can use a much tighter probability bound than the cited study |
+| EFA-003 | S2 | confirmed | seam | POINT | Clustered point fits can crash or change intervals when arm labels change |
+| EFA-004 | S2 | confirmed | seam | DOCS | The quickstart rules out confounding that its own E-value plot allows |
+| EFA-005 | S2 | confirmed | seam | DOCS | The guide credits W1 with explaining 99.5% of residual variation when it explains about 50% |
+| EFA-006 | S2 | confirmed | scale | DIAG | The first default assessment takes longer than a lightweight point fit |
+| EFA-007 | S3 | confirmed | seam | DOCS | Capabilities promises support for a Riesz ATE that reports experimental |
+| EFA-008 | S3 | confirmed | seam | DIAG | The adaptive trial assessment calls a model inventory a passed check |
+| EFA-009 | S3 | confirmed | seam | SENS | A survival E-value prompt offers a risk difference as the only choice for two risks |
+| EFA-010 | S3 | confirmed | seam | MED | The continuous-dose refusal recommends a keyword the mediation design rejects |
+| EFA-011 | S3 | confirmed | seam | DATA | An unused integer column bypasses the column-label refusal |
+| EFA-012 | S3 | confirmed | seam | REFUTE | A negative-control estimate of +3 is described as zero by construction |
+| EFA-013 | S4 | confirmed | seam | DOCS | Two examples print an outdated upper confidence limit |
+
+**Finding map**
+
+E-001 → EFA-001 · D-001 → EFA-002 · C-001 → EFA-003 · A-003 → EFA-004 · G-001 → EFA-005 · H2-001 → EFA-006 · A-001 → EFA-007 · B3-001 → EFA-008 · B5-001 → EFA-009 · B6-001 → EFA-010 · C-002 → EFA-011 · G-002 → EFA-012 · A-002 → EFA-013
+
+## Confidence scorecard
+
+A “no” with insufficient evidence means I would withhold clearance. A journey is one synthetic analysis and gives no coverage guarantee. The scale column names the largest relevant check, with “no” where the requested envelope is unverified.
+
+| family or tool | high-stakes ready? (yes / with stated caveats / no) | validity | seams | scale envelope reached? | decisive findings |
+| --- | --- | --- | --- | --- | --- |
+| Point TMLE, continuous ATE | no | nominal .95 covered .640 and .740 on two skewed laws | both supported without an inference warning | partial, 300k × 100 and 100k × 300 L0 | EFA-001 |
+| Point TMLE, binary ATE | with stated caveats | .950 coverage on rare binary law, .706 on p/n=.5 with experimental warning | verify correction bound | partial | EFA-002 |
+| Point CV-TMLE and DR-TMLE | no | identities and controls only | repeated projection targeted in R | no | F, R |
+| Risk and odds ratios, population summaries | with stated caveats | some truth identities checked | B1 experimental RR, name explicit contrast | no | F, B1 |
+| ATT, ATC and clustered point fits | no | numeric relabelling changes conditional intervals | text reference can crash | no | EFA-003 |
+| Missing outcomes and sampling weights | with stated caveats | B1 experimental, X151 risk remains | benchmark scope explicit | 200k × 150 core fits | B1 |
+| Two-phase, case-control and replicate designs | no | targeted regression checks only | no journey | no | R |
+| Collaborative TMLE | no | no independent coverage | selected cost tests | no | R |
+| Adaptive TMLE, trial augmentation | with stated caveats | single shifted control law, experimental | inventory looks like clearance | no | EFA-008 |
+| Conditional and EP learners | with stated caveats | one arm-pair pilot | explicit pair needed | no | B2 |
+| Riesz estimation | no | arm count unavailable on checked call | guide conflicts with result | no | EFA-007 |
+| Stochastic, shift and incremental policies | no | shift pilot only | known bounds mattered | no | B6 |
+| Learned rules, ranking and targeting curves | no | fold value and score pilot only | one versus rest differs from arm contrast | no | B2 |
+| Dose-response and continuous MSM | no | single dose pilot | pointwise and simultaneous columns distinct | no | B6 |
+| Mediation | no | no supported-law journey | invalid recovery advice for continuous dose | no | EFA-010 |
+| LTMLE, longitudinal contrasts and SDR | no | B4 intervals withheld after truncation | memory refusal worked | 50k × 6 visits, 10k × 100 timing | B4 |
+| Longitudinal MSM, blip and structural methods | no | B4 slope near target at 50k, other families insufficient | truncation flagged | no | B4 |
+| Longitudinal policies, pooled and deep models | no | scope table only for many routes | incomplete | no | D |
+| Discrete survival and competing risks | with stated caveats | committed truth identities, single journey | selection advice fails | pilot 10k × 100 | EFA-009 |
+| Continuous survival, competing risks and RMST | with stated caveats | tied event pilot, distinct times untested | horizon and band caveats visible | no | B5 |
+| Auxiliary IPW, adaptive IPTW, g-computation, parametric g-formula | no | no independent clearance | partial inventory only | no | A |
+| Ingestion, learners and execution options | with stated caveats | checked changes of representation | two label problems | no | EFA-003, EFA-011 |
+| Support and interval status | no | misses outcome tails and correction setting | see grid below | no | EFA-001, EFA-002 |
+| Diagnostics, validation and assessment | with stated caveats | no overall clearance from model inventory | first call can dominate | exceeded fit | EFA-008, EFA-006 |
+| Balance, positivity and influence | with stated caveats | descriptive in pilots | check effective sizes | no | B1 |
+| E-value | with stated caveats | worked examples agree | equal-strength claim misleading | cached reads only | EFA-004, EFA-009 |
+| Omitted-variable benchmarking | with stated caveats | exact center and grid agree | wrong denominator in guide | no | EFA-005 |
+| Marginal sensitivity and missingness tilts | with stated caveats | exact examples only | zero or neutral settings agree | no | G |
+| Simulated confounding, tipping and other sensitivity | no | incomplete coverage | partial | no | G |
+| Refutation and negative controls | no | no independent size and power study | alias misreported | no | EFA-012 |
+| Plots and annotations | with stated caveats | checked arm direction and selected status notes | selected figures only | forest timed | EFA-004, B1, B5 |
+| Summaries, tables and persistence | with stated caveats | selected numeric round trips | control wording and E-value | no | EFA-012, EFA-004 |
+| Contrasts, covariance and bands | no | incomplete joint inference checks | B6 distinguishes limits | no | B5, B6 |
+| Documentation and installed package | no | consequential interpretation errors | partial runtime parity | no | EFA-007, EFA-013, EFA-004, EFA-005 |
+
+## Findings
+
+Run commands from the plans root unless stated otherwise. Short paths starting with `probes/`, `briefs/`, `runs/` or `reviews/` are relative to [the audit directory](external-follow-up-audit/). Use the checkout interpreter for source probes and the clean interpreter for wheel checks. The local equivalents of the setup paths are sibling directories `efa-src`, `efa-env` and `efa-wheel`.
+
+### EFA-001: Supported point ATE intervals can reverse the sign of a rare-cost effect
+
+- **Severity:** S1
+- **Confidence:** confirmed
+- **Lens:** validity
+- **Area:** POINT
+- **Component:** Ordinary point TMLE with an unbounded continuous outcome, in-sample linear outcome and logistic treatment fits, skew-widened 95% interval.
+- **Location:** `src/cleverly/_support_rows.py:72,342-345` defines `CONTINUOUS` as `("gaussian", "unbounded")` and maps it to `point_row("T01", ["canonical-tmle"], ...)`. `src/cleverly/_support.py:1992` assigns `"unbounded"` when no bounds are provided. `src/cleverly/inference/influence.py:2085-2096` invokes `skew_widened_ci` using the sample curve's df and acceleration.
+
+**What is wrong.** The lognormal-shock cell covered in 370/500 draws (.740, MCSE .0196, one-sided exact p=5.50×10⁻⁵⁵). The rare-cost mixture covered in 320/500 (.640, MCSE .0215, p=1.54×10⁻¹⁰¹). All 1,000 intervals read supported. No population subgroup, rare treatment, sparse arm weights or model misspecification are needed. The support reason says “Row T01.continuous covers this configuration” and mentions nuisance convergence. The returned limits tuple is empty. All 310 misses occurred without an inference warning.
+
+**Why it is wrong.** [Read the support label](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/user-guide/reading-output.md#read-the-support-label) says a supported setup has passed a similar simulation. The [licensing study](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/canonical-point-treatment-tmle.md#accuracy-against-known-truth) measured a **bounded** continuous law. The [quickstart](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/getting-started/quickstart.md#what-the-result-means) acknowledges the gap. [Asymmetric intervals, Limitations](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/asymmetric-wald-intervals.md#limitations) reports 0.922 coverage for lognormal skewness 11.2 in a subgroup of about 200. The added evidence is much greater loss for the whole population at n=2,000, without the caveat reaching the result.
+
+**Reproduction.**
+
+```python
+import numpy as np, pandas as pd
+from sklearn.linear_model import LinearRegression, LogisticRegression
+from cleverly import CausalStudy, PointTreatment, ATE
+
+def draw(cell, r):
+    s = np.random.SeedSequence([20261219, cell, r])
+    g = np.random.default_rng(s)
+    w = g.normal(size=2000)
+    a = g.binomial(1, .5, 2000)
+    y = w + .25*a + .1*g.normal(size=2000)
+    if cell == 1:
+        y += a*(np.exp(3*g.normal(size=2000)-4.5)-1)
+    if cell == 10:
+        y += 1000*a*g.binomial(1, .001, 2000)-a
+    d = PointTreatment(outcome="Y", treatment="A", adjustment=("W1",))
+    f = pd.DataFrame(dict(W1=w, A=a, Y=y))
+    e = CausalStudy(f, design=d).identify(ATE(reference=0)).estimate(
+        outcome_learner=LinearRegression(),
+        treatment_learner=LogisticRegression(C=np.inf, max_iter=1000),
+        cross_fit=False, random_state=int(s.generate_state(1)[0]))["ate"]
+    return e.support.label, e.psi, *e.ci
+
+for i in (0, 1, 10):
+    draws = [draw(i, r) for r in range(500)]
+    print(i, sum(label == "supported" for label, *_ in draws),
+          sum(lo <= .25 <= hi for _, _, lo, hi in draws))
+```
+
+Run `../efa-env/Scripts/python.exe -B external-review/external-follow-up-audit/probes/E/stress.py main 0 1 10` from the plans root with the thread settings in the header. Expected coverage is about 475/500. Cell 1, r=4 gives −.325 with interval [−.489, −.121] against truth +.25. Cell 10, r=0 gives −.748 [−.757, −.740]. The Gaussian comparator covered in 478/500. In cell 10, no treated shock appeared in 180/500 draws and none of these 180 intervals covered (descriptive subgroup).
+
+The truth is .25 in all three cells. The shock has conditional mean zero. Completing the square gives exp(3z−4.5)φ(z)=φ(z−3), integrating to 1, with half the mass above z=3. The binary shock has expectation 1000 × .001 − 1 = 0. The probability of observing no treated binary shock is (1−.5 × .001)^2000 ≈ .368. In those draws the observed treatment contrast is centered near −.75. No estimator can infer the size of this unobserved component just from those samples. This finding concerns the confidence communicated by the interval label.
+
+**Impact.** A cost analysis can report a statistically significant saving even though the intervention increases expected cost. The example uses randomized treatment and correctly specified low-dimensional models.
+
+**Suggested fix.** Limit the support claim to measured outcome regimes and explain rare-cost risk where the estimate is displayed. An empirical skewness check alone cannot detect a component that was never sampled.
+
+**Related.** X151-F5 and X151-F18 concern arm-weight concentration. Here each row has propensity .5 and the rare component is in the outcome.
+
+---
+
+### EFA-002: The logistic correction can use a much tighter probability bound than the cited study
+
+- **Severity:** S1
+- **Confidence:** confirmed
+- **Lens:** validity
+- **Area:** SUPPORT
+- **Component:** Point TMLE, binary ATE, Targeting.submodel_alpha
+- **Location:** `src/cleverly/_support.py:2209-2221,3496-3511` (point options, then `"Row {row.id} covers this configuration."`), `src/cleverly/_support_rows.py:337-355` (`point_row("T01", ["canonical-tmle"], families=_ALL_ARM`), `src/cleverly/methods.py:1918-1923` (`"alpha": targeting.submodel_alpha`), `src/cleverly/estimators/tmle.py:1452-1455,1806`.
+
+**What is wrong.** Changing the correction's starting probability limits from [0.0005, 0.9995] to [0.35, 0.65] changes the interval. The estimate still says that T01.binary covers the configuration and lists no limits. This is a setting of the estimator itself, distinct from a user-supplied learner, the treatment propensity bound or the significance level.
+
+**Why it is wrong.** [Read the support label](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/user-guide/reading-output.md#read-the-support-label) asks whether a simulation checked coverage for this kind of interval and fit. The [settings table](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/user-guide/settings.md#L104) describes the logistic correction bound. The binary primary uses the engine default (`tests/studies/canonical_tmle.py:239-260`), as does the property estimator (`tests/studies/canonical_properties.py:453-467`). The committed binary ATE at n=1,000 has coverage 0.950625 in 1,600 draws (reported SE 0.00542, `tests/canonical/tmle3/summary.csv:3`). No bound sweep appears in that declaration or `tests/canonical/tmle3/properties.csv:1-13`. The other T01.binary references address a bootstrap and a simultaneous band. Neither was requested. The code keys the fluctuation family but omits this numerical bound. The estimator options table at `docs/technical-reference/point-treatment-tmle.md:843-852` treats this as the same estimator. That distinction is reasonable at the method level. It does not establish that the study ran the changed finite-sample procedure, and the result gives no indication that it did not.
+
+**Reproduction.** Run `python -B external-review/external-follow-up-audit/probes/D/grid_fit.py` with the pinned checkout installed. The short form uses the same seeded data.
+
+```python
+import numpy as np, pandas as pd
+from sklearn.linear_model import LogisticRegression
+from cleverly import CausalStudy, PointTreatment, ATE
+rng = np.random.default_rng(712)
+x = rng.normal(size=(1000, 2))
+a = rng.binomial(1, 1 / (1 + np.exp(-.3*x[:,0])))
+y = rng.binomial(1, 1 / (1 + np.exp(-.4*x[:,1]-.3*a)))
+d = pd.DataFrame(x, columns=["x0","x1"]).assign(A=a,Y=y)
+q = CausalStudy(d, design=PointTreatment(outcome="Y", treatment="A",
+    adjustment=("x0","x1"))).identify(ATE(reference=0))
+for b in (.9995, .65):
+    e = q.estimate(outcome_learner=LogisticRegression(C=np.inf),
+        treatment_learner=LogisticRegression(C=np.inf), random_state=712,
+        cross_fit=False, g_bounds=(.01,.99), submodel_alpha=b)["ate"]
+    print(b, e.support, e.ci)
+```
+
+Expected a scope warning or experimental label for .65. Observed supported with empty limits twice. The intervals are [0.043786, 0.164989] and [0.043567, 0.165179]. As a control, changing only `g_bounds` to (.35, .65) from the baseline gave experimental and named that bound. See `runs/D/grid_fit.txt`. These are individual fits. S1 follows the audit's unmeasured-configuration rule, with no assertion of a coverage failure.
+
+**Impact.** A user limiting extreme predictions can quote the primary study as validation for a correction whose strength the study never tested.
+
+**Suggested fix.** Carry the actual logistic correction bound into the support decision and label departures beyond measured values experimental until validated.
+
+**Related.** X147-F7 distinguishes parameter names. X150-F1 concerns malformed settings. The setting here is valid. X151-F5/F18 concern arm leverage and do not explain this difference.
+
+---
+
+### EFA-003: Clustered point fits can crash or change intervals when arm labels change
+
+- **Severity:** S2
+- **Confidence:** confirmed
+- **Lens:** seam
+- **Area:** POINT
+- **Component:** PointTreatment, explicit ATE, ATT or ATC reference, cluster, optional sampling weights
+- **Location:** `src/cleverly/estimators/tmle.py:8965,10692-10715` (`code = 0.0 if reference is None else float(reference)`), [arm labels in the estimands guide](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/user-guide/estimands.md#L47-L56).
+
+**What is wrong.** The clustered variance calculation tries to turn the original user label into a float. It does so before it checks whether any requested target needs conditional centring. The ATE needs none.
+
+**Why it is wrong.** The guide accepts an explicit reference and preserves original labels. Relabelling the same binary intervention from 0/1 to no/yes leaves the unclustered answer unchanged. A clustered fit reaches the variance calculation before throwing a raw conversion error. This is a routine input, with no unsupported method requested.
+
+**Reproduction.** Run `python -B external-review/external-follow-up-audit/probes/C/labels.py`. The short form shows the failing pair.
+
+```python
+import numpy as np, pandas as pd, cleverly as c
+from sklearn.linear_model import LogisticRegression
+g=np.random.default_rng(669)
+x=g.normal(size=2000)
+a=g.binomial(1,1/(1+np.exp(-.4*x)))
+y=g.binomial(1,1/(1+np.exp(-.9*x-.5*a)))
+for labels,ref in [(a,0),(np.where(a,'yes','no'),'no')]:
+    f=pd.DataFrame(dict(x=x,A=labels,Y=y,h=np.arange(len(x))%80))
+    d=c.PointTreatment(outcome='Y',treatment='A',adjustment=('x',),cluster='h')
+    q=c.CausalStudy(f,design=d).identify(c.ATE(reference=ref))
+    print(q.estimate(outcome_learner=LogisticRegression(),
+          treatment_learner=LogisticRegression(),cross_fit=False,random_state=669)['ate'])
+```
+
+The numeric estimate is 0.0811963909, supported. The identical text-coded fit should give that result but raises `ValueError: could not convert string to float: 'no'`. With weights the numeric comparator is 0.0719256528 (experimental) versus the same error. Removing only clustering restores exact equality with and without weights.
+
+An integer reference outside 0/1 does convert to float, but the centring mask compares it to encoded treatment codes. This makes the same defect silent on ATT and ATC. Both read experimental here. See the conditional centring specification in `docs/technical-reference/inference.md:694-721` and the stated invariant “the codes are an encoding detail” in `src/cleverly/estimators/tmle.py:7385-7391`. Compare the treatment code lookup in `src/cleverly/estimators/tmle.py:7379-7419` to the masks at `10708-10714`. Reproduce with `python -B external-review/external-follow-up-audit/probes/C/centring.py` and the same command with `--balanced`.
+
+```python
+import numpy as np, pandas as pd, cleverly as c
+from sklearn.linear_model import LogisticRegression
+g=np.random.default_rng(669)
+x=g.normal(size=4000)
+h=np.arange(len(x))%80
+a=g.binomial(1,np.where(h<10,.93,.2))
+y=g.binomial(1,1/(1+np.exp(-.9*x-.5*a)))
+for ref,treated in [(0,1),(10,20)]:
+    f=pd.DataFrame(dict(x=x,h=h,a=np.where(a,treated,ref),y=y))
+    d=c.PointTreatment(outcome='y',treatment='a',adjustment=('x',),cluster='h')
+    q=c.CausalStudy(f,design=d).identify(c.ATT(reference=ref))
+    e=q.estimate(outcome_learner=LogisticRegression(), treatment_learner=LogisticRegression(),
+                 cross_fit=False, random_state=669)['att']
+    print(e.psi,e.ci,e.support.label)
+```
+
+Expected identical intervals. The experimental ATT point estimate remained 0.0994634183883361, but [0.06905464, 0.12987220] became [0.06915697, 0.12976987]. ATC also changed. A second example with 120 equal clusters and independent allocation reproduced smaller changes. These are small interval errors. No frequency of wrong decisions is inferred.
+
+**Impact.** A user may discard the cluster specification to get an answer, changing the uncertainty analysis. Numeric relabelling can silently change reported uncertainty even when the point estimate is identical. The failure occurs after nuisance estimation.
+
+**Suggested fix.** Skip conditional centring for other targets and resolve each needed reference through the fitted treatment encoding.
+
+**Related.** X157-F4 concerned RiskRatioTilt. This is ordinary clustered point TMLE.
+
+---
+
+### EFA-004: The quickstart rules out confounding that its own E-value plot allows
+
+- **Severity:** S2
+- **Confidence:** confirmed
+- **Lens:** seam
+- **Area:** DOCS
+- **Component:** Quickstart, sensitivity interpretation and short assessment
+- **Location:** [Check the fit and its sensitivity](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/getting-started/quickstart.md#L253-L257), `docs/getting-started/quickstart.md:253-257`, `README.md:128-129` (Quick start), `src/cleverly/_summary/vocabulary.py:4539-4543`
+
+**What is wrong.** The guide says the two associations would need to be about 3.5 each, then concludes “If no plausible unrecorded factor is that strongly tied to both, the conclusion stands.” The short assessment also says a confounder “would need a risk ratio of 3.52 with both”. A user could accept the estimate even when a plausible asymmetric pair lies on the package’s own explain-away curve.
+
+**Why it is wrong.** The E-value is the equal-strength point. [Sensitivity analysis, The E-value](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/user-guide/sensitivity.md#L200-L216) correctly allows a stronger association to compensate for a weaker one. [Ding and VanderWeele, section 2, result 1, equation (1)](https://arxiv.org/pdf/1507.03984#page=7) give the joint factor `xy/(x+y−1)`. At (3, 4.5) this is 2.077, exceeding the example’s converted 2.0515, although 3 is below 3.52. As a control, (3, 3) gives 1.8, too low. The conversion for the continuous score is approximate. This checks the guide’s logic on that scale, without asserting a real confounder exists.
+
+**Reproduction.** Run `python -B probes/A/reading.py`. This uses the quickstart’s seeded data before the cosmetic renaming of its columns.
+
+```python
+from cleverly import ATE, CausalStudy, PointTreatment
+from cleverly.datasets import make_linear_ate
+from sklearn.linear_model import LinearRegression, LogisticRegression
+import numpy as np
+df, _ = make_linear_ate(n=2000, seed=7)
+e = CausalStudy(df, design=PointTreatment(outcome="Y", treatment="A",
+                adjustment=("W1","W2","W3","W4"))).identify(ATE(reference=0))
+r = e.estimate(outcome_learner=LinearRegression(),
+               treatment_learner=LogisticRegression(C=np.inf, max_iter=1000),
+               cross_fit=False, random_state=7)
+v = r.sensitivity.evalue()
+line = v.plot(max_strength=8).axes[0].lines[0]
+x, y = line.get_data()
+i = np.argmin(abs(x-3))
+print(v.point, v.risk_ratio, line.get_label(), x[i], y[i])
+print(r.assess().summary())
+```
+
+Observed `3.520173 2.051475 Could explain the estimate away 3.002088 4.320616`. The estimate curve itself contradicts the guide’s condition. The expected reading is that the equal-strength case requires 3.52 apiece, while plausible unequal strengths require a joint check.
+
+**Impact.** A reader following the instructions for reporting a program effect can mistakenly treat it as robust. The curve and calculation are consistent. The error lies in the decision rule given to the reader.
+
+**Suggested fix.** Replace the reassurance and qualify both short summaries with the equal-strength assumption, directing readers to the trade-off curve for unequal associations.
+
+**Related.** None. X176-F11 concerns the standardizing SD.
+
+---
+
+### EFA-005: The guide credits W1 with explaining 99.5% of residual variation when it explains about 50%
+
+- **Severity:** S2
+- **Confidence:** confirmed
+- **Lens:** seam
+- **Area:** DOCS
+- **Component:** omitted-variable benchmark
+- **Location:** [docs/user-guide/sensitivity.md:151-179, Compare with a covariate you recorded](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/user-guide/sensitivity.md#compare-with-a-covariate-you-recorded), `src/cleverly/sensitivity/omitted_variable.py:4050-4062,4112-4121,4635-4640`, `docs/technical-reference/validation-methods.md:2062-2068`
+
+**What is wrong.** The advice on presenting the comparison to a manager says “W1 explains almost all the outcome variation the others leave (0.995)”. That number is the proxy used to model a hypothetical additional confounder. It overstates the observed fraction explained by W1 by about 49.6 percentage points.
+
+**Why it is wrong.** Write S and L for residual variances without and with W1. The actual fraction removed by W1 is (S−L)/S. The code computes `self.sigma2_short / self.sigma2_long - 1.0`, or (S−L)/L. [Chernozhukov et al., Appendix E.5, equation 29 and Remark 8](https://arxiv.org/pdf/2112.13398#page=66) use this latter gain as a proxy for a hypothetical strength under the equal-gain assumption. The technical reference preserves that distinction. For gain G the fraction removed is G/(1+G).
+
+**Reproduction.** Run `python -B probes/G/benchmark.py` from the audit directory. See `runs/G/benchmark.txt`.
+
+```python
+from sklearn.linear_model import LinearRegression, LogisticRegression
+from cleverly import CausalStudy, PointTreatment, ATE
+from cleverly.datasets import make_linear_ate
+df, _ = make_linear_ate(1000, seed=1)
+design = PointTreatment(outcome="Y", treatment="A", adjustment=("W1","W2","W3","W4"))
+f = CausalStudy(df, design=design).estimate(ATE(), outcome_learner=LinearRegression(),
+    treatment_learner=LogisticRegression(max_iter=1000), cross_fit=False, random_state=1)
+b = f.sensitivity.benchmark(covariates=("W1",), random_state=1)
+print(b.cf_y, 1-b.sigma2_long/b.sigma2_short)
+```
+
+Observed proxy 0.995486, actual fraction 0.498869. The residual variance falls from 1.969323 to 0.986889. The printed bound at the proxy strengths is [1.205, 1.721], as expected.
+
+**Impact.** The guide encourages users to judge the plausibility of omitted confounders by comparison with observed variables. Calling a variable that halves residual variance an almost perfect predictor can make the benchmark look implausibly demanding. The example’s numerical bounds can stay as computed.
+
+**Suggested fix.** Say that W1 removes about half the remaining variance, then explain how an equal absolute gain from an additional variable would remove nearly all the variance still left.
+
+**Related.** None. X175-F3 concerns a different calibration for simulated confounding.
+
+---
+
+### EFA-006: The first default assessment takes longer than a lightweight point fit
+
+- **Severity:** S2
+- **Confidence:** confirmed
+- **Lens:** scale
+- **Area:** DIAG
+- **Component:** Point TMLE, default assessment, inverse-weight calibration
+- **Location:** `src/cleverly/estimators/base.py:1361-1419` (`include_refits: bool = False`), `src/cleverly/assessment.py:6535-6544`, `src/cleverly/validation/_weight_calibration.py:1217-1234` (`drawn = rng.random((size, n)) < lay.score`). [Run the slower checks before you report](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/user-guide/assessment.md#run-the-slower-checks-before-you-report), line 139.
+
+**What is wrong.** At 100,000 rows and 100 features the first no-flag assessment on each new fit took 30.84 seconds versus 13.70 seconds for study creation through estimation, using separate warm medians. A fresh review measured 21.85 versus 8.33 seconds. Assessment was slower on every paired repeat in both processes, including the first run.
+
+**Why it is wrong.** The guide says the call “fits no new model, so it is fast.” The first clause held. The implied cost ordering failed the requested no-refit diagnostic threshold. At n=10,000, profiling recorded zero additional fits and attributed 3.62 of 5.17 seconds to two calls to `_member_draws`, which draws a fresh Bernoulli indicator per observation and redraw. The technical reference [discloses redraw cost and caching](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/validation-methods.md#L1005-L1009). The assessment guide gives readers no reason to budget for this cost when the underlying model is cheap.
+
+**Reproduction.** From the plans root run `python -B external-review/external-follow-up-audit/probes/H1/point.py 100000 100`. The abbreviated probe uses the same seeded setup and learner wrappers from that file.
+
+```python
+from pathlib import Path
+import sys
+p = Path("external-review/external-follow-up-audit/probes/H1/point.py")
+sys.argv = [str(p), "100000", "100"]  # default_rng(402), seed 402, native threads 1
+exec(p.read_text().split("for i in range(4):")[0])
+for i in range(4):
+    learner, counts = 0, []
+    t = time.perf_counter()
+    r = cl.CausalStudy(f, design=cl.PointTreatment(
+        outcome="y", treatment="a", adjustment=tuple(cols)
+    )).identify(cl.ATE(reference=0)).estimate(**params)
+    u = time.perf_counter()
+    before = len(counts)
+    r.assess()
+    print(i, u-t, time.perf_counter()-u, len(counts)-before)
+    del r
+```
+
+Expected assessment to cost less than the fit. See [primary timing records](external-follow-up-audit/runs/H1/L0-100000-100.jsonl), [fresh review](external-follow-up-audit/reviews/H.jsonl) and [profile](external-follow-up-audit/runs/H2/profile.txt) from `python -B external-review/external-follow-up-audit/probes/H2/inspect_assess.py`. Wall times are host-specific. This compares a complete battery with a cheap L0 fit. It establishes neither superlinear growth nor a slowdown on repeated reads from the cache.
+
+**Impact.** Reporting across many cohorts or outcomes can more than triple the time budget relative to running the fits alone. This does not affect the statistical results.
+
+**Suggested fix.** Show the calibration redraw workload before the first assessment and distinguish it from reading cached diagnostics.
+
+**Related.** X177-F4 concerned balance redraws. X178-F2 concerned actual refits in DR-TMLE.
+
+---
+
+### EFA-007: Capabilities promises support for a Riesz ATE that reports experimental
+
+- **Severity:** S3
+- **Confidence:** confirmed
+- **Lens:** seam
+- **Area:** DOCS
+- **Component:** Choosing an estimator for the ATE
+- **Location:** [Quickstart, Other methods for the same question](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/getting-started/quickstart.md#L372-L374), `docs/getting-started/quickstart.md:372-374` and `docs/user-guide/capabilities.md:151-155` (Weights learned without a treatment model)
+
+**What is wrong.** The capabilities page says that a default direct cross-fitted binary ATE without weights or clusters “reads supported”. The quickstart gives the opposite label for the wrong reason. It says “No validation study covers it yet, so its results read experimental”. It follows examples with both continuous and binary outcomes.
+
+**Why it is wrong.** The linked [capabilities page, Weights learned without a treatment model](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/user-guide/capabilities.md#L147-L161) lists four studies and explicitly covers certain binary ATEs. `docs/technical-reference/riesz-tmle.md:309-326` names those studies and reports cell counts.
+
+**Reproduction.** Run `python -B probes/A/catalog.py /workspace/cleverly-tmle` from the audit directory.
+
+```python
+from cleverly import ATE, CausalStudy, PointTreatment
+from cleverly.datasets import make_binary_outcome
+from sklearn.linear_model import LogisticRegression
+df, _ = make_binary_outcome(n=2000, seed=11)
+e = CausalStudy(df, design=PointTreatment(outcome="Y", treatment="A",
+                adjustment=("W1","W2","W3"))).identify(ATE())
+r = e.estimate(method="riesz_tmle", outcome_learner=LogisticRegression(max_iter=1000),
+               random_state=7)
+s = r.estimates["ate"].support
+print(s.label, s.row)
+```
+
+The capabilities page predicts `supported`. The probe returned `experimental RZ01`. The [arm leverage correction](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/inference.md#L377-L379) explains why. Without an arm propensity the final label is `sparse_arm_plugin`, even when a study row matches. See also `tests/unit/test_riesz_direct.py:1151-1160`, which disables the leverage check for its supported-label assertion. This is a documentation conflict, distinct from the known X151 leverage work.
+
+**Impact.** A reader could promise a supported result after reading the catalog or rule out a studied estimator based on the introductory comparison.
+
+**Suggested fix.** Distinguish the matched study row from the final label in both pages, including the no-arm-count override.
+
+**Related.** X147-F11 concerned the count in the same guide. The Riesz evidence statement is separate. The leverage override is part of X151-F5.
+
+---
+
+### EFA-008: The adaptive trial assessment calls a model inventory a passed check
+
+- **Severity:** S3
+- **Confidence:** confirmed
+- **Lens:** seam
+- **Area:** DIAG
+- **Component:** Adaptive TMLE, result.assess().summary()
+- **Location:** `src/cleverly/assessment.py:5010-5019` (`return AssessmentItem(operation, AssessmentStatus.PASSED, detail)`), [What each status means](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/user-guide/assessment.md#what-each-status-means).
+
+**What is wrong.** The summary prints “the three prediction models   passed”. This branch collects the number of selected terms and names the learners. It never checks a prediction or compares a performance measure with a criterion.
+
+**Why it is wrong.** The guide reserves passed and failed for “checks with a pass or fail rule” and offers “completed” for an analysis without one. Even allowing for that distinction in the guide, counting terms has no pass rule. The result also conflicts with the audit’s fail-only rule for diagnostics. This is distinct from checking that a numerical equation was solved.
+
+**Reproduction.** Run `python -B external-review/external-follow-up-audit/probes/B3/trial.py` from the plans checkout. The same example in short form follows.
+
+```python
+import numpy as np, pandas as pd, cleverly as c
+from sklearn.linear_model import LinearRegression, LogisticRegression
+g = np.random.default_rng(19)
+t = np.arange(2200) < 200
+a = g.binomial(1,.5,2200)*t
+w = g.normal(size=(2200,3))
+y = w[:,0]-.25*w[:,1]+.75*a+.5*(1-t)+g.normal(size=2200)
+cols = ('risk','age','visits')
+f = pd.DataFrame(w,columns=cols,index=g.permutation(2200)+2200)
+f = f.assign(score=y,program=a,trial=t.astype(int))
+d = c.TrialWithExternalData(outcome='score',treatment='program',
+                            adjustment=cols,source='trial')
+m = c.ModelSpec(outcome_learner=LinearRegression(),
+                treatment_learner=LogisticRegression(max_iter=1000))
+q = c.CausalStudy(f,design=d).identify(c.TrialATE(population='trial'))
+r = q.estimate(method=c.AdaptiveTMLEMethod(models=m,runtime=c.Runtime(random_state=19)))
+print(r.assess().summary())
+```
+
+Observed “the three prediction models   passed”. Expected an inventory with no success verdict. The decision is unconditional for this report type, so a different seed or a worse learner cannot make this branch fail.
+
+**Impact.** An analyst can read a positive assessment of model adequacy where the report only identifies the fitted models. This matters when judging whether to borrow external controls. The estimate itself correctly reads experimental.
+
+**Suggested fix.** Present the model inventory as descriptive and reserve diagnostic alerts for observed failures.
+
+**Related.** X179-F3 addressed other nuisance diagnostics. The adaptive trial assessment constructs its own status.
+
+---
+
+### EFA-009: A survival E-value prompt offers a risk difference as the only choice for two risks
+
+- **Severity:** S3
+- **Confidence:** confirmed
+- **Lens:** seam
+- **Area:** SENS
+- **Component:** Discrete TimeToEvent, RegimeContrast, sensitivity.evalue
+- **Location:** `src/cleverly/sensitivity/evalue.py:591-612,696-703` (`sorted(getattr(result, 'parameter_index', None) or {})`), [Sensitivity analysis of a time-to-event fit](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/user-guide/sensitivity.md#L646-L653).
+
+**What is wrong.** The call asks the user to pick two risks from a list that contains only contrasts. It reports the operation as deferred and implies a different argument can complete it on the same fit.
+
+**Why it is wrong.** The API needs “two reported risks at one time”. A contrast-only result cannot supply either. Its index contains differences, and the selector prints the index without filtering it for risks. A second call that names the two actual arm risks then refuses them because neither is reported.
+
+**Reproduction.** Run `python -B external-review/external-follow-up-audit/probes/B5/selection.py`.
+
+```python
+import numpy as np, pandas as pd, cleverly as c
+from sklearn.linear_model import LogisticRegression as G, LinearRegression as Q
+g=np.random.default_rng(11)
+a=g.integers(2,size=750)
+t=g.geometric(.25-.1*a)
+f=pd.DataFrame(dict(a=a,t=np.minimum(4,t),j=(t<=4).astype(int),x=g.normal(size=750)))
+s=c.CausalStudy(f,design=c.TimeToEvent(time='t',event='j',treatment='a',
+    baseline=('x',),grid=(1,2,3,4)))
+r=s.estimate(c.RegimeContrast({'treated':1,'control':0},reference='control',horizons=(4,)),
+    outcome_learner=Q(),pseudo_learner=Q(),treatment_learner=G(),
+    censoring_learner=G(),random_state=11,cross_fit=False)
+r.sensitivity.evalue(None)
+```
+
+Observed “choose them as estimand=(numerator, denominator) from ['ate_regimen[treated vs control @ t=4]']”. Expected a direction to request `RegimeMean`. Switching only the question to the two means lets the named pair run. The competing-risk example in `ties.py` also directed the reader to differences.
+
+**Impact.** The analyst can keep trying contrast names on a result that cannot answer the question. No erroneous bound was returned.
+
+**Suggested fix.** Offer only risk pairs from the same cause and time or name the mean fit the user needs to request.
+
+**Related.** None.
+
+---
+
+### EFA-010: The continuous-dose refusal recommends a keyword the mediation design rejects
+
+- **Severity:** S3
+- **Confidence:** confirmed
+- **Lens:** seam
+- **Area:** MED
+- **Component:** MediatedTreatment, shared treatment-level validator
+- **Location:** `src/cleverly/data/validate.py:447-450` (`pass treatment_kind='continuous'`), [MediatedTreatment declaration](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/study.py#L1160-L1223).
+
+**What is wrong.** The validator recommends setting a treatment kind that this design does not accept. The design expects a discrete treatment, as its docstring says.
+
+**Why it is wrong.** Moving from a continuous dose to a mediated analysis is a real change of question. The public refusal should make the limitation explicit. A shift of a continuous dose cannot silently replace an interventional mediation analysis.
+
+**Reproduction.** Run `python -B external-review/external-follow-up-audit/probes/B6/dose.py 1250`. The core calls are below.
+
+```python
+import numpy as np, pandas as pd, cleverly as c
+g=np.random.default_rng(119)
+x=g.uniform(-1,1,1250)
+a=g.uniform(0,5,1250)
+m=.25*a+x+g.uniform(-1,1,1250)
+f=pd.DataFrame(dict(x=x,a=a,m=m,y=.5*a+.4*m+x+g.uniform(-1,1,1250)))
+kw=dict(outcome='y',treatment='a',adjustment=('x',),mediators=('m',))
+for opt in [{},{'treatment_kind':'continuous'}]:
+    try:
+        c.CausalStudy(f,design=c.MediatedTreatment(**kw,**opt))
+    except Exception as e: print(type(e).__name__,e)
+```
+
+The first call says “pass treatment_kind='continuous'”. The second raises `TypeError: MediatedTreatment.__init__() got an unexpected keyword argument 'treatment_kind'`. Expected a single, accurate discrete-treatment refusal.
+
+**Impact.** Readers may try a different treatment analysis under the mistaken impression that it will still decompose the effect.
+
+**Suggested fix.** In this design, name the discrete exposure restriction and omit the inapplicable continuous keyword.
+
+**Related.** None.
+
+---
+
+### EFA-011: An unused integer column bypasses the column-label refusal
+
+- **Severity:** S3
+- **Confidence:** confirmed
+- **Lens:** seam
+- **Area:** DATA
+- **Component:** CausalStudy ingestion, unused columns
+- **Location:** `src/cleverly/study.py:7181,9816` (`native = frame.select(unused).to_native()`), [X147-F5](library-audit-2026-12-06/findings/X147-F5.md).
+
+**What is wrong.** A frame with valid string names in all model roles fails while copying an unused column into the study.
+
+**Why it is wrong.** The earlier label fix explicitly refused integer role names. A user still gets an internal expression parser error for a column outside every role. The audit requires a named input error here.
+
+**Reproduction.** Run `python -B external-review/external-follow-up-audit/probes/C/unused.py`.
+
+```python
+import numpy as np, pandas as pd, cleverly as c
+g=np.random.default_rng(669)
+f=pd.DataFrame(dict(x=g.normal(size=100),a=g.integers(2,size=100),y=g.integers(2,size=100)))
+for k in ('unused',1):
+    c.CausalStudy(f.assign(extra=1).rename(columns={'extra':k}),
+        design=c.PointTreatment(outcome='y',treatment='a',adjustment=('x',)))
+```
+
+The string case succeeds. The other raises `InvalidIntoExprError` and suggests `nw.col`. Expected either successful treatment as unused or a CleverlyError naming column 1.
+
+**Impact.** An exported spreadsheet can block study setup despite all declared roles being valid.
+
+**Suggested fix.** Validate the full frame's labels before selecting unused columns, or handle those columns with backend-native label semantics.
+
+**Related.** X147-F5, incomplete on an unassigned column.
+
+---
+
+### EFA-012: A negative-control estimate of +3 is described as zero by construction
+
+- **Severity:** S3
+- **Confidence:** confirmed
+- **Lens:** seam
+- **Area:** REFUTE
+- **Component:** negative-control outcome summary and detail
+- **Location:** `src/cleverly/validation/refute.py:5364-5387,7444-7451,7477-7483`, [docs/user-guide/refutation.md:282-291, Test a control outcome the treatment cannot affect](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/user-guide/refutation.md#test-a-control-outcome-the-treatment-cannot-affect), `docs/technical-reference/validation-methods.md:5216-5228`
+
+**What is wrong.** On a candidate control that encodes treatment, the report shows 3.0000 and states “the adjustment set determines the control, so its contrast is 0 by construction”. The detail repeats the causal explanation. The report appropriately withholds a Wald test.
+
+**Why it is wrong.** The guide explicitly says a nonzero estimate can flag an invalid control. The check `std_error < _ROUNDING_SE * spread` cannot distinguish a function of W alone from a perfect fit by A and W. In this balanced example, conditional on W the two equally likely values are 2W and 2W+3. Their variance is 2.25. The conditional contrast is exactly 3 everywhere.
+
+**Reproduction.** Run `python -B probes/G/alias.py` from the audit directory. See `runs/G/alias.txt`.
+
+```python
+import pandas as pd
+import numpy as np
+from cleverly import CausalStudy, PointTreatment, ATE
+from sklearn.linear_model import LinearRegression, LogisticRegression
+a,w,u=np.indices((2,2,250)).reshape(3,-1)
+df=pd.DataFrame(dict(A=a,W=w,Y=a+w+u%3))
+f=CausalStudy(df,design=PointTreatment(outcome="Y", treatment="A",adjustment=("W",))).estimate(
+    ATE(),outcome_learner=LinearRegression(),treatment_learner=LogisticRegression(),
+    random_state=1776,cross_fit=False)
+z = f.diagnostics.refute(tests=("negative_control_outcome",),
+    negative_control_outcome=2*w+3*a, random_state=1776)
+print(z.summary(), z.tests[0].detail)
+```
+
+Observed +3, SE 2.88e-16 and the claim above. Expected +3 with a warning that the SE cannot support a Wald statistic. The W-only control 2W is correctly refused. Adding balanced noise to the treatment-contaminated control retains +3 and gives p below 0.0001.
+
+**Impact.** The exact estimate is visible, but someone checking a suspected treatment leak gets a contradictory explanation that could lead them to dismiss it.
+
+**Suggested fix.** Describe the small SE and withhold the statistic. Only attribute degeneracy to the adjustment set when established separately.
+
+**Related.** X172-F10. The original false alarm is fixed. The new explanation overgeneralizes the guard.
+
+---
+
+### EFA-013: Two examples print an outdated upper confidence limit
+
+- **Severity:** S4
+- **Confidence:** confirmed
+- **Lens:** seam
+- **Area:** DOCS
+- **Component:** Point TMLE, printed confidence interval
+- **Location:** [README, Quick start](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/README.md#L102-L116), `README.md:102,116` and [Reading a summary](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/user-guide/reading-output.md#L128), `docs/user-guide/reading-output.md:128`
+
+**What is wrong.** The example prose and table give “[1.422, 1.603]”.
+
+**Why it is wrong.** Both installations return an upper limit of 1.6035318140544506, which the library displays as 1.604 at three decimals.
+
+**Reproduction.** Run `python -B probes/A/pages.py /workspace/cleverly-tmle 0/1 README` on each install.
+
+```python
+from cleverly import ATE, CausalStudy, PointTreatment
+from cleverly.datasets import make_linear_ate
+from sklearn.linear_model import LinearRegression, LogisticRegression
+df, _ = make_linear_ate(n=2000, seed=7)
+e = CausalStudy(df, design=PointTreatment(outcome="Y", treatment="A",
+                adjustment=("W1","W2","W3","W4"))).identify(ATE(reference=0))
+r = e.estimate(outcome_learner=LinearRegression(),
+               treatment_learner=LogisticRegression(C=float("inf"), max_iter=1000),
+               cross_fit=False, random_state=7)
+print(r["ate"].ci, r.summary())
+```
+
+Observed `[1.422, 1.604]` versus the published `[1.422, 1.603]`. The ATE prints as 1.513 in both cases.
+
+**Impact.** A reader comparing output sees a last-digit difference, with no change to the example's conclusion.
+
+**Suggested fix.** Refresh the displayed endpoint in the two places, or give the prose at two decimals.
+
+**Related.** None.
+
+---
+
+## Scale-envelope table
+
+These are grouped estimates of algorithmic work. For unmeasured methods the entries are planning dimensions only. A dash means unavailable. Journey sizes describe functional checks. Only the timed cells below have process-level measurements. Negative slopes for cached or short operations reflect noise and order effects. No hardware limit is inferred from them.
+
+| method or tool | natural complexity (n, p, own dims) | measured overhead exponent n / p | largest completed cell (n x p, learner) | peak RSS and design copies there | documented envelope agrees? | finding |
+| --- | --- | --- | --- | --- | --- | --- |
+| Point TMLE / CV, means and ratios | read np, score n per arm and iteration plus learner fits | 0.493 / 0.200 (ordinary two-fold) | 300k × 100 and 100k × 300 L0 | 1401.5 MiB / 1.66 incremental, 1322.4 MiB / 1.57 incremental | plan matched in 6 L0 cells | EFA-006 for assess |
+| Missing outcomes / weighted / clustered | add response fits, weighted row sums and group reduction | — | 200k × 150 core fits | — | unjudged | EFA-003 |
+| Two-phase, case-control, replicate weights | design passes, multiply by number of full refits when requested | — | — | — | unjudged | — |
+| DR-TMLE, collaborative TMLE, adaptive trial augmentation | reduced regressions, candidate searches and validation folds multiply fitting | — | adaptive trial n=2,200 journey | — | unjudged | EFA-008 |
+| Conditional effects and EP | nuisance fits plus projection or targeting in basis width J, dense basis nJ | — | 2k × 20 journey | — | unjudged | — |
+| Direct Riesz dictionaries | tensor basis J^d entries per row if fully expanded | — | — | — | unjudged | EFA-007 |
+| Policies, shifts, stochastic and incremental interventions | score each policy over n, multiply by quadrature nodes or draws if integrated | — | n=1,250 shift journey | — | unjudged | — |
+| Learned rules, ranking and gain curves | train per split and candidate, evaluate n scores, sort n log n | — | 2k × 20 journey | — | unjudged | — |
+| Dose-response and point MSM | n per dose and bandwidth or integration point, projection in basis dimension | — | n=1,250 journey | — | unjudged | — |
+| Mediation | nuisance fits plus sum over mediator levels or simulations for each intervention | — | design refusal only in B6 | — | unjudged | EFA-010 |
+| Auxiliary point IPW and outcome regression | nuisance fits plus n per arm | — | — | — | unjudged | — |
+| LTMLE, SDR | passes over risk sets at each visit and regime, weighted by history width and learner cost | — | LTMLE 10k × 100, 2 nodes L0 | 310.89 MiB, 5.57 incremental | LTMLE 12/12 fits | — |
+| Longitudinal MSM, blip, SNMM | visits × regimes × risk-set rows, regression in effect-model width | — | regimen MSM n=50,000 journey | — | unjudged | — |
+| Longitudinal policies, IPSI, deep or pooled models | histories across visits × policies, training cost varies with architecture | — | — | — | unjudged | — |
+| G-formula and sequential baselines | visit recursion, multiply by simulated paths for Monte Carlo integration | — | — | — | unjudged | — |
+| Discrete survival, competing risks | risk sets × times × causes and interventions plus fits | — | 10k × 100, 2 times L0 | 309.57 MiB, 5.81 incremental | 10/10 fits | EFA-009 |
+| Exact time survival, RMST | n × distinct times for full prediction grid, integrate in time | — | n=1,800 journey, 4 times | — | unjudged | — |
+| Combined assessment / nuisance calibration | n × redraws per calibrated member plus other checks | 0.620 / -0.302 for battery | 300k × 100 and 100k × 300 L0 | — | first call understated in guide | EFA-006 |
+| Support / positivity | scan relevant arm weights, cached reads possible | 0.071 / -0.530 after assess | 300k × 100 and 100k × 300 L0 | — | cache order limits interpretation | — |
+| Balance, influence, score and learner diagnostics | np for dense moments, n per score, multiply for redraws or refits | — | parts of assessment and B1 | — | unjudged | — |
+| E-value | scalar on available ratio, otherwise add retarget or fits | -0.478 / 0.099 after assess | 300k × 100 and 100k × 300 L0 | — | cache order limits interpretation | EFA-004, EFA-009 |
+| Omitted-variable sensitivity | n per moment plus optional short model fits for benchmarks | — | B1 and G | — | unjudged | EFA-005 |
+| Marginal, missingness and simulated confounding | multiple strengths, quantile fits or tilted expectations, extra fits per simulation | — | exact examples in G | — | unjudged | — |
+| Refutations, negative controls, placebos | model refits × draws and scenarios, plus scoring | — | reduced journey draws only | — | unjudged | EFA-012 |
+| Forest plot | displayed estimates and labels | -0.147 / -0.322 | 300k × 100 and 100k × 300 L0 | — | drawing times vary | — |
+| Curve, calibration, ranking and sensitivity plots | plotted points and layers, optional sorting and computation of displayed quantities | — | journeys | — | unjudged | — |
+| Summaries, tables, contrasts, covariance and persistence | result size, n per influence product, bytes saved or restored | — | journeys | — | unjudged | — |
+
+### Point timing and memory
+
+The point fit used a random binary assignment with known effect 0.5. Every L0 call returned four fits, matching the plan. Repeated estimates were identical within each cell. 6 of 6 L0 cells had a higher median time for combined assessment than for the fit. See H2 for the qualification on that comparison.
+
+Run `python -B external-review/external-follow-up-audit/probes/H1/point.py 100000 100` once per pair below, replacing the final two arguments. The [records](external-follow-up-audit/runs/H1/) contain all repeats. Each pair runs in a fresh process. Import and synthetic frame construction precede the clock. Cold means first study construction through estimate. Warm figures are separate medians of the next three executions on fresh studies, so components need not sum. Time inside instrumented fit and prediction methods on five columns counts as learner time. All other elapsed time counts as overhead. One job, native pools fixed at one. Windows shared this machine with other work. A single warm fit at 100k × 100 took between 7.25 and 23.52 seconds.
+
+| fit | n × p | first fit (s) | warm fit (s) | learner (s) | overhead (s) | assess (s) | support (ms) | E-value (ms) | forest (s) | peak MiB | incremental / input | fits |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| point | 10000 × 100 | 7.39 | 3.25 | 0.33 | 2.91 | 5.88 | 0.83 | 5.35 | 0.37 | 286.79 | 2.14 | 4 |
+| point | 30000 × 100 | 6.39 | 6.12 | 0.55 | 5.48 | 10.26 | 0.87 | 0.93 | 0.23 | 368.55 | 1.90 | 4 |
+| point | 100000 × 20 | 15.27 | 10.95 | 1.97 | 8.69 | 47.65 | 4.10 | 0.81 | 0.34 | 361.19 | 2.56 | 4 |
+| point | 100000 × 100 | 22.69 | 13.70 | 0.86 | 12.83 | 30.84 | 1.09 | 0.84 | 0.23 | 633.84 | 1.69 | 4 |
+| point | 100000 × 300 | 12.14 | 15.28 | 0.47 | 14.82 | 20.90 | 1.04 | 1.07 | 0.14 | 1322.40 | 1.57 | 4 |
+| point | 300000 × 100 | 29.73 | 15.30 | 1.08 | 14.23 | 42.69 | 1.01 | 0.89 | 0.21 | 1401.51 | 1.66 | 4 |
+
+The sampler adds working sets for the process and active descendants about every 20 ms from construction to estimate. Peak includes the interpreter, libraries, input, allocator retention and potentially shared pages. Incremental / input is (peak − initial RSS for the same repeat) / (8np) for the repeat with maximum total peak. It is a memory proxy. It does not count live arrays. Post-fit tools run sequentially after sampling stops and can reuse cached results from assess. Reported support and E-value times are consequently for that order only. Tool-only RSS was not measured.
+
+Least squares slopes of log warm median overhead against log n at p=100 (10k, 30k, 100k, 300k) and log p at n=100k (20, 100, 300) are reported in n / p order. These noisy local slopes give no evidence for a sublinear asymptote. For an extrapolation check, take the largest incremental RSS among all four repeats in each cell. It was 23.61, 53.70, 139.94 and 386.78 MiB on the n ladder (10k, 30k, 100k, 300k at p=100) and 45.57, 139.94 and 368.11 MiB on the p ladder (20, 100, 300 at n=100k). Fit log-log slopes separately and anchor at the observed intersection. This gives incremental MiB of 139.94 × (n/100k)^0.819 × (p/100)^0.766 and L0 overhead seconds of 12.83 × (n/100k)^0.493 × (p/100)^0.200. At 1M × 100 this gives 923 MiB and 39.9 s (extrap.). At 100k × 1,000 it gives 816 MiB and 20.4 s (extrap.). At 1M × 300 it gives 2,140 MiB and 49.8 s (extrap.). These extrapolations exclude input allocation and learner work. They assume separable growth, which the two axes cannot test. At the joint size even one full dense float64 copy is 2,289 MiB. The incremental fit undershoots that amount, making it unsafe for capacity planning. For fixed folds, treatment levels and correction iterations the ordinary point update takes a constant number of scalar passes after reading the dense design and fitting learners. See [Kennedy, Example 2](https://arxiv.org/pdf/2203.06469#page=15) for the arm-specific quantities in this accounting.
+
+The [CatBoost pilot](external-follow-up-audit/runs/H1/L1-pilot.jsonl) used 500 iterations, depth 6, 10 learner threads and one job at 10k × 100. Run `python -B external-review/external-follow-up-audit/probes/H1/cat.py 10000 100`. The single cold fit took 354.93 seconds, with 351.59 in learner methods, 3.34 in other work, 329.51 MiB peak and four fits as planned. Assessment took 1.70 seconds. This reverses the L0 comparison. One cold observation gives neither a warm median nor a reliable exponent.
+
+### Longitudinal and survival pilots
+
+Run `python -B external-review/external-follow-up-audit/probes/H2/panel.py 10000 100 long` and replace long with surv in a separate process for discrete survival. The matched two-node pilots used the H1 procedure, independently randomized treatments and outcome or event time. Risk differences are zero by construction. Each reported contrast repeated exactly within its cell. Each upper bound on learner fits was attained. The median default assessment took longer than the median fit in both cells. Attribution below applies only to point estimation.
+
+| fit | n × p | first fit (s) | warm fit (s) | learner (s) | overhead (s) | assess (s) | support (ms) | E-value (ms) | forest (s) | peak MiB | incremental / input | fits |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| long | 10000 × 100 | 33.56 | 15.58 | 0.95 | 14.87 | 26.36 | 3.57 | — | 0.29 | 310.89 | 5.57 | 12 |
+| surv | 10000 × 100 | 20.17 | 14.35 | 0.81 | 13.49 | 19.00 | 5.44 | — | 0.36 | 309.57 | 5.81 | 10 |
+
+For a fixed number of regimes, a backwards recursion evaluates conditional means at each at-risk row and visit, with design width growing with history. With tied discrete times the risk set has at most n rows at each time. For exact event times, the maximum size of a fully evaluated subject-by-event-time grid is n times the distinct time count. These are dimension counts for planning. They do not show the actual peak memory of a blocked implementation.
+
+## Support-label scope table
+
+The six-column table below enumerates every expanded row at `src/cleverly/_support_rows.py:5007-5033,8711-8739`, as returned by `src/cleverly/_support.py:3215-3226`. It covers 459 unique IDs and 123 option profiles. The independent unit count, the actual number of folds and the repeat count appear together only on G42.repeated and G42.repeated_covariate_feature (minimum 500 units). Among 224 out-of-sample rows that leaves 222 without an explicit outer-fold count option. All 31 clustered or t-tier rows carry cluster count and size options. Another 16 rows use replicate designs. Of the 459 rows, 57 list point only. Five have at least one shortfall. None of these counts measures statistical performance.
+
+**Reading a row.** Column two lists engine, target families, outcome, missingness, treatment arity or sequence, weighting, splits, dependence, qualifiers, option profile and kinds of inference. Slash-separated values preserve the members on each axis. A dash means an empty set. The O numbers expand below the table. Point families P1–P4 respectively group means and differences, ratios, effects among treated or untreated people, and population summaries. P5–P14 group regimes, policies, incremental interventions and projections (mapping in `_support.py:1903-1987`). A key match alone cannot warrant inference. Check kind restrictions, shortfalls, status, adaptive-learner conditions, the score and truncation conditions, and effective arm support before interpreting the label (`_support.py:3387-3511,5002-5159`). A family or option absent from the row may also be refused upstream. Numeric cluster counts and units are minima, cluster imbalances and tilt ratios are maxima, rr_delta is an enclosing range and repeated structural splits have an odd minimum (`_support.py:1004-1093`).
+
+**What was measured.** Every cited study appears by slug. Parentheses give observed n across its complete primary and property summaries, including controls and other targets. “Exact” narrows that list by literal match of a cited token to a scenario, property, cell or property/cell pair. It describes the string match only. A shared token may cover several targets. Never take the lowest study-wide n as proof for all kinds. The names after the final dot are the row's own citations, abbreviated for long lists. Some citations use aliases, refer to truth rows, combine several studies or come from expanded rows that share a citation list. Where there is no literal match the study-wide sizes remain visible. No inference of failure follows from a missing token. For example, T01.binary has primary ATE n=1,000 and a separate set of properties down to n=500. The n=500 rate cell uses a linear law (`tests/studies/canonical_properties.py:397-417`).
+
+**Companion records.** Under `external-review/external-follow-up-audit/runs/D/`, `grid_rows.jsonl` retains every cell citation, option, band triple, draw threshold, learner-class requirement, limit and shortfall. Look up each cited slug in `grid_declarations.csv` for the source declaration line and its expressions, then `grid_studies.jsonl` for the committed configuration, folder, module paths, primary scenarios, estimands, sample sizes, counts and property cells with roles. The latter includes 2,027 primary records and 7,227 property records, without pooling control rows into positive evidence. Survival C-TMLE has a header-only properties file and a primary summary. `grid_defaults.csv` inventories the source defaults of the named estimator constructors and settings classes. These records retain the distinctions a single row cannot show. Run `grid_inventory.py`, `grid_declarations.py CHECKOUT`, `grid_defaults.py CHECKOUT` and `grid_table.py` in `probes/D/` using the editable pinned installation and Python -B. CHECKOUT is the library root. These read existing data. The standalone table is `runs/D/grid_table.md`.
+
+**Scope flags.** Column four lists dimensions to check outside the measured range, subject to the route accepting the change. A flag identifies a possible extrapolation beyond the matching key. It does not claim every value is accepted, undocumented or harmful. “Key” means a static row-to-study check. “Fit” adds a public estimate. EFA-002 is the scope mismatch from the grid probe. EFA-001 adds independent tail evidence for T01.continuous.
+
+- **W** covers adjustment width relative to n, categorical cardinality, class or outcome rarity and overlap beyond the studied laws. Truncation and effective-size checks can intervene. The generic learner-rate condition applies. The exact learner is user-selected, with exceptions for theorem and score requirements documented at `docs/architecture-invariants.md:55-74`. W is not an objection to that choice.
+- **N** identifies no explicit units option, including possible n below the measured sizes. A status or other floor may still intervene. **C** concerns cluster composition, within-cluster dependence or survey structure within the declared tier and imbalance bounds. **D** concerns the weight distribution and concentration. **M** covers the fraction and pattern missing or censored. **Z** covers stratum sizes.
+- **L** indicates a logistic fluctuation. Check the numerical correction bound when exposed. **P** indicates a point method where treatment screening and the number retained merit checking where permitted. **Y** covers continuous tails and the numerical outcome range within the bounded or unbounded category. **S** covers search candidates, selection folds, ordering and numerical patience where available.
+- **F** indicates variation in outer folds or training fractions within a splitting scheme. **R** concerns the number of repeats within the repeated category. **A** means interval level beyond 95%. **B** denotes resampling counts and choices beyond the listed bootstrap kind. Band options and draw thresholds are separate conditions.
+- **H** covers time-specific histories, event or censoring rates and treatment probabilities within the listed node pattern. **I** covers policy shape or magnitude, rule complexity, projection basis or grid where applicable, within any explicit tilt, delta, learner, density, map or option limits.
+- The numerical solver settings (`tol`, `max_iter`, step size, step cap and search) can change the finite path even when the stopping rule is keyed. The score check is a separate protection. Seeds and learner selection folds can change fitted values. The inventory retains execution options such as thread counts and memory budgets, which should preserve the numbers and are outside the statistical flags.
+
+**Probe results.** On the same seeded example n=1,000, a 100-column adjustment set read supported, CI [0.05219, 0.17832]. The two-column 99.9% interval also read supported, CI [0.00167, 0.20502]. With cross-fitting, 3 and 10 folds both read T02.binary supported, CI [0.04738, 0.16986] and [0.04160, 0.16409]. The CV primary uses ten folds (`tests/canonical/tmle3_cvtmle/manifest.json:58-69`). Fold-count exclusion is explicit at `docs/technical-reference/cv-tmle.md:180`. The arm floor and narrow-bound controls did change the output. No one-fit comparison estimates coverage.
+
+| support row | dimensions the label conditions on | grid its study measured | unmeasured dimensions a user can vary | probed? | finding |
+| --- | --- | --- | --- | --- | --- |
+| T01.binary | tmle · P1/P2/P3/P4 · binomial · complete · binary · none · in_sample · iid · - · O1 · band/bootstrap/derived/point/wald restricted bootstrap=P1 band=mammen/logit/t draws=10000 | canonical-tmle (500/700/1000/2000/8000 · exact 1000), full-refit-bootstrap-and-derived-contrasts (1000/1500/2000), band-t-reference (1000/2000/8000) · binary, boot_ate_point_tmle | W L P N A B | fit | EFA-002 |
+| T01.continuous | tmle · P1/P2/P3/P4 · gaussian/unbounded · complete · binary · none · in_sample · iid · - · O1 · derived/point/wald | canonical-tmle (500/700/1000/2000/8000 · exact 1000) · binary, continuous | W L P N A Y | fit | EFA-001 |
+| T02.binary | tmle · P1/P2/P3/P4 · binomial · complete · binary · none · stacked · iid · - · O1 · band/derived/point/wald band=mammen/logit/normal draws=10000 | canonical-cvtmle (500/700/1000/2000/8000 · exact 1000), default-simultaneous-bands (1000/2000/2500/3000/4000 · exact 1000) · binary, continuous, default_fit | W L P N A F | fit | — |
+| T02.continuous | tmle · P1/P2/P3/P4 · gaussian/bounded · complete · binary · none · stacked · iid · - · O1 · derived/point/wald | canonical-cvtmle (500/700/1000/2000/8000 · exact 1000) · binary, continuous | W L P N A F Y | key | — |
+| T03.binary | tmle · P1/P3 · binomial · complete · binary · none · fold_evaluated · iid · - · O1 · point/wald | fold-evaluated-cvtmle (500/700/1000/2000/8000 · exact 1000), fold-targeted-cvtmle (500/700/1000/2000/8000 · exact 1000) · binary | W L P N A F | key | — |
+| T03.continuous | tmle · P1/P3 · gaussian/bounded · complete · binary · none · fold_evaluated · iid · - · O1 · point/wald | fold-evaluated-cvtmle (500/700/1000/2000/8000 · exact 1000) · binary, continuous | W L P N A F Y | key | — |
+| T04 | tmle · P1 · binomial · complete · binary · none · fold_targeted_evaluated · iid · - · O1 · point/wald | fold-targeted-cvtmle (500/700/1000/2000/8000 · exact 1000) · binary | W L P N A F | key | — |
+| T05.binary | tmle · P1/P2/P3/P4 · binomial · complete · binary · none · stacked/repeated · iid · - · O1 · derived/point/wald | repeated-crossfit-tmle (500/700/1000/2000/8000 · exact 1000) · binary, continuous | W L P N A F R | key | — |
+| T05.continuous | tmle · P1/P2/P3/P4 · gaussian/bounded · complete · binary · none · stacked/repeated · iid · - · O1 · derived/point/wald | repeated-crossfit-tmle (500/700/1000/2000/8000 · exact 1000) · binary, continuous | W L P N A F R Y | key | — |
+| T06 | tmle · P1/P2 · binomial · complete · binary · fixed · in_sample · iid · - · O1 · derived/point/wald | weighted-tmle (500/1000/2000/8000 · exact 2000) · binary_biased_sample | W L P N A D | key | — |
+| T07 | tmle · P1 · gaussian/unbounded · complete · binary · fixed · in_sample · iid · - · O2 · point/wald | learned-weighted-tmle (500/2000/8000 · exact 2000) · continuous_selected_weighted_nuisances | W P N A D Y | key | — |
+| T08 | tmle · P1/P2 · binomial · complete · arms3 · none · in_sample · iid · - · O1 · derived/point/wald | canonical-multi-arm-tmle (500/1000/1200/1500/2000/8000 · exact 1500) · multi_arm_binary | W L P N A | key | — |
+| T10.unweighted | tmle · P1 · binomial · complete · binary · none · stacked · clustered · - · O3 · point/wald | clustered-tmle (2000 · exact 2000), clustered-unequal-cvtmle (2000 · exact 2000) · clustered_binary, unequal_noninformative, unequal_informative | W L P N A F C | key | — |
+| T10.cluster_average | tmle · P1 · binomial · complete · binary · fixed · stacked · clustered · - · O4 · point/wald | clustered-unequal-cvtmle (2000 · exact 2000) · unequal_noninformative, unequal_informative | W L P N A F C D | key | — |
+| T10.fold_evaluated | tmle · P1 · binomial · complete · binary · none · fold_evaluated · clustered · - · O5 · point/wald_t | clustered-unequal-cvtmle (2000 · exact 2000) · cluster_robust_fold_evaluated_cluster_covariate | W L P N A F C | key | — |
+| T11.in_sample | tmle · P1 · binomial · complete · binary · none · in_sample · t · - · O6 · point/wald_t | clustered-few-cluster-tmle (100/200/300 · exact 100/200/300) · few_cluster_reference | W L P N A C | key | — |
+| T11.stacked | tmle · P1 · binomial · complete · binary · none · stacked · t · - · O6 · point/wald_t | clustered-few-cluster-tmle (100/200/300 · exact 100/200/300) · few_cluster_reference | W L P N A F C | key | — |
+| T11.fold_evaluated | tmle · P1 · binomial · complete · binary · none · fold_evaluated · t · - · O7 · point/wald_t | clustered-few-cluster-tmle (100/200/300 · exact 100/200/300) · few_cluster_reference | W L P N A F C | key | — |
+| T12 | tmle · P1/P2 · binomial · complete · binary · none · in_sample · clustered · - · O8 · derived/point/wald | clustered-in-sample-tmle (400/600/1000 · exact 400/600/1000) · few_cluster_reference | W L P N A C | key | — |
+| T13 | tmle · P1/P3/P4 · binomial · complete · binary · none · in_sample · iid · strata · O1 · band/point/wald band=mammen/logit/normal,mammen/logit/t draws=10000/10000 | canonical-stratified-tmle (2000 · exact 2000), band-t-reference (1000/2000/8000) · stratified_binary | W L P Z N A | key | — |
+| T14 | tmle · P1 · binomial · complete · binary · none · stacked · iid · strata · O1 · band/point/wald band=mammen/logit/normal,mammen/logit/t draws=10000/10000 | canonical-stratified-tmle (2000 · exact 2000), band-t-reference (1000/2000/8000) · stratified_binary | W L P Z N A F | key | — |
+| T15 | tmle · P9 · binomial · complete · binary · none · in_sample · iid · strata · O9 · point/wald | canonical-stratified-incremental-msm (2000/8000 · exact 2000) · stratified_incremental | W L P Z N A I | key | — |
+| T16.logit_binary | tmle · P10 · binomial · complete · binary · none · in_sample · iid · strata · O1 · point/wald (shortfall wald) | canonical-stratified-incremental-msm (2000/8000) · interval_calibration/logit | W L P Z N A I | key | — |
+| T16.dose_logit | tmle · P10 · binomial · complete · continuous · none · in_sample · iid · strata · O1 · point/wald | canonical-stratified-incremental-msm (2000/8000) · 3 cells starting interval_calibration/dose_logit_n8000, double_robustness/continuo… | W L P Z N A I | key | — |
+| T16.dose_identity | tmle · P10 · gaussian/unbounded · complete · continuous · none · in_sample · iid · strata · O1 · point/wald | canonical-stratified-incremental-msm (2000/8000) · 3 cells starting interval_calibration/dose_identity_n8000, double_robustness/conti… | W L P Z N A Y I | key | — |
+| T16.natural_course | tmle · P4 · binomial · outcome · binary · none · stacked · iid · strata · O1 · point/wald | canonical-stratified-incremental-msm (2000/8000) · interval_calibration/natural | W L P Z N A F M | key | — |
+| T17 | tmle · P10 · gaussian/unbounded · complete · binary · none · in_sample · iid · strata · O1 · point/wald | canonical-stratified-msm-identity (2000 · exact 2000) · stratified_msm_identity | W L P Z N A Y I | key | — |
+| T18 | tmle · P10 · gaussian/unbounded · complete · binary · none · in_sample · iid · - · O1 · band/point/wald band=mammen/logit/t draws=10000 | point-msm (500/2000/4000/8000 · exact 2000), band-t-reference (1000/2000/8000) · bounded_continuous_projection | W L P N A Y I | key | — |
+| T19 | tmle · P5 · binomial · complete · binary · none · in_sample · iid · - · O1 · point/wald | deterministic-regimes (500/2000/4000/8000 · exact 2000) · binary_dynamic_rule | W L P N A I | key | — |
+| T20 | tmle · P6 · binomial · complete · binary · none · in_sample · iid · - · O1 · point/wald | stochastic-regimes (500/2000/4000/8000 · exact 2000) · binary_known_stochastic | W L P N A I | key | — |
+| T21 | tmle · P7 · gaussian/unbounded · complete · continuous · none · in_sample · iid · - · O10 · point/wald | shift-policies (500/2000/4000/8000 · exact 2000) · continuous_modified_policy | W L P N A Y I | key | — |
+| T22 | tmle · P7 · binomial · complete · continuous · none · in_sample · iid · - · O10 · point/wald | policy-point-mtp (500/2000/4000/8000 · exact 2000) · policy_point | W L P N A I | key | — |
+| T-point-shift-learned-density | tmle · P7 · gaussian/bounded · complete · continuous · none · stacked · iid · - · O11 · point/wald | point-shift-learned-density (3000) · crossfit_learned_capped, crossfit_learned_uncapped, crossfit_learned_one | W L P N A F Y I | key | — |
+| T-point-mtp-tuning | tmle · P7 · gaussian/bounded · complete · continuous · none · in_sample · iid · - · O12 · point/wald | point-mtp-tuning (2000/6000 · exact 2000) · interval_calibration/population_quantile_tau2__correctly_specified | W L P N A Y I | key | — |
+| T-point-mtp-tuning.strata | tmle · P7 · gaussian/bounded · complete · continuous · none · in_sample · iid · strata · O12 · point/wald | point-mtp-tuning (2000/6000 · exact 6000) · 4 cells starting interval_calibration/population_quantile_stratum0_tau2__correctly… | W L P Z N A Y I | key | — |
+| T-point-mtp-tuning.missing | tmle · P7 · gaussian/bounded · outcome · continuous · none · in_sample · iid · - · O12 · point/wald | point-mtp-tuning (2000/6000 · exact 2000) · interval_calibration/population_quantile_missing_tau2__correctly_specified | W L P N A M Y I | key | — |
+| T-point-mtp-tuning.intermediate | tmle · P7 · gaussian/bounded · intermediate · continuous · none · in_sample · iid · - · O12 · point/wald | point-mtp-tuning (2000/6000 · exact 2000) · 2 cells starting interval_calibration/population_quantile_level0_tau2__correctly_s… | W L P N A M Y I | key | — |
+| T-point-mtp-tuning.atoms | tmle · P7 · gaussian/bounded · complete · continuous · none · in_sample · iid · - · O13 · point/wald | point-mtp-tuning (2000/6000 · exact 2000) · interval_calibration/population_quantile_atoms_tau2__correctly_specified | W L P N A Y I | key | — |
+| T-point-mtp-tuning.fitted | tmle · P7 · gaussian/bounded · complete · continuous · none · stacked · iid · - · O14 · point/wald | point-mtp-tuning (2000/6000 · exact 2000) · interval_calibration/fold_average_fitted_tau2__correctly_specified | W L P N A F Y I | key | — |
+| T23 | tmle · P9 · binomial · complete · binary · none · in_sample · iid · - · O9 · point/wald | incremental-interventions (500/2000/4000/8000 · exact 2000) · binary_incremental_odds | W L P N A I | key | — |
+| T24 | tmle · P11 · binomial · complete · binary · none · fold_evaluated · iid · - · O1 · point/wald | learned-rule-cvtmle (500/2000/8000 · exact 2000) · non_exceptional, misspecified_limit | W L P N A F I | key | — |
+| T37.fold_targeted | tmle · P11 · binomial · complete · binary · none · fold_targeted_evaluated · iid · - · O1 · point/wald | learned-rule-compositions (1020/2000 · exact 2000) · fold_targeted | W L P N A F I | key | — |
+| T37.weighted | tmle · P11 · binomial · complete · binary · fixed · fold_evaluated · iid · - · O1 · point/wald | learned-rule-compositions (1020/2000 · exact 2000) · weighted | W L P N A F D I | key | — |
+| T37.clustered | tmle · P11 · binomial · complete · binary · none · fold_evaluated · clustered · - · O15 · point/wald_t | learned-rule-compositions (1020/2000 · exact 2000) · clustered | W L P N A F C I | key | — |
+| T37.few_cluster | tmle · P11 · binomial · complete · binary · none · fold_evaluated · t · - · O16 · point/wald_t | learned-rule-compositions (1020/2000 · exact 1020) · clustered_few__declared | W L P N A F C I | key | — |
+| T38.split_mean | tmle · P11 · binomial · complete · binary · none · fold_evaluated/repeated · iid · - · O1 · point/wald | learned-rule-split-mean (2000 · exact 2000) · non_exceptional, misspecified_limit | W L P N A F R I | key | — |
+| T39.blip | tmle · P11 · binomial · complete · binary · none · fold_evaluated · iid · rule_learner_blip · O1 · point/wald | learned-rule-learners (1000/2000/4000 · exact 2000) · blip | W L P N A F I | key | — |
+| T39.weighted_classification | tmle · P11 · binomial · complete · binary · none · fold_evaluated · iid · rule_learner_weighted_classification · O1 · point/wald | learned-rule-learners (1000/2000/4000 · exact 2000) · weighted_classification | W L P N A F I | key | — |
+| T40.binary | tmle · P1 · binomial · complete · binary · none · fold_evaluated · iid · strata · O1 · point/wald | fold-evaluated-strata (1000 · exact 1000) · binary_unweighted | W L P Z N A F | key | — |
+| T40.continuous | tmle · P1 · gaussian/bounded · complete · binary · none · fold_evaluated · iid · strata · O1 · point/wald | fold-evaluated-strata (1000 · exact 1000) · unweighted | W L P Z N A F Y | key | — |
+| T40.binary_weighted | tmle · P1 · binomial · complete · binary · fixed · fold_evaluated · iid · strata · O1 · point/wald | fold-evaluated-strata (1000 · exact 1000) · binary_weighted | W L P Z N A F D | key | — |
+| T40.continuous_weighted | tmle · P1 · gaussian/bounded · complete · binary · fixed · fold_evaluated · iid · strata · O1 · point/wald | fold-evaluated-strata (1000 · exact 1000) · weighted | W L P Z N A F D Y | key | — |
+| T41.binary | tmle · P11 · binomial · complete · binary · none · fold_evaluated · iid · strata · O1 · point/wald | learned-rule-strata (1000 · exact 1000) · binary_steep | W L P Z N A F I | key | — |
+| T41.continuous | tmle · P11 · gaussian/bounded · complete · binary · none · fold_evaluated · iid · strata · O1 · point/wald | learned-rule-strata (1000 · exact 1000) · unweighted | W L P Z N A F Y I | key | — |
+| T41.binary_weighted | tmle · P11 · binomial · complete · binary · fixed · fold_evaluated · iid · strata · O1 · point/wald | learned-rule-strata (1000 · exact 1000) · binary_steep_weighted | W L P Z N A F D I | key | — |
+| T41.continuous_weighted | tmle · P11 · gaussian/bounded · complete · binary · fixed · fold_evaluated · iid · strata · O1 · point/wald | learned-rule-strata (1000 · exact 1000) · weighted | W L P Z N A F D Y I | key | — |
+| T42.rows | tmle · P11 · binomial · complete · binary · none · stacked · iid · - · O1 · point/wald | learned-rule-stacked (2000 · exact 2000) · rows | W L P N A F I | key | — |
+| T42.weighted | tmle · P11 · binomial · complete · binary · fixed · stacked · iid · - · O1 · point/wald | learned-rule-stacked (2000 · exact 2000) · weighted | W L P N A F D I | key | — |
+| T42.clustered | tmle · P11 · binomial · complete · binary · none · stacked · clustered · unequal_clusters · O17 · point/wald | learned-rule-stacked (2000 · exact 2000) · clustered | W L P N A F C I | key | — |
+| T42.clustered_equal_sizes | tmle · P11 · binomial · complete · binary · none · stacked · clustered · - · O17 · point/wald | learned-rule-stacked (2000 · exact 2000) · clustered | W L P N A F C I | key | — |
+| T43 | tmle · P11 · binomial · complete · binary · none · in_sample · iid · - · O18 · point/wald | learned-rule-in-sample (2000 · exact 2000) · non_exceptional, misspecified_limit | W L P N A I | key | — |
+| T44.fold_evaluated | tmle · P11 · binomial · complete · binary · none · fold_evaluated · iid · known_regimes · O1 · point/wald | learned-rule-contrast (2000 · exact 2000) · non_exceptional, misspecified_limit | W L P N A F I | key | — |
+| T44.stacked | tmle · P11 · binomial · complete · binary · none · stacked · iid · known_regimes · O1 · point/wald | learned-rule-contrast (2000 · exact 2000) · non_exceptional, misspecified_limit | W L P N A F I | key | — |
+| T58.combined.fold_evaluated | tmle · P11 · binomial · complete · binary · none · fold_evaluated · iid · known_regimes/known_stochastic_regimes/natural_course · O1 · point/wald | learned-rule-contrast-comparators (2000 · exact 2000) · non_exceptional, misspecified_limit | W L P N A F I | key | — |
+| T58.combined.stacked | tmle · P11 · binomial · complete · binary · none · stacked · iid · known_regimes/known_stochastic_regimes/natural_course · O1 · point/wald | learned-rule-contrast-comparators (2000 · exact 2000) · non_exceptional, misspecified_limit | W L P N A F I | key | — |
+| T58.stochastic.fold_evaluated | tmle · P11 · binomial · complete · binary · none · fold_evaluated · iid · known_regimes/known_stochastic_regimes · O1 · point/wald | learned-rule-contrast-comparators (2000 · exact 2000) · non_exceptional, misspecified_limit | W L P N A F I | key | — |
+| T58.stochastic.stacked | tmle · P11 · binomial · complete · binary · none · stacked · iid · known_regimes/known_stochastic_regimes · O1 · point/wald | learned-rule-contrast-comparators (2000 · exact 2000) · non_exceptional, misspecified_limit | W L P N A F I | key | — |
+| T58.natural_course.fold_evaluated | tmle · P11 · binomial · complete · binary · none · fold_evaluated · iid · known_regimes/natural_course · O1 · point/wald | learned-rule-contrast-comparators (2000 · exact 2000) · non_exceptional, misspecified_limit | W L P N A F I | key | — |
+| T58.natural_course.stacked | tmle · P11 · binomial · complete · binary · none · stacked · iid · known_regimes/natural_course · O1 · point/wald | learned-rule-contrast-comparators (2000 · exact 2000) · non_exceptional, misspecified_limit | W L P N A F I | key | — |
+| T46 | tmle · P12 · binomial · complete · binary · none · fold_evaluated · iid · known_mechanism · O1 · point/wald | learned-rule-optimal-value (2000/2500 · exact 2000) · non_exceptional, wrong_limit | W L N A F I | key | — |
+| T47 | tmle · P11 · binomial · intermediate · binary · none · fold_evaluated · iid · - · O1 · point/wald | learned-rule-intermediate (2000 · exact 2000) · cde_z0, cde_z1, learned_z0, learned_z1, drop_w1_z0, drop_w1_z1 | W L P N A F M I | key | — |
+| T48 | tmle · P5 · binomial · intermediate · binary · none · fold_evaluated · iid · - · O1 · point/wald | learned-rule-intermediate (2000) · known_z0, known_z1 | W L P N A F M I | key | — |
+| T57.weighted | tmle · P12 · binomial · complete · binary · fixed · fold_evaluated · iid · known_mechanism · O1 · point/wald | learned-rule-optimal-compositions (2000 · exact 2000) · weighted, weighted__declared, weighted__target_gap_control, weighted__unweighted_rule_control | W L N A F D I | key | — |
+| T57.strata | tmle · P12 · binomial · complete · binary · none · fold_evaluated · iid · known_mechanism/strata · O1 · point/wald | learned-rule-optimal-compositions (2000 · exact 2000) · strata, strata_all__declared, strata_s0__declared, strata_s1__declared | W L Z N A F I | key | — |
+| T57.known_regimes | tmle · P12 · binomial · complete · binary · none · fold_evaluated · iid · known_mechanism/known_regimes · O1 · point/wald | learned-rule-optimal-compositions (2000 · exact 2000) · known_regimes, contrast_1__declared, contrast_0__declared | W L N A F I | key | — |
+| T57.in_sample | tmle · P12 · binomial · complete · binary · none · in_sample · iid · known_mechanism · O19 · point/wald | learned-rule-optimal-compositions (2000 · exact 2000) · in_sample, in_sample__declared | W L N A I | key | — |
+| T57.intermediate | tmle · P12 · binomial · intermediate · binary · none · fold_evaluated · iid · known_mechanism · O1 · point/wald | learned-rule-optimal-compositions (2000 · exact 2000) · intermediate, intermediate_z0__declared, intermediate_z1__declared | W L N A F M I | key | — |
+| T51 | tmle · P11 · binomial · complete · binary · none · fold_evaluated · iid · rule_learner_ep · O1 · point/wald | learned-rule-ep (1000/2000/16000 · exact 2000/16000), learned-rule-ep-declared (2000/16000 · exact 2000/16000) · 12 cells starting non_exceptional, misspecified_limit, non_exceptional__declared, m… | W L P N A F I | key | — |
+| T51.optimal | tmle · P12 · binomial · complete · binary · none · fold_evaluated · iid · known_mechanism/rule_learner_ep · O1 · point/wald | learned-rule-ep (1000/2000/16000 · exact 16000), learned-rule-ep-declared (2000/16000 · exact 16000) · optimal_known_g__declared, optimal__S | W L N A F I | key | — |
+| T25 | tmle · P1/P4 · binomial · outcome · binary · none · in_sample · iid · - · O1 · band/point/wald band=mammen/logit/normal draws=10000 | mar-tmle (500/2000/4000/8000 · exact 2000), mar-natural-course-tmle (500/2000/8000 · exact 2000), mar-attributable-tmle (500/2000/8000 · exact 2000) · 4 cells starting binary_mar_observational, binary_mar_natural_course, continuous_m… | W L P N A M | key | — |
+| T26.binary | tmle · P1/P2/P4 · binomial · outcome · binary · none · stacked · iid · - · O1 · band/derived/point/wald restricted derived=P1/P2 band=mammen/logit/normal draws=10000 | stacked-mar-arm-indexed-cvtmle (500/2000 · exact 2000), stacked-mar-natural-course-cvtmle (500/2000 · exact 2000), mar-attributable-tmle (500/2000/8000 · exact 2000) · binary_mar_two_arm_stacked, binary_mar_natural_course_flexible, binary_mar_attributable_cvtmle | W L P N A F M | key | — |
+| T26.continuous | tmle · P1 · gaussian/bounded · outcome · binary · none · stacked · iid · - · O1 · band/point/wald band=mammen/logit/normal draws=10000 | stacked-mar-arm-indexed-cvtmle (500/2000 · exact 2000) · continuous_mar_two_arm_stacked | W L P N A F M Y | key | — |
+| T26.three_arm | tmle · P1/P2/P4 · binomial · outcome · arms3 · none · stacked · iid · - · O1 · band/derived/point/wald restricted band=P1/P2/derived=P1/P2 band=mammen/logit/normal draws=10000 | stacked-mar-arm-indexed-cvtmle (500/2000 · exact 2000), mar-attributable-tmle (500/2000/8000 · exact 2000) · binary_mar_three_arm_stacked, three_arm_mar_attributable_cvtmle | W L P N A F M | key | — |
+| T26.three_arm_continuous | tmle · P1 · gaussian/bounded · outcome · arms3 · none · stacked · iid · - · O1 · band/point/wald band=mammen/logit/normal draws=10000 | stacked-mar-arm-indexed-cvtmle (500/2000 · exact 2000) · continuous_mar_three_arm_stacked | W L P N A F M Y | key | — |
+| T27.continuous | tmle · P1/P4 · gaussian/bounded · outcome · binary · none · in_sample · iid · - · O1 · point/wald | mar-natural-course-tmle (500/2000/8000 · exact 2000), mar-attributable-tmle (500/2000/8000 · exact 2000) · binary_mar_natural_course, continuous_mar_natural_course, continuous_mar_attributable | W L P N A M Y | key | — |
+| T29.three_arm | tmle · P1/P4 · binomial · outcome · arms3 · none · in_sample · iid · - · O1 · band/point/wald band=mammen/logit/normal draws=10000 | mar-attributable-tmle (500/2000/8000 · exact 2000) · three_arm_mar_attributable | W L P N A M | key | — |
+| T29.weighted | tmle · P1/P4 · binomial · outcome · binary · fixed · in_sample · iid · - · O1 · band/point/wald band=mammen/logit/normal draws=10000 | mar-attributable-tmle (500/2000/8000 · exact 2000) · binary_mar_attributable_weighted | W L P N A D M | key | — |
+| T29.clustered | tmle · P1/P4 · binomial · outcome · binary · none · in_sample · clustered · - · O20 · band/point/wald band=mammen/logit/normal draws=10000 | mar-attributable-tmle (500/2000/8000 · exact 2000) · binary_mar_attributable_clustered | W L P N A C M | key | — |
+| T30 | tmle · P1/P2 · binomial · outcome/intermediate · binary · none · in_sample · iid · - · O1 · band/derived/point/wald (shortfall band) band=mammen/logit/t draws=10000 | cde-tmle (500/2000/4000/8000 · exact 2000), default-simultaneous-bands (1000/2000/2500/3000/4000), band-t-reference (1000/2000/8000) · binary_cde_z0_mar, binary_cde_z1_mar | W L P N A M | key | — |
+| T31 | tmle · P1/P2/P3 · binomial · complete · binary · none · in_sample · iid · known_mechanism · O1 · bootstrap/derived/point/wald | known-treatment-mechanism (500/2000/8000 · exact 500/2000) · binary_q_correct, binary_q_wrong, ate__known_g__q_wrong__percentile | W L N A B | key | — |
+| T31.incremental | tmle · P9 · binomial · complete · binary · none · in_sample · iid · known_mechanism · O9 · point/wald | known-treatment-mechanism (500/2000/8000 · exact 2000) · ey_ipsi__known_g__incremental | W L N A I | key | — |
+| T32 | tmle · P1 · binomial · complete · binary · none · stacked · iid · known_mechanism · O1 · point/wald | known-treatment-mechanism (500/2000/8000 · exact 2000) · ate__known_g__q_wrong__cv | W L N A F | key | — |
+| T33.density | tmle · P7 · binomial · complete · vector · none · in_sample · iid · - · O10 · point/wald | vector-mtp (2000 · exact 2000) · point_vector_mixed, point_vector_density__correctly_specified | W L P N A I | key | — |
+| T33.classifier | tmle · P7 · binomial · complete · vector · none · in_sample · iid · - · O21 · point/wald | vector-mtp (2000 · exact 2000) · point_vector_classifier__correctly_specified | W L P N A I | key | — |
+| T34 | tmle · P7 · binomial · complete · arms4 · none · in_sample · iid · - · O22 · point/wald | vector-mtp (2000 · exact 2000) · point_vector_categorical | W L P N A I | key | — |
+| D01 | drtmle · P1 · binomial · complete · binary · none · stacked · iid · - · O23 · point/wald | canonical-drtmle (500/1500/3000/4500/6000 · exact 1500/3000) · both_correct, outcome_correct, treatment_correct | W L P N A F | key | — |
+| D02 | drtmle · P1/P2 · binomial · complete · arms3 · none · stacked · iid · - · O23 · derived/point/wald | canonical-multi-arm-drtmle (500/1000/2000/4000/8000 · exact 2000) · multi_arm_binary_drtmle | W L P N A F | key | — |
+| D03 | drtmle · P1 · binomial · complete · binary · none · stacked · iid · strata · O23 · point/wald | canonical-stratified-drtmle (2000 · exact 2000) · stratified_both_correct | W L P Z N A F | key | — |
+| D04 | drtmle · P1 · binomial · complete · binary · none · stacked · clustered · - · O24 · point/wald | clustered-unequal-cvtmle (2000 · exact 2000) · unequal_informative | W L P N A F C | key | — |
+| D05 | drtmle · P1 · binomial · complete · binary · none · stacked · t · - · O25 · point/wald_t | clustered-few-cluster-tmle (100/200/300 · exact 100/200/300) · few_cluster_reference | W L P N A F C | key | — |
+| D06.none | drtmle · P1 · binomial · complete · binary · none · in_sample · iid · known_mechanism · O26 · point/wald | known-treatment-mechanism-drtmle (2000 · exact 2000) · guard_none | W L N A | key | — |
+| D06.q | drtmle · P1 · binomial · complete · binary · none · in_sample · iid · known_mechanism · O27 · point/wald | known-treatment-mechanism-drtmle (2000 · exact 2000) · guard_q | W L N A | key | — |
+| D06.g | drtmle · P1 · binomial · complete · binary · none · in_sample · iid · known_mechanism · O28 · point/wald | known-treatment-mechanism-drtmle (2000 · exact 2000) · guard_g | W L N A | key | — |
+| D06.qg | drtmle · P1 · binomial · complete · binary · none · in_sample · iid · known_mechanism · O23 · point/wald | known-treatment-mechanism-drtmle (2000 · exact 2000), drtmle-one-wrong (1000/4000/16000 · exact 4000) · guard_qg, q_wrong_g_known | W L N A | key | — |
+| D06.none_three_arm | drtmle · P1 · binomial · complete · arms3 · none · in_sample · iid · known_mechanism · O26 · point/wald | known-treatment-mechanism-drtmle (2000 · exact 2000) · three_arm_guard_none | W L N A | key | — |
+| D07.estimated_g | drtmle · P1 · binomial · complete · binary · none · in_sample · iid · - · O23 · point/wald | drtmle-one-wrong (1000/4000/16000) · q_wrong_g_glm | W L P N A | key | — |
+| D08 | drtmle · P1 · binomial · outcome · binary · none · in_sample · iid · known_mechanism · O29 · point/wald | mar-drtmle (500/2000/8000 · exact 2000), drtmle-one-wrong (1000/4000/16000) · binary_mar_randomized, mar_q_wrong_pi_slow | W L N A M | key | — |
+| D09 | drtmle · P1/P2 · binomial · outcome · arms3 · none · in_sample · iid · known_mechanism · O29 · band/derived/point/wald band=mammen/logit/normal draws=1000 | multi-arm-mar-drtmle (500/2000/8000 · exact 2000) · three_arm_mar_randomized | W L N A M | key | — |
+| D10.outcome | drtmle · P1/P2 · binomial · outcome · binary · none · in_sample · iid · - · O23 · derived/point/wald | composite-missing-drtmle (500/1000/2000/8000 · exact 2000) · binary_observational_mar | W L P N A M | key | — |
+| D10.outcome_treatment | drtmle · P1/P2 · binomial · outcome/treatment · binary · none · in_sample · iid · - · O23 · derived/point/wald | composite-missing-drtmle (500/1000/2000/8000 · exact 2000) · binary_mar_outcome_and_treatment | W L P N A M | key | — |
+| D10.three_arm | drtmle · P1/P2 · binomial · outcome/treatment · arms3 · none · in_sample · iid · - · O23 · derived/point/wald | composite-missing-drtmle (500/1000/2000/8000 · exact 2000) · three_arm_mar_outcome_and_treatment | W L P N A M | key | — |
+| D10.tmle_outcome_treatment | tmle · P1/P2 · binomial · outcome/treatment · binary · none · in_sample · iid · - · O1 · derived/point/wald | composite-missing-drtmle (500/1000/2000/8000 · exact 2000) · binary_mar_outcome_and_treatment | W L P N A M | key | — |
+| D10.tmle_three_arm | tmle · P1/P2 · binomial · outcome/treatment · arms3 · none · in_sample · iid · - · O1 · derived/point/wald | composite-missing-drtmle (500/1000/2000/8000 · exact 2000) · three_arm_mar_outcome_and_treatment | W L P N A M | key | — |
+| D11 | drtmle · P1 · binomial · complete · binary · none · stacked · iid · - · O30 · point/wald | drtmle-foldwise (1000/2000/3000 · exact 3000), drtmle-foldwise-n1500 (1500 · exact 1500), drtmle-one-wrong (1000/4000/16000) · both_correct, outcome_correct, treatment_correct, q_wrong_g_glm_cf | W L P N A F | key | — |
+| D12 | drtmle · P1/P2 · binomial · complete · arms3 · none · stacked · iid · - · O30 · derived/point/wald | multi-arm-drtmle-foldwise (1000/2000 · exact 1000/2000), drtmle-foldwise (1000/2000/3000 · exact 2000) · 3 cells starting multi_arm_binary_drtmle, double_robustness/outcome_correct, doubl… | W L P N A F | key | — |
+| D13 | drtmle · P1 · binomial · complete · binary · none · stacked · iid · strata · O30 · point/wald | stratified-drtmle-foldwise (2000/4000/8000 · exact 2000/4000/8000), drtmle-foldwise (1000/2000/3000 · exact 2000) · 6 cells starting stratified_both_correct, stratified_contraction, double_robustnes… | W L P Z N A F | key | — |
+| C01.greedy | collaborative_tmle/greedy/None · P1 · binomial · complete · binary · none · in_sample · iid · - · O1 · point | canonical-ctmle-selector (500/700/1000/1500/2000/8000 · exact 2000) · binary_greedy | W L S N | key | — |
+| C02.greedy | collaborative_tmle/greedy/None · P1/P2 · binomial · complete · arms3 · none · in_sample · iid · - · O1 · point | canonical-multi-arm-ctmle-selector (500/1200/1500/2000/8000 · exact 1500) · multi_arm_selector_greedy | W L S N | key | — |
+| C01.ordered | collaborative_tmle/ordered/None · P1 · binomial · complete · binary · none · in_sample · iid · - · O1 · point | canonical-ctmle-selector (500/700/1000/1500/2000/8000 · exact 2000) · binary_ordered | W L S N | key | — |
+| C02.ordered | collaborative_tmle/ordered/None · P1/P2 · binomial · complete · arms3 · none · in_sample · iid · - · O1 · point | canonical-multi-arm-ctmle-selector (500/1200/1500/2000/8000 · exact 1500) · multi_arm_selector_ordered | W L S N | key | — |
+| C01.discrete | collaborative_tmle/discrete/None · P1 · binomial · complete · binary · none · in_sample · iid · - · O1 · point | canonical-ctmle-selector (500/700/1000/1500/2000/8000 · exact 2000) · binary_discrete | W L S N | key | — |
+| C02.discrete | collaborative_tmle/discrete/None · P1/P2 · binomial · complete · arms3 · none · in_sample · iid · - · O1 · point | canonical-multi-arm-ctmle-selector (500/1200/1500/2000/8000 · exact 1500) · multi_arm_selector_discrete | W L S N | key | — |
+| C03 | collaborative_tmle/oat/shared · P1/P2 · binomial · complete · binary · none · in_sample · iid · - · O1 · point | canonical-ctmle-oat (500/700/1000/2000/8000 · exact 1000) · binary | W L S N | key | — |
+| C03.stacked | collaborative_tmle/oat/shared · P1 · gaussian/bounded · complete · binary · none · stacked · iid · - · O1 · point | canonical-ctmle-oat (500/700/1000/2000/8000 · exact 500) · crossfit_overfitting | W L S N F Y | key | — |
+| C04 | collaborative_tmle/oat/shared · P1/P2 · binomial · complete · arms3 · none · in_sample · iid · - · O1 · point | canonical-multi-arm-ctmle-oat (500/1000/1200/1500/2000/3000/8000 · exact 1500) · multi_arm_binary_oat | W L S N | key | — |
+| C05.binary | collaborative_tmle/oat/per_arm · P1/P2/P4 · binomial · complete · binary · none · in_sample · iid · - · O1 · point | ctmle-oat-per-arm (500/1000/1500/2000/8000 · exact 1500) · binary_active | W L S N | key | — |
+| C05.three_arm | collaborative_tmle/oat/per_arm · P1/P2 · binomial · complete · arms3 · none · in_sample · iid · - · O1 · point | ctmle-oat-per-arm (500/1000/1500/2000/8000 · exact 1500) · three_arm_active | W L S N | key | — |
+| C05.binary_stacked | collaborative_tmle/oat/per_arm · P1 · binomial · complete · binary · none · stacked · iid · - · O1 · point | ctmle-oat-per-arm (500/1000/1500/2000/8000 · exact 2000) · interval_calibration | W L S N F | key | — |
+| C05.three_arm_stacked | collaborative_tmle/oat/per_arm · P1 · binomial · complete · arms3 · none · stacked · iid · - · O1 · point | ctmle-oat-per-arm (500/1000/1500/2000/8000 · exact 2000) · simultaneous_coverage | W L S N F | key | — |
+| C05.weighted_stacked | collaborative_tmle/oat/per_arm · P1 · binomial · complete · binary · fixed · stacked · iid · - · O1 · point | ctmle-oat-per-arm (500/1000/1500/2000/8000 · exact 2000) · binary_weighted__correctly_specified | W L S N F D | key | — |
+| C05.repeated | collaborative_tmle/oat/per_arm · P1 · binomial · complete · binary · none · stacked/repeated · iid · - · O1 · point | ctmle-oat-per-arm (500/1000/1500/2000/8000 · exact 2000) · binary_repeats__correctly_specified | W L S N F R | key | — |
+| C06.strata | collaborative_tmle/oat/per_arm · P1 · binomial · complete · binary · none · in_sample · iid · strata · O1 · point | ctmle-oat-per-arm-strata-missing (2000/2250/3000/4000/8000 · exact 2250) · strata | W L S Z N | key | — |
+| C06.missing_outcome | collaborative_tmle/oat/per_arm · P1/P2/P4 · binomial · outcome · binary · none · in_sample · iid · - · O1 · point | ctmle-oat-per-arm-strata-missing (2000/2250/3000/4000/8000 · exact 2250) · missing_outcome, robustness_contract/ey_obs__natural_course_insample | W L S N M | key | — |
+| C06.missing_outcome_stacked | collaborative_tmle/oat/per_arm · P1/P2/P4 · binomial · outcome · binary · none · stacked · iid · - · O1 · point | ctmle-oat-per-arm-strata-missing (2000/2250/3000/4000/8000 · exact 2000) · robustness_contract/ate__missing_outcome_crossfit | W L S N F M | key | — |
+| C06.strata_missing_stacked | collaborative_tmle/oat/per_arm · P1/P4 · binomial · outcome · binary · none · stacked · iid · strata · O1 · point | ctmle-oat-per-arm-strata-missing (2000/2250/3000/4000/8000 · exact 3000) · robustness_contract/ate__strata_missing | W L S Z N F M | key | — |
+| C06.weighted_strata_missing_stacked | collaborative_tmle/oat/per_arm · P1 · binomial · outcome · binary · fixed · stacked · iid · strata · O1 · point | ctmle-oat-per-arm-strata-missing (2000/2250/3000/4000/8000 · exact 3000) · robustness_contract/ate__weighted_strata_missing | W L S Z N F D M | key | — |
+| C06.three_arm_missing | collaborative_tmle/oat/per_arm · P1/P2 · binomial · outcome · arms3 · none · in_sample · iid · - · O1 · point | ctmle-oat-per-arm-strata-missing (2000/2250/3000/4000/8000 · exact 2250) · three_arm_missing | W L S N M | key | — |
+| C06.missing_treatment | collaborative_tmle/oat/per_arm · P1/P2 · binomial · outcome/treatment · binary · none · in_sample · iid · - · O1 · point | ctmle-oat-per-arm-strata-missing (2000/2250/3000/4000/8000 · exact 2250) · missing_treatment | W L S N M | key | — |
+| C10.in_sample | collaborative_tmle/derivative/None · P1 · binomial · complete · binary · none · in_sample · iid · - · O1 · point/wald | ctmle-derivative (500/2000/8000 · exact 2000) · in_sample, binary_declared_pair, binary_pipeline | W L S N A | key | — |
+| C10.stacked | collaborative_tmle/derivative/None · P1 · binomial · complete · binary · none · stacked · iid · - · O1 · point/wald | ctmle-derivative (500/2000/8000 · exact 2000) · cross_fitted | W L S N A F | key | — |
+| C10.multi_arm | collaborative_tmle/derivative/None · P1/P2 · binomial · complete · arms3 · none · in_sample · iid · - · O1 · derived/point/wald | ctmle-derivative (500/2000/8000 · exact 2000) · multi_arm | W L S N A | key | — |
+| C10.missing_outcome | collaborative_tmle/derivative/None · P1 · binomial · outcome · binary · none · in_sample · iid · - · O1 · point/wald | ctmle-derivative (500/2000/8000 · exact 2000) · missing_outcome | W L S N A M | key | — |
+| C10.clustered | collaborative_tmle/derivative/None · P1 · binomial · complete · binary · none · stacked · clustered · - · O20 · point/wald | ctmle-derivative (500/2000/8000 · exact 2000) · cluster_robust | W L S N A F C | key | — |
+| C11.binary | collaborative_tmle/oat/per_arm/parametric_stack · P1/P2/P4 · binomial · complete · binary · none · in_sample · iid · - · O1 · band/derived/point/wald restricted band=P1/P4 band=mammen/logit/normal draws=10000 | ctmle-oat-per-arm-parametric (500/800/1000/1500/2000/8000 · exact 1500), ctmle-oat-per-arm-parametric-extensions (1000/1500 · exact 1500) · 5 cells starting binary_active__ate__corrected, binary_population__par__corrected,… | W L S N A | key | — |
+| C11.bounded | collaborative_tmle/oat/per_arm/parametric_stack · P1 · gaussian/bounded · complete · binary · none · in_sample · iid · - · O1 · point/wald | ctmle-oat-per-arm-parametric (500/800/1000/1500/2000/8000 · exact 1500) · bounded_outcome__ate__corrected | W L S N A Y | key | — |
+| C11.stacked | collaborative_tmle/oat/per_arm/parametric_stack · P1/P2 · binomial · complete · binary · none · stacked · iid · - · O1 · derived/point/wald | ctmle-oat-per-arm-parametric-crossfit (500/1000/1500/8000 · exact 500/1000/1500/8000) · 16 cells starting crossfit_1500__ey0__corrected, crossfit_1500__ey1__corrected, cro… | W L S N A F | key | — |
+| C11.repeated | collaborative_tmle/oat/per_arm/parametric_stack · P1 · binomial · complete · binary · none · stacked/repeated · iid · - · O1 · point/wald | ctmle-oat-per-arm-parametric-crossfit (500/1000/1500/8000 · exact 1500) · repeats__ey0__corrected, repeats__ey1__corrected, repeats__ate__corrected | W L S N A F R | key | — |
+| C11.k_arms | collaborative_tmle/oat/per_arm/parametric_stack · P1/P2/P4 · binomial · complete · arms3 · none · in_sample · iid · - · O1 · band/derived/point/wald restricted band=P1 band=mammen/logit/normal draws=10000 | ctmle-oat-per-arm-parametric-extensions (1000/1500 · exact 1000/1500) · 20 cells starting three_arm__ey_0__corrected, three_arm__ey_1__corrected, three_arm… | W L S N A | key | — |
+| C11.weighted | collaborative_tmle/oat/per_arm/parametric_stack · P1/P2/P4 · binomial · complete · binary · fixed · in_sample · iid · - · O1 · derived/point/wald | ctmle-oat-per-arm-parametric-extensions (1000/1500 · exact 1500) · 8 cells starting weighted__ey0__corrected, weighted__ey1__corrected, weighted__ate… | W L S N A D | key | — |
+| C11.weighted_stacked | collaborative_tmle/oat/per_arm/parametric_stack · P1 · binomial · complete · binary · fixed · stacked · iid · - · O1 · point/wald | ctmle-oat-per-arm-parametric-extensions (1000/1500 · exact 1500) · 3 cells starting weighted_crossfit__ey0__corrected, weighted_crossfit__ey1__correc… | W L S N A F D | key | — |
+| C11.stacked_k_arms | collaborative_tmle/oat/per_arm/parametric_stack · P1 · binomial · complete · arms3 · none · stacked · iid · - · O1 · band/point/wald band=mammen/logit/normal draws=10000 | ctmle-oat-per-arm-parametric-extensions (1000/1500 · exact 1500) · 8 cells starting three_arm_crossfit__ey_0__corrected, three_arm_crossfit__ey_1__co… | W L S N A F | key | — |
+| C11.stacked_k_arms_weighted | collaborative_tmle/oat/per_arm/parametric_stack · P1 · binomial · complete · arms3 · fixed · stacked · iid · - · O1 · point/wald | ctmle-oat-per-arm-parametric-extensions (1000/1500 · exact 1500) · 5 cells starting composition__ey_0__corrected, composition__ey_1__corrected, compo… | W L S N A F D | key | — |
+| C09.lasso | collaborative_tmle/lasso/None · P1 · binomial · complete · binary · none · in_sample · iid · - · O1 · point | canonical-ctmle-sequences (700/1500/2000 · exact 2000) · binary_lasso | W L S N | key | — |
+| C09.learners | collaborative_tmle/learners/None · P1 · binomial · complete · binary · none · in_sample · iid · - · O1 · point | canonical-ctmle-sequences (700/1500/2000 · exact 2000) · binary_learners | W L S N | key | — |
+| T35.in_sample | tmle · P9 · gaussian/bounded · complete · arms3 · none · in_sample · iid · - · O31 · point/wald | categorical-incremental (4000/8000/16000 · exact 8000) · point_in_sample | W L P N A Y I | key | — |
+| T35.cross_fitted | tmle · P9 · gaussian/bounded · complete · arms3 · none · stacked · iid · - · O31 · point/wald | categorical-incremental (4000/8000/16000 · exact 4000/8000) · 6 cells starting point_crossfit, point_contrast_t_a, point_contrast_t_b, point_con… | W L P N A F Y I | key | — |
+| T35.known | tmle · P9 · gaussian/bounded · complete · arms3 · none · stacked · iid · known_mechanism · O31 · point/wald | categorical-incremental (4000/8000/16000) · point_known_t_a | W L N A F Y I | key | — |
+| T35.strata | tmle · P9 · gaussian/bounded · complete · arms3 · none · stacked · iid · strata · O31 · point/wald | categorical-incremental (4000/8000/16000) · point_stratified_t_a_v1 | W L P Z N A F Y I | key | — |
+| AI.known_arms.targeted | adaptive_iptw · P1/P2 · binomial · complete · binary · none · stacked · iid · known_mechanism · O32 · band/derived/point/wald band=mammen/logit/normal draws=10000 | adaptive-iptw (200/500/1500/2000/3000/4500/7000 · exact 2000) · 6 cells starting interval_calibration/ey0__known_arms__correctly_specified, interv… | W L N A F | key | — |
+| AI.known_arms.one_step | adaptive_iptw · P1/P2 · binomial · complete · binary · none · stacked · iid · known_mechanism · O33 · derived/point/wald | adaptive-iptw (200/500/1500/2000/3000/4500/7000 · exact 2000) · 5 cells starting interval_calibration/ey0__one_step_known_arms__correctly_specifie… | W L N A F | key | — |
+| AI.known_regimes.targeted | adaptive_iptw · P5/P6 · binomial · complete · binary · none · stacked · iid · known_mechanism · O32 · point/wald | adaptive-iptw (200/500/1500/2000/3000/4500/7000 · exact 2000) · 5 cells starting interval_calibration/ey_d__known_regimes__correctly_specified, in… | W L N A F I | key | — |
+| AI.known_regimes.one_step | adaptive_iptw · P5/P6 · binomial · complete · binary · none · stacked · iid · known_mechanism · O33 · point/wald | adaptive-iptw (200/500/1500/2000/3000/4500/7000 · exact 2000) · 5 cells starting interval_calibration/ey_d__one_step_known_regimes__correctly_spec… | W L N A F I | key | — |
+| AI.known_weighted | adaptive_iptw · P1 · binomial · complete · binary · fixed · stacked · iid · known_mechanism · O32 · point/wald | adaptive-iptw (200/500/1500/2000/3000/4500/7000 · exact 2000) · 3 cells starting interval_calibration/ey0__known_weighted__correctly_specified, in… | W L N A F D | key | — |
+| AI.known_clustered | adaptive_iptw · P1 · binomial · complete · binary · none · stacked · clustered · known_mechanism · O34 · point/wald | adaptive-iptw (200/500/1500/2000/3000/4500/7000 · exact 200) · 3 cells starting interval_calibration/ey0__known_clustered__correctly_specified, i… | W L N A F C | key | — |
+| AI.known_stratified | adaptive_iptw · P1 · binomial · complete · binary · none · stacked · iid · known_mechanism/strata · O32 · point/wald | adaptive-iptw (200/500/1500/2000/3000/4500/7000 · exact 3000) · 3 cells starting interval_calibration/ate_v0__known_stratified__correctly_specifie… | W L Z N A F | key | — |
+| AI.points.cross_fit | adaptive_iptw · P1 · binomial · complete · binary · none · stacked · iid · - · O35 · point | adaptive-iptw (200/500/1500/2000/3000/4500/7000 · exact 500/1500/2000/3000/4500) · 14 cells starting bias/ey0__correct, bias/ey1__correct, bias/ate__correct, bias/ey0… | W L N F | key | — |
+| AI.points.in_sample | adaptive_iptw · P1 · binomial · complete · binary · none · in_sample · iid · - · O35 · point | adaptive-iptw (200/500/1500/2000/3000/4500/7000 · exact 3000) · bias/ey0__insample_correct, bias/ey1__insample_correct, bias/ate__insample_correct | W L N | key | — |
+| AI.points_three_arm | adaptive_iptw · P1 · binomial · complete · arms3 · none · stacked · iid · - · O35 · point | adaptive-iptw (200/500/1500/2000/3000/4500/7000 · exact 2000) · 10 cells starting bias/ey_low__three_arm, bias/ey_medium__three_arm, bias/ey_high__… | W L N F | key | — |
+| AI.points_missing_outcome.cross_fit | adaptive_iptw · P1/P4 · binomial · outcome · binary · none · stacked · iid · - · O35 · point | adaptive-iptw (200/500/1500/2000/3000/4500/7000 · exact 2000) · 8 cells starting bias/ey0__composite_l1, bias/ey1__composite_l1, bias/ate__composi… | W L N F M | key | — |
+| AI.points_missing_outcome.in_sample | adaptive_iptw · P1 · binomial · outcome · binary · none · in_sample · iid · - · O35 · point | adaptive-iptw (200/500/1500/2000/3000/4500/7000 · exact 2000) · bias/ey0__insample_composite_l1, bias/ey1__insample_composite_l1, bias/ate__insample_composite_l1 | W L N M | key | — |
+| AI.points_composite_three_arm.cross_fit | adaptive_iptw · P1 · binomial · outcome · arms3 · none · stacked · iid · - · O35 · point | adaptive-iptw (200/500/1500/2000/3000/4500/7000 · exact 2000) · 5 cells starting bias/ey_low__composite_l3, bias/ey_mid__composite_l3, bias/ey_hig… | W L N F M | key | — |
+| AI.points_composite_three_arm.in_sample | adaptive_iptw · P1 · binomial · outcome · arms3 · none · in_sample · iid · - · O35 · point | adaptive-iptw (200/500/1500/2000/3000/4500/7000 · exact 2000) · 5 cells starting bias/ey_low__insample_composite_l3, bias/ey_mid__insample_composi… | W L N M | key | — |
+| AI.points_weighted | adaptive_iptw · P1 · binomial · complete · binary · fixed · stacked · iid · - · O35 · point | adaptive-iptw (200/500/1500/2000/3000/4500/7000 · exact 2000) · bias/ey0__weighted, bias/ey1__weighted, bias/ate__weighted | W L N F D | key | — |
+| AI.points_clustered | adaptive_iptw · P1 · binomial · complete · binary · none · stacked · clustered · - · O36 · point | adaptive-iptw (200/500/1500/2000/3000/4500/7000 · exact 200) · bias/ey0__clustered, bias/ey1__clustered, bias/ate__clustered | W L N F C | key | — |
+| AI.points_stratified | adaptive_iptw · P1 · binomial · complete · binary · none · stacked · iid · strata · O35 · point | adaptive-iptw (200/500/1500/2000/3000/4500/7000 · exact 3000) · bias/ate_v0__stratified, bias/ate_v1__stratified, bias/ate_v2__stratified | W L Z N F | key | — |
+| AI.points_regime | adaptive_iptw · P5/P6 · binomial · complete · binary · none · stacked · iid · - · O35 · point | adaptive-iptw (200/500/1500/2000/3000/4500/7000 · exact 2000) · 7 cells starting bias/ey_d__regime, bias/ey_s__regime, bias/ey_never__regime, bias… | W L N F I | key | — |
+| AI.points_regime_missing.in_sample | adaptive_iptw · P5/P6 · binomial · outcome · binary · none · in_sample · iid · - · O35 · point | adaptive-iptw (200/500/1500/2000/3000/4500/7000 · exact 3000) · 4 cells starting bias/ey_d__insample_regime_missing, bias/ey_s__insample_regime_mi… | W L N M I | key | — |
+| AI.points_regime_missing.cross_fit | adaptive_iptw · P5/P6 · binomial · outcome · binary · none · stacked · iid · - · O35 · point | adaptive-iptw-regime-missing-crossfit (3000/7000 · exact 3000) · 4 cells starting bias/ey_d__regime_missing_crossfit, bias/ey_s__regime_missing_cro… | W L N F M I | key | — |
+| AI.points_regime_missing_treatment.cross_fit | adaptive_iptw · P5 · binomial · outcome/treatment · binary · none · stacked · iid · - · O35 · point | adaptive-iptw-regime-missing-crossfit (3000/7000 · exact 7000) · bias/ey_d__regime_missing_treatment_crossfit | W L N F M I | key | — |
+| AI.points_missing_treatment.cross_fit | adaptive_iptw · P1 · binomial · outcome/treatment · binary · none · stacked · iid · - · O35 · point | adaptive-iptw (200/500/1500/2000/3000/4500/7000 · exact 7000) · 3 cells starting bias/ey0__missing_treatment_crossfit, bias/ey1__missing_treatment… | W L N F M | key | — |
+| AI.points_missing_treatment.in_sample | adaptive_iptw · P1/P5 · binomial · outcome/treatment · binary · none · in_sample · iid · - · O35 · point | adaptive-iptw (200/500/1500/2000/3000/4500/7000 · exact 2000) · 4 cells starting bias/ey0__insample_missing_treatment, bias/ey1__insample_missing_… | W L N M I | key | — |
+| AI.known_arms.targeted.repeated | adaptive_iptw · P1/P2 · binomial · complete · binary · none · stacked/repeated · iid · known_mechanism · O32 · derived/point/wald | adaptive-iptw-repeats (2000/3000 · exact 2000) · 5 cells starting interval_calibration/ey0__known_arms_repeated__correctly_specifie… | W L N A F R | key | — |
+| AI.known_arms.one_step.repeated | adaptive_iptw · P1/P2 · binomial · complete · binary · none · stacked/repeated · iid · known_mechanism · O33 · derived/point/wald | adaptive-iptw-repeats (2000/3000 · exact 2000) · 5 cells starting interval_calibration/ey0__one_step_known_arms_repeated__correctly… | W L N A F R | key | — |
+| AI.known_regimes.targeted.repeated | adaptive_iptw · P5/P6 · binomial · complete · binary · none · stacked/repeated · iid · known_mechanism · O32 · point/wald | adaptive-iptw-repeats (2000/3000 · exact 2000) · 5 cells starting interval_calibration/ey_d__known_regimes_repeated__correctly_spec… | W L N A F R I | key | — |
+| AI.known_regimes.one_step.repeated | adaptive_iptw · P5/P6 · binomial · complete · binary · none · stacked/repeated · iid · known_mechanism · O33 · point/wald | adaptive-iptw-repeats (2000/3000 · exact 2000) · 5 cells starting interval_calibration/ey_d__one_step_known_regimes_repeated__corre… | W L N A F R I | key | — |
+| AI.points.cross_fit.repeated | adaptive_iptw · P1 · binomial · complete · binary · none · stacked/repeated · iid · - · O35 · point | adaptive-iptw-repeats (2000/3000 · exact 3000) · bias/ey0__correct_repeated, bias/ey1__correct_repeated, bias/ate__correct_repeated | W L N F R | key | — |
+| T49 | tmle · P13 · binomial · complete · binary · none · stacked · iid · - · O37 · band/point/wald band=rademacher/identity/normal draws=1000 | conditional-projection (1000/2000/4000/16000 · exact 4000), projection-evidence (4000) · obs_1k, obs_4k, slow_1k, slow_4k, slow_16k, noweight_dr_4k, band_obs_4k | W L P N A F I | key | — |
+| T49.known | tmle · P13 · binomial · complete · binary · none · stacked · iid · known_mechanism · O37 · point/wald | conditional-projection (1000/2000/4000/16000 · exact 2000/4000) · trial_2k, type_i_error/heterogeneity__sharp_null, power/heterogeneity__slope_0.10 | W L N A F I | key | — |
+| T49.arms3 | tmle · P13 · binomial · complete · arms3 · none · stacked · iid · - · O37 · point/wald | conditional-projection (1000/2000/4000/16000) · multi_4k | W L P N A F I | key | — |
+| T49.weighted | tmle · P13 · binomial · complete · binary · fixed · stacked · iid · - · O37 · point/wald | conditional-projection (1000/2000/4000/16000) · weighted_sl_2k | W L P N A F D I | key | — |
+| T49.clustered | tmle · P13 · binomial · complete · binary · none · stacked · clustered · - · O38 · band/point/wald band=rademacher/identity/normal draws=1000 | conditional-projection (1000/2000/4000/16000), projection-evidence (4000) · clustered_4k, band_clustered_4k | W L P N A F C I | key | — |
+| T49.missing | tmle · P13 · binomial · outcome · binary · none · stacked · iid · - · O37 · point/wald | conditional-projection (1000/2000/4000/16000) · obs_missing_4k, missing_dr_4k | W L P N A F M I | key | — |
+| T50 | tmle · P14 · binomial · complete · binary · none · stacked · iid · - · O37 · band/point/wald band=rademacher/identity/normal draws=1000 | conditional-projection (1000/2000/4000/16000), projection-evidence (4000) · crr_1k, crr_4k, band_crr_4k | W L P N A F I | key | — |
+| T50.missing | tmle · P14 · binomial · outcome · binary · none · stacked · iid · - · O37 · point/wald | conditional-projection (1000/2000/4000/16000) · obs_missing_crr_4k | W L P N A F M I | key | — |
+| T49.in_sample | tmle · P13 · binomial · complete · binary · none · in_sample · iid · - · O37 · bootstrap/point/wald | projection-compositions (2000/4000) · insample_2k | W L P N A I B | key | — |
+| T49.in_sample.missing_treatment | tmle · P13 · binomial · treatment · binary · none · in_sample · iid · - · O37 · point/wald | projection-compositions (2000/4000 · exact 4000) · mtreat_4k | W L P N A M I | key | — |
+| T49.in_sample.missing_both | tmle · P13 · binomial · outcome/treatment · binary · none · in_sample · iid · - · O37 · point/wald | projection-compositions (2000/4000) · mtreat_both_4k | W L P N A M I | key | — |
+| T49.strata | tmle · P13 · binomial · complete · binary · none · stacked · iid · strata · O37 · point/wald | projection-compositions (2000/4000) · strata_4k | W L P Z N A F I | key | — |
+| T49.repeats | tmle · P13 · binomial · complete · binary · none · stacked/repeated · iid · - · O37 · band/point/wald band=rademacher/identity/normal draws=1000 | projection-compositions (2000/4000), projection-evidence (4000) · rep3_obs_4k, band_rep3_4k | W L P N A F R I | key | — |
+| T50.in_sample | tmle · P14 · binomial · complete · binary · none · in_sample · iid · - · O37 · bootstrap/point/wald | projection-compositions (2000/4000) · insample_crr_2k | W L P N A I B | key | — |
+| T50.in_sample.missing_treatment | tmle · P14 · binomial · treatment · binary · none · in_sample · iid · - · O37 · point/wald | projection-compositions (2000/4000) · mtreat_crr_4k | W L P N A M I | key | — |
+| T50.strata | tmle · P14 · binomial · complete · binary · none · stacked · iid · strata · O37 · point/wald | projection-compositions (2000/4000) · strata_crr_4k | W L P Z N A F I | key | — |
+| T50.repeats | tmle · P14 · binomial · complete · binary · none · stacked/repeated · iid · - · O37 · point/wald | projection-compositions (2000/4000) · rep3_crr_4k | W L P N A F R I | key | — |
+| T49.intermediate | tmle · P13 · binomial · intermediate · binary · none · stacked · iid · - · O37 · point/wald | projection-evidence (4000 · exact 4000) · cde_4k, cde_dr_4k | W L P N A F M I | key | — |
+| T49.pooled | tmle · P13 · binomial · complete · binary · none · stacked · iid · - · O1 · point/wald | projection-evidence (4000) · pooled_4k | W L P N A F I | key | — |
+| T50.intermediate | tmle · P14 · binomial · intermediate · binary · none · stacked · iid · - · O37 · point/wald | projection-evidence (4000) · cde_crr_4k | W L P N A F M I | key | — |
+| T50.pooled | tmle · P14 · binomial · complete · binary · none · stacked · iid · - · O1 · point/wald | projection-evidence (4000) · pooled_crr_4k | W L P N A F I | key | — |
+| T49.drtmle.known | drtmle · P13 · binomial · complete · binary · none · in_sample · iid · known_mechanism · O23 · point/wald | projection-methods (4000/16000/64000 · exact 4000) · dr_known_4k | W L N A I | key | — |
+| T49.drtmle | drtmle · P13 · binomial · complete · binary · none · in_sample · iid · - · O23 · point | projection-methods (4000/16000/64000) · dr_both_4k | W L P N I | key | — |
+| T49.ctmle_oat | collaborative_tmle/oat/per_arm · P13 · binomial · complete · binary · none · in_sample · iid · - · O1 · point | projection-methods (4000/16000/64000) · ctmle_points_4k | W L S N I | key | — |
+| T52.scaled_var.newton.binary | tmle · P1 · binomial · complete · binary · none · in_sample · iid · - · O39 · point/wald | option-stopping-point (2000 · exact 2000) · interval_calibration/binary_sv_newton__widened | W L P N A | key | — |
+| T52.scaled_var.newton.continuous | tmle · P1 · gaussian/unbounded · complete · binary · none · in_sample · iid · - · O39 · point/wald | option-stopping-point (2000 · exact 2000) · interval_calibration/continuous_sv_newton__widened | W L P N A Y | key | — |
+| T52.scaled_var.one_step.binary | tmle · P1 · binomial · complete · binary · none · in_sample · iid · - · O40 · point/wald | option-stopping-point (2000 · exact 2000) · interval_calibration/binary_sv_one_step__widened | W L P N A | key | — |
+| T52.scaled_var.one_step.continuous | tmle · P1 · gaussian/unbounded · complete · binary · none · in_sample · iid · - · O40 · point/wald | option-stopping-point (2000 · exact 2000) · interval_calibration/continuous_sv_one_step__widened | W L P N A Y | key | — |
+| T52.sample_size.newton.binary | tmle · P1 · binomial · complete · binary · none · in_sample · iid · - · O41 · point/wald | option-stopping-point (2000 · exact 2000) · interval_calibration/binary_ss_newton__widened | W L P N A | key | — |
+| T52.sample_size.newton.continuous | tmle · P1 · gaussian/unbounded · complete · binary · none · in_sample · iid · - · O41 · point/wald | option-stopping-point (2000 · exact 2000) · interval_calibration/continuous_ss_newton__widened | W L P N A Y | key | — |
+| T52.sample_size.one_step.binary | tmle · P1 · binomial · complete · binary · none · in_sample · iid · - · O42 · point/wald | option-stopping-point (2000 · exact 2000) · interval_calibration/binary_ss_one_step__widened | W L P N A | key | — |
+| T52.sample_size.one_step.continuous | tmle · P1 · gaussian/unbounded · complete · binary · none · in_sample · iid · - · O42 · point/wald | option-stopping-point (2000 · exact 2000) · interval_calibration/continuous_ss_one_step__widened | W L P N A Y | key | — |
+| T53.in_sample.binary | tmle · P1/P2 · binomial · complete · binary · none · in_sample · iid · - · O37 · derived/point/wald | option-outcome-by-arm (2000 · exact 2000) · 3 cells starting interval_calibration/in_sample_binary__correctly_specified, inter… | W L P N A | key | — |
+| T53.in_sample.continuous | tmle · P1/P2 · gaussian/unbounded · complete · binary · none · in_sample · iid · - · O37 · derived/point/wald | option-outcome-by-arm (2000 · exact 2000) · 3 cells starting interval_calibration/in_sample_binary__correctly_specified, inter… | W L P N A Y | key | — |
+| T53.stacked.binary | tmle · P1/P2 · binomial · complete · binary · none · stacked · iid · - · O37 · derived/point/wald | option-outcome-by-arm (2000 · exact 2000) · 2 cells starting interval_calibration/stacked_binary__correctly_specified, interva… | W L P N A F | key | — |
+| T53.stacked.bounded | tmle · P1/P2 · gaussian/bounded · complete · binary · none · stacked · iid · - · O37 · derived/point/wald | option-outcome-by-arm (2000 · exact 2000) · 2 cells starting interval_calibration/stacked_binary__correctly_specified, interva… | W L P N A F Y | key | — |
+| C12.greedy | collaborative_tmle/greedy/None · P1 · binomial · complete · binary · none · in_sample · iid · - · O43 · point | option-patience (2000 · exact 2000) · patience_bias/lc1_greedy, greedy_late_confounder/lc3_greedy | W L S N | key | — |
+| T54.in_sample | tmle · P1/P2 · binomial · complete · binary · none · in_sample · iid · - · O44 · derived/point/wald | option-treatment-adjustment (1000/2000/4000/16000 · exact 2000) · interval_calibration/in_sample__correctly_specified, double_robustness/treatment_correct | W L P N A | key | — |
+| T54.stacked | tmle · P1/P2 · binomial · complete · binary · none · stacked · iid · - · O44 · derived/point/wald | option-treatment-adjustment (1000/2000/4000/16000 · exact 2000) · interval_calibration/stacked__correctly_specified | W L P N A F | key | — |
+| T56 | tmle · P1 · binomial · complete · binary · fixed · stacked · iid · tilted_mechanism · O1 · point/wald | known-mechanism-sample-weights (1000/4000/16000 · exact 1000/4000/16000) · 5 cells starting interval_calibration/sw_n1000__correctly_specified, interval_cali… | W L P N A F D | key | — |
+| T55.in_sample | tmle · P3 · gaussian/unbounded · complete · binary · none · in_sample · iid · known_mechanism · O45 · point/wald | known-score-att (500/2000/8000 · exact 500/2000/8000) · 9 cells starting interval_calibration/att_known_score_in_sample__correctly_specifi… | W L N A Y | key | — |
+| T55.stacked | tmle · P3 · gaussian/bounded · complete · binary · none · stacked · iid · known_mechanism · O45 · point/wald | known-score-att (500/2000/8000 · exact 2000) · 2 cells starting interval_calibration/att_known_score_stacked__correctly_specified… | W L N A F Y | key | — |
+| T55.binary | tmle · P3 · binomial · complete · binary · none · in_sample · iid · known_mechanism · O45 · point/wald | known-score-att (500/2000/8000 · exact 2000) · known_score_accuracy/b2_att__q_wrong, known_score_accuracy/b2_atc__q_wrong | W L N A | key | — |
+| T55.arms3 | tmle · P3 · binomial · complete · arms3 · none · in_sample · iid · known_mechanism · O45 · point/wald | known-score-att (500/2000/8000 · exact 2000) · 4 cells starting known_score_accuracy/b3_att_1__q_wrong, known_score_accuracy/b3_a… | W L N A | key | — |
+| T59.linearized_in_sample_brr | tmle · P1 · gaussian/unbounded · complete · binary · fixed · in_sample · replicate · - · O46 · point/wald_t | replicate-weight-tmle (600/620/1240/2520 · exact 600/1240/2520) · 3 cells starting replicate_variance/A15__linearized_brr, replicate_variance/A31__l… | W L P N A C D Y | key | — |
+| T59.linearized_in_sample_fay | tmle · P1 · gaussian/unbounded · complete · binary · fixed · in_sample · replicate · - · O47 · point/wald_t | replicate-weight-tmle (600/620/1240/2520 · exact 600/1240/2520) · 3 cells starting replicate_variance/A15__linearized_fay, replicate_variance/A31__l… | W L P N A C D Y | key | — |
+| T59.linearized_in_sample_jkn | tmle · P1 · gaussian/unbounded · complete · binary · fixed · in_sample · replicate · - · O48 · point/wald_t | replicate-weight-tmle (600/620/1240/2520 · exact 600/1240/2520) · 3 cells starting replicate_variance/A15__linearized_jkn, replicate_variance/A31__l… | W L P N A C D Y | key | — |
+| T59.linearized_in_sample_bootstrap | tmle · P1 · gaussian/unbounded · complete · binary · fixed · in_sample · replicate · - · O49 · point/wald_t | replicate-weight-tmle (600/620/1240/2520 · exact 1240/2520) · replicate_variance/A31__linearized_bootstrap, replicate_variance/A63__linearized_bootstrap | W L P N A C D Y | key | — |
+| T59.linearized_stacked_brr | tmle · P1 · gaussian/bounded · complete · binary · fixed · stacked · replicate · - · O46 · point/wald_t | replicate-weight-tmle (600/620/1240/2520 · exact 600/1240/2520) · 3 cells starting replicate_variance/B15__linearized_brr, replicate_variance/B31__l… | W L P N A F C D Y | key | — |
+| T59.linearized_stacked_fay | tmle · P1 · gaussian/bounded · complete · binary · fixed · stacked · replicate · - · O47 · point/wald_t | replicate-weight-tmle (600/620/1240/2520 · exact 600/1240/2520) · 3 cells starting replicate_variance/B15__linearized_fay, replicate_variance/B31__l… | W L P N A F C D Y | key | — |
+| T59.linearized_stacked_jkn | tmle · P1 · gaussian/bounded · complete · binary · fixed · stacked · replicate · - · O48 · point/wald_t | replicate-weight-tmle (600/620/1240/2520 · exact 600/1240/2520) · 4 cells starting replicate_variance/B15__linearized_jkn, replicate_variance/B31__l… | W L P N A F C D Y | key | — |
+| T59.linearized_stacked_bootstrap | tmle · P1 · gaussian/bounded · complete · binary · fixed · stacked · replicate · - · O49 · point/wald_t | replicate-weight-tmle (600/620/1240/2520 · exact 600/620/1240/2520) · 4 cells starting replicate_variance/B31__linearized_bootstrap, replicate_variance/… | W L P N A F C D Y | key | — |
+| T59.linearized_stacked_jk1 | tmle · P1 · gaussian/bounded · complete · binary · fixed · stacked · replicate · - · O50 · point/wald_t | replicate-weight-tmle (600/620/1240/2520 · exact 620) · replicate_variance/U__linearized_jk1 | W L P N A F C D Y | key | — |
+| T59.refit_in_sample_brr | tmle · P1 · gaussian/unbounded · complete · binary · fixed · in_sample · replicate · - · O51 · point/wald_t | replicate-weight-tmle (600/620/1240/2520 · exact 600/1240/2520) · 4 cells starting replicate_variance/A15__refit_brr, replicate_variance/A31__refit_… | W L P N A C D Y | key | — |
+| T59.refit_in_sample_fay | tmle · P1 · gaussian/unbounded · complete · binary · fixed · in_sample · replicate · - · O52 · point/wald_t | replicate-weight-tmle (600/620/1240/2520 · exact 600/1240/2520) · 4 cells starting replicate_variance/A15__refit_fay, replicate_variance/A31__refit_… | W L P N A C D Y | key | — |
+| T59.refit_in_sample_jkn | tmle · P1 · gaussian/unbounded · complete · binary · fixed · in_sample · replicate · - · O53 · point/wald_t | replicate-weight-tmle (600/620/1240/2520 · exact 600/1240/2520) · 4 cells starting replicate_variance/A15__refit_jkn, replicate_variance/A31__refit_… | W L P N A C D Y | key | — |
+| T-two-phase-tmle.shift.declared | tmle · P7 · binomial · complete · continuous · two_phase · in_sample · iid · - · O54 · point/wald | two-phase-tmle (4000) · augmented_declared_shift | W L P N A D I | key | — |
+| T-two-phase-tmle.shift.fitted | tmle · P7 · binomial · complete · continuous · two_phase · in_sample · iid · - · O55 · point/wald | two-phase-tmle (4000) · augmented_parametric_shift, augmented_booster_shift | W L P N A D I | key | — |
+| T-two-phase-tmle.case-cohort.declared | tmle · P1 · binomial · complete · binary · two_phase · in_sample · iid · - · O56 · point/wald | two-phase-tmle (4000) · augmented_declared_case_cohort | W L P N A D | key | — |
+| T-two-phase-tmle.case-cohort.fitted | tmle · P1 · binomial · complete · binary · two_phase · in_sample · iid · - · O57 · point/wald | two-phase-tmle (4000) · augmented_parametric_case_cohort, augmented_booster_case_cohort | W L P N A D | key | — |
+| T-case-control.design-i | tmle · P1/P2 · binomial · complete · binary · case_control · in_sample · iid · - · O58 · derived/point/wald | case-control-known-prevalence (2000) · 8 cells starting case_control_design_i_j1_ey1, case_control_design_i_j1_ey0, case_… | W L P N A D | key | — |
+| T-case-control.design-ii | tmle · P1/P2 · binomial · complete · binary · case_control · in_sample · clustered · - · O59 · derived/point/wald | case-control-known-prevalence (2000) · 4 cells starting case_control_design_ii_j2_ey1, case_control_design_ii_j2_ey0, cas… | W L P N A C D | key | — |
+| RZ01 | riesz_tmle · P1/P2 · binomial · complete · binary · none · stacked · iid · - · O60 · derived/point/wald | riesz-point (500/1000/2000/4000), riesz-direct (1000/2000/4000), riesz-weak-overlap (2000) · 11 cells starting riesz-point:union_bias/D-both_ate_n2000, riesz-point:interval_cal… | W L N A F | key | — |
+| RZ02 | riesz_tmle · P1 · binomial · outcome · binary · none · stacked · iid · - · O60 · point/wald | riesz-direct (1000/2000/4000 · exact 1000/2000/4000) · 5 cells starting interval_calibration/dl_mar__D-sieve_ate_n4000__declared, root_n_… | W L N A F M | key | — |
+| RZ03 | riesz_tmle · P7 · gaussian/bounded · complete · continuous · none · stacked · iid · - · O61 · point/wald | riesz-direct (1000/2000/4000 · exact 1000/2000/4000) · 4 cells starting interval_calibration/dl_mtp__D-sieve_smooth_n4000__declared, ladd… | W L N A F Y I | key | — |
+| G01 | tmle · end_of_study/regimens/static · binomial · censoring · 2/2 · none · in_sample · iid · - · O62 · band/bootstrap/derived/point/wald band=mammen/logit/normal draws=10000 | canonical-ltmle (500/2000/4000/8000 · exact 2000), full-refit-bootstrap-and-derived-contrasts (1000/1500/2000 · exact 1000/1500/2000) · interval_calibration, simultaneous_coverage, boot_ey_end_of_study | W N A M H B | key | — |
+| G02 | tmle · end_of_study/regimens/static · binomial · censoring · 2/2 · none · cross_fitted · iid · - · O62 · derived/point/wald | canonical-ltmle-crossfit (1000/2000/4000/8000 · exact 2000), full-refit-bootstrap-and-derived-contrasts (1000/1500/2000 · exact 1000/1500/2000) · interval_calibration | W N A F M H | key | — |
+| G03 | tmle · end_of_study/regimens/static · binomial · censoring · 2/2 · fixed · in_sample · iid · - · O62 · point/wald | weighted-ltmle (500/2000/4000/8000 · exact 2000) · interval_calibration | W N A D M H | key | — |
+| G04 | tmle · end_of_study/regimens/static · binomial · censoring · 2/2 · fixed · cross_fitted · iid · - · O62 · point/wald | weighted-ltmle-crossfit (500/2000/4000/8000 · exact 2000) · interval_calibration | W N A F D M H | key | — |
+| G05.cross_fitted | tmle · end_of_study/regimens/static · binomial · censoring · 2/2 · none · cross_fitted · clustered · - · O63 · band/point/wald band=mammen/logit/normal draws=10000 | clustered-cross-fitted-ltmle (4000 · exact 4000) · clustered_inference, simultaneous_coverage | W N A F C M H | key | — |
+| G05.in_sample | tmle · end_of_study/regimens/static · binomial · censoring · 2/2 · none · in_sample · clustered · - · O64 · point | full-refit-bootstrap-and-derived-contrasts (1000/1500/2000) · boot_ey_clustered | W N C M H | key | — |
+| G06 | tmle · end_of_study/regimens/static · binomial · complete · 2 · none · in_sample · t · - · O65 · point/wald_t | clustered-few-cluster-tmle (100/200/300) · few_cluster_reference/ltmle_in_sample | W N A C H | key | — |
+| G07 | tmle · end_of_study/regimens/static · binomial · censoring · 2/2 · none · cross_fitted · t · - · O66 · point/wald_t | few-cluster-cross-fitted-ltmle (800/1200) · few_cluster_reference/ltmle_crossfit | W N A F C M H | key | — |
+| G08.in_sample | tmle · end_of_study/regimens/static/stochastic · binomial · complete · 3/3 · none · in_sample · iid · - · O62 · band/point/wald (shortfall band) band=mammen/logit/normal,mammen/logit/t draws=10000/10000 | canonical-categorical-ltmle (500/2000/4000/8000 · exact 2000), stochastic-categorical-ltmle (500/1000/2000/4000/8000/10000 · exact 2000), default-simultaneous-bands (1000/2000/2500/3000/4000), band-t-reference (1000/2000/8000) · interval_calibration | W N A H | key | — |
+| G08.cross_fitted | tmle · end_of_study/regimens/static/stochastic · binomial · complete · 3/3 · none · cross_fitted · iid · - · O62 · band/point/wald band=mammen/logit/t draws=10000 | canonical-categorical-ltmle-crossfit (500/1000/2000/4000/8000 · exact 2000), stochastic-categorical-ltmle (500/1000/2000/4000/8000/10000 · exact 2000), band-t-reference (1000/2000/8000) · interval_calibration | W N A F H | key | — |
+| G10.continuous | tmle · end_of_study/mtp/regimens · binomial · complete · continuous/continuous · none · in_sample · iid · - · O67 · band/point/wald/wald_policy band=mammen/logit/normal draws=10000 | longitudinal-mtp (500/1000/2000/4000/8000 · exact 2000), mtp-boundaries (2000/4000/5000 · exact 2000/4000), mtp-policy-variance (4000/5000/5600/6400/72800/73600/104400 · exact 4000/6400/104400) · 4 cells starting interval_calibration, mtp-policy-variance:policy_calibration/p4_l… | W N A H | key | — |
+| G10.continuous_cross_fitted | tmle · end_of_study/mtp/regimens · binomial · complete · continuous/continuous · none · cross_fitted · iid · - · O68 · point/wald | longitudinal-mtp (500/1000/2000/4000/8000 · exact 2000) · interval_calibration | W N A F H | key | — |
+| G10.categorical | tmle · end_of_study/mtp/regimens · binomial · complete · 6/6 · none · in_sample · iid · - · O62 · point/wald | longitudinal-mtp (500/1000/2000/4000/8000 · exact 2000) · interval_calibration | W N A H | key | — |
+| G10.rr_tilt | tmle · end_of_study/mtp/regimens · binomial · complete · 2/2 · none · in_sample · iid · - · O69 · point/wald | longitudinal-mtp (500/1000/2000/4000/8000 · exact 2000) · interval_calibration | W N A H | key | — |
+| G10.continuous_atoms | tmle · end_of_study/mtp/regimens · binomial · complete · continuous/continuous · none · in_sample · iid · - · O70 · point/wald | mtp-boundaries (2000/4000/5000 · exact 2000/4000) · interval_calibration | W N A H | key | — |
+| G11 | tmle · regimens/static/survival · binomial · censoring · 2/2 · none · in_sample · iid · - · O62 · band/point/wald band=mammen/logit/normal draws=10000 | canonical-ltmle-survival (1000/2000/4000/8000 · exact 2000) · interval_calibration, simultaneous_coverage | W N A M H | key | — |
+| G11.nodes4 | tmle · regimens/static/survival · binomial · censoring · 2/2/2/2 · none · in_sample · iid · - · O62 · bootstrap/derived/point/restricted_mean/restricted_mean_difference/wald | full-refit-bootstrap-and-derived-contrasts (1000/1500/2000) · boot_risk2_survival, boot_risk4_survival, rmst_survival, rmst_contrast_survival | W N A M H B | key | — |
+| G12 | tmle · regimens/static/survival · binomial · censoring · 2/2 · none · cross_fitted · iid · - · O62 · point/wald | canonical-ltmle-survival-crossfit (1000/2000/4000/8000 · exact 2000) · interval_calibration | W N A F M H | key | — |
+| G12.nodes4 | tmle · regimens/static/survival · binomial · censoring · 2/2/2/2 · none · cross_fitted · iid · - · O62 · derived/point/restricted_mean/restricted_mean_difference/wald | full-refit-bootstrap-and-derived-contrasts (1000/1500/2000) · rmst_crossfit, rmst_contrast_crossfit | W N A F M H | key | — |
+| G13.in_sample | tmle · competing/regimens/static · binomial · censoring · 2/2 · none · in_sample · iid · - · O62 · band/point/wald band=mammen/logit/normal draws=10000 | canonical-ltmle-competing (4000/8000/32000 · exact 32000) · interval_calibration | W N A M H | key | — |
+| G13.cross_fitted | tmle · competing/regimens/static · binomial · censoring · 2/2 · none · cross_fitted · iid · - · O62 · point/wald | canonical-ltmle-competing-crossfit (1000/4000/8000/32000 · exact 32000) · interval_calibration | W N A F M H | key | — |
+| G14.survival | tmle · regimens/static/survival · binomial · censoring · held/2/2/2/2/2 · none · in_sample · iid · - · O62 · band/point/restricted_mean_difference/wald band=mammen/logit/normal draws=10000 | point-treatment-survival (1000/2000/4000/8000) · survival_t5, rmst_5 | W N A M H | key | — |
+| G14.competing | tmle · competing/regimens/static · binomial · censoring · held/2/2/2/2 · none · in_sample · iid · - · O62 · point/wald | point-treatment-survival (1000/2000/4000/8000) · competing_t4 | W N A M H | key | — |
+| G14.three_arm | tmle · regimens/static/survival · binomial · censoring · held/3/3/3 · none · in_sample · iid · - · O62 · point/wald | point-treatment-survival (1000/2000/4000/8000) · three_arm_t3 | W N A M H | key | — |
+| G14.continuous_time | tmle · regimens/static/survival · binomial · censoring · held/2/2/2/2 · none · in_sample · iid · - · O62 · point/wald | point-treatment-survival (1000/2000/4000/8000) · continuous_t4 | W N A M H | key | — |
+| G14.end_of_study | tmle · end_of_study/regimens/static · binomial · censoring · held/2/2 · none · in_sample · iid · - · O62 · point/wald | point-treatment-survival (1000/2000/4000/8000) · end_of_study | W N A M H | key | — |
+| G15 | tmle · regimens/static/survival · binomial · censoring · held/2/2/2/2/2 · fixed · in_sample · iid · - · O62 · point/wald | point-treatment-survival (1000/2000/4000/8000) · weighted_t5 | W N A D M H | key | — |
+| G16 | tmle · regimens/static/survival · binomial · censoring · held/2/2/2/2/2 · none · in_sample · t · - · O71 · point/wald_t | point-treatment-survival (1000/2000/4000/8000) · clustered_t5 | W N A C M H | key | — |
+| G17.survival | tmle · regimens/static/survival · binomial · censoring · held/2/2/2/2/2 · none · cross_fitted · iid · - · O62 · band/point/wald band=mammen/logit/normal draws=10000 | point-treatment-survival-crossfit (2000) · survival_t5 | W N A F M H | key | — |
+| G17.three_arm | tmle · regimens/static/survival · binomial · censoring · held/3/3/3 · none · cross_fitted · iid · - · O62 · point/wald | point-treatment-survival-crossfit (2000) · three_arm_t3 | W N A F M H | key | — |
+| G18.stochastic | tmle · mtp/regimens/stochastic/survival · binomial · censoring · held/2/2/2/2/2 · none · in_sample · iid · - · O62 · point/wald | point-treatment-survival-policies (2000) · policy_t5 | W N A M H | key | — |
+| G18.policy | tmle · mtp/regimens/survival · binomial · censoring · held/6/6/6/6/6 · none · in_sample · iid · - · O62 · point/wald | point-treatment-survival-policies (2000) · mtp_t5 | W N A M H | key | — |
+| G30.survival | tmle · regimens/static/survival · binomial · censoring · held/2/2/2/2/2 · none · in_sample · iid · - · O72 · band/point/wald band=mammen/logit/normal draws=10000 | point-survival-hazard (1000/2000/8000), point-survival-curve (1000/2000/8000) · survival_t5 | W N A M H | key | — |
+| G30.competing | tmle · competing/regimens/static · binomial · censoring · held/2/2/2/2 · none · in_sample · iid · - · O72 · point/wald | point-survival-hazard (1000/2000/8000) · competing_t4 | W N A M H | key | — |
+| G31.survival | tmle · regimens/static/survival · binomial · censoring · held/2/2/2/2/2 · none · in_sample · iid · - · O73 · band/point/wald band=mammen/logit/normal draws=10000 | point-survival-curve (1000/2000/8000) · survival_t5 | W N A M H | key | — |
+| G31.competing | tmle · competing/regimens/static · binomial · censoring · held/2/2/2/2 · none · in_sample · iid · - · O73 · point/wald | point-survival-curve (1000/2000/8000) · competing_t4 | W N A M H | key | — |
+| G31.three_arm | tmle · regimens/static/stochastic/survival · binomial · censoring · held/3/3/3 · none · in_sample · iid · - · O73 · point/wald | point-survival-curve (1000/2000/8000) · rule_t3, policy_t3 | W N A M H | key | — |
+| G31.weighted | tmle · regimens/static/survival · binomial · censoring · held/2/2/2/2/2 · fixed · in_sample · iid · - · O73 · point/wald | point-survival-curve (1000/2000/8000) · weighted_t5 | W N A D M H | key | — |
+| G31.weighted_per_horizon | tmle · regimens/static/survival · binomial · censoring · held/2/2/2/2/2 · fixed · in_sample · iid · - · O72 · point/wald | point-survival-curve (1000/2000/8000) · weighted_t5_per_horizon | W N A D M H | key | — |
+| G31.clustered | tmle · regimens/static/survival · binomial · censoring · held/2/2/2/2/2 · none · in_sample · t · - · O74 · point/wald_t | point-survival-curve (1000/2000/8000) · clustered_t5 | W N A C M H | key | — |
+| G31.clustered_per_horizon | tmle · regimens/static/survival · binomial · censoring · held/2/2/2/2/2 · none · in_sample · t · - · O75 · point/wald_t | point-survival-curve (1000/2000/8000) · clustered_t5_per_horizon | W N A C M H | key | — |
+| G31.isotonic | tmle · regimens/static/survival · binomial · censoring · 2/2 · none · in_sample · iid · - · O76 · point/wald | point-survival-curve (1000/2000/8000), isotonic-binding (2000 · exact 2000) · 4 cells starting isotonic_t2, interval_calibration/projected_t1__correctly_specifi… | W N A M H | key | — |
+| G32.survival | tmle · regimens/static/survival · binomial · censoring · held/2/2/2/2/2 · none · cross_fitted · iid · - · O73 · band/point/wald band=mammen/logit/normal draws=10000 | point-survival-curve-crossfit (2000) · survival_t5 | W N A F M H | key | — |
+| G32.survival_per_horizon | tmle · regimens/static/survival · binomial · censoring · held/2/2/2/2/2 · none · cross_fitted · iid · - · O72 · point/wald | point-survival-curve-crossfit (2000) · survival_t5_per_horizon | W N A F M H | key | — |
+| G32.competing | tmle · competing/regimens/static · binomial · censoring · held/2/2/2/2 · none · cross_fitted · iid · - · O73 · point/wald | point-survival-curve-crossfit (2000) · competing_t4 | W N A F M H | key | — |
+| G19 | tmle · end_of_study/msm/static · binomial · censoring · 2/2 · none · in_sample · iid · - · O62 · point/wald | longitudinal-msm (500/2000/2500/4000/8000 · exact 2000) · interval_calibration | W N A M H | key | — |
+| G20 | tmle · end_of_study/msm/static · binomial · censoring · 2/2 · none · cross_fitted · iid · - · O62 · band/point/wald band=mammen/logit/normal draws=10000 | cross-fitted-longitudinal-msm (1000/2000/2500/4000/8000 · exact 2000) · interval_calibration | W N A F M H | key | — |
+| G21 | tmle · end_of_study/regimens/static · binomial · censoring · 2/2 · none · in_sample · iid · known_censoring@1/known_censoring@2/known_treatment@1/known_treatment@2 · O62 · point/wald | known-node-mechanisms (2000 · exact 2000) · smart_q_correct | W N A M H | key | — |
+| G27 | tmle · regimens/repeated/static · binomial · censoring · 2/2/2 · none · in_sample · iid · - · O62 · band/point/wald band=mammen/logit/normal draws=10000 | longitudinal-repeated-outcome (2000/3000/8000 · exact 8000) · interval_calibration, all_reported | W N A M H | key | — |
+| G37.in_sample | ipsi · regimens/repeated/tilt · binomial · censoring · 2/2/2 · none · in_sample · iid · - · O77 · band/point/wald band=mammen/logit/normal draws=10000 | longitudinal-repeated-ipsi (2000/8000 · exact 8000) · interval_calibration, all_reported | W N A M H | key | — |
+| G37.cross_fitted | ipsi · regimens/repeated/tilt · binomial · censoring · 2/2/2 · none · cross_fitted · iid · - · O77 · point/wald | longitudinal-repeated-ipsi (2000/8000 · exact 8000) · interval_calibration | W N A F M H | key | — |
+| G37.bounded | ipsi · regimens/repeated/tilt · gaussian/bounded · censoring · 2/2/2 · none · in_sample · iid · - · O77 · point/wald | longitudinal-repeated-ipsi (2000/8000 · exact 8000) · interval_calibration | W N A M Y H | key | — |
+| G23.in_sample | sdr · end_of_study/regimens/static · binomial · censoring · 2/2 · none · in_sample · iid · - · O62 · point/wald | longitudinal-sdr (1000/2000/2400/4000/4800/8000 · exact 2000) · static | W N A M H | key | — |
+| G23.cross_fitted | sdr · end_of_study/regimens/static · binomial · censoring · 2/2 · none · cross_fitted · iid · - · O62 · band/point/wald band=mammen/logit/normal,mammen/logit/t draws=10000/10000 | longitudinal-sdr (1000/2000/2400/4000/4800/8000 · exact 2000), band-t-reference (1000/2000/8000) · static | W N A F M H | key | — |
+| G24.survival.in_sample | sdr · regimens/static/survival · binomial · censoring · 2/2 · none · in_sample · iid · - · O62 · point/wald | longitudinal-sdr (1000/2000/2400/4000/4800/8000) · survival | W N A M H | key | — |
+| G24.survival.cross_fitted | sdr · regimens/static/survival · binomial · censoring · 2/2 · none · cross_fitted · iid · - · O62 · point/wald | longitudinal-sdr (1000/2000/2400/4000/4800/8000) · survival | W N A F M H | key | — |
+| G24.competing | sdr · competing/regimens/static · binomial · censoring · 2/2 · none · cross_fitted · iid · - · O62 · point/wald | longitudinal-sdr (1000/2000/2400/4000/4800/8000) · competing | W N A F M H | key | — |
+| G24.mtp.in_sample | sdr · end_of_study/mtp/regimens · binomial · complete · continuous/continuous · none · in_sample · iid · - · O67 · point/wald/wald_policy | longitudinal-sdr (1000/2000/2400/4000/4800/8000), mtp-boundaries (2000/4000/5000), mtp-policy-variance (4000/5000/5600/6400/72800/73600/104400) · 4 cells starting mtp, mtp-policy-variance:policy_calibration/p4_sdr__option, mtp-p… | W N A H | key | — |
+| G24.mtp.in_sample_atoms | sdr · end_of_study/mtp/regimens · binomial · complete · continuous/continuous · none · in_sample · iid · - · O70 · point/wald | mtp-boundaries (2000/4000/5000 · exact 5000) · atom_sdr, interval_calibration/p5_sdr | W N A H | key | — |
+| G24.mtp.cross_fitted | sdr · end_of_study/mtp/regimens · binomial · complete · continuous/continuous · none · cross_fitted · iid · - · O68 · point/wald | longitudinal-sdr (1000/2000/2400/4000/4800/8000) · mtp | W N A F H | key | — |
+| G24.policy.in_sample | sdr · end_of_study/regimens/static/stochastic · binomial · complete · 3/3 · none · in_sample · iid · - · O62 · point/wald | longitudinal-sdr (1000/2000/2400/4000/4800/8000) · policy | W N A H | key | — |
+| G24.policy.cross_fitted | sdr · end_of_study/regimens/static/stochastic · binomial · complete · 3/3 · none · cross_fitted · iid · - · O62 · point/wald | longitudinal-sdr (1000/2000/2400/4000/4800/8000) · policy | W N A F H | key | — |
+| G24.msm | sdr · end_of_study/msm/static · binomial · censoring · 2/2 · none · cross_fitted · iid · - · O62 · point/wald | longitudinal-sdr (1000/2000/2400/4000/4800/8000) · msm | W N A F M H | key | — |
+| G25 | sdr · end_of_study/regimens/static · binomial · censoring · 2/2 · fixed · cross_fitted · iid · - · O62 · point/wald | longitudinal-sdr (1000/2000/2400/4000/4800/8000) · selection_weighted | W N A F D M H | key | — |
+| G26.clusters_200 | sdr · end_of_study/regimens/static · binomial · censoring · 2/2 · none · cross_fitted · clustered · - · O78 · point/wald | longitudinal-sdr (1000/2000/2400/4000/4800/8000) · clusters_200 | W N A F C M H | key | — |
+| G26.clusters_20 | sdr · end_of_study/regimens/static · binomial · censoring · 2/2 · none · cross_fitted · t · - · O79 · point/wald_t | longitudinal-sdr (1000/2000/2400/4000/4800/8000) · clusters_20 | W N A F C M H | key | — |
+| G33.cross_fitted | ipsi · end_of_study/regimens/tilt · gaussian/bounded · complete · 2/2/2 · none · cross_fitted · iid · - · O77 · band/point/wald band=mammen/logit/normal draws=10000 | longitudinal-incremental (4000/5000/24000/48000/64000/96000) · contrast_x2, mean_x2, per_node, tilt_then_static, nine_tilts | W N A F Y H | key | — |
+| G33.in_sample | ipsi · end_of_study/regimens/tilt · gaussian/bounded · complete · 2/2/2 · none · in_sample · iid · - · O77 · point/wald | longitudinal-incremental (4000/5000/24000/48000/64000/96000) · contrast_x2_in_sample | W N A Y H | key | — |
+| G33.known | ipsi · end_of_study/regimens/tilt · gaussian/bounded · complete · 2/2/2 · none · cross_fitted · iid · known_treatment@1/known_treatment@2/known_treatment@3 · O77 · point/wald | longitudinal-incremental (4000/5000/24000/48000/64000/96000) · known_x2 | W N A F Y H | key | — |
+| G33.two_nodes | ipsi · end_of_study/regimens/tilt · gaussian/bounded · complete · 2/2 · none · cross_fitted · iid · - · O77 · point/wald | longitudinal-incremental (4000/5000/24000/48000/64000/96000) · no_positivity | W N A F Y H | key | — |
+| G34.in_sample | ipsi · end_of_study/regimens/tilt · gaussian/bounded · censoring · 2/2/2 · none · in_sample · iid · - · O77 · point/wald | longitudinal-incremental-dropout (8000/48000/80000/96000 · exact 80000) · dropout_folds_1, dropout_contrast_x2_in_sample | W N A M Y H | key | — |
+| G34.cross_fitted | ipsi · end_of_study/regimens/tilt · gaussian/bounded · censoring · 2/2/2 · none · cross_fitted · iid · - · O77 · point/wald | longitudinal-incremental-dropout (8000/48000/80000/96000 · exact 80000) · dropout_folds_5, dropout_contrast_x2 | W N A F M Y H | key | — |
+| G34.survival.in_sample | ipsi · regimens/survival/tilt · binomial · censoring · 2/2/2 · none · in_sample · iid · - · O77 · point/wald | longitudinal-incremental-dropout (8000/48000/80000/96000 · exact 80000) · survival_folds_1, survival_contrast_x2_h3_in_sample | W N A M H | key | — |
+| G34.survival.cross_fitted | ipsi · regimens/survival/tilt · binomial · censoring · 2/2/2 · none · cross_fitted · iid · - · O77 · band/point/wald band=mammen/logit/normal draws=10000 | longitudinal-incremental-dropout (8000/48000/80000/96000 · exact 80000) · survival_folds_5, survival_contrast_x2_h3, survival_grid | W N A F M H | key | — |
+| G34.competing | ipsi · competing/regimens/tilt · binomial · censoring · 2/2/2 · none · cross_fitted · iid · - · O77 · point/wald | longitudinal-incremental-dropout (8000/48000/80000/96000) · competing_contrast_x2_h3 | W N A F M H | key | — |
+| G34.msm | ipsi · end_of_study/msm/tilt · gaussian/bounded · censoring · 2/2/2 · none · cross_fitted · iid · - · O77 · point/wald | longitudinal-incremental-dropout (8000/48000/80000/96000) · msm_log_delta | W N A F M Y H | key | — |
+| G34.weighted | ipsi · end_of_study/regimens/tilt · gaussian/bounded · censoring · 2/2/2 · fixed · cross_fitted · iid · - · O77 · point/wald | longitudinal-incremental-dropout (8000/48000/80000/96000) · weighted_contrast_x0_5 | W N A F D M Y H | key | — |
+| G34.clustered | ipsi · end_of_study/regimens/tilt · gaussian/bounded · censoring · 2/2/2 · none · cross_fitted · clustered · - · O80 · point/wald | longitudinal-incremental-dropout (8000/48000/80000/96000 · exact 8000) · mean_x2__cluster_robust | W N A F C M Y H | key | — |
+| G38.in_sample | sdr · regimens/repeated/static · binomial · censoring · 2/2/2 · none · in_sample · iid · - · O62 · band/point/wald band=mammen/logit/normal draws=10000 | longitudinal-repeated-sdr (2000/8000/12000/32000 · exact 8000/32000) · interval_calibration, simultaneous_coverage | W N A M H | key | — |
+| G38.cross_fitted | sdr · regimens/repeated/static · binomial · censoring · 2/2/2 · none · cross_fitted · iid · - · O62 · point/wald | longitudinal-repeated-sdr (2000/8000/12000/32000 · exact 8000/32000) · interval_calibration | W N A F M H | key | — |
+| G38.continuous | sdr · regimens/repeated/static · gaussian/bounded · censoring · 2/2/2 · none · in_sample · iid · - · O62 · point/wald | longitudinal-repeated-sdr (2000/8000/12000/32000 · exact 8000/32000) · interval_calibration | W N A M Y H | key | — |
+| G28.d2.gcomp | gcomp · end_of_study/regimens/static/stochastic · binomial · censoring · 2/3 · none · in_sample · iid · - · O62 · point/wald | sequential-baselines (1000/2000/4000/8000 · exact 8000) · d2_ice | W N A M H | key | — |
+| G28.d2.ipw.hajek | ipw · end_of_study/regimens/static/stochastic · binomial · censoring · 2/3 · none · in_sample · iid · - · O81 · point/wald | sequential-baselines (1000/2000/4000/8000 · exact 8000) · d2_hajek | W N A M H | key | — |
+| G28.d2.ipw.horvitz_thompson | ipw · end_of_study/regimens/static/stochastic · binomial · censoring · 2/3 · none · in_sample · iid · - · O82 · point/wald | sequential-baselines (1000/2000/4000/8000 · exact 8000) · d2_ht | W N A M H | key | — |
+| G28.g.gcomp | gcomp · end_of_study/regimens/static · gaussian/bounded · censoring · 2/2/2 · none · in_sample · iid · - · O62 · point/wald | sequential-baselines (1000/2000/4000/8000 · exact 8000) · g_ice | W N A M Y H | key | — |
+| G28.g.ipw.hajek | ipw · end_of_study/regimens/static · gaussian/bounded · censoring · 2/2/2 · none · in_sample · iid · - · O81 · point/wald | sequential-baselines (1000/2000/4000/8000 · exact 8000) · g_hajek | W N A M Y H | key | — |
+| G28.g.ipw.horvitz_thompson | ipw · end_of_study/regimens/static · gaussian/bounded · censoring · 2/2/2 · none · in_sample · iid · - · O82 · point/wald | sequential-baselines (1000/2000/4000/8000 · exact 8000) · g_ht | W N A M Y H | key | — |
+| G29.g1 | parametric_gformula · end_of_study/regimens/rule/static/tilt · binomial · censoring · 2/2/2 · none · in_sample · iid · - · O77 · point/wald score classes pinned | parametric-gformula (2000/4000/8000/32000 · exact 2000/4000/8000) · 10 cells starting interval_calibration/nice_g1_contrast__correctly_specified, inter… | W N A M H | key | — |
+| G29.g2_g5 | parametric_gformula · end_of_study/regimens/rule/static/stochastic/tilt · gaussian/unbounded · complete · 2/2/2 · none · in_sample · iid · - · O77 · point/wald score classes pinned | parametric-gformula (2000/4000/8000/32000 · exact 2000/4000/8000/32000) · 18 cells starting interval_calibration/nice_g2_contrast__correctly_specified, inter… | W N A Y H | key | — |
+| G29.g3 | parametric_gformula · competing/regimens/static · binomial · censoring · 2/2/2/2 · none · in_sample · iid · - · O62 · point/wald score classes pinned | parametric-gformula (2000/4000/8000/32000 · exact 2000/4000/8000) · 9 cells starting interval_calibration/nice_g3_contrast_h4__correctly_specified, in… | W N A M H | key | — |
+| G29.g4 | parametric_gformula · end_of_study/mtp/regimens/rule/static · gaussian/unbounded · complete · continuous/continuous/continuous · none · in_sample · iid · - · O62 · point/wald score classes pinned | parametric-gformula (2000/4000/8000/32000 · exact 2000/4000/8000) · 9 cells starting interval_calibration/nice_g4_contrast__correctly_specified, inter… | W N A Y H | key | — |
+| G42.two_nodes | snmm · blips/end_of_study/regimens/static · gaussian/unbounded · complete · 2/2 · none · cross_fitted · iid · - · O83 · point/wald | structural-nested-mean (500/1000/2000/4000/8000/16000 · exact 500/2000/8000), structural-nested-mean-repeated (500/2000/8000 · exact 500/2000/8000) · 60 cells starting interval_calibration/s2_ate_r11__correctly_specified, interval_ca… | W N A F Y H | key | — |
+| G42.three_nodes | snmm · blips/end_of_study/regimens/static · gaussian/unbounded · complete · 2/2/2 · none · cross_fitted · iid · - · O83 · point/wald | structural-nested-mean (500/1000/2000/4000/8000/16000 · exact 2000) · 6 cells starting interval_calibration/s3_ate_r101__correctly_specified, interval_c… | W N A F Y H | key | — |
+| G42.categorical | snmm · blips/end_of_study/regimens/static · gaussian/unbounded · complete · 3/3 · none · cross_fitted · iid · - · O83 · point/wald | structural-nested-mean (500/1000/2000/4000/8000/16000 · exact 1000/2000/4000/16000) · 13 cells starting interval_calibration/k_ate_r12__correctly_specified, interval_cal… | W N A F Y H | key | — |
+| G42.dose | snmm · blips/end_of_study/regimens/static · gaussian/unbounded · complete · continuous/continuous · none · cross_fitted · iid · - · O83 · point/wald | structural-nested-mean (500/1000/2000/4000/8000/16000 · exact 500/2000/8000) · 11 cells starting interval_calibration/c_ate_dose_high__correctly_specified, interv… | W N A F Y H | key | — |
+| G42.covariate_feature | snmm · blips/end_of_study · gaussian/unbounded · complete · 2/2 · none · cross_fitted · iid · - · O84 · point/wald | structural-nested-mean (500/1000/2000/4000/8000/16000 · exact 2000), structural-nested-mean-repeated (500/2000/8000 · exact 2000) · 8 cells starting interval_calibration/l_blip_a1_l1__correctly_specified, interval_… | W N A F Y H | key | — |
+| G42.weighted | snmm · blips/end_of_study/regimens/static · gaussian/unbounded · complete · 2/2 · fixed · cross_fitted · iid · - · O83 · point/wald | structural-nested-mean (500/1000/2000/4000/8000/16000 · exact 2000) · 4 cells starting interval_calibration/s2w_ate_r11__correctly_specified, interval_c… | W N A F D Y H | key | — |
+| G42.clustered | snmm · blips/end_of_study/regimens/static · gaussian/unbounded · complete · 2/2 · none · cross_fitted · clustered · - · O85 · point/wald | structural-nested-mean (500/1000/2000/4000/8000/16000 · exact 2000) · 4 cells starting interval_calibration/s2c_ate_r11__correctly_specified, interval_c… | W N A F C Y H | key | — |
+| G42.repeated | snmm · blips/end_of_study/regimens/static · gaussian/unbounded · complete · 2/2 · none · cross_fitted/repeated · iid · - · O86 · point/wald | structural-nested-mean-repeated (500/2000/8000 · exact 500/2000/8000) · 125 cells starting interval_calibration/s2_ate_r11__correctly_specified, split_varia… | W A Y H | key | — |
+| G42.repeated_covariate_feature | snmm · blips/end_of_study · gaussian/unbounded · complete · 2/2 · none · cross_fitted/repeated · iid · - · O87 · point/wald | structural-nested-mean-repeated (500/2000/8000 · exact 500/2000/8000) · 28 cells starting interval_calibration/l_blip_a1_l1__correctly_specified, split_var… | W A Y H | key | — |
+| G35.density | tmle · end_of_study/mtp/regimens · binomial · complete · mixed/mixed · none · in_sample · iid · - · O67 · point/wald | vector-mtp (2000 · exact 2000) · longitudinal_vector_mixed, longitudinal_vector_density__correctly_specified | W N A H | key | — |
+| G35.classifier | tmle · end_of_study/mtp/regimens · binomial · complete · mixed/mixed · none · in_sample · iid · - · O88 · point/wald | vector-mtp (2000 · exact 2000) · longitudinal_vector_classifier__correctly_specified | W N A H | key | — |
+| G36.density | tmle · end_of_study/mtp/regimens · binomial · complete · mixed · none · in_sample · iid · - · O67 · point/wald | vector-mtp (2000 · exact 2000) · longitudinal_vector_ordered_density__correctly_specified | W N A H | key | — |
+| G36.classifier | tmle · end_of_study/mtp/regimens · binomial · complete · mixed · none · in_sample · iid · - · O88 · point/wald | vector-mtp (2000 · exact 2000) · longitudinal_vector_ordered_classifier, longitudinal_vector_ordered_classifier__correctly_specified | W N A H | key | — |
+| G39.ltmle.tau2 | tmle · end_of_study/mtp/regimens · binomial · complete · continuous/continuous · none · in_sample · iid · - · O88 · point/wald/wald_policy | mtp-pricing (2000/4000/5000 · exact 2000/5000), mtp-policy-variance (4000/5000/5600/6400/72800/73600/104400) · 5 cells starting pricing_ltmle_tau2, interval_calibration/up_oracle_tau2__correctl… | W N A H | key | — |
+| G39.sdr.tau2 | sdr · end_of_study/mtp/regimens · binomial · complete · continuous/continuous · none · in_sample · iid · - · O88 · point/wald/wald_policy | mtp-pricing (2000/4000/5000 · exact 5000), mtp-policy-variance (4000/5000/5600/6400/72800/73600/104400) · 3 cells starting pricing_sdr_tau2, mtp-policy-variance:policy_variance/pricing_sdr… | W N A H | key | — |
+| G39.ltmle.tau3 | tmle · end_of_study/mtp/regimens · binomial · complete · continuous/continuous/continuous · none · in_sample · iid · - · O88 · point/wald | mtp-pricing (2000/4000/5000 · exact 2000/5000) · 5 cells starting pricing_ltmle_tau3, interval_calibration/up_oracle_tau3__correctl… | W N A H | key | — |
+| G39.sdr.tau3 | sdr · end_of_study/mtp/regimens · binomial · complete · continuous/continuous/continuous · none · in_sample · iid · - · O88 · point/wald | mtp-pricing (2000/4000/5000 · exact 5000) · pricing_sdr_tau3 | W N A H | key | — |
+| G39.ltmle.tau3_cross_fitted | tmle · end_of_study/mtp/regimens · binomial · complete · continuous/continuous/continuous · none · cross_fitted · iid · - · O88 · point/wald | mtp-pricing (2000/4000/5000 · exact 2000) · interval_calibration/crossfit_ltmle_learned_classifier_tau3__correctly_specified | W N A F H | key | — |
+| G39.sdr.tau3_cross_fitted | sdr · end_of_study/mtp/regimens · binomial · complete · continuous/continuous/continuous · none · cross_fitted · iid · - · O88 · point/wald | mtp-pricing (2000/4000/5000 · exact 2000) · interval_calibration/crossfit_sdr_learned_classifier_tau3__correctly_specified | W N A F H | key | — |
+| G39.ltmle.tau3_revenue | tmle · end_of_study/mtp/regimens · gaussian/bounded · complete · continuous/continuous/continuous · none · in_sample · iid · - · O88 · point/wald | mtp-pricing (2000/4000/5000 · exact 2000) · interval_calibration/revenue_learned_classifier_tau3__correctly_specified | W N A Y H | key | — |
+| G39.ltmle.tau5 | tmle · end_of_study/mtp/regimens · binomial · complete · continuous/continuous/continuous/continuous/continuous · none · in_sample · iid · - · O88 · point/wald/wald_policy (shortfall wald) | mtp-pricing (2000/4000/5000 · exact 2000/4000/5000), mtp-policy-variance (4000/5000/5600/6400/72800/73600/104400) · 6 cells starting pricing_ltmle_tau5, interval_calibration/up_oracle_tau5__correctl… | W N A H | key | — |
+| G39.sdr.tau5 | sdr · end_of_study/mtp/regimens · binomial · complete · continuous/continuous/continuous/continuous/continuous · none · in_sample · iid · - · O88 · point/wald/wald_policy (shortfall wald) | mtp-pricing (2000/4000/5000 · exact 5000), mtp-policy-variance (4000/5000/5600/6400/72800/73600/104400) · 3 cells starting pricing_sdr_tau5, mtp-policy-variance:policy_variance/pricing_sdr… | W N A H | key | — |
+| G39.ltmle.tau3_cross_fitted_censored | tmle · end_of_study/mtp/regimens · binomial · censoring · continuous/continuous/continuous · none · cross_fitted · iid · - · O88 · point/wald | mtp-pricing-censored (2400 · exact 2400) · 2 cells starting interval_calibration/censored_crossfit_ltmle_tau3__correctly_spec… | W N A F M H | key | — |
+| G39.sdr.tau3_cross_fitted_censored | sdr · end_of_study/mtp/regimens · binomial · censoring · continuous/continuous/continuous · none · cross_fitted · iid · - · O88 · point/wald | mtp-pricing-censored (2400 · exact 2400) · 2 cells starting interval_calibration/censored_crossfit_sdr_tau3__correctly_specif… | W N A F M H | key | — |
+| G40.tau2 | tmle · end_of_study/mtp/regimens · binomial · complete · continuous/continuous · none · in_sample · iid · - · O89 · point/wald | mtp-pricing (2000/4000/5000 · exact 2000) · interval_calibration/up_learned_density_tau2__correctly_specified | W N A H | key | — |
+| G40.tau3 | tmle · end_of_study/mtp/regimens · binomial · complete · continuous/continuous/continuous · none · in_sample · iid · - · O89 · point/wald | mtp-pricing (2000/4000/5000 · exact 2000) · interval_calibration/up_learned_density_tau3__correctly_specified | W N A H | key | — |
+| G40.tau5 | tmle · end_of_study/mtp/regimens · binomial · complete · continuous/continuous/continuous/continuous/continuous · none · in_sample · iid · - · O89 · point/wald | mtp-pricing (2000/4000/5000 · exact 2000) · interval_calibration/up_learned_density_tau5__correctly_specified | W N A H | key | — |
+| G41.ltmle | tmle · end_of_study/mtp/regimens · gaussian/bounded · complete · continuous/continuous · none · in_sample · iid · - · O90 · point/wald | mtp-tuning (2000 · exact 2000) · 3 cells starting population_quantile_ltmle, interval_calibration/population_dose_q… | W N A Y H | key | — |
+| G41.sdr | sdr · end_of_study/mtp/regimens · gaussian/bounded · complete · continuous/continuous · none · in_sample · iid · - · O90 · point/wald | mtp-tuning (2000 · exact 2000) · population_quantile_sdr | W N A Y H | key | — |
+| G41.ltmle_cross_fitted | tmle · end_of_study/mtp/regimens · gaussian/bounded · complete · continuous/continuous · none · cross_fitted · iid · - · O91 · point/wald | mtp-tuning (2000 · exact 2000) · 3 cells starting interval_calibration/population_dose_quantile_crossfit_tau2__corr… | W N A F Y H | key | — |
+| G41.ltmle_cross_fitted_classifier | tmle · end_of_study/mtp/regimens · gaussian/bounded · complete · continuous/continuous · none · cross_fitted · iid · - · O92 · point/wald | mtp-tuning (2000 · exact 2000) · interval_calibration/population_dose_quantile_crossfit_classifier_tau2__correctly_specified | W N A F Y H | key | — |
+| G41.ltmle_atoms | tmle · end_of_study/mtp/regimens · gaussian/bounded · complete · continuous/continuous · none · in_sample · iid · - · O93 · point/wald | mtp-tuning-extensions (2000 · exact 2000) · 3 cells starting interval_calibration/population_quantile_atoms__correctly_specifi… | W N A Y H | key | — |
+| G41.ltmle_cross_fitted_atoms | tmle · end_of_study/mtp/regimens · gaussian/bounded · complete · continuous/continuous · none · cross_fitted · iid · - · O94 · point/wald | mtp-tuning-extensions (2000 · exact 2000) · interval_calibration/fold_average_quantile_atoms__correctly_specified | W N A F Y H | key | — |
+| G41.ltmle_cross_fitted_fitted | tmle · end_of_study/mtp/regimens · gaussian/bounded · complete · continuous/continuous · none · cross_fitted · iid · - · O95 · point/wald | mtp-tuning-extensions (2000 · exact 2000) · interval_calibration/fold_average_fitted__correctly_specified | W N A F Y H | key | — |
+| G41.ltmle_cross_fitted_stopping | tmle · end_of_study/mtp/regimens · gaussian/bounded · complete · continuous/continuous · none · cross_fitted · iid · - · O96 · point/wald | mtp-tuning-extensions (2000 · exact 2000) · interval_calibration/fold_average_stopping__correctly_specified | W N A F Y H | key | — |
+| G41.ltmle_repeated_classifier | tmle · end_of_study/mtp/regimens · gaussian/bounded · complete · continuous/continuous · none · cross_fitted/repeated · iid · - · O92 · point/wald | mtp-tuning-extensions (2000 · exact 2000) · interval_calibration/population_quantile_repeats__correctly_specified | W N A F R Y H | key | — |
+| G44.law_d.tmle | tmle · end_of_study/regimens/static · binomial · censoring · 2/2 · none · cross_fitted/repeated · iid · - · O62 · band/point/wald band=mammen/logit/normal draws=10000 | longitudinal-repeated-crossfit (2000/8000/32000/80000 · exact 8000/80000) · interval_calibration, simultaneous_coverage | W N A F R M H | key | — |
+| G44.law_d.sdr | sdr · end_of_study/regimens/static · binomial · censoring · 2/2 · none · cross_fitted/repeated · iid · - · O62 · band/point/wald band=mammen/logit/normal draws=10000 | longitudinal-repeated-crossfit (2000/8000/32000/80000 · exact 8000/80000) · interval_calibration, simultaneous_coverage | W N A F R M H | key | — |
+| G44.law_s | tmle · regimens/static/survival · binomial · censoring · 2/2/2 · none · cross_fitted/repeated · iid · - · O62 · band/point/wald band=mammen/logit/normal draws=10000 | longitudinal-repeated-crossfit (2000/8000/32000/80000 · exact 8000/80000) · interval_calibration, simultaneous_coverage | W N A F R M H | key | — |
+| G44.law_c | tmle · end_of_study/regimens/static · gaussian/bounded · censoring · 2/2/2 · none · cross_fitted/repeated · clustered · - · O97 · band/point/wald band=mammen/logit/normal draws=10000 | longitudinal-repeated-crossfit (2000/8000/32000/80000 · exact 8000/80000) · interval_calibration, simultaneous_coverage | W N A F R C M Y H | key | — |
+| G44.law_m | tmle · end_of_study/msm/static · binomial · censoring · 2/2 · none · cross_fitted/repeated · iid · - · O62 · band/point/wald band=mammen/logit/normal draws=10000 | longitudinal-repeated-crossfit (2000/8000/32000/80000 · exact 8000/80000) · interval_calibration, simultaneous_coverage | W N A F R M H | key | — |
+| G44.law_i | ipsi · end_of_study/regimens/tilt · gaussian/bounded · complete · 2/2/2 · none · cross_fitted/repeated · iid · - · O77 · band/point/wald band=mammen/logit/normal draws=10000 | longitudinal-repeated-crossfit (2000/8000/32000/80000 · exact 8000/80000) · ipsi_primary, interval_calibration, simultaneous_coverage | W N A F R Y H | key | — |
+| G45.mean_model | tmle · regimens/static/survival · binomial · censoring · held/2/2/2/2/2 · none · in_sample · iid · known_censoring@1 · O98 · point/wald | survival-node-bounds (2000/16000 · exact 2000/16000) · interval_calibration, binding_witness, bound_necessity | W N A M H | key | — |
+| G45.hazard_model | tmle · regimens/static/survival · binomial · censoring · held/2/2/2/2/2 · none · in_sample · iid · known_censoring@1 · O99 · point/wald | survival-node-bounds (2000/16000 · exact 2000) · interval_calibration | W N A M H | key | — |
+| G43.cross_fitted | ipsi · end_of_study/regimens/tilt · gaussian/bounded · censoring · 3/3 · none · cross_fitted · iid · - · O100 · point/wald | categorical-incremental (4000/8000/16000 · exact 8000) · longitudinal_dropout_folds_5, longitudinal_dropout_contrast_t_a | W N A F M Y H | key | — |
+| G43.complete | ipsi · end_of_study/regimens/tilt · gaussian/bounded · complete · 3/3 · none · cross_fitted · iid · - · O100 · point/wald | categorical-incremental (4000/8000/16000 · exact 8000) · longitudinal_folds_5, longitudinal_contrast_t_a | W N A F Y H | key | — |
+| G46.tmle.binary_k3 | tmle · end_of_study/regimens/static/stochastic · binomial · censoring · 2/2/2 · none · in_sample · iid · known_censoring@1/known_censoring@2/known_censoring@3/known_treatment@1/known_treatment@2/known_treatment@3 · O62 · bootstrap_bca/point/wald restricted bootstrap_bca=end_of_study/regimens/static | long-horizon-ltmle (4000/8000/12000/16000/36000/40000/48000/52000/72000/76000/80000/96000/116000 · exact 4000) · binary_k3 | W N A M H B | key | — |
+| G46.tmle.binary_k4 | tmle · end_of_study/regimens/static/stochastic · binomial · censoring · 2/2/2/2 · none · in_sample · iid · known_censoring@1/known_censoring@2/known_censoring@3/known_censoring@4/known_treatment@1/known_treatment@2/known_treatment@3/known_treatment@4 · O62 · bootstrap_bca/point/wald restricted bootstrap_bca=end_of_study/regimens/static | long-horizon-ltmle (4000/8000/12000/16000/36000/40000/48000/52000/72000/76000/80000/96000/116000 · exact 16000) · binary_k4 | W N A M H B | key | — |
+| G46.tmle.binary_k5 | tmle · end_of_study/regimens/static/stochastic · binomial · censoring · 2/2/2/2/2 · none · in_sample · iid · known_censoring@1/known_censoring@2/known_censoring@3/known_censoring@4/known_censoring@5/known_treatment@1/known_treatment@2/known_treatment@3/known_treatment@4/known_treatment@5 · O62 · band/bootstrap_bca/point/wald band=mammen/logit/normal draws=10000 | long-horizon-ltmle (4000/8000/12000/16000/36000/40000/48000/52000/72000/76000/80000/96000/116000 · exact 76000) · binary_k5 | W N A M H B | key | — |
+| G46.tmle.binary_k5_msm | tmle · end_of_study/msm/static · binomial · censoring · 2/2/2/2/2 · none · in_sample · iid · known_censoring@1/known_censoring@2/known_censoring@3/known_censoring@4/known_censoring@5/known_treatment@1/known_treatment@2/known_treatment@3/known_treatment@4/known_treatment@5 · O62 · point/wald | long-horizon-ltmle (4000/8000/12000/16000/36000/40000/48000/52000/72000/76000/80000/96000/116000 · exact 96000) · binary_k5_msm | W N A M H | key | — |
+| G46.tmle.categorical_k3 | tmle · end_of_study/regimens/static/stochastic · binomial · censoring · 3/3/3 · none · in_sample · iid · known_censoring@1/known_censoring@2/known_censoring@3/known_treatment@1/known_treatment@2/known_treatment@3 · O62 · bootstrap_bca/point/wald restricted bootstrap_bca=end_of_study/regimens/static | long-horizon-categorical-ltmle (4000/8000/12000/16000/24000/28000/32000/44000/48000/52000/56000/60000/64000/72000/80000/92000/96000/108000/112000/116000/124000/128000/296000 · exact 28000) · categorical_k3 | W N A M H B | key | — |
+| G46.tmle.categorical_k4 | tmle · end_of_study/regimens/static/stochastic · binomial · censoring · 3/3/3/3 · none · in_sample · iid · known_censoring@1/known_censoring@2/known_censoring@3/known_censoring@4/known_treatment@1/known_treatment@2/known_treatment@3/known_treatment@4 · O62 · bootstrap_bca/point/wald restricted bootstrap_bca=end_of_study/regimens/static | long-horizon-categorical-ltmle (4000/8000/12000/16000/24000/28000/32000/44000/48000/52000/56000/60000/64000/72000/80000/92000/96000/108000/112000/116000/124000/128000/296000 · exact 108000/124000/128000) · categorical_k4, categorical_k4_high, categorical_k4_static | W N A M H B | key | — |
+| G46.tmle.categorical_k5 | tmle · end_of_study/regimens/static/stochastic · binomial · censoring · 3/3/3/3/3 · none · in_sample · iid · known_censoring@1/known_censoring@2/known_censoring@3/known_censoring@4/known_censoring@5/known_treatment@1/known_treatment@2/known_treatment@3/known_treatment@4/known_treatment@5 · O62 · bootstrap_band/bootstrap_bca/point/wald | long-horizon-categorical-ltmle (4000/8000/12000/16000/24000/28000/32000/44000/48000/52000/56000/60000/64000/72000/80000/92000/96000/108000/112000/116000/124000/128000/296000 · exact 64000/72000/96000/116000/124000) · 5 cells starting categorical_k5, categorical_k5_mix, categorical_k5_static, catego… | W N A M H B | key | — |
+| G46.tmle.categorical_k5_crossfit | tmle · end_of_study/regimens/static/stochastic · binomial · censoring · 3/3/3/3/3 · none · cross_fitted · iid · known_censoring@1/known_censoring@2/known_censoring@3/known_censoring@4/known_censoring@5/known_treatment@1/known_treatment@2/known_treatment@3/known_treatment@4/known_treatment@5 · O62 · point/wald | long-horizon-categorical-ltmle (4000/8000/12000/16000/24000/28000/32000/44000/48000/52000/56000/60000/64000/72000/80000/92000/96000/108000/112000/116000/124000/128000/296000 · exact 116000) · categorical_k5_crossfit | W N A F M H | key | — |
+| G46.sdr.sdr_binary_k3 | sdr · end_of_study/regimens/static/stochastic · binomial · censoring · 2/2/2 · none · in_sample · iid · known_censoring@1/known_censoring@2/known_censoring@3/known_treatment@1/known_treatment@2/known_treatment@3 · O62 · bootstrap_bca/point/wald restricted bootstrap_bca=end_of_study/regimens/static | long-horizon-sdr (4000/8000/12000/16000/24000/32000/40000/44000/48000/56000/64000/72000/76000/80000/92000/96000/108000/116000/124000 · exact 4000) · sdr_binary_k3 | W N A M H B | key | — |
+| G46.sdr.sdr_binary_k4 | sdr · end_of_study/regimens/static/stochastic · binomial · censoring · 2/2/2/2 · none · in_sample · iid · known_censoring@1/known_censoring@2/known_censoring@3/known_censoring@4/known_treatment@1/known_treatment@2/known_treatment@3/known_treatment@4 · O62 · bootstrap_bca/point/wald restricted bootstrap_bca=end_of_study/regimens/static | long-horizon-sdr (4000/8000/12000/16000/24000/32000/40000/44000/48000/56000/64000/72000/76000/80000/92000/96000/108000/116000/124000 · exact 16000) · sdr_binary_k4 | W N A M H B | key | — |
+| G46.sdr.sdr_binary_k5 | sdr · end_of_study/regimens/static/stochastic · binomial · censoring · 2/2/2/2/2 · none · in_sample · iid · known_censoring@1/known_censoring@2/known_censoring@3/known_censoring@4/known_censoring@5/known_treatment@1/known_treatment@2/known_treatment@3/known_treatment@4/known_treatment@5 · O62 · bootstrap_bca/point/wald | long-horizon-sdr (4000/8000/12000/16000/24000/32000/40000/44000/48000/56000/64000/72000/76000/80000/92000/96000/108000/116000/124000 · exact 76000) · sdr_binary_k5 | W N A M H B | key | — |
+| G46.sdr.sdr_categorical_k5 | sdr · end_of_study/regimens/static/stochastic · binomial · censoring · 3/3/3/3/3 · none · in_sample · iid · known_censoring@1/known_censoring@2/known_censoring@3/known_censoring@4/known_censoring@5/known_treatment@1/known_treatment@2/known_treatment@3/known_treatment@4/known_treatment@5 · O62 · bootstrap_bca/point/wald | long-horizon-sdr (4000/8000/12000/16000/24000/32000/40000/44000/48000/56000/64000/72000/76000/80000/92000/96000/108000/116000/124000 · exact 44000/64000/72000/76000/96000/116000/124000) · 8 cells starting sdr_categorical_k5, sdr_categorical_k5_mix, sdr_categorical_k5_st… | W N A M H B | key | — |
+| G46.sdr.sdr_categorical_k5_crossfit | sdr · end_of_study/regimens/static/stochastic · binomial · censoring · 3/3/3/3/3 · none · cross_fitted · iid · known_censoring@1/known_censoring@2/known_censoring@3/known_censoring@4/known_censoring@5/known_treatment@1/known_treatment@2/known_treatment@3/known_treatment@4/known_treatment@5 · O62 · point/wald | long-horizon-sdr (4000/8000/12000/16000/24000/32000/40000/44000/48000/56000/64000/72000/76000/80000/92000/96000/108000/116000/124000 · exact 116000) · sdr_categorical_k5_crossfit | W N A F M H | key | — |
+| G46.sdr.sdr_categorical_k3 | sdr · end_of_study/regimens/static/stochastic · binomial · censoring · 3/3/3 · none · in_sample · iid · known_censoring@1/known_censoring@2/known_censoring@3/known_treatment@1/known_treatment@2/known_treatment@3 · O62 · point/wald | long-horizon-sdr (4000/8000/12000/16000/24000/32000/40000/44000/48000/56000/64000/72000/76000/80000/92000/96000/108000/116000/124000 · exact 4000) · interval_calibration/categorical_respond_vs_ref__k3__known_mechanism | W N A M H | key | — |
+| G46.sdr.sdr_categorical_k4 | sdr · end_of_study/regimens/static/stochastic · binomial · censoring · 3/3/3/3 · none · in_sample · iid · known_censoring@1/known_censoring@2/known_censoring@3/known_censoring@4/known_treatment@1/known_treatment@2/known_treatment@3/known_treatment@4 · O62 · point/wald | long-horizon-sdr (4000/8000/12000/16000/24000/32000/40000/44000/48000/56000/64000/72000/76000/80000/92000/96000/108000/116000/124000 · exact 4000/12000) · 2 cells starting interval_calibration/categorical_respond_vs_ref__k4__known_mechan… | W N A M H | key | — |
+| G46.tmle.categorical_k5_learned | tmle · end_of_study/regimens/static/stochastic · binomial · censoring · 3/3/3/3/3 · none · in_sample · iid · known_censoring@1/known_censoring@2/known_censoring@3/known_censoring@4/known_censoring@5 · O62 · point | long-horizon-categorical-ltmle (4000/8000/12000/16000/24000/28000/32000/44000/48000/52000/56000/60000/64000/72000/80000/92000/96000/108000/112000/116000/124000/128000/296000 · exact 296000) · categorical_probability_necessity/third_arm__k5__binary_complement | W N M H | key | — |
+| G46.sdr.sdr_categorical_k5_learned | sdr · end_of_study/regimens/static/stochastic · binomial · censoring · 3/3/3/3/3 · none · in_sample · iid · known_censoring@1/known_censoring@2/known_censoring@3/known_censoring@4/known_censoring@5 · O62 · point | long-horizon-sdr (4000/8000/12000/16000/24000/32000/40000/44000/48000/56000/64000/72000/76000/80000/92000/96000/108000/116000/124000 · exact 96000) · categorical_probability_necessity/third_arm__k5__binary_complement | W N M H | key | — |
+| G47 | tmle · end_of_study/learned/regimens · binomial · censoring · 2/2 · none · cross_fitted · iid · - · O62 · point/wald | learned-regimen-ltmle (2000 · exact 2000) · two_node, squared_w1 | W N A F M H | key | — |
+| G47.three_node | tmle · end_of_study/learned/regimens · binomial · censoring · 2/2/2 · none · cross_fitted · iid · - · O62 · point/wald | learned-regimen-ltmle-three-node (3200 · exact 3200), learned-regimen-ltmle-three-node-adaptive (3200 · exact 3200) · three_node, squared_w1_three_node, adaptive_three_node | W N A F M H | key | — |
+| G48.in_sample | tmle · regimens/static/survival · binomial · censoring/eliminated · 2/2 · none · in_sample · iid · - · O62 · point/wald | eliminated-competing-events (16000 · exact 16000) · ltmle_time_varying, tv_rule_t2, tv_never_t2, ltmle_always_t2 | W N A M H | key | — |
+| G48.cross_fitted | tmle · regimens/static/survival · binomial · censoring/eliminated · 2/2 · none · cross_fitted · iid · - · O62 · point/wald | eliminated-competing-events (16000 · exact 16000) · ltmle_time_varying_crossfit | W N A F M H | key | — |
+| G48.hazard | tmle · regimens/static/survival · binomial · censoring/eliminated · held/3/3/3 · none · in_sample · iid · - · O72 · point/wald | eliminated-competing-events (16000 · exact 16000) · hazard_held_baseline, hb_a1_t2, hb_a2_t1, hazard_a1_t3 | W N A M H | key | — |
+| G49.in_sample | tmle · competing/regimens/separable/static · binomial · censoring · held/3/3/3 · none · in_sample · iid · separable_first_cause_2 · O73 · point/wald | separable-effects (16000 · exact 16000) · in_sample, sep10_relapse_t3, in_sample_sde_relapse_t3 | W N A M H | key | — |
+| G49.cross_fitted | tmle · competing/regimens/separable/static · binomial · censoring · held/3/3/3 · none · cross_fitted · iid · separable_first_cause_2 · O73 · point/wald | separable-effects (16000 · exact 16000) · cross_fitted, cross_fitted_sep01_death_t3 | W N A F M H | key | — |
+| G50.in_sample | collaborative_tmle/greedy · regimens/static/survival · binomial · censoring · held/2/2 · none · in_sample · iid · - · O101 · point | survival-ctmle (1000/2000 · exact 1000/2000) · or1_qcorrect, or10_qcorrect, or15_qcorrect, s2_or10_qcorrect, s2_or15_qcorrect, or15_qcorrect_n2000 | W S N M H | key | — |
+| G50.cross_fitted | collaborative_tmle/greedy · regimens/static/survival · binomial · censoring · held/2/2 · none · cross_fitted · iid · - · O101 · point | survival-ctmle (1000/2000 · exact 1000) · or10_qcorrect_crossfit | W S N F M H | key | — |
+| G51.estimated | drtmle/univariate · regimens/static/survival · binomial · censoring · held/2/2/2/2/2 · none · cross_fitted · iid · - · O72 · point/wald | survival-dr-tmle (1000/4000/16000 · exact 1000/4000/16000) · both_1k, both_4k, both_16k, a1_t5, both_rd | W N A F M H | key | — |
+| G51.declared | drtmle/univariate · regimens/static/survival · binomial · censoring · held/2/2/2/2/2 · none · cross_fitted · iid · known_censoring@2/known_censoring@3/known_censoring@4/known_censoring@5/known_treatment@1 · O72 · point/wald | survival-dr-tmle (1000/4000/16000 · exact 1000/4000/16000) · known_1k, known_4k, known_16k | W N A F M H | key | — |
+| G60.survival | tmle · msm/static/survival · binomial · censoring · held/2/2/2/2/2 · none · in_sample · iid · - · O73 · band/point/wald band=mammen/logit/normal draws=10000 | hazard-msm (1000/2000/8000 · exact 2000) · survival | W N A M H | key | — |
+| G60.competing | tmle · competing/msm/static · binomial · censoring · held/2/2/2/2 · none · in_sample · iid · - · O73 · point/wald | hazard-msm (1000/2000/8000 · exact 2000) · competing | W N A M H | key | — |
+| G61.levels | tmle · mtp/regimens/survival · binomial · censoring · held/6/6/6/6/6 · none · in_sample · iid · - · O73 · band/point/wald band=mammen/logit/normal draws=10000 | hazard-mtp (1000/2000/8000 · exact 2000) · levels | W N A M H | key | — |
+| G61.density | tmle · mtp/regimens/survival · binomial · censoring · held/continuous/continuous/continuous/continuous/continuous · none · in_sample · iid · - · O102 · band/point/wald band=mammen/logit/normal draws=10000 | hazard-mtp (1000/2000/8000 · exact 2000) · gaussian_density, untruncated_density | W N A M H | key | — |
+| G61.classifier | tmle · mtp/regimens/survival · binomial · censoring · held/continuous/continuous/continuous/continuous/continuous · none · in_sample · iid · - · O103 · point/wald | hazard-mtp (1000/2000/8000 · exact 2000) · gaussian_classifier | W N A M H | key | — |
+| G61.cross_fitted | tmle · mtp/regimens/survival · binomial · censoring · held/continuous/continuous/continuous/continuous/continuous · none · cross_fitted · iid · - · O103 · point/wald | hazard-mtp (1000/2000/8000) · gaussian_crossfit | W N A F M H | key | — |
+| G61.vector | tmle · mtp/regimens/survival · binomial · censoring · mixed · none · in_sample · iid · - · O103 · point/wald | hazard-mtp (1000/2000/8000 · exact 2000) · vector | W N A M H | key | — |
+| G64 | tmle · end_of_study/regimens/static · gaussian/bounded · complete · 2/2 · fixed · cross_fitted · iid · tilted_mechanism · O62 · point/wald | known-mechanism-sample-weights (1000/4000/16000 · exact 4000) · interval_calibration/lw_n4000__correctly_specified, sample_misspecified/lw_n4000 | W N A F D Y H | key | — |
+| G67.linearized_in_sample_brr | tmle · end_of_study/regimens/static · binomial · complete · 2/2 · fixed · in_sample · replicate · - · O104 · point/wald_t | replicate-weight-ltmle (2480 · exact 2480) · replicate_variance/L31__linearized_brr | W N A C D H | key | — |
+| G67.linearized_in_sample_jkn | tmle · end_of_study/regimens/static · binomial · complete · 2/2 · fixed · in_sample · replicate · - · O105 · point/wald_t | replicate-weight-ltmle (2480 · exact 2480) · replicate_variance/L31__linearized_jkn | W N A C D H | key | — |
+| G67.refit_in_sample_brr | tmle · end_of_study/regimens/static · binomial · complete · 2/2 · fixed · in_sample · replicate · - · O106 · point/wald_t | replicate-weight-ltmle (2480 · exact 2480) · replicate_variance/L31__refit_brr | W N A C D H | key | — |
+| G67.refit_in_sample_jkn | tmle · end_of_study/regimens/static · binomial · complete · 2/2 · fixed · in_sample · replicate · - · O107 · point/wald_t | replicate-weight-ltmle (2480 · exact 2480) · replicate_variance/L31__refit_jkn | W N A C D H | key | — |
+| G62.three_node | tmle · regimens/static/stochastic/survival · binomial · censoring · 2/2/2 · none · in_sample · iid · - · O72 · band/point/wald band=mammen/logit/normal draws=10000 | hazard-multinode (1600/2000/8000) · base_contrast, base_rule, base_policy, base_stay | W N A M H | key | — |
+| G62.four_node | tmle · regimens/static/stochastic/survival · binomial · censoring · 2/2/2/2 · none · in_sample · iid · - · O72 · band/point/wald band=mammen/logit/normal draws=10000 | hazard-multinode (1600/2000/8000) · four_contrast, four_policy | W N A M H | key | — |
+| G62.msm | tmle · msm/static/survival · binomial · censoring · 2/2/2 · none · in_sample · iid · - · O73 · point/wald | hazard-multinode (1600/2000/8000) · msm_dose, msm_dose_W1 | W N A M H | key | — |
+| G63.held.in_sample | tmle · regimens/static/survival · binomial · censoring · held/2/2/2/2/2 · none · in_sample · iid · - · O108 · band/point/wald band=mammen/logit/normal draws=10000 | hazard-time-varying (1000/2000/8000) · one_cause_contrast, one_cause_risk | W N A M H | key | — |
+| G63.held.competing | tmle · competing/regimens/static · binomial · censoring · held/2/2/2/2 · none · in_sample · iid · - · O108 · band/point/wald band=mammen/logit/normal draws=10000 | hazard-time-varying (1000/2000/8000) · competing_contrast, competing_risk | W N A M H | key | — |
+| G63.held.mtp | tmle · mtp/regimens/survival · binomial · censoring · held/3/3/3/3/3 · none · in_sample · iid · - · O108 · point/wald | hazard-time-varying (1000/2000/8000) · three_arm_contrast, three_arm_risk | W N A M H | key | — |
+| G63.held.cross_fitted | tmle · regimens/static/survival · binomial · censoring · held/2/2/2/2/2 · none · cross_fitted · iid · - · O108 · point/wald | hazard-time-varying (1000/2000/8000) · crossfit_contrast, crossfit_risk | W N A F M H | key | — |
+| G63.multinode.in_sample | tmle · regimens/static/stochastic/survival · binomial · censoring · 2/2/2 · none · in_sample · iid · - · O108 · band/point/wald band=mammen/logit/normal draws=10000 | hazard-time-varying-multinode (1000/2000/8000) · multinode_contrast, multinode_rule, multinode_policy, multinode_risk, multinode_curve | W N A M H | key | — |
+| G63.multinode.cross_fitted | tmle · regimens/static/stochastic/survival · binomial · censoring · 2/2/2 · none · cross_fitted · iid · - · O108 · point/wald | hazard-time-varying-multinode (1000/2000/8000) · crossfit_contrast, crossfit_policy | W N A F M H | key | — |
+| G55.scaled_var.end_of_study | tmle · end_of_study/regimens/static · binomial · censoring · 2/2 · none · in_sample · iid · - · O109 · derived/point/wald | option-stopping-ltmle (2000 · exact 2000) · interval_calibration/l3_sv_newton__widened | W N A M H | key | — |
+| G55.scaled_var.survival | tmle · regimens/static/survival · binomial · censoring · held/2/2/2/2/2 · none · in_sample · iid · - · O110 · point/wald | option-stopping-ltmle (2000 · exact 2000) · interval_calibration/l4_sv_one_step__widened | W N A M H | key | — |
+| G55.sample_size.end_of_study | tmle · end_of_study/regimens/static · binomial · censoring · 2/2 · none · in_sample · iid · - · O111 · derived/point/wald | option-stopping-ltmle (2000 · exact 2000) · interval_calibration/l3_ss_newton__widened | W N A M H | key | — |
+| G55.sample_size.survival | tmle · regimens/static/survival · binomial · censoring · held/2/2/2/2/2 · none · in_sample · iid · - · O112 · point/wald | option-stopping-ltmle (2000 · exact 2000) · interval_calibration/l4_ss_one_step__widened | W N A M H | key | — |
+| G56.ltmle.in_sample | tmle · end_of_study/regimens/static · binomial · censoring · 2/2 · none · in_sample · iid · - · O113 · point | option-ratio-trim (2000 · exact 2000) · trim_point/ltmle_in_sample | W N M H | key | — |
+| G56.ltmle.cross_fitted | tmle · end_of_study/regimens/static · binomial · censoring · 2/2 · none · cross_fitted · iid · - · O113 · point | option-ratio-trim (2000 · exact 2000) · trim_point/ltmle_stacked | W N F M H | key | — |
+| G56.sdr.in_sample | sdr · end_of_study/regimens/static · binomial · censoring · 2/2 · none · in_sample · iid · - · O113 · point | option-ratio-trim (2000 · exact 2000) · trim_point/sdr_in_sample | W N M H | key | — |
+| G56.sdr.cross_fitted | sdr · end_of_study/regimens/static · binomial · censoring · 2/2 · none · cross_fitted · iid · - · O113 · point | option-ratio-trim (2000 · exact 2000) · trim_point/sdr_stacked | W N F M H | key | — |
+| G65.iterative.in_sample | tmle · regimens/static/stochastic/survival · binomial · censoring · held/2/2/2 · none · in_sample · iid · - · O114 · point | option-ratio-trim-hazard (2000 · exact 2000) · hazard_trim_point/iterative_in_sample_always, hazard_trim_point/iterative_in_sample_policy | W N M H | key | — |
+| G65.iterative.cross_fitted | tmle · regimens/static/stochastic/survival · binomial · censoring · held/2/2/2 · none · cross_fitted · iid · - · O114 · point | option-ratio-trim-hazard (2000 · exact 2000) · hazard_trim_point/iterative_stacked_always, hazard_trim_point/iterative_stacked_policy | W N F M H | key | — |
+| G65.one_step.in_sample | tmle · regimens/static/stochastic/survival · binomial · censoring · held/2/2/2 · none · in_sample · iid · - · O115 · point | option-ratio-trim-hazard (2000 · exact 2000) · hazard_trim_point/one_step_in_sample_always, hazard_trim_point/one_step_in_sample_policy | W N M H | key | — |
+| G65.one_step.cross_fitted | tmle · regimens/static/stochastic/survival · binomial · censoring · held/2/2/2 · none · cross_fitted · iid · - · O115 · point | option-ratio-trim-hazard (2000 · exact 2000) · hazard_trim_point/one_step_stacked_always, hazard_trim_point/one_step_stacked_policy | W N F M H | key | — |
+| G57 | tmle · end_of_study/regimens/static · binomial · censoring · 2/2/2/2 · none · in_sample · iid · - · O116 · point/wald | option-markov-order (2000 · exact 2000) · 4 cells starting interval_calibration/order1_ey__correctly_specified, interval_cal… | W N A M H | key | — |
+| G66.end_of_study.two_nodes | blip_tmle · blip_projection/end_of_study · binomial · censoring · 2/2/2 · none · cross_fitted · iid · - · O117 · point/wald | blip-projection (4000/16000 · exact 4000) · 6 cells starting interval_calibration/a1_1_intercept__p_cf, interval_calibration/a… | W N A F M H | key | — |
+| G66.end_of_study.categorical | blip_tmle · blip_projection/end_of_study · binomial · censoring · 2/3/2 · none · cross_fitted · iid · - · O117 · point/wald | blip-projection (4000/16000 · exact 4000) · 9 cells starting interval_calibration/a1_1_intercept__k_cf, interval_calibration/a… | W N A F M H | key | — |
+| G66.end_of_study.three_nodes | blip_tmle · blip_projection/end_of_study · binomial · complete · 2/2/2 · none · cross_fitted · iid · - · O118 · point/wald | blip-projection (4000/16000 · exact 4000) · 8 cells starting interval_calibration/a1_1_intercept__s_cf, interval_calibration/a… | W N A F H | key | — |
+| G66.pre_node_censoring.three_nodes | blip_tmle · blip_projection/end_of_study · binomial · censoring · 2/2/2 · none · cross_fitted · iid · - · O119 · point/wald | blip-projection (4000/16000 · exact 16000) · 8 cells starting interval_calibration/a1_1_intercept__q_cf, interval_calibration/a… | W N A F M H | key | — |
+| G66.pre_node_censoring.two_nodes | blip_tmle · blip_projection/end_of_study · binomial · censoring · 2/2 · none · cross_fitted · iid · - · O120 · point/wald | blip-projection (4000/16000 · exact 4000) · 6 cells starting interval_calibration/a1_1_intercept__n_sl, interval_calibration/a… | W N A F M H | key | — |
+| G66.survival | blip_tmle · blip_projection/survival · binomial · censoring · 2/2/2 · none · cross_fitted · iid · - · O117 · point/wald | blip-projection (4000/16000 · exact 16000) · 6 cells starting interval_calibration/a1_1_intercept_t3__v_cf, interval_calibratio… | W N A F M H | key | — |
+| RZ04 | riesz_tmle · end_of_study/regimens/static · binomial · censoring · 2/2 · none · cross_fitted · iid · - · O121 · derived/point/wald | riesz-regimen (1000/2000/4000 · exact 1000/2000/4000) · 15 cells starting interval_calibration/A-both_s11_n2000__declared, interval_calibra… | W L N A F M H | key | — |
+| RZ05 | riesz_tmle · end_of_study/regimens/static · binomial · censoring · 2/2 · none · cross_fitted · iid · - · O122 · derived/point/wald | riesz-regimen (1000/2000/4000 · exact 1000/2000/4000) · 15 cells starting interval_calibration/D-both_s11_n2000__declared, interval_calibra… | W L N A F M H | key | — |
+| G68 | tmle · regimens/static/survival · binomial · censoring · 2/2/2/2/2 · none · cross_fitted · iid · - · O123 · point/wald | deep-ltmle-stack (2000 · exact 2000) · 12 cells starting interval_calibration/risk_always_t3__stacked_initial, interval_ca… | W N A F M H | key | — |
+
+### Exact option profiles
+
+- O1 `conditional_form=arm_mean, fluctuation=logistic, iterate=last, outcome_by_arm=False, patience=False, step_bound=none, stopping=relative, target_weights=False, targeting=iterative, treatment_adjustment=False`
+- O2 `conditional_form=arm_mean, fluctuation=linear, iterate=last, outcome_by_arm=False, patience=False, step_bound=none, stopping=relative, target_weights=False, targeting=iterative, treatment_adjustment=False`
+- O3 `cluster_count=200, cluster_size=2.05/2.05, conditional_form=arm_mean, fluctuation=logistic, iterate=last, outcome_by_arm=False, patience=False, step_bound=none, stopping=relative, target_weights=False, targeting=iterative, treatment_adjustment=False`
+- O4 `cluster_count=200, cluster_size=2.0/1.0, conditional_form=arm_mean, fluctuation=logistic, iterate=last, outcome_by_arm=False, patience=False, step_bound=none, stopping=relative, target_weights=False, targeting=iterative, treatment_adjustment=False`
+- O5 `cluster_count=40, cluster_size=1.0/1.0, conditional_form=arm_mean, fluctuation=logistic, iterate=last, outcome_by_arm=False, patience=False, step_bound=none, stopping=relative, target_weights=False, targeting=iterative, treatment_adjustment=False`
+- O6 `cluster_count=10, cluster_size=3.34/3.34, conditional_form=arm_mean, fluctuation=logistic, iterate=last, outcome_by_arm=False, patience=False, step_bound=none, stopping=relative, target_weights=False, targeting=iterative, treatment_adjustment=False`
+- O7 `cluster_count=10, cluster_size=1.0/1.0, conditional_form=arm_mean, fluctuation=logistic, iterate=last, outcome_by_arm=False, patience=False, step_bound=none, stopping=relative, target_weights=False, targeting=iterative, treatment_adjustment=False`
+- O8 `cluster_count=40, cluster_size=2.61/2.61, conditional_form=arm_mean, fluctuation=logistic, iterate=last, outcome_by_arm=False, patience=False, step_bound=none, stopping=relative, target_weights=False, targeting=iterative, treatment_adjustment=False`
+- O9 `conditional_form=arm_mean, fluctuation=logistic, iterate=last, outcome_by_arm=False, patience=False, step_bound=none, stopping=relative, target_weights=False, targeting=iterative, tilt_ratio=2.0, treatment_adjustment=False`
+- O10 `conditional_form=arm_mean, density_learner_family=known, fluctuation=logistic, iterate=last, outcome_by_arm=False, patience=False, ratio=density, step_bound=none, stopping=relative, target_weights=False, targeting=iterative, treatment_adjustment=False`
+- O11 `conditional_form=arm_mean, density_bins=40, density_learner=learned, fluctuation=logistic, iterate=last, outcome_by_arm=False, patience=False, ratio=density, step_bound=none, stopping=relative, target_weights=False, targeting=iterative, treatment_adjustment=False`
+- O12 `conditional_form=arm_mean, density_learner_family=known, fluctuation=logistic, iterate=last, outcome_by_arm=False, patience=False, ratio=density, step_bound=none, stopping=relative, target_weights=False, targeting=iterative, treatment_adjustment=False, tuned_cap=True`
+- O13 `conditional_form=arm_mean, density_learner_family=known, fluctuation=logistic, iterate=last, outcome_by_arm=False, patience=False, ratio=density, step_bound=none, stopping=relative, target_weights=False, targeting=iterative, treatment_adjustment=False, tuned_atoms=True, tuned_cap=True`
+- O14 `conditional_form=arm_mean, density_bins=320, density_learner=known, fitted_policy=True, fluctuation=logistic, iterate=last, outcome_by_arm=False, patience=False, ratio=density, step_bound=none, stopping=relative, target_weights=False, targeting=iterative, treatment_adjustment=False`
+- O15 `cluster_count=200, cluster_size=1.0/1.0, conditional_form=arm_mean, fluctuation=logistic, iterate=last, outcome_by_arm=False, patience=False, step_bound=none, stopping=relative, target_weights=False, targeting=iterative, treatment_adjustment=False`
+- O16 `cluster_count=30, cluster_size=1.0/1.0, conditional_form=arm_mean, fluctuation=logistic, iterate=last, outcome_by_arm=False, patience=False, step_bound=none, stopping=relative, target_weights=False, targeting=iterative, treatment_adjustment=False`
+- O17 `cluster_count=200, cluster_size=1.64/1.64, conditional_form=arm_mean, fluctuation=logistic, iterate=last, outcome_by_arm=False, patience=False, step_bound=none, stopping=relative, target_weights=False, targeting=iterative, treatment_adjustment=False`
+- O18 `conditional_form=arm_mean, fluctuation=logistic, iterate=last, outcome_by_arm=False, outcome_learner_family=donsker, patience=False, step_bound=none, stopping=relative, target_weights=False, targeting=iterative, treatment_adjustment=False, treatment_learner_family=donsker`
+- O19 `conditional_form=arm_mean, fluctuation=logistic, iterate=last, outcome_by_arm=False, outcome_learner_family=donsker, patience=False, step_bound=none, stopping=relative, target_weights=False, targeting=iterative, treatment_adjustment=False, treatment_learner_family=known`
+- O20 `cluster_count=100, cluster_size=1.0/1.0, conditional_form=arm_mean, fluctuation=logistic, iterate=last, outcome_by_arm=False, patience=False, step_bound=none, stopping=relative, target_weights=False, targeting=iterative, treatment_adjustment=False`
+- O21 `conditional_form=arm_mean, fluctuation=logistic, iterate=last, outcome_by_arm=False, patience=False, ratio=classifier, step_bound=none, stopping=relative, target_weights=False, targeting=iterative, treatment_adjustment=False`
+- O22 `conditional_form=arm_mean, fluctuation=logistic, iterate=last, outcome_by_arm=False, patience=False, ratio=density, step_bound=none, stopping=relative, target_weights=False, targeting=iterative, treatment_adjustment=False`
+- O23 `conditional_form=arm_mean, evaluation=False, fluctuation=logistic, guard=Q/g, iterate=last, outcome_by_arm=False, patience=False, randomized=False, reduced_crossfit=pooled, reduction=univariate, step_bound=none, stopping=relative, target_weights=False, targeting=iterative, treatment_adjustment=False, update_order=drtmle`
+- O24 `cluster_count=200, cluster_size=2.04/2.04, conditional_form=arm_mean, evaluation=False, fluctuation=logistic, guard=Q/g, iterate=last, outcome_by_arm=False, patience=False, randomized=False, reduced_crossfit=foldwise, reduction=univariate, step_bound=none, stopping=relative, target_weights=False, targeting=iterative, treatment_adjustment=False, update_order=drtmle`
+- O25 `cluster_count=10, cluster_size=3.34/3.34, conditional_form=arm_mean, evaluation=False, fluctuation=logistic, guard=Q/g, iterate=last, outcome_by_arm=False, patience=False, randomized=False, reduced_crossfit=foldwise, reduction=univariate, step_bound=none, stopping=relative, target_weights=False, targeting=iterative, treatment_adjustment=False, update_order=drtmle`
+- O26 `conditional_form=arm_mean, evaluation=False, fluctuation=logistic, guard=-, iterate=last, outcome_by_arm=False, patience=False, randomized=False, reduced_crossfit=pooled, reduction=univariate, step_bound=none, stopping=relative, target_weights=False, targeting=iterative, treatment_adjustment=False, update_order=drtmle`
+- O27 `conditional_form=arm_mean, evaluation=False, fluctuation=logistic, guard=Q, iterate=last, outcome_by_arm=False, patience=False, randomized=False, reduced_crossfit=pooled, reduction=univariate, step_bound=none, stopping=relative, target_weights=False, targeting=iterative, treatment_adjustment=False, update_order=drtmle`
+- O28 `conditional_form=arm_mean, evaluation=False, fluctuation=logistic, guard=g, iterate=last, outcome_by_arm=False, patience=False, randomized=False, reduced_crossfit=pooled, reduction=univariate, step_bound=none, stopping=relative, target_weights=False, targeting=iterative, treatment_adjustment=False, update_order=drtmle`
+- O29 `conditional_form=arm_mean, evaluation=False, fluctuation=logistic, guard=Q/g, iterate=last, outcome_by_arm=False, patience=False, randomized=True, reduced_crossfit=pooled, reduction=univariate, step_bound=none, stopping=relative, target_weights=False, targeting=iterative, treatment_adjustment=False, update_order=drtmle`
+- O30 `conditional_form=arm_mean, evaluation=False, fluctuation=logistic, guard=Q/g, iterate=last, outcome_by_arm=False, patience=False, randomized=False, reduced_crossfit=foldwise, reduction=univariate, step_bound=none, stopping=relative, target_weights=False, targeting=iterative, treatment_adjustment=False, update_order=drtmle`
+- O31 `conditional_form=arm_mean, fluctuation=logistic, iterate=last, outcome_by_arm=False, patience=False, step_bound=none, stopping=relative, target_weights=False, targeting=iterative, tilt_ratio=4.0, treatment_adjustment=False`
+- O32 `conditional_form=arm_mean, fluctuation=logistic, form=targeted, iterate=last, mechanism_learner=known, outcome_by_arm=False, patience=False, reduced_learner=fixed_basis, step_bound=none, stopping=relative, target_weights=False, targeting=iterative, treatment_adjustment=False`
+- O33 `conditional_form=arm_mean, fluctuation=logistic, form=one_step, iterate=last, mechanism_learner=known, outcome_by_arm=False, patience=False, reduced_learner=fixed_basis, step_bound=none, stopping=relative, target_weights=False, targeting=iterative, treatment_adjustment=False`
+- O34 `cluster_count=200, cluster_size=2.08/2.08, conditional_form=arm_mean, fluctuation=logistic, form=targeted, iterate=last, mechanism_learner=known, outcome_by_arm=False, patience=False, reduced_learner=fixed_basis, step_bound=none, stopping=relative, target_weights=False, targeting=iterative, treatment_adjustment=False`
+- O35 `conditional_form=arm_mean, fluctuation=logistic, form=targeted, iterate=last, mechanism_learner=estimated, outcome_by_arm=False, patience=False, reduced_learner=fixed_basis, step_bound=none, stopping=relative, target_weights=False, targeting=iterative, treatment_adjustment=False`
+- O36 `cluster_count=200, cluster_size=2.06/2.06, conditional_form=arm_mean, fluctuation=logistic, form=targeted, iterate=last, mechanism_learner=estimated, outcome_by_arm=False, patience=False, reduced_learner=fixed_basis, step_bound=none, stopping=relative, target_weights=False, targeting=iterative, treatment_adjustment=False`
+- O37 `conditional_form=arm_mean, fluctuation=logistic, iterate=last, outcome_by_arm=True, patience=False, step_bound=none, stopping=relative, target_weights=False, targeting=iterative, treatment_adjustment=False`
+- O38 `cluster_count=800, cluster_size=1.0/1.0, conditional_form=arm_mean, fluctuation=logistic, iterate=last, outcome_by_arm=True, patience=False, step_bound=none, stopping=relative, target_weights=False, targeting=iterative, treatment_adjustment=False`
+- O39 `conditional_form=arm_mean, fluctuation=logistic, iterate=last, outcome_by_arm=False, patience=False, step_bound=none, stopping=scaled_var, target_weights=False, targeting=iterative, treatment_adjustment=False`
+- O40 `conditional_form=arm_mean, fluctuation=logistic, iterate=last, outcome_by_arm=False, patience=False, step_bound=none, stopping=scaled_var, target_weights=False, targeting=one_step, treatment_adjustment=False`
+- O41 `conditional_form=arm_mean, fluctuation=logistic, iterate=last, outcome_by_arm=False, patience=False, step_bound=none, stopping=sample_size, target_weights=False, targeting=iterative, treatment_adjustment=False`
+- O42 `conditional_form=arm_mean, fluctuation=logistic, iterate=last, outcome_by_arm=False, patience=False, step_bound=none, stopping=sample_size, target_weights=False, targeting=one_step, treatment_adjustment=False`
+- O43 `conditional_form=arm_mean, fluctuation=logistic, iterate=last, outcome_by_arm=False, patience=True, step_bound=none, stopping=relative, target_weights=False, targeting=iterative, treatment_adjustment=False`
+- O44 `conditional_form=arm_mean, fluctuation=logistic, iterate=last, outcome_by_arm=False, patience=False, step_bound=none, stopping=relative, target_weights=False, targeting=iterative, treatment_adjustment=True`
+- O45 `conditional_form=known_score, fluctuation=logistic, iterate=last, outcome_by_arm=False, patience=False, step_bound=none, stopping=relative, target_weights=False, targeting=iterative, treatment_adjustment=False`
+- O46 `conditional_form=arm_mean, fluctuation=logistic, iterate=last, outcome_by_arm=True, patience=False, replicate_type=BRR, replicate_variance=linearized, step_bound=none, stopping=relative, target_weights=False, targeting=iterative, treatment_adjustment=False`
+- O47 `conditional_form=arm_mean, fluctuation=logistic, iterate=last, outcome_by_arm=True, patience=False, replicate_type=Fay, replicate_variance=linearized, step_bound=none, stopping=relative, target_weights=False, targeting=iterative, treatment_adjustment=False`
+- O48 `conditional_form=arm_mean, fluctuation=logistic, iterate=last, outcome_by_arm=True, patience=False, replicate_type=JKn, replicate_variance=linearized, step_bound=none, stopping=relative, target_weights=False, targeting=iterative, treatment_adjustment=False`
+- O49 `conditional_form=arm_mean, fluctuation=logistic, iterate=last, outcome_by_arm=True, patience=False, replicate_type=bootstrap, replicate_variance=linearized, step_bound=none, stopping=relative, target_weights=False, targeting=iterative, treatment_adjustment=False`
+- O50 `conditional_form=arm_mean, fluctuation=logistic, iterate=last, outcome_by_arm=True, patience=False, replicate_type=JK1, replicate_variance=linearized, step_bound=none, stopping=relative, target_weights=False, targeting=iterative, treatment_adjustment=False`
+- O51 `conditional_form=arm_mean, fluctuation=logistic, iterate=last, outcome_by_arm=True, patience=False, replicate_type=BRR, replicate_variance=refit, step_bound=none, stopping=relative, target_weights=False, targeting=iterative, treatment_adjustment=False`
+- O52 `conditional_form=arm_mean, fluctuation=logistic, iterate=last, outcome_by_arm=True, patience=False, replicate_type=Fay, replicate_variance=refit, step_bound=none, stopping=relative, target_weights=False, targeting=iterative, treatment_adjustment=False`
+- O53 `conditional_form=arm_mean, fluctuation=logistic, iterate=last, outcome_by_arm=True, patience=False, replicate_type=JKn, replicate_variance=refit, step_bound=none, stopping=relative, target_weights=False, targeting=iterative, treatment_adjustment=False`
+- O54 `conditional_form=arm_mean, density_learner_family=known, fluctuation=logistic, iterate=last, outcome_by_arm=False, patience=False, ratio=density, sampling=declared, step_bound=none, stopping=relative, target_weights=False, targeting=iterative, treatment_adjustment=False`
+- O55 `conditional_form=arm_mean, density_learner_family=known, fluctuation=logistic, iterate=last, outcome_by_arm=False, patience=False, ratio=density, sampling=fitted, step_bound=none, stopping=relative, target_weights=False, targeting=iterative, treatment_adjustment=False`
+- O56 `conditional_form=arm_mean, fluctuation=logistic, iterate=last, outcome_by_arm=False, patience=False, sampling=declared, step_bound=none, stopping=relative, target_weights=False, targeting=iterative, treatment_adjustment=False`
+- O57 `conditional_form=arm_mean, fluctuation=logistic, iterate=last, outcome_by_arm=False, patience=False, sampling=fitted, step_bound=none, stopping=relative, target_weights=False, targeting=iterative, treatment_adjustment=False`
+- O58 `conditional_form=arm_mean, fluctuation=logistic, iterate=last, outcome_by_arm=False, patience=False, prevalence=declared, step_bound=none, stopping=relative, target_weights=False, targeting=iterative, treatment_adjustment=False`
+- O59 `cluster_count=2000, cluster_size=1.0/6.66, conditional_form=arm_mean, fluctuation=logistic, iterate=last, outcome_by_arm=False, patience=False, prevalence=declared, step_bound=none, stopping=relative, target_weights=False, targeting=iterative, treatment_adjustment=False`
+- O60 `conditional_form=arm_mean, dictionary=sieve, fluctuation=logistic, iterate=last, outcome_by_arm=False, patience=False, representer=direct, step_bound=none, stopping=relative, submodel=covariate, target_weights=False, targeting=iterative, treatment_adjustment=False, tuning=theorem`
+- O61 `conditional_form=arm_mean, dictionary=sieve, fluctuation=logistic, iterate=last, outcome_by_arm=False, patience=False, policy_form=single_covering_piece, representer=direct, step_bound=none, stopping=relative, submodel=covariate, target_weights=False, targeting=iterative, treatment_adjustment=False, tuning=theorem`
+- O62 `dose_atoms=False, fitted_policy=False, hazard_pooling=node, isotonic=False, iterate=last, later_covariates=False, markov_order=False, node_bounds=False, normalization=None, ratio=density, ratio_trim=False, step_bound=none, stopping=relative, survival_model=iterated_mean, targeting=iterative, tuned_atoms=False, tuned_cap=False`
+- O63 `cluster_count=100, cluster_size=1.0/1.0, dose_atoms=False, fitted_policy=False, hazard_pooling=node, isotonic=False, iterate=last, later_covariates=False, markov_order=False, node_bounds=False, normalization=None, ratio=density, ratio_trim=False, step_bound=none, stopping=relative, survival_model=iterated_mean, targeting=iterative, tuned_atoms=False, tuned_cap=False`
+- O64 `cluster_count=60, cluster_size=1.0/1.0, dose_atoms=False, fitted_policy=False, hazard_pooling=node, isotonic=False, iterate=last, later_covariates=False, markov_order=False, node_bounds=False, normalization=None, ratio=density, ratio_trim=False, step_bound=none, stopping=relative, survival_model=iterated_mean, targeting=iterative, tuned_atoms=False, tuned_cap=False`
+- O65 `cluster_count=20, cluster_size=2.56/2.56, dose_atoms=False, fitted_policy=False, hazard_pooling=node, isotonic=False, iterate=last, later_covariates=False, markov_order=False, node_bounds=False, normalization=None, ratio=density, ratio_trim=False, step_bound=none, stopping=relative, survival_model=iterated_mean, targeting=iterative, tuned_atoms=False, tuned_cap=False`
+- O66 `cluster_count=20, cluster_size=2.76/2.76, dose_atoms=False, fitted_policy=False, hazard_pooling=node, isotonic=False, iterate=last, later_covariates=False, markov_order=False, node_bounds=False, normalization=None, ratio=density, ratio_trim=False, step_bound=none, stopping=relative, survival_model=iterated_mean, targeting=iterative, tuned_atoms=False, tuned_cap=False`
+- O67 `density_learner_family=known, dose_atoms=False, fitted_policy=False, hazard_pooling=node, isotonic=False, iterate=last, later_covariates=False, markov_order=False, node_bounds=False, normalization=None, ratio=density, ratio_trim=False, step_bound=none, stopping=relative, survival_model=iterated_mean, targeting=iterative, tuned_atoms=False, tuned_cap=False`
+- O68 `density_bins=320, density_learner=known, dose_atoms=False, fitted_policy=False, hazard_pooling=node, isotonic=False, iterate=last, later_covariates=False, markov_order=False, node_bounds=False, normalization=None, ratio=density, ratio_trim=False, step_bound=none, stopping=relative, survival_model=iterated_mean, targeting=iterative, tuned_atoms=False, tuned_cap=False`
+- O69 `dose_atoms=False, fitted_policy=False, hazard_pooling=node, isotonic=False, iterate=last, later_covariates=False, markov_order=False, node_bounds=False, normalization=None, ratio=density, ratio_trim=False, rr_delta=0.25/1.0, step_bound=none, stopping=relative, survival_model=iterated_mean, targeting=iterative, tuned_atoms=False, tuned_cap=False`
+- O70 `density_learner_family=known, dose_atoms=True, fitted_policy=False, hazard_pooling=node, isotonic=False, iterate=last, later_covariates=False, markov_order=False, node_bounds=False, normalization=None, ratio=density, ratio_trim=False, step_bound=none, stopping=relative, survival_model=iterated_mean, targeting=iterative, tuned_atoms=False, tuned_cap=False`
+- O71 `cluster_count=25, cluster_size=1.0/1.0, dose_atoms=False, fitted_policy=False, hazard_pooling=node, isotonic=False, iterate=last, later_covariates=False, markov_order=False, node_bounds=False, normalization=None, ratio=density, ratio_trim=False, step_bound=none, stopping=relative, survival_model=iterated_mean, targeting=iterative, tuned_atoms=False, tuned_cap=False`
+- O72 `dose_atoms=False, fitted_policy=False, hazard_pooling=node, isotonic=False, iterate=last, later_covariates=False, markov_order=False, node_bounds=False, normalization=None, ratio=density, ratio_trim=False, step_bound=none, stopping=relative, survival_model=hazard, targeting=iterative, tuned_atoms=False, tuned_cap=False`
+- O73 `dose_atoms=False, fitted_policy=False, hazard_pooling=node, isotonic=False, iterate=last, later_covariates=False, markov_order=False, node_bounds=False, normalization=None, ratio=density, ratio_trim=False, step_bound=none, stopping=relative, survival_model=hazard, targeting=one_step, tuned_atoms=False, tuned_cap=False`
+- O74 `cluster_count=25, cluster_size=1.0/1.0, dose_atoms=False, fitted_policy=False, hazard_pooling=node, isotonic=False, iterate=last, later_covariates=False, markov_order=False, node_bounds=False, normalization=None, ratio=density, ratio_trim=False, step_bound=none, stopping=relative, survival_model=hazard, targeting=one_step, tuned_atoms=False, tuned_cap=False`
+- O75 `cluster_count=25, cluster_size=1.0/1.0, dose_atoms=False, fitted_policy=False, hazard_pooling=node, isotonic=False, iterate=last, later_covariates=False, markov_order=False, node_bounds=False, normalization=None, ratio=density, ratio_trim=False, step_bound=none, stopping=relative, survival_model=hazard, targeting=iterative, tuned_atoms=False, tuned_cap=False`
+- O76 `dose_atoms=False, fitted_policy=False, hazard_pooling=node, isotonic=True, iterate=last, later_covariates=False, markov_order=False, node_bounds=False, normalization=None, ratio=density, ratio_trim=False, step_bound=none, stopping=relative, survival_model=iterated_mean, targeting=iterative, tuned_atoms=False, tuned_cap=False`
+- O77 `dose_atoms=False, fitted_policy=False, hazard_pooling=node, isotonic=False, iterate=last, later_covariates=False, markov_order=False, node_bounds=False, normalization=None, ratio=density, ratio_trim=False, step_bound=none, stopping=relative, survival_model=iterated_mean, targeting=iterative, tilt_ratio=2.0, tuned_atoms=False, tuned_cap=False`
+- O78 `cluster_count=200, cluster_size=1.0/1.0, dose_atoms=False, fitted_policy=False, hazard_pooling=node, isotonic=False, iterate=last, later_covariates=False, markov_order=False, node_bounds=False, normalization=None, ratio=density, ratio_trim=False, step_bound=none, stopping=relative, survival_model=iterated_mean, targeting=iterative, tuned_atoms=False, tuned_cap=False`
+- O79 `cluster_count=20, cluster_size=1.0/1.0, dose_atoms=False, fitted_policy=False, hazard_pooling=node, isotonic=False, iterate=last, later_covariates=False, markov_order=False, node_bounds=False, normalization=None, ratio=density, ratio_trim=False, step_bound=none, stopping=relative, survival_model=iterated_mean, targeting=iterative, tuned_atoms=False, tuned_cap=False`
+- O80 `cluster_count=800, cluster_size=1.0/1.0, dose_atoms=False, fitted_policy=False, hazard_pooling=node, isotonic=False, iterate=last, later_covariates=False, markov_order=False, node_bounds=False, normalization=None, ratio=density, ratio_trim=False, step_bound=none, stopping=relative, survival_model=iterated_mean, targeting=iterative, tilt_ratio=2.0, tuned_atoms=False, tuned_cap=False`
+- O81 `dose_atoms=False, fitted_policy=False, hazard_pooling=node, isotonic=False, iterate=last, later_covariates=False, markov_order=False, node_bounds=False, normalization=hajek, ratio=density, ratio_trim=False, step_bound=none, stopping=relative, survival_model=iterated_mean, targeting=iterative, tuned_atoms=False, tuned_cap=False`
+- O82 `dose_atoms=False, fitted_policy=False, hazard_pooling=node, isotonic=False, iterate=last, later_covariates=False, markov_order=False, node_bounds=False, normalization=horvitz_thompson, ratio=density, ratio_trim=False, step_bound=none, stopping=relative, survival_model=iterated_mean, targeting=iterative, tuned_atoms=False, tuned_cap=False`
+- O83 `covariate_features=False`
+- O84 `covariate_features=True`
+- O85 `cluster_count=200, cluster_size=1.0/1.0, covariate_features=False`
+- O86 `covariate_features=False, outer_folds=2, repeats=11, split_source=drawn, units=500`
+- O87 `covariate_features=True, outer_folds=2, repeats=11, split_source=drawn, units=500`
+- O88 `dose_atoms=False, fitted_policy=False, hazard_pooling=node, isotonic=False, iterate=last, later_covariates=False, markov_order=False, node_bounds=False, normalization=None, ratio=classifier, ratio_trim=False, step_bound=none, stopping=relative, survival_model=iterated_mean, targeting=iterative, tuned_atoms=False, tuned_cap=False`
+- O89 `density_learner_family=donsker, dose_atoms=False, fitted_policy=False, hazard_pooling=node, isotonic=False, iterate=last, later_covariates=False, markov_order=False, node_bounds=False, normalization=None, ratio=density, ratio_trim=False, step_bound=none, stopping=relative, survival_model=iterated_mean, targeting=iterative, tuned_atoms=False, tuned_cap=False`
+- O90 `density_learner_family=known, dose_atoms=False, fitted_policy=False, hazard_pooling=node, isotonic=False, iterate=last, later_covariates=False, markov_order=False, node_bounds=False, normalization=None, ratio=density, ratio_trim=False, step_bound=none, stopping=relative, survival_model=iterated_mean, targeting=iterative, tuned_atoms=False, tuned_cap=True`
+- O91 `density_bins=320, density_learner=known, dose_atoms=False, fitted_policy=False, hazard_pooling=node, isotonic=False, iterate=last, later_covariates=False, markov_order=False, node_bounds=False, normalization=None, ratio=density, ratio_trim=False, step_bound=none, stopping=relative, survival_model=iterated_mean, targeting=iterative, tuned_atoms=False, tuned_cap=True`
+- O92 `dose_atoms=False, fitted_policy=False, hazard_pooling=node, isotonic=False, iterate=last, later_covariates=False, markov_order=False, node_bounds=False, normalization=None, ratio=classifier, ratio_trim=False, step_bound=none, stopping=relative, survival_model=iterated_mean, targeting=iterative, tuned_atoms=False, tuned_cap=True`
+- O93 `density_learner_family=known, dose_atoms=True, fitted_policy=False, hazard_pooling=node, isotonic=False, iterate=last, later_covariates=False, markov_order=False, node_bounds=False, normalization=None, ratio=density, ratio_trim=False, step_bound=none, stopping=relative, survival_model=iterated_mean, targeting=iterative, tuned_atoms=True, tuned_cap=True`
+- O94 `density_bins=320, density_learner=known, dose_atoms=True, fitted_policy=False, hazard_pooling=node, isotonic=False, iterate=last, later_covariates=False, markov_order=False, node_bounds=False, normalization=None, ratio=density, ratio_trim=False, step_bound=none, stopping=relative, survival_model=iterated_mean, targeting=iterative, tuned_atoms=True, tuned_cap=True`
+- O95 `density_bins=320, density_learner=known, dose_atoms=False, fitted_policy=True, hazard_pooling=node, isotonic=False, iterate=last, later_covariates=False, markov_order=False, node_bounds=False, normalization=None, ratio=density, ratio_trim=False, step_bound=none, stopping=relative, survival_model=iterated_mean, targeting=iterative, tuned_atoms=False, tuned_cap=False`
+- O96 `density_bins=320, density_learner=known, dose_atoms=False, fitted_policy=False, hazard_pooling=node, isotonic=False, iterate=last, later_covariates=False, markov_order=False, node_bounds=False, normalization=None, ratio=density, ratio_trim=False, step_bound=search, stopping=sample_size, survival_model=iterated_mean, targeting=iterative, tuned_atoms=False, tuned_cap=True`
+- O97 `cluster_count=800, cluster_size=1.0/1.0, dose_atoms=False, fitted_policy=False, hazard_pooling=node, isotonic=False, iterate=last, later_covariates=False, markov_order=False, node_bounds=False, normalization=None, ratio=density, ratio_trim=False, step_bound=none, stopping=relative, survival_model=iterated_mean, targeting=iterative, tuned_atoms=False, tuned_cap=False`
+- O98 `dose_atoms=False, fitted_policy=False, hazard_pooling=pooled, isotonic=False, iterate=last, later_covariates=False, markov_order=False, node_bounds=True, normalization=None, ratio=density, ratio_trim=False, step_bound=none, stopping=relative, survival_model=iterated_mean, targeting=iterative, tuned_atoms=False, tuned_cap=False`
+- O99 `dose_atoms=False, fitted_policy=False, hazard_pooling=pooled, isotonic=False, iterate=last, later_covariates=False, markov_order=False, node_bounds=True, normalization=None, ratio=density, ratio_trim=False, step_bound=none, stopping=relative, survival_model=hazard, targeting=iterative, tuned_atoms=False, tuned_cap=False`
+- O100 `dose_atoms=False, fitted_policy=False, hazard_pooling=node, isotonic=False, iterate=last, later_covariates=False, markov_order=False, node_bounds=False, normalization=None, ratio=density, ratio_trim=False, step_bound=none, stopping=relative, survival_model=iterated_mean, targeting=iterative, tilt_ratio=4.0, tuned_atoms=False, tuned_cap=False`
+- O101 `dose_atoms=False, fitted_policy=False, hazard_pooling=pooled, isotonic=False, iterate=last, later_covariates=False, markov_order=False, node_bounds=False, normalization=None, ratio=density, ratio_trim=False, step_bound=none, stopping=relative, survival_model=hazard, targeting=iterative, tuned_atoms=False, tuned_cap=False`
+- O102 `density_learner_family=donsker, dose_atoms=False, fitted_policy=False, hazard_pooling=node, isotonic=False, iterate=last, later_covariates=False, markov_order=False, node_bounds=False, normalization=None, ratio=density, ratio_trim=False, step_bound=none, stopping=relative, survival_model=hazard, targeting=one_step, tuned_atoms=False, tuned_cap=False`
+- O103 `dose_atoms=False, fitted_policy=False, hazard_pooling=node, isotonic=False, iterate=last, later_covariates=False, markov_order=False, node_bounds=False, normalization=None, ratio=classifier, ratio_trim=False, step_bound=none, stopping=relative, survival_model=hazard, targeting=one_step, tuned_atoms=False, tuned_cap=False`
+- O104 `dose_atoms=False, fitted_policy=False, hazard_pooling=node, isotonic=False, iterate=last, later_covariates=False, markov_order=False, node_bounds=False, normalization=None, ratio=density, ratio_trim=False, replicate_type=BRR, replicate_variance=linearized, step_bound=none, stopping=relative, survival_model=iterated_mean, targeting=iterative, tuned_atoms=False, tuned_cap=False`
+- O105 `dose_atoms=False, fitted_policy=False, hazard_pooling=node, isotonic=False, iterate=last, later_covariates=False, markov_order=False, node_bounds=False, normalization=None, ratio=density, ratio_trim=False, replicate_type=JKn, replicate_variance=linearized, step_bound=none, stopping=relative, survival_model=iterated_mean, targeting=iterative, tuned_atoms=False, tuned_cap=False`
+- O106 `dose_atoms=False, fitted_policy=False, hazard_pooling=node, isotonic=False, iterate=last, later_covariates=False, markov_order=False, node_bounds=False, normalization=None, ratio=density, ratio_trim=False, replicate_type=BRR, replicate_variance=refit, step_bound=none, stopping=relative, survival_model=iterated_mean, targeting=iterative, tuned_atoms=False, tuned_cap=False`
+- O107 `dose_atoms=False, fitted_policy=False, hazard_pooling=node, isotonic=False, iterate=last, later_covariates=False, markov_order=False, node_bounds=False, normalization=None, ratio=density, ratio_trim=False, replicate_type=JKn, replicate_variance=refit, step_bound=none, stopping=relative, survival_model=iterated_mean, targeting=iterative, tuned_atoms=False, tuned_cap=False`
+- O108 `dose_atoms=False, fitted_policy=False, hazard_pooling=node, isotonic=False, iterate=last, later_covariates=True, markov_order=False, node_bounds=False, normalization=None, ratio=density, ratio_trim=False, step_bound=none, stopping=relative, survival_model=hazard, targeting=one_step, tuned_atoms=False, tuned_cap=False`
+- O109 `dose_atoms=False, fitted_policy=False, hazard_pooling=node, isotonic=False, iterate=last, later_covariates=False, markov_order=False, node_bounds=False, normalization=None, ratio=density, ratio_trim=False, step_bound=none, stopping=scaled_var, survival_model=iterated_mean, targeting=iterative, tuned_atoms=False, tuned_cap=False`
+- O110 `dose_atoms=False, fitted_policy=False, hazard_pooling=node, isotonic=False, iterate=last, later_covariates=False, markov_order=False, node_bounds=False, normalization=None, ratio=density, ratio_trim=False, step_bound=none, stopping=scaled_var, survival_model=hazard, targeting=one_step, tuned_atoms=False, tuned_cap=False`
+- O111 `dose_atoms=False, fitted_policy=False, hazard_pooling=node, isotonic=False, iterate=last, later_covariates=False, markov_order=False, node_bounds=False, normalization=None, ratio=density, ratio_trim=False, step_bound=none, stopping=sample_size, survival_model=iterated_mean, targeting=iterative, tuned_atoms=False, tuned_cap=False`
+- O112 `dose_atoms=False, fitted_policy=False, hazard_pooling=node, isotonic=False, iterate=last, later_covariates=False, markov_order=False, node_bounds=False, normalization=None, ratio=density, ratio_trim=False, step_bound=none, stopping=sample_size, survival_model=hazard, targeting=one_step, tuned_atoms=False, tuned_cap=False`
+- O113 `dose_atoms=False, fitted_policy=False, hazard_pooling=node, isotonic=False, iterate=last, later_covariates=False, markov_order=False, node_bounds=False, normalization=None, ratio=density, ratio_trim=True, step_bound=none, stopping=relative, survival_model=iterated_mean, targeting=iterative, tuned_atoms=False, tuned_cap=False`
+- O114 `dose_atoms=False, fitted_policy=False, hazard_pooling=node, isotonic=False, iterate=last, later_covariates=False, markov_order=False, node_bounds=False, normalization=None, ratio=density, ratio_trim=True, step_bound=none, stopping=relative, survival_model=hazard, targeting=iterative, tuned_atoms=False, tuned_cap=False`
+- O115 `dose_atoms=False, fitted_policy=False, hazard_pooling=node, isotonic=False, iterate=last, later_covariates=False, markov_order=False, node_bounds=False, normalization=None, ratio=density, ratio_trim=True, step_bound=none, stopping=relative, survival_model=hazard, targeting=one_step, tuned_atoms=False, tuned_cap=False`
+- O116 `dose_atoms=False, fitted_policy=False, hazard_pooling=node, isotonic=False, iterate=last, later_covariates=False, markov_order=True, node_bounds=False, normalization=None, ratio=density, ratio_trim=False, step_bound=none, stopping=relative, survival_model=iterated_mean, targeting=iterative, tuned_atoms=False, tuned_cap=False`
+- O117 `covariate_features=True, markov_order=False, nodes=1/2, pre_node_censoring=False`
+- O118 `covariate_features=True, markov_order=False, nodes=1/2/3, pre_node_censoring=False`
+- O119 `covariate_features=True, markov_order=False, nodes=1/2/3, pre_node_censoring=True`
+- O120 `covariate_features=True, markov_order=False, nodes=1/2, pre_node_censoring=True`
+- O121 `dictionary=none, dose_atoms=False, fitted_policy=False, fluctuation=logistic, hazard_pooling=node, isotonic=False, iterate=last, later_covariates=False, markov_order=False, node_bounds=False, normalization=None, ratio=density, ratio_trim=False, representer=analytic, step_bound=none, stopping=relative, submodel=covariate, survival_model=iterated_mean, targeting=iterative, tuned_atoms=False, tuned_cap=False`
+- O122 `dictionary=sieve, dose_atoms=False, fitted_policy=False, fluctuation=logistic, hazard_pooling=node, isotonic=False, iterate=last, later_covariates=False, markov_order=False, node_bounds=False, normalization=None, ratio=density, ratio_trim=False, representer=direct, step_bound=none, stopping=relative, submodel=covariate, survival_model=iterated_mean, targeting=iterative, tuned_atoms=False, tuned_cap=False, tuning=theorem`
+- O123 `dose_atoms=False, fitted_policy=False, hazard_pooling=node, isotonic=False, iterate=last, joint_initial=stack, joint_learner=deep_ltmle, later_covariates=False, markov_order=False, node_bounds=False, normalization=None, ratio=density, ratio_trim=False, step_bound=none, stopping=relative, survival_model=iterated_mean, targeting=iterative, tuned_atoms=False, tuned_cap=False`
+
+## Journey reports
+
+### B1. Hospital outcomes
+
+At the requested 200,000 patients and 150 covariates, including a 40-level code, the [two full-size weighted clustered fits](external-follow-up-audit/runs/B1/full.txt) gave ATE 0.01345 [0.0112, 0.0157] and risk ratio 1.630 [1.508, 1.761], against 0.012 and 1.545. Both read experimental, capped no observations and left the frame unchanged. The fuller downstream check used a separate smaller sample. At 5,000 patients, 120 unequal hospitals (22 effective), 12 adjustment variables including a 40-level code and sampling weights, 4,249 outcomes were observed. The ATE was 0.0123 [−0.0008, 0.0255] against 0.012. The risk ratio was 1.64 [1.00, 2.68] against 1.545. Both read experimental through the forest notes. Support reported no capping and balance ran. The z benchmark ran on the ATE and appropriately refused the ratio. Three draws exercised the default refutation set, with the ratio named explicitly after deferral. The table and summary round-tripped. A reader should keep both results qualified, especially given few effective hospitals. EFA-003 matters if labels are text.
+
+[Probe files](external-follow-up-audit/probes/B1/). [Observed output](external-follow-up-audit/runs/B1/).
+
+### B2. Marketing uplift
+
+At 2,000 customers and 20 covariates, a t(3) disturbance prompted the documented refusal without known bounds. For a second law with that disturbance capped symmetrically at 20, CatBoost (12 iterations, depth 4, one thread) gave 0.435 and 0.830 against 0.4 and 0.8. The forest plot marked the fit experimental. The EP learner and gain curve required an explicit arm pair, then ran for 2 versus 0. The fold-evaluated rule value was 0.864. The external score’s AUTOC was 0.973. The two exposure indicators ask one-vs-rest questions and ranking warned about overlap. The original estimate survived serialization. A reader should distinguish ranking from the original arm contrasts.
+
+[Probe files](external-follow-up-audit/probes/B2/). [Observed output](external-follow-up-audit/runs/B2/).
+
+### B3. Trial with external controls
+
+The synthetic trial had 200 randomized patients and 2,000 external controls with an additive half-unit outcome shift. The known effect was 0.75. The trial-only estimate rounded to 0.69 [0.40, 0.98], compared with 0.6485 [0.36, 0.94] after borrowing. Both were experimental. The support report counted the groups correctly and overlap notes distinguished initial and updated probabilities. Refutation and sensitivity named why a selected projection precludes the requested analyses. Summary and table survived serialization. A careful reader can hedge the effect correctly if they heed the projection caveat. EFA-008 undermines that caution.
+
+[Probe files](external-follow-up-audit/probes/B3/). [Observed output](external-follow-up-audit/runs/B3/).
+
+### B4. Treatment over time
+
+The [50,000-person analysis](external-follow-up-audit/runs/B4/visits-50000.txt) used six decisions, evolving covariates, dropout and terminal death scored as failure. The static and dynamic contrasts were 0.1656 and 0.0828 by construction. LTMLE gave 0.1838 and 0.0904. SDR gave 0.1834 and 0.0912. Both marked inference experimental and withheld intervals after cumulative truncation. The MSM slope was 0.0305 against 0.0276 per visit. A 1 KiB budget refused before fitting. Both tables and summaries round-tripped. After the multi-target refutation requested an explicit contrast, the [named placebo](external-follow-up-audit/runs/B4/named.txt) on the 2,500-person pilot ran with two draws and warned about truncation and sparse influence. That pilot had LTMLE estimates 0.0028 and −0.169. One draw at each size establishes neither bias nor precision. A reader should withhold a directional claim from these fits.
+
+[Probe files](external-follow-up-audit/probes/B4/). [Observed output](external-follow-up-audit/runs/B4/).
+
+### B5. Time to event
+
+At n=1,800, four possible event times, two causes and administrative censoring, the known four-period relapse risk ratio was 0.6992. Continuous time gave 0.6617. The two restricted-mean differences were 0.5427 and 0.5451. Continuous plot notes distinguished support at time 2, experimental at 4, and the experimental band. Two placebo draws were descriptive. The discrete contrast fit reported no arm risks and requested a cause for plotting. Summary and table round trips matched. A careful reader could hedge, but the suggested E-value selection was impossible (EFA-009).
+
+[Probe files](external-follow-up-audit/probes/B5/). [Observed output](external-follow-up-audit/runs/B5/).
+
+### B6. Dose and mediation
+
+For 1,250 independent uniform doses with mean response 0.6 times dose, the bounded-outcome fit reported 0.1107 for the capped shift and six curve rows for three doses and two bandwidths. The plot distinguished experimental inference. The table carried both pointwise and simultaneous limits. Save/load comparisons matched. The unbounded pilot had correctly requested known bounds. The bounded law used independent uniform disturbances and known limits from the design. A reader should stop at the mediation refusal, despite its suggested next step (EFA-010).
+
+[Probe files](external-follow-up-audit/probes/B6/). [Observed output](external-follow-up-audit/runs/B6/).
+
+## Regression of earlier fixes
+
+Across the 115 prior blockers and majors, 671 targeted pytest cases passed. The test-to-topic index links them to 80 IDs. The other 35 have no completed test in this index. Each ID is shown below, including the ones without evidence. These counts describe partial regression coverage.
+
+R uses the original finding ID as the unit of accounting. [First batch](external-follow-up-audit/runs/R/witnesses.tsv), [continuation](external-follow-up-audit/runs/R/remaining.tsv), [additional cases](external-follow-up-audit/runs/R/focused.tsv) and [final selections](external-follow-up-audit/runs/R/tail.tsv) list the exact test selectors and outcomes. Each result can concern more than one ID. File-level associations include neighboring cases and measure test activity only. They do not establish that the historical scripts ran or all variants passed.
+
+From the plans root, use `python -B external-review/external-follow-up-audit/probes/R/replay.py ../efa-src`, then `--remaining` for the part after the continuous MSM file, and `python -B external-review/external-follow-up-audit/probes/R/focused.py ../efa-src` for the additional cases. The first batch stopped after the row-constant memory case in the continuous MSM tests. The continuation limits repeated parameter grids to two cases per test, the focused selection to one. The continuation stopped after the observed-law tests, with no result for the following g-formula cases. The command `python -B external-review/external-follow-up-audit/probes/R/tail.py ../efa-src` selects up to four distinct scenarios per later file plus reordering and narrow-bound witnesses. See the TSV records for exactly which cases completed. No registered study was rerun. In particular X151-F5/F18 have a different mechanism from EFA-001. The separate unused-column finding EFA-011 extends a prior **minor**, X147-F5, outside this table.
+
+Run `python -B external-review/external-follow-up-audit/probes/R/variants.py` for two independent coding checks. [The signed direct effects](external-follow-up-audit/runs/R/variants.txt) were 0.3982 and −0.4072, exactly invariant at offsets 0, 1 and 10. Weighting by a baseline covariate preserved that invariance at 0.3914 and −0.4109. Swapping the held level changes sign in every case. A modifier named for a pair or triple interaction was refused. Changing the separator to a period allowed the noncolliding case. Other variant entries use the cases named in the TSV files.
+
+| earlier id | still reproduces? | close variant fails? | EFA id |
+| --- | --- | --- | --- |
+| X146-F1 | Related checks 18 passed, full replay unverified | Unverified | — |
+| X146-F2 | Unrun | Unverified | — |
+| X146-F3 | Related checks 18 passed, full replay unverified | Unverified | — |
+| X146-F8 | Unrun | Unverified | — |
+| X146-F9 | Unrun | Unverified | — |
+| X147-F1 | Unrun | Unverified | — |
+| X147-F2 | Related checks 4 passed, full replay unverified | Unverified | — |
+| X147-F3 | Related checks 3 passed, full replay unverified | No in numeric NaN, nullable integer and polars null cases | — |
+| X149-F1 | Related checks 7 passed, full replay unverified | Unverified | — |
+| X150-F8 | Unrun | Unverified | — |
+| X151-F1 | Unrun | Unverified | — |
+| X151-F2 | Related checks 2 passed, full replay unverified | Unverified | — |
+| X151-F4 | Unrun | Unverified | — |
+| X151-F5 | Known open per brief, no independent rerun | Unverified | — |
+| X151-F6 | Unrun | Unverified | — |
+| X151-F11 | Unrun | Unverified | — |
+| X151-F12 | Unrun | Unverified | — |
+| X151-F15 | Related checks 1 passed, full replay unverified | Unverified | — |
+| X151-F16 | Unrun | Unverified | — |
+| X151-F17 | Unrun | Unverified | — |
+| X151-F18 | Known open per brief, no independent rerun | Unverified | — |
+| X152-F1 | Related checks 24 passed, full replay unverified | Unverified | — |
+| X152-F2 | No, signed effects agree under 0/1 and 1/2 codes | No, weighted 1/2 and 10/11 levels | — |
+| X152-F4 | Related checks 19 passed, full replay unverified | No in tested in-sample and cross-fitted cases | — |
+| X153-F1 | Related checks 7 passed, full replay unverified | Unverified | — |
+| X153-F2 | Related checks 7 passed, full replay unverified | Unverified | — |
+| X153-F8 | Related checks 6 passed, full replay unverified | Unverified | — |
+| X154-F1 | Unrun | Unverified | — |
+| X154-F2 | Unrun | Unverified | — |
+| X154-F6 | Related checks 1 passed, full replay unverified | Unverified | — |
+| X155-F1 | Related checks 1 passed, full replay unverified | Unverified | — |
+| X155-F2 | Related checks 2 passed, full replay unverified | Unverified | — |
+| X155-F4 | Related checks 2 passed, full replay unverified | Unverified | — |
+| X155-F5 | Related checks 1 passed, full replay unverified | Unverified | — |
+| X156-F1 | Related checks 4 passed, full replay unverified | Unverified | — |
+| X156-F6 | Related checks 11 passed, full replay unverified | Unverified | — |
+| X156-F8 | Related checks 19 passed, full replay unverified | Unverified | — |
+| X157-F1 | Related checks 4 passed, full replay unverified | Unverified | — |
+| X157-F2 | Related checks 4 passed, full replay unverified | Unverified | — |
+| X157-F3 | Related checks 21 passed, full replay unverified | Unverified | — |
+| X157-F6 | Unrun | Unverified | — |
+| X157-F7 | Unrun | Unverified | — |
+| X157-F10 | Unrun | Unverified | — |
+| X158-F1 | Unrun | Unverified | — |
+| X158-F2 | Related checks 26 passed, full replay unverified | Unverified | — |
+| X158-F6 | Related checks 18 passed, full replay unverified | Unverified | — |
+| X158-F7 | Related checks 2 passed, full replay unverified | Unverified | — |
+| X158-F8 | Related checks 2 passed, full replay unverified | Unverified | — |
+| X158-F9 | Unrun | Unverified | — |
+| X159-F1 | Related checks 1 passed, full replay unverified | Unverified | — |
+| X159-F3 | Related checks 7 passed, full replay unverified | Unverified | — |
+| X159-F4 | No, pairwise collision refused | No, also refuses a triple interaction collision | — |
+| X159-F5 | Related checks 1 passed, full replay unverified | Unverified | — |
+| X159-F6 | Related checks 1 passed, full replay unverified | Unverified | — |
+| X160-F2 | Related checks 4 passed, full replay unverified | Unverified | — |
+| X161-F1 | Related checks 2 passed, full replay unverified | No in two- and three-arm rule design checks | — |
+| X161-F5 | Related checks 4 passed, full replay unverified | Unverified | — |
+| X162-F1 | Related checks 2 passed, full replay unverified | Unverified | — |
+| X162-F2 | Related checks 12 passed, full replay unverified | Unverified | — |
+| X162-F9 | Related checks 4 passed, full replay unverified | Unverified | — |
+| X163-F1 | Related checks 24 passed, full replay unverified | Unverified | — |
+| X163-F4 | Related checks 37 passed, full replay unverified | Unverified | — |
+| X163-F6 | Related checks 37 passed, full replay unverified | Unverified | — |
+| X163-F7 | Related checks 9 passed, full replay unverified | Unverified | — |
+| X163-F8 | Related checks 8 passed, full replay unverified | No in classifier refusal checks including g-formula | — |
+| X163-F9 | Related checks 26 passed, full replay unverified | Unverified | — |
+| X163-F10 | Unrun | Unverified | — |
+| X164-F1 | Related checks 6 passed, full replay unverified | Unverified | — |
+| X164-F3 | Related checks 6 passed, full replay unverified | No in binding step-bound refit check | — |
+| X164-F5 | Unrun | Unverified | — |
+| X164-F6 | Unrun | Unverified | — |
+| X165-F1 | Unrun | Unverified | — |
+| X165-F2 | Related checks 2 passed, full replay unverified | Unverified | — |
+| X165-F10 | Unrun | Unverified | — |
+| X165-F11 | Related checks 12 passed, full replay unverified | Unverified | — |
+| X166-F1 | Unrun | Unverified | — |
+| X166-F8 | Related checks 1 passed, full replay unverified | Unverified | — |
+| X166-F9 | Related checks 1 passed, full replay unverified | Unverified | — |
+| X167-F1 | Unrun | Unverified | — |
+| X168-F4 | Related checks 37 passed, full replay unverified | Unverified | — |
+| X168-F5 | Unrun | Unverified | — |
+| X168-F6 | Related checks 2 passed, full replay unverified | Unverified | — |
+| X168-F7 | Related checks 1 passed, full replay unverified | Unverified | — |
+| X169-F1 | Related checks 1 passed, full replay unverified | Unverified | — |
+| X169-F2 | Related checks 1 passed, full replay unverified | Unverified | — |
+| X170-F3 | Related checks 2 passed, full replay unverified | No in canonical and no-retention block checks | — |
+| X170-F4 | Unrun | Unverified | — |
+| X171-F5 | Unrun | Unverified | — |
+| X171-F6 | Related checks 1 passed, full replay unverified | Unverified | — |
+| X171-F8 | Related checks 1 passed, full replay unverified | Unverified | — |
+| X172-F1 | Related checks 8 passed, full replay unverified | Unverified | — |
+| X172-F2 | Related checks 6 passed, full replay unverified | Unverified | — |
+| X172-F10 | No, the W-only control is refused | Yes, treatment alias produces a contradictory explanation | EFA-012 |
+| X172-F11 | Related checks 5 passed, full replay unverified | Unverified | — |
+| X173-F1 | Related checks 2 passed, full replay unverified | No in ten-draw and loose-band cases | — |
+| X173-F5 | Related checks 4 passed, full replay unverified | Unverified | — |
+| X175-F1 | Unrun | Unverified | — |
+| X175-F2 | Related checks 1 passed, full replay unverified | Unverified | — |
+| X176-F1 | Related checks 2 passed, full replay unverified | Unverified | — |
+| X176-F2 | Related checks 1 passed, full replay unverified | Unverified | — |
+| X176-F3 | Related checks 4 passed, full replay unverified | Unverified | — |
+| X176-F4 | Related checks 1 passed, full replay unverified | Unverified | — |
+| X177-F4 | Related checks 63 passed, full replay unverified | Unverified | — |
+| X178-F1 | Related checks 28 passed, full replay unverified | Unverified | — |
+| X178-F2 | Related checks 1 passed, full replay unverified | Unverified | — |
+| X178-F3 | Related checks 4 passed, full replay unverified | Unverified | — |
+| X179-F1 | Related checks 1 passed, full replay unverified | Unverified | — |
+| X179-F4 | Unrun | Unverified | — |
+| X179-F7 | Unrun | Unverified | — |
+| X181-F4 | Related checks 101 passed, full replay unverified | Unverified | — |
+| X182-F5 | Related checks 2 passed, full replay unverified | Unverified | — |
+| X182-F7 | Unrun | Unverified | — |
+| X182-F10 | Related checks 1 passed, full replay unverified | Unverified | — |
+| X182-F13 | Related checks 32 passed, full replay unverified | Unverified | — |
+| X182-F18 | Related checks 2 passed, full replay unverified | No in unequal-cluster and weight-mass checks | — |
+
+## Coverage
+
+| workstream | covered in depth | skimmed | not covered (and why) |
+| --- | --- | --- | --- |
+| [A](external-follow-up-audit/A.md) | README, installation, quickstart, assessment, conditional-effects, data-design, estimands, inference on both installations (55 blocks each), nine estimands via available_methods, five group signatures on checkout, static binding across 641 examples on both installations | Prior audits screened for overlap | 60 pages per install await A-1. No statistical study or scale run, both outside A |
+| [B1](external-follow-up-audit/B1.md) | Weighted MAR outcomes, cluster inference, overlap, balance, benchmark and plot | Three refutation draws per test | Full refutation budget, plots, balance and sensitivity at 200k × 150. These operations were piloted at 5k × 12 due to shared execution costs. |
+| [B2](external-follow-up-audit/B2.md) | Unbounded refusal, bounded-law multi-arm CatBoost, EP, learned rule, score, ranking | Post-fit tools on the ATE | 1M × 300, full CatBoost workload and full refutations. The input alone is 2.4 GB in float64 before copies and refits. |
+| [B3](external-follow-up-audit/B3.md) | Trial vs adaptive comparison, support, overlap, assessment, sensitivity and refutation refusals, save/load | — | No repeated-sampling check of model selection in this single journey. |
+| [B4](external-follow-up-audit/B4.md) | Static and dynamic contrasts, SDR, regimen MSM, memory refusal, serialization | Two-draw named placebo on pilot | Full-size longitudinal refutations and death as a separate absorbing state. The law encoded terminal death in the endpoint. |
+| [B5](external-follow-up-audit/B5.md) | Tied competing risks, RMST, risk ratio selection, placebo, diagnostic reports, plots and serialization | — | 100k and distinct-time scaling not established by the 1,800-person pilot. |
+| [B6](external-follow-up-audit/B6.md) | Continuous shift, two bandwidths, simultaneous and pointwise table, plot, same-frame mediation request | — | No direct or indirect estimate because the design requires discrete treatment. |
+| [C](external-follow-up-audit/C.md) | String, categorical, boolean, nullable and numeric treatment, weights × clusters, index, order, learner retention, Arrow and polars | — | Incomplete crossing of repeated CV, nuisance pipelines and parallelism. |
+| [D](external-follow-up-audit/D.md) | 459 registered rows, 157 study declarations and committed grids, individual T01.binary and T02.binary fits | Earlier audit and limits by relevant topic, default expressions and route-specific caveats | No full runtime sweep or independent semantic validation of every law, alias, composite citation or interacting default. Static flags can include refused combinations. Bias and coverage simulations belong to E |
+| [E](external-follow-up-audit/E.md) | Ordinary point TMLE ATE, inference stress checks | Prior X151 fixes | Generalization to other estimands or methods requires separate laws and checks |
+| [F](external-follow-up-audit/F.md) | Point EIF, two-fold learner separation and controls | Nine truth paths, signed identities, margins, committed controls | Independent full integration of all nine laws, every gate mutation, all recently changed paths. Registered runs excluded. |
+| [G](external-follow-up-audit/G.md) | Binary point ATE, benchmark, negative controls and E-value worked examples | refutation guide and point calibration study | No new Monte Carlo size or power estimates pending design review. No full replication of the 401(k) or catheterization empirical analyses. |
+| [H1](external-follow-up-audit/H1.md) | Point timing and RSS, fit count, L0 columns and repeated fit equality | CatBoost cold pilot, journey families | Largest sizes, CatBoost warm ladder, other families, paper-by-paper complexity derivations, thread and parallelism audit. Limited shared RAM and pilot cost. |
+| [H2](external-follow-up-audit/H2.md) | Two-node LTMLE and survival timing pilots, combined point assessment with call profile and independent timing | Post-fit cached operations and plotting | Long and survival ladders, joint wide sizes, individual tool peaks, L1 panel fits, complete refit campaign and paper derivations. Limited shared execution capacity. |
+| [R](external-follow-up-audit/R.md) | Two close coding reproductions with positive controls, 671 targeted existing cases | Related tests mapped to 80 prior IDs | No exhaustive independent replay of every original case or variant. Large memory cells and repeated-sampling laws would need separate execution and review. |
+
+[Calculation script](external-follow-up-audit/probes/H1/summarize.py) and [timing summaries](external-follow-up-audit/runs/H1/summary.txt) reproduce the elapsed-time and memory slopes.
+
+The requested cloud environment could not be provisioned. The cloud client rejected the available base environment and the separate app tasks stopped at approval. Local work used the pinned source and a separate clean wheel. The workstream files record what was actually run. Local concurrency was limited. [Direct import and signature checks](external-follow-up-audit/reviews/signatures.md) spanned all 68 executable pages. Runtime checks covered 55 of 641 blocks per installation, leaving 586 blocks including every notebook without a runtime verdict. The B journeys were run by the lead in separate scripts. A run-only worker completed the next paired documentation checkpoint. Fresh reviewers had no author history. No source edits, registered study regeneration or full-suite runs were made.
+
+The six requested journeys were attempted. The largest B5 run and the final set of regression checks are in progress in this checkpoint. B1 reached full size for the two estimates, with post-fit work on a smaller sample. B2 used a reduced size. B4 ran the full 50k panel and used the smaller pilot for the named placebo. B4 scored death as terminal failure. No large joint CatBoost campaign or complete refutation calibration was possible on this host in the observed execution window. Absolute memory copy counts, exhaustive method-by-method complexity derivations from primary papers, and a full concurrency and RNG audit remain open. The 459-row table records evidence and candidate gaps. It cannot establish that every combination of options is reachable or enumerate every semantic mismatch. Unchecked entries give no assurance.
+
+### Independent review
+
+New reviewers reran each critical and major finding. See [E](external-follow-up-audit/reviews/E/README.md), [D](external-follow-up-audit/reviews/D.md), [C](external-follow-up-audit/reviews/C/README.md), [A](external-follow-up-audit/reviews/A.md), [G](external-follow-up-audit/reviews/G.md) and [H2](external-follow-up-audit/reviews/H.md). The E review reran the two alarm cells and the normal comparator. The submitted probe, settings and primary records remain alongside each report.
+
+### Design and pilot exclusions
+
+The preregistrations are [E-1](external-follow-up-audit/briefs/E-1.md), [E-2](external-follow-up-audit/briefs/E-2.md) and [E-3](external-follow-up-audit/briefs/E-3.md). Run [stress.py](external-follow-up-audit/probes/E/stress.py) with the batch arguments in E-3. Truths come directly from the conditional means, independent of cleverly. Each pilot used one draw per cell and a separate seed. No pilot contributes to coverage.
+
+* Cell 6 returned DataError naming W1 and its 100 levels. This agrees with [the documented 50-level cap](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/user-guide/data-design.md#column-names-and-text-columns). Cell 9 tests the cap itself.
+* Cell 7 labelled the result experimental. Reading .ci raised CapabilityError explaining the three-effective-cluster minimum. With sizes 19 × 10 and 310, 500²/(19 × 10² + 310²) = 2.55. Cell 11 instead uses sizes 19 × 20 and 120, with 11.36 effective clusters overall.
+* All remaining cells keep their assigned draws without replacement. The C argument to scikit-learn produced a FutureWarning about deprecation. The JSON counts it separately from inference warnings.
+
+### Monte Carlo results
+
+Each main cell uses 500 independent draws. Coverage h has MCSE sqrt(h(1−h)/m), with m the usable intervals, .00975 at nominal coverage and m=500. The one-sided exact lower-tail Binomial(m,.95) alarm is p<.001. A p in [.0001,.01] triggers one 2,000-draw repeat, with p<.001 required on that repeat. Bias is the mean estimate minus truth and has MCSE sample SD/sqrt(m), with an alarm above 3.5 MCSE absolute. Groups under 500 and lognormal bias are descriptive. No eligible test reached the near-line region. No bias alarm fired. All 5,000 fits returned intervals. Both controls triggered in every full cell. The width mutation halves both distances to the point estimate. The bias mutation shifts estimates by ten sample SD away from truth. See the [per-cell summaries](external-follow-up-audit/probes/E/) for exact probabilities, labels, warnings and control results.
+
+| id | stress | labels | hits/m | coverage (MCSE) | bias (MCSE) | half-width hits |
+| --- | --- | --- | --- | --- | --- | --- |
+| 0 | normal comparator | supported | 478/500 | .956 (.0092) | .000115 (.000196) | 337 |
+| 1 | lognormal | supported | 370/500 | .740 (.0196) | .0694 (.0841) | 280 |
+| 2 | binary risks .01 and .05 | supported | 475/500 | .950 (.00975) | .000630 (.000478) | 362 |
+| 3 | weak overlap, small effective arm | experimental | 467/500 | .934 (.0111) | −.000175 (.00299) | 344 |
+| 4 | p/n=.05 | overall | 477/500 | .954 (.00937) | −.00477 (.00412) | 322 |
+| 4 | p/n=.05 | supported, descriptive | 408/426 | .958 (.00975) | −.00466 (.00433) | 279 |
+| 4 | p/n=.05 | experimental, descriptive | 69/74 | .932 (.0292) | −.00536 (.0125) | 43 |
+| 5 | p/n=.50 | experimental | 353/500 | .706 (.0204) | −.00535 (.00818) | 200 |
+| 8 | strong effect heterogeneity | supported | 479/500 | .958 (.00897) | .000692 (.00280) | 339 |
+| 9 | 50 categorical levels | supported | 474/500 | .948 (.0099) | .00405 (.00282) | 339 |
+| 10 | rare large cost | supported | 320/500 | .640 (.0215) | −.0109 (.0445) | 310 |
+| 11 | unequal cluster sizes | experimental | 496/500 | .992 (.00398) | −.000745 (.00167) | 422 |
+
+The coverage table shows the total for each cell. When a cell has one label, the total and that label's results coincide. In cell 3 the supported-arm floor is 160 effective rows and 248 draws generated PositivityWarning. The lower-tail probability .0664 did not trigger the alarm. In cell 4, 74 draws received experimental labels, with a recorded reason of an effective arm size below 160. In cell 5 all 500 fits read experimental and emitted PositivityWarning even though true g=.5. Its coverage triggered the statistical alarm (p=1.15×10⁻⁶⁹). The fitting regime can overfit heavily at this dimension and the warning and label make this a scorecard caution only. In cell 11 the largest cluster is 4.80 times the mean, beyond the stated 3.34 limit. Its high coverage is descriptive under the one-sided rule.
+
+## Areas that look sound
+
+### Documentation and data handling
+
+The [supplemental signature check](external-follow-up-audit/reviews/signatures.md) parsed 189 Python fences and 452 notebook cells. Each environment resolved 818 of 819 import occurrences and successfully bound 1,234 of 1,235 direct calls. The remaining example explicitly required PyTorch, absent from both environments. Planted import and argument faults were detected. This does not test instance-method dispatch or output. The 66 default values in the five group signatures matched the main settings tables after separating method-specific overrides. All nine arm and population estimands checked listed TMLE. The binary quickstart's two separate plans count 360 candidate fits at defaults and 20 with the explicit learners. The page says that the 360 refers to the omitted-learner case. The README estimate, row count, population truth, covariate list and method count matched on both installations. Changing an expected count from 2,000 to 1,999 and changing an ATE from 1.513 to 1.113 both triggered the text comparator.
+
+Reversing rows and columns moved the point and interval endpoints by less than 2e-16. Arrow, polars, nullable and boolean versions agreed. The deliberately reversed intervention flipped the sign. The weighted reversed endpoints differed from exact reflection by about 1.7e-6, outside the strict probe tolerance, so exact symmetry is inconclusive.
+
+In the same probe the 80-row and 450-row fits fell below the arm effective-size floor and read experimental. Narrow treatment bounds independently changed the label. A matched row alone therefore does not establish that a released estimate will read supported.
+
+### Point estimation and measured study identities
+
+The normal comparator, binary rare-event law, heterogeneous-effect law and 50-level cell passed their coverage and bias checks. Their halved intervals triggered the alarm, as did the planted bias. The two pilot exclusions agreed with documented limits.
+
+Independent algebra supports the point implementation in the checked two-stratum example. The evidence tables support narrower conclusions about the estimator than a universal assurance.
+
+**Independent point check**
+
+Run `python -B external-review/external-follow-up-audit/probes/F/point.py`. See the [observed output](external-follow-up-audit/runs/F/point.txt). The two strata are equally frequent. The observed proportions of treatment are 0.3 and 0.7, and the risks under control and treatment are (0.2, 0.5) and (0.4, 0.6). The ATE is 0.25. Apply [Kennedy, Example 2, final displayed influence function on page 15](https://arxiv.org/pdf/2203.06469#page=15) once per arm and subtract. For treated indicator A, propensity g and risk Q, this gives
+
+`A(Y-Q1)/g − (1-A)(Y-Q0)/(1-g) + Q1-Q0 − 0.25`.
+
+Both arm residuals are nonzero on their respective outcomes, and the last centered term takes both signs. The point fit gave 0.2500000000000001, mean influence 3.38e−17, maximum absolute row discrepancy 7.38e−8 or less. Reversing the control contribution gave maximum error 4.0 and dropping the centered term gave 0.05. In a second check, a unique continuous covariate allowed the logistic learner to count intersections between each training and prediction sample. None of the eight prediction calls with two folds intersected training. All four in-sample calls had 2,000 rows in common. This is one ordinary point route.
+
+**Nine studies**
+
+Run `python -B external-review/external-follow-up-audit/probes/F/evidence.py ../efa-src` from the plans checkout (substitute the pinned library path). Source paths in this paragraph are relative to `tests/studies/`. The draws in `canonical_tmle.py:162-194` use arm-specific means integrated over covariates. The stacked route compares by name in `canonical_cvtmle.py:285`. In `canonical_ltmle.py:238-239,314` the truth comes from the same panel generator, while `canonical_ltmle_survival.py:223-241` computes the risk contrast from separate static and dynamic integrations. `canonical_ltmle_competing.py:258-266` samples finite support and reads its target lookup. `canonical_clustered_tmle.py:39,123-124` restricts the sampler's truths to the two means and ATE. `canonical_weighted_tmle.py:141` sends the population law to `weighted_point_common.py:50-76`, which avoids comparing the weighted estimate to its selected-sample marginal. `canonical_point_survival.py:134,377` enumerates by scenario. `canonical_drtmle.py:244-257` uses the difference of two integrations over the uniform covariate.
+
+Recomputed signed ATE, risk ratio, odds ratio and regimen difference identities wherever the summary reports both operands. All 33 nonzero identities agreed within 1e−9 and rejected deliberate sign reversal. This checks internal consistency and direction. It cannot exclude common errors in both operands. The last four columns summarize the committed property cells. The two control tests overlap. They illustrate detectability, without establishing every control works or every rule passes. The last column divides reported bias margins by absolute truth in positive cells with nonzero truth, including failed cells.
+
+| study | identities | control rows | discriminate bias | upper coverage bound below .90 | largest margin / effect |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| canonical-tmle | 4 | 1 | 1 | 1 | 3.3% |
+| canonical-cvtmle | 4 | 2 | 2 | 2 | 3.7% |
+| canonical-ltmle | 2 | 11 | 5 | 7 | 20.5% |
+| canonical-ltmle-survival | 3 | 18 | 9 | 13 | 48.6% |
+| canonical-ltmle-competing | 6 | 12 | 8 | 11 | 6.5% |
+| clustered-tmle | 1 | 1 | 0 | 1 | 7.8% |
+| weighted-tmle | 3 | 5 | 3 | 5 | 4.6% |
+| point-treatment-survival | 7 | 18 | 2 | 17 | 10.4% |
+| canonical-drtmle | 3 | 6 | 4 | 4 | 19.0% |
+
+The longitudinal survival double-robustness cell `static_t2__both_correct` has truth −0.0234375 and a margin of 0.0113964. Passing the standardized bias criterion alone would allow substantial error relative to that small effect. This is a caveat to interpretation, not an observed error of that size. The DR-TMLE maximum is from a cell which explicitly reports false. No failing gate is being reclassified here.
+
+### Sensitivity calculations and controls
+
+Source checks use [Ding and VanderWeele, Illustration and equation 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC4820664/), the authors’ [EValue worked examples](https://cran.r-project.org/web/packages/EValue/vignettes/unmeasured-confounding.html), [Chernozhukov et al., Theorem 2 and Table 2](https://arxiv.org/pdf/2112.13398) and [Dorn, Guo and Kallus, section 4, equation 9](https://arxiv.org/pdf/2112.11449). The empirical papers require fitted nuisance quantities to reproduce their full tables. The binary calculations here use known cell probabilities.
+
+Run `python -B probes/G/exact.py` from the audit directory. Observations and controls are paired in `runs/G/exact.txt`. No Monte Carlo conclusions follow.
+
+- The E-value conversion matched the authors’ worked examples for RR 3.9 and its nearer limit 1.8 (7.263034 and 3), protective RR 0.8 and 0.91 (1.809017 and 1.428571), and the smoking example 10.73 and 8.02 (20.9478 and 15.5234). RR 1 gives 1. Using the RR alone fails every non-null case. The probe supplies the relevant limit directly.
+- The 4,000-row balanced binary law has arm risks 0.6 and 0.2 at each W. The residual variance is 0.2 and the mean squared representer is 4. Omitted-variable bias vanishes on either zero axis and increases with each strength in the grid, matching the square root of 0.8 times cf_y times cf_d/(1−cf_d). Dropping the denominator gives 0.438 instead of 0.566 at (0.6, 0.4).
+- The six marginal ranges expand from [0.4, 0.4] at gamma 1 to [−0.16, 0.64] at 5, matching the Bernoulli formula. Combining both lower endpoints misses the true zero lower bound at 3 by 0.267.
+- Recording half of every cell and tilting only the treated arm gives `0.1 + 0.5 expit(log(1.5) + gamma)`. The results increase from 0.18437 to 0.55862, passing through 0.4 at zero. Ignoring the tilt fails at every nonzero value. The separate simulated-confounding analysis on an identified fit returns the original 0.4 at zero and 0.18956 after a 25% treatment flip. This is a single stress scenario.
+- A balanced binary control gave contrast 0 and p = 1. Planting a 0.3 difference yielded 0.3 and p below 0.0001. The reports appropriately describe both cases without issuing a verdict. See EFA-012 for an exceptional control. The [published point calibration page](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/refuter-calibration-point.md)’s T2 cell reports 49/50 detections of a confounded control and 44/50 for stale placebo rows. These are the project’s own counts, not an independent replication.
+
+## Open questions
+
+Q1. Should the summary show the tested level when a user changes the confidence level? The 99.9% fit kept the supported label. `docs/user-guide/inference.md:28-29` expressly states that the label is unchanged and the studies checked 95%. This is a documented scope limit.
+
+Q2. What tail assumptions can users substantiate before analysis for an outcome whose most expensive events may never occur in the sample?
+
+Q3. Which refutation verdicts retain their measured operating characteristics beyond the published laws? A deterministic null/alternative pair alone cannot establish that.
