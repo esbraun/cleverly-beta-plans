@@ -1,0 +1,30 @@
+spacing 1 expect treated relapse .08 then .12, control .16 then .24
+                                               estimand       psi
+           cif_regimen[control, relapse @ t=1.2096e+06]  0.239460
+           cif_regimen[control, relapse @ t=1.2096e+06]  0.239460
+             cif_regimen[control, death @ t=1.2096e+06]  0.199460
+             cif_regimen[control, death @ t=1.2096e+06]  0.199460
+           cif_regimen[treated, relapse @ t=1.2096e+06]  0.120264
+           cif_regimen[treated, relapse @ t=1.2096e+06]  0.120264
+             cif_regimen[treated, death @ t=1.2096e+06]  0.200522
+             cif_regimen[treated, death @ t=1.2096e+06]  0.200522
+ate_regimen[treated vs control, relapse @ t=1.2096e+06] -0.119197
+ate_regimen[treated vs control, relapse @ t=1.2096e+06] -0.119197
+  ate_regimen[treated vs control, death @ t=1.2096e+06]  0.001062
+  ate_regimen[treated vs control, death @ t=1.2096e+06]  0.001062
+day 14 treated 0.12026357032981144
+spacing 10 expect treated relapse .08 then .12, control .16 then .24
+                                                estimand       psi
+            cif_regimen[control, relapse @ t=1.2096e+06]  0.161253
+           cif_regimen[control, relapse @ t=1.20961e+06]  0.239460
+              cif_regimen[control, death @ t=1.2096e+06]  0.121586
+             cif_regimen[control, death @ t=1.20961e+06]  0.199460
+            cif_regimen[treated, relapse @ t=1.2096e+06]  0.078627
+           cif_regimen[treated, relapse @ t=1.20961e+06]  0.120264
+              cif_regimen[treated, death @ t=1.2096e+06]  0.118401
+             cif_regimen[treated, death @ t=1.20961e+06]  0.200522
+ ate_regimen[treated vs control, relapse @ t=1.2096e+06] -0.082626
+ate_regimen[treated vs control, relapse @ t=1.20961e+06] -0.119197
+   ate_regimen[treated vs control, death @ t=1.2096e+06] -0.003185
+  ate_regimen[treated vs control, death @ t=1.20961e+06]  0.001062
+day 14 treated 0.07862650334956948
