@@ -55,7 +55,7 @@ S=/tmp/claude-0; mkdir -p $S; ENVF=$S/x151-d1.env
 cat > $ENVF <<EOF
 S=$S; ENVF=$ENVF; SHARD=$SHARD
 RUN=26f467c0c7f3e8d9c40aa21945e555c56c4e7796
-D1_REV=<the commit the coordinator names: the head of plans branch claude/x151-f18-d1>
+D1_REV=b6d96c59418ec25e3cd168ad5650625f3e6e62cf
 CTMLE=/home/user/cleverly-tmle; PLANS=/home/user/cleverly-beta-plans
 PBR=claude/x151-f18-d1-out-$SHARD; BASEREF=main
 P=rows/X151/fixes/F18/d1
