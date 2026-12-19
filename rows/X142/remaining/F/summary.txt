@@ -1,4 +1,0 @@
-(10000, 20) peak 9.16 -> 6.34 ratios [0.75, 0.95, 0.98, 0.88, 0.86] median 0.88 min 0.75 max 0.98 base med s 0.039 same True
-(20000, 100) peak 9.03 -> 6.36 ratios [0.86, 0.88, 0.95, 0.63, 0.79] median 0.86 min 0.63 max 0.95 base med s 0.264 same True
-(100000, 100) peak 9.01 -> 6.36 ratios [0.86, 0.84, 0.86, 0.82, 0.83] median 0.84 min 0.82 max 0.86 base med s 1.322 same True
-(300000, 100) peak 9.01 -> 6.35 ratios [0.88, 0.86, 0.88, 0.85, 0.87] median 0.87 min 0.85 max 0.88 base med s 4.04 same True

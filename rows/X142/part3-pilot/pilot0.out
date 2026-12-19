@@ -1,8 +1,0 @@
-# table_sizes.py runs of 2026-12-16 before pilot1.out (main 49e97c4d unless noted), copied from the terminal
-n=20000 p=100 bins=10 ratio=None: peak 15.48 designs, 18 s
-  table: 13333 rows, 25 hazards, shape (179997, 125), 11.25 designs; traced at return 13.59
-  table: 13333 rows, 25 hazards, shape (179621, 125), 11.23 designs; traced at return 13.67
-  table: 13334 rows, 25 hazards, shape (180304, 125), 11.27 designs; traced at return 13.80
-n=20000 p=100 bins=0 ratio=classifier: peak 4.28 designs, 2 s
-n=20000 p=100 bins=0 ratio=classifier (9y branch 5901e854d8): peak 3.57 designs, 2 s
-# X136 B4 fitted_probe.py fixed 50000 100 on main 49e97c4d (after part 2): peak above start 14.05 designs; kept 2.08; 45s (X136 read 13.47)

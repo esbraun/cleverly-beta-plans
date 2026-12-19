@@ -10,6 +10,7 @@ cleverly-tmle PR merged (UTC).
 
 | completed | row | title | cleverly-tmle PRs | files at |
 | --- | --- | --- | --- | --- |
+| 2026-12-19 | X142 | Continuous-treatment densities and density checks at wide p (scaling review 2026-12-03) | #1184, #1187, #1189, #1190, #1192, #1193, #1194, #1195, #1197, #1198, #1210, #1211, #1213, #1219, #1226, #1228, #1230 | e1bc7d4 |
 | 2026-12-18 | X141 | Wide dictionaries: adaptive TMLE, Riesz representer, blip projection (scaling review 2026-12-03) | #1185, #1196, #1206, #1207, #1209, #1222, #1223 | d330888 |
 | 2026-12-18 | X165 | Learned regimens, separable effects, blip projections and the SNMM (adversarial audit, wave 4) | #1090, #1096, #1138, #1142, #1199, #1201, #1214 | 291f2c1 |
 | 2026-12-18 | X169 | Survival C-TMLE, the risk-curve C-TMLE and SurvivalDRTMLE (adversarial audit, wave 5) | #1133, #1134, #1150, #1205 | 579b79c |
