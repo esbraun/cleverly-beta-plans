@@ -33,14 +33,14 @@ bounds=(-22.,23.)
 r=look('expect .4 and .8',lambda:q.estimate(n_folds=3,random_state=119,q_bounds=bounds,**opts))
 inspect_result(r,refits=False)
 def ep():
-    c=cl.ConditionalContrast(Modifiers(['x'],domains={'x':(-1,1)}))
+    c=cl.ConditionalContrast(Modifiers(['x'],domains={'x':(-1,1)}),treatment=2,reference=0)
     return s.identify(c).estimate('ep',sieve=Sieve(Cosine(['x'],10),size=measured_schedule),
         outcome_by_arm=True,random_state=119,q_bounds=bounds,**opts)
 look('EP multi-arm',ep)
 method=cl.TMLEMethod(models=cl.ModelSpec(**opts),targeting=cl.Targeting(q_bounds=bounds),
                      cross_fitting=cl.CrossFitting(n_folds=3,fold_evaluation=True))
 look('rule',lambda:s.estimate(cl.LearnedRuleValue(),method=method,random_state=119))
-effect=s.identify(cl.ConditionalContrast(Modifiers(['x'],domains={'x':(-1,1)})))
+effect=s.identify(cl.ConditionalContrast(Modifiers(['x'],domains={'x':(-1,1)}),treatment=2,reference=0))
 look('gain',lambda:effect.targeting_curve('score',computed_from=['x'],score_kind='external',
     grid=[.2,.4,.6,.8,1.],random_state=119,q_bounds=bounds,**opts))
 # Separate descriptive one-vs-rest questions, not original arm vs control.
