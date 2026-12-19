@@ -5,11 +5,11 @@
 - cleverly-tmle commit: e42b72ba6b8aea7dde178f4c02ab8eb85654a62e
 - PyPI version checked: handled by A. E used the pinned editable checkout (0.2.11).
 - Machine: Windows 11 build 26300, 16 logical CPUs, 31.7 GiB RAM, Python 3.13.18, NumPy 2.5.5, pandas 3.1.2, scikit-learn 1.10.0. OMP_NUM_THREADS, MKL_NUM_THREADS, OPENBLAS_NUM_THREADS all 1.
-- Time spent: ongoing. Workstreams run: E.
+- Time spent: approximately 0.45 hours. Workstreams run: E.
 
 ## Summary
 
-An ordinary point TMLE interval labelled supported gave a confident wrong sign under randomized treatment and a rare, high-cost outcome. In the lognormal case it covered the true effect in 74% of samples. The same learner specifications and sample size gave 95.6% coverage with Gaussian noise. The models represent the true conditional means in both cases. The evidence gap concerns the interval's finite-sample reliability for this outcome distribution. In the rare-cost mixture coverage fell to 64%.
+An ordinary point TMLE interval labelled supported gave a confident wrong sign under randomized treatment and a rare, high-cost outcome. In the lognormal case it covered the true effect in 74% of samples. The same learner specifications and sample size gave 95.6% coverage with Gaussian noise. The models represent the true conditional means in both cases. The evidence gap concerns the interval's finite-sample reliability for such outcome distributions. In the rare-cost mixture coverage fell to 64%. With 250 adjustment variables for 500 observations coverage fell to 70.6%, but each fit gave a warning and an experimental label.
 
 | id | severity | confidence | lens | area | title |
 | --- | --- | --- | --- | --- | --- |
@@ -20,7 +20,8 @@ An ordinary point TMLE interval labelled supported gave a confident wrong sign u
 | family or tool | high-stakes ready? (yes / with stated caveats / no) | validity | seams | scale envelope reached? | decisive findings |
 | --- | --- | --- | --- | --- | --- |
 | Ordinary point TMLE for an unbounded continuous ATE | no for rare-cost outcomes | 74% coverage under lognormal shocks and 64% in a rare-cost mixture, versus 95.6% in the normal comparator | The result gives no tail caveat | see H1 | E-001 |
-| Point TMLE with weak overlap or very unequal clusters | no coverage assurance | All labels experimental. Weak overlap .934, unequal clusters .992 | Appropriate caveats | see H1 | — |
+| Point TMLE with weak overlap or very unequal clusters | no | All labels experimental. Weak overlap .934, unequal clusters .992 | Appropriate caveats | see H1 | — |
+| Ordinary point TMLE with p/n=.50 | no | 70.6% coverage, all experimental | All 500 gave PositivityWarning | see H1 | Descriptive only under the audit severity rules |
 
 ## Findings
 
@@ -116,7 +117,7 @@ The preregistrations are [E-1](briefs/E-1.md), [E-2](briefs/E-2.md) and [E-3](br
 
 ### Monte Carlo results
 
-Each main cell uses 500 independent draws. Coverage h has MCSE sqrt(h(1−h)/m), with m the usable intervals, .00975 at nominal coverage and m=500. The one-sided exact lower-tail Binomial(m,.95) alarm is p<.001. A p in [.0001,.01] triggers one 2,000-draw repeat, with p<.001 required on that repeat. Bias is the mean estimate minus truth and has MCSE sample SD/sqrt(m), with an alarm above 3.5 MCSE absolute. Groups under 500 and lognormal bias are descriptive. The width mutation halves both distances to the point estimate. The bias mutation shifts estimates by ten sample SD away from truth. See the [per-cell summaries](probes/E/) for exact probabilities, labels, warnings and control results.
+Each main cell uses 500 independent draws. Coverage h has MCSE sqrt(h(1−h)/m), with m the usable intervals, .00975 at nominal coverage and m=500. The one-sided exact lower-tail Binomial(m,.95) alarm is p<.001. A p in [.0001,.01] triggers one 2,000-draw repeat, with p<.001 required on that repeat. Bias is the mean estimate minus truth and has MCSE sample SD/sqrt(m), with an alarm above 3.5 MCSE absolute. Groups under 500 and lognormal bias are descriptive. No eligible test reached the near-line region. No bias alarm fired. All 5,000 fits returned intervals. Both controls triggered in every full cell. The width mutation halves both distances to the point estimate. The bias mutation shifts estimates by ten sample SD away from truth. See the [per-cell summaries](probes/E/) for exact probabilities, labels, warnings and control results.
 
 | id | stress | labels | hits/m | coverage (MCSE) | bias (MCSE) | half-width hits |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -124,15 +125,20 @@ Each main cell uses 500 independent draws. Coverage h has MCSE sqrt(h(1−h)/m),
 | 1 | lognormal | supported | 370/500 | .740 (.0196) | .0694 (.0841) | 280 |
 | 2 | binary risks .01 and .05 | supported | 475/500 | .950 (.00975) | .000630 (.000478) | 362 |
 | 3 | weak overlap, small effective arm | experimental | 467/500 | .934 (.0111) | −.000175 (.00299) | 344 |
+| 4 | p/n=.05 | overall | 477/500 | .954 (.00937) | −.00477 (.00412) | 322 |
+| 4 | p/n=.05 | supported, descriptive | 408/426 | .958 (.00975) | −.00466 (.00433) | 279 |
+| 4 | p/n=.05 | experimental, descriptive | 69/74 | .932 (.0292) | −.00536 (.0125) | 43 |
+| 5 | p/n=.50 | experimental | 353/500 | .706 (.0204) | −.00535 (.00818) | 200 |
+| 8 | strong effect heterogeneity | supported | 479/500 | .958 (.00897) | .000692 (.00280) | 339 |
 | 9 | 50 categorical levels | supported | 474/500 | .948 (.0099) | .00405 (.00282) | 339 |
 | 10 | rare large cost | supported | 320/500 | .640 (.0215) | −.0109 (.0445) | 310 |
 | 11 | unequal cluster sizes | experimental | 496/500 | .992 (.00398) | −.000745 (.00167) | 422 |
 
-In cell 3 the supported-arm floor is 160 effective rows and 248 draws generated PositivityWarning. The lower-tail probability .0664 did not trigger the alarm. In cell 11 the largest cluster is 4.80 times the mean, beyond the stated 3.34 limit. Its high coverage is descriptive under the one-sided rule.
+The coverage table shows the total for each cell. When a cell has one label, the total and that label's results coincide. In cell 3 the supported-arm floor is 160 effective rows and 248 draws generated PositivityWarning. The lower-tail probability .0664 did not trigger the alarm. In cell 4, 74 draws received experimental labels, with a recorded reason of an effective arm size below 160. In cell 5 all 500 fits read experimental and emitted PositivityWarning even though true g=.5. Its coverage triggered the statistical alarm (p=1.15×10⁻⁶⁹). The fitting regime can overfit heavily at this dimension and the warning and label make this a scorecard caution only. In cell 11 the largest cluster is 4.80 times the mean, beyond the stated 3.34 limit. Its high coverage is descriptive under the one-sided rule.
 
 ## Areas that look sound
 
-The normal comparator, binary rare-event law and 50-level cell passed their coverage and bias checks. Their halved intervals triggered the alarm, as did the planted bias. The two pilot exclusions agreed with documented limits.
+The normal comparator, binary rare-event law, heterogeneous-effect law and 50-level cell passed their coverage and bias checks. Their halved intervals triggered the alarm, as did the planted bias. The two pilot exclusions agreed with documented limits.
 
 ## Open questions
 

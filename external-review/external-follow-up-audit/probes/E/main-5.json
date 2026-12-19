@@ -1,0 +1,46 @@
+{
+  "cell": 5,
+  "base": 20261219,
+  "reps": 500,
+  "truth": 0.25,
+  "labels": {
+    "experimental": 500
+  },
+  "warnings": {
+    "FutureWarning": 500,
+    "PositivityWarning": 500
+  },
+  "supported_misses": {},
+  "issues": {},
+  "examples": {
+    "experimental": "Support(label='experimental', reason='The inverse-propensity weights of an arm this estimate reads sit on fewer effective rows than the arm support floor, where no registered study measures the leverage-corrected interval. F44 in docs/roadmap.md holds the measurements. The inverse-propensity weight of an arm it reads sits on about 5 effective rows (floor 160).', evidence=('F44',), row='T01.continuous', limits=())",
+    "FutureWarning": "'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.",
+    "PositivityWarning": "28.8% of units have an estimated treatment probability outside the truncation bounds [0.03598, 0.964] for at least one arm. Those units still contribute, but their contributions use bounded rather than fitted mechanism values and are sensitive to this regularization. Inspect res.diagnostics.support() and res.diagnostics.truncation_curve() before trusting the estimate."
+  },
+  "summaries": {
+    "overall": {
+      "m": 500,
+      "hits": 353,
+      "coverage": 0.706,
+      "mcse": 0.020374690181693564,
+      "p": 1.1498758163411143e-69,
+      "bias": -0.005352704336248222,
+      "bias_mcse": 0.008182137548905,
+      "half_width_hits": 200,
+      "half_width_p": 9.013514999374399e-251,
+      "shifted_abs_bias": 1.8349342803967574
+    },
+    "experimental": {
+      "m": 500,
+      "hits": 353,
+      "coverage": 0.706,
+      "mcse": 0.020374690181693564,
+      "p": 1.1498758163411143e-69,
+      "bias": -0.005352704336248222,
+      "bias_mcse": 0.008182137548905,
+      "half_width_hits": 200,
+      "half_width_p": 9.013514999374399e-251,
+      "shifted_abs_bias": 1.8349342803967574
+    }
+  }
+}
