@@ -18,6 +18,8 @@ library for g and Q (120 draws, the D6 cap; see DRAWS). a10's known-g baseline (
 is its ``known`` variant: the true g swapped into the same fit under the auto bound, which
 reproduces a known-g fit exactly (checked against a8 on D2's Q and against a10k on 2 draws).
 Every arm but a6 and a10 uses D2's outcome learner.
+The unpenalized logistic fits spell "no penalty" as ``C=np.inf``: scikit-learn 1.10 removed
+``penalty=None``, and 1.9 fits the same coefficients under either spelling.
 
 Variants (no refit): ``raw`` (shipped); ``known`` (a10 only: the true g); ``o1k1`` (R1, k_min = 1, no clip under auto: D7 option
 1, Eric's choice); ``o2k1`` (calibrate, then the auto bound); ``o3k1`` (clip raw g at the auto
@@ -293,11 +295,11 @@ def _setup(arm: str, rep: int):
     kw = {"outcome": "Y", "treatment": "A", "covariates": cov}
     est_kw = {"estimands": EST, "cross_fit": arm != "a5", "random_state": rep}
     if arm == "a2":
-        g = LogisticRegression(penalty=None, max_iter=2000)
+        g = LogisticRegression(C=np.inf, max_iter=2000)
     elif arm == "a3":
         g = _select(cov, ["v"], LogisticRegression(max_iter=2000))
     elif arm == "a4":
-        g = _select(cov, ["v"], LogisticRegression(penalty=None, max_iter=2000))
+        g = _select(cov, ["v"], LogisticRegression(C=np.inf, max_iter=2000))
     elif arm == "a6":
         q = _rigid_q()
     elif arm == "a7":
