@@ -179,4 +179,3 @@ The 66 default values in the five group signatures matched the main settings tab
 ## Open questions
 
 The pilot covered seven pages. The A-1 runner completed the eight additional cells of `docs/user-guide/inference.md` without exceptions, output mismatches or stderr on [source](runs/A-1/source/07.json) and [wheel](runs/A-1/wheel/07.json). [A-1](briefs/A-1.md) has 60 pages remaining (586 cells per installation), including every notebook. Method-specific overrides and prose return-type claims were not exhaustively checked. No claim is made about notebook rendering or the TWINS download.
-

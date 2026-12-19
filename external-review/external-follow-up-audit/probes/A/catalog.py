@@ -42,4 +42,3 @@ for name in ["CounterfactualMean","ATE","RiskRatio","OddsRatio","ATT","ATC","Nat
         m=study.identify(getattr(c,name)()).available_methods()
         print(name,[(v.name,v.available) for v in m])
     except Exception as error: print(name,type(error).__name__,error)
-

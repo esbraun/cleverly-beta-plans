@@ -38,5 +38,3 @@ New learner fits, expect 0 0
         6    0.037    0.006    0.198    0.033 _assessment_cache.py:426(_detached)
        18    0.000    0.000    0.189    0.010 _limits.py:23(bound_limits)
        18    0.006    0.000    0.188    0.010 influence.py:3252(interval_reference)
-
-

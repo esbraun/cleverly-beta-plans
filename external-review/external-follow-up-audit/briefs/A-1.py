@@ -43,4 +43,3 @@ for i in range(len(done),count):
     tmp = out.with_suffix(".part")
     tmp.write_text(json.dumps(result,indent=2)+"\n",encoding="utf8")
     tmp.replace(out)
-

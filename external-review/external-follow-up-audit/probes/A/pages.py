@@ -91,4 +91,3 @@ for page,cells,nb in jobs[part::total]:
     if len(sys.argv)>3 and Path(page).stem not in sys.argv[3:]: continue
     record(start=page)
     run(page,cells,nb)
-
