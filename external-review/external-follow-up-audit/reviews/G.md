@@ -1,0 +1,9 @@
+# Independent findings review of G
+
+**G-001 confirmed, S2.** No revision needed. This was the only S1 or S2 finding in G at `3d6779680f7`.
+
+I reran `probes/G/benchmark.py` on `e42b72ba6b8aea7dde178f4c02ab8eb85654a62e` with Windows Python 3.13, `-B`, seed 1 and one thread each for OMP, OpenBLAS and MKL. With treatment and the other covariates held in the regression, adding W1 reduces the reported residual variance from 1.969323361 to 0.986889185. The reduction of 0.982434176 accounts for 49.8869% of the variance available before adding W1. A *second* reduction of that same size would account for 99.5486% of the remaining variance. The latter matches `cf_y`.
+
+I checked whether the guide simply used the paper's definition of strength. [Chernozhukov et al., Appendix E.3](https://arxiv.org/pdf/2112.13398#page=65) compare additive gains. [Appendix E.5, equation (29) and Remark 8](https://arxiv.org/pdf/2112.13398#page=66) give the observed partial share divided by its complement as the proxy at equal gain. The summary of the benchmark and `validation-methods.md:2057-2068` support that reading. The guide at `sensitivity.md:173-178` explicitly attributes almost all the variation left by the other variables to W1 itself. The preceding example prints only the bound summary, omitting the benchmark's with/without table that would expose the discrepancy.
+
+S2 is warranted because the guide tells analysts to use this comparison to judge plausibility and brief a manager. Retain the bound [1.205, 1.721] and its calibration. Changing the bound input to 0.499 would change the hypothetical confounder. The documented scope, cost and standard-error limitations do not address this interpretation. The earlier reviews yielded no duplicate. X175-F3 treats the separate simulated-confounder calibration, X175-F1 a stratum refit and X175-F4 argument checks.
