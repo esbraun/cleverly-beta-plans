@@ -18,3 +18,16 @@ Inputs: the grid records `../run/out/` (branch `claude/x142-h-grid`) and X106 pa
    width cells 1.12 and 1.13 shipped, 1.85 and 1.70 refit.
 Next: allowance refits (GLM now; default library when the last seven cells land), generate.py,
 docs tables, review, PR.
+
+## State 2026-12-19 05:00Z (handoff)
+
+- cleverly-tmle branch `claude/x142-h` (pushed, no PR): pB in TERMS; `part_h/` (cells, fit.out,
+  constants, readings); extbox.out; CONSTANTS and FITTED regenerated; GLM allowance refit with
+  `glm/allowance-h.jsonl` (`allow.py ../run/out glm`): 15.55 / 15.69 B, LTMLE fixed 0.19 MB,
+  GLM_FACTOR 1.75, GLM_RANGE width 100. X166-F8's four GLM final cells now enter the fit
+  (`GLM_SPENT_FILES`): against the part H bare constants the refit read one of them at 1.32,
+  below 1.35; part H's two GLM final cells (1.45, 1.37) are the sealed set now.
+- Waiting: the last default-library cells; then `allow.py ../run/out lib` into
+  `part_d/allowance-h.jsonl`, ALLOWANCE_FILES, LEARNER_* refit (preview on 17 cells: LTMLE 12.85 MB +
+  19.62 B, SDR unchanged, factor 3.75 holds; old finals stay sealed), LEARNER_RANGE width, the
+  default-library docs paragraph, then implementation review and PR.
