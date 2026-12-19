@@ -97,3 +97,15 @@ The next step is a fix plan. Options:
 - a documented limit by learner class.
 
 A Q-exact control and a default-learner arm come before the plan's study.
+
+## P04 (2026-12-19): the mechanism probe
+
+P04 (`probes/p04_mechanism.py`, readings in `probes/p04_out/`, interpretation in the plan's
+step 1 "Outcome") ran nine arms on shared draws at n = 8,000. The reported SE falls short by the
+amount the propensity's balance in the sparse region predicts, on every arm, to within 0.01.
+The estimator does not read the fitted propensity whenever the outcome model is correct there,
+including a rigid parametric one, so the shortfall is not tied to the absorbing outcome model.
+The default learner library falls short too (0.92 of its known-propensity SE). Isotonic
+calibration of the propensity under the treated-row invariant restores the SE on every arm
+(1.01-1.07 of the known-propensity SE), at some cost in the estimator's SD (1-3% at a minimum of
+five treated rows per level set when cross-fitted, 4.5% in sample).

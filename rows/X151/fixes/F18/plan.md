@@ -1,10 +1,11 @@
 # X151-F18 fix plan: the influence-curve SE is short in a fixed-count sparse region
 
-Rev 4, 2026-12-18
+Rev 5, 2026-12-19 (P04's readings folded in; step 1 "Outcome")
 
 Status: plan only, for a repeat review and then the owner (Eric). Library base: cleverly-tmle
 main 08a5e5ac. Inputs: `findings/X151-F18.md` (plans `external-review/library-audit-2026-12-06/`),
-`fixes/F18/diagnosis.md`, probes p01 to p03 here, and plan reviews 1 to 3.
+`fixes/F18/diagnosis.md`, probes p01 to p04 here, and plan reviews 1 to 3. The D1 and D3-D11
+cards were answered on 2026-12-19 (all as recommended); D2 is re-asked with P04's numbers.
 
 ## 1. What the probes establish, and what they rule out
 
@@ -40,8 +41,15 @@ about β_v/I_v ≈ 0.2, so Σ_R(ĝ − A) ≈ β̂_v ≈ 7 and the squared weigh
 Review 1's check on six draws confirms the kind: B = Σ_{treated, v=0}(1/ĝ)/N_R reads 0.79-0.94,
 and the low-region plug-in reads 0.63-0.92 of its balanced value. The same check found B no
 better cross-fitted than in sample, so the cross-fit vs in-sample gap in p03 (0.908 vs 0.852)
-is **predicted** to come mostly from the dispersion of out-of-fold 1/ĝ² (Jensen), not from the
-leverage of the noise covariates (P04, P5).
+was predicted to come mostly from the dispersion of out-of-fold 1/ĝ² (Jensen). P04 refuted that
+(P5): B and the dispersion agree cross-fitted and in sample, and the in-sample fit's own Q
+residuals shrink its plug-in even at the true g (0.936 of the SD, against 0.972 cross-fitted).
+
+**What P04 established about the mechanism.** The plug-in IC reads ĝ, and the estimator does
+not, whenever Q is correct in R. That holds for the absorbing Q and also for a rigid, correct
+parametric Q (a6): there the estimator's SD is 0.95 of a8's, and the plug-in at the true g with
+a6's own Q residuals matches it (SE/SD 1.002), while the plug-in at raw ĝ reads 0.84. Across
+every arm the replay ratio sits on the Jensen bound √(1 − s + sB_g²) to within 0.01 (P1-mech).
 
 **The defect, stated generally.** The plug-in IC variance is consistent only when ĝ is accurate,
 in relative terms, where the IC weight concentrates. In a region with a fixed treated count a
@@ -352,6 +360,42 @@ P8 fails at k_min = 1, D-F18-2 drops 1 from its candidates. P7 and P8 decide how
 re-asked. Output: `fixes/F18/probes/p04_mechanism.{py,txt}`, a compact
 per-replicate `.json` under 5 MB, and a note in the diagnosis.
 
+**Outcome (P04, 2026-12-19; RUN 5126151d, PROBES_REV 220ffca8; `probes/p04_out/`,
+`probes/p04_extra.{py}` and `p04_out/p04_extra.txt`).** Draws: 600 per arm, 120 on a10 (its
+known-g baseline is a10's own `known` variant).
+
+- **P0, P2, P4, P6 and M2 pass.** R1 at k_min = 1 under D7's option 1 reads mean SE over a8 of
+  1.047 (a1), 1.014 (a3), 1.072 (a5) and 1.058 (a7), shipped basis, with coverage 0.955-0.968.
+  P4: the event share is 0.74 on a1 and 0.39 on a4; option 2 reads 0.153-0.159 below option 1
+  in event draws and agrees otherwise; option 3 agrees with option 1 within 0.007. D7 stands.
+  Contrary to the filed text, the auto clip binds on a1's raw ĝ in R in 98% of draws (about 5
+  treated rows); option 3's agreement holds anyway.
+- **P1 fails on its filed centres, not on its mechanism.** Mean shipped SE over a8: a1 0.854,
+  a3 0.837, a5 0.794, a2 0.962, a4 0.961, a7 0.871. Every centre sits about 0.05 below the
+  filed one (taken from p03's draws), and the unpenalized arms also fall short by 4%, which the
+  Jensen term predicts. P1-mech passes on every bounded replay; a7's unbounded replay exceeds the
+  bound by 0.071 against an allowed 0.06, the extra dispersion of 30 noise covariates.
+- **P3(i) fails, and the stop rule fired.** Raw a6 reads shipped SE/SD 0.866, not
+  [0.94, 1.10]. Its premise, that a rigid Q makes the estimator read ĝ, was wrong: a correct Q
+  leaves the targeting step near zero, so the estimator does not read ĝ (section 1, "What P04
+  established"). The working mechanism is confirmed rather than refuted, so the re-plan keeps
+  R1: on a6, R1 reads SE over a8 1.011 and SE/SD 0.997, P3(ii)-(iv) pass, and R1v's SE is 1.22
+  of raw a6's. `scale_rigidQ` stays a gated cell: it witnesses a correct Q that is not
+  absorbing.
+- **P5 dispersion fails** (a1 minus a5: 0.005, not ≥ 0.05); section 1 is corrected.
+- **P7: the default library shows the shortfall.** a10 reads 0.918 (EY1) and 0.921 (ATE) of its
+  known-g fit, paired SD 0.010; R1 reads 1.043 and 1.042.
+- **P8 fails at k_min = 1,** so 1 leaves D-F18-2's candidates. SD(R1)/SD(raw) and MSE ratio:
+  a1 1.035 / 1.071, a5 (in sample) 1.097 / 1.202, a7 1.041 / 1.085, a10 1.037 / 1.074. At
+  k_min = 5 (`p04_extra`): a1 1.015 / 1.030, a7 1.012 / 1.023, a10 1.025 / 1.051 (R = 120,
+  MSE paired SD about 0.03), a5 1.045 / 1.091. On a6, R1 at k_min = 1 raises the SD by 6.5%, to
+  a8's level: calibration gives up the extra efficiency of a correct parametric Q. The cost is
+  the weight on few treated rows: max α* × (auto bound) has its 99th percentile at 4.9 (a1) and
+  7.9 (a5) at k_min = 1, and 2.2 and 2.6 at k_min = 5.
+- **Mutations.** M2 reads 0.18-0.21 of a8 (coverage 0.30); M3 0.08-0.29. Both fire grossly. The
+  strict-pooling mutation equals R1 on this law (no level set straddles R and the high region in
+  93.5% of draws), so it is not a witness here; U6(a)'s synthetic witness carries it.
+
 **Step 2: owner card.** D1, D2 (re-asked with P7, P8 and the regeneration list from the study
 registry), D5, D7, D8, D9 and D10, with P04's numbers. D11 can go first, before P04 (section 7).
 
@@ -414,8 +458,11 @@ Run the new module's tests and the touched modules' tests locally; CI runs the f
 
 **Step 4: development selection D-F18-2 (k_min).**
 
-- Candidates: k_min ∈ {1, 5, 10, 20}, treated rows (treated clusters on clustered fits). The
-  value 1 means the invariant alone. The bound rule is fixed by D7, not tuned.
+- Candidates: k_min ∈ {5, 10, 20, 40}, treated rows (treated clusters on clustered fits); 1
+  left after P8 failed there, and 40 is added because the in-sample arm (a5) still fails P8's
+  MSE bound at 5. If no candidate meets P8 on `scale_IS`, the in-sample cell's P8 reading goes
+  to the owner as a card with its numbers before the held-out block; the cross-fitted rule is
+  not loosened. The bound rule is fixed by D7, not tuned.
 - Pool: the sparse-arm-support gated cells, the two scale cells, `scale_IS`, `scale_rigidQ`,
   `scale_noise30`, and D7's reported witness cells (section 4.2), on development seeds
   `[18, 5, ...]`, R = 600 per cell. One fit per draw; the candidates, and the raw-ĝ
