@@ -460,6 +460,24 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### X142 (closed 2026-12-19)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 123 | X142 Continuous-treatment densities and density checks at wide p (scaling review 2026-12-03) | in progress (thread "Audit C-TMLE and DR-TMLE (X153)", claimed 2026-12-16): part 1 (9v, #1184), part 2 (9aa, #1187), 9ab (#1190), 9y (#1189), part 3 (point memory budget for continuous treatments, #1192) and 9z (X158-F9: #1193, #1194, #1195, #1197, #1198) merged; no fix-table entry left; scope `rows/X142/scope.md`, handoff `rows/X142/progress.md` | none | plan `rows/X142/remaining/plan.md` READY; F, G2, G1, I-a, H (#1228) merged; I-b grid folded, code PR #1230 in CI; then close the row |
+
+| wave | rows |
+| ---: | --- |
+| S6 | X142 Continuous-treatment densities and density checks | binned density never fits at p 500, sparse route off above p about 22, ratio and `DoseSecondOrder` copies, coverage test SVD | refuses cleanly today |
+
+- 2026-12-15 23:4x: X158-F7, F8 (blockers, dose-curve label with a lowered floor or an unmeasured kernel) fixed by cleverly-tmle #1167 (ec7e03db). X158-F9 (scale major) to X142 as fix-table 9z. X158 closed; evidence kept in `external-review/library-audit-2026-12-06/evidence/X158/`.
+- 2026-12-16: X143 part 5: the point MTP fit's memory ladder (14.2 GB at 1M x 100, 4.94 designs at R0), found by C12c, to X142 as fix-table 9y; X143's C12 memory rule amended to the increment over one refit (`external-review/library-audit-2026-12-06/evidence/X143/plan-part5-memory-ruling.md`).
+- 2026-12-16 18:5x: X142 part 2 merged (cleverly-tmle #1187: density hazard table filled in row blocks, byte-identical, fill 7x, R0 overhead 0.17x); fix-table 9aa removed.
+- 2026-12-16 18:5x: X142 9ab merged (cleverly-tmle #1190: vector treatments' designs built by rows; C12d at 1M from about 12.3 to 5.6 GB, estimates identical); fix-table 9ab removed.
+- 2026-12-16 19:4x: X142 9y merged (cleverly-tmle #1189: classifier-ratio stack built once, covariate frame over a read-only view; point MTP at 1M from about 14.2 to 5.6 GB, estimates identical); fix-table 9y removed.
+- 2026-12-16 21:5x: X142 part 3 merged (cleverly-tmle #1192: the point memory guard counts a continuous dose's density table or classifier stack, so `max_memory_bytes=` covers point MTP fits and continuous-dose MSMs; 17 calibration cells, MARGIN 1.35 and FACTOR 2.0 unchanged; tuned or fitted policies, atoms on the density route and vectors still refuse).
+- 2026-12-17 17:4x: X142 9z merged (cleverly-tmle #1193, #1194, #1195, #1197, #1198): the dose curve and continuous MSM fit at 100k x 100 at 17 bins (overhead curve 76 s, was 1,641; MSM 52 s), defaults refused by truthful guards, R1 confirmed; memory lines amended by Eric (table and node allowance; at R1 the learner's own table copy counts as learner memory); fix-table 9z removed.
+
 ### X141 (closed 2026-12-18)
 
 | order | row | status | owner | next step |

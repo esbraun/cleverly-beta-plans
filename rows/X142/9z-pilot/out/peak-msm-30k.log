@@ -1,9 +1,0 @@
-peak MB 2210.1311254501343 probe best MB 604.0425701141357
-   197.8 MB tmle.py:8110 <- tmle.py:7770 <- tmle.py:7927 <- msm.py:1327 <- shape_base.py:465
-    99.4 MB _nuisance.py:1495 <- _nuisance.py:1857 <- fromnumeric.py:2334 <- fromnumeric.py:54 <- _methods.py:113
-    98.9 MB tmle.py:8110 <- tmle.py:7770 <- tmle.py:7927 <- msm.py:1319 <- _shape_base_impl.py:648
-    98.9 MB tmle.py:4643 <- tmle.py:8110 <- tmle.py:7770 <- tmle.py:7927 <- msm.py:1328
-    65.9 MB tmle.py:4643 <- tmle.py:8110 <- tmle.py:7770 <- tmle.py:7927 <- msm.py:1337
-     8.7 MB density.py:1222 <- density.py:1205 <- density.py:1093 <- density.py:897 <- shape_base.py:290
-     8.7 MB tmle.py:4643 <- tmle.py:8110 <- tmle.py:7784 <- _nuisance.py:3020 <- density.py:2255
-     8.5 MB density.py:1222 <- density.py:1205 <- density.py:1093 <- density.py:898 <- shape_base.py:290
