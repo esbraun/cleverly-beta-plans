@@ -1,4 +1,4 @@
-"""B5-201. Same ordered event times, different units. Expected identical risks and intervals."""
+"""B5-201. Same ordered event times, different spacing. Expected identical risks and intervals."""
 from journey import patients, study, target, DAYS, SEED
 import warnings
 

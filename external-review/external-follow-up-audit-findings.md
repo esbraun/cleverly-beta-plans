@@ -5,16 +5,17 @@
 - cleverly-tmle commit: e42b72ba6b8aea7dde178f4c02ab8eb85654a62e
 - PyPI version checked: 0.2.11 in A. All other probes used the pinned 0.2.11 source.
 - Machine: Windows 11 build 26300, 10 cores / 16 logical processors, 31.7 GiB RAM. Python 3.13.18, NumPy 2.5.5, pandas 3.1.2, SciPy 1.18.1, scikit-learn 1.10.0, CatBoost 1.2.10, LightGBM 4.7.0, PyArrow 26.0.1, polars 2.2.0, matplotlib 3.11.2. Native BLAS, MKL and OpenMP threads set to 1.
-- Time spent: approximately 1.3 hours of elapsed work across concurrent tasks; workstreams run: A, B1–B6, C, D, E, F, G, H1, H2 and R, with partial scope as recorded below.
+- Time spent: approximately 1.5 hours of elapsed work across concurrent tasks; workstreams run: A, B1–B6, C, D, E, F, G, H1, H2 and R, with partial scope as recorded below.
 
 ## Summary
 
-I would not use a `supported` label alone to authorize a high-stakes decision. In two randomized cost examples with a true increase of 0.25, nominal 95% intervals covered only 64% and 74% of the time, with no inference warning on any miss. The ordinary Gaussian comparison covered 95.6%. A binary point estimate retained support after a substantial change to an untested targeting setting. A clustered analysis crashed on text treatment labels, and numeric relabelling changed some experimental intervals. Two pieces of sensitivity guidance can make confounding look less plausible than the calculations justify. The first default assessment took longer than a lightweight point fit in both the primary comparison and an independent repeat. In the checked examples the point influence curve, fold separation, selected sensitivity formulas and several explicit refusals behaved as expected. This is a partial audit on a local Windows host, with important gaps in example execution, prior-finding replays and large-data coverage.
+I would not use a `supported` label alone to authorize a high-stakes decision. In two randomized cost examples with a true increase of 0.25, nominal 95% intervals covered only 64% and 74% of the time, with no inference warning on any miss. The ordinary Gaussian comparison covered 95.6%. A survival result reported 12% relapse at a time when its own fitted risk was 8%, with a supported interval and no warning. A binary point estimate retained support after a substantial change to an untested targeting setting. A clustered analysis crashed on text treatment labels, and numeric relabelling changed some experimental intervals. Two pieces of sensitivity guidance can make confounding look less plausible than the calculations justify. The first default assessment took longer than a lightweight point fit in both the primary comparison and an independent repeat. In the checked examples the point influence curve, fold separation, selected sensitivity formulas and several explicit refusals behaved as expected. This is a partial audit on a local Windows host, with important gaps in example execution, prior-finding replays and large-data coverage.
 
 | id | severity | confidence | lens | area | title |
 | --- | --- | --- | --- | --- | --- |
 | EFA-001 | S1 | confirmed | validity | POINT | Supported point ATE intervals can reverse the sign of a rare-cost effect |
 | EFA-002 | S1 | confirmed | validity | SUPPORT | The logistic correction can use a much tighter probability bound than the cited study |
+| EFA-014 | S1 | confirmed | validity | SURV | Two distinct event times can return the same supported risk and interval |
 | EFA-003 | S2 | confirmed | seam | POINT | Clustered point fits can crash or change intervals when arm labels change |
 | EFA-004 | S2 | confirmed | seam | DOCS | The quickstart rules out confounding that its own E-value plot allows |
 | EFA-005 | S2 | confirmed | seam | DOCS | The guide credits W1 with explaining 99.5% of residual variation when it explains about 50% |
@@ -25,11 +26,12 @@ I would not use a `supported` label alone to authorize a high-stakes decision. I
 | EFA-010 | S3 | confirmed | seam | MED | The continuous-dose refusal recommends a keyword the mediation design rejects |
 | EFA-011 | S3 | confirmed | seam | DATA | An unused integer column bypasses the column-label refusal |
 | EFA-012 | S3 | confirmed | seam | REFUTE | A negative-control estimate of +3 is described as zero by construction |
+| EFA-015 | S3 | confirmed | seam | DOCS | The trial guide links to conflicting accounts of selective enrollment |
 | EFA-013 | S4 | confirmed | seam | DOCS | Two examples print an outdated upper confidence limit |
 
 **Finding map**
 
-E-001 → EFA-001 · D-001 → EFA-002 · C-001 → EFA-003 · A-003 → EFA-004 · G-001 → EFA-005 · H2-001 → EFA-006 · A-001 → EFA-007 · B3-001 → EFA-008 · B5-001 → EFA-009 · B6-001 → EFA-010 · C-002 → EFA-011 · G-002 → EFA-012 · A-002 → EFA-013
+E-001 → EFA-001 · D-001 → EFA-002 · C-001 → EFA-003 · A-003 → EFA-004 · G-001 → EFA-005 · H2-001 → EFA-006 · A-001 → EFA-007 · B3-001 → EFA-008 · B5-001 → EFA-009 · B6-001 → EFA-010 · C-002 → EFA-011 · G-002 → EFA-012 · A-002 → EFA-013 · B5-201 → EFA-014 · B3-201 → EFA-015
 
 ## Confidence scorecard
 
@@ -45,7 +47,7 @@ A “no” with insufficient evidence means I would withhold clearance. A journe
 | Missing outcomes and sampling weights | with stated caveats | B1 experimental, X151 risk remains | benchmark scope explicit | 200k × 150 core fits | B1 |
 | Two-phase, case-control and replicate designs | no | targeted regression checks only | no journey | no | R |
 | Collaborative TMLE | no | no independent coverage | selected cost tests | no | R |
-| Adaptive TMLE, trial augmentation | with stated caveats | single shifted control law, experimental | inventory looks like clearance | no | EFA-008 |
+| Adaptive TMLE, trial augmentation | with stated caveats | single shifted control law, experimental | inventory looks like clearance | no | EFA-008, EFA-015 |
 | Conditional and EP learners | with stated caveats | one arm-pair pilot | explicit pair needed | no | B2 |
 | Riesz estimation | no | arm count unavailable on checked call | guide conflicts with result | no | EFA-007 |
 | Stochastic, shift and incremental policies | no | shift pilot only | known bounds mattered | no | B6 |
@@ -56,7 +58,7 @@ A “no” with insufficient evidence means I would withhold clearance. A journe
 | Longitudinal MSM, blip and structural methods | no | B4 slope near target at 50k, other families insufficient | truncation flagged | no | B4 |
 | Longitudinal policies, pooled and deep models | no | scope table only for many routes | incomplete | no | D |
 | Discrete survival and competing risks | with stated caveats | committed truth identities, single journey | selection advice fails | pilot 10k × 100 | EFA-009 |
-| Continuous survival, competing risks and RMST | with stated caveats | four tied times, dense time grid untested | horizon and band caveats visible | 100k × 1 | B5 |
+| Continuous survival, competing risks and RMST | no | two supported risks can collapse to the later one | duplicate time keys | 100k × 1, four event times | EFA-014 |
 | Auxiliary IPW, adaptive IPTW, g-computation, parametric g-formula | no | no independent clearance | partial inventory only | no | A |
 | Ingestion, learners and execution options | with stated caveats | checked changes of representation | two label problems | no | EFA-003, EFA-011 |
 | Support and interval status | no | misses outcome tails and correction setting | see grid below | no | EFA-001, EFA-002 |
@@ -70,7 +72,7 @@ A “no” with insufficient evidence means I would withhold clearance. A journe
 | Plots and annotations | with stated caveats | checked arm direction and selected status notes | selected figures only | forest timed | EFA-004, B1, B5 |
 | Summaries, tables and persistence | with stated caveats | selected numeric round trips | control wording and E-value | no | EFA-012, EFA-004 |
 | Contrasts, covariance and bands | no | incomplete joint inference checks | B6 distinguishes limits | no | B5, B6 |
-| Documentation and installed package | no | consequential interpretation errors | partial runtime parity | no | EFA-007, EFA-013, EFA-004, EFA-005 |
+| Documentation and installed package | no | consequential interpretation errors | partial runtime parity | no | EFA-007, EFA-013, EFA-004, EFA-005, EFA-015 |
 
 ## Findings
 
@@ -172,6 +174,50 @@ Expected a scope warning or experimental label for .65. Observed supported with 
 **Suggested fix.** Carry the actual logistic correction bound into the support decision and label departures beyond measured values experimental until validated.
 
 **Related.** X147-F7 distinguishes parameter names. X150-F1 concerns malformed settings. The setting here is valid. X151-F5/F18 concern arm leverage and do not explain this difference.
+
+---
+
+### EFA-014: Two distinct event times can return the same supported risk and interval
+
+- **Severity:** S1
+- **Confidence:** confirmed
+- **Lens:** validity
+- **Area:** SURV
+- **Component:** Continuous-time survival, competing risks, horizon keys and curve selection
+- **Location:** `src/cleverly/survival/result.py:856-857,877-879` (`return f"{time:g}"`), `:1091-1104` (`out[name] = build(name, psi[p], ...)`), `:1358,1392-1396` (`estimate = self.estimates[name]`), `:1704-1733` (curve contract). [Exact event times](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/user-guide/survival-exact-times.md#L165-L173).
+
+**What is wrong.** The printed time becomes the dictionary key. Both 1,209,600 and 1,209,601 format as `1.2096e+06`. The later risk overwrites the earlier one. The curve still displays two distinct time values, but both rows read the later estimate and interval. Filtering for the earlier time alone gives the same wrong answer.
+
+**Why it is wrong.** The method promises “one row per arm, cause and time”. At the first time the treated arm has four relapses per 50 observations, followed by another two at the second time. No censoring occurs before either time. The correct cumulative incidences are therefore 0.08 and 0.12. Changing only the spacing between ordered times preserves the risk sets. It should not change the first estimate.
+
+**Reproduction.** Run `python -B external-review/external-follow-up-audit/probes/B5/adjacent_status.py`. The following short form uses the finite population defined in the companion `journey.py`. Run it from `probes/B5/`.
+
+```python
+from journey import patients, study, target, DAYS
+f = patients(2000)  # shuffle seed 51219
+for gap in (10, 1):
+    ts = (604800, 1209600, 1209600 + gap, 2419200)
+    g = f.assign(time=f.time.replace(dict(zip((*DAYS,35), (*ts,3024000)))))
+    r = study(g).estimate(target(ts[1:3]), cross_fit=False, random_state=51219)
+    c = r.curve()
+    print(c.parameter.nunique(), c.loc[(c.arm=="treated") & (c.cause=="relapse"),
+          ["time","psi","ci_lower","ci_upper","support"]])
+```
+
+| spacing in seconds | distinct keys for 12 curve rows | earlier treated risk and 95% interval | later treated risk and 95% interval |
+| --- | --- | --- | --- |
+| 10 | 12 | 0.080032 [0.064758, 0.098529] | 0.119964 [0.101248, 0.141595] |
+| 1 | 6 | 0.119964 [0.101248, 0.141595] | 0.119964 [0.101248, 0.141595] |
+
+All rows read supported. There were no warnings. The first risk difference also moved from −0.079953 to −0.120045. The [default variance output](external-follow-up-audit/runs/B5/adjacent-status.txt) includes the single-time filter. [An additional run](external-follow-up-audit/runs/B5/lead-adjacent.txt) used `python -B external-review/external-follow-up-audit/probes/B5/journey.py 1000` with influence-curve variance and reproduced the collision. This is a deterministic reporting error. A single interval excluding the earlier risk is not a coverage study.
+
+A fresh reviewer [captured each estimate as it was built](external-follow-up-audit/reviews/B5-adjacent/observe.py), using `python -B external-review/external-follow-up-audit/reviews/B5-adjacent/observe.py`. Within the **same one-second fit**, the two treated estimates were 0.080032 and 0.119964 before storage. Key lookup returned the second object. This isolates the fault to reporting, independently of any assumptions about time rescaling. Both estimates carried support under the [in-sample rule](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/continuous-time-survival.md#L1152-L1155).
+
+**Impact.** An analyst measuring elapsed follow-up in seconds can report 12% relapse by day 14 instead of 8%, even with a supported interval and even when explicitly selecting day 14. The second event is after the requested cutoff.
+
+**Suggested fix.** Use an exact time or a unique horizon index internally, check keys for uniqueness and round only for display.
+
+**Related.** CDR-004 was a similar identity problem in dose lookup. X157-F5 involved rounded incremental factors. X159-F4 concerned duplicate modifier names. This defect originates in survival key construction.
 
 ---
 
@@ -594,6 +640,43 @@ Observed +3, SE 2.88e-16 and the claim above. Expected +3 with a warning that th
 **Suggested fix.** Describe the small SE and withhold the statistic. Only attribute degeneracy to the adjustment set when established separately.
 
 **Related.** X172-F10. The original false alarm is fixed. The new explanation overgeneralizes the guard.
+
+---
+
+### EFA-015: The trial guide links to conflicting accounts of selective enrollment
+
+- **Severity:** S3
+- **Confidence:** confirmed
+- **Lens:** seam
+- **Area:** DOCS
+- **Component:** Adaptive TMLE for trials with external controls, study evidence
+- **Location:** [Study A, Limitations](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/adaptive-tmle-trial.md#limitations), `docs/technical-reference/method-evidence/adaptive-tmle-trial.md:219` (“has no result yet”), and [Adaptive TMLE, Studies](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/adaptive-tmle.md#L648-L661), lines 651 and 656.
+
+**What is wrong.** The limitations table says the selective-enrollment study has no result. The companion page reports its results, including an exception to the bias criterion. The technical page also gives two ranges of coverage for the same 16 gated Study A scenarios.
+
+**Why it is wrong.** The [selective-enrollment report](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/adaptive-tmle-selective.md#L51-L65) and committed records show that the cross-validated form missed the bias criterion. The upper endpoint 0.03657 exceeded the margin 0.03557. Study A's technical table correctly reports 0.9325 to 0.9550, but the preceding sentence says 0.931 to 0.953.
+
+**Reproduction.** Run `python -B external-review/external-follow-up-audit/probes/B3/read_gates.py ../efa-src` from the plans checkout. The short form below reads the pinned library checkout as the current directory.
+
+```python
+import csv, random
+random.seed(1912)
+def rows(study):
+    with open(f"tests/canonical/adaptive_tmle_{study}/performance-tests.csv") as f:
+        return list(csv.DictReader(f))
+x = [float(r["coverage"]) for r in rows("trial") if r["reported"] == "False"]
+print(len(x), min(x), max(x))
+s = next(r for r in rows("selective") if r["scenario"] == "s6_cv")
+print(s["replicates"], s["coverage"], s["passed"])
+```
+
+[Observed](external-follow-up-audit/runs/B3/read-gates.txt) 16 gated rows, 0.9325 to 0.9550. The selective row reports 2,400 replications, 0.94375 coverage and a false pass flag. Expected both pages to report the same completed record and explain the exception. This checks consistency of published results, with no new simulation.
+
+**Impact.** A reader deciding whether to borrow external observations can miss the existing evidence about selection bias. The method retains its experimental qualification.
+
+**Suggested fix.** Link the limitations table to the selective-enrollment exception and use the same committed range throughout the technical page.
+
+**Related.** X148-F11 prompted a study rerun. The discrepancy here is in the accompanying prose.
 
 ---
 
@@ -1326,7 +1409,7 @@ At 2,000 customers and 20 covariates, a t(3) disturbance prompted the documented
 
 ### B3. Trial with external controls
 
-The synthetic trial had 200 randomized patients and 2,000 external controls with an additive half-unit outcome shift. The known effect was 0.75. The trial-only estimate rounded to 0.69 [0.40, 0.98], compared with 0.6485 [0.36, 0.94] after borrowing. Both were experimental. The support report counted the groups correctly and overlap notes distinguished initial and updated probabilities. Refutation and sensitivity named why a selected projection precludes the requested analyses. Summary and table survived serialization. A careful reader can hedge the effect correctly if they heed the projection caveat. EFA-008 undermines that caution.
+The synthetic trial had 200 randomized patients and 2,000 external controls with an additive half-unit outcome shift. The known effect was 0.75. The trial-only estimate rounded to 0.69 [0.40, 0.98], compared with 0.6485 [0.36, 0.94] after borrowing. Both were experimental. The support report counted the groups correctly and overlap notes distinguished initial and updated probabilities. Refutation and sensitivity named why a selected projection precludes the requested analyses. Summary and table survived serialization. A careful reader can hedge the effect correctly if they heed the projection caveat. EFA-008 undermines that caution. The selective-enrollment exception is easy to miss when following the trial evidence links (EFA-015).
 
 [Probe files](external-follow-up-audit/probes/B3/). [Observed output](external-follow-up-audit/runs/B3/).
 
@@ -1338,7 +1421,7 @@ The [50,000-person analysis](external-follow-up-audit/runs/B4/visits-50000.txt) 
 
 ### B5. Time to event
 
-At [100,000 patients](external-follow-up-audit/runs/B5/ties-100000.txt), with four tied event times, two competing causes and administrative censoring, continuous time gave a four-period relapse risk ratio of 0.6853 against 0.6992. The restricted-mean differences were 0.4483 in continuous time and 0.4490 on the discrete grid. The truth is 0.45225 from summing 0.85^k − 0.75^k for k=0 through 3. The 1,800-person pilot had given 0.6617, 0.5427 and 0.5451 respectively. Continuous plot notes distinguished supported inference at time 2 from experimental inference at 4 and an experimental band. Two placebo draws were descriptive only. The discrete contrast fit reported no arm risks and requested a cause for plotting. Summary and table round trips matched for both designs. A careful reader could hedge the effect, but the E-value guidance led to an impossible selection (EFA-009).
+At [100,000 patients](external-follow-up-audit/runs/B5/ties-100000.txt), with four tied event times, two competing causes and administrative censoring, continuous time gave a four-period relapse risk ratio of 0.6853 against 0.6992. The restricted-mean differences were 0.4483 in continuous time and 0.4490 on the discrete grid. The truth is 0.45225 from summing 0.85^k − 0.75^k for k=0 through 3. The 1,800-person pilot had given 0.6617, 0.5427 and 0.5451 respectively. Continuous plot notes distinguished supported inference at time 2 from experimental inference at 4 and an experimental band. Two placebo draws were descriptive only. The discrete contrast fit reported no arm risks and requested a cause for plotting. Summary and table round trips matched for both designs. A careful reader could hedge the effect, but the E-value guidance led to an impossible selection (EFA-009). On a separate 2,000-person check, the first time inherited the second risk and interval. A reader could confidently draw the wrong conclusion (EFA-014).
 
 [Probe files](external-follow-up-audit/probes/B5/). [Observed output](external-follow-up-audit/runs/B5/).
 
@@ -1483,9 +1566,9 @@ Run `python -B external-review/external-follow-up-audit/probes/R/variants.py` fo
 | [A](external-follow-up-audit/A.md) | README, installation, quickstart, assessment, conditional-effects, data-design, estimands, inference on both installations (55 blocks each), nine estimands via available_methods, five group signatures on checkout, static binding across 641 examples on both installations | Prior audits screened for overlap | 60 pages per install await A-1. No statistical study or scale run, both outside A |
 | [B1](external-follow-up-audit/B1.md) | Weighted MAR outcomes, cluster inference, overlap, balance, benchmark and plot | Three refutation draws per test | Full refutation budget, plots, balance and sensitivity at 200k × 150. These operations were piloted at 5k × 12 due to shared execution costs. |
 | [B2](external-follow-up-audit/B2.md) | Unbounded refusal, bounded-law multi-arm CatBoost, EP, learned rule, score, ranking | Post-fit tools on the ATE | 1M × 300, full CatBoost workload and full refutations. The input alone is 2.4 GB in float64 before copies and refits. |
-| [B3](external-follow-up-audit/B3.md) | Trial vs adaptive comparison, support, overlap, assessment, sensitivity and refutation refusals, save/load | — | No repeated-sampling check of model selection in this single journey. |
+| [B3](external-follow-up-audit/B3.md) | Evidence tables, trial vs adaptive comparison, support, overlap, assessment, sensitivity and refutation refusals, save/load | — | No repeated-sampling check of model selection in this single journey. |
 | [B4](external-follow-up-audit/B4.md) | Static and dynamic contrasts, SDR, regimen MSM, memory refusal, serialization | Two-draw named placebo on pilot | Full-size longitudinal refutations and death as a separate absorbing state. The law encoded terminal death in the endpoint. |
-| [B5](external-follow-up-audit/B5.md) | Tied competing risks, RMST, risk ratio selection, placebo, diagnostic reports, plots and serialization | — | Many distinct event times. The full 100k analysis used four tied times. |
+| [B5](external-follow-up-audit/B5.md) | Adjacent target times, tied competing risks, RMST, risk ratio selection, placebo, diagnostic reports, plots and serialization | — | Many distinct event times. The full 100k analysis used four tied times. |
 | [B6](external-follow-up-audit/B6.md) | Continuous shift, two bandwidths, simultaneous and pointwise table, plot, same-frame mediation request | — | No direct or indirect estimate because the design requires discrete treatment. |
 | [C](external-follow-up-audit/C.md) | String, categorical, boolean, nullable and numeric treatment, weights × clusters, index, order, learner retention, Arrow and polars | — | Incomplete crossing of repeated CV, nuisance pipelines and parallelism. |
 | [D](external-follow-up-audit/D.md) | 459 registered rows, 157 study declarations and committed grids, individual T01.binary and T02.binary fits | Earlier audit and limits by relevant topic, default expressions and route-specific caveats | No full runtime sweep or independent semantic validation of every law, alias, composite citation or interacting default. Static flags can include refused combinations. Bias and coverage simulations belong to E |
@@ -1504,7 +1587,7 @@ The six requested journeys were attempted. B1 reached full size for the two esti
 
 ### Independent review
 
-New reviewers reran each critical and major finding. See [E](external-follow-up-audit/reviews/E/README.md), [D](external-follow-up-audit/reviews/D.md), [C](external-follow-up-audit/reviews/C/README.md), [A](external-follow-up-audit/reviews/A.md), [G](external-follow-up-audit/reviews/G.md) and [H2](external-follow-up-audit/reviews/H.md). The E review reran the two alarm cells and the normal comparator. The submitted probe, settings and primary records remain alongside each report.
+New reviewers reran each critical and major finding. See [E](external-follow-up-audit/reviews/E/README.md), [D](external-follow-up-audit/reviews/D.md), [C](external-follow-up-audit/reviews/C/README.md), [A](external-follow-up-audit/reviews/A.md), [G](external-follow-up-audit/reviews/G.md), [B5](external-follow-up-audit/reviews/B5-adjacent/) and [H2](external-follow-up-audit/reviews/H.md). The E review reran the two alarm cells and the normal comparator. The submitted probe, settings and primary records remain alongside each report.
 
 ### Design and pilot exclusions
 
