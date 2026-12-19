@@ -10,6 +10,27 @@ never change.
 
 ## Priority
 
+### External follow-up audit (priority, 2026-12-19)
+
+The [reviewed report](https://github.com/esbraun/cleverly-beta-plans/blob/d6416dc457dedf7e17c39f58b7917540b1c7bae6/external-review/external-follow-up-audit-findings.md)
+has 15 confirmed findings. Each has one [open row](#open-rows) with its original EFA ID, evidence,
+first step and acceptance criteria. Claim unowned rows in this order, ahead of feature work.
+Independent rows can proceed in parallel. Keep X151's existing assignment and study decisions.
+
+| priority | rows in order | work |
+| --- | --- | --- |
+| S1 critical | X184–X186 | Wrong survival risks, rare-cost undercoverage, unsupported targeting setting |
+| S2 major | X187–X190 | Clustered inference, sensitivity guidance, assessment cost |
+| S3 moderate | X191–X197 | Refutation, trial assessment and evidence, Riesz support, refusals and input validation |
+| S4 minor | X198 | Example rounding |
+
+Confirm each finding against current main before changing anything. Follow the
+[row process](guide/process.md) and [study rules](guide/studies.md). Close each row with its
+verification evidence and merged change, or document the existing fix and its regression check.
+The original audit remains read-only on the library. Additional confirmed findings from
+[the ongoing review](https://github.com/esbraun/cleverly-beta-plans/pull/1731) take new rows
+after checking for duplicate causes. Keep existing row numbers and EFA IDs stable.
+
 ### Adversarial audit (Eric, 2026-12-06, first priority)
 
 Roster approved by Eric 2026-12-06 21:46Z ("Approve, audits first"): rows open below; in-flight rows keep their threads but take compute only after wave 1 is staffed. Eric asked for a broad
@@ -43,6 +64,13 @@ rule holds: no margin, law, budget or cell changes to pass a test.
 
 | rank | row | what it covers | closes when | depends on |
 | ---: | --- | --- | --- | --- |
+| S1.1 | X184 | EFA-014 · Preserve distinct survival horizons | [acceptance checks](rows/X184/scope.md#acceptance-criteria) and merge | none |
+| S1.2 | X185 | EFA-001 · Qualify point ATE intervals for rare costs | [acceptance checks](rows/X185/scope.md#acceptance-criteria) and merge | none |
+| S1.3 | X186 | EFA-002 · Condition binary TMLE support on the logistic bound | [acceptance checks](rows/X186/scope.md#acceptance-criteria) and merge | none |
+| S2.1 | X187 | EFA-003 · Make clustered point inference invariant to arm labels | [acceptance checks](rows/X187/scope.md#acceptance-criteria) and merge | none |
+| S2.2 | X188 | EFA-004 · Correct the E-value decision rule | [acceptance checks](rows/X188/scope.md#acceptance-criteria) and merge | none |
+| S2.3 | X189 | EFA-005 · Correct the omitted-variable benchmark denominator | [acceptance checks](rows/X189/scope.md#acceptance-criteria) and merge | none |
+| S2.4 | X190 | EFA-006 · Expose and bound first-assessment redraw costs | [acceptance checks](rows/X190/scope.md#acceptance-criteria) and merge | none |
 | 1 | X147-F1 | blocker: `treatment_adjustment` naming a column dropped as a duplicate empties the treatment model; biased estimate reads `supported` (`findings/X147-F1.md`) | fix merged with a regression witness | none |
 | 1b | X151-F1, F5, F6 | blockers: short `supported` CIs (`findings/X151-F*`), X151; F2 fixed (#1012) | merged | none |
 | 4 | X147-F2 | major: C-TMLE listed for RR, OR and EY crashes at its default `selection_estimand` (`findings/X147-F2.md`) | fix merged (same thread as X147-F1) | none |
@@ -116,6 +144,21 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 121 | X140 Collaborative covariate searches (C-TMLE, survival C-TMLE) at wide p (scaling review 2026-12-03) | priority (Eric 2026-12-03; rank in "Scaling at wide p"); scope `rows/X140/scope.md` from the 2026-12-03 scaling review; assessment and comparison plan not started | none | take the audit's 100k x 100 evidence (`audit-evidence-<ID>.md` from X153, X169) per chokepoint, or start at once with the X145 harness; then confirm at 1M x 500 and write the comparison plan (audit plan section 7) |
 | 125 | X144 Opt-in double cross-fitting for point TMLE: each nuisance on its own split, targeting on a third, roles rotated; other routes refuse; scope `rows/X144/scope.md` | queued: Eric approved 2026-12-04 (decision card in thread "Assess paper for nuisance handling") to start after the no-new-rows pause lifts | none | when rows reopen: read McClean et al. (arXiv 2403.15175) and Newey and Robins (arXiv 1801.09138) first-hand via the local research thread, then the plan |
 | 132 | X151 Point sampling designs (wave 3) | #1152 and #1154 merged, v0.2.11 published, row open | X151 | Twelve records rerun at post-release main (`rows/X151/fixes/regen/post-release.md`, Q1-Q5, no runner started; awaits Eric's go on the large runs). 0.2.12 F5 validation and D13/T13 support stay paused (Eric 12-10). See `rows/X151/progress.md`. |
+| 167 | X184 [Preserve distinct survival horizons](rows/X184/scope.md) | priority audit · S1 · EFA-014 · fix · queued | none | Compare the two fitted relapse risks before and after lookup. |
+| 168 | X185 [Qualify point ATE intervals for rare costs](rows/X185/scope.md) | priority audit · S1 · EFA-001 · fix · queued | none | Compare T01.continuous with the measured outcome laws. |
+| 169 | X186 [Condition binary TMLE support on the logistic bound](rows/X186/scope.md) | priority audit · S1 · EFA-002 · fix · queued | none | Trace submodel_alpha into the T01.binary decision. |
+| 170 | X187 [Make clustered point inference invariant to arm labels](rows/X187/scope.md) | priority audit · S2 · EFA-003 · fix · queued | none | Replay text ATE and numeric ATT and ATC relabelling. |
+| 171 | X188 [Correct the E-value decision rule](rows/X188/scope.md) | priority audit · S2 · EFA-004 · fix · queued | none | Check the asymmetric pair against the quickstart curve. |
+| 172 | X189 [Correct the omitted-variable benchmark denominator](rows/X189/scope.md) | priority audit · S2 · EFA-005 · docs · queued | none | Recompute both fractions from the guide’s residual variances. |
+| 173 | X190 [Expose and bound first-assessment redraw costs](rows/X190/scope.md) | priority audit · S2 · EFA-006 · fix · queued | none | Separate calibration redraw time from cache reads and refits. |
+| 174 | X191 [Report degenerate negative controls accurately](rows/X191/scope.md) | priority audit · S3 · EFA-012 · fix · queued | none | Compare the adjustment-only and treatment-linked controls. |
+| 175 | X192 [Describe adaptive trial models without a pass verdict](rows/X192/scope.md) | priority audit · S3 · EFA-008 · fix · queued | none | Inspect the model inventory status and rendered assessment. |
+| 176 | X193 [Reconcile external-control trial evidence](rows/X193/scope.md) | priority audit · S3 · EFA-015 · docs · queued | none | Read the 16 gated scenarios and the selective-enrollment exception. |
+| 177 | X194 [Explain the final Riesz ATE support label](rows/X194/scope.md) | priority audit · S3 · EFA-007 · docs · queued | none | Compare RZ01 with the unmodified runtime leverage check. |
+| 178 | X195 [Offer valid risk pairs for survival E-values](rows/X195/scope.md) | priority audit · S3 · EFA-009 · fix · queued | none | Contrast a difference-only fit with a two-mean fit. |
+| 179 | X196 [Give actionable continuous-dose mediation refusals](rows/X196/scope.md) | priority audit · S3 · EFA-010 · fix · queued | none | Follow the proposed keyword on MediatedTreatment. |
+| 180 | X197 [Validate unused non-string column names](rows/X197/scope.md) | priority audit · S3 · EFA-011 · fix · queued | none | Add an unused integer label while keeping all role names fixed. |
+| 181 | X198 [Align quickstart confidence limit rounding](rows/X198/scope.md) | priority audit · S4 · EFA-013 · docs · queued | none | Compare the README and reading guide with the seeded summary. |
 
 ## Study queue
 
@@ -132,7 +175,7 @@ Items 82 and 83 are R comparator runs left by rows X2 and X5, which closed on Py
 
 ## IDs
 
-Next free: **X184**, **F44**, **Fix-22**, queue **84**, row order **167**. Take the next one and bump
+Next free: **X199**, **F44**, **Fix-22**, queue **84**, row order **182**. Take the next one and bump
 this line in the same plans PR.
 
 ## Log
@@ -148,3 +191,4 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-12-16 08:3x: X153 closed: F1 fixed (cleverly-tmle #1165), F3-F7 (#1170), F8 and F2 (#1171); R0 evidence in plans #1626, archived with the row.
 - 2026-12-18 00:1x: X169 closed: F1 items 2-3 merged (cleverly-tmle #1205: the survival C-TMLE selection priced as serial work from calibrated solve, build and Newton terms, CostWarning before the selection with any learner; R0 about 12,000 core-hours); fix-table 9p removed; probes moved to rows/X140/X169-probes/.
 - 2026-12-18 11:xx: X165 closed: F1-F2 (cleverly-tmle #1090), minors F3-F5, F7, F9 (#1096), F10 floor (#1138), F10b (#1142, #1199, #1201; `G42.repeated` rows and the 2 x 11 study in #1214, 11329cf3); F6 fixed by X182 (#1106), F8 by X183 (#1116), F11 by X137 (#1140) with the SNMM guard at X141; fix-table 9g, 9i, 9n, 9o removed; evidence, plans and Eric's decisions kept in `external-review/library-audit-2026-12-06/evidence/X165/`. Open, non-blocking: #1216 (SNMM honors `n_jobs`), owned by the X165 thread.
+- 2026-12-19: Opened priority audit rows X184–X198 (orders 167–181) for EFA-001 through EFA-015. X184 is first to claim. No study launched.
