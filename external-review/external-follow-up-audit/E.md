@@ -20,6 +20,7 @@ An ordinary point TMLE interval labelled supported gave a confident wrong sign u
 | family or tool | high-stakes ready? (yes / with stated caveats / no) | validity | seams | scale envelope reached? | decisive findings |
 | --- | --- | --- | --- | --- | --- |
 | Ordinary point TMLE for an unbounded continuous ATE | no for rare-cost outcomes | 74% coverage under lognormal shocks and 64% in a rare-cost mixture, versus 95.6% in the normal comparator | The result gives no tail caveat | see H1 | E-001 |
+| Point TMLE with weak overlap or very unequal clusters | no coverage assurance | All labels experimental. Weak overlap .934, unequal clusters .992 | Appropriate caveats | see H1 | — |
 
 ## Findings
 
@@ -97,7 +98,7 @@ See B1–B6.
 
 | earlier id | still reproduces? | close variant fails? | EFA id |
 | --- | --- | --- | --- |
-| X151-F5, X151-F18 | see R for original cells | Cell 3 addresses weak overlap separately. E-001 has no rare treatment arm. | — |
+| X151-F5, X151-F18 | see R for original cells | No supported misses in cell 3. All 500 labelled experimental at a true propensity of .015 in half the population. | — |
 
 ## Coverage
 
@@ -122,8 +123,12 @@ Each main cell uses 500 independent draws. Coverage h has MCSE sqrt(h(1−h)/m),
 | 0 | normal comparator | supported | 478/500 | .956 (.0092) | .000115 (.000196) | 337 |
 | 1 | lognormal | supported | 370/500 | .740 (.0196) | .0694 (.0841) | 280 |
 | 2 | binary risks .01 and .05 | supported | 475/500 | .950 (.00975) | .000630 (.000478) | 362 |
+| 3 | weak overlap, small effective arm | experimental | 467/500 | .934 (.0111) | −.000175 (.00299) | 344 |
 | 9 | 50 categorical levels | supported | 474/500 | .948 (.0099) | .00405 (.00282) | 339 |
 | 10 | rare large cost | supported | 320/500 | .640 (.0215) | −.0109 (.0445) | 310 |
+| 11 | unequal cluster sizes | experimental | 496/500 | .992 (.00398) | −.000745 (.00167) | 422 |
+
+In cell 3 the supported-arm floor is 160 effective rows and 248 draws generated PositivityWarning. The lower-tail probability .0664 did not trigger the alarm. In cell 11 the largest cluster is 4.80 times the mean, beyond the stated 3.34 limit. Its high coverage is descriptive under the one-sided rule.
 
 ## Areas that look sound
 
