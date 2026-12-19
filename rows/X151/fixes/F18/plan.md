@@ -113,8 +113,8 @@ constrained routine of section 4.1 is one sort plus two linear passes; its cost 
 | id | remedy | theory for this defect | fixes p03's arms? | cost at 100k × 100 | verdict |
 | --- | --- | --- | --- | --- | --- |
 | R1 | Isotonic-calibrated propensity weights (IC-TMLE): calibrate ĝ once, after cross-fitting, under D8's invariant; α* feeds targeting, the IC and the counts | balance on every level set (vdL eq. 4 under D8); estimator and variance read one nuisance | yes (P04 P2), but the estimator gains nothing and loses 2-9% MSE at k_min = 5 (P8, P04b) | one sort and two passes per arm | D1 option 2 |
-| R1s | **Level-calibrated variance**: on each level set L of the constrained calibration (k_min treated rows), the variance's treated weight is (1/ĝ_i)·N_L/Σ_{treated in L}(1/ĝ); arm 0 alike; used by the **IC and the counts only**; targeting keeps the raw, auto-bounded ĝ | the estimator self-normalizes in R: it ignores ĝ's level there but reads its shape (P04, P04b). R1s balances every level set and keeps the shape, so Cauchy-Schwarz across level sets makes its plug-in exact or conservative for the self-normalized estimator's variance | yes: coverage 0.955-0.972 and SE/SD 1.02-1.07 at k_min = 5 on the six arms read (a1, a3, a5, a6, a7, a9); holds at 1.04 in a7's most dispersed tertile; MSE unchanged | same | **recommended** |
-| R1v | **Flat calibrated variance**: α* (constant within each level set) in the IC and counts only | the same balance, but flattening the shape inside a level set loses the dispersion term the estimator carries | close to R1s on five arms; on a7 (30 noise covariates) SE/SD 1.010 at k_min = 5 and 0.993 in its most dispersed tertile | same | D1 option 2 |
+| R1s | **Level-calibrated variance**: on each level set L of the constrained calibration (k_min treated rows), the variance's treated weight is (1/g̃_i)·N_L/Σ_{treated in L}(1/g̃), with g̃ the auto-bounded ĝ the estimator targets with; arm 0 alike; used by the **IC and the counts only**; targeting is unchanged | the estimator self-normalizes in R: it ignores ĝ's level there but reads its (bounded) shape (P04, P04b). R1s balances every level set and keeps that shape; Cauchy-Schwarz across level sets makes its plug-in conservative (section 3) | yes: coverage 0.952-0.970 and SE/SD 1.018-1.071 at k_min = 5 on the six arms read (a1, a3, a5, a6, a7, a9); a7 1.022; largest weight × auto bound 2.2-2.7 at the 99th percentile, as α*'s; MSE unchanged | same | **recommended** |
+| R1v | **Flat calibrated variance**: α* (constant within each level set) in the IC and counts only | the same balance, but flat inside a level set, so it drops the shape the estimator carries | within 0.005 of R1s on five arms; on a7 (30 noise covariates) SE/SD 1.010 against R1s's 1.022, coverage 0.950-0.953: the least margin of the three | same | D1 option 2 |
 | R2 | DR-inference g-term (Benkeser 2017, van der Laan 2014; in `DRTMLE`) | zero to first order under a correct Q, which this law has | predicted no | 2 univariate fits per arm | rejected (P04: the estimator does not read ĝ's level, so a g-term adds nothing) |
 | R3 | leverage or jackknife on the g fit (HC3 on ĝ, leave-one-out ĝ_i) | addresses in-sample overfit only; the shift is a penalty effect present out of fold too (cross-fitted shipped SE/SD 0.908) | partial | 1.1 s for a GLM; undefined for a stacked learner | rejected |
 | R4 | bootstrap: full refit, or g-only refit | targets the spread directly; Tran §4.2 holds ĝ fixed and so misses this; §3.2 questions the full refit with adaptive nuisances | likely yes | B × (Q + g fit), minutes each at 100k | offered (`bootstrap=`), not the default |
@@ -132,33 +132,41 @@ its own Q residuals on the rigid-Q arms (SE/SD 1.002 on a6, 1.012 on a9), and so
 elsewhere (0.94-0.97). The reason is self-normalization: the scalar fluctuation's ε·H is about the
 mean residual over R when 1/ĝ varies little there, so the estimator is Hájek-like in R. It
 ignores ĝ's level there and reads its shape (R1's 3.5-6.5% SD rise is the shape changing). Its
-variance in R is about (N_R/n)²σ²·disp/t_R, with disp = t_R·Σ(1/ĝ²)/(Σ1/ĝ)² ≥ 1 over R's treated
-rows. R1s's plug-in carries exactly that shape inside each level set and balances its level, so
-Cauchy-Schwarz across level sets makes it exact with one level set and conservative with more
-(next paragraph). R1v flattens the shape (disp → 1 inside a level set), which reads short when
-1/ĝ is dispersed: on a7 (disp 1.16 on average) R1v reads SE/SD 1.010 at k_min = 5, 0.993 in the
-top dispersion tertile, while R1s reads 1.047 and 1.041 (`probes/p04_out/p04c_summary.txt`).
-Neither sign depends on ĝ's bias. R1 changes the estimator to
+variance in R rises with the dispersion of 1/ĝ over R's treated rows, disp = t_R·Σ(1/ĝ²)/(Σ1/ĝ)²,
+but by less than disp itself (no exact form is claimed): on a7 the SD over a8's rises 1.011,
+1.028 and 1.038 across disp tertiles of mean 1.10, 1.15 and 1.23. R1s keeps the shape the
+estimator targets with (the auto-bounded ĝ) inside each level set and balances its level, so its
+plug-in carries the dispersion term in full and is conservative, more so with more level sets
+(next paragraph). R1v flattens the shape inside each level set and drops the term: on a7 (mean
+disp 1.16) R1v reads SE/SD 1.010 at k_min = 5 against R1s's 1.022; elsewhere the two agree
+within 0.005 (`probes/p04_out/p04c_summary.txt`; per-tertile readings there have SE near 0.05
+and are not used as evidence). Taking the shape from the unbounded ĝ instead reads 1.047 on a7,
+with the largest weight × auto bound up to 3.6 (99th percentile) against 2.2 bounded: wider
+than the estimator's own shape warrants, and an extrapolated 1/ĝ that D7 rules out. Neither
+sign depends on ĝ's bias. R1 changes the estimator to
 one with larger variance and no measured gain: at k_min = 5 its MSE rises 2-3% cross-fitted, 5%
 on the default library, 8% on a9 and 9% in sample, and at k_min = 1 up to 20%
 (`probes/p04_out/p04b_r1v.txt`). vdL's Theorem 2 (calibration does not hurt MSE) assumes C2,
 which this law violates by design, and P04 shows the cost. On the six arms P04c read, R1s's
-coverage matches R1's (0.955-0.972) at the raw estimator's SD, and its SE/SD reads 1.02-1.07 at
-k_min = 5 and 1.02-1.09 at 1. The R1v and R1s readings are emulations: the shipped raw interval
+coverage matches R1's (0.952-0.970) at the raw estimator's SD, and its SE/SD reads 1.018-1.071
+at k_min = 5 and 1.018-1.086 at 1. The R1v and R1s readings are emulations: the shipped raw interval
 is widened by the replay ratio at the initial Q, keeping the raw count c, multiplier and df,
 which the calibrated counts move slightly (on a1 mean c 34.4 raw, 30.3 at α*; under 1% in the
-multiplier). On the default library (a10) only R1v was read: SE/SD 0.965-0.999 against a
-known-g fit that is itself short, coverage 0.983-0.992 on 120 draws. a9's misspecification
+multiplier). On the default library (a10), P04 read R1v at SE/SD 0.965-0.999 against a
+known-g fit that is itself short, coverage 0.983-0.992 on 120 draws; P04c's 40 draws read R1s
+within 0.13% of R1v there (paired replay ratio 1.0013, SE 0.0015), with the largest weight ×
+auto bound at 1.41 (99th percentile): flexible learners did not widen R1s here. That is D2's
+precondition on the default library; `SL_scale` reads it again at R = 500 in step 7. a9's misspecification
 (W0 dropped) is unrelated to ĝ's ranking inside R, so a misspecification aligned with that
 ranking is untested; that is the open case for R1, which D1's option 3 keeps.
 
 **Why the calibrated plug-in is exact or conservative, and when it is not.**
 - **Rigid Q.** The estimator's variance is the true-g plug-in (P04 a6, P04b a9); R1s's plug-in
-  reads it within the Cauchy-Schwarz slack below (1.05-1.09, P04c).
-- **Absorbing Q.** The region's true term is about (N_R/n)²σ²·disp/t_R (self-normalized). Under
-  D8 every level set holds a treated row and balances, so the treated weights in R sum to N_R;
-  R1s keeps ĝ's shape inside each, so the bound below holds with the disp factor on both sides
-  when the shape is common across R's level sets, and approximately otherwise. If R is a union of level sets
+  reads 1.05-1.09 of it (P04c), conservative.
+- **Absorbing Q.** The region's true term rises with disp but by less than disp (a7 above).
+  Under D8 every level set holds a treated row and balances, so the treated weights in R sum to
+  N_R; R1s carries the full disp term inside each level set, which only adds to the
+  conservative side. If R is a union of level sets
   L, Σ_L N_L²/t_L ≥ (Σ_L N_L)²/Σ_L t_L by Cauchy-Schwarz: the plug-in is exact with one level
   set and conservative with more. This holds under constant σ² in R; heterogeneous σ² makes it
   approximate, which the study checks.
@@ -178,8 +186,9 @@ ranking is untested; that is the open case for R1, which D1's option 3 keeps.
 
 **What R1s costs.** No point estimate moves. Every interval of an estimated-g TMLE or DRTMLE
 fit moves (D2), so it is still result-determining for intervals and support verdicts across the
-library (sections 5 and 6, D10). It is conservative by the Cauchy-Schwarz slack: SE/SD 1.02-1.05
-at k_min = 5 on the cross-fitted absorbing-Q and noise arms, 1.05-1.07 on the rigid Qs.
+library (sections 5 and 6, D10). It is conservative: SE/SD 1.02-1.03 at k_min = 5 on the
+cross-fitted absorbing-Q and noise arms, 1.05-1.07 on the rigid Qs, and up to 1.2% wider than
+R1v (on a7).
 
 ## 4. Design of the calibrated variance (R1s)
 
@@ -223,10 +232,14 @@ equality with sklearn's `IsotonicRegression` at k_min = 0 (scratch script, not k
 The result is stored as a second `Propensity` with `simplex=False`: per-arm fits under the
 constraint need not sum to one, and `Propensity.bounded` then clips column by column.
 
-**Variance weights (R1s).** The calibration supplies the level sets and their balanced level; ĝ
-supplies the shape. On each level set L of arm a, a row with A = a gets the propensity
-ĝ_a,i·Σ_{A=a in L}(w/ĝ_a)/Σ_L w (sampling weights w; 1 when unweighted), so its inverse sums to
-N_L over L's arm-a rows, exactly as α* does, while the ratios between rows stay ĝ's. With one
+**Variance weights (R1s).** The calibration supplies the level sets and their balanced level;
+g̃, the auto-bounded ĝ that targeting uses, supplies the shape. On each level set L of arm a, a
+row with A = a gets the propensity g̃_a,i·Σ_{A=a in L}(w/g̃_a)/Σ_L w (sampling weights w; 1 when
+unweighted), so its inverse sums to N_L over L's arm-a rows, exactly as α* does, while the ratios
+between rows stay g̃'s. Inside a level set, two rows' weights differ by at most the ratio of
+their bounded g̃, which the auto bound caps, so the largest weight stays near α*'s (P04c: 99th percentile of the largest weight ×
+auto bound 2.2-2.7, α* 2.2-2.6); the fit records it. Under a numeric `g_bounds`, g̃ is ĝ
+clipped at that bound, and the rescaled propensity is truncated at it too (D7). With one
 row per level set, or ĝ constant on L, this is α*. This propensity feeds the influence curve and
 the support counts only. Targeting, and so the point estimate, keep the raw `Propensity` with
 today's bounds, and D4's column compares the plug-in at the R1s propensity with the one at raw ĝ.
@@ -449,8 +462,10 @@ known-g baseline is a10's own `known` variant).
   0.970; MSE unchanged. The ATE reads alike. Even with a wrong Q the estimate's slope on a8's is
   0.94 and does not follow ĝ, so no arm shows R1 improving the estimator.
 - **P04c, R1s against R1v (replay only; `probes/p04c_shape.py`, `p04_out/p04c_*.jsonl`,
-  `p04c_summary.txt`).** On a1, a3, a5, a6, a7 and a9, one fit per draw on P04's seeds. R1s and
-  R1v agree within 0.007 except on a7, where R1v loses the dispersion term (section 3). P04's
+  `p04c_summary.txt`).** On a1, a3, a5, a6, a7 and a9 (600 draws) and a10 (40), one fit per
+  draw on P04's seeds. R1s (shape from the bounded ĝ) and R1v agree within 0.005 except on a7
+  (1.022 against 1.010), where R1v drops the dispersion term (section 3). The unbounded-shape
+  variant, read too, is rejected there. P04's
   stop rule "P8 fails at k_min = 1, drop 1" was written for R1; step 4 reads it under R1s.
 - **P5 dispersion fails** (a1 minus a5: 0.005, not ≥ 0.05); section 1 is corrected.
 - **P7: the default library shows the shortfall.** a10 reads 0.918 (EY1) and 0.921 (ATE) of its
@@ -660,7 +675,7 @@ cross-fit noise in ĝ inflated the weights.
 ## 7. Recommended route
 
 Take **R1s, the level-calibrated variance**: level sets from isotonic calibration under the
-treated-row invariant (D8), each rescaled to balance while keeping ĝ's shape inside it, with no
+treated-row invariant (D8), each rescaled to balance while keeping the bounded ĝ's shape inside it, with no
 truncation under the auto setting and a user bound applied after calibration (D7), used by the
 IC and the counts, while targeting keeps the raw, bounded ĝ. Choose k_min by D-F18-2 and F5's multiplier on the calibrated SE, then run the amended
 sparse-arm-support study once with both. D11's interim doc text has shipped (#1225).
@@ -689,10 +704,10 @@ Each decision is written for a card: the question, options with a label and a on
 consequence, the recommended option, and a one-sentence reason.
 
 **D1 (re-asked 2026-12-19 after P04, P04b and P04c). Which F18 fix: fix the SE's level only (R1s), flatten it (R1v), or recalibrate the estimate too (R1)?**
-1. *R1s: fix the SE's level, keep its shape.* Estimates unchanged; coverage 0.955-0.972 and
-   SE/SD 1.02-1.07 on six arms, holding where the fitted propensity is noisy.
-2. *R1v: flat calibrated SE.* Estimates unchanged; same as R1s on five arms, but slips to SE/SD
-   0.99-1.01 when the fitted propensity is noisy inside the sparse region.
+1. *R1s: fix the SE's level, keep its shape.* Estimates unchanged; coverage 0.952-0.970 and
+   SE/SD 1.02-1.07 on six arms; up to 1.2% wider than R1v where the fitted propensity is noisy.
+2. *R1v: flat calibrated SE.* Estimates unchanged; within 0.5% of R1s on five arms; SE/SD 1.010
+   on the noisy arm (coverage 0.950-0.953), the least margin of the three.
 3. *R1: recalibrate estimate and SE.* Same coverage, but estimates lose precision: MSE 2-9%
    higher at k_min 5, up to 20% at 1; no arm showed a gain.
 
@@ -755,7 +770,9 @@ Recommend 1: D2 moves every estimated-g result in the library and should rest on
 
 Recommend 1: the weight is an observed level-set frequency, not an extrapolated 1/g; D7 is
 re-asked before the run if a witness cell loses coverage against today's interval. (Answered
-2026-12-19, option 1. Under R1s it governs only the variance's weights, so it stands.)
+2026-12-19, option 1. Under R1s it governs only the variance's weights. R1s's level is that
+observed frequency and its shape is the bounded ĝ's, so its weights stay within the old guard's
+ratios inside a level set; the reason stands.)
 
 **D8. How are level sets with no treated row handled?**
 1. *Every level set holds a treated row.* A constrained PAVA merges each deficient block into the

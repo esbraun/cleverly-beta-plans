@@ -10,7 +10,8 @@ draw, no re-targeting (the estimate is unchanged under R1v and R1s).
 
 Arms a1, a3, a5, a6, a7 and a9 (P04b's misspecified rigid Q), P04's seeds [18, 4, rep], so the raw
 estimates equal P04's. Per draw: the raw read, the replays at the true g, the bounded raw ĝ, α* and
-R1s at k_min 1 and 5, the dispersion of 1/ĝ over R's treated rows, and each level set count in R.
+R1s at k_min 1 and 5 (shape from raw ĝ, ``s``; from the auto-bounded ĝ the estimator
+targets with, ``b``), the largest arm-1 weight times the auto bound for each, the dispersion of 1/ĝ over R's treated rows, and each level set count in R.
 Usage, from a cleverly-tmle checkout on PYTHONPATH:  python p04c_shape.py run a7 600 4 p04_out
 """
 
@@ -68,8 +69,14 @@ def one(task):
         v1, id1 = m.calibrate(g1, y1, w, k)
         v0, id0 = m.calibrate(1.0 - g1, y0, w, k)
         s1, s0 = _shape(g1, y1, id1), _shape(1.0 - g1, y0, id0)
+        # The estimator's own shape: the auto-bounded ĝ (review 3, B1).
+        b1, b0 = _shape(gb1, y1, id1), _shape(1.0 - gb1, y0, id0)
         rec["replay"][f"a{k}"] = m._replay(np.maximum(v1, 1e-12), np.maximum(v0, 1e-12), A, Y, q1, q0)[0]
         rec["replay"][f"s{k}"] = m._replay(s1, s0, A, Y, q1, q0)[0]
+        rec["replay"][f"b{k}"] = m._replay(b1, b0, A, Y, q1, q0)[0]
+        rec[f"max_w_x_auto_s{k}"] = float(np.max(1.0 / s1[A == 1]) * m.AUTO)
+        rec[f"max_w_x_auto_b{k}"] = float(np.max(1.0 / b1[A == 1]) * m.AUTO)
+        rec[f"max_w_x_auto_a{k}"] = float(np.max(1.0 / np.maximum(v1[A == 1], 1e-300)) * m.AUTO)
         rec[f"levels_R{k}"] = int(len(np.unique(id1[R])))
     return rec
 
