@@ -10,8 +10,11 @@ The plan is in `plan.md`, section 5, step 1.
   - One default-library arm (`a10`) of 120 draws. Its known-g baseline is a variant on the same
     fit.
   - Every draw fits once and re-targets once for each of its variants.
+- **Restart on 12-19:** the first runner finished `a8` and `a1` under scikit-learn 1.10.0, then
+  stopped at `a2`, because 1.10 removed `penalty=None`. The probe now spells it `C=np.inf`, which
+  fits the same coefficients, and the next runner resumes from the pushed output.
 - **Probe scripts:** `p04_mechanism.py` and `p04_summary.py` at plans commit
-  `e868b36a3cc338540b7f496c756377cef4d48591` (`PROBES_REV`).
+  `220ffca814fb7ec5e1203a525226de57bb475133` (`PROBES_REV`).
 - **Measured cost on 4 cores (12-19, at `RUN`):**
 
   | arm | cost |
@@ -57,7 +60,7 @@ S=/tmp/claude-0; mkdir -p $S; ENVF=$S/x151-p04.env
 cat > $ENVF <<EOF
 S=$S; ENVF=$ENVF; NAME=f18-p04
 RUN=5126151d7689e075fb710f35a1f8412e9c142115
-PROBES_REV=e868b36a3cc338540b7f496c756377cef4d48591
+PROBES_REV=220ffca814fb7ec5e1203a525226de57bb475133
 CTMLE=/home/user/cleverly-tmle; PLANS=/home/user/cleverly-beta-plans
 PBR=claude/x151-f18-p04; BASEREF=main
 P=rows/X151/fixes/F18/probes
@@ -91,7 +94,7 @@ $PY -c "import cleverly, sklearn, numpy; print('env ok', sklearn.__version__, nu
 git -C $CTMLE fetch -q origin main && git -C $CTMLE worktree prune
 [ -d $R ] || git -C $CTMLE worktree add -q --detach $R $RUN
 [ "$(git -C $R rev-parse HEAD)" = "$RUN" ] && [ -z "$(git -C $R status --porcelain)" ] || { echo "tmle worktree not clean at RUN: stop and report"; exit 1; }
-git -C $PLANS fetch -q origin main claude/x151-f18-p04-brief 2>/dev/null; git -C $PLANS cat-file -e $PROBES_REV || { echo "PROBES_REV missing: stop and report"; exit 1; }
+git -C $PLANS fetch -q origin main 2>/dev/null; git -C $PLANS cat-file -e $PROBES_REV || { echo "PROBES_REV missing: stop and report"; exit 1; }
 mkdir -p $S/x151-p04-probes
 for f in p04_mechanism.py p04_summary.py; do git -C $PLANS show $PROBES_REV:$P/$f > $S/x151-p04-probes/$f || { echo "copy failed: stop and report"; exit 1; }; done
 grep -q 'def calibrate' $S/x151-p04-probes/p04_mechanism.py && grep -q 'def summarize' $S/x151-p04-probes/p04_summary.py || { echo "probe scripts empty: stop and report"; exit 1; }
