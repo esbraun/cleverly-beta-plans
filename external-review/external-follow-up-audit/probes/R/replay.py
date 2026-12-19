@@ -113,9 +113,26 @@ targets = sorted({case.split()[1] for case in cases})
 assert all((source / item.split("::")[0]).is_file() for item in targets)
 # Only these selectors. Exclude the study, verification and slow tiers.
 out = ROOT / "runs/R/witnesses.tsv"
+if "--remaining" in sys.argv:
+    targets = [t for t in targets if t.split('::')[0] > 'tests/unit/test_continuous_msm_integral.py']
+    out = out.with_name("remaining.tsv")
 out.parent.mkdir(parents=True, exist_ok=True)
 
 class Record:
+    @pytest.hookimpl(trylast=True)
+    def pytest_collection_modifyitems(self, items):
+        if "--remaining" not in sys.argv:
+            return
+        # Keep distinct scenarios while limiting repeated parameter grids.
+        seen = {}
+        selected = []
+        for item in items:
+            case = item.nodeid.split("[")[0]
+            seen[case] = seen.get(case, 0) + 1
+            if seen[case] <= 2:
+                selected.append(item)
+        items[:] = selected
+
     def pytest_runtest_logreport(self, report):
         if report.when == "call" or report.outcome != "passed":
             name = report.nodeid.replace(chr(92), "/")
