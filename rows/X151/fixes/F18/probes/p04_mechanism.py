@@ -13,26 +13,30 @@ C-TMLE uses). No library code changes.
 Arms (the plan's table): a1 D2 g (penalized logistic, W and v), a2 unpenalized W and v, a3
 penalized v only, a4 unpenalized v only, a5 D2 g in sample, a6 D2 g with a rigid Q (logistic on
 A, W0-W5, A*W3, no v), a7 D2 g plus 30 N(0, 1) noise covariates in g only (they join the
-covariates and a column selector keeps them out of Q), a8 known g, a10 the
-default learner library for g and Q, a10k known g with the default Q (80 draws each, the D6 cap;
-see DRAWS).
-Every arm but a6, a10 and a10k uses D2's outcome learner.
+covariates and a column selector keeps them out of Q), a8 known g, a10 the default learner
+library for g and Q (120 draws, the D6 cap; see DRAWS). a10's known-g baseline (the plan's a10k)
+is its ``known`` variant: the true g swapped into the same fit under the auto bound, which
+reproduces a known-g fit exactly (checked against a8 on D2's Q and against a10k on 2 draws).
+Every arm but a6 and a10 uses D2's outcome learner.
 
-Variants (no refit): ``raw`` (shipped); ``o1k1`` (R1, k_min = 1, no clip under auto: D7 option
+Variants (no refit): ``raw`` (shipped); ``known`` (a10 only: the true g); ``o1k1`` (R1, k_min = 1, no clip under auto: D7 option
 1, Eric's choice); ``o2k1`` (calibrate, then the auto bound); ``o3k1`` (clip raw g at the auto
 bound, calibrate, no further clip); ``unc`` (R1 without D8: k_min = 0, plain isotonic; a
-calibrated value of 0 is floored at 0.5/n so targeting stays finite); ``o1k5`` (k_min = 5);
+control-only block takes the arm's smallest treated value, vdL's truncation 1/max(c, g*)); ``o1k5`` (k_min = 5);
 ``m2`` (ranks of g shuffled before calibration); ``m3`` (calibration against 1(A != a));
 ``strict`` (PAVA pools only on a violation, not on equal values).
 
 Per fit and variant, for EY1 and the ATE: the estimate, the raw IC SE (the variance over the
 leverage multiplier), the factor count c, the multiplier, the t degrees of freedom and the
-shipped half-width. Per fit (raw g and, for each calibrated variant, its alpha*): B, B_g, t_R,
-N_R, the dispersion of 1/g over R's treated rows, the level sets in R, their treated counts,
-the control-only rows in R, max alpha* x (auto bound), whether t_R/N_R or any level set's t_L/N_L
-in R falls below the auto bound, whether the clip binds on raw g in R, and the replayed plug-in
-SE of EY1 and the ATE at raw g, at alpha* and at the true g (initial Q held fixed), with s, R's
-share of the true-g plug-in variance.
+shipped half-width, the interval's ends, its effective degrees of freedom and its scale. Per
+fit, on raw g: B, B_g (at raw g and at g clipped to the auto bound), t_R, N_R, the dispersion of
+1/g over R's treated rows, whether t_R/N_R falls below the auto bound, whether the clip binds in
+R and on how many of R's treated rows, and the replayed plug-in SE of EY1 and the ATE at raw g,
+at raw g clipped to the auto bound (what the shipped SE reads) and at the true g (initial Q held
+fixed), with s, R's share of the true-g plug-in variance. Per calibrated variant: the level
+sets in R, their treated counts, the control-only rows in R, the level sets straddling R and
+the high region, max alpha* x (auto bound) for each arm, whether any level set's t_L/N_L in R
+falls below the auto bound, and the replayed plug-in SE at alpha*.
 
 Usage (from a cleverly-tmle checkout at the brief's commit)::
 
@@ -66,11 +70,12 @@ EST = ("ey1", "ate")
 NOISE = 30
 
 D2_ARMS = ("a1", "a2", "a3", "a4", "a5", "a6", "a7", "a8")
-DEFAULT_ARMS = ("a10", "a10k")
+DEFAULT_ARMS = ("a10",)
 ARMS = D2_ARMS + DEFAULT_ARMS
-#: The plan's 200 default-library draws are capped by D6's 10 core-hours: timed on 4 cores at
-#: 274 core-s a draw for a10 and 139 for a10k (12-19), 80 draws each is about 9.2 core-hours.
-DRAWS = {**{a: 600 for a in D2_ARMS}, **{a: 80 for a in DEFAULT_ARMS}}
+#: The plan's 200 default-library draws are capped by D6's 10 core-hours. a10 timed at 274 core-s a
+#: draw on 4 cores (12-19); its known-g baseline is a variant on the same fit, so 120 draws is
+#: about 9.1 core-hours.
+DRAWS = {**{a: 600 for a in D2_ARMS}, **{a: 120 for a in DEFAULT_ARMS}}
 
 #: The calibrated variants each arm runs, besides ``raw`` (plan section 5, step 1).
 VARIANTS = {
@@ -82,8 +87,7 @@ VARIANTS = {
     "a6": ("o1k1",),
     "a7": ("o1k1", "o1k5"),
     "a8": (),
-    "a10": ("o1k1", "o1k5"),
-    "a10k": (),
+    "a10": ("known", "o1k1", "o1k5"),
 }
 
 
@@ -200,8 +204,9 @@ def calibrated(g1: np.ndarray, A: np.ndarray, variant: str, rng: np.random.Gener
     v1, id1 = calibrate(g1_in, y1, w, k_min, strict=strict)
     v0, _ = calibrate(g0_in, y0, w, k_min, strict=strict)
     if variant == "unc":
-        floor = 0.5 / len(g1)
-        v1, v0 = np.maximum(v1, floor), np.maximum(v0, floor)
+        # vdL's truncation: a control-only block takes the arm's smallest treated value.
+        v1 = np.maximum(v1, v1[y1 == 1].min())
+        v0 = np.maximum(v0, v0[y0 == 1].min())
     return v1, v0, id1
 
 
@@ -300,11 +305,11 @@ def _setup(arm: str, rep: int):
         # noise joins the covariates and Q drops it: the outcome X is [A, w0..w5, v, z0..z29].
         kw["covariates"] = list(cov) + noise
         q = _first_columns(1 + len(cov), q)
-    if arm in ("a8", "a10k"):
+    if arm == "a8":
         p1 = np.where(d["v"] == 1, HI, LO)
         d["g1"], d["g0"] = p1, 1 - p1
         kw["treatment_probabilities"] = {1: "g1", 0: "g0"}
-    if arm in ("a10", "a10k"):
+    if arm == "a10":
         learners = {}
     else:
         learners = {"outcome_learner": q, "treatment_learner": g}
@@ -329,6 +334,10 @@ def _read(result) -> dict:
             mult,
             None if lev is None else float(lev.df),
             (hi_ - lo_) / 2.0,
+            lo_,
+            hi_,
+            None if x.effective_df is None else float(x.effective_df),
+            str(x.interval_scale),
         ]
     return out
 
@@ -353,6 +362,7 @@ def _region(g1, A, R) -> dict:
         "disp": float(T.sum() * np.sum(inv ** 2) / inv.sum() ** 2) if T.any() else None,
         "region_below": bool(T.sum() / R.sum() < AUTO),
         "clip_binds": bool(np.any(g1[R] < AUTO)),
+        "clipped_treated_R": int(np.sum(g1[T] < AUTO)),
     }
 
 
@@ -378,13 +388,27 @@ def one(task):
     gt1 = np.where(~R, HI, LO)
     rec = {"arm": arm, "rep": rep, "fit_s": round(fit_s, 2), "variants": {"raw": _read(raw)}}
     rec["region"] = _region(g1, A, R)
+    gb1 = np.clip(g1, AUTO, 1.0 - AUTO)
     rec["region"]["B_g"] = float(np.sum(1 / g1[R & (A == 1)]) / np.sum(1 / gt1[R & (A == 1)]))
+    rec["region"]["B_g_bounded"] = float(
+        np.sum(1 / gb1[R & (A == 1)]) / np.sum(1 / gt1[R & (A == 1)])
+    )
     se_true, (ic1, ate) = _replay(gt1, 1 - gt1, A, Y, q1, q0)
     s_share = {"ey1": float(np.sum(ic1[R] ** 2) / np.sum(ic1 ** 2)),
                "ate": float(np.sum(ate[R] ** 2) / np.sum(ate ** 2))}
     se_raw, _ = _replay(g1, 1 - g1, A, Y, q1, q0)
-    rec["replay"] = {"true": se_true, "raw": se_raw, "s": s_share}
+    se_raw_b, _ = _replay(gb1, 1 - gb1, A, Y, q1, q0)
+    rec["replay"] = {"true": se_true, "raw": se_raw, "raw_bounded": se_raw_b, "s": s_share}
     for variant in VARIANTS[arm]:
+        if variant == "known":
+            store = est.__dict__["_probe_store"]
+            store["swap"] = {1.0: gt1, 0.0: 1.0 - gt1}
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore")
+                res = est.fit(d, **kw).single()
+            store.pop("swap")
+            rec["variants"]["known"] = _read(res)
+            continue
         v1, v0, ids = calibrated(g1, A, variant, rng)
         store = est.__dict__["_probe_store"]
         store["swap"] = {1.0: v1, 0.0: v0}
@@ -411,6 +435,7 @@ def one(task):
             "ctrl_only_R": ctrl_only,
             "straddling": straddle,
             "max_alpha_x_auto": float(np.max(1.0 / np.maximum(v1[A == 1], 1e-300)) * AUTO),
+            "max_alpha0_x_auto": float(np.max(1.0 / np.maximum(v0[A == 0], 1e-300)) * AUTO),
             "any_level_below": bool(any(t / n < AUTO for t, n in zip(t_L, N_L) if n)),
         }
     return rec
@@ -447,6 +472,11 @@ def run(arm: str, reps: int, jobs: int, out_dir: str) -> None:
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     path = out / f"{arm}.jsonl"
+    if path.exists():
+        # A run killed mid-write leaves a partial last line: cut it so the next append is clean.
+        raw = path.read_bytes()
+        if raw and not raw.endswith(b"\n"):
+            path.write_bytes(raw[: raw.rfind(b"\n") + 1])
     todo = [(arm, r) for r in range(reps) if r not in _done(path)]
     print(f"{arm}: {len(todo)} draws to run", flush=True)
     with ProcessPoolExecutor(jobs) as ex, path.open("a") as fh:
