@@ -714,7 +714,21 @@ def select(per: dict[str, Any]) -> dict[str, Any]:
     ]
     # Aggregates read only the cells every candidate reads (no straddle exclusion), so the
     # candidates are compared like for like.
-    common = [(n, e) for n, e in readings if max(CANDIDATES) <= per[n]["t_R_q05"]]
+    # A reading with no supported fits under some variant (every fit labelled, as on the
+    # in-sample scale cell) has nothing to measure and is dropped for every candidate alike.
+    common = [
+        (n, e)
+        for n, e in readings
+        if max(CANDIDATES) <= per[n]["t_R_q05"]
+        and all(
+            per[n]["estimands"][e].get(f"k{k}", {}).get("n", 0) >= 3 for k in CANDIDATES
+        )
+    ]
+    out["unreadable"] = [
+        f"{n}:{e}"
+        for n, e in readings
+        if any(per[n]["estimands"][e].get(f"k{k}", {}).get("n", 0) < 3 for k in CANDIDATES)
+    ]
     out["bar_readings"] = len(readings)
     out["common_readings"] = len(common)
     unaffected, near_cut = [], []
