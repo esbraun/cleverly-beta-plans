@@ -13,7 +13,7 @@ The most serious failure occurs after a clustered point fit. A separate ingestio
 
 | id | severity | confidence | lens | area | title |
 | --- | --- | --- | --- | --- | --- |
-| C-001 | S2 | confirmed | seam | POINT | A clustered ATE crashes after fitting when the reference arm has a text label |
+| C-001 | S2 | confirmed | seam | POINT | Clustered point fits can crash or change intervals when arm labels change |
 | C-002 | S3 | confirmed | seam | DATA | An unused integer column bypasses the column-label refusal |
 
 ## Confidence scorecard
@@ -30,7 +30,7 @@ The most serious failure occurs after a clustered point fit. A separate ingestio
 - **Confidence:** confirmed
 - **Lens:** seam
 - **Area:** POINT
-- **Component:** PointTreatment, explicit ATE reference, cluster, optional sampling weights
+- **Component:** PointTreatment, explicit ATE, ATT or ATC reference, cluster, optional sampling weights
 - **Location:** `src/cleverly/estimators/tmle.py:8965,10692-10715` (`code = 0.0 if reference is None else float(reference)`), [arm labels in the estimands guide](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/user-guide/estimands.md#L47-L56).
 
 **What is wrong.** The clustered variance calculation tries to turn the original user label into a float. It does so before it checks whether any requested target needs conditional centring. The ATE needs none.
@@ -54,9 +54,9 @@ for labels,ref in [(a,0),(np.where(a,'yes','no'),'no')]:
           treatment_learner=LogisticRegression(),cross_fit=False,random_state=669)['ate'])
 ```
 
-The numeric estimate is 0.0811963909, supported. The identical text-coded fit should give that result but raises `ValueError: could not convert string to float: 'no'`. With weights the same comparison is 0.0719256528 versus the same error. Removing only clustering restores exact equality with and without weights.
+The numeric estimate is 0.0811963909, supported. The identical text-coded fit should give that result but raises `ValueError: could not convert string to float: 'no'`. With weights the numeric comparator is 0.0719256528 (experimental) versus the same error. Removing only clustering restores exact equality with and without weights.
 
-An integer reference outside 0/1 does convert to float, but the centring mask compares it to encoded treatment codes. This makes the same defect silent on ATT and ATC. Compare the treatment code lookup in `src/cleverly/estimators/tmle.py:7379-7419` to the masks at `10708-10714`. Reproduce with `python -B external-review/external-follow-up-audit/probes/C/centring.py` and the same command with `--balanced`.
+An integer reference outside 0/1 does convert to float, but the centring mask compares it to encoded treatment codes. This makes the same defect silent on ATT and ATC. Both read experimental here. See the conditional centring specification in `docs/technical-reference/inference.md:694-721` and the stated invariant “the codes are an encoding detail” in `src/cleverly/estimators/tmle.py:7385-7391`. Compare the treatment code lookup in `src/cleverly/estimators/tmle.py:7379-7419` to the masks at `10708-10714`. Reproduce with `python -B external-review/external-follow-up-audit/probes/C/centring.py` and the same command with `--balanced`.
 
 ```python
 import numpy as np, pandas as pd, cleverly as c
