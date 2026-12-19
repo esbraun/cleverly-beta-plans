@@ -56,7 +56,28 @@ for labels,ref in [(a,0),(np.where(a,'yes','no'),'no')]:
 
 The numeric estimate is 0.0811963909, supported. The identical text-coded fit should give that result but raises `ValueError: could not convert string to float: 'no'`. With weights the same comparison is 0.0719256528 versus the same error. Removing only clustering restores exact equality with and without weights.
 
-**Impact.** A user may discard the cluster specification to get an answer, changing the uncertainty analysis. The failure occurs after nuisance estimation.
+An integer reference outside 0/1 does convert to float, but the centring mask compares it to encoded treatment codes. This makes the same defect silent on ATT and ATC. Compare the treatment code lookup in `src/cleverly/estimators/tmle.py:7379-7419` to the masks at `10708-10714`. Reproduce with `python -B external-review/external-follow-up-audit/probes/C/centring.py` and the same command with `--balanced`.
+
+```python
+import numpy as np, pandas as pd, cleverly as c
+from sklearn.linear_model import LogisticRegression
+g=np.random.default_rng(669)
+x=g.normal(size=4000)
+h=np.arange(len(x))%80
+a=g.binomial(1,np.where(h<10,.93,.2))
+y=g.binomial(1,1/(1+np.exp(-.9*x-.5*a)))
+for ref,treated in [(0,1),(10,20)]:
+    f=pd.DataFrame(dict(x=x,h=h,a=np.where(a,treated,ref),y=y))
+    d=c.PointTreatment(outcome='y',treatment='a',adjustment=('x',),cluster='h')
+    q=c.CausalStudy(f,design=d).identify(c.ATT(reference=ref))
+    e=q.estimate(outcome_learner=LogisticRegression(), treatment_learner=LogisticRegression(),
+                 cross_fit=False, random_state=669)['att']
+    print(e.psi,e.ci,e.support.label)
+```
+
+Expected identical intervals. The experimental ATT point estimate remained 0.0994634183883361, but [0.06905464, 0.12987220] became [0.06915697, 0.12976987]. ATC also changed. A second example with 120 equal clusters and independent allocation reproduced smaller changes. These are small interval errors. No frequency of wrong decisions is inferred.
+
+**Impact.** A user may discard the cluster specification to get an answer, changing the uncertainty analysis. Numeric relabelling can silently change reported uncertainty even when the point estimate is identical. The failure occurs after nuisance estimation.
 
 **Suggested fix.** Skip conditional centring for other targets and resolve each needed reference through the fitted treatment encoding.
 
