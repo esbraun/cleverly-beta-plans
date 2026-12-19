@@ -26,17 +26,50 @@ the brief to the coordinator for an equipped runner. Keep public CI offline.
   billed. Billing data lags, storage and transfers cost extra, and direct launches bypass the
   reservation. [Google spend caps](https://docs.cloud.google.com/billing/docs/how-to/budgets-spend-caps)
   do not cover these resources. **There is no guaranteed dollar ceiling.**
-- Use only [the launcher](../tools/study_vm.py). It reserves up to 100 VM-hours per Pacific
-  month at a planning allowance of USD 0.40/hour. A conditional write to one shared ledger
+- Use only [the launcher](../tools/study_vm.py). It reserves up to 300 VM-hours per Pacific
+  month at a planning allowance of USD 0.13/hour, which is USD 39. A conditional write to one shared ledger
   charges every requested hour before creation, including setup, idle time and parallel
   machines. No refund for early finishes or failed requests. Preview each wave, allow for
   later waves and check billing privately before launch. Avoid crossing the month boundary.
   If blocked or a launch partly fails, inspect existing VMs, disks and reservations privately.
   Never clear the lock, retry blindly or bypass the limit. Return unstarted work to the row.
-- Each VM has 8 vCPUs, 32 GiB RAM and a disposable 40 GB boot disk. The requested limit
-  (1–12 hours) deletes the VM and disk. Budget stops can occur earlier. Use a unique,
-  non-sensitive run label for each attempt and keep artifacts small. Never rely on local
-  disk for recovery.
+- Each VM is a Spot `c3d-standard-8`: 8 vCPUs, 32 GiB RAM and a disposable 40 GB boot disk.
+  The requested limit (1–12 hours) deletes the VM and disk. A Spot preemption or a budget stop
+  can end it earlier. Use a unique, non-sensitive run label for each attempt and keep artifacts
+  small. Never rely on local disk for recovery.
+
+## Cost policy
+
+The aim is the most study work per dollar while staying under USD 50 a month. Google is used
+only when [Where a study runs](studies.md#where-a-study-runs) sends a study here: Claude Cloud
+would take too long and the local queue cannot finish it sooner.
+
+- **Spot only.** Spot capacity costs about a third of on-demand. Never launch on-demand VMs.
+  Spot prices can change, so the operator re-prices the machine type from the billing catalog
+  whenever the template changes and lowers the allowance if one VM-hour costs more than
+  USD 0.12 all in (machine, boot disk and external address).
+- **Machine: `c3d-standard-8`.** Measured 2026-12-18 in `us-central1` with eight
+  single-threaded scikit-learn workers: it did 27% more fits than `e2-standard-8` at 57% of
+  the E2 Spot price, so about 2.2 times the work per dollar. At the listed Spot rates C3D also
+  has the lowest price per vCPU of the x86 families (E2, N2, N2D, N4, T2D, C2D, C4D).
+  Arm families stay out: their floating-point results and wheels differ from the x86
+  machines that wrote the committed artifacts. Re-measure before switching family.
+- **Size: eight vCPUs.** Spot prices are linear in vCPUs and RAM, so a wider VM buys wall
+  time, not savings. Get wall time from more shards (up to four VMs at once). Keep 4 GiB per
+  vCPU: an out-of-memory crash wastes more than the 17% a high-CPU shape saves.
+- **Reserve what the run needs.** Request the estimate plus one hour for setup and upload,
+  rounded up, not the 12-hour maximum. Delete each VM as soon as its final snapshot is
+  verified.
+- **Preemption.** A preempted VM is deleted with its disk, and its reserved hours stay
+  charged. Snapshot at least every hour (every 30 minutes on runs longer than six hours).
+  Resume the shard from its latest verified snapshot on a fresh attempt label with the same
+  template. When the zone has no Spot capacity, retry another zone of the same region with
+  `--zone`. When one shard is preempted twice, shard the work further or move unstarted
+  shards to the local queue.
+- **Nothing standing.** No static addresses, NAT, persistent disks or idle VMs. The artifact
+  bucket deletes snapshots after 30 days, so download and push results promptly. Download only
+  the declared results, to keep egress small.
+- **Typical cost.** About USD 0.10 per VM-hour, so a 40 VM-hour wave costs about USD 4.
 
 ## Plan the split
 
@@ -73,6 +106,7 @@ gcloud @flags storage cat "$($c.artifacts)/$vm/ready.txt"
 gcloud @flags compute ssh $vm --zone=$($c.zone) --tunnel-through-iap
 ```
 
+If you launched with `--zone`, use that zone in place of `$c.zone` in every command below.
 Wait for each VM's own ready file. Boot installs Git and uv. In the VM shell clone the
 public code repository at the assigned upstream branch, verify the exact commit, LF inputs
 and clean tree, and use the brief's locked Python environment per

@@ -82,13 +82,21 @@ estimated time to a pushed result and any fallback reason at the top. Include qu
 checkpoint and merge time. Compare feasible options within the following order.
 
 1. **Codex Cloud or Claude Cloud first for Python.** Use the available service with the earlier
-   reliable finish. Shard long runs where the driver supports it.
-2. **Google Compute Engine is the fallback** when neither primary service can take the job or
-   meet its resource or runtime needs. Use the [VM guide](study-vm.md) for private access,
-   the shared monthly limit, wave sizing, artifact review and cleanup. The coordinator assigns
-   one operator to reserve the wave and one runner per shard. Never launch from public CI.
-3. **Local Study queue** for Python when the cloud routes are unsuitable, unavailable or over
-   budget. Keep the laptop available for work that needs it. Leave started assignments in place.
+   reliable finish. Shard long runs where the driver supports it. Cloud is **too long** when
+   its estimate to a pushed result exceeds 24 hours, or when any runner's share would exceed
+   24 hours even with four runners.
+2. **Local Study queue** when cloud is too long and the local estimate finishes no more than
+   12 hours after the Google estimate. Local compute costs nothing, so it wins near-ties.
+   Keep the laptop available for work that needs it, and leave started assignments in place.
+3. **Google Compute Engine (Spot)** when cloud is too long and local would finish more than
+   12 hours later, or the laptop is needed. Use the [VM guide](study-vm.md) and its
+   [cost policy](study-vm.md#cost-policy) for private access, the shared monthly limit,
+   wave sizing, artifact review and cleanup. The coordinator assigns one operator to reserve
+   the wave and one runner per shard. Never launch from public CI. When Google is over its
+   monthly allowance, fall back to the local queue.
+
+A sharded driver may split its unstarted shards between the local queue and Google when that
+finishes soonest; each shard still runs on one machine from start to finish.
 
 - **R phases run locally**, always: R package downloads are blocked in the cloud. They never block
   a merge, so they queue behind every Python item that gates one.
@@ -109,6 +117,10 @@ checkpoint and merge time. Compare feasible options within the following order.
   wait is zero when the local Study queue thread can start the job itself. When a step needs
   Eric's hands (auto mode refuses PowerShell steps, or the machine is asleep), count the time to
   his next morning, about 8 AM Pacific, and say in the brief which step needs him.
+- **Google estimate:** the wait for an operator, plus the slowest shard's work divided by one
+  VM's measured rate, plus an hour per VM for boot, setup and upload. At most four VMs run at
+  once, so later waves add their own time. Without a Google smoke, use the Claude Cloud rate
+  for eight cores as a conservative stand-in.
 - **Check at the first checkpoint.** The runner or the queue thread compares its measured rate
   with the brief's. When the run is on track to finish more than 50% later than estimated
   (throttling, a sleeping laptop, repeated restarts), it tells the row thread, which re-estimates.
