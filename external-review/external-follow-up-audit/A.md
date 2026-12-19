@@ -168,7 +168,7 @@ Outside A.
 
 | workstream | covered in depth | skimmed | not covered (and why) |
 | --- | --- | --- | --- |
-| A | README, installation, quickstart, assessment, conditional-effects, data-design, estimands on both installations (47 blocks each), nine estimands via available_methods, five group signatures on checkout | Prior audits screened for overlap | 61 pages per install await A-1. No statistical study or scale run, both outside A |
+| A | README, installation, quickstart, assessment, conditional-effects, data-design, estimands, inference on both installations (55 blocks each), nine estimands via available_methods, five group signatures on checkout | Prior audits screened for overlap | 60 pages per install await A-1. No statistical study or scale run, both outside A |
 
 `pages.py` discovers the Python fences and notebook cells at the pinned checkout. It uses the input fixtures in `tests/unit/test_documentation_runtime.py` for incomplete fragments, including the synthetic trial CSV, without its sample-size reductions. It runs ordinary Python with fresh page namespaces and temporary working folders. It allows 900 seconds per cell, including refit cells. It compares notebook stdout and plain display text with stored output using `tests/notebook_freshness.py`, checking that changes to a count and an ATE are detected. Differences in rich representation need manual review.
 
@@ -178,5 +178,5 @@ The 66 default values in the five group signatures matched the main settings tab
 
 ## Open questions
 
-The Windows pilot completed seven pages on both installations with no exceptions. Both pilots were stopped by the auditor during `docs/user-guide/inference.md` to hand off the longer run. That page has no verdict. [A-1](briefs/A-1.md) covers all remaining 61 pages (594 cells per environment), including every notebook and all remaining executable Markdown from `inference.md` onward in discovery order. Outputs are unreviewed until that run is completed. Method-specific overrides and all prose return-type claims were not exhaustively checked. No claim is made about notebook rendering or the TWINS download.
+The pilot covered seven pages. The A-1 runner completed the eight additional cells of `docs/user-guide/inference.md` without exceptions, output mismatches or stderr on [source](runs/A-1/source/07.json) and [wheel](runs/A-1/wheel/07.json). [A-1](briefs/A-1.md) has 60 pages remaining (586 cells per installation), including every notebook. Method-specific overrides and prose return-type claims were not exhaustively checked. No claim is made about notebook rendering or the TWINS download.
 

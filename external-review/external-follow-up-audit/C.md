@@ -24,7 +24,7 @@ The most serious failure occurs after a clustered point fit. A separate ingestio
 
 ## Findings
 
-### C-001: A clustered ATE crashes after fitting when the reference arm has a text label
+### C-001: Clustered point fits can crash or change intervals when arm labels change
 
 - **Severity:** S2
 - **Confidence:** confirmed
@@ -92,7 +92,7 @@ Expected identical intervals. The experimental ATT point estimate remained 0.099
 - **Lens:** seam
 - **Area:** DATA
 - **Component:** CausalStudy ingestion, unused columns
-- **Location:** `src/cleverly/study.py:7181,9816` (`native = frame.select(unused).to_native()`), [X147-F5](library-audit-2026-12-06/findings/X147-F5.md).
+- **Location:** `src/cleverly/study.py:7181,9816` (`native = frame.select(unused).to_native()`), [X147-F5](../library-audit-2026-12-06/findings/X147-F5.md).
 
 **What is wrong.** A frame with valid string names in all model roles fails while copying an unused column into the study.
 
