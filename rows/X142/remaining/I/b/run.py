@@ -13,7 +13,8 @@ writes ``out/<id>.attempt.N`` first, so a try that a crash or an out-of-memory k
 counts; the child's output and traceback are in ``out/<id>.log``.
 
 ``threads: 1`` pins BLAS and OpenMP to one thread (as every earlier record); ``threads:
-"default"`` drops the variables and lifts the learners' own limit (``ALLOWANCE_UNPIN``).
+"default"`` drops those variables, so BLAS uses its own default (``ALLOWANCE_UNPIN`` is set for
+the record only; no code here reads it).
 """
 import glob
 import json
@@ -52,10 +53,15 @@ def provenance():
 
 
 PROV = provenance()
+# The grid's code (design review 2, finding 5): EXPECT_COMMIT, set by run.sh, must be the checkout's.
+if os.environ.get("EXPECT_COMMIT") and not PROV["commit"].startswith(os.environ["EXPECT_COMMIT"]):
+    sys.exit(f"cleverly checkout is at {PROV['commit']}, not {os.environ['EXPECT_COMMIT']}")
 cells = []
 for which in sys.argv[1:]:
     cells += [dict(c, set=c.get("seal", which)) for c in json.load(open(os.path.join(HERE, f"cells-{which}.json")))]
-cells.sort(key=lambda c: -c["cost"])
+# ``ORDER=ascending`` (the heavy tier, run.sh) starts with the smallest cell, so the first cells above
+# n 100,000 to run are the least likely to run out of memory (design review 2, finding 5).
+cells.sort(key=lambda c: c["cost"] if os.environ.get("ORDER") == "ascending" else -c["cost"])
 for cell in cells:
     final = os.path.join(OUT, cell["id"] + ".json")
     claim = os.path.join(OUT, cell["id"] + ".claim")

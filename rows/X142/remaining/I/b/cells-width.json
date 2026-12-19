@@ -1280,38 +1280,6 @@
   "origin": "width"
  },
  {
-  "id": "c-mtp-tablefree_index-T8-R1-F10-B320",
-  "est": "mtp",
-  "density": "tablefree_index",
-  "T": 8,
-  "R": 1,
-  "folds": 10,
-  "H": 1,
-  "B": 320,
-  "P": 2,
-  "n": 20000,
-  "mode": "traced",
-  "family": "ib_corner",
-  "cost": 2043.5,
-  "origin": "width"
- },
- {
-  "id": "c-mtp-tablefree_index-T8-R4-F10-B320",
-  "est": "mtp",
-  "density": "tablefree_index",
-  "T": 8,
-  "R": 4,
-  "folds": 10,
-  "H": 1,
-  "B": 320,
-  "P": 2,
-  "n": 20000,
-  "mode": "traced",
-  "family": "ib_corner",
-  "cost": 2043.5,
-  "origin": "width"
- },
- {
   "id": "c-sdr_mtp-tablefree-T8-R1-F10-B320",
   "est": "sdr_mtp",
   "density": "tablefree",
@@ -1341,8 +1309,7 @@
   "mode": "traced",
   "family": "ib_corner",
   "cost": 3065.2,
-  "origin": "width",
-  "seal": "final"
+  "origin": "width"
  },
  {
   "id": "c-sdr_mtp-tablefree_index-T8-R1-F10-B320",
@@ -1350,6 +1317,22 @@
   "density": "tablefree_index",
   "T": 8,
   "R": 1,
+  "folds": 10,
+  "H": 1,
+  "B": 320,
+  "P": 2,
+  "n": 20000,
+  "mode": "traced",
+  "family": "ib_corner",
+  "cost": 3065.2,
+  "origin": "width"
+ },
+ {
+  "id": "c-sdr_mtp-tablefree_index-T8-R4-F10-B320",
+  "est": "sdr_mtp",
+  "density": "tablefree_index",
+  "T": 8,
+  "R": 4,
   "folds": 10,
   "H": 1,
   "B": 320,

@@ -16,13 +16,19 @@ Sets (``cells-SET.json``):
   17 (both estimators) and 60 (``LTMLE``); ``SDR`` at n 500,000 and ``LTMLE`` at n 1,000,000, width
   17; bins 40, T 2, R 2, 3 folds; traced.
 - ``rss``: resident-rise checks (``rss_gap.py``) at width 17 and 100, n 20,000 and 100,000, both
-  estimators, ``tablefree``.
+  estimators; the B 320 corner; ``LTMLE`` at n 1,000,000 and ``SDR`` at 500,000; unpinned threads.
 
 The sealed cells (:data:`FINAL`) carry ``seal: "final"`` and run in whichever list their cost puts them.
 
-Costs come from the pilots (``pilot/``, ``pilot100k/``): about 220 bytes per unit per (width + 64)
-at T 2, R 2 for ``SDR`` (``LTMLE`` about half), scaled by T / 2 and sqrt(R / 2).  A cell expected
-above 3 GiB runs in ``mid`` (two drivers), above 6 GiB in ``heavy`` (one driver alone).
+- ``jobs``: cold parallel fits, resident, at jobs 2 and 4 and folds 3 and 10, n 20,000 (width 17
+  and 100) and n 100,000 (width 17), both estimators: the worker share.
+
+Costs (:func:`cost`) are the larger of a width part (``SDR`` 220, ``LTMLE`` 120 bytes per unit per
+(width + 64), times T / 2) and a refined-bins part (27 bytes per unit, node and counted bin, from
+``pilotbig/``), with no R factor and ``SDR`` times 1.5: on the high side of every pilot.  Cells are
+tiered by cost apart from their set: above 6 GiB in ``cells-heavy.json`` (one driver alone), 3 to
+6 GiB in ``cells-mid.json`` (two drivers).  Exact duplicate fits (one case under two X106 family
+labels) run once.
 """
 import itertools
 import json
@@ -72,6 +78,7 @@ def add(which, cell, peak):
     sets[which].append(dict(cell, origin=which))
 
 
+seen = set()
 for n in (2000, 5000, 20000, 100000):
     ok = x106_ok(n)
     for index, case in enumerate(json.load(open(os.path.join(H, f"cases-{n}.json")))):
@@ -80,6 +87,10 @@ for n in (2000, 5000, 20000, 100000):
             continue
         if tuple(json.dumps(full.get(k)) for k in FIELDS) not in ok:
             continue
+        merged = json.dumps({k: full.get(k) for k in FIELDS}, sort_keys=True)
+        if (n, merged) in seen:
+            continue  # the same fit under another X106 family label (design review 2, finding 4)
+        seen.add((n, merged))
         cell = {k: v for k, v in case.items() if k != "family"}
         cell.update(id=f"r-n{n}-{index:03d}-{case['est']}", n=n, mode="traced", family="ib_rerun",
                     density=ROUTE[full["density"]])
@@ -114,9 +125,15 @@ for (est, density), B in itertools.product(ROUTES, (20, 40, 93)):
 # The bins-heavy corner on both bin designs, including the cells X106's table made infeasible
 # (design review finding 4): T 8, 10 folds, B 320 at n 20,000, R 1 and 4.
 for (est, density), R in itertools.product(ROUTES, (1, 4)):
+    if (est, density) == ("mtp", "tablefree_index"):
+        continue  # the X106 rerun cells r-n20000-024 and -027 are these fits
     cell = dict(id=f"c-{est}-{density}-T8-R{R}-F10-B320", est=est, density=density, T=8, R=R, folds=10, H=1,
                 B=320, P=2, n=20000, mode="traced", family="ib_corner")
     add("width", cell, cost(est, 20000, 17, 8, R, 10, 320))
+# The sealed corner, off the fitted lattice in five counts: T 6, R 3, 5 folds, B 240, n 30,000.
+cell = dict(id="c-sdr_mtp-tablefree-T6-R3-F5-B240-n30000", est="sdr_mtp", density="tablefree", T=6, R=3, folds=5,
+            H=1, B=240, P=2, n=30000, mode="traced", family="ib_corner")
+add("width", cell, cost("sdr_mtp", 30000, 13, 6, 3, 5, 240))
 SCALE = [(est, 100000, P) for est in ESTS for P in (14, 57, 97)]
 SCALE += [("mtp", 300000, 14), ("sdr_mtp", 300000, 14), ("mtp", 300000, 57), ("sdr_mtp", 500000, 14),
           ("mtp", 1000000, 14)]
@@ -157,16 +174,19 @@ for est in ESTS:
 # folds, widths 17 and 100, n 20,000, both estimators.  Each worker holds its fold's fit, so the
 # expected resident peak is the parent's plus one fit per worker.
 sets["jobs"] = []
-for est, jobs, folds, P in itertools.product(ESTS, (2, 4), (3, 10), (14, 97)):
-    cell = dict(id=f"j-{est}-tablefree-w{P + 3}-F{folds}-j{jobs}-rss", est=est, density="tablefree", T=2, R=2,
-                folds=folds, H=1, B=40, P=P, n=20000, mode="rss", jobs=jobs, family="ib_jobs")
-    sets["jobs"].append(dict(cell, origin="jobs", cost=round(cost(est, 20000, P + 3, folds=folds) * (1 + jobs) / 2**20, 1)))
+# A second n (100,000, width 17) gives fitshare.py's growth constraint two sizes per shape (design
+# review 2, finding 1), as X157-F7's 200k linearity cell did.
+for est, jobs, folds, (n, P) in itertools.product(ESTS, (2, 4), (3, 10), ((20000, 14), (20000, 97), (100000, 14))):
+    tag = f"w{P + 3}" + ("" if n == 20000 else f"-n{n}")
+    cell = dict(id=f"j-{est}-tablefree-{tag}-F{folds}-j{jobs}-rss", est=est, density="tablefree", T=2, R=2,
+                folds=folds, H=1, B=40, P=P, n=n, mode="rss", jobs=jobs, family="ib_jobs")
+    sets["jobs"].append(dict(cell, origin="jobs", cost=round(cost(est, n, P + 3, folds=folds) * (1 + jobs) / 2**20, 1)))
 
 # Sealed final cells: held out of every fit, read against it after.
 # Sealed final cells (design review finding 3): corners with no fitted twin on the other bin design,
 # held out of every fit and read against it after.  Each carries ``seal: "final"``, which the
 # runner records as the cell's set whatever tier it runs in.
-FINAL = {"c-sdr_mtp-tablefree-T8-R4-F10-B320", "s-mtp-tablefree_index-T4-F3-w60-B40-n300000"}
+FINAL = {"c-sdr_mtp-tablefree-T6-R3-F5-B240-n30000", "s-mtp-tablefree_index-T4-F3-w60-B40-n300000"}
 sealed = [c for cells in sets.values() for c in cells if c["id"] in FINAL]
 assert {c["id"] for c in sealed} == FINAL
 for c in sealed:

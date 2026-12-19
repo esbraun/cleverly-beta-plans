@@ -1,4 +1,4 @@
-# X142 part I-b: the table-free longitudinal families (grid design, rev 2)
+# X142 part I-b: the table-free longitudinal families (grid design, rev 3)
 
 Plan: `../plan.md` rev 2.1, "Guards" (longitudinal guard) and "Mode and order" item 2. Builds
 on part H (cleverly-tmle #1228, branch `claude/x142-h`), whose `pB` term and refit it keeps.
@@ -25,7 +25,7 @@ the same peak at width 100, B 93, where the density is not the peak; at B 320 th
 
 ## Code (cleverly-tmle, one PR on part H's branch)
 
-1. `density_route` returns `"_tablefree"` when the treatment learner, template and seeded
+1. `density_route` (its Returns gains `"_tablefree"`) returns `"_tablefree"` when the treatment learner, template and seeded
    clone, is a bare `PooledHazardLogistic`, for either bin design, ahead of the `_index` test.
    A table-free learner behind a wrapper (`_TrainingShare`, `ScreenedLearner`; each adds a
    covariate copy and the screen its own fit, none measured here) keeps the table-backed count
@@ -34,11 +34,13 @@ the same peak at width 100, B 93, where the density is not the peak; at B 320 th
    ceiling list if the refit needs it, and `WORKER_SHARE` (`worker-share.json`, fitted from the
    `jobs` cells, X157-F7 style). A test pins `set(WORKER_SHARE) >= set(CONSTANTS)`, since
    `share()` raises `KeyError` for a family it lacks (review finding 1).
-2. `table_free_density` becomes `family.endswith("_tablefree")` or a wrapped table-free
-   learner on the table-backed families. The "counts a table this learner does not build"
-   sentence stays only for the wrapped case. The classifier remedy (`_memory_guard.py` near
-   2450) covers the two new families, so their refusal keeps `ratio="classifier" with another
-   treatment learner`; tests read the refusal text on both bin designs (finding 5).
+2. The flag splits in two, with `FitCounts`' docstring: the remedy wording keys on a table-free
+   learner (the new families, or a wrapped one on the table-backed families), and the
+   "counts a table this learner does not build" sentence keys on the wrapped case only. The
+   classifier remedy's family tuple (`_memory_guard.py` near 2450, today `ltmle_continuous` and
+   `sdr_continuous` only) gains the two new families explicitly, so their refusal keeps
+   `ratio="classifier" with another treatment learner`; tests read the refusal text on both bin
+   designs (review 1 finding 5, review 2 finding 8). `share()`'s docstring names the new keys.
 3. A fit outside the fitted box takes the usual extrapolation clause.
 4. `generate.py` gets an `ib/` directory (cells, fit output, constants, readings) as part H's
    `part_h/`, quoted by phrases, joined to `tests/docs_map.py`'s area as `part_h/` is. Docs:
@@ -48,27 +50,32 @@ the same peak at width 100, B 93, where the density is not the peak; at B 320 th
    fit"), which become true for the longitudinal guard (finding 11).
 5. Tests: the records hold every declared set; every fitted and checked cell reads at least
    `MARGIN`; finals read against the shipped constants; for each nonzero constant of each new
-   family, zeroing it alone drops some fitted cell below `MARGIN` (finding 9); a routing
+   family, zeroing it alone drops some fitted cell below `MARGIN` (finding 9). A constant held
+   up only by the ceiling or the extension box, whose zeroing moves no fitted cell below
+   `MARGIN`, is a term the data do not need: drop it from that family and refit, so every
+   shipped constant has its witness (review 2 finding 6). A routing
    mutation (the table-free fit counted by the table-backed family) reads above the ceiling on
    the scale cells.
 
 ## Grid (`cells.py`, run through `run.py` / `child.py` as part H's runner)
 
 Traced unless stated. Pinned to cleverly-tmle part H head `872c295fa9` (or #1228's merge
-commit). Cells are tiered by expected peak apart from their set: above 6 GiB in `heavy` (one
+commit); `run.py` exits unless the checkout is at `EXPECT_COMMIT`. `run.sh` runs the order:
+`heavy` alone, smallest first (`ORDER=ascending`), then `mid` on two drivers, then the rest on
+three, each with a single-driver retry pass. Cells are tiered by expected peak apart from their set: above 6 GiB in `heavy` (one
 driver alone), 3 to 6 GiB in `mid` (two drivers), the rest three drivers. A sealed cell carries
 `seal: "final"` and is recorded with `set: "final"` whatever tier runs it; `origin` is recorded.
 
 | set | cells | what |
 | --- | --- | --- |
-| rerun | 748 | every X106 part D `mtp`/`sdr_mtp` case with an X106 ok record, less the two default-library cells: binned cases as `tablefree`, index cases as `tablefree_index` |
-| width | 85 | part H's width grid on both routes (width 30, 60, 100 x B 20, 40, 93 at n 20,000; T 4 pair; folds 1 and 10, R 1 and 4, T 8 at width 100; an n 5,000 slice) and the B 320 corner (T 8, 10 folds, R 1 and 4, n 20,000, both designs, including the shapes X106's table refused) |
+| rerun | 728 | every X106 part D `mtp`/`sdr_mtp` case with an X106 ok record, less the two default-library cells and 20 exact duplicates (one fit under two X106 family labels): binned cases as `tablefree`, index cases as `tablefree_index` |
+| width | 86 | part H's width grid on both routes (width 30, 60, 100 x B 20, 40, 93 at n 20,000; T 4 pair; folds 1 and 10, R 1 and 4, T 8 at width 100; an n 5,000 slice) and the B 320 corner (T 8, 10 folds, R 1 and 4, n 20,000; `SDR` on both designs, `LTMLE` binned, its index corner being rerun cells r-n20000-024/027) |
 | scale | 16 | n 100,000 at width 17, 60, 100; n 300,000 at width 17 (both) and 60; `SDR` at 500,000 and `LTMLE` at 1,000,000, width 17; and off T 2 / B 40: `LTMLE` n 300,000 at T 4 B 160, T 4 10 folds, T 2 B 93 10 folds, an index cell at T 4 width 60, and `SDR` n 200,000 at T 4 |
 | rss | 16 | resident rise: width 17 and 100 at n 20,000 and 100,000; the B 320 corner on both designs; `LTMLE` 1,000,000 and `SDR` 500,000; one cell per estimator with BLAS threads unpinned |
-| jobs | 16 | cold parallel fits, resident: jobs 2 and 4, folds 3 and 10, width 17 and 100, n 20,000, both estimators (the worker share) |
-| final | 2 | sealed, no fitted twin: `c-sdr_mtp-tablefree-T8-R4-F10-B320`, `s-mtp-tablefree_index-T4-F3-w60-B40-n300000` |
+| jobs | 24 | cold parallel fits, resident: jobs 2 and 4, folds 3 and 10, both estimators, at n 20,000 (width 17 and 100) and n 100,000 (width 17), so `fitshare.py`'s growth constraint sees two sizes per shape |
+| final | 2 | sealed, off the fitted lattice: `c-sdr_mtp-tablefree-T6-R3-F5-B240-n30000` (T, R, folds, B and n all unfitted values) and `s-mtp-tablefree_index-T4-F3-w60-B40-n300000` |
 
-About 880 cells. The cost model (`cells.py`) is the larger of a width part and a refined-bins
+About 870 cells (871; the two sealed cells are counted in width and scale). The cost model (`cells.py`) is the larger of a width part and a refined-bins
 part (27 bytes per unit, node and counted bin, from `pilotbig/`), with no R factor, `SDR` x 1.5:
 on the high side of every pilot. Expected time about 16 CPU-hours on three drivers plus the ten
 heavy cells alone (about 3 hours), so about 9 hours.
@@ -80,8 +87,14 @@ heavy cells alone (about 3 hours), so about 9 hours.
 - Draw constants: `fit.py` / `fit_families.py`, same program, objective, `J2D_MARGIN` 1.35 and
   `J2D_CEILING` 3.5, every term available. Fitted: rerun, width, scale. Checked: rss (resident
   over traced against 1.35, as `packet10.py`). Sealed: final.
-- Worker share: from the `jobs` cells as X157-F7's `fitshare.py`, a forked child read at the
-  parent's rise as in part H (`fold/allow.py`).
+- Worker share, after the draw constants: X157-F7's `fitshare.py` on an adapter of the `jobs`
+  records. `rss_gap.py` writes `rise` (parent plus children resident above the pre-fit
+  baseline), not X157's `adjusted` and `pss_rise_peak`, so the adapter sets G = P = `rise` and
+  d = `draw_bytes` under the new I-b constants, and checks that the baseline is like-for-like
+  with `WORKER_BYTES` (both above the process before the fit). Part H's fork-artifact rule
+  (`fold/allow.py`) applies to one-worker cells only; at two or more workers children are real
+  worker memory and are kept. The family takes points at 3 and 10 folds.
+- The relabel reads `density` from each record's case (`row["case"]` for rss and jobs rows).
 - `extbox.py` for `FITTED` and `EXTENSIONS`. The box reaches n 1,000,000 for `LTMLE` and
   500,000 for `SDR` only on the shapes measured there; other large-n corners are extensions or
   extrapolate.
@@ -95,4 +108,11 @@ refusal remedy and flag; 6 wrapped learners keep the table-backed count; 7 large
 T 2 / B 40; 8 resident corners and an unpinned-threads cell; 9 per-constant mutations; 10 fold
 relabelling, default-library rerun cells dropped, commit pinned; 11 two more docs pages;
 12 docstrings.
+
+## Design review 2 (Opus medium, 2026-12-19): NOT READY, all findings taken
+
+1 jobs cells at a second n (100,000); 2 the `fitshare.py` adapter stated; 3 the sealed corner
+moved off the fitted lattice; 4 duplicate fits dropped; 5 `run.sh` order, heavy smallest first,
+commit check; 6 a constant without a witness is dropped and refitted; 7 docstrings (`cells.py`,
+`run.py`, the guard's); 8 the remedy tuple and the split flag.
 

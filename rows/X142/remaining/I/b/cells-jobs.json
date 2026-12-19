@@ -34,6 +34,23 @@
   "cost": 1126.1
  },
  {
+  "id": "j-mtp-tablefree-w17-n100000-F3-j2-rss",
+  "est": "mtp",
+  "density": "tablefree",
+  "T": 2,
+  "R": 2,
+  "folds": 3,
+  "H": 1,
+  "B": 40,
+  "P": 14,
+  "n": 100000,
+  "mode": "rss",
+  "jobs": 2,
+  "family": "ib_jobs",
+  "origin": "jobs",
+  "cost": 2780.9
+ },
+ {
   "id": "j-mtp-tablefree-w17-F10-j2-rss",
   "est": "mtp",
   "density": "tablefree",
