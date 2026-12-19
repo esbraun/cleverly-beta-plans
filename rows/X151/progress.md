@@ -2,6 +2,14 @@
 
 ## Current state
 
+### 2026-12-19 01:40Z (handoff note)
+
+- **LAP registered and merged:** cleverly-tmle #1224 (main 5126151d). One runner finished in about
+  6.5 h. Gated rules stay green; P-ok's sanity row on L1 reads over-wide (coverage 0.987, SE ratio
+  1.155, 99% interval to 1.231 above the 1.20 screen) and joins X151-F5's claims in `red_cells.py`.
+- **All post-release cloud reruns are registered** (Q1, Q2, Q3, IW, LAP). Q4/Q5 need the laptop.
+- **F18:** ten cards (D1, D3-D11) still with Eric; write the P04 runner brief once answered.
+
 ### 2026-12-18 21:00Z (handoff note)
 
 - **Merged today:** cleverly-tmle #1208 (Q3), #1215 (clustered in-sample), #1217 (Q2 few-cluster
