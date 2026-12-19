@@ -39,7 +39,7 @@ for rid, r in rows.items():
     if r['kind_families']: axes += ' restricted '+brief(t+'='+brief(f) for t,f in r['kind_families'])
     def ref(s):
         study=studies[s]
-        matches=[c for c in study['primary']+study['props'] if any(c.get(y) in r['cells'] for y in ('scenario','cell','property'))]
+        matches=[c for c in study['primary']+study['props'] if any(name in r['cells'] for name in (c.get('scenario'),c.get('cell'),c.get('property'),str(c.get('property'))+'/'+str(c.get('cell'))))]
         hit=ns({'primary': matches,'props':[]})
         return s+' ('+ns(study)+(' · exact '+hit if hit!='-' else '')+')'
     refs = ', '.join(ref(s) for s in r['evidence'])
