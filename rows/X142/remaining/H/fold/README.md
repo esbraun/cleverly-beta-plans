@@ -31,3 +31,14 @@ docs tables, review, PR.
   `part_d/allowance-h.jsonl`, ALLOWANCE_FILES, LEARNER_* refit (preview on 17 cells: LTMLE 12.85 MB +
   19.62 B, SDR unchanged, factor 3.75 holds; old finals stay sealed), LEARNER_RANGE width, the
   default-library docs paragraph, then implementation review and PR.
+
+## State 2026-12-19 09:40Z
+
+- Grid complete (886/886, grid branch 9535552b521). Default-library allowance refit:
+  `allow.py ../run/out lib` -> cleverly-tmle `part_d/allowance-h.jsonl` (24 cells, 2 final). One
+  resident cell (a-lib-mtp-w100-B40-n500-rss) recorded rss_children == rss_parent at one worker, a
+  fork before exec counting the parent's shared pages; allow.py reads it at the parent's rise
+  (49 vs 329 MiB) and keeps `rise_measured`. LTMLE 12.86 MB + 19.63 B, SDR 7.05 MB + 23.52 B;
+  LEARNER_FACTOR 3.75 holds; LEARNER_RANGE width 100.
+- cleverly-tmle claude/x142-h at 7a318ca45b: all Part H changes; guard suites pass (667 + 213).
+  Implementation review running; then nox docs, docs_impact, PR.
