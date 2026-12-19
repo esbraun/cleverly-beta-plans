@@ -1,0 +1,18 @@
+Expected a result for the static contrast or a specific unsupported-test refusal.
+plan PlannedRefits PlannedRefits(refits=2, learner fits=at most 120, upper bound)
+static placebo Summary                                Refutation tests
+==============================================================================
+Estimate tested:  ate_regimen[always    Repeats per test:                    2
+                  vs never] = 0.00      Result:                no pass or fail
+Tests run:        1
+==============================================================================
+test                     mean         SD   expected   result
+------------------------------------------------------------------------------
+shuffled treatment       0.11       0.10   about 0    no pass or fail
+==============================================================================
+Test statistics
+test                 statistic                                 value   p-value
+------------------------------------------------------------------------------
+shuffled treatment   t of the refits against 0                 1.500    0.3743
+shuffled treatment   mea
+warnings 2 ['the refits raised PositivityWarning 4 time(s); the first: Cumulative mechanism truncation exceeded 5% of scored rows: dynamic at t=6: 8.0%; never at t=6: 11.4%. The fit divides by the truncated weights; material truncation can trade reduced weight ex', "the refits raised SparseInfluenceWarning 2 time(s); the first: 1 estimate(s) read their influence curve from few rows, so the variance estimate's relative SD is above 0.125: ey_regimen[always] (Kish 20, relative SD 0.222, Edgeworth coverage loss 0.00"]
