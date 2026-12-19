@@ -543,7 +543,7 @@ def timing(name: str, reps: int, jobs: int = 1) -> None:
 # Reading the output. The rule is fixed here before any development draw is read (RULE_VERSION);
 # selection reads the dev block only, and the held-out block is read only at a given k.
 
-RULE_VERSION: str = "1 (pending Eric's bar-reading card, 2026-12-19)"
+RULE_VERSION: str = "1 (Eric 2026-12-19 23:50Z: \"Read each bar with its SE\")"
 #: The readings the k_min rule's bars read: the study's gated calibration and coverage readings,
 #: its ATT pool's ATT readings, and EY1 and the ATE on the five scale cells (plan step 7).
 SCALE_BARS: tuple[str, ...] = ("ey1", "ate")
