@@ -2,6 +2,18 @@
 
 ## Current state
 
+### 2026-12-19 08:35Z (handoff note)
+
+- **F18 cards all answered** (Eric 06:40Z, every recommended option; D2 re-asked after P04).
+- **D11 merged:** cleverly-tmle #1225 (main 14825619) states F18's measured limit and cause in
+  `docs/technical-reference/inference.md`.
+- **P04 running** in thread "Run X151 F18 P04 probe" on `fixes/F18/p04-runner-brief.md`
+  (RUN 5126151d, PROBES_REV 220ffca8 after plans #1722 switched `penalty=None` to `C=np.inf` for
+  sklearn 1.10). Arms a8 and a1 finished before the switch and are kept; output goes to plans
+  branch `claude/x151-f18-p04`. About 3 h left.
+- **Next:** read `p04_summary.py` output; send the step-2 card (D2 with P7, P8 and the
+  regeneration list), then D-F18-2 per plan rev 4. Q4/Q5 still need the laptop.
+
 ### 2026-12-19 01:40Z (handoff note)
 
 - **LAP registered and merged:** cleverly-tmle #1224 (main 5126151d). One runner finished in about
