@@ -1,5 +1,5 @@
 """Clustered, unequal hospital, MAR point analyses. One draw per configuration."""
-import os
+from cleverly.sensitivity import covariate_balance
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'C'))
@@ -31,10 +31,13 @@ for target,truth in [(cl.ATE(reference=0),.012),(cl.RiskRatio(reference=0),.034/
     q = look('identify',lambda:s.identify(target))
     r = look('population target '+str(truth), lambda:q.estimate(**opts))
     if r is None: continue
-    look('positivity', lambda:r.sensitivity.positivity())
-    look('balance', lambda:r.diagnostics.balance())
+    look('positivity', lambda:r.diagnostics.support())
+    look('balance', lambda:covariate_balance(r).summary())
     look('omitted', lambda:r.sensitivity.omitted_confounding(
         benchmark=r.sensitivity.benchmark(covariates=('z',),random_state=419)))
     look('refit budget',lambda:r.diagnostics.planned_refits())
     inspect_result(r)
+    if isinstance(target,cl.RiskRatio):
+        look('RR explicit', lambda:r.diagnostics.refute(
+            estimand='rr', random_state=419,n_replicates=3).summary())
 print('unchanged expected True',before.equals(pd.util.hash_pandas_object(f)))
