@@ -1,0 +1,50 @@
+arm est | true-g/SD | raw SE/SD cov | R1v k1 | R1v k5 | R1s k1 | R1s k5   (SE/SD cov)
+a1 ey1 | 0.972 | 0.850 0.908 | 1.041 0.970 | 1.025 0.967 | 1.045 0.972 | 1.032 0.967
+a1 ate | 0.972 | 0.855 0.917 | 1.040 0.970 | 1.024 0.965 | 1.044 0.967 | 1.031 0.963
+a3 ey1 | 0.980 | 0.840 0.902 | 1.017 0.967 | 1.017 0.967 | 1.018 0.965 | 1.018 0.965
+a3 ate | 0.981 | 0.846 0.915 | 1.018 0.958 | 1.018 0.958 | 1.019 0.958 | 1.019 0.958
+a5 ey1 | 0.936 | 0.801 0.890 | 1.078 0.968 | 1.026 0.962 | 1.078 0.967 | 1.028 0.958
+a5 ate | 0.936 | 0.806 0.892 | 1.075 0.963 | 1.025 0.960 | 1.076 0.963 | 1.027 0.960
+a6 ey1 | 1.002 | 0.866 0.918 | 1.060 0.965 | 1.044 0.963 | 1.064 0.965 | 1.051 0.967
+a6 ate | 1.001 | 0.871 0.920 | 1.059 0.968 | 1.043 0.965 | 1.063 0.967 | 1.050 0.965
+a7 ey1 | 0.952 | 0.849 0.912 | 1.030 0.955 | 1.010 0.953 | 1.057 0.957 | 1.047 0.957
+a7 ate | 0.952 | 0.859 0.917 | 1.029 0.957 | 1.010 0.950 | 1.056 0.960 | 1.047 0.955
+a9 ey1 | 1.012 | 0.877 0.925 | 1.074 0.972 | 1.057 0.968 | 1.079 0.972 | 1.064 0.970
+a9 ate | 1.021 | 0.890 0.938 | 1.082 0.972 | 1.066 0.968 | 1.088 0.972 | 1.073 0.968
+
+a1 a1 disp tertile 1 (mean 1.012): SE/SD 0.996
+a1 a1 disp tertile 2 (mean 1.022): SE/SD 1.118
+a1 a1 disp tertile 3 (mean 1.041): SE/SD 1.025
+a1 a5 disp tertile 1 (mean 1.012): SE/SD 0.984
+a1 a5 disp tertile 2 (mean 1.022): SE/SD 1.092
+a1 a5 disp tertile 3 (mean 1.041): SE/SD 1.014
+a1 s1 disp tertile 1 (mean 1.012): SE/SD 0.999
+a1 s1 disp tertile 2 (mean 1.022): SE/SD 1.122
+a1 s1 disp tertile 3 (mean 1.041): SE/SD 1.030
+a1 s5 disp tertile 1 (mean 1.012): SE/SD 0.989
+a1 s5 disp tertile 2 (mean 1.022): SE/SD 1.099
+a1 s5 disp tertile 3 (mean 1.041): SE/SD 1.023
+a7 a1 disp tertile 1 (mean 1.097): SE/SD 1.040
+a7 a1 disp tertile 2 (mean 1.146): SE/SD 1.042
+a7 a1 disp tertile 3 (mean 1.229): SE/SD 1.008
+a7 a5 disp tertile 1 (mean 1.097): SE/SD 1.015
+a7 a5 disp tertile 2 (mean 1.146): SE/SD 1.023
+a7 a5 disp tertile 3 (mean 1.229): SE/SD 0.993
+a7 s1 disp tertile 1 (mean 1.097): SE/SD 1.061
+a7 s1 disp tertile 2 (mean 1.146): SE/SD 1.066
+a7 s1 disp tertile 3 (mean 1.229): SE/SD 1.043
+a7 s5 disp tertile 1 (mean 1.097): SE/SD 1.044
+a7 s5 disp tertile 2 (mean 1.146): SE/SD 1.056
+a7 s5 disp tertile 3 (mean 1.229): SE/SD 1.041
+a9 a1 disp tertile 1 (mean 1.012): SE/SD 1.031
+a9 a1 disp tertile 2 (mean 1.022): SE/SD 1.137
+a9 a1 disp tertile 3 (mean 1.041): SE/SD 1.063
+a9 a5 disp tertile 1 (mean 1.012): SE/SD 1.017
+a9 a5 disp tertile 2 (mean 1.022): SE/SD 1.114
+a9 a5 disp tertile 3 (mean 1.041): SE/SD 1.049
+a9 s1 disp tertile 1 (mean 1.012): SE/SD 1.035
+a9 s1 disp tertile 2 (mean 1.022): SE/SD 1.142
+a9 s1 disp tertile 3 (mean 1.041): SE/SD 1.070
+a9 s5 disp tertile 1 (mean 1.012): SE/SD 1.022
+a9 s5 disp tertile 2 (mean 1.022): SE/SD 1.121
+a9 s5 disp tertile 3 (mean 1.041): SE/SD 1.061
