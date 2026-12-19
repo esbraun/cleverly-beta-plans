@@ -105,7 +105,11 @@ step 1 "Outcome") ran nine arms on shared draws at n = 8,000. The reported SE fa
 amount the propensity's balance in the sparse region predicts, on every arm, to within 0.01.
 The estimator does not read the fitted propensity whenever the outcome model is correct there,
 including a rigid parametric one, so the shortfall is not tied to the absorbing outcome model.
-The default learner library falls short too (0.92 of its known-propensity SE). Isotonic
-calibration of the propensity under the treated-row invariant restores the SE on every arm
-(1.01-1.07 of the known-propensity SE; on the default library that is relative to a known-propensity fit that is itself short, SE/SD 0.93), at some cost in the estimator's SD (1-3% at a minimum of
-five treated rows per level set when cross-fitted, 4.5% in sample).
+The default learner library falls short too (0.92 of its known-propensity SE). The estimator
+self-normalizes in the sparse region: it ignores the fitted propensity's level there and reads
+only its shape. Recalibrating the propensity for the estimate as well (R1) restores coverage but
+costs the estimator 2-9% in MSE at five treated rows per level set. Fixing only the variance's
+level on each calibrated level set while keeping the fitted shape (R1s; P04b, P04c) restores the
+SE on the six arms read (SE/SD 1.02-1.07, coverage 0.955-0.972) and leaves the estimate alone.
+A flat calibrated variance (R1v) does the same except where the fitted propensity is noisy
+inside the region (0.99-1.01 there).

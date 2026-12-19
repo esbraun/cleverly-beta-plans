@@ -1,0 +1,99 @@
+arm est | true-g/SD | raw SE/SD cov | R1v k1 | R1v k5 | R1s(raw shape) k1 | k5 | R1s(bounded shape) k1 | k5   (SE/SD cov)
+a1 ey1 | 0.972 | 0.850 0.908 | 1.041 0.970 | 1.025 0.967 | 1.045 0.972 | 1.032 0.967 | 1.044 0.970 | 1.029 0.968
+a1 ate | 0.972 | 0.855 0.917 | 1.040 0.970 | 1.024 0.965 | 1.044 0.967 | 1.031 0.963 | 1.043 0.967 | 1.029 0.963
+a3 ey1 | 0.980 | 0.840 0.902 | 1.017 0.967 | 1.017 0.967 | 1.018 0.965 | 1.018 0.965 | 1.018 0.965 | 1.018 0.965
+a3 ate | 0.981 | 0.846 0.915 | 1.018 0.958 | 1.018 0.958 | 1.019 0.958 | 1.019 0.958 | 1.019 0.958 | 1.019 0.958
+a5 ey1 | 0.936 | 0.801 0.890 | 1.078 0.968 | 1.026 0.962 | 1.078 0.967 | 1.028 0.958 | 1.078 0.967 | 1.027 0.958
+a5 ate | 0.936 | 0.806 0.892 | 1.075 0.963 | 1.025 0.960 | 1.076 0.963 | 1.027 0.960 | 1.076 0.963 | 1.026 0.960
+a6 ey1 | 1.002 | 0.866 0.918 | 1.060 0.965 | 1.044 0.963 | 1.064 0.965 | 1.051 0.967 | 1.063 0.965 | 1.048 0.963
+a6 ate | 1.001 | 0.871 0.920 | 1.059 0.968 | 1.043 0.965 | 1.063 0.967 | 1.050 0.965 | 1.062 0.968 | 1.048 0.967
+a7 ey1 | 0.952 | 0.849 0.912 | 1.030 0.955 | 1.010 0.953 | 1.057 0.957 | 1.047 0.957 | 1.038 0.958 | 1.022 0.955
+a7 ate | 0.952 | 0.859 0.917 | 1.029 0.957 | 1.010 0.950 | 1.056 0.960 | 1.047 0.955 | 1.037 0.955 | 1.022 0.952
+a9 ey1 | 1.012 | 0.877 0.925 | 1.074 0.972 | 1.057 0.968 | 1.079 0.972 | 1.064 0.970 | 1.077 0.972 | 1.062 0.970
+a9 ate | 1.021 | 0.890 0.938 | 1.082 0.972 | 1.066 0.968 | 1.088 0.972 | 1.073 0.968 | 1.086 0.972 | 1.071 0.968
+a10 ey1 | 0.999 | 0.916 0.925 | 1.016 0.975 | 1.015 0.975 | 1.019 0.975 | 1.019 0.975 | 1.016 0.975 | 1.016 0.975
+a10 ate | 0.994 | 0.915 0.950 | 1.011 0.975 | 1.010 0.975 | 1.014 0.975 | 1.014 0.975 | 1.011 0.975 | 1.011 0.975
+
+a1 a1 disp tertile 1 (mean 1.012): SE/SD 0.996
+a1 a1 disp tertile 2 (mean 1.022): SE/SD 1.118
+a1 a1 disp tertile 3 (mean 1.041): SE/SD 1.025
+a1 a5 disp tertile 1 (mean 1.012): SE/SD 0.984
+a1 a5 disp tertile 2 (mean 1.022): SE/SD 1.092
+a1 a5 disp tertile 3 (mean 1.041): SE/SD 1.014
+a1 s1 disp tertile 1 (mean 1.012): SE/SD 0.999
+a1 s1 disp tertile 2 (mean 1.022): SE/SD 1.122
+a1 s1 disp tertile 3 (mean 1.041): SE/SD 1.030
+a1 s5 disp tertile 1 (mean 1.012): SE/SD 0.989
+a1 s5 disp tertile 2 (mean 1.022): SE/SD 1.099
+a1 s5 disp tertile 3 (mean 1.041): SE/SD 1.023
+a1 b1 disp tertile 1 (mean 1.012): SE/SD 0.999
+a1 b1 disp tertile 2 (mean 1.022): SE/SD 1.122
+a1 b1 disp tertile 3 (mean 1.041): SE/SD 1.027
+a1 b5 disp tertile 1 (mean 1.012): SE/SD 0.988
+a1 b5 disp tertile 2 (mean 1.022): SE/SD 1.098
+a1 b5 disp tertile 3 (mean 1.041): SE/SD 1.018
+a7 a1 disp tertile 1 (mean 1.097): SE/SD 1.040
+a7 a1 disp tertile 2 (mean 1.146): SE/SD 1.042
+a7 a1 disp tertile 3 (mean 1.229): SE/SD 1.008
+a7 a5 disp tertile 1 (mean 1.097): SE/SD 1.015
+a7 a5 disp tertile 2 (mean 1.146): SE/SD 1.023
+a7 a5 disp tertile 3 (mean 1.229): SE/SD 0.993
+a7 s1 disp tertile 1 (mean 1.097): SE/SD 1.061
+a7 s1 disp tertile 2 (mean 1.146): SE/SD 1.066
+a7 s1 disp tertile 3 (mean 1.229): SE/SD 1.043
+a7 s5 disp tertile 1 (mean 1.097): SE/SD 1.044
+a7 s5 disp tertile 2 (mean 1.146): SE/SD 1.056
+a7 s5 disp tertile 3 (mean 1.229): SE/SD 1.041
+a7 b1 disp tertile 1 (mean 1.097): SE/SD 1.048
+a7 b1 disp tertile 2 (mean 1.146): SE/SD 1.051
+a7 b1 disp tertile 3 (mean 1.229): SE/SD 1.014
+a7 b5 disp tertile 1 (mean 1.097): SE/SD 1.026
+a7 b5 disp tertile 2 (mean 1.146): SE/SD 1.035
+a7 b5 disp tertile 3 (mean 1.229): SE/SD 1.004
+a9 a1 disp tertile 1 (mean 1.012): SE/SD 1.031
+a9 a1 disp tertile 2 (mean 1.022): SE/SD 1.137
+a9 a1 disp tertile 3 (mean 1.041): SE/SD 1.063
+a9 a5 disp tertile 1 (mean 1.012): SE/SD 1.017
+a9 a5 disp tertile 2 (mean 1.022): SE/SD 1.114
+a9 a5 disp tertile 3 (mean 1.041): SE/SD 1.049
+a9 s1 disp tertile 1 (mean 1.012): SE/SD 1.035
+a9 s1 disp tertile 2 (mean 1.022): SE/SD 1.142
+a9 s1 disp tertile 3 (mean 1.041): SE/SD 1.070
+a9 s5 disp tertile 1 (mean 1.012): SE/SD 1.022
+a9 s5 disp tertile 2 (mean 1.022): SE/SD 1.121
+a9 s5 disp tertile 3 (mean 1.041): SE/SD 1.061
+a9 b1 disp tertile 1 (mean 1.012): SE/SD 1.034
+a9 b1 disp tertile 2 (mean 1.022): SE/SD 1.141
+a9 b1 disp tertile 3 (mean 1.041): SE/SD 1.066
+a9 b5 disp tertile 1 (mean 1.012): SE/SD 1.020
+a9 b5 disp tertile 2 (mean 1.022): SE/SD 1.120
+a9 b5 disp tertile 3 (mean 1.041): SE/SD 1.055
+
+a1 ey1 k_min 1: R1s over R1v replay, mean 1.0027 (SE 0.0005, 600 draws)
+a1 ey1 k_min 5: R1s over R1v replay, mean 1.0041 (SE 0.0006, 600 draws)
+a1 ate k_min 1: R1s over R1v replay, mean 1.0027 (SE 0.0005, 600 draws)
+a1 ate k_min 5: R1s over R1v replay, mean 1.0041 (SE 0.0006, 600 draws)
+a7 ey1 k_min 1: R1s over R1v replay, mean 1.0077 (SE 0.0008, 600 draws)
+a7 ey1 k_min 5: R1s over R1v replay, mean 1.0116 (SE 0.0010, 600 draws)
+a7 ate k_min 1: R1s over R1v replay, mean 1.0080 (SE 0.0008, 600 draws)
+a7 ate k_min 5: R1s over R1v replay, mean 1.0118 (SE 0.0009, 600 draws)
+a10 ey1 k_min 1: R1s over R1v replay, mean 1.0005 (SE 0.0015, 40 draws)
+a10 ey1 k_min 5: R1s over R1v replay, mean 1.0013 (SE 0.0015, 40 draws)
+a10 ate k_min 1: R1s over R1v replay, mean 1.0005 (SE 0.0014, 40 draws)
+a10 ate k_min 5: R1s over R1v replay, mean 1.0013 (SE 0.0014, 40 draws)
+
+a1 a5: max arm-1 weight x auto bound, 50/90/99th 1.06 / 1.54 / 2.15
+a1 s5: max arm-1 weight x auto bound, 50/90/99th 1.37 / 1.89 / 2.59
+a1 b5: max arm-1 weight x auto bound, 50/90/99th 1.19 / 1.58 / 2.17
+a5 a5: max arm-1 weight x auto bound, 50/90/99th 1.34 / 2.02 / 2.57
+a5 s5: max arm-1 weight x auto bound, 50/90/99th 1.56 / 2.28 / 2.96
+a5 b5: max arm-1 weight x auto bound, 50/90/99th 1.43 / 2.06 / 2.65
+a7 a5: max arm-1 weight x auto bound, 50/90/99th 1.12 / 1.62 / 2.18
+a7 s5: max arm-1 weight x auto bound, 50/90/99th 1.92 / 2.70 / 3.63
+a7 b5: max arm-1 weight x auto bound, 50/90/99th 1.20 / 1.64 / 2.18
+a9 a5: max arm-1 weight x auto bound, 50/90/99th 1.06 / 1.54 / 2.15
+a9 s5: max arm-1 weight x auto bound, 50/90/99th 1.37 / 1.89 / 2.59
+a9 b5: max arm-1 weight x auto bound, 50/90/99th 1.19 / 1.58 / 2.17
+a10 a5: max arm-1 weight x auto bound, 50/90/99th 0.98 / 1.30 / 1.41
+a10 s5: max arm-1 weight x auto bound, 50/90/99th 1.25 / 1.53 / 1.77
+a10 b5: max arm-1 weight x auto bound, 50/90/99th 1.06 / 1.33 / 1.41
