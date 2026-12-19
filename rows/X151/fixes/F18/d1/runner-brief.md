@@ -6,6 +6,8 @@ plan is `../plan.md`, section 5, step 4 (D-F18-2) and section 4.2 (D7's witness 
 
 - **Placement:** Claude Cloud, two runners (shard 0 and shard 1), each with 4 cores and 16 GB.
   The coordinator starts both with this brief; each runs only its own shard.
+- **Output:** one file per unit of 50 draws, `out/<block>/<cell>.<a>-<b>.jsonl`, so no two
+  workers append to one file; a torn last line from a kill is dropped on resume.
 - **Work:** 37 cells (`d1_select.py cells`), 600 draws a cell in each of two blocks: `dev`
   (seeds `[18, 5, ...]`, which select k_min) and `held` (seeds `[18, 6, ...]`, the held-out
   forecast). Each draw fits once and re-runs targeting and the interval for each of its six
@@ -52,8 +54,8 @@ SHARD=0   # or 1
 S=/tmp/claude-0; mkdir -p $S; ENVF=$S/x151-d1.env
 cat > $ENVF <<EOF
 S=$S; ENVF=$ENVF; SHARD=$SHARD
-RUN=<filled in at hand-off>
-D1_REV=<filled in at hand-off>
+RUN=26f467c0c7f3e8d9c40aa21945e555c56c4e7796
+D1_REV=<the commit the coordinator names: the head of plans branch claude/x151-f18-d1>
 CTMLE=/home/user/cleverly-tmle; PLANS=/home/user/cleverly-beta-plans
 PBR=claude/x151-f18-d1-out-$SHARD; BASEREF=main
 P=rows/X151/fixes/F18/d1
@@ -89,7 +91,7 @@ git -C $CTMLE fetch -q origin claude/x151-f18-calibrated-g && git -C $CTMLE work
 git -C $PLANS fetch -q origin claude/x151-f18-d1 2>/dev/null; git -C $PLANS cat-file -e $D1_REV || { echo "D1_REV missing: stop and report"; exit 1; }
 mkdir -p $S/x151-d1-script
 git -C $PLANS show $D1_REV:$P/d1_select.py > $S/x151-d1-script/d1_select.py || { echo "copy failed: stop and report"; exit 1; }
-grep -q 'def summarize' $S/x151-d1-script/d1_select.py || { echo "script empty: stop and report"; exit 1; }
+grep -q 'def select' $S/x151-d1-script/d1_select.py || { echo "script empty: stop and report"; exit 1; }
 cd $R && $PY -c "import cleverly, os; assert cleverly.__file__.startswith(os.environ['R'] + '/src'), cleverly.__file__; print('imports from', cleverly.__file__)"
 cd $R && $PY $S/x151-d1-script/d1_select.py cells | wc -l
 ```
@@ -192,7 +194,8 @@ $S/x151-push.sh $ENVF
 git -C $PLANS fetch -q origin $PBR && git -C $PLANS log --oneline -1 FETCH_HEAD
 ```
 
-Do not run `summarize`: it reads both shards, and the row thread runs it.
+Do not run `select`, `d7` or `forecast`: they read both shards, and the row thread runs them
+under the rule fixed before the run.
 
 ## Report
 

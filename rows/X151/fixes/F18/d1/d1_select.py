@@ -26,13 +26,16 @@ which enter D7's rule only. Seeds: ``[18, 5, root, rep]`` for the development bl
 
 Usage (from the cleverly-tmle checkout at the brief's commit, with this file's folder on the path)::
 
-    PYTHONPATH=src:. python d1_select.py time <cell> <reps> [<jobs>]
-    PYTHONPATH=src:. python d1_select.py run <block> <shard> <shards> <jobs> <out_dir> [<reps>]
-    PYTHONPATH=src:. python d1_select.py summarize <out_dir> <out.json> [<block> ...]
     PYTHONPATH=src:. python d1_select.py cells
+    PYTHONPATH=src:. python d1_select.py time <cell> <reps>
+    PYTHONPATH=src:. python d1_select.py run <block> <shard> <shards> <jobs> <out_dir> [<reps>]
+    PYTHONPATH=src:. python d1_select.py select <out.json> <shard root> ...
+    PYTHONPATH=src:. python d1_select.py d7 <k> <out.json> <shard root> ...
+    PYTHONPATH=src:. python d1_select.py forecast <k> <out.json> <shard root> ...
 
-``run`` appends one JSON line per draw to ``<out_dir>/<block>/<cell>.jsonl`` and skips draws
-already there, so a restarted run resumes. Shards split the units by measured cost.
+``run`` writes one JSON line per draw to ``<out_dir>/<block>/<cell>.<a>-<b>.jsonl``, one file per
+unit, and skips draws already there, so a restarted run resumes. ``select`` applies the rule to
+the dev block only; ``d7`` and ``forecast`` take k as given, so the held-out block never selects.
 """
 
 from __future__ import annotations
@@ -207,6 +210,11 @@ def true_propensity(law: dict[str, Any], d: Any) -> dict[float, np.ndarray] | No
         p2 = np.where(d["v"].to_numpy() == 1, law["p_high"], law["p_low"])
         p1 = (1.0 - p2) / 2.0
         return {2.0: p2, 1.0: p1, 0.0: p1}
+    if t == "d2" and law["d2"].startswith("iid"):
+        from tests.studies import cluster_mass_concentration_laws as d2
+
+        p1 = d2.g_true(d[list(laws.COV)].to_numpy(dtype=float))
+        return {1.0: p1, 0.0: 1.0 - p1}
     return None
 
 
@@ -320,6 +328,9 @@ def _read(result: Any, estimands: tuple[str, ...]) -> dict[str, dict[str, float]
             "c_lab": float(lev.label_count) if lev is not None else math.nan,
             "lab": float(e.inference == SPARSE_ARM_STATUS),
             "sup": float(supplies_inference(e.inference)),
+            "allowance": float(lev.allowance) if lev is not None else math.nan,
+            "scales": float(lev.scales_variance) if lev is not None else math.nan,
+            "status": str(e.inference),
             "shift": float(cal.shift) if cal is not None else math.nan,
             "max_w": float(cal.max_weight_ratio) if cal is not None else math.nan,
         }
@@ -327,10 +338,14 @@ def _read(result: Any, estimands: tuple[str, ...]) -> dict[str, dict[str, float]
 
 
 def _regions(result: Any, d: Any, cell: Any) -> dict[str, Any]:
-    """t_R (treated rows of the low region) and each candidate's straddle flag, arm 1.
+    """Each candidate's straddle flag and the counts that bound a straddle-free level set.
 
-    A level set straddles when it holds rows of both regions (``v`` = 0 and 1). Laws without a
-    region (``smooth``, ``d2``) read ``None``.
+    ``t_R`` is the smallest count, over the calibrations that carry a weight, of counted units
+    (rows, or distinct clusters on a clustered fit) on the sparse side: the arm's treated units
+    in the low region (``v`` = 0) and, when the cell carries the ATT, the reference arm's units in
+    the high region (``v`` = 1). A level set straddles when it holds rows of both regions; each
+    flag is read on the arm calibration, and on the reference calibration for an ATT cell. Laws
+    without a region (``smooth``, ``d2``) read ``None``.
     """
     from cleverly.estimators._propensity_calibration import calibrate
 
@@ -338,19 +353,30 @@ def _regions(result: Any, d: Any, cell: Any) -> dict[str, Any]:
         return {"t_R": None, "straddle": None}
     prop = result.repeats[0].nuisance.propensity
     arm = 2.0 if 2.0 in prop.arms else 1.0
-    raw = np.asarray(prop.values, dtype=float)[:, prop.column_for(arm)]
+    values = np.asarray(prop.values, dtype=float)
     a = d["A"].to_numpy().astype(float)
-    y = (a == arm).astype(float)
     w = np.asarray(result.data.weights, dtype=float)
     v = d["v"].to_numpy()
     cluster = d["cl"].to_numpy() if cell.clustered else None
+    sides = [(arm, v == 0)]
+    if any(e.split("[")[0] == "att" for e in cell.estimands):
+        sides.append((0.0, v == 1))
+
+    def units(mask: np.ndarray) -> int:
+        if cluster is None:
+            return int(mask.sum())
+        return int(np.unique(cluster[mask]).size)
+
+    counts = [units((a == level) & side & (w > 0)) for level, side in sides]
     straddle = {}
     for k in CANDIDATES:
-        _, ids = calibrate(raw, y, w, k, cluster=cluster)
-        low = np.unique(ids[v == 0])
-        high = np.unique(ids[v == 1])
-        straddle[f"k{k}"] = bool(np.intersect1d(low, high).size)
-    return {"t_R": int(((v == 0) & (y == 1)).sum()), "straddle": straddle}
+        flags = []
+        for level, _side in sides:
+            y = (a == level).astype(float)
+            _, ids = calibrate(values[:, prop.column_for(level)], y, w, k, cluster=cluster)
+            flags.append(bool(np.intersect1d(np.unique(ids[v == 0]), np.unique(ids[v == 1])).size))
+        straddle[f"k{k}"] = any(flags)
+    return {"t_R": min(counts), "t_R_sides": counts, "straddle": straddle}
 
 
 def one_draw(block: str, name: str, rep: int) -> dict[str, Any]:
@@ -414,46 +440,71 @@ def one_draw(block: str, name: str, rep: int) -> dict[str, Any]:
 # Running
 
 
+def _unit_path(out_dir: str, block: str, name: str, a: int, b: int) -> Path:
+    """One file per unit, so no two workers or shards ever append to the same file."""
+    return Path(out_dir) / block / f"{name}.{a:04d}-{b:04d}.jsonl"
+
+
+def _read_lines(path: Path) -> list[dict[str, Any]]:
+    """The complete JSON lines of ``path`` (``.jsonl`` or ``.jsonl.gz``); a torn line is skipped."""
+    import gzip
+
+    opener = gzip.open if path.suffix == ".gz" else open
+    rows = []
+    with opener(path, "rt") as fh:
+        for line in fh:
+            try:
+                rows.append(json.loads(line))
+            except json.JSONDecodeError:
+                continue
+    return rows
+
+
 def _unit(task: tuple[str, str, int, int, str]) -> tuple[str, int, int, float]:
     block, name, a, b, out_dir = task
-    path = Path(out_dir) / block / f"{name}.jsonl"
+    path = _unit_path(out_dir, block, name, a, b)
     path.parent.mkdir(parents=True, exist_ok=True)
-    done = set()
+    done = {row["rep"] for row in _read_lines(path)} if path.exists() else set()
     if path.exists():
-        with path.open() as fh:
-            for line in fh:
-                try:
-                    done.add(json.loads(line)["rep"])
-                except (json.JSONDecodeError, KeyError):
-                    continue
+        # Rewrite without a torn last line before appending.
+        kept = [row for row in _read_lines(path)]
+        path.write_text("".join(json.dumps(row) + "\n" for row in kept))
     start = time.time()
-    lines = []
     for rep in range(a, b):
         if rep in done:
             continue
-        lines.append(json.dumps(one_draw(block, name, rep)))
-        if len(lines) >= 10:
-            with path.open("a") as fh:
-                fh.write("\n".join(lines) + "\n")
-            lines = []
-    if lines:
+        line = json.dumps(one_draw(block, name, rep)) + "\n"
         with path.open("a") as fh:
-            fh.write("\n".join(lines) + "\n")
+            fh.write(line)
     return name, a, b, time.time() - start
 
 
-#: Draws per unit, and the relative cost of a unit's draw (scale cells are n = 8,000).
-UNIT: dict[str, int] = {"cf": 50, "is": 50, "scale": 20}
-COST: dict[str, float] = {"cf": 1.0, "is": 0.4, "scale": 6.0}
+#: Draws per unit.
+UNIT: int = 50
+#: Core-seconds a draw, all variants (the 12-19 smoke, on a shared 4-core machine).
+SCALE_COST: dict[str, float] = {
+    "scale_L0.0065_id": 0.7,
+    "scale_L0.0065_noid": 4.5,
+    "scale_IS": 3.8,
+    "scale_rigidQ": 3.9,
+    "scale_noise30": 4.6,
+}
+
+
+def _draw_cost(name: str, cell: Any) -> float:
+    if name in SCALE_COST:
+        return SCALE_COST[name]
+    if cell.clustered and not any(e.split("[")[0] == "att" for e in cell.estimands):
+        return 0.25
+    return 2.3
 
 
 def units(block: str, out_dir: str, reps: int = R) -> list[tuple[tuple[str, str, int, int, str], float]]:
     out = []
     for name, (cell, _role) in pool().items():
-        size = UNIT.get(cell.kind, 50)
-        for a in range(0, reps, size):
-            b = min(reps, a + size)
-            out.append(((block, name, a, b, out_dir), COST.get(cell.kind, 1.0) * (b - a)))
+        for a in range(0, reps, UNIT):
+            b = min(reps, a + UNIT)
+            out.append(((block, name, a, b, out_dir), _draw_cost(name, cell) * (b - a)))
     return out
 
 
@@ -461,7 +512,7 @@ def shard(all_units: list, i: int, k: int) -> list:
     """Greedy longest-first split of the units over ``k`` shards; shard ``i``'s units."""
     loads = [0.0] * k
     mine = []
-    for task, cost in sorted(all_units, key=lambda u: -u[1]):
+    for task, cost in sorted(all_units, key=lambda u: (-u[1], u[0][1], u[0][2])):
         j = int(np.argmin(loads))
         loads[j] += cost
         if j == i:
@@ -471,10 +522,10 @@ def shard(all_units: list, i: int, k: int) -> list:
 
 def run(block: str, i: int, k: int, jobs: int, out_dir: str, reps: int = R) -> None:
     tasks = shard(units(block, out_dir, reps), i, k)
-    print(f"shard {i}/{k}: {len(tasks)} units", flush=True)
+    print(f"{block} shard {i}/{k}: {len(tasks)} units", flush=True)
     with ProcessPoolExecutor(jobs) as ex:
         for name, a, b, secs in ex.map(_unit, tasks):
-            print(f"{name} [{a},{b}) {secs:.0f}s", flush=True)
+            print(f"{block} {name} [{a},{b}) {secs:.0f}s", flush=True)
 
 
 def timing(name: str, reps: int, jobs: int = 1) -> None:
@@ -489,20 +540,40 @@ def timing(name: str, reps: int, jobs: int = 1) -> None:
 
 
 # ---------------------------------------------------------------------------------------------
-# The rule
+# Reading the output. The rule is fixed here before any development draw is read (RULE_VERSION);
+# selection reads the dev block only, and the held-out block is read only at a given k.
+
+RULE_VERSION: str = "1 (pending Eric's bar-reading card, 2026-12-19)"
+#: The readings the k_min rule's bars read: the study's gated calibration and coverage readings,
+#: its ATT pool's ATT readings, and EY1 and the ATE on the five scale cells (plan step 7).
+SCALE_BARS: tuple[str, ...] = ("ey1", "ate")
+#: The bar form: "se" reads each per-cell bar with its SE (one-sided 95% Clopper-Pearson upper
+#: bound for coverage, point + 1.28 SE for SE/SD); "point" reads the point estimates.
+BAR_FORM: str = "se"
+PSI_TOLERANCE: float = 1e-10
 
 
-def _load(out_dir: str, blocks: list[str]) -> dict[str, list[dict[str, Any]]]:
-    out: dict[str, list[dict[str, Any]]] = {}
-    for block in blocks:
-        for path in sorted((Path(out_dir) / block).glob("*.jsonl")):
-            with path.open() as fh:
-                rows = [json.loads(line) for line in fh if line.strip()]
-            seen = {}
-            for row in rows:
-                seen[row["rep"]] = row
-            out.setdefault(path.stem, []).extend(seen[r] for r in sorted(seen))
+def bar_readings() -> set[tuple[str, str]]:
+    s = _study()
+    out = set(s.CALIBRATION) | set(s.COVERAGE)
+    out |= {(name, "att") for name in s.ATT_POOL}
+    for name in (*SCALE_COST,):
+        out |= {(name, est) for est in SCALE_BARS}
     return out
+
+
+def _load(dirs: list[str], blocks: list[str]) -> dict[str, list[dict[str, Any]]]:
+    """Every draw of ``blocks`` under the shard roots ``dirs``, by cell, deduplicated by block and rep."""
+    seen: dict[str, dict[tuple[str, int], dict[str, Any]]] = {}
+    for root in dirs:
+        for block in blocks:
+            folder = Path(root) / block
+            for path in sorted([*folder.glob("*.jsonl"), *folder.glob("*.jsonl.gz")]):
+                # ``<cell>.<a>-<b>.jsonl[.gz]``; a cell name holds dots, so split from the right.
+                name = path.name.rsplit(".", 3 if path.suffix == ".gz" else 2)[0]
+                for row in _read_lines(path):
+                    seen.setdefault(name, {})[(block, row["rep"])] = row
+    return {name: [rows[key] for key in sorted(rows)] for name, rows in seen.items()}
 
 
 def _z(rows: list[dict[str, Any]], variant: str, est: str, truth: float) -> dict[str, np.ndarray]:
@@ -515,27 +586,38 @@ def _z(rows: list[dict[str, Any]], variant: str, est: str, truth: float) -> dict
     return z
 
 
-def _paired_gap(cover_a: np.ndarray, cover_b: np.ndarray) -> tuple[float, float]:
-    """Coverage of ``b`` minus ``a`` and its paired SE, from the discordant covers."""
+def _paired(cover_a: np.ndarray, cover_b: np.ndarray) -> dict[str, float]:
+    """Coverage of ``b`` minus ``a`` with its paired SE, from the discordant covers."""
     n = len(cover_a)
     if n == 0:
-        return math.nan, math.nan
+        return {"n": 0, "gap": math.nan, "se": math.nan, "b": 0, "c": 0}
     b = float(np.sum(cover_b & ~cover_a))
     c = float(np.sum(cover_a & ~cover_b))
-    gap = (b - c) / n
     se = math.sqrt(max(b + c - (b - c) ** 2 / n, 0.0)) / n
-    return gap, se
+    return {"n": n, "gap": (b - c) / n, "se": se, "b": b, "c": c}
 
 
-def summarize(out_dir: str, out_path: str, blocks: list[str]) -> None:
+def _upper(k: int, n: int) -> float:
+    """The one-sided 95% Clopper-Pearson upper bound of ``k`` of ``n``."""
+    from scipy.stats import beta
+
+    return 1.0 if k >= n else float(beta.ppf(0.95, k + 1, n - k))
+
+
+def analyse(dirs: list[str], blocks: list[str]) -> dict[str, Any]:
+    """Every reading of every cell over ``blocks``."""
     s = _study()
     cells = pool()
-    data = _load(out_dir, blocks)
+    data = _load(dirs, blocks)
     truths = s.inputs()["truths"]
     witness = witnesses()
+    bars = bar_readings()
     per: dict[str, Any] = {}
     for name, rows in sorted(data.items()):
         cell, role = cells[name]
+        gap = max(r["psi_gap"] for r in rows)
+        if gap > PSI_TOLERANCE:
+            raise RuntimeError(f"{name}: a variant moved the point estimate by {gap:.2e}")
         truth = truths[SCALE_TRUTH if name in SCALE_ARMS else name]
         t_r = [r["regions"]["t_R"] for r in rows if r["regions"]["t_R"] is not None]
         q05 = float(np.quantile(t_r, 0.05)) if t_r else math.inf
@@ -543,40 +625,45 @@ def summarize(out_dir: str, out_path: str, blocks: list[str]) -> None:
             "role": role,
             "witness": name in witness,
             "draws": len(rows),
-            "max_psi_gap": max(r["psi_gap"] for r in rows),
             "t_R_q05": q05,
+            "straddle_share": {},
             "estimands": {},
         }
+        flags = {f"k{k}": [r["regions"]["straddle"][f"k{k}"] for r in rows if r["regions"]["straddle"]] for k in CANDIDATES}
         for k in CANDIDATES:
-            flags = [r["regions"]["straddle"][f"k{k}"] for r in rows if r["regions"]["straddle"]]
-            entry.setdefault("straddle_share", {})[f"k{k}"] = (
-                float(np.mean(flags)) if flags else None
-            )
+            v = flags[f"k{k}"]
+            share = float(np.mean(v)) if v else None
+            base = float(np.mean(flags["k1"])) if flags["k1"] else None
+            entry["straddle_share"][f"k{k}"] = share
+            entry["straddle_share"][f"k{k}_over_k1"] = None if share is None else share - base
         for est in cell.estimands:
             if est not in truth:
                 continue
-            item: dict[str, Any] = {}
-            sd = None
+            item: dict[str, Any] = {"bar": (name, est) in bars}
             covers = {}
             for variant in VARIANTS:
                 z = _z(rows, variant, est, float(truth[est]))
                 if not len(z["psi"]):
                     continue
-                sd = float(np.std(z["psi"], ddof=1)) if sd is None else sd
                 mask = s.supported(z)
                 cov = s.covers(z)
                 covers[variant] = (cov, mask)
                 ratio = s.se_ratio(z, mask, s.boot_seed(name, est))
+                ratio_se = (ratio["ratio_ci"][1] - ratio["ratio_ci"][0]) / (2 * 2.5758)
                 hw = s.half_width(z)
-                with np.errstate(invalid="ignore"):
-                    over = float(np.mean(hw[mask] > OVER_WIDE * sd)) if mask.any() else math.nan
+                n, k_cov = int(mask.sum()), int((mask & cov).sum())
+                sd = float(np.std(z["psi"][mask], ddof=1)) if n > 2 else math.nan
                 finite = z["max_w"][np.isfinite(z["max_w"])]
                 item[variant] = {
-                    **s.coverage(mask, cov, GATE),
+                    "n": n,
+                    "coverage": k_cov / n if n else math.nan,
+                    "coverage_upper95": _upper(k_cov, n) if n else math.nan,
+                    "covered": k_cov,
                     "coverage_all": float(np.mean(cov)),
                     "ratio": ratio["ratio"],
-                    "ratio_ci": ratio["ratio_ci"],
-                    "over_wide_share": over,
+                    "ratio_ci99": ratio["ratio_ci"],
+                    "ratio_se": ratio_se,
+                    "over_wide_share": float(np.mean(hw[mask] > OVER_WIDE * sd)) if n > 2 else math.nan,
                     "max_w_q": (
                         [float(x) for x in np.quantile(finite, [0.05, 0.5, 0.95, 1.0])]
                         if finite.size
@@ -584,119 +671,172 @@ def summarize(out_dir: str, out_path: str, blocks: list[str]) -> None:
                     ),
                     "label_share": float(np.mean(z["lab"])),
                 }
-            for k in CANDIDATES:
-                variant = f"k{k}"
-                if variant not in covers or "raw" not in covers:
-                    continue
-                cov_k, mask_k = covers[variant]
-                cov_r, _ = covers["raw"]
-                gap, se = _paired_gap(cov_k, cov_r)
-                item[variant]["d7_gap_vs_raw"] = gap
-                item[variant]["d7_gap_se"] = se
+            if "raw" in covers:
+                cov_r, mask_r = covers["raw"]
+                for k in CANDIDATES:
+                    variant = f"k{k}"
+                    if variant not in covers:
+                        continue
+                    cov_k, mask_k = covers[variant]
+                    both = mask_k & mask_r
+                    paired = _paired(cov_k[both], cov_r[both])
+                    paired["outside_both"] = int((~both).sum())
+                    paired["label_changed"] = int((mask_k != mask_r).sum())
+                    item[variant]["d7"] = paired
             entry["estimands"][est] = item
         per[name] = entry
-    verdict = _rule(per)
-    Path(out_path).write_text(json.dumps({"blocks": blocks, "cells": per, "rule": verdict}, indent=1))
-    print(json.dumps(verdict, indent=1))
+    return per
 
 
-def _rule(per: dict[str, Any]) -> dict[str, Any]:
-    """Plan step 4's rule over the bar cells, and D7's witness rule (section 4.2)."""
-    out: dict[str, Any] = {"candidates": {}}
-    unaffected = []
-    for name, entry in per.items():
-        if entry["role"] != "bar":
-            continue
-        for est, item in entry["estimands"].items():
-            if "known" in item and "raw" in item:
-                if abs(item["raw"]["ratio"] - item["known"]["ratio"]) <= UNAFFECTED_GAP:
-                    unaffected.append((name, est))
+def _cell_fails(reading: dict[str, Any]) -> list[str]:
+    fails = []
+    if BAR_FORM == "se":
+        if reading["n"] and reading["coverage_upper95"] < CELL_COVERAGE:
+            fails.append(f"coverage {reading['coverage']:.3f} (upper {reading['coverage_upper95']:.3f})")
+        if reading["ratio"] + 1.2816 * reading["ratio_se"] < RATIO_FLOOR:
+            fails.append(f"SE/SD {reading['ratio']:.3f} (se {reading['ratio_se']:.3f})")
+    else:
+        if reading["n"] and reading["coverage"] < CELL_COVERAGE:
+            fails.append(f"coverage {reading['coverage']:.3f}")
+        if reading["ratio"] < RATIO_FLOOR:
+            fails.append(f"SE/SD {reading['ratio']:.3f}")
+    return fails
+
+
+def select(per: dict[str, Any]) -> dict[str, Any]:
+    """Plan step 4's rule on the dev block (RULE_VERSION, BAR_FORM)."""
+    out: dict[str, Any] = {"rule_version": RULE_VERSION, "bar_form": BAR_FORM, "candidates": {}}
+    readings = [
+        (name, est)
+        for name, entry in per.items()
+        for est, item in entry["estimands"].items()
+        if item["bar"]
+    ]
+    # Aggregates read only the cells every candidate reads (no straddle exclusion), so the
+    # candidates are compared like for like.
+    common = [(n, e) for n, e in readings if max(CANDIDATES) <= per[n]["t_R_q05"]]
+    out["bar_readings"] = len(readings)
+    out["common_readings"] = len(common)
+    unaffected, near_cut = [], []
+    for name, est in common:
+        item = per[name]["estimands"][est]
+        if "known" in item and "raw" in item:
+            diff = abs(item["raw"]["ratio"] - item["known"]["ratio"])
+            se = math.hypot(item["raw"]["ratio_se"], item["known"]["ratio_se"])
+            if diff <= UNAFFECTED_GAP:
+                unaffected.append((name, est))
+            if abs(diff - UNAFFECTED_GAP) <= se:
+                near_cut.append(f"{name}:{est}")
     out["unaffected"] = [f"{n}:{e}" for n, e in unaffected]
+    out["unaffected_near_cut"] = near_cut
     raw_median = (
         float(np.median([per[n]["estimands"][e]["raw"]["ratio"] for n, e in unaffected]))
         if unaffected
         else math.nan
     )
-    passing = []
+    ranked = []
     for k in CANDIDATES:
         variant = f"k{k}"
         fails: list[str] = []
-        ratios, n_all, k_all = [], 0, 0
-        for name, entry in per.items():
-            if entry["role"] != "bar":
-                continue
-            if k > entry["t_R_q05"]:
+        for name, est in readings:
+            if k > per[name]["t_R_q05"]:
                 continue  # read on this cell as a straddle witness only
-            for est, item in entry["estimands"].items():
-                reading = item.get(variant)
-                if reading is None:
-                    continue
-                if reading["n"] and reading["coverage"] < CELL_COVERAGE:
-                    fails.append(f"{name}:{est} coverage {reading['coverage']:.3f}")
-                if reading["ratio_ci"][1] < RATIO_FLOOR:
-                    fails.append(f"{name}:{est} SE/SD {reading['ratio']:.3f}")
-                if math.isfinite(reading["ratio"]):
-                    ratios.append(reading["ratio"])
-                n_all += reading["n"]
-                k_all += round(reading["coverage"] * reading["n"]) if reading["n"] else 0
+            reading = per[name]["estimands"][est].get(variant)
+            if reading is None:
+                continue
+            fails += [f"{name}:{est} {f}" for f in _cell_fails(reading)]
+        n_all = sum(per[n]["estimands"][e][variant]["n"] for n, e in common)
+        k_all = sum(per[n]["estimands"][e][variant]["covered"] for n, e in common)
         pooled = k_all / n_all if n_all else math.nan
-        if not pooled >= POOLED_COVERAGE:
-            fails.append(f"pooled coverage {pooled:.4f}")
+        pooled_fail = not pooled >= POOLED_COVERAGE
         rise = math.nan
         if unaffected:
-            values = [
-                per[n]["estimands"][e][variant]["ratio"]
-                for n, e in unaffected
-                if variant in per[n]["estimands"][e]
-            ]
-            rise = float(np.median(values)) - raw_median
-            if rise > UNAFFECTED_RISE:
-                fails.append(f"unaffected median SE/SD rise {rise:.3f}")
-        mean_ratio = float(np.mean(ratios)) if ratios else math.nan
+            rise = float(
+                np.median([per[n]["estimands"][e][variant]["ratio"] for n, e in unaffected])
+            ) - raw_median
+        rise_fail = rise > UNAFFECTED_RISE
+        mean_ratio = float(np.mean([per[n]["estimands"][e][variant]["ratio"] for n, e in common]))
+        total = len(fails) + int(pooled_fail) + int(rise_fail)
         out["candidates"][variant] = {
-            "fails": fails,
+            "cell_fails": fails,
             "pooled_coverage": pooled,
-            "mean_ratio": mean_ratio,
+            "pooled_fail": pooled_fail,
             "unaffected_rise": rise,
+            "rise_fail": rise_fail,
+            "mean_ratio": mean_ratio,
+            "failures": total,
         }
-        if not fails:
-            passing.append((mean_ratio, k))
-    out["chosen"] = min(passing)[1] if passing else None
-    # D7: at the chosen k (or every candidate when none passes), on every witness and estimand.
-    d7 = {}
-    for k in [out["chosen"]] if out["chosen"] is not None else list(CANDIDATES):
-        variant = f"k{k}"
-        fired = []
-        for name, entry in per.items():
-            if not entry["witness"]:
-                continue
-            for est, item in entry["estimands"].items():
-                reading = item.get(variant)
-                if reading is None or "d7_gap_vs_raw" not in reading:
-                    continue
-                if (
-                    reading["coverage"] < GATE
-                    and reading["d7_gap_vs_raw"] > 2 * reading["d7_gap_se"]
-                ):
-                    fired.append(f"{name}:{est}")
-        d7[variant] = fired
-    out["d7_fired"] = d7
+        ranked.append((total, mean_ratio, k))
+    passing = [r for r in ranked if r[0] == 0]
+    if passing:
+        out["chosen"] = min(passing, key=lambda r: (r[1], r[2]))[2]
+        out["chosen_by"] = "rule"
+    else:
+        # No-pass fallback: fewest failures, then the narrowest, then the smaller k.
+        out["chosen"] = min(ranked)[2]
+        out["chosen_by"] = "fallback (no candidate passed)"
     return out
+
+
+def d7(per: dict[str, Any], k: int) -> dict[str, Any]:
+    """D7's witness rule at ``k`` (section 4.2), over the blocks ``per`` read."""
+    variant = f"k{k}"
+    fired, table = [], {}
+    for name, entry in per.items():
+        if not entry["witness"]:
+            continue
+        for est, item in entry["estimands"].items():
+            reading = item.get(variant)
+            if reading is None or "d7" not in reading:
+                continue
+            paired = reading["d7"]
+            table[f"{name}:{est}"] = {
+                "coverage": reading["coverage"],
+                "raw_coverage": item["raw"]["coverage"],
+                **paired,
+            }
+            if reading["coverage"] < GATE and paired["gap"] > 2 * paired["se"]:
+                fired.append(f"{name}:{est}")
+    return {"k": k, "fired": fired, "witnesses": table}
 
 
 def main(argv: list[str]) -> None:
     cmd = argv[0]
     if cmd == "cells":
         for name, (cell, role) in pool().items():
-            print(f"{name:22s} {role:8s} {cell.kind:6s} cf={cell.cross_fit} id={cell.clustered} "
-                  f"{','.join(cell.estimands)}")
+            print(
+                f"{name:22s} {role:8s} {cell.kind:6s} cf={cell.cross_fit} id={cell.clustered} "
+                f"{','.join(cell.estimands)}"
+            )
     elif cmd == "time":
         timing(argv[1], int(argv[2]), int(argv[3]) if len(argv) > 3 else 1)
     elif cmd == "run":
         reps = int(argv[6]) if len(argv) > 6 else R
         run(argv[1], int(argv[2]), int(argv[3]), int(argv[4]), argv[5], reps)
-    elif cmd == "summarize":
-        summarize(argv[1], argv[2], argv[3:] or ["dev"])
+    elif cmd == "select":
+        # select <out.json> <shard root> ...: the rule on the dev block only.
+        per = analyse(argv[2:], ["dev"])
+        verdict = select(per)
+        Path(argv[1]).write_text(json.dumps({"blocks": ["dev"], "cells": per, "select": verdict}, indent=1))
+        print(json.dumps({k: v for k, v in verdict.items()}, indent=1))
+    elif cmd == "d7":
+        # d7 <k> <out.json> <shard root> ...: D7's rule at k over both blocks.
+        per = analyse(argv[3:], ["dev", "held"])
+        verdict = d7(per, int(argv[1]))
+        Path(argv[2]).write_text(json.dumps({"blocks": ["dev", "held"], "d7": verdict}, indent=1))
+        print(json.dumps({"k": verdict["k"], "fired": verdict["fired"]}, indent=1))
+    elif cmd == "forecast":
+        # forecast <k> <out.json> <shard root> ...: the held-out block's readings at k.
+        per = analyse(argv[3:], ["held"])
+        variant = f"k{int(argv[1])}"
+        table = {
+            f"{n}:{e}": {key: item[variant][key] for key in ("n", "coverage", "ratio", "ratio_ci99")}
+            for n, entry in per.items()
+            for e, item in entry["estimands"].items()
+            if variant in item
+        }
+        Path(argv[2]).write_text(json.dumps({"blocks": ["held"], "k": variant, "readings": table}, indent=1))
+        print(f"{len(table)} readings written")
     else:
         raise SystemExit(__doc__)
 
