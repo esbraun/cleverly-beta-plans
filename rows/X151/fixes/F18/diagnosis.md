@@ -107,5 +107,5 @@ The estimator does not read the fitted propensity whenever the outcome model is 
 including a rigid parametric one, so the shortfall is not tied to the absorbing outcome model.
 The default learner library falls short too (0.92 of its known-propensity SE). Isotonic
 calibration of the propensity under the treated-row invariant restores the SE on every arm
-(1.01-1.07 of the known-propensity SE), at some cost in the estimator's SD (1-3% at a minimum of
+(1.01-1.07 of the known-propensity SE; on the default library that is relative to a known-propensity fit that is itself short, SE/SD 0.93), at some cost in the estimator's SD (1-3% at a minimum of
 five treated rows per level set when cross-fitted, 4.5% in sample).

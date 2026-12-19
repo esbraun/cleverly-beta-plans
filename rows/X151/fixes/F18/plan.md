@@ -13,7 +13,9 @@ cards were answered on 2026-12-19 (all as recommended); D2 is re-asked with P04'
   0.0519 to 0.0528 in all four propensity arms, and |bias|/SD is under 0.05. Only the reported SE
   moves: SE/SD is 0.908 cross-fitted and 0.852 in sample with D2's propensity learner, and 1.021
   and 0.974 with an unpenalized logistic on `v` alone. With the true propensity (p02), SE/SD is
-  1.006.
+  1.006. P04, on 600 shared draws, reads 0.850 cross-fitted and 0.801 in sample with D2's
+  learner, and 0.963 with the unpenalized `v`-only logistic, against 1.000 with the true
+  propensity.
 - **Two SE bases.** Those ratios use the shipped interval (half-width / 1.96), which carries the
   leverage factor 1 + 2/c and the t quantile at c − 1. From p01's saved `raw_lo`/`raw_hi` at
   n = 8,000, that factor is 1.067 at the median, and the raw IC SE/SD is 0.80 (0.92 at
@@ -48,8 +50,11 @@ residuals shrink its plug-in even at the true g (0.936 of the SD, against 0.972 
 **What P04 established about the mechanism.** The plug-in IC reads ĝ, and the estimator does
 not, whenever Q is correct in R. That holds for the absorbing Q and also for a rigid, correct
 parametric Q (a6): there the estimator's SD is 0.95 of a8's, and the plug-in at the true g with
-a6's own Q residuals matches it (SE/SD 1.002), while the plug-in at raw ĝ reads 0.84. Across
-every arm the replay ratio sits on the Jensen bound √(1 − s + sB_g²) to within 0.01 (P1-mech).
+a6's own Q residuals matches it (SE/SD 1.002), while the replay at the bounded raw ĝ reads 0.856
+(the shipped raw IC, 0.842). Across
+every arm the replay ratio sits on the Jensen bound √(1 − s + sB_g²) to within 0.03 on its
+bounded replay (0.01 on a1, a3, a4 and a5; P1-mech). Both a penalty and the auto bound's clip
+bias ĝ up in R (step 1, Outcome).
 
 **The defect, stated generally.** The plug-in IC variance is consistent only when ĝ is accurate,
 in relative terms, where the IC weight concentrates. In a region with a fixed treated count a
@@ -369,12 +374,20 @@ known-g baseline is a10's own `known` variant).
   P4: the event share is 0.74 on a1 and 0.39 on a4; option 2 reads 0.153-0.159 below option 1
   in event draws and agrees otherwise; option 3 agrees with option 1 within 0.007. D7 stands.
   Contrary to the filed text, the auto clip binds on a1's raw ĝ in R in 98% of draws (about 5
-  treated rows); option 3's agreement holds anyway.
+  treated rows); option 3's agreement holds anyway. The clip matters for the cause (next item).
 - **P1 fails on its filed centres, not on its mechanism.** Mean shipped SE over a8: a1 0.854,
-  a3 0.837, a5 0.794, a2 0.962, a4 0.961, a7 0.871. Every centre sits about 0.05 below the
-  filed one (taken from p03's draws), and the unpenalized arms also fall short by 4%, which the
-  Jensen term predicts. P1-mech passes on every bounded replay; a7's unbounded replay exceeds the
-  bound by 0.071 against an allowed 0.06, the extra dispersion of 30 noise covariates.
+  a3 0.837, a5 0.794, a2 0.962, a4 0.961, a7 0.871: 0.05-0.07 below the filed centres (taken
+  from p03's draws). **The shortfall has two sources, not one.** The penalty biases ĝ up in R
+  (B_g before the clip: a1 0.879, a3 0.849, a5 0.851). The auto bound then clips the out-of-fold
+  ĝ that falls below 0.00622 (binding in 98-100% of draws on a1, a2, a5 and a7, 57% on a4), which
+  also biases it up: B_g falls from 1.090 to 0.963 on a2, 1.038 to 0.967 on a4 and 0.996 to
+  0.853 on a7. Unclipped, the unpenalized and noise arms' plug-in reads at or above the SD (a2
+  1.056, a4 1.002, a7 1.003); clipped, 0.93-0.94 and 0.83. So nearly all of a7's shortfall is
+  the clip. A correctly specified, unpenalized g still reads short under the shipped auto bound,
+  which is why D7's option 1 (no clip under auto) matters for any remedy, R1 or R1v. P1-mech:
+  the replay ratio sits on the bound to within 0.01 on a1, a3, a4 and a5 bounded; a2 unbounded
+  exceeds it by 0.014, a7 bounded by 0.021-0.027 and a7 unbounded by 0.071-0.074 (allowed
+  0.06), the extra dispersion of 30 noise covariates.
 - **P3(i) fails, and the stop rule fired.** Raw a6 reads shipped SE/SD 0.866, not
   [0.94, 1.10]. Its premise, that a rigid Q makes the estimator read ĝ, was wrong: a correct Q
   leaves the targeting step near zero, so the estimator does not read ĝ (section 1, "What P04
@@ -384,7 +397,9 @@ known-g baseline is a10's own `known` variant).
   absorbing.
 - **P5 dispersion fails** (a1 minus a5: 0.005, not ≥ 0.05); section 1 is corrected.
 - **P7: the default library shows the shortfall.** a10 reads 0.918 (EY1) and 0.921 (ATE) of its
-  known-g fit, paired SD 0.010; R1 reads 1.043 and 1.042.
+  known-g fit, paired SD 0.010; R1 reads 1.043 and 1.042. That is relative to known g: the
+  known-g default fit is itself short here (shipped SE/SD 0.931, coverage 0.908), and R1 reads
+  SE/SD 0.942. a10 ran 120 draws, not 200, under D6's 10 core-hour cap.
 - **P8 fails at k_min = 1,** so 1 leaves D-F18-2's candidates. SD(R1)/SD(raw) and MSE ratio:
   a1 1.035 / 1.071, a5 (in sample) 1.097 / 1.202, a7 1.041 / 1.085, a10 1.037 / 1.074. At
   k_min = 5 (`p04_extra`): a1 1.015 / 1.030, a7 1.012 / 1.023, a10 1.025 / 1.051 (R = 120,
@@ -458,11 +473,15 @@ Run the new module's tests and the touched modules' tests locally; CI runs the f
 
 **Step 4: development selection D-F18-2 (k_min).**
 
-- Candidates: k_min ∈ {5, 10, 20, 40}, treated rows (treated clusters on clustered fits); 1
-  left after P8 failed there, and 40 is added because the in-sample arm (a5) still fails P8's
-  MSE bound at 5. If no candidate meets P8 on `scale_IS`, the in-sample cell's P8 reading goes
-  to the owner as a card with its numbers before the held-out block; the cross-fitted rule is
-  not loosened. The bound rule is fixed by D7, not tuned.
+- Candidates: k_min ∈ {5, 10, 20}, treated rows (treated clusters on clustered fits); 1 left
+  after P8 failed there. No candidate reaches a cell's typical t_R (27 / 36 / 47 at the 5th /
+  50th / 95th percentile on the scale law), where a level set would have to straddle R and the
+  high region (section 4.1's failure mode (ii)); a candidate above a cell's 5th-percentile t_R is
+  read on that cell as a straddle witness only. Each candidate reports its straddle share per
+  cell. If no candidate meets P8 on some pool cell (P04 read a5, in sample, at MSE 1.09 and
+  a10 at 1.051 at k_min = 5, and never read the rigid Q at 5), that cell's P8 reading goes to the
+  owner as a card with its numbers before the held-out block; the rule is not loosened. The
+  bound rule is fixed by D7, not tuned.
 - Pool: the sparse-arm-support gated cells, the two scale cells, `scale_IS`, `scale_rigidQ`,
   `scale_noise30`, and D7's reported witness cells (section 4.2), on development seeds
   `[18, 5, ...]`, R = 600 per cell. One fit per draw; the candidates, and the raw-ĝ
@@ -470,8 +489,9 @@ Run the new module's tests and the touched modules' tests locally; CI runs the f
   The reported witnesses enter D7's rule, not the k_min rule's bars.
 - Rule: the smallest k_min where every cell's coverage is at least 0.940 (a margin of 0.005
   over the gate's 0.935, about half a coverage SE at R = 600), the pooled bar of 0.945 holds, the
-  median shipped SE/SD on the gated cells rises by no more than 0.03 over main, and P8's SD and
-  MSE bounds hold. Report per cell the share of fits whose SE exceeds the cell's SD by more than
+  median shipped SE/SD on the gated cells rises by no more than 0.03 over main, and P8's MSE
+  bound holds (MSE(R1)/MSE(raw) ≤ 1.05; with negligible bias that is SD ≤ 1.025, so the SD
+  ratio is reported, not barred). Report per cell the share of fits whose SE exceeds the cell's SD by more than
   15%, and the quantiles of max α* × (auto bound), so F5 gets distributions, not medians.
 - If F5's 0.2.12 selection (step 5) is ready to run, select k_min jointly with its multiplier as
   one more factor. Otherwise select k_min first on today's multiplier, and **after F5's selection
