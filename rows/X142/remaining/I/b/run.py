@@ -2,7 +2,7 @@
 (``cells-SET.json``).  A cell with ``seal: "final"`` is recorded with ``set: "final"``
 whichever list it runs from (X142 I-b design review finding 3).
 
-Start one driver per core; they share one longest-first queue.  A driver claims a cell by
+Start one driver per core; they share one queue, longest first (smallest first with ``ORDER=ascending``).  A driver claims a cell by
 creating ``out/<id>.claim`` exclusively, runs it in a fresh process (``child.py``), and keeps the
 result only when the child exits 0 and the last line of ``out/<id>.jsonl`` parses with status
 ``ok``; then it adds the cell id, the threads setting, the code commit and library versions to the

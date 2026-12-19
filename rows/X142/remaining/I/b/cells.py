@@ -14,7 +14,9 @@ Sets (``cells-SET.json``):
   cells (folds 1 and 10, R 1 and 4, T 8) and an n 5,000 slice; traced.
 - ``scale``: the sizes the learner exists for: n 100,000 at width 17, 60, 100; n 300,000 at width
   17 (both estimators) and 60 (``LTMLE``); ``SDR`` at n 500,000 and ``LTMLE`` at n 1,000,000, width
-  17; bins 40, T 2, R 2, 3 folds; traced.
+  17; bins 40, T 2, R 2, 3 folds; and off T 2 / B 40: ``LTMLE`` at n 300,000 with T 4 B 160, T 4 and
+  10 folds, T 2 B 93 and 10 folds, an index cell at T 4 width 60, ``SDR`` at n 200,000 with T 4;
+  traced.
 - ``rss``: resident-rise checks (``rss_gap.py``) at width 17 and 100, n 20,000 and 100,000, both
   estimators; the B 320 corner; ``LTMLE`` at n 1,000,000 and ``SDR`` at 500,000; unpinned threads.
 
@@ -182,8 +184,7 @@ for est, jobs, folds, (n, P) in itertools.product(ESTS, (2, 4), (3, 10), ((20000
                 folds=folds, H=1, B=40, P=P, n=n, mode="rss", jobs=jobs, family="ib_jobs")
     sets["jobs"].append(dict(cell, origin="jobs", cost=round(cost(est, n, P + 3, folds=folds) * (1 + jobs) / 2**20, 1)))
 
-# Sealed final cells: held out of every fit, read against it after.
-# Sealed final cells (design review finding 3): corners with no fitted twin on the other bin design,
+# Sealed final cells (design review finding 3): a corner and a large-n cell, off the fitted lattice,
 # held out of every fit and read against it after.  Each carries ``seal: "final"``, which the
 # runner records as the cell's set whatever tier it runs in.
 FINAL = {"c-sdr_mtp-tablefree-T6-R3-F5-B240-n30000", "s-mtp-tablefree_index-T4-F3-w60-B40-n300000"}

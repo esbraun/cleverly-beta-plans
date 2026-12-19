@@ -1,4 +1,4 @@
-# X142 part I-b: the table-free longitudinal families (grid design, rev 3)
+# X142 part I-b: the table-free longitudinal families (grid design, rev 3.1)
 
 Plan: `../plan.md` rev 2.1, "Guards" (longitudinal guard) and "Mode and order" item 2. Builds
 on part H (cleverly-tmle #1228, branch `claude/x142-h`), whose `pB` term and refit it keeps.
@@ -69,28 +69,31 @@ driver alone), 3 to 6 GiB in `mid` (two drivers), the rest three drivers. A seal
 | set | cells | what |
 | --- | --- | --- |
 | rerun | 728 | every X106 part D `mtp`/`sdr_mtp` case with an X106 ok record, less the two default-library cells and 20 exact duplicates (one fit under two X106 family labels): binned cases as `tablefree`, index cases as `tablefree_index` |
-| width | 86 | part H's width grid on both routes (width 30, 60, 100 x B 20, 40, 93 at n 20,000; T 4 pair; folds 1 and 10, R 1 and 4, T 8 at width 100; an n 5,000 slice) and the B 320 corner (T 8, 10 folds, R 1 and 4, n 20,000; `SDR` on both designs, `LTMLE` binned, its index corner being rerun cells r-n20000-024/027) |
+| width | 87 | part H's width grid on both routes (width 30, 60, 100 x B 20, 40, 93 at n 20,000; T 4 pair; folds 1 and 10, R 1 and 4, T 8 at width 100; an n 5,000 slice) and the B 320 corner (T 8, 10 folds, R 1 and 4, n 20,000; `SDR` on both designs, `LTMLE` binned, its index corner being rerun cells r-n20000-024/027) |
 | scale | 16 | n 100,000 at width 17, 60, 100; n 300,000 at width 17 (both) and 60; `SDR` at 500,000 and `LTMLE` at 1,000,000, width 17; and off T 2 / B 40: `LTMLE` n 300,000 at T 4 B 160, T 4 10 folds, T 2 B 93 10 folds, an index cell at T 4 width 60, and `SDR` n 200,000 at T 4 |
 | rss | 16 | resident rise: width 17 and 100 at n 20,000 and 100,000; the B 320 corner on both designs; `LTMLE` 1,000,000 and `SDR` 500,000; one cell per estimator with BLAS threads unpinned |
 | jobs | 24 | cold parallel fits, resident: jobs 2 and 4, folds 3 and 10, both estimators, at n 20,000 (width 17 and 100) and n 100,000 (width 17), so `fitshare.py`'s growth constraint sees two sizes per shape |
-| final | 2 | sealed, off the fitted lattice: `c-sdr_mtp-tablefree-T6-R3-F5-B240-n30000` (T, R, folds, B and n all unfitted values) and `s-mtp-tablefree_index-T4-F3-w60-B40-n300000` |
+| final | 2 | sealed, off the fitted lattice: `c-sdr_mtp-tablefree-T6-R3-F5-B240-n30000` (T, R, B and n are values no fitted cell has; 5 folds is fitted in the rerun) and `s-mtp-tablefree_index-T4-F3-w60-B40-n300000` (its nearest fitted cell is the same shape at n 20,000: a 15x step in n, read as an extrapolation test) |
 
 About 870 cells (871; the two sealed cells are counted in width and scale). The cost model (`cells.py`) is the larger of a width part and a refined-bins
 part (27 bytes per unit, node and counted bin, from `pilotbig/`), with no R factor, `SDR` x 1.5:
 on the high side of every pilot. Expected time about 16 CPU-hours on three drivers plus the ten
-heavy cells alone (about 3 hours), so about 9 hours.
+14 heavy cells alone (about 4 hours; the largest, `SDR` n 100,000 at 4 workers and 10 folds, is costed at 16 GiB on the high side and expected near 9 GiB), so about 9 hours.
 
 ## Fit (thread's work after the run)
 
 - Relabel by `density.startswith("tablefree")` to `<estimator family>_tablefree`, never by
   appending the density (finding 10); `fitted()` counts `ib_*`; part D's table-backed rows stay.
+- Records are selected by `origin` (and `set: "final"` for the sealed cells), never by the
+  tier list they ran from, since heavy and mid cells record `set` as their tier.
 - Draw constants: `fit.py` / `fit_families.py`, same program, objective, `J2D_MARGIN` 1.35 and
   `J2D_CEILING` 3.5, every term available. Fitted: rerun, width, scale. Checked: rss (resident
   over traced against 1.35, as `packet10.py`). Sealed: final.
 - Worker share, after the draw constants: X157-F7's `fitshare.py` on an adapter of the `jobs`
   records. `rss_gap.py` writes `rise` (parent plus children resident above the pre-fit
   baseline), not X157's `adjusted` and `pss_rise_peak`, so the adapter sets G = P = `rise` and
-  d = `draw_bytes` under the new I-b constants, and checks that the baseline is like-for-like
+  d = `draw_bytes` under the new I-b constants, `band` and `family` from the record's counts
+  (X157's archived and drift rows, `archived/draw.json` and `november`, are left out), and checks that the baseline is like-for-like
   with `WORKER_BYTES` (both above the process before the fit). Part H's fork-artifact rule
   (`fold/allow.py`) applies to one-worker cells only; at two or more workers children are real
   worker memory and are kept. The family takes points at 3 and 10 folds.
@@ -116,3 +119,4 @@ moved off the fitted lattice; 4 duplicate fits dropped; 5 `run.sh` order, heavy 
 commit check; 6 a constant without a witness is dropped and refitted; 7 docstrings (`cells.py`,
 `run.py`, the guard's); 8 the remedy tuple and the split flag.
 
+## Confirmation review (Opus medium, 2026-12-19): READY WITH MINORS, minors taken (rev 3.1)
