@@ -2,6 +2,29 @@
 
 ## Current state
 
+### 2026-12-19 23:10Z (handoff note)
+
+- **Step 3 nearly done** on cleverly-tmle `claude/x151-f18-calibrated-g` (pushed, no PR yet: the
+  PR opens with the step-7 registered run). Beyond the 19:35Z list it now has:
+  - the calibrated curve is shifted, by a constant times each row's weight, to the mean of the
+    curve at the fitted mechanism (fold by fold on fold targeting), so CV-TMLE fold means
+    survive and zero-weight rows (two-phase) stay zero;
+  - `Fluctuation.variance_mechanism` stores the calibrated propensity; the missingness tilt reads
+    it (its gamma = 0 reproduces the report); the truncation sweep recalibrates through retarget;
+  - `Inference(calibrate_propensity=)` with SHORTCUTS, longitudinal refusal of False, Riesz
+    unread-settings, CTMLE options table; settings page row; inference.md section "Calibrated
+    variance propensity"; invariant under "Weights, bounds, and sensitivity";
+  - support qualifier `raw_propensity_variance` when a TMLE/DRTMLE fit sets False;
+  - conftest fixture `without_propensity_calibration`; parity tests (CTMLE, Riesz, regimes,
+    composite, registry) and hand-rebuild witnesses pinned to the fitted mechanism. The DRTMLE
+    hand rebuild now reproduces the reported curve from the stored calibrated mechanism.
+- **Review notes for the implementation review:** marginal sensitivity bounds (an AIPW
+  estimator) keep the fitted propensity (D5 limit); stratum estimates calibrate across strata,
+  not within; on small fixtures the calibrated arm count can fall far (oracle g, 60 clusters:
+  label count 172 to 47), which D-F18-2 and F5's selection must read.
+- **Next:** finish the affected-test sweep, docs checks, Opus implementation review, then the
+  D-F18-2 brief (step 4). Q4/Q5 still need the laptop.
+
 ### 2026-12-19 19:35Z (handoff note)
 
 - **D1 and D2 answered** (Eric 19:19Z): R1s, on by default for TMLE and DRTMLE.
