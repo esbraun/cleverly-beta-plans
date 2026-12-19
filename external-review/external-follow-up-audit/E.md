@@ -9,7 +9,7 @@
 
 ## Summary
 
-An ordinary point TMLE interval labelled supported gave a confident wrong sign under randomized treatment and a rare, high-cost outcome. In the lognormal case it covered the true effect in 74% of samples. The same learner specifications and sample size gave 95.6% coverage with Gaussian noise. The models represent the true conditional means in both cases. The evidence gap concerns the interval's finite-sample reliability for this outcome distribution. Review pending.
+An ordinary point TMLE interval labelled supported gave a confident wrong sign under randomized treatment and a rare, high-cost outcome. In the lognormal case it covered the true effect in 74% of samples. The same learner specifications and sample size gave 95.6% coverage with Gaussian noise. The models represent the true conditional means in both cases. The evidence gap concerns the interval's finite-sample reliability for this outcome distribution. In the rare-cost mixture coverage fell to 64%.
 
 | id | severity | confidence | lens | area | title |
 | --- | --- | --- | --- | --- | --- |
@@ -19,7 +19,7 @@ An ordinary point TMLE interval labelled supported gave a confident wrong sign u
 
 | family or tool | high-stakes ready? (yes / with stated caveats / no) | validity | seams | scale envelope reached? | decisive findings |
 | --- | --- | --- | --- | --- | --- |
-| Ordinary point TMLE for an unbounded continuous ATE | no for rare-cost outcomes | 74% coverage under lognormal shocks, 95.6% in the normal comparator | The result gives no tail caveat | see H1 | E-001 |
+| Ordinary point TMLE for an unbounded continuous ATE | no for rare-cost outcomes | 74% coverage under lognormal shocks and 64% in a rare-cost mixture, versus 95.6% in the normal comparator | The result gives no tail caveat | see H1 | E-001 |
 
 ## Findings
 
@@ -32,7 +32,7 @@ An ordinary point TMLE interval labelled supported gave a confident wrong sign u
 - **Component:** Ordinary point TMLE with an unbounded continuous outcome, in-sample linear outcome and logistic treatment fits, skew-widened 95% interval.
 - **Location:** `src/cleverly/_support_rows.py:72,342-345` defines `CONTINUOUS` as `("gaussian", "unbounded")` and maps it to `point_row("T01", ["canonical-tmle"], ...)`. `src/cleverly/_support.py:1992` assigns `"unbounded"` when no bounds are provided. `src/cleverly/inference/influence.py:2085-2096` invokes `skew_widened_ci` using the sample curve's df and acceleration.
 
-**What is wrong.** The lognormal-shock cell covered in 370/500 draws (.740, MCSE .0196, one-sided exact p=5.50×10⁻⁵⁵). Every interval read supported. No population subgroup, rare treatment, sparse arm weights or model misspecification are needed. The support reason says “Row T01.continuous covers this configuration” and mentions nuisance convergence. The returned limits tuple is empty. All 130 misses occurred without an inference warning.
+**What is wrong.** The lognormal-shock cell covered in 370/500 draws (.740, MCSE .0196, one-sided exact p=5.50×10⁻⁵⁵). The rare-cost mixture covered in 320/500 (.640, MCSE .0215, p=1.54×10⁻¹⁰¹). All 1,000 intervals read supported. No population subgroup, rare treatment, sparse arm weights or model misspecification are needed. The support reason says “Row T01.continuous covers this configuration” and mentions nuisance convergence. The returned limits tuple is empty. All 310 misses occurred without an inference warning.
 
 **Why it is wrong.** [Read the support label](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/user-guide/reading-output.md#read-the-support-label) says a supported setup has passed a similar simulation. The [licensing study](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/canonical-point-treatment-tmle.md#accuracy-against-known-truth) measured a **bounded** continuous law. The [quickstart](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/getting-started/quickstart.md#what-the-result-means) acknowledges the gap. [Asymmetric intervals, Limitations](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/asymmetric-wald-intervals.md#limitations) reports 0.922 coverage for lognormal skewness 11.2 in a subgroup of about 200. The added evidence is much greater loss for the whole population at n=2,000, without the caveat reaching the result.
 
@@ -67,7 +67,7 @@ for i in (0, 1, 10):
           sum(lo <= .25 <= hi for _, _, lo, hi in draws))
 ```
 
-Run `../efa-env/Scripts/python.exe -B external-review/external-follow-up-audit/probes/E/stress.py main 0 1 10` from the plans root with the thread settings in the header. Expected coverage is about 475/500. In cell 1, r=4 gives −.325 with interval [−.489, −.121] against truth +.25. The matched Gaussian control covered in 478/500.
+Run `../efa-env/Scripts/python.exe -B external-review/external-follow-up-audit/probes/E/stress.py main 0 1 10` from the plans root with the thread settings in the header. Expected coverage is about 475/500. Cell 1, r=4 gives −.325 with interval [−.489, −.121] against truth +.25. Cell 10, r=0 gives −.748 [−.757, −.740]. The Gaussian comparator covered in 478/500. In cell 10, no treated shock appeared in 180/500 draws and none of these 180 intervals covered (descriptive subgroup).
 
 The truth is .25 in all three cells. The shock has conditional mean zero. Completing the square gives exp(3z−4.5)φ(z)=φ(z−3), integrating to 1, with half the mass above z=3. The binary shock has expectation 1000 × .001 − 1 = 0. The probability of observing no treated binary shock is (1−.5 × .001)^2000 ≈ .368. In those draws the observed treatment contrast is centered near −.75. No estimator can infer the size of this unobserved component just from those samples. This finding concerns the confidence communicated by the interval label.
 
@@ -121,13 +121,13 @@ Each main cell uses 500 independent draws. Coverage h has MCSE sqrt(h(1−h)/m),
 | --- | --- | --- | --- | --- | --- | --- |
 | 0 | normal comparator | supported | 478/500 | .956 (.0092) | .000115 (.000196) | 337 |
 | 1 | lognormal | supported | 370/500 | .740 (.0196) | .0694 (.0841) | 280 |
-
+| 2 | binary risks .01 and .05 | supported | 475/500 | .950 (.00975) | .000630 (.000478) | 362 |
 | 9 | 50 categorical levels | supported | 474/500 | .948 (.0099) | .00405 (.00282) | 339 |
-Further cells underway.
+| 10 | rare large cost | supported | 320/500 | .640 (.0215) | −.0109 (.0445) | 310 |
 
 ## Areas that look sound
 
-The normal comparator and 50-level cell both passed their coverage and bias checks. Their halved intervals both triggered the alarm, as did the planted bias. The two pilot exclusions agreed with documented limits.
+The normal comparator, binary rare-event law and 50-level cell passed their coverage and bias checks. Their halved intervals triggered the alarm, as did the planted bias. The two pilot exclusions agreed with documented limits.
 
 ## Open questions
 
