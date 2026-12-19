@@ -120,15 +120,18 @@
   so `pB`), four continuous families refitted on 708 fitted + 8 checked cells (1.35 to 3.50),
   width cells 1.35 to 3.38 (were 0.70 to 3.06), width bounds 17 to 100; default-library and GLM
   allowances refitted. Fold scripts in `remaining/H/fold/` (plans #1724).
-- I-b: grid design `remaining/I/b/design.md` rev 3.1 (two Opus reviews NOT READY, all taken;
-  confirmation READY WITH MINORS, taken). 871 cells (`cells.py`, `run.sh`, `BRIEF.md`). Runner
-  thread started 2026-12-19 10:03Z on cleverly-tmle 872c295fa9, plans 1d5a6ab75d9; results to
-  plans branch `claude/x142-ib-grid`; it reports to the X142 thread.
-- Open PRs: this plans PR.
-- Running jobs: the I-b grid runner (about 10 hours).
-- Next step: when the runner reports, fold per design.md "Fit" (select by `origin`; relabel
-  `*_tablefree`; draw constants, then worker share via the `fitshare.py` adapter; extbox), then
-  the code PR per design.md "Code" on a branch from main.
+- I-b: grid design `remaining/I/b/design.md` rev 3.1 (three Opus reviews). Grid: 865 of 871
+  cells on plans branch `claude/x142-ib-grid` (`remaining/I/b/out/`); six `SDR` T8-F10-B320
+  cells at 20,000 units ran out of memory twice on a 15 GiB machine (the guard predicts 30.4 GiB
+  and refuses them). Folded in `remaining/I/b/fold/` (README lists the steps): new term `B_n`
+  (bins / n, about 0.6 MB per counted bin; without it the 3.5 ceiling was infeasible, cells read
+  up to 10.4); fitted 1.35 to 3.50, checked 1.35 to 2.89, resident 1.33 to 2.39, parallel 1.29 to
+  2.72, sealed finals 1.76 and 1.95; bounds stop at 100,000 with one box above (LTMLE to 1M, SDR
+  to 500k). Implementation review READY WITH MINORS, all eight taken. PR cleverly-tmle #1230
+  (branch `claude/x142-ib`), CI running.
+- Open PRs: cleverly-tmle #1230; this plans PR.
+- Running jobs: none.
+- Next step: merge #1230 on green; then X142 is complete: close the row (plans close-row).
 
 ## Log
 
@@ -173,3 +176,4 @@ One dated entry per step, newest last.
   862534e1b1); 1M x 100 diagnostic in `remaining/I/scale-1m.json`.
 - 2026-12-19: H folded and refitted; implementation review taken; PR cleverly-tmle #1228.
 - 2026-12-19: #1228 merged (H). I-b grid designed (three Opus reviews); runner started.
+- 2026-12-19: I-b grid done (865/871), folded, code and review; PR cleverly-tmle #1230.
