@@ -253,3 +253,4 @@ r-n5000-279-sdr_mtp ok 6 s
 r-n2000-073-sdr_mtp ok 10 s
 r-n2000-252-sdr_mtp ok 6 s
 a-lib-mtp-w60-B40-n500-traced ok 905 s
+a-lib-mtp-w60-B40-n500-rss ok 449 s
