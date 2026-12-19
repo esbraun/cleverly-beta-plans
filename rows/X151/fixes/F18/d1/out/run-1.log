@@ -1,0 +1,17 @@
+dev shard 1/2: 222 units
+dev scale_noise30 [50,100) 120s
+dev scale_noise30 [150,200) 122s
+dev scale_noise30 [250,300) 121s
+dev scale_noise30 [350,400) 121s
+dev scale_noise30 [450,500) 125s
+dev scale_noise30 [550,600) 125s
+dev scale_L0.0065_noid [50,100) 116s
+dev scale_L0.0065_noid [150,200) 114s
+dev scale_L0.0065_noid [250,300) 116s
+dev scale_L0.0065_noid [350,400) 115s
+dev scale_L0.0065_noid [450,500) 115s
+dev scale_L0.0065_noid [550,600) 112s
+dev scale_rigidQ [50,100) 107s
+dev scale_rigidQ [150,200) 108s
+dev scale_rigidQ [250,300) 109s
+dev scale_rigidQ [350,400) 110s
