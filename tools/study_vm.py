@@ -10,7 +10,7 @@ import subprocess
 import tempfile
 from zoneinfo import ZoneInfo
 
-LIMIT = 100  # VM-hours, including setup. Reserve $0.40/hour against $40 of $50.
+LIMIT = 300  # VM-hours, including setup. Reserve $0.13/hour (Spot c3d-standard-8) against $40 of $50.
 SETTINGS = Path.home() / ".config" / "tmle-studies" / "settings.json"
 
 
@@ -55,6 +55,7 @@ def main():
     parser.add_argument("--hours", required=True, type=int, choices=range(1, 13))
     parser.add_argument("--shards", type=int, default=1)
     parser.add_argument("--indices", nargs="+", type=int)
+    parser.add_argument("--zone", help="another zone of the configured region, when Spot capacity is out")
     parser.add_argument("--launch", action="store_true", help="reserve hours and create VMs")
     args = parser.parse_args()
     names = wave(args.run, args.shards, args.indices)
@@ -66,6 +67,9 @@ def main():
     cli = shutil.which("gcloud.cmd" if os.name == "nt" else "gcloud")
     if not cli:
         raise SystemExit("Google Cloud CLI unavailable")
+    zone = args.zone or cfg["zone"]
+    if zone.rsplit("-", 1)[0] != cfg["zone"].rsplit("-", 1)[0]:
+        raise SystemExit("Use a zone in the configured region, next to the buckets")
 
     def cloud(*args):
         cmd = [cli, "--quiet", "--configuration=" + cfg["configuration"],
@@ -106,7 +110,7 @@ def main():
         cloud("storage", "cp", str(local), ledger, "--if-generation-match=" + generation)
         print("Hours reserved. Inspect the fleet before retrying any failed launch.", flush=True)
         check()
-        cloud("compute", "instances", "create", *names, "--zone=" + cfg["zone"],
+        cloud("compute", "instances", "create", *names, "--zone=" + zone,
               "--source-instance-template=" + cfg["template"],
               f"--max-run-duration={args.hours}h", "--instance-termination-action=DELETE",
               "--metadata=enable-oslogin=TRUE,block-project-ssh-keys=TRUE,study-artifacts=" + cfg["artifacts"],
