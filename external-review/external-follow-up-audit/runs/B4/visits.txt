@@ -1,0 +1,93 @@
+tiny budget should refuse LongitudinalMemoryError LTMLE's fit (2,500 units, 6 nodes, 3 regimens, 1 horizon, 2 folds) is predicted to need about 20.3 MiB (21,335,021 bytes) at its peak, counting the whole call including the prepared panel and the simultaneous band; the budget is 1.0 KiB (1,024 bytes), which max_memory_bytes sets. The prediction counts the arrays the estimator holds, calibrated with logistic and linear learners and a GLM outcome, plus an allowance for the default learner library o
+tmle expect .1656 and .0828 LongitudinalResult LongitudinalResult(ate_regimen[always vs never]=0.00 (no interval), +1 more, n=2500, method=LTML...)
+warnings 3 ["1 estimate(s) read their influence curve from few rows, so the variance estimate's relative SD is above 0.125: ey_regimen[dynamic], which the fit does not report and whose interval ate_regimen[dynamic vs never] reads (Kish 42, relative SD 0.153, Edge", "4 reported parameter(s) take the 'truncated_cumulative_plugin' status: ey_regimen[never], ey_regimen[always], ate_regimen[always vs never], ate_regimen[dynamic vs never]. An LTMLE or SDR estimate reports no confidence interval, no p-value and no stan", 'Cumulative mechanism truncation exceeded 5% of scored rows: always at t=6: 23.3%; never at t=6: 15.4%. The fit divides by the truncated weights; material truncation can trade reduced weight extremes for truncation bias and can make plug-in influence-']
+summary Summary                         Longitudinal estimate (LTMLE)
+==============================================================================
+Question:      y under each plan; each  Rows:                            2,500
+               row is defined below     Time points:                         6
+Outcome:       y (binary), at the end   Out-of-fold predictions:       2 folds
+Treatment:     a0, a1, a2, a3, a4, a5   Outcome model:    logistic regression;
+Adjusted for:  x; later: l0, l1, l2,                     linear regression for
+               l3, l4, l5                                  earlier time points
+Censoring:     c0, c1, c2, c3, c4, c5;  Treatment model:   logistic regression
+               each plan keeps every    Censoring model:   logistic regression
+               unit observed            Probability limits:          [0.01, 1]
+Method:        longitudinal targeted
+               maximum likelihood
+               (LTMLE)
+============
+table DataFrame                         estimand       psi  ...       scale interval_scale
+0   ate_regimen[always vs never]  0.002808  ...  difference          mover
+1  ate_regimen[dynamic vs never] -0.168844  ...  difference          mover
+
+[2 rows x 11 columns]
+support LongitudinalDiagnostics LongitudinalDiagnostics(18 rows, no pass or fail)
+assess Summary                             Assessment of the fit
+==============================================================================
+Result:      needs attention            Need attention:                      1
+Checks run:  3                          Not run:                            14
+==============================================================================
+Results
+analysis                       finding
+------------------------------------------------------------------------------
+outcome and treatment models   Each row describes how well one model fits; no
+                               pass or fail applies.
+==============================================================================
+Checks
+check              result            finding
+------------------------------------------------------------------------------
+overlap            needs attention   Overlap is thinnest for never at time 6:
+                                     29
+sensitivity CapabilityError sensitivity 'evalue' is unavailable: no longitudinal sensitivity derivation is registered for an E-value: the bounding factor needs a per-period latent law for a sequential g-formula target (docs/roadmap.md F16 tracks this stop). No call in this package answers this request.
+refute CapabilityError diagnostic 'refute' is deferred: refute answers for one estimand; choose an explicit estimand from ['ate_regimen[always vs never]', 'ate_regimen[dynamic vs never]']
+plot tuple ('ate_regimen[always vs never], ate_regimen[dynamic vs never]: experimental. No validation study covers this kind of fit. The nearest validated kind of fit differs in the treatment type.', "ate_regimen[always vs never], ate_regimen[dynamic vs never]: no interval is drawn. The cumulative bound (g_bounds=) clipped more than 5% of a regimen's scored rows, or admitted weights so large that a few rows carry the influence curve, and no result gives an interval for that fit. Lower a bound that clips, or add data.")
+restored type LongitudinalResult
+save/load expected (True,True) tuple (True, True)
+sdr expect .1656 and .0828 LongitudinalResult LongitudinalResult(ate_regimen[always vs never]=-0.04 (no interval), +1 more, n=2500, method=SDR...)
+warnings 3 ["1 estimate(s) read their influence curve from few rows, so the variance estimate's relative SD is above 0.125: ey_regimen[dynamic], which the fit does not report and whose interval ate_regimen[dynamic vs never] reads (Kish 40, relative SD 0.156, Edge", "4 reported parameter(s) take the 'truncated_cumulative_plugin' status: ey_regimen[never], ey_regimen[always], ate_regimen[always vs never], ate_regimen[dynamic vs never]. An LTMLE or SDR estimate reports no confidence interval, no p-value and no stan", 'Cumulative mechanism truncation exceeded 5% of scored rows: always at t=6: 23.3%; never at t=6: 15.4%. The fit divides by the truncated weights; material truncation can trade reduced weight extremes for truncation bias and can make plug-in influence-']
+summary Summary                          Longitudinal estimate (SDR)
+==============================================================================
+Question:      y under each plan; each  Rows:                            2,500
+               row is defined below     Time points:                         6
+Outcome:       y (binary), at the end   Out-of-fold predictions:       2 folds
+Treatment:     a0, a1, a2, a3, a4, a5   Outcome model:    logistic regression;
+Adjusted for:  x; later: l0, l1, l2,                     linear regression for
+               l3, l4, l5                                  earlier time points
+Censoring:     c0, c1, c2, c3, c4, c5;  Treatment model:   logistic regression
+               each plan keeps every    Censoring model:   logistic regression
+               unit observed            Probability limits:          [0.01, 1]
+Method:        sequentially doubly
+               robust estimator (SDR)
+==================================
+table DataFrame                         estimand       psi  ...       scale interval_scale
+0   ate_regimen[always vs never] -0.044199  ...  difference          mover
+1  ate_regimen[dynamic vs never] -0.234943  ...  difference          mover
+
+[2 rows x 11 columns]
+support LongitudinalDiagnostics LongitudinalDiagnostics(18 rows, no pass or fail)
+assess Summary                             Assessment of the fit
+==============================================================================
+Result:      needs attention            Need attention:                      1
+Checks run:  2                          Not run:                            15
+==============================================================================
+Results
+analysis                       finding
+------------------------------------------------------------------------------
+outcome and treatment models   Each row describes how well one model fits; no
+                               pass or fail applies.
+==============================================================================
+Checks
+check     result            finding
+------------------------------------------------------------------------------
+overlap   needs attention   Overlap is thinnest for never at time 6: 29.5
+                            effective rows of 39 fol
+sensitivity CapabilityError sensitivity 'evalue' is unavailable: no longitudinal sensitivity derivation is registered for an E-value: the bounding factor needs a per-period latent law for a sequential g-formula target (docs/roadmap.md F16 tracks this stop). No call in this package answers this request.
+plot tuple ('ate_regimen[always vs never], ate_regimen[dynamic vs never]: experimental. No validation study covers this kind of fit. The nearest validated kind of fit differs in the treatment type.', "ate_regimen[always vs never], ate_regimen[dynamic vs never]: no interval is drawn. The cumulative bound (g_bounds=) clipped more than 5% of a regimen's scored rows, or admitted weights so large that a few rows carry the influence curve, and no result gives an interval for that fit. Lower a bound that clips, or add data.")
+restored type LongitudinalResult
+save/load expected (True,True) tuple (True, True)
+MSM .0276 per node DataFrame                  estimand       psi  ...  scale interval_scale
+0  msm_regimen[intercept]  0.518815  ...  level       identity
+1    msm_regimen[treated]  0.000979  ...  level       identity
+
+[2 rows x 11 columns]
+warnings 1 ['Cumulative mechanism truncation exceeded 5% of scored rows: always at t=6: 23.3%; early at t=6: 19.4%; never at t=6: 15.4%. The fit divides by the truncated weights; material truncation can trade reduced weight extremes for truncation bias and can ma']

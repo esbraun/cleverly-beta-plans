@@ -1,0 +1,42 @@
+Trial only, target 0.75 ParameterEstimate(ate=0.69, 95% CI [0.40, 0.98], experimental, n=200)
+adaptive, target 0.75 experimental AdaptiveTMLEResult AdaptiveTMLEResult(ate=0.65, 95% CI [0.36, 0.94], n=2200, method=adaptive TMLE, experimental)
+summary Summary                Trial effect with external data (adaptive TMLE)
+==============================================================================
+Question:       Effect of program on    Rows:                            2,200
+                score in the trial,     Trial rows:                        200
+                borrowing external      External rows:                   2,000
+                rows                    External arms:           controls only
+Averaged over:  the trial rows'         Out-of-fold predictions:       5 folds
+                covariates              Outcome model:       linear regression
+Adjusted for:   risk, age, visits       Treatment model:   logistic regression
+Method:         adaptive TMLE, models   Trial-membership model:       logistic
+                selected out of fold                                regression
+==============================================================================
+      estimate   s
+table DataFrame   estimand       psi       support  ... interval_scale population form
+0      ate  0.648495  experimental  ...         skew_t      trial   cv
+
+[1 rows x 15 columns]
+support AdaptiveTMLESupport AdaptiveTMLESupport(n=2200, n_trial=200, n_external=2000, n_external_treated=0, controls_only=True, external_source_min=0.050999134557386236, external_source_quantiles=(0.07361840178561893, 0.08386095707657625, 0.09041422073739863), external_source_below_floor=0.0, trial_row_treatment_range=(0.024777916574870447, 0.08290539787084225), floor=0.01, population='trial')
+assess Summary                             Assessment of the fit
+==============================================================================
+Result:      nothing needs attention    Need attention:                      0
+Checks run:  4                          Not run:                            13
+==============================================================================
+Checks
+check                         result   finding
+------------------------------------------------------------------------------
+equations solved              passed   see report.report('score_equations')
+overlap                       passed   see report.report('support')
+the three prediction models   passed   see report.report('nuisance_models')
+targeting updates             passed   see report.report('corrections')
+==============================================================================
+Not run
+check                        why
+---------------------------------------
+sensitivity CapabilityError sensitivity 'evalue' is unavailable: evalue: no bound is derived for an adaptive working-model fit, whose estimand is the projection of the trial effect onto a working model the data selected. No call in this package answers this request.
+refute CapabilityError diagnostic 'refute' is unavailable: refute: no refutation is derived for an adaptive working-model fit: each perturbed refit selects its own working model, so the refits do not estimate the same projection. No call in this package answers this request.
+plot tuple ('The upper panel draws the treatment probability the fit estimated on the combined data, read on the trial rows.', "The share of external units below the floor (0.01) is printed at its foot. It is the share the fit's summary reports and its positivity warning reads.", 'These are the initial trial-membership probabilities; targeting then moves them, so the values the estimate used differ.')
+restored type AdaptiveTMLEResult
+save/load expected (True,True) tuple (True, True)
+unchanged expected True True

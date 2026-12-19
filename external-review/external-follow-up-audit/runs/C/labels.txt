@@ -1,0 +1,20 @@
+{} False expect same within pair 0.08119639089351882 supported
+{} True expect same within pair 0.08119639089351882 supported
+{'weights': 'w'} False expect same within pair 0.071925652831409 supported
+{'weights': 'w'} True expect same within pair 0.071925652831409 supported
+{'cluster': 'h'} False expect same within pair 0.08119639089351882 supported
+{'cluster': 'h'} True ValueError could not convert string to float: 'no'
+\estimators\tmle.py 2648 return self._fit_prepared_levels(prepared, levels)
+\estimators\tmle.py 2653 return TMLEResultSet({None: self._fit_single(prepared, intermediate_value=None)})
+\estimators\tmle.py 4687 estimates, fluctuations, detail, draw_record = self._targeted_draw(data, retarget)
+\estimators\tmle.py 5730 estimates, fluctuations, detail = retarget()
+\estimators\tmle.py 8965 centring_of=_conditional_centring(self, prepared, estimates),
+\estimators\tmle.py 10707 code = 0.0 if reference is None else float(reference)
+{'weights': 'w', 'cluster': 'h'} False expect same within pair 0.071925652831409 experimental
+{'weights': 'w', 'cluster': 'h'} True ValueError could not convert string to float: 'no'
+\estimators\tmle.py 2648 return self._fit_prepared_levels(prepared, levels)
+\estimators\tmle.py 2653 return TMLEResultSet({None: self._fit_single(prepared, intermediate_value=None)})
+\estimators\tmle.py 4687 estimates, fluctuations, detail, draw_record = self._targeted_draw(data, retarget)
+\estimators\tmle.py 5730 estimates, fluctuations, detail = retarget()
+\estimators\tmle.py 8965 centring_of=_conditional_centring(self, prepared, estimates),
+\estimators\tmle.py 10707 code = 0.0 if reference is None else float(reference)

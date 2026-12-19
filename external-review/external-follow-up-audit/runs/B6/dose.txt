@@ -1,0 +1,95 @@
+shift, slope .6 TMLEResult TMLEResult(ate_policy[+0.25 vs natural course]=0.1107, 95% CI [0.0953, 0.1257], n=1250, method=T...)
+summary Summary                              Effect estimate (TMLE)
+================================================================================
+Question:      contrast of each policy   Rows:                             1,250
+               against the reference     Dose:    mean 2.514, range [0.00513, 5]
+               policy                    Out-of-fold predictions:        3 folds
+Outcome:       y (continuous)            Outcome model:        linear regression
+Adjusted for:  x                         Treatment model:    logistic regression
+Method:        targeted maximum          Policy ratio:    classifier (default: a
+               likelihood (TMLE)                          policy on a continuous
+                                                                 or vector dose)
+================================================================================
+             estimate  std. error            95% CI  p-value    df  support
+------------
+table DataFrame                               estimand  ... interval_scale
+0  ate_policy[+0.25 vs natural course]  ...         skew_t
+
+[1 rows x 12 columns]
+support dict {'natural course': PolicySupport(natural course, max ratio=1, ESS=1,250), '+0.25': PolicySupport(+0.25, max ratio=3.03, ESS=1,060)}
+assess Summary                             Assessment of the fit
+==============================================================================
+Result:      needs attention            Need attention:                      1
+Checks run:  3                          Not run:                            14
+==============================================================================
+Results
+analysis                       finding
+------------------------------------------------------------------------------
+outcome and treatment models   The models show no problem these metrics can
+                               detect.
+==============================================================================
+Checks
+check              result            finding
+------------------------------------------------------------------------------
+overlap            needs attention   see report.report('support')
+equations solved   passed            The correction step solved eve
+sensitivity CapabilityError sensitivity 'evalue' is not_applicable: an E-value requires a discrete arm contrast
+plot tuple ("ate_policy[+0.25 vs natural course]: experimental. No validation study covers this kind of fit. The nearest validated kind of fit differs in estimator options (density_bins and density_learner and ratio='classifier').", 'No effect (0) lies off the axis to the left, so its line is not drawn and no interval here reaches it.')
+restored type TMLEResult
+save/load expected (True,True) tuple (True, True)
+dose response E[Y(a)]=.6a DoseResponseResult DoseResponseResult(pairs=6, bandwidths=2, doses=3)
+band DataFrame         psi  ci_lower  ci_upper  band_lower  band_upper
+0  0.643875  0.557161  0.730589    0.535126    0.752625
+1  1.445731  1.362169  1.529292    1.340935    1.550526
+2  2.386647  2.299882  2.473413    2.277833    2.495462
+3  0.646591  0.561045  0.732138    0.539306    0.753877
+4  1.459072  1.386400  1.531744    1.367933    1.550212
+5  2.383679  2.298630  2.468727    2.277018    2.490340
+summary Summary                          Smoothed dose-response curve
+==============================================================================
+Question:    mean outcome averaged      Rows:                            1,250
+             over doses near each       Doses:                               3
+             declared dose              Bandwidths:                          2
+Dose range:  [0.5, 4.5]                 Out-of-fold predictions:       3 folds
+Kernel:      epanechnikov
+==============================================================================
+                   estimate  std. error          95% CI  p-value  support
+------------------------------------------------------------------------------
+dose_response[        0.644       0.044  [0.557, 0.731]  <0.0001  experimental
+h=0.8,a=1]
+dose_response[        1.446       0.043  [1.362, 1.529]  <0.0001  experimental
+h=0.8,a=2.5]
+dose_response[        2.387       0.044  [2.300, 2.473]  <0.0
+table DataFrame    bandwidth  dose  ...        kish  low_support
+0        0.8   1.0  ...  272.941774        False
+1        0.8   2.5  ...  335.779616        False
+2        0.8   4.0  ...  272.906859        False
+3        1.2   1.0  ...  282.225566        False
+4        1.2   2.5  ...  490.119845        False
+5        1.2   4.0  ...  286.191096        False
+
+[6 rows x 19 columns]
+support DoseResponseSupportReport DoseResponseSupportReport(pairs=6, min_kish=273, below_floor=0, capped_pairs=0)
+assess Summary                             Assessment of the fit
+==============================================================================
+Result:      nothing needs attention    Need attention:                      0
+Checks run:  3                          Not run:                            14
+==============================================================================
+Results
+analysis                       finding
+------------------------------------------------------------------------------
+overlap                        see report.report('support')
+outcome and treatment models   The models show no problem these metrics can
+                               detect.
+==============================================================================
+Checks
+check              result   finding
+------------------------------------------------------------------------------
+equations solved   passed   see report.report('score_equations')
+=================
+sensitivity CapabilityError sensitivity 'evalue' is not_applicable: each pair is a smoothed mean outcome at one dose, not a contrast, so there is no ratio to convert.
+plot tuple ('The estimate is experimental. No validation study measures a continuous outcome with the logistic fluctuation: the dose-response study measures a binary outcome with the logistic fluctuation, with and without strata, and a continuous outcome with the linear fluctuation.', 'Each point is the curve averaged over a window of doses around it (a kernel of the named bandwidth), not the mean at that exact dose. The band holds for every drawn point at once, so it also holds at a bandwidth chosen after looking at this figure; a pointwise interval does not.')
+restored type DoseResponseResult
+save/load expected (True,True) tuple (True, True)
+continuous mediation expect explicit refusal DataError a has 1250 distinct levels, above the limit of 20. Collapse the levels into the contrast you actually want to report, or, if the treatment is really continuous, pass treatment_kind='continuous', which models it with a conditional density and reports shift interventions rather than a mean per arm.
+follow advice TypeError MediatedTreatment.__init__() got an unexpected keyword argument 'treatment_kind'

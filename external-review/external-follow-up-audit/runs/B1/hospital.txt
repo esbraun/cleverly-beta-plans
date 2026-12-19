@@ -1,0 +1,176 @@
+identify IdentifiedEffect IdentifiedEffect(ate of a on y, methods=5 fit)
+population target 0.012 TMLEResult TMLEResult(ate=0.0123, 95% CI [-0.0008, 0.0255], n=5000, method=TMLE, experimental)
+positivity PositivityReport PositivityReport(5,000 rows, 0 capped (0.0%), at most 1% of units capped)
+balance Summary                  Covariate balance before and after weighting
+==============================================================================
+Treatment:    a                         Held against:                      0.1
+Weights for:  the average effect (ate)  Rows:                            5,000
+Covariates:   51                        Largest after weighting:      code = 0
+                                                                       (0.008)
+==============================================================================
+covariate   before weighting   after weighting
+------------------------------------------------------------------------------
+x.1                    0.088             0.000
+code = 27              0.070             0.002
+x.4                    0.064             0.000
+x.6                    0.062            -0.001
+x.5                    0.061             0.000
+x.2                    0.060            -0.001
+code =
+omitted SensitivityBounds SensitivityBounds(ate=0.01234, range [0.01163, 0.01305], cf_y=0.000975788, cf_d=0.0052955)
+refit budget PlannedRefits PlannedRefits(refits=60, learner fits=at most 180, upper bound)
+summary Summary                             Effect estimate (TMLE)
+==============================================================================
+Question:      average effect of a on   Rows:                            5,000
+               y (1 compared with 0)    Treated share (weighted):        0.431
+Outcome:       y (binary); 4,249 of     Out-of-fold predictions:            no
+               5,000 observed           Outcome model:     logistic regression
+Adjusted for:  z, x.0, x.1, x.2, x.3,   Treatment model:   logistic regression
+               x.4 and 6 more           Probability limits:         [0.008528,
+Method:        targeted maximum                                        0.9915]
+               likelihood (TMLE)        Missingness model:            logistic
+Clusters:      120, effective 22.0                                  regression
+Weights:       w; effective sample
+               size 4,787
+================================================
+table DataFrame   estimand       psi       support  ...   arm_count       scale interval_scale
+0      ate  0.012344  experimental  ...  1412.70542  difference       identity
+
+[1 rows x 15 columns]
+support PositivityReport PositivityReport(5,000 rows, 0 capped (0.0%), at most 1% of units capped)
+assess Summary                             Assessment of the fit
+==============================================================================
+Result:      nothing needs attention    Need attention:                      0
+Checks run:  8                          Not run:                             9
+==============================================================================
+Results
+analysis                       finding
+------------------------------------------------------------------------------
+overlap                        0.0% of units were capped at [0.009, 0.991], so
+                               the estimate does not lean on the cap.
+outcome and treatment models   The models show no problem these metrics can
+                               detect.
+unmeasured confounding         Left-out variables with both strengths at 0.039
+                               could, at worst, move the estimate to 0; weaker
+                               ones,
+sensitivity Summary                                    E-value
+==============================================================================
+Question:  how strong a confounder      Estimate:                           rr
+           would explain away rr        Scale:                      risk ratio
+==============================================================================
+                             risk ratio    E-value
+------------------------------------------------------------------------------
+estimate                          1.636       2.66
+95% limit nearest the null        0.997       1.00
+==============================================================================
+An unmeasured confounder would need a risk ratio of 2.66 with both the
+treatment and the outcome, beyond the measured covariates, to explain away the
+estimate; the interval already includes the null.
+Notes:
+[1] The E-value is the strength at which the confounder's associations wi
+refute Summary                                Refutation tests
+==============================================================================
+Estimate tested:  ate = 0.01234         Repeats per test:                    3
+Tests run:        3                     Result:                no pass or fail
+==============================================================================
+test                     mean         SD   expected            result
+------------------------------------------------------------------------------
+shuffled treatment   -0.00403    0.00299   about 0             no pass or fail
+added noise column    0.01246    0.00018   about 0.01234       no pass or fail
+random subsamples     0.01079    0.00373   SD about 0.004139   no pass or fail
+==============================================================================
+Test statistics
+test                 statistic                                value   p-value
+---------------------------
+plot tuple ('ate: experimental. No validation study covers this kind of fit. The nearest validated kind of fit differs in clustering or the number of clusters, cluster count and cluster sizes.',)
+restored type TMLEResult
+save/load expected (True,True) tuple (True, True)
+identify IdentifiedEffect IdentifiedEffect(rr of a on y, methods=5 fit)
+population target 1.5454545454545456 TMLEResult TMLEResult(rr=1.64, 95% CI [1.00, 2.68], n=5000, method=TMLE, experimental)
+positivity PositivityReport PositivityReport(5,000 rows, 0 capped (0.0%), at most 1% of units capped)
+balance Summary                  Covariate balance before and after weighting
+==============================================================================
+Treatment:    a                         Held against:                      0.1
+Weights for:  the average effect (ate)  Rows:                            5,000
+Covariates:   51                        Largest after weighting:      code = 0
+                                                                       (0.008)
+==============================================================================
+covariate   before weighting   after weighting
+------------------------------------------------------------------------------
+x.1                    0.088             0.000
+code = 27              0.070             0.002
+x.4                    0.064             0.000
+x.6                    0.062            -0.001
+x.5                    0.061             0.000
+x.2                    0.060            -0.001
+code =
+omitted CapabilityError sensitivity 'benchmark' is unavailable: the omitted-variable bound applies to the arm-indexed linear estimands ['atc', 'ate', 'att', 'ey', 'ey0', 'ey1'], and this arm-indexed fit reported none of them: it reported ['rr']. One bound is the second moment of one contrast's own Riesz representer, so ask the fit for a counterfactual mean or a contrast of arms. For a risk ratio or odds ratio use sensitivity.evalue().
+refit budget CapabilityError diagnostic 'planned_refits' previews 'refute', which is deferred: refute answers for one estimand; choose an explicit estimand from ['rr']
+summary Summary                             Effect estimate (TMLE)
+==============================================================================
+Question:      risk ratio of y for a    Rows:                            5,000
+               (1 compared with 0)      Treated share (weighted):        0.431
+Outcome:       y (binary); 4,249 of     Out-of-fold predictions:            no
+               5,000 observed           Outcome model:     logistic regression
+Adjusted for:  z, x.0, x.1, x.2, x.3,   Treatment model:   logistic regression
+               x.4 and 6 more           Probability limits:         [0.008528,
+Method:        targeted maximum                                        0.9915]
+               likelihood (TMLE)        Missingness model:            logistic
+Clusters:      120, effective 22.0                                  regression
+Weights:       w; effective sample
+               size 4,787
+================================================
+table DataFrame   estimand       psi       support  ...  scale interval_scale   log_psi
+0       rr  1.636217  experimental  ...  ratio            log  0.492387
+
+[1 rows x 16 columns]
+support PositivityReport PositivityReport(5,000 rows, 0 capped (0.0%), at most 1% of units capped)
+assess Summary                             Assessment of the fit
+==============================================================================
+Result:      nothing needs attention    Need attention:                      0
+Checks run:  4                          Not run:                            13
+==============================================================================
+Results
+analysis                       finding
+------------------------------------------------------------------------------
+overlap                        0.0% of units were capped at [0.009, 0.991], so
+                               the estimate does not lean on the cap.
+outcome and treatment models   The models show no problem these metrics can
+                               detect.
+E-value                        An unmeasured confounder would need a risk
+                               ratio of 2.66 with both the treatment and the
+                               outcome, bey
+sensitivity Summary                                    E-value
+==============================================================================
+Question:  how strong a confounder      Estimate:                           rr
+           would explain away rr        Scale:                      risk ratio
+==============================================================================
+                             risk ratio    E-value
+------------------------------------------------------------------------------
+estimate                          1.636       2.66
+95% limit nearest the null        0.997       1.00
+==============================================================================
+An unmeasured confounder would need a risk ratio of 2.66 with both the
+treatment and the outcome, beyond the measured covariates, to explain away the
+estimate; the interval already includes the null.
+Notes:
+[1] The E-value is the strength at which the confounder's associations wi
+refute CapabilityError diagnostic 'refute' is deferred: refute answers for one estimand; choose an explicit estimand from ['rr']
+plot tuple ('rr: experimental. No validation study covers this kind of fit. The nearest validated kind of fit differs in missing outcomes, clustering or the number of clusters, cluster count and cluster sizes.',)
+restored type TMLEResult
+save/load expected (True,True) tuple (True, True)
+RR explicit Summary                                Refutation tests
+==============================================================================
+Estimate tested:  rr = 1.636            Repeats per test:                    3
+Tests run:        3                     Result:                no pass or fail
+==============================================================================
+test                  mean      SD   expected             result
+------------------------------------------------------------------------------
+shuffled treatment   0.930   0.073   about 1              no pass or fail
+added noise column   1.638   0.012   about 1.636          no pass or fail
+random subsamples    1.580   0.102   log SD about 0.156   no pass or fail
+==============================================================================
+Test statistics
+test                 statistic                                value   p-value
+-----------------------------------------------
+unchanged expected True True

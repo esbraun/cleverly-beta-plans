@@ -1,0 +1,38 @@
+weighted True expected [0.07173601 0.02513369 0.11833832] experimental
+keep experimental [0.07173601 0.02513369 0.11833832] max delta 0.0 match expected sign True
+index experimental [0.07173601 0.02513369 0.11833832] max delta 0.0 match expected sign True
+reverse experimental [0.07173601 0.02513369 0.11833832] max delta 1.1102230246251565e-16 match expected sign True
+nullables experimental [0.07173601 0.02513369 0.11833832] max delta 0.0 match expected sign True
+boolean experimental [0.07173601 0.02513369 0.11833832] max delta 0.0 match expected sign True
+category experimental [0.07173601 0.02513369 0.11833832] max delta 0.0 match expected sign True
+strings ValueError could not convert string to float: 'no'
+arrow_pd experimental [0.07173601 0.02513369 0.11833832] max delta 0.0 match expected sign True
+polars experimental [0.07173601 0.02513369 0.11833832] max delta 0.0 match expected sign True
+arrow_table experimental [0.07173601 0.02513369 0.11833832] max delta 0.0 match expected sign True
+sign control experimental [-0.07173592 -0.11834006 -0.02513178] max delta 0.1434737568257381 match expected sign False
+missing role DataError cluster column 'h' has 1 missing or non-finite value(s). A row whose cluster is unknown cannot be assigned to an independent unit, so it is not read as a cluster of its own. Fill in the identifiers or drop those rows.
+duplicated name DataError the frame repeats a column label (Expected unique column names, got:
+- 'x.1' 2 times). Each role names one column, so rename or drop the repeated columns first.
+non-string DataError columns not found in the frame: {'id': 'h'}; available: ['A', 'Y', 'x.1', 'c', 'w', 1]
+weighted False expected [0.08120712 0.03982293 0.12216548] supported
+keep supported [0.08120712 0.03982293 0.12216548] max delta 0.0 match expected sign True
+index supported [0.08120712 0.03982293 0.12216548] max delta 0.0 match expected sign True
+reverse supported [0.08120712 0.03982293 0.12216548] max delta 1.6653345369377348e-16 match expected sign True
+nullables supported [0.08120712 0.03982293 0.12216548] max delta 0.0 match expected sign True
+boolean supported [0.08120712 0.03982293 0.12216548] max delta 0.0 match expected sign True
+category supported [0.08120712 0.03982293 0.12216548] max delta 0.0 match expected sign True
+strings supported [0.08120712 0.03982293 0.12216548] max delta 0.0 match expected sign True
+arrow_pd supported [0.08120712 0.03982293 0.12216548] max delta 0.0 match expected sign True
+polars supported [0.08120712 0.03982293 0.12216548] max delta 0.0 match expected sign True
+arrow_table supported [0.08120712 0.03982293 0.12216548] max delta 0.0 match expected sign True
+sign control supported [-0.08120711 -0.12216544 -0.03982295] max delta 0.16241422930554444 match expected sign True
+missing role supported [0.08120712 0.03982293 0.12216548] max delta 0.0 match expected sign True
+duplicated name DataError the frame repeats a column label (Expected unique column names, got:
+- 'x.1' 2 times). Each role names one column, so rename or drop the repeated columns first.
+non-string InvalidIntoExprError Expected an object which can be converted into an expression, got <class 'int'>
+
+Hint:
+- if you were trying to select a column which does not have a string
+  column name, then you should explicitly use `nw.col`.
+  For example, `df.select(nw
+warning classes ['FutureWarning']
