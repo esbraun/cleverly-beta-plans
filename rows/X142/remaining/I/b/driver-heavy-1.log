@@ -6,3 +6,5 @@ s-mtp-tablefree_index-T4-F3-w60-B40-n300000 ok 220 s
 s-mtp-tablefree-w17-B40-n1000000 ok 305 s
 m-mtp-tablefree-w17-B40-n1000000-rss ok 288 s
 j-sdr_mtp-tablefree-w17-n100000-F10-j2-rss ok 201 s
+s-sdr_mtp-tablefree-T4-F3-w17-B40-n200000 ok 489 s
+s-mtp-tablefree-T4-F3-w17-B160-n300000 ok 599 s
