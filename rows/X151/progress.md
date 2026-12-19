@@ -2,6 +2,61 @@
 
 ## Current state
 
+### 2026-12-19 08:35Z (handoff note)
+
+- **F18 cards all answered** (Eric 06:40Z, every recommended option; D2 re-asked after P04).
+- **D11 merged:** cleverly-tmle #1225 (main 14825619) states F18's measured limit and cause in
+  `docs/technical-reference/inference.md`.
+- **P04 running** in thread "Run X151 F18 P04 probe" on `fixes/F18/p04-runner-brief.md`
+  (RUN 5126151d, PROBES_REV 220ffca8 after plans #1722 switched `penalty=None` to `C=np.inf` for
+  sklearn 1.10). Arms a8 and a1 finished before the switch and are kept; output goes to plans
+  branch `claude/x151-f18-p04`. About 3 h left.
+- **Next:** read `p04_summary.py` output; send the step-2 card (D2 with P7, P8 and the
+  regeneration list), then D-F18-2 per plan rev 4. Q4/Q5 still need the laptop.
+
+### 2026-12-19 01:40Z (handoff note)
+
+- **LAP registered and merged:** cleverly-tmle #1224 (main 5126151d). One runner finished in about
+  6.5 h. Gated rules stay green; P-ok's sanity row on L1 reads over-wide (coverage 0.987, SE ratio
+  1.155, 99% interval to 1.231 above the 1.20 screen) and joins X151-F5's claims in `red_cells.py`.
+- **All post-release cloud reruns are registered** (Q1, Q2, Q3, IW, LAP). Q4/Q5 need the laptop.
+- **F18:** ten cards (D1, D3-D11) still with Eric; write the P04 runner brief once answered.
+
+### 2026-12-18 21:00Z (handoff note)
+
+- **Merged today:** cleverly-tmle #1208 (Q3), #1215 (clustered in-sample), #1217 (Q2 few-cluster
+  floors, shipped floors kept under X151-F5), #1221 (IW record fe589404, 19/19 gated pass; main
+  bb849fd1) and #1220 (three C-TMLE records; main b15c782d). #1220 admits the parametric
+  `kappa_cubic__ate__corrected` over-wide red as an `ACCEPTED_BY_EXCEPTION` entry owned by X151-F5
+  (Eric's card, 2026-12-18 15:04Z), with a C11.binary measured limit, and re-searched that
+  subject's clause witnesses (coverage now `shift/0.7`, in-band SE ratio `none`).
+- **IW** finished in minutes, not 15-17 h: its `L1_large` keys fit no model. Results checked as
+  genuine (sampled checkpoints recomputed locally, 0 failures).
+- **LAP** runner (LAP-1) is running from zero on `rows/X151/fixes/regen/post-lap-brief.md`
+  (about 52 h; earlier checkpoints never pushed). When it reports "LAP relay needed", the
+  coordinator starts LAP-2 on the same brief. Register its record when it reports.
+- **F18:** ten cards (D1, D3-D11) still with Eric; P04 runner brief once answered.
+- **Q4/Q5** need the laptop.
+
+### 2026-12-18 07:30Z (handoff note)
+
+- **Q3 merged:** cleverly-tmle #1208 (main 7080b8f6). Package floors kept as registered
+  (`point-floors-registered.csv`); the record's raised table is `point-floors.csv`, owned by X151-F5.
+- **Q1 clustered in-sample:** PR #1215 open (branch `claude/x151-post-clustered_in_sample_tmle`),
+  Opus implementation review done and fixed; merge on green.
+- **Q1 C-TMLE (three studies):** branch `claude/x151-post-ctmle_oat_per_arm_parametric_crossfit`
+  (cc438021, built on the #1215 branch), reviewed and fixed. The gated parametric study has one
+  over-wide red (`kappa_cubic__ate__corrected`, SE ratio 1.068, CI to 1.082). It needs an
+  `ACCEPTED_BY_EXCEPTION` entry (owner X151-F5) once Eric answers card
+  cmsg_013CscbJrJhves7imeu355zqEgDZxwne3v3kPnJ3J85pNf; then open its PR after #1215 merges.
+- **IW / LAP:** waiting on Eric's card cmsg_013CscbJrJhves7imeu355zqR2ntUJsJH88FWoXTJWRrkM
+  (run IW ~240 core-h in 4 shards, LAP ~200 core-h). Checkpoints on plans branches
+  `claude/x151-post-inverse_weight_calibration` and `claude/x151-post-learner_assessment_point`.
+- **F18:** plan rev 4 merged (plans #1694, `fixes/F18/plan.md`, three review rounds). Ten decision
+  cards (D1, D3-D11) are with Eric; D2 (default on) is re-asked after P04. Next: P04 runner brief
+  once the cards are answered.
+- **Q2** runner still running; Q4/Q5 need the laptop.
+
 ### 2026-12-18 03:30Z (handoff note)
 
 - **Q3 step 0 passed** (736 of 736 keys equal at 08a5e5ac; `fixes/regen/step0/result.md`).

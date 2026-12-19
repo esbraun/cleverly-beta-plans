@@ -20,7 +20,7 @@ import warnings
 
 PLANS = "/home/user/cleverly-beta-plans"
 sys.path.insert(0, f"{PLANS}/external-review/library-audit-2026-12-06")
-sys.path.insert(0, f"{PLANS}/rows/X165/probes")
+sys.path.insert(0, f"{PLANS}/external-review/library-audit-2026-12-06/evidence/X165/probes")
 
 import x165_routes  # noqa: E402
 from harness import data as hdata  # noqa: E402

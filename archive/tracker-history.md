@@ -460,6 +460,22 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### X141 (closed 2026-12-18)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 122 | X141 Wide dictionaries: adaptive TMLE, Riesz representer, blip projection (scaling review 2026-12-03) | claimed 2026-12-07 (thread "Cut adaptive TMLE memory (X141)"); part 1 = adaptive TMLE (X154-F1 blocker, X154-F2, X154-F3, byte guard included); part 1 merged 2026-12-16 (cleverly-tmle #1185; C1 passed, `rows/X141/c1/cloud/`; study moved: none), fixing X154-F1 and F3; F2 speed stage A (exact homotopy) and X141-F1 merged 2026-12-17 (cleverly-tmle #1196; C1 `rows/X141/f2/c1/`, study moved: none); stages B and C merged 2026-12-18 (#1206, #1207); part 4 (X159-F5) merged (#1209); part 2 (Riesz) plan merged (plans #1691), code on `claude/x141-p2` in review; part 3 (blip, SNMM) plan rev 3.1 merged, code on `claude/x141-p3` | none | part 2 guard and studies |
+
+| wave | rows |
+| ---: | --- |
+| S8 | X141 Wide dictionaries | adaptive TMLE p^2/2 dictionary, Riesz J^d dictionary, blip kron design | partly intrinsic; refuses or needs analysis choices |
+
+### X165 (closed 2026-12-18)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 146 | X165 Learned regimens, separable effects, blip projections and the SNMM (adversarial audit, wave 4) | release work done (thread "Deliver audit row X165"): findings F1-F10 fixed in cleverly-tmle #1090, #1096, #1138, #1142 (F6 with X182, F8 with X168-F2) | none | after 0.2.11: the few-fold study (`snmm_few_folds`, design review, runner, `G42.repeated` support row), then close; handoff `rows/X165/progress.md` |
+
 ### X169 (closed 2026-12-18)
 
 | order | row | status | owner | next step |

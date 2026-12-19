@@ -6,7 +6,7 @@ import unittest
 from unittest.mock import patch
 import json
 
-from study_vm import main, reserve, wave
+from study_vm import LIMIT, main, reserve, wave
 
 
 class StudyVMTest(unittest.TestCase):
@@ -25,13 +25,13 @@ class StudyVMTest(unittest.TestCase):
 
     def test_budget_is_for_whole_wave(self):
         names = wave("row", 4, None)
-        old = {"previous": {"p": 100}, "current": {"other": 52}}
+        old = {"previous": {"p": LIMIT}, "current": {"other": LIMIT - 48}}
         new, left = reserve(old, "current", names, 12)
         self.assertEqual(left, 0)
         self.assertEqual(new["previous"], old["previous"])
-        self.assertEqual(old["current"], {"other": 52})
+        self.assertEqual(old["current"], {"other": LIMIT - 48})
         with self.assertRaises(ValueError):
-            reserve({"current": {"other": 53}}, "current", names, 12)
+            reserve({"current": {"other": LIMIT - 47}}, "current", names, 12)
 
     def test_no_duplicate_or_unbounded_launch(self):
         for hours in (0, 13):
