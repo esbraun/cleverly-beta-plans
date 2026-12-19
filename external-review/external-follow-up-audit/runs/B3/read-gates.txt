@@ -1,0 +1,2 @@
+Study A prose 0.931 to 0.953 vs 16 gated rows 0.9325 0.955
+Study A limitations say no S6 result. S6 CV replicates, coverage, bias CI upper, margin, passed: 2400 0.94375 0.036572655429987944 0.035568228402205276 False
