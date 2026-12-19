@@ -1,0 +1,53 @@
+full and reduced residual variance 0.9868891846746981 1.9693233610124279
+benchmark cf_y 0.9954858069111006 guide claims share explained, expected 0.49886889872299134
+excess divided by full 0.9954858069111003 unclipped gain_y 0.9954858069111003
+                    Benchmark against observed covariates
+==============================================================================
+Question:  how strong confounders like  Benchmark covariates:               W1
+           W1 would be                  Outcome-side strength:    0.995 (cf_y)
+Estimate:  ate = 1.463                  Treatment-side strength:  0.016 (cf_d)
+                                        Implied alignment:         0.931 (rho)
+==============================================================================
+With and without the benchmark covariates
+                                             with    without
+------------------------------------------------------------------------------
+estimate                                    1.463      1.699
+outcome variance left after adjustment      0.987      1.969
+average squared weight                      4.114      4.048
+==============================================================================
+Notes:
+[1] A common calibration (Chernozhukov et al.) takes these as the strengths
+    that left-out variables would have if leaving them out hurt the fit as
+    much as leaving out W1 does. Leaving those out moved the estimate by
+    +0.236. Pass this record as benchmark= to
+    result.sensitivity.omitted_confounding() for the range at these strengths.
+                       Bounds under omitted confounding
+==============================================================================
+Question:   how far left-out            Outcome-side strength:    0.995 (cf_y)
+            confounders could move ate  Treatment-side strength:  0.016 (cf_d)
+Estimate:   ate = 1.463                 Largest shift:                   0.258
+Alignment:  1.000 (rho), worst case     Conclusion:           range excludes 0
+==============================================================================
+      estimate            range   95% one-sided limits
+------------------------------------------------------------------------------
+ate      1.463   [1.205, 1.721]         [1.098, 1.827]
+==============================================================================
+Robustness value
+            robustness value
+------------------------------------------------------------------------------
+estimate               0.509
+95% limit              0.480
+==============================================================================
+Left-out variables with both strengths at 0.509 could, at worst, move the
+estimate to 0; weaker ones, with both strengths below 0.509, could not.
+Notes:
+[1] The range is the estimate moved down and up by the largest bias that
+    variables the adjustment left out could, at worst, cause at the stated
+    strengths. cf_y is the share of the outcome variation left after
+    adjustment that they would explain, cf_d the share of the average squared
+    weight that only they would add, and rho how far their two effects line up
+    (one is the worst case). Each one-sided limit is a 95% confidence limit
+    for its own end of the range: the lower limit for the lower end, the upper
+    limit for the upper end.
+[2] The 95% limit robustness value (RVa) is the same strength for the 95%
+    one-sided limit nearest 0: below it, that limit stays on its side of 0.

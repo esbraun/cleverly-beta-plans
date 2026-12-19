@@ -13,7 +13,7 @@ for x, ref in [(1,1), (3.9,7.263034), (1.8,3), (.8,1.809017), (.91,1.428571), (1
 w,a,k,r=np.indices((2,2,10,100)).reshape(4,-1)
 frame=pd.DataFrame(dict(A=a,W=w,Y=(k < 2+4*a).astype(float)))
 def model():
-    return LogisticRegression(C=np.inf,tol=1e-11,max_iter=2000)
+    return LogisticRegression(alpha=0.,tol=1e-11,max_iter=2000)
 def fit(missing=False):
     df=frame.copy()
     kw={}
@@ -49,5 +49,8 @@ for g in (-2.,-1.,0.,1.,2.):
     expected=.1+.5*(3*np.exp(g)/(2+3*np.exp(g)))
     print('tilt',g,t['psi'].iloc[0],'expected',expected,'mutant no missingness',.4)
 print('expected origin .4, planted flip reduces ATE')
-print(f.sensitivity.simulated_confounding(grid=ConfounderStrengthGrid(
+from cleverly import CausalStudy, PointTreatment, ATE
+identified=CausalStudy(frame,design=PointTreatment(outcome='Y', treatment='A', adjustment=('W',))).estimate(
+    ATE(),outcome_learner=model(),treatment_learner=model(),cross_fit=False,random_state=seed)
+print(identified.sensitivity.simulated_confounding(grid=ConfounderStrengthGrid(
       treatment=(0.,.25),outcome=(0.,)),random_state=seed).to_frame().to_string())

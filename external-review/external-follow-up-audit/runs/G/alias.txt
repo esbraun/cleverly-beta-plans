@@ -1,0 +1,56 @@
+expected difference 0.0 variance given W 0.0
+CapabilityError diagnostic 'refute' is unavailable: the negative-control outcome is nearly a function of the adjustment set: its cross-fitted residual variance is 2.36e-30 of its variance, below the floor 1e-08. Its estimate would be 0 because that component vanishes, not because confounding is absent
+expected difference 3.0 variance given W 2.25
+                               Refutation tests
+==============================================================================
+Estimate tested:  ate = 1.0000          Repeats per test:                    1
+Tests run:        1                     Result:                no pass or fail
+==============================================================================
+test                           mean         SD   expected   result
+------------------------------------------------------------------------------
+negative-control outcome     3.0000          -   about 0    no pass or fail
+==============================================================================
+Test statistics
+test                       statistic                        value    p-value
+------------------------------------------------------------------------------
+negative-control outcome   z of the estimate against 0          -          -
+==============================================================================
+The test gives no pass or fail for this kind of fit, so compare its mean with
+the expected column.
+Notes:
+[1] Negative-control outcome: cleverly refits with the control outcome you
+    gave, which you assume the treatment cannot affect, so the estimate should
+    be about 0. Under negative-control assumptions that this report does not
+    check, a non-null estimate can reveal residual bias. It can also mean the
+    control is a bad one. A null estimate does not show that unmeasured
+    confounding is absent. For this kind of fit the test is studied, but gives
+    no pass or fail here because the control fit's standard error is at
+    rounding scale: the adjustment set determines the control, so its contrast
+    is 0 by construction and the test cannot detect bias.
+the negative-control outcome shows an estimate of +3 with a standard error at rounding scale (2.88e-16), so the adjustment set determines the control and the test reads nothing; the control fit models its gaussian outcome with linear regression
+expected difference 3.0000000000000004 variance given W 2.917984
+                               Refutation tests
+==============================================================================
+Estimate tested:  ate = 1.0000          Repeats per test:                    1
+Tests run:        1                     Result:                no pass or fail
+==============================================================================
+test                           mean         SD   expected   result
+------------------------------------------------------------------------------
+negative-control outcome     3.0000          -   about 0    no pass or fail
+==============================================================================
+Test statistics
+test                       statistic                        value    p-value
+------------------------------------------------------------------------------
+negative-control outcome   z of the estimate against 0      8.027    <0.0001
+==============================================================================
+The test gives no pass or fail for this kind of fit, so compare its mean with
+the expected column.
+Notes:
+[1] Negative-control outcome: cleverly refits with the control outcome you
+    gave, which you assume the treatment cannot affect, so the estimate should
+    be about 0. Under negative-control assumptions that this report does not
+    check, a non-null estimate can reveal residual bias. It can also mean the
+    control is a bad one. A null estimate does not show that unmeasured
+    confounding is absent. For this kind of fit the test gives a description
+    only, with no pass or fail.
+the negative-control outcome shows an estimate of +3 (z = +8.03, capped at the p-value floor of the test that inverts the asymmetric interval; the estimate is +57.9 standard errors from the no-effect value 0); the control fit models its gaussian outcome with linear regression

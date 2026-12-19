@@ -1,0 +1,78 @@
+RR 1 observed 1.0 reference 1 mutant RR alone 1
+RR 3.9 observed 7.263034344160047 reference 7.263034 mutant RR alone 3.9
+RR 1.8 observed 3.0 reference 3 mutant RR alone 1.8
+RR 0.8 observed 1.8090169943749475 reference 1.809017 mutant RR alone 0.8
+RR 0.91 observed 1.4285714285714282 reference 1.428571 mutant RR alone 0.91
+RR 10.73 observed 20.94777373012341 reference 20.9478 mutant RR alone 10.73
+RR 8.02 observed 15.523359247696995 reference 15.5234 mutant RR alone 8.02
+ATE 0.400000000000001 expected 0.4
+OVB 0 0.5 observed 0.0 expected 0.0 mutant missing denominator 0.0
+OVB 0.2 0 observed 0.0 expected 0.0 mutant missing denominator 0.0
+OVB 0.2 0.1 observed 0.13333333333333336 expected 0.13333333333333336 mutant missing denominator 0.1264911064067352
+OVB 0.2 0.4 observed 0.3265986323710905 expected 0.3265986323710905 mutant missing denominator 0.2529822128134704
+OVB 0.6 0.4 observed 0.5656854249492381 expected 0.565685424949238 mutant missing denominator 0.4381780460041329
+marginal 1.0 0.4 0.4 expected 0.4 0.39999999999999997 same-side mutant 0.39999999999999997
+marginal 1.25 0.32499999999999996 0.46 expected 0.32500000000000007 0.4599999999999999 same-side mutant 0.37000000000000005
+marginal 1.5 0.24999999999999997 0.5000000000000001 expected 0.25 0.5 same-side mutant 0.3333333333333333
+marginal 2.0 0.15000000000000005 0.55 expected 0.1499999999999999 0.5499999999999999 same-side mutant 0.29999999999999993
+marginal 3.0 0.0 0.6 expected -5.551115123125783e-17 0.6000000000000001 same-side mutant 0.2666666666666666
+marginal 5.0 -0.16000000000000006 0.64 expected -0.16000000000000003 0.64 same-side mutant 0.24
+negative control expected 0.0
+                               Refutation tests
+==============================================================================
+Estimate tested:  ate = 0.4000          Repeats per test:                    1
+Tests run:        1                     Result:                no pass or fail
+==============================================================================
+test                           mean         SD   expected   result
+------------------------------------------------------------------------------
+negative-control outcome     0.0000          -   about 0    no pass or fail
+==============================================================================
+Test statistics
+test                       statistic                        value    p-value
+------------------------------------------------------------------------------
+negative-control outcome   z of the estimate against 0      0.000     1.0000
+==============================================================================
+The test gives no pass or fail for this kind of fit, so compare its mean with
+the expected column.
+Notes:
+[1] Negative-control outcome: cleverly refits with the control outcome you
+    gave, which you assume the treatment cannot affect, so the estimate should
+    be about 0. Under negative-control assumptions that this report does not
+    check, a non-null estimate can reveal residual bias. It can also mean the
+    control is a bad one. A null estimate does not show that unmeasured
+    confounding is absent. For this kind of fit the test gives a description
+    only, with no pass or fail.
+negative control expected 0.3
+                               Refutation tests
+==============================================================================
+Estimate tested:  ate = 0.4000          Repeats per test:                    1
+Tests run:        1                     Result:                no pass or fail
+==============================================================================
+test                           mean         SD   expected   result
+------------------------------------------------------------------------------
+negative-control outcome     0.3000          -   about 0    no pass or fail
+==============================================================================
+Test statistics
+test                       statistic                        value    p-value
+------------------------------------------------------------------------------
+negative-control outcome   z of the estimate against 0      8.027    <0.0001
+==============================================================================
+The test gives no pass or fail for this kind of fit, so compare its mean with
+the expected column.
+Notes:
+[1] Negative-control outcome: cleverly refits with the control outcome you
+    gave, which you assume the treatment cannot affect, so the estimate should
+    be about 0. Under negative-control assumptions that this report does not
+    check, a non-null estimate can reveal residual bias. It can also mean the
+    control is a bad one. A null estimate does not show that unmeasured
+    confounding is absent. For this kind of fit the test gives a description
+    only, with no pass or fail.
+tilt -2.0 0.1843734128408059 expected 0.184373412840788 mutant no missingness 0.4
+tilt -1.0 0.2777975086775897 expected 0.2777975086775978 mutant no missingness 0.4
+tilt 0.0 0.3999999999999996 expected 0.4 mutant no missingness 0.4
+tilt 1.0 0.501524843342941 expected 0.5015248433430141 mutant no missingness 0.4
+tilt 2.0 0.5586215485521948 expected 0.5586215485521842 mutant no missingness 0.4
+expected origin .4, planted flip reduces ATE
+   treatment_strength  outcome_strength       movement_scale  estimate  displacement  induced_treatment_association  association_population  target_population_fraction error_type message
+0                0.00               0.0  estimate_difference  0.400000      0.000000                       0.015544  full_fitted_population                         1.0       None    None
+1                0.25               0.0  estimate_difference  0.189562     -0.210438                       0.015193  full_fitted_population                         1.0       None    None
