@@ -1,6 +1,0 @@
-A FITMEM {"kind": "mtp", "n": 100000, "fit_s": 25.436, "peak_MB": 1368, "hwm_MB": 1406, "designs": 4.94, "base_MB": 618, "hwm_abs_MB": 2025}
-B FITMEM {"kind": "mtp", "n": 100000, "fit_s": 20.519, "peak_MB": 614, "hwm_MB": 613, "designs": 2.15, "base_MB": 619, "hwm_abs_MB": 1232}
-A FITMEM {"kind": "mtp", "n": 100000, "fit_s": 25.799, "peak_MB": 1355, "hwm_MB": 1407, "designs": 4.94, "base_MB": 619, "hwm_abs_MB": 2026}
-B FITMEM {"kind": "mtp", "n": 100000, "fit_s": 19.97, "peak_MB": 614, "hwm_MB": 614, "designs": 2.15, "base_MB": 619, "hwm_abs_MB": 1233}
-A FITMEM {"kind": "mtp", "n": 100000, "fit_s": 24.751, "peak_MB": 1344, "hwm_MB": 1407, "designs": 4.94, "base_MB": 618, "hwm_abs_MB": 2025}
-B FITMEM {"kind": "mtp", "n": 100000, "fit_s": 20.836, "peak_MB": 614, "hwm_MB": 613, "designs": 2.16, "base_MB": 619, "hwm_abs_MB": 1232}

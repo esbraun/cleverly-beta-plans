@@ -1,5 +1,0 @@
-{"side": "A", "cell": "H-S-100k", "result": {"n": 100000, "p": 100, "call": "history", "seconds": 8.583504676818848, "peak_mb": 1722.953125, "above_fit_mb": 1231.58984375, "fit_peak_mb": 491.36328125, "x_mb": 76.2939453125, "cleverly": "/home/user/cleverly-tmle/src/cleverly/__init__.py"}}
-{"side": "B", "cell": "H-S-100k", "result": {"n": 100000, "p": 100, "call": "history", "seconds": 5.747965335845947, "peak_mb": 935.2890625, "above_fit_mb": 443.92578125, "fit_peak_mb": 491.36328125, "x_mb": 76.2939453125, "cleverly": "/tmp/wt-x142/src/cleverly/__init__.py"}}
-{"side": "B", "cell": "H-S-100k", "result": {"n": 100000, "p": 100, "call": "history", "seconds": 5.676021099090576, "peak_mb": 936.02734375, "above_fit_mb": 444.3515625, "fit_peak_mb": 491.67578125, "x_mb": 76.2939453125, "cleverly": "/tmp/wt-x142/src/cleverly/__init__.py"}}
-{"side": "A", "cell": "H-S-100k", "result": {"n": 100000, "p": 100, "call": "history", "seconds": 8.951852798461914, "peak_mb": 1722.296875, "above_fit_mb": 1230.80859375, "fit_peak_mb": 491.48828125, "x_mb": 76.2939453125, "cleverly": "/home/user/cleverly-tmle/src/cleverly/__init__.py"}}
-DONE

@@ -1,9 +1,0 @@
-peak MB 1746.7396249771118 probe best MB 1020.4482774734497
-   537.8 MB parallel.py:181 <- _warnings.py:243 <- _nuisance.py:1598 <- _nuisance.py:1539 <- shape_base.py:290
-   434.0 MB _nuisance.py:1608 <- parallel.py:181 <- _warnings.py:243 <- _nuisance.py:1598 <- _nuisance.py:1536
-    16.6 MB _nuisance.py:1495 <- _nuisance.py:1857 <- fromnumeric.py:2334 <- fromnumeric.py:54 <- _methods.py:113
-     8.7 MB density.py:1222 <- density.py:1205 <- density.py:1093 <- density.py:897 <- shape_base.py:290
-     8.7 MB _cost_check.py:441 <- dose_response.py:1534 <- dose_response.py:1670 <- _nuisance.py:3020 <- density.py:2255
-     8.5 MB density.py:1222 <- density.py:1205 <- density.py:1093 <- density.py:898 <- shape_base.py:290
-     2.1 MB _nuisance.py:1580 <- crossfit.py:482 <- numeric.py:714 <- fromnumeric.py:2115 <- fromnumeric.py:54
-     1.1 MB density.py:1222 <- density.py:1205 <- density.py:1093 <- density.py:899 <- shape_base.py:290

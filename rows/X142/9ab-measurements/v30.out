@@ -1,6 +1,0 @@
-A FITMEM {"kind": "vec", "n": 30000, "fit_s": 4.475, "peak_MB": 364, "hwm_MB": 363, "designs": 4.26, "base_MB": 384, "hwm_abs_MB": 747}
-B FITMEM {"kind": "vec", "n": 30000, "fit_s": 4.567, "peak_MB": 216, "hwm_MB": 216, "designs": 2.53, "base_MB": 394, "hwm_abs_MB": 610}
-A FITMEM {"kind": "vec", "n": 30000, "fit_s": 4.053, "peak_MB": 363, "hwm_MB": 362, "designs": 4.24, "base_MB": 385, "hwm_abs_MB": 747}
-B FITMEM {"kind": "vec", "n": 30000, "fit_s": 4.638, "peak_MB": 215, "hwm_MB": 216, "designs": 2.52, "base_MB": 384, "hwm_abs_MB": 600}
-A FITMEM {"kind": "vec", "n": 30000, "fit_s": 4.232, "peak_MB": 363, "hwm_MB": 363, "designs": 4.25, "base_MB": 385, "hwm_abs_MB": 748}
-B FITMEM {"kind": "vec", "n": 30000, "fit_s": 4.898, "peak_MB": 214, "hwm_MB": 214, "designs": 2.5, "base_MB": 385, "hwm_abs_MB": 599}

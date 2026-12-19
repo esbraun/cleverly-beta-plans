@@ -1,8 +1,0 @@
-['L0'] n=20000 p=100 bins=10: traced 14.42 D; rev4.1 model 19.37 D (mech 13.99, kept 0.78, nuisance 1.03); traced/pred 0.74
-['LR'] n=20000 p=100 bins=10: traced 14.42 D; rev4.1 model 19.37 D (mech 13.99, kept 0.78, nuisance 1.03); traced/pred 0.74
-['L0'] n=20000 p=5 bins=10: traced 136.45 D; rev4.1 model 233.28 D (mech 60.54, kept 13.80, nuisance 8.00); traced/pred 0.58
-['LR'] n=20000 p=5 bins=10: traced 136.46 D; rev4.1 model 233.28 D (mech 60.54, kept 13.80, nuisance 8.00); traced/pred 0.58
-['L0'] n=20000 p=100 bins=0: traced 2.51 D; rev4.1 model 3.40 D (mech 2.16, kept 0.04, nuisance 1.03); traced/pred 0.74
-['LR'] n=20000 p=100 bins=0: traced 2.51 D; rev4.1 model 3.40 D (mech 2.16, kept 0.04, nuisance 1.03); traced/pred 0.74
-['L0'] n=20000 p=5 bins=0: traced 15.05 D; rev4.1 model 16.74 D (mech 5.20, kept 0.80, nuisance 8.00); traced/pred 0.90
-['LR'] n=20000 p=5 bins=0: traced 13.73 D; rev4.1 model 16.74 D (mech 5.20, kept 0.80, nuisance 8.00); traced/pred 0.82

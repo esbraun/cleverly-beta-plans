@@ -27,9 +27,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      # Full history for the INDEX commit checks, but blobless: plans_check only asks whether a
+      # commit exists, and the full clone (about 8 GB of study records across branches) no longer
+      # fetches within the job's timeout.
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          filter: blob:none
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"

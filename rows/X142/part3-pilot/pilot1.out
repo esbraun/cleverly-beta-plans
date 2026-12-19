@@ -1,6 +1,0 @@
-n=20000 p=100 bins=0 ratio=None: peak 4.28 designs, 2 s
-n=50000 p=100 bins=10 ratio=None: peak 14.05 designs, 41 s
-  table: 33333 rows, 24 hazards, shape (442098, 124), 10.96 designs; traced at return 13.19
-  table: 33333 rows, 24 hazards, shape (441115, 124), 10.94 designs; traced at return 13.26
-  table: 33334 rows, 24 hazards, shape (442113, 124), 10.96 designs; traced at return 13.37
-n=20000 p=20 bins=0 ratio=None: peak 6.72 designs, 1 s
