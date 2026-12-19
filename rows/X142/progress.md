@@ -116,18 +116,19 @@
   matches scikit-learn newton-cholesky on the table to 1e-14; 1M x 100 at 40 bins 165 s, 4.9 GiB
   RSS (`remaining/I/scale-1m.json`). Side fix #1226 (history-check rates timed over 0.25 s so a
   CPU quota throttles them like the call; 25cf70e27f).
-- H: grid done (886/886, plans branch `claude/x142-h-grid`), folded in `remaining/H/fold/`
-  (README lists the steps). T rule: per-bin rise at 4 nodes 0.96 to 0.98 x the rise at 2, so the
-  term is `pB`. Four continuous families refitted on 708 fitted + 8 checked cells (1.35 to 3.50);
-  width cells 0.70-3.06 before, 1.35-3.38 after; sealed finals 1.85/1.70; width bounds 17 to 100.
-  Default-library and GLM allowances refitted (24 and 32 width cells; one forked-child resident
-  reading corrected to the parent's rise; X166-F8's spent GLM finals enter the fit, part H's two
-  are the sealed set). Implementation review READY WITH MINORS, all seven taken. PR
-  cleverly-tmle #1228 (branch `claude/x142-h`), CI running.
-- Open PRs: cleverly-tmle #1228; this plans PR.
-- Running jobs: none.
-- Next step: merge #1228 on green; then I-b (`_tablefree` longitudinal families: plan section,
-  design review, runner grid for their guard constants).
+- H DONE: cleverly-tmle #1228 merged 2026-12-19 (9db9192587): `pB` term (T rule 0.96 to 0.98,
+  so `pB`), four continuous families refitted on 708 fitted + 8 checked cells (1.35 to 3.50),
+  width cells 1.35 to 3.38 (were 0.70 to 3.06), width bounds 17 to 100; default-library and GLM
+  allowances refitted. Fold scripts in `remaining/H/fold/` (plans #1724).
+- I-b: grid design `remaining/I/b/design.md` rev 3.1 (two Opus reviews NOT READY, all taken;
+  confirmation READY WITH MINORS, taken). 871 cells (`cells.py`, `run.sh`, `BRIEF.md`). Runner
+  thread started 2026-12-19 10:03Z on cleverly-tmle 872c295fa9, plans 1d5a6ab75d9; results to
+  plans branch `claude/x142-ib-grid`; it reports to the X142 thread.
+- Open PRs: this plans PR.
+- Running jobs: the I-b grid runner (about 10 hours).
+- Next step: when the runner reports, fold per design.md "Fit" (select by `origin`; relabel
+  `*_tablefree`; draw constants, then worker share via the `fitshare.py` adapter; extbox), then
+  the code PR per design.md "Code" on a branch from main.
 
 ## Log
 
@@ -171,3 +172,4 @@ One dated entry per step, newest last.
 - 2026-12-18: Part I plan merged (plans #1706); I-a implemented and reviewed (fixes in
   862534e1b1); 1M x 100 diagnostic in `remaining/I/scale-1m.json`.
 - 2026-12-19: H folded and refitted; implementation review taken; PR cleverly-tmle #1228.
+- 2026-12-19: #1228 merged (H). I-b grid designed (three Opus reviews); runner started.
