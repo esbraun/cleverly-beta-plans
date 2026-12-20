@@ -396,6 +396,40 @@ def _sas_cells() -> list[HCell]:
 
 
 #: Block W's cells (plan 5.3): name -> (base study cell, law changes, cell changes, cost).
+#: The heavy-weight cells' log-normal sig (plan 5.3's lever), chosen from :data:`HEAVY_PROBE`.
+HEAVY_SIG: float = 0.9
+#: `d2_select.py heavy-probe 0.8,0.9,1.0,1.1 24` on 2026-12-20, library 1fb0aea158a, 4 workers:
+#: per cell and sig, 24 dev draws (reps 10,000-10,023); c_S is the arm's ``count`` on the k20 fit,
+#: ``ate_min_arm`` the smaller arm's (the ATE's) count.
+HEAVY_PROBE: str = """
+W_heavy     sig 0.8 ate_min_arm: draws 24 c_S median 16.5 q10-q90 6.2-32.7 | c_lab median 16 | sparse-arm labelled share 0.62
+W_heavy     sig 0.8 ey0: draws 24 c_S median 16.5 q10-q90 6.2-32.7 | c_lab median 16 | sparse-arm labelled share 0.62
+W_heavy     sig 0.8 ey1: draws 24 c_S median 51.2 q10-q90 35.4-62.5 | c_lab median 51 | sparse-arm labelled share 0.04
+W_heavy     sig 0.9 ate_min_arm: draws 24 c_S median 12.4 q10-q90 4.2-26.6 | c_lab median 12 | sparse-arm labelled share 0.67
+W_heavy     sig 0.9 ey0: draws 24 c_S median 12.4 q10-q90 4.2-29.1 | c_lab median 12 | sparse-arm labelled share 0.67
+W_heavy     sig 0.9 ey1: draws 24 c_S median 37.2 q10-q90 22.8-45.3 | c_lab median 37 | sparse-arm labelled share 0.08
+W_heavy     sig 1.0 ate_min_arm: draws 24 c_S median 9.2 q10-q90 3.3-22.6 | c_lab median 9 | sparse-arm labelled share 0.79
+W_heavy     sig 1.0 ey0: draws 24 c_S median 9.6 q10-q90 3.3-26.1 | c_lab median 10 | sparse-arm labelled share 0.79
+W_heavy     sig 1.0 ey1: draws 24 c_S median 28.3 q10-q90 15.2-36.1 | c_lab median 28 | sparse-arm labelled share 0.21
+W_heavy     sig 1.1 ate_min_arm: draws 24 c_S median 7.6 q10-q90 2.3-18.9 | c_lab median 8 | sparse-arm labelled share 0.92
+W_heavy     sig 1.1 ey0: draws 24 c_S median 8.1 q10-q90 2.3-23.4 | c_lab median 8 | sparse-arm labelled share 0.83
+W_heavy     sig 1.1 ey1: draws 24 c_S median 22.0 q10-q90 10.6-29.5 | c_lab median 22 | sparse-arm labelled share 0.38
+W_heavy_cl  sig 0.8 ate_min_arm: draws 24 c_S median 13.2 q10-q90 4.8-20.2 | c_lab median 19 | sparse-arm labelled share 0.62
+W_heavy_cl  sig 0.8 ey0: draws 24 c_S median 14.3 q10-q90 4.9-20.2 | c_lab median 19 | sparse-arm labelled share 0.62
+W_heavy_cl  sig 0.8 ey1: draws 24 c_S median 33.1 q10-q90 19.8-40.4 | c_lab median 54 | sparse-arm labelled share 0.08
+W_heavy_cl  sig 0.9 ate_min_arm: draws 24 c_S median 11.7 q10-q90 3.5-19.4 | c_lab median 15 | sparse-arm labelled share 0.79
+W_heavy_cl  sig 0.9 ey0: draws 24 c_S median 12.2 q10-q90 4.2-19.4 | c_lab median 15 | sparse-arm labelled share 0.75
+W_heavy_cl  sig 0.9 ey1: draws 24 c_S median 28.0 q10-q90 13.1-33.9 | c_lab median 42 | sparse-arm labelled share 0.17
+W_heavy_cl  sig 1.0 ate_min_arm: draws 24 c_S median 9.8 q10-q90 2.7-18.4 | c_lab median 12 | sparse-arm labelled share 0.79
+W_heavy_cl  sig 1.0 ey0: draws 24 c_S median 10.3 q10-q90 3.6-18.4 | c_lab median 12 | sparse-arm labelled share 0.79
+W_heavy_cl  sig 1.0 ey1: draws 24 c_S median 22.5 q10-q90 9.5-28.9 | c_lab median 28 | sparse-arm labelled share 0.25
+W_heavy_cl  sig 1.1 ate_min_arm: draws 24 c_S median 8.2 q10-q90 2.3-17.0 | c_lab median 9 | sparse-arm labelled share 0.92
+W_heavy_cl  sig 1.1 ey0: draws 24 c_S median 9.0 q10-q90 3.1-17.1 | c_lab median 10 | sparse-arm labelled share 0.83
+W_heavy_cl  sig 1.1 ey1: draws 24 c_S median 17.3 q10-q90 6.4-24.3 | c_lab median 21 | sparse-arm labelled share 0.29
+mean seconds a draw 0.76 core-min 2.4
+"""
+
+
 W_CELLS: dict[str, tuple[str, dict[str, Any], dict[str, Any], float]] = {
     "W": ("W", {}, {}, 2.3),
     "W0.03": ("W", {"lo": 0.03}, {}, 2.3),
@@ -412,17 +446,20 @@ W_CELLS: dict[str, tuple[str, dict[str, Any], dict[str, Any], float]] = {
     ),
     # F18 plan section 7: _arm3(0.03), the ATT of each arm against 0 (D9).
     "A3_ATT": ("A3", {}, {"estimands": ("att",)}, 6.0),
-    # Heavy observation weights, log-normal and independent of h (fac 1): c_S about 8-15 at c_lab
-    # in the hundreds (plan 5.3). sig is set from the smoke's c_S quantiles.
+    # Heavy observation weights, log-normal and independent of h (fac 1), scaled by sig so that
+    # c_S is 8-15 (plan 5.3). sig = 0.9 from `heavy-probe 0.8,0.9,1.0,1.1 24` (HEAVY_PROBE above):
+    # the median c_S of the smaller arm (the ATE's count) is 12.4 unclustered and 11.7 clustered.
+    # The plan's "at c_lab in the hundreds" cannot hold here: on row-level weights the library's
+    # label count vs(w/g) equals c_S, so 67-79% of the smaller arm's fits read sparse_arm_plugin.
     "W_heavy": (
         "C4",
-        {"lo": 0.2, "sig": 2.0, "fac": 1.0},
+        {"lo": 0.2, "sig": HEAVY_SIG, "fac": 1.0},
         {"estimands": ("ey0", "ey1", "ate")},
         2.3,
     ),
     "W_heavy_cl": (
         "C4",
-        {"lo": 0.2, "sig": 2.0, "fac": 1.0},
+        {"lo": 0.2, "sig": HEAVY_SIG, "fac": 1.0},
         {"estimands": ("ey0", "ey1", "ate"), "clustered": True},
         2.3,
     ),
@@ -1053,6 +1090,15 @@ def _unit(task: tuple[str, str, int, int, str, int, float]) -> tuple[str, str, i
         budget -= row["seconds"]
         with path.open("a") as fh:
             fh.write(json.dumps(row) + "\n")
+    rows = read_lines(path) if path.exists() else []
+    if {row["rep"] for row in rows} >= set(range(a, b)):
+        # A complete unit is checkpointed as gzip (the pushed form; about a sixth of the size),
+        # written to a temporary name first so a kill never leaves a torn .gz that reads complete.
+        tmp = gz.with_suffix(".tmp")
+        with gzip.open(tmp, "wt") as fh:
+            fh.writelines(json.dumps(row) + "\n" for row in sorted(rows, key=lambda r: r["rep"]))
+        tmp.replace(gz)
+        path.unlink()
     return name, block, a, b, time.time() - start, spent
 
 
@@ -1213,6 +1259,43 @@ def parity_known(draws: int, law: str = "equal10", j: int = 10) -> dict[str, Any
 
 # ---------------------------------------------------------------------------------------------
 # Smoke: timing and the projection against the caps
+
+
+def _heavy_one(task: tuple[str, float, int]) -> tuple[str, float, list[tuple[str, float, float, str]], float]:
+    name, sig, rep = task
+    base, law, changes, cost = W_CELLS[name]
+    W_CELLS[name] = (base, {**law, "sig": sig}, changes, cost)
+    row = one_draw(by_name("W:" + name), "dev", rep)
+    recs = row["variants"]["k20"]
+    out = []
+    if recs.get("ate", {}).get("arms"):
+        out.append(("ate_min_arm", min(a[2] for a in recs["ate"]["arms"]), recs["ate"]["c_lab"], recs["ate"]["status"]))
+    for est in ("ey0", "ey1"):
+        if recs.get(est, {}).get("arms"):
+            out.append((est, recs[est]["arms"][0][2], recs[est]["c_lab"], recs[est]["status"]))
+    return name, sig, out, row["seconds"]
+
+
+def heavy_probe(sigs: list[float], draws: int, jobs: int = 4) -> str:
+    """The heavy-weight cells' c_S, c_lab and sparse-arm label share at each sig (plan 5.3)."""
+    tasks = [(n, s, r) for n in ("W_heavy", "W_heavy_cl") for s in sigs for r in range(10_000, 10_000 + draws)]
+    res: dict[tuple[str, float, str], list[tuple[float, float, float]]] = {}
+    secs = []
+    with ProcessPoolExecutor(jobs) as ex:
+        for name, sig, out, sec in ex.map(_heavy_one, tasks):
+            secs.append(sec)
+            for est, c_s, c_lab, status in out:
+                res.setdefault((name, sig, est), []).append((c_s, c_lab, float(status == "sparse_arm_plugin")))
+    lines = []
+    for (name, sig, est), v in sorted(res.items()):
+        a = np.array(v, dtype=float)
+        lines.append(
+            f"{name:11s} sig {sig} {est}: draws {len(a)} c_S median {np.median(a[:, 0]):.1f} "
+            f"q10-q90 {np.quantile(a[:, 0], 0.1):.1f}-{np.quantile(a[:, 0], 0.9):.1f} | "
+            f"c_lab median {np.median(a[:, 1]):.0f} | sparse-arm labelled share {a[:, 2].mean():.2f}"
+        )
+    lines.append(f"mean seconds a draw {np.mean(secs):.2f} core-min {sum(secs) / 60:.1f}")
+    return "\n".join(lines)
 
 
 def smoke(out_dir: str, jobs: int, draws: int = 2) -> dict[str, Any]:
@@ -1938,6 +2021,8 @@ def main(argv: list[str]) -> None:
         print(json.dumps({k: v for k, v in rep.items() if k != "cells"}, indent=1))
     elif cmd == "parity-known":
         print(json.dumps(parity_known(int(argv[1])), indent=1))
+    elif cmd == "heavy-probe":
+        print(heavy_probe([float(x) for x in argv[1].split(",")], int(argv[2]), int(argv[3]) if len(argv) > 3 else 4))
     elif cmd == "smoke":
         out = smoke(argv[1], int(argv[2]), int(argv[3]) if len(argv) > 3 else 2)
         Path(argv[1], "smoke.json").write_text(json.dumps(out, indent=1, default=str))
