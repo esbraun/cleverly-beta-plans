@@ -12,8 +12,8 @@ never change.
 
 ### External follow-up audit (priority, 2026-12-19)
 
-The [reviewed report](https://github.com/esbraun/cleverly-beta-plans/blob/3d5a2fa0d6aae24840e94b0d85949c673f588178/external-review/external-follow-up-audit-findings.md)
-has 78 confirmed findings. Each has one [open row](#open-rows) with its original EFA ID, evidence,
+The [reviewed report](https://github.com/esbraun/cleverly-beta-plans/blob/3e9ee49be14efca23d0c07f0091c4d9234b552f4/external-review/external-follow-up-audit-findings.md)
+has 80 confirmed findings. Each has one [open row](#open-rows) with its original EFA ID, evidence,
 first step and acceptance criteria. Claim unowned rows in this order, ahead of feature work.
 Independent rows can proceed in parallel. Keep X151's existing assignment and study decisions.
 
@@ -23,7 +23,7 @@ All rows in this table are priority audit work. Each open row lists severity, fi
 | --- | --- |
 | S1 critical | X184–X186, X199, X207, X216–X221, X224, X231, X237–X240 |
 | S2 major | X187–X190, X202–X203 |
-| S3 moderate | X191–X197, X200–X201, X204–X206, X208–X215, X222–X223, X225–X226, X228–X230, X232–X236, X241–X247, X251, X255, X258–X260 |
+| S3 moderate | X191–X197, X200–X201, X204–X206, X208–X215, X222–X223, X225–X226, X228–X230, X232–X236, X241–X247, X251, X255, X258–X260, X262–X263 |
 | S4 minor | X198, X227, X248–X250, X252–X254, X256–X257, X261 |
 
 Confirm each finding against current main before changing anything. Follow the
@@ -228,6 +228,8 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 242 | X259 [Remove obsolete current limits after study decisions retire](rows/X259/scope.md) | S3 EFA-076 fix queued | none | Check for orphaned limits on D03, D09, C02.greedy and C10.in_sample. |
 | 243 | X260 [Align five method narratives with current tables](rows/X260/scope.md) | S3 EFA-077 docs queued | none | Verify the interpretation outside the generated evidence blocks. |
 | 244 | X261 [Correct the foldwise pilot citation](rows/X261/scope.md) | S4 EFA-078 docs queued | none | Point to the sizing pilot separately from the registered ladder. |
+| 245 | X262 [Reconcile the longitudinal placebo rejection count](rows/X262/scope.md) | S3 EFA-079 docs queued | none | Match the LJ1 result paragraph to the current size property. |
+| 246 | X263 [Explain when a different classifier can receive a placebo verdict](rows/X263/scope.md) | S3 EFA-080 docs queued | none | Separate the measured classifier from the conditional extension. |
 
 ## Study queue
 
@@ -244,7 +246,7 @@ Items 82 and 83 are R comparator runs left by rows X2 and X5, which closed on Py
 
 ## IDs
 
-Next free: **X262**, **F44**, **Fix-22**, queue **84**, row order **245**. Take the next one and bump
+Next free: **X264**, **F44**, **Fix-22**, queue **84**, row order **247**. Take the next one and bump
 this line in the same plans PR.
 
 ## Log
@@ -277,3 +279,4 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-12-20: Queued X248–X250 (orders 231–233) for EFA-065–067 on assessment, reading output and trial defaults.
 - 2026-12-20: Queued X251–X254 (orders 234–237) for EFA-068–071 on adjustment, probability, panel and split-plan diagnostics.
 - 2026-12-20: Queued X255–X261 (orders 238–244) for EFA-072–078 on targeting, return types and evidence.
+- 2026-12-20: Queued X262–X263 (orders 245–246) for EFA-079–080 on the band placebo count and classifier condition.
