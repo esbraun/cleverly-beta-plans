@@ -1,0 +1,7 @@
+{"case": "price", "stage": "start", "address_limit": 8589934592}
+{"case": "price", "stage": "expected", "observation": "four plans, inspect searches separately from default_core_hours"}
+tmle PlannedFits(fits=20, candidate fits=360, exact) default_core_hours None
+ctmle PlannedFits(fits=at most 126275, candidate fits=2272950, upper bound) default_core_hours None
+ctmle_ordered PlannedFits(fits=at most 5025, candidate fits=47950, upper bound) default_core_hours None
+drtmle PlannedFits(fits=at most 3170, candidate fits=57060, upper bound) default_core_hours None
+{"case": "price", "stage": "resources", "sampled_tree_rss": 600059904, "max_children": 0, "peak_self_bytes": 645873664}
