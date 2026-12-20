@@ -273,7 +273,8 @@ Next X232, order 215. Check current plans main first.
   [Revised excluded pilot](R-bounds-next-pilot-results.md) at
   f6d0fe474f72f583ca272ad484a44ab2836e27de, 200 attempts at 646dddda0de,
   two packets verified, worker and disk removed. Revised operational gate
-  passed, zero supported issues. Cleared for separate no-fit smoke only.
+  passed, zero supported issues. Cleared for separate no-fit smoke only
+  at 3f6a1982935a95c7089f04b625dfbce7946704ca.
   Check both similarly named files separately. No production release.
 - [Core diagnostics](F-core-results.md) ran once at
   2b1df93d1b2ecfddcb53a351298dcab71af63505 and finished at d9b5b7793b2.
@@ -301,7 +302,10 @@ Next X232, order 215. Check current plans main first.
   A [distinct pension example](briefs/G-pension-fixed.md) cleared at
   382b3d0c7dc49e8041a4b9dd02f85e8fd19c887e. Keep in-sample TMLE arithmetic
   separate from the five-split reference and the retained refusal.
-  Released pension-fixed, one hour.
+  Released pension-fixed, one hour. [Fixed results](G-pension-results.md)
+  at 4bd6b55936c. Both exited zero. All three packets verified, machine
+  and disk removed. Arithmetic checks passed. SE difference across
+  fitting recipes unresolved. No rerun.
 - [Post-fit smoke](briefs/H-post-pilot.md) independently approved at
   2b1df93d1b2ecfddcb53a351298dcab71af63505, two hours. Only five cold
   cells. Review before the 66 pilot cells or heavy L1 refutations. The remaining fixed replays, notebook and
