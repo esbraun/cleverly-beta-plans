@@ -110,6 +110,7 @@ I would not rely on a `supported` label alone for a high-stakes decision. In two
 | EFA-108 | S3 | confirmed | seam | DIAG | Drift and swap checks repeat the same dose warning throughout a single call |
 | EFA-109 | S3 | confirmed | scale | POINT | The adaptive trial plan counts a full grid for every final lasso path |
 | EFA-111 | S3 | confirmed | seam | POINT | The dose-response memory error suggests changes that cannot reduce the density cost |
+| EFA-112 | S3 | confirmed | scale | DOCS | The published longitudinal worker equation omits a fixed memory term |
 | EFA-013 | S4 | confirmed | seam | DOCS | Two examples print an outdated upper confidence limit |
 | EFA-044 | S4 | confirmed | seam | SUPPORT | Rounding makes a dose support floor appear smaller than itself |
 | EFA-065 | S4 | confirmed | seam | DOCS | The introductory assessment omits a deferred learner check |
@@ -128,7 +129,7 @@ I would not rely on a `supported` label alone for a high-stakes decision. In two
 
 **Finding map**
 
-E-001 → EFA-001 · D-001 → EFA-002 · C-001 → EFA-003 · A-003 → EFA-004 · G-001 → EFA-005 · H2-001 → EFA-006 · A-001 → EFA-007 · B3-001 → EFA-008 · B5-001 → EFA-009 · B6-001 → EFA-010 · C-002 → EFA-011 · G-002 → EFA-012 · A-002 → EFA-013 · B5-201 → EFA-014 · B3-201 → EFA-015 · R-101 → EFA-016 · B2-101 → EFA-017 · B3-101 → EFA-018 · C-101 → EFA-019 · H2-101 → EFA-020 · B6-101 → EFA-021 · B6-102 → EFA-022 · B6-103 → EFA-023 · D-002 → EFA-024 · F-001 → EFA-025 · F-002 → EFA-026 · F-003 → EFA-027 · D-004 → EFA-028 · D-006 → EFA-029 · R-102 → EFA-030 · R-103 → EFA-031 · R-104 → EFA-032 · D-003 → EFA-033 · D-005 → EFA-034 · D-007 → EFA-035 · D-008 → EFA-036 · D-009 → EFA-037 · D-010 → EFA-038 · D-011 → EFA-039 · D-012 → EFA-040 · R-105 → EFA-041 · R-106 → EFA-042 · R-107 → EFA-043 · R-108 → EFA-044 · R-109 → EFA-045 · R-110 → EFA-046 · R-111 → EFA-047 · R-112 → EFA-048 · D-013 → EFA-049 · R-113 → EFA-050 · D-014 → EFA-051 · D-015 → EFA-052 · D-016 → EFA-053 · E-002 → EFA-054 · E-003 → EFA-055 · D-017 → EFA-056 · D-018 → EFA-057 · D-019 → EFA-058 · D-020 → EFA-059 · D-021 → EFA-060 · D-022 → EFA-061 · C-102 → EFA-062 · C-103 → EFA-063 · E-004 → EFA-064 · A-101 → EFA-065 · A-102 → EFA-066 · A-103 → EFA-067 · C-104 → EFA-068 · C-105 → EFA-069 · C-106 → EFA-070 · C-107 → EFA-071 · A-104 → EFA-072 · A-105 → EFA-073 · A-106 → EFA-074 · D-023 → EFA-075 · D-024 → EFA-076 · D-025 → EFA-077 · D-026 → EFA-078 · G-003 → EFA-079 · G-004 → EFA-080 · G-005 → EFA-081 · G-006 → EFA-082 · R-X164-01 → EFA-083 · C-108 → EFA-084 · C-109 → EFA-085 · C-110 → EFA-086 · C-111 → EFA-087 · C-112 → EFA-088 · C-113 → EFA-089 · D-027 → EFA-090 · D-028 → EFA-091 · D-029 → EFA-092 · D-030 → EFA-093 · D-031 → EFA-038 · A-108 → EFA-094 · A-109 → EFA-095 · A-110 → EFA-096 · A-111 → EFA-097 · C-114 → EFA-098 · C-115 → EFA-099 · C-116 → EFA-100 · D-032 → EFA-101 · D-033 → EFA-102 · G-007 → EFA-103 · D-034 → EFA-104 · D-035 → EFA-105 · R-114 → EFA-106 · R-115 → EFA-107 · R-116 → EFA-108 · R-117 → EFA-109 · R-118 → EFA-110 · R-119 → EFA-111
+E-001 → EFA-001 · D-001 → EFA-002 · C-001 → EFA-003 · A-003 → EFA-004 · G-001 → EFA-005 · H2-001 → EFA-006 · A-001 → EFA-007 · B3-001 → EFA-008 · B5-001 → EFA-009 · B6-001 → EFA-010 · C-002 → EFA-011 · G-002 → EFA-012 · A-002 → EFA-013 · B5-201 → EFA-014 · B3-201 → EFA-015 · R-101 → EFA-016 · B2-101 → EFA-017 · B3-101 → EFA-018 · C-101 → EFA-019 · H2-101 → EFA-020 · B6-101 → EFA-021 · B6-102 → EFA-022 · B6-103 → EFA-023 · D-002 → EFA-024 · F-001 → EFA-025 · F-002 → EFA-026 · F-003 → EFA-027 · D-004 → EFA-028 · D-006 → EFA-029 · R-102 → EFA-030 · R-103 → EFA-031 · R-104 → EFA-032 · D-003 → EFA-033 · D-005 → EFA-034 · D-007 → EFA-035 · D-008 → EFA-036 · D-009 → EFA-037 · D-010 → EFA-038 · D-011 → EFA-039 · D-012 → EFA-040 · R-105 → EFA-041 · R-106 → EFA-042 · R-107 → EFA-043 · R-108 → EFA-044 · R-109 → EFA-045 · R-110 → EFA-046 · R-111 → EFA-047 · R-112 → EFA-048 · D-013 → EFA-049 · R-113 → EFA-050 · D-014 → EFA-051 · D-015 → EFA-052 · D-016 → EFA-053 · E-002 → EFA-054 · E-003 → EFA-055 · D-017 → EFA-056 · D-018 → EFA-057 · D-019 → EFA-058 · D-020 → EFA-059 · D-021 → EFA-060 · D-022 → EFA-061 · C-102 → EFA-062 · C-103 → EFA-063 · E-004 → EFA-064 · A-101 → EFA-065 · A-102 → EFA-066 · A-103 → EFA-067 · C-104 → EFA-068 · C-105 → EFA-069 · C-106 → EFA-070 · C-107 → EFA-071 · A-104 → EFA-072 · A-105 → EFA-073 · A-106 → EFA-074 · D-023 → EFA-075 · D-024 → EFA-076 · D-025 → EFA-077 · D-026 → EFA-078 · G-003 → EFA-079 · G-004 → EFA-080 · G-005 → EFA-081 · G-006 → EFA-082 · R-X164-01 → EFA-083 · C-108 → EFA-084 · C-109 → EFA-085 · C-110 → EFA-086 · C-111 → EFA-087 · C-112 → EFA-088 · C-113 → EFA-089 · D-027 → EFA-090 · D-028 → EFA-091 · D-029 → EFA-092 · D-030 → EFA-093 · D-031 → EFA-038 · A-108 → EFA-094 · A-109 → EFA-095 · A-110 → EFA-096 · A-111 → EFA-097 · C-114 → EFA-098 · C-115 → EFA-099 · C-116 → EFA-100 · D-032 → EFA-101 · D-033 → EFA-102 · G-007 → EFA-103 · D-034 → EFA-104 · D-035 → EFA-105 · R-114 → EFA-106 · R-115 → EFA-107 · R-116 → EFA-108 · R-117 → EFA-109 · R-118 → EFA-110 · R-119 → EFA-111 · R-122 → EFA-112
 
 ## Confidence scorecard
 
@@ -154,7 +155,7 @@ A “no” with insufficient evidence means I would withhold clearance. A journe
 | Mediation | no | matched blocks and ratios under two registered laws | inconsistent ratio labels and invalid recovery advice | 1M × 100 and 100k × 1,000 L0 | EFA-010, EFA-041, EFA-042 |
 | LTMLE, longitudinal contrasts and SDR | no | B4 truncation, experimental five-node intervals | memory refusal worked, study learners misidentified | 50k × 6 visits, LTMLE 1M × 300 L0 at two visits | B4, EFA-083 |
 | Longitudinal MSM, blip and structural methods | no | unidentified blip and conditional undercoverage | recoding bypasses refusal, sparse risk absent at fit | no | EFA-016, EFA-048, EFA-050, B4 |
-| Longitudinal policies, pooled and deep models | no | fixed policy contrasts and scope table | misplaced efficiency warning and contradictory learner description | no | D, EFA-060, EFA-061 |
+| Longitudinal policies, pooled and deep models | no | fixed policy contrasts and scope table | misplaced efficiency warning, learner description and worker formula | 10k IPSI | D, EFA-060, EFA-061, EFA-112 |
 | Discrete survival and competing risks | no | horizon and weighted target checks | selection advice fails, evidence overextended | 1M × 300 numeric L0 at two times | EFA-009, EFA-037, EFA-038, EFA-093 |
 | Continuous survival, competing risks and RMST | no | two supported risks can collapse to the later one | duplicate time keys | 100k × 1, four event times | EFA-014, EFA-073 |
 | Auxiliary IPW, adaptive IPTW, g-computation, parametric g-formula | no | fixed comparisons only | incorrect forest labels and one-step explanation | no | A, EFA-062, EFA-063 |
@@ -4947,6 +4948,42 @@ issue is the scope of the preview, independent of that implementation.
 
 ---
 
+### EFA-112: The published longitudinal worker equation omits a fixed memory term
+
+- **Severity:** S3
+- **Confidence:** confirmed
+- **Lens:** scale
+- **Area:** DOCS
+- **Component:** Longitudinal parallel memory prediction
+- **Location:** [What the prediction counts](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/longitudinal-tmle.md#L4031-L4056), `docs/technical-reference/longitudinal-tmle.md:4031–4056`, and the [module summary](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/longitudinal/_memory_guard.py#L16-L25) end the parallel fold term with `j WORKER + HELPER`.
+
+**What is wrong.** The equation includes draw shares, 240 MiB for each started worker and 64 MiB for helpers. The [coefficient table](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/longitudinal-tmle.md#L4154-L4183) also gives a fixed allowance c, which the equation omits.
+
+**Why it is wrong.** For multiple jobs and folds [src/cleverly/longitudinal/_memory_guard.py:2085](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/longitudinal/_memory_guard.py#L2075-L2113) adds `+ c + started` once, before comparing with replicate work and applying the margin. The ten-fold IPSI allowance is 453 MiB. Some SDR and table-free continuous SDR settings also have a positive allowance. Serial and zero-c settings are unaffected. Other dominant phases can hide the discrepancy.
+
+**Reproduction.** From the audit directory at `418d5715d59ff8f35f7aecdbc266e605ee5564fc`, the recorded command was `bash briefs/short.sh res-early-parallel "$REV" parallel`. Use seed 0, 10,000 rows, 100 predictors, five nodes, three tilts, ten folds, four jobs and no bootstrap. Compare the [independent arithmetic](external-follow-up-audit/R-res-early-parallel.md#r-122-the-published-longitudinal-worker-equation-omits-a-fixed-memory-term) with [default](external-follow-up-audit/runs/R-res-early/defaultj4small.jsonl), [15 GB](external-follow-up-audit/runs/R-res-early/g15j4small.jsonl) and [30 GB](external-follow-up-audit/runs/R-res-early/g30j4small.jsonl) previews.
+
+```python
+from math import ceil
+draw = 381464.3333333333 + 80000 * (
+    3.445266104166661 * 150 + 1.1518990048501285 * 50
+    + 1.9822039007936785 * 3 + 17.37978764087301 * 15
+    + 13.420442947750992 + 7.33073273478836 * 155)
+workers = 4 * .7 * draw + (4 * 240 + 64) * 2**20
+for c in (0, 453 * 2**20):
+    print(ceil(1.35 * (draw + workers + c + 2 * 256 * 80000)))
+```
+
+Holding the code coefficients fixed, the printed equation gives 2,323,792,707 bytes. Inserting c gives 2,965,049,359 bytes, matching all three previews. See the [independent review](external-follow-up-audit/reviews/R-ipsi-equation.md).
+
+**Impact.** A reader budgeting 2.5 billion bytes could expect admission from the equation even though the prediction exceeds that budget. This boundary is hypothetical. The plans included the term and all three jobs completed. These forecasts do not measure RSS.
+
+**Suggested fix.** Add c(F) once to both fold-worker equations, state the units and check a positive-c example against the public plan.
+
+**Related.** X157-F7 prompted recalibration. Its original 100k guard comparison remains open.
+
+---
+
 ## Scale-envelope table
 
 For eight numeric routes, the primary measurements below use the [dedicated Linux ladder](external-follow-up-audit/H-L0-results.md#direct-measurements). L0 fits on five selected columns after receiving the full input. Each row gives the warm overhead slopes across n at 100 columns and across p at 100k rows. All eight reached both axis endpoints. For three with an additional joint endpoint the table gives its peak. Elsewhere the two peaks follow the two sizes in order. Read each GB figure as sampled absolute fit RSS in decimal units and the accompanying multiple as the rise above that repeat’s baseline divided by design bytes. This ratio cannot establish how many arrays coexisted. Plan agreement refers to learner counts, with separate cold and warm times in the linked records. Scope is limited to the specified target, learner and visit counts.
@@ -4975,7 +5012,7 @@ The [algorithm derivations](external-follow-up-audit/H-theory.md) give the dimen
 | Two-decision LTMLE | risk sets by visit and regime, history width and learner cost | 1.076 / 0.242 | 1M × 300 L0 | 7.99 GB, 2.053× | 8–12 planned, 12 observed | — |
 | SDR | sequential risk sets by visit and regime | — | — | — | unjudged | — |
 | Longitudinal MSM, blip, SNMM | risk-set rows by visit and regime, regression in effect-model width, triangular visit pairs for nested blips | — | regimen MSM n=50,000 journey | — | unjudged | — |
-| Longitudinal policies, IPSI, deep or pooled models | histories across visits × policies, training cost varies with architecture | — | — | — | unjudged | — |
+| Longitudinal policies, IPSI, deep or pooled models | histories across visits × policies, training cost varies with architecture | — | [10k × 100 IPSI cold](external-follow-up-audit/R-res-early-parallel.md) | 1.62–1.75 GB four-job tree PSS | 300 and 350 calls as previewed | EFA-112 |
 | G-formula and sequential baselines | visit recursion, multiply by simulated paths for Monte Carlo integration | — | — | — | unjudged | — |
 | Discrete survival, two times and one horizon | risk sets by time and intervention plus fits | 1.069 / 0.230 | 1M × 300 L0 | 7.96 GB, 2.106× | 6–10 planned, 10 observed | EFA-009 |
 | Competing risks and multiple horizons | risk sets by time, cause and intervention, potentially quadratic in visits for separate backward recursions | — | — | — | unjudged | — |
@@ -5751,7 +5788,7 @@ Run `python -B external-review/external-follow-up-audit/probes/R/variants.py` fo
 | X147-F3 | [Reconstruction](external-follow-up-audit/R-primary-results.md) Both clean ID types recognized 200 clusters. Missing 20 or 600 IDs triggered the corresponding error count. | Nullable integers, arrays and the longitudinal container refused missing IDs. | — |
 | X148-F7 | [Four-fold reconstruction](external-follow-up-audit/reviews/X148-fold-challenge.md) matched all corrected variances and the arm difference. Original scratch p4 unavailable | Five folds also matched. Global centering failed both controls. The first audit calculation omitted leverage scaling | — |
 | X149-F1 | [Reconstructed guards](external-follow-up-audit/runs/evidence/bands-only.jsonl) refused absent or mis-sized codes. Archive pending | Repeated helper differs with leverage. G44 t label differs from fitted result | EFA-045, EFA-046 |
-| X150-F8 | Unrun | Unverified | — |
+| X150-F8 | [Cold pilot](external-follow-up-audit/R-res-early-parallel.md) 10k × 100 CatBoost 1 vs 4 jobs, 20 fits each | Same estimate rows. Larger memory comparison and active thread ceiling open | — |
 | X151-F1 | 90% giant withheld SE and CI in 600/600 fits | 70% giant withheld all 600, equal groups issued all 1,000 as experimental | — |
 | X151-F2 | Related checks 2 passed, full replay unverified | Related checks only, with BRR mismatch and variance-collapse mutation | — |
 | X151-F4 | Clustered pooled coverage .9525, no alarm | Without ID pooled .9036, alarm. Supported subset did not alarm | — |
@@ -5782,8 +5819,8 @@ Run `python -B external-review/external-follow-up-audit/probes/R/variants.py` fo
 | X157-F1 | Related checks 4 passed, full replay unverified | Unverified | — |
 | X157-F2 | Related checks 4 passed, full replay unverified | No failure in related checked string or boolean labels and missing-label refusal | — |
 | X157-F3 | Related checks 21 passed, full replay unverified | Unverified | — |
-| X157-F6 | [Pilot](external-follow-up-audit/R-scale-pilot-results.md) Serial 10k x 100 completed 350 calls and two contrasts | Parallel peaks open | — |
-| X157-F7 | [Pilot](external-follow-up-audit/R-scale-pilot-results.md) The 15 GB case completed on the serial pilot | One byte refused at planning before a learner | — |
+| X157-F6 | [Cold pilot](external-follow-up-audit/R-res-early-parallel.md) 10k × 100 serial, two and three tilts | 300 and 350 calls respectively. Larger growth unmeasured | — |
+| X157-F7 | [Cold pilot](external-follow-up-audit/R-res-early-parallel.md) 10k four jobs, default, 15 and 30 GB budgets | Same forecast and estimates. 100k boundary open | EFA-112 |
 | X157-F10 | 0.25 and 0.5 matched, 2 experimental | No for 0.249 and 1.001 | — |
 | X158-F1 | [p10_labels](external-follow-up-audit/runs/R-policy/dosemsm.jsonl) found both in-sample stratified links supported. The original absence of calibration cells is resolved. | Six other combinations were experimental. The disclosed calibration learner differs from p10’s five-bin logistic hazard. No coverage inference from this replay. | — |
 | [X158-F2](external-follow-up-audit/R-dose-F2-results.md) | No recurrence on 113 historical and 560 fresh attempts. Historical ratios sensitive to individual draws | No discrepancy above 0.01 SE on 140 paired draws per variant. All intervals experimental | — |
