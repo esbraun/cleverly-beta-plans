@@ -1141,6 +1141,12 @@ Projection at 1dce03018d8 completed all three [cold pilots](R-res-early-projecti
 
 R1 at 2380e8edbf2 completed both numeric and grouped calls. All thirteen packets verified, both inflight prefixes identical, no survivors, VM and disk gone. Verified all eleven historical script fingerprints and both gate projections. 4,992 seconds supervisor total with 2,436.736 and 2,512.335 seconds measured. Both workloads have 60 complete refits per call, 240 learner fits each time. One grouped warm ratio exceeds one, median below. Ready for independent receipt review. No second timing order yet.
 
+### 20 Dec, 06:42 Pacific · H2 R1 snapshot cleared
+
+Independent [receipt review](reviews/H-post-R1-receipts.md) and [reader control review](reviews/H-post-final-controls.md) reconciled. Private listing confirms just the initial check, price and run, with no other main or live reader prefixes. Thirteen pairs verified in run-a. Private UTC completion times for the gate, checkpoint, measurement and verification were 13:15:18, 13:42:49, 13:55:57, 13:55:58 for numeric then 13:56:00, 14:23:31, 14:37:54, 14:37:56 for grouped, then exit at 14:37:57. Run reservation clock began no earlier than the launch check at 13:13:04. Both transfers finished with more than 8,100 s of the three hours left, and both 3,500 s start checks passed. Deposit commit ordering reflects collection. Matched decision hashes, actual fits, verification receipts, all eleven script digests to the quoted launch commit, and all ten unchanged sources against the new snapshot. Only short.sh differs.
+
+Authorize the [first read](briefs/H-post-final.md) on complete immutable snapshot f2c30ed327c0958cebc8db998ab8377a2c6362b8, job scale-routes-hfinal-r1-a, argument r1, launcher efa-hfinal-r1-a, one hour subject to fresh guards. Expect 680 lines. No additional post-fit timing before read and review. The independent warm projection experiment has been reserved separately and reduces the remaining additional H2 timing allowance to seven hours.
+
 ## Outstanding
 
 [Coverage review through EFA-048](reviews/protocol-gaps.md) distinguishes
