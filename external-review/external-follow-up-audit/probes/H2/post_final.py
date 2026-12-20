@@ -90,8 +90,9 @@ def scripts(short_digest):
 
 
 def validate_quote(a, quote, sheet, sources, prerequisites, order):
+    # Plain dictionary equality would accept e.g. an altered integer as a floating-point value.
     require(quote == dict(sha256=a["sha256"], sheet=sheet)
-            and main.fingerprint(sheet) == a["sha256"] and sheet["schema"] == 2
+            and main.fingerprint(quote["sheet"]) == a["sha256"] and sheet["schema"] == 2
             and sheet["pin"] == main.PIN and sheet["total"] == plan.PRICE_RAM
             and sheet["scripts"] == sources and sheet["prerequisites"] == prerequisites,
             "changed reviewed quote")
@@ -147,6 +148,18 @@ def inventory(mode, cells, jobs, extra):
     require(all(cells[k]["state"] == "measured" for k in routes.BASE), "missing original")
     require(extra == {v["label"]: v["review"] for v in cells.values() if "review" in v},
             "stale dispositions")
+    for k, cell in cells.items():
+        state = cell["state"]
+        note = extra.get(LABEL(k))
+        if note is not None:
+            require(state == note["state"] and state in FAILED | UNMEASURED,
+                    ("contradictory review", LABEL(k)))
+            if state in UNMEASURED:
+                require(not cell.get("decisions"), "exception duplicates a decision")
+        elif state not in {"measured", "pending"}:
+            action = {"forecast_hold": "hold", "blocked": "blocked"}.get(state)
+            require(action and [d["action"] for d in cell.get("decisions", [])] == [action],
+                    ("missing independent disposition", LABEL(k)))
     counted = {level: Counter(cells[k]["state"] for k in KEYS.values() if k[2] == level)
                for level in ("L0", "L1")}
     for counts in counted.values():
