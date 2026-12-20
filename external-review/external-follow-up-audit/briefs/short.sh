@@ -110,7 +110,7 @@ one() {
         sleep 0.25
     done
     wait "$child" || { local code=$?; if [[ $rc == 0 ]]; then rc=$code; fi; }
-    if [[ $job == dose-pilot || $job == auxiliary || $job == dose-support-plan || $job == e-plus-pilot || $job == e-plus-read || $job == e-plus-display || $job == e-plus-recount || $job == support-scope-fixed || $job == support-scope-supplement || $job == support-new-targets || $job == rmid-* || $job == res-early-* || $job == res-late-* || $job == scale-threads ]] && kill -0 -- "-$child" 2>/dev/null; then
+    if [[ $job == dose-pilot || $job == auxiliary || $job == dose-support-plan || $job == e-plus-pilot || $job == e-plus-read || $job == e-plus-display || $job == e-plus-recount || $job == e-plus-confirm-read || $job == support-scope-fixed || $job == support-scope-supplement || $job == support-new-targets || $job == support-review-targets || $job == rmid-* || $job == res-early-* || $job == res-late-* || $job == scale-threads ]] && kill -0 -- "-$child" 2>/dev/null; then
         # GNU timeout --foreground stops the parent only. This group is the isolated probe.
         kill -KILL -- "-$child" 2>/dev/null || true
         if [[ $rc == 0 ]]; then rc=78; fi
@@ -159,12 +159,17 @@ case "$job" in
     rmain-x165-confirm-a) export R_DEST="$dest"; exec "$py" -B -u probes/R/long_confirm165_worker.py "$root" "$SECONDS" "$@" ;;
     rmain-x165-glm-a) export R_DEST="$dest"; exec "$py" -B -u probes/R/sn_main_worker.py "$root" "$SECONDS" "$@" ;;
     rmain-x165-*) export R_DEST="$dest"; exec "$py" -B -u probes/R/long_sampling_worker.py "$root" "$SECONDS" "$@" ;;
+    rmain-e-plus-confirm-a) export R_DEST="$dest"; exec "$py" -B -u probes/E/plus_confirm_worker.py "$root" "$SECONDS" "$@" ;;
     rmain-e-plus-a) export R_DEST="$dest"; exec "$py" -B -u probes/E/plus_worker.py "$root" "$SECONDS" "$@" ;;
     rmain-*) source briefs/R-windows.sh ;;
     scope) source briefs/scope.sh ;;
     b2-wide-*) source briefs/B2-wide-release.sh ;;
     b2-pilot-*) source briefs/B2-supervisor.sh ;;
     evidence) source briefs/evidence.sh ;;
+    e-plus-confirm-read)
+        one e-plus-confirm-read runs/E-plus-confirm/read 720 -I probes/E/plus_confirm_read.py "$2" "$3"
+        test "$(cat runs/E-plus-confirm/read.status)" = 0
+        test ! -s runs/E-plus-confirm/read.stderr ;;
     e-plus-recount)
         test -s runs/E-plus-main/read.jsonl
         one e-plus-recount runs/E-plus-main/recount 720 -I probes/E/plus_recount.py "$2"
@@ -185,6 +190,12 @@ case "$job" in
         mkdir runs/E-plus-pilot
         one e-plus-pilot runs/E-plus-pilot/pilot 240 -I probes/E/plus_pilot.py pilot "$2"
         test "$(cat runs/E-plus-pilot/pilot.status)" = 0 ;;
+    support-review-targets)
+        mkdir runs/review-D-new-targets
+        one review-targets runs/review-D-new-targets/targets 600 probes/D/new_targets.py "$root"
+        test -z "$(git -C "$root" status --porcelain)"
+        test "$(cat runs/review-D-new-targets/targets.status)" = 0
+        test ! -s runs/review-D-new-targets/targets.stderr ;;
     support-new-targets)
         test -d runs/evidence
         one new-targets runs/evidence/new-targets 600 probes/D/new_targets.py "$root"
