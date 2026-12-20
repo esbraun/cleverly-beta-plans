@@ -7,11 +7,11 @@
 - Machine: Windows 11 build 26300, 10 cores / 16 logical processors, 31.7 GiB RAM. Python 3.13.18, NumPy 2.5.5, pandas 3.1.2, SciPy 1.18.1, scikit-learn 1.10.0, CatBoost 1.2.10, LightGBM 4.7.0, PyArrow 26.0.1, polars 2.2.0, matplotlib 3.11.2. Native BLAS, MKL and OpenMP threads set to 1.
 - Continuation: Debian 12 x86-64, eight vCPUs, 32 GiB, one thread per numerical library. See [independent replay](external-follow-up-audit/runs/wave-hospital.txt), [hospital environment](external-follow-up-audit/runs/B1-1/packages.txt) and [pages](external-follow-up-audit/runs/wave-pages.txt) for separate package versions.
 - Workstreams: A, B1–B6, C–G, H1, H2 and R. The coordinator and in-session reviewers used GCP workers for the continuation. See [coverage](#coverage) for departures from the original assignments.
-- Time spent: about 1.5 hours for the initial pass, then 18 hours 6 minutes through 10:13 Pacific on December 20. The coverage table records which checks are complete and where work remains.
+- Time spent: about 1.5 hours for the initial pass, then 18 hours 15 minutes through 10:22 Pacific on December 20. The coverage table records which checks are complete and where work remains.
 
 ## Summary
 
-**122 confirmed findings** include 26 critical, 8 major, 72 moderate and 16 minor issues.
+**123 confirmed findings** include 26 critical, 8 major, 73 moderate and 16 minor issues.
 
 I would require independent validation before using a supported result for a high-stakes decision. In two randomized cost examples with a true increase of 0.25, nominal 95% intervals covered only 64% and 74% of the time, with no inference warning on any miss. Coverage was 95.6% for the Gaussian comparison. Other randomized examples showed undercoverage with many predictors (74.38%) and benefits concentrated in a few sites (90.04%). The high-dimensional fit warns about narrow intervals in print, but its exported table retains support without that warning. A survival analysis reported 12% relapse where its own fitted risk was 8%, and recoding a feature could yield a supported effect modifier for a subgroup with no treatment variation. Support also extended beyond the targets, settings and refit counts that the cited studies evaluated. Two sensitivity explanations could make confounding look less plausible than the calculations justify. The point influence curve, fold separation, selected sensitivity formulas and several explicit refusals behaved as expected on the checked examples.
 
@@ -123,6 +123,7 @@ I would require independent validation before using a supported result for a hig
 | EFA-119 | S3 | confirmed | seam | RESULT | Direct Riesz reports a below-floor arm count when the count is unavailable |
 | EFA-120 | S3 | confirmed | seam | SURV | Direct continuous-time survival fitting raises a raw error without naming the text covariate |
 | EFA-121 | S3 | confirmed | seam | SENS | A marginal-bounds summary gives the same gamma to licensed and descriptive rows |
+| EFA-123 | S3 | confirmed | scale | DOCS | The LTMLE guide promises a runtime estimate and warning unavailable in 0.2.11 |
 | EFA-013 | S4 | confirmed | seam | DOCS | Two examples print an outdated upper confidence limit |
 | EFA-044 | S4 | confirmed | seam | SUPPORT | Rounding makes a dose support floor appear smaller than itself |
 | EFA-065 | S4 | confirmed | seam | DOCS | The introductory assessment omits a deferred learner check |
@@ -142,7 +143,7 @@ I would require independent validation before using a supported result for a hig
 
 **Finding map**
 
-E-001 → EFA-001 · D-001 → EFA-002 · C-001 → EFA-003 · A-003 → EFA-004 · G-001 → EFA-005 · H2-001 → EFA-006 · A-001 → EFA-007 · B3-001 → EFA-008 · B5-001 → EFA-009 · B6-001 → EFA-010 · C-002 → EFA-011 · G-002 → EFA-012 · A-002 → EFA-013 · B5-201 → EFA-014 · B3-201 → EFA-015 · R-101 → EFA-016 · B2-101 → EFA-017 · B3-101 → EFA-018 · C-101 → EFA-019 · H2-101 → EFA-020 · B6-101 → EFA-021 · B6-102 → EFA-022 · B6-103 → EFA-023 · D-002 → EFA-024 · F-001 → EFA-025 · F-002 → EFA-026 · F-003 → EFA-027 · D-004 → EFA-028 · D-006 → EFA-029 · R-102 → EFA-030 · R-103 → EFA-031 · R-104 → EFA-032 · D-003 → EFA-033 · D-005 → EFA-034 · D-007 → EFA-035 · D-008 → EFA-036 · D-009 → EFA-037 · D-010 → EFA-038 · D-011 → EFA-039 · D-012 → EFA-040 · R-105 → EFA-041 · R-106 → EFA-042 · R-107 → EFA-043 · R-108 → EFA-044 · R-109 → EFA-045 · R-110 → EFA-046 · R-111 → EFA-047 · R-112 → EFA-048 · D-013 → EFA-049 · R-113 → EFA-050 · D-014 → EFA-051 · D-015 → EFA-052 · D-016 → EFA-053 · E-002 → EFA-054 · E-003 → EFA-055 · D-017 → EFA-056 · D-018 → EFA-057 · D-019 → EFA-058 · D-020 → EFA-059 · D-021 → EFA-060 · D-022 → EFA-061 · C-102 → EFA-062 · C-103 → EFA-063 · E-004 → EFA-064 · A-101 → EFA-065 · A-102 → EFA-066 · A-103 → EFA-067 · C-104 → EFA-068 · C-105 → EFA-069 · C-106 → EFA-070 · C-107 → EFA-071 · A-104 → EFA-072 · A-105 → EFA-073 · A-106 → EFA-074 · D-023 → EFA-075 · D-024 → EFA-076 · D-025 → EFA-077 · D-026 → EFA-078 · G-003 → EFA-079 · G-004 → EFA-080 · G-005 → EFA-081 · G-006 → EFA-082 · R-X164-01 → EFA-083 · C-108 → EFA-084 · C-109 → EFA-085 · C-110 → EFA-086 · C-111 → EFA-087 · C-112 → EFA-088 · C-113 → EFA-089 · D-027 → EFA-090 · D-028 → EFA-091 · D-029 → EFA-092 · D-030 → EFA-093 · D-031 → EFA-038 · A-108 → EFA-094 · A-109 → EFA-095 · A-110 → EFA-096 · A-111 → EFA-097 · C-114 → EFA-098 · C-115 → EFA-099 · C-116 → EFA-100 · D-032 → EFA-101 · D-033 → EFA-102 · G-007 → EFA-103 · D-034 → EFA-104 · D-035 → EFA-105 · R-114 → EFA-106 · R-115 → EFA-107 · R-116 → EFA-108 · R-117 → EFA-109 · R-118 → EFA-110 · R-119 → EFA-111 · R-120 → EFA-113 · R-121 → EFA-114 · R-122 → EFA-112 · R-123 → EFA-115 · R-124 → EFA-116 · R-125 → EFA-117 · R-126 → EFA-118 · R-127 → EFA-119 · R-128 → EFA-120 · R-129 → EFA-121 · R-130 → EFA-122
+E-001 → EFA-001 · D-001 → EFA-002 · C-001 → EFA-003 · A-003 → EFA-004 · G-001 → EFA-005 · H2-001 → EFA-006 · A-001 → EFA-007 · B3-001 → EFA-008 · B5-001 → EFA-009 · B6-001 → EFA-010 · C-002 → EFA-011 · G-002 → EFA-012 · A-002 → EFA-013 · B5-201 → EFA-014 · B3-201 → EFA-015 · R-101 → EFA-016 · B2-101 → EFA-017 · B3-101 → EFA-018 · C-101 → EFA-019 · H2-101 → EFA-020 · B6-101 → EFA-021 · B6-102 → EFA-022 · B6-103 → EFA-023 · D-002 → EFA-024 · F-001 → EFA-025 · F-002 → EFA-026 · F-003 → EFA-027 · D-004 → EFA-028 · D-006 → EFA-029 · R-102 → EFA-030 · R-103 → EFA-031 · R-104 → EFA-032 · D-003 → EFA-033 · D-005 → EFA-034 · D-007 → EFA-035 · D-008 → EFA-036 · D-009 → EFA-037 · D-010 → EFA-038 · D-011 → EFA-039 · D-012 → EFA-040 · R-105 → EFA-041 · R-106 → EFA-042 · R-107 → EFA-043 · R-108 → EFA-044 · R-109 → EFA-045 · R-110 → EFA-046 · R-111 → EFA-047 · R-112 → EFA-048 · D-013 → EFA-049 · R-113 → EFA-050 · D-014 → EFA-051 · D-015 → EFA-052 · D-016 → EFA-053 · E-002 → EFA-054 · E-003 → EFA-055 · D-017 → EFA-056 · D-018 → EFA-057 · D-019 → EFA-058 · D-020 → EFA-059 · D-021 → EFA-060 · D-022 → EFA-061 · C-102 → EFA-062 · C-103 → EFA-063 · E-004 → EFA-064 · A-101 → EFA-065 · A-102 → EFA-066 · A-103 → EFA-067 · C-104 → EFA-068 · C-105 → EFA-069 · C-106 → EFA-070 · C-107 → EFA-071 · A-104 → EFA-072 · A-105 → EFA-073 · A-106 → EFA-074 · D-023 → EFA-075 · D-024 → EFA-076 · D-025 → EFA-077 · D-026 → EFA-078 · G-003 → EFA-079 · G-004 → EFA-080 · G-005 → EFA-081 · G-006 → EFA-082 · R-X164-01 → EFA-083 · C-108 → EFA-084 · C-109 → EFA-085 · C-110 → EFA-086 · C-111 → EFA-087 · C-112 → EFA-088 · C-113 → EFA-089 · D-027 → EFA-090 · D-028 → EFA-091 · D-029 → EFA-092 · D-030 → EFA-093 · D-031 → EFA-038 · A-108 → EFA-094 · A-109 → EFA-095 · A-110 → EFA-096 · A-111 → EFA-097 · C-114 → EFA-098 · C-115 → EFA-099 · C-116 → EFA-100 · D-032 → EFA-101 · D-033 → EFA-102 · G-007 → EFA-103 · D-034 → EFA-104 · D-035 → EFA-105 · R-114 → EFA-106 · R-115 → EFA-107 · R-116 → EFA-108 · R-117 → EFA-109 · R-118 → EFA-110 · R-119 → EFA-111 · R-120 → EFA-113 · R-121 → EFA-114 · R-122 → EFA-112 · R-123 → EFA-115 · R-124 → EFA-116 · R-125 → EFA-117 · R-126 → EFA-118 · R-127 → EFA-119 · R-128 → EFA-120 · R-129 → EFA-121 · R-130 → EFA-122 · R-131 → EFA-123
 
 ## Confidence scorecard
 
@@ -5745,6 +5746,46 @@ See the [independent review](external-follow-up-audit/reviews/R-threshold-render
 
 ---
 
+### EFA-123: The LTMLE guide promises a runtime estimate and warning unavailable in 0.2.11
+
+- **Severity:** S3
+- **Confidence:** confirmed
+- **Lens:** scale
+- **Area:** DOCS
+- **Component:** Estimators over time, default LTMLE learners and `CausalStudy.planned_fits`
+- **Location:** [Longitudinal TMLE, the default](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/user-guide/longitudinal-estimators.md#L26-L32), `docs/user-guide/longitudinal-estimators.md:26–32` at `e42b72ba6b8aea7dde178f4c02ab8eb85654a62e`.
+
+**What is wrong.** Immediately after describing a five-time-point fit at 100,000 people and 100 covariates, the guide says “`planned_fits` prices such a fit before you run it, and the fit warns first when it would take more than an hour even on every core.” Neither learner-time feature is active for this ordinary LTMLE call.
+
+**Why it is wrong.** The linked [Know what the default learners cost](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/user-guide/run-time-and-memory.md#L68-L92) and [release notes](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/development/release-notes-0.2.11.md#L163-L166) explain that the model failed its holdout check. The [price table](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/learners/_cost.py#L615-L622) is empty (`COSTS: dict[tuple[str, str], MemberCost] = {}`). Missing entries [return `NotPriced`](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/learners/_cost.py#L667-L669). With no priced rows, [`default_core_hours`](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/_planned_fits.py#L467-L483) returns `None`. The [cost check](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/_cost_check.py#L367-L390) returns before computing the hour threshold for this fit, which has no separate search or serial work. The promise cannot be rescued by interpreting “prices” as a fit count. The same sentence specifies an hour threshold.
+
+**Reproduction.** The following is a trimmed preview of the [archived route](https://github.com/esbraun/cleverly-beta-plans/blob/251857bbd2d5599d0267abddac1e5afbc23a1aac/external-review/external-follow-up-audit/probes/R/res_mid_routes.py#L116-L158). From the plans repository's `external-review/library-audit-2026-12-06` directory with the pinned library, use `python -` with this input. No model training is needed.
+
+```python
+import cleverly
+from harness.data import make
+
+frame, truth = make("longitudinal", n=100_000, p=100, categorical="codes", seed=0)
+study = cleverly.CausalStudy(frame, design=cleverly.LongitudinalTreatment(**truth.design))
+target = cleverly.RegimeContrast({"always": 1, "never": 0}, reference="never")
+plan = study.planned_fits(target, random_state=0, n_jobs=1)
+print(plan.total_fits, plan.exact, plan.default_core_hours, len(plan.serial_work))
+```
+
+The [actual default record](external-follow-up-audit/runs/R-res-mid/default.jsonl#L8-L14) gives `200 False None 0` for those fields. The 200 is an upper count of top-level fits. The 1,265,829,786 bytes in the notes are a memory extrapolation. The promised runtime estimate is absent. The receipt does not record the full unpriced-member breakdown.
+
+The [declared driver command](external-follow-up-audit/briefs/R-res-mid.md#mechanical-assignment) was `bash briefs/short.sh rmid-cat-a 251857bbd2d5599d0267abddac1e5afbc23a1aac all`. The archived default builder passed `None` for all four learner roles. It recorded zero warnings at plan and estimate entry, reaching the intentional stop at [`_fit_preflighted`](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/longitudinal/estimator.py#L7843-L7849) after the [decorated fit's cost check](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/longitudinal/estimator.py#L7691-L7696) and before training. The [L0 control](external-follow-up-audit/runs/R-res-mid/cheap.jsonl#L8-L14) was also unpriced and silent, as expected for custom learners. The recorder's `priced=1` [counts a returned plan](../probes/R/res_mid.py#L84-L93) even when hours are absent. The historical one-thread timeout alone does not prove that this eight-CPU run would exceed an hour with every core busy. The evidence against the conditional warning promise is the disabled code path.
+
+See the [independent review](external-follow-up-audit/R-mid-cat-results.md).
+
+**Impact.** An analyst following the longitudinal guide might use the absence of a warning as evidence that an overnight or interactive run fits their time budget. The guide does give the historical five-hour lower bound and a faster CatBoost example, and its link contains accurate advice. Neither gives a time estimate for the analyst's own panel. The issue affects scheduling and resource decisions. There is no evidence of a changed numerical result.
+
+**Suggested fix.** Keep the historical comparison, state that 0.2.11 counts fits but cannot warn on default-learner time, and point users to `unpriced_members`, `unpriced_fits` and a representative timing with matching thread settings.
+
+**Related.** [X163-F10](library-audit-2026-12-06/findings/X163-F10.md) remains open under X138. This entry covers only the contradictory documentation added to the longitudinal guide.
+
+---
+
 ## Scale-envelope table
 
 **Post-fit costs.** The [final post-fit table](external-follow-up-audit/H-post-final-results.md) and [independent review](external-follow-up-audit/reviews/H-post-final-challenge.md) cover 124 measured cases out of 544. Thirteen numeric L0 tools had comparable three-point series on both axes. None of their 26 fitted overhead slopes exceeded one. No L1, grouped, assessment, refutation or balance slope was estimable. Of 84 repeat-level wall-time crossings, 67 came from [17 cases with warm median ratios above one](external-follow-up-audit/H-post-final-results.md#all-17-warm-median-crossings-under-7). Another 15 were cold-only plot observations and two were isolated per-refit crossings. The 91 memory alerts measure RSS rises, which do not establish simultaneous array counts.
@@ -6614,8 +6655,8 @@ Run `python -B external-review/external-follow-up-audit/probes/R/variants.py` fo
 | X163-F6 | Three breaches produced one note and a readable assessment | Repeated fit with four breaches also readable | — |
 | X163-F7 | Reconstructed classifier calls named the absent pseudo learner | All six fitted with explicit regression | — |
 | X163-F8 | Reconstructed count outcome rejected both classifiers | All eight refused before counted fitting. Regression and binary controls worked | — |
-| X163-F9 | Related checks 26 passed, full replay unverified | Unverified | — |
-| X163-F10 | Unrun | Unverified | — |
+| X163-F9 | [CatBoost](external-follow-up-audit/R-mid-cat-results.md) Reduced 2,000-row pilot with 50 iterations. | One and four jobs agreed. Full R1 unverified. | — |
+| X163-F10 | [CatBoost](external-follow-up-audit/R-mid-cat-results.md) 100k preflight remains unpriced under X138. No training. | Reduced learner control. New guide promise contradicts runtime guide. | EFA-123 |
 | X164-F1 | [Trim](external-follow-up-audit/R-long-bootstrap-results.md) 0.9 bypassed the shortcut. All 60 SDR draws and SEs matched over nine keys | 0.8 bypassed too. Dropping trim moved outputs. Default and Markov controls agreed | — |
 | X164-F3 | Bounded identities and 60 BCa draws matched within 1e−10 | Disabling step search matched too. Dropping bound moved points by .028. Retain 25 convergence warnings | — |
 | X164-F5 | [Old .01 diagnostic shortfall reproduced](external-follow-up-audit/R-long-X164-results.md) at 32k. All five-node results experimental. Auto improved never and contrast diagnostic coverage at 8k with higher RMSE. Plateau at 128k untested. | Numeric auto matched points and diagnostic SEs but issued more intervals as documented. | EFA-083 concerns learner wording only |
@@ -6629,9 +6670,9 @@ Run `python -B external-review/external-follow-up-audit/probes/R/variants.py` fo
 | X166-F9 | [Panel](external-follow-up-audit/R-mid-panel-results.md) No at 100k × 100 cold, five nodes. Peak 2.472 GB, no large pair in direct fields. | Three nodes also below eight design increments. Nested retention unverified. | — |
 | X167-F1 | [Deep](external-follow-up-audit/R-mid-deep-results.md) Low budgets refused, 4 GiB fitted. | One and four jobs matched estimates and variance fields. Larger networks open. | — |
 | X168-F4 | One-step hazard flagged both separated arms | Ten folds retained detection. Unmodified control quiet | — |
-| X168-F5 | Unrun | Unverified | — |
-| X168-F6 | Related checks 2 passed, full replay unverified | Unverified | — |
-| X168-F7 | [Fixed replay](external-follow-up-audit/R-mid-fixed-results.md) Packed coefficients, targeting increments below eight designs, whole-fit rises above. Copy count unresolved. | 25 intervals with horizons unchanged, outside calibration. No guard prediction measured. | — |
+| X168-F5 | [Hazard](external-follow-up-audit/R-mid-hazard-results.md) 20 intervals at 10k only, two pooled rises below two stacks. | Node-wise retention unresolved. Larger comparisons unrun. | — |
+| X168-F6 | [Hazard](external-follow-up-audit/R-mid-hazard-results.md) 100k pooled and node forecasts now differ and cover observed rises. | Both one-byte refusals before learners. Intermediate budgets untested. | — |
+| X168-F7 | [Fixed](external-follow-up-audit/R-mid-fixed-results.md) 30k targeting increments below eight designs, whole-fit rises above. Copy count unresolved. | [Hazard](external-follow-up-audit/R-mid-hazard-results.md) 10k predictions covered 20 and 25 intervals. Maximum horizon fixed, 25 outside calibration. | — |
 | X169-F1 | [Choice](external-follow-up-audit/R-mid-choice-results.md) 100k warning before training. At horizon 10 the 10,344 pairs and 10,763 solves reconcile. | Horizon 5 gave 10,812 solves. Horizon count unchanged. | — |
 | X169-F2 | [Choice](external-follow-up-audit/R-mid-choice-results.md) At 100k the largest g2 candidate added 382,779,392 bytes over entry. | 10k and 30k also measured. No whole-call guard verdict. | — |
 | X170-F3 | Related checks 2 passed, full replay unverified | No failure in related canonical and no-retention block checks | — |
