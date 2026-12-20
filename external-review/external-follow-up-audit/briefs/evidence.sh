@@ -2,12 +2,16 @@
 # Source from briefs/short.sh only after checking out the committed run SHA.
 set -euo pipefail
 mkdir -p runs/evidence
-assign=${3:-laws,verdicts,optional-source,optional-wheel,hospital-ate,hospital-rr}
+assign=${3:-laws,verdicts,primary-data,optional-source,optional-wheel,hospital-ate,hospital-rr}
 selected() { [[ ,$assign, == *",$1,"* ]]; }
 
 if selected laws; then one laws runs/evidence/laws 150 probes/F/evidence_laws.py "$root"; fi
 if selected verdicts; then one verdicts runs/evidence/verdicts 480 probes/F/evidence_replay.py "$root"; fi
 test -z "$(git -C "$root" status --porcelain)"
+if selected primary-data; then
+    one primary-data runs/evidence/primary-data 600 probes/R/primary_data.py
+    test -z "$(git -C "$root" status --porcelain)"
+fi
 # Follow-up A-2 runs only after the read-only evidence probes and on distinct environments.
 for install in source wheel; do
     if ! selected "optional-$install"; then

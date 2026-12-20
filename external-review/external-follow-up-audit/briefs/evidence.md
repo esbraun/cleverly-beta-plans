@@ -44,7 +44,17 @@ This is a set of short deterministic checks. No statistical or timing study.
 On interruption reconcile both the private snapshots and every existing file.
 On a fresh assignment pass only unstarted part names as the third argument
 to short.sh, a single comma-separated list drawn from laws, verdicts,
-optional-source, optional-wheel, hospital-ate and hospital-rr. Use an otherwise
+primary-data, optional-source, optional-wheel, hospital-ate and hospital-rr. Use an otherwise
 clean checkout with the same probe versions. If the environment record already
 exists use the unique attempt tag as the fourth argument. Verify the new
 environment against the initial record. Preserve all earlier checkpoints.
+
+## R fixed-input checks
+
+After F and before the new optional environments, run the [first historical
+replay batch](../probes/R/primary_data.py) once with the pinned source
+interpreter, no arguments and a 600 second outer timeout. Seeded examples
+for X146, X147 and X149 include changed columns, training labels and cluster
+assignments. These are fixed input checks. Inspect each expected and observed
+line, including any exceptions caught inside a section. An exit of zero alone
+does not establish a historical fix. Use the same preservation and stop rules.

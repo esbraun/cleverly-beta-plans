@@ -242,7 +242,6 @@ def bands():
 
 if __name__=="__main__":
     np.random.seed(146)
-    print("source",Path(cv.__file__).resolve())
+    print("source",Path(cv.__file__).resolve().parts[-3:])
     for part in (pipeline,learners,duplicates,ctmle,clusters,bands,gformula):
         see(part.__name__,"section complete (None)",part)
-
