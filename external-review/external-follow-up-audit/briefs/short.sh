@@ -20,7 +20,7 @@ paths=(src)
 if [[ $job == derived-review ]]; then
     paths+=(tests/canonical/tmle3 tests/canonical/full_refit_bootstrap tests/canonical/band_t_reference)
 fi
-if [[ $job == a-availability || $job == a-availability-resume ]]; then paths+=(docs/user-guide); fi
+if [[ $job == a-availability || $job == a-availability-resume || $job == a-availability-supplement ]]; then paths+=(docs/user-guide); fi
 if [[ $job == g-band-fixed || $job == g-density-review || $job == g-band-pilot || $job == g-band-read-* || $job == rmain-gband-* || $job == dose-pilot || $job == dose-smoke || $job == rmain-dose-* || $job == rmid-* ]]; then paths+=(tests/studies); fi
 if [[ $job == verify-sampling ]]; then paths+=(tests/unit tests/studies); fi
 if [[ $job == pages ]]; then paths+=(docs tests/unit); fi
@@ -42,7 +42,7 @@ export UV_PROJECT_ENVIRONMENT=$PWD/env
 py=$PWD/env/bin/python
 extras=(--extra dev)
 if [[ $job == scale* || $job == b2-* || $job == long-* || $job == rmain-x16[45]-* || $job == rmid-cat-* || $job == res-early-* ]]; then extras+=(--extra study); fi
-if [[ $job == a-narration || $job == a-availability || $job == a-availability-resume ]]; then
+if [[ $job == a-narration || $job == a-availability || $job == a-availability-resume || $job == a-availability-supplement ]]; then
     uv venv --python 3.13 env
     uv pip install -p "$py" -e 'library[dev,docs]' catboost lightgbm pyarrow polars
     uv venv --python 3.13 wheel
@@ -122,7 +122,7 @@ one() {
         sleep 0.25
     done
     wait "$child" || { local code=$?; if [[ $rc == 0 ]]; then rc=$code; fi; }
-    if [[ $job == dose-pilot || $job == auxiliary || $job == f-memory || $job == f-node || $job == a-narration || $job == a-availability || $job == a-availability-resume || $job == tilt-iquit || $job == g-band-fixed || $job == g-density-review || $job == g-band-pilot || $job == g-band-read-* || $job == postfit || $job == postfit-panel || $job == journey-checks || $job == contrast-review || $job == derived-review || $job == r-cluster-fold || $job == rcomp-* || $job == crossings || $job == dose-support-plan || $job == e-plus-pilot || $job == e-plus-read || $job == e-plus-display || $job == e-plus-recount || $job == e-plus-confirm-read || $job == support-scope-fixed || $job == support-scope-supplement || $job == support-scope-residual || $job == e-plus-confirm-recount || $job == e-plus-guide || $job == support-new-targets || $job == support-review-targets || $job == support-g10 || $job == support-limits || $job == support-full || $job == support-surv-review || $job == support-survival || $job == support-witness || $job == support-few-review || $job == support-guard-review || $job == support-ledger || $job == derivative-review || $job == dose-recount || $job == rmid-* || $job == res-early-* || $job == res-late-* || $job == scale-threads ]] && kill -0 -- "-$child" 2>/dev/null; then
+    if [[ $job == dose-pilot || $job == auxiliary || $job == f-memory || $job == f-node || $job == a-narration || $job == a-availability || $job == a-availability-resume || $job == a-availability-supplement || $job == tilt-iquit || $job == g-band-fixed || $job == g-density-review || $job == g-band-pilot || $job == g-band-read-* || $job == postfit || $job == postfit-panel || $job == journey-checks || $job == contrast-review || $job == derived-review || $job == r-cluster-fold || $job == rcomp-* || $job == crossings || $job == dose-support-plan || $job == e-plus-pilot || $job == e-plus-read || $job == e-plus-display || $job == e-plus-recount || $job == e-plus-confirm-read || $job == support-scope-fixed || $job == support-scope-supplement || $job == support-scope-residual || $job == e-plus-confirm-recount || $job == e-plus-guide || $job == support-new-targets || $job == support-review-targets || $job == support-g10 || $job == support-limits || $job == support-full || $job == support-surv-review || $job == support-survival || $job == support-witness || $job == support-few-review || $job == support-guard-review || $job == support-ledger || $job == derivative-review || $job == dose-recount || $job == rmid-* || $job == res-early-* || $job == res-late-* || $job == scale-threads ]] && kill -0 -- "-$child" 2>/dev/null; then
         # GNU timeout --foreground stops the parent only. This group is the isolated probe.
         kill -KILL -- "-$child" 2>/dev/null || true
         if [[ $rc == 0 ]]; then rc=78; fi
@@ -204,6 +204,20 @@ case "$job" in
         one tilt-iquit runs/G-iquit/tilt 360 -I probes/G/iquit.py "$2"
         test "$(cat runs/G-iquit/tilt.status)" = 0
         test -z "$(git -C "$root" status --porcelain)" ;;
+    a-availability-supplement)
+        mkdir runs/A-availability-supplement
+        for kind in source wheel; do
+            py="$HOME/work/env/bin/python"
+            if [[ $kind == wheel ]]; then py="$HOME/work/wheel/bin/python"; fi
+            prefix="runs/A-availability-supplement/$kind"
+            one "availability-supplement-$kind" "$prefix" 180 -I probes/A/availability_supplement.py map "$kind" "$2" "$root"
+            test -z "$(git -C "$root" status --porcelain)"
+            case "$(cat "$prefix.status")" in
+                0|2) test -s "$prefix.jsonl" && tail -1 "$prefix.jsonl" | grep -q '^{"case": "end",' || exit 75 ;;
+                *) exit 75 ;;
+            esac
+        done
+        for status in runs/A-availability-supplement/*.status; do test "$(cat "$status")" = 0; done ;;
     a-availability-resume)
         mkdir runs/A-availability-resume
         for mode in runtime map; do
