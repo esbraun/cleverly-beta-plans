@@ -1197,6 +1197,27 @@ and add the additional order approval after receipt. Keep the remaining
 40 VM-hours for the protected assignments plus two for final readers
 before the odds reservation. Use no further discretionary hours.
 
+## 07:10 Pacific · Policy adjudication and next receipts
+
+Two [independent](reviews/R-learned-density-scope.md)
+[reviews](reviews/R-learned-shift-adjudication.md) extended S1 EFA-033
+to T-point-shift-learned-density at a03c237b338. Shared map-only check.
+The warning-free +0.5 case uses cap 1.5 against study cap 5.
+No calibration claim. X216 branch external/x216-learned-shift
+at 7489eb6f055 under review. Count unchanged.
+Historical B worker and disk gone. [X157](R-odds-results.md) and
+recovered checks at 2f111517838, all 17 packets verified and zero exits,
+no worker or disk left. [Recovered data](R-recovered-data-results.md)
+retains failed positive controls under EFA-003 and EFA-045. Reconcile
+the two missed default support expectations in X155-F4. Long-all
+dispatched at aafd64606630fabbc2c7f0a25ada24eee5810dc2. Next finalslice-all.
+
+H2 run-b dispatched as approved. [Order approval](runs/H-post-approvals.jsonl)
+at e9aa15e4939 after matching revised sheet and revisions. All 14 initial
+receipts verified at bd1724c3013. Follow each gate, verify full order and
+reconcile host, signatures and inputs. H1 L1 100k by 1,000 mediation
+in progress with inflight receipt. 38 hours unreserved, all assigned.
+
 ## Outstanding
 
 [Coverage review through EFA-048](reviews/protocol-gaps.md) distinguishes
