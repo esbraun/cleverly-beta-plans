@@ -1,0 +1,12 @@
+begin keys aafd64606630fabbc2c7f0a25ada24eee5810dc2
+X172-F11 expect all three historical key comparisons False.
+source p15_checkpoint_series_key 83b84cd2d5ec7cb89feea7dc1300bb991e15cf05 all
+series keys equal: False
+array keys equal: False
+frame keys equal: False
+pandas series expect old repr collision True, new collision False, copy equal True | True False True
+pandas frame expect old repr collision True, new collision False, copy equal True | True False True
+polars series expect old repr collision True, new collision False, copy equal True | True False True
+polars frame expect old repr collision True, new collision False, copy equal True | True False True
+rename and index-only edit expect False False | False False
+finished keys
