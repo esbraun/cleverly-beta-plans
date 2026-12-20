@@ -18,7 +18,7 @@ git -C library config remote.origin.promisor true
 git -C library config remote.origin.partialclonefilter blob:none
 paths=(src)
 if [[ $job == pages ]]; then paths+=(docs tests/unit); fi
-if [[ $job == scope || $job == evidence ]]; then
+if [[ $job == scope || $job == evidence || $job == support-* ]]; then
     git -C library sparse-checkout set --no-cone '/*' '!/*/' '/src/' '/docs/' '/tests/' \
         '!/tests/canonical/**/*.parquet' '!/tests/canonical/**/*.gz' \
         '!/tests/canonical/**/*.log' '!/tests/canonical/**/*.jsonl' \
@@ -120,6 +120,7 @@ case "$job" in
     rmain-*) source briefs/R-windows.sh ;;
     scope) source briefs/scope.sh ;;
     evidence) source briefs/evidence.sh ;;
+    support-*) source briefs/support.sh ;;
     historical-*) source briefs/historical.sh ;;
     recovered-*) source probes/R/recovered.sh ;;
     scale2-*) limit_s=$3; source briefs/H-ladder-2.sh ;;
