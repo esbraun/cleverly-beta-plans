@@ -194,7 +194,8 @@ or need the audit, as expected.
 
 ## 4. Dry pass now, at current main (cheap; before C exists)
 
-Run the replay once at K = 1 on current main (`fce36a9b` or later) for every registered study
+Run the replay once at K = 2 (the K of the final replay, so the same replicates are shown equal
+at both ends) on D = current main `e42b72ba` for every registered study
 not in `MUST`. It answers three questions the final replay depends on:
 
 1. **Which streams are not replayable.** These need an adapter. On a static count, 61 of 207
@@ -209,7 +210,7 @@ not in `MUST`. It answers three questions the final replay depends on:
 It also fixes D, the base of `hunks` at C. A study that is equal at D on K replicates and whose
 changed code at C is all exercised can be trusted to be unchanged.
 
-Cost: a few core-h. It runs on a Claude cloud runner, Sonnet medium, with a run-only brief. This
+Cost: unmeasured, about 3-8 hours per shard on two 4-core runners (`brief-dry-pass.md`). It runs on a Claude cloud runner, Sonnet medium, with a run-only brief. This
 review covers the dry pass's design. The brief itself (commands, checkpoints, where outputs go)
 gets a short Opus medium check before it launches, as does the brief for step 4.
 
