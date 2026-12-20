@@ -253,6 +253,9 @@ Next X232, order 215. Check current plans main first.
   independently cleared at cfe7b784d25767c2b1d0fadeb103c307d7453608.
   Dispatcher 0d433120d142aeff1ff13f2baa0c9f7337209f7a. First stage only.
   Collect 360 chunks, then reconcile before readout. No previous GLM assignment.
+  rmain-x165-glm-a released 21:56 Pacific, two hours, 6600 80 dense tail.
+  Never pool these results with r04b. Verify all 12 commands and both controls
+  and match dispatcher and hashes before assigning the separate reader.
   X164 q05-a started at 21:22 Pacific after independent review. [Readout](briefs/R-long-read164.md) cleared
   at 9485887b67f only after all eight deposits. Check component controls independently.
   X164 q05-a complete at e135472af3d, 200 matched hashes, 2,400 returns,
@@ -312,6 +315,11 @@ Next X232, order 215. Check current plans main first.
   resource pilots stay queued behind the current assignments.
 
 ## Outstanding
+
+[Coverage review through EFA-048](reviews/protocol-gaps.md) distinguishes
+assigned work from outstanding checks. Review wording and known support
+table references refreshed after that pass. Additional scope reconciliation
+and supported stress designs assigned, no new E or D run authorized.
 
 Reconcile independent results, review each new serious finding to closure, and
 add a separate priority roadmap row per new confirmed cause via a plans PR.
