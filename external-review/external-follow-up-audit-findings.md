@@ -10,7 +10,7 @@
 
 ## Summary
 
-**117 confirmed findings** include 26 critical, 8 major, 68 moderate and 15 minor issues.
+**119 confirmed findings** include 26 critical, 8 major, 70 moderate and 15 minor issues.
 
 I would not rely on a `supported` label alone for a high-stakes decision. In two randomized cost examples with a true increase of 0.25, nominal 95% intervals covered 64% and 74% of the time, with no inference warning on any miss. Coverage on a Gaussian comparison was 95.6%. Other randomized examples exposed undercoverage with many predictors (74.38%) and with treatment benefits concentrated in a few sites (90.04%). The high-dimensional fit warns about narrow intervals in print, but its exported table retains support without that warning. At a low dose, a supported pointwise interval covered 93.28% across 16,000 fresh samples. Warnings identified other points. A survival analysis reported 12% relapse where its own fitted risk was 8%, and an equivalent recoding could give a supported effect modifier to a subgroup with no treatment variation. Across several methods, support extends beyond measured targets or settings, including bootstrap intervals based on three usable refits. At 200 usable refits, individual risks also inherit the evidence for a difference. A simultaneous band retains support after its seven-target family expands to ten. The missing-outcome sensitivity tool reports a positive validation reading outside the tested shifts. Custom functions of two measured risks also inherited support for intervals the cited studies never evaluated. Both point and longitudinal placebo tests passed on a density method excluded by the cited calibration study. Two sensitivity explanations can make confounding look less plausible than the calculations justify. On the checked examples, the point influence curve, fold separation, selected sensitivity formulas and several explicit refusals behaved as expected. The remaining scale, historical and option checks limit conclusions about other configurations.
 
@@ -118,6 +118,8 @@ I would not rely on a `supported` label alone for a high-stakes decision. In two
 | EFA-114 | S3 | confirmed | scale | POINT | A direct Riesz plan calls the full penalty grid an exact solve count |
 | EFA-115 | S3 | confirmed | scale | COND | The point TMLE memory check omits conditional projection width |
 | EFA-117 | S3 | confirmed | seam | DATA | A Fay refusal tells users their unadjusted jackknife weights were adjusted |
+| EFA-118 | S3 | confirmed | validity | POINT | Two sample sizes decide whether a declared Riesz sieve qualifies for an interval |
+| EFA-119 | S3 | confirmed | seam | RESULT | Direct Riesz reports a below-floor arm count when the count is unavailable |
 | EFA-013 | S4 | confirmed | seam | DOCS | Two examples print an outdated upper confidence limit |
 | EFA-044 | S4 | confirmed | seam | SUPPORT | Rounding makes a dose support floor appear smaller than itself |
 | EFA-065 | S4 | confirmed | seam | DOCS | The introductory assessment omits a deferred learner check |
@@ -136,7 +138,7 @@ I would not rely on a `supported` label alone for a high-stakes decision. In two
 
 **Finding map**
 
-E-001 → EFA-001 · D-001 → EFA-002 · C-001 → EFA-003 · A-003 → EFA-004 · G-001 → EFA-005 · H2-001 → EFA-006 · A-001 → EFA-007 · B3-001 → EFA-008 · B5-001 → EFA-009 · B6-001 → EFA-010 · C-002 → EFA-011 · G-002 → EFA-012 · A-002 → EFA-013 · B5-201 → EFA-014 · B3-201 → EFA-015 · R-101 → EFA-016 · B2-101 → EFA-017 · B3-101 → EFA-018 · C-101 → EFA-019 · H2-101 → EFA-020 · B6-101 → EFA-021 · B6-102 → EFA-022 · B6-103 → EFA-023 · D-002 → EFA-024 · F-001 → EFA-025 · F-002 → EFA-026 · F-003 → EFA-027 · D-004 → EFA-028 · D-006 → EFA-029 · R-102 → EFA-030 · R-103 → EFA-031 · R-104 → EFA-032 · D-003 → EFA-033 · D-005 → EFA-034 · D-007 → EFA-035 · D-008 → EFA-036 · D-009 → EFA-037 · D-010 → EFA-038 · D-011 → EFA-039 · D-012 → EFA-040 · R-105 → EFA-041 · R-106 → EFA-042 · R-107 → EFA-043 · R-108 → EFA-044 · R-109 → EFA-045 · R-110 → EFA-046 · R-111 → EFA-047 · R-112 → EFA-048 · D-013 → EFA-049 · R-113 → EFA-050 · D-014 → EFA-051 · D-015 → EFA-052 · D-016 → EFA-053 · E-002 → EFA-054 · E-003 → EFA-055 · D-017 → EFA-056 · D-018 → EFA-057 · D-019 → EFA-058 · D-020 → EFA-059 · D-021 → EFA-060 · D-022 → EFA-061 · C-102 → EFA-062 · C-103 → EFA-063 · E-004 → EFA-064 · A-101 → EFA-065 · A-102 → EFA-066 · A-103 → EFA-067 · C-104 → EFA-068 · C-105 → EFA-069 · C-106 → EFA-070 · C-107 → EFA-071 · A-104 → EFA-072 · A-105 → EFA-073 · A-106 → EFA-074 · D-023 → EFA-075 · D-024 → EFA-076 · D-025 → EFA-077 · D-026 → EFA-078 · G-003 → EFA-079 · G-004 → EFA-080 · G-005 → EFA-081 · G-006 → EFA-082 · R-X164-01 → EFA-083 · C-108 → EFA-084 · C-109 → EFA-085 · C-110 → EFA-086 · C-111 → EFA-087 · C-112 → EFA-088 · C-113 → EFA-089 · D-027 → EFA-090 · D-028 → EFA-091 · D-029 → EFA-092 · D-030 → EFA-093 · D-031 → EFA-038 · A-108 → EFA-094 · A-109 → EFA-095 · A-110 → EFA-096 · A-111 → EFA-097 · C-114 → EFA-098 · C-115 → EFA-099 · C-116 → EFA-100 · D-032 → EFA-101 · D-033 → EFA-102 · G-007 → EFA-103 · D-034 → EFA-104 · D-035 → EFA-105 · R-114 → EFA-106 · R-115 → EFA-107 · R-116 → EFA-108 · R-117 → EFA-109 · R-118 → EFA-110 · R-119 → EFA-111 · R-120 → EFA-113 · R-121 → EFA-114 · R-122 → EFA-112 · R-123 → EFA-115 · R-124 → EFA-116 · R-125 → EFA-117
+E-001 → EFA-001 · D-001 → EFA-002 · C-001 → EFA-003 · A-003 → EFA-004 · G-001 → EFA-005 · H2-001 → EFA-006 · A-001 → EFA-007 · B3-001 → EFA-008 · B5-001 → EFA-009 · B6-001 → EFA-010 · C-002 → EFA-011 · G-002 → EFA-012 · A-002 → EFA-013 · B5-201 → EFA-014 · B3-201 → EFA-015 · R-101 → EFA-016 · B2-101 → EFA-017 · B3-101 → EFA-018 · C-101 → EFA-019 · H2-101 → EFA-020 · B6-101 → EFA-021 · B6-102 → EFA-022 · B6-103 → EFA-023 · D-002 → EFA-024 · F-001 → EFA-025 · F-002 → EFA-026 · F-003 → EFA-027 · D-004 → EFA-028 · D-006 → EFA-029 · R-102 → EFA-030 · R-103 → EFA-031 · R-104 → EFA-032 · D-003 → EFA-033 · D-005 → EFA-034 · D-007 → EFA-035 · D-008 → EFA-036 · D-009 → EFA-037 · D-010 → EFA-038 · D-011 → EFA-039 · D-012 → EFA-040 · R-105 → EFA-041 · R-106 → EFA-042 · R-107 → EFA-043 · R-108 → EFA-044 · R-109 → EFA-045 · R-110 → EFA-046 · R-111 → EFA-047 · R-112 → EFA-048 · D-013 → EFA-049 · R-113 → EFA-050 · D-014 → EFA-051 · D-015 → EFA-052 · D-016 → EFA-053 · E-002 → EFA-054 · E-003 → EFA-055 · D-017 → EFA-056 · D-018 → EFA-057 · D-019 → EFA-058 · D-020 → EFA-059 · D-021 → EFA-060 · D-022 → EFA-061 · C-102 → EFA-062 · C-103 → EFA-063 · E-004 → EFA-064 · A-101 → EFA-065 · A-102 → EFA-066 · A-103 → EFA-067 · C-104 → EFA-068 · C-105 → EFA-069 · C-106 → EFA-070 · C-107 → EFA-071 · A-104 → EFA-072 · A-105 → EFA-073 · A-106 → EFA-074 · D-023 → EFA-075 · D-024 → EFA-076 · D-025 → EFA-077 · D-026 → EFA-078 · G-003 → EFA-079 · G-004 → EFA-080 · G-005 → EFA-081 · G-006 → EFA-082 · R-X164-01 → EFA-083 · C-108 → EFA-084 · C-109 → EFA-085 · C-110 → EFA-086 · C-111 → EFA-087 · C-112 → EFA-088 · C-113 → EFA-089 · D-027 → EFA-090 · D-028 → EFA-091 · D-029 → EFA-092 · D-030 → EFA-093 · D-031 → EFA-038 · A-108 → EFA-094 · A-109 → EFA-095 · A-110 → EFA-096 · A-111 → EFA-097 · C-114 → EFA-098 · C-115 → EFA-099 · C-116 → EFA-100 · D-032 → EFA-101 · D-033 → EFA-102 · G-007 → EFA-103 · D-034 → EFA-104 · D-035 → EFA-105 · R-114 → EFA-106 · R-115 → EFA-107 · R-116 → EFA-108 · R-117 → EFA-109 · R-118 → EFA-110 · R-119 → EFA-111 · R-120 → EFA-113 · R-121 → EFA-114 · R-122 → EFA-112 · R-123 → EFA-115 · R-124 → EFA-116 · R-125 → EFA-117 · R-126 → EFA-118 · R-127 → EFA-119
 
 ## Confidence scorecard
 
@@ -154,7 +156,7 @@ A “no” with insufficient evidence means I would withhold clearance. A journe
 | Collaborative TMLE | no | no independent coverage | search warning correct, width misdescribed, stale limits | partial | EFA-047, EFA-076, EFA-077, EFA-090 |
 | Adaptive TMLE, trial augmentation | with stated caveats | single shifted control law, experimental | model inventory, S6 learner and transformed interval wording | 600 × 20 cold, path lengths overstated | EFA-008, EFA-015, EFA-018, EFA-086, EFA-109 |
 | Conditional and EP learners | with stated caveats | one arm pair, experimental | explicit pair needed | linear contrast 1M × 100 and 100k × 1,000 L0, EP 1M × 300, interaction costs at 10k × 100 | B2, EFA-115, EFA-116 |
-| Riesz estimation | no | arm count unavailable on checked call | guide conflicts with result and planning call | 10k × 100 cold, 8.91 designs retained on a separate 1k case | EFA-007, EFA-072, EFA-113, EFA-114 |
+| Riesz estimation | no | arm count unavailable on checked call | guide conflicts with result and planning call | 10k × 100 cold, 8.91 designs retained on a separate 1k case | EFA-007, EFA-072, EFA-113, EFA-114, EFA-118, EFA-119 |
 | Stochastic, shift and incremental policies | no | shift pilot and fixed policy comparisons | shift range on both density routes, bin count on T21 | shift and incremental 1M × 100 and 100k × 1,000 L0 | EFA-033, EFA-035 |
 | Exposure ranking | with stated caveats | order and retention checks only | budget note lacks candidate scope | 3,000 × 100 cold, 2,000 fits | EFA-110 |
 | Learned rules, ranking and targeting curves | no | fold value and score checks, gain uncertainty invalid through 300k | candidate order changes adjusted p-values | 1M × 300 | EFA-017, B2 |
@@ -5340,6 +5342,85 @@ metadata only after confirming adjusted Fay and name any missing fields.
 
 ---
 
+### EFA-118: Two sample sizes decide whether a declared Riesz sieve qualifies for an interval
+
+- **Severity:** S3
+- **Confidence:** confirmed by exact derivation of the dictionary decision
+- **Lens:** validity
+- **Area:** POINT
+- **Component:** `DirectRiesz(dictionary=Sieve(...))`
+- **Location:** [src/cleverly/riesz/dictionary.py:69,201–251](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/riesz/dictionary.py#L201-L251), `:263–272,449–456`, `riesz/engine.py:690–716`, [Riesz-representer TMLE, The direct representer, Dictionary kind](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/riesz-tmle.md#L173-L180).
+
+**What is wrong.** The technical reference requires a full cosine tensor with a schedule that “grows without bound”. The code reads a callable at 1,000 and 1,000,000,000 and uses `return large > small`. That can admit an eventually fixed span and exclude a slowly growing schedule. An integer or a mapping is always treated as fixed.
+
+**Why it is wrong.** [DirectRiesz](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/riesz/representers.py#L79-L91) accepts a schedule and states “Any other dictionary that is not dense withholds the interval.” A capped callable is a permitted size declaration (`bases.py:1673–1688,1714–1743`, `riesz/dictionary.py:479–500`). For p10 with a cap at four, no member has a W1 frequency above four. Under the independent uniform W1 law, `cos(5π(W1+1)/2)` is nonzero and orthogonal to every such tensor column and the constant, by cosine orthogonality and independence from W2 and Z. See `bases.py:741–748` and `riesz/dictionary.py:331–355` for the actual domain and evaluation. The union lies in a finite-dimensional span. No analyst assumption about learner rates can make this dictionary dense on that history.
+
+**Reproduction.** From the audit directory at the [reviewed revision](external-follow-up-audit/R-recovered-effects-results.md) run `bash briefs/short.sh odds-a 8b1c4b0689abb9cf54583c1a2bf90366612942a1 odds-plus`. The [recorded command](external-follow-up-audit/R-recovered-effects-results.md) supplies the p10 and p10b inputs. The following minimal deterministic check isolates the decision, with expected outputs derived from source. This additional snippet and the capped fit were **not executed**. It needs no sample or random draws.
+
+```python
+from cleverly.bases import Cosine, Indicators, Sieve, Tensor
+from cleverly.riesz.dictionary import dictionary_kind
+
+names = ("W1", "W2", "Z")
+def kind(schedule, size):
+    a, b = [Cosine([w], size, domains={w: (-1., 1.)}) for w in names[:2]]
+    q = Tensor(Tensor(a, b), Indicators("Z", (0., 1.)))
+    return dictionary_kind(Sieve(q, schedule), names, (True, True, False))
+
+grow = lambda m: max(3, int(m**0.2))
+print(kind(grow, 3))                       # sieve
+print(kind(lambda m: min(4, grow(m)), 3))  # sieve, expected fixed
+print(kind(lambda m: 3 + int(m >= 1024), 4))  # sieve, expected fixed
+print(kind({1: 3, 1024: 4}, 4))               # fixed
+```
+
+The capped callable returns 3 and 4 at the probes. It matches p10's uncapped schedule at every actual training size up to 1,200. Both pass the growth check, take the `_grown` branch and avoid the fixed-dictionary gate. The general `Sieve.at` caps the supplied basis (`bases.py:1743–1759`). The direct engine bypasses that cap for a recognized growing sieve. The last two lines isolate the growth decision even when the declared maximum of four is respected. Those schedules agree at every positive integer, independently of floating-point roots, yet only the callable passes.
+
+[Point line 7](external-follow-up-audit/runs/R-recovered/point.jsonl#L7) actually reports the uncapped full tensor as `experimental sparse_arm_plugin`, `dictionary='declared_sieve'`. This status permits a shown interval (`_inference_status.py:1667–1673`). No endpoints were logged. The converse [keys line 12](external-follow-up-audit/runs/R-recovered/keys.jsonl#L12) uses size-one cosines and `1 + int(np.log10(np.log10(m)))`. It returns 1 at both probes and reaches 2 at 10¹⁰. The rule selects fixed, and the direct engine then uses the capped `Sieve.at`. The archived formula has small-m domain limitations. An everywhere-defined slow alternative `1 + len(str(m)) // 11` also returns 1 at both probes and grows without bound. Neither slow growth alone nor the printed `nan` establishes entitlement to inference.
+
+Specifically, p10b line 35 prints `r.get('std_err', r.get('se', float('nan')))`. Fixed dictionaries trigger withholding (`riesz/direct.py:312–314`, `riesz/engine.py:703–716`, `_inference_status.py:1958–1977`). `inference/influence.py:345,386–415,2487–2515` uses `plugin_std_err` for a diagnostic. The lookup misses that column. The receipt cannot establish a numerical NaN, a particular winning status if another refusal also applies, or a missing diagnostic. It suppresses warnings. The uncapped point run had empty stderr. No warning or interval was observed for the derived capped case.
+
+See the [independent review](external-follow-up-audit/reviews/R-sieve-growth-challenge.md).
+
+**Impact.** A user can declare a bounded schedule and pass the dictionary requirement for showing an interval that the public contract says to withhold. The result still has experimental support. Other status checks and the analyst's duty to assess nuisance rates and approximation remain. The exact issue is the inference gate. No incorrect SE, interval coverage failure, or false supported label is established. The modest severity reflects that limit. The same helper is used on regimen histories, without a matched all-stage test here.
+
+**Suggested fix.** Treat an arbitrary callable as unverified unless the user explicitly declares the growth assumption or selects a recognized schedule, and document when the direct engine overrides the basis cap. Test an equivalent capped callable and mapping plus a slowly growing declaration.
+
+**Related.** X155-F4 separates user settings from registered support. That separation survives this check. R2 defers further inference work, while the existing public withholding rule is at issue here.
+
+---
+
+### EFA-119: Direct Riesz reports a below-floor arm count when the count is unavailable
+
+- **Severity:** S3
+- **Confidence:** confirmed
+- **Lens:** seam
+- **Area:** RESULT
+- **Component:** `riesz_tmle` point arm support reason
+- **Location:** [src/cleverly/estimators/_arm_leverage.py:288–289,325–362,395–398](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/estimators/_arm_leverage.py#L325-L362), `src/cleverly/_support.py:3486–3494`, `src/cleverly/_inference_status.py:1635–1673`.
+
+**What is wrong.** The default RR support reason claims that the arm has “fewer effective rows than the arm support floor”. The direct representer supplies no arm propensity for this count. The code appends `"The arm count is not available for this estimator."` to the generic sparse-arm explanation.
+
+**Why it is wrong.** [How every method reports uncertainty, Arm leverage correction](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/inference.md#L377-L381) says this branch keeps its variance and gives unavailability as the reason. `arm_counts` returns `None` when `nuisance.riesz is not None`. The missing-count branch calls `_labelled` and returns before the correction. `support_for` inserts the generic `shown_reason` and `_sparse_support` appends the note from line 63. The full status reference itself acknowledges both cases. The generic plain explanation additionally says the interval is widened, though this receipt did not exercise a separate summary rendering.
+
+**Reproduction.** From the audit directory at the [reviewed revision](external-follow-up-audit/R-recovered-effects-results.md) run `bash briefs/short.sh odds-a 8b1c4b0689abb9cf54583c1a2bf90366612942a1 odds-plus`. The [recorded launch](external-follow-up-audit/R-recovered-effects-results.md) runs `point`. In the historical p10 setup, lines 1–16 and 18–37, the minimal seeded call is
+
+```python
+row("direct default RR", estimand=RiskRatio())
+```
+
+[Point line 4](external-follow-up-audit/runs/R-recovered/point.jsonl#L4) gives `rr experimental sparse_arm_plugin` and the quoted below-floor claim. The archived print truncates at 140 characters. The later unavailability sentence follows from the pinned source. Empty stderr, no count value or interval endpoints printed. Under the documented override the expected final label is experimental with unavailability alone as the explanation. The original driver expectation of supported is retained above as a failed positive control.
+
+See the [independent review](external-follow-up-audit/reviews/R-unknown-arm-reason.md).
+
+**Impact.** A reader could infer measured poor overlap and a variance adjustment from a method that supplied no such measurement. The appended note mitigates the error but leaves contradictory explanations. No error in the final label or variance is shown.
+
+**Suggested fix.** Select the explanation from the measured versus unavailable branch and preserve any independent option mismatch. Use the same distinction in the plain summary.
+
+**Related.** X151-F5 motivated the sparse-arm override. EFA-007 addresses the guide's prediction of the final label. Correcting that guide alone leaves the erroneous explanation in the returned result.
+
+---
+
 ## Scale-envelope table
 
 For eight numeric routes, the primary measurements below use the [dedicated Linux ladder](external-follow-up-audit/H-L0-results.md#direct-measurements). L0 fits on five selected columns after receiving the full input. Each row gives the warm overhead slopes across n at 100 columns and across p at 100k rows. All eight reached both axis endpoints. For three with an additional joint endpoint the table gives its peak. Elsewhere the two peaks follow the two sizes in order. Read each GB figure as sampled absolute fit RSS in decimal units and the accompanying multiple as the rise above that repeat’s baseline divided by design bytes. This ratio cannot establish how many arrays coexisted. Plan agreement refers to learner counts, with separate cold and warm times in the linked records. Scope is limited to the specified target, learner and visit counts.
@@ -6165,10 +6246,10 @@ Run `python -B external-review/external-follow-up-audit/probes/R/variants.py` fo
 | X153-F8 | [Cold pilots](external-follow-up-audit/R-res-early-pilots.md) No targeted fit or submodel retained at 5k × 20 | Cache and path share backing arrays in all four. Larger attribution open | — |
 | X154-F1 | [Pilot](external-follow-up-audit/R-scale-pilot-results.md) The 10k x 100 selection refused before a learner at 601.7 GiB predicted | [Integer codes](external-follow-up-audit/R-res-early-fixed-results.md) cut 127,082 bias columns to 10,898. First learner reached, then deliberate stop | — |
 | X154-F2 | [Cold pilots](external-follow-up-audit/R-res-early-pilots.md) 600 × 20 codes and categories completed 75/75 learner fits each | Solver used 50 full grids and ten short prefixes in each. 1k × 20 open | EFA-109 |
-| X154-F6 | Related checks 1 passed, full replay unverified | Unverified | — |
+| X154-F6 | [Archived classifier refused](external-follow-up-audit/R-recovered-effects-results.md) before learner calls | Pipeline and continuous variant refused. Regressor made 30 fits | — |
 | X155-F1 | [Pilot](external-follow-up-audit/R-scale-pilot-results.md) Plan and fit refused 1,073,741,825 columns | Contrast also refused. [Narrow mean and contrast](external-follow-up-audit/R-res-early-fixed-results.md) both planned and fitted | — |
 | X155-F2 | [Pilot](external-follow-up-audit/R-scale-pilot-results.md) Both refused the declared 5,764,802-column tensor | Same refusal within a sieve. [Two-factor controls](external-follow-up-audit/R-res-early-fixed-results.md) fitted both ways | — |
-| X155-F4 | Related checks 2 passed, full replay unverified | Unverified | — |
+| X155-F4 | Regimen tuning variants demoted. Both default point controls experimental, point comparison inconclusive | No false support seen. Separate sieve and count explanation defects | EFA-118, EFA-119 |
 | X155-F5 | [Light pilot](external-follow-up-audit/R-res-early-light.md) At 10k × 100 the declared Riesz bases retained no joint category tuples | Codes and categories both checked. Larger replay open. Continuous storage differs from the historical issue | EFA-113, EFA-114 |
 | X156-F1 | Single shift refused with both references | Single scale policy refused. Two shifts fitted | — |
 | X156-F6 | Classifier refused bounded continuous outcome in all five cases | Pipeline refused too. Binary controls fitted | — |
