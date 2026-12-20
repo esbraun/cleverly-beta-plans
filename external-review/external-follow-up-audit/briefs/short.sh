@@ -17,6 +17,7 @@ git -C library remote add origin https://github.com/esbraun/cleverly-tmle.git
 git -C library config remote.origin.promisor true
 git -C library config remote.origin.partialclonefilter blob:none
 paths=(src)
+if [[ $job == dose-pilot ]]; then paths+=(tests/studies); fi
 if [[ $job == pages ]]; then paths+=(docs tests/unit); fi
 if [[ $job == scope || $job == evidence || $job == support-* ]]; then
     git -C library sparse-checkout set --no-cone '/*' '!/*/' '/src/' '/docs/' '/tests/' \
@@ -123,6 +124,12 @@ case "$job" in
     evidence) source briefs/evidence.sh ;;
     support-*) source briefs/support.sh ;;
     historical-*) source briefs/historical.sh ;;
+    dose-pilot)
+        test -f ../library-audit-2026-12-06/evidence/X158/probes/common.py
+        test -f ../library-audit-2026-12-06/evidence/X158/studies/a1/law.py
+        mkdir runs/R-dose
+        one dose-pilot runs/R-dose/pilot 900 probes/R/dose.py pilot "$root"
+        test "$(cat runs/R-dose/pilot.status)" = 0 ;;
     policy-*) source probes/R/policy.sh ;;
     rscale-*) source probes/R/scale.sh ;;
     odds-*) source probes/R/odds.sh ;;
