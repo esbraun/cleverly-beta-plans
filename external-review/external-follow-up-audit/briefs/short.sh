@@ -164,6 +164,15 @@ case "$job" in
         test "$(cat "runs/H-ladder-2/summary-$3.status")" = 0
         test ! -s "runs/H-ladder-2/summary-$3.stderr"
         test "$(wc -l < "runs/H-ladder-2/summary-$3.jsonl")" = 88 ;;
+    scale-buffer)
+        export PYTHONHASHSEED=0
+        for route in control med imed; do
+            file="runs/H-ladder-2/buffer-$route"
+            one "h-buffer-$route" "$file" 300 probes/H1/buffer.py "$route"
+            test "$(cat "$file.status")" = 0
+            test ! -s "$file.stderr"
+            test "$(wc -l < "$file.jsonl")" = 3
+        done ;;
     scale-mid-summary)
         one h-mid runs/H-ladder-2/release-mid 120 probes/H1/axis_mid.py
         test "$(cat runs/H-ladder-2/release-mid.status)" = 0 ;;
