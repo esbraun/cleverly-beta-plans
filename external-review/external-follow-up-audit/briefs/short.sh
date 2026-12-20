@@ -216,6 +216,9 @@ case "$job" in
         one dose-check runs/R-dose/check 120 probes/R/dose_check.py
         test "$(cat runs/R-dose/check.status)" = 0 ;;
     long-sampling-*) source briefs/R-long-sampling.sh ;;
+    long-read165)
+        one long-read165 runs/R-long-x165/read165 480 -I probes/R/long_sampling_read165.py
+        test "$(cat runs/R-long-x165/read165.status)" = 0 ;;
     long-*) source probes/R/long.sh ;;
     policy-*) source probes/R/policy.sh ;;
     res-late-*) source probes/R/res_late.sh ;;
