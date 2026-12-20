@@ -292,7 +292,7 @@ Send one message to the row thread with:
 
 - the shard, the plans branch and its last commit, `RUN` and `D2_REV`;
 - per block and sub-block, the number of units done and the draws in them;
-- each `cap-stop-*.json` file, and how many units it lists;
+- each `cap-stop-*.json` file, and how many units it lists the first time it appears (a relaunch rewrites the file to list every unit, so copy the first count into your progress note before any relaunch);
 - the shard's core-hours (the poll's figure);
 - `$DONE`'s exit code;
 - the number of relaunches, and why each one happened.
