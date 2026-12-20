@@ -20,4 +20,4 @@ Trace Shift through _support.py lines 4319–4320 to the T21 row in _support_row
 ## Acceptance criteria
 
 - Tie support to the measured policy including cap and shift. State what any additional range of shifts relies on. Require appropriate interval evidence for any extension.
-- Pin the matched +0.5 control, the changed shift at fixed resolution, the separate uncapped shift and the non-shift refusal. Check both mean and contrast and preserve extrapolation warnings.
+- Pin the matched +0.5 control, the changed shift at fixed resolution, the separate uncapped shift and the non-shift Scale estimates and intervals with fit-wide experimental status. Check both mean and contrast and preserve extrapolation warnings.

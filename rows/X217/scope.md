@@ -20,4 +20,4 @@ Inspect the P2 assignment at _support_rows.py lines 4479–4525 and option_outco
 ## Acceptance criteria
 
 - Separate ATE from risk and odds ratio evidence for each fitting mode. Treat unmeasured intervals as experimental pending target-specific evidence.
-- Test both ratios alone and with ATE. Verify the ATE positive control, experimental ATT and any downstream contrasts. Preserve the exact-law training checks.
+- Test both ratios alone and with ATE. Verify the ATE positive control, experimental ATT and any downstream contrasts. Preserve the exact-law training checks. Correct the technical reference and the option evidence page to match the measured targets.

@@ -20,4 +20,4 @@ Trace the P2 assignment at _support_rows.py lines 4558–4599 against option_tre
 ## Acceptance criteria
 
 - Condition support on the measured effect and fitting mode. Require target-specific evidence for any claimed ratio calibration.
-- Test each ratio alone and with ATE. Preserve the ATE control and experimental ATT. Check downstream contrasts and keep invalid-restriction checks separate.
+- Test each ratio alone and with ATE. Preserve the ATE control and experimental ATT. Check downstream contrasts and keep invalid-restriction checks separate. Correct the technical reference and the option evidence page to match the measured targets.
