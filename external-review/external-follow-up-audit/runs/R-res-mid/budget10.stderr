@@ -1,0 +1,6 @@
+18:23:29 walk plan {"kept_blocks": 82, "blocks": 455, "block_units": 22, "walk_grid": 3790, "predicted_peak_bytes": 186285824, "predicted_phase": "off_grid", "peak_rss_before_walk": 631312384}
+18:23:34 continuous-time walk pass 1 (initial, after 0 accepted steps): 4.573 s, 0 steps replayed so far, 82 of 455 blocks kept
+18:23:50 continuous-time walk pass 2 (step, after 1 accepted steps): 15.672 s, 0 steps replayed so far, 82 of 455 blocks kept
+18:24:08 continuous-time walk pass 3 (step, after 1 accepted steps): 18.174 s, 373 steps replayed so far, 82 of 455 blocks kept
+18:24:26 continuous-time walk pass 4 (step, after 2 accepted steps): 17.681 s, 746 steps replayed so far, 82 of 455 blocks kept
+18:24:46 continuous-time walk pass 5 (final, after 2 accepted steps): 20.167 s, 1492 steps replayed so far, 82 of 455 blocks kept
