@@ -99,7 +99,9 @@ Next X230, order 213. Check current plans main first.
   See [D reconciliation](D-verified.md) and [review](reviews/D2.md). D-011 and
   D-012 independently confirmed S3 provenance, EFA-039 and EFA-040. No repeats.
   [B2 pilot approved](briefs/B2-pilot-release.md) at 2fb314e5492c3bc909265f550d3012e6298f16b4,
-  pilot only, in progress from 19:17 Pacific, three hours. Hold main pending pilot and another release.
+  [six completed stages](B2-pilot-results.md), seven verified backups.
+  Worker and disk removed. [Wide release plan](briefs/B2-wide-release.md)
+  at 2bbaab2796f awaiting independent review.
 - X151 [main release](briefs/R-main-a.md) after independent acceptance of
   [the 54-fit excluded pilot](runs/R-primary-sampling/pilot) and both synthetic
   checks. Use the same frozen SHA as the evidence wave for all 70,100 attempts,
@@ -136,13 +138,19 @@ Next X230, order 213. Check current plans main first.
   ratios without Z. [Policy results](R-policy-results.md) integrated as EFA-041 to 044.
   [Historical resource pilots](briefs/R-scale.md) cleared independent review at
   cc075c982eafd9c40a3ba14da19d9d3093ab4b24. First 18 checks only, one hour,
-  unstarted. Check stage records and stderr even on zero exit. The original rank
+  active since 19:50 Pacific. Check stage records and stderr even on zero exit. The original rank
   instrumentation starts after planning. No planning peak conclusion.
   [X158 excluded dose pilot](briefs/R-dose-release.md) approved at
   7956b9081a8211ce0807d8f1ace4e8edd73caeee. Include archived X158
   probes and studies/a1 in the sparse plans checkout. All 56 pilot attempts completed,
-  outputs at f4a595d449f, worker and disk removed. Read-only dose-summary approved at 97044bbb18c, next.
-  No main release.
+  outputs at f4a595d449f, worker and disk removed.
+  Read-only [dose summary](runs/R-dose/check.jsonl) all 56 attempts and 27
+  planning rows, no alerts. Both backups verified and worker and disk removed.
+  [Reviewed pilot](R-dose-pilot-results.md). [Proposed worker](briefs/R-dose-worker.md)
+  rejected for a degenerate control, fixed before any launch. Independent review
+  approved synthetic smoke only at 9cd9868c5b4e270359dd25323c74a84317434d9c.
+  Use that same revision throughout dose assignments after any further release.
+  Include the same archival directories as for dose-pilot in each sparse checkout.
   [R-long](briefs/R-long.md) at 6463a64f87 needs two hours on its own worker.
 - The [second timing ladder](briefs/H-ladder-2.md) cleared review for controls
   and early batch only at 200b0c4459. Use 788fe1b41a00a224c0bc7f066ae5b2f068dba4b2,
@@ -155,8 +163,23 @@ Next X230, order 213. Check current plans main first.
   19:22 Pacific) and light-wide (38 cells, 19:29 Pacific) from this commit on separate 3-hour
   workers. See [scale decisions](H-ladder-results.md). No edge or joint release
   without the [midpoint check](briefs/H-ladder-mid-review.md) and review.
-- [Longitudinal pilot](briefs/R-long-sampling.sh) still in design. Do not run
-  pending independent review. The remaining fixed replays, notebook and
+- [Longitudinal pilot](briefs/R-long-sampling-pilot.md) approved at
+  9a2998a7e749f1e996e971a58821367f5ae463e3. Completed all 176 attempts, 178
+  records at b1135aea274. Two verified packets, worker and disk removed.
+  Read-only gates pending. Require 500 supported issued intervals before a
+  supported main alarm. The eight conditional examples cannot check tail mass.
+- [Core diagnostics](F-core-results.md) ran once at
+  2b1df93d1b2ecfddcb53a351298dcab71af63505 and finished at d9b5b7793b2.
+  Two verified backups, worker and disk removed. Keep both variance misses
+  against the incomplete expectation. Test the omitted leverage factor using
+  the [existing transcript](briefs/F-core-variance.md) with no refit. The
+  [worked examples](briefs/G-worked.md) reviewed at the same input SHA share
+  a one-hour assignment with that arithmetic at 06371a669aaf7a9a7c1e1e4e02b52bcd3151d8cf.
+  The pension calculation verifies the multiplier for given scales. Check
+  DVDS mutations above one. Continue only unstarted parts on interruption.
+- [Post-fit smoke](briefs/H-post-pilot.md) independently approved at
+  2b1df93d1b2ecfddcb53a351298dcab71af63505, two hours. Only five cold
+  cells. Review before the 66 pilot cells or heavy L1 refutations. The remaining fixed replays, notebook and
   resource pilots stay queued behind the current assignments.
 
 ## Outstanding
