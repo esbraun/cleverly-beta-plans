@@ -133,12 +133,12 @@ A “no” with insufficient evidence means I would withhold clearance. A journe
 
 | family or tool | high-stakes ready? (yes / with stated caveats / no) | validity | seams | scale envelope reached? | decisive findings |
 | --- | --- | --- | --- | --- | --- |
-| Point TMLE, continuous ATE | no | coverage .640 and .740 with skew, .7438 at p/n=.5 | printed guidance omits bound requirement, width warning absent from export | 1M × 300 numeric L0 | EFA-001, EFA-054, EFA-064 |
-| Point TMLE, binary ATE | with stated caveats | .950 coverage on rare binary law, .706 on p/n=.5 with experimental warning, [X182-F5](external-follow-up-audit/R-bounds-next-main-results.md) .83900–.96650 entirely experimental | verify correction bound and percentile refit count | partial | EFA-002, EFA-024, EFA-104 |
+| Point TMLE, continuous ATE | no | coverage .640 and .740 with skew. At p/n=.5, .7438 in the supported ridge case and [.706](external-follow-up-audit/probes/E/main-5.json) with experimental status and a positivity warning | printed guidance omits bound requirement, width warning absent from export | 1M × 300 numeric L0 | EFA-001, EFA-054, EFA-064 |
+| Point TMLE, binary ATE | with stated caveats | .950 coverage on rare binary law, [X182-F5](external-follow-up-audit/R-bounds-next-main-results.md) .83900–.96650 entirely experimental | verify correction bound and percentile refit count | partial | EFA-002, EFA-024, EFA-104 |
 | Point CV-TMLE and DR-TMLE | no | identities and controls only | T03.binary cites a fold-targeted study. D08 misstates the role of a study and D10 misplaces a failed result | no | F, R, EFA-049, EFA-051, EFA-052, EFA-053, EFA-075–078, EFA-091–092, EFA-105 |
 | Risk and odds ratios, population summaries | no | option studies evaluated ATE | RR and OR can inherit ATE support | no | EFA-034, EFA-036 |
-| ATT, ATC and clustered point fits | no | ATT .92875 and .93719 in steep tails, ATE .9004 with 26 unequal sites | text reference can crash, clustered ATT measurements omitted | no | EFA-003, EFA-030, EFA-055, X151-F16 |
-| Missing outcomes and sampling weights | with stated caveats | B1 experimental, X151 risk remains | ordinary composite support exceeds measured targets | 200k × 150 core fits | B1, EFA-056 |
+| ATT, ATC and clustered point fits | no | ATT .92875 and .93719 in steep tails, ATE .9004 with 26 unequal sites. [att6 without cluster ID](external-follow-up-audit/R-primary-results.md) .90143 experimental and .93257 supported | text reference can crash, historical SE range lacks context | no | EFA-003, EFA-030, EFA-055, EFA-106, X151-F16 |
+| Missing outcomes and sampling weights | no | B1 experimental, X151 risk remains | ordinary composite support exceeds measured targets | 200k × 150 core fits | B1, EFA-056 |
 | Two-phase, case-control and replicate designs | no | targeted regression and fixed ratio checks | Design I OR support and two evidence-page defects | no | R, EFA-057, EFA-058, EFA-059 |
 | Collaborative TMLE | no | no independent coverage | search warning correct, width misdescribed, stale limits | partial | EFA-047, EFA-076, EFA-077, EFA-090 |
 | Adaptive TMLE, trial augmentation | with stated caveats | single shifted control law, experimental | model inventory, S6 learner and transformed interval wording | no | EFA-008, EFA-015, EFA-018, EFA-086 |
@@ -156,12 +156,13 @@ A “no” with insufficient evidence means I would withhold clearance. A journe
 | Auxiliary IPW, adaptive IPTW, g-computation, parametric g-formula | no | fixed comparisons only | incorrect forest labels and one-step explanation | no | A, EFA-062, EFA-063 |
 | Ingestion, learners and execution options | with stated caveats | checked changes of representation | label failures, misleading refusals and nested pipeline crashes | no | EFA-003, EFA-011, EFA-019, EFA-068–071 |
 | Registered evidence, eight studies | with stated caveats | 92 primary values agree within numerical precision, 61 of 62 controls distinguish the matched positive | survival table omissions and stale threshold notes | outside this check | EFA-025, EFA-026, EFA-027 |
-| Support and interval status | no | misses outcome tails, correction setting and bootstrap count | [misassigned survival limits](external-follow-up-audit/reviews/D2.md) | no | EFA-001, EFA-002, EFA-024, EFA-028, EFA-029, EFA-033–040, EFA-044 |
-| Diagnostics, validation and assessment | with stated caveats | no overall clearance from model inventory | first call can dominate | exceeded fit | EFA-008, EFA-006 |
+| Support and interval status | no | misses outcome tails, correction setting, bootstrap count and target or level restrictions | [misassigned survival limits](external-follow-up-audit/reviews/D2.md) | no | EFA-001, EFA-002, EFA-024, EFA-028, EFA-029, EFA-033–040, EFA-044, EFA-103–105, EFA-107 |
+| Diagnostics, validation and assessment | with stated caveats | no overall clearance from model inventory | first call can dominate, learner checks repeat extrapolation warnings | exceeded fit | EFA-008, EFA-006, EFA-108 |
 | Balance, positivity and influence | with stated caveats | descriptive in pilots | check effective sizes | no | B1 |
 | E-value | with stated caveats | worked examples agree | equal-strength claim misleading | cached reads only | EFA-004, EFA-009 |
 | Omitted-variable benchmarking | with stated caveats | exact center, grid and 401(k) point bounds agree within fit | wrong denominator in guide | no | EFA-005 |
-| Marginal sensitivity and missingness tilts | with stated caveats | exact examples and catheterization crossings | zero or neutral settings agree | no | G |
+| Marginal sensitivity | with stated caveats | exact examples and catheterization crossings | neutral settings agree | no | G |
+| Missingness tilts | no | validation extends beyond measured signed shifts and levels | descriptive warning lost in export and docstring misstates interval spread | no | EFA-098, EFA-099, EFA-103 |
 | Simulated confounding, tipping and other sensitivity | no | incomplete coverage | impossible tie sets | exponential table before refits | EFA-020 |
 | Refutation and negative controls | no | [12 screens and controls](external-follow-up-audit/G-results.md), only 10 untied null reassignments. [Band placebos](external-follow-up-audit/G-band-main-results.md) .0528 and .0552 clean rejection rates | density route gets a calibrated pass, conflicting null explanations | hospital default draws completed | EFA-012, EFA-079–082 |
 | Plots and annotations | no | checked arm direction and selected status notes | reference method and custom quotient labels | forest timed | EFA-004, EFA-021, EFA-062, EFA-084, B1, B5 |
