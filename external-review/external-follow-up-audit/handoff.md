@@ -65,8 +65,8 @@ X248–250 at 8157d9d6869 for EFA-065–067 in 92fe604701c. Seven more
 diagnostics and guide issues since #1757. EFA-068–071 at 7db3afd380d
 have X251–254 via [PR #1759](https://github.com/esbraun/cleverly-beta-plans/pull/1759)
 at 75b437986e2. EFA-072–078 at 3d5a2fa0d6a have priority rows X255–X261
-on external/evidence-1220 at f29d4ce58b2 for independent review.
-78 confirmed, including 17 S1 and six S2. Next X262, order 245 after merge. Check main first.
+via [PR #1760](https://github.com/esbraun/cleverly-beta-plans/pull/1760) at 0812b48b301.
+78 confirmed, including 17 S1 and six S2. Next X262, order 245. Check main first.
 
 - The interrupted work is preserved at 2ecef9f4e98. G.md supersedes G-startup.md.
   Keep Windows, [first Linux replay](runs/R-cloud/) and [independent witness](reviews/R/)
@@ -527,6 +527,22 @@ on external/evidence-1220 at f29d4ce58b2 for independent review.
   Check each gate and all five outcomes before the next assignment.
   Keep the once-only sampled refutation for the largest eligible ATE
   and await review. Last budget report 144 VM-hours unreserved.
+
+## December 20 · 00:39 Pacific
+
+- All 78 roadmap rows merged with green checks. Preserved closed or older
+  logs under archive/tracker-history.md. PR #1731 body updated through #1760.
+  New status cells abbreviate the shared priority designation only.
+- [iQuit example](briefs/G-iquit.md) cleared on 83307ce065439604534a84f0b0062186da42979a.
+  One hour tilt-iquit. [Paired availability](briefs/A-availability.md)
+  cleared on 08a3a838885d75a27ee31491f15b45b8c9bc92cc after fixing
+  the single end-of-study outcome in the panel fixture. One hour a-availability.
+  [Postfit](briefs/C-postfit.md) follows independent preflight only. Use
+  distinct private worker names. Preserve nonzero results for adjudication.
+- B2 at 300k passed the ATE, EP and rule gates. Gain in progress. Twin-d
+  first 100 chunks verified. Dose a4 through 252 matched. Preserve all
+  results before retirement. Use the first available slot for iQuit,
+  then paired availability. Read X164 once all eight assignments are verified.
 
 ## Outstanding
 
