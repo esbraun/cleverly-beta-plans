@@ -6,11 +6,11 @@
 - PyPI version checked: 0.2.11 in A. All other probes used the pinned 0.2.11 source.
 - Machine: Windows 11 build 26300, 10 cores / 16 logical processors, 31.7 GiB RAM. Python 3.13.18, NumPy 2.5.5, pandas 3.1.2, SciPy 1.18.1, scikit-learn 1.10.0, CatBoost 1.2.10, LightGBM 4.7.0, PyArrow 26.0.1, polars 2.2.0, matplotlib 3.11.2. Native BLAS, MKL and OpenMP threads set to 1.
 - Continuation: Debian 12 x86-64, eight vCPUs, 32 GiB, one thread per numerical library. See [independent replay](external-follow-up-audit/runs/wave-hospital.txt), [hospital environment](external-follow-up-audit/runs/B1-1/packages.txt) and [pages](external-follow-up-audit/runs/wave-pages.txt) for separate package versions.
-- Time spent: approximately 1.5 hours for the first pass and 8 hours 43 minutes of continuation through 00:50 Pacific on December 20. Workstreams in progress include A, B1–B6, C, D, E, F, G, H1, H2 and R, with partial scope as recorded below.
+- Time spent: approximately 1.5 hours for the first pass and 9 hours 6 minutes of continuation through 01:13 Pacific on December 20. Workstreams in progress include A, B1–B6, C, D, E, F, G, H1, H2 and R, with partial scope as recorded below.
 
 ## Summary
 
-I would not rely on a `supported` label alone for a high-stakes decision. In two randomized cost examples with a true increase of 0.25, nominal 95% intervals covered 64% and 74% of the time, with no inference warning on any miss. Coverage on a Gaussian comparison was 95.6%. Other randomized examples exposed undercoverage with many predictors (74.38%) and with treatment benefits concentrated in a few sites (90.04%). The high-dimensional fit warns about narrow intervals in print, but its exported table retains support without that warning. A survival analysis reported 12% relapse where its own fitted risk was 8%, and an equivalent recoding could give a supported effect modifier to a subgroup with no treatment variation. Across several methods, support extends beyond measured targets or settings, including bootstrap intervals based on three usable refits. Two sensitivity explanations can make confounding look less plausible than the calculations justify. On the checked examples, the point influence curve, fold separation, selected sensitivity formulas and several explicit refusals behaved as expected. The remaining scale, historical and option checks limit conclusions about other configurations.
+I would not rely on a `supported` label alone for a high-stakes decision. In two randomized cost examples with a true increase of 0.25, nominal 95% intervals covered 64% and 74% of the time, with no inference warning on any miss. Coverage on a Gaussian comparison was 95.6%. Other randomized examples exposed undercoverage with many predictors (74.38%) and with treatment benefits concentrated in a few sites (90.04%). The high-dimensional fit warns about narrow intervals in print, but its exported table retains support without that warning. A survival analysis reported 12% relapse where its own fitted risk was 8%, and an equivalent recoding could give a supported effect modifier to a subgroup with no treatment variation. Across several methods, support extends beyond measured targets or settings, including bootstrap intervals based on three usable refits. Both point and longitudinal placebo tests passed on a density method excluded by the cited calibration study. Two sensitivity explanations can make confounding look less plausible than the calculations justify. On the checked examples, the point influence curve, fold separation, selected sensitivity formulas and several explicit refusals behaved as expected. The remaining scale, historical and option checks limit conclusions about other configurations.
 
 | id | severity | confidence | lens | area | title |
 | --- | --- | --- | --- | --- | --- |
@@ -31,6 +31,7 @@ I would not rely on a `supported` label alone for a high-stakes decision. In two
 | EFA-055 | S1 | confirmed | validity | POINT | Supported intervals cover 90.04% when treatment benefits are concentrated in a few sites |
 | EFA-056 | S1 | confirmed | validity | SUPPORT | Composite TMLE inherits support for arm means and ratios measured under DR-TMLE |
 | EFA-057 | S1 | confirmed | validity | SUPPORT | Design I case-control odds ratios receive the risk ratio's validation label |
+| EFA-081 | S1 | confirmed | seam | REFUTE | Band placebo checks can pass using a density method excluded by their calibration study |
 | EFA-003 | S2 | confirmed | seam | POINT | Clustered point fits can crash or change intervals when arm labels change |
 | EFA-004 | S2 | confirmed | seam | DOCS | The quickstart rules out confounding that its own E-value plot allows |
 | EFA-005 | S2 | confirmed | seam | DOCS | The guide credits W1 with explaining 99.5% of residual variation when it explains about 50% |
@@ -83,6 +84,7 @@ I would not rely on a `supported` label alone for a high-stakes decision. In two
 | EFA-077 | S3 | confirmed | seam | DOCS | Five method pages give earlier readings as current results |
 | EFA-079 | S3 | confirmed | seam | REFUTE | The longitudinal band placebo narrative understates the rejection count |
 | EFA-080 | S3 | confirmed | seam | REFUTE | The validation reference incorrectly promises a descriptive reading after a classifier change |
+| EFA-082 | S3 | confirmed | seam | REFUTE | The band placebo report describes treatment as both independent of covariates and dependent on them |
 | EFA-044 | S4 | confirmed | seam | SUPPORT | Rounding makes a dose support floor appear smaller than itself |
 | EFA-013 | S4 | confirmed | seam | DOCS | Two examples print an outdated upper confidence limit |
 | EFA-065 | S4 | confirmed | seam | DOCS | The introductory assessment omits a deferred learner check |
@@ -97,7 +99,7 @@ I would not rely on a `supported` label alone for a high-stakes decision. In two
 
 **Finding map**
 
-E-001 → EFA-001 · D-001 → EFA-002 · C-001 → EFA-003 · A-003 → EFA-004 · G-001 → EFA-005 · H2-001 → EFA-006 · A-001 → EFA-007 · B3-001 → EFA-008 · B5-001 → EFA-009 · B6-001 → EFA-010 · C-002 → EFA-011 · G-002 → EFA-012 · A-002 → EFA-013 · B5-201 → EFA-014 · B3-201 → EFA-015 · R-101 → EFA-016 · B2-101 → EFA-017 · B3-101 → EFA-018 · C-101 → EFA-019 · H2-101 → EFA-020 · B6-101 → EFA-021 · B6-102 → EFA-022 · B6-103 → EFA-023 · D-002 → EFA-024 · F-001 → EFA-025 · F-002 → EFA-026 · F-003 → EFA-027 · D-004 → EFA-028 · D-006 → EFA-029 · R-102 → EFA-030 · R-103 → EFA-031 · R-104 → EFA-032 · D-003 → EFA-033 · D-005 → EFA-034 · D-007 → EFA-035 · D-008 → EFA-036 · D-009 → EFA-037 · D-010 → EFA-038 · D-011 → EFA-039 · D-012 → EFA-040 · R-105 → EFA-041 · R-106 → EFA-042 · R-107 → EFA-043 · R-108 → EFA-044 · R-109 → EFA-045 · R-110 → EFA-046 · R-111 → EFA-047 · R-112 → EFA-048 · D-013 → EFA-049 · R-113 → EFA-050 · D-014 → EFA-051 · D-015 → EFA-052 · D-016 → EFA-053 · E-002 → EFA-054 · E-003 → EFA-055 · D-017 → EFA-056 · D-018 → EFA-057 · D-019 → EFA-058 · D-020 → EFA-059 · D-021 → EFA-060 · D-022 → EFA-061 · C-102 → EFA-062 · C-103 → EFA-063 · E-004 → EFA-064 · A-101 → EFA-065 · A-102 → EFA-066 · A-103 → EFA-067 · C-104 → EFA-068 · C-105 → EFA-069 · C-106 → EFA-070 · C-107 → EFA-071 · A-104 → EFA-072 · A-105 → EFA-073 · A-106 → EFA-074 · D-023 → EFA-075 · D-024 → EFA-076 · D-025 → EFA-077 · D-026 → EFA-078 · G-003 → EFA-079 · G-004 → EFA-080
+E-001 → EFA-001 · D-001 → EFA-002 · C-001 → EFA-003 · A-003 → EFA-004 · G-001 → EFA-005 · H2-001 → EFA-006 · A-001 → EFA-007 · B3-001 → EFA-008 · B5-001 → EFA-009 · B6-001 → EFA-010 · C-002 → EFA-011 · G-002 → EFA-012 · A-002 → EFA-013 · B5-201 → EFA-014 · B3-201 → EFA-015 · R-101 → EFA-016 · B2-101 → EFA-017 · B3-101 → EFA-018 · C-101 → EFA-019 · H2-101 → EFA-020 · B6-101 → EFA-021 · B6-102 → EFA-022 · B6-103 → EFA-023 · D-002 → EFA-024 · F-001 → EFA-025 · F-002 → EFA-026 · F-003 → EFA-027 · D-004 → EFA-028 · D-006 → EFA-029 · R-102 → EFA-030 · R-103 → EFA-031 · R-104 → EFA-032 · D-003 → EFA-033 · D-005 → EFA-034 · D-007 → EFA-035 · D-008 → EFA-036 · D-009 → EFA-037 · D-010 → EFA-038 · D-011 → EFA-039 · D-012 → EFA-040 · R-105 → EFA-041 · R-106 → EFA-042 · R-107 → EFA-043 · R-108 → EFA-044 · R-109 → EFA-045 · R-110 → EFA-046 · R-111 → EFA-047 · R-112 → EFA-048 · D-013 → EFA-049 · R-113 → EFA-050 · D-014 → EFA-051 · D-015 → EFA-052 · D-016 → EFA-053 · E-002 → EFA-054 · E-003 → EFA-055 · D-017 → EFA-056 · D-018 → EFA-057 · D-019 → EFA-058 · D-020 → EFA-059 · D-021 → EFA-060 · D-022 → EFA-061 · C-102 → EFA-062 · C-103 → EFA-063 · E-004 → EFA-064 · A-101 → EFA-065 · A-102 → EFA-066 · A-103 → EFA-067 · C-104 → EFA-068 · C-105 → EFA-069 · C-106 → EFA-070 · C-107 → EFA-071 · A-104 → EFA-072 · A-105 → EFA-073 · A-106 → EFA-074 · D-023 → EFA-075 · D-024 → EFA-076 · D-025 → EFA-077 · D-026 → EFA-078 · G-003 → EFA-079 · G-004 → EFA-080 · G-005 → EFA-081 · G-006 → EFA-082
 
 ## Confidence scorecard
 
@@ -135,7 +137,7 @@ A “no” with insufficient evidence means I would withhold clearance. A journe
 | Omitted-variable benchmarking | with stated caveats | exact center, grid and 401(k) point bounds agree within fit | wrong denominator in guide | no | EFA-005 |
 | Marginal sensitivity and missingness tilts | with stated caveats | exact examples and catheterization crossings | zero or neutral settings agree | no | G |
 | Simulated confounding, tipping and other sensitivity | no | incomplete coverage | impossible tie sets | exponential table before refits | EFA-020 |
-| Refutation and negative controls | with stated caveats | [12 screens and controls](external-follow-up-audit/G-results.md), only 10 untied null reassignments | alias, band size and classifier condition misreported | no | EFA-012, EFA-079, EFA-080 |
+| Refutation and negative controls | no | [12 screens and controls](external-follow-up-audit/G-results.md), only 10 untied null reassignments | density route gets a calibrated pass, conflicting null explanations | hospital default draws completed | EFA-012, EFA-079–082 |
 | Plots and annotations | no | checked arm direction and selected status notes | reference methods labeled TMLE | forest timed | EFA-004, EFA-021, EFA-062, B1, B5 |
 | Summaries, tables and persistence | with stated caveats | selected numeric round trips | control wording, E-value, adaptive form and cross-fitting advice | no | EFA-012, EFA-004, EFA-063, EFA-064 |
 | Contrasts, covariance and bands | no | fixed repeated-band comparisons | direct helper disagrees with fitted route, B6 drops band status | no | EFA-021–023, EFA-045, EFA-046 |
@@ -960,6 +962,43 @@ Expected the RR alone to read supported. Both ratios cited `case-control-known-p
 **Related.** EFA-034 and EFA-036 involve different assignments of P2. X151-F5 concerns sparse-arm inference. X182-F13 and F14 concern cluster imbalance and count. The demonstrated design I fits are independent and both issued ordinary influence-curve intervals.
 
 **Independent check.** The [fresh GCP replay](external-follow-up-audit/runs/review-D-new-targets/targets.jsonl) reproduced all 33 original records byte for byte. The [independent review](external-follow-up-audit/reviews/D-new-targets-challenge.md) reconciles the measured outputs and negative controls. These are fixed-sample label checks with seed 712, without a new coverage estimate.
+
+---
+
+### EFA-081: Band placebo checks can pass using a density method excluded by their calibration study
+
+- **Severity:** S1
+- **Confidence:** confirmed by independent reproduction
+- **Lens:** seam
+- **Area:** REFUTE
+- **Component:** Band-rank placebo verdict, point and three-node longitudinal shifts
+- **Location:** [Study limitations](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/refuter-calibration-band.md#L149-L152). The density reading “stays descriptive”. See `src/cleverly/validation/_interpretation.py:386–452,539–595,1000–1026,1694–1736,3067–3082` and `src/cleverly/validation/refute.py:4600–4613,5069–5097,6981–7014`.
+
+**What is wrong.** The two 20-refit checks returned `passed=True` with a scope sentence describing classifier calibration. Their parent fits report `actual_route="density"` and experimental effect estimates.
+
+**Why it is wrong.** Neither band study cell measured the density route. The registry sets `replicates=frozenset({20})` and `placebo_draws=frozenset({draw})`, but the configuration used to resolve the verdict leaves out the ratio method. The placebo null target of zero does not on its own assign an error rate to the t decision. The public result warns against interpreting the check as evidence against confounding, but does not identify this exclusion.
+
+**Reproduction.** Use the [fixed probe](external-follow-up-audit/probes/G/band_fixed.py) with the library root and its src on PYTHONPATH, as specified by the [brief](external-follow-up-audit/briefs/G-band-fixed.md). Run `python -B probes/G/band_fixed.py` from the audit directory with that import path, then `python -B probes/G/density_review.py` for the [independent comparison](external-follow-up-audit/briefs/G-density-review.md). The central calls reduce to
+
+~~~python
+for name, n, draw in (("PJ1", 2000, fixture.draw_point), ("LJ1", 3000, fixture.draw_panel)):
+    data = draw(n, seed=7)
+    fit = build(name, data.copy(deep=True), "density")  # fit seed 8
+    for count in (20, 4):
+        t = refute(fit, estimand=fixture.CELLS[name].estimand, tests=("placebo",),
+                   n_replicates=count, random_state=11)["placebo"]
+        print(fit.config.ratio_route.route, t.rung, t.verdict, t.passed)
+~~~
+
+Expected descriptive output at both counts. Observed L2 passed at 20 and L0 descriptive at four. See [point](external-follow-up-audit/runs/evidence/g-band-fixed.jsonl#L6-L7) and [longitudinal](external-follow-up-audit/runs/evidence/g-band-fixed.jsonl#L12-L13). The point fit warned about extrapolation. The longitudinal fit warned about sparse influence. Similar refit warnings occurred. Neither message addressed the eligibility of the placebo verdict.
+
+**Independent reproduction.** On [new point and longitudinal samples](external-follow-up-audit/runs/evidence/g-density-review.jsonl) with 2,400 and 2,800 rows, the density p-values were .136114 and .400321 at 20 refits. Both short and full summaries said passed. So did the test, table, report and Boolean conversion. At 19 refits the identical prefixes yielded descriptive reports, `passed=None` and a TypeError on Boolean conversion. Both classifier controls on each design received decisions. A [fresh reviewer](external-follow-up-audit/reviews/G-density-refute.md) checked the settings, registry, prior findings and warnings. The [independent probe](external-follow-up-audit/probes/G/density_review.py) matched all 158 refits to their reported estimates and standard errors. All 78 density refits used conditional density and all 80 classifier refits used classification. Neither experimental parent status nor the positivity and sparse-influence warnings on refits explained the missing calibration. The public [reference](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/validation-methods.md#L5339-L5382) reserves decisions for measured configurations or an exact reference. The [user guide](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/user-guide/refutation.md#L364-L376) recommends branching on the report field.
+
+**Impact.** Users can treat a descriptive result as having passed a calibrated test. The point or longitudinal treatment effect, its standard error, the effect of confounding and the operating characteristics of either placebo test are outside this comparison.
+
+**Suggested fix.** Include the actual ratio route in decision matching and restrict these two verdicts to the measured classifier method. Keep descriptive output and a precise explanation on unsupported routes.
+
+**Related.** EFA-080 concerns a change within the classifier method. EFA-012 concerns the meaning of a different negative control.
 
 ---
 
@@ -3559,6 +3598,36 @@ The first change removes the learner restriction under X129 PR 4. The second upd
 
 ---
 
+### EFA-082: The band placebo report describes treatment as both independent of covariates and dependent on them
+
+- **Severity:** S3
+- **Confidence:** confirmed
+- **Lens:** seam
+- **Area:** REFUTE
+- **Component:** Interpretation of a placebo with covariate-dependent treatment bounds
+- **Location:** `src/cleverly/validation/refute.py:4981–4994` returns `(_PLACEBO_SENTENCE, extra if extra.endswith(".") else extra + ".")`. See also `src/cleverly/validation/_band_placebo.py:85–90` and `tests/studies/refuter_calibration_band.py:133–136,290–302,312–329`.
+
+**What is wrong.** The shared condition says treatment is “independent of covariates and outcome”. The very next explanation says the placebo dose depends on covariates through the band. The first statement also travels with the calibration scope.
+
+**Why it is wrong.** The [band-rank specification](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/validation-methods.md#L4001-L4029) permutes positions. For PJ1, at a receiver with covariates w, the dose equals w₁ + .5w₂ + (2 + .75w₁)u. Holding w₁ and the distribution of donor positions u fixed, increasing w₂ by one shifts every possible received dose by .5. The intended point check can have a zero policy contrast while the dose still depends on covariates.
+
+**Reproduction.** Run `python -B probes/G/density_review.py` per [the brief](external-follow-up-audit/briefs/G-density-review.md). The [published classifier control](external-follow-up-audit/runs/evidence/g-density-review.jsonl#L1) already shows both statements. Inspect the [longitudinal control](external-follow-up-audit/runs/evidence/g-density-review.jsonl#L5) too. This persists independently of the density verdict. A minimal reading using the probe's helpers is
+
+~~~python
+fit = original(True, band.draw_point(2400, seed=4103), "classifier", True, 4201)
+report = refute(fit, tests=("placebo",), estimand="ate_policy[up vs natural course]",
+                n_replicates=20, random_state=4303)
+print(report["placebo"].conditions, report.summary().as_text())
+~~~
+
+**Impact.** An analyst may expect the check to remove a dependence the design deliberately retains and misread a rejection. The same summary explains the band, mitigating the error. No numerical discrepancy follows.
+
+**Suggested fix.** Replace the generic independence sentence for banded fits with a description of the position draw, receiving band and relevant null. Preserve the warnings about confounding and model limitations.
+
+**Related.** EFA-081 concerns verdict eligibility. Fixing that gate alone leaves this text on the published classifier.
+
+---
+
 ## Scale-envelope table
 
 The [algorithm derivations](external-follow-up-audit/H-theory.md) give the dimensions, paper sections and equations behind the estimator rows. These are grouped estimates of algorithmic work. For unmeasured methods the entries are planning dimensions only. A dash means unavailable. Journey sizes describe functional checks. Only the timed cells below have process-level measurements. Negative slopes for cached or short operations reflect noise and order effects. No hardware limit is inferred from them.
@@ -3588,7 +3657,7 @@ The [algorithm derivations](external-follow-up-audit/H-theory.md) give the dimen
 | E-value | scalar on available ratio, otherwise add retarget or fits | -0.478 / 0.099 after assess | 300k × 100 and 100k × 300 L0 | — | cache order limits interpretation | EFA-004, EFA-009 |
 | Omitted-variable sensitivity | n per moment plus optional short model fits for benchmarks | — | B1 and G | — | unjudged | EFA-005 |
 | Marginal, missingness and simulated confounding | multiple strengths, quantile fits or tilted expectations, extra fits per simulation | — | exact examples in G | — | unjudged | — |
-| Refutations, negative controls, placebos | model refits × draws and scenarios, plus scoring | — | reduced journey draws only | — | unjudged | EFA-012 |
+| Refutations, negative controls, placebos | model refits × draws and scenarios, plus scoring | — | 200k hospital, 60 default refits per target | — | observed counts | EFA-012, EFA-081 |
 | Forest plot | displayed estimates and labels | -0.147 / -0.322 | 300k × 100 and 100k × 300 L0 | — | drawing times vary | — |
 | Curve, calibration, ranking and sensitivity plots | plotted points and layers, optional sorting and computation of displayed quantities | — | journeys | — | unjudged | — |
 | Summaries, tables, contrasts, covariance and persistence | result size, n per influence product, bytes saved or restored | — | journeys | — | unjudged | — |
@@ -4464,7 +4533,7 @@ Run `python -B external-review/external-follow-up-audit/probes/R/variants.py` fo
 | [D](external-follow-up-audit/D.md) | 459 registered rows, 157 study declarations and committed grids, individual T01.binary and T02.binary fits, [seven limit calls](external-follow-up-audit/D-limits-results.md) | [Specific targets](external-follow-up-audit/D-new-targets-results.md), [supplementary study checks](external-follow-up-audit/D-supplement-results.md) and [G10](external-follow-up-audit/runs/evidence/scope-g10.jsonl) | [Reconciled](external-follow-up-audit/D-verified.md) 164 nonliteral matches and 285 extra records. Public fits cover selected changes only. Static flags can include refused combinations. Bias and coverage simulations belong to E |
 | [E](external-follow-up-audit/E.md) | Ordinary point TMLE ATE, [width and site contrasts](external-follow-up-audit/E-stress-plus-main-results.md) and [25-covariate confirmation](external-follow-up-audit/reviews/E-plus-confirm-challenge.md) | Prior X151 fixes | Generalization to other estimands or methods requires separate laws and checks |
 | [F](external-follow-up-audit/F.md) | Point EIF, two-fold learner separation, [three pairs of public fits at different memory budgets](external-follow-up-audit/F-public-memory-results.md) | [Independent checks of 92 values, 62 controls and the held-survival gates](external-follow-up-audit/F-continuation.md), [review](external-follow-up-audit/reviews/F-evidence.md) | Ninth exploratory law, every gate mutation and remaining changed paths. Registered reruns excluded. |
-| [G](external-follow-up-audit/G.md) | Binary point ATE, benchmark, negative controls, E-value and [tilt example](external-follow-up-audit/briefs/G-iquit.md) | refutation guide and point calibration study | [4,100 trials](external-follow-up-audit/G-results.md) completed. Limited untied reassignment evidence. [401(k)](external-follow-up-audit/G-pension-results.md) and [catheterization](external-follow-up-audit/briefs/G-rhc-diagnostic.md) comparisons use distinct fits or archived predictions. |
+| [G](external-follow-up-audit/G.md) | Binary point ATE, benchmark, negative controls, E-value and [tilt example](external-follow-up-audit/briefs/G-iquit.md) | refutation guide and point calibration study | [4,100 trials](external-follow-up-audit/G-results.md) completed. Limited untied reassignment evidence. [Two band designs](external-follow-up-audit/G-band-fixed-results.md) and [independent reproduction](external-follow-up-audit/reviews/G-density-refute.md) test scope only. [401(k)](external-follow-up-audit/G-pension-results.md) and [catheterization](external-follow-up-audit/briefs/G-rhc-diagnostic.md) comparisons use distinct fits or archived predictions. |
 | [H1](external-follow-up-audit/H1.md) | Point timing and RSS, fit counts, repeated fit equality, [numeric L0 axes and joint point fit](external-follow-up-audit/H-L0-results.md) | CatBoost pilot, [complexity derivations](external-follow-up-audit/H-theory.md), journey families | L1 ladder, simultaneous mediation buffers, additional families and thread audit. |
 | [H2](external-follow-up-audit/H2.md) | Two-node LTMLE and survival [L0 axes and joint fits](external-follow-up-audit/H-L0-results.md), combined point assessment with call profile and independent timing | Post-fit cached operations and plotting | Individual tool peaks, L1 panels, growing histories, joint post-fit costs and refit campaign. |
 | [R](external-follow-up-audit/R.md) | Two close coding reproductions with positive controls, 686 targeted existing cases | Related tests mapped to 85 prior IDs | See [policy cases](external-follow-up-audit/R-policy-results.md) and [sampling checks](external-follow-up-audit/R-primary-results.md). Other replays remain in progress. Large memory cells and repeated-sampling laws would need separate execution and review. |
@@ -4488,6 +4557,8 @@ The [study comparison](external-follow-up-audit/D-residual-results.md) accounted
 Each critical and major finding received independent review. See [E](external-follow-up-audit/reviews/E/README.md), [D](external-follow-up-audit/reviews/D.md), [C](external-follow-up-audit/reviews/C/README.md), [A](external-follow-up-audit/reviews/A.md), [G](external-follow-up-audit/reviews/G.md), [B5](external-follow-up-audit/reviews/B5-adjacent/) [H2](external-follow-up-audit/reviews/H.md) [R](external-follow-up-audit/reviews/R/recoding.txt), [C pipelines](external-follow-up-audit/C-continuation.md) and [H2 ties](external-follow-up-audit/H2-continuation.md). See also the [independent dose band checks](external-follow-up-audit/B6-review.md). The E review reran the two alarm cells and the normal comparator. The submitted probe, settings and primary records remain alongside each report.
 
 The continuation includes independent reproductions for [three usable refits, EFA-024](external-follow-up-audit/reviews/D-bootstrap.md), [policy, ratio and survival scope, EFA-033 through EFA-038](external-follow-up-audit/reviews/D2.md), and [mediation ratios, EFA-041](external-follow-up-audit/reviews/R-mediation.md). For EFA-048 a separate worker ran the declared fourfold confirmation. The [fresh reviewer](external-follow-up-audit/reviews/X165-refute.md) checked the model and sampling argument and wrote an independent [recount](external-follow-up-audit/reviews/X165-recount.py). It reproduced the counts and exact cutoffs on GCP using the saved attempts. The reviewer did not refit the 16,000 draws. The design stops at confirmation.
+
+The [independent EFA-081 reproduction](external-follow-up-audit/reviews/G-density-refute.md) used separate data, seeds and route tracing for all 158 refits.
 
 ### Design and pilot exclusions
 
