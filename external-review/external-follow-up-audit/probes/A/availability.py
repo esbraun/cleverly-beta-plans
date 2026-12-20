@@ -394,7 +394,8 @@ def horizon(*times):
 
 
 def visit_data(f):
-    return pd.concat([f.assign(time=1, L=f.Z, Y=f.Y1),
+    # A LongPanel with one terminal outcome repeats that value across visits.
+    return pd.concat([f.assign(time=1, L=f.Z, Y=f.Y2),
                       f.assign(time=2, A=f.B, Y=f.Y2)], ignore_index=True).sort_values(["id", "time"])
 
 
