@@ -1,0 +1,37 @@
+# Independent challenge of seven survival support rows
+
+Library pin `e42b72ba6b8aea7dde178f4c02ab8eb85654a62e`. I traced the declarations, scoring functions and archived property tables before reading the fixed reproduction at plans commit `81178e6427cc7fdb2fa59be46727a173fb6b07b8`. This review tests the scope of the label. It makes no claim about the true coverage of any interval.
+
+## Decision rule
+
+The user guide asks whether a simulation checked “this kind of interval for this kind of fit” and includes the question in the setup (`docs/user-guide/reading-output.md:230–240,291–296`). A matched row alone does not establish a problem. Check each issued interval's label, reason, limits and warnings. Retain an S1 scope defect only for an unqualified supported interval on an unmeasured question or interval type. A correctly qualified experimental estimate defeats that claim.
+
+The level and the reported difference both call `_support_of(classification, status, reference_df)` (`src/cleverly/longitudinal/estimator.py:5609–5623,5681–5699,5927–5941`). The shared call carries neither the horizon nor the cause nor the level/difference distinction. The ordinary kinds include `wald` or `wald_t` (`src/cleverly/_support_rows.py:5033–5044`). Status can still disqualify an individual estimate (`src/cleverly/_support.py:3440–3445,3463–3511`).
+
+## Counterevidence and scope
+
+| Rows | Registered measurement | Independent test of the claim |
+| --- | --- | --- |
+| G11.nodes4, G12.nodes4 | The four-node study scores the always RMST to 5 and its difference against never, in sample and with five folds. In sample it also scores log ratios at 4 and the always risk at 2 and 4 by percentile bootstrap. | Check the ordinary nonbootstrap risk interval at 4 on the same fitted, censored design, alongside both RMST controls. A blanket assertion that the study never measures arm risks would be false. |
+| G16, G31.clustered, G31.clustered_per_horizon | All three score the arm-0 risk at 5 in 25 equal groups of 80. Their IID control changes the variance calculation on that same target. | Check the reported difference at 5 against the arm-0 control. Expect the per-estimate floor to defeat S1 even where the row matches. Separately check whether the reason incorrectly denies the measured arm-0 cell. |
+| G31.competing, G32.competing | One-step hazard targeting, in sample and five folds, scores the arm-1 minus arm-0 death incidence difference at 4. | Check the arm-0 death incidence at 4 alongside its measured difference. This holds the cause and visit fixed. Equal shifts in both incidence levels cancel from their difference. No argument about relabelling causes is necessary. |
+
+**Four nodes.** `src/cleverly/_support_rows.py:5497–5526` grants both rows the ordinary Wald kind. `tests/studies/canonical_full_refit_bootstrap.py:43–46,73–88` separates the primary end-of-study ratios from the survival property cells. `tests/studies/full_refit_bootstrap_properties.py:232–262,312–334` records `summary.ci` and `summary.std_error` for the risk cells. The Wald rows assess log ratios and restricted means. Those rows do not score whether each risk interval contains its own truth, even when the ratios jointly identify both levels. See `tests/canonical/full_refit_bootstrap/properties.csv:11–13,16–19,22–24` and `docs/technical-reference/method-evidence/full-refit-bootstrap-and-derived-contrasts.md:98–114`. The strongest alternative study, `tests/studies/boundary_node_ltmle.py:9–20,314–339`, really does measure both risks at 4, but uses known treatment probabilities and no censoring. Compare `tests/studies/survival_grid_law.py:102–109` and `tests/studies/full_refit_bootstrap_properties.py:114–130`. The four-node hazard study targets a different model (`tests/studies/canonical_hazard_multinode.py:1–5`).
+
+**Clusters.** `src/cleverly/_support_rows.py:5600–5609,5735–5757` names the three cells. `tests/studies/point_survival_properties.py:171–177,268–294,540–556` and `tests/studies/point_survival_curve_properties.py:232–233,304–327,719–735` select the arm-0 level. The scorer reads that estimate's interval through `tests/studies/evidence/properties.py:547–559` and `tests/studies/evidence/schema.py:46–52,75–76`. The archive records positive coverage 0.95375, 0.94625 and 0.95000 respectively (`tests/canonical/point_survival/properties.csv:2–3` and `tests/canonical/point_survival_curve/properties.csv:2–5`). These are existing measurements. The G16 method page's “five-fold point-treatment TMLE with cluster-robust ATE inference” (`docs/technical-reference/method-evidence/point-treatment-survival.md:139`) conflicts with its own arm-0 description at line 188 and the single-fold scoring code.
+
+The held five-node panel is outside the designs used for cluster floors (`src/cleverly/longitudinal/_estimand_kinds.py:57–59`). `src/cleverly/longitudinal/estimator.py:5498–5514,5592–5597,5643–5647` applies the individual floor. `src/cleverly/_inference_status.py:867–869,1557–1563` assigns the 40-cluster floor and a reason saying no registered study measured the estimate below 40. At 40 the design leaves the t tier (`src/cleverly/_support.py:635–643`). A missing entry in the floor table and a complete absence of measurements are different claims. If displayed for the scored arm-0 case, the latter is misleading. Keep the conservative floor and describe the absent floor validation. See also `docs/technical-reference/inference.md:979–1005`. X182-F13/F14 addressed imbalance and count matching, not the specific question scored.
+
+**Competing risks.** `src/cleverly/_support_rows.py:5689–5699,5796–5807` cites `competing_t4`. The full truth dictionary contains both levels but `tests/studies/point_survival_properties.py:136–141` selects the death difference. `tests/studies/point_survival_curve_properties.py:223–225,662–672,691–718` scores that single estimate. Joint coverage runs only on `survival_t5`. The cross-fit study uses the same scorer (`tests/studies/point_survival_curve_crossfit_properties.py:133,146–150`). See `tests/canonical/point_survival_curve/properties.csv:10` and `tests/canonical/point_survival_curve_crossfit/properties.csv:6`. Both primary comparisons concern single-cause survival (`tests/studies/canonical_point_survival_curve.py:99–109` and `tests/studies/canonical_point_survival_curve_crossfit.py:52–61`). Arm-0 death at 4 appears in `tests/canonical/point_survival/performance-tests.csv:7` and `tests/canonical/point_survival_hazard/performance-tests.csv:7`, for iterated means and per-horizon hazards respectively. The one-step study in `tests/studies/canonical_hazard_time_varying.py:1–12` adds later covariates. None settles the baseline-only one-step interval.
+
+## Fixed reproduction requested from the coordinator
+
+Use the two pins above and a fresh GCP output directory. The script runs seven fixed fits at n = 2,000 with fit seed 0 and draw seeds 78024, 78025 and 78026 for the three groups in table order. No registered study is rerun.
+
+```sh
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+  "$LIB/.venv/bin/python" -B "$PLANS/external-review/external-follow-up-audit/probes/D/survival_scope.py" "$LIB" \
+  > "$OUT/survival-scope-review.jsonl" 2> "$OUT/survival-scope-review.stderr"
+```
+
+The four nonclustered variants share the location that EFA-038 identified for fixed weights. Consolidate any confirmed variants there and distinguish the controls. Keep any erroneous explanation of an experimental cluster label separate.
