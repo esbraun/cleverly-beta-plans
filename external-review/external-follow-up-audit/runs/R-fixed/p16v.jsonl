@@ -1,0 +1,18 @@
+('plain', False) expect fit
+observed [('ate', 0.1434843509342898, 'experimental')]
+warnings []
+('strata', False) expect absent respondents refused
+DataError the fit reads E(Y | A = 0, W) among respondents, and baseline stratum S=0 holds 437 positive-weight row(s) with A = 0, none with an observed outcome. The outcome regression would extrapolate to that arm from the others and the response probability there is zero, so no estimate of this target is identified from the sample. Collect outcomes in that a
+warnings []
+('weights', False) expect absent respondents refused
+DataError the fit reads E(Y | A = 0, W) among respondents, and the sample holds 158 positive-weight row(s) with A = 0, none with an observed outcome. The outcome regression would extrapolate to that arm from the others and the response probability there is zero, so no estimate of this target is identified from the sample. Collect outcomes in that arm, or req
+warnings []
+('plain', True) expect fit
+observed [('ate', 0.14122561513738957, 'supported')]
+warnings []
+('strata', True) expect absent respondents refused
+DataError the fit reads E(Y | A = 0, W) among respondents, and baseline stratum S=0 holds 437 positive-weight row(s) with A = 0, none with an observed outcome. The outcome regression would extrapolate to that arm from the others and the response probability there is zero, so no estimate of this target is identified from the sample. Collect outcomes in that a
+warnings []
+('weights', True) expect absent respondents refused
+DataError the fit reads E(Y | A = 0, W) among respondents, and the sample holds 158 positive-weight row(s) with A = 0, none with an observed outcome. The outcome regression would extrapolate to that arm from the others and the response probability there is zero, so no estimate of this target is identified from the sample. Collect outcomes in that arm, or req
+warnings []
