@@ -1,6 +1,6 @@
 # X232 Match CV-TMLE citations to the targeting scheme
 
-Priority audit row · S3 · [EFA-049, confirmed](https://github.com/esbraun/cleverly-beta-plans/blob/REPORT/external-review/external-follow-up-audit-findings.md#L2210) · fix
+Priority audit row · S3 · [EFA-049, confirmed](https://github.com/esbraun/cleverly-beta-plans/blob/2f95ca56298f0fa45a5a09c3cb995155829dc485/external-review/external-follow-up-audit-findings.md#L2210) · fix
 
 ## Evidence
 
@@ -8,8 +8,8 @@ The secondary source for T03.binary compares two fold-targeted estimators. Its b
 
 [Audited source](https://github.com/esbraun/cleverly-tmle/tree/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e) at `e42b72ba6b8aea7dde178f4c02ab8eb85654a62e`.
 
-- [`D-fold-citation.md`](https://github.com/esbraun/cleverly-beta-plans/blob/REPORT/external-review/external-follow-up-audit/D-fold-citation.md)
-- [`runs/D-2/links.jsonl`](https://github.com/esbraun/cleverly-beta-plans/blob/REPORT/external-review/external-follow-up-audit/runs/D-2/links.jsonl)
+- [`D-fold-citation.md`](https://github.com/esbraun/cleverly-beta-plans/blob/2f95ca56298f0fa45a5a09c3cb995155829dc485/external-review/external-follow-up-audit/D-fold-citation.md)
+- [`runs/D-2/links.jsonl`](https://github.com/esbraun/cleverly-beta-plans/blob/2f95ca56298f0fa45a5a09c3cb995155829dc485/external-review/external-follow-up-audit/runs/D-2/links.jsonl)
 
 ## First step
 
