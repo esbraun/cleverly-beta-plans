@@ -2,7 +2,29 @@
 
 Pin `e42b72ba6b8aea7dde178f4c02ab8eb85654a62e`. I reached the initial disposition from the pinned code, study and documentation before consulting the original probe. My [independent probe](../probes/D/guard_review.py) constructs both L-S examples directly and imports only public library objects. [Run conditions](../briefs/D-guard-review.md) use seeds 90431 and 90432 with 1,000 observations and ten folds, independent of the 4,000-row example. No coverage simulation.
 
-**Provisional disposition.** With estimated mechanisms the arm intervals are the decisive test. If they carry `supported` and cite `G51.estimated` while their influence curves match ordinary hazard LTMLE and differ from the corrected fit, retain S1 under §9 for unsupported interval attribution. The contrast has separate evidence. Exclude `G51.declared` from that claim. A label alone cannot establish bias or undercoverage. Independent execution is pending.
+**Confirmed S1 under §9 for `G51.estimated`.** With estimated mechanisms, `SurvivalDRTMLE(guard=())` gives the two ordinary hazard arm intervals the validation record of a different estimator. A reader sees the drift study's coverage figures even though the fit skipped the correction. The risk difference also cites the wrong study, but has separate hazard evidence. Exclude `G51.declared` from the S1 finding. These fixed examples establish a support error and give no estimate of actual coverage or bias.
+
+## Independent reproduction
+
+The lead ran `python -u -B -I probes/D/guard_review.py "$root"` on the pinned worker. I checked the [24-line independent record](../runs/evidence/guard-review.jsonl) at plans commit `4b4bbd6879c` before the [author's record](../runs/evidence/guard-scope.jsonl). For estimated mechanisms, seed 90431, lines 1–12 give the following results at visit 5. All nine intervals read `supported`.
+
+| Fit | Support row | Arm 1 risk [95% CI] | Arm 0 risk [95% CI] | Difference (SE) |
+| --- | --- | --- | --- | --- |
+| Native hazard LTMLE | G32.survival_per_horizon | 0.580840 [0.542574, 0.618159] | 0.541704 [0.498599, 0.584194] | 0.039136 (0.023813) |
+| Empty guard | G51.estimated | 0.580840 [0.542574, 0.618159] | 0.541704 [0.498599, 0.584194] | 0.039136 (0.023813) |
+| Default correction | G51.estimated | 0.585069 [0.547460, 0.621712] | 0.545421 [0.503754, 0.586462] | 0.039647 (0.022762) |
+
+Across both arms and the difference, empty guard and native hazard agreed exactly on the estimates, standard errors and all influence-curve entries. Neither returned drift records. Restoring the guard produced drift records and maximum absolute changes of 0.00422839, 0.00105038 and 1.85445 respectively. This control distinguishes the algorithms on the same input.
+
+With every mechanism declared, seed 90432, lines 13–24 again show exact agreement between native hazard and empty guard. Native hazard reads `experimental`. Both guard choices read `supported` on G51.declared. Restoring the guard changed the point estimates by at most 2.96 × 10⁻⁷ and standard errors by at most 7.42 × 10⁻⁸. The registered equivalence and small differences consistent with different stopping rules support treating this as a control.
+
+The author's lines 1–3 independently show the same attribution at n = 4,000, seed 78022. All six arm intervals and three differences were issued without a warning. For example, empty guard and native hazard both report arm 1 as 0.643396 [0.623800, 0.662523]. The corrected risk is 0.644366 [0.624934, 0.663335]. The empty fit still states “Row G51.estimated covers this configuration” and quotes coverage of 0.942 to 0.953. Lines 4–6 reproduce the declared control. Lines 7–9 refuse the single-block and reversed guards with `CapabilityError`.
+
+## Deduplication
+
+**Add native G32 to EFA-038.** The unweighted cross-fitted example extends the weighted finding to arm levels at visit 5. The same calls in `src/cleverly/longitudinal/estimator.py:5614–5621,5686–5693,5927–5941` assign one classification without passing the arm, contrast or horizon. The G32 per-horizon calibration scores only the difference. No earlier G32 visit was probed here.
+
+**Keep G51 separate.** The fixed engine in `drift.py:1663` selects the wrong study before those shared calls. Even a perfect target check would admit both arms and the contrast under G51, since its corrected estimator was scored on all three. Conversely, routing the empty estimated fit to ordinary hazard evidence would leave G32's unmeasured arm labels intact. Cite the two findings together and count the native G32 example only once.
 
 ## Attempts to refute
 
