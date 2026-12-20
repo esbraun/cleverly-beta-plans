@@ -1,11 +1,8 @@
-# DRAFT: Runner brief for X151-F5 0.2.12 step 5c, the multiplier re-selection run (run-only, Sonnet medium)
+# Runner brief for X151-F5 0.2.12 step 5c, the multiplier re-selection run (run-only, Sonnet medium)
 
-> **DRAFT: do not start a runner from this file.** It is pending **Eric's card on block C's cap.**
-> The timing smoke projects C at 73.8 core-h at full size, over the plan's 70 (`impl-notes.md`,
-> "Timing smoke"). This draft assumes the card raises C's cap to 76 core-h and keeps full size;
-> `d2_select.py` at `D2_REV` holds `CAPS["C"] = 76.0`. Implementation review 1's findings are
-> remediated (`impl-review-1.md`, "Remediation"), and `RUN` and `D2_REV` below are filled. If the
-> card keeps 70 or descopes, `CAPS` and `D2_REV` change before this box is removed.
+> **Final.** Eric chose "Raise the block cap to about 76" on 2026-12-20 16:32Z: block C runs at
+> full size with `CAPS["C"] = 76.0`, as `d2_select.py` at `D2_REV` holds. Implementation reviews 1
+> and 2 passed (`impl-review-1.md`, `impl-review-2.md`).
 
 Eric approved the development compute on 2026-12-20: on card O-1 he chose "Go at full size, about
 113 core-h". This is a development run. It is not gated, and it registers nothing. The plan is
@@ -133,7 +130,7 @@ $PY -c "import cleverly, sklearn, numpy; print('env ok', sklearn.__version__, nu
 git -C $CTMLE fetch -q origin claude/x151-f5-v0212 && git -C $CTMLE worktree prune
 [ -d $R ] || git -C $CTMLE worktree add -q --detach $R $RUN
 [ "$(git -C $R rev-parse HEAD)" = "$RUN" ] && [ -z "$(git -C $R status --porcelain)" ] || { echo "tmle worktree not clean at RUN: stop and report"; exit 1; }
-git -C $PLANS fetch -q origin claude/x151-f5-v0212-harness 2>/dev/null; git -C $PLANS cat-file -e $D2_REV || { echo "D2_REV missing: stop and report"; exit 1; }
+git -C $PLANS fetch -q origin main; git -C $PLANS cat-file -e $D2_REV || { echo "D2_REV missing: stop and report"; exit 1; }
 mkdir -p $S/x151-f5-script/$P $S/x151-f5-script/$P1
 git -C $PLANS show $D2_REV:$P/d2_select.py > $SCRIPT || { echo "copy failed: stop and report"; exit 1; }
 git -C $PLANS show $D2_REV:$P1/d1_select.py > $S/x151-f5-script/$P1/d1_select.py || { echo "copy failed: stop and report"; exit 1; }
