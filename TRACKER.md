@@ -12,8 +12,8 @@ never change.
 
 ### External follow-up audit (priority, 2026-12-19)
 
-The [reviewed report](https://github.com/esbraun/cleverly-beta-plans/blob/6095ab54f62b6495d5ed5f57d0209c906aa49a5c/external-review/external-follow-up-audit-findings.md)
-has 27 confirmed findings. Each has one [open row](#open-rows) with its original EFA ID, evidence,
+The [reviewed report](https://github.com/esbraun/cleverly-beta-plans/blob/aac4f3f64307e99de1f1e85c84f4922d36c56edf/external-review/external-follow-up-audit-findings.md)
+has 29 confirmed findings. Each has one [open row](#open-rows) with its original EFA ID, evidence,
 first step and acceptance criteria. Claim unowned rows in this order, ahead of feature work.
 Independent rows can proceed in parallel. Keep X151's existing assignment and study decisions.
 
@@ -21,7 +21,7 @@ Independent rows can proceed in parallel. Keep X151's existing assignment and st
 | --- | --- | --- |
 | S1 critical | X184–X186, X199, X207 | Wrong survival risks, rare-cost undercoverage, unsupported targeting setting, unidentified blip, bootstrap counts |
 | S2 major | X187–X190, X202–X203 | Clustered inference, sensitivity guidance, assessment cost, pipeline routing and survival replay |
-| S3 moderate | X191–X197, X200–X201, X204–X206, X208–X210 | Refutation, trials, Riesz support, refusals, input validation, ranking, learner provenance, dose bands and study evidence |
+| S3 moderate | X191–X197, X200–X201, X204–X206, X208–X212 | Refutation, trials, Riesz support, refusals, input validation, ranking, learner provenance, dose bands, study evidence and survival limits |
 | S4 minor | X198 | Example rounding |
 
 Confirm each finding against current main before changing anything. Follow the
@@ -175,6 +175,8 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 191 | X208 [Show effect size and absolute tolerance beside the survival verdict](rows/X208/scope.md) | priority audit · S3 · EFA-025 · docs · queued | none | Trace the held survival relapse contrast at visit four through both gates. |
 | 192 | X209 [Correct unused calibration claims on four survival pages](rows/X209/scope.md) | priority audit · S3 · EFA-026 · docs · queued | none | Compare the measured-value notes with the active rule on the weighted time-five row. |
 | 193 | X210 [Check that the joint band control can distinguish zero gain](rows/X210/scope.md) | priority audit · S3 · EFA-027 · fix · queued | none | Substitute the band coverage record for its pointwise control. |
+| 194 | X211 [Attach the weighted survival caveat to the fixed-weight row](rows/X211/scope.md) | priority audit · S3 · EFA-028 · fix · queued | none | Compare the X13 fixed-weight disposition with G14.survival and G15. |
+| 195 | X212 [Attach the three-arm efficiency caveat to the correct cross-fitted row](rows/X212/scope.md) | priority audit · S3 · EFA-029 · fix · queued | none | Compare binary five-visit and three-arm three-visit survival evidence. |
 
 ## Study queue
 
@@ -191,7 +193,7 @@ Items 82 and 83 are R comparator runs left by rows X2 and X5, which closed on Py
 
 ## IDs
 
-Next free: **X211**, **F44**, **Fix-22**, queue **84**, row order **194**. Take the next one and bump
+Next free: **X213**, **F44**, **Fix-22**, queue **84**, row order **196**. Take the next one and bump
 this line in the same plans PR.
 
 ## Log
@@ -212,3 +214,4 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-12-19: Queued X202–X206 (orders 185–189) for EFA-019 through EFA-023. X202 and X203 join the major group.
 - 2026-12-19: Queued X207 (order 190) for EFA-024 in the critical group.
 - 2026-12-19: Queued X208–X210 (orders 191–193) for EFA-025 through EFA-027 in the moderate group.
+- 2026-12-19: Queued X211 and X212 (orders 194 and 195) for EFA-028 and EFA-029, two distinct survival caveat mappings.
