@@ -57,6 +57,50 @@ def approval_checks(f):
         reject(f.check_job, a, cells, index, inputs)
 
 
+def order_reconciliation(f):
+    """Exercise real order and index discovery before individual quote checks."""
+    other = dict(f.FIRST, attempt="scale-post-main-run-b")
+    cells = {k: dict(digest="fixture") for k in routes.BASE}
+    first = main.ROOT / f.FIRST["attempt"]
+    second = main.ROOT / other["attempt"]
+    names = [first.name, second.name]
+    labels = [LABEL(k) for k in select("R1:1-2")]
+
+    def mismatch():
+        check.reset_mock()
+        try:
+            f.orders(cells)
+        except ValueError as exc:
+            require(exc.args == ("missing or stale order approval",) and not check.called,
+                    "wrong rejection before quote validation")
+        else:
+            raise ValueError("unmatched approval or order passed")
+
+    with TemporaryDirectory() as tmp, chdir(tmp), patch.object(
+            f, "check_job", side_effect=lambda a, *_: a["attempt"]) as check:
+        (first / "decisions").mkdir(parents=True)
+        (first / "order").write_text(labels[0] + "\n")
+        main.write(first / "decisions" / (labels[0] + ".json"), {})
+        # No decision in the second attempt. Only its order file identifies it.
+        second.mkdir()
+        (second / "order").write_text(labels[1] + "\n")
+        main.write(f.APPROVALS, other)
+        require(f.orders(cells) == names, "two matching approvals")
+        f.APPROVALS.unlink()
+        mismatch()
+        main.write(f.APPROVALS, other)
+        (second / "order").unlink()
+        mismatch()
+        # Also isolate each other discovery route without an approval.
+        f.APPROVALS.unlink()
+        main.write(second / "reviewed.json", {})
+        mismatch()
+        (second / "reviewed.json").unlink()
+        (second / "decisions").mkdir()
+        main.write(second / "decisions" / (labels[1] + ".json"), {})
+        mismatch()
+
+
 def coverage(f):
     cells = {k: dict(label=LABEL(k), key=k, state="measured" if k in routes.BASE or k in f.R1
                      else "pending") for k in [*pilot.SMOKE, *KEYS.values()]}
@@ -142,5 +186,6 @@ def table_checks(f):
 
 def checks(f):
     approval_checks(f)
+    order_reconciliation(f)
     coverage(f)
     table_checks(f)
