@@ -1,6 +1,7 @@
 # One consolidated study re-run for X151 and the external audit fixes
 
-Rev 2, 2026-12-20 (answers design review 1, `review-1.md`). Owner: thread "Plan one consolidated study re-run". Plan only: no study
+Rev 3, 2026-12-20. Answers design review 1 (`review-1.md`) and confirming review 2
+(`review-2.md`). Owner: thread "Plan one consolidated study re-run". Plan only: no study
 runs from this file until its design review passes and the steps below say so.
 
 ## 1. Decisions
@@ -120,6 +121,28 @@ owner's rule is replay only.
     property of a draw. The study re-runs.
 - An unresolved line counts as data-dependent. The audit table goes in `result.md`, and the
   step 4 review checks it.
+- `hunks` also follows names: when the study never fully ran a changed function, or a changed
+  constant, class body or signature, every untaken line that names it inside an entered function
+  is listed. This catches a rare call into changed code from an unchanged branch (review 2, M2).
+  Generic names defined more than twice (`key`, `__init__`) are not followed. They are listed in
+  `unfollowed_names` and audited by hand. A pure deletion inside an entered function is always
+  listed.
+- Driver files changed under `tests/canonical` (and `replication.py`) are listed for a mandatory
+  audit, since the replay never runs the drivers' checkpoint paths.
+- The trace records every worker process or subprocess a study starts. Lines run there escape the
+  trace, so such a study re-runs (review 2, M3).
+- **What the step 4 review checks in the audit** (review 2):
+  1. each cited condition's inputs trace to declaration constants, with no data flow (watch for
+     binary detection, arm or cluster counts present in a draw, CV-chosen learners, fallbacks
+     after truncation);
+  2. the condition holds for every scenario and every property cell;
+  3. exception paths, solver and convergence branches, and anything keyed to `n` count as
+     data-dependent;
+  4. branches on execution settings (`n_jobs`, checkpoint root, environment) re-run, unless a
+     committed invariance test covers them;
+  5. every claim cites both the condition line and the declaration line;
+  6. the reviewer re-derives a sample from each function group, and every claim for a function
+     that an audit fix changed.
 - Smoke, 2026-12-20, at X151 head `0492aac8` against base `fce36a9b`: known-treatment-mechanism
   replayed equal but entered 25 changed functions with untaken lines. For example, `calibrate`
   and `_calibrated_arm` return early for a known propensity. So it needs this audit and is not
@@ -139,10 +162,27 @@ owner's rule is replay only.
   - a 4e-3 change in a runner-only column of asymmetric-wald, rebuilt through its
     `extra_artifacts` into `primary-shipped.csv`;
   - an entered-but-untaken changed branch in the `hunks` rule.
+- Each mutation control needs an unmutated baseline that reads equal. Otherwise it reports
+  "vacuous" and does not hold.
+- *The `hunks` rule itself:* on a scratch commit on top of C that edits a rare branch, in a
+  function an equal study enters, `hunks` must list that branch for the study.
 - *Negative:* an A/A replay of the first shard's studies, run twice at C on the same machine,
   must be exactly equal (`compare`).
+- **Gate.** `committed OUT --expect-head C --base D --audit AUDIT.json --aa AA/compare.json`
+  classes a study unchanged only if all of the following hold:
+  - the run's head is C and it ran with `--trace`;
+  - the study's trace is complete;
+  - every line `hunks` lists for it is audited design-determined;
+  - every control holds;
+  - the A/A replay is equal;
+  - its streams, extras and failure records are equal.
 
-**Smoke of the tool** (2026-12-20, K = 2, `--trace`, X151 head `0492aac8`, 4 studies).
+  Without these flags (the dry pass), `committed` only compares records (review 2, M5).
+
+**Smoke of the tool** (2026-12-20, K = 2, `--trace`, X151 head `0492aac8`, 4 studies). The
+`hunks` part of the smoke was rerun after review 2's fixes. Against base `fce36a9b`, it lists
+237-296 lines per study. All four studies are on the TMLE path that X151 changes, so they re-run
+or need the audit, as expected.
 
 - canonical-drtmle, canonical-tmle and asymmetric-wald came out moved:
   - canonical-drtmle in its primary rows, in `fit-diagnostics.csv` and in its property rows;
@@ -241,6 +281,10 @@ Without one, the row owns its own reruns (review 1, audit-map). Each audit row's
 class from `audit-map.md` and tells this plan's owner if it changes.
 
 ## 8. Open
+
+- **Rare branches between a record's own head and D** are not checked: the dry pass shows equality
+  only on K replicates. This is a pre-existing gap in every record, not one this plan opens. A
+  record that the dry pass shows stale goes to the coordinator.
 
 - `audit-map.md` is a first pass from the scope files. Each audit row's plan confirms its class.
 - Not covered: notebooks (`scripts/execute_notebook.py`) and the `tests/canonical` fixtures that

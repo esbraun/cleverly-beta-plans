@@ -82,8 +82,10 @@ def _canon(frame: pd.DataFrame) -> pd.DataFrame:
 def _equal_column(a: pd.Series, b: pd.Series) -> bool:
     """Per entry: exact for integers, booleans and text; floats within RTOL of the larger entry."""
     if pd.api.types.is_bool_dtype(a) or pd.api.types.is_integer_dtype(a) or pd.api.types.is_integer_dtype(b):
-        return bool((a.astype("Int64").fillna(-(2**62)) == b.astype("Int64").fillna(-(2**62))).all()) \
-            if pd.api.types.is_numeric_dtype(b) else False
+        if not (pd.api.types.is_numeric_dtype(a) and pd.api.types.is_numeric_dtype(b)):
+            return False
+        x, y = a.to_numpy(dtype=float), b.to_numpy(dtype=float)
+        return bool(((x == y) | (np.isnan(x) & np.isnan(y))).all())
     if pd.api.types.is_numeric_dtype(a) and pd.api.types.is_numeric_dtype(b):
         x, y = a.to_numpy(dtype=float), b.to_numpy(dtype=float)
         both_nan = np.isnan(x) & np.isnan(y)
@@ -218,10 +220,32 @@ def _trace_start(root: Path) -> set:
     return executed
 
 
+def _watch_spawns(spawns: list) -> None:
+    """Record any worker process: lines run there escape the trace (review 2, M3)."""
+    import multiprocessing.process
+
+    start = multiprocessing.process.BaseProcess.start
+    popen_init = subprocess.Popen.__init__
+
+    def started(self, *a, **kw):  # type: ignore[no-untyped-def]
+        spawns.append(f"process {type(self).__name__}")
+        return start(self, *a, **kw)
+
+    def popened(self, args, *a, **kw):  # type: ignore[no-untyped-def]
+        spawns.append(f"subprocess {str(args)[:120]}")
+        return popen_init(self, args, *a, **kw)
+
+    multiprocessing.process.BaseProcess.start = started
+    subprocess.Popen.__init__ = popened
+
+
 def _one(out: Path, slug: str, k: int, jobs: int, trace: bool) -> None:
     warnings.simplefilter("ignore")
     root = Path.cwd()
     executed = _trace_start(root) if trace else None
+    spawns: list = []
+    if trace:
+        _watch_spawns(spawns)
     record = _registered()[slug]
     here = out / slug
     here.mkdir(exist_ok=True)
@@ -241,6 +265,8 @@ def _one(out: Path, slug: str, k: int, jobs: int, trace: bool) -> None:
         for name, number in executed:
             lines.setdefault(str(Path(name).resolve().relative_to(root.resolve())), []).append(number)
         (here / "trace.json").write_text(json.dumps({f: sorted(v) for f, v in sorted(lines.items())}))
+        status["spawned"] = spawns[:20]
+        status["trace_complete"] = bool(lines) and not spawns
     (here / "status.json").write_text(json.dumps(status, indent=1) + "\n")
 
 
@@ -248,11 +274,18 @@ def run(out: Path, slugs: list[str], k: int, jobs: int, limit: float, trace: boo
     from tests.canonical.replay_committed import source_meta
 
     out.mkdir(parents=True, exist_ok=True)
-    meta = {**source_meta(), "replicates": k, "jobs": jobs, "trace": trace}
+    import hashlib
+
+    lock = Path("uv.lock")
+    meta = {**source_meta(), "replicates": k, "jobs": jobs, "trace": trace,
+            "uv_lock_sha256": hashlib.sha256(lock.read_bytes()).hexdigest() if lock.exists() else None}
+    if not str(Path(meta["cleverly_file"]).resolve()).startswith(str(Path.cwd().resolve())):
+        sys.exit(f"cleverly imports from {meta['cleverly_file']}, outside this tree; set PYTHONPATH=src:.")
     path = out / "meta.json"
     if path.exists():
         old = json.loads(path.read_text())
-        fields = ("head", "diff_sha256", "untracked_src_sha256", "replicates", "trace", "python")
+        fields = ("head", "diff_sha256", "untracked_src_sha256", "replicates", "trace", "python",
+                  "jobs", "uv_lock_sha256")
         if any(old.get(f) != meta.get(f) for f in fields):
             sys.exit(f"{path} names another source or setting; use a fresh --out")
     else:
@@ -288,9 +321,12 @@ def _study_verdict(record, here: Path, k: int) -> dict:
         verdict["primary"] = status.get("primary")
     else:
         new = _read(here / "primary.parquet")
-        new = new.loc[new["implementation"] == record.implementation]
         old = _read(record.artifacts / "replicates.parquet")
-        old = old.loc[(old["implementation"] == record.implementation) & (old["replicate"] < k)]
+        if "implementation" in new.columns:
+            new = new.loc[new["implementation"] == record.implementation]
+        if "implementation" in old.columns:
+            old = old.loc[old["implementation"] == record.implementation]
+        old = old.loc[old["replicate"] < k]
         verdict["primary"] = _compare(new, old)
         for path in sorted(here.glob("extra-primary--*.parquet")):
             name = path.name.removeprefix("extra-primary--").removesuffix(".parquet")
@@ -307,16 +343,28 @@ def _study_verdict(record, here: Path, k: int) -> dict:
         for path in sorted(here.glob("extra-property--*.parquet")):
             name = path.name.removeprefix("extra-property--").removesuffix(".parquet")
             verdict[f"extra {name}"] = _extra(path, record.artifacts / name, k, record.implementation)
-        committed_failures = _read(record.artifacts / "property-failures.csv")
-        committed_failures = None if committed_failures is None else _below(committed_failures, k)
-        replayed = _read(here / "property-failures.parquet") if (here / "property-failures.parquet").exists() else None
-        if (committed_failures is None or committed_failures.empty) and replayed is None:
+        old_f = _failures_below(_read(record.artifacts / "property-failures.csv"), k)
+        new_path = here / "property-failures.parquet"
+        new_f = _failures_below(_read(new_path) if new_path.exists() else None, k)
+        if old_f.empty and new_f.empty:
             verdict["property failures"] = "equal"
-        elif committed_failures is None or replayed is None:
-            verdict["property failures"] = "one side has lost replicates"
+        elif old_f.empty or new_f.empty:
+            verdict["property failures"] = f"lost replicates below K: {len(new_f)} replayed, {len(old_f)} committed"
         else:
-            verdict["property failures"] = _compare(replayed, committed_failures)
+            verdict["property failures"] = _compare(new_f, old_f)
     return verdict
+
+
+def _failures_below(frame: pd.DataFrame | None, k: int) -> pd.DataFrame:
+    """One row per (failure record, replicate below k); ``replicates`` is ``;``-joined."""
+    if frame is None or frame.empty:
+        return pd.DataFrame(columns=["replicate"])
+    frame = frame.copy()
+    frame["replicate"] = frame["replicates"].astype(str).str.split(";")
+    frame = frame.explode("replicate")
+    frame = frame.loc[frame["replicate"].astype(str).str.len() > 0]
+    frame["replicate"] = frame["replicate"].astype(int)
+    return frame.drop(columns=["replicates"]).loc[lambda f: f["replicate"] < k].reset_index(drop=True)
 
 
 def _extra(path: Path, committed: Path, k: int, implementation: str) -> str:
@@ -333,9 +381,35 @@ def _extra(path: Path, committed: Path, k: int, implementation: str) -> str:
     return _compare(new_k, old_k)
 
 
-def committed(out: Path) -> dict:
-    k = json.loads((out / "meta.json").read_text())["replicates"]
-    report = {}
+def committed(out: Path, gate: dict | None = None) -> dict:
+    """Classify every non-MUST study. With ``gate`` (the final replay at C), a study is unchanged
+    only if, besides equal streams: the run's head is C, its trace is complete (no worker
+    process), every line ``hunks`` lists for it is audited design-determined, every control
+    holds and the A/A replay is equal (plan.md section 3, review 2 M5)."""
+    meta = json.loads((out / "meta.json").read_text())
+    k = meta["replicates"]
+    problems: list[str] = []
+    hunk_lists: dict = {}
+    audited: dict = {}
+    if gate is not None:
+        if meta.get("head") != gate["expect_head"]:
+            problems.append(f"replay head {meta.get('head')} is not C {gate['expect_head']}")
+        if not meta.get("trace"):
+            problems.append("the final replay must run with --trace")
+        hunk_file = out / f"hunks-{gate['base'][:10]}.json"
+        if not hunk_file.exists():
+            problems.append(f"no {hunk_file.name}")
+        else:
+            hunk_lists = json.loads(hunk_file.read_text())["studies"]
+        if gate.get("audit"):
+            audited = json.loads(Path(gate["audit"]).read_text())  # {slug: [line, ...] design-determined}
+        controls_file = out / "controls.json"
+        if not (controls_file.exists() and json.loads(controls_file.read_text()).get("all_hold")):
+            problems.append("controls do not all hold")
+        aa = Path(gate["aa"]) if gate.get("aa") else None
+        if not (aa and aa.exists() and all(v.get("equal") for v in json.loads(aa.read_text()).values())):
+            problems.append("A/A compare missing or not equal")
+    report: dict = {"_gate_problems": problems}
     for slug, record in _registered().items():
         if slug in MUST:
             continue
@@ -344,12 +418,25 @@ def committed(out: Path) -> dict:
             report[slug] = {"class": "rerun", "why": "absent from the replay"}
             continue
         verdict = _study_verdict(record, here, k)
-        unchanged = verdict and all(v == "equal" for v in verdict.values())
-        report[slug] = {"class": "unchanged" if unchanged else "rerun", "verdict": verdict}
-        print(slug, report[slug]["class"], {a: b for a, b in verdict.items() if b != "equal"}, flush=True)
-    (out / "classified.json").write_text(json.dumps(report, indent=1) + "\n")
-    counts = {c: sum(1 for v in report.values() if v["class"] == c) for c in ("unchanged", "rerun")}
-    print(counts)
+        status = json.loads((here / "status.json").read_text())
+        reasons = [f"{a}: {b}" for a, b in verdict.items() if b != "equal"]
+        if gate is not None:
+            if problems:
+                reasons.append("gate failed")
+            if not status.get("trace_complete"):
+                reasons.append(f"trace incomplete (spawned: {status.get('spawned')})")
+            if slug not in hunk_lists:
+                reasons.append("no hunks reading")
+            else:
+                open_lines = sorted(set(hunk_lists[slug]) - set(audited.get(slug, [])))
+                if open_lines:
+                    reasons.append(f"{len(open_lines)} changed lines not exercised and not audited")
+        report[slug] = {"class": "rerun" if reasons else "unchanged", "reasons": reasons}
+        print(slug, report[slug]["class"], reasons[:3], flush=True)
+    name = "classified-final.json" if gate is not None else "classified.json"
+    (out / name).write_text(json.dumps(report, indent=1) + "\n")
+    counts = {c: sum(1 for v in report.values() if isinstance(v, dict) and v.get("class") == c) for c in ("unchanged", "rerun")}
+    print(counts, "gate problems:", problems)
     return report
 
 
@@ -370,30 +457,38 @@ def compare(a: Path, b: Path) -> None:
 # ------------------------------------------------------------------------------ hunks
 
 
-def _changed_lines(base: str) -> dict[str, set[int]]:
-    """New-side changed lines of src/ and tests/studies between base and HEAD (pure deletions
-    mark the line after them)."""
-    diff = subprocess.run(["git", "diff", "-U0", f"{base}..HEAD", "--", "src/cleverly", "tests/studies"],
+def _changed_lines(base: str) -> tuple[dict[str, set[int]], dict[str, set[int]], list[str]]:
+    """New-side changed lines and pure-deletion points of src/ and tests/studies (base..HEAD),
+    and the changed driver files under tests/canonical that the replay never runs."""
+    diff = subprocess.run(["git", "diff", "-U0", "-M", f"{base}..HEAD", "--", "src/cleverly", "tests/studies"],
                           capture_output=True, text=True, check=True).stdout
     changed: dict[str, set[int]] = {}
+    deleted: dict[str, set[int]] = {}
     current = None
     for line in diff.splitlines():
         if line.startswith("+++ "):
             current = None if line.endswith("/dev/null") else line[6:]
         elif line.startswith("@@") and current:
             m = re.match(r"@@ -\d+(?:,\d+)? \+(\d+)(?:,(\d+))? @@", line)
-            start, count = int(m.group(1)), int(m.group(2) or 1)
-            changed.setdefault(current, set()).update(range(start, start + max(count, 1)))
-    return changed
+            start, count = int(m.group(1)), int(m.group(2) if m.group(2) is not None else 1)
+            if count == 0:  # pure deletion after new-side line ``start``: both neighbours
+                deleted.setdefault(current, set()).update({start, start + 1})
+            else:
+                changed.setdefault(current, set()).update(range(start, start + count))
+    drivers = subprocess.run(["git", "diff", "--name-only", f"{base}..HEAD", "--", "tests/canonical/*.py",
+                              "tests/studies/evidence/replication.py"],
+                             capture_output=True, text=True, check=True).stdout.split()
+    return changed, deleted, drivers
 
 
-def _functions(path: str) -> list[tuple[int, int, str]]:
+def _functions(path: str) -> list[tuple[int, int, str, int]]:
+    """(body start, end, name, def line) of every function."""
     tree = ast.parse(Path(path).read_text())
     spans = []
     for node in ast.walk(tree):
         if isinstance(node, ast.FunctionDef | ast.AsyncFunctionDef):
             body = node.body[0].lineno if node.body else node.lineno
-            spans.append((body, node.end_lineno or node.lineno, node.name))
+            spans.append((body, node.end_lineno or node.lineno, node.name, node.lineno))
     return spans
 
 
@@ -413,53 +508,113 @@ def _innermost(spans, line: int):
     return min(inside, key=lambda s: s[1] - s[0]) if inside else None
 
 
-def _module_names(path: str, lines: set[int]) -> set[str]:
-    """Names assigned at module level on changed lines (constants a rare branch may read)."""
+def _defined_names(path: str, lines: set[int], spans) -> set[str]:
+    """Names whose definition a changed line touches outside a function body: module and class
+    assignments, class bodies, and function signatures (default arguments, decorators)."""
     names = set()
-    for node in ast.parse(Path(path).read_text()).body:
-        if isinstance(node, ast.Assign | ast.AnnAssign) and set(range(node.lineno, (node.end_lineno or node.lineno) + 1)) & lines:
-            for target in (node.targets if isinstance(node, ast.Assign) else [node.target]):
-                if isinstance(target, ast.Name):
-                    names.add(target.id)
+    tree = ast.parse(Path(path).read_text())
+    for node in ast.walk(tree):
+        rng = set(range(getattr(node, "lineno", 0), (getattr(node, "end_lineno", 0) or 0) + 1))
+        if isinstance(node, ast.FunctionDef | ast.AsyncFunctionDef):
+            body = node.body[0].lineno if node.body else node.lineno
+            head = set(range(min([d.lineno for d in node.decorator_list] + [node.lineno]), body))
+            if head & lines:
+                names.add(node.name)
+        elif isinstance(node, ast.ClassDef) and rng & lines:
+            if any(_innermost(spans, x) is None for x in rng & lines):
+                names.add(node.name)
+        elif isinstance(node, ast.Assign | ast.AnnAssign) and rng & lines:
+            if all(_innermost(spans, x) is None for x in rng & lines):
+                for t in (node.targets if isinstance(node, ast.Assign) else [node.target]):
+                    if isinstance(t, ast.Name):
+                        names.add(t.id)
+                    elif isinstance(t, ast.Attribute):
+                        names.add(t.attr)
     return names
 
 
-def hunks(out: Path, base: str) -> dict:
-    """For each traced study: changed lines whose function it entered but which it never ran.
+def _definitions(name: str) -> int:
+    pattern = rf"^\s*(async def|def|class) {re.escape(name)}\b|^\s*{re.escape(name)}\s*(:[^=]*)?=[^=]"
+    hits = subprocess.run(["git", "grep", "-c", "-E", pattern, "--", "src/cleverly", "tests/studies"],
+                          capture_output=True, text=True, check=False).stdout
+    return sum(int(h.rsplit(":", 1)[1]) for h in hits.splitlines() if ":" in h)
 
-    A function is entered when any line of its body ran. A changed module-level constant counts
-    through every line in src/ or tests/studies that reads its name.
+
+def _readers(name: str) -> dict[str, set[int]]:
+    hits = subprocess.run(["git", "grep", "-n", "-w", name, "--", "src/cleverly", "tests/studies"],
+                          capture_output=True, text=True, check=False).stdout
+    out: dict[str, set[int]] = {}
+    for hit in hits.splitlines():
+        parts = hit.split(":", 2)
+        if len(parts) == 3 and parts[0].endswith(".py") and parts[1].isdigit():
+            out.setdefault(parts[0], set()).add(int(parts[1]))
+    return out
+
+
+def hunks(out: Path, base: str) -> dict:
+    """For each traced study, the changed code it may reach on a replicate it did not replay.
+
+    Listed (each re-runs unless the audit of plan.md section 3 shows it design-determined):
+    - a changed executable line in a function the study entered, that never ran;
+    - a pure deletion inside an entered function;
+    - for a changed function the study never fully ran (or a changed constant, class body or
+      signature), every untaken line in an entered function that names it.
+    Driver files changed under tests/canonical are listed once for a mandatory audit.
     """
-    changed = _changed_lines(base)
-    spans = {f: _functions(f) for f in changed if f.endswith(".py") and Path(f).exists()}
-    watched: dict[str, set[int]] = {f: set(v) for f, v in changed.items() if f in spans}
-    for f, lines in list(watched.items()):
-        for name in _module_names(f, lines):
-            hits = subprocess.run(["git", "grep", "-n", "-w", name, "--", "src/cleverly", "tests/studies"],
-                                  capture_output=True, text=True, check=False).stdout
-            for hit in hits.splitlines():
-                g, number, _ = hit.split(":", 2)
-                if g.endswith(".py"):
-                    spans.setdefault(g, _functions(g))
-                    watched.setdefault(g, set()).add(int(number))
-    for f in watched:
-        watched[f] &= _executable(f)
+    changed, deleted, drivers = _changed_lines(base)
+    files = [f for f in set(changed) | set(deleted) if f.endswith(".py") and Path(f).exists()]
+    spans = {f: _functions(f) for f in files}
+    exe = {f: _executable(f) for f in files}
+    lines = {f: changed.get(f, set()) & exe[f] for f in files}
+    # names to follow: changed functions, plus definitions changed outside function bodies
+    name_sources: dict[str, list[tuple[str, int]]] = {}
+    for f in files:
+        for line in lines[f] | deleted.get(f, set()):
+            span = _innermost(spans[f], line)
+            if span is not None:
+                name_sources.setdefault(span[2], []).append((f, line))
+        for name in _defined_names(f, changed.get(f, set()), spans[f]):
+            name_sources.setdefault(name, []).append((f, -1))
+    # follow a name only where it is distinctive: defined at most twice in src/ and tests/studies;
+    # a generic name (``key``, ``one``) would flag every line that uses the word, so it goes to
+    # the audit list instead
+    unfollowed = sorted(n for n in name_sources if _definitions(n) > 2)
+    for n in unfollowed:
+        name_sources.pop(n)
+    readers = {name: _readers(name) for name in name_sources}
+    reader_spans = {g: _functions(g) for r in readers.values() for g in r if Path(g).exists()}
+    reader_exe = {g: _executable(g) for g in reader_spans}
     report = {}
     for here in sorted(p for p in out.iterdir() if (p / "trace.json").exists()):
         ran = {f: set(v) for f, v in json.loads((here / "trace.json").read_text()).items()}
-        untaken = []
-        for f, lines in watched.items():
-            for line in sorted(lines):
+
+        def entered(f, span):  # type: ignore[no-untyped-def]
+            return any(span[0] <= x <= span[1] for x in ran.get(f, ()))
+
+        flagged = set()
+        for f in files:
+            for line in lines[f]:
                 span = _innermost(spans[f], line)
-                if span is None or line in ran.get(f, set()):
-                    continue
-                entered = any(span[0] <= x <= span[1] for x in ran.get(f, ()))
-                if entered:
-                    untaken.append(f"{f}:{line} ({span[2]})")
-        report[here.name] = untaken
-        print(here.name, len(untaken), untaken[:5], flush=True)
-    (out / f"hunks-{base[:10]}.json").write_text(json.dumps(report, indent=1) + "\n")
-    return report
+                if span and line not in ran.get(f, set()) and entered(f, span):
+                    flagged.add(f"{f}:{line} ({span[2]})")
+            for line in deleted.get(f, set()):
+                span = _innermost(spans[f], line)
+                if span and entered(f, span):
+                    flagged.add(f"{f}:{line} deletion ({span[2]})")
+        for name, sources in name_sources.items():
+            fully_ran = all(line in ran.get(f, set()) for f, line in sources if line > 0) and all(line > 0 for _, line in sources)
+            if fully_ran:
+                continue
+            for g, numbers in readers[name].items():
+                for number in numbers & reader_exe.get(g, set()):
+                    span = _innermost(reader_spans[g], number)
+                    if span and number not in ran.get(g, set()) and entered(g, span):
+                        flagged.add(f"{g}:{number} names {name} ({span[2]})")
+        report[here.name] = sorted(flagged)
+        print(here.name, len(flagged), sorted(flagged)[:3], flush=True)
+    result = {"base": base, "drivers_changed": drivers, "unfollowed_names": unfollowed, "studies": report}
+    (out / f"hunks-{base[:10]}.json").write_text(json.dumps(result, indent=1) + "\n")
+    return result
 
 
 # ------------------------------------------------------------------------------ controls
@@ -479,6 +634,10 @@ def controls(out: Path) -> dict:
     results = {}
 
     def check(name: str, slug: str, mutate) -> None:  # type: ignore[no-untyped-def]
+        baseline = _study_verdict(records[slug], out / slug, k)
+        if not all(v == "equal" for v in baseline.values()):
+            results[name] = {"slug": slug, "moved": None, "why": "baseline not equal: control vacuous"}
+            return
         work = out / "_controls" / name / slug
         if work.exists():
             shutil.rmtree(work)
@@ -488,9 +647,12 @@ def controls(out: Path) -> dict:
         moved = not all(v == "equal" for v in verdict.values())
         results[name] = {"slug": slug, "moved": moved, "verdict": verdict}
 
+    def equal(here: Path) -> bool:
+        return all(v == "equal" for v in _study_verdict(records[here.name], here, k).values())
+
     def first(pred):  # type: ignore[no-untyped-def]
-        for here in sorted(p for p in out.iterdir() if (p / "primary.parquet").exists()):
-            if pred(here):
+        for here in sorted(p for p in out.iterdir() if (p / "primary.parquet").exists() and p.name in records):
+            if pred(here) and equal(here):
                 return here.name
         return None
 
@@ -499,7 +661,7 @@ def controls(out: Path) -> dict:
         se = se[se > 0]
         return bool(len(se) and se.max() / se.min() > 1e3)
 
-    slug = "mtp-density-tails" if (out / "mtp-density-tails" / "primary.parquet").exists() else first(wide)
+    slug = first(wide)
     if slug:
         def small_se(work: Path) -> None:
             frame = _read(work / "primary.parquet")
@@ -520,24 +682,29 @@ def controls(out: Path) -> dict:
             _save(frame, work / "primary.parquet")
         check("status text flipped", slug, flip_status)
 
-    if (out / "asymmetric-wald" / "primary.parquet").exists():
+    def has_extra(here: Path) -> bool:
+        module = importlib.import_module(records[here.name].runner_module)
+        return bool(list(here.glob("extra-primary--*.parquet"))) and hasattr(module, "PRIMARY_EXTRA_COLUMNS")
+    slug = first(has_extra)
+    if slug:
         def extra_source(work: Path) -> None:
-            module = importlib.import_module(records["asymmetric-wald"].runner_module)
+            module = importlib.import_module(records[slug].runner_module)
             frame = _read(work / "primary.parquet")
-            column = module.PRIMARY_EXTRA_COLUMNS[0]
+            frame = frame.astype({c: object for c in frame.columns if pd.api.types.is_bool_dtype(frame[c])})
+            column = next(c for c in module.PRIMARY_EXTRA_COLUMNS if pd.api.types.is_float_dtype(frame[c]))
             frame.loc[frame.index[0], column] = frame.loc[frame.index[0], column] * 1.004 + 1e-3
             for name, built in module.extra_artifacts(frame).items():
                 _save(built, work / f"extra-primary--{name}.parquet")
-        check("runner-only column feeding an extra", "asymmetric-wald", extra_source)
+        check("runner-only column feeding an extra", slug, extra_source)
 
-    # the hunk rule on a synthetic function: entered, changed branch not taken -> flagged
-    spans = [(2, 6, "f")]
-    ran = {2, 3, 6}
-    flagged = [x for x in (4, 5) if _innermost(spans, x) and x not in ran and any(2 <= y <= 6 for y in ran)]
-    results["untaken changed branch"] = {"moved": flagged == [4, 5]}
+    # The hunks rule is controlled on a real diff, not here: plan.md section 3 runs ``hunks`` on
+    # a scratch commit that edits a rare branch in a function an equal study enters.
+    for name in ("small entry SE x1.004", "status text flipped", "runner-only column feeding an extra"):
+        results.setdefault(name, {"moved": None, "why": "no equal study of this kind in OUT"})
 
     (out / "controls.json").write_text(json.dumps(results, indent=1, default=str) + "\n")
-    print({n: r["moved"] for n, r in results.items()})
+    results["all_hold"] = all(r.get("moved") is True for r in results.values() if isinstance(r, dict))
+    print({n: (r["moved"] if isinstance(r, dict) else r) for n, r in results.items()})
     return results
 
 
@@ -560,6 +727,10 @@ def main() -> None:
         o.add_argument(name, type=kind)
     c = sub.add_parser("committed")
     c.add_argument("out", type=Path)
+    c.add_argument("--expect-head", help="C; turns on the final gate")
+    c.add_argument("--base", help="D, the base the hunks file was read at")
+    c.add_argument("--audit", help="JSON {slug: [design-determined hunk lines]}")
+    c.add_argument("--aa", help="compare.json of the A/A replay")
     p = sub.add_parser("compare")
     p.add_argument("a", type=Path)
     p.add_argument("b", type=Path)
@@ -579,7 +750,12 @@ def main() -> None:
     elif args.command == "one":
         _one(args.out, args.slug, args.k, args.jobs, bool(args.trace))
     elif args.command == "committed":
-        committed(args.out)
+        gate = None
+        if args.expect_head:
+            if not args.base:
+                sys.exit("--expect-head needs --base")
+            gate = {"expect_head": args.expect_head, "base": args.base, "audit": args.audit, "aa": args.aa}
+        committed(args.out, gate)
     elif args.command == "compare":
         compare(args.a, args.b)
     elif args.command == "hunks":
