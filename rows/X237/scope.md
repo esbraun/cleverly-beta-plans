@@ -4,7 +4,7 @@ Priority audit row · S1 · [EFA-054, confirmed](https://github.com/esbraun/clev
 
 ## Evidence
 
-All 5,000 intervals were issued and supported. Only 3,719 covered on the light-tailed randomized law. The root mean square reported SE was .5752 times empirical SD. Other direct alarms include 125 predictors and a larger sample. Printed summaries warn, while the estimates table lacks that warning. The suggested cross-fitting route requires known outcome bounds. X184 concerns rare costs. This row concerns width and in-sample learner flexibility.
+All 5,000 intervals were issued and supported. Only 3,719 covered on the light-tailed randomized law. The root mean square reported SE was .5752 times empirical SD. Other direct alarms include 125 predictors and a larger sample. Printed summaries warn, while the estimates table lacks that warning. The suggested cross-fitting route requires known outcome bounds. X185 (EFA-001) concerns rare costs. This row concerns width and in-sample learner flexibility.
 
 [Audited source](https://github.com/esbraun/cleverly-tmle/tree/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e) at `e42b72ba6b8aea7dde178f4c02ab8eb85654a62e`.
 
