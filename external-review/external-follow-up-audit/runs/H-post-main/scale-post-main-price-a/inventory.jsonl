@@ -1,0 +1,550 @@
+{"label":"sensitivity-raw-L0-1000-100","problem":null,"record":{"digest":"b457827a004a9dd225bc4f798c51d24448971ed1648a83fe6c9ffb2db2a3a13f","elapsed":5.320289764999998,"peak":268255232,"size":[1000,100]},"state":"measured"}
+{"label":"sensitivity-cat-L0-1000-100","problem":null,"record":{"digest":"3072d60065bd47c85d719e329b45119aeb6bec229ae86dd72a58def0f14c061f","elapsed":10.673544253999992,"fit":0.15616655899999898,"host_total":33664737280,"peak":279347200,"prediction_only":[],"prep":0,"preview":0.0,"pricing":{"fit_counts":[4,12,1],"operation":{"reasons":["sensitivity/omitted_variable.py:3684-3686,3951-3989 omitted-variable robustness limit early return or Brent solve","sensitivity/omitted_variable.py:_robustness_values early return or Brent solve"],"regime":null},"prediction_only":[],"preparation":null,"review_price":false,"unpriced_reasons":["sensitivity/omitted_variable.py:3684-3686,3951-3989 omitted-variable robustness limit early return or Brent solve","sensitivity/omitted_variable.py:_robustness_values early return or Brent solve"]},"setup":10.502784388999999,"size":[1000,100],"slowest":0.15616655899999898,"tool":0.014593305999994755,"warnings":[],"work":0.014593305999994755},"state":"measured"}
+{"label":"refute-num-L0-1000-100","problem":null,"record":{"digest":"14f1d48dc7d358d0ce020cf4430ff9813f488e4370a8a635fb4432d79175a603","elapsed":11.621742679999997,"fit":0.1537506070000063,"host_total":33664737280,"peak":282066944,"prediction_only":[],"prep":0.02306332000000566,"preview":0.02306332000000566,"pricing":{"fit_counts":[4,12,1],"operation":{"reasons":["validation/refute.py:7010-7078 serial blocks, inner targeting paths absent"],"regime":null},"prediction_only":[],"preparation":{"reasons":[],"regime":{"members":["placebo","random_common_cause","subset"],"observed":{"actual":0,"calls":0,"fits_by_refit":[],"refits":0,"returned":"PlannedRefits","seed":402,"tests":[["placebo",20,20,40,80,"upper"],["random_common_cause",20,20,80,80,"exact"],["subset",20,20,40,80,"upper"]]},"policy":"diagnostics.planned_refits"}},"review_price":false,"unpriced_reasons":["validation/refute.py:7010-7078 serial blocks, inner targeting paths absent"]},"setup":10.640053525999974,"size":[1000,100],"slowest":0.1537506070000063,"tool":0.8048752270000108,"warnings":[],"work":0.8279385470000165},"state":"measured"}
+{"label":"refute-num-L1-1000-100","problem":null,"record":{"digest":"e591c967f06838c31fc5442a8dc7ec86e910e49ca16a56b5b4af5ba3e16172d3","elapsed":506.98351133399996,"fit":8.367543283000003,"host_total":33664737280,"peak":492355584,"prediction_only":[],"prep":0.022338181000009172,"preview":0.022338181000009172,"pricing":{"fit_counts":[4,12,1],"operation":{"reasons":["validation/refute.py:7010-7078 serial blocks, inner targeting paths absent"],"regime":null},"prediction_only":[],"preparation":{"reasons":[],"regime":{"members":["placebo","random_common_cause","subset"],"observed":{"actual":0,"calls":0,"fits_by_refit":[],"refits":0,"returned":"PlannedRefits","seed":402,"tests":[["placebo",20,20,40,80,"upper"],["random_common_cause",20,20,80,80,"exact"],["subset",20,20,40,80,"upper"]]},"policy":"diagnostics.planned_refits"}},"review_price":false,"unpriced_reasons":["validation/refute.py:7010-7078 serial blocks, inner targeting paths absent"]},"setup":11.647559357999967,"size":[1000,100],"slowest":8.367543283000003,"tool":486.946070512,"warnings":[],"work":486.968408693},"state":"measured"}
+{"label":"refute-cat-L1-1000-100","problem":null,"record":{"digest":"d8b54975900773699143189dd141ae66b556a95226f0f1d20973f0d604cc4d77","elapsed":509.192018921,"fit":8.318427379000013,"host_total":33664737280,"peak":475410432,"prediction_only":[],"prep":0.024158570999929907,"preview":0.024158570999929907,"pricing":{"fit_counts":[4,12,1],"operation":{"reasons":["validation/refute.py:7010-7078 serial blocks, inner targeting paths absent"],"regime":null},"prediction_only":[],"preparation":{"reasons":[],"regime":{"members":["placebo","random_common_cause","subset"],"observed":{"actual":0,"calls":0,"fits_by_refit":[],"refits":0,"returned":"PlannedRefits","seed":402,"tests":[["placebo",20,20,40,80,"upper"],["random_common_cause",20,20,80,80,"exact"],["subset",20,20,40,80,"upper"]]},"policy":"diagnostics.planned_refits"}},"review_price":false,"unpriced_reasons":["validation/refute.py:7010-7078 serial blocks, inner targeting paths absent"]},"setup":11.616920541000127,"size":[1000,100],"slowest":8.318427379000013,"tool":489.23251242999993,"warnings":[],"work":489.25667100099986},"state":"measured"}
+{"label":"assess-num-L0-10000-100","problem":null,"record":{"digest":"a33dd142c3cdec7c1f63cd23a824ab26317cd96e79e0774a46d5cf96c8a2e95e","elapsed":13.458615273999996,"fit":0.37121038600000134,"host_total":33664729088,"peak":402173952,"prediction_only":[],"prep":0,"preview":0.0,"pricing":{"fit_counts":[4,12,1],"operation":{"reasons":["sensitivity/omitted_variable.py:3684-3686,3951-3989 omitted-variable robustness limit early return or Brent solve","sensitivity/omitted_variable.py:_robustness_values early return or Brent solve","tested members, omissions, slopes, work rows and calibration solves absent"],"regime":null},"prediction_only":[],"preparation":null,"review_price":false,"unpriced_reasons":["sensitivity/omitted_variable.py:3684-3686,3951-3989 omitted-variable robustness limit early return or Brent solve","sensitivity/omitted_variable.py:_robustness_values early return or Brent solve","tested members, omissions, slopes, work rows and calibration solves absent"]},"setup":11.588453621,"size":[10000,100],"slowest":0.19414632999999526,"tool":1.4989512669999954,"warnings":[],"work":1.4989512669999954},"state":"measured"}
+{"label":"diagnostics-num-L0-10000-100","problem":null,"record":{"digest":"f7017d889c7af811c2f90d6971e6afd63937593cb96b0c455edf7c8839a94713","elapsed":12.680710802000007,"fit":0.3687387360000116,"host_total":33664729088,"peak":403165184,"prediction_only":[],"prep":0,"preview":0.0,"pricing":{"fit_counts":[4,12,1],"operation":{"reasons":["tested members, omissions, slopes, work rows and calibration solves absent"],"regime":null},"prediction_only":[],"preparation":null,"review_price":false,"unpriced_reasons":["tested members, omissions, slopes, work rows and calibration solves absent"]},"setup":10.917240662999987,"size":[10000,100],"slowest":0.19149610600000244,"tool":1.3947314030000086,"warnings":[],"work":1.3947314030000086},"state":"measured"}
+{"label":"sensitivity-num-L0-10000-100","problem":null,"record":{"digest":"9a2e6925f7dacc5a1fa3a715f429a1f82d5a95f0519a1ee8dbcc4f604c484de7","elapsed":11.416991978999988,"fit":0.3738144929999976,"host_total":33664729088,"peak":297877504,"prediction_only":[],"prep":0,"preview":0.0,"pricing":{"fit_counts":[4,12,1],"operation":{"reasons":["sensitivity/omitted_variable.py:3684-3686,3951-3989 omitted-variable robustness limit early return or Brent solve","sensitivity/omitted_variable.py:_robustness_values early return or Brent solve"],"regime":null},"prediction_only":[],"preparation":null,"review_price":false,"unpriced_reasons":["sensitivity/omitted_variable.py:3684-3686,3951-3989 omitted-variable robustness limit early return or Brent solve","sensitivity/omitted_variable.py:_robustness_values early return or Brent solve"]},"setup":10.944582723999957,"size":[10000,100],"slowest":0.19340311899998142,"tool":0.09859476200003314,"warnings":[],"work":0.09859476200003314},"state":"measured"}
+{"label":"refute-num-L0-10000-100","problem":null,"record":{"digest":"ae52f051cb5b7b6fac521f994bfb20d88f8cfba2869ef7e303a75cba25389410","elapsed":22.376913907999977,"fit":0.37352455899997494,"host_total":33664729088,"peak":309911552,"prediction_only":[],"prep":0.09095257000001311,"preview":0.09095257000001311,"pricing":{"fit_counts":[4,12,1],"operation":{"reasons":["validation/refute.py:7010-7078 serial blocks, inner targeting paths absent"],"regime":null},"prediction_only":[],"preparation":{"reasons":[],"regime":{"members":["placebo","random_common_cause","subset"],"observed":{"actual":0,"calls":0,"fits_by_refit":[],"refits":0,"returned":"PlannedRefits","seed":402,"tests":[["placebo",20,20,40,80,"upper"],["random_common_cause",20,20,80,80,"exact"],["subset",20,20,40,80,"upper"]]},"policy":"diagnostics.planned_refits"}},"review_price":false,"unpriced_reasons":["validation/refute.py:7010-7078 serial blocks, inner targeting paths absent"]},"setup":11.302486361000007,"size":[10000,100],"slowest":0.19434547899999188,"tool":10.609950417999983,"warnings":[],"work":10.700902987999996},"state":"measured"}
+{"label":"support-num-L0-10000-100","problem":null,"record":{"digest":"69fd351be2c30e8228e0eed8f4fe9dc4bafb6c65c19061f7effa2ab2a2ce857c","elapsed":11.338198483999975,"fit":0.370106829999969,"host_total":33664729088,"peak":300007424,"prediction_only":[],"prep":0,"preview":0.0,"pricing":{"fit_counts":[4,12,1],"operation":{"reasons":[],"regime":{"members":["support"],"observed":{"actual":0,"calls":0,"fits_by_refit":[],"refits":0,"returned":"PositivityReport"},"policy":"diagnostics.support"}},"prediction_only":[],"preparation":null,"review_price":false,"unpriced_reasons":[]},"setup":10.941209833999977,"size":[10000,100],"slowest":0.19241392499998256,"tool":0.026881820000028256,"warnings":[],"work":0.026881820000028256},"state":"measured"}
+{"label":"nuisance_models-num-L0-10000-100","problem":null,"record":{"digest":"bb719e7f611be231c797a7699950673b3d7aaa3a08550aa24bfa0890638bbefb","elapsed":12.74707723100002,"fit":0.37275281200001587,"host_total":33664729088,"peak":403881984,"prediction_only":[],"prep":0,"preview":0.0,"pricing":{"fit_counts":[4,12,1],"operation":{"reasons":["tested members, omissions, slopes, work rows and calibration solves absent"],"regime":null},"prediction_only":[],"preparation":null,"review_price":false,"unpriced_reasons":["tested members, omissions, slopes, work rows and calibration solves absent"]},"setup":10.99591205699997,"size":[10000,100],"slowest":0.19335740800002554,"tool":1.3784123620000344,"warnings":[],"work":1.3784123620000344},"state":"measured"}
+{"label":"influence-num-L0-10000-100","problem":null,"record":{"digest":"e533943dc5e0250593c39d2e9ed1c75ff0067b72e75fe6ec2517fa143beaa402","elapsed":11.286293405999999,"fit":0.3704932610000071,"host_total":33664729088,"peak":302477312,"prediction_only":[],"prep":0,"preview":0.0,"pricing":{"fit_counts":[4,12,1],"operation":{"reasons":[],"regime":{"members":["influence"],"observed":{"actual":0,"calls":0,"fits_by_refit":[],"refits":0,"returned":"InfluenceReport"},"policy":"diagnostics.influence"}},"prediction_only":[],"preparation":null,"review_price":false,"unpriced_reasons":[]},"setup":10.908755208999935,"size":[10000,100],"slowest":0.19276192699999228,"tool":0.007044936000056623,"warnings":[],"work":0.007044936000056623},"state":"measured"}
+{"label":"score_equations-num-L0-10000-100","problem":null,"record":{"digest":"6c5e5f637dbdf1866f1980acfe53e4f9622b0e9d76837869667b337cc930f12f","elapsed":11.314607155000004,"fit":0.372565743000024,"host_total":33664729088,"peak":303452160,"prediction_only":[],"prep":0,"preview":0.0,"pricing":{"fit_counts":[4,12,1],"operation":{"reasons":[],"regime":{"members":["score_equations"],"observed":{"actual":0,"calls":0,"fits_by_refit":[],"refits":0,"returned":"ScoreCheck"},"policy":"diagnostics.score_equations"}},"prediction_only":[],"preparation":null,"review_price":false,"unpriced_reasons":[]},"setup":10.936414228999979,"size":[10000,100],"slowest":0.192994117000012,"tool":0.005627183000001423,"warnings":[],"work":0.005627183000001423},"state":"measured"}
+{"label":"truncation_curve-num-L0-10000-100","problem":null,"record":{"digest":"c67214ad5558ebad78c3f5d1e3c5e3e6a6d4ad48352335c534969a7384cf8670","elapsed":12.134505344000019,"fit":0.36928352099999984,"host_total":33664729088,"peak":333393920,"prediction_only":[],"prep":0,"preview":0.0,"pricing":{"fit_counts":[4,12,1],"operation":{"reasons":["sensitivity/positivity.py:truncation_curve replay and targeting paths absent"],"regime":null},"prediction_only":[],"preparation":null,"review_price":false,"unpriced_reasons":["sensitivity/positivity.py:truncation_curve replay and targeting paths absent"]},"setup":11.060963738000055,"size":[10000,100],"slowest":0.1906894809999926,"tool":0.7042580849999638,"warnings":[],"work":0.7042580849999638},"state":"measured"}
+{"label":"balance-num-L0-10000-100","problem":null,"record":{"digest":"e67a9a49ad4a2a332506d1f2fa9990b29c2a8b42cf7fbdc25cbc783c2fb1f522","elapsed":87.45199374999999,"fit":0.37029843199999846,"host_total":33664729088,"peak":559251456,"prediction_only":[],"prep":0,"preview":0.0,"pricing":{"fit_counts":[4,12,1],"operation":{"reasons":["eligible comparisons and actual redraw reference absent"],"regime":null},"prediction_only":[],"preparation":null,"review_price":false,"unpriced_reasons":["eligible comparisons and actual redraw reference absent"]},"setup":11.282761134000026,"size":[10000,100],"slowest":0.19237487199998782,"tool":75.79893418399996,"warnings":[],"work":75.79893418399996},"state":"measured"}
+{"label":"evalue-num-L0-10000-100","problem":null,"record":{"digest":"c2882085e4b8c821381b929e3f04a6f4215a7665df627a188ae6d274fd764aee","elapsed":11.27586062399996,"fit":0.3708995569999729,"host_total":33664729088,"peak":302096384,"prediction_only":[],"prep":0,"preview":0.0,"pricing":{"fit_counts":[4,12,1],"operation":{"reasons":[],"regime":{"members":["evalue"],"observed":{"actual":0,"calls":0,"fits_by_refit":[],"refits":0,"returned":"EValue"},"policy":"sensitivity.evalue"}},"prediction_only":[],"preparation":null,"review_price":false,"unpriced_reasons":[]},"setup":10.89594096199994,"size":[10000,100],"slowest":0.19311334799999713,"tool":0.009020105000047351,"warnings":[],"work":0.009020105000047351},"state":"measured"}
+{"label":"elements-num-L0-10000-100","problem":null,"record":{"digest":"50c5cfb8c63e95733cb00a64949a083e2b78a53b65b7b7f48fc6ecb3e1b4d909","elapsed":11.381670943000017,"fit":0.3721615839999117,"host_total":33664729088,"peak":299655168,"prediction_only":[],"prep":0,"preview":0.0,"pricing":{"fit_counts":[4,12,1],"operation":{"reasons":[],"regime":{"members":["elements"],"observed":{"actual":0,"calls":0,"fits_by_refit":[],"refits":0,"returned":"SensitivityElements"},"policy":"sensitivity.elements"}},"prediction_only":[],"preparation":null,"review_price":false,"unpriced_reasons":[]},"setup":11.000007730000107,"size":[10000,100],"slowest":0.19271030699997027,"tool":0.009501628999998957,"warnings":[],"work":0.009501628999998957},"state":"measured"}
+{"label":"robustness_value-num-L0-10000-100","problem":null,"record":{"digest":"0e56f974d8a7ca9c9bf20026ffc26dd5942585885fabbebb548ce35845b45d1d","elapsed":11.385350922999976,"fit":0.37345619299998134,"host_total":33664729088,"peak":302735360,"prediction_only":[],"prep":0,"preview":0.0,"pricing":{"fit_counts":[4,12,1],"operation":{"reasons":["sensitivity/omitted_variable.py:_robustness_values early return or Brent solve"],"regime":null},"prediction_only":[],"preparation":null,"review_price":false,"unpriced_reasons":["sensitivity/omitted_variable.py:_robustness_values early return or Brent solve"]},"setup":10.973321562000024,"size":[10000,100],"slowest":0.19390200899999854,"tool":0.03857316799997079,"warnings":[],"work":0.03857316799997079},"state":"measured"}
+{"label":"contour-num-L0-10000-100","problem":null,"record":{"digest":"6dce444899d8d23e36b6fb8c6335c8dfef214be65f2f7b1385c688385fecd9e3","elapsed":11.799508322999998,"fit":0.37610909300002504,"host_total":33664729088,"peak":331911168,"prediction_only":[],"prep":0,"preview":0.0,"pricing":{"fit_counts":[4,12,1],"operation":{"reasons":[],"regime":{"members":["contour"],"observed":{"actual":0,"calls":0,"fits_by_refit":[],"refits":0,"returned":"SensitivityContour","rows":400},"policy":"sensitivity.contour"}},"prediction_only":[],"preparation":null,"review_price":false,"unpriced_reasons":[]},"setup":11.407481700999995,"size":[10000,100],"slowest":0.19335863799994968,"tool":0.015917528999978003,"warnings":[],"work":0.015917528999978003},"state":"measured"}
+{"label":"marginal_bounds-num-L0-10000-100","problem":null,"record":{"digest":"9db5087f020fcf29d38d725dfe2e1600f10b676331a1bf2f3dd1ebe21aae4089","elapsed":11.855594085000007,"fit":0.4005784549999589,"host_total":33664729088,"peak":332419072,"prediction_only":[],"prep":0,"preview":0.0,"pricing":{"fit_counts":[4,12,1],"operation":{"reasons":[],"regime":{"members":["marginal_bounds"],"observed":{"actual":0,"calls":0,"fits_by_refit":[],"refits":0,"returned":"MarginalSensitivityBounds","rows":3},"policy":"analytic binary endpoints"}},"prediction_only":[],"preparation":null,"review_price":false,"unpriced_reasons":[]},"setup":11.393211681000025,"size":[10000,100],"slowest":0.2010658379999768,"tool":0.06180394900002284,"warnings":[],"work":0.06180394900002284},"state":"measured"}
+{"label":"missingness-num-L0-10000-100","problem":null,"record":{"digest":"d3e93a0d2a668b4f6f0dcdb0eca273ffb61ce0f796dc320585a2ba5347848b6f","elapsed":12.378879717000018,"fit":0.459136132000026,"host_total":33664729088,"peak":337813504,"prediction_only":[],"prep":0,"preview":0.0,"pricing":{"fit_counts":[6,18,1],"operation":{"reasons":["sensitivity/missingness.py:_targeted_tilt solving path absent"],"regime":null},"prediction_only":[],"preparation":null,"review_price":false,"unpriced_reasons":["sensitivity/missingness.py:_targeted_tilt solving path absent"]},"setup":11.485130815000048,"size":[10000,100],"slowest":0.21135519200004182,"tool":0.43461276999994425,"warnings":[],"work":0.43461276999994425},"state":"measured"}
+{"label":"tipping_gamma-num-L0-10000-100","problem":null,"record":{"digest":"5a4f7771c9ed6fb0cef8bcf9a4438a4dedcfaef1ec8816927637d68bc258afd3","elapsed":13.744424674000015,"fit":0.4711700819999578,"host_total":33664729088,"peak":338141184,"prediction_only":[],"prep":0,"preview":0.0,"pricing":{"fit_counts":[6,18,1],"operation":{"reasons":["sensitivity/missingness.py:_first_crossing probes and refinement absent"],"regime":null},"prediction_only":[],"preparation":null,"review_price":false,"unpriced_reasons":["sensitivity/missingness.py:_first_crossing probes and refinement absent"]},"setup":11.13193277199997,"size":[10000,100],"slowest":0.21463683999996874,"tool":2.141321820000087,"warnings":[],"work":2.141321820000087},"state":"measured"}
+{"label":"omitted-num-L0-10000-100","problem":null,"record":{"digest":"9c1f33389f2fd2b275ab4549d353b6f8429f6865dfcb8e159f2933fec965af5f","elapsed":11.405188365000015,"fit":0.3724362959999894,"host_total":33664729088,"peak":299593728,"prediction_only":[],"prep":0,"preview":0.0,"pricing":{"fit_counts":[4,12,1],"operation":{"reasons":["sensitivity/omitted_variable.py:3684-3686,3951-3989 omitted-variable robustness limit early return or Brent solve"],"regime":null},"prediction_only":[],"preparation":null,"review_price":false,"unpriced_reasons":["sensitivity/omitted_variable.py:3684-3686,3951-3989 omitted-variable robustness limit early return or Brent solve"]},"setup":10.986021639999933,"size":[10000,100],"slowest":0.19382170900001938,"tool":0.0467304290000925,"warnings":[],"work":0.0467304290000925},"state":"measured"}
+{"label":"benchmark-num-L0-10000-100","problem":null,"record":{"digest":"1cc969f5c88263e324e1aa00e6c75889ae38007bb3e132dc57131dd8b54a343d","elapsed":11.725556892000043,"fit":0.3798473759999865,"host_total":33664729088,"peak":309129216,"prediction_only":[],"prep":0,"preview":0.0,"pricing":{"fit_counts":[4,12,1],"operation":{"reasons":["omitted x1 replay, inner targeting path absent"],"regime":null},"prediction_only":[],"preparation":null,"review_price":false,"unpriced_reasons":["omitted x1 replay, inner targeting path absent"]},"setup":11.133799651000118,"size":[10000,100],"slowest":0.194067270000005,"tool":0.2119098649999387,"warnings":[],"work":0.2119098649999387},"state":"measured"}
+{"label":"simulate-num-L0-10000-100","problem":null,"record":{"digest":"48e000e08a888366e92021f04727c415acd5e6a28f433088cea6adb68af6618e","elapsed":12.244139131999987,"fit":0.40180559099997026,"host_total":33664729088,"peak":301182976,"prediction_only":[],"prep":0,"preview":0.0,"pricing":{"fit_counts":[4,12,1],"operation":{"reasons":["2x2 perturbations, inner targeting paths absent"],"regime":null},"prediction_only":[],"preparation":null,"review_price":false,"unpriced_reasons":["2x2 perturbations, inner targeting paths absent"]},"setup":11.170206463999989,"size":[10000,100],"slowest":0.20170678199997383,"tool":0.6721270770000274,"warnings":[],"work":0.6721270770000274},"state":"measured"}
+{"label":"plot_forest-num-L0-10000-100","problem":null,"record":{"digest":"805181ee2ed951543e7a68c2891ddfe2de3248583d6396b405fbd5e8dc5e2bf4","elapsed":12.812083797000014,"fit":0.3795458039999744,"host_total":33664729088,"peak":330883072,"prediction_only":[],"prep":0,"preview":0.0,"pricing":{"fit_counts":[4,12,1],"operation":{"reasons":[],"regime":{"members":["plot_forest"],"observed":{"actual":0,"axes":1,"calls":0,"drawn":1,"fits_by_refit":[],"refits":0,"returned":"Figure"},"policy":"plotting.forest + Agg draw"}},"prediction_only":[],"preparation":null,"review_price":false,"unpriced_reasons":[]},"setup":11.388050594999982,"size":[10000,100],"slowest":0.19458622000001924,"tool":1.044487398000058,"warnings":[],"work":1.044487398000058},"state":"measured"}
+{"label":"plot_overlap-num-L0-10000-100","problem":null,"record":{"digest":"674ccad81a85090b80ad7a8c60ce36b2a28545b787db3ca875b199762d6433a7","elapsed":12.835074400999986,"fit":0.37613571200000706,"host_total":33664729088,"peak":328347648,"prediction_only":[],"prep":0,"preview":0.0,"pricing":{"fit_counts":[4,12,1],"operation":{"reasons":[],"regime":{"members":["plot_overlap"],"observed":{"actual":0,"axes":1,"calls":0,"drawn":1,"fits_by_refit":[],"refits":0,"returned":"Figure"},"policy":"plotting.overlap + Agg draw"}},"prediction_only":[],"preparation":null,"review_price":false,"unpriced_reasons":[]},"setup":11.278042209999967,"size":[10000,100],"slowest":0.19403640700005553,"tool":1.1808964790000118,"warnings":[],"work":1.1808964790000118},"state":"measured"}
+{"label":"plot_balance-num-L0-10000-100","problem":null,"record":{"digest":"96c70e162c3e49eae83c205a5eca096bd6cf291cfea21ae606774d83fbaf6a31","elapsed":89.75419969699999,"fit":0.3757975059999126,"host_total":33664729088,"peak":555606016,"prediction_only":[],"prep":0,"preview":0.0,"pricing":{"fit_counts":[4,12,1],"operation":{"reasons":["eligible comparisons and actual redraw reference absent"],"regime":null},"prediction_only":[],"preparation":null,"review_price":false,"unpriced_reasons":["eligible comparisons and actual redraw reference absent"]},"setup":11.310421682999959,"size":[10000,100],"slowest":0.19418365700005324,"tool":78.06798050800012,"warnings":[],"work":78.06798050800012},"state":"measured"}
+{"label":"plot_calibration-num-L0-10000-100","problem":null,"record":{"digest":"b5f6d76ca626453e25a02dad000f344c09e558c141b43cc8238f96b48fdc4bac","elapsed":13.981864021999968,"fit":0.37399273599987737,"host_total":33664729088,"peak":431910912,"prediction_only":[],"prep":0,"preview":0.0,"pricing":{"fit_counts":[4,12,1],"operation":{"reasons":["tested members, omissions, slopes, work rows and calibration solves absent"],"regime":null},"prediction_only":[],"preparation":null,"review_price":false,"unpriced_reasons":["tested members, omissions, slopes, work rows and calibration solves absent"]},"setup":11.213706092999928,"size":[10000,100],"slowest":0.19402582899999743,"tool":2.3941651930001626,"warnings":[],"work":2.3941651930001626},"state":"measured"}
+{"label":"plot_influence-num-L0-10000-100","problem":null,"record":{"digest":"f82973b3fe6aa6737b2aa33e8afdd0497a3b808d9202fd3c659b940bbab84883","elapsed":12.553397072000053,"fit":0.3775423419999697,"host_total":33664729088,"peak":328372224,"prediction_only":[],"prep":0,"preview":0.0,"pricing":{"fit_counts":[4,12,1],"operation":{"reasons":[],"regime":{"members":["plot_influence"],"observed":{"actual":0,"axes":1,"calls":0,"drawn":1,"fits_by_refit":[],"refits":0,"returned":"Figure"},"policy":"plotting.influence + Agg draw"}},"prediction_only":[],"preparation":null,"review_price":false,"unpriced_reasons":[]},"setup":11.172045615000002,"size":[10000,100],"slowest":0.19309325799997623,"tool":1.003809115000081,"warnings":[],"work":1.003809115000081},"state":"measured"}
+{"label":"plot_repeats-num-L0-10000-100","problem":null,"record":{"digest":"dcdbf789740f30faec06a3bc3ae5a401d9eaa8e58e9426a8beb2b176998cf7c9","elapsed":12.630806753999991,"fit":0.46563603900006,"host_total":33664729088,"peak":329310208,"prediction_only":[],"prep":0,"preview":0.0,"pricing":{"fit_counts":[8,24,1],"operation":{"reasons":[],"regime":{"members":["repeat_spread"],"observed":{"actual":0,"axes":1,"calls":0,"drawn":1,"fits_by_refit":[],"refits":0,"returned":"Figure"},"policy":"plotting.repeats + Agg draw"}},"prediction_only":[],"preparation":null,"review_price":false,"unpriced_reasons":[]},"setup":11.193768453999837,"size":[10000,100],"slowest":0.2164828300000181,"tool":0.9714022610000939,"warnings":[],"work":0.9714022610000939},"state":"measured"}
+{"label":"plot_sensitivity-num-L0-10000-100","problem":null,"record":{"digest":"67d11a05147092b03fa084bf8a9447127ccb6bb6e6124be257f02d980b3787b3","elapsed":14.45566023799995,"fit":0.37827044900018336,"host_total":33664729088,"peak":364376064,"prediction_only":[],"prep":0.7200331410000445,"preview":0.0,"pricing":{"fit_counts":[4,12,1],"operation":{"reasons":["input: sensitivity/positivity.py:truncation_curve replay and targeting paths absent","plotting/_sensitivity.py:188-217 selected grid and interval availability absent"],"regime":null},"prediction_only":[],"preparation":{"reasons":["sensitivity/positivity.py:truncation_curve replay and targeting paths absent"],"regime":null},"review_price":false,"unpriced_reasons":["input: sensitivity/positivity.py:truncation_curve replay and targeting paths absent","plotting/_sensitivity.py:188-217 selected grid and interval availability absent","sensitivity/positivity.py:truncation_curve replay and targeting paths absent"]},"setup":11.950874948999967,"size":[10000,100],"slowest":0.19455414800006565,"tool":1.4064816989997553,"warnings":[],"work":2.1265148399997997},"state":"measured"}
+{"label":"plot_confounding-num-L0-10000-100","problem":null,"record":{"digest":"38c79c2120d1e96ff9b2940a81dcf8fef0f6b01b90f67b26a530436589d75695","elapsed":13.116484678999996,"fit":0.37723561699999664,"host_total":33664729088,"peak":328249344,"prediction_only":[],"prep":0.009543579999785834,"preview":0.0,"pricing":{"curve_only":true,"fit_counts":[4,12,1],"operation":{"reasons":["plotting/_evalue.py:250-273 EValue limit above one and curve count unknown"],"regime":null},"prediction_only":[],"preparation":{"reasons":[],"regime":{"members":["evalue"],"observed":{"actual":0,"calls":0,"fits_by_refit":[],"refits":0,"returned":"EValue"},"policy":"sensitivity.evalue"}},"review_price":false,"unpriced_reasons":["plotting/_evalue.py:250-273 EValue limit above one and curve count unknown"]},"setup":11.632543467000232,"size":[10000,100],"slowest":0.19416379799997685,"tool":1.0971620149999808,"warnings":[],"work":1.1067055949997666},"state":"measured"}
+{"label":"plot_curve-num-L0-10000-100","problem":null,"record":{"digest":"55d54929e5e77d41909fa9d779bb7ee3cdcd8bafdbe95cc3fbc853f158eb7e46","elapsed":14.465357468999969,"fit":1.7347364460000563,"host_total":33664729088,"peak":396570624,"prediction_only":[],"prep":0,"preview":0.0,"pricing":{"fit_counts":[10,24,1],"operation":{"reasons":[],"regime":{"members":["plot_curve"],"observed":{"actual":0,"axes":2,"calls":0,"drawn":1,"fits_by_refit":[],"refits":0,"returned":"Figure"},"policy":"plotting.curve + Agg draw"}},"prediction_only":[],"preparation":null,"review_price":false,"unpriced_reasons":[]},"setup":11.34450938100008,"size":[10000,100],"slowest":0.54263349200005,"tool":1.3861116419998325,"warnings":[],"work":1.3861116419998325},"state":"measured"}
+{"label":"plot_weights-num-L0-10000-100","problem":null,"record":{"digest":"ed959faff6c21b3d0efed5e3ec4bda6b1140b81aac30c11e8af6bfa66a2e1272","elapsed":14.49255454799993,"fit":1.7075161080000498,"host_total":33664729088,"peak":362700800,"prediction_only":[],"prep":0,"preview":0.0,"pricing":{"fit_counts":[10,24,1],"operation":{"reasons":[],"regime":{"members":["plot_weights"],"observed":{"actual":0,"axes":2,"calls":0,"drawn":2,"fits_by_refit":[],"refits":0,"returned":"Figure"},"policy":"plotting.weights + Agg draw"}},"prediction_only":[],"preparation":null,"review_price":false,"unpriced_reasons":[]},"setup":11.229684960999975,"size":[10000,100],"slowest":0.5311663230000931,"tool":1.5553534789999048,"warnings":[],"work":1.5553534789999048},"state":"measured"}
+{"label":"assess-cat-L0-10000-100","problem":null,"record":{"digest":"f609500ea31397c19ecce301dc11dbf928e4ead62ceebd022657ae9950d30f1c","elapsed":13.076258186000018,"fit":0.4526088920000575,"host_total":33664729088,"peak":412364800,"prediction_only":[],"prep":0,"preview":0.0,"pricing":{"fit_counts":[4,12,1],"operation":{"reasons":["sensitivity/omitted_variable.py:3684-3686,3951-3989 omitted-variable robustness limit early return or Brent solve","sensitivity/omitted_variable.py:_robustness_values early return or Brent solve","tested members, omissions, slopes, work rows and calibration solves absent"],"regime":null},"prediction_only":[],"preparation":null,"review_price":false,"unpriced_reasons":["sensitivity/omitted_variable.py:3684-3686,3951-3989 omitted-variable robustness limit early return or Brent solve","sensitivity/omitted_variable.py:_robustness_values early return or Brent solve","tested members, omissions, slopes, work rows and calibration solves absent"]},"setup":11.116961013000036,"size":[10000,100],"slowest":0.212236626000049,"tool":1.5066882809999242,"warnings":[],"work":1.5066882809999242},"state":"measured"}
+{"label":"diagnostics-cat-L0-10000-100","problem":null,"record":{"digest":"4fc3fef27f9c81dd35e19b03b882d44ea536981fcd58b672541c61eb748c86e2","elapsed":12.815775784000039,"fit":0.4461857300000247,"host_total":33664729088,"peak":412409856,"prediction_only":[],"prep":0,"preview":0.0,"pricing":{"fit_counts":[4,12,1],"operation":{"reasons":["tested members, omissions, slopes, work rows and calibration solves absent"],"regime":null},"prediction_only":[],"preparation":null,"review_price":false,"unpriced_reasons":["tested members, omissions, slopes, work rows and calibration solves absent"]},"setup":10.970971246999966,"size":[10000,100],"slowest":0.21266633599998386,"tool":1.398618807000048,"warnings":[],"work":1.398618807000048},"state":"measured"}
+{"label":"sensitivity-cat-L0-10000-100","problem":null,"record":{"digest":"ceb9e3c8e48e2d8f0210f2306039d759725750f563d922ceabb38924cfef4d9a","elapsed":11.550632344000064,"fit":0.4533834530000149,"host_total":33664729088,"peak":314658816,"prediction_only":[],"prep":0,"preview":0.0,"pricing":{"fit_counts":[4,12,1],"operation":{"reasons":["sensitivity/omitted_variable.py:3684-3686,3951-3989 omitted-variable robustness limit early return or Brent solve","sensitivity/omitted_variable.py:_robustness_values early return or Brent solve"],"regime":null},"prediction_only":[],"preparation":null,"review_price":false,"unpriced_reasons":["sensitivity/omitted_variable.py:3684-3686,3951-3989 omitted-variable robustness limit early return or Brent solve","sensitivity/omitted_variable.py:_robustness_values early return or Brent solve"]},"setup":10.99900773599984,"size":[10000,100],"slowest":0.21132615800001986,"tool":0.0982411550002098,"warnings":[],"work":0.0982411550002098},"state":"measured"}
+{"label":"refute-cat-L0-10000-100","problem":null,"record":{"digest":"4cf7606188943dcc53632f2d4d420b1e103ddabd39a57898b4f7acc00a6aff03","elapsed":25.54476178499999,"fit":0.4561791670001867,"host_total":33664729088,"peak":323796992,"prediction_only":[],"prep":0.13650665199986634,"preview":0.13650665199986634,"pricing":{"fit_counts":[4,12,1],"operation":{"reasons":["validation/refute.py:7010-7078 serial blocks, inner targeting paths absent"],"regime":null},"prediction_only":[],"preparation":{"reasons":[],"regime":{"members":["placebo","random_common_cause","subset"],"observed":{"actual":0,"calls":0,"fits_by_refit":[],"refits":0,"returned":"PlannedRefits","seed":402,"tests":[["placebo",20,20,40,80,"upper"],["random_common_cause",20,20,80,80,"exact"],["subset",20,20,40,80,"upper"]]},"policy":"diagnostics.planned_refits"}},"review_price":false,"unpriced_reasons":["validation/refute.py:7010-7078 serial blocks, inner targeting paths absent"]},"setup":11.410180241000035,"size":[10000,100],"slowest":0.21166102900008354,"tool":13.541895724999904,"warnings":[],"work":13.67840237699977},"state":"measured"}
+{"label":"assess-num-L1-10000-100","problem":null,"record":{"digest":"f1859b6529bbdbcb9faefd341a1608e95b49f4f345d8352ed8649f4f87479d76","elapsed":52.515113712000016,"fit":38.794842722999874,"host_total":33664729088,"peak":607387648,"prediction_only":[],"prep":0,"preview":0.0,"pricing":{"fit_counts":[4,12,1],"operation":{"reasons":["sensitivity/omitted_variable.py:3684-3686,3951-3989 omitted-variable robustness limit early return or Brent solve","sensitivity/omitted_variable.py:_robustness_values early return or Brent solve","tested members, omissions, slopes, work rows and calibration solves absent"],"regime":null},"prediction_only":[],"preparation":null,"review_price":false,"unpriced_reasons":["sensitivity/omitted_variable.py:3684-3686,3951-3989 omitted-variable robustness limit early return or Brent solve","sensitivity/omitted_variable.py:_robustness_values early return or Brent solve","tested members, omissions, slopes, work rows and calibration solves absent"]},"setup":12.221077272000116,"size":[10000,100],"slowest":9.963154615999997,"tool":1.4991937170000256,"warnings":[],"work":1.4991937170000256},"state":"measured"}
+{"label":"diagnostics-num-L1-10000-100","problem":null,"record":{"digest":"c8eb8dd1fb52ea022571977357abfbbd488d138732376269072f80121b586d3a","elapsed":51.95693132400004,"fit":38.48626075300001,"host_total":33664729088,"peak":604897280,"prediction_only":[],"prep":0,"preview":0.0,"pricing":{"fit_counts":[4,12,1],"operation":{"reasons":["tested members, omissions, slopes, work rows and calibration solves absent"],"regime":null},"prediction_only":[],"preparation":null,"review_price":false,"unpriced_reasons":["tested members, omissions, slopes, work rows and calibration solves absent"]},"setup":12.085476476000053,"size":[10000,100],"slowest":9.730614368000033,"tool":1.3851940949999744,"warnings":[],"work":1.3851940949999744},"state":"measured"}
+{"label":"sensitivity-num-L1-10000-100","problem":null,"record":{"digest":"fcaeff2cf1799206841e978be52a4ff213cd88e1b7b43444e51bd6d2d5e6116f","elapsed":50.638685400999975,"fit":38.42036903900009,"host_total":33664729088,"peak":496283648,"prediction_only":[],"prep":0,"preview":0.0,"pricing":{"fit_counts":[4,12,1],"operation":{"reasons":["sensitivity/omitted_variable.py:3684-3686,3951-3989 omitted-variable robustness limit early return or Brent solve","sensitivity/omitted_variable.py:_robustness_values early return or Brent solve"],"regime":null},"prediction_only":[],"preparation":null,"review_price":false,"unpriced_reasons":["sensitivity/omitted_variable.py:3684-3686,3951-3989 omitted-variable robustness limit early return or Brent solve","sensitivity/omitted_variable.py:_robustness_values early return or Brent solve"]},"setup":12.119732370999941,"size":[10000,100],"slowest":9.730696795999961,"tool":0.0985839909999413,"warnings":[],"work":0.0985839909999413},"state":"measured"}
+{"label":"refute-num-L1-10000-100","problem":null,"record":null,"state":"pending"}
+{"label":"support-num-L1-10000-100","problem":null,"record":{"digest":"e91749534b9a35078789836d6ddef0f1db1b0f75bb52643a8aa3a5a6cc9d3d7c","elapsed":50.603850599,"fit":38.54792875800001,"host_total":33664729088,"peak":524537856,"prediction_only":[],"prep":0,"preview":0.0,"pricing":{"fit_counts":[4,12,1],"operation":{"reasons":[],"regime":{"members":["support"],"observed":{"actual":0,"calls":0,"fits_by_refit":[],"refits":0,"returned":"PositivityReport"},"policy":"diagnostics.support"}},"prediction_only":[],"preparation":null,"review_price":false,"unpriced_reasons":[]},"setup":12.029280455000048,"size":[10000,100],"slowest":9.660216203999994,"tool":0.026641385999937484,"warnings":[],"work":0.026641385999937484},"state":"measured"}
+{"label":"nuisance_models-num-L1-10000-100","problem":null,"record":{"digest":"5c8b9842ab0a833c54ebc15db85eef02b6219bae697a23bf2cb60ebb30ec20d1","elapsed":52.13386822299992,"fit":38.673174976000155,"host_total":33664729088,"peak":620171264,"prediction_only":[],"prep":0,"preview":0.0,"pricing":{"fit_counts":[4,12,1],"operation":{"reasons":["tested members, omissions, slopes, work rows and calibration solves absent"],"regime":null},"prediction_only":[],"preparation":null,"review_price":false,"unpriced_reasons":["tested members, omissions, slopes, work rows and calibration solves absent"]},"setup":12.114772621999464,"size":[10000,100],"slowest":9.793688344999964,"tool":1.3459206250003035,"warnings":[],"work":1.3459206250003035},"state":"measured"}
+{"label":"influence-num-L1-10000-100","problem":null,"record":{"digest":"71404f2bf7e4746faf977888d6ae2e52bf3620e1e55f1af62f529992e91e09c1","elapsed":50.50411701200005,"fit":38.447700263000115,"host_total":33664729088,"peak":518340608,"prediction_only":[],"prep":0,"preview":0.0,"pricing":{"fit_counts":[4,12,1],"operation":{"reasons":[],"regime":{"members":["influence"],"observed":{"actual":0,"calls":0,"fits_by_refit":[],"refits":0,"returned":"InfluenceReport"},"policy":"diagnostics.influence"}},"prediction_only":[],"preparation":null,"review_price":false,"unpriced_reasons":[]},"setup":12.049283092999985,"size":[10000,100],"slowest":9.662473306000038,"tool":0.007133655999950861,"warnings":[],"work":0.007133655999950861},"state":"measured"}
+{"label":"score_equations-num-L1-10000-100","problem":null,"record":{"digest":"a36c8cefc4549519cda57b48e59cf145333f8c83385244a06c37112f6431469c","elapsed":50.540129463000085,"fit":38.41278595099993,"host_total":33664729088,"peak":505761792,"prediction_only":[],"prep":0,"preview":0.0,"pricing":{"fit_counts":[4,12,1],"operation":{"reasons":[],"regime":{"members":["score_equations"],"observed":{"actual":0,"calls":0,"fits_by_refit":[],"refits":0,"returned":"ScoreCheck"},"policy":"diagnostics.score_equations"}},"prediction_only":[],"preparation":null,"review_price":false,"unpriced_reasons":[]},"setup":12.121702600999924,"size":[10000,100],"slowest":9.73024951399998,"tool":0.0056409110002277885,"warnings":[],"work":0.0056409110002277885},"state":"measured"}
+{"label":"truncation_curve-num-L1-10000-100","problem":null,"record":{"digest":"7e7178af7e122b7512b4443db61abac5a5f11a7e3a8b059d61318644bf791b3c","elapsed":51.18417035499988,"fit":38.57509724300007,"host_total":33664729088,"peak":516255744,"prediction_only":[],"prep":0,"preview":0.0,"pricing":{"fit_counts":[4,12,1],"operation":{"reasons":["sensitivity/positivity.py:truncation_curve replay and targeting paths absent"],"regime":null},"prediction_only":[],"preparation":null,"review_price":false,"unpriced_reasons":["sensitivity/positivity.py:truncation_curve replay and targeting paths absent"]},"setup":12.153758991999666,"size":[10000,100],"slowest":9.768034572000033,"tool":0.45531412000013916,"warnings":[],"work":0.45531412000013916},"state":"measured"}
+{"label":"balance-num-L1-10000-100","problem":null,"record":{"digest":"f83eed8cb307bd8babe1b97d85cd4405d8aa746077d91d961905cd28868e7325","elapsed":126.68733306199988,"fit":38.74661910500026,"host_total":33664729088,"peak":729976832,"prediction_only":[],"prep":0,"preview":0.0,"pricing":{"fit_counts":[4,12,1],"operation":{"reasons":["eligible comparisons and actual redraw reference absent"],"regime":null},"prediction_only":[],"preparation":null,"review_price":false,"unpriced_reasons":["eligible comparisons and actual redraw reference absent"]},"setup":12.048601882999492,"size":[10000,100],"slowest":9.739187941000182,"tool":75.89211207400012,"warnings":[],"work":75.89211207400012},"state":"measured"}
+{"label":"evalue-num-L1-10000-100","problem":null,"record":{"digest":"728a6851bcd55fb983eb04135387321c8af92b0c439f12858c544c64d1f05b77","elapsed":50.92017096900008,"fit":38.76615893100029,"host_total":33664729088,"peak":524451840,"prediction_only":[],"prep":0,"preview":0.0,"pricing":{"fit_counts":[4,12,1],"operation":{"reasons":[],"regime":{"members":["evalue"],"observed":{"actual":0,"calls":0,"fits_by_refit":[],"refits":0,"returned":"EValue"},"policy":"sensitivity.evalue"}},"prediction_only":[],"preparation":null,"review_price":false,"unpriced_reasons":[]},"setup":12.14452850199973,"size":[10000,100],"slowest":9.849918250999963,"tool":0.009483536000061576,"warnings":[],"work":0.009483536000061576},"state":"measured"}
+{"label":"elements-num-L1-10000-100","problem":null,"record":{"digest":"8e2bb925d86816d940e7bb3e2deb425ae8caa545b5aee2de353a67a68e6bcf8d","elapsed":50.82947587800004,"fit":38.59070226599988,"host_total":33664729088,"peak":515432448,"prediction_only":[],"prep":0,"preview":0.0,"pricing":{"fit_counts":[4,12,1],"operation":{"reasons":[],"regime":{"members":["elements"],"observed":{"actual":0,"calls":0,"fits_by_refit":[],"refits":0,"returned":"SensitivityElements"},"policy":"sensitivity.elements"}},"prediction_only":[],"preparation":null,"review_price":false,"unpriced_reasons":[]},"setup":12.22906131500008,"size":[10000,100],"slowest":9.766875647000006,"tool":0.009712297000078252,"warnings":[],"work":0.009712297000078252},"state":"measured"}
+{"label":"robustness_value-num-L1-10000-100","problem":null,"record":{"digest":"50b84a7c0e5ac25d88f6418ca0f52295e586ed329c29b14bf54ccc0e08336f6b","elapsed":50.924835970000004,"fit":38.752987264999774,"host_total":33664729088,"peak":526872576,"prediction_only":[],"prep":0,"preview":0.0,"pricing":{"fit_counts":[4,12,1],"operation":{"reasons":["sensitivity/omitted_variable.py:_robustness_values early return or Brent solve"],"regime":null},"prediction_only":[],"preparation":null,"review_price":false,"unpriced_reasons":["sensitivity/omitted_variable.py:_robustness_values early return or Brent solve"]},"setup":12.133136301999912,"size":[10000,100],"slowest":9.757731836999938,"tool":0.03871240300031786,"warnings":[],"work":0.03871240300031786},"state":"measured"}
+{"label":"contour-num-L1-10000-100","problem":null,"record":{"digest":"d0e801dedec553bc5a675ef3b78fe2e15ccf48e28ee75f4ce57abf9043b9ecf2","elapsed":50.48153114699994,"fit":38.4493255389998,"host_total":33664729088,"peak":510164992,"prediction_only":[],"prep":0,"preview":0.0,"pricing":{"fit_counts":[4,12,1],"operation":{"reasons":[],"regime":{"members":["contour"],"observed":{"actual":0,"calls":0,"fits_by_refit":[],"refits":0,"returned":"SensitivityContour","rows":400},"policy":"sensitivity.contour"}},"prediction_only":[],"preparation":null,"review_price":false,"unpriced_reasons":[]},"setup":12.01661227600016,"size":[10000,100],"slowest":9.661268647999805,"tool":0.015593331999980364,"warnings":[],"work":0.015593331999980364},"state":"measured"}
+{"label":"marginal_bounds-num-L1-10000-100","problem":null,"record":{"digest":"56b8e9ea54e855bafb55cfab3eb138c7fa204a4a06c61a4edc5d0f35ffa9e630","elapsed":53.07815688699998,"fit":40.83819235400006,"host_total":33664729088,"peak":510693376,"prediction_only":[],"prep":0,"preview":0.0,"pricing":{"fit_counts":[4,12,1],"operation":{"reasons":[],"regime":{"members":["marginal_bounds"],"observed":{"actual":0,"calls":0,"fits_by_refit":[],"refits":0,"returned":"MarginalSensitivityBounds","rows":3},"policy":"analytic binary endpoints"}},"prediction_only":[],"preparation":null,"review_price":false,"unpriced_reasons":[]},"setup":12.174261018000152,"size":[10000,100],"slowest":10.378432750000002,"tool":0.06570351499976823,"warnings":[],"work":0.06570351499976823},"state":"measured"}
+{"label":"missingness-num-L1-10000-100","problem":null,"record":{"digest":"ea8989c8bcb886094e62c06894eebd9969530aff7184c5f80658713cc9a442cd","elapsed":72.44993751000015,"fit":59.80006164800011,"host_total":33664729088,"peak":513032192,"prediction_only":[],"prep":0,"preview":0.0,"pricing":{"fit_counts":[6,18,1],"operation":{"reasons":["sensitivity/missingness.py:_targeted_tilt solving path absent"],"regime":null},"prediction_only":[],"preparation":null,"review_price":false,"unpriced_reasons":["sensitivity/missingness.py:_targeted_tilt solving path absent"]},"setup":12.110718955999573,"size":[10000,100],"slowest":15.016834500999948,"tool":0.5391569060004713,"warnings":[],"work":0.5391569060004713},"state":"measured"}
+{"label":"tipping_gamma-num-L1-10000-100","problem":null,"record":{"digest":"3c4e9f0ebd06a8cd4100181f2a33e79deb157546c1746dc24e82b6cbf7af50c4","elapsed":74.862217568,"fit":59.622812318000115,"host_total":33664729088,"peak":512061440,"prediction_only":[],"prep":0,"preview":0.0,"pricing":{"fit_counts":[6,18,1],"operation":{"reasons":["sensitivity/missingness.py:_first_crossing probes and refinement absent"],"regime":null},"prediction_only":[],"preparation":null,"review_price":false,"unpriced_reasons":["sensitivity/missingness.py:_first_crossing probes and refinement absent"]},"setup":12.136161388000119,"size":[10000,100],"slowest":14.965894877999972,"tool":3.103243861999772,"warnings":[],"work":3.103243861999772},"state":"measured"}
+{"label":"omitted-num-L1-10000-100","problem":null,"record":{"digest":"92fe2059838c8fa11fd62a4b148592334872e74147198218a3d1d14e8138ba1d","elapsed":50.786633661999986,"fit":38.585622634999936,"host_total":33664729088,"peak":509751296,"prediction_only":[],"prep":0,"preview":0.0,"pricing":{"fit_counts":[4,12,1],"operation":{"reasons":["sensitivity/omitted_variable.py:3684-3686,3951-3989 omitted-variable robustness limit early return or Brent solve"],"regime":null},"prediction_only":[],"preparation":null,"review_price":false,"unpriced_reasons":["sensitivity/omitted_variable.py:3684-3686,3951-3989 omitted-variable robustness limit early return or Brent solve"]},"setup":12.154187074999982,"size":[10000,100],"slowest":9.774484435999966,"tool":0.04682395200006795,"warnings":[],"work":0.04682395200006795},"state":"measured"}
+{"label":"benchmark-num-L1-10000-100","problem":null,"record":{"digest":"71625fd99ddaa0faab5443bf286b7e1dcda72860b864e9ded707a9c3c3705c39","elapsed":88.61274515100013,"fit":38.59551545399995,"host_total":33664729088,"peak":534552576,"prediction_only":[],"prep":0,"preview":0.0,"pricing":{"fit_counts":[4,12,1],"operation":{"reasons":["omitted x1 replay, inner targeting path absent"],"regime":null},"prediction_only":[],"preparation":null,"review_price":false,"unpriced_reasons":["omitted x1 replay, inner targeting path absent"]},"setup":12.113472429000012,"size":[10000,100],"slowest":9.699814586999992,"tool":37.90375726800016,"warnings":[],"work":37.90375726800016},"state":"measured"}
+{"label":"simulate-num-L1-10000-100","problem":null,"record":{"digest":"de79b88e4ce76f6c97bc1d49e87c7b166270c1a7d24ec997b48bf1305689bf0f","elapsed":173.69120784699976,"fit":40.53592469499995,"host_total":33664729088,"peak":537378816,"prediction_only":[],"prep":0,"preview":0.0,"pricing":{"fit_counts":[4,12,1],"operation":{"reasons":["2x2 perturbations, inner targeting paths absent"],"regime":null},"prediction_only":[],"preparation":null,"review_price":false,"unpriced_reasons":["2x2 perturbations, inner targeting paths absent"]},"setup":12.07354857099972,"size":[10000,100],"slowest":10.259904146000054,"tool":121.08173458100009,"warnings":[],"work":121.08173458100009},"state":"measured"}
+{"label":"plot_forest-num-L1-10000-100","problem":null,"record":{"digest":"38997d8d2311a78edbf455018573782e0a20401f448fa1e9ee712b7bc012eb5d","elapsed":51.68548298800033,"fit":38.48174544099993,"host_total":33664729088,"peak":531640320,"prediction_only":[],"prep":0,"preview":0.0,"pricing":{"fit_counts":[4,12,1],"operation":{"reasons":[],"regime":{"members":["plot_forest"],"observed":{"actual":0,"axes":1,"calls":0,"drawn":1,"fits_by_refit":[],"refits":0,"returned":"Figure"},"policy":"plotting.forest + Agg draw"}},"prediction_only":[],"preparation":null,"review_price":false,"unpriced_reasons":[]},"setup":12.252868967000268,"size":[10000,100],"slowest":9.830459891999908,"tool":0.9508685800001331,"warnings":[],"work":0.9508685800001331},"state":"measured"}
+{"label":"plot_overlap-num-L1-10000-100","problem":null,"record":{"digest":"378ffb89395ad85b8708e6fcafd5954104030ee8556c21fe753d9634c8d0ff9b","elapsed":51.90224884400004,"fit":38.47245460199974,"host_total":33664729088,"peak":530051072,"prediction_only":[],"prep":0,"preview":0.0,"pricing":{"fit_counts":[4,12,1],"operation":{"reasons":[],"regime":{"members":["plot_overlap"],"observed":{"actual":0,"axes":1,"calls":0,"drawn":1,"fits_by_refit":[],"refits":0,"returned":"Figure"},"policy":"plotting.overlap + Agg draw"}},"prediction_only":[],"preparation":null,"review_price":false,"unpriced_reasons":[]},"setup":12.253475970999716,"size":[10000,100],"slowest":9.774205265999626,"tool":1.1763182710005822,"warnings":[],"work":1.1763182710005822},"state":"measured"}
+{"label":"plot_balance-num-L1-10000-100","problem":null,"record":{"digest":"558531a0c2eca19debf35d5236e276d16be290900f9d67a84657eca57bfcd039","elapsed":128.27715674299998,"fit":38.44122182000001,"host_total":33664729088,"peak":758652928,"prediction_only":[],"prep":0,"preview":0.0,"pricing":{"fit_counts":[4,12,1],"operation":{"reasons":["eligible comparisons and actual redraw reference absent"],"regime":null},"prediction_only":[],"preparation":null,"review_price":false,"unpriced_reasons":["eligible comparisons and actual redraw reference absent"]},"setup":12.223153686000387,"size":[10000,100],"slowest":9.68793187600022,"tool":77.61278123699958,"warnings":[],"work":77.61278123699958},"state":"measured"}
+{"label":"plot_calibration-num-L1-10000-100","problem":null,"record":{"digest":"8bac570132cf86bb428fc2b0c906fc38166c32c51b81c4f337b1ac319c240894","elapsed":53.01102703300012,"fit":38.412087491999955,"host_total":33664729088,"peak":634671104,"prediction_only":[],"prep":0,"preview":0.0,"pricing":{"fit_counts":[4,12,1],"operation":{"reasons":["tested members, omissions, slopes, work rows and calibration solves absent"],"regime":null},"prediction_only":[],"preparation":null,"review_price":false,"unpriced_reasons":["tested members, omissions, slopes, work rows and calibration solves absent"]},"setup":12.230240163000417,"size":[10000,100],"slowest":9.767774068000108,"tool":2.3686993779997465,"warnings":[],"work":2.3686993779997465},"state":"measured"}
+{"label":"plot_influence-num-L1-10000-100","problem":null,"record":{"digest":"b257fa8cb22c7bd2f3587bc40d52dc36baf07d55cb1c2192225533c6e8aad3cc","elapsed":51.65544912799987,"fit":38.41720096200015,"host_total":33664729088,"peak":552316928,"prediction_only":[],"prep":0,"preview":0.0,"pricing":{"fit_counts":[4,12,1],"operation":{"reasons":[],"regime":{"members":["plot_influence"],"observed":{"actual":0,"axes":1,"calls":0,"drawn":1,"fits_by_refit":[],"refits":0,"returned":"Figure"},"policy":"plotting.influence + Agg draw"}},"prediction_only":[],"preparation":null,"review_price":false,"unpriced_reasons":[]},"setup":12.232961586999863,"size":[10000,100],"slowest":9.727216577000036,"tool":1.0052865789998577,"warnings":[],"work":1.0052865789998577},"state":"measured"}
+{"label":"plot_repeats-num-L1-10000-100","problem":null,"record":{"digest":"a2a4f54b4aae4d3e505112bf06f4fc4d0221b293ffe101cd99821ad4cd4c8293","elapsed":89.70692429199971,"fit":76.41575832900025,"host_total":33664729088,"peak":535351296,"prediction_only":[],"prep":0,"preview":0.0,"pricing":{"fit_counts":[8,24,1],"operation":{"reasons":[],"regime":{"members":["repeat_spread"],"observed":{"actual":0,"axes":1,"calls":0,"drawn":1,"fits_by_refit":[],"refits":0,"returned":"Figure"},"policy":"plotting.repeats + Agg draw"}},"prediction_only":[],"preparation":null,"review_price":false,"unpriced_reasons":[]},"setup":12.254724462000013,"size":[10000,100],"slowest":19.234776626999974,"tool":1.0364415009994445,"warnings":[],"work":1.0364415009994445},"state":"measured"}
+{"label":"plot_sensitivity-num-L1-10000-100","problem":null,"record":{"digest":"c2b1e899aa70324e17d237e603b79bc7f7b87792d5f46acb18ed1d487ef9f735","elapsed":52.96946064600024,"fit":38.42287360099954,"host_total":33664729088,"peak":542351360,"prediction_only":[],"prep":0.4639427699994485,"preview":0.0,"pricing":{"fit_counts":[4,12,1],"operation":{"reasons":["input: sensitivity/positivity.py:truncation_curve replay and targeting paths absent","plotting/_sensitivity.py:188-217 selected grid and interval availability absent"],"regime":null},"prediction_only":[],"preparation":{"reasons":["sensitivity/positivity.py:truncation_curve replay and targeting paths absent"],"regime":null},"review_price":false,"unpriced_reasons":["input: sensitivity/positivity.py:truncation_curve replay and targeting paths absent","plotting/_sensitivity.py:188-217 selected grid and interval availability absent","sensitivity/positivity.py:truncation_curve replay and targeting paths absent"]},"setup":12.668229259001691,"size":[10000,100],"slowest":9.67362767800023,"tool":1.414415015999566,"warnings":[],"work":1.8783577859990146},"state":"measured"}
+{"label":"plot_confounding-num-L1-10000-100","problem":null,"record":{"digest":"7ff16bcef79e8c323bf6c13514da76cbffeaaf1b7acd26ab4ac5e279dc501083","elapsed":52.16658445699977,"fit":38.50557060199981,"host_total":33664729088,"peak":534933504,"prediction_only":[],"prep":0.009307915000135836,"preview":0.0,"pricing":{"curve_only":true,"fit_counts":[4,12,1],"operation":{"reasons":["plotting/_evalue.py:250-273 EValue limit above one and curve count unknown"],"regime":null},"prediction_only":[],"preparation":{"reasons":[],"regime":{"members":["evalue"],"observed":{"actual":0,"calls":0,"fits_by_refit":[],"refits":0,"returned":"EValue"},"policy":"sensitivity.evalue"}},"review_price":false,"unpriced_reasons":["plotting/_evalue.py:250-273 EValue limit above one and curve count unknown"]},"setup":12.55556648099946,"size":[10000,100],"slowest":9.744913588000145,"tool":1.0961394590003692,"warnings":[],"work":1.105447374000505},"state":"measured"}
+{"label":"plot_curve-num-L1-10000-100","problem":null,"record":{"digest":"ca8841c9bf97412d189b6278647b2e898df497f73314eb4b527d72cc8b85f63d","elapsed":102.61444948000008,"fit":89.23554175300023,"host_total":33664729088,"peak":543633408,"prediction_only":[],"prep":0,"preview":0.0,"pricing":{"fit_counts":[10,24,1],"operation":{"reasons":[],"regime":{"members":["plot_curve"],"observed":{"actual":0,"axes":2,"calls":0,"drawn":1,"fits_by_refit":[],"refits":0,"returned":"Figure"},"policy":"plotting.curve + Agg draw"}},"prediction_only":[],"preparation":null,"review_price":false,"unpriced_reasons":[]},"setup":12.253681200000301,"size":[10000,100],"slowest":22.38059512300015,"tool":1.1252265269995405,"warnings":[],"work":1.1252265269995405},"state":"measured"}
+{"label":"plot_weights-num-L1-10000-100","problem":null,"record":{"digest":"d96257432e5a4f8991a6f129b5fb3114c8a7c28ce12a5a92f1b9cf69da4b86a3","elapsed":103.24452575400028,"fit":89.3543915769992,"host_total":33664729088,"peak":560361472,"prediction_only":[],"prep":0,"preview":0.0,"pricing":{"fit_counts":[10,24,1],"operation":{"reasons":[],"regime":{"members":["plot_weights"],"observed":{"actual":0,"axes":2,"calls":0,"drawn":2,"fits_by_refit":[],"refits":0,"returned":"Figure"},"policy":"plotting.weights + Agg draw"}},"prediction_only":[],"preparation":null,"review_price":false,"unpriced_reasons":[]},"setup":12.266751576000843,"size":[10000,100],"slowest":22.474239360999945,"tool":1.6233826010002304,"warnings":[],"work":1.6233826010002304},"state":"measured"}
+{"label":"assess-cat-L1-10000-100","problem":null,"record":{"digest":"ae66bdeaf2ef0de2c0cea5aae9eefd166bf3889cc192cc45d35a80299d8086b2","elapsed":52.358547647999785,"fit":38.83627293500058,"host_total":33664729088,"peak":606396416,"prediction_only":[],"prep":0,"preview":0.0,"pricing":{"fit_counts":[4,12,1],"operation":{"reasons":["sensitivity/omitted_variable.py:3684-3686,3951-3989 omitted-variable robustness limit early return or Brent solve","sensitivity/omitted_variable.py:_robustness_values early return or Brent solve","tested members, omissions, slopes, work rows and calibration solves absent"],"regime":null},"prediction_only":[],"preparation":null,"review_price":false,"unpriced_reasons":["sensitivity/omitted_variable.py:3684-3686,3951-3989 omitted-variable robustness limit early return or Brent solve","sensitivity/omitted_variable.py:_robustness_values early return or Brent solve","tested members, omissions, slopes, work rows and calibration solves absent"]},"setup":12.035055556998941,"size":[10000,100],"slowest":9.82302715500009,"tool":1.4872191560002648,"warnings":[],"work":1.4872191560002648},"state":"measured"}
+{"label":"diagnostics-cat-L1-10000-100","problem":null,"record":{"digest":"6d6bbfac87267c2ea2ea3a32248d5469d0760a6c33cf0a9638c42bdd50963c2c","elapsed":52.243398792000335,"fit":38.788531858000624,"host_total":33664729088,"peak":622743552,"prediction_only":[],"prep":0,"preview":0.0,"pricing":{"fit_counts":[4,12,1],"operation":{"reasons":["tested members, omissions, slopes, work rows and calibration solves absent"],"regime":null},"prediction_only":[],"preparation":null,"review_price":false,"unpriced_reasons":["tested members, omissions, slopes, work rows and calibration solves absent"]},"setup":12.068895278000127,"size":[10000,100],"slowest":9.79063162600005,"tool":1.3859716559995832,"warnings":[],"work":1.3859716559995832},"state":"measured"}
+{"label":"sensitivity-cat-L1-10000-100","problem":null,"record":{"digest":"2fedb3d047245b98d441355be8bc3134d8ce0bdd5210d95b625bd40329fb97ed","elapsed":50.90025881799966,"fit":38.75864297299995,"host_total":33664729088,"peak":536723456,"prediction_only":[],"prep":0,"preview":0.0,"pricing":{"fit_counts":[4,12,1],"operation":{"reasons":["sensitivity/omitted_variable.py:3684-3686,3951-3989 omitted-variable robustness limit early return or Brent solve","sensitivity/omitted_variable.py:_robustness_values early return or Brent solve"],"regime":null},"prediction_only":[],"preparation":null,"review_price":false,"unpriced_reasons":["sensitivity/omitted_variable.py:3684-3686,3951-3989 omitted-variable robustness limit early return or Brent solve","sensitivity/omitted_variable.py:_robustness_values early return or Brent solve"]},"setup":12.03903982599968,"size":[10000,100],"slowest":9.801354346000153,"tool":0.10257601900002555,"warnings":[],"work":0.10257601900002555},"state":"measured"}
+{"label":"refute-cat-L1-10000-100","problem":null,"record":null,"state":"pending"}
+{"label":"assess-cat-L0-30000-100","problem":null,"record":null,"state":"pending"}
+{"label":"diagnostics-cat-L0-30000-100","problem":null,"record":null,"state":"pending"}
+{"label":"sensitivity-cat-L0-30000-100","problem":null,"record":null,"state":"pending"}
+{"label":"refute-cat-L0-30000-100","problem":null,"record":null,"state":"pending"}
+{"label":"assess-num-L0-30000-100","problem":null,"record":null,"state":"pending"}
+{"label":"diagnostics-num-L0-30000-100","problem":null,"record":null,"state":"pending"}
+{"label":"sensitivity-num-L0-30000-100","problem":null,"record":null,"state":"pending"}
+{"label":"refute-num-L0-30000-100","problem":null,"record":null,"state":"pending"}
+{"label":"support-num-L0-30000-100","problem":null,"record":null,"state":"pending"}
+{"label":"nuisance_models-num-L0-30000-100","problem":null,"record":null,"state":"pending"}
+{"label":"influence-num-L0-30000-100","problem":null,"record":null,"state":"pending"}
+{"label":"score_equations-num-L0-30000-100","problem":null,"record":null,"state":"pending"}
+{"label":"truncation_curve-num-L0-30000-100","problem":null,"record":null,"state":"pending"}
+{"label":"balance-num-L0-30000-100","problem":null,"record":null,"state":"pending"}
+{"label":"evalue-num-L0-30000-100","problem":null,"record":null,"state":"pending"}
+{"label":"elements-num-L0-30000-100","problem":null,"record":null,"state":"pending"}
+{"label":"robustness_value-num-L0-30000-100","problem":null,"record":null,"state":"pending"}
+{"label":"contour-num-L0-30000-100","problem":null,"record":null,"state":"pending"}
+{"label":"marginal_bounds-num-L0-30000-100","problem":null,"record":null,"state":"pending"}
+{"label":"missingness-num-L0-30000-100","problem":null,"record":null,"state":"pending"}
+{"label":"tipping_gamma-num-L0-30000-100","problem":null,"record":null,"state":"pending"}
+{"label":"omitted-num-L0-30000-100","problem":null,"record":null,"state":"pending"}
+{"label":"benchmark-num-L0-30000-100","problem":null,"record":null,"state":"pending"}
+{"label":"simulate-num-L0-30000-100","problem":null,"record":null,"state":"pending"}
+{"label":"plot_forest-num-L0-30000-100","problem":null,"record":null,"state":"pending"}
+{"label":"plot_overlap-num-L0-30000-100","problem":null,"record":null,"state":"pending"}
+{"label":"plot_balance-num-L0-30000-100","problem":null,"record":null,"state":"pending"}
+{"label":"plot_calibration-num-L0-30000-100","problem":null,"record":null,"state":"pending"}
+{"label":"plot_influence-num-L0-30000-100","problem":null,"record":null,"state":"pending"}
+{"label":"plot_repeats-num-L0-30000-100","problem":null,"record":null,"state":"pending"}
+{"label":"plot_sensitivity-num-L0-30000-100","problem":null,"record":null,"state":"pending"}
+{"label":"plot_confounding-num-L0-30000-100","problem":null,"record":null,"state":"pending"}
+{"label":"plot_curve-num-L0-30000-100","problem":null,"record":null,"state":"pending"}
+{"label":"plot_weights-num-L0-30000-100","problem":null,"record":null,"state":"pending"}
+{"label":"assess-cat-L1-30000-100","problem":null,"record":null,"state":"pending"}
+{"label":"diagnostics-cat-L1-30000-100","problem":null,"record":null,"state":"pending"}
+{"label":"sensitivity-cat-L1-30000-100","problem":null,"record":null,"state":"pending"}
+{"label":"refute-cat-L1-30000-100","problem":null,"record":null,"state":"pending"}
+{"label":"assess-num-L1-30000-100","problem":null,"record":null,"state":"pending"}
+{"label":"diagnostics-num-L1-30000-100","problem":null,"record":null,"state":"pending"}
+{"label":"sensitivity-num-L1-30000-100","problem":null,"record":null,"state":"pending"}
+{"label":"refute-num-L1-30000-100","problem":null,"record":null,"state":"pending"}
+{"label":"support-num-L1-30000-100","problem":null,"record":null,"state":"pending"}
+{"label":"nuisance_models-num-L1-30000-100","problem":null,"record":null,"state":"pending"}
+{"label":"influence-num-L1-30000-100","problem":null,"record":null,"state":"pending"}
+{"label":"score_equations-num-L1-30000-100","problem":null,"record":null,"state":"pending"}
+{"label":"truncation_curve-num-L1-30000-100","problem":null,"record":null,"state":"pending"}
+{"label":"balance-num-L1-30000-100","problem":null,"record":null,"state":"pending"}
+{"label":"evalue-num-L1-30000-100","problem":null,"record":null,"state":"pending"}
+{"label":"elements-num-L1-30000-100","problem":null,"record":null,"state":"pending"}
+{"label":"robustness_value-num-L1-30000-100","problem":null,"record":null,"state":"pending"}
+{"label":"contour-num-L1-30000-100","problem":null,"record":null,"state":"pending"}
+{"label":"marginal_bounds-num-L1-30000-100","problem":null,"record":null,"state":"pending"}
+{"label":"missingness-num-L1-30000-100","problem":null,"record":null,"state":"pending"}
+{"label":"tipping_gamma-num-L1-30000-100","problem":null,"record":null,"state":"pending"}
+{"label":"omitted-num-L1-30000-100","problem":null,"record":null,"state":"pending"}
+{"label":"benchmark-num-L1-30000-100","problem":null,"record":null,"state":"pending"}
+{"label":"simulate-num-L1-30000-100","problem":null,"record":null,"state":"pending"}
+{"label":"plot_forest-num-L1-30000-100","problem":null,"record":null,"state":"pending"}
+{"label":"plot_overlap-num-L1-30000-100","problem":null,"record":null,"state":"pending"}
+{"label":"plot_balance-num-L1-30000-100","problem":null,"record":null,"state":"pending"}
+{"label":"plot_calibration-num-L1-30000-100","problem":null,"record":null,"state":"pending"}
+{"label":"plot_influence-num-L1-30000-100","problem":null,"record":null,"state":"pending"}
+{"label":"plot_repeats-num-L1-30000-100","problem":null,"record":null,"state":"pending"}
+{"label":"plot_sensitivity-num-L1-30000-100","problem":null,"record":null,"state":"pending"}
+{"label":"plot_confounding-num-L1-30000-100","problem":null,"record":null,"state":"pending"}
+{"label":"plot_curve-num-L1-30000-100","problem":null,"record":null,"state":"pending"}
+{"label":"plot_weights-num-L1-30000-100","problem":null,"record":null,"state":"pending"}
+{"label":"assess-cat-L0-100000-20","problem":null,"record":null,"state":"pending"}
+{"label":"diagnostics-cat-L0-100000-20","problem":null,"record":null,"state":"pending"}
+{"label":"sensitivity-cat-L0-100000-20","problem":null,"record":null,"state":"pending"}
+{"label":"refute-cat-L0-100000-20","problem":null,"record":null,"state":"pending"}
+{"label":"assess-num-L0-100000-20","problem":null,"record":null,"state":"pending"}
+{"label":"diagnostics-num-L0-100000-20","problem":null,"record":null,"state":"pending"}
+{"label":"sensitivity-num-L0-100000-20","problem":null,"record":null,"state":"pending"}
+{"label":"refute-num-L0-100000-20","problem":null,"record":null,"state":"pending"}
+{"label":"support-num-L0-100000-20","problem":null,"record":null,"state":"pending"}
+{"label":"nuisance_models-num-L0-100000-20","problem":null,"record":null,"state":"pending"}
+{"label":"influence-num-L0-100000-20","problem":null,"record":null,"state":"pending"}
+{"label":"score_equations-num-L0-100000-20","problem":null,"record":null,"state":"pending"}
+{"label":"truncation_curve-num-L0-100000-20","problem":null,"record":null,"state":"pending"}
+{"label":"balance-num-L0-100000-20","problem":null,"record":null,"state":"pending"}
+{"label":"evalue-num-L0-100000-20","problem":null,"record":null,"state":"pending"}
+{"label":"elements-num-L0-100000-20","problem":null,"record":null,"state":"pending"}
+{"label":"robustness_value-num-L0-100000-20","problem":null,"record":null,"state":"pending"}
+{"label":"contour-num-L0-100000-20","problem":null,"record":null,"state":"pending"}
+{"label":"marginal_bounds-num-L0-100000-20","problem":null,"record":null,"state":"pending"}
+{"label":"missingness-num-L0-100000-20","problem":null,"record":null,"state":"pending"}
+{"label":"tipping_gamma-num-L0-100000-20","problem":null,"record":null,"state":"pending"}
+{"label":"omitted-num-L0-100000-20","problem":null,"record":null,"state":"pending"}
+{"label":"benchmark-num-L0-100000-20","problem":null,"record":null,"state":"pending"}
+{"label":"simulate-num-L0-100000-20","problem":null,"record":null,"state":"pending"}
+{"label":"plot_forest-num-L0-100000-20","problem":null,"record":null,"state":"pending"}
+{"label":"plot_overlap-num-L0-100000-20","problem":null,"record":null,"state":"pending"}
+{"label":"plot_balance-num-L0-100000-20","problem":null,"record":null,"state":"pending"}
+{"label":"plot_calibration-num-L0-100000-20","problem":null,"record":null,"state":"pending"}
+{"label":"plot_influence-num-L0-100000-20","problem":null,"record":null,"state":"pending"}
+{"label":"plot_repeats-num-L0-100000-20","problem":null,"record":null,"state":"pending"}
+{"label":"plot_sensitivity-num-L0-100000-20","problem":null,"record":null,"state":"pending"}
+{"label":"plot_confounding-num-L0-100000-20","problem":null,"record":null,"state":"pending"}
+{"label":"plot_curve-num-L0-100000-20","problem":null,"record":null,"state":"pending"}
+{"label":"plot_weights-num-L0-100000-20","problem":null,"record":null,"state":"pending"}
+{"label":"assess-cat-L1-100000-20","problem":null,"record":null,"state":"pending"}
+{"label":"diagnostics-cat-L1-100000-20","problem":null,"record":null,"state":"pending"}
+{"label":"sensitivity-cat-L1-100000-20","problem":null,"record":null,"state":"pending"}
+{"label":"refute-cat-L1-100000-20","problem":null,"record":null,"state":"pending"}
+{"label":"assess-num-L1-100000-20","problem":null,"record":null,"state":"pending"}
+{"label":"diagnostics-num-L1-100000-20","problem":null,"record":null,"state":"pending"}
+{"label":"sensitivity-num-L1-100000-20","problem":null,"record":null,"state":"pending"}
+{"label":"refute-num-L1-100000-20","problem":null,"record":null,"state":"pending"}
+{"label":"support-num-L1-100000-20","problem":null,"record":null,"state":"pending"}
+{"label":"nuisance_models-num-L1-100000-20","problem":null,"record":null,"state":"pending"}
+{"label":"influence-num-L1-100000-20","problem":null,"record":null,"state":"pending"}
+{"label":"score_equations-num-L1-100000-20","problem":null,"record":null,"state":"pending"}
+{"label":"truncation_curve-num-L1-100000-20","problem":null,"record":null,"state":"pending"}
+{"label":"balance-num-L1-100000-20","problem":null,"record":null,"state":"pending"}
+{"label":"evalue-num-L1-100000-20","problem":null,"record":null,"state":"pending"}
+{"label":"elements-num-L1-100000-20","problem":null,"record":null,"state":"pending"}
+{"label":"robustness_value-num-L1-100000-20","problem":null,"record":null,"state":"pending"}
+{"label":"contour-num-L1-100000-20","problem":null,"record":null,"state":"pending"}
+{"label":"marginal_bounds-num-L1-100000-20","problem":null,"record":null,"state":"pending"}
+{"label":"missingness-num-L1-100000-20","problem":null,"record":null,"state":"pending"}
+{"label":"tipping_gamma-num-L1-100000-20","problem":null,"record":null,"state":"pending"}
+{"label":"omitted-num-L1-100000-20","problem":null,"record":null,"state":"pending"}
+{"label":"benchmark-num-L1-100000-20","problem":null,"record":null,"state":"pending"}
+{"label":"simulate-num-L1-100000-20","problem":null,"record":null,"state":"pending"}
+{"label":"plot_forest-num-L1-100000-20","problem":null,"record":null,"state":"pending"}
+{"label":"plot_overlap-num-L1-100000-20","problem":null,"record":null,"state":"pending"}
+{"label":"plot_balance-num-L1-100000-20","problem":null,"record":null,"state":"pending"}
+{"label":"plot_calibration-num-L1-100000-20","problem":null,"record":null,"state":"pending"}
+{"label":"plot_influence-num-L1-100000-20","problem":null,"record":null,"state":"pending"}
+{"label":"plot_repeats-num-L1-100000-20","problem":null,"record":null,"state":"pending"}
+{"label":"plot_sensitivity-num-L1-100000-20","problem":null,"record":null,"state":"pending"}
+{"label":"plot_confounding-num-L1-100000-20","problem":null,"record":null,"state":"pending"}
+{"label":"plot_curve-num-L1-100000-20","problem":null,"record":null,"state":"pending"}
+{"label":"plot_weights-num-L1-100000-20","problem":null,"record":null,"state":"pending"}
+{"label":"assess-cat-L0-100000-100","problem":null,"record":null,"state":"pending"}
+{"label":"diagnostics-cat-L0-100000-100","problem":null,"record":null,"state":"pending"}
+{"label":"sensitivity-cat-L0-100000-100","problem":null,"record":null,"state":"pending"}
+{"label":"refute-cat-L0-100000-100","problem":null,"record":null,"state":"pending"}
+{"label":"assess-num-L0-100000-100","problem":null,"record":null,"state":"pending"}
+{"label":"diagnostics-num-L0-100000-100","problem":null,"record":null,"state":"pending"}
+{"label":"sensitivity-num-L0-100000-100","problem":null,"record":null,"state":"pending"}
+{"label":"refute-num-L0-100000-100","problem":null,"record":null,"state":"pending"}
+{"label":"support-num-L0-100000-100","problem":null,"record":null,"state":"pending"}
+{"label":"nuisance_models-num-L0-100000-100","problem":null,"record":null,"state":"pending"}
+{"label":"influence-num-L0-100000-100","problem":null,"record":null,"state":"pending"}
+{"label":"score_equations-num-L0-100000-100","problem":null,"record":null,"state":"pending"}
+{"label":"truncation_curve-num-L0-100000-100","problem":null,"record":null,"state":"pending"}
+{"label":"balance-num-L0-100000-100","problem":null,"record":null,"state":"pending"}
+{"label":"evalue-num-L0-100000-100","problem":null,"record":null,"state":"pending"}
+{"label":"elements-num-L0-100000-100","problem":null,"record":null,"state":"pending"}
+{"label":"robustness_value-num-L0-100000-100","problem":null,"record":null,"state":"pending"}
+{"label":"contour-num-L0-100000-100","problem":null,"record":null,"state":"pending"}
+{"label":"marginal_bounds-num-L0-100000-100","problem":null,"record":null,"state":"pending"}
+{"label":"missingness-num-L0-100000-100","problem":null,"record":null,"state":"pending"}
+{"label":"tipping_gamma-num-L0-100000-100","problem":null,"record":null,"state":"pending"}
+{"label":"omitted-num-L0-100000-100","problem":null,"record":null,"state":"pending"}
+{"label":"benchmark-num-L0-100000-100","problem":null,"record":null,"state":"pending"}
+{"label":"simulate-num-L0-100000-100","problem":null,"record":null,"state":"pending"}
+{"label":"plot_forest-num-L0-100000-100","problem":null,"record":null,"state":"pending"}
+{"label":"plot_overlap-num-L0-100000-100","problem":null,"record":null,"state":"pending"}
+{"label":"plot_balance-num-L0-100000-100","problem":null,"record":null,"state":"pending"}
+{"label":"plot_calibration-num-L0-100000-100","problem":null,"record":null,"state":"pending"}
+{"label":"plot_influence-num-L0-100000-100","problem":null,"record":null,"state":"pending"}
+{"label":"plot_repeats-num-L0-100000-100","problem":null,"record":null,"state":"pending"}
+{"label":"plot_sensitivity-num-L0-100000-100","problem":null,"record":null,"state":"pending"}
+{"label":"plot_confounding-num-L0-100000-100","problem":null,"record":null,"state":"pending"}
+{"label":"plot_curve-num-L0-100000-100","problem":null,"record":null,"state":"pending"}
+{"label":"plot_weights-num-L0-100000-100","problem":null,"record":null,"state":"pending"}
+{"label":"assess-cat-L1-100000-100","problem":null,"record":null,"state":"pending"}
+{"label":"diagnostics-cat-L1-100000-100","problem":null,"record":null,"state":"pending"}
+{"label":"sensitivity-cat-L1-100000-100","problem":null,"record":null,"state":"pending"}
+{"label":"refute-cat-L1-100000-100","problem":null,"record":null,"state":"pending"}
+{"label":"assess-num-L1-100000-100","problem":null,"record":null,"state":"pending"}
+{"label":"diagnostics-num-L1-100000-100","problem":null,"record":null,"state":"pending"}
+{"label":"sensitivity-num-L1-100000-100","problem":null,"record":null,"state":"pending"}
+{"label":"refute-num-L1-100000-100","problem":null,"record":null,"state":"pending"}
+{"label":"support-num-L1-100000-100","problem":null,"record":null,"state":"pending"}
+{"label":"nuisance_models-num-L1-100000-100","problem":null,"record":null,"state":"pending"}
+{"label":"influence-num-L1-100000-100","problem":null,"record":null,"state":"pending"}
+{"label":"score_equations-num-L1-100000-100","problem":null,"record":null,"state":"pending"}
+{"label":"truncation_curve-num-L1-100000-100","problem":null,"record":null,"state":"pending"}
+{"label":"balance-num-L1-100000-100","problem":null,"record":null,"state":"pending"}
+{"label":"evalue-num-L1-100000-100","problem":null,"record":null,"state":"pending"}
+{"label":"elements-num-L1-100000-100","problem":null,"record":null,"state":"pending"}
+{"label":"robustness_value-num-L1-100000-100","problem":null,"record":null,"state":"pending"}
+{"label":"contour-num-L1-100000-100","problem":null,"record":null,"state":"pending"}
+{"label":"marginal_bounds-num-L1-100000-100","problem":null,"record":null,"state":"pending"}
+{"label":"missingness-num-L1-100000-100","problem":null,"record":null,"state":"pending"}
+{"label":"tipping_gamma-num-L1-100000-100","problem":null,"record":null,"state":"pending"}
+{"label":"omitted-num-L1-100000-100","problem":null,"record":null,"state":"pending"}
+{"label":"benchmark-num-L1-100000-100","problem":null,"record":null,"state":"pending"}
+{"label":"simulate-num-L1-100000-100","problem":null,"record":null,"state":"pending"}
+{"label":"plot_forest-num-L1-100000-100","problem":null,"record":null,"state":"pending"}
+{"label":"plot_overlap-num-L1-100000-100","problem":null,"record":null,"state":"pending"}
+{"label":"plot_balance-num-L1-100000-100","problem":null,"record":null,"state":"pending"}
+{"label":"plot_calibration-num-L1-100000-100","problem":null,"record":null,"state":"pending"}
+{"label":"plot_influence-num-L1-100000-100","problem":null,"record":null,"state":"pending"}
+{"label":"plot_repeats-num-L1-100000-100","problem":null,"record":null,"state":"pending"}
+{"label":"plot_sensitivity-num-L1-100000-100","problem":null,"record":null,"state":"pending"}
+{"label":"plot_confounding-num-L1-100000-100","problem":null,"record":null,"state":"pending"}
+{"label":"plot_curve-num-L1-100000-100","problem":null,"record":null,"state":"pending"}
+{"label":"plot_weights-num-L1-100000-100","problem":null,"record":null,"state":"pending"}
+{"label":"assess-cat-L0-300000-100","problem":null,"record":null,"state":"pending"}
+{"label":"diagnostics-cat-L0-300000-100","problem":null,"record":null,"state":"pending"}
+{"label":"sensitivity-cat-L0-300000-100","problem":null,"record":null,"state":"pending"}
+{"label":"refute-cat-L0-300000-100","problem":null,"record":null,"state":"pending"}
+{"label":"assess-num-L0-300000-100","problem":null,"record":null,"state":"pending"}
+{"label":"diagnostics-num-L0-300000-100","problem":null,"record":null,"state":"pending"}
+{"label":"sensitivity-num-L0-300000-100","problem":null,"record":null,"state":"pending"}
+{"label":"refute-num-L0-300000-100","problem":null,"record":null,"state":"pending"}
+{"label":"support-num-L0-300000-100","problem":null,"record":null,"state":"pending"}
+{"label":"nuisance_models-num-L0-300000-100","problem":null,"record":null,"state":"pending"}
+{"label":"influence-num-L0-300000-100","problem":null,"record":null,"state":"pending"}
+{"label":"score_equations-num-L0-300000-100","problem":null,"record":null,"state":"pending"}
+{"label":"truncation_curve-num-L0-300000-100","problem":null,"record":null,"state":"pending"}
+{"label":"balance-num-L0-300000-100","problem":null,"record":null,"state":"pending"}
+{"label":"evalue-num-L0-300000-100","problem":null,"record":null,"state":"pending"}
+{"label":"elements-num-L0-300000-100","problem":null,"record":null,"state":"pending"}
+{"label":"robustness_value-num-L0-300000-100","problem":null,"record":null,"state":"pending"}
+{"label":"contour-num-L0-300000-100","problem":null,"record":null,"state":"pending"}
+{"label":"marginal_bounds-num-L0-300000-100","problem":null,"record":null,"state":"pending"}
+{"label":"missingness-num-L0-300000-100","problem":null,"record":null,"state":"pending"}
+{"label":"tipping_gamma-num-L0-300000-100","problem":null,"record":null,"state":"pending"}
+{"label":"omitted-num-L0-300000-100","problem":null,"record":null,"state":"pending"}
+{"label":"benchmark-num-L0-300000-100","problem":null,"record":null,"state":"pending"}
+{"label":"simulate-num-L0-300000-100","problem":null,"record":null,"state":"pending"}
+{"label":"plot_forest-num-L0-300000-100","problem":null,"record":null,"state":"pending"}
+{"label":"plot_overlap-num-L0-300000-100","problem":null,"record":null,"state":"pending"}
+{"label":"plot_balance-num-L0-300000-100","problem":null,"record":null,"state":"pending"}
+{"label":"plot_calibration-num-L0-300000-100","problem":null,"record":null,"state":"pending"}
+{"label":"plot_influence-num-L0-300000-100","problem":null,"record":null,"state":"pending"}
+{"label":"plot_repeats-num-L0-300000-100","problem":null,"record":null,"state":"pending"}
+{"label":"plot_sensitivity-num-L0-300000-100","problem":null,"record":null,"state":"pending"}
+{"label":"plot_confounding-num-L0-300000-100","problem":null,"record":null,"state":"pending"}
+{"label":"plot_curve-num-L0-300000-100","problem":null,"record":null,"state":"pending"}
+{"label":"plot_weights-num-L0-300000-100","problem":null,"record":null,"state":"pending"}
+{"label":"assess-cat-L1-300000-100","problem":null,"record":null,"state":"pending"}
+{"label":"diagnostics-cat-L1-300000-100","problem":null,"record":null,"state":"pending"}
+{"label":"sensitivity-cat-L1-300000-100","problem":null,"record":null,"state":"pending"}
+{"label":"refute-cat-L1-300000-100","problem":null,"record":null,"state":"pending"}
+{"label":"assess-num-L1-300000-100","problem":null,"record":null,"state":"pending"}
+{"label":"diagnostics-num-L1-300000-100","problem":null,"record":null,"state":"pending"}
+{"label":"sensitivity-num-L1-300000-100","problem":null,"record":null,"state":"pending"}
+{"label":"refute-num-L1-300000-100","problem":null,"record":null,"state":"pending"}
+{"label":"support-num-L1-300000-100","problem":null,"record":null,"state":"pending"}
+{"label":"nuisance_models-num-L1-300000-100","problem":null,"record":null,"state":"pending"}
+{"label":"influence-num-L1-300000-100","problem":null,"record":null,"state":"pending"}
+{"label":"score_equations-num-L1-300000-100","problem":null,"record":null,"state":"pending"}
+{"label":"truncation_curve-num-L1-300000-100","problem":null,"record":null,"state":"pending"}
+{"label":"balance-num-L1-300000-100","problem":null,"record":null,"state":"pending"}
+{"label":"evalue-num-L1-300000-100","problem":null,"record":null,"state":"pending"}
+{"label":"elements-num-L1-300000-100","problem":null,"record":null,"state":"pending"}
+{"label":"robustness_value-num-L1-300000-100","problem":null,"record":null,"state":"pending"}
+{"label":"contour-num-L1-300000-100","problem":null,"record":null,"state":"pending"}
+{"label":"marginal_bounds-num-L1-300000-100","problem":null,"record":null,"state":"pending"}
+{"label":"missingness-num-L1-300000-100","problem":null,"record":null,"state":"pending"}
+{"label":"tipping_gamma-num-L1-300000-100","problem":null,"record":null,"state":"pending"}
+{"label":"omitted-num-L1-300000-100","problem":null,"record":null,"state":"pending"}
+{"label":"benchmark-num-L1-300000-100","problem":null,"record":null,"state":"pending"}
+{"label":"simulate-num-L1-300000-100","problem":null,"record":null,"state":"pending"}
+{"label":"plot_forest-num-L1-300000-100","problem":null,"record":null,"state":"pending"}
+{"label":"plot_overlap-num-L1-300000-100","problem":null,"record":null,"state":"pending"}
+{"label":"plot_balance-num-L1-300000-100","problem":null,"record":null,"state":"pending"}
+{"label":"plot_calibration-num-L1-300000-100","problem":null,"record":null,"state":"pending"}
+{"label":"plot_influence-num-L1-300000-100","problem":null,"record":null,"state":"pending"}
+{"label":"plot_repeats-num-L1-300000-100","problem":null,"record":null,"state":"pending"}
+{"label":"plot_sensitivity-num-L1-300000-100","problem":null,"record":null,"state":"pending"}
+{"label":"plot_confounding-num-L1-300000-100","problem":null,"record":null,"state":"pending"}
+{"label":"plot_curve-num-L1-300000-100","problem":null,"record":null,"state":"pending"}
+{"label":"plot_weights-num-L1-300000-100","problem":null,"record":null,"state":"pending"}
+{"label":"assess-cat-L0-100000-300","problem":null,"record":null,"state":"pending"}
+{"label":"diagnostics-cat-L0-100000-300","problem":null,"record":null,"state":"pending"}
+{"label":"sensitivity-cat-L0-100000-300","problem":null,"record":null,"state":"pending"}
+{"label":"refute-cat-L0-100000-300","problem":null,"record":null,"state":"pending"}
+{"label":"assess-num-L0-100000-300","problem":null,"record":null,"state":"pending"}
+{"label":"diagnostics-num-L0-100000-300","problem":null,"record":null,"state":"pending"}
+{"label":"sensitivity-num-L0-100000-300","problem":null,"record":null,"state":"pending"}
+{"label":"refute-num-L0-100000-300","problem":null,"record":null,"state":"pending"}
+{"label":"support-num-L0-100000-300","problem":null,"record":null,"state":"pending"}
+{"label":"nuisance_models-num-L0-100000-300","problem":null,"record":null,"state":"pending"}
+{"label":"influence-num-L0-100000-300","problem":null,"record":null,"state":"pending"}
+{"label":"score_equations-num-L0-100000-300","problem":null,"record":null,"state":"pending"}
+{"label":"truncation_curve-num-L0-100000-300","problem":null,"record":null,"state":"pending"}
+{"label":"balance-num-L0-100000-300","problem":null,"record":null,"state":"pending"}
+{"label":"evalue-num-L0-100000-300","problem":null,"record":null,"state":"pending"}
+{"label":"elements-num-L0-100000-300","problem":null,"record":null,"state":"pending"}
+{"label":"robustness_value-num-L0-100000-300","problem":null,"record":null,"state":"pending"}
+{"label":"contour-num-L0-100000-300","problem":null,"record":null,"state":"pending"}
+{"label":"marginal_bounds-num-L0-100000-300","problem":null,"record":null,"state":"pending"}
+{"label":"missingness-num-L0-100000-300","problem":null,"record":null,"state":"pending"}
+{"label":"tipping_gamma-num-L0-100000-300","problem":null,"record":null,"state":"pending"}
+{"label":"omitted-num-L0-100000-300","problem":null,"record":null,"state":"pending"}
+{"label":"benchmark-num-L0-100000-300","problem":null,"record":null,"state":"pending"}
+{"label":"simulate-num-L0-100000-300","problem":null,"record":null,"state":"pending"}
+{"label":"plot_forest-num-L0-100000-300","problem":null,"record":null,"state":"pending"}
+{"label":"plot_overlap-num-L0-100000-300","problem":null,"record":null,"state":"pending"}
+{"label":"plot_balance-num-L0-100000-300","problem":null,"record":null,"state":"pending"}
+{"label":"plot_calibration-num-L0-100000-300","problem":null,"record":null,"state":"pending"}
+{"label":"plot_influence-num-L0-100000-300","problem":null,"record":null,"state":"pending"}
+{"label":"plot_repeats-num-L0-100000-300","problem":null,"record":null,"state":"pending"}
+{"label":"plot_sensitivity-num-L0-100000-300","problem":null,"record":null,"state":"pending"}
+{"label":"plot_confounding-num-L0-100000-300","problem":null,"record":null,"state":"pending"}
+{"label":"plot_curve-num-L0-100000-300","problem":null,"record":null,"state":"pending"}
+{"label":"plot_weights-num-L0-100000-300","problem":null,"record":null,"state":"pending"}
+{"label":"assess-cat-L1-100000-300","problem":null,"record":null,"state":"pending"}
+{"label":"diagnostics-cat-L1-100000-300","problem":null,"record":null,"state":"pending"}
+{"label":"sensitivity-cat-L1-100000-300","problem":null,"record":null,"state":"pending"}
+{"label":"refute-cat-L1-100000-300","problem":null,"record":null,"state":"pending"}
+{"label":"assess-num-L1-100000-300","problem":null,"record":null,"state":"pending"}
+{"label":"diagnostics-num-L1-100000-300","problem":null,"record":null,"state":"pending"}
+{"label":"sensitivity-num-L1-100000-300","problem":null,"record":null,"state":"pending"}
+{"label":"refute-num-L1-100000-300","problem":null,"record":null,"state":"pending"}
+{"label":"support-num-L1-100000-300","problem":null,"record":null,"state":"pending"}
+{"label":"nuisance_models-num-L1-100000-300","problem":null,"record":null,"state":"pending"}
+{"label":"influence-num-L1-100000-300","problem":null,"record":null,"state":"pending"}
+{"label":"score_equations-num-L1-100000-300","problem":null,"record":null,"state":"pending"}
+{"label":"truncation_curve-num-L1-100000-300","problem":null,"record":null,"state":"pending"}
+{"label":"balance-num-L1-100000-300","problem":null,"record":null,"state":"pending"}
+{"label":"evalue-num-L1-100000-300","problem":null,"record":null,"state":"pending"}
+{"label":"elements-num-L1-100000-300","problem":null,"record":null,"state":"pending"}
+{"label":"robustness_value-num-L1-100000-300","problem":null,"record":null,"state":"pending"}
+{"label":"contour-num-L1-100000-300","problem":null,"record":null,"state":"pending"}
+{"label":"marginal_bounds-num-L1-100000-300","problem":null,"record":null,"state":"pending"}
+{"label":"missingness-num-L1-100000-300","problem":null,"record":null,"state":"pending"}
+{"label":"tipping_gamma-num-L1-100000-300","problem":null,"record":null,"state":"pending"}
+{"label":"omitted-num-L1-100000-300","problem":null,"record":null,"state":"pending"}
+{"label":"benchmark-num-L1-100000-300","problem":null,"record":null,"state":"pending"}
+{"label":"simulate-num-L1-100000-300","problem":null,"record":null,"state":"pending"}
+{"label":"plot_forest-num-L1-100000-300","problem":null,"record":null,"state":"pending"}
+{"label":"plot_overlap-num-L1-100000-300","problem":null,"record":null,"state":"pending"}
+{"label":"plot_balance-num-L1-100000-300","problem":null,"record":null,"state":"pending"}
+{"label":"plot_calibration-num-L1-100000-300","problem":null,"record":null,"state":"pending"}
+{"label":"plot_influence-num-L1-100000-300","problem":null,"record":null,"state":"pending"}
+{"label":"plot_repeats-num-L1-100000-300","problem":null,"record":null,"state":"pending"}
+{"label":"plot_sensitivity-num-L1-100000-300","problem":null,"record":null,"state":"pending"}
+{"label":"plot_confounding-num-L1-100000-300","problem":null,"record":null,"state":"pending"}
+{"label":"plot_curve-num-L1-100000-300","problem":null,"record":null,"state":"pending"}
+{"label":"plot_weights-num-L1-100000-300","problem":null,"record":null,"state":"pending"}
+{"label":"assess-cat-L0-300000-300","problem":null,"record":null,"state":"pending"}
+{"label":"diagnostics-cat-L0-300000-300","problem":null,"record":null,"state":"pending"}
+{"label":"sensitivity-cat-L0-300000-300","problem":null,"record":null,"state":"pending"}
+{"label":"refute-cat-L0-300000-300","problem":null,"record":null,"state":"pending"}
+{"label":"assess-cat-L1-300000-300","problem":null,"record":null,"state":"pending"}
+{"label":"diagnostics-cat-L1-300000-300","problem":null,"record":null,"state":"pending"}
+{"label":"sensitivity-cat-L1-300000-300","problem":null,"record":null,"state":"pending"}
+{"label":"refute-cat-L1-300000-300","problem":null,"record":null,"state":"pending"}
+{"label":"assess-cat-L0-1000000-300","problem":null,"record":null,"state":"pending"}
+{"label":"diagnostics-cat-L0-1000000-300","problem":null,"record":null,"state":"pending"}
+{"label":"sensitivity-cat-L0-1000000-300","problem":null,"record":null,"state":"pending"}
+{"label":"refute-cat-L0-1000000-300","problem":null,"record":null,"state":"pending"}
+{"label":"assess-cat-L1-1000000-300","problem":null,"record":null,"state":"pending"}
+{"label":"diagnostics-cat-L1-1000000-300","problem":null,"record":null,"state":"pending"}
+{"label":"sensitivity-cat-L1-1000000-300","problem":null,"record":null,"state":"pending"}
+{"label":"refute-cat-L1-1000000-300","problem":null,"record":null,"state":"pending"}
+{"label":"assess-num-L0-1000000-100","problem":null,"record":null,"state":"pending"}
+{"label":"diagnostics-num-L0-1000000-100","problem":null,"record":null,"state":"pending"}
+{"label":"sensitivity-num-L0-1000000-100","problem":null,"record":null,"state":"pending"}
+{"label":"refute-num-L0-1000000-100","problem":null,"record":null,"state":"pending"}
+{"label":"support-num-L0-1000000-100","problem":null,"record":null,"state":"pending"}
+{"label":"nuisance_models-num-L0-1000000-100","problem":null,"record":null,"state":"pending"}
+{"label":"influence-num-L0-1000000-100","problem":null,"record":null,"state":"pending"}
+{"label":"score_equations-num-L0-1000000-100","problem":null,"record":null,"state":"pending"}
+{"label":"truncation_curve-num-L0-1000000-100","problem":null,"record":null,"state":"pending"}
+{"label":"balance-num-L0-1000000-100","problem":null,"record":null,"state":"pending"}
+{"label":"evalue-num-L0-1000000-100","problem":null,"record":null,"state":"pending"}
+{"label":"elements-num-L0-1000000-100","problem":null,"record":null,"state":"pending"}
+{"label":"robustness_value-num-L0-1000000-100","problem":null,"record":null,"state":"pending"}
+{"label":"contour-num-L0-1000000-100","problem":null,"record":null,"state":"pending"}
+{"label":"marginal_bounds-num-L0-1000000-100","problem":null,"record":null,"state":"pending"}
+{"label":"missingness-num-L0-1000000-100","problem":null,"record":null,"state":"pending"}
+{"label":"tipping_gamma-num-L0-1000000-100","problem":null,"record":null,"state":"pending"}
+{"label":"omitted-num-L0-1000000-100","problem":null,"record":null,"state":"pending"}
+{"label":"benchmark-num-L0-1000000-100","problem":null,"record":null,"state":"pending"}
+{"label":"simulate-num-L0-1000000-100","problem":null,"record":null,"state":"pending"}
+{"label":"plot_forest-num-L0-1000000-100","problem":null,"record":null,"state":"pending"}
+{"label":"plot_overlap-num-L0-1000000-100","problem":null,"record":null,"state":"pending"}
+{"label":"plot_balance-num-L0-1000000-100","problem":null,"record":null,"state":"pending"}
+{"label":"plot_calibration-num-L0-1000000-100","problem":null,"record":null,"state":"pending"}
+{"label":"plot_influence-num-L0-1000000-100","problem":null,"record":null,"state":"pending"}
+{"label":"plot_repeats-num-L0-1000000-100","problem":null,"record":null,"state":"pending"}
+{"label":"plot_sensitivity-num-L0-1000000-100","problem":null,"record":null,"state":"pending"}
+{"label":"plot_confounding-num-L0-1000000-100","problem":null,"record":null,"state":"pending"}
+{"label":"plot_curve-num-L0-1000000-100","problem":null,"record":null,"state":"pending"}
+{"label":"plot_weights-num-L0-1000000-100","problem":null,"record":null,"state":"pending"}
+{"label":"assess-num-L1-1000000-100","problem":null,"record":null,"state":"pending"}
+{"label":"diagnostics-num-L1-1000000-100","problem":null,"record":null,"state":"pending"}
+{"label":"sensitivity-num-L1-1000000-100","problem":null,"record":null,"state":"pending"}
+{"label":"refute-num-L1-1000000-100","problem":null,"record":null,"state":"pending"}
+{"label":"support-num-L1-1000000-100","problem":null,"record":null,"state":"pending"}
+{"label":"nuisance_models-num-L1-1000000-100","problem":null,"record":null,"state":"pending"}
+{"label":"influence-num-L1-1000000-100","problem":null,"record":null,"state":"pending"}
+{"label":"score_equations-num-L1-1000000-100","problem":null,"record":null,"state":"pending"}
+{"label":"truncation_curve-num-L1-1000000-100","problem":null,"record":null,"state":"pending"}
+{"label":"balance-num-L1-1000000-100","problem":null,"record":null,"state":"pending"}
+{"label":"evalue-num-L1-1000000-100","problem":null,"record":null,"state":"pending"}
+{"label":"elements-num-L1-1000000-100","problem":null,"record":null,"state":"pending"}
+{"label":"robustness_value-num-L1-1000000-100","problem":null,"record":null,"state":"pending"}
+{"label":"contour-num-L1-1000000-100","problem":null,"record":null,"state":"pending"}
+{"label":"marginal_bounds-num-L1-1000000-100","problem":null,"record":null,"state":"pending"}
+{"label":"missingness-num-L1-1000000-100","problem":null,"record":null,"state":"pending"}
+{"label":"tipping_gamma-num-L1-1000000-100","problem":null,"record":null,"state":"pending"}
+{"label":"omitted-num-L1-1000000-100","problem":null,"record":null,"state":"pending"}
+{"label":"benchmark-num-L1-1000000-100","problem":null,"record":null,"state":"pending"}
+{"label":"simulate-num-L1-1000000-100","problem":null,"record":null,"state":"pending"}
+{"label":"plot_forest-num-L1-1000000-100","problem":null,"record":null,"state":"pending"}
+{"label":"plot_overlap-num-L1-1000000-100","problem":null,"record":null,"state":"pending"}
+{"label":"plot_balance-num-L1-1000000-100","problem":null,"record":null,"state":"pending"}
+{"label":"plot_calibration-num-L1-1000000-100","problem":null,"record":null,"state":"pending"}
+{"label":"plot_influence-num-L1-1000000-100","problem":null,"record":null,"state":"pending"}
+{"label":"plot_repeats-num-L1-1000000-100","problem":null,"record":null,"state":"pending"}
+{"label":"plot_sensitivity-num-L1-1000000-100","problem":null,"record":null,"state":"pending"}
+{"label":"plot_confounding-num-L1-1000000-100","problem":null,"record":null,"state":"pending"}
+{"label":"plot_curve-num-L1-1000000-100","problem":null,"record":null,"state":"pending"}
+{"label":"plot_weights-num-L1-1000000-100","problem":null,"record":null,"state":"pending"}
+{"label":"assess-num-L0-100000-1000","problem":null,"record":null,"state":"pending"}
+{"label":"diagnostics-num-L0-100000-1000","problem":null,"record":null,"state":"pending"}
+{"label":"sensitivity-num-L0-100000-1000","problem":null,"record":null,"state":"pending"}
+{"label":"refute-num-L0-100000-1000","problem":null,"record":null,"state":"pending"}
+{"label":"support-num-L0-100000-1000","problem":null,"record":null,"state":"pending"}
+{"label":"nuisance_models-num-L0-100000-1000","problem":null,"record":null,"state":"pending"}
+{"label":"influence-num-L0-100000-1000","problem":null,"record":null,"state":"pending"}
+{"label":"score_equations-num-L0-100000-1000","problem":null,"record":null,"state":"pending"}
+{"label":"truncation_curve-num-L0-100000-1000","problem":null,"record":null,"state":"pending"}
+{"label":"balance-num-L0-100000-1000","problem":null,"record":null,"state":"pending"}
+{"label":"evalue-num-L0-100000-1000","problem":null,"record":null,"state":"pending"}
+{"label":"elements-num-L0-100000-1000","problem":null,"record":null,"state":"pending"}
+{"label":"robustness_value-num-L0-100000-1000","problem":null,"record":null,"state":"pending"}
+{"label":"contour-num-L0-100000-1000","problem":null,"record":null,"state":"pending"}
+{"label":"marginal_bounds-num-L0-100000-1000","problem":null,"record":null,"state":"pending"}
+{"label":"missingness-num-L0-100000-1000","problem":null,"record":null,"state":"pending"}
+{"label":"tipping_gamma-num-L0-100000-1000","problem":null,"record":null,"state":"pending"}
+{"label":"omitted-num-L0-100000-1000","problem":null,"record":null,"state":"pending"}
+{"label":"benchmark-num-L0-100000-1000","problem":null,"record":null,"state":"pending"}
+{"label":"simulate-num-L0-100000-1000","problem":null,"record":null,"state":"pending"}
+{"label":"plot_forest-num-L0-100000-1000","problem":null,"record":null,"state":"pending"}
+{"label":"plot_overlap-num-L0-100000-1000","problem":null,"record":null,"state":"pending"}
+{"label":"plot_balance-num-L0-100000-1000","problem":null,"record":null,"state":"pending"}
+{"label":"plot_calibration-num-L0-100000-1000","problem":null,"record":null,"state":"pending"}
+{"label":"plot_influence-num-L0-100000-1000","problem":null,"record":null,"state":"pending"}
+{"label":"plot_repeats-num-L0-100000-1000","problem":null,"record":null,"state":"pending"}
+{"label":"plot_sensitivity-num-L0-100000-1000","problem":null,"record":null,"state":"pending"}
+{"label":"plot_confounding-num-L0-100000-1000","problem":null,"record":null,"state":"pending"}
+{"label":"plot_curve-num-L0-100000-1000","problem":null,"record":null,"state":"pending"}
+{"label":"plot_weights-num-L0-100000-1000","problem":null,"record":null,"state":"pending"}
+{"label":"assess-num-L1-100000-1000","problem":null,"record":null,"state":"pending"}
+{"label":"diagnostics-num-L1-100000-1000","problem":null,"record":null,"state":"pending"}
+{"label":"sensitivity-num-L1-100000-1000","problem":null,"record":null,"state":"pending"}
+{"label":"refute-num-L1-100000-1000","problem":null,"record":null,"state":"pending"}
+{"label":"support-num-L1-100000-1000","problem":null,"record":null,"state":"pending"}
+{"label":"nuisance_models-num-L1-100000-1000","problem":null,"record":null,"state":"pending"}
+{"label":"influence-num-L1-100000-1000","problem":null,"record":null,"state":"pending"}
+{"label":"score_equations-num-L1-100000-1000","problem":null,"record":null,"state":"pending"}
+{"label":"truncation_curve-num-L1-100000-1000","problem":null,"record":null,"state":"pending"}
+{"label":"balance-num-L1-100000-1000","problem":null,"record":null,"state":"pending"}
+{"label":"evalue-num-L1-100000-1000","problem":null,"record":null,"state":"pending"}
+{"label":"elements-num-L1-100000-1000","problem":null,"record":null,"state":"pending"}
+{"label":"robustness_value-num-L1-100000-1000","problem":null,"record":null,"state":"pending"}
+{"label":"contour-num-L1-100000-1000","problem":null,"record":null,"state":"pending"}
+{"label":"marginal_bounds-num-L1-100000-1000","problem":null,"record":null,"state":"pending"}
+{"label":"missingness-num-L1-100000-1000","problem":null,"record":null,"state":"pending"}
+{"label":"tipping_gamma-num-L1-100000-1000","problem":null,"record":null,"state":"pending"}
+{"label":"omitted-num-L1-100000-1000","problem":null,"record":null,"state":"pending"}
+{"label":"benchmark-num-L1-100000-1000","problem":null,"record":null,"state":"pending"}
+{"label":"simulate-num-L1-100000-1000","problem":null,"record":null,"state":"pending"}
+{"label":"plot_forest-num-L1-100000-1000","problem":null,"record":null,"state":"pending"}
+{"label":"plot_overlap-num-L1-100000-1000","problem":null,"record":null,"state":"pending"}
+{"label":"plot_balance-num-L1-100000-1000","problem":null,"record":null,"state":"pending"}
+{"label":"plot_calibration-num-L1-100000-1000","problem":null,"record":null,"state":"pending"}
+{"label":"plot_influence-num-L1-100000-1000","problem":null,"record":null,"state":"pending"}
+{"label":"plot_repeats-num-L1-100000-1000","problem":null,"record":null,"state":"pending"}
+{"label":"plot_sensitivity-num-L1-100000-1000","problem":null,"record":null,"state":"pending"}
+{"label":"plot_confounding-num-L1-100000-1000","problem":null,"record":null,"state":"pending"}
+{"label":"plot_curve-num-L1-100000-1000","problem":null,"record":null,"state":"pending"}
+{"label":"plot_weights-num-L1-100000-1000","problem":null,"record":null,"state":"pending"}
+{"done":true,"invalid":0,"records":71}
