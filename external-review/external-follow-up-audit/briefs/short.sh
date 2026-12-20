@@ -21,7 +21,7 @@ if [[ $job == derived-review ]]; then
     paths+=(tests/canonical/tmle3 tests/canonical/full_refit_bootstrap tests/canonical/band_t_reference)
 fi
 if [[ $job == a-availability || $job == a-availability-resume || $job == a-availability-supplement ]]; then paths+=(docs/user-guide); fi
-if [[ $job == g-band-fixed || $job == g-density-review || $job == g-band-pilot || $job == g-band-read-* || $job == rmain-gband-* || $job == dose-pilot || $job == dose-smoke || $job == rmain-dose-* || $job == rmid-* ]]; then paths+=(tests/studies); fi
+if [[ $job == g-band-fixed || $job == g-density-review || $job == g-band-pilot || $job == g-band-read-* || $job == rmain-gband-* || $job == dose-pilot || $job == dose-witness || $job == dose-smoke || $job == rmain-dose-* || $job == rmid-* ]]; then paths+=(tests/studies); fi
 if [[ $job == verify-sampling ]]; then paths+=(tests/unit tests/studies); fi
 if [[ $job == pages ]]; then paths+=(docs tests/unit); fi
 if [[ $job == a-narration ]]; then paths+=(tests/canonical/tmle3); fi
@@ -122,7 +122,7 @@ one() {
         sleep 0.25
     done
     wait "$child" || { local code=$?; if [[ $rc == 0 ]]; then rc=$code; fi; }
-    if [[ $job == dose-pilot || $job == auxiliary || $job == f-memory || $job == f-node || $job == a-narration || $job == a-availability || $job == a-availability-resume || $job == a-availability-supplement || $job == tilt-iquit || $job == fg-cross-check || $job == g-tilt-scope || $job == g-band-fixed || $job == g-density-review || $job == g-band-pilot || $job == g-band-read-* || $job == postfit || $job == postfit-panel || $job == journey-checks || $job == contrast-review || $job == derived-review || $job == r-cluster-fold || $job == r-fold-challenge || $job == rcomp-* || $job == crossings || $job == dose-support-plan || $job == e-plus-pilot || $job == e-plus-read || $job == e-plus-display || $job == e-plus-recount || $job == e-plus-confirm-read || $job == support-scope-fixed || $job == support-scope-supplement || $job == support-scope-residual || $job == e-plus-confirm-recount || $job == e-plus-guide || $job == support-new-targets || $job == support-review-targets || $job == support-g10 || $job == support-limits || $job == support-full || $job == support-target-review || $job == support-band-targets || $job == support-boot-targets || $job == support-surv-review || $job == support-survival || $job == support-witness || $job == support-few-review || $job == support-guard-review || $job == support-ledger || $job == derivative-review || $job == dose-recount || $job == rmid-* || $job == res-early-* || $job == res-late-* || $job == scale-threads || $job == scale-routes-* || $job == historical-* ]] && kill -0 -- "-$child" 2>/dev/null; then
+    if [[ $job == dose-pilot || $job == dose-witness || $job == auxiliary || $job == f-memory || $job == f-node || $job == a-narration || $job == a-availability || $job == a-availability-resume || $job == a-availability-supplement || $job == tilt-iquit || $job == fg-cross-check || $job == g-tilt-scope || $job == g-band-fixed || $job == g-density-review || $job == g-band-pilot || $job == g-band-read-* || $job == postfit || $job == postfit-panel || $job == journey-checks || $job == contrast-review || $job == derived-review || $job == r-cluster-fold || $job == r-fold-challenge || $job == rcomp-* || $job == crossings || $job == dose-support-plan || $job == e-plus-pilot || $job == e-plus-read || $job == e-plus-display || $job == e-plus-recount || $job == e-plus-confirm-read || $job == support-scope-fixed || $job == support-scope-supplement || $job == support-scope-residual || $job == e-plus-confirm-recount || $job == e-plus-guide || $job == support-new-targets || $job == support-review-targets || $job == support-g10 || $job == support-limits || $job == support-full || $job == support-target-review || $job == support-band-targets || $job == support-boot-targets || $job == support-surv-review || $job == support-survival || $job == support-witness || $job == support-few-review || $job == support-guard-review || $job == support-ledger || $job == derivative-review || $job == dose-recount || $job == rmid-* || $job == res-early-* || $job == res-late-* || $job == scale-threads || $job == scale-routes-* || $job == historical-* ]] && kill -0 -- "-$child" 2>/dev/null; then
         # GNU timeout --foreground stops the parent only. This group is the isolated probe.
         kill -KILL -- "-$child" 2>/dev/null || true
         if [[ $rc == 0 ]]; then rc=78; fi
@@ -346,6 +346,11 @@ case "$job" in
         one auxiliary runs/C/auxiliary 300 -I probes/C/auxiliary.py "$2"
         test "$(cat runs/C/auxiliary.status)" = 0
         test ! -s runs/C/auxiliary.stderr ;;
+    dose-witness)
+        one dose-witness runs/R-dose/witness 900 -I probes/R/dose_witness.py "$root" "$2"
+        test "$(cat runs/R-dose/witness.status)" = 0
+        test ! -s runs/R-dose/witness.stderr
+        test "$(wc -l < runs/R-dose/witness.jsonl)" -eq 19 ;;
     dose-recount)
         one dose-recount runs/R-dose/recount 1800 -I probes/R/dose_recount.py "$2"
         test "$(cat runs/R-dose/recount.status)" = 0
