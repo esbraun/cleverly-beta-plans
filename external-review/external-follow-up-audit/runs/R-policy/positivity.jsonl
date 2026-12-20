@@ -1,0 +1,69 @@
+plans f55556a2965f1573cf894fb939a75c0ee28a5b03 task positivity
+source p08_positivity dd43d9dc1b65a289f19d7faa158c0c6e9713bbf5 all
+X162-F9 slope 4 expect both warn
+point ['PositivityWarning: 31.3% of units have an estimated treatment probability outside the truncation bounds [0.01471, 0.9853] for at '] ['experimental']
+mediation ['PositivityWarning: Units with a fitted probability below the truncation bound 0.01471 for at least one compared level: 31.4% for '] ['supported']
+              name         min_g         min_h     min_r        kish     bound
+0  ey_med[a=1,m=1]  9.098424e-07  6.861998e-07  0.031567  179.518034  0.014709
+1  ey_med[a=1,m=0]  9.098424e-07  6.861998e-07  0.031567  116.766149  0.014709
+2  ey_med[a=0,m=0]  1.938564e-05  5.873026e-06  0.038814  305.222586  0.014709
+summary notes: ['During the fit cleverly warned: Units with a fitted probability below the truncation bound 0.01471 f']
+recorded (FitWarning(category='PositivityWarning', message='Units with a fitted probability below the truncation bound 0.01471 for at least one compared level: 31.4% for g, 34.2% for h. Those units still contribute, but their clever covariates use the bound rather than the fitted values and are sensitive to it. Inspect result.diagnostics.support() before trusting the estimate.', count=1),)
+mediation positivity messages ['Units with a fitted probability below the truncation bound 0.01471 for at least one compared level: 31.4% for g, 34.2% for h. Those units still contribute, but their clever covariates use the bound rather than the fitted values and are sensitive to it. Inspect result.diagnostics.support() before trusting the estimate.']
+summary                               Mediation effects
+==============================================================================
+Question:    interventional direct and  Rows:                            2,000
+             indirect effects           Out-of-fold predictions:      10 folds
+Contrast:    1 against 0
+Mediators:   M
+Confounder:  Z
+==============================================================================
+                  estimate   std. error           95% CI    p-value
+------------------------------------------------------------------------------
+ey_med[a=1,m=1]      0.609        0.028   [0.554, 0.664]    <0.0001
+ey_med[a=1,m=0]      0.568        0.029   [0.512, 0.624]    <0.0001
+ey_med[a=0,m=0]      0.405        0.026   [0.354, 0.455]    <0.0001
+ide                  0.163        0.038   [0.089, 0.238]    <0.0001
+iie                  0.041        0.017   [0.008, 0.074]     0.0140
+ite                  0.204        0.038   [0.130, 0.279]    <0.0001
+==============================================================================
+Warnings:
+[1] During the fit cleverly warned: Units with a fitted probability below the
+    truncation bound 0.01471 for at least one compared level: 31.4% for g,
+    34.2% for h. Those units still contribute, but their clever covariates use
+    the bound rather than the fitted values and are sensitive to it. Inspect
+    result.diagnostics.suppo
+source p08_positivity dd43d9dc1b65a289f19d7faa158c0c6e9713bbf5 ((22, 22), (27, 38))
+mediation ['PositivityWarning: Units with a fitted probability below the truncation bound 0.01471 for at least one compared level: 34.2% for '] ['supported']
+incremental expect warning if h or r share > 5%, bound 0.014709226893792438 h 0.342 r 0.0 recorded (FitWarning(category='PositivityWarning', message='Units with a fitted probability below the truncation bound 0.01471 for at least one compared level: 34.2% for h. Those units still contribute, but their clever covariates use the bound rather than the fitted values and are sensitive to it. Inspect result.diagnostics.support() before trusting the estimate.', count=1),)
+X162-F9 slope 0.4 expect quiet control
+point [] ['supported']
+mediation [] ['supported']
+              name     min_g     min_h     min_r         kish     bound
+0  ey_med[a=1,m=1]  0.108275  0.030502  0.028395   503.244482  0.014709
+1  ey_med[a=1,m=0]  0.108275  0.030502  0.028395   372.425179  0.014709
+2  ey_med[a=0,m=0]  0.486260  0.199577  0.031533  1448.515967  0.014709
+summary notes: []
+recorded ()
+mediation positivity messages []
+summary                               Mediation effects
+==============================================================================
+Question:    interventional direct and  Rows:                            2,000
+             indirect effects           Out-of-fold predictions:      10 folds
+Contrast:    1 against 0
+Mediators:   M
+Confounder:  Z
+==============================================================================
+                  estimate   std. error           95% CI    p-value
+------------------------------------------------------------------------------
+ey_med[a=1,m=1]      0.570        0.023   [0.524, 0.616]    <0.0001
+ey_med[a=1,m=0]      0.521        0.028   [0.465, 0.576]    <0.0001
+ey_med[a=0,m=0]      0.387        0.014   [0.360, 0.413]    <0.0001
+ide                  0.134        0.031   [0.073, 0.195]    <0.0001
+iie                  0.049        0.015   [0.021, 0.078]     0.0008
+ite                  0.183        0.027   [0.131, 0.236]    <0.0001
+==============================================================================
+source p08_positivity dd43d9dc1b65a289f19d7faa158c0c6e9713bbf5 ((22, 22), (27, 38))
+mediation [] ['supported']
+incremental expect warning if h or r share > 5%, bound 0.014709226893792438 h 0.0 r 0.0 recorded ()
+finished positivity
