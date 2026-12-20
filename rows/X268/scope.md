@@ -4,7 +4,7 @@ Priority audit row · S4 · [EFA-085, confirmed](https://github.com/esbraun/clev
 
 ## Evidence
 
-The two constructions agree at a common null of 1. With no null specified the transformed contrast tests at zero, outside the log domain. The default refusal and advice are correct.
+The two constructions agree at a common null of 1. With no null specified the transformed contrast defaults to zero and refuses the test because zero lies outside the log domain. The default refusal and advice are correct.
 
 [Audited source](https://github.com/esbraun/cleverly-tmle/tree/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e) at `e42b72ba6b8aea7dde178f4c02ab8eb85654a62e`.
 
@@ -19,5 +19,5 @@ Read technical-reference/inference.md lines 1238–1255 beside test_contrast_con
 
 ## Acceptance criteria
 
-- State the null and derivative choices needed for the p-value comparison. Demonstrate an explicit null of 1 with the same quotient and analytic gradient.
+- State the common null and derivative choices needed for the p-value comparison in both the technical reference and the `smooth_contrast` docstring at `src/cleverly/inference/results.py:829–832`. Demonstrate an explicit null of 1 with the same quotient and analytic gradient.
 - Check a second valid null and retain the existing refusal and unavailable table entry when the implicit null falls outside the domain.
