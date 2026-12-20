@@ -945,6 +945,26 @@ priority rows. EFA-088 / X271 (order 254) next. No new statistical verdicts.
   Historical-a at fc095021685 retired unstarted. No repeat of any
   original primary study.
 
+## December 20 · 04:28 Pacific
+
+- Both primary readouts [PJ1](runs/G-band-read/g-band-read-primary-p0.jsonl) at
+  493fa6f6f36 and [LJ1](runs/G-band-read/g-band-read-primary-l0.jsonl)
+  at 1131864046f verified two packets each. Clean rejections 66 and 69
+  out of 1,250, signed stale detections 100 of 100 per law.
+  No repeat trigger. Independent statistical adjudication pending.
+  Next authorized historical reconstruction r-cluster-fold.
+- [Combined review](reviews/H-post-routes-remediation.md) authorizes one
+  synthetic Python check. Release exactly its four commands at
+  626d265f7794e46b2060bf12b27d54adfff12e25 on a fresh
+  study-efa-scale-routes-check-s1-of-1, same private prefix, one hour.
+  Two verified packets, two output records expected. Earlier shell
+  boundaries unchanged. Keep live work held. Correct manual forecast
+  notes before use. Continue monitoring and push through
+  external/follow-up-audit-2026-12-19.
+- [F6](reviews/R-F6-design.md) design cleared for implementation only.
+  [Contrast](briefs/R-dose-recount.md) through 840 recorded at
+  717cc029265. Do not draw more samples beyond the declaration.
+
 ## Outstanding
 
 [Coverage review through EFA-048](reviews/protocol-gaps.md) distinguishes
