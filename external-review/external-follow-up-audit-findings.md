@@ -374,6 +374,28 @@ Run `../efa-env/Scripts/python.exe -B external-review/external-follow-up-audit/p
 
 **Reproduction with correctly specified nuisance means.** The [prospective design](external-follow-up-audit/R-sn-correct.md) uses binary W, treatment probabilities .25 or .75 by W at the first decision and .5 or .998971699 at the second by first treatment. For n=2,000 the sampler draws from the original law conditional on at least six people taking the first treatment and declining the second. Issuance requires this event, so conditional coverage among issued intervals needs no reweighting. [Derivation, truth and seeds](external-follow-up-audit/R-sn-main-results.md) and [worker commands](external-follow-up-audit/briefs/R-sn-main.md) specify separate checkouts.
 
+The first tail draw illustrates the call in [the worker](external-follow-up-audit/probes/R/sn_main.py#L37-L86). The remaining draws increment both seeds by the trial index. Only the full experiment estimates coverage.
+
+```python
+# From probes/R in the worker environment
+from cleverly.learners import GLM
+from cleverly.longitudinal import StructuralNestedMean
+from sn_correct import frame
+
+f = frame("tail", 73165000, 74165000)
+model = StructuralNestedMean(
+    {"a": 1, "n": 0}, reference="n", blip_features={1: [], 2: ["A1"]},
+    outcome_learner=GLM(family="gaussian"),
+    treatment_learner=GLM(family="binomial"),
+    n_folds=5, random_state=74165000,
+)
+result = model.fit(f, outcome="Y", treatment=["A1", "A2"],
+                   baseline=["W"], time_varying=[[], ["L2"]], family="gaussian")
+print(result.to_frame())
+```
+
+The [first draw](external-follow-up-audit/runs/R-sn-main/main/tail/00000.json.gz) had six people in the rare group. Both intervals covered, [1.0894, 2.5787] for 2 and [0.1159, 1.5694] for 0.7. Both read `supported`. The full runs used the following commands.
+
 ```bash
 bash briefs/short.sh rmain-x165-glm-a "$REV" 6600 80 dense tail
 bash briefs/short.sh long-sn-read "$DEPOSIT" "$REV"
@@ -2473,6 +2495,21 @@ Library pin `e42b72ba6b8aea7dde178f4c02ab8eb85654a62e`. Both checks use the [rev
 **Why it is wrong.** One level per categorical is the reference. For mechanism adjustment on all columns, add the numeric count to the sum of the numbers of retained indicators. The guide's own triangular count then gives the search cost. The empty set needs no treatment fit.
 
 **Reproduction.** [Run the seed-1 pair](external-follow-up-audit/briefs/R-search-warning.md) on the audit pin. Compare `all_levels_width` with `reference_dropped_width` in the [greedy record](external-follow-up-audit/runs/R-search-warning/greedy.jsonl). Read the counts before the first learner. The [ordered comparison](external-follow-up-audit/runs/R-search-warning/ordered.jsonl) changes only the strategy. Neither probe needs to finish the search.
+
+The [seed-1 harness](external-follow-up-audit/probes/R/search_warning.py) recorded 90 numeric columns and ten categorical columns with 5 to 50 levels in increments of five. This extracts the discrepancy from those counts and the planner's candidate row. The measured 1,579,775 total also includes 25 outcome fits.
+
+```python
+levels = range(5, 51, 5)
+for width in (90 + sum(levels), 90 + sum(k - 1 for k in levels)):
+    print(width, 25 * width * (width + 1) // 2)
+# Guide rule     365 1669875
+# Encoded plan   355 1579750
+```
+
+```bash
+REV=0390efa74a0c731b1832f2aefd92ae5638c79467
+bash briefs/short.sh rsearch-pair "$REV" both
+```
 
 **Impact.** A reader predicting the cost of a combination of text and numeric columns can budget for substantially more work or expect the search warning below its actual threshold. With 46 two-level categorical inputs and the documented fold multiplier of 25, the written rule gives 92 × 93 × 25 / 2 = 106,950. Reference coding gives 46 × 47 × 25 / 2 = 27,025. These are arithmetic examples on opposite sides of the 100,000-fit warning threshold. Neither is a measured runtime.
 
