@@ -154,6 +154,20 @@ case "$job" in
     b2-wide-*) source briefs/B2-wide-release.sh ;;
     b2-pilot-*) source briefs/B2-supervisor.sh ;;
     evidence) source briefs/evidence.sh ;;
+    support-scope-next)
+        test ! -e runs/D-scope
+        mkdir -p runs/evidence
+        one scope runs/evidence/scope 600 probes/D/scope.py "$root"
+        shopt -s nullglob
+        tables=(runs/D-scope/*)
+        if (( ${#tables[@]} )); then save_part scope-tables "${tables[@]}"; fi
+        test -z "$(git -C "$root" status --porcelain)"
+        test "$(cat runs/evidence/scope.status)" = 0
+        test ! -s runs/evidence/scope.stderr
+        test "${#tables[@]}" = 5
+        for table in runs/D-scope/{cells.jsonl,options.jsonl,studies.jsonl,rows.md,checks.json}; do
+            test -s "$table" && test ! -L "$table" || exit 75
+        done ;;
     support-*) source briefs/support.sh ;;
     historical-*) source briefs/historical.sh ;;
     dose-pilot)
