@@ -247,6 +247,10 @@ case "$job" in
         mkdir runs/R-sn-pilot
         one long-sn-pilot runs/R-sn-pilot/pilot 240 -I probes/R/sn_correct.py pilot "$2"
         test "$(cat runs/R-sn-pilot/pilot.status)" = 0 ;;
+    long-recount165)
+        one long-recount165 runs/R-long-confirm165/recount 180 -I reviews/X165-recount.py
+        test "$(cat runs/R-long-confirm165/recount.status)" = 0
+        test ! -s runs/R-long-confirm165/recount.stderr ;;
     long-*) source probes/R/long.sh ;;
     policy-*) source probes/R/policy.sh ;;
     res-late-*) source probes/R/res_late.sh ;;
