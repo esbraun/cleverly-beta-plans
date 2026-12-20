@@ -18,6 +18,12 @@ git -C library config remote.origin.promisor true
 git -C library config remote.origin.partialclonefilter blob:none
 paths=(src)
 if [[ $job == pages ]]; then paths+=(docs tests/unit); fi
+if [[ $job == evidence ]]; then
+    paths+=(docs tests/unit tests/studies tests/canonical/point_survival)
+    for study in tmle3 tmle3_cvtmle ltmle ltmle_survival lmtp_ltmle_competing lmtp_clustered_tmle tmle_weighted; do
+        paths+=("tests/canonical/$study")
+    done
+fi
 git -C library sparse-checkout set "${paths[@]}"
 git -C library fetch -q --depth 1 --filter=blob:none origin "$pin"
 git -C library checkout -q --detach FETCH_HEAD
@@ -94,6 +100,7 @@ one() {
 }
 case "$job" in
     gn|gs) source briefs/G-group.sh ;;
+    evidence) source briefs/evidence.sh ;;
     scale1)
         mkdir runs/review1
         one screen runs/review1/screen 120 reviews/C/screen.py

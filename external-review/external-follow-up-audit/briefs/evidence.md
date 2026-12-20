@@ -1,0 +1,27 @@
+# F continuation
+
+Use the sole coordinator, GCP only via the private budget launcher. Pin the audited
+source at e42b72ba6b8aea7dde178f4c02ab8eb85654a62e and a clean pushed audit commit.
+Run `bash briefs/short.sh evidence "$sha"` once in the audit directory. Preserve
+all earlier results. Estimated time under 20 minutes, including setup. No new study
+draws, registered study reruns, calibration judgments or estimator modifications.
+
+1. Run [eight law and control checks](../probes/F/evidence_laws.py). Independent
+   deterministic quadrature and finite sums should agree with committed truths
+   up to integration error and recorded rounding. Compare the two integration
+   orders. Record every discrepancy. Inspect each actual and replacement control.
+2. Run [the fixed-record verdict checks](../probes/F/evidence_replay.py) on the
+   held competing-risk study with its declared resampling seed, only at t = 4.
+   Original, −.0028 and −.010 shifts correspond to opposite half-sized changes
+   to arm incidences. Contrast identity and interval lengths stay fixed.
+   Expect an unaltered pass and rejection of the large shift. Read every gate
+   for the small shift. A passing perturbed sample does not imply a wrong
+   population sign. Interpret relative to the documented standardized margin.
+   The reported MCSE is from the original 1,600 draws. No fresh coverage test.
+
+Keep each subprocess within its watchdog and leave 3 GiB available. Keep the
+session active and poll in the foreground. Never end mid-run. Verify private
+snapshots with SHA-256, file paths, pin, versions, control status and exits.
+Push each checkpoint to external/follow-up-audit-2026-12-19. Preserve partials,
+check live state and inspect all snapshots before any recovery. Resume unstarted
+work only. Confirm clean source, worker and disk removal after backup.
