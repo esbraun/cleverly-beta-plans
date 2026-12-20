@@ -104,7 +104,10 @@ a warning was delivered to the caller.
 
 ## Reading and recovery
 
-Read the host's GNU time peak and the driver's roughly 50 ms samples of
+If the explicit continuous-time budget in low500 or budget10 causes a
+named memory refusal, retain predicted and budget bytes as the outcome.
+Equality across that pair then remains untested. Read the host's GNU time
+peak and the driver's roughly 50 ms samples of
 summed RSS, PSS, OS threads and descendants by stage. Use actual bytes.
 Report absolute peaks, increments above data and pre-fit RSS, and denominators
 separately. Phase samples can miss short peaks. Compare learner time by union of

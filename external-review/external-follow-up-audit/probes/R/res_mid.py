@@ -164,15 +164,22 @@ def preflight():
 
 
 def run():
+    from cleverly.survival._memory import ContinuousSurvivalMemoryError
     from res_mid_fixed import fixed
     from res_mid_routes import route
 
-    if task.startswith("check-"):
-        preflight()
-    elif group in {"fixed", "choice", "visits"} or task in {"guard", "admit", "trace"}:
-        fixed()
-    else:
-        route()
+    try:
+        if task.startswith("check-"):
+            preflight()
+        elif group in {"fixed", "choice", "visits"} or task in {"guard", "admit", "trace"}:
+            fixed()
+        else:
+            route()
+    except ContinuousSurvivalMemoryError as exc:
+        if task not in {"budget10", "low500"}:
+            raise
+        log("explicit_budget_refusal", phase=phase, predicted=exc.predicted,
+            budget=exc.budget, message=str(exc))
 
 
 if __name__ == "__main__":
