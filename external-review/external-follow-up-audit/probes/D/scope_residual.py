@@ -545,7 +545,7 @@ def resolve(slug,c,modules,rows):
     return plan,flags
 
 
-def controls(records):
+def controls(records,prior):
     idx = {(r["slug"],r["cell"]):r for r in records}
     def pick(s,b):
         return idx.get((s,b),{}).get("plan",{})
@@ -567,6 +567,33 @@ def controls(records):
     c2 = design(boot,"boot_ate_crossfit__correctly_specified")
     c3 = design(boot,"boot_ate_point_tmle__correctly_specified")
     dr = "canonical-drtmle"
+    def mutate(s,b,*,study=None,cell=None):
+        # Change the selector before resolving it. Keep the source arm's family and counts.
+        try:
+            r0 = idx[s,b]
+            c = dict(a=r0["family"],b=cell or b,n=r0["n"],R=r0["R"],role=r0["role"],failed=r0["failed"])
+            slug = study or s
+            return resolve(slug,c,sources_for(slug,prior[slug]),{})
+        except (ValueError,KeyError,TypeError,IndexError,AttributeError):
+            return {},["mutation exception"]
+    def switch_study():
+        for b in ("rate_outcome_correct","rate_treatment_correct"):
+            plan,flags = mutate(dr,b,study="canonical-multi-arm-drtmle")
+            if (flags!=["different n","different R"] or target(dr,b)!="ate" or
+                    plan.get("target")!="ate[medium vs high]" or (plan.get("n"),plan.get("R"))!=(8000,146600)):
+                return False
+        return True
+    def switch_level():
+        b = "cde_dr_4k_z0_W1"
+        plan,flags = mutate("projection-evidence",b,cell="cde_dr_4k_z1_W1")
+        return (not flags and target("projection-evidence",b)=="z0:cate_projection[W1]" and
+                plan.get("target")=="z1:cate_projection[W1]" and plan["design"].get("level")==1)
+    def switch_fit():
+        b = "binary_active__oracle_design"
+        plan,flags = mutate(ct,b,cell="binary_active__estimated")
+        return (not flags and design(ct,b).get("fit")=="oracle" and
+                plan.get("design",{}).get("fit")=="estimated" and
+                design(ct,b).get("group")==plan["design"].get("group")=="generated_design")
     def arm(g):
         return design(ct,"kappa_"+g+"__ate__corrected")
     def generated():
@@ -613,6 +640,9 @@ def controls(records):
         "lost_draw":check_plan(x|{"R":2399,"failed":1},p)==["R plus failures"],
         "wrong_role":check_plan(x|{"role":"control"},p)==["not positive"],
         "wrong_arm":check_plan(x|{"b":"dynamic__correctly_specified"},p)==["identity"],
+        "mutate_study":switch_study(),
+        "mutate_level":switch_level(),
+        "mutate_fit":switch_fit(),
         "ladder_discriminator":cold["unique"] and cold["R"]==1200 and set(cold["rungs"])==set(rows),
         "ladder_duplicate":not ladder("synthetic",r,rows|{"other":rows["500"]})["unique"],
         "ladder_incomplete":not ladder("synthetic",r,{k:v for k,v in rows.items() if k!="500"})["unique"],
@@ -680,7 +710,7 @@ def main():
     assert len(rows)==len({r["loc"] for r in rows})==1144
     assert sum(bool(r["rows"]) for r in rows)==480
     assert sum(r["family"]=="root_n_rate" for r in rows)==251
-    tests = controls(rows)
+    tests = controls(rows,prior)
     summary = dict(controls=tests,studies=len(modules))
     for side in ("linked","other"):
         selected = [r for r in rows if bool(r["rows"])==(side=="linked")]
