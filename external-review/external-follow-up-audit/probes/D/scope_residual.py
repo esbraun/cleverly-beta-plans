@@ -116,6 +116,10 @@ def sources_for(slug, meta):
         aux.append("_learned_regimen_k3_law" if "three-node" in slug else "_learned_regimen_law")
     if slug == "stratified-drtmle-foldwise":
         aux.append("stratified_drtmle_foldwise")
+    if slug == "canonical-multi-arm-drtmle":
+        aux.append("multi_arm_properties")
+    if slug == "projection-evidence":
+        aux.append("projection_evidence_law")
     return list(dict.fromkeys([p, *aux, s]))
 
 
@@ -204,7 +208,9 @@ def ctmle(slug,a,b,m):
     if a == "generated_design":
         group = ("three_arm_generated_design" if slug.endswith("extensions") else
                  "crossfit_generated_design" if slug.endswith("crossfit") else "generated_design")
-        fit = p[1]
+        if (p[0],len(p)) != (("three_arm_active",3) if slug.endswith("extensions") else ("binary_active",2)):
+            raise ValueError("unexpected generated-design cell")
+        fit = {"oracle_design":"oracle","estimated":"estimated"}[p[1]]
         target = p[-1] if len(p)==3 else "ate"
     elif a == "type_i_error":
         group = "crossfit_null" if slug.endswith("crossfit") else p[0]
@@ -212,7 +218,7 @@ def ctmle(slug,a,b,m):
     elif a == "power":
         group = "power"
     elif a == "simultaneous_coverage":
-        target = "joint "+group
+        target = "max_t"
         if group == "three_arm":
             fit = "band"
     elif a == "interval_calibration" and p[-1] == "corrected":
@@ -227,7 +233,12 @@ def ctmle(slug,a,b,m):
     m.used["group"] = f"{name}:{line}"
     target = re.sub(r"^(ate|log_rr|log_or)_(\d+)_vs_(\d+)$",r"\1[\2 vs \3]",target)
     target = re.sub(r"^(ey|par|paf)_(\d+)$",r"\1[\2]",target)
-    return n,m.name("BUDGETS",group),target,dict(law=law,group=group,fit=fit)
+    design = dict(law=law,group=group,fit=fit)
+    if a=="simultaneous_coverage":
+        key = {"three_arm":"BAND_REF1","three_arm_crossfit":"BAND_REF0","binary_population":"POPULATION"}[group]
+        design["members"] = source(name)[0][key]
+        m.used[key] = f"{name}:{source(name)[1][key]}"
+    return n,m.name("BUDGETS",group),target,design
 
 
 def bootstrap(b,m):
@@ -358,6 +369,8 @@ def learned(slug,b,m):
         base = "ey_optimal_rule[learned rule]"
         if p.startswith("strata_s"):
             return f"{base}[W2={p[-1]}.0]"
+        if p in ("intermediate_z0","intermediate_z1"):
+            return f"{base}[Z={p[-1]}]"
         return base
     return "ey_learned_rule[learned rule]"
 
@@ -382,8 +395,17 @@ def endpoint(slug,a,b,m):
         if a in ("type_i_error","power"):
             return "heterogeneity test"
         if a=="bias":
-            return "cate_projection["+("(intercept)" if p.endswith("intercept") else "W1")+"]"
+            hit = re.fullmatch(r"(?:mtreat_dr_4k|cde_dr_4k_z([01]))_(intercept|W1)",p)
+            if not hit or (slug=="projection-evidence") != bool(hit[1]):
+                return None
+            term = "(intercept)" if hit[2]=="intercept" else hit[2]
+            if hit[1] and (int(hit[1]) not in m.get("LEVELS",otherwise=[]) or
+                           term not in m.get("TERMS",otherwise=[])):
+                return None
+            return (f"z{hit[1]}:" if hit[1] else "")+f"cate_projection[{term}]"
     if a in ("stratified_contraction","double_robust_contraction") or slug=="drtmle-foldwise":
+        if slug=="canonical-multi-arm-drtmle":
+            return m.get("ESTIMAND")
         if p=="multi_arm_drtmle":
             return "ate[medium vs high]"
         return f"ate[V={p[1]}]" if re.match(r"v[012]_ate",p) else "ate"
@@ -482,6 +504,9 @@ def resolve(slug,c,modules,rows):
         design = ladder(slug,c,rows)
         n,R = design["n"],design["R"]
         target = (design["label"] or "single ladder")+" / "+design["statistic"]
+        if slug=="canonical-multi-arm-drtmle":
+            design["estimand"] = m.get("ESTIMAND")
+            target = design["estimand"]+" / "+design["statistic"]
         kind = "derived slope"
     elif slug.startswith("ctmle-oat-per-arm-parametric"):
         n,R,target,design = ctmle(slug,a,b,m)
@@ -504,6 +529,14 @@ def resolve(slug,c,modules,rows):
         design["engine"] = "DR-TMLE"
     if slug=="learned-rule-contrast":
         design["report"] = next((tag for tag in ("fold_evaluated","stacked") if "_"+tag+"_" in b),None)
+    if slug in ("cde-tmle","learned-rule-intermediate","learned-rule-optimal-compositions","projection-evidence"):
+        level = re.search(r"(?:^|_)z([01])(?:_|$)",b)
+        if level:
+            design["level"] = int(level[1])
+            if slug=="learned-rule-optimal-compositions" and target:
+                design["result_key"] = target.split("[Z=")[0]
+    if a=="stratified_contraction" and "__rate_" in b:
+        design["slope_read"] = b.split("__")[0] in m.get("READ_LABELS")
     # Keep the actual arm even where the display name is repeated across laws or levels.
     plan = dict(identity=[a,b],n=n,R=R,target=target,kind=kind,design=design,source=m.used)
     flags = check_plan(c,plan)
@@ -536,6 +569,36 @@ def controls(records):
     dr = "canonical-drtmle"
     def arm(g):
         return design(ct,"kappa_"+g+"__ate__corrected")
+    def generated():
+        for label,fit in (("oracle_design","oracle"),("estimated","estimated")):
+            for suffix in ("","-crossfit"):
+                if design(ct+suffix,"binary_active__"+label).get("fit") != fit:
+                    return False
+            for i in (1,2):
+                b = f"three_arm_active__{label}__ate_{i}_vs_0"
+                if (design(ct+"-extensions",b).get("fit") != fit or
+                        target(ct+"-extensions",b) != f"ate[{i} vs 0]"):
+                    return False
+        return True
+    def joint_members():
+        ext = ct+"-extensions"
+        for group,contrast,fit in [("three_arm","ate[0 vs 1]","band"),
+                                   ("three_arm_crossfit","ate[1 vs 0]","main"),
+                                   ("binary_population","ey_obs","main")]:
+            d = design(ext,group+"__simultaneous_band")
+            if d.get("fit")!=fit or contrast not in d.get("members",()):
+                return False
+        return True
+    def projection_levels():
+        for label,term in (("intercept","(intercept)"),("W1","W1")):
+            base = f"cate_projection[{term}]"
+            if target("projection-compositions","mtreat_dr_4k_"+label) != base:
+                return False
+            for z in (0,1):
+                cell = f"cde_dr_4k_z{z}_{label}"
+                if target("projection-evidence",cell) != f"z{z}:{base}":
+                    return False
+        return True
     def wrong_literal():
         try:
             literal(ast.parse("x = untrusted()").body[0].value,{})
@@ -561,6 +624,20 @@ def controls(records):
         "bootstrap_folds":c1.get("folds")==1 and c2.get("folds")==5 and c2.get("bootstrap")==200,
         "recipe":arm("linear").get("fit")=="linear" and arm("cubic").get("fit")=="cubic" and
                  arm("linear").get("group")==arm("cubic").get("group")=="kappa_law",
+        "generated_design":generated(),
+        "joint_members":joint_members(),
+        "projection_levels":projection_levels(),
+        "optimal_levels":all(target("learned-rule-optimal-compositions",f"intermediate_z{z}__declared")==
+                             f"ey_optimal_rule[learned rule][Z={z}]" and
+                             design("learned-rule-intermediate",f"drop_w1_z{z}__targeted").get("level")==z
+                             for z in (0,1)),
+        "multi_arm":all(target("canonical-multi-arm-drtmle",f"rate_{arm_name}_correct")==
+                        "ate[medium vs high]" and target(dr,f"rate_{arm_name}_correct")=="ate"
+                        for arm_name in ("outcome","treatment")) and
+                    all(design("canonical-multi-arm-drtmle",b).get("estimand")=="ate[medium vs high]"
+                        for b in ("empirical_sd","reported_se")),
+        "stratified_read":all(design("stratified-drtmle-foldwise",p+"__rate_treatment_correct").get("slope_read")
+                              is (p in ("marginal_ate","v1_ate")) for p in ("marginal_ate","v0_ate","v1_ate","v2_ate")),
         "budget_split":pick(dr,"treatment_correct_n1500").get("R")==800 and
                        pick(dr,"rate_treatment_correct").get("R")==5600,
         "stratum":target("fold-evaluated-strata","unweighted_ate_s1__declared")=="ate[S=1]",
