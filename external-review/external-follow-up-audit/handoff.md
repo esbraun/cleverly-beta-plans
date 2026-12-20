@@ -63,8 +63,10 @@ merged X247 for EFA-064 and the additional X237 evidence at bd840998e6c.
 [PR #1758](https://github.com/esbraun/cleverly-beta-plans/pull/1758) merged
 X248–250 at 8157d9d6869 for EFA-065–067 in 92fe604701c. Seven more
 diagnostics and guide issues since #1757. EFA-068–071 at 7db3afd380d
-have X251–254 on external/diagnostics-1220 at fef80a49a8e for review.
-71 confirmed, including 17 S1 and six S2. Next X255, order 238 after merge. Check main first.
+have X251–254 via [PR #1759](https://github.com/esbraun/cleverly-beta-plans/pull/1759)
+at 75b437986e2. EFA-072–078 at 3d5a2fa0d6a have priority rows X255–X261
+on external/evidence-1220 at f29d4ce58b2 for independent review.
+78 confirmed, including 17 S1 and six S2. Next X262, order 245 after merge. Check main first.
 
 - The interrupted work is preserved at 2ecef9f4e98. G.md supersedes G-startup.md.
   Keep Windows, [first Linux replay](runs/R-cloud/) and [independent witness](reviews/R/)
@@ -500,6 +502,31 @@ have X251–254 on external/diagnostics-1220 at fef80a49a8e for review.
   candidates. [D limits review](reviews/D-limits-challenge.md) released
   support-limits at cb41947c335fc311348d5b2fd6b2b15d1fa0ce4d.
   Check all seven responses and every returned estimate, then B2 300k.
+
+## December 20 · 00:30 Pacific
+
+- Twin-c verified at 7fa987b3a6f, 42 packets with 250 matched hashes,
+  750 frames and zero inspection flags. Peak 2,390,144 KiB. Removed
+  instance and disk. Twin-d 750:1000 started around 00:27 at the same
+  approved revision. After final verification and removal, reconcile all
+  eight deposits before [readout](briefs/R-long-read164.md). No performance
+  reads on the individual deposits. Use one hour, a fresh plans SHA and
+  the reviewed reader and dispatch arm from 9485887b67f.
+- [A2 review](reviews/X158-a2-challenge.md) retains one candidate. The
+  warning concerns other rows. Uniform positivity is absent in that
+  law. Do not promote before all three seals, recount and adjudication.
+  X158 a4 started around 00:19. Confirm only index 5 and keep the
+  approved separate contrast targets 7 and 12 for the next job.
+- [Narration](A-narration-results.md) and [D public limits](D-limits-results.md)
+  are reconciled in the report. Support-limits at ad5f9107abe had two
+  verified packets and seven calls with 22 estimates. A and D workers
+  and disks removed. A-107 remains unconfirmed. More availability and
+  post-fit probes in preparation. No launch before independent preflight.
+- B2 b2-wide-b at e361e53f09ee309c9b4c13d8a29b254eccbd5e5a
+  started around 00:25 with 300k × 300. ATE completed at 309a096556e.
+  Check each gate and all five outcomes before the next assignment.
+  Keep the once-only sampled refutation for the largest eligible ATE
+  and await review. Last budget report 144 VM-hours unreserved.
 
 ## Outstanding
 
