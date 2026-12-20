@@ -1,0 +1,6 @@
+source reach 81584c74933f4fd95ac02c747edf2aa71f974aee 7e089c97cea0f6d51fdf83116e9698d20f24a577
+X146-F2 expect only 0,1 targets and matching ATE up to flipped fold effects
+lines ((1, 42),)
+(0, 1) 0.1529278256986406 supported [(0, 1)]
+(1, 2) 0.1529278256986406 supported [(0, 1)]
+(2, 1) 0.15293155943427228 supported [(0, 1)]
