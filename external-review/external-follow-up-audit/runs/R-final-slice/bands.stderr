@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "<worker>/audit/external-review/external-follow-up-audit/probes/R/final_slice.py", line 273, in <module>
+    {func.__name__: func for func in tasks}[task]()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "<worker>/audit/external-review/external-follow-up-audit/probes/R/final_slice.py", line 69, in bands
+    m.main()
+    ~~~~~~^^
+  File "archive/bands_edges.py", line 62, in main
+TypeError: EquivalenceBands.__init__() got an unexpected keyword argument 'minimum_draws'
