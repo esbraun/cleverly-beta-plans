@@ -51,7 +51,8 @@ X228 and X229 for EFA-045 and EFA-046 at report f566821c734. [PR #1747](https://
 merged X230 for EFA-047 in report b17aff86b41. [PR #1749](https://github.com/esbraun/cleverly-beta-plans/pull/1749)
 merged X231 for EFA-048 in report b578c944de6. [PR #1750](https://github.com/esbraun/cleverly-beta-plans/pull/1750)
 merged X232 and X233 for EFA-049 and EFA-050 at report 1f99fa71f55.
-All 50 queued. Next X234, order 217. Check current plans main first.
+[PR #1752](https://github.com/esbraun/cleverly-beta-plans/pull/1752) merged X234–X236
+for EFA-051–053 at report ceecd663b0d. All 53 queued. Next X237, order 220. Check current plans main first.
 
 - The interrupted work is preserved at 2ecef9f4e98. G.md supersedes G-startup.md.
   Keep Windows, [first Linux replay](runs/R-cloud/) and [independent witness](reviews/R/)
@@ -200,7 +201,14 @@ All 50 queued. Next X234, order 217. Check current plans main first.
   cleared at 7bcea8c444b22f48fb22ebd8922e0d855a116f6a. Require 37 events.
   [Contrast](reviews/X158-contrast.md) at bee4651aa5d has a direct alarm
   at index 10, 3,750/4,000, and requires targets=7,12 in one 4R only after
-  separate release. Milder underway. Check full main before release.
+  separate release. [Independent challenge](reviews/X158-contrast-challenge.md)
+  concurs. All main windows complete at 46af038537f69f09244401b41b08fb5cf72a218d.
+  Matched all 2,000 chunks against both logs and verified all 193 packets.
+  All checksums and terminal records present, peak 3,761,344 KiB, 27 MiB
+  spool, VM and disk removed. Milder no coverage trigger, index 6 below
+  minimum. Require independent final approval before 4R. Contrast
+  13900 84 targets=7,12 at four hours with short VM prefix
+  efa-rmain-dose-confirm-ctr-a. Keep main and 4R separate.
   [R-long](briefs/R-long.md) at 6463a64f87 needs two hours on its own worker.
 - See the [primary-source estimator derivations](H-theory.md). The [second timing ladder](briefs/H-ladder-2.md) cleared review for controls
   and early batch only at 200b0c4459. Use 788fe1b41a00a224c0bc7f066ae5b2f068dba4b2,
@@ -366,14 +374,21 @@ in that fixture. Recovery d8460910cf8 delivered all five tables, passed 15 contr
 packets verified, VM and disk removed. Resolve the 72 missing declaration
 interfaces, 77 rows without a linked fit or case and five unmatched
 studies before interpreting the tables. [C auxiliary checks](briefs/C-auxiliary.md)
-at fe5f6d034ebe9c42f833c966f98e786886b1ca2c pending independent review. [New E pilot](briefs/E-stress-plus-pilot.md)
+at fe5f6d034ebe9c42f833c966f98e786886b1ca2c approved. [Fixed D cases](briefs/D-new-targets.md)
+approved at 555cbe520fe414cb2f58984e2f290a987a2dcfa8. [Supplement](briefs/D-supplement.md)
+at 39606a3c9a08884ba6d21e1cd3111c0c03d4aa92 approved, 16 controls.
+Keep the [first recovery interpretation](D-scope-results.md) separate. [New E pilot](briefs/E-stress-plus-pilot.md)
 released at fecf373d55ba5f71f7bef21ad6962b082fc4e462. Result a0c4be4215c,
 75 records, all 64 regular and seven boundary checks completed. Both packets
 verified, worker and disk removed. Independent review cleared the
 [main worker](briefs/E-stress-plus-main.md) after paired and flat marker fixes.
 Authorize only stage 1 at 74da2b23e4106fdc51ba1029af5fbc971ad36504, two hours,
-rmain-e-plus-a, pending fresh prefix check at dispatch. Require complete deposit
-before the readout. No confirmation released.
+rmain-e-plus-a, prefix clear. Completed at 9914ec933a821458e6a1f9fc715d9ba5f71205ad
+with 800 matched chunk hashes, 29 verified packets, 40,000 attempts,
+peak 2,226,232 KiB and 8.3 MiB spool. Reader at 8f0efd8ff62fecd46ba6a0b7d8d8078b1b314672
+has 251 records and two verified packets. Both workers and disks removed.
+Review width and site signals independently. Check rendered warnings separately
+from Python warnings. Only w25 triggers a fresh 20,000. No confirmation released.
 
 Reconcile independent results, review each new serious finding to closure, and
 add a separate priority roadmap row per new confirmed cause via a plans PR.
