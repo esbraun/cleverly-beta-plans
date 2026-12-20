@@ -1121,6 +1121,12 @@ Conditional [cold solver release](briefs/R-solver-cold.md) after [review](review
 
 Early parallel in progress. H1 edge-p completed through long at 926492ce3de. H2 grouped R1 underway. No repricing or timing additions until reconciliation.
 
+### 20 Dec, 06:18 Pacific · public Riesz witness release
+
+The [independent probe](briefs/R-riesz-witness.md) cleared [preflight](reviews/R-riesz-preflight.md). Release one hour at bd20360ce5e00dad75c29140c263f2c332c7629f for riesz-witness, fixed inputs only. A fresh listing showed no prefix. Enforce private custody, fleet and spend checks at launch. Preserve both rows and any nonzero exit, stderr or unmet control. Require independent challenge on the deposited cases. No finding decision until then. Prioritize immediately after early projection.
+
+Early parallel at 6350b9854a0 completed seven cases. Reconcile and read in full. R1 grouped default and H1 wide survival continue.
+
 ## Outstanding
 
 [Coverage review through EFA-048](reviews/protocol-gaps.md) distinguishes
