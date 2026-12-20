@@ -16,6 +16,13 @@ COMMON = set("""survival_model targeting competing_learner density_bins ratio q_
                 simultaneous isotonic node_bounds ratio_trim msm stopping step_bound iterate
                 repeats n_bootstrap bootstrap_resampling bootstrap_interval""".split())
 RESTRICTED = {
+    "CTMLE":set("learned_rule cv_evaluation conditional_form keep_learners".split()),
+    "DRTMLE":{"conditional_form"},
+    "AdaptiveIPTW":set("""learned_rule policies incremental msm intermediate_learner
+        max_memory_bytes fluctuation q_bounds alpha target_weights step_size targeting
+        outcome_by_arm conditional_form iterate stopping step_bound step_search ratio density_bins
+        reduced_outcome_learner outcome_learner targeting_scheme cv_evaluation n_bootstrap
+        bootstrap_resampling""".split()),
     "SurvivalCTMLE": COMMON | set("""strategy patience candidates ordering preorder lambdas
         treatment_candidates oat_design selection_inner_folds selection_estimand loss n_multiplier
         multiplier_kind band_scale band_reference treatment_learner censoring_learner pseudo_learner""".split()),
@@ -94,6 +101,9 @@ def profile(row, actual, defaults):
     op = dict(key["options"])
     ctor = (POINT if key["kind"]=="point" else LONG).get(key["engine"][0],"unknown")
     classes = [ctor]
+    # These three estimator constructors forward extra keyword options to TMLE.
+    if ctor in ("CTMLE","DRTMLE","AdaptiveIPTW"):
+        classes.append("TMLE")
     if ctor == "ParametricGFormula":
         classes.append("_Baseline")
     if ctor == "RieszTMLE":

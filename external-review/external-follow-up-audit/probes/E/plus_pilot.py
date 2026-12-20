@@ -1,11 +1,14 @@
 """Excluded E width and site pilot. No production entry point or performance readout."""
 import json
+import math
 import os
 import re
 import resource
 import sys
 import time
 import warnings
+
+STARTUP = time.monotonic()
 
 import numpy as np
 import pandas as pd
@@ -36,15 +39,21 @@ def emit(event, **data):
     print(json.dumps(dict(event=event, **data), sort_keys=True, allow_nan=False), flush=True)
 
 
-def generate(cell, stage, i):
-    """Shared draws within each matched block. Stage zero fixtures only."""
+def seed_prefix(cell, stage, i):
     fixture = cell in FIXTURES
     require(stage in (0, 1, 2) and (not fixture or stage == 0), "stage")
     require(cell in CASES or fixture, "cell")
     wide = cell in WIDTH or cell.startswith("arm")
     block = (4 if cell.startswith("arm") else 5) if fixture else (
         1 if cell == "larger" else 0 if wide else 3 if cell == "sites26" else 2)
-    seed = [20261219, 505, stage, block, i]
+    return [20261219, 505, stage, block, i]
+
+
+def generate(cell, stage, i):
+    """Shared draws within each matched block. Stage zero fixtures only."""
+    fixture = cell in FIXTURES
+    wide = cell in WIDTH or cell.startswith("arm")
+    seed = seed_prefix(cell, stage, i)
     rng = np.random.default_rng(np.random.SeedSequence(seed+[0]))
     fit_seed = int(np.random.SeedSequence(seed+[1]).generate_state(1)[0])
     if wide:
@@ -94,17 +103,23 @@ def solve(draw):
         id="site" if sites is not None else None).single()
 
 
-def inspect_draw(draw, result):
+def inspect_draw(draw, result, data=None):
+    if data is None:
+        data = {}
     frame, names, _, _, _, sites, _, _ = draw
     a, y = frame["A"].to_numpy(), frame["Y"].to_numpy()
-    e, fl = result["ate"], result.fluctuations["mean"]
-    data = dict(label=e.support.label, row=e.support.row, inference=e.inference,
-                n=len(y), p=len(names), converged=bool(fl.converged),
-                target=fl.method, issued=bool(e.supplies_inference))
-    require(data["issued"], "withheld")
+    data.update(n=len(y), p=len(names))
+    e = result["ate"]
+    data.update(label=e.support.label, row=e.support.row, inference=e.inference,
+                reason=e.support.reason, limits=e.support.limits,
+                supplies_inference=bool(e.supplies_inference), issued=False)
+    require(data["supplies_inference"], "withheld")
     lo, hi = e.ci
     require(np.isfinite([lo, hi, e.psi, e.std_error]).all() and lo <= e.psi <= hi
             and e.std_error > 0, "invalid interval")
+    data["issued"] = True
+    fl = result.fluctuations["mean"]
+    data.update(converged=bool(fl.converged), target=fl.method)
     require(fl.converged, "targeting did not converge")
     prop = result.nuisance.bounded_propensity(result.config.g_bounds)
     # The solver uses its [0,1] scale. Undo the default 10% padding for the public contrast.
@@ -142,16 +157,7 @@ def inspect_draw(draw, result):
     return data
 
 
-def pilot(cell, i):
-    start = time.monotonic()
-    draw = generate(cell, 0, i)
-    with warnings.catch_warnings(record=True) as log:
-        warnings.simplefilter("always")
-        data = inspect_draw(draw, solve(draw))
-    data.update(seconds=time.monotonic()-start, seed=draw[-1], fit_seed=draw[4],
-                warnings=sorted({type(w.message).__name__ for w in log}))
-    emit("attempt", cell=cell, index=i, **data)
-    require("ConvergenceWarning" not in data["warnings"], "learner convergence")
+def check_disposition(cell, draw, data):
     if cell == "arm159":
         require(data["label"] == "experimental" and data["inference"] == "sparse_arm_plugin"
                 and abs(data["arm_count"]-159) < 1e-7, "below arm floor")
@@ -168,6 +174,42 @@ def pilot(cell, i):
                 and data["inference"] == "influence_curve", "label or status")
         if cell == "arm160":
             require(abs(data["arm_count"]-160) < 1e-7, "arm floor")
+
+
+def pilot(cell, i):
+    start = time.monotonic()
+    seed = seed_prefix(cell, 0, i)
+    data = dict(cell=cell, index=i, seed=seed, data_seed=seed+[0], fit_seed=None,
+                label=None, row=None, reason=None, limits=None, inference=None,
+                supplies_inference=None, issued=None)
+    phase = "generate"
+    with warnings.catch_warnings(record=True) as log:
+        warnings.simplefilter("always")
+        try:
+            data["fit_seed"] = int(np.random.SeedSequence(seed+[1]).generate_state(1)[0])
+            draw = generate(cell, 0, i)
+            require(draw[4] == data["fit_seed"] and draw[-1] == seed, "seed mismatch")
+            phase = "fit"
+            result = solve(draw)
+            phase = "inspect"
+            inspect_draw(draw, result, data)
+            phase = "disposition"
+            require(all(w.category.__name__ != "ConvergenceWarning" for w in log),
+                    "learner convergence")
+            check_disposition(cell, draw, data)
+            require(all(math.isfinite(x) for x in data.values() if isinstance(x, float)),
+                    "nonfinite diagnostic")
+            data["failure"] = None
+        except Exception as exc:
+            data["failure"] = dict(phase=phase, category=type(exc).__name__, message=str(exc))
+            for key, value in data.items():
+                if isinstance(value, float) and not math.isfinite(value):
+                    data[key] = str(value)
+            raise
+        finally:
+            data.update(seconds=time.monotonic()-start, warnings=[
+                dict(category=w.category.__name__, message=str(w.message)) for w in log])
+            emit("attempt", **data)
     return data
 
 
@@ -175,7 +217,7 @@ def main():
     require(len(sys.argv) == 3 and sys.argv[1] == "pilot" and
             re.fullmatch("[0-9a-f]{40}", sys.argv[2]), "pilot REV only")
     require(all(os.environ[k] == "1" for k in THREADS), "thread setting")
-    emit("start", revision=sys.argv[2], pin=PIN, stage=0)
+    emit("start", revision=sys.argv[2], pin=PIN, stage=0, seconds=time.monotonic()-STARTUP)
     # Deterministic design power. Do not compute any pilot outcomes against truth.
     for m, cutoff in ((4000, 3755), (5000, 4700)):
         require(binom.cdf(cutoff, m, .95) < .001 <= binom.cdf(cutoff+1, m, .95),
@@ -185,8 +227,8 @@ def main():
         emit("design", m=m, cutoff=cutoff, power93=power)
     for cell in CASES:
         rows = [pilot(cell, i) for i in range(8)]
-        require(sum(r["label"] == "supported" for r in rows) >= 7, "feasibility")
-        require(any(r["initial_nonzero"] for r in rows), "targeting control invisible")
+        require(sum(r["label"] == "supported" for r in rows) >= 7, f"{cell} feasibility")
+        require(any(r["initial_nonzero"] for r in rows), f"{cell} targeting control invisible")
     for cell in FIXTURES:
         pilot(cell, 0)
     peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss

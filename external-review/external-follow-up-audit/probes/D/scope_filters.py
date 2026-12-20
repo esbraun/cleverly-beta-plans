@@ -23,6 +23,8 @@ def special(row, slug, a, b, summary):
     rid = row["id"]
     key = row["key"]
     op = dict(key["options"])
+    if rid == "T03.binary" and slug == "fold-targeted-cvtmle":
+        return "other:targeting"
     if rid == "G30.survival" and slug == "point-survival-curve":
         return "other:targeting"
     if slug in ("point-treatment-survival","point-treatment-survival-crossfit") and not summary:
