@@ -122,6 +122,20 @@ def proxy(anchor, key):
     return finish / start if start and finish else None
 
 
+def classify(actions, exists, original):
+    """Only signed-off no-start decisions may have been removed from actions."""
+    require(len(actions) <= 1, "duplicate decision")
+    if original:
+        require(not actions, "main decision for a pilot")
+    if not actions:
+        require(original or not exists, "main receipt without decision")
+        return "candidate" if exists else "pending"
+    if actions == ["start"]:
+        return "candidate" if exists else "uncertain"
+    require(not exists and actions[0] in ("hold", "blocked"), "contradictory hold")
+    return actions[0]
+
+
 def prior(key):
     """Check attempted namespace even if the measurement packet is absent."""
     label = LABEL(key)
@@ -136,21 +150,22 @@ def prior(key):
             marker = load(no_start)
             require(marker["label"] == label and marker["decision"] == sha(path.read_bytes())
                     and rec["action"] == "start", "unmatched no-start")
+            require(not (path.parent.parent / "logs" / (label + ".started")).exists(),
+                    "start contradicts no-start marker")
             continue
         previous.append(rec["action"])
         receipts.append(path.parent.parent / "logs" / (label + ".verified"))
-    require(len(previous) <= 1, ("duplicate decision", label))
-    if previous and previous != ["start"]:
-        require(not exists and previous[0] in ("hold", "blocked"), "contradictory hold")
-        return previous[0], None
-    if exists:
-        require(key in pilot.SMOKE or key in pilot.PILOT or previous == ["start"],
-                ("missing decision", label))
+    state = classify(previous, exists, key in pilot.SMOKE or key in pilot.PILOT)
+    if state == "candidate":
         data = verified(key)
         if receipts:
+            started = receipts[0].with_suffix(".started")
+            gate_file = started.parent.parent / "decisions" / (label + ".json")
+            require(load(started)["decision"] == sha(gate_file.read_bytes()),
+                    ("start receipt", label))
             require(dump(load(receipts[0])) == dump(data), ("verification receipt", label))
         return "measured", data
-    return ("uncertain" if previous else "pending"), None
+    return state, None
 
 
 def gate(key, states, data, total):
@@ -223,14 +238,16 @@ def validate_sheet(sheet, approval, hours):
     require(not any(i["state"] == "wait" for i in sheet["cells"]), "external predecessor")
 
 
-def decision(key, folder, total):
-    require(prior(key)[0] == "pending", "already attempted")
+def decision(key, folder, total, committed=False):
+    expected = "uncertain" if committed else "pending"
+    require(prior(key)[0] == expected, "already attempted or missing admission")
     states, data = {}, {}
     for d in dependencies(key):
         states[d], data[d] = prior(d)
     state, result = gate(key, states, data, total)
     require(state in ("ready", "hold", "blocked"), "unverified predecessor")
     return dict(pin=PIN, rev=os.environ["MAIN_REV"], price=os.environ["MAIN_PRICE"],
+                attempt=folder.name,
                 label=LABEL(key), action="start" if state == "ready" else state,
                 inputs={LABEL(k): data[k] or states[k] for k in states}, projection=result,
                 total=total, required_available=floor_bytes(key), route=plan.route(key))
@@ -258,7 +275,10 @@ def execute(action, folder, key, total):
         write(folder / "nostart" / path.name, dict(label=label, decision=sha(path.read_bytes())))
     elif action == "work":
         require(not (folder / "nostart" / path.name).exists(), "lease closed")
-        require(prior(key)[0] == "uncertain" and rec["total"] == total, "nonexclusive start")
+        require(dump(rec) == dump(decision(key, folder, total, committed=True)),
+                "predecessor or gate changed since admission")
+        # An orphaned start must never authorize a second work child.
+        write(folder / "logs" / (label + ".started"), dict(decision=sha(path.read_bytes())))
         signal.signal(signal.SIGTERM, p.h.interrupted)
         sys.exit(pilot.try_cell(key, 4))
     elif action == "verify":

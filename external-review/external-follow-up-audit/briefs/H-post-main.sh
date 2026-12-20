@@ -154,6 +154,7 @@ for label in "${ordered[@]}"; do
     phase=receipt
     (set -C; printf '%s\n' "$rc" > "$file.status")
     parts=("$file.status" "$log.stderr")
+    if test -f "$log.started"; then parts+=("$log.started"); fi
     if test -s "$file"; then parts+=("$file"); fi
     hpack "cell-$label" "${parts[@]}"
     ((rc == 0)) || exit "$rc"
