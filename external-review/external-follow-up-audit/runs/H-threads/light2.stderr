@@ -1,0 +1,154 @@
+joblib.externals.loky.process_executor._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "<worker>/work/env/lib/python3.13/site-packages/joblib/externals/loky/process_executor.py", line 490, in _process_worker
+    r = call_item()
+  File "<worker>/work/env/lib/python3.13/site-packages/joblib/externals/loky/process_executor.py", line 291, in __call__
+    return self.fn(*self.args, **self.kwargs)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<worker>/work/env/lib/python3.13/site-packages/joblib/parallel.py", line 607, in __call__
+    return [func(*args, **kwargs) for func, args, kwargs in self.items]
+            ~~~~^^^^^^^^^^^^^^^^^
+  File "<worker>/work/library/src/cleverly/_warnings.py", line 243, in run_recorded
+    value = func(*args)
+  File "<worker>/work/library/src/cleverly/_cost_check.py", line 63, in _run_marked
+    return func(*args, **kwargs)
+  File "<worker>/work/library/src/cleverly/utils/parallel.py", line 252, in _with_threads
+    return func(*args)
+  File "<worker>/work/library/src/cleverly/estimators/_nuisance.py", line 1597, in run_fold
+    model = fit(rows)
+  File "<worker>/work/library/src/cleverly/estimators/_nuisance.py", line 1504, in fit
+    return fit_on_rows(model, design, target, row_weights, rows, task, groups, units)
+  File "<worker>/work/library/src/cleverly/estimators/_nuisance.py", line 2116, in fit_on_rows
+    return fit_learner(
+        learner,
+    ...<5 lines>...
+        warn_unweighted=False,
+    )
+  File "<worker>/work/library/src/cleverly/learners/_fitting.py", line 709, in fit_learner
+    model.fit(owned(x), y, **params)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "<worker>/audit/external-review/external-follow-up-audit/probes/H1/threads.py", line 91, in fit
+    from lightgbm import LGBMClassifier
+  File "<worker>/work/env/lib/python3.13/site-packages/lightgbm/__init__.py", line 11, in <module>
+    from .basic import Booster, Dataset, EvalResult, Sequence, register_logger
+  File "<worker>/work/env/lib/python3.13/site-packages/lightgbm/basic.py", line 9, in <module>
+    from .libpath import _LIB  # isort: skip
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<worker>/work/env/lib/python3.13/site-packages/lightgbm/libpath.py", line 49, in <module>
+    _LIB = ctypes.cdll.LoadLibrary(_find_lib_path()[0])
+  File "<worker>/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/ctypes/__init__.py", line 482, in LoadLibrary
+    return self._dlltype(name)
+           ~~~~~~~~~~~~~^^^^^^
+  File "<worker>/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/ctypes/__init__.py", line 361, in __init__
+    self._handle = self._load_library(name, mode, handle, winmode)
+                   ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<worker>/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/ctypes/__init__.py", line 403, in _load_library
+    return _dlopen(name, mode)
+OSError: libgomp.so.1: cannot open shared object file: No such file or directory
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<worker>/audit/external-review/external-follow-up-audit/probes/H1/threads.py", line 306, in <module>
+    main()
+    ~~~~^^
+  File "<worker>/audit/external-review/external-follow-up-audit/probes/H1/threads.py", line 237, in main
+    estimate(cell, Path(sys.argv[2]), n, p, jobs, limit, count)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<worker>/audit/external-review/external-follow-up-audit/probes/H1/threads.py", line 143, in estimate
+    study.estimate(cl.ATE(reference=0), n_folds=4, n_jobs=jobs, threads_per_fit=limit,
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                   treatment_learner=make(), outcome_learner=make(), random_state=SEED)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<worker>/work/library/src/cleverly/study.py", line 7365, in estimate
+    return self.identify(estimand).estimate(method=method, **overrides)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<worker>/work/library/src/cleverly/_warnings.py", line 386, in wrapper
+    result = func(*args, **kwargs)
+  File "<worker>/work/library/src/cleverly/study.py", line 8865, in estimate
+    return self._estimate_point(normalized)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "<worker>/work/library/src/cleverly/study.py", line 9272, in _estimate_point
+    else estimator.fit(self._study.data)
+         ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "<worker>/work/library/src/cleverly/_warnings.py", line 386, in wrapper
+    result = func(*args, **kwargs)
+  File "<worker>/work/library/src/cleverly/learners/_keeping.py", line 259, in fit
+    return method(self, *args, **kwargs)
+  File "<worker>/work/library/src/cleverly/learners/_threads.py", line 468, in carried
+    return method(self, *args, **kwargs)
+  File "<worker>/work/library/src/cleverly/_cost_check.py", line 441, in wrapper
+    return fit(self, *args, **kwargs)
+  File "<worker>/work/library/src/cleverly/estimators/tmle.py", line 2615, in fit
+    return resolved._fit_prepared(prepared)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "<worker>/work/library/src/cleverly/estimators/tmle.py", line 2648, in _fit_prepared
+    return self._fit_prepared_levels(prepared, levels)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "<worker>/work/library/src/cleverly/estimators/tmle.py", line 2653, in _fit_prepared_levels
+    return TMLEResultSet({None: self._fit_single(prepared, intermediate_value=None)})
+                                ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<worker>/work/library/src/cleverly/estimators/tmle.py", line 4645, in _fit_single
+    nuisance, draw_extra = self._nuisances(
+                           ~~~~~~~~~~~~~~~^
+        data, folds, scaler, config, intermediate_value, seed=seed
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "<worker>/work/library/src/cleverly/estimators/tmle.py", line 8146, in _nuisances
+    self._fit_nuisances(
+    ~~~~~~~~~~~~~~~~~~~^
+        data,
+        ^^^^^
+    ...<5 lines>...
+        fit_outcome=not observed_law,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ),
+    ^
+  File "<worker>/work/library/src/cleverly/estimators/tmle.py", line 7799, in _fit_nuisances
+    estimates = fit_nuisances(
+        data,
+    ...<48 lines>...
+        fold_plug_in_rules=self._reads_fold_plug_in_rules(),
+    )
+  File "<worker>/work/library/src/cleverly/estimators/_nuisance.py", line 3386, in fit_nuisances
+    propensity_out, propensity_companion, propensity_diagnostics = cross_fit_companion(
+                                                                   ~~~~~~~~~~~~~~~~~~~^
+        treatment_model,
+        ^^^^^^^^^^^^^^^^
+    ...<15 lines>...
+        mechanisms=fold_mechanisms,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "<worker>/work/library/src/cleverly/estimators/_nuisance.py", line 1608, in cross_fit_companion
+    results = map_parallel(run_fold, jobs, n_jobs=n_jobs)
+  File "<worker>/work/library/src/cleverly/utils/parallel.py", line 191, in map_parallel
+    runner(
+    ~~~~~~^
+        delayed(run_recorded)(func, *item)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        for item in items
+        ^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "<worker>/work/env/lib/python3.13/site-packages/joblib/parallel.py", line 2098, in __call__
+    return output if self.return_generator else list(output)
+                                                ~~~~^^^^^^^^
+  File "<worker>/work/env/lib/python3.13/site-packages/joblib/parallel.py", line 1704, in _get_outputs
+    yield from self._retrieve()
+  File "<worker>/work/env/lib/python3.13/site-packages/joblib/parallel.py", line 1806, in _retrieve
+    self._raise_error_fast()
+    ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "<worker>/work/env/lib/python3.13/site-packages/joblib/parallel.py", line 1885, in _raise_error_fast
+    error_job.get_result(self.timeout)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "<worker>/work/env/lib/python3.13/site-packages/joblib/parallel.py", line 780, in get_result
+    return self._return_or_raise()
+           ~~~~~~~~~~~~~~~~~~~~~^^
+  File "<worker>/work/env/lib/python3.13/site-packages/joblib/parallel.py", line 795, in _return_or_raise
+    raise self._result
+OSError: libgomp.so.1: cannot open shared object file: No such file or directory
