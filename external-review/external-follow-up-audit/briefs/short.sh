@@ -577,6 +577,14 @@ case "$job" in
     verify-tally)
         one x151-tally runs/R-verify/tally 420 reviews/X151-verify2.py
         test "$(cat runs/R-verify/tally.status)" = 0 ;;
+    scale-routes-hfinal-*)
+        [[ $# == 3 && $3 =~ ^(check|r1|partial|final)$ && $job =~ ^scale-routes-hfinal-$3-[a-z0-9]+$ ]] || exit 64
+        export PYTHONHASHSEED=0
+        mkdir -p runs/H-final
+        one "$job" "runs/H-final/$job" 600 probes/H2/post_final.py "$3"
+        test "$(cat "runs/H-final/$job.status")" = 0
+        test ! -s "runs/H-final/$job.stderr"
+        test -s "runs/H-final/$job.jsonl" ;;
     scale-routes-*)
         [[ $# == 3 && $3 =~ ^(check|partial|pilot|final)$ && $job == "scale-routes-$3" ]] || exit 64
         export PYTHONHASHSEED=0
