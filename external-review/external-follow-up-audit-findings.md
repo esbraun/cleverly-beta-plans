@@ -6,11 +6,11 @@
 - PyPI version checked: 0.2.11 in A. All other probes used the pinned 0.2.11 source.
 - Machine: Windows 11 build 26300, 10 cores / 16 logical processors, 31.7 GiB RAM. Python 3.13.18, NumPy 2.5.5, pandas 3.1.2, SciPy 1.18.1, scikit-learn 1.10.0, CatBoost 1.2.10, LightGBM 4.7.0, PyArrow 26.0.1, polars 2.2.0, matplotlib 3.11.2. Native BLAS, MKL and OpenMP threads set to 1.
 - Continuation: Debian 12 x86-64, eight vCPUs, 32 GiB, one thread per numerical library. See [independent replay](external-follow-up-audit/runs/wave-hospital.txt), [hospital environment](external-follow-up-audit/runs/B1-1/packages.txt) and [pages](external-follow-up-audit/runs/wave-pages.txt) for separate package versions.
-- Time spent: about 1.5 hours for the initial pass, then 16 hours 46 minutes through 08:53 Pacific on December 20. The coverage table records which checks are complete and where work remains.
+- Time spent: about 1.5 hours for the initial pass, then 16 hours 48 minutes through 08:55 Pacific on December 20. The coverage table records which checks are complete and where work remains.
 
 ## Summary
 
-**120 confirmed findings** include 26 critical, 8 major, 71 moderate and 15 minor issues.
+**122 confirmed findings** include 26 critical, 8 major, 72 moderate and 16 minor issues.
 
 I would not rely on a `supported` label alone for a high-stakes decision. In two randomized cost examples with a true increase of 0.25, nominal 95% intervals covered 64% and 74% of the time, with no inference warning on any miss. Coverage on a Gaussian comparison was 95.6%. Other randomized examples exposed undercoverage with many predictors (74.38%) and with treatment benefits concentrated in a few sites (90.04%). The high-dimensional fit warns about narrow intervals in print, but its exported table retains support without that warning. At a low dose, a supported pointwise interval covered 93.28% across 16,000 fresh samples. Warnings identified other points. A survival analysis reported 12% relapse where its own fitted risk was 8%, and an equivalent recoding could give a supported effect modifier to a subgroup with no treatment variation. Across several methods, support extends beyond measured targets or settings, including bootstrap intervals based on three usable refits. At 200 usable refits, individual risks also inherit the evidence for a difference. A simultaneous band retains support after its seven-target family expands to ten. The missing-outcome sensitivity tool reports a positive validation reading outside the tested shifts. Custom functions of two measured risks also inherited support for intervals the cited studies never evaluated. Both point and longitudinal placebo tests passed on a density method excluded by the cited calibration study. Two sensitivity explanations can make confounding look less plausible than the calculations justify. On the checked examples, the point influence curve, fold separation, selected sensitivity formulas and several explicit refusals behaved as expected. The remaining scale, historical and option checks limit conclusions about other configurations.
 
@@ -121,6 +121,7 @@ I would not rely on a `supported` label alone for a high-stakes decision. In two
 | EFA-118 | S3 | confirmed | validity | POINT | Two sample sizes decide whether a declared Riesz sieve qualifies for an interval |
 | EFA-119 | S3 | confirmed | seam | RESULT | Direct Riesz reports a below-floor arm count when the count is unavailable |
 | EFA-120 | S3 | confirmed | seam | SURV | Direct continuous-time survival fitting raises a raw error without naming the text covariate |
+| EFA-121 | S3 | confirmed | seam | SENS | A marginal-bounds summary gives the same gamma to licensed and descriptive rows |
 | EFA-013 | S4 | confirmed | seam | DOCS | Two examples print an outdated upper confidence limit |
 | EFA-044 | S4 | confirmed | seam | SUPPORT | Rounding makes a dose support floor appear smaller than itself |
 | EFA-065 | S4 | confirmed | seam | DOCS | The introductory assessment omits a deferred learner check |
@@ -136,10 +137,11 @@ I would not rely on a `supported` label alone for a high-stakes decision. In two
 | EFA-097 | S4 | confirmed | seam | DOCS | The refusal reference sends readers to the wrong object |
 | EFA-100 | S4 | confirmed | seam | REFUTE | The longitudinal noise summary omits the added visit columns |
 | EFA-110 | S4 | confirmed | scale | COND | The exposure ranking plan leaves its per-candidate memory note unlabelled |
+| EFA-122 | S4 | confirmed | seam | SUPPORT | The missingness reason prints a floor of 0.01 above 0.01 |
 
 **Finding map**
 
-E-001 → EFA-001 · D-001 → EFA-002 · C-001 → EFA-003 · A-003 → EFA-004 · G-001 → EFA-005 · H2-001 → EFA-006 · A-001 → EFA-007 · B3-001 → EFA-008 · B5-001 → EFA-009 · B6-001 → EFA-010 · C-002 → EFA-011 · G-002 → EFA-012 · A-002 → EFA-013 · B5-201 → EFA-014 · B3-201 → EFA-015 · R-101 → EFA-016 · B2-101 → EFA-017 · B3-101 → EFA-018 · C-101 → EFA-019 · H2-101 → EFA-020 · B6-101 → EFA-021 · B6-102 → EFA-022 · B6-103 → EFA-023 · D-002 → EFA-024 · F-001 → EFA-025 · F-002 → EFA-026 · F-003 → EFA-027 · D-004 → EFA-028 · D-006 → EFA-029 · R-102 → EFA-030 · R-103 → EFA-031 · R-104 → EFA-032 · D-003 → EFA-033 · D-005 → EFA-034 · D-007 → EFA-035 · D-008 → EFA-036 · D-009 → EFA-037 · D-010 → EFA-038 · D-011 → EFA-039 · D-012 → EFA-040 · R-105 → EFA-041 · R-106 → EFA-042 · R-107 → EFA-043 · R-108 → EFA-044 · R-109 → EFA-045 · R-110 → EFA-046 · R-111 → EFA-047 · R-112 → EFA-048 · D-013 → EFA-049 · R-113 → EFA-050 · D-014 → EFA-051 · D-015 → EFA-052 · D-016 → EFA-053 · E-002 → EFA-054 · E-003 → EFA-055 · D-017 → EFA-056 · D-018 → EFA-057 · D-019 → EFA-058 · D-020 → EFA-059 · D-021 → EFA-060 · D-022 → EFA-061 · C-102 → EFA-062 · C-103 → EFA-063 · E-004 → EFA-064 · A-101 → EFA-065 · A-102 → EFA-066 · A-103 → EFA-067 · C-104 → EFA-068 · C-105 → EFA-069 · C-106 → EFA-070 · C-107 → EFA-071 · A-104 → EFA-072 · A-105 → EFA-073 · A-106 → EFA-074 · D-023 → EFA-075 · D-024 → EFA-076 · D-025 → EFA-077 · D-026 → EFA-078 · G-003 → EFA-079 · G-004 → EFA-080 · G-005 → EFA-081 · G-006 → EFA-082 · R-X164-01 → EFA-083 · C-108 → EFA-084 · C-109 → EFA-085 · C-110 → EFA-086 · C-111 → EFA-087 · C-112 → EFA-088 · C-113 → EFA-089 · D-027 → EFA-090 · D-028 → EFA-091 · D-029 → EFA-092 · D-030 → EFA-093 · D-031 → EFA-038 · A-108 → EFA-094 · A-109 → EFA-095 · A-110 → EFA-096 · A-111 → EFA-097 · C-114 → EFA-098 · C-115 → EFA-099 · C-116 → EFA-100 · D-032 → EFA-101 · D-033 → EFA-102 · G-007 → EFA-103 · D-034 → EFA-104 · D-035 → EFA-105 · R-114 → EFA-106 · R-115 → EFA-107 · R-116 → EFA-108 · R-117 → EFA-109 · R-118 → EFA-110 · R-119 → EFA-111 · R-120 → EFA-113 · R-121 → EFA-114 · R-122 → EFA-112 · R-123 → EFA-115 · R-124 → EFA-116 · R-125 → EFA-117 · R-126 → EFA-118 · R-127 → EFA-119 · R-128 → EFA-120
+E-001 → EFA-001 · D-001 → EFA-002 · C-001 → EFA-003 · A-003 → EFA-004 · G-001 → EFA-005 · H2-001 → EFA-006 · A-001 → EFA-007 · B3-001 → EFA-008 · B5-001 → EFA-009 · B6-001 → EFA-010 · C-002 → EFA-011 · G-002 → EFA-012 · A-002 → EFA-013 · B5-201 → EFA-014 · B3-201 → EFA-015 · R-101 → EFA-016 · B2-101 → EFA-017 · B3-101 → EFA-018 · C-101 → EFA-019 · H2-101 → EFA-020 · B6-101 → EFA-021 · B6-102 → EFA-022 · B6-103 → EFA-023 · D-002 → EFA-024 · F-001 → EFA-025 · F-002 → EFA-026 · F-003 → EFA-027 · D-004 → EFA-028 · D-006 → EFA-029 · R-102 → EFA-030 · R-103 → EFA-031 · R-104 → EFA-032 · D-003 → EFA-033 · D-005 → EFA-034 · D-007 → EFA-035 · D-008 → EFA-036 · D-009 → EFA-037 · D-010 → EFA-038 · D-011 → EFA-039 · D-012 → EFA-040 · R-105 → EFA-041 · R-106 → EFA-042 · R-107 → EFA-043 · R-108 → EFA-044 · R-109 → EFA-045 · R-110 → EFA-046 · R-111 → EFA-047 · R-112 → EFA-048 · D-013 → EFA-049 · R-113 → EFA-050 · D-014 → EFA-051 · D-015 → EFA-052 · D-016 → EFA-053 · E-002 → EFA-054 · E-003 → EFA-055 · D-017 → EFA-056 · D-018 → EFA-057 · D-019 → EFA-058 · D-020 → EFA-059 · D-021 → EFA-060 · D-022 → EFA-061 · C-102 → EFA-062 · C-103 → EFA-063 · E-004 → EFA-064 · A-101 → EFA-065 · A-102 → EFA-066 · A-103 → EFA-067 · C-104 → EFA-068 · C-105 → EFA-069 · C-106 → EFA-070 · C-107 → EFA-071 · A-104 → EFA-072 · A-105 → EFA-073 · A-106 → EFA-074 · D-023 → EFA-075 · D-024 → EFA-076 · D-025 → EFA-077 · D-026 → EFA-078 · G-003 → EFA-079 · G-004 → EFA-080 · G-005 → EFA-081 · G-006 → EFA-082 · R-X164-01 → EFA-083 · C-108 → EFA-084 · C-109 → EFA-085 · C-110 → EFA-086 · C-111 → EFA-087 · C-112 → EFA-088 · C-113 → EFA-089 · D-027 → EFA-090 · D-028 → EFA-091 · D-029 → EFA-092 · D-030 → EFA-093 · D-031 → EFA-038 · A-108 → EFA-094 · A-109 → EFA-095 · A-110 → EFA-096 · A-111 → EFA-097 · C-114 → EFA-098 · C-115 → EFA-099 · C-116 → EFA-100 · D-032 → EFA-101 · D-033 → EFA-102 · G-007 → EFA-103 · D-034 → EFA-104 · D-035 → EFA-105 · R-114 → EFA-106 · R-115 → EFA-107 · R-116 → EFA-108 · R-117 → EFA-109 · R-118 → EFA-110 · R-119 → EFA-111 · R-120 → EFA-113 · R-121 → EFA-114 · R-122 → EFA-112 · R-123 → EFA-115 · R-124 → EFA-116 · R-125 → EFA-117 · R-126 → EFA-118 · R-127 → EFA-119 · R-128 → EFA-120 · R-129 → EFA-121 · R-130 → EFA-122
 
 ## Confidence scorecard
 
@@ -5462,6 +5464,79 @@ See the [independent review](external-follow-up-audit/reviews/R-cts-input-review
 
 ---
 
+### EFA-121: A marginal-bounds summary gives the same gamma to licensed and descriptive rows
+
+- **Severity:** S3
+- **Confidence:** confirmed
+- **Lens:** seam
+- **Area:** SENS
+- **Component:** Marginal sensitivity limits and their summary
+- **Location:** [src/cleverly/validation/_interpretation.py:1136–1143](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/validation/_interpretation.py#L1136-L1143), `src/cleverly/sensitivity/_summaries.py:1123–1132,1158–1167`
+
+**What is wrong.** At γ = 1.500001 the reading reports “strength 1.5 (above 1.5)”. The two printed rows for γ = 1.5 and 1.500001 are identical, both labelled 1.5. Only the latter is descriptive. The warning names 1.500001 correctly, but neither displayed row has that identifier.
+
+**Why it is wrong.** The [guide](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/user-guide/sensitivity.md#L412-L418) says the summary marks intervals above the measured 1.5 as descriptive. The comparison retains a relative tolerance of 1e−9. The reason formats `{fit.strength:.4g}`, the table `{row.gamma:g}` and the warning `{value:.10g}`.
+
+**Reproduction.** Run `bash briefs/short.sh finalslice-all 0feb96db17612c3aeb6f8e451db7b075c64a2fa2 bands,gamma,tips,cache,units,propensity,missing,walk,clusters,assessment` from the audit directory. Read task `gamma`. The [driver](external-follow-up-audit/probes/R/final_slice.py#L86-L101) uses X176 p06 up to its grid loop (seed 0, n = 8,000, 20 covariates, five folds). With that `res`,
+
+```python
+b = res.sensitivity.marginal_bounds(gamma=(1.5, 1.500001))
+for row in b.rows:
+    print(row.gamma, row.limit_licensed, row.limit_reading.sentence)
+print(b.to_frame().to_string(), b.summary())
+```
+
+[Observed](external-follow-up-audit/runs/R-final-slice/gamma.jsonl#L99-L123) L2/True then L0/False with distinct values in the frame. Both summary rows show `1.5  0.681  1.326  [0.635, 1.372]`. Expected readable, distinct grid keys that match the warning. The separated 1.5, 3, 6 grid identifies the descriptive rows correctly.
+
+See the [independent review](external-follow-up-audit/reviews/R-threshold-rendering.md).
+
+**Impact.** A reader of the printed report cannot map its warning to the interval by the displayed gamma. This affects the interpretation of which row has evidence. The license decision and numerical frame are correct.
+
+**Suggested fix.** Use consistent, distinguishing precision in the reason, grid, breakdown and warning. Mark descriptive rows directly.
+
+**Related.** X176-F1 fixed the decision. EFA-044 concerns a different formatter in dose-response support.
+
+---
+
+### EFA-122: The missingness reason prints a floor of 0.01 above 0.01
+
+- **Severity:** S4
+- **Confidence:** confirmed
+- **Lens:** seam
+- **Area:** SUPPORT
+- **Component:** Point TMLE nuisance floor
+- **Location:** [src/cleverly/_support.py:4045–4055](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/_support.py#L4045-L4055)
+
+**What is wrong.** For a valid floor of 0.010001 the reason says “nuisance_bound=0.01, above the floor 0.01 every study ran.” It then recommends 0.01 or lower.
+
+**Why it is wrong.** [Point-treatment TMLE, Variations](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/point-treatment-tmle.md#L840-L850) distinguishes 0.01 from a higher floor. The implementation compares against 0.01 times (1 + 1e−9) but displays the input as `{floor:.4g}`.
+
+**Reproduction.** Run `bash briefs/short.sh finalslice-all 0feb96db17612c3aeb6f8e451db7b075c64a2fa2 bands,gamma,tips,cache,units,propensity,missing,walk,clusters,assessment` from the audit directory. Read task `missing`. The [driver](external-follow-up-audit/probes/R/final_slice.py#L178-L182) extends [p15](library-audit-2026-12-06/evidence/X182/probes/p15_nuisance_bound_label.py) (seed 0, n = 2,000). With that frame and imports,
+
+```python
+glm = LogisticRegression(C=np.inf, max_iter=1000)
+for cf in (False, True):
+    m = TMLE(outcome_learner=glm, treatment_learner=glm,
+             missingness_learner=glm, nuisance_bound=0.010001,
+             cross_fit=cf, random_state=0, estimands=("ate",))
+    print(m.fit(frame, outcome="Y", treatment="A", delta="D")
+          .single().estimates["ate"].support.reason)
+```
+
+[Both splits](external-follow-up-audit/runs/R-final-slice/missing.jsonl#L17-L20) print the same contradictory comparison. Expected 0.010001 above 0.01. The actual 0.01 control excludes this condition and 0.1 and 0.3 display distinctly.
+
+**Related derivation for treatment bounds.** All eight recorded settings were distinguishable. Separately, for the T02.binary comparison at n = 4,000, a pair (0.025001, 0.975) fails the lower-end test against both the studied (0.025, 0.975) and the automatic lower limit 5/(√4000 log 4000) < 0.01. `_support.py:3581–3593,3643–3659` uses four significant digits for both pairs. Thus the reason would call (0.025, 0.975) narrower than (0.025, 0.975). This follows from the formatter and comparison alone (`_support_rows.py:9133–9167`, `utils/bounds.py:140–166,169–179`). This extra pair was never run.
+
+See the [independent review](external-follow-up-audit/reviews/R-threshold-rendering.md).
+
+**Impact.** Users cannot see what to change from the displayed floor. The missingness condition was correctly applied, and an independent sparse-arm condition also affected both boundary fits. No incorrect support label or numerical defect is demonstrated.
+
+**Suggested fix.** Increase precision whenever the displayed inputs would conceal a failed comparison, including either endpoint of a treatment bound.
+
+**Related.** X182-F7, X182-F5 and EFA-044. The latter concerns `estimators/dose_response.py`, which these reasons do not use.
+
+---
+
 ## Scale-envelope table
 
 For eight numeric routes, the primary measurements below use the [dedicated Linux ladder](external-follow-up-audit/H-L0-results.md#direct-measurements). L0 fits on five selected columns after receiving the full input. Each row gives the warm overhead slopes across n at 100 columns and across p at 100k rows. All eight reached both axis endpoints. For three with an additional joint endpoint the table gives its peak. Elsewhere the two peaks follow the two sizes in order. Read each GB figure as sampled absolute fit RSS in decimal units and the accompanying multiple as the rise above that repeat’s baseline divided by design bytes. This ratio cannot establish how many arrays coexisted. Plan agreement refers to learner counts, with separate cold and warm times in the linked records. Scope is limited to the specified target, learner and visit counts.
@@ -6352,27 +6427,27 @@ Run `python -B external-review/external-follow-up-audit/probes/R/variants.py` fo
 | X172-F2 | All 20 pooled draws exact at .6 control sampling | All 20 exact at .4 too. Within-outcome mutation missed all 40 | — |
 | X172-F10 | Related W-only control refused. Both archived calls pending. | Yes, treatment alias produces a contradictory explanation | EFA-012 |
 | X172-F11 | Archived array, series and frame keys separated | Four printed collisions separated on pandas and polars. Copies matched | — |
-| X173-F1 | Related checks 2 passed, full replay unverified | No failure in related ten-draw and loose-band cases | — |
+| X173-F1 | [Replay](external-follow-up-audit/R-final-slice-results.md) Old keyword refused. One default result had no verdict. Remaining gate derived in linked replay. | n = 400 and mutation unrun. | — |
 | X173-F5 | [Cold checks](external-follow-up-audit/R-res-late-pilot-results.md) at 100k excluded pairwise before selection fits | Category also excluded spline, codes retained spline. Only small positive finished | — |
 | X175-F1 | Reconstructed stratum benchmark matched an independent short fit. Original sample pending. | No for binary or weighted outcomes | — |
 | X175-F2 | [20k × 100](external-follow-up-audit/R-res-late-pilot-results.md) separation and full calibration increments under four designs | 10k benchmark pilot only. Original 100k unresolved | — |
-| X176-F1 | Related checks 2 passed, full replay unverified | Unverified | — |
+| X176-F1 | [Replay](external-follow-up-audit/R-final-slice-results.md) No. All seven licensing decisions correct. | Pair straddling 1.5 loses the distinction in summary text. | EFA-121 |
 | X176-F2 | Related checks 1 passed, full replay unverified | Unverified | — |
-| X176-F3 | Related checks 4 passed, full replay unverified | Unverified | — |
+| X176-F3 | [Replay](external-follow-up-audit/R-final-slice-results.md) No. Risk ratio defaults match explicit one. | No on odds ratio or interval searches. | — |
 | X176-F4 | Related checks 4 passed, full replay unverified | Unverified | — |
 | X177-F4 | [Four cold calls](external-follow-up-audit/R-res-late-pilot-results.md) below current prices | Matched three- and five-arm inputs. No larger replay | — |
-| X178-F1 | Related checks 28 passed, full replay unverified | Unverified | — |
+| X178-F1 | [Replay](external-follow-up-audit/R-final-slice-results.md) No. Arrays and Series yield two distinct matching answers. | No after in-place edit and restoration. | — |
 | X178-F2 | Related checks 1 passed, full replay unverified | Unverified | — |
-| X178-F3 | Related checks 4 passed, full replay unverified | Unverified | — |
+| X178-F3 | [Replay](external-follow-up-audit/R-final-slice-results.md) No on all four archived scripts. | No with declared bounds in either split setting. | — |
 | X179-F1 | [Cold GLM checks](external-follow-up-audit/R-res-late-pilot-results.md) ran. Default library cost unresolved | [Drift and swaps](external-follow-up-audit/R-swap-warning-results.md) repeated dose warnings | EFA-108 (separate output issue) |
 | X179-F4 | [100k point](external-follow-up-audit/R-res-late-pilot-results.md) preview used synthetic calibration only. Execution added 542 MB | One projection and 22 of 399 redraws. No matched fit wall | — |
 | X179-F7 | [5k × 100](external-follow-up-audit/R-res-late-pilot-results.md) previews used no analyst-data projection | Three and five nodes below stated bounds but exceeded fit cost cold. No warm verdict | — |
 | X181-F4 | [10k × 100](external-follow-up-audit/R-res-late-pilot-results.md) balance 3.304 s vs fit 1.093 s. Original 100k unresolved | Calibration 14.024 s. Sequence cold only, no isolated warm conclusion | — |
-| X182-F5 | [Three historical p13 replays](external-follow-up-audit/R-bounds-next-history-results.md), all experimental. Both fixed-bound numerical summaries matched. Auto coverage changed from .920 to .960 on 200 draws. | p12 label replay pending. Original p13 support label absent. [New draws](external-follow-up-audit/R-bounds-next-main-results.md) gave 0/4,000 supported per setting, three all-experimental coverage alarms and no confirmation trigger. | — |
-| X182-F7 | Related checks 5 passed, full replay unverified | Unverified | — |
-| X182-F10 | Related checks 1 passed, full replay unverified | Unverified | — |
-| X182-F13 | Related checks 32 passed, full replay unverified | Unverified | — |
-| X182-F18 | Related checks 2 passed, full replay unverified | No failure in related unequal-cluster and weight-mass checks | — |
+| X182-F5 | [Replay](external-follow-up-audit/R-final-slice-results.md) No on p12. The p13 coverage question remains untested. | Truncation reasons distinguish all added settings. | EFA-122 related derivation |
+| X182-F7 | [Replay](external-follow-up-audit/R-final-slice-results.md) No false support. The reason changes above 0.01. | 0.010001 displays as 0.01 in both reasons. | EFA-122 |
+| X182-F10 | [Replay](external-follow-up-audit/R-final-slice-results.md) No. All three estimates lost support on the short walk. | No when halving the bound. | — |
+| X182-F13 | [Replay](external-follow-up-audit/R-final-slice-results.md) Neither reconstructed extreme read supported. Other guards intervened. | Size effect isolated at 200 clusters. Ten-cluster control inconclusive. | — |
+| X182-F18 | [Replay](external-follow-up-audit/R-final-slice-results.md) No. Count alone demotes both readings at 200. | No at the 799/800 boundary or after moving one row. | — |
 
 ## Coverage
 
