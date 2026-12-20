@@ -1,12 +1,12 @@
 # External follow-up audit findings
 
 - Auditor: Codex (GPT-6), Astra 6.3 high reviewers, Sol 6.2 documentation runner
-- Date: 2026-12-19
+- Date: 2026-12-19–20
 - cleverly-tmle commit: e42b72ba6b8aea7dde178f4c02ab8eb85654a62e
 - PyPI version checked: 0.2.11 in A. All other probes used the pinned 0.2.11 source.
 - Machine: Windows 11 build 26300, 10 cores / 16 logical processors, 31.7 GiB RAM. Python 3.13.18, NumPy 2.5.5, pandas 3.1.2, SciPy 1.18.1, scikit-learn 1.10.0, CatBoost 1.2.10, LightGBM 4.7.0, PyArrow 26.0.1, polars 2.2.0, matplotlib 3.11.2. Native BLAS, MKL and OpenMP threads set to 1.
 - Continuation: Debian 12 x86-64, eight vCPUs, 32 GiB, one thread per numerical library. See [independent replay](external-follow-up-audit/runs/wave-hospital.txt), [hospital environment](external-follow-up-audit/runs/B1-1/packages.txt) and [pages](external-follow-up-audit/runs/wave-pages.txt) for separate package versions.
-- Time spent: approximately 1.5 hours for the first pass plus ongoing continuation; workstreams run: A, B1–B6, C, D, E, F, G, H1, H2 and R, with partial scope as recorded below.
+- Time spent: approximately 1.5 hours for the first pass and 8 hours of continuation through 00:02 Pacific on December 20. Workstreams in progress include A, B1–B6, C, D, E, F, G, H1, H2 and R, with partial scope as recorded below.
 
 ## Summary
 

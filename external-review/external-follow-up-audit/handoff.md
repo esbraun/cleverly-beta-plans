@@ -1,4 +1,4 @@
-# Audit handoff · 2026-12-19
+# Audit handoff · 2026-12-19–20
 
 ## Execution
 
@@ -58,8 +58,9 @@ merged X237–X238 for EFA-054–055 at report a47660fd6e6.
 X239–X242 for EFA-056–059 and the extension to X221 at report 2b621e23df0.
 [PR #1755](https://github.com/esbraun/cleverly-beta-plans/pull/1755) merged
 X243–X244 for EFA-060–061 at 49c40ce3c8f. [PR #1756](https://github.com/esbraun/cleverly-beta-plans/pull/1756)
-merged X245–X246 for EFA-062–063 at 28dfcd9a7eb. All 63 queued,
-including 17 S1 and six S2. Next X247, order 230. Check main first.
+merged X245–X246 for EFA-062–063 at 28dfcd9a7eb. [PR #1757](https://github.com/esbraun/cleverly-beta-plans/pull/1757)
+merged X247 for EFA-064 and the additional X237 evidence at bd840998e6c.
+All 64 queued, including 17 S1 and six S2. Next X248, order 231. Check main first.
 
 - The interrupted work is preserved at 2ecef9f4e98. G.md supersedes G-startup.md.
   Keep Windows, [first Linux replay](runs/R-cloud/) and [independent witness](reviews/R/)
@@ -447,6 +448,30 @@ including 17 S1 and six S2. Next X247, order 230. Check main first.
   The [public memory comparison](briefs/F-public-memory.md)
   at ef2d9350b43 awaits separate review. The crossings arm needs its
   reviewed scripts before use.
+
+## December 20 · 00:02 Pacific
+
+- Twin-b verified at 312829db4bc with 250 matched hashes, 41 packets
+  and 750 frames. No inspection flags. Peak 2,361,000 KiB. Released
+  twin-c 500:750 after retirement. It started around 23:57 Pacific.
+  Hold twin-d 750:1000 for verification. Keep the same SHA and two hours.
+  X158 a2 completed verification through chunk 1260 exclusive. Seal all
+  final object IDs before the isolated X158 recount. No repeated jobs.
+- The independently checked w25 confirmation and [advice controls](E-plus-guide-results.md)
+  have two verified packets each. The latter completed at 405c1c53f5d.
+  No surviving processes, both VMs and disks removed. The same five
+  controls are described in EFA-064.
+- [Registry reader](runs/D-residual/checks.json) completed at ac846b458c9.
+  29 controls, 480 linked and 664 unlinked, no mapping flags. Preserve
+  ten and one negative verdicts respectively. Three verified packets.
+  Worker and disk removed. Check discrepancies against current measurements
+  and public support text, including D01 and D02.
+- [F memory preflight](reviews/F-memory-preflight.md) passed for f-memory
+  ef2d9350b43f4a1d33dfc413318c8c0b305d872c. Started at 00:02 Pacific with a one-hour lease.
+  [C preflight](reviews/C-crossings-preflight.md) released crossings at
+  f6d3eb20da7572ddcdcfaa164eed94cc3a03c672. Use 1 hour.
+  Check control results manually and preserve all failures.
+  Then prioritize B2 300k as above.
 
 ## Outstanding
 
