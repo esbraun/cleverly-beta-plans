@@ -1133,6 +1133,14 @@ The seven [parallel pilots](R-res-early-parallel.md) have eight verified packets
 
 H2 grouped R1 checkpoint at 705b959857f. Preserve both inflight records for byte comparison with the completed calls. The numeric calls each ran three blocks of 20 refits, all four learner fits per refit. H1 edge-p on survival. Early projection has two complete records and one active 70-modifier interaction check. Preserve even a cutoff. Next Riesz independent witness, then historical-a and historical-b.
 
+### 20 Dec, 06:40 Pacific · first main post-fit timing complete
+
+Projection at 1dce03018d8 completed all three [cold pilots](R-res-early-projection.md). Four verified packets, no survivors and worker and disk gone. The SSH client returned an error after printing zero active Python processes. Complete receipts and process exit had been verified independently. Authorize the [independent two-cell warm witness](briefs/R-projection-warm.md) under [preflight](reviews/R-projection-preflight.md) on 71d5c32ac065eaac118c072fab11faecabf4c209 for one hour. Prefix clear. Job res-early-projection-warm, argument projectionwarm. No 70-modifier interaction rerun. Require fresh guards and review both outcomes independently.
+
+[Riesz replay](reviews/R-riesz-result.md) at 8fffacf9fe3 delivered both records, child zero, supervisor 1 on one inner optimization warning. Two packets verified, no survivors, VM and disk gone. EFA-113 S2 and EFA-114 S3 independently confirmed, report f2c30ed327c. Roadmap branches under review. Historical-a running. H1 through survival at 89a711a8955.
+
+R1 at 2380e8edbf2 completed both numeric and grouped calls. All thirteen packets verified, both inflight prefixes identical, no survivors, VM and disk gone. Verified all eleven historical script fingerprints and both gate projections. 4,992 seconds supervisor total with 2,436.736 and 2,512.335 seconds measured. Both workloads have 60 complete refits per call, 240 learner fits each time. One grouped warm ratio exceeds one, median below. Ready for independent receipt review. No second timing order yet.
+
 ## Outstanding
 
 [Coverage review through EFA-048](reviews/protocol-gaps.md) distinguishes
