@@ -36,7 +36,7 @@ test "$(git -C library rev-parse HEAD)" = "$pin"
 export UV_PROJECT_ENVIRONMENT=$PWD/env
 py=$PWD/env/bin/python
 extras=(--extra dev)
-if [[ $job == scale* || $job == b2-* || $job == long-* ]]; then extras+=(--extra study); fi
+if [[ $job == scale* || $job == b2-* || $job == long-* || $job == rmain-x16[45]-* ]]; then extras+=(--extra study); fi
 uv sync --project library --locked --python 3.13 "${extras[@]}"
 timer=/usr/bin/time
 if ! test -x "$timer"; then
@@ -136,6 +136,7 @@ case "$job" in
     dose-smoke)
         one dose-smoke runs/R-dose/smoke 150 probes/R/dose_smoke.py "$2"
         test "$(cat runs/R-dose/smoke.status)" = 0 ;;
+    rmain-x165-*) export R_DEST="$dest"; exec "$py" -B -u probes/R/long_sampling_worker.py "$root" "$SECONDS" "$@" ;;
     rmain-*) source briefs/R-windows.sh ;;
     scope) source briefs/scope.sh ;;
     b2-wide-*) source briefs/B2-wide-release.sh ;;
