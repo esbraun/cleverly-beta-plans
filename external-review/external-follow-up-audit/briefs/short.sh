@@ -219,6 +219,9 @@ case "$job" in
     long-read165)
         one long-read165 runs/R-long-x165/read165 480 -I probes/R/long_sampling_read165.py
         test "$(cat runs/R-long-x165/read165.status)" = 0 ;;
+    long-read164)
+        one long-read164 runs/R-long-x164/read164 780 -I probes/R/long_sampling_read164.py
+        test "$(cat runs/R-long-x164/read164.status)" = 0 ;;
     long-*) source probes/R/long.sh ;;
     policy-*) source probes/R/policy.sh ;;
     res-late-*) source probes/R/res_late.sh ;;
