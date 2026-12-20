@@ -1,0 +1,104 @@
+begin point 0.2.11
+False W1 exact expect named degeneracy refusal
+False W1 exact observed CapabilityError the negative-control outcome equals the adjustment column 'W1', so its contrast is 0 by construction and the test cannot detect bias. Pass a control outside the adjustment set
+False 2*W1-W3 expect named degeneracy refusal
+False 2*W1-W3 observed CapabilityError the negative-control outcome is nearly a function of the adjustment set: its cross-fitted residual variance is 3.9e-31 of its variance, below the floor 1e-08. Its estimate would be 0 because that component vanishes, not because confounding is absent
+False constant expect named degeneracy refusal
+False constant observed CapabilityError the negative-control outcome is constant on the analysis rows, so its estimate is 0 by construction
+False planted expect positive contrast near 2 with Wald statistic
+False planted observed                                          0
+test              negative_control_outcome
+estimand                               ate
+original                          1.004532
+refuted_mean                       1.99098
+refuted_sd                             NaN
+declared_effect                       None
+family                                None
+successful_draws                         0
+failed_draws                             0
+empirical_pvalue                      None
+requested_draws                       None
+resampling                            None
+expectation                            ~ 0
+statistic_name                           z
+statistic                         8.026859
+statistic_pvalue                       0.0
+rung                                    L0
+verdict                        descriptive
+passed                                None
+                               Refutation tests
+==============================================================================
+Estimate tested:  ate = 1.0045          Repeats per test:                    1
+Tests run:        1                     Result:                no pass or fail
+==============================================================================
+test                           mean         SD   expected   result
+------------------------------------------------------------------------------
+negative-control outcome     1.9910          -   about 0    no pass or fail
+==============================================================================
+Test statistics
+test                       statistic                        value    p-value
+------------------------------------------------------------------------------
+negative-control outcome   z of the estimate against 0      8.027    <0.0001
+==============================================================================
+The test gives no pass or fail for this kind of fit, so compare its mean with
+the expected column.
+Notes:
+[1] Negative-control outcome: cleverly refits with the control outcome you
+    gave, which you assume the treatment cannot affect, so the estimate should
+    be about 0. Under negative-control assumptions that this report does not
+    check, a non-null estimate can reveal residual bias. It can also mean the
+    control is a bad one. A null estimate does not show that unmeasured
+    confounding is absent. For this kind of fit the test gives a description
+    only, with no pass or fail.
+True W1 exact expect named degeneracy refusal
+True W1 exact observed CapabilityError the negative-control outcome equals the adjustment column 'W1', so its contrast is 0 by construction and the test cannot detect bias. Pass a control outside the adjustment set
+True 2*W1-W3 expect named degeneracy refusal
+True 2*W1-W3 observed CapabilityError the negative-control outcome is nearly a function of the adjustment set: its cross-fitted residual variance is 3.9e-31 of its variance, below the floor 1e-08. Its estimate would be 0 because that component vanishes, not because confounding is absent
+True constant expect named degeneracy refusal
+True constant observed CapabilityError the negative-control outcome is constant on the analysis rows, so its estimate is 0 by construction
+True planted expect positive contrast near 2 with Wald statistic
+True planted observed                                          0
+test              negative_control_outcome
+estimand                               ate
+original                          1.004185
+refuted_mean                      1.990866
+refuted_sd                             NaN
+declared_effect                       None
+family                                None
+successful_draws                         0
+failed_draws                             0
+empirical_pvalue                      None
+requested_draws                       None
+resampling                            None
+expectation                            ~ 0
+statistic_name                           z
+statistic                         8.026859
+statistic_pvalue                       0.0
+rung                                    L0
+verdict                        descriptive
+passed                                None
+                               Refutation tests
+==============================================================================
+Estimate tested:  ate = 1.0042          Repeats per test:                    1
+Tests run:        1                     Result:                no pass or fail
+==============================================================================
+test                           mean         SD   expected   result
+------------------------------------------------------------------------------
+negative-control outcome     1.9909          -   about 0    no pass or fail
+==============================================================================
+Test statistics
+test                       statistic                        value    p-value
+------------------------------------------------------------------------------
+negative-control outcome   z of the estimate against 0      8.027    <0.0001
+==============================================================================
+The test gives no pass or fail for this kind of fit, so compare its mean with
+the expected column.
+Notes:
+[1] Negative-control outcome: cleverly refits with the control outcome you
+    gave, which you assume the treatment cannot affect, so the estimate should
+    be about 0. Under negative-control assumptions that this report does not
+    check, a non-null estimate can reveal residual bias. It can also mean the
+    control is a bad one. A null estimate does not show that unmeasured
+    confounding is absent. For this kind of fit the test gives a description
+    only, with no pass or fail.
+end point
