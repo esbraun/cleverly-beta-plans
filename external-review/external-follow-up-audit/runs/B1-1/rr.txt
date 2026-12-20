@@ -1,0 +1,131 @@
+wide rr available GiB 30.61
+n, observed, events, hospitals, K0 before arm gate 200000 170144 4570.0 120 37.54335140672105
+weak rows, realized treatment shares weak/other (law .04/.5) 36012 0.04131956014661779 0.4999451179354587
+expected experimental, truth 1.5454545454545456
+estimand      psi      support                                                                                                                                                         support_reason support_evidence  std_err  ci_lower  ci_upper      p_value  reference_df  leverage_multiplier  leverage_df    arm_count scale interval_scale  log_psi
+      rr 1.629831 experimental No registered study covers this configuration. Nearest row: T06 (weighted-tmle), differing on missing (outcome), dependence, options (cluster_count and cluster_size).                  0.037301   1.50811  1.761377 1.652144e-11     20.789366              1.14871 60736.861719 60737.861719 ratio            log 0.488476
+                            Effect estimate (TMLE)
+==============================================================================
+Question:      risk ratio of y for a    Rows:                          200,000
+               (1 compared with 0)      Treated share (weighted):        0.431
+Outcome:       y (binary); 170,144 of   Out-of-fold predictions:            no
+               200,000 observed         Outcome model:     logistic regression
+Adjusted for:  z, x.0, x.1, x.2, x.3,   Treatment model:   logistic regression
+               x.4 and 144 more         Probability limits:        [0.0009397,
+Method:        targeted maximum                                        0.9991]
+               likelihood (TMLE)        Missingness model:            logistic
+Clusters:      120, effective 22.8                                  regression
+Weights:       w; effective sample
+               size 191,409
+==============================================================================
+     estimate   std. error           95% CI   p-value     df   support
+------------------------------------------------------------------------------
+rr      1.630        0.037   [1.508, 1.761]   <0.0001   20.8   experimental
+==============================================================================
+Notes:
+[1] No validation study covers this kind of fit, so cleverly marks rr
+    experimental. The numbers are computed as for a validated fit; read the
+    interval with more caution. The full summary gives the reason.
+[2] The std. error of rr is on the log scale, where the interval is computed
+    before it is turned back to the scale of the estimate.
+[3] The interval of rr is built from a t distribution whose degrees of freedom
+    fall as fewer rows carry the estimate's uncertainty (the df column shows
+    them below 250), so it is wider than a normal interval where events are
+    few.
+[4] A row based on fewer than 40 effective clusters, in the fit or in its
+    stratum, or averaged over cross-fitting folds, takes its interval and
+    p-value from a t distribution with the degrees of freedom in the df
+    column, which widens them. The effective count is the number of clusters
+    with positive weight mass when their masses are equal, and fewer when the
+    mass is concentrated in some of them. A row marked normal uses the normal
+    distribution. The full summary gives the rule and its sources.
+[5] The estimate describes the population that the observation weights
+    represent, not the sample as drawn. result.data.weight_report() describes
+    the weights.
+expect observation + joint denominator {'P(Delta=1|A,W)': {'min': 0.6024794006063423, 'q01': 0.7321607841568188, 'q05': 0.7741434457129, 'median': 0.8550885637964667, 'ess_ratio': 0.9545248666859416, 'top_1pct': 0.014955739703720574, 'top_5pct': 0.07060105405867412, 'clipped': 0.0, 'clipped_fraction': 0.0}, 'P(A=a,Delta=1|W)': {'min': 0.25733626371710483, 'q01': 0.31578461546876696, 'q05': 0.3363418275028342, 'median': 0.4150350674625331, 'ess_ratio': 0.9287341038384715, 'top_1pct': 0.017243062092102926, 'top_5pct': 0.08034484042391614, 'clipped': 0.0, 'clipped_fraction': 0.0}}
+                                Overlap check
+==============================================================================
+Rows:                200,000            Units capped:                 0 (0.0%)
+Probability limits:  [0.001, 0.999]     Result:     at most 1% of units capped
+==============================================================================
+Treatment probabilities by group
+group       0%     1%     5%    25%    50%    75%    95%    99%   100%
+------------------------------------------------------------------------------
+overall  0.362  0.394  0.404  0.420  0.431  0.443  0.459  0.470  0.508
+treated  0.362  0.394  0.405  0.421  0.432  0.443  0.460  0.471  0.506
+control  0.363  0.393  0.404  0.420  0.431  0.442  0.458  0.470  0.508
+==============================================================================
+Weights by arm
+arm           rows   effective rows   eff. share     top 1%     top 5%
+------------------------------------------------------------------------------
+treated     83,473          80208.3        0.961      0.014      0.067
+control    116,527         111118.1        0.954      0.014      0.070
+==============================================================================
+Rows near 0 or 1
+threshold t   share below t   share above 1 - t
+------------------------------------------------------------------------------
+0.01                  0.000               0.000
+0.025                 0.000               0.000
+0.05                  0.000               0.000
+0.1                   0.000               0.000
+==============================================================================
+Weight concentration in the estimating equation
+group    rows  effective rows  eff. share  top 1%  top 5%  largest    capped
+------------------------------------------------------------------------------
+mean   99,268         94430.1       0.951   0.026   0.121     3.69  0 (0.0%)
+==============================================================================
+Other probabilities in the weights
+probability of        min     5%  median  eff. share  top 1%  top 5%    capped
+------------------------------------------------------------------------------
+outcome recorded    0.602  0.774   0.855       0.955   0.015   0.071  0 (0.0%)
+arm and outcome     0.257  0.336   0.415       0.929   0.017   0.080  0 (0.0%)
+recorded
+==============================================================================
+0.0% of units were capped at [0.001, 0.999], so the estimate does not lean on
+the cap. This check grades the cap only; the tables show the overlap itself.
+Notes:
+[1] The smallest arm keeps an effective 95% of its rows after weighting. That
+    share describes how concentrated the weights are; it is not a test, and no
+    threshold applies. Effective rows count how many equally weighted rows
+    would carry the same weight, and the top shares are the part of the total
+    weight that the largest 1% and 5% of the weights hold.
+[2] In the estimating equation the weights concentrate most for mean: 94430.1
+    effective rows of 99,268 (95%), counting the rows with a nonzero weight in
+    that equation. This describes how unevenly rows are weighted; it is not
+    the estimator's sample size, its precision or a test of overlap.
+balance rows expected 200000 got 200000 features 189 No null band is computed: the score was fitted on the rows it is read on, so its residuals are shrunk toward the labels.
+z before treated expected, actual, omit weights, observed only 0.0032842330836279866 0.0032842330836279866 0.003377170489521505 -0.04154144659338222
+SMD before/after 6.435494065427336e-05 3.942933949682599e-05
+max abs weighted SMD 0.01038758735174681
+expect experimental note ('rr: experimental. No validation study covers this kind of fit. The nearest validated kind of fit differs in missing outcomes, clustering or the number of clusters, cluster count and cluster sizes.', 'No effect (1) lies off the axis to the left, so its line is not drawn and no interval here reaches it.')
+expected RR refusal sensitivity 'benchmark' is unavailable: the omitted-variable bound applies to the arm-indexed linear estimands ['atc', 'ate', 'att', 'ey', 'ey0', 'ey1'], and this arm-indexed fit reported none of them: it reported ['rr']. One bound is the second moment of one contrast's own Riesz representer, so ask the fit for a counterfactual mean or a contrast of arms. For a risk ratio or odds ratio use sensitivity.evalue().
+default refit preview only PlannedRefits(refits=60, learner fits=at most 180, upper bound)
+table, summary, mechanism rows, unchanged frame expected all True True True True True
+expect descriptive clustered tilt ('rr',)
+                Sensitivity to outcomes missing not at random
+==============================================================================
+Question:  how the estimates move if    Missing outcomes:    29,856 of 200,000
+           missing outcomes differ      Direction:             every arm alike
+==============================================================================
+rr
+gamma   estimate   std. error           95% CI
+------------------------------------------------------------------------------
+-1         1.629        0.037   [1.508, 1.760]
+0          1.630        0.037   [1.508, 1.761]
+1          1.621        0.037   [1.501, 1.750]
+==============================================================================
+Warnings:
+[1] No validation study licenses the interval off a gamma of zero for rr for
+    this kind of fit, so read it as descriptive.
+Notes:
+[2] gamma is how far the average outcome of units whose outcome is missing
+    differs from that of recorded units with the same treatment and
+    covariates, on the log-odds scale of the outcome rescaled to run from zero
+    to one. A gamma of zero is the main analysis, which assumes outcomes are
+    missing at random. A positive gamma means the missing outcomes were
+    higher.
+ gamma estimand      psi  std_err  ci_lower  ci_upper  is_mar  gamma[0]  gamma[1]
+  -1.0       rr 1.629072 0.037190  1.507756  1.760149   False      -1.0      -1.0
+   0.0       rr 1.629831 0.037301  1.508110  1.761377    True       0.0       0.0
+   1.0       rr 1.620918 0.036860  1.501238  1.750138   False       1.0       1.0
+gamma=0 expected fitted point, got 1.629831124114441 1.629831124114441
