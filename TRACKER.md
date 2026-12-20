@@ -12,8 +12,8 @@ never change.
 
 ### External follow-up audit (priority, 2026-12-19)
 
-The [reviewed report](https://github.com/esbraun/cleverly-beta-plans/blob/ac1e7a9098077d2637ef1cb5c579b0aea9de6885/external-review/external-follow-up-audit-findings.md)
-has 111 confirmed findings. Each has one [open row](#open-rows) with its original EFA ID, evidence,
+The [reviewed report](https://github.com/esbraun/cleverly-beta-plans/blob/f9fe03124f045c51ec9b7972147deec3ec4eafbe/external-review/external-follow-up-audit-findings.md)
+has 112 confirmed findings. Each has one [open row](#open-rows) with its original EFA ID, evidence,
 first step and acceptance criteria. Claim unowned rows in this order, ahead of feature work.
 Independent rows can proceed in parallel. Keep X151's existing assignment and study decisions.
 
@@ -23,7 +23,7 @@ All rows in this table are priority audit work. Each open row lists severity, fi
 | --- | --- |
 | S1 critical | X184–X186, X199, X207, X216–X221, X224, X231, X237–X240, X264, X271, X273–X274, X276, X286–X288, X290 |
 | S2 major | X187–X190, X202–X203 |
-| S3 moderate | X191–X197, X200–X201, X204–X206, X208–X215, X222–X223, X225–X226, X228–X230, X232–X236, X241–X247, X251, X255, X258–X260, X262–X263, X265–X267, X269–X270, X272, X275, X277–X279, X281–X282, X284–X285, X289, X291–X292, X294 |
+| S3 moderate | X191–X197, X200–X201, X204–X206, X208–X215, X222–X223, X225–X226, X228–X230, X232–X236, X241–X247, X251, X255, X258–X260, X262–X263, X265–X267, X269–X270, X272, X275, X277–X279, X281–X282, X284–X285, X289, X291–X292, X294, X295 |
 | S4 minor | X198, X227, X248–X250, X252–X254, X256–X257, X261, X268, X280, X283, X293 |
 
 Confirm each finding against current main before changing anything. Follow the
@@ -198,11 +198,11 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 212 | X229 [Check the reference distribution on repeated bands](rows/X229/scope.md) | S3 EFA-046 fix queued | none | Trace G44 t through median_bands. |
 | 213 | X230 [Correct categorical width in C-TMLE cost guidance](rows/X230/scope.md) | S3 EFA-047 docs queued | none | Compare guide and encoder widths. |
 | 214 | X231 [Qualify SNMM intervals near the information floor](rows/X231/scope.md) | S1 EFA-048 fix queued | none | Trace sparsity to both blips. |
-| 215 | X232 [Match CV-TMLE citations to the targeting scheme](rows/X232/scope.md) | S3 EFA-049 fix queued | none | Separate pooled targeting with fold evaluation from targeting within each fold. |
-| 216 | X233 [Give structural model users accurate learner guidance](rows/X233/scope.md) | S3 EFA-050 fix queued | none | Match the SNMM rate caveat to the diagnostics actually recorded for that learner. |
-| 217 | X234 [Separate bias controls from passing DR-TMLE evidence](rows/X234/scope.md) | S3 EFA-051 fix queued | none | Keep the verified D08 citation and explain the role of its auxiliary study. |
-| 218 | X235 [Attach the failed high-arm limit to its three-arm fit](rows/X235/scope.md) | S3 EFA-052 fix queued | none | Correct the destination and value of the composite high-arm warning. |
-| 219 | X236 [Reconcile DR-TMLE result tables with the registered values](rows/X236/scope.md) | S3 EFA-053 fix queued | none | Make the overview and measured values agree on the same committed cells. |
+| 215 | X232 [Match CV-TMLE citations to the targeting scheme](rows/X232/scope.md) | S3 EFA-049 fix queued | none | Separate pooled and fold-specific targeting. |
+| 216 | X233 [Give structural model users accurate learner guidance](rows/X233/scope.md) | S3 EFA-050 fix queued | none | Compare SNMM caveats and diagnostics. |
+| 217 | X234 [Separate bias controls from passing DR-TMLE evidence](rows/X234/scope.md) | S3 EFA-051 fix queued | none | Distinguish auxiliary evidence on D08. |
+| 218 | X235 [Attach the failed high-arm limit to its three-arm fit](rows/X235/scope.md) | S3 EFA-052 fix queued | none | Trace the composite arm warning. |
+| 219 | X236 [Reconcile DR-TMLE result tables with the registered values](rows/X236/scope.md) | S3 EFA-053 fix queued | none | Reconcile the overview with committed cells. |
 | 220 | X237 [Protect in-sample ATE inference with many covariates](rows/X237/scope.md) | S1 EFA-054 fix queued | none | Address supported coverage of 74.38% with 250 predictors at n=500 and preserve the warning on export. |
 | 221 | X238 [Protect population ATE inference when few sites respond](rows/X238/scope.md) | S1 EFA-055 fix queued | none | Check site response heterogeneity beyond the existing effective-count and imbalance rules. |
 | 222 | X239 [Limit composite TMLE support to measured targets](rows/X239/scope.md) | S1 EFA-056 fix queued | none | Separate ordinary and guarded fits for arm levels, ratios and the additional three-arm difference. |
@@ -261,6 +261,7 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 275 | X292 [Describe trial penalty path lengths](rows/X292/scope.md) | S3 EFA-109 fix queued | none | Trace the final grid. |
 | 276 | X293 [Scope ranking memory notes](rows/X293/scope.md) | S4 EFA-110 fix queued | none | Trace inherited notes. |
 | 277 | X294 [Match dose memory advice to the failing phase](rows/X294/scope.md) | S3 EFA-111 fix queued | none | Trace the density term. |
+| 278 | X295 [Include fixed fold-worker memory in both formulas](rows/X295/scope.md) | S3 EFA-112 docs queued | none | Check the IPSI intercept. |
 
 ## Study queue
 
@@ -277,7 +278,7 @@ Items 82 and 83 are R comparator runs left by rows X2 and X5, which closed on Py
 
 ## IDs
 
-Next free: **X295**, **F44**, **Fix-22**, queue **84**, row order **278**. Take the next one and bump
+Next free: **X296**, **F44**, **Fix-22**, queue **84**, row order **279**. Take the next one and bump
 this line in the same plans PR.
 
 ## Log
@@ -296,3 +297,4 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-12-20: Queued X291 (274) for EFA-108.
 - 2026-12-20: Queued X292–X293 (275–276) for EFA-109–110.
 - 2026-12-20: Queued X294 (277) for EFA-111.
+- 2026-12-20: Queued X295 (278) for EFA-112.
