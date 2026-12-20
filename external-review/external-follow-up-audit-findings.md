@@ -75,12 +75,13 @@ I would not rely on a `supported` label alone for a high-stakes decision. In two
 | EFA-061 | S3 | confirmed | seam | DOCS | The six-level longitudinal policy study misstates the nuisance models it tested |
 | EFA-062 | S3 | confirmed | seam | PLOT | A forest plot labels three longitudinal reference estimators as TMLE |
 | EFA-063 | S3 | confirmed | seam | RESULT | The adaptive IPTW adjustment summary assigns the final propensity to the one-step estimate |
+| EFA-064 | S3 | confirmed | seam | RESULT | A post-fit message suggests cross-fitting without its outcome-bound prerequisite |
 | EFA-044 | S4 | confirmed | seam | SUPPORT | Rounding makes a dose support floor appear smaller than itself |
 | EFA-013 | S4 | confirmed | seam | DOCS | Two examples print an outdated upper confidence limit |
 
 **Finding map**
 
-E-001 → EFA-001 · D-001 → EFA-002 · C-001 → EFA-003 · A-003 → EFA-004 · G-001 → EFA-005 · H2-001 → EFA-006 · A-001 → EFA-007 · B3-001 → EFA-008 · B5-001 → EFA-009 · B6-001 → EFA-010 · C-002 → EFA-011 · G-002 → EFA-012 · A-002 → EFA-013 · B5-201 → EFA-014 · B3-201 → EFA-015 · R-101 → EFA-016 · B2-101 → EFA-017 · B3-101 → EFA-018 · C-101 → EFA-019 · H2-101 → EFA-020 · B6-101 → EFA-021 · B6-102 → EFA-022 · B6-103 → EFA-023 · D-002 → EFA-024 · F-001 → EFA-025 · F-002 → EFA-026 · F-003 → EFA-027 · D-004 → EFA-028 · D-006 → EFA-029 · R-102 → EFA-030 · R-103 → EFA-031 · R-104 → EFA-032 · D-003 → EFA-033 · D-005 → EFA-034 · D-007 → EFA-035 · D-008 → EFA-036 · D-009 → EFA-037 · D-010 → EFA-038 · D-011 → EFA-039 · D-012 → EFA-040 · R-105 → EFA-041 · R-106 → EFA-042 · R-107 → EFA-043 · R-108 → EFA-044 · R-109 → EFA-045 · R-110 → EFA-046 · R-111 → EFA-047 · R-112 → EFA-048 · D-013 → EFA-049 · R-113 → EFA-050 · D-014 → EFA-051 · D-015 → EFA-052 · D-016 → EFA-053 · E-002 → EFA-054 · E-003 → EFA-055 · D-017 → EFA-056 · D-018 → EFA-057 · D-019 → EFA-058 · D-020 → EFA-059 · D-021 → EFA-060 · D-022 → EFA-061 · C-102 → EFA-062 · C-103 → EFA-063
+E-001 → EFA-001 · D-001 → EFA-002 · C-001 → EFA-003 · A-003 → EFA-004 · G-001 → EFA-005 · H2-001 → EFA-006 · A-001 → EFA-007 · B3-001 → EFA-008 · B5-001 → EFA-009 · B6-001 → EFA-010 · C-002 → EFA-011 · G-002 → EFA-012 · A-002 → EFA-013 · B5-201 → EFA-014 · B3-201 → EFA-015 · R-101 → EFA-016 · B2-101 → EFA-017 · B3-101 → EFA-018 · C-101 → EFA-019 · H2-101 → EFA-020 · B6-101 → EFA-021 · B6-102 → EFA-022 · B6-103 → EFA-023 · D-002 → EFA-024 · F-001 → EFA-025 · F-002 → EFA-026 · F-003 → EFA-027 · D-004 → EFA-028 · D-006 → EFA-029 · R-102 → EFA-030 · R-103 → EFA-031 · R-104 → EFA-032 · D-003 → EFA-033 · D-005 → EFA-034 · D-007 → EFA-035 · D-008 → EFA-036 · D-009 → EFA-037 · D-010 → EFA-038 · D-011 → EFA-039 · D-012 → EFA-040 · R-105 → EFA-041 · R-106 → EFA-042 · R-107 → EFA-043 · R-108 → EFA-044 · R-109 → EFA-045 · R-110 → EFA-046 · R-111 → EFA-047 · R-112 → EFA-048 · D-013 → EFA-049 · R-113 → EFA-050 · D-014 → EFA-051 · D-015 → EFA-052 · D-016 → EFA-053 · E-002 → EFA-054 · E-003 → EFA-055 · D-017 → EFA-056 · D-018 → EFA-057 · D-019 → EFA-058 · D-020 → EFA-059 · D-021 → EFA-060 · D-022 → EFA-061 · C-102 → EFA-062 · C-103 → EFA-063 · E-004 → EFA-064
 
 ## Confidence scorecard
 
@@ -88,7 +89,7 @@ A “no” with insufficient evidence means I would withhold clearance. A journe
 
 | family or tool | high-stakes ready? (yes / with stated caveats / no) | validity | seams | scale envelope reached? | decisive findings |
 | --- | --- | --- | --- | --- | --- |
-| Point TMLE, continuous ATE | no | coverage .640 and .740 with skew, .7438 at p/n=.5 | width warning absent from export | partial, 300k × 100 and 100k × 300 L0 | EFA-001, EFA-054 |
+| Point TMLE, continuous ATE | no | coverage .640 and .740 with skew, .7438 at p/n=.5 | printed guidance omits bound requirement, width warning absent from export | partial, 300k × 100 and 100k × 300 L0 | EFA-001, EFA-054, EFA-064 |
 | Point TMLE, binary ATE | with stated caveats | .950 coverage on rare binary law, .706 on p/n=.5 with experimental warning, [X182-F5](external-follow-up-audit/R-bounds-next-main-results.md) .83900–.96650 entirely experimental | verify correction bound and percentile refit count | partial | EFA-002, EFA-024 |
 | Point CV-TMLE and DR-TMLE | no | identities and controls only | T03.binary cites a fold-targeted study. D08 misstates the role of a study and D10 misplaces a failed result | no | F, R, EFA-049, EFA-051, EFA-052, EFA-053 |
 | Risk and odds ratios, population summaries | no | option studies evaluated ATE | RR and OR can inherit ATE support | no | EFA-034, EFA-036 |
@@ -120,7 +121,7 @@ A “no” with insufficient evidence means I would withhold clearance. A journe
 | Simulated confounding, tipping and other sensitivity | no | incomplete coverage | impossible tie sets | exponential table before refits | EFA-020 |
 | Refutation and negative controls | with stated caveats | [12 screens and controls](external-follow-up-audit/G-results.md), only 10 untied null reassignments | alias misreported | no | EFA-012 |
 | Plots and annotations | no | checked arm direction and selected status notes | reference methods labeled TMLE | forest timed | EFA-004, EFA-021, EFA-062, B1, B5 |
-| Summaries, tables and persistence | with stated caveats | selected numeric round trips | control wording and E-value | no | EFA-012, EFA-004 |
+| Summaries, tables and persistence | with stated caveats | selected numeric round trips | control wording, E-value, adaptive form and cross-fitting advice | no | EFA-012, EFA-004, EFA-063, EFA-064 |
 | Contrasts, covariance and bands | no | fixed repeated-band comparisons | direct helper disagrees with fitted route, B6 drops band status | no | EFA-021–023, EFA-045, EFA-046 |
 | Documentation and installed package | no | consequential interpretation errors | partial runtime parity | no | EFA-007, EFA-013, EFA-004, EFA-005, EFA-015 |
 
@@ -2808,6 +2809,25 @@ The adjusted arm means round to 0.542 and 0.595 in both printed adjustment summa
 
 ---
 
+### EFA-064: A post-fit message suggests cross-fitting without its outcome-bound prerequisite
+
+- **Severity:** S3
+- **Confidence:** confirmed
+- **Lens:** seam
+- **Area:** RESULT
+- **Component:** Continuous point TMLE in-sample summaries, short and full
+- **Location:** `src/cleverly/estimators/_point_summary.py:773–783` adds `in_sample_flexible`. The [message](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/_summary/vocabulary.py#L648-L652) suggests “cross-fitting (cross_fit=True, or CrossFitting() in a study method)” without the requirement in `estimators/tmle.py:6051–6089`.
+
+**What is wrong.** The printed advice follows a useful warning about narrow intervals. On this unbounded Gaussian outcome, the option named in the warning cannot be used. The [quickstart](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/getting-started/quickstart.md#L297-L306) explains the need for known support. Taking extrema from all observed outcomes would use held-out rows to set each fold's scale.
+
+**Reproduction.** Run `python -B -I probes/E/plus_guide.py d3d163d4713a3d089aa17b710da72e0d8d433e53` at that audit revision with the library installed. The [minimal public calls](external-follow-up-audit/E-plus-guide-results.md#reproduction-and-integrity) use the w25 fixture at stage zero, index 712713, with fit seed 3971449926, 500 observations and 25 predictors.
+
+**Expected and observed.** The message should state the bound requirement when suggesting this option. On the [same original data](external-follow-up-audit/runs/E-plus-guide/guide.jsonl#L2-L3) the in-sample result reads supported, with the advice in both summaries. Changing only `cross_fit` raises `CapabilityError` naming `q_bounds`. The refusal correctly directs a user without known support back to in-sample fitting. For a [bounded control](external-follow-up-audit/runs/E-plus-guide/guide.jsonl#L4-L6) with outcome 0.5 + arctan(Y)/π and declared bounds (0,1), the in-sample result is experimental and switching to cross-fitting succeeds with ten folds. Omitting only the declaration restores the refusal. This control changes the estimand and tests the prerequisite only.
+
+**Impact and suggested fix.** A user acting on the interval warning can end up back at the fit that prompted it. Keep the warning and explain when cross-fitting is available. Distinguish bounds known in advance from empirical extrema. X150-F7 concerned the pre-fit methods table, and EFA-054 concerns coverage and the exported interval.
+
+---
+
 ### EFA-044: Rounding makes a dose support floor appear smaller than itself
 
 - **Severity:** S4
@@ -3026,7 +3046,7 @@ The six-column table below enumerates every expanded row at `src/cleverly/_suppo
 | support row | dimensions the label conditions on | grid its study measured | unmeasured dimensions a user can vary | probed? | finding |
 | --- | --- | --- | --- | --- | --- |
 | T01.binary | tmle · P1/P2/P3/P4 · binomial · complete · binary · none · in_sample · iid · - · O1 · band/bootstrap/derived/point/wald restricted bootstrap=P1 band=mammen/logit/t draws=10000 | canonical-tmle (500/700/1000/2000/8000 · exact 1000), full-refit-bootstrap-and-derived-contrasts (1000/1500/2000), band-t-reference (1000/2000/8000) · binary, boot_ate_point_tmle | W L P N A B | fit and three usable refits | EFA-002, EFA-024 |
-| T01.continuous | tmle · P1/P2/P3/P4 · gaussian/unbounded · complete · binary · none · in_sample · iid · - · O1 · derived/point/wald | canonical-tmle (500/700/1000/2000/8000 · exact 1000) · binary, continuous | W L P N A Y | fit, high dimension | EFA-001, EFA-054 |
+| T01.continuous | tmle · P1/P2/P3/P4 · gaussian/unbounded · complete · binary · none · in_sample · iid · - · O1 · derived/point/wald | canonical-tmle (500/700/1000/2000/8000 · exact 1000) · binary, continuous | W L P N A Y | fit, high dimension and fixed guidance controls | EFA-001, EFA-054, EFA-064 |
 | T02.binary | tmle · P1/P2/P3/P4 · binomial · complete · binary · none · stacked · iid · - · O1 · band/derived/point/wald band=mammen/logit/normal draws=10000 | canonical-cvtmle (500/700/1000/2000/8000 · exact 1000), default-simultaneous-bands (1000/2000/2500/3000/4000 · exact 1000) · binary, continuous, default_fit | W L P N A F | fit | — |
 | T02.continuous | tmle · P1/P2/P3/P4 · gaussian/bounded · complete · binary · none · stacked · iid · - · O1 · derived/point/wald | canonical-cvtmle (500/700/1000/2000/8000 · exact 1000) · binary, continuous | W L P N A F Y | key | — |
 | T03.binary | tmle · P1/P3 · binomial · complete · binary · none · fold_evaluated · iid · - · O1 · point/wald | fold-evaluated-cvtmle (500/700/1000/2000/8000 · exact 1000), fold-targeted-cvtmle (500/700/1000/2000/8000 · exact 1000) · binary | W L P N A F | pooled vs fold targeting | EFA-049 |
