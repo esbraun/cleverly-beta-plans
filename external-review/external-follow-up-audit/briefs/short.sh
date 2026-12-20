@@ -118,7 +118,7 @@ one() {
         sleep 0.25
     done
     wait "$child" || { local code=$?; if [[ $rc == 0 ]]; then rc=$code; fi; }
-    if [[ $job == dose-pilot || $job == auxiliary || $job == f-memory || $job == f-node || $job == a-narration || $job == crossings || $job == dose-support-plan || $job == e-plus-pilot || $job == e-plus-read || $job == e-plus-display || $job == e-plus-recount || $job == e-plus-confirm-read || $job == support-scope-fixed || $job == support-scope-supplement || $job == support-scope-residual || $job == e-plus-confirm-recount || $job == e-plus-guide || $job == support-new-targets || $job == support-review-targets || $job == support-g10 || $job == dose-recount || $job == rmid-* || $job == res-early-* || $job == res-late-* || $job == scale-threads ]] && kill -0 -- "-$child" 2>/dev/null; then
+    if [[ $job == dose-pilot || $job == auxiliary || $job == f-memory || $job == f-node || $job == a-narration || $job == crossings || $job == dose-support-plan || $job == e-plus-pilot || $job == e-plus-read || $job == e-plus-display || $job == e-plus-recount || $job == e-plus-confirm-read || $job == support-scope-fixed || $job == support-scope-supplement || $job == support-scope-residual || $job == e-plus-confirm-recount || $job == e-plus-guide || $job == support-new-targets || $job == support-review-targets || $job == support-g10 || $job == support-limits || $job == dose-recount || $job == rmid-* || $job == res-early-* || $job == res-late-* || $job == scale-threads ]] && kill -0 -- "-$child" 2>/dev/null; then
         # GNU timeout --foreground stops the parent only. This group is the isolated probe.
         kill -KILL -- "-$child" 2>/dev/null || true
         if [[ $rc == 0 ]]; then rc=78; fi
@@ -239,6 +239,12 @@ case "$job" in
         mkdir runs/E-plus-pilot
         one e-plus-pilot runs/E-plus-pilot/pilot 240 -I probes/E/plus_pilot.py pilot "$2"
         test "$(cat runs/E-plus-pilot/pilot.status)" = 0 ;;
+    support-limits)
+        test -d runs/evidence
+        one limits runs/evidence/limits 600 -I probes/D/limits.py "$root"
+        test -z "$(git -C "$root" status --porcelain)"
+        test "$(cat runs/evidence/limits.status)" = 0
+        test ! -s runs/evidence/limits.stderr ;;
     support-g10)
         test -d runs/evidence
         one scope-g10 runs/evidence/scope-g10 300 probes/D/scope_g10.py "$root"
