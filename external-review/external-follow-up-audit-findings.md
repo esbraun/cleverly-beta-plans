@@ -75,7 +75,7 @@ A “no” with insufficient evidence means I would withhold clearance. A journe
 | Point TMLE, binary ATE | with stated caveats | .950 coverage on rare binary law, .706 on p/n=.5 with experimental warning | verify correction bound and percentile refit count | partial | EFA-002, EFA-024 |
 | Point CV-TMLE and DR-TMLE | no | identities and controls only | repeated projection targeted in R | no | F, R |
 | Risk and odds ratios, population summaries | no | option studies evaluated ATE | RR and OR can inherit ATE support | no | EFA-034, EFA-036 |
-| ATT, ATC and clustered point fits | no | supported ATT covered .92875 in a known steep-tail setting | text reference can crash, clustered ATT measurements omitted | no | EFA-003, EFA-030, X151-F16 |
+| ATT, ATC and clustered point fits | no | supported ATT covered .92875 and .93719 in two steep-tail settings | text reference can crash, clustered ATT measurements omitted | no | EFA-003, EFA-030, X151-F16 |
 | Missing outcomes and sampling weights | with stated caveats | B1 experimental, X151 risk remains | benchmark scope explicit | 200k × 150 core fits | B1 |
 | Two-phase, case-control and replicate designs | no | targeted regression checks only | no journey | no | R |
 | Collaborative TMLE | no | no independent coverage | selected cost tests | no | R |
@@ -3012,14 +3012,14 @@ Run `python -B external-review/external-follow-up-audit/probes/R/variants.py` fo
 | X151-F1 | 90% giant withheld SE and CI in 600/600 fits | 70% giant withheld all 600, equal groups issued all 1,000 as experimental | — |
 | X151-F2 | Related checks 2 passed, full replay unverified | No with BRR mismatch and variance-collapse mutation | — |
 | X151-F4 | Clustered pooled coverage .9525, no alarm | Without ID pooled .9036, alarm. Supported subset did not alarm | — |
-| X151-F5 | Known open per brief, no independent rerun | Unverified | — |
-| X151-F6 | Unrun | Unverified | — |
+| X151-F5 | Known open, 1435/1485 supported ATE, no alarm. One supported interval per arm, insufficient | Dropping IDs or increasing k to 30 gave no supported alarm | — |
+| X151-F6 | At 40 clusters EY0 covered 1767/1831, no alarm | At 100 only 45 supported EY0 intervals, insufficient | — |
 | X151-F11 | Retention preserved estimate, finite SE and label | No for estimated sampling, in-sample case control or 16 PSUs | — |
 | X151-F12 | Related checks 2 passed, full replay unverified | Unverified | — |
-| X151-F15 | Supported count [24,32) covered 567/607, no alarm | All supported covered 650/697. No calibration clearance | — |
-| X151-F16 | Known limit, supported ATT 2229/2400, clear alarm | 3755/4000 at b=.015, confirmation required | — |
-| X151-F17 | Unrun | Unverified | — |
-| X151-F18 | Known open per brief, no independent rerun | Unverified | — |
+| X151-F15 | Supported count [24,32) covered 567/607, no alarm | All supported 650/697. At k=15, 1235/1306. No calibration clearance | — |
+| X151-F16 | Known limit, supported ATT 2229/2400, clear alarm | 3755/4000 at b=.015 triggered 4R. Independent 14995/16000 confirmed | — |
+| X151-F17 | No alarm, supported ATE 610/635 and EY1 607/635 among 35000 attempts | Rare20 descriptive only. See [logs](external-follow-up-audit/runs/R-primary-main/logs/rmain-a/rare20-summary.jsonl) | — |
+| X151-F18 | Known limit, supported ATE 1376/1498 and EY1 1368/1498, both alarmed | Without IDs 1384/1497 and 1382/1497, both alarmed. True propensity pooled 950 and 957 per 1000, no alarm | — |
 | X152-F1 | Related checks 24 passed, full replay unverified | Unverified | — |
 | X152-F2 | No, signed effects agree under 0/1 and 1/2 codes | No, weighted 1/2 and 10/11 levels | — |
 | X152-F4 | Related checks 19 passed, full replay unverified | No in tested in-sample and cross-fitted cases | — |
@@ -3159,13 +3159,25 @@ The preregistrations are [E-1](external-follow-up-audit/briefs/E-1.md), [E-2](ex
 [preregistered exact 99% bounds](external-follow-up-audit/briefs/R-primary-main.md).
 In the steep-tail setting b=.01, coverage among supported intervals was .92875
 (MCSE .00525). Warnings appeared in 2,399 of 2,400 attempts. For b=.015 the
-observed .93875 (MCSE .00379) triggered the independent 4R rule. The low-overlap
+observed .93875 (MCSE .00379) triggered the independent 4R rule.
+[Fresh confirmation](external-follow-up-audit/runs/R-primary-main/logs/rmain-confirm-a/tail15-summary.jsonl)
+covered 14,995/16,000, or .93719 (MCSE .00192, exact 99% interval
+[.93208, .94203]). There were 15,310 warned fits. No attempt fell in the
+[24,32) group. The result establishes neither silent failure nor a specific
+cause. The low-overlap
 mixture alarm at .9036 (MCSE .00295) pools 9,303 experimental intervals with
 697 supported. No supported-only alarm occurred for that mixture. See the
 [independent review](external-follow-up-audit/reviews/X151.md). These results
-update existing X151 limitations.
+update existing X151 limitations. At n=8,000, both the treated mean and
+the ATE alarmed with and without cluster identifiers. Coverage among supported
+intervals ranged from .91322 to .92452. The separate pooled comparison with
+true treatment probabilities had no alarm. Its denominator differs.
+[Independent verification](external-follow-up-audit/runs/R-verify/tally.jsonl#L133)
+reconciled 86,100 attempts in 1,722 chunks, all 28 primary comparisons and
+the one requested confirmation. See the [full denominators and controls](external-follow-up-audit/R-primary-results.md#main-comparisons-beyond-att).
+Four comparisons had too few supported intervals for clearance.
 
-Each main cell uses 500 independent draws. Coverage h has MCSE sqrt(h(1−h)/m), with m the usable intervals, .00975 at nominal coverage and m=500. The one-sided exact lower-tail Binomial(m,.95) alarm is p<.001. A p in [.0001,.01] triggers one 2,000-draw repeat, with p<.001 required on that repeat. Bias is the mean estimate minus truth and has MCSE sample SD/sqrt(m), with an alarm above 3.5 MCSE absolute. Groups under 500 and lognormal bias are descriptive. No eligible test reached the near-line region. No bias alarm fired. All 5,000 fits returned intervals. Both controls triggered in every full cell. The width mutation halves both distances to the point estimate. The bias mutation shifts estimates by ten sample SD away from truth. See the [per-cell summaries](external-follow-up-audit/probes/E/) for exact probabilities, labels, warnings and control results.
+In the separate E stress study each main cell uses 500 independent draws. Coverage h has MCSE sqrt(h(1−h)/m), with m the usable intervals, .00975 at nominal coverage and m=500. The one-sided exact lower-tail Binomial(m,.95) alarm is p<.001. A p in [.0001,.01] triggers one 2,000-draw repeat, with p<.001 required on that repeat. Bias is the mean estimate minus truth and has MCSE sample SD/sqrt(m), with an alarm above 3.5 MCSE absolute. Groups under 500 and lognormal bias are descriptive. No eligible test reached the near-line region. No bias alarm fired. All 5,000 fits returned intervals. Both controls triggered in every full cell. The width mutation halves both distances to the point estimate. The bias mutation shifts estimates by ten sample SD away from truth. See the [per-cell summaries](external-follow-up-audit/probes/E/) for exact probabilities, labels, warnings and control results.
 
 | id | stress | labels | hits/m | coverage (MCSE) | bias (MCSE) | half-width hits |
 | --- | --- | --- | --- | --- | --- | --- |
