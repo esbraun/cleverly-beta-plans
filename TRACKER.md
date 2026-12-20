@@ -12,8 +12,8 @@ never change.
 
 ### External follow-up audit (priority, 2026-12-19)
 
-The [reviewed report](https://github.com/esbraun/cleverly-beta-plans/blob/2f95ca56298f0fa45a5a09c3cb995155829dc485/external-review/external-follow-up-audit-findings.md)
-has 49 confirmed findings. Each has one [open row](#open-rows) with its original EFA ID, evidence,
+The [reviewed report](https://github.com/esbraun/cleverly-beta-plans/blob/1f99fa71f551c401708311d358c95d78aa92973f/external-review/external-follow-up-audit-findings.md)
+has 50 confirmed findings. Each has one [open row](#open-rows) with its original EFA ID, evidence,
 first step and acceptance criteria. Claim unowned rows in this order, ahead of feature work.
 Independent rows can proceed in parallel. Keep X151's existing assignment and study decisions.
 
@@ -21,7 +21,7 @@ Independent rows can proceed in parallel. Keep X151's existing assignment and st
 | --- | --- | --- |
 | S1 critical | X184–X186, X199, X207, X216–X221, X224, X231 | Wrong survival risks, rare-cost undercoverage, unsupported targeting setting, unidentified blip, bootstrap counts, policy settings, relative effects, survival targets, mediation ratios and sparse SNMM intervals |
 | S2 major | X187–X190, X202–X203 | Clustered inference, sensitivity guidance, assessment cost, pipeline routing and survival replay |
-| S3 moderate | X191–X197, X200–X201, X204–X206, X208–X215, X222–X223, X225–X226, X228–X230, X232 | Refutation, trials, Riesz support, refusals, input validation, ranking, learner provenance, dose bands and floor, study evidence, survival limits, clustered ATT, row citations, contrast functions, repeated bands, C-TMLE search width and CV-TMLE citations |
+| S3 moderate | X191–X197, X200–X201, X204–X206, X208–X215, X222–X223, X225–X226, X228–X230, X232–X233 | Refutation, trials, Riesz support, refusals, input validation, ranking, learner provenance, dose bands and floor, study evidence, survival limits, clustered ATT, row citations, contrast functions, repeated bands, C-TMLE search width, CV-TMLE citations and SNMM assessment guidance |
 | S4 minor | X198, X227 | Example and dose threshold rounding |
 
 Confirm each finding against current main before changing anything. Follow the
@@ -197,6 +197,7 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 213 | X230 [Correct categorical width in C-TMLE cost guidance](rows/X230/scope.md) | priority audit · S3 · EFA-047 · docs · queued | none | Reconcile the encoded search width in the cost guide with the reference-level encoder. |
 | 214 | X231 [Qualify SNMM intervals near the information floor](rows/X231/scope.md) | priority audit · S1 · EFA-048 · fix · queued | none | Trace how a sparse second decision affects both the first blip and the second treatment interaction. |
 | 215 | X232 [Match CV-TMLE citations to the targeting scheme](rows/X232/scope.md) | priority audit · S3 · EFA-049 · fix · queued | none | Separate pooled targeting with fold evaluation from targeting within each fold. |
+| 216 | X233 [Give structural model users accurate learner guidance](rows/X233/scope.md) | priority audit · S3 · EFA-050 · fix · queued | none | Match the SNMM rate caveat to the diagnostics actually recorded for that learner. |
 
 ## Study queue
 
@@ -213,7 +214,7 @@ Items 82 and 83 are R comparator runs left by rows X2 and X5, which closed on Py
 
 ## IDs
 
-Next free: **X233**, **F44**, **Fix-22**, queue **84**, row order **216**. Take the next one and bump
+Next free: **X234**, **F44**, **Fix-22**, queue **84**, row order **217**. Take the next one and bump
 this line in the same plans PR.
 
 ## Log
@@ -243,3 +244,4 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-12-19: Queued X230 (order 213) for EFA-047, categorical width in the C-TMLE cost guide.
 - 2026-12-19: Queued X231 (order 214) for EFA-048, supported SNMM intervals near the information floor.
 - 2026-12-19: Queued X232 (order 215) for EFA-049, pooled CV-TMLE evidence.
+- 2026-12-19: Queued X233 (order 216) for EFA-050, SNMM assessment guidance.
