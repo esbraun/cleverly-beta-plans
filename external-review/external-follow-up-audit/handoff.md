@@ -1127,6 +1127,12 @@ The [independent probe](briefs/R-riesz-witness.md) cleared [preflight](reviews/R
 
 Early parallel at 6350b9854a0 completed seven cases. Reconcile and read in full. R1 grouped default and H1 wide survival continue.
 
+### 20 Dec, 06:28 Pacific · post-fit checkpoint and X295
+
+The seven [parallel pilots](R-res-early-parallel.md) have eight verified packets and the worker and disk are gone. The [worker equation review](reviews/R-ipsi-equation.md) confirms EFA-112, S3, reported at f9fe03124f0. [Plans PR #1776](https://github.com/esbraun/cleverly-beta-plans/pull/1776) merged after independent review and successful plans-check at fd306f2df89603c88c06615ab221249d9a75965a. All 112 confirmed findings have priority rows. Next EFA-113 / X296, order 279. R-120 and R-121 remain separate candidates.
+
+H2 grouped R1 checkpoint at 705b959857f. Preserve both inflight records for byte comparison with the completed calls. The numeric calls each ran three blocks of 20 refits, all four learner fits per refit. H1 edge-p on survival. Early projection has two complete records and one active 70-modifier interaction check. Preserve even a cutoff. Next Riesz independent witness, then historical-a and historical-b.
+
 ## Outstanding
 
 [Coverage review through EFA-048](reviews/protocol-gaps.md) distinguishes
