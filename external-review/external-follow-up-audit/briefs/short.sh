@@ -577,6 +577,7 @@ case "$job" in
     verify-tally)
         one x151-tally runs/R-verify/tally 420 reviews/X151-verify2.py
         test "$(cat runs/R-verify/tally.status)" = 0 ;;
+    scale-grouped-1a-*) source briefs/H-grouped-1a.sh ;;
     scale-routes-hfinal-*)
         [[ $# == 3 && $3 =~ ^(check|r1|partial|final)$ && $job =~ ^scale-routes-hfinal-$3-[a-z0-9]+$ ]] || exit 64
         export PYTHONHASHSEED=0
