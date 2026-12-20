@@ -2,6 +2,19 @@
 
 ## Current state
 
+### 2026-12-20 00:40Z (handoff note)
+
+- **Step 4 (D-F18-2) done.** Eric 12-19 23:50Z chose "Read each bar with its SE". Both runners
+  finished clean (outputs `claude/x151-f18-d1-out-0` @ `b49b1822`, `-out-1` @ `bb684010`). The
+  dev selection chose **k_min = 20**: every candidate (1, 5, 10, 20) passed all 35 common bar
+  readings, and 20 gave the narrowest intervals. Scale cells move from raw ~0.92 coverage to
+  ~0.96 (SE/SD ~1.02-1.05). D7 at 20 does not fire (lowest witness ATT6_0.9_noid att 0.938, a
+  filed F15 family). Results and provenance: `rows/X151/fixes/F18/d1/results.md` (+ json).
+- Library: `PROPENSITY_CALIBRATION_MIN_TREATED = 20` with the provisional inference.md sentence,
+  on `claude/x151-f18-calibrated-g` (targeted tests rerun at 20).
+- **Next:** step 5 (F5 multiplier joint re-read on the dev draws); settle review M5 before step
+  6; Q4/Q5 need the laptop.
+
 ### 2026-12-19 22:15Z (handoff note)
 
 - **Step 3 done** on cleverly-tmle `claude/x151-f18-calibrated-g` @ `26f467c0` (pushed; the PR

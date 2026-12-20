@@ -543,7 +543,7 @@ def timing(name: str, reps: int, jobs: int = 1) -> None:
 # Reading the output. The rule is fixed here before any development draw is read (RULE_VERSION);
 # selection reads the dev block only, and the held-out block is read only at a given k.
 
-RULE_VERSION: str = "1 (pending Eric's bar-reading card, 2026-12-19)"
+RULE_VERSION: str = "1 (Eric 2026-12-19 23:50Z: \"Read each bar with its SE\")"
 #: The readings the k_min rule's bars read: the study's gated calibration and coverage readings,
 #: its ATT pool's ATT readings, and EY1 and the ATE on the five scale cells (plan step 7).
 SCALE_BARS: tuple[str, ...] = ("ey1", "ate")
@@ -714,7 +714,21 @@ def select(per: dict[str, Any]) -> dict[str, Any]:
     ]
     # Aggregates read only the cells every candidate reads (no straddle exclusion), so the
     # candidates are compared like for like.
-    common = [(n, e) for n, e in readings if max(CANDIDATES) <= per[n]["t_R_q05"]]
+    # A reading with no supported fits under some variant (every fit labelled, as on the
+    # in-sample scale cell) has nothing to measure and is dropped for every candidate alike.
+    common = [
+        (n, e)
+        for n, e in readings
+        if max(CANDIDATES) <= per[n]["t_R_q05"]
+        and all(
+            per[n]["estimands"][e].get(f"k{k}", {}).get("n", 0) >= 3 for k in CANDIDATES
+        )
+    ]
+    out["unreadable"] = [
+        f"{n}:{e}"
+        for n, e in readings
+        if any(per[n]["estimands"][e].get(f"k{k}", {}).get("n", 0) < 3 for k in CANDIDATES)
+    ]
     out["bar_readings"] = len(readings)
     out["common_readings"] = len(common)
     unaffected, near_cut = [], []
