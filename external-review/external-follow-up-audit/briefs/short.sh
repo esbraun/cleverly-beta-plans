@@ -106,6 +106,7 @@ one() {
 case "$job" in
     gn|gs) source briefs/G-group.sh ;;
     gsummary) source briefs/G-summary.sh ;;
+    rmain-*) source briefs/R-windows.sh ;;
     evidence) source briefs/evidence.sh ;;
     scale2-*) limit_s=$3; source briefs/H-ladder-2.sh ;;
     scale1)
