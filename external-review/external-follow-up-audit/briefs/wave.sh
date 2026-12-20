@@ -69,6 +69,7 @@ case "$job" in
         uv venv --python 3.13 "$HOME/work/hospital"
         py=$HOME/work/hospital/bin/python
         uv pip install -p "$py" -e "$root[all]" numpy==2.5.5 pandas==3.1.2 scipy==1.18.1 scikit-learn==1.10.0 matplotlib==3.11.2 psutil==7.2.2
+        "$py" -c 'import cleverly; assert "/library/src/" in cleverly.__file__'
         mkdir runs/B1-1
         uv pip list -p "$py" --format freeze | grep -v "^cleverly" > runs/B1-1/packages.txt
         save_part packages runs/B1-1/packages.txt

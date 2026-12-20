@@ -17,7 +17,7 @@ SHA. From this directory run the following once on the respective workers.
   lock with ten minutes maximum. Require 0, 3 and 200 changes under the alternative,
   refusal in both codings below five and equal slopes and SEs with 200. Record ratios,
   warnings and departures in reviews/R/recoding.txt. Then dedicate the machine solely
-  to [B1-1](B1-1.md) in the original Python package versions. Run serial ATE then RR
+  to [B1-1](B1-1.md) in the original core numeric package versions. Run serial ATE then RR
   once, retaining the guard, stop rules and separate output, error and status files.
   Each unbuffered stage goes directly to the checkpoint file. Upload after each target.
 * Sol 6.2, three hours. `bash briefs/wave.sh pages "$sha"` executes [A-1](A-1.md)
