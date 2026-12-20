@@ -2245,7 +2245,7 @@ Observed `[1.422, 1.604]` versus the published `[1.422, 1.603]`. The ATE prints 
 
 ## Scale-envelope table
 
-These are grouped estimates of algorithmic work. For unmeasured methods the entries are planning dimensions only. A dash means unavailable. Journey sizes describe functional checks. Only the timed cells below have process-level measurements. Negative slopes for cached or short operations reflect noise and order effects. No hardware limit is inferred from them.
+The [algorithm derivations](external-follow-up-audit/H-theory.md) give the dimensions, paper sections and equations behind the estimator rows. These are grouped estimates of algorithmic work. For unmeasured methods the entries are planning dimensions only. A dash means unavailable. Journey sizes describe functional checks. Only the timed cells below have process-level measurements. Negative slopes for cached or short operations reflect noise and order effects. No hardware limit is inferred from them.
 
 | method or tool | natural complexity (n, p, own dims) | measured overhead exponent n / p | largest completed cell (n x p, learner) | peak RSS and design copies there | documented envelope agrees? | finding |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -2258,13 +2258,13 @@ These are grouped estimates of algorithmic work. For unmeasured methods the entr
 | Policies, shifts, stochastic and incremental interventions | score each policy over n, multiply by quadrature nodes or draws if integrated | — | n=1,250 shift journey | — | unjudged | — |
 | Learned rules, ranking and gain curves | train per split and candidate, evaluate n scores, sort n log n | — | 2k × 20 journey | — | unjudged | — |
 | Dose-response and point MSM | n per dose and bandwidth or integration point, projection in basis dimension | — | n=1,250 journey | — | unjudged | — |
-| Mediation | nuisance fits plus sum over mediator levels or simulations for each intervention | — | design refusal only in B6 | — | unjudged | EFA-010 |
+| Mediation | nuisance fits plus mediator summation, sampling or regression on observed mediators. Binary intermediate confounders can require both levels | — | design refusal only in B6 | — | unjudged | EFA-010 |
 | Auxiliary point IPW and outcome regression | nuisance fits plus n per arm | — | — | — | unjudged | — |
 | LTMLE, SDR | passes over risk sets at each visit and regime, weighted by history width and learner cost | — | LTMLE 10k × 100, 2 nodes L0 | 310.89 MiB, 5.57 incremental | LTMLE 12/12 fits | — |
-| Longitudinal MSM, blip, SNMM | visits × regimes × risk-set rows, regression in effect-model width | — | regimen MSM n=50,000 journey | — | unjudged | — |
+| Longitudinal MSM, blip, SNMM | risk-set rows by visit and regime, regression in effect-model width, triangular visit pairs for nested blips | — | regimen MSM n=50,000 journey | — | unjudged | — |
 | Longitudinal policies, IPSI, deep or pooled models | histories across visits × policies, training cost varies with architecture | — | — | — | unjudged | — |
 | G-formula and sequential baselines | visit recursion, multiply by simulated paths for Monte Carlo integration | — | — | — | unjudged | — |
-| Discrete survival, competing risks | risk sets × times × causes and interventions plus fits | — | 10k × 100, 2 times L0 | 309.57 MiB, 5.81 incremental | 10/10 fits | EFA-009 |
+| Discrete survival, competing risks | risk sets by time, cause and intervention plus fits. Separate backwards fits for every horizon can be quadratic in visits | — | 10k × 100, 2 times L0 | 309.57 MiB, 5.81 incremental | 10/10 fits | EFA-009 |
 | Exact time survival, RMST | n × distinct times for full prediction grid, integrate in time | — | n=100,000 journey, 4 times | — | unjudged | — |
 | Combined assessment / nuisance calibration | n × redraws per calibrated member plus other checks | 0.620 / -0.302 for battery | 300k × 100 and 100k × 300 L0 | — | first call understated in guide | EFA-006 |
 | Support / positivity | scan relevant arm weights, cached reads possible | 0.071 / -0.530 after assess | 300k × 100 and 100k × 300 L0 | — | cache order limits interpretation | — |

@@ -160,8 +160,11 @@ Next X230, order 213. Check current plans main first.
   Zero fits. Two backups verified, worker and disk removed. Independent review released history, fresh and main only.
   Reconcile records before each launch and hold all confirmations. Use the same revision after any release.
   Include the same archival directories as for dose-pilot in each sparse checkout.
+  Private namespace clear before first assignment. History started at 20:12 Pacific,
+  seven first-window chunks verified at 586d342e553. Environment matches pilot.
+  Next fresh, then main. Require review on any nonzero status or unresolved flags.
   [R-long](briefs/R-long.md) at 6463a64f87 needs two hours on its own worker.
-- The [second timing ladder](briefs/H-ladder-2.md) cleared review for controls
+- See the [primary-source estimator derivations](H-theory.md). The [second timing ladder](briefs/H-ladder-2.md) cleared review for controls
   and early batch only at 200b0c4459. Use 788fe1b41a00a224c0bc7f066ae5b2f068dba4b2,
   which additionally checks environment equality, handles unique environment
   records on replacement and requires the coordinator gate on recovery. The 15 control
