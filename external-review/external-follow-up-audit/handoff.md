@@ -44,7 +44,10 @@ X207 and order 190 were next. Check current plans main first.
   still assigned to one Sol-supervised worker. Never start a duplicate. Original
   prefix 0–7 stands. Both installs now have 8–64 and 66 verified and pushed.
   Three optional PyTorch examples on page 13 per install lack that documented extra.
-  Check live progress and reconcile later snapshots against runs/A-1 before reassignment.
+  Source page 65 hit the cell timeout and wheel 65 is active. Page 67 remains.
+  Preserve original timeouts. [A-3](briefs/A-3.md) at ed3d31f9870 needs a later
+  checkout that contains both timeouts, if observed, for the unfinished notebook.
+  Reconcile original results with probes/A/reconcile.py --partial.
 - [Short checks](briefs/short.md), commit 3130715f5da. Both workers completed,
   all snapshots verified and pushed and workers and disks removed. See
   [ties, dose and routes](runs/seams/). G pilot v1 held on design review, v2
@@ -67,17 +70,31 @@ X207 and order 190 were next. Check current plans main first.
   [the supervisor](briefs/G-group.sh). No confirmation authorized by this brief.
   Sol monitors, coordinator verifies and pushes incremental private snapshots.
   Check the exact per-index files and remote partials before any restart.
+  Through fffaaea52cc, GN ranges through 299 are complete and range 300:400
+  is in progress. GS through 111 is complete with the next 56 in progress.
+  Keep monitoring the GS lease. Neither worker may run a second assignment.
 - F evidence review ongoing. [Fixed-record probe](probes/F/evidence_replay.py)
   and [eight laws](probes/F/evidence_laws.py) await the [evidence wave](briefs/evidence.md)
-  at 5fe04d39d8232952791bab409a688cc28a4d7f23. Use the next available slot.
+  at c9e4e18698f8a5b8ea22f042772e8520028b8b6a. Use the next available slot.
+  This includes the [D checks](briefs/D-2.md) and [independent bootstrap
+  reproduction](reviews/D-bootstrap.md). Reconcile every table and warning.
+  A three-refit support issue awaits the independent output. Keep the ideal
+  rank example separate from any empirical coverage claim.
   Also covers page 13 with the optional extra, page 47 display differences
   and [B1-2](briefs/B1-2.md). No registered study reruns.
   Reviewed fixed evidence and examples at d27ec779148. The same worker will run
   the first [R batch](R-primary.md) for X146, X147 and X149 and the excluded
   [X151 smoke pilot](briefs/R-primary-sampling.md). Independent design review
   approved only the pilot at c2a06779055, with all main runs held. Check raw
-  label counts and withholds before any subsequent design review. X156
-  [policy cases](probes/R/primary_policy.py) remain unstarted.
+  label counts and withholds. The revised [main](briefs/R-primary-main.md)
+  specifies 70,100 attempts and has conditional approval pending the pilot,
+  driver smoke and a separate operational hold. The wrapper review required
+  bounded transfer, interruption, restoration and failure checks. Do not launch
+  the old wrapper. No confirmation until triggers and separate release.
+  A [fixed historical batch](briefs/historical.md) for X151, X152 and X156
+  at fc095021685 awaits a separate two-hour assignment. Retrieve archived
+  originals via the parent of each row's closing commit before deciding
+  whether reconstruction is necessary.
 - The [second timing ladder](briefs/H-ladder-2.md) cleared review for controls
   and early batch only at 200b0c4459. Use 788fe1b41a00a224c0bc7f066ae5b2f068dba4b2,
   which additionally checks environment equality, handles unique environment
