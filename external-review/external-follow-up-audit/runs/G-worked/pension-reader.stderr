@@ -1,0 +1,38 @@
+Traceback (most recent call last):
+  File "<worker>/audit/external-review/external-follow-up-audit/probes/G/worked.py", line 95, in <module>
+    {"dvds":msm,"pension":pension}[sys.argv[1]]()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "<worker>/audit/external-review/external-follow-up-audit/probes/G/worked.py", line 80, in pension
+    model = fit(f, cols, SEED + i, False)
+  File "<worker>/audit/external-review/external-follow-up-audit/probes/G/worked.py", line 21, in fit
+    random_state=seed).fit(f, treatment="a", outcome="y", covariates=cols).single()
+                       ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<worker>/work/library/src/cleverly/_warnings.py", line 386, in wrapper
+    result = func(*args, **kwargs)
+  File "<worker>/work/library/src/cleverly/learners/_keeping.py", line 259, in fit
+    return method(self, *args, **kwargs)
+  File "<worker>/work/library/src/cleverly/learners/_threads.py", line 468, in carried
+    return method(self, *args, **kwargs)
+  File "<worker>/work/library/src/cleverly/_cost_check.py", line 441, in wrapper
+    return fit(self, *args, **kwargs)
+  File "<worker>/work/library/src/cleverly/estimators/tmle.py", line 2615, in fit
+    return resolved._fit_prepared(prepared)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "<worker>/work/library/src/cleverly/estimators/tmle.py", line 2648, in _fit_prepared
+    return self._fit_prepared_levels(prepared, levels)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "<worker>/work/library/src/cleverly/estimators/tmle.py", line 2653, in _fit_prepared_levels
+    return TMLEResultSet({None: self._fit_single(prepared, intermediate_value=None)})
+                                ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<worker>/work/library/src/cleverly/estimators/tmle.py", line 4609, in _fit_single
+    preflight = self._single_preflight(data, intermediate_value)
+  File "<worker>/work/library/src/cleverly/estimators/tmle.py", line 5380, in _single_preflight
+    preflight = self._preflight_fit_configuration(data)
+  File "<worker>/work/library/src/cleverly/estimators/tmle.py", line 4252, in _preflight_fit_configuration
+    resolved = self._resolve_estimands_for_data(data)
+  File "<worker>/work/library/src/cleverly/estimators/tmle.py", line 5896, in _resolve_estimands_for_data
+    self._refuse_unbounded_cross_fitted_scale(data)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "<worker>/work/library/src/cleverly/estimators/tmle.py", line 6089, in _refuse_unbounded_cross_fitted_scale
+    raise CapabilityError.from_refusal(refusal)
+cleverly.exceptions.CapabilityError: a cross-fitted fit of a continuous outcome (y, family='gaussian') needs a declared q_bounds. With q_bounds=None the outcome scale is taken from every observed outcome, held-out rows included, so each fold's nuisance is fitted on a scale the rows it predicts helped set, and no shipped result covers that scale (docs/technical-reference/cv-tmle.md, fold and outcome-scale rules). Declare the known outcome support (Targeting(q_bounds=(lower, upper))). Without a known finite support, fit in sample with cross_fit=False on the engine (CrossFitting(enabled=False))
