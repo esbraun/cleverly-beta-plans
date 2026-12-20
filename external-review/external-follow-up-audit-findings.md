@@ -6,7 +6,7 @@
 - PyPI version checked: 0.2.11 in A. All other probes used the pinned 0.2.11 source.
 - Machine: Windows 11 build 26300, 10 cores / 16 logical processors, 31.7 GiB RAM. Python 3.13.18, NumPy 2.5.5, pandas 3.1.2, SciPy 1.18.1, scikit-learn 1.10.0, CatBoost 1.2.10, LightGBM 4.7.0, PyArrow 26.0.1, polars 2.2.0, matplotlib 3.11.2. Native BLAS, MKL and OpenMP threads set to 1.
 - Continuation: Debian 12 x86-64, eight vCPUs, 32 GiB, one thread per numerical library. See [independent replay](external-follow-up-audit/runs/wave-hospital.txt), [hospital environment](external-follow-up-audit/runs/B1-1/packages.txt) and [pages](external-follow-up-audit/runs/wave-pages.txt) for separate package versions.
-- Time spent: about 1.5 hours for the initial pass, then 16 hours 44 minutes through 08:51 Pacific on December 20. The coverage table records which checks are complete and where work remains.
+- Time spent: about 1.5 hours for the initial pass, then 16 hours 46 minutes through 08:53 Pacific on December 20. The coverage table records which checks are complete and where work remains.
 
 ## Summary
 
@@ -6353,21 +6353,21 @@ Run `python -B external-review/external-follow-up-audit/probes/R/variants.py` fo
 | X172-F10 | Related W-only control refused. Both archived calls pending. | Yes, treatment alias produces a contradictory explanation | EFA-012 |
 | X172-F11 | Archived array, series and frame keys separated | Four printed collisions separated on pandas and polars. Copies matched | — |
 | X173-F1 | Related checks 2 passed, full replay unverified | No failure in related ten-draw and loose-band cases | — |
-| X173-F5 | Related checks 4 passed, full replay unverified | Unverified | — |
+| X173-F5 | [Cold checks](external-follow-up-audit/R-res-late-pilot-results.md) at 100k excluded pairwise before selection fits | Category also excluded spline, codes retained spline. Only small positive finished | — |
 | X175-F1 | Reconstructed stratum benchmark matched an independent short fit. Original sample pending. | No for binary or weighted outcomes | — |
-| X175-F2 | Related checks 1 passed, full replay unverified | Unverified | — |
+| X175-F2 | [20k × 100](external-follow-up-audit/R-res-late-pilot-results.md) separation and full calibration increments under four designs | 10k benchmark pilot only. Original 100k unresolved | — |
 | X176-F1 | Related checks 2 passed, full replay unverified | Unverified | — |
 | X176-F2 | Related checks 1 passed, full replay unverified | Unverified | — |
 | X176-F3 | Related checks 4 passed, full replay unverified | Unverified | — |
 | X176-F4 | Related checks 4 passed, full replay unverified | Unverified | — |
-| X177-F4 | Related checks 63 passed, full replay unverified | Unverified | — |
+| X177-F4 | [Four cold calls](external-follow-up-audit/R-res-late-pilot-results.md) below current prices | Matched three- and five-arm inputs. No larger replay | — |
 | X178-F1 | Related checks 28 passed, full replay unverified | Unverified | — |
 | X178-F2 | Related checks 1 passed, full replay unverified | Unverified | — |
 | X178-F3 | Related checks 4 passed, full replay unverified | Unverified | — |
 | X179-F1 | [Cold GLM checks](external-follow-up-audit/R-res-late-pilot-results.md) ran. Default library cost unresolved | [Drift and swaps](external-follow-up-audit/R-swap-warning-results.md) repeated dose warnings | EFA-108 (separate output issue) |
-| X179-F4 | Unrun | Unverified | — |
-| X179-F7 | Unrun | Unverified | — |
-| X181-F4 | Related checks 101 passed, full replay unverified | Unverified | — |
+| X179-F4 | [100k point](external-follow-up-audit/R-res-late-pilot-results.md) preview used synthetic calibration only. Execution added 542 MB | One projection and 22 of 399 redraws. No matched fit wall | — |
+| X179-F7 | [5k × 100](external-follow-up-audit/R-res-late-pilot-results.md) previews used no analyst-data projection | Three and five nodes below stated bounds but exceeded fit cost cold. No warm verdict | — |
+| X181-F4 | [10k × 100](external-follow-up-audit/R-res-late-pilot-results.md) balance 3.304 s vs fit 1.093 s. Original 100k unresolved | Calibration 14.024 s. Sequence cold only, no isolated warm conclusion | — |
 | X182-F5 | [Three historical p13 replays](external-follow-up-audit/R-bounds-next-history-results.md), all experimental. Both fixed-bound numerical summaries matched. Auto coverage changed from .920 to .960 on 200 draws. | p12 label replay pending. Original p13 support label absent. [New draws](external-follow-up-audit/R-bounds-next-main-results.md) gave 0/4,000 supported per setting, three all-experimental coverage alarms and no confirmation trigger. | — |
 | X182-F7 | Related checks 5 passed, full replay unverified | Unverified | — |
 | X182-F10 | Related checks 1 passed, full replay unverified | Unverified | — |
