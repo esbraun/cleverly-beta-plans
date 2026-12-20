@@ -56,7 +56,10 @@ for EFA-051–053 at report ceecd663b0d. [PR #1753](https://github.com/esbraun/c
 merged X237–X238 for EFA-054–055 at report a47660fd6e6.
 [PR #1754](https://github.com/esbraun/cleverly-beta-plans/pull/1754) merged
 X239–X242 for EFA-056–059 and the extension to X221 at report 2b621e23df0.
-All 59 queued, including 17 S1 and six S2. Next X243, order 226. Check main first.
+[PR #1755](https://github.com/esbraun/cleverly-beta-plans/pull/1755) merged
+X243–X244 for EFA-060–061 at 49c40ce3c8f. [PR #1756](https://github.com/esbraun/cleverly-beta-plans/pull/1756)
+merged X245–X246 for EFA-062–063 at 28dfcd9a7eb. All 63 queued,
+including 17 S1 and six S2. Next X247, order 230. Check main first.
 
 - The interrupted work is preserved at 2ecef9f4e98. G.md supersedes G-startup.md.
   Keep Windows, [first Linux replay](runs/R-cloud/) and [independent witness](reviews/R/)
@@ -401,6 +404,32 @@ All 59 queued, including 17 S1 and six S2. Next X243, order 226. Check main firs
   a468f449a2253aea5d0f750d0a8e079e1c9f2c02 with worker SHA as argument.
   Expect 16 records. Use the separate stage without pooling or retesting
   bias or direct alarms. Obtain independent review.
+
+## Checkpoint near 23:41 Pacific
+
+- [G10](runs/evidence/scope-g10.jsonl) at 6894259717f has all three
+  supported returns. The categorical contrast emitted its own sparse
+  influence warning. The efficiency caveat appeared on the continuous
+  fits only. [Auxiliary reporting](C-auxiliary-results.md) verified
+  at 254b72fa06d. Both jobs had two packets each, exit zero, empty
+  stderr and their VMs and disks removed.
+- [Residual D reader](briefs/D-scope-residual.md) at 9a6fc0891ae is on
+  hold for independent review and fixes. Require a new gate before any
+  dispatch. The held reader has no results.
+- The [separate w25 reader](runs/E-plus-confirm/read.jsonl)
+  completed at 6195273b47a, 16 records, both packets verified and VM
+  and disk removed. [Independent review](reviews/E-plus-confirm-challenge.md)
+  confirms the coverage alarm at 18,798/20,000. Extend X237 after
+  independent numerical checks. Two [preflighted](reviews/E-plus-second-preflight.md)
+  one-hour assignments at d3d163d4713a3d089aa17b710da72e0d8d433e53
+  are cleared. Use e-plus-confirm-recount and e-plus-guide,
+  separate fresh workers with the original seeds, no repeated samples.
+  Four recount records and seven guidance records. Check the controls
+  separately from the shell status.
+- Twin-b started at 23:28 Pacific. Range 250:350 verified. X158 a2
+  verified through 840. Check the current deposits before new work.
+  X182 historical replay verified at c0303ef0d54, all three original commands and ten packets with no repeat. Local SSH process returned a negative code after remote exit zero. The second status check is separate from replay. Preserve the original
+  failed pilot and assess history without an alarm.
 
 ## Outstanding
 
