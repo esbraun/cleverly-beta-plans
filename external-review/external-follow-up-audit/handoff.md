@@ -1081,6 +1081,12 @@ The capped recovery at a7dd00f0e05 returned zero, two authenticated packets, mat
 
 Authorize only [synthetic H2 reader controls](briefs/H-post-final.md) at 3e821dec49d8913736470ceda6af5eb2136c94d4 after [review](reviews/H-post-final-implementation.md), one hour, launcher label efa-hfinal-check-a, job scale-routes-hfinal-check-a, argument check, subject to fresh launcher checks. No earlier prefix. Require two records, verified termination and independent review. No live read until R1 and private state reconcile.
 
+### 20 Dec, 05:38 Pacific · roadmap and early work
+
+[EFA-108](R-swap-warning-results.md) reported at a6e0b2c8b58. [Plans PR #1773](https://github.com/esbraun/cleverly-beta-plans/pull/1773) merged X291 at 5ede717f4a061d013ac0d841a3808c0c3d474cd8 after independent review and green plans-check. All 108 confirmed findings have one priority row each, X184–X291. Next free EFA-109 / X292, order 275. Scorecard dbffbc40bb4 corrects the Gaussian cell 5 placement and separates missingness tilts. A final review suggested independently reproducing the exact saved public examples of EFA-048, 054 and 055 in addition to the completed recounts. No new draws or Monte Carlo screens.
+
+Early search d1983428daa finished four cases with five verified packets, worker and disk gone. Rank next. H1 p-edge through tilt, default R1 numeric in progress. [H supplement](briefs/H-supplement-design.md) 1a under preparation, no release. The R1 timing tree must be fully restored before live reading or pricing the next subset. Current short.sh differs from the initial quote. Preserve and verify the approved digest against its original SHA and use a fresh reviewed price for any subsequent order.
+
 ## Outstanding
 
 [Coverage review through EFA-048](reviews/protocol-gaps.md) distinguishes
