@@ -138,8 +138,11 @@ Block C by part: C-a 10.4, C-b 8.9, C-c 50.5, C-d 0.8, C-e 3.1, C-f 0.2. C-c run
   would save 0 (step 2), 7.4 (step 3) and 11.9 (step 4).
 - Plan 5.3 would apply step 1 without a new decision. But card O-1 chose full size because the
   dropped laws hold the sparse-share keys the floor table is derived on.
-- So the run brief is not written. The cost goes back to the row thread for a decision: run descoped
-  by step 1, or raise C's cap to about 75.
+- So the run brief was first withheld, and the cost went back to the row thread for a decision:
+  run descoped by step 1, or raise C's cap.
+- `runner-brief.md` is now a **DRAFT** that assumes the card raises C's cap to 76 core-h at full
+  size. It is pending that card and the implementation review. At finalization, `CAPS["C"]`
+  becomes 76 (this commit still holds 70), and `RUN` and `D2_REV` are filled in.
 
 Checks:
 
@@ -151,9 +154,9 @@ Checks:
   as such.
 - Witness J = 6: 24 of 24 fits shown and unlabelled. That is over half, so J = 6 keeps 600 draws a
   block.
-- Heavy-weight cells: the smallest arm c_S per record has quantiles (min, median, max) of
-  3.2/7.8/9.3 on `W_heavy` and 4.1/6.7/10.2 on `W_heavy_cl`, below the 8-15 target. A probe at
-  sig = 1.6 and 1.8 did not settle it on 6 draws, so sig is still 2.0 (open item).
+- Heavy-weight cells: at the smoke's sig = 2.0, the smallest arm c_S per record had quantiles (min,
+  median, max) of 3.2/7.8/9.3 on `W_heavy` and 4.1/6.7/10.2 on `W_heavy_cl`. sig is now 0.9
+  (`HEAVY_SIG`, chosen by `heavy-probe`; see "W_heavy" below).
 - The first smoke pass found three harness errors, all fixed before the C pass:
   - A withheld estimate (fewer than 3 effective clusters, or an arm with too few rows) raised on
     `std_error`. It now reads as not shown.
@@ -186,12 +189,33 @@ The mar law's truths gained the rr and or contrasts that I8 reads, derived from 
 - **Compact block C records.** Each block C record stores, per candidate, the distinct
   `[SE, covered, labelled, concentrated]` row read against the truth at fit time. The SE is the
   half-width over the t quantile. The k20 record keeps the interval and counts in full. On the smoke
-  that is about 7 KB of gzip a draw. Block C's 136,800 draws would be about 1 GB, and S′ about
-  155 MB: a storage load for the output branches.
+  that is about 7.5 KB of gzip a draw.
+- **Storage.** On the smoke's records, the run writes about 1.2 GB of gzip over both shards: S 146,
+  W 25, H 8 and C 1,024 MB. That is about 600 MB a shard, in about 3,960 files of at most 0.35 MB.
+  Uncompressed it would be 6.9 GB, so `_unit` now gzips each unit as soon as its 25 draws are in
+  (through a `.tmp` name, so a kill never leaves a torn `.gz` that reads as complete).
+  `runner-brief.md`, "Storage", proposes a slimmer block C record (0.75 or 0.62 of the size) that
+  keeps every field `d2_select` reads, should the row thread want it.
 - **Block C's width reading.** It reads the few-cluster clause 2 as the studies do: mean shown SE
   over the SD of the shown points (`few_cluster_moments.se_ratio`). It takes a 2,000-resample
   bootstrap 99% upper end per cell. A J-band counts as one cleared I1 red only when every family
   and estimand in it reads ≤ 1.20 there. The C-e SE/SD floor at J ∈ {40, 44} is read on the same
   ratio.
-- **W_heavy.** `sig` is 2.0. The smoke reads c_S below the 8-15 target (above), so it must be
-  tuned before the run.
+- **W_heavy and W_heavy_cl: sig = 0.9, and the plan's design premise does not hold.** Plan 5.3
+  asks for c_S 8-15 "at c_lab in the hundreds", so that the df cap binds on supported fits.
+  - In the library the label count is `arm_variance_share(w/g)` = (Σh²)²/Σh⁴ with h = w/g, and
+    c_S = 1/Σq² with q ∝ w²/g² = h². **On row-level weights the two are the same number.** No sig
+    gives c_S in 8-15 with c_lab above F = 20.
+  - `heavy-probe 0.8,0.9,1.0,1.1 24` (24 draws a cell and sig, 2.4 core-min; output in
+    `HEAVY_PROBE` in the harness) picks sig = 0.9. It puts the median c_S of the smaller arm (the
+    ATE's count, the control arm) at 12.4 unclustered and 11.7 clustered. The treated arm reads
+    37 and 28.
+  - At that sig, 67% (unclustered) and 79% (clustered) of the smaller arm's fits carry the
+    `sparse_arm_plugin` label. The unlabelled ones have c_lab ≥ 20 and so c_S ≥ 20, where the cap
+    is not tight. The clustered cell's c_S counts clusters while c_lab counts rows, so there the
+    cap can bind (c_S 28 against c_lab 42 on the treated arm).
+  - So the unclustered cell's 5.5 coverage and SE/SD bars read few supported fits and cannot test
+    the df cap. Weights constant within clusters would give c_lab about M = 20 times c_S on the
+    clustered law (c_S 10, c_lab about 200), which is the plan's intended regime. That needs a law
+    option in `sparse_arm_support_laws`, a library-repository change, so it is left to the review.
+

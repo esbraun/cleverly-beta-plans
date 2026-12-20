@@ -1034,7 +1034,8 @@ selected by the study; each one's studies move only through step 7's regeneratio
 
 The harness (`d2_select.py`) implements these, and `impl-notes.md` records the step 5a and 5b
 implementation and its departures. The timing smoke projects block C at about 74 core-h at full
-size, over its 70 cap, so the run brief waits on a decision (`impl-notes.md`, "Timing smoke").
+size, over its 70 cap. `runner-brief.md` is a draft that assumes the cap is raised to 76, pending
+that card and the implementation review (`impl-notes.md`, "Timing smoke").
 
 **O-1. Approve step 5c's development run at about 113 core-hours?**
 
