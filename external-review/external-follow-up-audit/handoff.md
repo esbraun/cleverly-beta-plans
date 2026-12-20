@@ -431,6 +431,23 @@ including 17 S1 and six S2. Next X247, order 230. Check main first.
   X182 historical replay verified at c0303ef0d54, all three original commands and ten packets with no repeat. Local SSH process returned a negative code after remote exit zero. The second status check is separate from replay. Preserve the original
   failed pilot and assess history without an alarm.
 
+## Independent checks after 23:45 Pacific
+
+- [X182 new sampling](R-bounds-next-main-results.md) fully verified at
+  312cfb2154d, 400 chunks, 16 packets and 20,000 issued intervals.
+  No supported issues. [Review](reviews/X182-main-challenge.md)
+  confirmed three pooled alarms were experimental only. No 4R trigger.
+  The second historical SSH check was clean. Both workers and disks
+  were removed.
+- The [w25 recount](runs/E-plus-confirm/recount.jsonl) at 5e11fa9de66
+  independently matched all 16 readout records. The guide probe is next.
+  The [residual reader](reviews/D-residual-preflight.md) was corrected
+  and cleared at e30cbfc4dbeb2cf451a3b652b016bee7a4bc90d9, 29 controls.
+  Run support-scope-residual with both the four tables and main packet.
+  The [public memory comparison](briefs/F-public-memory.md)
+  at ef2d9350b43 awaits separate review. The crossings arm needs its
+  reviewed scripts before use.
+
 ## Outstanding
 
 [Coverage review through EFA-048](reviews/protocol-gaps.md) distinguishes

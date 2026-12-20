@@ -1,6 +1,6 @@
 # X182-F5 p13 · Interval issuance and coverage on new draws
 
-All 20,000 fits issued experimental intervals. **None issued a supported interval.** Three of five settings crossed the coverage alarm threshold for all issued intervals. All three displayed the truncation limitation and emitted Python warnings. The audit protocol calls for reporting these results in the scorecard. They establish no new supported-interval defect. Calibration conditional on support is still unknown.
+All 20,000 fits issued experimental intervals. **None issued a supported interval.** Three of five settings crossed the coverage alarm threshold for all issued intervals. All three recorded the truncation limitation in support metadata and emitted Python warnings. The audit protocol calls for reporting these results in the scorecard. They establish no new supported-interval defect. Calibration conditional on support is still unknown.
 
 ## Protocol and provenance
 
@@ -35,3 +35,5 @@ Each setting issued 4,000 of 4,000. Its all-issued and experimental groups coinc
 The reported errors are signed estimate minus truth. Only the two omitted models exceeded three bias MCSEs. Both signed controls passed in all five settings. Moving endpoints 75% toward the estimate gave 1,191, 1,109, 1,774, 1,763 and 1,494 hits respectively. Each upper 99% limit fell below .948 and each decline exceeded five percentage points. The original coverage upper limits for both tight settings and the mild one also fell below .948. The automatic setting with omission has a point estimate below .95, but the upper endpoint .95502 exceeds the confirmation window. No group triggered another sample. The two automatic coverage screens supply no positive calibration guarantee.
 
 The sparse-arm and truncation qualifications matter independently of whether a Python warning was emitted. In particular, interpreting the warning counts as the number of experimental results would undercount both automatic settings.
+
+The [independent review](reviews/X182-main-challenge.md) confirmed both signed bias signals, the three experimental-only coverage alarms and the absence of a confirmation trigger. The recorded reasons and warnings were checked without rendering the summaries.
