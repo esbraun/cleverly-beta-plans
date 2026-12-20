@@ -18,7 +18,7 @@ git -C library config remote.origin.promisor true
 git -C library config remote.origin.partialclonefilter blob:none
 paths=(src)
 if [[ $job == a-availability ]]; then paths+=(docs/user-guide); fi
-if [[ $job == g-band-fixed || $job == dose-pilot || $job == dose-smoke || $job == rmain-dose-* || $job == rmid-* ]]; then paths+=(tests/studies); fi
+if [[ $job == g-band-fixed || $job == g-density-review || $job == g-band-pilot || $job == dose-pilot || $job == dose-smoke || $job == rmain-dose-* || $job == rmid-* ]]; then paths+=(tests/studies); fi
 if [[ $job == verify-sampling ]]; then paths+=(tests/unit tests/studies); fi
 if [[ $job == pages ]]; then paths+=(docs tests/unit); fi
 if [[ $job == a-narration ]]; then paths+=(tests/canonical/tmle3); fi
@@ -119,7 +119,7 @@ one() {
         sleep 0.25
     done
     wait "$child" || { local code=$?; if [[ $rc == 0 ]]; then rc=$code; fi; }
-    if [[ $job == dose-pilot || $job == auxiliary || $job == f-memory || $job == f-node || $job == a-narration || $job == a-availability || $job == tilt-iquit || $job == g-band-fixed || $job == postfit || $job == crossings || $job == dose-support-plan || $job == e-plus-pilot || $job == e-plus-read || $job == e-plus-display || $job == e-plus-recount || $job == e-plus-confirm-read || $job == support-scope-fixed || $job == support-scope-supplement || $job == support-scope-residual || $job == e-plus-confirm-recount || $job == e-plus-guide || $job == support-new-targets || $job == support-review-targets || $job == support-g10 || $job == support-limits || $job == dose-recount || $job == rmid-* || $job == res-early-* || $job == res-late-* || $job == scale-threads ]] && kill -0 -- "-$child" 2>/dev/null; then
+    if [[ $job == dose-pilot || $job == auxiliary || $job == f-memory || $job == f-node || $job == a-narration || $job == a-availability || $job == tilt-iquit || $job == g-band-fixed || $job == g-density-review || $job == g-band-pilot || $job == postfit || $job == crossings || $job == dose-support-plan || $job == e-plus-pilot || $job == e-plus-read || $job == e-plus-display || $job == e-plus-recount || $job == e-plus-confirm-read || $job == support-scope-fixed || $job == support-scope-supplement || $job == support-scope-residual || $job == e-plus-confirm-recount || $job == e-plus-guide || $job == support-new-targets || $job == support-review-targets || $job == support-g10 || $job == support-limits || $job == dose-recount || $job == rmid-* || $job == res-early-* || $job == res-late-* || $job == scale-threads ]] && kill -0 -- "-$child" 2>/dev/null; then
         # GNU timeout --foreground stops the parent only. This group is the isolated probe.
         kill -KILL -- "-$child" 2>/dev/null || true
         if [[ $rc == 0 ]]; then rc=78; fi
@@ -151,6 +151,35 @@ case "$job" in
         one bounds-next-smoke runs/R-bounds/next-smoke 150 probes/R/bounds_next.py smoke "$2"
         test "$(cat runs/R-bounds/next-smoke.status)" = 0 ;;
     rmain-boundsnext-*) export R_DEST="$dest"; exec "$py" -B -u probes/R/bounds_next_worker.py "$root" "$SECONDS" "$@" ;;
+    g-density-review)
+        test -f "$root/tests/parallel.py"
+        test -f "$root/tests/studies/refuter_calibration_band.py"
+        export PYTHONPATH="$root:$root/src" VECLIB_MAXIMUM_THREADS=1
+        mkdir -p runs/evidence
+        one g-density-review runs/evidence/g-density-review 900 probes/G/density_review.py
+        test "$(cat runs/evidence/g-density-review.status)" = 0
+        test -z "$(git -C "$root" status --porcelain)" ;;
+    g-band-pilot)
+        test -f "$root/tests/parallel.py"
+        test -f "$root/tests/studies/refuter_calibration_band.py"
+        export PYTHONPATH="$root:$root/src" VECLIB_MAXIMUM_THREADS=1
+        mkdir runs/G-band-pilot
+        echo "pilot-setup-seconds $SECONDS"
+        for gb_cell in PJ1 LJ1 summary; do
+            mkdir "runs/G-band-pilot/$gb_cell"
+            for gb_i in 0 1 2; do
+                if [[ $gb_cell == summary && $gb_i != 0 ]]; then continue; fi
+                gb_cap=$((2600 - SECONDS))
+                (( gb_cap > 40 )) || exit 75
+                gb_limit=$((gb_cap - 25))
+                gb_base="runs/G-band-pilot/$gb_cell/$gb_i"
+                one "gb-${gb_cell,,}-$gb_i" "$gb_base" "$gb_cap" \
+                    probes/G/band_pilot_watch.py "$gb_cell" "$gb_i" "$2" "$root" "$gb_limit"
+                test "$(cat "$gb_base.status")" = 0
+            done
+        done
+        echo "pilot-total-seconds $SECONDS"
+        test "$SECONDS" -lt 2700 ;;
     g-band-fixed)
         test -f "$root/tests/parallel.py"
         test -f "$root/tests/studies/refuter_calibration_band.py"
