@@ -135,6 +135,13 @@ case "$job" in
         mkdir runs/R-dose
         one dose-pilot runs/R-dose/pilot 900 probes/R/dose.py pilot "$root"
         test "$(cat runs/R-dose/pilot.status)" = 0 ;;
+    finalslice-*) source probes/R/final_slice.sh ;;
+    verify-sampling)
+        test -f runs/R-primary-main/logs/rmain-a/known-summary.status
+        test -f runs/R-primary-main/logs/rmain-confirm-a/tail15-summary.status
+        mkdir runs/R-verify
+        one x151-check runs/R-verify/independent 420 reviews/X151-verify.py
+        test "$(cat runs/R-verify/independent.status)" = 0 ;;
     long-*) source probes/R/long.sh ;;
     policy-*) source probes/R/policy.sh ;;
     rscale-*) source probes/R/scale.sh ;;
