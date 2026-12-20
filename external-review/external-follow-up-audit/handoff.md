@@ -1218,6 +1218,32 @@ receipts verified at bd1724c3013. Follow each gate, verify full order and
 reconcile host, signatures and inputs. H1 L1 100k by 1,000 mediation
 in progress with inflight receipt. 38 hours unreserved, all assigned.
 
+## 08:42 Pacific · Session recovery
+
+Host restart after 07:15. [X216](https://github.com/esbraun/cleverly-beta-plans/pull/1779)
+merged at 64778feb9adad447f5f162d656fc94f7538bd66c. X164, X165-F2
+and three X172 replays in [bootstrap checks](R-long-bootstrap-results.md).
+Long-all zero exit, 13 verified packets and no remaining worker or disk.
+Retain 25 deliberate step-bound warnings. Five remaining long-all parts
+need interpretation. [Riesz cases](R-recovered-effects-results.md)
+and [growth challenge](reviews/R-sieve-growth-challenge.md) retained.
+R-126 and R-127 await disposition, next EFA-118, X301.
+
+Recovered #65 and #180 at c6746989e35 and c56c4023968. Zero exits,
+no active Python. Eleven and 173 verified packets respectively.
+Eight L1 cells completed with matching inflight prefixes. All 56 H2
+order entries completed with matching verification digests. VMs and
+disks gone. Need independent H2 interpretation and final disposition
+file before the approved GCP reader. No H2 timing retries.
+Finalslice-all #35 was ready with empty home and no checkpoints.
+Dispatched once on original lease. Eleven verified packets through
+df503d28952. Supervisor exit zero. Bands stopped at obsolete
+minimum_draws= after one record. Preserve partial, no repeat. Nine
+other cases exit zero. Clusters emitted a positivity warning.
+Verify retirement. Joint L1 #66 launched at original pin. Monitor
+through completion, six outcomes then reader. B2 d and remaining
+assignments retain reviewed pins. No spare budget.
+
 ## Outstanding
 
 [Coverage review through EFA-048](reviews/protocol-gaps.md) distinguishes
