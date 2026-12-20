@@ -6,7 +6,7 @@
 - PyPI version checked: 0.2.11 in A. All other probes used the pinned 0.2.11 source.
 - Machine: Windows 11 build 26300, 10 cores / 16 logical processors, 31.7 GiB RAM. Python 3.13.18, NumPy 2.5.5, pandas 3.1.2, SciPy 1.18.1, scikit-learn 1.10.0, CatBoost 1.2.10, LightGBM 4.7.0, PyArrow 26.0.1, polars 2.2.0, matplotlib 3.11.2. Native BLAS, MKL and OpenMP threads set to 1.
 - Continuation: Debian 12 x86-64, eight vCPUs, 32 GiB, one thread per numerical library. See [independent replay](external-follow-up-audit/runs/wave-hospital.txt), [hospital environment](external-follow-up-audit/runs/B1-1/packages.txt) and [pages](external-follow-up-audit/runs/wave-pages.txt) for separate package versions.
-- Time spent: approximately 1.5 hours for the first pass and 8 hours 20 minutes of continuation through 00:27 Pacific on December 20. Workstreams in progress include A, B1–B6, C, D, E, F, G, H1, H2 and R, with partial scope as recorded below.
+- Time spent: approximately 1.5 hours for the first pass and 8 hours 43 minutes of continuation through 00:50 Pacific on December 20. Workstreams in progress include A, B1–B6, C, D, E, F, G, H1, H2 and R, with partial scope as recorded below.
 
 ## Summary
 
@@ -81,6 +81,8 @@ I would not rely on a `supported` label alone for a high-stakes decision. In two
 | EFA-075 | S3 | confirmed | seam | SUPPORT | Pooled DR-TMLE limits quote superseded uncertainty measurements for cells that still fail |
 | EFA-076 | S3 | confirmed | seam | SUPPORT | Four support rows retain warnings for cells that now pass |
 | EFA-077 | S3 | confirmed | seam | DOCS | Five method pages give earlier readings as current results |
+| EFA-079 | S3 | confirmed | seam | REFUTE | The longitudinal band placebo narrative understates the rejection count |
+| EFA-080 | S3 | confirmed | seam | REFUTE | The validation reference incorrectly promises a descriptive reading after a classifier change |
 | EFA-044 | S4 | confirmed | seam | SUPPORT | Rounding makes a dose support floor appear smaller than itself |
 | EFA-013 | S4 | confirmed | seam | DOCS | Two examples print an outdated upper confidence limit |
 | EFA-065 | S4 | confirmed | seam | DOCS | The introductory assessment omits a deferred learner check |
@@ -95,7 +97,7 @@ I would not rely on a `supported` label alone for a high-stakes decision. In two
 
 **Finding map**
 
-E-001 → EFA-001 · D-001 → EFA-002 · C-001 → EFA-003 · A-003 → EFA-004 · G-001 → EFA-005 · H2-001 → EFA-006 · A-001 → EFA-007 · B3-001 → EFA-008 · B5-001 → EFA-009 · B6-001 → EFA-010 · C-002 → EFA-011 · G-002 → EFA-012 · A-002 → EFA-013 · B5-201 → EFA-014 · B3-201 → EFA-015 · R-101 → EFA-016 · B2-101 → EFA-017 · B3-101 → EFA-018 · C-101 → EFA-019 · H2-101 → EFA-020 · B6-101 → EFA-021 · B6-102 → EFA-022 · B6-103 → EFA-023 · D-002 → EFA-024 · F-001 → EFA-025 · F-002 → EFA-026 · F-003 → EFA-027 · D-004 → EFA-028 · D-006 → EFA-029 · R-102 → EFA-030 · R-103 → EFA-031 · R-104 → EFA-032 · D-003 → EFA-033 · D-005 → EFA-034 · D-007 → EFA-035 · D-008 → EFA-036 · D-009 → EFA-037 · D-010 → EFA-038 · D-011 → EFA-039 · D-012 → EFA-040 · R-105 → EFA-041 · R-106 → EFA-042 · R-107 → EFA-043 · R-108 → EFA-044 · R-109 → EFA-045 · R-110 → EFA-046 · R-111 → EFA-047 · R-112 → EFA-048 · D-013 → EFA-049 · R-113 → EFA-050 · D-014 → EFA-051 · D-015 → EFA-052 · D-016 → EFA-053 · E-002 → EFA-054 · E-003 → EFA-055 · D-017 → EFA-056 · D-018 → EFA-057 · D-019 → EFA-058 · D-020 → EFA-059 · D-021 → EFA-060 · D-022 → EFA-061 · C-102 → EFA-062 · C-103 → EFA-063 · E-004 → EFA-064 · A-101 → EFA-065 · A-102 → EFA-066 · A-103 → EFA-067 · C-104 → EFA-068 · C-105 → EFA-069 · C-106 → EFA-070 · C-107 → EFA-071 · A-104 → EFA-072 · A-105 → EFA-073 · A-106 → EFA-074 · D-023 → EFA-075 · D-024 → EFA-076 · D-025 → EFA-077 · D-026 → EFA-078
+E-001 → EFA-001 · D-001 → EFA-002 · C-001 → EFA-003 · A-003 → EFA-004 · G-001 → EFA-005 · H2-001 → EFA-006 · A-001 → EFA-007 · B3-001 → EFA-008 · B5-001 → EFA-009 · B6-001 → EFA-010 · C-002 → EFA-011 · G-002 → EFA-012 · A-002 → EFA-013 · B5-201 → EFA-014 · B3-201 → EFA-015 · R-101 → EFA-016 · B2-101 → EFA-017 · B3-101 → EFA-018 · C-101 → EFA-019 · H2-101 → EFA-020 · B6-101 → EFA-021 · B6-102 → EFA-022 · B6-103 → EFA-023 · D-002 → EFA-024 · F-001 → EFA-025 · F-002 → EFA-026 · F-003 → EFA-027 · D-004 → EFA-028 · D-006 → EFA-029 · R-102 → EFA-030 · R-103 → EFA-031 · R-104 → EFA-032 · D-003 → EFA-033 · D-005 → EFA-034 · D-007 → EFA-035 · D-008 → EFA-036 · D-009 → EFA-037 · D-010 → EFA-038 · D-011 → EFA-039 · D-012 → EFA-040 · R-105 → EFA-041 · R-106 → EFA-042 · R-107 → EFA-043 · R-108 → EFA-044 · R-109 → EFA-045 · R-110 → EFA-046 · R-111 → EFA-047 · R-112 → EFA-048 · D-013 → EFA-049 · R-113 → EFA-050 · D-014 → EFA-051 · D-015 → EFA-052 · D-016 → EFA-053 · E-002 → EFA-054 · E-003 → EFA-055 · D-017 → EFA-056 · D-018 → EFA-057 · D-019 → EFA-058 · D-020 → EFA-059 · D-021 → EFA-060 · D-022 → EFA-061 · C-102 → EFA-062 · C-103 → EFA-063 · E-004 → EFA-064 · A-101 → EFA-065 · A-102 → EFA-066 · A-103 → EFA-067 · C-104 → EFA-068 · C-105 → EFA-069 · C-106 → EFA-070 · C-107 → EFA-071 · A-104 → EFA-072 · A-105 → EFA-073 · A-106 → EFA-074 · D-023 → EFA-075 · D-024 → EFA-076 · D-025 → EFA-077 · D-026 → EFA-078 · G-003 → EFA-079 · G-004 → EFA-080
 
 ## Confidence scorecard
 
@@ -133,7 +135,7 @@ A “no” with insufficient evidence means I would withhold clearance. A journe
 | Omitted-variable benchmarking | with stated caveats | exact center, grid and 401(k) point bounds agree within fit | wrong denominator in guide | no | EFA-005 |
 | Marginal sensitivity and missingness tilts | with stated caveats | exact examples and catheterization crossings | zero or neutral settings agree | no | G |
 | Simulated confounding, tipping and other sensitivity | no | incomplete coverage | impossible tie sets | exponential table before refits | EFA-020 |
-| Refutation and negative controls | with stated caveats | [12 screens and controls](external-follow-up-audit/G-results.md), only 10 untied null reassignments | alias misreported | no | EFA-012 |
+| Refutation and negative controls | with stated caveats | [12 screens and controls](external-follow-up-audit/G-results.md), only 10 untied null reassignments | alias, band size and classifier condition misreported | no | EFA-012, EFA-079, EFA-080 |
 | Plots and annotations | no | checked arm direction and selected status notes | reference methods labeled TMLE | forest timed | EFA-004, EFA-021, EFA-062, B1, B5 |
 | Summaries, tables and persistence | with stated caveats | selected numeric round trips | control wording, E-value, adaptive form and cross-fitting advice | no | EFA-012, EFA-004, EFA-063, EFA-064 |
 | Contrasts, covariance and bands | no | fixed repeated-band comparisons | direct helper disagrees with fitted route, B6 drops band status | no | EFA-021–023, EFA-045, EFA-046 |
@@ -3493,6 +3495,70 @@ See the [all returned limits](external-follow-up-audit/D-limits-results.md) and 
 
 ---
 
+### EFA-079: The longitudinal band placebo narrative understates the rejection count
+
+- **Severity:** S3
+- **Confidence:** confirmed
+- **Lens:** seam
+- **Area:** REFUTE
+- **Component:** LJ1 size evidence
+- **Location:** docs/technical-reference/method-evidence/refuter-calibration-band.md:73,79, Result
+
+**What is wrong.** The current Result paragraph says “11 (LJ1)” for a count of 12 in the same page’s generated table.
+
+**Why it is wrong.** [Theory properties and Result](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/refuter-calibration-band.md#L68-L84) give 12 and 11 rejections respectively for the same 200 longitudinal trials. The [current property record](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/tests/canonical/refuter_calibration_band/properties.csv#L4) has role positive, R=200, zero failed draws and rejection rate 0.06, hence 12/200. The 99% interval is [0.02510, 0.11708]. The parent of the latest change recorded 0.055, hence 11/200. These are separate file versions. The one-count difference within the current page cannot be explained by rounding or Monte Carlo uncertainty.
+
+**Reproduction.** Inspect the pinned library with these commands.
+
+~~~bash
+git show HEAD:tests/canonical/refuter_calibration_band/properties.csv | sed -n '1,5p'
+git show 589f2dfb60^:tests/canonical/refuter_calibration_band/properties.csv | sed -n '4p'
+git show HEAD:docs/technical-reference/method-evidence/refuter-calibration-band.md | sed -n '71,82p'
+~~~
+
+The [predeclared cutoffs](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/tests/studies/refuter_calibration_band_properties.py#L1-L20) are at most 20 rejections and at least 38 detections. The [verdict builder](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/tests/studies/refuter_calibration_band_properties.py#L304-L310) uses the corresponding interval endpoints. Both count versions pass. PJ1 is 10/200. The stale-row controls are 49/50 for LJ1 and 50/50 for PJ1. The 1,000-draw primary concerns the PJ1 estimator alone. The empirical rejection rate is misstated in the narrative. The registered gross-miscalibration decision does not change. Source the prose from the keyed property record or refer to the table.
+
+**Impact.** Readers using the prose would infer 5.5% instead of 6% rejection on the registered null. This one-trial difference leaves the gross calibration verdict intact.
+
+**Suggested fix.** Derive the narrative count from the current LJ1 size property or refer readers to that table.
+
+**Related.** EFA-012 concerns negative controls. See the [independent source review](external-follow-up-audit/reviews/G-band-challenge.md).
+
+---
+
+### EFA-080: The validation reference incorrectly promises a descriptive reading after a classifier change
+
+- **Severity:** S3
+- **Confidence:** confirmed
+- **Lens:** seam
+- **Area:** REFUTE
+- **Component:** Band-rank placebo eligibility
+- **Location:** docs/technical-reference/validation-methods.md:4035–4038, The band-rank placebo
+
+**What is wrong.** The reference says switching classifier alone disables the verdict. The implementation deliberately removed learner identity as a requirement.
+
+**Why it is wrong.** [Refutation operations, The band-rank placebo](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/validation-methods.md#L4035-L4038) says that “a banded user fit with another learner stays descriptive.” [Limitations](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/refuter-calibration-band.md#L149-L153) explicitly allows another learner on a cross-fitted fit under the product-rate condition, while explaining that the cells did not measure that learner. Both cells did use `QuadraticLogistic` on the classifier route, recorded in [cells.csv](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/tests/canonical/refuter_calibration_band/cells.csv#L1-L3) and [the fit constructors](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/tests/studies/refuter_calibration_band.py#L560-L605). The general reference describes an earlier eligibility rule.
+
+The [configuration](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/validation/_interpretation.py#L194-L202) retains learner fingerprints for reporting. The [band-row factory](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/validation/_interpretation.py#L1694-L1736) unpacks `_learners` and leaves them out of the scope. [The comparison](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/validation/_interpretation.py#L1060-L1124) ignores those fingerprints. Its rule learner axis is distinct from the treatment learner. The in-sample adaptivity check cannot distinguish the five-fold arms. Neither fit's product rate is empirically tested by this comparison.
+
+**Reproduction.** Inspect the pinned library with these commands.
+
+~~~bash
+git show 1b07c6f440 -- src/cleverly/validation/_interpretation.py
+git show b97ccfca6e -- docs/technical-reference/method-evidence/refuter-calibration-band.md
+git show HEAD:docs/technical-reference/validation-methods.md | sed -n '4035,4038p'
+~~~
+
+The first change removes the learner restriction under X129 PR 4. The second updates the study page, retaining the separate density exclusion. Holding the other scope fields fixed, a changed ordinary classifier alone cannot force a descriptive result. The validation reference should state the conditional extension and its evidence limits. Do not imply a different classifier was tested or its size was measured. The [unmeasured-learner caveat](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/validation/_interpretation.py#L1547-L1553) appended on another family of rows is absent in the band-row sentence. The public result should make any reliance on that extension clear.
+
+**Impact.** An analyst can expect a descriptive check and instead be eligible for a decision that relies on a rate assumption. The study did not measure the replacement learner. Eligibility alone says nothing about its error rate.
+
+**Suggested fix.** Describe the cross-fitted extension and its assumptions in the reference and at the decision. Keep the classifier change distinct from changing the ratio method.
+
+**Related.** EFA-012 concerns negative controls. See the [independent source review](external-follow-up-audit/reviews/G-band-challenge.md).
+
+---
+
 ## Scale-envelope table
 
 The [algorithm derivations](external-follow-up-audit/H-theory.md) give the dimensions, paper sections and equations behind the estimator rows. These are grouped estimates of algorithmic work. For unmeasured methods the entries are planning dimensions only. A dash means unavailable. Journey sizes describe functional checks. Only the timed cells below have process-level measurements. Negative slopes for cached or short operations reflect noise and order effects. No hardware limit is inferred from them.
@@ -4394,7 +4460,7 @@ Run `python -B external-review/external-follow-up-audit/probes/R/variants.py` fo
 | [D](external-follow-up-audit/D.md) | 459 registered rows, 157 study declarations and committed grids, individual T01.binary and T02.binary fits, [seven limit calls](external-follow-up-audit/D-limits-results.md) | [Specific targets](external-follow-up-audit/D-new-targets-results.md), [supplementary study checks](external-follow-up-audit/D-supplement-results.md) and [G10](external-follow-up-audit/runs/evidence/scope-g10.jsonl) | [Reconciled](external-follow-up-audit/D-verified.md) 164 nonliteral matches and 285 extra records. Public fits cover selected changes only. Static flags can include refused combinations. Bias and coverage simulations belong to E |
 | [E](external-follow-up-audit/E.md) | Ordinary point TMLE ATE, [width and site contrasts](external-follow-up-audit/E-stress-plus-main-results.md) and [25-covariate confirmation](external-follow-up-audit/reviews/E-plus-confirm-challenge.md) | Prior X151 fixes | Generalization to other estimands or methods requires separate laws and checks |
 | [F](external-follow-up-audit/F.md) | Point EIF, two-fold learner separation, [three pairs of public fits at different memory budgets](external-follow-up-audit/F-public-memory-results.md) | [Independent checks of 92 values, 62 controls and the held-survival gates](external-follow-up-audit/F-continuation.md), [review](external-follow-up-audit/reviews/F-evidence.md) | Ninth exploratory law, every gate mutation and remaining changed paths. Registered reruns excluded. |
-| [G](external-follow-up-audit/G.md) | Binary point ATE, benchmark, negative controls and E-value worked examples | refutation guide and point calibration study | [4,100 trials](external-follow-up-audit/G-results.md) completed. Limited untied reassignment evidence. [401(k)](external-follow-up-audit/G-pension-results.md) and [catheterization](external-follow-up-audit/briefs/G-rhc-diagnostic.md) comparisons use distinct fits or archived predictions. |
+| [G](external-follow-up-audit/G.md) | Binary point ATE, benchmark, negative controls, E-value and [tilt example](external-follow-up-audit/briefs/G-iquit.md) | refutation guide and point calibration study | [4,100 trials](external-follow-up-audit/G-results.md) completed. Limited untied reassignment evidence. [401(k)](external-follow-up-audit/G-pension-results.md) and [catheterization](external-follow-up-audit/briefs/G-rhc-diagnostic.md) comparisons use distinct fits or archived predictions. |
 | [H1](external-follow-up-audit/H1.md) | Point timing and RSS, fit counts, repeated fit equality, [numeric L0 axes and joint point fit](external-follow-up-audit/H-L0-results.md) | CatBoost pilot, [complexity derivations](external-follow-up-audit/H-theory.md), journey families | L1 ladder, simultaneous mediation buffers, additional families and thread audit. |
 | [H2](external-follow-up-audit/H2.md) | Two-node LTMLE and survival [L0 axes and joint fits](external-follow-up-audit/H-L0-results.md), combined point assessment with call profile and independent timing | Post-fit cached operations and plotting | Individual tool peaks, L1 panels, growing histories, joint post-fit costs and refit campaign. |
 | [R](external-follow-up-audit/R.md) | Two close coding reproductions with positive controls, 686 targeted existing cases | Related tests mapped to 85 prior IDs | See [policy cases](external-follow-up-audit/R-policy-results.md) and [sampling checks](external-follow-up-audit/R-primary-results.md). Other replays remain in progress. Large memory cells and repeated-sampling laws would need separate execution and review. |
@@ -4524,6 +4590,8 @@ Recomputed signed ATE, risk ratio, odds ratio and regimen difference identities 
 The longitudinal survival double-robustness cell `static_t2__both_correct` has truth −0.0234375 and a margin of 0.0113964. Passing the standardized bias criterion alone would allow substantial error relative to that small effect. This is a caveat to interpretation, not an observed error of that size. The DR-TMLE maximum is from a cell which explicitly reports false. No failing gate is being reclassified here.
 
 ### Sensitivity calculations and controls
+
+The [published iQuit example](https://pmc.ncbi.nlm.nih.gov/articles/PMC4241048/) gives a treatment-arm proportion of 85% after increasing the missing-outcome log odds by one. [The fixed reconstruction](external-follow-up-audit/briefs/G-iquit.md) gave 0.8523264. A synthetic reference arm duplicated the treatment counts so that standardization preserved the two baseline frequencies. No treatment effect from the paper was reconstructed. Across the two six-point grids, [all absolute errors](external-follow-up-audit/runs/G-iquit/tilt.jsonl) were below 6e−14. The point search located the three planted crossings within 1.5e−6 and returned no crossing for the unreachable threshold. This check does not cover confidence-limit tipping.
 
 Source checks use [Ding and VanderWeele, Illustration and equation 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC4820664/), the authors’ [EValue worked examples](https://cran.r-project.org/web/packages/EValue/vignettes/unmeasured-confounding.html), [Chernozhukov et al., Theorem 2 and Table 2](https://arxiv.org/pdf/2112.13398) and [Dorn, Guo and Kallus, section 4, equation 9](https://arxiv.org/pdf/2112.11449). The empirical papers require fitted nuisance quantities to reproduce their full tables. The binary calculations here use known cell probabilities.
 
