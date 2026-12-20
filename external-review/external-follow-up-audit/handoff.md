@@ -841,6 +841,34 @@ priority rows. EFA-088 / X271 (order 254) next. No new statistical verdicts.
   verification, summary and accounting before launching contrast.
   Recount held through all three input seals and new independent review.
 
+## December 20 · 03:39 Pacific
+
+- [Row and target index](D-coverage-final.md#row-and-target-index)
+  cce93f0a296 covers all 459 IDs once each in the paired inventories.
+  [T01 and T02](D-targets-results.md) six and eight records at
+  48d06b1f8ec and d07929fd5a2. [Tilt](G-tilt-scope-results.md)
+  89 records at bfd7d123461. All three jobs exit zero, two packets
+  each, verified and retired. [D challenge](reviews/D-targets-challenge.md)
+  and [G challenge](reviews/G-tilt-scope-challenge.md) support a literal
+  [reproduction](briefs/DG-target-review.md) under §2.3. Approved
+  d3ad7db8981068235183cee04d8ff34b32415687, one hour on
+  efa-support-target-review, job support-target-review. Hold
+  G-007 and D-034/035 through comparison. No coverage inference.
+- A4 confirmation finished. All 3,200 chunks and 331 packets verified at
+  0e29d76b94b65d0ef23b4d69c42e8fcccd4d906c. Target index 5 is
+  dose 3.5 and bandwidth 1.2. Its provisional supported coverage is
+  15,047/15,984. The two dose-4 alarms were direct main results.
+  [Seal](briefs/R-dose-recount.md) at 9e4e12cac6b. H edge-n and a4
+  workers and disks gone. X158 contrast started 03:28:36 on
+  efa-rmain-dose-confirm-ctr-a. Keep 7 and 12 separate. No new test.
+- [G primary](briefs/G-band-release.md) l0 active, next l1. H
+  scale-post-smoke at 2b1df93d1b2ecfddcb53a351298dcab71af63505 started
+  03:34:44. First three checkpoints at b938c51d9a9, excluded smoke only.
+  Do not launch 66-cell pilot before review. [F/G fixed checks](briefs/FG-cross-check.md)
+  approved at 939a3b141bea0f24e3ff88d8a1b735065f4e264b, one hour
+  efa-dec19-fg-cross-check with job fg-cross-check. Require 33 and 7
+  records and independent warning review. Hold after any missing outputs.
+
 ## Outstanding
 
 [Coverage review through EFA-048](reviews/protocol-gaps.md) distinguishes
