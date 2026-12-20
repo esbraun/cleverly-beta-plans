@@ -196,6 +196,7 @@ case "$job" in
     long-sampling-*) source briefs/R-long-sampling.sh ;;
     long-*) source probes/R/long.sh ;;
     policy-*) source probes/R/policy.sh ;;
+    res-early-*) source probes/R/res_early.sh ;;
     rmid-*) source probes/R/res_mid.sh ;;
     rsearch-*) source probes/R/search_warning.sh ;;
     rscale-*) source probes/R/scale.sh ;;
