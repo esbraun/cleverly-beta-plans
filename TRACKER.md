@@ -12,8 +12,8 @@ never change.
 
 ### External follow-up audit (priority, 2026-12-19)
 
-The [reviewed report](https://github.com/esbraun/cleverly-beta-plans/blob/0e707371c473ebdd1a242780863a9cb5077ec8be/external-review/external-follow-up-audit-findings.md)
-has 50 confirmed findings. Each has one [open row](#open-rows) with its original EFA ID, evidence,
+The [reviewed report](https://github.com/esbraun/cleverly-beta-plans/blob/ceecd663b0d05f4bad9acdface4f7c8b97741fd0/external-review/external-follow-up-audit-findings.md)
+has 53 confirmed findings. Each has one [open row](#open-rows) with its original EFA ID, evidence,
 first step and acceptance criteria. Claim unowned rows in this order, ahead of feature work.
 Independent rows can proceed in parallel. Keep X151's existing assignment and study decisions.
 
@@ -21,7 +21,7 @@ Independent rows can proceed in parallel. Keep X151's existing assignment and st
 | --- | --- | --- |
 | S1 critical | X184–X186, X199, X207, X216–X221, X224, X231 | Wrong survival risks, rare-cost undercoverage, unsupported targeting setting, unidentified blip, bootstrap counts, policy settings, relative effects, survival targets, mediation ratios and sparse SNMM intervals |
 | S2 major | X187–X190, X202–X203 | Clustered inference, sensitivity guidance, assessment cost, pipeline routing and survival replay |
-| S3 moderate | X191–X197, X200–X201, X204–X206, X208–X215, X222–X223, X225–X226, X228–X230, X232–X233 | Refutation, trials, Riesz support, refusals, input validation, ranking, learner provenance, dose bands and floor, study evidence, survival limits, clustered ATT, row citations, contrast functions, repeated bands, C-TMLE search width, CV-TMLE citations and SNMM assessment guidance |
+| S3 moderate | X191–X197, X200–X201, X204–X206, X208–X215, X222–X223, X225–X226, X228–X230, X232–X236 | Refutation, trials, Riesz support, refusals, input validation, ranking, learner provenance, dose bands and floor, study evidence, survival limits, clustered ATT, row citations, contrast functions, repeated bands, C-TMLE search width, CV-TMLE citations, SNMM assessment guidance and DR-TMLE evidence reporting |
 | S4 minor | X198, X227 | Example and dose threshold rounding |
 
 Confirm each finding against current main before changing anything. Follow the
@@ -198,6 +198,9 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 214 | X231 [Qualify SNMM intervals near the information floor](rows/X231/scope.md) | priority audit · S1 · EFA-048 · fix · queued | none | Trace how a sparse second decision affects both the first blip and the second treatment interaction. |
 | 215 | X232 [Match CV-TMLE citations to the targeting scheme](rows/X232/scope.md) | priority audit · S3 · EFA-049 · fix · queued | none | Separate pooled targeting with fold evaluation from targeting within each fold. |
 | 216 | X233 [Give structural model users accurate learner guidance](rows/X233/scope.md) | priority audit · S3 · EFA-050 · fix · queued | none | Match the SNMM rate caveat to the diagnostics actually recorded for that learner. |
+| 217 | X234 [Separate bias controls from passing DR-TMLE evidence](rows/X234/scope.md) | priority audit · S3 · EFA-051 · fix · queued | none | Keep the verified D08 citation and explain the role of its auxiliary study. |
+| 218 | X235 [Attach the failed high-arm limit to its three-arm fit](rows/X235/scope.md) | priority audit · S3 · EFA-052 · fix · queued | none | Correct the destination and value of the composite high-arm warning. |
+| 219 | X236 [Reconcile DR-TMLE result tables with the registered values](rows/X236/scope.md) | priority audit · S3 · EFA-053 · fix · queued | none | Make the overview and measured values agree on the same committed cells. |
 
 ## Study queue
 
@@ -214,7 +217,7 @@ Items 82 and 83 are R comparator runs left by rows X2 and X5, which closed on Py
 
 ## IDs
 
-Next free: **X234**, **F44**, **Fix-22**, queue **84**, row order **217**. Take the next one and bump
+Next free: **X237**, **F44**, **Fix-22**, queue **84**, row order **220**. Take the next one and bump
 this line in the same plans PR.
 
 ## Log
@@ -246,3 +249,4 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-12-19: Queued X232 (order 215) for EFA-049, pooled CV-TMLE evidence.
 - 2026-12-19: Queued X233 (order 216) for EFA-050, SNMM assessment guidance.
 - 2026-12-19: Added independently verified sparse SNMM evidence with correctly specified nuisance means to X231. No change in priority or row count.
+- 2026-12-19: Queued X234–X236 (orders 217–219) for EFA-051–053, DR-TMLE citations, high-arm warning and evidence table.
