@@ -10,7 +10,7 @@
 
 ## Summary
 
-I would not use a `supported` label alone to authorize a high-stakes decision. In two randomized cost examples with a true increase of 0.25, nominal 95% intervals covered only 64% and 74% of the time, with no inference warning on any miss, while the ordinary Gaussian comparison covered 95.6%. A survival result reported 12% relapse at a time when its own fitted risk was 8%, with a supported interval and no warning. A binary point estimate retained support after a substantial change to an untested targeting setting. The percentile bootstrap can also label a 95% interval supported after three usable refits, where the cited study used 200. Other supported intervals extend beyond the measured dose shifts, grid resolutions, effect scales and survival targets. Those checks establish gaps in the evidence for the label. Their actual coverage remains unknown. A clustered analysis crashed on text treatment labels, and numeric relabelling changed some experimental intervals. Two pieces of sensitivity guidance can make confounding look less plausible than the calculations justify. The first default assessment took longer than a lightweight point fit in both the primary comparison and an independent repeat. In the checked examples the point influence curve, fold separation, selected sensitivity formulas and several explicit refusals behaved as expected. A second treatment that is deterministic in one subgroup can still yield a supported effect modifier if the analyst codes that subgroup as 1/2. The Windows and Linux checks leave gaps in example execution, prior-finding replays and large-data coverage.
+I would not use a `supported` label alone to authorize a high-stakes decision. In two randomized cost examples with a true increase of 0.25, nominal 95% intervals covered only 64% and 74% of the time, with no inference warning on any miss, while the ordinary Gaussian comparison covered 95.6%. A survival result reported 12% relapse at a time when its own fitted risk was 8%, with a supported interval and no warning. A binary point estimate retained support after a substantial change to an untested targeting setting. The percentile bootstrap can also label a 95% interval supported after three usable refits, where the cited study used 200. Other supported intervals extend beyond the measured dose shifts, grid resolutions, effect scales and survival targets. Those checks establish gaps in the evidence for the label. In a mediation design without an intermediate confounder, identical natural and interventional ratios got different labels. The study measured neither ratio in that design. The actual coverage of the unmeasured configurations remains unknown. A clustered analysis crashed on text treatment labels, and numeric relabelling changed some experimental intervals. Two pieces of sensitivity guidance can make confounding look less plausible than the calculations justify. The first default assessment took longer than a lightweight point fit in both the primary comparison and an independent repeat. In the checked examples the point influence curve, fold separation, selected sensitivity formulas and several explicit refusals behaved as expected. A second treatment that is deterministic in one subgroup can still yield a supported effect modifier if the analyst codes that subgroup as 1/2. The Windows and Linux checks leave gaps in example execution, prior-finding replays and large-data coverage.
 
 | id | severity | confidence | lens | area | title |
 | --- | --- | --- | --- | --- | --- |
@@ -25,6 +25,7 @@ I would not use a `supported` label alone to authorize a high-stakes decision. I
 | EFA-036 | S1 | confirmed | validity | SUPPORT | Restricting treatment covariates leaves unmeasured ratio intervals labelled supported |
 | EFA-037 | S1 | confirmed | validity | SUPPORT | A visit-5 RMST check also licenses the visit-4 difference |
 | EFA-038 | S1 | confirmed | validity | SUPPORT | A weighted risk-difference study licenses a single arm's absolute risk |
+| EFA-041 | S1 | confirmed | validity | MED | Interventional risk ratios without an intermediate confounder inherit calibration from a different design |
 | EFA-003 | S2 | confirmed | seam | POINT | Clustered point fits can crash or change intervals when arm labels change |
 | EFA-004 | S2 | confirmed | seam | DOCS | The quickstart rules out confounding that its own E-value plot allows |
 | EFA-005 | S2 | confirmed | seam | DOCS | The guide credits W1 with explaining 99.5% of residual variation when it explains about 50% |
@@ -51,11 +52,16 @@ I would not use a `supported` label alone to authorize a high-stakes decision. I
 | EFA-030 | S3 | confirmed | seam | DOCS | The inference reference says clustered ATT has never been measured with individual treatment |
 | EFA-031 | S3 | confirmed | seam | DOCS | The dose-response reference quotes the previous estimator's registered coverage |
 | EFA-032 | S3 | confirmed | seam | SUPPORT | The dose interval’s support reason denies any measurement below the floor |
+| EFA-039 | S3 | confirmed | seam | SUPPORT | Both learned third-arm point rows cite only a deliberately wrong probability control |
+| EFA-040 | S3 | confirmed | seam | SUPPORT | G30's secondary study citation names a different targeting algorithm |
+| EFA-042 | S3 | confirmed | seam | MED | Lower-level contrast functions upgrade unmeasured mediation quantities to supported |
+| EFA-043 | S3 | confirmed | seam | DOCS | The survival reference points to unavailable contrast helpers |
+| EFA-044 | S4 | confirmed | seam | SUPPORT | Rounding makes a dose support floor appear smaller than itself |
 | EFA-013 | S4 | confirmed | seam | DOCS | Two examples print an outdated upper confidence limit |
 
 **Finding map**
 
-E-001 → EFA-001 · D-001 → EFA-002 · C-001 → EFA-003 · A-003 → EFA-004 · G-001 → EFA-005 · H2-001 → EFA-006 · A-001 → EFA-007 · B3-001 → EFA-008 · B5-001 → EFA-009 · B6-001 → EFA-010 · C-002 → EFA-011 · G-002 → EFA-012 · A-002 → EFA-013 · B5-201 → EFA-014 · B3-201 → EFA-015 · R-101 → EFA-016 · B2-101 → EFA-017 · B3-101 → EFA-018 · C-101 → EFA-019 · H2-101 → EFA-020 · B6-101 → EFA-021 · B6-102 → EFA-022 · B6-103 → EFA-023 · D-002 → EFA-024 · F-001 → EFA-025 · F-002 → EFA-026 · F-003 → EFA-027 · D-004 → EFA-028 · D-006 → EFA-029 · R-102 → EFA-030 · R-103 → EFA-031 · R-104 → EFA-032 · D-003 → EFA-033 · D-005 → EFA-034 · D-007 → EFA-035 · D-008 → EFA-036 · D-009 → EFA-037 · D-010 → EFA-038
+E-001 → EFA-001 · D-001 → EFA-002 · C-001 → EFA-003 · A-003 → EFA-004 · G-001 → EFA-005 · H2-001 → EFA-006 · A-001 → EFA-007 · B3-001 → EFA-008 · B5-001 → EFA-009 · B6-001 → EFA-010 · C-002 → EFA-011 · G-002 → EFA-012 · A-002 → EFA-013 · B5-201 → EFA-014 · B3-201 → EFA-015 · R-101 → EFA-016 · B2-101 → EFA-017 · B3-101 → EFA-018 · C-101 → EFA-019 · H2-101 → EFA-020 · B6-101 → EFA-021 · B6-102 → EFA-022 · B6-103 → EFA-023 · D-002 → EFA-024 · F-001 → EFA-025 · F-002 → EFA-026 · F-003 → EFA-027 · D-004 → EFA-028 · D-006 → EFA-029 · R-102 → EFA-030 · R-103 → EFA-031 · R-104 → EFA-032 · D-003 → EFA-033 · D-005 → EFA-034 · D-007 → EFA-035 · D-008 → EFA-036 · D-009 → EFA-037 · D-010 → EFA-038 · D-011 → EFA-039 · D-012 → EFA-040 · R-105 → EFA-041 · R-106 → EFA-042 · R-107 → EFA-043 · R-108 → EFA-044
 
 ## Confidence scorecard
 
@@ -77,7 +83,7 @@ A “no” with insufficient evidence means I would withhold clearance. A journe
 | Stochastic, shift and incremental policies | no | shift pilot and fixed policy comparisons | support ignores shift size and density resolution on T21 | no | EFA-033, EFA-035 |
 | Learned rules, ranking and targeting curves | no | fold value and score pilot only | candidate order changes adjusted p-values | no | EFA-017, B2 |
 | Dose-response and continuous MSM | no | single dose pilot | band labels and stale coverage figures can mislead | no | EFA-021–023, EFA-031, EFA-032 |
-| Mediation | no | no supported-law journey | invalid recovery advice for continuous dose | no | EFA-010 |
+| Mediation | no | matched blocks and ratios under two registered laws | inconsistent ratio labels and invalid recovery advice | no | EFA-010, EFA-041, EFA-042 |
 | LTMLE, longitudinal contrasts and SDR | no | B4 intervals withheld after truncation | memory refusal worked | 50k × 6 visits, 10k × 100 timing | B4 |
 | Longitudinal MSM, blip and structural methods | no | unidentified blip can read supported | recoding bypasses refusal | no | EFA-016, B4 |
 | Longitudinal policies, pooled and deep models | no | scope table only for many routes | incomplete | no | D |
@@ -86,14 +92,14 @@ A “no” with insufficient evidence means I would withhold clearance. A journe
 | Auxiliary IPW, adaptive IPTW, g-computation, parametric g-formula | no | no independent clearance | partial inventory only | no | A |
 | Ingestion, learners and execution options | with stated caveats | checked changes of representation | label failures and nested pipeline crashes | no | EFA-003, EFA-011, EFA-019 |
 | Registered evidence, eight studies | with stated caveats | 92 primary values agree within numerical precision, 61 of 62 controls distinguish the matched positive | survival table omissions and stale threshold notes | outside this check | EFA-025, EFA-026, EFA-027 |
-| Support and interval status | no | misses outcome tails, correction setting and bootstrap count | [misassigned survival limits](external-follow-up-audit/reviews/D2.md) | no | EFA-001, EFA-002, EFA-024, EFA-028, EFA-029, EFA-033–038 |
+| Support and interval status | no | misses outcome tails, correction setting and bootstrap count | [misassigned survival limits](external-follow-up-audit/reviews/D2.md) | no | EFA-001, EFA-002, EFA-024, EFA-028, EFA-029, EFA-033–040, EFA-044 |
 | Diagnostics, validation and assessment | with stated caveats | no overall clearance from model inventory | first call can dominate | exceeded fit | EFA-008, EFA-006 |
 | Balance, positivity and influence | with stated caveats | descriptive in pilots | check effective sizes | no | B1 |
 | E-value | with stated caveats | worked examples agree | equal-strength claim misleading | cached reads only | EFA-004, EFA-009 |
 | Omitted-variable benchmarking | with stated caveats | exact center and grid agree | wrong denominator in guide | no | EFA-005 |
 | Marginal sensitivity and missingness tilts | with stated caveats | exact examples only | zero or neutral settings agree | no | G |
 | Simulated confounding, tipping and other sensitivity | no | incomplete coverage | impossible tie sets | exponential table before refits | EFA-020 |
-| Refutation and negative controls | no | no independent size and power study | alias misreported | no | EFA-012 |
+| Refutation and negative controls | with stated caveats | [12 screens and controls](external-follow-up-audit/G-results.md), only 10 untied null reassignments | alias misreported | no | EFA-012 |
 | Plots and annotations | with stated caveats | checked arm direction and selected status notes | selected figures only | forest timed | EFA-004, B1, B5 |
 | Summaries, tables and persistence | with stated caveats | selected numeric round trips | control wording and E-value | no | EFA-012, EFA-004 |
 | Contrasts, covariance and bands | no | incomplete joint inference checks | B6 drops band status | no | B5, EFA-021–023 |
@@ -596,6 +602,101 @@ Expected the stated-limit disposition for the measured contrast and experimental
 See the [independent review](external-follow-up-audit/reviews/D2.md) and [fit log](external-follow-up-audit/runs/evidence/independent.jsonl).
 
 **Related.** EFA-028 concerns placement of the contrast's numerical shortfall. Moving it will leave the arm-level evidence gap. EFA-037 concerns a different functional of an unweighted curve.
+
+---
+
+### EFA-041: Interventional risk ratios without an intermediate confounder inherit calibration from a different design
+
+- **Severity:** S1
+- **Confidence:** confirmed
+- **Lens:** validity
+- **Area:** MED
+- **Component:** `InterventionalMediation(scale="ratio")` and `MediationResult.ratio()`
+- **Location:** `src/cleverly/estimators/mediation.py:127–134,584–596,1411–1424`. The scale table includes `"interventional": frozenset({"difference", "ratio"})`. Neither lookup conditions on `data.has_confounder`.
+
+**What is wrong.** On a design with no intermediate confounder Z, a request for
+interventional risk ratios returns three `supported` intervals. Their
+reason says “The registered mediation-static study measures this configuration”.
+The corresponding natural ratios on the same data read `experimental` because the
+study has no ratio calibration for the branch without Z.
+
+**Why it is wrong.** [Estimate the interventional effects](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/user-guide/mediation.md#L36-L86)
+makes Z optional and offers risk ratios. [How much to trust the interval](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/user-guide/mediation.md#L166-L181)
+reserves support for calibrated block ratios. The [study declaration](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/tests/studies/mediation_static.py#L517-L525)
+adds ratio cells only for law S, which has binary Z. Its [calibration table](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/tests/canonical/mediation_static/properties.csv#L11-L64)
+shows the three S ratio rows at lines 50, 56 and 62. S0, the branch without Z,
+has blocks and differences only at lines 11–28. The [study report](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/mediation-effects.md#L450-L454)
+confirms the same scope.
+
+The two estimands have [different causal assumptions](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/mediation.md#L67-L73).
+That distinction leaves the statistical calculation identical here. The [study engine](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/tests/studies/_mediation_static_law.py#L945-L975)
+selects the natural route without Z. The library records the requested class and Z
+separately at `src/cleverly/study.py:6676–6689`, and both classes call the same
+static estimator at `src/cleverly/estimators/mediation.py:1135–1154`. Removing Z
+changes the calculation itself. The [pseudo-outcome](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/estimators/_mediation_targeting.py#L368-L375)
+loses its mixture over Z and the [influence curve](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/estimators/_mediation_targeting.py#L603-L615)
+loses a term. Calibration with Z therefore does not measure the implementation without Z.
+
+**Reproduction.** Run `python -I reviews/R-mediation.py` from the audit directory
+in the pinned editable environment. The [independent witness](external-follow-up-audit/reviews/R-mediation.py)
+reduces to the following comparison.
+
+~~~python
+import numpy as np
+import pandas as pd
+import cleverly as c
+from sklearn.linear_model import LinearRegression, LogisticRegression
+
+rng = np.random.default_rng(819)
+w = rng.binomial(1, .5, 2000)
+a = rng.binomial(1, .45 + .1*w)
+m = rng.binomial(1, .25 + .35*a + .1*w)
+y = rng.binomial(1, .15 + .1*a + .35*m + .1*w)
+study = c.CausalStudy(pd.DataFrame(dict(W=w, A=a, M=m, Y=y)),
+    design=c.MediatedTreatment(outcome="Y", treatment="A",
+                               mediators=("M",), adjustment=("W",)))
+def fit(target):
+    return study.estimate(target(scale="ratio"), random_state=819,
+        outcome_learner=LogisticRegression(), treatment_learner=LogisticRegression(),
+        pseudo_learner=LinearRegression())
+
+natural, inter = fit(c.NaturalMediation), fit(c.InterventionalMediation)
+for x, z in [("nde_rr", "ide_rr"), ("nie_rr", "iie_rr"), ("nte_rr", "ite_rr")]:
+    u, v = natural[x], inter[z]
+    print(x, u.support.label, z, v.support.label, v.psi, v.ci,
+          np.max(np.abs(u.influence_curve - v.influence_curve)))
+print(inter.ratio("ey_med[a=1,m=1]", "ey_med[a=1,m=0]").support.label)
+~~~
+
+Expected `experimental` for all ratios without Z. [Observed](external-follow-up-audit/runs/R-policy/medreview.jsonl)
+identical point estimates, standard errors, endpoints and influence curves for each
+pair, with different labels.
+
+| effect | natural | interventional | estimate | 95% interval |
+| --- | --- | --- | ---: | --- |
+| direct | experimental | supported | 1.391422 | 1.232204–1.571214 |
+| indirect | experimental | supported | 1.297155 | 1.224379–1.374256 |
+| total | experimental | supported | 1.804890 | 1.611090–2.022002 |
+
+The interventional result method also labelled the indirect ratio supported.
+A [second witness](external-follow-up-audit/runs/R-policy/medscope.jsonl) used the registered S0 sampler
+and truth learners once at n = 2,000, seed 440062. Run
+`python -I probes/R/mediation_scope.py /path/to/efa-src/tests/studies` with the pinned
+library checkout. The total ratio was 1.679727 (1.523033–1.852541) and had the
+same label discrepancy. Maximum numerical difference across the matched sets was zero.
+Reversing effect order produced a gap above 0.00001. The S control retained support
+for the three calibrated ratios and marked the odds ratio experimental.
+
+**Impact.** An analyst can cite a study-backed interval for a direct, indirect or
+total risk ratio on a design the study omitted. The tests establish false assurance.
+Actual coverage on this branch remains unknown.
+
+**Suggested fix.** Require Z for the interventional ratio license at fit time and
+in `result.ratio()` until a registered calibration covers the branch without Z.
+Preserve the measured block labels.
+
+**Related.** X162-F1. Its original result-method reproductions now behave correctly.
+This variant affects even the fit’s own reported ratios.
 
 ---
 
@@ -1749,6 +1850,251 @@ The false branch returns the supplied control unchanged. The true branch attache
 
 ---
 
+### EFA-039: Both learned third-arm point rows cite only a deliberately wrong probability control
+
+- **Severity:** S3
+- **Confidence:** confirmed
+- **Lens:** seam
+- **Area:** SUPPORT
+- **Component:** Five-visit, three-arm longitudinal TMLE and SDR, known censoring
+- **Location:** `src/cleverly/_support_rows.py:7241–7244,7451–7503` (`"categorical_probability_necessity/third_arm__k5__binary_complement"`, `frozenset({"point"})`).
+
+**What is wrong.** The rows for learned treatment and known censoring cite only the deliberately misspecified binary-complement control. The note limits the claim to a bias check and explicitly excludes intervals. It does not say that the cited check succeeds by detecting bias in the wrong estimator.
+
+**Why it is wrong.** At lines 2–3 of both `tests/canonical/long_horizon_categorical_ltmle/properties.csv` and `tests/canonical/long_horizon_sdr/properties.csv`, the assigned-probability positive and the binary-complement control have distinct roles. The control uses a known oracle behind a learner interface. Its fit stores class labels. The mutation replaces the middle arm probability with one minus the top arm probability at the designated nodes (`tests/studies/long_horizon_common.py:356–411`). The control passes by detecting bias, with intervals of -0.00520 to -0.00501 for LTMLE and -0.01413 to -0.01358 for SDR. The positive supplies both mechanisms (`tests/long_horizon_design.py:822–829,1128–1155,1243–1257`, `tests/studies/long_horizon_common.py:475–503`). The learned-mechanism diagnostic instead learns both treatment and censoring (`tests/studies/long_horizon_properties.py:404–411,576–594`). The support-loss diagnostics use a known oracle through the learner interface (lines 586–600). The support contract requires licensing cells (`_support_rows.py:3–6` and `_support.py:2965–2969`). See the [two control links](external-follow-up-audit/runs/D-3/cases.md#L566-L567). None of these supplies the missing positive for an ordinary treatment learner and known censoring.
+
+**Reproduction.** `python -B probes/D/point_scope.py "$LIB"`, last two classifier cases. The second status is supplied manually.
+
+~~~python
+from cleverly._support import support_for
+from tests.studies.support_cases import CASES, classification
+for c in CASES:
+    if c.row in ("G46.tmle.categorical_k5_learned", "G46.sdr.sdr_categorical_k5_learned"):
+        for status in ("influence_curve", "constant_node_plugin"):
+            print(c.row, status, support_for(classification(c), status))
+~~~
+
+Expected experimental for both statuses absent a matching positive. Observed experimental for influence-curve inference and supported for the forced point-only status on both rows (`runs/evidence/point-scope.jsonl`, final eight lines). No public fit returning the latter status was established. There is no demonstrated Wald overclaim.
+
+**Impact.** Readers checking why these rows have point support can mistake successful detection of a bad probability rule for evidence of accuracy with a fitted treatment learner.
+
+**Suggested fix.** Retain the necessity control as a negative test. Require a matching positive before licensing the learned-treatment point row, or mark it experimental.
+
+**Related.** EFA-040 also concerns provenance. Here the cell exists and has the wrong role.
+
+---
+
+### EFA-040: G30's secondary study citation names a different targeting algorithm
+
+- **Severity:** S3
+- **Confidence:** confirmed
+- **Lens:** seam
+- **Area:** SUPPORT
+- **Component:** Held binary treatment, in-sample iterative hazard targeting
+- **Location:** `src/cleverly/_support_rows.py:5652–5669` (`[hazard, curve]`, `cells=["survival_t5"]`), `src/cleverly/_support.py:3502–3511` (`row.evidence`), `tests/studies/support_cases.py:1808` (`"survival_t5_per_horizon"`).
+
+**What is wrong.** G30.survival lists two studies. The first has a matching survival case. The unweighted one-fold iterative case specified for the second has no corresponding committed property cell. The broader stem now resolves to G31's one-step fit.
+
+**Why it is wrong.** The curve adapter selects iterative targeting only with the `_per_horizon` suffix (`tests/studies/point_survival_curve_properties.py:123–137,304–319`). The declaration uses the bare survival stem for one-step fits and retains separate weighted and clustered per-horizon cases (`tests/studies/canonical_point_survival_curve.py:86–91,118–145`). Neither of those cases nor the separate cross-fit study measures this row. The calibration result in `tests/canonical/point_survival_curve/properties.csv:14` belongs to the bare stem.
+
+**Reproduction.** `python -B probes/D/reconcile.py "$LIB"` with the retained D and D-2 files. A direct check from the library root follows.
+
+~~~python
+import csv
+from cleverly._support_rows import LONGITUDINAL_ROWS
+r = next(r for r in LONGITUDINAL_ROWS if r.id == "G30.survival")
+print(dict(r.key.options)["targeting"], r.evidence, r.cells)
+with open("tests/canonical/point_survival_curve/properties.csv") as f:
+    cells = [x["cell"] for x in csv.DictReader(f) if x["role"] == "positive"]
+for stem in ("survival_t5_per_horizon", "survival_t5"):
+    print(stem, [c for c in cells if c.startswith(stem + "__")])
+~~~
+
+Expected each study to identify a matching case. Observed the first study resolving, the second unresolved and the first study's separate band link intact (`runs/D-3/cases.md:385–387`). The bare stem has positive cells and the per-horizon stem has none.
+
+**Impact.** An analyst tracing G30 can count an extra simulation of iterative targeting. The first study still supports the row.
+
+**Suggested fix.** Drop the secondary citation and its stale case or link a matching unweighted per-horizon measurement. Check targeting when resolving stems.
+
+**Related.** The [original X182-F2](library-audit-2026-12-06/findings/X182-F2.md) explicitly identified this citation. Its fix is incomplete. A stem matching any listed study passes `tests/unit/test_support_row_citations.py:41–61` even when the targeting method differs in the other study. The primary iterative hazard calibration and band both passed at n=2,000 over 9,600 draws (`tests/canonical/point_survival_hazard/properties.csv:7,17`). See the [matched and unmatched sources](external-follow-up-audit/runs/D-3/cases.md#L385-L387).
+
+---
+
+### EFA-042: Lower-level contrast functions upgrade unmeasured mediation quantities to supported
+
+- **Severity:** S3
+- **Confidence:** confirmed
+- **Lens:** seam
+- **Area:** MED
+- **Component:** `cleverly.inference.results.smooth_contrast` and `ratio_contrast`
+- **Location:** `src/cleverly/inference/results.py:79,86,891,1654` calls `combine_support` for derived quantities. At `src/cleverly/_support.py:294–311` the loop considers only records with `record.row is not None`.
+
+**What is wrong.** The general functions can return a supported interval for the
+same natural ratio, odds ratio or mediated proportion that the result methods
+mark experimental. Supported mediation blocks have no row identifier. The generic
+check finds no row to challenge the derived quantity and returns the input support.
+The [result methods](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/estimators/mediation.py#L514-L607)
+explicitly downgrade unmeasured quantities.
+
+**Why it is wrong.** [Learners and the support label](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/mediation.md#L380-L391)
+requires evidence for derived quantities. The [inference reference](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/inference.md#L638-L644)
+names the shared smooth function, and both functions appear in their module’s
+`__all__`. However, the [API guide](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/api/index.md#L7-L9) defines
+the supported public API by the [object index](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/api/object-index.rst#L348-L356).
+Neither function appears there. This limits the finding to an inconsistency
+exposed by direct lower-level calls.
+
+**Reproduction.** Run `python -I reviews/R-mediation.py`. The following excerpt
+uses the same seed, fit and block pair.
+
+~~~python
+import numpy as np
+import pandas as pd
+import cleverly as c
+from sklearn.linear_model import LinearRegression, LogisticRegression
+
+rng = np.random.default_rng(819)
+w = rng.binomial(1, .5, 2000)
+a = rng.binomial(1, .45 + .1*w)
+m = rng.binomial(1, .25 + .35*a + .1*w)
+y = rng.binomial(1, .15 + .1*a + .35*m + .1*w)
+study = c.CausalStudy(pd.DataFrame(dict(W=w, A=a, M=m, Y=y)),
+    design=c.MediatedTreatment(outcome="Y", treatment="A",
+                               mediators=("M",), adjustment=("W",)))
+def fit(target):
+    return study.estimate(target(scale="ratio"), random_state=819,
+        outcome_learner=LogisticRegression(), treatment_learner=LogisticRegression(),
+        pseudo_learner=LinearRegression())
+
+from cleverly.inference.results import ratio_contrast, smooth_contrast
+r = fit(c.NaturalMediation)
+x, z = "ey_med[a=1,m=1]", "ey_med[a=1,m=0]"
+div = lambda p: p[0] / p[1]
+grad = lambda p: np.array([1/p[1], -p[0]/p[1]**2])
+for e in [r["nie_rr"], r.ratio(x, z),
+          r.contrast(div, [x, z], scale="ratio", gradient=grad),
+          ratio_contrast(r.estimates, x, z, n=r.n, name="rebuilt"),
+          smooth_contrast(r.estimates, div, [x, z], n=r.n,
+                          scale="ratio", gradient=grad)]:
+    print(e.psi, e.ci, e.support.label)
+~~~
+
+Expected five experimental labels. The [review](external-follow-up-audit/runs/R-policy/medreview.jsonl)
+returned three experimental and then two supported, all at 1.297155
+(1.224379–1.374256). Maximum absolute difference from the native log influence
+curve was below 9e-16. The smooth helper preserved the experimental label for
+an identity map of `nie_rr`. The [historical comparison](external-follow-up-audit/runs/R-policy/derived.jsonl)
+also found the upgrade for an incremental risk ratio, interventional odds ratio,
+mediated proportion and squared direct effect. The measured interventional risk
+ratio with Z remained supported through both routes.
+
+**Impact.** An analyst calling the functions directly can attach an unearned
+study claim to a derived estimate. The indexed natural ratio and general
+`MediationResult.contrast()` gave the expected experimental labels.
+
+**Suggested fix.** Carry the scope of derived evidence into the shared functions
+and default to experimental when it is missing. Retain explicit licenses for
+measured ratios.
+
+**Related.** X162-F1, EFA-041. This path depends on the row identifier and applies
+even with Z.
+
+---
+
+### EFA-043: The survival reference points to unavailable contrast helpers
+
+- **Severity:** S3
+- **Confidence:** confirmed
+- **Lens:** seam
+- **Area:** DOCS
+- **Component:** Switched variance in continuous-time survival
+- **Location:** `docs/technical-reference/continuous-time-survival.md:352–356`, “The switched variance”, names `cleverly.inference.smooth_contrast` and `ratio_contrast`. See `src/cleverly/inference/__init__.py:1–49` and `src/cleverly/inference/results.py:79,86`.
+
+**What is wrong.** Neither function is available on `cleverly.inference`.
+Both are available one module deeper, on `cleverly.inference.results`.
+
+**Why it is wrong.** [The switched variance](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/continuous-time-survival.md#L352-L356)
+describes a refusal that explains how to handle the variance matrix. Someone
+following the given path cannot reach the refusal. The [inference reference](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/inference.md#L642)
+gives the correct path for `smooth_contrast`.
+
+**Reproduction.** Run `python -I probes/A/contrast_path.py` for the
+[deterministic lookup](external-follow-up-audit/probes/A/contrast_path.py). No data or random draws enter.
+
+~~~python
+import cleverly.inference as parent
+from cleverly.inference import results
+for key in ("smooth_contrast", "ratio_contrast", "make_estimate", "absent_probe_control"):
+    print(key, callable(getattr(parent, key, None)), callable(getattr(results, key, None)))
+~~~
+
+Expected callable helpers on the documented parent. [Observed](external-follow-up-audit/runs/R-policy/imports.jsonl)
+`False True` for both, `True True` for the available control and `False False`
+for the invented name.
+
+**Impact.** A reader trying to verify the restriction encounters a name lookup
+failure before the variance check. This probe makes no claim about switched
+variance arithmetic.
+
+**Suggested fix.** Direct users to `ContinuousSurvivalResult.contrast()` and
+`.ratio()`. If naming the lower-level functions, use their full submodule path
+and identify their API status.
+
+**Related.** EFA-042 concerns the behavior of those functions on other inputs.
+
+---
+
+### EFA-044: Rounding makes a dose support floor appear smaller than itself
+
+- **Severity:** S4
+- **Confidence:** confirmed
+- **Lens:** seam
+- **Area:** SUPPORT
+- **Component:** Dose-response support reason
+- **Location:** `src/cleverly/estimators/dose_response.py:1260–1265` compares `support_floor < DEFAULT_SUPPORT_FLOOR` but formats the values using `{support_floor:g}` and `{DEFAULT_SUPPORT_FLOOR:g}`. The band collects the reasons at lines 1767–1776.
+
+**What is wrong.** A valid floating-point value immediately below 60 displays
+as 60 in the explanation of why it is below 60.
+
+**Why it is wrong.** [Support label](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/dose-response.md#L381-L385)
+draws a strict distinction between 60 and any lower floor.
+`src/cleverly/dose_response.py:83,302,338–339` accepts finite nonnegative
+floors. The message hides the distinction that controls the label.
+
+**Reproduction.** The [floor packet](external-follow-up-audit/runs/R-policy/floor.jsonl) uses X158’s
+[original fixed frame and estimators](library-audit-2026-12-06/evidence/X158/probes/common.py).
+From the audit directory run this excerpt with `python -I -` on the pinned source.
+
+~~~python
+import numpy as np
+from runpy import run_path
+
+src = run_path("../library-audit-2026-12-06/evidence/X158/probes/common.py")
+f = src["law"](1500, 1)
+for floor in (60., np.nextafter(60., 0.)):
+    curve = src["DoseResponse"](doses=[1., 2.5, 4., 4.4], bandwidths=[.8],
+                                support=(.5, 4.5), support_floor=floor)
+    r = src["est"](curve=curve).fit(f, outcome="Y", treatment="A",
+                                   covariates=["W1", "W2"])
+    print(float(floor), r[r.pair_support[0].name].support.label, r.band.support.reason)
+~~~
+
+At 60 the first two interior pairs read supported. At 59.99999999999999 all
+four correctly read experimental, but the band reason begins “The support floor
+is 60, below the 60”. The expected reason should preserve the unequal values.
+At zero the same formatter displayed two distinct values.
+
+**Impact.** A user passing a computed threshold near the boundary cannot explain
+the downgrade from the displayed numbers. The eligibility comparison is correct.
+
+**Suggested fix.** Show round-trip precision whenever the formatted values would
+otherwise coincide, or state that the supplied floor is strictly below 60.
+
+**Related.** X158-F7 concerns eligibility. EFA-032 concerns the evidence described
+for low-support pairs. This issue comes from numeric formatting.
+
+---
+
 ### EFA-013: Two examples print an outdated upper confidence limit
 
 - **Severity:** S4
@@ -1888,7 +2234,7 @@ The six-column table below enumerates every expanded row at `src/cleverly/_suppo
 
 **Companion records.** Under `external-review/external-follow-up-audit/runs/D/`, `grid_rows.jsonl` retains every cell citation, option, band triple, draw threshold, learner-class requirement, limit and shortfall. Look up each cited slug in `grid_declarations.csv` for the source declaration line and its expressions, then `grid_studies.jsonl` for the committed configuration, folder, module paths, primary scenarios, estimands, sample sizes, counts and property cells with roles. The latter includes 2,027 primary records and 7,227 property records, without pooling control rows into positive evidence. Survival C-TMLE has a header-only properties file and a primary summary. `grid_defaults.csv` inventories the source defaults of the named estimator constructors and settings classes. These records retain the distinctions a single row cannot show. Run `grid_inventory.py`, `grid_declarations.py CHECKOUT`, `grid_defaults.py CHECKOUT` and `grid_table.py` in `probes/D/` using the editable pinned installation and Python -B. CHECKOUT is the library root. These read existing data. The standalone table is `runs/D/grid_table.md`.
 
-**Additional verification.** The [cell reconciliation](external-follow-up-audit/runs/D-3/cases.md) resolves citations for all 459 IDs. The [independent label checks](external-follow-up-audit/reviews/D2.md) test selected changes after a match. EFA-033 through EFA-038 distinguish a fitting configuration from the effect, horizon or numerical setting whose interval was measured.
+**Additional verification.** The [reconciliation](external-follow-up-audit/D-verified.md#sweep-reconciliation) accounts for 164 rows without literal positive matches and 285 extra declaration records. Two rows cite only negative controls. One more cites an unmatched secondary study alongside a valid primary study. The [cell reconciliation](external-follow-up-audit/runs/D-3/cases.md) resolves citations for all 459 IDs. The [independent label checks](external-follow-up-audit/reviews/D2.md) test selected changes after a match. EFA-033 through EFA-038 distinguish a fitting configuration from the effect, horizon or numerical setting whose interval was measured.
 
 **Scope flags.** Column four lists dimensions to check outside the measured range, subject to the route accepting the change. A flag identifies a possible extrapolation beyond the matching key. It does not claim every value is accepted, undocumented or harmful. “Key” means a static row-to-study check. “Fit” adds a public estimate. EFA-002 is the scope mismatch from the grid probe. EFA-001 adds independent tail evidence for T01.continuous.
 
@@ -2586,23 +2932,23 @@ Run `python -B external-review/external-follow-up-audit/probes/R/variants.py` fo
 | X157-F6 | Unrun | Unverified | — |
 | X157-F7 | Unrun | Unverified | — |
 | X157-F10 | 0.25 and 0.5 matched, 2 experimental | No for 0.249 and 1.001 | — |
-| X158-F1 | Unrun | Unverified | — |
+| X158-F1 | [p10_labels](external-follow-up-audit/runs/R-policy/dosemsm.jsonl) found both in-sample stratified links supported. The original absence of calibration cells is resolved. | Six other combinations were experimental. The disclosed calibration learner differs from p10’s five-bin logistic hazard. No coverage inference from this replay. | — |
 | X158-F2 | Related checks 26 passed, full replay unverified | Unverified | — |
 | X158-F6 | Related checks 18 passed, full replay unverified | Unverified | — |
-| X158-F7 | Related checks 2 passed, full replay unverified | Unverified | — |
-| X158-F8 | Related checks 2 passed, full replay unverified | Unverified | — |
+| X158-F7 | [p15_floor](external-follow-up-audit/runs/R-policy/floor.jsonl) found no supported pair at floors 0 or 30. Points agreed across all five historical floors. | Just below 60 all experimental, with a display defect. At 60, 200 and 1e9 respectively two, three and four pairs fell below the floor. | EFA-044 |
+| X158-F8 | [p15_floor](external-follow-up-audit/runs/R-policy/floor.jsonl) found four experimental interior pairs and an experimental band for each alternative kernel. All supported on the matched Epanechnikov control. | Uniform at 200 remained experimental even for the pair above the floor. | — |
 | X158-F9 | Unrun | Unverified | — |
-| X159-F1 | Related checks 1 passed, full replay unverified | Unverified | — |
-| X159-F3 | Related checks 7 passed, full replay unverified | Unverified | — |
-| X159-F4 | No, pairwise collision refused | No, also refuses a triple interaction collision | — |
+| X159-F1 | [p04_ep_labels](external-follow-up-audit/runs/R-policy/ep.jsonl) retained the first five measured settings. Nonnegative continuous log ratio read experimental. | Outcome and bounds divided by 16 still experimental. Binary log ratio supported. | — |
+| X159-F3 | [p13_schedule_label](external-follow-up-audit/runs/R-policy/schedule.jsonl) supported only the measured rule. Fixed and callable five gave matching predictions. Zero produced a flat 0.991. | Deviations at 1,500 alone or 2,000 alone were experimental even when the fit predictions were unchanged. | — |
+| X159-F4 | [p14_duplicate_terms](external-follow-up-audit/runs/R-policy/collision.jsonl) refused the duplicate `a:b`. | Binary Y also refused. Renaming the raw column retained seven terms, including `a.b` 0.781057 and `a:b` 0.031114. | — |
 | X159-F5 | Related checks 1 passed, full replay unverified | Unverified | — |
-| X159-F6 | Related checks 1 passed, full replay unverified | Unverified | — |
+| X159-F6 | [Harness point-bin-bin](external-follow-up-audit/runs/R-policy/withheld.jsonl) reported both coefficients via frame and summary, with an empty split-spread mapping on withheld repeats. | One and three splits and the separate x1 reconstruction reported. The TMLE control showed both spread entries. | — |
 | X160-F2 | Related checks 4 passed, full replay unverified | Unverified | — |
 | X161-F1 | Related checks 2 passed, full replay unverified | No in two- and three-arm rule design checks | — |
-| X161-F5 | Related checks 4 passed, full replay unverified | No in reversed-row replay, original order control succeeds | — |
-| X162-F1 | Related checks 2 passed, full replay unverified | Unverified | — |
+| X161-F5 | [p11_frozen](external-follow-up-audit/runs/R-policy/frozen.jsonl) reproduced 0.558215 exactly in order with either fold setting. All six reorders refused before any observed logistic fit. | One changed W1 value refused. Removing the binding on a copy allowed reversal, giving 0.453285 and ten observed fits, as many as the in-order control. | — |
+| X162-F1 | [p02_labels](external-follow-up-audit/runs/R-policy/derived.jsonl) gave matching experimental natural ratios 1.562028 (1.415403–1.723843). All other originally unmeasured result-method cases read experimental. | Yes, interventional ratios without Z and direct shared helpers. Reverse natural ratio experimental. Measured risk ratio with Z supported through both routes. | EFA-041, EFA-042 |
 | X162-F2 | Related checks 12 passed, full replay unverified | Unverified | — |
-| X162-F9 | Related checks 4 passed, full replay unverified | Unverified | — |
+| X162-F9 | [p08_positivity](external-follow-up-audit/runs/R-policy/positivity.jsonl) recorded and summarized a warning on the supported mediation fit, 31.4% for g and 34.2% for h. Point TMLE also warned. | Incremental warned for h only, matching 34.2% for h and zero for r. Reducing the treatment slope to 0.4 silenced all three warnings. | — |
 | X163-F1 | Related checks 24 passed, full replay unverified | Unverified | — |
 | X163-F4 | Related checks 37 passed, full replay unverified | Unverified | — |
 | X163-F6 | Related checks 37 passed, full replay unverified | Unverified | — |

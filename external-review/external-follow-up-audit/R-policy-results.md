@@ -36,8 +36,8 @@ scope and consistency only. They provide no estimate of repeated-sampling covera
 - **Component:** `InterventionalMediation(scale="ratio")` and `MediationResult.ratio()`
 - **Location:** `src/cleverly/estimators/mediation.py:127–134,584–596,1411–1424`. The scale table includes `"interventional": frozenset({"difference", "ratio"})`. Neither lookup conditions on `data.has_confounder`.
 
-**What is wrong.** A user can omit the treatment-affected mediator–outcome confounder
-Z, request interventional risk ratios and get three `supported` intervals. Their
+**What is wrong.** On a design with no intermediate confounder Z, a request for
+interventional risk ratios returns three `supported` intervals. Their
 reason says “The registered mediation-static study measures this configuration”.
 The corresponding natural ratios on the same data read `experimental` because the
 study has no ratio calibration for the branch without Z.
