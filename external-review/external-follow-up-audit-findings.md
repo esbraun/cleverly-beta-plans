@@ -25,10 +25,12 @@ I would not use a `supported` label alone to authorize a high-stakes decision. I
 | EFA-035 | S1 | confirmed | validity | SUPPORT | A three-bin density approximation keeps T21's calibration label |
 | EFA-036 | S1 | confirmed | validity | SUPPORT | Restricting treatment covariates leaves unmeasured ratio intervals labelled supported |
 | EFA-037 | S1 | confirmed | validity | SUPPORT | A visit-5 RMST check also licenses the visit-4 difference |
-| EFA-038 | S1 | confirmed | validity | SUPPORT | A weighted risk-difference study licenses a single arm's absolute risk |
+| EFA-038 | S1 | confirmed | validity | SUPPORT | Weighted survival contrasts license unmeasured arm risks and earlier visits |
 | EFA-041 | S1 | confirmed | validity | MED | Interventional risk ratios without an intermediate confounder inherit calibration from a different design |
 | EFA-054 | S1 | confirmed | validity | POINT | A supported in-sample ridge ATE interval covers 74.38% at 250 covariates and 500 rows |
 | EFA-055 | S1 | confirmed | validity | POINT | Supported intervals cover 90.04% when treatment benefits are concentrated in a few sites |
+| EFA-056 | S1 | confirmed | validity | SUPPORT | Composite TMLE inherits support for arm means and ratios measured under DR-TMLE |
+| EFA-057 | S1 | confirmed | validity | SUPPORT | Design I case-control odds ratios receive the risk ratio's validation label |
 | EFA-003 | S2 | confirmed | seam | POINT | Clustered point fits can crash or change intervals when arm labels change |
 | EFA-004 | S2 | confirmed | seam | DOCS | The quickstart rules out confounding that its own E-value plot allows |
 | EFA-005 | S2 | confirmed | seam | DOCS | The guide credits W1 with explaining 99.5% of residual variation when it explains about 50% |
@@ -67,12 +69,14 @@ I would not use a `supported` label alone to authorize a high-stakes decision. I
 | EFA-051 | S3 | confirmed | seam | SUPPORT | D08 lists a bias control and diagnostic as passing evidence for missing outcomes |
 | EFA-052 | S3 | confirmed | seam | SUPPORT | A binary missing-outcome result inherits the wrong three-arm coverage figure |
 | EFA-053 | S3 | confirmed | seam | DOCS | The DR-TMLE results table disagrees with the measurements it cites |
+| EFA-058 | S3 | confirmed | seam | DOCS | The case-control evidence summary still reports all checks passing |
+| EFA-059 | S3 | confirmed | seam | DOCS | The case-control study gives inconsistent per-control weights |
 | EFA-044 | S4 | confirmed | seam | SUPPORT | Rounding makes a dose support floor appear smaller than itself |
 | EFA-013 | S4 | confirmed | seam | DOCS | Two examples print an outdated upper confidence limit |
 
 **Finding map**
 
-E-001 → EFA-001 · D-001 → EFA-002 · C-001 → EFA-003 · A-003 → EFA-004 · G-001 → EFA-005 · H2-001 → EFA-006 · A-001 → EFA-007 · B3-001 → EFA-008 · B5-001 → EFA-009 · B6-001 → EFA-010 · C-002 → EFA-011 · G-002 → EFA-012 · A-002 → EFA-013 · B5-201 → EFA-014 · B3-201 → EFA-015 · R-101 → EFA-016 · B2-101 → EFA-017 · B3-101 → EFA-018 · C-101 → EFA-019 · H2-101 → EFA-020 · B6-101 → EFA-021 · B6-102 → EFA-022 · B6-103 → EFA-023 · D-002 → EFA-024 · F-001 → EFA-025 · F-002 → EFA-026 · F-003 → EFA-027 · D-004 → EFA-028 · D-006 → EFA-029 · R-102 → EFA-030 · R-103 → EFA-031 · R-104 → EFA-032 · D-003 → EFA-033 · D-005 → EFA-034 · D-007 → EFA-035 · D-008 → EFA-036 · D-009 → EFA-037 · D-010 → EFA-038 · D-011 → EFA-039 · D-012 → EFA-040 · R-105 → EFA-041 · R-106 → EFA-042 · R-107 → EFA-043 · R-108 → EFA-044 · R-109 → EFA-045 · R-110 → EFA-046 · R-111 → EFA-047 · R-112 → EFA-048 · D-013 → EFA-049 · R-113 → EFA-050 · D-014 → EFA-051 · D-015 → EFA-052 · D-016 → EFA-053 · E-002 → EFA-054 · E-003 → EFA-055
+E-001 → EFA-001 · D-001 → EFA-002 · C-001 → EFA-003 · A-003 → EFA-004 · G-001 → EFA-005 · H2-001 → EFA-006 · A-001 → EFA-007 · B3-001 → EFA-008 · B5-001 → EFA-009 · B6-001 → EFA-010 · C-002 → EFA-011 · G-002 → EFA-012 · A-002 → EFA-013 · B5-201 → EFA-014 · B3-201 → EFA-015 · R-101 → EFA-016 · B2-101 → EFA-017 · B3-101 → EFA-018 · C-101 → EFA-019 · H2-101 → EFA-020 · B6-101 → EFA-021 · B6-102 → EFA-022 · B6-103 → EFA-023 · D-002 → EFA-024 · F-001 → EFA-025 · F-002 → EFA-026 · F-003 → EFA-027 · D-004 → EFA-028 · D-006 → EFA-029 · R-102 → EFA-030 · R-103 → EFA-031 · R-104 → EFA-032 · D-003 → EFA-033 · D-005 → EFA-034 · D-007 → EFA-035 · D-008 → EFA-036 · D-009 → EFA-037 · D-010 → EFA-038 · D-011 → EFA-039 · D-012 → EFA-040 · R-105 → EFA-041 · R-106 → EFA-042 · R-107 → EFA-043 · R-108 → EFA-044 · R-109 → EFA-045 · R-110 → EFA-046 · R-111 → EFA-047 · R-112 → EFA-048 · D-013 → EFA-049 · R-113 → EFA-050 · D-014 → EFA-051 · D-015 → EFA-052 · D-016 → EFA-053 · E-002 → EFA-054 · E-003 → EFA-055 · D-017 → EFA-056 · D-018 → EFA-057 · D-019 → EFA-058 · D-020 → EFA-059
 
 ## Confidence scorecard
 
@@ -85,8 +89,8 @@ A “no” with insufficient evidence means I would withhold clearance. A journe
 | Point CV-TMLE and DR-TMLE | no | identities and controls only | T03.binary cites a fold-targeted study. D08 misstates the role of a study and D10 misplaces a failed result | no | F, R, EFA-049, EFA-051, EFA-052, EFA-053 |
 | Risk and odds ratios, population summaries | no | option studies evaluated ATE | RR and OR can inherit ATE support | no | EFA-034, EFA-036 |
 | ATT, ATC and clustered point fits | no | ATT .92875 and .93719 in steep tails, ATE .9004 with 26 unequal sites | text reference can crash, clustered ATT measurements omitted | no | EFA-003, EFA-030, EFA-055, X151-F16 |
-| Missing outcomes and sampling weights | with stated caveats | B1 experimental, X151 risk remains | benchmark scope explicit | 200k × 150 core fits | B1 |
-| Two-phase, case-control and replicate designs | no | targeted regression checks only | no journey | no | R |
+| Missing outcomes and sampling weights | with stated caveats | B1 experimental, X151 risk remains | ordinary composite support exceeds measured targets | 200k × 150 core fits | B1, EFA-056 |
+| Two-phase, case-control and replicate designs | no | targeted regression and fixed ratio checks | Design I OR support and two evidence-page defects | no | R, EFA-057, EFA-058, EFA-059 |
 | Collaborative TMLE | no | no independent coverage | search warning correct, categorical width misdescribed | partial | EFA-047 |
 | Adaptive TMLE, trial augmentation | with stated caveats | single shifted control law, experimental | assessment overstates checks and S6 misstates its learner | no | EFA-008, EFA-015, EFA-018 |
 | Conditional and EP learners | with stated caveats | one arm-pair pilot | explicit pair needed | no | B2 |
@@ -615,13 +619,13 @@ See the [independent review](external-follow-up-audit/reviews/D2.md) and [fit lo
 
 ---
 
-### EFA-038: A weighted risk-difference study licenses a single arm's absolute risk
+### EFA-038: Weighted survival contrasts license unmeasured arm risks and earlier visits
 
 - **Severity:** S1
 - **Confidence:** confirmed
 - **Lens:** validity
 - **Area:** SUPPORT
-- **Component:** Held baseline treatment, fixed weights, five-visit iterated-mean LTMLE, G15
+- **Component:** Held baseline treatment, fixed weights, five-visit iterated-mean LTMLE G15 and hazard fits G31.weighted and G31.weighted_per_horizon
 - **Location:** `src/cleverly/_support_rows.py:5033,5134,5590–5599` (`weighting="fixed"` and `cells=["weighted_t5"]`), `src/cleverly/longitudinal/estimator.py:5927–5941` (`support_for(classification, status, reference_df, policy=policy)`).
 
 **What is wrong.** The arm-0 risk at visit 5 is labelled supported by G15. Its one cited weighted cell evaluates only the difference between arm risks at that visit. G15 does state a finite-sample shortfall, but never says the arm-level interval was unmeasured.
@@ -647,6 +651,32 @@ Expected the stated-limit disposition for the measured contrast and experimental
 **Suggested fix.** Check weighted support at the individual estimand and visit before applying the contrast's label to other estimates, or validate the weighted arm risks separately.
 
 See the [independent review](external-follow-up-audit/reviews/D2.md) and [fit log](external-follow-up-audit/runs/evidence/independent.jsonl).
+
+**Weighted hazard fits.** Both G31 rows have their own passing calibration cells. Their common defect with G15 is the assignment of support to every reported target. `src/cleverly/longitudinal/estimator.py:5614–5621,5686–5693,5927–5941` calls `_support_of(classification, status, reference_df)` for both levels and differences without passing the arm or horizon. `src/cleverly/_support_rows.py:5713–5736` separates the algorithms and names `weighted_t5` and `weighted_t5_per_horizon`.
+
+**Measurement.** The [two registered weighted cells](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/point-survival-curve.md#L153-L154) each evaluate the arm-1 minus arm-0 risk at visit 5 with weight 1 + W1 / 2. `tests/studies/point_survival_curve_properties.py:223–230,304–326,662–676,696–718` looks up this one name from `point_survival_properties.py:164–170`. Only the unweighted survival cell runs the joint checks. The primary study really does test all 15 names, but its fit uses `LAW.container(frame)` without weights (`canonical_point_survival_curve.py:99–115,233–246`, `tests/canonical/point_survival_curve/performance-tests.csv:2–16`). The [weighted calibration rows](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/tests/canonical/point_survival_curve/properties.csv#L17-L18) passed with coverage 0.95229 and 0.94625 over 4,800 draws each at n = 2,000. G15's separate shortfall does not apply here.
+
+**Reproduction.** See [records 20–21](external-follow-up-audit/runs/evidence/new-targets.jsonl#L20-L21).
+
+~~~python
+from tests.studies import point_survival_curve_properties as c
+f = c.draw("weighted_t5", 2000, 712)
+for label in ("weighted_t5", "weighted_t5_per_horizon"):
+    r = c.fit_label(label, f.copy())
+    for name, e in r.estimates.items():
+        print(name, name == c.ESTIMAND[label], e.psi, e.ci, e.inference, e.support)
+~~~
+
+| Weighted hazard fit | Measured visit-5 difference | Visit-5 arm 0 | Visit-4 difference |
+| --- | --- | --- | --- |
+| One step | −0.155617 [−0.203831, −0.106323] | 0.570267 [0.535364, 0.604486] | −0.113444 [−0.160047, −0.066142] |
+| Iterative per horizon | −0.155617 [−0.203832, −0.106323] | 0.570267 [0.535363, 0.604487] | −0.113444 [−0.160047, −0.066142] |
+
+All 15 outputs of each fit read supported with empty limits, `point-survival-curve` evidence and no warning. Each registered difference is a positive control. The other 14 outputs per method comprise ten levels and the four earlier differences. Even close numerical agreement between targeting methods on one dataset gives no separate interval check. A common error in the two risks can cancel in their difference, and an error at visit 4 can leave visit 5 untouched.
+
+**Impact and disposition.** An analyst can cite validation for the weighted target population's baseline risk or an earlier treatment benefit even though the weighted study scored only the final difference. Preserve support for the measured target. Require evidence for the reported functional and visit before extending it to another output. EFA-037 concerns the restriction time of an unweighted RMST, EFA-040 concerns a different targeting algorithm's citation, and X182-F15 concerns the treatment design. None adjudicates these weighted hazard outputs.
+
+**Independent check.** The [fresh GCP replay](external-follow-up-audit/runs/review-D-new-targets/targets.jsonl) reproduced all 33 original records byte for byte. The [independent review](external-follow-up-audit/reviews/D-new-targets-challenge.md) reconciles the measured outputs and negative controls. These are fixed-sample label checks with seed 712, without a new coverage estimate.
 
 **Related.** EFA-028 concerns placement of the contrast's numerical shortfall. Moving it will leave the arm-level evidence gap. EFA-037 concerns a different functional of an unweighted curve.
 
@@ -807,6 +837,106 @@ print(fit["ate"].support, fit["ate"].ci, fit.summary())
 **Impact and suggested fix.** Analysts may overstate precision for the effect across a population of sites. Qualify the support claim and validate the interval across distributions of site-level effect heterogeneity. Preserve the existing size caveats. These experiments identify no replacement numerical floor.
 
 **Review.** The [study report](external-follow-up-audit/E-stress-plus-main-results.md), [independent challenge](external-follow-up-audit/reviews/E-plus-challenge.md) and [recount](external-follow-up-audit/runs/E-plus-main/recount.jsonl) distinguish this failure from cluster-level treatment assignment and dominant-cluster defects. No additional site sample was triggered.
+
+---
+
+### EFA-056: Composite TMLE inherits support for arm means and ratios measured under DR-TMLE
+
+- **Severity:** S1
+- **Confidence:** confirmed
+- **Lens:** validity
+- **Area:** SUPPORT
+- **Component:** Ordinary in-sample TMLE with missing outcome and treatment, D10.tmle_outcome_treatment and D10.tmle_three_arm
+- **Location:** `src/cleverly/_support_rows.py:2248–2262` gives each row `families=("P1", "P2")`. `src/cleverly/_support.py:1902–1909` groups levels with ATE and puts both ratios in P2.
+
+**What is wrong.** The two ordinary TMLE rows support every returned level, risk ratio and odds ratio, plus the low versus high difference. Both cite only `composite-missing-drtmle` and give empty limits. The study evaluated two ordinary arm contrasts across these laws. A user reading the remaining results can easily attribute the guarded estimator's evidence to the ordinary fit.
+
+**Why it is wrong.** The [point-treatment reference](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/point-treatment-tmle.md#L271-L289) admits the composite arm means and contrasts. The [study](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/observational-missing-data-dr-tmle.md#L25-L35) distinguishes the two estimators. In `tests/studies/canonical_composite_drtmle.py:93–103,227–275,301–332`, the default guard fits DR-TMLE and scores the full set. The separate `guard=(), request=("ate",)` fit constructs TMLE and submits only `estimands=(source,)`. Its two reported names are `tmle_ate` and `tmle_ate_mid`. Getting both contrasts back from a three-arm ATE request does not put both in the study.
+
+The [primary tests](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/tests/canonical/drtmle_composite/performance-tests.csv#L2-L22) at n = 2,000 pass those two rows at lines 7 and 22. Recorded coverage over 800 draws was 0.93875 and 0.95000. The unprefixed names belong to the guarded fit. `tests/studies/composite_drtmle_properties.py:108–109,369–425` confirms that the low contrast's corrected-inference check uses the guard. The four ordinary targeting rows in `tests/canonical/drtmle_composite/properties.csv:23–26` score the same two contrasts, a rule and an MSM. The latter two have different requests. The high-arm interval audit is attached to the guarded primary. Neither the separate adaptive IPTW nor per-arm C-TMLE study uses this ordinary estimator.
+
+**Reproduction.** See [records 1–18](external-follow-up-audit/runs/evidence/new-targets.jsonl#L1-L18). Guarded and ordinary fits use the same frame, law-table learners and individual requests, with simultaneous inference off.
+
+~~~python
+from tests.studies import canonical_composite_drtmle as c
+for key in (c.BINARY, c.THREE_ARM):
+    frame, _ = c.draw_from_seed(key, 2000, 712)
+    for target in c.laws.REQUESTS[c.LAW_KEYS[key]]:
+        for guard in ((), ("Q", "g")):
+            r = c.fit_cleverly(frame.copy(), c.LAWS[key], guard=guard,
+                               request=(target,), simultaneous=False)
+            for e in r.estimates.values():
+                print(guard, e.name, e.psi, e.ci, e.inference, e.support)
+~~~
+
+| Ordinary TMLE target | Estimate and 95% interval | Corresponding guarded estimate and interval | Ordinary primary |
+| --- | --- | --- | --- |
+| Binary ATE | 0.16844 [0.09319, 0.24094] | 0.15827 [0.07299, 0.24017] | Scored |
+| Binary arm 0 | 0.40151 [0.34870, 0.45672] | 0.41231 [0.34909, 0.47855] | Absent |
+| Binary RR | 1.41950 [1.20801, 1.66802] | 1.38386 [1.15245, 1.66173] | Absent |
+| Binary OR | 1.97547 [1.45518, 2.68180] | 1.89388 [1.34118, 2.67435] | Absent |
+| Mid versus high ATE | −0.06863 [−0.15479, 0.02161] | −0.05911 [−0.14254, 0.02708] | Scored |
+| Low versus high ATE | −0.19761 [−0.28997, −0.09952] | −0.19435 [−0.28822, −0.09527] | Absent |
+| High arm | 0.62429 [0.54886, 0.69414] | 0.62456 [0.55634, 0.68817] | Absent |
+| Low versus high RR | 0.68347 [0.56737, 0.82334] | 0.68882 [0.56633, 0.83780] | Absent |
+| Mid versus high OR | 0.75258 [0.51865, 1.09203] | 0.78221 [0.54736, 1.11783] | Absent |
+
+All five binary and nine indexed ordinary estimates were supported, including binary arm 1, low and mid levels, mid versus high RR and low versus high OR omitted from the table. Expect support for the two measured ordinary contrasts and an experimental label or explicit lack-of-evidence qualification elsewhere. The paired results demonstrate why a transfer requires evidence. Their numerical differences are not an accuracy test.
+
+**Impact.** An analyst can quote a marginal treatment-specific risk or ratio as validated for the composite fluctuation when the cited check used additional drift corrections. In three arms, even the two differences in one result have different validation histories.
+
+**Suggested fix.** Match the estimator and reported target, including the actual arm pair, or score the additional outputs on the ordinary fits. Removing P2 alone would leave the P1 levels and extra contrast.
+
+**Related.** EFA-052 concerns a misplaced numerical limit on guarded DR-TMLE. EFA-034 and EFA-036 concern different option rows. X152-F4 concerns an arm without observed outcomes. The present comparison uses the canonical missing-data laws.
+
+**Independent check.** The [fresh GCP replay](external-follow-up-audit/runs/review-D-new-targets/targets.jsonl) reproduced all 33 original records byte for byte. The [independent review](external-follow-up-audit/reviews/D-new-targets-challenge.md) reconciles the measured outputs and negative controls. These are fixed-sample label checks with seed 712, without a new coverage estimate.
+
+---
+
+### EFA-057: Design I case-control odds ratios receive the risk ratio's validation label
+
+- **Severity:** S1
+- **Confidence:** confirmed
+- **Lens:** validity
+- **Area:** SUPPORT
+- **Component:** TMLE with independent cases and controls and exactly declared prevalence, T-case-control.design-i
+- **Location:** `src/cleverly/_support_rows.py:4880–4918` lists `targets = ("ey1", "ey0", "ate", "rr")` but grants `families=("P1", "P2")`. `src/cleverly/_support.py:1908–1909` assigns both RR and OR to P2.
+
+**What is wrong.** A direct odds ratio receives `supported` and the reason “Row T-case-control.design-i covers this configuration.” The attached limit accurately lists the targets measured “for the arm means, the ATE and the risk ratio”. A careful reader can spot the omission. The limit never identifies the requested OR as unmeasured. It explicitly excludes an estimated prevalence, which this fit did not use.
+
+**Why it is wrong.** The [sampling reference](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/point-treatment-tmle.md#L787-L794) says the rows cover arm means and contrasts. The [output guide](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/user-guide/reading-output.md#L253-L279) describes an experimental label for a ratio without interval evidence. It also explains where limits appear. An all-supported summary has no experimental note. The probe read the support object directly. The limitation is visible there and available in the exported table, so a claim that the package hides the measurement list would be wrong. The defect is the affirmative coverage statement for a question outside that list.
+
+`tests/studies/_case_control_known_prevalence_law.py:64–70,155–157,258–287` defines the four targets, truths and fit. `case_control_known_prevalence.py:130–140,265–292` registers four targets per design but copies P2 into the expected support mapping. The [primary tests](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/tests/canonical/case_control_known_prevalence/performance-tests.csv#L2-L13) pass all twelve rows at 1,200 replicates each. Design I RR is at lines 5 and 9. Its calibration rows at `properties.csv:23,35` pass at 3,600 draws per design (`case_control_known_prevalence_properties.py:144–151`). Neither set includes OR. The smaller 500-case study licenses no configuration (`_support_rows.py:9111–9115`). The log odds ratio includes the log complements of both risks as well as their log ratio. An interval error confined to those terms would leave the RR check unchanged.
+
+**Reproduction.** See [records 25–29](external-follow-up-audit/runs/evidence/new-targets.jsonl#L25-L29). Each fit requests only one ratio. The study's direct estimator settings preserve the warning stream.
+
+~~~python
+from cleverly.estimators import TMLE
+from tests.studies import _case_control_known_prevalence_law as c
+for design in ("design_i_j1", "design_i_j3"):
+    f = c.draw(design, 2000, 712)
+    for target in ("rr", "or"):
+        b = c.estimator(712)
+        m = TMLE(outcome_learner=b.outcome_learner, treatment_learner=b.treatment_learner,
+                 cross_fit=False, simultaneous=False, random_state=712, estimands=(target,))
+        e = m.fit(f.copy(), **c.arguments("case_control", design)).single()[target]
+        print(e.psi, e.ci, e.inference, e.support)
+~~~
+
+| Design I at 2,000 cases and prevalence 0.10 | Measured RR | Unmeasured OR |
+| --- | --- | --- |
+| One control per case | 2.87033 [2.45915, 3.35025] | 3.17936 [2.69001, 3.75773] |
+| Three controls per case | 2.69611 [2.38546, 3.04722] | 2.96585 [2.59978, 3.38346] |
+
+Expected the RR alone to read supported. Both ratios cited `case-control-known-prevalence` without a warning. The planted negative changed only prevalence SE to 0.01 on the first RR. It read experimental with no matching row, explicitly naming the estimated prevalence, and issued 2.87033 [2.44771, 3.36591]. This demonstrates sensitivity to the prevalence option but leaves the endpoint mismatch intact.
+
+**Impact.** A case-control analyst reporting a marginal odds ratio can reasonably treat the stated support as validation of its interval on the study's own design, size and population.
+
+**Suggested fix.** Restrict the design I row and its declared counterpart to the measured targets or register OR measurements using the design-specific variance.
+
+**Related.** EFA-034 and EFA-036 involve different assignments of P2. X151-F5 concerns sparse-arm inference. X182-F13 and F14 concern cluster imbalance and count. The demonstrated design I fits are independent and both issued ordinary influence-curve intervals.
+
+**Independent check.** The [fresh GCP replay](external-follow-up-audit/runs/review-D-new-targets/targets.jsonl) reproduced all 33 original records byte for byte. The [independent review](external-follow-up-audit/reviews/D-new-targets-challenge.md) reconciles the measured outputs and negative controls. These are fixed-sample label checks with seed 712, without a new coverage estimate.
 
 ---
 
@@ -2435,6 +2565,59 @@ git grep -nE 'q_wrong_g_(known__ate__valid|glm_cf__ate__conservative)|mar_q_wron
 
 ---
 
+### EFA-058: The case-control evidence summary still reports all checks passing
+
+- **Severity:** S3
+- **Confidence:** confirmed
+- **Lens:** seam
+- **Area:** DOCS
+- **Component:** Case-control TMLE with known prevalence
+- **Location:** Under docs/technical-reference, see evidence.md:105–108, point-treatment-tmle.md:834–838 and method-evidence/case-control-known-prevalence.md:137–150,198–206 and its -small.md companion:41–45,74–76.
+
+**What is wrong.** The overview says the studies “pass every primary row and property cell”. The reference gives 52 property passes. The small study reports 12 primary passes. Those counts describe earlier runs. Several rows labeled as extrema also refer to the wrong cells.
+
+**Reproduction.** At the library root run the [full deterministic recount and history check](external-follow-up-audit/reviews/case-control-docs.md) or the following minimal check.
+
+~~~python
+from csv import DictReader
+for suffix, table in [("", "performance-tests"), ("", "properties"), ("_small", "performance-tests")]:
+    with open(f"tests/canonical/case_control_known_prevalence{suffix}/{table}.csv") as f:
+        rows = [r for r in DictReader(f) if r.get("role") != "diagnostic"]
+    print(suffix, table, sum(r["passed"] == "True" for r in rows), len(rows))
+~~~
+
+**Observed and expected.** All 12 large primary checks passed. Only 49/52 scored properties passed, including all 40 controls. The eight additional diagnostics have no gate. In Design II the SE-ratio upper limits for ATE, treated mean and log RR were 1.0805, 1.0710 and 1.0828 against 1.07. Their point estimates were inside the band. At 500 cases, 11/12 passed. The log RR upper limit of 1.2149 exceeded 1.20. The registered exceptions and limits correctly describe conservative inference. The 500-case study licenses no configuration.
+
+**Impact and suggested fix.** Readers may miss known precision limitations. Regenerate the summary, companion, extrema and parallel study descriptions from all current rows by role. Date any retained historical results. X151-F5 addresses the intervals themselves.
+
+---
+
+### EFA-059: The case-control study gives inconsistent per-control weights
+
+- **Severity:** S3
+- **Confidence:** confirmed
+- **Lens:** seam
+- **Area:** DOCS
+- **Component:** Case-control TMLE with known prevalence
+- **Location:** docs/technical-reference/method-evidence/case-control-known-prevalence.md:3–9 compared with point-treatment-tmle.md:746–749,765–768 and src/cleverly/estimators/two_phase.py:594–628.
+
+**What is wrong.** The study describes the weight of each control and omits the case weight. In the convention of [van der Laan (2008), Definition 1](https://www.degruyterbrill.com/document/doi/10.2202/1557-4679.1114/pdf?licenseType=free#page=12), write q for prevalence, p for prevalence within the matching stratum and J for controls per case. With case weight q, the per-control weight is (1−q)/J for independent controls and q(1−p)/(pJ) for matched controls. The introduction prints q/((1−q)J) and q(1−p)/p respectively.
+
+**Reproduction.** Compare the weighted case share at the same normalization.
+
+~~~python
+from fractions import Fraction as F
+q, p = F(1,10), F(1,5)
+for J, expected, printed in [(3, (1-q)/3, q/((1-q)*3)), (2, q*(1-p)/(p*2), q*(1-p)/p)]:
+    print(q/(q+J*expected), q/(q+J*printed))
+~~~
+
+**Observed and expected.** The reference gives 1/10 and 1/5. The introduction gives 9/19 and 1/9. A common rescaling preserves the shares. For fixed J one could choose different case weights to recover them, but those weights appear neither here nor in the cited convention. The [independent source and implementation check](external-follow-up-audit/reviews/case-control-docs.md) verifies the package calculation and the matched-set interpretation.
+
+**Impact and suggested fix.** A reader reproducing the method by hand can change the implied population. Give both case and per-control weights on one scale and explain the final mean-one normalization. The package constructs its own weights. This finding concerns the written recipe.
+
+---
+
 ### EFA-044: Rounding makes a dose support floor appear smaller than itself
 
 - **Severity:** S4
@@ -2763,8 +2946,8 @@ The six-column table below enumerates every expanded row at `src/cleverly/_suppo
 | D10.outcome | drtmle · P1/P2 · binomial · outcome · binary · none · in_sample · iid · - · O23 · derived/point/wald | composite-missing-drtmle (500/1000/2000/8000 · exact 2000) · binary_observational_mar | W L P N A M | three-arm figure on binary row | EFA-052 |
 | D10.outcome_treatment | drtmle · P1/P2 · binomial · outcome/treatment · binary · none · in_sample · iid · - · O23 · derived/point/wald | composite-missing-drtmle (500/1000/2000/8000 · exact 2000) · binary_mar_outcome_and_treatment | W L P N A M | key | — |
 | D10.three_arm | drtmle · P1/P2 · binomial · outcome/treatment · arms3 · none · in_sample · iid · - · O23 · derived/point/wald | composite-missing-drtmle (500/1000/2000/8000 · exact 2000) · three_arm_mar_outcome_and_treatment | W L P N A M | red high arm, numerical limit on binary row | EFA-052 |
-| D10.tmle_outcome_treatment | tmle · P1/P2 · binomial · outcome/treatment · binary · none · in_sample · iid · - · O1 · derived/point/wald | composite-missing-drtmle (500/1000/2000/8000 · exact 2000) · binary_mar_outcome_and_treatment | W L P N A M | key | — |
-| D10.tmle_three_arm | tmle · P1/P2 · binomial · outcome/treatment · arms3 · none · in_sample · iid · - · O1 · derived/point/wald | composite-missing-drtmle (500/1000/2000/8000 · exact 2000) · three_arm_mar_outcome_and_treatment | W L P N A M | key | — |
+| D10.tmle_outcome_treatment | tmle · P1/P2 · binomial · outcome/treatment · binary · none · in_sample · iid · - · O1 · derived/point/wald | composite-missing-drtmle (500/1000/2000/8000 · exact 2000) · binary_mar_outcome_and_treatment | W L P N A M | ordinary and guarded fits | EFA-056 |
+| D10.tmle_three_arm | tmle · P1/P2 · binomial · outcome/treatment · arms3 · none · in_sample · iid · - · O1 · derived/point/wald | composite-missing-drtmle (500/1000/2000/8000 · exact 2000) · three_arm_mar_outcome_and_treatment | W L P N A M | ordinary and guarded fits | EFA-056 |
 | D11 | drtmle · P1 · binomial · complete · binary · none · stacked · iid · - · O30 · point/wald | drtmle-foldwise (1000/2000/3000 · exact 3000), drtmle-foldwise-n1500 (1500 · exact 1500), drtmle-one-wrong (1000/4000/16000) · both_correct, outcome_correct, treatment_correct, q_wrong_g_glm_cf | W L P N A F | key | — |
 | D12 | drtmle · P1/P2 · binomial · complete · arms3 · none · stacked · iid · - · O30 · derived/point/wald | multi-arm-drtmle-foldwise (1000/2000 · exact 1000/2000), drtmle-foldwise (1000/2000/3000 · exact 2000) · 3 cells starting multi_arm_binary_drtmle, double_robustness/outcome_correct, doubl… | W L P N A F | key | — |
 | D13 | drtmle · P1 · binomial · complete · binary · none · stacked · iid · strata · O30 · point/wald | stratified-drtmle-foldwise (2000/4000/8000 · exact 2000/4000/8000), drtmle-foldwise (1000/2000/3000 · exact 2000) · 6 cells starting stratified_both_correct, stratified_contraction, double_robustnes… | W L P Z N A F | key | — |
@@ -2898,8 +3081,8 @@ The six-column table below enumerates every expanded row at `src/cleverly/_suppo
 | T-two-phase-tmle.shift.fitted | tmle · P7 · binomial · complete · continuous · two_phase · in_sample · iid · - · O55 · point/wald | two-phase-tmle (4000) · augmented_parametric_shift, augmented_booster_shift | W L P N A D I | key | — |
 | T-two-phase-tmle.case-cohort.declared | tmle · P1 · binomial · complete · binary · two_phase · in_sample · iid · - · O56 · point/wald | two-phase-tmle (4000) · augmented_declared_case_cohort | W L P N A D | key | — |
 | T-two-phase-tmle.case-cohort.fitted | tmle · P1 · binomial · complete · binary · two_phase · in_sample · iid · - · O57 · point/wald | two-phase-tmle (4000) · augmented_parametric_case_cohort, augmented_booster_case_cohort | W L P N A D | key | — |
-| T-case-control.design-i | tmle · P1/P2 · binomial · complete · binary · case_control · in_sample · iid · - · O58 · derived/point/wald | case-control-known-prevalence (2000) · 8 cells starting case_control_design_i_j1_ey1, case_control_design_i_j1_ey0, case_… | W L P N A D | key | — |
-| T-case-control.design-ii | tmle · P1/P2 · binomial · complete · binary · case_control · in_sample · clustered · - · O59 · derived/point/wald | case-control-known-prevalence (2000) · 4 cells starting case_control_design_ii_j2_ey1, case_control_design_ii_j2_ey0, cas… | W L P N A C D | key | — |
+| T-case-control.design-i | tmle · P1/P2 · binomial · complete · binary · case_control · in_sample · iid · - · O58 · derived/point/wald | case-control-known-prevalence (2000) · 8 cells starting case_control_design_i_j1_ey1, case_control_design_i_j1_ey0, case_… | W L P N A D | both control counts and estimated prevalence control | EFA-057, EFA-058, EFA-059 |
+| T-case-control.design-ii | tmle · P1/P2 · binomial · complete · binary · case_control · in_sample · clustered · - · O59 · derived/point/wald | case-control-known-prevalence (2000) · 4 cells starting case_control_design_ii_j2_ey1, case_control_design_ii_j2_ey0, cas… | W L P N A C D | experimental RR and OR on the checked sample | EFA-058, EFA-059 |
 | RZ01 | riesz_tmle · P1/P2 · binomial · complete · binary · none · stacked · iid · - · O60 · derived/point/wald | riesz-point (500/1000/2000/4000), riesz-direct (1000/2000/4000), riesz-weak-overlap (2000) · 11 cells starting riesz-point:union_bias/D-both_ate_n2000, riesz-point:interval_cal… | W L N A F | key | — |
 | RZ02 | riesz_tmle · P1 · binomial · outcome · binary · none · stacked · iid · - · O60 · point/wald | riesz-direct (1000/2000/4000 · exact 1000/2000/4000) · 5 cells starting interval_calibration/dl_mar__D-sieve_ate_n4000__declared, root_n_… | W L N A F M | key | — |
 | RZ03 | riesz_tmle · P7 · gaussian/bounded · complete · continuous · none · stacked · iid · - · O61 · point/wald | riesz-direct (1000/2000/4000 · exact 1000/2000/4000) · 4 cells starting interval_calibration/dl_mtp__D-sieve_smooth_n4000__declared, ladd… | W L N A F Y I | key | — |
@@ -2940,8 +3123,8 @@ The six-column table below enumerates every expanded row at `src/cleverly/_suppo
 | G31.survival | tmle · regimens/static/survival · binomial · censoring · held/2/2/2/2/2 · none · in_sample · iid · - · O73 · band/point/wald band=mammen/logit/normal draws=10000 | point-survival-curve (1000/2000/8000) · survival_t5 | W N A M H | key | — |
 | G31.competing | tmle · competing/regimens/static · binomial · censoring · held/2/2/2/2 · none · in_sample · iid · - · O73 · point/wald | point-survival-curve (1000/2000/8000) · competing_t4 | W N A M H | key | — |
 | G31.three_arm | tmle · regimens/static/stochastic/survival · binomial · censoring · held/3/3/3 · none · in_sample · iid · - · O73 · point/wald | point-survival-curve (1000/2000/8000) · rule_t3, policy_t3 | W N A M H | key | — |
-| G31.weighted | tmle · regimens/static/survival · binomial · censoring · held/2/2/2/2/2 · fixed · in_sample · iid · - · O73 · point/wald | point-survival-curve (1000/2000/8000) · weighted_t5 | W N A D M H | key | — |
-| G31.weighted_per_horizon | tmle · regimens/static/survival · binomial · censoring · held/2/2/2/2/2 · fixed · in_sample · iid · - · O72 · point/wald | point-survival-curve (1000/2000/8000) · weighted_t5_per_horizon | W N A D M H | key | — |
+| G31.weighted | tmle · regimens/static/survival · binomial · censoring · held/2/2/2/2/2 · fixed · in_sample · iid · - · O73 · point/wald | point-survival-curve (1000/2000/8000) · weighted_t5 | W N A D M H | weighted contrast, levels and earlier visits | EFA-038 |
+| G31.weighted_per_horizon | tmle · regimens/static/survival · binomial · censoring · held/2/2/2/2/2 · fixed · in_sample · iid · - · O72 · point/wald | point-survival-curve (1000/2000/8000) · weighted_t5_per_horizon | W N A D M H | weighted contrast, levels and earlier visits | EFA-038 |
 | G31.clustered | tmle · regimens/static/survival · binomial · censoring · held/2/2/2/2/2 · none · in_sample · t · - · O74 · point/wald_t | point-survival-curve (1000/2000/8000) · clustered_t5 | W N A C M H | key | — |
 | G31.clustered_per_horizon | tmle · regimens/static/survival · binomial · censoring · held/2/2/2/2/2 · none · in_sample · t · - · O75 · point/wald_t | point-survival-curve (1000/2000/8000) · clustered_t5_per_horizon | W N A C M H | key | — |
 | G31.isotonic | tmle · regimens/static/survival · binomial · censoring · 2/2 · none · in_sample · iid · - · O76 · point/wald | point-survival-curve (1000/2000/8000), isotonic-binding (2000 · exact 2000) · 4 cells starting isotonic_t2, interval_calibration/projected_t1__correctly_specifi… | W N A M H | key | — |
