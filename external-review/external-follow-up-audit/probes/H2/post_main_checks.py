@@ -1,5 +1,5 @@
 """Synthetic checks for the post-fit preflight. Never call an estimator."""
-from post_main import aggregate, fingerprint, gate, validate_sheet
+from post_main import aggregate, classify, fingerprint, gate, validate_sheet
 from post_main_plan import (BATCH, CAP, GIB, KEYS, LABEL, admission, allowance, at,
                             cap, dependencies, floor_bytes, lease, r1, require, select)
 
@@ -20,6 +20,13 @@ def checks():
         reject(select, bad)
     require(len(select("A1a:1-18,A1b:1-63,A1c:1-15")) == 96, "A1 split")
     require(len(select("R1:1-2")) == 2, "R1")
+    require(classify([], False, False) == "pending", "unstarted")
+    require(classify(["start"], False, False) == "uncertain", "lost receipt")
+    require(classify(["start"], True, False) == "candidate", "needs verification")
+    reject(classify, ["start", "start"], True, False)
+    reject(classify, ["hold"], True, False)
+    reject(classify, [], True, False)
+    reject(classify, ["start"], False, True)
     total = 32 * GIB
     require(not cap(CAP - 1, 29 * GIB - 1, total), "inside caps")
     require(cap(CAP, 29 * GIB, total) == ["time", "rss"], "both limits")
@@ -63,6 +70,9 @@ def checks():
     data[a]["elapsed"] = 600.
     require(admission(j, data.get, total)["seconds"] == 200, "nonnegative slope")
     require(allowance(j, data.get, lambda *_: None, project)["seconds"] > 0, "J allowance")
+    balance = ("balance", "num", "L0", 100000, 20)
+    unknown = allowance(balance, {at(balance, "P"): data[key]}.get, lambda *_: None, None)
+    require(unknown["seconds"] == CAP and "unresolved" in unknown["route"], "branch price")
     require(lease([], 8)["hours"] == 0 and lease([3299, 3299], 8)["hours"] == 3, "packing")
     require(lease([3299] * 13, 8)["split"], "lease limit")
     reject(lease, [10], 7)
