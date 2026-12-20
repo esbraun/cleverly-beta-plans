@@ -56,12 +56,14 @@ I would not use a `supported` label alone to authorize a high-stakes decision. I
 | EFA-040 | S3 | confirmed | seam | SUPPORT | G30's secondary study citation names a different targeting algorithm |
 | EFA-042 | S3 | confirmed | seam | MED | Lower-level contrast functions upgrade unmeasured mediation quantities to supported |
 | EFA-043 | S3 | confirmed | seam | DOCS | The survival reference points to unavailable contrast helpers |
+| EFA-045 | S3 | confirmed | seam | RESULT | Duplicating a leverage-corrected family narrows the direct helper's band |
+| EFA-046 | S3 | confirmed | seam | SUPPORT | The repeated-band helper labels an unmeasured G44 t band supported |
 | EFA-044 | S4 | confirmed | seam | SUPPORT | Rounding makes a dose support floor appear smaller than itself |
 | EFA-013 | S4 | confirmed | seam | DOCS | Two examples print an outdated upper confidence limit |
 
 **Finding map**
 
-E-001 → EFA-001 · D-001 → EFA-002 · C-001 → EFA-003 · A-003 → EFA-004 · G-001 → EFA-005 · H2-001 → EFA-006 · A-001 → EFA-007 · B3-001 → EFA-008 · B5-001 → EFA-009 · B6-001 → EFA-010 · C-002 → EFA-011 · G-002 → EFA-012 · A-002 → EFA-013 · B5-201 → EFA-014 · B3-201 → EFA-015 · R-101 → EFA-016 · B2-101 → EFA-017 · B3-101 → EFA-018 · C-101 → EFA-019 · H2-101 → EFA-020 · B6-101 → EFA-021 · B6-102 → EFA-022 · B6-103 → EFA-023 · D-002 → EFA-024 · F-001 → EFA-025 · F-002 → EFA-026 · F-003 → EFA-027 · D-004 → EFA-028 · D-006 → EFA-029 · R-102 → EFA-030 · R-103 → EFA-031 · R-104 → EFA-032 · D-003 → EFA-033 · D-005 → EFA-034 · D-007 → EFA-035 · D-008 → EFA-036 · D-009 → EFA-037 · D-010 → EFA-038 · D-011 → EFA-039 · D-012 → EFA-040 · R-105 → EFA-041 · R-106 → EFA-042 · R-107 → EFA-043 · R-108 → EFA-044
+E-001 → EFA-001 · D-001 → EFA-002 · C-001 → EFA-003 · A-003 → EFA-004 · G-001 → EFA-005 · H2-001 → EFA-006 · A-001 → EFA-007 · B3-001 → EFA-008 · B5-001 → EFA-009 · B6-001 → EFA-010 · C-002 → EFA-011 · G-002 → EFA-012 · A-002 → EFA-013 · B5-201 → EFA-014 · B3-201 → EFA-015 · R-101 → EFA-016 · B2-101 → EFA-017 · B3-101 → EFA-018 · C-101 → EFA-019 · H2-101 → EFA-020 · B6-101 → EFA-021 · B6-102 → EFA-022 · B6-103 → EFA-023 · D-002 → EFA-024 · F-001 → EFA-025 · F-002 → EFA-026 · F-003 → EFA-027 · D-004 → EFA-028 · D-006 → EFA-029 · R-102 → EFA-030 · R-103 → EFA-031 · R-104 → EFA-032 · D-003 → EFA-033 · D-005 → EFA-034 · D-007 → EFA-035 · D-008 → EFA-036 · D-009 → EFA-037 · D-010 → EFA-038 · D-011 → EFA-039 · D-012 → EFA-040 · R-105 → EFA-041 · R-106 → EFA-042 · R-107 → EFA-043 · R-108 → EFA-044 · R-109 → EFA-045 · R-110 → EFA-046
 
 ## Confidence scorecard
 
@@ -102,7 +104,7 @@ A “no” with insufficient evidence means I would withhold clearance. A journe
 | Refutation and negative controls | with stated caveats | [12 screens and controls](external-follow-up-audit/G-results.md), only 10 untied null reassignments | alias misreported | no | EFA-012 |
 | Plots and annotations | with stated caveats | checked arm direction and selected status notes | selected figures only | forest timed | EFA-004, B1, B5 |
 | Summaries, tables and persistence | with stated caveats | selected numeric round trips | control wording and E-value | no | EFA-012, EFA-004 |
-| Contrasts, covariance and bands | no | incomplete joint inference checks | B6 drops band status | no | B5, EFA-021–023 |
+| Contrasts, covariance and bands | no | fixed repeated-band comparisons | direct helper disagrees with fitted route, B6 drops band status | no | EFA-021–023, EFA-045, EFA-046 |
 | Documentation and installed package | no | consequential interpretation errors | partial runtime parity | no | EFA-007, EFA-013, EFA-004, EFA-005, EFA-015 |
 
 ## Findings
@@ -2044,6 +2046,114 @@ and identify their API status.
 
 ---
 
+### EFA-045: Duplicating a leverage-corrected family narrows the direct helper's band
+
+- **Severity:** S3
+- **Confidence:** confirmed
+- **Lens:** seam
+- **Area:** RESULT
+- **Component:** `cleverly.inference.multiplier.median_bands` without replicate weights
+- **Location:** `src/cleverly/inference/multiplier.py:1686–1703` uses `_band_std_error(estimate)` at line 1693 where the single-family call at line 937 uses `_critical_std_error(estimate)`.
+
+**What is wrong.** With the fitted cluster codes and the same multiplier seed, each copy of one family gives a smaller critical value in the repeated helper than in the fitted band or the indexed single-family function. Both direct bands read experimental. The repeated helper cancels almost all the leverage widening in this example.
+
+**Why it is wrong.** The [repeated-band rule](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/inference.md#L1429-L1435) takes the median of per-split critical values using one seed. [The clustered regression test](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/tests/unit/test_inference.py#L1092-L1102) explicitly requires equality for duplicate inputs. Separately, [the leverage test](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/tests/unit/test_arm_leverage.py#L1208-L1229) requires the critical value to stay unchanged when the variance correction is applied.
+
+The correction multiplies variance by m without changing the curve (`src/cleverly/inference/influence.py:3088–3098`). The [critical-value rule](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/inference/multiplier.py#L1295-L1315) says “the critical value is the uncorrected fit's”. Both paths use the corrected standard error for endpoints (lines 1551–1554). For the same absolute multiplier numerator U and uncorrected SE s, the single path maximizes U/s across members. The repeated path maximizes U/(s√m) (lines 781–798, 1691–1700). Here every m exceeds one, so the second maximum cannot be larger. The empirical quantile and its common floor preserve this ordering. The difference comes before taking the median of two equal values.
+
+**Reproduction.** From this audit directory with the pinned library installed, run `python -B reviews/band-repeat.py` with the library checkout root on `PYTHONPATH`. The first check uses the following fixed inputs.
+
+~~~python
+from dataclasses import replace
+import numpy as np
+import pandas as pd
+from scipy.special import expit
+from sklearn.linear_model import LogisticRegression as LR
+from cleverly.estimators import TMLE
+from cleverly.inference.multiplier import median_bands, simultaneous_bands
+
+rng = np.random.default_rng(149)
+c = np.repeat(np.arange(60), 40)
+w = rng.normal(size=len(c))
+a = rng.binomial(1, expit(.4*w))
+y = rng.binomial(1, expit(2.5*rng.normal(size=60)[c] + .5*a + .2*w))
+fit = TMLE(outcome_learner=LR(), treatment_learner=LR(), estimands=["ey", "ate"],
+           random_state=0, n_multiplier=10000, multiplier_kind="mammen").fit(
+    pd.DataFrame(dict(W=w, A=a, Y=y, cl=c)), outcome="Y", treatment="A",
+    covariates=["W"], id="cl").single()
+fam = {k: fit.estimates[k] for k in fit.simultaneous.bands}
+plain = {k: replace(e, variance=e.variance/e.leverage.multiplier, leverage=None)
+         for k, e in fam.items()}
+for d in (fam, plain):
+    one = simultaneous_bands(d, cluster=c, random_state=0)
+    two = median_bands([d, d], d, cluster=c, random_state=0)
+    print(one.critical_value, two.draw_critical_values, one.bands["ate"], two.bands["ate"])
+~~~
+
+[Observed](external-follow-up-audit/runs/R-verify/repeat-band.jsonl) lines 1–3, with agreement expected within relative tolerance 1e−12.
+
+| Family | Single critical value | Each duplicate and median | ATE band, single | ATE band, repeated |
+| --- | ---: | ---: | --- | --- |
+| As fitted, factors 1.07583–1.07652 | 2.2841219753813253 | 2.201462496962051 | [0.036764, 0.146078] | [0.038758, 0.144124] |
+| Control removing only the leverage correction | 2.284121975381325 | 2.284121975381325 | [0.038759, 0.144123] | [0.038759, 0.144123] |
+
+**Impact.** An analyst calling the helper directly can obtain tighter limits from duplicate inputs. This is a constructed identity check on a single fit. The [technical reference](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/inference.md#L1381-L1386) discusses direct calls to both functions and `median_bands` appears in the module's `__all__` at line 376. The [API definition](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/api/index.md#L7-L9) limits the supported public API to the [object index](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/api/object-index.rst#L348-L356), which lists `simultaneous_bands` alone of the two. The indexed function agrees with the fit. Ordinary repeated point fits omit or refuse the band. Repeated projections skip arm leverage and learned-rule fits use the single-family path (`src/cleverly/estimators/tmle.py:4879–4896,4911–4928,5131–5167`). No evidence here establishes undercoverage or a wrong fitted band.
+
+**Suggested fix.** Use the single-family critical-value SE rule for each non-replicate draw and add a leverage-corrected family to the duplicate-input test.
+
+Library pin `e42b72ba6b8aea7dde178f4c02ab8eb85654a62e`. Both checks use the [reviewed script](external-follow-up-audit/reviews/band-repeat.py), [GCP output](external-follow-up-audit/runs/R-verify/repeat-band.jsonl) and [execution record](external-follow-up-audit/runs/R-verify/repeat-band.time). These are deterministic comparisons on two fixed datasets. The 10,000 draws are the band's internal calculation. Neither check estimates sampling coverage or has a coverage MCSE.
+
+**Related.** [X149-F1](library-audit-2026-12-06/findings/X149-F1.md) remains fixed. Both functions refused absent codes, 30 codes and one code per row in the [original check](external-follow-up-audit/runs/evidence/bands-only.jsonl). This is a new interaction with the correction associated with X151-F5. X150-F3 concerned the timing of a refusal.
+
+---
+
+### EFA-046: The repeated-band helper labels an unmeasured G44 t band supported
+
+- **Severity:** S3
+- **Confidence:** confirmed
+- **Lens:** seam
+- **Area:** SUPPORT
+- **Component:** `cleverly.inference.multiplier.median_bands` with `band_reference="t"`
+- **Location:** `src/cleverly/inference/multiplier.py:1704–1716` passes `support=combine_support([estimate.support for _, estimate in items])`. The t-band constructor keeps it at lines 1208–1226.
+
+**What is wrong.** Rebuilding the G44 longitudinal fit's repeated t band from its actual splits reproduces every endpoint and split critical value. The fit reports experimental. The direct helper reports supported and cites `longitudinal-repeated-crossfit`, even though that study measures a different reference distribution.
+
+**Why it is wrong.** [The t reference](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/inference.md#L1488-L1492) explicitly includes `median_bands` and says a repeated t band “reads `experimental` on every row”. The [evidence limitations](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/band-t-reference.md#L273-L279) exclude repeated fits. G44's [band mapping](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/_support_rows.py#L9424) names the default `d_ltmle` band. The [registered cell](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/tests/canonical/longitudinal_repeated_crossfit/properties.csv#L59-L60) measured that band at n = 8,000. The [law D study](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/tests/studies/longitudinal_repeated_crossfit.py#L338-L360) uses the defaults, including the normal reference (`src/cleverly/inference/multiplier.py:406–409`). The label check below uses the library's smaller [unit fixture](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/tests/unit/test_longitudinal_repeats.py#L1275-L1285) and compares two reports on that same fit. The reference exclusion holds at every n.
+
+The helper combines only pointwise statuses. [Matching records survive](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/_support.py#L253-L260) without any check of the band configuration. By contrast, the [longitudinal engine](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/longitudinal/estimator.py#L10986-L11021) replaces that provisional status after checking options, draw count and fit shape. The [band rule](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/_support.py#L4784-L4815) explicitly rejects support for repeated t bands.
+
+**Reproduction.** With the pinned checkout root on `PYTHONPATH`, run `python -B reviews/band-repeat.py` from this audit directory. The second check uses three actual cross-fitting splits.
+
+~~~python
+from tests.unit._longitudinal_repeats_support import frame, ltmle
+from cleverly.inference.multiplier import median_bands
+
+fit = ltmle(frame(n=2000, seed=4601), repeats=3, random_state=11, simultaneous=True,
+            multiplier_kind="mammen", band_scale="logit", band_reference="t",
+            n_multiplier=10000)
+b = fit.simultaneous
+fam = {k: fit.estimates[k] for k in b.bands}
+rebuilt = median_bands([r.estimates for r in fit.repeats], fam,
+    random_state=fit.config.multiplier_seed, cluster=fit.data.cluster,
+    alpha=b.alpha, n_replicates=b.n_replicates, kind=b.kind,
+    band_scale=b.band_scale, band_reference=b.reference)
+print({(e.support.row, e.support.label) for e in fam.values()})
+print(b.bands == rebuilt.bands, b.draw_critical_values == rebuilt.draw_critical_values)
+print(b.support, rebuilt.support)
+~~~
+
+[Observed](external-follow-up-audit/runs/R-verify/repeat-band.jsonl) lines 4–7. All five members were supported on `G44.law_d.tmle`. Both equality checks returned `True`. Expected both band labels to be experimental. The engine control said “No band-t-reference cell measures a repeated t band.” The helper returned `supported` and “Row G44.law_d.tmle covers this configuration.”
+
+**Impact.** A direct caller can mistake pointwise evidence for joint calibration. The [reference describes calling the helper](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/inference.md#L1381-L1386), but the [supported API definition](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/api/index.md#L7-L9) excludes objects missing from the index. Indexed [LTMLE](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/api/object-index.rst#L134) reaches G44 and reports the correct experimental label. A study retaining all members returns that band, and a narrowed family is explicitly experimental (`src/cleverly/study.py:4402–4409,4430–4440`). The indexed [single-family function](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/api/object-index.rst#L349-L355) has no per-split input. Its normal, t and replicate paths use the unclassified default (`src/cleverly/inference/multiplier.py:478,938–984,1092–1125,1208`, `src/cleverly/_support.py:215–218`), which reads experimental. I found no indexed path to this false label. The S3 rating reflects this limited exposure, consistent with EFA-042. The comparison establishes a label error alone.
+
+**Suggested fix.** Return unclassified support from the standalone helper until a fit checks the joint band's options, draw count and shape.
+
+Library pin `e42b72ba6b8aea7dde178f4c02ab8eb85654a62e`. Both checks use the [reviewed script](external-follow-up-audit/reviews/band-repeat.py), [GCP output](external-follow-up-audit/runs/R-verify/repeat-band.jsonl) and [execution record](external-follow-up-audit/runs/R-verify/repeat-band.time). These are deterministic comparisons on two fixed datasets. The 10,000 draws are the band's internal calculation. Neither check estimates sampling coverage or has a coverage MCSE.
+
+**Related.** EFA-042 is a similar exposure through non-indexed contrast functions. X149-F1 and EFA-045 concern different checks. This check uses actual cross-fitting splits and is independent of leverage correction.
+
+---
+
 ### EFA-044: Rounding makes a dose support floor appear smaller than itself
 
 - **Severity:** S4
@@ -3017,19 +3127,19 @@ Run `python -B external-review/external-follow-up-audit/probes/R/variants.py` fo
 | [B5](external-follow-up-audit/B5.md) | Adjacent target times, tied competing risks, RMST, risk ratio selection, placebo, diagnostic reports, plots and serialization | — | Many distinct event times. The full 100k analysis used four tied times. |
 | [B6](external-follow-up-audit/B6.md) | Continuous shift, two bandwidths, simultaneous and pointwise table, plot, same-frame mediation request | — | Direct and indirect effects of the continuous dose remain unsupported. A separate binary program was estimated on the same frame. |
 | [C](external-follow-up-audit/C.md) | String, categorical, boolean, nullable and numeric treatment, weights × clusters, index, order, learner retention, Arrow and polars | — | [Repeated CV and pipeline checks](external-follow-up-audit/C-continuation.md) identified EFA-019. Other combinations of parallel settings remain open. |
-| [D](external-follow-up-audit/D.md) | 459 registered rows, 157 study declarations and committed grids, individual T01.binary and T02.binary fits | Earlier audit and limits by relevant topic, default expressions and route-specific caveats | No full runtime sweep or independent semantic validation of every law, alias, composite citation or interacting default. Static flags can include refused combinations. Bias and coverage simulations belong to E |
+| [D](external-follow-up-audit/D.md) | 459 registered rows, 157 study declarations and committed grids, individual T01.binary and T02.binary fits | Earlier audit and limits by relevant topic, default expressions and route-specific caveats | [Reconciled](external-follow-up-audit/D-verified.md) 164 nonliteral matches and 285 extra records. Public fits cover selected changes only. Static flags can include refused combinations. Bias and coverage simulations belong to E |
 | [E](external-follow-up-audit/E.md) | Ordinary point TMLE ATE, inference stress checks | Prior X151 fixes | Generalization to other estimands or methods requires separate laws and checks |
 | [F](external-follow-up-audit/F.md) | Point EIF, two-fold learner separation and controls | [Independent checks of 92 values, 62 controls and the held-survival gates](external-follow-up-audit/F-continuation.md), [review](external-follow-up-audit/reviews/F-evidence.md) | Ninth exploratory law, every gate mutation and remaining changed paths. Registered reruns excluded. |
-| [G](external-follow-up-audit/G.md) | Binary point ATE, benchmark, negative controls and E-value worked examples | refutation guide and point calibration study | Reviewed [refutation study](external-follow-up-audit/briefs/G-main.md) underway. No full replication of the 401(k) or catheterization empirical analyses. |
+| [G](external-follow-up-audit/G.md) | Binary point ATE, benchmark, negative controls and E-value worked examples | refutation guide and point calibration study | [4,100 trials](external-follow-up-audit/G-results.md) completed. Limited untied reassignment evidence. No full replication of the 401(k) or catheterization empirical analyses. |
 | [H1](external-follow-up-audit/H1.md) | Point timing and RSS, fit count, L0 columns and repeated fit equality | CatBoost cold pilot, journey families | Largest sizes, CatBoost warm ladder, other families, paper-by-paper complexity derivations, thread and parallelism audit. Limited shared RAM and pilot cost. |
 | [H2](external-follow-up-audit/H2.md) | Two-node LTMLE and survival timing pilots, combined point assessment with call profile and independent timing | Post-fit cached operations and plotting | Long and survival ladders, joint wide sizes, individual tool peaks, L1 panel fits, complete refit campaign and paper derivations. Limited shared execution capacity. |
-| [R](external-follow-up-audit/R.md) | Two close coding reproductions with positive controls, 686 targeted existing cases | Related tests mapped to 85 prior IDs | No exhaustive independent replay of every original case or variant. Large memory cells and repeated-sampling laws would need separate execution and review. |
+| [R](external-follow-up-audit/R.md) | Two close coding reproductions with positive controls, 686 targeted existing cases | Related tests mapped to 85 prior IDs | See [policy cases](external-follow-up-audit/R-policy-results.md) and [sampling checks](external-follow-up-audit/R-primary-results.md). Other replays remain in progress. Large memory cells and repeated-sampling laws would need separate execution and review. |
 
 [Calculation script](external-follow-up-audit/probes/H1/summarize.py) and [timing summaries](external-follow-up-audit/runs/H1/summary.txt) reproduce the elapsed-time and memory slopes.
 
 The first pass could not provision the requested cloud environment. The cloud client rejected the available base environment and the separate app tasks stopped at approval. Local work used the pinned source and a separate clean wheel. The workstream files record what was actually run. Local concurrency was limited. [Direct import and signature checks](external-follow-up-audit/reviews/signatures.md) spanned all 68 executable pages. The first pass ran 55 of 641 blocks per installation. The continuation uses separate GCP environments for source and wheel, with [paired page checkpoints](external-follow-up-audit/runs/A-1/). The B journeys were run by the lead in separate scripts. The GCP [source](external-follow-up-audit/runs/evidence/optional-source.jsonl) and [wheel](external-follow-up-audit/runs/evidence/optional-wheel.jsonl) supplements completed three blocks with the documented optional CPU torch extra. The example's sparse-influence warnings were retained. An observed notebook text change disappeared when the table displayed all columns, while a deliberately altered value triggered the detector. Both [source](external-follow-up-audit/runs/A-1/source/65.json) and [wheel](external-follow-up-audit/runs/A-1/wheel/65.json) hit the 900-second cell watchdog on Twins. The 22-cell notebook remains unverified. Fresh reviewers had no author history. No source edits, registered study regeneration or full-suite runs were made.
 
-The six requested journeys were attempted. B1 reached full size for both estimates and downstream checks, including all default refutation draws. B2 used a reduced size. B4 ran the full 50k panel and used the smaller pilot for the named placebo. B5 ran at 100k with four tied event times. B4 scored death as terminal failure. The [GCP scale pilot](external-follow-up-audit/runs/H-ladder-pilot/) covers eight families with two learner settings, each at 10,000 × 100. Larger joint sizes and full calibration remain in progress. Absolute memory copy counts, exhaustive method-by-method complexity derivations from primary papers, and a full concurrency and RNG audit remain open. The 459-row table records evidence and candidate gaps. It cannot establish that every combination of options is reachable or enumerate every semantic mismatch. Unchecked entries give no assurance.
+The six requested journeys were attempted. B1 reached full size for both estimates and downstream checks, including all default refutation draws. B2 used a reduced size. B4 ran the full 50k panel and used the smaller pilot for the named placebo. B5 ran at 100k with four tied event times. B4 scored death as terminal failure. The [GCP scale pilot](external-follow-up-audit/runs/H-ladder-pilot/) covers eight families with two learner settings, each at 10,000 × 100. The [48 early scale measurements](external-follow-up-audit/H-ladder-results.md) cover three numerical settings per learner and family. Larger joint sizes remain in progress. Absolute memory copy counts, exhaustive method-by-method complexity derivations from primary papers, and a full concurrency and RNG audit remain open. The 459-row table records evidence and candidate gaps. It cannot establish that every combination of options is reachable or enumerate every semantic mismatch. Unchecked entries give no assurance.
 
 ### Independent review
 
@@ -3130,10 +3240,12 @@ Run `python -B probes/G/exact.py` from the audit directory. Observations and con
 - Recording half of every cell and tilting only the treated arm gives `0.1 + 0.5 expit(log(1.5) + gamma)`. The results increase from 0.18437 to 0.55862, passing through 0.4 at zero. Ignoring the tilt fails at every nonzero value. The separate simulated-confounding analysis on an identified fit returns the original 0.4 at zero and 0.18956 after a 25% treatment flip. This is a single stress scenario.
 - A balanced binary control gave contrast 0 and p = 1. Planting a 0.3 difference yielded 0.3 and p below 0.0001. The reports appropriately describe both cases without issuing a verdict. See EFA-012 for an exceptional control. The [published point calibration page](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/refuter-calibration-point.md)’s T2 cell reports 49/50 detections of a confounded control and 44/50 for stale placebo rows. These are the project’s own counts, not an independent replication.
 
+The [independent refutation study](external-follow-up-audit/G-results.md) tested 12 verdict endpoints. No prespecified screen triggered confirmation. Every planted control cleared the detection requirement, with at least 98 of 100 detections. The survival placebo and subset checks flagged 32 and 23 of 500 null samples, respectively. Their one-sided exact tails against 5% were .09445 and .68790. The survival screen used a separate, less stringent reference of .122. These results leave room for elevated false-alarm rates. Reassignment tied in 490 of 500 null samples. Zero failures among ten untied samples still allows a 99% upper limit of .4113. See the [complete rates and controls](external-follow-up-audit/G-results.md#false-alarms-on-the-12-l2-verdicts).
+
 ## Open questions
 
 Q1. Should the summary show the tested level when a user changes the confidence level? The 99.9% fit kept the supported label. `docs/user-guide/inference.md:28-29` expressly states that the label is unchanged and the studies checked 95%. This is a documented scope limit.
 
 Q2. What tail assumptions can users substantiate before analysis for an outcome whose most expensive events may never occur in the sample?
 
-Q3. Which refutation verdicts retain their measured operating characteristics beyond the published laws? A deterministic null/alternative pair alone cannot establish that.
+Q3. How often does reassignment reject an untied null, and how stable is the survival placebo rate under other censoring patterns? The independent study leaves both questions open.
