@@ -2358,6 +2358,18 @@ Each [pilot cell](external-follow-up-audit/briefs/H-ladder-pilot.md) ran in isol
 
 The last memory column divides incremental RSS by the size of a design matrix. It includes native learner memory and scratch space. The two mediation routes exceed eight on that measure. Establishing excessive copying requires evidence of distinct live buffers. A single size cannot establish an exponent or a largest feasible input.
 
+### Numeric scale tests with the lightweight learner
+
+All [70 L0 cells](external-follow-up-audit/H-L0-results.md) completed within their planned learner counts. Eight routes reached both 1M rows at 100 columns and 1,000 columns at 100k rows. Three also ran at 300k and 1M rows with 300 columns. The [route-by-route tables](external-follow-up-audit/H-L0-results.md#joint-numeric-cells) separate cold and warm timings, learner time and overhead.
+
+| At 1M rows and 300 columns | Cold fit s | Warm median s | Warm overhead s | Fit peak GB | Plan peak GB |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [Point](external-follow-up-audit/runs/H-ladder-2/point-L0-1000000-300.jsonl) | 12.973 | 12.884 | 12.367 | 6.45 | 5.13 |
+| [Longitudinal](external-follow-up-audit/runs/H-ladder-2/long-L0-1000000-300.jsonl) | 71.340 | 70.475 | 69.574 | 7.99 | 7.60 |
+| [Survival](external-follow-up-audit/runs/H-ladder-2/surv-L0-1000000-300.jsonl) | 66.501 | 66.038 | 65.421 | 7.96 | 7.67 |
+
+Peaks are sampled process RSS in decimal GB including inputs. The separate plan measurement includes study construction. Warm medians are componentwise. Longitudinal overhead had the steepest row slope at 1.076 across five sizes. These measurements leave the asymptotic rate open. At 100k rows and 20 columns, the two cold mediation RSS increases were 8.13 and 9.13 times the design size. Their simultaneous buffer counts remain unresolved. L1, changing history length, default refits and categorical designs require separate evidence.
+
 ## Support-label scope table
 
 The six-column table below enumerates every expanded row at `src/cleverly/_support_rows.py:5007-5033,8711-8739`, as returned by `src/cleverly/_support.py:3215-3226`. It covers 459 unique IDs and 123 option profiles. The independent unit count, the actual number of folds and the repeat count appear together only on G42.repeated and G42.repeated_covariate_feature (minimum 500 units). Among 224 out-of-sample rows that leaves 222 without an explicit outer-fold count option. All 31 clustered or t-tier rows carry cluster count and size options. Another 16 rows use replicate designs. Of the 459 rows, 57 list point only. Five have at least one shortfall. None of these counts measures statistical performance.
@@ -3155,8 +3167,8 @@ Run `python -B external-review/external-follow-up-audit/probes/R/variants.py` fo
 | [E](external-follow-up-audit/E.md) | Ordinary point TMLE ATE, inference stress checks | Prior X151 fixes | Generalization to other estimands or methods requires separate laws and checks |
 | [F](external-follow-up-audit/F.md) | Point EIF, two-fold learner separation and controls | [Independent checks of 92 values, 62 controls and the held-survival gates](external-follow-up-audit/F-continuation.md), [review](external-follow-up-audit/reviews/F-evidence.md) | Ninth exploratory law, every gate mutation and remaining changed paths. Registered reruns excluded. |
 | [G](external-follow-up-audit/G.md) | Binary point ATE, benchmark, negative controls and E-value worked examples | refutation guide and point calibration study | [4,100 trials](external-follow-up-audit/G-results.md) completed. Limited untied reassignment evidence. No full replication of the 401(k) or catheterization empirical analyses. |
-| [H1](external-follow-up-audit/H1.md) | Point timing and RSS, fit count, L0 columns and repeated fit equality | CatBoost cold pilot, journey families | Largest sizes, CatBoost warm ladder, other families, paper-by-paper complexity derivations, thread and parallelism audit. Limited shared RAM and pilot cost. |
-| [H2](external-follow-up-audit/H2.md) | Two-node LTMLE and survival timing pilots, combined point assessment with call profile and independent timing | Post-fit cached operations and plotting | Long and survival ladders, joint wide sizes, individual tool peaks, L1 panel fits, complete refit campaign and paper derivations. Limited shared execution capacity. |
+| [H1](external-follow-up-audit/H1.md) | Point timing and RSS, fit counts, repeated fit equality, [numeric L0 axes and joint point fit](external-follow-up-audit/H-L0-results.md) | CatBoost pilot, [complexity derivations](external-follow-up-audit/H-theory.md), journey families | L1 ladder, simultaneous mediation buffers, additional families and thread audit. |
+| [H2](external-follow-up-audit/H2.md) | Two-node LTMLE and survival [L0 axes and joint fits](external-follow-up-audit/H-L0-results.md), combined point assessment with call profile and independent timing | Post-fit cached operations and plotting | Individual tool peaks, L1 panels, growing histories, joint post-fit costs and refit campaign. |
 | [R](external-follow-up-audit/R.md) | Two close coding reproductions with positive controls, 686 targeted existing cases | Related tests mapped to 85 prior IDs | See [policy cases](external-follow-up-audit/R-policy-results.md) and [sampling checks](external-follow-up-audit/R-primary-results.md). Other replays remain in progress. Large memory cells and repeated-sampling laws would need separate execution and review. |
 
 [Calculation script](external-follow-up-audit/probes/H1/summarize.py) and [timing summaries](external-follow-up-audit/runs/H1/summary.txt) reproduce the elapsed-time and memory slopes.
