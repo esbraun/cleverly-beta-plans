@@ -73,12 +73,14 @@ I would not use a `supported` label alone to authorize a high-stakes decision. I
 | EFA-059 | S3 | confirmed | seam | DOCS | The case-control study gives inconsistent per-control weights |
 | EFA-060 | S3 | confirmed | seam | SUPPORT | The six-level policy efficiency warning appears on continuous treatment |
 | EFA-061 | S3 | confirmed | seam | DOCS | The six-level longitudinal policy study misstates the nuisance models it tested |
+| EFA-062 | S3 | confirmed | seam | PLOT | A forest plot labels three longitudinal reference estimators as TMLE |
+| EFA-063 | S3 | confirmed | seam | RESULT | The adaptive IPTW adjustment summary assigns the final propensity to the one-step estimate |
 | EFA-044 | S4 | confirmed | seam | SUPPORT | Rounding makes a dose support floor appear smaller than itself |
 | EFA-013 | S4 | confirmed | seam | DOCS | Two examples print an outdated upper confidence limit |
 
 **Finding map**
 
-E-001 → EFA-001 · D-001 → EFA-002 · C-001 → EFA-003 · A-003 → EFA-004 · G-001 → EFA-005 · H2-001 → EFA-006 · A-001 → EFA-007 · B3-001 → EFA-008 · B5-001 → EFA-009 · B6-001 → EFA-010 · C-002 → EFA-011 · G-002 → EFA-012 · A-002 → EFA-013 · B5-201 → EFA-014 · B3-201 → EFA-015 · R-101 → EFA-016 · B2-101 → EFA-017 · B3-101 → EFA-018 · C-101 → EFA-019 · H2-101 → EFA-020 · B6-101 → EFA-021 · B6-102 → EFA-022 · B6-103 → EFA-023 · D-002 → EFA-024 · F-001 → EFA-025 · F-002 → EFA-026 · F-003 → EFA-027 · D-004 → EFA-028 · D-006 → EFA-029 · R-102 → EFA-030 · R-103 → EFA-031 · R-104 → EFA-032 · D-003 → EFA-033 · D-005 → EFA-034 · D-007 → EFA-035 · D-008 → EFA-036 · D-009 → EFA-037 · D-010 → EFA-038 · D-011 → EFA-039 · D-012 → EFA-040 · R-105 → EFA-041 · R-106 → EFA-042 · R-107 → EFA-043 · R-108 → EFA-044 · R-109 → EFA-045 · R-110 → EFA-046 · R-111 → EFA-047 · R-112 → EFA-048 · D-013 → EFA-049 · R-113 → EFA-050 · D-014 → EFA-051 · D-015 → EFA-052 · D-016 → EFA-053 · E-002 → EFA-054 · E-003 → EFA-055 · D-017 → EFA-056 · D-018 → EFA-057 · D-019 → EFA-058 · D-020 → EFA-059 · D-021 → EFA-060 · D-022 → EFA-061
+E-001 → EFA-001 · D-001 → EFA-002 · C-001 → EFA-003 · A-003 → EFA-004 · G-001 → EFA-005 · H2-001 → EFA-006 · A-001 → EFA-007 · B3-001 → EFA-008 · B5-001 → EFA-009 · B6-001 → EFA-010 · C-002 → EFA-011 · G-002 → EFA-012 · A-002 → EFA-013 · B5-201 → EFA-014 · B3-201 → EFA-015 · R-101 → EFA-016 · B2-101 → EFA-017 · B3-101 → EFA-018 · C-101 → EFA-019 · H2-101 → EFA-020 · B6-101 → EFA-021 · B6-102 → EFA-022 · B6-103 → EFA-023 · D-002 → EFA-024 · F-001 → EFA-025 · F-002 → EFA-026 · F-003 → EFA-027 · D-004 → EFA-028 · D-006 → EFA-029 · R-102 → EFA-030 · R-103 → EFA-031 · R-104 → EFA-032 · D-003 → EFA-033 · D-005 → EFA-034 · D-007 → EFA-035 · D-008 → EFA-036 · D-009 → EFA-037 · D-010 → EFA-038 · D-011 → EFA-039 · D-012 → EFA-040 · R-105 → EFA-041 · R-106 → EFA-042 · R-107 → EFA-043 · R-108 → EFA-044 · R-109 → EFA-045 · R-110 → EFA-046 · R-111 → EFA-047 · R-112 → EFA-048 · D-013 → EFA-049 · R-113 → EFA-050 · D-014 → EFA-051 · D-015 → EFA-052 · D-016 → EFA-053 · E-002 → EFA-054 · E-003 → EFA-055 · D-017 → EFA-056 · D-018 → EFA-057 · D-019 → EFA-058 · D-020 → EFA-059 · D-021 → EFA-060 · D-022 → EFA-061 · C-102 → EFA-062 · C-103 → EFA-063
 
 ## Confidence scorecard
 
@@ -106,7 +108,7 @@ A “no” with insufficient evidence means I would withhold clearance. A journe
 | Longitudinal policies, pooled and deep models | no | fixed policy contrasts and scope table | misplaced efficiency warning and contradictory learner description | no | D, EFA-060, EFA-061 |
 | Discrete survival and competing risks | no | horizon and weighted target checks | selection advice fails, evidence overextended | pilot 10k × 100 | EFA-009, EFA-037, EFA-038 |
 | Continuous survival, competing risks and RMST | no | two supported risks can collapse to the later one | duplicate time keys | 100k × 1, four event times | EFA-014 |
-| Auxiliary IPW, adaptive IPTW, g-computation, parametric g-formula | no | no independent clearance | partial inventory only | no | A |
+| Auxiliary IPW, adaptive IPTW, g-computation, parametric g-formula | no | fixed comparisons only | incorrect forest labels and one-step explanation | no | A, EFA-062, EFA-063 |
 | Ingestion, learners and execution options | with stated caveats | checked changes of representation | label failures and nested pipeline crashes | no | EFA-003, EFA-011, EFA-019 |
 | Registered evidence, eight studies | with stated caveats | 92 primary values agree within numerical precision, 61 of 62 controls distinguish the matched positive | survival table omissions and stale threshold notes | outside this check | EFA-025, EFA-026, EFA-027 |
 | Support and interval status | no | misses outcome tails, correction setting and bootstrap count | [misassigned survival limits](external-follow-up-audit/reviews/D2.md) | no | EFA-001, EFA-002, EFA-024, EFA-028, EFA-029, EFA-033–040, EFA-044 |
@@ -117,7 +119,7 @@ A “no” with insufficient evidence means I would withhold clearance. A journe
 | Marginal sensitivity and missingness tilts | with stated caveats | exact examples and catheterization crossings | zero or neutral settings agree | no | G |
 | Simulated confounding, tipping and other sensitivity | no | incomplete coverage | impossible tie sets | exponential table before refits | EFA-020 |
 | Refutation and negative controls | with stated caveats | [12 screens and controls](external-follow-up-audit/G-results.md), only 10 untied null reassignments | alias misreported | no | EFA-012 |
-| Plots and annotations | with stated caveats | checked arm direction and selected status notes | selected figures only | forest timed | EFA-004, B1, B5 |
+| Plots and annotations | no | checked arm direction and selected status notes | reference methods labeled TMLE | forest timed | EFA-004, EFA-021, EFA-062, B1, B5 |
 | Summaries, tables and persistence | with stated caveats | selected numeric round trips | control wording and E-value | no | EFA-012, EFA-004 |
 | Contrasts, covariance and bands | no | fixed repeated-band comparisons | direct helper disagrees with fitted route, B6 drops band status | no | EFA-021–023, EFA-045, EFA-046 |
 | Documentation and installed package | no | consequential interpretation errors | partial runtime parity | no | EFA-007, EFA-013, EFA-004, EFA-005, EFA-015 |
@@ -2692,6 +2694,115 @@ The first-treatment values used here both survive the minus-one rule unchanged. 
 **Suggested fix.** Give this study and categorical arm a specific description through `STUDY_ARM_CELLS` at `descriptions.py:5560–5584`. Say that it estimates saturated treatment probabilities and uses misspecified logistic and least-squares outcome regressions. Correct line 24 to describe fitted cell proportions. Retain the existing cell identifier, independent efficiency-bound description, numerical results and verdict.
 
 **Related.** No earlier finding found for these statements in the deep review, scaling reviews, X145–X183 findings or consolidated follow-up. X157-F10 concerns a binary tilt range and X166-F8 concerns memory. The G10 limit error at `tests/studies/evidence/support_dispositions.py:552–560` affects the public row receiving the numbers. It does not generate this method table.
+
+---
+
+### EFA-062: A forest plot labels three longitudinal reference estimators as TMLE
+
+- **Severity:** S3
+- **Confidence:** confirmed
+- **Lens:** seam
+- **Area:** PLOT
+- **Component:** `cleverly.plotting.forest` with several longitudinal results and default labels
+- **Location:** `src/cleverly/plotting/_forest.py:79–82,110–115,327–331,553` and `src/cleverly/_summary/vocabulary.py:215–234` (`METHOD_SHORT_NAMES.get(fitted_method, METHOD_SHORT_NAMES["tmle"])`). Compare the longitudinal names at `src/cleverly/_summary/vocabulary.py:3359–3370` and their use in `src/cleverly/longitudinal/_summary.py:125–127,1353–1359`.
+
+**What is wrong.** Comparing sequential g-computation, sequential IPW and the parametric g-formula yields nine labels reading “TMLE” across two panels. No TMLE was fitted. The three identical contrast labels conceal which method produced which effect.
+
+**Why it is wrong.** The [forest docstring, lines 202–222](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/plotting/_forest.py#L202-L222) accepts longitudinal results and promises each method's short name for multiple items. The [longitudinal guide](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/user-guide/longitudinal-estimators.md#L101-L109) explicitly recommends comparing the reference estimators with a targeted fit. The fit sets the correct identity at `src/cleverly/longitudinal/estimator.py:8128–8139,13089,13327,13610`. The plotting lookup omits these identities and substitutes TMLE.
+
+**Reproduction.** The [fixed GCP probe](external-follow-up-audit/probes/C/auxiliary.py) ran with the pinned installation from the audit directory as `python -u -B -I probes/C/auxiliary.py fe5f6d034ebe9c42f833c966f98e786886b1ca2c`. See the [source check](external-follow-up-audit/reviews/auxiliary.md) and [worker record](external-follow-up-audit/C-auxiliary-results.md).
+
+```python
+import matplotlib.pyplot as plt
+from cleverly.datasets import make_longitudinal
+from cleverly.learners import GLM
+from cleverly.longitudinal import SequentialGComputation, SequentialIPW, ParametricGFormula
+from cleverly.plotting import forest
+
+frame, _ = make_longitudinal(n=300, seed=0)
+roles = dict(outcome="Y", treatment=["A1", "A2"], baseline=["W1", "W2"],
+             time_varying=[[], ["L2"]], censoring=["C1", "C2"])
+base = dict(regimens={"always": 1, "never": 0}, reference="never", random_state=0)
+fits = [model.fit(frame, **roles) for model in (
+    SequentialGComputation(**base, outcome_learner=GLM()),
+    SequentialIPW(**base, treatment_learner=GLM()),
+    ParametricGFormula(**base, covariate_types={"L2": "normal"}, n_draws=20))]
+print([fit.fitted_method for fit in fits])
+for labels in (None, ["G", "I", "P"]):
+    fig = forest(*fits, labels=labels)
+    print([[t.get_text() for t in ax.get_yticklabels()] for ax in fig.axes])
+    plt.close(fig)
+```
+
+[Records 2–5](external-follow-up-audit/runs/C/auxiliary.jsonl) give the summary names, estimates and y-axis tick text. The contrast is always minus never. Each fit contributes that contrast and two plan means.
+
+| Fitted method | Contrast | Expected prefix from summary | Actual prefix on all three rows | Explicit label control |
+| --- | ---: | --- | --- | --- |
+| `gcomp` | 0.3161611184 | g-computation | TMLE | G |
+| `ipw` | 0.3117333970 | IPW | TMLE | I |
+| `parametric_gformula` | 0.3124426538 | parametric g-formula | TMLE | P |
+
+All three contrast ticks were `TMLE: ate_regimen[always vs never]`. The six plan-mean ticks used the same false prefix. Changing only `labels=` restored the expected G, I and P on all nine rows. All nine source estimates carry `experimental` support and `influence_curve` inference.
+
+**Impact.** A figure can present three distinct estimates as repeated results of a targeted method and obscure their different model assumptions. The source summaries retain their method names. Explicit labels work for the tested figure.
+
+**Suggested fix.** Use the longitudinal summary's short names for longitudinal results and preserve an unknown method's identity when no short name exists.
+
+**Related.** None with this cause. X180-F1–F7 cover other plotting defects. EFA-021 concerns the experimental band note on a dose plot.
+
+---
+
+### EFA-063: The adaptive IPTW adjustment summary assigns the final propensity to the one-step estimate
+
+- **Severity:** S3
+- **Confidence:** confirmed
+- **Lens:** seam
+- **Area:** RESULT
+- **Component:** `result.extra["adaptive_iptw"].summary(detail="full")` for `form="one_step"`
+- **Location:** `src/cleverly/estimators/_method_summary.py:908–926,940–951` (“the adjusted estimate uses the treatment model after the last round”). Compare the main result at lines 873–876 and `src/cleverly/estimators/iptw.py:750–763,782–793,1997–2013,2122–2127`.
+
+**What is wrong.** The weight-adjustment record says the one-step estimate uses the final treatment model. Its heading names the one-step form and its adjusted column selects the one-step values. Its Settings sentence describes the targeted form.
+
+**Why it is wrong.** The [adaptive IPTW reference, steps 2 and 5](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/adaptive-iptw.md#L80-L96) distinguishes the initial-model correction from the weighted mean after targeting. The one-step branch explicitly selects `solved.mechanism_initial, solved.regression_initial`. Both forms are computed and stored, so the recorded rounds are legitimate. The unconditional sentence uses the wrong model to explain the selected number.
+
+**Reproduction.** The [fixed GCP probe](external-follow-up-audit/probes/C/auxiliary.py) ran with the pinned installation from the audit directory as `python -u -B -I probes/C/auxiliary.py fe5f6d034ebe9c42f833c966f98e786886b1ca2c`. See the [source check](external-follow-up-audit/reviews/auxiliary.md) and [worker record](external-follow-up-audit/C-auxiliary-results.md).
+
+```python
+import numpy as np
+import pandas as pd
+from sklearn.linear_model import LogisticRegression, LinearRegression
+from cleverly.estimators import AdaptiveIPTW
+
+rng = np.random.default_rng(0)
+w = rng.normal(size=600)
+a = rng.binomial(1, 1/(1+np.exp(-.8*w)))
+y = rng.binomial(1, 1/(1+np.exp(-(.5*a+.7*w))))
+frame = pd.DataFrame(dict(W=w, A=a, Y=y))
+for form in ("targeted", "one_step"):
+    result = AdaptiveIPTW(form=form, treatment_learner=LogisticRegression(),
+        reduced_outcome_learner=LinearRegression(), estimands=["ey1", "ey0", "ate"],
+        cross_fit=False, simultaneous=False, random_state=0
+    ).fit(frame, outcome="Y", treatment="A", covariates=["W"]).single()
+    record = result.extra["adaptive_iptw"]
+    print(form, [result[k].psi for k in ("ey0", "ey1", "ate")])
+    print(record.one_step, record.targeted)
+    print(result.summary(detail="full"), record.summary(detail="full"))
+```
+
+[Records 6–8](external-follow-up-audit/runs/C/auxiliary.jsonl) show seven rounds to tolerance in both fits. Both adjustment records contain identical pairs of candidate arm means. Each result selects its own pair at full precision. The values below are rounded for display.
+
+| Form | Arm 0 | Arm 1 | ATE | Expected mechanism | Settings says |
+| --- | ---: | ---: | ---: | --- | --- |
+| targeted | 0.5418966816 | 0.5954831916 | 0.0535865100 | final | final |
+| one_step | 0.5417568473 | 0.5954462169 | 0.0536893696 | initial | final |
+
+The adjusted arm means round to 0.542 and 0.595 in both printed adjustment summaries. The unrounded records distinguish the two forms. The full main result correctly distinguishes a weighted mean at the adjusted model from a one-step correction. The targeted point estimates read `supported` and the one-step estimates read `experimental`. Both report `estimated_mechanism_plugin`, withhold confidence intervals and p-values, mark the plug-in spread as diagnostic and direct users to TMLE or DR-TMLE for inference.
+
+**Impact.** A reader following the adjustment report would use the wrong propensity to reconstruct or describe the one-step estimate. The numerical selection and the interval warning agree with the declared form in this comparison.
+
+**Suggested fix.** Select the Settings explanation by `fit.form`, naming the initial treatment model and reduced regression for one-step and the last tilted model for targeted.
+
+**Related.** None with this cause. X154-F4 and X154-F8 concern fit counts and run time. X166-F2 concerns the methods named by g-formula configuration refusals.
 
 ---
 
