@@ -2,7 +2,7 @@
 # Source from briefs/short.sh only after checking out the committed run SHA.
 set -euo pipefail
 mkdir -p runs/evidence
-assign=${3:-laws,verdicts,resolve,options,bootstrap-review,primary-data,rpilot,rsmoke,optional-source,optional-wheel,hospital-ate,hospital-rr}
+assign=${3:-laws,verdicts,resolve,options,bootstrap-review,primary-data,rpilot,rsmoke,rwrap,optional-source,optional-wheel,hospital-ate,hospital-rr}
 selected() { [[ ,$assign, == *",$1,"* ]]; }
 
 if selected laws; then one laws runs/evidence/laws 150 probes/F/evidence_laws.py "$root"; fi
@@ -42,6 +42,9 @@ if selected rpilot; then
 fi
 if selected rsmoke; then
     one rsmoke runs/evidence/rsmoke 150 probes/R/primary_smoke.py "$2"
+fi
+if selected rwrap; then
+    PY="$py" one rwrap runs/evidence/rwrap 180 -c 'import os; os.execlp("bash","bash","briefs/R-smoke.sh")'
 fi
 # Follow-up A-2 runs only after the read-only evidence probes and on distinct environments.
 for install in source wheel; do

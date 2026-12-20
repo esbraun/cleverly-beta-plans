@@ -44,7 +44,7 @@ This is a set of short deterministic checks. No statistical or timing study.
 On interruption reconcile both the private snapshots and every existing file.
 On a fresh assignment pass only unstarted part names as the third argument
 to short.sh, a single comma-separated list drawn from laws, verdicts, resolve, options, bootstrap-review,
-primary-data, rpilot, rsmoke, optional-source, optional-wheel, hospital-ate and hospital-rr. Use an otherwise
+primary-data, rpilot, rsmoke, rwrap, optional-source, optional-wheel, hospital-ate and hospital-rr. Use an otherwise
 clean checkout with the same probe versions. If the environment record already
 exists use the unique attempt tag as the fourth argument. Verify the new
 environment against the initial record. Preserve all earlier checkpoints.
@@ -94,3 +94,11 @@ Also run [the independent review](../reviews/D-bootstrap.py) as bootstrap-review
 with the pinned library root on PYTHONPATH. One sample on the study law, seeded
 18633 and 18634. Compare status and printed warnings for three and 200 refits
 and check the three-draw interpolation. No inference about empirical coverage.
+
+## R supervisor check
+
+Run [R-smoke.sh](R-smoke.sh) with the same Python as the driver. The temporary
+fixture uses a dummy driver and imitation uploader with no GCP credentials or
+network calls. Seven PASS lines should cover preflight, successful delivery,
+timeouts, recovery, signals and retention of checksummed backups during an
+outage. Preserve the output and hold main pending review even if they all pass.
