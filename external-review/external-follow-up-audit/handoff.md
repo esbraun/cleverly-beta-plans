@@ -24,29 +24,42 @@ onto the desktop if capacity is unavailable. Keep queued work on hold. Keep runn
 with foreground polling. Save completed chunks to private snapshots, verify checksums and
 contents, push each checkpoint through the coordinator and confirm cleanup after each job.
 
-## Checkpoints
+## Checkpoints after resumption
 
-- The [consolidated report](../external-follow-up-audit-findings.md) contains 15 numbered
-  findings. [Plans PR #1734](https://github.com/esbraun/cleverly-beta-plans/pull/1734) put
-  those findings in priority rows X184–X198. Existing EFA IDs stay fixed.
-- Commit `2ecef9f4e98` preserves the interrupted work. The [G startup note](G-startup.md)
-  was superseded by [G.md](G.md). The continuation files contain provisional observations.
-- The [cloud execution check](briefs/R-cloud.md) ran on Debian 12 with eight vCPUs and
-  32 GiB provisioned. The environment record shows one CPU under the single-thread limit.
-  [All nine outputs](runs/R-cloud/results.txt) and the [environment](runs/R-cloud/environment.txt)
-  were recovered from a checksum-verified snapshot in `a9bbae6bff2`. The separate Windows
-  [observations](runs/R/continuation_blip.txt) remain intact. Do not pool the two environments.
-  Replaying the probe verifies the remote workflow. Independent finding review remains open.
+All work stays on [audit PR #1731](https://github.com/esbraun/cleverly-beta-plans/pull/1731).
+The original 15 findings have priority rows X184–X198 via plans PR #1734. The
+[report](../external-follow-up-audit-findings.md) at 9ca15ba0d0e adds EFA-016
+through 018. [PR #1736](https://github.com/esbraun/cleverly-beta-plans/pull/1736)
+merged X199 (S1 shifted blip), X200 (candidate order) and X201 (S6 combiner)
+and extended X193 for the same trial reporting cause. Keep all IDs stable.
+X202 and order 185 were next at that merge. Check current plans main first.
 
-## Next work
+- The interrupted work is preserved at 2ecef9f4e98. G.md supersedes G-startup.md.
+  Keep Windows, [first Linux replay](runs/R-cloud/) and [independent witness](reviews/R/)
+  separate. R-101 passed independent review at zero, three and 200 counterexamples.
+- [Wave 1](briefs/wave.md), commit 452c5628e54. The hospital worker completed
+  both [B1-1](runs/B1-1/) targets and was removed with its disk. A-1 pages are
+  still assigned to one Sol-supervised worker. Never start a duplicate. Original
+  prefix 0–7 stands. Both installs now have 8–44 and 66 verified and pushed.
+  Three optional PyTorch examples on page 13 per install lack that documented extra.
+  Check live progress and reconcile later snapshots against runs/A-1 before reassignment.
+- [Short checks](briefs/short.md), commit 3130715f5da. Both workers completed,
+  all snapshots verified and pushed and workers and disks removed. See
+  [ties, dose and routes](runs/seams/). G pilot v1 held on design review, v2
+  cleared after remediation. [Nine pilot records](runs/G-pilot-v2/) are for
+  wiring and cost only. Main needs a frozen declaration and independent review.
+- [Scale and independent checks](briefs/reviews-scale.md), d081a9d2850.
+  One assigned worker for the C pipeline, H2 tie table, B6 band witnesses and
+  16 small timing cells. Check for partials before dispatching anything further.
 
-1. Independently review [R-101](R-continuation.md) first. Compare the 0/1 and 1/2 encodings
-   at zero, three and 200 counterexamples, including the earlier X165 findings. Then check
-   [B2-101](B2-continuation.md) and [B3-101](B3-continuation.md) against prior findings.
-   Reconcile duplicates and assign a new stable ID and priority row to each new confirmed cause.
-2. Use the [A inventory](A-continuation.md) and [A-1 brief](briefs/A-1.md) before assigning
-   any unstarted page. Preserve indices 0–7 on both installs. The [rules subset](briefs/A-1-rules.md)
-   overlaps A-1. Allocate each page and install once. Check for partial records before starting.
-3. The [hospital replay](briefs/B1-1.md) needs a dedicated worker. Preserve the memory guard
-   and rerun restrictions. Use the [report coverage table](../external-follow-up-audit-findings.md#coverage)
-   to allocate other gaps. Do not treat unexecuted cells as passes.
+## Outstanding
+
+Reconcile independent results, review each new serious finding to closure, and
+add a separate priority roadmap row per new confirmed cause via a plans PR.
+Check the absorbing panel MSM interval against the underlying contrast. Complete
+the G study design and run with a Sol runner, accounting for survival time.
+Continue [coverage](../external-follow-up-audit-findings.md#coverage), including
+per-ID historical reproductions and variants, supported-setting stress and
+evidence checks, remaining journeys, post-fit checks and scale ladders. Related
+unit tests alone do not count as the requested replays. Preserve all partials.
+Check every workstream against the original protocol before closing #1731.

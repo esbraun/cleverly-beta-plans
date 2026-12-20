@@ -10,7 +10,7 @@
 
 ## Summary
 
-I would not use a `supported` label alone to authorize a high-stakes decision. In two randomized cost examples with a true increase of 0.25, nominal 95% intervals covered only 64% and 74% of the time, with no inference warning on any miss. The ordinary Gaussian comparison covered 95.6%. A survival result reported 12% relapse at a time when its own fitted risk was 8%, with a supported interval and no warning. A binary point estimate retained support after a substantial change to an untested targeting setting. A clustered analysis crashed on text treatment labels, and numeric relabelling changed some experimental intervals. Two pieces of sensitivity guidance can make confounding look less plausible than the calculations justify. The first default assessment took longer than a lightweight point fit in both the primary comparison and an independent repeat. In the checked examples the point influence curve, fold separation, selected sensitivity formulas and several explicit refusals behaved as expected. A second treatment that is deterministic in one subgroup can still yield a supported effect modifier if the analyst codes that subgroup as 1/2. The Windows and Linux checks leave gaps in example execution, prior-finding replays and large-data coverage.
+I would not use a `supported` label alone to authorize a high-stakes decision. In two randomized cost examples with a true increase of 0.25, nominal 95% intervals covered only 64% and 74% of the time, with no inference warning on any miss, while the ordinary Gaussian comparison covered 95.6%. A survival result reported 12% relapse at a time when its own fitted risk was 8%, with a supported interval and no warning. A binary point estimate retained support after a substantial change to an untested targeting setting. A clustered analysis crashed on text treatment labels, and numeric relabelling changed some experimental intervals. Two pieces of sensitivity guidance can make confounding look less plausible than the calculations justify. The first default assessment took longer than a lightweight point fit in both the primary comparison and an independent repeat. In the checked examples the point influence curve, fold separation, selected sensitivity formulas and several explicit refusals behaved as expected. A second treatment that is deterministic in one subgroup can still yield a supported effect modifier if the analyst codes that subgroup as 1/2. The Windows and Linux checks leave gaps in example execution, prior-finding replays and large-data coverage.
 
 | id | severity | confidence | lens | area | title |
 | --- | --- | --- | --- | --- | --- |
@@ -1572,17 +1572,21 @@ The synthetic trial had 200 randomized patients and 2,000 external controls with
 
 The [50,000-person analysis](external-follow-up-audit/runs/B4/visits-50000.txt) used six decisions, evolving covariates, dropout and terminal death scored as failure. The static and dynamic contrasts were 0.1656 and 0.0828 by construction. LTMLE gave 0.1838 and 0.0904. SDR gave 0.1834 and 0.0912. Both marked inference experimental and withheld intervals after cumulative truncation. The MSM slope was 0.0305 against 0.0276 per visit. A 1 KiB budget refused before fitting. Both tables and summaries round-tripped. After the multi-target refutation requested an explicit contrast, the [named placebo](external-follow-up-audit/runs/B4/named.txt) on the 2,500-person pilot ran with two draws and warned about truncation and sparse influence. That pilot had LTMLE estimates 0.0028 and −0.169. One draw at each size establishes neither bias nor precision. A reader should withhold a directional claim from these fits.
 
+A [separate absorbing panel](external-follow-up-audit/runs/B4/absorbing-50000.txt) recorded 15,041 deaths and 9,086 losses. The last decision used the expected 28,886 patients. The future-treatment check returned 0.00663 for the independent control and 1.16151 with a shared cause. The history copy refused. Two-draw placebo, subset and noise checks exercise the routes without estimating their operating characteristics.
+
 [Probe files](external-follow-up-audit/probes/B4/). [Observed output](external-follow-up-audit/runs/B4/).
 
 ### B5. Time to event
 
-At [100,000 patients](external-follow-up-audit/runs/B5/ties-100000.txt), with four tied event times, two competing causes and administrative censoring, continuous time gave a four-period relapse risk ratio of 0.6853 against 0.6992. The restricted-mean differences were 0.4483 in continuous time and 0.4490 on the discrete grid. The truth is 0.45225 from summing 0.85^k − 0.75^k for k=0 through 3. The 1,800-person pilot had given 0.6617, 0.5427 and 0.5451 respectively. Continuous plot notes distinguished supported inference at time 2 from experimental inference at 4 and an experimental band. Two placebo draws were descriptive only. The discrete contrast fit reported no arm risks and requested a cause for plotting. Summary and table round trips matched for both designs. A careful reader could hedge the effect, but the E-value guidance led to an impossible selection (EFA-009). On a separate 2,000-person check, the first time inherited the second risk and interval. A reader could confidently draw the wrong conclusion (EFA-014).
+At [100,000 patients](external-follow-up-audit/runs/B5/ties-100000.txt), with four tied event times, two competing causes and administrative censoring, continuous time gave a four-period relapse risk ratio of 0.6853 against 0.6992. The restricted-mean differences were 0.4483 in continuous time and 0.4490 on the discrete grid. The truth is 0.45225 from summing 0.85^k − 0.75^k for k=0 through 3. The 1,800-person pilot had given 0.6617, 0.5427 and 0.5451 respectively. Continuous plot notes distinguished supported inference at time 2 from experimental inference at 4 and an experimental band. Two placebo draws were descriptive only. The discrete contrast fit reported no arm risks and requested a cause for plotting. Summary and table round trips matched for both designs. A careful reader could hedge the effect, but the E-value guidance led to an impossible selection (EFA-009). On a separate 2,000-person check, the first time inherited the second risk and interval. In a [default cross-fitted example](external-follow-up-audit/B5-continuation.md), moving the next event from ten seconds to one second after day 14 changed the reported day-14 difference from −0.040607 to +0.079973. Both intervals excluded zero. A reader could confidently draw the wrong conclusion (EFA-014).
 
 [Probe files](external-follow-up-audit/probes/B5/). [Observed output](external-follow-up-audit/runs/B5/).
 
 ### B6. Dose and mediation
 
 For 1,250 independent uniform doses with mean response 0.6 times dose, the bounded-outcome fit reported 0.1107 for the capped shift and six curve rows for three doses and two bandwidths. The plot distinguished experimental inference. The table carried both pointwise and simultaneous limits. Save/load comparisons matched. The unbounded pilot had correctly requested known bounds. The bounded law used independent uniform disturbances and known limits from the design. A reader should stop at the mediation refusal, despite its suggested next step (EFA-010).
+
+On [800 records with a separate randomized program](external-follow-up-audit/runs/seams/dose.jsonl), the dose shift gave 0.023887 against 0.02275. The binary program’s direct and indirect effects were 0.041212 and 0.101079 against 0.14 and 0.084. They summed to the reported 0.142291. Both exposures were on the same records. The program answers a different question from mediation of the continuous dose. One realization cannot establish bias.
 
 [Probe files](external-follow-up-audit/probes/B6/). [Observed output](external-follow-up-audit/runs/B6/).
 
@@ -1594,7 +1598,7 @@ R uses the original finding ID as the unit of accounting. [First batch](external
 
 From the plans root, use `python -B external-review/external-follow-up-audit/probes/R/replay.py ../efa-src`, then `--remaining` for the part after the continuous MSM file, and `python -B external-review/external-follow-up-audit/probes/R/focused.py ../efa-src` for the additional cases. The first batch stopped after the row-constant memory case in the continuous MSM tests. The continuation limits repeated parameter grids to two cases per test, the focused selection to one. The continuation stopped after the observed-law tests, with no result for the following g-formula cases. The command `python -B external-review/external-follow-up-audit/probes/R/tail.py ../efa-src` selects up to four distinct scenarios per later file plus reordering and narrow-bound witnesses. See the TSV records for exactly which cases completed. No registered study was rerun. In particular X151-F5/F18 have a different mechanism from EFA-001. The separate unused-column finding EFA-011 extends a prior **minor**, X147-F5, outside this table.
 
-Run `python -B external-review/external-follow-up-audit/probes/R/variants.py` for two independent coding checks. [The signed direct effects](external-follow-up-audit/runs/R/variants.txt) were 0.3982 and −0.4072, exactly invariant at offsets 0, 1 and 10. Weighting by a baseline covariate preserved that invariance at 0.3914 and −0.4109. Swapping the held level changes sign in every case. A modifier named for a pair or triple interaction was refused. Changing the separator to a period allowed the noncolliding case. The [R continuation](external-follow-up-audit/R-continuation.md) records additional single-sample checks separately from the TSV counts. The [B2 continuation](external-follow-up-audit/B2-continuation.md) extends X160-F1, a prior minor outside the regression denominator, with EFA-017.
+Run `python -B external-review/external-follow-up-audit/probes/R/variants.py` for two independent coding checks. [The signed direct effects](external-follow-up-audit/runs/R/variants.txt) were 0.3982 and −0.4072, exactly invariant at offsets 0, 1 and 10. Weighting by a baseline covariate preserved that invariance at 0.3914 and −0.4109. Swapping the held level changes sign in every case. A modifier named for a pair or triple interaction was refused. Changing the separator to a period allowed the noncolliding case. The [R continuation](external-follow-up-audit/R-continuation.md) records additional single-sample checks separately from the TSV counts. Its [Linux transcript](external-follow-up-audit/runs/seams/routes.jsonl) covers 15 comparisons. The [B2 continuation](external-follow-up-audit/B2-continuation.md) extends X160-F1, a prior minor outside the regression denominator, with EFA-017.
 
 | earlier id | still reproduces? | close variant fails? | EFA id |
 | --- | --- | --- | --- |
@@ -1613,7 +1617,7 @@ Run `python -B external-review/external-follow-up-audit/probes/R/variants.py` fo
 | X151-F4 | Unrun | Unverified | — |
 | X151-F5 | Known open per brief, no independent rerun | Unverified | — |
 | X151-F6 | Unrun | Unverified | — |
-| X151-F11 | Unrun | Unverified | — |
+| X151-F11 | Retention preserved estimate, finite SE and label | No for estimated sampling, in-sample case control or 16 PSUs | — |
 | X151-F12 | Related checks 2 passed, full replay unverified | Unverified | — |
 | X151-F15 | Related checks 1 passed, full replay unverified | Unverified | — |
 | X151-F16 | Unrun | Unverified | — |
@@ -1640,7 +1644,7 @@ Run `python -B external-review/external-follow-up-audit/probes/R/variants.py` fo
 | X157-F3 | Related checks 21 passed, full replay unverified | Unverified | — |
 | X157-F6 | Unrun | Unverified | — |
 | X157-F7 | Unrun | Unverified | — |
-| X157-F10 | Unrun | Unverified | — |
+| X157-F10 | 0.25 and 0.5 matched, 2 experimental | No for 0.249 and 1.001 | — |
 | X158-F1 | Unrun | Unverified | — |
 | X158-F2 | Related checks 26 passed, full replay unverified | Unverified | — |
 | X158-F6 | Related checks 18 passed, full replay unverified | Unverified | — |
@@ -1694,7 +1698,7 @@ Run `python -B external-review/external-follow-up-audit/probes/R/variants.py` fo
 | X172-F11 | Related checks 5 passed, full replay unverified | Unverified | — |
 | X173-F1 | Related checks 2 passed, full replay unverified | No in ten-draw and loose-band cases | — |
 | X173-F5 | Related checks 4 passed, full replay unverified | Unverified | — |
-| X175-F1 | Unrun | Unverified | — |
+| X175-F1 | Stratum benchmark matched independent short fit | No for binary or weighted outcomes | — |
 | X175-F2 | Related checks 1 passed, full replay unverified | Unverified | — |
 | X176-F1 | Related checks 2 passed, full replay unverified | Unverified | — |
 | X176-F2 | Related checks 1 passed, full replay unverified | Unverified | — |
@@ -1718,13 +1722,13 @@ Run `python -B external-review/external-follow-up-audit/probes/R/variants.py` fo
 
 | workstream | covered in depth | skimmed | not covered (and why) |
 | --- | --- | --- | --- |
-| [A](external-follow-up-audit/A.md) | README, installation, quickstart, assessment, conditional-effects, data-design, estimands, inference on both installations (55 blocks each), nine estimands via available_methods, five group signatures on checkout, static binding across 641 examples on both installations | Prior audits screened for overlap | 60 pages per install await A-1. No statistical study or scale run, both outside A |
+| [A](external-follow-up-audit/A.md) | README, installation, quickstart, assessment, conditional-effects, data-design, estimands, inference on both installations (55 blocks each), nine estimands via available_methods, five group signatures on checkout, static binding across 641 examples on both installations | Prior audits screened for overlap | A-1 has also recorded 8–44 and 66 per install. Page 13 requires the optional torch extra for three blocks. Later pages are pending. No statistical study or scale run, both outside A |
 | [B1](external-follow-up-audit/B1.md) | Weighted MAR outcomes, cluster inference, overlap, balance, benchmark and plot | Three refutation draws per test | Full refutation budget at 200k × 150. Balance, forest notes, benchmark, tilt and round trip now checked at full size. |
 | [B2](external-follow-up-audit/B2.md) | Unbounded refusal, bounded-law multi-arm CatBoost, EP, learned rule, score, ranking | Post-fit tools on the ATE | 1M × 300, full CatBoost workload and full refutations. The input alone is 2.4 GB in float64 before copies and refits. |
 | [B3](external-follow-up-audit/B3.md) | Evidence tables, trial vs adaptive comparison, support, overlap, assessment, sensitivity and refutation refusals, save/load | — | No repeated-sampling check of model selection in this single journey. |
-| [B4](external-follow-up-audit/B4.md) | Static and dynamic contrasts, SDR, regimen MSM, memory refusal, serialization | Two-draw named placebo on pilot | Full-size longitudinal refutations and death as a separate absorbing state. The law encoded terminal death in the endpoint. |
+| [B4](external-follow-up-audit/B4.md) | Static and dynamic contrasts, SDR, regimen MSM, memory refusal, serialization | Absorbing death panel and small draw budgets at 50k | Full refutation calibration at 50k. |
 | [B5](external-follow-up-audit/B5.md) | Adjacent target times, tied competing risks, RMST, risk ratio selection, placebo, diagnostic reports, plots and serialization | — | Many distinct event times. The full 100k analysis used four tied times. |
-| [B6](external-follow-up-audit/B6.md) | Continuous shift, two bandwidths, simultaneous and pointwise table, plot, same-frame mediation request | — | No direct or indirect estimate because the design requires discrete treatment. |
+| [B6](external-follow-up-audit/B6.md) | Continuous shift, two bandwidths, simultaneous and pointwise table, plot, same-frame mediation request | — | Direct and indirect effects of the continuous dose remain unsupported. A separate binary program was estimated on the same frame. |
 | [C](external-follow-up-audit/C.md) | String, categorical, boolean, nullable and numeric treatment, weights × clusters, index, order, learner retention, Arrow and polars | — | Incomplete crossing of repeated CV, nuisance pipelines and parallelism. |
 | [D](external-follow-up-audit/D.md) | 459 registered rows, 157 study declarations and committed grids, individual T01.binary and T02.binary fits | Earlier audit and limits by relevant topic, default expressions and route-specific caveats | No full runtime sweep or independent semantic validation of every law, alias, composite citation or interacting default. Static flags can include refused combinations. Bias and coverage simulations belong to E |
 | [E](external-follow-up-audit/E.md) | Ordinary point TMLE ATE, inference stress checks | Prior X151 fixes | Generalization to other estimands or methods requires separate laws and checks |
