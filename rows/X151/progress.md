@@ -2,6 +2,19 @@
 
 ## Current state
 
+### 2026-12-20 07:00Z (handoff note)
+
+- Eric 12-20 03:33Z answered all six step-5 cards (O-1 full size ~113 core-h; O-2 owned
+  exception; O-3 gate scale_IS only at F_is 20; O-4 gate scale_rigidQ up to 6,000; O-5 b = 0;
+  O-6 label LTMLE/IPSI sparse arms).
+- Step 5a/5b done: library `claude/x151-f5-v0212` (RUN 04197336 for the run; head 0492aac8 adds
+  NM1 contrast keys and learned-rule test fixes), harness `fixes/F5/v0212/d2_select.py`, brief
+  `runner-brief.md` (D2_REV 36a770df). Implementation reviews 1 and 2: ready to run.
+- Smoke projects block C at 74 core-h over its 70 cap (step total ~105 < 130). Card to Eric: raise
+  C's cap to ~76 (recommended) or drop share/crd laws. Brief is DRAFT until he answers; then
+  remove the DRAFT box (and if he descopes, change CAPS and re-pin D2_REV) and ask the
+  coordinator for two Sonnet medium runners (shards 0/1).
+
 ### 2026-12-20 01:30Z (handoff note)
 
 - **Step 5 plan** (F5's 0.2.12 multiplier re-selection on the calibrated SE):
