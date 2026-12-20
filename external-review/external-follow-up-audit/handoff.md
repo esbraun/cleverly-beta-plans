@@ -68,7 +68,9 @@ at 75b437986e2. EFA-072–078 at 3d5a2fa0d6a have priority rows X255–X261
 via [PR #1760](https://github.com/esbraun/cleverly-beta-plans/pull/1760) at 0812b48b301.
 EFA-079 and 080 at 3e9ee49be14 have X262 and X263 via
 [PR #1761](https://github.com/esbraun/cleverly-beta-plans/pull/1761) at b83dbe88d28.
-80 confirmed, including 17 S1 and six S2. Next X264, order 247. Check main first.
+EFA-081–082 at 51664f3963d have X264–265 on external/verified-refutations-1220
+at ce8acad0470 for review. 82 confirmed, including 18 S1 and six S2.
+Next X266, order 249 after merge. Check main first.
 
 - The interrupted work is preserved at 2ecef9f4e98. G.md supersedes G-startup.md.
   Keep Windows, [first Linux replay](runs/R-cloud/) and [independent witness](reviews/R/)
@@ -567,6 +569,31 @@ EFA-079 and 080 at 3e9ee49be14 have X262 and X263 via
   observations in any recovery. All finished workers above and disks removed.
 - Postfit started around 01:01. Dose a4 verified through 672 at 2ae2bb62db4.
   H L1 n next on the launcher. Last budget preview 139 VM-hours left.
+
+## December 20 · 01:14 Pacific
+
+- [Verified density reproducer](reviews/G-density-refute.md) at 68f6185d9a7
+  confirms a critical calibration assurance failure across public surfaces.
+  All 158 refits paired, two packets verified, worker and disk removed.
+  The contradictory null explanations also affect classifier users.
+- Independent [pilot preflight](reviews/G-band-pilot-review.md) cleared only
+  the excluded G pilot on 480b4c44cd85280df617e4d5488102a2e172f160.
+  g_runner and coordinator on external/follow-up-audit-2026-12-19, private
+  worker efa-dec19-g-band-pilot, prefix clear, one hour, 2,690 + 10 s,
+  started 01:12 with 22 s setup. Enforce [the gate](briefs/G-band-pilot.md)
+  and archive dispatcher times separately. Never use these indices for size
+  or power. No production approval yet.
+- Postfit all 29 records at 44dda5d1136. Three packets verified, disk and
+  worker removed. Comparison of object-valued IDs hit a probe error. Check
+  nested records, including omitted tests. [Availability recovery](briefs/A-availability-recovery.md)
+  at aa47543000858005f5fe14fbd7229931c2eda166 [cleared](reviews/A-availability-recovery.md).
+  The two earlier receipts match. Keep 14 completed and one interrupted
+  source case closed. Only the exact planner preprocessing guard may pass.
+- H L1 n running, first point cell at ebefbfbed71. A4 has 840 verified
+  at 1bb72f543fd. Next b2-wide-c [cleared](reviews/B2-streams-review.md)
+  at 06c28e4d6f25a563613bf54394dd81fdb3116998. Verify 21 substitution
+  rejections, two mask controls and all prospective stage gates. Hold d.
+  Last budget read $0.82 and 133 unreserved VM-hours. Never share profiles.
 
 ## Outstanding
 
