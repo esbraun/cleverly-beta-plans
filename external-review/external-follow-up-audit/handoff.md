@@ -1037,6 +1037,16 @@ priority rows. EFA-088 / X271 (order 254) next. No new statistical verdicts.
   retained partials. No launch until spare capacity. Next F6 pilot
   and CatBoost p edge.
 
+### 20 Dec, 05:00 Pacific · H2 first quotes and regression dispatch
+
+[Post-fit pilot reconciliation](H-post-pilot-results.md) at 338fdcbab0f reconciles 66 cases, 40 unresolved work signatures and zero slope estimates. All pilot and reader receipts reconciled and workers retired. Allow **read-only price** at c9d693b52d106cef13ec4559bf662cb91378f9aa, one hour under the launcher, no estimator calls or timing authorization. Only prior main prefix is check. Use [supervisor](briefs/H-post-main.md) syntax checks, LIMIT from remaining lease less 120 s and pass `a price` then this literal SPEC and T = 120 seconds per key for gates, verification and transfers. Prior check phase took about 2 s, with about 23 s including setup. Review realized costs again before any measurements.
+
+```
+R1:1-1+R1:2-2+R1:1-2+A0:1-4+A0:35-38+A0:1-4,A0:35-38+A0:5-8+A0:39-42+A0:14-14,A0:27-27,A0:48-48,A0:61-61+A1a:1-6+A1a:7-12+A1b:1-21+A1b:22-42+A1c:1-5+A1c:6-10+A1b:6-6,A1b:15-15,A1b:27-27,A1b:36-36+A0:3-4,A0:37-38+A0:3-4+A0:37-38+A0:7-8,A0:41-42+A0:4-4,A0:38-38+A0:8-8,A0:42-42+A0:4-4,A0:8-8,A0:38-38,A0:42-42+A1a:3-3,A1a:9-9+A0:9-9,A0:11-12,A0:15-16,A0:18-19,A0:25-26,A0:29-30,A0:33-34,A0:77-77,A0:79-80,A0:83-84,A0:86-87,A0:93-94,A0:97-98,A0:101-102+A1b:1-1,A1b:3-4,A1b:7-8,A1b:10-10,A1b:13-14,A1b:17-17,A1b:20-21+A1b:22-22,A1b:24-25,A1b:28-29,A1b:31-31,A1b:34-35,A1b:38-38,A1b:41-42+A1c:1-1,A1c:5-5,A1c:6-6,A1c:10-10
+```
+
+Review the 28 alternatives individually. No overlapping runs. Require independent quote and work review before scheduling R1. Keep the source including short.sh identical through execution or reprice. The late regression pilot at 4488460fb09 finished all 27 with 28 receipts, VM and disk removed. Review repeated warnings separately. H1 p-edge launched under the existing authorization after n-edge completed. F6 excluded pilot dispatched under its own authorization at f169cff412f7ee04363610fc7d7d4dee1651fcdd. Contrast confirmation continues, no X158 decision.
+
 ## Outstanding
 
 [Coverage review through EFA-048](reviews/protocol-gaps.md) distinguishes
