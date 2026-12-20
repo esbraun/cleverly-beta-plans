@@ -1,4 +1,4 @@
-# X154-F2 Ã‚Â· Paired 1,000-row cold solver checks
+# X154-F2 · Paired 1,000-row cold solver checks
 
 **Hold until independent review and coordinator release.** Apply the [large-case conditions](R-res-early-large.md) and [fixed protocol](R-res-early.md) in full. The 600-row [pilot](../R-res-early-pilots.md) completed with both encodings. The [path-count review](../reviews/R-res-early-challenge.md) explains why 75 actual learner fits and 60 paths need not imply 6,000 penalties. No fitting or warm observations from the pilot count toward this assignment.
 
@@ -11,7 +11,7 @@ bash briefs/short.sh res-early-solvercodes "$REV" large solvercodes
 bash briefs/short.sh res-early-solvercat "$REV" large solvercat
 ```
 
-One historical 1,000 Ãƒâ€” 20 pooled trial ATE with source seed 13, data and fit seed 0, binary outcome, one job, five outer folds, L0, 2,400 seconds and 24 GiB address limit per case. The first uses integer codes and the second the archived categorical predictors. This changes the fitted model. Compare resource usage and path behavior, without requiring equality of estimates. Only n changes from each respective 600 pilot. No warm calls, alternate sample sizes, retries, statistical decision or parameter changes.
+One historical 1,000 × 20 pooled trial ATE with source seed 13, data and fit seed 0, binary outcome, one job, five outer folds, L0, 2,400 seconds and 24 GiB address limit per case. The first uses integer codes and the second the archived categorical predictors. This changes the fitted model. Compare resource usage and path behavior, without requiring equality of estimates. Only n changes from each respective 600 pilot. No warm calls, alternate sample sizes, retries, statistical decision or parameter changes.
 
 ## Planning and decision
 
