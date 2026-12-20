@@ -169,6 +169,11 @@ def price_path(key, read, proxy, axis, path):
     anchor = available[-1] if available else at(key, "P")
     old = read(anchor)
     require(old is not None, "missing price anchor")
+    # The records do not identify eligible members, redraw counts, or solver
+    # passes. Charge the full cell budget until a separate review can bound it.
+    if route(key) != "pilot_fixture":
+        return dict(anchor=LABEL(anchor), basis="unpriced_transition", path=path,
+                    source=old["digest"], reason=route(key), seconds=CAP)
     scale = max(1., key[3] / anchor[3]) * max(1., width(key) / width(anchor))
     pair = [read(at(key, c)) for c in path[:2]]
     usable = (len(pair) == 2 and all(pair) and anchor == at(key, path[-1]))
@@ -184,17 +189,7 @@ def price_path(key, read, proxy, axis, path):
         F = old["fit"] * ratio
     if key[0] in p.REFITS:
         T = max(T, old["work"] / old["fit"] * F)
-    # The timing records cannot certify branch continuity. No slope discount
-    # for an unresolved reference. Allow for the full redraw/floor ratio.
-    flag = route(key)
-    if flag != "pilot_fixture":
-        boost = 4 if flag.startswith("balance") else 2 if flag.startswith("weight") else 1
-        T = max(T, old["work"] * scale * boost)
-        basis += "_transition"
     seconds = min(CAP, max(11., old["setup"]) + 1.5 * (F + T))
-    if flag.startswith("balance") and width(key) < width(anchor):
-        # Possible switch from normal to simulation with no profiled draw cost.
-        seconds, basis = CAP, "unpriced_transition"
     return dict(anchor=LABEL(anchor), basis=basis, path=path, source=old["digest"],
                 fit_proxy_ratio=ratio, projected_fit=F, projected_work=T, seconds=seconds)
 

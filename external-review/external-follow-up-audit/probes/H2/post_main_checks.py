@@ -1,4 +1,12 @@
 """Synthetic checks for the post-fit preflight. Never call an estimator."""
+from contextlib import chdir, redirect_stdout
+from io import StringIO
+import os
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
+
+import post_main as m
 from post_main import aggregate, classify, fingerprint, gate, validate_sheet
 from post_main_plan import (BATCH, CAP, GIB, KEYS, LABEL, admission, allowance, at,
                             cap, dependencies, floor_bytes, lease, r1, require, select)
@@ -10,6 +18,134 @@ def reject(fn, *args):
     except ValueError:
         return
     raise ValueError("negative control passed")
+
+
+def synthetic_pair(key):
+    """Write a complete artificial four-repeat balance record in temporary storage."""
+    env = m.p.environment(m.p.configure(*key), 4)
+    env.update(total=32 * GIB, available=31 * GIB)
+    ref = Path("runs/H-ladder-pilot/point-L0-10000-100.jsonl")
+    if not ref.exists():
+        ref.parent.mkdir(parents=True)
+        m.write(ref, env)
+    base = dict(status="completed", calls=0, refits=0, failed=0, fits_by_refit=[],
+                actual=0, fits=[], largest=[0, 0], wall=.25, learner=0., overhead=.25,
+                base=100, peak=100, samples=3, warnings={}, delta=0, design_equiv=0.,
+                design_bytes=8 * key[3] * key[4])
+    rows = [dict(base, stage="plan", i=0, min=4, max=4, exact=True)]
+    for i in range(4):
+        rows.append(dict(base, stage="fit", i=i, estimates=1, first=1., generated=[],
+                         width=100, calls=4, actual=4, fits=[["G", 20, 5, 4]],
+                         learner=.125, overhead=.125))
+        rows.append(dict(base, stage="balance", i=i, returned="synthetic", rows=100))
+    end = m.p.summary(env, rows, 100, 10.)
+    file = m.pilot.path(key)
+    file.parent.mkdir(exist_ok=True)
+    with file.open("x") as f:
+        for row in [env, *rows, end]:
+            print(m.dump(row), file=f)
+    Path(str(file) + ".status").write_text("0\n")
+    return m.verified(key)
+
+
+def receipts():
+    # No live inventory or learner access. Only the prerequisite digest is
+    # changed in the mutation. The altered pilot still verifies in isolation.
+    key = ("balance", "num", "L0", 30000, 100)
+    parent = at(key, "P")
+    label = LABEL(key)
+    with TemporaryDirectory() as scratch:
+        with chdir(scratch):
+            parent_data = synthetic_pair(parent)
+        states = {k: "pending" for k in KEYS.values()}
+        data = {}
+        for k in [*m.pilot.SMOKE, *m.pilot.PILOT]:
+            states[k], data[k] = "measured", parent_data
+        snapshot = states, data, {}
+
+        def proposal_for(*keys):
+            slices = []
+            for k in keys:
+                name, i = m.POSITIONS[k]
+                slices.append(f"{name}:{i}-{i}")
+            return m.proposal(",".join(slices), 10., 32 * GIB, snapshot)
+
+        for op in ("balance", "tipping_gamma", "nuisance_models"):
+            target = (op, *key[1:])
+            both = proposal_for(target, at(target, "C"))
+            first, second = both["cells"]
+            require(first["state"] == "ready" and first["reservation"]["seconds"] == CAP
+                    and second["state"] == "review_after_receipt"
+                    and "reservation" not in second, "unpriced transition")
+            reject(validate_sheet, both, fingerprint(both), 12)
+        sheet = proposal_for(key)
+        price = fingerprint(sheet)
+        with chdir(scratch), patch.dict(os.environ, MAIN_PRICE=price, MAIN_REV="a" * 40):
+            def approved(tag):
+                folder = m.ROOT / tag
+                for name in ("decisions", "logs", "inflight", "nostart"):
+                    (folder / name).mkdir(parents=True)
+                with (folder / "order").open("x") as out, redirect_stdout(out):
+                    m.order(folder, sheet, price, 2)
+                return folder
+
+            def invoke(action, folder):
+                buf = StringIO()
+                with redirect_stdout(buf):
+                    m.execute(action, folder, key, 32 * GIB)
+                return buf.getvalue()
+
+            def invalid():
+                require(m.inventory()[0][key] == "invalid", "orphan incorrectly accepted")
+
+            first = approved("control-a")
+            path = first / "decisions" / (label + ".json")
+            marker = first / "nostart" / path.name
+            done = first / "logs" / (label + ".verified")
+            started = done.with_suffix(".started")
+            snap = first / "inflight" / (label + "-1650.jsonl")
+            for stray in (marker, started, done, snap):
+                m.write(stray, {})
+                invalid()
+                stray.unlink()
+            upstream = m.pilot.path(parent)
+            original = upstream.read_bytes()
+            upstream.write_bytes(b" " + original)
+            require(m.verified(parent)["digest"] != parent_data["digest"], "no mutation")
+            reject(invoke, "decide", first)
+            require(not path.exists(), "changed pilot admitted")
+            upstream.write_bytes(original)
+            require(invoke("decide", first).strip() == "start", "gate")
+            require(m.prior(key)[0] == "uncertain", "interrupted gate")
+            invoke("nostart", first)
+            m.write(done, {})
+            invalid()
+            done.unlink()
+            valid_marker = marker.read_bytes()
+            marker.write_text("{}")
+            invalid()
+            marker.write_bytes(valid_marker)
+            require(m.prior(key)[0] == "pending", "valid no-start")
+            second = approved("control-b")
+            invoke("decide", second)
+            gate_file = second / "decisions" / path.name
+            decision = m.load(gate_file)
+            m.open_start(second, key, 32 * GIB, decision)
+            start = second / "logs" / started.name
+            correct = start.read_bytes()
+            synthetic_pair(key)
+            start.unlink()
+            reject(invoke, "verify", second)
+            invalid()
+            m.write(start, {"decision": "wrong"})
+            reject(invoke, "verify", second)
+            invalid()
+            start.write_bytes(correct)
+            result = invoke("verify", second)
+            (second / "logs" / done.name).write_text(result)
+            require(m.inventory()[0][key] == "measured", "complete chain")
+            gate_file.unlink()
+            invalid()
 
 
 def checks():
@@ -89,3 +225,4 @@ def checks():
     reject(aggregate, dict(row, calls=2), key)
     reject(aggregate, dict(row, actual=1), key)
     reject(aggregate, dict(row, design_bytes=8000000), key)
+    receipts()

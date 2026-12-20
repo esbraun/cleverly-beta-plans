@@ -4,11 +4,7 @@
 
 ## Interface and environment
 
-Use only a reviewed, pinned, clean GCP checkout under the [VM guide](../../../guide/study-vm.md) and [handoff](../handoff.md). Dedicated 8-vCPU 32-GiB Spot worker, one assignment, no concurrent work. Stay within the shared three-worker quota. The new [supervisor](H-post-main.sh) is sourced in the existing shell. The coordinator must separately install and review this arm **before** the broader `scale-post-*` arm of [short.sh](short.sh).
-
-```bash
-    scale-post-main-*) source briefs/H-post-main.sh ;;
-```
+Use only a reviewed, pinned, clean GCP checkout under the [VM guide](../../../guide/study-vm.md) and [handoff](../handoff.md). Dedicated 8-vCPU 32-GiB Spot worker, one assignment, no concurrent work. Stay within the shared three-worker quota. The [dispatcher](short.sh#L678-L679) already sources the [supervisor](H-post-main.sh) before the broader pilot arm. Keep it unchanged. Each mode requires its own matching job name, `scale-post-main-check`, `scale-post-main-inventory`, `scale-post-main-price` or `scale-post-main-run`, and the exact argument count below.
 
 No dispatcher change is included here. Keep the common environment backup and the fourth-argument attempt suffix. `short.sh` sets the working directory, native pools at one, Agg, locked Python 3.13 dev and study environment, `pin`, `root`, `py`, `job`, `dest` and the pilot's library setup. Require the full audit directory including tracked pilot and H1 JSONL/status pairs, all prior main decisions, no-start markers and verification receipts. Verify full pushed plans REV and library pins and no conflicting job, private prefix or partial on any VM. Never run on a desktop. The preflight checks GCE DMI, CPU count, affinity, cgroup v2 ancestor CPU quotas and memory ceilings, host memory, recorded threads and package versions. Stop if the effective launch resources differ from the guide. A worker has to match the priced RAM total exactly.
 
@@ -27,6 +23,18 @@ bash briefs/short.sh scale-post-main-check "$REV" "$LIMIT" a check
 
 Allow one hour for a short check or inventory, including installation and backups. The [checks](../probes/H2/post_main_checks.py) run on every mode before access to current H2 measurements. Expect 546 lines in `check.jsonl`, comprising host evidence, 544 ordered keys and a final control marker. Confirm 66 original pilots, R1 2, A0 170, Z0 68, A1a 18, A1b 63, A1c 15, M1 64, J1 12, R1x 14, N1 and W1 26 each. This covers the manifest, both arms of J, time and memory equality, R1 price, blocked versus missing dependencies, scheduling, price binding, synthetic zero/positive model and prediction access and original pilot arithmetic controls. It does not test the future final reader.
 
+Require the environment receipt and a main-check packet with check.jsonl, empty check stderr and **boundaries.txt**. Expect these three lines in order.
+
+```text
+post-transfer remaining=3499 exit=75
+post-transfer remaining=3500 exit=0
+post-transfer remaining=3500 exit=67
+```
+
+The same shell function used by main archives and hashes the synthetic decision, calls the transfer boundary, rechecks clean pins and tests the remaining margin. The test isolates archives in a temporary directory and substitutes the clock, cloud transfer and no-start writer. Check that 3,499 seconds triggers the no-start transfer, equality permits progression and a failed gate transfer stops before admitting work. These are synthetic boundary checks. No worker command, fit or real data upload runs inside those controls. Require verified checksums, a clean main-exit and outer dispatcher completion. Stop on any discrepancy.
+
+The Python controls use a separate temporary tree, generated timing records and a synthetic price snapshot. They exercise the actual order, changed-prerequisite rejection, gate, no-start, start, verification, and inventory functions. They require orphan markers and snapshots to fail, an interrupted decision to stay uncertain, missing and inconsistent starts to fail verification, and a legitimate no-start followed by a complete new attempt to pass. The test removes that attempt's gate to check discovery after an interrupted restore. No live H2 pilot files are opened by check mode. The host check reads the original H1 environment. Require the [implementation review](../reviews/H-post-main-implementation.md) amendments to be independently checked and the separate route reader and original design controls reviewed before any timing release.
+
 After separate pilot completion, validate and price with no estimator calls. Inventory is optional as a standalone job since price and run repeat it. Allow one hour per read-only job, subject to setup and transfer checks. Review the complete manifest and choose exact slices. These example alternatives price both deferred P keys separately and together and the first A1a, A1b and A1c coordinates. They do not release those subsets.
 
 ```bash
@@ -41,6 +49,8 @@ The [driver](../probes/H2/post_main.py) writes 550 inventory lines, five smoke c
 
 `price.jsonl` has one JSON object per scenario with `sheet` and its canonical `sha256`. It binds the selected keys, code identities, pilot digests, measured dependencies, machine RAM, cost inputs and hours. Review per-kind R1 inputs F, U, r and V, peak forecasts, first-step holds, route uncertainty and full-clock gates separately from lease prices. Confirm actual hardware, credential scope, ledger, upload allowance, 3,500 s final start reserve and setup. Use shorter subsets if more than 12 h, underfunded or uncertain. No all-blocked lease. A1 has three independent price groups. Prefer joint defaults and comparable points on both axes before more edges. The prior blanket four-hour A1 proposal is withdrawn.
 
+**Unresolved work changes.** The frozen records cannot bound a change in the number of eligible members, newly enabled tests, redraw references or search passes. For balance, plot_balance, nuisance_models, plot_calibration, assess, diagnostics, sensitivity and tipping_gamma, the sheet therefore charges the full 3,300 s scheduling allowance per admissible key with `basis=unpriced_transition` and the applicable route reason. No ratio of default draw counts is used. The admission projection remains unchanged. An affected successor needing a new same-batch receipt is `review_after_receipt`, has no price and invalidates that entire order for dispatch. Split the list, inspect the predecessor's actual receipt and obtain a new price and review before considering the successor. The conditional, reference-change and search controls check this distinction. Multiple unchanged direct siblings can still share a reviewed lease. A conservative reservation is no measurement or claim of a hardware limit.
+
 For the subsequent reviewed batch use the single literal SPEC, unchanged T, reviewed PRICE digest and approved HOURS (1–12), with new REV containing any required deposits. Reserve at least the priced hours and do not exceed the approved hours. No command starts any cell until the coordinator has approved the exact proposal and all its prerequisites.
 
 ```bash
@@ -51,6 +61,8 @@ bash briefs/short.sh scale-post-main-run "$REV" "$LIMIT" a run \
 Validate on GCP with negative checks before any timing release. In a separate check environment the coordinator can inspect the rejection controls in the check marker and code. Independently verify the order, matching projections and the formula for the chosen reservation. The driver recalculates the exact proposal at order creation. A changed fingerprint, wait, empty lease, overlap, unresolved attempt, failed receipt or underfunding stops it. Each prospective R1 needs its own price review. At measured P ≥ 330 s B holds, and at ≥ 1,100 s A holds as well. Keep all declared draws and sizes. Reassess smaller matched ladders in a separate design.
 
 ## Receipts and custody
+
+Restore each attempt's reviewed.json, order and full receipt paths together. Inventory indexes the decision, no-start, started, verification and inflight files by **both attempt and label**, including any restored per-cell logs. A marker without the gate, an identity mismatch, conflicting no-start, snapshot inconsistent with the final pair or interrupted verification cannot establish a pending or completed key. The approved sheet's known input digests must still match at admission. For same-order conditional keys the actual predecessor must have supplied a verified terminal receipt. Even a clean local inventory requires explicit coordinator reconciliation of private prefixes, live processes and old partials before release or recovery.
 
 - `runs/H-post-main/JOB-ATTEMPT/` is exclusive. `reviewed.json` and `order` freeze the proposal before launch. `ready` means directly priced. `conditional` means that an earlier key in this same list must first supply its actual receipt. `wait` needs an external predecessor. `hold` and `blocked` distinguish a forecast stop from an ineligible ancestor. Pricing alone leaves a key unattempted. Retain a price-only hold in the report when all are held. A missing key without a decision is pending until the coordinator supplies a budget or other disposition.
 - `decisions/LABEL.json` records a fresh projection with verified predecessors, inputs and environment before every admission. The real gate uses elapsed and absolute RSS, never a proxy price. At J take independent directional maxima, at K require E and J plus 31,061,225,472 available bytes. The original cell enforces its live entry check and watchdog. The supervisor checks the start margin before and again after the durable gate. A valid `nostart/LABEL.json` matching the decision digest records a lease boundary after the gate. A start receipt without a verified result or explicit no-start is uncertain. Never assume an interrupted worker did no work.

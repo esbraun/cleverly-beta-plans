@@ -4,6 +4,7 @@ import json
 import math
 import os
 from pathlib import Path
+import re
 import signal
 import sys
 
@@ -136,23 +137,82 @@ def classify(actions, exists, original):
     return actions[0]
 
 
-def prior(key):
+def evidence(full=False):
+    """Index durable evidence in either direction, including orphan packets."""
+    index = {}
+    for folder in ROOT.iterdir():
+        if not folder.is_dir():
+            continue
+        for area, pattern in (
+            ("decisions", r"(.+)\.json"), ("nostart", r"(.+)\.json"),
+            ("logs", r"(.+)\.(started|verified|out|stderr|verify-error|gate)"
+             if full else r"(.+)\.(started|verified)"),
+            ("inflight", r"(.+)-[0-9]+\.jsonl"),
+        ):
+            for path in (folder / area).glob("*"):
+                match = re.fullmatch(pattern, path.name)
+                if area == "logs" and (not match or (match[1] not in KEYS
+                                        and match[2] == "stderr" and match[1] in
+                                        {"check", "inventory", "price", "order"})):
+                    continue
+                require(match and match[1] in KEYS and path.is_file(), ("unknown receipt", path))
+                name = match[1]
+                kind = match[2] if area == "logs" else area
+                items = index.setdefault(name, {}).setdefault(folder, {})
+                items.setdefault(kind, []).append(path)
+    return index
+
+
+def authorized(folder, label, price):
+    sheet = load(folder / "reviewed.json")
+    require(fingerprint(sheet) == price and sheet["pin"] == PIN, "order fingerprint")
+    labels = [c["label"] for c in sheet["cells"]]
+    require(label in labels and labels == (folder / "order").read_text().splitlines()
+            and len(set(labels)) == len(labels), "outside order")
+    return sheet
+
+
+def validate_start(folder, path):
+    marker = folder / "logs" / (path.stem + ".started")
+    require(marker.is_file() and load(marker) == dict(decision=sha(path.read_bytes())),
+            ("start receipt", path.stem))
+
+
+def prior(key, index=None):
     """Check attempted namespace even if the measurement packet is absent."""
     label = LABEL(key)
     file = pilot.path(key)
     exists = file.exists() or Path(str(file) + ".status").exists()
     previous, receipts = [], []
-    for path in sorted(ROOT.glob("*/decisions/" + label + ".json")):
+    if index is None:
+        index = evidence()
+    for folder, items in index.get(label, {}).items():
+        require("decisions" in items, ("orphaned evidence", folder, label))
+        require(all(path.stat().st_size == 0 for kind in ("gate", "stderr", "verify-error")
+                    for path in items.get(kind, [])), "nonempty attempt error log")
+        path, = items["decisions"]
         rec = load(path)
-        require(rec["label"] == label and rec["pin"] == PIN, "wrong decision")
-        no_start = path.parent.parent / "nostart" / path.name
-        if no_start.exists():
-            marker = load(no_start)
+        require(rec["label"] == label and rec["pin"] == PIN and rec["attempt"] == folder.name
+                and re.fullmatch("[0-9a-f]{40}", rec["rev"]), "wrong decision")
+        sheet = authorized(folder, label, rec["price"])
+        require(sheet["total"] == rec["total"], "changed RAM")
+        bind(key, sheet, rec)
+        if "nostart" in items:
+            marker = load(items["nostart"][0])
             require(marker["label"] == label and marker["decision"] == sha(path.read_bytes())
                     and rec["action"] == "start", "unmatched no-start")
-            require(not (path.parent.parent / "logs" / (label + ".started")).exists(),
-                    "start contradicts no-start marker")
+            require(set(items) <= {"decisions", "nostart", "gate"}, "contradictory no-start")
             continue
+        if rec["action"] != "start":
+            require(set(items) <= {"decisions", "gate"}, "evidence after hold")
+        if "started" in items:
+            validate_start(folder, path)
+        if "verified" in items:
+            require(exists and "started" in items, "verification without start or pair")
+        for snap in items.get("inflight", []):
+            raw = snap.read_bytes()
+            require(raw and file.is_file() and file.read_bytes().startswith(raw),
+                    ("orphan or changed inflight", snap))
         previous.append(rec["action"])
         receipts.append(path.parent.parent / "logs" / (label + ".verified"))
     state = classify(previous, exists, key in pilot.SMOKE or key in pilot.PILOT)
@@ -183,9 +243,10 @@ def gate(key, states, data, total):
 
 def inventory():
     states, records, problems = {}, {}, {}
+    index = evidence(full=True)
     for k in [*pilot.SMOKE, *KEYS.values()]:
         try:
-            state, info = prior(k)
+            state, info = prior(k, index)
             if info is not None:
                 records[k] = info
         except Exception as exc:
@@ -206,6 +267,8 @@ def proposal(spec, checkpoint, total, snapshot):
     for k in keys:
         require(states[k] == "pending", ("already recorded", LABEL(k)))
         state, decision = gate(k, states, data, total)
+        if state == "conditional" and plan.route(k) != "pilot_fixture":
+            state = "review_after_receipt"
         states[k] = state
         row = dict(label=LABEL(k), position=POSITIONS[k], state=state, projection=decision,
                    floor=floor_bytes(k), route=plan.route(k),
@@ -235,7 +298,33 @@ def fingerprint(sheet):
 def validate_sheet(sheet, approval, hours):
     require(fingerprint(sheet) == approval, "changed price sheet")
     require(1 <= sheet["budget"]["hours"] <= hours <= 12, "empty or underfunded")
-    require(not any(i["state"] == "wait" for i in sheet["cells"]), "external predecessor")
+    require(all(i["state"] in ("ready", "conditional", "hold", "blocked")
+                for i in sheet["cells"]), "external predecessor or transition review")
+
+
+def order(folder, sheet, approval, hours):
+    validate_sheet(sheet, approval, hours)
+    write(folder / "reviewed.json", sheet)
+    for item in sheet["cells"]:
+        print(item["label"])
+
+
+def bind(key, sheet, rec):
+    item, = [r for r in sheet["cells"] if r["label"] == LABEL(key)]
+    require(set(item["dependencies"]) == set(rec["inputs"]), "changed input list")
+    for name, expected in item["dependencies"].items():
+        value = rec["inputs"][name]
+        if expected in ("conditional", "ready"):
+            require(item["state"] in ("conditional", "blocked") and
+                    any(r["label"] == name for r in sheet["cells"]), "conditional dependency")
+        else:
+            require(expected == (value["digest"] if isinstance(value, dict) else value),
+                    ("changed prerequisite", name))
+    if item["state"] == "ready":
+        require(rec["action"] == "start" and rec["projection"] == item["projection"],
+                "admission changed")
+    elif item["state"] in ("blocked", "hold"):
+        require(rec["action"] == item["state"], "held key changed")
 
 
 def decision(key, folder, total, committed=False):
@@ -253,35 +342,43 @@ def decision(key, folder, total, committed=False):
                 total=total, required_available=floor_bytes(key), route=plan.route(key))
 
 
+def open_start(folder, key, total, rec):
+    label = LABEL(key)
+    path = folder / "decisions" / (label + ".json")
+    require(not (folder / "nostart" / path.name).exists(), "lease closed")
+    require(dump(rec) == dump(decision(key, folder, total, committed=True)),
+            "predecessor or gate changed since admission")
+    write(folder / "logs" / (label + ".started"), dict(decision=sha(path.read_bytes())))
+
+
 def execute(action, folder, key, total):
     label = LABEL(key)
     path = folder / "decisions" / (label + ".json")
-    sheet = load(folder / "reviewed.json")
-    require(fingerprint(sheet) == os.environ["MAIN_PRICE"] and sheet["total"] == total,
-            "unreviewed or changed order")
-    labels = [c["label"] for c in sheet["cells"]]
-    require(label in labels and labels == (folder / "order").read_text().splitlines(),
-            "outside order")
+    sheet = authorized(folder, label, os.environ["MAIN_PRICE"])
+    require(sheet["total"] == total, "changed RAM")
     if action == "decide":
         rec = decision(key, folder, total)
+        bind(key, sheet, rec)
         write(path, rec)
         print(rec["action"])
         return
     rec = load(path)
-    require(rec["label"] == label and rec["action"] == "start" and rec["pin"] == PIN
+    require(rec["attempt"] == folder.name and rec["label"] == label
+            and rec["action"] == "start" and rec["pin"] == PIN
             and rec["rev"] == os.environ["MAIN_REV"] and rec["price"] == os.environ["MAIN_PRICE"],
             "launch decision")
+    bind(key, sheet, rec)
     if action == "nostart":
+        require(prior(key)[0] == "uncertain" and
+                not (folder / "logs" / (label + ".started")).exists(), "already started")
         write(folder / "nostart" / path.name, dict(label=label, decision=sha(path.read_bytes())))
     elif action == "work":
-        require(not (folder / "nostart" / path.name).exists(), "lease closed")
-        require(dump(rec) == dump(decision(key, folder, total, committed=True)),
-                "predecessor or gate changed since admission")
-        # An orphaned start must never authorize a second work child.
-        write(folder / "logs" / (label + ".started"), dict(decision=sha(path.read_bytes())))
+        open_start(folder, key, total, rec)
         signal.signal(signal.SIGTERM, p.h.interrupted)
         sys.exit(pilot.try_cell(key, 4))
     elif action == "verify":
+        validate_start(folder, path)
+        require(not (folder / "nostart" / path.name).exists(), "contradictory no-start")
         print(dump(verified(key)))
     else:
         raise ValueError(action)
@@ -321,10 +418,7 @@ def main(args):
         else:
             sheet = proposal(spec, float(t), total, snapshot)
             approval, hours = release
-            validate_sheet(sheet, approval, int(hours))
-            write(folder / "reviewed.json", sheet)
-            for item in sheet["cells"]:
-                print(item["label"])
+            order(folder, sheet, approval, int(hours))
     else:
         label, = rest
         execute(action, folder, KEYS[label], total)

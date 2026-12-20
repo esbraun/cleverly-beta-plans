@@ -1,5 +1,5 @@
 #!/bin/bash
-# Proposed dispatcher arm in H-post-main.md. Source from short.sh only.
+# Source from the existing main arm in short.sh only.
 (
 set -euo pipefail
 umask 077
@@ -8,6 +8,7 @@ umask 077
 limit=$3
 ((limit <= 43200 && limit >= 600)) || exit 64
 mode=$5
+[[ $job == "scale-post-main-$mode" ]] || exit 64
 case "$mode:$#" in
     check:5|inventory:5|price:7) ;;
     run:9)
@@ -25,6 +26,10 @@ mkdir "$worker"/{decisions,nostart,logs,inflight}
 phase=setup
 label=none
 pid=
+transfer() {
+    timeout -k 3 40 gcloud storage cp "$1.tgz" "$1.sha256" \
+        "$dest/$1/" --if-generation-match=0
+}
 hpack() {
     local name=$1 archive="$HOME/$1.tgz"
     shift
@@ -32,16 +37,68 @@ hpack() {
     timeout -k 2 10 tar czf "$archive" "$@" || return 66
     (cd "$HOME" && sha256sum "$name.tgz" > "$name.sha256" &&
         sha256sum -c "$name.sha256" &&
-        timeout -k 3 40 gcloud storage cp "$name.tgz" "$name.sha256" \
-            "$dest/$name/" --if-generation-match=0) || return 67
+        transfer "$name") || return 67
     echo "verified-upload $name"
 }
 clean_pins() {
-    test "$(git rev-parse HEAD)" = "$MAIN_REV"
-    git diff --quiet HEAD --
-    test "$(git -C "$root" rev-parse HEAD)" = "$pin"
+    test "$(git rev-parse HEAD)" = "$MAIN_REV" || return 65
+    git diff --quiet HEAD -- || return 65
+    test "$(git -C "$root" rev-parse HEAD)" = "$pin" || return 65
     test -z "$(git -C "$root" status --porcelain)"
 }
+elapsed() { echo "$SECONDS"; }
+record_nostart() {
+    "$py" -B "$driver" nostart "$worker" "$label"
+}
+commit_gate() {
+    # Called identically by the worker and the no-fit boundary controls.
+    hpack "gate-$label" "$worker/decisions/$label.json" "$log.gate" || return $?
+    case $action in
+        hold|blocked) return 0 ;;
+        start) ;;
+        *) return 65 ;;
+    esac
+    phase=admitted
+    clean_pins || return 65
+    if (( $(elapsed) + 3500 > limit )); then
+        record_nostart || return 66
+        hpack "nostart-$label" "$worker/nostart/$label.json" || return $?
+        return 75
+    fi
+    return 0
+}
+gate_control() (
+    # Isolated shell, private throwaway archives, no cloud request and no
+    # work command. The Python controls separately validate the real marker.
+    set -euo pipefail
+    local remaining=$1 expected=$2 rc=0
+    HOME=$(mktemp -d)
+    trap 'rm -f -- "$HOME"/gate-cell.{tgz,sha256} "$HOME"/nostart-cell.{tgz,sha256} "$HOME"/sent "$HOME"/sample/decisions/cell.json "$HOME"/sample/nostart/cell.json "$HOME"/sample/test.gate; rmdir "$HOME"/sample/{decisions,nostart} "$HOME"/sample "$HOME"' EXIT
+    worker="$HOME/sample"
+    label=cell
+    log="$worker/test"
+    action=start
+    limit=4000
+    mkdir -p "$worker/decisions" "$worker/nostart"
+    printf 'synthetic\n' > "$worker/decisions/cell.json"
+    : > "$log.gate"
+    transfer() {
+        printf '%s\n' "$1" >> "$HOME/sent"
+        [[ $expected != 67 ]]
+    }
+    elapsed() { echo "$((limit - remaining))"; }
+    record_nostart() { printf 'synthetic\n' > "$worker/nostart/cell.json"; }
+    commit_gate > /dev/null 2>&1 || rc=$?
+    test "$rc" = "$expected"
+    if ((expected == 75)); then
+        test -s "$worker/nostart/cell.json"
+        test "$(cat "$HOME/sent")" = $'gate-cell\nnostart-cell'
+    else
+        test ! -e "$worker/nostart/cell.json"
+        test "$(cat "$HOME/sent")" = "gate-cell"
+    fi
+    echo "post-transfer remaining=$remaining exit=$rc"
+)
 stop_child() {
     if [[ -n $pid ]]; then
         kill -TERM "$pid" 2>/dev/null || true
@@ -78,11 +135,15 @@ trap 'exit 143' TERM
 trap 'exit 130' INT
 clean_pins
 phase=check
+gate_control 3499 75 > "$worker/boundaries.txt"
+gate_control 3500 0 >> "$worker/boundaries.txt"
+gate_control 3500 67 >> "$worker/boundaries.txt"
+test "$(wc -l < "$worker/boundaries.txt")" = 3
 timeout -k 5 90 "$py" -B "$driver" check "$worker" > "$worker/check.jsonl" \
     2> "$worker/logs/check.stderr"
 test ! -s "$worker/logs/check.stderr"
 test "$(wc -l < "$worker/check.jsonl")" = 546
-hpack main-check "$worker/check.jsonl" "$worker/logs/check.stderr"
+hpack main-check "$worker/check.jsonl" "$worker/logs/check.stderr" "$worker/boundaries.txt"
 if [[ $mode == check ]]; then phase=done; exit 0; fi
 
 phase=inventory
@@ -121,19 +182,8 @@ for label in "${ordered[@]}"; do
     log="$worker/logs/$label"
     action=$(timeout -k 3 60 "$py" -B "$driver" decide "$worker" "$label" 2> "$log.gate")
     test ! -s "$log.gate"
-    hpack "gate-$label" "$worker/decisions/$label.json" "$log.gate"
-    case $action in
-        hold|blocked) continue ;;
-        start) ;;
-        *) exit 65 ;;
-    esac
-    phase=admitted
-    clean_pins
-    if ((SECONDS + 3500 > limit)); then
-        "$py" -B "$driver" nostart "$worker" "$label"
-        hpack "nostart-$label" "$worker/nostart/$label.json"
-        exit 75
-    fi
+    commit_gate
+    if [[ $action != start ]]; then continue; fi
     phase=work
     "$py" -B -u "$driver" work "$worker" "$label" </dev/null > "$log.out" 2> "$log.stderr" &
     pid=$!
