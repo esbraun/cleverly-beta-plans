@@ -17,7 +17,7 @@ git -C library remote add origin https://github.com/esbraun/cleverly-tmle.git
 git -C library config remote.origin.promisor true
 git -C library config remote.origin.partialclonefilter blob:none
 paths=(src)
-if [[ $job == a-availability ]]; then paths+=(docs/user-guide); fi
+if [[ $job == a-availability || $job == a-availability-recovery ]]; then paths+=(docs/user-guide); fi
 if [[ $job == g-band-fixed || $job == g-density-review || $job == g-band-pilot || $job == dose-pilot || $job == dose-smoke || $job == rmain-dose-* || $job == rmid-* ]]; then paths+=(tests/studies); fi
 if [[ $job == verify-sampling ]]; then paths+=(tests/unit tests/studies); fi
 if [[ $job == pages ]]; then paths+=(docs tests/unit); fi
@@ -39,7 +39,7 @@ export UV_PROJECT_ENVIRONMENT=$PWD/env
 py=$PWD/env/bin/python
 extras=(--extra dev)
 if [[ $job == scale* || $job == b2-* || $job == long-* || $job == rmain-x16[45]-* || $job == rmid-cat-* || $job == res-early-* ]]; then extras+=(--extra study); fi
-if [[ $job == a-narration || $job == a-availability ]]; then
+if [[ $job == a-narration || $job == a-availability || $job == a-availability-recovery ]]; then
     uv venv --python 3.13 env
     uv pip install -p "$py" -e 'library[dev,docs]' catboost lightgbm pyarrow polars
     uv venv --python 3.13 wheel
@@ -119,7 +119,7 @@ one() {
         sleep 0.25
     done
     wait "$child" || { local code=$?; if [[ $rc == 0 ]]; then rc=$code; fi; }
-    if [[ $job == dose-pilot || $job == auxiliary || $job == f-memory || $job == f-node || $job == a-narration || $job == a-availability || $job == tilt-iquit || $job == g-band-fixed || $job == g-density-review || $job == g-band-pilot || $job == postfit || $job == crossings || $job == dose-support-plan || $job == e-plus-pilot || $job == e-plus-read || $job == e-plus-display || $job == e-plus-recount || $job == e-plus-confirm-read || $job == support-scope-fixed || $job == support-scope-supplement || $job == support-scope-residual || $job == e-plus-confirm-recount || $job == e-plus-guide || $job == support-new-targets || $job == support-review-targets || $job == support-g10 || $job == support-limits || $job == dose-recount || $job == rmid-* || $job == res-early-* || $job == res-late-* || $job == scale-threads ]] && kill -0 -- "-$child" 2>/dev/null; then
+    if [[ $job == dose-pilot || $job == auxiliary || $job == f-memory || $job == f-node || $job == a-narration || $job == a-availability || $job == a-availability-recovery || $job == tilt-iquit || $job == g-band-fixed || $job == g-density-review || $job == g-band-pilot || $job == postfit || $job == crossings || $job == dose-support-plan || $job == e-plus-pilot || $job == e-plus-read || $job == e-plus-display || $job == e-plus-recount || $job == e-plus-confirm-read || $job == support-scope-fixed || $job == support-scope-supplement || $job == support-scope-residual || $job == e-plus-confirm-recount || $job == e-plus-guide || $job == support-new-targets || $job == support-review-targets || $job == support-g10 || $job == support-limits || $job == dose-recount || $job == rmid-* || $job == res-early-* || $job == res-late-* || $job == scale-threads ]] && kill -0 -- "-$child" 2>/dev/null; then
         # GNU timeout --foreground stops the parent only. This group is the isolated probe.
         kill -KILL -- "-$child" 2>/dev/null || true
         if [[ $rc == 0 ]]; then rc=78; fi
@@ -193,6 +193,24 @@ case "$job" in
         one tilt-iquit runs/G-iquit/tilt 360 -I probes/G/iquit.py "$2"
         test "$(cat runs/G-iquit/tilt.status)" = 0
         test -z "$(git -C "$root" status --porcelain)" ;;
+    a-availability-recovery)
+        mkdir runs/A-availability-recovery
+        for mode in runtime map; do
+            limit=120
+            if [[ $mode == map ]]; then limit=480; fi
+            for kind in source wheel; do
+                py="$HOME/work/env/bin/python"
+                if [[ $kind == wheel ]]; then py="$HOME/work/wheel/bin/python"; fi
+                prefix="runs/A-availability-recovery/$mode-$kind"
+                one "availability-recovery-$mode-$kind" "$prefix" "$limit" -I probes/A/availability_recovery.py "$mode" "$kind" "$2" "$root"
+                test -z "$(git -C "$root" status --porcelain)"
+                case "$(cat "$prefix.status")" in
+                    0|2) test -s "$prefix.jsonl" && tail -1 "$prefix.jsonl" | grep -q '^{"case": "end",' || exit 75 ;;
+                    *) exit 75 ;;
+                esac
+            done
+        done
+        for status in runs/A-availability-recovery/*.status; do test "$(cat "$status")" = 0; done ;;
     a-availability)
         mkdir runs/A-availability
         for mode in runtime map; do

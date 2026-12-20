@@ -63,7 +63,7 @@ def guard(frame, event, arg):
                     "fit_panel", "fit_data", "fit_learner", "refit", "rank_exposures"}:
         return
     module = frame.f_globals.get("__name__", "")
-    if module == "__main__" or module.startswith(("sklearn.", "catboost.", "lightgbm.",
+    if module in {"__main__", __name__} or module.startswith(("sklearn.", "catboost.", "lightgbm.",
             "xgboost.", "cleverly.estimators.", "cleverly.learners.", "cleverly.longitudinal.",
             "cleverly.survival.", "cleverly.riesz.", "cleverly.study", "cleverly.exposure_ranking")):
         raise StopFit(module + "." + name)
@@ -126,7 +126,7 @@ def preflight():
     try:
         fit()  # Synthetic sentinel only.
     except StopFit as exc:
-        assert str(exc) == "__main__.fit"
+        assert str(exc) == __name__ + ".fit"
     else:
         raise AssertionError("sentinel missed")
     sys.setprofile(guard)
@@ -660,25 +660,32 @@ def plots(f):
 
 BASE = fresh()
 BASE_HASH = identity(BASE)
-preflight()
-try:
-    if MODE == "runtime":
-        runtime_cases()
-    else:
-        run_case("names", names)
-        routes()
-        run_case("scores", scores)
-        run_case("ranking", ranking)
-        for route in ("learned", "structural", "blip"):
-            run_case("direct_" + route, lambda f: direct(f, route))
-        run_case("irregular", irregular)
-        run_case("assessment", registry)
-        run_case("plots", plots)
-    assert sys.getprofile() is guard and identity(BASE) == BASE_HASH
-except StopFit as exc:
-    emit("stop", last=labels[-1:] or None, reason=str(exc))
-    raise
-finally:
-    sys.setprofile(None)
-emit("end", cases=len(labels), input_manifest=inputs.hexdigest(), index=index, outer_errors=issues)
-sys.exit(2 if issues else 0)
+
+
+def main():
+    preflight()
+    try:
+        if MODE == "runtime":
+            runtime_cases()
+        else:
+            run_case("names", names)
+            routes()
+            run_case("scores", scores)
+            run_case("ranking", ranking)
+            for route in ("learned", "structural", "blip"):
+                run_case("direct_" + route, lambda f: direct(f, route))
+            run_case("irregular", irregular)
+            run_case("assessment", registry)
+            run_case("plots", plots)
+        assert sys.getprofile() is guard and identity(BASE) == BASE_HASH
+    except StopFit as exc:
+        emit("stop", last=labels[-1:] or None, reason=str(exc))
+        raise
+    finally:
+        sys.setprofile(None)
+    emit("end", cases=len(labels), input_manifest=inputs.hexdigest(), index=index, outer_errors=issues)
+    sys.exit(2 if issues else 0)
+
+
+if __name__ == "__main__":
+    main()
