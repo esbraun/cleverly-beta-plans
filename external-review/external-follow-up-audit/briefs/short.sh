@@ -154,6 +154,10 @@ case "$job" in
     b2-wide-*) source briefs/B2-wide-release.sh ;;
     b2-pilot-*) source briefs/B2-supervisor.sh ;;
     evidence) source briefs/evidence.sh ;;
+    e-plus-pilot)
+        mkdir runs/E-plus-pilot
+        one e-plus-pilot runs/E-plus-pilot/pilot 240 -I probes/E/plus_pilot.py pilot "$2"
+        test "$(cat runs/E-plus-pilot/pilot.status)" = 0 ;;
     support-scope-next)
         test ! -e runs/D-scope
         mkdir -p runs/evidence
