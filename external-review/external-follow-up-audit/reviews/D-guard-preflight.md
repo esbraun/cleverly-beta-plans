@@ -1,0 +1,11 @@
+# G51 guard comparison preflight
+
+**GO** for the six fixed fits only. Static review of plans `398b23ee08853b9ed2c6e1aa4555f5ffda0c542d` against library `e42b72ba6b8aea7dde178f4c02ab8eb85654a62e`. No fits or launches.
+
+The two inputs match the L-S laws in `tests/studies/survival_dr_tmle_law.py`, including event before censoring and four retention columns. The randomized control declares both mechanisms and the logistic classifier keeps W1 and A from the hazard design. The pinned learner path accepts its cloneable estimator, classes and probability predictions. Each triplet shares data, ten folds, seed, bounds, horizon and iteration cap. These are paired implementation checks within each law. The two laws change several features together and cannot isolate the effect of declaring probabilities.
+
+The constructors, reference arm, time-five risk and difference keys, result drift field, estimate mapping, support fields, CI, SE and influence curves match the pin. Empty guard delegates to the native hazard update. Expect zero differences against native hazard for all three summaries. The estimated default tests whether correction actually changes the fit. On the declared control, check small discrepancies against stopping behavior even though the drift terms vanish. A label difference alone is inconclusive.
+
+The G51 evidence page and `tests/studies/survival_dr_tmle.py` record hazard reference estimates for paired differences and RMSE. The interval checks concern the corrected procedure. If the estimated empty guard reproduces native hazard and differs from the corrected procedure while citing G51.estimated, flag misattribution of interval evidence. This comparison cannot establish coverage or rule out evidence elsewhere.
+
+The dispatcher supplies the source root, isolated interpreter, 600-second cap, status and clean-library checks. Six serial fits at n = 1,000 are reasonable within the stated single-thread, 8-vCPU, 32-GiB one-hour envelope. Verify both uploads, hashes, timing, stderr and retirement as briefed. Manually verify 24 plain-text lines despite the suffix, both arms and difference for each fit, and finite values before interpreting maxima. Retain iteration warnings. A partial or failed run is incomplete and started fits must not be repeated.
