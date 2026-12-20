@@ -34,7 +34,10 @@ merged X199 (S1 shifted blip), X200 (candidate order) and X201 (S6 combiner)
 and extended X193 for the same trial reporting cause. Keep all IDs stable.
 [PR #1737](https://github.com/esbraun/cleverly-beta-plans/pull/1737) merged
 X202–X206 at 8e673e74022 for EFA-019 through 023 in report 81ea74adeb7.
-X207 and order 190 were next. Check current plans main first.
+[PR #1739](https://github.com/esbraun/cleverly-beta-plans/pull/1739) merged
+X207 for EFA-024. [PR #1740](https://github.com/esbraun/cleverly-beta-plans/pull/1740)
+queues X208–X210 for EFA-025 through 027 at report 6095ab54f62.
+Next X211, order 194. Check current plans main first.
 
 - The interrupted work is preserved at 2ecef9f4e98. G.md supersedes G-startup.md.
   Keep Windows, [first Linux replay](runs/R-cloud/) and [independent witness](reviews/R/)
@@ -62,36 +65,25 @@ X207 and order 190 were next. Check current plans main first.
   disk was created. The launcher charged its reservation. Keep concurrent workers
   to three unless quota changes. The replacement passed its seven-record gate
   at 2cdc88724ff. All 63 initial trials were independently reviewed. Both
-  groups were released at 16:59 Pacific. Non-survival and survival have
-  separate live workers expiring at 18:41 and 19:54 Pacific respectively.
-  Do not dispatch another copy. Compare each incremental live or final object
-  with the local files under runs/G-main. Ranges and group metadata are in
-  [the supervisor](briefs/G-group.sh). No confirmation authorized by this brief.
-  Sol monitors, coordinator verifies and pushes incremental private snapshots.
-  Check the exact per-index files and remote partials before any restart.
-  Through fffaaea52cc, GN ranges through 299 are complete and range 300:400
-  is in progress. GS through 111 is complete with the next 56 in progress.
-  Keep monitoring the GS lease. Neither worker may run a second assignment.
-- F evidence review ongoing. [Fixed-record probe](probes/F/evidence_replay.py)
-  and [eight laws](probes/F/evidence_laws.py) await the [evidence wave](briefs/evidence.md)
-  at a00696dcaf84a0fbe8d57ef8a4ec494fb4b87d30. Use the next available slot.
-  This includes the [D checks](briefs/D-2.md) and [independent bootstrap
-  reproduction](reviews/D-bootstrap.md). Reconcile every table and warning.
-  A three-refit support issue awaits the independent output. Keep the ideal
-  rank example separate from any empirical coverage claim.
-  Also covers page 13 with the optional extra, page 47 display differences
-  and [B1-2](briefs/B1-2.md). No registered study reruns.
-  Reviewed fixed evidence and examples at d27ec779148. The same worker will run
-  the first [R batch](R-primary.md) for X146, X147 and X149 and the excluded
-  [X151 smoke pilot](briefs/R-primary-sampling.md). Independent design review
-  approved only the pilot at c2a06779055, with all main runs held. Check raw
-  label counts and withholds. The revised [main](briefs/R-primary-main.md)
-  specifies 70,100 attempts and has conditional approval pending the pilot,
-  driver smoke and [wrapper verification](briefs/R-release.md). Review held the
-  first wrapper. Re-review at 85a3e31e48 approved pilot and fixtures after
-  isolating the deadline guard, now corrected at a00696dcaf. Require all seven
-  fixture PASS lines, five driver PASS records, accepted pilot and real backup
-  preflight. Reconfirm release and freeze plans SHA across all main assignments. No confirmation until triggers and separate release.
+  groups were released at 16:59 Pacific. All 3,600 GN records checked through
+  96fac3c47ba. GN finished cleanly and the worker and disk were removed.
+  Survival indices 0–223 are complete. Group 224:280 is active as of 18:05.
+  Monitor the same GS worker until finished, lease expires at 19:54 Pacific.
+  Compare every incremental private packet with runs/G-main per
+  [the supervisor](briefs/G-group.sh). Check partials before any recovery.
+  No confirmation authorization.
+- [Evidence wave](briefs/evidence.md) at a00696dcaf84a0fbe8d57ef8a4ec494fb4b87d30.
+  All 17 snapshots verified and pushed by df23421e682. Clean exit. [D
+  bootstrap](reviews/D-bootstrap.md) confirmed. Reconcile [D tables](runs/D-2/)
+  and options further. [F checks](F-continuation.md) received [independent
+  review](reviews/F-evidence.md). The three torch examples passed on both
+  installs and expanded display matched page 47. Full hospital calls finished
+  with 60 descriptive draws each, no failures. Interpret the [fixed R
+  checks](runs/evidence/primary-data.jsonl) for X146, X147 and X149.
+- X151 [main release](briefs/R-main-a.md) after independent acceptance of
+  [the 54-fit excluded pilot](runs/R-primary-sampling/pilot) and both synthetic
+  checks. Use the same frozen SHA as the evidence wave for all 70,100 attempts,
+  recovery and summaries. No confirmation until triggers and separate release.
   A [fixed historical batch](briefs/historical.md) for X151, X152 and X156
   at fc095021685 awaits a separate two-hour assignment. Retrieve archived
   originals via the parent of each row's closing commit before deciding
@@ -100,8 +92,9 @@ X207 and order 190 were next. Check current plans main first.
 - The [second timing ladder](briefs/H-ladder-2.md) cleared review for controls
   and early batch only at 200b0c4459. Use 788fe1b41a00a224c0bc7f066ae5b2f068dba4b2,
   which additionally checks environment equality, handles unique environment
-  records on replacement and requires the coordinator gate on recovery. No active
-  scale assignment. Next free slot after evidence or non-survival calibration.
+  records on replacement and requires the coordinator gate on recovery. The 15 control
+  records passed at 95907542be. Early batch released at 17:57 Pacific, active,
+  lease expires around 20:54. No later assignment until early results reviewed.
 - G summaries require all 4,100 verified records. Use the commands in G-main
   through [G-summary.sh](briefs/G-summary.sh) from a full results checkout.
   Check nominal survival comparisons separately from screening thresholds.
