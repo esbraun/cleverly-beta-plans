@@ -19,3 +19,11 @@ Add a temporary positive fixture with the original and a second order. Remove ju
 ## Remaining gates
 
 Require an independent review of the check deposit. Wait for R1 to stop and reconcile every private attempt, partial, exit and transfer before considering a separate immutable R1 read. Expect 680 lines, five smoke rows, 34 measured per level, 476 pending and no slopes. Review numeric and grouped projections separately. Partial and final each require their own release. Final permits no pending key. No price, restart, successor, timing or statistical clearance follows.
+
+## Re-review of the approval controls
+
+**Finding closed at `3e821dec49d8913736470ceda6af5eb2136c94d4`. GO for the synthetic GCE check only, subject to coordinator release. HOLD all live reads and follow-up work.** Static comparison with the original review pin covers the amended brief and [order reconciliation fixture](../probes/H2/post_final_checks.py#L60). The reader, dispatcher, main supervisor and H1/H2 dependencies are unchanged. No tests or jobs ran in this review.
+
+The new check exercises real [order discovery](../probes/H2/post_final.py#L133) and indexing inside temporary storage. Two matching approvals first succeed, including a second attempt discoverable only by its order file. Removing just that approval, then restoring it and removing just the order, isolates each direction of the mismatch. Separate cases expose only an unapproved reviewed sheet or only an indexed decision for the second attempt. Each failure requires the specific reconciliation error and zero calls to the mocked individual job validator. These controls are wired into the common prelude. They leave quote validation to the separate fixtures.
+
+Use the [check invocation](../briefs/H-post-final.md) at the amended pin with an unused suffix and private prefix. Require independent inspection of the resulting two-line check deposit and the remaining gates above, including completed R1 reconciliation, before any separate live release.

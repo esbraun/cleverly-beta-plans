@@ -1073,6 +1073,14 @@ F6 comparison at 9171c680ad6c69c109aae89195a212c12d6c5ea7 completed. All 60 chun
 
 The initial warning worker exited 1 **after** the uncapped case had returned zero and its evidence was uploaded. The shell helper clobbered the caller’s output prefix. Status looked for uncapped.stderr.status. No capped files, command or packet, no survivors, clean library. Two receipts at a3957a6817c967443a6508fa85d7f11e1d3374f0 verified and the worker and disk removed. [Independent recovery review](reviews/R-warnings-recovery.md) clears only the [untouched capped case](briefs/R-swap-warning.md#recovery-for-the-unstarted-capped-control-only) with one hour at **7c80c675205b22181127bc3906c55bc72f07fcdb**, res-late-warnings-capped. The prefix is unused. Replace the pins for the as yet unstarted scale-buffer and scale-threads with this same SHA. Probes and declared inputs unchanged. Keep all other releases. One hour each, subject to the launcher and backup checks. The read-only X158 recount is now dispatched. Numeric R1 and L1 p-edge continue.
 
+### 20 Dec, 05:33 Pacific · X158 adjudicated, X290 merged
+
+The [recount](runs/R-dose/recount.jsonl) at aef1cf23dde agreed on all 8,400 distinct chunks, 64,000 attempts, 19 decisions. [Independent replay](reviews/X158-witness-results.md) at 8747c6d204a matched all 204 points on 18 fixed fits including both endpoints. Two packets verified per job. Both workers and disks gone. [Challenge](reviews/X158-final-challenge.md) and replay reviewer agree on EFA-107, one S1. Lead with [fresh contrast](R-dose-F6-results.md), retaining the distinction between affected points, sibling warnings and earlier acceptance. No separate dose-4 extension or more sampling. Report 2590e0aadc6. [Plans PR #1772](https://github.com/esbraun/cleverly-beta-plans/pull/1772) merged X290 at b43d5e83e61d2d38151e8bac3b9178f69dc7d42f after independent review and green plans-check.
+
+The capped recovery at a7dd00f0e05 returned zero, two authenticated packets, matching environment except plans SHA, 10 drift and 6 swap refits and no warning. Worker and disk gone. Uncapped repeated the identical warning 20 times on drift and six on swaps. File separately after readout. Early search reserved, only prior prefix fixed. Numeric R1 still active, H1 p-edge through tilt.
+
+Authorize only [synthetic H2 reader controls](briefs/H-post-final.md) at 3e821dec49d8913736470ceda6af5eb2136c94d4 after [review](reviews/H-post-final-implementation.md), one hour, launcher label efa-hfinal-check-a, job scale-routes-hfinal-check-a, argument check, subject to fresh launcher checks. No earlier prefix. Require two records, verified termination and independent review. No live read until R1 and private state reconcile.
+
 ## Outstanding
 
 [Coverage review through EFA-048](reviews/protocol-gaps.md) distinguishes
