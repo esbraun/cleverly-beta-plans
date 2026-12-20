@@ -136,6 +136,7 @@ case "$job" in
     dose-smoke)
         one dose-smoke runs/R-dose/smoke 150 probes/R/dose_smoke.py "$2"
         test "$(cat runs/R-dose/smoke.status)" = 0 ;;
+    rmain-x164-*) export R_DEST="$dest"; exec "$py" -B -u probes/R/long_sampling_panel_worker.py "$root" "$SECONDS" "$@" ;;
     rmain-x165-*) export R_DEST="$dest"; exec "$py" -B -u probes/R/long_sampling_worker.py "$root" "$SECONDS" "$@" ;;
     rmain-*) source briefs/R-windows.sh ;;
     scope) source briefs/scope.sh ;;
