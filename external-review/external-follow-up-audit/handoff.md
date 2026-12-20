@@ -1047,6 +1047,12 @@ R1:1-1+R1:2-2+R1:1-2+A0:1-4+A0:35-38+A0:1-4,A0:35-38+A0:5-8+A0:39-42+A0:14-14,A0
 
 Review the 28 alternatives individually. No overlapping runs. Require independent quote and work review before scheduling R1. Keep the source including short.sh identical through execution or reprice. The late regression pilot at 4488460fb09 finished all 27 with 28 receipts, VM and disk removed. Review repeated warnings separately. H1 p-edge launched under the existing authorization after n-edge completed. F6 excluded pilot dispatched under its own authorization at f169cff412f7ee04363610fc7d7d4dee1651fcdd. Contrast confirmation continues, no X158 decision.
 
+### 20 Dec, 05:04 Pacific · clustered comparison and native warning controls
+
+The F6 pilot at bd67a5e4c0f4ffcfcfdfbf7a1f16d7b0844a2982 passed [independent review](reviews/R-F6-pilot.md). I verified the seven packets, all 14 chunk hashes and 19 source hashes. All 56 readings issued experimental intervals and matched both variance identities. The three conditional statuses at draw 100006 are consistent with the 15-cluster floor. Keep all discarded-count exceptions in the reconstruction. Worker and disk removed. Only the pilot prefix exists. Release the [F6 main](briefs/R-F6-worker.md) under f169cff412f7ee04363610fc7d7d4dee1651fcdd, with that full evidence pin and unchanged two-hour reservation subject to fleet, spend and clock checks. Both designs required. No supported-label or coverage assessment from this comparison.
+
+The [late readout](R-res-late-pilot-results.md) finds no new scale verdict. [Review](reviews/R-swap-warning.md) clears the [native warnings comparison](briefs/R-swap-warning.md) at 107d54050cc1800a008ee54d758221a7ad0e40ea. Allow two hours, uncapped then capped only. Only prior res-late prefix is pilot. Preserve stderr, inspect achieved refits and failures separately. Do not treat equal counts as proof of warning attribution.
+
 ## Outstanding
 
 [Coverage review through EFA-048](reviews/protocol-gaps.md) distinguishes
