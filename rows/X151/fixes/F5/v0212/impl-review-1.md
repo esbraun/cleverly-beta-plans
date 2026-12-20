@@ -329,3 +329,65 @@ a disposition.
 - **Block C's cap (impl-notes, "Timing smoke").** The decision is still open, and M1's fixes do
   not change cost.
 - **S9 blocks block W** until the heavy cells reach their c_S target.
+
+## Remediation
+
+2026-12-20, by the implementer. Library: cleverly-tmle `claude/x151-f5-v0212` at `04197336151`
+(`fbbd5767f0c`, `a1584786876`, `64befb33041`, `7745a7a0784`, `abc6e89f7a5`, `d5fe8fb74d2`, `04197336151` on top of `1fb0aea158a`).
+Harness: `d2_select.py` at `85688a32f19` on this branch. "Done" means changed and witnessed as stated;
+"disagree" says what was done instead and why.
+
+| id | outcome | what changed | witness |
+| --- | --- | --- | --- |
+| B1 | done | `Clause` (statistic, side, bound) and `clause_forecast`: a ratio clause is `p_ratio`'s predictive formula mirrored for an upper side, a coverage clause `p_coverage` on the 99% end (upper side on the uncovered count). `owned_table()`: I6 the calibration verdict at `CALIBRATION_REPLICATES` (3,600) on ate, ey1 and rr; I7 the SE screen (0.80, 1.20) and coverage floor 0.90 at 1,000; I8 and I9 the calibration verdict at 800. A red clears only when every clause of every owned estimand forecasts ≥ 0.90 | `d2_select.py selftest`: ratio 1.05 with SD 0.01 forecasts 0.81 on I6's upper side (not cleared); coverage 0.985 forecasts 0.04 on its upper coverage side (fails); a clean reading clears every clause (min 0.958); the upper side equals the mirrored lower side |
+| B2 | done | `evaluate`: block H validity bars (coverage and SE/SD on every H reading, unread under 200); the unaffected-rise bar on the D-F18-2 bar readings (raw vs known within 0.03, rise of the median over raw > 0.03 fails); rule 3′(a) control share and 3′(b) `iid_equal100_noid` width multiplier (median ≤ 1.02, p90 ≤ 1.06); (d) `sas_run_hours`, the sized run's core-hours against 28 (smoke: 15.3, declared 8.5); step 4 `d7()` at the final constants on the witness cells, firing returns to review | select smoke (below) reads each one |
+| M1 | done | C-d cells carry `J = cell.clusters`; C-e threshold cells, the witness and C-f never enter an I1 band (`_band_of` returns None past 39 and only keyed readings count); `ledger()` reads `red_cells.CLAIMS["X151-F5"]` and `owning_keys` matches each reading to its keys (arm-means, floor-stacked and floor-tmle references, fold variance for I1; point estimands for I3); I1 clears per band, I3 once, I5 from C-f's fold-evaluated cluster-covariate fit on the calibration clauses at `COVARIATE_REPLICATES`; every clause through `clause_forecast` at the owning R. The IID controls' clause 1 is not forecast: block C fits no IID SE (stated in `_block_c` and impl-notes) | smoke: 218 I1 readings over the four bands, 4,962 I3, the I5 reading |
+| M2 | done | validity bands and the witness under 200 shown fits go to `unread`; `cap_stops()` reads every `cap-stop-*.json`; either non-empty sets `chosen_by` to "return to review"; the F_is loop skips a rung whose in-sample reading is under 200 | smoke: 710 unread validity readings → return to review |
+| M3 | done | bands and stratum read only `d1.bar_readings()` cross-fit S′ cells, groups `arm` (ey*) and `con` (ate) as `probes/sel2.py`; the stratum only clustered, non-control cells (`_stratum_cell`); band groups under 200 are unread | code |
+| M4 | done | six witnesses in `test_arm_leverage_compositions.py`, each a sparse fit labelled and a balanced fit not; hand counts for treatment observation and the intermediate value (both Z levels) | under the review's `_leveraged` mutation all six labelled tests and both hand-count tests fail |
+| M5 | done | longitudinal `IPSI` joins `_SPARSE_HISTORY_ENGINES` (its count is the same Kish count of w times the incremental weights over the censoring mechanism); `ContinuousLongitudinalTMLE` is exempt (no single count: its weight moves with S_c(u−) inside a node), stated in `inference.md` and plan 2.1 | `test_an_ipsi_history_is_labelled_below_the_floor_only` (lifted floor labels the δ = 20 regimen and its contrast, not the natural course; dropping "ipsi" unlabels it); `test_the_continuous_time_engine_is_exempt_and_reads_its_follower_floor` |
+| M6 | done | `ARM_LEVERAGE_EXACT = False` shipped until 5e; `PINS` restored to the record's seven keys; the three switches pinned in `SWITCHES`; `constants()` sets EXACT True for every candidate, `one_draw` fits at `constants(SHIPPED)` so `cp` reads the derived shipped candidate; `parity-s` sets False and True explicitly | `test_the_committed_record_passes_every_gate_at_the_library_pins` passes again |
+| S1 | done | `composition_count` returns nan for a Riesz or unfitted propensity and `label_sparse_arms` labels it with the uncorrected-arm reason; `sparse_history_labels` reads effective_n 0 as below the floor and nan as no count, labelled | `test_a_composition_without_a_count_is_labelled`, `test_a_history_no_row_follows_is_labelled[0, -1, nan]` |
+| S2 | done, partly disagree | a discrete policy reads only the rows its policy assigns (`ratio > 0`). The learned rule already reads out-of-fold rule values, which are the evaluation-fold followers: no change | `test_a_policy_reads_only_the_arms_it_assigns` (unit level: a single-arm shift on a binary treatment is refused as continuous) |
+| S3 | done | `_targeted_outcome` returns each group's targeted fit; `arm_counts` reads the ATT's and ATC's own residuals | the ATT residual test now reads `result.fluctuations["att"].targeted` and checks it differs from the mean group's |
+| S4 | done | — | `test_the_log_odds_ratio_reads_the_logit_gradient` (fitted and post-fit `ratio_contrast(kind="or")`); the gradient-to-1 mutation fails it |
+| S5 | done | `candidate_record` returns None for an absent key (unread), `c_reading` skips it; both count `absent` and `cp_false` per candidate in `tally`; `b_reported` reads S′, W and H only | code |
+| S6 | done | `select.json` holds per reading the over-width share (> 1.15 SD); `diagnostics()` the max-weight-over-ceiling quantiles, C2's first-order error, s_R = Σγ²R_a/(tv n²) and c_S/s_R² per cell (records now keep `n`); `keyed` the band-forecast keys; `unpaired_keys` the ledger keys block C does not read (J = 5 and 7 among them) and the 36 jackknife keys; `o2_trigger` the J ≤ 6 clause-2 forecast; preference (iii) `added_draws` from B-1's sized N | smoke output |
+| S7 | done | owned clauses restricted to the owned estimands (I6 ate, ey1, rr; I7 ate; I8 ate and rr[low vs high]; I9 ate) and read over every fit with an interval, as the owning verdicts read every replicate; the statistic's equivalence (mean half-width over its quantile is the reported SE) documented in `_owned` | code |
+| S8 | done | a floor with no passing grid value records "no passing value" and sets `chosen_by` to return to review | smoke: all three floor notes |
+| S9 | done | `W_heavy` stays at sig 0.9 and reads the labelled regime (noted in the harness); `W_heavy_cl` uses the new cluster-constant weights law (`wclust`) on J = 40 of M = 100 at sig 0.4: smaller arm c_S median 11.7 (q10 7.0) at c_lab 123, treated arm c_S 21 at c_lab 418, none labelled | `HEAVY_PROBE_CL`; `test_cluster_constant_weights_keep_the_other_laws_draws` |
+| S10 | done | roadmap F44 (e) says what is corrected, labelled and exempt, and what stays open | `sphinx-build -W` clean (after documenting `Fluctuation.variance_mechanism`, a warning on the F18 base) |
+| S11 | done | both tests renamed `..._with_the_floors_lifted`; siblings read the shipped fit's `sparse_arm_plugin` and `UNCORRECTED_ARM_REASON` | `test_the_shipped_binary_arm_twin_takes_the_sparse_arm_label`, `test_the_shipped_unguarded_composite_fit_takes_the_sparse_arm_label` |
+| m1 | done | a concentrated arm adds the clustered term at c = 2 | `test_a_concentrated_weighted_arm_holds_its_clustered_term_at_two` |
+| m2 | done | `inference.md`: "df 1 on a clustered fit; the unclustered floor of 5 still applies" | — |
+| m3 | done | `ArmLeverage.key`; `_contrast_arms` merges on it | `test_two_arms_with_equal_pieces_stay_two_arms` |
+| m4 | done | noted in plan 4.2 (T row) and impl-notes | — |
+| m5 | done | `TIE_ORDER` puts "none" before `K0_1.21` | — |
+| m6 | done | each unit's budget is (cap − used)/len(batch); a unit that breaks on budget is listed in the cap-stop file as partial | code |
+| m7 | done | the width guard reads the width ratio's SE, the SE ratio's scaled by width/ratio | code |
+| m8 | done | plan 5.3 states the accepted tolerance (psi bit for bit; 1e-12 on the three-arm cells' interval, df and SE) | — |
+| m9 | done | `LeverageCorrection.shares_read`; records carry `sr`; the smoke checks count unread shares and `diagnostics` per cell | `test_unread_residual_parts_fall_back_and_say_so` |
+| m10 | done | step 3 runs in code on D-F18-2's own bars (`dff2_fails`) over S′, W and C, repeats steps 1-2 once if k moves, and returns to review on a second move | plan 5.6 step 3 says so |
+
+**Record format.** The lossless slimming only: the compact k20 record drops `lo`, `hi`, `label`,
+`ref_df` and the per-variant `c`; the SE is not rounded. Full records gain `sr` and `n` (m9, S6).
+
+**Select smoke.** `select` on the smoke rows (165 cells, 786 draws: 2 a cell, 6 on block C) runs end
+to end in about 75 s: every step runs and writes `select.json`
+(19 MB). It reads `chosen_by` "return to review: 710 unread validity readings, 0 cap-stopped units",
+as it must at 2-6 draws a cell (every band is under 200). The (d) cost reads 15.3 core-h (declared
+8.5), the k re-read 1 D-F18-2 failure at every k (the pooled coverage, unread), D7 91 witness
+readings with none fired, the O-2 trigger fires (J ≤ 6 clause-2 forecast 0.18 on 2-6 draws), and
+the floors' "no passing value" notes set return to review. A live draw of five cells (S, W_heavy_cl,
+H, C-d, C-a) at the new harness reads `cp` true on every record and the slim k20 keys.
+
+**Tests.** Targeted only. The changed modules and their neighbours (arm leverage ×3, sparse-arm
+support, rule and intervention declarations, support label, composite missing data, longitudinal
+MSM, contrasts, contrast conveniences, IPSI ×5, continuous longitudinal, learned regimen, policy
+plumbing, ratio trim, fluctuation): 989 passed. A second set (Riesz ×2, LTMLE bootstrap, known
+mechanism weights longitudinal, longitudinal support frame, shift fit, documentation prose and
+links, MSM deferred arrays, two-phase weight label, cluster limits): 8,048 passed, 1 failed:
+`test_every_finding_carries_a_judgment`, whose four remaining findings are the same four paragraphs
+the F18 base `8e45c131` fails (checked by running the test on the base's `docs/`); the one finding
+this change added (the compositions paragraph) is fixed. `sphinx-build -W` clean; ruff and mypy
+clean on the changed files.

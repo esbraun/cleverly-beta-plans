@@ -4,15 +4,19 @@
 holds for step 5a, what the harness `d2_select.py` does for step 5b, every shared test that
 changed, and each departure from the plan.
 
-- Library: cleverly-tmle `claude/x151-f5-v0212` at `1fb0aea158a0c956f1f8e088592c877b8db78366`, built
+- Library: cleverly-tmle `claude/x151-f5-v0212` at `0419733615182989efbbd3327f440ea5576bfa83` (after implementation review 1), built
   on `claude/x151-f18-calibrated-g` at `8e45c131`. No library PR is open.
 - Harness: `d2_select.py`, beside this file. It imports `../../F18/d1/d1_select.py`.
 
 ## Step 5a: library
 
 The constants that ship are today's: b = 0 (`ARM_LEVERAGE_ALLOWANCE`), κ = 2.42 with the bracket
-shape (K0, `CLUSTER_ARM_SHAPE = "bracket"`), df-cap scope `"weighted"`, `ARM_LEVERAGE_EXACT = True`,
-F = 20 and F_is = 160. Step 5c selects the shape, κ, scope and floors; step 6 writes them.
+shape (K0, `CLUSTER_ARM_SHAPE = "bracket"`), df-cap scope `"weighted"`, F = 20 and F_is = 160, and
+the first-order factor: `ARM_LEVERAGE_EXACT = False` until 5e (implementation review 1, M6; plan
+5.2, "today's defaults unchanged"). The derived factor, the count floor, C3 and the df cap sit
+behind that switch, and the harness sets it to True explicitly for every candidate and for the
+shipped fit it reads `cp` against. Step 5c selects the shape, κ, scope and floors; 5e flips the
+switch and the pins with the regenerated record; step 6 writes them.
 
 | item | what landed | witness |
 | --- | --- | --- |
@@ -22,7 +26,7 @@ F = 20 and F_is = 160. Step 5c selects the shape, κ, scope and floors; step 6 w
 | C3, contrasts | m = 1 + Σ s_a(m_a − 1) over residual shares; ATT leaves the P(A = 1) term out; log-RR reads γ = 1/μ | `test_a_contrast_combines_its_arms_by_their_residual_shares`, `test_the_att_residual_part_leaves_out_the_q_and_share_terms`, `test_the_log_risk_ratio_reads_gamma_one_over_mu` |
 | post-fit contrasts | `influence.shared_leverage`: a contrast built after the fit (`ey1 - ey0`, `rr`, `or`) reads its inputs' arms at the delta-method gradient, so it takes the fitted ATE's factor | `test_a_contrast_built_after_the_fit_reads_the_fitted_arms` |
 | clustered shapes K0, T, K1 | `CLUSTER_ARM_SHAPE` ("bracket", "transfer", "reference") in `_arm_leverage.cluster_arm_allowance` | `test_the_reference_shape_prices_only_the_t_term_the_reference_lacks`, `test_the_reference_shape_is_continuous_at_forty_clusters` |
-| I10, compositions | static regimes take the arm factor and label, two static regimes the ATE's; dynamic regimes read their followers; overlapping dynamic contrasts, incremental tilts and the other compositions are labelled below the floor; sparse LTMLE histories are labelled (O-6); a continuous treatment is out of scope, and the docs say so | `test_arm_leverage_compositions.py` (7 tests) |
+| I10, compositions | static regimes take the arm factor and label, two static regimes the ATE's; dynamic regimes read their followers; overlapping dynamic contrasts, incremental tilts and the other compositions are labelled below the floor; a composition with no readable count (Riesz) is labelled; a policy reads only the arms it assigns; sparse LTMLE, SDR and longitudinal IPSI histories are labelled (O-6), a history no row follows included; a continuous treatment and `ContinuousLongitudinalTMLE` are exempt, and the docs say why | `test_arm_leverage_compositions.py` (24 tests): a sparse and a balanced fit for each of the six labelled compositions (learned rule, policies, MSM, effect modification, treatment observation, intermediate value), each failing under review 1's `_leveraged` mutation; hand counts of the two divided compositions; IPSI's label with a lifted floor and its engine-removal mutation; the continuous-time exemption pinned |
 | I11 | `median_bands` standardizes each curve by its own critical SE | `test_median_bands_read_each_curves_own_standard_error` |
 | I12 | `replicate._plugin_variance` reads the curve's own SE, before the supplement | `test_the_replicate_diagnostic_reads_the_curves_own_standard_error` |
 | docs | `docs/technical-reference/inference.md`, the arm leverage section | the compositions module's scope-sentence test |
@@ -40,20 +44,27 @@ Each edit follows a planned change. None lowers a threshold, skips a test or add
 | test | change | why |
 | --- | --- | --- |
 | `tests/unit/test_arm_leverage.py` | the new constants and shapes; the `CLUSTER_ARM_LABEL` test deleted with the constant; reads `multiplier` and `df` from the correction | the API of 5a |
-| `tests/studies/sparse_arm_support.py` | the library pins follow the new constants | 5a's pins |
-| `tests/unit/test_sparse_arm_support.py` | the pins assertions follow | 5a's pins |
-| `tests/unit/test_composite_missing_data.py` | `test_estimated_weights_on_a_guarded_composite_fit_withhold_the_interval` uses the `without_sparse_arm_label` fixture | the guard1 fit's in-sample composition count (about 26) is under F_is = 160, so the I10 label masked the status the test reads |
-| `tests/unit/test_support_label.py` | `test_the_binary_arm_twin_still_reads_supported` uses the same fixture | an in-sample MSM composition under F_is (I10) |
+| `tests/studies/sparse_arm_support.py` | `PINS` are the committed record's seven constants again (review 1, M6), with `CLUSTER_ARM_TRANSFER` derived from `CLUSTER_ARM_SHAPE == "transfer"` and `CLUSTER_ARM_LABEL` false; the three new switches (`ARM_LEVERAGE_EXACT` False, shape `"bracket"`, scope `"weighted"`) are pinned beside them in `SWITCHES` | the record's pins must equal `PINS`, so the new keys cannot join it until 5e regenerates the record |
+| `tests/studies/sparse_arm_support_laws.py` | the `weighted` law takes `wclust` (one weight a cluster); without it the draws are unchanged | review 1's clustered heavy cell |
+| `tests/unit/test_sparse_arm_support.py` | the pins and switches assertions follow; `test_cluster_constant_weights_keep_the_other_laws_draws` added | as above |
+| `tests/unit/test_composite_missing_data.py` | the floors-lifted test is renamed `..._with_the_floors_lifted` and keeps the `without_sparse_arm_label` fixture; `test_the_shipped_unguarded_composite_fit_takes_the_sparse_arm_label` reads the shipped fit's `sparse_arm_plugin` and `UNCORRECTED_ARM_REASON` (review 1, S11) | the guard1 fit's in-sample composition count (about 26) is under F_is = 160, so the I10 label masks the status the first test reads |
+| `tests/unit/test_support_label.py` | `test_the_binary_arm_twin_reads_supported_with_the_arm_floors_lifted` keeps the fixture; `test_the_shipped_binary_arm_twin_takes_the_sparse_arm_label` reads the shipped label and reason (S11) | an in-sample MSM composition under F_is (I10) |
+| `tests/unit/test_arm_leverage.py` | asserts `ARM_LEVERAGE_EXACT is False`; the single-arm test reads the first-order factor and the arm's own `factor()`; the clustered emulation test runs under both settings | M6 |
 | `tests/unit/test_longitudinal_msm.py` | the class fixture `known` sets `_arm_leverage.ARM_SUPPORT_FLOOR = 0` inside a `MonkeyPatch` context | the 120-row panel's histories fall under the floor, which O-6 labels |
 | `tests/unit/test_rule_and_intervention_declarations.py` | `TestASampleThresholdRuleMisstatesTheVariance` reads the plug-in SE against its pins (0.0216636, `RATIO_PIN`) and checks that the corrected SE ratio stays under `THRESHOLD_UNDERSTATEMENT_BOUND` | a deterministic regime now takes the arm factor (I10); the pins and the bound are unchanged |
 
 ### Expected at regeneration
 
-- `test_sparse_arm_support.py::test_the_committed_record_passes_every_gate_at_the_library_pins`
-  fails until the sparse-arm study is regenerated under the selected constants (plan sections 7
-  and 8). Its record was written under the old pins.
+- None. `test_the_committed_record_passes_every_gate_at_the_library_pins` failed while the derived
+  factor was the default; with the first-order default and the record's pins back (review 1, M6)
+  it passes. It moves again at 5e, when the switch and the pins flip with the regenerated record.
 
 ### Checks run (targeted only)
+
+After implementation review 1 (library `04197336151`): 989 passed over the changed modules and
+their neighbours, then 8,048 passed and 1 failed over a second set; the failure is
+`test_every_finding_carries_a_judgment`, with the same four paragraphs the F18 base fails.
+`sphinx-build -W` is clean. The rest of this section is the first round's record.
 
 - The 35 neighbouring modules of the changed code: 2,428 passed, 2 failed. One is the
   expected-at-regeneration test above. The other is
@@ -194,13 +205,18 @@ The mar law's truths gained the rr and or contrasts that I8 reads, derived from 
   W 25, H 8 and C 1,024 MB. That is about 600 MB a shard, in about 3,960 files of at most 0.35 MB.
   Uncompressed it would be 6.9 GB, so `_unit` now gzips each unit as soon as its 25 draws are in
   (through a `.tmp` name, so a kill never leaves a torn `.gz` that reads as complete).
-  `runner-brief.md`, "Storage", proposes a slimmer block C record (0.75 or 0.62 of the size) that
-  keeps every field `d2_select` reads, should the row thread want it.
+  Review 1's disposition: the lossless slimming only. The k20 compact record drops `lo`, `hi`,
+  `label`, `ref_df` and the per-variant `c`, which nothing reads; the SE is not rounded further.
+  `select` reads `psi`, `sup`, `cp`, `i` and `u` there, and the smoke's checks `lab` and `sup`.
 - **Block C's width reading.** It reads the few-cluster clause 2 as the studies do: mean shown SE
-  over the SD of the shown points (`few_cluster_moments.se_ratio`). It takes a 2,000-resample
-  bootstrap 99% upper end per cell. A J-band counts as one cleared I1 red only when every family
-  and estimand in it reads ≤ 1.20 there. The C-e SE/SD floor at J ∈ {40, 44} is read on the same
-  ratio.
+  over the SD of the shown points (`few_cluster_moments.se_ratio`), with a 2,000-resample
+  bootstrap SD per cell. Since review 1 (M1, B1) each reading that holds an F5 ledger key
+  (`red_cells.CLAIMS["X151-F5"]`, matched on family, estimand, law and J) gets clause 2's plug-in
+  forecast at its owning study's registered R. A J-band counts as one cleared I1 red only when
+  every keyed reading in it forecasts at least 0.90; I3 counts once from the point-estimands keys,
+  I5 from C-f's fold-evaluated cluster-covariate fit on the calibration clauses. The IID controls'
+  clause 1 needs the IID SE, which block C does not fit: it is not forecast, and step 7 reads it.
+  The C-e SE/SD floor at J ∈ {40, 44} is read on the same ratio.
 - **W_heavy and W_heavy_cl: sig = 0.9, and the plan's design premise does not hold.** Plan 5.3
   asks for c_S 8-15 "at c_lab in the hundreds", so that the df cap binds on supported fits.
   - In the library the label count is `arm_variance_share(w/g)` = (Σh²)²/Σh⁴ with h = w/g, and
@@ -215,7 +231,28 @@ The mar law's truths gained the rr and or contrasts that I8 reads, derived from 
     is not tight. The clustered cell's c_S counts clusters while c_lab counts rows, so there the
     cap can bind (c_S 28 against c_lab 42 on the treated arm).
   - So the unclustered cell's 5.5 coverage and SE/SD bars read few supported fits and cannot test
-    the df cap. Weights constant within clusters would give c_lab about M = 20 times c_S on the
-    clustered law (c_S 10, c_lab about 200), which is the plan's intended regime. That needs a law
-    option in `sparse_arm_support_laws`, a library-repository change, so it is left to the review.
-
+    the df cap. **W_heavy therefore reads the labelled regime** (review 1): c_lab = c_S by
+    construction, so it measures the label's coverage, not a multiplier.
+  - **W_heavy_cl now has cluster-constant weights** (review 1): the law option `wclust` in
+    `sparse_arm_support_laws` draws one weight a cluster. On J = 40 clusters of M = 100 (k = 12
+    high clusters, C4's 30%; n = 4,000), `heavy-probe <sigs> 24 4 W_heavy_cl` (`HEAVY_PROBE_CL`)
+    picks sig = 0.4: the smaller arm reads c_S median 11.7 (q10 7.0, q90 15.0) at c_lab 123, the
+    treated arm c_S 21 at c_lab 418, and no fit is labelled. That is the plan's regime, c_S 8-15
+    with c_lab in the hundreds. On J = 100 of M = 20 an arm has 4-18 rows a cluster and c_lab read
+    only 10-30 at every sig; on J = 20 of M = 100, c_S read 4.5-11 at sig 0.3.
+- **Review 1 disagreements.**
+  - M6 suggested keeping the three new switch keys inside `PINS`. The committed record's pins hold
+    the old seven keys and the test reads `pins["library"] == PINS`, so the switches sit beside them
+    in `SWITCHES`, checked by `check_pins`.
+  - S2, the learned rule: its regime indicator is already the out-of-fold rule, so its followers
+    are the evaluation-fold followers the plan names; no change.
+  - S2, policies: a single-arm shift policy on a binary treatment is refused (the treatment is read
+    as continuous), so the witness that a policy reads only the arms it assigns is a unit test on
+    `_regime_rows` plus a fitted `RiskRatioTilt`, not a fitted single-arm policy.
+  - B1's upper-clause formula: the review wrote Φ((bound − r)/(sd·√(n/R)) − 2.576); the harness
+    uses `sparse_arm_support.p_ratio`'s predictive form mirrored, Φ((bound − r − Z·sf)/√(sd² + sf²))
+    with sf = sd·√(n/R), the "same formula as the gated readings" plan 5.5 names. It is slightly
+    more conservative; the review's two synthetic cases fail under both.
+  - I8 and I9 read both sides of the calibration verdict (SE ratio in [0.93, 1.07], coverage in
+    (0.92, 0.98)), where plan 5.5's table names only their upper ratio end: their owning verdict is
+    the two-sided calibration verdict, and 5.5 asks for every clause it gates.

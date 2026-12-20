@@ -1,18 +1,11 @@
 # DRAFT: Runner brief for X151-F5 0.2.12 step 5c, the multiplier re-selection run (run-only, Sonnet medium)
 
-> **DRAFT: do not start a runner from this file.** It is pending two things.
->
-> - **Eric's card on block C's cap.** The timing smoke projects C at 73.8 core-h at full size, over
->   the plan's 70 (`impl-notes.md`, "Timing smoke"). This draft assumes the card raises C's cap to
->   76 core-h and keeps full size.
-> - **The implementation review** of the library branch (`impl-review-1.md` on this branch).
->
-> **At finalization:**
->
-> - Set `CAPS["C"] = 76.0` in `d2_select.py`; this commit still holds 70.
-> - Fill `RUN` and `D2_REV` in set-up step 1 with the reviewed library commit and the plans commit
->   that holds the final harness.
-> - Remove this box.
+> **DRAFT: do not start a runner from this file.** It is pending **Eric's card on block C's cap.**
+> The timing smoke projects C at 73.8 core-h at full size, over the plan's 70 (`impl-notes.md`,
+> "Timing smoke"). This draft assumes the card raises C's cap to 76 core-h and keeps full size;
+> `d2_select.py` at `D2_REV` holds `CAPS["C"] = 76.0`. Implementation review 1's findings are
+> remediated (`impl-review-1.md`, "Remediation"), and `RUN` and `D2_REV` below are filled. If the
+> card keeps 70 or descopes, `CAPS` and `D2_REV` change before this box is removed.
 
 Eric approved the development compute on 2026-12-20: on card O-1 he chose "Go at full size, about
 113 core-h". This is a development run. It is not gated, and it registers nothing. The plan is
@@ -103,8 +96,8 @@ SHARD=0   # or 1
 S=/tmp/claude-0; mkdir -p $S; ENVF=$S/x151-f5.env
 cat > $ENVF <<EOF
 S=$S; ENVF=$ENVF; SHARD=$SHARD; export S
-RUN=<reviewed library commit on claude/x151-f5-v0212>
-D2_REV=<plans commit holding the final d2_select.py>
+RUN=0419733615182989efbbd3327f440ea5576bfa83
+D2_REV=85688a32f19ce04e01af3fb7af901fd2fff3139d
 CTMLE=/home/user/cleverly-tmle; PLANS=/home/user/cleverly-beta-plans
 PBR=claude/x151-f5-v0212-out-$SHARD; BASEREF=main
 P=rows/X151/fixes/F5/v0212; P1=rows/X151/fixes/F18/d1
@@ -283,31 +276,15 @@ rule fixed before the run (plan 5.6).
 
 ## Storage
 
-The output is about 1.2 GB of gzip over both shard branches: S 146 MB, W 25, H 8 and C 1,024. It
-is measured on the smoke's records, 7.5 KB a draw on block C.
+The output is about 0.95 GB of gzip over both shard branches: S 146 MB, W 25, H 8 and C about 760.
+Block C is measured on the smoke's records at 7.5 KB a draw before review 1's lossless slimming,
+which drops `lo`, `hi`, `label`, `ref_df` and the per-variant `c` from the compact record (about
+5.6 KB a draw). The SE is not rounded.
 
 - Each file is at most 0.35 MB, and a single push is about 40-50 MB, both well within GitHub's
   limits.
-- The total is about sixteen times the F18 D-F18-2 output (74 MB) and adds about 14% to the plans
+- The total is about thirteen times the F18 D-F18-2 output (74 MB) and adds about 11% to the plans
   repository's pack (8.35 GiB).
-
-**If that total is too large for the plans repository**, the row thread can slim block C's record
-before the run, keeping every field `d2_select` reads:
-
-- `select`, `forecast` and the smoke checks read, on block C, only:
-  - psi on the k20 record;
-  - each record's `sup`, `cp`, `i` and `u` rows `[SE, covered, labelled, concentrated]`;
-  - `lab`;
-  - each draw's and each family's `seconds` and `error`.
-- Plan 5.1 also asks for `se_ic`, `c_fac`, `c_lab` and the final `df`. Keep those on k20.
-- The k20 record also stores `lo`, `hi`, `label`, `ref_df`, and `c` (a copy of `c_lab`). Nothing
-  reads them: the shipped interval is psi ± t(df)·SE from the shipped `u` row.
-  - Dropping them gives 5.6 KB a draw: C about 760 MB, about 0.75 of the size.
-  - Also rounding the `u` SE to 4 significant digits, enough for an SE ratio read against 1.20 and
-    0.97, gives 4.6 KB a draw: C about 630 MB, about 0.62 of the size.
-
-That is a change to `compact()` in `d2_select.py`, made before `D2_REV` is fixed, never by a
-runner.
 
 ## Report
 
