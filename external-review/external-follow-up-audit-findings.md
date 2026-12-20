@@ -10,7 +10,7 @@
 
 ## Summary
 
-I would not use a `supported` label alone to authorize a high-stakes decision. In two randomized cost examples with a true increase of 0.25, nominal 95% intervals covered only 64% and 74% of the time, with no inference warning on any miss, while the ordinary Gaussian comparison covered 95.6%. A survival result reported 12% relapse at a time when its own fitted risk was 8%, with a supported interval and no warning. A binary point estimate retained support after a substantial change to an untested targeting setting. The percentile bootstrap can also label a 95% interval supported after three usable refits, where the cited study used 200. A clustered analysis crashed on text treatment labels, and numeric relabelling changed some experimental intervals. Two pieces of sensitivity guidance can make confounding look less plausible than the calculations justify. The first default assessment took longer than a lightweight point fit in both the primary comparison and an independent repeat. In the checked examples the point influence curve, fold separation, selected sensitivity formulas and several explicit refusals behaved as expected. A second treatment that is deterministic in one subgroup can still yield a supported effect modifier if the analyst codes that subgroup as 1/2. The Windows and Linux checks leave gaps in example execution, prior-finding replays and large-data coverage.
+I would not use a `supported` label alone to authorize a high-stakes decision. In two randomized cost examples with a true increase of 0.25, nominal 95% intervals covered only 64% and 74% of the time, with no inference warning on any miss, while the ordinary Gaussian comparison covered 95.6%. A survival result reported 12% relapse at a time when its own fitted risk was 8%, with a supported interval and no warning. A binary point estimate retained support after a substantial change to an untested targeting setting. The percentile bootstrap can also label a 95% interval supported after three usable refits, where the cited study used 200. Other supported intervals extend beyond the measured dose shifts, grid resolutions, effect scales and survival targets. Those checks establish gaps in the evidence for the label. Their actual coverage remains unknown. A clustered analysis crashed on text treatment labels, and numeric relabelling changed some experimental intervals. Two pieces of sensitivity guidance can make confounding look less plausible than the calculations justify. The first default assessment took longer than a lightweight point fit in both the primary comparison and an independent repeat. In the checked examples the point influence curve, fold separation, selected sensitivity formulas and several explicit refusals behaved as expected. A second treatment that is deterministic in one subgroup can still yield a supported effect modifier if the analyst codes that subgroup as 1/2. The Windows and Linux checks leave gaps in example execution, prior-finding replays and large-data coverage.
 
 | id | severity | confidence | lens | area | title |
 | --- | --- | --- | --- | --- | --- |
@@ -19,6 +19,12 @@ I would not use a `supported` label alone to authorize a high-stakes decision. I
 | EFA-014 | S1 | confirmed | validity | SURV | Two distinct event times can return the same supported risk and interval |
 | EFA-016 | S1 | confirmed | validity | LONG | Adding one to a binary blip feature bypasses the SNMM identification refusal |
 | EFA-024 | S1 | confirmed | validity | SUPPORT | Three refits suffice for a supported percentile 95% interval |
+| EFA-033 | S1 | confirmed | validity | SUPPORT | T21 presents a larger capped dose shift as checked by the smaller-shift study |
+| EFA-034 | S1 | confirmed | validity | SUPPORT | Per-arm outcome fits label unmeasured risk and odds ratio intervals supported |
+| EFA-035 | S1 | confirmed | validity | SUPPORT | A three-bin density approximation keeps T21's calibration label |
+| EFA-036 | S1 | confirmed | validity | SUPPORT | Restricting treatment covariates leaves unmeasured ratio intervals labelled supported |
+| EFA-037 | S1 | confirmed | validity | SUPPORT | A visit-5 RMST check also licenses the visit-4 difference |
+| EFA-038 | S1 | confirmed | validity | SUPPORT | A weighted risk-difference study licenses a single arm's absolute risk |
 | EFA-003 | S2 | confirmed | seam | POINT | Clustered point fits can crash or change intervals when arm labels change |
 | EFA-004 | S2 | confirmed | seam | DOCS | The quickstart rules out confounding that its own E-value plot allows |
 | EFA-005 | S2 | confirmed | seam | DOCS | The guide credits W1 with explaining 99.5% of residual variation when it explains about 50% |
@@ -49,7 +55,7 @@ I would not use a `supported` label alone to authorize a high-stakes decision. I
 
 **Finding map**
 
-E-001 → EFA-001 · D-001 → EFA-002 · C-001 → EFA-003 · A-003 → EFA-004 · G-001 → EFA-005 · H2-001 → EFA-006 · A-001 → EFA-007 · B3-001 → EFA-008 · B5-001 → EFA-009 · B6-001 → EFA-010 · C-002 → EFA-011 · G-002 → EFA-012 · A-002 → EFA-013 · B5-201 → EFA-014 · B3-201 → EFA-015 · R-101 → EFA-016 · B2-101 → EFA-017 · B3-101 → EFA-018 · C-101 → EFA-019 · H2-101 → EFA-020 · B6-101 → EFA-021 · B6-102 → EFA-022 · B6-103 → EFA-023 · D-002 → EFA-024 · F-001 → EFA-025 · F-002 → EFA-026 · F-003 → EFA-027 · D-004 → EFA-028 · D-006 → EFA-029 · R-102 → EFA-030 · R-103 → EFA-031 · R-104 → EFA-032
+E-001 → EFA-001 · D-001 → EFA-002 · C-001 → EFA-003 · A-003 → EFA-004 · G-001 → EFA-005 · H2-001 → EFA-006 · A-001 → EFA-007 · B3-001 → EFA-008 · B5-001 → EFA-009 · B6-001 → EFA-010 · C-002 → EFA-011 · G-002 → EFA-012 · A-002 → EFA-013 · B5-201 → EFA-014 · B3-201 → EFA-015 · R-101 → EFA-016 · B2-101 → EFA-017 · B3-101 → EFA-018 · C-101 → EFA-019 · H2-101 → EFA-020 · B6-101 → EFA-021 · B6-102 → EFA-022 · B6-103 → EFA-023 · D-002 → EFA-024 · F-001 → EFA-025 · F-002 → EFA-026 · F-003 → EFA-027 · D-004 → EFA-028 · D-006 → EFA-029 · R-102 → EFA-030 · R-103 → EFA-031 · R-104 → EFA-032 · D-003 → EFA-033 · D-005 → EFA-034 · D-007 → EFA-035 · D-008 → EFA-036 · D-009 → EFA-037 · D-010 → EFA-038
 
 ## Confidence scorecard
 
@@ -60,7 +66,7 @@ A “no” with insufficient evidence means I would withhold clearance. A journe
 | Point TMLE, continuous ATE | no | nominal .95 covered .640 and .740 on two skewed laws | both supported without an inference warning | partial, 300k × 100 and 100k × 300 L0 | EFA-001 |
 | Point TMLE, binary ATE | with stated caveats | .950 coverage on rare binary law, .706 on p/n=.5 with experimental warning | verify correction bound and percentile refit count | partial | EFA-002, EFA-024 |
 | Point CV-TMLE and DR-TMLE | no | identities and controls only | repeated projection targeted in R | no | F, R |
-| Risk and odds ratios, population summaries | with stated caveats | some truth identities checked | B1 experimental RR, name explicit contrast | no | F, B1 |
+| Risk and odds ratios, population summaries | no | option studies evaluated ATE | RR and OR can inherit ATE support | no | EFA-034, EFA-036 |
 | ATT, ATC and clustered point fits | no | supported ATT covered .92875 in a known steep-tail setting | text reference can crash, clustered ATT measurements omitted | no | EFA-003, EFA-030, X151-F16 |
 | Missing outcomes and sampling weights | with stated caveats | B1 experimental, X151 risk remains | benchmark scope explicit | 200k × 150 core fits | B1 |
 | Two-phase, case-control and replicate designs | no | targeted regression checks only | no journey | no | R |
@@ -68,19 +74,19 @@ A “no” with insufficient evidence means I would withhold clearance. A journe
 | Adaptive TMLE, trial augmentation | with stated caveats | single shifted control law, experimental | assessment overstates checks and S6 misstates its learner | no | EFA-008, EFA-015, EFA-018 |
 | Conditional and EP learners | with stated caveats | one arm-pair pilot | explicit pair needed | no | B2 |
 | Riesz estimation | no | arm count unavailable on checked call | guide conflicts with result | no | EFA-007 |
-| Stochastic, shift and incremental policies | no | shift pilot only | known bounds mattered | no | B6 |
+| Stochastic, shift and incremental policies | no | shift pilot and fixed policy comparisons | support ignores shift size and density resolution on T21 | no | EFA-033, EFA-035 |
 | Learned rules, ranking and targeting curves | no | fold value and score pilot only | candidate order changes adjusted p-values | no | EFA-017, B2 |
 | Dose-response and continuous MSM | no | single dose pilot | band labels and stale coverage figures can mislead | no | EFA-021–023, EFA-031, EFA-032 |
 | Mediation | no | no supported-law journey | invalid recovery advice for continuous dose | no | EFA-010 |
 | LTMLE, longitudinal contrasts and SDR | no | B4 intervals withheld after truncation | memory refusal worked | 50k × 6 visits, 10k × 100 timing | B4 |
 | Longitudinal MSM, blip and structural methods | no | unidentified blip can read supported | recoding bypasses refusal | no | EFA-016, B4 |
 | Longitudinal policies, pooled and deep models | no | scope table only for many routes | incomplete | no | D |
-| Discrete survival and competing risks | with stated caveats | committed truth identities, single journey | selection advice fails | pilot 10k × 100 | EFA-009 |
+| Discrete survival and competing risks | no | horizon and weighted target checks | selection advice fails, evidence overextended | pilot 10k × 100 | EFA-009, EFA-037, EFA-038 |
 | Continuous survival, competing risks and RMST | no | two supported risks can collapse to the later one | duplicate time keys | 100k × 1, four event times | EFA-014 |
 | Auxiliary IPW, adaptive IPTW, g-computation, parametric g-formula | no | no independent clearance | partial inventory only | no | A |
 | Ingestion, learners and execution options | with stated caveats | checked changes of representation | label failures and nested pipeline crashes | no | EFA-003, EFA-011, EFA-019 |
 | Registered evidence, eight studies | with stated caveats | 92 primary values agree within numerical precision, 61 of 62 controls distinguish the matched positive | survival table omissions and stale threshold notes | outside this check | EFA-025, EFA-026, EFA-027 |
-| Support and interval status | no | misses outcome tails, correction setting and bootstrap count | [misassigned survival limits](external-follow-up-audit/reviews/D2.md) | no | EFA-001, EFA-002, EFA-024, EFA-028, EFA-029 |
+| Support and interval status | no | misses outcome tails, correction setting and bootstrap count | [misassigned survival limits](external-follow-up-audit/reviews/D2.md) | no | EFA-001, EFA-002, EFA-024, EFA-028, EFA-029, EFA-033–038 |
 | Diagnostics, validation and assessment | with stated caveats | no overall clearance from model inventory | first call can dominate | exceeded fit | EFA-008, EFA-006 |
 | Balance, positivity and influence | with stated caveats | descriptive in pilots | check effective sizes | no | B1 |
 | E-value | with stated caveats | worked examples agree | equal-strength claim misleading | cached reads only | EFA-004, EFA-009 |
@@ -351,6 +357,245 @@ Expected a diagnostic label, warning about insufficient refits or refusal. Obser
 See the [independent review](external-follow-up-audit/reviews/D-bootstrap.md) and [fixed reference comparison](external-follow-up-audit/runs/evidence/bootstrap-review.jsonl).
 
 **Related.** X164-F1 and X164-F3 concern longitudinal bootstrap shortcuts that ignored `ratio_trim` and `step_bound`, respectively. X181-F3 concerns a different level argument. Here three successful ordinary refits use the default 95% level.
+
+---
+
+### EFA-033: T21 presents a larger capped dose shift as checked by the smaller-shift study
+
+- **Severity:** S1
+- **Confidence:** confirmed
+- **Lens:** validity
+- **Area:** SUPPORT
+- **Component:** In-sample point TMLE with an additive shift and a known treatment density
+- **Location:** `src/cleverly/_support_rows.py:695–705,3270–3288,3318–3323` (`cells=["continuous_modified_policy"]`), `src/cleverly/_support.py:4319–4320` (`if isinstance(policy, Shift) or is_identity_policy(policy): return "shift"`).
+
+**What is wrong.** On the study's own dose scale, doubling the positive shift from 0.5 to 1 at the same upper cap of 3 leaves both the shifted mean and its contrast with the natural course supported. The limit discusses the type of map and says any cap keeps the label. It omits the tested shift sizes.
+
+**Why it is wrong.** [Read the support label](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/user-guide/reading-output.md#read-the-support-label) describes simulation checks for the analyst's question. The [shift study's primary table](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/continuous-modified-treatment-policies.md#L15-L26) measures natural course, +0.25 uncapped and +0.5 capped at 3. The committed contrast at +0.5 has coverage 0.96625 across 800 draws at n=2,000 (reported Monte Carlo SE 0.00638, `tests/canonical/lmtp_shift/summary.csv:3`). The property adapter targets +0.5 and its cap-removal control, with the same list of shifts (`tests/studies/canonical_shift_policies.py:32–51,133–137,221–235` and `tests/studies/shift_policy_properties.py:60,86–115`). Changing the shift changes which doses cross the cap and which outcome predictions enter the contrast. The +1 study for a learned density used cross-fitting, bounded outcomes and 40 bins on another row (`_support_rows.py:719–742`). The [map rule](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/point-treatment-tmle.md#L3062-L3070) explains which transformations are admitted. It gives no calibration range for T21.
+
+**Reproduction.** `python -B reviews/D2.py "$LIB"`, first two settings of `shifts()`. The model uses the study's own bin probabilities and quadratic outcome regression.
+
+~~~python
+from tests.studies import canonical_shift_policies as s
+f, _ = s.draw_from_seed(s.SCENARIO, 2000, 191221)
+law = s.shift_dgp(curvature=s.PRIMARY_CURVATURE)
+edges = tuple(s.bin_edges(f.A.to_numpy(), 320))
+for d in (0.5, 1.0):
+    r = s.TMLE(policies=(*s.shifts()[:2], s.Shift(d, cap=3., name="capped")),
+        density_bins=320, ratio="density", cross_fit=False, simultaneous=False,
+        treatment_learner=s.OracleShiftDensity(law, edges),
+        outcome_learner=s.QuadraticShiftOutcome(), max_iter=100, tol=1e-10,
+        random_state=0).fit(f, outcome="Y", treatment="A",
+                            covariates=list(law.covariate_names)).single()
+    for k in ("ey_policy[capped]", "ate_policy[capped vs natural course]"):
+        print(k, r[k].ci, r[k].support)
+~~~
+
+Expected a qualification or experimental label at +1. Observed T21 supported with influence-curve inference throughout. At +0.5 the contrast was 0.303217 [0.279587, 0.326608]. At +1 it was 0.454578 [0.417234, 0.491658] and the mean was 3.261205 [3.160422, 3.362351]. The warning concerned the separate uncapped +0.25 policy (`runs/evidence/independent.jsonl`). In `python -B probes/D/resolve_options.py "$LIB"`, removing that additional policy and drawing seed 712 left +1 and +2 supported without warnings. A scale map correctly read experimental (`runs/evidence/options.jsonl`).
+
+**Impact.** An analyst deciding how far to increase a dose can mistake validation for the smaller intervention for validation of a larger one.
+
+**Suggested fix.** State the tested policy grid at use and qualify departures unless a validated range accounts for treatment scale and support.
+
+See the [independent review](external-follow-up-audit/reviews/D2.md) and [fit log](external-follow-up-audit/runs/evidence/independent.jsonl).
+
+**Related.** X156-F8 closed a gap for non-shift maps and mentioned a negative learned-density shift. That map restriction works. This witness changes positive magnitude at fixed cap on the known-density row. EFA-035 holds the shift fixed.
+
+---
+
+### EFA-034: Per-arm outcome fits label unmeasured risk and odds ratio intervals supported
+
+- **Severity:** S1
+- **Confidence:** confirmed
+- **Lens:** validity
+- **Area:** SUPPORT
+- **Component:** Point TMLE with `outcome_by_arm=True`, T53.in_sample.binary and T53.stacked.binary
+- **Location:** `src/cleverly/_support_rows.py:4479–4525` (`families = ("P1", "P2")`), `src/cleverly/_support.py:1903–1915` (`"rr": "P2"` and `"or": "P2"`).
+
+**What is wrong.** Direct risk-ratio and odds-ratio requests both receive supported intervals with the sole evidence `option-outcome-by-arm`. That study never evaluated either ratio interval.
+
+**Why it is wrong.** [Per-arm outcome regression, Evidence](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/point-treatment-tmle.md#L1258-L1268) explicitly includes “the risk ratio and the odds ratio.” The [study's limitations](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/option-outcome-by-arm.md#limitations) also include ratios. The declaration is `ESTIMANDS = ("ey1", "ey0", "ate")` (`tests/studies/_option_by_arm_law.py:75,342–363`). The three primary rows are those means and their difference (`tests/canonical/option_outcome_by_arm/summary.csv:2–4`). The calibration target is the ATE (`tests/studies/option_outcome_by_arm_properties.py:76,229`). The binary in-sample and stacked positives used 6,400 draws each at n=2,000 (`properties.csv:4,10` in that same folder). The exact-law witness that per-arm fitting actually occurs and the caveat about the pooled fit address model fitting. Neither would detect an error confined to a ratio interval.
+
+**Reproduction.** `python -B probes/D/point_scope.py "$LIB"`, with each target requested separately.
+
+~~~python
+from tests.studies import _option_by_arm_law as law
+for setting in ("binary_in_sample", "binary_stacked"):
+    for target in ("ate", "rr", "or", "att"):
+        model = law.estimator(law.SETTINGS[setting], estimands=(target,),
+                              random_state=712, n_jobs=1)
+        e = model.fit(law.draw("LB", 2000, 712), outcome="Y", treatment="A",
+                      covariates=list(law.COVARIATES)).single()[target]
+        print(setting, target, e.ci, e.support)
+~~~
+
+Expected supported ATE, experimental RR, OR and ATT unless the study measured them. ATE and ATT behaved as expected. Both ratios were supported without warnings. In sample RR was 1.182598 [1.065208, 1.312925] and OR was 1.331633 [1.114930, 1.590455]. Stacked RR was 1.179776 [1.062159, 1.310416] and OR was 1.326210 [1.109479, 1.585280] (`runs/evidence/point-scope.jsonl`). An independent joint request at seed 191253 confirmed the same labels and available intervals for both splits (`python -B reviews/D2.py "$LIB"`, `runs/evidence/independent.jsonl`).
+
+**Impact.** A user fitting separate response models can cite a per-arm simulation as evidence for relative-effect coverage. The label does not disclose that extrapolation.
+
+**Suggested fix.** Remove P2 from these per-arm rows pending direct ratio calibration and update the evidence statement.
+
+See the [independent review](external-follow-up-audit/reviews/D2.md) and [fit log](external-follow-up-audit/runs/evidence/independent.jsonl).
+
+**Related.** EFA-036 concerns a separate option and study. X149-F3 involved replicate weights. This check uses independent unweighted rows and requests ratios at fit time.
+
+---
+
+### EFA-035: A three-bin density approximation keeps T21's calibration label
+
+- **Severity:** S1
+- **Confidence:** confirmed
+- **Lens:** validity
+- **Area:** SUPPORT
+- **Component:** In-sample density-ratio point TMLE, `density_bins` with known bin probabilities
+- **Location:** `src/cleverly/_support.py:2254–2275` (`options["density_bins"] = density_bins_reading(estimator)` appears only in the out-of-fold branch), `src/cleverly/_support_rows.py:697–704` (`"density_learner_family": "known"`).
+
+**What is wrong.** At fixed policy, sample, learner and law, reducing the density resolution to three core bins changes the reported interval. T21 still reports supported with a limit concerned only with policy maps.
+
+**Why it is wrong.** The [study limits](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/continuous-modified-treatment-policies.md#limits) specify 320 bins in the primary comparison and 20 or 320 in property fits. See `tests/studies/canonical_shift_policies.py:49–84,221–235` and `tests/studies/shift_policy_properties.py:92–110`. The oracle gives exact conditional probabilities for the specified bins. The estimator still reconstructs a density within them. The [density-route description](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/point-treatment-tmle.md#L3144-L3159) warns how coarse bins affect the ratio. That general caution and the separate study page leave the user with an unqualified statement that the reported configuration is covered. This setting belongs to the estimator and can be changed without replacing the oracle.
+
+**Reproduction.** `python -B reviews/D2.py "$LIB"`, first and third settings of `shifts()`.
+
+~~~python
+from tests.studies import canonical_shift_policies as s
+f, _ = s.draw_from_seed(s.SCENARIO, 2000, 191221)
+law = s.shift_dgp(curvature=s.PRIMARY_CURVATURE)
+policies = (*s.shifts()[:2], s.Shift(.5, cap=3., name="capped"))
+for bins in (320, 3):
+    edges = tuple(s.bin_edges(f.A.to_numpy(), bins))
+    r = s.TMLE(policies=policies, density_bins=bins, ratio="density",
+        treatment_learner=s.OracleShiftDensity(law, edges),
+        outcome_learner=s.QuadraticShiftOutcome(), cross_fit=False,
+        simultaneous=False, max_iter=100, tol=1e-10, random_state=0).fit(
+            f, outcome="Y", treatment="A", covariates=list(law.covariate_names)).single()
+    e = r["ate_policy[capped vs natural course]"]
+    print(bins, e.psi, e.ci, e.support)
+~~~
+
+Expected an explicit scope limit or experimental label at three bins. Both read supported, with contrast 0.303217 [0.279587, 0.326608] at 320 bins and 0.300653 [0.276739, 0.324307] at three. The capped mean also read supported. The only warning concerned the uncapped +0.25 policy. See `runs/evidence/independent.jsonl`. Seed 712 with just the natural course and capped policy at four bins gave 0.334402 [0.311261, 0.357336], supported without warnings (`probes/D/resolve_options.py`, `runs/evidence/options.jsonl`).
+
+**Impact.** An analyst coarsening the density grid to fit a memory budget sees no indication on the result that the cited study used substantially finer approximations.
+
+**Suggested fix.** Include core bin resolution in the in-sample decision and disclose which resolutions the relevant interval study evaluated.
+
+See the [independent review](external-follow-up-audit/reviews/D2.md) and [fit log](external-follow-up-audit/runs/evidence/independent.jsonl).
+
+**Related.** EFA-033 concerns shift magnitude. X156-F8 addressed the map type on shift-only rows. The learned-density row already keys bin count, and this example does not rely on that route.
+
+
+---
+
+### EFA-036: Restricting treatment covariates leaves unmeasured ratio intervals labelled supported
+
+- **Severity:** S1
+- **Confidence:** confirmed
+- **Lens:** validity
+- **Area:** SUPPORT
+- **Component:** Point TMLE with `treatment_adjustment`, T54.in_sample and T54.stacked
+- **Location:** `src/cleverly/_support_rows.py:4558–4599` (`declared = {"treatment_adjustment": True}` and `families = ("P1", "P2")`), `src/cleverly/_support.py:1903–1915` (`"rr": "P2"` and `"or": "P2"`).
+
+**What is wrong.** When the treatment model uses fewer covariates than the outcome model, both directly requested risk and odds ratios receive supported intervals. The sole cited study tested the arm means and ATE, including on the law where the covariate restriction is correct.
+
+**Why it is wrong.** [Treatment-mechanism covariates, Evidence](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/point-treatment-tmle.md#L1427-L1433) names “the risk ratio and the odds ratio.” The [study's limitations](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/option-treatment-adjustment.md#limitations) likewise include ratios. Yet `tests/studies/_option_adjustment_laws.py:69,323–355` declares `ESTIMANDS = ("ey1", "ey0", "ate")`, and `tests/canonical/option_treatment_adjustment/summary.csv:2–4` records only those three. `tests/studies/option_treatment_adjustment_properties.py:87,255` gives `TARGET = "ate"`. The two positive calibration cells at n=2,000 used 6,800 draws each (`tests/canonical/option_treatment_adjustment/properties.csv:12,15`). Computing a ratio from the same means does not check coverage of its interval. These cells would miss a change confined to ratio limits.
+
+**Reproduction.** `python -B probes/D/point_scope.py "$LIB"`. On the study's LDA law the treatment mechanism uses W1 and W2 only. The outcome regression also reads Z. The following uses the low-level equivalent of the study's `treatment_adjustment`.
+
+~~~python
+from tests.studies import _option_adjustment_laws as law
+for setting in ("lda_in_sample", "lda_stacked"):
+    for target in ("ate", "rr", "or", "att"):
+        model = law.estimator(law.SETTINGS[setting], 2000, estimands=(target,),
+                              random_state=712, n_jobs=1)
+        e = model.fit(law.draw("LDA", 2000, 712), outcome="Y", treatment="A",
+            covariates=list(law.COVARIATES),
+            treatment_covariates=list(law.SUBSET)).single()[target]
+        print(setting, target, e.ci, e.support)
+~~~
+
+Expected an experimental label or scope qualification for the ratios. Observed supported in-sample RR 1.217985 [1.117927, 1.326998] and OR 1.473671 [1.245757, 1.743283]. Stacked RR was 1.216546 [1.115807, 1.326380] and OR was 1.469555 [1.240749, 1.740556], again supported. Both ATE controls read supported and both ATT controls experimental. No warnings. The limits explain the risks when the restriction is false. They do not address the absence of ratio calibration (`runs/evidence/point-scope.jsonl`). Joint requests at seed 191254 confirmed the labels and available influence-curve intervals (`python -B reviews/D2.py "$LIB"`, `runs/evidence/independent.jsonl`).
+
+**Impact.** An analyst who correctly restricts the treatment model can treat the resulting relative risks or odds ratios as having passed an interval study on that restricted model.
+
+**Suggested fix.** Limit these two rows to P1 until the study measures ratio intervals directly, and narrow the evidence pages accordingly.
+
+See the [independent review](external-follow-up-audit/reviews/D2.md) and [fit log](external-follow-up-audit/runs/evidence/independent.jsonl).
+
+**Related.** EFA-034 concerns a different option. X147-F1 concerned a duplicate treatment covariate. Neither a duplicate nor a false restriction is used here.
+
+---
+
+### EFA-037: A visit-5 RMST check also licenses the visit-4 difference
+
+- **Severity:** S1
+- **Confidence:** confirmed
+- **Lens:** validity
+- **Area:** SUPPORT
+- **Component:** Held baseline treatment, in-sample iterated-mean LTMLE, `result.rmst(..., versus=...)`, G14.survival
+- **Location:** `src/cleverly/_support_rows.py:5545–5553` (`cells=["survival_t5", "rmst_5"]`), `src/cleverly/longitudinal/estimator.py:3195–3225` (`support_kind="restricted_mean" if key[1] is None else "restricted_mean_difference"`), `src/cleverly/_support.py:291–310` (`if kind not in row.kinds`).
+
+**What is wrong.** On a fixed five-visit analysis, asking for the difference in restricted mean survival time through visit 4 keeps the support of the difference through visit 5. The calculation uses the requested horizon. The support decision only distinguishes a single arm's restricted mean from a difference.
+
+**Why it is wrong.** The [point-treatment survival study](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/point-treatment-survival.md#L203-L208) says `rmst_5` is the only licensing cell. It explicitly calls `result.rmst("arm1", 5, versus="arm0")` (`tests/studies/point_survival_properties.py:125–134,301–305,519–529`). The committed positive at n=2,000 covers 0.94896 across 9,600 draws (`tests/canonical/point_survival/properties.csv:17`). The primary outcomes are risks and risk differences, and the simultaneous-band check uses the risks and contrasts in the fit. Neither evaluates the visit-4 restricted mean difference.
+
+The [restricted-mean table](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/longitudinal-tmle.md#L2331-L2357) explains the linear combination and lists support by design. On the unit grid the visit-5 difference sums the signed risk differences from visits 1–4. The visit-4 difference sums visits 1–3 (`longitudinal/estimator.py:3125–3136,3227–3241`). Equal and opposite errors at visits 3 and 4 cancel in the former sum and survive in the latter. The linear identity explains the calculation. It does not measure finite-sample coverage at the shorter horizon.
+
+**Reproduction.** `python -B reviews/D2.py "$LIB"`, unweighted branch of `held()`.
+
+~~~python
+from tests.studies import point_survival_properties as s
+f = s.draw("survival_t5", 2000, 191214)
+r = s.fit_label("survival_t5", f)
+for e in (r.rmst("arm1", 5, versus="arm0"),
+          r.rmst("arm1", 4, versus="arm0"), r.rmst("arm1", 5)):
+    print(e.name, e.psi, e.ci, e.inference, e.supplies_inference, e.support)
+~~~
+
+Expected supported for the visit-5 difference and experimental for the unmeasured visit-4 difference and visit-5 level. The measured difference was 0.261188 [0.127541, 0.394835], supported. The visit-4 difference was 0.151706 [0.055151, 0.248261], also supported by G14.survival. The level was 4.037767 [3.943129, 4.132404], experimental as expected. The probe recorded usable influence-curve intervals and no warnings (`runs/evidence/independent.jsonl`). The row's numerical caveat concerns another weighting configuration and gives no restriction-horizon qualification.
+
+**Impact.** A clinician selecting a shorter follow-up window after fitting the full survival curve can report the shorter RMST contrast as validated at that time.
+
+**Suggested fix.** Include the restriction horizon when resolving support for a restricted-mean difference and qualify horizons beyond those measured, for both stored and post-fit estimates.
+
+See the [independent review](external-follow-up-audit/reviews/D2.md) and [fit log](external-follow-up-audit/runs/evidence/independent.jsonl).
+
+**Related.** EFA-028 concerns the wrong numerical caveat on this row. X182-F15 concerned decision count and known mechanisms. The analysis here always has the same five visits and treatment assignment.
+
+---
+
+### EFA-038: A weighted risk-difference study licenses a single arm's absolute risk
+
+- **Severity:** S1
+- **Confidence:** confirmed
+- **Lens:** validity
+- **Area:** SUPPORT
+- **Component:** Held baseline treatment, fixed weights, five-visit iterated-mean LTMLE, G15
+- **Location:** `src/cleverly/_support_rows.py:5033,5134,5590–5599` (`weighting="fixed"` and `cells=["weighted_t5"]`), `src/cleverly/longitudinal/estimator.py:5927–5941` (`support_for(classification, status, reference_df, policy=policy)`).
+
+**What is wrong.** The arm-0 risk at visit 5 is labelled supported by G15. Its one cited weighted cell evaluates only the difference between arm risks at that visit. G15 does state a finite-sample shortfall, but never says the arm-level interval was unmeasured.
+
+**Why it is wrong.** The [calibration table](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/point-treatment-survival.md#L176-L201) specifies a single estimand per label. `tests/studies/point_survival_properties.py:164–177,276–286,301–305,519–529` uses `common.contrast_name("arm1", "arm0", 5)` for `weighted_t5`. It weights by 1 + W1 / 2 and records just the selected estimate. Its joint calibration branch operates only for unweighted `survival_t5`. The primary arm risks are unweighted, and `clustered_t5` measures a different design. Even though both arms are fitted, an equal error in the two weighted risks cancels in their difference. Coverage of that difference cannot check either absolute-risk interval on its own.
+
+The positive weighted contrast recorded coverage 0.956875 over 1,600 draws at n=2,000, with the upper SE-ratio confidence limit 1.07625 exceeding the 1.07 band (`tests/canonical/point_survival/properties.csv:26`). The study reports that outcome and a follow-up diagnostic. This finding makes no claim of undercoverage or a missing warning about that failed test. It concerns the different question answered by the reported arm risk.
+
+**Reproduction.** `python -B reviews/D2.py "$LIB"`, weighted branch of `held()`. The study helper assigns its fixed weights internally.
+
+~~~python
+from tests.studies import point_survival_properties as s
+f = s.draw("survival_t5", 2000, 191214)
+r = s.fit_label("weighted_t5", f)
+for e in (s.estimate_of(r, "weighted_t5"), r["risk_regimen[arm0 @ t=5]"]):
+    print(e.name, e.psi, e.ci, e.inference, e.supplies_inference, e.support)
+~~~
+
+Expected the stated-limit disposition for the measured contrast and experimental or an explicit lack-of-evidence qualification for the arm risk. Observed the weighted difference −0.125839 [−0.174370, −0.076437] and arm-0 risk 0.571438 [0.536480, 0.605698] both supported, both with influence-curve inference and no warning (`runs/evidence/independent.jsonl`). G15's recorded limit reads “The fixed-weight cell reads a finite-sample shortfall.” See `runs/D/grid_rows.jsonl` and `runs/evidence/aliases.jsonl`.
+
+**Impact.** An analyst using population weights to quote absolute event risk can cite the validation of a between-arm difference as assurance for that population's baseline risk.
+
+**Suggested fix.** Check weighted support at the individual estimand and visit before applying the contrast's label to other estimates, or validate the weighted arm risks separately.
+
+See the [independent review](external-follow-up-audit/reviews/D2.md) and [fit log](external-follow-up-audit/runs/evidence/independent.jsonl).
+
+**Related.** EFA-028 concerns placement of the contrast's numerical shortfall. Moving it will leave the arm-level evidence gap. EFA-037 concerns a different functional of an unweighted curve.
 
 ---
 
@@ -1642,6 +1887,8 @@ The six-column table below enumerates every expanded row at `src/cleverly/_suppo
 **What was measured.** Every cited study appears by slug. Parentheses give observed n across its complete primary and property summaries, including controls and other targets. “Exact” narrows that list by literal match of a cited token to a scenario, property, cell or property/cell pair. It describes the string match only. A shared token may cover several targets. Never take the lowest study-wide n as proof for all kinds. The names after the final dot are the row's own citations, abbreviated for long lists. Some citations use aliases, refer to truth rows, combine several studies or come from expanded rows that share a citation list. Where there is no literal match the study-wide sizes remain visible. No inference of failure follows from a missing token. For example, T01.binary has primary ATE n=1,000 and a separate set of properties down to n=500. The n=500 rate cell uses a linear law (`tests/studies/canonical_properties.py:397-417`).
 
 **Companion records.** Under `external-review/external-follow-up-audit/runs/D/`, `grid_rows.jsonl` retains every cell citation, option, band triple, draw threshold, learner-class requirement, limit and shortfall. Look up each cited slug in `grid_declarations.csv` for the source declaration line and its expressions, then `grid_studies.jsonl` for the committed configuration, folder, module paths, primary scenarios, estimands, sample sizes, counts and property cells with roles. The latter includes 2,027 primary records and 7,227 property records, without pooling control rows into positive evidence. Survival C-TMLE has a header-only properties file and a primary summary. `grid_defaults.csv` inventories the source defaults of the named estimator constructors and settings classes. These records retain the distinctions a single row cannot show. Run `grid_inventory.py`, `grid_declarations.py CHECKOUT`, `grid_defaults.py CHECKOUT` and `grid_table.py` in `probes/D/` using the editable pinned installation and Python -B. CHECKOUT is the library root. These read existing data. The standalone table is `runs/D/grid_table.md`.
+
+**Additional verification.** The [cell reconciliation](external-follow-up-audit/runs/D-3/cases.md) resolves citations for all 459 IDs. The [independent label checks](external-follow-up-audit/reviews/D2.md) test selected changes after a match. EFA-033 through EFA-038 distinguish a fitting configuration from the effect, horizon or numerical setting whose interval was measured.
 
 **Scope flags.** Column four lists dimensions to check outside the measured range, subject to the route accepting the change. A flag identifies a possible extrapolation beyond the matching key. It does not claim every value is accepted, undocumented or harmful. “Key” means a static row-to-study check. “Fit” adds a public estimate. EFA-002 is the scope mismatch from the grid probe. EFA-001 adds independent tail evidence for T01.continuous.
 
