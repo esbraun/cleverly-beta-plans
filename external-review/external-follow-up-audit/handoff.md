@@ -77,8 +77,9 @@ have X267–X270 via [PR #1764](https://github.com/esbraun/cleverly-beta-plans/p
 at 02e4bfebb86. [PR #1765](https://github.com/esbraun/cleverly-beta-plans/pull/1765)
 merged X271–272 at 386ca60ac60. [PR #1766](https://github.com/esbraun/cleverly-beta-plans/pull/1766)
 merged X273–276 and extended X221 at a37d289317a. Report cc021842e8f
-has 93 confirmed, including 22 S1 and six S2.
-Next X277, order 260. Check main first.
+added four. [PR #1767](https://github.com/esbraun/cleverly-beta-plans/pull/1767)
+merged X277–280 at 36e234b7041. Report 266c64519c8 has 97 confirmed,
+including 22 S1 and six S2. Next X281, order 264. Check main first.
 
 - The interrupted work is preserved at 2ecef9f4e98. G.md supersedes G-startup.md.
   Keep Windows, [first Linux replay](runs/R-cloud/) and [independent witness](reviews/R/)
@@ -767,6 +768,26 @@ priority rows. EFA-088 / X271 (order 254) next. No new statistical verdicts.
   [Journey checks](briefs/C-journey.md) job journey-checks
   at 3f869ddefe99bc5fa777f65eea611cda48cf7997 for one hour,
   then survival before the G primary. No blanket restarts.
+
+## December 20 · 03:03 Pacific
+
+- [Availability](briefs/A-availability-results.md) reconciled. Both maps
+  agree on 62 catalogs and four invalid declarations. Retired A-107
+  using v0.2.11 docs, numbered A-108–111 as EFA-094–097.
+  [Supplement](briefs/A-availability-supplement.md) 43cafadcab43c9ce8f36f5cb39e2291454003b7e
+  previewed as efa-a-availability-supplement, one hour, pending review.
+- [Journey results](C-journey-results.md) 26135bd76d9, six verified
+  packets. The first four outputs were byte-checked against the verified
+  archives after the synthetic event time labels tripped the email
+  matcher. No data edits. All five exit 0. The palindromic action arrays
+  did not discriminate reversal. C-114–116 in review. Check tilt eligibility
+  on the study law separately. Survival original seven cases a5a932a9c22,
+  two packets, verified synthetic labels and empty stderr. Both workers
+  and disks retired. Independent literal reproduction on a fresh worker.
+- X158 a4 verified through 2,772, live beyond at 5082df3654f.
+  H imed still running. Proceed with [G primary](briefs/G-band-release.md)
+  and cost pilot scale-post-smoke. Keep original and reviewer results
+  separate, no resampling or replacing cases.
 
 ## Outstanding
 
