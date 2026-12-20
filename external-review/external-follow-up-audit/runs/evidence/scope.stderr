@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "<worker>/audit/external-review/external-follow-up-audit/probes/D/scope.py", line 420, in <module>
+    main()
+    ~~~~^^
+  File "<worker>/audit/external-review/external-follow-up-audit/probes/D/scope.py", line 393, in main
+    checks=controls(rows,links,data,options)
+  File "<worker>/audit/external-review/external-follow-up-audit/probes/D/scope.py", line 349, in controls
+    "declared_size":mismatch(a|{"n":10},a|{"n":11})==["declaration n"],
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "<worker>/audit/external-review/external-follow-up-audit/probes/D/scope.py", line 104, in mismatch
+    return ["declaration "+k for k in ("role","n","R") if d.get(k)!=cell[k]]
+                                                                    ~~~~^^^
+KeyError: 'R'
