@@ -1,0 +1,102 @@
+begin separate aafd64606630fabbc2c7f0a25ada24eee5810dc2
+X163-F4/F6 expect PositivityWarning for the planted separation, positive at-risk shares despite low follower weights, summaries even with repeats.
+source r06_separation 297ab3e1279f47eef80d32b99b7e3641360d9926 ((1, 20),)
+W1 sd 0.9927584142410886 W1 range -3.332081302399862 3.8864552710410796
+coef [[10.855566    0.02687574]] p range 1.9091536446346592e-16 1.0 P(A1=obs) min 0.49806535175319033
+1 {'ey_regimen[always]': 0.7462, 'ey_regimen[never]': 0.5793, 'ate_regimen[always vs never]': 0.167} 0.01783987382323166 supported ['PositivityWarning']
+What each plan assigns and who followed it to the end
+plan         followed   max weight   effective size   assigns
+------------------------------------------------------------------------------
+always   563 of 2,000          8.3              496   1 at every time point
+never    343 of 2,000         12.6              264   0 at every time point
+=========================================================================
+support | expected at-risk column for eligible fits | observed regimen  time  n_followed  share_assigned_1  max_weight  effective_n  share_truncated  share_at_risk_below_bound   epsilon  converged
+ always     1         929               1.0    2.288083   899.410784              0.0                     0.3420  0.002334       True
+ always     2         563               1.0    8.251653   496.288631              0.0                     0.0000  0.010987       True
+  never     1         846               0.0    2.197429   824.956575              0.0                     0.3625  0.003610       True
+  never     2         343               0.0   12.573725   264.397032              0.0                     0.0000 -0.021808       True | warnings []
+assess().summary() | expected nonempty summary without note collision | observed 4815 | warnings []
+inverse weights | expected one current finding code if any breach, duplicate old codes for >=2 breaches | observed {'failures': [], 'current': ['inverse_weight', 'inverse_weight_cannot_show'], 'old': []} | warnings []
+2 {'ey_regimen[always]': 0.7507, 'ey_regimen[never]': 0.5713, 'ate_regimen[always vs never]': 0.1794} 0.018883515087368578 supported ['PositivityWarning']
+What each plan assigns and who followed it to the end
+plan         followed   max weight   effective size   assigns
+------------------------------------------------------------------------------
+always   563 of 2,000          6.8              492   1 at every time point
+never    343 of 2,000         14.4              257   0 at every time point
+=========================================================================
+support | expected at-risk column for eligible fits | observed regimen  time  n_followed  share_assigned_1  max_weight  effective_n  share_truncated  share_at_risk_below_bound   epsilon  converged
+ always     1         929               1.0    2.554476   893.508492              0.0                     0.3075  0.029580       True
+ always     2         563               1.0    6.844763   491.749701              0.0                     0.0000  0.037516       True
+  never     1         846               0.0    2.415362   818.401036              0.0                     0.3275 -0.069214       True
+  never     2         343               0.0   14.440315   256.675957              0.0                     0.0000 -0.094047       True | warnings []
+assess().summary() | expected nonempty summary without note collision | observed 4840 | warnings []
+inverse weights | expected one current finding code if any breach, duplicate old codes for >=2 breaches | observed {'failures': ['treatment[1] arm 1 (always)', 'treatment[1] arm 0 (never)', 'cumulative (always)', 'cumulative (never)'], 'current': ['inverse_weight_finding', 'inverse_weight', 'inverse_weight_cannot_show'], 'old': ['inverse_weight_finding', 'inverse_weight_finding', 'inverse_weight_finding', 'inverse_weight_finding']} | warnings []
+source r07_point_separation 80c1182a04600922b0024b7aa274fcc83ccd7182 all
+point 0.00845044505801018 supported [('PositivityWarning', '69.6% of units have an estimated treatment probability outside the truncation bounds [0.01586, 0.9841] for at least one arm. Those units still contrib')]
+ltmle 1 node {'ey_regimen[t]': (0.6113, 'experimental'), 'ey_regimen[c]': (0.6571, 'experimental'), 'ate_regimen[t vs c]': (-0.0458, 'experimental')} [('PositivityWarning', "Of the units still following a plan at a node, many have almost no chance of doing what the plan asks there: plan 'c' at t=1: 36.8% have an estimated ")]
+three folds, repeats 1
+W1 sd 0.9927584142410886 W1 range -3.332081302399862 3.8864552710410796
+coef [[10.855566    0.02687574]] p range 1.9091536446346592e-16 1.0 P(A1=obs) min 0.49806535175319033
+3 {'ey_regimen[always]': 0.749, 'ey_regimen[never]': 0.5671, 'ate_regimen[always vs never]': 0.1819} 0.01895808208257122 supported ['PositivityWarning']
+What each plan assigns and who followed it to the end
+plan         followed   max weight   effective size   assigns
+------------------------------------------------------------------------------
+always   563 of 2,000          6.9              496   1 at every time point
+never    343 of 2,000         12.1              260   0 at every time point
+=========================================================================
+support | expected at-risk column for eligible fits | observed regimen  time  n_followed  share_assigned_1  max_weight  effective_n  share_truncated  share_at_risk_below_bound   epsilon  converged
+ always     1         929               1.0    2.374157   896.169521              0.0                     0.3235  0.029379       True
+ always     2         563               1.0    6.858213   496.180873              0.0                     0.0000  0.034150       True
+  never     1         846               0.0    2.373957   819.710946              0.0                     0.3425 -0.080995       True
+  never     2         343               0.0   12.075810   260.186733              0.0                     0.0000 -0.103018       True | warnings []
+assess().summary() | expected nonempty summary without note collision | observed 4840 | warnings []
+inverse weights | expected one current finding code if any breach, duplicate old codes for >=2 breaches | observed {'failures': ['treatment[1] arm 1 (always)', 'treatment[1] arm 0 (never)', 'cumulative (never)'], 'current': ['inverse_weight_finding', 'inverse_weight', 'inverse_weight_cannot_show'], 'old': ['inverse_weight_finding', 'inverse_weight_finding', 'inverse_weight_finding']} | warnings []
+three folds, repeats 2
+W1 sd 0.9927584142410886 W1 range -3.332081302399862 3.8864552710410796
+coef [[10.855566    0.02687574]] p range 1.9091536446346592e-16 1.0 P(A1=obs) min 0.49806535175319033
+3 {'ey_regimen[always]': 0.745, 'ey_regimen[never]': 0.5769, 'ate_regimen[always vs never]': 0.1681} 0.01872335209643872 supported ['PositivityWarning']
+What each plan assigns and who followed it to the end (split one of 2)
+plan         followed   max weight   effective size   assigns
+------------------------------------------------------------------------------
+always   563 of 2,000          9.2              493   1 at every time point
+never    343 of 2,000         14.4              259   0 at every time point
+========================================================
+support | expected at-risk column for eligible fits | observed regimen  time  n_followed  share_assigned_1  max_weight  effective_n  share_truncated  share_at_risk_below_bound   epsilon  converged
+ always     1         929               1.0    2.363874   896.659390              0.0                     0.3225  0.003678       True
+ always     2         563               1.0    9.151957   492.551718              0.0                     0.0000 -0.002155       True
+  never     1         846               0.0    2.274349   822.054477              0.0                     0.3425 -0.026394       True
+  never     2         343               0.0   14.364276   258.703872              0.0                     0.0000 -0.043404       True | warnings []
+assess().summary() | expected nonempty summary without note collision | observed 4840 | warnings []
+inverse weights | expected one current finding code if any breach, duplicate old codes for >=2 breaches | observed {'failures': ['treatment[1] arm 1 (always)', 'treatment[1] arm 0 (never)', 'cumulative (always)', 'cumulative (never)'], 'current': ['inverse_weight_finding', 'inverse_weight', 'inverse_weight_cannot_show'], 'old': ['inverse_weight_finding', 'inverse_weight_finding', 'inverse_weight_finding', 'inverse_weight_finding']} | warnings []
+restore A1, expect no first-node separation warning
+W1 sd 0.9927584142410886 W1 range -3.332081302399862 3.8864552710410796
+coef [[ 0.34813184 -0.39550995]] p range 0.13448441728380817 0.865056415781727 P(A1=obs) min 0.20168193448465543
+1 {'ey_regimen[always]': 0.779, 'ey_regimen[never]': 0.4481, 'ate_regimen[always vs never]': 0.3309} 0.02899708907757911 supported []
+What each plan assigns and who followed it to the end
+plan         followed   max weight   effective size   assigns
+------------------------------------------------------------------------------
+always   617 of 2,000          9.4              538   1 at every time point
+never    452 of 2,000         15.4              370   0 at every time point
+=========================================================================
+support | expected at-risk column for eligible fits | observed regimen  time  n_followed  share_assigned_1  max_weight  effective_n  share_truncated  share_at_risk_below_bound   epsilon  converged
+ always     1         865               1.0    6.389228   794.891236              0.0                        0.0 -0.004230       True
+ always     2         617               1.0    9.372827   538.164253              0.0                        0.0  0.011291       True
+  never     1         910               0.0    5.180340   857.138244              0.0                        0.0  0.003273       True
+  never     2         452               0.0   15.413346   370.375413              0.0                        0.0 -0.013427       True | warnings []
+assess().summary() | expected nonempty summary without note collision | observed 4617 | warnings []
+inverse weights | expected one current finding code if any breach, duplicate old codes for >=2 breaches | observed {'failures': [], 'current': ['inverse_weight', 'inverse_weight_cannot_show'], 'old': []} | warnings []
+2 {'ey_regimen[always]': 0.7777, 'ey_regimen[never]': 0.4493, 'ate_regimen[always vs never]': 0.3285} 0.029563333813537304 supported []
+What each plan assigns and who followed it to the end
+plan         followed   max weight   effective size   assigns
+------------------------------------------------------------------------------
+always   617 of 2,000         10.0              535   1 at every time point
+never    452 of 2,000         16.8              364   0 at every time point
+=========================================================================
+support | expected at-risk column for eligible fits | observed regimen  time  n_followed  share_assigned_1  max_weight  effective_n  share_truncated  share_at_risk_below_bound   epsilon  converged
+ always     1         865               1.0    6.404494   789.616618              0.0                        0.0 -0.013072       True
+ always     2         617               1.0    9.993500   534.634079              0.0                        0.0 -0.008152       True
+  never     1         910               0.0    6.048060   849.583309              0.0                        0.0  0.004497       True
+  never     2         452               0.0   16.849814   363.607113              0.0                        0.0  0.005389       True | warnings []
+assess().summary() | expected nonempty summary without note collision | observed 4617 | warnings []
+inverse weights | expected one current finding code if any breach, duplicate old codes for >=2 breaches | observed {'failures': [], 'current': ['inverse_weight', 'inverse_weight_cannot_show'], 'old': []} | warnings []
+finished separate
