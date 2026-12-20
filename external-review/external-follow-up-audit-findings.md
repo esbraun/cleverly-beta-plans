@@ -6,7 +6,7 @@
 - PyPI version checked: 0.2.11 in A. All other probes used the pinned 0.2.11 source.
 - Machine: Windows 11 build 26300, 10 cores / 16 logical processors, 31.7 GiB RAM. Python 3.13.18, NumPy 2.5.5, pandas 3.1.2, SciPy 1.18.1, scikit-learn 1.10.0, CatBoost 1.2.10, LightGBM 4.7.0, PyArrow 26.0.1, polars 2.2.0, matplotlib 3.11.2. Native BLAS, MKL and OpenMP threads set to 1.
 - Continuation: Debian 12 x86-64, eight vCPUs, 32 GiB, one thread per numerical library. See [independent replay](external-follow-up-audit/runs/wave-hospital.txt), [hospital environment](external-follow-up-audit/runs/B1-1/packages.txt) and [pages](external-follow-up-audit/runs/wave-pages.txt) for separate package versions.
-- Time spent: approximately 1.5 hours for the first pass and 9 hours 6 minutes of continuation through 01:13 Pacific on December 20. Workstreams in progress include A, B1–B6, C, D, E, F, G, H1, H2 and R, with partial scope as recorded below.
+- Time spent: approximately 1.5 hours for the first pass and 9 hours 9 minutes of continuation through 01:16 Pacific on December 20. Workstreams in progress include A, B1–B6, C, D, E, F, G, H1, H2 and R, with partial scope as recorded below.
 
 ## Summary
 
@@ -85,6 +85,7 @@ I would not rely on a `supported` label alone for a high-stakes decision. In two
 | EFA-079 | S3 | confirmed | seam | REFUTE | The longitudinal band placebo narrative understates the rejection count |
 | EFA-080 | S3 | confirmed | seam | REFUTE | The validation reference incorrectly promises a descriptive reading after a classifier change |
 | EFA-082 | S3 | confirmed | seam | REFUTE | The band placebo report describes treatment as both independent of covariates and dependent on them |
+| EFA-083 | S3 | confirmed | seam | DOCS | The cumulative-bound page misidentifies the learners tested |
 | EFA-044 | S4 | confirmed | seam | SUPPORT | Rounding makes a dose support floor appear smaller than itself |
 | EFA-013 | S4 | confirmed | seam | DOCS | Two examples print an outdated upper confidence limit |
 | EFA-065 | S4 | confirmed | seam | DOCS | The introductory assessment omits a deferred learner check |
@@ -99,7 +100,7 @@ I would not rely on a `supported` label alone for a high-stakes decision. In two
 
 **Finding map**
 
-E-001 → EFA-001 · D-001 → EFA-002 · C-001 → EFA-003 · A-003 → EFA-004 · G-001 → EFA-005 · H2-001 → EFA-006 · A-001 → EFA-007 · B3-001 → EFA-008 · B5-001 → EFA-009 · B6-001 → EFA-010 · C-002 → EFA-011 · G-002 → EFA-012 · A-002 → EFA-013 · B5-201 → EFA-014 · B3-201 → EFA-015 · R-101 → EFA-016 · B2-101 → EFA-017 · B3-101 → EFA-018 · C-101 → EFA-019 · H2-101 → EFA-020 · B6-101 → EFA-021 · B6-102 → EFA-022 · B6-103 → EFA-023 · D-002 → EFA-024 · F-001 → EFA-025 · F-002 → EFA-026 · F-003 → EFA-027 · D-004 → EFA-028 · D-006 → EFA-029 · R-102 → EFA-030 · R-103 → EFA-031 · R-104 → EFA-032 · D-003 → EFA-033 · D-005 → EFA-034 · D-007 → EFA-035 · D-008 → EFA-036 · D-009 → EFA-037 · D-010 → EFA-038 · D-011 → EFA-039 · D-012 → EFA-040 · R-105 → EFA-041 · R-106 → EFA-042 · R-107 → EFA-043 · R-108 → EFA-044 · R-109 → EFA-045 · R-110 → EFA-046 · R-111 → EFA-047 · R-112 → EFA-048 · D-013 → EFA-049 · R-113 → EFA-050 · D-014 → EFA-051 · D-015 → EFA-052 · D-016 → EFA-053 · E-002 → EFA-054 · E-003 → EFA-055 · D-017 → EFA-056 · D-018 → EFA-057 · D-019 → EFA-058 · D-020 → EFA-059 · D-021 → EFA-060 · D-022 → EFA-061 · C-102 → EFA-062 · C-103 → EFA-063 · E-004 → EFA-064 · A-101 → EFA-065 · A-102 → EFA-066 · A-103 → EFA-067 · C-104 → EFA-068 · C-105 → EFA-069 · C-106 → EFA-070 · C-107 → EFA-071 · A-104 → EFA-072 · A-105 → EFA-073 · A-106 → EFA-074 · D-023 → EFA-075 · D-024 → EFA-076 · D-025 → EFA-077 · D-026 → EFA-078 · G-003 → EFA-079 · G-004 → EFA-080 · G-005 → EFA-081 · G-006 → EFA-082
+E-001 → EFA-001 · D-001 → EFA-002 · C-001 → EFA-003 · A-003 → EFA-004 · G-001 → EFA-005 · H2-001 → EFA-006 · A-001 → EFA-007 · B3-001 → EFA-008 · B5-001 → EFA-009 · B6-001 → EFA-010 · C-002 → EFA-011 · G-002 → EFA-012 · A-002 → EFA-013 · B5-201 → EFA-014 · B3-201 → EFA-015 · R-101 → EFA-016 · B2-101 → EFA-017 · B3-101 → EFA-018 · C-101 → EFA-019 · H2-101 → EFA-020 · B6-101 → EFA-021 · B6-102 → EFA-022 · B6-103 → EFA-023 · D-002 → EFA-024 · F-001 → EFA-025 · F-002 → EFA-026 · F-003 → EFA-027 · D-004 → EFA-028 · D-006 → EFA-029 · R-102 → EFA-030 · R-103 → EFA-031 · R-104 → EFA-032 · D-003 → EFA-033 · D-005 → EFA-034 · D-007 → EFA-035 · D-008 → EFA-036 · D-009 → EFA-037 · D-010 → EFA-038 · D-011 → EFA-039 · D-012 → EFA-040 · R-105 → EFA-041 · R-106 → EFA-042 · R-107 → EFA-043 · R-108 → EFA-044 · R-109 → EFA-045 · R-110 → EFA-046 · R-111 → EFA-047 · R-112 → EFA-048 · D-013 → EFA-049 · R-113 → EFA-050 · D-014 → EFA-051 · D-015 → EFA-052 · D-016 → EFA-053 · E-002 → EFA-054 · E-003 → EFA-055 · D-017 → EFA-056 · D-018 → EFA-057 · D-019 → EFA-058 · D-020 → EFA-059 · D-021 → EFA-060 · D-022 → EFA-061 · C-102 → EFA-062 · C-103 → EFA-063 · E-004 → EFA-064 · A-101 → EFA-065 · A-102 → EFA-066 · A-103 → EFA-067 · C-104 → EFA-068 · C-105 → EFA-069 · C-106 → EFA-070 · C-107 → EFA-071 · A-104 → EFA-072 · A-105 → EFA-073 · A-106 → EFA-074 · D-023 → EFA-075 · D-024 → EFA-076 · D-025 → EFA-077 · D-026 → EFA-078 · G-003 → EFA-079 · G-004 → EFA-080 · G-005 → EFA-081 · G-006 → EFA-082 · R-X164-01 → EFA-083
 
 ## Confidence scorecard
 
@@ -122,7 +123,7 @@ A “no” with insufficient evidence means I would withhold clearance. A journe
 | Learned rules, ranking and targeting curves | no | fold value and score checks, gain uncertainty invalid in probe | candidate order changes adjusted p-values | 300k × 300 | EFA-017, B2 |
 | Dose-response and continuous MSM | no | [a2 confirmation](external-follow-up-audit/reviews/X158-a2-challenge.md) .94226 at one supported pair under weak overlap, recount pending | band labels and stale coverage figures can mislead | no | EFA-021–023, EFA-031, EFA-032 |
 | Mediation | no | matched blocks and ratios under two registered laws | inconsistent ratio labels and invalid recovery advice | no | EFA-010, EFA-041, EFA-042 |
-| LTMLE, longitudinal contrasts and SDR | no | B4 intervals withheld after truncation | memory refusal worked | 50k × 6 visits, 10k × 100 timing | B4 |
+| LTMLE, longitudinal contrasts and SDR | no | B4 truncation, experimental five-node intervals | memory refusal worked, study learners misidentified | 50k × 6 visits, 10k × 100 timing | B4, EFA-083 |
 | Longitudinal MSM, blip and structural methods | no | unidentified blip and conditional undercoverage | recoding bypasses refusal, sparse risk absent at fit | no | EFA-016, EFA-048, EFA-050, B4 |
 | Longitudinal policies, pooled and deep models | no | fixed policy contrasts and scope table | misplaced efficiency warning and contradictory learner description | no | D, EFA-060, EFA-061 |
 | Discrete survival and competing risks | no | horizon and weighted target checks | selection advice fails, evidence overextended | pilot 10k × 100 | EFA-009, EFA-037, EFA-038 |
@@ -3628,6 +3629,74 @@ print(report["placebo"].conditions, report.summary().as_text())
 
 ---
 
+### EFA-083: The cumulative-bound page misidentifies the learners tested
+
+- **Severity:** S3
+- **Confidence:** confirmed by source and committed manifest
+- **Lens:** seam
+- **Area:** DOCS
+- **Component:** LTMLE and SDR, evidence for `g_bounds="auto"`
+- **Location:** [Rate-based cumulative bound, What was tested](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/cumulative-bound-rate.md#L15-L25) line 21,
+  [Accuracy against known truth](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/cumulative-bound-rate.md#L41-L46) line 46 and [Limitations](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/cumulative-bound-rate.md#L268-L276) line 272.
+  The generated description starts at [tests/studies/evidence/descriptions.py:18668–18671](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/tests/studies/evidence/descriptions.py#L18653-L18672).
+
+**What is wrong.** The page says “`LTMLE` and `SDR` with the default learners”
+and repeats that claim in its primary accuracy row and limitations.
+The shipped defaults select Super Learner. The registered study explicitly
+selects logistic and linear regression. The page correctly identifies the
+default **bound**, but assigns the resulting evidence to the wrong learner
+configuration.
+
+**Why it is wrong.** The [study module](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/tests/studies/cumulative_bound_rate.py#L14-L23) calls its own logistic and
+linear choices the “default stack” and spells them out in parentheses.
+That is a plausible study-local meaning. The public page drops the
+definition, uses “default learners” without qualification and simultaneously
+says flexible learners remain untested. A reader following the
+[estimator reference](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/longitudinal-tmle.md#L130-L146) to this page can reasonably read “default”
+as the package's documented [default learner](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/nuisance-learners.md#L78-L85). The
+[historical fix plan](https://github.com/esbraun/cleverly-beta-plans/blob/778d1171348a096761655f646b39b4fef8f806c3/rows/X164/fixes/F5/plan.md#L62-L66) itself identifies that default as Super Learner.
+
+| Check at the pin | Actual path |
+| --- | --- |
+| Leaving learner slots unset | [LTMLE](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/longitudinal/estimator.py#L11882-L11899) and [SDR](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/longitudinal/estimator.py#L12226-L12241) take `None`. The [outcome](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/longitudinal/estimator.py#L9678-L9686) and [mechanism](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/longitudinal/estimator.py#L9745-L9757) paths pass those slots to [resolve_learner](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/learners/super_learner.py#L887-L942), whose empty fallback reaches `return SuperLearner(`. [LTMLE pseudo-outcomes](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/longitudinal/estimator.py#L7525-L7534) use the same resolver. [SDR](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/longitudinal/estimator.py#L12337-L12352) explicitly selects an unclipped regression Super Learner. |
+| Study arms and primary accuracy row | Both the [arm loop](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/tests/studies/cumulative_bound_rate.py#L681-L691) and [primary row](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/tests/studies/cumulative_bound_rate.py#L736-L745) call the [same fit function](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/tests/studies/cumulative_bound_rate.py#L479-L506). It passes `outcome_learner=LogisticRegression(max_iter=1000)`, the same type for treatment and censoring, and `pseudo_learner=LinearRegression()`. The [committed manifest](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/tests/canonical/cumulative_bound_rate/manifest.json#L85-L92) independently records all four choices. |
+
+**Reproduction.** The claim is about which arguments the study supplies.
+This deterministic inspection from the library Git root needs no random
+draw, trained learner or MCSE. Read the pinned blobs even in a sparse
+checkout. The public row implies omitted learner arguments or an equivalent
+Super Learner configuration. The actual fit supplies four explicit
+regressions, and the manifest agrees.
+
+```bash
+rev=e42b72ba6b8aea7dde178f4c02ab8eb85654a62e
+git show "$rev:docs/technical-reference/method-evidence/cumulative-bound-rate.md" | grep -n 'default learners'
+git show "$rev:tests/studies/cumulative_bound_rate.py" | sed -n '18,20p;485,506p;689p;740p'
+git show "$rev:tests/canonical/cumulative_bound_rate/manifest.json" | sed -n '89p'
+git show "$rev:src/cleverly/longitudinal/estimator.py" | sed -n '7525,7534p;9678,9686p;9745,9757p;11888,11894p;12231,12237p;12337,12350p'
+git show "$rev:src/cleverly/learners/super_learner.py" | sed -n '927,943p'
+```
+
+**Impact.** Someone leaving the learners unset could cite this study
+as calibration evidence for a flexible ensemble. The measured behavior
+of clipping, sparse influence and coverage belongs to the specified
+regressions. The study licenses no support row and its numbers need no
+change on this evidence. There is no test here of how Super Learner
+would perform.
+
+**Suggested fix.** Name the logistic and linear learners in the setup,
+generated accuracy description and limitations, reserving “default”
+for the bound and explicitly excluding the default Super Learner from
+the measured scope.
+
+**Related.** X164-F5 motivated this study. [EFA-061](#efa-061-the-six-level-longitudinal-policy-study-misstates-the-nuisance-models-it-tested) concerns a
+different six-level modified-policy study, its specification claims and
+separate description entries. [X182-F15](library-audit-2026-12-06/findings/X182-F15.md) concerns long-horizon
+pages and declared mechanisms. [X163-F10](library-audit-2026-12-06/findings/X163-F10.md) concerns the cost of
+the genuine defaults. None corrects the cumulative-bound study page. See the [independent replay](external-follow-up-audit/R-long-X164-results.md).
+
+---
+
 ## Scale-envelope table
 
 The [algorithm derivations](external-follow-up-audit/H-theory.md) give the dimensions, paper sections and equations behind the estimator rows. These are grouped estimates of algorithmic work. For unmeasured methods the entries are planning dimensions only. A dash means unavailable. Journey sizes describe functional checks. Only the timed cells below have process-level measurements. Negative slopes for cached or short operations reflect noise and order effects. No hardware limit is inferred from them.
@@ -4471,7 +4540,7 @@ Run `python -B external-review/external-follow-up-audit/probes/R/variants.py` fo
 | X163-F10 | Unrun | Unverified | — |
 | X164-F1 | Related checks 6 passed, full replay unverified | Unverified | — |
 | X164-F3 | Related checks 6 passed, full replay unverified | No in binding step-bound refit check | — |
-| X164-F5 | Unrun | Unverified | — |
+| X164-F5 | [Old .01 diagnostic shortfall reproduced](external-follow-up-audit/R-long-X164-results.md) at 32k. All five-node results experimental. Auto improved never and contrast diagnostic coverage at 8k with higher RMSE. Plateau at 128k untested. | Numeric auto matched points and diagnostic SEs but issued more intervals as documented. | EFA-083 concerns learner wording only |
 | X164-F6 | Unrun | Unverified | — |
 | X165-F1 | No, A1 missing-level refusal | Yes, recoded binary baseline | EFA-016 |
 | X165-F2 | Related checks 2 passed, full replay unverified | Unverified | — |
@@ -4559,6 +4628,8 @@ Each critical and major finding received independent review. See [E](external-fo
 The continuation includes independent reproductions for [three usable refits, EFA-024](external-follow-up-audit/reviews/D-bootstrap.md), [policy, ratio and survival scope, EFA-033 through EFA-038](external-follow-up-audit/reviews/D2.md), and [mediation ratios, EFA-041](external-follow-up-audit/reviews/R-mediation.md). For EFA-048 a separate worker ran the declared fourfold confirmation. The [fresh reviewer](external-follow-up-audit/reviews/X165-refute.md) checked the model and sampling argument and wrote an independent [recount](external-follow-up-audit/reviews/X165-recount.py). It reproduced the counts and exact cutoffs on GCP using the saved attempts. The reviewer did not refit the 16,000 draws. The design stops at confirmation.
 
 The [independent EFA-081 reproduction](external-follow-up-audit/reviews/G-density-refute.md) used separate data, seeds and route tracing for all 158 refits.
+
+The [X164-F5 readout](external-follow-up-audit/R-long-X164-results.md) covered 45,600 attempts on 3,800 independent frames. At 32,000 people the never-regimen diagnostic coverage ranged from .924 to .926 under the old bound and .954 to .956 under the automatic bound. The four matched comparisons had clipping under the old bound and none under the small bound. The predeclared tests concerned diagnostic intervals. All horizon-five labels were experimental. No supported comparison qualified for a screen or confirmation.
 
 ### Design and pilot exclusions
 
