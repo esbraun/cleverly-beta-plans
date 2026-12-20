@@ -316,7 +316,8 @@ def controls(rows, links, cells, options):
     """Fixed witnesses and synthetic faults. No mutation touches any file or package class."""
     def get(r):
         return [cells[x] for k,ls in links[r]["links"].items() if k in ("case","fit") for x in ls]
-    a = dict(role="positive",issues=[],**{"pass":"true","family_pass":"true"})
+    # Hold the replicate count fixed on both sides of the sample-size mutation.
+    a = dict(role="positive",R=100,issues=[],**{"pass":"true","family_pass":"true"})
     replicate = [c for c in get("T59.linearized_in_sample_brr") if c["a"]=="replicate_variance"]
     t53 = get("T53.stacked.binary")
     g15 = get("G15")

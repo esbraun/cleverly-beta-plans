@@ -110,7 +110,7 @@ one() {
         sleep 0.25
     done
     wait "$child" || { local code=$?; if [[ $rc == 0 ]]; then rc=$code; fi; }
-    if [[ $job == dose-pilot || $job == e-plus-pilot || $job == support-scope-next || $job == rmid-* || $job == res-early-* || $job == res-late-* || $job == scale-threads ]] && kill -0 -- "-$child" 2>/dev/null; then
+    if [[ $job == dose-pilot || $job == e-plus-pilot || $job == e-plus-read || $job == support-scope-fixed || $job == rmid-* || $job == res-early-* || $job == res-late-* || $job == scale-threads ]] && kill -0 -- "-$child" 2>/dev/null; then
         # GNU timeout --foreground stops the parent only. This group is the isolated probe.
         kill -KILL -- "-$child" 2>/dev/null || true
         if [[ $rc == 0 ]]; then rc=78; fi
@@ -149,25 +149,30 @@ case "$job" in
     rmain-x165-confirm-a) export R_DEST="$dest"; exec "$py" -B -u probes/R/long_confirm165_worker.py "$root" "$SECONDS" "$@" ;;
     rmain-x165-glm-a) export R_DEST="$dest"; exec "$py" -B -u probes/R/sn_main_worker.py "$root" "$SECONDS" "$@" ;;
     rmain-x165-*) export R_DEST="$dest"; exec "$py" -B -u probes/R/long_sampling_worker.py "$root" "$SECONDS" "$@" ;;
+    rmain-e-plus-a) export R_DEST="$dest"; exec "$py" -B -u probes/E/plus_worker.py "$root" "$SECONDS" "$@" ;;
     rmain-*) source briefs/R-windows.sh ;;
     scope) source briefs/scope.sh ;;
     b2-wide-*) source briefs/B2-wide-release.sh ;;
     b2-pilot-*) source briefs/B2-supervisor.sh ;;
     evidence) source briefs/evidence.sh ;;
+    e-plus-read)
+        one e-plus-read runs/E-plus-main/read 720 -I probes/E/plus_read.py "$2" "$3"
+        test "$(cat runs/E-plus-main/read.status)" = 0
+        test ! -s runs/E-plus-main/read.stderr ;;
     e-plus-pilot)
         mkdir runs/E-plus-pilot
         one e-plus-pilot runs/E-plus-pilot/pilot 240 -I probes/E/plus_pilot.py pilot "$2"
         test "$(cat runs/E-plus-pilot/pilot.status)" = 0 ;;
-    support-scope-next)
+    support-scope-fixed)
         test ! -e runs/D-scope
         mkdir -p runs/evidence
-        one scope runs/evidence/scope 600 probes/D/scope.py "$root"
+        one scope-fixed runs/evidence/scope-fixed 600 probes/D/scope.py "$root"
         shopt -s nullglob
         tables=(runs/D-scope/*)
         if (( ${#tables[@]} )); then save_part scope-tables "${tables[@]}"; fi
         test -z "$(git -C "$root" status --porcelain)"
-        test "$(cat runs/evidence/scope.status)" = 0
-        test ! -s runs/evidence/scope.stderr
+        test "$(cat runs/evidence/scope-fixed.status)" = 0
+        test ! -s runs/evidence/scope-fixed.stderr
         test "${#tables[@]}" = 5
         for table in runs/D-scope/{cells.jsonl,options.jsonl,studies.jsonl,rows.md,checks.json}; do
             test -s "$table" && test ! -L "$table" || exit 75
