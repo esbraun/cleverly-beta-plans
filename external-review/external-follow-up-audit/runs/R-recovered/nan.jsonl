@@ -1,0 +1,7 @@
+source nan 81584c74933f4fd95ac02c747edf2aa71f974aee 7836d9064019a916ac3ff8e8742e3bb281d62746
+X146-F3 expect GLM and screen NaN DataError, clean screen retains W0,W1
+lines ((1, 16), (18, 40), (63, 63), (67, 67), (70, 75), (77, 77), (80, 80))
+[GLM NaN in X] DataError: GLM: covariate column(s) [0, 1, 2, 3] hold NaN or infinite values. Impute or drop them before the fit; the model does not treat missing values.
+[screen known law] OK [0, 1]
+[screen p>n] OK 4
+[screen NaN covariate] DataError: screen_by_outcome: covariate column(s) [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] hold NaN or infinite values. Impute or drop them before the fit; the model does not treat missing values.
