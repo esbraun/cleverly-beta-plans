@@ -6,7 +6,7 @@
 - PyPI version checked: 0.2.11 in A. All other probes used the pinned 0.2.11 source.
 - Machine: Windows 11 build 26300, 10 cores / 16 logical processors, 31.7 GiB RAM. Python 3.13.18, NumPy 2.5.5, pandas 3.1.2, SciPy 1.18.1, scikit-learn 1.10.0, CatBoost 1.2.10, LightGBM 4.7.0, PyArrow 26.0.1, polars 2.2.0, matplotlib 3.11.2. Native BLAS, MKL and OpenMP threads set to 1.
 - Continuation: Debian 12 x86-64, eight vCPUs, 32 GiB, one thread per numerical library. See [independent replay](external-follow-up-audit/runs/wave-hospital.txt), [hospital environment](external-follow-up-audit/runs/B1-1/packages.txt) and [pages](external-follow-up-audit/runs/wave-pages.txt) for separate package versions.
-- Time spent: approximately 1.5 hours for the first pass and 9 hours 9 minutes of continuation through 01:16 Pacific on December 20. Workstreams in progress include A, B1–B6, C, D, E, F, G, H1, H2 and R, with partial scope as recorded below.
+- Time spent: approximately 1.5 hours for the first pass and 9 hours 20 minutes of continuation through 01:27 Pacific on December 20. Workstreams in progress include A, B1–B6, C, D, E, F, G, H1, H2 and R, with partial scope as recorded below.
 
 ## Summary
 
@@ -18,7 +18,6 @@ I would not rely on a `supported` label alone for a high-stakes decision. In two
 | EFA-002 | S1 | confirmed | validity | SUPPORT | The logistic correction can use a much tighter probability bound than the cited study |
 | EFA-014 | S1 | confirmed | validity | SURV | Two distinct event times can return the same supported risk and interval |
 | EFA-016 | S1 | confirmed | validity | LONG | Adding one to a binary blip feature bypasses the SNMM identification refusal |
-| EFA-048 | S1 | confirmed | validity | LONG | Two supported SNMM intervals undercover when a rare cell just clears the information floor |
 | EFA-024 | S1 | confirmed | validity | SUPPORT | Three refits suffice for a supported percentile 95% interval |
 | EFA-033 | S1 | confirmed | validity | SUPPORT | T21 presents a larger capped dose shift as checked by the smaller-shift study |
 | EFA-034 | S1 | confirmed | validity | SUPPORT | Per-arm outcome fits label unmeasured risk and odds ratio intervals supported |
@@ -27,6 +26,7 @@ I would not rely on a `supported` label alone for a high-stakes decision. In two
 | EFA-037 | S1 | confirmed | validity | SUPPORT | A visit-5 RMST check also licenses the visit-4 difference |
 | EFA-038 | S1 | confirmed | validity | SUPPORT | Weighted survival contrasts license unmeasured arm risks and earlier visits |
 | EFA-041 | S1 | confirmed | validity | MED | Interventional risk ratios without an intermediate confounder inherit calibration from a different design |
+| EFA-048 | S1 | confirmed | validity | LONG | Two supported SNMM intervals undercover when a rare cell just clears the information floor |
 | EFA-054 | S1 | confirmed | validity | POINT | A supported in-sample ridge ATE interval covers 74.38% at 250 covariates and 500 rows |
 | EFA-055 | S1 | confirmed | validity | POINT | Supported intervals cover 90.04% when treatment benefits are concentrated in a few sites |
 | EFA-056 | S1 | confirmed | validity | SUPPORT | Composite TMLE inherits support for arm means and ratios measured under DR-TMLE |
@@ -86,8 +86,11 @@ I would not rely on a `supported` label alone for a high-stakes decision. In two
 | EFA-080 | S3 | confirmed | seam | REFUTE | The validation reference incorrectly promises a descriptive reading after a classifier change |
 | EFA-082 | S3 | confirmed | seam | REFUTE | The band placebo report describes treatment as both independent of covariates and dependent on them |
 | EFA-083 | S3 | confirmed | seam | DOCS | The cumulative-bound page misidentifies the learners tested |
-| EFA-044 | S4 | confirmed | seam | SUPPORT | Rounding makes a dose support floor appear smaller than itself |
+| EFA-084 | S3 | confirmed | seam | PLOT | A forest labels the guide's custom risk ratio as a difference |
+| EFA-086 | S3 | confirmed | seam | RESULT | A doubled trial projection still claims an interval for the original projection |
+| EFA-087 | S3 | confirmed | seam | LONG | The longitudinal table drops simultaneous limits that the point table exports |
 | EFA-013 | S4 | confirmed | seam | DOCS | Two examples print an outdated upper confidence limit |
+| EFA-044 | S4 | confirmed | seam | SUPPORT | Rounding makes a dose support floor appear smaller than itself |
 | EFA-065 | S4 | confirmed | seam | DOCS | The introductory assessment omits a deferred learner check |
 | EFA-066 | S4 | confirmed | seam | DOCS | The reading guide places the settings indicator in the wrong table |
 | EFA-067 | S4 | confirmed | seam | DOCS | The methods overview gives the wrong default for trials with external data |
@@ -97,10 +100,11 @@ I would not rely on a `supported` label alone for a high-stakes decision. In two
 | EFA-073 | S4 | confirmed | seam | RESULT | The identified-effect return annotation still omits the exact-time result |
 | EFA-074 | S4 | confirmed | seam | DOCS | The quickstart understates symmetric interval coverage by one saved case |
 | EFA-078 | S4 | confirmed | seam | DOCS | The foldwise DR-TMLE guide points to a retired pilot note on the pooled row |
+| EFA-085 | S4 | confirmed | seam | DOCS | The technical reference omits the explicit null needed to match log-transform p-values |
 
 **Finding map**
 
-E-001 → EFA-001 · D-001 → EFA-002 · C-001 → EFA-003 · A-003 → EFA-004 · G-001 → EFA-005 · H2-001 → EFA-006 · A-001 → EFA-007 · B3-001 → EFA-008 · B5-001 → EFA-009 · B6-001 → EFA-010 · C-002 → EFA-011 · G-002 → EFA-012 · A-002 → EFA-013 · B5-201 → EFA-014 · B3-201 → EFA-015 · R-101 → EFA-016 · B2-101 → EFA-017 · B3-101 → EFA-018 · C-101 → EFA-019 · H2-101 → EFA-020 · B6-101 → EFA-021 · B6-102 → EFA-022 · B6-103 → EFA-023 · D-002 → EFA-024 · F-001 → EFA-025 · F-002 → EFA-026 · F-003 → EFA-027 · D-004 → EFA-028 · D-006 → EFA-029 · R-102 → EFA-030 · R-103 → EFA-031 · R-104 → EFA-032 · D-003 → EFA-033 · D-005 → EFA-034 · D-007 → EFA-035 · D-008 → EFA-036 · D-009 → EFA-037 · D-010 → EFA-038 · D-011 → EFA-039 · D-012 → EFA-040 · R-105 → EFA-041 · R-106 → EFA-042 · R-107 → EFA-043 · R-108 → EFA-044 · R-109 → EFA-045 · R-110 → EFA-046 · R-111 → EFA-047 · R-112 → EFA-048 · D-013 → EFA-049 · R-113 → EFA-050 · D-014 → EFA-051 · D-015 → EFA-052 · D-016 → EFA-053 · E-002 → EFA-054 · E-003 → EFA-055 · D-017 → EFA-056 · D-018 → EFA-057 · D-019 → EFA-058 · D-020 → EFA-059 · D-021 → EFA-060 · D-022 → EFA-061 · C-102 → EFA-062 · C-103 → EFA-063 · E-004 → EFA-064 · A-101 → EFA-065 · A-102 → EFA-066 · A-103 → EFA-067 · C-104 → EFA-068 · C-105 → EFA-069 · C-106 → EFA-070 · C-107 → EFA-071 · A-104 → EFA-072 · A-105 → EFA-073 · A-106 → EFA-074 · D-023 → EFA-075 · D-024 → EFA-076 · D-025 → EFA-077 · D-026 → EFA-078 · G-003 → EFA-079 · G-004 → EFA-080 · G-005 → EFA-081 · G-006 → EFA-082 · R-X164-01 → EFA-083
+E-001 → EFA-001 · D-001 → EFA-002 · C-001 → EFA-003 · A-003 → EFA-004 · G-001 → EFA-005 · H2-001 → EFA-006 · A-001 → EFA-007 · B3-001 → EFA-008 · B5-001 → EFA-009 · B6-001 → EFA-010 · C-002 → EFA-011 · G-002 → EFA-012 · A-002 → EFA-013 · B5-201 → EFA-014 · B3-201 → EFA-015 · R-101 → EFA-016 · B2-101 → EFA-017 · B3-101 → EFA-018 · C-101 → EFA-019 · H2-101 → EFA-020 · B6-101 → EFA-021 · B6-102 → EFA-022 · B6-103 → EFA-023 · D-002 → EFA-024 · F-001 → EFA-025 · F-002 → EFA-026 · F-003 → EFA-027 · D-004 → EFA-028 · D-006 → EFA-029 · R-102 → EFA-030 · R-103 → EFA-031 · R-104 → EFA-032 · D-003 → EFA-033 · D-005 → EFA-034 · D-007 → EFA-035 · D-008 → EFA-036 · D-009 → EFA-037 · D-010 → EFA-038 · D-011 → EFA-039 · D-012 → EFA-040 · R-105 → EFA-041 · R-106 → EFA-042 · R-107 → EFA-043 · R-108 → EFA-044 · R-109 → EFA-045 · R-110 → EFA-046 · R-111 → EFA-047 · R-112 → EFA-048 · D-013 → EFA-049 · R-113 → EFA-050 · D-014 → EFA-051 · D-015 → EFA-052 · D-016 → EFA-053 · E-002 → EFA-054 · E-003 → EFA-055 · D-017 → EFA-056 · D-018 → EFA-057 · D-019 → EFA-058 · D-020 → EFA-059 · D-021 → EFA-060 · D-022 → EFA-061 · C-102 → EFA-062 · C-103 → EFA-063 · E-004 → EFA-064 · A-101 → EFA-065 · A-102 → EFA-066 · A-103 → EFA-067 · C-104 → EFA-068 · C-105 → EFA-069 · C-106 → EFA-070 · C-107 → EFA-071 · A-104 → EFA-072 · A-105 → EFA-073 · A-106 → EFA-074 · D-023 → EFA-075 · D-024 → EFA-076 · D-025 → EFA-077 · D-026 → EFA-078 · G-003 → EFA-079 · G-004 → EFA-080 · G-005 → EFA-081 · G-006 → EFA-082 · R-X164-01 → EFA-083 · C-108 → EFA-084 · C-109 → EFA-085 · C-110 → EFA-086 · C-111 → EFA-087
 
 ## Confidence scorecard
 
@@ -116,7 +120,7 @@ A “no” with insufficient evidence means I would withhold clearance. A journe
 | Missing outcomes and sampling weights | with stated caveats | B1 experimental, X151 risk remains | ordinary composite support exceeds measured targets | 200k × 150 core fits | B1, EFA-056 |
 | Two-phase, case-control and replicate designs | no | targeted regression and fixed ratio checks | Design I OR support and two evidence-page defects | no | R, EFA-057, EFA-058, EFA-059 |
 | Collaborative TMLE | no | no independent coverage | search warning correct, width misdescribed, stale limits | partial | EFA-047, EFA-076, EFA-077 |
-| Adaptive TMLE, trial augmentation | with stated caveats | single shifted control law, experimental | assessment overstates checks and S6 misstates its learner | no | EFA-008, EFA-015, EFA-018 |
+| Adaptive TMLE, trial augmentation | with stated caveats | single shifted control law, experimental | model inventory, S6 learner and transformed interval wording | no | EFA-008, EFA-015, EFA-018, EFA-086 |
 | Conditional and EP learners | with stated caveats | one arm pair, experimental | explicit pair needed | 300k × 300 | B2 |
 | Riesz estimation | no | arm count unavailable on checked call | guide conflicts with result and planning call | no | EFA-007, EFA-072 |
 | Stochastic, shift and incremental policies | no | shift pilot and fixed policy comparisons | support ignores shift size and density resolution on T21 | no | EFA-033, EFA-035 |
@@ -139,9 +143,9 @@ A “no” with insufficient evidence means I would withhold clearance. A journe
 | Marginal sensitivity and missingness tilts | with stated caveats | exact examples and catheterization crossings | zero or neutral settings agree | no | G |
 | Simulated confounding, tipping and other sensitivity | no | incomplete coverage | impossible tie sets | exponential table before refits | EFA-020 |
 | Refutation and negative controls | no | [12 screens and controls](external-follow-up-audit/G-results.md), only 10 untied null reassignments | density route gets a calibrated pass, conflicting null explanations | hospital default draws completed | EFA-012, EFA-079–082 |
-| Plots and annotations | no | checked arm direction and selected status notes | reference methods labeled TMLE | forest timed | EFA-004, EFA-021, EFA-062, B1, B5 |
+| Plots and annotations | no | checked arm direction and selected status notes | reference method and custom quotient labels | forest timed | EFA-004, EFA-021, EFA-062, EFA-084, B1, B5 |
 | Summaries, tables and persistence | with stated caveats | selected numeric round trips | control wording, E-value, adaptive form and cross-fitting advice | no | EFA-012, EFA-004, EFA-063, EFA-064 |
-| Contrasts, covariance and bands | no | fixed repeated-band comparisons | direct helper disagrees with fitted route, B6 drops band status | no | EFA-021–023, EFA-045, EFA-046 |
+| Contrasts, covariance and bands | no | fixed band and covariance comparisons | joint bounds or status lost in tables, transformed label and null problems | no | EFA-021–023, EFA-045, EFA-046, EFA-084–087 |
 | Documentation and installed package | no | consequential interpretation errors | partial runtime parity | no | EFA-007, EFA-013, EFA-004, EFA-005, EFA-015, EFA-065–067, EFA-074 |
 
 ## Findings
@@ -3697,6 +3701,150 @@ the genuine defaults. None corrects the cumulative-bound study page. See the [in
 
 ---
 
+### EFA-084: A forest labels the guide's custom risk ratio as a difference
+
+- **Severity:** S3
+- **Confidence:** confirmed
+- **Lens:** seam
+- **Area:** PLOT
+- **Component:** `result.contrast` to `plotting.forest`
+- **Location:** `src/cleverly/estimators/base.py:1044–1053,1076–1100`, `src/cleverly/inference/results.py:875–900,932–955`, `src/cleverly/plotting/_forest.py:47–63,127–144,200–223`.
+
+**What is wrong.** The [user guide](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/user-guide/inference.md#L295-L323) builds the quotient of two risks both directly and with a log transform. For the second construction, the forest prints “Difference” and the same tick label as an actual subtraction. There is no qualifying note on the ordinary fit.
+
+**Why it is wrong.** The [forest contract](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/plotting/_forest.py#L200-L223) distinguishes differences, ratios and means. The function returns the quotient on the reported scale. The transform determines the inference scale. The table stores `scale="difference"`, `interval_scale="log"` and `transform="log"`. The plot uses the default scale label even though the routine only knows the calculation is a smooth contrast. The transform-domain check suppresses an invalid zero reference but does not correct the label. Explicit ratio scale and a transform together are refused.
+
+**Reproduction.** From the audit directory run `python -u -B -I probes/C/postfit_scalar.py 6bb62fc8928806a2ce20b09c33ead45a108a10aa` at that release. The short example uses [the same helpers](external-follow-up-audit/probes/C/postfit_scalar.py) in an ordinary session. [Scalar line 2](external-follow-up-audit/runs/C/postfit-scalar.jsonl#L2), seed 47610, n = 1,200, three folds. The probe supplies the analytic gradient for the guide's function.
+
+```python
+from probes.C.postfit_scalar import point, figure, Transform, np
+r = point("means")
+names = ["ey[1]", "ey[0]"]
+logged = r.contrast(lambda x: x[0]/x[1], names, transform=Transform.log(),
+                    gradient=lambda x: np.array([1/x[1], -x[0]/x[1]**2]))
+diff = r.contrast(lambda x: x[0]-x[1], names, gradient=lambda x: np.array([1., -1.]))
+for e in (logged, diff, r.ratio(*names)):
+    print(figure(e))
+```
+
+| Calculation | Observed axis | Tick | Printed value |
+| --- | --- | --- | --- |
+| Custom quotient | Difference, linear | contrast(ey[1], ey[0]) | 1.541 [1.305, 1.819] |
+| Actual subtraction | Difference, linear | contrast(ey[1], ey[0]) | 0.155 [0.097, 0.212] |
+| Built-in RR | Ratio (log scale), log | rr | 1.541 [1.305, 1.819] |
+
+The capped, greedy and two-visit custom quotients also read “Difference” at 1.525, 1.517 and 1.99 respectively, including after loading the parent. The greedy plot properly withholds its interval.
+
+**Impact.** An exported figure can turn a multiplicative comparison into a purported additive effect. The displayed numbers agree with their calculations. The label is the defect. The caller can avoid it with `ratio`.
+
+**Suggested fix.** Use a neutral contrast label when the meaning of a user function is unknown. Show the built-in ratio route for a ratio plot in the example. A log interval alone cannot establish that the quantity is a ratio.
+
+**Related.** EFA-062 concerns the estimator name on a longitudinal reference fit. EFA-021 concerns dose band warnings. Neither addresses the reported quantity of a scalar contrast. See the [independent assessment](external-follow-up-audit/reviews/C-postfit-challenge.md).
+
+---
+
+### EFA-085: The technical reference omits the explicit null needed to match log-transform p-values
+
+- **Severity:** S4
+- **Confidence:** confirmed
+- **Lens:** seam
+- **Area:** DOCS
+- **Component:** transformed parameters and default Wald tests
+- **Location:** `docs/technical-reference/inference.md:1238–1255`, `src/cleverly/inference/results.py:827–831,865–900`, `src/cleverly/inference/influence.py:2351–2383,2460–2474`.
+
+**What is wrong.** The [technical reference](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/inference.md#L1238-L1255) says `Transform.log()` and `scale="ratio"` give the same p-value “bit for bit”. It omits the explicit common null used for this comparison. The next paragraph gives different defaults.
+
+**Why it is wrong.** A ratio defaults to 1. The transformed difference-scale call defaults to 0, where the log is undefined. The [actual test](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/tests/unit/test_contrast_conveniences.py#L614-L622) explicitly uses `logged.wald_test(null=1.0)`. The user guide correctly explains this restriction.
+
+**Reproduction.** Continue EFA-084, [scalar line 2](external-follow-up-audit/runs/C/postfit-scalar.jsonl#L2).
+
+```python
+declared = r.contrast(lambda x: x[0]/x[1], names, scale="ratio",
+                      gradient=lambda x: np.array([1/x[1], -x[0]/x[1]**2]))
+print(declared.pvalue, r.ratio(*names).pvalue, logged.wald_test(null=1.).pvalue)
+print(logged.to_frame()["p_value"])
+print(logged.pvalue)
+```
+
+The built-in ratio and explicit-null values are about 7.6307841e−7. The custom table has NaN and the last call raises `ValueError` with explicit-null advice. The worker used the built-in ratio as the numerical comparator. The direct `contrast(..., scale="ratio")` comparison is established here by the source's scale branch and test, without a separate worker call. No last-digit discrepancy is claimed.
+
+**Impact.** A reader expecting interchangeable default p-values can obtain a missing table cell or a failed access. The refusal is correct.
+
+**Suggested fix.** Qualify the p-value equivalence with the explicit common null of 1 in the reference and docstring.
+
+**Related.** C-108 concerns forest meaning. This qualification remains necessary even if plotting changes. See the [independent assessment](external-follow-up-audit/reviews/C-postfit-challenge.md).
+
+---
+
+### EFA-086: A doubled trial projection still claims an interval for the original projection
+
+- **Severity:** S3
+- **Confidence:** confirmed
+- **Lens:** seam
+- **Area:** RESULT
+- **Component:** adaptive TMLE smooth contrasts, support reason and forest notes
+- **Location:** `src/cleverly/estimators/atmle_result.py:491–532,826–842`, `src/cleverly/inference/results.py:875–899`, `src/cleverly/_support.py:253–311`, `src/cleverly/_inference_status.py:2057–2062`.
+
+**What is wrong.** A transformed estimate inherits the parent sentence “The interval covers the working-model projection of the trial effect.” It also retains the claim about covering the trial effect itself under the approximation condition. Both appear on the doubled contrast in `to_frame().support_reason` and `plotting.notes`.
+
+**Why it is wrong.** The [method](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/estimators/atmle_result.py#L491-L532) returns a function of the input with delta-method inference. For a projection θ and h(θ) = 2θ, the interval targets 2θ. It still depends on the selected working model. Copying the original unconditional target description changes the meaning of that interval. The experimental label and `working_model_projection` status themselves are appropriate.
+
+**Reproduction.** From the audit directory run `python -u -B -I probes/C/postfit_scalar.py 6bb62fc8928806a2ce20b09c33ead45a108a10aa` at that release. The short example uses [the same helpers](external-follow-up-audit/probes/C/postfit_scalar.py) in an ordinary session. [Scalar lines 7–8](external-follow-up-audit/runs/C/postfit-scalar.jsonl#L7-L8), seed 19, 200 trial members and 2,000 external controls, trial population for both forms.
+
+```python
+from probes.C.postfit_scalar import trial, figure, np
+for form in ("cv", "pooled"):
+    r = trial(form)
+    e = r.contrast(lambda x: 2*x[0], ["ate"], gradient=lambda x: np.array([2.]))
+    print(r["ate"].ci, e.ci, e.to_frame()["support_reason"].iloc[0], figure(e)["notes"])
+```
+
+| Form | Parent and interval | Doubled and interval |
+| --- | --- | --- |
+| CV | 0.648495 [0.361314, 0.938872] | 1.296991 [0.722627, 1.877745] |
+| Pooled | 0.657964 [0.373243, 0.945737] | 1.315929 [0.746487, 1.891474] |
+
+The identity control preserves the point, curve and variance. Doubling gives twice the point and curve, four times the variance and twice the endpoints. The explanation remains literal for the identity only. This is an algebraic target comparison. It provides no empirical coverage estimate.
+
+**Impact.** A reader given the derived result alone can attribute a rescaled or otherwise transformed interval to the original trial effect. The default tick `contrast(ate)` does not identify the multiplier.
+
+**Suggested fix.** Refer to the specified function of the projection in the derived reason, including the corresponding conditional interpretation for the same function of the trial effect. Retain the experimental status and approximation caution.
+
+**Related.** EFA-008 concerns assessment of the model inventory. EFA-015 and EFA-018 concern selective enrollment evidence. This result concerns neither model checks nor the study law. See the [independent assessment](external-follow-up-audit/reviews/C-postfit-challenge.md).
+
+---
+
+### EFA-087: The longitudinal table drops simultaneous limits that the point table exports
+
+- **Severity:** S3
+- **Confidence:** confirmed
+- **Lens:** seam
+- **Area:** LONG
+- **Component:** `LongitudinalResult.to_frame()`
+- **Location:** `src/cleverly/longitudinal/estimator.py:4041–4080` and `src/cleverly/estimators/base.py:1497–1533`.
+
+**What is wrong.** A three-plan result includes the simultaneous intervals in its summary and band object. The exported frame contains only the pointwise intervals. The corresponding point-treatment export includes both sets.
+
+**Why it is wrong.** The [longitudinal docstring](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/longitudinal/estimator.py#L4041-L4080) describes the columns as those a point-treatment fit reports under the same names. It builds rows from individual estimates. The [point implementation](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/estimators/base.py#L1525-L1533) also joins the result's simultaneous bounds by estimand. The [guide](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/user-guide/inference.md#L244-L272) distinguishes the pointwise and joint readings. Even if the docstring refers only to common column names, this is a sibling export inconsistency.
+
+**Reproduction.** From the audit directory run `python -u -B -I probes/C/postfit_scalar.py 6bb62fc8928806a2ce20b09c33ead45a108a10aa` at that release. The short example uses [the same helpers](external-follow-up-audit/probes/C/postfit_scalar.py) in an ordinary session. [Scalar lines 2, 3 and 5](external-follow-up-audit/runs/C/postfit-scalar.jsonl#L2-L5), seed 47610, `simultaneous=True` on each fit.
+
+```python
+from probes.C.postfit_scalar import point, panel
+for r in (point("means"), point("truncated"), panel()):
+    print(r.simultaneous.bands, r.to_frame(), r.summary())
+```
+
+For “always”, `ci_lower` and `ci_upper` are 0.572349 and 0.706380. The experimental simultaneous interval is [0.556340, 0.719702]. Neither `simultaneous_lower` nor `simultaneous_upper` appears on any panel row. Both columns match the band exactly for each point fit, including the experimental one. The difference holds before and after save/load. These data come from the completed scalar snapshot, independent of the trajectory error.
+
+**Impact.** A downstream table reader comparing several plans has no joint limits in the export and may use narrower individual intervals. The individual limits are correctly computed and labelled. The joint limits remain available from `result.simultaneous`.
+
+**Suggested fix.** Carry the band limits by parameter key and distinguish band support from individual support. Document the columns and expected treatment of any excluded row.
+
+**Related.** EFA-022 covers an exported dose band carrying only pointwise support. Here the longitudinal endpoints themselves are absent. EFA-046 concerns the support label of a separately constructed repeated band. See the [independent assessment](external-follow-up-audit/reviews/C-postfit-challenge.md).
+
+---
+
 ## Scale-envelope table
 
 The [algorithm derivations](external-follow-up-audit/H-theory.md) give the dimensions, paper sections and equations behind the estimator rows. These are grouped estimates of algorithmic work. For unmeasured methods the entries are planning dimensions only. A dash means unavailable. Journey sizes describe functional checks. Only the timed cells below have process-level measurements. Negative slopes for cached or short operations reflect noise and order effects. No hardware limit is inferred from them.
@@ -4598,7 +4746,7 @@ Run `python -B external-review/external-follow-up-audit/probes/R/variants.py` fo
 | [B4](external-follow-up-audit/B4.md) | Static and dynamic contrasts, SDR, regimen MSM, memory refusal, serialization | Absorbing death panel and small draw budgets at 50k | Full refutation calibration at 50k. |
 | [B5](external-follow-up-audit/B5.md) | Adjacent target times, tied competing risks, RMST, risk ratio selection, placebo, diagnostic reports, plots and serialization | — | Many distinct event times. The full 100k analysis used four tied times. |
 | [B6](external-follow-up-audit/B6.md) | Continuous shift, two bandwidths, simultaneous and pointwise table, plot, same-frame mediation request | — | Direct and indirect effects of the continuous dose remain unsupported. A separate binary program was estimated on the same frame. |
-| [C](external-follow-up-audit/C.md) | String, categorical, boolean, nullable and numeric treatment, weights × clusters, index, order, learner retention, Arrow and polars, [65 data and state checks](external-follow-up-audit/C-crossings-results.md) | [Longitudinal forest labels and adaptive IPTW settings](external-follow-up-audit/C-auxiliary-results.md) | [Repeated CV and pipeline checks](external-follow-up-audit/C-continuation.md) identified EFA-019. Other combinations of parallel settings remain open. |
+| [C](external-follow-up-audit/C.md) | String, categorical, boolean, nullable and numeric treatment, weights × clusters, index, order, learner retention, Arrow and polars, [65 data and state checks](external-follow-up-audit/C-crossings-results.md) | [Longitudinal forest labels and adaptive IPTW settings](external-follow-up-audit/C-auxiliary-results.md) | [Repeated CV and pipeline checks](external-follow-up-audit/C-continuation.md) identified EFA-019. [Post-fit tests](external-follow-up-audit/C-postfit-results.md) preserved all seven scalar snapshots and matched all six named refit estimate and SE pairs. A trajectory comparison failed inside the probe. Other parallel settings remain open. |
 | [D](external-follow-up-audit/D.md) | 459 registered rows, 157 study declarations and committed grids, individual T01.binary and T02.binary fits, [seven limit calls](external-follow-up-audit/D-limits-results.md) | [Specific targets](external-follow-up-audit/D-new-targets-results.md), [supplementary study checks](external-follow-up-audit/D-supplement-results.md) and [G10](external-follow-up-audit/runs/evidence/scope-g10.jsonl) | [Reconciled](external-follow-up-audit/D-verified.md) 164 nonliteral matches and 285 extra records. Public fits cover selected changes only. Static flags can include refused combinations. Bias and coverage simulations belong to E |
 | [E](external-follow-up-audit/E.md) | Ordinary point TMLE ATE, [width and site contrasts](external-follow-up-audit/E-stress-plus-main-results.md) and [25-covariate confirmation](external-follow-up-audit/reviews/E-plus-confirm-challenge.md) | Prior X151 fixes | Generalization to other estimands or methods requires separate laws and checks |
 | [F](external-follow-up-audit/F.md) | Point EIF, two-fold learner separation, [three pairs of public fits at different memory budgets](external-follow-up-audit/F-public-memory-results.md) | [Independent checks of 92 values, 62 controls and the held-survival gates](external-follow-up-audit/F-continuation.md), [review](external-follow-up-audit/reviews/F-evidence.md) | Ninth exploratory law, every gate mutation and remaining changed paths. Registered reruns excluded. |
