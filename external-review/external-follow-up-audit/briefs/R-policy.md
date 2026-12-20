@@ -14,7 +14,7 @@ coordinator supplies the full approved plans SHA as `REV`. Start in
 
 ```bash
 test "$(git rev-parse HEAD)" = "$REV" || exit 64
-bash briefs/short.sh policy-all "$REV" dosemsm,floor,ep,schedule,collision,withheld,frozen,derived,positivity
+bash briefs/short.sh policy-all "$REV" medreview,medscope,imports,dosemsm,floor,ep,schedule,collision,withheld,frozen,derived,positivity
 ```
 
 The common supervisor supplies Linux, Python 3.13, the locked editable dev
@@ -73,3 +73,22 @@ Resume only unstarted IDs on a fresh worker under a new job suffix, for example
 `policy-rest1`, with the same REV and a comma list of those IDs. Never repeat a
 finished or interrupted case to change a result, change settings, or make Git writes.
 The coordinator verifies and pushes checkpoints, handles cleanup and interprets results.
+
+## Independent checks added before first dispatch
+
+The three extra tasks use the same snapshot convention and recovery rules.
+Case caps now total 4,680 s.
+
+* medreview (300 s) uses [the independent witness](../reviews/R-mediation.py)
+  on synthetic binary inputs, seed 819. Compare native, result and generic
+  ratio inference. Inspect effect scales, reversed ratios and refused requests.
+* medscope (420 s) uses [the separate law check](../probes/R/mediation_scope.py)
+  with the pinned sampler and learners only, Git blob checked in dispatch.
+  One S0 draw and one S draw, seed 440062, n=2,000 each. No registered
+  commands, reference outputs, calibration, bias or repeated sampling. S0
+  lacks measured ratio rows. S carries them. Compare the two S0 fits including
+  their intervals, reverse the effect order to challenge the comparison and
+  check experimental odds ratios.
+* imports (60 s) runs [the inference lookup](../probes/A/contrast_path.py).
+  Verify each fully qualified name and the positive and absent controls.
+  Read status text as source evidence only unless a public consumer displays it.

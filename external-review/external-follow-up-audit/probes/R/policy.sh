@@ -3,7 +3,7 @@
 set -euo pipefail
 [[ $job =~ ^policy-[a-z0-9-]+$ ]] || exit 64
 assign=$3
-choice='(dosemsm|floor|ep|schedule|collision|withheld|frozen|derived|positivity)'
+choice='(medreview|medscope|imports|dosemsm|floor|ep|schedule|collision|withheld|frozen|derived|positivity)'
 pattern="^$choice(,$choice)*$"
 [[ $assign =~ $pattern ]] || exit 64
 archive="$HOME/policy"
@@ -17,6 +17,7 @@ declare -A rev=(
     [162]=90e70df234a0fdeb70d743d284a6d1c542a491e0
 )
 declare -A cap=(
+    [medreview]=300 [medscope]=420 [imports]=60
     [dosemsm]=720 [floor]=540 [ep]=300 [schedule]=300 [collision]=180
     [withheld]=600 [frozen]=420 [derived]=420 [positivity]=420
 )
@@ -38,10 +39,14 @@ policy_source() {
     timeout -k 5 60 git show "$sha:$dir/$stem.py" > "$archive/$stem.py"
 }
 
-for task in dosemsm floor ep schedule collision withheld frozen derived positivity; do
+for task in medreview medscope imports dosemsm floor ep schedule collision withheld frozen derived positivity; do
     if [[ ,$assign, != *",$task,"* ]]; then continue; fi
     if (( SECONDS + cap[$task] + 600 >= 6750 )); then exit 75; fi
     case "$task" in
+        medscope)
+            law=_mediation_static_law
+            timeout -k 5 60 git -C "$root" show "$pin:tests/studies/$law.py" > "$archive/$law.py"
+            test "$(git hash-object --no-filters "$archive/$law.py")" = aefbeb10da7fb99c1568f5b72b99312c3f25355a ;;
         dosemsm)
             policy_source 158 p10_labels
             for law in stratified_law stratified_alternating_law; do
@@ -59,6 +64,12 @@ for task in dosemsm floor ep schedule collision withheld frozen derived positivi
         positivity) policy_source 162 p08_positivity ;;
     esac
     if (( SECONDS + cap[$task] + 180 >= 6750 )); then exit 75; fi
-    one "policy-$task" "$out/$task" "${cap[$task]}" -I probes/R/policy.py "$task" "$archive" "$2"
+    case "$task" in
+        medreview) cli=(reviews/R-mediation.py) ;;
+        medscope) cli=(probes/R/mediation_scope.py "$archive") ;;
+        imports) cli=(probes/A/contrast_path.py) ;;
+        *) cli=(probes/R/policy.py "$task" "$archive" "$2") ;;
+    esac
+    one "policy-$task" "$out/$task" "${cap[$task]}" -I "${cli[@]}"
     test -z "$(git -C "$root" status --porcelain)"
 done
