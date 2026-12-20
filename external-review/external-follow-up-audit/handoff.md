@@ -36,7 +36,7 @@ and extended X193 for the same trial reporting cause. Keep all IDs stable.
 X202–X206 at 8e673e74022 for EFA-019 through 023 in report 81ea74adeb7.
 [PR #1739](https://github.com/esbraun/cleverly-beta-plans/pull/1739) merged
 X207 for EFA-024. [PR #1740](https://github.com/esbraun/cleverly-beta-plans/pull/1740)
-queues X208–X210 for EFA-025 through 027 at report 6095ab54f62.
+merged X208–X210 for EFA-025 through 027 at report 6095ab54f62.
 Next X211, order 194. Check current plans main first.
 
 - The interrupted work is preserved at 2ecef9f4e98. G.md supersedes G-startup.md.
@@ -73,7 +73,7 @@ Next X211, order 194. Check current plans main first.
   [the supervisor](briefs/G-group.sh). Check partials before any recovery.
   No confirmation authorization.
 - [Evidence wave](briefs/evidence.md) at a00696dcaf84a0fbe8d57ef8a4ec494fb4b87d30.
-  All 17 snapshots verified and pushed by df23421e682. Clean exit. [D
+  All 17 snapshots verified and pushed by df23421e682. Worker and disk removed. [D
   bootstrap](reviews/D-bootstrap.md) confirmed. Reconcile [D tables](runs/D-2/)
   and options further. [F checks](F-continuation.md) received [independent
   review](reviews/F-evidence.md). The three torch examples passed on both
@@ -83,7 +83,9 @@ Next X211, order 194. Check current plans main first.
 - X151 [main release](briefs/R-main-a.md) after independent acceptance of
   [the 54-fit excluded pilot](runs/R-primary-sampling/pilot) and both synthetic
   checks. Use the same frozen SHA as the evidence wave for all 70,100 attempts,
-  recovery and summaries. No confirmation until triggers and separate release.
+  recovery and summaries. The rmain-a assignment is active on a single worker
+  since 18:06 Pacific, expiring around 21:05. Check all snapshots and the
+  worker before any restart. No confirmation until triggers and separate release.
   A [fixed historical batch](briefs/historical.md) for X151, X152 and X156
   at fc095021685 awaits a separate two-hour assignment. Retrieve archived
   originals via the parent of each row's closing commit before deciding
