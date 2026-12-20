@@ -147,6 +147,9 @@ case "$job" in
     rscale-*) source probes/R/scale.sh ;;
     odds-*) source probes/R/odds.sh ;;
     recovered-*) source probes/R/recovered.sh ;;
+    scale-summary)
+        one h-release runs/H-ladder-2/release-early 120 probes/H1/axis_release.py
+        test "$(cat runs/H-ladder-2/release-early.status)" = 0 ;;
     scale2-*) limit_s=$3; source briefs/H-ladder-2.sh ;;
     scale1)
         mkdir runs/review1
