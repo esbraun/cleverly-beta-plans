@@ -1,0 +1,40 @@
+resampling seed 2026106001 expected baseline pass, larger corruption fail
+shift 0.0 all six accuracy and all three paired True True
+                                estimand    truth  mean_estimate  bias_se  coverage_se
+ate_regimen[arm1 vs arm0, relapse @ t=4] 0.003378       0.002430 0.000513     0.005638
+        cif_regimen[arm0, relapse @ t=4] 0.225856       0.226421 0.000360     0.005513
+        cif_regimen[arm1, relapse @ t=4] 0.229234       0.228852 0.000363     0.005251
+                                estimand  bias_ci_lower  bias_ci_upper  bias_margin  coverage  coverage_ci_lower  se_ratio_ci_lower  se_ratio_ci_upper  passed
+ate_regimen[arm1 vs arm0, relapse @ t=4]      -0.002271       0.000375     0.005129   0.94625           0.930036           0.945578           1.032465    True
+        cif_regimen[arm0, relapse @ t=4]      -0.000362       0.001493     0.003597   0.94875           0.932849           0.940997           1.030415    True
+        cif_regimen[arm1, relapse @ t=4]      -0.001319       0.000554     0.003630   0.95375           0.938503           0.954156           1.047265    True
+                                estimand  paired_ci_lower  paired_ci_upper  mean_margin  rmse_ratio_upper  coverage_difference_lower  calibration_excess_upper comparison_conclusion  passed
+ate_regimen[arm1 vs arm0, relapse @ t=4]        -0.000004         0.000006     0.003077          1.000408                     0.0000                  0.000246            equivalent    True
+        cif_regimen[arm0, relapse @ t=4]        -0.000005         0.000002     0.002158          1.000411                     0.0000                  0.000292            equivalent    True
+        cif_regimen[arm1, relapse @ t=4]        -0.000005         0.000002     0.002178          1.000435                    -0.0025                  0.000381            equivalent    True
+shift -0.0028 all six accuracy and all three paired True True
+                                estimand    truth  mean_estimate  bias_se  coverage_se
+ate_regimen[arm1 vs arm0, relapse @ t=4] 0.003378      -0.000370 0.000513     0.005700
+        cif_regimen[arm0, relapse @ t=4] 0.225856       0.227821 0.000360     0.005576
+        cif_regimen[arm1, relapse @ t=4] 0.229234       0.227452 0.000363     0.005351
+                                estimand  bias_ci_lower  bias_ci_upper  bias_margin  coverage  coverage_ci_lower  se_ratio_ci_lower  se_ratio_ci_upper  passed
+ate_regimen[arm1 vs arm0, relapse @ t=4]      -0.005071      -0.002425     0.005129  0.945000           0.928633           0.945578           1.032465    True
+        cif_regimen[arm0, relapse @ t=4]       0.001038       0.002893     0.003597  0.947500           0.931441           0.940997           1.030415    True
+        cif_regimen[arm1, relapse @ t=4]      -0.002719      -0.000846     0.003630  0.951875           0.936378           0.954156           1.047265    True
+                                estimand  paired_ci_lower  paired_ci_upper  mean_margin  rmse_ratio_upper  coverage_difference_lower  calibration_excess_upper comparison_conclusion  passed
+ate_regimen[arm1 vs arm0, relapse @ t=4]        -0.002804        -0.002794     0.003077          1.023334                  -0.010000                  0.000246            equivalent    True
+        cif_regimen[arm0, relapse @ t=4]         0.001395         0.001402     0.002158          1.014396                  -0.007500                  0.000292            equivalent    True
+        cif_regimen[arm1, relapse @ t=4]        -0.001405        -0.001398     0.002178          1.013038                  -0.008125                  0.000381            equivalent    True
+shift -0.01 all six accuracy and all three paired False False
+                                estimand    truth  mean_estimate  bias_se  coverage_se
+ate_regimen[arm1 vs arm0, relapse @ t=4] 0.003378      -0.007570 0.000513     0.007087
+        cif_regimen[arm0, relapse @ t=4] 0.225856       0.231421 0.000360     0.006023
+        cif_regimen[arm1, relapse @ t=4] 0.229234       0.223852 0.000363     0.006352
+                                estimand  bias_ci_lower  bias_ci_upper  bias_margin  coverage  coverage_ci_lower  se_ratio_ci_lower  se_ratio_ci_upper  passed
+ate_regimen[arm1 vs arm0, relapse @ t=4]      -0.012271      -0.009625     0.005129  0.911875           0.892056           0.945578           1.032465   False
+        cif_regimen[arm0, relapse @ t=4]       0.004638       0.006493     0.003597  0.938125           0.920950           0.940997           1.030415   False
+        cif_regimen[arm1, relapse @ t=4]      -0.006319      -0.004446     0.003630  0.930625           0.912631           0.954156           1.047265   False
+                                estimand  paired_ci_lower  paired_ci_upper  mean_margin  rmse_ratio_upper  coverage_difference_lower  calibration_excess_upper comparison_conclusion  passed
+ate_regimen[arm1 vs arm0, relapse @ t=4]        -0.010004        -0.009994     0.003077          1.158616                  -0.050625                  0.000246          inconclusive   False
+        cif_regimen[arm0, relapse @ t=4]         0.004995         0.005002     0.002158          1.091078                  -0.021875                  0.000292          inconclusive   False
+        cif_regimen[arm1, relapse @ t=4]        -0.005005        -0.004998     0.002178          1.086399                  -0.035625                  0.000381          inconclusive   False
