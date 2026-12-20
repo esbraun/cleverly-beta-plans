@@ -80,7 +80,15 @@ for name in ("cleverly", "numpy", "scipy", "pandas", "scikit-learn", "psutil", "
     except m.PackageNotFoundError: print(name, "absent")
 PY
 } > "$envfile"
-save_part environment "$envfile"
+if [[ $job == rmain-* ]]; then
+    # This is a single small preflight record. No worker may begin before it is backed up.
+    timeout -k 3 8 tar czf "$HOME/environment.tgz" "$envfile"
+    (cd "$HOME" && sha256sum environment.tgz > environment.sha256 &&
+      timeout -k 3 35 gcloud storage cp environment.tgz environment.sha256 "$dest/environment/" --if-generation-match=0)
+    echo "verified-upload environment"
+else
+    save_part environment "$envfile"
+fi
 
 one() {
     local part=$1 prefix=$2 limit=$3
