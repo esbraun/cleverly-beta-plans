@@ -1,0 +1,9 @@
+source point deb020c5374078171ab786c46465987ce01db3ba 5ae6c4487c0d9d8f34037b4156888febfb06c011
+X155-F4 expect RR default supported, appendix/fixed penalty/user sieve experimental
+lines ((1, 16), (18, 37), (48, 49), (51, 54))
+direct default RR                  rr     experimental  sparse_arm_plugin            The inverse-propensity weights of an arm this estimate reads sit on fewer effective rows than the arm support floor, where no registered stu
+direct appendix                    ate    experimental  sparse_arm_plugin            No registered study covers this configuration. Nearest row: RZ01 (riesz-point), differing on options (tuning='appendix'). The appendix tunin
+direct fixed penalty               ate    experimental  sparse_arm_plugin            No registered study covers this configuration. Nearest row: RZ01 (riesz-point), differing on options (tuning='user'). The inverse-propensity
+direct user sieve (kind sieve)     ate    experimental  sparse_arm_plugin            No registered study covers this configuration. Nearest row: RZ01 (riesz-point), differing on options (dictionary='declared_sieve'). The inve
+expect experimental RR fixed       rr     experimental  sparse_arm_plugin            No registered study covers this configuration. Nearest row: RZ01 (riesz-point), differing on options (tuning='user'). The inverse-propensity
+expect experimental RR inner2      rr     experimental  sparse_arm_plugin            No registered study covers this configuration. Nearest row: RZ01 (riesz-point), differing on options (tuning='user'). The inverse-propensity
