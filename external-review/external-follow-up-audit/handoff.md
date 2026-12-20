@@ -83,7 +83,9 @@ merged X277–280 at 36e234b7041. Report 266c64519c8 recorded 97.
 merged X281–283 at a626df872d1 from report b3aa1ab116f.
 [PR #1769](https://github.com/esbraun/cleverly-beta-plans/pull/1769)
 merged X284–285 and extended X221 at 7a6a1aa0bd4. Report 1cf74d377ae
-has 102 confirmed, including 22 S1 and six S2. Next X286, order 269. Check main first.
+reached 102. [PR #1770](https://github.com/esbraun/cleverly-beta-plans/pull/1770)
+merged X286–288 at 902b9722cf6. Report 2d6b6ff0f75 has 105 confirmed,
+including 25 S1, six S2, 60 S3 and 14 S4. Next X289, order 272. Check main first.
 
 - The interrupted work is preserved at 2ecef9f4e98. G.md supersedes G-startup.md.
   Keep Windows, [first Linux replay](runs/R-cloud/) and [independent witness](reviews/R/)
@@ -868,6 +870,31 @@ priority rows. EFA-088 / X271 (order 254) next. No new statistical verdicts.
   approved at 939a3b141bea0f24e3ff88d8a1b735065f4e264b, one hour
   efa-dec19-fg-cross-check with job fg-cross-check. Require 33 and 7
   records and independent warning review. Hold after any missing outputs.
+
+## December 20 · 04:00 Pacific
+
+- G primary longitudinal 0–624 ecb22f42cf8 verified all 625 files,
+  no failures, 38 packets, 3,698,680 KiB peak, spool 2.5 MiB. The final
+  625–1249 shard began 03:53:48. Use both readouts only after
+  reconciling the entire primary and an independent release.
+  X158 contrast passed 420 matched chunks at 666cec9b88f.
+- [Independent reproduction](DG-reproduction.md) at dae27763d33
+  verified four packets, 103 identical records. Confirmed G-007 and
+  D-034/035 as EFA-103–105. [F/G](FG-cross-check-results.md)
+  fa52ab456de verified three packets and all 40 lines. Both controls
+  and numerical checks passed on the stated paths.
+- [Post-fit smoke](H-post-smoke-results.md) 9b1dc4775fe, six verified
+  packets. L1 full refit per-fit ratios .96991 and .98022, excluded
+  cold checks only. All four completed workers above and disks gone.
+  Approved 66-cell scale-post-pilot from
+  9b1dc4775fe23d96614296a0cd58a8070783f0bd, three hours,
+  10,200 seconds capped by remaining lifetime less two minutes,
+  on efa-dec19-scale-post-pilot. Preserve underscores in object names.
+  Keep the two 10k L1 refutations and all main work held separately.
+  [Implementation review](reviews/H-post-main-implementation.md)
+  requires changes before the new supervisor is used for pricing or
+  timing. Recheck amended code and synthetic controls before release.
+  [Revised design](briefs/H-post-main-design.md) remains the basis.
 
 ## Outstanding
 
