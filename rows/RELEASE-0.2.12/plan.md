@@ -13,7 +13,7 @@ GitHub, not from TRACKER alone.
 
 | # | condition | how it is checked |
 | --- | --- | --- |
-| G1 | X151, the last open December audit row (X145-X183), is closed: `close-row X151` merged, its F5 (0.2.12 multiplier re-selection) and F18 (calibrated variance propensity) library PRs merged with their registered studies | X151 in `archive/INDEX.md`; its PRs merged (`gh api` search `X151`) |
+| G1 | X151's last library PR is merged: calibrated variance propensity (F18), the reselected sparse-arm multiplier (F5) and the registered `sparse-arm-support` revision. Eric (card, 2026-12-20 21:44Z): X151's library-wide regeneration (about 2,000-2,400 core-h) runs **after** 0.2.12, so X151 stays open; the records it moves ship as reruns pending (as in 0.2.11), listed from that PR's body under Known limitations | the PR merged on main (X151 thread messages this thread) |
 | G2 | External follow-up audit rows (X184 onward, 2026-12-19) do **not** hold 0.2.12 (Eric's card, 2026-12-20 18:52Z, "Ship after X151 closes"). Their open S1/S2 findings are listed under Known limitations; fixes merged before the cut ship | TRACKER's external-audit table at the cut |
 | G3 | Every December audit blocker and major has its fix merged or a named owner (unchanged from 0.2.11 G2/G8; the rows other than X151 closed with this checked) | archive entries X145-X183 |
 | G4 | `tests/canonical/reruns-pending.md`: every row either removed by its registration or disclosed in Known limitations | the file at the cut |
@@ -24,7 +24,7 @@ and anything else outside the audit. What has merged at the cut ships, with its 
 
 ## 2. Gate status
 
-2026-12-20 18:40Z: **hold**. X151 is running the F5 re-selection (two Sonnet runners, about
+2026-12-20 21:50Z: G1 narrowed to X151's last library PR (Eric 21:44Z); X151 steps left: selection run (to about 05Z 12-21), declaration and review, registered run (GCP), library PR. 18:40Z: **hold**. X151 is running the F5 re-selection (two Sonnet runners, about
 105 core-h, from 16:35Z), then the registered run, review and library PR. G2 settled (Eric 18:52Z).
 Docs build (`-W`) passes on the draft branch. Main is at `e42b72ba6` (#1227, 12-19 19:21Z); 67 PRs merged since v0.2.11 (#1155-#1230).
 Four rerun-pending rows remain (`two_phase_tmle`, `ltmle_few_cluster`, `adaptive_iptw_pairing`,
