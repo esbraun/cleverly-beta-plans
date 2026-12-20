@@ -110,7 +110,7 @@ one() {
         sleep 0.25
     done
     wait "$child" || { local code=$?; if [[ $rc == 0 ]]; then rc=$code; fi; }
-    if [[ $job == dose-pilot || $job == rmid-* || $job == res-early-* ]] && kill -0 -- "-$child" 2>/dev/null; then
+    if [[ $job == dose-pilot || $job == rmid-* || $job == res-early-* || $job == res-late-* ]] && kill -0 -- "-$child" 2>/dev/null; then
         # GNU timeout --foreground stops the parent only. This group is the isolated probe.
         kill -KILL -- "-$child" 2>/dev/null || true
         if [[ $rc == 0 ]]; then rc=78; fi
@@ -198,6 +198,7 @@ case "$job" in
     long-sampling-*) source briefs/R-long-sampling.sh ;;
     long-*) source probes/R/long.sh ;;
     policy-*) source probes/R/policy.sh ;;
+    res-late-*) source probes/R/res_late.sh ;;
     res-early-*) source probes/R/res_early.sh ;;
     rmid-*) source probes/R/res_mid.sh ;;
     rsearch-*) source probes/R/search_warning.sh ;;
