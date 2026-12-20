@@ -176,6 +176,9 @@ case "$job" in
         export PYTHONPATH="$root:$root/src"
         one repeat-band runs/R-verify/repeat-band 420 reviews/band-repeat.py
         test "$(cat runs/R-verify/repeat-band.status)" = 0 ;;
+    rhc-diagnostic)
+        one rhc-diagnostic runs/G-worked/rhc-diagnostic 420 probes/G/rhc_diagnostic.py
+        test "$(cat runs/G-worked/rhc-diagnostic.status)" = 0 ;;
     pension-reader)
         one pension-reader runs/G-worked/pension-reader 1200 probes/G/worked.py pension
         one rhc runs/G-worked/rhc 420 probes/G/rhc_worked.py
