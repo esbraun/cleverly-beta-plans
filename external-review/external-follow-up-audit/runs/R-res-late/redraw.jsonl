@@ -1,0 +1,7 @@
+{"task": "redraw", "event": "start", "elapsed": 0.003276913000007653, "ceiling": 12884901888}
+{"task": "redraw", "event": "archive", "elapsed": 1.7728519810000023, "name": "redraw", "args": [1], "edits": ["100_000, 11", "range(3)"]}
+{"task": "redraw", "event": "default", "elapsed": 2.309173651000009, "family": 11, "chosen": 8800, "uncapped": 1.4858555536}
+{"task": "redraw", "event": "draws", "elapsed": 3.1253497330000073, "rows": 10000, "arms": 2, "draws": 8800, "seconds_priced": 1.4858555536}
+threads=1 call 0: 0.8s draws=8800 reference=randomization rows=11
+{"task": "redraw", "event": "metrics", "elapsed": 3.4155160010000145, "rss": 501882880, "counts": {"default_draws": 1, "_smd_null_draws": 1}, "seconds": {"default_draws": 2.4670000016158156e-05, "_smd_null_draws": 0.8160173409999913}, "learner_seconds_sum": 0, "learner_seconds_union": 0.0, "calls": 0, "fit_calls": 0, "fit_rows": 0, "fit_seconds": 0, "predict_calls": 0, "predict_rows": 0, "predict_seconds": 0, "predict_proba_calls": 0, "predict_proba_rows": 0, "predict_proba_seconds": 0}
+{"task": "redraw", "event": "end", "elapsed": 3.4155632419999904}
