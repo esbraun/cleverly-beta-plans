@@ -921,6 +921,30 @@ priority rows. EFA-088 / X271 (order 254) next. No new statistical verdicts.
   Recheck F12 reason visibility, F6 equal40 and F17 mixed-law labeling.
   Preserve original scripts. Supersede the unstarted variants after review.
 
+## December 20 · 04:20 Pacific
+
+- All [G primary](briefs/G-band-read-release.md) windows verified on the
+  committed tree at e6bb2051c5fa5d8e9dda270b4a26ed9ab16b0324.
+  L1 contributed 33 packets with all 625 hashes, zero failures,
+  2,800,696 KiB peak and 2.3 MiB staging. All three workers and
+  disks removed. Two independently preflighted one-hour readouts
+  next in order PJ1 then LJ1. No inference from partial records.
+  X158 contrast through 756 verified at d53278180e8.
+- Initial H supervisor check [546 records](runs/H-post-main/scale-post-main-check-a/check.jsonl)
+  c472e475586, three verified packets, no stderr, all 544 keys in order
+  and [three boundary checks](runs/H-post-main/scale-post-main-check-a/boundaries.txt)
+  passed. Worker and disk gone. No timing approval. [Reader review](reviews/H-post-routes.md)
+  led to amendments 9893166b20d. Further scheduling and RAM corrections
+  in progress. Recheck the revised code and prospective commands
+  independently. Keep earlier check separate. Hold H2 through pilot
+  and prerequisite review. Protect remaining resources for both
+  validity and the two joint default calls within the released limits.
+- [Historical review](reviews/R-open-0406.md) and report corrections
+  335f9ffc8a0. Superseding variants 67c7414a7e3162917920186228e28b691654cf0f
+  await independent review, as do the proposed X151-F6 comparisons.
+  Historical-a at fc095021685 retired unstarted. No repeat of any
+  original primary study.
+
 ## Outstanding
 
 [Coverage review through EFA-048](reviews/protocol-gaps.md) distinguishes
