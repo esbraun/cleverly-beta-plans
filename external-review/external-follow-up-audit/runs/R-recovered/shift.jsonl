@@ -1,0 +1,9 @@
+source shift 81584c74933f4fd95ac02c747edf2aa71f974aee eba3cb2e3582dd80b67dbddf158a49fe6277f869
+X146-F8 expect finite public shift fits. Inspect labels and SE alongside p13.
+lines ((1, 14), (17, 25))
+logistic OK
+        estimand       psi       support                                                                                                                                                                                       support_reason support_evidence   std_err  ci_lower  ci_upper  p_value  scale interval_scale
+0  ey_policy[up]  0.714128  experimental  No registered study covers this configuration. Nearest row: T22 (policy-point-mtp), differing on splitting, options (density_bins='rule' and density_learner='learned' and density_learner_family).                   0.008915   0.69634  0.731276      0.0  level    range_logit
+default OK
+        estimand       psi       support                                                                                                                                                                                       support_reason support_evidence   std_err  ci_lower  ci_upper  p_value  scale interval_scale
+0  ey_policy[up]  0.714114  experimental  No registered study covers this configuration. Nearest row: T22 (policy-point-mtp), differing on splitting, options (density_bins='rule' and density_learner='learned' and density_learner_family).                   0.008919  0.696317   0.73127      0.0  level    range_logit
