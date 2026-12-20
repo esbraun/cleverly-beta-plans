@@ -74,8 +74,11 @@ at 821f19aefc0. EFA-083 at e5ab983fe24 has X266 via
 [PR #1763](https://github.com/esbraun/cleverly-beta-plans/pull/1763)
 at 429b1d80021. EFA-084–087 at 3d4520eafd0
 have X267–X270 via [PR #1764](https://github.com/esbraun/cleverly-beta-plans/pull/1764)
-at 02e4bfebb86. 87 confirmed, including 18 S1 and six S2.
-Next X271, order 254. Check main first.
+at 02e4bfebb86. [PR #1765](https://github.com/esbraun/cleverly-beta-plans/pull/1765)
+merged X271–272 at 386ca60ac60. [PR #1766](https://github.com/esbraun/cleverly-beta-plans/pull/1766)
+merged X273–276 and extended X221 at a37d289317a. Report cc021842e8f
+has 93 confirmed, including 22 S1 and six S2.
+Next X277, order 260. Check main first.
 
 - The interrupted work is preserved at 2ecef9f4e98. G.md supersedes G-startup.md.
   Keep Windows, [first Linux replay](runs/R-cloud/) and [independent witness](reviews/R/)
@@ -746,6 +749,24 @@ priority rows. EFA-088 / X271 (order 254) next. No new statistical verdicts.
   the conditional readers, B2 d, scale and historical releases distinct.
   Scale-buffer is pending. The [dispatch index](briefs/dispatch-0200.md)
   predates these completions.
+
+## December 20 · 02:52 Pacific
+
+- [Exact checks](CD-reproduction.md) through 1ab2b8497fa verified four
+  packets, 42 matching records. See EFA-090–093 and EFA-038. Worker
+  and disk gone. Supplementary [survival](briefs/D-survival-scope.md)
+  support-survival at 81178e6427cc7fdb2fa59be46727a173fb6b07b8 and
+  independent support-surv-review at e8608e1c598e75185081bdd305fa6cf4c7935ae3
+  cleared for one hour each. Use distinct efa-dec19- prefixes.
+- A recovery c67f86c2d06 verified five packets and all four ends,
+  both runtime passes complete, all 15 source exclusions intact. Each
+  77-call map exited 2 on the same four cases. Review these and nested
+  discrepancies. Worker and disk removed. Exclude the interrupted object from all comparisons.
+- A4 matched through 2,604, live 2,620 at d5732b7ba9f. L1 mediation
+  completed at 008bed00173, warm 421.69 seconds. Last imed in progress.
+  [Journey checks](briefs/C-journey.md) job journey-checks
+  at 3f869ddefe99bc5fa777f65eea611cda48cf7997 for one hour,
+  then survival before the G primary. No blanket restarts.
 
 ## Outstanding
 
