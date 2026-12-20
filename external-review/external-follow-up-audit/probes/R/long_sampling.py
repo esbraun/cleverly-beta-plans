@@ -124,9 +124,13 @@ def reading(e):
                 continue
             raise AssertionError((field, e.inference))
     assert se > 0 and lo < hi
+    curve = np.asarray(e.influence_curve, float)
+    squares = (curve - curve.mean())**2
+    rel_sd = float(squares.std() / squares.mean() / np.sqrt(curve.size))
     return dict(psi=float(e.psi), plugin=[float(se), float(lo), float(hi)],
                 issued=shown, status=str(e.inference), scale=str(e.interval_scale),
-                label=e.support.label, row=e.support.row, reason=e.support.reason)
+                label=e.support.label, row=e.support.row, reason=e.support.reason,
+                variance_rel_sd=rel_sd)
 
 
 def capture(info, start, fit, extract):

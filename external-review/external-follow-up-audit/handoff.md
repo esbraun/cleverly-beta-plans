@@ -43,8 +43,11 @@ merged X211 and X212 for EFA-028 and 029 at report aac4f3f6430.
 merged X213 for EFA-030 at report 8f829393a2b.
 [PR #1743](https://github.com/esbraun/cleverly-beta-plans/pull/1743) merged
 X214 and X215 for EFA-031 and EFA-032 at report 162943571b9. [PR #1744](https://github.com/esbraun/cleverly-beta-plans/pull/1744) merged
-X216 through X221 for EFA-033 through EFA-038 at report 71154cb5136. Total 38.
-Next X222, order 205. Check current plans main first.
+X216 through X221 for EFA-033 through EFA-038 at report 71154cb5136.
+[PR #1745](https://github.com/esbraun/cleverly-beta-plans/pull/1745) merged
+X222 through X227 for EFA-039 through EFA-044 at report 2b5193422aa.
+X228 and X229 cover EFA-045 and EFA-046 at report f566821c734.
+Next X230, order 213. Check current plans main first.
 
 - The interrupted work is preserved at 2ecef9f4e98. G.md supersedes G-startup.md.
   Keep Windows, [first Linux replay](runs/R-cloud/) and [independent witness](reviews/R/)
@@ -76,7 +79,8 @@ Next X222, order 205. Check current plans main first.
   96fac3c47ba. GN finished cleanly and the worker and disk were removed.
   All 500 survival indices complete, 67 verified backups at 53b279bfddf.
   GS worker and disk removed. Three summary jobs finished on GCP, zero exits,
-  four verified packets at 46abf5d69f5. Review the outputs before deciding on confirmation.
+  four verified packets at 46abf5d69f5. Summary worker and disk removed. See
+  [G results](G-results.md). Independent review agreed, no confirmation.
   Compare every incremental private packet with runs/G-main per
   [the supervisor](briefs/G-group.sh). Check partials before any recovery.
   No confirmation authorization.
@@ -92,9 +96,9 @@ Next X222, order 205. Check current plans main first.
   c6c9dff629c5c7a5a1b67cd413f7d788ad0c48e1 for the alias and support witnesses,
   independent attempts and the fixed-input band witness. Six packets verified and worker removed.
   See [D reconciliation](D-verified.md) and [review](reviews/D2.md). D-011 and
-  D-012 independently confirmed S3 provenance, awaiting integration. No repeats.
+  D-012 independently confirmed S3 provenance, EFA-039 and EFA-040. No repeats.
   [B2 pilot approved](briefs/B2-pilot-release.md) at 2fb314e5492c3bc909265f550d3012e6298f16b4,
-  unstarted. Hold main pending pilot and another release.
+  pilot only, in progress from 19:17 Pacific, three hours. Hold main pending pilot and another release.
 - X151 [main release](briefs/R-main-a.md) after independent acceptance of
   [the 54-fit excluded pilot](runs/R-primary-sampling/pilot) and both synthetic
   checks. Use the same frozen SHA as the evidence wave for all 70,100 attempts,
@@ -104,12 +108,19 @@ Next X222, order 205. Check current plans main first.
   Only tail15 has triggered
   [4R confirmation](briefs/R-confirm-release.md) so far. Independently approved,
   completed using the verified wrapper at 783d6805a5f, 23 packets, 320 chunks.
-  The separate 16,000 attempts gave 14,995 covered, clear alarm. No further runs. See [main results](R-primary-results.md) and [review](reviews/X151.md).
-  Next run [independent verification](reviews/X151-verify.md)
-  on a full checkout including both sets. Use job verify-sampling, one hour. Run the [reviewed fixed diagnostics](reviews/band-repeat.md)
-  after that read-only tally on the same machine. Use 1e-12 relative tolerance for
-  the leverage reversal, match member statuses, draws and endpoints for G44.
-  No inference about coverage or fitted engine behavior from generic helpers.
+  The separate 16,000 attempts gave 14,995 covered, clear alarm. No further runs.
+  Worker and disk removed. See [main results](R-primary-results.md) and [review](reviews/X151.md).
+  Verify-sampling (3aaa6ccb397) stopped on interleaving in concurrent stdout.
+  Preserved the failure. Required repeat-band checks had not yet started. The
+  first setup-only attempt to run the remainder lacked shell variable base.
+  Used the existing worker, environment and pinned one function with base set
+  to the audit directory to complete them once. Three packets verified. Worker
+  and disk removed. [Band results](Band-results.md) scoped to non-indexed helpers.
+  [Verification-only retry](reviews/X151-verify.md) with the revised token and
+  serial hash comparisons independently reviewed at ef60069f114. No repeats of
+  any fit. All 1,722 chunks and 86,100 attempts verified at 68719d32bb7.
+  [Independent tally](runs/R-verify/tally.jsonl) confirms decisions. Zero unexpected
+  statuses and no pending confirmation. Both backups verified.
   A [fixed historical batch](briefs/historical.md) for X151, X152 and X156
   at fc095021685 awaits a separate two-hour assignment. Retrieve archived
   originals via the parent of each row's closing commit before deciding
@@ -120,25 +131,31 @@ Next X222, order 205. Check current plans main first.
   includes the independent mediation, S0 and import checks before the archive
   cases. All 13 backups saved at 4c3aab919b7. Worker and disk removed.
   [Independent S1 confirmation](reviews/R-mediation.md) for interventional
-  ratios without Z. Integrate R-105 and remaining policy checks and prioritize.
+  ratios without Z. [Policy results](R-policy-results.md) integrated as EFA-041 to 044.
   [Historical resource pilots](briefs/R-scale.md) cleared independent review at
   cc075c982eafd9c40a3ba14da19d9d3093ab4b24. First 18 checks only, one hour,
   unstarted. Check stage records and stderr even on zero exit. The original rank
   instrumentation starts after planning. No planning peak conclusion.
   [X158 excluded dose pilot](briefs/R-dose-release.md) approved at
   7956b9081a8211ce0807d8f1ace4e8edd73caeee. Include archived X158
-  probes and studies/a1 in the sparse plans checkout. No main release.
+  probes and studies/a1 in the sparse plans checkout. All 56 pilot attempts completed,
+  outputs at f4a595d449f, worker and disk removed. Read-only dose-summary next.
+  No main release.
   [R-long](briefs/R-long.md) at 6463a64f87 needs two hours on its own worker.
 - The [second timing ladder](briefs/H-ladder-2.md) cleared review for controls
   and early batch only at 200b0c4459. Use 788fe1b41a00a224c0bc7f066ae5b2f068dba4b2,
   which additionally checks environment equality, handles unique environment
   records on replacement and requires the coordinator gate on recovery. The 15 control
   records passed at 95907542be. Early batch completed, all 48 cells passed exit and record checks.
-  50 verified packets. Worker and disk removed. Scale summary on GCP from
-  f0ef6ad62c5ed172477564bd23d8228e3bdef984. No later assignment until early results reviewed.
-- G summaries require all 4,100 verified records. Use the commands in G-main
-  through [G-summary.sh](briefs/G-summary.sh) from a full results checkout.
-  Check nominal survival comparisons separately from screening thresholds.
+  50 verified packets. Worker and disk removed. The GCP release check completed
+  at 0bc12a44e9e2fdcda41dd8d7fdd9bdd5878dbd74. Two verified backups. Worker and
+  disk removed. Independent review released learn-mid (16 cells, started at
+  19:22 Pacific) and light-wide (38 cells) from this commit on separate 3-hour
+  workers. See [scale decisions](H-ladder-results.md). No edge or joint release
+  without the [midpoint check](briefs/H-ladder-mid-review.md) and review.
+- [Longitudinal pilot](briefs/R-long-sampling.sh) still in design. Do not run
+  pending independent review. The remaining fixed replays, notebook and
+  resource pilots stay queued behind the current assignments.
 
 ## Outstanding
 

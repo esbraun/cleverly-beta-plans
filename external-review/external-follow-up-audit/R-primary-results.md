@@ -163,4 +163,9 @@ X151-F18 limit](../library-audit-2026-12-06/findings/X151-F18.md), and cannot
 by itself isolate the cause or validate another method. Including the separate
 tail15 confirmation brings the total to 86,100 attempts in 1,722 chunks,
 excluding the pilot. The [independent numerical tally](reviews/X151-verify.md)
-is in progress. These results use the saved driver summaries.
+reconstructed 254 groups and 28 primary comparisons across 1,722 chunks and
+86,100 attempts. [The final record](runs/R-verify/tally.jsonl#L133) confirms
+seven clear alarms, four inconclusive comparisons, zero invalid or unexpected
+cases and no pending confirmations. The first verifier stopped on interleaved
+stdout. The revised check reconciled the concurrent messages to the serial
+verification logs and saved file hashes. No draws were repeated.
