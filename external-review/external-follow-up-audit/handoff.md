@@ -1276,6 +1276,10 @@ Plans #1781 and #1782 merged through X305. The [threshold review](reviews/R-thre
 
 #135 at 097a23e2019 completed, 9 verified packets, all four prefixes matched, no Python or outstanding transfer. VM and disk removed. [B2 review](B2-wide-refute-results.md) reconciles 248 learner calls, descriptive only. #181 launched and dispatched at released 4be041379c16faae41df02788242d03fdb5db824, 23 VM-hours left after reservation. #66 four joint cells delivered, #36 paired checkpoints active. [Protocol](reviews/protocol-gap-review.md) and [integrity](reviews/report-integrity.md) reviews are snapshots. The report now includes 13 reproduction inserts, p13 correction, updated scorecard and [post-fit supplement](H-tool-readiness.md). Refresh scale and replay coverage after each remaining return.
 
+## 09:49 Pacific, December 20
+
+#181 H2 final 1599b1eaf28 two packets verified, complete with 420 unmeasured. [Independent review](reviews/H-post-final-challenge.md) and documented §7 exceptions in report. #36 both Twins streams c4383b184f6 each 22 cells with setup drift only, all 56 prefixes matched, 59 verified transfers. #47 79ed71547cd fixed six replays plus control, eight verified packets. All three workers and disks removed. #48 choice and #49 panel dispatched from approved 251857bbd2d5599d0267abddac1e5afbc23a1aac. #66 active. Remaining 17 VM-hours for #50–54, #59, #67, #130, #142, #174, #176 then #177 and #182. No discretionary reruns.
+
 ## Outstanding
 
 [Coverage review through EFA-048](reviews/protocol-gaps.md) distinguishes
