@@ -1,0 +1,4 @@
+{"J": 10, "rep": 0, "expected": "one possible subset per row or guard", "outcome": [true, true], "requests": 10, "largest": [[512, 200], 819200, 1], "budget": 268435456, "base": 270635008, "peak": 285982720, "seconds": 0.510551061000001}
+{"J": 10, "rep": 1, "expected": "one possible subset per row or guard", "outcome": [true, true], "requests": 10, "largest": [[512, 200], 819200, 1], "budget": 268435456, "base": 270659584, "peak": 288083968, "seconds": 0.5048445909999941}
+{"J": 10, "rep": 2, "expected": "one possible subset per row or guard", "outcome": [true, true], "requests": 10, "largest": [[512, 200], 819200, 1], "budget": 268435456, "base": 270659584, "peak": 288083968, "seconds": 0.5030526529999975}
+{"J": 10, "rep": 3, "expected": "one possible subset per row or guard", "outcome": [true, true], "requests": 10, "largest": [[512, 200], 819200, 1], "budget": 268435456, "base": 270659584, "peak": 288083968, "seconds": 0.5042821480000015}
