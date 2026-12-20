@@ -1,5 +1,11 @@
 # Audit handoff · 2026-12-19–20
 
+## Closeout · December 20, 10:54 Pacific
+
+**Execution ended. No active workers, disks or unreserved launcher hours.** This entry supersedes all earlier launch instructions, outstanding lists and provisional findings counts below. All original checkpoints and partials remain evidence. Do not restart prior assignments. See the [report](../external-follow-up-audit-findings.md), [scope by historical ID](reviews/R-final-limits.md) and [post-fit ledger](H-post-final-results.md).
+
+The report records 126 confirmed causes, including 26 critical, eight major, 76 moderate and 16 minor. [Independent review index](reviews/protocol-gap-review.md) covers the 34 critical or major findings. Priority rows X184 through X309 correspond to EFA-001 through EFA-126 by ID. [X309](https://github.com/esbraun/cleverly-beta-plans/pull/1787) separates the BRR refusal guidance from X278. The prior release queue entry keeps position 292. See [audit PR #1731](https://github.com/esbraun/cleverly-beta-plans/pull/1731) for final check and merge status. No library changes in this workstream.
+
 ## Execution
 
 The 15 independent desktop workstreams have been archived. Do not recreate them or ask the
@@ -1293,7 +1299,7 @@ GCP execution has ended. The launcher reserved its last VM-hour for #142. The fi
 - #59 four packets. #67 eight packets including the failed LightGBM loader. No light1 or light2 retry. A continuation shell selected an incorrect setup line and stopped before any case. Corrected that selection, verified syntax and absence of starts, then executed the untouched four CatBoost controls under the [reviewed conditions](reviews/H-threads-resume.md). Preserve all negative statuses. #142 three packets, both 13-line streams and manifests matched. Earlier overlength label preview refused before reservation, then original brief label used.
 - #1783, #1785 and #1786 merged through X308, covering EFA-123–125. Reconcile the final BRR guidance review before report closure.
 
-## Outstanding
+## Historical outstanding list · superseded
 
 [Coverage review through EFA-048](reviews/protocol-gaps.md) distinguishes
 assigned work from outstanding checks. Review wording and known support

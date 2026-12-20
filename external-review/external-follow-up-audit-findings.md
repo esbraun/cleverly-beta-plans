@@ -5,9 +5,9 @@
 - cleverly-tmle commit: e42b72ba6b8aea7dde178f4c02ab8eb85654a62e
 - PyPI version checked: 0.2.11 in A. All other probes used the pinned 0.2.11 source.
 - Machine: Windows 11 build 26300, 10 cores / 16 logical processors, 31.7 GiB RAM. Python 3.13.18, NumPy 2.5.5, pandas 3.1.2, SciPy 1.18.1, scikit-learn 1.10.0, CatBoost 1.2.10, LightGBM 4.7.0, PyArrow 26.0.1, polars 2.2.0, matplotlib 3.11.2. Native BLAS, MKL and OpenMP threads set to 1.
-- Continuation: Debian 12 x86-64, eight vCPUs, 32 GiB, one thread per numerical library. See [independent replay](external-follow-up-audit/runs/wave-hospital.txt), [hospital environment](external-follow-up-audit/runs/B1-1/packages.txt) and [pages](external-follow-up-audit/runs/wave-pages.txt) for separate package versions.
+- Continuation: Debian 12 x86-64, eight vCPUs, 32 GiB, one thread per numerical library except for the declared [thread controls](external-follow-up-audit/H-threads-results.md). See [independent replay](external-follow-up-audit/runs/wave-hospital.txt), [hospital environment](external-follow-up-audit/runs/B1-1/packages.txt) and [pages](external-follow-up-audit/runs/wave-pages.txt) for separate package versions.
 - Workstreams: A, B1–B6, C–G, H1, H2 and R. The coordinator and in-session reviewers used GCP workers for the continuation. See [coverage](#coverage) for departures from the original assignments.
-- Time spent: about 1.5 hours for the initial pass, then 18 hours 45 minutes through 10:52 Pacific on December 20. The coverage table records which checks are complete and where work remains.
+- Time spent: about 1.5 hours for the initial pass, then 18 hours 47 minutes through 10:54 Pacific on December 20. The coverage table records which checks are complete and where work remains.
 
 ## Summary
 
@@ -4458,7 +4458,7 @@ Line 66 uses `TimeToEvent(time="t", event="event", treatment="A", baseline=("u",
 
 **Second paired example.** Line 45 on the frame with Y missing when D is zero, continuous d and `missingness="D"`, uses `ModifiedTreatmentPolicyEffect((Shift(0.,cap=None), Shift(.17,cap=2.7)))`. TMLE lists no condition and refuses under X53. `cross_fit=False` plans four fits. Both Riesz paths plan, 40 analytic and 730 direct. This confirms the actual X53 boundary in `capabilities.md:180–185` and `estimators/tmle.py:6022–6023`. The issue is the missing hint.
 
-**Additional flags.** Line 44 missing binary ATE defaults refuse for C-TMLE (X51) and DR (F21), without the per-arm OAT or in-sample guidance in the catalog. See `estimators/tmle.py:6141–6152` and `estimators/drtmle.py:1824`. Line 47 Riesz on a continuous outcome refuses for missing bounds but `riesz/adapters.py:445–447` returns `MethodAvailability("riesz_tmle", True, None)`. [X150-F7](library-audit-2026-12-06/findings/X150-F7.md) concerned the other three methods. Their bounds and no-split fixes now work. Do not transfer the no-split remedy to direct Riesz, which refuses it. The generic targeting issue is already EFA-072. These three specific remedies were not tested here.
+**Additional flags.** Line 44 missing binary ATE defaults refuse for C-TMLE (X51) and DR (F21), without the per-arm OAT or in-sample guidance in the catalog. See `estimators/tmle.py:6141–6152` and `estimators/drtmle.py:1824`. Line 47 Riesz on a continuous outcome refuses for missing bounds but `riesz/adapters.py:445–447` returns `MethodAvailability("riesz_tmle", True, None)`. [X150-F7](library-audit-2026-12-06/findings/X150-F7.md) concerned the other three methods. Their bounds and no-split fixes now work. Do not transfer the no-split remedy to direct Riesz, which refuses it. The generic targeting issue is already EFA-072. The [supplement](external-follow-up-audit/A-availability-supplement-results.md) reached plans for all three alternatives on different fixtures in both builds. They remain untested on the original inputs.
 
 **BRR qualification.** Line 49 foldwise DR fails the leave-two-out check at `estimators/_strata.py:421–438`. The realized two folds are consistent with the BRR cap at `data-design.md:665–667`. Foldwise DR needs three (`estimators/drtmle.py:891–898`). More observations in the same two PSUs per stratum cannot restore a third fold. A [different paired-PSU declaration](external-follow-up-audit/A-availability-supplement-results.md) produced a pooled plan on both installations. See EFA-126 for the separate refusal text. Retain this as a conditional case, without extrapolating ordinary random fold failures to a catalog defect.
 
@@ -5896,7 +5896,7 @@ Both [checkout](external-follow-up-audit/runs/A-availability-resume/map-source.j
 
 The [supplement](external-follow-up-audit/briefs/A-availability-supplement.md) used `bash briefs/short.sh a-availability-supplement 43cafadcab43c9ce8f36f5cb39e2291454003b7e`, seed 72116243 and [1,280 different rows](external-follow-up-audit/probes/A/availability_supplement.py#L30-L51). With the same PSU pairing and [DRTMLEMethod(reduced_crossfit="pooled")](external-follow-up-audit/probes/A/availability_supplement.py#L157-L161), [checkout](external-follow-up-audit/runs/A-availability-supplement/source.jsonl#L12) and [wheel](external-follow-up-audit/runs/A-availability-supplement/wheel.jsonl#L12) both returned two outer folds, one repeat, two arms and a nonexact plan of 616 fits including up to 612 reduction fits. Neither reported warnings or input changes. This separate fixture did not test default DR again.
 
-See the [independent review](external-follow-up-audit/A-availability-supplement-results.md).
+See the [independent review](external-follow-up-audit/reviews/A-BRR-adjudication.md) and the [alternate planning checks](external-follow-up-audit/A-availability-supplement-results.md).
 
 **Impact.** A survey analyst can pursue costly data collection within the sampled primary units without changing the refusal. The request stops safely and one usable alternative is already named. No incorrect estimate or unsupported coverage conclusion was observed.
 
@@ -6829,6 +6829,8 @@ Run `python -B external-review/external-follow-up-audit/probes/R/variants.py` fo
 | X182-F18 | [Replay](external-follow-up-audit/R-final-slice-results.md) No. Count alone demotes both readings at 200. | No at the 799/800 boundary or after moving one row. | — |
 
 ## Coverage
+
+The continuation used the existing budget-controlled GCP launcher for computation. The last approved reservation exhausted the VM-hour allocation. All workers and disks were removed. No completed case was repeated to improve a result. The scope below distinguishes failures, smaller pilots, early stops, unstarted cases and incomplete ladders. [Historical limits](external-follow-up-audit/reviews/R-final-limits.md) and [post-fit dispositions](external-follow-up-audit/H-post-disposition-review.md) give the boundaries of those comparisons.
 
 | workstream | covered in depth | skimmed | not covered (and why) |
 | --- | --- | --- | --- |
