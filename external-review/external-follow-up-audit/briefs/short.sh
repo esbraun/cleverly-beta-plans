@@ -130,6 +130,7 @@ case "$job" in
         test "$(cat runs/R-dose/smoke.status)" = 0 ;;
     rmain-*) source briefs/R-windows.sh ;;
     scope) source briefs/scope.sh ;;
+    b2-wide-*) source briefs/B2-wide-release.sh ;;
     b2-pilot-*) source briefs/B2-supervisor.sh ;;
     evidence) source briefs/evidence.sh ;;
     support-*) source briefs/support.sh ;;
