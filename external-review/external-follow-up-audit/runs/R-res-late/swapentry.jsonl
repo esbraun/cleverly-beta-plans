@@ -1,0 +1,44 @@
+{"task": "swapentry", "event": "start", "elapsed": 0.0032062399999972513, "ceiling": 12884901888}
+{"task": "swapentry", "event": "archive", "elapsed": 1.7682169469999849, "name": "swap", "args": [500], "edits": ["warnings.simplefilter(\"ignore\")", "import _law as L", "r.diagnostics.learners(plan_only=True)", "print(f\"plan {c.name}: refits={c.refits} {c.reading[:120]}\")", "r.diagnostics.learners(checks=(check,), random_state=0)"]}
+n=500 fit 0.2s
+{"task": "swapentry", "event": "preview", "elapsed": 2.125446492000009, "name": "calibration", "refits": 0, "text": "1 tested model(s), Bonferroni family: outcome: slope 1.003 (interval 0.784 to 1.222).", "detail": []}
+{"task": "swapentry", "event": "preview", "elapsed": 2.1254830720000086, "name": "overfit_gap", "refits": 1, "text": "Plans 1 refit.", "detail": []}
+{"task": "swapentry", "event": "preview", "elapsed": 2.125496561999995, "name": "drift", "refits": 80, "text": "Plans 10 to 80 refits, stopping when the Delta(0.5) interval is 0.05 SE wide or less.", "detail": []}
+{"task": "swapentry", "event": "preview", "elapsed": 2.125508621999984, "name": "swaps", "refits": 9, "text": "Plans 9 refits (default library, GLM). Its refits make 2,340 candidate fits of the default learner library, where one fit of yours makes 30 learner fits. Their time is not priced.", "detail": []}
+{"task": "swapentry", "event": "preview", "elapsed": 2.1255208219999986, "name": "ratio_balance", "refits": 0, "text": "Plans the balance moments of every policy component; no refit.", "detail": []}
+{"task": "swapentry", "event": "enter", "elapsed": 2.128371082000001, "phase": "calibration", "rss": 280203264}
+{"task": "swapentry", "event": "leave", "elapsed": 2.1319047030000036, "phase": "calibration", "wall": 0.0008271300000046722, "rss_peak": 280203264, "delta": 0, "counts": {}, "seconds": {}, "learner_seconds_sum": 0, "learner_seconds_union": 0.0, "calls": 0, "fit_calls": 0, "fit_rows": 0, "fit_seconds": 0, "predict_calls": 0, "predict_rows": 0, "predict_seconds": 0, "predict_proba_calls": 0, "predict_proba_rows": 0, "predict_proba_seconds": 0}
+calibration: 0.0s refits=0 logistic fits=0
+{"task": "swapentry", "event": "enter", "elapsed": 2.1345844829999976, "phase": "overfit_gap", "rss": 280203264}
+{"task": "swapentry", "event": "refit", "elapsed": 2.140410664000001, "phase": "overfit_gap", "index": 0}
+{"task": "swapentry", "event": "leave", "elapsed": 2.1726448910000045, "phase": "overfit_gap", "wall": 0.035245677000006026, "rss_peak": 280203264, "delta": 0, "counts": {"returned": 1}, "seconds": {}, "learner_seconds_sum": 0, "learner_seconds_union": 0.0, "calls": 0, "fit_calls": 0, "fit_rows": 0, "fit_seconds": 0, "predict_calls": 0, "predict_rows": 0, "predict_seconds": 0, "predict_proba_calls": 0, "predict_proba_rows": 0, "predict_proba_seconds": 0}
+overfit_gap: 0.0s refits=1 logistic fits=3
+{"task": "swapentry", "event": "enter", "elapsed": 2.175335971999999, "phase": "drift", "rss": 280203264}
+{"task": "swapentry", "event": "refit", "elapsed": 2.1822773829999846, "phase": "drift", "index": 0}
+{"task": "swapentry", "event": "refit", "elapsed": 2.2827995939999823, "phase": "drift", "index": 1}
+{"task": "swapentry", "event": "refit", "elapsed": 2.394311227000003, "phase": "drift", "index": 2}
+{"task": "swapentry", "event": "refit", "elapsed": 2.5051221500000054, "phase": "drift", "index": 3}
+{"task": "swapentry", "event": "refit", "elapsed": 2.6055992109999977, "phase": "drift", "index": 4}
+{"task": "swapentry", "event": "refit", "elapsed": 2.714364534999987, "phase": "drift", "index": 5}
+{"task": "swapentry", "event": "refit", "elapsed": 2.8264049599999908, "phase": "drift", "index": 6}
+{"task": "swapentry", "event": "refit", "elapsed": 2.9384548159999895, "phase": "drift", "index": 7}
+{"task": "swapentry", "event": "refit", "elapsed": 3.038869898999991, "phase": "drift", "index": 8}
+{"task": "swapentry", "event": "refit", "elapsed": 3.137217220999986, "phase": "drift", "index": 9}
+{"task": "swapentry", "event": "refit", "elapsed": 3.242388135999988, "phase": "drift", "index": 10}
+{"task": "swapentry", "event": "refit", "elapsed": 3.3539278009999975, "phase": "drift", "index": 11}
+{"task": "swapentry", "event": "refit", "elapsed": 3.4633080060000054, "phase": "drift", "index": 12}
+{"task": "swapentry", "event": "refit", "elapsed": 3.562197588999993, "phase": "drift", "index": 13}
+{"task": "swapentry", "event": "refit", "elapsed": 3.6734864240000036, "phase": "drift", "index": 14}
+{"task": "swapentry", "event": "refit", "elapsed": 3.7873452729999997, "phase": "drift", "index": 15}
+{"task": "swapentry", "event": "refit", "elapsed": 3.8984308, "phase": "drift", "index": 16}
+{"task": "swapentry", "event": "refit", "elapsed": 4.009147458000001, "phase": "drift", "index": 17}
+{"task": "swapentry", "event": "refit", "elapsed": 4.1217856359999985, "phase": "drift", "index": 18}
+{"task": "swapentry", "event": "refit", "elapsed": 4.229781502999998, "phase": "drift", "index": 19}
+{"task": "swapentry", "event": "leave", "elapsed": 4.348010732000006, "phase": "drift", "wall": 2.169929979000017, "rss_peak": 280203264, "delta": 0, "counts": {"returned": 20}, "seconds": {}, "learner_seconds_sum": 0, "learner_seconds_union": 0.0, "calls": 0, "fit_calls": 0, "fit_rows": 0, "fit_seconds": 0, "predict_calls": 0, "predict_rows": 0, "predict_seconds": 0, "predict_proba_calls": 0, "predict_proba_rows": 0, "predict_proba_seconds": 0}
+drift: 2.2s refits=20 logistic fits=600
+{"task": "swapentry", "event": "enter", "elapsed": 4.350724052999993, "phase": "swaps", "rss": 280203264}
+{"task": "swapentry", "event": "refit", "elapsed": 4.3827533310000035, "phase": "swaps", "index": 0}
+{"task": "swapentry", "event": "leave", "elapsed": 4.3855709409999974, "phase": "swaps", "wall": 0.03205310800001371, "rss_peak": 280203264, "delta": 0, "counts": {}, "seconds": {}, "learner_seconds_sum": 0, "learner_seconds_union": 0.0, "calls": 0, "fit_calls": 0, "fit_rows": 0, "fit_seconds": 0, "predict_calls": 0, "predict_rows": 0, "predict_seconds": 0, "predict_proba_calls": 0, "predict_proba_rows": 0, "predict_proba_seconds": 0}
+{"task": "swapentry", "event": "stop", "elapsed": 4.385603150999998, "where": "first swap refit"}
+{"task": "swapentry", "event": "metrics", "elapsed": 4.388397142000002, "rss": 280432640, "counts": {"returned": 21}, "seconds": {}, "learner_seconds_sum": 0, "learner_seconds_union": 0.0, "calls": 0, "fit_calls": 0, "fit_rows": 0, "fit_seconds": 0, "predict_calls": 0, "predict_rows": 0, "predict_seconds": 0, "predict_proba_calls": 0, "predict_proba_rows": 0, "predict_proba_seconds": 0}
+{"task": "swapentry", "event": "end", "elapsed": 4.388426971999991}
