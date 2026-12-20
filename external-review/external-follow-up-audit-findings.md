@@ -37,11 +37,14 @@ I would not use a `supported` label alone to authorize a high-stakes decision. I
 | EFA-021 | S3 | confirmed | seam | PLOT | Dose plot notes omit the experimental band warning |
 | EFA-022 | S3 | confirmed | seam | RESULT | The dose table exports band bounds with only the pointwise support label |
 | EFA-023 | S3 | confirmed | seam | SUPPORT | The dose band credits a pointwise tail scenario with measuring simultaneous coverage |
+| EFA-025 | S3 | confirmed | validity | STUDY | The survival evidence table omits a bias tolerance larger than the relapse effect |
+| EFA-026 | S3 | confirmed | seam | DOCS | Four survival pages mark calibration thresholds as unused despite a binding failure |
+| EFA-027 | S3 | confirmed | validity | STUDY | The joint-coverage control can pass with zero gain from the band |
 | EFA-013 | S4 | confirmed | seam | DOCS | Two examples print an outdated upper confidence limit |
 
 **Finding map**
 
-E-001 → EFA-001 · D-001 → EFA-002 · C-001 → EFA-003 · A-003 → EFA-004 · G-001 → EFA-005 · H2-001 → EFA-006 · A-001 → EFA-007 · B3-001 → EFA-008 · B5-001 → EFA-009 · B6-001 → EFA-010 · C-002 → EFA-011 · G-002 → EFA-012 · A-002 → EFA-013 · B5-201 → EFA-014 · B3-201 → EFA-015 · R-101 → EFA-016 · B2-101 → EFA-017 · B3-101 → EFA-018 · C-101 → EFA-019 · H2-101 → EFA-020 · B6-101 → EFA-021 · B6-102 → EFA-022 · B6-103 → EFA-023 · D-002 → EFA-024
+E-001 → EFA-001 · D-001 → EFA-002 · C-001 → EFA-003 · A-003 → EFA-004 · G-001 → EFA-005 · H2-001 → EFA-006 · A-001 → EFA-007 · B3-001 → EFA-008 · B5-001 → EFA-009 · B6-001 → EFA-010 · C-002 → EFA-011 · G-002 → EFA-012 · A-002 → EFA-013 · B5-201 → EFA-014 · B3-201 → EFA-015 · R-101 → EFA-016 · B2-101 → EFA-017 · B3-101 → EFA-018 · C-101 → EFA-019 · H2-101 → EFA-020 · B6-101 → EFA-021 · B6-102 → EFA-022 · B6-103 → EFA-023 · D-002 → EFA-024 · F-001 → EFA-025 · F-002 → EFA-026 · F-003 → EFA-027
 
 ## Confidence scorecard
 
@@ -71,6 +74,7 @@ A “no” with insufficient evidence means I would withhold clearance. A journe
 | Continuous survival, competing risks and RMST | no | two supported risks can collapse to the later one | duplicate time keys | 100k × 1, four event times | EFA-014 |
 | Auxiliary IPW, adaptive IPTW, g-computation, parametric g-formula | no | no independent clearance | partial inventory only | no | A |
 | Ingestion, learners and execution options | with stated caveats | checked changes of representation | label failures and nested pipeline crashes | no | EFA-003, EFA-011, EFA-019 |
+| Registered evidence, eight studies | with stated caveats | 92 primary values agree within numerical precision, 61 of 62 controls distinguish the matched positive | survival table omissions and stale threshold notes | outside this check | EFA-025, EFA-026, EFA-027 |
 | Support and interval status | no | misses outcome tails, correction setting and bootstrap count | see grid below | no | EFA-001, EFA-002, EFA-024 |
 | Diagnostics, validation and assessment | with stated caveats | no overall clearance from model inventory | first call can dominate | exceeded fit | EFA-008, EFA-006 |
 | Balance, positivity and influence | with stated caveats | descriptive in pilots | check effective sizes | no | B1 |
@@ -1173,6 +1177,118 @@ Both returned `supported`, “measures this band (scenario binary, tail)” and 
 
 ---
 
+### EFA-025: The survival evidence table omits a bias tolerance larger than the relapse effect
+
+- **Severity:** S3
+- **Confidence:** confirmed
+- **Lens:** validity
+- **Area:** STUDY
+- **Component:** Held point-treatment survival, competing events, relapse at visit four
+- **Location:** `tests/studies/evidence/document.py:35–45,193–210`, `tests/studies/evidence/inference.py:272–296`, `tests/studies/evidence/performance.py:171–236`, `tests/studies/evidence/comparison.py:218–239,365–376`. [Accuracy against known truth](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/point-treatment-survival.md#accuracy-against-known-truth), lines 55–67.
+
+**What is wrong.** The accuracy table prints `_interval(row.bias_ci_lower, row.bias_ci_upper)` and a pass without the truth or the absolute margin. For the difference in relapse incidence the allowed bias is ±.005129 against an effect of +.003378. A reader cannot see from the table that the tolerance exceeds the entire effect.
+
+**Why it is wrong.** [How to read these studies](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/how-to-read.md#the-verdict-rules) defines the SD-based rules honestly. The page lists 0.25 empirical SD for bias and 0.15 pooled SD for agreement. Neither value tells a reader the resolution for this specific contrast. The [benchmarking guide](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/development/method-benchmarking.md#independent-statistical-evidence) asks for a practical equivalence margin. A change of .0028 fits inside both margins. The paired margin .003077 is smaller than the target. The stated rules do not promise relative accuracy or establish the sign of the effect.
+
+**Reproduction.** Run `python -B probes/F/evidence_replay.py "$SRC"` from the audit directory with the pinned checkout at `$SRC`. [Full probe](external-follow-up-audit/probes/F/evidence_replay.py) and [gate output](external-follow-up-audit/runs/evidence/verdicts.jsonl). The core operation on the six committed implementation-by-estimand rows per draw for visit-four relapse is
+
+```python
+# STUDY.resampling_seed = 2026106001. Start each shift from the same records.
+for delta in (0., -.0028, -.010):
+    rows = cell.copy()
+    for prefix, k in (("ate_regimen", 1.), ("cif_regimen[arm0", -.5), ("cif_regimen[arm1", .5)):
+        sel = (rows.implementation == "cleverly") & rows.estimand.str.startswith(prefix)
+        for key in ("estimate", "inference_estimate", "ci_lower", "ci_upper"):
+            rows.loc[sel, key] += k * delta
+    rows["covered"] = ((rows.ci_lower <= rows.truth) & (rows.truth <= rows.ci_upper)).astype(int)
+    perf = independent_performance_tests(rows, record=STUDY, n_jobs=1)
+    pair = equivalence(rows, summarize(rows), perf, record=STUDY, n_jobs=1)
+    print(perf.passed.all(), pair.passed.all())
+```
+
+| Contrast shift | Mean | 99% bias interval | Coverage (MCSE) | All six accuracy / three paired gates pass |
+| --- | ---: | --- | --- | --- |
+| 0 | .002430 | [−.002271, .000375] | .94625 (.00564) | yes / yes |
+| −.0028 | −.000370 | [−.005071, −.002425] | .94500 (.00570) | yes / yes |
+| −.010 | −.007570 | [−.012271, −.009625] | .91188 (.00709) | no / no |
+
+The 1,600 fixed draws at n = 2,000 retain the same bias MCSE of .000513. As expected, the original passes and the larger corruption fails. With the small shift, the coverage lower bound .928633 clears .90 and the SE-ratio interval [.94558, 1.03247] lies inside [.80, 1.20]. The paired difference interval [−.002804, −.002794] fits inside ±.003077. The RMSE ratio upper 1.0233, coverage difference lower −.0100 and excess calibration upper .000246 clear 1.10, −.025 and .05 respectively. The two arms still subtract to the contrast. The R estimates are unchanged.
+
+**Impact.** The table's pass cannot establish accuracy at the scale of this small clinical contrast. The negative shifted mean is within one MCSE of zero. This is a deterministic test of the verdict's resolution, with no claim of a reversed population sign or a defect in the original fit.
+
+**Suggested fix.** Show the target and absolute tolerance beside each accuracy row and flag contrasts whose tolerance spans the null. Use a separately declared, better resolved contrast for any claim about direction.
+
+**Related.** None. The [deep review](codex-deep-review-findings.md#L954) discusses the general margins. This check tests a concrete change to both arms and the paired verdict.
+
+---
+
+### EFA-026: Four survival pages mark calibration thresholds as unused despite a binding failure
+
+- **Severity:** S3
+- **Confidence:** confirmed
+- **Lens:** seam
+- **Area:** DOCS
+- **Component:** Point-treatment survival, ordinary, cross-fitted, policy and hazard studies
+- **Location:** [Ordinary, Measured values](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/point-treatment-survival.md#measured-values), lines 231–235. [Cross-fitted, Measured values](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/cross-fitted-point-treatment-survival.md#measured-values), lines 113–117. [Policies, Measured values](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/point-treatment-survival-policies.md#measured-values), lines 144–148. [Hazard, Measured values](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/point-survival-hazard.md#measured-values), lines 203–207.
+
+**What is wrong.** All four pages say “No cell of this study reads it” for each endpoint of the coverage and SE calibration bands.
+
+**Why it is wrong.** `tests/studies/point_survival_properties.py:644–661` and `point_survival_crossfit_properties.py:295–301` both call the shared rule, as do `tests/studies/point_survival_policies_properties.py:286` and `tests/studies/point_survival_hazard_properties.py:549`. The table refresh at `tests/studies/evidence/document.py:1753–1765` copies the old source description with `match.group('source')` when updating the numeric values. In `tests/studies/evidence/property_verdicts.py:1517–1533` positives read `ratio.within(*margins.calibration_se_ratio)` and coverage containment. Joint coverage also reads the coverage band at lines 967–975.
+
+**Reproduction.** From the library root run `rg -n 'weighted_t5__correctly_specified|No cell of this study reads it' docs/technical-reference/method-evidence/point-treatment-survival.md`. Compare `tests/canonical/point_survival/properties.csv:26` with the declared bounds in `tests/studies/evidence/registry.py:55–59`. Deterministic check, no sampling:
+
+```python
+from random import seed
+seed(417)
+print(.92 <= .942058 <= .968892 <= .98, .93 <= .980745 <= 1.076249 <= 1.07)
+print(.90 <= .929985 <= 1.020392 <= 1.10, .90 <= .999952 <= 1.001453 <= 1.10)
+```
+
+Expected if unused, removing the SE-ratio check leaves the decision unchanged. Actual results are `True False` and `True True`. Only that upper endpoint turns the cell red. The ordinary page itself explains this at lines 190–201. The cross-fitted page applies the same bands at lines 55–62.
+
+**Impact.** Readers get contradictory accounts of why the weighted cell failed. Its documented owner `X13-finite-sample` and verdict stand.
+
+**Suggested fix.** Derive threshold-use statements from each declared property rule and check them against the study's actual verdict path.
+
+**Related.** None for the text error. The recorded red cell is already owned.
+
+---
+
+### EFA-027: The joint-coverage control can pass with zero gain from the band
+
+- **Severity:** S3
+- **Confidence:** confirmed
+- **Lens:** validity
+- **Area:** STUDY
+- **Component:** Ordinary survival-curve LTMLE, all reported parameters
+- **Location:** `tests/studies/evidence/property_verdicts.py:919–925,967–975,3180–3194`, `tests/unit/test_method_evidence.py:2064–2080`, `tests/canonical/ltmle_survival/properties.csv:41–42`. [Theory properties](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/ordinary-survival-curve-longitudinal-tmle.md#theory-properties), lines 113–116, 168–183.
+
+**What is wrong.** The rule says the control shows the band's wider critical value “does work on these laws”. Its control accepts `coverage.high < 1.0 - margins.alpha`. Its positive accepts containment in [.92, .98]. The rules overlap.
+
+**Why it is wrong.** The same coverage record can satisfy both sides. Neither clause measures improvement over the other. This matters to the control's explanatory claim even with fully correct implementation of both marginal tests.
+
+**Reproduction.** Run `python -B probes/F/evidence_laws.py "$SRC"`. The [transcript](external-follow-up-audit/runs/evidence/laws.jsonl) reports `CONTROL EXCEPTION simultaneous_coverage all_reported__pointwise_joint_control True True`. This is the equivalent check on the exact published endpoints:
+
+```python
+import csv, random
+random.seed(417)
+with open("tests/canonical/ltmle_survival/properties.csv") as f:
+    for r in csv.DictReader(f):
+        if r["cell"].startswith("all_reported__"):
+            lo, hi = float(r["coverage_ci_lower"]), float(r["coverage_ci_upper"])
+            print(r["role"], .92 <= lo <= hi <= .98, hi < .95)
+```
+
+Observed `control False True` and `positive True True`. A control meant to establish added benefit should lose that verdict when given the positive band's own outcomes. Copying the positive outcomes into both roles gives identical intervals [.92389, .93734] and zero gain, yet both clauses hold. This is an exact counterexample to the two decision rules, independent of file integrity checks.
+
+**Impact.** The actual 9,600 paired fits at n = 2,000 show .93083 joint band coverage (MCSE .00259) versus .72292 for the pointwise control (MCSE .00457, 99% interval [.71099, .73462]). The observed improvement is clear. The control rule alone cannot guarantee it. The page already explains the shortfall from .95 and the switch to 10,000 Mammen multipliers. This finding concerns the control's ability to reject a zero gain.
+
+**Suggested fix.** Require a positive lower bound on the paired coverage gain if claiming added coverage, or describe only the two separate coverage tests. Isolate the scale before attributing a gain solely to the critical value.
+
+**Related.** The [previous deep review](codex-deep-review-findings.md#L948) covers the former Rademacher band's red cell. No previous ID for the overlapping control.
+
+---
+
 ### EFA-013: Two examples print an outdated upper confidence limit
 
 - **Severity:** S4
@@ -2095,7 +2211,7 @@ Run `python -B external-review/external-follow-up-audit/probes/R/variants.py` fo
 | [C](external-follow-up-audit/C.md) | String, categorical, boolean, nullable and numeric treatment, weights × clusters, index, order, learner retention, Arrow and polars | — | [Repeated CV and pipeline checks](external-follow-up-audit/C-continuation.md) identified EFA-019. Other combinations of parallel settings remain open. |
 | [D](external-follow-up-audit/D.md) | 459 registered rows, 157 study declarations and committed grids, individual T01.binary and T02.binary fits | Earlier audit and limits by relevant topic, default expressions and route-specific caveats | No full runtime sweep or independent semantic validation of every law, alias, composite citation or interacting default. Static flags can include refused combinations. Bias and coverage simulations belong to E |
 | [E](external-follow-up-audit/E.md) | Ordinary point TMLE ATE, inference stress checks | Prior X151 fixes | Generalization to other estimands or methods requires separate laws and checks |
-| [F](external-follow-up-audit/F.md) | Point EIF, two-fold learner separation and controls | Nine truth paths, signed identities, margins, committed controls | Independent full integration of all nine laws, every gate mutation, all recently changed paths. Registered runs excluded. |
+| [F](external-follow-up-audit/F.md) | Point EIF, two-fold learner separation and controls | [Independent checks of 92 values, 62 controls and the held-survival gates](external-follow-up-audit/F-continuation.md), [review](external-follow-up-audit/reviews/F-evidence.md) | Ninth exploratory law, every gate mutation and remaining changed paths. Registered reruns excluded. |
 | [G](external-follow-up-audit/G.md) | Binary point ATE, benchmark, negative controls and E-value worked examples | refutation guide and point calibration study | Reviewed [refutation study](external-follow-up-audit/briefs/G-main.md) underway. No full replication of the 401(k) or catheterization empirical analyses. |
 | [H1](external-follow-up-audit/H1.md) | Point timing and RSS, fit count, L0 columns and repeated fit equality | CatBoost cold pilot, journey families | Largest sizes, CatBoost warm ladder, other families, paper-by-paper complexity derivations, thread and parallelism audit. Limited shared RAM and pilot cost. |
 | [H2](external-follow-up-audit/H2.md) | Two-node LTMLE and survival timing pilots, combined point assessment with call profile and independent timing | Post-fit cached operations and plotting | Long and survival ladders, joint wide sizes, individual tool peaks, L1 panel fits, complete refit campaign and paper derivations. Limited shared execution capacity. |

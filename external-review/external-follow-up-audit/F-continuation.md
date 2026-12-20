@@ -5,19 +5,21 @@
 - [GCP worker](runs/wave-evidence.txt): Debian 12 x86_64, 8 vCPUs, 31 GiB, Python 3.13.18, NumPy 2.5.4, SciPy 1.18.1, pandas 3.1.1, scikit-learn 1.9.1, one native thread.
 - [Brief](briefs/evidence.md) and results at plans commit 13bd561fe12. Both processes exited 0 in [3.31 s](runs/evidence/laws.time) and [11.45 s](runs/evidence/verdicts.time). These checks used fixed records. No estimator refits or new Monte Carlo samples.
 
+[Independent review](reviews/F-evidence.md) retained all three findings with the scope below.
+
 ## Summary
 
 This closes the pending checks in [F-evidence](F-evidence.md). The primary targets match across eight studies. The largest absolute discrepancy among 92 primary values was 0.00000231 on an odds ratio. Of 62 deliberate controls, 61 distinguished the committed mutation from its unmutated counterpart under the control rule. One simultaneous coverage rule accepts the positive band's own results as its negative control. A separate fixed-record replay found that both the accuracy and paired comparisons can pass with a shift equal to 83% of a small relapse effect. The unmodified estimate averages in the correct direction. None of these checks establishes a new error in the shipped estimators.
 
 | id | severity | confidence | lens | area | title |
 | --- | --- | --- | --- | --- | --- |
-| F-001 | S3 | confirmed | validity | STUDY | The held-survival pass hides a tolerance larger than the relapse effect |
-| F-002 | S3 | confirmed | seam | DOCS | Two survival pages mark calibration thresholds as unused despite a binding failure |
+| F-001 | S3 | confirmed | validity | STUDY | The survival evidence table omits a bias tolerance larger than the relapse effect |
+| F-002 | S3 | confirmed | seam | DOCS | Four survival pages mark calibration thresholds as unused despite a binding failure |
 | F-003 | S3 | confirmed | validity | STUDY | The joint-coverage control can pass with zero gain from the band |
 
 ## Findings
 
-### F-001: The held-survival pass hides a tolerance larger than the relapse effect
+### F-001: The survival evidence table omits a bias tolerance larger than the relapse effect
 
 - **Severity:** S3
 - **Confidence:** confirmed
@@ -28,7 +30,7 @@ This closes the pending checks in [F-evidence](F-evidence.md). The primary targe
 
 **What is wrong.** The accuracy table prints `_interval(row.bias_ci_lower, row.bias_ci_upper)` and a pass without the truth or the absolute margin. For the difference in relapse incidence the allowed bias is ±.005129 against an effect of +.003378. A reader cannot see from the table that the tolerance exceeds the entire effect.
 
-**Why it is wrong.** [How to read these studies](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/how-to-read.md#the-verdict-rules) defines the SD-based rules honestly. The page lists 0.25 empirical SD for bias and 0.15 pooled SD for agreement. Neither value tells a reader the resolution for this specific contrast. The [benchmarking guide](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/development/method-benchmarking.md#independent-statistical-evidence) asks for a practical equivalence margin. Here a large error relative to the target fits inside both margins.
+**Why it is wrong.** [How to read these studies](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/how-to-read.md#the-verdict-rules) defines the SD-based rules honestly. The page lists 0.25 empirical SD for bias and 0.15 pooled SD for agreement. Neither value tells a reader the resolution for this specific contrast. The [benchmarking guide](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/development/method-benchmarking.md#independent-statistical-evidence) asks for a practical equivalence margin. A change of .0028 fits inside both margins. The paired margin .003077 is smaller than the target. The stated rules do not promise relative accuracy or establish the sign of the effect.
 
 **Reproduction.** Run `python -B probes/F/evidence_replay.py "$SRC"` from this directory with the pinned checkout at `$SRC`. [Full probe](probes/F/evidence_replay.py) and [gate output](runs/evidence/verdicts.jsonl). The core operation on the six committed implementation-by-estimand rows per draw for visit-four relapse is
 
@@ -62,18 +64,18 @@ The 1,600 fixed draws at n = 2,000 retain the same bias MCSE of .000513. As expe
 
 ---
 
-### F-002: Two survival pages mark calibration thresholds as unused despite a binding failure
+### F-002: Four survival pages mark calibration thresholds as unused despite a binding failure
 
 - **Severity:** S3
 - **Confidence:** confirmed
 - **Lens:** seam
 - **Area:** DOCS
-- **Component:** Point-treatment survival, ordinary and cross-fitted
-- **Location:** [Ordinary, Measured values](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/point-treatment-survival.md#measured-values), lines 231–235. [Cross-fitted, Measured values](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/cross-fitted-point-treatment-survival.md#measured-values), lines 113–117.
+- **Component:** Point-treatment survival, ordinary, cross-fitted, policy and hazard studies
+- **Location:** [Ordinary, Measured values](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/point-treatment-survival.md#measured-values), lines 231–235. [Cross-fitted, Measured values](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/cross-fitted-point-treatment-survival.md#measured-values), lines 113–117. [Policies, Measured values](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/point-treatment-survival-policies.md#measured-values), lines 144–148. [Hazard, Measured values](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/point-survival-hazard.md#measured-values), lines 203–207.
 
-**What is wrong.** Both pages say “No cell of this study reads it” for each endpoint of the coverage and SE calibration bands.
+**What is wrong.** All four pages say “No cell of this study reads it” for each endpoint of the coverage and SE calibration bands.
 
-**Why it is wrong.** `tests/studies/point_survival_properties.py:644–661` and `point_survival_crossfit_properties.py:295–301` both call the shared rule. In `tests/studies/evidence/property_verdicts.py:1517–1533` positives read `ratio.within(*margins.calibration_se_ratio)` and coverage containment. Joint coverage also reads the coverage band at lines 967–975.
+**Why it is wrong.** `tests/studies/point_survival_properties.py:644–661` and `point_survival_crossfit_properties.py:295–301` both call the shared rule, as do `tests/studies/point_survival_policies_properties.py:286` and `tests/studies/point_survival_hazard_properties.py:549`. The table refresh at `tests/studies/evidence/document.py:1753–1765` copies the old source description with `match.group('source')` when updating the numeric values. In `tests/studies/evidence/property_verdicts.py:1517–1533` positives read `ratio.within(*margins.calibration_se_ratio)` and coverage containment. Joint coverage also reads the coverage band at lines 967–975.
 
 **Reproduction.** From the library root run `rg -n 'weighted_t5__correctly_specified|No cell of this study reads it' docs/technical-reference/method-evidence/point-treatment-survival.md`. Compare `tests/canonical/point_survival/properties.csv:26` with the declared bounds in `tests/studies/evidence/registry.py:55–59`. Deterministic check, no sampling:
 
