@@ -2999,15 +2999,15 @@ Run `python -B external-review/external-follow-up-audit/probes/R/variants.py` fo
 
 | earlier id | still reproduces? | close variant fails? | EFA id |
 | --- | --- | --- | --- |
-| X146-F1 | Related checks 18 passed, full replay unverified | Unverified | — |
-| X146-F2 | Related checks 4 passed, full replay unverified | Unverified | — |
-| X146-F3 | Related checks 18 passed, full replay unverified | Unverified | — |
-| X146-F8 | Related checks 4 passed, full replay unverified | Unverified | — |
-| X146-F9 | Unrun | Unverified | — |
-| X147-F1 | Related checks 1 passed, full replay unverified | Unverified | — |
-| X147-F2 | Related checks 4 passed, full replay unverified | Unverified | — |
-| X147-F3 | Related checks 3 passed, full replay unverified | No in numeric NaN, nullable integer and polars null cases | — |
-| X149-F1 | Related checks 7 passed, full replay unverified | Unverified | — |
+| X146-F1 | [Reconstruction](external-follow-up-audit/R-primary-results.md) Named selectors stopped with a configuration error on both learners. All six index controls returned finite fits. | Same result under grid search for names. Plain, weighted and clustered checks included. | — |
+| X146-F2 | [Reconstruction](external-follow-up-audit/R-primary-results.md) Numeric 1/2 coding retained the class order, weights, loss and predictions. | 1/3 and 0/2 also agreed. Swapping columns changed probabilities by up to .967. Text labels refused. | — |
+| X146-F3 | [Reconstruction](external-follow-up-audit/R-primary-results.md) A single NaN and 1% contamination each gave a column-specific DataError for GLM and screening. | Infinity was rejected and clean controls returned masks. | — |
+| X146-F8 | [Reconstruction](external-follow-up-audit/R-primary-results.md) The estimated high-atom mass for the ensemble was .733247 versus .73325 observed, with positive high-atom correlation and negative low-atom correlation. | Alternate high atom, regression reference and public shift fits retained correct column order or finite estimates as applicable. | — |
+| X146-F9 | [Reconstruction](external-follow-up-audit/R-primary-results.md) Default and explicit classification returned identical regimen means with a zero-weight third level. The original learner task stayed unset. | Positive third-level weights retained agreement. Complementing Y reversed the ATE from .009732 to −.009732. | — |
+| X147-F1 | [Reconstruction](external-follow-up-audit/R-primary-results.md) W1 and its twin K gave .079240. Removing both gave .371503. | With W2, the corresponding numbers were .078875 and .371010. | — |
+| X147-F2 | [Reconstruction](external-follow-up-audit/R-primary-results.md) Automatic and explicitly selected targets agreed for RR (1.18030), OR (1.45857) and the two arm means. | Each single-arm request agreed separately. A mismatched ATE selection was refused in planning and fitting. | — |
+| X147-F3 | [Reconstruction](external-follow-up-audit/R-primary-results.md) Both clean ID types recognized 200 clusters. Missing 20 or 600 IDs triggered the corresponding error count. | Nullable integers, arrays and the longitudinal container refused missing IDs. | — |
+| X149-F1 | [Reconstructed guards](external-follow-up-audit/runs/evidence/bands-only.jsonl) refused absent or mis-sized codes. Archive pending | Repeated helper differs with leverage. G44 t label differs from fitted result | EFA-045, EFA-046 |
 | X150-F8 | Unrun | Unverified | — |
 | X151-F1 | 90% giant withheld SE and CI in 600/600 fits | 70% giant withheld all 600, equal groups issued all 1,000 as experimental | — |
 | X151-F2 | Related checks 2 passed, full replay unverified | No with BRR mismatch and variance-collapse mutation | — |

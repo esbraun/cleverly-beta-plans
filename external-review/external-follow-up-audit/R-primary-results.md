@@ -16,7 +16,7 @@ observed inputs. Keep [the archive queue](R-recovered.md) separate.
 | X147-F1 | W1 and its twin K gave .079240. Removing both gave .371503. | With W2, the corresponding numbers were .078875 and .371010. | No recurrence for the duplicate adjustment check. |
 | X147-F2 | Automatic and explicitly selected targets agreed for RR (1.18030), OR (1.45857) and the two arm means. | Each single-arm request agreed separately. A mismatched ATE selection was refused in planning and fitting. | No recurrence on these requests. |
 | X147-F3 | Both clean ID types recognized 200 clusters. Missing 20 or 600 IDs triggered the corresponding error count. | Nullable integers, arrays and the longitudinal container refused missing IDs. | No recurrence on these inputs. |
-| X149-F1 | The reconstructed cross-fit probe stopped before the comparison. It requested estimates on the result set. | [The repair](briefs/D-3.md) extracts the single result and tests the fitted family only. | Audit harness error, unresolved until the corrected section and archived case run. |
+| X149-F1 | The reconstructed cross-fit probe stopped before the comparison. It requested estimates on the result set. | [The repair](briefs/D-3.md) extracts the single result and tests the fitted family only. | The [fixed run](runs/evidence/bands-only.jsonl) confirmed the code guards. See [repeated bands](Band-results.md) for different issues. Archived reproduction tracked separately. |
 
 ## X151 status checks
 
