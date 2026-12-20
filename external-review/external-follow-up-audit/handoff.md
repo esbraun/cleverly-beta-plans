@@ -78,8 +78,12 @@ at 02e4bfebb86. [PR #1765](https://github.com/esbraun/cleverly-beta-plans/pull/1
 merged X271–272 at 386ca60ac60. [PR #1766](https://github.com/esbraun/cleverly-beta-plans/pull/1766)
 merged X273–276 and extended X221 at a37d289317a. Report cc021842e8f
 added four. [PR #1767](https://github.com/esbraun/cleverly-beta-plans/pull/1767)
-merged X277–280 at 36e234b7041. Report 266c64519c8 has 97 confirmed,
-including 22 S1 and six S2. Next X281, order 264. Check main first.
+merged X277–280 at 36e234b7041. Report 266c64519c8 recorded 97.
+[PR #1768](https://github.com/esbraun/cleverly-beta-plans/pull/1768)
+merged X281–283 at a626df872d1 from report b3aa1ab116f.
+[PR #1769](https://github.com/esbraun/cleverly-beta-plans/pull/1769)
+merged X284–285 and extended X221 at 7a6a1aa0bd4. Report 1cf74d377ae
+has 102 confirmed, including 22 S1 and six S2. Next X286, order 269. Check main first.
 
 - The interrupted work is preserved at 2ecef9f4e98. G.md supersedes G-startup.md.
   Keep Windows, [first Linux replay](runs/R-cloud/) and [independent witness](reviews/R/)
@@ -788,6 +792,27 @@ priority rows. EFA-088 / X271 (order 254) next. No new statistical verdicts.
   H imed still running. Proceed with [G primary](briefs/G-band-release.md)
   and cost pilot scale-post-smoke. Keep original and reviewer results
   separate, no resampling or replacing cases.
+
+## December 20 · 03:12 Pacific
+
+- [Tilt and noise review](reviews/C-tilt-challenge.md) and the two
+  [survival records](D-survival-results.md) completed. The literal
+  [independent check](reviews/D-survival-challenge.md) at 156c0eba8e7
+  was byte-identical, two verified packets, no surviving worker or disk.
+  EFA-038 extends to 16 more visit-4 targets. All 45 clustered intervals
+  experimental. EFA-101 and 102 concern text. X221 and X281–285 on main.
+- [Fixed tilt scope](briefs/G-tilt-scope.md) cleared at
+  9bd50598e52c88960664671684a48a7d90ee7f85, one hour on efa-dec19-g-tilt-scope,
+  89 records. [A supplement](briefs/A-availability-supplement.md)
+  cleared at 43cafadcab43c9ce8f36f5cb39e2291454003b7e for 13 records
+  per interpreter. Both are distinct new declarations. No restarts.
+- P0 of [G primary](briefs/G-band-release.md) active from 03:06:46.
+  First six incremental packets plus environment preserved through
+  946d703cfff. G l0 then l1 next. X158 a4 through 2,940 and a partial
+  at ece3deec9e8. Next contrast, then independent seal/recount gate.
+  H imed still active. Next fixed tilt scope then scale-post-smoke.
+  Keep timings on dedicated workers. Review tilt claims independently,
+  including the actual evidence sentence and stored figure notes.
 
 ## Outstanding
 
