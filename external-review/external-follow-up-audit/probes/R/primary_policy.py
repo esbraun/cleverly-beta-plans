@@ -1,4 +1,4 @@
-"""Fixed-input X156 replays on the X182/X156-repros and X156-F6 law. Pass quick, map or shift."""
+"""Fixed-input X156 replays. Run bins20, insample and classifier separately from quick/map/shift."""
 import sys
 import warnings
 import numpy as np
@@ -11,6 +11,12 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import PolynomialFeatures
 from cleverly import CausalStudy, PointTreatment, ModifiedTreatmentPolicy, ModifiedTreatmentPolicyEffect
 from cleverly.interventions import Shift, Scale, Piecewise, ModifiedPolicy, Piece
+
+SUPPLEMENT = {
+    "bins20": dict(ratio="density", density_bins=20),
+    "insample": dict(ratio="density", density_bins=40, cross_fit=False),
+    "classifier": {},
+}
 
 class Counting(LR):
     calls = 0
@@ -34,9 +40,13 @@ def check(case,expected,f,question,learn,**kw):
                 adjustment=["W1","W2"],treatment_kind="continuous"))
             result = study.estimate(question(),**learn,**kw)
             e = next(iter(result.estimates.values()))
-            value = (e.psi,e.support.label,e.support.row,str(e.support.reason)[:180],e.std_error)
+            value = (e.psi,e.support.label,e.support.row,str(e.support.reason),e.std_error)
+            if case.startswith("X156-F8 "):
+                key = result.config.support_key
+                value += (result.config.cross_fit, result.config.n_folds,
+                          dict(key.options) if key is not None else None)
         except Exception as err:
-            value = (type(err).__name__,str(err)[:280])
+            value = (type(err).__name__,str(err))
         print(case,"expect",expected,"observed",value,"counted LR",Counting.calls,
               sorted({w.category.__name__+":"+str(w.message)[:80] for w in seen})[:4],flush=True)
 
@@ -72,20 +82,28 @@ def policy(mode):
     double = ModifiedPolicy("double",pieces=(Piece(-np.inf,np.inf,lambda a,h:2*a,
         lambda b,h:b/2,lambda b,h:.5),),policy_kind="known")
     core = dict(ratio="density",density_bins=40)
+    maps = [
+        ("negative",Shift(-.5,cap=None)),
+        ("scale",Scale(1.2,cap=None)),("piecewise",Piecewise(((-np.inf,0.,Shift(.5,cap=None)),
+        (0.,np.inf,Scale(1.1,cap=None))))),("double",double)]
     if mode=="map":
-        cases = [(key,pol,core) for key,pol in [
-            ("uncapped",Shift(.5,cap=None)),("negative",Shift(-.5,cap=None)),
-            ("scale",Scale(1.2,cap=None)),("piecewise",Piecewise(((-np.inf,0.,Shift(.5,cap=None)),
-            (0.,np.inf,Scale(1.1,cap=None))))),("double",double)]]
-        cases += [("20bins",Shift(.5,cap=None),dict(ratio="density",density_bins=20)),
-                  ("in-sample",Shift(.5,cap=None),dict(core,cross_fit=False)),
-                  ("classifier",Shift(.5,cap=None),{})]
+        cases = [("uncapped",Shift(.5,cap=None),core)]
+        cases += [(key,pol,core) for key,pol in maps]
+        cases += [("20bins",Shift(.5,cap=None),SUPPLEMENT["bins20"]),
+                  ("in-sample",Shift(.5,cap=None),SUPPLEMENT["insample"]),
+                  ("classifier",Shift(.5,cap=None),SUPPLEMENT["classifier"])]
+    elif mode in SUPPLEMENT:
+        # map already covers the uncapped +0.5 shift at these three settings.
+        other = [("capped",Shift(.5,cap=1.5)), ("one",Shift(1.,cap=None)), *maps]
+        cases = [(key,pol,SUPPLEMENT[mode]) for key,pol in other]
     else:
         cases = [(str((d,cap,folds)),Shift(d,cap=cap),dict(core,n_folds=folds))
                  for d,cap,folds in [(.5,1.5,10),(1.,None,10),(.5,None,3),(-.5,None,3),
                                      (3.,None,3)]]
     for key,pol,opts in cases:
-        check(f"X156-F8 {mode} {key}","learned row only for measured shifts/settings",f,
+        expected = ("experimental, outside learned-density settings" if mode in SUPPLEMENT
+                    else "learned row only for measured shifts/settings")
+        check(f"X156-F8 {mode} {key}",expected,f,
               lambda: ModifiedTreatmentPolicy([pol]),learn,q_bounds=bounds,random_state=4,**opts)
 
 if __name__=="__main__":
@@ -94,5 +112,5 @@ if __name__=="__main__":
         if mode=="quick":
             quick()
         else:
-            assert mode in ("map","shift")
+            assert mode in ("map","shift") or mode in SUPPLEMENT
             policy(mode)
