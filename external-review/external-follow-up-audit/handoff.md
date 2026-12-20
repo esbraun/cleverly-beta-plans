@@ -193,6 +193,10 @@ All 50 queued. Next X234, order 217. Check current plans main first.
   and rmain-dose-confirm-a4-a 24700 84 targets=5 a4. Four and seven hours,
   shortened VM prefixes efa-rmain-dose-confirm-a2-a and efa-rmain-dose-confirm-a4-a.
   Check private namespace with and without dec19. Review contrast and milder separately.
+  [Independent challenge](reviews/X158-refute.md) retains one candidate issue,
+  historical W1 violates the uniform density bound. Require independent
+  recount and separate appraisal of [the bounded design](R-dose-support.md).
+  No new study released.
   [R-long](briefs/R-long.md) at 6463a64f87 needs two hours on its own worker.
 - See the [primary-source estimator derivations](H-theory.md). The [second timing ladder](briefs/H-ladder-2.md) cleared review for controls
   and early batch only at 200b0c4459. Use 788fe1b41a00a224c0bc7f066ae5b2f068dba4b2,
@@ -271,7 +275,8 @@ All 50 queued. Next X234, order 217. Check current plans main first.
   [Independent refutation](reviews/SN-glm-refute.md) agrees. Separate approved
   [recount](briefs/R-sn-glm-recount.md) at 1f99fa71f551c401708311d358c95d78aa92973f.
   Recount at 92c024f95d8 agreed on all four records. Both packets verified.
-  EFA-048 updated. Add this stronger witness to X231.
+  EFA-048 updated. Worker and disk removed. [PR #1751](https://github.com/esbraun/cleverly-beta-plans/pull/1751)
+  merged the stronger X231 evidence after independent review and green checks.
   [Structural assessment](R-sn-assess-results.md) completed 8f0d2dcf49b,
   13 records, all controls pass, two packets verified and worker removed.
   X164 q05-a started at 21:22 Pacific after independent review. [Readout](briefs/R-long-read164.md) cleared
@@ -300,7 +305,10 @@ All 50 queued. Next X234, order 217. Check current plans main first.
   two packets verified, worker and disk removed. Revised operational gate
   passed, zero supported issues. Cleared for separate no-fit smoke only
   at 3f6a1982935a95c7089f04b625dfbce7946704ca.
-  Check both similarly named files separately. No production release.
+  Smoke c754b87f68f passed, fits=0, released=false, both packets
+  verified and worker and disk removed. No production release.
+  Require independent gate review and a separate JSON approval with
+  verified transcript and revision pins per [protocol](briefs/R-bounds-prospective.md).
 - [Core diagnostics](F-core-results.md) ran once at
   2b1df93d1b2ecfddcb53a351298dcab71af63505 and finished at d9b5b7793b2.
   Two verified backups, worker and disk removed. Keep both variance misses
@@ -343,10 +351,18 @@ assigned work from outstanding checks. Review wording and known support
 table references refreshed after that pass. Additional scope reconciliation
 assigned. Revised [D inventory](briefs/D-scope.md) approved and
 released as support-scope-next at 2bef0129a72411107793d8d12c3645bf6ee461e7.
-Require five tables plus logs and environment. Inspect join exceptions. [New E pilot](briefs/E-stress-plus-pilot.md)
+Failed in the synthetic size check before writing tables. Both backups at
+ee179628445 verified, VM and disk removed. The reviewed support-scope-fixed
+recovery at 6df5cb86f5bd5524dc311610e3286f25187f3208 changes only the missing R
+in that fixture. Fresh execution paths. Inspect all five tables, join exceptions
+and controls. [New E pilot](briefs/E-stress-plus-pilot.md)
 released at fecf373d55ba5f71f7bef21ad6962b082fc4e462. Result a0c4be4215c,
 75 records, all 64 regular and seven boundary checks completed. Both packets
-verified, worker and disk removed. No main release until reviewed worker and separate authorization.
+verified, worker and disk removed. Independent review cleared the
+[main worker](briefs/E-stress-plus-main.md) after paired and flat marker fixes.
+Authorize only stage 1 at 74da2b23e4106fdc51ba1029af5fbc971ad36504, two hours,
+rmain-e-plus-a, pending fresh prefix check at dispatch. Require complete deposit
+before the readout. No confirmation released.
 
 Reconcile independent results, review each new serious finding to closure, and
 add a separate priority roadmap row per new confirmed cause via a plans PR.
