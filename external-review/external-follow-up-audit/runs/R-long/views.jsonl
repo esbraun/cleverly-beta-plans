@@ -1,0 +1,12 @@
+begin views aafd64606630fabbc2c7f0a25ada24eee5810dc2
+X163-F1 survival siblings. Expect both discrete fits to read strings, the oversize category to name cat on refusal, and continuous time to name x3.
+source p10_views 82ea876846c70834a9e158e1316bfb81f5f30cdc ((1, 13), (37, 43))
+point string covariate OK
+TimeToEvent string covariate OK
+source p18_backends 11844e36203f6819045c191712f9944f946427c7 ((1, 19), (28, 30), (32, 33))
+[1000-level integer code] psi=-0.132646 curve type pandas
+[1000-level pandas categorical (strings)] DataError: covariate 'cat' has 780 levels; encode it yourself (target/frequency encoding) before handing it to LongitudinalData
+source law 0398a9b168597d5e136edc9820a43df3fec75e20 ((1, 40),)
+source p02_edges ec49ceae6f2525e2f49a87060bb2fff0a8d5acdf ((7, 16), (18, 42), (55, 55))
+expect numeric control ran {'string covariate': {'outcome': 'ValueError', 'msg': "could not convert string to float: 'hi'"}, 'numeric': {'outcome': 'ran', 'warnings': [], 'extra': None}}
+finished views
