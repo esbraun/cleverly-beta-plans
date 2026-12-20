@@ -110,7 +110,7 @@ one() {
         sleep 0.25
     done
     wait "$child" || { local code=$?; if [[ $rc == 0 ]]; then rc=$code; fi; }
-    if [[ $job == dose-pilot || $job == rmid-* || $job == res-early-* || $job == res-late-* ]] && kill -0 -- "-$child" 2>/dev/null; then
+    if [[ $job == dose-pilot || $job == rmid-* || $job == res-early-* || $job == res-late-* || $job == scale-threads ]] && kill -0 -- "-$child" 2>/dev/null; then
         # GNU timeout --foreground stops the parent only. This group is the isolated probe.
         kill -KILL -- "-$child" 2>/dev/null || true
         if [[ $rc == 0 ]]; then rc=78; fi
@@ -164,6 +164,17 @@ case "$job" in
         test "$(cat "runs/H-ladder-2/summary-$3.status")" = 0
         test ! -s "runs/H-ladder-2/summary-$3.stderr"
         test "$(wc -l < "runs/H-ladder-2/summary-$3.jsonl")" = 88 ;;
+    scale-threads)
+        export PYTHONHASHSEED=0
+        printf '%s\n' 'lightgbm==4.7.0 --hash=sha256:d23e922acd891e77212e4d0fbcee9ba973c96dee479491341d05ba595357ebb7' | uv pip install -p "$py" --no-deps --require-hashes --only-binary :all: -r -
+        mkdir runs/H-threads
+        for cell in blas2 blas1 light2 light1 cat2 cat1 explicit default; do
+            file="runs/H-threads/$cell"
+            one "h-threads-$cell" "$file" 120 probes/H1/threads.py "$cell"
+            test "$(cat "$file.status")" = 0
+            test ! -s "$file.stderr"
+            test "$(wc -l < "$file.jsonl")" = 3
+        done ;;
     scale-buffer)
         export PYTHONHASHSEED=0
         for route in control med imed; do
