@@ -107,6 +107,7 @@ I would not rely on a `supported` label alone for a high-stakes decision. In two
 | EFA-101 | S3 | confirmed | seam | SUPPORT | The few-cluster explanation denies recorded survival checks and misstates the reference df |
 | EFA-102 | S3 | confirmed | seam | DOCS | Two generated clustered evidence descriptions call a longitudinal level a point-treatment ATE |
 | EFA-106 | S3 | confirmed | seam | DOCS | The clustered standard-error range omits which variance rule was measured |
+| EFA-108 | S3 | confirmed | seam | DIAG | Drift and swap checks repeat the same dose warning throughout a single call |
 | EFA-013 | S4 | confirmed | seam | DOCS | Two examples print an outdated upper confidence limit |
 | EFA-044 | S4 | confirmed | seam | SUPPORT | Rounding makes a dose support floor appear smaller than itself |
 | EFA-065 | S4 | confirmed | seam | DOCS | The introductory assessment omits a deferred learner check |
@@ -124,7 +125,7 @@ I would not rely on a `supported` label alone for a high-stakes decision. In two
 
 **Finding map**
 
-E-001 → EFA-001 · D-001 → EFA-002 · C-001 → EFA-003 · A-003 → EFA-004 · G-001 → EFA-005 · H2-001 → EFA-006 · A-001 → EFA-007 · B3-001 → EFA-008 · B5-001 → EFA-009 · B6-001 → EFA-010 · C-002 → EFA-011 · G-002 → EFA-012 · A-002 → EFA-013 · B5-201 → EFA-014 · B3-201 → EFA-015 · R-101 → EFA-016 · B2-101 → EFA-017 · B3-101 → EFA-018 · C-101 → EFA-019 · H2-101 → EFA-020 · B6-101 → EFA-021 · B6-102 → EFA-022 · B6-103 → EFA-023 · D-002 → EFA-024 · F-001 → EFA-025 · F-002 → EFA-026 · F-003 → EFA-027 · D-004 → EFA-028 · D-006 → EFA-029 · R-102 → EFA-030 · R-103 → EFA-031 · R-104 → EFA-032 · D-003 → EFA-033 · D-005 → EFA-034 · D-007 → EFA-035 · D-008 → EFA-036 · D-009 → EFA-037 · D-010 → EFA-038 · D-011 → EFA-039 · D-012 → EFA-040 · R-105 → EFA-041 · R-106 → EFA-042 · R-107 → EFA-043 · R-108 → EFA-044 · R-109 → EFA-045 · R-110 → EFA-046 · R-111 → EFA-047 · R-112 → EFA-048 · D-013 → EFA-049 · R-113 → EFA-050 · D-014 → EFA-051 · D-015 → EFA-052 · D-016 → EFA-053 · E-002 → EFA-054 · E-003 → EFA-055 · D-017 → EFA-056 · D-018 → EFA-057 · D-019 → EFA-058 · D-020 → EFA-059 · D-021 → EFA-060 · D-022 → EFA-061 · C-102 → EFA-062 · C-103 → EFA-063 · E-004 → EFA-064 · A-101 → EFA-065 · A-102 → EFA-066 · A-103 → EFA-067 · C-104 → EFA-068 · C-105 → EFA-069 · C-106 → EFA-070 · C-107 → EFA-071 · A-104 → EFA-072 · A-105 → EFA-073 · A-106 → EFA-074 · D-023 → EFA-075 · D-024 → EFA-076 · D-025 → EFA-077 · D-026 → EFA-078 · G-003 → EFA-079 · G-004 → EFA-080 · G-005 → EFA-081 · G-006 → EFA-082 · R-X164-01 → EFA-083 · C-108 → EFA-084 · C-109 → EFA-085 · C-110 → EFA-086 · C-111 → EFA-087 · C-112 → EFA-088 · C-113 → EFA-089 · D-027 → EFA-090 · D-028 → EFA-091 · D-029 → EFA-092 · D-030 → EFA-093 · D-031 → EFA-038 · A-108 → EFA-094 · A-109 → EFA-095 · A-110 → EFA-096 · A-111 → EFA-097 · C-114 → EFA-098 · C-115 → EFA-099 · C-116 → EFA-100 · D-032 → EFA-101 · D-033 → EFA-102 · G-007 → EFA-103 · D-034 → EFA-104 · D-035 → EFA-105 · R-114 → EFA-106 · R-115 → EFA-107
+E-001 → EFA-001 · D-001 → EFA-002 · C-001 → EFA-003 · A-003 → EFA-004 · G-001 → EFA-005 · H2-001 → EFA-006 · A-001 → EFA-007 · B3-001 → EFA-008 · B5-001 → EFA-009 · B6-001 → EFA-010 · C-002 → EFA-011 · G-002 → EFA-012 · A-002 → EFA-013 · B5-201 → EFA-014 · B3-201 → EFA-015 · R-101 → EFA-016 · B2-101 → EFA-017 · B3-101 → EFA-018 · C-101 → EFA-019 · H2-101 → EFA-020 · B6-101 → EFA-021 · B6-102 → EFA-022 · B6-103 → EFA-023 · D-002 → EFA-024 · F-001 → EFA-025 · F-002 → EFA-026 · F-003 → EFA-027 · D-004 → EFA-028 · D-006 → EFA-029 · R-102 → EFA-030 · R-103 → EFA-031 · R-104 → EFA-032 · D-003 → EFA-033 · D-005 → EFA-034 · D-007 → EFA-035 · D-008 → EFA-036 · D-009 → EFA-037 · D-010 → EFA-038 · D-011 → EFA-039 · D-012 → EFA-040 · R-105 → EFA-041 · R-106 → EFA-042 · R-107 → EFA-043 · R-108 → EFA-044 · R-109 → EFA-045 · R-110 → EFA-046 · R-111 → EFA-047 · R-112 → EFA-048 · D-013 → EFA-049 · R-113 → EFA-050 · D-014 → EFA-051 · D-015 → EFA-052 · D-016 → EFA-053 · E-002 → EFA-054 · E-003 → EFA-055 · D-017 → EFA-056 · D-018 → EFA-057 · D-019 → EFA-058 · D-020 → EFA-059 · D-021 → EFA-060 · D-022 → EFA-061 · C-102 → EFA-062 · C-103 → EFA-063 · E-004 → EFA-064 · A-101 → EFA-065 · A-102 → EFA-066 · A-103 → EFA-067 · C-104 → EFA-068 · C-105 → EFA-069 · C-106 → EFA-070 · C-107 → EFA-071 · A-104 → EFA-072 · A-105 → EFA-073 · A-106 → EFA-074 · D-023 → EFA-075 · D-024 → EFA-076 · D-025 → EFA-077 · D-026 → EFA-078 · G-003 → EFA-079 · G-004 → EFA-080 · G-005 → EFA-081 · G-006 → EFA-082 · R-X164-01 → EFA-083 · C-108 → EFA-084 · C-109 → EFA-085 · C-110 → EFA-086 · C-111 → EFA-087 · C-112 → EFA-088 · C-113 → EFA-089 · D-027 → EFA-090 · D-028 → EFA-091 · D-029 → EFA-092 · D-030 → EFA-093 · D-031 → EFA-038 · A-108 → EFA-094 · A-109 → EFA-095 · A-110 → EFA-096 · A-111 → EFA-097 · C-114 → EFA-098 · C-115 → EFA-099 · C-116 → EFA-100 · D-032 → EFA-101 · D-033 → EFA-102 · G-007 → EFA-103 · D-034 → EFA-104 · D-035 → EFA-105 · R-114 → EFA-106 · R-115 → EFA-107 · R-116 → EFA-108
 
 ## Confidence scorecard
 
@@ -4718,6 +4719,25 @@ Only the historical fixed-allocation ATT ratio was primary. Its 99% interval was
 
 ---
 
+### EFA-108: Drift and swap checks repeat the same dose warning throughout a single call
+
+- **Severity:** S3
+- **Confidence:** confirmed
+- **Lens:** seam
+- **Area:** DIAG
+- **Component:** Modified treatment policies, `result.diagnostics.learners()`
+- **Location:** [Shared refitter](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/validation/_learner_assessment.py#L694-L708), `src/cleverly/validation/_learner_assessment.py:694–708,1529–1541,1994–2005`. Both loops reach `refitted = estimator.refit(` on the original data.
+
+**What is wrong.** Under the ordinary warning settings, an uncapped shift by 0.5 correctly warns that two of 500 doses exceed the observed maximum. A single drift check emits that identical `PositivityWarning` 20 more times. A swap check adds six more copies, all pointing to `estimators/tmle.py:7799`. Repetition can hide a new caution or suggest additional support problems. The [package warning helper](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/_warnings.py#L271-L286) anticipates repeated internal work. These loops let the individual warnings through.
+
+**Reproduction.** From the audit directory with the pinned source installed, run `python -I probes/R/swap_warnings.py uncapped` and `python -I probes/R/swap_warnings.py capped` separately. The [fixed probe](external-follow-up-audit/probes/R/swap_warnings.py) uses seeds 21 for the data, 2 for the fit and 0 for diagnostics, with one explicit GLM alternative. Count native headers between stage markers. Expect one useful notice of extrapolation with a count for repeated work. Both checks returned readings. The [uncapped log](external-follow-up-audit/runs/R-swap-warning/uncapped.stderr#L1-L60) contains 20 and six messages, matching the [reported attempts](external-follow-up-audit/runs/R-swap-warning/uncapped.jsonl#L5-L6). Neither preview nor calibration emitted any. With the first cap set to 1, the [control](external-follow-up-audit/runs/R-swap-warning/capped.jsonl#L5-L6) ran 10 and six refits with [no such warning](external-follow-up-audit/runs/R-swap-warning/capped.stderr). The control changes the intervention. It does not establish conditional support. See the [full comparison and recovery record](external-follow-up-audit/R-swap-warning-results.md).
+
+**Suggested fix.** Preserve the original warning and collect distinct refit warnings with counts. Show one concise summary per check and retain new warnings that arise only during refitting.
+
+**Related.** X172-F9 addressed `refute()` through [a separate refitter](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/validation/refute.py#L6664-L6724). X179-F1 concerns cost. This finding concerns repeated output.
+
+---
+
 ## Scale-envelope table
 
 For eight numeric routes, the primary measurements below use the [dedicated Linux ladder](external-follow-up-audit/H-L0-results.md#direct-measurements). L0 fits on five selected columns after receiving the full input. Each row gives the warm overhead slopes across n at 100 columns and across p at 100k rows. All eight reached both axis endpoints. For three with an additional joint endpoint the table gives its peak. Elsewhere the two peaks follow the two sizes in order. Read each GB figure as sampled absolute fit RSS in decimal units and the accompanying multiple as the rise above that repeat’s baseline divided by design bytes. This ratio cannot establish how many arrays coexisted. Plan agreement refers to learner counts, with separate cold and warm times in the linked records. Scope is limited to the specified target, learner and visit counts.
@@ -5616,7 +5636,7 @@ Run `python -B external-review/external-follow-up-audit/probes/R/variants.py` fo
 | X178-F1 | Related checks 28 passed, full replay unverified | Unverified | — |
 | X178-F2 | Related checks 1 passed, full replay unverified | Unverified | — |
 | X178-F3 | Related checks 4 passed, full replay unverified | Unverified | — |
-| X179-F1 | Related checks 1 passed, full replay unverified | Unverified | — |
+| X179-F1 | [Cold GLM checks](external-follow-up-audit/R-res-late-pilot-results.md) ran. Default library cost unresolved | [Drift and swaps](external-follow-up-audit/R-swap-warning-results.md) repeated dose warnings | EFA-108 (separate output issue) |
 | X179-F4 | Unrun | Unverified | — |
 | X179-F7 | Unrun | Unverified | — |
 | X181-F4 | Related checks 101 passed, full replay unverified | Unverified | — |
