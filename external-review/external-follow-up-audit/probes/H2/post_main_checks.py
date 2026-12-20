@@ -12,23 +12,23 @@ from post_main_plan import (BATCH, CAP, GIB, KEYS, LABEL, admission, allowance, 
                             cap, dependencies, floor_bytes, lease, r1, require, select)
 
 
-def reject(fn, *args):
+def reject(fn, *args, **kwargs):
     try:
-        fn(*args)
+        fn(*args, **kwargs)
     except ValueError:
         return
     raise ValueError("negative control passed")
 
 
 def synthetic_pair(key):
-    """Write a complete artificial four-repeat balance record in temporary storage."""
+    """Write a complete artificial four-repeat record in temporary storage."""
     env = m.p.environment(m.p.configure(*key), 4)
     env.update(total=32 * GIB, available=31 * GIB)
     ref = Path("runs/H-ladder-pilot/point-L0-10000-100.jsonl")
     if not ref.exists():
         ref.parent.mkdir(parents=True)
         m.write(ref, env)
-    base = dict(status="completed", calls=0, refits=0, failed=0, fits_by_refit=[],
+    base = dict(status="completed", returned="synthetic", calls=0, refits=0, failed=0, fits_by_refit=[],
                 actual=0, fits=[], largest=[0, 0], wall=.25, learner=0., overhead=.25,
                 base=100, peak=100, samples=3, warnings={}, delta=0, design_equiv=0.,
                 design_bytes=8 * key[3] * key[4])
@@ -37,7 +37,11 @@ def synthetic_pair(key):
         rows.append(dict(base, stage="fit", i=i, estimates=1, first=1., generated=[],
                          width=100, calls=4, actual=4, fits=[["G", 20, 5, 4]],
                          learner=.125, overhead=.125))
-        rows.append(dict(base, stage="balance", i=i, returned="synthetic", rows=100))
+        if key[0] == "plot_confounding":
+            rows.append(dict(base, stage="evalue", i=i, returned="EValue"))
+            rows.append(dict(base, stage=key[0], i=i, returned="Figure", axes=1, drawn=1))
+        else:
+            rows.append(dict(base, stage=key[0], i=i, rows=100))
     end = m.p.summary(env, rows, 100, 10.)
     file = m.pilot.path(key)
     file.parent.mkdir(exist_ok=True)
@@ -46,6 +50,122 @@ def synthetic_pair(key):
             print(m.dump(row), file=f)
     Path(str(file) + ".status").write_text("0\n")
     return m.verified(key)
+
+
+def pricing_controls():
+    # The target must be flagged before a first measurement, even with an
+    # apparently stable source. Exercise all groups, including both kinds.
+    flagged = set(("assess diagnostics sensitivity refute balance nuisance_models "
+                   "plot_balance plot_calibration tipping_gamma robustness_value omitted "
+                   "truncation_curve missingness benchmark simulate plot_sensitivity "
+                   "plot_confounding").split())
+    for key in KEYS.values():
+        require((m.plan.route(key) != "pilot_fixture") == (key[0] in flagged),
+                ("prospective route", key))
+    fixed = ("support", "num", "L0", 10000, 100)
+    plot = ("plot_confounding", *fixed[1:])
+    with TemporaryDirectory() as scratch, chdir(scratch):
+        stable, curve = synthetic_pair(fixed), synthetic_pair(plot)
+        # A reader-only alert on a nominally fixed route.
+        file = m.pilot.path(fixed)
+        env, *rows, _ = map(m.json.loads, file.read_text().splitlines())
+        for row in rows[2::2]:
+            row.update(calls=1, learner=.125, overhead=.125)
+        file.write_text("".join(m.dump(x) + "\n" for x in
+                                [env, *rows, m.p.summary(env, rows, 100, 10.)]))
+        alert = m.verified(fixed)
+    require(alert["pricing"]["review_price"] and not stable["pricing"]["review_price"],
+            "reader alert missing")
+    total = 32 * GIB
+    states = {k: "pending" for k in KEYS.values()}
+    data = {}
+    for k in [*m.pilot.SMOKE, *m.pilot.PILOT]:
+        states[k], data[k] = "measured", stable
+
+    def propose(*keys, ram=total):
+        slices = [f"{group}:{i}-{i}" for group, i in map(m.POSITIONS.get, keys)]
+        with patch.object(m, "proxy", return_value=None):
+            return m.proposal(",".join(slices), 10., ram, (states, data, {}))
+
+    for op in flagged:
+        key = (op, *fixed[1:])
+        both = propose(at(key, "A"), at(key, "C"))
+        first, second = both["cells"]
+        require(first["state"] == "ready" and first["reservation"]["seconds"] == CAP
+                and second["state"] == "review_after_receipt"
+                and "reservation" not in second, ("unpriced transition", op))
+        reject(validate_sheet, both, fingerprint(both), 12)
+
+    # The optional second 400-vertex E-value curve is a bounded adjustment.
+    data[plot] = curve
+    narrow = propose(at(plot, "B"))
+    path, = narrow["cells"][0]["reservation"]["paths"]
+    require(path["basis"] == "two_curve_allowance" and path["original_work"] == 20
+            and path["projected_work"] == 30 and path["projected_fit"] == 10
+            and path["seconds"] == 71, "EValue no-discount price")
+    digest = fingerprint(narrow)
+    path["max_curves"] = 1
+    reject(validate_sheet, narrow, digest, 2)
+    for mutation in (dict(preparation=None), dict(curve_only=False), dict(review_price=True)):
+        data[plot] = dict(curve, pricing=dict(curve["pricing"], **mutation))
+        require(propose(at(plot, "A"))["cells"][0]["reservation"]["seconds"] == CAP,
+                "unverified plot allowance")
+    data[plot] = curve
+    states[at(plot, "A")] = "measured"
+    data[at(plot, "A")] = dict(curve, size=[30000, 100], work=20., prep=10., tool=10.)
+    cost = propose(at(plot, "C"))["cells"][0]["reservation"]["paths"][0]
+    require(cost["projected_work"] == cost["original_work"] > cost["fallback_work"],
+            "larger original price")
+
+    # Fixed paths can still pack. Recheck the actual conditional predecessor
+    # before a start. Changed work, even when individually resolved, must stop.
+    a, b, c = (at(fixed, x) for x in "ABC")
+    sheet = propose(a, c)
+    require(sheet["cells"][1]["state"] == "conditional" and
+            sheet["cells"][0]["reservation"]["seconds"] == 20, "fixed route")
+    record = dict(total=total, action="start", route="pilot_fixture",
+                  inputs={LABEL(fixed): stable, LABEL(a): stable})
+    m.bind(c, sheet, record)
+    changed = dict(stable, pricing=dict(stable["pricing"], fit_counts=[8, 24, 1]))
+    for new in (alert, changed):
+        record["inputs"][LABEL(a)] = new
+        reject(m.bind, c, sheet, record)
+    data[fixed] = alert
+    first, second = propose(a, c)["cells"]
+    require(first["reservation"]["seconds"] == CAP and second["state"] == "review_after_receipt",
+            "unexpected reader flag ignored")
+    states[a], data[a] = "measured", dict(stable, size=[30000, 100])
+    require(propose(c)["cells"][0]["reservation"]["seconds"] == CAP, "non-anchor flag")
+    data[fixed] = changed
+    require(propose(c)["cells"][0]["reservation"]["seconds"] == CAP, "changed fit count")
+    data[fixed] = stable
+    require(propose(c)["cells"][0]["reservation"]["seconds"] == 14, "local price")
+
+    # The floor is prospective. Actual RAM still governs each decision.
+    floor = 31 * GIB
+    require(fingerprint(propose(b, ram=floor)) == fingerprint(propose(b, ram=total-8192)),
+            "per-boot RAM changed price")
+    reject(propose, b, ram=floor-1)
+    reject(m.check_ram, floor-1, total)
+    reject(m.check_ram, floor, 33*GIB+1)
+    data[fixed] = dict(stable, peak=(28 * GIB + 9) // 10)
+    mixed = propose(b, c)
+    require(mixed["total"] == floor and mixed["cells"][0]["state"] == "hold"
+            and mixed["cells"][1]["state"] == "ready"
+            and gate(b, states, data, total)[0] == "ready", "prospective RSS boundary")
+    with TemporaryDirectory() as tmp:
+        reject(m.order, Path(tmp), mixed, fingerprint(mixed), 2, total)
+        require(not (Path(tmp) / "reviewed.json").exists(), "changed hold ordered")
+
+    # Each kind keeps its dedicated price even though replay work is flagged.
+    for deferred in BATCH["R1"]:
+        smoke = dependencies(deferred)[0]
+        data[smoke] = dict(stable, fit=2., tool=240., preview=1., peak=100)
+        for match in dependencies(deferred)[1:]:
+            data[match] = dict(stable, slowest=5., setup=10.)
+        only, = propose(deferred)["cells"]
+        require(only["reservation"] == dict(basis="R1", seconds=2470.)
+                and len(only["price_review"]["inputs"]) == 4, "R1 override")
 
 
 def receipts():
@@ -70,14 +190,6 @@ def receipts():
                 slices.append(f"{name}:{i}-{i}")
             return m.proposal(",".join(slices), 10., 32 * GIB, snapshot)
 
-        for op in ("balance", "tipping_gamma", "nuisance_models"):
-            target = (op, *key[1:])
-            both = proposal_for(target, at(target, "C"))
-            first, second = both["cells"]
-            require(first["state"] == "ready" and first["reservation"]["seconds"] == CAP
-                    and second["state"] == "review_after_receipt"
-                    and "reservation" not in second, "unpriced transition")
-            reject(validate_sheet, both, fingerprint(both), 12)
         sheet = proposal_for(key)
         price = fingerprint(sheet)
         with chdir(scratch), patch.dict(os.environ, MAIN_PRICE=price, MAIN_REV="a" * 40):
@@ -86,7 +198,7 @@ def receipts():
                 for name in ("decisions", "logs", "inflight", "nostart"):
                     (folder / name).mkdir(parents=True)
                 with (folder / "order").open("x") as out, redirect_stdout(out):
-                    m.order(folder, sheet, price, 2)
+                    m.order(folder, sheet, price, 2, 32 * GIB)
                 return folder
 
             def invoke(action, folder):
@@ -130,6 +242,8 @@ def receipts():
             invoke("decide", second)
             gate_file = second / "decisions" / path.name
             decision = m.load(gate_file)
+            reject(m.bind, key, sheet, dict(decision, total=31 * GIB - 1))
+            reject(m.execute, "nostart", second, key, 32 * GIB - 8192)
             m.open_start(second, key, 32 * GIB, decision)
             start = second / "logs" / started.name
             correct = start.read_bytes()
@@ -141,9 +255,15 @@ def receipts():
             reject(invoke, "verify", second)
             invalid()
             start.write_bytes(correct)
+            with patch.object(m, "verified", return_value=dict(parent_data, host_total=32*GIB-8192)):
+                reject(invoke, "verify", second)
             result = invoke("verify", second)
             (second / "logs" / done.name).write_text(result)
             require(m.inventory()[0][key] == "measured", "complete chain")
+            altered = dict(decision, total=32*GIB-8192)
+            gate_file.write_text(m.dump(altered) + "\n")
+            start.write_text(m.dump(dict(decision=m.sha(gate_file.read_bytes()))) + "\n")
+            invalid()
             gate_file.unlink()
             invalid()
 
@@ -182,7 +302,10 @@ def checks():
     for c in "PABCDE":
         k = at(key, c)
         data[k] = dict(size=list(k[3:]), elapsed=100., peak=100, setup=10., fit=60.,
-                       prep=2., tool=28., work=30., digest="control")
+                       prep=2., tool=28., work=30., digest="control",
+                       pricing=dict(operation=dict(regime=None), preparation=None,
+                                    fit_counts=[4, 12, 1], prediction_only=[],
+                                    review_price=False, unpriced_reasons=["unknown"]))
     a, b, c, d, e, j = (at(key, x) for x in "ABCDEJ")
     data[key]["elapsed"] = 330.
     require(admission(b, data.get, total)["holds"] == ["time"], "B equality")
@@ -225,4 +348,5 @@ def checks():
     reject(aggregate, dict(row, calls=2), key)
     reject(aggregate, dict(row, actual=1), key)
     reject(aggregate, dict(row, design_bytes=8000000), key)
+    pricing_controls()
     receipts()

@@ -6,6 +6,7 @@ import post as p
 import post_cells as pilot
 
 GIB, CAP = p.h.GIB, p.h.CAP
+PRICE_RAM = 31 * GIB
 LABEL = pilot.label
 SIZE = {c: (k * 1000, w) for c, k, w in (
     ("P", 10, 100), ("A", 30, 100), ("B", 100, 20), ("C", 100, 100),
@@ -159,10 +160,68 @@ def route(key):
         return "weight_reference_unresolved"
     if op in ("tipping_gamma", "sensitivity"):
         return "search_or_battery_unresolved"
+    if op in ("robustness_value", "omitted"):
+        return "robustness_solve_unresolved"
+    if op in ("truncation_curve", "missingness"):
+        return "targeting_solve_unresolved"
+    if op in p.REFITS:
+        return "replay_targeting_unresolved"
+    if op == "plot_sensitivity":
+        return "truncation_input_and_render_unresolved"
+    if op == "plot_confounding":
+        return "evalue_limit_curve_unresolved"
     return "pilot_fixture"
 
 
-def price_path(key, read, proxy, axis, path):
+def price_review(key, read):
+    """Check the whole predecessor set, even the non-anchor side of a slope."""
+    deps = dependencies(key)
+    dedicated = group(key) == "R1"
+    if not dedicated and any(all(read(at(key, c)) is None for c in path)
+                             for _, path in PATHS[coord(key)]):
+        deps.append(at(key, "P"))  # same-order fallback source
+    target = route(key)
+    evidence = {}
+    for k in deps:
+        record = read(k)
+        if record is not None:
+            evidence[LABEL(k)] = record["pricing"]
+    if dedicated:
+        return dict(target=target, inputs=evidence, policy="R1")
+    sources = list(evidence.values())
+    reasons = set()
+    if target != "pilot_fixture":
+        reasons.add(target)
+    if not sources:
+        reasons.add("no measured source")
+    for item in sources:
+        if item["review_price"]:
+            reasons.add("reader requests review")
+        reasons.update(item["unpriced_reasons"])
+        if item["fit_counts"] is None:
+            reasons.add("fit counts or outputs disagree")
+        if item["operation"]["regime"] is None:
+            reasons.add("operation unresolved")
+        if key[0] in p.PREP and not (item["preparation"] and item["preparation"]["regime"]):
+            reasons.add("preparation unresolved")
+        if item["prediction_only"]:
+            reasons.add("prediction-only access")
+        if item != sources[0]:
+            reasons.add("predecessor work differs")
+    policy = "unpriced_transition" if reasons else "standard"
+    if key[0] == "plot_confounding" and sources:
+        # One required and one optional 400-vertex curve. No other uncertainty
+        # can use this allowance, even if the returned axes are identical.
+        prep = sources[0]["preparation"]
+        if (sources[0].get("curve_only") and len(sources[0]["unpriced_reasons"]) == 1
+                and reasons == {target, *sources[0]["unpriced_reasons"], "operation unresolved"}
+                and prep and prep["regime"]
+                and prep["regime"]["observed"].get("returned") == "EValue"):
+            policy = "two_curve_allowance"
+    return dict(target=target, inputs=evidence, policy=policy, reasons=sorted(reasons))
+
+
+def price_path(key, read, proxy, axis, path, review):
     # Missing same-batch anchors never enter a launch projection. Budget from P
     # only if no closer observed coordinate on this path is available.
     available = [at(key, c) for c in path if read(at(key, c)) is not None]
@@ -171,9 +230,9 @@ def price_path(key, read, proxy, axis, path):
     require(old is not None, "missing price anchor")
     # The records do not identify eligible members, redraw counts, or solver
     # passes. Charge the full cell budget until a separate review can bound it.
-    if route(key) != "pilot_fixture":
+    if review["policy"] == "unpriced_transition":
         return dict(anchor=LABEL(anchor), basis="unpriced_transition", path=path,
-                    source=old["digest"], reason=route(key), seconds=CAP)
+                    source=old["digest"], reasons=review["reasons"], seconds=CAP)
     scale = max(1., key[3] / anchor[3]) * max(1., width(key) / width(anchor))
     pair = [read(at(key, c)) for c in path[:2]]
     usable = (len(pair) == 2 and all(pair) and anchor == at(key, path[-1]))
@@ -189,15 +248,27 @@ def price_path(key, read, proxy, axis, path):
         F = old["fit"] * ratio
     if key[0] in p.REFITS:
         T = max(T, old["work"] / old["fit"] * F)
+    adjustment = {}
+    if review["policy"] == "two_curve_allowance":
+        # Keep the old estimate solely as a floor. Never discount either size
+        # factor or use a within-regime draw slope to reduce this allowance.
+        fallback = scale * (old["prep"] + 2 * old["tool"])
+        adjustment = dict(original_work=T, linear_scale=scale, fallback_work=fallback,
+                          max_curves=2, vertices_each=400)
+        T = max(T, fallback)
+        basis = review["policy"]
     seconds = min(CAP, max(11., old["setup"]) + 1.5 * (F + T))
     return dict(anchor=LABEL(anchor), basis=basis, path=path, source=old["digest"],
-                fit_proxy_ratio=ratio, projected_fit=F, projected_work=T, seconds=seconds)
+                fit_proxy_ratio=ratio, projected_fit=F, projected_work=T, seconds=seconds,
+                **adjustment)
 
 
-def allowance(key, read, proxy, gate):
+def allowance(key, read, proxy, gate, review=None):
     if group(key) == "R1":
         return dict(seconds=gate["seconds"], basis="R1")
-    paths = [price_path(key, read, proxy, axis, path) for axis, path in PATHS[coord(key)]]
+    if review is None:
+        review = price_review(key, read)
+    paths = [price_path(key, read, proxy, axis, path, review) for axis, path in PATHS[coord(key)]]
     return dict(seconds=max(d["seconds"] for d in paths), paths=paths, route=route(key))
 
 

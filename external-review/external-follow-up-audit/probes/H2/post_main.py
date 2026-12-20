@@ -9,6 +9,7 @@ import signal
 import sys
 
 import post_main_plan as plan
+import post_routes_work as work_reader
 from post_main_plan import (CAP, GIB, KEYS, LABEL, POSITIONS, dependencies,
                             floor_bytes, group, p, pilot, require)
 import axis
@@ -94,12 +95,23 @@ def verified(key):
         if aggregate(row, key):
             prediction_only.append([row["stage"], row["i"]])
     fits = [r["wall"] for r in rows if r["stage"] == "fit"]
+    inspected = work_reader.inspect(key, env, rows, end)
+    pricing = {field: inspected[field] for field in (
+        "operation", "preparation", "unpriced_reasons", "review_price")}
+    counts = [[r["actual"], r["calls"], r["estimates"]] for r in rows if r["stage"] == "fit"]
+    pricing.update(fit_counts=counts[0] if all(c == counts[0] for c in counts) else None,
+                   prediction_only=prediction_only)
+    if key[0] == "plot_confounding":
+        pricing["curve_only"] = (
+            pricing["unpriced_reasons"] == [work_reader.UNKNOWN[key[0]]]
+            and all(r["axes"] == r["drawn"] == 1 for r in rows if r["stage"] == key[0])
+        )
     tool = sum(r["wall"] for r in rows if r["stage"] == key[0])
     prep = sum(r["wall"] for r in rows if r["stage"] == p.PREP.get(key[0]))
     data.update(fit=sum(fits), slowest=max(fits), prep=prep, tool=tool, work=prep + tool,
                 preview=prep if key[0] == "refute" else 0.,
                 setup=data["elapsed"] - sum(fits) - prep - tool,
-                prediction_only=prediction_only,
+                prediction_only=prediction_only, pricing=pricing, host_total=env["total"],
                 warnings=sorted({w for r in rows for w in r["warnings"]}))
     require(data["setup"] >= rows[0]["wall"], "negative setup")
     return data
@@ -195,7 +207,6 @@ def prior(key, index=None):
         require(rec["label"] == label and rec["pin"] == PIN and rec["attempt"] == folder.name
                 and re.fullmatch("[0-9a-f]{40}", rec["rev"]), "wrong decision")
         sheet = authorized(folder, label, rec["price"])
-        require(sheet["total"] == rec["total"], "changed RAM")
         bind(key, sheet, rec)
         if "nostart" in items:
             marker = load(items["nostart"][0])
@@ -223,6 +234,7 @@ def prior(key, index=None):
             gate_file = started.parent.parent / "decisions" / (label + ".json")
             require(load(started)["decision"] == sha(gate_file.read_bytes()),
                     ("start receipt", label))
+            require(data["host_total"] == load(gate_file)["total"], "changed measurement RAM")
             require(dump(load(receipts[0])) == dump(data), ("verification receipt", label))
         return "measured", data
     return state, None
@@ -256,36 +268,45 @@ def inventory():
     return states, records, problems
 
 
+def check_ram(bound, total):
+    require(bound == plan.PRICE_RAM <= total <= 33 * GIB, "outside reviewed RAM range")
+
+
 def proposal(spec, checkpoint, total, snapshot):
+    check_ram(plan.PRICE_RAM, total)
     keys = plan.select(spec)
     states, data, errors = snapshot
     states = states.copy()
     require(not errors and "uncertain" not in states.values(), ("reconcile first", errors))
     base = [*pilot.SMOKE, *pilot.PILOT]
     require(all(states[k] == "measured" for k in base), "smoke/pilot pending")
-    items, times = [], []
+    items, times, affected = [], [], set()
     for k in keys:
         require(states[k] == "pending", ("already recorded", LABEL(k)))
-        state, decision = gate(k, states, data, total)
-        if state == "conditional" and plan.route(k) != "pilot_fixture":
+        state, decision = gate(k, states, data, plan.PRICE_RAM)
+        review = plan.price_review(k, data.get)
+        if review["policy"] != "standard":
+            affected.add(k)
+        if state == "conditional" and (k in affected or affected.intersection(dependencies(k))):
             state = "review_after_receipt"
         states[k] = state
         row = dict(label=LABEL(k), position=POSITIONS[k], state=state, projection=decision,
-                   floor=floor_bytes(k), route=plan.route(k),
+                   floor=floor_bytes(k), route=plan.route(k), price_review=review,
                    dependencies={LABEL(d): data.get(d, {}).get("digest", states[d])
                                  for d in dependencies(k)})
         if state in ("ready", "conditional"):
-            cost = plan.allowance(k, data.get, proxy, decision)
+            cost = plan.allowance(k, data.get, proxy, decision, review)
             row["reservation"] = cost
             times.append(cost["seconds"])
         items.append(row)
     budget = plan.lease(times, checkpoint, len(items) - len(times))
     # Include the driver and all frozen pilot inputs in the reviewed fingerprint.
     files = [Path(__file__), Path(plan.__file__), Path(p.__file__), Path(pilot.__file__),
+             Path(work_reader.__file__),
              Path(p.h.__file__), Path(axis.__file__), Path(axis_release.__file__),
              Path(__file__).with_name("post_main_checks.py"),
              Path("briefs/H-post-main.sh"), Path("briefs/short.sh")]
-    return dict(schema=1, pin=PIN, spec=spec, checkpoint=checkpoint, total=total,
+    return dict(schema=2, pin=PIN, spec=spec, checkpoint=checkpoint, total=plan.PRICE_RAM,
                 scripts={f.name: sha(f.read_bytes()) for f in files},
                 prerequisites={LABEL(k): data[k]["digest"] for k in base},
                 cells=items, budget=budget)
@@ -302,15 +323,23 @@ def validate_sheet(sheet, approval, hours):
                 for i in sheet["cells"]), "external predecessor or transition review")
 
 
-def order(folder, sheet, approval, hours):
+def order(folder, sheet, approval, hours, total):
     validate_sheet(sheet, approval, hours)
+    check_ram(sheet["total"], total)
+    for item in sheet["cells"]:
+        projection = item["projection"]
+        if projection is not None:
+            require(plan.cap(projection["seconds"], projection["peak"], total)
+                    == projection["holds"], "review RAM-dependent change before ordering")
     write(folder / "reviewed.json", sheet)
     for item in sheet["cells"]:
         print(item["label"])
 
 
 def bind(key, sheet, rec):
+    check_ram(sheet["total"], rec["total"])
     item, = [r for r in sheet["cells"] if r["label"] == LABEL(key)]
+    require(item["route"] == rec["route"] == plan.route(key), "changed scheduling route")
     require(set(item["dependencies"]) == set(rec["inputs"]), "changed input list")
     for name, expected in item["dependencies"].items():
         value = rec["inputs"][name]
@@ -320,11 +349,21 @@ def bind(key, sheet, rec):
         else:
             require(expected == (value["digest"] if isinstance(value, dict) else value),
                     ("changed prerequisite", name))
+    if rec["action"] == "start":
+        review = plan.price_review(key, lambda k: rec["inputs"].get(LABEL(k)))
+        quoted = item["price_review"]
+        if item["state"] == "conditional":
+            require(review["policy"] == quoted["policy"] == "standard"
+                    and next(iter(review["inputs"].values())) == next(iter(quoted["inputs"].values())),
+                    "new receipt requires price review")
+        else:
+            require(item["state"] == "ready" and quoted == review, "changed pricing evidence")
     if item["state"] == "ready":
         require(rec["action"] == "start" and rec["projection"] == item["projection"],
                 "admission changed")
     elif item["state"] in ("blocked", "hold"):
-        require(rec["action"] == item["state"], "held key changed")
+        require(rec["action"] == item["state"] and rec["projection"] == item["projection"],
+                "held key changed")
 
 
 def decision(key, folder, total, committed=False):
@@ -355,7 +394,7 @@ def execute(action, folder, key, total):
     label = LABEL(key)
     path = folder / "decisions" / (label + ".json")
     sheet = authorized(folder, label, os.environ["MAIN_PRICE"])
-    require(sheet["total"] == total, "changed RAM")
+    check_ram(sheet["total"], total)
     if action == "decide":
         rec = decision(key, folder, total)
         bind(key, sheet, rec)
@@ -363,6 +402,7 @@ def execute(action, folder, key, total):
         print(rec["action"])
         return
     rec = load(path)
+    require(rec["total"] == total, "changed RAM since decision")
     require(rec["attempt"] == folder.name and rec["label"] == label
             and rec["action"] == "start" and rec["pin"] == PIN
             and rec["rev"] == os.environ["MAIN_REV"] and rec["price"] == os.environ["MAIN_PRICE"],
@@ -379,7 +419,9 @@ def execute(action, folder, key, total):
     elif action == "verify":
         validate_start(folder, path)
         require(not (folder / "nostart" / path.name).exists(), "contradictory no-start")
-        print(dump(verified(key)))
+        data = verified(key)
+        require(data["host_total"] == total, "changed measurement RAM")
+        print(dump(data))
     else:
         raise ValueError(action)
 
@@ -418,7 +460,7 @@ def main(args):
         else:
             sheet = proposal(spec, float(t), total, snapshot)
             approval, hours = release
-            order(folder, sheet, approval, int(hours))
+            order(folder, sheet, approval, int(hours), total)
     else:
         label, = rest
         execute(action, folder, KEYS[label], total)

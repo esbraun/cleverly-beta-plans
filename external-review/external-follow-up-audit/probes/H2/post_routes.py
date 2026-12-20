@@ -60,7 +60,8 @@ def failed(key, folders, note):
                 and "verified" not in items and "verify-error" not in items, "failed identity")
         sheet = main.authorized(folder, name, rec["price"])
         main.bind(key, sheet, rec)
-        require(sheet["total"] == rec["total"], "failure RAM")
+        # main.bind checks the reviewed RAM floor. The partial must still
+        # match the actual host total recorded in the launch decision.
         if "nostart" in items:
             require(set(items) <= {"decisions","nostart","gate"} and
                     main.load(items["nostart"][0]) == dict(label=name, decision=main.sha(decision.read_bytes())),

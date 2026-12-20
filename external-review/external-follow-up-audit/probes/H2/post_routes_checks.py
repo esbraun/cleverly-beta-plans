@@ -201,6 +201,13 @@ def interrupted_ledger():
 
             require(restore()["torn"] and restore(crashed,"crash","1")["state"]=="crash",
                     "interrupted and failed attempts")
+            # Both hosts fit the planning envelope. Only the decision host
+            # can supply the retained measurement.
+            prefix = (m.dump(dict(env,total=total-8192))+"\n").encode()
+            snap.write_bytes(prefix)
+            reject(restore)
+            prefix = (m.dump(env)+"\n").encode()
+            snap.write_bytes(prefix)
             reject(restore,completed+torn)
             reject(restore,completed.rstrip()+torn)
             reject(restore,completed+crashed,"crash","1")
