@@ -1113,6 +1113,14 @@ Trial at cf773fcfd56 completed both cases, three verified packets, VM and disk g
 
 Light completed all six at 416fe18f05c. A transport failure during the partial checkout left no HEAD, PID, output or running task. Verified the expected FETCH_HEAD, completed the same checkout and ran once. Dose completed all six at 631a0b2345e. Each group has seven authenticated packets, no survivors and worker and disk deleted. Readouts pending. Check possible direct Riesz knot retention and grid accounting separately. Next parallel and projection. [Budget priorities](reviews/R-budget-priority.md) and [cold trial proposal](briefs/R-solver-cold.md) under review. No large release yet. Preserve the H2 budget, reader and pricing reservations.
 
+### 20 Dec, 06:14 Pacific · cold pair and independent Riesz checks
+
+[Early dose](R-res-early-dose.md) had six completed 3k reports. [Light](R-res-early-light.md) found two direct Riesz candidates requiring independent demonstration before any final verdict. Reserve one hour for a fixed witness under separate preflight. No dispatch yet.
+
+Conditional [cold solver release](briefs/R-solver-cold.md) after [review](reviews/R-solver-cold.md). The revised lease guard is 3,450 seconds remaining at short.sh invocation. Same execution SHA 418d5715d59ff8f35f7aecdbc266e605ee5564fc. Both prefixes clear. Subject to live checks, release res-early-solvercodes for one hour, large solvercodes, and only after successful reconciliation res-early-solvercat for one hour, large solvercat. No other expansion. Of 58 VM-hours unreserved after early parallel, protect all previously planned groups, the reader and price work, and the Riesz hour, leaving at most eight for H2 additional timings after this pair.
+
+Early parallel in progress. H1 edge-p completed through long at 926492ce3de. H2 grouped R1 underway. No repricing or timing additions until reconciliation.
+
 ## Outstanding
 
 [Coverage review through EFA-048](reviews/protocol-gaps.md) distinguishes
