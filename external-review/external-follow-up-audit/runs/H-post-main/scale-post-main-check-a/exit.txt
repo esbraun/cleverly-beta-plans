@@ -1,0 +1,6 @@
+job=scale-post-main-check
+mode=check
+phase=done
+label=none
+exit=0
+seconds=23
