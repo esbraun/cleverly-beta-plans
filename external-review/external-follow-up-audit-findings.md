@@ -6,7 +6,7 @@
 - PyPI version checked: 0.2.11 in A. All other probes used the pinned 0.2.11 source.
 - Machine: Windows 11 build 26300, 10 cores / 16 logical processors, 31.7 GiB RAM. Python 3.13.18, NumPy 2.5.5, pandas 3.1.2, SciPy 1.18.1, scikit-learn 1.10.0, CatBoost 1.2.10, LightGBM 4.7.0, PyArrow 26.0.1, polars 2.2.0, matplotlib 3.11.2. Native BLAS, MKL and OpenMP threads set to 1.
 - Continuation: Debian 12 x86-64, eight vCPUs, 32 GiB, one thread per numerical library. See [independent replay](external-follow-up-audit/runs/wave-hospital.txt), [hospital environment](external-follow-up-audit/runs/B1-1/packages.txt) and [pages](external-follow-up-audit/runs/wave-pages.txt) for separate package versions.
-- Time spent: approximately 1.5 hours for the first pass and 10 hours 58 minutes of continuation through 03:05 Pacific on December 20. Workstreams in progress include A, B1–B6, C, D, E, F, G, H1, H2 and R, with partial scope as recorded below.
+- Time spent: approximately 1.5 hours for the first pass and 11 hours 2 minutes of continuation through 03:09 Pacific on December 20. Workstreams in progress include A, B1–B6, C, D, E, F, G, H1, H2 and R, with partial scope as recorded below.
 
 ## Summary
 
@@ -100,6 +100,8 @@ I would not rely on a `supported` label alone for a high-stakes decision. In two
 | EFA-096 | S3 | confirmed | seam | POINT | A clustered C-TMLE refusal overlooks the derivative strategy |
 | EFA-098 | S3 | confirmed | seam | DOCS | The public tilt docstring still says every nonzero tilt reuses the original spread |
 | EFA-099 | S3 | confirmed | seam | SENS | An exported tilt interval loses its descriptive qualification |
+| EFA-101 | S3 | confirmed | seam | SUPPORT | The few-cluster explanation denies recorded survival checks and misstates the reference df |
+| EFA-102 | S3 | confirmed | seam | DOCS | Two generated clustered evidence descriptions call a longitudinal level a point-treatment ATE |
 | EFA-013 | S4 | confirmed | seam | DOCS | Two examples print an outdated upper confidence limit |
 | EFA-044 | S4 | confirmed | seam | SUPPORT | Rounding makes a dose support floor appear smaller than itself |
 | EFA-065 | S4 | confirmed | seam | DOCS | The introductory assessment omits a deferred learner check |
@@ -117,7 +119,7 @@ I would not rely on a `supported` label alone for a high-stakes decision. In two
 
 **Finding map**
 
-E-001 → EFA-001 · D-001 → EFA-002 · C-001 → EFA-003 · A-003 → EFA-004 · G-001 → EFA-005 · H2-001 → EFA-006 · A-001 → EFA-007 · B3-001 → EFA-008 · B5-001 → EFA-009 · B6-001 → EFA-010 · C-002 → EFA-011 · G-002 → EFA-012 · A-002 → EFA-013 · B5-201 → EFA-014 · B3-201 → EFA-015 · R-101 → EFA-016 · B2-101 → EFA-017 · B3-101 → EFA-018 · C-101 → EFA-019 · H2-101 → EFA-020 · B6-101 → EFA-021 · B6-102 → EFA-022 · B6-103 → EFA-023 · D-002 → EFA-024 · F-001 → EFA-025 · F-002 → EFA-026 · F-003 → EFA-027 · D-004 → EFA-028 · D-006 → EFA-029 · R-102 → EFA-030 · R-103 → EFA-031 · R-104 → EFA-032 · D-003 → EFA-033 · D-005 → EFA-034 · D-007 → EFA-035 · D-008 → EFA-036 · D-009 → EFA-037 · D-010 → EFA-038 · D-011 → EFA-039 · D-012 → EFA-040 · R-105 → EFA-041 · R-106 → EFA-042 · R-107 → EFA-043 · R-108 → EFA-044 · R-109 → EFA-045 · R-110 → EFA-046 · R-111 → EFA-047 · R-112 → EFA-048 · D-013 → EFA-049 · R-113 → EFA-050 · D-014 → EFA-051 · D-015 → EFA-052 · D-016 → EFA-053 · E-002 → EFA-054 · E-003 → EFA-055 · D-017 → EFA-056 · D-018 → EFA-057 · D-019 → EFA-058 · D-020 → EFA-059 · D-021 → EFA-060 · D-022 → EFA-061 · C-102 → EFA-062 · C-103 → EFA-063 · E-004 → EFA-064 · A-101 → EFA-065 · A-102 → EFA-066 · A-103 → EFA-067 · C-104 → EFA-068 · C-105 → EFA-069 · C-106 → EFA-070 · C-107 → EFA-071 · A-104 → EFA-072 · A-105 → EFA-073 · A-106 → EFA-074 · D-023 → EFA-075 · D-024 → EFA-076 · D-025 → EFA-077 · D-026 → EFA-078 · G-003 → EFA-079 · G-004 → EFA-080 · G-005 → EFA-081 · G-006 → EFA-082 · R-X164-01 → EFA-083 · C-108 → EFA-084 · C-109 → EFA-085 · C-110 → EFA-086 · C-111 → EFA-087 · C-112 → EFA-088 · C-113 → EFA-089 · D-027 → EFA-090 · D-028 → EFA-091 · D-029 → EFA-092 · D-030 → EFA-093 · D-031 → EFA-038 · A-108 → EFA-094 · A-109 → EFA-095 · A-110 → EFA-096 · A-111 → EFA-097 · C-114 → EFA-098 · C-115 → EFA-099 · C-116 → EFA-100
+E-001 → EFA-001 · D-001 → EFA-002 · C-001 → EFA-003 · A-003 → EFA-004 · G-001 → EFA-005 · H2-001 → EFA-006 · A-001 → EFA-007 · B3-001 → EFA-008 · B5-001 → EFA-009 · B6-001 → EFA-010 · C-002 → EFA-011 · G-002 → EFA-012 · A-002 → EFA-013 · B5-201 → EFA-014 · B3-201 → EFA-015 · R-101 → EFA-016 · B2-101 → EFA-017 · B3-101 → EFA-018 · C-101 → EFA-019 · H2-101 → EFA-020 · B6-101 → EFA-021 · B6-102 → EFA-022 · B6-103 → EFA-023 · D-002 → EFA-024 · F-001 → EFA-025 · F-002 → EFA-026 · F-003 → EFA-027 · D-004 → EFA-028 · D-006 → EFA-029 · R-102 → EFA-030 · R-103 → EFA-031 · R-104 → EFA-032 · D-003 → EFA-033 · D-005 → EFA-034 · D-007 → EFA-035 · D-008 → EFA-036 · D-009 → EFA-037 · D-010 → EFA-038 · D-011 → EFA-039 · D-012 → EFA-040 · R-105 → EFA-041 · R-106 → EFA-042 · R-107 → EFA-043 · R-108 → EFA-044 · R-109 → EFA-045 · R-110 → EFA-046 · R-111 → EFA-047 · R-112 → EFA-048 · D-013 → EFA-049 · R-113 → EFA-050 · D-014 → EFA-051 · D-015 → EFA-052 · D-016 → EFA-053 · E-002 → EFA-054 · E-003 → EFA-055 · D-017 → EFA-056 · D-018 → EFA-057 · D-019 → EFA-058 · D-020 → EFA-059 · D-021 → EFA-060 · D-022 → EFA-061 · C-102 → EFA-062 · C-103 → EFA-063 · E-004 → EFA-064 · A-101 → EFA-065 · A-102 → EFA-066 · A-103 → EFA-067 · C-104 → EFA-068 · C-105 → EFA-069 · C-106 → EFA-070 · C-107 → EFA-071 · A-104 → EFA-072 · A-105 → EFA-073 · A-106 → EFA-074 · D-023 → EFA-075 · D-024 → EFA-076 · D-025 → EFA-077 · D-026 → EFA-078 · G-003 → EFA-079 · G-004 → EFA-080 · G-005 → EFA-081 · G-006 → EFA-082 · R-X164-01 → EFA-083 · C-108 → EFA-084 · C-109 → EFA-085 · C-110 → EFA-086 · C-111 → EFA-087 · C-112 → EFA-088 · C-113 → EFA-089 · D-027 → EFA-090 · D-028 → EFA-091 · D-029 → EFA-092 · D-030 → EFA-093 · D-031 → EFA-038 · A-108 → EFA-094 · A-109 → EFA-095 · A-110 → EFA-096 · A-111 → EFA-097 · C-114 → EFA-098 · C-115 → EFA-099 · C-116 → EFA-100 · D-032 → EFA-101 · D-033 → EFA-102
 
 ## Confidence scorecard
 
@@ -710,6 +712,8 @@ for e in (s.estimate_of(r, "weighted_t5"), r["risk_regimen[arm0 @ t=5]"]):
 Expected the stated-limit disposition for the measured contrast and experimental or an explicit lack-of-evidence qualification for the arm risk. Observed the weighted difference −0.125839 [−0.174370, −0.076437] and arm-0 risk 0.571438 [0.536480, 0.605698] both supported, both with influence-curve inference and no warning (`runs/evidence/independent.jsonl`). G15's recorded limit reads “The fixed-weight cell reads a finite-sample shortfall.” See `runs/D/grid_rows.jsonl` and `runs/evidence/aliases.jsonl`.
 
 **Extension to unweighted cross-fitted hazard estimates.** The same target check also misses G32.survival_per_horizon. The [arm-specific review](external-follow-up-audit/D-arm-results.md#d-031-cross-fitted-per-horizon-hazard-ltmle-gives-absolute-risks-the-differences-support) distinguishes the one-step study from the iterative method. Only the iterative visit-5 risk difference has a matching calibration cell. Both absolute risks carry support under native hazard LTMLE at [n=4,000](external-follow-up-audit/runs/evidence/guard-scope.jsonl#L3) and [n=1,000](external-follow-up-audit/runs/evidence/guard-review.jsonl#L1-L4). Keep the native issue separate from EFA-093, which changes the support engine through the guard argument.
+
+**Four additional rows.** [Seven fixed calls](external-follow-up-audit/D-survival-results.md) yielded 16 more supported Wald intervals outside the scored targets. Run `python -u -B -I probes/D/survival_scope.py "$root"` from the audit directory. At seed 78024 both four-node routes, G11 and G12, labelled the two risks and their difference supported at visit 4. G11 gave 0.468293 [0.432783, 0.504128] for never treating. The four matching restricted-mean controls had their own evidence. The additional percentile checks do not license a Wald interval. At seed 78026 G31.competing and G32.competing did the same for four incidences and the relapse difference per fit. Both scored death differences were supported. Cause order affects the sequential risk sets, so exchanging the names cannot establish the other contrast. Sparse warnings concerned earlier visits. The [independent check](external-follow-up-audit/reviews/D-survival-challenge.md) reproduced all seven records exactly, including the 45 clustered experimental intervals at seed 78025. EFA-101 addresses the reason for that status. These checks establish scope only.
 
 **Impact.** An analyst using population weights to quote absolute event risk can cite the validation of a between-arm difference as assurance for that population's baseline risk.
 
@@ -4402,6 +4406,86 @@ print(fit(False, (u, nodes))[name].psi, fit(False, u)[name].psi)
 
 ---
 
+### EFA-101: The few-cluster explanation denies recorded survival checks and misstates the reference df
+
+- **Severity:** S3
+- **Confidence:** confirmed
+- **Lens:** seam
+- **Area:** SUPPORT
+- **Component:** X54 reason on `unmeasured_estimand_plugin`, observed on G16, G31.clustered and G31.clustered_per_horizon
+- **Location:** `src/cleverly/_inference_status.py:1524–1563` says “J - 2 degrees of freedom” and “no registered study measured this estimate below 40 clusters”. `src/cleverly/_support.py:3486–3502` appends `shown.shown_reason` and retains the row.
+
+**What is wrong.** The experimental status on the visit-5 arm-0 risk comes with a claim that no study measured it below 40 clusters. Each matching row names a study that measured precisely this arm and visit with 25 clusters. The same explanation gives a fixed rule for degrees of freedom that disagrees with the estimate's own `reference_df`.
+
+**Why it is wrong.** The [G16 row](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/_support_rows.py#L5600-L5609) and [G31 rows](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/_support_rows.py#L5735-L5757) specify `clustered_t5` or its per-horizon counterpart. `tests/studies/point_survival_properties.py:92–94,171–177,268–299,540–556` and `point_survival_curve_properties.py:132–135,232–233,304–326,719–735` select arm 0 at 5, once per clustered law, and compare the same curve treated as IID. The [scorer](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/tests/studies/evidence/properties.py#L547-L559) reads the [reported interval](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/tests/studies/evidence/schema.py#L46-L76). The following registered checks all passed their respective criteria.
+
+| Path | Draws at 25 × 80 | Arm-0 coverage | IID control coverage | Source |
+|---|---:|---:|---:|---|
+| G16, iterated mean | 1,600 | 0.953750 | 0.850625 | [point_survival 2–3](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/tests/canonical/point_survival/properties.csv#L2-L3) |
+| G31.clustered, one-step hazard | 4,800 | 0.946250 | 0.847917 | [point_survival_curve 2–3](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/tests/canonical/point_survival_curve/properties.csv#L2-L3) |
+| G31.clustered_per_horizon, iterative hazard | 4,800 | 0.950000 | 0.848542 | [point_survival_curve 4–5](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/tests/canonical/point_survival_curve/properties.csv#L4-L5) |
+
+The [floor table](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/_inference_status.py#L646-L658) has no corresponding survival floor. Lines 856–875 use a conservative threshold when a design or kind lacks an applicable floor. This distinction matters. A recorded assessment at one cluster count does not determine a floor across counts, or guarantee that every subsequent variance revision has been tested. The claim of no registered measurement goes further than the floor lookup supports.
+
+The [reference rule](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/inference.md#L833-L850) uses the effective df count with a lower bound of one on the resulting df. The result takes account of which regimens the estimate reads, even on equal-size clusters. `longitudinal/estimator.py:5277–5333,5699–5711` and `inference/influence.py:949–968` set the individual value before the support callback. The static reason is unchanged. The [definition of J and the arm-specific reductions](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/inference.md#L726-L771) explain why the effective count can decrease even with equally sized clusters.
+
+**Reproduction.** Run `python -u -B -I probes/D/survival_scope.py "$root"` on the pinned checkout, [records 3–5](external-follow-up-audit/runs/evidence/survival-scope.jsonl#L3-L5), seed 78025.
+
+~~~python
+from tests.studies import point_survival_properties as m, point_survival_curve_properties as h
+for s, label in [(m, "clustered_t5"), (h, "clustered_t5"), (h, "clustered_t5_per_horizon")]:
+    r = s.fit_label(label, s.draw(label, 2000, 78025), n_folds=1, simultaneous=False)
+    for name, e in r.estimates.items():
+        if name.endswith("@ t=5]"):
+            print(name, e.psi, e.ci, e.n_clusters, e.reference_df, e.inference, e.support)
+~~~
+
+Expected the experimental reason to describe the absent floor accurately and use the effective df shown on each estimate. All nine issued intervals remain experimental with X54 as evidence, no warnings, the matching row and limits requiring equal sizes and at least 25 clusters. All three fits have J = 25, so the printed J − 2 would give 23. Arm 0 and the contrast have df 19.773599. Arm 1 has df 21.270720. Arm-0 results were 0.545265 [0.507988, 0.582542], 0.545265 [0.509201, 0.581329] and 0.545265 [0.509228, 0.581303] respectively.
+
+**Impact.** Analysts can wrongly conclude that no cluster-specific evidence exists for the arm-0 risk, or use the wrong reference df to reconstruct the interval. The original overclaim hypothesis is refuted here. Arm 1 and the difference have no direct check in these cells, and the probe provides no reason to change their status.
+
+**Suggested fix.** Explain the missing or inapplicable floor separately from existing measurements. Use the estimate's actual df or direct readers to that field. Keep conservative eligibility decisions separate from this wording correction.
+
+**Related.** X54. EFA-030 concerns a different clustered ATT statement. EFA-038 concerns supported intervals. Here all challenged intervals remain experimental.
+
+[Independent review](external-follow-up-audit/reviews/D-survival-challenge.md) and [evidence](external-follow-up-audit/D-survival-results.md).
+
+---
+
+### EFA-102: Two generated clustered evidence descriptions call a longitudinal level a point-treatment ATE
+
+- **Severity:** S3
+- **Confidence:** confirmed
+- **Lens:** seam
+- **Area:** DOCS
+- **Component:** G16 and G34.clustered, “Theory properties” on the point-treatment survival and longitudinal incremental dropout pages
+- **Location:** `tests/studies/evidence/descriptions.py:131,542,3206–3209,5559–5568,5622–5627` joins the plan text to “five-fold point-treatment TMLE with cluster-robust ATE inference”. See `docs/technical-reference/method-evidence/point-treatment-survival.md:139` and `longitudinal-incremental-interventions-dropout.md:92`.
+
+**What is wrong.** A reused caption changes the reported question on two positive study cells. On G16 it also changes the split. The published descriptions conflict with the studies' own more specific passages.
+
+**Why it is wrong.**
+
+- [G16's generated row](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/point-treatment-survival.md#L139) starts with the visit-5 arm-0 risk and ends with the five-fold ATE description. The [target table](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/point-treatment-survival.md#L188) and [scoring branch](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/tests/studies/point_survival_properties.py#L540-L556) agree on arm 0. That branch calls `fit_label(label, frame)` with its one-fold default at lines 268–294.
+- [G34's generated row](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/longitudinal-incremental-interventions-dropout.md#L92) follows a three-node odds-doubling mean with the same caption. The [detailed study table](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/longitudinal-incremental-interventions-dropout.md#L141) and `tests/studies/longitudinal_incremental_dropout_properties.py:110,141–144,251–254,451–464` identify `ey_regimen[odds x2]` on 800 clusters of ten with **five** folds. The [archived positive](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/tests/canonical/longitudinal_incremental_dropout/properties.csv#L3) records coverage 0.955667 over 3,000 draws. The ATE wording misattributes the check.
+
+**Reproduction.** This is a deterministic source and rendered-text comparison. From the library pin, locate both final descriptions and compare the scoring expressions above.
+
+~~~sh
+git grep -n -F 'five-fold point-treatment TMLE with cluster-robust ATE inference' HEAD -- tests/studies/evidence/descriptions.py docs/technical-reference/method-evidence/point-treatment-survival.md docs/technical-reference/method-evidence/longitudinal-incremental-interventions-dropout.md
+~~~
+
+Expected the scoring targets and split counts in the rendered rows. Both use the same fallback. The [hazard study override](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/tests/studies/evidence/descriptions.py#L4407-L4414) demonstrates the intended single-fold description on the sibling G31 cells. No G34 fit was needed or run. The numerical verdicts are unaffected by the caption.
+
+**Impact.** These descriptions can lead readers to cite the arm-0 or incremental-mean calibration as support for a clustered ATE, and to misidentify whether G16 cross-fitted.
+
+**Suggested fix.** Supply study-specific descriptions for both cells in the source registry and regenerate the two pages, preserving the generic wording where an actual five-fold ATE was tested.
+
+**Related.** EFA-101 concerns the G16 public reason, which is generated independently. EFA-077 concerns earlier numerical readings in other descriptions.
+
+[Independent review](external-follow-up-audit/reviews/D-survival-challenge.md) and [evidence](external-follow-up-audit/D-survival-results.md).
+
+---
+
 ## Scale-envelope table
 
 The [algorithm derivations](external-follow-up-audit/H-theory.md) give the dimensions, paper sections and equations behind the estimator rows. The [post-fit derivations](external-follow-up-audit/H-post-theory.md) distinguish reading cached summaries, making fresh calculations, refitting and drawing figures. These are grouped estimates of algorithmic work. For unmeasured methods the entries are planning dimensions only. A dash means unavailable. Journey sizes describe functional checks. Only the timed cells below have process-level measurements. Negative slopes for cached or short operations reflect noise and order effects. No hardware limit is inferred from them.
@@ -4799,9 +4883,9 @@ The six-column table below enumerates every expanded row at `src/cleverly/_suppo
 | G10.rr_tilt | tmle · end_of_study/mtp/regimens · binomial · complete · 2/2 · none · in_sample · iid · - · O69 · point/wald | longitudinal-mtp (500/1000/2000/4000/8000 · exact 2000) · interval_calibration | W N A H | key | — |
 | G10.continuous_atoms | tmle · end_of_study/mtp/regimens · binomial · complete · continuous/continuous · none · in_sample · iid · - · O70 · point/wald | mtp-boundaries (2000/4000/5000 · exact 2000/4000) · interval_calibration | W N A H | key | — |
 | G11 | tmle · regimens/static/survival · binomial · censoring · 2/2 · none · in_sample · iid · - · O62 · band/point/wald band=mammen/logit/normal draws=10000 | canonical-ltmle-survival (1000/2000/4000/8000 · exact 2000) · interval_calibration, simultaneous_coverage | W N A M H | key | — |
-| G11.nodes4 | tmle · regimens/static/survival · binomial · censoring · 2/2/2/2 · none · in_sample · iid · - · O62 · bootstrap/derived/point/restricted_mean/restricted_mean_difference/wald | full-refit-bootstrap-and-derived-contrasts (1000/1500/2000) · boot_risk2_survival, boot_risk4_survival, rmst_survival, rmst_contrast_survival | W N A M H B | key | — |
+| G11.nodes4 | tmle · regimens/static/survival · binomial · censoring · 2/2/2/2 · none · in_sample · iid · - · O62 · bootstrap/derived/point/restricted_mean/restricted_mean_difference/wald | full-refit-bootstrap-and-derived-contrasts (1000/1500/2000) · boot_risk2_survival, boot_risk4_survival, rmst_survival, rmst_contrast_survival | W N A M H B | visit-4 Wald | EFA-038 |
 | G12 | tmle · regimens/static/survival · binomial · censoring · 2/2 · none · cross_fitted · iid · - · O62 · point/wald | canonical-ltmle-survival-crossfit (1000/2000/4000/8000 · exact 2000) · interval_calibration | W N A F M H | key | — |
-| G12.nodes4 | tmle · regimens/static/survival · binomial · censoring · 2/2/2/2 · none · cross_fitted · iid · - · O62 · derived/point/restricted_mean/restricted_mean_difference/wald | full-refit-bootstrap-and-derived-contrasts (1000/1500/2000) · rmst_crossfit, rmst_contrast_crossfit | W N A F M H | key | — |
+| G12.nodes4 | tmle · regimens/static/survival · binomial · censoring · 2/2/2/2 · none · cross_fitted · iid · - · O62 · derived/point/restricted_mean/restricted_mean_difference/wald | full-refit-bootstrap-and-derived-contrasts (1000/1500/2000) · rmst_crossfit, rmst_contrast_crossfit | W N A F M H | visit-4 Wald | EFA-038 |
 | G13.in_sample | tmle · competing/regimens/static · binomial · censoring · 2/2 · none · in_sample · iid · - · O62 · band/point/wald band=mammen/logit/normal draws=10000 | canonical-ltmle-competing (4000/8000/32000 · exact 32000) · interval_calibration | W N A M H | key | — |
 | G13.cross_fitted | tmle · competing/regimens/static · binomial · censoring · 2/2 · none · cross_fitted · iid · - · O62 · point/wald | canonical-ltmle-competing-crossfit (1000/4000/8000/32000 · exact 32000) · interval_calibration | W N A F M H | key | — |
 | G14.survival | tmle · regimens/static/survival · binomial · censoring · held/2/2/2/2/2 · none · in_sample · iid · - · O62 · band/point/restricted_mean_difference/wald band=mammen/logit/normal draws=10000 | point-treatment-survival (1000/2000/4000/8000) · survival_t5, rmst_5 | W N A M H | weighted caveat and visit-4 RMST | EFA-028, EFA-037 |
@@ -4810,7 +4894,7 @@ The six-column table below enumerates every expanded row at `src/cleverly/_suppo
 | G14.continuous_time | tmle · regimens/static/survival · binomial · censoring · held/2/2/2/2 · none · in_sample · iid · - · O62 · point/wald | point-treatment-survival (1000/2000/4000/8000) · continuous_t4 | W N A M H | key | — |
 | G14.end_of_study | tmle · end_of_study/regimens/static · binomial · censoring · held/2/2 · none · in_sample · iid · - · O62 · point/wald | point-treatment-survival (1000/2000/4000/8000) · end_of_study | W N A M H | key | — |
 | G15 | tmle · regimens/static/survival · binomial · censoring · held/2/2/2/2/2 · fixed · in_sample · iid · - · O62 · point/wald | point-treatment-survival (1000/2000/4000/8000) · weighted_t5 | W N A D M H | weighted caveat and arm-0 risk | EFA-028, EFA-038 |
-| G16 | tmle · regimens/static/survival · binomial · censoring · held/2/2/2/2/2 · none · in_sample · t · - · O71 · point/wald_t | point-treatment-survival (1000/2000/4000/8000) · clustered_t5 | W N A C M H | key | — |
+| G16 | tmle · regimens/static/survival · binomial · censoring · held/2/2/2/2/2 · none · in_sample · t · - · O71 · point/wald_t | point-treatment-survival (1000/2000/4000/8000) · clustered_t5 | W N A C M H | arm-0 evidence and df, caption | EFA-101, EFA-102 |
 | G17.survival | tmle · regimens/static/survival · binomial · censoring · held/2/2/2/2/2 · none · cross_fitted · iid · - · O62 · band/point/wald band=mammen/logit/normal draws=10000 | point-treatment-survival-crossfit (2000) · survival_t5 | W N A F M H | three-arm caveat on binary row | EFA-029 |
 | G17.three_arm | tmle · regimens/static/survival · binomial · censoring · held/3/3/3 · none · cross_fitted · iid · - · O62 · point/wald | point-treatment-survival-crossfit (2000) · three_arm_t3 | W N A F M H | efficiency caveat on binary row | EFA-029 |
 | G18.stochastic | tmle · mtp/regimens/stochastic/survival · binomial · censoring · held/2/2/2/2/2 · none · in_sample · iid · - · O62 · point/wald | point-treatment-survival-policies (2000) · policy_t5 | W N A M H | key | — |
@@ -4818,16 +4902,16 @@ The six-column table below enumerates every expanded row at `src/cleverly/_suppo
 | G30.survival | tmle · regimens/static/survival · binomial · censoring · held/2/2/2/2/2 · none · in_sample · iid · - · O72 · band/point/wald band=mammen/logit/normal draws=10000 | point-survival-hazard (1000/2000/8000), point-survival-curve (1000/2000/8000) · survival_t5 | W N A M H | secondary algorithm citation | EFA-040 |
 | G30.competing | tmle · competing/regimens/static · binomial · censoring · held/2/2/2/2 · none · in_sample · iid · - · O72 · point/wald | point-survival-hazard (1000/2000/8000) · competing_t4 | W N A M H | key | — |
 | G31.survival | tmle · regimens/static/survival · binomial · censoring · held/2/2/2/2/2 · none · in_sample · iid · - · O73 · band/point/wald band=mammen/logit/normal draws=10000 | point-survival-curve (1000/2000/8000) · survival_t5 | W N A M H | key | — |
-| G31.competing | tmle · competing/regimens/static · binomial · censoring · held/2/2/2/2 · none · in_sample · iid · - · O73 · point/wald | point-survival-curve (1000/2000/8000) · competing_t4 | W N A M H | key | — |
+| G31.competing | tmle · competing/regimens/static · binomial · censoring · held/2/2/2/2 · none · in_sample · iid · - · O73 · point/wald | point-survival-curve (1000/2000/8000) · competing_t4 | W N A M H | visit-4 incidence | EFA-038 |
 | G31.three_arm | tmle · regimens/static/stochastic/survival · binomial · censoring · held/3/3/3 · none · in_sample · iid · - · O73 · point/wald | point-survival-curve (1000/2000/8000) · rule_t3, policy_t3 | W N A M H | key | — |
 | G31.weighted | tmle · regimens/static/survival · binomial · censoring · held/2/2/2/2/2 · fixed · in_sample · iid · - · O73 · point/wald | point-survival-curve (1000/2000/8000) · weighted_t5 | W N A D M H | weighted contrast, levels and earlier visits | EFA-038 |
 | G31.weighted_per_horizon | tmle · regimens/static/survival · binomial · censoring · held/2/2/2/2/2 · fixed · in_sample · iid · - · O72 · point/wald | point-survival-curve (1000/2000/8000) · weighted_t5_per_horizon | W N A D M H | weighted contrast, levels and earlier visits | EFA-038 |
-| G31.clustered | tmle · regimens/static/survival · binomial · censoring · held/2/2/2/2/2 · none · in_sample · t · - · O74 · point/wald_t | point-survival-curve (1000/2000/8000) · clustered_t5 | W N A C M H | key | — |
-| G31.clustered_per_horizon | tmle · regimens/static/survival · binomial · censoring · held/2/2/2/2/2 · none · in_sample · t · - · O75 · point/wald_t | point-survival-curve (1000/2000/8000) · clustered_t5_per_horizon | W N A C M H | key | — |
+| G31.clustered | tmle · regimens/static/survival · binomial · censoring · held/2/2/2/2/2 · none · in_sample · t · - · O74 · point/wald_t | point-survival-curve (1000/2000/8000) · clustered_t5 | W N A C M H | arm-0 evidence and df | EFA-101 |
+| G31.clustered_per_horizon | tmle · regimens/static/survival · binomial · censoring · held/2/2/2/2/2 · none · in_sample · t · - · O75 · point/wald_t | point-survival-curve (1000/2000/8000) · clustered_t5_per_horizon | W N A C M H | arm-0 evidence and df | EFA-101 |
 | G31.isotonic | tmle · regimens/static/survival · binomial · censoring · 2/2 · none · in_sample · iid · - · O76 · point/wald | point-survival-curve (1000/2000/8000), isotonic-binding (2000 · exact 2000) · 4 cells starting isotonic_t2, interval_calibration/projected_t1__correctly_specifi… | W N A M H | key | — |
 | G32.survival | tmle · regimens/static/survival · binomial · censoring · held/2/2/2/2/2 · none · cross_fitted · iid · - · O73 · band/point/wald band=mammen/logit/normal draws=10000 | point-survival-curve-crossfit (2000) · survival_t5 | W N A F M H | key | — |
 | G32.survival_per_horizon | tmle · regimens/static/survival · binomial · censoring · held/2/2/2/2/2 · none · cross_fitted · iid · - · O72 · point/wald | point-survival-curve-crossfit (2000) · survival_t5_per_horizon | W N A F M H | native hazard levels | EFA-038 |
-| G32.competing | tmle · competing/regimens/static · binomial · censoring · held/2/2/2/2 · none · cross_fitted · iid · - · O73 · point/wald | point-survival-curve-crossfit (2000) · competing_t4 | W N A F M H | key | — |
+| G32.competing | tmle · competing/regimens/static · binomial · censoring · held/2/2/2/2 · none · cross_fitted · iid · - · O73 · point/wald | point-survival-curve-crossfit (2000) · competing_t4 | W N A F M H | visit-4 incidence | EFA-038 |
 | G19 | tmle · end_of_study/msm/static · binomial · censoring · 2/2 · none · in_sample · iid · - · O62 · point/wald | longitudinal-msm (500/2000/2500/4000/8000 · exact 2000) · interval_calibration | W N A M H | key | — |
 | G20 | tmle · end_of_study/msm/static · binomial · censoring · 2/2 · none · cross_fitted · iid · - · O62 · band/point/wald band=mammen/logit/normal draws=10000 | cross-fitted-longitudinal-msm (1000/2000/2500/4000/8000 · exact 2000) · interval_calibration | W N A F M H | key | — |
 | G21 | tmle · end_of_study/regimens/static · binomial · censoring · 2/2 · none · in_sample · iid · known_censoring@1/known_censoring@2/known_treatment@1/known_treatment@2 · O62 · point/wald | known-node-mechanisms (2000 · exact 2000) · smart_q_correct | W N A M H | key | — |
@@ -4860,7 +4944,7 @@ The six-column table below enumerates every expanded row at `src/cleverly/_suppo
 | G34.competing | ipsi · competing/regimens/tilt · binomial · censoring · 2/2/2 · none · cross_fitted · iid · - · O77 · point/wald | longitudinal-incremental-dropout (8000/48000/80000/96000) · competing_contrast_x2_h3 | W N A F M H | key | — |
 | G34.msm | ipsi · end_of_study/msm/tilt · gaussian/bounded · censoring · 2/2/2 · none · cross_fitted · iid · - · O77 · point/wald | longitudinal-incremental-dropout (8000/48000/80000/96000) · msm_log_delta | W N A F M Y H | key | — |
 | G34.weighted | ipsi · end_of_study/regimens/tilt · gaussian/bounded · censoring · 2/2/2 · fixed · cross_fitted · iid · - · O77 · point/wald | longitudinal-incremental-dropout (8000/48000/80000/96000) · weighted_contrast_x0_5 | W N A F D M Y H | key | — |
-| G34.clustered | ipsi · end_of_study/regimens/tilt · gaussian/bounded · censoring · 2/2/2 · none · cross_fitted · clustered · - · O80 · point/wald | longitudinal-incremental-dropout (8000/48000/80000/96000 · exact 8000) · mean_x2__cluster_robust | W N A F C M Y H | key | — |
+| G34.clustered | ipsi · end_of_study/regimens/tilt · gaussian/bounded · censoring · 2/2/2 · none · cross_fitted · clustered · - · O80 · point/wald | longitudinal-incremental-dropout (8000/48000/80000/96000 · exact 8000) · mean_x2__cluster_robust | W N A F C M Y H | caption | EFA-102 |
 | G38.in_sample | sdr · regimens/repeated/static · binomial · censoring · 2/2/2 · none · in_sample · iid · - · O62 · band/point/wald band=mammen/logit/normal draws=10000 | longitudinal-repeated-sdr (2000/8000/12000/32000 · exact 8000/32000) · interval_calibration, simultaneous_coverage | W N A M H | key | — |
 | G38.cross_fitted | sdr · regimens/repeated/static · binomial · censoring · 2/2/2 · none · cross_fitted · iid · - · O62 · point/wald | longitudinal-repeated-sdr (2000/8000/12000/32000 · exact 8000/32000) · interval_calibration | W N A F M H | key | — |
 | G38.continuous | sdr · regimens/repeated/static · gaussian/bounded · censoring · 2/2/2 · none · in_sample · iid · - · O62 · point/wald | longitudinal-repeated-sdr (2000/8000/12000/32000 · exact 8000/32000) · interval_calibration | W N A M Y H | key | — |
