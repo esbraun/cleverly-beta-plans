@@ -119,7 +119,7 @@ one() {
         sleep 0.25
     done
     wait "$child" || { local code=$?; if [[ $rc == 0 ]]; then rc=$code; fi; }
-    if [[ $job == dose-pilot || $job == auxiliary || $job == f-memory || $job == f-node || $job == a-narration || $job == a-availability || $job == tilt-iquit || $job == crossings || $job == dose-support-plan || $job == e-plus-pilot || $job == e-plus-read || $job == e-plus-display || $job == e-plus-recount || $job == e-plus-confirm-read || $job == support-scope-fixed || $job == support-scope-supplement || $job == support-scope-residual || $job == e-plus-confirm-recount || $job == e-plus-guide || $job == support-new-targets || $job == support-review-targets || $job == support-g10 || $job == support-limits || $job == dose-recount || $job == rmid-* || $job == res-early-* || $job == res-late-* || $job == scale-threads ]] && kill -0 -- "-$child" 2>/dev/null; then
+    if [[ $job == dose-pilot || $job == auxiliary || $job == f-memory || $job == f-node || $job == a-narration || $job == a-availability || $job == tilt-iquit || $job == postfit || $job == crossings || $job == dose-support-plan || $job == e-plus-pilot || $job == e-plus-read || $job == e-plus-display || $job == e-plus-recount || $job == e-plus-confirm-read || $job == support-scope-fixed || $job == support-scope-supplement || $job == support-scope-residual || $job == e-plus-confirm-recount || $job == e-plus-guide || $job == support-new-targets || $job == support-review-targets || $job == support-g10 || $job == support-limits || $job == dose-recount || $job == rmid-* || $job == res-early-* || $job == res-late-* || $job == scale-threads ]] && kill -0 -- "-$child" 2>/dev/null; then
         # GNU timeout --foreground stops the parent only. This group is the isolated probe.
         kill -KILL -- "-$child" 2>/dev/null || true
         if [[ $rc == 0 ]]; then rc=78; fi
@@ -193,6 +193,13 @@ case "$job" in
         mkdir runs/F-public-memory
         one f-memory runs/F-public-memory/check 480 probes/F/public_memory.py
         test "$(cat runs/F-public-memory/check.status)" = 0
+        test -z "$(git -C "$root" status --porcelain)" ;;
+    postfit)
+        test -d runs/C
+        one postfit-scalar runs/C/postfit-scalar 480 -I probes/C/postfit_scalar.py "$2"
+        one postfit-replay runs/C/postfit-replay 480 -I probes/C/postfit_replay.py "$2"
+        test "$(cat runs/C/postfit-scalar.status)" = 0
+        test "$(cat runs/C/postfit-replay.status)" = 0
         test -z "$(git -C "$root" status --porcelain)" ;;
     crossings)
         test -d runs/C
