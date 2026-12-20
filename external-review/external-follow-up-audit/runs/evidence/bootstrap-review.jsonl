@@ -1,0 +1,75 @@
+requested 3 expected experimental or diagnostic
+usable 3 failed 0 diagnostic False
+Support(label='supported', reason='Row T01.binary covers this configuration. The interval assumes learner fits that converge fast enough (the rate condition); check them with result.assess().', evidence=('canonical-tmle', 'full-refit-bootstrap-and-derived-contrasts', 'band-t-reference'), row='T01.binary', limits=())
+bootstrap fields {'bootstrap_std_err': 0.03572201761200599, 'bootstrap_ci_lower': 0.2692952638015745, 'bootstrap_ci_upper': 0.33632032926938327, 'bootstrap_support': 'supported', 'bootstrap_interval': 'percentile'}
+                            Effect estimate (TMLE)
+==============================================================================
+Question:      average effect of A on   Rows:                            1,000
+               Y (1 compared with 0)    Treated share:                   0.418
+Outcome:       Y (binary)               Out-of-fold predictions:            no
+Adjusted for:  W                        Outcome model:               CellMeans
+Method:        targeted maximum         Treatment model:             CellMeans
+               likelihood (TMLE)        Probability limits:  [0.02289, 0.9771]
+==============================================================================
+      estimate   std. error           95% CI    p-value         df
+------------------------------------------------------------------------------
+ate      0.313        0.031   [0.251, 0.371]    <0.0001      189.1
+==============================================================================
+Bootstrap (iid resampling, 3 usable replicates)
+      bootstrap SE   percentile 95% CI
+------------------------------------------------------------------------------
+ate          0.036      [0.269, 0.336]
+==============================================================================
+Warnings:
+[1] The models were fitted and evaluated on the same rows. With flexible
+    learners this can make the interval too narrow; cross-fitting
+    (cross_fit=True, or CrossFitting() in a study method) gives out-of-fold
+    predictions.
+Notes:
+[2] The interval of ate is built from a t distribution whose degrees of
+    freedom fall as fewer rows carry the estimate's uncertainty (the df column
+    shows them below 250), so it is wider than a normal interval where events
+    are few.
+[3] The interval of ate, a difference of two proportions, is built from the
+    two proportions' log-odds intervals, so it need not be centred on the
+    estimate. The p-value is the level at which the interval would just reach
+    the null value.
+observed CI (0.2692952638015745, 0.33632032926938327) expected interpolated endpoints (np.float64(0.2692952638015744), np.float64(0.3363203292693832))
+warnings []
+requested 200 expected supported
+usable 200 failed 0 diagnostic False
+Support(label='supported', reason='Row T01.binary covers this configuration. The interval assumes learner fits that converge fast enough (the rate condition); check them with result.assess().', evidence=('canonical-tmle', 'full-refit-bootstrap-and-derived-contrasts', 'band-t-reference'), row='T01.binary', limits=())
+bootstrap fields {'bootstrap_std_err': 0.031373864576074606, 'bootstrap_ci_lower': 0.26055454923740223, 'bootstrap_ci_upper': 0.37423457282246314, 'bootstrap_support': 'supported', 'bootstrap_interval': 'percentile'}
+                            Effect estimate (TMLE)
+==============================================================================
+Question:      average effect of A on   Rows:                            1,000
+               Y (1 compared with 0)    Treated share:                   0.418
+Outcome:       Y (binary)               Out-of-fold predictions:            no
+Adjusted for:  W                        Outcome model:               CellMeans
+Method:        targeted maximum         Treatment model:             CellMeans
+               likelihood (TMLE)        Probability limits:  [0.02289, 0.9771]
+==============================================================================
+      estimate   std. error           95% CI    p-value         df
+------------------------------------------------------------------------------
+ate      0.313        0.031   [0.251, 0.371]    <0.0001      189.1
+==============================================================================
+Bootstrap (iid resampling, 200 usable replicates)
+      bootstrap SE   percentile 95% CI
+------------------------------------------------------------------------------
+ate          0.031      [0.261, 0.374]
+==============================================================================
+Warnings:
+[1] The models were fitted and evaluated on the same rows. With flexible
+    learners this can make the interval too narrow; cross-fitting
+    (cross_fit=True, or CrossFitting() in a study method) gives out-of-fold
+    predictions.
+Notes:
+[2] The interval of ate is built from a t distribution whose degrees of
+    freedom fall as fewer rows carry the estimate's uncertainty (the df column
+    shows them below 250), so it is wider than a normal interval where events
+    are few.
+[3] The interval of ate, a difference of two proportions, is built from the
+    two proportions' log-odds intervals, so it need not be centred on the
+    estimate. The p-value is the level at which the interval would just reach
+    the null value.
+warnings []
