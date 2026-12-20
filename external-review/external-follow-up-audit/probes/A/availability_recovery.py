@@ -14,6 +14,13 @@ spec.loader.exec_module(a)  # Definitions and fresh input only. No original driv
 
 OLD_REV = "08a3a838885d75a27ee31491f15b45b8c9bc92cc"
 DEPOSIT = "f8b0684f2dd0d82255b84d2eac480c829c39b94c"
+PREFLIGHT_DEPOSIT = "45bc356f168539b81f50d0573bd7160b65e0d197"
+PREFLIGHT_BLOBS = {
+    "jsonl": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "status": "d00491fd7e5bb6fa28c517a0bb32b8b506539d4d",
+    "stderr": "a70379d0776fa4f3045b30da49fae508ae137d2a",
+    "time": "a6c61a073d87ea4fbdce6b8d09c577d96aae1d0e",
+}
 BLOBS = {
     "jsonl": "eeca09a5ed235ddd947b7b7546fa2badb4a55654",
     "status": "d00491fd7e5bb6fa28c517a0bb32b8b506539d4d",
@@ -39,6 +46,14 @@ for ext, blob in BLOBS.items():
     assert a.git(".", "hash-object", "--no-filters", OLD / f"runtime-source.{ext}") == blob
 assert a.git(".", "hash-object", "--no-filters", "runs/wave-a-availability.txt") == (
     "cf015d36190b205a1dee010c260514156ee96e5a")
+# This second deposit failed inside identity emission, before any case callback.
+failed = Path("runs/A-availability-recovery")
+assert {p.name for p in failed.iterdir()} == {f"runtime-source.{ext}" for ext in PREFLIGHT_BLOBS}
+for ext, blob in PREFLIGHT_BLOBS.items():
+    member = failed / f"runtime-source.{ext}"
+    assert a.git(".", "hash-object", "--no-filters", member) == blob, member
+assert a.git(".", "hash-object", "--no-filters", "runs/wave-a-availability-recovery.txt") == (
+    "46d60a72f58e019c8531f7fe4aa993fc2e49a85f")
 prior = [json.loads(line) for line in (OLD / "runtime-source.jsonl").read_text().splitlines()]
 assert [x["case"] for x in prior] == ["identity", *EXPECTED[:14], "stop"]
 assert all(x["unchanged"] for x in prior[1:-1])
@@ -138,14 +153,21 @@ def remaining(label, op):
 
 def emit(case, **data):
     if case == "identity":
-        for key in ("pin", "checkout_guides", "threads", "n"):
-            assert data[key] == prior[0][key]
+        # Compare the exact JSON representation on both sides. Path.parts supplies
+        # a tuple in memory, while a decoded JSON array is a list.
+        data = json.loads(json.dumps(data, allow_nan=False))
+        expected = {key: prior[0][key] for key in ("pin", "checkout_guides", "threads", "n", "guard")}
+        expected.update(revision=a.REV, mode=a.MODE, install=a.KIND, seed=a.SEED, hash=a.BASE_HASH,
+                        package=["src" if a.KIND == "source" else "site-packages", "cleverly"])
         if a.MODE == "runtime":
-            assert data["changed_hash"] == prior[0]["changed_hash"]
+            expected["changed_hash"] = prior[0]["changed_hash"]
         if RESUMING:
             for key in ("versions", "python", "source_files", "package"):
-                assert data[key] == prior[0][key]
+                expected[key] = prior[0][key]
+        for key, value in expected.items():
+            assert data[key] == value, (key, data[key], value)
         data.update(deposit=DEPOSIT, original=OLD_REV, old_blobs=BLOBS, excluded=SKIP,
+                    preflight_deposit=PREFLIGHT_DEPOSIT, preflight_blobs=PREFLIGHT_BLOBS,
                     basis_blob=basis_blob, permission_controls="one admitted, seven rejected")
     elif case == "end":
         assert skipped == SKIP
