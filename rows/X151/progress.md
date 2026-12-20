@@ -2,6 +2,18 @@
 
 ## Current state
 
+### 2026-12-20 01:30Z (handoff note)
+
+- **Step 5 plan** (F5's 0.2.12 multiplier re-selection on the calibrated SE):
+  `fixes/F5/v0212/plan.md` rev 2, answering review 1 (`plan-review-1.md`: 2 blockers, 6 majors,
+  all adopted or answered). Route: re-select b, F, F_is, F_att on the calibrated SE; derived
+  counts C2/C3; reference-aware clustered term K1; candidates must forecast >= 0.90 per gated
+  reading under the registered (99% lower end) reading, which settles D-F18-2 review M5.
+- Cards O-1 (run step 5c, about 70 core-h), O-2 (few-cluster J <= 6 fallback), O-3 (scale_IS
+  gating), O-4 (scale_rigidQ gating) are with Eric. Confirming review of rev 2 next.
+- Latent bug I11: `median_bands` (multiplier.py ~1693) divides the multiplier out; unreachable
+  today, fixed in the 0.2.12 PR before I10 makes it live.
+
 ### 2026-12-20 00:40Z (handoff note)
 
 - **Step 4 (D-F18-2) done.** Eric 12-19 23:50Z chose "Read each bar with its SE". Both runners
