@@ -40,11 +40,13 @@ I would not use a `supported` label alone to authorize a high-stakes decision. I
 | EFA-025 | S3 | confirmed | validity | STUDY | The survival evidence table omits a bias tolerance larger than the relapse effect |
 | EFA-026 | S3 | confirmed | seam | DOCS | Four survival pages mark calibration thresholds as unused despite a binding failure |
 | EFA-027 | S3 | confirmed | validity | STUDY | The joint-coverage control can pass with zero gain from the band |
+| EFA-028 | S3 | confirmed | seam | SUPPORT | The unweighted survival label quotes the weighted calibration failure |
+| EFA-029 | S3 | confirmed | seam | SUPPORT | The binary cross-fitted survival row quotes the three-arm efficiency failure |
 | EFA-013 | S4 | confirmed | seam | DOCS | Two examples print an outdated upper confidence limit |
 
 **Finding map**
 
-E-001 → EFA-001 · D-001 → EFA-002 · C-001 → EFA-003 · A-003 → EFA-004 · G-001 → EFA-005 · H2-001 → EFA-006 · A-001 → EFA-007 · B3-001 → EFA-008 · B5-001 → EFA-009 · B6-001 → EFA-010 · C-002 → EFA-011 · G-002 → EFA-012 · A-002 → EFA-013 · B5-201 → EFA-014 · B3-201 → EFA-015 · R-101 → EFA-016 · B2-101 → EFA-017 · B3-101 → EFA-018 · C-101 → EFA-019 · H2-101 → EFA-020 · B6-101 → EFA-021 · B6-102 → EFA-022 · B6-103 → EFA-023 · D-002 → EFA-024 · F-001 → EFA-025 · F-002 → EFA-026 · F-003 → EFA-027
+E-001 → EFA-001 · D-001 → EFA-002 · C-001 → EFA-003 · A-003 → EFA-004 · G-001 → EFA-005 · H2-001 → EFA-006 · A-001 → EFA-007 · B3-001 → EFA-008 · B5-001 → EFA-009 · B6-001 → EFA-010 · C-002 → EFA-011 · G-002 → EFA-012 · A-002 → EFA-013 · B5-201 → EFA-014 · B3-201 → EFA-015 · R-101 → EFA-016 · B2-101 → EFA-017 · B3-101 → EFA-018 · C-101 → EFA-019 · H2-101 → EFA-020 · B6-101 → EFA-021 · B6-102 → EFA-022 · B6-103 → EFA-023 · D-002 → EFA-024 · F-001 → EFA-025 · F-002 → EFA-026 · F-003 → EFA-027 · D-004 → EFA-028 · D-006 → EFA-029
 
 ## Confidence scorecard
 
@@ -75,7 +77,7 @@ A “no” with insufficient evidence means I would withhold clearance. A journe
 | Auxiliary IPW, adaptive IPTW, g-computation, parametric g-formula | no | no independent clearance | partial inventory only | no | A |
 | Ingestion, learners and execution options | with stated caveats | checked changes of representation | label failures and nested pipeline crashes | no | EFA-003, EFA-011, EFA-019 |
 | Registered evidence, eight studies | with stated caveats | 92 primary values agree within numerical precision, 61 of 62 controls distinguish the matched positive | survival table omissions and stale threshold notes | outside this check | EFA-025, EFA-026, EFA-027 |
-| Support and interval status | no | misses outcome tails, correction setting and bootstrap count | see grid below | no | EFA-001, EFA-002, EFA-024 |
+| Support and interval status | no | misses outcome tails, correction setting and bootstrap count | [misassigned survival limits](external-follow-up-audit/reviews/D2.md) | no | EFA-001, EFA-002, EFA-024, EFA-028, EFA-029 |
 | Diagnostics, validation and assessment | with stated caveats | no overall clearance from model inventory | first call can dominate | exceeded fit | EFA-008, EFA-006 |
 | Balance, positivity and influence | with stated caveats | descriptive in pilots | check effective sizes | no | B1 |
 | E-value | with stated caveats | worked examples agree | equal-strength claim misleading | cached reads only | EFA-004, EFA-009 |
@@ -1286,6 +1288,84 @@ Observed `control False True` and `positive True True`. A control meant to estab
 **Suggested fix.** Require a positive lower bound on the paired coverage gain if claiming added coverage, or describe only the two separate coverage tests. Isolate the scale before attributing a gain solely to the critical value.
 
 **Related.** The [previous deep review](codex-deep-review-findings.md#L948) covers the former Rademacher band's red cell. No previous ID for the overlapping control.
+
+---
+
+### EFA-028: The unweighted survival label quotes the weighted calibration failure
+
+- **Severity:** S3
+- **Confidence:** confirmed
+- **Lens:** seam
+- **Area:** SUPPORT
+- **Component:** Held baseline treatment, five visits, iterated-mean survival, G14.survival and G15
+- **Location:** `src/cleverly/_support_rows.py:2980–2986,5545–5555,5590–5599` (`"G14.survival"` receives `X13-finite-sample`), `tests/studies/evidence/support_dispositions.py:584–593` (`"interval_calibration/weighted_t5__correctly_specified"` mapped to `"G14.survival"`).
+
+**What is wrong.** The unweighted row carries the weighted study's failed standard-error calibration numbers. The fixed-weight row only says “The fixed-weight cell reads a finite-sample shortfall.”
+
+**Why it is wrong.** The [study](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/point-treatment-survival.md#L187-L196) attributes the shortfall to the distribution tilted by 1 + W1 / 2. The treatment and time structure agree, but the estimands and evidence differ. The registered rules use [support limits](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/user-guide/reading-output.md#where-the-label-appears) as the place to read such caveats.
+
+**Reproduction.** `python -B probes/D/reconcile.py LIB` reads the row inventory and matching artifact directly. Minimal deterministic form from the library root follows.
+
+~~~python
+import csv, random
+from cleverly._support import registered_rows
+random.seed(712)
+for r in registered_rows():
+    if r.id in ("G14.survival","G15"):
+        print(r.id, r.key.weighting, r.limits)
+with open("tests/canonical/point_survival/properties.csv") as f:
+    for v in csv.DictReader(f):
+        if v["cell"] in ("survival_t5__correctly_specified","weighted_t5__correctly_specified"):
+            print(v["cell"],v["se_ratio_ci_lower"],v["se_ratio_ci_upper"],v["passed"])
+~~~
+
+Expected the weighted qualification only on G15. Observed G14.survival with weighting `none` and a stated SE ratio interval of 0.9807 to 1.0762, the weighted result at n=2,000 in 1,600 draws (failed, line 26). The unweighted interval at n=2,000 in 9,600 draws was 0.9774 to 1.0144 (passed, line 20). Both coverage limits and both efficiency-ratio limits also trace to line 26. See [support inventory](external-follow-up-audit/runs/D/grid_rows.jsonl#L273) and `tests/canonical/point_survival/properties.csv:20,26`.
+
+**Impact.** Readers get precise limits for the wrong population in the unweighted report and only a vague warning on the fit affected. The issue is attribution. The evidence page correctly discloses the original failure.
+
+**Suggested fix.** Assign the disposition and numeric limits to G15, then pin the match against cell identity and weighting.
+
+**Related.** X182-F2 concerned names that did not resolve. Here the name resolves and the disposition points to the wrong row.
+
+---
+
+### EFA-029: The binary cross-fitted survival row quotes the three-arm efficiency failure
+
+- **Severity:** S3
+- **Confidence:** confirmed
+- **Lens:** seam
+- **Area:** SUPPORT
+- **Component:** Cross-fitted survival with a held treatment, G17.survival and G17.three_arm
+- **Location:** `tests/studies/evidence/support_dispositions.py:595–603` assigns `"interval_calibration/three_arm_t3__correctly_specified"` to `"G17.survival"`. At `src/cleverly/_support_rows.py:2987–2993,5611–5631` this row uses two arms over five visits and carries the limit “empirical efficiency ratio 1.0101 to 1.1085”.
+
+**What is wrong.** The numerical caveat belongs to a different treatment design and time horizon. G17.three_arm carries only the generic shortfall note.
+
+**Why it is wrong.** [Cross-fitted point-treatment survival, Theory properties and Limitations](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/cross-fitted-point-treatment-survival.md#theory-properties) attributes the failed empirical efficiency criterion to the three-arm case. [Reading output](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/user-guide/reading-output.md#where-the-label-appears) directs readers to the fit's support limitations.
+
+**Reproduction.** From the audit directory run the following deterministic comparison with SRC set to the library root. It reads the [recorded support inventory](external-follow-up-audit/runs/D/grid_rows.jsonl) and two committed positive cells, without refitting.
+
+~~~python
+import csv, json, os, random
+from pathlib import Path
+random.seed(712)
+for line in Path("runs/D/grid_rows.jsonl").read_text(encoding="utf8").splitlines():
+    key, row = json.loads(line)
+    if key in ("G17.survival", "G17.three_arm"):
+        print(key, row["cells"], row["limits"])
+with (Path(os.environ["SRC"]) / "tests/canonical/point_survival_crossfit/properties.csv").open() as f:
+    for row in csv.DictReader(f):
+        if row["cell"] in ("three_arm_t3__correctly_specified", "survival_t5__correctly_specified"):
+            print(row["cell"], row["efficiency_empirical_ci_lower"],
+                  row["efficiency_empirical_ci_upper"], row["passed"])
+~~~
+
+Expected the failed interval only on the three-arm row. The inventory at lines 280–281 attaches it to the binary row. At n = 2,000, line 6 of the CSV reports [0.98157, 1.02073] over 9,600 draws for the binary case, passing. Line 9 reports [1.01012, 1.10849] over 1,600 draws for the three-arm case, failing. These are the study's recorded uncertainty limits. The mapping check has no sampling error.
+
+**Impact.** Readers evaluating a binary comparison may discount it for a failure observed only in a three-arm analysis. The failure concerns efficiency and does not establish undercoverage.
+
+**Suggested fix.** Move the cross-fitted disposition and numeric limits to G17.three_arm and check agreement with both treatment arity and target visit.
+
+**Related.** EFA-028 affects a separate entry and the weighting dimension. Both belong to the existing X13 finite-sample investigation for the underlying statistical results. The misattributions are new.
 
 ---
 

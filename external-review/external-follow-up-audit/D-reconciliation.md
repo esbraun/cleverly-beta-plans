@@ -57,7 +57,7 @@ Expected an explicit limit or experimental label outside the grid. Each shift fi
 ### D-004: The unweighted survival label quotes the weighted calibration failure
 
 - **Severity:** S3
-- **Confidence:** confirmed by the committed rows
+- **Confidence:** confirmed
 - **Lens:** seam
 - **Area:** SUPPORT
 - **Component:** Held baseline treatment, five visits, iterated-mean survival, G14.survival and G15
@@ -70,8 +70,9 @@ Expected an explicit limit or experimental label outside the grid. Each shift fi
 **Reproduction.** `python -B probes/D/reconcile.py LIB` reads the row inventory and matching artifact directly. Minimal deterministic form from the library root follows.
 
 ~~~python
-import csv
+import csv, random
 from cleverly._support import registered_rows
+random.seed(712)
 for r in registered_rows():
     if r.id in ("G14.survival","G15"):
         print(r.id, r.key.weighting, r.limits)
@@ -89,3 +90,42 @@ Expected the weighted qualification only on G15. Observed G14.survival with weig
 
 **Related.** X182-F2 concerned names that did not resolve. Here the name resolves and the disposition points to the wrong row.
 
+---
+
+### D-006: The binary cross-fitted survival row quotes the three-arm efficiency failure
+
+- **Severity:** S3
+- **Confidence:** confirmed
+- **Lens:** seam
+- **Area:** SUPPORT
+- **Component:** Cross-fitted survival with a held treatment, G17.survival and G17.three_arm
+- **Location:** `tests/studies/evidence/support_dispositions.py:595–603` assigns `"interval_calibration/three_arm_t3__correctly_specified"` to `"G17.survival"`. At `src/cleverly/_support_rows.py:2987–2993,5611–5631` this row uses two arms over five visits and carries the limit “empirical efficiency ratio 1.0101 to 1.1085”.
+
+**What is wrong.** The numerical caveat belongs to a different treatment design and time horizon. G17.three_arm carries only the generic shortfall note.
+
+**Why it is wrong.** [Cross-fitted point-treatment survival, Theory properties and Limitations](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/cross-fitted-point-treatment-survival.md#theory-properties) attributes the failed empirical efficiency criterion to the three-arm case. [Reading output](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/user-guide/reading-output.md#where-the-label-appears) directs readers to the fit's support limitations.
+
+**Reproduction.** From the audit directory run the following deterministic comparison with SRC set to the library root. It reads the [recorded support inventory](runs/D/grid_rows.jsonl) and two committed positive cells, without refitting.
+
+~~~python
+import csv, json, os, random
+from pathlib import Path
+random.seed(712)
+for line in Path("runs/D/grid_rows.jsonl").read_text(encoding="utf8").splitlines():
+    key, row = json.loads(line)
+    if key in ("G17.survival", "G17.three_arm"):
+        print(key, row["cells"], row["limits"])
+with (Path(os.environ["SRC"]) / "tests/canonical/point_survival_crossfit/properties.csv").open() as f:
+    for row in csv.DictReader(f):
+        if row["cell"] in ("three_arm_t3__correctly_specified", "survival_t5__correctly_specified"):
+            print(row["cell"], row["efficiency_empirical_ci_lower"],
+                  row["efficiency_empirical_ci_upper"], row["passed"])
+~~~
+
+Expected the failed interval only on the three-arm row. The inventory at lines 280–281 attaches it to the binary row. At n = 2,000, line 6 of the CSV reports [0.98157, 1.02073] over 9,600 draws for the binary case, passing. Line 9 reports [1.01012, 1.10849] over 1,600 draws for the three-arm case, failing. These are the study's recorded uncertainty limits. The mapping check has no sampling error.
+
+**Impact.** Readers evaluating a binary comparison may discount it for a failure observed only in a three-arm analysis. The failure concerns efficiency and does not establish undercoverage.
+
+**Suggested fix.** Move the cross-fitted disposition and numeric limits to G17.three_arm and check agreement with both treatment arity and target visit.
+
+**Related.** D-004 affects a separate entry and the weighting dimension. Both belong to the existing X13 finite-sample investigation for the underlying statistical results. The misattributions are new.
