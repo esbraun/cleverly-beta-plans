@@ -1,0 +1,14 @@
+{"cell":"giant90","stage":"main","stamp":{"arch":"x86_64","brief":"30aeb5d42b6df0ff1d13432f48b3e3fdd5aff9df56e5e95ba20380c4631bfdfd","environment":{"MPLBACKEND":"Agg","PYTHONDONTWRITEBYTECODE":"1","PYTHONUTF8":"1"},"library":"e42b72ba6b8aea7dde178f4c02ab8eb85654a62e","packages":{"cleverly":"0.2.11","joblib":"1.6.0","numpy":"2.5.4","pandas":"3.1.1","scikit-learn":"1.9.1","scipy":"1.18.1","threadpoolctl":"3.8.0"},"plans":"a00696dcaf84a0fbe8d57ef8a4ec494fb4b87d30","python":"3.13.18","schema":1,"script":"a1dd231de24ab1c40084ecbd6477f10368608f194ab6cde5981b73111c81bb31","threads":{"BLIS_NUM_THREADS":"1","MKL_NUM_THREADS":"1","NUMEXPR_NUM_THREADS":"1","OMP_NUM_THREADS":"1","OPENBLAS_NUM_THREADS":"1","POLARS_MAX_THREADS":"1"},"workers":7},"start":0,"stop":12,"truth":{"ate":0.1446139117869608}}
+completed 00005.json.gz seconds 5.238 sha256 4fb2827cffd295aedc3816981fdd112e55272a7e3161290ef0e69f9d6c7daf42
+completed 00000.json.gz seconds 7.195 sha256 d6c84dfbbfa80823670025fff7cda1a5d503c785ce0b6c3651c097a23dddadd7
+completed 00002.json.gz seconds 7.342 sha256 7f689f225dbca8649749ebc36945e22cb1cad1f343c6c8c5b791376c471d55ce
+completed 00006.json.gz seconds 7.392 sha256 d73f3eb27dc3c79edf28fdce3f791f7d7bcf4b2b51ccfa72c761e89b80b33da9
+completedcompleted  00004.json.gz00001.json.gz  secondsseconds  7.3977.397  sha256sha256  88f4ad79554f01f65395ac10c0a2e6c0e9a196af203e6bdd235bfc1b0672adabe160bff034c02e27b0e0a62808383058b2f81fbaac4a1f875a7f4c497c09a514
+
+completed 00003.json.gz seconds 7.476 sha256 3bbe747f05e77bc25c51922d3f14bf951f5184200ddf0be4eb670988f105f58e
+completed 00007.json.gz seconds 4.791 sha256 9ef2efaf2c88b2f086b3de1b8b927e221ff89c7f4fcbd7e56c4092ce54ba3b10
+completed 00011.json.gz seconds 4.779 sha256 bbc3a2a32b9892267dfa16decf54bee282ba592423d5db6d89a9a58fab7fd89b
+completed 00009.json.gz seconds 4.835 sha256 52c3721b0128ff643e28a65514e402b1d31068102ef4c995197bc8901b955d97
+completed 00008.json.gz seconds 5.664 sha256 108e4778a894fa0d7ab08fd75660e4384b97bfa6ed4c04b4d80164371342b34f
+completed 00010.json.gz seconds 5.569 sha256 a5e38e1c713646d37873fdd977dd98f02d45d4ed98ec4a7936ee6ecc7e6235ca
+verified range main giant90 0 12
