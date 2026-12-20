@@ -32,7 +32,7 @@ def reading(values, se, original):
 def decision_ok(rung, passed, verdict, eligible, reject):
     if not eligible:
         return rung == "L0" and passed is None and verdict == "descriptive"
-    return (rung == "L2" and passed is not None and bool(passed) != reject
+    return (rung == "L2" and isinstance(passed, bool) and passed != reject
             and verdict == ("failed" if reject else "passed"))
 
 
@@ -93,6 +93,7 @@ def tripwires():
             "support vs eligibility")
     require(decision_ok("L2", True, "passed", True, False)
             and not decision_ok("L2", False, "failed", True, False)
+            and not decision_ok("L2", None, "descriptive", True, False)
             and not decision_ok("L0", None, "descriptive", True, False), "verdict mutation")
     return dict(synthetic_readings=len(cases), p_boundary=True, size_cutoffs=4,
                 plant_cutoffs=2, pilot_gate=True, eligibility=True, flipped=True, trigger=True)

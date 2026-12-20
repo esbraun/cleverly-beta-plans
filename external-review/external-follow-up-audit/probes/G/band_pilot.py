@@ -7,6 +7,7 @@ from collections import Counter
 from contextlib import ExitStack, contextmanager
 from dataclasses import asdict, replace
 from pathlib import Path
+from statistics import mean
 import json
 import math
 import os
@@ -177,7 +178,8 @@ def public_check(fit, target, label, oracle, base, cell, calls, baseline=None):
                     f"public values differ from actual refit {j}")
         kind, score, p, reject = reading(test.values, fit[target].plugin_std_error, test.original)
         row.update(expected_t=score, expected_p=p, kind=kind)
-        require(close(test.statistic, score) and close(test.statistic_pvalue, p), "reading")
+        require(close(test.mean, mean(test.values)) and close(test.statistic, score)
+                and close(test.statistic_pvalue, p), "reading")
         require(decision_ok(test.rung, test.passed, test.verdict, eligible, reject), "decision")
         if eligible:
             opposite = "failed" if test.passed else "passed"
@@ -234,7 +236,11 @@ def summarize(row):
                     and packet["resource_ok"] and packet["child_status"] == 0, "resource check")
             trial = packet["result"]
             base = seed_for(cell, i)
-            require(trial["pin"] == PIN and trial["revision"] == row["revision"]
+            require(packet["revision"] == row["revision"] and packet["cell"] == cell
+                    and packet["index"] == i and trial["phase"] == "excluded_pilot"
+                    and trial["pin"] == PIN and trial["revision"] == row["revision"]
+                    and trial["fit_seed"] == base + 1 and trial["refute_seed"] == base + 2
+                    and trial["mask_seeds"] == list(range(base + 10, base + 30))
                     and trial["seed"] == base and trial["cell"] == cell and trial["index"] == i
                     and trial["complete"] and trial["checks"] == row["checks"], "index metadata")
             labels = {"clean", "stale"}
