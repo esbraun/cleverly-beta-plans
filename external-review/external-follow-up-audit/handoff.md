@@ -1053,6 +1053,12 @@ The F6 pilot at bd67a5e4c0f4ffcfcfdfbf7a1f16d7b0844a2982 passed [independent rev
 
 The [late readout](R-res-late-pilot-results.md) finds no new scale verdict. [Review](reviews/R-swap-warning.md) clears the [native warnings comparison](briefs/R-swap-warning.md) at 107d54050cc1800a008ee54d758221a7ad0e40ea. Allow two hours, uncapped then capped only. Only prior res-late prefix is pilot. Preserve stderr, inspect achieved refits and failures separately. Do not treat equal counts as proof of warning attribution.
 
+### 20 Dec, 05:09 Pacific · paired default refutation costs
+
+The [price review](reviews/H-post-price-a.md) and coordinator independently matched the 28 alternatives at b76263ae4e49169fe2fd19e5546be856d498cfc3. All 5 packets verified. The worker and disk are gone. Check and price are the only prior main prefixes. I matched the 11 script hashes, 71 prerequisites, 478 pending keys, refusal and controls, calculated 2,444.1243 s numeric and 2,409.8539 s grouped with no clock or memory holds, and verified 6,484.1243 s required through last start. Release **only #3** in that review for three hours at c9d693b52d106cef13ec4559bf662cb91378f9aa, attempt a, T 120, R1:1-2, digest 5ed26a1adbc7b0d2816ccf4e062c188105b1f0e119f00abcbdda818dd2502418, conditional on clean prefixes, clock, live spend, fleet and setup checks. Enforce both 3,500 s guards and check actual overhead. Neither pilot nor other timing runs again. Restore this entire attempt before any repricing. Use the newer dispatcher only with fresh prices. No supplement release.
+
+F6 main started, first checkpoint within 29 s including setup. Contrast confirmation and numeric H1 p-edge continue. Keep one separate fixed public reproduction of the X158 point-of-use observations apart from the independent full saved-record recount.
+
 ## Outstanding
 
 [Coverage review through EFA-048](reviews/protocol-gaps.md) distinguishes
