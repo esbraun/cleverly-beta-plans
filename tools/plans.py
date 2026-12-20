@@ -55,7 +55,10 @@ def row_cell_id(line: str, column: int) -> str | None:
 
 def bump_ids(text: str, key: str) -> tuple[str, int]:
     """Return ``text`` with the IDs line's ``<key> <n>`` bumped, and the old ``n``."""
-    m = re.search(rf"{key} \*\*?(\d+)\*?\*?|{key} (\d+)", text)
+    # Search only the IDs section's "Next free" line: prose elsewhere in TRACKER can name a
+    # "row order <n>" range (the audit section did), which the first match used to bump.
+    ids = re.search(r"^## IDs\n(?:.*\n)*?Next free:.*$", text, re.M)
+    m = re.compile(rf"{key} \*\*?(\d+)\*?\*?|{key} (\d+)").search(text, ids.start()) if ids else None
     if not m:
         raise SystemExit(f"TRACKER.md IDs line has no '{key} <n>'")
     n = int(m.group(1) or m.group(2))

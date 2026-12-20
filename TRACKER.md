@@ -244,15 +244,15 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 258 | X275 [Identify the arm-mean evidence for few clusters](rows/X275/scope.md) | S3 EFA-092 fix queued | none | Verify T11 citations. |
 | 259 | X276 [Match survival guard evidence to the fitted engine](rows/X276/scope.md) | S1 EFA-093 fix queued | none | Check hazard guards. |
 | 260 | X277 [Exclude incompatible designs in available_methods](rows/X277/scope.md) | S3 EFA-094 fix queued | none | Trace fixed doses. |
-| 261 | X278 [List required settings for feasible methods](rows/X278/scope.md) | S3 EFA-095 fix queued | none | Check default plans. |
-| 262 | X279 [Qualify the clustered C-TMLE refusal](rows/X279/scope.md) | S3 EFA-096 fix queued | none | Trace selection. |
-| 263 | X280 [Use the identified effect in the refusal guide](rows/X280/scope.md) | S4 EFA-097 docs queued | none | Find the receiver. |
-| 264 | X281 [Correct missingness tilt interval guidance](rows/X281/scope.md) | S3 EFA-098 docs queued | none | Check targeting. |
-| 265 | X282 [Carry tilt interval status into exports](rows/X282/scope.md) | S3 EFA-099 fix queued | none | Trace tilt exports. |
-| 266 | X283 [Describe noise added at each visit](rows/X283/scope.md) | S4 EFA-100 fix queued | none | Check both settings. |
-| 267 | X284 [Explain clustered survival evidence and degrees of freedom](rows/X284/scope.md) | S3 EFA-101 fix queued | none | Check the X54 arm. |
-| 268 | X285 [Correct the two clustered evidence captions](rows/X285/scope.md) | S3 EFA-102 docs queued | none | Trace captions. |
-| 269 | X286 [Limit missingness tilt validation to measured shifts](rows/X286/scope.md) | S1 EFA-103 fix queued | none | Check shift levels. |
+| 261 | X278 [List required settings for feasible methods](rows/X278/scope.md) | S3 EFA-095 fix queued | none | Compare only with default plans. |
+| 262 | X279 [Qualify the clustered C-TMLE refusal](rows/X279/scope.md) | S3 EFA-096 fix queued | none | Trace the strategy guard. |
+| 263 | X280 [Use the identified effect in the refusal guide](rows/X280/scope.md) | S4 EFA-097 docs queued | none | Locate the public receiver. |
+| 264 | X281 [Correct missingness tilt interval guidance](rows/X281/scope.md) | S3 EFA-098 docs queued | none | Compare the API text with the targeted path. |
+| 265 | X282 [Carry tilt interval status into exports](rows/X282/scope.md) | S3 EFA-099 fix queued | none | Trace the reading into each exported row. |
+| 266 | X283 [Describe noise added at each visit](rows/X283/scope.md) | S4 EFA-100 fix queued | none | Check both longitudinal noise settings. |
+| 267 | X284 [Explain clustered survival evidence and degrees of freedom](rows/X284/scope.md) | S3 EFA-101 fix queued | none | Compare the X54 reason with the measured arm. |
+| 268 | X285 [Correct the two clustered evidence captions](rows/X285/scope.md) | S3 EFA-102 docs queued | none | Trace the shared template. |
+| 269 | X286 [Limit missingness tilt validation to measured shifts](rows/X286/scope.md) | S1 EFA-103 fix queued | none | Inspect signed gamma and level. |
 | 270 | X287 [Check the target of percentile bootstrap support](rows/X287/scope.md) | S1 EFA-104 fix queued | none | Audit T01.binary at 200 draws. |
 | 271 | X288 [Bind simultaneous support to the scored target set](rows/X288/scope.md) | S1 EFA-105 fix queued | none | Compare the seven and ten members. |
 | 272 | X289 [Identify the variance behind the historical clustered SE range](rows/X289/scope.md) | S3 EFA-106 docs queued | none | Check the X151-F6 variance. |
@@ -275,7 +275,8 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 289 | X306 [Correct the LTMLE cost promise](rows/X306/scope.md) | S3 EFA-123 docs queued | none | Check pricing. |
 | 290 | X307 [Qualify survival walk growth](rows/X307/scope.md) | S3 EFA-124 fix queued | none | Check tied times. |
 | 291 | X308 [Explain CatBoost prediction threads](rows/X308/scope.md) | S3 EFA-125 docs queued | none | Trace prediction. |
-| 292 | X309 [Explain the BRR fold cap](rows/X309/scope.md) | S3 EFA-126 fix queued | none | Trace the cap. |
+| 292 | RELEASE-0.2.12 PyPI release | holds for X151 | release thread | see progress.md |
+| 293 | X309 [Explain the BRR fold cap](rows/X309/scope.md) | S3 EFA-126 fix queued | none | Trace the cap. |
 
 ## Study queue
 
@@ -292,7 +293,7 @@ Items 82 and 83 are R comparator runs left by rows X2 and X5, which closed on Py
 
 ## IDs
 
-Next free: **X310**, **F44**, **Fix-22**, queue **84**, row order **293**. Take the next one and bump
+Next free: **X310**, **F44**, **Fix-22**, queue **84**, row order **294**. Take the next one and bump
 this line in the same plans PR.
 
 ## Log
@@ -303,21 +304,5 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-12-19: Queued X184–X247 (167–230) for EFA-001–064. X184 first. No study launched. X193 retained trial figures and attribution. X221 extended to both weighted hazard routes. X237 gained independently recounted 25-variable confirmation.
 - 2026-12-19: Added independently verified sparse SNMM evidence with correctly specified nuisance means to X231. No change in priority or row count.
 - 2026-12-20: Queued X248–X280 (231–263) for EFA-065–097. X221 now includes G32.
-- 2026-12-20: Queued X281–X283 (264–266) for EFA-098–100.
-- 2026-12-20: Queued X284–X285 (267–268) for EFA-101–102. Extended X221 to four survival rows.
-- 2026-12-20: Queued X286–X288 (269–271) for EFA-103–105.
-- 2026-12-20: Queued X289 (272) for EFA-106.
-- 2026-12-20: Queued X290 (273) for EFA-107.
-- 2026-12-20: Queued X291 (274) for EFA-108.
-- 2026-12-20: Queued X292–X293 (275–276) for EFA-109–110.
-- 2026-12-20: Queued X294 (277) for EFA-111.
-- 2026-12-20: Queued X295 (278) for EFA-112.
-- 2026-12-20: Queued X296–X297 (279–280) for EFA-113–114.
-- 2026-12-20: Queued X298–X300 (281–283) for EFA-115–117.
-- 2026-12-20: Extended X216 to learned density under EFA-033.
-- 2026-12-20: Queued X301–X302 (284–285) for EFA-118–119.
-- 2026-12-20: Queued X303–X305 (286–288) for EFA-120–122.
-- 2026-12-20: Queued X306 (289) for EFA-123.
-- 2026-12-20: Queued X307 (290) for EFA-124.
-- 2026-12-20: Queued X308 (291) for EFA-125.
-- 2026-12-20: Queued X309 (292) for EFA-126.
+- 2026-12-20: Queued X281–X308 (264–291) for EFA-098–125 (lines merged for the byte budget). X221 covers four survival rows; X216 covers learned density (EFA-033).
+- 2026-12-20: Queued X309 (293) for EFA-126.
