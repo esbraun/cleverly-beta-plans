@@ -213,6 +213,9 @@ for EFA-051–053 at report ceecd663b0d. All 53 queued. Next X237, order 220. Ch
   rejudging direct alarms or pooling. Contrast
   13900 84 targets=7,12 at four hours with short VM prefix
   efa-rmain-dose-confirm-ctr-a. Keep main and 4R separate.
+  a2 active from 23:01 Pacific on the reviewed command. [Bounded law plan](runs/R-dose/support-plan.jsonl)
+  at f2a7c1a1e40 passed computational checks, 37 records, both packets verified,
+  worker and disk removed. No pilot release.
   [R-long](briefs/R-long.md) at 6463a64f87 needs two hours on its own worker.
 - See the [primary-source estimator derivations](H-theory.md). The [second timing ladder](briefs/H-ladder-2.md) cleared review for controls
   and early batch only at 200b0c4459. Use 788fe1b41a00a224c0bc7f066ae5b2f068dba4b2,
@@ -308,7 +311,7 @@ for EFA-051–053 at report ceecd663b0d. All 53 queued. Next X237, order 220. Ch
   q05-d 600:800 finished at 0415144f393, 31 packets verified, no flags.
   Both 100-frame windows matched, peak 3,281,288 KiB. Worker and disk removed.
   No q05 performance reads. Twin-a 0:250 released at same SHA, two hours.
-  Hold each later range until the previous range verifies.
+  Started twin-a at 23:00 Pacific. Hold each later range until the previous range verifies.
   Separate interpretation, confirmation and recovery review.
 - [X182 bounds](briefs/R-bounds-pilot.md) approved for the 30 excluded attempts only
   at 0390efa74a0c731b1832f2aefd92ae5638c79467.
@@ -397,6 +400,10 @@ peak 2,226,232 KiB and 8.3 MiB spool. Reader at 8f0efd8ff62fecd46ba6a0b7d8d8078b
 has 251 records and two verified packets. Both workers and disks removed.
 Review width and site signals independently. Check rendered warnings separately
 from Python warnings. Only w25 triggers a fresh 20,000. No confirmation released.
+[Fixed renderings](runs/E-plus-display/display.jsonl) at af8ae66e12d confirm a width caution
+in printed summaries. Two packets verified and worker and disk removed.
+[Independent recount](briefs/E-plus-recount.md) authorized at
+07f76a9801d00090429fbf252893edf9a34d7899, 15 events expected.
 
 Reconcile independent results, review each new serious finding to closure, and
 add a separate priority roadmap row per new confirmed cause via a plans PR.
