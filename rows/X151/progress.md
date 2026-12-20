@@ -4,6 +4,7 @@
 
 ### 2026-12-20 07:00Z (handoff note)
 
+- Eric 12-20 16:32Z raised block C's cap to 76 (card); brief is final, two runners requested.
 - Eric 12-20 03:33Z answered all six step-5 cards (O-1 full size ~113 core-h; O-2 owned
   exception; O-3 gate scale_IS only at F_is 20; O-4 gate scale_rigidQ up to 6,000; O-5 b = 0;
   O-6 label LTMLE/IPSI sparse arms).
