@@ -12,8 +12,8 @@ never change.
 
 ### External follow-up audit (priority, 2026-12-19)
 
-The [reviewed report](https://github.com/esbraun/cleverly-beta-plans/blob/2b5193422aac59075c59189510da6573c653176d/external-review/external-follow-up-audit-findings.md)
-has 44 confirmed findings. Each has one [open row](#open-rows) with its original EFA ID, evidence,
+The [reviewed report](https://github.com/esbraun/cleverly-beta-plans/blob/f566821c7347a2c3a6b1b12002b1e45d69ade60c/external-review/external-follow-up-audit-findings.md)
+has 46 confirmed findings. Each has one [open row](#open-rows) with its original EFA ID, evidence,
 first step and acceptance criteria. Claim unowned rows in this order, ahead of feature work.
 Independent rows can proceed in parallel. Keep X151's existing assignment and study decisions.
 
@@ -21,7 +21,7 @@ Independent rows can proceed in parallel. Keep X151's existing assignment and st
 | --- | --- | --- |
 | S1 critical | X184–X186, X199, X207, X216–X221, X224 | Wrong survival risks, rare-cost undercoverage, unsupported targeting setting, unidentified blip, bootstrap counts, policy settings, relative effects, survival targets and mediation ratios |
 | S2 major | X187–X190, X202–X203 | Clustered inference, sensitivity guidance, assessment cost, pipeline routing and survival replay |
-| S3 moderate | X191–X197, X200–X201, X204–X206, X208–X215, X222–X223, X225–X226 | Refutation, trials, Riesz support, refusals, input validation, ranking, learner provenance, dose bands and floor, study evidence, survival limits, clustered ATT, row citations and contrast functions |
+| S3 moderate | X191–X197, X200–X201, X204–X206, X208–X215, X222–X223, X225–X226, X228–X229 | Refutation, trials, Riesz support, refusals, input validation, ranking, learner provenance, dose bands and floor, study evidence, survival limits, clustered ATT, row citations, contrast functions and repeated bands |
 | S4 minor | X198, X227 | Example and dose threshold rounding |
 
 Confirm each finding against current main before changing anything. Follow the
@@ -192,6 +192,8 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 208 | X225 [Preserve mediation support through contrast helpers](rows/X225/scope.md) | priority audit · S3 · EFA-042 · fix · queued | none | Compare ratio_contrast and smooth_contrast with their result methods. |
 | 209 | X226 [Correct the switched-variance contrast references](rows/X226/scope.md) | priority audit · S3 · EFA-043 · docs · queued | none | Verify the imports named by the continuous-time survival guide. |
 | 210 | X227 [Distinguish adjacent dose support thresholds in reasons](rows/X227/scope.md) | priority audit · S4 · EFA-044 · fix · queued | none | Compare the value immediately below 60 with 60 itself. |
+| 211 | X228 [Standardize repeated multiplier draws consistently](rows/X228/scope.md) | priority audit · S3 · EFA-045 · fix · queued | none | Repeat one leverage-corrected family unchanged with the same seed. |
+| 212 | X229 [Check the reference distribution on repeated bands](rows/X229/scope.md) | priority audit · S3 · EFA-046 · fix · queued | none | Replay a G44 fit using the t reference through median_bands. |
 
 ## Study queue
 
@@ -208,7 +210,7 @@ Items 82 and 83 are R comparator runs left by rows X2 and X5, which closed on Py
 
 ## IDs
 
-Next free: **X228**, **F44**, **Fix-22**, queue **84**, row order **211**. Take the next one and bump
+Next free: **X230**, **F44**, **Fix-22**, queue **84**, row order **213**. Take the next one and bump
 this line in the same plans PR.
 
 ## Log
@@ -234,3 +236,4 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-12-19: Queued X214 and X215 (orders 197 and 198) for EFA-031 and EFA-032, dose evidence and interval reasons.
 - 2026-12-19: Queued X216–X221 (orders 199–204) for EFA-033 through EFA-038, interval evidence and support scope.
 - 2026-12-19: Queued X222–X227 (orders 205–210) for EFA-039 through EFA-044, provenance, mediation, imports and dose threshold display.
+- 2026-12-19: Queued X228 and X229 (orders 211 and 212) for EFA-045 and EFA-046, repeated-band standardization and support.
