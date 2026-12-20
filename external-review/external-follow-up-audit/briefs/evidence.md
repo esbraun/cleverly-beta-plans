@@ -38,5 +38,5 @@ changed value. Keep the original transcripts unchanged. Require three explicit
 completion records, install paths, and a detected mutation before interpreting
 the supplemental result. Check for text differences in both display modes.
 
-Reserve two hours including package setup, the F checks and snapshot transfer.
+Reserve two hours including package setup, the F checks, [two hospital calls](B1-2.md) and snapshot transfer.
 This is a set of short deterministic checks. No statistical or timing study.
