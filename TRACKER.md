@@ -12,8 +12,8 @@ never change.
 
 ### External follow-up audit (priority, 2026-12-19)
 
-The [reviewed report](https://github.com/esbraun/cleverly-beta-plans/blob/3d4520eafd028dace613a49491e4e5208f5e20ae/external-review/external-follow-up-audit-findings.md)
-has 87 confirmed findings. Each has one [open row](#open-rows) with its original EFA ID, evidence,
+The [reviewed report](https://github.com/esbraun/cleverly-beta-plans/blob/a4034f5d74e3c76c79337ff6429478297f1b847e/external-review/external-follow-up-audit-findings.md)
+has 89 confirmed findings. Each has one [open row](#open-rows) with its original EFA ID, evidence,
 first step and acceptance criteria. Claim unowned rows in this order, ahead of feature work.
 Independent rows can proceed in parallel. Keep X151's existing assignment and study decisions.
 
@@ -21,9 +21,9 @@ All rows in this table are priority audit work. Each open row lists severity, fi
 
 | priority | rows in order |
 | --- | --- |
-| S1 critical | X184–X186, X199, X207, X216–X221, X224, X231, X237–X240, X264 |
+| S1 critical | X184–X186, X199, X207, X216–X221, X224, X231, X237–X240, X264, X271 |
 | S2 major | X187–X190, X202–X203 |
-| S3 moderate | X191–X197, X200–X201, X204–X206, X208–X215, X222–X223, X225–X226, X228–X230, X232–X236, X241–X247, X251, X255, X258–X260, X262–X263, X265–X267, X269–X270 |
+| S3 moderate | X191–X197, X200–X201, X204–X206, X208–X215, X222–X223, X225–X226, X228–X230, X232–X236, X241–X247, X251, X255, X258–X260, X262–X263, X265–X267, X269–X270, X272 |
 | S4 minor | X198, X227, X248–X250, X252–X254, X256–X257, X261, X268 |
 
 Confirm each finding against current main before changing anything. Follow the
@@ -237,6 +237,8 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 251 | X268 [Specify the common null for log-contrast tests](rows/X268/scope.md) | S4 EFA-085 docs queued | none | Check the two defaults in the inference reference. |
 | 252 | X269 [Describe the target of transformed trial intervals](rows/X269/scope.md) | S3 EFA-086 fix queued | none | Trace the inherited projection wording for a doubled effect. |
 | 253 | X270 [Export longitudinal simultaneous limits](rows/X270/scope.md) | S3 EFA-087 fix queued | none | Compare point and three-plan table exports. |
+| 254 | X271 [Limit point contrast support to measured questions](rows/X271/scope.md) | S1 EFA-088 fix queued | none | Trace which functions receive derived support. |
+| 255 | X272 [Keep point band status beside exported bounds](rows/X272/scope.md) | S3 EFA-089 fix queued | none | Compare band and individual support in point frames. |
 
 ## Study queue
 
@@ -253,7 +255,7 @@ Items 82 and 83 are R comparator runs left by rows X2 and X5, which closed on Py
 
 ## IDs
 
-Next free: **X271**, **F44**, **Fix-22**, queue **84**, row order **254**. Take the next one and bump
+Next free: **X273**, **F44**, **Fix-22**, queue **84**, row order **256**. Take the next one and bump
 this line in the same plans PR.
 
 ## Log
@@ -290,3 +292,4 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-12-20: Queued X264–X265 (orders 247–248) for EFA-081–082 on density verdicts and band placebo explanations.
 - 2026-12-20: Queued X266 (order 249) for EFA-083 on the cumulative-bound study learners.
 - 2026-12-20: Queued X267–X270 (orders 250–253) for EFA-084–087 on contrast interpretation and interval exports.
+- 2026-12-20: Queued X271–X272 (orders 254–255) for EFA-088–089 on derived interval evidence and point band labels.
