@@ -223,13 +223,13 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 237 | X254 [Describe what a changed split-plan fingerprint establishes](rows/X254/scope.md) | S4 EFA-071 fix queued | none | State that row correspondence is uncertain without claiming every unit changed. |
 | 238 | X255 [Reject an incompatible Riesz targeting group by name](rows/X255/scope.md) | S3 EFA-072 fix queued | none | Explain the special group and keep both valid planning paths. |
 | 239 | X256 [Include exact-time results in the identified-effect return type](rows/X256/scope.md) | S4 EFA-073 fix queued | none | Align overloads, implementation annotation and the Returns section. |
-| 240 | X257 [Reconcile the quickstart symmetric coverage count](rows/X257/scope.md) | S4 EFA-074 docs queued | none | Tie the percentage to the interval construction and cited draws. |
-| 241 | X258 [Refresh measurements for still-failing DR-TMLE properties](rows/X258/scope.md) | S3 EFA-075 fix queued | none | Reconcile eleven live decisions on D01, D02 and D03. |
-| 242 | X259 [Remove obsolete current limits after study decisions retire](rows/X259/scope.md) | S3 EFA-076 fix queued | none | Check for orphaned limits on D03, D09, C02.greedy and C10.in_sample. |
-| 243 | X260 [Align five method narratives with current tables](rows/X260/scope.md) | S3 EFA-077 docs queued | none | Verify the interpretation outside the generated evidence blocks. |
-| 244 | X261 [Correct the foldwise pilot citation](rows/X261/scope.md) | S4 EFA-078 docs queued | none | Point to the sizing pilot separately from the registered ladder. |
-| 245 | X262 [Reconcile the longitudinal placebo rejection count](rows/X262/scope.md) | S3 EFA-079 docs queued | none | Match the LJ1 result paragraph to the current size property. |
-| 246 | X263 [Explain when a different classifier can receive a placebo verdict](rows/X263/scope.md) | S3 EFA-080 docs queued | none | Separate the measured classifier from the conditional extension. |
+| 240 | X257 [Reconcile the quickstart symmetric coverage count](rows/X257/scope.md) | S4 EFA-074 docs queued | none | Check the interval and draws. |
+| 241 | X258 [Refresh measurements for still-failing DR-TMLE properties](rows/X258/scope.md) | S3 EFA-075 fix queued | none | Check D01–D03 decisions. |
+| 242 | X259 [Remove obsolete current limits after study decisions retire](rows/X259/scope.md) | S3 EFA-076 fix queued | none | Check D03, D09, C02.greedy and C10.in_sample. |
+| 243 | X260 [Align five method narratives with current tables](rows/X260/scope.md) | S3 EFA-077 docs queued | none | Check prose outside generated blocks. |
+| 244 | X261 [Correct the foldwise pilot citation](rows/X261/scope.md) | S4 EFA-078 docs queued | none | Separate pilot and ladder. |
+| 245 | X262 [Reconcile the longitudinal placebo rejection count](rows/X262/scope.md) | S3 EFA-079 docs queued | none | Check LJ1 size. |
+| 246 | X263 [Explain when a different classifier can receive a placebo verdict](rows/X263/scope.md) | S3 EFA-080 docs queued | none | Separate measured and conditional uses. |
 | 247 | X264 [Withhold uncalibrated density placebo verdicts](rows/X264/scope.md) | S1 EFA-081 fix queued | none | Check actual ratio selection against the two band study rows. |
 | 248 | X265 [Describe dependence in banded placebo reports](rows/X265/scope.md) | S3 EFA-082 fix queued | none | Separate the shuffled position from the received dose. |
 | 249 | X266 [Identify the learners in the cumulative-bound study](rows/X266/scope.md) | S3 EFA-083 docs queued | none | Compare all four learner arguments with the manifest. |
@@ -286,5 +286,11 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 
 - 2026-12-19: Queued X184–X247 (167–230) for EFA-001–064. X184 first. No study launched. X193 retained trial figures and attribution. X221 extended to both weighted hazard routes. X237 gained independently recounted 25-variable confirmation.
 - 2026-12-19: Added independently verified sparse SNMM evidence with correctly specified nuisance means to X231. No change in priority or row count.
-- 2026-12-20: Queued X248–X291 (231–274) for EFA-065–108. Extended X221 to G32 and four survival rows.
+- 2026-12-20: Queued X248–X280 (231–263) for EFA-065–097. X221 now includes G32.
+- 2026-12-20: Queued X281–X283 (264–266) for EFA-098–100.
+- 2026-12-20: Queued X284–X285 (267–268) for EFA-101–102. Extended X221 to four survival rows.
+- 2026-12-20: Queued X286–X288 (269–271) for EFA-103–105.
+- 2026-12-20: Queued X289 (272) for EFA-106.
+- 2026-12-20: Queued X290 (273) for EFA-107.
+- 2026-12-20: Queued X291 (274) for EFA-108.
 - 2026-12-20: Queued X292–X293 (275–276) for EFA-109–110.
