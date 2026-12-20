@@ -3,7 +3,9 @@
 set -euo pipefail
 [[ $job =~ ^recovered-[a-z0-9-]+$ ]] || exit 64
 assign=$3
-[[ $assign =~ ^(slots|labels|nan|levels|atoms|shift|roles|att|ids|bands|trial|point|keys|regime)(,(slots|labels|nan|levels|atoms|shift|roles|att|ids|bands|trial|point|keys|regime))*$ ]] || exit 64
+choice='(slots|labels|nan|reach|levels|atoms|shift|roles|att|ids|bands|trial|point|keys|regime)'
+pattern="^$choice(,$choice)*$"
+[[ $assign =~ $pattern ]] || exit 64
 archive="$HOME/recovered"
 out=runs/R-recovered
 mkdir "$archive"
@@ -17,18 +19,18 @@ declare -A rev=(
 )
 declare -A src=(
     [slots]=146/p01_learner_contract [labels]=146/p04_super_learner
-    [nan]=146/p07_glm_screen [levels]=146/p12_two_of_k_levels
+    [nan]=146/p07_glm_screen [reach]=146/p09_label_coding_reach [levels]=146/p12_two_of_k_levels
     [atoms]=146/p13_atom_density_swap [shift]=146/p14_atom_density_public
     [roles]=147/p09_dropped_roles [att]=147/p11_ctmle_default [ids]=147/p19_clusters_levels
     [bands]=149/p03_bands [trial]=154/p04_atmle_surface
     [point]=155/p10_labels [keys]=155/p10b_key_gaps [regime]=155/p11_regimen
 )
 declare -A cap=(
-    [slots]=180 [labels]=120 [nan]=120 [levels]=180 [atoms]=240 [shift]=540
+    [slots]=180 [labels]=120 [nan]=120 [reach]=180 [levels]=180 [atoms]=240 [shift]=540
     [roles]=120 [att]=240 [ids]=120 [bands]=240 [trial]=360
     [point]=360 [keys]=540 [regime]=720
 )
-for task in slots labels nan levels atoms shift roles att ids bands trial point keys regime; do
+for task in slots labels nan reach levels atoms shift roles att ids bands trial point keys regime; do
     if [[ ,$assign, != *",$task,"* ]]; then continue; fi
     if (( SECONDS + cap[$task] + 180 >= 6750 )); then exit 75; fi
     row=${src[$task]%/*}

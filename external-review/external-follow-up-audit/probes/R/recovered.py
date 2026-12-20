@@ -10,6 +10,7 @@ BLOBS = {
     "slots": "38826a6885746a240e0339d54d49e0ea58c34074",
     "labels": "7c8bab62892ac95453feec9548e336c67c0cd3a0",
     "nan": "7836d9064019a916ac3ff8e8742e3bb281d62746",
+    "reach": "7e089c97cea0f6d51fdf83116e9698d20f24a577",
     "levels": "0b1dd00565128626805a6d2f041e6fe58fbddbbe",
     "atoms": "6de66832458c73e52f8b0f19e5c82363cd9075be",
     "shift": "eba3cb2e3582dd80b67dbddf158a49fe6277f869",
@@ -77,6 +78,9 @@ def data():
         print("X146-F3 expect GLM and screen NaN DataError, clean screen retains W0,W1")
         # Preserve all random draws, including y3 and the p>n screen's input.
         replay(select((1, 16), (18, 40), (63, 63), (67, 67), (70, 75), (77, 77), (80, 80)))
+    elif task == "reach":
+        print("X146-F2 expect only 0,1 targets and matching ATE up to flipped fold effects")
+        replay(select((1, len(lines))))
     elif task == "levels":
         print("X146-F8/F9 direct check only. Read the column for class 2, not a fixed index.")
         replay(select((1, 31), (43, 46)))
@@ -229,7 +233,7 @@ if __name__ == "__main__":
     np.random.seed(146)
     lines = verified(task)
     env = {"__name__": "__main__"}
-    if task in {"slots", "labels", "nan", "levels", "atoms", "shift"}:
+    if task in {"slots", "labels", "nan", "reach", "levels", "atoms", "shift"}:
         data()
     elif task in {"roles", "att", "ids"}:
         containers()
