@@ -105,6 +105,7 @@ I would not rely on a `supported` label alone for a high-stakes decision. In two
 | EFA-099 | S3 | confirmed | seam | SENS | An exported tilt interval loses its descriptive qualification |
 | EFA-101 | S3 | confirmed | seam | SUPPORT | The few-cluster explanation denies recorded survival checks and misstates the reference df |
 | EFA-102 | S3 | confirmed | seam | DOCS | Two generated clustered evidence descriptions call a longitudinal level a point-treatment ATE |
+| EFA-106 | S3 | confirmed | seam | DOCS | The clustered standard-error range omits which variance rule was measured |
 | EFA-013 | S4 | confirmed | seam | DOCS | Two examples print an outdated upper confidence limit |
 | EFA-044 | S4 | confirmed | seam | SUPPORT | Rounding makes a dose support floor appear smaller than itself |
 | EFA-065 | S4 | confirmed | seam | DOCS | The introductory assessment omits a deferred learner check |
@@ -4665,6 +4666,34 @@ The [independent challenge](external-follow-up-audit/reviews/D-targets-challenge
 
 ---
 
+### EFA-106: The clustered standard-error range omits which variance rule was measured
+
+- **Severity:** S3
+- **Confidence:** confirmed
+- **Lens:** seam
+- **Area:** DOCS
+- **Component:** Clustered point TMLE, standard errors under cluster-level assignment
+- **Location:** [How every method reports uncertainty, The effective number of clusters](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/inference.md#L779-L783), `docs/technical-reference/inference.md:781–783`
+
+**What is wrong.** The page says that at about 40 clusters “the SE is 7% to 17% too large”. It cites X151-F6 without identifying the earlier variance rule. A reader comparing the standard errors returned by the current estimator with the spread of estimates can encounter substantially greater excess on the cited designs.
+
+**Why it matters.** The [original comparison](library-audit-2026-12-06/findings/X151-F6.md) used a different calculation. The [same page](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/inference.md#L281-L288) separately describes a widening factor. The median widening of an interval and the ratio of root mean estimated variance to empirical standard deviation answer different questions. The earlier range is a historical measurement, with no guarantee across laws. The distinction matters to analysts assessing precision or planning a cluster study. All estimates in the joint request here were experimental. The comparison cannot establish a coverage or support failure.
+
+**Reproduction.** At plans `f169cff412f7ee04363610fc7d7d4dee1651fcdd`, from the audit directory, the [frozen assignment](external-follow-up-audit/briefs/R-F6-worker.md) used `bash briefs/short.sh rmain-f6-main-a f169cff412f7ee04363610fc7d7d4dee1651fcdd 6600 30 pilot=bd67a5e4c0f4ffcfcfdfbf7a1f16d7b0844a2982 fixed cond`. See the [independent arithmetic and seeds](external-follow-up-audit/R-F6-results.md) for the read-only check. For each design there were 1,500 draws of 40 clusters of 50. We reconstructed the older equal-mass statistic on the same fits, replacing only a discarded count read after the old helper requested a removed field.
+
+| ATT, assignment | Historical ratio (MCSE) | Current public ratio (MCSE) | Public pointwise 99% interval |
+| --- | ---: | ---: | ---: |
+| [Exactly 20 treated](external-follow-up-audit/runs/R-F6/main/logs/rmain-f6-main-a/fixed-summary.jsonl#L12-L14) | 1.14435 (.02226) | 1.27981 (.02607) | [1.21648, 1.34965] |
+| [Conditional on a cluster covariate](external-follow-up-audit/runs/R-F6/main/logs/rmain-f6-main-a/cond-summary.jsonl#L12-L14) | 1.03788 (.02444) | 1.35613 (.03354) | [1.27435, 1.44694] |
+
+Only the historical fixed-allocation ATT ratio was primary. Its 99% interval was [1.09076, 1.20456]. The public ratios are descriptive. Uncertainty uses 20,000 whole-attempt bootstrap resamples per design on previously studied seeds.
+
+**Suggested fix.** Identify the old variance, estimand and design beside the historical range and distinguish the current correction, with a link to current measurements.
+
+**Related.** X151-F6, X151-F4 and X151-F1.
+
+---
+
 ## Scale-envelope table
 
 For eight numeric routes, the primary measurements below use the [dedicated Linux ladder](external-follow-up-audit/H-L0-results.md#direct-measurements). L0 fits on five selected columns after receiving the full input. Each row gives the warm overhead slopes across n at 100 columns and across p at 100k rows. All eight reached both axis endpoints. For three with an additional joint endpoint the table gives its peak. Elsewhere the two peaks follow the two sizes in order. Read each GB figure as sampled absolute fit RSS in decimal units and the accompanying multiple as the rise above that repeat’s baseline divided by design bytes. This ratio cannot establish how many arrays coexisted. Plan agreement refers to learner counts, with separate cold and warm times in the linked records. Scope is limited to the specified target, learner and visit counts.
@@ -5471,7 +5500,7 @@ Run `python -B external-review/external-follow-up-audit/probes/R/variants.py` fo
 | X151-F2 | Related checks 2 passed, full replay unverified | Related checks only, with BRR mismatch and variance-collapse mutation | — |
 | X151-F4 | Clustered pooled coverage .9525, no alarm | Without ID pooled .9036, alarm. Supported subset did not alarm | — |
 | X151-F5 | Known open, 1435/1485 supported ATE, no alarm. One supported interval per arm, insufficient | Dropping IDs or increasing k to 30 gave no supported alarm | — |
-| X151-F6 | At 40 clusters EY0 covered 1767/1831, no alarm. Fixed 20-of-40 allocation remains open | At 100 only 45 supported EY0 intervals, insufficient | — |
+| X151-F6 | At 40 clusters EY0 covered 1767/1831, no alarm. [Fixed 20-of-40 ATT](external-follow-up-audit/R-F6-results.md) reproduced the historical SE excess | Conditional assignment checked separately. At 100 only 45 supported EY0 intervals, insufficient | EFA-106 (documentation) |
 | X151-F11 | Retention preserved estimate, finite SE and label | No for estimated sampling, in-sample case control or 16 PSUs | — |
 | X151-F12 | Related checks 2 passed, full replay unverified | Unverified | — |
 | X151-F15 | Supported count [24,32) covered 567/607, no alarm | All supported 650/697. At k=15, 1235/1306. No calibration clearance | — |
@@ -5502,7 +5531,7 @@ Run `python -B external-review/external-follow-up-audit/probes/R/variants.py` fo
 | X157-F10 | 0.25 and 0.5 matched, 2 experimental | No for 0.249 and 1.001 | — |
 | X158-F1 | [p10_labels](external-follow-up-audit/runs/R-policy/dosemsm.jsonl) found both in-sample stratified links supported. The original absence of calibration cells is resolved. | Six other combinations were experimental. The disclosed calibration learner differs from p10’s five-bin logistic hazard. No coverage inference from this replay. | — |
 | [X158-F2](external-follow-up-audit/R-dose-F2-results.md) | No recurrence on 113 historical and 560 fresh attempts. Historical ratios sensitive to individual draws | No discrepancy above 0.01 SE on 140 paired draws per variant. All intervals experimental | — |
-| X158-F6 | [Historical check](external-follow-up-audit/reviews/X158-a4.md) found two direct alarms. [A2 confirmation](external-follow-up-audit/reviews/X158-a2-challenge.md) covered 15,013/15,933 supported intervals. Same targeting cause unestablished. | [Contrast law](external-follow-up-audit/reviews/X158-contrast.md) direct alarm at index 10. Further confirmations and independent recount pending. | Under review |
+| X158-F6 | [Historical check](external-follow-up-audit/reviews/X158-a4.md) found two direct alarms. [A2 confirmation](external-follow-up-audit/reviews/X158-a2-challenge.md) covered 15,013/15,933 supported intervals. Same targeting cause unestablished. | [Contrast law](external-follow-up-audit/reviews/X158-contrast.md) direct alarm at index 10. Both fresh contrast targets crossed the alarm rule. Independent recount and API checks pending. | Under review |
 | X158-F7 | [p15_floor](external-follow-up-audit/runs/R-policy/floor.jsonl) found no supported pair at floors 0 or 30. Points agreed across all five historical floors. | Just below 60 all experimental, with a display defect. At 60, 200 and 1e9 respectively two, three and four pairs fell below the floor. | EFA-044 |
 | X158-F8 | [p15_floor](external-follow-up-audit/runs/R-policy/floor.jsonl) found four experimental interior pairs and an experimental band for each alternative kernel. All supported on the matched Epanechnikov control. | Uniform at 200 remained experimental even for the pair above the floor. | — |
 | X158-F9 | Unrun | Unverified | — |
