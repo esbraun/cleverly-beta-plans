@@ -21,6 +21,8 @@ The visit-5 fixed-weight evidence checks the contrast. A common error in the two
 
 The same support assignment reaches both G31.weighted and G31.weighted_per_horizon. Each method passed its own weighted visit-5 contrast. All ten levels and four earlier contrasts per method also received support. The [updated finding](https://github.com/esbraun/cleverly-beta-plans/blob/2b621e23df028c3d7227ffcf80efda099ff1534b/external-review/external-follow-up-audit-findings.md#L622) confirms these labels only. The G15 shortfall belongs to G15.
 
+The [unweighted G32 extension](https://github.com/esbraun/cleverly-beta-plans/blob/cc021842e8fb8061ee0b12133942bae51a49f9fe/external-review/external-follow-up-audit-findings.md#L678) reaches the same support assignment on cross-fitted per-horizon hazard LTMLE. Both [the original](https://github.com/esbraun/cleverly-beta-plans/blob/cc021842e8fb8061ee0b12133942bae51a49f9fe/external-review/external-follow-up-audit/runs/evidence/guard-scope.jsonl) and [independent example](https://github.com/esbraun/cleverly-beta-plans/blob/cc021842e8fb8061ee0b12133942bae51a49f9fe/external-review/external-follow-up-audit/runs/evidence/guard-review.jsonl) show supported arm risks. The iterative visit-five difference has its own calibration. The one-step arm measurements concern a different targeting method. X276 handles the independent empty-guard attribution issue.
+
 ## First step
 
 Inspect longitudinal/estimator.py lines 5614–5621 and 5927–5941 against weighted_t5 in point_survival_properties.py.
@@ -31,3 +33,4 @@ Inspect longitudinal/estimator.py lines 5614–5621 and 5927–5941 against weig
 
 - Separate weighted levels and differences in the support decision. Require arm-specific evidence before claiming calibration for individual risks.
 - Check both weighted arms, the weighted contrast and the unweighted controls. Preserve the contrast disposition and its stated limit. X211 separately addresses the numerical attribution.
+- On G32.survival_per_horizon, preserve the measured visit-five contrast and require matching arm evidence for the two unweighted absolute risks. Test iterative and one-step targeting separately.
