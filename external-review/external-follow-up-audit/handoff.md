@@ -720,6 +720,33 @@ priority rows. EFA-088 / X271 (order 254) next. No new statistical verdicts.
 - Dose a4 through 2,016 with both receipts at 4cb82fec2d9. L1 survival
   171.39 s at 72be1a1e768, six of eight million-row cells. Both active.
 
+## December 20 · 02:42 Pacific
+
+- D support-full 494d0b2b986, derivative-review 09b80f3a40b and
+  support-guard-review 4b4bbd6879c complete. Respectively three, two
+  and two verified packets, clean exits and empty stderr. See
+  [arm calls](D-arm-results.md) and both challenges
+  [C10](reviews/D-derivative-review.md) and [G51](reviews/D-guard-review.md).
+  F44 disqualifies a different arm on the separate C10 inputs.
+- [Ledger](D-ledger-results.md) ba32a8ce0cd verified three packets, six
+  tables, all 17 controls, 459 IDs and 202 profiles. [Few-cluster check](briefs/D-few-review.md)
+  at 3bcbe58a2ca5b9e31f367385780062eba470148d completed with two
+  packets and 112 lines at 65dbfae80f4. All five workers retired
+  with no surviving processes or disks.
+- [Literal fixed reproduction](briefs/CD-witness.md) approved at
+  39fdf59d06481828641f813b1104723968037cb3. Job support-witness
+  on efa-dec19-support-witness, one hour. Require all three comparisons.
+  Keep each alternate reviewer case separate. Hold D numbering through
+  this comparison. Proposed D-027–030 to EFA-090–093, D-031 to EFA-038,
+  X273–276 with native hazard scope in X221. Check additional survival
+  cases separately. No reruns of sampling or timing cells.
+- A4 through 2,436 at 3023361fa26. L1 million-row mediation in progress.
+  After the D checks, remaining short work includes a-availability-resume
+  then journey-checks. Proceed with the authorized G primary packets. Keep
+  the conditional readers, B2 d, scale and historical releases distinct.
+  Scale-buffer is pending. The [dispatch index](briefs/dispatch-0200.md)
+  predates these completions.
+
 ## Outstanding
 
 [Coverage review through EFA-048](reviews/protocol-gaps.md) distinguishes
