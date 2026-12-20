@@ -7,11 +7,11 @@
 - Machine: Windows 11 build 26300, 10 cores / 16 logical processors, 31.7 GiB RAM. Python 3.13.18, NumPy 2.5.5, pandas 3.1.2, SciPy 1.18.1, scikit-learn 1.10.0, CatBoost 1.2.10, LightGBM 4.7.0, PyArrow 26.0.1, polars 2.2.0, matplotlib 3.11.2. Native BLAS, MKL and OpenMP threads set to 1.
 - Continuation: Debian 12 x86-64, eight vCPUs, 32 GiB, one thread per numerical library. See [independent replay](external-follow-up-audit/runs/wave-hospital.txt), [hospital environment](external-follow-up-audit/runs/B1-1/packages.txt) and [pages](external-follow-up-audit/runs/wave-pages.txt) for separate package versions.
 - Workstreams: A, B1–B6, C–G, H1, H2 and R. The coordinator and in-session reviewers used GCP workers for the continuation. See [coverage](#coverage) for departures from the original assignments.
-- Time spent: about 1.5 hours for the initial pass, then 18 hours 17 minutes through 10:24 Pacific on December 20. The coverage table records which checks are complete and where work remains.
+- Time spent: about 1.5 hours for the initial pass, then 18 hours 27 minutes through 10:34 Pacific on December 20. The coverage table records which checks are complete and where work remains.
 
 ## Summary
 
-**123 confirmed findings** include 26 critical, 8 major, 73 moderate and 16 minor issues.
+**124 confirmed findings** include 26 critical, 8 major, 74 moderate and 16 minor issues.
 
 I would require independent validation before using a supported result for a high-stakes decision. In two randomized cost examples with a true increase of 0.25, nominal 95% intervals covered only 64% and 74% of the time, with no inference warning on any miss. Coverage was 95.6% for the Gaussian comparison. Other randomized examples showed undercoverage with many predictors (74.38%) and benefits concentrated in a few sites (90.04%). The high-dimensional fit warns about narrow intervals in print, but its exported table retains support without that warning. A survival analysis reported 12% relapse where its own fitted risk was 8%, and recoding a feature could yield a supported effect modifier for a subgroup with no treatment variation. Support also extended beyond the targets, settings and refit counts that the cited studies evaluated. Two sensitivity explanations could make confounding look less plausible than the calculations justify. The point influence curve, fold separation, selected sensitivity formulas and several explicit refusals behaved as expected on the checked examples.
 
@@ -124,6 +124,7 @@ I would require independent validation before using a supported result for a hig
 | EFA-120 | S3 | confirmed | seam | SURV | Direct continuous-time survival fitting raises a raw error without naming the text covariate |
 | EFA-121 | S3 | confirmed | seam | SENS | A marginal-bounds summary gives the same gamma to licensed and descriptive rows |
 | EFA-123 | S3 | confirmed | scale | DOCS | The LTMLE guide promises a runtime estimate and warning unavailable in 0.2.11 |
+| EFA-124 | S3 | confirmed | scale | SURV | The continuous-time price describes quadratic growth even on a fixed time grid |
 | EFA-013 | S4 | confirmed | seam | DOCS | Two examples print an outdated upper confidence limit |
 | EFA-044 | S4 | confirmed | seam | SUPPORT | Rounding makes a dose support floor appear smaller than itself |
 | EFA-065 | S4 | confirmed | seam | DOCS | The introductory assessment omits a deferred learner check |
@@ -143,7 +144,7 @@ I would require independent validation before using a supported result for a hig
 
 **Finding map**
 
-E-001 → EFA-001 · D-001 → EFA-002 · C-001 → EFA-003 · A-003 → EFA-004 · G-001 → EFA-005 · H2-001 → EFA-006 · A-001 → EFA-007 · B3-001 → EFA-008 · B5-001 → EFA-009 · B6-001 → EFA-010 · C-002 → EFA-011 · G-002 → EFA-012 · A-002 → EFA-013 · B5-201 → EFA-014 · B3-201 → EFA-015 · R-101 → EFA-016 · B2-101 → EFA-017 · B3-101 → EFA-018 · C-101 → EFA-019 · H2-101 → EFA-020 · B6-101 → EFA-021 · B6-102 → EFA-022 · B6-103 → EFA-023 · D-002 → EFA-024 · F-001 → EFA-025 · F-002 → EFA-026 · F-003 → EFA-027 · D-004 → EFA-028 · D-006 → EFA-029 · R-102 → EFA-030 · R-103 → EFA-031 · R-104 → EFA-032 · D-003 → EFA-033 · D-005 → EFA-034 · D-007 → EFA-035 · D-008 → EFA-036 · D-009 → EFA-037 · D-010 → EFA-038 · D-011 → EFA-039 · D-012 → EFA-040 · R-105 → EFA-041 · R-106 → EFA-042 · R-107 → EFA-043 · R-108 → EFA-044 · R-109 → EFA-045 · R-110 → EFA-046 · R-111 → EFA-047 · R-112 → EFA-048 · D-013 → EFA-049 · R-113 → EFA-050 · D-014 → EFA-051 · D-015 → EFA-052 · D-016 → EFA-053 · E-002 → EFA-054 · E-003 → EFA-055 · D-017 → EFA-056 · D-018 → EFA-057 · D-019 → EFA-058 · D-020 → EFA-059 · D-021 → EFA-060 · D-022 → EFA-061 · C-102 → EFA-062 · C-103 → EFA-063 · E-004 → EFA-064 · A-101 → EFA-065 · A-102 → EFA-066 · A-103 → EFA-067 · C-104 → EFA-068 · C-105 → EFA-069 · C-106 → EFA-070 · C-107 → EFA-071 · A-104 → EFA-072 · A-105 → EFA-073 · A-106 → EFA-074 · D-023 → EFA-075 · D-024 → EFA-076 · D-025 → EFA-077 · D-026 → EFA-078 · G-003 → EFA-079 · G-004 → EFA-080 · G-005 → EFA-081 · G-006 → EFA-082 · R-X164-01 → EFA-083 · C-108 → EFA-084 · C-109 → EFA-085 · C-110 → EFA-086 · C-111 → EFA-087 · C-112 → EFA-088 · C-113 → EFA-089 · D-027 → EFA-090 · D-028 → EFA-091 · D-029 → EFA-092 · D-030 → EFA-093 · D-031 → EFA-038 · A-108 → EFA-094 · A-109 → EFA-095 · A-110 → EFA-096 · A-111 → EFA-097 · C-114 → EFA-098 · C-115 → EFA-099 · C-116 → EFA-100 · D-032 → EFA-101 · D-033 → EFA-102 · G-007 → EFA-103 · D-034 → EFA-104 · D-035 → EFA-105 · R-114 → EFA-106 · R-115 → EFA-107 · R-116 → EFA-108 · R-117 → EFA-109 · R-118 → EFA-110 · R-119 → EFA-111 · R-120 → EFA-113 · R-121 → EFA-114 · R-122 → EFA-112 · R-123 → EFA-115 · R-124 → EFA-116 · R-125 → EFA-117 · R-126 → EFA-118 · R-127 → EFA-119 · R-128 → EFA-120 · R-129 → EFA-121 · R-130 → EFA-122 · R-131 → EFA-123
+E-001 → EFA-001 · D-001 → EFA-002 · C-001 → EFA-003 · A-003 → EFA-004 · G-001 → EFA-005 · H2-001 → EFA-006 · A-001 → EFA-007 · B3-001 → EFA-008 · B5-001 → EFA-009 · B6-001 → EFA-010 · C-002 → EFA-011 · G-002 → EFA-012 · A-002 → EFA-013 · B5-201 → EFA-014 · B3-201 → EFA-015 · R-101 → EFA-016 · B2-101 → EFA-017 · B3-101 → EFA-018 · C-101 → EFA-019 · H2-101 → EFA-020 · B6-101 → EFA-021 · B6-102 → EFA-022 · B6-103 → EFA-023 · D-002 → EFA-024 · F-001 → EFA-025 · F-002 → EFA-026 · F-003 → EFA-027 · D-004 → EFA-028 · D-006 → EFA-029 · R-102 → EFA-030 · R-103 → EFA-031 · R-104 → EFA-032 · D-003 → EFA-033 · D-005 → EFA-034 · D-007 → EFA-035 · D-008 → EFA-036 · D-009 → EFA-037 · D-010 → EFA-038 · D-011 → EFA-039 · D-012 → EFA-040 · R-105 → EFA-041 · R-106 → EFA-042 · R-107 → EFA-043 · R-108 → EFA-044 · R-109 → EFA-045 · R-110 → EFA-046 · R-111 → EFA-047 · R-112 → EFA-048 · D-013 → EFA-049 · R-113 → EFA-050 · D-014 → EFA-051 · D-015 → EFA-052 · D-016 → EFA-053 · E-002 → EFA-054 · E-003 → EFA-055 · D-017 → EFA-056 · D-018 → EFA-057 · D-019 → EFA-058 · D-020 → EFA-059 · D-021 → EFA-060 · D-022 → EFA-061 · C-102 → EFA-062 · C-103 → EFA-063 · E-004 → EFA-064 · A-101 → EFA-065 · A-102 → EFA-066 · A-103 → EFA-067 · C-104 → EFA-068 · C-105 → EFA-069 · C-106 → EFA-070 · C-107 → EFA-071 · A-104 → EFA-072 · A-105 → EFA-073 · A-106 → EFA-074 · D-023 → EFA-075 · D-024 → EFA-076 · D-025 → EFA-077 · D-026 → EFA-078 · G-003 → EFA-079 · G-004 → EFA-080 · G-005 → EFA-081 · G-006 → EFA-082 · R-X164-01 → EFA-083 · C-108 → EFA-084 · C-109 → EFA-085 · C-110 → EFA-086 · C-111 → EFA-087 · C-112 → EFA-088 · C-113 → EFA-089 · D-027 → EFA-090 · D-028 → EFA-091 · D-029 → EFA-092 · D-030 → EFA-093 · D-031 → EFA-038 · A-108 → EFA-094 · A-109 → EFA-095 · A-110 → EFA-096 · A-111 → EFA-097 · C-114 → EFA-098 · C-115 → EFA-099 · C-116 → EFA-100 · D-032 → EFA-101 · D-033 → EFA-102 · G-007 → EFA-103 · D-034 → EFA-104 · D-035 → EFA-105 · R-114 → EFA-106 · R-115 → EFA-107 · R-116 → EFA-108 · R-117 → EFA-109 · R-118 → EFA-110 · R-119 → EFA-111 · R-120 → EFA-113 · R-121 → EFA-114 · R-122 → EFA-112 · R-123 → EFA-115 · R-124 → EFA-116 · R-125 → EFA-117 · R-126 → EFA-118 · R-127 → EFA-119 · R-128 → EFA-120 · R-129 → EFA-121 · R-130 → EFA-122 · R-131 → EFA-123 · R-132 → EFA-124
 
 ## Confidence scorecard
 
@@ -5786,6 +5787,43 @@ See the [independent review](external-follow-up-audit/R-mid-cat-results.md).
 
 ---
 
+### EFA-124: The continuous-time price describes quadratic growth even on a fixed time grid
+
+- **Severity:** S3
+- **Confidence:** confirmed
+- **Lens:** scale
+- **Area:** SURV
+- **Component:** ContinuousSurvivalTMLE serial work explanation
+- **Location:** [engine.py lines 1651–1669](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/survival/engine.py#L1651-L1669) and [technical reference lines 266–269](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/continuous-time-survival.md#L266-L269)
+
+**What is wrong.** Both rounded previews tell the reader that work grows “about as the square of the units” because observed event times grow with them. The explanation is unconditional even when both displayed grid counts are 20.
+
+**Why it is wrong.** A pass costs about n × G × J. With follow-up recorded in tenths through 2, there are at most 20 positive times. Both grids already contain all 20. With fixed support, horizon and cause count, this part of each pass grows linearly in n. The grid can grow on new data when previously unobserved times appear, time support changes or resolution increases. The usual quadratic description fits many distinct-time samples. A single preview cannot infer the future sampling design.
+
+**Reproduction.** The [seeded route](external-follow-up-audit/probes/R/res_mid_routes.py#L49-L59) and [rounding control](external-follow-up-audit/probes/R/res_mid_routes.py#L79-L91) were run from the audit directory with `bash briefs/short.sh rmid-walk-a 251857bbd2d5599d0267abddac1e5afbc23a1aac all`. Compare `serial[0].why` and `core_seconds` in [tied10](external-follow-up-audit/runs/R-res-mid/tied10.jsonl#L10) and [binned](external-follow-up-audit/runs/R-res-mid/binned.jsonl#L10). Their 0.52 and 5.2 second point prices scale with the tenfold unit count. The same wording appears in the [distinct-time control](external-follow-up-audit/runs/R-res-mid/grid.jsonl#L10). This is a deterministic preview comparison. The two sample sizes use different treatment learners, and no fit-time slope is inferred.
+
+The point data used seed 0 and the two-cause event and censoring times used seed 1700. Follow-up was rounded upward to tenths. Read the recorded comparisons from the audit directory.
+
+```python
+import json
+from pathlib import Path
+
+for case in ("tied10", "binned", "grid"):
+    lines = Path(f"runs/R-res-mid/{case}.jsonl").read_text(encoding="utf-8").splitlines()
+    price = json.loads(lines[9])["serial"][0]
+    print(case, price["core_seconds"], price["why"])
+```
+
+See the [independent review](external-follow-up-audit/reviews/R-tied-price.md).
+
+**Impact.** A reader planning a larger sample with unchanged time resolution could overstate the growth of the walk. The numeric grid-specific prices and warning decisions agree with the design here. No estimate error or missing warning follows.
+
+**Suggested fix.** State the per-pass dependence on units, kept times and causes. Qualify the quadratic case by growth in distinct times and give the fixed-grid case separately. Keep the disclosure that switching estimators to a binned target changes the question.
+
+**Related.** X170-F3 concerned missing advance cost disclosure. This qualification concerns the explanation added with the price. X170-F4 concerned retention. Neither historical defect is reopened by this wording issue.
+
+---
+
 ## Scale-envelope table
 
 **Post-fit costs.** The [final post-fit table](external-follow-up-audit/H-post-final-results.md) and [independent review](external-follow-up-audit/reviews/H-post-final-challenge.md) cover 124 measured cases out of 544. Thirteen numeric L0 tools had comparable three-point series on both axes. None of their 26 fitted overhead slopes exceeded one. No L1, grouped, assessment, refutation or balance slope was estimable. Of 84 repeat-level wall-time crossings, 67 came from [17 cases with warm median ratios above one](external-follow-up-audit/H-post-final-results.md#all-17-warm-median-crossings-under-7). Another 15 were cold-only plot observations and two were isolated per-refit crossings. The 91 memory alerts measure RSS rises, which do not establish simultaneous array counts.
@@ -6677,8 +6715,8 @@ Run `python -B external-review/external-follow-up-audit/probes/R/variants.py` fo
 | X168-F7 | [Fixed](external-follow-up-audit/R-mid-fixed-results.md) 30k targeting increments below eight designs, whole-fit rises above. Copy count unresolved. | [Hazard](external-follow-up-audit/R-mid-hazard-results.md) 10k predictions covered 20 and 25 intervals. Maximum horizon fixed, 25 outside calibration. | — |
 | X169-F1 | [Choice](external-follow-up-audit/R-mid-choice-results.md) 100k warning before training. At horizon 10 the 10,344 pairs and 10,763 solves reconcile. | Horizon 5 gave 10,812 solves. Horizon count unchanged. | — |
 | X169-F2 | [Choice](external-follow-up-audit/R-mid-choice-results.md) At 100k the largest g2 candidate added 382,779,392 bytes over entry. | 10k and 30k also measured. No whole-call guard verdict. | — |
-| X170-F3 | Related checks 2 passed, full replay unverified | No failure in related canonical and no-retention block checks | — |
-| X170-F4 | Unrun | Unverified | — |
+| X170-F3 | [Walk](external-follow-up-audit/R-mid-walk-results.md) 100k distinct-time preflight warned before training. Full fit unrun. | Tied grid price correct. Quadratic wording overstates per-pass growth. | EFA-124 |
+| X170-F4 | [Walk](external-follow-up-audit/R-mid-walk-results.md) 10k budget pair matched across 24 estimates and variances. | Tied variant completed. 30k pair and full 100k replay open. | — |
 | X171-F5 | Unrun | Unverified | — |
 | X171-F6 | Related checks 1 passed, full replay unverified | Unverified | — |
 | X171-F8 | Related checks 1 passed, full replay unverified | Unverified | — |
@@ -6724,7 +6762,7 @@ Run `python -B external-review/external-follow-up-audit/probes/R/variants.py` fo
 | [E](external-follow-up-audit/E.md) | Ordinary point TMLE ATE, [width and site contrasts](external-follow-up-audit/E-stress-plus-main-results.md) and [25-covariate confirmation](external-follow-up-audit/reviews/E-plus-confirm-challenge.md) | Prior X151 fixes | Generalization to other estimands or methods requires separate laws and checks |
 | [F](external-follow-up-audit/F.md) | Point EIF, two-fold learner separation, [three pairs of public fits at different memory budgets](external-follow-up-audit/F-public-memory-results.md) | [Independent checks of 92 values, 62 controls and the held-survival gates](external-follow-up-audit/F-continuation.md), [review](external-follow-up-audit/reviews/F-evidence.md) | Ninth exploratory law, every gate mutation and remaining changed paths. Registered reruns excluded. |
 | [G](external-follow-up-audit/G.md) | Binary point ATE, benchmark, negative controls, E-value and [tilt example](external-follow-up-audit/briefs/G-iquit.md) | refutation guide and point calibration study | [4,100 trials](external-follow-up-audit/G-results.md) completed. Limited untied reassignment evidence. [Two band designs](external-follow-up-audit/G-band-fixed-results.md) and [independent reproduction](external-follow-up-audit/reviews/G-density-refute.md) test scope only. [Two additional null screens](external-follow-up-audit/G-band-main-results.md) completed 1,250 trials each. [401(k)](external-follow-up-audit/G-pension-results.md) and [catheterization](external-follow-up-audit/briefs/G-rhc-diagnostic.md) comparisons use distinct fits or archived predictions. |
-| [H1](external-follow-up-audit/H1.md) | Point timing and RSS, fit counts, repeated fit equality, [numeric L0 axes and joint point fit](external-follow-up-audit/H-L0-results.md) | [CatBoost ladder](external-follow-up-audit/H-L1-results.md), [complexity derivations](external-follow-up-audit/H-theory.md), journey families | Simultaneous mediation buffers, additional families and thread audit. |
+| [H1](external-follow-up-audit/H1.md) | Point timing and RSS, fit counts, repeated fit equality, [numeric L0 axes and joint point fit](external-follow-up-audit/H-L0-results.md) | [CatBoost ladder](external-follow-up-audit/H-L1-results.md), [complexity derivations](external-follow-up-audit/H-theory.md), journey families | [L0 mediation traces](external-follow-up-audit/H-buffer-results.md) bound fully traced allocations only. L1 buffer ownership and full thread audit remain open. |
 | [H2](external-follow-up-audit/H2.md) | Two-node LTMLE and survival [L0 axes and joint fits](external-follow-up-audit/H-L0-results.md), combined point assessment with call profile and independent timing, [66 post-fit pilots](external-follow-up-audit/H-post-pilot-results.md) at 10,000 rows | Post-fit cached operations and plotting | The [544 planned post-fit cases](external-follow-up-audit/H-post-disposition-review.md) include 124 measured, 131 deferred for budget, four held on forecasts and 285 blocked. [Final readout](external-follow-up-audit/H-post-final-results.md) complete. Only 13 L0 operations support fitted slopes. |
 | [R](external-follow-up-audit/R.md) | [116 earlier IDs](external-follow-up-audit/reviews/R-open-0406.md), including the promoted clustered comparison. [Historical A](external-follow-up-audit/R-historical-a-results.md), [warm projection controls](external-follow-up-audit/reviews/R-projection-result.md), fixed reproductions, resource and sampling checks | 686 targeted cases mapped to 85 of the original 115 IDs | See [policy cases](external-follow-up-audit/R-policy-results.md) and [sampling checks](external-follow-up-audit/R-primary-results.md). [Eight early pilots](external-follow-up-audit/R-res-early-pilots.md) include two [reviewed](external-follow-up-audit/reviews/R-res-early-challenge.md) preview issues. The [27 late cold checks](external-follow-up-audit/R-res-late-pilot-results.md) are pilots. The [cluster variance comparison](external-follow-up-audit/R-F6-results.md) excludes the pilot. The [dose recount](external-follow-up-audit/runs/R-dose/recount.jsonl#L28) reconciles 64,000 draws. Other replays remain in progress. Large memory cells and repeated-sampling laws would need separate execution and review. |
 
