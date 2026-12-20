@@ -60,12 +60,13 @@ I would not use a `supported` label alone to authorize a high-stakes decision. I
 | EFA-045 | S3 | confirmed | seam | RESULT | Duplicating a leverage-corrected family narrows the direct helper's band |
 | EFA-046 | S3 | confirmed | seam | SUPPORT | The repeated-band helper labels an unmeasured G44 t band supported |
 | EFA-047 | S3 | confirmed | scale | DOCS | The C-TMLE cost guide counts the reference level as a search column |
+| EFA-049 | S3 | confirmed | seam | SUPPORT | A pooled CV-TMLE result cites a study that targets separately within each fold |
 | EFA-044 | S4 | confirmed | seam | SUPPORT | Rounding makes a dose support floor appear smaller than itself |
 | EFA-013 | S4 | confirmed | seam | DOCS | Two examples print an outdated upper confidence limit |
 
 **Finding map**
 
-E-001 → EFA-001 · D-001 → EFA-002 · C-001 → EFA-003 · A-003 → EFA-004 · G-001 → EFA-005 · H2-001 → EFA-006 · A-001 → EFA-007 · B3-001 → EFA-008 · B5-001 → EFA-009 · B6-001 → EFA-010 · C-002 → EFA-011 · G-002 → EFA-012 · A-002 → EFA-013 · B5-201 → EFA-014 · B3-201 → EFA-015 · R-101 → EFA-016 · B2-101 → EFA-017 · B3-101 → EFA-018 · C-101 → EFA-019 · H2-101 → EFA-020 · B6-101 → EFA-021 · B6-102 → EFA-022 · B6-103 → EFA-023 · D-002 → EFA-024 · F-001 → EFA-025 · F-002 → EFA-026 · F-003 → EFA-027 · D-004 → EFA-028 · D-006 → EFA-029 · R-102 → EFA-030 · R-103 → EFA-031 · R-104 → EFA-032 · D-003 → EFA-033 · D-005 → EFA-034 · D-007 → EFA-035 · D-008 → EFA-036 · D-009 → EFA-037 · D-010 → EFA-038 · D-011 → EFA-039 · D-012 → EFA-040 · R-105 → EFA-041 · R-106 → EFA-042 · R-107 → EFA-043 · R-108 → EFA-044 · R-109 → EFA-045 · R-110 → EFA-046 · R-111 → EFA-047 · R-112 → EFA-048
+E-001 → EFA-001 · D-001 → EFA-002 · C-001 → EFA-003 · A-003 → EFA-004 · G-001 → EFA-005 · H2-001 → EFA-006 · A-001 → EFA-007 · B3-001 → EFA-008 · B5-001 → EFA-009 · B6-001 → EFA-010 · C-002 → EFA-011 · G-002 → EFA-012 · A-002 → EFA-013 · B5-201 → EFA-014 · B3-201 → EFA-015 · R-101 → EFA-016 · B2-101 → EFA-017 · B3-101 → EFA-018 · C-101 → EFA-019 · H2-101 → EFA-020 · B6-101 → EFA-021 · B6-102 → EFA-022 · B6-103 → EFA-023 · D-002 → EFA-024 · F-001 → EFA-025 · F-002 → EFA-026 · F-003 → EFA-027 · D-004 → EFA-028 · D-006 → EFA-029 · R-102 → EFA-030 · R-103 → EFA-031 · R-104 → EFA-032 · D-003 → EFA-033 · D-005 → EFA-034 · D-007 → EFA-035 · D-008 → EFA-036 · D-009 → EFA-037 · D-010 → EFA-038 · D-011 → EFA-039 · D-012 → EFA-040 · R-105 → EFA-041 · R-106 → EFA-042 · R-107 → EFA-043 · R-108 → EFA-044 · R-109 → EFA-045 · R-110 → EFA-046 · R-111 → EFA-047 · R-112 → EFA-048 · D-013 → EFA-049
 
 ## Confidence scorecard
 
@@ -75,7 +76,7 @@ A “no” with insufficient evidence means I would withhold clearance. A journe
 | --- | --- | --- | --- | --- | --- |
 | Point TMLE, continuous ATE | no | nominal .95 covered .640 and .740 on two skewed laws | both supported without an inference warning | partial, 300k × 100 and 100k × 300 L0 | EFA-001 |
 | Point TMLE, binary ATE | with stated caveats | .950 coverage on rare binary law, .706 on p/n=.5 with experimental warning | verify correction bound and percentile refit count | partial | EFA-002, EFA-024 |
-| Point CV-TMLE and DR-TMLE | no | identities and controls only | repeated projection targeted in R | no | F, R |
+| Point CV-TMLE and DR-TMLE | no | identities and controls only | T03.binary cites a fold-targeted study | no | F, R, EFA-049 |
 | Risk and odds ratios, population summaries | no | option studies evaluated ATE | RR and OR can inherit ATE support | no | EFA-034, EFA-036 |
 | ATT, ATC and clustered point fits | no | supported ATT covered .92875 and .93719 in two steep-tail settings | text reference can crash, clustered ATT measurements omitted | no | EFA-003, EFA-030, X151-F16 |
 | Missing outcomes and sampling weights | with stated caveats | B1 experimental, X151 risk remains | benchmark scope explicit | 200k × 150 core fits | B1 |
@@ -2206,6 +2207,37 @@ Library pin `e42b72ba6b8aea7dde178f4c02ab8eb85654a62e`. Both checks use the [rev
 
 ---
 
+### EFA-049: A pooled CV-TMLE result cites a study that targets separately within each fold
+
+- **Severity:** S3
+- **Confidence:** confirmed
+- **Lens:** seam
+- **Area:** SUPPORT
+- **Component:** Binary outcome, cross-fitted point TMLE with fold evaluation, T03.binary
+- **Location:** `src/cleverly/_support_rows.py:376–390` adds `"fold-targeted-cvtmle"` to the evidence. `src/cleverly/_support.py:2031–2051,3502–3511` separates the two schemes and returns the row's citations.
+
+**What is wrong.** The second source listed for T03.binary cannot substantiate the pooled update. The registry comment says that study also measured the fold-evaluated fit as its other leg. Both implementations in its binary comparison performed a targeting update inside each validation fold.
+
+**Why it is wrong.** [The pooled study](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/fold-evaluated-point-treatment-cv-tmle.md#L3-L14) uses one fluctuation and averages the resulting fold estimates. [The second study](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/fold-targeted-point-treatment-cv-tmle.md#L3-L20) tests T04 against zEpid. Fold evaluation is common to both constructions. The fitted updates differ.
+
+**Reproduction.** At the library pin compare the two cases at `tests/studies/support_cases.py:508–527`. Both reference line 181 of `fold_targeted_cvtmle.py`. Only the T04 case supplies `targeting_scheme="fold"`. The default is pooled (`src/cleverly/estimators/tmle.py:1797`). Inspect the registered implementation and its positive property runs with
+
+```bash
+git grep -n 'targeting_scheme=' -- tests/studies/fold_targeted_cvtmle*.py
+head -3 tests/canonical/zepid_cvtmle/summary.csv
+head -3 tests/canonical/cvtmle_fold/summary.csv
+```
+
+**Observed and expected.** The first command finds the fold setting on the primary fit and both property entry points. Even the pooled negative control disables fold evaluation (`tests/studies/cvtmle_properties.py:88–99`). The second source reports binary ATE coverage .958125 for the fold-targeted fit and .9575 for zEpid. The separate pooled study gives .9525. These are recorded results for 1,600 replicates each. The [name match](external-follow-up-audit/runs/D-2/links.jsonl) succeeds because both studies use the scenario name `binary`. Only the pooled study should appear on T03.binary.
+
+**Impact.** A reader can mistake the comparison with zEpid for independent validation of the pooled targeting update. The first citation still covers the construction. This is a provenance defect with no demonstrated error in the estimates.
+
+**Suggested fix.** Remove the secondary citation and the mismatched case. Check both targeting and evaluation settings against the registered fits. Retain the T04 comparison.
+
+**Related.** [X182-F2](library-audit-2026-12-06/findings/X182-F2.md), incomplete citation fix. Changing the stem resolved the name lookup. EFA-040 concerns a different survival study.
+
+---
+
 ### EFA-044: Rounding makes a dose support floor appear smaller than itself
 
 - **Severity:** S4
@@ -2427,9 +2459,9 @@ The six-column table below enumerates every expanded row at `src/cleverly/_suppo
 | T01.continuous | tmle · P1/P2/P3/P4 · gaussian/unbounded · complete · binary · none · in_sample · iid · - · O1 · derived/point/wald | canonical-tmle (500/700/1000/2000/8000 · exact 1000) · binary, continuous | W L P N A Y | fit | EFA-001 |
 | T02.binary | tmle · P1/P2/P3/P4 · binomial · complete · binary · none · stacked · iid · - · O1 · band/derived/point/wald band=mammen/logit/normal draws=10000 | canonical-cvtmle (500/700/1000/2000/8000 · exact 1000), default-simultaneous-bands (1000/2000/2500/3000/4000 · exact 1000) · binary, continuous, default_fit | W L P N A F | fit | — |
 | T02.continuous | tmle · P1/P2/P3/P4 · gaussian/bounded · complete · binary · none · stacked · iid · - · O1 · derived/point/wald | canonical-cvtmle (500/700/1000/2000/8000 · exact 1000) · binary, continuous | W L P N A F Y | key | — |
-| T03.binary | tmle · P1/P3 · binomial · complete · binary · none · fold_evaluated · iid · - · O1 · point/wald | fold-evaluated-cvtmle (500/700/1000/2000/8000 · exact 1000), fold-targeted-cvtmle (500/700/1000/2000/8000 · exact 1000) · binary | W L P N A F | key | — |
+| T03.binary | tmle · P1/P3 · binomial · complete · binary · none · fold_evaluated · iid · - · O1 · point/wald | fold-evaluated-cvtmle (500/700/1000/2000/8000 · exact 1000), fold-targeted-cvtmle (500/700/1000/2000/8000 · exact 1000) · binary | W L P N A F | pooled vs fold targeting | EFA-049 |
 | T03.continuous | tmle · P1/P3 · gaussian/bounded · complete · binary · none · fold_evaluated · iid · - · O1 · point/wald | fold-evaluated-cvtmle (500/700/1000/2000/8000 · exact 1000) · binary, continuous | W L P N A F Y | key | — |
-| T04 | tmle · P1 · binomial · complete · binary · none · fold_targeted_evaluated · iid · - · O1 · point/wald | fold-targeted-cvtmle (500/700/1000/2000/8000 · exact 1000) · binary | W L P N A F | key | — |
+| T04 | tmle · P1 · binomial · complete · binary · none · fold_targeted_evaluated · iid · - · O1 · point/wald | fold-targeted-cvtmle (500/700/1000/2000/8000 · exact 1000) · binary | W L P N A F | fold-targeted positive control | EFA-049 |
 | T05.binary | tmle · P1/P2/P3/P4 · binomial · complete · binary · none · stacked/repeated · iid · - · O1 · derived/point/wald | repeated-crossfit-tmle (500/700/1000/2000/8000 · exact 1000) · binary, continuous | W L P N A F R | key | — |
 | T05.continuous | tmle · P1/P2/P3/P4 · gaussian/bounded · complete · binary · none · stacked/repeated · iid · - · O1 · derived/point/wald | repeated-crossfit-tmle (500/700/1000/2000/8000 · exact 1000) · binary, continuous | W L P N A F R Y | key | — |
 | T06 | tmle · P1/P2 · binomial · complete · binary · fixed · in_sample · iid · - · O1 · derived/point/wald | weighted-tmle (500/1000/2000/8000 · exact 2000) · binary_biased_sample | W L P N A D | key | — |
