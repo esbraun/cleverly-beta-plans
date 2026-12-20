@@ -6,7 +6,7 @@
 - PyPI version checked: 0.2.11 in A. All other probes used the pinned 0.2.11 source.
 - Machine: Windows 11 build 26300, 10 cores / 16 logical processors, 31.7 GiB RAM. Python 3.13.18, NumPy 2.5.5, pandas 3.1.2, SciPy 1.18.1, scikit-learn 1.10.0, CatBoost 1.2.10, LightGBM 4.7.0, PyArrow 26.0.1, polars 2.2.0, matplotlib 3.11.2. Native BLAS, MKL and OpenMP threads set to 1.
 - Continuation: Debian 12 x86-64, eight vCPUs, 32 GiB, one thread per numerical library. See [independent replay](external-follow-up-audit/runs/wave-hospital.txt), [hospital environment](external-follow-up-audit/runs/B1-1/packages.txt) and [pages](external-follow-up-audit/runs/wave-pages.txt) for separate package versions.
-- Time spent: approximately 1.5 hours for the first pass and 9 hours 26 minutes of continuation through 01:33 Pacific on December 20. Workstreams in progress include A, B1–B6, C, D, E, F, G, H1, H2 and R, with partial scope as recorded below.
+- Time spent: approximately 1.5 hours for the first pass and 9 hours 30 minutes of continuation through 01:37 Pacific on December 20. Workstreams in progress include A, B1–B6, C, D, E, F, G, H1, H2 and R, with partial scope as recorded below.
 
 ## Summary
 
@@ -4609,7 +4609,7 @@ On [800 records with a separate randomized program](external-follow-up-audit/run
 
 ## Regression of earlier fixes
 
-**116 earlier IDs require regression checks.** The original [header inventory](external-follow-up-audit/probes/R/inventory.py) counted 33 blockers and 82 majors. The 686 targeted pytest passes in the first index map to 85 of those 115 IDs. The other 30 have no completed test in that index. These counts remain unchanged. The [X148-F7 update](library-audit-2026-12-06/findings/X148-F7.md#L11-L14) raises the clustered component to major after a minor heading. Include that additional ID once in the audit scope. Its [review](https://github.com/esbraun/cleverly-beta-plans/blob/3fc1353fc3cf4f8e45a870898e4ce3a24f758929/rows/X148/fixes/F7/review-1.md) identifies a scratch probe. Only a reconstruction is available.
+**116 earlier IDs require regression checks.** The [historical reconciliation](external-follow-up-audit/reviews/R-closure-matrix.md) separates earlier test coverage, direct evidence and outstanding replays. The original [header inventory](external-follow-up-audit/probes/R/inventory.py) counted 33 blockers and 82 majors. The 686 targeted pytest passes in the first index map to 85 of those 115 IDs. The other 30 have no completed test in that index. These counts remain unchanged. The [X148-F7 update](library-audit-2026-12-06/findings/X148-F7.md#L11-L14) raises the clustered component to major after a minor heading. Include that additional ID once in the audit scope. Its [review](https://github.com/esbraun/cleverly-beta-plans/blob/3fc1353fc3cf4f8e45a870898e4ce3a24f758929/rows/X148/fixes/F7/review-1.md) identifies a scratch probe. Only a reconstruction is available.
 
 The earlier findings directory contains 290 numbered reports plus a bibliography and README. [X150-F5](library-audit-2026-12-06/findings/X150-F5.md) points to the confirmation under X151-F1. Counting that alarm separately would duplicate it.
 
@@ -4667,7 +4667,7 @@ Run `python -B external-review/external-follow-up-audit/probes/R/variants.py` fo
 | X157-F10 | 0.25 and 0.5 matched, 2 experimental | No for 0.249 and 1.001 | — |
 | X158-F1 | [p10_labels](external-follow-up-audit/runs/R-policy/dosemsm.jsonl) found both in-sample stratified links supported. The original absence of calibration cells is resolved. | Six other combinations were experimental. The disclosed calibration learner differs from p10’s five-bin logistic hazard. No coverage inference from this replay. | — |
 | [X158-F2](external-follow-up-audit/R-dose-F2-results.md) | No recurrence on 113 historical and 560 fresh attempts. Historical ratios sensitive to individual draws | No discrepancy above 0.01 SE on 140 paired draws per variant. All intervals experimental | — |
-| X158-F6 | Related checks 18 passed, full replay unverified | Unverified | — |
+| X158-F6 | [Historical check](external-follow-up-audit/reviews/X158-a4.md) found two direct alarms. [A2 confirmation](external-follow-up-audit/reviews/X158-a2-challenge.md) covered 15,013/15,933 supported intervals. Same targeting cause unestablished. | [Contrast law](external-follow-up-audit/reviews/X158-contrast.md) direct alarm at index 10. Further confirmations and independent recount pending. | Under review |
 | X158-F7 | [p15_floor](external-follow-up-audit/runs/R-policy/floor.jsonl) found no supported pair at floors 0 or 30. Points agreed across all five historical floors. | Just below 60 all experimental, with a display defect. At 60, 200 and 1e9 respectively two, three and four pairs fell below the floor. | EFA-044 |
 | X158-F8 | [p15_floor](external-follow-up-audit/runs/R-policy/floor.jsonl) found four experimental interior pairs and an experimental band for each alternative kernel. All supported on the matched Epanechnikov control. | Uniform at 200 remained experimental even for the pair above the floor. | — |
 | X158-F9 | Unrun | Unverified | — |
@@ -4693,7 +4693,7 @@ Run `python -B external-review/external-follow-up-audit/probes/R/variants.py` fo
 | X164-F3 | Related checks 6 passed, full replay unverified | No in binding step-bound refit check | — |
 | X164-F5 | [Old .01 diagnostic shortfall reproduced](external-follow-up-audit/R-long-X164-results.md) at 32k. All five-node results experimental. Auto improved never and contrast diagnostic coverage at 8k with higher RMSE. Plateau at 128k untested. | Numeric auto matched points and diagnostic SEs but issued more intervals as documented. | EFA-083 concerns learner wording only |
 | X164-F6 | Unrun | Unverified | — |
-| X165-F1 | No, A1 missing-level refusal | Yes, recoded binary baseline | EFA-016 |
+| X165-F1 | Gaussian reconstruction refused the missing level. Binary historical call pending. | Yes, recoded binary baseline | EFA-016 |
 | X165-F2 | Related checks 2 passed, full replay unverified | Unverified | — |
 | X165-F10 | All 200 original attempts refused. [Fresh conditional confirmation](external-follow-up-audit/R-long-X165-results.md) found two supported intervals below nominal coverage for the historical learner choice | Recoding bypasses the floor. No milder coverage alarm | EFA-016, EFA-048 |
 | X165-F11 | Related checks 12 passed, full replay unverified | Unverified | — |
@@ -4714,11 +4714,11 @@ Run `python -B external-review/external-follow-up-audit/probes/R/variants.py` fo
 | X171-F8 | Related checks 1 passed, full replay unverified | Unverified | — |
 | X172-F1 | Related checks 8 passed, full replay unverified | Unverified | — |
 | X172-F2 | Related checks 6 passed, full replay unverified | Unverified | — |
-| X172-F10 | No, the W-only control is refused | Yes, treatment alias produces a contradictory explanation | EFA-012 |
+| X172-F10 | Related W-only control refused. Both archived calls pending. | Yes, treatment alias produces a contradictory explanation | EFA-012 |
 | X172-F11 | Related checks 5 passed, full replay unverified | Unverified | — |
 | X173-F1 | Related checks 2 passed, full replay unverified | No in ten-draw and loose-band cases | — |
 | X173-F5 | Related checks 4 passed, full replay unverified | Unverified | — |
-| X175-F1 | Stratum benchmark matched independent short fit | No for binary or weighted outcomes | — |
+| X175-F1 | Reconstructed stratum benchmark matched an independent short fit. Original sample pending. | No for binary or weighted outcomes | — |
 | X175-F2 | Related checks 1 passed, full replay unverified | Unverified | — |
 | X176-F1 | Related checks 2 passed, full replay unverified | Unverified | — |
 | X176-F2 | Related checks 1 passed, full replay unverified | Unverified | — |
