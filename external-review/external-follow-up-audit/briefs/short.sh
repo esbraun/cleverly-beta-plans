@@ -18,6 +18,7 @@ git -C library config remote.origin.promisor true
 git -C library config remote.origin.partialclonefilter blob:none
 paths=(src)
 if [[ $job == dose-pilot ]]; then paths+=(tests/studies); fi
+if [[ $job == verify-sampling ]]; then paths+=(tests/unit tests/studies); fi
 if [[ $job == pages ]]; then paths+=(docs tests/unit); fi
 if [[ $job == scope || $job == evidence || $job == support-* ]]; then
     git -C library sparse-checkout set --no-cone '/*' '!/*/' '/src/' '/docs/' '/tests/' \
@@ -141,7 +142,10 @@ case "$job" in
         test -f runs/R-primary-main/logs/rmain-confirm-a/tail15-summary.status
         mkdir runs/R-verify
         one x151-check runs/R-verify/independent 420 reviews/X151-verify.py
-        test "$(cat runs/R-verify/independent.status)" = 0 ;;
+        test "$(cat runs/R-verify/independent.status)" = 0
+        export PYTHONPATH="$root:$root/src"
+        one repeat-band runs/R-verify/repeat-band 420 reviews/band-repeat.py
+        test "$(cat runs/R-verify/repeat-band.status)" = 0 ;;
     long-*) source probes/R/long.sh ;;
     policy-*) source probes/R/policy.sh ;;
     rscale-*) source probes/R/scale.sh ;;

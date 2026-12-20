@@ -42,8 +42,9 @@ merged X211 and X212 for EFA-028 and 029 at report aac4f3f6430.
 [PR #1742](https://github.com/esbraun/cleverly-beta-plans/pull/1742)
 merged X213 for EFA-030 at report 8f829393a2b.
 [PR #1743](https://github.com/esbraun/cleverly-beta-plans/pull/1743) merged
-X214 and X215 for EFA-031 and EFA-032 at report 162943571b9. Total 32.
-Next X216, order 199. Check current plans main first.
+X214 and X215 for EFA-031 and EFA-032 at report 162943571b9. [PR #1744](https://github.com/esbraun/cleverly-beta-plans/pull/1744) merged
+X216 through X221 for EFA-033 through EFA-038 at report 71154cb5136. Total 38.
+Next X222, order 205. Check current plans main first.
 
 - The interrupted work is preserved at 2ecef9f4e98. G.md supersedes G-startup.md.
   Keep Windows, [first Linux replay](runs/R-cloud/) and [independent witness](reviews/R/)
@@ -73,8 +74,9 @@ Next X216, order 199. Check current plans main first.
   at 2cdc88724ff. All 63 initial trials were independently reviewed. Both
   groups were released at 16:59 Pacific. All 3,600 GN records checked through
   96fac3c47ba. GN finished cleanly and the worker and disk were removed.
-  Survival indices 0–447 are complete. Group 448:500 is active as of 18:57.
-  Monitor the same GS worker until finished, lease expires at 19:54 Pacific.
+  All 500 survival indices complete, 67 verified backups at 53b279bfddf.
+  GS worker and disk removed. Three summary jobs finished on GCP, zero exits,
+  four verified packets at 46abf5d69f5. Review the outputs before deciding on confirmation.
   Compare every incremental private packet with runs/G-main per
   [the supervisor](briefs/G-group.sh). Check partials before any recovery.
   No confirmation authorization.
@@ -88,7 +90,9 @@ Next X216, order 199. Check current plans main first.
   checks](runs/evidence/primary-data.jsonl) for X146, X147 and X149.
 - [D-3](briefs/D-3.md) started at 18:57 Pacific on a one-hour worker at
   c6c9dff629c5c7a5a1b67cd413f7d788ad0c48e1 for the alias and support witnesses,
-  independent attempts and the incomplete fixed-input band witness. No repeats.
+  independent attempts and the fixed-input band witness. Six packets verified and worker removed.
+  See [D reconciliation](D-verified.md) and [review](reviews/D2.md). D-011 and
+  D-012 independently confirmed S3 provenance, awaiting integration. No repeats.
   [B2 pilot approved](briefs/B2-pilot-release.md) at 2fb314e5492c3bc909265f550d3012e6298f16b4,
   unstarted. Hold main pending pilot and another release.
 - X151 [main release](briefs/R-main-a.md) after independent acceptance of
@@ -99,10 +103,13 @@ Next X216, order 199. Check current plans main first.
   through 81fb872dca8. Worker and disk removed. No errors or invalids.
   Only tail15 has triggered
   [4R confirmation](briefs/R-confirm-release.md) so far. Independently approved,
-  unstarted. Keep the original checkout with the separate verified confirmation
-  wrapper. See [main results](R-primary-results.md) and [review](reviews/X151.md).
-  After confirmation run [independent verification](reviews/X151-verify.md)
-  on a full checkout including both sets. Use job verify-sampling, one hour.
+  completed using the verified wrapper at 783d6805a5f, 23 packets, 320 chunks.
+  The separate 16,000 attempts gave 14,995 covered, clear alarm. No further runs. See [main results](R-primary-results.md) and [review](reviews/X151.md).
+  Next run [independent verification](reviews/X151-verify.md)
+  on a full checkout including both sets. Use job verify-sampling, one hour. Run the [reviewed fixed diagnostics](reviews/band-repeat.md)
+  after that read-only tally on the same machine. Use 1e-12 relative tolerance for
+  the leverage reversal, match member statuses, draws and endpoints for G44.
+  No inference about coverage or fitted engine behavior from generic helpers.
   A [fixed historical batch](briefs/historical.md) for X151, X152 and X156
   at fc095021685 awaits a separate two-hour assignment. Retrieve archived
   originals via the parent of each row's closing commit before deciding
@@ -111,7 +118,9 @@ Next X216, order 199. Check current plans main first.
   8b1c4b0689abb9cf54583c1a2bf90366612942a1, unstarted.
   [X158 through X162](briefs/R-policy.md) at f55556a2965f1573cf894fb939a75c0ee28a5b03
   includes the independent mediation, S0 and import checks before the archive
-  cases, two hours, unstarted. Prioritize the possible no-Z label discrepancy.
+  cases. All 13 backups saved at 4c3aab919b7. Worker and disk removed.
+  [Independent S1 confirmation](reviews/R-mediation.md) for interventional
+  ratios without Z. Integrate R-105 and remaining policy checks and prioritize.
   [Historical resource pilots](briefs/R-scale.md) cleared independent review at
   cc075c982eafd9c40a3ba14da19d9d3093ab4b24. First 18 checks only, one hour,
   unstarted. Check stage records and stderr even on zero exit. The original rank
@@ -124,8 +133,9 @@ Next X216, order 199. Check current plans main first.
   and early batch only at 200b0c4459. Use 788fe1b41a00a224c0bc7f066ae5b2f068dba4b2,
   which additionally checks environment equality, handles unique environment
   records on replacement and requires the coordinator gate on recovery. The 15 control
-  records passed at 95907542be. Early batch released at 17:57 Pacific, active,
-  lease expires around 20:54. No later assignment until early results reviewed.
+  records passed at 95907542be. Early batch completed, all 48 cells passed exit and record checks.
+  50 verified packets. Worker and disk removed. Scale summary on GCP from
+  f0ef6ad62c5ed172477564bd23d8228e3bdef984. No later assignment until early results reviewed.
 - G summaries require all 4,100 verified records. Use the commands in G-main
   through [G-summary.sh](briefs/G-summary.sh) from a full results checkout.
   Check nominal survival comparisons separately from screening thresholds.
