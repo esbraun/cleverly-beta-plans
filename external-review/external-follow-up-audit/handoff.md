@@ -101,7 +101,8 @@ Next X230, order 213. Check current plans main first.
   [B2 pilot approved](briefs/B2-pilot-release.md) at 2fb314e5492c3bc909265f550d3012e6298f16b4,
   [six completed stages](B2-pilot-results.md), seven verified backups.
   Worker and disk removed. [Wide release plan](briefs/B2-wide-release.md)
-  at 2bbaab2796f awaiting independent review.
+  at 2bbaab2796f4018b433ac92851690a381ac25c86 cleared review for the
+  100k rung only. Check gates, labels, warnings and outputs before any advancement.
 - X151 [main release](briefs/R-main-a.md) after independent acceptance of
   [the 54-fit excluded pilot](runs/R-primary-sampling/pilot) and both synthetic
   checks. Use the same frozen SHA as the evidence wave for all 70,100 attempts,
@@ -141,6 +142,7 @@ Next X230, order 213. Check current plans main first.
   interrupted before warn reached the library by a missing harness checkout.
   The environment, price and warn were backed up at 9520d04a11f. Worker and disk removed.
   The [recovery](briefs/R-scale.md#recovery-after-the-incomplete-checkout) takes only the 16 untouched cases.
+  [Seed-1 warning pair](briefs/R-search-warning.md) awaits independent review.
   Check stage records and stderr even on zero exit. The original rank
   instrumentation starts after planning. No planning peak conclusion.
   [X158 excluded dose pilot](briefs/R-dose-release.md) approved at
@@ -152,7 +154,9 @@ Next X230, order 213. Check current plans main first.
   [Reviewed pilot](R-dose-pilot-results.md). [Proposed worker](briefs/R-dose-worker.md)
   rejected for a degenerate control, fixed before any launch. Independent review
   approved synthetic smoke only at 9cd9868c5b4e270359dd25323c74a84317434d9c.
-  Use that same revision throughout dose assignments after any further release.
+  [Smoke](runs/R-dose/smoke.jsonl) passed all three gates at 111da218c81.
+  Zero fits. Two backups verified, worker and disk removed. Independent
+  production release review pending. Use the same revision after any release.
   Include the same archival directories as for dose-pilot in each sparse checkout.
   [R-long](briefs/R-long.md) at 6463a64f87 needs two hours on its own worker.
 - The [second timing ladder](briefs/H-ladder-2.md) cleared review for controls
@@ -171,13 +175,17 @@ Next X230, order 213. Check current plans main first.
   records at b1135aea274. Two verified packets, worker and disk removed.
   [Read-only gates](R-long-sampling-results.md) pending on the worked-check lease. Require 500 supported issued intervals before a
   supported main alarm. The eight conditional examples cannot check tail mass.
+- [X182 bounds](briefs/R-bounds-pilot.md) ready for independent pilot review.
+  Include the archived X182/probes in addition to the audit in the plans checkout.
+  No release yet for pilot, smoke or any study assignments.
 - [Core diagnostics](F-core-results.md) ran once at
   2b1df93d1b2ecfddcb53a351298dcab71af63505 and finished at d9b5b7793b2.
   Two verified backups, worker and disk removed. Keep both variance misses
   against the incomplete expectation. Test the omitted leverage factor using
   the [existing transcript](briefs/F-core-variance.md) with no refit. The
   [worked examples](briefs/G-worked.md) reviewed at the same input SHA share
-  a one-hour assignment with that arithmetic at 06371a669aaf7a9a7c1e1e4e02b52bcd3151d8cf.
+  a one-hour assignment with that arithmetic and the longitudinal verifier
+  at dccd2b2fb9a4821fff21348b35146725967bdf53. Worker started at 19:59 Pacific.
   The pension calculation verifies the multiplier for given scales. Check
   DVDS mutations above one. Continue only unstarted parts on interruption.
 - [Post-fit smoke](briefs/H-post-pilot.md) independently approved at

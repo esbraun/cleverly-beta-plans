@@ -80,8 +80,8 @@ def describe(stage, rows, group, primary, truth):
         se = sd/math.sqrt(m) if sd is not None else None
         out.update(mean_error=bias,bias_mcse=se,sd=sd,
                    rms_se_over_sd=math.sqrt(sum(r["se"]**2 for r in issued)/m)/sd if sd else None)
-        if m>=500 and primary:
-            planted = abs(bias+.05)>3*se and abs(bias-.05)>3*se
+        if m>=500 and primary and stage=="main":
+            planted = bias+.05>3*se and bias-.05< -3*se
             out.update(bias_control=planted,shifted_errors=[bias+.05,bias-.05],
                        bias_screen=("inconclusive" if not se or not planted else
                                     "signal" if abs(bias)>3*se else "no signal"))
@@ -142,6 +142,8 @@ def controls():
     check((d["coverage"]["n"],d["coverage"]["hits"],d["issued"]["n"],
            d["selected"]["hits"])==(500,450,504,501),"label/issuance filter")
     check(d["bias_control"] and d["bias_screen"]=="no signal","bias control")
+    check("bias_screen" not in describe("confirm",rows,"supported",True,.1),
+          "bias decision at confirmation")
     check(describe("main",rows,"pooled",True,.1)["coverage"]["n"]==501,"pooled")
     check(describe("main",rows,"experimental",False,.1)["coverage"]["hits"]==1,"experimental")
     check(describe("main",rows,"unclassified",False,.1)["coverage"]["estimate"] is None,

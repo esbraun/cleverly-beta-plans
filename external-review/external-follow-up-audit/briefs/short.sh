@@ -129,6 +129,10 @@ case "$job" in
         mkdir runs/R-bounds
         one bounds-pilot runs/R-bounds/pilot 180 probes/R/bounds.py pilot "$2"
         test "$(cat runs/R-bounds/pilot.status)" = 0 ;;
+    bounds-smoke)
+        one bounds-smoke runs/R-bounds/smoke 150 probes/R/bounds_main.py smoke "$2"
+        test "$(cat runs/R-bounds/smoke.status)" = 0 ;;
+    rmain-bounds-*) export R_DEST="$dest"; exec "$py" -B -u probes/R/bounds_worker.py "$root" "$SECONDS" "$@" ;;
     dose-smoke)
         one dose-smoke runs/R-dose/smoke 150 probes/R/dose_smoke.py "$2"
         test "$(cat runs/R-dose/smoke.status)" = 0 ;;
@@ -181,6 +185,7 @@ case "$job" in
     long-sampling-*) source briefs/R-long-sampling.sh ;;
     long-*) source probes/R/long.sh ;;
     policy-*) source probes/R/policy.sh ;;
+    rsearch-*) source probes/R/search_warning.sh ;;
     rscale-*) source probes/R/scale.sh ;;
     odds-*) source probes/R/odds.sh ;;
     recovered-*) source probes/R/recovered.sh ;;
