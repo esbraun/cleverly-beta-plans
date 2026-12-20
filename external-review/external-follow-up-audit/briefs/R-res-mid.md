@@ -52,7 +52,9 @@ Also check remaining VM lease before dispatch.
 in cone mode including top-level files and `tests/parallel.py`. No library
 writes. Python 3.13, locked dev environment, study extra for cat only.
 Deep adds the CPU torch wheel from the PyTorch CPU index to the disposable
-environment only, then records version, device check and threads. Require
+environment only. The environment packet precedes that install. Use the
+deep preflight's post-install inventory of all distributions, Python version,
+CPU check and threads for recovery and comparison. Require
 authenticated read access to the two Git origins. The dispatcher fetches
 the exact historical plans parents listed in its revision map. It writes
 only verified source and specs to a fresh private directory and checks all
@@ -68,6 +70,15 @@ by **over eight** design sizes. The injected three tiny deterministic Newton
 calls must count as three. Any failed control stops the group. The controls
 test the meter only. No method clears from these cold checks alone.
 
+Within the same preflight cap, cat and deep each pass four unfitted learner
+templates through the same process backend as the fold jobs. Require four
+distinct child PIDs, matching interpreter, pinned library and harness paths,
+the expected learner class, CPU torch or CatBoost set to one thread and
+nonempty native pool reports with every pool at one. No network or CatBoost
+training runs in this check. The child import skips main task initialization.
+Each archived invocation restores its own command arguments on exit. This
+checks worker setup and pickling, without measuring effective training threads.
+
 ## Fixed inputs and gates
 
 Caps are seconds per named task in order. All route inputs are seed 0,
@@ -76,8 +87,13 @@ specified. No changes to the input, controls, order, timeouts or output
 based on observations. See [archived scripts and exact substitutions](../probes/R/res_mid_fixed.py)
 and [route selections](../probes/R/res_mid_routes.py). A preflight calls
 both planning and estimation. An intentional sentinel exits before training,
-after the opportunity for a cost warning or guard. A plan alone cannot show
-a warning was delivered to the caller.
+after the opportunity for a cost warning or guard. Read warning records by
+phase. Only fit-phase messages show what a caller skipping the preview sees.
+Accept an intentional stop only after one recorded plan and in the fit phase,
+at the sequential fit body for default, cheap and search, the initial nuisance
+stage for grid and binned, or the first cap fit for ctprice and dayprice.
+Every other sentinel, missed required stop or unexpected refusal fails the
+task and halts dispatch.
 
 | Group and tasks | Caps | Historical comparison and observations required |
 | --- | --- | --- |
@@ -86,7 +102,7 @@ a warning was delivered to the caller.
 | fixed · drift20, drift25 | 480, 540 | X168-F7 p22 n=30,000. Data and 98 noise columns seed 22, fit seed 0. Increase intervals only, fixing horizons 5, 10, 15, 20. Require mechanism and hazard entries and eight targeting phases. Inspect start, incremental and end bytes per target. Nested peak resets prevent interpreting the outer drift reading as an independent peak. |
 | choice · search | 90 | X169-F1 p01 study, n=100,000 with all 20 horizons, pooled, no outer cross-fit. Expect 4,872,480 pairs at w=100, a serial price and cost warning with cheaper alternatives before the sequential fit body. Never run the search. |
 | choice · g10, g30, g100 | 90, 150, 270 | X169-F2 p04 n=10k, 30k, 100k, 20 intervals, one fold. Expect a blocked full-term g2 fit before g1. Use actual fitted rows and columns including intercept, plus historical denominator without intercept. The old “GB” print uses Linux KiB divided by a million. Compare sampled g2 peak above g2 start in bytes, separately from earlier data peaks. No whole-call guard verdict. |
-| choice · h10, h5 | 1,150, 1,000 | X169-F1 original p01 arguments 2000 20 10 1 0. Change the single horizon from 10 to 5, keeping one horizon. Require two arm records, each with six paths of 862 pairs (10,344 total). Compare reported solves and counted solver entries, and check Newton entries against treatment and censoring ranges. Keep separate search work and top-level learner counts. |
+| choice · h10, h5 | 1,150, 1,000 | X169-F1 original p01 arguments 2000 20 10 1 0. Move the single horizon from 10 to 5. Its count stays at one, so the inventory's check of scaling in horizon count remains open. Require two arm records, each with six paths of 862 pairs (10,344 total). Compare reported solves and counted solver entries, and check Newton entries against treatment and censoring ranges. Keep separate search work and top-level learner counts. |
 | panel · sdr, end | 120 each | X164-F6 n=10k repeated SDR vs end-only, five nodes. Inspect the repeated-frame copy between data and plan, and peaks per encoded history during fit. Historical route includes room for repeated outcomes in both denominators. Check learner shapes. |
 | panel · snmm5, snmm3, blip5, blip3, learned2, learned3 | 150, 120, 300, 210, 120, 150 | X165-F11 n=10k cold pilots. SNMM and BlipProjection without censoring, learned regimens with censoring. Only node count varies within route. Inspect plans, counts, encoded history and peak. The separate hazard-separable comparison is outside this ID's three reported breaches. |
 | panel · ipw5, ipw3 | 900, 720 | X166-F9 original n=100k cold IPW and three-node variant, default GLMs. Inspect factor counts, direct array fields and RSS. Expect no retained pair of n by P arrays per factor. This inspection excludes arrays reachable only through closures or nested models. |
@@ -103,6 +119,19 @@ a warning was delivered to the caller.
 | visits · nu100, nu50 | 990, 840 | X171-F8 p14 at n=10k. Add 97 AR columns with seed 1, then retain only their first 47 in the variant, preserving the original types. Require cap fits and stop at default cutoff before continuation. A fallback continuation sentinel is a failed measurement. Inspect visit count, actual treatment shape, guard and fit RSS increment. |
 
 ## Reading and recovery
+
+Require each of tiny8 and node8 to return two named
+`LongitudinalMemoryError` refusals at one byte, one each at plan and fit,
+before learner entry. The deep guard uses the same named error for each
+one MiB control, shipped GLM and joint. Each such refusal must name LTMLE
+and max_memory_bytes, state that no learner was fitted, carry the exact
+requested budget and predict more than that budget. Only the intermediate
+200 and 500 MiB calls may either refuse this way or fit. The 4 GiB call
+must fit with a recorded prediction within budget, network entry and finite
+estimates. The archive's generic exception catches are narrowed to typed
+refusals. For nu100 and nu50 require nonempty completed cap fits, positive
+observed design dimensions, positive streamed and whole predictions and
+exactly one actual cutoff stop. Entry to continuation fails the task.
 
 If the explicit continuous-time budget in low500 or budget10 causes a
 named memory refusal, retain predicted and budget bytes as the outcome.

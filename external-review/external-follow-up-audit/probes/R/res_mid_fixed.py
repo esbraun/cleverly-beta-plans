@@ -2,7 +2,7 @@
 import functools
 import weakref
 
-from res_mid import (calls, count, execute, group, log, mark, plan_record, process,
+from res_mid import (calls, count, execute, group, log, mark, named_refusal, plan_record, process,
                      replace, sentinel, source, task)
 
 
@@ -78,11 +78,12 @@ def search():
         text = text.split("with warnings.catch_warnings(record=True) as w:", 1)[0]
         text += 'study.estimate(est, **kw)\nraise RuntimeError("missed sentinel")\n'
     log("expected", args=args, pairs=4872480 if pre else 10344, solves="within inclusive bounds",
+        horizon_count=20 if pre else 1, location=args[2],
         expensive="R0 warns before training and names cheaper alternatives")
     env = execute("cost.py", args, text=text, plan_record=plan_record)
     log("selection", records=[(str(k), rec.candidate_pairs, rec.target_solves)
                                for k, rec in (env["sel"] or {}).items()],
-        warnings=list(dict.fromkeys(str(w.message)[:2000] for w in env["w"]))[:12])
+        fit_warnings=list(dict.fromkeys(str(w.message)[:2000] for w in env["w"]))[:12])
 
 
 def retention():
@@ -105,11 +106,14 @@ def retention():
 
 
 def network():
+    import math
     from cleverly.learners.torch import TDTransformer, transformer
     from cleverly.longitudinal import _memory_guard as guard
+    from cleverly.longitudinal.estimator import _SequentialEstimator
 
     count(TDTransformer, "fit_panel")
     original = guard.check_fit
+    predictions = []
 
     def check(*args, **kwargs):
         try:
@@ -118,6 +122,7 @@ def network():
             log("refused", predicted=error.predicted, budget=error.budget, message=str(error))
             raise
         log("predicted", predicted=result.predicted, joint=result.joint, recursion=result.recursion)
+        predictions.append(result.predicted)
         return result
 
     guard.check_fit = check
@@ -146,17 +151,53 @@ def network():
         text = replace(text, "before = proc.memory_info().rss", "mark('fit')\nbefore = proc.memory_info().rss")
         log("expected", network="tiny, 5000, category", phases="training, tokenization, prediction")
         execute("trace.py", (5000,), text=text)
+        assert calls["training"] and calls["evaluation"] and calls["fit_panel"]
     else:
+        observed = {}
+
+        def checked_fit(label, est, data, design, budget):
+            mark(label, budget=budget)
+            assert label not in observed and est.max_memory_bytes == budget
+            before = calls["fit_panel"]
+            predictions.clear()
+            try:
+                result = est.fit(data, **design)
+            except guard.LongitudinalMemoryError as exc:
+                named_refusal(exc, budget, label)
+                assert calls["fit_panel"] == before
+                observed[label] = "refused"
+                raise
+            assert budget > 2**20 and predictions and max(predictions) <= budget
+            assert calls["fit_panel"] > before
+            assert len(result) and all(math.isfinite(float(e.psi)) for e in result.values())
+            observed[label] = "fitted"
+            log("joint_complete", label=label, budget=budget, fitted=calls["fit_panel"] - before,
+                predictions=predictions, estimates=len(result))
+
         text = source("guard.py")
         if task == "admit":
             text = replace(text, "(200 * 2**20, 500 * 2**20)", "(4096 * 2**20,)")
             text = text.split("# Control: the same call", 1)[0]
-        text = replace(text, "    before = proc.memory_info().rss",
-                       '    mark(f"fit-{budget}")\n    before = proc.memory_info().rss')
+        # The archive swallows all exceptions. Keep only its typed refusal printouts.
+        assert text.count("except Exception as err:") == (2 if task == "guard" else 1)
+        text = text.replace("except Exception as err:", "except GuardError as err:")
+        text = replace(text, "make(budget).fit(frame, **truth.design)",
+                       'checked_fit(f"joint-{budget}", make(budget), frame, truth.design, budget)')
         if task == "guard":
-            text = replace(text, "        est.fit(frame,", "        mark(name)\n        est.fit(frame,")
+            text = replace(text, "for name, est in (", "stop_admission()\nfor name, est in (")
+            text = replace(text, "est.fit(frame, **truth.design)",
+                           "checked_fit(name, est, frame, truth.design, 2**20)")
         log("expected", network="tiny, 2000", budgets="1 MiB refuses, 4 GiB admits, check intermediate")
-        execute("guard.py", (2000,), text=text)
+        execute("guard.py", (2000,), text=text, checked_fit=checked_fit,
+                GuardError=guard.LongitudinalMemoryError,
+                stop_admission=lambda: sentinel(_SequentialEstimator, "_fit_preflighted"))
+        log("guard_outcomes", observations=observed)
+        if task == "guard":
+            assert set(observed) == {"shipped LTMLE (GLM)", "joint LTMLE",
+                                     f"joint-{200 * 2**20}", f"joint-{500 * 2**20}"}
+            assert observed["shipped LTMLE (GLM)"] == observed["joint LTMLE"] == "refused"
+        else:
+            assert observed == {f"joint-{4096 * 2**20}": "fitted"}
 
 
 def visits():
@@ -172,19 +213,34 @@ def visits():
             return result
 
         L.nuisance.treatment_rows = record_rows
-        count(L._Fit, "_fit_cap")
+        original_cap = L._Fit._fit_cap
+        completed = []
+
+        def observe_cap(self, cap):
+            calls["_fit_cap"] += 1
+            result = original_cap(self, cap)
+            completed.append(cap)
+            return result
+
+        L._Fit._fit_cap = observe_cap
         # Verify the archived cutoff still precedes any continuation models.
         sentinel(L._Fit, "_fit_continuation")
         text = source("nuisance.py")
         if task == "nu50":
             text = replace(text, "for j in range(extra):", "extra = 47\nfor j in range(extra):")
+        text = replace(text, "    raise Stop", '    calls["cutoff"] += 1\n    raise Stop')
         text = replace(text, "t = time.perf_counter()", "mark('fit')\nt = time.perf_counter()")
         log("expected", n=10000, stop="after cap fits, before continuation and walk")
-        env = execute("nuisance.py", (10000, 97), text=text)
-        log("nuisance", cap_entries=calls["_fit_cap"], reached=env["reached"],
+        env = execute("nuisance.py", (10000, 97), text=text, calls=calls)
+        log("nuisance", cap_entries=calls["_fit_cap"], completed=completed, reached=env["reached"],
+            cutoff_entries=calls["cutoff"], shapes=len(shapes),
             max_treatment_shape=max(shapes, key=lambda s: s[0] * s[1], default=None),
             frame_bytes=int(env["frame"].memory_usage(deep=True).sum()),
             historical_design_bytes=len(env["frame"]) * (2 * (3 + env["extra"] + 4) + 1) * 8)
+        assert calls["_fit_cap"] == len(completed) > 0
+        assert env["reached"] is True and calls["cutoff"] == 1
+        assert any(rows > 0 and width > 0 for rows, width in shapes)
+        assert env["guard"]["streamed_MB"] > 0 and env["guard"]["whole_MB"] > 0
         return
 
     pre = task.endswith("price")
@@ -197,7 +253,8 @@ def visits():
     if pre:
         sentinel(L._Fit, "_fit_cap")
         text = replace(text, "res = est.fit(frame, **cols)",
-                       "plan_record(est.planned_fits(frame, **cols))\nmark('fit')\nres = est.fit(frame, **cols)")
+                       "mark('plan')\nplan_record(est.planned_fits(frame, **cols))\n"
+                       "mark('fit')\nres = est.fit(frame, **cols)")
     else:
         # Log the chosen residency during this fit, without a second plan/build.
         original = L._Fit._layout

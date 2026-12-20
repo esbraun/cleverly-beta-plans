@@ -1,9 +1,10 @@
 """One archived harness route per invocation, with isolated data, plan and fit readings."""
 import json
+import math
 import os
 import time
 
-from res_mid import (archive, execute, group, log, mark, plan_record, process,
+from res_mid import (archive, execute, group, log, mark, named_refusal, plan_record, process,
                      sentinel, source, task)
 
 
@@ -136,6 +137,7 @@ def route():
     elif name == "point":
         point(scope)
     if pre or budget == 1:
+        sentinel(learners._InstrumentedBase, "_fit")
         if name == "point":
             sentinel(ContinuousSurvivalTMLE, "_initial")
         else:
@@ -145,18 +147,27 @@ def route():
     dense_stack = (8 * len(frame) * config["intervals"] * (config["p"] + 2)
                    if options.get("pooled") else None)
     mark("plan", historical_design=design, full_stack_bytes=dense_stack)
+    refused = set()
     try:
         if workload.plan is not None:
             try:
                 plan_record(workload.plan())
             except guard.LongitudinalMemoryError as exc:
-                log("plan_refusal", predicted=exc.predicted, budget=exc.budget, message=str(exc))
+                if budget != 1:
+                    raise
+                named_refusal(exc, 1, "plan")
+                refused.add("plan")
         mark("fit")
         t = time.perf_counter()
         try:
             result = workload.fit()
         except guard.LongitudinalMemoryError as exc:
-            log("fit_refusal", predicted=exc.predicted, budget=exc.budget, message=str(exc))
+            if budget != 1:
+                raise
+            named_refusal(exc, 1, "fit")
+            refused.add("fit")
+            assert refused == {"plan", "fit"} and not learners.CALLS
+            log("guard_pair", observations=sorted(refused), budget=1, learner_entries=0)
             return
         log("fit_complete", wall=time.perf_counter() - t, rss=process.memory_info().rss)
         assert not pre and budget != 1
@@ -166,7 +177,10 @@ def route():
         if group in {"cat", "walk", "deep"}:
             log("estimates", values={str(k): (repr(float(e.psi)), repr(float(e.variance)))
                                      for k, e in result.items()})
+            if group == "deep":
+                assert len(result) and all(math.isfinite(float(e.psi)) for e in result.values())
         report = workload.report(result)
         log("report_complete", rows=len(report), text=str(report)[:2400])
+        assert len(report) > 0
     finally:
         summarize_calls(directory)

@@ -13,17 +13,11 @@ from pathlib import Path
 
 import psutil
 
-group, task, directory, checkout = sys.argv[1:]
-archive, root = Path(directory), Path(checkout)
-sys.path[:0] = [str(Path(__file__).resolve().parent), str(archive / "lib"), str(root)]
-sys.modules["res_mid"] = sys.modules[__name__]
-process = psutil.Process()
-stop = threading.Event()
-lock = threading.Lock()
-phase = "setup"
-samples = {}
-calls = Counter()
-clock = time.perf_counter()
+
+def flush_warnings():
+    log("warnings", phase=phase, count=len(messages), distinct=list(dict.fromkeys(
+        (w.category.__name__, str(w.message)[:2000]) for w in messages))[:25])
+    messages.clear()
 
 
 def log(stage, **kw):
@@ -33,6 +27,7 @@ def log(stage, **kw):
 
 def mark(name, **kw):
     global phase
+    flush_warnings()
     with lock:
         phase = name
     log(name, rss=process.memory_info().rss, available=psutil.virtual_memory().available, **kw)
@@ -76,9 +71,13 @@ def replace(text, old, new):
 
 def execute(name, args=(), *, text=None, **extra):
     path = str(archive / name)
-    sys.argv = [path, *map(str, args)]
     scope = {"__name__": "archived", "__file__": path, "log": log, "mark": mark, **extra}
-    exec(compile(source(name) if text is None else text, path, "exec"), scope)
+    previous = sys.argv
+    try:
+        sys.argv = [path, *map(str, args)]
+        exec(compile(source(name) if text is None else text, path, "exec"), scope)
+    finally:
+        sys.argv = previous
     return scope
 
 
@@ -86,6 +85,7 @@ def plan_record(plan):
     if plan is None:
         log("unavailable_plan")
         return
+    calls["priced"] += 1
     log("price", fits=plan.total_fits, exact=plan.exact, peak=plan.peak_bytes,
         default_core_hours=plan.default_core_hours, threads=plan.threads,
         notes=plan.notes, search=[dataclasses.asdict(s) for s in plan.search_work],
@@ -95,6 +95,17 @@ def plan_record(plan):
 
 class PreflightStop(BaseException):
     """A planned exit immediately before any training."""
+
+
+def named_refusal(error, expected, label):
+    from cleverly.longitudinal._memory_guard import LongitudinalMemoryError
+
+    message = str(error)
+    log("refusal", phase=phase, label=label, kind=type(error).__name__, message=message,
+        predicted=getattr(error, "predicted", None), budget=getattr(error, "budget", None))
+    assert isinstance(error, LongitudinalMemoryError)
+    assert error.budget == expected and error.predicted > expected
+    assert all(token in message for token in ("LTMLE", "max_memory_bytes", "No learner was fitted"))
 
 
 def sentinel(owner, method):
@@ -118,6 +129,59 @@ def count(owner, name):
     setattr(owner, name, counted)
 
 
+def worker_check():
+    """Pass unfitted templates through the same process backend as the fold jobs."""
+    from cleverly.utils.parallel import map_parallel
+    from harness import learners
+
+    def inspect_worker(template, kind, folder, checkout, python):
+        import os
+        import sys
+        import time
+        from pathlib import Path
+        import cleverly
+        from harness import learners
+        from threadpoolctl import threadpool_info
+
+        assert Path(cleverly.__file__).resolve().is_relative_to(checkout / "src")
+        assert Path(learners.__file__).resolve().parent == folder / "lib" / "harness"
+        assert sys.executable == python
+        if kind == "cat":
+            from catboost import CatBoostClassifier
+            assert isinstance(template.estimator, CatBoostClassifier)
+            threads = template.estimator.get_params()["thread_count"]
+        else:
+            import torch
+            from cleverly.learners.torch import TDTransformer
+            assert isinstance(template, TDTransformer) and torch.version.cuda is None
+            threads = torch.get_num_threads()
+        pools = [(x["internal_api"], x["num_threads"]) for x in threadpool_info()]
+        pid = os.getpid()
+        # Block each first task until all four distinct workers have entered.
+        (folder / f"child-{pid}.ready").touch(exist_ok=False)
+        deadline = time.monotonic() + 40
+        while len(list(folder.glob("child-*.ready"))) < 4:
+            if time.monotonic() > deadline:
+                raise TimeoutError("four worker identities required")
+            time.sleep(0.05)
+        return pid, threads, pools
+
+    if group == "cat":
+        template = learners.learner_set("L1", seed=0, catboost_threads=1,
+                                       catboost_iterations=50)["classification"]
+    else:
+        from cleverly.learners.torch import TDTransformer
+        template = TDTransformer(d_model=8, n_heads=2, n_layers=1, d_ff=16, max_epochs=1, random_state=0)
+    mark("workers")
+    records = map_parallel(inspect_worker, [(template, group, archive, root, sys.executable)] * 4,
+                           n_jobs=4)
+    log("worker_check", parent=os.getpid(), workers=records)
+    pids = {pid for pid, _, _ in records}
+    assert len(pids) == 4 and os.getpid() not in pids
+    for _, threads, pools in records:
+        assert threads == 1 and pools and all(n == 1 for _, n in pools)
+
+
 def preflight():
     import numpy as np
     import cleverly
@@ -132,6 +196,9 @@ def preflight():
     for path in archive.glob("*.py"):
         compile(source(path.name), str(path), "exec")
     if group == "deep":
+        import importlib.metadata as metadata
+        log("post_install", python=sys.version,
+            packages=sorted((d.metadata["Name"], d.version) for d in metadata.distributions()))
         import torch
         from cleverly.learners.torch import transformer as tr
         assert torch.version.cuda is None and torch.get_num_threads() == 1
@@ -146,7 +213,7 @@ def preflight():
         from tests.studies import longitudinal_mtp_common
     pools = [(x["internal_api"], x["num_threads"]) for x in threadpool_info()]
     log("preflight", sources=source("sources").splitlines(), pools=pools)
-    assert all(n == 1 for _, n in pools)
+    assert pools and all(n == 1 for _, n in pools)
     # Positive controls in the disposable preflight process, outside every fit.
     mark("control")
     before = process.memory_info().rss
@@ -161,6 +228,8 @@ def preflight():
         c._logistic(x, np.arange(80) % 2, np.ones(80))
     log("planted", designs=delta / one, newton_entries=calls["_logistic"])
     assert delta > 8 * one and calls["_logistic"] == 3
+    if group in {"cat", "deep"}:
+        worker_check()
 
 
 def run():
@@ -168,6 +237,15 @@ def run():
     from res_mid_fixed import fixed
     from res_mid_routes import route
 
+    expected = {
+        "default": "_SequentialEstimator._fit_preflighted",
+        "cheap": "_SequentialEstimator._fit_preflighted",
+        "search": "_SequentialEstimator._fit_preflighted",
+        "grid": "ContinuousSurvivalTMLE._initial",
+        "binned": "ContinuousSurvivalTMLE._initial",
+        "ctprice": "_Fit._fit_cap",
+        "dayprice": "_Fit._fit_cap",
+    }.get(task)
     try:
         if task.startswith("check-"):
             preflight()
@@ -175,14 +253,34 @@ def run():
             fixed()
         else:
             route()
+    except PreflightStop as exc:
+        if phase != "fit" or expected != str(exc) or calls["priced"] != 1:
+            log("unexpected_stop", expected=expected, before=str(exc), phase=phase)
+            raise
+        log("intentional_stop", before=str(exc), phase=phase)
     except ContinuousSurvivalMemoryError as exc:
-        if task not in {"budget10", "low500"}:
+        budget = {"budget10": 10**9, "low500": 80000000}.get(task)
+        if budget is None or exc.budget != budget or exc.predicted <= budget:
             raise
         log("explicit_budget_refusal", phase=phase, predicted=exc.predicted,
             budget=exc.budget, message=str(exc))
+    else:
+        if expected is not None:
+            raise RuntimeError(f"missing expected stop at {expected}")
 
 
 if __name__ == "__main__":
+    group, task, directory, checkout = sys.argv[1:]
+    archive, root = Path(directory), Path(checkout)
+    sys.path[:0] = [str(Path(__file__).resolve().parent), str(archive / "lib"), str(root)]
+    sys.modules["res_mid"] = sys.modules[__name__]
+    process = psutil.Process()
+    stop = threading.Event()
+    lock = threading.Lock()
+    phase = "setup"
+    samples = {}
+    calls = Counter()
+    clock = time.perf_counter()
     ceiling = 16 * 2**30
     resource.setrlimit(resource.RLIMIT_AS, (ceiling, ceiling))
     log("start", group=group, address_ceiling=ceiling, tree_ceiling=20 * 2**30)
@@ -193,11 +291,8 @@ if __name__ == "__main__":
             warnings.simplefilter("always")
             try:
                 run()
-            except PreflightStop as exc:
-                log("intentional_stop", before=str(exc), phase=phase)
             finally:
-                log("warnings", count=len(messages), distinct=list(dict.fromkeys(
-                    (w.category.__name__, str(w.message)[:2000]) for w in messages))[:25])
+                flush_warnings()
     finally:
         alive = sampler.is_alive()
         stop.set()
