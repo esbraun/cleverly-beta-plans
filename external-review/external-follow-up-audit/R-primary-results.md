@@ -37,7 +37,7 @@ the pooled descriptive result.
 
 ## X151 ATT comparisons
 
-Completed main comparisons follow the [frozen criteria](briefs/R-primary-main.md).
+The main and confirmation comparisons follow the [frozen criteria](briefs/R-primary-main.md).
 Coverage and its Monte Carlo SE use the indicated denominator. Limits are two-sided
 exact 99%. Short counts hits after shrinking each endpoint's distance to the estimate
 by 75%. Every shortened comparison triggered the alarm and lost at least five
@@ -53,7 +53,8 @@ and yield, and bias and SE diagnostics. No fit errors or invalids were reported 
 | [att6](runs/R-primary-main/logs/rmain-a/att6-summary.jsonl) | supported in [24,32) | 567/607 | 0.93410 (0.01007) | [0.90377, 0.95737] | 214 | 606 | No alarm |
 | [att15](runs/R-primary-main/logs/rmain-a/att15-summary.jsonl) | supported | 1235/1306 | 0.94564 (0.00627) | [0.92740, 0.96053] | 470 | 1305 | No alarm |
 | [tail10](runs/R-primary-main/logs/rmain-a/tail10-summary.jsonl) | supported | 2229/2400 | 0.92875 (0.00525) | [0.91415, 0.94162] | 873 | 2399 | Clear alarm |
-| [tail15](runs/R-primary-main/logs/rmain-a/tail15-summary.jsonl) | supported | 3755/4000 | 0.93875 (0.00379) | [0.92833, 0.94811] | 1457 | 3824 | Confirm at 4R |
+| [tail15 main](runs/R-primary-main/logs/rmain-a/tail15-summary.jsonl) | supported | 3755/4000 | 0.93875 (0.00379) | [0.92833, 0.94811] | 1457 | 3824 | Triggered 4R |
+| [tail15 confirmation](runs/R-primary-main/logs/rmain-confirm-a/tail15-summary.jsonl) | supported | 14995/16000 | 0.93719 (0.00192) | [0.93208, 0.94203] | 5839 | 15310 | Clear alarm |
 
 The clustered X151-F4 witness did not reproduce the old miss in the pooled
 comparison. Omitting ID under the same mixture gave 9,303 experimental intervals,
@@ -62,14 +63,60 @@ overlap. Their difference does not establish a causal effect of assigning a labe
 and the non-alarm among supported intervals does not establish calibration for
 [X151-F15](../library-audit-2026-12-06/findings/X151-F15.md).
 
-The steep-tail alarm is on supported estimates. The first tail10 and tail15
-records both warn about propensity truncation. Tail10's RMS estimated SE divided
-by empirical SD was .90735 and its mean error was -.00328 (MCSE .00114).
-This is new evidence on [X151-F16](../library-audit-2026-12-06/findings/X151-F16.md),
-an acknowledged limitation in the [inference reference](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/inference.md#L324-L328).
-It adds no new cause. For tail15 the unrounded exact upper bound .948113426371765
-triggers [one independent confirmation](briefs/R-confirm.md). Keep the main result
-and its warnings visible alongside the confirmation.
+### X151-F16 · Supported steep-tail ATT intervals
+
+**Both tail10 and tail15 reproduced undercoverage.** In the independent tail15
+confirmation, the nominal 95% intervals covered 93.72% of the time, a shortfall
+of 1.28 percentage points. The library issued a supported influence-curve
+interval on every ATT attempt in both tail15 stages. Neither stage had a fit
+error, invalid return or withheld ATT interval. The table keeps the two stages
+separate. The [confirmation assignment](briefs/R-confirm.md) designated only
+supported ATT at n = 2,000, with population truth 0.1451259903. The other
+estimands and subgroups are descriptive.
+
+Main's upper 99% limit of 0.9481134 fell in the prespecified [0.948, 0.952]
+range. The fresh 4R run gave 0.9420288, below the required 0.948. The
+shortened intervals covered 0.36494 (MCSE 0.00381, upper limit 0.37481),
+a drop of 0.57225 that exceeded the required 0.05 and triggered the control
+alarm. This resolves the only confirmation request. The comparisons are
+pointwise, with no familywise guarantee.
+
+Warnings were frequent. The leading messages in both tail15 summaries were
+`PositivityWarning` about fitted treatment probabilities outside [0.025, 0.975].
+The table counts fits with **any** warning. It gives no separate coverage
+estimate for fits without warnings. No confirmation fit fell in the [24, 32)
+ATT count band. The [24, 48) and [48, 96) groups had 7,054/7,552 hits
+(0.93406, MCSE 0.00286) and 7,941/8,448 hits (0.93999, MCSE 0.00258).
+The overall miss therefore occurred beyond the immediate floor boundary.
+
+The ratio of RMS estimated SE to empirical SD was 0.90735 for tail10 and
+0.95629 for the tail15 confirmation. Their mean errors were −0.00328
+(MCSE 0.00114) and −0.00160 (MCSE 0.00037), respectively. The treatment
+logit is nonlinear in W0. These checks used a fixed logistic propensity
+learner and the default truncation bounds. They cannot distinguish the
+effects of model fit, truncation, the variance correction and finite sample
+size, or establish failure for ATC, every count band or other learners.
+
+The high-stakes scorecard should reflect this fresh evidence for the known
+[X151-F16 limitation](../library-audit-2026-12-06/findings/X151-F16.md).
+The earlier `SATT0.015_3` development reading was 0.9337. The
+[registered report](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/tests/canonical/sparse_arm_support/registered-report.txt#L164)
+gave 0.939 over 2,400 fits. This law was outside the eight ATT laws that
+determined the study's coverage verdict. The
+[inference reference](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/inference.md#L325-L328)
+acknowledges the limitation. The [review](reviews/X151.md#addendum-after-the-tail15-confirmation)
+distinguishes the existing statistical limitation from a separate S3
+documentation inconsistency.
+
+The [confirmation records](runs/R-primary-main/confirm/tail15/) at `783d6805a5f`
+use stage 2 seed prefix `[20261219,151,2,12]` and the [same frozen source and
+plans pins](runs/wave-rmain-confirm-a.txt) as main. The driver verified all
+320 chunks of 50 attempts in four ranges,
+[0–100](runs/R-primary-main/logs/rmain-confirm-a/tail15-0-verify.log),
+[100–200](runs/R-primary-main/logs/rmain-confirm-a/tail15-100-verify.log),
+[200–300](runs/R-primary-main/logs/rmain-confirm-a/tail15-200-verify.log)
+and [300–320](runs/R-primary-main/logs/rmain-confirm-a/tail15-300-verify.log),
+each excluding its upper endpoint.
 
 ## Main comparisons beyond ATT
 
@@ -113,6 +160,7 @@ cluster IDs. Supplying the true propensities in the separate pooled comparison
 gave 950 and 957 hits per 1,000 attempts respectively. Its denominator differs
 from that of the supported comparisons. This is consistent with [the known
 X151-F18 limit](../library-audit-2026-12-06/findings/X151-F18.md), and cannot
-by itself isolate the cause or validate another method. No 4R trigger occurred
-outside tail15. The [independent check](reviews/X151-verify.md) will also
-read the saved observations after that confirmation.
+by itself isolate the cause or validate another method. Including the separate
+tail15 confirmation brings the total to 86,100 attempts in 1,722 chunks,
+excluding the pilot. The [independent numerical tally](reviews/X151-verify.md)
+is in progress. These results use the saved driver summaries.
