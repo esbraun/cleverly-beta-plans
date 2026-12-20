@@ -122,7 +122,7 @@ one() {
         sleep 0.25
     done
     wait "$child" || { local code=$?; if [[ $rc == 0 ]]; then rc=$code; fi; }
-    if [[ $job == dose-pilot || $job == auxiliary || $job == f-memory || $job == f-node || $job == a-narration || $job == a-availability || $job == a-availability-resume || $job == tilt-iquit || $job == g-band-fixed || $job == g-density-review || $job == g-band-pilot || $job == g-band-read-* || $job == postfit || $job == postfit-panel || $job == journey-checks || $job == contrast-review || $job == derived-review || $job == r-cluster-fold || $job == rcomp-* || $job == crossings || $job == dose-support-plan || $job == e-plus-pilot || $job == e-plus-read || $job == e-plus-display || $job == e-plus-recount || $job == e-plus-confirm-read || $job == support-scope-fixed || $job == support-scope-supplement || $job == support-scope-residual || $job == e-plus-confirm-recount || $job == e-plus-guide || $job == support-new-targets || $job == support-review-targets || $job == support-g10 || $job == support-limits || $job == support-full || $job == support-few-review || $job == support-guard-review || $job == support-ledger || $job == derivative-review || $job == dose-recount || $job == rmid-* || $job == res-early-* || $job == res-late-* || $job == scale-threads ]] && kill -0 -- "-$child" 2>/dev/null; then
+    if [[ $job == dose-pilot || $job == auxiliary || $job == f-memory || $job == f-node || $job == a-narration || $job == a-availability || $job == a-availability-resume || $job == tilt-iquit || $job == g-band-fixed || $job == g-density-review || $job == g-band-pilot || $job == g-band-read-* || $job == postfit || $job == postfit-panel || $job == journey-checks || $job == contrast-review || $job == derived-review || $job == r-cluster-fold || $job == rcomp-* || $job == crossings || $job == dose-support-plan || $job == e-plus-pilot || $job == e-plus-read || $job == e-plus-display || $job == e-plus-recount || $job == e-plus-confirm-read || $job == support-scope-fixed || $job == support-scope-supplement || $job == support-scope-residual || $job == e-plus-confirm-recount || $job == e-plus-guide || $job == support-new-targets || $job == support-review-targets || $job == support-g10 || $job == support-limits || $job == support-full || $job == support-witness || $job == support-few-review || $job == support-guard-review || $job == support-ledger || $job == derivative-review || $job == dose-recount || $job == rmid-* || $job == res-early-* || $job == res-late-* || $job == scale-threads ]] && kill -0 -- "-$child" 2>/dev/null; then
         # GNU timeout --foreground stops the parent only. This group is the isolated probe.
         kill -KILL -- "-$child" 2>/dev/null || true
         if [[ $rc == 0 ]]; then rc=78; fi
@@ -384,6 +384,18 @@ case "$job" in
         one few-review runs/evidence/few-review 600 -I probes/D/few_review.py "$root"
         test -z "$(git -C "$root" status --porcelain)"
         test "$(cat runs/evidence/few-review.status)" = 0 ;;
+    support-witness)
+        mkdir runs/review-witness
+        test "$(git hash-object probes/D/arm_scope.py)" = b61f93a7ac0e8dae69482007761bb75adff089da
+        test "$(git hash-object probes/D/guard_scope.py)" = 71957a69c9a51f98155e8ec18b78bffdf4d5f527
+        test "$(git hash-object probes/C/contrast_review.py)" = 4d57347f4c04faf965a06e20628b24a0d848dd5b
+        one witness-arm runs/review-witness/arm 600 -I probes/D/arm_scope.py "$root"
+        test "$(cat runs/review-witness/arm.status)" = 0
+        one witness-guard runs/review-witness/guard 600 -I probes/D/guard_scope.py "$root"
+        test "$(cat runs/review-witness/guard.status)" = 0
+        one witness-contrast runs/review-witness/contrast 480 -I probes/C/contrast_witness.py
+        test "$(cat runs/review-witness/contrast.status)" = 0
+        test -z "$(git -C "$root" status --porcelain)" ;;
     support-full)
         test -d runs/evidence
         one arm-scope runs/evidence/arm-scope 600 -I probes/D/arm_scope.py "$root"
