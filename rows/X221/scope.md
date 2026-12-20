@@ -13,11 +13,21 @@ The visit-5 fixed-weight evidence checks the contrast. A common error in the two
 - [`runs/evidence/independent.jsonl`](https://github.com/esbraun/cleverly-beta-plans/blob/71154cb5136c5cc3490418eddd764a5340020d56/external-review/external-follow-up-audit/runs/evidence/independent.jsonl)
 - [`runs/D-3/cases.md`](https://github.com/esbraun/cleverly-beta-plans/blob/71154cb5136c5cc3490418eddd764a5340020d56/external-review/external-follow-up-audit/runs/D-3/cases.md)
 
+- [D-new-targets-results.md](https://github.com/esbraun/cleverly-beta-plans/blob/2b621e23df028c3d7227ffcf80efda099ff1534b/external-review/external-follow-up-audit/D-new-targets-results.md)
+- [reviews/D-new-targets-challenge.md](https://github.com/esbraun/cleverly-beta-plans/blob/2b621e23df028c3d7227ffcf80efda099ff1534b/external-review/external-follow-up-audit/reviews/D-new-targets-challenge.md)
+- [probes/D/new_targets.py](https://github.com/esbraun/cleverly-beta-plans/blob/2b621e23df028c3d7227ffcf80efda099ff1534b/external-review/external-follow-up-audit/probes/D/new_targets.py)
+- [runs/evidence/new-targets.jsonl](https://github.com/esbraun/cleverly-beta-plans/blob/2b621e23df028c3d7227ffcf80efda099ff1534b/external-review/external-follow-up-audit/runs/evidence/new-targets.jsonl)
+- [runs/review-D-new-targets/targets.jsonl](https://github.com/esbraun/cleverly-beta-plans/blob/2b621e23df028c3d7227ffcf80efda099ff1534b/external-review/external-follow-up-audit/runs/review-D-new-targets/targets.jsonl)
+
+The same support assignment reaches both G31.weighted and G31.weighted_per_horizon. Each method passed its own weighted visit-5 contrast. All ten levels and four earlier contrasts per method also received support. The [updated finding](https://github.com/esbraun/cleverly-beta-plans/blob/2b621e23df028c3d7227ffcf80efda099ff1534b/external-review/external-follow-up-audit-findings.md#L622) confirms these labels only. The G15 shortfall belongs to G15.
+
 ## First step
 
 Inspect longitudinal/estimator.py lines 5614–5621 and 5927–5941 against weighted_t5 in point_survival_properties.py.
 
 ## Acceptance criteria
+
+- Check the exact estimand and visit on each weighted G31 targeting method. Preserve the two measured contrasts and avoid transferring the G15 warning or the unweighted validation to these outputs.
 
 - Separate weighted levels and differences in the support decision. Require arm-specific evidence before claiming calibration for individual risks.
 - Check both weighted arms, the weighted contrast and the unweighted controls. Preserve the contrast disposition and its stated limit. X211 separately addresses the numerical attribution.
