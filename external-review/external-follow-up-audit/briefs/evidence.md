@@ -44,7 +44,7 @@ This is a set of short deterministic checks. No statistical or timing study.
 On interruption reconcile both the private snapshots and every existing file.
 On a fresh assignment pass only unstarted part names as the third argument
 to short.sh, a single comma-separated list drawn from laws, verdicts,
-primary-data, rpilot, optional-source, optional-wheel, hospital-ate and hospital-rr. Use an otherwise
+primary-data, rpilot, rsmoke, optional-source, optional-wheel, hospital-ate and hospital-rr. Use an otherwise
 clean checkout with the same probe versions. If the environment record already
 exists use the unique attempt tag as the fourth argument. Verify the new
 environment against the initial record. Preserve all earlier checkpoints.
@@ -70,3 +70,8 @@ or withheld intervals. Summarize only after zero exit and 18 files.
 The pilot is ineligible for any sampling judgment. No main or confirmation
 run is authorized. Use the same snapshot and recovery rules. Preserve even
 failed outputs and do not restart a partially executed pilot.
+
+After the separate pilot, run the [synthetic implementation checks](../probes/R/primary_smoke.py)
+on the [revised driver](R-primary-main.md) with the assignment SHA. No draws or fits.
+Require all five PASS records, including wrong-checkpoint rejection, appropriate
+coverage denominators and exact confirmation triggers. No main runs in this wave.
