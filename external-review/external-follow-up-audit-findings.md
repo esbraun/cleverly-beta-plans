@@ -3023,14 +3023,14 @@ Run `python -B external-review/external-follow-up-audit/probes/R/variants.py` fo
 | X152-F1 | Related checks 24 passed, full replay unverified | Unverified | — |
 | X152-F2 | No, signed effects agree under 0/1 and 1/2 codes | No, weighted 1/2 and 10/11 levels | — |
 | X152-F4 | Related checks 19 passed, full replay unverified | No in tested in-sample and cross-fitted cases | — |
-| X153-F1 | Related checks 7 passed, full replay unverified | Unverified | — |
-| X153-F2 | Related checks 7 passed, full replay unverified | Unverified | — |
-| X153-F8 | Related checks 6 passed, full replay unverified | Unverified | — |
-| X154-F1 | Unrun | Unverified | — |
-| X154-F2 | Unrun | Unverified | — |
+| X153-F1 | [Pilot](external-follow-up-audit/R-scale-pilot-results.md) At 5k x 20 the path held 21 entries. Larger sizes open | Disabled eviction restored 211 with identical estimate and counts | — |
+| X153-F2 | [Pilot](external-follow-up-audit/R-scale-pilot-results.md) Ordered search reached its first learner. Greedy import failed in the first checkout | Separate paired comparison pending | — |
+| X153-F8 | [Pilot](external-follow-up-audit/R-scale-pilot-results.md) No targeted fit or submodel retained on the small path | Larger attribution open | — |
+| X154-F1 | [Pilot](external-follow-up-audit/R-scale-pilot-results.md) The 10k x 100 selection refused before a learner at 601.7 GiB predicted | Numeric coding cuts 127,082 bias columns to 10,898 | — |
+| X154-F2 | [Pilot](external-follow-up-audit/R-scale-pilot-results.md) 600 x 10 returned a finite experimental result after 75 of 75 calls | 1k x 20 still open | — |
 | X154-F6 | Related checks 1 passed, full replay unverified | Unverified | — |
-| X155-F1 | Related checks 1 passed, full replay unverified | Unverified | — |
-| X155-F2 | Related checks 2 passed, full replay unverified | No in point and regimen dictionary checks | — |
+| X155-F1 | [Pilot](external-follow-up-audit/R-scale-pilot-results.md) Plan and fit refused 1,073,741,825 columns | Same named refusal for the contrast | — |
+| X155-F2 | [Pilot](external-follow-up-audit/R-scale-pilot-results.md) Both refused the declared 5,764,802-column tensor | Same named refusal within a sieve | — |
 | X155-F4 | Related checks 2 passed, full replay unverified | Unverified | — |
 | X155-F5 | Related checks 1 passed, full replay unverified | Unverified | — |
 | X156-F1 | Related checks 4 passed, full replay unverified | Unverified | — |
@@ -3039,8 +3039,8 @@ Run `python -B external-review/external-follow-up-audit/probes/R/variants.py` fo
 | X157-F1 | Related checks 4 passed, full replay unverified | Unverified | — |
 | X157-F2 | Related checks 4 passed, full replay unverified | No in checked string or boolean labels and missing-label refusal | — |
 | X157-F3 | Related checks 21 passed, full replay unverified | Unverified | — |
-| X157-F6 | Unrun | Unverified | — |
-| X157-F7 | Unrun | Unverified | — |
+| X157-F6 | [Pilot](external-follow-up-audit/R-scale-pilot-results.md) Serial 10k x 100 completed 350 calls and two contrasts | Parallel peaks open | — |
+| X157-F7 | [Pilot](external-follow-up-audit/R-scale-pilot-results.md) The 15 GB case completed on the serial pilot | One byte refused at planning before a learner | — |
 | X157-F10 | 0.25 and 0.5 matched, 2 experimental | No for 0.249 and 1.001 | — |
 | X158-F1 | [p10_labels](external-follow-up-audit/runs/R-policy/dosemsm.jsonl) found both in-sample stratified links supported. The original absence of calibration cells is resolved. | Six other combinations were experimental. The disclosed calibration learner differs from p10’s five-bin logistic hazard. No coverage inference from this replay. | — |
 | X158-F2 | Related checks 26 passed, full replay unverified | Unverified | — |
@@ -3053,7 +3053,7 @@ Run `python -B external-review/external-follow-up-audit/probes/R/variants.py` fo
 | X159-F4 | [p14_duplicate_terms](external-follow-up-audit/runs/R-policy/collision.jsonl) refused the duplicate `a:b`. | Binary Y also refused. Renaming the raw column retained seven terms, including `a.b` 0.781057 and `a:b` 0.031114. | — |
 | X159-F5 | Related checks 1 passed, full replay unverified | Unverified | — |
 | X159-F6 | [Harness point-bin-bin](external-follow-up-audit/runs/R-policy/withheld.jsonl) reported both coefficients via frame and summary, with an empty split-spread mapping on withheld repeats. | One and three splits and the separate x1 reconstruction reported. The TMLE control showed both spread entries. | — |
-| X160-F2 | Related checks 4 passed, full replay unverified | Unverified | — |
+| X160-F2 | [Pilot](external-follow-up-audit/R-scale-pilot-results.md) 25 and 50 retained fits peaked at 13.9 and 16.5 designs. 100 candidates open | Discarding fits gave identical results and peaks of 4.3 and 5.8 designs | — |
 | X161-F1 | Related checks 2 passed, full replay unverified | No in two- and three-arm rule design checks | — |
 | X161-F5 | [p11_frozen](external-follow-up-audit/runs/R-policy/frozen.jsonl) reproduced 0.558215 exactly in order with either fold setting. All six reorders refused before any observed logistic fit. | One changed W1 value refused. Removing the binding on a copy allowed reversal, giving 0.453285 and ten observed fits, as many as the in-order control. | — |
 | X162-F1 | [p02_labels](external-follow-up-audit/runs/R-policy/derived.jsonl) gave matching experimental natural ratios 1.562028 (1.415403–1.723843). All other originally unmeasured result-method cases read experimental. | Yes, interventional ratios without Z and direct shared helpers. Reverse natural ratio experimental. Measured risk ratio with Z supported through both routes. | EFA-041, EFA-042 |

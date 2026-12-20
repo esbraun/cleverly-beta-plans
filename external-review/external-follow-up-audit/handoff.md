@@ -141,7 +141,8 @@ Next X230, order 213. Check current plans main first.
   cc075c982eafd9c40a3ba14da19d9d3093ab4b24. First 18 checks only, one hour,
   interrupted before warn reached the library by a missing harness checkout.
   The environment, price and warn were backed up at 9520d04a11f. Worker and disk removed.
-  The [recovery](briefs/R-scale.md#recovery-after-the-incomplete-checkout) takes only the 16 untouched cases.
+  The [recovery](briefs/R-scale.md#recovery-after-the-incomplete-checkout) completed only the 16 untouched cases.
+  [Pilot results](R-scale-pilot-results.md) and 17 backups verified through 9d69820c602. Worker and disk removed.
   [Seed-1 warning pair](briefs/R-search-warning.md) released at
   0390efa74a0c731b1832f2aefd92ae5638c79467. No seed-0 repeats.
   Check stage records and stderr even on zero exit. The original rank
@@ -176,6 +177,10 @@ Next X230, order 213. Check current plans main first.
   records at b1135aea274. Two verified packets, worker and disk removed.
   [Read-only gates](R-long-sampling-results.md) passed at 9ebccb9dfa7. Require 500 supported issued intervals before a
   supported main alarm. The eight conditional examples cannot check tail mass.
+  [X165](briefs/R-long-sampling-x165.md) and [X164](briefs/R-long-sampling-x164.md)
+  independently approved for collection only at 89e12e53d3abb79a8ae1d79d8271e8552b6fa438.
+  Start X165 first and inspect X164 q05-a throughput before its next range.
+  Separate interpretation, confirmation and recovery review.
 - [X182 bounds](briefs/R-bounds-pilot.md) approved for the 30 excluded attempts only
   at 0390efa74a0c731b1832f2aefd92ae5638c79467.
   Include the archived X182/probes in addition to the audit in the plans checkout.
