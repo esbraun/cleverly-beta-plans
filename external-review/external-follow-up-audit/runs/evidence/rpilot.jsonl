@@ -1,0 +1,36 @@
+giant90 {'ate': np.float64(0.1446139117869608), 'ey0': np.float64(0.4166378744887167), 'ey1': np.float64(0.5612517862756776), 'att': np.float64(0.1446139117869608)}
+giant70 {'ate': np.float64(0.1446139117869608), 'ey0': np.float64(0.4166378744887167), 'ey1': np.float64(0.5612517862756776), 'att': np.float64(0.1446139117869608)}
+equal {'ate': np.float64(0.1446139117869608), 'ey0': np.float64(0.4166378744887167), 'ey1': np.float64(0.5612517862756776), 'att': np.float64(0.1446139117869608)}
+mix6att {'ate': np.float64(0.1446139117869608), 'ey0': np.float64(0.4166378744887167), 'ey1': np.float64(0.5612517862756776), 'att': np.float64(0.1446139117869608)}
+mix6 {'ate': np.float64(0.1446139117869608), 'ey0': np.float64(0.4166378744887167), 'ey1': np.float64(0.5612517862756776), 'att': np.float64(0.1446139117869608)}
+mix6no {'ate': np.float64(0.1446139117869608), 'ey0': np.float64(0.4166378744887167), 'ey1': np.float64(0.5612517862756776), 'att': np.float64(0.1446139117869608)}
+mix30 {'ate': np.float64(0.1446139117869608), 'ey0': np.float64(0.4166378744887167), 'ey1': np.float64(0.5612517862756776), 'att': np.float64(0.1446139117869608)}
+ct40 {'ate': np.float64(0.1286831550982103), 'ey0': np.float64(0.42597432028916177), 'ey1': np.float64(0.5546574753873721), 'att': np.float64(0.1286831550982103)}
+ct100 {'ate': np.float64(0.1286831550982103), 'ey0': np.float64(0.42597432028916177), 'ey1': np.float64(0.5546574753873721), 'att': np.float64(0.1286831550982103)}
+att6 {'ate': np.float64(0.1446139117869608), 'ey0': np.float64(0.4166378744887167), 'ey1': np.float64(0.5612517862756776), 'att': np.float64(0.1446139117869608)}
+att15 {'ate': np.float64(0.1446139117869608), 'ey0': np.float64(0.4166378744887167), 'ey1': np.float64(0.5612517862756776), 'att': np.float64(0.1446139117869608)}
+tail10 {'ate': np.float64(0.1446139117869608), 'ey0': np.float64(0.4166378744887167), 'ey1': np.float64(0.5612517862756776), 'att': np.float64(0.14498434001990274)}
+tail15 {'ate': np.float64(0.1446139117869608), 'ey0': np.float64(0.4166378744887167), 'ey1': np.float64(0.5612517862756776), 'att': np.float64(0.14512599029468734)}
+rare {'ate': np.float64(0.1446139117869608), 'ey0': np.float64(0.4166378744887167), 'ey1': np.float64(0.5612517862756776), 'att': np.float64(0.1446139117869608)}
+rare20 {'ate': np.float64(0.1446139117869608), 'ey0': np.float64(0.4166378744887167), 'ey1': np.float64(0.5612517862756776), 'att': np.float64(0.1446139117869608)}
+scale {'ate': np.float64(0.1446139117869608), 'ey0': np.float64(0.4166378744887167), 'ey1': np.float64(0.5612517862756776), 'att': np.float64(0.1446139117869608)}
+scaleno {'ate': np.float64(0.1446139117869608), 'ey0': np.float64(0.4166378744887167), 'ey1': np.float64(0.5612517862756776), 'att': np.float64(0.1446139117869608)}
+known {'ate': np.float64(0.1446139117869608), 'ey0': np.float64(0.4166378744887167), 'ey1': np.float64(0.5612517862756776), 'att': np.float64(0.1446139117869608)}
+mix6att-000000.csv.gz 0.58 seconds
+giant70-000000.csv.gz 0.69 seconds
+giant90-000000.csv.gz 0.7 seconds
+equal-000000.csv.gz 0.7 seconds
+mix30-000000.csv.gz 0.78 seconds
+mix6-000000.csv.gz 0.85 seconds
+ct40-000000.csv.gz 0.3 seconds
+mix6no-000000.csv.gz 1.03 seconds
+ct100-000000.csv.gz 0.48 seconds
+rare-000000.csv.gz 0.37 seconds
+att15-000000.csv.gz 0.75 seconds
+att6-000000.csv.gz 0.8 seconds
+tail10-000000.csv.gz 0.73 seconds
+tail15-000000.csv.gz 0.7 seconds
+rare20-000000.csv.gz 0.55 seconds
+scale-000000.csv.gz 0.8 seconds
+scaleno-000000.csv.gz 1.57 seconds
+known-000000.csv.gz 1.44 seconds
