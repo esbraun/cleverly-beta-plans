@@ -6137,9 +6137,9 @@ Run `python -B external-review/external-follow-up-audit/probes/R/variants.py` fo
 | X156-F1 | Single shift refused with both references | Single scale policy refused. Two shifts fitted | — |
 | X156-F6 | Classifier refused bounded continuous outcome in all five cases | Pipeline refused too. Binary controls fitted | — |
 | X156-F8 | [All three non-shifts lost support](external-follow-up-audit/R-historical-a-results.md) in the 28-call grid | All 18 B controls experimental. Three-fold −0.5 and +3 shifts kept support with positivity warnings | EFA-033 (related) |
-| X157-F1 | Related checks 4 passed, full replay unverified | Unverified | — |
-| X157-F2 | Related checks 4 passed, full replay unverified | No failure in related checked string or boolean labels and missing-label refusal | — |
-| X157-F3 | Related checks 21 passed, full replay unverified | Unverified | — |
+| X157-F1 | [One intervention refused](external-follow-up-audit/R-odds-results.md) at construction | Also refused with horizon. Both suggested alternatives fitted | — |
+| X157-F2 | Column labels restored positional psi and SE | Three arms also matched. Reversed arrays changed both, bad labels refused | — |
+| X157-F3 | Both overlaps demoted the out-of-range grid on repetition zero | Six supported means at endpoints. All 26 mean labels in out-of-range fits experimental. No coverage replay | — |
 | X157-F6 | [Cold pilot](external-follow-up-audit/R-res-early-parallel.md) 10k × 100 serial, two and three tilts | 300 and 350 calls respectively. Larger growth unmeasured | — |
 | X157-F7 | [Cold pilot](external-follow-up-audit/R-res-early-parallel.md) 10k four jobs, default, 15 and 30 GB budgets | Same forecast and estimates. 100k boundary open | EFA-112 |
 | X157-F10 | 0.25 and 0.5 matched, 2 experimental | No for 0.249 and 1.001 | — |
