@@ -9,6 +9,16 @@
 Unless a finding says otherwise, library paths are relative to the cleverly-tmle root, and
 harness lines are in `rows/X151/fixes/F5/v0212/d2_select.py`.
 
+**Harness version.** Harness line numbers refer to `d2_select.py` at `224cd59`, the version this
+review read. While the review was being written, `796a011` landed on this branch. It:
+
+- sets `W_heavy` `sig` to 0.9;
+- adds gzip unit checkpoints and a DRAFT runner brief;
+- raises C's cap to 76.
+
+From its parity-known section on, it moves the line numbers by about 40-80. I have not re-read
+it, so S9 and m6 may be partly addressed there. Check them against `796a011`.
+
 **Verdict.** The library's formulas match the plan:
 
 - C2, the count floor, c_S, the df cap and its scope, constant weights, C3 with the ATT residual
