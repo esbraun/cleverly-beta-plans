@@ -275,6 +275,7 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 289 | X306 [Correct the LTMLE cost promise](rows/X306/scope.md) | S3 EFA-123 docs queued | none | Check pricing. |
 | 290 | X307 [Qualify survival walk growth](rows/X307/scope.md) | S3 EFA-124 fix queued | none | Check tied times. |
 | 291 | X308 [Explain CatBoost prediction threads](rows/X308/scope.md) | S3 EFA-125 docs queued | none | Trace prediction. |
+| 292 | RELEASE-0.2.12 PyPI release | holds for X151 | release thread | see progress.md |
 
 ## Study queue
 
@@ -291,7 +292,7 @@ Items 82 and 83 are R comparator runs left by rows X2 and X5, which closed on Py
 
 ## IDs
 
-Next free: **X309**, **F44**, **Fix-22**, queue **84**, row order **292**. Take the next one and bump
+Next free: **X309**, **F44**, **Fix-22**, queue **84**, row order **293**. Take the next one and bump
 this line in the same plans PR.
 
 ## Log
@@ -302,20 +303,4 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-12-19: Queued X184–X247 (167–230) for EFA-001–064. X184 first. No study launched. X193 retained trial figures and attribution. X221 extended to both weighted hazard routes. X237 gained independently recounted 25-variable confirmation.
 - 2026-12-19: Added independently verified sparse SNMM evidence with correctly specified nuisance means to X231. No change in priority or row count.
 - 2026-12-20: Queued X248–X280 (231–263) for EFA-065–097. X221 now includes G32.
-- 2026-12-20: Queued X281–X283 (264–266) for EFA-098–100.
-- 2026-12-20: Queued X284–X285 (267–268) for EFA-101–102. Extended X221 to four survival rows.
-- 2026-12-20: Queued X286–X288 (269–271) for EFA-103–105.
-- 2026-12-20: Queued X289 (272) for EFA-106.
-- 2026-12-20: Queued X290 (273) for EFA-107.
-- 2026-12-20: Queued X291 (274) for EFA-108.
-- 2026-12-20: Queued X292–X293 (275–276) for EFA-109–110.
-- 2026-12-20: Queued X294 (277) for EFA-111.
-- 2026-12-20: Queued X295 (278) for EFA-112.
-- 2026-12-20: Queued X296–X297 (279–280) for EFA-113–114.
-- 2026-12-20: Queued X298–X300 (281–283) for EFA-115–117.
-- 2026-12-20: Extended X216 to learned density under EFA-033.
-- 2026-12-20: Queued X301–X302 (284–285) for EFA-118–119.
-- 2026-12-20: Queued X303–X305 (286–288) for EFA-120–122.
-- 2026-12-20: Queued X306 (289) for EFA-123.
-- 2026-12-20: Queued X307 (290) for EFA-124.
-- 2026-12-20: Queued X308 (291) for EFA-125.
+- 2026-12-20: Queued X281–X308 (264–291) for EFA-098–125 (lines merged for the byte budget). X221 covers four survival rows; X216 covers learned density (EFA-033).
