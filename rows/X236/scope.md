@@ -8,8 +8,8 @@ The technical reference for one inconsistent nuisance prints different values in
 
 [Audited source](https://github.com/esbraun/cleverly-tmle/tree/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e) at `e42b72ba6b8aea7dde178f4c02ab8eb85654a62e`.
 
-- [`reviews/D-missing-citations.md`](https://github.com/esbraun/cleverly-beta-plans/blob/ceecd663b0d05f4bad9acdface4f7c8b97741fd0/external-review/external-follow-up-audit/reviews/D-missing-citations.md)
-- [`runs/D-scope/studies.jsonl`](https://github.com/esbraun/cleverly-beta-plans/blob/ceecd663b0d05f4bad9acdface4f7c8b97741fd0/external-review/external-follow-up-audit/runs/D-scope/studies.jsonl)
+- [Registered properties](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/tests/canonical/drtmle_one_wrong/properties.csv)
+- [Results and measured values](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/dr-tmle-one-inconsistent-nuisance.md#L106-L187)
 
 ## First step
 
