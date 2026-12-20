@@ -1,0 +1,12 @@
+source keys deb020c5374078171ab786c46465987ce01db3ba 347125f6234e64639c6dee9f95e17d96058bd559
+X155-F4 expect default supported, changed options experimental or refused, extreme penalties may give a zero-representer refusal
+lines ((1, 35),)
+default            psi=0.1876 se=0.02814763835671189 experimental cols=['estimand', 'psi', 'support', 'support_reason', 'support_evidence', 'support_limits']
+penalty=50         CleverlyError: the Riesz fluctuation of member '0' at stage 0 (paper stage 1) has no direction to solve along: its representer is zero 
+penalty=1000       CleverlyError: the Riesz fluctuation of member '0' at stage 0 (paper stage 1) has no direction to solve along: its representer is zero 
+penalty=5          psi=0.1909 se=0.019017426513695812 experimental cols=['estimand', 'psi', 'support', 'support_reason', 'support_evidence', 'inference']
+penalty=2          psi=0.1916 se=0.024442699424121587 experimental cols=['estimand', 'psi', 'support', 'support_reason', 'support_evidence', 'inference']
+penalty=0.01       psi=0.1844 se=0.03124689047916763 experimental cols=['estimand', 'psi', 'support', 'support_reason', 'support_evidence', 'inference']
+c2=0.99            psi=0.1881 se=0.028025570369508028 experimental cols=['estimand', 'psi', 'support', 'support_reason', 'support_evidence', 'inference']
+inner_folds=2      psi=0.1882 se=0.02809594574367237 experimental cols=['estimand', 'psi', 'support', 'support_reason', 'support_evidence', 'inference']
+slow user sieve    psi=0.1849 se=nan experimental cols=['estimand', 'psi', 'support', 'support_reason', 'support_evidence', 'inference']
