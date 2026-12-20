@@ -278,6 +278,10 @@ case "$job" in
     long-sn-read)
         one long-sn-read runs/R-sn-main/read 720 -I probes/R/sn_main_read.py "$2" "$3"
         test "$(cat runs/R-sn-main/read.status)" = 0 ;;
+    long-sn-glm-recount)
+        one long-sn-glm-recount runs/R-sn-main/recount 180 -I reviews/SN-glm-recount.py
+        test "$(cat runs/R-sn-main/recount.status)" = 0
+        test ! -s runs/R-sn-main/recount.stderr ;;
     long-*) source probes/R/long.sh ;;
     policy-*) source probes/R/policy.sh ;;
     res-late-*) source probes/R/res_late.sh ;;

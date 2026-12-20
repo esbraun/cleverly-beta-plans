@@ -61,12 +61,13 @@ I would not use a `supported` label alone to authorize a high-stakes decision. I
 | EFA-046 | S3 | confirmed | seam | SUPPORT | The repeated-band helper labels an unmeasured G44 t band supported |
 | EFA-047 | S3 | confirmed | scale | DOCS | The C-TMLE cost guide counts the reference level as a search column |
 | EFA-049 | S3 | confirmed | seam | SUPPORT | A pooled CV-TMLE result cites a study that targets separately within each fold |
+| EFA-050 | S3 | confirmed | seam | LONG | A supported SNMM interval directs GLM users to an unavailable learner check |
 | EFA-044 | S4 | confirmed | seam | SUPPORT | Rounding makes a dose support floor appear smaller than itself |
 | EFA-013 | S4 | confirmed | seam | DOCS | Two examples print an outdated upper confidence limit |
 
 **Finding map**
 
-E-001 → EFA-001 · D-001 → EFA-002 · C-001 → EFA-003 · A-003 → EFA-004 · G-001 → EFA-005 · H2-001 → EFA-006 · A-001 → EFA-007 · B3-001 → EFA-008 · B5-001 → EFA-009 · B6-001 → EFA-010 · C-002 → EFA-011 · G-002 → EFA-012 · A-002 → EFA-013 · B5-201 → EFA-014 · B3-201 → EFA-015 · R-101 → EFA-016 · B2-101 → EFA-017 · B3-101 → EFA-018 · C-101 → EFA-019 · H2-101 → EFA-020 · B6-101 → EFA-021 · B6-102 → EFA-022 · B6-103 → EFA-023 · D-002 → EFA-024 · F-001 → EFA-025 · F-002 → EFA-026 · F-003 → EFA-027 · D-004 → EFA-028 · D-006 → EFA-029 · R-102 → EFA-030 · R-103 → EFA-031 · R-104 → EFA-032 · D-003 → EFA-033 · D-005 → EFA-034 · D-007 → EFA-035 · D-008 → EFA-036 · D-009 → EFA-037 · D-010 → EFA-038 · D-011 → EFA-039 · D-012 → EFA-040 · R-105 → EFA-041 · R-106 → EFA-042 · R-107 → EFA-043 · R-108 → EFA-044 · R-109 → EFA-045 · R-110 → EFA-046 · R-111 → EFA-047 · R-112 → EFA-048 · D-013 → EFA-049
+E-001 → EFA-001 · D-001 → EFA-002 · C-001 → EFA-003 · A-003 → EFA-004 · G-001 → EFA-005 · H2-001 → EFA-006 · A-001 → EFA-007 · B3-001 → EFA-008 · B5-001 → EFA-009 · B6-001 → EFA-010 · C-002 → EFA-011 · G-002 → EFA-012 · A-002 → EFA-013 · B5-201 → EFA-014 · B3-201 → EFA-015 · R-101 → EFA-016 · B2-101 → EFA-017 · B3-101 → EFA-018 · C-101 → EFA-019 · H2-101 → EFA-020 · B6-101 → EFA-021 · B6-102 → EFA-022 · B6-103 → EFA-023 · D-002 → EFA-024 · F-001 → EFA-025 · F-002 → EFA-026 · F-003 → EFA-027 · D-004 → EFA-028 · D-006 → EFA-029 · R-102 → EFA-030 · R-103 → EFA-031 · R-104 → EFA-032 · D-003 → EFA-033 · D-005 → EFA-034 · D-007 → EFA-035 · D-008 → EFA-036 · D-009 → EFA-037 · D-010 → EFA-038 · D-011 → EFA-039 · D-012 → EFA-040 · R-105 → EFA-041 · R-106 → EFA-042 · R-107 → EFA-043 · R-108 → EFA-044 · R-109 → EFA-045 · R-110 → EFA-046 · R-111 → EFA-047 · R-112 → EFA-048 · D-013 → EFA-049 · R-113 → EFA-050
 
 ## Confidence scorecard
 
@@ -90,7 +91,7 @@ A “no” with insufficient evidence means I would withhold clearance. A journe
 | Dose-response and continuous MSM | no | single dose pilot | band labels and stale coverage figures can mislead | no | EFA-021–023, EFA-031, EFA-032 |
 | Mediation | no | matched blocks and ratios under two registered laws | inconsistent ratio labels and invalid recovery advice | no | EFA-010, EFA-041, EFA-042 |
 | LTMLE, longitudinal contrasts and SDR | no | B4 intervals withheld after truncation | memory refusal worked | 50k × 6 visits, 10k × 100 timing | B4 |
-| Longitudinal MSM, blip and structural methods | no | unidentified blip and conditional undercoverage | recoding bypasses refusal, sparse risk absent at fit | no | EFA-016, EFA-048, B4 |
+| Longitudinal MSM, blip and structural methods | no | unidentified blip and conditional undercoverage | recoding bypasses refusal, sparse risk absent at fit | no | EFA-016, EFA-048, EFA-050, B4 |
 | Longitudinal policies, pooled and deep models | no | scope table only for many routes | incomplete | no | D |
 | Discrete survival and competing risks | no | horizon and weighted target checks | selection advice fails, evidence overextended | pilot 10k × 100 | EFA-009, EFA-037, EFA-038 |
 | Continuous survival, competing risks and RMST | no | two supported risks can collapse to the later one | duplicate time keys | 100k × 1, four event times | EFA-014 |
@@ -2238,6 +2239,38 @@ head -3 tests/canonical/cvtmle_fold/summary.csv
 
 ---
 
+### EFA-050: A supported SNMM interval directs GLM users to an unavailable learner check
+
+- **Severity:** S3
+- **Confidence:** confirmed
+- **Lens:** seam
+- **Area:** LONG
+- **Component:** StructuralNestedMean, interval support reason and nuisance assessment
+- **Location:** `src/cleverly/_support.py:1550–1555,3502–3511`, `src/cleverly/assessment.py:680–716`, `src/cleverly/longitudinal/structural.py:967–971`.
+
+**What is wrong.** The interval tells users that their learner fits must converge fast enough and says “check them with result.assess().” For a structural model with ordinary GLMs the assessment has no held-out nuisance report. It redirects to an empty learner record and a count of constant classifications. Neither shows whether the outcome regressions predict well.
+
+**Why it is wrong.** The [general guidance](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/nuisance-learners.md#L653-L658) repeats that instruction. The [method reference](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/structural-dynamic-effects.md#L562-L570) accurately documents the redirect. The inconsistency is in the guidance on the interval itself. Predictive checks can reveal problems but cannot certify a convergence rate.
+
+**Reproduction.** On the [fixed balanced panel](external-follow-up-audit/briefs/R-sn-assess.md) with 2,000 observations, fit two treatment nodes with five folds and seed 165404. From the audit checkout at `cfe7b784d25767c2b1d0fadeb103c307d7453608` run `python -B reviews/X165-assess.py` with the pinned library. Compare
+
+```python
+result.estimates["blip[A2:1:A1]"].support.reason
+result.assess().validation["nuisance_models"]
+result.structural_diagnostics.learner_diagnostics
+result.structural_diagnostics.n_constant_fits
+```
+
+**Observed and expected.** [Records 2–5](external-follow-up-audit/runs/R-sn-assess/assess.jsonl#L2-L5) show the supported G42.two_nodes prompt, an explicit `unavailable` result, zero learner records and zero constant fits. Treatment predictions remain available. The wrapped learner produced ten inner risk records under the same split. The [LTMLE control](external-follow-up-audit/runs/R-sn-assess/assess.jsonl#L10-L13) returned actual held-out losses. All five controls passed. The prompt should name the structural checks and explain which learner checks remain with the analyst.
+
+**Impact.** An analyst following the instruction cannot assess the outcome GLMs there. The assessment explicitly records the omission. It makes no false success claim.
+
+**Suggested fix.** Use a structural-specific rate caveat and align the nuisance guide. Explain the limited diagnostics for plain GLMs and distinguish inner learner risks from an outer validation report.
+
+**Related.** EFA-048 concerns sparse coverage. This interface discrepancy also occurs with balanced treatment histories.
+
+---
+
 ### EFA-044: Rounding makes a dose support floor appear smaller than itself
 
 - **Severity:** S4
@@ -2797,7 +2830,7 @@ The six-column table below enumerates every expanded row at `src/cleverly/_suppo
 | G29.g2_g5 | parametric_gformula · end_of_study/regimens/rule/static/stochastic/tilt · gaussian/unbounded · complete · 2/2/2 · none · in_sample · iid · - · O77 · point/wald score classes pinned | parametric-gformula (2000/4000/8000/32000 · exact 2000/4000/8000/32000) · 18 cells starting interval_calibration/nice_g2_contrast__correctly_specified, inter… | W N A Y H | key | — |
 | G29.g3 | parametric_gformula · competing/regimens/static · binomial · censoring · 2/2/2/2 · none · in_sample · iid · - · O62 · point/wald score classes pinned | parametric-gformula (2000/4000/8000/32000 · exact 2000/4000/8000) · 9 cells starting interval_calibration/nice_g3_contrast_h4__correctly_specified, in… | W N A M H | key | — |
 | G29.g4 | parametric_gformula · end_of_study/mtp/regimens/rule/static · gaussian/unbounded · complete · continuous/continuous/continuous · none · in_sample · iid · - · O62 · point/wald score classes pinned | parametric-gformula (2000/4000/8000/32000 · exact 2000/4000/8000) · 9 cells starting interval_calibration/nice_g4_contrast__correctly_specified, inter… | W N A Y H | key | — |
-| G42.two_nodes | snmm · blips/end_of_study/regimens/static · gaussian/unbounded · complete · 2/2 · none · cross_fitted · iid · - · O83 · point/wald | structural-nested-mean (500/1000/2000/4000/8000/16000 · exact 500/2000/8000), structural-nested-mean-repeated (500/2000/8000 · exact 500/2000/8000) · 60 cells starting interval_calibration/s2_ate_r11__correctly_specified, interval_ca… | W N A F Y H | shifted binary modifier and sparse second decision | EFA-016, EFA-048 |
+| G42.two_nodes | snmm · blips/end_of_study/regimens/static · gaussian/unbounded · complete · 2/2 · none · cross_fitted · iid · - · O83 · point/wald | structural-nested-mean (500/1000/2000/4000/8000/16000 · exact 500/2000/8000), structural-nested-mean-repeated (500/2000/8000 · exact 500/2000/8000) · 60 cells starting interval_calibration/s2_ate_r11__correctly_specified, interval_ca… | W N A F Y H | shifted binary modifier, sparse second decision and assessment prompt | EFA-016, EFA-048, EFA-050 |
 | G42.three_nodes | snmm · blips/end_of_study/regimens/static · gaussian/unbounded · complete · 2/2/2 · none · cross_fitted · iid · - · O83 · point/wald | structural-nested-mean (500/1000/2000/4000/8000/16000 · exact 2000) · 6 cells starting interval_calibration/s3_ate_r101__correctly_specified, interval_c… | W N A F Y H | key | — |
 | G42.categorical | snmm · blips/end_of_study/regimens/static · gaussian/unbounded · complete · 3/3 · none · cross_fitted · iid · - · O83 · point/wald | structural-nested-mean (500/1000/2000/4000/8000/16000 · exact 1000/2000/4000/16000) · 13 cells starting interval_calibration/k_ate_r12__correctly_specified, interval_cal… | W N A F Y H | key | — |
 | G42.dose | snmm · blips/end_of_study/regimens/static · gaussian/unbounded · complete · continuous/continuous · none · cross_fitted · iid · - · O83 · point/wald | structural-nested-mean (500/1000/2000/4000/8000/16000 · exact 500/2000/8000) · 11 cells starting interval_calibration/c_ate_dose_high__correctly_specified, interv… | W N A F Y H | key | — |
