@@ -1,0 +1,177 @@
+F_is 20; NMIN 200; candidates 32
+
+b -1.0 br0.00   : bar fails 2 ['arm stratum 0.9503 lo99 0.934', 'con stratum 0.9479 lo99 0.931'] | over>1.10 0 [] | mean SE/SD 1.0002 | B-1 readings under 0.90: 2 lowest [(0.602, 'scale_IS:ey1'), (0.633, 'scale_IS:ate'), (0.941, 'scale_L0.0065_id:ey1'), (0.974, 'scale_L0.0065_id:ate'), (0.977, 'scale_noise30:ate')]
+    need A3:ate[1.0 vs 0.0]               R_reg  8400 cov 0.95 ratio 0.974 -> supported N 1200 R 1200
+    need A3:ey[0.0]                       R_reg  8400 cov 0.943 ratio 0.983 -> supported N 2000 R 2000
+    need A3:ey[1.0]                       R_reg  8400 cov 0.963 ratio 1.04 -> supported N 800 R 800
+    need A3_0.12:ate[1.0 vs 0.0]          R_reg  9200 cov 0.933 ratio 0.978 -> supported N 6000 R 6000
+    need A3_0.12:ate[2.0 vs 0.0]          R_reg  9200 cov 0.953 ratio 0.966 -> supported N 1200 R 1200
+    need A3_0.12:ey[0.0]                  R_reg  9200 cov 0.943 ratio 0.974 -> supported N 2000 R 2000
+    need A3_0.12:ey[1.0]                  R_reg  9200 cov 0.945 ratio 0.983 -> supported N 1600 R 1600
+    need A3_0.12:ey[2.0]                  R_reg  9200 cov 0.94 ratio 0.955 -> supported N 2800 R 2800
+    need ATT30_0.6_noid:att               R_reg  4000 cov 0.948 ratio 1.021 -> supported N 1600 R 1600
+    need ATT30_0.8_noid:att               R_reg  4000 cov 0.962 ratio 1.004 -> supported N 1200 R 1200
+    need ATT30_0.9_noid:att               R_reg  4000 cov 0.941 ratio 0.98 -> supported N 2400 R 2800
+    need IS_S0.03_3:att                   R_reg  8800 cov 0.963 ratio 1.024 -> supported N 800 R 800
+    need IS_S0.03_3:ey0                   R_reg  8800 cov 0.957 ratio 1.029 -> supported N 800 R 800
+    need IS_iid_equal100_noid:ate         R_reg  7600 cov 0.94 ratio 0.962 -> supported N 2800 R 3200
+    need IS_iid_equal100_noid:att         R_reg  7600 cov 0.943 ratio 0.973 -> supported N 2000 R 2400
+    need IS_iid_equal100_noid:ey0         R_reg  7600 cov 0.95 ratio 0.983 -> supported N 1200 R 1200
+    need IS_iid_equal100_noid:ey1         R_reg  7600 cov 0.947 ratio 1.001 -> supported N 1600 R 2000
+    need L0.02_id:ate                     R_reg 10400 cov 0.937 ratio 1.01 -> supported N 3600 R 4400
+    need L0.02_id:ey0                     R_reg 10400 cov 0.952 ratio 0.981 -> supported N 2000 R 2400
+    need L0.02_id:ey1                     R_reg 10400 cov 0.943 ratio 1.017 -> supported N 2000 R 2800
+    need L0.02_noid:ate                   R_reg  6000 cov 0.968 ratio 1.004 -> supported N 400 R 800
+    need L0.02_noid:ey1                   R_reg  6000 cov 0.97 ratio 0.991 -> supported N 400 R 800
+    need L0.04_id:ate                     R_reg  4000 cov 0.97 ratio 1.081 -> supported N 400 R 800
+    need L0.12_id:ate                     R_reg  4000 cov 0.945 ratio 0.995 -> supported N 2000 R 2000
+    need L0.12_id:ey0                     R_reg  4000 cov 0.948 ratio 0.989 -> supported N 2000 R 2000
+    need SATT0.02_3:att                   R_reg  9200 cov 0.976 ratio 1.112 -> supported N 400 R 800
+    need iid_equal100:ate                 R_reg  8000 cov 0.957 ratio 0.976 -> supported N 2000 R 2400
+    need iid_equal100:ey0                 R_reg  8000 cov 0.948 ratio 0.985 -> supported N 2000 R 2400
+    need iid_equal100:ey1                 R_reg  8000 cov 0.965 ratio 1.056 -> supported N 800 R 1200
+    need scale_IS:ate                     R_reg  2000 cov 0.95 ratio 0.969 -> supported N 3600 R 3600
+    need scale_IS:ey1                     R_reg  2000 cov 0.948 ratio 0.97 -> supported N 4000 R 4000
+    need scale_L0.0065_id:ate             R_reg  2000 cov 0.955 ratio 0.987 -> supported N 1600 R 1600
+    need scale_L0.0065_id:ey1             R_reg  2000 cov 0.947 ratio 0.982 -> supported N 2000 R 2000
+    need scale_L0.0065_noid:ate           R_reg  2000 cov 0.963 ratio 1.009 -> supported N 1200 R 1200
+    need scale_L0.0065_noid:ey1           R_reg  2000 cov 0.958 ratio 1.011 -> supported N 1200 R 1200
+    need scale_noise30:ate                R_reg  2000 cov 0.958 ratio 0.994 -> supported N 1600 R 2000
+    need scale_noise30:ey1                R_reg  2000 cov 0.963 ratio 1.005 -> supported N 1200 R 1600
+    need scale_rigidQ:ate                 R_reg  2000 cov 0.962 ratio 1.031 -> supported N 800 R 800
+    need scale_rigidQ:ey1                 R_reg  2000 cov 0.962 ratio 1.031 -> supported N 800 R 800
+
+b -1.0 br1.21   : bar fails 0 [] | over>1.10 0 [] | mean SE/SD 1.0045 | B-1 readings under 0.90: 2 lowest [(0.593, 'scale_IS:ate'), (0.666, 'scale_IS:ey1'), (0.99, 'A3_0.12:ate[1.0 vs 0.0]'), (0.991, 'scale_noise30:ate'), (0.993, 'scale_L0.0065_id:ey1')]
+
+b -1.0 br2.42   : bar fails 0 [] | over>1.10 0 [] | mean SE/SD 1.0087 | B-1 readings under 0.90: 2 lowest [(0.539, 'scale_IS:ey1'), (0.673, 'scale_IS:ate'), (0.968, 'scale_noise30:ate'), (0.99, 'A3_0.12:ate[1.0 vs 0.0]'), (0.993, 'scale_noise30:ey1')]
+
+b -1.0 k1hi1.21 : bar fails 0 [] | over>1.10 0 [] | mean SE/SD 1.0038 | B-1 readings under 0.90: 2 lowest [(0.686, 'scale_IS:ate'), (0.688, 'scale_IS:ey1'), (0.99, 'A3_0.12:ate[1.0 vs 0.0]'), (0.99, 'scale_L0.0065_noid:ate'), (0.992, 'scale_noise30:ate')]
+
+b -1.0 k1hi2.42 : bar fails 0 [] | over>1.10 0 [] | mean SE/SD 1.0074 | B-1 readings under 0.90: 2 lowest [(0.551, 'scale_IS:ey1'), (0.695, 'scale_IS:ate'), (0.97, 'scale_noise30:ate'), (0.99, 'A3_0.12:ate[1.0 vs 0.0]'), (0.994, 'scale_noise30:ey1')]
+
+b -1.0 rt1.21   : bar fails 1 ['con stratum 0.9499 lo99 0.934'] | over>1.10 0 [] | mean SE/SD 1.0017 | B-1 readings under 0.90: 2 lowest [(0.599, 'scale_IS:ate'), (0.727, 'scale_IS:ey1'), (0.946, 'scale_L0.0065_id:ey1'), (0.981, 'scale_noise30:ate'), (0.986, 'scale_L0.0065_id:ate')]
+
+b -1.0 rt2.42   : bar fails 0 [] | over>1.10 0 [] | mean SE/SD 1.0032 | B-1 readings under 0.90: 2 lowest [(0.646, 'scale_IS:ey1'), (0.684, 'scale_IS:ate'), (0.963, 'scale_L0.0065_id:ey1'), (0.967, 'scale_noise30:ate'), (0.989, 'scale_L0.0065_id:ate')]
+
+b -1.0 tr2.42   : bar fails 0 [] | over>1.10 0 [] | mean SE/SD 1.0037 | B-1 readings under 0.90: 2 lowest [(0.654, 'scale_IS:ey1'), (0.662, 'scale_IS:ate'), (0.94, 'scale_L0.0065_id:ey1'), (0.971, 'scale_noise30:ate'), (0.982, 'scale_L0.0065_id:ate')]
+
+b -0.5 br0.00   : bar fails 1 ['con stratum 0.9499 lo99 0.934'] | over>1.10 0 [] | mean SE/SD 1.0049 | B-1 readings under 0.90: 2 lowest [(0.785, 'scale_IS:ey1'), (0.809, 'scale_IS:ate'), (0.968, 'scale_L0.0065_id:ey1'), (0.983, 'scale_L0.0065_id:ate'), (0.989, 'scale_noise30:ate')]
+
+b -0.5 br1.21   : bar fails 0 [] | over>1.10 0 [] | mean SE/SD 1.0092 | B-1 readings under 0.90: 2 lowest [(0.763, 'scale_IS:ate'), (0.83, 'scale_IS:ey1'), (0.99, 'scale_noise30:ate'), (0.997, 'scale_L0.0065_id:ey1'), (0.998, 'scale_L0.0065_noid:ate')]
+
+b -0.5 br2.42   : bar fails 0 [] | over>1.10 0 [] | mean SE/SD 1.0134 | B-1 readings under 0.90: 2 lowest [(0.753, 'scale_IS:ey1'), (0.766, 'scale_IS:ate'), (0.994, 'scale_noise30:ate'), (0.998, 'scale_L0.0065_noid:ate'), (0.999, 'A3_0.12:ate[1.0 vs 0.0]')]
+
+b -0.5 k1hi1.21 : bar fails 0 [] | over>1.10 0 [] | mean SE/SD 1.0085 | B-1 readings under 0.90: 2 lowest [(0.789, 'scale_IS:ey1'), (0.848, 'scale_IS:ate'), (0.99, 'scale_noise30:ate'), (0.991, 'scale_L0.0065_noid:ate'), (0.997, 'scale_L0.0065_id:ey1')]
+
+b -0.5 k1hi2.42 : bar fails 0 [] | over>1.10 0 [] | mean SE/SD 1.0120 | B-1 readings under 0.90: 2 lowest [(0.788, 'scale_IS:ey1'), (0.849, 'scale_IS:ate'), (0.99, 'scale_noise30:ate'), (0.997, 'scale_L0.0065_noid:ate'), (0.999, 'A3_0.12:ate[1.0 vs 0.0]')]
+
+b -0.5 rt1.21   : bar fails 0 [] | over>1.10 0 [] | mean SE/SD 1.0064 | B-1 readings under 0.90: 2 lowest [(0.738, 'scale_IS:ate'), (0.758, 'scale_IS:ey1'), (0.976, 'scale_L0.0065_id:ey1'), (0.978, 'scale_L0.0065_id:ate'), (0.996, 'scale_noise30:ate')]
+
+b -0.5 rt2.42   : bar fails 0 [] | over>1.10 0 [] | mean SE/SD 1.0079 | B-1 readings under 0.90: 2 lowest [(0.706, 'scale_IS:ate'), (0.788, 'scale_IS:ey1'), (0.986, 'scale_L0.0065_id:ey1'), (0.993, 'scale_L0.0065_id:ate'), (0.994, 'scale_noise30:ate')]
+
+b -0.5 tr2.42   : bar fails 0 [] | over>1.10 0 [] | mean SE/SD 1.0084 | B-1 readings under 0.90: 2 lowest [(0.689, 'scale_IS:ate'), (0.764, 'scale_IS:ey1'), (0.972, 'scale_L0.0065_id:ey1'), (0.981, 'scale_L0.0065_id:ate'), (0.987, 'scale_noise30:ate')]
+
+b +0.0 br0.00   : bar fails 0 [] | over>1.10 0 [] | mean SE/SD 1.0096 | B-1 readings under 0.90: 1 lowest [(0.838, 'scale_IS:ate'), (0.941, 'scale_IS:ey1'), (0.99, 'scale_L0.0065_id:ey1'), (0.996, 'scale_noise30:ate'), (0.997, 'scale_L0.0065_id:ate')]
+
+b +0.0 br1.21   : bar fails 0 [] | over>1.10 0 [] | mean SE/SD 1.0139 | B-1 readings under 0.90: 2 lowest [(0.865, 'scale_IS:ey1'), (0.878, 'scale_IS:ate'), (0.999, 'A3_0.12:ate[1.0 vs 0.0]'), (0.999, 'scale_L0.0065_noid:ate'), (0.999, 'scale_noise30:ate')]
+
+b +0.0 br2.42   : bar fails 0 [] | over>1.10 1 ['L0.04_id:ate r 1.149'] | mean SE/SD 1.0180 | B-1 readings under 0.90: 2 lowest [(0.86, 'scale_IS:ey1'), (0.887, 'scale_IS:ate'), (0.999, 'A3_0.12:ate[1.0 vs 0.0]'), (0.999, 'scale_noise30:ate'), (0.999, 'scale_L0.0065_noid:ate')]
+    need A3:ate[1.0 vs 0.0]               R_reg  8400 cov 0.95 ratio 0.975 -> supported N 1200 R 1200
+    need A3:ey[0.0]                       R_reg  8400 cov 0.943 ratio 0.983 -> supported N 2000 R 2000
+    need A3:ey[1.0]                       R_reg  8400 cov 0.963 ratio 1.04 -> supported N 800 R 800
+    need A3_0.12:ate[1.0 vs 0.0]          R_reg  9200 cov 0.935 ratio 0.979 -> supported N 4800 R 4800
+    need A3_0.12:ate[2.0 vs 0.0]          R_reg  9200 cov 0.953 ratio 0.968 -> supported N 1200 R 1200
+    need A3_0.12:ey[0.0]                  R_reg  9200 cov 0.943 ratio 0.974 -> supported N 2000 R 2000
+    need A3_0.12:ey[1.0]                  R_reg  9200 cov 0.945 ratio 0.984 -> supported N 1600 R 1600
+    need A3_0.12:ey[2.0]                  R_reg  9200 cov 0.94 ratio 0.957 -> supported N 2800 R 2800
+    need ATT30_0.6_noid:att               R_reg  4000 cov 0.948 ratio 1.024 -> supported N 1200 R 1200
+    need ATT30_0.8_noid:att               R_reg  4000 cov 0.962 ratio 1.009 -> supported N 800 R 800
+    need ATT30_0.9_noid:att               R_reg  4000 cov 0.945 ratio 0.991 -> supported N 1600 R 2000
+    need IS_S0.03_3:att                   R_reg  8800 cov 0.963 ratio 1.027 -> supported N 800 R 800
+    need IS_S0.03_3:ey0                   R_reg  8800 cov 0.957 ratio 1.029 -> supported N 800 R 800
+    need IS_iid_equal100_noid:ate         R_reg  7600 cov 0.94 ratio 0.965 -> supported N 2800 R 3200
+    need IS_iid_equal100_noid:att         R_reg  7600 cov 0.944 ratio 0.979 -> supported N 2000 R 2400
+    need IS_iid_equal100_noid:ey0         R_reg  7600 cov 0.952 ratio 0.985 -> supported N 1200 R 1200
+    need IS_iid_equal100_noid:ey1         R_reg  7600 cov 0.948 ratio 1.003 -> supported N 1200 R 1600
+    need L0.02_id:ate                     R_reg 10400 cov 0.953 ratio 1.097 -> supported N 1200 R 1600
+    need L0.02_id:ey0                     R_reg 10400 cov 0.965 ratio 1.04 -> supported N 800 R 1200
+    need L0.02_id:ey1                     R_reg 10400 cov 0.949 ratio 1.104 -> supported N 1200 R 1600
+    need L0.02_noid:ate                   R_reg  6000 cov 0.976 ratio 1.022 -> supported N 400 R 800
+    need L0.02_noid:ey1                   R_reg  6000 cov 0.972 ratio 1.01 -> supported N 400 R 800
+    need L0.04_id:ate                     R_reg  4000 cov 0.978 ratio 1.149 -> supported N 400 R 800
+    need L0.12_id:ate                     R_reg  4000 cov 0.952 ratio 1.048 -> supported N 1200 R 1200
+    need L0.12_id:ey0                     R_reg  4000 cov 0.963 ratio 1.043 -> supported N 800 R 800
+    need SATT0.02_3:att                   R_reg  9200 cov 0.981 ratio 1.129 -> supported N 400 R 800
+    need iid_equal100:ate                 R_reg  8000 cov 0.962 ratio 1.0 -> supported N 1200 R 1600
+    need iid_equal100:ey0                 R_reg  8000 cov 0.955 ratio 1.008 -> supported N 1200 R 1600
+    need iid_equal100:ey1                 R_reg  8000 cov 0.967 ratio 1.081 -> supported N 800 R 1200
+    need scale_IS:ate                     R_reg  2000 cov 0.95 ratio 0.983 -> supported N 2400 R 2400
+    need scale_IS:ey1                     R_reg  2000 cov 0.95 ratio 0.984 -> supported N 2400 R 2400
+    need scale_L0.0065_id:ate             R_reg  2000 cov 0.963 ratio 1.04 -> supported N 800 R 800
+    need scale_L0.0065_id:ey1             R_reg  2000 cov 0.958 ratio 1.035 -> supported N 800 R 800
+    need scale_L0.0065_noid:ate           R_reg  2000 cov 0.967 ratio 1.023 -> supported N 1200 R 1200
+    need scale_L0.0065_noid:ey1           R_reg  2000 cov 0.96 ratio 1.025 -> supported N 1200 R 1200
+    need scale_noise30:ate                R_reg  2000 cov 0.962 ratio 1.009 -> supported N 1200 R 1600
+    need scale_noise30:ey1                R_reg  2000 cov 0.97 ratio 1.021 -> supported N 800 R 1200
+    need scale_rigidQ:ate                 R_reg  2000 cov 0.963 ratio 1.045 -> supported N 800 R 800
+    need scale_rigidQ:ey1                 R_reg  2000 cov 0.963 ratio 1.045 -> supported N 800 R 800
+
+b +0.0 k1hi1.21 : bar fails 0 [] | over>1.10 0 [] | mean SE/SD 1.0132 | B-1 readings under 0.90: 2 lowest [(0.79, 'scale_IS:ate'), (0.88, 'scale_IS:ey1'), (0.999, 'A3_0.12:ate[1.0 vs 0.0]'), (0.999, 'scale_noise30:ate'), (0.999, 'scale_L0.0065_noid:ate')]
+
+b +0.0 k1hi2.42 : bar fails 0 [] | over>1.10 0 [] | mean SE/SD 1.0167 | B-1 readings under 0.90: 1 lowest [(0.897, 'scale_IS:ate'), (0.94, 'scale_IS:ey1'), (0.997, 'scale_noise30:ate'), (0.998, 'scale_L0.0065_noid:ate'), (0.999, 'A3_0.12:ate[1.0 vs 0.0]')]
+
+b +0.0 rt1.21   : bar fails 0 [] | over>1.10 0 [] | mean SE/SD 1.0111 | B-1 readings under 0.90: 2 lowest [(0.882, 'scale_IS:ate'), (0.887, 'scale_IS:ey1'), (0.991, 'scale_L0.0065_id:ey1'), (0.998, 'scale_noise30:ate'), (0.999, 'scale_L0.0065_id:ate')]
+
+b +0.0 rt2.42   : bar fails 0 [] | over>1.10 0 [] | mean SE/SD 1.0126 | B-1 readings under 0.90: 1 lowest [(0.899, 'scale_IS:ate'), (0.913, 'scale_IS:ey1'), (0.992, 'scale_L0.0065_id:ey1'), (0.999, 'A3_0.12:ate[1.0 vs 0.0]'), (0.999, 'scale_L0.0065_id:ate')]
+
+b +0.0 tr2.42   : bar fails 0 [] | over>1.10 0 [] | mean SE/SD 1.0131 | B-1 readings under 0.90: 2 lowest [(0.839, 'scale_IS:ey1'), (0.898, 'scale_IS:ate'), (0.983, 'scale_L0.0065_id:ey1'), (0.997, 'scale_noise30:ate'), (0.998, 'scale_L0.0065_id:ate')]
+
+b +1.0 br0.00   : bar fails 0 [] | over>1.10 0 [] | mean SE/SD 1.0189 | B-1 readings under 0.90: 0 lowest [(0.97, 'scale_IS:ey1'), (0.977, 'scale_IS:ate'), (0.998, 'scale_L0.0065_id:ey1'), (0.999, 'A3_0.12:ate[1.0 vs 0.0]'), (1.0, 'scale_L0.0065_id:ate')]
+
+b +1.0 br1.21   : bar fails 0 [] | over>1.10 1 ['L0.04_id:ate r 1.145'] | mean SE/SD 1.0231 | B-1 readings under 0.90: 0 lowest [(0.972, 'scale_IS:ey1'), (0.978, 'scale_IS:ate'), (0.999, 'A3_0.12:ate[1.0 vs 0.0]'), (1.0, 'scale_noise30:ate'), (1.0, 'scale_L0.0065_noid:ey1')]
+
+b +1.0 br2.42   : bar fails 0 [] | over>1.10 1 ['L0.04_id:ate r 1.168'] | mean SE/SD 1.0272 | B-1 readings under 0.90: 0 lowest [(0.945, 'scale_IS:ey1'), (0.968, 'scale_IS:ate'), (0.999, 'A3_0.12:ate[1.0 vs 0.0]'), (1.0, 'scale_L0.0065_noid:ey1'), (1.0, 'scale_noise30:ate')]
+
+b +1.0 k1hi1.21 : bar fails 0 [] | over>1.10 1 ['SATT0.02_3:att r 1.145'] | mean SE/SD 1.0225 | B-1 readings under 0.90: 0 lowest [(0.952, 'scale_IS:ey1'), (0.977, 'scale_IS:ate'), (0.999, 'A3_0.12:ate[1.0 vs 0.0]'), (1.0, 'scale_L0.0065_noid:ate'), (1.0, 'scale_noise30:ate')]
+
+b +1.0 k1hi2.42 : bar fails 0 [] | over>1.10 1 ['SATT0.02_3:att r 1.145'] | mean SE/SD 1.0259 | B-1 readings under 0.90: 0 lowest [(0.966, 'scale_IS:ey1'), (0.971, 'scale_IS:ate'), (0.999, 'A3_0.12:ate[1.0 vs 0.0]'), (1.0, 'scale_noise30:ate'), (1.0, 'scale_L0.0065_noid:ey1')]
+
+b +1.0 rt1.21   : bar fails 0 [] | over>1.10 0 [] | mean SE/SD 1.0204 | B-1 readings under 0.90: 0 lowest [(0.971, 'scale_IS:ate'), (0.986, 'scale_IS:ey1'), (0.999, 'A3_0.12:ate[1.0 vs 0.0]'), (0.999, 'scale_L0.0065_id:ey1'), (1.0, 'scale_noise30:ate')]
+
+b +1.0 rt2.42   : bar fails 0 [] | over>1.10 0 [] | mean SE/SD 1.0219 | B-1 readings under 0.90: 0 lowest [(0.971, 'scale_IS:ey1'), (0.98, 'scale_IS:ate'), (0.999, 'A3_0.12:ate[1.0 vs 0.0]'), (0.999, 'scale_L0.0065_id:ey1'), (1.0, 'scale_L0.0065_noid:ate')]
+
+b +1.0 tr2.42   : bar fails 0 [] | over>1.10 0 [] | mean SE/SD 1.0224 | B-1 readings under 0.90: 0 lowest [(0.97, 'scale_IS:ate'), (0.971, 'scale_IS:ey1'), (0.999, 'A3_0.12:ate[1.0 vs 0.0]'), (0.999, 'scale_L0.0065_id:ey1'), (1.0, 'scale_L0.0065_id:ate')]
+
+summary (b, shape, bar fails, over-width, B-1 shortfalls, mean SE/SD):
+   (1.0, 'br0.00', 0, 0, 0, 1.01894680976434)
+   (1.0, 'rt1.21', 0, 0, 0, 1.020409820782329)
+   (1.0, 'rt2.42', 0, 0, 0, 1.0218609778193244)
+   (1.0, 'tr2.42', 0, 0, 0, 1.0223692404121936)
+   (1.0, 'k1hi1.21', 0, 1, 0, 1.0224500209238745)
+   (1.0, 'br1.21', 0, 1, 0, 1.0231212904610678)
+   (1.0, 'k1hi2.42', 0, 1, 0, 1.0258874047440139)
+   (1.0, 'br2.42', 0, 1, 0, 1.027214000308809)
+   (-1.0, 'br0.00', 2, 0, 2, 1.0001759082308939)
+   (-1.0, 'rt1.21', 1, 0, 2, 1.0016862912052766)
+   (-1.0, 'rt2.42', 0, 0, 2, 1.003183515826929)
+   (-1.0, 'tr2.42', 0, 0, 2, 1.003708829000084)
+   (-1.0, 'k1hi1.21', 0, 0, 2, 1.0038038372784457)
+   (-1.0, 'br1.21', 0, 0, 2, 1.0044985415628422)
+   (-0.5, 'br0.00', 1, 0, 2, 1.0049241637794788)
+   (-0.5, 'rt1.21', 0, 0, 2, 1.0064221799304378)
+   (-1.0, 'k1hi2.42', 0, 0, 2, 1.0073577239705802)
+   (-0.5, 'rt2.42', 0, 0, 2, 1.007907389192341)
+   (-0.5, 'tr2.42', 0, 0, 2, 1.0084282767119002)
+   (-0.5, 'k1hi1.21', 0, 0, 2, 1.0085194755190436)
+   (-1.0, 'br2.42', 0, 0, 2, 1.0087294391408264)
+   (-0.5, 'br1.21', 0, 0, 2, 1.0092080874478606)
+   (0.0, 'br0.00', 0, 0, 1, 1.0096347544483717)
+   (0.0, 'rt1.21', 0, 0, 2, 1.0111207656749877)
+   (-0.5, 'k1hi2.42', 0, 0, 2, 1.0120429681312937)
+   (0.0, 'rt2.42', 0, 0, 1, 1.0125943036769671)
+   (0.0, 'tr2.42', 0, 0, 2, 1.0131108773028605)
+   (0.0, 'k1hi1.21', 0, 0, 2, 1.0131984426582252)
+   (-0.5, 'br2.42', 0, 0, 2, 1.0134029656800072)
+   (0.0, 'br1.21', 0, 0, 2, 1.0138811226354896)
+   (0.0, 'k1hi2.42', 0, 0, 1, 1.0166924159650004)
+   (0.0, 'br2.42', 0, 1, 2, 1.01804099612507)

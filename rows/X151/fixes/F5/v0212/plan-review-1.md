@@ -380,3 +380,37 @@ for c, rows in sorted(res.items()):
     a = np.array(rows, float); b = a[:, 0] == 1
     print(c, len(a), b.mean(), np.mean(a[:, 2] == 0), np.median(a[b, 1]) if b.any() else None)
 ```
+
+## Remediation (plan rev 2)
+
+| finding | adopted or rejected | section changed | reason, where not adopted as written |
+| --- | --- | --- | --- |
+| C-1 | adopted | 4.4, 5.6 step 2, 6.4, card O-3 | |
+| C-2 (I11 severity) | adopted | 2 (I11), 8 item 1 | |
+| C-3 (I12) | adopted | 2 (I12), 8 item 3 | |
+| B-1 | adopted | 5.6 step 1 (b), 5.7, 6.2-6.4 | The dev read shows the constraint binds only on scale_IS at F_is = 160 (`out/sel2_160.txt`); the held read finds the departures (scale_rigidQ on every candidate), so the guide's extended pilot (5.7) and card O-4 carry the rest. Cells are also sized at target (guide rule; `out/targetsize.txt`): the scale cells move from 2,000 to 2,400-3,600 |
+| B-2 | adopted | 2, 5.3 (block C table), 5.8 | Every family carrying a ledger key is fitted, plus `*_fixed_bounds`. Stacked main fits time at 0.02-0.03 s (`pilot-timing.csv`); `drtmle_known` at 0.74-0.87 s dominates, so C costs about 25 core-h, not 10 |
+| M-1 | adopted | 5.4, 5.5, 5.6 step 1 (i) and step 6 | Owned clauses rank eligible candidates rather than bar them: over-width falls with width, so a bar on it cannot pick a wider candidate, and a red it cannot clear goes to O-2 or its route. U = 1.10 stays as a guard on S′ and W, with the K0 note |
+| M-2 | adopted, different form | 4.3, 5.2 | The factor is m = 1 + 2A + b·B, not (1 + 2A) + b·(2A − B). HC3 over HC0 is 1 + 2A; the unbiased level is 1 + 2A − B; so HC3 − HC2 = B. With b·B, b = −1 is unbiased and b = 0 the jackknife, as unweighted. The review's form at b = −1 gives 1 + B over HC0, which leaves a relative bias of about 2(B − A) against the truth (zero at w ≡ 1, nonzero whenever A ≠ B). Both agree at w ≡ 1. Witness: a weighted delete-one refit, as asked |
+| M-3 | adopted | 3, 4.2 | K1 is redefined as κ(1/c_fac − 1/(df_ref + 1))₊ with df_ref the shipped min(F1 df, c_lab − 1). That is the review's derived form and the `rt` shape, exact on S, so S′ is not needed for K. The F1-only form is bracketed on S (`rt`, `k1hi`): same verdicts at κ = 2.42 for every b; at κ = 1.21 they differ only at b = −1 (contrast stratum). D6's A1 failure is cited |
+| M-4 | adopted | 4.2, 5.3 (C-e), 9 (O-2) | K2 is dropped from the candidates: it has no derivation and jumps at 40. It is measured only for O-2. K1 is continuous at 40 to first order (4.2). The sparse-arm few-cluster law at J ∈ {6, 10, 20} is an eligibility witness for every shape |
+| M-5 | adopted | 6.3, 6.4; V5 removed | Simulated at the at-target N: b = 0 K0 F_is 160, product 0.612, simulation 0.251; b = −1 K1, 0.195 / 0.125 (`out/joint2_target.txt`). The simulation can read below the product because it carries the pilot's own uncertainty as well as the EY1-ATE correlation |
+| M-6 | adopted | 2.1, 8 item 2 | Regimes are corrected (an arm indicator; static regime ≡ arm mean). Learned rule, policies, incremental, MSM, effect modification, treatment observation and intermediate value are labelled below F. Non-discrete treatment and the longitudinal engines are exempt (no arm row count) and documented |
+| S-1 | adopted | 8 item 1 | |
+| S-2 | adopted | 8 item 3 | |
+| S-3 | adopted | 2 (I4), 7 (5e), 8 item 7 | |
+| S-4 | adopted | 4.3 | Extended to every contrast through the delta-method gradient γ_a; s_a is computed in the library, which is why S is refitted (S′) |
+| S-5 | adopted | 5.4 | |
+| S-6 | adopted | 2 (preamble, I5-I9) | I8 is routed: C3 cuts its SE by about 0.03% against an excess of 0.0014-0.0037 |
+| S-7 | adopted | 5.7 | |
+| S-8 | adopted | 4.4, 5.4 | n ≥ 200; below it a reading is unread and listed |
+| S-9 | adopted | 6.4 | `joint2.py` also read the held block for three candidates; that is stated too, and flagged readings file on held plus a fresh extended pilot |
+| m-1 | adopted | 2 (I1) | |
+| m-2 | adopted | 3 ("Where F1's t binds") | |
+| m-3 | adopted | 5.5 | |
+| m-4 | adopted | 6.1 | |
+| m-5 | adopted | 3 (F_is row), 9 (O-3) | |
+| m-6 | no change needed | | The plan already cited `tests/studies/evidence/red_cells.py:1202` |
+| V1-V4 | adopted as decisions | 4.2, 4.3, 4.6, 5.5, 6.1 | |
+| V5 | adopted (removed) | 6.2-6.3 | |
+| O-1 to O-4 | adopted as cards | 9 | O-1 re-costed: step 5 about 70 core-h, cap 86 |
