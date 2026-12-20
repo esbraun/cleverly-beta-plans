@@ -1,6 +1,6 @@
 # One consolidated study re-run for X151 and the external audit fixes
 
-Rev 1, 2026-12-20. Owner: thread "Plan one consolidated study re-run". Plan only: no study
+Rev 2, 2026-12-20 (answers design review 1, `review-1.md`). Owner: thread "Plan one consolidated study re-run". Plan only: no study
 runs from this file until its design review passes and the steps below say so.
 
 ## 1. Decisions
@@ -30,6 +30,10 @@ These are skipped by the replay (`screen_replay.py` `MUST`):
 - the four rows of `tests/canonical/reruns-pending.md` on main: two-phase-tmle,
   clustered-few-cluster-tmle (`ltmle_few_cluster`), adaptive-iptw-pairing,
   few-cluster-adaptive-learners (376 core-h);
+- the two omitted-variable-bound studies and riesz-weak-overlap, which X151's inventory runs
+  unconditionally (`../inventory.md` B1, M6). Their limits read the leverage df, yet a K = 2 replay
+  of the OVB studies was equal. That is direct evidence that a short replay can be blind there
+  (review 1, M4);
 - whatever X151's library PR adds to `reruns-pending.md`. The X151 thread sends the list when the
   PR merges.
 
@@ -48,54 +52,105 @@ own `draw_and_fit` and `generate_property_rows` / `generate_property_artifacts`.
 the whole re-run pin C. A fix that lands after C and moves records is out of this run, and its
 row owns its own reruns.
 
-**What runs.** For each registered study not in `MUST`, refit replicates 0 to K−1 (K = 2) of
-every primary scenario and of every property cell, on the study's own seeds. The property stream
-is limited by wrapping `replication.fit_properties` (filtering keys by `replicate_of`) in every
-loaded module that imported it, so the stream's seeds, cells and code are the study's own. Each
-study runs in a child process with a 30-minute wall limit.
+**What runs.** For each registered study not in `MUST`, the tool refits replicates 0 to K−1
+(K = 2) of every primary scenario and of every property cell, on the study's own seeds.
 
-**Comparison** (`screen_replay.py committed`) against the committed `replicates.parquet` and
-`property-replicates.parquet`, restricted to replicates below K:
+- The property stream is limited by wrapping `replication.fit_properties` (filtering keys by
+  `replicate_of`) in every loaded module that imported it, so the stream's seeds, cells and code
+  are the study's own.
+- The runner's full rows are kept. So are the per-replicate extra artifacts that the runner's
+  `extra_artifacts(rows)` builds from runner-only columns, the property extras that
+  `generate_property_artifacts` returns, and the property failure records (review 1, B1).
+- Each study runs in its own process group, with a 30-minute wall limit that kills the whole
+  group.
+- The final replay runs with `--trace` and one job per study (`sys.monitoring` line events over
+  `src/cleverly` and `tests/studies`), so that `hunks` sees every executed line. Sharding across
+  studies gives the parallelism.
+- The environment is `uv sync --frozen` from C's `uv.lock`, and the same one is used for every
+  shard.
 
-- The key sets must match exactly: scenario or property and cell, replicate, and the lost
-  replicates.
-- Every column the record holds must agree. That includes `ci_lower`, `ci_upper`, `covered`,
-  `rejected` and any status column, not only the estimate and SE, because a df or label change
-  can move an interval with no SE change.
-- Numbers agree within rtol = 1e-9 of the column's largest magnitude. Committed rows come from
-  other machines: on 2026-12-20 the main checkout replayed canonical-drtmle within 1e-13 absolute.
-  X151's smallest known move (the 1.0076 multiplier) is about 4e-3, so the gap between the two is
-  six orders of magnitude. Text and integer columns must be exactly equal.
+**Comparison** (`committed`) runs against the committed `replicates.parquet`,
+`property-replicates.parquet`, extra artifacts and `property-failures.csv`, restricted to
+replicates below K:
 
-**Classification.**
+- Key sets must match exactly. That covers scenario or property and cell, estimand, replicate,
+  and lost replicates.
+- Every column the record holds must agree, not just the estimate and SE: `ci_lower`,
+  `ci_upper`, `covered`, `rejected`, status, warning and exit columns too. A df or label change
+  can move an interval or a status with no SE change.
+- Floats agree per entry, within 1e-9 of the larger of the two entries, plus an absolute floor of
+  1e-12 × the column's median magnitude for entries near zero. Integers, booleans and text must
+  agree exactly (review 1, M1). The tolerance is per entry, not per column maximum, so a 4e-3
+  move on a small entry is caught even in a column whose largest entry is 1e7.
+- Committed rows come from other machines. On 2026-12-20 the main checkout replayed
+  canonical-drtmle within 1e-13 absolute.
 
-| replay result | class | action |
-| --- | --- | --- |
-| both streams equal | unchanged | drop from the re-run |
-| any stream differs, or keys differ | moved | re-run at C |
-| a stream raised, timed out, or is "not replayable" | unknown | re-run at C, unless an adapter added before the run makes it replayable |
+**Classification.** A study is *unchanged* only when every stream, extra and failure comparison
+reads literally `equal` and `hunks` lists nothing for it. Everything else re-runs at C:
 
-**Controls** (run in the same job, and reported):
+- any difference or key mismatch;
+- "not replayable";
+- an extra that aggregates over replicates (it cannot be compared at K);
+- a raise or a timeout;
+- absence from the replay, because `committed` walks the whole registry minus `MUST`
+  (review 1, B2).
 
-- Positive: canonical-drtmle must come out *moved* at C. On 2026-12-20, at X151 head `0492aac8`,
-  its primary `std_error`, `ci_lower` and `ci_upper` and its property `std_error` and `rejected`
-  differed.
-- Negative: known-treatment-mechanism must come out *unchanged* (X151 `known_check.txt`: known-g
-  fits do not move). It was equal on 2026-12-20 at `0492aac8`.
-- If either control fails, the classification is void.
+Shards are one-based (`--shard 1/4` … `4/4`), and a resumed `--out` must name the same source
+and settings or `run` refuses it. Studies with "not replayable" streams re-run. An adapter can
+make a stream replayable before the run, but a code audit alone never clears one, because the
+owner's rule is replay only.
 
-**Rare-event gap.** A change that touches only rare replicates can pass a K = 2 replay. Two
-examples: a sparse-arm label that a study harness refuses as a failed replicate, and a
-floor-dependent label stored in a status column. Before the classification is accepted, every
-*unchanged* study gets a code audit of its runner and property module:
+**Changed code the replay did not exercise (`hunks`, review 1, M2).**
 
-- grep for status gates: `status`, `DataError`, `influence_curve`, `sparse_arm`,
-  `failed_replicates`, and admitted-status sets;
-- check whether any record column carries a label.
+- A K = 2 replay can miss a change that touches only rare replicates, for example a
+  sparse-arm label below a floor or a tie branch.
+- `hunks OUT --base D` takes every changed line of `src/cleverly` and `tests/studies` between D
+  (the dry-pass commit, at which the records were shown equal) and C. A changed module-level
+  constant counts through every line that reads its name.
+- It lists the executable lines that sit in a function the study entered but that the study
+  never ran. A study that never entered the function is not reached by that change.
+- A study with no such line, and equal streams, is unchanged.
+- A study with such lines needs an audit, grouped by function so that one reading covers every
+  study that shares it. Each untaken line is either:
+  - **design-determined**: the branch condition is fixed by the study's declaration (estimator
+    class, a known or estimated mechanism, clusters, weights, estimand, fold scheme), so no
+    replicate of this study can take it. The audit cites the condition and the declaration
+    line; or
+  - **data-dependent**: the branch turns on counts, floors, ties, solver paths or any other
+    property of a draw. The study re-runs.
+- An unresolved line counts as data-dependent. The audit table goes in `result.md`, and the
+  step 4 review checks it.
+- Smoke, 2026-12-20, at X151 head `0492aac8` against base `fce36a9b`: known-treatment-mechanism
+  replayed equal but entered 25 changed functions with untaken lines. For example, `calibrate`
+  and `_calibrated_arm` return early for a known propensity. So it needs this audit and is not
+  dropped automatically. A study that reaches none of the changed code is dropped with no audit.
+- `tests/studies/evidence/` is in the diff, so a change to summary or verdict code that a study
+  calls is caught there too.
 
-A study that gates on status, or records one, is replayed again at K = 20 on the cells whose
-laws have arms or regimes under 60 rows. If it still comes out unchanged it stays dropped;
-otherwise it re-runs. The audit list goes in `result.md`.
+**Controls.** These run in the same job, and every one must hold, or the classification is void
+(review 1, M3):
+
+- *Positive, real:* canonical-drtmle must come out moved. On 2026-12-20, at X151 head
+  `0492aac8`, its primary `std_error`, `ci_lower` and `ci_upper` and its property `std_error` and
+  `rejected` differed.
+- *Mutations* (`controls`, run on copies of the replayed outputs). Each must come out moved:
+  - a ×1.004 SE on the smallest SE entry of a wide-range study (mtp-density-tails);
+  - a flipped text status in a study that records one;
+  - a 4e-3 change in a runner-only column of asymmetric-wald, rebuilt through its
+    `extra_artifacts` into `primary-shipped.csv`;
+  - an entered-but-untaken changed branch in the `hunks` rule.
+- *Negative:* an A/A replay of the first shard's studies, run twice at C on the same machine,
+  must be exactly equal (`compare`).
+
+**Smoke of the tool** (2026-12-20, K = 2, `--trace`, X151 head `0492aac8`, 4 studies).
+
+- canonical-drtmle, canonical-tmle and asymmetric-wald came out moved:
+  - canonical-drtmle in its primary rows, in `fit-diagnostics.csv` and in its property rows;
+  - asymmetric-wald also in `primary-shipped.csv` and in property `failed_replicates`.
+- known-treatment-mechanism came out equal on every stream.
+- The two mutation controls that this set could exercise both read moved: the runner-only
+  column feeding an extra, and the untaken branch. The SE-entry and status controls need
+  mtp-density-tails and a status-recording study, which the dry pass includes.
 
 ## 4. Dry pass now, at current main (cheap; before C exists)
 
@@ -111,7 +166,12 @@ not in `MUST`. It answers three questions the final replay depends on:
    coordinator for an owner and joins this run.
 3. **Per-study replay time**, used to size the final replay and its shards.
 
-Cost: a few core-h. It runs on a Claude cloud runner, Sonnet medium, with a run-only brief.
+It also fixes D, the base of `hunks` at C. A study that is equal at D on K replicates and whose
+changed code at C is all exercised can be trusted to be unchanged.
+
+Cost: a few core-h. It runs on a Claude cloud runner, Sonnet medium, with a run-only brief. This
+review covers the dry pass's design. The brief itself (commands, checkpoints, where outputs go)
+gets a short Opus medium check before it launches, as does the brief for step 4.
 
 ## 5. The re-run
 
@@ -123,10 +183,18 @@ estimated-propensity TMLE/DR-TMLE study.
 **Compute** follows the cost policy in `guide/study-vm.md`, as Eric asked: Spot `c3d-standard-8`
 through `tools/study_vm.py` only, at most four VMs at once.
 
+- **One environment.** Every shard and every attempt installs from C's `uv.lock` with
+  `uv sync --frozen`. The resume key includes the Python and package versions, and floating
+  versions would break resume or mix environments (review 1, M5). A study never splits between
+  Claude cloud and GCP.
 - **Budget.** 300 VM-hours (about 2,400 vCPU-hours) per Pacific month. The run is about
   1,700–2,100 core-h plus whatever the audit fixes add, about 215–265 VM-hours or more. It may need
   two Pacific months, or a split with Claude cloud runners. The cloud runners cost no GCP budget;
   `guide/studies.md` puts cloud first, and Eric (12-18) prefers it where the wall time allows.
+  Each reservation adds about an hour of setup, and preempted hours stay charged. The plan
+  therefore carries 15–25% headroom, keeps reservations at 6 hours or less (that bounds what one
+  preemption loses), plans waves by Pacific month, and needs coordinator sign-off on the share of
+  the monthly cap, which other rows share.
   The brief assigns each study to a place by its measured rate, with the long pole first:
   few-cluster-point-estimands' 96 property shards and few-cluster-adaptive-learners.
 - **Streaming and resume.** Every driver checkpoints each replicate in its scratch
@@ -136,11 +204,15 @@ through `tools/study_vm.py` only, at most four VMs at once.
   preemption notice. A preempted shard resumes from its latest verified snapshot on a fresh
   attempt label. A shard preempted twice is split further. Partial results are pushed to the
   brief's results branch at least hourly (project rule).
+- **Resume smoke before step 6.** Run one cheap study on a Spot VM, kill the VM mid-run,
+  restore the snapshot on a fresh VM, and finish. The result must be byte-identical to an
+  uninterrupted run of the same study.
 - **R-reference studies** (about 15 directories with Docker references, about 333 core-h in X151's
   inventory) need their R images. These do not build in Claude cloud (CRAN blocked). The brief
-  checks whether the VM template can build them. If not, they go to the local queue, or reuse the
-  committed reference rows where the driver allows `--skip-reference` and the reference code is
-  unchanged.
+  checks whether the VM template can build them. If not, they go to the local queue.
+  `--skip-reference` is no fallback for most of them: it refuses every study with extra artifacts
+  and does not exist on the declared drivers. Where draws move, both sides of a paired comparison
+  re-run (testing-strategy.md, "dependent fits").
 - **Design review before any compute.** An Opus medium review of the brief checks the shard
   plan, the per-shard caps, snapshot and resume, and the budget preview.
 
@@ -156,12 +228,19 @@ their published numbers after this registration, not before.
 | 1 | this plan and `audit-map.md`; Opus medium design review; plans PR | this thread | 0 |
 | 2 | dry pass at main (section 4); adapters for unreplayable streams; stale-on-main findings routed | Sonnet runner, then this thread | a few core-h |
 | 3 | wait for C: X151 library PR, the M rows, and the C rows that chose a numerical remedy (the audit rows' threads report their class when their plan settles it) | coordinator, row threads | 0 |
-| 4 | final replay at C with its controls and the rare-event audit; `result.md` with the classified list | Sonnet runner, then this thread | ~2× step 2 |
+| 4 | final replay at C (`--trace`), `committed`, `hunks --base D`, `controls`, A/A `compare`; `result.md` with the classified list | Sonnet runner, then this thread | ~2× step 2 |
 | 5 | re-run brief (GCP spot plus cloud split), design review, budget preview | this thread | 0 |
 | 6 | re-run waves | Sonnet runners (GCP-equipped where needed) | ~1,700–2,100+ core-h |
 | 7 | registration by owners; pending notes removed | X151, audit rows | 0 |
 
-## 7. Open
+## 7. Rows that land after C
+
+An L-class or D-class audit row whose change touches a fit path and merges after C must carry,
+in its PR, a `replay_committed compare` witness showing that the studies it reaches are unchanged.
+Without one, the row owns its own reruns (review 1, audit-map). Each audit row's plan states its
+class from `audit-map.md` and tells this plan's owner if it changes.
+
+## 8. Open
 
 - `audit-map.md` is a first pass from the scope files. Each audit row's plan confirms its class.
 - Not covered: notebooks (`scripts/execute_notebook.py`) and the `tests/canonical` fixtures that

@@ -42,6 +42,15 @@ Classes:
 | X231 | S1 | SNMM near the information floor: warning is L; changed intervals move structural-nested-mean* |
 | X237 | S1 | in-sample ATE with many covariates: label is L; an inference change moves in-sample continuous ATE studies |
 | X238 | S1 | population ATE with few responding sites: label is L; a variance change moves sampled-site studies |
+| X190 | S2 | default `assess()` redraw cost: a change to the default redraws moves draws in the learner-assessment studies outside `MUST` |
+| X201 | S3 | selective-trial solver record: if `auto` resolves to another solver, adaptive-tmle-selective moves |
+| X231, X303, X307 | S1/S3 | a new warning or status on a fit path moves studies that record warnings or statuses (below) |
+
+**"Warning only" is not L for studies that record warnings or statuses.** The hazard-* studies
+record `unexpected_warnings`, learned-rule-* and learned-regimen-* record `solver_warnings`,
+deep-ltmle-stack and cumulative-bound-rate record `record_status`, parametric-gformula records
+`inference`, and drtmle-one-wrong records `exit_reason` (review 1). An L row that adds a warning or
+status on their fit paths is C. The replay catches it either way.
 
 ## N: rows that ask for new registered evidence
 
@@ -60,9 +69,12 @@ X309.
 
 ## D: docs, text and performance
 
-X188, X189, X190 (cost reporting; replay confirms), X193, X197, X198, X201, X208, X209, X213,
+X188, X189, X193, X197, X198, X208, X209, X213,
 X214, X226, X230, X232, X236, X241, X242, X248, X249, X250, X257, X258, X260, X261, X262, X263,
 X266, X268, X280, X281, X285, X289, X293, X294, X295, X296, X297, X298, X299, X301, X306, X308.
+
+A row in L or D whose change touches a fit path and merges after C carries a replay witness in
+its PR (`plan.md` section 7).
 
 X236, X241 and X258 refresh published numbers from the committed records. They should land
 **after** the consolidated run registers, or they refresh numbers that are about to change.
