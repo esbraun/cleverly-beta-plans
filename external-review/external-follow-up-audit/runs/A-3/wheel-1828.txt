@@ -1,0 +1,26 @@
+{"python": "3.13.18", "os": "Linux-6.1.0-58-cloud-amd64-x86_64-with-glibc2.36", "threads": {"OMP": "1", "OPENBLAS": "1", "MKL": "1"}, "versions": {"cleverly": "0.2.11", "numpy": "2.5.5", "pandas": "3.1.2", "scipy": "1.18.1", "polars": "2.2.0", "matplotlib": "3.11.2", "scikit-learn": "1.10.0", "narwhals": "2.31.0"}}
+{"package": ["site-packages", "cleverly", "__init__.py"]}
+{"total_pages": 68, "total_cells": 641}
+{"start": "docs/examples/twins-causal-inference.ipynb"}
+{"begin": "setup"}
+{"end": "setup", "elapsed": 0.06, "errors": [], "move": "['the text around the numbers differs']"}
+{"begin": "load-data"}
+{"end": "load-data", "elapsed": 0.85, "errors": [], "move": null}
+{"begin": "plausibility"}
+{"end": "plausibility", "elapsed": 0.0, "errors": [], "move": null}
+{"begin": "association"}
+{"end": "association", "elapsed": 0.02, "errors": [], "move": null}
+{"begin": "protocol"}
+{"end": "protocol", "elapsed": 0.01, "errors": [], "move": null}
+{"begin": "identify"}
+{"end": "identify", "elapsed": 0.16, "errors": [], "move": null}
+{"begin": "att-fit"}
+{"end": "att-fit", "elapsed": 32.01, "errors": [], "move": null}
+{"begin": "gestational-age"}
+{"end": "gestational-age", "elapsed": 0.06, "errors": [], "move": null}
+{"begin": "assessment"}
+{"end": "assessment", "elapsed": 1.53, "errors": [], "move": null}
+{"begin": "overlap"}
+{"end": "overlap", "elapsed": 0.56, "errors": [], "move": null}
+{"begin": "refute"}
+{"end": "refute", "elapsed": 1448.42, "errors": [], "move": null}
