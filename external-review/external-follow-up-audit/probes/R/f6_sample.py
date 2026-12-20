@@ -11,7 +11,7 @@ from scipy.special import expit, roots_hermitenorm
 
 from cleverly._inference_status import supplies_inference
 from cleverly.exceptions import CapabilityError
-from primary_main import canonical, number, require
+from primary_main import number, require
 
 HERE = Path(__file__).resolve().parent
 AUDIT = HERE.parents[1]
@@ -186,12 +186,34 @@ def observe(result, key, g):
     return row
 
 
+class DiscardedCount:
+    """D1's lib_J fallback. cand5 never consumes lib_J, including for V3."""
+    floor_count = None
+
+    def __init__(self, estimate):
+        self.estimate = estimate
+
+    def __getattr__(self, name):
+        return getattr(self.estimate, name)
+
+
+def read_ancillary(helper, estimate, repairs):
+    try:
+        return helper(estimate)
+    except AttributeError as exc:
+        if exc.name != "floor_count" or exc.obj is not estimate:
+            raise
+        repairs.append(error(exc))
+        return helper(DiscardedCount(estimate))
+
+
 def sample(cell, i):
     spec = D.C.BY_NAME[CELLS[cell]]
     cols, digest, g = expected_input(cell, i)
     require(D.seed_seq(CELLS[cell], i).entropy == entropy(cell, i), "seed mismatch")
     result = {}
-    old_fit = D.fit_point
+    old_fit, old_row = D.fit_point, D._lib_row
+    repairs = []
 
     def capture(c, d, cov, rep):
         require(not result and rep == i and c is spec, "repeated or mismatched fit")
@@ -203,13 +225,14 @@ def sample(cell, i):
 
     # Keep the library call untouched. Failure after it must not erase the public record.
     D.fit_point = capture
+    D._lib_row = lambda e: read_ancillary(old_row, e, repairs)
     archived, failure = None, ""
     try:
         archived = cand5.one(spec, i)
     except Exception as exc:
         failure = error(exc)
     finally:
-        D.fit_point = old_fit
+        D.fit_point, D._lib_row = old_fit, old_row
     require(result.get("called"), "pre-fit failure or draw mismatch: " + failure)
     rows = {k: observe(result["fit"], k, g) if "fit" in result else blank() for k in KEYS}
     if archived is not None:
@@ -223,4 +246,4 @@ def sample(cell, i):
             except Exception as exc:
                 r["problems"].append("screen " + error(exc))
     return dict(rep=i, seed=entropy(cell, i), digest=digest, treated=int(g.sum()),
-                archive_error=failure, estimates=rows)
+                archive_error=failure, discarded_count_errors=repairs, estimates=rows)

@@ -3,9 +3,37 @@ import os
 from pathlib import Path
 import re
 import sys
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "briefs"))
 import R_worker as sup
+
+
+def restore_fixture():
+    # Exercise the shared custody path on synthetic bytes outside the worker spool.
+    with TemporaryDirectory() as tmp:
+        src = Path(tmp)/"source"
+        src.mkdir()
+        path = src/"fixed-00000.json.gz"
+        path.write_bytes(b"synthetic")
+        raw = (sup.digest(path.read_bytes())+"  "+path.name+"\n").encode()
+        (src/"SHA256SUMS").write_bytes(raw)
+        dest = Path(tmp)/"target"
+        cells = {"fixed": (0, 1)}
+        with patch.object(sup, "OUT", dest), patch.dict(
+                os.environ, R_RESTORE=str(src), R_RESTORE_SHA256="0"*64):
+            try:
+                sup.restore(cells)
+            except sup.Hold as exc:
+                sup.require(str(exc) == "restore manifest digest mismatch", "wrong restore rejection")
+            else:
+                raise ValueError("altered manifest accepted")
+            os.environ["R_RESTORE_SHA256"] = sup.digest(raw)
+            tasks, files = sup.restore(cells)
+            restored = dest/"main/fixed/00000.json.gz"
+            sup.require(tasks == [("restore", "fixed", 0, 1)] and files == {restored} and
+                        restored.read_bytes() == path.read_bytes(), "restore fixture")
 
 
 def configure(args):
@@ -26,6 +54,8 @@ def configure(args):
     sup.DRIVER = "probes/R/f6.py"
     sup.SIZES = dict.fromkeys(tokens, 7 if stage == "pilot" else 30)
     sup.CAP = dict(fit=900, verify=180, restore=180, summary=600)
+    restore_fixture()
+    print("verified synthetic restore", flush=True)
     os.environ.update(F6_LIB=root, F6_JOB=job, F6_REV=rev, F6_PILOT=acceptance)
     return [root, elapsed, job, rev, limit, step, *tokens]
 
