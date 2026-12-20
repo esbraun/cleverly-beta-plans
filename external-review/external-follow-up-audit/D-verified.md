@@ -95,7 +95,7 @@ Expected supported ATE, experimental RR, OR and ATT unless the study measured th
 
 **What is wrong.** At fixed policy, sample, learner and law, reducing the density resolution to three core bins changes the reported interval. T21 still reports supported with a limit concerned only with policy maps.
 
-**Why it is wrong.** The [study limits](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/continuous-modified-treatment-policies.md#limits) specify 320 bins in the primary comparison and 20 or 320 in property fits. See `tests/studies/canonical_shift_policies.py:49–84,221–235` and `tests/studies/shift_policy_properties.py:92–110`. The oracle gives exact conditional probabilities for the specified bins. The estimator still reconstructs a density within them. The [density-route description](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/point-treatment-tmle.md#L3144-L3159) warns how coarse bins affect the ratio. That general caution and the separate study page leave the user with an unqualified statement that the reported configuration is covered. This setting belongs to the estimator and can be changed without replacing the oracle.
+**Why it is wrong.** The [study limits](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/continuous-modified-treatment-policies.md#limits) specify 320 bins in the primary comparison and 20 or 320 in property fits. See `tests/studies/canonical_shift_policies.py:49–84,221–235` and `tests/studies/shift_policy_properties.py:92–110`. The oracle gives exact conditional probabilities for the specified bins. The estimator still reconstructs a density within them. The [density-route description](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/point-treatment-tmle.md#L3144-L3159) warns how coarse bins affect the ratio. That general caution and the separate study page leave the user with an unqualified statement that the reported configuration is covered. Both resolutions use the same oracle class and probability law. Each fit rebuilds the bin edges for its grid.
 
 **Reproduction.** `python -B reviews/D2.py "$LIB"`, first and third settings of `shifts()`.
 
@@ -232,3 +232,76 @@ Expected the stated-limit disposition for the measured contrast and experimental
 
 **Related.** EFA-028 concerns placement of the contrast's numerical shortfall. Moving it will leave the arm-level evidence gap. D-009 concerns a different functional of an unweighted curve.
 
+### D-011: Both learned third-arm point rows cite only a deliberately wrong probability control
+
+- **Severity:** S3
+- **Confidence:** confirmed for the evidence link and classifier only
+- **Lens:** seam
+- **Area:** SUPPORT
+- **Component:** Five-visit, three-arm longitudinal TMLE and SDR, known censoring
+- **Location:** `src/cleverly/_support_rows.py:7241–7244,7451–7503` (`"categorical_probability_necessity/third_arm__k5__binary_complement"`, `frozenset({"point"})`).
+
+**What is wrong.** The rows for learned treatment and known censoring cite only the deliberately misspecified binary-complement control. The note limits the claim to a bias check and explicitly excludes intervals. It does not say that the cited check succeeds by detecting bias in the wrong estimator.
+
+**Why it is wrong.** At lines 2–3 of both `tests/canonical/long_horizon_categorical_ltmle/properties.csv` and `tests/canonical/long_horizon_sdr/properties.csv`, the assigned-probability positive and the binary-complement control have distinct roles. The control uses a purpose-built treatment learner to return the wrong probabilities at all visits. The positive supplies both mechanisms (`tests/long_horizon_design.py:822–829,1128–1155,1243–1257`, `tests/studies/long_horizon_common.py:475–503`). The learned-mechanism diagnostic instead learns both treatment and censoring (`tests/studies/long_horizon_properties.py:404–411,576–594`). Neither supplies the missing positive for an ordinary treatment learner and known censoring.
+
+**Reproduction.** `python -B probes/D/point_scope.py "$LIB"`, last two classifier cases. The second status is supplied manually.
+
+~~~python
+from cleverly._support import support_for
+from tests.studies.support_cases import CASES, classification
+for c in CASES:
+    if c.row in ("G46.tmle.categorical_k5_learned", "G46.sdr.sdr_categorical_k5_learned"):
+        for status in ("influence_curve", "constant_node_plugin"):
+            print(c.row, status, support_for(classification(c), status))
+~~~
+
+Expected experimental for both statuses absent a matching positive. Observed experimental for influence-curve inference and supported for the forced point-only status on both rows (`runs/evidence/point-scope.jsonl`, final eight lines). No public fit returning the latter status was established. There is no demonstrated Wald overclaim.
+
+**Impact.** Readers checking why these rows have point support can mistake successful detection of a bad probability rule for evidence of accuracy with a fitted treatment learner.
+
+**Suggested fix.** Retain the necessity control as a negative test. Require a matching positive before licensing the learned-treatment point row, or mark it experimental.
+
+**Related.** D-012 also concerns provenance. Here the cell exists and has the wrong role.
+
+### D-012: G30's secondary study citation names a different targeting algorithm
+
+- **Severity:** S3
+- **Confidence:** confirmed
+- **Lens:** seam
+- **Area:** SUPPORT
+- **Component:** Held binary treatment, in-sample iterative hazard targeting
+- **Location:** `src/cleverly/_support_rows.py:5652–5669` (`[hazard, curve]`, `cells=["survival_t5"]`), `src/cleverly/_support.py:3502–3511` (`row.evidence`), `tests/studies/support_cases.py:1808` (`"survival_t5_per_horizon"`).
+
+**What is wrong.** G30.survival lists two studies. The first has a matching survival case. The unweighted one-fold iterative case specified for the second has no corresponding committed property cell. The broader stem now resolves to G31's one-step fit.
+
+**Why it is wrong.** The curve adapter selects iterative targeting only with the `_per_horizon` suffix (`tests/studies/point_survival_curve_properties.py:123–137,304–319`). The declaration uses the bare survival stem for one-step fits and retains separate weighted and clustered per-horizon cases (`tests/studies/canonical_point_survival_curve.py:86–91,118–145`). Neither of those cases nor the separate cross-fit study measures this row. The calibration result in `tests/canonical/point_survival_curve/properties.csv:14` belongs to the bare stem.
+
+**Reproduction.** `python -B probes/D/reconcile.py "$LIB"` with the retained D and D-2 files. A direct check from the library root follows.
+
+~~~python
+import csv
+from cleverly._support_rows import LONGITUDINAL_ROWS
+r = next(r for r in LONGITUDINAL_ROWS if r.id == "G30.survival")
+print(dict(r.key.options)["targeting"], r.evidence, r.cells)
+with open("tests/canonical/point_survival_curve/properties.csv") as f:
+    cells = [x["cell"] for x in csv.DictReader(f) if x["role"] == "positive"]
+for stem in ("survival_t5_per_horizon", "survival_t5"):
+    print(stem, [c for c in cells if c.startswith(stem + "__")])
+~~~
+
+Expected each study to identify a matching case. Observed the first study resolving, the second unresolved and the first study's separate band link intact (`runs/D-3/cases.md:385–387`). The bare stem has positive cells and the per-horizon stem has none.
+
+**Impact.** An analyst tracing G30 can count an extra simulation of iterative targeting. The first study still supports the row.
+
+**Suggested fix.** Drop the secondary citation and its stale case or link a matching unweighted per-horizon measurement. Check targeting when resolving stems.
+
+**Related.** X182-F2 concerned unresolved names. A valid stem alone now passes that check even though the targeting method differs.
+
+## Sweep reconciliation
+
+`probes/D/resolve_cells.py` and `probes/D/reconcile.py` link 459 rows to 157 registered studies. The latter script's output in `runs/evidence/aliases.jsonl` splits the 164 rows without literal positive matches into 95 stem matches, 57 mapped matches and 12 with no passing candidate. Together with the 295 literal matches, these are row counts. A match establishes a candidate only. Secondary links and the actual settings still require separate checks, as D-012 demonstrates.
+
+Ten of the twelve have failed positives. Four C05 cases have a withheld status. The other six are T10.fold_evaluated, T-case-control.design-ii, G15, G34.competing and G40.tau2 and tau3, with recorded limitations. The final two are the control-only cases in D-011. The prior numerical-caveat findings remain separate.
+
+All 285 declaration exceptions are observed extras. The five studies contribute 18 deep-ltmle-stack, 64 riesz-direct, 93 riesz-point, 104 riesz-regimen and 6 riesz-weak-overlap. Their roles are 246 diagnostics, eight controls and 31 positives. Each has a passing flag for its own role. These observations resolve the direction of the discrepancy and provide no evidence that 285 required measurements were missing.
