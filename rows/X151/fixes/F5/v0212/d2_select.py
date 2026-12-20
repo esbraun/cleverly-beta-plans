@@ -51,6 +51,7 @@ import gzip
 import json
 import math
 import os
+import re
 import sys
 import time
 import warnings
@@ -1528,8 +1529,10 @@ OWNED_FORECAST, B1_PASS, MIN_READ = 0.90, 0.90, 200
 N_MAX_SCALE, N_MAX = 6_000, 12_000
 J_BANDS: tuple[tuple[int, int], ...] = ((4, 6), (7, 10), (11, 20), (21, 39))
 #: 5.6 (d): the sized sparse-arm-support run (its core block, every cell but the SuperLearner
-#: block, plus F18 step 7's cells) may cost at most this many core-hours, twice its declared 14.
-SAS_RUN_CAP_H: float = 28.0
+#: block, plus F18 step 7's cells) may cost at most this multiple of its declared size, both read
+#: on the study's ``COST`` basis (impl review 2, R2). The plan's 28 core-hours is twice a declared
+#: 14 on the measured basis; ``COST`` puts the declared run at about 8.5, so the bar is the ratio.
+SAS_RUN_RATIO: float = 2.0
 #: 5.6's over-width share: fits whose SE exceeds the cell's SD by 15% (D-F18-2's ``OVER_WIDE``).
 OVER_WIDE: float = 1.15
 #: D7's witness gate (F18 plan 4.2; ``d1_select.GATE``).
@@ -1615,12 +1618,24 @@ def load(dirs: list[str], subs: list[str]) -> dict[str, list[dict[str, Any]]]:
     return {name: [rows[k] for k in sorted(rows)] for name, rows in seen.items()}
 
 
+_STOP_ENTRY = re.compile(r"^(dev|held):(.+)\[(\d+),(\d+)\)( partial)?$")
+
+
 def cap_stops(dirs: list[str]) -> list[str]:
-    """The units every ``cap-stop-*.json`` under the shard roots names (review 1, M2)."""
+    """The units every ``cap-stop-*.json`` under the shard roots names that are not finished
+    (review 1, M2). A relaunch after a stop rewrites the file with every pending unit, finished
+    ones included, so a unit whose ``.jsonl.gz`` checkpoint exists is dropped (impl review 2,
+    R1). An entry that does not parse is kept."""
     out: list[str] = []
     for root_ in dirs:
         for path in sorted(Path(root_).glob("cap-stop-*.json")):
-            out += [f"{path.name}: {u}" for u in json.loads(path.read_text())]
+            for entry in json.loads(path.read_text()):
+                m = _STOP_ENTRY.match(entry)
+                if m is not None:
+                    unit = unit_path(str(path.parent), m[1], m[2], int(m[3]), int(m[4]))
+                    if unit.with_suffix(unit.suffix + ".gz").exists():
+                        continue
+                out.append(f"{path.name}: {entry}")
     return out
 
 
@@ -1857,7 +1872,8 @@ def sas_run_hours(sized: dict[str, int | None]) -> dict[str, Any]:
     for name, cost in (("W:ladder_n4000", s.COST["scale"]), ("W:A3_ATT", 3 * s.COST["cf"])):
         declared_seconds += 2000 * cost
         seconds += per_cell.get(name, 2000) * cost
-    return {"core_h": seconds / 3600, "declared_core_h": declared_seconds / 3600, "pass": seconds / 3600 <= SAS_RUN_CAP_H}
+    ratio = seconds / declared_seconds
+    return {"core_h": seconds / 3600, "declared_core_h": declared_seconds / 3600, "ratio": ratio, "pass": ratio <= SAS_RUN_RATIO}
 
 
 def evaluate(
@@ -2028,7 +2044,8 @@ def evaluate(
         res["added_draws"] = added
         res["sas_run"] = sas_run_hours(sized)
         if not res["sas_run"]["pass"]:
-            res["fails"].append(f"(d) sized sparse-arm-support run {res['sas_run']['core_h']:.1f} core-h > {SAS_RUN_CAP_H}")
+            run_ = res["sas_run"]
+            res["fails"].append(f"(d) sized sparse-arm-support run {run_['core_h']:.1f} core-h is {run_['ratio']:.2f}x its declared {run_['declared_core_h']:.1f} > {SAS_RUN_RATIO:g}x")
     return res
 
 
@@ -2727,11 +2744,12 @@ def select(data: dict[str, list[dict[str, Any]]], stops: list[str] | None = None
     if not passing:
         out["chosen_by"] = "return to review: no k passes the k_min re-read"
     # O-5's other levels of b at the chosen shape and scope, on S', W and H (block C records
-    # b = 0 only: review 1, S5).
+    # b = 0 only: review 1, S5). The b sweep is recorded on k20 alone, so it reads k20 whatever
+    # k step 3 chose (impl review 2, R3).
     out["b_reported"] = {
         f"{b:+.1f}": {
             kk: v
-            for kk, v in evaluate(data, ckey((out["shape"], out["scope"], b)), out["F"], out["F_att"], out["F_is"], k, blocks=("S", "W", "H"), cache=cache).items()
+            for kk, v in evaluate(data, ckey((out["shape"], out["scope"], b)), out["F"], out["F_att"], out["F_is"], 20, blocks=("S", "W", "H"), cache=cache).items()
             if kk in ("fails", "pooled_coverage", "mean_ratio", "unread")
         }
         for b in B_REPORTED

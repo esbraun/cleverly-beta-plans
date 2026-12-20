@@ -53,6 +53,15 @@ Each edit follows a planned change. None lowers a threshold, skips a test or add
 | `tests/unit/test_longitudinal_msm.py` | the class fixture `known` sets `_arm_leverage.ARM_SUPPORT_FLOOR = 0` inside a `MonkeyPatch` context | the 120-row panel's histories fall under the floor, which O-6 labels |
 | `tests/unit/test_rule_and_intervention_declarations.py` | `TestASampleThresholdRuleMisstatesTheVariance` reads the plug-in SE against its pins (0.0216636, `RATIO_PIN`) and checks that the corrected SE ratio stays under `THRESHOLD_UNDERSTATEMENT_BOUND` | a deterministic regime now takes the arm factor (I10); the pins and the bound are unchanged |
 
+After implementation review 2 (library `0492aac8489`), the known-rule reductions follow I10:
+
+| test | change | why |
+| --- | --- | --- |
+| `tests/unit/test_learned_rule_contrast.py` | W-c2 compares variances with the regime fit's arm multiplier divided out; the known-regime bound limits read a regime fit without the correction (`_reduction(..., leveraged=False)`) | a deterministic regime fit is corrected and a learned-rule fit only labelled (I10); these had failed since `92e38123d` |
+| `tests/unit/test_learned_rule_in_sample.py` | W-a1 the same; the T43 label check fits 1,200 rows | at 400 rows the in-sample count reads about 75, under F_is = 160 |
+| `tests/unit/test_learned_rule_arms.py` | W-d4 the same; the `in_sample_parametric` T43 label check fits 1,200 rows | as above |
+| `tests/unit/test_learned_rule_compositions.py` | the fold-targeted common rule compares SEs with the multiplier's root divided out | as above |
+
 ### Expected at regeneration
 
 - None. `test_the_committed_record_passes_every_gate_at_the_library_pins` failed while the derived
@@ -60,6 +69,22 @@ Each edit follows a planned change. None lowers a threshold, skips a test or add
   it passes. It moves again at 5e, when the switch and the pins flip with the regenerated record.
 
 ### Checks run (targeted only)
+
+After implementation review 2 (library `0492aac8489`):
+
+- NM1: `test_one_arm_in_two_strata_stays_two_arms` (a sparse and a dense stratum; the contrast
+  keeps `arm:1@s=1` and `arm:1@s=0` at gradients 1 and -1, multiplier 1.25 against the dense
+  1.01). Reverting the key to `f"{kind}:{arm:g}"` fails it.
+- m-new-1: `test_a_draw_without_a_count_labels_the_report` in both orders. Reverting the guard to
+  `min(counts)` fails the finite-first order.
+- 801 passed over the arm-leverage, contrast, regime, strata and learned-rule modules.
+- 5,475 tests over the 151 learned-rule, regime, policy, incremental, IPSI, modifier,
+  intermediate, stochastic, MTP, shift and MSM modules: the six learned-rule failures above
+  are fixed. The other 25 (`test_incremental_binary_surface`, `test_ipsi_binary_surface`) failed
+  only because that run's working directory was `tests/unit`; from the repository root both
+  modules pass (55 passed).
+- ruff and mypy on the changed files: clean. `nox -s docs` was not run; the one docstring
+  change is `ArmLeverage.key`'s.
 
 After implementation review 1 (library `04197336151`): 989 passed over the changed modules and
 their neighbours, then 8,048 passed and 1 failed over a second set; the failure is
@@ -184,6 +209,22 @@ The select path was run end to end on the smoke rows. With a few draws a cell it
 - An owned red that no reading reached counted as cleared. It now needs a reading.
 
 The mar law's truths gained the rr and or contrasts that I8 reads, derived from the arm means.
+
+### After implementation review 2 (select only)
+
+These change `cap_stops`, `sas_run_hours`, `evaluate` and `select` only. Compared with
+`36a770df` by function, `run`, `_unit`, `compact`, `unit_path`, `units`, `shard`, `spent`,
+`one_draw`, `read` and `main` are byte-identical, so `RUN` and `D2_REV` stand.
+
+- **R1.** `cap_stops` drops an entry whose unit has its `.jsonl.gz` checkpoint, and keeps any
+  entry it cannot parse. Checked on the smoke root with a stop file naming one finished unit,
+  one partial unit and one missing unit: the finished one is dropped.
+- **R2.** 5.6 (d) is the ratio of the sized cost to the declared cost on the study's `COST`
+  basis, at most 2 (`SAS_RUN_RATIO`), stated in plan 5.6 (d). On the smoke it reads 15.3
+  against 8.5 core-h, 1.79.
+- **R3.** `b_reported` reads k20 whatever k is.
+- The smoke `select` runs end to end ("return to review: 710 unread validity readings", as on
+  smoke data), and `selftest` passes.
 
 ## Departures from the plan
 

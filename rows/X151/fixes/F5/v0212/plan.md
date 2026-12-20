@@ -732,8 +732,10 @@ Selection reads the dev block only.
      registered reading at its registered N, with each cell's N sized by 6.2 and at most N_max
      (6.2);
    - (c) the 4.2 sparse-arm witness passes;
-   - (d) the sized sparse-arm-support part of the registered run costs at most 28 core-hours, twice
-     its declared 14.
+   - (d) the sized sparse-arm-support part of the registered run costs at most twice its declared
+     size: 28 core-hours against the declared 14. `select` reads the ratio, sized cost over
+     declared cost, both on the study's `COST` basis, which prices the declared run at about 8.5
+     core-hours. A sized run at most twice that passes (implementation review 2, R2).
 
    Among eligible candidates, take the one that:
    - (i) clears the most owned reds. The unit is a red of section 2 that F5 can reach (I3, I5, I6,
