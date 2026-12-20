@@ -993,6 +993,31 @@ priority rows. EFA-088 / X271 (order 254) next. No new statistical verdicts.
   private prefixes, budget, live workers, boot and protocol before each,
   preserve through external/follow-up-audit-2026-12-19.
 
+## December 20 · 04:47 Pacific
+
+- X148-F7 [reproduction](reviews/X148-fold-challenge.md) e1dea86a510
+  verified three packets and both cases. All ten checks and four controls
+  passed per case. No recurrence on the reconstruction. Raw p4 unavailable.
+  Worker and disk gone. No new finding. Ledger corrected 90159769e97.
+- [R early fixed](R-res-early-fixed-results.md) 2b700856e21 eight completed
+  cases including intentional first-entry stop. Nine verified packets.
+  Worker and disk gone. [R late](briefs/R-res-late.md) started on
+  study-efa-dec19-res-late-pilot-s1-of-1. Keep cold and warm evidence separate.
+- [R early gates](briefs/R-res-early.md) and the [independent readout](R-res-early-fixed-results.md#scheduling-recommendation)
+  clear search, rank, trial, dosecheck, light, parallel and projection only.
+  Release these seven groups at 418d5715d59ff8f35f7aecdbc266e605ee5564fc.
+  Use the literal command in the brief with each group separately.
+  Seven independent one-hour workers study-efa-res-early-GROUP-s1-of-1,
+  same private prefixes, 34 cases total. No started part in these groups.
+  Retain the 25 GiB entry gate, active foreground supervision, immutable
+  backups, per-packet publication and cleanup. Check budget, occupancy
+  and prior starts at each launch. Hold dose for ten preflight checks.
+  No larger, warm or repeat assignment released.
+- X158 contrast verified through 1,176 at fc151d75fdc. H2 pilot
+  through all numeric and four L0 categorical operations. Three L1
+  categorical operations last. No live diagnostic until their receipts
+  pass and the reviewed suite is frozen again.
+
 ## Outstanding
 
 [Coverage review through EFA-048](reviews/protocol-gaps.md) distinguishes
