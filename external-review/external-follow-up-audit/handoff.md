@@ -198,7 +198,8 @@ Next X231, order 214. Check current plans main first.
   narrow mediation memory signals requiring buffer evidence.
   [Untimed owner checks](briefs/H-buffer.md) independently approved at
   d02d989859b7b47ea657a43d3c1d84b41554a38a. Inspect incremental fold events.
-  Learn-mid 15 of 16 verified at 21:02 Pacific.
+  Learn-mid 16 of 16 verified at 91ef45d2c54, 17 verified backups. Worker and disk removed.
+  Midpoint reader assigned scale-mid-summary from this SHA.
   See [scale decisions](H-ladder-results.md). No edge or joint release
   without the [midpoint check](briefs/H-ladder-mid-review.md) and review.
 - [Longitudinal pilot](briefs/R-long-sampling-pilot.md) approved at
@@ -220,7 +221,14 @@ Next X231, order 214. Check current plans main first.
   **One reviewed 4R required** for tail only. Intercept at A1 3748 hits and
   A1 modifier at A2 3743 hits versus cutoff 3747, both near, only latter signals.
   No other primary triggers. Require independent review and one separate 16k
-  sample under the declaration. No pooling. Review against known limits.
+  sample under the declaration. No pooling. [Independent review](reviews/X165-first.md)
+  resolved both fold refusals. The declaration's nuisance classes and the public
+  calibration limits constrain attribution. Separate correctly specified law in design.
+  [Confirmation](briefs/R-long-confirm165.md) independently reviewed. Assign
+  rmain-x165-confirm-a at 1f4ad3f3cf4fc13549efded593f5366716e54e74, two hours,
+  short.sh blob 3c7f1567b64e0c7beace84d6b43bdeed2d688069. Hold another hour for
+  the subsequent reader on a fresh worker, conditional on complete verification.
+  The namespace contained only the first X165 assignment before this release.
   X164 remains queued after review. [Readout](briefs/R-long-read164.md) cleared
   at 9485887b67f only after all eight deposits. Check component controls independently.
   Inspect X164 q05-a throughput before its next range.
@@ -233,7 +241,8 @@ Next X231, order 214. Check current plans main first.
   All auto and autoomit fits are experimental on effective arm size.
   Preserve pilot. [Twelve fixed controls](briefs/R-bounds-control.md) only cleared at
   d3163b6e94e86328f1248fd1da1f72c420abcbd8. Expect 14 records, two supported auto
-  returns, four warnings on tight only. Revisit any discrepancies.
+  returns, four warnings on tight only. [Observed exactly](R-bounds-pilot-results.md#paired-eligibility-checks)
+  at c0f36a849f1. Two backups verified, worker and disk removed.
   No smoke or production release.
 - [Core diagnostics](F-core-results.md) ran once at
   2b1df93d1b2ecfddcb53a351298dcab71af63505 and finished at d9b5b7793b2.
@@ -256,7 +265,9 @@ Next X231, order 214. Check current plans main first.
   Two lower endpoint and two lower limit gaps exceed one basis point.
   [Independent arithmetic](briefs/G-rhc-diagnostic.md) released at
   f5593da698fc5a1009d344cf93c531c8b312389f. Inspect the switch and mutation
-  controls even on zero exit. A [distinct pension example](briefs/G-pension-fixed.md) cleared at
+  controls even on zero exit. Completed at 0a7e7fff8ff, both backups verified.
+  All controls passed, localized switches plausible, worker and disk removed.
+  A [distinct pension example](briefs/G-pension-fixed.md) cleared at
   382b3d0c7dc49e8041a4b9dd02f85e8fd19c887e. Keep in-sample TMLE arithmetic
   separate from the five-split reference and the retained refusal.
 - [Post-fit smoke](briefs/H-post-pilot.md) independently approved at
