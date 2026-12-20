@@ -103,7 +103,8 @@ Next X231, order 214. Check current plans main first.
   [six completed stages](B2-pilot-results.md), seven verified backups.
   Worker and disk removed. [Wide release plan](briefs/B2-wide-release.md)
   at 2bbaab2796f4018b433ac92851690a381ac25c86 cleared review for the
-  100k rung only. Check gates, labels, warnings and outputs before any advancement.
+  100k rung only. Started b2-wide-a at 20:45 Pacific, four-hour lease.
+  Check gates, labels, warnings and outputs before any advancement.
 - X151 [main release](briefs/R-main-a.md) after independent acceptance of
   [the 54-fit excluded pilot](runs/R-primary-sampling/pilot) and both synthetic
   checks. Use the same frozen SHA as the evidence wave for all 70,100 attempts,
@@ -152,7 +153,8 @@ Next X231, order 214. Check current plans main first.
   418d5715d59ff8f35f7aecdbc266e605ee5564fc. All further pilots held.
   [Mid assignments](briefs/R-res-mid.md) eight bounded groups approved after
   guard and cutoff remediation at 251857bbd2d5599d0267abddac1e5afbc23a1aac.
-  [Late cases](briefs/R-res-late.md) need independent review before dispatch.
+  [Late cases](briefs/R-res-late.md) cleared for the 27 pilot cases only at
+  db760b518e46c8fb0bcacce3fed314d5244ab0ec after X176 corrections.
   Check stage records and stderr even on zero exit. The original rank
   instrumentation starts after planning. No planning peak conclusion.
   [X158 excluded dose pilot](briefs/R-dose-release.md) approved at
@@ -184,7 +186,10 @@ Next X231, order 214. Check current plans main first.
   19:22 Pacific) and light-wide (38 cells, 19:29 Pacific) from this commit on separate 3-hour
   workers. Light-wide exited zero, 39 backups, machine and disk removed.
   [Light readout](briefs/H-axis-summary.md) ready at ab52b41473bfc07e443fcac20af31a74db772ece
-  with all 70 L0 statuses zero. Learn-mid 12 of 16 verified at 20:34 Pacific.
+  with all 70 L0 statuses zero. All 88 records at 5eb56819fba, both backups
+  verified, worker and disk removed. [Results](H-L0-results.md) include two
+  narrow mediation memory signals requiring buffer evidence.
+  Learn-mid 14 of 16 verified at 20:46 Pacific.
   See [scale decisions](H-ladder-results.md). No edge or joint release
   without the [midpoint check](briefs/H-ladder-mid-review.md) and review.
 - [Longitudinal pilot](briefs/R-long-sampling-pilot.md) approved at
@@ -202,7 +207,9 @@ Next X231, order 214. Check current plans main first.
   Pilot completed at 115fc9ba1ea, 33 records and two verified backups,
   worker and disk removed. **Failed support gate** despite 30 issued intervals.
   All auto and autoomit fits are experimental on effective arm size.
-  Preserve pilot. Supplemental positive-control design pending independent review.
+  Preserve pilot. [Twelve fixed controls](briefs/R-bounds-control.md) only cleared at
+  d3163b6e94e86328f1248fd1da1f72c420abcbd8. Expect 14 records, two supported auto
+  returns, four warnings on tight only. Revisit any discrepancies.
   No smoke or production release.
 - [Core diagnostics](F-core-results.md) ran once at
   2b1df93d1b2ecfddcb53a351298dcab71af63505 and finished at d9b5b7793b2.
@@ -218,7 +225,14 @@ Next X231, order 214. Check current plans main first.
   any fit. Run only pension-reader for this example, same estimation environment.
   Share the lease with [the authors' RHC results check](briefs/G-rhc.md).
   Assignment pension-reader approved for collection at 98628fc7eefa99b1514479157693c3ea917e0b21,
-  started at 20:34 Pacific. Review optimizer flags, grid, crossings and controls.
+  completed at e7415251f3f, three verified backups, worker and disk removed.
+  Wrapper status 1. Conversion succeeded. The first cross-fitted TMLE refused
+  unknown outcome support before fitting. No new q bounds and no repeat.
+  RHC exited zero. All three stacks converged. Both grid crossings matched.
+  Two lower endpoint and two lower limit gaps exceed one basis point.
+  [Independent arithmetic](briefs/G-rhc-diagnostic.md) released at
+  f5593da698fc5a1009d344cf93c531c8b312389f. Inspect the switch and mutation
+  controls even on zero exit. A distinct pension example is in design.
 - [Post-fit smoke](briefs/H-post-pilot.md) independently approved at
   2b1df93d1b2ecfddcb53a351298dcab71af63505, two hours. Only five cold
   cells. Review before the 66 pilot cells or heavy L1 refutations. The remaining fixed replays, notebook and
