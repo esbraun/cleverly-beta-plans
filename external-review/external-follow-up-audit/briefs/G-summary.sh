@@ -10,5 +10,6 @@ for group in primary descriptive; do
     if [[ $group == descriptive ]]; then cells=descriptive; hi=100; fi
     one "summary-$group" "$out/summary-$group" 360 probes/G/main.py "$cells" 0 "$hi" --summarize
     test "$(cat "$out/summary-$group.status")" = 0
-doneone summary-accounting "$out/summary-accounting" 120 probes/G/report.py
+done
+one summary-accounting "$out/summary-accounting" 120 probes/G/report.py
 test "$(cat "$out/summary-accounting.status")" = 0
