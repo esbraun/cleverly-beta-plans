@@ -12,8 +12,8 @@ never change.
 
 ### External follow-up audit (priority, 2026-12-19)
 
-The [reviewed report](https://github.com/esbraun/cleverly-beta-plans/blob/f9fe03124f045c51ec9b7972147deec3ec4eafbe/external-review/external-follow-up-audit-findings.md)
-has 112 confirmed findings. Each has one [open row](#open-rows) with its original EFA ID, evidence,
+The [reviewed report](https://github.com/esbraun/cleverly-beta-plans/blob/f2c30ed327c0958cebc8db998ab8377a2c6362b8/external-review/external-follow-up-audit-findings.md)
+has 114 confirmed findings. Each has one [open row](#open-rows) with its original EFA ID, evidence,
 first step and acceptance criteria. Claim unowned rows in this order, ahead of feature work.
 Independent rows can proceed in parallel. Keep X151's existing assignment and study decisions.
 
@@ -22,8 +22,8 @@ All rows in this table are priority audit work. Each open row lists severity, fi
 | priority | rows in order |
 | --- | --- |
 | S1 critical | X184–X186, X199, X207, X216–X221, X224, X231, X237–X240, X264, X271, X273–X274, X276, X286–X288, X290 |
-| S2 major | X187–X190, X202–X203 |
-| S3 moderate | X191–X197, X200–X201, X204–X206, X208–X215, X222–X223, X225–X226, X228–X230, X232–X236, X241–X247, X251, X255, X258–X260, X262–X263, X265–X267, X269–X270, X272, X275, X277–X279, X281–X282, X284–X285, X289, X291–X292, X294, X295 |
+| S2 major | X187–X190, X202–X203, X296 |
+| S3 moderate | X191–X197, X200–X201, X204–X206, X208–X215, X222–X223, X225–X226, X228–X230, X232–X236, X241–X247, X251, X255, X258–X260, X262–X263, X265–X267, X269–X270, X272, X275, X277–X279, X281–X282, X284–X285, X289, X291–X292, X294, X295, X297 |
 | S4 minor | X198, X227, X248–X250, X252–X254, X256–X257, X261, X268, X280, X283, X293 |
 
 Confirm each finding against current main before changing anything. Follow the
@@ -210,19 +210,19 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 224 | X241 [Update case-control results from current evidence](rows/X241/scope.md) | S3 EFA-058 fix queued | none | Correct stale pass counts, ranges and extrema for the large and small studies. |
 | 225 | X242 [State case and control weights on one scale](rows/X242/scope.md) | S3 EFA-059 fix queued | none | Correct the per-control convention and explain how normalization affects the displayed weights. |
 | 226 | X243 [Attach the six-level efficiency caveat to categorical policies](rows/X243/scope.md) | S3 EFA-060 fix queued | none | Correct the G10 disposition and public limit while preserving unrelated diagnostics. |
-| 227 | X244 [Describe the fitted six-level policy nuisance models accurately](rows/X244/scope.md) | S3 EFA-061 fix queued | none | Correct the treatment probabilities and both outcome regression descriptions. |
-| 228 | X245 [Preserve longitudinal estimator names in forest plots](rows/X245/scope.md) | S3 EFA-062 fix queued | none | Show the actual reference method on every row when callers leave labels to the plot. |
-| 229 | X246 [Describe the initial propensity in the one-step IPTW adjustment report](rows/X246/scope.md) | S3 EFA-063 fix queued | none | Explain the mechanism used for each form in the full adjustment summary. |
-| 230 | X247 [State the outcome-bound requirement in cross-fitting advice](rows/X247/scope.md) | S3 EFA-064 fix queued | none | Keep the interval warning and suggest only options available on the fitted scale. |
-| 231 | X248 [Include the deferred learner check in the assessment walkthrough](rows/X248/scope.md) | S4 EFA-065 docs queued | none | Explain why learners need an explicit choice and update the counts. |
-| 232 | X249 [Place the settings indicator in the correct methods table](rows/X249/scope.md) | S4 EFA-066 docs queued | none | Show how to print the identified question and find the fits column. |
-| 233 | X250 [Qualify the method default for trials with external data](rows/X250/scope.md) | S4 EFA-067 docs queued | none | Distinguish the default for trials with external data from the usual TMLE default. |
-| 234 | X251 [Give workable advice for a missing adjustment](rows/X251/scope.md) | S3 EFA-068 fix queued | none | Tell users why a missingness indicator alone leaves the original gap invalid. |
-| 235 | X252 [Name the invalid mapped assignment probability](rows/X252/scope.md) | S4 EFA-069 fix queued | none | Identify the declared probability column and treatment level when available. |
-| 236 | X253 [Name both columns in a duplicate panel key](rows/X253/scope.md) | S4 EFA-070 fix queued | none | Help analysts locate a repeated person and visit when identifiers are local to a site. |
-| 237 | X254 [Describe what a changed split-plan fingerprint establishes](rows/X254/scope.md) | S4 EFA-071 fix queued | none | State that row correspondence is uncertain without claiming every unit changed. |
-| 238 | X255 [Reject an incompatible Riesz targeting group by name](rows/X255/scope.md) | S3 EFA-072 fix queued | none | Explain the special group and keep both valid planning paths. |
-| 239 | X256 [Include exact-time results in the identified-effect return type](rows/X256/scope.md) | S4 EFA-073 fix queued | none | Align overloads, implementation annotation and the Returns section. |
+| 227 | X244 [Describe the fitted six-level policy nuisance models accurately](rows/X244/scope.md) | S3 EFA-061 fix queued | none | Check propensity and outcome descriptions. |
+| 228 | X245 [Preserve longitudinal estimator names in forest plots](rows/X245/scope.md) | S3 EFA-062 fix queued | none | Check unlabeled plot references. |
+| 229 | X246 [Describe the initial propensity in the one-step IPTW adjustment report](rows/X246/scope.md) | S3 EFA-063 fix queued | none | Explain each adjustment mechanism. |
+| 230 | X247 [State the outcome-bound requirement in cross-fitting advice](rows/X247/scope.md) | S3 EFA-064 fix queued | none | Match advice to fitted scale. |
+| 231 | X248 [Include the deferred learner check in the assessment walkthrough](rows/X248/scope.md) | S4 EFA-065 docs queued | none | Clarify learner choice and counts. |
+| 232 | X249 [Place the settings indicator in the correct methods table](rows/X249/scope.md) | S4 EFA-066 docs queued | none | Find the question and fits column. |
+| 233 | X250 [Qualify the method default for trials with external data](rows/X250/scope.md) | S4 EFA-067 docs queued | none | Check the external trial default. |
+| 234 | X251 [Give workable advice for a missing adjustment](rows/X251/scope.md) | S3 EFA-068 fix queued | none | Explain residual missingness. |
+| 235 | X252 [Name the invalid mapped assignment probability](rows/X252/scope.md) | S4 EFA-069 fix queued | none | Identify probability column and level. |
+| 236 | X253 [Name both columns in a duplicate panel key](rows/X253/scope.md) | S4 EFA-070 fix queued | none | Locate site-specific repeats. |
+| 237 | X254 [Describe what a changed split-plan fingerprint establishes](rows/X254/scope.md) | S4 EFA-071 fix queued | none | Qualify row correspondence. |
+| 238 | X255 [Reject an incompatible Riesz targeting group by name](rows/X255/scope.md) | S3 EFA-072 fix queued | none | Preserve both group planning paths. |
+| 239 | X256 [Include exact-time results in the identified-effect return type](rows/X256/scope.md) | S4 EFA-073 fix queued | none | Align annotations and Returns. |
 | 240 | X257 [Reconcile the quickstart symmetric coverage count](rows/X257/scope.md) | S4 EFA-074 docs queued | none | Check the interval and draws. |
 | 241 | X258 [Refresh measurements for still-failing DR-TMLE properties](rows/X258/scope.md) | S3 EFA-075 fix queued | none | Check D01–D03 decisions. |
 | 242 | X259 [Remove obsolete current limits after study decisions retire](rows/X259/scope.md) | S3 EFA-076 fix queued | none | Check D03, D09, C02.greedy and C10.in_sample. |
@@ -262,6 +262,8 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 276 | X293 [Scope ranking memory notes](rows/X293/scope.md) | S4 EFA-110 fix queued | none | Trace inherited notes. |
 | 277 | X294 [Match dose memory advice to the failing phase](rows/X294/scope.md) | S3 EFA-111 fix queued | none | Trace the density term. |
 | 278 | X295 [Include fixed fold-worker memory in both formulas](rows/X295/scope.md) | S3 EFA-112 docs queued | none | Check the IPSI intercept. |
+| 279 | X296 [Avoid unused Riesz fold histories](rows/X296/scope.md) | S2 EFA-113 fix queued | none | Trace knot ownership. |
+| 280 | X297 [Qualify exact Riesz solve counts](rows/X297/scope.md) | S3 EFA-114 fix queued | none | Trace skipped penalties. |
 
 ## Study queue
 
@@ -278,7 +280,7 @@ Items 82 and 83 are R comparator runs left by rows X2 and X5, which closed on Py
 
 ## IDs
 
-Next free: **X296**, **F44**, **Fix-22**, queue **84**, row order **279**. Take the next one and bump
+Next free: **X298**, **F44**, **Fix-22**, queue **84**, row order **281**. Take the next one and bump
 this line in the same plans PR.
 
 ## Log
@@ -298,3 +300,4 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-12-20: Queued X292–X293 (275–276) for EFA-109–110.
 - 2026-12-20: Queued X294 (277) for EFA-111.
 - 2026-12-20: Queued X295 (278) for EFA-112.
+- 2026-12-20: Queued X296–X297 (279–280) for EFA-113–114.
