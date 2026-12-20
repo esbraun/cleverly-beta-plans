@@ -160,11 +160,13 @@ case "$job" in
     worked-check)
         mkdir runs/G-worked
         one f-variance runs/F-core/variance 60 probes/F/core_variance.py
+        one long-pilot-check runs/R-long-sampling/check 180 probes/R/long_sampling_check.py
         one dvds runs/G-worked/dvds 300 probes/G/worked.py dvds
         one pension runs/G-worked/pension 1200 probes/G/worked.py pension
         test "$(cat runs/F-core/variance.status)" = 0
         test "$(cat runs/G-worked/dvds.status)" = 0
-        test "$(cat runs/G-worked/pension.status)" = 0 ;;
+        test "$(cat runs/G-worked/pension.status)" = 0
+        test "$(cat runs/R-long-sampling/check.status)" = 0 ;;
     core-check)
         mkdir runs/F-core
         one f-core runs/F-core/check 300 probes/F/core_check.py

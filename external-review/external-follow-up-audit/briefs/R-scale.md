@@ -34,6 +34,22 @@ A start requires a further 180 s margin ahead of 3,300 s elapsed in the shell.
 Allow minutes for environment and uploads, then seconds to two minutes per case.
 The sum of per-case ceilings is 1,200 seconds excluding setup and uploads.
 
+## Recovery after the incomplete checkout
+
+At cc075c982eafd9c40a3ba14da19d9d3093ab4b24, rscale-pilot saved price
+and then failed on warn before entering the library. Git could read the
+harness tree ID even though the checkout omitted its files. Retain both
+records. On a new worker include external-review/library-audit-2026-12-06/harness
+in the plans sparse checkout. Verify the physical data.py, learners.py and
+routes.py files before dispatch. Use the same revision and a fresh prefix.
+
+```bash
+bash briefs/short.sh rscale-pilot-b "$REV" order,cache,mutant,basis,wide,solver,mean,contrast,tensor,sieve,ipsi,tiny,keep25,drop25,keep50,drop50
+```
+
+The missing greedy timing observation stays inconclusive. A separate
+diagnostic requires review before release.
+
 ## Frozen checks
 
 | Cases in dispatch order | Cap each (s) | Inputs, expected contrast and stop |

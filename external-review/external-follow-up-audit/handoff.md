@@ -138,7 +138,10 @@ Next X230, order 213. Check current plans main first.
   ratios without Z. [Policy results](R-policy-results.md) integrated as EFA-041 to 044.
   [Historical resource pilots](briefs/R-scale.md) cleared independent review at
   cc075c982eafd9c40a3ba14da19d9d3093ab4b24. First 18 checks only, one hour,
-  active since 19:50 Pacific. Check stage records and stderr even on zero exit. The original rank
+  interrupted before warn reached the library by a missing harness checkout.
+  The environment, price and warn were backed up at 9520d04a11f. Worker and disk removed.
+  The [recovery](briefs/R-scale.md#recovery-after-the-incomplete-checkout) takes only the 16 untouched cases.
+  Check stage records and stderr even on zero exit. The original rank
   instrumentation starts after planning. No planning peak conclusion.
   [X158 excluded dose pilot](briefs/R-dose-release.md) approved at
   7956b9081a8211ce0807d8f1ace4e8edd73caeee. Include archived X158
@@ -166,7 +169,7 @@ Next X230, order 213. Check current plans main first.
 - [Longitudinal pilot](briefs/R-long-sampling-pilot.md) approved at
   9a2998a7e749f1e996e971a58821367f5ae463e3. Completed all 176 attempts, 178
   records at b1135aea274. Two verified packets, worker and disk removed.
-  Read-only gates pending. Require 500 supported issued intervals before a
+  [Read-only gates](R-long-sampling-results.md) pending on the worked-check lease. Require 500 supported issued intervals before a
   supported main alarm. The eight conditional examples cannot check tail mass.
 - [Core diagnostics](F-core-results.md) ran once at
   2b1df93d1b2ecfddcb53a351298dcab71af63505 and finished at d9b5b7793b2.
