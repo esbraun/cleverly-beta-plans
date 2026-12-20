@@ -175,7 +175,9 @@ case "$job" in
         test "$(cat runs/R-verify/repeat-band.status)" = 0 ;;
     pension-reader)
         one pension-reader runs/G-worked/pension-reader 1200 probes/G/worked.py pension
-        test "$(cat runs/G-worked/pension-reader.status)" = 0 ;;
+        one rhc runs/G-worked/rhc 420 probes/G/rhc_worked.py
+        test "$(cat runs/G-worked/pension-reader.status)" = 0
+        test "$(cat runs/G-worked/rhc.status)" = 0 ;;
     worked-check)
         mkdir runs/G-worked
         one f-variance runs/F-core/variance 60 probes/F/core_variance.py
