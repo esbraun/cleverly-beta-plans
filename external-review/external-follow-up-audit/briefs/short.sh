@@ -122,7 +122,7 @@ one() {
         sleep 0.25
     done
     wait "$child" || { local code=$?; if [[ $rc == 0 ]]; then rc=$code; fi; }
-    if [[ $job == dose-pilot || $job == auxiliary || $job == f-memory || $job == f-node || $job == a-narration || $job == a-availability || $job == a-availability-recovery || $job == tilt-iquit || $job == g-band-fixed || $job == g-density-review || $job == g-band-pilot || $job == g-band-read-* || $job == postfit || $job == postfit-panel || $job == contrast-review || $job == derived-review || $job == r-cluster-fold || $job == rcomp-* || $job == crossings || $job == dose-support-plan || $job == e-plus-pilot || $job == e-plus-read || $job == e-plus-display || $job == e-plus-recount || $job == e-plus-confirm-read || $job == support-scope-fixed || $job == support-scope-supplement || $job == support-scope-residual || $job == e-plus-confirm-recount || $job == e-plus-guide || $job == support-new-targets || $job == support-review-targets || $job == support-g10 || $job == support-limits || $job == support-full || $job == support-guard-review || $job == support-ledger || $job == derivative-review || $job == dose-recount || $job == rmid-* || $job == res-early-* || $job == res-late-* || $job == scale-threads ]] && kill -0 -- "-$child" 2>/dev/null; then
+    if [[ $job == dose-pilot || $job == auxiliary || $job == f-memory || $job == f-node || $job == a-narration || $job == a-availability || $job == a-availability-recovery || $job == tilt-iquit || $job == g-band-fixed || $job == g-density-review || $job == g-band-pilot || $job == g-band-read-* || $job == postfit || $job == postfit-panel || $job == journey-checks || $job == contrast-review || $job == derived-review || $job == r-cluster-fold || $job == rcomp-* || $job == crossings || $job == dose-support-plan || $job == e-plus-pilot || $job == e-plus-read || $job == e-plus-display || $job == e-plus-recount || $job == e-plus-confirm-read || $job == support-scope-fixed || $job == support-scope-supplement || $job == support-scope-residual || $job == e-plus-confirm-recount || $job == e-plus-guide || $job == support-new-targets || $job == support-review-targets || $job == support-g10 || $job == support-limits || $job == support-full || $job == support-guard-review || $job == support-ledger || $job == derivative-review || $job == dose-recount || $job == rmid-* || $job == res-early-* || $job == res-late-* || $job == scale-threads ]] && kill -0 -- "-$child" 2>/dev/null; then
         # GNU timeout --foreground stops the parent only. This group is the isolated probe.
         kill -KILL -- "-$child" 2>/dev/null || true
         if [[ $rc == 0 ]]; then rc=78; fi
@@ -275,6 +275,15 @@ case "$job" in
         one contrast-review runs/C/contrast-review 480 -I probes/C/contrast_review.py "$2"
         test "$(cat runs/C/contrast-review.status)" = 0
         test -z "$(git -C "$root" status --porcelain)" ;;
+    journey-checks)
+        test -d runs/C
+        for name in hospital uplift visits event dose; do
+            (( SECONDS + 540 <= 3300 )) || exit 75
+            one "journey-$name" "runs/C/journey-$name" 480 -I "probes/C/journey_$name.py" "$root"
+            test "$(cat "runs/C/journey-$name.status")" = 0
+            test -s "runs/C/journey-$name.jsonl"
+            test -z "$(git -C "$root" status --porcelain)"
+        done ;;
     postfit-panel)
         test -d runs/C
         one postfit-panel runs/C/postfit-panel 360 -I probes/C/postfit_panel.py "$2"
