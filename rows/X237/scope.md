@@ -16,9 +16,11 @@ All 5,000 intervals were issued and supported. Only 3,719 covered on the light-t
 - [`runs/E-plus-main/recount.jsonl`](https://github.com/esbraun/cleverly-beta-plans/blob/a47660fd6e62b20189223073414177dce0fcf9cc/external-review/external-follow-up-audit/runs/E-plus-main/recount.jsonl)
 - [`runs/E-plus-display/display.jsonl`](https://github.com/esbraun/cleverly-beta-plans/blob/a47660fd6e62b20189223073414177dce0fcf9cc/external-review/external-follow-up-audit/runs/E-plus-display/display.jsonl)
 
+At 25 covariates and 500 rows the first sample gave 4,704/5,000. The prespecified [fresh sample](https://github.com/esbraun/cleverly-beta-plans/blob/1f533b338d2362c178fbc279e51e5350539390d2/external-review/external-follow-up-audit/runs/E-plus-confirm/read.jsonl) gave 18,798/20,000 supported intervals covering the target (93.99%, MCSE 0.168 percentage points, exact 99% interval 93.54%–94.41%). The [independent review](https://github.com/esbraun/cleverly-beta-plans/blob/1f533b338d2362c178fbc279e51e5350539390d2/external-review/external-follow-up-audit/reviews/E-plus-confirm-challenge.md) and [no-fit recount](https://github.com/esbraun/cleverly-beta-plans/blob/1f533b338d2362c178fbc279e51e5350539390d2/external-review/external-follow-up-audit/runs/E-plus-confirm/recount.jsonl) confirmed the coverage decision. Keep stages separate. Bias was assessed in stage one only. See the [updated finding](https://github.com/esbraun/cleverly-beta-plans/blob/1f533b338d2362c178fbc279e51e5350539390d2/external-review/external-follow-up-audit-findings.md#L784).
+
 ## First step
 
-Read src/cleverly/_support.py lines 1317–1415 and 1696–1711, the T01.continuous key and the summary learner classification together. Compare the paired cells and assess effective model complexity and training residuals. The separate w25 confirmation may inform that comparison only.
+Read src/cleverly/_support.py lines 1317–1415 and 1696–1711, the T01.continuous key and the summary learner classification together. Compare the paired cells and assess effective model complexity and training residuals. Treat the 25-variable shortfall as a separate confirmation under the same eligibility rule. Preserve its smaller magnitude and avoid a universal cutoff.
 
 ## Acceptance criteria
 
