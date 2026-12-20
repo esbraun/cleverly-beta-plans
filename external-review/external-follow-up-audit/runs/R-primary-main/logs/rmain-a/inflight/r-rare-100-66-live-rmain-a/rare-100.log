@@ -1,0 +1,24 @@
+{"cell":"rare","stage":"main","stamp":{"arch":"x86_64","brief":"30aeb5d42b6df0ff1d13432f48b3e3fdd5aff9df56e5e95ba20380c4631bfdfd","environment":{"MPLBACKEND":"Agg","PYTHONDONTWRITEBYTECODE":"1","PYTHONUTF8":"1"},"library":"e42b72ba6b8aea7dde178f4c02ab8eb85654a62e","packages":{"cleverly":"0.2.11","joblib":"1.6.0","numpy":"2.5.4","pandas":"3.1.1","scikit-learn":"1.9.1","scipy":"1.18.1","threadpoolctl":"3.8.0"},"plans":"a00696dcaf84a0fbe8d57ef8a4ec494fb4b87d30","python":"3.13.18","schema":1,"script":"a1dd231de24ab1c40084ecbd6477f10368608f194ab6cde5981b73111c81bb31","threads":{"BLIS_NUM_THREADS":"1","MKL_NUM_THREADS":"1","NUMEXPR_NUM_THREADS":"1","OMP_NUM_THREADS":"1","OPENBLAS_NUM_THREADS":"1","POLARS_MAX_THREADS":"1"},"workers":7},"start":100,"stop":200,"truth":{"ate":0.1446139117869608,"ey0":0.4166378744887167,"ey1":0.5612517862756776}}
+completed 00101.json.gz seconds 6.644 sha256 75f8af7cdee589114c333ada710c5a01dd99e4ce4e1f729c11e30440f76affb9
+completed 00105.json.gz seconds 9.09 sha256 ca973559c367cac28a21510e354a9b76a06df6b28da1505c07be1f9b3f1c89bf
+completed 00100.json.gz seconds 9.516 sha256 e8d4a70a3273c861a4c3ac36b09ec815ad9707a9c8f0fd4d0813490d4c1fa393
+completed 00102.json.gz seconds 9.543 sha256 eec29952a74de2549b3856adacd03f427da70d536c27ef9af577e045e5fc2db2
+completed 00106.json.gz seconds 9.569 sha256 0d0162f62766a5bbac6c72c9b2dfb8be1f7346afc2c14646969ed1573dbd614e
+completed 00103.json.gz seconds 9.587 sha256 92a5e972cd08888899d42c87ac915e85aefbddfa70593579cc454daaf184d75d
+completed 00104.json.gz seconds 9.59 sha256 99d85fc3f46d946a553499e64ed4507dd32786808e9b137ae091dca038118b30
+completed 00107.json.gz seconds 6.133 sha256 ad542431ae5f83f70cd203aa82c49d7e157e5f371fd4a8ecfa72396dfe3568b1
+completed 00108.json.gz seconds 9.225 sha256 8b2b1998dafc5fcf5ec53f094e62ee16c33d13a9e7b191a473d3d78e34826570
+completed 00109.json.gz seconds 9.145 sha256 9524279f88a49ca5cd0a8dd18c43868b0ad0f35106be51b7d897378b40979999
+completed 00110.json.gz seconds 9.146 sha256 006c835ea7a27f6017dc5bf971db23212c290c856ce4d253391f199dfdcb6c53
+completed 00111.json.gz seconds 9.181 sha256 1a38d8e29b843d489d75b3856e99f8e54c908c0a1d91c60de653953f1ce708ad
+completed 00112.json.gz seconds 9.22 sha256 740ae632db7af20000179eafd0993f4eaca213e81a9eecf79e61f8463989ed89
+completed 00113.json.gz seconds 9.229 sha256 afb0f1f08218032d09d3275bcff0f2d6d9df489a2412f91b22d48ced2a897e67
+completed 00114.json.gz seconds 6.044 sha256 1d37d6a51ce77800592e089af94c2175717ea6dbe9ebd3d8a3a93b7c85a410fc
+completed 00121.json.gz seconds 6.034 sha256 361df4fd383cc3805ffc4a7797775da5a00bd736550d1b3092d0205bcd746b0d
+completed 00115.json.gz seconds 9.133 sha256 509eee2732fb2d61afd40bc0c7f5d8d7be963dc34a280330234d10ac09531224
+completed 00117.json.gz seconds 9.198 sha256 8114adfff3f6fb774e4228a70d283b3d33de9fc00be62b87565b94d6ec5fb2b4
+completed 00116.json.gz seconds 9.23 sha256 70b382ebe96eeb70694d94616aa6797affbf67cfce53749507c05185d6d4e14f
+completed 00120.json.gz seconds 9.083 sha256 edb1923d568f23751a97f4f927c74df1844068e0c6c8614cc4bf78ccad8c7d9b
+completed 00118.json.gz seconds 9.18 sha256 334e1b820aed5e165218892a195385fe79bd1fb0b75a39591dae99b39ac4b28b
+completed 00119.json.gz seconds 9.192 sha256 4003c6d499540fc1d998b994eb00572c818d450bb67d51f4ca51075c195847f0
+completed 00122.json.gz seconds 6.057 sha256 3b66be00c754067f5812bc2753287f48823bf570e47d13488a7b2426b680a5e5
