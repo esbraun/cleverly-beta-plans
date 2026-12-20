@@ -52,7 +52,11 @@ merged X230 for EFA-047 in report b17aff86b41. [PR #1749](https://github.com/esb
 merged X231 for EFA-048 in report b578c944de6. [PR #1750](https://github.com/esbraun/cleverly-beta-plans/pull/1750)
 merged X232 and X233 for EFA-049 and EFA-050 at report 1f99fa71f55.
 [PR #1752](https://github.com/esbraun/cleverly-beta-plans/pull/1752) merged X234–X236
-for EFA-051–053 at report ceecd663b0d. All 53 queued. Next X237, order 220. Check current plans main first.
+for EFA-051–053 at report ceecd663b0d. [PR #1753](https://github.com/esbraun/cleverly-beta-plans/pull/1753)
+merged X237–X238 for EFA-054–055 at report a47660fd6e6.
+[PR #1754](https://github.com/esbraun/cleverly-beta-plans/pull/1754) merged
+X239–X242 for EFA-056–059 and the extension to X221 at report 2b621e23df0.
+All 59 queued, including 17 S1 and six S2. Next X243, order 226. Check main first.
 
 - The interrupted work is preserved at 2ecef9f4e98. G.md supersedes G-startup.md.
   Keep Windows, [first Linux replay](runs/R-cloud/) and [independent witness](reviews/R/)
@@ -312,6 +316,9 @@ for EFA-051–053 at report ceecd663b0d. All 53 queued. Next X237, order 220. Ch
   Both 100-frame windows matched, peak 3,281,288 KiB. Worker and disk removed.
   No q05 performance reads. Twin-a 0:250 released at same SHA, two hours.
   Started twin-a at 23:00 Pacific. Hold each later range until the previous range verifies.
+  Twin-a complete at 2284e81e12e, 41 verified packets, 250 matched hashes,
+  750 frames, no inspection flags, peak 2,356,904 KiB, 2.9 MiB spool.
+  Worker and disk removed. Released twin-b 250:500 at the same SHA, two hours.
   Separate interpretation, confirmation and recovery review.
 - [X182 bounds](briefs/R-bounds-pilot.md) approved for the 30 excluded attempts only
   at 0390efa74a0c731b1832f2aefd92ae5638c79467.
@@ -368,6 +375,32 @@ for EFA-051–053 at report ceecd663b0d. All 53 queued. Next X237, order 220. Ch
   2b1df93d1b2ecfddcb53a351298dcab71af63505, two hours. Only five cold
   cells. Review before the 66 pilot cells or heavy L1 refutations. The remaining fixed replays, notebook and
   resource pilots stay queued behind the current assignments.
+
+## December 19 late shift
+
+- X158 first confirmation rmain-dose-confirm-a2-a started at 23:01 Pacific.
+  At d2d2d802b38 the first six windows verify, with 504/1600 matched hashes.
+  Check the current private prefix and committed logs before further work.
+  Keep a4 then contrast in order. The [recount](briefs/R-dose-recount.md)
+  passed [preflight](reviews/X158-recount-review.md) only. Seal each final
+  commit, data tree, log tree and wave file. Require a final provenance
+  review before any recount. The bounded design planning job passed all
+  37 records at f2a7c1a1e40. No bounded pilot release.
+- [Fixed targets](D-new-targets-results.md) at 8947793246a and
+  [replay](reviews/D-new-targets-challenge.md) at cddcbc29f97 agree in
+  all 33 records. Both workers retired. [Supplement](D-supplement-results.md)
+  at deb6934a0ce passed 16 controls. Follow up the residual metadata and
+  [G10 control](reviews/D-g10-refute.md), approved at
+  3715371aa9bcc62c055667dc2318c842e6b8037c as support-g10, one hour.
+  Require all three returned rows and complete evidence strings.
+- The E recount at d3ee2f5 reproduced 251 main results and the worker
+  and disk were removed. The w25-only 4R used rmain-e-plus-confirm-a
+  at 63bf4ca9a36d96fdfa7215e124c1bda21713a096. Matched all 400 hashes,
+  20,000 attempts, 10 verified packets, peak 2,165,104 KiB, 4.1 MiB spool.
+  Retired VM and disk. Readout e-plus-confirm-read approved at deposit
+  a468f449a2253aea5d0f750d0a8e079e1c9f2c02 with worker SHA as argument.
+  Expect 16 records. Use the separate stage without pooling or retesting
+  bias or direct alarms. Obtain independent review.
 
 ## Outstanding
 
