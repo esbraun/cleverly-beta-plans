@@ -12,8 +12,8 @@ never change.
 
 ### External follow-up audit (priority, 2026-12-19)
 
-The [reviewed report](https://github.com/esbraun/cleverly-beta-plans/blob/f2c30ed327c0958cebc8db998ab8377a2c6362b8/external-review/external-follow-up-audit-findings.md)
-has 114 confirmed findings. Each has one [open row](#open-rows) with its original EFA ID, evidence,
+The [reviewed report](https://github.com/esbraun/cleverly-beta-plans/blob/bc6193ff2b94b786393f312e3ec29c17be8f3dee/external-review/external-follow-up-audit-findings.md)
+has 117 confirmed findings. Each has one [open row](#open-rows) with its original EFA ID, evidence,
 first step and acceptance criteria. Claim unowned rows in this order, ahead of feature work.
 Independent rows can proceed in parallel. Keep X151's existing assignment and study decisions.
 
@@ -22,8 +22,8 @@ All rows in this table are priority audit work. Each open row lists severity, fi
 | priority | rows in order |
 | --- | --- |
 | S1 critical | X184–X186, X199, X207, X216–X221, X224, X231, X237–X240, X264, X271, X273–X274, X276, X286–X288, X290 |
-| S2 major | X187–X190, X202–X203, X296 |
-| S3 moderate | X191–X197, X200–X201, X204–X206, X208–X215, X222–X223, X225–X226, X228–X230, X232–X236, X241–X247, X251, X255, X258–X260, X262–X263, X265–X267, X269–X270, X272, X275, X277–X279, X281–X282, X284–X285, X289, X291–X292, X294, X295, X297 |
+| S2 major | X187–X190, X202–X203, X296, X299 |
+| S3 moderate | X191–X197, X200–X201, X204–X206, X208–X215, X222–X223, X225–X226, X228–X230, X232–X236, X241–X247, X251, X255, X258–X260, X262–X263, X265–X267, X269–X270, X272, X275, X277–X279, X281–X282, X284–X285, X289, X291–X292, X294, X295, X297, X298, X300 |
 | S4 minor | X198, X227, X248–X250, X252–X254, X256–X257, X261, X268, X280, X283, X293 |
 
 Confirm each finding against current main before changing anything. Follow the
@@ -181,18 +181,18 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 195 | X212 [Attach the three-arm efficiency caveat to the correct cross-fitted row](rows/X212/scope.md) | S3 EFA-029 fix queued | none | Compare binary five-visit and three-arm three-visit survival evidence. |
 | 196 | X213 [Correct the account of clustered ATT evidence](rows/X213/scope.md) | S3 EFA-030 docs queued | none | Check the primary unequal-share ATT measurement and the sparse-arm study against the inference pages. |
 | 197 | X214 [Distinguish historical and current dose coverage](rows/X214/scope.md) | S3 EFA-031 docs queued | none | Compare the stratified and tail cells with both versions of pair-support.csv. |
-| 198 | X215 [Correct the reason shown below the dose support floor](rows/X215/scope.md) | S3 EFA-032 fix queued | none | Trace low_dose_support_plugin through _pair_support to the actual result. |
-| 199 | X216 [Check the actual capped shift before citing T21](rows/X216/scope.md) | S1 EFA-033 fix queued | none | Compare capped shifts of 0.5 and 1 with 320 bins. |
-| 200 | X217 [Check relative effects with per-arm outcome models](rows/X217/scope.md) | S1 EFA-034 fix queued | none | Compare T53 binary ratio requests with its ATE study. |
-| 201 | X218 [Check density grid resolution on T21](rows/X218/scope.md) | S1 EFA-035 fix queued | none | Compare three bins with 320 at the same capped shift. |
-| 202 | X219 [Check relative effects with restricted treatment adjustment](rows/X219/scope.md) | S1 EFA-036 fix queued | none | Compare T54 binary ratio requests with its ATE study. |
-| 203 | X220 [Match restricted mean support to the requested horizon](rows/X220/scope.md) | S1 EFA-037 fix queued | none | Change only the restriction from visit 5 to visit 4. |
-| 204 | X221 [Distinguish weighted arm risk from a weighted contrast](rows/X221/scope.md) | S1 EFA-038 fix queued | none | Compare the G15 arm-0 risk with its same-fit risk difference. |
-| 205 | X222 [Require positive evidence for G46 learned treatment rows](rows/X222/scope.md) | S3 EFA-039 fix queued | none | Trace both point classifications to the third-arm complement control. |
-| 206 | X223 [Resolve the remaining G30 iterative hazard citation](rows/X223/scope.md) | S3 EFA-040 fix queued | none | Check the secondary curve study for the unweighted iterative case. |
-| 207 | X224 [Match interventional mediation ratios to the confounder design](rows/X224/scope.md) | S1 EFA-041 fix queued | none | Compare ratio coverage cells for S and S0 with the public labels. |
-| 208 | X225 [Preserve mediation support through contrast helpers](rows/X225/scope.md) | S3 EFA-042 fix queued | none | Compare ratio_contrast and smooth_contrast with their result methods. |
-| 209 | X226 [Correct the switched-variance contrast references](rows/X226/scope.md) | S3 EFA-043 docs queued | none | Verify the imports named by the continuous-time survival guide. |
+| 198 | X215 [Correct the reason shown below the dose support floor](rows/X215/scope.md) | S3 EFA-032 fix queued | none | Trace low-dose support. |
+| 199 | X216 [Check the actual capped shift before citing T21](rows/X216/scope.md) | S1 EFA-033 fix queued | none | Compare 0.5 and 1 at 320 bins. |
+| 200 | X217 [Check relative effects with per-arm outcome models](rows/X217/scope.md) | S1 EFA-034 fix queued | none | Compare T53 ratios and ATE. |
+| 201 | X218 [Check density grid resolution on T21](rows/X218/scope.md) | S1 EFA-035 fix queued | none | Compare 3 and 320 bins. |
+| 202 | X219 [Check relative effects with restricted treatment adjustment](rows/X219/scope.md) | S1 EFA-036 fix queued | none | Compare T54 ratios and ATE. |
+| 203 | X220 [Match restricted mean support to the requested horizon](rows/X220/scope.md) | S1 EFA-037 fix queued | none | Compare visits 5 and 4. |
+| 204 | X221 [Distinguish weighted arm risk from a weighted contrast](rows/X221/scope.md) | S1 EFA-038 fix queued | none | Compare G15 risk and difference. |
+| 205 | X222 [Require positive evidence for G46 learned treatment rows](rows/X222/scope.md) | S3 EFA-039 fix queued | none | Trace the third-arm control. |
+| 206 | X223 [Resolve the remaining G30 iterative hazard citation](rows/X223/scope.md) | S3 EFA-040 fix queued | none | Check unweighted curves. |
+| 207 | X224 [Match interventional mediation ratios to the confounder design](rows/X224/scope.md) | S1 EFA-041 fix queued | none | Compare S and S0 ratios. |
+| 208 | X225 [Preserve mediation support through contrast helpers](rows/X225/scope.md) | S3 EFA-042 fix queued | none | Check both contrast helpers. |
+| 209 | X226 [Correct the switched-variance contrast references](rows/X226/scope.md) | S3 EFA-043 docs queued | none | Verify guide imports. |
 | 210 | X227 [Distinguish adjacent dose support thresholds in reasons](rows/X227/scope.md) | S4 EFA-044 fix queued | none | Compare below 60 with 60. |
 | 211 | X228 [Standardize repeated multiplier draws consistently](rows/X228/scope.md) | S3 EFA-045 fix queued | none | Repeat a corrected family, seed fixed. |
 | 212 | X229 [Check the reference distribution on repeated bands](rows/X229/scope.md) | S3 EFA-046 fix queued | none | Trace G44 t through median_bands. |
@@ -264,6 +264,9 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 278 | X295 [Include fixed fold-worker memory in both formulas](rows/X295/scope.md) | S3 EFA-112 docs queued | none | Check the IPSI intercept. |
 | 279 | X296 [Avoid unused Riesz fold histories](rows/X296/scope.md) | S2 EFA-113 fix queued | none | Trace knot ownership. |
 | 280 | X297 [Qualify exact Riesz solve counts](rows/X297/scope.md) | S3 EFA-114 fix queued | none | Trace skipped penalties. |
+| 281 | X298 [Budget for projection width](rows/X298/scope.md) | S3 EFA-115 fix queued | none | Trace term counts. |
+| 282 | X299 [Scan intercepts once per Wald test](rows/X299/scope.md) | S2 EFA-116 fix queued | none | Trace tuple reads. |
+| 283 | X300 [Explain a Fay pattern mismatch](rows/X300/scope.md) | S3 EFA-117 fix queued | none | Trace the refusal. |
 
 ## Study queue
 
@@ -280,7 +283,7 @@ Items 82 and 83 are R comparator runs left by rows X2 and X5, which closed on Py
 
 ## IDs
 
-Next free: **X298**, **F44**, **Fix-22**, queue **84**, row order **281**. Take the next one and bump
+Next free: **X301**, **F44**, **Fix-22**, queue **84**, row order **284**. Take the next one and bump
 this line in the same plans PR.
 
 ## Log
@@ -301,3 +304,4 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-12-20: Queued X294 (277) for EFA-111.
 - 2026-12-20: Queued X295 (278) for EFA-112.
 - 2026-12-20: Queued X296–X297 (279–280) for EFA-113–114.
+- 2026-12-20: Queued X298–X300 (281–283) for EFA-115–117.
