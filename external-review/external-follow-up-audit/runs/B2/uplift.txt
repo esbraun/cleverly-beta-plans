@@ -1,0 +1,48 @@
+unbounded, expect refusal CapabilityError a cross-fitted fit of a continuous outcome (y, family='gaussian') needs a declared q_bounds. With q_bounds=None the outcome scale is taken from every observed outcome, held-out rows included, so each fold's nuisance is fitted on a scale the rows it predicts helped set, and no shipped result covers that scale (docs/technical-reference/cv-tmle.md, fold and outcome-scale rules). Declare the known outcome support (Targeting(q_bounds=(lower, upper))).
+expect .4 and .8 TMLEResult TMLEResult(ate[1.0 vs 0.0]=0.44, 95% CI [0.24, 0.64], +1 more, n=2000, method=TMLE, experimental)
+summary Summary                             Effect estimate (TMLE)
+==============================================================================
+Question:      effect of a on y; each   Rows:                            2,000
+               row is defined below     Arm shares:      0.0=0.317, 1.0=0.338,
+Outcome:       y (continuous)                                        2.0=0.345
+Adjusted for:  x, x0, x1, x2, x3, x4    Out-of-fold predictions:       3 folds
+               and 14 more              Outcome model:       CatBoostRegressor
+Method:        targeted maximum         Treatment model:    CatBoostClassifier
+               likelihood (TMLE)        Probability limits:  [0.01471, 0.9853]
+==============================================================================
+            estimate  std. error          95% CI  p-value     df  support
+------------------------------------------------------------------------------
+ate[1.0 vs     0.435       0.101  [
+table DataFrame           estimand       psi  ...  simultaneous_lower  simultaneous_upper
+0  ate[1.0 vs 0.0]  0.435313  ...            0.210672            0.659953
+1  ate[2.0 vs 0.0]  0.830193  ...            0.614345            1.046040
+
+[2 rows x 17 columns]
+support PositivityReport PositivityReport(2,000 rows, 0 capped (0.0%), at most 1% of units capped)
+assess Summary                             Assessment of the fit
+==============================================================================
+Result:      needs attention            Need attention:                      1
+Checks run:  3                          Not run:                            14
+==============================================================================
+Results
+analysis   finding
+------------------------------------------------------------------------------
+overlap    0.0% of units were capped at [0.015, 0.985], so the estimate does
+           not lean on the cap.
+==============================================================================
+Checks
+check                          result            finding
+------------------------------------------------------------------------------
+outcome and treatment models   needs attention   4 findings about the models;
+                                                 see the warnings.
+eq
+sensitivity CapabilityError sensitivity 'evalue' is deferred: an E-value needs one contrast; choose an explicit estimand from ['ate[1.0 vs 0.0]', 'ate[2.0 vs 0.0]']
+plot tuple ('ate[1.0 vs 0.0], ate[2.0 vs 0.0]: experimental. No validation study covers this kind of fit. The nearest validated kind of fit differs in the treatment type.',)
+restored type TMLEResult
+save/load expected (True,True) tuple (True, True)
+EP multi-arm EffectCurveResult EffectCurveResult(cate, terms=5, rows=2000, method=ep)
+rule TMLEResult TMLEResult(ey_learned_rule[learned rule]=0.864, 95% CI [0.724, 1.007], n=2000, method=TMLE, expe...)
+gain TargetingCurve TargetingCurve('score', route='external', n_eval=2000, autoc=0.9728, status='experimental')
+ranking budget PlannedFits PlannedFits(fits=12, candidate fits=12, exact)
+ranking ExposureRankingResult ExposureRankingResult(candidates=2, top=offer adj. p=<0.0001)
+warnings 2 ['33.1% of units have an estimated treatment probability outside the truncation bounds [0.01471, 0.9853] for at least one arm. Those units still contribute, but their contributions use bounded rather than fitted mechanism values and are sensitive to th', '33.3% of units have an estimated treatment probability outside the truncation bounds [0.01471, 0.9853] for at least one arm. Those units still contribute, but their contributions use bounded rather than fitted mechanism values and are sensitive to th']

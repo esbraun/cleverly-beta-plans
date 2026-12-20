@@ -1,0 +1,2 @@
+<worker>/work/library/src/cleverly/data/causal_data.py:837: WeightingWarning: w are whole numbers averaging 1.5, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(1.5) = 1.23. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+  built = cls._build(

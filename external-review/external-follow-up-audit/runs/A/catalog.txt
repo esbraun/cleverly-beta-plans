@@ -1,0 +1,45 @@
+Quickstart expects experimental for Riesz; capabilities expects supported on binary ATE
+Observed experimental RZ01 The inverse-propensity weights of an arm this estimate reads sit on fewer effective rows than the arm support floor, where no registered study measures the leverage-corrected interval. F44 in docs/roadmap.md holds the measurements. The arm count is not available for this estimator. (0.17484645988480096, 0.25618306246822686)
+Expected five available methods, including Riesz and four named alternatives
+                              Estimation methods
+==============================================================================
+Question:  average effect of A on Y (1  Methods that fit:              5 of 12
+           compared with 0)
+==============================================================================
+Methods
+method                    fits   name
+------------------------------------------------------------------------------
+tmle                       yes   targeted maximum likelihood (TMLE)
+adaptive_iptw              yes   adaptive-propensity inverse probability
+                                 weighting
+collaborative_tmle         yes   collaborative TMLE (C-TMLE)
+drtmle                     yes   doubly robust TMLE (DR-TMLE)
+sdr                         no   sequentially doubly robust regression (SDR)
+ipsi                        no   incremental propensity score intervention
+                                 (IPSI)
+gcomp                       no   sequential g-computation
+ipw                         no   sequential inverse probability weighting
+parametric_gformula         no   parametric g-formula
+riesz_tmle                 yes   Riesz-representer TMLE
+ep                          no   efficient plug-in learner
+atmle                       no   adaptive TMLE for a trial with external data
+==============================================================================
+Expected 360 (default learners) versus 20 (two explicit learners) candidate fits
+PlannedFits(fits=20, candidate fits=360, exact)
+PlannedFits(fits=20, candidate fits=20, exact)
+Expected group defaults to match settings.md
+ModelSpec 20 not tabulated: []
+CrossFitting 8 not tabulated: []
+Targeting 20 not tabulated: []
+Inference 12 not tabulated: []
+Runtime 6 not tabulated: []
+Expected arm estimands listed on capabilities page to admit TMLE
+CounterfactualMean [('tmle', True), ('adaptive_iptw', True), ('collaborative_tmle', True), ('drtmle', True), ('sdr', False), ('ipsi', False), ('gcomp', False), ('ipw', False), ('parametric_gformula', False), ('riesz_tmle', True), ('ep', False), ('atmle', False)]
+ATE [('tmle', True), ('adaptive_iptw', True), ('collaborative_tmle', True), ('drtmle', True), ('sdr', False), ('ipsi', False), ('gcomp', False), ('ipw', False), ('parametric_gformula', False), ('riesz_tmle', True), ('ep', False), ('atmle', False)]
+RiskRatio [('tmle', True), ('adaptive_iptw', True), ('collaborative_tmle', True), ('drtmle', True), ('sdr', False), ('ipsi', False), ('gcomp', False), ('ipw', False), ('parametric_gformula', False), ('riesz_tmle', True), ('ep', False), ('atmle', False)]
+OddsRatio [('tmle', True), ('adaptive_iptw', True), ('collaborative_tmle', True), ('drtmle', True), ('sdr', False), ('ipsi', False), ('gcomp', False), ('ipw', False), ('parametric_gformula', False), ('riesz_tmle', True), ('ep', False), ('atmle', False)]
+ATT [('tmle', True), ('adaptive_iptw', False), ('collaborative_tmle', False), ('drtmle', False), ('sdr', False), ('ipsi', False), ('gcomp', False), ('ipw', False), ('parametric_gformula', False), ('riesz_tmle', False), ('ep', False), ('atmle', False)]
+ATC [('tmle', True), ('adaptive_iptw', False), ('collaborative_tmle', False), ('drtmle', False), ('sdr', False), ('ipsi', False), ('gcomp', False), ('ipw', False), ('parametric_gformula', False), ('riesz_tmle', False), ('ep', False), ('atmle', False)]
+NaturalCourseMean [('tmle', True), ('adaptive_iptw', True), ('collaborative_tmle', False), ('drtmle', False), ('sdr', False), ('ipsi', False), ('gcomp', False), ('ipw', False), ('parametric_gformula', False), ('riesz_tmle', False), ('ep', False), ('atmle', False)]
+PopulationAttributableRisk [('tmle', True), ('adaptive_iptw', True), ('collaborative_tmle', False), ('drtmle', False), ('sdr', False), ('ipsi', False), ('gcomp', False), ('ipw', False), ('parametric_gformula', False), ('riesz_tmle', False), ('ep', False), ('atmle', False)]
+PopulationAttributableFraction [('tmle', True), ('adaptive_iptw', True), ('collaborative_tmle', False), ('drtmle', False), ('sdr', False), ('ipsi', False), ('gcomp', False), ('ipw', False), ('parametric_gformula', False), ('riesz_tmle', False), ('ep', False), ('atmle', False)]

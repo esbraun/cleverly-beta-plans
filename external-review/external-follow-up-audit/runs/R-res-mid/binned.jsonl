@@ -1,0 +1,17 @@
+{"case": "binned", "stage": "start", "s": 0.0, "group": "walk", "address_ceiling": 17179869184, "tree_ceiling": 21474836480}
+{"case": "binned", "stage": "expected", "s": 4.7844, "observation": "before any learner inspect cost and alternatives", "route": "point", "builder": "build", "data": {"family": "point", "n": 100000, "p": 100, "categorical": "codes", "outcome": "binary"}, "options": {"treatment": "cell"}, "learner": "L0", "jobs": 1, "seed": 0, "budget": null, "catboost": null}
+{"case": "binned", "stage": "warnings", "s": 4.7846, "phase": "setup", "count": 0, "distinct": []}
+{"case": "binned", "stage": "data", "s": 4.7847, "rss": 260661248, "available": 32700817408}
+{"case": "binned", "stage": "warnings", "s": 7.1405, "phase": "data", "count": 0, "distinct": []}
+{"case": "binned", "stage": "build", "s": 7.1407, "rss": 330440704, "available": 32638504960, "bytes": 60200132}
+{"case": "binned", "stage": "grid", "s": 7.1604, "distinct": 261, "event_times": 20}
+{"case": "binned", "stage": "warnings", "s": 7.1605, "phase": "build", "count": 0, "distinct": []}
+{"case": "binned", "stage": "plan", "s": 7.1606, "rss": 392351744, "available": 32580947968, "historical_design": 82400000, "full_stack_bytes": null}
+{"case": "binned", "stage": "price", "s": 7.3295, "fits": 40, "exact": true, "peak": null, "default_core_hours": null, "threads": [], "notes": ["A hazard selection's refit is filed under the first member's class; the winner is known only after the cross-validation.", "Instrumented_classifier_1_0_sample_weight_None_None is counted as one candidate fit per fit; the fits it makes inside (a search grid, the members of an ensemble) are not counted."], "search": [], "serial": [{"name": "the targeting walk", "core_seconds": [5.2, 3.6399999999999997, 7.800000000000001], "why": "It visits each of the 100,000 units at about 20 grid times for each of its 2 causes on every pass (20 times with a hazard learner that jumps at every time), so it grows about as the square of the units: the observed event times grow with them.", "speedup": 1.0, "options": "A binned-time fit (TimeToEvent(grid=...) on the study route) costs about linearly in the units at a fixed grid, but targets the risk on that grid. Fewer or earlier target times shorten the walk where they shrink the grid. More n_jobs do not shorten one walk: n_jobs=2 and 4 ran it about 1.05 times faster than one thread in calibration."}], "walk": []}
+{"case": "binned", "stage": "warnings", "s": 7.3295, "phase": "plan", "count": 0, "distinct": []}
+{"case": "binned", "stage": "fit", "s": 7.3297, "rss": 397897728, "available": 32568430592}
+{"case": "binned", "stage": "no_harness_calls", "s": 7.542}
+{"case": "binned", "stage": "intentional_stop", "s": 7.5421, "before": "ContinuousSurvivalTMLE._initial", "phase": "fit"}
+{"case": "binned", "stage": "warnings", "s": 7.5448, "phase": "fit", "count": 0, "distinct": []}
+{"case": "binned", "stage": "resources", "s": 7.5449, "phases": {"setup": {"rss": 255483904, "pss": 252331008, "threads": 3, "children": 0, "count": 15}, "data": {"rss": 651689984, "pss": 644219904, "threads": 3, "children": 0, "count": 42}, "plan": {"rss": 558440448, "pss": 555362304, "threads": 3, "children": 0, "count": 3}, "fit": {"rss": 511410176, "pss": 486732800, "threads": 3, "children": 0, "count": 4}}, "counters": {"priced": 1}, "sampler_alive": true, "peak_self": 686010368}
+finished binned

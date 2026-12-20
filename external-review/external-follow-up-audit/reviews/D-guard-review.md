@@ -1,0 +1,38 @@
+# Independent challenge of survival DR-TMLE support with an empty guard
+
+Pin `e42b72ba6b8aea7dde178f4c02ab8eb85654a62e`. I reached the initial disposition from the pinned code, study and documentation before consulting the original probe. My [independent probe](../probes/D/guard_review.py) constructs both L-S examples directly and imports only public library objects. [Run conditions](../briefs/D-guard-review.md) use seeds 90431 and 90432 with 1,000 observations and ten folds, independent of the 4,000-row example. No coverage simulation.
+
+**Confirmed S1 under §9 for `G51.estimated`.** With estimated mechanisms, `SurvivalDRTMLE(guard=())` gives the two ordinary hazard arm intervals the validation record of a different estimator. A reader sees the drift study's coverage figures even though the fit skipped the correction. The risk difference also cites the wrong study, but has separate hazard evidence. Exclude `G51.declared` from the S1 finding. These fixed examples establish a support error and give no estimate of actual coverage or bias.
+
+## Independent reproduction
+
+The lead ran `python -u -B -I probes/D/guard_review.py "$root"` on the pinned worker. I checked the [24-line independent record](../runs/evidence/guard-review.jsonl) at plans commit `4b4bbd6879c` before the [author's record](../runs/evidence/guard-scope.jsonl). For estimated mechanisms, seed 90431, lines 1–12 give the following results at visit 5. All nine intervals read `supported`.
+
+| Fit | Support row | Arm 1 risk [95% CI] | Arm 0 risk [95% CI] | Difference (SE) |
+| --- | --- | --- | --- | --- |
+| Native hazard LTMLE | G32.survival_per_horizon | 0.580840 [0.542574, 0.618159] | 0.541704 [0.498599, 0.584194] | 0.039136 (0.023813) |
+| Empty guard | G51.estimated | 0.580840 [0.542574, 0.618159] | 0.541704 [0.498599, 0.584194] | 0.039136 (0.023813) |
+| Default correction | G51.estimated | 0.585069 [0.547460, 0.621712] | 0.545421 [0.503754, 0.586462] | 0.039647 (0.022762) |
+
+Across both arms and the difference, empty guard and native hazard agreed exactly on the estimates, standard errors and all influence-curve entries. Neither returned drift records. Restoring the guard produced drift records and maximum absolute changes of 0.00422839, 0.00105038 and 1.85445 respectively. This control distinguishes the algorithms on the same input.
+
+With every mechanism declared, seed 90432, lines 13–24 again show exact agreement between native hazard and empty guard. Native hazard reads `experimental`. Both guard choices read `supported` on G51.declared. Restoring the guard changed the point estimates by at most 2.96 × 10⁻⁷ and standard errors by at most 7.42 × 10⁻⁸. The registered equivalence and small differences consistent with different stopping rules support treating this as a control.
+
+The author's lines 1–3 independently show the same attribution at n = 4,000, seed 78022. All six arm intervals and three differences were issued without a warning. For example, empty guard and native hazard both report arm 1 as 0.643396 [0.623800, 0.662523]. The corrected risk is 0.644366 [0.624934, 0.663335]. The empty fit still states “Row G51.estimated covers this configuration” and quotes coverage of 0.942 to 0.953. Lines 4–6 reproduce the declared control. Lines 7–9 refuse the single-block and reversed guards with `CapabilityError`.
+
+## Deduplication
+
+**Add native G32 to EFA-038.** The unweighted cross-fitted example extends the weighted finding to arm levels at visit 5. The same calls in `src/cleverly/longitudinal/estimator.py:5614–5621,5686–5693,5927–5941` assign one classification without passing the arm, contrast or horizon. The G32 per-horizon calibration scores only the difference. No earlier G32 visit was probed here.
+
+**Keep G51 separate.** The fixed engine in `drift.py:1663` selects the wrong study before those shared calls. Even a perfect target check would admit both arms and the contrast under G51, since its corrected estimator was scored on all three. Conversely, routing the empty estimated fit to ordinary hazard evidence would leave G32's unmeasured arm labels intact. Cite the two findings together and count the native G32 example only once.
+
+## Attempts to refute
+
+1. **Could this just be an alias?** The public description in `src/cleverly/longitudinal/drift.py:1588–1589` says the empty tuple runs hazard LTMLE. Lines 2001–2016 call `super()._hazard_block` and skip the correction. The library's own `tests/unit/test_survival_drtmle.py:311–331` requires exact equality with hazard LTMLE for the points and influence curves. Yet `drift.py:1663` sets a fixed `_support_engine` of `("drtmle", "univariate")`, which `src/cleverly/_support.py:2580,2600–2660` uses without checking the guard. `docs/user-guide/reading-output.md:228–240,284–286` promises a passed coverage study of this kind of interval and fit and identifies the study through the label.
+2. **Did G51 measure the reference fit?** Yes for point comparisons. The declaration explicitly calls hazard LTMLE “Reported, not gated” in `tests/studies/survival_dr_tmle.py:33–36`. Lines 226–234,263–297,344–356 assign the scored intervals to the default corrected fit and add only the ordinary fit's point, time and failure information. At n = 1,000 the reported RMSEs for arm 0 are 0.02212 corrected and 0.02362 hazard (`tests/canonical/survival_dr_tmle/paired-difference.csv:6`). The 6,000-draw coverage readings at `performance-tests.csv:5–7` belong to the corrected fit. The property path at `tests/studies/survival_dr_tmle_properties.py:219` also fits the corrected subject.
+3. **Does G32 cover this?** `src/cleverly/_support_rows.py:5785–5795` lists `G32.survival_per_horizon`. The five-fold study scores the visit-5 difference for this iteration with 4,800 draws of n = 2,000 and coverage 0.95292 (`tests/canonical/point_survival_curve_crossfit/properties.csv:10`). Trace the scored quantity through `tests/studies/point_survival_curve_properties.py:230,661–671,691–718` and `point_survival_properties.py:118–123,193`. Only the one-step label enters joint checks. Its primary arm intervals are also one-step (`canonical_point_survival_curve_crossfit.py:3–16,49–69`). This distinguishes a wrong citation for the contrast from the gap in validation for per-horizon arm intervals. The in-sample G30 study and the two-visit pooled hazard references in `tests/studies/survival_ctmle.py:16–18,51–69` cannot supply that evidence.
+4. **Do declared factors matter?** Yes. `src/cleverly/_support_rows.py:7892–7906` explicitly states that the drift block vanishes when all mechanisms are declared. The time-to-event table in `docs/technical-reference/dr-tmle/theorem.md:754–767` describes the same case, and `tests/canonical/survival_dr_tmle/performance-tests.csv:14–16` scores both arms and the difference there. Different stopping tolerances can leave small numerical differences. The ordinary engine's failure to match a declared support row would by itself show only a disagreement between entry points.
+
+## Earlier findings and limits
+
+The previous findings search found no duplicate. X148-F6 concerns an unseeded split, X168-F7 memory, X169-F3 simultaneous bands and X182-F10 an unsolved targeting equation. `docs/technical-reference/evidence.md:588` confirms the empty-guard identity. The method evidence page's “Reported readings” and “Limits”, scope and refusals, hard-stop review, natural extension verdicts and runtime guide provide no claim that the reference hazard intervals were scored in G51. For estimated mechanisms, select the row by the engine actually run and restrict support to the targets whose Wald intervals the evidence covers.

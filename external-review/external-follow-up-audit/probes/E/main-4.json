@@ -1,0 +1,67 @@
+{
+  "cell": 4,
+  "base": 20261219,
+  "reps": 500,
+  "truth": 0.25,
+  "labels": {
+    "supported": 426,
+    "experimental": 74
+  },
+  "warnings": {
+    "FutureWarning": 500
+  },
+  "supported_misses": {
+    "no_substantive_warning": 18,
+    "no_sparse_warning": 18
+  },
+  "issues": {},
+  "examples": {
+    "supported": "Support(label='supported', reason='Row T01.continuous covers this configuration. The interval assumes learner fits that converge fast enough (the rate condition); check them with result.assess().', evidence=('canonical-tmle',), row='T01.continuous', limits=())",
+    "FutureWarning": "'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.",
+    "first_silent_miss": [
+      1,
+      0.06312238904262416,
+      -0.1131983736923301,
+      0.23968211465418013
+    ],
+    "experimental": "Support(label='experimental', reason='The inverse-propensity weights of an arm this estimate reads sit on fewer effective rows than the arm support floor, where no registered study measures the leverage-corrected interval. F44 in docs/roadmap.md holds the measurements. The inverse-propensity weight of an arm it reads sits on about 142 effective rows (floor 160).', evidence=('F44',), row='T01.continuous', limits=())"
+  },
+  "summaries": {
+    "overall": {
+      "m": 500,
+      "hits": 477,
+      "coverage": 0.954,
+      "mcse": 0.009368457717255283,
+      "p": 0.6878982860930897,
+      "bias": -0.004765178447719016,
+      "bias_mcse": 0.004120596083889527,
+      "half_width_hits": 322,
+      "half_width_p": 1.731739485095956e-99,
+      "shifted_abs_bias": 0.92615847358736
+    },
+    "supported": {
+      "m": 426,
+      "hits": 408,
+      "coverage": 0.9577464788732394,
+      "mcse": 0.009746572899455071,
+      "p": 0.7983540335048602,
+      "bias": -0.004661938161796945,
+      "bias_mcse": 0.004332203348420875,
+      "half_width_hits": 279,
+      "half_width_p": 2.494216618477865e-80,
+      "shifted_abs_bias": 0.8988186343275983
+    },
+    "experimental": {
+      "m": 74,
+      "hits": 69,
+      "coverage": 0.9324324324324325,
+      "mcse": 0.029178433210203282,
+      "p": 0.3112300778517706,
+      "bias": -0.005359507661270398,
+      "bias_mcse": 0.01245773192567432,
+      "half_width_hits": 43,
+      "half_width_p": 3.675285282033676e-21,
+      "shifted_abs_bias": 1.0770141288039885
+    }
+  }
+}

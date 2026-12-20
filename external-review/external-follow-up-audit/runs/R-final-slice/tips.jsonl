@@ -1,0 +1,44 @@
+plans 0feb96db17612c3aeb6f8e451db7b075c64a2fa2 task tips
+X176-F3 expect ratio defaults equal explicit one for point and CI, point near ATE crossing. Explicit zero should give no crossing.
+source p11_tipping_ratio_null 5ba709653bbc0e6818b7873229faa4b567275832
+ratio rr
+   gamma estimand       psi
+0    0.0       rr  1.297221
+1    0.0      ate  0.117348
+2    1.0       rr  0.996346
+3    1.0      ate -0.001662
+4    2.0       rr  0.818550
+5    2.0      ate -0.091710
+6    4.0       rr  0.701174
+7    4.0      ate -0.164193
+tipping ate (null 0 default): 0.9848241109999328
+tipping rr  (null default): 0.9848249893767131
+tipping rr  (null_hypothesis=1): 0.9848249893767131
+tipping rr use_ci (null default): 0.6151323523180049
+tipping rr use_ci (null 1): 0.6151323523180049
+facade tipping rr: 0.9848249893767131
+explicit zero use_ci False None
+facade default use_ci False 0.9848249893767131
+explicit zero use_ci True None
+facade default use_ci True 0.6151323523180049
+ratio or
+   gamma estimand       psi
+0    0.0       or  1.609268
+1    0.0      ate  0.117348
+2    1.0       or  0.993316
+3    1.0      ate -0.001662
+4    2.0       or  0.690507
+5    2.0      ate -0.091710
+6    4.0       or  0.513892
+7    4.0      ate -0.164193
+tipping ate (null 0 default): 0.9848241109999328
+tipping or  (null default): 0.9848256275851041
+tipping or  (null_hypothesis=1): 0.9848256275851041
+tipping or use_ci (null default): 0.6147033244551712
+tipping or use_ci (null 1): 0.6147033244551712
+facade tipping or: 0.9848256275851041
+explicit zero use_ci False None
+facade default use_ci False 0.9848256275851041
+explicit zero use_ci True None
+facade default use_ci True 0.6147033244551712
+finished tips

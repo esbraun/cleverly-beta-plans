@@ -1,0 +1,164 @@
+relapse risks at 4, difference, ratio [0.41015625, 0.28679625000000003] -0.12335999999999997 0.6992365714285715
+continuous ContinuousSurvivalResult ContinuousSurvivalResult(parameters=25, n=100000, causes=2, times=2)
+keys AttributeError 'ContinuousSurvivalResult' object has no attribute 'parameter_keys'
+RMST contrast float 0.44831189755671175
+risk ratio float 0.685302451700531
+curve DataFrame                                           estimand  ...       support
+0              cif_regimen[control, relapse @ t=2]  ...     supported
+1              cif_regimen[control, relapse @ t=4]  ...  experimental
+2                cif_regimen[control, death @ t=2]  ...     supported
+3                cif_regimen[control, death @ t=4]  ...  experimental
+4              cif_regimen[treated, relapse @ t=2]  ...     supported
+5              cif_regimen[treated, relapse @ t=4]  ...  experimental
+6                cif_regimen[treated, death @ t=2]  ...     supported
+7                cif_regimen[treated, death @ t=4]  ...  experimental
+8   ate_regimen[treated vs control, relapse @ t=2]  ...     supported
+9   ate_regimen[treated vs control, relapse @ t=4]  ...  experimental
+10    ate_regimen[treated vs control, death @ t=2]  ...     supported
+11    ate_regimen[treated vs control, death @ t=4]  ...  experimental
+
+[12 rows x 14 columns]
+placebo Summary                                Refutation tests
+==============================================================================
+Estimate tested:  ate_regimen[treated   Repeats per test:                    2
+                  vs control, relapse   Result:                no pass or fail
+                  @ t=4] = -0.1297
+Tests run:        1
+==============================================================================
+test                     mean         SD   expected   result
+------------------------------------------------------------------------------
+shuffled treatment     0.0001     0.0045   about 0    no pass or fail
+==============================================================================
+Test statistics
+test                 statistic                       value    p-value
+------------------------------------------------------------------------------
+shuffled treatment   t of the refits against 0       0.020     0.9875
+shuffle
+summary Summary                   Risk by time, continuous follow-up (TMLE)
+==============================================================================
+Question:  risk of each cause           Event model:      Cox, treatment only;
+           (relapse, death) by each                        Cox, treatment only
+           time                         Censoring model:   Cox, treatment only
+Times:     2, 4                         Treatment model:          lasso C=0.03
+Arms:      treated vs control           Update steps:             1, converged
+Units:     100,000
+Method:    one-step TMLE, 10 folds
+==============================================================================
+               estimate  std. error              95% CI  p-value  support
+------------------------------------------------------------------------------
+cif_regimen[     0.2635      0.0020    [0.2596, 0.2674]  <0.0001
+control,
+relapse
+@ t=2]
+cif_regimen[     0.4122      0.0022    [0
+table DataFrame                                            estimand  ...   log_psi
+0               cif_regimen[control, relapse @ t=2]  ...       NaN
+1               cif_regimen[control, relapse @ t=4]  ...       NaN
+2                 cif_regimen[control, death @ t=2]  ...       NaN
+3                 cif_regimen[control, death @ t=4]  ...       NaN
+4               cif_regimen[treated, relapse @ t=2]  ...       NaN
+5               cif_regimen[treated, relapse @ t=4]  ...       NaN
+6                 cif_regimen[treated, death @ t=2]  ...       NaN
+7                 cif_regimen[treated, death @ t=4]  ...       NaN
+8    ate_regimen[treated vs control, relapse @ t=2]  ...       NaN
+9     rr_regimen[treated vs control, relapse @ t=2]  ... -0.466552
+10   ate_regimen[treated vs control, relapse @ t=4]  ...       NaN
+11    rr_regimen[treated vs control, relapse @ t=4]  ... -0.377895
+12     ate_regimen[treated vs control, death @ t=2]  ...       NaN
+13      rr_r
+support ContinuousSurvivalSupport ContinuousSurvivalSupport(n=100000, arms=('control', 'treated'), horizons=(2.0, 4.0), propensity_quantiles={'overall': {0.0: 0.4953555476106329, 0.01: 0.4991988034348969, 0.05: 0.50035362442876, 0.25: 0.5018027555316028, 0.5: 0.5022867829722009, 0.75: 0.50267390688908, 0.95: 0.5041714004203606, 0.99: 0.5054305391271019, 1.0: 0.5094562495699159}, 'control': {0.0: 0.4953555476106329, 0.01: 0.49918904838132305, 0.05: 0.5003575259133086, 0.25: 0.5018067276657089, 0.5: 0.5022867829722009, 0.75: 0.5026817821191092, 0.95: 0.5041955297613225, 0.99: 0.5054781960906766, 1.0: 0.5094562495699159}, 'treated': {0.0: 0.49578791702207065, 0.01: 0.4992095360825835, 0.05: 0.500350632240724, 0.25: 0.5017990057526122, 0.5: 0.5022867829722009, 0.75: 0.5026655011766575, 0.95: 0.5041412817093389, 0.99: 0.5053887382515054, 1.0: 0.508909873704942}}, tail_mass={0.01: {'below': 0.0, 'above': 0.0}, 0.025: {'below': 0.0, 'above': 0.0}, 0.05: {'below': 0.0, 'above':
+assess Summary                             Assessment of the fit
+==============================================================================
+Result:      nothing needs attention    Need attention:                      0
+Checks run:  3                          Not run:                            14
+==============================================================================
+Results
+analysis                                 finding
+------------------------------------------------------------------------------
+overlap                                  see report.report('support')
+hazard, censoring and treatment models   see report.report('nuisance_models')
+==============================================================================
+Checks
+check              result   finding
+------------------------------------------------------------------------------
+equations solved   passed   see report.report('score_equations')
+==================================
+sensitivity CapabilityError sensitivity 'evalue' is deferred: an E-value on a continuous-time survival fit reads the risk ratio of the two arms' risks at one cause and one time, and the request names None. On a continuous-time survival fit, pass the two arms' risks at one cause and one target time, evalue(result, ('cif_regimen[treated, death @ t=2]', 'cif_regimen[control, death @ t=2]')), for the E-value of their risk ratio.
+plot tuple ('The fit targets the times 2, 4 only, so each estimate is drawn at its target time and nothing is drawn between them: a risk between target times solves no score equation of the fit and is not estimated.', 'Support by time: 2 supported, 4 experimental.', "The estimate is experimental. 100% of the observed events happen by this time, beyond the measured band (40% to 85%); the validation study's latest gated time sits at 75%.", 'The simultaneous band drawn is the multiplier band over every risk and difference the fit reports, drawn as brackets at each target time.', 'The simultaneous band is experimental. No validation study measures the simultaneous band of the continuous-time TMLE; the study measures pointwise intervals only.')
+restored type ContinuousSurvivalResult
+save/load expected (True,True) tuple (True, True)
+(1, 2, 3, 4) LongitudinalResult LongitudinalResult(ate_regimen[treated vs control, relapse @ t=2]=-0.0984, 95% CI [-0.1034, -0.0...)
+keys dict {'rmst_regimen[treated vs control @ t=4]': ParameterKey(alias='rmst_regimen[treated vs control @ t=4]', estimand='ate_regime', axis='regimen', value='treated', reference='control', stratum=None, regimen='treated', horizon=4, cause=None, term=None, measure='rmst', bandwidth=None), 'rmtl_regimen[treated vs control, relapse @ t=4]': ParameterKey(alias='rmtl_regimen[treated vs control, relapse @ t=4]', estimand='ate_regime', axis='regimen', value='treated', reference='control', stratum=None, regimen='treated', horizon=4, cause='relapse', term=None, measure='rmtl', bandwidth=None), 'rmtl_regimen[treated vs control, death @ t=4]': ParameterKey(alias='rmtl_regimen[treated vs control, death @ t=4]', estimand='ate_regime', axis='regimen', value='treated', reference='control', stratum=None, regimen='treated', horizon=4, cause='death', term=None, measure='rmtl', bandwidth=None), 'ate_regimen[treated vs control, relapse @ t=2]': ParameterKey(alias=
+RMST contrast float 0.4489858145567731
+risk ratio KeyError "unknown parameter(s) ['cif_regimen[treated, relapse @ t=4]', 'cif_regimen[control, relapse @ t=4]']; this result reports ['ate_regimen[treated vs control, relapse @ t=2]', 'ate_regimen[treated vs control, relapse @ t=4]', 'ate_regimen[treated vs control, death @ t=2]', 'ate_regimen[treated vs control, death @ t=4]', 'rmst_regimen[treated vs control @ t=4]', 'rmtl_regimen[treated vs control, relapse @ t=4]', 'rmtl_regimen[treated vs control, deat
+curve DataFrame                                          estimand  ...  view
+0  ate_regimen[treated vs control, relapse @ t=2]  ...  risk
+1  ate_regimen[treated vs control, relapse @ t=4]  ...  risk
+2    ate_regimen[treated vs control, death @ t=2]  ...  risk
+3    ate_regimen[treated vs control, death @ t=4]  ...  risk
+
+[4 rows x 12 columns]
+placebo Summary                                Refutation tests
+==============================================================================
+Estimate tested:  ate_regimen[treated   Repeats per test:                    2
+                  vs control, relapse   Result:                no pass or fail
+                  @ t=4] = -0.1296
+Tests run:        1
+==============================================================================
+test                     mean         SD   expected   result
+------------------------------------------------------------------------------
+shuffled treatment    -0.0010     0.0030   about 0    no pass or fail
+==============================================================================
+Test statistics
+test                 statistic                       value    p-value
+------------------------------------------------------------------------------
+shuffled treatment   t of the refits against 0      -0.469     0.7210
+shuffle
+summary Summary                         Longitudinal estimate (LTMLE)
+==============================================================================
+Question:      the event risk under     Rows:                          100,000
+               each plan; each row is   Time points:         4 (at 1, 2, 3, 4)
+               defined below            Out-of-fold predictions:            no
+Outcome:       relapse at j=1@1,        Outcome model:       linear regression
+               j=1@2, j=1@3, j=1@4;     Treatment model:   logistic regression
+               death at j=2@1, j=2@2,   Probability limits:      [0.001373, 1]
+               j=2@3, j=2@4 (competing
+               causes)
+Treatment:     a, given at baseline
+Adjusted for:  x
+Method:        longitudinal targeted
+               maximum likelihood
+               (LTMLE)
+==============================================================================
+               estimate  std. error              95% CI
+table DataFrame                                           estimand  ...  time
+0   ate_regimen[treated vs control, relapse @ t=2]  ...   2.0
+1   ate_regimen[treated vs control, relapse @ t=4]  ...   4.0
+2     ate_regimen[treated vs control, death @ t=2]  ...   2.0
+3     ate_regimen[treated vs control, death @ t=4]  ...   4.0
+4           rmst_regimen[treated vs control @ t=4]  ...   4.0
+5  rmtl_regimen[treated vs control, relapse @ t=4]  ...   4.0
+6    rmtl_regimen[treated vs control, death @ t=4]  ...   4.0
+
+[7 rows x 12 columns]
+support LongitudinalDiagnostics LongitudinalDiagnostics(40 rows, no pass or fail)
+assess Summary                             Assessment of the fit
+==============================================================================
+Result:      nothing needs attention    Need attention:                      0
+Checks run:  3                          Not run:                            14
+==============================================================================
+Results
+analysis                       finding
+------------------------------------------------------------------------------
+overlap                        Overlap is thinnest for control (cause relapse,
+                               horizon 4) at time 4: 21123.9 effective rows of
+                               21,124 followed.
+outcome and treatment models   Each row describes how well one model fits; no
+                               pass or fail applies.
+==============================================================================
+Checks
+check              result   finding
+sensitivity CapabilityError sensitivity 'evalue' is deferred: an E-value on a TimeToEvent fit reads the risk ratio of two reported risks at one horizon; choose them as estimand=(numerator, denominator) from ['ate_regimen[treated vs control, death @ t=2]', 'ate_regimen[treated vs control, death @ t=4]', 'ate_regimen[treated vs control, relapse @ t=2]', 'ate_regimen[treated vs control, relapse @ t=4]']
+plot ValueError this fit has several causes ['relapse', 'death']; pass cause= to draw one of them
+restored type LongitudinalResult
+save/load expected (True,True) tuple (True, True)

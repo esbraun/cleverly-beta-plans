@@ -1,0 +1,15 @@
+{"case": "glm", "stage": "start", "s": 0.0, "group": "fixed", "address_ceiling": 17179869184, "tree_ceiling": 21474836480}
+{"case": "glm", "stage": "warnings", "s": 4.7077, "phase": "setup", "count": 0, "distinct": []}
+{"case": "glm", "stage": "data", "s": 4.708, "rss": 261070848, "available": 32704360448}
+{"case": "glm", "stage": "expected", "s": 4.7081, "treatment": "glm", "guard": "in-range prediction covers traced call"}
+{"case": "glm", "stage": "warnings", "s": 4.7391, "phase": "data", "count": 0, "distinct": []}
+{"case": "glm", "stage": "fit", "s": 4.7392, "rss": 267874304, "available": 32699392000}
+n=20000 k=10 folds=1 treatment=glm wall=45s
+counts: n=20000 p=? bins=92 plans=4
+outside calibrated range: None | family: ltmle_continuous
+predicted=5.36 GB (draw 0.91, learner 3.06)
+traced peak=3.85 GB; ratio predicted/peak=1.39
+{"case": "glm", "stage": "traced", "s": 49.6515, "bytes": 3853801044, "predictions": [5355821097]}
+{"case": "glm", "stage": "warnings", "s": 49.6516, "phase": "fit", "count": 0, "distinct": []}
+{"case": "glm", "stage": "resources", "s": 49.6518, "phases": {"setup": {"rss": 260800512, "pss": 257718272, "threads": 3, "children": 0, "count": 16}, "fit": {"rss": 4160593920, "pss": 4158991360, "threads": 6, "children": 0, "count": 711}}, "counters": {}, "sampler_alive": true, "peak_self": 4160593920}
+finished glm

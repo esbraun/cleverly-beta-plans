@@ -1,0 +1,11 @@
+{"cell": "continuous", "totals": {"subset|double": 100, "subset|half": 100, "subset|null": 500, "negative_control_outcome|hidden": 100, "negative_control_outcome|null": 500, "placebo|null": 500, "placebo|stale": 100}}
+{"cell": "binary", "totals": {"subset|double": 100, "subset|half": 100, "subset|null": 500, "negative_control_outcome|hidden": 100, "negative_control_outcome|null": 500, "placebo|null": 500, "placebo|stale": 100}}
+{"cell": "panel", "totals": {"future_treatment|hidden": 100, "future_treatment|null": 500, "subset|double": 100, "subset|half": 100, "subset|null": 500, "negative_control_outcome|hidden": 100, "negative_control_outcome|null": 500, "placebo|null": 500, "placebo|stale": 100}}
+{"cell": "dummy_outcome", "totals": {"dummy_outcome|bias_bias": 100, "dummy_outcome|null": 500, "dummy_outcome|small_se_coverage": 100, "dummy_outcome|small_se_se_ratio": 100}}
+{"cell": "simulated_outcome", "totals": {"simulated_outcome|bias_bias": 100, "simulated_outcome|null": 500, "simulated_outcome|small_se_coverage": 100, "simulated_outcome|small_se_se_ratio": 100}}
+{"cell": "plasmode", "totals": {"plasmode|bias_bias": 100, "plasmode|null": 500, "plasmode|small_se_coverage": 100, "plasmode|small_se_se_ratio": 100}}
+{"cell": "reassignment", "totals": {"reassignment|interaction_bias": 100, "reassignment|interaction_tie": 100, "reassignment|null": 500, "reassignment|null_tie": 500}}
+{"cell": "survival", "endpoint": "supported|L2|placebo|null", "n": 500, "count": 32, "reference": 0.05, "nominal_tail": 0.09445048289059951, "separate_from_screen": true}
+{"cell": "survival", "endpoint": "supported|L2|subset|null", "n": 500, "count": 23, "reference": 0.05, "nominal_tail": 0.6878982860930947, "separate_from_screen": true}
+{"cell": "survival", "totals": {"placebo|null": 500, "placebo|stale": 100, "subset|double": 100, "subset|half": 100, "subset|null": 500}}
+{"cell": "descriptive", "totals": {"bootstrap_measurement_error|noise": 100, "bootstrap_measurement_error|zero": 100, "bootstrap_stability|spread": 100, "random_common_cause|leak": 100}}

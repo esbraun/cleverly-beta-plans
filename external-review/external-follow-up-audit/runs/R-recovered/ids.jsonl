@@ -1,0 +1,8 @@
+source ids 8b1c4b0689abb9cf54583c1a2bf90366612942a1 f154be0aa18b32b85f87c9c95a620a3c39027661
+source _common 8b1c4b0689abb9cf54583c1a2bf90366612942a1 b34c66bba9cac0ddc15a3b226f7dcaa094ba3aae
+X147-F3 expect string control fit and refusals for NaN, pd.NA and None
+lines ((1, 6), (11, 17))
+OK  string cluster ids: [[0.0873839937739036, 'experimental']]
+ERR NaN cluster id: DataError: cluster column 'c' has 1 missing or non-finite value(s). A row whose cluster is unknown cannot be assigned to an independent unit, so it is not read as a cluster of its own. Fill in the identifiers or drop those rows.
+ERR pd.NA cluster id: DataError: cluster column 'c' has 1 missing or non-finite value(s). A row whose cluster is unknown cannot be assigned to an independent unit, so it is not read as a cluster of its own. Fill in the identifiers or drop those rows.
+ERR None string cluster id: DataError: id column 'c' contains missing values and is not numeric. Impute them, drop those rows, or encode the column yourself before handing it to CausalData.

@@ -1,0 +1,15 @@
+identify IdentifiedEffect IdentifiedEffect(ate of a on y, methods=5 fit)
+population target 0.012 TMLEResult TMLEResult(ate=0.0134, 95% CI [0.0112, 0.0157], n=200000, method=TMLE, experimental)
+positivity PositivityReport PositivityReport(200,000 rows, 0 capped (0.0%), at most 1% of units capped)
+report DataFrame   estimand       psi  ...       scale interval_scale
+0      ate  0.013448  ...  difference       identity
+
+[1 rows x 15 columns]
+identify IdentifiedEffect IdentifiedEffect(rr of a on y, methods=5 fit)
+population target 1.5454545454545456 TMLEResult TMLEResult(rr=1.630, 95% CI [1.508, 1.761], n=200000, method=TMLE, experimental)
+positivity PositivityReport PositivityReport(200,000 rows, 0 capped (0.0%), at most 1% of units capped)
+report DataFrame   estimand       psi       support  ...  scale interval_scale   log_psi
+0       rr  1.629831  experimental  ...  ratio            log  0.488476
+
+[1 rows x 16 columns]
+unchanged expected True True

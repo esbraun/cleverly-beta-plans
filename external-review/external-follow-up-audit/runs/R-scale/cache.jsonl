@@ -1,0 +1,6 @@
+{"case": "cache", "stage": "start", "address_limit": 8589934592}
+{"case": "cache", "stage": "expected", "entries": 21, "positions": 21, "targeted": 0, "submodel": 0, "psi": "unchanged between arms"}
+{"case": "cache", "stage": "path", "tag": "full", "positions": 21, "entries": 21, "targeted": 0, "submodel": 0}
+n=5000 p=20: 44s mechanism_fits=(211, 211, 211, 211, 211, 211) cache entries=21 cache MB=1.7 (n*8*entries=0.8) hits=115 misses=1266 traced peak MB=16 selected size=12
+{"case": "cache", "stage": "estimate", "psi": 0.1766334089146948}
+{"case": "cache", "stage": "resources", "sampled_tree_rss": 287870976, "max_children": 0, "peak_self_bytes": 288223232}

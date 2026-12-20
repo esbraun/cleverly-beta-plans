@@ -1,0 +1,15 @@
+{"case": "logistic", "stage": "start", "s": 0.0, "group": "fixed", "address_ceiling": 17179869184, "tree_ceiling": 21474836480}
+{"case": "logistic", "stage": "warnings", "s": 4.8378, "phase": "setup", "count": 0, "distinct": []}
+{"case": "logistic", "stage": "data", "s": 4.8381, "rss": 261476352, "available": 32695848960}
+{"case": "logistic", "stage": "expected", "s": 4.8382, "treatment": "logistic", "guard": "in-range prediction covers traced call"}
+{"case": "logistic", "stage": "warnings", "s": 4.8694, "phase": "data", "count": 0, "distinct": []}
+{"case": "logistic", "stage": "fit", "s": 4.8696, "rss": 267931648, "available": 32690622464}
+n=20000 k=10 folds=1 treatment=logistic wall=34s
+counts: n=20000 p=? bins=92 plans=4
+outside calibrated range: None | family: ltmle_continuous
+predicted=1.22 GB (draw 0.91, learner 0.00)
+traced peak=0.86 GB; ratio predicted/peak=1.43
+{"case": "logistic", "stage": "traced", "s": 38.7046, "bytes": 857448544, "predictions": [1222561197]}
+{"case": "logistic", "stage": "warnings", "s": 38.7047, "phase": "fit", "count": 0, "distinct": []}
+{"case": "logistic", "stage": "resources", "s": 38.7049, "phases": {"setup": {"rss": 257474560, "pss": 254157824, "threads": 3, "children": 0, "count": 16}, "fit": {"rss": 1148211200, "pss": 1146001408, "threads": 6, "children": 0, "count": 409}}, "counters": {}, "sampler_alive": true, "peak_self": 1155469312}
+finished logistic

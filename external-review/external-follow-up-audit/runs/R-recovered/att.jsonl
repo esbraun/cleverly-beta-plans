@@ -1,0 +1,7 @@
+source att 8b1c4b0689abb9cf54583c1a2bf90366612942a1 8b888ea8fd48daa98d84e95b7912d17f9bbda8a7
+source _common 8b1c4b0689abb9cf54583c1a2bf90366612942a1 b34c66bba9cac0ddc15a3b226f7dcaa094ba3aae
+X147-F2 ATT comparison, expect default and explicit to agree if listed
+lines ((1, 14),)
+ATT listed: False
+ERR ATT estimate('collaborative_tmle'): CapabilityError: method 'collaborative_tmle' cannot estimate ATT: no collaborative score is evidenced for this functional. F5 in docs/roadmap.md tracks this. Fit method='tmle'.
+ERR ATT with selection_estimand='att': CapabilityError: method 'collaborative_tmle' cannot estimate ATT: no collaborative score is evidenced for this functional. F5 in docs/roadmap.md tracks this. Fit method='tmle'.

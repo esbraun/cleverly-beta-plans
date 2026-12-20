@@ -1,0 +1,12 @@
+plans 0feb96db17612c3aeb6f8e451db7b075c64a2fa2 task cache
+X178-F1 expect identical array and Series answers, one near zero and one near four.
+source p04_cache_key_collision bfa37ac234c747837eb106812631ca7985e5bf37
+numpy cache keys: 2
+    {'test': 'negative_control_outcome', 'estimand': 'ate', 'original': 1.4627498539014654, 'refuted_mean': 0.02447747776590097, 'refuted_sd': nan, 'declared_effect': None}
+    {'test': 'negative_control_outcome', 'estimand': 'ate', 'original': 1.4627498539014654, 'refuted_mean': 3.9898696376033342, 'refuted_sd': nan, 'declared_effect': None}
+pandas.Series cache keys: 2
+    {'test': 'negative_control_outcome', 'estimand': 'ate', 'original': 1.4627498539014654, 'refuted_mean': 0.02447747776590097, 'refuted_sd': nan, 'declared_effect': None}
+    {'test': 'negative_control_outcome', 'estimand': 'ate', 'original': 1.4627498539014654, 'refuted_mean': 3.9898696376033342, 'refuted_sd': nan, 'declared_effect': None}
+means {'numpy': [0.02447747776590097, 3.9898696376033342], 'pandas.Series': [0.02447747776590097, 3.9898696376033342]}
+in-place A/B/A expected [0.02447747776590097, 3.9898696376033342, 0.02447747776590097] observed [np.float64(0.02447747776590097), np.float64(3.9898696376033342), np.float64(0.02447747776590097)] mutant repr-only key count (expect one) 1
+finished cache

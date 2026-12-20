@@ -1,0 +1,12 @@
+source slots 81584c74933f4fd95ac02c747edf2aa71f974aee 38826a6885746a240e0339d54d49e0ea58c34074
+X146-F1 expect configuration refusals for names and finite estimates by index
+lines ((1, 17), (20, 46), (65, 65), (72, 89), (94, 131))
+=== plain
+[plain/pipeline_columntransformer_by_name] FAIL MethodConfigurationError: outcome_learner selects columns by name or declares categorical ones (transformer 'num' of ColumnTransformer selects ['W1', 'W2']), but a learner receives an unnamed float matrix with every categorical covariate already one-hot encoded, so neither a name nor a categorical column can be matched. Sele | at ...<9 lines>...
+[plain/pipeline_columntransformer_by_index] OK psi=0.1627 se=0.0227 support=supported
+=== weights
+[weights/pipeline_columntransformer_by_name] FAIL MethodConfigurationError: outcome_learner selects columns by name or declares categorical ones (transformer 'num' of ColumnTransformer selects ['W1', 'W2']), but a learner receives an unnamed float matrix with every categorical covariate already one-hot encoded, so neither a name nor a categorical column can be matched. Sele | at ...<9 lines>...
+[weights/pipeline_columntransformer_by_index] OK psi=0.1670 se=0.0244 support=experimental
+=== cluster
+[cluster/pipeline_columntransformer_by_name] FAIL MethodConfigurationError: outcome_learner selects columns by name or declares categorical ones (transformer 'num' of ColumnTransformer selects ['W1', 'W2']), but a learner receives an unnamed float matrix with every categorical covariate already one-hot encoded, so neither a name nor a categorical column can be matched. Sele | at ...<9 lines>...
+[cluster/pipeline_columntransformer_by_index] FAIL ValueError: could not convert string to float: 'ctl' | at code = 0.0 if reference is None else float(reference)

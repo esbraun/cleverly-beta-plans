@@ -1,0 +1,10 @@
+begin placebo aafd64606630fabbc2c7f0a25ada24eee5810dc2
+source f2_case_control_placebo de2391a91f4df0a17434ef1dea1f41229a07d499 all
+X172-F2 expect each placebo treatment to match a pooled permutation exactly. The old within-Y mutation must conserve counts by Y and disagree with pooled.
+control sampling fraction 0.6
+fit ate 0.2015 | placebo mean -0.0099 t -1.7
+frame n 917 by outcome {0.0: 0.35331230283911674, 1.0: 0.657243816254417} draw count 20 permutation checks {'calls': 20, 'exact_pooled': 20, 'mutation_pooled': 0, 'actual_kept_counts': 0, 'old_kept_counts': 20}
+control sampling fraction 0.4
+fit ate 0.1986 | placebo mean 0.0055 t 0.8
+frame n 705 by outcome {0.0: 0.34834123222748814, 1.0: 0.657243816254417} draw count 20 permutation checks {'calls': 20, 'exact_pooled': 20, 'mutation_pooled': 0, 'actual_kept_counts': 0, 'old_kept_counts': 20}
+finished placebo

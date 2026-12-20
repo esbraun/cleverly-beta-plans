@@ -1,0 +1,7 @@
+NaturalCourseMean in_sample REFUSED the fit reads E(Y | A = 0, W) among respondents, and the sample holds 714 positive-weight row(s) wit
+NaturalCourseMean cross_fit REFUSED the fit reads E(Y | A = 0, W) among respondents, and the sample holds 714 positive-weight row(s) wit
+PopulationAttributableRisk in_sample REFUSED the fit reads E(Y | A = 0, W) among respondents, and the sample holds 714 positive-weight row(s) wit
+PopulationAttributableRisk cross_fit REFUSED the fit reads E(Y | A = 0, W) among respondents, and the sample holds 714 positive-weight row(s) wit
+ATE in_sample REFUSED the fit reads E(Y | A = 0, W) among respondents, and the sample holds 714 positive-weight row(s) wit
+ATE cross_fit REFUSED the fit reads E(Y | A = 0, W) among respondents, and the sample holds 714 positive-weight row(s) wit
+failures: 0

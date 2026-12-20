@@ -1,0 +1,7 @@
+sample truth CDE(z=0)=0.1429 CDE(z=1)=0.0381
+Z coded 0/1                            intermediate=0.0: psi=0.1212 [0.0637, 0.1779] supported  intermediate_value=0.0
+Z coded 0/1                            intermediate=1.0: psi=0.0543 [0.0039, 0.1048] supported  intermediate_value=1.0
+Z coded 1/2 (1 = original 0)           intermediate=0.0: RAISE DataError: the intermediate Z takes the values 1 and 2, and the requested level 0.0 is neither. Hold it at one of those two values
+Z coded 1/2 (1 = original 0)           intermediate=1.0: psi=0.1212 [0.0637, 0.1779] supported  intermediate_value=0.0
+Z coded 'a'/'b' ('a' = original 0)     intermediate=0.0: RAISE DataError: the intermediate Z takes the values 'a' and 'b', and the requested level 0.0 is neither. Hold it at one of those two val
+Z coded 'a'/'b' ('a' = original 0)     intermediate=1.0: RAISE DataError: the intermediate Z takes the values 'a' and 'b', and the requested level 1.0 is neither. Hold it at one of those two val

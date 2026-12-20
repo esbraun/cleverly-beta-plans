@@ -1,0 +1,2558 @@
+{
+  "adaptive-iptw": {
+    "context": {
+      "folds": "the package's random partition, random_state from the replication seed",
+      "form": "targeted (the one-step form is fitted beside it on the known-mechanism cells)",
+      "g_bounds": [
+        0.01,
+        0.99
+      ],
+      "max_iter": 100,
+      "n_folds": {
+        "default": 10,
+        "m": 5
+      },
+      "reduced_outcome_learner": "unpenalized logistic (least squares for a stochastic-regime key) on a polynomial of logit(g), degree per law, capped at the number of distinct values minus one",
+      "reference": "none in this study; the drtmle 538a3a2 pairing ran in adaptive-iptw-pairing"
+    },
+    "folder": "adaptive_iptw",
+    "margin_alpha": 0.05
+  },
+  "adaptive-iptw-regime-missing-crossfit": {
+    "context": {
+      "folds": "the package's random partition, random_state from the replication seed",
+      "form": "targeted",
+      "g_bounds": [
+        0.01,
+        0.99
+      ],
+      "max_iter": 100,
+      "n_folds": 10,
+      "reduced_outcome_learner": "unpenalized logistic (least squares for a stochastic-regime key) on a polynomial of logit(g), degree per law",
+      "reference": "none: drtmle 1.1.2 has no regime key"
+    },
+    "folder": "adaptive_iptw_regime_missing_crossfit",
+    "margin_alpha": 0.05
+  },
+  "adaptive-iptw-repeats": {
+    "context": {
+      "folds": "the package's random partition, random_state from the replication seed; each draw's seed is spawned from it",
+      "form": "targeted (the one-step form beside it on the known-mechanism cells)",
+      "g_bounds": [
+        0.01,
+        0.99
+      ],
+      "max_iter": 100,
+      "n_folds": 10,
+      "reduced_outcome_learner": "unpenalized logistic on a polynomial of logit(g), degree per law, capped at the number of distinct values minus one",
+      "reference": "none: drtmle 1.1.2 has no repeat aggregate",
+      "repeats": 5
+    },
+    "folder": "adaptive_iptw_repeats",
+    "margin_alpha": 0.05
+  },
+  "band-t-reference": {
+    "context": {},
+    "folder": "band_t_reference",
+    "margin_alpha": 0.05
+  },
+  "blip-projection": {
+    "context": {
+      "n_folds": 10,
+      "reference": "none: no external implementation targets the blip projection",
+      "simultaneous": false
+    },
+    "folder": "blip_projection",
+    "margin_alpha": 0.05
+  },
+  "canonical-categorical-ltmle": {
+    "context": {
+      "cross_fit": false,
+      "g_bounds": [
+        1e-08,
+        1.0
+      ],
+      "learner_folds": 2,
+      "n_folds": 1,
+      "reference": "low",
+      "regimens": [
+        "low",
+        "standard",
+        "high",
+        "step_down",
+        "respond"
+      ],
+      "treatment_levels": [
+        "high",
+        "low",
+        "standard"
+      ]
+    },
+    "folder": "categorical_ltmle",
+    "margin_alpha": 0.05
+  },
+  "canonical-categorical-ltmle-crossfit": {
+    "context": {
+      "cross_fit": true,
+      "fold_evaluation": "untargeted training-fold recursions, one pooled fluctuation per node",
+      "g_bounds": [
+        1e-08,
+        1.0
+      ],
+      "learner_folds": 2,
+      "n_folds": 5,
+      "reference": "low",
+      "regimens": [
+        "low",
+        "standard",
+        "high",
+        "step_down",
+        "respond"
+      ],
+      "treatment_levels": [
+        "high",
+        "low",
+        "standard"
+      ]
+    },
+    "folder": "categorical_ltmle_crossfit",
+    "margin_alpha": 0.05
+  },
+  "canonical-ctmle-oat": {
+    "context": {
+      "cross_fit": false,
+      "folds": "none on the primary: it is not cross-fitted and the outcome-adaptive strategy draws no selection folds. The property cells draw unstratified five-fold outer assignments, except the in-sample control, which draws none",
+      "g_bounds": [
+        0.025,
+        0.975
+      ],
+      "q_bounds": "none on the binary primary law, whose scaler is already the identity; declared [0.0, 1.0] on the bounded property laws, whose outcome is a proportion",
+      "strategy": "oat",
+      "stratify_folds": "none"
+    },
+    "folder": "ctmle3_oat",
+    "margin_alpha": 0.05
+  },
+  "canonical-ctmle-selector": {
+    "context": {
+      "cross_fit": false,
+      "folds": "unstratified 5-fold selection assignments drawn from the estimator's own seed; no outer cross-fitting",
+      "g_bounds": [
+        0.025,
+        0.975
+      ],
+      "penalty": false,
+      "q_bounds": "none on the binary primary law, whose scaler is already the identity; declared [0.0, 1.0] on the bounded property laws, whose outcome is a proportion",
+      "selection_folds": 5,
+      "selection_inner_folds": 2,
+      "stratify_folds": "none"
+    },
+    "folder": "ctmle_selector",
+    "margin_alpha": 0.05
+  },
+  "canonical-ctmle-sequences": {
+    "context": {
+      "cross_fit": false,
+      "g_bounds": [
+        0.025,
+        0.975
+      ],
+      "inference": "package: plug-in D* diagnostic (plugin_std_error); R: var.psi of the type-1 final step for binary_lasso and varDstar_origscale[best_k] / n for binary_learners",
+      "outcome_learner": "LogisticRegression(C=1e+06) on A, W1, W2, W3, W4: main terms, which omit the A W3 term of both laws",
+      "penalty": false,
+      "selection_folds": 5,
+      "selection_inner_folds": 2,
+      "stratify_folds": "none"
+    },
+    "folder": "ctmle_sequences",
+    "margin_alpha": 0.05
+  },
+  "canonical-cvtmle": {
+    "context": {
+      "cross_fit": true,
+      "cv_evaluation": false,
+      "folds": "identical unstratified ten-fold assignments supplied to both implementations",
+      "g_bounds": [
+        0.025,
+        0.975
+      ],
+      "n_folds": 10,
+      "q_bounds": "declared [0.0, 1.0] on the continuous law, whose outcome is a proportion; none on the binary law, whose scaler is already the identity",
+      "stratify_folds": "none",
+      "targeting_scheme": "pooled"
+    },
+    "folder": "tmle3_cvtmle",
+    "margin_alpha": 0.05
+  },
+  "canonical-drtmle": {
+    "context": {
+      "cross_fit": true,
+      "folds": "identical unstratified ten-fold assignments supplied to both implementations, drawn by cleverly.random_partition from the sample's seed alone",
+      "g_bounds": [
+        0.01,
+        0.99
+      ],
+      "guard": [
+        "Q",
+        "g"
+      ],
+      "max_iter": 100,
+      "max_outer": 100,
+      "n_folds": 10,
+      "q_bounds": "none: the law is binary, so the outcome scaler is already the identity",
+      "reduced_crossfit": "pooled",
+      "reduction": "univariate",
+      "stratify_folds": "none",
+      "targeting_scheme": "pooled",
+      "update_order": "drtmle"
+    },
+    "folder": "drtmle",
+    "margin_alpha": 0.05
+  },
+  "canonical-ltmle": {
+    "context": {
+      "cross_fit": false,
+      "g_bounds": [
+        1e-08,
+        1.0
+      ],
+      "regimens": [
+        "never",
+        "always",
+        "treat then continue if l2 positive"
+      ]
+    },
+    "folder": "ltmle",
+    "margin_alpha": 0.05
+  },
+  "canonical-ltmle-competing": {
+    "context": {
+      "cross_fit": false,
+      "g_bounds": [
+        1e-08,
+        1.0
+      ],
+      "horizons": [
+        1,
+        2
+      ],
+      "learner_folds": 2,
+      "regimens": [
+        "never",
+        "always",
+        "continue_if_l2"
+      ]
+    },
+    "folder": "lmtp_ltmle_competing",
+    "margin_alpha": 0.05
+  },
+  "canonical-ltmle-competing-crossfit": {
+    "context": {
+      "cross_fit": true,
+      "g_bounds": [
+        1e-08,
+        1.0
+      ],
+      "horizons": [
+        1,
+        2
+      ],
+      "learner_folds": 2,
+      "regimens": [
+        "never",
+        "always",
+        "continue_if_l2"
+      ]
+    },
+    "folder": "lmtp_ltmle_competing_crossfit",
+    "margin_alpha": 0.05
+  },
+  "canonical-ltmle-crossfit": {
+    "context": {
+      "cross_fit": true,
+      "g_bounds": [
+        1e-08,
+        1.0
+      ],
+      "learner_folds": 2,
+      "regimens": [
+        "never",
+        "always",
+        "treat then continue if l2 positive"
+      ]
+    },
+    "folder": "lmtp_ltmle",
+    "margin_alpha": 0.05
+  },
+  "canonical-ltmle-survival": {
+    "context": {
+      "cross_fit": false,
+      "g_bounds": [
+        1e-08,
+        1.0
+      ],
+      "horizons": [
+        1,
+        2
+      ],
+      "regimens": [
+        "never",
+        "always",
+        "treat then continue if l2 positive"
+      ]
+    },
+    "folder": "ltmle_survival",
+    "margin_alpha": 0.05
+  },
+  "canonical-ltmle-survival-crossfit": {
+    "context": {
+      "cross_fit": true,
+      "g_bounds": [
+        1e-08,
+        1.0
+      ],
+      "horizons": [
+        1,
+        2
+      ],
+      "learner_folds": 2,
+      "regimens": [
+        "never",
+        "always",
+        "treat then continue if l2 positive"
+      ]
+    },
+    "folder": "lmtp_ltmle_survival",
+    "margin_alpha": 0.05
+  },
+  "canonical-multi-arm-ctmle-oat": {
+    "context": {
+      "cross_fit": false,
+      "folds": "none on the primary: it is not cross-fitted and the outcome-adaptive strategy draws no selection folds. The property cells draw unstratified five-fold outer assignments",
+      "g_bounds": [
+        0.025,
+        0.975
+      ],
+      "q_bounds": "none anywhere in this row; the outcome is binary on the primary law and on every property law, so the scaler is already the identity",
+      "reference": "high",
+      "strategy": "oat",
+      "stratify_folds": "none",
+      "treatment_levels": [
+        "high",
+        "low",
+        "medium"
+      ]
+    },
+    "folder": "multi_arm_ctmle3_oat",
+    "margin_alpha": 0.05
+  },
+  "canonical-multi-arm-ctmle-selector": {
+    "context": {
+      "cross_fit": false,
+      "folds": "unstratified 5-fold selection assignments drawn from the estimator's own seed; no outer cross-fitting on the primary, and unstratified five-fold outer assignments in the property cells",
+      "penalty": false,
+      "q_bounds": "none anywhere in this row; the outcome is binary on the primary law and on every property law, so the scaler is already the identity",
+      "reference": "high",
+      "selection_folds": 5,
+      "selection_inner_folds": 2,
+      "stratify_folds": "none",
+      "treatment_levels": [
+        "high",
+        "low",
+        "medium"
+      ]
+    },
+    "folder": "multi_arm_ctmle_selector",
+    "margin_alpha": 0.05
+  },
+  "canonical-multi-arm-drtmle": {
+    "context": {
+      "cross_fit": true,
+      "folds": "identical unstratified five-fold assignments supplied to both implementations, drawn by cleverly.random_partition from the sample's seed alone",
+      "g_bounds": [
+        0.025,
+        0.975
+      ],
+      "guard": [
+        "Q",
+        "g"
+      ],
+      "max_outer": 100,
+      "n_folds": 5,
+      "q_bounds": "none: the law is binary, so the outcome scaler is already the identity",
+      "reduced_crossfit": "pooled",
+      "reduction": "univariate",
+      "reference": "high",
+      "stratify_folds": "none",
+      "treatment_levels": [
+        "high",
+        "low",
+        "medium"
+      ],
+      "update_order": "drtmle"
+    },
+    "folder": "multi_arm_drtmle",
+    "margin_alpha": 0.05
+  },
+  "canonical-multi-arm-tmle": {
+    "context": {
+      "cross_fit": false,
+      "g_bounds": [
+        0.025,
+        0.975
+      ],
+      "reference": "high",
+      "treatment_levels": [
+        "high",
+        "low",
+        "medium"
+      ]
+    },
+    "folder": "multi_arm_tmle3",
+    "margin_alpha": 0.05
+  },
+  "canonical-stratified-drtmle": {
+    "context": {
+      "cross_fit": true,
+      "folds": "identical unstratified ten-fold assignments supplied to both implementations, drawn by cleverly.random_partition from the sample's seed alone",
+      "g_bounds": [
+        0.01,
+        0.99
+      ],
+      "guard": [
+        "Q",
+        "g"
+      ],
+      "max_iter": 100,
+      "max_outer": 100,
+      "n_folds": 10,
+      "reduced_crossfit": "pooled",
+      "reduction": "univariate",
+      "strata": [
+        "V"
+      ],
+      "update_order": "drtmle"
+    },
+    "folder": "drtmle_stratified",
+    "margin_alpha": 0.05
+  },
+  "canonical-stratified-incremental-msm": {
+    "context": {
+      "covariates": [
+        "W",
+        "V"
+      ],
+      "cross_fit": false,
+      "strata": [
+        "V"
+      ]
+    },
+    "folder": "npcausal_stratified_incremental",
+    "margin_alpha": 0.05
+  },
+  "canonical-stratified-msm-identity": {
+    "context": {
+      "covariates": [
+        "W",
+        "V"
+      ],
+      "cross_fit": false,
+      "g_bounds": [
+        0.01,
+        0.99
+      ],
+      "strata": [
+        "V"
+      ]
+    },
+    "folder": "tmle3_stratified_msm",
+    "margin_alpha": 0.05
+  },
+  "canonical-stratified-tmle": {
+    "context": {
+      "covariates": [
+        "W",
+        "V"
+      ],
+      "cross_fit": false,
+      "estimands": [
+        "ey",
+        "ate"
+      ],
+      "g_bounds": [
+        0.01,
+        0.99
+      ],
+      "strata": [
+        "V"
+      ]
+    },
+    "folder": "tmle3_stratified",
+    "margin_alpha": 0.05
+  },
+  "canonical-tmle": {
+    "context": {
+      "cross_fit": false,
+      "g_bounds": [
+        0.01,
+        0.99
+      ]
+    },
+    "folder": "tmle3",
+    "margin_alpha": 0.05
+  },
+  "case-control-known-prevalence": {
+    "context": {
+      "arms": {
+        "I": [
+          "case_control",
+          "iid_rows",
+          "unweighted"
+        ],
+        "II": [
+          "case_control",
+          "own_weights_iid",
+          "design_i_weights"
+        ]
+      },
+      "learners": "LogisticRegression(C=inf) for outcome and treatment, on W1, W2, M1, M2"
+    },
+    "folder": "case_control_known_prevalence",
+    "margin_alpha": 0.05
+  },
+  "categorical-incremental": {
+    "context": {
+      "learners": "CellFrequencies for each mechanism, CellMeans for each regression",
+      "n_folds": {
+        "longitudinal_dropout_folds_5": 5,
+        "longitudinal_folds_5": 5,
+        "point_crossfit": 5,
+        "point_in_sample": 1
+      },
+      "q_bounds": [
+        -8.0,
+        14.0
+      ],
+      "reference": "natural course"
+    },
+    "folder": "categorical_incremental",
+    "margin_alpha": 0.05
+  },
+  "cde-tmle": {
+    "context": {
+      "cross_fit": false,
+      "g_bounds": [
+        0.01,
+        0.99
+      ],
+      "nuisance_bound": 0.01
+    },
+    "folder": "tmle_cde",
+    "margin_alpha": 0.05
+  },
+  "clustered-cross-fitted-ltmle": {
+    "context": {
+      "cross_fit": true,
+      "folds": "grouped random_partition folds from the cluster labels and random_state=0; R lmtp receives the realized assignment",
+      "g_bounds": [
+        1e-08,
+        1.0
+      ],
+      "learner_folds": 2,
+      "regimens": [
+        "never",
+        "always",
+        "treat then continue if l2 positive"
+      ]
+    },
+    "folder": "lmtp_clustered_ltmle",
+    "margin_alpha": 0.05
+  },
+  "clustered-few-cluster-tmle": {
+    "context": {
+      "cross_fit": false,
+      "g_bounds": [
+        1e-08,
+        1.0
+      ],
+      "outcome_learner": "quasibinomial GLM, Q.kplus1 ~ W1 + W2 among the followers of each plan",
+      "regimens": [
+        "never",
+        "always"
+      ]
+    },
+    "folder": "ltmle_few_cluster",
+    "margin_alpha": 0.05
+  },
+  "clustered-in-sample-tmle": {
+    "context": {
+      "cross_fit": false,
+      "g_bounds": "auto",
+      "outcome_learner": "unpenalized logistic regression (C=1e6) in W1 and W2",
+      "treatment_learner": "cleverly GLM(family='binomial') in W1 and W2, correctly specified"
+    },
+    "folder": "clustered_in_sample_tmle",
+    "margin_alpha": 0.05
+  },
+  "clustered-tmle": {
+    "context": {
+      "cross_fit": true,
+      "folds": "one grouped five-fold partition, drawn by cleverly.random_partition from the cluster identifier and the fixed seed 0, and supplied unchanged to both implementations. Every replication uses that same partition",
+      "g_bounds": [
+        1e-09,
+        0.999999999
+      ],
+      "n_folds": 5,
+      "outcome_learner": "unpenalized logistic regression (C=1e6), matching SL.glm",
+      "q_bounds": "none: the law is binary, so the outcome scaler is already the identity",
+      "stratify_folds": "none",
+      "targeting_scheme": "pooled"
+    },
+    "folder": "lmtp_clustered_tmle",
+    "margin_alpha": 0.05
+  },
+  "clustered-unequal-cvtmle": {
+    "context": {
+      "cross_fit": true,
+      "folds": "grouped random_partition folds from the cluster labels and random_state=0; the labels differ by draw, so the partition does too",
+      "g_bounds": [
+        1e-09,
+        0.999999999
+      ],
+      "n_folds": 5,
+      "outcome_learner": "unpenalized logistic regression (C=1e6) in W1 and W2",
+      "q_bounds": "none: the outcome is binary",
+      "stratify_folds": "none",
+      "targeting_scheme": "pooled"
+    },
+    "folder": "clustered_unequal_cvtmle",
+    "margin_alpha": 0.05
+  },
+  "composite-missing-drtmle": {
+    "context": {
+      "cross_fit": false,
+      "g_bounds": [
+        0.01,
+        0.99
+      ],
+      "guard": [
+        "Q",
+        "g"
+      ],
+      "max_outer": 100,
+      "n_multiplier": 1000,
+      "reduction": "univariate"
+    },
+    "folder": "drtmle_composite",
+    "margin_alpha": 0.05
+  },
+  "conditional-projection": {
+    "context": {},
+    "folder": "conditional_projection",
+    "margin_alpha": 0.05
+  },
+  "cross-fitted-longitudinal-msm": {
+    "context": {
+      "cross_fit": true,
+      "folds": "random_partition from n and random_state=0; R lmtp receives the realized assignment",
+      "g_bounds": [
+        1e-08,
+        1.0
+      ],
+      "learner_folds": 2,
+      "regimens": [
+        "never",
+        "always",
+        "early",
+        "treat then continue if l2 positive"
+      ]
+    },
+    "folder": "lmtp_ltmle_msm",
+    "margin_alpha": 0.05
+  },
+  "ctmle-derivative": {
+    "context": {
+      "alpha": 0.995,
+      "cross_fit": false,
+      "g_bounds": [
+        0.025,
+        0.975
+      ],
+      "learner_folds": 10,
+      "outcome_learner": "unpenalized logistic regression on [A, W1, W2, W3, W4]; binary_constant_q: DummyRegressor",
+      "strategy": "derivative",
+      "stratify_folds": "none"
+    },
+    "folder": "ctmle_derivative",
+    "margin_alpha": 0.05
+  },
+  "ctmle-oat-per-arm": {
+    "context": {
+      "cross_fit": false,
+      "g_bounds": [
+        0.01,
+        0.99
+      ],
+      "oat_design": "per_arm",
+      "outcome_learner": "unpenalized logistic regression on [A indicators, W, A x W]",
+      "strategy": "oat",
+      "stratify_folds": "none",
+      "treatment_learner": "per arm, unpenalized logistic regression of 1{A = a} on (l, l^2, l^3), l = logit(clip(Qbar(a, W), 1e-6, 1 - 1e-6))"
+    },
+    "folder": "drtmle_oat_per_arm",
+    "margin_alpha": 0.05
+  },
+  "ctmle-oat-per-arm-parametric": {
+    "context": {
+      "cross_fit": false,
+      "g_bounds": [
+        0.01,
+        0.99
+      ],
+      "max_iter": 100,
+      "oat_design": "per_arm",
+      "outcome_learner": "ParametricOutcome: unpenalized logistic GLM on [A indicators, W, A x W] (quasi-binomial on the scaled outcome when q_bounds is declared)",
+      "random_state": 0,
+      "strategy": "oat",
+      "tol": 1e-10,
+      "treatment_learner": "ParametricMechanism: per arm, unpenalized logistic regression of 1{A = a} on the cubic in l = logit(clip(Qbar(a, W), 1e-6, 1 - 1e-6)); the kappa cell also fits the linear basis"
+    },
+    "folder": "ctmle_oat_per_arm_parametric",
+    "margin_alpha": 0.05
+  },
+  "ctmle-oat-per-arm-parametric-crossfit": {
+    "context": {
+      "cross_fit": true,
+      "g_bounds": [
+        0.01,
+        0.99
+      ],
+      "max_iter": 100,
+      "n_folds": 5,
+      "oat_design": "per_arm",
+      "outcome_learner": "ParametricOutcome: unpenalized logistic GLM on [A indicators, W, A x W], one fit per fold",
+      "random_state": 0,
+      "strategy": "oat",
+      "tol": 1e-10,
+      "treatment_learner": "ParametricMechanism: per arm and fold, unpenalized logistic regression of 1{A = a} on the cubic in l = logit(clip(Qbar_k(a, W), 1e-6, 1 - 1e-6))"
+    },
+    "folder": "ctmle_oat_per_arm_parametric_crossfit",
+    "margin_alpha": 0.05
+  },
+  "ctmle-oat-per-arm-parametric-extensions": {
+    "context": {
+      "g_bounds": [
+        0.01,
+        0.99
+      ],
+      "max_iter": 100,
+      "oat_design": "per_arm",
+      "outcome_learner": "ParametricOutcome(arm_columns=K - 1): unpenalized logistic GLM on [A indicators, W, A x W]; one fit per fold when cross-fitted",
+      "random_state": 0,
+      "repeats": 1,
+      "strategy": "oat",
+      "tol": 1e-10,
+      "treatment_learner": "ParametricMechanism: per arm (and fold), unpenalized logistic regression of 1{A = a} on the cubic in l = logit(clip(Qbar_k(a, W), 1e-6, 1 - 1e-6))",
+      "weights": "wt = 0.5 + 1{W1 > 0}, known, on binary_active_weighted and three_arm_active_weighted"
+    },
+    "folder": "ctmle_oat_per_arm_parametric_extensions",
+    "margin_alpha": 0.05
+  },
+  "ctmle-oat-per-arm-strata-missing": {
+    "context": {
+      "cross_fit": false,
+      "g_bounds": [
+        0.01,
+        0.99
+      ],
+      "inference": "points only: every oat fit is generated_design_plugin, and each row reads plugin_std_error and plugin_interval",
+      "missingness_learner": "unpenalized logistic regression on [A, W] (and S): the full-covariate model tilt_missingness holds, which only the reported shipped construction reads",
+      "nuisance_bound": 0.01,
+      "oat_design": "per_arm",
+      "outcome_learner": "unpenalized logistic regression on [A indicators, W, S indicators, A x W, A x S]",
+      "q_bounds": "the default, None: the plan named (0, 1), and the estimator refuses q_bounds on a binary outcome, whose bounds are (0, 1) already",
+      "strategy": "oat",
+      "stratify_folds": "none",
+      "treatment_learner": "per arm, factor and stratum, unpenalized logistic regression of the factor's target on (l, l^2, l^3), l = logit(clip(Qbar(a, W), 1e-6, 1 - 1e-6))"
+    },
+    "folder": "drtmle_oat_per_arm_strata_missing",
+    "margin_alpha": 0.05
+  },
+  "deep-ltmle-stack": {
+    "context": {
+      "arms": {
+        "J": "canonical network, network initial",
+        "JI": "full-path ensemble, network initial",
+        "JS": "stacked initial",
+        "JS0": "S alone",
+        "JSm": "main-terms S",
+        "JSn": "S on L_t-1 too",
+        "KS": "true g",
+        "XS1": "t + 1 stacked initial read as t",
+        "XS2": "weight forced to the worse candidate",
+        "XS3": "weight chosen against the network's one-step target"
+      },
+      "cross_fit": true,
+      "horizons": [
+        3,
+        5
+      ],
+      "regimens": [
+        "always",
+        "never"
+      ]
+    },
+    "folder": "deep_ltmle_stack",
+    "margin_alpha": 0.05
+  },
+  "default-simultaneous-bands": {
+    "context": {},
+    "folder": "default_bands",
+    "margin_alpha": 0.05
+  },
+  "deterministic-regimes": {
+    "context": {
+      "cross_fit": false,
+      "g_bounds": [
+        0.01,
+        0.99
+      ]
+    },
+    "folder": "lmtp_regimes",
+    "margin_alpha": 0.05
+  },
+  "drtmle-foldwise": {
+    "context": {
+      "cross_fit": true,
+      "folds": "canonical-drtmle's unstratified ten-fold vector, drawn by cleverly.random_partition from the sample's seed alone",
+      "g_bounds": [
+        0.01,
+        0.99
+      ],
+      "guard": [
+        "Q",
+        "g"
+      ],
+      "max_iter": 100,
+      "max_outer": 100,
+      "n_folds": 10,
+      "reduced_crossfit": "foldwise",
+      "reduction": "univariate",
+      "stratify_folds": "none",
+      "update_order": "drtmle"
+    },
+    "folder": "drtmle_foldwise",
+    "margin_alpha": 0.05
+  },
+  "drtmle-foldwise-n1500": {
+    "context": {
+      "cross_fit": true,
+      "folds": "canonical-drtmle's unstratified ten-fold vector, drawn by cleverly.random_partition from the sample's seed alone",
+      "g_bounds": [
+        0.01,
+        0.99
+      ],
+      "guard": [
+        "Q",
+        "g"
+      ],
+      "max_iter": 100,
+      "max_outer": 100,
+      "n_folds": 10,
+      "reduced_crossfit": "foldwise",
+      "reduction": "univariate",
+      "stratify_folds": "none",
+      "update_order": "drtmle"
+    },
+    "folder": "drtmle_foldwise_n1500",
+    "margin_alpha": 0.05
+  },
+  "drtmle-one-wrong": {
+    "context": {
+      "cross_fit": "False, except the q_wrong_g_glm_cf cells (the shipped default folds)",
+      "g_bounds": [
+        0.01,
+        0.99
+      ],
+      "guard": [
+        "Q",
+        "g"
+      ],
+      "reduced_crossfit": "foldwise (read only by the q_wrong_g_glm_cf cells)",
+      "reduction": "univariate"
+    },
+    "folder": "drtmle_one_wrong",
+    "margin_alpha": 0.05
+  },
+  "eliminated-competing-events": {
+    "context": {
+      "competing_learner": {
+        "hazard_held_baseline": "CellMeans, passed",
+        "ltmle_time_varying": "CellMeans, passed",
+        "ltmle_time_varying_crossfit": "not passed: the censoring learner's clone"
+      },
+      "eliminate": [
+        "death"
+      ],
+      "g_bounds": [
+        0.001,
+        1.0
+      ],
+      "learners": "CellMeans (outcome, pseudo, censoring, competing), CellProbabilities (treatment)"
+    },
+    "folder": "eliminated_competing_events",
+    "margin_alpha": 0.05
+  },
+  "few-cluster-cross-fitted-ltmle": {
+    "context": {
+      "cross_fit": true,
+      "folds": "grouped random_partition folds from the cluster labels and random_state=0",
+      "outcome_learner": "quasibinomial GLM, the canonical-ltmle-crossfit node regressions",
+      "regimens": [
+        "never",
+        "always",
+        "treat then continue if l2 positive"
+      ],
+      "targeting": "pooled over every follower"
+    },
+    "folder": "few_cluster_crossfit_ltmle",
+    "margin_alpha": 0.05
+  },
+  "fold-evaluated-cvtmle": {
+    "context": {
+      "cross_fit": true,
+      "cv_evaluation": true,
+      "folds": "unstratified ten-fold assignments drawn from the estimator's own seed",
+      "g_bounds": [
+        0.025,
+        0.975
+      ],
+      "n_folds": 10,
+      "q_bounds": "declared [0.0, 1.0] on the continuous law, whose outcome is a proportion; none on the binary law, whose scaler is already the identity",
+      "stratify_folds": "none",
+      "targeting_scheme": "pooled"
+    },
+    "folder": "cvtmle_fold",
+    "margin_alpha": 0.05
+  },
+  "fold-evaluated-strata": {
+    "context": {
+      "outcome_learner": "Pipeline(PolynomialFeatures(2, interaction_only=True, include_bias=False), QuasiBinomialGLM(tol=1e-10)) on (A, W1, W2, S) for the beta outcome; the same products with LogisticRegression(C=1e6, max_iter=5000, tol=1e-10) for the binary one",
+      "treatment_learner": "LogisticRegression(C=1e6, max_iter=1000) on (W1, W2, S)"
+    },
+    "folder": "fold_evaluated_strata",
+    "margin_alpha": 0.05
+  },
+  "fold-targeted-cvtmle": {
+    "context": {
+      "cross_fit": true,
+      "cv_evaluation": true,
+      "folds": "identical equal-size row assignments supplied to both implementations, drawn without reading the treatment or the outcome",
+      "g_bounds": [
+        0.025,
+        0.975
+      ],
+      "n_folds": 2,
+      "q_bounds": "none: the law is binary, so the outcome scaler is already the identity",
+      "repeats": 1,
+      "stratify_folds": "none",
+      "targeting_scheme": "fold"
+    },
+    "folder": "zepid_cvtmle",
+    "margin_alpha": 0.05
+  },
+  "full-refit-bootstrap-and-derived-contrasts": {
+    "context": {
+      "bootstrap_interval": "two-sided percentile",
+      "g_bounds": [
+        1e-08,
+        1.0
+      ],
+      "learners": "saturated cell means on the end-of-study and point laws; on the four-node survival law, cell means over the columns each true conditional reads",
+      "regimens": "never (reference) and always; the end-of-study law also fits treat_if_l2"
+    },
+    "folder": "full_refit_bootstrap",
+    "margin_alpha": 0.05
+  },
+  "hazard-msm": {
+    "context": {
+      "censoring_learner": "unpenalized logistic regression on W1, W2, A per visit",
+      "cross_fit": false,
+      "outcome_learner": "unpenalized logistic regression on W1, W2, A, A W1 per visit and cause",
+      "regimens": {
+        "a0": 0,
+        "a1": 1
+      },
+      "survival_model": "hazard",
+      "targeting": "one_step",
+      "tol": 1e-10,
+      "treatment_learner": "unpenalized logistic regression on W1, W2, W1 W2"
+    },
+    "folder": "hazard_msm",
+    "margin_alpha": 0.05
+  },
+  "hazard-mtp": {
+    "context": {
+      "censoring_learner": "unpenalized logistic regression on W1, W2, (F,) A per visit",
+      "outcome_learner": "unpenalized logistic regression on W1, W2, (F,) A per visit",
+      "regimens": {
+        "natural": "identity",
+        "shift": "one level up (levels); A + 1 (gaussian, vector); A + 1 capped at 5.5 (truncated)"
+      },
+      "survival_model": "hazard",
+      "targeting": "one_step",
+      "tol": 1e-10,
+      "treatment_learner": "multinomial logistic on W1, W2 (levels); a truncated-normal location density by maximum likelihood, read through the binned hazards (density route, truncated law; least squares on the untruncated law); logistic classifier on W1, W2, (F,) A (classifier route)"
+    },
+    "folder": "hazard_mtp",
+    "margin_alpha": 0.05
+  },
+  "hazard-multinode": {
+    "context": {
+      "censoring_learner": "unpenalized logistic regression on W1, W2, A1..Ak per node",
+      "g_bounds": 0.001,
+      "outcome_learner": "unpenalized logistic regression on W1, W2, A1..Ak per node",
+      "regimens": {
+        "always": "treat at every node",
+        "never": "treat at no node",
+        "pXYZ": "the static path X, Y, Z (msm)",
+        "policy": "treat with probability 0.3 + 0.4 A(k-1) + 0.1 W1 (known policy, A0 = 0)",
+        "rule": "treat at every node when W2 >= 2 (known rule)",
+        "stay": "treat at node 1 with probability 0.3 + 0.2 W1, then keep the previous arm"
+      },
+      "survival_model": "hazard",
+      "targeting": {
+        "base": "iterative",
+        "four": "iterative",
+        "msm": "one_step",
+        "onestep": "one_step"
+      },
+      "tol": 1e-10,
+      "treatment_learner": "unpenalized logistic regression on W1, W2, A1..A(k-1) per node"
+    },
+    "folder": "hazard_multinode",
+    "margin_alpha": 0.05
+  },
+  "hazard-time-varying": {
+    "context": {
+      "censoring_learner": "unpenalized logistic regression on W1, W2, L_k and the treatment at each node",
+      "outcome_learner": "unpenalized logistic regression on W1, W2, L_k and the treatment at each node (the earlier L columns dropped)",
+      "pseudo_learner": "the weighted cell mean over W1, W2, L_k, the treatment and the later-node indicators",
+      "regimens": {
+        "always / never": "the treatment set to 1 or 0 (one_cause, competing, crossfit)",
+        "up / natural": "one level up, the top stays, against the identity (three_arm)"
+      },
+      "survival_model": "hazard",
+      "targeting": "one_step",
+      "tol": 1e-10,
+      "treatment_learner": "unpenalized logistic (multinomial on three levels) on W1, W2"
+    },
+    "folder": "hazard_time_varying",
+    "margin_alpha": 0.05
+  },
+  "hazard-time-varying-multinode": {
+    "context": {
+      "censoring_learner": "unpenalized logistic regression on W1, W2, L_k and A_k",
+      "outcome_learner": "unpenalized logistic regression on W1, W2, L_k, A_{k-1} and A_k",
+      "pseudo_learner": "the weighted cell mean over every continuation column but the earlier L columns",
+      "regimens": {
+        "always / never": "every treatment set to 1 or 0",
+        "policy": "P(A_1 = 1) = 0.3 + 0.4 W1; P(A_k = 1) = 0.05 + 0.3 [L_k = +1] + 0.6 A_{k-1}",
+        "rule": "treat when W1 = 1 at node 1 and when L_k = +1 after"
+      },
+      "survival_model": "hazard",
+      "targeting": "one_step",
+      "tol": 1e-10,
+      "treatment_learner": "unpenalized logistic regression on W1, W2, L_k and A_{k-1}"
+    },
+    "folder": "hazard_time_varying_multinode",
+    "margin_alpha": 0.05
+  },
+  "incremental-interventions": {
+    "context": {
+      "cross_fit": false
+    },
+    "folder": "npcausal_incremental",
+    "margin_alpha": 0.05
+  },
+  "isotonic-binding": {
+    "context": {
+      "g_bounds": [
+        1e-08,
+        1.0
+      ],
+      "max_iter": 100,
+      "n_folds": 1,
+      "outcome_learner": "LogisticRegression(C=inf, max_iter=100000, tol=1e-13)",
+      "pseudo_learner": "LinearRegression",
+      "regimens": {
+        "always": 1,
+        "never": 0
+      },
+      "tol": 1e-10
+    },
+    "folder": "isotonic_binding",
+    "margin_alpha": 0.05
+  },
+  "known-mechanism-sample-weights": {
+    "context": {
+      "estimands": [
+        "ate",
+        "ey1",
+        "ey0"
+      ],
+      "g_bounds": [
+        0.01,
+        0.99
+      ],
+      "max_iter": 100,
+      "tol": 1e-10
+    },
+    "folder": "known_sample_weights",
+    "margin_alpha": 0.05
+  },
+  "known-node-mechanisms": {
+    "context": {
+      "cross_fit": false,
+      "g_bounds": [
+        1e-08,
+        1.0
+      ]
+    },
+    "folder": "known_node_mechanisms",
+    "margin_alpha": 0.05
+  },
+  "known-score-att": {
+    "context": {
+      "cross_fit": "False, except the stacked cells (5 folds)",
+      "estimands": [
+        "att",
+        "atc"
+      ],
+      "g_bounds": "default",
+      "max_iter": 100,
+      "q_bounds": "declared [-8.0, 8.0] on the stacked cells only",
+      "tol": 1e-10
+    },
+    "folder": "known_score_att",
+    "margin_alpha": 0.05
+  },
+  "known-treatment-mechanism": {
+    "context": {
+      "cross_fit": false,
+      "g_bounds": [
+        0.1,
+        0.9
+      ],
+      "outcome_learner": {
+        "binary_q_correct": "unpenalized logistic regression on the true terms",
+        "binary_q_wrong": "unpenalized logistic regression on A, W1, W3 (omits W2)"
+      }
+    },
+    "folder": "known_mechanism",
+    "margin_alpha": 0.05
+  },
+  "known-treatment-mechanism-drtmle": {
+    "context": {
+      "cross_fit": false,
+      "g_bounds": [
+        0.1,
+        0.9
+      ],
+      "max_outer": 100,
+      "outcome_learner": "unpenalized logistic regression on A, W1, W3 (omits W2)",
+      "reduced_outcome_learner": "linear regression on the mechanism",
+      "reduced_treatment_learner": "logistic regression on the outcome regression",
+      "reduction": "univariate"
+    },
+    "folder": "known_mechanism_drtmle",
+    "margin_alpha": 0.05
+  },
+  "learned-regimen-ltmle": {
+    "context": {
+      "variance": "sum_i (Z_i - psi)^2 / (n (n - 1)) of the stacked curve centred at the estimate"
+    },
+    "folder": "learned_regimen_ltmle",
+    "margin_alpha": 0.05
+  },
+  "learned-regimen-ltmle-three-node": {
+    "context": {
+      "variance": "sum_i (Z_i - psi)^2 / (n (n - 1)) of the stacked curve centred at the estimate"
+    },
+    "folder": "learned_regimen_ltmle_three_node",
+    "margin_alpha": 0.05
+  },
+  "learned-regimen-ltmle-three-node-adaptive": {
+    "context": {
+      "variance": "sum_i (Z_i - psi)^2 / (n (n - 1)) of the stacked curve centred at the estimate"
+    },
+    "folder": "learned_regimen_ltmle_three_node_adaptive",
+    "margin_alpha": 0.05
+  },
+  "learned-rule-compositions": {
+    "context": {
+      "outcome_learner": "Pipeline(PolynomialFeatures(2, interaction_only=True, include_bias=False), LogisticRegression(C=1e6, max_iter=5000, tol=1e-10)) on (A, W1, W2)",
+      "treatment_learner": "LogisticRegression(C=1e6, max_iter=1000) on (W1, W2)"
+    },
+    "folder": "learned_rule_compositions",
+    "margin_alpha": 0.05
+  },
+  "learned-rule-contrast": {
+    "context": {
+      "outcome_learner": "Pipeline(PolynomialFeatures(2, interaction_only=True, include_bias=False), LogisticRegression(C=1e6, max_iter=5000, tol=1e-10)) on (A, W1, W2)",
+      "treatment_learner": "LogisticRegression(C=1e6, max_iter=1000) on (W1, W2)",
+      "variance": "fold-evaluated: V^-2 sum_v n_v^-2 sum_{i in v} D_i^2 of each curve, D_L - D_K for a contrast; stacked: the centred rule {n (n - 1)}^-1 sum_i (phi_i - phibar)^2 of the stored curve, the difference of the two curves for a contrast"
+    },
+    "folder": "learned_rule_contrast",
+    "margin_alpha": 0.05
+  },
+  "learned-rule-contrast-comparators": {
+    "context": {
+      "outcome_learner": "Pipeline(PolynomialFeatures(2, interaction_only=True, include_bias=False), LogisticRegression(C=1e6, max_iter=5000, tol=1e-10)) on (A, W1, W2)",
+      "treatment_learner": "LogisticRegression(C=1e6, max_iter=1000) on (W1, W2)"
+    },
+    "folder": "learned_rule_contrast_comparators",
+    "margin_alpha": 0.05
+  },
+  "learned-rule-cvtmle": {
+    "context": {
+      "outcome_learner": "Pipeline(PolynomialFeatures(2, interaction_only=True, include_bias=False), LogisticRegression(C=1e6, max_iter=5000, tol=1e-10)) on (A, W1, W2)",
+      "treatment_learner": "LogisticRegression(C=1e6, max_iter=1000) on (W1, W2)"
+    },
+    "folder": "learned_rule_cvtmle",
+    "margin_alpha": 0.05
+  },
+  "learned-rule-ep": {
+    "context": {
+      "outcome_learner": "Pipeline(PolynomialFeatures(2, interaction_only=True, include_bias=False), LogisticRegression(C=1e6, max_iter=5000, tol=1e-10)) on (A, W1, W2)",
+      "treatment_learner": "LogisticRegression(C=1e6, max_iter=1000) on (W1, W2)"
+    },
+    "folder": "learned_rule_ep",
+    "margin_alpha": 0.05
+  },
+  "learned-rule-ep-declared": {
+    "context": {
+      "outcome_learner": "Pipeline(PolynomialFeatures(2, interaction_only=True, include_bias=False), LogisticRegression(C=1e6, max_iter=5000, tol=1e-10)) on (A, W1, W2)",
+      "treatment_learner": "LogisticRegression(C=1e6, max_iter=1000) on (W1, W2)"
+    },
+    "folder": "learned_rule_ep_declared",
+    "margin_alpha": 0.05
+  },
+  "learned-rule-in-sample": {
+    "context": {
+      "outcome_learner": "InteractionLogistic: PolynomialFeatures(2, interaction_only=True, include_bias=False) then LogisticRegression(C=1e6, max_iter=5000, tol=1e-10) on (A, W1, W2), in a class marked cleverly_learner_family = 'parametric'",
+      "treatment_learner": "LogisticRegression(C=1e6, max_iter=1000) on (W1, W2)",
+      "variance": "{n (n - 1)}^-1 sum_i (phi_i - phibar)^2, phibar = 0 to solver tolerance; the factor n / (n - 1) = 1.0005 over n^-2 sum_i phi_i^2"
+    },
+    "folder": "learned_rule_in_sample",
+    "margin_alpha": 0.05
+  },
+  "learned-rule-intermediate": {
+    "context": {
+      "intermediate_learner": "LogisticRegression(C=1e6, max_iter=1000) on (A, W1, W2)",
+      "treatment_learner": "LogisticRegression(C=1e6, max_iter=1000) on (W1, W2)",
+      "variance": "V^-2 sum_v n_v^-2 sum_{i in v} D_i^2 of the raw fold curves, uncentred within each fold (JCI App B)"
+    },
+    "folder": "learned_rule_intermediate",
+    "margin_alpha": 0.05
+  },
+  "learned-rule-learners": {
+    "context": {
+      "outcome_learner": "Pipeline(PolynomialFeatures(2, interaction_only=True, include_bias=False), LogisticRegression(C=1e6, max_iter=5000, tol=1e-10)) on (A, W1, W2)",
+      "treatment_learner": "LogisticRegression(C=1e6, max_iter=1000) on (W1, W2)"
+    },
+    "folder": "learned_rule_learners",
+    "margin_alpha": 0.05
+  },
+  "learned-rule-optimal-compositions": {
+    "context": {
+      "outcome_learner": "Pipeline(PolynomialFeatures(2, interaction_only=True, include_bias=False), LogisticRegression(C=1e6, max_iter=5000, tol=1e-10)) on (A, W1, W2), marked parametric in sample; on the intermediate law the same on (A, W1, W2, Z)",
+      "treatment_learner": "LogisticRegression(C=1e6, max_iter=1000) on (W1, W2), unused (known g)"
+    },
+    "folder": "learned_rule_optimal_compositions",
+    "margin_alpha": 0.05
+  },
+  "learned-rule-optimal-value": {
+    "context": {
+      "outcome_learner": "Pipeline(PolynomialFeatures(2, interaction_only=True, include_bias=False), LogisticRegression(C=1e6, max_iter=5000, tol=1e-10)) on (A, W1, W2); on partially_exceptional the same six products and A (W1 - 0.2)_+",
+      "treatment_learner": "LogisticRegression(C=1e6, max_iter=1000) on (W1, W2)",
+      "variance": "V^-2 sum_v n_v^-2 sum_{i in v} D_i^2 of the raw fold curves, uncentred within each fold (JCI App B)"
+    },
+    "folder": "learned_rule_optimal_value",
+    "margin_alpha": 0.05
+  },
+  "learned-rule-split-mean": {
+    "context": {
+      "outcome_learner": "Pipeline(PolynomialFeatures(2, interaction_only=True, include_bias=False), LogisticRegression(C=1e6, max_iter=5000, tol=1e-10)) on (A, W1, W2)",
+      "treatment_learner": "LogisticRegression(C=1e6, max_iter=1000) on (W1, W2)"
+    },
+    "folder": "learned_rule_split_mean",
+    "margin_alpha": 0.05
+  },
+  "learned-rule-stacked": {
+    "context": {
+      "outcome_learner": "Pipeline(PolynomialFeatures(2, interaction_only=True, include_bias=False), LogisticRegression(C=1e6, max_iter=5000, tol=1e-10)) on (A, W1, W2)",
+      "treatment_learner": "LogisticRegression(C=1e6, max_iter=1000) on (W1, W2)",
+      "variance": {
+        "clustered": "J var(T_j; ddof=1) / n^2 of the cluster totals T_j, normal reference",
+        "rows": "{n (n - 1)}^-1 sum_i (phi_i - phibar)^2, phibar = 0 to solver tolerance",
+        "weighted": "the same rule of phi_i = w_i (Z_i - psi), mean-one weights"
+      }
+    },
+    "folder": "learned_rule_stacked",
+    "margin_alpha": 0.05
+  },
+  "learned-rule-strata": {
+    "context": {
+      "outcome_learner": "Pipeline(PolynomialFeatures(2, interaction_only=True, include_bias=False), QuasiBinomialGLM(tol=1e-10)) on (A, W1, W2, S) for the beta outcome; the same products with LogisticRegression(C=1e6, max_iter=5000, tol=1e-10) for the binary one",
+      "treatment_learner": "LogisticRegression(C=1e6, max_iter=1000) on (W1, W2, S)"
+    },
+    "folder": "learned_rule_strata",
+    "margin_alpha": 0.05
+  },
+  "learned-weighted-tmle": {
+    "context": {
+      "cross_fit": false,
+      "fluctuation": "linear",
+      "g_bounds": [
+        0.01,
+        0.99
+      ],
+      "outcome_learner": "weighted main-effects linear regression",
+      "treatment_learner": "weighted unpenalized logistic regression"
+    },
+    "folder": "tmle_learned_weighted",
+    "margin_alpha": 0.05
+  },
+  "long-horizon-categorical-ltmle": {
+    "context": {
+      "g_bounds": [
+        1e-08,
+        1.0
+      ],
+      "n_folds": {
+        "categorical_k3": 1,
+        "categorical_k4": 1,
+        "categorical_k4_high": 1,
+        "categorical_k4_static": 1,
+        "categorical_k5": 1,
+        "categorical_k5_crossfit": 5,
+        "categorical_k5_high": 1,
+        "categorical_k5_mix": 1,
+        "categorical_k5_static": 1,
+        "categorical_k5_switch": 1
+      },
+      "outcome_learner": "QuasiBinomialGLM",
+      "pseudo_learner": "QuasiBinomialGLM"
+    },
+    "folder": "long_horizon_categorical_ltmle",
+    "margin_alpha": 0.05
+  },
+  "long-horizon-ltmle": {
+    "context": {
+      "g_bounds": [
+        1e-08,
+        1.0
+      ],
+      "n_folds": {
+        "binary_k3": 1,
+        "binary_k4": 1,
+        "binary_k5": 1,
+        "binary_k5_msm": 1
+      },
+      "outcome_learner": "QuasiBinomialGLM",
+      "pseudo_learner": "QuasiBinomialGLM"
+    },
+    "folder": "long_horizon_ltmle",
+    "margin_alpha": 0.05
+  },
+  "long-horizon-sdr": {
+    "context": {
+      "g_bounds": [
+        1e-08,
+        1.0
+      ],
+      "n_folds": {
+        "sdr_binary_k3": 1,
+        "sdr_binary_k4": 1,
+        "sdr_binary_k5": 1,
+        "sdr_categorical_k5": 1,
+        "sdr_categorical_k5_crossfit": 5,
+        "sdr_categorical_k5_high": 1,
+        "sdr_categorical_k5_mix": 1,
+        "sdr_categorical_k5_static": 1,
+        "sdr_categorical_k5_switch": 1,
+        "sdr_policy_k5": 1,
+        "sdr_policy_k5_mix": 1,
+        "sdr_policy_k5_taper": 1
+      },
+      "outcome_learner": "QuasiBinomialGLM",
+      "pseudo_learner": "LinearRegression (unclipped)"
+    },
+    "folder": "long_horizon_sdr",
+    "margin_alpha": 0.05
+  },
+  "longitudinal-incremental": {
+    "context": {
+      "g_bounds": [
+        0.01,
+        1.0
+      ],
+      "learners": "CellMeans at every slot",
+      "n_folds": {
+        "ipsi_folds_2": 2,
+        "ipsi_folds_5": 5
+      },
+      "q_bounds": [
+        -8.0,
+        17.0
+      ],
+      "reference": "natural course"
+    },
+    "folder": "npcausal_longitudinal_incremental",
+    "margin_alpha": 0.05
+  },
+  "longitudinal-incremental-dropout": {
+    "context": {
+      "g_bounds": [
+        0.01,
+        1.0
+      ],
+      "horizons": [
+        1,
+        2,
+        3
+      ],
+      "learners": "CellMeans at every slot",
+      "n_folds": {
+        "dropout_folds_1": 1,
+        "dropout_folds_5": 5,
+        "survival_folds_1": 1,
+        "survival_folds_5": 5
+      },
+      "q_bounds": [
+        -8.0,
+        17.0
+      ],
+      "reference": "natural course"
+    },
+    "folder": "longitudinal_incremental_dropout",
+    "margin_alpha": 0.05
+  },
+  "longitudinal-msm": {
+    "context": {
+      "cross_fit": false,
+      "g_bounds": [
+        1e-08,
+        1.0
+      ],
+      "regimens": [
+        "never",
+        "always",
+        "early",
+        "treat then continue if l2 positive"
+      ]
+    },
+    "folder": "ltmle_msm",
+    "margin_alpha": 0.05
+  },
+  "longitudinal-mtp": {
+    "context": {
+      "density_bins": "ceil(320 (n / 2000)^(2/3)): 320 at n = 2,000, index-only oracle design",
+      "g_bounds": [
+        0.001,
+        1.0
+      ],
+      "learner_folds": 2,
+      "n_folds": {
+        "mtp_categorical": 1,
+        "mtp_continuous": 1,
+        "mtp_continuous_crossfit": 5,
+        "rr_tilt": 1
+      },
+      "outcome_learner": "QuasiBinomialGLM",
+      "pseudo_learner": "LinearRegression",
+      "reference": "natural"
+    },
+    "folder": "longitudinal_mtp",
+    "margin_alpha": 0.05
+  },
+  "longitudinal-repeated-crossfit": {
+    "context": {
+      "cross_fit": true,
+      "g_bounds": [
+        0.01,
+        1.0
+      ],
+      "learner_folds": 2,
+      "learners": "saturated cell means in every slot, refitted in every fold of every draw",
+      "random_state": "0 in every primary and property fit except repeat stability",
+      "repeats": 3
+    },
+    "folder": "longitudinal_repeated_crossfit",
+    "margin_alpha": 0.05
+  },
+  "longitudinal-repeated-ipsi": {
+    "context": {
+      "g_bounds": [
+        1e-08,
+        1.0
+      ],
+      "horizons": [
+        1,
+        2,
+        3
+      ],
+      "outcome_learner": "CellMeansBackoff",
+      "pseudo_learner": "CellMeansBackoff",
+      "reference": "natural course"
+    },
+    "folder": "ipsi_repeated",
+    "margin_alpha": 0.05
+  },
+  "longitudinal-repeated-outcome": {
+    "context": {
+      "cross_fit": false,
+      "g_bounds": [
+        1e-08,
+        1.0
+      ],
+      "horizons": [
+        1,
+        2,
+        3
+      ],
+      "regimens": [
+        "never",
+        "always",
+        "treat then treat after an outcome"
+      ]
+    },
+    "folder": "ltmle_repeated",
+    "margin_alpha": 0.05
+  },
+  "longitudinal-repeated-sdr": {
+    "context": {
+      "g_bounds": [
+        1e-08,
+        1.0
+      ],
+      "horizons": [
+        1,
+        2,
+        3
+      ],
+      "outcome_learner": "CellMeansOnOutcomes(CellMeans): cell means keyed on Y_<t",
+      "pseudo_learner": "CellMeansOnOutcomes(CellMeans): cell means keyed on Y_<t",
+      "reference": "never",
+      "regimens": [
+        "never",
+        "always",
+        "treat then treat after an outcome"
+      ]
+    },
+    "folder": "sdr_repeated",
+    "margin_alpha": 0.05
+  },
+  "longitudinal-sdr": {
+    "context": {
+      "density_bins": "the longitudinal-mtp oracle bins, ceil(320 (n / 2000)^(2/3))",
+      "g_bounds": [
+        1e-08,
+        1.0
+      ],
+      "learner_folds": 2,
+      "n_folds": {
+        "sdr_end_of_study": 1,
+        "sdr_end_of_study_crossfit": 5,
+        "sdr_mtp": 1,
+        "sdr_policy": 1,
+        "sdr_survival": 1
+      },
+      "outcome_learner": "QuasiBinomialGLM",
+      "pseudo_learner": "LinearRegression (unclipped)",
+      "reference": {
+        "sdr_end_of_study": "never",
+        "sdr_end_of_study_crossfit": "never",
+        "sdr_mtp": "natural",
+        "sdr_policy": "low",
+        "sdr_survival": "never"
+      }
+    },
+    "folder": "longitudinal_sdr",
+    "margin_alpha": 0.05
+  },
+  "mar-attributable-tmle": {
+    "context": {
+      "clusters": "100 clusters of 20 rows that share W",
+      "fluctuation": "logistic",
+      "target_weights": false,
+      "targeting": "iterative",
+      "weights": "fixed weights [0.6, 1.0, 1.8] by level of W"
+    },
+    "folder": "tmle_mar_attributable",
+    "margin_alpha": 0.05
+  },
+  "mar-drtmle": {
+    "context": {
+      "cross_fit": false,
+      "g_bounds": [
+        0.01,
+        0.99
+      ],
+      "guard": [
+        "Q",
+        "g"
+      ],
+      "max_outer": 100,
+      "reduction": "univariate"
+    },
+    "folder": "drtmle_mar",
+    "margin_alpha": 0.05
+  },
+  "mar-natural-course-tmle": {
+    "context": {
+      "cross_fit": false,
+      "fluctuation": "logistic",
+      "q_bounds": [
+        0.0,
+        1.0
+      ],
+      "target_weights": false,
+      "targeting": "iterative"
+    },
+    "folder": "tmle_mar_natural_course",
+    "margin_alpha": 0.05
+  },
+  "mar-tmle": {
+    "context": {
+      "cross_fit": false,
+      "g_bounds": [
+        0.01,
+        0.99
+      ]
+    },
+    "folder": "tmle_mar",
+    "margin_alpha": 0.05
+  },
+  "mtp-boundaries": {
+    "context": {
+      "density_bins": "ceil(320 (n / 2000)^(2/3)): 320 at n = 2,000, index-only oracle design",
+      "dose_atoms": {
+        "B_atom": {
+          "A2": [
+            3.0
+          ]
+        }
+      },
+      "g_bounds": [
+        0.001,
+        1.0
+      ],
+      "outcome_learner": "QuasiBinomialGLM at node 2; LinearRegression at node 1",
+      "reference": "natural",
+      "treatment_learner": "OracleHazard (exact pooled-hazard bins; exact atom probability)"
+    },
+    "folder": "mtp_boundaries",
+    "margin_alpha": 0.05
+  },
+  "mtp-policy-variance": {
+    "context": {
+      "variance": "policy_weighted on the option rows; influence_curve on the Wald rows"
+    },
+    "folder": "mtp_policy_variance",
+    "margin_alpha": 0.05
+  },
+  "mtp-pricing": {
+    "context": {
+      "g_bounds": [
+        0.001,
+        1.0
+      ],
+      "horizons": [
+        2,
+        3,
+        5
+      ],
+      "outcome_learner": "QuasiBinomialGLM at the last node; LinearRegression at earlier nodes",
+      "reference": "natural_prices",
+      "treatment_learner": "OracleRatio (the exact ratio on the classifier route)"
+    },
+    "folder": "mtp_pricing",
+    "margin_alpha": 0.05
+  },
+  "mtp-pricing-censored": {
+    "context": {
+      "censoring": "C_t ~ Bernoulli(expit(2.8 + 0.5 W1 + 0.8 L_t -0.6 (A_t - c_t))), monotone",
+      "censoring_learner": "LogisticRegression(C=1e6), main terms of the node's history design",
+      "g_bounds": [
+        0.001,
+        1.0
+      ],
+      "horizon": 3,
+      "outcome_learner": "QuasiBinomialGLM at the last node; LinearRegression at earlier nodes",
+      "reference": "natural_prices",
+      "treatment_learner": "OracleRatio (the exact ratio on the classifier route)"
+    },
+    "folder": "mtp_pricing_censored",
+    "margin_alpha": 0.05
+  },
+  "mtp-tuning": {
+    "context": {
+      "density_bins": "oracle_bins(n): 320 at n = 2,000, index-only oracle design",
+      "g_bounds": [
+        0.001,
+        1.0
+      ],
+      "outcome_learner": "QuasiBinomialGLM at node 2; SplineFirst at node 1",
+      "q_bounds": [
+        0.0,
+        1.0
+      ],
+      "treatment_learner": "OracleHazardQ (exact pooled-hazard bins)"
+    },
+    "folder": "mtp_tuning",
+    "margin_alpha": 0.05
+  },
+  "mtp-tuning-extensions": {
+    "context": {
+      "density_bins": "oracle_bins(n): 320 at n = 2,000, index-only oracle design",
+      "dose_atoms": {
+        "Q2A": [
+          0.0,
+          1.0
+        ],
+        "QA": [
+          0.0
+        ]
+      },
+      "g_bounds": [
+        0.001,
+        1.0
+      ],
+      "outcome_learner": "QuasiBinomialGLM at node 2; SplineFirst at node 1",
+      "q_bounds": [
+        0.0,
+        1.0
+      ],
+      "treatment_learner": "OracleAtomHazard (exact pooled-hazard bins and atom masses); law Q's OracleHazardQ; mtp-tuning's boosted classifier on the classifier route"
+    },
+    "folder": "mtp_tuning_extensions",
+    "margin_alpha": 0.05
+  },
+  "multi-arm-drtmle-foldwise": {
+    "context": {
+      "cross_fit": true,
+      "folds": "canonical-multi-arm-drtmle's unstratified five-fold vector, drawn by cleverly.random_partition from the sample's seed alone",
+      "g_bounds": [
+        0.025,
+        0.975
+      ],
+      "guard": [
+        "Q",
+        "g"
+      ],
+      "max_outer": 100,
+      "n_folds": 5,
+      "q_bounds": "none: the law is binary, so the outcome scaler is already the identity",
+      "reduced_crossfit": "foldwise",
+      "reduction": "univariate",
+      "reference": "high",
+      "stratify_folds": "none",
+      "treatment_levels": [
+        "high",
+        "low",
+        "medium"
+      ],
+      "update_order": "drtmle"
+    },
+    "folder": "multi_arm_drtmle_foldwise",
+    "margin_alpha": 0.05
+  },
+  "multi-arm-mar-drtmle": {
+    "context": {
+      "cross_fit": false,
+      "g_bounds": [
+        0.01,
+        0.99
+      ],
+      "guard": [
+        "Q",
+        "g"
+      ],
+      "max_outer": 100,
+      "n_multiplier": 1000,
+      "reduction": "univariate"
+    },
+    "folder": "drtmle_mar_multi_arm",
+    "margin_alpha": 0.05
+  },
+  "option-markov-order": {
+    "context": {
+      "g_bounds": [
+        1e-08,
+        1.0
+      ],
+      "max_iter": 100,
+      "n_folds": 1,
+      "outcome_learner": "LinearRegression (and pseudo_learner)",
+      "regimens": {
+        "always": 1,
+        "never": 0
+      },
+      "tol": 1e-10
+    },
+    "folder": "option_markov_order",
+    "margin_alpha": 0.05
+  },
+  "option-outcome-by-arm": {
+    "context": {
+      "cross_fit": "False, except the stacked cells (5 folds)",
+      "estimands": [
+        "ey1",
+        "ey0",
+        "ate"
+      ],
+      "g_bounds": [
+        0.01,
+        0.99
+      ],
+      "max_iter": 100,
+      "q_bounds": "declared [0.0, 1.0] on LB-b only",
+      "tol": 1e-10
+    },
+    "folder": "option_outcome_by_arm",
+    "margin_alpha": 0.05
+  },
+  "option-patience": {
+    "context": {
+      "cross_fit": false,
+      "g_bounds": {
+        "LC1": [
+          0.025,
+          0.975
+        ],
+        "LC2": [
+          0.025,
+          0.975
+        ],
+        "LC3": [
+          0.01,
+          0.99
+        ]
+      },
+      "learners": {
+        "LC1, LC2": "unpenalized logistic GLMs on every covariate (outcome) and on each candidate set (treatment); LC2 the sibling study's lasso grid and declared candidates, on a selection split drawn with each sample",
+        "LC3": "outcome: unpenalized logistic on (A, Z1, Z2, Z3), omitting W1; treatment: unpenalized logistic on each candidate set"
+      },
+      "max_iter": 100,
+      "patience": {
+        "LC1": 1,
+        "LC2": 2,
+        "LC3": 2
+      },
+      "penalty": false,
+      "selection_folds": 5,
+      "selection_inner_folds": 2,
+      "tol": 1e-10
+    },
+    "folder": "option_patience",
+    "margin_alpha": 0.05
+  },
+  "option-ratio-trim": {
+    "context": {
+      "g_bounds": [
+        1e-08,
+        1.0
+      ],
+      "max_iter": 100,
+      "n_folds": {
+        "in_sample": 1,
+        "stacked": 5
+      },
+      "outcome_learner": "LinearRegression (and pseudo_learner); wrong: LinearRegression without W",
+      "ratio_trim": {
+        "gated": 0.95,
+        "reported": 0.99
+      },
+      "tol": 1e-10
+    },
+    "folder": "option_ratio_trim",
+    "margin_alpha": 0.05
+  },
+  "option-ratio-trim-hazard": {
+    "context": {
+      "g_bounds": [
+        0.01,
+        1.0
+      ],
+      "hazard_learner": "node-wise logistic regression in (W, A) by Newton; wrong: the same without W",
+      "max_iter": 100,
+      "n_folds": {
+        "in_sample": 1,
+        "stacked": 5
+      },
+      "ratio_trim": {
+        "gated": 0.95,
+        "reported": 0.99
+      },
+      "regimens": {
+        "always": 1,
+        "never": 0,
+        "policy": "known q(1 | W) = 0.7"
+      },
+      "step_size": 0.01,
+      "tol": 1e-10
+    },
+    "folder": "option_ratio_trim_hazard",
+    "margin_alpha": 0.05
+  },
+  "option-stopping-ltmle": {
+    "context": {
+      "max_iter": 100,
+      "tol": 1e-10
+    },
+    "folder": "option_stopping_ltmle",
+    "margin_alpha": 0.05
+  },
+  "option-stopping-point": {
+    "context": {
+      "max_iter": 100,
+      "outcome_learner": "unpenalized logistic (binary), least squares (continuous, L2), least squares on A, W1, W2 without V (LN)",
+      "step_bound": 0.05,
+      "tol": 1e-10,
+      "treatment_learner": "unpenalized logistic regression on every covariate"
+    },
+    "folder": "option_stopping_point",
+    "margin_alpha": 0.05
+  },
+  "option-treatment-adjustment": {
+    "context": {
+      "cross_fit": "False, except the stacked calibration cell (the shipped default folds)",
+      "estimands": [
+        "ey1",
+        "ey0",
+        "ate"
+      ],
+      "g_bounds": [
+        0.01,
+        0.99
+      ],
+      "max_iter": 100,
+      "tol": 1e-10,
+      "treatment_covariates": [
+        "W1",
+        "W2"
+      ]
+    },
+    "folder": "option_treatment_adjustment",
+    "margin_alpha": 0.05
+  },
+  "parametric-gformula": {
+    "context": {
+      "covariate_learner": "GLM() main terms, one model per covariate and node",
+      "n_draws": 10,
+      "outcome_learner": "GLM() of the outcome's family",
+      "reference": "none; pygformula 1.2.0 runs on the fixtures of compare_pygformula.py",
+      "treatment_learner": "GLM()"
+    },
+    "folder": "parametric_gformula_study",
+    "margin_alpha": 0.05
+  },
+  "point-msm": {
+    "context": {
+      "cross_fit": false,
+      "g_bounds": [
+        0.01,
+        0.99
+      ]
+    },
+    "folder": "tmle3_msm",
+    "margin_alpha": 0.05
+  },
+  "point-mtp-tuning": {
+    "context": {
+      "density_bins": "oracle_bins(n): 320 at n = 2,000, index-only oracle design",
+      "g_bounds": "auto (the point default)",
+      "intermediate_learner": "logistic on [W, A]",
+      "missingness_learner": "logistic on [W, A]",
+      "outcome_learner": "QuasiBinomialGLM (correctly specified on [W, A], [W, S, A], [W, A, Z])",
+      "q_bounds": [
+        0.0,
+        1.0
+      ],
+      "treatment_learner": "OracleDose (exact pooled-hazard bins; the atom's mass)"
+    },
+    "folder": "point_mtp_tuning",
+    "margin_alpha": 0.05
+  },
+  "point-shift-learned-density": {
+    "context": {
+      "density_bins": 40,
+      "outcome_learner": "make_pipeline(PolynomialFeatures(2), LinearRegression())",
+      "policies": [
+        "current practice",
+        "+0.5 capped at 5",
+        "+0.5 uncapped",
+        "+1.0 uncapped"
+      ],
+      "q_bounds": "the outcome's 1e-10 and 1 - 1e-10 quantiles under the law, rounded outward"
+    },
+    "folder": "point_shift_learned_density",
+    "margin_alpha": 0.05
+  },
+  "point-survival-curve": {
+    "context": {
+      "censoring_learner": "unpenalized logistic regression on W1, W2, A per node",
+      "cross_fit": false,
+      "outcome_learner": "unpenalized logistic regression on W1, W2, A per node",
+      "regimens": [
+        "arm0",
+        "arm1"
+      ],
+      "step_size": 0.001,
+      "survival_model": "hazard",
+      "targeting": "one_step",
+      "treatment_learner": "unpenalized logistic regression on W1, W2"
+    },
+    "folder": "point_survival_curve",
+    "margin_alpha": 0.05
+  },
+  "point-survival-curve-crossfit": {
+    "context": {
+      "cross_fit": true,
+      "learners": "saturated cell means for every nuisance",
+      "n_folds": 5,
+      "survival_model": "hazard",
+      "targeting": "one_step"
+    },
+    "folder": "point_survival_curve_crossfit",
+    "margin_alpha": 0.05
+  },
+  "point-survival-hazard": {
+    "context": {
+      "censoring_learner": "unpenalized logistic regression on W1, W2, A per node",
+      "cross_fit": false,
+      "outcome_learner": "unpenalized logistic regression on W1, W2, A per node and cause",
+      "regimens": [
+        "arm0",
+        "arm1"
+      ],
+      "survival_model": "hazard",
+      "targeting": "iterative",
+      "treatment_learner": "unpenalized logistic regression on W1, W2"
+    },
+    "folder": "point_survival_hazard",
+    "margin_alpha": 0.05
+  },
+  "point-treatment-survival": {
+    "context": {
+      "censoring_learner": "unpenalized logistic regression on W1, W2, A per node",
+      "cross_fit": false,
+      "outcome_learner": "QuasiBinomialGLM on W1, W2 per arm (misspecified on purpose)",
+      "regimens": [
+        "arm0",
+        "arm1"
+      ],
+      "treatment_learner": "unpenalized logistic regression on W1, W2"
+    },
+    "folder": "point_survival",
+    "margin_alpha": 0.05
+  },
+  "point-treatment-survival-crossfit": {
+    "context": {
+      "cross_fit": true,
+      "learners": "saturated cell means for every nuisance",
+      "n_folds": 5
+    },
+    "folder": "point_survival_crossfit",
+    "margin_alpha": 0.05
+  },
+  "point-treatment-survival-policies": {
+    "context": {
+      "cross_fit": false,
+      "outcome_learner": "QuasiBinomialGLM on W1, W2 and the treatment block"
+    },
+    "folder": "point_survival_policies",
+    "margin_alpha": 0.05
+  },
+  "policy-point-mtp": {
+    "context": {
+      "cross_fit": false,
+      "density_bins": "ceil(320 (n / 2000)^(2/3)): 320 at n = 2,000, index-only oracle design",
+      "outcome_learner": "QuadraticOutcome",
+      "policies": [
+        "natural course",
+        "x1.25",
+        "piecewise",
+        "halve below 3"
+      ],
+      "reference": "natural course"
+    },
+    "folder": "policy_point_mtp",
+    "margin_alpha": 0.05
+  },
+  "projection-compositions": {
+    "context": {},
+    "folder": "projection_compositions",
+    "margin_alpha": 0.05
+  },
+  "projection-evidence": {
+    "context": {},
+    "folder": "projection_evidence",
+    "margin_alpha": 0.05
+  },
+  "projection-methods": {
+    "context": {},
+    "folder": "projection_methods",
+    "margin_alpha": 0.05
+  },
+  "repeated-crossfit-tmle": {
+    "context": {
+      "cross_fit": true,
+      "cv_evaluation": false,
+      "folds": "unstratified five-fold assignments drawn from the estimator's own seed",
+      "g_bounds": [
+        0.025,
+        0.975
+      ],
+      "n_folds": 5,
+      "q_bounds": "declared [0.0, 1.0] on the continuous law, whose outcome is a proportion; none on the binary law, whose scaler is already the identity",
+      "repeats": 3,
+      "stratify_folds": "none",
+      "targeting_scheme": "pooled"
+    },
+    "folder": "repeated_crossfit",
+    "margin_alpha": 0.05
+  },
+  "replicate-weight-ltmle": {
+    "context": {
+      "reference": "none at this declaration: an R comparator follows in a later, non-blocking X2 PR"
+    },
+    "folder": "replicate_weight_ltmle",
+    "margin_alpha": 0.05
+  },
+  "replicate-weight-tmle": {
+    "context": {
+      "reference": "none at this declaration: the R survey 4.5 comparator of the variance arithmetic is a later, non-blocking X2 PR, which declares it pending with its runner"
+    },
+    "folder": "replicate_weight_tmle",
+    "margin_alpha": 0.05
+  },
+  "riesz-direct": {
+    "context": {
+      "arms": {
+        "C-fixed": {
+          "dictionary": "main",
+          "tuning": "theorem"
+        },
+        "D-appendix": {
+          "dictionary": "default",
+          "tuning": "appendix"
+        },
+        "D-sieve": {
+          "dictionary": "default",
+          "tuning": "theorem"
+        },
+        "R-additive": {
+          "dictionary": "additive",
+          "tuning": "theorem"
+        }
+      },
+      "outcome_learner": "FLEX (tests/studies/_riesz_flex.py): tensor cubic B-splines of the ECDF-transformed continuous columns, k(m) = max(0, floor(m^(1/5)) - 3) interior knots on the outer training size m, crossed with the arm and the W3 cells, summed loss + (1e-3/2)||b||^2"
+    },
+    "folder": "riesz_direct",
+    "margin_alpha": 0.05
+  },
+  "riesz-point": {
+    "context": {},
+    "folder": "riesz_point",
+    "margin_alpha": 0.05
+  },
+  "riesz-regimen": {
+    "context": {
+      "arms": {
+        "A-Qwrong": {
+          "mechanism": "mechanism",
+          "outcome": "outcome_wrong",
+          "representer": "analytic"
+        },
+        "A-both": {
+          "mechanism": "mechanism",
+          "outcome": "outcome",
+          "representer": "analytic"
+        },
+        "C-bothwrong": {
+          "mechanism": "intercept",
+          "outcome": "outcome_wrong",
+          "representer": "analytic"
+        },
+        "D-Qwrong": {
+          "outcome": "outcome_wrong",
+          "representer": "direct"
+        },
+        "D-both": {
+          "outcome": "outcome",
+          "representer": "direct"
+        }
+      }
+    },
+    "folder": "riesz_regimen",
+    "margin_alpha": 0.05
+  },
+  "riesz-weak-overlap": {
+    "context": {
+      "arms": {
+        "analytic": {
+          "representer": "analytic"
+        },
+        "direct": {
+          "representer": "direct"
+        }
+      }
+    },
+    "folder": "riesz_weak_overlap",
+    "margin_alpha": 0.05
+  },
+  "separable-effects": {
+    "context": {
+      "g_bounds": [
+        0.001,
+        1.0
+      ],
+      "learners": "CellMeans (hazards, censoring), CellProbabilities (treatment)",
+      "regimens": {
+        "a0": "A = 0 (reference)",
+        "a1": "A = 1",
+        "sep01": "relapse component 0, death component 1",
+        "sep10": "relapse component 1, death component 0"
+      }
+    },
+    "folder": "separable_effects",
+    "margin_alpha": 0.05
+  },
+  "sequential-baselines": {
+    "context": {
+      "g_bounds": [
+        0.01,
+        1.0
+      ],
+      "outcome_learner": {
+        "D2 family": "GLM(interactions=2)",
+        "G, X, GM": "GLM(family='gaussian')"
+      },
+      "q_bounds": {
+        "G": [
+          -3.025001,
+          4.165
+        ],
+        "GM": [
+          -3.7460000000000004,
+          5.746
+        ],
+        "X": [
+          -1.525,
+          6.23525
+        ]
+      },
+      "reference": "none; the R ltmle parity is a separate study"
+    },
+    "folder": "sequential_baselines_study",
+    "margin_alpha": 0.05
+  },
+  "shift-policies": {
+    "context": {
+      "cross_fit": false,
+      "density_bins": 320,
+      "policies": [
+        "natural course",
+        "+0.25",
+        "+0.5 capped"
+      ]
+    },
+    "folder": "lmtp_shift",
+    "margin_alpha": 0.05
+  },
+  "stacked-mar-arm-indexed-cvtmle": {
+    "context": {
+      "cross_fit": true,
+      "fluctuation": "logistic",
+      "fold_evaluation": false,
+      "g_bounds": [
+        0.01,
+        0.99
+      ],
+      "max_iter": 100,
+      "n_folds": 10,
+      "repeats": 1,
+      "split_plan": null,
+      "stratify_folds": "none",
+      "target_weights": false,
+      "targeting": "iterative",
+      "targeting_scheme": "pooled",
+      "tol": 1e-10
+    },
+    "folder": "tmle_mar_arm_indexed_cvtmle",
+    "margin_alpha": 0.05
+  },
+  "stacked-mar-natural-course-cvtmle": {
+    "context": {
+      "cross_fit": true,
+      "fluctuation": "logistic",
+      "fold_evaluation": false,
+      "n_folds": 10,
+      "repeats": 1,
+      "split_plan": null,
+      "stratify_folds": "none",
+      "target_weights": false,
+      "targeting": "iterative",
+      "targeting_scheme": "pooled"
+    },
+    "folder": "tmle_mar_natural_course_cvtmle",
+    "margin_alpha": 0.05
+  },
+  "stochastic-categorical-ltmle": {
+    "context": {
+      "cross_fit": false,
+      "g_bounds": [
+        1e-08,
+        1.0
+      ],
+      "learner_folds": 2,
+      "n_folds": 1,
+      "outcome_learner": "QuasiBinomialGLM",
+      "policies": {
+        "mix": "POLICY1 at node 1, POLICY2 at node 2",
+        "taper": "label 'high' at node 1, POLICY2 at node 2"
+      },
+      "pseudo_learner": "LinearRegression",
+      "reference": "low",
+      "regimens": [
+        "low",
+        "mix",
+        "taper"
+      ],
+      "treatment_levels": [
+        "high",
+        "low",
+        "standard"
+      ]
+    },
+    "folder": "stochastic_categorical_ltmle",
+    "margin_alpha": 0.05
+  },
+  "stochastic-regimes": {
+    "context": {
+      "cross_fit": false,
+      "g_bounds": [
+        0.01,
+        0.99
+      ]
+    },
+    "folder": "stochastic_regimes",
+    "margin_alpha": 0.05
+  },
+  "stratified-drtmle-foldwise": {
+    "context": {
+      "cross_fit": true,
+      "folds": "canonical-stratified-drtmle's unstratified ten-fold vector, drawn by cleverly.random_partition from the sample's seed alone",
+      "g_bounds": [
+        0.01,
+        0.99
+      ],
+      "guard": [
+        "Q",
+        "g"
+      ],
+      "max_iter": 100,
+      "max_outer": 100,
+      "n_folds": 10,
+      "reduced_crossfit": "foldwise",
+      "reduction": "univariate",
+      "strata": [
+        "V"
+      ],
+      "update_order": "drtmle"
+    },
+    "folder": "stratified_drtmle_foldwise",
+    "margin_alpha": 0.05
+  },
+  "structural-nested-mean": {
+    "context": {
+      "n_folds": {
+        "N": 5,
+        "default": 10
+      },
+      "outcome_learner": {
+        "GLM orders": {
+          "C": 1,
+          "H": 2,
+          "K": 2,
+          "L": 2,
+          "LU": 2,
+          "P": 2,
+          "S2": 2,
+          "S2C": 2,
+          "S2W": 2,
+          "VB": 2
+        },
+        "GLM setups": "GLM(family='gaussian', interactions=order); order 3",
+        "N": "HistGradientBoostingRegressor(max_depth=None, max_leaf_nodes=15, learning_rate=0.1, max_iter=2000, l2_regularization=1.0, min_samples_leaf=20, early_stopping=True, validation_fraction=0.1, n_iter_no_change=20, random_state=0)"
+      },
+      "reference": "EconML 0.17.0 DynamicDML (tests/canonical/econml_dynamic_dml/run_study.py)",
+      "treatment_learner": {
+        "GLM orders": {
+          "SP": 2
+        },
+        "GLM setups": "GLM(interactions=order), the outcome order unless listed",
+        "N": "HistGradientBoostingClassifier(max_depth=None, max_leaf_nodes=15, learning_rate=0.1, max_iter=2000, l2_regularization=1.0, min_samples_leaf=20, early_stopping=True, validation_fraction=0.1, n_iter_no_change=20, random_state=0)"
+      }
+    },
+    "folder": "structural_nested_mean_study",
+    "margin_alpha": 0.05
+  },
+  "structural-nested-mean-repeated": {
+    "context": {
+      "reference": "none: EconML DynamicDML has no repeated-split mode"
+    },
+    "folder": "structural_nested_mean_repeated",
+    "margin_alpha": 0.05
+  },
+  "survival-ctmle": {
+    "context": {
+      "horizon": 2
+    },
+    "folder": "survival_ctmle",
+    "margin_alpha": 0.05
+  },
+  "survival-dr-tmle": {
+    "context": {
+      "g_bounds": [
+        0.01,
+        1.0
+      ],
+      "horizon": 5,
+      "learners": {
+        "correct": "LogisticRegression(C=1e6) per node on every design column",
+        "declared": "treatment_probabilities p1, p0 and censoring_probabilities r1..r4",
+        "hazard_wrong": "the same on W1 and A"
+      },
+      "n_folds": 10
+    },
+    "folder": "survival_dr_tmle",
+    "margin_alpha": 0.05
+  },
+  "survival-node-bounds": {
+    "context": {
+      "censoring_learner": "unpenalized logistic regression on W1, W2, A, t pooled over nodes 2 to 5; node 1 declared known (probability one)",
+      "hazard_pooling": "pooled",
+      "horizons": [
+        3,
+        5
+      ],
+      "models": [
+        "mean_model",
+        "hazard_model"
+      ],
+      "outcome_learner": "quasibinomial IRLS on W1, W2 per arm (mean); logistic trt*(W1+W2)+t pooled (hazard)",
+      "regimens": [
+        "arm1",
+        "arm0"
+      ],
+      "treatment_learner": "unpenalized logistic regression on W1, W2"
+    },
+    "folder": "survival_node_bounds",
+    "margin_alpha": 0.05
+  },
+  "two-phase-tmle": {
+    "context": {
+      "arms": [
+        "augmented_declared",
+        "augmented_parametric",
+        "augmented_booster",
+        "reweighted_declared",
+        "reweighted_parametric",
+        "reweighted_booster",
+        "complete_case"
+      ],
+      "outcome_learner": "LogisticRegression(C=inf) on [A, W]",
+      "phase_one_learner": "make_pipeline(PolynomialFeatures(2), LinearRegression())",
+      "treatment_learner": {
+        "case_cohort": "LogisticRegression(C=inf) on W",
+        "shift": "OracleDoseDensity(bin_edges(A on phase two, 320))"
+      }
+    },
+    "folder": "two_phase_tmle",
+    "margin_alpha": 0.05
+  },
+  "vector-mtp": {
+    "context": {
+      "density_bins": "ceil(320 (n / 2000)^(2/3)): 320 at n = 2,000, index-only oracle design",
+      "g_bounds": [
+        0.001,
+        1.0
+      ],
+      "outcome_learner": {
+        "longitudinal_vector_mixed": "SquaredLogistic(squared=(D2,)); first node LinearRegression",
+        "longitudinal_vector_ordered_classifier": "SquaredLogistic(squared=(D1, D2))",
+        "point_vector_categorical": "QuasiBinomialGLM on the joint-level indicators",
+        "point_vector_mixed": "SquaredLogistic(squared=(D,))"
+      },
+      "reference": "natural course",
+      "treatment_learner": {
+        "longitudinal_vector_mixed": "Oracle (flag probability and pooled-hazard bins)",
+        "longitudinal_vector_ordered_classifier": "OracleLogOdds per plan: an unpenalized logistic regression of the stack label on the plan's true log ratio, computed inside the learner from each stacked row",
+        "point_vector_categorical": "OracleCells (exact joint probabilities)",
+        "point_vector_mixed": "Oracle (flag probability and pooled-hazard bins)"
+      }
+    },
+    "folder": "vector_mtp",
+    "margin_alpha": 0.05
+  },
+  "weighted-ltmle": {
+    "context": {
+      "cross_fit": false,
+      "g_bounds": [
+        1e-08,
+        1.0
+      ],
+      "regimens": [
+        "never",
+        "always",
+        "treat then continue if l2 positive"
+      ],
+      "weights": "fixed_inverse_selection_probability"
+    },
+    "folder": "weighted_ltmle",
+    "margin_alpha": 0.05
+  },
+  "weighted-ltmle-crossfit": {
+    "context": {
+      "cross_fit": true,
+      "g_bounds": [
+        1e-08,
+        1.0
+      ],
+      "learner_folds": 2,
+      "regimens": [
+        "never",
+        "always",
+        "treat then continue if l2 positive"
+      ],
+      "weights": "fixed_inverse_selection_probability"
+    },
+    "folder": "weighted_lmtp_ltmle",
+    "margin_alpha": 0.05
+  },
+  "weighted-tmle": {
+    "context": {
+      "cross_fit": false,
+      "g_bounds": [
+        0.01,
+        0.99
+      ]
+    },
+    "folder": "tmle_weighted",
+    "margin_alpha": 0.05
+  }
+}

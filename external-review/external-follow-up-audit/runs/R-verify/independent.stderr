@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "<worker>/audit/external-review/external-follow-up-audit/reviews/X151-verify.py", line 358, in <module>
+    main()
+    ~~~~^^
+  File "<worker>/audit/external-review/external-follow-up-audit/reviews/X151-verify.py", line 342, in main
+    check_cell("main", index, findings)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<worker>/audit/external-review/external-follow-up-audit/reviews/X151-verify.py", line 278, in check_cell
+    data, logs = read_cell(stage, cell, keys, index, total, truth)
+                 ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<worker>/audit/external-review/external-follow-up-audit/reviews/X151-verify.py", line 182, in read_cell
+    need(action == "completed" and tag == "sha256" and name in names[lo:hi] and name not in hashes, line)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<worker>/audit/external-review/external-follow-up-audit/reviews/X151-verify.py", line 43, in need
+    raise ValueError(where)
+ValueError: completedcompleted  00004.json.gz00001.json.gz  secondsseconds  7.3977.397  sha256sha256  88f4ad79554f01f65395ac10c0a2e6c0e9a196af203e6bdd235bfc1b0672adabe160bff034c02e27b0e0a62808383058b2f81fbaac4a1f875a7f4c497c09a514

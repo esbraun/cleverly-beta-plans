@@ -1,0 +1,21 @@
+0 counts [1132  921    0 1947] changed by alternative, expected 0 observed 0
+0 0 expect refuse
+0 0 DataError at node 2 (A2) no row with Z != 0 takes the level(s) 0, so where the blip feature 'Z' is nonzero the contrast against the missing level(s) is not identified and the feature's coefficients are not identified (positivity fails on the feature's rows). Drop the feature, merge treatment levels, or check positivity.
+warnings []
+0 1 expect refuse
+0 1 53.17060199482177 89.42929994557277 supported Row G42.two_nodes covers this configuration. The interval assumes learner fits that converge fast enough (the rate condition); check them with result.assess(). (array([0.85505715]), array([0.63501682, 0.25811093]))
+warnings []
+3 counts [1132  921    3 1944] changed by alternative, expected 3 observed 3
+3 0 expect refuse
+3 0 DataError at node 2 (A2) the rows with Z = 1 hold about 3.0 rows' worth of information on the contrast of level 1 against level 0; each cell needs at least 5, so the blip at node 2 is too weakly identified for an interval. Drop the feature, merge treatment levels, or collect more data.
+warnings []
+3 1 expect refuse
+3 1 0.5700172113160951 0.5843352641183759 supported Row G42.two_nodes covers this configuration. The interval assumes learner fits that converge fast enough (the rate condition); check them with result.assess(). (array([0.85505715]), array([0.62990349, 0.26119173]))
+warnings []
+200 counts [1132  921  200 1747] changed by alternative, expected 200 observed 200
+200 0 expect equal slopes and SEs
+200 0 0.5729391672945934 0.08380508364259626 supported Row G42.two_nodes covers this configuration. The interval assumes learner fits that converge fast enough (the rate condition); check them with result.assess(). (array([0.85505715]), array([0.7799804 , 0.45888304]))
+warnings []
+200 1 expect equal slopes and SEs
+200 1 0.5729391672945847 0.08380508364259637 supported Row G42.two_nodes covers this configuration. The interval assumes learner fits that converge fast enough (the rate condition); check them with result.assess(). (array([0.85505715]), array([0.7799804 , 0.58939716]))
+warnings []

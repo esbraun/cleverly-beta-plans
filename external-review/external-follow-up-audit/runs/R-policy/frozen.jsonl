@@ -1,0 +1,30 @@
+plans f55556a2965f1573cf894fb939a75c0ee28a5b03 task frozen
+source base f0d49b24350346e1a8cbaf1e6288575c6f1523bc all
+X161-F5 expect identical psi on the same frame for both fold_rules settings, DataError before learner fits on any reordering.
+source p11_frozen d814e124f092d71126bb0889ca9d2ca2720746ae ((1, 11),)
+fit 0.5582152969759986 supported T24
+source p11_frozen d814e124f092d71126bb0889ca9d2ca2720746ae ((12, 17),)
+observed logistic fit calls 10
+psi 0.5582152969759986 difference 0.0
+fold_rules=False same frame                   psi=0.5582 supported T24
+observed logistic fit calls 0
+fold_rules=False rows reversed                DataError: this FrozenLearnedRule holds the rule of each row of the fit it was frozen from, by row position, and the replay's data differ from that fit's (outcome, treatme
+observed logistic fit calls 0
+fold_rules=False rows reversed, index reset   DataError: this FrozenLearnedRule holds the rule of each row of the fit it was frozen from, by row position, and the replay's data differ from that fit's (outcome, treatme
+observed logistic fit calls 0
+fold_rules=False rows shuffled                DataError: this FrozenLearnedRule holds the rule of each row of the fit it was frozen from, by row position, and the replay's data differ from that fit's (outcome, treatme
+observed logistic fit calls 10
+psi 0.5582152969759986 difference 0.0
+fold_rules=True same frame                   psi=0.5582 supported T24
+observed logistic fit calls 0
+fold_rules=True rows reversed                DataError: this FrozenLearnedRule holds the rule of each row of the fit it was frozen from, by row position, and the replay's data differ from that fit's (outcome, treatme
+observed logistic fit calls 0
+fold_rules=True rows reversed, index reset   DataError: this FrozenLearnedRule holds the rule of each row of the fit it was frozen from, by row position, and the replay's data differ from that fit's (outcome, treatme
+observed logistic fit calls 0
+fold_rules=True rows shuffled                DataError: this FrozenLearnedRule holds the rule of each row of the fit it was frozen from, by row position, and the replay's data differ from that fit's (outcome, treatme
+observed logistic fit calls 0
+changed covariate | expected DataError | observed DataError: this FrozenLearnedRule holds the rule of each row of the fit it was frozen from, by row position, and the replay's data differ from that fit's (outcome, treatment or covariates, or the same rows in another order). Each row would read another row's rule. Replay it on the fit's own frame, in the fit's row order, or refit the learned rule on these data. | warnings []
+observed logistic fit calls 10
+psi 0.45328473907611266 difference -0.10493055789988592
+mutation, unbound rule on reversed data | expected successful fit and nonzero psi difference | observed ['ey_learned_rule[learned rule]'] | warnings []
+finished frozen

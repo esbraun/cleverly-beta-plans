@@ -1,0 +1,54 @@
+plans 0feb96db17612c3aeb6f8e451db7b075c64a2fa2 task walk
+X182-F10 expect converged default and experimental support for unsolved fits.
+source discrete_law_longitudinal_horizon bfba69c5c9d46b4ad6049e87b0d41046ea2e6740
+source longitudinal_horizon_plans 1139df6ad90b5f7e8395de9777d7ef5dd4cea350
+source q03_step_bound_labels 1762fb9685c79e86fcd6539a446d7c0d95e497c2
+settings: default
+                   estimand       psi    support
+0           ey_regimen[low]  0.619982  supported
+1          ey_regimen[high]  0.706950  supported
+2  ate_regimen[high vs low]  0.086969  supported
+warnings: ["SparseInfluenceWarning: 2 estimate(s) read their influence curve from few rows, so the variance estimate's relative SD is above 0.125: ey_regimen[high] (Kish 10, re"]
+ey_regimen[low] 0.6199816312207183 supported G46.tmle.binary_k3 Row G46.tmle.binary_k3 covers this configuration. The interval assumes learner fits that converge fast enough (the rate condition); check them with result.assess().
+ey_regimen[high] 0.7069503940884473 supported G46.tmle.binary_k3 Row G46.tmle.binary_k3 covers this configuration. The interval assumes learner fits that converge fast enough (the rate condition); check them with result.assess().
+ate_regimen[high vs low] 0.08696876286772903 supported G46.tmle.binary_k3 Row G46.tmle.binary_k3 covers this configuration. The interval assumes learner fits that converge fast enough (the rate condition); check them with result.assess().
+solved True   regimen cause horizon  time component    kind         score  relative_score  converged  passed  n_iter failure
+0     low  None    None     1      None  solver  3.256654e-17    3.171841e-17       True    True       1    None
+1     low  None    None     2      None  solver  2.590520e-18    2.511856e-18       True    True       1    None
+2     low  None    None     3      None  solver  1.604642e-15    1.557634e-15       True    True       1    None
+3    high  None    None     1      None  solver  1.007759e-16    1.028912e-16       True    True       1    None
+4    high  None    None     2      None  solver  1.961394e-17    1.852789e-17       True    True       1    None
+5    high  None    None     3      None  solver  1.776357e-17    1.950951e-17       True    True       1    None
+settings: {'step_bound': 0.0001}
+                   estimand       psi       support
+0           ey_regimen[low]  0.591666  experimental
+1          ey_regimen[high]  0.704291  experimental
+2  ate_regimen[high vs low]  0.112625  experimental
+warnings: ['ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 20 iteration(s) (relative score = 0.000837): the iteration cap was reached', 'ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 20 iteration(s) (relative score = 0.00344): the iteration cap was reached ', 'ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 20 iteration(s) (relative score = 0.0282): the iteration cap was reached w', "SparseInfluenceWarning: 2 estimate(s) read their influence curve from few rows, so the variance estimate's relative SD is above 0.125: ey_regimen[high] (Kish 10, re"]
+ey_regimen[low] 0.591666341275564 experimental G46.tmle.binary_k3 Targeting did not solve the score equation for low at time 3, high at time 3: the largest relative score is 0.0282 against a tolerance of 0.001, and 2 of these nodes stopped before the targeting step converged. The estimate is not fully targeted, and its interval may be wrong. Raise max_iter (and max_outer on DRTMLE), and read result.diagnostics.score_equations() and the positivity diagnostics.
+ey_regimen[high] 0.704290919367596 experimental G46.tmle.binary_k3 Targeting did not solve the score equation for low at time 3, high at time 3: the largest relative score is 0.0282 against a tolerance of 0.001, and 2 of these nodes stopped before the targeting step converged. The estimate is not fully targeted, and its interval may be wrong. Raise max_iter (and max_outer on DRTMLE), and read result.diagnostics.score_equations() and the positivity diagnostics.
+ate_regimen[high vs low] 0.11262457809203208 experimental G46.tmle.binary_k3 Targeting did not solve the score equation for low at time 3, high at time 3: the largest relative score is 0.0282 against a tolerance of 0.001, and 2 of these nodes stopped before the targeting step converged. The estimate is not fully targeted, and its interval may be wrong. Raise max_iter (and max_outer on DRTMLE), and read result.diagnostics.score_equations() and the positivity diagnostics.
+solved False   regimen cause horizon  time component    kind         score  relative_score  converged  passed  n_iter           failure
+0     low  None    None     1      None  solver  1.110223e-18    1.081309e-18       True    True       6               NaN
+1     low  None    None     2      None  solver  8.141636e-18    7.894404e-18       True    True       2               NaN
+2     low  None    None     3      None  solver  2.901883e-02    2.816872e-02      False   False      20  max_iter_reached
+3    high  None    None     1      None  solver  2.498002e-18    2.550437e-18       True    True       4               NaN
+4    high  None    None     2      None  solver  8.859141e-04    8.368600e-04      False   False      20  max_iter_reached
+5    high  None    None     3      None  solver  3.132626e-03    3.440524e-03      False   False      20  max_iter_reached
+settings: {'step_bound': 5e-05}
+                   estimand       psi       support
+0           ey_regimen[low]  0.591441  experimental
+1          ey_regimen[high]  0.704297  experimental
+2  ate_regimen[high vs low]  0.112856  experimental
+warnings: ['ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 20 iteration(s) (relative score = 0.00104): the iteration cap was reached ', 'ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 20 iteration(s) (relative score = 0.00364): the iteration cap was reached ', 'ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 20 iteration(s) (relative score = 0.0284): the iteration cap was reached w', "SparseInfluenceWarning: 2 estimate(s) read their influence curve from few rows, so the variance estimate's relative SD is above 0.125: ey_regimen[high] (Kish 10, re"]
+ey_regimen[low] 0.5914407055015588 experimental G46.tmle.binary_k3 Targeting did not solve the score equation for low at time 3, high at time 2, high at time 3: the largest relative score is 0.0284 against a tolerance of 0.001, and 3 of these nodes stopped before the targeting step converged. The estimate is not fully targeted, and its interval may be wrong. Raise max_iter (and max_outer on DRTMLE), and read result.diagnostics.score_equations() and the positivity diagnostics.
+ey_regimen[high] 0.7042965350783706 experimental G46.tmle.binary_k3 Targeting did not solve the score equation for low at time 3, high at time 2, high at time 3: the largest relative score is 0.0284 against a tolerance of 0.001, and 3 of these nodes stopped before the targeting step converged. The estimate is not fully targeted, and its interval may be wrong. Raise max_iter (and max_outer on DRTMLE), and read result.diagnostics.score_equations() and the positivity diagnostics.
+ate_regimen[high vs low] 0.11285582957681184 experimental G46.tmle.binary_k3 Targeting did not solve the score equation for low at time 3, high at time 2, high at time 3: the largest relative score is 0.0284 against a tolerance of 0.001, and 3 of these nodes stopped before the targeting step converged. The estimate is not fully targeted, and its interval may be wrong. Raise max_iter (and max_outer on DRTMLE), and read result.diagnostics.score_equations() and the positivity diagnostics.
+solved False   regimen cause horizon  time component    kind         score  relative_score  converged  passed  n_iter           failure
+0     low  None    None     1      None  solver  1.091719e-17    1.063287e-17       True    True      11               NaN
+1     low  None    None     2      None  solver  2.590520e-18    2.511856e-18       True    True       3               NaN
+2     low  None    None     3      None  solver  2.925027e-02    2.839338e-02      False   False      20  max_iter_reached
+3    high  None    None     1      None  solver  1.193490e-17    1.218542e-17       True    True       8               NaN
+4    high  None    None     2      None  solver  1.104925e-03    1.043744e-03      False   False      20  max_iter_reached
+5    high  None    None     3      None  solver  3.312141e-03    3.637683e-03      False   False      20  max_iter_reached
+finished walk

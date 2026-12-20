@@ -1,0 +1,21 @@
+begin categories aafd64606630fabbc2c7f0a25ada24eee5810dc2
+X163-F1 expect string and categorical fits. Integer categories should match dummy columns to rounding and differ from the planted raw-code fit.
+source X163-F1.md 214ebe3ea15ab2763161278f266522d7075ce01d ((28, 36),)
+inline 500 | expected fit | observed ['ey_regimen[a]', 'ey_regimen[n]', 'ate_regimen[a vs n]'] | warnings ['SparseInfluenceWarning']
+source p05_edges c1e43ad504408bc95c217e87d47d7698a06366d1 ((1, 27), (40, 41))
+baseline                                      OK psi=0.3285 se=0.0296 supported warnings=0 []
+pandas categorical covariate                  OK psi=0.3352 se=0.0291 supported warnings=0 []
+object string covariate                       OK psi=0.3352 se=0.0291 supported warnings=0 []
+string                                        OK psi=0.3352 se=0.0291 supported warnings=0 []
+arrow                                         OK psi=0.3352 se=0.0291 supported warnings=0 []
+time-varying category                         OK psi=0.3459 se=0.0294 supported warnings=0 []
+source r12_categorical_ints ccd102098a0487e4e5404da9a262e6bcf31d819c all
+category of int codes (0.3924350385829995, ('W1', 'W2', 'R__20', 'R__30', 'R__40', 'R__50'))
+explicit dummies      (0.3924350385829995, ('W1', 'W2', 'R_20', 'R_30', 'R_40', 'R_50'))
+float codes           (0.390362710212983, ('W1', 'W2', 'R'))
+r12 | expected three fits | observed True | warnings []
+source p02_panel 1042ee01593555a9564ada705df7401164fad8be ((1, 29),)
+history_names(2) ('age', 'eng@1', 'eng@2') (10, 20, 30)
+panel age | expected level names in history | observed ('age__lo', 'eng@1', 'eng@2') | warnings []
+panel eng | expected level names in history | observed ('age', 'eng__lo@1', 'eng__lo@2') | warnings []
+finished categories

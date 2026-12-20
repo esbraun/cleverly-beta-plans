@@ -1,0 +1,40 @@
+Initial fits, expect 4 4
+New learner fits, expect 0 0
+         111876 function calls (106130 primitive calls) in 5.160 seconds
+
+   Ordered by: cumulative time
+   List reduced from 1275 to 32 due to restriction <32>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    5.170    5.170 base.py:1361(assess)
+        1    0.000    0.000    5.170    5.170 assessment.py:6535(assess_result)
+     14/3    0.001    0.000    5.165    1.722 _assessment_cache.py:389(_cached)
+        1    0.000    0.000    4.570    4.570 assessment.py:6525(validate_result)
+        1    0.000    0.000    4.513    4.513 assessment.py:6528(compute)
+        1    0.000    0.000    4.513    4.513 assessment.py:4865(_validation_items)
+        2    0.000    0.000    4.237    2.119 assessment.py:4286(nuisance_models)
+        1    0.000    0.000    4.202    4.202 assessment.py:4302(compute)
+        1    0.000    0.000    4.202    4.202 nuisance.py:1121(nuisance_diagnostics)
+        1    0.000    0.000    4.202    4.202 nuisance.py:1140(_nuisance_diagnostics)
+        1    0.000    0.000    3.969    3.969 nuisance.py:1392(_with_weight_calibration)
+        1    0.000    0.000    3.950    3.950 _weight_calibration.py:1970(members)
+        1    0.004    0.004    3.949    3.949 _weight_calibration.py:2257(assemble)
+        4    0.017    0.004    3.943    0.986 _weight_calibration.py:1507(member)
+        3    0.000    0.000    3.798    1.266 _weight_calibration.py:2365(<genexpr>)
+        2    2.167    1.083    3.623    1.811 _weight_calibration.py:1217(_member_draws)
+        6    1.187    0.198    1.456    0.243 _weight_calibration.py:1202(_drawn_statistics)
+        2    0.000    0.000    0.595    0.297 assessment.py:3554(_run_all)
+        2    0.000    0.000    0.494    0.247 assessment.py:3570(compute)
+        2    0.007    0.004    0.494    0.247 assessment.py:3594(_compose_report)
+        5    0.000    0.000    0.400    0.080 assessment.py:8273(_dispatch)
+        5    0.000    0.000    0.395    0.079 assessment.py:3780(_invoke)
+        4    0.000    0.000    0.359    0.090 assessment.py:3785(compute)
+        6    0.264    0.044    0.264    0.044 {method 'reduceat' of 'numpy.ufunc' objects}
+       18    0.003    0.000    0.244    0.014 omitted_variable.py:3851(_clamped_limit)
+        2    0.000    0.000    0.230    0.115 omitted_variable.py:3902(_robustness_values)
+       16    0.000    0.000    0.225    0.014 omitted_variable.py:3992(_signed_limit_gap)
+       16    0.000    0.000    0.225    0.014 omitted_variable.py:3808(_limit)
+       48    0.004    0.000    0.198    0.004 <frozen importlib._bootstrap>:1358(_find_and_load)
+        6    0.037    0.006    0.198    0.033 _assessment_cache.py:426(_detached)
+       18    0.000    0.000    0.189    0.010 _limits.py:23(bound_limits)
+       18    0.006    0.000    0.188    0.010 influence.py:3252(interval_reference)

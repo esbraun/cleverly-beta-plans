@@ -1,0 +1,9 @@
+source atoms 81584c74933f4fd95ac02c747edf2aa71f974aee 6de66832458c73e52f8b0f19e5c82363cd9075be
+X146-F8 expect positive high-atom correlations, masses near observed shares, last column for label 2 in both unit cases
+lines ((1, 51),)
+share A=5: 0.7345  mean true P(A=5): 0.7304368717241837
+logistic atoms (0.0, 5.0) mean p_k: [0.266 0.734] corr(p[A=5], true): 0.991
+SL clf atoms (0.0, 5.0) mean p_k: [0.266 0.734] corr(p[A=5], true): 0.991
+mixed: mean p_k [0.192 0.527] observed shares [np.float64(0.192), np.float64(0.528)]
+unit [1,2]: mean [0.221 0.779] share label 2 0.779
+control [0,2]: mean [0.221 0.779] share label 2 0.779

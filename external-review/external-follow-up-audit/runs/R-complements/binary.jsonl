@@ -1,0 +1,11 @@
+begin binary 0.2.11
+restricted A2=0 among A1=1 0 expect fit, inspect warnings
+restricted observed MethodConfigurationError the fit cross-fits one split of 2 folds. A split with few folds adds variance that the influence-curve standard error and the Satterthwaite degrees of freedom do not see, and its intervals under-cover; Chernozhukov et al. (2018, Remark 3.1) find that few folds do worse than a moderate number. The library's coverage measurements set the floor of one split at 5 folds: a structural fit needs at least 5 realized folds, or at least 11 combined splits, whose median-rule variance carries the spread between splits. The row count and the cluster count cap the folds a request realizes. Pass n_folds >= 5 with at least 5 clusters, repeats >= 11, or n_folds=1 to fit in sample.
+restricted warnings []
+unidentified A2=0 among A1=1 0 expect named refusal
+unidentified observed DataError at node 2 (A2) no row with A1 != 0 takes the level(s) 0.0, so where the blip feature 'A1' is nonzero the contrast against the missing level(s) is not identified and the feature's coefficients are not identified (positivity fails on the feature's rows). Drop the feature, merge treatment levels, or check positivity.
+unidentified warnings []
+restored A2=0 among A1=1 67 expect fit, inspect warnings
+restored observed MethodConfigurationError the fit cross-fits one split of 2 folds. A split with few folds adds variance that the influence-curve standard error and the Satterthwaite degrees of freedom do not see, and its intervals under-cover; Chernozhukov et al. (2018, Remark 3.1) find that few folds do worse than a moderate number. The library's coverage measurements set the floor of one split at 5 folds: a structural fit needs at least 5 realized folds, or at least 11 combined splits, whose median-rule variance carries the spread between splits. The row count and the cluster count cap the folds a request realizes. Pass n_folds >= 5 with at least 5 clusters, repeats >= 11, or n_folds=1 to fit in sample.
+restored warnings []
+end binary

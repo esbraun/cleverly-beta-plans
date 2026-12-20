@@ -1,0 +1,13 @@
+{"task": "dr", "event": "start", "elapsed": 0.0032194850000024644, "ceiling": 12884901888}
+{"task": "dr", "event": "archive", "elapsed": 1.7676730350000014, "name": "dr", "args": [], "edits": ["rep = res.assess()"]}
+fit made 950 fit calls: Counter({('L0Regressor', 1): 560, ('L0Classifier', 1): 280, ('L0Classifier', 13): 55, ('L0Classifier', 14): 55})
+evalue row: passed execution refit cost expensive
+{"task": "dr", "event": "enter", "elapsed": 3.5563164769999958, "phase": "assess", "rss": 281174016}
+{"task": "dr", "event": "leave", "elapsed": 3.6625884439999936, "phase": "assess", "wall": 0.10169309999999143, "rss_peak": 310067200, "delta": 28893184, "counts": {}, "seconds": {}, "learner_seconds_sum": 0, "learner_seconds_union": 0.0, "calls": 0, "fit_calls": 0, "fit_rows": 0, "fit_seconds": 0, "predict_calls": 0, "predict_rows": 0, "predict_seconds": 0, "predict_proba_calls": 0, "predict_proba_rows": 0, "predict_proba_seconds": 0}
+assess() with no flags made 0 fit calls: Counter()
+assess header: ['Result:      nothing needs attention    Need attention:                      0', 'Checks run:  4                          Not run:                            13']
+{"task": "dr", "event": "evalue", "elapsed": 3.7817440470000037, "phase": "between", "learner_seconds_sum": 0, "learner_seconds_union": 0.0, "calls": 0, "fit_calls": 0, "fit_rows": 0, "fit_seconds": 0, "predict_calls": 0, "predict_rows": 0, "predict_seconds": 0, "predict_proba_calls": 0, "predict_proba_rows": 0, "predict_proba_seconds": 0}
+TMLE fit: E-value made 0 fit calls
+{"task": "dr", "event": "cache", "elapsed": 3.7826459190000037, "entries": []}
+{"task": "dr", "event": "metrics", "elapsed": 3.7873780750000066, "rss": 310366208, "counts": {"_evalue_from_selection": 1}, "seconds": {"_evalue_from_selection": 0.009429131999993956}, "learner_seconds_sum": 1.275159881999997, "learner_seconds_union": 1.2751576900482178, "calls": 3090, "fit_calls": 970, "fit_rows": 1107000, "fit_seconds": 1.0550399159998136, "predict_calls": 1120, "predict_rows": 924000, "predict_seconds": 0.09115140200020733, "predict_proba_calls": 1000, "predict_proba_rows": 528000, "predict_proba_seconds": 0.12896856399997603}
+{"task": "dr", "event": "end", "elapsed": 3.7874198559999996}

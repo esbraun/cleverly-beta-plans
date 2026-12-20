@@ -1,0 +1,65 @@
+{
+  "cell": 10,
+  "base": 20261219,
+  "reps": 500,
+  "truth": 0.25,
+  "labels": {
+    "supported": 500
+  },
+  "warnings": {
+    "FutureWarning": 500
+  },
+  "supported_misses": {
+    "no_substantive_warning": 180,
+    "no_sparse_warning": 180
+  },
+  "issues": {},
+  "examples": {
+    "supported": "Support(label='supported', reason='Row T01.continuous covers this configuration. The interval assumes learner fits that converge fast enough (the rate condition); check them with result.assess().', evidence=('canonical-tmle',), row='T01.continuous', limits=())",
+    "first_silent_miss": [
+      0,
+      -0.748259486317194,
+      -0.7569697598728854,
+      -0.7395523595063955
+    ],
+    "FutureWarning": "'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default."
+  },
+  "summaries": {
+    "overall": {
+      "m": 500,
+      "hits": 320,
+      "coverage": 0.64,
+      "mcse": 0.02146625258399798,
+      "p": 1.536145335287771e-101,
+      "bias": -0.010862095300565798,
+      "bias_mcse": 0.04448547807134747,
+      "half_width_hits": 310,
+      "half_width_p": 5.036882851136646e-112,
+      "shifted_abs_bias": 9.958117393211484
+    },
+    "supported": {
+      "m": 500,
+      "hits": 320,
+      "coverage": 0.64,
+      "mcse": 0.02146625258399798,
+      "p": 1.536145335287771e-101,
+      "bias": -0.010862095300565798,
+      "bias_mcse": 0.04448547807134747,
+      "half_width_hits": 310,
+      "half_width_p": 5.036882851136646e-112,
+      "shifted_abs_bias": 9.958117393211484
+    },
+    "no_treated_shock": {
+      "m": 180,
+      "hits": 0,
+      "coverage": 0.0,
+      "mcse": 0.0,
+      "p": 6.525304467999568e-235,
+      "bias": -1.0000510567857548,
+      "bias_mcse": 0.00030771538701336424,
+      "half_width_hits": 0,
+      "half_width_p": 6.525304467999568e-235,
+      "shifted_abs_bias": 1.041335408170827
+    }
+  }
+}

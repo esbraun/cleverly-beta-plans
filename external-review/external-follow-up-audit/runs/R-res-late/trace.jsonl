@@ -1,0 +1,58 @@
+{"task": "trace", "event": "start", "elapsed": 0.0029463010000085887, "ceiling": 12884901888}
+{"task": "trace", "event": "archive", "elapsed": 0.003106121000030271, "name": "trace", "args": [10000], "edits": []}
+         2733410 function calls (2733333 primitive calls) in 2.362 seconds
+
+   Ordered by: cumulative time
+   List reduced from 505 to 25 due to restriction <25>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+       35    0.023    0.001    1.957    0.056 <worker>/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/threading.py:641(wait)
+        1    0.000    0.000    1.709    1.709 <worker>/work/library/src/cleverly/sensitivity/balance.py:652(covariate_balance)
+        1    0.005    0.005    1.565    1.565 <worker>/work/library/src/cleverly/sensitivity/balance_time.py:1688(balance_over_time)
+        1    0.002    0.002    1.369    1.369 <worker>/work/library/src/cleverly/sensitivity/balance_time.py:1725(_longitudinal)
+       35    0.051    0.001    0.920    0.026 <worker>/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/threading.py:327(wait)
+        1    0.006    0.006    0.769    0.769 <worker>/work/library/src/cleverly/sensitivity/_balance_time_bands.py:441(time_bands)
+    36741    0.052    0.000    0.727    0.000 <worker>/work/library/src/cleverly/sensitivity/balance_time.py:1875(<genexpr>)
+       34    0.035    0.001    0.709    0.021 <worker>/audit/external-review/external-follow-up-audit/probes/R/res_late.py:42(rss)
+    36741    0.025    0.000    0.452    0.000 <worker>/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/dataclasses.py:1629(replace)
+       46    0.002    0.000    0.417    0.009 <worker>/work/library/src/cleverly/sensitivity/_balance_bands.py:1029(null_form)
+    36741    0.216    0.000    0.412    0.000 <worker>/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/dataclasses.py:1648(_replace)
+      236    0.068    0.000    0.389    0.002 <worker>/work/library/src/cleverly/sensitivity/balance_time.py:869(_group_moments)
+4691/4690    0.057    0.000    0.377    0.000 {method 'read' of '_io.BufferedReader' objects}
+       46    0.080    0.002    0.361    0.008 <worker>/work/library/src/cleverly/sensitivity/_balance_bands.py:1231(_chunked_block_total)
+     1884    0.308    0.000    0.317    0.000 <worker>/work/library/src/cleverly/sensitivity/_balance_bands.py:1193(_influence_rows)
+      140    0.067    0.000    0.311    0.002 {method 'acquire' of '_thread.lock' objects}
+       20    0.052    0.003    0.289    0.014 <worker>/work/library/src/cleverly/sensitivity/balance_time.py:932(_cells)
+        1    0.001    0.001    0.247    0.247 <worker>/work/library/src/cleverly/sensitivity/balance_time.py:1838(_with_time_bands)
+    36381    0.042    0.000    0.206    0.000 <worker>/work/env/lib/python3.13/site-packages/numpy/_core/fromnumeric.py:3737(mean)
+       34    0.021    0.001    0.191    0.006 <worker>/work/env/lib/python3.13/site-packages/psutil/__init__.py:951(children)
+     4761    0.011    0.000    0.180    0.000 <worker>/work/env/lib/python3.13/site-packages/psutil/_common.py:681(open_binary)
+      504    0.043    0.000    0.167    0.000 <worker>/work/library/src/cleverly/sensitivity/balance_time.py:792(fortran)
+    36381    0.062    0.000    0.159    0.000 <worker>/work/env/lib/python3.13/site-packages/numpy/_core/_methods.py:115(_mean)
+     3894    0.003    0.000    0.147    0.000 <worker>/work/env/lib/python3.13/site-packages/numpy/_core/fromnumeric.py:106(take)
+      632    0.097    0.000    0.139    0.000 <worker>/work/library/src/cleverly/sensitivity/balance.py:407(_block_moments)
+
+
+         2733410 function calls (2733333 primitive calls) in 2.362 seconds
+
+   Ordered by: internal time
+   List reduced from 505 to 12 due to restriction <12>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+     1884    0.308    0.000    0.317    0.000 <worker>/work/library/src/cleverly/sensitivity/_balance_bands.py:1193(_influence_rows)
+    36741    0.216    0.000    0.412    0.000 <worker>/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/dataclasses.py:1648(_replace)
+     3894    0.119    0.000    0.119    0.000 {method 'take' of 'numpy.ndarray' objects}
+    47557    0.117    0.000    0.117    0.000 {method 'reduce' of 'numpy.ufunc' objects}
+      632    0.097    0.000    0.139    0.000 <worker>/work/library/src/cleverly/sensitivity/balance.py:407(_block_moments)
+       46    0.080    0.002    0.361    0.008 <worker>/work/library/src/cleverly/sensitivity/_balance_bands.py:1231(_chunked_block_total)
+       46    0.072    0.002    0.078    0.002 <worker>/work/library/src/cleverly/sensitivity/_balance_bands.py:851(_moments)
+849615/849612    0.071    0.000    0.071    0.000 {built-in method builtins.getattr}
+      236    0.068    0.000    0.389    0.002 <worker>/work/library/src/cleverly/sensitivity/balance_time.py:869(_group_moments)
+      140    0.067    0.000    0.311    0.002 {method 'acquire' of '_thread.lock' objects}
+    36381    0.062    0.000    0.159    0.000 <worker>/work/env/lib/python3.13/site-packages/numpy/_core/_methods.py:115(_mean)
+   109815    0.059    0.000    0.059    0.000 <worker>/work/library/src/cleverly/sensitivity/balance_time.py:991(<genexpr>)
+
+
+BalanceOverTime 36740
+{"task": "trace", "event": "metrics", "elapsed": 7.382266539, "rss": 527646720, "counts": {}, "seconds": {}, "learner_seconds_sum": 0, "learner_seconds_union": 0.0, "calls": 0, "fit_calls": 0, "fit_rows": 0, "fit_seconds": 0, "predict_calls": 0, "predict_rows": 0, "predict_seconds": 0, "predict_proba_calls": 0, "predict_proba_rows": 0, "predict_proba_seconds": 0}
+{"task": "trace", "event": "end", "elapsed": 7.382315999000014}

@@ -1,0 +1,8 @@
+{"case": "tensor", "stage": "start", "address_limit": 6000000000}
+{"case": "tensor", "stage": "expected", "observation": "named R-D4 oversize refusal at both plan and fit, no raw MemoryError"}
+columns 5764801
+planned_fits CapabilityError the declared dictionary for stage 0 (paper stage 1) has 5764802 columns at this training size, above the 4,096 the minimum-distance solver accepts. R2 in docs/roadmap.md tracks this. Pass a dictionary of at most 4,096 columns to DirectRiesz(dictionary=...), or use representer=AnalyticRepresenter().
+  0.0s maxrss 0.26 GB
+estimate CapabilityError the declared dictionary for stage 0 (paper stage 1) has 5764802 columns at this training size, above the 4,096 the minimum-distance solver accepts. R2 in docs/roadmap.md tracks this. Pass a dictionary of at most 4,096 columns to DirectRiesz(dictionary=...), or use representer=AnalyticRepresenter().
+  0.1s maxrss 0.27 GB
+{"case": "tensor", "stage": "resources", "sampled_tree_rss": 273289216, "max_children": 0, "peak_self_bytes": 273543168}

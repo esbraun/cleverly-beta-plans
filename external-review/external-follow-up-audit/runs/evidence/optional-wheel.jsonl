@@ -1,0 +1,23 @@
+install ('site-packages', 'cleverly', '__init__.py') 0.2.11 3.1.2
+original reader ['the text around the numbers differs']
+observed rows and columns: (1000, 6)
+['transition_score', 'transition_navigation', 'discharge_risk', 'prior_utilization', 'medication_burden', 'age']
+   transition_score  transition_navigation  ...  medication_burden    age
+0             0.144                    1.0  ...             -0.064 -0.094
+1             0.461                    1.0  ...              0.189  0.178
+2             0.286                    0.0  ...             -0.326  0.990
+3             0.795                    0.0  ...              1.330 -0.681
+4             0.163                    1.0  ...              0.299  1.009
+
+[5 rows x 6 columns]
+
+expanded display []
+detected changed value
+extra 2.16.0+cpu 1
+starting optional block 894
+completed 894
+starting optional block 974
+completed 974
+starting optional block 1011
+completed 1011
+expected three completions

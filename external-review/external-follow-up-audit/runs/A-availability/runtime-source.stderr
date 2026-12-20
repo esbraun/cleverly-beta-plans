@@ -1,0 +1,44 @@
+Traceback (most recent call last):
+  File "<worker>/audit/external-review/external-follow-up-audit/probes/A/availability.py", line 666, in <module>
+    runtime_cases()
+    ~~~~~~~~~~~~~^^
+  File "<worker>/audit/external-review/external-follow-up-audit/probes/A/availability.py", line 270, in runtime_cases
+    run_case(label, lambda f: runtime(f, design, target, method, spelling, kw))
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<worker>/audit/external-review/external-follow-up-audit/probes/A/availability.py", line 202, in run_case
+    result = attempt(lambda: op(f))
+  File "<worker>/audit/external-review/external-follow-up-audit/probes/A/availability.py", line 166, in attempt
+    return call()
+  File "<worker>/audit/external-review/external-follow-up-audit/probes/A/availability.py", line 202, in <lambda>
+    result = attempt(lambda: op(f))
+                             ~~^^^
+  File "<worker>/audit/external-review/external-follow-up-audit/probes/A/availability.py", line 270, in <lambda>
+    run_case(label, lambda f: runtime(f, design, target, method, spelling, kw))
+                              ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<worker>/audit/external-review/external-follow-up-audit/probes/A/availability.py", line 245, in runtime
+    p = effect.planned_fits(method=obj)
+  File "<worker>/work/library/src/cleverly/study.py", line 8927, in planned_fits
+    plan = self._counted_fits(method, overrides)
+  File "<worker>/work/library/src/cleverly/study.py", line 8941, in _counted_fits
+    return plan_trial_effect(self, self._trial_method(normalized))
+  File "<worker>/work/library/src/cleverly/estimators/atmle_result.py", line 1069, in plan_trial_effect
+    budget = selection_budget(
+        prefix.checked.w,
+    ...<5 lines>...
+        inner,
+    )
+  File "<worker>/work/library/src/cleverly/estimators/atmle.py", line 4083, in selection_budget
+    fitted = fit_basis(basis, w, random_state)
+  File "<worker>/work/library/src/cleverly/estimators/_working_basis.py", line 386, in fit_basis
+    return clone(WorkingBasis() if basis is None else seed_unset(basis, random_state)).fit(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        covariates
+        ^^^^^^^^^^
+    )
+    ^
+  File "<worker>/work/library/src/cleverly/estimators/_working_basis.py", line 104, in fit
+    def fit(self, X: Any, y: Any = None) -> WorkingBasis:
+    
+  File "<worker>/audit/external-review/external-follow-up-audit/probes/A/availability.py", line 69, in guard
+    raise StopFit(module + "." + name)
+StopFit: cleverly.estimators._working_basis.fit

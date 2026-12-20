@@ -1,0 +1,6 @@
+source levels 81584c74933f4fd95ac02c747edf2aa71f974aee 0b1dd00565128626805a6d2f041e6fe58fbddbbe
+X146-F8/F9 direct check only. Read the column for class 2, not a fixed index.
+lines ((1, 31), (43, 46))
+share Lc among observed: 0.7409604519774011
+SL classes_ [0. 1. 2.] mean P col1 0.24989879686532 true share label2 0.7409604519774011
+expect near 0.7409604519774011 observed mean P(class 2) 0.740978719573621

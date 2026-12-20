@@ -1,0 +1,13 @@
+{"case": "gf3", "stage": "start", "s": 0.0, "group": "fixed", "address_ceiling": 17179869184, "tree_ceiling": 21474836480}
+{"case": "gf3", "stage": "warnings", "s": 4.7168, "phase": "setup", "count": 0, "distinct": []}
+{"case": "gf3", "stage": "data", "s": 4.7171, "rss": 261324800, "available": 32685699072}
+{"case": "gf3", "stage": "expected", "s": 4.7172, "nodes": 3, "simultaneous": "no accumulated projection matrices, active curve blocks"}
+{"case": "gf3", "stage": "warnings", "s": 6.2054, "phase": "data", "count": 0, "distinct": []}
+{"case": "gf3", "stage": "fit", "s": 6.2055, "rss": 284196864, "available": 32663646208}
+n=1500 p=100 nodes=3 history width=133 design=1.6 MB
+stacked models=0  projections held=0.0 MB (0.0 designs)
+traced peak=288.3 MB (179.3 designs)
+{"case": "gf3", "stage": "attribution", "s": 34.9075, "unique_projection_bytes": 0, "traced_peak": 288272967, "peak_live_projections": 0, "peak_live_blocks": 2, "blocks": 21, "encoded_baseline": 355, "history_bytes": 4668000}
+{"case": "gf3", "stage": "warnings", "s": 34.9077, "phase": "fit", "count": 0, "distinct": []}
+{"case": "gf3", "stage": "resources", "s": 34.9146, "phases": {"setup": {"rss": 257138688, "pss": 254026752, "threads": 3, "children": 0, "count": 16}, "data": {"rss": 594169856, "pss": 584558592, "threads": 3, "children": 0, "count": 25}, "fit": {"rss": 594673664, "pss": 590899200, "threads": 3, "children": 0, "count": 187}}, "counters": {"curve_blocks": 21}, "sampler_alive": true, "peak_self": 623992832}
+finished gf3

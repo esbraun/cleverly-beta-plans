@@ -1,0 +1,25 @@
+begin control aafd64606630fabbc2c7f0a25ada24eee5810dc2
+X172-F1 expect a preflight refusal even when the placebo comes first.
+source f1_nco_classifier e78acb815b5f260030a1bda41ae7bd91c24fb7b6 ((1, 15),)
+binary fit LogisticRegression 0.10686198643399614
+planned_refits | expected CapabilityError naming negative_control_learner, zero fits | observed CapabilityError: diagnostic 'planned_refits' previews 'refute', which is unavailable: the negative-control outcome is continuous, and the fit's outcome learner, logistic regression, only classifies. Pass negative_control_learner= set to a regression learner for the control, or pass a binary control | warnings []
+local learner fits {'LinearRegression': 2}
+refute | expected CapabilityError naming negative_control_learner, zero fits | observed CapabilityError: diagnostic 'refute' is unavailable: the negative-control outcome is continuous, and the fit's outcome learner, logistic regression, only classifies. Pass negative_control_learner= set to a regression learner for the control, or pass a binary control | warnings []
+local learner fits {'LinearRegression': 2}
+with explicit regressor | expected 20 placebo draws, finite statistic and positive fit counts | observed (20, -0.5666533610736706) | warnings []
+local learner fits {'LinearRegression': 14, 'LogisticRegression': 410}
+binary fit HistGradientBoostingClassifier 0.09413630790302324
+planned_refits | expected CapabilityError naming negative_control_learner, zero fits | observed CapabilityError: diagnostic 'planned_refits' previews 'refute', which is unavailable: the negative-control outcome is continuous, and the fit's outcome learner, gradient boosting, only classifies. Pass negative_control_learner= set to a regression learner for the control, or pass a binary control | warnings []
+local learner fits {'LinearRegression': 2}
+refute | expected CapabilityError naming negative_control_learner, zero fits | observed CapabilityError: diagnostic 'refute' is unavailable: the negative-control outcome is continuous, and the fit's outcome learner, gradient boosting, only classifies. Pass negative_control_learner= set to a regression learner for the control, or pass a binary control | warnings []
+local learner fits {'LinearRegression': 2}
+with explicit regressor | expected 20 placebo draws, finite statistic and positive fit counts | observed (20, -0.5666533610736706) | warnings []
+local learner fits {'LinearRegression': 14, 'LogisticRegression': 210, 'HistGradientBoostingClassifier': 200}
+binary fit CatBoostClassifier 0.09777603694958709
+planned_refits | expected CapabilityError naming negative_control_learner, zero fits | observed CapabilityError: diagnostic 'planned_refits' previews 'refute', which is unavailable: the negative-control outcome is continuous, and the fit's outcome learner, CatBoostClassifier, only classifies. Pass negative_control_learner= set to a regression learner for the control, or pass a binary control | warnings []
+local learner fits {'LinearRegression': 2}
+refute | expected CapabilityError naming negative_control_learner, zero fits | observed CapabilityError: diagnostic 'refute' is unavailable: the negative-control outcome is continuous, and the fit's outcome learner, CatBoostClassifier, only classifies. Pass negative_control_learner= set to a regression learner for the control, or pass a binary control | warnings []
+local learner fits {'LinearRegression': 2}
+with explicit regressor | expected 20 placebo draws, finite statistic and positive fit counts | observed (20, -0.5666533610736706) | warnings []
+local learner fits {'LinearRegression': 14, 'LogisticRegression': 210, 'CatBoostClassifier': 200}
+finished control

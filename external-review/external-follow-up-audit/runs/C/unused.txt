@@ -1,0 +1,8 @@
+unused accepted
+1 InvalidIntoExprError Expected an object which can be converted into an expression, got <class 'int'>
+
+Hint:
+- if you were trying to select a column which does not have a string
+  co
+\study.py 7181 self._source = _unused_columns(data, design)
+\study.py 9816 native = frame.select(unused).to_native()

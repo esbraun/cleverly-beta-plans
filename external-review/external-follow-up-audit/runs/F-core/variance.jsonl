@@ -1,0 +1,12 @@
+clusters 90 mixed [38, 51, 63] expected nonempty
+arm 0 cluster count 96383306250000 / 6767142662500 = 14.242836460964 row count 341.86455748648785
+arm 1 cluster count 29241056250000 / 749998725000 = 38.98814127984018 row count 996.2393238832
+multiplier 1.3103826560434897 allowance 2.4207294103470627
+ate actual 0.022280029476828694 base 0.017002689538107935 expected 0.02228002947682873 absolute error 3.469446951953614e-17 within 1e-10 True
+ate no allowance control error 0.002889797319003403 over 1e-10 True
+ate row count control error 0.005057474240302798 over 1e-10 True
+ate other arm control error 0.0033494642506591774 over 1e-10 True
+rr actual 0.106410795243899 base 0.08120589413568019 expected 0.10641079524389906 absolute error 5.551115123125783e-17 within 1e-10 True
+rr no allowance control error 0.01380185026813581 over 1e-10 True
+rr row count control error 0.024154808968985225 over 1e-10 True
+rr other arm control error 0.01599724789073248 over 1e-10 True

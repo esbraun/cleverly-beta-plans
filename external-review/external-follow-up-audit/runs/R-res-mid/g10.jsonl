@@ -1,0 +1,16 @@
+{"case": "g10", "stage": "start", "s": 0.0, "group": "choice", "address_ceiling": 17179869184, "tree_ceiling": 21474836480}
+{"case": "g10", "stage": "warnings", "s": 4.8361, "phase": "setup", "count": 0, "distinct": []}
+{"case": "g10", "stage": "data", "s": 4.8363, "rss": 260825088, "available": 32707305472}
+{"case": "g10", "stage": "expected", "s": 4.8365, "n": 10000, "stack": "one blocked g2 fit, separate g1", "r0_limit": 3000000000}
+n=10000 p=100 outer folds=1 frame=0.006 GB rss before=0.28 GB
+{"case": "g10", "stage": "warnings", "s": 4.9757, "phase": "data", "count": 0, "distinct": []}
+{"case": "g10", "stage": "g2", "s": 4.9759, "rss": 286519296, "available": 32674263040}
+{"case": "g10", "stage": "stack", "s": 4.9785, "rows": 111407, "cols_with_intercept": 120, "block_rows": 65536, "all_bytes": 106950720, "historical_bytes": 106059464}
+g2 full set: 2.2 s, peak RSS 0.33 GB, above start 0.05 GB
+{"case": "g10", "stage": "warnings", "s": 7.1946, "phase": "g2", "count": 0, "distinct": []}
+{"case": "g10", "stage": "g1", "s": 7.1949, "rss": 290471936, "available": 32670277632}
+g1 full set: 0.1 s, peak RSS 0.33 GB
+at-risk person-nodes 121407; one float64 design copy 0.12 GB
+{"case": "g10", "stage": "warnings", "s": 7.2863, "phase": "g1", "count": 0, "distinct": []}
+{"case": "g10", "stage": "resources", "s": 7.2864, "phases": {"setup": {"rss": 255610880, "pss": 252479488, "threads": 3, "children": 0, "count": 14}, "data": {"rss": 276615168, "pss": 273564672, "threads": 3, "children": 0, "count": 1}, "g2": {"rss": 326524928, "pss": 323326976, "threads": 3, "children": 0, "count": 37}, "g1": {"rss": 330313728, "pss": 327291904, "threads": 3, "children": 0, "count": 1}}, "counters": {}, "sampler_alive": true, "peak_self": 341528576}
+finished g10

@@ -1,0 +1,115 @@
+plans f55556a2965f1573cf894fb939a75c0ee28a5b03 task withheld
+source data 004dd2ce8158eb89e95024d7553e4c9f62f179c1 ((1, 163), (265, 383), (445, 451))
+source learners 181d06b7af1f27d0e1655ef7ea2d40f71a145a49 all
+source fuzzer c463e528af9ee7d77e4ae90a33ba6cdd989f5cf0 ((49, 236), (312, 339))
+X159-F6 expect two reduced_regression_plugin estimates, frame and summary without a split spread. Standard TMLE should report SEs.
+fuzzer x002 drtmle repeats=2 [('cate_projection[(intercept)]', 'reduced_regression_plugin'), ('cate_projection[x002]', 'reduced_regression_plugin')]
+fuzzer x002 drtmle repeats=2 | expected frame with two coefficients | observed                        estimand       psi       support                                                                                                      support_reason support_evidence                  inference  plugin_std_err  plugin_interval_lower  plugin_interval_upper  scale interval_scale
+0  cate_projection[(intercept)]  0.108695  experimental  No registered study covers this configuration. Nearest row: D11 (drtmle-foldwise), differing on family, splitting.                   reduced_regression_plugin        0.040609               0.029104               0.188287  level       identity
+1         cate_projection[x002]  0.059275  experimental  No registered study covers this configuration. Nearest row: D11 (drtmle-foldwise), differing on family, splitting.                   reduced_regression_plugin        0.042071              -0.023183               0.141733  level       identity | warnings []
+fuzzer x002 drtmle repeats=2 | expected summary | observed                           Effect estimate (DR-TMLE)
+==============================================================================
+Question:      effect of A on Y (1      Rows:                              600
+               compared with 0); each   Treated share:                   0.508
+               row is defined below     Out-of-fold predictions:      10 folds
+Outcome:       Y (binary)               Extra equations for:   a wrong outcome
+Adjusted for:  x001, x002, x003, x004,                        model or a wrong
+               x005, x006 and 4 more                           treatment model
+Method:        doubly robust TMLE
+               (DR-TMLE)
+Outcome model:    Instrumented_classifier_1_0_sample_weight_None_None
+Treatment model:  Instrumented_classifier_1_0_sample_weight_None_None
+==============================================================================
+                              estimate  plug-in SE (diagnostic)  support
+------------------------------------------------------------------------------
+cate_projection[(intercept)]     0.109                    0.041  experimental
+cate_projection[x002]            0.059                    0.042  experimental
+========= | warnings []
+fuzzer x002 drtmle repeats=2 | expected empty for withheld, populated for TMLE | observed {} | warnings []
+fuzzer x002 drtmle repeats=None [('cate_projection[(intercept)]', 'reduced_regression_plugin'), ('cate_projection[x002]', 'reduced_regression_plugin')]
+fuzzer x002 drtmle repeats=None | expected frame with two coefficients | observed                        estimand       psi       support                                                                                           support_reason support_evidence                  inference  plugin_std_err  plugin_interval_lower  plugin_interval_upper  scale interval_scale
+0  cate_projection[(intercept)]  0.101956  experimental  No registered study covers this configuration. Nearest row: D11 (drtmle-foldwise), differing on family.                   reduced_regression_plugin        0.040583               0.022415               0.181497  level       identity
+1         cate_projection[x002]  0.065591  experimental  No registered study covers this configuration. Nearest row: D11 (drtmle-foldwise), differing on family.                   reduced_regression_plugin        0.042246              -0.017209               0.148391  level       identity | warnings []
+fuzzer x002 drtmle repeats=None | expected summary | observed                           Effect estimate (DR-TMLE)
+==============================================================================
+Question:      effect of A on Y (1      Rows:                              600
+               compared with 0); each   Treated share:                   0.508
+               row is defined below     Out-of-fold predictions:      10 folds
+Outcome:       Y (binary)               Extra equations for:   a wrong outcome
+Adjusted for:  x001, x002, x003, x004,                        model or a wrong
+               x005, x006 and 4 more                           treatment model
+Method:        doubly robust TMLE
+               (DR-TMLE)
+Outcome model:    Instrumented_classifier_1_0_sample_weight_None_None
+Treatment model:  Instrumented_classifier_1_0_sample_weight_None_None
+==============================================================================
+                              estimate  plug-in SE (diagnostic)  support
+------------------------------------------------------------------------------
+cate_projection[(intercept)]     0.102                    0.041  experimental
+cate_projection[x002]            0.066                    0.042  experimental
+========= | warnings []
+fuzzer x002 drtmle repeats=3 [('cate_projection[(intercept)]', 'reduced_regression_plugin'), ('cate_projection[x002]', 'reduced_regression_plugin')]
+fuzzer x002 drtmle repeats=3 | expected frame with two coefficients | observed                        estimand       psi       support                                                                                                      support_reason support_evidence                  inference  plugin_std_err  plugin_interval_lower  plugin_interval_upper  scale interval_scale
+0  cate_projection[(intercept)]  0.110352  experimental  No registered study covers this configuration. Nearest row: D11 (drtmle-foldwise), differing on family, splitting.                   reduced_regression_plugin        0.040971               0.030050               0.190654  level       identity
+1         cate_projection[x002]  0.058593  experimental  No registered study covers this configuration. Nearest row: D11 (drtmle-foldwise), differing on family, splitting.                   reduced_regression_plugin        0.042767              -0.025228               0.142414  level       identity | warnings []
+fuzzer x002 drtmle repeats=3 | expected summary | observed                           Effect estimate (DR-TMLE)
+==============================================================================
+Question:      effect of A on Y (1      Rows:                              600
+               compared with 0); each   Treated share:                   0.508
+               row is defined below     Out-of-fold predictions:      10 folds
+Outcome:       Y (binary)               Extra equations for:   a wrong outcome
+Adjusted for:  x001, x002, x003, x004,                        model or a wrong
+               x005, x006 and 4 more                           treatment model
+Method:        doubly robust TMLE
+               (DR-TMLE)
+Outcome model:    Instrumented_classifier_1_0_sample_weight_None_None
+Treatment model:  Instrumented_classifier_1_0_sample_weight_None_None
+==============================================================================
+                              estimate  plug-in SE (diagnostic)  support
+------------------------------------------------------------------------------
+cate_projection[(intercept)]     0.110                    0.041  experimental
+cate_projection[x002]            0.059                    0.043  experimental
+========= | warnings []
+fuzzer x002 drtmle repeats=3 | expected empty for withheld, populated for TMLE | observed {} | warnings []
+fuzzer x002 tmle repeats=2 [('cate_projection[(intercept)]', 'influence_curve'), ('cate_projection[x002]', 'influence_curve')]
+fuzzer x002 tmle repeats=2 | expected frame with two coefficients | observed                        estimand       psi       support                                                                                                         support_reason support_evidence   std_err  ci_lower  ci_upper   p_value  scale interval_scale  simultaneous_lower  simultaneous_upper  se_without_displacement
+0  cate_projection[(intercept)]  0.106828  experimental  No registered study covers this configuration. Nearest row: T05.binary (repeated-crossfit-tmle), differing on family.                   0.041920  0.024666  0.188990  0.010823  level       identity            0.013433            0.200224                 0.041901
+1         cate_projection[x002]  0.044956  experimental  No registered study covers this configuration. Nearest row: T05.binary (repeated-crossfit-tmle), differing on family.                   0.047766 -0.048663  0.138575  0.346612  level       identity           -0.061463            0.151375                 0.047758 | warnings []
+fuzzer x002 tmle repeats=2 | expected summary | observed                                              Effect estimate (TMLE)
+===============================================================================================================
+Question:      effect of A on Y (1 compared with 0);    Rows:                                               600
+               each row is defined below                Treated share:                                    0.508
+Outcome:       Y (binary)                               Out-of-fold predictions:                       10 folds
+Adjusted for:  x001, x002, x003, x004, x005, x006 and   Probability limits:                   [0.03191, 0.9681]
+               4 more
+Method:        targeted maximum likelihood (TMLE)
+Outcome model:    Instrumented_classifier_1_0_sample_weight_None_None
+Treatment model:  Instrumented_classifier_1_0_sample_weight_None_None
+===============================================================================================================
+                  estimate  std. error  std. error without split spread           95% CI  p-value  support
+---------------------------------------------------------------------------------------------------------------
+cate_projection[     0.107    | warnings []
+fuzzer x002 tmle repeats=2 | expected empty for withheld, populated for TMLE | observed {'cate_projection[(intercept)]': 0.041900654225280526, 'cate_projection[x002]': 0.04775806609826784} | warnings []
+source _law b06dba3372b5e6ee89f4b7aed75ad54d911dcb0b all
+prose x1 drtmle repeats=2 [('cate_projection[(intercept)]', 'reduced_regression_plugin'), ('cate_projection[x1]', 'reduced_regression_plugin')]
+prose x1 drtmle repeats=2 | expected frame with two coefficients | observed                        estimand       psi       support                                                                                                      support_reason support_evidence                  inference  plugin_std_err  plugin_interval_lower  plugin_interval_upper  scale interval_scale
+0  cate_projection[(intercept)]  0.152755  experimental  No registered study covers this configuration. Nearest row: D11 (drtmle-foldwise), differing on family, splitting.                   reduced_regression_plugin        0.041665               0.071092               0.234418  level       identity
+1           cate_projection[x1]  0.024046  experimental  No registered study covers this configuration. Nearest row: D11 (drtmle-foldwise), differing on family, splitting.                   reduced_regression_plugin        0.077705              -0.128253               0.176344  level       identity | warnings []
+prose x1 drtmle repeats=2 | expected summary | observed                           Effect estimate (DR-TMLE)
+==============================================================================
+Question:      effect of A on Y (1      Rows:                              600
+               compared with 0); each   Treated share:                   0.515
+               row is defined below     Out-of-fold predictions:      10 folds
+Outcome:       Y (binary)               Outcome model:     logistic regression
+Adjusted for:  x1, x2, x3               Treatment model:   logistic regression
+Method:        doubly robust TMLE       Extra equations for:   a wrong outcome
+               (DR-TMLE)                                      model or a wrong
+                                                               treatment model
+==============================================================================
+                              estimate  plug-in SE (diagnostic)  support
+------------------------------------------------------------------------------
+cate_projection[(intercept)]     0.153                    0.042  experimental
+cate_projection[x1]              0.024                    0.078  experimental
+================================================== | warnings []
+prose x1 drtmle repeats=2 | expected empty for withheld, populated for TMLE | observed {} | warnings []
+finished withheld

@@ -1,0 +1,6 @@
+job=scale-post-main-run
+mode=run
+phase=done
+label=refute-cat-L1-10000-100
+exit=0
+seconds=4992

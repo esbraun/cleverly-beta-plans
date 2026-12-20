@@ -1,0 +1,127 @@
+Expect agreement on truth, negative controls to distinguish matched positives, and small bias margins vs effects
+tmle3 17 primary values, max absolute delta vs record / coarser rule 2.3065961500812193e-06 4.440892098500626e-15
+truth tmle3 binary atc committed 0.18414822762712732 order64 0.1841480898022476 order88 0.18414808980224756
+truth tmle3 binary ate committed 0.18622448650952744 order64 0.18622422494485885 order88 0.1862242249448593
+truth tmle3 binary att committed 0.18830074538753835 order64 0.18830036008746792 order88 0.18830036008746792
+truth tmle3 binary ey0 committed 0.3764282875195738 order64 0.37642838612276924 order88 0.37642838612277046
+truth tmle3 binary ey1 committed 0.5626527740291012 order64 0.5626526110676281 order88 0.5626526110676298
+truth tmle3 binary ey_obs committed 0.4705786603128589 order64 0.4705785661665036 order88 0.4705785661665052
+truth tmle3 binary or committed 2.1311707258040298 order64 2.1311684192078753 order88 2.1311684192078797
+truth tmle3 binary paf committed 0.20007361305055837 order64 0.20007324347709765 order88 0.20007324347709765
+truth tmle3 binary par committed 0.09415037279328509 order64 0.09415018004373438 order88 0.09415018004373471
+truth tmle3 binary rr committed 1.494714379029881 order64 1.4947135545833232 order88 1.4947135545833228
+truth tmle3 continuous atc committed 0.1539644701028533 order64 0.1539644701248175 order88 0.15396447012481754
+truth tmle3 continuous ate committed 0.1680574811579716 order64 0.16805748692245692 order88 0.16805748692245737
+truth tmle3 continuous att committed 0.18215049580837206 order64 0.18215050372009453 order88 0.18215050372009448
+truth tmle3 continuous ey0 committed 0.3922319357957731 order64 0.3922319990241835 order88 0.3922319990241848
+truth tmle3 continuous ey1 committed 0.5602894169537447 order64 0.5602894859466404 order88 0.5602894859466422
+truth tmle3 continuous ey_obs committed 0.4833071720828117 order64 0.4833072508842313 order88 0.4833072508842329
+truth tmle3 continuous par committed 0.09107523628703862 order64 0.09107525186004783 order88 0.09107525186004806
+check binary rr 1.494714379029881 0.016709953058763504 True
+largest primary margins / effects [(0.04197346223599206, 'paf', 'binary', 'True'), (0.04163670738879389, 'par', 'binary', 'True')]
+discriminating controls 1 {'both_wrong': 1}
+tmle3_cvtmle 17 primary values, max absolute delta vs record / coarser rule 2.3065961500812193e-06 4.440892098500626e-15
+truth tmle3_cvtmle binary atc committed 0.18414822762712732 order64 0.1841480898022476 order88 0.18414808980224756
+truth tmle3_cvtmle binary ate committed 0.18622448650952744 order64 0.18622422494485885 order88 0.1862242249448593
+truth tmle3_cvtmle binary att committed 0.18830074538753835 order64 0.18830036008746792 order88 0.18830036008746792
+truth tmle3_cvtmle binary ey0 committed 0.3764282875195738 order64 0.37642838612276924 order88 0.37642838612277046
+truth tmle3_cvtmle binary ey1 committed 0.5626527740291012 order64 0.5626526110676281 order88 0.5626526110676298
+truth tmle3_cvtmle binary ey_obs committed 0.4705786603128589 order64 0.4705785661665036 order88 0.4705785661665052
+truth tmle3_cvtmle binary or committed 2.1311707258040298 order64 2.1311684192078753 order88 2.1311684192078797
+truth tmle3_cvtmle binary paf committed 0.20007361305055837 order64 0.20007324347709765 order88 0.20007324347709765
+truth tmle3_cvtmle binary par committed 0.09415037279328509 order64 0.09415018004373438 order88 0.09415018004373471
+truth tmle3_cvtmle binary rr committed 1.494714379029881 order64 1.4947135545833232 order88 1.4947135545833228
+truth tmle3_cvtmle continuous atc committed 0.1539644701028533 order64 0.1539644701248175 order88 0.15396447012481754
+truth tmle3_cvtmle continuous ate committed 0.1680574811579716 order64 0.16805748692245692 order88 0.16805748692245737
+truth tmle3_cvtmle continuous att committed 0.18215049580837206 order64 0.18215050372009453 order88 0.18215050372009448
+truth tmle3_cvtmle continuous ey0 committed 0.3922319357957731 order64 0.3922319990241835 order88 0.3922319990241848
+truth tmle3_cvtmle continuous ey1 committed 0.5602894169537447 order64 0.5602894859466404 order88 0.5602894859466422
+truth tmle3_cvtmle continuous ey_obs committed 0.4833071720828117 order64 0.4833072508842313 order88 0.4833072508842329
+truth tmle3_cvtmle continuous par committed 0.09107523628703862 order64 0.09107525186004783 order88 0.09107525186004806
+check binary rr 1.494714379029881 0.016765765063673197 True
+largest primary margins / effects [(0.0421305060895713, 'paf', 'binary', 'True'), (0.041712613523978315, 'rr', 'binary', 'True')]
+discriminating controls 2 {'in_sample_control': 1, 'both_wrong': 1}
+ltmle 5 primary values, max absolute delta vs record / coarser rule 1.4210854715202004e-14 2.1649348980190553e-15
+truth ltmle censored_end_of_study ate_regimen[always vs never] committed 0.3615697336488316 order64 0.36156973364882766 order88 0.3615697336488284
+truth ltmle censored_end_of_study ate_regimen[treat then continue if l2 positive vs never] committed 0.3211810701277561 order64 0.3211810701277406 order88 0.3211810701277419
+truth ltmle censored_end_of_study ey_regimen[always] committed 0.7804261941408509 order64 0.7804261941408552 order88 0.7804261941408538
+truth ltmle censored_end_of_study ey_regimen[never] committed 0.4188564604920193 order64 0.41885646049202757 order88 0.4188564604920254
+truth ltmle censored_end_of_study ey_regimen[treat then continue if l2 positive] committed 0.7400375306197754 order64 0.7400375306197682 order88 0.7400375306197673
+largest primary margins / effects [(0.024980236935061195, 'ate_regimen[treat then continue if l2 positive vs never]', 'censored_end_of_study', 'True'), (0.021772495283666836, 'ate_regimen[always vs never]', 'censored_end_of_study', 'True')]
+resolution only dynamic__n_500 0.8822099584264741 0.9352557099991584
+resolution only static__n_500 0.8682283391478018 0.9243986789030599
+discriminating controls 9 {'both_wrong': 2, 'noise_control': 2, 'shrunken_se_control': 2, 'pointwise_joint_control': 1, 'untargeted': 2}
+ltmle_survival 8 primary values, max absolute delta vs record / coarser rule 4.163336342344337e-15 2.275957200481571e-15
+truth ltmle_survival censored_survival_curve ate_regimen[always vs never @ t=1] committed -0.10820703330040773 order64 -0.10820703330040832 order88 -0.1082070333004087
+truth ltmle_survival censored_survival_curve ate_regimen[always vs never @ t=2] committed -0.13802905958412942 order64 -0.13802905958412748 order88 -0.13802905958412526
+truth ltmle_survival censored_survival_curve ate_regimen[treat then continue if l2 positive vs never @ t=2] committed -0.12653617128060973 order64 -0.1265361712806113 order88 -0.12653617128060934
+truth ltmle_survival censored_survival_curve risk_regimen[always @ t=1] committed 0.14973566093921462 order64 0.14973566093921536 order88 0.14973566093921586
+truth ltmle_survival censored_survival_curve risk_regimen[always @ t=2] committed 0.3171662344547 order64 0.31716623445470044 order88 0.3171662344547004
+truth ltmle_survival censored_survival_curve risk_regimen[never @ t=1] committed 0.25794269423962235 order64 0.2579426942396237 order88 0.25794269423962457
+truth ltmle_survival censored_survival_curve risk_regimen[never @ t=2] committed 0.4551952940388294 order64 0.4551952940388279 order88 0.45519529403882564
+truth ltmle_survival censored_survival_curve risk_regimen[treat then continue if l2 positive @ t=2] committed 0.3286591227582197 order64 0.3286591227582166 order88 0.3286591227582163
+largest primary margins / effects [(0.05777275424178005, 'ate_regimen[treat then continue if l2 positive vs never @ t=2]', 'censored_survival_curve', 'True'), (0.05172100176221886, 'ate_regimen[always vs never @ t=2]', 'censored_survival_curve', 'True')]
+resolution only dynamic_t2__n_1000 0.8766005896696488 0.9309298886799744
+resolution only static_t1__n_1000 0.9106649620081372 0.9564688778998934
+resolution only static_t2__n_1000 0.8696204076734098 0.9254905715818905
+CONTROL EXCEPTION simultaneous_coverage all_reported__pointwise_joint_control True True
+discriminating controls 14 {'both_wrong': 3, 'noise_control': 3, 'shrunken_se_control': 3, 'pointwise_joint_control': 1, 'survivor_only': 1, 'untargeted': 3}
+lmtp_ltmle_competing 16 primary values, max absolute delta vs record / coarser rule 0.0 0.0
+truth lmtp_ltmle_competing censored_competing_risk_curve ate_regimen[always vs never, death @ t=1] committed -0.1875 order64 -0.1875 order88 -0.1875
+truth lmtp_ltmle_competing censored_competing_risk_curve ate_regimen[always vs never, death @ t=2] committed -0.15234375 order64 -0.15234375 order88 -0.15234375
+truth lmtp_ltmle_competing censored_competing_risk_curve ate_regimen[always vs never, relapse @ t=1] committed 0.0625 order64 0.0625 order88 0.0625
+truth lmtp_ltmle_competing censored_competing_risk_curve ate_regimen[always vs never, relapse @ t=2] committed 0.09375 order64 0.09375 order88 0.09375
+truth lmtp_ltmle_competing censored_competing_risk_curve ate_regimen[continue_if_l2 vs never, death @ t=2] committed -0.1796875 order64 -0.1796875 order88 -0.1796875
+truth lmtp_ltmle_competing censored_competing_risk_curve ate_regimen[continue_if_l2 vs never, relapse @ t=2] committed 0.12109375 order64 0.12109375 order88 0.12109375
+truth lmtp_ltmle_competing censored_competing_risk_curve cif_regimen[always, death @ t=1] committed 0.25 order64 0.25 order88 0.25
+truth lmtp_ltmle_competing censored_competing_risk_curve cif_regimen[always, death @ t=2] committed 0.38671875 order64 0.38671875 order88 0.38671875
+truth lmtp_ltmle_competing censored_competing_risk_curve cif_regimen[always, relapse @ t=1] committed 0.3125 order64 0.3125 order88 0.3125
+truth lmtp_ltmle_competing censored_competing_risk_curve cif_regimen[always, relapse @ t=2] committed 0.421875 order64 0.421875 order88 0.421875
+truth lmtp_ltmle_competing censored_competing_risk_curve cif_regimen[continue_if_l2, death @ t=2] committed 0.359375 order64 0.359375 order88 0.359375
+truth lmtp_ltmle_competing censored_competing_risk_curve cif_regimen[continue_if_l2, relapse @ t=2] committed 0.44921875 order64 0.44921875 order88 0.44921875
+truth lmtp_ltmle_competing censored_competing_risk_curve cif_regimen[never, death @ t=1] committed 0.4375 order64 0.4375 order88 0.4375
+truth lmtp_ltmle_competing censored_competing_risk_curve cif_regimen[never, death @ t=2] committed 0.5390625 order64 0.5390625 order88 0.5390625
+truth lmtp_ltmle_competing censored_competing_risk_curve cif_regimen[never, relapse @ t=1] committed 0.25 order64 0.25 order88 0.25
+truth lmtp_ltmle_competing censored_competing_risk_curve cif_regimen[never, relapse @ t=2] committed 0.328125 order64 0.328125 order88 0.328125
+largest primary margins / effects [(0.08230113827251605, 'ate_regimen[always vs never, relapse @ t=2]', 'censored_competing_risk_curve', 'True'), (0.07609877493072524, 'ate_regimen[always vs never, relapse @ t=1]', 'censored_competing_risk_curve', 'True')]
+discriminating controls 12 {'cause_specific_control': 2, 'both_wrong': 2, 'noise_control': 2, 'shrunken_se_control': 2, 'pointwise_joint_control': 2, 'untargeted': 2}
+lmtp_clustered_tmle 3 primary values, max absolute delta vs record / coarser rule 4.5530632179768826e-07 5.995204332975845e-15
+truth lmtp_clustered_tmle clustered_binary ate committed 0.10404965350156041 order64 0.10404919819524222 order88 0.10404919819523861
+truth lmtp_clustered_tmle clustered_binary ey0 committed 0.41406532871709667 order64 0.4140654949393741 order88 0.4140654949393717
+truth lmtp_clustered_tmle clustered_binary ey1 committed 0.518114982218657 order64 0.5181146931346163 order88 0.5181146931346103
+largest primary margins / effects [(0.08117739729662608, 'ate', 'clustered_binary', 'True'), (0.016924493303837135, 'ey1', 'clustered_binary', 'True')]
+discriminating controls 1 {'iid_control': 1}
+tmle_weighted 5 primary values, max absolute delta vs record / coarser rule 4.440892098500626e-16 0.0
+truth tmle_weighted binary_biased_sample ate committed 0.33000000000000007 order64 0.33 order88 0.33
+truth tmle_weighted binary_biased_sample ey0 committed 0.21 order64 0.21000000000000002 order88 0.21000000000000002
+truth tmle_weighted binary_biased_sample ey1 committed 0.54 order64 0.54 order88 0.54
+truth tmle_weighted binary_biased_sample or committed 4.416149068322982 order64 4.416149068322982 order88 4.416149068322982
+truth tmle_weighted binary_biased_sample rr committed 2.5714285714285716 order64 2.571428571428571 order88 2.571428571428571
+check binary_biased_sample rr 2.5714285714285716 0.020666664797946526 True
+largest primary margins / effects [(0.022028684550044256, 'or', 'binary_biased_sample', 'True'), (0.02188195327845137, 'rr', 'binary_biased_sample', 'True')]
+discriminating controls 5 {'both_wrong': 1, 'noise_control': 1, 'shrunken_se_control': 1, 'untargeted': 1, 'omitted_control': 1}
+point_survival 21 primary values, max absolute delta vs record / coarser rule 2.220446049250313e-16 0.0
+truth point_survival competing ate_regimen[arm1 vs arm0, death @ t=2] committed -0.0745404556574368 order64 -0.0745404556574368 order88 -0.0745404556574368
+truth point_survival competing ate_regimen[arm1 vs arm0, death @ t=4] committed -0.13059496398940912 order64 -0.13059496398940912 order88 -0.13059496398940912
+truth point_survival competing ate_regimen[arm1 vs arm0, relapse @ t=2] committed -0.004612712705980571 order64 -0.00461271270598064 order88 -0.00461271270598064
+truth point_survival competing ate_regimen[arm1 vs arm0, relapse @ t=4] committed 0.003378319907512334 order64 0.0033783199075122505 order88 0.0033783199075122505
+truth point_survival competing cif_regimen[arm0, death @ t=2] committed 0.1319329757749768 order64 0.1319329757749768 order88 0.1319329757749768
+truth point_survival competing cif_regimen[arm0, death @ t=4] committed 0.24148289805484313 order64 0.24148289805484313 order88 0.24148289805484313
+truth point_survival competing cif_regimen[arm0, relapse @ t=2] committed 0.1229560938927941 order64 0.12295609389279412 order88 0.12295609389279412
+truth point_survival competing cif_regimen[arm0, relapse @ t=4] committed 0.22585579783547716 order64 0.22585579783547716 order88 0.22585579783547716
+truth point_survival competing cif_regimen[arm1, death @ t=2] committed 0.057392520117540015 order64 0.05739252011754001 order88 0.05739252011754001
+truth point_survival competing cif_regimen[arm1, death @ t=4] committed 0.11088793406543403 order64 0.11088793406543401 order88 0.11088793406543401
+truth point_survival competing cif_regimen[arm1, relapse @ t=2] committed 0.11834338118681353 order64 0.11834338118681348 order88 0.11834338118681348
+truth point_survival competing cif_regimen[arm1, relapse @ t=4] committed 0.2292341177429895 order64 0.2292341177429894 order88 0.2292341177429894
+truth point_survival survival ate_regimen[arm1 vs arm0 @ t=1] committed -0.04356374726795813 order64 -0.043563747267958156 order88 -0.043563747267958156
+truth point_survival survival ate_regimen[arm1 vs arm0 @ t=3] committed -0.10692600997346646 order64 -0.10692600997346657 order88 -0.10692600997346657
+truth point_survival survival ate_regimen[arm1 vs arm0 @ t=5] committed -0.14052589186481101 order64 -0.14052589186481124 order88 -0.14052589186481124
+truth point_survival survival risk_regimen[arm0 @ t=1] committed 0.1325586124544894 order64 0.1325586124544894 order88 0.1325586124544894
+truth point_survival survival risk_regimen[arm0 @ t=3] committed 0.36655953666067886 order64 0.36655953666067886 order88 0.36655953666067886
+truth point_survival survival risk_regimen[arm0 @ t=5] committed 0.5572011612187514 order64 0.5572011612187514 order88 0.5572011612187514
+truth point_survival survival risk_regimen[arm1 @ t=1] committed 0.08899486518653128 order64 0.08899486518653126 order88 0.08899486518653126
+truth point_survival survival risk_regimen[arm1 @ t=3] committed 0.2596335266872124 order64 0.2596335266872123 order88 0.2596335266872123
+truth point_survival survival risk_regimen[arm1 @ t=5] committed 0.4166752693539404 order64 0.41667526935394017 order88 0.41667526935394017
+largest primary margins / effects [(1.51817862698957, 'ate_regimen[arm1 vs arm0, relapse @ t=4]', 'competing', 'True'), (0.8418738105441826, 'ate_regimen[arm1 vs arm0, relapse @ t=2]', 'competing', 'True')]
+resolution only survival_t5__n_1000 0.946190220476932 0.980507845927722
+discriminating controls 17 {'iid_control': 1, 'both_wrong': 1, 'noise_control': 7, 'shrunken_se_control': 7, 'pointwise_joint_control': 1}

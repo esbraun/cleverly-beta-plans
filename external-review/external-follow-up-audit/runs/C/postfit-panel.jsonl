@@ -1,0 +1,58 @@
+{"event": "controls", "revision": "3b81765e9029ae4538904b7683f6dccc1543354f", "seed": 47610, "labels": true, "numeric": true, "swapped": true, "shape": true, "altered": true, "type_changed": true}
+{"event": "inventory", "n": 47, "loaded": 47, "keys_equal": true}
+{"event": "array", "key": "('always', 'assignment')", "shape": [900, 2], "shape_loaded": [900, 2], "dtype": "float64", "dtype_loaded": "float64", "exact": true, "earlier": true}
+{"event": "array", "key": "('always', 'cumulative')", "shape": [900, 2], "shape_loaded": [900, 2], "dtype": "float64", "dtype_loaded": "float64", "exact": true, "earlier": true}
+{"event": "array", "key": "('always', 'cumulative_unbounded')", "shape": [900, 2], "shape_loaded": [900, 2], "dtype": "float64", "dtype_loaded": "float64", "exact": true, "earlier": true}
+{"event": "array", "key": "('always', 0, 'propensity')", "shape": [900], "shape_loaded": [900], "dtype": "float64", "dtype_loaded": "float64", "exact": true, "earlier": true}
+{"event": "array", "key": "('always', 1, 'clever')", "shape": [900], "shape_loaded": [900], "dtype": "float64", "dtype_loaded": "float64", "exact": true, "earlier": true}
+{"event": "array", "key": "('always', 1, 'initial')", "shape": [900], "shape_loaded": [900], "dtype": "float64", "dtype_loaded": "float64", "exact": true, "earlier": true}
+{"event": "array", "key": "('always', 1, 'propensity')", "shape": [900], "shape_loaded": [900], "dtype": "float64", "dtype_loaded": "float64", "exact": true, "earlier": true}
+{"event": "array", "key": "('always', 1, 'pseudo_outcome')", "shape": [900], "shape_loaded": [900], "dtype": "float64", "dtype_loaded": "float64", "exact": true, "earlier": true}
+{"event": "array", "key": "('always', 1, 'targeted')", "shape": [900], "shape_loaded": [900], "dtype": "float64", "dtype_loaded": "float64", "exact": true, "earlier": true}
+{"event": "array", "key": "('always', 1, 'trained_on')", "shape": [900], "shape_loaded": [900], "dtype": "bool", "dtype_loaded": "bool", "exact": true, "earlier": true}
+{"event": "array", "key": "('always', 2, 'clever')", "shape": [900], "shape_loaded": [900], "dtype": "float64", "dtype_loaded": "float64", "exact": true, "earlier": true}
+{"event": "array", "key": "('always', 2, 'initial')", "shape": [900], "shape_loaded": [900], "dtype": "float64", "dtype_loaded": "float64", "exact": true, "earlier": true}
+{"event": "array", "key": "('always', 2, 'pseudo_outcome')", "shape": [900], "shape_loaded": [900], "dtype": "float64", "dtype_loaded": "float64", "exact": true, "earlier": true}
+{"event": "array", "key": "('always', 2, 'targeted')", "shape": [900], "shape_loaded": [900], "dtype": "float64", "dtype_loaded": "float64", "exact": true, "earlier": true}
+{"event": "array", "key": "('always', 2, 'trained_on')", "shape": [900], "shape_loaded": [900], "dtype": "bool", "dtype_loaded": "bool", "exact": true, "earlier": true}
+{"event": "array", "key": "('guided', 'assignment')", "shape": [900, 2], "shape_loaded": [900, 2], "dtype": "float64", "dtype_loaded": "float64", "exact": true, "earlier": true}
+{"event": "array", "key": "('guided', 'cumulative')", "shape": [900, 2], "shape_loaded": [900, 2], "dtype": "float64", "dtype_loaded": "float64", "exact": true, "earlier": true}
+{"event": "array", "key": "('guided', 'cumulative_unbounded')", "shape": [900, 2], "shape_loaded": [900, 2], "dtype": "float64", "dtype_loaded": "float64", "exact": true, "earlier": true}
+{"event": "array", "key": "('guided', 0, 'propensity')", "shape": [900], "shape_loaded": [900], "dtype": "float64", "dtype_loaded": "float64", "exact": true, "earlier": true}
+{"event": "array", "key": "('guided', 1, 'clever')", "shape": [900], "shape_loaded": [900], "dtype": "float64", "dtype_loaded": "float64", "exact": true, "earlier": true}
+{"event": "array", "key": "('guided', 1, 'initial')", "shape": [900], "shape_loaded": [900], "dtype": "float64", "dtype_loaded": "float64", "exact": true, "earlier": true}
+{"event": "array", "key": "('guided', 1, 'propensity')", "shape": [900], "shape_loaded": [900], "dtype": "float64", "dtype_loaded": "float64", "exact": true, "earlier": true}
+{"event": "array", "key": "('guided', 1, 'pseudo_outcome')", "shape": [900], "shape_loaded": [900], "dtype": "float64", "dtype_loaded": "float64", "exact": true, "earlier": true}
+{"event": "array", "key": "('guided', 1, 'targeted')", "shape": [900], "shape_loaded": [900], "dtype": "float64", "dtype_loaded": "float64", "exact": true, "earlier": true}
+{"event": "array", "key": "('guided', 1, 'trained_on')", "shape": [900], "shape_loaded": [900], "dtype": "bool", "dtype_loaded": "bool", "exact": true, "earlier": true}
+{"event": "array", "key": "('guided', 2, 'clever')", "shape": [900], "shape_loaded": [900], "dtype": "float64", "dtype_loaded": "float64", "exact": true, "earlier": true}
+{"event": "array", "key": "('guided', 2, 'initial')", "shape": [900], "shape_loaded": [900], "dtype": "float64", "dtype_loaded": "float64", "exact": true, "earlier": true}
+{"event": "array", "key": "('guided', 2, 'pseudo_outcome')", "shape": [900], "shape_loaded": [900], "dtype": "float64", "dtype_loaded": "float64", "exact": true, "earlier": true}
+{"event": "array", "key": "('guided', 2, 'targeted')", "shape": [900], "shape_loaded": [900], "dtype": "float64", "dtype_loaded": "float64", "exact": true, "earlier": true}
+{"event": "array", "key": "('guided', 2, 'trained_on')", "shape": [900], "shape_loaded": [900], "dtype": "bool", "dtype_loaded": "bool", "exact": true, "earlier": true}
+{"event": "array", "key": "('never', 'assignment')", "shape": [900, 2], "shape_loaded": [900, 2], "dtype": "float64", "dtype_loaded": "float64", "exact": true, "earlier": true}
+{"event": "array", "key": "('never', 'cumulative')", "shape": [900, 2], "shape_loaded": [900, 2], "dtype": "float64", "dtype_loaded": "float64", "exact": true, "earlier": true}
+{"event": "array", "key": "('never', 'cumulative_unbounded')", "shape": [900, 2], "shape_loaded": [900, 2], "dtype": "float64", "dtype_loaded": "float64", "exact": true, "earlier": true}
+{"event": "array", "key": "('never', 0, 'propensity')", "shape": [900], "shape_loaded": [900], "dtype": "float64", "dtype_loaded": "float64", "exact": true, "earlier": true}
+{"event": "array", "key": "('never', 1, 'clever')", "shape": [900], "shape_loaded": [900], "dtype": "float64", "dtype_loaded": "float64", "exact": true, "earlier": true}
+{"event": "array", "key": "('never', 1, 'initial')", "shape": [900], "shape_loaded": [900], "dtype": "float64", "dtype_loaded": "float64", "exact": true, "earlier": true}
+{"event": "array", "key": "('never', 1, 'propensity')", "shape": [900], "shape_loaded": [900], "dtype": "float64", "dtype_loaded": "float64", "exact": true, "earlier": true}
+{"event": "array", "key": "('never', 1, 'pseudo_outcome')", "shape": [900], "shape_loaded": [900], "dtype": "float64", "dtype_loaded": "float64", "exact": true, "earlier": true}
+{"event": "array", "key": "('never', 1, 'targeted')", "shape": [900], "shape_loaded": [900], "dtype": "float64", "dtype_loaded": "float64", "exact": true, "earlier": true}
+{"event": "array", "key": "('never', 1, 'trained_on')", "shape": [900], "shape_loaded": [900], "dtype": "bool", "dtype_loaded": "bool", "exact": true, "earlier": true}
+{"event": "array", "key": "('never', 2, 'clever')", "shape": [900], "shape_loaded": [900], "dtype": "float64", "dtype_loaded": "float64", "exact": true, "earlier": true}
+{"event": "array", "key": "('never', 2, 'initial')", "shape": [900], "shape_loaded": [900], "dtype": "float64", "dtype_loaded": "float64", "exact": true, "earlier": true}
+{"event": "array", "key": "('never', 2, 'pseudo_outcome')", "shape": [900], "shape_loaded": [900], "dtype": "float64", "dtype_loaded": "float64", "exact": true, "earlier": true}
+{"event": "array", "key": "('never', 2, 'targeted')", "shape": [900], "shape_loaded": [900], "dtype": "float64", "dtype_loaded": "float64", "exact": true, "earlier": true}
+{"event": "array", "key": "('never', 2, 'trained_on')", "shape": [900], "shape_loaded": [900], "dtype": "bool", "dtype_loaded": "bool", "exact": true, "earlier": true}
+{"event": "array", "key": "folds", "shape": [900], "shape_loaded": [900], "dtype": "int64", "dtype_loaded": "int64", "exact": true, "earlier": true}
+{"event": "array", "key": "ids", "shape": [900], "shape_loaded": [900], "dtype": "object", "dtype_loaded": "object", "exact": true, "earlier": {"error": "TypeError", "cleverly": false, "message": "ufunc 'isnan' not supported for the input types, and the inputs could not be safely coerced to any supported types according to the casting rule ''safe''"}}
+{"event": "frame", "which": "live", "rows": 1800, "ordered_ids": true, "original_ids": true, "ordered_times": true}
+{"event": "assignment", "which": "live", "key": "always", "plan": "always", "mismatches": 0, "opposite": 1800}
+{"event": "assignment", "which": "live", "key": "never", "plan": "never", "mismatches": 0, "opposite": 1800}
+{"event": "assignment", "which": "live", "key": "guided", "plan": "guided", "mismatches": 0, "opposite": 1800}
+{"event": "frame", "which": "loaded", "rows": 1800, "ordered_ids": true, "original_ids": true, "ordered_times": true}
+{"event": "assignment", "which": "loaded", "key": "always", "plan": "always", "mismatches": 0, "opposite": 1800}
+{"event": "assignment", "which": "loaded", "key": "never", "plan": "never", "mismatches": 0, "opposite": 1800}
+{"event": "assignment", "which": "loaded", "key": "guided", "plan": "guided", "mismatches": 0, "opposite": 1800}
+{"event": "end", "exact_frame": true, "warnings": []}

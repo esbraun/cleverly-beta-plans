@@ -1,0 +1,13 @@
+{"case": "admit", "stage": "start", "s": 0.0, "group": "deep", "address_ceiling": 17179869184, "tree_ceiling": 21474836480}
+{"case": "admit", "stage": "warnings", "s": 4.7851, "phase": "setup", "count": 0, "distinct": []}
+{"case": "admit", "stage": "data", "s": 4.7853, "rss": 260939776, "available": 32668078080}
+{"case": "admit", "stage": "expected", "s": 4.7855, "network": "tiny, 2000", "budgets": "1 MiB refuses, 4 GiB admits, check intermediate"}
+{"case": "admit", "stage": "warnings", "s": 4.8836, "phase": "data", "count": 0, "distinct": []}
+{"case": "admit", "stage": "joint-4294967296", "s": 4.8838, "rss": 280092672, "available": 32645521408, "budget": 4294967296}
+{"case": "admit", "stage": "predicted", "s": 5.0415, "predicted": 607979843, "joint": 442163439.0032, "recursion": 338728288.75152105}
+{"case": "admit", "stage": "joint_complete", "s": 15.1579, "label": "joint-4294967296", "budget": 4294967296, "fitted": 10, "predictions": [607979843], "estimates": 3}
+budget 4096 MiB: ADMITTED, measured peak above start 473 MiB
+{"case": "admit", "stage": "guard_outcomes", "s": 15.1581, "observations": {"joint-4294967296": "fitted"}}
+{"case": "admit", "stage": "warnings", "s": 15.1581, "phase": "joint-4294967296", "count": 0, "distinct": []}
+{"case": "admit", "stage": "resources", "s": 15.1582, "phases": {"setup": {"rss": 244572160, "pss": 241406976, "threads": 3, "children": 0, "count": 13}, "data": {"rss": 281669632, "pss": 266835968, "threads": 3, "children": 0, "count": 1}, "joint-4294967296": {"rss": 776364032, "pss": 773132288, "threads": 4, "children": 0, "count": 103}}, "counters": {"fit_panel": 10}, "sampler_alive": true, "peak_self": 776364032}
+finished admit

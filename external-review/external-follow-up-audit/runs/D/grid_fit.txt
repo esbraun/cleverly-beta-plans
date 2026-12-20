@@ -1,0 +1,85 @@
+Windows-11-10.0.26300-SP0 3.13.18
+{'numpy': '2.5.5', 'pandas': '3.1.2', 'scipy': '1.18.1', 'scikit-learn': '1.10.0', 'cleverly': '0.2.11'}
+1000 2 0.05 0.01 expect supported observed Support(label='supported', reason='Row T01.binary covers this configuration. The interval assumes learner fits that converge fast enough (the rate condition); check them with result.assess().', evidence=('canonical-tmle', 'full-refit-bootstrap-and-derived-contrasts', 'band-t-reference'), row='T01.binary', limits=()) CI (0.04378624020222996, 0.16498872333288156) warnings []
+80 2 0.05 0.01 expect experimental or explicit scope warning observed Support(label='experimental', reason='The inverse-propensity weights of an arm this estimate reads sit on fewer effective rows than the arm support floor, where no registered study measures the leverage-corrected interval. F44 in docs/roadmap.md holds the measurements. The inverse-propensity weight of an arm it reads sits on about 15 effective rows (floor 160).', evidence=('F44',), row='T01.binary', limits=()) CI (-0.3848773759355273, 0.14178482010601012) warnings []
+                            Effect estimate (TMLE)
+==============================================================================
+Question:      average effect of A on   Rows:                               80
+               Y (1 compared with 0)    Treated share:                   0.500
+Outcome:       Y (binary)               Out-of-fold predictions:            no
+Adjusted for:  x0, x1                   Outcome model:     logistic regression
+Method:        targeted maximum         Treatment model:   logistic regression
+               likelihood (TMLE)        Probability limits:       [0.01, 0.99]
+==============================================================================
+      estimate   std. error          95% CI   p-value     df   support
+------------------------------------------------------------------------------
+ate      -0.14         0.13   [-0.38, 0.14]    0.3189   14.1   experimental
+==============================================================================
+Notes:
+[1] ate: The inverse-propensity weights behind this estimate sit on few
+    effective rows of one treatment arm, so cleverly widens its interval for
+    the leverage of those rows and still marks it experimental: no validation
+    study measures the widened interval at so few rows. The numbers are
+    computed as for a validated fit; read the interval with more caution. The
+    full summary gives the reason.
+[2] The interval of ate is built from a t distribution whose degrees of
+    freedom fall as fewer rows carry the estimate's uncertainty (the df column
+    shows them below 250), so it is wider than a normal interval where events
+    are few.
+[3] The interval of ate, a difference of two proportions, is built from the
+    two proportions' log-odds intervals, so it need not be centred on the
+    estimate. The p-value is the level at which the interval would just reach
+    the null value.
+450 2 0.05 0.01 expect experimental or explicit scope warning observed Support(label='experimental', reason='The inverse-propensity weights of an arm this estimate reads sit on fewer effective rows than the arm support floor, where no registered study measures the leverage-corrected interval. F44 in docs/roadmap.md holds the measurements. The inverse-propensity weight of an arm it reads sits on about 155 effective rows (floor 160).', evidence=('F44',), row='T01.binary', limits=()) CI (-0.07090280794074896, 0.11664287898010213) warnings []
+                            Effect estimate (TMLE)
+==============================================================================
+Question:      average effect of A on   Rows:                              450
+               Y (1 compared with 0)    Treated share:                   0.527
+Outcome:       Y (binary)               Out-of-fold predictions:            no
+Adjusted for:  x0, x1                   Outcome model:     logistic regression
+Method:        targeted maximum         Treatment model:   logistic regression
+               likelihood (TMLE)        Probability limits:       [0.01, 0.99]
+==============================================================================
+      estimate   std. error            95% CI   p-value      df   support
+------------------------------------------------------------------------------
+ate      0.023        0.048   [-0.071, 0.117]    0.6303   153.8   experimental
+==============================================================================
+Notes:
+[1] ate: The inverse-propensity weights behind this estimate sit on few
+    effective rows of one treatment arm, so cleverly widens its interval for
+    the leverage of those rows and still marks it experimental: no validation
+    study measures the widened interval at so few rows. The numbers are
+    computed as for a validated fit; read the interval with more caution. The
+    full summary gives the reason.
+[2] The interval of ate is built from a t distribution whose degrees of
+    freedom fall as fewer rows carry the estimate's uncertainty (the df column
+    shows them below 250), so it is wider than a normal interval where events
+    are few.
+[3] The interval of ate, a difference of two proportions, is built from the
+    two proportions' log-odds intervals, so it need not be centred on the
+    estimate. The p-value is the level at which the interval would just reach
+    the null value.
+1000 2 0.001 0.01 expect experimental or explicit scope warning observed Support(label='supported', reason='Row T01.binary covers this configuration. The interval assumes learner fits that converge fast enough (the rate condition); check them with result.assess().', evidence=('canonical-tmle', 'full-refit-bootstrap-and-derived-contrasts', 'band-t-reference'), row='T01.binary', limits=()) CI (0.0016669920631307428, 0.20502466743831194) warnings []
+                            Effect estimate (TMLE)
+==============================================================================
+Question:      average effect of A on   Rows:                            1,000
+               Y (1 compared with 0)    Treated share:                   0.466
+Outcome:       Y (binary)               Out-of-fold predictions:            no
+Adjusted for:  x0, x1                   Outcome model:     logistic regression
+Method:        targeted maximum         Treatment model:   logistic regression
+               likelihood (TMLE)        Probability limits:       [0.01, 0.99]
+==============================================================================
+      estimate   std. error         99.9% CI    p-value
+------------------------------------------------------------------------------
+ate      0.105        0.031   [0.002, 0.205]     0.0008
+==============================================================================
+Notes:
+[1] The interval of ate, a difference of two proportions, is built from the
+    two proportions' log-odds intervals, so it need not be centred on the
+    estimate. The p-value is the level at which the interval would just reach
+    the null value.
+1000 100 0.05 0.01 expect experimental or explicit scope warning observed Support(label='supported', reason='Row T01.binary covers this configuration. The interval assumes learner fits that converge fast enough (the rate condition); check them with result.assess().', evidence=('canonical-tmle', 'full-refit-bootstrap-and-derived-contrasts', 'band-t-reference'), row='T01.binary', limits=()) CI (0.05219249913901716, 0.17832248520540425) warnings []
+1000 2 0.05 0.35 expect experimental or explicit scope warning observed Support(label='experimental', reason="The treatment mechanism is truncated at g_bounds=(0.35, 0.65), narrower than the bound its studies ran, (0.01, 0.99), and than the default at this sample size. A bound inside the range of the true propensity leaves a first-order remainder the interval does not include, and the estimate is no longer doubly robust. Keep g_bounds='auto', or a bound at least as wide, and report the share truncated with diagnostics.support().", evidence=(), row='T01.binary', limits=()) CI (0.04342134634657222, 0.16451596547328454) warnings []
+{'n_folds': 3} expect supported at default else scope warning if unmeasured observed Support(label='supported', reason='Row T02.binary covers this configuration. The interval assumes learner fits that converge fast enough (the rate condition); check them with result.assess().', evidence=('canonical-cvtmle', 'default-simultaneous-bands'), row='T02.binary', limits=()) CI (0.04737985300733814, 0.16985870909680117) warnings []
+{'n_folds': 10} expect supported at default else scope warning if unmeasured observed Support(label='supported', reason='Row T02.binary covers this configuration. The interval assumes learner fits that converge fast enough (the rate condition); check them with result.assess().', evidence=('canonical-cvtmle', 'default-simultaneous-bands'), row='T02.binary', limits=()) CI (0.041602198659904235, 0.1640887060994719) warnings []
+{'cross_fit': False, 'submodel_alpha': 0.65} expect supported at default else scope warning if unmeasured observed Support(label='supported', reason='Row T01.binary covers this configuration. The interval assumes learner fits that converge fast enough (the rate condition); check them with result.assess().', evidence=('canonical-tmle', 'full-refit-bootstrap-and-derived-contrasts', 'band-t-reference'), row='T01.binary', limits=()) CI (0.043566851029551226, 0.16517895227744694) warnings []

@@ -1,0 +1,66 @@
+# H2 post-fit route and ledger reader
+
+**HOLD for independent review and separate coordinator release per command.** This is a read-only check of the [approved design](H-post-main-design.md#reader-and-acceptance) and frozen measurements at library `e42b72ba6b8aea7dde178f4c02ab8eb85654a62e`. No fit, timing cell, replacement, replay, price approval, downstream release or inferential decision. Retain the [main remediation gates](../reviews/H-post-main-remediation.md) including the separate shell transfer controls, original smoke and pilot reconciliations, R1 decisions by kind, private evidence, fleet and budget checks.
+
+## Mechanical handoff
+
+One assignment per otherwise idle private GCE Spot worker, 8 dedicated vCPUs, 32 GiB, one hour including setup, external expiry, at most three workers project-wide. Use the [guide](../../../guide/study-vm.md) and [short dispatcher](short.sh) with a fresh private prefix, full reviewed pushed plans SHA in REV, clean complete plans and library pins, locked Python 3.13 dev/study extras, matplotlib 3.11.2, native pools at one, Agg and hash seed zero. From the audit directory on that worker alone run the syntax checks. The original H1 environments are needed even for the host check.
+
+```bash
+bash -n briefs/short.sh
+python3 -B -c 'from pathlib import Path; [compile(p.read_bytes(),str(p),"exec") for p in Path("probes/H2").glob("post_routes*.py")]'
+```
+
+First approval candidate is only
+
+```bash
+bash briefs/short.sh scale-routes-check "$REV" check
+```
+
+Later alternatives each require a separate release on an immutable snapshot after timing stops. Select exactly one.
+
+```bash
+bash briefs/short.sh scale-routes-partial "$REV" partial
+bash briefs/short.sh scale-routes-pilot "$REV" pilot
+bash briefs/short.sh scale-routes-final "$REV" final
+```
+
+Keep the runner session active with foreground sleep-and-check polling every few minutes through exit and uploads. Reconnect after restart and reconcile existing work first. Never end a turn mid-run. Enforce lifetime through installation and transfer. The reader command has 600 seconds. Preserve environment, status, timing, stderr, complete or partial JSONL and archive hashes. Verify the dispatcher completion, status zero, empty stderr and exact output under `runs/H-routes/scale-routes-MODE.*`. The coordinator verifies, commits and pushes checkpoints and partials to the audit branch as received. Stop on discrepancies. Verify cleanup of processes, VM and disk. No automatic retry or overwrite. Keep job prefixes and outputs from different snapshots separate.
+
+## Receipt checks
+
+[Reader](../probes/H2/post_routes.py) check mode emits **two lines** with host evidence then passing controls and 544 keys. The other modes repeat that prelude then give five smoke records, 544 unique manifest records, 60 numeric n and 60 numeric p rows, eight categorical summaries and one footer, **680 lines**. The footer counts only the 544, lists unresolved keys including absences and flags further price review. Require every count independently. No synthetic control reads a live H2 pair. Temporary synthetic pairs and supervisor receipts are isolated.
+
+Restore complete original pairs to `runs/H-post` and prior main attempt trees to `runs/H-post-main`. Independently reconcile all private prefixes, exits, inflight partials, no-start markers, hashes and clean pins against the branch. Missing private evidence is invisible here. Partial requires all smoke including the raw refusal and allows pending original pilots. Pilot requires the original 66 too. Neither mode silently skips a malformed pair. Main attempts must pass [prior](../probes/H2/post_main.py), prerequisite, gate and identity checks for measured credit. Keep started, failed or interrupted original pilot evidence outside measured credit and stop for independent recovery when it cannot verify. Final refuses pending rows. A clean exit can still leave evidence unresolved.
+
+For exceptional dispositions only, use a separately reviewed tracked `runs/H-post-dispositions.jsonl` with one record per affected main label, fields `label, state, reason, review` where review names the independent decision. Never duplicate an existing automatic disposition or assign smoke or original pilots here.
+
+For [schema 2 main orders](H-post-main.md#interface-and-environment), the approved sheet's `total` is the 31 GiB planning floor. Verify the decision host against the 31–33 GiB range. Recompute admission with the decision's actual `total` and check exact agreement with the measured or partial environment, even across two hosts that would both qualify. The interrupted-ledger control plants that mismatch. A planning hold on its own cannot establish a forecast hold at a larger actual total.
+
+* For untouched keys use `budget_deferred`, `blocked` with a terminal predecessor, or `forecast_hold` with host `total` bytes and full recomputable `projection`. These are unmeasured.
+* For a reconciled unsuccessful main start add `attempt`, reviewed 40-character lowercase plans commit `rev` of the launch, `sha256` of retained measurement bytes (empty input if absent), and `exit` as trimmed status text or null if missing. Match the order, revision, gate, start digest and every nonempty inflight prefix against the restored bytes. Any verification packet or exit zero contradicts failure. A recorded exit must be 1–255 and must equal 1 when a failure summary survives. Resolve other combinations independently before proceeding.
+* Use `timeout`, `library_guard`, `refusal`, `crash`, `external_stop` or `invalid_or_partial` as supported by the summary. The retained environment and stages must form an ordered prefix. A summary must be unique, terminal and unsuccessful. Without a summary, allow only external stop or invalid/partial after independent review. A torn final object following the environment is marked explicitly. Retain raw failed and partial records and inspect warnings, stderr, active stage, missing statuses and recovery evidence directly. Uncertain starts or contradictory evidence stop review. These dispositions authorize no restart or automatic progression.
+
+## Reading the evidence
+
+The [reader review](../reviews/H-post-routes.md) covers an earlier revision. Require fresh review and a passing check here before any live snapshot. Restrict the initial partial or pilot diagnostic to original smoke and pilot pairs only. With five smoke and all 66 original pilot pairs, require 66 measured and 478 pending in the footer and no slopes. Separate review is required for later main ledgers and exceptions.
+
+The omitted-confounding call and its battery member invoke the [robustness calculation](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/sensitivity/omitted_variable.py#L3684-L3686) even without a separate robustness report. The frozen records cannot resolve early return versus Brent solving. For prepared plots each drawing carries the same-repeat input payload, with preparation clocks kept separate. Neither the selected grid and optional intervals in [truncation plots](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/plotting/_sensitivity.py#L188-L217) nor the optional limit curve in [E-value plots](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/plotting/_evalue.py#L250-L273) can be established from axes. Withhold both rendering slopes. Check all affected predecessors and targets against the separately reviewed price sheet, including these three operations, and require adjustments bound to the approved order. Retain separate R1 pricing.
+
+[Work rules](../probes/H2/post_routes_work.py) retain the raw per-stage rows including warning categories. Read nested calls with the fixed [inputs and dispatch](../probes/H2/post.py) and report membership. Observed fields cover only stored evidence. The selected public call and deterministic policy are inferred from that code. The balance scenario assumes two arms and all numeric columns eligible, applies the batch rebuild and redraw cap and never substitutes for measured eligibility. Neither a table length nor drawing counts identify a reference. Calibration needs tested members, slopes and eligible work rows, including omission information. A drawn calibration plot, nuisance warning or completed assessment cannot supply these. Robustness limit solving, tipping probes, tilted and truncated targeting, and inner replay paths remain unresolved where required. A null crossing is valid. Distinguish the analytic binary bounds from continuous work.
+
+Review every `unpriced_reasons` entry, especially `review_price` where the scheduling sheet used pilot_fixture. Compare planned and actual included members, omitted or deferred work, solver, redraw regime and preparation, including the input to plot_sensitivity. Do not advance a scheduling slope through unresolved work. Require separate conservative repricing under the design, full cap absent a defensible allowance, and review actual receipts before successors. This reader changes no gate or reservation. Compare each tool with [algorithm counts](../H-post-theory.md), its method guidance and advance cost statement separately. No documentation, warning timing, thread compliance, exact simultaneous copy count or defect verdict follows automatically.
+
+Check cold and componentwise medians of warm repeats 1 through 3, estimates, separate previews or preparations, and operation. A refutation first call follows the preview and may benefit from imports. For each repeat divide operation wall by actual full refits if any, then divide by paired fit wall. Inspect ratios above one including isolated cold and noisy short calls. Retain prediction-only positive learner time for review. Residual wall less stored learner union includes instrumentation and unwrapped work. Raw intervals and warning text are absent. Reconcile the 60 ordered successful serial refits to the preview by 20-entry **model fit** sums only. Never assign per-test predictions, wrapper times or calls. Inspect any discrepancy including failed verifier pairs, comparing to the exact prediction or nearest licensed endpoint. Flag strictly beyond twofold. Inspect stage increments above eight times eight bytes per element of the larger of the encoded design and largest supplied matrix.
+
+Read axis points in size order within the fixed series. Compare only uninterrupted matched operations with agreeing repeats, separately from their preparation. Regress log warm median operation overhead and log maximum sampled operation RSS increment separately on log size with intercept. Keep zero values and withhold the affected metric across the segment. Require three positive points for each fit. Unknown points carry reasons and split both series. Segment contributor labels and sizes record the policy used. No extrapolations are issued. Categorical maxima include nondominated observed coordinates. Read both joint decisions separately.
+
+## Negative controls
+
+The revised controls isolate omitted confounding in a battery, vary seven versus eight prepared grid rows at identical axes and omit the E-value limit at identical axes. A temporary two-key ledger exercises a verified synthetic P and interrupted A, with real gate and start marker checks. It accepts a torn unverified start and a terminal crash. It rejects completed or repeated summaries, hidden summaries before a torn tail, malformed interior lines, incompatible exits, revision mismatch or malformed revision, and empty or divergent inflight snapshots. This tests reader behavior only.
+
+[Controls](../probes/H2/post_routes_checks.py) include the original pilot mutations and [main synthetic checks](../probes/H2/post_main_checks.py) for manifests, measured gates, opposite J projections, missing dependencies, unknown successor charges, changed prerequisites, orphan and contradictory packets, interrupted starts, no-start and successful verification. Additional mutations cover duplicate dispositions, kind and width, warm order and median, empty reports and figures, fit and refit counts, positive prediction clocks and absent access, failures, wrong design denominator and peaks, serial order and shifted block sums, null crossing, count boundaries, full/reduced/normal crossing, calibration omissions and floors, unresolved nested work, changed solver, two-point withholding, known quadratic log slope, zero RSS and missing axes. The original monitor runs against substituted memory, poll, clock and child at the live limits. Available RAM equality passes entry. The separate main shell check remains required for post-transfer 3,499/3,500 seconds and failed transfer. No synthetic pass establishes actual durability or workload eligibility.
+
+### Manual forecast evidence
+
+Use a manually reviewed forecast hold only with an independently verified 31–33 GiB actual host value from an eligible worker. Cite the host receipt and exact attempt in the review. A nominal price floor or hypothetical host cannot supply that observation. Recompute the gate on the actual total. The synthetic control uses a fixed gate response at the boundary and one byte below to isolate the RAM check.

@@ -1,0 +1,12 @@
+begin identity aafd64606630fabbc2c7f0a25ada24eee5810dc2
+X164-F3 expect max identity gap <=1e-10. Bound must change at least one point.
+source q01_fast_path_options 7aa983dca6592f28d17bfe1739c5809abc3c3826 ((1, 15), (17, 19), (23, 57))
+source discrete_law_longitudinal_horizon bfba69c5c9d46b4ad6049e87b0d41046ea2e6740 all
+source longitudinal_horizon_plans 1139df6ad90b5f7e8395de9777d7ef5dd4cea350 all
+source q02_step_bound_identity bf5d82424e3ace007a3557c6621b1e804b2a3f8c ((1, 14), (18, 26))
+LTMLE default fast path: True | max |fast(identity) - reported psi| = 2.220e-16 | ey_regimen[low] reported 0.61998 fast 0.61998
+LTMLE {'step_bound': 0.0001} fast path: True | max |fast(identity) - reported psi| = 2.220e-16 | ey_regimen[low] reported 0.59167 fast 0.59167
+LTMLE {'step_bound': 0.0001, 'step_search': False} fast path: True | max |fast(identity) - reported psi| = 2.220e-16 | ey_regimen[low] reported 0.59163 fast 0.59163
+mutation ignoring bound, expect >0.01 0.0283152899451542
+mutation ignoring bound, expect >0.01 0.02835186065209061
+finished identity

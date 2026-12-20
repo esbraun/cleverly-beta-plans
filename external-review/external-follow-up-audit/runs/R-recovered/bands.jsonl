@@ -1,0 +1,13 @@
+source bands 0a412a3dced8ba48658e626f62f644ae997dea26 f3d77abc8bdd81fc69ded5758be8503dba771d36
+X149-F1 expect ungrouped refusal and grouped band identical to fitted band
+lines ((1, 22), (78, 95))
+clustered fit: J = 60 band family: ['ate', 'att', 'atc', 'ey1', 'ey0', 'rr', 'or'] reference_df: [None, None, None, None, None, None, None]
+fit 2.339944536170399
+lines ((96, 96),)
+direct | expected CapabilityError | observed CapabilityError: ate, att, atc, ey1, ey0, rr, or read the cluster variance of 60 clusters, but no cluster codes were passed. The multiplier draws must perturb whole clusters, the unit the standard errors read; one draw per row gives a critical value that ignores the within-cluster correlation, and the band can be narrower than the pointwise intervals. Pass the fit's cluster codes, cluster=result.data.cluster, or u | warnings []
+lines ((97, 97),)
+with_cl | expected 2.339944536170399 | observed (2.339944536170399, 'difference', 0.0) | warnings []
+median absent | expected CapabilityError | observed CapabilityError: ate, att, atc, ey1, ey0, rr, or read the cluster variance of 60 clusters, but no cluster codes were passed. The multiplier draws must perturb whole clusters, the unit the standard errors read; one draw per row gives a critical value that ignores the within-cluster correlation, and the band can be narrower than the pointwise intervals. Pass the fit's cluster codes, cluster=result.data.cluster, or u | warnings []
+median coarser | expected CapabilityError | observed CapabilityError: ate, att, atc, ey1, ey0, rr, or read the cluster variance of 60 clusters, but cluster holds 30 codes. The multiplier draws must perturb whole clusters, the unit the standard errors read; one draw per row gives a critical value that ignores the within-cluster correlation, and the band can be narrower than the pointwise intervals. Pass the fit's cluster codes, cluster=result.data.cluster, or use the | warnings []
+median valid | expected 2.339944536170399 | observed 2.253430292230821 | warnings []
+row-draw mutation | expected smaller than 2.339944536170399 | observed 1.959963984540054 | warnings []

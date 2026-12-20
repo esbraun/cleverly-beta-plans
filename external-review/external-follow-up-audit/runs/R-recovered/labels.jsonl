@@ -1,0 +1,6 @@
+source labels 81584c74933f4fd95ac02c747edf2aa71f974aee 7c8bab62892ac95453feec9548e336c67c0cd3a0
+X146-F2 expect named numeric-target refusal for strings and classes 1,2 with same column 1 probabilities as the 0,1 control
+lines ((1, 19), (21, 39), (49, 57), (85, 94))
+[string labels] FAIL DataError: SuperLearner needs a numeric target; got labels that are not numbers. Encode the classes as numbers first, for example with numpy.unique(y, return_inverse=True). | ...<3 lines>...
+[labels {1,2}] OK classes_=[1. 2.] proba[:2]=[[0.493, 0.507], [0.497, 0.503]] mean_label2=0.475 mean_proba_col1=0.475
+0,1 control [[0.493, 0.507], [0.497, 0.503]] mean col1 0.4750139784871145 swapped mean 0.5249860215128854

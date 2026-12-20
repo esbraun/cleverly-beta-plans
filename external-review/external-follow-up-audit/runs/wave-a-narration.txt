@@ -1,0 +1,23 @@
+e42b72ba6b8aea7dde178f4c02ab8eb85654a62e 0868d5957ef4f8e1bd2f5b102cb09f38ad287471
+Linux x86_64
+PRETTY_NAME="Debian GNU/Linux 12 (bookworm)"
+8
+               total        used        free      shared  buff/cache   available
+Mem:              31           0          28           0           2          30
+Swap:              0           0           0
+3.13.18 library src cleverly __init__.py
+OMP_NUM_THREADS 1
+OPENBLAS_NUM_THREADS 1
+MKL_NUM_THREADS 1
+BLIS_NUM_THREADS 1
+NUMEXPR_NUM_THREADS 1
+POLARS_MAX_THREADS 1
+cleverly 0.2.11
+numpy 2.5.5
+scipy 1.18.1
+pandas 3.1.2
+scikit-learn 1.10.0
+psutil 7.2.2
+polars 2.2.0
+matplotlib 3.11.2
+catboost 1.2.10

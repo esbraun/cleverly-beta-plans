@@ -1,0 +1,11 @@
+# Reproduction of fixed public calls
+
+The original examples and the alternate challenges answer different questions. For the [fixed replay](briefs/CD-witness.md) a fresh GCP worker checked the three original probe blobs, used the original seeds and preserved a new output directory. [Environment](runs/wave-support-witness.txt) at `39fdf59d06481828641f813b1104723968037cb3`, evidence at 9b8eba9cebe and 1ab2b8497fa. All three subprocesses exited zero, stderr empty, all four packets verified. No sampling study, new denominator or change to a control.
+
+| Replay | Check on the outputs |
+| --- | --- |
+| [Arm calls](runs/review-witness/arm.jsonl) | All 17 records matched [the original](runs/evidence/arm-scope.jsonl) byte for byte. SHA-256 `c740de1e842d2e4829e2e2dff6f99bec2f7233ab8819c4764cdda1849c3da5c8`. The same arm 1 versus 0 ratios received support. Arm 2 failed the effective-count gate. The T04 nonlinear refusal, T11 split distinctions and T16, T13 and T14 controls persisted. |
+| [Survival calls](runs/review-witness/guard.jsonl) | All nine records matched [the original](runs/evidence/guard-scope.jsonl) byte for byte. SHA-256 `852014633b31b3ca0113cdee605a412c8c720c7d736bc712b04179fbf76efb51`. All three partial or reversed guards refused. Empty guard still reproduced the native hazards and cited the corrected study under estimated mechanisms. |
+| [Point contrasts](runs/review-witness/contrast.jsonl) | Records 1–7 and 9–15 exactly matched [the original lines 3–9 and 12–18](runs/C/contrast-review.jsonl#L3-L18). The additional warning records show no warning from the contrast calls. The ordinary fit had no warning. Only the tight cap fit warned of truncation for 44.1% of units. |
+
+[Derivative C-TMLE](reviews/D-derivative-review.md), [arm means](reviews/D-few-review.md), [survival guard](reviews/D-guard-review.md) and [custom contrasts](reviews/C-derived-review.md) each also have an independent reviewer design and public run. Preserve their distinct limits, including the reversal of the C10 arm that clears the effective-count gate, J=20 versus J=30 in the clustered case, and the original failed raw gradient diagnostic for the in-sample contrast. No record here establishes repeated-sample coverage.

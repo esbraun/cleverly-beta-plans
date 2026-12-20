@@ -1,0 +1,21 @@
+{"event": "fixture", "rev": "83307ce065439604534a84f0b0062186da42979a", "n": 1754, "recorded": 702, "smoking": 542, "sensitivity_reference": [0.8523264053874137, [0.8228122639023883, 0.9177927132765307]]}
+{"event": "baseline", "name": "ate", "psi": 6.661338147750939e-16, "support": "supported", "inference": "influence_curve", "supplied": true}
+{"event": "baseline", "name": "ey[0]", "psi": 0.7782905805710815, "support": "supported", "inference": "influence_curve", "supplied": true}
+{"event": "baseline", "name": "ey[1]", "psi": 0.7782905805710821, "support": "supported", "inference": "influence_curve", "supplied": true}
+{"event": "grid", "name": "ey[1]", "gamma": -2.0, "psi": 0.5105287322655511, "expected": 0.5105287322655617, "check": true}
+{"event": "grid", "name": "ey[1]", "gamma": -1.0, "psi": 0.6536740303420406, "expected": 0.6536740303420407, "check": true}
+{"event": "grid", "name": "ey[1]", "gamma": 0.0, "psi": 0.7782905805710821, "expected": 0.7782905805710822, "check": true}
+{"event": "grid", "name": "ey[1]", "gamma": 0.6931471805599453, "psi": 0.8348165600381294, "expected": 0.8348165600381185, "check": true}
+{"event": "grid", "name": "ey[1]", "gamma": 1.0, "psi": 0.8523264053873774, "expected": 0.8523264053874137, "check": true}
+{"event": "grid", "name": "ey[1]", "gamma": 2.0, "psi": 0.886523622322172, "expected": 0.886523622322189, "check": true}
+{"event": "grid", "name": "ate", "gamma": -2.0, "psi": -0.2677618483055516, "expected": -0.2677618483055205, "check": true}
+{"event": "grid", "name": "ate", "gamma": -1.0, "psi": -0.12461655022906204, "expected": -0.1246165502290415, "check": true}
+{"event": "grid", "name": "ate", "gamma": 0.0, "psi": 6.661338147750939e-16, "expected": 0.0, "check": true}
+{"event": "grid", "name": "ate", "gamma": 0.6931471805599453, "psi": 0.056525979467026755, "expected": 0.0565259794670363, "check": true}
+{"event": "grid", "name": "ate", "gamma": 1.0, "psi": 0.07403582481627469, "expected": 0.07403582481633142, "check": true}
+{"event": "grid", "name": "ate", "gamma": 2.0, "psi": 0.10823304175106929, "expected": 0.1082330417511067, "check": true}
+{"event": "crossing", "case": "positive", "target": 0.06484405285039141, "gamma": 0.8300014524063124, "expected": 0.83, "check": true}
+{"event": "crossing", "case": "negative", "target": -0.05295443499623065, "gamma": -0.4699993728472633, "expected": -0.47, "check": true}
+{"event": "crossing", "case": "reversed", "target": 0.06484405285039141, "gamma": -0.8300014524063124, "expected": -0.83, "check": true}
+{"event": "crossing", "case": "unreachable", "target": 0.5, "gamma": null, "expected": null, "check": true}
+{"event": "end", "checks": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true], "warnings": []}

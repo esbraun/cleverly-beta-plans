@@ -1,0 +1,5 @@
+plans 0feb96db17612c3aeb6f8e451db7b075c64a2fa2 task bands
+source _law 5a245b63f46c8171d74ab9b81488ad07e48cb1c8
+source p06_bands_edges 17b00e41e21b4324f1aba9c3b97babaec77d2c30
+X173-F1 expect no verdict on ten draws in all nine cases (source n=1000).
+{'case': 'defaults-10-simulated_outcome', 'test': 'simulated_outcome', 'n': 10, 'bands': 'None', 'rung': 'L1', 'passed': None, 'readings': [('bias', 0.3381, False, None), ('se_ratio', 1.0438, False, None), ('coverage', 1.0, False, None)]}

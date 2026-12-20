@@ -1,0 +1,225 @@
+giant90 {'ate': np.float64(0.1446139117869608), 'ey0': np.float64(0.4166378744887167), 'ey1': np.float64(0.5612517862756776), 'att': np.float64(0.1446139117869608)}
+giant70 {'ate': np.float64(0.1446139117869608), 'ey0': np.float64(0.4166378744887167), 'ey1': np.float64(0.5612517862756776), 'att': np.float64(0.1446139117869608)}
+equal {'ate': np.float64(0.1446139117869608), 'ey0': np.float64(0.4166378744887167), 'ey1': np.float64(0.5612517862756776), 'att': np.float64(0.1446139117869608)}
+mix6att {'ate': np.float64(0.1446139117869608), 'ey0': np.float64(0.4166378744887167), 'ey1': np.float64(0.5612517862756776), 'att': np.float64(0.1446139117869608)}
+mix6 {'ate': np.float64(0.1446139117869608), 'ey0': np.float64(0.4166378744887167), 'ey1': np.float64(0.5612517862756776), 'att': np.float64(0.1446139117869608)}
+mix6no {'ate': np.float64(0.1446139117869608), 'ey0': np.float64(0.4166378744887167), 'ey1': np.float64(0.5612517862756776), 'att': np.float64(0.1446139117869608)}
+mix30 {'ate': np.float64(0.1446139117869608), 'ey0': np.float64(0.4166378744887167), 'ey1': np.float64(0.5612517862756776), 'att': np.float64(0.1446139117869608)}
+ct40 {'ate': np.float64(0.1286831550982103), 'ey0': np.float64(0.42597432028916177), 'ey1': np.float64(0.5546574753873721), 'att': np.float64(0.1286831550982103)}
+ct100 {'ate': np.float64(0.1286831550982103), 'ey0': np.float64(0.42597432028916177), 'ey1': np.float64(0.5546574753873721), 'att': np.float64(0.1286831550982103)}
+att6 {'ate': np.float64(0.1446139117869608), 'ey0': np.float64(0.4166378744887167), 'ey1': np.float64(0.5612517862756776), 'att': np.float64(0.1446139117869608)}
+att15 {'ate': np.float64(0.1446139117869608), 'ey0': np.float64(0.4166378744887167), 'ey1': np.float64(0.5612517862756776), 'att': np.float64(0.1446139117869608)}
+tail10 {'ate': np.float64(0.1446139117869608), 'ey0': np.float64(0.4166378744887167), 'ey1': np.float64(0.5612517862756776), 'att': np.float64(0.14498434001990274)}
+tail15 {'ate': np.float64(0.1446139117869608), 'ey0': np.float64(0.4166378744887167), 'ey1': np.float64(0.5612517862756776), 'att': np.float64(0.14512599029468734)}
+rare {'ate': np.float64(0.1446139117869608), 'ey0': np.float64(0.4166378744887167), 'ey1': np.float64(0.5612517862756776), 'att': np.float64(0.1446139117869608)}
+rare20 {'ate': np.float64(0.1446139117869608), 'ey0': np.float64(0.4166378744887167), 'ey1': np.float64(0.5612517862756776), 'att': np.float64(0.1446139117869608)}
+scale {'ate': np.float64(0.1446139117869608), 'ey0': np.float64(0.4166378744887167), 'ey1': np.float64(0.5612517862756776), 'att': np.float64(0.1446139117869608)}
+scaleno {'ate': np.float64(0.1446139117869608), 'ey0': np.float64(0.4166378744887167), 'ey1': np.float64(0.5612517862756776), 'att': np.float64(0.1446139117869608)}
+known {'ate': np.float64(0.1446139117869608), 'ey0': np.float64(0.4166378744887167), 'ey1': np.float64(0.5612517862756776), 'att': np.float64(0.1446139117869608)}
+giant90 ate labels {'experimental': 3} warnings 0 missing intervals 3 supported missing 0
+unconditional hits/attempts (nonissues count zero, not coverage) 0 3 issued 0 supported 0
+giant70 ate labels {'experimental': 3} warnings 0 missing intervals 3 supported missing 0
+unconditional hits/attempts (nonissues count zero, not coverage) 0 3 issued 0 supported 0
+equal ate labels {'experimental': 3} warnings 0 missing intervals 0 supported missing 0
+unconditional hits/attempts (nonissues count zero, not coverage) 3 3 issued 3 supported 0
+equal ate issued 3 3 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 1.0 0.0 1 0.3333333333333333 -0.00712909304622758 0.01212151012624891 1.1270839937496908
+equal ey1 labels {'experimental': 3} warnings 0 missing intervals 0 supported missing 0
+unconditional hits/attempts (nonissues count zero, not coverage) 3 3 issued 3 supported 0
+equal ey1 issued 3 3 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 1.0 0.0 1 0.6666666666666666 0.0013965681030979615 0.005362435107047024 1.9493744329713103
+equal ey0 labels {'experimental': 3} warnings 0 missing intervals 0 supported missing 0
+unconditional hits/attempts (nonissues count zero, not coverage) 3 3 issued 3 supported 0
+equal ey0 issued 3 3 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 1.0 0.0 1 0.0 0.008525661149325625 0.011825629689543652 0.8602800247200585
+mix6att ate labels {'experimental': 3} warnings 3 missing intervals 0 supported missing 0
+unconditional hits/attempts (nonissues count zero, not coverage) 3 3 issued 3 supported 0
+mix6att ate issued 3 3 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 1.0 0.0 1 1.0 0.002772178534441172 0.023595525464240145 2.0851091768149126
+mix6att ey1 labels {'experimental': 3} warnings 3 missing intervals 0 supported missing 0
+unconditional hits/attempts (nonissues count zero, not coverage) 3 3 issued 3 supported 0
+mix6att ey1 issued 3 3 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 1.0 0.0 1 1.0 -0.0036146885035991394 0.022228768498161855 2.2197473710425757
+mix6att ey0 labels {'experimental': 3} warnings 3 missing intervals 0 supported missing 0
+unconditional hits/attempts (nonissues count zero, not coverage) 3 3 issued 3 supported 0
+mix6att ey0 issued 3 3 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 1.0 0.0 1 0.3333333333333333 -0.006386867038040256 0.006237677768315075 1.1802697406405682
+mix6att att labels {'experimental': 3} warnings 3 missing intervals 0 supported missing 0
+unconditional hits/attempts (nonissues count zero, not coverage) 3 3 issued 3 supported 0
+mix6att att issued 3 3 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 1.0 0.0 1 0.6666666666666666 0.04618459200108849 0.07485127565960566 0.8962291530832277
+mix6 ate labels {'supported': 3} warnings 2 missing intervals 0 supported missing 0
+unconditional hits/attempts (nonissues count zero, not coverage) 3 3 issued 3 supported 3
+mix6 ate issued 3 3 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 1.0 0.0 1 0.3333333333333333 -0.038722773873072325 0.03401008883002425 1.3047167401318729
+mix6 ate supported 3 3 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 1.0 0.0 1 0.3333333333333333 -0.038722773873072325 0.03401008883002425 1.3047167401318729
+mix6 ey1 labels {'experimental': 3} warnings 2 missing intervals 0 supported missing 0
+unconditional hits/attempts (nonissues count zero, not coverage) 3 3 issued 3 supported 0
+mix6 ey1 issued 3 3 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 1.0 0.0 1 0.6666666666666666 -0.019783376841476907 0.02863284970556382 1.5267874344993948
+mix6 ey0 labels {'experimental': 3} warnings 2 missing intervals 0 supported missing 0
+unconditional hits/attempts (nonissues count zero, not coverage) 2 3 issued 3 supported 0
+mix6 ey0 issued 3 2 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 0.6666666666666666 0.2721655269759087 0.9983305478136913 0.3333333333333333 0.018939397031595584 0.01312784592655951 0.5978947321003483
+mix6no ate labels {'supported': 2, 'experimental': 1} warnings 2 missing intervals 0 supported missing 0
+unconditional hits/attempts (nonissues count zero, not coverage) 3 3 issued 3 supported 2
+mix6no ate issued 3 3 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 1.0 0.0 1 0.6666666666666666 -0.02642763124294635 0.04024408223901315 1.1429096669397172
+mix6no ate supported 2 2 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 1.0 0.0 1 0.5 -0.025901497801455536 0.06969883798591334 0.8041878747951655
+mix6no ey1 labels {'supported': 3} warnings 2 missing intervals 0 supported missing 0
+unconditional hits/attempts (nonissues count zero, not coverage) 3 3 issued 3 supported 3
+mix6no ey1 issued 3 3 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 1.0 0.0 1 0.3333333333333333 -0.019525269212903318 0.038177661413025574 1.1824794848503006
+mix6no ey1 supported 3 3 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 1.0 0.0 1 0.3333333333333333 -0.019525269212903318 0.038177661413025574 1.1824794848503006
+mix6no ey0 labels {'supported': 2, 'experimental': 1} warnings 2 missing intervals 0 supported missing 0
+unconditional hits/attempts (nonissues count zero, not coverage) 3 3 issued 3 supported 2
+mix6no ey0 issued 3 3 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 1.0 0.0 1 0.6666666666666666 0.006902362030043185 0.002125787531132417 3.9276610641556933
+mix6no ey0 supported 2 2 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 1.0 0.0 1 0.5 0.0073611543729866225 0.0035951977192810176 2.485728050613148
+mix30 ate labels {'supported': 2, 'experimental': 1} warnings 2 missing intervals 0 supported missing 0
+unconditional hits/attempts (nonissues count zero, not coverage) 3 3 issued 3 supported 2
+mix30 ate issued 3 3 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 1.0 0.0 1 0.6666666666666666 0.01589055432817335 0.033460121991727376 1.3866860164506818
+mix30 ate supported 2 2 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 1.0 0.0 1 0.5 0.026257623306726707 0.05510273072621341 1.0740674439093656
+mix30 ey1 labels {'supported': 2, 'experimental': 1} warnings 2 missing intervals 0 supported missing 0
+unconditional hits/attempts (nonissues count zero, not coverage) 3 3 issued 3 supported 2
+mix30 ey1 issued 3 3 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 1.0 0.0 1 0.3333333333333333 0.0006258629617884592 0.031148203271180314 1.4088650183747737
+mix30 ey1 supported 2 2 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 1.0 0.0 1 0.0 0.008420431184319566 0.05223376130187473 1.0891134438047103
+mix30 ey0 labels {'supported': 3} warnings 2 missing intervals 0 supported missing 0
+unconditional hits/attempts (nonissues count zero, not coverage) 3 3 issued 3 supported 3
+mix30 ey0 issued 3 3 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 1.0 0.0 1 0.3333333333333333 -0.015264691366384808 0.0030596440956966934 4.097692594436464
+mix30 ey0 supported 3 3 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 1.0 0.0 1 0.3333333333333333 -0.015264691366384808 0.0030596440956966934 4.097692594436464
+ct40 ate labels {'supported': 3} warnings 0 missing intervals 0 supported missing 0
+unconditional hits/attempts (nonissues count zero, not coverage) 3 3 issued 3 supported 3
+ct40 ate issued 3 3 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 1.0 0.0 1 0.6666666666666666 0.012524831444978707 0.04007626928689265 0.9352945381574457
+ct40 ate supported 3 3 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 1.0 0.0 1 0.6666666666666666 0.012524831444978707 0.04007626928689265 0.9352945381574457
+ct40 ey1 labels {'supported': 3} warnings 0 missing intervals 0 supported missing 0
+unconditional hits/attempts (nonissues count zero, not coverage) 3 3 issued 3 supported 3
+ct40 ey1 issued 3 3 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 1.0 0.0 1 0.3333333333333333 0.03759144754576227 0.01349329887878739 2.104810667506448
+ct40 ey1 supported 3 3 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 1.0 0.0 1 0.3333333333333333 0.03759144754576227 0.01349329887878739 2.104810667506448
+ct40 ey0 labels {'supported': 3} warnings 0 missing intervals 0 supported missing 0
+unconditional hits/attempts (nonissues count zero, not coverage) 3 3 issued 3 supported 3
+ct40 ey0 issued 3 3 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 1.0 0.0 1 0.0 0.025066616100783534 0.033705934235110334 0.778128077096176
+ct40 ey0 supported 3 3 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 1.0 0.0 1 0.0 0.025066616100783534 0.033705934235110334 0.778128077096176
+ct100 ate labels {'experimental': 3} warnings 0 missing intervals 0 supported missing 0
+unconditional hits/attempts (nonissues count zero, not coverage) 3 3 issued 3 supported 0
+ct100 ate issued 3 3 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 1.0 0.0 1 0.0 -0.015917096069289177 0.039467257691030634 0.6302659341362407
+ct100 ey1 labels {'experimental': 3} warnings 0 missing intervals 0 supported missing 0
+unconditional hits/attempts (nonissues count zero, not coverage) 3 3 issued 3 supported 0
+ct100 ey1 issued 3 3 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 1.0 0.0 1 0.3333333333333333 -0.03709260929549962 0.01899574911378612 1.0685190542174725
+ct100 ey0 labels {'experimental': 3} warnings 0 missing intervals 0 supported missing 0
+unconditional hits/attempts (nonissues count zero, not coverage) 3 3 issued 3 supported 0
+ct100 ey0 issued 3 3 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 1.0 0.0 1 0.6666666666666666 -0.021175513226210474 0.02149677145636201 0.7380407075643918
+att6 ate labels {'supported': 3} warnings 3 missing intervals 0 supported missing 0
+unconditional hits/attempts (nonissues count zero, not coverage) 2 3 issued 3 supported 3
+att6 ate issued 3 2 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 0.6666666666666666 0.2721655269759087 0.9983305478136913 0.3333333333333333 0.03338677115569508 0.04710970026224234 0.8304320413096793
+att6 ate supported 3 2 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 0.6666666666666666 0.2721655269759087 0.9983305478136913 0.3333333333333333 0.03338677115569508 0.04710970026224234 0.8304320413096793
+att6 ey1 labels {'supported': 3} warnings 3 missing intervals 0 supported missing 0
+unconditional hits/attempts (nonissues count zero, not coverage) 3 3 issued 3 supported 3
+att6 ey1 issued 3 3 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 1.0 0.0 1 0.3333333333333333 0.025465239340487167 0.04304925123935075 0.8944254006383531
+att6 ey1 supported 3 3 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 1.0 0.0 1 0.3333333333333333 0.025465239340487167 0.04304925123935075 0.8944254006383531
+att6 ey0 labels {'supported': 3} warnings 3 missing intervals 0 supported missing 0
+unconditional hits/attempts (nonissues count zero, not coverage) 3 3 issued 3 supported 3
+att6 ey0 issued 3 3 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 1.0 0.0 1 0.6666666666666666 -0.007921531815207716 0.005087182237346437 1.4503911261155888
+att6 ey0 supported 3 3 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 1.0 0.0 1 0.6666666666666666 -0.007921531815207716 0.005087182237346437 1.4503911261155888
+att6 att labels {'experimental': 3} warnings 3 missing intervals 0 supported missing 0
+unconditional hits/attempts (nonissues count zero, not coverage) 3 3 issued 3 supported 0
+att6 att issued 3 3 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 1.0 0.0 1 0.3333333333333333 0.06925386373869058 0.055150581199903695 0.9743984927757109
+att15 ate labels {'supported': 3} warnings 3 missing intervals 0 supported missing 0
+unconditional hits/attempts (nonissues count zero, not coverage) 3 3 issued 3 supported 3
+att15 ate issued 3 3 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 1.0 0.0 1 0.3333333333333333 -0.0522058129208748 0.03823436613752079 0.9980210326032749
+att15 ate supported 3 3 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 1.0 0.0 1 0.3333333333333333 -0.0522058129208748 0.03823436613752079 0.9980210326032749
+att15 ey1 labels {'supported': 3} warnings 3 missing intervals 0 supported missing 0
+unconditional hits/attempts (nonissues count zero, not coverage) 2 3 issued 3 supported 3
+att15 ey1 issued 3 2 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 0.6666666666666666 0.2721655269759087 0.9983305478136913 0.3333333333333333 -0.055805554291444515 0.0388178405280429 0.949429169131015
+att15 ey1 supported 3 2 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 0.6666666666666666 0.2721655269759087 0.9983305478136913 0.3333333333333333 -0.055805554291444515 0.0388178405280429 0.949429169131015
+att15 ey0 labels {'supported': 3} warnings 3 missing intervals 0 supported missing 0
+unconditional hits/attempts (nonissues count zero, not coverage) 3 3 issued 3 supported 3
+att15 ey0 issued 3 3 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 1.0 0.0 1 0.6666666666666666 -0.0035997413705696757 0.0040711715088587175 2.5710155869271913
+att15 ey0 supported 3 3 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 1.0 0.0 1 0.6666666666666666 -0.0035997413705696757 0.0040711715088587175 2.5710155869271913
+att15 att labels {'experimental': 2, 'supported': 1} warnings 3 missing intervals 0 supported missing 0
+unconditional hits/attempts (nonissues count zero, not coverage) 3 3 issued 3 supported 1
+att15 att issued 3 3 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 1.0 0.0 1 0.3333333333333333 -0.013395561946485057 0.035084138443213286 1.563155065878076
+att15 att supported 1 1 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 1.0 0.0 1 1.0 -0.03891926234090298 nan nan
+att15 att floor_to_2x 1 1 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 1.0 0.0 1 1.0 -0.03891926234090298 nan nan
+att15 att boundary 1 1 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 1.0 0.0 1 1.0 -0.03891926234090298 nan nan
+tail10 ate labels {'supported': 3} warnings 3 missing intervals 0 supported missing 0
+unconditional hits/attempts (nonissues count zero, not coverage) 3 3 issued 3 supported 3
+tail10 ate issued 3 3 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 1.0 0.0 1 0.6666666666666666 -0.03283319649712198 0.030531522617781002 1.0975247355037023
+tail10 ate supported 3 3 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 1.0 0.0 1 0.6666666666666666 -0.03283319649712198 0.030531522617781002 1.0975247355037023
+tail10 ey1 labels {'supported': 3} warnings 3 missing intervals 0 supported missing 0
+unconditional hits/attempts (nonissues count zero, not coverage) 2 3 issued 3 supported 3
+tail10 ey1 issued 3 2 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 0.6666666666666666 0.2721655269759087 0.9983305478136913 0.6666666666666666 -0.009757232468868393 0.008842468857954129 0.7454397616002519
+tail10 ey1 supported 3 2 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 0.6666666666666666 0.2721655269759087 0.9983305478136913 0.6666666666666666 -0.009757232468868393 0.008842468857954129 0.7454397616002519
+tail10 ey0 labels {'supported': 3} warnings 3 missing intervals 0 supported missing 0
+unconditional hits/attempts (nonissues count zero, not coverage) 3 3 issued 3 supported 3
+tail10 ey0 issued 3 3 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 1.0 0.0 1 0.6666666666666666 0.023075964028253793 0.034082352170702414 0.9673366485436747
+tail10 ey0 supported 3 3 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 1.0 0.0 1 0.6666666666666666 0.023075964028253793 0.034082352170702414 0.9673366485436747
+tail10 att labels {'supported': 3} warnings 3 missing intervals 0 supported missing 0
+unconditional hits/attempts (nonissues count zero, not coverage) 3 3 issued 3 supported 3
+tail10 att issued 3 3 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 1.0 0.0 1 0.6666666666666666 -0.02903219824658615 0.020173006071022518 1.5071935673185188
+tail10 att supported 3 3 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 1.0 0.0 1 0.6666666666666666 -0.02903219824658615 0.020173006071022518 1.5071935673185188
+tail10 att floor_to_2x 2 2 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 1.0 0.0 1 0.5 -0.04030805554911991 0.028972670710571757 1.288370462962197
+tail10 att 2x_to_4x 1 1 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 1.0 0.0 1 1.0 -0.006480483641518653 nan nan
+tail15 ate labels {'supported': 3} warnings 3 missing intervals 0 supported missing 0
+unconditional hits/attempts (nonissues count zero, not coverage) 3 3 issued 3 supported 3
+tail15 ate issued 3 3 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 1.0 0.0 1 0.6666666666666666 0.022404865353671893 0.027089747650759912 1.0878749570130706
+tail15 ate supported 3 3 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 1.0 0.0 1 0.6666666666666666 0.022404865353671893 0.027089747650759912 1.0878749570130706
+tail15 ey1 labels {'supported': 3} warnings 3 missing intervals 0 supported missing 0
+unconditional hits/attempts (nonissues count zero, not coverage) 3 3 issued 3 supported 3
+tail15 ey1 issued 3 3 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 1.0 0.0 1 0.3333333333333333 0.004208012115574866 0.008444026011797447 0.7849400669362523
+tail15 ey1 supported 3 3 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 1.0 0.0 1 0.3333333333333333 0.004208012115574866 0.008444026011797447 0.7849400669362523
+tail15 ey0 labels {'supported': 3} warnings 3 missing intervals 0 supported missing 0
+unconditional hits/attempts (nonissues count zero, not coverage) 3 3 issued 3 supported 3
+tail15 ey0 issued 3 3 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 1.0 0.0 1 0.3333333333333333 -0.01819685323809689 0.033359253927841025 0.8651017137953358
+tail15 ey0 supported 3 3 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 1.0 0.0 1 0.3333333333333333 -0.01819685323809689 0.033359253927841025 0.8651017137953358
+tail15 att labels {'supported': 3} warnings 3 missing intervals 0 supported missing 0
+unconditional hits/attempts (nonissues count zero, not coverage) 3 3 issued 3 supported 3
+tail15 att issued 3 3 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 1.0 0.0 1 0.6666666666666666 0.020232613897458812 0.02777989485845087 0.9883431971418933
+tail15 att supported 3 3 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 1.0 0.0 1 0.6666666666666666 0.020232613897458812 0.02777989485845087 0.9883431971418933
+tail15 att floor_to_2x 1 1 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 1.0 0.0 1 1.0 -0.01978760602146798 nan nan
+tail15 att 2x_to_4x 2 2 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 1.0 0.0 1 0.5 0.04024272385692221 0.033375952020433905 0.9210427592196041
+rare ate labels {'experimental': 3} warnings 3 missing intervals 0 supported missing 0
+unconditional hits/attempts (nonissues count zero, not coverage) 2 3 issued 3 supported 0
+rare ate issued 3 2 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 0.6666666666666666 0.2721655269759087 0.9983305478136913 0.6666666666666666 -0.049903275532781455 0.05965589703017968 0.607183811254037
+rare ey1 labels {'experimental': 3} warnings 3 missing intervals 0 supported missing 0
+unconditional hits/attempts (nonissues count zero, not coverage) 2 3 issued 3 supported 0
+rare ey1 issued 3 2 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 0.6666666666666666 0.2721655269759087 0.9983305478136913 0.6666666666666666 -0.07714863875210937 0.055859346386547874 0.5950400854527157
+rare ey0 labels {'supported': 3} warnings 3 missing intervals 0 supported missing 0
+unconditional hits/attempts (nonissues count zero, not coverage) 3 3 issued 3 supported 3
+rare ey0 issued 3 3 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 1.0 0.0 1 0.0 -0.027245363219327745 0.005218180722726751 2.474150426996469
+rare ey0 supported 3 3 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 1.0 0.0 1 0.0 -0.027245363219327745 0.005218180722726751 2.474150426996469
+rare20 ate labels {'supported': 3} warnings 0 missing intervals 0 supported missing 0
+unconditional hits/attempts (nonissues count zero, not coverage) 3 3 issued 3 supported 3
+rare20 ate issued 3 3 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 1.0 0.0 1 0.6666666666666666 -0.009159003901520552 0.02504234205971561 1.5703043600212399
+rare20 ate supported 3 3 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 1.0 0.0 1 0.6666666666666666 -0.009159003901520552 0.02504234205971561 1.5703043600212399
+rare20 ey1 labels {'supported': 3} warnings 0 missing intervals 0 supported missing 0
+unconditional hits/attempts (nonissues count zero, not coverage) 3 3 issued 3 supported 3
+rare20 ey1 issued 3 3 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 1.0 0.0 1 1.0 -0.00652675387624424 0.006940926096650845 5.270338988731889
+rare20 ey1 supported 3 3 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 1.0 0.0 1 1.0 -0.00652675387624424 0.006940926096650845 5.270338988731889
+rare20 ey0 labels {'supported': 3} warnings 0 missing intervals 0 supported missing 0
+unconditional hits/attempts (nonissues count zero, not coverage) 3 3 issued 3 supported 3
+rare20 ey0 issued 3 3 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 1.0 0.0 1 0.0 0.0026322500252764502 0.02022738578338575 0.686172625180117
+rare20 ey0 supported 3 3 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 1.0 0.0 1 0.0 0.0026322500252764502 0.02022738578338575 0.686172625180117
+scale ate labels {'supported': 3} warnings 3 missing intervals 0 supported missing 0
+unconditional hits/attempts (nonissues count zero, not coverage) 3 3 issued 3 supported 3
+scale ate issued 3 3 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 1.0 0.0 1 0.3333333333333333 -0.007785928333376324 0.033005117759726726 0.9684198849128699
+scale ate supported 3 3 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 1.0 0.0 1 0.3333333333333333 -0.007785928333376324 0.033005117759726726 0.9684198849128699
+scale ey1 labels {'supported': 3} warnings 3 missing intervals 0 supported missing 0
+unconditional hits/attempts (nonissues count zero, not coverage) 3 3 issued 3 supported 3
+scale ey1 issued 3 3 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 1.0 0.0 1 0.0 -0.013428538117259414 0.029317457972657775 1.0749226697841523
+scale ey1 supported 3 3 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 1.0 0.0 1 0.0 -0.013428538117259414 0.029317457972657775 1.0749226697841523
+scale ey0 labels {'supported': 3} warnings 3 missing intervals 0 supported missing 0
+unconditional hits/attempts (nonissues count zero, not coverage) 2 3 issued 3 supported 3
+scale ey0 issued 3 2 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 0.6666666666666666 0.2721655269759087 0.9983305478136913 0.0 -0.005642609783883035 0.00969162449247638 0.5884542664373928
+scale ey0 supported 3 2 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 0.6666666666666666 0.2721655269759087 0.9983305478136913 0.0 -0.005642609783883035 0.00969162449247638 0.5884542664373928
+scaleno ate labels {'supported': 3} warnings 1 missing intervals 0 supported missing 0
+unconditional hits/attempts (nonissues count zero, not coverage) 2 3 issued 3 supported 3
+scaleno ate issued 3 2 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 0.6666666666666666 0.2721655269759087 0.9983305478136913 0.0 -0.01995961536251946 0.052754306084421505 0.4976852319586023
+scaleno ate supported 3 2 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 0.6666666666666666 0.2721655269759087 0.9983305478136913 0.0 -0.01995961536251946 0.052754306084421505 0.4976852319586023
+scaleno ey1 labels {'supported': 3} warnings 1 missing intervals 0 supported missing 0
+unconditional hits/attempts (nonissues count zero, not coverage) 2 3 issued 3 supported 3
+scaleno ey1 issued 3 2 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 0.6666666666666666 0.2721655269759087 0.9983305478136913 0.0 -0.02040247959073227 0.05575509934969156 0.4591242812398596
+scaleno ey1 supported 3 2 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 0.6666666666666666 0.2721655269759087 0.9983305478136913 0.0 -0.02040247959073227 0.05575509934969156 0.4591242812398596
+scaleno ey0 labels {'supported': 3} warnings 1 missing intervals 0 supported missing 0
+unconditional hits/attempts (nonissues count zero, not coverage) 3 3 issued 3 supported 3
+scaleno ey0 issued 3 3 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 1.0 0.0 1 0.3333333333333333 -0.00044286422821265825 0.004642655380611407 1.2806833631437295
+scaleno ey0 supported 3 3 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 1.0 0.0 1 0.3333333333333333 -0.00044286422821265825 0.004642655380611407 1.2806833631437295
+known ate labels {'supported': 3} warnings 0 missing intervals 0 supported missing 0
+unconditional hits/attempts (nonissues count zero, not coverage) 3 3 issued 3 supported 3
+known ate issued 3 3 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 1.0 0.0 1 0.3333333333333333 0.029349518677637798 0.02743860193740592 1.2230052274263838
+known ate supported 3 3 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 1.0 0.0 1 0.3333333333333333 0.029349518677637798 0.02743860193740592 1.2230052274263838
+known ey1 labels {'supported': 3} warnings 0 missing intervals 0 supported missing 0
+unconditional hits/attempts (nonissues count zero, not coverage) 3 3 issued 3 supported 3
+known ey1 issued 3 3 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 1.0 0.0 1 0.3333333333333333 0.018338269236016225 0.025624991712138556 1.291936021891982
+known ey1 supported 3 3 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 1.0 0.0 1 0.3333333333333333 0.018338269236016225 0.025624991712138556 1.291936021891982
+known ey0 labels {'supported': 3} warnings 0 missing intervals 0 supported missing 0
+unconditional hits/attempts (nonissues count zero, not coverage) 3 3 issued 3 supported 3
+known ey0 issued 3 3 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 1.0 0.0 1 0.3333333333333333 -0.011011249441621518 0.0038821510363577965 1.4488923813698176
+known ey0 supported 3 3 coverage mcse CP99 upper mutant bias biasSE rmsSE/sd 1.0 0.0 1 0.3333333333333333 -0.011011249441621518 0.0038821510363577965 1.4488923813698176

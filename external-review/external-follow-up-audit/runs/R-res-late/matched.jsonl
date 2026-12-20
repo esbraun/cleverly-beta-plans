@@ -1,0 +1,6 @@
+{"task": "matched", "event": "start", "elapsed": 0.0032527369999968414, "ceiling": 12884901888}
+{"task": "matched", "event": "archive", "elapsed": 1.7813223429999994, "name": "arms", "args": [], "edits": ["((3,2),(5,2))", "print(f\"K={K}"]}
+{"task": "matched", "event": "draws", "elapsed": 5.276098494999985, "rows": 50000, "arms": 5, "draws": 1000, "seconds_priced": 1.633517482}
+reference=randomization seconds=0.888334527000012 K=5 p=2 rows m=10 B=1000 t=0.89s ns/(B n)=17.8 real/counted=0.59  default B would be 8000
+{"task": "matched", "event": "metrics", "elapsed": 5.280884970999978, "rss": 486465536, "counts": {"_smd_null_draws": 1}, "seconds": {"_smd_null_draws": 0.7448268010000163}, "learner_seconds_sum": 0, "learner_seconds_union": 0.0, "calls": 0, "fit_calls": 0, "fit_rows": 0, "fit_seconds": 0, "predict_calls": 0, "predict_rows": 0, "predict_seconds": 0, "predict_proba_calls": 0, "predict_proba_rows": 0, "predict_proba_seconds": 0}
+{"task": "matched", "event": "end", "elapsed": 5.280924880999976}

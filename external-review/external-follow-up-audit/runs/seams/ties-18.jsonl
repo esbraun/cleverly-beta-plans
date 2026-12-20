@@ -1,0 +1,1 @@
+{"J": 18, "rep": 0, "expected": "one possible subset per row or guard", "outcome": "probe stopped before allocation", "requests": 1, "largest": [[131072, 200], 209715200, 1], "budget": 268435456, "base": 276979712, "peak": 277884928, "seconds": 0.042824464000005946}

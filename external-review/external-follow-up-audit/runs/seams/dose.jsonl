@@ -1,0 +1,159 @@
+3.13.18 <worker>/work/library/src/cleverly/__init__.py 0.2.11
+pandas 3.1.1
+numpy 2.5.4
+scipy 1.18.1
+scikit-learn 1.9.1
+matplotlib 3.11.2
+Truth: shift .02275, curve .307 + .065*d, IDE .14, IIE .084, ITE .224
+shift TMLEResult(ate_policy[up half vs natural course]=0.0239, 95% CI [0.0061, 0.0416], n=800, method=...)
+shift
+TMLEResult(ate_policy[up half vs natural course]=0.0239, 95% CI [0.0061, 0.0416], n=800, method=...)
+                            Effect estimate (TMLE)
+==============================================================================
+Question:      contrast of each policy  Rows:                              800
+               against the reference    Dose:      mean 2.517, range [0.00439,
+               policy                                                    4.98]
+Outcome:       Y (binary)               Out-of-fold predictions:       5 folds
+Adjusted for:  W                        Outcome model:     logistic regression
+Method:        targeted maximum         Treatment model:   logistic regression
+               likelihood (TMLE)        Policy ratio:   classifier (default: a
+                                                        policy on a continuous
+                                                               or vector dose)
+==============================================================================
+                 estimate  std. error            95% CI  p-value  support
+------------------------------------------------------------------------------
+ate_policy[up      0.0239      0.0091  [0.0061, 0.0416]   0.0085  experimental
+half vs natural
+course]
+==============================================================================
+Notes:
+[1] No validation study covers this kind of fit, so cleverly marks
+    ate_policy[up half vs natural course] experimental. The numbers are
+    computed as for a validated fit; read the interval with more caution. The
+    full summary gives the reason.
+[2] The interval of ate_policy[up half vs natural course], a difference of two
+    proportions, is built from the two proportions' log-odds intervals, so it
+    need not be centred on the estimate. The p-value is the level at which the
+    interval would just reach the null value.
+                             estimand      psi      support                           support_reason support_evidence  std_err  ci_lower  ci_upper  p_value      scale interval_scale
+ate_policy[up half vs natural course] 0.023887 experimental No registered study covers this confi...                   0.00909  0.006069  0.041624 0.008538 difference          mover
+validate ValidationReport(3 rows, needs attention)
+assess AssessmentReport(17 rows, 1 need attention)
+influence InfluenceReport(ate_policy[up half vs natural course], effective rows=140.7)
+forest [('', '', ['95% confidence interval', 'No effect'], 2, 1)] []
+restored frame, summary, keys, warnings (expect True) True True True True
+loaded plot [('', '', ['95% confidence interval', 'No effect'], 2, 1)] []
+positivity AttributeError 'DiagnosticsFacade' object has no attribute 'positivity'
+refute                                Refutation tests
+==============================================================================
+Estimate tested:  ate_policy[up half    Repeats per test:                    3
+                  vs natural course] =  Result:                no pass or fail
+                  0.0239
+Tests run:        1
+====================
+confounding SimulatedConfoundingResult(ate_policy[up half vs natural course]=0.02389, 4 cells, 0 failed)
+surface    treatment_strength  outcome_strength  ... error_type message
+0                0.00              0.00  ...       None    None
+1                0.00              0.25  ...       None    None
+2                0.25              0.00  ...       None    None
+3                0.25              0.25  ...       None    None
+
+[4 rows x 10 columns]
+confounding plot [('', 'Share of units whose outcome is\nflipped (those highest on the\nsimulated cause)', [], 0, 1), ('', 'Refitted average effect (ate_policy[up half vs natural course]), qualitative', [], 0, 2)] []
+shift post-fit None
+frame unchanged (expect True) True
+dose DoseResponseResult(pairs=6, bandwidths=2, doses=3)
+dose
+DoseResponseResult(pairs=6, bandwidths=2, doses=3)
+                         Smoothed dose-response curve
+==============================================================================
+Question:    mean outcome averaged      Rows:                              800
+             over doses near each       Doses:                               3
+             declared dose              Bandwidths:                          2
+Dose range:  [0.5, 4.5]                 Out-of-fold predictions:       5 folds
+Kernel:      epanechnikov
+==============================================================================
+                             estimate   std. error           95% CI    p-value
+------------------------------------------------------------------------------
+dose_response[h=0.8,a=1]        0.396        0.039   [0.320, 0.473]    <0.0001
+dose_response[h=0.8,a=2.5]      0.543        0.034   [0.477, 0.610]    <0.0001
+dose_response[h=0.8,a=4]        0.545        0.038   [0.471, 0.619]    <0.0001
+dose_response[h=1.2,a=1]        0.391        0.038   [0.315, 0.466]    <0.0001
+dose_response[h=1.2,a=2.5]      0.512        0.028   [0.458, 0.567]    <0.0001
+dose_response[h=1.2,a=4]        0.545        0.037   [0.473, 0.617]    <0.0001
+==============================================================================
+Notes:
+[1] The bands cover all 6 rows at once with 95% probability; use them when you
+    read several rows together. The band is experimental: The registered
+    dose-response study measured this band at 10,000 multiplier draws, and
+    this band uses 2,000.
+ bandwidth  dose                   estimand      psi   support                           support_limits  std_err  ci_lower  ci_upper      p_value scale interval_scale  band_lower  band_upper  rows       kish  low_support
+       0.8   1.0   dose_response[h=0.8,a=1] 0.396405 supported One law family on a declared interval... 0.039190  0.319595  0.473216 4.738773e-24 level       identity    0.298624    0.494187   201 164.431724        False
+       0.8   2.5 dose_response[h=0.8,a=2.5] 0.543413 supported One law family on a declared interval... 0.033928  0.476915  0.609910 9.771222e-58 level       identity    0.458760    0.628066   257 223.363415        False
+       0.8   4.0   dose_response[h=0.8,a=4] 0.545129 supported One law family on a declared interval... 0.037761  0.471120  0.619139 3.052748e-47 level       identity    0.450913    0.639345   216 181.389839        False
+       1.2   1.0   dose_response[h=1.2,a=1] 0.390512 supported One law family on a declared interval... 0.038307  0.315432  0.465593 2.103437e-24 level       identity    0.294933    0.486092   263 170.841260        False
+       1.2   2.5 dose_response[h=1.2,a=2.5] 0.512306 supported One law family on a declared interval... 0.027932  0.457560  0.567052 3.894751e-75 level       identity    0.442613    0.582000   388 327.499617        False
+       1.2   4.0   dose_response[h=1.2,a=4] 0.544929 supported One law family on a declared interval... 0.036780  0.472842  0.617017 1.156140e-49 level       identity    0.453160    0.636699   272 187.489809        False
+validate ValidationReport(3 rows, passed)
+assess AssessmentReport(17 rows, 0 need attention)
+influence InfluenceReport(6 estimates, fewest effective rows=112.1, flagged=0)
+band Support(label='experimental', reason='The registered dose-response study measured this band at 10,000 multiplier draws, and this band uses 2,000.', evidence=(), row=None, limits=('One law family on a declared interval, with declared sieve learners; the default learner library is not measured.', 'Sample sizes 1,000 to 8,000.')) points ['supported', 'supported', 'supported', 'supported', 'supported', 'supported']
+notes None ('Each point is the curve averaged over a window of doses around it (a kernel of the named bandwidth), not the mean at that exact dose. The band holds for every drawn point at once, so it also holds at a bandwidth chosen after looking at this figure; a pointwise interval does not.',)
+annotations ['■', 'bandwidth 0.8', '■', 'bandwidth 1.2', 'Mean outcome if everyone were given each dose, smoothed over nearby doses']
+notes none ('Each point is the curve averaged over a window of doses around it (a kernel of the named bandwidth), not the mean at that exact dose. The band holds for every drawn point at once, so it also holds at a bandwidth chosen after looking at this figure; a pointwise interval does not.',)
+annotations ['■', 'bandwidth 0.8', '■', 'bandwidth 1.2', 'Mean outcome if everyone were given each dose, smoothed over nearby doses']
+curve [('', 'Mean outcome', ['95% pointwise interval', '95% simultaneous band'], 10, 2)] []
+restored frame, summary, keys, warnings (expect True) True True True True
+loaded plot [('', 'Mean outcome', ['95% pointwise interval', '95% simultaneous band'], 10, 2)] []
+sensitivity expect refusal DiagnosticReport(10 rows, 0 need attention)
+refute expect refusal CapabilityError diagnostic 'refute' is unavailable: no refutation test is derived for a kernel-smoothed dose-response curve: each pair is a smoothed mean outcome at a dose, the placebo, common-cause and subset references of refute are written for a contrast or an arm mean of a point treatment, and the result keeps no estimator to refit. X82 in docs/roadmap.md tracks this. No call in this package answers this request.
+dose post-fit None
+frame unchanged (expect True) True
+mediation MediationResult(functional='interventional', treated=1, control=0, estimates=6)
+mediation
+MediationResult(functional='interventional', treated=1, control=0, estimates=6)
+                              Mediation effects
+==============================================================================
+Question:    interventional direct and  Rows:                              800
+             indirect effects           Out-of-fold predictions:      10 folds
+Contrast:    1 against 0
+Mediators:   M
+Confounder:  Z
+==============================================================================
+                  estimate   std. error            95% CI    p-value
+------------------------------------------------------------------------------
+ey_med[a=1,m=1]      0.562        0.025    [0.512, 0.612]    <0.0001
+ey_med[a=1,m=0]      0.460        0.030    [0.403, 0.518]    <0.0001
+ey_med[a=0,m=0]      0.419        0.026    [0.369, 0.469]    <0.0001
+ide                  0.041        0.037   [-0.032, 0.115]     0.2704
+iie                  0.101        0.018    [0.066, 0.136]    <0.0001
+ite                  0.142        0.036    [0.072, 0.213]    <0.0001
+==============================================================================
+       estimand      psi   support  std_err  ci_lower  ci_upper       p_value      scale interval_scale
+ey_med[a=1,m=1] 0.561548 supported 0.025496  0.511576  0.611520 1.676072e-107      level       identity
+ey_med[a=1,m=0] 0.460469 supported 0.029544  0.402564  0.518374  9.087119e-55      level       identity
+ey_med[a=0,m=0] 0.419257 supported 0.025553  0.369174  0.469340  1.696094e-60      level       identity
+            ide 0.041212 supported 0.037395 -0.032081  0.114505  2.704316e-01 difference       identity
+            iie 0.101079 supported 0.018037  0.065727  0.136431  2.095716e-08 difference       identity
+            ite 0.142291 supported 0.035874  0.071980  0.212602  7.295787e-05 difference       identity
+validate ValidationReport(3 rows, passed)
+assess AssessmentReport(17 rows, 0 need attention)
+influence InfluenceReport(6 estimates, fewest effective rows=137.9, flagged=0)
+learner checks                                 Learner checks
+==============================================================================
+Estimand:  ide                          Standard error:                 0.0374
+Estimate:  0.04121                      Refits:                              0
+==================================================================
+IDE + IIE - ITE (expect 0) 0.0
+overlap [('', 'Share of units', ['Lower limit applied to g, h and r'], 2, 0)] []
+calibration [('', 'Observed rate', ['Perfect calibration'], 1, 1), ('', 'Observed rate', ['Perfect calibration'], 1, 1), ('', 'Observed rate', ['Perfect calibration'], 1, 1), ('', 'Observed rate', ['Perfect calibration'], 1, 1), ('', 'Observed rate', ['Perfect calibration'], 1, 1)] ['Calibration of predicted probabilities', 'Out-of-fold calibration slope (1 = calibrated): treatment -2.06; mediated_treatment 0.98; Intermediate model 1.00; mediated_intermediate\n0.99; Outcome model 1.01']
+curve CapabilityError curve() draws a mean outcome over arms, doses or time; a mediation fit reports three building blocks and their effects, which have no axis to draw along. Draw the blocks and effects with forest().
+balance CapabilityError covariate_balance weighs the covariates by a point-treatment fit's treatment model; a mediation fit weighs its rows by g, h and r together, and no balance of the covariates under those weights is built.
+weights CapabilityError weights() draws the cumulative inverse-probability weights of a longitudinal fit at each time point; this MediationResult has no sequential weights.
+forest [('', '', ['95% confidence interval', 'No effect'], 4, 3), ('', '', ['95% confidence interval'], 3, 3)] []
+restored frame, summary, keys, warnings (expect True) True True True True
+loaded plot [('', '', ['95% confidence interval', 'No effect'], 4, 3), ('', '', ['95% confidence interval'], 3, 3)] []
+sensitivity expect refusal DiagnosticReport(10 rows, 0 need attention)
+refute expect refusal CapabilityError diagnostic 'refute' is unavailable: no refutation test is derived for mediation effects: the placebo, common-cause and subset references of refute are written for a contrast of a point treatment, and the result keeps no estimator to refit. X82 in docs/roadmap.md tracks this. No call in this package answers this request.
+mediation post-fit None
+frame unchanged (expect True) True

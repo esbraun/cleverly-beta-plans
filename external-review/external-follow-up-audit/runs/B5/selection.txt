@@ -1,0 +1,33 @@
+reported keys {'ate_regimen[treated vs control @ t=4]': ParameterKey(alias='ate_regimen[treated vs control @ t=4]', estimand='ate_regime', axis='regimen', value='treated', reference='control', stratum=None, regimen='treated', horizon=4, cause=None, term=None, measure=None, bandwidth=None)}
+_EValueRefusal an E-value on a TimeToEvent fit reads the risk ratio of two reported risks at one horizon; choose them as estimand=(numerator, denominator) from ['ate_regimen[treated vs control @ t=4]']
+_EValueRefusal ['risk_regimen[treated @ t=4]', 'risk_regimen[control @ t=4]'] are not risks this fit reports; it reports ['ate_regimen[treated vs control @ t=4]']. On a TimeToEvent fit, pass the two reported risks at one horizon, evalue(result, ('risk_regimen[a1 @ t=2]', 'risk_regimen[a0 @ t=2]')), for the E-value of their risk ratio (kind='rr'; an odds ratio has no conversion here).
+reported keys {'risk_regimen[treated @ t=4]': ParameterKey(alias='risk_regimen[treated @ t=4]', estimand='ey_regime', axis='regimen', value='treated', reference=None, stratum=None, regimen='treated', horizon=4, cause=None, term=None, measure=None, bandwidth=None), 'risk_regimen[control @ t=4]': ParameterKey(alias='risk_regimen[control @ t=4]', estimand='ey_regime', axis='regimen', value='control', reference=None, stratum=None, regimen='control', horizon=4, cause=None, term=None, measure=None, bandwidth=None)}
+_EValueRefusal an E-value on a TimeToEvent fit reads the risk ratio of two reported risks at one horizon; choose them as estimand=(numerator, denominator) from ['risk_regimen[control @ t=4]', 'risk_regimen[treated @ t=4]']
+expect selection only for reported risks                                    E-value
+==============================================================================
+Question:  how strong a confounder      Estimate:        rr_regimen[treated vs
+           would explain away                                   control @ t=4]
+           rr_regimen[treated vs        Scale:                      risk ratio
+           control @ t=4]
+==============================================================================
+                             risk ratio    E-value
+------------------------------------------------------------------------------
+estimate                          0.688       2.27
+95% limit nearest the null        0.776       1.90
+==============================================================================
+An unmeasured confounder would need a risk ratio of 2.27 with both the
+treatment and the outcome, beyond the measured covariates, to explain away the
+estimate; 1.90 to move the interval to the null.
+Warnings:
+[1] No validation study licenses the E-value of the limit for this kind of
+    fit, so read it as descriptive.
+Notes:
+[2] The E-value is the strength at which the confounder's associations with
+    the treatment and with the outcome, taken as equal, could explain the
+    estimate away. Unequal strengths can trade off: one association may be
+    below the E-value if the other is above it.
+[3] The risk is the chance of the event by the horizon. The E-value also
+    assumes that censoring is random given the treatment and covariates, and
+    that the unmeasured confounder does not affect censoring.
+[4] No validation study covers this kind of fit. The nearest validated kind of
+    fit differs in censoring.

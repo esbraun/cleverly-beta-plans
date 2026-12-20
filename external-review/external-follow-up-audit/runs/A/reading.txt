@@ -1,0 +1,32 @@
+Published 95% CI [1.422, 1.603]. Observed (1.4222240022413184, 1.6035318140544506)
+Quickstart implies both links must reach 3.520173437411688 to explain away the estimate
+Converted risk ratio 2.0514750702659206 approximate True
+cleverly-evalue-estimate Could explain the estimate away at 3.0020881890033784 4.320615744993331
+cleverly-evalue-limit Could move the 95% limit to the null at 2.9961370153950493 3.8041354570853834
+cleverly-diagonal Equal strengths at 1.0 1.0
+cleverly-evalue-mark _child3 at 3.520173437411688 3.520173437411688
+cleverly-evalue-mark _child5 at 3.3420973571298527 3.3420973571298527
+Trade-off mentioned: False
+E-value An unmeasured confounder would need a risk ratio of 3.52 with both the treatment and the outcome, beyond the measured covariates, to explain away the estimate; 3.34 to move the interval to the null. ============================================================================== Checks check result finding -------------------------------
+Comparator: standalone report
+                                   E-value
+==============================================================================
+Question:  how strong a confounder      Estimate:                          ate
+           would explain away ate       Scale:      mean difference, converted
+==============================================================================
+                             risk ratio    E-value
+------------------------------------------------------------------------------
+estimate                          2.051       3.52
+95% limit nearest the null        1.965       3.34
+==============================================================================
+An unmeasured confounder would need a risk ratio of 3.52 with both the
+treatment and the outcome, beyond the measured covariates, to explain away the
+estimate; 3.34 to move the interval to the null.
+Notes:
+[1] The E-value is the strength at which the confounder's associations with
+    the treatment and with the outcome, taken as equal, could explain the
+    estimate away. Unequal strengths can trade off: one association may be
+    below the E-value if the other is above it.
+[2] The mean difference was divided by the outcome's standard deviation and
+    converted to a risk ratio through an odds ratio; each step is an
+    approximation.

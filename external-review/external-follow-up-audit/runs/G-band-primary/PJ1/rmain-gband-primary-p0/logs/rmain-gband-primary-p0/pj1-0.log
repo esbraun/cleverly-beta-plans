@@ -1,0 +1,10 @@
+{"job":"rmain-gband-primary-p0","meta":{"cell":"PJ1","checks":{"eligibility":true,"flipped":true,"p_boundary":true,"pilot_gate":true,"plant_cutoffs":2,"size_cutoffs":4,"synthetic_readings":15,"trigger":true},"origin":"83b6258843cb6f82e8f94d73522afc02c7c37b90","packages":{"cleverly":"0.2.11","numpy":"2.5.4","pandas":"3.1.1","scikit-learn":"1.9.1","scipy":"1.18.1"},"phase":"primary","pin":"e42b72ba6b8aea7dde178f4c02ab8eb85654a62e","primary_sha":null,"python":"3.13.18","schema":1,"stage_targets":"both","suite":"12e173953dbce88bc15ad8169454fcc568f30a77a44940328b1289ca0238b203","threads":1},"revision":"83b6258843cb6f82e8f94d73522afc02c7c37b90","verify":false,"window":[0,1250]}
+{"restored":0,"restored_failures":0}
+{"count":179,"elapsed_s":540.36148025,"failures":0,"lane":1,"peak_kib":311652}
+{"count":179,"elapsed_s":563.825273621,"failures":0,"lane":0,"peak_kib":313492}
+{"count":178,"elapsed_s":570.535800213,"failures":0,"lane":5,"peak_kib":309640}
+{"count":179,"elapsed_s":582.264259927,"failures":0,"lane":2,"peak_kib":311864}
+{"count":178,"elapsed_s":601.807140335,"failures":0,"lane":4,"peak_kib":311996}
+{"count":178,"elapsed_s":603.827877562,"failures":0,"lane":6,"peak_kib":309812}
+{"count":179,"elapsed_s":612.025050914,"failures":0,"lane":3,"peak_kib":313800}
+{"peak_kib":268344,"published":1250}

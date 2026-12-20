@@ -1,0 +1,63 @@
+# Threshold precision in the final fixed-input replay
+
+I confirm both display problems. I recommend **R-129 S3** for two summary rows that have different evidence labels yet print the same identifying value, and **R-130 S4** for a rounded setting in an otherwise actionable support reason. The decision logic passed the three fixed-input checks. No evidence here supports a new calibration, numerical or coverage finding. This is a static review of [the worker record](../runs/wave-finalslice-all.txt), [declared inputs](../R-final-slice.md), [command](../briefs/R-final-slice.md#assignment), source and deposited receipts. No new runs.
+
+The worker used library `e42b72ba6b8aea7dde178f4c02ab8eb85654a62e` and plans `0feb96db17612c3aeb6f8e451db7b075c64a2fa2`. The three outputs have completion markers, task and GNU time status 0 and empty stderr. All three original setups call `warnings.simplefilter("ignore")`. [Replay](../probes/R/final_slice.py#L51-L58) scopes that filter to the archived code, which includes the missing and propensity loops and the gamma base fit. The separate gamma grid calls follow after that filter is restored. A printed summary warning does not establish emission of a Python warning. The following judgements apply [protocol §§4, 5 and 9](../../external-follow-up-audit.md).
+
+## R-129 · Marginal sensitivity strengths
+
+**Promise and observed result.** The [user guide][guide] says “the summary marks the interval at a larger `gamma` as descriptive”. The [technical reference][technical] describes per-value licensing. [X176 p06][p06] supplies the seed-0 Gaussian ATE, 8,000 rows, 20 covariates, five folds, linear outcome and logistic treatment fits. The [driver](../probes/R/final_slice.py#L86-L100) retains that fit, reads the individual rows and adds `res.sensitivity.marginal_bounds(gamma=(1.5, 1.500001))`. The [original grids](../runs/R-final-slice/gamma.jsonl#L4-L98) license 1.5 and leave 3 and 6 descriptive when present, including the singleton 6. The printed mutation is a counterfactual list of rows that would be mislicensed if the first flag were copied.
+
+[The threshold pair](../runs/R-final-slice/gamma.jsonl#L99-L133) isolates the issue.
+
+| Surface | Recorded result |
+| --- | --- |
+| Row and reading | 1.5 has True, True, L2. 1.500001 has False, False, L0. The second reading nevertheless says “strength 1.5 (above 1.5)”. |
+| Frame | Distinct 1.500000 and 1.500001, opposite `limit_licensed` flags. Lower limits 0.634773 and 0.634772 at the printed precision. |
+| Summary | Two identical lines headed 1.5 with range 0.681 to 1.326 and interval [0.635, 1.372]. No per-line flag. The two breakdown rows say “none up to 1.5” and give 1.5 as the last exclusion. The actual maximum is 1.500001. Neither interval includes zero. |
+| Summary warning | Explicitly names **1.500001** as descriptive. It cannot be matched to a distinct printed gamma in the table by value alone. |
+
+**Mechanism.** [Grid normalization][grid] sorts unique inputs. [Per-value resolution][resolve] sets `strength=value` and [the row][row] retains the float and decision. [SH scope][sh] uses [1.5][cap]. The [comparison][compare] is `fit.strength > self.strength_max * (1.0 + 1e-9)`. The excess here easily clears tolerance. The same code uses `{fit.strength:.4g}` for the [formal L0 reason][reason]. [Summary code][summary] separately uses `{row.gamma:g}` and `:g` for the breakdown, six significant digits by default, but `{value:.10g}` for the mixed-grid warning. The raw gamma remains in each Cell. Full detail also pulls the formal sentences into Settings and the one-line representation uses `:g` for endpoints, by [source][full]. The receipt prints the default summary. The [existing SH2 unit test][test] checks flags, the frame and the precise warning using this gap. It does not establish visible row separation.
+
+**Adjudication.** The strongest case for S4 is the unusual spacing, correct exact warning, sorted order, correct flags and negligible difference in printed bounds. I favor S3 because the summary loses the distinction identifying which interval the study covers, and the formal evidence sentence explicitly conflicts with the displayed threshold. An analyst can recover it from the frame or their submitted grid. No false licence, missed warning or changed null decision was observed. [X176-F1](../../library-audit-2026-12-06/findings/X176-F1.md) concerned a single grid-wide licence. Its original failure is resolved. Keep the sentence, table and breakdown together as one residual display issue. Preserve enough digits to distinguish adjacent inputs across the table, warning, breakdown and reason, and check printed values as well as raw flags.
+
+## R-130 · Missingness floor and treatment-bound comparison
+
+**Promise and observed result.** [Settings][settings] identifies the 0.01 floor. [Reading output][output] identifies the support reason as the explanation users can inspect and export. [X182 p15](../../library-audit-2026-12-06/evidence/X182/probes/p15_nuisance_bound_label.py) uses 2,000 observations, data and fit seeds 0, logistic regressions, binary missing outcome and estimated observation probability. The [driver](../probes/R/final_slice.py#L170-L182) adds `nuisance_bound=0.010001` and prints `e.support.reason` alongside the originally requested value.
+
+* [At 0.01](../runs/R-final-slice/missing.jsonl#L5-L8), the T25 in-sample and T26.binary cross-fitted results are already experimental for sparse arm support alone, about 10 versus 160 and 11 versus 20 effective rows respectively. The control is eligible on the floor dimension alone.
+* [At 0.010001](../runs/R-final-slice/missing.jsonl#L17-L21), both retain those arm reasons and add “nuisance_bound=0.01, above the floor 0.01 every study ran”. The advice remains “Keep nuisance_bound at 0.01 or below”. The two ATEs still **print** 0.1317 and 0.1304, respectively, as in the control. Exact equality, floor activation on individual predictions and any interval change are unmeasured.
+* [At 0.1 and 0.3](../runs/R-final-slice/missing.jsonl#L9-L16), both fits correctly name the changed floor. The 0.3 cross-fitted result has the floor reason alone. The 0.114 share is the fraction of true observation probabilities below 0.3, unrelated to the fraction of fitted probabilities below 0.010001.
+
+**Mechanism and severity.** [The comparison][floor] exempts floors at or below `0.01 * (1 + 1e-9)` and absent mechanisms. The floor here is outside tolerance, but `{floor:.4g}` produces 0.01. [The wrapper][wrapper] supplies the numeric floor and data flags. [Support construction][build] appends the reason and [experimental exports][export] copy the text. The measured problem is in a public reason, with no evidence of a separate warning being issued or withheld. [The tolerance test][toltest] addresses much smaller deviations. The reason can make a user think the default itself triggered the condition. S4 fits the localized precision issue because the input is known, the correct threshold and remedy remain explicit, and the displayed labels are conservative for independent reasons. No clear S3 loss of the ability to distinguish different verdicts is demonstrated in these fits. Prefer enough precision to preserve the strict comparison. [X182-F7](../../library-audit-2026-12-06/findings/X182-F7.md) was about wrongly supported narrowed floors. That defect did not recur.
+
+**Propensity control.** [X182 p12](../../library-audit-2026-12-06/evidence/X182/probes/p12_g_bounds_label.py) uses n = 4,000, data seed 0 and fit seed 1. [All 16 decisions](../runs/R-final-slice/propensity.jsonl#L4-L37) are consistent with the [documented conjunction][bounds]. Auto and (0.01, 0.99) have only arm-support reasons. At (0.025, 0.975) T02.binary is supported and T01.binary has truncation and arm reasons. Both split choices have truncation reasons at the other five settings, including (0.01, 0.95). The stacked `unmeasured_truncation` qualifier uses [a separate reference][qualifier] and does not by itself determine the label. [X182-F5](../../library-audit-2026-12-06/findings/X182-F5.md) did not recur in these fixed inputs. Its simulation is outside the receipt.
+
+An **unrun source-level variant** illustrates the same rendering risk. For the p12 cross-fitted ATE, change just the [studied T02.binary pair][studied] to (0.025001, 0.975) as the requested pair. [The point path][point] compares with the studied pair and [auto][auto]. The proposed lower endpoint exceeds 0.025 even after relative tolerance. Auto has lower endpoint below 0.025 since `sqrt(4000) > 60` and `log(4000) > 8`. [The reason builder][pair] therefore reaches `_bound_text`, which uses `.4g` on each side and would print (0.025, 0.975) narrower than (0.025, 0.975). This is a derivation for the reason builder only. None of the 16 recorded fits used this pair. Cover this under the same support formatting recommendation, without a third finding. I found no other current EFA entry covering these renderers.
+
+[p06]: https://github.com/esbraun/cleverly-beta-plans/blob/79d694a8330d0dad68c04386e439529fc579a974/rows/X176/probes/p06_sh_license_gamma.py
+[guide]: https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/user-guide/sensitivity.md#L410-L419
+[technical]: https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/validation-methods.md#L3672-L3681
+[grid]: https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/sensitivity/marginal.py#L1274-L1279
+[resolve]: https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/sensitivity/marginal.py#L1618-L1660
+[row]: https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/sensitivity/marginal.py#L1837-L1850
+[sh]: https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/validation/_interpretation.py#L2667-L2700
+[cap]: https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/validation/_interpretation.py#L2440
+[compare]: https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/validation/_interpretation.py#L1136-L1144
+[reason]: https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/validation/_interpretation.py#L3089-L3105
+[summary]: https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/sensitivity/_summaries.py#L1078-L1171
+[full]: https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/sensitivity/_summaries.py#L1191-L1228
+[test]: https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/tests/unit/test_marginal_sensitivity.py#L697-L726
+[settings]: https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/user-guide/settings.md#L103
+[output]: https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/user-guide/reading-output.md#L277-L286
+[floor]: https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/_support.py#L4005-L4055
+[wrapper]: https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/_support.py#L4088-L4136
+[build]: https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/_support.py#L3481-L3509
+[export]: https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/inference/influence.py#L2718-L2726
+[toltest]: https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/tests/unit/test_truncation_label.py#L561-L567
+[bounds]: https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/point-treatment-tmle.md#L849-L850
+[qualifier]: https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/_inference_status.py#L684-L704
+[studied]: https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/_support_rows.py#L9134-L9169
+[point]: https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/_support.py#L3983-L3998
+[auto]: https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/utils/bounds.py#L140-L179
+[pair]: https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/_support.py#L3581-L3661

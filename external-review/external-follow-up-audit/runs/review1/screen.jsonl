@@ -1,0 +1,25 @@
+<worker>/work/library/src/cleverly/__init__.py 1.9.1 metadata routing False
+weights None
+direct sklearn max probability difference, expect 0 0.0
+flat expect fit and same ATE as flat
+observed ATE 0.14994565023465722
+bare screened expect fit 
+observed ATE 0.14994526441181966
+flat screened expect fit and same ATE as flat
+observed ValueError Pipeline.fit does not accept the sample_weight parameter. You can pass parameters to specific steps of your pipeline using the stepname__parameter format, e.g. `Pipeline.fit(X, y, logisticregression__sample_weight=sample_weight)`.
+[('_nuisance.py', 1597), ('_nuisance.py', 1504), ('_nuisance.py', 2116), ('_fitting.py', 709), ('base.py', 1403), ('pipeline.py', 645), ('base.py', 1403), ('pipeline.py', 631), ('pipeline.py', 424)]
+nested unscreened expect fit and same ATE as flat
+observed ValueError Pipeline.fit does not accept the sample_weight parameter. You can pass parameters to specific steps of your pipeline using the stepname__parameter format, e.g. `Pipeline.fit(X, y, logisticregression__sample_weight=sample_weight)`.
+[('_nuisance.py', 1597), ('_nuisance.py', 1504), ('_nuisance.py', 2116), ('_fitting.py', 709), ('base.py', 1403), ('pipeline.py', 645), ('base.py', 1403), ('pipeline.py', 631), ('pipeline.py', 424)]
+weights w
+direct sklearn max probability difference, expect 0 0.0
+flat expect fit and same ATE as flat
+observed ATE 0.150151576316444
+bare screened expect fit 
+observed ATE 0.15015280321347213
+flat screened expect fit and same ATE as flat
+observed ValueError Pipeline.fit does not accept the sample_weight parameter. You can pass parameters to specific steps of your pipeline using the stepname__parameter format, e.g. `Pipeline.fit(X, y, logisticregression__sample_weight=sample_weight)`.
+[('_nuisance.py', 1597), ('_nuisance.py', 1504), ('_nuisance.py', 2116), ('_fitting.py', 709), ('base.py', 1403), ('pipeline.py', 645), ('base.py', 1403), ('pipeline.py', 631), ('pipeline.py', 424)]
+nested unscreened expect fit and same ATE as flat
+observed ValueError Pipeline.fit does not accept the sample_weight parameter. You can pass parameters to specific steps of your pipeline using the stepname__parameter format, e.g. `Pipeline.fit(X, y, logisticregression__sample_weight=sample_weight)`.
+[('_nuisance.py', 1597), ('_nuisance.py', 1504), ('_nuisance.py', 2116), ('_fitting.py', 709), ('base.py', 1403), ('pipeline.py', 645), ('base.py', 1403), ('pipeline.py', 631), ('pipeline.py', 424)]

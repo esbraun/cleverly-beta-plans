@@ -1,0 +1,4 @@
+{"chunks": 360, "event": "inventory", "ordered_digest": "9f4318a02b54499bf97b8057b9abc37afff2e69073184ecbc131388390b0bb75", "read_sha256": "359d6c9c97d777b07c06fcb75c03dc2496f4d09c5714003bce5225ea449dc834", "refused_folds": {"73166541": 0, "73167949": 4, "73170721": 0, "73173193": 4, "73180257": 2}, "returned": {"dense": 2000, "tail": 15995}, "warnings": 0}
+{"b": 27, "direct": true, "event": "decision", "h": 15095, "hits": 14922, "m": 15995, "near": false, "target": "blip[A1:1:intercept]", "truth": 2}
+{"b": 27, "direct": true, "event": "decision", "h": 15095, "hits": 14908, "m": 15995, "near": false, "target": "blip[A2:1:A1]", "truth": 0.7}
+{"agreement": true, "attempts": 18000, "decisions": 2, "event": "complete"}

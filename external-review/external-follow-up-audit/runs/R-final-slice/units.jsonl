@@ -1,0 +1,188 @@
+plans 0feb96db17612c3aeb6f8e451db7b075c64a2fa2 task units
+X178-F3 expect every relative fluctuation score in outcome units. Check validate/assess against the solver records at both c values.
+source p01_score_units abe85d8341e9d9f88061e57ede515184afa92113
+c=0.001 span=0.01401 mean         fluctuation      score=1.290e-19 thr=1.006e-09 ratio=1.282e-10 init=2.977e-06
+c=0.001 span=0.01401 ate          influence curve  score=7.407e-19 thr=1.006e-09 ratio=7.361e-10 init=nan
+   raw fluct score vector [1.59594560e-18 9.20791221e-18] scale [0.99901173 1.00119956]
+units 0.001 mean expected 1.290292001572918e-19 observed 1.290292001572918e-19 threshold 1.0062558225432065e-09 expected pass True observed True mutation omitted span 9.207912210484892e-18 True
+c=1 span=14.01 mean         fluctuation      score=1.611e-16 thr=1.006e-06 ratio=1.601e-10 init=2.977e-03
+c=1 span=14.01 ate          influence curve  score=7.336e-16 thr=1.006e-06 ratio=7.291e-10 init=nan
+   raw fluct score vector [3.31679129e-18 1.14977472e-17] scale [0.99901173 1.00119956]
+units 1.0 mean expected 1.6111634111577432e-16 observed 1.6111634111577432e-16 threshold 1.0062558225432063e-06 expected pass True observed True mutation omitted span 1.1497747198774278e-17 True
+c=1000 span=1.401e+04 mean         fluctuation      score=1.667e-13 thr=1.006e-03 ratio=1.656e-10 init=2.977e+00
+c=1000 span=1.401e+04 ate          influence curve  score=1.455e-14 thr=1.006e-03 ratio=1.446e-11 init=nan
+   raw fluct score vector [4.19109192e-18 1.18932642e-17] scale [0.99901173 1.00119956]
+units 1000.0 mean expected 1.6665866546314857e-13 observed 1.6665866546314857e-13 threshold 0.0010062558225432065 expected pass True observed True mutation omitted span 1.1893264151296989e-17 True
+source p02_score_units_witness c18b3fefcf1f0bc3b411c05b91a1cdbcce2ae168
+c=1e-06 span=1.401e-05 mean   fluctuation      score=7.157e-16 thr=1.357e-12 passed=True
+c=1e-06 span=1.401e-05 ate    influence curve  score=6.723e-16 thr=1.357e-12 passed=True
+   stored score [5.10716183e-11 3.09490070e-12] x span -> [7.15659523e-16 4.33684154e-17]
+units 1e-06 mean expected 7.156595227974744e-16 observed 7.156595227974744e-16 threshold 1.3571052065533177e-12 expected pass True observed True mutation omitted span 5.107161828860063e-11 False
+c=1e-05 span=0.0001401 mean   fluctuation      score=7.157e-15 thr=1.357e-11 passed=True
+c=1e-05 span=0.0001401 ate    influence curve  score=6.723e-15 thr=1.357e-11 passed=True
+   stored score [5.10717175e-11 3.09490161e-12] x span -> [7.15660913e-15 4.33684282e-16]
+units 1e-05 mean expected 7.156609132402493e-15 observed 7.156609132402493e-15 threshold 1.3571052065533178e-11 expected pass True observed True mutation omitted span 5.1071717514783453e-11 False
+c=0.001 span=0.01401 mean   fluctuation      score=7.157e-13 thr=1.357e-09 passed=True
+c=0.001 span=0.01401 ate    influence curve  score=6.723e-13 thr=1.357e-09 passed=True
+   stored score [5.10716379e-11 3.09489857e-12] x span -> [7.15659797e-13 4.33683856e-14]
+units 0.001 mean expected 7.15659796996679e-13 observed 7.15659796996679e-13 threshold 1.3571052065533181e-09 expected pass True observed True mutation omitted span 5.107163785628144e-11 True
+c=1 span=14.01 mean   fluctuation      score=7.157e-10 thr=1.357e-06 passed=True
+c=1 span=14.01 ate    influence curve  score=6.723e-10 thr=1.357e-06 passed=True
+   stored score [5.10716649e-11 3.09490189e-12] x span -> [7.15660176e-10 4.33684321e-11]
+units 1.0 mean expected 7.156601758194098e-10 observed 7.156601758194098e-10 threshold 1.357105206553318e-06 expected pass True observed True mutation omitted span 5.107166489021209e-11 True
+c=1000 span=1.401e+04 mean   fluctuation      score=7.157e-07 thr=1.357e-03 passed=True
+c=1000 span=1.401e+04 ate    influence curve  score=6.723e-07 thr=1.357e-03 passed=True
+   stored score [5.10715979e-11 3.09489673e-12] x span -> [7.15659237e-07 4.33683598e-08]
+units 1000.0 mean expected 7.156592369545271e-07 observed 7.156592369545271e-07 threshold 0.0013571052065533178 expected pass True observed True mutation omitted span 5.1071597889987275e-11 True
+c=100000 span=1.401e+06 mean   fluctuation      score=7.157e-05 thr=1.357e-01 passed=True
+c=100000 span=1.401e+06 ate    influence curve  score=6.723e-05 thr=1.357e-01 passed=True
+   stored score [5.10715928e-11 3.09489545e-12] x span -> [7.15659165e-05 4.33683419e-06]
+units 100000.0 mean expected 7.156591653661709e-05 observed 7.156591653661709e-05 threshold 0.13571052065533176 expected pass True observed True mutation omitted span 5.107159278122664e-11 True
+fixed bounds variant, cross-fitting False
+c=1e-06 span=0.0001 mean   fluctuation      score=5.924e-15 thr=1.357e-12 passed=True
+c=1e-06 span=0.0001 ate    influence curve  score=5.443e-15 thr=1.357e-12 passed=True
+   stored score [-5.9243728e-11 -4.8178843e-12] x span -> [-5.9243728e-15 -4.8178843e-16]
+units 1e-06 mean expected 5.924372796202794e-15 observed 5.924372796202794e-15 threshold 1.3571086785579818e-12 expected pass True observed True mutation omitted span 5.924372796202795e-11 False
+c=1e-05 span=0.001 mean   fluctuation      score=5.924e-14 thr=1.357e-11 passed=True
+c=1e-05 span=0.001 ate    influence curve  score=5.443e-14 thr=1.357e-11 passed=True
+   stored score [-5.92437268e-11 -4.81788354e-12] x span -> [-5.92437268e-14 -4.81788354e-15]
+units 1e-05 mean expected 5.924372682751881e-14 observed 5.924372682751881e-14 threshold 1.3571086785579819e-11 expected pass True observed True mutation omitted span 5.92437268275188e-11 False
+c=0.001 span=0.1 mean   fluctuation      score=5.924e-12 thr=1.357e-09 passed=True
+c=0.001 span=0.1 ate    influence curve  score=5.443e-12 thr=1.357e-09 passed=True
+   stored score [-5.92438807e-11 -4.81790191e-12] x span -> [-5.92438807e-12 -4.81790191e-13]
+units 0.001 mean expected 5.924388072372882e-12 observed 5.924388072372882e-12 threshold 1.3571086785579822e-09 expected pass True observed True mutation omitted span 5.924388072372881e-11 True
+c=1 span=100 mean   fluctuation      score=5.924e-09 thr=1.357e-06 passed=True
+c=1 span=100 ate    influence curve  score=5.443e-09 thr=1.357e-06 passed=True
+   stored score [-5.92437268e-11 -4.81788384e-12] x span -> [-5.92437268e-09 -4.81788384e-10]
+units 1.0 mean expected 5.924372683315666e-09 observed 5.924372683315666e-09 threshold 1.357108678557982e-06 expected pass True observed True mutation omitted span 5.924372683315666e-11 True
+c=1000 span=1e+05 mean   fluctuation      score=5.924e-06 thr=1.357e-03 passed=True
+c=1000 span=1e+05 ate    influence curve  score=5.443e-06 thr=1.357e-03 passed=True
+   stored score [-5.92438719e-11 -4.81790080e-12] x span -> [-5.92438719e-06 -4.81790080e-07]
+units 1000.0 mean expected 5.924387191133356e-06 observed 5.924387191133356e-06 threshold 0.001357108678557982 expected pass True observed True mutation omitted span 5.924387191133356e-11 True
+c=100000 span=1e+07 mean   fluctuation      score=5.924e-04 thr=1.357e-01 passed=True
+c=100000 span=1e+07 ate    influence curve  score=5.443e-04 thr=1.357e-01 passed=True
+   stored score [-5.92438712e-11 -4.81790127e-12] x span -> [-5.92438712e-04 -4.81790127e-05]
+units 100000.0 mean expected 0.0005924387120009693 observed 0.0005924387120009693 threshold 0.13571086785579822 expected pass True observed True mutation omitted span 5.924387120009693e-11 True
+fixed bounds variant, cross-fitting True
+c=1e-06 span=0.0001 mean   fluctuation      score=4.716e-15 thr=1.362e-12 passed=True
+c=1e-06 span=0.0001 ate    influence curve  score=4.633e-15 thr=1.362e-12 passed=True
+   stored score [4.71570044e-11 8.30014883e-13] x span -> [4.71570044e-15 8.30014883e-17]
+units 1e-06 mean expected 4.715700437497687e-15 observed 4.715700437497687e-15 threshold 1.361954445335515e-12 expected pass True observed True mutation omitted span 4.7157004374976873e-11 False
+c=1e-05 span=0.001 mean   fluctuation      score=4.716e-14 thr=1.362e-11 passed=True
+c=1e-05 span=0.001 ate    influence curve  score=4.633e-14 thr=1.362e-11 passed=True
+   stored score [4.71570051e-11 8.30014699e-13] x span -> [4.71570051e-14 8.30014699e-16]
+units 1e-05 mean expected 4.7157005096621836e-14 observed 4.7157005096621836e-14 threshold 1.3619544453355154e-11 expected pass True observed True mutation omitted span 4.7157005096621835e-11 False
+c=0.001 span=0.1 mean   fluctuation      score=4.716e-12 thr=1.362e-09 passed=True
+c=0.001 span=0.1 ate    influence curve  score=4.633e-12 thr=1.362e-09 passed=True
+   stored score [4.71569876e-11 8.30012432e-13] x span -> [4.71569876e-12 8.30012432e-14]
+units 0.001 mean expected 4.715698758632308e-12 observed 4.715698758632308e-12 threshold 1.361954445335515e-09 expected pass True observed True mutation omitted span 4.7156987586323074e-11 True
+c=1 span=100 mean   fluctuation      score=4.716e-09 thr=1.362e-06 passed=True
+c=1 span=100 ate    influence curve  score=4.633e-09 thr=1.362e-06 passed=True
+   stored score [4.71569885e-11 8.30014332e-13] x span -> [4.71569885e-09 8.30014332e-11]
+units 1.0 mean expected 4.715698853413261e-09 observed 4.715698853413261e-09 threshold 1.3619544453355151e-06 expected pass True observed True mutation omitted span 4.715698853413261e-11 True
+c=1000 span=1e+05 mean   fluctuation      score=4.716e-06 thr=1.362e-03 passed=True
+c=1000 span=1e+05 ate    influence curve  score=4.633e-06 thr=1.362e-03 passed=True
+   stored score [4.71569901e-11 8.30014137e-13] x span -> [4.71569901e-06 8.30014137e-08]
+units 1000.0 mean expected 4.715699013636658e-06 observed 4.715699013636658e-06 threshold 0.001361954445335515 expected pass True observed True mutation omitted span 4.715699013636658e-11 True
+c=100000 span=1e+07 mean   fluctuation      score=4.716e-04 thr=1.362e-01 passed=True
+c=100000 span=1e+07 ate    influence curve  score=4.633e-04 thr=1.362e-01 passed=True
+   stored score [4.71570062e-11 8.30014727e-13] x span -> [4.71570062e-04 8.30014727e-06]
+units 100000.0 mean expected 0.00047157006154803163 observed 0.00047157006154803163 threshold 0.1361954445335515 expected pass True observed True mutation omitted span 4.715700615480316e-11 True
+source p12_score_units_drtmle a331f789f484804735799756a361c8c32f7fe815
+c=0.001 mean                   score=1.427e-19 thr=5.582e-09 init=7.409e-09
+c=0.001 mean (mechanism)       score=5.480e-13 thr=5.582e-09 init=5.480e-13
+c=0.001 mean (reduced)         score=2.818e-21 thr=5.582e-09 init=2.038e-06
+c=0.001 mean (D*_g)[0]         score=9.092e-14 thr=5.582e-09 init=nan
+c=0.001 mean (D*_g)[0] identity score=7.813e-21 thr=1.000e-12 init=nan
+c=0.001 mean (D*_Q)[0]         score=-1.506e-21 thr=5.582e-09 init=nan
+c=0.001 mean (D*_Q)[0] identity score=-1.312e-21 thr=1.000e-12 init=nan
+c=0.001 mean (D*_g)[1]         score=-5.480e-13 thr=5.582e-09 init=nan
+c=0.001 mean (D*_g)[1] identity score=1.525e-20 thr=1.000e-12 init=nan
+c=0.001 mean (D*_Q)[1]         score=0.000e+00 thr=5.582e-09 init=nan
+c=0.001 mean (D*_Q)[1] identity score=1.694e-21 thr=1.000e-12 init=nan
+c=0.001 ate                    score=6.389e-13 thr=5.582e-09 init=nan
+units 0.001 mean expected 1.427078945677592e-19 observed 1.427078945677592e-19 threshold 5.581889274434313e-09 expected pass True observed True mutation omitted span 1.0519363158323358e-17 True
+units 0.001 mean (mechanism) expected 5.479505066776323e-13 observed 5.479505066776323e-13 threshold 5.581889274434313e-09 expected pass True observed True mutation omitted span 4.0390830444159144e-11 True
+units 0.001 mean (reduced) expected 2.8181514469804032e-21 observed 2.8181514469804032e-21 threshold 5.581889274434313e-09 expected pass True observed True mutation omitted span 2.0773313624822264e-19 True
+c=1 mean                   score=3.615e-17 thr=5.582e-06 init=7.409e-06
+c=1 mean (mechanism)       score=5.480e-10 thr=5.582e-06 init=5.480e-10
+c=1 mean (reduced)         score=3.318e-18 thr=5.582e-06 init=2.038e-03
+c=1 mean (D*_g)[0]         score=9.092e-11 thr=5.582e-06 init=nan
+c=1 mean (D*_g)[0] identity score=-1.224e-18 thr=1.357e-11 init=nan
+c=1 mean (D*_Q)[0]         score=-3.012e-18 thr=5.582e-06 init=nan
+c=1 mean (D*_Q)[0] identity score=-3.059e-19 thr=1.357e-11 init=nan
+c=1 mean (D*_g)[1]         score=-5.480e-10 thr=5.582e-06 init=nan
+c=1 mean (D*_g)[1] identity score=2.071e-18 thr=1.357e-11 init=nan
+c=1 mean (D*_Q)[1]         score=7.531e-19 thr=5.582e-06 init=nan
+c=1 mean (D*_Q)[1] identity score=-1.883e-18 thr=1.357e-11 init=nan
+c=1 ate                    score=6.389e-10 thr=5.582e-06 init=nan
+units 1.0 mean expected 3.6147646117427134e-17 observed 3.6147646117427134e-17 threshold 5.581889274434312e-06 expected pass True observed True mutation omitted span 2.6645352591003758e-18 True
+units 1.0 mean (mechanism) expected 5.479505273872211e-10 observed 5.479505273872211e-10 threshold 5.581889274434312e-06 expected pass True observed True mutation omitted span 4.03908319707158e-11 True
+units 1.0 mean (reduced) expected 3.3182409521856936e-18 observed 3.3182409521856936e-18 threshold 5.581889274434312e-06 expected pass True observed True mutation omitted span 2.445960101127298e-19 True
+c=1000 mean                   score=8.171e-14 thr=5.582e-03 init=7.409e-03
+c=1000 mean (mechanism)       score=5.480e-07 thr=5.582e-03 init=5.480e-07
+c=1000 mean (reduced)         score=7.060e-15 thr=5.582e-03 init=2.038e+00
+c=1000 mean (D*_g)[0]         score=9.092e-08 thr=5.582e-03 init=nan
+c=1000 mean (D*_g)[0] identity score=-4.518e-15 thr=1.357e-08 init=nan
+c=1000 mean (D*_Q)[0]         score=-2.071e-15 thr=5.582e-03 init=nan
+c=1000 mean (D*_Q)[0] identity score=1.183e-15 thr=1.357e-08 init=nan
+c=1000 mean (D*_g)[1]         score=-5.480e-07 thr=5.582e-03 init=nan
+c=1000 mean (D*_g)[1] identity score=2.071e-15 thr=1.357e-08 init=nan
+c=1000 mean (D*_Q)[1]         score=-5.272e-15 thr=5.582e-03 init=nan
+c=1000 mean (D*_Q)[1] identity score=-1.789e-15 thr=1.357e-08 init=nan
+c=1000 ate                    score=6.389e-07 thr=5.582e-03 init=nan
+units 1000.0 mean expected 8.170874174460093e-14 observed 8.170874174460093e-14 threshold 0.005581889274434313 expected pass True observed True mutation omitted span 6.022959908591474e-18 True
+units 1000.0 mean (mechanism) expected 5.479505319056771e-07 observed 5.479505319056771e-07 threshold 0.005581889274434313 expected pass True observed True mutation omitted span 4.039083230378271e-11 True
+units 1000.0 mean (reduced) expected 7.060087132309988e-15 observed 7.060087132309988e-15 threshold 0.005581889274434313 expected pass True observed True mutation omitted span 5.204170427930421e-19 True
+source p13_score_false_failure 9747e04da23713b3e86dcb521e464008d194497f
+c 1e-05
+             check     status                                                                                                                                                                                             detail next_steps
+0  score_equations     passed                                                                                                                                            2 score row(s); worst abs(score) / threshold = 0.000527           
+1          support  completed          maximum truncated fraction 0.0%; minimum effective-sample-size ratio 97.5%; group load: mean:h0 953.8/2000 Kish-equivalent mask rows (47.7%; 47.7% all; draw 01 of 01); not estimator ESS           
+2  nuisance_models  completed  2 nuisance model report(s) are available; experimental: No registered study covers this configuration. Nearest row: T01.continuous (canonical-tmle), differing on options (targeting='one_step').           
+        surface                  check          status                                                                                                                                                                                                                                                                  detail
+0    validation        score_equations          passed                                                                                                                                                                                                                 2 score row(s); worst abs(score) / threshold = 0.000527
+1    validation                support       completed                                                                               maximum truncated fraction 0.0%; minimum effective-sample-size ratio 97.5%; group load: mean:h0 953.8/2000 Kish-equivalent mask rows (47.7%; 47.7% all; draw 01 of 01); not estimator ESS
+2    validation        nuisance_models       completed                                                                       2 nuisance model report(s) are available; experimental: No registered study covers this configuration. Nearest row: T01.continuous (canonical-tmle), differing on options (targeting='one_step').
+3   diagnostics            corrections  not_applicable                                                                                                                                                                                                                    the fitted method does not use the correction system
+4   diagnostics       truncation_curve        deferred                                                                                                                                                                                            not run by default because it retargets the fit; pass include_retargets=True
+5   diagnostics                 refute        deferred                                                                                                                                                                                               not run by default because it refits the models; pass include_refits=True
+6   diagnostics               learners        deferred                                                                                                                                                                                       needs an explicit checks argument, which a combined report has no basis to choose
+7   sensitivity    omitted_confounding       completed                                                                                                                                                                    at the default strengths; cf_y=0.03, cf_d=0.03, rho=1; bias-adjusted interval [1.401e-05, 1.566e-05]
+8   sensitivity       robustness_value       completed                                                                                                                                                                                                            point robustness value 0.4168; confidence-limit value 0.3936
+9   sensitivity               elements       completed                                                                                                                                                                                                                         sigma2=1.803e-10, nu2=4.098, max_bias=2.718e-05
+10  sensitivity              benchmark        deferred                                                                                                                                                                                   needs an explicit covariates argument, which a combined report has no basis to choose
+11  sensitivity  simulated_confounding        deferred                                                                                                                                                                                         needs an explicit grid argument, which a combined report has no basis to choose
+12  sensitivity                contour       completed                                                                                                                                                grid 20 x 20; cf_d range [0, 0.15]; cf_y range [0, 0.15]; value range [1.041e-05, 1.483e-05]; inspect the retained frame
+13  sensitivity                 evalue       completed                                                                                                                                                                                          point=3.407, limit=3.184, source scale=mean difference; approximate conversion
+14  sensitivity            missingness  not_applicable  the identified functional has no observation mechanism: missingness_tilt requires a fit with missing outcomes. Declare the indicator with missingness=<column> on PointTreatment, or delta=<column> on fit() or CausalData, so the missingness mechanism is estimated.
+15  sensitivity          tipping_gamma  not_applicable  the identified functional has no observation mechanism: missingness_tilt requires a fit with missing outcomes. Declare the indicator with missingness=<column> on PointTreatment, or delta=<column> on fit() or CausalData, so the missingness mechanism is estimated.
+16  sensitivity        marginal_bounds        deferred                                                                                                                                                                                               not run by default because it refits the models; pass include_refits=True
+
+units 1e-05 mean expected 7.156609132402493e-15 observed 7.156609132402493e-15 threshold 1.3571052065533178e-11 expected pass True observed True mutation omitted span 5.1071717514783453e-11 False
+c 1.0
+             check     status                                                                                                                                                                                             detail next_steps
+0  score_equations     passed                                                                                                                                            2 score row(s); worst abs(score) / threshold = 0.000527           
+1          support  completed          maximum truncated fraction 0.0%; minimum effective-sample-size ratio 97.5%; group load: mean:h0 953.8/2000 Kish-equivalent mask rows (47.7%; 47.7% all; draw 01 of 01); not estimator ESS           
+2  nuisance_models  completed  2 nuisance model report(s) are available; experimental: No registered study covers this configuration. Nearest row: T01.continuous (canonical-tmle), differing on options (targeting='one_step').           
+        surface                  check          status                                                                                                                                                                                                                                                                  detail
+0    validation        score_equations          passed                                                                                                                                                                                                                 2 score row(s); worst abs(score) / threshold = 0.000527
+1    validation                support       completed                                                                               maximum truncated fraction 0.0%; minimum effective-sample-size ratio 97.5%; group load: mean:h0 953.8/2000 Kish-equivalent mask rows (47.7%; 47.7% all; draw 01 of 01); not estimator ESS
+2    validation        nuisance_models       completed                                                                       2 nuisance model report(s) are available; experimental: No registered study covers this configuration. Nearest row: T01.continuous (canonical-tmle), differing on options (targeting='one_step').
+3   diagnostics            corrections  not_applicable                                                                                                                                                                                                                    the fitted method does not use the correction system
+4   diagnostics       truncation_curve        deferred                                                                                                                                                                                            not run by default because it retargets the fit; pass include_retargets=True
+5   diagnostics                 refute        deferred                                                                                                                                                                                               not run by default because it refits the models; pass include_refits=True
+6   diagnostics               learners        deferred                                                                                                                                                                                       needs an explicit checks argument, which a combined report has no basis to choose
+7   sensitivity    omitted_confounding       completed                                                                                                                                                                            at the default strengths; cf_y=0.03, cf_d=0.03, rho=1; bias-adjusted interval [1.401, 1.566]
+8   sensitivity       robustness_value       completed                                                                                                                                                                                                            point robustness value 0.4168; confidence-limit value 0.3936
+9   sensitivity               elements       completed                                                                                                                                                                                                                                 sigma2=1.803, nu2=4.098, max_bias=2.718
+10  sensitivity              benchmark        deferred                                                                                                                                                                                   needs an explicit covariates argument, which a combined report has no basis to choose
+11  sensitivity  simulated_confounding        deferred                                                                                                                                                                                         needs an explicit grid argument, which a combined report has no basis to choose
+12  sensitivity                contour       completed                                                                                                                                                        grid 20 x 20; cf_d range [0, 0.15]; cf_y range [0, 0.15]; value range [1.041, 1.483]; inspect the retained frame
+13  sensitivity                 evalue       completed                                                                                                                                                                                          point=3.407, limit=3.184, source scale=mean difference; approximate conversion
+14  sensitivity            missingness  not_applicable  the identified functional has no observation mechanism: missingness_tilt requires a fit with missing outcomes. Declare the indicator with missingness=<column> on PointTreatment, or delta=<column> on fit() or CausalData, so the missingness mechanism is estimated.
+15  sensitivity          tipping_gamma  not_applicable  the identified functional has no observation mechanism: missingness_tilt requires a fit with missing outcomes. Declare the indicator with missingness=<column> on PointTreatment, or delta=<column> on fit() or CausalData, so the missingness mechanism is estimated.
+16  sensitivity        marginal_bounds        deferred                                                                                                                                                                                               not run by default because it refits the models; pass include_refits=True
+
+units 1.0 mean expected 7.156601758194098e-10 observed 7.156601758194098e-10 threshold 1.357105206553318e-06 expected pass True observed True mutation omitted span 5.107166489021209e-11 True
+finished units

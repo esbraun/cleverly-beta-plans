@@ -1,0 +1,81 @@
+{'n_folds': 5, 'repeats': 3} expect supported
+observed Support(label='supported', reason='Row T05.binary covers this configuration. The interval assumes learner fits that converge fast enough (the rate condition); check them with result.assess().', evidence=('repeated-crossfit-tmle',), row='T05.binary', limits=()) (0.042386715919193824, 0.16506309435431413)
+warnings []
+{'n_folds': 5, 'repeats': 2} expect scope warning, experimental or refusal for unmeasured choice
+observed Support(label='supported', reason='Row T05.binary covers this configuration. The interval assumes learner fits that converge fast enough (the rate condition); check them with result.assess().', evidence=('repeated-crossfit-tmle',), row='T05.binary', limits=()) (0.04356937412145074, 0.16634142113227207)
+warnings []
+{'n_folds': 5, 'repeats': 7} expect scope warning, experimental or refusal for unmeasured choice
+observed Support(label='supported', reason='Row T05.binary covers this configuration. The interval assumes learner fits that converge fast enough (the rate condition); check them with result.assess().', evidence=('repeated-crossfit-tmle',), row='T05.binary', limits=()) (0.042315949592587894, 0.16513386068092006)
+warnings []
+{'n_folds': 2, 'repeats': 3} expect scope warning, experimental or refusal for unmeasured choice
+observed Support(label='supported', reason='Row T05.binary covers this configuration. The interval assumes learner fits that converge fast enough (the rate condition); check them with result.assess().', evidence=('repeated-crossfit-tmle',), row='T05.binary', limits=()) (0.03990793487969793, 0.16550396191375935)
+warnings []
+{'n_folds': 10} expect supported
+observed Support(label='supported', reason='Row T02.binary covers this configuration. The interval assumes learner fits that converge fast enough (the rate condition); check them with result.assess().', evidence=('canonical-cvtmle', 'default-simultaneous-bands'), row='T02.binary', limits=()) (0.041602198659904235, 0.1640887060994719)
+warnings []
+{'n_folds': 2} expect scope warning, experimental or refusal for unmeasured choice
+observed Support(label='supported', reason='Row T02.binary covers this configuration. The interval assumes learner fits that converge fast enough (the rate condition); check them with result.assess().', evidence=('canonical-cvtmle', 'default-simultaneous-bands'), row='T02.binary', limits=()) (0.04456041676237162, 0.16709760887227798)
+warnings []
+{'cross_fit': False} expect supported
+observed Support(label='supported', reason='Row T01.binary covers this configuration. The interval assumes learner fits that converge fast enough (the rate condition); check them with result.assess().', evidence=('canonical-tmle', 'full-refit-bootstrap-and-derived-contrasts', 'band-t-reference'), row='T01.binary', limits=()) (0.04378624020222996, 0.16498872333288156)
+warnings []
+{'cross_fit': False, 'screen_treatment': True, 'min_retain': 1} expect scope warning, experimental or refusal for unmeasured choice
+observed Support(label='supported', reason='Row T01.binary covers this configuration. The interval assumes learner fits that converge fast enough (the rate condition); check them with result.assess().', evidence=('canonical-tmle', 'full-refit-bootstrap-and-derived-contrasts', 'band-t-reference'), row='T01.binary', limits=()) (0.04378624020222996, 0.16498872333288156)
+warnings []
+{'cross_fit': False, 'n_bootstrap': 3} expect scope warning, experimental or refusal for unmeasured choice
+observed Support(label='supported', reason='Row T01.binary covers this configuration. The interval assumes learner fits that converge fast enough (the rate condition); check them with result.assess().', evidence=('canonical-tmle', 'full-refit-bootstrap-and-derived-contrasts', 'band-t-reference'), row='T01.binary', limits=()) (0.04378624020222996, 0.16498872333288156)
+bootstrap Support(label='supported', reason='Row T01.binary covers this configuration. The interval assumes learner fits that converge fast enough (the rate condition); check them with result.assess().', evidence=('canonical-tmle', 'full-refit-bootstrap-and-derived-contrasts', 'band-t-reference'), row='T01.binary', limits=()) (0.10787760146406052, 0.1449813882907374)
+                            Effect estimate (TMLE)
+==============================================================================
+Question:      average effect of A on   Rows:                            1,000
+               Y (1 compared with 0)    Treated share:                   0.466
+Outcome:       Y (binary)               Out-of-fold predictions:            no
+Adjusted for:  x0, x1                   Outcome model:     logistic regression
+Method:        targeted maximum         Treatment model:   logistic regression
+               likelihood (TMLE)        Probability limits:       [0.01, 0.99]
+==============================================================================
+      estimate   std. error           95% CI    p-value
+------------------------------------------------------------------------------
+ate      0.105        0.031   [0.044, 0.165]     0.0008
+==============================================================================
+Bootstrap (iid resampling, 3 usable replicates)
+      bootstrap SE   percentile 95% CI
+------------------------------------------------------------------------------
+ate          0.021      [0.108, 0.145]
+==============================================================================
+Notes:
+[1] The interval of ate, a difference of two proportions, is built from the
+    two proportions' log-odds intervals, so it need not be centred on the
+    estimate. The p-value is the level at which the interval would just reach
+    the null value.
+warnings []
+{'cross_fit': False, 'n_bootstrap': 20} expect scope warning, experimental or refusal for unmeasured choice
+observed Support(label='supported', reason='Row T01.binary covers this configuration. The interval assumes learner fits that converge fast enough (the rate condition); check them with result.assess().', evidence=('canonical-tmle', 'full-refit-bootstrap-and-derived-contrasts', 'band-t-reference'), row='T01.binary', limits=()) (0.04378624020222996, 0.16498872333288156)
+bootstrap Support(label='supported', reason='Row T01.binary covers this configuration. The interval assumes learner fits that converge fast enough (the rate condition); check them with result.assess().', evidence=('canonical-tmle', 'full-refit-bootstrap-and-derived-contrasts', 'band-t-reference'), row='T01.binary', limits=()) (0.06484862674563634, 0.1473400336179388)
+                            Effect estimate (TMLE)
+==============================================================================
+Question:      average effect of A on   Rows:                            1,000
+               Y (1 compared with 0)    Treated share:                   0.466
+Outcome:       Y (binary)               Out-of-fold predictions:            no
+Adjusted for:  x0, x1                   Outcome model:     logistic regression
+Method:        targeted maximum         Treatment model:   logistic regression
+               likelihood (TMLE)        Probability limits:       [0.01, 0.99]
+==============================================================================
+      estimate   std. error           95% CI    p-value
+------------------------------------------------------------------------------
+ate      0.105        0.031   [0.044, 0.165]     0.0008
+==============================================================================
+Bootstrap (iid resampling, 20 usable replicates)
+      bootstrap SE   percentile 95% CI
+------------------------------------------------------------------------------
+ate          0.023      [0.065, 0.147]
+==============================================================================
+Notes:
+[1] The interval of ate, a difference of two proportions, is built from the
+    two proportions' log-odds intervals, so it need not be centred on the
+    estimate. The p-value is the level at which the interval would just reach
+    the null value.
+warnings []
+{'n_folds': 5, 'repeats': 3, 'g_bounds': (0.35, 0.65)} expect scope warning, experimental or refusal for unmeasured choice
+observed Support(label='experimental', reason="The treatment mechanism is truncated at g_bounds=(0.35, 0.65), narrower than the bound its studies ran, (0.025, 0.975), and than the default at this sample size. A bound inside the range of the true propensity leaves a first-order remainder the interval does not include, and the estimate is no longer doubly robust. Keep g_bounds='auto', or a bound at least as wide, and report the share truncated with diagnostics.support().", evidence=(), row='T05.binary', limits=()) (0.04196496177644417, 0.16439829337101364)
+warnings []

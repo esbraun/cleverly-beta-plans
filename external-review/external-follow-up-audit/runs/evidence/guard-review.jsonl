@@ -1,0 +1,24 @@
+known False seed 90431 expect empty = hazard numerically; empty should cite hazard evidence
+hazard drift False supported G32.survival_per_horizon ('point-survival-curve-crossfit',) RD 0.03913617973658379 SE 0.023812844432511127 CI (-0.007477428841699704, 0.08567122751765022)
+hazard risk_regimen[a1 @ t=5] supported G32.survival_per_horizon ('point-survival-curve-crossfit',) risk 0.5808403297198406 SE 0.019318125029234978 CI (0.5425735031674057, 0.6181588072855877)
+hazard risk_regimen[a0 @ t=5] supported G32.survival_per_horizon ('point-survival-curve-crossfit',) risk 0.5417041499832568 SE 0.021889164120989322 CI (0.49859873957060735, 0.5841942130353324)
+empty drift False supported G51.estimated ('survival-dr-tmle',) RD 0.03913617973658379 SE 0.023812844432511127 CI (-0.007477428841699704, 0.08567122751765022)
+empty risk_regimen[a1 @ t=5] supported G51.estimated ('survival-dr-tmle',) risk 0.5808403297198406 SE 0.019318125029234978 CI (0.5425735031674057, 0.6181588072855877)
+empty risk_regimen[a0 @ t=5] supported G51.estimated ('survival-dr-tmle',) risk 0.5417041499832568 SE 0.021889164120989322 CI (0.49859873957060735, 0.5841942130353324)
+max abs differences from hazard over arms and RD (psi, SE, IC) 0.0 0.0 0.0
+corrected drift True supported G51.estimated ('survival-dr-tmle',) RD 0.03964725517506984 SE 0.022762459775617992 CI (-0.0049233939666570095, 0.08412946514352007)
+corrected risk_regimen[a1 @ t=5] supported G51.estimated ('survival-dr-tmle',) risk 0.5850687149843408 SE 0.01897601142014293 CI (0.547459796702631, 0.6217118053648413)
+corrected risk_regimen[a0 @ t=5] supported G51.estimated ('survival-dr-tmle',) risk 0.5454214598092709 SE 0.021147114427502493 CI (0.5037544851141764, 0.58646188732723)
+max abs differences from hazard over arms and RD (psi, SE, IC) 0.004228385264500201 0.001050384656893135 1.854447599513975
+known True seed 90432 expect empty = hazard numerically; G51 equivalent if all declared
+hazard drift False experimental None () RD 0.060703558361205556 SE 0.032497288056009384 CI (-0.003154598606166889, 0.12391827941491404)
+hazard risk_regimen[a1 @ t=5] experimental None () risk 0.630664008766334 SE 0.02291131454482422 CI (0.5847440545119649, 0.6743341208685973)
+hazard risk_regimen[a0 @ t=5] experimental None () risk 0.5699604504051284 SE 0.023892590842968527 CI (0.522643220701143, 0.6160331861747045)
+empty drift False supported G51.declared ('survival-dr-tmle',) RD 0.060703558361205556 SE 0.032497288056009384 CI (-0.003154598606166889, 0.12391827941491404)
+empty risk_regimen[a1 @ t=5] supported G51.declared ('survival-dr-tmle',) risk 0.630664008766334 SE 0.02291131454482422 CI (0.5847440545119649, 0.6743341208685973)
+empty risk_regimen[a0 @ t=5] supported G51.declared ('survival-dr-tmle',) risk 0.5699604504051284 SE 0.023892590842968527 CI (0.522643220701143, 0.6160331861747045)
+max abs differences from hazard over arms and RD (psi, SE, IC) 0.0 0.0 0.0
+corrected drift True supported G51.declared ('survival-dr-tmle',) RD 0.06070385404140821 SE 0.03249721389356785 CI (-0.003154157741038624, 0.12391843085122373)
+corrected risk_regimen[a1 @ t=5] supported G51.declared ('survival-dr-tmle',) risk 0.6306641949721392 SE 0.0229112916392822 CI (0.5847442856461827, 0.6743342629445767)
+corrected risk_regimen[a0 @ t=5] supported G51.declared ('survival-dr-tmle',) risk 0.569960340930731 SE 0.023892583972808423 CI (0.5226431259545073, 0.6160330647089672)
+max abs differences from hazard over arms and RD (psi, SE, IC) 2.9568020265546835e-07 7.416244153513052e-08 0.00010201484059990662

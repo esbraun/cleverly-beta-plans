@@ -1,0 +1,34 @@
+spacing 10 expected treated relapse .08 then .12, control .16 then .24
+     time                                                 estimand       psi  ci_lower  ci_upper   support
+1209600.0             cif_regimen[control, relapse @ t=1.2096e+06]  0.159985  0.138524  0.184060 supported
+1209610.0            cif_regimen[control, relapse @ t=1.20961e+06]  0.240010  0.214518  0.267499 supported
+1209600.0               cif_regimen[control, death @ t=1.2096e+06]  0.119967  0.101221  0.141637 supported
+1209610.0              cif_regimen[control, death @ t=1.20961e+06]  0.199991  0.176321  0.225967 supported
+1209600.0             cif_regimen[treated, relapse @ t=1.2096e+06]  0.080032  0.064758  0.098529 supported
+1209610.0            cif_regimen[treated, relapse @ t=1.20961e+06]  0.119964  0.101248  0.141595 supported
+1209600.0               cif_regimen[treated, death @ t=1.2096e+06]  0.120044  0.101327  0.141673 supported
+1209610.0              cif_regimen[treated, death @ t=1.20961e+06]  0.199973  0.176341  0.225903 supported
+1209600.0  ate_regimen[treated vs control, relapse @ t=1.2096e+06] -0.079953 -0.108234 -0.051672 supported
+1209610.0 ate_regimen[treated vs control, relapse @ t=1.20961e+06] -0.120045 -0.153323 -0.086768 supported
+1209600.0    ate_regimen[treated vs control, death @ t=1.2096e+06]  0.000078 -0.028413  0.028568 supported
+1209610.0   ate_regimen[treated vs control, death @ t=1.20961e+06] -0.000018 -0.035088  0.035052 supported
+first time only [0.08003204823293968]
+expected unique parameter keys 12 observed 12
+warnings []
+spacing 1 expected treated relapse .08 then .12, control .16 then .24
+     time                                                estimand       psi  ci_lower  ci_upper   support
+1209600.0            cif_regimen[control, relapse @ t=1.2096e+06]  0.240010  0.214518  0.267499 supported
+1209601.0            cif_regimen[control, relapse @ t=1.2096e+06]  0.240010  0.214518  0.267499 supported
+1209600.0              cif_regimen[control, death @ t=1.2096e+06]  0.199991  0.176321  0.225967 supported
+1209601.0              cif_regimen[control, death @ t=1.2096e+06]  0.199991  0.176321  0.225967 supported
+1209600.0            cif_regimen[treated, relapse @ t=1.2096e+06]  0.119964  0.101248  0.141595 supported
+1209601.0            cif_regimen[treated, relapse @ t=1.2096e+06]  0.119964  0.101248  0.141595 supported
+1209600.0              cif_regimen[treated, death @ t=1.2096e+06]  0.199973  0.176341  0.225903 supported
+1209601.0              cif_regimen[treated, death @ t=1.2096e+06]  0.199973  0.176341  0.225903 supported
+1209600.0 ate_regimen[treated vs control, relapse @ t=1.2096e+06] -0.120045 -0.153323 -0.086768 supported
+1209601.0 ate_regimen[treated vs control, relapse @ t=1.2096e+06] -0.120045 -0.153323 -0.086768 supported
+1209600.0   ate_regimen[treated vs control, death @ t=1.2096e+06] -0.000018 -0.035088  0.035052 supported
+1209601.0   ate_regimen[treated vs control, death @ t=1.2096e+06] -0.000018 -0.035088  0.035052 supported
+first time only [0.11996423562258099]
+expected unique parameter keys 12 observed 6
+warnings []

@@ -1,0 +1,59 @@
+begin classes aafd64606630fabbc2c7f0a25ada24eee5810dc2
+source X163-F7.md abbaa3080b056618090cde5d19299903e753c25a all
+source X163-F8.md 7c84b968bf643ba848dfee10f30cc4b19a89b9ce all
+source p05_edges c1e43ad504408bc95c217e87d47d7698a06366d1 ((1, 12),)
+X163-F7 prose reconstruction on p05 panel. Expect zero fits for refusals.
+('LTMLE', 'LogisticRegression', False) | expected MethodConfigurationError naming pseudo_learner | observed MethodConfigurationError: outcome_learner LogisticRegression is a classifier, and with pseudo_learner=None it would also regress the pseudo-outcome of every node before the last, a predicted probability in [0, 1] rather than a 0/1 label. Pass a regressor as pseudo_learner=, such as LinearRegression() or SuperLearner(task='regression'), or a regression learner as outcome_learner=. | warnings []
+local learner fits {}
+('LTMLE', 'LogisticRegression', True) | expected finite fit | observed 0.33086452968151886 | warnings []
+local learner fits {'LogisticRegression': 6, 'LinearRegression': 2}
+('LTMLE', 'RandomForestClassifier', False) | expected MethodConfigurationError naming pseudo_learner | observed MethodConfigurationError: outcome_learner RandomForestClassifier is a classifier, and with pseudo_learner=None it would also regress the pseudo-outcome of every node before the last, a predicted probability in [0, 1] rather than a 0/1 label. Pass a regressor as pseudo_learner=, such as LinearRegression() or SuperLearner(task='regression'), or a regression learner as outcome_learner=. | warnings []
+local learner fits {}
+('LTMLE', 'RandomForestClassifier', True) | expected finite fit | observed 0.332324811076679 | warnings []
+local learner fits {'LogisticRegression': 4, 'RandomForestClassifier': 2, 'LinearRegression': 2}
+('SDR', 'LogisticRegression', False) | expected MethodConfigurationError naming pseudo_learner | observed MethodConfigurationError: outcome_learner LogisticRegression is a classifier, and with pseudo_learner=None it would also regress the pseudo-outcome of every node before the last, a predicted probability in [0, 1] rather than a 0/1 label. Pass a regressor as pseudo_learner=, such as LinearRegression() or SuperLearner(task='regression'), or a regression learner as outcome_learner=. | warnings []
+local learner fits {}
+('SDR', 'LogisticRegression', True) | expected finite fit | observed 0.3308706689218006 | warnings []
+local learner fits {'LogisticRegression': 6, 'LinearRegression': 2}
+('SDR', 'RandomForestClassifier', False) | expected MethodConfigurationError naming pseudo_learner | observed MethodConfigurationError: outcome_learner RandomForestClassifier is a classifier, and with pseudo_learner=None it would also regress the pseudo-outcome of every node before the last, a predicted probability in [0, 1] rather than a 0/1 label. Pass a regressor as pseudo_learner=, such as LinearRegression() or SuperLearner(task='regression'), or a regression learner as outcome_learner=. | warnings []
+local learner fits {}
+('SDR', 'RandomForestClassifier', True) | expected finite fit | observed 0.33385978711148856 | warnings []
+local learner fits {'LogisticRegression': 4, 'RandomForestClassifier': 2, 'LinearRegression': 2}
+('SequentialGComputation', 'LogisticRegression', False) | expected MethodConfigurationError naming pseudo_learner | observed MethodConfigurationError: outcome_learner LogisticRegression is a classifier, and with pseudo_learner=None it would also regress the pseudo-outcome of every node before the last, a predicted probability in [0, 1] rather than a 0/1 label. Pass a regressor as pseudo_learner=, such as LinearRegression() or SuperLearner(task='regression'), or a regression learner as outcome_learner=. | warnings []
+local learner fits {}
+('SequentialGComputation', 'LogisticRegression', True) | expected finite fit | observed 0.32804861463336604 | warnings []
+local learner fits {'LogisticRegression': 6, 'LinearRegression': 2}
+('SequentialGComputation', 'RandomForestClassifier', False) | expected MethodConfigurationError naming pseudo_learner | observed MethodConfigurationError: outcome_learner RandomForestClassifier is a classifier, and with pseudo_learner=None it would also regress the pseudo-outcome of every node before the last, a predicted probability in [0, 1] rather than a 0/1 label. Pass a regressor as pseudo_learner=, such as LinearRegression() or SuperLearner(task='regression'), or a regression learner as outcome_learner=. | warnings []
+local learner fits {}
+('SequentialGComputation', 'RandomForestClassifier', True) | expected finite fit | observed 0.3371201002778978 | warnings []
+local learner fits {'LogisticRegression': 4, 'RandomForestClassifier': 2, 'LinearRegression': 2}
+X163-F8 count fixture from fix, genuine CatBoost, plus outcome-type control.
+source test_longitudinal_classifier_outcome 1e975cc44fcab8e61d31bb1e72cf4f6115bdec74 ((9, 15), (18, 18), (21, 33), (54, 74))
+counts {2.0: 172, 1.0: 143, 3.0: 107, 0.0: 69}
+('LTMLE', 'LogisticRegression') | expected CapabilityError before fits | observed CapabilityError: outcome_learner=LogisticRegression is a classifier, but the outcome family is 'gaussian', so its regression needs a conditional mean. A classifier's predict() returns a class label, one per distinct outcome value. Pass a regressor as outcome_learner=, such as LinearRegression() or CatBoostRegressor(). For a 0/1 outcome declared gaussian, declare its family as 'binomial' instead. | warnings []
+local learner fits {}
+('LTMLE', 'CatBoostClassifier') | expected CapabilityError before fits | observed CapabilityError: outcome_learner=CatBoostClassifier is a classifier, but the outcome family is 'gaussian', so its regression needs a conditional mean. A classifier's predict() returns a class label, one per distinct outcome value. Pass a regressor as outcome_learner=, such as LinearRegression() or CatBoostRegressor(). For a 0/1 outcome declared gaussian, declare its family as 'binomial' instead. | warnings []
+local learner fits {}
+('LTMLE', 'LinearRegression') | expected finite fit | observed 1.04301142274871 | warnings []
+local learner fits {'LogisticRegression': 4, 'LinearRegression': 4}
+('SDR', 'LogisticRegression') | expected CapabilityError before fits | observed CapabilityError: outcome_learner=LogisticRegression is a classifier, but the outcome family is 'gaussian', so its regression needs a conditional mean. A classifier's predict() returns a class label, one per distinct outcome value. Pass a regressor as outcome_learner=, such as LinearRegression() or CatBoostRegressor(). For a 0/1 outcome declared gaussian, declare its family as 'binomial' instead. | warnings []
+local learner fits {}
+('SDR', 'CatBoostClassifier') | expected CapabilityError before fits | observed CapabilityError: outcome_learner=CatBoostClassifier is a classifier, but the outcome family is 'gaussian', so its regression needs a conditional mean. A classifier's predict() returns a class label, one per distinct outcome value. Pass a regressor as outcome_learner=, such as LinearRegression() or CatBoostRegressor(). For a 0/1 outcome declared gaussian, declare its family as 'binomial' instead. | warnings []
+local learner fits {}
+('SDR', 'LinearRegression') | expected finite fit | observed 1.0423758937255103 | warnings []
+local learner fits {'LogisticRegression': 4, 'LinearRegression': 4}
+('SequentialGComputation', 'LogisticRegression') | expected CapabilityError before fits | observed CapabilityError: outcome_learner=LogisticRegression is a classifier, but the outcome family is 'gaussian', so its regression needs a conditional mean. A classifier's predict() returns a class label, one per distinct outcome value. Pass a regressor as outcome_learner=, such as LinearRegression() or CatBoostRegressor(). For a 0/1 outcome declared gaussian, declare its family as 'binomial' instead. | warnings []
+local learner fits {}
+('SequentialGComputation', 'CatBoostClassifier') | expected CapabilityError before fits | observed CapabilityError: outcome_learner=CatBoostClassifier is a classifier, but the outcome family is 'gaussian', so its regression needs a conditional mean. A classifier's predict() returns a class label, one per distinct outcome value. Pass a regressor as outcome_learner=, such as LinearRegression() or CatBoostRegressor(). For a 0/1 outcome declared gaussian, declare its family as 'binomial' instead. | warnings []
+local learner fits {}
+('SequentialGComputation', 'LinearRegression') | expected finite fit | observed 1.0628723234803168 | warnings []
+local learner fits {'LogisticRegression': 4, 'LinearRegression': 4}
+('ParametricGFormula', 'LogisticRegression') | expected CapabilityError before fits | observed CapabilityError: outcome_learner=LogisticRegression is a classifier, but the outcome family is 'gaussian', so its regression needs a conditional mean. A classifier's predict() returns a class label, one per distinct outcome value. Pass a regressor as outcome_learner=, such as LinearRegression() or CatBoostRegressor(). For a 0/1 outcome declared gaussian, declare its family as 'binomial' instead. | warnings []
+local learner fits {}
+('ParametricGFormula', 'CatBoostClassifier') | expected CapabilityError before fits | observed CapabilityError: outcome_learner=CatBoostClassifier is a classifier, but the outcome family is 'gaussian', so its regression needs a conditional mean. A classifier's predict() returns a class label, one per distinct outcome value. Pass a regressor as outcome_learner=, such as LinearRegression() or CatBoostRegressor(). For a 0/1 outcome declared gaussian, declare its family as 'binomial' instead. | warnings []
+local learner fits {}
+('ParametricGFormula', 'LinearRegression') | expected finite fit | observed 1.1043012848914358 | warnings []
+local learner fits {'LogisticRegression': 4, 'LinearRegression': 1}
+binary CatBoost | expected finite fit | observed 0.2641177024612906 | warnings []
+local learner fits {'LogisticRegression': 4, 'CatBoostClassifier': 2, 'LinearRegression': 2}
+finished classes

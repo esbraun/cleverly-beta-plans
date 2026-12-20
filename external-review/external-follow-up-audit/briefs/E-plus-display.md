@@ -1,0 +1,11 @@
+# E public interval wording on eight fixed examples
+
+This is a diagnostic requested after the first-stage results. It has no statistical decision rule, no new coverage counts and no influence on the w25 confirmation. Use a clean one-hour private GCP worker, one numerical thread, 3 GiB free memory minimum, the locked Python 3.13 dev environment and library e42b72ba6b8aea7dde178f4c02ab8eb85654a62e per the operator guide. No extra library paths. From the audit directory on the reviewed plans revision run once.
+
+```bash
+bash briefs/short.sh e-plus-display "$REV"
+```
+
+[Probe](../probes/E/plus_display.py) uses [the original generation and fit](../probes/E/plus_pilot.py). Use index 712712 in stage 0 for each of the eight regular cells. This fixed index lies outside every prior assignment and both sampling stages. No pilot command, scoring, trial selection, re-fit on old draws, generated data export or simulation. The comparison concerns the estimator's single-result surface. Compare estimate support, limits, standard and full printed summaries and the exported estimates table. Preserve captured warnings even if a call fails. Distinguish Python warnings from any warning printed by either summary. Expect the propensity classifier in the width cells to be absent from the summary's simple learner list. In the site cells both learners are logistic regressions. Check for a warning about too-narrow intervals, its actual reason and whether it appears as a limit on the estimate. Compare with the site size and pending study caveats. Report any other caution. A failure leaves that example unresolved. No universal statement from these examples.
+
+Time cap 240 s, expected within a minute based on the excluded pilot. Require no survivors, exit and status zero, empty stderr, 10 events with eight displays and no errors. Preserve the environment and display.{jsonl,status,stderr,time} under runs/E-plus-display with the environment at runs/wave-e-plus-display.txt. Stay active and poll in the foreground until both private backups verify, push all checkpoints to the audit branch through the coordinator, verify the VM and disk are gone. Preserve failures and never repeat started cases. Reconcile journals, pending outputs and backups before any separately reviewed recovery.

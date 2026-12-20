@@ -1,0 +1,53 @@
+{
+  "cell": 8,
+  "base": 20261219,
+  "reps": 500,
+  "truth": 0.25,
+  "labels": {
+    "supported": 500
+  },
+  "warnings": {
+    "FutureWarning": 500
+  },
+  "supported_misses": {
+    "no_substantive_warning": 21,
+    "no_sparse_warning": 21
+  },
+  "issues": {},
+  "examples": {
+    "supported": "Support(label='supported', reason='Row T01.continuous covers this configuration. The interval assumes learner fits that converge fast enough (the rate condition); check them with result.assess().', evidence=('canonical-tmle',), row='T01.continuous', limits=())",
+    "FutureWarning": "'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.",
+    "first_silent_miss": [
+      16,
+      0.3895818343806106,
+      0.2685007022550288,
+      0.5107109486412262
+    ]
+  },
+  "summaries": {
+    "overall": {
+      "m": 500,
+      "hits": 479,
+      "coverage": 0.958,
+      "mcse": 0.00897061870775924,
+      "p": 0.821149283554303,
+      "bias": 0.0006923817826443687,
+      "bias_mcse": 0.0028007959786145132,
+      "half_width_hits": 339,
+      "half_width_p": 1.1562478849677691e-82,
+      "shifted_abs_bias": 0.6269694017116544
+    },
+    "supported": {
+      "m": 500,
+      "hits": 479,
+      "coverage": 0.958,
+      "mcse": 0.00897061870775924,
+      "p": 0.821149283554303,
+      "bias": 0.0006923817826443687,
+      "bias_mcse": 0.0028007959786145132,
+      "half_width_hits": 339,
+      "half_width_p": 1.1562478849677691e-82,
+      "shifted_abs_bias": 0.6269694017116544
+    }
+  }
+}

@@ -1,0 +1,9 @@
+# G iQuit fixed preflight
+
+**GO for tilt-iquit** at plans `83307ce065439604534a84f0b0062186da42979a` and library `e42b72ba6b8aea7dde178f4c02ab8eb85654a62e`. Static review. I used the coordinator's first-hand verification of the published counts. I did not run the probe.
+
+The input should have 1,754 rows, 702 recorded outcomes and 542 recorded smokers. Within each arm the observed odds are 41/24 and 230/56. Multiplying these odds by exp(g), converting to probabilities and weighting by 66 and 460 missing cases gives the declared calculation after adding the 271 observed smokers and dividing by 877. The mirror preserves baseline weights and leaves the reference risk fixed. Logistic intercept and binary stratum suffice for both nuisance functions and the treatment probability is one half. Cell residual totals vanish at the exact solution.
+
+The risk is strictly increasing since both missing groups have positive size and interior probabilities. Both point targets are inside the search range, reversing the multiplier reverses the crossing, and even risk one cannot reach a contrast of .5 above the baseline. The unweighted control averages the two missing fractions directly. It is a deliberately different quantity. This example checks arithmetic and signed point search only. It supplies no evidence about comparator effects or confidence limits.
+
+The pinned TMLE accepts ate and ey. Expect ey0, ey1 and ate. Verify the actual keys and each inference label. The tilt frame uses gamma and psi and tipping_gamma accepts the arm mapping, signed search and explicit null with point search by default. The locked scikit-learn version is 1.9.1. The isolated 360-second slot, one thread, 3 GiB available-memory guard, group cleanup and separate snapshot are reasonable for this size. Require 21 records, all 19 flags, both complete grids, warnings and stderr review and status zero. Exceptions before the end can prevent the captured warning list from being emitted.

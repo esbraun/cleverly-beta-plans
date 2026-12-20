@@ -1,0 +1,4 @@
+ATE expected .25 0.2500000000000001 score expected 0 3.375077994860476e-17 max EIF error expect <1e-6 7.372209953615538e-08 sign mutant expect >1 4.00000001923833 no standardization term mutant expect .05 0.05000007030770193
+unique row check
+out-of-fold True expect overlap 0 observed (rows, overlap) [(1000, 0), (1000, 0), (1000, 0), (1000, 0), (1000, 0), (1000, 0), (1000, 0), (1000, 0)]
+out-of-fold False expect overlap 2000 observed (rows, overlap) [(2000, 2000), (2000, 2000), (2000, 2000), (2000, 2000)]

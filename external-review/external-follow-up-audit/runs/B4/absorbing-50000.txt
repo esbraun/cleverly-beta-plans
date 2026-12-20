@@ -1,0 +1,135 @@
+Free GiB 6.12
+people, died, lost, reached A6 50000 15041 9086 28886
+True risk differences vs never {'always': -0.13382316620282597, 'dynamic': -0.05706857969660928}
+1 KiB expect refusal LongitudinalMemoryError LTMLE's fit (50,000 units, 6 nodes, 3 regimens, 1 horizon, 2 folds) is predicted to need about 217.2 MiB (227,763,494 bytes) at its peak, counting the whole call including the prepared panel and the simultaneous band; the budget is 1.0 KiB (1,024 bytes), which max_memory_bytes sets. The prediction counts the arrays the estimator holds, calibrated with logistic and linear learners and a GLM outcome, plus an allowance for the default learner library or a GLM as treatment learner on the binned density route; other learners' own memory is not counted. At one worker it can exceed the true peak by u
+tmle LongitudinalResult(ate_regimen[always vs never @ t=6]=-0.157 (no interval), +1 more, n=50000, me...)
+warnings 1 ["2 reported parameter(s) take the 'truncated_cumulative_plugin' status: risk_regimen[always @ t=6], ate_regimen[always vs never @ t=6]. An LTMLE or SDR"]
+table                            estimand       psi      support                                                                                                               support_reason support_evidence                   inference  plugin_std_err  plugin_interval_lower  plugin_interval_upper      scale interval_scale  std_err  ci_lower  ci_upper  p_value
+ ate_regimen[always vs never @ t=6] -0.156546 experimental No registered study covers this configuration. Nearest row: G12 (canonical-ltmle-survival-crossfit), differing on treatment.                  truncated_cumulative_plugin        0.015831               -0.18741              -0.125378 difference          mover      NaN       NaN       NaN      NaN
+ate_regimen[dynamic vs never @ t=6] -0.043786 experimental No registered study covers this configuration. Nearest row: G12 (canonical-ltmle-survival-crossfit), differing on treatment.                              influence_curve             NaN                    NaN                    NaN difference          mover 0.013822 -0.070972 -0.016824 0.001402
+summary                         Longitudinal estimate (LTMLE)
+==============================================================================
+Question:      the event risk under     Rows:                           50,000
+               each plan; each row is   Time points:                         6
+               defined below            Out-of-fold predictions:       2 folds
+Outcome:       event at y1, y2, y3,     Outcome model:    logistic regression;
+               y4, y5, y6                                linear regression for
+Treatment:     a1, a2, a3, a4, a5, a6                      earlier time points
+Adjusted for:  x; later: l1, l2, l3,    Treatment model:   logistic regression
+               l4, l5, l6               Censoring model:   logistic regression
+Censoring:     c1, c2, c3, c4, c5, c6;  Probability limits:      [0.002067, 1]
+               each plan keeps every
+               unit observed
+Method:        longitudinal targeted
+               maximum likelihood
+               (LTMLE)
+==============================================================================
+                 estimate  std. error            95% CI  p-value  support
+------------------------------------------------------------------------------
+ate_regimen[       -0.157           -                 -        -
+support LongitudinalDiagnostics(18 rows, no pass or fail)
+assess                             Assessment of the fit
+==============================================================================
+Result:      nothing needs attention    Need attention:                      0
+Checks run:  3                          Not run:                            14
+==============================================================================
+Results
+analysis                       finding
+------------------------------------------------------------------------------
+overlap                        Overlap is thinnest for always (horizon 6) at
+                               time 6: 393.3 effective rows of 492 followed.
+outcome and treatment models   Each row describes how well one model fits; no
+                               pass or fail applies.
+==============================================================================
+Checks
+check              result   finding
+------------------------------------------------------------------------------
+equations solved   passed   The correction step solved every estimating
+                            equation to within its allowed error.
+==============================================================================
+Not run
+check                        why
+----------------------------------------------------------------
+sensitivity CapabilityError sensitivity 'evalue' is unavailable: no longitudinal sensitivity derivation is registered for an E-value: the bounding factor needs a per-period latent law for a sequential g-formula target (docs/roadmap.md F16 tracks this stop). No call in this package answers this request.
+plot ("The fit estimates only the differences between regimens, so no regimen's own curve is drawn.", "No interval is drawn where the fit withholds it. The cumulative bound (g_bounds=) clipped more than 5% of a regimen's scored rows, or admitted weights so large that a few rows carry the influence curve, and no result gives an interval for that fit. Lower a bound that clips, or add data.", 'The curve is experimental. No validation study covers this kind of fit. The nearest validated kind of fit differs in the treatment type.', 'This fit reports only the horizons 6, so the curve is drawn at those horizons and nothing is drawn between them.')
+restore expect True True (True, True)
+plan placebo PlannedRefits(refits=2, learner fits=at most 120, upper bound)
+ate_regimen[dynamic vs never @ t=6] placebo expect descriptive or named refusal [('placebo', None, (0.005798267129266954, -0.014372097222245084), 'arithmetic mean placebo estimate -0.0042869 against the exact null 0; the t statistic of the 2 draws is -0.4251 on 1 degrees of freedom. Each trajectory is drawn from a first-order Markov kernel of the observed treatments and masked by the observed at-risk pattern')]
+independent expected risk set 28886
+plan future_treatment PlannedRefits(refits=1, learner fits=6, exact)
+ate_regimen[always vs never @ t=6] future_treatment expect descriptive or named refusal [('future_treatment', None, (0.006628578426598595,), "the control moves by +0.0066286 with the treatment at node 6 (z = +0.554, the normal-equivalent z of the p-value that inverts the asymmetric interval; the estimate is +0.554 standard errors from 0), adjusted for the 12 column(s) of that treatment's declared history on 28886 units at risk, cross-fitted in 2 folds; the control fit regresses its gaussian outcome with the fit's pseudo-outcome learner, linear regression, because the fit's outcome learner is a classifier; the control fit bounds its outcome to its observed range [-3.4612, 3.9694]")]
+planted shared cause expected risk set 28886
+plan future_treatment PlannedRefits(refits=1, learner fits=6, exact)
+ate_regimen[always vs never @ t=6] future_treatment expect descriptive or named refusal [('future_treatment', None, (1.1615075616738992,), "the control moves by +1.1615 with the treatment at node 6 (z = +8.03, capped at the p-value floor of the test that inverts the asymmetric interval; the estimate is +120 standard errors from 0), adjusted for the 12 column(s) of that treatment's declared history on 28886 units at risk, cross-fitted in 2 folds; the control fit regresses its gaussian outcome with the fit's pseudo-outcome learner, linear regression, because the fit's outcome learner is a classifier; the control fit bounds its outcome to its observed range [-3.9748, 3.8626]")]
+history copy must refuse expected risk set 28886
+plan future_treatment CapabilityError diagnostic 'planned_refits' previews 'refute', which is unavailable: the control equals 'l6', a member of the history that the fit adjusts the treatment at node 6 for. A declared cause of that treatment is associated with it by design, so its estimate is no confounding signal
+ate_regimen[always vs never @ t=6] future_treatment expect descriptive or named refusal CapabilityError diagnostic 'refute' is unavailable: the control equals 'l6', a member of the history that the fit adjusts the treatment at node 6 for. A declared cause of that treatment is associated with it by design, so its estimate is no confounding signal
+plan subset PlannedRefits(refits=2, learner fits=at most 120, upper bound)
+ate_regimen[always vs never @ t=6] subset expect descriptive or named refusal [('subset', None, (-0.1492486440702488, -0.15835592910875046), 'subsample estimates scatter by 0.0064398 against 0.010364 from sampling 35000 of 50000 units alone; the fit reports no interval, so the reference uses the plug-in spread of its curve, a diagnostic')]
+warnings 1 ["the refits raised PositivityWarning 2 time(s); the first: 4 reported parameter(s) take the 'truncated_cumulative_plugin' status: risk_regimen[never @ "]
+plan random_common_cause PlannedRefits(refits=2, learner fits=at most 120, upper bound)
+ate_regimen[always vs never @ t=6] random_common_cause expect descriptive or named refusal [('random_common_cause', None, (-0.1574946747292476, -0.15759999214994003), 'adding an irrelevant covariate moved the estimate by -0.06324 plug-in standard errors against the original fit, under its seed and folds')]
+warnings 1 ["the refits raised PositivityWarning 2 time(s); the first: 2 reported parameter(s) take the 'truncated_cumulative_plugin' status: risk_regimen[always @"]
+plan placebo PlannedRefits(refits=2, learner fits=at most 120, upper bound)
+ate_regimen[always vs never @ t=6] placebo expect descriptive or named refusal [('placebo', None, (0.00537582321487351, 0.0025106730705418134), 'arithmetic mean placebo estimate +0.0039432 against the exact null 0; the t statistic of the 2 draws is +2.753 on 1 degrees of freedom. Each trajectory is drawn from a first-order Markov kernel of the observed treatments and masked by the observed at-risk pattern')]
+plan placebo CapabilityError diagnostic 'planned_refits' previews 'refute', which is unavailable: placebo_mode='permute' is a point-treatment draw. On a longitudinal panel a permuted or redrawn trajectory gives a unit at risk the missing treatment of a unit that left earlier, and a draw stratified by follow-up makes the placebo depend on the event process. The longitudinal placebo draws each trajectory from a Markov kernel: leave placebo_mode=None or pass 'markov'
+ate_regimen[always vs never @ t=6] placebo expect descriptive or named refusal CapabilityError diagnostic 'refute' is unavailable: placebo_mode='permute' is a point-treatment draw. On a longitudinal panel a permuted or redrawn trajectory gives a unit at risk the missing treatment of a unit that left earlier, and a draw stratified by follow-up makes the placebo depend on the event process. The longitudinal placebo draws each trajectory from a Markov kernel: leave placebo_mode=None or pass 'markov'
+sdr LongitudinalResult(ate_regimen[always vs never @ t=6]=-0.157 (no interval), +1 more, n=50000, me...)
+warnings 1 ["2 reported parameter(s) take the 'truncated_cumulative_plugin' status: risk_regimen[always @ t=6], ate_regimen[always vs never @ t=6]. An LTMLE or SDR"]
+table                            estimand       psi      support                                                                                                                    support_reason support_evidence                   inference  plugin_std_err  plugin_interval_lower  plugin_interval_upper      scale interval_scale  std_err  ci_lower  ci_upper  p_value
+ ate_regimen[always vs never @ t=6] -0.156887 experimental No registered study covers this configuration. Nearest row: G24.survival.cross_fitted (longitudinal-sdr), differing on treatment.                  truncated_cumulative_plugin        0.015848              -0.187783              -0.125685 difference          mover      NaN       NaN       NaN      NaN
+ate_regimen[dynamic vs never @ t=6] -0.043855 experimental No registered study covers this configuration. Nearest row: G24.survival.cross_fitted (longitudinal-sdr), differing on treatment.                              influence_curve             NaN                    NaN                    NaN difference          mover 0.013837 -0.071071 -0.016863 0.001394
+summary                          Longitudinal estimate (SDR)
+==============================================================================
+Question:      the event risk under     Rows:                           50,000
+               each plan; each row is   Time points:                         6
+               defined below            Out-of-fold predictions:       2 folds
+Outcome:       event at y1, y2, y3,     Outcome model:    logistic regression;
+               y4, y5, y6                                linear regression for
+Treatment:     a1, a2, a3, a4, a5, a6                      earlier time points
+Adjusted for:  x; later: l1, l2, l3,    Treatment model:   logistic regression
+               l4, l5, l6               Censoring model:   logistic regression
+Censoring:     c1, c2, c3, c4, c5, c6;  Probability limits:      [0.002067, 1]
+               each plan keeps every
+               unit observed
+Method:        sequentially doubly
+               robust estimator (SDR)
+==============================================================================
+                 estimate  std. error            95% CI  p-value  support
+------------------------------------------------------------------------------
+ate_regimen[       -0.157           -                 -        -  experimental
+always
+support LongitudinalDiagnostics(18 rows, no pass or fail)
+assess                             Assessment of the fit
+==============================================================================
+Result:      nothing needs attention    Need attention:                      0
+Checks run:  2                          Not run:                            15
+==============================================================================
+Results
+analysis                       finding
+------------------------------------------------------------------------------
+overlap                        Overlap is thinnest for always (horizon 6) at
+                               time 6: 393.3 effective rows of 492 followed.
+outcome and treatment models   Each row describes how well one model fits; no
+                               pass or fail applies.
+==============================================================================
+Not run
+check                        why
+------------------------------------------------------------------------------
+cap on extreme weights       needs an explicit bounds argument, which a
+                             combined report has no basis to choose
+refutation tests             refute answers for one estimand
+learners                     needs an explicit checks argument, which a
+                             combined report has no
+sensitivity CapabilityError sensitivity 'evalue' is unavailable: no longitudinal sensitivity derivation is registered for an E-value: the bounding factor needs a per-period latent law for a sequential g-formula target (docs/roadmap.md F16 tracks this stop). No call in this package answers this request.
+plot ("The fit estimates only the differences between regimens, so no regimen's own curve is drawn.", "No interval is drawn where the fit withholds it. The cumulative bound (g_bounds=) clipped more than 5% of a regimen's scored rows, or admitted weights so large that a few rows carry the influence curve, and no result gives an interval for that fit. Lower a bound that clips, or add data.", 'The curve is experimental. No validation study covers this kind of fit. The nearest validated kind of fit differs in the treatment type.', 'This fit reports only the horizons 6, so the curve is drawn at those horizons and nothing is drawn between them.')
+restore expect True True (True, True)
+plan placebo PlannedRefits(refits=2, learner fits=at most 168, upper bound)
+ate_regimen[dynamic vs never @ t=6] placebo expect descriptive or named refusal [('placebo', None, (0.0058970376213784426, -0.014587560573083802), 'arithmetic mean placebo estimate -0.0043453 against the exact null 0; the t statistic of the 2 draws is -0.4242 on 1 degrees of freedom. Each trajectory is drawn from a first-order Markov kernel of the observed treatments and masked by the observed at-risk pattern')]
+MSM expect always slope same target as static LongitudinalResult(msm_regimen[intercept]=0.415, 95% CI [0.391, 0.439], +1 more, n=50000, method...)
+coefficients               estimand       psi      support                                                                                                              support_reason support_evidence  std_err  ci_lower  ci_upper       p_value scale interval_scale
+msm_regimen[intercept]  0.415269 experimental No registered study covers this configuration. Nearest row: G02 (canonical-ltmle-crossfit), differing on family, treatment.                  0.012252  0.391255  0.439283 8.282990e-252 level       identity
+   msm_regimen[always] -0.156546 experimental No registered study covers this configuration. Nearest row: G02 (canonical-ltmle-crossfit), differing on family, treatment.                  0.015831 -0.187575 -0.125517  4.674797e-23 level       identity
+plan placebo PlannedRefits(refits=2, learner fits=at most 96, upper bound)
+msm_regimen[always] placebo expect descriptive or named refusal [('placebo', None, (0.005375823212682818, 0.0025106730690823698), 'arithmetic mean placebo estimate +0.0039432 against the exact null 0; the t statistic of the 2 draws is +2.753 on 1 degrees of freedom. The weight and the design separate the arm from the covariates, so the coefficient is exactly 0 under the placebo law. Each trajectory is drawn from a first-order Markov kernel of the observed treatments and masked by the observed at-risk pattern')]
+unchanged expect True True

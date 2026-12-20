@@ -1,0 +1,10 @@
+{"cell":"a4","end":3200,"event":"start","stage":"confirm","stamp":{"arch":"x86_64","library":"e42b72ba6b8aea7dde178f4c02ab8eb85654a62e","packages":{"cleverly":"0.2.11","joblib":"1.6.0","numpy":"2.5.4","pandas":"3.1.1","pyarrow":"26.0.1","scikit-learn":"1.9.1","scipy":"1.18.1","threadpoolctl":"3.8.0"},"plans":"9cd9868c5b4e270359dd25323c74a84317434d9c","python":"3.13.18","schema":1,"threads":{"BLIS_NUM_THREADS":"1","MKL_NUM_THREADS":"1","NUMEXPR_NUM_THREADS":"1","OMP_NUM_THREADS":"1","OPENBLAS_NUM_THREADS":"1","POLARS_MAX_THREADS":"1"},"workers":7},"start":3192,"targets":[5],"truth":{"smooth":[[0.8,2.5,0.4253229153160787],[0.8,3.5,0.3102180088140488],[0.8,4.0,0.2638899622345736],[0.8,4.25,0.24605464495381682],[1.2,2.5,0.4198149955798708],[1.2,3.5,0.31392311935296063],[1.2,4.0,0.2648645777184989],[1.2,4.25,0.24462912150461863]]}}
+{"cell":"a4","chunk":3192,"event":"verified","sha256":"7e119853dd7e6f93ab0d00838d109d0227ef454095f997aa5d769ef749d11310","stage":"confirm"}
+{"cell":"a4","chunk":3193,"event":"verified","sha256":"cdf564e63e846bad733a098a4be27c8f510d844fe63ae40e4a82aae16e131ca1","stage":"confirm"}
+{"cell":"a4","chunk":3194,"event":"verified","sha256":"76abdbdff99b7222836eb72d6ae506ca5e2725906a5c627baf106be74e33ce05","stage":"confirm"}
+{"cell":"a4","chunk":3195,"event":"verified","sha256":"3d763fdcab6bb238090e88ccb120067fac1e84b06703a7ac28e4c460316ad79c","stage":"confirm"}
+{"cell":"a4","chunk":3196,"event":"verified","sha256":"c357c5860fd81ce3f143b7ebbc1d5ff6924b1d917d82414d2b80668ab3f87a25","stage":"confirm"}
+{"cell":"a4","chunk":3197,"event":"verified","sha256":"64fd33ce072538a2beaa89b67281f1c7f3239a4705fea362e9455ef88206cc47","stage":"confirm"}
+{"cell":"a4","chunk":3198,"event":"verified","sha256":"4c401fb09afc3aadb6af345504998988b678fb4a1563e1db5a8b5bc81f551ea4","stage":"confirm"}
+{"cell":"a4","chunk":3199,"event":"verified","sha256":"beb01e3321e9693cbfefbce9ff071f89a11ff0392cc75338091bf4e2bfdebf49","stage":"confirm"}
+{"cell":"a4","end":3200,"event":"complete","stage":"confirm","start":3192}

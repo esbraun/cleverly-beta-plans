@@ -1,0 +1,74 @@
+{"case": "trace", "stage": "start", "s": 0.0, "group": "deep", "address_ceiling": 17179869184, "tree_ceiling": 21474836480}
+{"case": "trace", "stage": "warnings", "s": 4.695, "phase": "setup", "count": 0, "distinct": []}
+{"case": "trace", "stage": "data", "s": 4.6953, "rss": 260988928, "available": 32670797824}
+{"case": "trace", "stage": "expected", "s": 4.6954, "network": "tiny, 5000, category", "phases": "training, tokenization, prediction"}
+{"case": "trace", "stage": "warnings", "s": 4.8028, "phase": "data", "count": 0, "distinct": []}
+{"case": "trace", "stage": "fit", "s": 4.803, "rss": 283144192, "available": 32643932160}
+{"case": "trace", "stage": "predicted", "s": 5.0104, "predicted": 659500247, "joint": 468038701.2032, "recursion": 403662914.8587876}
+{"case": "trace", "stage": "batches", "s": 11.0572, "max_rows": {"training": 64, "evaluation": 512}, "eval_limit": 512, "threads": 1}
+{"case": "trace", "stage": "batches", "s": 12.1258, "max_rows": {"training": 64, "evaluation": 512}, "eval_limit": 512, "threads": 1}
+{"case": "trace", "stage": "batches", "s": 13.2251, "max_rows": {"training": 64, "evaluation": 512}, "eval_limit": 512, "threads": 1}
+{"case": "trace", "stage": "batches", "s": 14.3196, "max_rows": {"training": 64, "evaluation": 512}, "eval_limit": 512, "threads": 1}
+{"case": "trace", "stage": "batches", "s": 15.4111, "max_rows": {"training": 64, "evaluation": 512}, "eval_limit": 512, "threads": 1}
+{"case": "trace", "stage": "batches", "s": 16.5032, "max_rows": {"training": 64, "evaluation": 512}, "eval_limit": 512, "threads": 1}
+{"case": "trace", "stage": "batches", "s": 17.6026, "max_rows": {"training": 64, "evaluation": 512}, "eval_limit": 512, "threads": 1}
+{"case": "trace", "stage": "batches", "s": 18.694, "max_rows": {"training": 64, "evaluation": 512}, "eval_limit": 512, "threads": 1}
+{"case": "trace", "stage": "batches", "s": 19.7834, "max_rows": {"training": 64, "evaluation": 512}, "eval_limit": 512, "threads": 1}
+{"case": "trace", "stage": "batches", "s": 20.8723, "max_rows": {"training": 64, "evaluation": 512}, "eval_limit": 512, "threads": 1}
+n=5000 categorical=category rss before fit 0.28 GB, peak above it 0.54 GB
+step | rss at start GB | peak above start GB
+joint.panel_tokens | 0.30 | 0.02
+transformer._token_scale | 0.51 | 0.13
+TDTransformer._fit_batches | 0.55 | 0.08
+transformer.train, incl epoch evaluation | 0.56 | 0.13
+transformer.regimen_values | 0.61 | 0.00
+transformer.regimen_values | 0.61 | 0.00
+transformer._token_scale | 0.67 | 0.13
+TDTransformer._fit_batches | 0.67 | 0.07
+transformer.train, incl epoch evaluation | 0.67 | 0.04
+transformer.regimen_values | 0.71 | 0.00
+transformer.regimen_values | 0.71 | 0.00
+transformer._token_scale | 0.66 | 0.13
+TDTransformer._fit_batches | 0.66 | 0.07
+transformer.train, incl epoch evaluation | 0.66 | 0.04
+transformer.regimen_values | 0.68 | 0.00
+transformer.regimen_values | 0.68 | 0.00
+transformer._token_scale | 0.68 | 0.13
+TDTransformer._fit_batches | 0.68 | 0.07
+transformer.train, incl epoch evaluation | 0.68 | 0.03
+transformer.regimen_values | 0.68 | 0.00
+transformer.regimen_values | 0.68 | 0.00
+transformer._token_scale | 0.68 | 0.13
+TDTransformer._fit_batches | 0.68 | 0.07
+transformer.train, incl epoch evaluation | 0.68 | 0.03
+transformer.regimen_values | 0.68 | 0.00
+transformer.regimen_values | 0.68 | 0.00
+transformer._token_scale | 0.68 | 0.13
+TDTransformer._fit_batches | 0.68 | 0.07
+transformer.train, incl epoch evaluation | 0.68 | 0.03
+transformer.regimen_values | 0.69 | 0.00
+transformer.regimen_values | 0.69 | 0.00
+transformer._token_scale | 0.69 | 0.13
+TDTransformer._fit_batches | 0.69 | 0.07
+transformer.train, incl epoch evaluation | 0.69 | 0.01
+transformer.regimen_values | 0.68 | 0.00
+transformer.regimen_values | 0.68 | 0.00
+transformer._token_scale | 0.68 | 0.13
+TDTransformer._fit_batches | 0.68 | 0.07
+transformer.train, incl epoch evaluation | 0.68 | 0.15
+transformer.regimen_values | 0.68 | 0.00
+transformer.regimen_values | 0.68 | 0.00
+transformer._token_scale | 0.68 | 0.13
+TDTransformer._fit_batches | 0.68 | 0.07
+transformer.train, incl epoch evaluation | 0.68 | 0.03
+transformer.regimen_values | 0.68 | 0.00
+transformer.regimen_values | 0.68 | 0.00
+transformer._token_scale | 0.69 | 0.13
+TDTransformer._fit_batches | 0.69 | 0.07
+transformer.train, incl epoch evaluation | 0.69 | 0.02
+transformer.regimen_values | 0.68 | 0.00
+transformer.regimen_values | 0.68 | 0.00
+joint.fit_networks (all folds) | 0.30 | 0.52
+{"case": "trace", "stage": "warnings", "s": 21.2089, "phase": "fit", "count": 0, "distinct": []}
+{"case": "trace", "stage": "resources", "s": 21.2091, "phases": {"setup": {"rss": 260988928, "pss": 257830912, "threads": 3, "children": 0, "count": 15}, "data": {"rss": 283041792, "pss": 279733248, "threads": 4, "children": 0, "count": 1}, "fit": {"rss": 823623680, "pss": 820311040, "threads": 4, "children": 0, "count": 211}}, "counters": {"fit_panel": 10, "training": 570, "training_rss": 689414144, "evaluation": 100, "evaluation_rss": 710881280}, "sampler_alive": true, "peak_self": 823623680}
+finished trace

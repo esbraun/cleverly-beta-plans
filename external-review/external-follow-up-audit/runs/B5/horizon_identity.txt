@@ -1,0 +1,22 @@
+gap 10 seconds. Expected relapse differences -0.04, +0.08 from counts.
+distinct keys 12 expected 12 curve keys
+                                                estimand                                                parameter                arm   cause      time       psi  std_err  ci_lower  ci_upper  band_lower  band_upper      scale view   support
+            cif_regimen[control, relapse @ t=1.2096e+06]             cif_regimen[control, relapse @ t=1.2096e+06]            control relapse 1209600.0  0.120703 0.010262  0.101991  0.142304    0.095112    0.152023      level risk supported
+           cif_regimen[control, relapse @ t=1.20961e+06]            cif_regimen[control, relapse @ t=1.20961e+06]            control relapse 1209610.0  0.140779 0.010958  0.120639  0.163656    0.113149    0.173834      level risk supported
+            cif_regimen[treated, relapse @ t=1.2096e+06]             cif_regimen[treated, relapse @ t=1.2096e+06]            treated relapse 1209600.0  0.080096 0.008618  0.064750  0.098696    0.059301    0.107350      level risk supported
+           cif_regimen[treated, relapse @ t=1.20961e+06]            cif_regimen[treated, relapse @ t=1.20961e+06]            treated relapse 1209610.0  0.220752 0.013151  0.196056  0.247601    0.186582    0.259186      level risk supported
+ ate_regimen[treated vs control, relapse @ t=1.2096e+06]  ate_regimen[treated vs control, relapse @ t=1.2096e+06] treated vs control relapse 1209600.0 -0.040607 0.013400 -0.066871 -0.014343   -0.077534   -0.003569 difference risk supported
+ate_regimen[treated vs control, relapse @ t=1.20961e+06] ate_regimen[treated vs control, relapse @ t=1.20961e+06] treated vs control relapse 1209610.0  0.079973 0.017115  0.046428  0.113518    0.032572    0.127014 difference risk supported
+day 14 -0.04060694162569811 (-0.06687124713434725, -0.014342636117048977) supported
+warnings []
+gap 1 seconds. Expected relapse differences -0.04, +0.08 from counts.
+distinct keys 6 expected 12 curve keys
+                                               estimand                                               parameter                arm   cause      time      psi  std_err  ci_lower  ci_upper  band_lower  band_upper      scale view   support
+           cif_regimen[control, relapse @ t=1.2096e+06]            cif_regimen[control, relapse @ t=1.2096e+06]            control relapse 1209600.0 0.140779 0.010958  0.120639  0.163656    0.114869    0.171403      level risk supported
+           cif_regimen[control, relapse @ t=1.2096e+06]            cif_regimen[control, relapse @ t=1.2096e+06]            control relapse 1209601.0 0.140779 0.010958  0.120639  0.163656    0.114869    0.171403      level risk supported
+           cif_regimen[treated, relapse @ t=1.2096e+06]            cif_regimen[treated, relapse @ t=1.2096e+06]            treated relapse 1209600.0 0.220752 0.013151  0.196056  0.247601    0.188772    0.256437      level risk supported
+           cif_regimen[treated, relapse @ t=1.2096e+06]            cif_regimen[treated, relapse @ t=1.2096e+06]            treated relapse 1209601.0 0.220752 0.013151  0.196056  0.247601    0.188772    0.256437      level risk supported
+ate_regimen[treated vs control, relapse @ t=1.2096e+06] ate_regimen[treated vs control, relapse @ t=1.2096e+06] treated vs control relapse 1209600.0 0.079973 0.017115  0.046428  0.113518    0.035805    0.123828 difference risk supported
+ate_regimen[treated vs control, relapse @ t=1.2096e+06] ate_regimen[treated vs control, relapse @ t=1.2096e+06] treated vs control relapse 1209601.0 0.079973 0.017115  0.046428  0.113518    0.035805    0.123828 difference risk supported
+day 14 0.07997269108262439 (0.046427793505199266, 0.11351758866004952) supported
+warnings []

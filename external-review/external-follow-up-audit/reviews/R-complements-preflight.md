@@ -1,0 +1,16 @@
+# R complements preflight
+
+**GO for rcomp-a all** at plans `d5632673c2085290beda8a86395aacc6a66c12ba`, library `e42b72ba6b8aea7dde178f4c02ab8eb85654a62e`. Independent static review. No execution or required code changes.
+
+## Provenance and controls
+
+I checked the X165 archive and the X172 and X175 trees at the revisions in the brief. All six blob IDs agree. The embedded data recipes, models, seeds, calls and target names agree with those sources. The omitted second p03c fit duplicated the unidentified configuration. The source of the constant-control fixture is p14, so credit only the F6b mechanism there.
+
+- **Binary.** The pinned generator returns the two-node binary panel. The forced cell removes A2=0 wherever A1 is nonzero. The per-feature level check in longitudinal/structural.py should identify that specific gap before nuisance fitting. Require a nonempty restored cell and an interpretable restored fit with the same A1 term. Examine the W1-only fit separately. The altered treatment and unchanged Y serve a design guard check only. This does not resolve the shifted coding problem in R-101.
+- **Point.** The two fitting modes preserve p14's outcome bounds choice. The default negative-control guard in validation/refute.py checks equality to an adjustment column, zero variation and vanishing linear residual share. Check the stated reason for each refusal and the absence of a Wald test. Require an interpretable positive contrast near two with a finite statistic for each noisy planted control. These controls do not test a valid negative-control assumption or clear G-002.
+- **Strata.** The marginal and S=1 calls preserve the p07 guide sample, distinct from the earlier continuation fixture. S=0 changes only the selection. Compare each returned key, short psi, nu2 and sigma2 to the explicit refit retaining S and dropping W1. Require finite fields as well as the printed match. Check that each stratum's marginal substitution gap exceeds the stated comparison tolerance. Do not transfer the earlier continuation's numerical gap to this fixture. A capability entry and an omitted-confounding bound cannot substitute for a benchmark result.
+- **Offers.** The generator sorts by customer and week, with all customers present at week one. Grouped first values align with the sorted panel unit IDs. The five plans and discount versus none key match the archival call. Both first-week groups must occur. A named tenure refusal and a working noisy control are independently necessary. The pinned refutation uses the pseudo-outcome regressor for a continuous replacement on this classifier fit and retains the observation mask. The planted effect enters only through the first decision.
+
+## Dispatch
+
+The sourced shell receives the original three arguments. The fixed order and caps total 1,320 seconds. The dispatcher checks source origin, isolated processes, memory, group cleanup, remaining shell time, clean library, no output collisions, per-task status and end markers. The one-hour lease still needs independent monitoring. Check all four begin markers, expected case labels, warnings, nested errors, stderr and private receipts. The jsonl files contain text. Zero exit permits handled library exceptions. Unexpected exceptions can stop subsequent tasks, and only tasks verified never started qualify for selective recovery.

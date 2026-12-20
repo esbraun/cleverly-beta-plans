@@ -1,0 +1,44 @@
+source <library checkout>\src\cleverly\__init__.py
+direct weighted nested fit expected OK [0 1]
+weights cluster fold-eval True False True
+methods MethodAvailabilities(fit=tmle, adaptive_iptw, collaborative_tmle, drtmle, riesz_tmle, 7 do not)
+flat point,SE,label 0.1588904025452114 0.0440862172449402 experimental vs median,adjusted SE 0.1588904025452114 0.043632967372225495 max diff from flat (expect 0 except changed seed or screening) 0.0
+nested ValueError Pipeline.fit does not accept the sample_weight parameter. You can pass parameters to specific steps of your pipeline using the stepname__parameter format, e.g. `Pipeline.fit(X, y, logisticregression__sample_weight=sample_weight)`.
+[('_nuisance.py', 1597), ('_nuisance.py', 1504), ('_nuisance.py', 2116), ('_fitting.py', 709), ('base.py', 1403), ('pipeline.py', 685), ('base.py', 1403), ('pipeline.py', 655), ('pipeline.py', 429)]
+screen ValueError Pipeline.fit does not accept the sample_weight parameter. You can pass parameters to specific steps of your pipeline using the stepname__parameter format, e.g. `Pipeline.fit(X, y, logisticregression__sample_weight=sample_weight)`.
+[('_nuisance.py', 1597), ('_nuisance.py', 1504), ('_nuisance.py', 2116), ('_fitting.py', 709), ('base.py', 1403), ('pipeline.py', 685), ('base.py', 1403), ('pipeline.py', 655), ('pipeline.py', 429)]
+screen bare point,SE,label 0.1588788307769794 0.04408836579269713 experimental vs median,adjusted SE 0.1588788307769794 0.04363505589419828 max diff from flat (expect 0 except changed seed or screening) 1.5934522777538707e-05
+kept point,SE,label 0.1588904025452114 0.0440862172449402 experimental vs median,adjusted SE 0.1588904025452114 0.043632967372225495 max diff from flat (expect 0 except changed seed or screening) 0.0
+changed seed point,SE,label 0.15003052755059912 0.04405617073766033 experimental vs median,adjusted SE 0.15003052755059912 0.04338710597374255 max diff from flat (expect 0 except changed seed or screening) 0.010864962141484025
+two workers point,SE,label 0.1588904025452114 0.0440862172449402 experimental vs median,adjusted SE 0.1588904025452114 0.043632967372225495 max diff from flat (expect 0 except changed seed or screening) 0.0
+weights cluster fold-eval True True False
+flat point,SE,label 0.15712031974225416 0.0427572128869574 experimental vs median,adjusted SE 0.15712031974225416 0.0405448478250174 max diff from flat (expect 0 except changed seed or screening) 0.0
+nested ValueError Pipeline.fit does not accept the sample_weight parameter. You can pass parameters to specific steps of your pipeline using the stepname__parameter format, e.g. `Pipeline.fit(X, y, logisticregression__sample_weight=sample_weight)`.
+[('_nuisance.py', 1597), ('_nuisance.py', 1504), ('_nuisance.py', 2116), ('_fitting.py', 709), ('base.py', 1403), ('pipeline.py', 685), ('base.py', 1403), ('pipeline.py', 655), ('pipeline.py', 429)]
+screen ValueError Pipeline.fit does not accept the sample_weight parameter. You can pass parameters to specific steps of your pipeline using the stepname__parameter format, e.g. `Pipeline.fit(X, y, logisticregression__sample_weight=sample_weight)`.
+[('_nuisance.py', 1597), ('_nuisance.py', 1504), ('_nuisance.py', 2116), ('_fitting.py', 709), ('base.py', 1403), ('pipeline.py', 685), ('base.py', 1403), ('pipeline.py', 655), ('pipeline.py', 429)]
+screen bare point,SE,label 0.15712025783099748 0.042757283726196214 experimental vs median,adjusted SE 0.15712025783099748 0.040544907572172266 max diff from flat (expect 0 except changed seed or screening) 2.4932666464194675e-06
+kept point,SE,label 0.15712031974225416 0.0427572128869574 experimental vs median,adjusted SE 0.15712031974225416 0.0405448478250174 max diff from flat (expect 0 except changed seed or screening) 0.0
+changed seed point,SE,label 0.15918290362171506 0.043690548589367696 experimental vs median,adjusted SE 0.15918290362171506 0.04137053452465965 max diff from flat (expect 0 except changed seed or screening) 0.009977392461534673
+weights cluster fold-eval False True True
+flat point,SE,label 0.17535140810831598 0.04024657981109625 experimental vs median,adjusted SE 0.17535140810831598 0.03857599628205312 max diff from flat (expect 0 except changed seed or screening) 0.0
+nested ValueError Pipeline.fit does not accept the sample_weight parameter. You can pass parameters to specific steps of your pipeline using the stepname__parameter format, e.g. `Pipeline.fit(X, y, logisticregression__sample_weight=sample_weight)`.
+[('_nuisance.py', 1597), ('_nuisance.py', 1504), ('_nuisance.py', 2116), ('_fitting.py', 709), ('base.py', 1403), ('pipeline.py', 685), ('base.py', 1403), ('pipeline.py', 655), ('pipeline.py', 429)]
+screen ValueError Pipeline.fit does not accept the sample_weight parameter. You can pass parameters to specific steps of your pipeline using the stepname__parameter format, e.g. `Pipeline.fit(X, y, logisticregression__sample_weight=sample_weight)`.
+[('_nuisance.py', 1597), ('_nuisance.py', 1504), ('_nuisance.py', 2116), ('_fitting.py', 709), ('base.py', 1403), ('pipeline.py', 685), ('base.py', 1403), ('pipeline.py', 655), ('pipeline.py', 429)]
+screen bare point,SE,label 0.17535318783303902 0.040246291174003676 experimental vs median,adjusted SE 0.17535318783303902 0.038575725932018176 max diff from flat (expect 0 except changed seed or screening) 5.754537088037415e-06
+kept point,SE,label 0.17535140810831598 0.04024657981109625 experimental vs median,adjusted SE 0.17535140810831598 0.03857599628205312 max diff from flat (expect 0 except changed seed or screening) 0.0
+changed seed point,SE,label 0.17756943726042484 0.040010761602323044 experimental vs median,adjusted SE 0.17756943726042484 0.03834352613125934 max diff from flat (expect 0 except changed seed or screening) 0.0031587443557915262
+two workers point,SE,label 0.17535140810831598 0.04024657981109625 experimental vs median,adjusted SE 0.17535140810831598 0.03857599628205312 max diff from flat (expect 0 except changed seed or screening) 0.0
+weights cluster fold-eval False False False
+flat point,SE,label 0.18062881912928236 0.04090603851525315 supported vs median,adjusted SE 0.18062881912928236 0.04071442482708508 max diff from flat (expect 0 except changed seed or screening) 0.0
+nested ValueError Pipeline.fit does not accept the sample_weight parameter. You can pass parameters to specific steps of your pipeline using the stepname__parameter format, e.g. `Pipeline.fit(X, y, logisticregression__sample_weight=sample_weight)`.
+[('_nuisance.py', 1597), ('_nuisance.py', 1504), ('_nuisance.py', 2116), ('_fitting.py', 709), ('base.py', 1403), ('pipeline.py', 685), ('base.py', 1403), ('pipeline.py', 655), ('pipeline.py', 429)]
+screen ValueError Pipeline.fit does not accept the sample_weight parameter. You can pass parameters to specific steps of your pipeline using the stepname__parameter format, e.g. `Pipeline.fit(X, y, logisticregression__sample_weight=sample_weight)`.
+[('_nuisance.py', 1597), ('_nuisance.py', 1504), ('_nuisance.py', 2116), ('_fitting.py', 709), ('base.py', 1403), ('pipeline.py', 685), ('base.py', 1403), ('pipeline.py', 655), ('pipeline.py', 429)]
+screen bare point,SE,label 0.18061523164800197 0.04090629813487875 supported vs median,adjusted SE 0.18061523164800197 0.04071478067805548 max diff from flat (expect 0 except changed seed or screening) 1.3859898746790278e-05
+kept point,SE,label 0.18062881912928236 0.04090603851525315 supported vs median,adjusted SE 0.18062881912928236 0.04071442482708508 max diff from flat (expect 0 except changed seed or screening) 0.0
+changed seed point,SE,label 0.1725798174998842 0.04086456026269321 supported vs median,adjusted SE 0.1725798174998842 0.04066233759680046 max diff from flat (expect 0 except changed seed or screening) 0.01198545966194925
+plain single draw, screen False expect fit 0.177703266640029
+plain single draw, screen True expect fit ValueError Pipeline.fit does not accept the sample_weight parameter. You can pass parameters to specific steps
+frame unchanged, expected True True

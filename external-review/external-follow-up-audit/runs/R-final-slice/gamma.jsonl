@@ -1,0 +1,134 @@
+plans 0feb96db17612c3aeb6f8e451db7b075c64a2fa2 task gamma
+X176-F1 expect each row licensed iff Gamma <= 1.5, including the mixed grid.
+source p06_sh_license_gamma 8439a3b58f85564e090209a25a771c19f866d6a3
+grid (1.5,) any descriptive False
+1.5 True True L2 The 95% limits of each end of the ATE bound covered at the nominal level on a Gaussian linear outcome with 20 covariates at Gamma = 1.5 and n = 8,000: five-fold cross-fitted TMLE, correctly specified GLM nuisances, the default quantile and tail learners. The row covers Gamma up to 1.5: at Gamma = 1 the limits are the fit's own interval, and the values in between rest on the pointwise theory with those two anchors, not on a measurement. A larger Gamma is not covered. Another learner is covered under the rate condition, which no cell measured; another law is not covered.
+   gamma estimand     lower     upper  lower_std_error  upper_std_error  lower_limit  upper_limit  limit_licensed
+0    1.5      ate  0.681097  1.325772         0.023502          0.02352     0.634773     1.372153            True                  Bounds under the marginal sensitivity model
+==============================================================================
+Question:  the range of ate as          Outcome:                    continuous
+           treatment odds may shift
+==============================================================================
+gamma      lower      upper   95% interval for the range
+------------------------------------------------------------------------------
+1.5        0.681      1.326               [0.635, 1.372]
+==============================================================================
+Where the range reaches 0
+               first grid gamma that includes 0   last that excludes it
+------------------------------------------------------------------------------
+range                            none up to 1.5                     1.5
+95% interval                     none up to 1.5                     1.5
+==============================================================================
+Notes:
+[1] gamma is the largest factor by which an unmeasured confounder may change a
+    unit's odds of treatment, given the covariates, in either direction, with
+    no limit on its link to the outcome. The range holds every value of ate
+    that allows, if this confounder is all the adjustment missed. At a gamma
+    of one, no unmeasured confounding, the range shrinks to one value, the
+    bound's own doubly robust estimate, close to the fit's. In large samples
+    the interval contains the true range with probability at least 95%, if
+    either the treatment model or the outcome-quantile model is right.
+mutation, using first label for all rows would license []
+grid (1.5, 3.0, 6.0) any descriptive True
+1.5 True True L2 The 95% limits of each end of the ATE bound covered at the nominal level on a Gaussian linear outcome with 20 covariates at Gamma = 1.5 and n = 8,000: five-fold cross-fitted TMLE, correctly specified GLM nuisances, the default quantile and tail learners. The row covers Gamma up to 1.5: at Gamma = 1 the limits are the fit's own interval, and the values in between rest on the pointwise theory with those two anchors, not on a measurement. A larger Gamma is not covered. Another learner is covered under the rate condition, which no cell measured; another law is not covered.
+3.0 False False L0 No calibration covers this configuration, so the numbers are descriptive and the report states no verdict. Covered: methods ['TMLE']; estimands ['ate']; outcome families ['gaussian']; treatment kinds ['discrete']; cross-fitting ['folds=5']; inference ['influence_curve']; in-sample learners in the Donsker classes; no missing or censored data; n >= 8000; covariates per row <= 0.0025. This fit differs on strength 3 (above 1.5).
+6.0 False False L0 No calibration covers this configuration, so the numbers are descriptive and the report states no verdict. Covered: methods ['TMLE']; estimands ['ate']; outcome families ['gaussian']; treatment kinds ['discrete']; cross-fitting ['folds=5']; inference ['influence_curve']; in-sample learners in the Donsker classes; no missing or censored data; n >= 8000; covariates per row <= 0.0025. This fit differs on strength 6 (above 1.5).
+   gamma estimand     lower     upper  lower_std_error  upper_std_error  lower_limit  upper_limit  limit_licensed
+0    1.5      ate  0.681097  1.325772         0.023502         0.023520     0.634773     1.372153            True
+1    3.0      ate  0.156403  1.856182         0.025106         0.025303     0.106380     1.906667           False
+2    6.0      ate -0.315260  2.328174         0.028651         0.029086    -0.373274     2.387224           False                  Bounds under the marginal sensitivity model
+==============================================================================
+Question:  the range of ate as          Outcome:                    continuous
+           treatment odds may shift
+==============================================================================
+gamma      lower      upper   95% interval for the range
+------------------------------------------------------------------------------
+1.5        0.681      1.326               [0.635, 1.372]
+3          0.156      1.856               [0.106, 1.907]
+6         -0.315      2.328              [-0.373, 2.387]
+==============================================================================
+Where the range reaches 0
+               first grid gamma that includes 0   last that excludes it
+------------------------------------------------------------------------------
+range                                         6                       3
+95% interval                    6 (descriptive)                       3
+==============================================================================
+Warnings:
+[1] No validation study licenses the interval for the range at gamma 3, 6: the
+    study of this kind of fit measured smaller gamma only, so read those rows
+    as descriptive.
+Notes:
+[2] gamma is the largest factor by which an unmeasured confounder may change a
+    unit's odds of treatment, given the covariates, in either direction, with
+    no limit on its link to the outcome. The range holds every value of ate
+    that allows, if this confounder is all the adjustment missed. At a gamma
+    of one, no unmeasured confounding, the range shrinks to one value, the
+    bound's own doubly robust estimate, close to the fit's. In large samples
+    the interval contains the true range with probability at least 95%, if
+    either the treatment model or the outcome-quantile model is right.
+mutation, using first label for all rows would license [3.0, 6.0]
+grid (6.0,) any descriptive True
+6.0 False False L0 No calibration covers this configuration, so the numbers are descriptive and the report states no verdict. Covered: methods ['TMLE']; estimands ['ate']; outcome families ['gaussian']; treatment kinds ['discrete']; cross-fitting ['folds=5']; inference ['influence_curve']; in-sample learners in the Donsker classes; no missing or censored data; n >= 8000; covariates per row <= 0.0025. This fit differs on strength 6 (above 1.5).
+   gamma estimand    lower     upper  lower_std_error  upper_std_error  lower_limit  upper_limit  limit_licensed
+0    6.0      ate -0.31526  2.328174         0.028651         0.029086    -0.373274     2.387224           False                  Bounds under the marginal sensitivity model
+==============================================================================
+Question:  the range of ate as          Outcome:                    continuous
+           treatment odds may shift
+==============================================================================
+gamma      lower      upper   95% interval for the range
+------------------------------------------------------------------------------
+6         -0.315      2.328              [-0.373, 2.387]
+==============================================================================
+Where the range reaches 0
+               first grid gamma that includes 0   last that excludes it
+------------------------------------------------------------------------------
+range                                         6                       -
+95% interval                                  6                       -
+==============================================================================
+Warnings:
+[1] No validation study licenses the interval for the range for this kind of
+    fit, so read it as descriptive.
+Notes:
+[2] gamma is the largest factor by which an unmeasured confounder may change a
+    unit's odds of treatment, given the covariates, in either direction, with
+    no limit on its link to the outcome. The range holds every value of ate
+    that allows, if this confounder is all the adjustment missed. At a gamma
+    of one, no unmeasured confounding, the range shrinks to one value, the
+    bound's own doubly robust estimate, close to the fit's.
+mutation, using first label for all rows would license []
+grid (1.5, 1.500001) any descriptive True
+1.5 True True L2 The 95% limits of each end of the ATE bound covered at the nominal level on a Gaussian linear outcome with 20 covariates at Gamma = 1.5 and n = 8,000: five-fold cross-fitted TMLE, correctly specified GLM nuisances, the default quantile and tail learners. The row covers Gamma up to 1.5: at Gamma = 1 the limits are the fit's own interval, and the values in between rest on the pointwise theory with those two anchors, not on a measurement. A larger Gamma is not covered. Another learner is covered under the rate condition, which no cell measured; another law is not covered.
+1.500001 False False L0 No calibration covers this configuration, so the numbers are descriptive and the report states no verdict. Covered: methods ['TMLE']; estimands ['ate']; outcome families ['gaussian']; treatment kinds ['discrete']; cross-fitting ['folds=5']; inference ['influence_curve']; in-sample learners in the Donsker classes; no missing or censored data; n >= 8000; covariates per row <= 0.0025. This fit differs on strength 1.5 (above 1.5).
+      gamma estimand     lower     upper  lower_std_error  upper_std_error  lower_limit  upper_limit  limit_licensed
+0  1.500000      ate  0.681097  1.325772         0.023502          0.02352     0.634773     1.372153            True
+1  1.500001      ate  0.681096  1.325773         0.023502          0.02352     0.634772     1.372153           False                  Bounds under the marginal sensitivity model
+==============================================================================
+Question:  the range of ate as          Outcome:                    continuous
+           treatment odds may shift
+==============================================================================
+gamma      lower      upper   95% interval for the range
+------------------------------------------------------------------------------
+1.5        0.681      1.326               [0.635, 1.372]
+1.5        0.681      1.326               [0.635, 1.372]
+==============================================================================
+Where the range reaches 0
+               first grid gamma that includes 0   last that excludes it
+------------------------------------------------------------------------------
+range                            none up to 1.5                     1.5
+95% interval                     none up to 1.5                     1.5
+==============================================================================
+Warnings:
+[1] No validation study licenses the interval for the range at gamma 1.500001:
+    the study of this kind of fit measured smaller gamma only, so read those
+    rows as descriptive.
+Notes:
+[2] gamma is the largest factor by which an unmeasured confounder may change a
+    unit's odds of treatment, given the covariates, in either direction, with
+    no limit on its link to the outcome. The range holds every value of ate
+    that allows, if this confounder is all the adjustment missed. At a gamma
+    of one, no unmeasured confounding, the range shrinks to one value, the
+    bound's own doubly robust estimate, close to the fit's. In large samples
+    the interval contains the true range with probability at least 95%, if
+    either the treatment model or the outcome-quantile model is right.
+mutation, using first label for all rows would license [1.500001]
+finished gamma

@@ -1,0 +1,9 @@
+{"case": "solver", "stage": "start", "address_limit": 8589934592}
+{"case": "solver", "stage": "expected", "observation": "finite trial estimate, completed L0 fits", "data": {"family": "point", "n": 600, "p": 10, "outcome": "binary"}, "options": {}, "n_jobs": 1, "budget": null}
+{"case": "solver", "stage": "build", "design_bytes": null, "rss": 269443072}
+{"case": "solver", "stage": "plan", "fits": 75, "peak_bytes": 5003280, "exact": true, "notes": ["The working-model lasso solves 60 penalty paths of 100 penalties each (5 selections, 2 models, 5 inner folds and all rows) on dictionaries of up to 127 effect and 254 bias columns before screening; peak_bytes is its predicted memory, checked before any learner runs. The working units are checked again at their selected widths after the learners.", "Instrumented_classifier_1_0_sample_weight_None_None is counted as one candidate fit per fit; the fits it makes inside (a search grid, the members of an ensemble) are not counted."], "searches": [["ATMLE working-model penalty path (effect and bias models, per selection)", 10, false, 0]], "attempted": 0}
+{"case": "solver", "stage": "first_learner", "phase": "fit"}
+{"case": "solver", "stage": "fit", "seconds": 2.939111109999999, "attempts": 75, "completed": 75, "learner_seconds": 0.12157929700006775}
+{"case": "solver", "stage": "report", "rows": 1, "text": "  estimand       psi       support  ... interval_scale population form\n0      ate  0.124535  experimental  ...       identity     pooled   cv\n\n[1 rows x 14 columns]"}
+{"case": "solver", "stage": "warnings", "phase": "report", "messages": []}
+{"case": "solver", "stage": "resources", "sampled_tree_rss": 311382016, "max_children": 0, "peak_self_bytes": 311635968}
