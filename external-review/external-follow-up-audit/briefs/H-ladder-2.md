@@ -91,7 +91,7 @@ before releasing any cell. All probe commands below run under the supervisor.
 1. Run the independent controls once before light. Set an outer 600-second
    timeout, reserve 3 GiB available and stop the process group below that
    reserve. Use a fresh output path. Save stdout as `runs/H-ladder-2/controls.jsonl`
-   and the exit code beside it as `controls.jsonl.status`.
+   and the exit code beside it as `controls.status`.
    `"$py" -B -u probes/H1/axis_controls.py`. Expect status zero and 15 records,
    beginning with the detector control, then 13 estimate attempts and
    ending in `done`. Stop and inspect deviations before timings.
@@ -200,3 +200,18 @@ Mark all predictions for unmeasured axis cells **extrap.** in the order of
 the launch forecasts as measured slopes or extrapolate joint performance
 from separate axes. Interpret against the source algorithms and documented
 envelope before calling a finding.
+
+## Launch and restart
+
+Use `bash briefs/short.sh scale2-early "$sha" "$limit_s"` for the first
+assignment. The [supervisor](H-ladder-2.sh) gets an integer limit from
+remaining lifetime in seconds at dispatch, less 120 seconds. After the
+coordinator checks all 15 control rows and both status and warning logs,
+release with `touch "$HOME/checked"` within 15 minutes. On a new worker
+use a pushed SHA with the identical frozen drivers and reviewed records.
+Continue past an existing failure only with explicit coordinator disposition.
+Check all existing records before dispatch. For follow-up assignments use
+scale2-light-wide, scale2-learn-mid, scale2-learn-edge-n (first eight),
+scale2-learn-edge-p (last eight), or scale2-learn-joint. Any in-progress
+cell lasting 1,650 seconds also receives its own immutable snapshot in
+`runs/H-ladder-2/inflight`. Never count it as a new cell.
