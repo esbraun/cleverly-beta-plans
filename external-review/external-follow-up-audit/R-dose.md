@@ -50,9 +50,9 @@ The [pilot](probes/R/dose.py) verifies the two imported plans blobs by Git objec
   the score and influence residual. Its pair classification uses node Kish
   and window size at `src/cleverly/estimators/dose_response.py:1998–2041`.
   Observe the nuisance return once per process-local fit, then restore the
-  function. Read the retained diagnostic for a withheld pair through
-  plugin_interval and plugin_std_error and verify equality with ci and
-  std_error whenever supplied.
+  function. Both above- and below-floor pairs issue intervals. Verify ci and
+  std_error against plugin_interval and plugin_std_error. Record issuance
+  and support separately. A below-floor estimate should be experimental.
 - The [prior A1 reading](../library-audit-2026-12-06/evidence/X158/studies/a1/results/reading.txt)
   used 4,000 draws in each of the three cited cells. G1 supported coverage
   ranged from 0.760 to 0.897. The

@@ -35,7 +35,7 @@ test "$(git -C library rev-parse HEAD)" = "$pin"
 export UV_PROJECT_ENVIRONMENT=$PWD/env
 py=$PWD/env/bin/python
 extras=(--extra dev)
-if [[ $job == scale* || $job == b2-* ]]; then extras+=(--extra study); fi
+if [[ $job == scale* || $job == b2-* || $job == long-* ]]; then extras+=(--extra study); fi
 uv sync --project library --locked --python 3.13 "${extras[@]}"
 timer=/usr/bin/time
 if ! test -x "$timer"; then
@@ -109,6 +109,11 @@ one() {
         sleep 0.25
     done
     wait "$child" || { local code=$?; if [[ $rc == 0 ]]; then rc=$code; fi; }
+    if [[ $job == dose-pilot ]] && kill -0 -- "-$child" 2>/dev/null; then
+        # GNU timeout --foreground stops the parent only. This group is the isolated probe.
+        kill -KILL -- "-$child" 2>/dev/null || true
+        if [[ $rc == 0 ]]; then rc=78; fi
+    fi
     for file in "$prefix".{time,jsonl,stderr}; do
         sed -i "s|$HOME|<worker>|g" "$file"
     done
@@ -130,6 +135,7 @@ case "$job" in
         mkdir runs/R-dose
         one dose-pilot runs/R-dose/pilot 900 probes/R/dose.py pilot "$root"
         test "$(cat runs/R-dose/pilot.status)" = 0 ;;
+    long-*) source probes/R/long.sh ;;
     policy-*) source probes/R/policy.sh ;;
     rscale-*) source probes/R/scale.sh ;;
     odds-*) source probes/R/odds.sh ;;

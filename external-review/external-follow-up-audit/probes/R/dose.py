@@ -169,6 +169,8 @@ def curve(name, seed):
         r = result.estimate(h, d)
         p = support[h, d]
         w = spec.weight(h, d, a)
+        n_window = int(np.count_nonzero(w))
+        assert p.rows == n_window, (p.rows, n_window)
         obs_w2 += w*w
         u = mass != 0
         wn = spec.weight(h, d, nodes[u])
@@ -186,6 +188,7 @@ def curve(name, seed):
         plug, resid = qn[:, u] @ mass[u], H*(y-qo)
         step = plug + resid
         rows.append(dict(h=h, d=d, **estimate(r), kish=float(p.kish), window=int(p.rows),
+                         window_check=n_window, reason=r.support.reason,
                          below=bool(p.below_floor), capped=int(p.capped_rows),
                          os=float(step.mean()), os_se=float(step.std(ddof=1)/np.sqrt(n)),
                          noR=float(plug.mean()), flip=float((plug-resid).mean()),

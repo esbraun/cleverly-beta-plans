@@ -7,6 +7,13 @@ dispatcher before launch. The [source record](../R-dose.md) and
 [main proposal](R-dose-main.md) specify the laws, learners, truths and targets.
 No registered study, historical driver or regeneration script runs.
 
+Include external-review/library-audit-2026-12-06/evidence/X158/probes and
+external-review/library-audit-2026-12-06/evidence/X158/studies/a1 in the plans
+sparse checkout with the audit directory. Independently verify each window size
+against the observed nonzero weights. Inspect the actual support reason and
+separate issued intervals from supported ones. A low-support interval still issues.
+On timeout or leftover processes the wrapper kills the isolated process group.
+Verify no surviving worker processes before removing the worker and disk.
 From the audit directory on a clean worker, run
 `bash briefs/short.sh dose-pilot <approved-plans-SHA>`. The dispatcher includes
 `tests/studies` in its cone checkout, creates `runs/R-dose` and calls
