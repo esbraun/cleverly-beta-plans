@@ -154,6 +154,9 @@ for study in ("tmle3","tmle3_cvtmle","ltmle","ltmle_survival","lmtp_ltmle_compet
     rows = {(r["scenario"],r["estimand"]):float(r["truth"]) for r in read("summary") if r["implementation"].startswith("cleverly")}
     print(study, len(rows),"primary values, max absolute delta vs record / coarser rule",
           max(abs(hi[s][e]-v) for (s,e),v in rows.items()),max(abs(hi[s][e]-lo[s][e]) for s,e in rows))
+    for (scenario, estimand), value in sorted(rows.items()):
+        print("truth", study, scenario, estimand, "committed", value,
+              "order64", lo[scenario][estimand], "order88", hi[scenario][estimand])
     ratios = []
     for r in read("performance-tests"):
         if not r["implementation"].startswith("cleverly"):

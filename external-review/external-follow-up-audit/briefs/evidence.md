@@ -40,3 +40,11 @@ the supplemental result. Check for text differences in both display modes.
 
 Reserve two hours including package setup, the F checks, [two hospital calls](B1-2.md) and snapshot transfer.
 This is a set of short deterministic checks. No statistical or timing study.
+
+On interruption reconcile both the private snapshots and every existing file.
+On a fresh assignment pass only unstarted part names as the third argument
+to short.sh, a single comma-separated list drawn from laws, verdicts,
+optional-source, optional-wheel, hospital-ate and hospital-rr. Use an otherwise
+clean checkout with the same probe versions. If the environment record already
+exists use the unique attempt tag as the fourth argument. Verify the new
+environment against the initial record. Preserve all earlier checkpoints.

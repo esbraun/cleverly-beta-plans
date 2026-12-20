@@ -30,7 +30,9 @@ with pd.option_context("display.width", 160, "display.max_columns", None):
     with contextlib.redirect_stdout(io.StringIO()) as stream:
         exec(compile("".join(cell["source"]), page.name, "exec"), {})
 print("expanded display", fresh["text_moves"](expected, stream.getvalue()))
-assert fresh["text_moves"](expected, stream.getvalue().replace("0.144", "8.144", 1))
+expanded = stream.getvalue()
+changed = expanded.replace("0.144", "8.144", 1)
+assert changed != expanded and fresh["text_moves"](expanded, changed)
 print("detected changed value")
 import torch
 print("extra", torch.__version__, torch.get_num_threads())
