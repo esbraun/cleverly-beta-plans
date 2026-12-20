@@ -12,8 +12,8 @@ never change.
 
 ### External follow-up audit (priority, 2026-12-19)
 
-The [reviewed report](https://github.com/esbraun/cleverly-beta-plans/blob/92fe604701ccc607b61669f1312a78d8a6aa480d/external-review/external-follow-up-audit-findings.md)
-has 67 confirmed findings. Each has one [open row](#open-rows) with its original EFA ID, evidence,
+The [reviewed report](https://github.com/esbraun/cleverly-beta-plans/blob/7db3afd380d6fa727f3b20e4e43b1dba0d921b18/external-review/external-follow-up-audit-findings.md)
+has 71 confirmed findings. Each has one [open row](#open-rows) with its original EFA ID, evidence,
 first step and acceptance criteria. Claim unowned rows in this order, ahead of feature work.
 Independent rows can proceed in parallel. Keep X151's existing assignment and study decisions.
 
@@ -21,8 +21,8 @@ Independent rows can proceed in parallel. Keep X151's existing assignment and st
 | --- | --- | --- |
 | S1 critical | X184–X186, X199, X207, X216–X221, X224, X231, X237–X240 | Wrong survival risks, rare-cost undercoverage, unsupported targeting setting, unidentified blip, bootstrap counts, policy settings, relative effects, survival targets, mediation ratios, sparse SNMM intervals, high-dimensional in-sample inference, rare site responses, composite targets and case-control odds ratios |
 | S2 major | X187–X190, X202–X203 | Clustered inference, sensitivity guidance, assessment cost, pipeline routing and survival replay |
-| S3 moderate | X191–X197, X200–X201, X204–X206, X208–X215, X222–X223, X225–X226, X228–X230, X232–X236, X241–X247 | Refutation, trials, Riesz support, refusals, input validation, ranking, learner provenance, dose bands and floor, study evidence, survival limits, clustered ATT, row citations, contrast functions, repeated bands, C-TMLE search width, CV-TMLE citations, SNMM assessment guidance, DR-TMLE evidence reporting, case-control verdicts and weights, six-level policy caveats and study description, auxiliary method labels, adaptive IPTW settings and cross-fitting guidance |
-| S4 minor | X198, X227, X248–X250 | Example and dose threshold rounding, assessment counts, method tables and trial defaults |
+| S3 moderate | X191–X197, X200–X201, X204–X206, X208–X215, X222–X223, X225–X226, X228–X230, X232–X236, X241–X247, X251 | Refutation, trials, Riesz support, refusals, input validation, ranking, learner provenance, dose bands and floor, study evidence, survival limits, clustered ATT, row citations, contrast functions, repeated bands, C-TMLE search width, CV-TMLE citations, SNMM assessment guidance, DR-TMLE evidence reporting, case-control verdicts and weights, six-level policy caveats and study description, auxiliary method labels, adaptive IPTW settings, cross-fitting and missing adjustment guidance |
+| S4 minor | X198, X227, X248–X250, X252–X254 | Example and dose threshold rounding, assessment counts, method tables, trial defaults, input column names and split-plan messages |
 
 Confirm each finding against current main before changing anything. Follow the
 [row process](guide/process.md) and [study rules](guide/studies.md). Close each row with its
@@ -215,6 +215,10 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 231 | X248 [Include the deferred learner check in the assessment walkthrough](rows/X248/scope.md) | priority audit · S4 · EFA-065 · docs · queued | none | Explain why learners need an explicit choice and update the counts. |
 | 232 | X249 [Place the settings indicator in the correct methods table](rows/X249/scope.md) | priority audit · S4 · EFA-066 · docs · queued | none | Show how to print the identified question and find the fits column. |
 | 233 | X250 [Qualify the method default for trials with external data](rows/X250/scope.md) | priority audit · S4 · EFA-067 · docs · queued | none | Distinguish the default for trials with external data from the usual TMLE default. |
+| 234 | X251 [Give workable advice for a missing adjustment](rows/X251/scope.md) | priority audit · S3 · EFA-068 · fix · queued | none | Tell users why a missingness indicator alone leaves the original gap invalid. |
+| 235 | X252 [Name the invalid mapped assignment probability](rows/X252/scope.md) | priority audit · S4 · EFA-069 · fix · queued | none | Identify the declared probability column and treatment level when available. |
+| 236 | X253 [Name both columns in a duplicate panel key](rows/X253/scope.md) | priority audit · S4 · EFA-070 · fix · queued | none | Help analysts locate a repeated person and visit when identifiers are local to a site. |
+| 237 | X254 [Describe what a changed split-plan fingerprint establishes](rows/X254/scope.md) | priority audit · S4 · EFA-071 · fix · queued | none | State that row correspondence is uncertain without claiming every unit changed. |
 
 ## Study queue
 
@@ -231,7 +235,7 @@ Items 82 and 83 are R comparator runs left by rows X2 and X5, which closed on Py
 
 ## IDs
 
-Next free: **X251**, **F44**, **Fix-22**, queue **84**, row order **234**. Take the next one and bump
+Next free: **X255**, **F44**, **Fix-22**, queue **84**, row order **238**. Take the next one and bump
 this line in the same plans PR.
 
 ## Log
@@ -239,14 +243,6 @@ this line in the same plans PR.
 Newest last. One dated line per event of an open row; lines of closed rows move to the archive, and open rows' lines older than five days move there when TRACKER nears its byte budget.
 
 
-- 2026-12-07 09:3x: X177 claimed (thread "Audit positivity, truncation and balance (X177)").
-- 2026-12-09 04:xx: plans PR backlog folded (27 PRs from 12-07) with the 12-07 hygiene fixes: X2, X5 and X6 closed (R comparators for X2 and X5 queued as items 82 and 83), closed rows dropped from the audit wave table, stale queue note and rank 19d list trimmed, X130 archive cite 48ba2db.
-- 2026-12-11: X171 cleverly-tmle #1144 merged (F6 2 GiB cache ceiling, F8 nuisance-phase cuts and `longitudinal_nuisance_bytes`, minors F1-F4 and F7, the `continuous_time_longitudinal` regeneration that closed the Fix-21-censoring-variance carried row); fix-table 9u and 9v removed; 9t now F5 only, waiting on X138 #1098.
-- 2026-12-11 20:4x: X161 closed: cleverly-tmle #1091 (F2-F5) and #1094 (F1) merged; fix-table 1g and 9j removed.
-- 2026-12-15: X153 audit done (thread "Audit C-TMLE and DR-TMLE (X153)"): blocker F1 (greedy cache memory), majors F2, F8, minors F3-F7; fix-table 1l and 9x; X140 evidence `rows/X140/audit-evidence-X153.md`.
-- 2026-12-16 08:3x: X153 closed: F1 fixed (cleverly-tmle #1165), F3-F7 (#1170), F8 and F2 (#1171); R0 evidence in plans #1626, archived with the row.
-- 2026-12-18 00:1x: X169 closed: F1 items 2-3 merged (cleverly-tmle #1205: the survival C-TMLE selection priced as serial work from calibrated solve, build and Newton terms, CostWarning before the selection with any learner; R0 about 12,000 core-hours); fix-table 9p removed; probes moved to rows/X140/X169-probes/.
-- 2026-12-18 11:xx: X165 closed: F1-F2 (cleverly-tmle #1090), minors F3-F5, F7, F9 (#1096), F10 floor (#1138), F10b (#1142, #1199, #1201; `G42.repeated` rows and the 2 x 11 study in #1214, 11329cf3); F6 fixed by X182 (#1106), F8 by X183 (#1116), F11 by X137 (#1140) with the SNMM guard at X141; fix-table 9g, 9i, 9n, 9o removed; evidence, plans and Eric's decisions kept in `external-review/library-audit-2026-12-06/evidence/X165/`. Open, non-blocking: #1216 (SNMM honors `n_jobs`), owned by the X165 thread.
 - 2026-12-19: Opened priority audit rows X184–X198 (orders 167–181) for EFA-001 through EFA-015. X184 is first to claim. No study launched.
 - 2026-12-19: Queued X199–X201 (orders 182–184) for EFA-016 through EFA-018. X199 joins the critical group. X193 retains the trial figures and run attribution.
 - 2026-12-19: Queued X202–X206 (orders 185–189) for EFA-019 through EFA-023. X202 and X203 join the major group.
@@ -270,3 +266,4 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-12-19: Queued X245–X246 (orders 228–229) for EFA-062 and EFA-063, forest labels and one-step settings.
 - 2026-12-19: Queued X247 (order 230) for EFA-064 and added the independently recounted 25-variable confirmation to X237.
 - 2026-12-20: Queued X248–X250 (orders 231–233) for EFA-065–067 on assessment, reading output and trial defaults.
+- 2026-12-20: Queued X251–X254 (orders 234–237) for EFA-068–071 on adjustment, probability, panel and split-plan diagnostics.
