@@ -1,0 +1,23 @@
+	Command being timed: "timeout --foreground -k 10 720 <worker>/work/env/bin/python -u -B -I probes/R/sn_main_read.py 8930989cf6dc1cdca012b52daedde753d970ce64 cfe7b784d25767c2b1d0fadeb103c307d7453608"
+	User time (seconds): 13.70
+	System time (seconds): 0.23
+	Percent of CPU this job got: 100%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:13.93
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 331576
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 2
+	Minor (reclaiming a frame) page faults: 77927
+	Voluntary context switches: 152
+	Involuntary context switches: 32
+	Swaps: 0
+	File system inputs: 152
+	File system outputs: 184
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
