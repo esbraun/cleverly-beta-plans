@@ -89,6 +89,10 @@ def spread(psi,se,judge):
             out.update(degenerate=True)
             return out
         loo.append(float(np.mean(se[:i]+se[i+1:]))/s)
+    # A constant leave-one-out vector can have spurious variance from summation.
+    if max(loo)-min(loo) <= 64*np.finfo(float).eps*max(map(abs,loo)):
+        out.update(degenerate=True, flag=None)
+        return out
     jack = float(np.std(loo)*math.sqrt(n-1))
     influence = max(abs(v-q) for v in loo)
     out.update(jack_mcse=jack,max_delete_change=influence)
@@ -142,7 +146,15 @@ def interval_rows(rows,target,R,primary,stage):
     return result
 
 
-def summarize(stage,cell,records,selected,truth,log):
+def validity_holds(anomaly_count,gates,mutation):
+    holds = ["attempt_review"] if anomaly_count else []
+    holds.extend(k for k,v in gates.items() if not v["resolved"])
+    if mutation["lo"] is None or mutation["lo"]<=.5:
+        holds.append("density_mutation")
+    return holds
+
+
+def summarize(stage,cell,records,selected,truth,log,*,anomaly_count):
     R = TOTAL[stage][cell]
     check([r["i"] for r in records]==list(range(R)),"incomplete cell")
     ok = [r for r in records if r["state"]=="fit"]
@@ -167,8 +179,9 @@ def summarize(stage,cell,records,selected,truth,log):
             interior = [r["rows"][0] for r in ok]
             gates[prop] = sign_check([abs(x["psi"]-x[prop])/x["os_se"] for x in interior],
                                      prop=="os")
-    log(event="instruments",gates=gates,
-        density_mutation=rate(sum(r["wrong_density_in_band"]<.5 for r in ok),len(ok)))
+    mutation = rate(sum(r["wrong_density_in_band"]<.5 for r in ok),len(ok))
+    holds = validity_holds(anomaly_count,gates,mutation)
+    log(event="instruments",gates=gates,density_mutation=mutation,validity_holds=holds)
     for j,(h,d,t) in enumerate(truth["smooth"]):
         points = [r["rows"][j] for r in ok]
         log(event="support",index=j,h=h,d=d,truth=t,
@@ -186,4 +199,5 @@ def summarize(stage,cell,records,selected,truth,log):
                 result["A1"] = ("insufficient" if coverage["m"]<3000 else
                                 "below_92" if coverage["p"]<.92 else
                                 "below_93" if coverage["p"]<.93 else "at_least_93")
-            log(event="pair",index=j,h=h,d=d,label=label,primary=primary,**result)
+            log(event="pair",index=j,h=h,d=d,label=label,primary=primary,
+                validity_holds=holds,screen_only=True,**result)

@@ -126,8 +126,8 @@ allow four hours each for a2, contrast and milder and seven for a4.
 Allow separately for smoke, any interruptions and fresh setup on recovery.
 No monitor may extend a lease by itself.
 
-Only the parent driver writes progress, one complete JSON line at a time.
-An atomic no-overwrite link publishes each validated compressed chunk
+Only the parent emits progress logs, one complete JSON line at a time.
+Workers use atomic no-overwrite links to publish validated compressed chunks
 before the parent marks completion. Publication order can differ from
 replicate order. Use file indices and digests for reconciliation. Live
 snapshots include the unsent immutable files and in-flight command logs
@@ -224,3 +224,17 @@ No retries to change results.
   completed checkpoint, preserve the error as an attempt and resolve the
   cause before resuming. No classification until the whole relevant stage,
   all controls, labels, failures and summaries have been reviewed.
+
+
+## Validation holds
+
+Keep the per-pair screen and any confirmation request even when the
+instruments are unresolved. A nonempty validity_holds list prevents
+interpreting a result as a conclusion until adjudicated. It names any
+attempt anomaly, unresolved gate or density-mutation lower bound at or
+below one half, including an unavailable bound. Independently inspect
+the paired shortening control. The jackknife ratio check also withholds
+a verdict when all deletion estimates coincide to floating-point precision
+(range no larger than 64 machine epsilons times maximum magnitude).
+Synthetic tests include an exactly symmetric degenerate case and a balanced
+case with varying magnitudes. This changes no seeds or statistical cutoffs.

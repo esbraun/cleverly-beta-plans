@@ -26,6 +26,8 @@ def decisions():
         stage = "main" if m in (500,3000,4000) else "confirm"
         assert st.decision(a,0,m,stage,True)["decision"]=="clear_alarm"
         for k in (a+1,b):
+            assert st.decision(k,0,m,stage,True)["decision"]==(
+                "pending_4R" if stage=="main" else "inconclusive_confirmation")
             x = st.decision(k,k,m,stage,True)
             assert x["near"] and x["request_4R"]==(stage=="main") and not x["control_pass"]
         assert st.decision(b+1,0,m,stage,True)["decision"]=="no_alarm"
@@ -35,9 +37,20 @@ def decisions():
     assert st.decision(459,434,500,"main",True)["control_pass"]
     assert not st.decision(459,435,500,"main",True)["control_pass"]
     assert st.rate(0,0)["p"] is None
-    psi = [-1.,1.]*70
-    assert st.spread(psi,[.5]*140,True)["flag"]
-    assert not st.spread(psi,[1.]*140,True)["flag"]
+    flat = st.spread([-1.,1.]*70,[.5]*140,True)
+    assert flat["degenerate"] and flat["flag"] is None
+    psi = [-1.2,-.8,.8,1.2]*35
+    for se,flag in ((.5,True),(1.,False)):
+        reading = st.spread(psi,[se]*140,True)
+        assert reading["jack_mcse"]>0 and reading["shrink_control"] and reading["flag"] is flag
+    good = {"density":st.sign_check([.01]*500,True)}
+    bad = {"density":st.sign_check([.2]*500,True)}
+    mutant = st.rate(500,500)
+    assert not st.validity_holds(0,good,mutant)
+    assert st.validity_holds(1,good,mutant)==["attempt_review"]
+    assert st.validity_holds(0,bad,mutant)==["density"]
+    assert st.validity_holds(0,good,st.rate(250,500))==["density_mutation"]
+    assert st.validity_holds(0,good,st.rate(0,0))==["density_mutation"]
     assert st.bias(psi,-1.,True)["flag"] and not st.bias(psi,0.,True)["flag"]
     assert st.sign_check([.01]*500,True)["resolved"]
     assert not st.sign_check([.2]*500,True)["resolved"]

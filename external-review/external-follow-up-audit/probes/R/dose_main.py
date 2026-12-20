@@ -268,7 +268,7 @@ def main():
         records = all_records(tasks)
         signals = {str(r["i"]):anomalies(r,cell) for r in records if anomalies(r,cell)}
         log(event="review",n=len(signals),first=list(signals.items())[:20])
-        dose_stats.summarize(stage,cell,records,selected,truth,log)
+        dose_stats.summarize(stage,cell,records,selected,truth,log,anomaly_count=len(signals))
         # Compare original and edited grids only on a complete stage.
         if (stage,cell) in (("history","fine"),("fresh","uneven")):
             for other in (("fine",) if stage=="history" else ("fine","uneven")):
