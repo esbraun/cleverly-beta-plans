@@ -1,0 +1,3 @@
+post-transfer remaining=3499 exit=75
+post-transfer remaining=3500 exit=0
+post-transfer remaining=3500 exit=67
