@@ -110,7 +110,7 @@ one() {
         sleep 0.25
     done
     wait "$child" || { local code=$?; if [[ $rc == 0 ]]; then rc=$code; fi; }
-    if [[ $job == dose-pilot || $job == e-plus-pilot || $job == e-plus-read || $job == support-scope-fixed || $job == rmid-* || $job == res-early-* || $job == res-late-* || $job == scale-threads ]] && kill -0 -- "-$child" 2>/dev/null; then
+    if [[ $job == dose-pilot || $job == auxiliary || $job == dose-support-plan || $job == e-plus-pilot || $job == e-plus-read || $job == support-scope-fixed || $job == rmid-* || $job == res-early-* || $job == res-late-* || $job == scale-threads ]] && kill -0 -- "-$child" 2>/dev/null; then
         # GNU timeout --foreground stops the parent only. This group is the isolated probe.
         kill -KILL -- "-$child" 2>/dev/null || true
         if [[ $rc == 0 ]]; then rc=78; fi
@@ -142,6 +142,16 @@ case "$job" in
         one bounds-next-smoke runs/R-bounds/next-smoke 150 probes/R/bounds_next.py smoke "$2"
         test "$(cat runs/R-bounds/next-smoke.status)" = 0 ;;
     rmain-boundsnext-*) export R_DEST="$dest"; exec "$py" -B -u probes/R/bounds_next_worker.py "$root" "$SECONDS" "$@" ;;
+    auxiliary)
+        test -d runs/C
+        one auxiliary runs/C/auxiliary 300 -I probes/C/auxiliary.py "$2"
+        test "$(cat runs/C/auxiliary.status)" = 0
+        test ! -s runs/C/auxiliary.stderr ;;
+    dose-support-plan)
+        test -d runs/R-dose
+        one dose-support-plan runs/R-dose/support-plan 300 -I probes/R/dose_support_plan.py "$2"
+        test "$(cat runs/R-dose/support-plan.status)" = 0
+        test ! -s runs/R-dose/support-plan.stderr ;;
     dose-smoke)
         one dose-smoke runs/R-dose/smoke 150 probes/R/dose_smoke.py "$2"
         test "$(cat runs/R-dose/smoke.status)" = 0 ;;
