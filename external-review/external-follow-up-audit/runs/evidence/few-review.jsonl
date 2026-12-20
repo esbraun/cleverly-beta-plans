@@ -1,0 +1,112 @@
+mode fold_targeted J 0 n 1000
+expect ATE control licensed on measured grid, single arm requires evidence 
+one1 ey1 supported T04 ('fold-targeted-cvtmle',) inference influence_curve df None psi 0.5526500859362797 interval_scale range_logit ci (0.5096134866594779, 0.594912011696761)
+reason Row T04 covers this configuration. The interval assumes learner fits that converge fast enough (the rate condition); check them with result.assess(). limits ()
+one0 ey0 supported T04 ('fold-targeted-cvtmle',) inference influence_curve df None psi 0.3421185343261215 interval_scale range_logit ci (0.2978775476776944, 0.3892871412406056)
+ATE ate supported T04 ('fold-targeted-cvtmle',) inference influence_curve df None psi 0.2105315516101583 interval_scale identity ci (0.14984428074193218, 0.2712188224783844)
+both ey[0] supported T04 ('fold-targeted-cvtmle',) inference influence_curve df None psi 0.3421185343261215 interval_scale range_logit ci (0.2978775476776944, 0.3892871412406056)
+one vs both ey0 ey[0] expect max abs <=1e-12 if interchangeable 0.0 same status, df, scale True planted +.01 location detected True
+both ey[1] supported T04 ('fold-targeted-cvtmle',) inference influence_curve df None psi 0.5526500859362797 interval_scale range_logit ci (0.5096134866594779, 0.594912011696761)
+one vs both ey1 ey[1] expect max abs <=1e-12 if interchangeable 0.0 same status, df, scale True planted +.01 location detected True
+joint ey1 supported T04 ('fold-targeted-cvtmle',) inference influence_curve df None psi 0.5526500859362797 interval_scale range_logit ci (0.5096134866594779, 0.594912011696761)
+one vs joint ey1 ey1 expect max abs <=1e-12 if interchangeable 0.0 same status, df, scale True planted +.01 location detected True
+joint ey0 supported T04 ('fold-targeted-cvtmle',) inference influence_curve df None psi 0.3421185343261215 interval_scale range_logit ci (0.2978775476776944, 0.3892871412406056)
+one vs joint ey0 ey0 expect max abs <=1e-12 if interchangeable 0.0 same status, df, scale True planted +.01 location detected True
+ATE vs joint ate ate expect max abs <=1e-12 if interchangeable 0.0 same status, df, scale True planted +.01 location detected True
+warnings []
+mode fold_evaluated J 0 n 1000
+expect ATE control licensed on measured grid, single arm requires evidence 
+one1 ey1 supported T03.binary ('fold-evaluated-cvtmle', 'fold-targeted-cvtmle') inference influence_curve df None psi 0.5506480707759074 interval_scale range_logit ci (0.5075679537331883, 0.5929815786788349)
+reason Row T03.binary covers this configuration. The interval assumes learner fits that converge fast enough (the rate condition); check them with result.assess(). limits ()
+one0 ey0 supported T03.binary ('fold-evaluated-cvtmle', 'fold-targeted-cvtmle') inference influence_curve df None psi 0.3358288710961427 interval_scale range_logit ci (0.29138664537097353, 0.3833821315388121)
+ATE ate supported T03.binary ('fold-evaluated-cvtmle', 'fold-targeted-cvtmle') inference influence_curve df None psi 0.21481919967976473 interval_scale identity ci (0.1537701429152453, 0.27586825644428414)
+both ey[0] supported T03.binary ('fold-evaluated-cvtmle', 'fold-targeted-cvtmle') inference influence_curve df None psi 0.3358288710961427 interval_scale range_logit ci (0.29138664537097353, 0.3833821315388121)
+one vs both ey0 ey[0] expect max abs <=1e-12 if interchangeable 0.0 same status, df, scale True planted +.01 location detected True
+both ey[1] supported T03.binary ('fold-evaluated-cvtmle', 'fold-targeted-cvtmle') inference influence_curve df None psi 0.5506480707759074 interval_scale range_logit ci (0.5075679537331883, 0.5929815786788349)
+one vs both ey1 ey[1] expect max abs <=1e-12 if interchangeable 0.0 same status, df, scale True planted +.01 location detected True
+joint ey1 supported T03.binary ('fold-evaluated-cvtmle', 'fold-targeted-cvtmle') inference influence_curve df None psi 0.5506480707759074 interval_scale range_logit ci (0.5075679537331883, 0.5929815786788349)
+one vs joint ey1 ey1 expect max abs <=1e-12 if interchangeable 0.0 same status, df, scale True planted +.01 location detected True
+joint ey0 supported T03.binary ('fold-evaluated-cvtmle', 'fold-targeted-cvtmle') inference influence_curve df None psi 0.3358288710961427 interval_scale range_logit ci (0.29138664537097353, 0.3833821315388121)
+one vs joint ey0 ey0 expect max abs <=1e-12 if interchangeable 0.0 same status, df, scale True planted +.01 location detected True
+ATE vs joint ate ate expect max abs <=1e-12 if interchangeable 0.0 same status, df, scale True planted +.01 location detected True
+warnings []
+mode in_sample J 20 n 200
+expect ATE control licensed on measured grid, single arm requires evidence 
+one1 ey1 experimental T11.in_sample ('F44',) inference sparse_arm_plugin df 18 psi 0.4844133504848639 interval_scale identity ci (0.24746703818355556, 0.7213596627861723)
+reason The inverse-propensity weights of an arm this estimate reads sit on fewer effective rows than the arm support floor, where no registered study measures the leverage-corrected interval. F44 in docs/roadmap.md holds the measurements. The inverse-propensity weight of an arm it reads sits on about 38 effective rows (floor 160). limits ('The fold-evaluated cells use equal cluster sizes only, because cv_evaluation=True refuses clusters whose size (or total weight, or treated count for att) differs.', 'The in-sample cells draw clusters of 2 to 18 rows.', 'Measured clusters up to 3.34 times the mean cluster size (3.34 by weight): a clustered fit with a larger cluster relative to the mean reads experimental. Its cells drew no fewer than 10 clusters, so a clustered fit with fewer reads experimental.', 'The committed run of the registered clustered-few-cluster-tmle study predates the cluster and arm leverage adjustments, and its rerun is pending.')
+one0 ey0 experimental T11.in_sample ('F44',) inference sparse_arm_plugin df 18 psi 0.6130933792690585 interval_scale identity ci (0.37571793247829216, 0.8504688260598248)
+ATE ate experimental T11.in_sample ('F44',) inference sparse_arm_plugin df 18 psi -0.1286800287841946 interval_scale identity ci (-0.5604729924443395, 0.3031129348759503)
+both ey[0] experimental T11.in_sample ('F44',) inference sparse_arm_plugin df 18 psi 0.6130933792690585 interval_scale identity ci (0.37571793247829216, 0.8504688260598248)
+one vs both ey0 ey[0] expect max abs <=1e-12 if interchangeable 0.0 same status, df, scale True planted +.01 location detected True
+both ey[1] experimental T11.in_sample ('F44',) inference sparse_arm_plugin df 18 psi 0.4844133504848639 interval_scale identity ci (0.24746703818355556, 0.7213596627861723)
+one vs both ey1 ey[1] expect max abs <=1e-12 if interchangeable 0.0 same status, df, scale True planted +.01 location detected True
+joint ey1 experimental T11.in_sample ('F44',) inference sparse_arm_plugin df 18 psi 0.4844133504848639 interval_scale identity ci (0.24746703818355556, 0.7213596627861723)
+one vs joint ey1 ey1 expect max abs <=1e-12 if interchangeable 0.0 same status, df, scale True planted +.01 location detected True
+joint ey0 experimental T11.in_sample ('F44',) inference sparse_arm_plugin df 18 psi 0.6130933792690585 interval_scale identity ci (0.37571793247829216, 0.8504688260598248)
+one vs joint ey0 ey0 expect max abs <=1e-12 if interchangeable 0.0 same status, df, scale True planted +.01 location detected True
+ATE vs joint ate ate expect max abs <=1e-12 if interchangeable 0.0 same status, df, scale True planted +.01 location detected True
+warnings []
+mode stacked J 20 n 200
+expect ATE control licensed on measured grid, single arm requires evidence 
+one1 ey1 supported T11.stacked ('clustered-few-cluster-tmle',) inference influence_curve df 18 psi 0.4747960242689288 interval_scale identity ci (0.22112068632054444, 0.7284713622173131)
+reason Row T11.stacked covers this configuration. The interval assumes learner fits that converge fast enough (the rate condition); check them with result.assess(). limits ('The fold-evaluated cells use equal cluster sizes only, because cv_evaluation=True refuses clusters whose size (or total weight, or treated count for att) differs.', 'The in-sample cells draw clusters of 2 to 18 rows.', 'For information, few-cluster-adaptive-learners measured stacked TMLE with the default learner library at 10, 20 and 40 clusters on two laws: coverage 0.937 to 0.953, SE ratio 1.009 to 1.034, and every gated cell passed. Below 40 clusters the label does not cover an adaptive learner.', 'Measured clusters up to 3.34 times the mean cluster size (3.34 by weight): a clustered fit with a larger cluster relative to the mean reads experimental. Its cells drew no fewer than 10 clusters, so a clustered fit with fewer reads experimental.', 'The committed run of the registered clustered-few-cluster-tmle study predates the cluster and arm leverage adjustments, and its rerun is pending.')
+one0 ey0 experimental T11.stacked ('F44',) inference sparse_arm_plugin df 18 psi 0.6395221007165905 interval_scale identity ci (0.32788631266889146, 0.9511578887642896)
+ATE ate experimental T11.stacked ('F44',) inference sparse_arm_plugin df 18 psi -0.16472607644766174 interval_scale identity ci (-0.7163283330546397, 0.3868761801593162)
+both ey[0] experimental T11.stacked ('F44',) inference sparse_arm_plugin df 18 psi 0.6395221007165905 interval_scale identity ci (0.32788631266889146, 0.9511578887642896)
+one vs both ey0 ey[0] expect max abs <=1e-12 if interchangeable 0.0 same status, df, scale True planted +.01 location detected True
+both ey[1] supported T11.stacked ('clustered-few-cluster-tmle',) inference influence_curve df 18 psi 0.4747960242689288 interval_scale identity ci (0.22112068632054444, 0.7284713622173131)
+one vs both ey1 ey[1] expect max abs <=1e-12 if interchangeable 0.0 same status, df, scale True planted +.01 location detected True
+joint ey1 supported T11.stacked ('clustered-few-cluster-tmle',) inference influence_curve df 18 psi 0.4747960242689288 interval_scale identity ci (0.22112068632054444, 0.7284713622173131)
+one vs joint ey1 ey1 expect max abs <=1e-12 if interchangeable 0.0 same status, df, scale True planted +.01 location detected True
+joint ey0 experimental T11.stacked ('F44',) inference sparse_arm_plugin df 18 psi 0.6395221007165905 interval_scale identity ci (0.32788631266889146, 0.9511578887642896)
+one vs joint ey0 ey0 expect max abs <=1e-12 if interchangeable 0.0 same status, df, scale True planted +.01 location detected True
+ATE vs joint ate ate expect max abs <=1e-12 if interchangeable 0.0 same status, df, scale True planted +.01 location detected True
+warnings []
+mode fold_evaluated J 20 n 200
+expect ATE control licensed on measured grid, single arm requires evidence 
+one1 ey1 supported T11.fold_evaluated ('clustered-few-cluster-tmle',) inference influence_curve df 15 psi 0.4747960242689288 interval_scale identity ci (0.2007205233400831, 0.7488715251977744)
+reason Row T11.fold_evaluated covers this configuration. The interval assumes learner fits that converge fast enough (the rate condition); check them with result.assess(). limits ('The fold-evaluated cells use equal cluster sizes only, because cv_evaluation=True refuses clusters whose size (or total weight, or treated count for att) differs.', 'The in-sample cells draw clusters of 2 to 18 rows.', 'Measured on equal, equally weighted clusters only: a clustered fit reads this row only while its largest cluster is at most 1.00 times the mean cluster size, by rows and by weight (two decimals), so a fit with unequal clusters reads experimental. Its cells drew no fewer than 10 clusters, so a clustered fit with fewer reads experimental.', 'The committed run of the registered clustered-few-cluster-tmle study predates the cluster and arm leverage adjustments, and its rerun is pending.')
+one0 ey0 experimental T11.fold_evaluated ('F44',) inference sparse_arm_plugin df 15 psi 0.6395221007165907 interval_scale identity ci (0.3067333695743055, 0.9723108318588758)
+ATE ate experimental T11.fold_evaluated ('F44',) inference sparse_arm_plugin df 15 psi -0.16472607644766174 interval_scale identity ci (-0.7562822740312105, 0.426830121135887)
+both ey[0] experimental T11.fold_evaluated ('F44',) inference sparse_arm_plugin df 15 psi 0.6395221007165907 interval_scale identity ci (0.3067333695743055, 0.9723108318588758)
+one vs both ey0 ey[0] expect max abs <=1e-12 if interchangeable 0.0 same status, df, scale True planted +.01 location detected True
+both ey[1] supported T11.fold_evaluated ('clustered-few-cluster-tmle',) inference influence_curve df 15 psi 0.4747960242689288 interval_scale identity ci (0.2007205233400831, 0.7488715251977744)
+one vs both ey1 ey[1] expect max abs <=1e-12 if interchangeable 0.0 same status, df, scale True planted +.01 location detected True
+joint ey1 supported T11.fold_evaluated ('clustered-few-cluster-tmle',) inference influence_curve df 15 psi 0.4747960242689288 interval_scale identity ci (0.2007205233400831, 0.7488715251977744)
+one vs joint ey1 ey1 expect max abs <=1e-12 if interchangeable 0.0 same status, df, scale True planted +.01 location detected True
+joint ey0 experimental T11.fold_evaluated ('F44',) inference sparse_arm_plugin df 15 psi 0.6395221007165907 interval_scale identity ci (0.3067333695743055, 0.9723108318588758)
+one vs joint ey0 ey0 expect max abs <=1e-12 if interchangeable 0.0 same status, df, scale True planted +.01 location detected True
+ATE vs joint ate ate expect max abs <=1e-12 if interchangeable 0.0 same status, df, scale True planted +.01 location detected True
+warnings []
+mode in_sample J 10 n 100
+expect ATE control licensed on measured grid, single arm requires evidence below floor expect experimental
+one1 ey1 experimental T11.in_sample ('X54', 'F44') inference few_cluster_estimand_plugin df 8 psi 0.7365919794192919 interval_scale identity ci (0.45529068200107325, 1.0178932768375106)
+reason The interval uses a Student t reference with J - 2 degrees of freedom, and the registered study of this estimate measured it only from its own floor (POINT_ESTIMAND_FLOORS or LONGITUDINAL_ESTIMAND_FLOORS), above the fit's clusters. X54 in docs/roadmap.md records the floors. The inverse-propensity weights of an arm this estimate reads sit on fewer effective rows than the arm support floor, where no registered study measures the leverage-corrected interval. F44 in docs/roadmap.md holds the measurements. The inverse-propensity weight of an arm it reads sits on about 33 effective rows (floor 160). limits ('The fold-evaluated cells use equal cluster sizes only, because cv_evaluation=True refuses clusters whose size (or total weight, or treated count for att) differs.', 'The in-sample cells draw clusters of 2 to 18 rows.', 'Measured clusters up to 3.34 times the mean cluster size (3.34 by weight): a clustered fit with a larger cluster relative to the mean reads experimental. Its cells drew no fewer than 10 clusters, so a clustered fit with fewer reads experimental.', 'The committed run of the registered clustered-few-cluster-tmle study predates the cluster and arm leverage adjustments, and its rerun is pending.')
+one0 ey0 experimental T11.in_sample ('X54', 'F44') inference few_cluster_estimand_plugin df 8 psi 0.2776714961678703 interval_scale identity ci (0.06280027869865237, 0.49254271363708824)
+ATE ate experimental T11.in_sample ('F44',) inference sparse_arm_plugin df 8 psi 0.4589204832514216 interval_scale identity ci (-0.002255882215170535, 0.9200968487180137)
+both ey[0] experimental T11.in_sample ('X54', 'F44') inference few_cluster_estimand_plugin df 8 psi 0.2776714961678703 interval_scale identity ci (0.06280027869865237, 0.49254271363708824)
+one vs both ey0 ey[0] expect max abs <=1e-12 if interchangeable 0.0 same status, df, scale True planted +.01 location detected True
+both ey[1] experimental T11.in_sample ('X54', 'F44') inference few_cluster_estimand_plugin df 8 psi 0.7365919794192919 interval_scale identity ci (0.45529068200107325, 1.0178932768375106)
+one vs both ey1 ey[1] expect max abs <=1e-12 if interchangeable 0.0 same status, df, scale True planted +.01 location detected True
+joint ey1 experimental T11.in_sample ('X54', 'F44') inference few_cluster_estimand_plugin df 8 psi 0.7365919794192919 interval_scale identity ci (0.45529068200107325, 1.0178932768375106)
+one vs joint ey1 ey1 expect max abs <=1e-12 if interchangeable 0.0 same status, df, scale True planted +.01 location detected True
+joint ey0 experimental T11.in_sample ('X54', 'F44') inference few_cluster_estimand_plugin df 8 psi 0.2776714961678703 interval_scale identity ci (0.06280027869865237, 0.49254271363708824)
+one vs joint ey0 ey0 expect max abs <=1e-12 if interchangeable 0.0 same status, df, scale True planted +.01 location detected True
+ATE vs joint ate ate expect max abs <=1e-12 if interchangeable 0.0 same status, df, scale True planted +.01 location detected True
+warnings []
+mode stacked J 10 n 100
+expect ATE control licensed on measured grid, single arm requires evidence below floor expect experimental
+one1 ey1 experimental T11.stacked ('X54', 'F44') inference few_cluster_estimand_plugin df 8 psi 0.7410119163975643 interval_scale identity ci (0.42105339260404084, 1.0609704401910878)
+reason The interval uses a Student t reference with J - 2 degrees of freedom, and the registered study of this estimate measured it only from its own floor (POINT_ESTIMAND_FLOORS or LONGITUDINAL_ESTIMAND_FLOORS), above the fit's clusters. X54 in docs/roadmap.md records the floors. The inverse-propensity weights of an arm this estimate reads sit on fewer effective rows than the arm support floor, where no registered study measures the leverage-corrected interval. F44 in docs/roadmap.md holds the measurements. The inverse-propensity weight of an arm it reads sits on about 16 effective rows (floor 20). limits ('The fold-evaluated cells use equal cluster sizes only, because cv_evaluation=True refuses clusters whose size (or total weight, or treated count for att) differs.', 'The in-sample cells draw clusters of 2 to 18 rows.', 'For information, few-cluster-adaptive-learners measured stacked TMLE with the default learner library at 10, 20 and 40 clusters on two laws: coverage 0.937 to 0.953, SE ratio 1.009 to 1.034, and every gated cell passed. Below 40 clusters the label does not cover an adaptive learner.', 'Measured clusters up to 3.34 times the mean cluster size (3.34 by weight): a clustered fit with a larger cluster relative to the mean reads experimental. Its cells drew no fewer than 10 clusters, so a clustered fit with fewer reads experimental.', 'The committed run of the registered clustered-few-cluster-tmle study predates the cluster and arm leverage adjustments, and its rerun is pending.')
+one0 ey0 experimental T11.stacked ('X54',) inference few_cluster_estimand_plugin df 8 psi 0.27672674742717684 interval_scale identity ci (0.042042804524073774, 0.51141069033028)
+ATE ate experimental T11.stacked ('F44',) inference sparse_arm_plugin df 8 psi 0.4642851689703874 interval_scale identity ci (-0.05798085759011551, 0.9865511955308903)
+both ey[0] experimental T11.stacked ('X54',) inference few_cluster_estimand_plugin df 8 psi 0.27672674742717684 interval_scale identity ci (0.042042804524073774, 0.51141069033028)
+one vs both ey0 ey[0] expect max abs <=1e-12 if interchangeable 0.0 same status, df, scale True planted +.01 location detected True
+both ey[1] experimental T11.stacked ('X54', 'F44') inference few_cluster_estimand_plugin df 8 psi 0.7410119163975643 interval_scale identity ci (0.42105339260404084, 1.0609704401910878)
+one vs both ey1 ey[1] expect max abs <=1e-12 if interchangeable 0.0 same status, df, scale True planted +.01 location detected True
+joint ey1 experimental T11.stacked ('X54', 'F44') inference few_cluster_estimand_plugin df 8 psi 0.7410119163975643 interval_scale identity ci (0.42105339260404084, 1.0609704401910878)
+one vs joint ey1 ey1 expect max abs <=1e-12 if interchangeable 0.0 same status, df, scale True planted +.01 location detected True
+joint ey0 experimental T11.stacked ('X54',) inference few_cluster_estimand_plugin df 8 psi 0.27672674742717684 interval_scale identity ci (0.042042804524073774, 0.51141069033028)
+one vs joint ey0 ey0 expect max abs <=1e-12 if interchangeable 0.0 same status, df, scale True planted +.01 location detected True
+ATE vs joint ate ate expect max abs <=1e-12 if interchangeable 0.0 same status, df, scale True planted +.01 location detected True
+warnings []
