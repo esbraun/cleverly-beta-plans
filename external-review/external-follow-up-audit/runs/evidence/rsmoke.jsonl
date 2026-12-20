@@ -1,0 +1,5 @@
+PASS provenance
+PASS issued withheld invalid error and warning fixtures
+PASS chunk provenance skip verification rejection and recovery guards
+PASS synthetic coverage decisions controls review flags and 4R
+PASS implementation smoke only
