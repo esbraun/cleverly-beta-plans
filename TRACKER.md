@@ -12,8 +12,8 @@ never change.
 
 ### External follow-up audit (priority, 2026-12-19)
 
-The [reviewed report](https://github.com/esbraun/cleverly-beta-plans/blob/a153a6dc46388219e8361e9e0797736f12ed0ecc/external-review/external-follow-up-audit-findings.md)
-has 125 confirmed findings. Each has one [open row](#open-rows) with its original EFA ID, evidence,
+The [reviewed report](https://github.com/esbraun/cleverly-beta-plans/blob/023255edcaa11f8acd65132bd2d1354fea97a3d9/external-review/external-follow-up-audit-findings.md)
+has 126 confirmed findings. Each has one [open row](#open-rows) with its original EFA ID, evidence,
 first step and acceptance criteria. Claim unowned rows in this order, ahead of feature work.
 Independent rows can proceed in parallel. Keep X151's existing assignment and study decisions.
 
@@ -23,7 +23,7 @@ All rows in this table are priority audit work. Each open row lists severity, fi
 | --- | --- |
 | S1 critical | X184–X186, X199, X207, X216–X221, X224, X231, X237–X240, X264, X271, X273–X274, X276, X286–X288, X290 |
 | S2 major | X187–X190, X202–X203, X296, X299 |
-| S3 moderate | X191–X197, X200–X201, X204–X206, X208–X215, X222–X223, X225–X226, X228–X230, X232–X236, X241–X247, X251, X255, X258–X260, X262–X263, X265–X267, X269–X270, X272, X275, X277–X279, X281–X282, X284–X285, X289, X291–X292, X294, X295, X297, X298, X300, X301, X302, X303, X304, X306, X307, X308 |
+| S3 moderate | X191–X197, X200–X201, X204–X206, X208–X215, X222–X223, X225–X226, X228–X230, X232–X236, X241–X247, X251, X255, X258–X260, X262–X263, X265–X267, X269–X270, X272, X275, X277–X279, X281–X282, X284–X285, X289, X291–X292, X294, X295, X297, X298, X300, X301, X302, X303, X304, X306, X307, X308, X309 |
 | S4 minor | X198, X227, X248–X250, X252–X254, X256–X257, X261, X268, X280, X283, X293, X305 |
 
 Confirm each finding against current main before changing anything. Follow the
@@ -276,6 +276,7 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 290 | X307 [Qualify survival walk growth](rows/X307/scope.md) | S3 EFA-124 fix queued | none | Check tied times. |
 | 291 | X308 [Explain CatBoost prediction threads](rows/X308/scope.md) | S3 EFA-125 docs queued | none | Trace prediction. |
 | 292 | RELEASE-0.2.12 PyPI release | holds for X151 | release thread | see progress.md |
+| 293 | X309 [Explain the BRR fold cap](rows/X309/scope.md) | S3 EFA-126 fix queued | none | Trace the cap. |
 
 ## Study queue
 
@@ -292,7 +293,7 @@ Items 82 and 83 are R comparator runs left by rows X2 and X5, which closed on Py
 
 ## IDs
 
-Next free: **X309**, **F44**, **Fix-22**, queue **84**, row order **293**. Take the next one and bump
+Next free: **X310**, **F44**, **Fix-22**, queue **84**, row order **294**. Take the next one and bump
 this line in the same plans PR.
 
 ## Log
@@ -304,3 +305,4 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-12-19: Added independently verified sparse SNMM evidence with correctly specified nuisance means to X231. No change in priority or row count.
 - 2026-12-20: Queued X248–X280 (231–263) for EFA-065–097. X221 now includes G32.
 - 2026-12-20: Queued X281–X308 (264–291) for EFA-098–125 (lines merged for the byte budget). X221 covers four survival rows; X216 covers learned density (EFA-033).
+- 2026-12-20: Queued X309 (293) for EFA-126.
