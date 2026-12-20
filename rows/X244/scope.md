@@ -4,7 +4,7 @@ Priority audit row · S3 · [EFA-061, confirmed](https://github.com/esbraun/clev
 
 ## Evidence
 
-The page describes known generating probabilities and a correctly specified outcome model. The categorical study estimates saturated probabilities. Its initial outcome regressions violate two exact restrictions of the fitted models. The later diagnostic explains the misspecification. This discrepancy survives a correction to G10 limit routing.
+The page describes known generating probabilities and a correctly specified outcome model. The categorical study estimates saturated probabilities. The true conditional means violate the additive logit restriction at node 2 and the additive linear restriction at node 1. The later diagnostic explains the misspecification. This discrepancy survives a correction to G10 limit routing.
 
 [Audited source](https://github.com/esbraun/cleverly-tmle/tree/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e) at `e42b72ba6b8aea7dde178f4c02ab8eb85654a62e`.
 

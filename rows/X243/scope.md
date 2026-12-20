@@ -4,7 +4,7 @@ Priority audit row · S3 · [EFA-060, confirmed](https://github.com/esbraun/clev
 
 ## Evidence
 
-The six-level minus-one property failed its efficiency check. Its coverage and SE calibration passed. All four pairs of numerical bounds reached two continuous fits and were absent on the categorical result. The categorical and continuous primary fits also emitted separate sparse-influence warnings. The three calls check attribution only.
+The six-level minus-one property failed its efficiency check. Its coverage and SE calibration passed. All four pairs of numerical bounds reached two continuous fits and were absent on the categorical result. A separate sparse-influence warning covered the categorical contrast. The continuous primary warned about other estimates and the continuous property fit emitted no warning. The three calls check attribution only.
 
 [Audited source](https://github.com/esbraun/cleverly-tmle/tree/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e) at `e42b72ba6b8aea7dde178f4c02ab8eb85654a62e`.
 
