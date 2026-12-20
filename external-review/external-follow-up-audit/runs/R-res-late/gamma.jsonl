@@ -1,0 +1,53 @@
+{"task": "gamma", "event": "start", "elapsed": 0.003267531999995299, "ceiling": 12884901888}
+{"task": "gamma", "event": "archive", "elapsed": 1.7602510510000116, "name": "sensitivity", "args": [3000, 100, "continuous", "L0", "marginal_g2"], "edits": ["out = fn()", "from cleverly.methods import CrossFitting, ModelSpec, TMLEMethod, Targeting", "TMLEMethod(models=models,"]}
+{"task": "gamma", "event": "enter", "elapsed": 1.7691238559999931, "phase": "data", "rss": 262676480}
+{"task": "gamma", "event": "leave", "elapsed": 1.8293510230000152, "phase": "data", "wall": 0.05734797600001684, "rss_peak": 282832896, "delta": 20156416, "counts": {}, "seconds": {}, "learner_seconds_sum": 0, "learner_seconds_union": 0.0, "calls": 0, "fit_calls": 0, "fit_rows": 0, "fit_seconds": 0, "predict_calls": 0, "predict_rows": 0, "predict_seconds": 0, "predict_proba_calls": 0, "predict_proba_rows": 0, "predict_proba_seconds": 0}
+{"stage": "data", "n": 3000, "p": 100, "outcome": "continuous", "learner": "L0", "wall": 0.07, "status": "ok", "peak_gb": 0.263, "above_gb": 0.0}
+{"task": "gamma", "event": "enter", "elapsed": 1.9032624580000004, "phase": "fit", "rss": 278777856}
+{"task": "gamma", "event": "leave", "elapsed": 2.1030339400000173, "phase": "fit", "wall": 0.1952568190000079, "rss_peak": 305664000, "delta": 26886144, "counts": {"L0Classifier.fit": 10, "L0Classifier.predict_proba": 10, "L0Regressor.fit": 10, "L0Regressor.predict": 30}, "seconds": {"L0Classifier.fit": 0.027635075999995706, "L0Classifier.predict_proba": 0.0015899310000691003, "L0Regressor.fit": 0.008582146000122748, "L0Regressor.predict": 0.0028086819999657564}, "learner_seconds_sum": 0, "learner_seconds_union": 0.0, "calls": 0, "fit_calls": 0, "fit_rows": 0, "fit_seconds": 0, "predict_calls": 0, "predict_rows": 0, "predict_seconds": 0, "predict_proba_calls": 0, "predict_proba_rows": 0, "predict_proba_seconds": 0}
+{"stage": "fit", "n": 3000, "p": 100, "outcome": "continuous", "learner": "L0", "wall": 0.2, "status": "ok", "peak_gb": 0.293, "above_gb": 0.014}
+{"task": "gamma", "event": "enter", "elapsed": 2.1057902310000145, "phase": "marginal_g2", "rss": 305664000}
+{"task": "gamma", "event": "solver", "elapsed": 2.548229324999994, "shape": [733, 355], "chosen": "dual"}
+{"task": "gamma", "event": "solver", "elapsed": 2.889901096000017, "shape": [716, 355], "chosen": "dual"}
+{"task": "gamma", "event": "solver", "elapsed": 3.230713745999992, "shape": [716, 355], "chosen": "dual"}
+{"task": "gamma", "event": "solver", "elapsed": 3.5978295870000068, "shape": [730, 355], "chosen": "dual"}
+{"task": "gamma", "event": "solver", "elapsed": 3.9648107060000086, "shape": [730, 355], "chosen": "dual"}
+{"task": "gamma", "event": "solver", "elapsed": 4.365264999000004, "shape": [740, 355], "chosen": "dual"}
+{"task": "gamma", "event": "solver", "elapsed": 4.765525692000011, "shape": [740, 355], "chosen": "dual"}
+{"task": "gamma", "event": "solver", "elapsed": 5.140070449999996, "shape": [748, 355], "chosen": "dual"}
+{"task": "gamma", "event": "solver", "elapsed": 5.514268998999995, "shape": [748, 355], "chosen": "dual"}
+{"task": "gamma", "event": "solver", "elapsed": 5.876723760999994, "shape": [758, 355], "chosen": "dual"}
+{"task": "gamma", "event": "solver", "elapsed": 9.66918985000001, "shape": [733, 355], "chosen": "dual"}
+{"task": "gamma", "event": "solver", "elapsed": 10.012631779999992, "shape": [716, 355], "chosen": "dual"}
+{"task": "gamma", "event": "solver", "elapsed": 10.355311501000017, "shape": [716, 355], "chosen": "dual"}
+{"task": "gamma", "event": "solver", "elapsed": 10.748408476000009, "shape": [730, 355], "chosen": "dual"}
+{"task": "gamma", "event": "solver", "elapsed": 11.141592591999995, "shape": [730, 355], "chosen": "dual"}
+{"task": "gamma", "event": "solver", "elapsed": 11.521966901000013, "shape": [740, 355], "chosen": "dual"}
+{"task": "gamma", "event": "solver", "elapsed": 11.900607979, "shape": [740, 355], "chosen": "dual"}
+{"task": "gamma", "event": "solver", "elapsed": 12.290023265999992, "shape": [748, 355], "chosen": "dual"}
+{"task": "gamma", "event": "solver", "elapsed": 12.679938074000006, "shape": [748, 355], "chosen": "dual"}
+{"task": "gamma", "event": "solver", "elapsed": 13.122152028000016, "shape": [758, 355], "chosen": "dual"}
+{"task": "gamma", "event": "solver", "elapsed": 17.176753904999998, "shape": [767, 355], "chosen": "dual"}
+{"task": "gamma", "event": "solver", "elapsed": 17.584803797000006, "shape": [784, 355], "chosen": "dual"}
+{"task": "gamma", "event": "solver", "elapsed": 17.989488977000008, "shape": [784, 355], "chosen": "dual"}
+{"task": "gamma", "event": "solver", "elapsed": 18.362408394, "shape": [770, 355], "chosen": "dual"}
+{"task": "gamma", "event": "solver", "elapsed": 18.737880735000005, "shape": [770, 355], "chosen": "dual"}
+{"task": "gamma", "event": "solver", "elapsed": 19.095734643000014, "shape": [760, 355], "chosen": "dual"}
+{"task": "gamma", "event": "solver", "elapsed": 19.451050809999998, "shape": [760, 355], "chosen": "dual"}
+{"task": "gamma", "event": "solver", "elapsed": 19.807452178000005, "shape": [752, 355], "chosen": "dual"}
+{"task": "gamma", "event": "solver", "elapsed": 20.165954838000005, "shape": [752, 355], "chosen": "dual"}
+{"task": "gamma", "event": "solver", "elapsed": 20.55722458400001, "shape": [742, 355], "chosen": "dual"}
+{"task": "gamma", "event": "solver", "elapsed": 24.15266031499999, "shape": [767, 355], "chosen": "dual"}
+{"task": "gamma", "event": "solver", "elapsed": 24.545264537999998, "shape": [784, 355], "chosen": "dual"}
+{"task": "gamma", "event": "solver", "elapsed": 24.93532368999999, "shape": [784, 355], "chosen": "dual"}
+{"task": "gamma", "event": "solver", "elapsed": 25.318211347000016, "shape": [770, 355], "chosen": "dual"}
+{"task": "gamma", "event": "solver", "elapsed": 25.70383463600001, "shape": [770, 355], "chosen": "dual"}
+{"task": "gamma", "event": "solver", "elapsed": 26.099940094000004, "shape": [760, 355], "chosen": "dual"}
+{"task": "gamma", "event": "solver", "elapsed": 26.493190510000005, "shape": [760, 355], "chosen": "dual"}
+{"task": "gamma", "event": "solver", "elapsed": 26.873769127999992, "shape": [752, 355], "chosen": "dual"}
+{"task": "gamma", "event": "solver", "elapsed": 27.25990397999999, "shape": [752, 355], "chosen": "dual"}
+{"task": "gamma", "event": "solver", "elapsed": 27.613662319000014, "shape": [742, 355], "chosen": "dual"}
+{"task": "gamma", "event": "leave", "elapsed": 30.749443735, "phase": "marginal_g2", "wall": 28.640764362, "rss_peak": 336400384, "delta": 30736384, "counts": {"linear_quantile": 40}, "seconds": {"linear_quantile": 15.190006628999981}, "learner_seconds_sum": 0, "learner_seconds_union": 0.0, "calls": 0, "fit_calls": 0, "fit_rows": 0, "fit_seconds": 0, "predict_calls": 0, "predict_rows": 0, "predict_seconds": 0, "predict_proba_calls": 0, "predict_proba_rows": 0, "predict_proba_seconds": 0}
+{"stage": "marginal_g2", "n": 3000, "p": 100, "outcome": "continuous", "learner": "L0", "wall": 28.65, "status": "ok", "peak_gb": 0.334, "above_gb": 0.028}
+{"task": "gamma", "event": "metrics", "elapsed": 30.752270908000014, "rss": 336400384, "counts": {"L0Classifier.fit": 10, "L0Classifier.predict_proba": 10, "L0Regressor.fit": 10, "L0Regressor.predict": 30, "linear_quantile": 40}, "seconds": {"L0Classifier.fit": 0.027635075999995706, "L0Classifier.predict_proba": 0.0015899310000691003, "L0Regressor.fit": 0.008582146000122748, "L0Regressor.predict": 0.0028086819999657564, "linear_quantile": 15.190006628999981}, "learner_seconds_sum": 0, "learner_seconds_union": 0.0, "calls": 0, "fit_calls": 0, "fit_rows": 0, "fit_seconds": 0, "predict_calls": 0, "predict_rows": 0, "predict_seconds": 0, "predict_proba_calls": 0, "predict_proba_rows": 0, "predict_proba_seconds": 0}
+{"task": "gamma", "event": "end", "elapsed": 30.752307467999998}
