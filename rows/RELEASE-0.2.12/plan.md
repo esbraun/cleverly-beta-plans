@@ -14,7 +14,7 @@ GitHub, not from TRACKER alone.
 | # | condition | how it is checked |
 | --- | --- | --- |
 | G1 | X151, the last open December audit row (X145-X183), is closed: `close-row X151` merged, its F5 (0.2.12 multiplier re-selection) and F18 (calibrated variance propensity) library PRs merged with their registered studies | X151 in `archive/INDEX.md`; its PRs merged (`gh api` search `X151`) |
-| G2 | External follow-up audit rows (X184-X306, 2026-12-19): scope set by Eric's decision card in this thread (12-20). Recommended: they do not hold 0.2.12; open S1/S2 findings are listed under Known limitations | the card's answer, recorded in section 2 |
+| G2 | External follow-up audit rows (X184 onward, 2026-12-19) do **not** hold 0.2.12 (Eric's card, 2026-12-20 18:52Z, "Ship after X151 closes"). Their open S1/S2 findings are listed under Known limitations; fixes merged before the cut ship | TRACKER's external-audit table at the cut |
 | G3 | Every December audit blocker and major has its fix merged or a named owner (unchanged from 0.2.11 G2/G8; the rows other than X151 closed with this checked) | archive entries X145-X183 |
 | G4 | `tests/canonical/reruns-pending.md`: every row either removed by its registration or disclosed in Known limitations | the file at the cut |
 | G5 | `main` green at the cut SHA (every job of the push run `success`; none cancelled) | `actions/runs/<id>/jobs` |
@@ -25,7 +25,7 @@ and anything else outside the audit. What has merged at the cut ships, with its 
 ## 2. Gate status
 
 2026-12-20 18:40Z: **hold**. X151 is running the F5 re-selection (two Sonnet runners, about
-105 core-h, from 16:35Z), then the registered run, review and library PR. G2 waits on Eric's card.
+105 core-h, from 16:35Z), then the registered run, review and library PR. G2 settled (Eric 18:52Z).
 Docs build (`-W`) passes on the draft branch. Main is at `e42b72ba6` (#1227, 12-19 19:21Z); 67 PRs merged since v0.2.11 (#1155-#1230).
 Four rerun-pending rows remain (`two_phase_tmle`, `ltmle_few_cluster`, `adaptive_iptw_pairing`,
 `few_cluster_adaptive_learners`: X151 Q4/Q5, laptop).
