@@ -814,6 +814,33 @@ priority rows. EFA-088 / X271 (order 254) next. No new statistical verdicts.
   Keep timings on dedicated workers. Review tilt claims independently,
   including the actual evidence sentence and stored figure notes.
 
+## December 20 · 03:22 Pacific
+
+- [G release](briefs/G-band-release.md) P0 preserved at ca1ba374f91,
+  1,250 files matched the verification digest, zero failures,
+  18 verified packets, 2,665,292 KiB tree peak, 4.1 MiB spool.
+  No process or disk survived. L0 longitudinal shard started about
+  03:21 with the same approved pin. Reserve interpretation for the
+  GCP summary after both longitudinal shards close. Do not confuse
+  identifiers l0 and l1 here with the scale ladder learner settings.
+- [H numeric](briefs/H-ladder-2.md) learn-edge-n at f65ac660c7b
+  completed all eight million-row L1 cells with counts matching,
+  11 verified packets including two inflight. Last warm 495.587 s.
+  Progress to edge-p, joint and readout after the fixed checks and H
+  post-fit pilot gates. See the [cost review](reviews/scale-gap-0311.md).
+- [Validity gap review](reviews/validity-gap-0311.md) led to two
+  independently cleared one-hour public checks after tilt. Use
+  efa-dec19-support-boot-targets at 4a05eb1a238d88904d678d33399aa0692b9cebb8
+  per [T01](briefs/D-boot-targets.md) and efa-dec19-support-band-targets
+  at a78fb92c6fc05fc965dba9922e983a0a37d5dba5 per [T02](briefs/D-band-targets.md).
+  Job names omit efa-dec19-. Inspect all six and eight records,
+  respectively. No claim until the promised measurement and public
+  qualification are checked. Any serious results need independent
+  challenges and exact reproduction.
+- Dose a4 through 3,108 and partials through 3899832078e. Inspect
+  verification, summary and accounting before launching contrast.
+  Recount held through all three input seals and new independent review.
+
 ## Outstanding
 
 [Coverage review through EFA-048](reviews/protocol-gaps.md) distinguishes
