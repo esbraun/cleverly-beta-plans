@@ -43,7 +43,7 @@ This is a set of short deterministic checks. No statistical or timing study.
 
 On interruption reconcile both the private snapshots and every existing file.
 On a fresh assignment pass only unstarted part names as the third argument
-to short.sh, a single comma-separated list drawn from laws, verdicts, resolve, options,
+to short.sh, a single comma-separated list drawn from laws, verdicts, resolve, options, bootstrap-review,
 primary-data, rpilot, rsmoke, optional-source, optional-wheel, hospital-ate and hospital-rr. Use an otherwise
 clean checkout with the same probe versions. If the environment record already
 exists use the unique attempt tag as the fourth argument. Verify the new
@@ -89,3 +89,8 @@ Then run [the fixed option checks](D-2.md) on the same pin. For both D
 commands this supervisor routes stdout to runs/evidence/{resolve,options}.jsonl
 as plain text and saves stderr, status and time separately. Reserve runs/D-2
 for the four generated tables. Inspect every warning and exception.
+
+Also run [the independent review](../reviews/D-bootstrap.py) as bootstrap-review
+with the pinned library root on PYTHONPATH. One sample on the study law, seeded
+18633 and 18634. Compare status and printed warnings for three and 200 refits
+and check the three-draw interpolation. No inference about empirical coverage.
