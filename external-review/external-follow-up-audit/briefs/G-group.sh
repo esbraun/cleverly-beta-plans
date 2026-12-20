@@ -13,6 +13,7 @@ test ! -e runs/G-main
 mkdir -p runs/G-main
 export G_AUDIT_HOLD="$HOME/hold"
 test ! -e "$G_AUDIT_HOLD"
+trap 'rc=$?; if (( rc != 0 )); then touch "$G_AUDIT_HOLD"; fi' EXIT
 out="runs/G-main"
 declare -A saved=()
 snapshot() {
@@ -65,7 +66,7 @@ for ((r=1; r<${#ranges[@]}; r++)); do
         pids+=("$!")
     done
     while [[ $(find "$HOME" -maxdepth 1 -name "$lo-*.rc" | wc -l) -lt 7 ]]; do
-        rss=$(ps -C python -C python3 -C python3.13 -o rss= | awk '{s+=$1} END{print s+0}')
+        rss=$(ps -e -o comm=,rss= | awk '$1 ~ /^python(3(\.13)?)?$/ {s+=$2} END{print s+0}')
         if (( rss>peak )); then peak=$rss; fi
         if ! awk '/MemAvailable/ {exit ($2<3145728)}' /proc/meminfo; then
             touch "$G_AUDIT_HOLD"
