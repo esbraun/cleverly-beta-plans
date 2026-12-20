@@ -1,0 +1,21 @@
+Traceback (most recent call last):
+  File "<worker>/audit/external-review/external-follow-up-audit/probes/R/res_mid.py", line 293, in <module>
+    run()
+    ~~~^^
+  File "<worker>/audit/external-review/external-follow-up-audit/probes/R/res_mid.py", line 255, in run
+    route()
+    ~~~~~^^
+  File "<worker>/audit/external-review/external-follow-up-audit/probes/R/res_mid_routes.py", line 154, in route
+    plan_record(workload.plan())
+                ~~~~~~~~~~~~~^^
+  File "<worker>/res-mid/panel.py", line 69, in <lambda>
+    plan=(lambda: est._planned_fits(ctx.frame, **fit_kw)) if hasattr(est, "_planned_fits") else None,
+                  ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "<worker>/work/library/src/cleverly/longitudinal/estimator.py", line 8676, in _planned_fits
+    return state.estimator._plan_state(state, nominal=nominal)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<worker>/work/library/src/cleverly/longitudinal/estimator.py", line 8869, in _plan_state
+    raise CapabilityError(
+    ...<9 lines>...
+    )
+cleverly.exceptions.CapabilityError: The planned-fit preview does not count a LearnedRegimen fit: CausalStudy.identify does not declare a learned regimen (X11 (b2) in docs/roadmap.md), so no estimate call fits one. Fit LTMLE(regimens=LearnedRegimen()) without a preview, or preview DynamicRegimen(..., rule_kind='known') through CausalStudy.planned_fits.
