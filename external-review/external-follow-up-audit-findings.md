@@ -7,7 +7,7 @@
 - Machine: Windows 11 build 26300, 10 cores / 16 logical processors, 31.7 GiB RAM. Python 3.13.18, NumPy 2.5.5, pandas 3.1.2, SciPy 1.18.1, scikit-learn 1.10.0, CatBoost 1.2.10, LightGBM 4.7.0, PyArrow 26.0.1, polars 2.2.0, matplotlib 3.11.2. Native BLAS, MKL and OpenMP threads set to 1.
 - Continuation: Debian 12 x86-64, eight vCPUs, 32 GiB, one thread per numerical library. See [independent replay](external-follow-up-audit/runs/wave-hospital.txt), [hospital environment](external-follow-up-audit/runs/B1-1/packages.txt) and [pages](external-follow-up-audit/runs/wave-pages.txt) for separate package versions.
 - Workstreams: A, B1–B6, C–G, H1, H2 and R. The coordinator and in-session reviewers used GCP workers for the continuation. See [coverage](#coverage) for departures from the original assignments.
-- Time spent: about 1.5 hours for the initial pass, then 16 hours 56 minutes through 09:03 Pacific on December 20. The coverage table records which checks are complete and where work remains.
+- Time spent: about 1.5 hours for the initial pass, then 16 hours 59 minutes through 09:06 Pacific on December 20. The coverage table records which checks are complete and where work remains.
 
 ## Summary
 
@@ -2854,6 +2854,23 @@ for J, expected, printed in [(3, (1-q)/3, q/((1-q)*3)), (2, q*(1-p)/(p*2), q*(1-
 
 **Reproduction.** Run `python -B probes/D/scope_g10.py "$LIB"` in the audit tree with the pinned checkout as LIB and its src on the import path. The [probe](external-follow-up-audit/probes/D/scope_g10.py) uses n = 2,000, data seed 712 and fit seed 0. All [three results](external-follow-up-audit/runs/evidence/scope-g10.jsonl) returned supported. The categorical fit separately emitted a `SparseInfluenceWarning` including the minus-one contrast. The continuous primary emitted that warning for other estimates, and the continuous property fit emitted none. These sample diagnostics do not identify the registered efficiency result. The two continuous calls use the same draw.
 
+With the checkout and its src directory on the Python path, compare expected and observed limit attachment.
+
+```python
+from tests.studies import canonical_longitudinal_mtp as s
+from tests.studies import longitudinal_mtp_properties as p
+
+for scenario, name, fit, expected in [
+    (s.CATEGORICAL, p.CATEGORICAL_NAME, p.categorical_fit, True),
+    (s.CONTINUOUS, p.UP, lambda f: p.continuous_fit(f, "both_correct"), False),
+    (s.CONTINUOUS, p.UP, lambda f: s.fit(f, s.CONTINUOUS), False),
+]:
+    frame, _ = s.draw_from_seed(scenario, 2000, 712)
+    support = fit(frame)[name].support
+    print(support.row, expected,
+          any("mtp-longitudinal-limits" in text for text in support.limits))
+```
+
 | Fit | Estimate and 95% interval | Expected categorical efficiency limit | Observed |
 | --- | --- | --- | --- |
 | Six-level primary and property | -0.086980 [-0.108771, -0.064863] | Present | Absent |
@@ -3042,6 +3059,23 @@ The adjusted arm means round to 0.542 and 0.595 in both printed adjustment summa
 
 **Reproduction.** Run `python -B -I probes/E/plus_guide.py d3d163d4713a3d089aa17b710da72e0d8d433e53` at that audit revision with the library installed. The [minimal public calls](external-follow-up-audit/E-plus-guide-results.md#reproduction-and-integrity) use the w25 fixture at stage zero, index 712713, with fit seed 3971449926, 500 observations and 25 predictors.
 
+The following isolates the original outcome on the excluded stage-zero fixture.
+
+```python
+from probes.E.plus_pilot import DummyClassifier, Ridge, TMLE, generate
+
+frame, names, _, _, seed, *_ = generate("w25", 0, 712713)
+assert seed == 3971449926
+for cross in (False, True):
+    fit = TMLE(outcome_learner=Ridge(alpha=1),
+               treatment_learner=DummyClassifier(strategy="prior"),
+               estimands=("ate",), reference=0, random_state=seed,
+               simultaneous=False, cross_fit=cross, n_jobs=1)
+    r = fit.fit(frame.copy(deep=True), outcome="Y", treatment="A",
+                covariates=list(names)).single()
+    print(r.summary(), r.summary(detail="full"))
+```
+
 **Expected and observed.** The message should state the bound requirement when suggesting this option. On the [same original data](external-follow-up-audit/runs/E-plus-guide/guide.jsonl#L2-L3) the in-sample result reads supported, with the advice in both summaries. Changing only `cross_fit` raises `CapabilityError` naming `q_bounds`. The refusal correctly directs a user without known support back to in-sample fitting. For a [bounded control](external-follow-up-audit/runs/E-plus-guide/guide.jsonl#L4-L6) with outcome 0.5 + arctan(Y)/π and declared bounds (0,1), the in-sample result is experimental and switching to cross-fitting succeeds with ten folds. Omitting only the declaration restores the refusal. This control changes the estimand and tests the prerequisite only.
 
 **Impact.** A user acting on the interval warning can end up back at the fit that prompted it.
@@ -3189,7 +3223,17 @@ See the [paired reading](external-follow-up-audit/A-narration.md) and [independe
 
 **Why it is wrong.** For a nonempty set of fitting methods the summary calls `methods_table(fitting or records, fits=not fitting)`. Full detail adds sections and keeps the same choice. The separate availability report requests the fits column. See `_summary/vocabulary.py:2857`.
 
-**Reproduction.** Use the preceding EFA-065 snippet on the [source](external-follow-up-audit/runs/A/source.jsonl) and [wheel](external-follow-up-audit/runs/A/wheel.jsonl) records, replacing `["outputs"][4]` with `["outputs"][0]` and printing that string. The methods table has “method” and “name” only. Note 3 supplies the needed options. Quickstart:116–117 explicitly calls `print(effect.summary())`.
+**Reproduction.** Read the saved evidence with `python -B -` from the audit directory.
+
+```python
+import json
+from pathlib import Path
+for build in ("source", "wheel"):
+    lines = Path(f"runs/A/{build}.jsonl").read_text(encoding="utf-8").splitlines()
+    page = json.loads(lines[8])
+    assert page["page"] == "docs/getting-started/quickstart.md"
+    print(build, page["outputs"][0])
+```
 
 **Impact.** A reader looking for the indicator can miss where to find the actual condition. The condition itself is present.
 
@@ -4345,6 +4389,23 @@ The [independent comparison](external-follow-up-audit/reviews/D-guard-review.md)
 
 **Reproduction.** [Case details and command](external-follow-up-audit/briefs/A-availability-results.md#reconciliation). Line numbers below refer to the seed 72115197 [checkout](external-follow-up-audit/runs/A-availability-resume/map-source.jsonl) and [wheel](external-follow-up-audit/runs/A-availability-resume/map-wheel.jsonl) maps. Both installations agree on these examples. The four unrelated probe errors are excluded.
 
+Read the saved evidence with `python -B -` from the audit directory.
+
+```python
+import json
+from pathlib import Path
+for build in ("source", "wheel"):
+    path = Path(f"runs/A-availability-resume/map-{build}.jsonl")
+    rows = {r["case"]: r for r in map(json.loads, path.read_text(encoding="utf-8").splitlines())}
+    for case in ("wide_contrast", "wide_dose"):
+        o = rows[case]["observed"]
+        for r in o["records"]:
+            if r["available"]:
+                p = o["methods"][r["method"]]["plan"]
+                print(build, case, r["method"], r["only"], p.get("total"),
+                      (p.get("refusal") or {}).get("code"))
+```
+
 Map 56. Use `LongitudinalTreatment(outcome="Y", treatment=("d","d2"), continuous_treatment=("d","d2"), baseline=("u","v"), time_varying=((),("L",)))` and `RegimeContrast({"low": (1.4,1.4), "high": (2.6,2.6)}, reference="low")`. TMLE, SDR, IPSI, g-computation and IPW each list true, no condition, no refusal. All five then raise `CapabilityError(different_estimand)` naming low and d. Parametric g-formula gives four fits as described at `longitudinal-estimators.md:473–477`. The binary fixed contrast at 51 is a positive control.
 
 **Impact.** A reader choosing a method from the table can miss the usable fixed-dose option. The refusal is appropriate. No silent change or wrong fitted answer was observed.
@@ -4371,6 +4432,21 @@ Map 56. Use `LongitudinalTreatment(outcome="Y", treatment=("d","d2"), continuous
 **Why it is wrong.** The paired examples require a specific setting to plan the same identified effect. The empty field tells readers the default fits.
 
 **Reproduction.** [Case details and command](external-follow-up-audit/briefs/A-availability-results.md#reconciliation). Line numbers below refer to the seed 72115197 [checkout](external-follow-up-audit/runs/A-availability-resume/map-source.jsonl) and [wheel](external-follow-up-audit/runs/A-availability-resume/map-wheel.jsonl) maps. Both installations agree on these examples. The four unrelated probe errors are excluded.
+
+Read the saved evidence with `python -B -` from the audit directory.
+
+```python
+import json
+from pathlib import Path
+for build in ("source", "wheel"):
+    path = Path(f"runs/A-availability-resume/map-{build}.jsonl")
+    rows = {r["case"]: r for r in map(json.loads, path.read_text(encoding="utf-8").splitlines())}
+    for case, alt in (("separable", "hazard"), ("missing_shift", "full")):
+        o = rows[case]["observed"]
+        offer = next(r for r in o["records"] if r["method"] == "tmle")
+        print(build, case, offer["available"], offer["only"],
+              o["methods"]["tmle"]["plan"]["message"], o["settings"][alt]["total"])
+```
 
 Line 66 uses `TimeToEvent(time="t", event="event", treatment="A", baseline=("u","v"), grid=(1,2,3,4), causes={1:"relapse",2:"death"})` and a contrast between never (0) and `cleverly.longitudinal.Separable(arms={"relapse":1,"death":0}, first="death")` at horizon 4. Only TMLE is listed available, with no setting. Its default redirects to hazard targeting. The same effect with `survival_model="hazard", targeting="one_step"` returns an exact 90-fit plan. [Separable effects](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/user-guide/survival-competing-events.md#L91-L96) and `longitudinal/separable.py:136–153` name this route.
 
@@ -4403,6 +4479,22 @@ Line 66 uses `TimeToEvent(time="t", event="event", treatment="A", baseline=("u",
 
 **Reproduction.** [Case details and command](external-follow-up-audit/briefs/A-availability-results.md#reconciliation). Line numbers below refer to the seed 72115197 [checkout](external-follow-up-audit/runs/A-availability-resume/map-source.jsonl) and [wheel](external-follow-up-audit/runs/A-availability-resume/map-wheel.jsonl) maps. Both installations agree on these examples. The four unrelated probe errors are excluded.
 
+Read the saved evidence with `python -B -` from the audit directory.
+
+```python
+import json
+from pathlib import Path
+for build in ("source", "wheel"):
+    path = Path(f"runs/A-availability-resume/map-{build}.jsonl")
+    rows = {r["case"]: r for r in map(json.loads, path.read_text(encoding="utf-8").splitlines())}
+    for case in ("cluster", "replicates"):
+        o = rows[case]["observed"]
+        method = "collaborative_tmle"
+        print(build, case, next(r["only"] for r in o["records"] if r["method"] == method),
+              o["methods"][method]["plan"].get("message"),
+              o["settings"]["derivative"]["total"])
+```
+
 Line 48. `PointTreatment(outcome="Y", treatment="A", adjustment=("u","v"), cluster="psu")`, ATE, `method="collaborative_tmle"`. The table correctly says derivative only. Default planning raises the quoted error, then describes selection. Passing `CollaborativeTMLEMethod(strategy="derivative", lambdas=(.027,.014))` keeps the cluster and plans ten fits. With BRR line 49 it plans two.
 
 **Impact.** The first sentence and suggested alternatives may lead users to discard their cluster structure or overlook the advertised derivative option. This is a misleading refusal. The selector itself should still refuse. No interval was tested.
@@ -4427,6 +4519,14 @@ Line 48. `PointTreatment(outcome="Y", treatment="A", adjustment=("u","v"), clust
 **Why it is wrong.** The identified effect owns the method. The study must first identify the target.
 
 **Reproduction.** [Case details and command](external-follow-up-audit/briefs/A-availability-results.md#reconciliation). At the pin, `git grep -n 'def available_methods' e42b72ba6b8aea7dde178f4c02ab8eb85654a62e -- src/cleverly/study.py` locates the sole definition, `def available_methods(self) -> MethodAvailabilities:`, at 7919 under `IdentifiedEffect` (7402), outside `CausalStudy` (7121). The 62 catalogs used that identified object. The wrong receiver was not executed.
+
+Run from the pinned library checkout.
+
+```bash
+pin=e42b72ba6b8aea7dde178f4c02ab8eb85654a62e
+git grep -n -E '^class (CausalStudy|IdentifiedEffect)|^    def available_methods' "$pin" -- src/cleverly/study.py
+git grep -n -F 'CausalStudy.available_methods' "$pin" -- docs/technical-reference/scope-and-refusals.md docs/roadmap.md
+```
 
 **Impact.** Readers looking up a refusal before identification have no such method on the study.
 
@@ -4827,6 +4927,26 @@ The [independent challenge](external-follow-up-audit/reviews/D-targets-challenge
 
 **Reproduction.** At plans `f169cff412f7ee04363610fc7d7d4dee1651fcdd`, from the audit directory, the [frozen assignment](external-follow-up-audit/briefs/R-F6-worker.md) used `bash briefs/short.sh rmain-f6-main-a f169cff412f7ee04363610fc7d7d4dee1651fcdd 6600 30 pilot=bd67a5e4c0f4ffcfcfdfbf7a1f16d7b0844a2982 fixed cond`. See the [independent arithmetic and seeds](external-follow-up-audit/R-F6-results.md) for the read-only check. For each design there were 1,500 draws of 40 clusters of 50. We reconstructed the older equal-mass statistic on the same fits, replacing only a discarded count read after the old helper requested a removed field.
 
+Read the saved evidence with `python -B -` from the audit directory.
+
+```python
+import gzip, json, math, statistics as st, zlib
+from pathlib import Path
+for cell, law in (("fixed", "ctk20_equal40"), ("cond", "ct_equal40")):
+    rows = []
+    for j in range(30):
+        path = Path(f"runs/R-F6/main/main/{cell}/{j:05}.json.gz")
+        with gzip.open(path, "rt") as stream:
+            for a in json.load(stream)["attempts"]:
+                assert a["seed"] == [zlib.crc32(("fable:" + law).encode()), len(rows)]
+                rows.append(a["estimates"]["att"])
+    assert len(rows) == 1500
+    sd = st.stdev(r["psi"] for r in rows)
+    for key in ("historical", "current"):
+        v = [r["v3"] if key == "historical" else r["se"]**2 for r in rows]
+        print(cell, key, math.sqrt(st.mean(v)) / sd)
+```
+
 | ATT, assignment | Historical ratio (MCSE) | Current public ratio (MCSE) | Public pointwise 99% interval |
 | --- | ---: | ---: | ---: |
 | [Exactly 20 treated](external-follow-up-audit/runs/R-F6/main/logs/rmain-f6-main-a/fixed-summary.jsonl#L12-L14) | 1.14435 (.02226) | 1.27981 (.02607) | [1.21648, 1.34965] |
@@ -4859,6 +4979,29 @@ Only the historical fixed-allocation ATT ratio was primary. Its 99% interval was
 
 **Reproduction.** Use [the frozen commands and full result table](external-follow-up-audit/R-dose-F6-results.md) with n = 2,000, the bounded-mean normal contrast law, oracle outcome and binned near-oracle density. Of 4,000 historical draws starting at 60,000, the respective hit counts were 3,762 and 3,768. Both triggered the single declared fourfold confirmation at 8,240,000–8,255,999. Both fresh upper limits were below .948 and the quarter-width controls covered only 5,819 and 5,921 of 16,000. Keep stages separate. [Independent recount](external-follow-up-audit/runs/R-dose/recount.jsonl#L25-L28), [public replay](external-follow-up-audit/reviews/X158-witness-results.md) and [independent challenge](external-follow-up-audit/reviews/X158-final-challenge.md) checked the targets, controls and scope. The other alarm laws lack uniform overlap and do not support the central claim.
 
+Each command below records a separate completed GCP assignment. The two targets share the same confirmation draws.
+
+```bash
+REV=9cd9868c5b4e270359dd25323c74a84317434d9c
+bash briefs/short.sh rmain-dose-main-a "$REV" 17500 84 a2 a4 contrast milder
+bash briefs/short.sh rmain-dose-confirm-contrast-a "$REV" 13900 84 targets=7,12 contrast
+bash briefs/short.sh dose-recount 9abc6a760f86144b096f6cb4e98fab2e972b76de
+```
+
+Use `python -B -` in the audit directory to inspect the [recount](external-follow-up-audit/runs/R-dose/recount.jsonl#L25-L28). Both confirmation targets use the same 16,000 fresh samples, seeds 8,240,000–8,255,999. Keep the 4,000 historical draws starting at 60,000 separate.
+
+```python
+import json
+from pathlib import Path
+for r in map(json.loads, Path("runs/R-dose/recount.jsonl").read_text(encoding="utf-8").splitlines()):
+    if (r.get("event"), r.get("stage"), r.get("cell")) != ("primary", "confirm", "contrast"):
+        continue
+    if r["index"] in (7, 12):
+        c = r["coverage"]
+        print(r["index"], r["d"], r["h"], c["hits"], c["m"], c["mcse"],
+              c["hi"], r["shortened"]["hits"], r["control_pass"])
+```
+
 **Impact.** An analyst using the upper endpoint to rule out an unacceptable risk faces the larger error.
 
 **Suggested fix.** Match the support explanation to the measured scenario and carry the near-floor pointwise risk into the estimate, summary and export. Reassess the support decision against prespecified pointwise checks before broadening it. The experiment does not select a new floor.
@@ -4881,6 +5024,21 @@ Only the historical fixed-allocation ATT ratio was primary. Its 99% interval was
 **Why it is wrong.** The [package warning helper](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/_warnings.py#L271-L286) anticipates repeated internal work. These loops let the individual warnings through.
 
 **Reproduction.** From the audit directory with the pinned source installed, run `python -I probes/R/swap_warnings.py uncapped` and `python -I probes/R/swap_warnings.py capped` separately. The [fixed probe](external-follow-up-audit/probes/R/swap_warnings.py) uses seeds 21 for the data, 2 for the fit and 0 for diagnostics, with one explicit GLM alternative. Count native headers between stage markers. Expect one useful notice of extrapolation with a count for repeated work. Both checks returned readings. The [uncapped log](external-follow-up-audit/runs/R-swap-warning/uncapped.stderr#L1-L60) contains 20 and six messages, matching the [reported attempts](external-follow-up-audit/runs/R-swap-warning/uncapped.jsonl#L5-L6). Neither preview nor calibration emitted any. With the first cap set to 1, the [control](external-follow-up-audit/runs/R-swap-warning/capped.jsonl#L5-L6) ran 10 and six refits with [no such warning](external-follow-up-audit/runs/R-swap-warning/capped.stderr). The control changes the intervention. It does not establish conditional support. See the [full comparison and recovery record](external-follow-up-audit/R-swap-warning-results.md).
+
+Read the saved evidence with `python -B -` from the audit directory.
+
+```python
+from pathlib import Path
+for arm in ("uncapped", "capped"):
+    counts = {}
+    for line in Path(f"runs/R-swap-warning/{arm}.stderr").read_text(encoding="utf-8").splitlines():
+        if line.startswith("--- "):
+            stage = line.split()[1]
+            counts[stage] = 0
+        elif "PositivityWarning: policy '+0.5'" in line:
+            counts[stage] += 1
+    print(arm, {s: counts[s] for s in ("plan", "calibration", "drift", "swaps")})
+```
 
 **Impact.** Repetition can hide a new caution or suggest additional support problems.
 
@@ -4918,6 +5076,20 @@ five 100s. The sixth entries are `4,4,1,3,7,1,3,1,6,1` for codes and
 `3,1,1,1,1,2,1,1,1,2` for categories. Those give 5,031 and 5,014 points in total, against the implied 6,000. The [hook](external-follow-up-audit/probes/R/res_early.py#L381-L393)
 records the length of the grid passed to each call. The solver slice
 independently explains the short entries.
+
+Read the saved evidence with `python -B -` from the audit directory.
+
+```python
+import json
+from pathlib import Path
+for task in ("midcodes", "midcat"):
+    lines = Path(f"runs/R-res-early/{task}.jsonl").read_text(encoding="utf-8").splitlines()
+    stages = {r["stage"]: r for r in map(json.loads, lines)}
+    p, r = stages["plan"], stages["resources"]
+    grid = r["path_counts"]
+    print(task, p["notes"], p["fits"], r["calls"]["fit_calls"])
+    print(len(grid), sum(grid), grid[5::6])
+```
 
 **Impact.** A user estimating the work after cross-validation would budget
 for a full grid at every final fit. The records establish an inaccurate
@@ -4965,6 +5137,19 @@ zero versus 100 fits. To verify scope independently of RSS, trace
 candidate-specific rows with the unqualified note. The two arms deliberately
 call the same planner. Identical notes alone would be expected.
 
+Read the saved evidence with `python -B -` from the audit directory.
+
+```python
+import json
+from pathlib import Path
+for keep in (0, 1):
+    lines = Path(f"runs/R-res-early/rank3keep{keep}.jsonl").read_text(encoding="utf-8").splitlines()
+    stages = {r["stage"]: r for r in map(json.loads, lines)}
+    plan = stages["plan"]
+    print(keep, plan["fits"], plan["peak_bytes"], stages["rank"]["count"])
+    print([n for n in plan["notes"] if "13,624,200" in n])
+```
+
 **Impact.** Readers can mistake a candidate's check for protection against
 the full ranking's peak, especially with default retention. This is an
 ambiguity in the public preview. The planner promises fit counts and
@@ -4994,6 +5179,19 @@ issue is the scope of the preview, independent of that implementation.
 **Why it is wrong.** The [density calculation](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/learners/density.py#L1883-L1919) depends on the treatment, folds, learner, width and bin settings. The guard compares `max(density, after)` with the budget. The pairs and quadrature nodes enter only `after`. Holding the data, folds, classifier and resource settings fixed, even removing all the node work leaves this refusal in place.
 
 **Reproduction.** From the audit directory at plans `418d5715d59ff8f35f7aecdbc266e605ee5564fc`, the [recorded group](external-follow-up-audit/briefs/R-res-early.md) ran `bash briefs/short.sh res-early-dosecheck "$REV" dosecheck`. Use the [curve case](external-follow-up-audit/probes/R/res_early.py#L65-L79) with seeds 0, 100,000 rows, 100 inputs, L0, one job and 13,000,000,000 bytes. The [preview](external-follow-up-audit/runs/R-res-early/curvememgate.jsonl) refused at 93 core bins before any learner. Expect remedies for the density phase alone. The [automatic preview](external-follow-up-audit/runs/R-res-early/curveautogate.jsonl) and [direct fit](external-follow-up-audit/runs/R-res-early/directmemgate.jsonl) repeated the message. With [17 core bins](external-follow-up-audit/runs/R-res-early/curve17memgate.jsonl), the explicit preview counted 20 fits and the probe stopped intentionally at the first learner. The pair and node invariance follows from the formula. No full fit or alternative pair grid was run in this check.
+
+Read the saved evidence with `python -B -` from the audit directory.
+
+```python
+import json
+from pathlib import Path
+for task in ("curvememgate", "curveautogate", "directmemgate", "curve17memgate"):
+    lines = Path(f"runs/R-res-early/{task}.jsonl").read_text(encoding="utf-8").splitlines()
+    for r in map(json.loads, lines):
+        if r["stage"] in ("exception", "plan", "first", "finished"):
+            print(task, r["stage"], r.get("phase"), r.get("message"),
+                  r.get("fits"), r.get("status"))
+```
 
 **Impact.** Analysts can drop scientifically relevant doses or reduce integration accuracy and still receive the same refusal. There is no evidence here of a wrong memory decision or an erroneous fitted value.
 
