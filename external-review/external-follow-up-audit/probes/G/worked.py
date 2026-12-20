@@ -69,7 +69,7 @@ def pension():
         cmd=("import pyreadr,sys; print('reader',pyreadr.__version__); "
              "pyreadr.read_r(sys.argv[1])['pension'].to_csv(sys.argv[2],index=False)")
         dst=Path(tmp)/"pension.csv"
-        subprocess.run(["uv","run","--quiet","--no-project","--python","3.13","--with","pyreadr",
+        subprocess.run(["uv","run","--quiet","--no-project","--python","3.13","--with","pyreadr","--with","pandas",
                         "python","-c",cmd,str(src),str(dst)],cwd=tmp,check=True,timeout=180)
         f=pd.read_csv(dst).rename(columns={"net_tfa":"y","e401":"a"})
     cols = "age inc educ fsize marr twoearn pira hown".split()

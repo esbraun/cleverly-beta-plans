@@ -142,7 +142,8 @@ Next X230, order 213. Check current plans main first.
   interrupted before warn reached the library by a missing harness checkout.
   The environment, price and warn were backed up at 9520d04a11f. Worker and disk removed.
   The [recovery](briefs/R-scale.md#recovery-after-the-incomplete-checkout) takes only the 16 untouched cases.
-  [Seed-1 warning pair](briefs/R-search-warning.md) awaits independent review.
+  [Seed-1 warning pair](briefs/R-search-warning.md) released at
+  0390efa74a0c731b1832f2aefd92ae5638c79467. No seed-0 repeats.
   Check stage records and stderr even on zero exit. The original rank
   instrumentation starts after planning. No planning peak conclusion.
   [X158 excluded dose pilot](briefs/R-dose-release.md) approved at
@@ -155,8 +156,8 @@ Next X230, order 213. Check current plans main first.
   rejected for a degenerate control, fixed before any launch. Independent review
   approved synthetic smoke only at 9cd9868c5b4e270359dd25323c74a84317434d9c.
   [Smoke](runs/R-dose/smoke.jsonl) passed all three gates at 111da218c81.
-  Zero fits. Two backups verified, worker and disk removed. Independent
-  production release review pending. Use the same revision after any release.
+  Zero fits. Two backups verified, worker and disk removed. Independent review released history, fresh and main only.
+  Reconcile records before each launch and hold all confirmations. Use the same revision after any release.
   Include the same archival directories as for dose-pilot in each sparse checkout.
   [R-long](briefs/R-long.md) at 6463a64f87 needs two hours on its own worker.
 - The [second timing ladder](briefs/H-ladder-2.md) cleared review for controls
@@ -173,11 +174,12 @@ Next X230, order 213. Check current plans main first.
 - [Longitudinal pilot](briefs/R-long-sampling-pilot.md) approved at
   9a2998a7e749f1e996e971a58821367f5ae463e3. Completed all 176 attempts, 178
   records at b1135aea274. Two verified packets, worker and disk removed.
-  [Read-only gates](R-long-sampling-results.md) pending on the worked-check lease. Require 500 supported issued intervals before a
+  [Read-only gates](R-long-sampling-results.md) passed at 9ebccb9dfa7. Require 500 supported issued intervals before a
   supported main alarm. The eight conditional examples cannot check tail mass.
-- [X182 bounds](briefs/R-bounds-pilot.md) ready for independent pilot review.
+- [X182 bounds](briefs/R-bounds-pilot.md) approved for the 30 excluded attempts only
+  at 0390efa74a0c731b1832f2aefd92ae5638c79467.
   Include the archived X182/probes in addition to the audit in the plans checkout.
-  No release yet for pilot, smoke or any study assignments.
+  Check all 33 events and read flags and issuance per auto cell. No smoke or production yet.
 - [Core diagnostics](F-core-results.md) ran once at
   2b1df93d1b2ecfddcb53a351298dcab71af63505 and finished at d9b5b7793b2.
   Two verified backups, worker and disk removed. Keep both variance misses
@@ -185,9 +187,11 @@ Next X230, order 213. Check current plans main first.
   the [existing transcript](briefs/F-core-variance.md) with no refit. The
   [worked examples](briefs/G-worked.md) reviewed at the same input SHA share
   a one-hour assignment with that arithmetic and the longitudinal verifier
-  at dccd2b2fb9a4821fff21348b35146725967bdf53. Worker started at 19:59 Pacific.
-  The pension calculation verifies the multiplier for given scales. Check
-  DVDS mutations above one. Continue only unstarted parts on interruption.
+  at dccd2b2fb9a4821fff21348b35146725967bdf53. Five verified backups at f10ae5ede0b, worker and disk removed.
+  F variance reconciled. Longitudinal checks complete with no issues.
+  All seven DVDS pairs matched, all six nontrivial controls separated.
+  [Pension converter](briefs/G-worked.md#conversion-recovery) needs pandas before
+  any fit. Run only pension-reader for this example, same estimation environment.
 - [Post-fit smoke](briefs/H-post-pilot.md) independently approved at
   2b1df93d1b2ecfddcb53a351298dcab71af63505, two hours. Only five cold
   cells. Review before the 66 pilot cells or heavy L1 refutations. The remaining fixed replays, notebook and
