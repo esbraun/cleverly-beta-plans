@@ -1107,6 +1107,12 @@ Trial at cf773fcfd56 completed both cases, three verified packets, VM and disk g
 
 [Gate review](reviews/R-res-early-dosecheck.md) at e0b291b4e17. All 11 packets verified, no survivors, worker and disk deleted. Five 100k default refusals and five first-entry stops at 17 bins. No completion claim. Check the advice for the density term separately. Fresh prefix clear. Authorize only the six named 3k dose pilots of [the brief](briefs/R-res-early.md) at 418d5715d59ff8f35f7aecdbc266e605ee5564fc, one hour under the usual checks. No large, explicit study or warm extensions. [Final serious challenge](reviews/serious-final-challenge.md) retains all three S1 decisions and the failed SNMM comparator.
 
+### 20 Dec, 06:10 Pacific · X294 merged, two more resource groups
+
+[Density warning review](reviews/R-res-density-challenge.md) confirms EFA-111, S3 seam. [Report](../external-follow-up-audit-findings.md) at ac1e7a90980 after the §11 fields pass a96d5b9a66c. [X294](https://github.com/esbraun/cleverly-beta-plans/pull/1775) merged at 7bdcba9352a7b552c2e16d710b3a99fd1c7d2a86 with green plans-check after independent review. All 111 mapped to priority rows. Next EFA-112 / X295, order 278.
+
+Light completed all six at 416fe18f05c. A transport failure during the partial checkout left no HEAD, PID, output or running task. Verified the expected FETCH_HEAD, completed the same checkout and ran once. Dose completed all six at 631a0b2345e. Each group has seven authenticated packets, no survivors and worker and disk deleted. Readouts pending. Check possible direct Riesz knot retention and grid accounting separately. Next parallel and projection. [Budget priorities](reviews/R-budget-priority.md) and [cold trial proposal](briefs/R-solver-cold.md) under review. No large release yet. Preserve the H2 budget, reader and pricing reservations.
+
 ## Outstanding
 
 [Coverage review through EFA-048](reviews/protocol-gaps.md) distinguishes
