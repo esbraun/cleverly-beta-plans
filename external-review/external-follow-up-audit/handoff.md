@@ -176,7 +176,11 @@ Next X231, order 214. Check current plans main first.
   Private namespace clear before first assignment. History started at 20:12 Pacific,
   all 113 attempts verified against fit and verification hashes at 28fb45be0b4,
   18 backups, zero exits, worker and disk removed. Fresh started at 20:23 Pacific,
-  separate prefix, same environment as the pilot. Next main. Require review on any nonzero status or unresolved flags.
+  all 560 attempts verified at bdfe3f4f93d, 71 packets, worker and disk removed.
+  [F2 review](R-dose-F2-results.md) found no recurrence. No unresolved flags.
+  Confirmed no other stages in private storage. Main started at 21:03 Pacific,
+  five hours on rmain-dose-main-a at the same SHA. Require review on any
+  nonzero status or unresolved flags. Retain all screening and 4R triggers.
   [R-long](briefs/R-long.md) at 6463a64f87 needs two hours on its own worker.
 - See the [primary-source estimator derivations](H-theory.md). The [second timing ladder](briefs/H-ladder-2.md) cleared review for controls
   and early batch only at 200b0c4459. Use 788fe1b41a00a224c0bc7f066ae5b2f068dba4b2,
@@ -194,7 +198,7 @@ Next X231, order 214. Check current plans main first.
   narrow mediation memory signals requiring buffer evidence.
   [Untimed owner checks](briefs/H-buffer.md) independently approved at
   d02d989859b7b47ea657a43d3c1d84b41554a38a. Inspect incremental fold events.
-  Learn-mid 14 of 16 verified at 20:46 Pacific.
+  Learn-mid 15 of 16 verified at 21:02 Pacific.
   See [scale decisions](H-ladder-results.md). No edge or joint release
   without the [midpoint check](briefs/H-ladder-mid-review.md) and review.
 - [Longitudinal pilot](briefs/R-long-sampling-pilot.md) approved at
@@ -205,7 +209,8 @@ Next X231, order 214. Check current plans main first.
   [X165](briefs/R-long-sampling-x165.md) and [X164](briefs/R-long-sampling-x164.md)
   independently approved for collection only at 89e12e53d3abb79a8ae1d79d8271e8552b6fa438.
   No prior production prefix. X165 started at 20:58 Pacific, two hours,
-  rmain-x165-a, 204 chunks. Require separate reviewed postprocessing.
+  rmain-x165-a, 204 chunks. [Reader](briefs/R-long-read165.md) cleared at 80cfd1184bf for a
+  separate assignment only after all 204 chunks, transfer and shutdown checks.
   Inspect X164 q05-a throughput before its next range.
   Separate interpretation, confirmation and recovery review.
 - [X182 bounds](briefs/R-bounds-pilot.md) approved for the 30 excluded attempts only

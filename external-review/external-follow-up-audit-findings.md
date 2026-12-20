@@ -3081,7 +3081,7 @@ Run `python -B external-review/external-follow-up-audit/probes/R/variants.py` fo
 | X157-F7 | [Pilot](external-follow-up-audit/R-scale-pilot-results.md) The 15 GB case completed on the serial pilot | One byte refused at planning before a learner | — |
 | X157-F10 | 0.25 and 0.5 matched, 2 experimental | No for 0.249 and 1.001 | — |
 | X158-F1 | [p10_labels](external-follow-up-audit/runs/R-policy/dosemsm.jsonl) found both in-sample stratified links supported. The original absence of calibration cells is resolved. | Six other combinations were experimental. The disclosed calibration learner differs from p10’s five-bin logistic hazard. No coverage inference from this replay. | — |
-| X158-F2 | Related checks 26 passed, full replay unverified | Unverified | — |
+| [X158-F2](external-follow-up-audit/R-dose-F2-results.md) | No recurrence on 113 historical and 560 fresh attempts. Historical ratios sensitive to individual draws | No discrepancy above 0.01 SE on 140 paired draws per variant. All intervals experimental | — |
 | X158-F6 | Related checks 18 passed, full replay unverified | Unverified | — |
 | X158-F7 | [p15_floor](external-follow-up-audit/runs/R-policy/floor.jsonl) found no supported pair at floors 0 or 30. Points agreed across all five historical floors. | Just below 60 all experimental, with a display defect. At 60, 200 and 1e9 respectively two, three and four pairs fell below the floor. | EFA-044 |
 | X158-F8 | [p15_floor](external-follow-up-audit/runs/R-policy/floor.jsonl) found four experimental interior pairs and an experimental band for each alternative kernel. All supported on the matched Epanechnikov control. | Uniform at 200 remained experimental even for the pair above the floor. | — |
