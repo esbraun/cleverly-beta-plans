@@ -214,7 +214,7 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 230 | X247 [State the outcome-bound requirement in cross-fitting advice](rows/X247/scope.md) | priority audit · S3 · EFA-064 · fix · queued | none | Keep the interval warning and suggest only options available on the fitted scale. |
 | 231 | X248 [Include the deferred learner check in the assessment walkthrough](rows/X248/scope.md) | priority audit · S4 · EFA-065 · docs · queued | none | Explain why learners need an explicit choice and update the counts. |
 | 232 | X249 [Place the settings indicator in the correct methods table](rows/X249/scope.md) | priority audit · S4 · EFA-066 · docs · queued | none | Show how to print the identified question and find the fits column. |
-| 233 | X250 [Qualify the method default for trials with external data](rows/X250/scope.md) | priority audit · S4 · EFA-067 · docs · queued | none | Distinguish the pooled trial default from the usual TMLE default. |
+| 233 | X250 [Qualify the method default for trials with external data](rows/X250/scope.md) | priority audit · S4 · EFA-067 · docs · queued | none | Distinguish the default for trials with external data from the usual TMLE default. |
 
 ## Study queue
 
