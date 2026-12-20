@@ -127,12 +127,14 @@ def trial(cell, base, index, controls=True):
                    sd=float(v.std(ddof=1)) if v.size > 1 else None,
                    withheld=test.withheld)
         if base == PILOT:
-            out.update(evidence=test.evidence, detail=test.detail)
+            out.update(evidence=test.evidence, detail=test.detail, scope=test.scope_sentence)
+        if name == "reassignment":
+            out.update(selection=dict(test.extras), fail_only=test.fail_only)
         if name == "placebo" and len(v) == 20 and out["sd"] > 0:
             z = abs(v.mean()) * np.sqrt(20) / out["sd"]
             out["check_p"] = float(2 * t.sf(z, 19))
         if name in ("negative_control_outcome", "future_treatment") and test.statistic is not None:
-            out["check_p"] = float(2 * norm.sf(abs(test.statistic)))
+            out["normal_tail_for_displayed_z"] = float(2 * norm.sf(abs(test.statistic)))
         if name == "subset" and len(v) == 20:
             rho = out["sd"] / (fit[key].plugin_std_error *
                               np.sqrt((n / int(0.7 * n) - 1) * n / (n - 1)))
