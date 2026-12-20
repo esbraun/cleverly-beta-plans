@@ -110,7 +110,7 @@ one() {
         sleep 0.25
     done
     wait "$child" || { local code=$?; if [[ $rc == 0 ]]; then rc=$code; fi; }
-    if [[ $job == dose-pilot || $job == auxiliary || $job == dose-support-plan || $job == e-plus-pilot || $job == e-plus-read || $job == support-scope-fixed || $job == rmid-* || $job == res-early-* || $job == res-late-* || $job == scale-threads ]] && kill -0 -- "-$child" 2>/dev/null; then
+    if [[ $job == dose-pilot || $job == auxiliary || $job == dose-support-plan || $job == e-plus-pilot || $job == e-plus-read || $job == support-scope-fixed || $job == support-scope-supplement || $job == support-new-targets || $job == rmid-* || $job == res-early-* || $job == res-late-* || $job == scale-threads ]] && kill -0 -- "-$child" 2>/dev/null; then
         # GNU timeout --foreground stops the parent only. This group is the isolated probe.
         kill -KILL -- "-$child" 2>/dev/null || true
         if [[ $rc == 0 ]]; then rc=78; fi
@@ -173,6 +173,26 @@ case "$job" in
         mkdir runs/E-plus-pilot
         one e-plus-pilot runs/E-plus-pilot/pilot 240 -I probes/E/plus_pilot.py pilot "$2"
         test "$(cat runs/E-plus-pilot/pilot.status)" = 0 ;;
+    support-new-targets)
+        test -d runs/evidence
+        one new-targets runs/evidence/new-targets 600 probes/D/new_targets.py "$root"
+        test -z "$(git -C "$root" status --porcelain)"
+        test "$(cat runs/evidence/new-targets.status)" = 0
+        test ! -s runs/evidence/new-targets.stderr ;;
+    support-scope-supplement)
+        test ! -e runs/D-supplement
+        test -f runs/D-scope/checks.json
+        one scope-supplement runs/evidence/scope-supplement 600 probes/D/scope_supplement.py "$root"
+        shopt -s nullglob
+        tables=(runs/D-supplement/*)
+        if (( ${#tables[@]} )); then save_part supplement-tables "${tables[@]}"; fi
+        test -z "$(git -C "$root" status --porcelain)"
+        test "$(cat runs/evidence/scope-supplement.status)" = 0
+        test ! -s runs/evidence/scope-supplement.stderr
+        test "${#tables[@]}" = 4
+        for table in runs/D-supplement/{issues.jsonl,links.jsonl,weak.md,checks.json}; do
+            test -s "$table" && test ! -L "$table" || exit 75
+        done ;;
     support-scope-fixed)
         test ! -e runs/D-scope
         mkdir -p runs/evidence
