@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "<worker>/audit/external-review/external-follow-up-audit/probes/R/scale.py", line 197, in <module>
+    run()
+    ~~~^^
+  File "<worker>/audit/external-review/external-follow-up-audit/probes/R/scale.py", line 173, in run
+    route()
+    ~~~~~^^
+  File "<worker>/audit/external-review/external-follow-up-audit/probes/R/scale.py", line 72, in route
+    from harness import data, learners
+ModuleNotFoundError: No module named 'harness'

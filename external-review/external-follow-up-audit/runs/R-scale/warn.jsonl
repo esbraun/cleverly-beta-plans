@@ -1,0 +1,2 @@
+{"case": "warn", "stage": "start", "address_limit": 8589934592}
+{"case": "warn", "stage": "resources", "sampled_tree_rss": 20119552, "max_children": 0, "peak_self_bytes": 20320256}
