@@ -155,6 +155,12 @@ case "$job" in
     verify-tally)
         one x151-tally runs/R-verify/tally 420 reviews/X151-verify2.py
         test "$(cat runs/R-verify/tally.status)" = 0 ;;
+    scale-read-l0|scale-read-l1)
+        [[ "$3" == L[01] && $job == "scale-read-${3,,}" ]] || exit 64
+        one "h-read-${3,,}" "runs/H-ladder-2/summary-$3" 120 probes/H1/axis_summary.py "$3"
+        test "$(cat "runs/H-ladder-2/summary-$3.status")" = 0
+        test ! -s "runs/H-ladder-2/summary-$3.stderr"
+        test "$(wc -l < "runs/H-ladder-2/summary-$3.jsonl")" = 88 ;;
     scale-mid-summary)
         one h-mid runs/H-ladder-2/release-mid 120 probes/H1/axis_mid.py
         test "$(cat runs/H-ladder-2/release-mid.status)" = 0 ;;
