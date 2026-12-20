@@ -22,4 +22,4 @@ Compare quickstart.md line 268 with the retained canonical probe and the linked 
 
 - Regenerate the stated normal-interval count from the same Python continuous ATE rows or clearly label the separately stored interval.
 - Check row count, keys, identity scale, recorded flags and the single changed membership. Retain a flipped-flag control.
-- Do not change the study verdict or imply calibration on the unbounded example. Keep X196 on the printed endpoint separate.
+- Do not change the study verdict or imply calibration on the unbounded example. Keep X198 (EFA-013) on the printed endpoint separate.
