@@ -88,8 +88,8 @@ def ledger(mode):
     states, records, cells = {}, {}, {}
     allowed = {LABEL(k) for k in pilot.SMOKE} | set(KEYS)
     for file in plan.p.RECORDS.glob("*.jsonl*"):
-        require(file.name.split(".")[0] in allowed and
-                file.name.endswith((".jsonl", ".jsonl.status")) and file.name.count(".jsonl")==1,
+        stem = file.name.split(".")[0]
+        require(stem in allowed and file.name in (stem+".jsonl", stem+".jsonl.status"),
                 ("unexpected measurement", file))
     for key in [*pilot.SMOKE, *KEYS.values()]:
         name = LABEL(key)
@@ -122,6 +122,12 @@ def ledger(mode):
         states[key] = state
         item.update(label=name, key=key, decisions=decisions, dependencies=list(map(LABEL,dependencies(key)))
                     if key not in pilot.SMOKE else [], call=CALL[key[0]], price_flag=plan.route(key))
+        item["no_start_attempts"] = sorted(folder.name for folder, items in folders.items()
+                                           if "nostart" in items)
+        item["work_inputs"] = dict(n=key[3], p=key[4], encoded=plan.width(key), folds=2,
+                                   repeats=2 if key[0]=="plot_repeats" else 1, jobs=1,
+                                   operation=key[0], prep=plan.p.PREP.get(key[0]),
+                                   source="probes/H2/post.py:inputs,operation")
         if info is not None:
             records[key] = info
             raw = pilot.path(key).read_bytes()
@@ -177,6 +183,7 @@ def segments(points):
             groups.append(active)
         active.append(r)
     return [dict(contributors=[r["label"] for r in group], regime=group[0]["regime"],
+                 sizes=[r["size"] for r in group], conditional_on="pinned default or specified policy",
                  overhead=slope(group,"overhead"), rise=slope(group,"rise")) for group in groups]
 
 
@@ -193,6 +200,8 @@ def summaries(cells):
             series = [at(k,c) for c in "PABCDEJK"]
             measured = [x for x in series if cells[x]["state"]=="measured"]
             yield dict(series=k[:3],axis="categorical",
+                       maxima=[LABEL(x) for x in measured if not any(
+                           y!=x and y[3]>=x[3] and y[4]>=x[4] for y in measured)],
                        measured=list(map(LABEL,measured)), max_n=max((x[3] for x in measured),default=None),
                        max_encoded=max(map(plan.width,measured),default=None),
                        joint=[{field: cells[x].get(field) for field in ("label","state","decisions","review")}

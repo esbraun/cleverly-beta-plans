@@ -60,7 +60,8 @@ UNKNOWN = {
     "benchmark": "omitted x1 replay, inner targeting path absent",
     "simulate": "2x2 perturbations, inner targeting paths absent",
 }
-NESTED = {"plot_balance": "balance", "plot_calibration": "nuisance_models"}
+NESTED = {"plot_balance": "balance", "plot_calibration": "nuisance_models",
+          "plot_repeats": "repeat_spread"}
 CALL = {"preview": "diagnostics.planned_refits", "diagnostics": "diagnostics.run_all",
         "sensitivity": "sensitivity.run_all", "balance": "sensitivity.covariate_balance",
         "simulate": "sensitivity.simulated_confounding", "omitted": "sensitivity.omitted_confounding",
@@ -74,6 +75,7 @@ CALL.update({op: "plotting." + op[5:] + " + Agg draw" for op in p.PLOTS})
 def route(key, row):
     op = row["stage"]
     calls = [NESTED.get(op, op)]
+    unavailable = []
     if op in GROUPS:
         reports = row["reports"]
         require([[r[0] for r in group] for group in reports] == GROUPS[op], "report membership")
@@ -83,10 +85,12 @@ def route(key, row):
             for name, status, present in group:
                 require(type(present) is bool and
                         ((present and status in {"completed", "passed", "warning", "failed"}) or
-                         (not present and status in {"not_applicable", "deferred", "skipped"})),
+                         (not present and status in {"not_applicable", "deferred", "unavailable"})),
                         ("member status", name, status, present))
                 if present:
                     calls.append(name)
+                elif status == "unavailable":
+                    unavailable.append(name)
     if op in p.PLOTS:
         require(row["returned"] == "Figure" and 0 < row["drawn"] <= row["axes"], "figure")
     if op in TABLE:
@@ -98,6 +102,7 @@ def route(key, row):
     if op == "simulate":
         require(row["cells"] == 4 and row["failures"] == 0, "grid")
     reasons = [UNKNOWN[x] for x in calls if x in UNKNOWN]
+    reasons.extend(f"{x} unavailable, work before refusal unknown" for x in unavailable)
     if op == "fit":
         reasons.append("estimate targeting paths absent")
     if op == "assess" and "nuisance_models" not in calls:
@@ -116,6 +121,14 @@ def route(key, row):
                         actual_plan=dict(family=None, requested=None, selected=None))
     if "nuisance_models" in calls:
         evidence["actual_plan"] = calibration()
+    if op in ("refute","preview"):
+        evidence["nested"] = list(p.TESTS)
+    if op in p.PREP:
+        evidence["separate_preparation"] = p.PREP[op]
+    if op in NESTED:
+        evidence["nested_source"] = {"plot_balance":"plotting/_weights.py:613",
+                                     "plot_calibration":"plotting/_diagnostics.py:226-235",
+                                     "plot_repeats":"plotting/_diagnostics.py:repeats"}[op]
     return evidence
 
 
@@ -193,6 +206,7 @@ def inspect(key, env, rows, end):
                 and (r["learner"] > 0) == (r["calls"] > 0)
                 and all(type(v) is int and v > 0 for v in r["warnings"].values()), "measurement")
         require(r["actual"] == sum(x[3] for x in r["fits"]) <= r["calls"]
+                and r["learner"] >= 0 and r["calls"] >= 0
                 and all(x[3] > 0 for x in r["fits"]) and r["failed"] == 0
                 and len(r["fits_by_refit"]) == r["refits"] == p.REFITS.get(stage, 0)
                 and all(x > 0 for x in r["fits_by_refit"]), "stage counts")
@@ -238,6 +252,9 @@ def inspect(key, env, rows, end):
             and end["warm_ratio"] == warm and all(x["agrees"] for c in checks for x in c.values()),
             "independent summary")
     work = signature([x for x in routes if x["stage"] == op])
+    if any(alert[0]==op and alert[2]=="prediction_only_review" for alert in alerts):
+        work["regime"] = None
+        work["reasons"].append("prediction-only access requires review")
     prep = signature([x for x in routes if x["stage"] == p.PREP[op]]) if op in p.PREP else None
     unpriced = sorted(set(work["reasons"] + (prep["reasons"] if prep else [])))
     return dict(result, stages=stages, paired=paired, warm_ratio=warm, checks=checks,
