@@ -46,7 +46,8 @@ X214 and X215 for EFA-031 and EFA-032 at report 162943571b9. [PR #1744](https://
 X216 through X221 for EFA-033 through EFA-038 at report 71154cb5136.
 [PR #1745](https://github.com/esbraun/cleverly-beta-plans/pull/1745) merged
 X222 through X227 for EFA-039 through EFA-044 at report 2b5193422aa.
-X228 and X229 cover EFA-045 and EFA-046 at report f566821c734.
+[PR #1746](https://github.com/esbraun/cleverly-beta-plans/pull/1746) merged
+X228 and X229 for EFA-045 and EFA-046 at report f566821c734. All 46 queued.
 Next X230, order 213. Check current plans main first.
 
 - The interrupted work is preserved at 2ecef9f4e98. G.md supersedes G-startup.md.
@@ -121,6 +122,7 @@ Next X230, order 213. Check current plans main first.
   any fit. All 1,722 chunks and 86,100 attempts verified at 68719d32bb7.
   [Independent tally](runs/R-verify/tally.jsonl) confirms decisions. Zero unexpected
   statuses and no pending confirmation. Both backups verified.
+  Worker and disk removed.
   A [fixed historical batch](briefs/historical.md) for X151, X152 and X156
   at fc095021685 awaits a separate two-hour assignment. Retrieve archived
   originals via the parent of each row's closing commit before deciding
@@ -139,7 +141,7 @@ Next X230, order 213. Check current plans main first.
   [X158 excluded dose pilot](briefs/R-dose-release.md) approved at
   7956b9081a8211ce0807d8f1ace4e8edd73caeee. Include archived X158
   probes and studies/a1 in the sparse plans checkout. All 56 pilot attempts completed,
-  outputs at f4a595d449f, worker and disk removed. Read-only dose-summary next.
+  outputs at f4a595d449f, worker and disk removed. Read-only dose-summary approved at 97044bbb18c, next.
   No main release.
   [R-long](briefs/R-long.md) at 6463a64f87 needs two hours on its own worker.
 - The [second timing ladder](briefs/H-ladder-2.md) cleared review for controls
@@ -150,7 +152,7 @@ Next X230, order 213. Check current plans main first.
   50 verified packets. Worker and disk removed. The GCP release check completed
   at 0bc12a44e9e2fdcda41dd8d7fdd9bdd5878dbd74. Two verified backups. Worker and
   disk removed. Independent review released learn-mid (16 cells, started at
-  19:22 Pacific) and light-wide (38 cells) from this commit on separate 3-hour
+  19:22 Pacific) and light-wide (38 cells, 19:29 Pacific) from this commit on separate 3-hour
   workers. See [scale decisions](H-ladder-results.md). No edge or joint release
   without the [midpoint check](briefs/H-ladder-mid-review.md) and review.
 - [Longitudinal pilot](briefs/R-long-sampling.sh) still in design. Do not run
