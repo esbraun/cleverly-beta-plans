@@ -105,7 +105,7 @@ def retention():
 
 
 def network():
-    from cleverly.learners.torch import TDTransformer
+    from cleverly.learners.torch import TDTransformer, transformer
     from cleverly.longitudinal import _memory_guard as guard
 
     count(TDTransformer, "fit_panel")
@@ -122,6 +122,24 @@ def network():
 
     guard.check_fit = check
     if task == "trace":
+        train = transformer.train
+
+        def training(torch, module, loss, batch, *args, **kwargs):
+            sizes = {"training": 0, "evaluation": 0}
+
+            def observe(rows):
+                phase = "training" if module.training else "evaluation"
+                sizes[phase] = max(sizes[phase], rows.numel())
+                calls[phase] += 1
+                calls[phase + "_rss"] = max(calls[phase + "_rss"], process.memory_info().rss)
+                return batch(rows)
+
+            result = train(torch, module, loss, observe, *args, **kwargs)
+            log("batches", max_rows=sizes, eval_limit=kwargs.get("eval_rows"),
+                threads=torch.get_num_threads())
+            return result
+
+        transformer.train = training
         text = replace(source("trace.py"), 'wrap(TDTransformer, "_fit_tensors", "TDTransformer._fit_tensors")',
                        'wrap(TDTransformer, "_fit_batches", "TDTransformer._fit_batches")\n'
                        'wrap(tr, "train", "transformer.train, incl epoch evaluation")')
@@ -145,6 +163,15 @@ def visits():
     from cleverly.survival import longitudinal as L
 
     if task.startswith("nu"):
+        original_rows = L.nuisance.treatment_rows
+        shapes = set()
+
+        def record_rows(*args, **kw):
+            result = original_rows(*args, **kw)
+            shapes.add(result.shape)
+            return result
+
+        L.nuisance.treatment_rows = record_rows
         count(L._Fit, "_fit_cap")
         # Verify the archived cutoff still precedes any continuation models.
         sentinel(L._Fit, "_fit_continuation")
@@ -154,7 +181,8 @@ def visits():
         text = replace(text, "t = time.perf_counter()", "mark('fit')\nt = time.perf_counter()")
         log("expected", n=10000, stop="after cap fits, before continuation and walk")
         env = execute("nuisance.py", (10000, 97), text=text)
-        log("nuisance", completed_caps=calls["_fit_cap"], reached=env["reached"],
+        log("nuisance", cap_entries=calls["_fit_cap"], reached=env["reached"],
+            max_treatment_shape=max(shapes, key=lambda s: s[0] * s[1], default=None),
             frame_bytes=int(env["frame"].memory_usage(deep=True).sum()),
             historical_design_bytes=len(env["frame"]) * (2 * (3 + env["extra"] + 4) + 1) * 8)
         return

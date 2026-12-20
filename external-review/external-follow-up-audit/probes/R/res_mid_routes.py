@@ -103,7 +103,7 @@ def summarize_calls(directory):
         end = max(end, b)
     trained = [e for e in events if e["call"] == "fit"]
     log("learner_calls", completed=len(trained), timed_calls=len(events), union_seconds=union,
-        processes=len({e["pid"] for e in events}), native_threads="see plan and peak process thread counts",
+        processes=len({e["pid"] for e in events}), thread_observation="plan and peak OS thread counts",
         largest_fit_cells=max((e["rows"] * e["cols"] for e in trained), default=0),
         shapes=sorted({(e["rows"], e["cols"]) for e in trained})[:30])
 

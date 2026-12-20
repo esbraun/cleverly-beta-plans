@@ -6,7 +6,7 @@ group=${BASH_REMATCH[1]}
 assign=$3
 out=runs/R-res-mid
 archive=$HOME/res-mid
-mkdir "$archive" "$archive/harness"
+mkdir "$archive" "$archive/lib" "$archive/lib/harness"
 mkdir -p "$out"
 test -f probes/R/res_mid.py
 test -f probes/R/res_mid_fixed.py
@@ -52,6 +52,7 @@ mid_blob() {
         timeout -k 5 75 git fetch -q --depth 1 --filter=blob:none origin "$sha"
         touch "$archive/$row.ready"
     fi
+    if [[ $target == harness/* ]]; then target=lib/$target; fi
     timeout -k 5 45 git show "$sha:$path" > "$archive/$target"
     test -s "$archive/$target"
     test "$(git hash-object --no-filters "$archive/$target")" = "$blob"
@@ -98,7 +99,7 @@ case $group in
         mid_blob 171 rows/X171/probes/p14_nuisance_phase.py 59e0ce4e5ba1ba76815e890cbb76cb3db5a1d534 nuisance.py ;;
 esac
 # No library writes. This path is also needed when a job worker unpickles a harness learner.
-export PYTHONPATH="$archive:$root"
+export PYTHONPATH="$archive/lib:$root"
 for task in "check-$job" "${order[@]}"; do
     limit=${cap[$task]:-90}
     (( SECONDS + limit + 180 < lease )) || exit 75

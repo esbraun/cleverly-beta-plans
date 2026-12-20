@@ -15,7 +15,7 @@ import psutil
 
 group, task, directory, checkout = sys.argv[1:]
 archive, root = Path(directory), Path(checkout)
-sys.path[:0] = [str(Path(__file__).resolve().parent), str(archive), str(root)]
+sys.path[:0] = [str(Path(__file__).resolve().parent), str(archive / "lib"), str(root)]
 sys.modules["res_mid"] = sys.modules[__name__]
 process = psutil.Process()
 stop = threading.Event()
@@ -126,7 +126,7 @@ def preflight():
 
     assert Path(cleverly.__file__).resolve().is_relative_to(root / "src")
     for module in data, learners, routes:
-        assert Path(module.__file__).resolve().parent == archive / "harness"
+        assert Path(module.__file__).resolve().parent == archive / "lib" / "harness"
     assert len(os.sched_getaffinity(0)) >= 8
     assert psutil.virtual_memory().available >= 24 * 2**30
     for path in archive.glob("*.py"):
