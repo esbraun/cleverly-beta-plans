@@ -60,7 +60,11 @@ X239–X242 for EFA-056–059 and the extension to X221 at report 2b621e23df0.
 X243–X244 for EFA-060–061 at 49c40ce3c8f. [PR #1756](https://github.com/esbraun/cleverly-beta-plans/pull/1756)
 merged X245–X246 for EFA-062–063 at 28dfcd9a7eb. [PR #1757](https://github.com/esbraun/cleverly-beta-plans/pull/1757)
 merged X247 for EFA-064 and the additional X237 evidence at bd840998e6c.
-All 64 queued, including 17 S1 and six S2. Next X248, order 231. Check main first.
+[PR #1758](https://github.com/esbraun/cleverly-beta-plans/pull/1758) merged
+X248–250 at 8157d9d6869 for EFA-065–067 in 92fe604701c. Seven more
+diagnostics and guide issues since #1757. EFA-068–071 at 7db3afd380d
+have X251–254 on external/diagnostics-1220 at fef80a49a8e for review.
+71 confirmed, including 17 S1 and six S2. Next X255, order 238 after merge. Check main first.
 
 - The interrupted work is preserved at 2ecef9f4e98. G.md supersedes G-startup.md.
   Keep Windows, [first Linux replay](runs/R-cloud/) and [independent witness](reviews/R/)
@@ -472,6 +476,30 @@ All 64 queued, including 17 S1 and six S2. Next X248, order 231. Check main firs
   f6d3eb20da7572ddcdcfaa164eed94cc3a03c672. Use 1 hour.
   Check control results manually and preserve all failures.
   Then prioritize B2 300k as above.
+
+## December 20 · 00:19 Pacific
+
+- [Public memory](F-public-memory-results.md) preserved both packets of
+  the failed f-memory check at a3c43851228. Separate reviewed f-node
+  localization at 15ad2be0fee, two verified packets. All differences
+  in the default fit were zero-weight departures. No fit discrepancy
+  in the measured outputs. Retain the limits on unused responses in the
+  constrained fit. Both workers and disks removed. No repeat.
+- [Crossings](C-crossings-results.md) at 22d5c499eaf, all 65 observations,
+  three packets, worker and disk removed. Four messages checked against
+  the source and protocol. No incorrect estimate in those controls.
+- Dose a2 confirmation at 6f582f1a411, all 137 packets, 1,600 chunk
+  hashes matched. Zero review flags. 15,013/15,933 at index 5 met the
+  alarm threshold. [Seal](briefs/R-dose-recount.md) at e4b17b48722.
+  No promotion from this alone. Await independent adjudication, a4 and
+  contrast plus the isolated recount. Worker and disk removed. Launched
+  rmain-dose-confirm-a4-a with the approved 7 h lease. Twin-c verified
+  through chunk 700 exclusive. Keep twin-d for after complete verification.
+- Paired a-narration at c247bfebd8e. Three packets, 16 and 15 lines,
+  statuses zero, stderr empty. Independent review needed for new
+  candidates. [D limits review](reviews/D-limits-challenge.md) released
+  support-limits at cb41947c335fc311348d5b2fd6b2b15d1fa0ce4d.
+  Check all seven responses and every returned estimate, then B2 300k.
 
 ## Outstanding
 
