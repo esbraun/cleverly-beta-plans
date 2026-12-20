@@ -8,6 +8,10 @@ limit_s=$3
 [[ $limit_s =~ ^[0-9]+$ ]] && ((limit_s>=3600 && limit_s<=43200)) || exit 65
 mkdir -p "$out/logs"
 declare -A saved=()
+# Restored, already verified files are checked by the driver but never uploaded twice.
+if [[ -d $out/main ]]; then
+    while read -r file; do saved["$file"]=yes; done < <(find "$out/main" -type f -name '*.json.gz')
+fi
 snap() {
     local phase=$1 file
     local -a pending=()
@@ -48,7 +52,7 @@ run_range() {
         --plans "$sha" --start "$start" --stop "$stop" > "$prefix.log" 2>"$HOME/$cell-$start.err" &
     process=$!
     trap stop_child EXIT
-    local last=$SECONDS peak=0 rss
+    local last=$SECONDS checked=$SECONDS peak=0 rss tick
     while kill -0 "$process" 2>/dev/null; do
         rss=$(ps -e -o comm=,rss= | awk '$1 ~ /^python(3(\.13)?)?$/ {s+=$2} END{print s+0}')
         if ((rss>peak)); then peak=$rss; fi
@@ -58,15 +62,21 @@ run_range() {
         if grep -qE 'Traceback|BrokenProcessPool' "$HOME/$cell-$start.err"; then
             stop_child; rc=78; break
         fi
+        if ((SECONDS-checked>=12)); then
+            checked=$SECONDS
+            echo "published $cell $start $(find "$out/main/$cell" -type f -name '*.json.gz' | wc -l)"
+        fi
         if ((SECONDS-last>=60)); then
             tick=$SECONDS
             snap live
+            checked=0
             last=$tick
             if ((SECONDS-tick>45)); then stop_child; rc=76; break; fi
         fi
         sleep 2
     done
     wait "$process" || { local native=$?; if ((rc==0)); then rc=$native; fi; }
+    if ((rc!=0)) && kill -0 -- "-$process" 2>/dev/null; then stop_child; fi
     trap - EXIT
     printf '%s\n' "$rc" > "$prefix.status"
     echo "peak_KiB $peak" >> "$prefix.log"
