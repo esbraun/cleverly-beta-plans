@@ -137,6 +137,12 @@ case "$job" in
         one dose-pilot runs/R-dose/pilot 900 probes/R/dose.py pilot "$root"
         test "$(cat runs/R-dose/pilot.status)" = 0 ;;
     finalslice-*) source probes/R/final_slice.sh ;;
+    verify-tally)
+        one x151-tally runs/R-verify/tally 420 reviews/X151-verify2.py
+        test "$(cat runs/R-verify/tally.status)" = 0 ;;
+    scale-mid-summary)
+        one h-mid runs/H-ladder-2/release-mid 120 probes/H1/axis_mid.py
+        test "$(cat runs/H-ladder-2/release-mid.status)" = 0 ;;
     verify-sampling)
         test -f runs/R-primary-main/logs/rmain-a/known-summary.status
         test -f runs/R-primary-main/logs/rmain-confirm-a/tail15-summary.status

@@ -5,15 +5,46 @@ imports neither the estimator nor the audit driver, and never launches a fit.
 The frozen [main design](../briefs/R-primary-main.md) and
 [tail15 confirmation](../briefs/R-confirm.md) determine the comparisons.
 
+## Why the log reader changed
+
+The [first verifier](X151-verify.py) stopped on
+[`giant90-0.log`, lines 6–7](../runs/R-primary-main/logs/rmain-a/giant90-0.log#L6-L7).
+The [original traceback](../runs/R-verify/independent.stderr) records two
+adjacent `completed` tokens. [The supervisor](../briefs/R_worker.py#L293-L310)
+redirects the driver's unbuffered stdout to one file. The driver
+[prints six arguments](../probes/R/primary_main.py#L296-L297) from concurrent
+workers. Their arguments, spaces and line feeds can interleave. Inspection
+found seven pairs across six final fit logs. Six pairs leave an empty second
+line. In [rare-400.log, lines 43–44](../runs/R-primary-main/logs/rmain-a/rare-400.log#L43-L44)
+one duration meets a filename and another meets a digest. Splitting on
+whitespace loses the record boundaries in both cases.
+
+[The second verifier](X151-verify2.py) preserves the original script,
+`runs/R-verify/independent.*` and all study outputs. It changes only how
+completion evidence is checked. For each disjoint fit window it checks the
+successful serial `-verify.log` for the same header, exactly the expected
+ordered filenames and the range footer. It hashes the compressed files
+independently. Within the fit log, a group closes when the number of
+`completed` tokens equals the number of line feeds, counting blank lines.
+The parser requires a possible interleaving of whole print arguments that
+preserves the order of each record and pairs each filename with its actual
+SHA-256. All bytes must be consumed. The full window must match the exact
+multiset of expected names, hashes, literal words, five spaces and one line
+feed per completion, plus one valid rounded duration per record. Elapsed
+times can have ambiguous splits and are checked only for syntax and range.
+They are never used for a timing claim. Every window emits its record count
+and the names in each interleaved group. The numerical checks and criteria
+remain unchanged.
+
 ## Worker
 
 Use the clean GCP plans checkout containing this review and all committed
 checkpoints and logs. From the audit directory the `short.sh` dispatcher runs
-[X151-verify.py](X151-verify.py) through `one`, with a **420 second limit**
+[X151-verify2.py](X151-verify2.py) through `one`, with a **420 second limit**
 and no script arguments. The Python invocation within the wrapper is
 
 ~~~bash
-"$py" -u -B reviews/X151-verify.py
+"$py" -u -B reviews/X151-verify2.py
 ~~~
 
 Use the wrapper's Python 3.13 environment and single native thread settings.
@@ -35,7 +66,7 @@ or verifier with the coordinator. Do not refit, alter or replace any observation
   missing digest, unsuccessful or overlapping fit window, or inconsistent
   metadata fails the check. It expects the original uninterrupted worker
   logs. Reconcile any recovery logs before using this verifier.
-- Compare each gzip SHA-256 to the recorded completion line, check canonical
+- Compare each gzip SHA-256 to the recorded completion tokens, check canonical
   JSON, provenance, stage and cell seed prefix, ordered replicate/key pairs,
   public labels, ATT floor, finite intervals, withholding details, statuses
   and per-fit warnings. The worker reads recorded label and status values.
@@ -74,11 +105,17 @@ statistical result. Agreement with it is a successful verification.
 
 Use one dedicated budget-controlled one-hour worker with both main and confirm
 sets committed. From the audit path of the fresh full-result checkout,
-run `bash briefs/short.sh verify-sampling "$REV"` at the assigned full plans SHA.
+run `bash briefs/short.sh verify-tally "$REV"` at the assigned full plans SHA.
 Use the pinned library e42b72ba6b8aea7dde178f4c02ab8eb85654a62e.
-Outputs are runs/wave-verify-sampling.txt and runs/R-verify/independent.*
-in snapshots environment and x151-check. Sol monitors in the foreground with
+The dispatch is `one x151-tally runs/R-verify/tally 420 reviews/X151-verify2.py`.
+Outputs are `runs/wave-verify-tally.txt` and `runs/R-verify/tally.*`
+in snapshots environment and x151-tally. Sol monitors in the foreground with
 checks every few minutes through completion and after restarts. The lead
 checks hashes, paths and statuses, commits and pushes each checkpoint, and
 checks worker and disk removal. On interruption preserve partials and check
 all backups before any reassignment. No original draws or fits can be repeated.
+
+The first `verify-sampling` job halted before it could start the separate,
+independently reviewed `repeat-band` diagnostic. The coordinator is launching
+that fixed diagnostic from the first worker's existing installed environment
+through the same `short.sh` `one` function. Do not rerun it in this assignment.
