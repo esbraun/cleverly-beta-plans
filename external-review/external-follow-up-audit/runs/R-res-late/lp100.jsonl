@@ -1,0 +1,5 @@
+{"task": "lp100", "event": "start", "elapsed": 0.0032094510000035825, "ceiling": 12884901888}
+{"task": "lp100", "event": "archive", "elapsed": 1.7704978860000153, "name": "lp", "args": ["2000x100"], "edits": []}
+rows=2000 p=100 wall=1.6s
+{"task": "lp100", "event": "metrics", "elapsed": 3.4103001410000218, "rss": 330661888, "counts": {"primal_quantile": 1}, "seconds": {"primal_quantile": 1.6334304629999963}, "learner_seconds_sum": 0, "learner_seconds_union": 0.0, "calls": 0, "fit_calls": 0, "fit_rows": 0, "fit_seconds": 0, "predict_calls": 0, "predict_rows": 0, "predict_seconds": 0, "predict_proba_calls": 0, "predict_proba_rows": 0, "predict_proba_seconds": 0}
+{"task": "lp100", "event": "end", "elapsed": 3.4103463410000074}
