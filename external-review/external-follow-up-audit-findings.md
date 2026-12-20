@@ -22,6 +22,8 @@ I would not use a `supported` label alone to authorize a high-stakes decision. I
 | EFA-004 | S2 | confirmed | seam | DOCS | The quickstart rules out confounding that its own E-value plot allows |
 | EFA-005 | S2 | confirmed | seam | DOCS | The guide credits W1 with explaining 99.5% of residual variation when it explains about 50% |
 | EFA-006 | S2 | confirmed | scale | DIAG | The first default assessment takes longer than a lightweight point fit |
+| EFA-019 | S2 | confirmed | seam | LEARN | Treatment pipelines crash under screening or user nesting, even without sampling weights |
+| EFA-020 | S2 | confirmed | scale | SENS | Continuous-time confounding replay enumerates impossible ties across all causes |
 | EFA-007 | S3 | confirmed | seam | DOCS | Capabilities promises support for a Riesz ATE that reports experimental |
 | EFA-008 | S3 | confirmed | seam | DIAG | The adaptive trial assessment calls a model inventory a passed check |
 | EFA-009 | S3 | confirmed | seam | SENS | A survival E-value prompt offers a risk difference as the only choice for two risks |
@@ -31,11 +33,14 @@ I would not use a `supported` label alone to authorize a high-stakes decision. I
 | EFA-015 | S3 | confirmed | seam | DOCS | The trial guide links to conflicting accounts of selective enrollment |
 | EFA-017 | S3 | confirmed | seam | COND | Candidate order still moves CatBoost estimates and adjusted p-values |
 | EFA-018 | S3 | confirmed | seam | STUDY | The selective-enrollment record names the wrong outcome weighting method |
+| EFA-021 | S3 | confirmed | seam | PLOT | Dose plot notes omit the experimental band warning |
+| EFA-022 | S3 | confirmed | seam | RESULT | The dose table exports band bounds with only the pointwise support label |
+| EFA-023 | S3 | confirmed | seam | SUPPORT | The dose band credits a pointwise tail scenario with measuring simultaneous coverage |
 | EFA-013 | S4 | confirmed | seam | DOCS | Two examples print an outdated upper confidence limit |
 
 **Finding map**
 
-E-001 → EFA-001 · D-001 → EFA-002 · C-001 → EFA-003 · A-003 → EFA-004 · G-001 → EFA-005 · H2-001 → EFA-006 · A-001 → EFA-007 · B3-001 → EFA-008 · B5-001 → EFA-009 · B6-001 → EFA-010 · C-002 → EFA-011 · G-002 → EFA-012 · A-002 → EFA-013 · B5-201 → EFA-014 · B3-201 → EFA-015 · R-101 → EFA-016 · B2-101 → EFA-017 · B3-101 → EFA-018
+E-001 → EFA-001 · D-001 → EFA-002 · C-001 → EFA-003 · A-003 → EFA-004 · G-001 → EFA-005 · H2-001 → EFA-006 · A-001 → EFA-007 · B3-001 → EFA-008 · B5-001 → EFA-009 · B6-001 → EFA-010 · C-002 → EFA-011 · G-002 → EFA-012 · A-002 → EFA-013 · B5-201 → EFA-014 · B3-201 → EFA-015 · R-101 → EFA-016 · B2-101 → EFA-017 · B3-101 → EFA-018 · C-101 → EFA-019 · H2-101 → EFA-020 · B6-101 → EFA-021 · B6-102 → EFA-022 · B6-103 → EFA-023
 
 ## Confidence scorecard
 
@@ -56,7 +61,7 @@ A “no” with insufficient evidence means I would withhold clearance. A journe
 | Riesz estimation | no | arm count unavailable on checked call | guide conflicts with result | no | EFA-007 |
 | Stochastic, shift and incremental policies | no | shift pilot only | known bounds mattered | no | B6 |
 | Learned rules, ranking and targeting curves | no | fold value and score pilot only | candidate order changes adjusted p-values | no | EFA-017, B2 |
-| Dose-response and continuous MSM | no | single dose pilot | pointwise and simultaneous columns distinct | no | B6 |
+| Dose-response and continuous MSM | no | single dose pilot | band labels and evidence can mislead | no | EFA-021–023 |
 | Mediation | no | no supported-law journey | invalid recovery advice for continuous dose | no | EFA-010 |
 | LTMLE, longitudinal contrasts and SDR | no | B4 intervals withheld after truncation | memory refusal worked | 50k × 6 visits, 10k × 100 timing | B4 |
 | Longitudinal MSM, blip and structural methods | no | unidentified blip can read supported | recoding bypasses refusal | no | EFA-016, B4 |
@@ -64,18 +69,18 @@ A “no” with insufficient evidence means I would withhold clearance. A journe
 | Discrete survival and competing risks | with stated caveats | committed truth identities, single journey | selection advice fails | pilot 10k × 100 | EFA-009 |
 | Continuous survival, competing risks and RMST | no | two supported risks can collapse to the later one | duplicate time keys | 100k × 1, four event times | EFA-014 |
 | Auxiliary IPW, adaptive IPTW, g-computation, parametric g-formula | no | no independent clearance | partial inventory only | no | A |
-| Ingestion, learners and execution options | with stated caveats | checked changes of representation | two label problems | no | EFA-003, EFA-011 |
+| Ingestion, learners and execution options | with stated caveats | checked changes of representation | label failures and nested pipeline crashes | no | EFA-003, EFA-011, EFA-019 |
 | Support and interval status | no | misses outcome tails and correction setting | see grid below | no | EFA-001, EFA-002 |
 | Diagnostics, validation and assessment | with stated caveats | no overall clearance from model inventory | first call can dominate | exceeded fit | EFA-008, EFA-006 |
 | Balance, positivity and influence | with stated caveats | descriptive in pilots | check effective sizes | no | B1 |
 | E-value | with stated caveats | worked examples agree | equal-strength claim misleading | cached reads only | EFA-004, EFA-009 |
 | Omitted-variable benchmarking | with stated caveats | exact center and grid agree | wrong denominator in guide | no | EFA-005 |
 | Marginal sensitivity and missingness tilts | with stated caveats | exact examples only | zero or neutral settings agree | no | G |
-| Simulated confounding, tipping and other sensitivity | no | incomplete coverage | partial | no | G |
+| Simulated confounding, tipping and other sensitivity | no | incomplete coverage | impossible tie sets | exponential table before refits | EFA-020 |
 | Refutation and negative controls | no | no independent size and power study | alias misreported | no | EFA-012 |
 | Plots and annotations | with stated caveats | checked arm direction and selected status notes | selected figures only | forest timed | EFA-004, B1, B5 |
 | Summaries, tables and persistence | with stated caveats | selected numeric round trips | control wording and E-value | no | EFA-012, EFA-004 |
-| Contrasts, covariance and bands | no | incomplete joint inference checks | B6 distinguishes limits | no | B5, B6 |
+| Contrasts, covariance and bands | no | incomplete joint inference checks | B6 drops band status | no | B5, EFA-021–023 |
 | Documentation and installed package | no | consequential interpretation errors | partial runtime parity | no | EFA-007, EFA-013, EFA-004, EFA-005, EFA-015 |
 
 ## Findings
@@ -475,6 +480,148 @@ Expected assessment to cost less than the fit. See [primary timing records](exte
 
 ---
 
+### EFA-019: Treatment pipelines crash under screening or user nesting, even without sampling weights
+
+- **Severity:** S2
+- **Confidence:** confirmed
+- **Lens:** seam
+- **Area:** LEARN
+- **Component:** Point-treatment TMLE, `treatment_learner`, `screen_treatment=True`, scikit-learn `Pipeline`
+- **Location:** `src/cleverly/learners/_fitting.py:297–301,305–331,687–709` (`name, step = estimator.steps[-1]`, then `return step, name`), `src/cleverly/learners/screeners.py:649`, `src/cleverly/estimators/_nuisance.py:1503–1504,2116–2123`, `src/cleverly/data/validate.py:620–621`.
+
+**What is wrong.** A treatment pipeline of `StandardScaler` followed by `LogisticRegression` fits until screening is enabled. Screening puts that pipeline inside another pipeline. A user who nests a pipeline in the final step encounters the same error with screening off. Both paths raise `ValueError: Pipeline.fit does not accept the sample_weight parameter.` This happens even when the analyst supplies no weights.
+
+**Why it is wrong.** [Learner choices, lines 380–394](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/user-guide/methods-learners.md#L380-L394) accepts an “sklearn-compatible estimator object” in every nuisance slot, explicitly “screened (`screen_treatment=True`) or not.” [What a learner must provide, lines 10–34](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/nuisance-learners.md#L10-L34) describes forwarding observation weights. The classifier here accepts them, and neither step selects named columns.
+
+The point fit sends `weights[rows]` on every fold. Missing design weights become an array of ones. The screen adds an outer step called `model`. The router stops at the inner pipeline, counts its variadic fit arguments as accepting weights, and sends `model__sample_weight`. The screened example needs `model__classifier__sample_weight`. The unscreened nested example needs `classifier__lr__sample_weight`. The inner pipeline receives a bare keyword in both failures.
+
+**Reproduction.** From the plans root with the pinned source installed, run `python -B external-review/external-follow-up-audit/reviews/C/screen.py`. This is the unweighted part of the [independent replay](external-follow-up-audit/reviews/C/screen.py).
+
+```python
+import cleverly as cl
+import numpy as np
+import pandas as pd
+from sklearn.linear_model import LogisticRegression as LR
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import StandardScaler
+
+rng = np.random.default_rng(7139)
+x = rng.normal(size=800)
+a = rng.binomial(1, np.where(x > 0, .64, .36))
+y = rng.binomial(1, .20 + .16*a + .27*(x > 0))
+design = cl.PointTreatment(outcome="y", treatment="a", adjustment=("x",))
+q = cl.CausalStudy(pd.DataFrame(dict(x=x, a=a, y=y)), design=design).identify(cl.ATE())
+for screen, last in [(False, LR()), (True, LR()), (False, Pipeline([("lr", LR())]))]:
+    model = Pipeline([("scale", StandardScaler()), ("classifier", last)])
+    try:
+        fit = q.estimate(outcome_learner=LR(), treatment_learner=model,
+                         screen_treatment=screen, n_folds=2, random_state=7139)
+        print(fit["ate"].psi)
+    except ValueError as error:
+        print(error)
+```
+
+The [screening floor](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/point-treatment-tmle.md#L1465-L1476) retains the sole covariate. The three models should fit and return the same ATE within each design. A screened bare classifier only needs to fit because it omits scaling.
+
+**Linux independent replay.** The [transcript](external-follow-up-audit/runs/review1/screen.jsonl) records a single two-fold draw with metadata routing disabled. Direct scikit-learn fits with the full parameter paths gave a maximum absolute probability difference of 0.0 between flat and nested pipelines in each design.
+
+| Design | Flat, screen off | Bare, screen on | Flat, screen on | Nested, screen off |
+| --- | --- | --- | --- | --- |
+| No weights | 0.1499456502 | 0.1499452644 | ValueError | ValueError |
+| Sampling weights 1 or 2 | 0.1501515763 | 0.1501528032 | ValueError | ValueError |
+
+All four errors pass through `_fitting.py:709`. The [warning](external-follow-up-audit/runs/review1/screen.stderr) concerns whole-number sampling weights that could represent counts. It cannot explain the unweighted failures. The [process exited normally](external-follow-up-audit/runs/review1/screen.status) because the probe catches each exception.
+
+**Windows original probe.** Run `python -B external-review/external-follow-up-audit/probes/C/continuation_cv.py --parallel` with the pin installed. The [probe](external-follow-up-audit/probes/C/continuation_cv.py) uses seed 101, 600 rows and three folds. Its [transcript](external-follow-up-audit/runs/C/continuation_cv.txt) shows a single unweighted draw changing from an ATE of 0.1777032666 to the same error when screening is enabled. With three repeats, both failing configurations crashed across four designs covering plain, weighted, clustered and weighted clustered data. The flat unscreened and bare screened controls fit in all four. Direct weighted nested fitting succeeded. These are fixed-input checks with different data on each machine. No simulation or coverage claim is involved.
+
+**Impact.** Analysts using ordinary preprocessing cannot combine their treatment pipeline with the documented screen. Removing sampling weights cannot restore the fit. The exception advises passing a step-qualified keyword, but cleverly controls that call. No estimate returns in the failing cases.
+
+**Suggested fix.** Follow the final estimator recursively when checking weight support and construct the full step path when passing the weights. Test both nesting routes with unit and nonconstant weights.
+
+**Related.** [X146-F1](library-audit-2026-12-06/findings/X146-F1.md) concerned column-name selection on an unnamed matrix. The present failure requires no column selection. The two forms of nesting share one cause.
+
+---
+
+### EFA-020: Continuous-time confounding replay enumerates impossible ties across all causes
+
+- **Severity:** S2
+- **Confidence:** confirmed
+- **Lens:** scale
+- **Area:** SENS
+- **Component:** `ContinuousSurvivalResult.sensitivity.simulated_confounding`, competing risks
+- **Location:** [src/cleverly/sensitivity/_simulated_confounding_continuous.py:491–508](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/sensitivity/_simulated_confounding_continuous.py#L491-L508), `masks = range(1 << len(others))`, `weights = np.zeros((len(masks), m))`. See also lines 470–475, 551–569, 1075–1086, 1172–1189 and 1224–1228.
+
+**What is wrong.** Before evaluating any grid cell, the replay draws which other causes could have tied with the observed event. It groups all m people who had a given cause and allocates a row for every subset of the other J − 1 causes in the study. The table has 2^(J − 1) × m float64 entries even when no two causes share an event time. A cumulative sum adds a second table of the same size. The analysis reaches this step before the estimator can check the next refit's memory use.
+
+**Why it is wrong.** The package's [Continuous-time survival replay, Latent times](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/validation-methods.md#L3238-L3248) gives each included competitor a probability factor p = 1 − exp(−h). A zero hazard jump h at that time makes every set containing that competitor impossible. With A positive jumps including the recorded cause, at most 2^(A − 1) sets can have weight. When A = 1 the answer is deterministic. All 24 causes here have observed events. The [fit rejects absent declared causes](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/survival/engine.py#L1000-L1018).
+
+[The sensitivity guide, Sensitivity analysis of a time-to-event fit](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/user-guide/sensitivity.md#L670-L675) says “seconds at a few hundred people”. [Assessment](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/continuous-time-survival.md#L614-L621) counts one refit per non-anchor cell. That count omits the exponential work done once per surface. [Memory](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/continuous-time-survival.md#L938-L939) says every refit uses the fit's budget. The defect is in the preparation before those refits. The [evidence table](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/evidence.md#L589) discloses the lack of statistical validation for four or more causes but gives no warning about this resource cost.
+
+**Reproduction.** From the audit directory with the pinned environment, run `python -u -B reviews/H2-ties.py`. The [independent probe](external-follow-up-audit/reviews/H2-ties.py) uses public calls and observes local arrays with a Python trace. This short version keeps the first cause's two small controls and the explicit-budget stop. Keep the trace in place for 24 causes.
+
+```python
+import sys
+import numpy as np
+import pandas as pd
+import cleverly as cl
+from cleverly.sensitivity import ConfounderStrengthGrid
+
+def observe(frame, event, arg):
+    if frame.f_code.co_name != "_tied_sets":
+        return None
+    d = frame.f_locals
+    if event == "line" and "masks" in d and "weights" not in d:
+        h = d["h"]
+        size = 8 * len(d["masks"]) * h.shape[1]
+        print("active, table bytes", np.unique((h > 0).sum(axis=0)), size)
+        if size > 2**20:
+            raise SystemExit("probe stopped before allocation")
+    if event == "return" and d["k"] == 0:
+        w = d["weights"]
+        print("allocated, positive per person", w.nbytes, np.unique((w > 0).sum(axis=0)))
+    return observe
+
+for J, shared in [(4, False), (4, True), (24, False)]:
+    rng = np.random.default_rng(81723)
+    e = np.r_[np.ones(200, int), 2 + np.arange(300) % (J-1), np.zeros(100, int)]
+    t = np.where(e == 0, J+1, e)
+    if shared:
+        t[e == 2] = 1
+    df = pd.DataFrame(dict(a=rng.integers(2, size=600), w=rng.normal(size=600), t=t, e=e))
+    study = cl.CausalStudy(df, design=cl.TimeToEvent(time="t", event="e", treatment="a",
+        baseline=("w",), grid="continuous", causes={i: f"c{i}" for i in range(1, J+1)}))
+    fit = study.estimate(cl.RegimeContrast({"on": 1, "off": 0}, reference="off", horizons=(J,)),
+        random_state=81723, cross_fit=False, n_jobs=1, variance="influence_curve",
+        max_memory_bytes=256 * 2**20)
+    key = next(k for k in fit.estimates if k.startswith("ate_regimen[") and ", c1 " in k)
+    sys.settrace(observe)
+    try:
+        fit.sensitivity.simulated_confounding(estimand=key,
+            grid=ConfounderStrengthGrid((0.,), (0., .05)), random_state=81723)
+    finally:
+        sys.settrace(None)
+```
+
+[Independent results](external-follow-up-audit/runs/review1/ties.jsonl) for the 200 people with cause 1 follow. The control moves only cause 2's events to cause 1's time. Expected the replay to skip impossible sets or refuse excessive work before allocating.
+
+| Causes observed | Fit budget | Expected possible sets per person | Observed |
+| --- | --- | --- | --- |
+| 4, disjoint times | 256 MiB | 1 | 8 × 200, measured 12,800 bytes. One positive entry per column. Both cells completed. |
+| 4, two causes share a time | 256 MiB | 2 | 8 × 200, measured 12,800 bytes. Two positive entries per column. Both cells completed. |
+| 24, disjoint times | 1 MiB | fit should refuse | `ContinuousSurvivalMemoryError` as expected. Fit predicted 90,391,056 bytes. |
+| 24, disjoint times | 256 MiB | 1 | Fit retained its budget. Trace stopped just before the call for 8,388,608 × 200. |
+| 24, disjoint times | default | 1 | Fit completed. Trace stopped before the same call. |
+
+The [original probe](external-follow-up-audit/probes/H2/continuation_ties.py), seed 1219, intercepted the replay's NumPy allocation request directly. Run `python -B probes/H2/continuation_ties.py 24` with its safety stop intact. At [10 causes](external-follow-up-audit/runs/seams/ties-10.jsonl) the largest weight table was 512 × 200 and both cells completed in all four calls. At [18](external-follow-up-audit/runs/seams/ties-18.jsonl) and [24](external-follow-up-audit/runs/seams/ties-24.jsonl) the probe stopped the first request before allocation at 209,715,200 and 13,421,772,800 bytes respectively. The latter is **12.5 GiB**, 50 times the explicit fit budget. The weights and their cumulative sum together would require 25 GiB by shape. Neither large table was allocated. These are exact array sizes, with no measured large-case peak or observed crash.
+
+**Impact.** A competing-risk analysis that fits comfortably can face an unexpected memory demand before its first sensitivity refit, even with just one nonzero cell and no ties between causes. This is an S2 scale defect. No estimate or interval was shown to be wrong.
+
+**Suggested fix.** Group event rows by the causes with positive jumps at their times, return deterministic sets directly, and stream or guard genuinely large shared sets while preserving exact posterior probabilities and seeded draw order.
+
+**Related.** New cause. [X175-F2](library-audit-2026-12-06/findings/X175-F2.md) concerned a separation program for optional benchmark covariates, absent here. [X170-F3](library-audit-2026-12-06/findings/X170-F3.md) and [X170-F4](library-audit-2026-12-06/findings/X170-F4.md) concerned targeting time and retained blocks in the original fit.
+
+---
+
 ### EFA-007: Capabilities promises support for a Riesz ATE that reports experimental
 
 - **Severity:** S3
@@ -832,6 +979,146 @@ Observed automatic and explicit `cc_ls` weights of (0.633333, 0.333333, 0.033333
 **Related.** X148-F11 triggered the rerun for fold centering. Its finding concerned degrees of freedom. B3-201 concerns the study status and figures. Neither addresses the choice of outcome solver. X154-F2 and F3 concern the working-model lasso, a different optimization.
 
 **Independent review.** The original implementation at `c6f9e51c` used NNLS for automatic regression weights. The later one at `65a9ed7f` used constrained least squares. The statement in `tests/studies/evidence/red_cells.py:196–201` that the learner was unchanged needs qualification. The selective run log records reuse of the Python phase. The cache checks in `tests/canonical/regenerate.py:399–403,456–466,1165–1186` include the commit, so reuse alone does not establish that the earlier solver ran. For the identity matrix in this witness, projecting y onto the simplex subtracts 1/6 from every component. Rescaling y instead divides by 1.5.
+
+---
+
+#### Shared reproduction for EFA-021 through EFA-023
+
+Run `python -u -B reviews/B6-band.py` from `external-review/external-follow-up-audit/` with the pinned checkout installed. The [independent replay](external-follow-up-audit/reviews/B6-band.py) uses seed 61871. The [transcript](external-follow-up-audit/runs/review1/band.jsonl) records four fits and one comparison. The [original journey](external-follow-up-audit/runs/seams/dose.jsonl#L86-L105) used seed 61219 and a different binary outcome. To reproduce an individual finding, run this setup followed by its snippet.
+
+```python
+import os
+for k in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
+    os.environ[k] = "1"
+os.environ["MPLBACKEND"] = "Agg"
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+from sklearn.linear_model import LogisticRegression
+import cleverly as c
+import cleverly.plotting as plots
+from cleverly.dose_response import DoseResponse
+
+seed = 61871
+g = np.random.default_rng(seed)
+w = g.integers(2, size=4000)
+a = g.uniform(0, 5, len(w))
+y = g.binomial(1, 1 / (1 + np.exp(1 - .3*a - .4*w)))
+data = pd.DataFrame(dict(w=w, a=a, y=y))
+design = c.PointTreatment(outcome="y", treatment="a", adjustment=("w",),
+                          treatment_kind="continuous")
+
+def fit(draws, kernel="epanechnikov", n=4000):
+    curve = DoseResponse(doses=[1., 2.5, 4.], bandwidths=[.8, 1.2],
+                         support=(.5, 4.5), kernel=kernel)
+    question = c.CausalStudy(data.iloc[:n], design=design).identify(c.DoseResponseCurve(curve))
+    return question.estimate(outcome_learner=LogisticRegression(max_iter=500),
+                             treatment_learner=LogisticRegression(max_iter=500),
+                             density_bins=10, n_folds=5, n_multiplier=draws,
+                             random_state=seed, n_jobs=1)
+```
+
+### EFA-021: Dose plot notes omit the experimental band warning
+
+- **Severity:** S3
+- **Confidence:** confirmed
+- **Lens:** seam
+- **Area:** PLOT
+- **Component:** `plotting.curve(DoseResponseResult)` and `plotting.notes`
+- **Location:** `src/cleverly/plotting/_curves.py:1754,2066–2094,2111–2122` (`found += _support_notes(list(estimates), "estimate")`, then “The band holds for every drawn point at once”).
+
+**What is wrong.** The dose plot takes support notes from the individual estimates and never checks `result.band.support`. It recommends the band for choosing a bandwidth after seeing the plot even when the band is experimental. It repeats the same advice when `band="none"` hides the band.
+
+**Why it is wrong.** [Read the notes before you publish](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/user-guide/plots.md#read-the-notes-before-you-publish) says the notes “also say when the estimate or its band is *experimental*.” The figure itself intentionally omits caveats. The [notes contract](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/plotting/_core.py#L864-L871) promises the same support statements as the summary.
+
+**Reproduction.** Use the shared setup and compare [replay rows 1, 2 and 4](external-follow-up-audit/runs/review1/band.jsonl#L1-L4).
+
+```python
+for r in (fit(10_000), fit(2_000), fit(10_000, "triweight")):
+    print(r.band.support.label, "experimental" in str(r.summary()).lower())
+    for mode in (None, "none"):
+        fig = plots.curve(r, band=mode)
+        fig.canvas.draw()
+        print(fig.axes[0].get_legend_handles_labels()[1], plots.notes(fig))
+        plt.close(fig)
+```
+
+At 10,000 and 2,000 draws the band labels were respectively `supported` and `experimental`. Only the latter summary flagged experimental inference. Both default plots labelled a 95% simultaneous band and returned identical notes with no warning. Hiding the band removed its legend entry but left the notes unchanged. The triweight control printed “The estimate is experimental.” Expected a band-specific warning at 2,000 draws and a clear distinction between displayed intervals and any hidden band.
+
+**Impact.** A reader who follows the guide and checks only the notes before sharing the plot can present a bandwidth chosen after inspecting the data without the caveat the summary supplies.
+
+**Suggested fix.** Use the existing `_band_note` helper for the dose band and reserve the bandwidth-selection advice for a visible band with its status explained.
+
+**Related.** X158-F4 fixed the short summary (`src/cleverly/estimators/_dose_response_summary.py:115–121`). X181-F2 covered diagnostic figures that display no estimates. Neither covered this dose plot.
+
+---
+
+### EFA-022: The dose table exports band bounds with only the pointwise support label
+
+- **Severity:** S3
+- **Confidence:** confirmed
+- **Lens:** seam
+- **Area:** RESULT
+- **Component:** `DoseResponseResult.to_frame()`
+- **Location:** `src/cleverly/estimators/dose_response.py:684–705` (`self.estimates[support.name].to_dict()`, followed by `columns["band_lower"]` and `columns["band_upper"]`).
+
+**What is wrong.** Each row contains the pointwise label and both kinds of limits. An exported table alone cannot tell a recipient that the simultaneous band is experimental. The pointwise labels and numerical band bounds are correct.
+
+**Why it is wrong.** [A curve over a continuous dose](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/user-guide/policies.md#L341-L359) directs analysts to the exported bounds to “read the band when you compare bandwidths or pick one after seeing the results.” The [support table](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/dose-response.md#support-label) distinguishes the two labels. The frame docstring accurately lists its columns. The defect is loss of that distinction when handing off the table.
+
+**Reproduction.** Use the shared setup and compare [replay rows 1–4](external-follow-up-audit/runs/review1/band.jsonl#L1-L4).
+
+```python
+tables = []
+for r in (fit(10_000), fit(2_000), fit(10_000, "triweight")):
+    t = r.to_frame()
+    tables.append(t)
+    print(r.band.support.label, set(t.support), list(t))
+    print(np.allclose(t[["band_lower", "band_upper"]],
+                      [r.band.bands[k] for k in t.estimand]))
+x, z = tables[:2]
+cols = ["psi", "ci_lower", "ci_upper", "support"]
+print(x[cols].equals(z[cols]), x.band_lower.equals(z.band_lower))
+```
+
+All three exports matched the stored bands. Changing only the draws gave `True, False` for the final comparison. Both tables showed only `supported`, with identical columns and zero low-support pairs, although the second band was experimental. Triweight changed the point labels to `experimental` and added their reasons. Expected a separate band label and its reason alongside the bounds.
+
+**Impact.** A recipient filtering rows on `support == "supported"` keeps all six experimental band intervals and cannot recover the draw-count caveat from the file.
+
+**Suggested fix.** Preserve the pointwise fields and add distinct band support, reason and limits columns drawn from `result.band.support`.
+
+**Related.** X148-F2 added the missing pointwise support column. That fix holds. EFA-021 concerns the independent plotting path.
+
+---
+
+### EFA-023: The dose band credits a pointwise tail scenario with measuring simultaneous coverage
+
+- **Severity:** S3
+- **Confidence:** confirmed
+- **Lens:** seam
+- **Area:** SUPPORT
+- **Component:** `dose_response_support()`, supported band reason and limits
+- **Location:** `src/cleverly/estimators/dose_response.py:1150–1158,1274–1286,1299–1310` (`("binary", "logistic", False): "binary, tail"`, then `f"The registered {DOSE_RESPONSE_STUDY} study measures this band (scenario "`).
+
+**What is wrong.** The band inherits the pointwise scenario names and study-wide sample-size range. Its reason explicitly credits both `binary` and `tail` with measuring the band. Only `binary` supplied the joint-coverage check.
+
+**Why it is wrong.** The [band estimator in the study](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/tests/studies/dose_response_properties.py#L263-L265) calls `study.fit(frame, study.BINARY)`. The [committed band cell](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/tests/canonical/dose_response/properties.csv#L9-L10) evaluated 15 pairs at n = 4,000 over 8,000 replicates. The [tail scenario](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/tests/studies/dose_response.py#L21-L26) measured one pointwise interval at n = 1,000 (`tests/canonical/dose_response/summary.csv:28`). The n = 8,000 scenario used strata, for which bands read experimental.
+
+**Reproduction.** Use the shared setup and compare [replay rows 1 and 5](external-follow-up-audit/runs/review1/band.jsonl#L1-L5).
+
+```python
+for n in (4000, 800):
+    s = fit(10_000, n=n).band.support
+    print(n, s.label, s.reason, s.limits)
+```
+
+Both returned `supported`, “measures this band (scenario binary, tail)” and “Sample sizes 1,000 to 8,000.” Expected the band reason to name only `binary` and distinguish its n = 4,000 from the full study range. The [support rule](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/dose-response.md#L390-L397) explicitly omits sample size and pair count. The [evidence limits](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/dose-response.md#L265-L266) disclaim smaller sizes. The six-pair fit at n = 800 illustrates this disclosed extrapolation. The inaccurate citation persists at n = 4,000.
+
+**Impact.** A reader checking the evidence for joint inference in a sparse tail can mistakenly cite the n = 1,000 tail check as validation of a simultaneous band.
+
+**Suggested fix.** Give the band its own evidence description naming the binary 15-pair declaration at n = 4,000 and label any broader range as study-wide.
+
+**Related.** X182-F2 addressed citations in `_support_rows.py`. Dose-response constructs its reasons separately. X158-F6 covered interval behavior and X158-F8 covered kernel eligibility. Neither reported this attribution.
 
 ---
 
@@ -1572,7 +1859,7 @@ The synthetic trial had 200 randomized patients and 2,000 external controls with
 
 The [50,000-person analysis](external-follow-up-audit/runs/B4/visits-50000.txt) used six decisions, evolving covariates, dropout and terminal death scored as failure. The static and dynamic contrasts were 0.1656 and 0.0828 by construction. LTMLE gave 0.1838 and 0.0904. SDR gave 0.1834 and 0.0912. Both marked inference experimental and withheld intervals after cumulative truncation. The MSM slope was 0.0305 against 0.0276 per visit. A 1 KiB budget refused before fitting. Both tables and summaries round-tripped. After the multi-target refutation requested an explicit contrast, the [named placebo](external-follow-up-audit/runs/B4/named.txt) on the 2,500-person pilot ran with two draws and warned about truncation and sparse influence. That pilot had LTMLE estimates 0.0028 and −0.169. One draw at each size establishes neither bias nor precision. A reader should withhold a directional claim from these fits.
 
-A [separate absorbing panel](external-follow-up-audit/runs/B4/absorbing-50000.txt) recorded 15,041 deaths and 9,086 losses. The last decision used the expected 28,886 patients. The future-treatment check returned 0.00663 for the independent control and 1.16151 with a shared cause. The history copy refused. Two-draw placebo, subset and noise checks exercise the routes without estimating their operating characteristics.
+A [separate absorbing panel](external-follow-up-audit/runs/B4/absorbing-50000.txt) recorded 15,041 deaths and 9,086 losses. The last decision used the expected 28,886 patients. The future-treatment check returned 0.00663 for the independent control and 1.16151 with a shared cause. The history copy refused. The absorbing panel’s MSM slope of −0.156546 and diagnostic SE of 0.015831 agree with the underlying contrast. The experimental MSM interval and withheld static interval follow the [documented distinction](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/longitudinal-tmle.md#L161-L169). Two-draw placebo, subset and noise checks exercise the routes without estimating their operating characteristics.
 
 [Probe files](external-follow-up-audit/probes/B4/). [Observed output](external-follow-up-audit/runs/B4/).
 
@@ -1584,7 +1871,7 @@ At [100,000 patients](external-follow-up-audit/runs/B5/ties-100000.txt), with fo
 
 ### B6. Dose and mediation
 
-For 1,250 independent uniform doses with mean response 0.6 times dose, the bounded-outcome fit reported 0.1107 for the capped shift and six curve rows for three doses and two bandwidths. The plot distinguished experimental inference. The table carried both pointwise and simultaneous limits. Save/load comparisons matched. The unbounded pilot had correctly requested known bounds. The bounded law used independent uniform disturbances and known limits from the design. A reader should stop at the mediation refusal, despite its suggested next step (EFA-010).
+For 1,250 independent uniform doses with mean response 0.6 times dose, the bounded-outcome fit reported 0.1107 for the capped shift and six curve rows for three doses and two bandwidths. The plot identified experimental point estimates. A [separate replay](external-follow-up-audit/B6-review.md) found that the notes can omit an experimental band warning even when the points are supported. The table carried both pointwise and simultaneous limits. Save/load comparisons matched. The unbounded pilot had correctly requested known bounds. The bounded law used independent uniform disturbances and known limits from the design. A reader should stop at the mediation refusal, despite its suggested next step (EFA-010).
 
 On [800 records with a separate randomized program](external-follow-up-audit/runs/seams/dose.jsonl), the dose shift gave 0.023887 against 0.02275. The binary program’s direct and indirect effects were 0.041212 and 0.101079 against 0.14 and 0.084. They summed to the reported 0.142291. Both exposures were on the same records. The program answers a different question from mediation of the continuous dose. One realization cannot establish bias.
 
