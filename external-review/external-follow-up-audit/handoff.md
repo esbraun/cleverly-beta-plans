@@ -965,6 +965,34 @@ priority rows. EFA-088 / X271 (order 254) next. No new statistical verdicts.
   [Contrast](briefs/R-dose-recount.md) through 840 recorded at
   717cc029265. Do not draw more samples beyond the declaration.
 
+## December 20 · 04:37 Pacific
+
+- [G final primary](G-band-main-results.md) d5e1b223567 independent decision
+  no new finding, no repeat. Both readout workers and disks removed.
+  H [revised synthetic check](runs/H-routes/scale-routes-check.jsonl)
+  at 0b0c4b3cc08 passed all controls for 544 keys, two packets verified,
+  VM and disk removed. Keep manual forecast disposition on hold.
+  X158 contrast matched 1,008 attempts at 7d8aead7c02. H pilot in L1 plots.
+- [Original clustered reconstruction](runs/R/cluster-fold.jsonl)
+  e1aae6e676b, two verified packets, worker and disk gone. Both original
+  comparisons omitted leverage scaling. [Challenge](reviews/X148-fold-challenge.md)
+  queued first after res-early-fixed. Approve [literal repeat and independent arithmetic](briefs/R-fold-challenge.md)
+  at d1af8c7e379ab27ce97a11060549e178813dd3ad, one hour on
+  study-efa-r-fold-challenge-s1-of-1. Preserve all original failures.
+- [Historical-a and b](briefs/historical.md) cleared per [review](reviews/historical-remediation.md).
+  Approve separate two-hour assignments on study-efa-dec19-historical-a-s1-of-1
+  and study-efa-dec19-historical-b-s1-of-1 at
+  67c7414a7e3162917920186228e28b691654cf0f. Retain original A list
+  and add bins20,insample,classifier on B. Preserve any partials if
+  6,750 s gate reached. No previously started part may be repeated.
+- [F6 excluded pilot](reviews/R-F6-worker.md) approved at
+  f169cff412f7ee04363610fc7d7d4dee1651fcdd on
+  study-efa-rmain-f6-pilot-a-s1-of-1 for two hours. Use the [worker brief](briefs/R-F6-worker.md),
+  explicitly include rows/X151 and verify archive paths. No main release.
+  All prefix checks empty before these four new approvals. Verify
+  private prefixes, budget, live workers, boot and protocol before each,
+  preserve through external/follow-up-audit-2026-12-19.
+
 ## Outstanding
 
 [Coverage review through EFA-048](reviews/protocol-gaps.md) distinguishes
