@@ -6,7 +6,7 @@
 - PyPI version checked: 0.2.11 in A. All other probes used the pinned 0.2.11 source.
 - Machine: Windows 11 build 26300, 10 cores / 16 logical processors, 31.7 GiB RAM. Python 3.13.18, NumPy 2.5.5, pandas 3.1.2, SciPy 1.18.1, scikit-learn 1.10.0, CatBoost 1.2.10, LightGBM 4.7.0, PyArrow 26.0.1, polars 2.2.0, matplotlib 3.11.2. Native BLAS, MKL and OpenMP threads set to 1.
 - Continuation: Debian 12 x86-64, eight vCPUs, 32 GiB, one thread per numerical library. See [independent replay](external-follow-up-audit/runs/wave-hospital.txt), [hospital environment](external-follow-up-audit/runs/B1-1/packages.txt) and [pages](external-follow-up-audit/runs/wave-pages.txt) for separate package versions.
-- Time spent: approximately 1.5 hours for the first pass and 8 hours of continuation through 00:02 Pacific on December 20. Workstreams in progress include A, B1–B6, C, D, E, F, G, H1, H2 and R, with partial scope as recorded below.
+- Time spent: approximately 1.5 hours for the first pass and 8 hours 10 minutes of continuation through 00:16 Pacific on December 20. Workstreams in progress include A, B1–B6, C, D, E, F, G, H1, H2 and R, with partial scope as recorded below.
 
 ## Summary
 
@@ -76,15 +76,19 @@ I would not rely on a `supported` label alone for a high-stakes decision. In two
 | EFA-062 | S3 | confirmed | seam | PLOT | A forest plot labels three longitudinal reference estimators as TMLE |
 | EFA-063 | S3 | confirmed | seam | RESULT | The adaptive IPTW adjustment summary assigns the final propensity to the one-step estimate |
 | EFA-064 | S3 | confirmed | seam | RESULT | A post-fit message suggests cross-fitting without its outcome-bound prerequisite |
+| EFA-068 | S3 | confirmed | seam | DATA | The adjustment error suggests adding an indicator while the original gap remains invalid |
 | EFA-044 | S4 | confirmed | seam | SUPPORT | Rounding makes a dose support floor appear smaller than itself |
 | EFA-013 | S4 | confirmed | seam | DOCS | Two examples print an outdated upper confidence limit |
 | EFA-065 | S4 | confirmed | seam | DOCS | The introductory assessment omits a deferred learner check |
 | EFA-066 | S4 | confirmed | seam | DOCS | The reading guide places the settings indicator in the wrong table |
-| EFA-067 | S4 | confirmed | seam | DOCS | The methods overview gives the wrong default for pooled trials |
+| EFA-067 | S4 | confirmed | seam | DOCS | The methods overview gives the wrong default for trials with external data |
+| EFA-069 | S4 | confirmed | seam | DATA | A missing mapped assignment probability loses its column name |
+| EFA-070 | S4 | confirmed | seam | DATA | The duplicate panel key refusal omits both input column names |
+| EFA-071 | S4 | confirmed | seam | LEARN | The bound-plan refusal says every label points to a different unit |
 
 **Finding map**
 
-E-001 → EFA-001 · D-001 → EFA-002 · C-001 → EFA-003 · A-003 → EFA-004 · G-001 → EFA-005 · H2-001 → EFA-006 · A-001 → EFA-007 · B3-001 → EFA-008 · B5-001 → EFA-009 · B6-001 → EFA-010 · C-002 → EFA-011 · G-002 → EFA-012 · A-002 → EFA-013 · B5-201 → EFA-014 · B3-201 → EFA-015 · R-101 → EFA-016 · B2-101 → EFA-017 · B3-101 → EFA-018 · C-101 → EFA-019 · H2-101 → EFA-020 · B6-101 → EFA-021 · B6-102 → EFA-022 · B6-103 → EFA-023 · D-002 → EFA-024 · F-001 → EFA-025 · F-002 → EFA-026 · F-003 → EFA-027 · D-004 → EFA-028 · D-006 → EFA-029 · R-102 → EFA-030 · R-103 → EFA-031 · R-104 → EFA-032 · D-003 → EFA-033 · D-005 → EFA-034 · D-007 → EFA-035 · D-008 → EFA-036 · D-009 → EFA-037 · D-010 → EFA-038 · D-011 → EFA-039 · D-012 → EFA-040 · R-105 → EFA-041 · R-106 → EFA-042 · R-107 → EFA-043 · R-108 → EFA-044 · R-109 → EFA-045 · R-110 → EFA-046 · R-111 → EFA-047 · R-112 → EFA-048 · D-013 → EFA-049 · R-113 → EFA-050 · D-014 → EFA-051 · D-015 → EFA-052 · D-016 → EFA-053 · E-002 → EFA-054 · E-003 → EFA-055 · D-017 → EFA-056 · D-018 → EFA-057 · D-019 → EFA-058 · D-020 → EFA-059 · D-021 → EFA-060 · D-022 → EFA-061 · C-102 → EFA-062 · C-103 → EFA-063 · E-004 → EFA-064 · A-101 → EFA-065 · A-102 → EFA-066 · A-103 → EFA-067
+E-001 → EFA-001 · D-001 → EFA-002 · C-001 → EFA-003 · A-003 → EFA-004 · G-001 → EFA-005 · H2-001 → EFA-006 · A-001 → EFA-007 · B3-001 → EFA-008 · B5-001 → EFA-009 · B6-001 → EFA-010 · C-002 → EFA-011 · G-002 → EFA-012 · A-002 → EFA-013 · B5-201 → EFA-014 · B3-201 → EFA-015 · R-101 → EFA-016 · B2-101 → EFA-017 · B3-101 → EFA-018 · C-101 → EFA-019 · H2-101 → EFA-020 · B6-101 → EFA-021 · B6-102 → EFA-022 · B6-103 → EFA-023 · D-002 → EFA-024 · F-001 → EFA-025 · F-002 → EFA-026 · F-003 → EFA-027 · D-004 → EFA-028 · D-006 → EFA-029 · R-102 → EFA-030 · R-103 → EFA-031 · R-104 → EFA-032 · D-003 → EFA-033 · D-005 → EFA-034 · D-007 → EFA-035 · D-008 → EFA-036 · D-009 → EFA-037 · D-010 → EFA-038 · D-011 → EFA-039 · D-012 → EFA-040 · R-105 → EFA-041 · R-106 → EFA-042 · R-107 → EFA-043 · R-108 → EFA-044 · R-109 → EFA-045 · R-110 → EFA-046 · R-111 → EFA-047 · R-112 → EFA-048 · D-013 → EFA-049 · R-113 → EFA-050 · D-014 → EFA-051 · D-015 → EFA-052 · D-016 → EFA-053 · E-002 → EFA-054 · E-003 → EFA-055 · D-017 → EFA-056 · D-018 → EFA-057 · D-019 → EFA-058 · D-020 → EFA-059 · D-021 → EFA-060 · D-022 → EFA-061 · C-102 → EFA-062 · C-103 → EFA-063 · E-004 → EFA-064 · A-101 → EFA-065 · A-102 → EFA-066 · A-103 → EFA-067 · C-104 → EFA-068 · C-105 → EFA-069 · C-106 → EFA-070 · C-107 → EFA-071
 
 ## Confidence scorecard
 
@@ -113,7 +117,7 @@ A “no” with insufficient evidence means I would withhold clearance. A journe
 | Discrete survival and competing risks | no | horizon and weighted target checks | selection advice fails, evidence overextended | pilot 10k × 100 | EFA-009, EFA-037, EFA-038 |
 | Continuous survival, competing risks and RMST | no | two supported risks can collapse to the later one | duplicate time keys | 100k × 1, four event times | EFA-014 |
 | Auxiliary IPW, adaptive IPTW, g-computation, parametric g-formula | no | fixed comparisons only | incorrect forest labels and one-step explanation | no | A, EFA-062, EFA-063 |
-| Ingestion, learners and execution options | with stated caveats | checked changes of representation | label failures and nested pipeline crashes | no | EFA-003, EFA-011, EFA-019 |
+| Ingestion, learners and execution options | with stated caveats | checked changes of representation | label failures, misleading refusals and nested pipeline crashes | no | EFA-003, EFA-011, EFA-019, EFA-068–071 |
 | Registered evidence, eight studies | with stated caveats | 92 primary values agree within numerical precision, 61 of 62 controls distinguish the matched positive | survival table omissions and stale threshold notes | outside this check | EFA-025, EFA-026, EFA-027 |
 | Support and interval status | no | misses outcome tails, correction setting and bootstrap count | [misassigned survival limits](external-follow-up-audit/reviews/D2.md) | no | EFA-001, EFA-002, EFA-024, EFA-028, EFA-029, EFA-033–040, EFA-044 |
 | Diagnostics, validation and assessment | with stated caveats | no overall clearance from model inventory | first call can dominate | exceeded fit | EFA-008, EFA-006 |
@@ -2980,7 +2984,7 @@ See the [paired reading](external-follow-up-audit/A-narration.md) and [independe
 
 ---
 
-### EFA-067: The methods overview gives the wrong default for pooled trials
+### EFA-067: The methods overview gives the wrong default for trials with external data
 
 - **Severity:** S4
 - **Confidence:** confirmed
@@ -3002,11 +3006,194 @@ for kw in ({}, {"method": "atmle"}, {"method": "tmle"}):
 
 **Impact.** A user spelling out the advertised default gets stopped. The trial-specific page supplies the right advice.
 
-**Suggested fix.** Qualify the opening sentence with the pooled trial exception.
+**Suggested fix.** Qualify the opening sentence with the exception for trials with external data.
 
 **Related.** None. EFA-015 concerns enrollment.
 
 See the [paired reading](external-follow-up-audit/A-narration.md) and [independent check](external-follow-up-audit/reviews/A-narration-preflight.md).
+
+---
+
+### EFA-068: The adjustment error suggests adding an indicator while the original gap remains invalid
+
+- **Severity:** S3
+- **Confidence:** confirmed
+- **Lens:** seam
+- **Area:** DATA
+- **Component:** `CausalStudy`, numeric adjustment in `PointTreatment`
+- **Location:** `src/cleverly/data/validate.py:675–686`, “Impute them first, or add an explicit missingness-indicator column”. The matrix comes from `src/cleverly/data/causal_data.py:828,1099–1101,3362–3367`.
+
+**What is wrong.** The refusal correctly identifies `age_z`. It offers adding a missingness indicator as a second remedy. Adding that column alone leaves the original adjustment invalid even when the analyst explicitly includes the new column in the adjustment set.
+
+**Why it is wrong.** The [design guide](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/user-guide/data-design.md#L22-L25) rules out silent imputation. The [indicator table](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/user-guide/data-design.md#L302-L309) gives roles for treatment and outcome. The [matrix builder](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/data/causal_data.py#L3362-L3367) copies each numeric input separately. The [validator](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/data/validate.py#L675-L686) takes per-column minima and maxima before screening. An extra finite column cannot change the NaN extrema in `age_z`. This is an exact implication of the code.
+
+**Reproduction.** For this case and EFA-069, use the common setup from [crossings_data.py](external-follow-up-audit/probes/C/crossings_data.py#L141-L157), omitting unrelated roles.
+
+```python
+import numpy as np
+import pandas as pd
+from cleverly import CausalStudy, PointTreatment
+from cleverly.exceptions import CleverlyError
+
+g = np.random.default_rng(47503)
+age, risk, extra = g.normal(size=(3, 1200))
+p = 1 / (1 + np.exp(-.35*age + .2*risk))
+a = g.binomial(1, p)
+y = g.binomial(1, 1 / (1 + np.exp(-.6*age + .3*risk - .45*a - .8*extra)))
+f = pd.DataFrame(dict(therapy=a, recovered=y, age_z=age, risk_z=risk,
+                      mass=1+abs(risk), clinic=np.arange(1200) % 80,
+                      chance0=1-p, chance1=p))
+
+def ingest(frame, adjustment=("age_z", "risk_z"), **options):
+    design = PointTreatment(outcome="recovered", treatment="therapy",
+                            adjustment=adjustment, **options)
+    try:
+        CausalStudy(frame, design=design)
+        print("accepted")
+    except CleverlyError as exc:
+        print(type(exc).__name__, str(exc))
+```
+
+Then try the following.
+
+```python
+opts = dict(weights="mass", cluster="clinic")
+ingest(f, **opts)
+bad = f.copy()
+bad.loc[0, "age_z"] = np.nan
+ingest(bad, **opts)
+# Source deduction only. Follow the suggested second remedy literally.
+ingest(bad.assign(age_gap=bad.age_z.isna().astype(int)),
+       ("age_z", "risk_z", "age_gap"), **opts)
+```
+
+[Records 3 and 6](external-follow-up-audit/runs/C/crossings-data.jsonl#L3-L6) show clean acceptance and the quoted advice on the single gap. The last line was not a worker cell. It necessarily encounters the same nonfinite column. Expected guidance would state that the retained numeric adjustment must be finite, even with an indicator.
+
+**Impact.** An analyst following the second option encounters the same refusal and may mistake the outcome or treatment indicator API for a way to model covariate missingness. Ingestion stops safely.
+
+**Suggested fix.** Require finite values in each retained adjustment and explain that a missingness indicator alone cannot fill a gap. Leave the missing-data strategy to the analyst.
+
+**Related.** [X160-F4](library-audit-2026-12-06/findings/X160-F4.md) quotes this message after a candidate exposure is treated as a covariate. Its fix concerns candidate validation order. This input is a genuine covariate and reaches the advice directly. [X147-F6](library-audit-2026-12-06/findings/X147-F6.md) covers other coercion and diagnostic errors.
+
+See the [fixed checks and controls](external-follow-up-audit/C-crossings-results.md).
+
+---
+
+### EFA-069: A missing mapped assignment probability loses its column name
+
+- **Severity:** S4
+- **Confidence:** confirmed
+- **Lens:** seam
+- **Area:** DATA
+- **Component:** `PointTreatment(treatment_probabilities=...)`, mapping from treatment level to frame column
+- **Location:** `src/cleverly/data/causal_data.py:872–877,1179–1189` passes `columns=known_columns`. `src/cleverly/data/known_mechanism.py:805–808,835–840` reduces across all entries with `np.all(np.isfinite(values))` and emits a generic error.
+
+**What is wrong.** Changing the location of the gap from the control to the treated probability produces the same message. Neither the mapped name nor the affected arm appears.
+
+**Why it is wrong.** [Protocol §5](external-follow-up-audit.md#L271-L276) requires errors naming the user's column. The [guide](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/user-guide/data-design.md#L147-L161) recommends naming one probability column per arm. The [validator](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/data/known_mechanism.py#L805-L840) has those names available.
+
+**Reproduction.** Use the setup in EFA-068.
+
+```python
+opts = dict(treatment_probabilities={0: "chance0", 1: "chance1"})
+ingest(f, **opts)
+for name in ("chance0", "chance1"):
+    bad = f.copy()
+    bad.loc[0, name] = np.nan
+    ingest(bad, **opts)
+```
+
+[Records 13–15](external-follow-up-audit/runs/C/crossings-data.jsonl#L13-L15) show clean acceptance and two identical `DataError` messages, “treatment_probabilities must be finite and strictly between 0 and 1”. Expected `chance0` on the first gap and `chance1` on the second. Both messages give the correct validity rule.
+
+**Impact.** The analyst must inspect the mapped columns to locate the defect. The declared design is refused before any fit.
+
+**Suggested fix.** Identify the invalid matrix columns on failure and map their arm levels back to the declared names. Keep the array-only path meaningful when no names exist.
+
+**Related.** None with this cause. [X147-F6](library-audit-2026-12-06/findings/X147-F6.md) concerns other invalid inputs. EFA-011 concerns an unused non-string column.
+
+See the [fixed checks and controls](external-follow-up-audit/C-crossings-results.md).
+
+---
+
+### EFA-070: The duplicate panel key refusal omits both input column names
+
+- **Severity:** S4
+- **Confidence:** confirmed
+- **Lens:** seam
+- **Area:** DATA
+- **Component:** `LongPanel(unit=..., time=..., cluster=...)` when IDs are reused within sites
+- **Location:** `src/cleverly/longitudinal/panel.py:292–302,339–348,567`. The duplicate check reports “(unit, decision time) pair(s)” using fixed role names.
+
+**What is wrong.** The message identifies the first offending pair by value and gives a count, but omits both `person` and `visit`. The same reader names each supplied column when it contains a missing key.
+
+**Why it is wrong.** [Protocol §5](external-follow-up-audit.md#L271-L276) requires the user's column names. The [panel guide](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/user-guide/longitudinal.md#L234-L246) requires one row per unit and time. The [reader](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/longitudinal/panel.py#L339-L348) enforces that constraint correctly. Clustering does not make a local identifier unique.
+
+**Reproduction.** This reduction keeps the keys from [crossings_data.py:182–203](external-follow-up-audit/probes/C/crossings_data.py#L182-L203) and simplifies the other columns. The worker used the full weighted panel.
+
+```python
+import numpy as np
+import pandas as pd
+from cleverly import CausalStudy, LongPanel
+
+g = np.random.default_rng(47503)
+i = np.repeat(np.arange(720), 2)
+local = pd.DataFrame(dict(person=i % 10, site=i // 10, visit=np.tile([10, 20], 720),
+                          age_z=np.repeat(g.normal(size=720), 2),
+                          therapy=g.integers(2, size=1440),
+                          recovered=np.repeat(g.integers(2, size=720), 2)))
+design = LongPanel(unit="person", time="visit", cluster="site", baseline=["age_z"],
+                   treatment="therapy", outcome="recovered")
+CausalStudy(local.assign(person=10*local.site + local.person), design=design)
+CausalStudy(local, design=design)
+```
+
+The [last three observations](external-follow-up-audit/runs/C/crossings-data.jsonl#L46-L48) show “20 (unit, decision time) pair(s) appear on more than one row” and the first pair, unit 0 at 10. Expected the same information with `person` and `visit`. Changing site within one person instead names `site`. Rebuilding globally unique IDs succeeds and reproduces the entire reference fit.
+
+**Impact.** Analysts combining sites have to trace the declared ID and time columns themselves. The library prevents a silent merge of trajectories on this input.
+
+**Suggested fix.** Interpolate the actual `unit` and `time` names alongside the first pair and retain the uniqueness rule.
+
+**Related.** None with this cause. X147-F3 concerns a missing cluster identifier. EFA-014 concerns continuous survival time keys.
+
+See the [fixed checks and controls](external-follow-up-audit/C-crossings-results.md).
+
+---
+
+### EFA-071: The bound-plan refusal says every label points to a different unit
+
+- **Severity:** S4
+- **Confidence:** confirmed
+- **Lens:** seam
+- **Area:** LEARN
+- **Component:** `SplitPlan` binding validation on a reordered frame
+- **Location:** `src/cleverly/learners/crossfit.py:999–1012`, “every label pointing at a different unit”.
+
+**What is wrong.** A changed fingerprint establishes a mismatch. The explanation goes further and says that reordering, replacing a column or adding a covariate changes the unit at every position. Here 80 positions stayed fixed, and every person kept the same grouped fold.
+
+**Why it is wrong.** The [plan contract](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/user-guide/methods-learners.md#L1213-L1215) binds by position. The [check](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/learners/crossfit.py#L999-L1012) compares two fingerprints. It cannot identify which positions changed.
+
+**Reproduction.** Use the seeded [public-fit helpers](external-follow-up-audit/probes/C/crossings_state.py#L83-L161) from the audit directory.
+
+```python
+import numpy as np
+from probes.C.crossings_state import inputs, fit
+frame, _ = inputs()
+anchor = fit("anchor", frame)
+bound = anchor[0].split_plan
+fit("repeat-bound", frame, anchor, bound=bound)
+order = np.arange(1200).reshape(-1, 15)[:, ::-1].ravel()
+fit("stale-bound", frame.iloc[order].reset_index(drop=True), anchor, bound=bound)
+```
+
+[Unchanged replay](external-follow-up-audit/runs/C/crossings-state.jsonl#L5) succeeds. The [reordered call](external-follow-up-audit/runs/C/crossings-state.jsonl#L14) reports zero generator mismatches and a `DataError` at estimation identifying different fingerprints. Reversing 15 positions preserves the middle position in each of 80 clinics. Expected refusal with a warning that correspondence can no longer be assumed.
+
+**Impact.** A reader could conclude that every validation assignment changed despite unchanged clinic membership. The binding safeguard and advice to verify row identity before deliberate reuse remain appropriate.
+
+**Suggested fix.** Say the fingerprint changed and positional labels may no longer refer to the intended units.
+
+**Related.** [X148-F3](library-audit-2026-12-06/findings/X148-F3.md) concerns provenance collisions. X161-F5 concerns frozen learned-rule replay. Neither describes this explanation.
+
+See the [fixed checks and controls](external-follow-up-audit/C-crossings-results.md).
 
 ---
 
