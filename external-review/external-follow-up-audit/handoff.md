@@ -896,6 +896,31 @@ priority rows. EFA-088 / X271 (order 254) next. No new statistical verdicts.
   timing. Recheck amended code and synthetic controls before release.
   [Revised design](briefs/H-post-main-design.md) remains the basis.
 
+## December 20 · 04:10 Pacific
+
+- All EFA-001–105 have priority rows X184–288 on main. [PR #1770](https://github.com/esbraun/cleverly-beta-plans/pull/1770)
+  merged 902b9722cf6. [Scorecard](../external-follow-up-audit-findings.md#confidence-scorecard)
+  at 2c963ee595c includes Linux L0 measurements and the additional F/G checks.
+  No library changes. Keep the audit PR open through final reconciliation.
+- [G reader review](reviews/G-band-primary-reader.md) is conditional on
+  all three producers. Only L1 remains live. [Contrast](briefs/R-dose-recount.md)
+  through 588 verified at 83ce0ed6755. Pilot 66 in progress, preserve all
+  partials. Never advance an interrupted key as unstarted.
+- [Remediation review](reviews/H-post-main-remediation.md) clears **only**
+  synthetic controls on study-efa-scale-post-main-check-s1-of-1,
+  prefix of same name. Approve the [exact check](briefs/H-post-main.md#mechanical-commands-after-release-only)
+  with leading syntax checks on GCP, mode check, attempt a, one hour,
+  remaining lifetime less 120 s at dispatch, revision
+  1949e4a20ac1063f6b825ec1d1e62f44c8f02665. Preserve three batches on
+  external/follow-up-audit-2026-12-19, including the suffix on the
+  environment receipt. Initial prefix check empty. Recheck budget, prefix
+  and fleet at launch. All live inventory, pricing and timing held.
+  Route reader under construction, dispatcher arm 400ff4c654d.
+- **Hold historical-a before first launch.** Cross-fitted X151-F2 needs
+  explicit bounds to reach the intended positives on continuous Y.
+  Recheck F12 reason visibility, F6 equal40 and F17 mixed-law labeling.
+  Preserve original scripts. Supersede the unstarted variants after review.
+
 ## Outstanding
 
 [Coverage review through EFA-048](reviews/protocol-gaps.md) distinguishes
