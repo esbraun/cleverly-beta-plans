@@ -123,3 +123,112 @@ Expected an explicit scope limit or experimental label at three bins. Both read 
 
 **Related.** D-003 concerns shift magnitude. X156-F8 addressed the map type on shift-only rows. The learned-density row already keys bin count, and this example does not rely on that route.
 
+
+---
+
+### D-008: Restricting treatment covariates leaves unmeasured ratio intervals labelled supported
+
+- **Severity:** S1
+- **Confidence:** confirmed
+- **Lens:** validity
+- **Area:** SUPPORT
+- **Component:** Point TMLE with `treatment_adjustment`, T54.in_sample and T54.stacked
+- **Location:** `src/cleverly/_support_rows.py:4558–4599` (`declared = {"treatment_adjustment": True}` and `families = ("P1", "P2")`), `src/cleverly/_support.py:1903–1915` (`"rr": "P2"` and `"or": "P2"`).
+
+**What is wrong.** When the treatment model uses fewer covariates than the outcome model, both directly requested risk and odds ratios receive supported intervals. The sole cited study tested the arm means and ATE, including on the law where the covariate restriction is correct.
+
+**Why it is wrong.** [Treatment-mechanism covariates, Evidence](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/point-treatment-tmle.md#L1427-L1433) names “the risk ratio and the odds ratio.” The [study's limitations](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/option-treatment-adjustment.md#limitations) likewise include ratios. Yet `tests/studies/_option_adjustment_laws.py:69,323–355` declares `ESTIMANDS = ("ey1", "ey0", "ate")`, and `tests/canonical/option_treatment_adjustment/summary.csv:2–4` records only those three. `tests/studies/option_treatment_adjustment_properties.py:87,255` gives `TARGET = "ate"`. The two positive calibration cells at n=2,000 used 6,800 draws each (`tests/canonical/option_treatment_adjustment/properties.csv:12,15`). Computing a ratio from the same means does not check coverage of its interval. These cells would miss a change confined to ratio limits.
+
+**Reproduction.** `python -B probes/D/point_scope.py "$LIB"`. On the study's LDA law the treatment mechanism uses W1 and W2 only. The outcome regression also reads Z. The following uses the low-level equivalent of the study's `treatment_adjustment`.
+
+~~~python
+from tests.studies import _option_adjustment_laws as law
+for setting in ("lda_in_sample", "lda_stacked"):
+    for target in ("ate", "rr", "or", "att"):
+        model = law.estimator(law.SETTINGS[setting], 2000, estimands=(target,),
+                              random_state=712, n_jobs=1)
+        e = model.fit(law.draw("LDA", 2000, 712), outcome="Y", treatment="A",
+            covariates=list(law.COVARIATES),
+            treatment_covariates=list(law.SUBSET)).single()[target]
+        print(setting, target, e.ci, e.support)
+~~~
+
+Expected an experimental label or scope qualification for the ratios. Observed supported in-sample RR 1.217985 [1.117927, 1.326998] and OR 1.473671 [1.245757, 1.743283]. Stacked RR was 1.216546 [1.115807, 1.326380] and OR was 1.469555 [1.240749, 1.740556], again supported. Both ATE controls read supported and both ATT controls experimental. No warnings. The limits explain the risks when the restriction is false. They do not address the absence of ratio calibration (`runs/evidence/point-scope.jsonl`). Joint requests at seed 191254 confirmed the labels and available influence-curve intervals (`python -B reviews/D2.py "$LIB"`, `runs/evidence/independent.jsonl`).
+
+**Impact.** An analyst who correctly restricts the treatment model can treat the resulting relative risks or odds ratios as having passed an interval study on that restricted model.
+
+**Suggested fix.** Limit these two rows to P1 until the study measures ratio intervals directly, and narrow the evidence pages accordingly.
+
+**Related.** D-005 concerns a different option. X147-F1 concerned a duplicate treatment covariate. Neither a duplicate nor a false restriction is used here.
+
+---
+
+### D-009: A visit-5 RMST check also licenses the visit-4 difference
+
+- **Severity:** S1
+- **Confidence:** confirmed
+- **Lens:** validity
+- **Area:** SUPPORT
+- **Component:** Held baseline treatment, in-sample iterated-mean LTMLE, `result.rmst(..., versus=...)`, G14.survival
+- **Location:** `src/cleverly/_support_rows.py:5545–5553` (`cells=["survival_t5", "rmst_5"]`), `src/cleverly/longitudinal/estimator.py:3195–3225` (`support_kind="restricted_mean" if key[1] is None else "restricted_mean_difference"`), `src/cleverly/_support.py:291–310` (`if kind not in row.kinds`).
+
+**What is wrong.** On a fixed five-visit analysis, asking for the difference in restricted mean survival time through visit 4 keeps the support of the difference through visit 5. The calculation uses the requested horizon. The support decision only distinguishes a single arm's restricted mean from a difference.
+
+**Why it is wrong.** The [point-treatment survival study](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/point-treatment-survival.md#L203-L208) says `rmst_5` is the only licensing cell. It explicitly calls `result.rmst("arm1", 5, versus="arm0")` (`tests/studies/point_survival_properties.py:125–134,301–305,519–529`). The committed positive at n=2,000 covers 0.94896 across 9,600 draws (`tests/canonical/point_survival/properties.csv:17`). The primary outcomes are risks and risk differences, and the simultaneous-band check uses the risks and contrasts in the fit. Neither evaluates the visit-4 restricted mean difference.
+
+The [restricted-mean table](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/longitudinal-tmle.md#L2331-L2357) explains the linear combination and lists support by design. On the unit grid the visit-5 difference sums the signed risk differences from visits 1–4. The visit-4 difference sums visits 1–3 (`longitudinal/estimator.py:3125–3136,3227–3241`). Equal and opposite errors at visits 3 and 4 cancel in the former sum and survive in the latter. The linear identity explains the calculation. It does not measure finite-sample coverage at the shorter horizon.
+
+**Reproduction.** `python -B reviews/D2.py "$LIB"`, unweighted branch of `held()`.
+
+~~~python
+from tests.studies import point_survival_properties as s
+f = s.draw("survival_t5", 2000, 191214)
+r = s.fit_label("survival_t5", f)
+for e in (r.rmst("arm1", 5, versus="arm0"),
+          r.rmst("arm1", 4, versus="arm0"), r.rmst("arm1", 5)):
+    print(e.name, e.psi, e.ci, e.inference, e.supplies_inference, e.support)
+~~~
+
+Expected supported for the visit-5 difference and experimental for the unmeasured visit-4 difference and visit-5 level. The measured difference was 0.261188 [0.127541, 0.394835], supported. The visit-4 difference was 0.151706 [0.055151, 0.248261], also supported by G14.survival. The level was 4.037767 [3.943129, 4.132404], experimental as expected. The probe recorded usable influence-curve intervals and no warnings (`runs/evidence/independent.jsonl`). The row's numerical caveat concerns another weighting configuration and gives no restriction-horizon qualification.
+
+**Impact.** A clinician selecting a shorter follow-up window after fitting the full survival curve can report the shorter RMST contrast as validated at that time.
+
+**Suggested fix.** Include the restriction horizon when resolving support for a restricted-mean difference and qualify horizons beyond those measured, for both stored and post-fit estimates.
+
+**Related.** EFA-028 concerns the wrong numerical caveat on this row. X182-F15 concerned decision count and known mechanisms. The analysis here always has the same five visits and treatment assignment.
+
+---
+
+### D-010: A weighted risk-difference study licenses a single arm's absolute risk
+
+- **Severity:** S1
+- **Confidence:** confirmed
+- **Lens:** validity
+- **Area:** SUPPORT
+- **Component:** Held baseline treatment, fixed weights, five-visit iterated-mean LTMLE, G15
+- **Location:** `src/cleverly/_support_rows.py:5033,5134,5590–5599` (`weighting="fixed"` and `cells=["weighted_t5"]`), `src/cleverly/longitudinal/estimator.py:5927–5941` (`support_for(classification, status, reference_df, policy=policy)`).
+
+**What is wrong.** The arm-0 risk at visit 5 is labelled supported by G15. Its one cited weighted cell evaluates only the difference between arm risks at that visit. G15 does state a finite-sample shortfall, but never says the arm-level interval was unmeasured.
+
+**Why it is wrong.** The [calibration table](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/point-treatment-survival.md#L176-L201) specifies a single estimand per label. `tests/studies/point_survival_properties.py:164–177,276–286,301–305,519–529` uses `common.contrast_name("arm1", "arm0", 5)` for `weighted_t5`. It weights by 1 + W1 / 2 and records just the selected estimate. Its joint calibration branch operates only for unweighted `survival_t5`. The primary arm risks are unweighted, and `clustered_t5` measures a different design. Even though both arms are fitted, an equal error in the two weighted risks cancels in their difference. Coverage of that difference cannot check either absolute-risk interval on its own.
+
+The positive weighted contrast recorded coverage 0.956875 over 1,600 draws at n=2,000, with the upper SE-ratio confidence limit 1.07625 exceeding the 1.07 band (`tests/canonical/point_survival/properties.csv:26`). The study reports that outcome and a follow-up diagnostic. This finding makes no claim of undercoverage or a missing warning about that failed test. It concerns the different question answered by the reported arm risk.
+
+**Reproduction.** `python -B reviews/D2.py "$LIB"`, weighted branch of `held()`. The study helper assigns its fixed weights internally.
+
+~~~python
+from tests.studies import point_survival_properties as s
+f = s.draw("survival_t5", 2000, 191214)
+r = s.fit_label("weighted_t5", f)
+for e in (s.estimate_of(r, "weighted_t5"), r["risk_regimen[arm0 @ t=5]"]):
+    print(e.name, e.psi, e.ci, e.inference, e.supplies_inference, e.support)
+~~~
+
+Expected the stated-limit disposition for the measured contrast and experimental or an explicit lack-of-evidence qualification for the arm risk. Observed the weighted difference −0.125839 [−0.174370, −0.076437] and arm-0 risk 0.571438 [0.536480, 0.605698] both supported, both with influence-curve inference and no warning (`runs/evidence/independent.jsonl`). G15's recorded limit reads “The fixed-weight cell reads a finite-sample shortfall.” See `runs/D/grid_rows.jsonl` and `runs/evidence/aliases.jsonl`.
+
+**Impact.** An analyst using population weights to quote absolute event risk can cite the validation of a between-arm difference as assurance for that population's baseline risk.
+
+**Suggested fix.** Check weighted support at the individual estimand and visit before applying the contrast's label to other estimates, or validate the weighted arm risks separately.
+
+**Related.** EFA-028 concerns placement of the contrast's numerical shortfall. Moving it will leave the arm-level evidence gap. D-009 concerns a different functional of an unweighted curve.
+
