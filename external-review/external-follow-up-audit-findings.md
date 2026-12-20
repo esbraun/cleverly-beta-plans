@@ -78,10 +78,13 @@ I would not rely on a `supported` label alone for a high-stakes decision. In two
 | EFA-064 | S3 | confirmed | seam | RESULT | A post-fit message suggests cross-fitting without its outcome-bound prerequisite |
 | EFA-044 | S4 | confirmed | seam | SUPPORT | Rounding makes a dose support floor appear smaller than itself |
 | EFA-013 | S4 | confirmed | seam | DOCS | Two examples print an outdated upper confidence limit |
+| EFA-065 | S4 | confirmed | seam | DOCS | The introductory assessment omits a deferred learner check |
+| EFA-066 | S4 | confirmed | seam | DOCS | The reading guide places the settings indicator in the wrong table |
+| EFA-067 | S4 | confirmed | seam | DOCS | The methods overview gives the wrong default for pooled trials |
 
 **Finding map**
 
-E-001 → EFA-001 · D-001 → EFA-002 · C-001 → EFA-003 · A-003 → EFA-004 · G-001 → EFA-005 · H2-001 → EFA-006 · A-001 → EFA-007 · B3-001 → EFA-008 · B5-001 → EFA-009 · B6-001 → EFA-010 · C-002 → EFA-011 · G-002 → EFA-012 · A-002 → EFA-013 · B5-201 → EFA-014 · B3-201 → EFA-015 · R-101 → EFA-016 · B2-101 → EFA-017 · B3-101 → EFA-018 · C-101 → EFA-019 · H2-101 → EFA-020 · B6-101 → EFA-021 · B6-102 → EFA-022 · B6-103 → EFA-023 · D-002 → EFA-024 · F-001 → EFA-025 · F-002 → EFA-026 · F-003 → EFA-027 · D-004 → EFA-028 · D-006 → EFA-029 · R-102 → EFA-030 · R-103 → EFA-031 · R-104 → EFA-032 · D-003 → EFA-033 · D-005 → EFA-034 · D-007 → EFA-035 · D-008 → EFA-036 · D-009 → EFA-037 · D-010 → EFA-038 · D-011 → EFA-039 · D-012 → EFA-040 · R-105 → EFA-041 · R-106 → EFA-042 · R-107 → EFA-043 · R-108 → EFA-044 · R-109 → EFA-045 · R-110 → EFA-046 · R-111 → EFA-047 · R-112 → EFA-048 · D-013 → EFA-049 · R-113 → EFA-050 · D-014 → EFA-051 · D-015 → EFA-052 · D-016 → EFA-053 · E-002 → EFA-054 · E-003 → EFA-055 · D-017 → EFA-056 · D-018 → EFA-057 · D-019 → EFA-058 · D-020 → EFA-059 · D-021 → EFA-060 · D-022 → EFA-061 · C-102 → EFA-062 · C-103 → EFA-063 · E-004 → EFA-064
+E-001 → EFA-001 · D-001 → EFA-002 · C-001 → EFA-003 · A-003 → EFA-004 · G-001 → EFA-005 · H2-001 → EFA-006 · A-001 → EFA-007 · B3-001 → EFA-008 · B5-001 → EFA-009 · B6-001 → EFA-010 · C-002 → EFA-011 · G-002 → EFA-012 · A-002 → EFA-013 · B5-201 → EFA-014 · B3-201 → EFA-015 · R-101 → EFA-016 · B2-101 → EFA-017 · B3-101 → EFA-018 · C-101 → EFA-019 · H2-101 → EFA-020 · B6-101 → EFA-021 · B6-102 → EFA-022 · B6-103 → EFA-023 · D-002 → EFA-024 · F-001 → EFA-025 · F-002 → EFA-026 · F-003 → EFA-027 · D-004 → EFA-028 · D-006 → EFA-029 · R-102 → EFA-030 · R-103 → EFA-031 · R-104 → EFA-032 · D-003 → EFA-033 · D-005 → EFA-034 · D-007 → EFA-035 · D-008 → EFA-036 · D-009 → EFA-037 · D-010 → EFA-038 · D-011 → EFA-039 · D-012 → EFA-040 · R-105 → EFA-041 · R-106 → EFA-042 · R-107 → EFA-043 · R-108 → EFA-044 · R-109 → EFA-045 · R-110 → EFA-046 · R-111 → EFA-047 · R-112 → EFA-048 · D-013 → EFA-049 · R-113 → EFA-050 · D-014 → EFA-051 · D-015 → EFA-052 · D-016 → EFA-053 · E-002 → EFA-054 · E-003 → EFA-055 · D-017 → EFA-056 · D-018 → EFA-057 · D-019 → EFA-058 · D-020 → EFA-059 · D-021 → EFA-060 · D-022 → EFA-061 · C-102 → EFA-062 · C-103 → EFA-063 · E-004 → EFA-064 · A-101 → EFA-065 · A-102 → EFA-066 · A-103 → EFA-067
 
 ## Confidence scorecard
 
@@ -123,7 +126,7 @@ A “no” with insufficient evidence means I would withhold clearance. A journe
 | Plots and annotations | no | checked arm direction and selected status notes | reference methods labeled TMLE | forest timed | EFA-004, EFA-021, EFA-062, B1, B5 |
 | Summaries, tables and persistence | with stated caveats | selected numeric round trips | control wording, E-value, adaptive form and cross-fitting advice | no | EFA-012, EFA-004, EFA-063, EFA-064 |
 | Contrasts, covariance and bands | no | fixed repeated-band comparisons | direct helper disagrees with fitted route, B6 drops band status | no | EFA-021–023, EFA-045, EFA-046 |
-| Documentation and installed package | no | consequential interpretation errors | partial runtime parity | no | EFA-007, EFA-013, EFA-004, EFA-005, EFA-015 |
+| Documentation and installed package | no | consequential interpretation errors | partial runtime parity | no | EFA-007, EFA-013, EFA-004, EFA-005, EFA-015, EFA-065–067 |
 
 ## Findings
 
@@ -2914,6 +2917,96 @@ Observed `[1.422, 1.604]` versus the published `[1.422, 1.603]`. The ATE prints 
 **Suggested fix.** Refresh the displayed endpoint in the two places, or give the prose at two decimals.
 
 **Related.** None.
+
+---
+
+### EFA-065: The introductory assessment omits a deferred learner check
+
+- **Severity:** S4
+- **Confidence:** confirmed
+- **Lens:** seam
+- **Area:** DOCS
+- **Component:** Assessment walkthrough
+- **Location:** [Run every check at once](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/user-guide/assessment.md#L32-L41), `docs/user-guide/assessment.md:32–39,70–98,120–124,181–182`, `src/cleverly/assessment.py:1268–1320,3537–3540`.
+
+**What is wrong.** The documented quickstart report says “Not run: 8” and its next steps omit the learner check. Both real headers give nine.
+
+**Why it is wrong.** The point learner capability has `requires_arguments=("checks",)`. This argument is missing even with the slower flags at lines 159–169. The latter text's count of three skipped rows is therefore also suspect. Its full report was not retained, so only the default discrepancy is counted here.
+
+**Reproduction.** Read the saved assessment without a refit from the audit directory with `python -B -` and the following input.
+
+```python
+import json, pathlib
+for install in ("source", "wheel"):
+    line = pathlib.Path(f"runs/A/{install}.jsonl").read_text().splitlines()[8]
+    report = json.loads(line)["outputs"][4]
+    print([s for s in report.splitlines() if "Not run:" in s or s.startswith("learners ")])
+```
+
+Both saved reports say 8 run, 9 skipped, and “learners … needs an explicit checks argument”. A second witness is the additional suggested call to `result.diagnostics.learners()` with checks. No change to the zero attention count.
+
+**Impact.** A reader using the example as a checklist can miss a discretionary set of learner checks. The live summary correctly prompts the reader.
+
+**Suggested fix.** Refresh the two reports and their count descriptions, naming the explicit learner choice.
+
+**Related.** None. EFA-006 concerns latency.
+
+See the [paired reading](external-follow-up-audit/A-narration.md) and [independent check](external-follow-up-audit/reviews/A-narration-preflight.md).
+
+---
+
+### EFA-066: The reading guide places the settings indicator in the wrong table
+
+- **Severity:** S4
+- **Confidence:** confirmed
+- **Lens:** seam
+- **Area:** DOCS
+- **Component:** Identified question
+- **Location:** [The causal question](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/user-guide/reading-output.md#L72-L90), `src/cleverly/study.py:7293–7294,8702–8708`, `src/cleverly/_summary/_setup.py:687–706,865–870,890–905,973–983`.
+
+**What is wrong.** The page says identifying a question prints a summary and describes a “yes, see note” entry. Assignment returns the effect. Its summary lists the fitting method names and the note without the fits column.
+
+**Why it is wrong.** For a nonempty set of fitting methods the summary calls `methods_table(fitting or records, fits=not fitting)`. Full detail adds sections and keeps the same choice. The separate availability report requests the fits column. See `_summary/vocabulary.py:2857`.
+
+**Reproduction.** Use the preceding EFA-065 snippet on the [source](external-follow-up-audit/runs/A/source.jsonl) and [wheel](external-follow-up-audit/runs/A/wheel.jsonl) records, replacing `["outputs"][4]` with `["outputs"][0]` and printing that string. The methods table has “method” and “name” only. Note 3 supplies the needed options. Quickstart:116–117 explicitly calls `print(effect.summary())`.
+
+**Impact.** A reader looking for the indicator can miss where to find the actual condition. The condition itself is present.
+
+**Suggested fix.** Show the explicit print and point readers to `effect.available_methods().summary()` for the fits column.
+
+**Related.** X150-F7. The earlier missing note is fixed.
+
+See the [paired reading](external-follow-up-audit/A-narration.md) and [independent check](external-follow-up-audit/reviews/A-narration-preflight.md).
+
+---
+
+### EFA-067: The methods overview gives the wrong default for pooled trials
+
+- **Severity:** S4
+- **Confidence:** confirmed
+- **Lens:** seam
+- **Area:** DOCS
+- **Component:** Estimation dispatch
+- **Location:** [Methods, learners, and cross-fitting](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/user-guide/methods-learners.md#L3-L5), lines 3–4 and 326–335, `docs/user-guide/trial-with-external-data.md:83–84`, `src/cleverly/study.py:7345–7347,8804–8806,8974–8976,9170–9182`.
+
+**What is wrong.** The guide calls `"tmle"` the “default for every design”. The guide's trial section correctly identifies `"atmle"` as the only method for that design.
+
+**Why it is wrong.** Omission resolves through `"atmle" if self.functional.axis == "trial" else "tmle"`. Passing the advertised default explicitly changes a valid request into a refusal.
+
+**Reproduction.** Compare the trial dispatch expression at the pinned locations above to the advertised default. The [fixed probe](external-follow-up-audit/probes/A/narration.py) compares the following calls on one newly identified trial effect. The pinned dispatch selects the same trial method for the first two calls. The last requests an unsupported method for this design.
+
+```python
+for kw in ({}, {"method": "atmle"}, {"method": "tmle"}):
+    print(effect.planned_fits(random_state=72113031, **kw))
+```
+
+**Impact.** A user spelling out the advertised default gets stopped. The trial-specific page supplies the right advice.
+
+**Suggested fix.** Qualify the opening sentence with the pooled trial exception.
+
+**Related.** None. EFA-015 concerns enrollment.
+
+See the [paired reading](external-follow-up-audit/A-narration.md) and [independent check](external-follow-up-audit/reviews/A-narration-preflight.md).
 
 ---
 
