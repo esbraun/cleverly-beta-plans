@@ -130,7 +130,7 @@ A “no” with insufficient evidence means I would withhold clearance. A journe
 
 | family or tool | high-stakes ready? (yes / with stated caveats / no) | validity | seams | scale envelope reached? | decisive findings |
 | --- | --- | --- | --- | --- | --- |
-| Point TMLE, continuous ATE | no | coverage .640 and .740 with skew, .7438 at p/n=.5 | printed guidance omits bound requirement, width warning absent from export | partial, 300k × 100 and 100k × 300 L0 | EFA-001, EFA-054, EFA-064 |
+| Point TMLE, continuous ATE | no | coverage .640 and .740 with skew, .7438 at p/n=.5 | printed guidance omits bound requirement, width warning absent from export | 1M × 300 numeric L0 | EFA-001, EFA-054, EFA-064 |
 | Point TMLE, binary ATE | with stated caveats | .950 coverage on rare binary law, .706 on p/n=.5 with experimental warning, [X182-F5](external-follow-up-audit/R-bounds-next-main-results.md) .83900–.96650 entirely experimental | verify correction bound and percentile refit count | partial | EFA-002, EFA-024, EFA-104 |
 | Point CV-TMLE and DR-TMLE | no | identities and controls only | T03.binary cites a fold-targeted study. D08 misstates the role of a study and D10 misplaces a failed result | no | F, R, EFA-049, EFA-051, EFA-052, EFA-053, EFA-075–078, EFA-091–092, EFA-105 |
 | Risk and odds ratios, population summaries | no | option studies evaluated ATE | RR and OR can inherit ATE support | no | EFA-034, EFA-036 |
@@ -139,16 +139,16 @@ A “no” with insufficient evidence means I would withhold clearance. A journe
 | Two-phase, case-control and replicate designs | no | targeted regression and fixed ratio checks | Design I OR support and two evidence-page defects | no | R, EFA-057, EFA-058, EFA-059 |
 | Collaborative TMLE | no | no independent coverage | search warning correct, width misdescribed, stale limits | partial | EFA-047, EFA-076, EFA-077, EFA-090 |
 | Adaptive TMLE, trial augmentation | with stated caveats | single shifted control law, experimental | model inventory, S6 learner and transformed interval wording | no | EFA-008, EFA-015, EFA-018, EFA-086 |
-| Conditional and EP learners | with stated caveats | one arm pair, experimental | explicit pair needed | 1M × 300 | B2 |
+| Conditional and EP learners | with stated caveats | one arm pair, experimental | explicit pair needed | linear contrast 1M × 100 and 100k × 1,000 L0, EP 1M × 300 | B2 |
 | Riesz estimation | no | arm count unavailable on checked call | guide conflicts with result and planning call | no | EFA-007, EFA-072 |
-| Stochastic, shift and incremental policies | no | shift pilot and fixed policy comparisons | support ignores shift size and density resolution on T21 | no | EFA-033, EFA-035 |
+| Stochastic, shift and incremental policies | no | shift pilot and fixed policy comparisons | support ignores shift size and density resolution on T21 | shift and incremental 1M × 100 and 100k × 1,000 L0 | EFA-033, EFA-035 |
 | Learned rules, ranking and targeting curves | no | fold value and score checks, gain uncertainty invalid through 300k | candidate order changes adjusted p-values | 1M × 300 | EFA-017, B2 |
 | Dose-response and continuous MSM | no | [a2 confirmation](external-follow-up-audit/reviews/X158-a2-challenge.md) .94226 at one supported pair under weak overlap, recount pending | band labels and stale coverage figures can mislead | no | EFA-021–023, EFA-031, EFA-032 |
-| Mediation | no | matched blocks and ratios under two registered laws | inconsistent ratio labels and invalid recovery advice | no | EFA-010, EFA-041, EFA-042 |
-| LTMLE, longitudinal contrasts and SDR | no | B4 truncation, experimental five-node intervals | memory refusal worked, study learners misidentified | 50k × 6 visits, 10k × 100 timing | B4, EFA-083 |
+| Mediation | no | matched blocks and ratios under two registered laws | inconsistent ratio labels and invalid recovery advice | 1M × 100 and 100k × 1,000 L0 | EFA-010, EFA-041, EFA-042 |
+| LTMLE, longitudinal contrasts and SDR | no | B4 truncation, experimental five-node intervals | memory refusal worked, study learners misidentified | 50k × 6 visits, LTMLE 1M × 300 L0 at two visits | B4, EFA-083 |
 | Longitudinal MSM, blip and structural methods | no | unidentified blip and conditional undercoverage | recoding bypasses refusal, sparse risk absent at fit | no | EFA-016, EFA-048, EFA-050, B4 |
 | Longitudinal policies, pooled and deep models | no | fixed policy contrasts and scope table | misplaced efficiency warning and contradictory learner description | no | D, EFA-060, EFA-061 |
-| Discrete survival and competing risks | no | horizon and weighted target checks | selection advice fails, evidence overextended | pilot 10k × 100 | EFA-009, EFA-037, EFA-038, EFA-093 |
+| Discrete survival and competing risks | no | horizon and weighted target checks | selection advice fails, evidence overextended | 1M × 300 numeric L0 at two times | EFA-009, EFA-037, EFA-038, EFA-093 |
 | Continuous survival, competing risks and RMST | no | two supported risks can collapse to the later one | duplicate time keys | 100k × 1, four event times | EFA-014, EFA-073 |
 | Auxiliary IPW, adaptive IPTW, g-computation, parametric g-formula | no | fixed comparisons only | incorrect forest labels and one-step explanation | no | A, EFA-062, EFA-063 |
 | Ingestion, learners and execution options | with stated caveats | checked changes of representation | label failures, misleading refusals and nested pipeline crashes | no | EFA-003, EFA-011, EFA-019, EFA-068–071 |
@@ -4667,26 +4667,35 @@ The [independent challenge](external-follow-up-audit/reviews/D-targets-challenge
 
 ## Scale-envelope table
 
+For eight numeric routes, the primary measurements below use the [dedicated Linux ladder](external-follow-up-audit/H-L0-results.md#direct-measurements). L0 fits on five selected columns after receiving the full input. Each row gives the warm overhead slopes across n at 100 columns and across p at 100k rows. All eight reached both axis endpoints. For three with an additional joint endpoint the table gives its peak. Elsewhere the two peaks follow the two sizes in order. Read each GB figure as sampled absolute fit RSS in decimal units and the accompanying multiple as the rise above that repeat’s baseline divided by design bytes. This ratio cannot establish how many arrays coexisted. Plan agreement refers to learner counts, with separate cold and warm times in the linked records. Scope is limited to the specified target, learner and visit counts.
+
 The [algorithm derivations](external-follow-up-audit/H-theory.md) give the dimensions, paper sections and equations behind the estimator rows. The [post-fit derivations](external-follow-up-audit/H-post-theory.md) distinguish reading cached summaries, making fresh calculations, refitting and drawing figures. These are grouped estimates of algorithmic work. For unmeasured methods the entries are planning dimensions only. A dash means unavailable. Journey sizes describe functional checks. Only the timed cells below have process-level measurements. Negative slopes for cached or short operations reflect noise and order effects. No hardware limit is inferred from them.
 
 | method or tool | natural complexity (n, p, own dims) | measured overhead exponent n / p | largest completed cell (n x p, learner) | peak RSS and design copies there | documented envelope agrees? | finding |
 | --- | --- | --- | --- | --- | --- | --- |
-| Point TMLE / CV, means and ratios | read np, score n per arm and iteration plus learner fits | 0.493 / 0.200 (ordinary two-fold) | 300k × 100 and 100k × 300 L0 | 1401.5 MiB / 1.66 incremental, 1322.4 MiB / 1.57 incremental | plan matched in 6 L0 cells | EFA-006 for assess |
+| Point TMLE, binary treatment and continuous ATE | read np, score n per arm and iteration plus learner fits | 0.988 / 0.808 | 1M × 300 L0 | 6.45 GB, 1.557× | 4 planned and observed | EFA-006 for assess |
+| CV, other means and ratios | training and scoring by fold and arm | — | — | — | unjudged | — |
 | Missing outcomes / weighted / clustered | add response fits, weighted row sums and group reduction | — | 200k × 150 core fits | — | unjudged | EFA-003 |
 | Two-phase, case-control, replicate weights | design passes, multiply by number of full refits when requested | — | — | — | unjudged | — |
 | DR-TMLE, collaborative TMLE, adaptive trial augmentation | reduced regressions, candidate searches and validation folds multiply fitting | — | adaptive trial n=2,200 journey, C-TMLE preflight at 100k x 100 | — | C-TMLE guide overstates width | EFA-008, EFA-047 |
-| Conditional effects and EP | nuisance fits plus projection or targeting in basis width J, dense basis nJ | — | 1M × 300 | 7.55 GiB tree peak | 8/8 EP fits | — |
+| Linear conditional contrast | nuisance fits plus projection in basis width J | 1.050 / 0.191 | 1M × 100 and 100k × 1,000 L0 | 2.43 GB, 1.642× and 2.32 GB, 1.500× | 6 planned and observed | — |
+| EP | nuisance fits plus targeting, dense basis nJ | — | 1M × 300 | 7.55 GiB tree peak | 8/8 EP fits | — |
 | Direct Riesz dictionaries | tensor basis J^d entries per row if fully expanded | — | — | — | unjudged | EFA-007 |
-| Policies, shifts, stochastic and incremental interventions | score each policy over n, multiply by quadrature nodes or draws if integrated | — | n=1,250 shift journey | — | unjudged | — |
+| Incremental intervention | n rows per factor plus fits | 1.028 / 0.175 | 1M × 100 and 100k × 1,000 L0 | 2.71 GB, 2.018× and 2.33 GB, 1.500× | 4 planned and observed | — |
+| Capped continuous shift | n rows per shift plus fits | 1.068 / 0.327 | 1M × 100 and 100k × 1,000 L0 | 3.18 GB, 2.512× and 2.78 GB, 2.109× | 8 planned and observed | — |
+| Other stochastic interventions and policies | n per policy, multiply by quadrature nodes or draws if integrated | — | — | — | unjudged | — |
 | Learned rules, ranking and gain curves | train per split and candidate, evaluate n scores, sort n log n | — | 1M × 300 | 10.42 / 7.53 / 7.60 GiB tree peaks | 4/4, 12/12, 4/4 fits | — |
 | Dose-response and point MSM | n per dose and bandwidth or integration point, projection in basis dimension | — | n=1,250 journey | — | unjudged | — |
-| Mediation | nuisance fits plus mediator summation, sampling or regression on observed mediators. Binary intermediate confounders can require both levels | — | design refusal only in B6 | — | unjudged | EFA-010 |
+| Interventional mediation | nuisance fits and sums over binary intermediate confounder levels | 1.059 / 0.773 | 1M × 100 and 100k × 1,000 L0 | 4.19 GB, 3.726× and 3.18 GB, 2.572× | 20 planned and observed | EFA-010 |
+| Incremental mediation | nuisance fits and integration by factor | 0.947 / 0.456 | 1M × 100 and 100k × 1,000 L0 | 3.70 GB, 2.704× and 3.14 GB, 2.499× | 20 planned and observed | — |
 | Auxiliary point IPW and outcome regression | nuisance fits plus n per arm | — | — | — | unjudged | — |
-| LTMLE, SDR | passes over risk sets at each visit and regime, weighted by history width and learner cost | — | LTMLE 10k × 100, 2 nodes L0 | 310.89 MiB, 5.57 incremental | LTMLE 12/12 fits | — |
+| Two-decision LTMLE | risk sets by visit and regime, history width and learner cost | 1.076 / 0.242 | 1M × 300 L0 | 7.99 GB, 2.053× | 8–12 planned, 12 observed | — |
+| SDR | sequential risk sets by visit and regime | — | — | — | unjudged | — |
 | Longitudinal MSM, blip, SNMM | risk-set rows by visit and regime, regression in effect-model width, triangular visit pairs for nested blips | — | regimen MSM n=50,000 journey | — | unjudged | — |
 | Longitudinal policies, IPSI, deep or pooled models | histories across visits × policies, training cost varies with architecture | — | — | — | unjudged | — |
 | G-formula and sequential baselines | visit recursion, multiply by simulated paths for Monte Carlo integration | — | — | — | unjudged | — |
-| Discrete survival, competing risks | risk sets by time, cause and intervention plus fits. Separate backwards fits for every horizon can be quadratic in visits | — | 10k × 100, 2 times L0 | 309.57 MiB, 5.81 incremental | 10/10 fits | EFA-009 |
+| Discrete survival, two times and one horizon | risk sets by time and intervention plus fits | 1.069 / 0.230 | 1M × 300 L0 | 7.96 GB, 2.106× | 6–10 planned, 10 observed | EFA-009 |
+| Competing risks and multiple horizons | risk sets by time, cause and intervention, potentially quadratic in visits for separate backward recursions | — | — | — | unjudged | — |
 | Exact time survival, RMST | n × distinct times for full prediction grid, integrate in time | — | n=100,000 journey, 4 times | — | unjudged | — |
 | Combined assessment / nuisance calibration | n × redraws per calibrated member plus other checks | 0.620 / -0.302 for battery | 300k × 100 and 100k × 300 L0 | — | first call understated in guide | EFA-006 |
 | Support / positivity | scan relevant arm weights, cached reads possible | 0.071 / -0.530 after assess | 300k × 100 and 100k × 300 L0 | — | cache order limits interpretation | — |
@@ -5669,6 +5678,8 @@ In the separate E stress study each main cell uses 500 independent draws. Covera
 The coverage table shows the total for each cell. When a cell has one label, the total and that label's results coincide. In cell 3 the supported-arm floor is 160 effective rows and 248 draws generated PositivityWarning. The lower-tail probability .0664 did not trigger the alarm. In cell 4, 74 draws received experimental labels, with a recorded reason of an effective arm size below 160. In cell 5 all 500 fits read experimental and emitted PositivityWarning even though true g=.5. Its coverage triggered the statistical alarm (p=1.15×10⁻⁶⁹). The fitting regime can overfit heavily at this dimension and the warning and label make this a scorecard caution only. In cell 11 the largest cluster is 4.80 times the mean, beyond the stated 3.34 limit. Its high coverage is descriptive under the one-sided rule.
 
 ## Areas that look sound
+
+The [fixed survival and tipping checks](external-follow-up-audit/FG-cross-check-results.md) found that traced survival learners kept training and held-out rows separate on replay. Both missingness tipping points agreed with an independent numerical search within 0.000001. Every planted error was detected. These checks cover the observed learner path and numerical search accuracy only.
 
 ### Documentation and data handling
 
