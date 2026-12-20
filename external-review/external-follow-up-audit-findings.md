@@ -6203,12 +6203,12 @@ Run `python -B external-review/external-follow-up-audit/probes/R/variants.py` fo
 | X163-F8 | Related checks 8 passed, full replay unverified | No failure in related classifier refusal checks including g-formula | — |
 | X163-F9 | Related checks 26 passed, full replay unverified | Unverified | — |
 | X163-F10 | Unrun | Unverified | — |
-| X164-F1 | Related checks 6 passed, full replay unverified | Unverified | — |
-| X164-F3 | Related checks 6 passed, full replay unverified | No failure in related binding step-bound refit check | — |
+| X164-F1 | [Trim](external-follow-up-audit/R-long-bootstrap-results.md) 0.9 bypassed the shortcut. All 60 SDR draws and SEs matched over nine keys | 0.8 bypassed too. Dropping trim moved outputs. Default and Markov controls agreed | — |
+| X164-F3 | Bounded identities and 60 BCa draws matched within 1e−10 | Disabling step search matched too. Dropping bound moved points by .028. Retain 25 convergence warnings | — |
 | X164-F5 | [Old .01 diagnostic shortfall reproduced](external-follow-up-audit/R-long-X164-results.md) at 32k. All five-node results experimental. Auto improved never and contrast diagnostic coverage at 8k with higher RMSE. Plateau at 128k untested. | Numeric auto matched points and diagnostic SEs but issued more intervals as documented. | EFA-083 concerns learner wording only |
 | X164-F6 | Unrun | Unverified | — |
 | X165-F1 | Gaussian reconstruction refused the missing level. Binary historical call pending. | Yes, recoded binary baseline | EFA-016 |
-| X165-F2 | Related checks 2 passed, full replay unverified | Unverified | — |
+| X165-F2 | 10 clusters, finite SEs and no band | Band at 40 with simultaneous requested, absent at 39 or disabled | — |
 | X165-F10 | All 200 original attempts refused. [Fresh conditional confirmation](external-follow-up-audit/R-long-X165-results.md) found two supported intervals below nominal coverage for the historical learner choice | Recoding bypasses the floor. No milder coverage alarm | EFA-016, EFA-048 |
 | X165-F11 | Related checks 12 passed, full replay unverified | Unverified | — |
 | X166-F1 | Unrun | Unverified | — |
@@ -6226,10 +6226,10 @@ Run `python -B external-review/external-follow-up-audit/probes/R/variants.py` fo
 | X171-F5 | Unrun | Unverified | — |
 | X171-F6 | Related checks 1 passed, full replay unverified | Unverified | — |
 | X171-F8 | Related checks 1 passed, full replay unverified | Unverified | — |
-| X172-F1 | Related checks 8 passed, full replay unverified | Unverified | — |
-| X172-F2 | Related checks 6 passed, full replay unverified | Unverified | — |
+| X172-F1 | Three classifiers refused before counted placebo learners. Both entry points ran two auxiliary regressions each | Explicit control regressor allowed all three calls and 20 placebos each | — |
+| X172-F2 | All 20 pooled draws exact at .6 control sampling | All 20 exact at .4 too. Within-outcome mutation missed all 40 | — |
 | X172-F10 | Related W-only control refused. Both archived calls pending. | Yes, treatment alias produces a contradictory explanation | EFA-012 |
-| X172-F11 | Related checks 5 passed, full replay unverified | Unverified | — |
+| X172-F11 | Archived array, series and frame keys separated | Four printed collisions separated on pandas and polars. Copies matched | — |
 | X173-F1 | Related checks 2 passed, full replay unverified | No failure in related ten-draw and loose-band cases | — |
 | X173-F5 | Related checks 4 passed, full replay unverified | Unverified | — |
 | X175-F1 | Reconstructed stratum benchmark matched an independent short fit. Original sample pending. | No for binary or weighted outcomes | — |
