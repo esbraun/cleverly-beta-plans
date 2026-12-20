@@ -1,0 +1,37 @@
+{"task": "pointplan", "event": "start", "elapsed": 0.0032303759999905424, "ceiling": 12884901888}
+{"task": "pointplan", "event": "archive", "elapsed": 1.7772890349999955, "name": "point", "args": [100000, 100, "history"], "edits": ["r.diagnostics.learners(checks=(call,), random_state=0)"]}
+{"task": "pointplan", "event": "enter", "elapsed": 4.980048835999995, "phase": "history", "rss": 464449536}
+{"task": "pointplan", "event": "basis", "elapsed": 5.048147105999988, "phase": "history", "rows": 8192, "columns": 33, "form": "additive cubic splines"}
+{"task": "pointplan", "event": "basis", "elapsed": 5.05049048299999, "phase": "history", "rows": 8192, "columns": 33, "form": "additive cubic splines"}
+{"task": "pointplan", "event": "basis", "elapsed": 5.0597938639999995, "phase": "history", "rows": 8192, "columns": 33, "form": "additive cubic splines"}
+{"task": "pointplan", "event": "basis", "elapsed": 5.069151723999994, "phase": "history", "rows": 8192, "columns": 33, "form": "additive cubic splines"}
+{"task": "pointplan", "event": "basis", "elapsed": 5.078757033999992, "phase": "history", "rows": 8192, "columns": 33, "form": "additive cubic splines"}
+{"task": "pointplan", "event": "basis", "elapsed": 5.087561804999993, "phase": "history", "rows": 8192, "columns": 33, "form": "additive cubic splines"}
+{"task": "pointplan", "event": "basis", "elapsed": 5.096394195999991, "phase": "history", "rows": 8192, "columns": 33, "form": "additive cubic splines"}
+{"task": "pointplan", "event": "basis", "elapsed": 5.105254236999997, "phase": "history", "rows": 8192, "columns": 33, "form": "additive cubic splines"}
+{"task": "pointplan", "event": "basis", "elapsed": 5.114137457999988, "phase": "history", "rows": 8192, "columns": 33, "form": "additive cubic splines"}
+{"task": "pointplan", "event": "basis", "elapsed": 5.122955278999996, "phase": "history", "rows": 8192, "columns": 33, "form": "additive cubic splines"}
+{"task": "pointplan", "event": "basis", "elapsed": 5.132610489000001, "phase": "history", "rows": 8192, "columns": 33, "form": "additive cubic splines"}
+{"task": "pointplan", "event": "basis", "elapsed": 5.142083258999989, "phase": "history", "rows": 8192, "columns": 33, "form": "additive cubic splines"}
+{"task": "pointplan", "event": "basis", "elapsed": 5.150929749999989, "phase": "history", "rows": 8192, "columns": 33, "form": "additive cubic splines"}
+{"task": "pointplan", "event": "basis", "elapsed": 5.1597056709999976, "phase": "history", "rows": 8192, "columns": 33, "form": "additive cubic splines"}
+{"task": "pointplan", "event": "basis", "elapsed": 5.168509711999988, "phase": "history", "rows": 8192, "columns": 33, "form": "additive cubic splines"}
+{"task": "pointplan", "event": "basis", "elapsed": 5.177350912999998, "phase": "history", "rows": 8192, "columns": 33, "form": "additive cubic splines"}
+{"task": "pointplan", "event": "basis", "elapsed": 5.18620572399999, "phase": "history", "rows": 8192, "columns": 33, "form": "additive cubic splines"}
+{"task": "pointplan", "event": "basis", "elapsed": 5.195675043999998, "phase": "history", "rows": 8192, "columns": 33, "form": "additive cubic splines"}
+{"task": "pointplan", "event": "basis", "elapsed": 5.205251984, "phase": "history", "rows": 8192, "columns": 33, "form": "additive cubic splines"}
+{"task": "pointplan", "event": "basis", "elapsed": 5.214116265000001, "phase": "history", "rows": 8192, "columns": 33, "form": "additive cubic splines"}
+{"task": "pointplan", "event": "basis", "elapsed": 5.223016175999987, "phase": "history", "rows": 8192, "columns": 33, "form": "additive cubic splines"}
+{"task": "pointplan", "event": "basis", "elapsed": 5.231888176999988, "phase": "history", "rows": 8192, "columns": 33, "form": "additive cubic splines"}
+{"task": "pointplan", "event": "basis", "elapsed": 5.240729437999988, "phase": "history", "rows": 8192, "columns": 33, "form": "additive cubic splines"}
+{"task": "pointplan", "event": "basis", "elapsed": 5.249595288999998, "phase": "history", "rows": 8192, "columns": 33, "form": "additive cubic splines"}
+{"task": "pointplan", "event": "basis", "elapsed": 5.259169408999995, "phase": "history", "rows": 8192, "columns": 33, "form": "additive cubic splines"}
+{"task": "pointplan", "event": "basis", "elapsed": 5.2687170089999995, "phase": "history", "rows": 8192, "columns": 33, "form": "additive cubic splines"}
+{"task": "pointplan", "event": "basis", "elapsed": 5.277494809999993, "phase": "history", "rows": 8192, "columns": 33, "form": "additive cubic splines"}
+{"task": "pointplan", "event": "basis", "elapsed": 5.286384280999997, "phase": "history", "rows": 8192, "columns": 33, "form": "additive cubic splines"}
+{"task": "pointplan", "event": "basis", "elapsed": 5.295261142000001, "phase": "history", "rows": 8192, "columns": 33, "form": "additive cubic splines"}
+{"task": "pointplan", "event": "leave", "elapsed": 6.084928316999992, "phase": "history", "wall": 1.1018106639999985, "rss_peak": 570167296, "delta": 105717760, "counts": {"coverage_basis": 29}, "seconds": {"coverage_basis": 0.0685458049999852}, "learner_seconds_sum": 0, "learner_seconds_union": 0.0, "calls": 0, "fit_calls": 0, "fit_rows": 0, "fit_seconds": 0, "predict_calls": 0, "predict_rows": 0, "predict_seconds": 0, "predict_proba_calls": 0, "predict_proba_rows": 0, "predict_proba_seconds": 0}
+n=100000 p=100 history: 1.1s, peak RSS 559 MB (+51 over the fit's 508)
+{"task": "pointplan", "event": "check", "elapsed": 6.085018766999994, "name": "history", "status": "planned", "refits": 0, "reading": "Plans the history test of 1 mechanism(s); no refit. Estimated history time at most 13 s (the basis, its QR and 399 redraws per mechanism, 1 mechanisms). propensity: n_t = 100000, dim(B) at most 401, at most 399 projections.", "detail": "()"}
+{"task": "pointplan", "event": "metrics", "elapsed": 6.087926433999996, "rss": 570167296, "counts": {"coverage_basis": 29}, "seconds": {"coverage_basis": 0.0685458049999852}, "learner_seconds_sum": 0, "learner_seconds_union": 0.0, "calls": 0, "fit_calls": 0, "fit_rows": 0, "fit_seconds": 0, "predict_calls": 0, "predict_rows": 0, "predict_seconds": 0, "predict_proba_calls": 0, "predict_proba_rows": 0, "predict_proba_seconds": 0}
+{"task": "pointplan", "event": "end", "elapsed": 6.087962203999993}
