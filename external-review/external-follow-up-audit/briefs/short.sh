@@ -125,6 +125,9 @@ case "$job" in
     gn|gs) source briefs/G-group.sh ;;
     gsummary) source briefs/G-summary.sh ;;
     rmain-dose-*) export R_DEST="$dest"; exec "$py" -B -u probes/R/dose_worker.py "$root" "$SECONDS" "$@" ;;
+    bounds-control)
+        one bounds-control runs/R-bounds/control 150 probes/R/bounds_control.py "$2"
+        test "$(cat runs/R-bounds/control.status)" = 0 ;;
     bounds-pilot)
         mkdir runs/R-bounds
         one bounds-pilot runs/R-bounds/pilot 180 probes/R/bounds.py pilot "$2"
