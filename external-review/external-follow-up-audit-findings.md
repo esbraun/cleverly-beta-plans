@@ -62,12 +62,15 @@ I would not use a `supported` label alone to authorize a high-stakes decision. I
 | EFA-047 | S3 | confirmed | scale | DOCS | The C-TMLE cost guide counts the reference level as a search column |
 | EFA-049 | S3 | confirmed | seam | SUPPORT | A pooled CV-TMLE result cites a study that targets separately within each fold |
 | EFA-050 | S3 | confirmed | seam | LONG | A supported SNMM interval directs GLM users to an unavailable learner check |
+| EFA-051 | S3 | confirmed | seam | SUPPORT | D08 lists a bias control and diagnostic as passing evidence for missing outcomes |
+| EFA-052 | S3 | confirmed | seam | SUPPORT | A binary missing-outcome result inherits the wrong three-arm coverage figure |
+| EFA-053 | S3 | confirmed | seam | DOCS | The DR-TMLE results table disagrees with the measurements it cites |
 | EFA-044 | S4 | confirmed | seam | SUPPORT | Rounding makes a dose support floor appear smaller than itself |
 | EFA-013 | S4 | confirmed | seam | DOCS | Two examples print an outdated upper confidence limit |
 
 **Finding map**
 
-E-001 → EFA-001 · D-001 → EFA-002 · C-001 → EFA-003 · A-003 → EFA-004 · G-001 → EFA-005 · H2-001 → EFA-006 · A-001 → EFA-007 · B3-001 → EFA-008 · B5-001 → EFA-009 · B6-001 → EFA-010 · C-002 → EFA-011 · G-002 → EFA-012 · A-002 → EFA-013 · B5-201 → EFA-014 · B3-201 → EFA-015 · R-101 → EFA-016 · B2-101 → EFA-017 · B3-101 → EFA-018 · C-101 → EFA-019 · H2-101 → EFA-020 · B6-101 → EFA-021 · B6-102 → EFA-022 · B6-103 → EFA-023 · D-002 → EFA-024 · F-001 → EFA-025 · F-002 → EFA-026 · F-003 → EFA-027 · D-004 → EFA-028 · D-006 → EFA-029 · R-102 → EFA-030 · R-103 → EFA-031 · R-104 → EFA-032 · D-003 → EFA-033 · D-005 → EFA-034 · D-007 → EFA-035 · D-008 → EFA-036 · D-009 → EFA-037 · D-010 → EFA-038 · D-011 → EFA-039 · D-012 → EFA-040 · R-105 → EFA-041 · R-106 → EFA-042 · R-107 → EFA-043 · R-108 → EFA-044 · R-109 → EFA-045 · R-110 → EFA-046 · R-111 → EFA-047 · R-112 → EFA-048 · D-013 → EFA-049 · R-113 → EFA-050
+E-001 → EFA-001 · D-001 → EFA-002 · C-001 → EFA-003 · A-003 → EFA-004 · G-001 → EFA-005 · H2-001 → EFA-006 · A-001 → EFA-007 · B3-001 → EFA-008 · B5-001 → EFA-009 · B6-001 → EFA-010 · C-002 → EFA-011 · G-002 → EFA-012 · A-002 → EFA-013 · B5-201 → EFA-014 · B3-201 → EFA-015 · R-101 → EFA-016 · B2-101 → EFA-017 · B3-101 → EFA-018 · C-101 → EFA-019 · H2-101 → EFA-020 · B6-101 → EFA-021 · B6-102 → EFA-022 · B6-103 → EFA-023 · D-002 → EFA-024 · F-001 → EFA-025 · F-002 → EFA-026 · F-003 → EFA-027 · D-004 → EFA-028 · D-006 → EFA-029 · R-102 → EFA-030 · R-103 → EFA-031 · R-104 → EFA-032 · D-003 → EFA-033 · D-005 → EFA-034 · D-007 → EFA-035 · D-008 → EFA-036 · D-009 → EFA-037 · D-010 → EFA-038 · D-011 → EFA-039 · D-012 → EFA-040 · R-105 → EFA-041 · R-106 → EFA-042 · R-107 → EFA-043 · R-108 → EFA-044 · R-109 → EFA-045 · R-110 → EFA-046 · R-111 → EFA-047 · R-112 → EFA-048 · D-013 → EFA-049 · R-113 → EFA-050 · D-014 → EFA-051 · D-015 → EFA-052 · D-016 → EFA-053
 
 ## Confidence scorecard
 
@@ -77,7 +80,7 @@ A “no” with insufficient evidence means I would withhold clearance. A journe
 | --- | --- | --- | --- | --- | --- |
 | Point TMLE, continuous ATE | no | nominal .95 covered .640 and .740 on two skewed laws | both supported without an inference warning | partial, 300k × 100 and 100k × 300 L0 | EFA-001 |
 | Point TMLE, binary ATE | with stated caveats | .950 coverage on rare binary law, .706 on p/n=.5 with experimental warning | verify correction bound and percentile refit count | partial | EFA-002, EFA-024 |
-| Point CV-TMLE and DR-TMLE | no | identities and controls only | T03.binary cites a fold-targeted study | no | F, R, EFA-049 |
+| Point CV-TMLE and DR-TMLE | no | identities and controls only | T03.binary cites a fold-targeted study. D08 misstates the role of a study and D10 misplaces a failed result | no | F, R, EFA-049, EFA-051, EFA-052, EFA-053 |
 | Risk and odds ratios, population summaries | no | option studies evaluated ATE | RR and OR can inherit ATE support | no | EFA-034, EFA-036 |
 | ATT, ATC and clustered point fits | no | supported ATT covered .92875 and .93719 in two steep-tail settings | text reference can crash, clustered ATT measurements omitted | no | EFA-003, EFA-030, X151-F16 |
 | Missing outcomes and sampling weights | with stated caveats | B1 experimental, X151 risk remains | benchmark scope explicit | 200k × 150 core fits | B1 |
@@ -2280,6 +2283,93 @@ result.structural_diagnostics.n_constant_fits
 
 ---
 
+### EFA-051: D08 lists a bias control and diagnostic as passing evidence for missing outcomes
+
+- **Severity:** S3
+- **Confidence:** confirmed
+- **Lens:** seam
+- **Area:** SUPPORT
+- **Component:** DR-TMLE with randomized treatment, known mechanism and missing outcome
+- **Location:** `src/cleverly/_support_rows.py:2199–2206` lists `cells=["binary_mar_randomized", "mar_q_wrong_pi_slow"]`. The [row definition](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/_support.py#L2955-L2969) describes these as licensing cells or truth rows.
+
+**What is wrong.** The two studies appear together as evidence for a supported fit. Only the first has a positive pass for this case. In the second study, successful detection of arm bias is the intended result, and the ATE has no pass criterion.
+
+**Why it is wrong.** The guide says a study [checked a similar setup and passed](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/user-guide/reading-output.md#L230-L243). Both studies concern the right missingness setting. The second is useful evidence of limitations, but the [declared roles](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/tests/studies/drtmle_one_wrong_properties.py#L10-L29) preclude counting it as a second licensing study. The distinction matters when assessing robustness to a misspecified outcome learner.
+
+**Reproduction.** At the pinned commit read the paired ATE cases at `tests/studies/support_cases.py:1170–1193` and run these deterministic selections.
+
+```bash
+git grep -n 'binary_mar_randomized' -- tests/canonical/drtmle_mar/performance-tests.csv
+git grep -n 'mar_q_wrong_pi_slow' -- tests/canonical/drtmle_one_wrong/properties.csv
+```
+
+**Observed and expected.** The first study passes on the package ATE and both arm means at n=2,000 with 800 replicates. The second yields two control rows and a diagnostic at n=4,000 with 1,000 replicates. No matching positive property or truth row appears. See the [artifact comparison](external-follow-up-audit/reviews/D-missing-citations.md). These are role checks on archived records. No new coverage test was conducted.
+
+**Impact.** The first citation still supports D08. A user can mistake the second for positive validation when an outcome model is wrong and the response model converges slowly.
+
+**Suggested fix.** Keep the positive citation and describe the other study separately with its control and diagnostic roles.
+
+---
+
+### EFA-052: A binary missing-outcome result inherits the wrong three-arm coverage figure
+
+- **Severity:** S3
+- **Confidence:** confirmed
+- **Lens:** seam
+- **Area:** SUPPORT
+- **Component:** Composite missing-data DR-TMLE, D10.outcome and D10.three_arm
+- **Location:** `tests/studies/evidence/support_dispositions.py:501–509` assigns the high-arm result to `"D10.outcome"`. `src/cleverly/_support_rows.py:2956–2958` gives it `"coverage 0.9225"`.
+
+**What is wrong.** The quoted limit belongs to a study of three arms with missing treatment and outcome. Users get it on the binary outcome-missingness row, and the recorded coverage differs from the registered value.
+
+**Why it is wrong.** The [registry](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/_support_rows.py#L2221-L2246) distinguishes these cases. Its [lookup by row ID](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/_support_rows.py#L3440-L3464) attaches the numbers to the binary row. The three-arm row carries a qualitative warning. The [published failure table](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/red-cells.md#L207) names the high arm and reports .9263.
+
+**Reproduction.** On the pinned source compare the exact mapping with the archived measurement.
+
+```bash
+git grep -n 'composite-high-arm' -- src/cleverly/_support_rows.py tests/studies/evidence/support_dispositions.py
+git show HEAD:tests/canonical/drtmle_composite/performance-tests.csv | sed -n '1p;15p'
+```
+
+**Observed and expected.** The [failed high-arm row](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/tests/canonical/drtmle_composite/performance-tests.csv#L15) reports 741/800 (.92625), versus 738/800 implied by the displayed figure. Its 99% lower limit .89919 falls below .90. The failure stands. The difference in counts cannot be explained by display rounding. The expected location is D10.three_arm. See the [source and artifact comparison](external-follow-up-audit/reviews/D-missing-citations.md).
+
+**Impact.** A reader of the binary fit sees an inapplicable quantitative warning. The reader with the affected three-arm fit gets a general warning without the corresponding numbers. This check establishes a reporting error only.
+
+**Suggested fix.** Key the disposition and numerical limit to the measured scenario and arm, keep the failure visible and check the displayed numbers against that artifact.
+
+---
+
+### EFA-053: The DR-TMLE results table disagrees with the measurements it cites
+
+- **Severity:** S3
+- **Confidence:** confirmed
+- **Lens:** seam
+- **Area:** DOCS
+- **Component:** Evidence for DR-TMLE with one inconsistent nuisance
+- **Location:** [Result](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/dr-tmle-one-inconsistent-nuisance.md#L106-L119) reports “SE ratio 1.1908” for the cross-fitted conservative case. [Measured values](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/dr-tmle-one-inconsistent-nuisance.md#L138-L166) reports 1.1822.
+
+**What is wrong.** The page says the second table checks the numbers in the first against committed results. The two tables give different coverage and standard error diagnostics for the same studies.
+
+**Reproduction.** Compare the two sections at the pinned source with
+
+```bash
+git grep -nE 'q_wrong_g_(known__ate__valid|glm_cf__ate__conservative)|mar_q_wrong_pi_slow__ey0__first_order' -- tests/canonical/drtmle_one_wrong/properties.csv
+```
+
+| Property cell | Result | Verified measurement |
+| --- | --- | --- |
+| Known treatment, ATE, 4,000 draws | SE ratio 1.0085, coverage .9500 | 1.0096, .9505 |
+| Cross-fitted GLM, ATE, 3,000 draws | SE ratio 1.1908, 99% limits 1.1537–1.2304, coverage .9820 | 1.1822, 1.1457–1.2217, .9813 |
+| Missing outcome control, arm 0, 1,000 draws | coverage .920 | .922 |
+
+**Why it is wrong.** The committed [property cells](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/tests/canonical/drtmle_one_wrong/properties.csv) agree with the detailed table, including the [arm-0 value](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/dr-tmle-one-inconsistent-nuisance.md#L186). Rounding at the printed precision cannot reconcile these differences. This compares the same archived draws across surfaces, with no new simulation.
+
+**Impact.** Readers quoting the effect of estimating the treatment mechanism get different numerical results depending on which table they use. The conservative interpretation and the failed-model control's direction survive these corrections.
+
+**Suggested fix.** Source both displays from the same keyed properties and verify each quoted number at its displayed precision.
+
+---
+
 ### EFA-044: Rounding makes a dose support floor appear smaller than itself
 
 - **Severity:** S4
@@ -2603,11 +2693,11 @@ The six-column table below enumerates every expanded row at `src/cleverly/_suppo
 | D06.qg | drtmle · P1 · binomial · complete · binary · none · in_sample · iid · known_mechanism · O23 · point/wald | known-treatment-mechanism-drtmle (2000 · exact 2000), drtmle-one-wrong (1000/4000/16000 · exact 4000) · guard_qg, q_wrong_g_known | W L N A | key | — |
 | D06.none_three_arm | drtmle · P1 · binomial · complete · arms3 · none · in_sample · iid · known_mechanism · O26 · point/wald | known-treatment-mechanism-drtmle (2000 · exact 2000) · three_arm_guard_none | W L N A | key | — |
 | D07.estimated_g | drtmle · P1 · binomial · complete · binary · none · in_sample · iid · - · O23 · point/wald | drtmle-one-wrong (1000/4000/16000) · q_wrong_g_glm | W L P N A | key | — |
-| D08 | drtmle · P1 · binomial · outcome · binary · none · in_sample · iid · known_mechanism · O29 · point/wald | mar-drtmle (500/2000/8000 · exact 2000), drtmle-one-wrong (1000/4000/16000) · binary_mar_randomized, mar_q_wrong_pi_slow | W L N A M | key | — |
+| D08 | drtmle · P1 · binomial · outcome · binary · none · in_sample · iid · known_mechanism · O29 · point/wald | mar-drtmle (500/2000/8000 · exact 2000), drtmle-one-wrong (1000/4000/16000) · binary_mar_randomized, mar_q_wrong_pi_slow | W L N A M | control and diagnostic listed with positive study | EFA-051 |
 | D09 | drtmle · P1/P2 · binomial · outcome · arms3 · none · in_sample · iid · known_mechanism · O29 · band/derived/point/wald band=mammen/logit/normal draws=1000 | multi-arm-mar-drtmle (500/2000/8000 · exact 2000) · three_arm_mar_randomized | W L N A M | key | — |
-| D10.outcome | drtmle · P1/P2 · binomial · outcome · binary · none · in_sample · iid · - · O23 · derived/point/wald | composite-missing-drtmle (500/1000/2000/8000 · exact 2000) · binary_observational_mar | W L P N A M | key | — |
+| D10.outcome | drtmle · P1/P2 · binomial · outcome · binary · none · in_sample · iid · - · O23 · derived/point/wald | composite-missing-drtmle (500/1000/2000/8000 · exact 2000) · binary_observational_mar | W L P N A M | three-arm figure on binary row | EFA-052 |
 | D10.outcome_treatment | drtmle · P1/P2 · binomial · outcome/treatment · binary · none · in_sample · iid · - · O23 · derived/point/wald | composite-missing-drtmle (500/1000/2000/8000 · exact 2000) · binary_mar_outcome_and_treatment | W L P N A M | key | — |
-| D10.three_arm | drtmle · P1/P2 · binomial · outcome/treatment · arms3 · none · in_sample · iid · - · O23 · derived/point/wald | composite-missing-drtmle (500/1000/2000/8000 · exact 2000) · three_arm_mar_outcome_and_treatment | W L P N A M | key | — |
+| D10.three_arm | drtmle · P1/P2 · binomial · outcome/treatment · arms3 · none · in_sample · iid · - · O23 · derived/point/wald | composite-missing-drtmle (500/1000/2000/8000 · exact 2000) · three_arm_mar_outcome_and_treatment | W L P N A M | red high arm, numerical limit on binary row | EFA-052 |
 | D10.tmle_outcome_treatment | tmle · P1/P2 · binomial · outcome/treatment · binary · none · in_sample · iid · - · O1 · derived/point/wald | composite-missing-drtmle (500/1000/2000/8000 · exact 2000) · binary_mar_outcome_and_treatment | W L P N A M | key | — |
 | D10.tmle_three_arm | tmle · P1/P2 · binomial · outcome/treatment · arms3 · none · in_sample · iid · - · O1 · derived/point/wald | composite-missing-drtmle (500/1000/2000/8000 · exact 2000) · three_arm_mar_outcome_and_treatment | W L P N A M | key | — |
 | D11 | drtmle · P1 · binomial · complete · binary · none · stacked · iid · - · O30 · point/wald | drtmle-foldwise (1000/2000/3000 · exact 3000), drtmle-foldwise-n1500 (1500 · exact 1500), drtmle-one-wrong (1000/4000/16000) · both_correct, outcome_correct, treatment_correct, q_wrong_g_glm_cf | W L P N A F | key | — |
