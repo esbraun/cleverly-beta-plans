@@ -58,12 +58,13 @@ I would not use a `supported` label alone to authorize a high-stakes decision. I
 | EFA-043 | S3 | confirmed | seam | DOCS | The survival reference points to unavailable contrast helpers |
 | EFA-045 | S3 | confirmed | seam | RESULT | Duplicating a leverage-corrected family narrows the direct helper's band |
 | EFA-046 | S3 | confirmed | seam | SUPPORT | The repeated-band helper labels an unmeasured G44 t band supported |
+| EFA-047 | S3 | confirmed | scale | DOCS | The C-TMLE cost guide counts the reference level as a search column |
 | EFA-044 | S4 | confirmed | seam | SUPPORT | Rounding makes a dose support floor appear smaller than itself |
 | EFA-013 | S4 | confirmed | seam | DOCS | Two examples print an outdated upper confidence limit |
 
 **Finding map**
 
-E-001 → EFA-001 · D-001 → EFA-002 · C-001 → EFA-003 · A-003 → EFA-004 · G-001 → EFA-005 · H2-001 → EFA-006 · A-001 → EFA-007 · B3-001 → EFA-008 · B5-001 → EFA-009 · B6-001 → EFA-010 · C-002 → EFA-011 · G-002 → EFA-012 · A-002 → EFA-013 · B5-201 → EFA-014 · B3-201 → EFA-015 · R-101 → EFA-016 · B2-101 → EFA-017 · B3-101 → EFA-018 · C-101 → EFA-019 · H2-101 → EFA-020 · B6-101 → EFA-021 · B6-102 → EFA-022 · B6-103 → EFA-023 · D-002 → EFA-024 · F-001 → EFA-025 · F-002 → EFA-026 · F-003 → EFA-027 · D-004 → EFA-028 · D-006 → EFA-029 · R-102 → EFA-030 · R-103 → EFA-031 · R-104 → EFA-032 · D-003 → EFA-033 · D-005 → EFA-034 · D-007 → EFA-035 · D-008 → EFA-036 · D-009 → EFA-037 · D-010 → EFA-038 · D-011 → EFA-039 · D-012 → EFA-040 · R-105 → EFA-041 · R-106 → EFA-042 · R-107 → EFA-043 · R-108 → EFA-044 · R-109 → EFA-045 · R-110 → EFA-046
+E-001 → EFA-001 · D-001 → EFA-002 · C-001 → EFA-003 · A-003 → EFA-004 · G-001 → EFA-005 · H2-001 → EFA-006 · A-001 → EFA-007 · B3-001 → EFA-008 · B5-001 → EFA-009 · B6-001 → EFA-010 · C-002 → EFA-011 · G-002 → EFA-012 · A-002 → EFA-013 · B5-201 → EFA-014 · B3-201 → EFA-015 · R-101 → EFA-016 · B2-101 → EFA-017 · B3-101 → EFA-018 · C-101 → EFA-019 · H2-101 → EFA-020 · B6-101 → EFA-021 · B6-102 → EFA-022 · B6-103 → EFA-023 · D-002 → EFA-024 · F-001 → EFA-025 · F-002 → EFA-026 · F-003 → EFA-027 · D-004 → EFA-028 · D-006 → EFA-029 · R-102 → EFA-030 · R-103 → EFA-031 · R-104 → EFA-032 · D-003 → EFA-033 · D-005 → EFA-034 · D-007 → EFA-035 · D-008 → EFA-036 · D-009 → EFA-037 · D-010 → EFA-038 · D-011 → EFA-039 · D-012 → EFA-040 · R-105 → EFA-041 · R-106 → EFA-042 · R-107 → EFA-043 · R-108 → EFA-044 · R-109 → EFA-045 · R-110 → EFA-046 · R-111 → EFA-047
 
 ## Confidence scorecard
 
@@ -78,7 +79,7 @@ A “no” with insufficient evidence means I would withhold clearance. A journe
 | ATT, ATC and clustered point fits | no | supported ATT covered .92875 and .93719 in two steep-tail settings | text reference can crash, clustered ATT measurements omitted | no | EFA-003, EFA-030, X151-F16 |
 | Missing outcomes and sampling weights | with stated caveats | B1 experimental, X151 risk remains | benchmark scope explicit | 200k × 150 core fits | B1 |
 | Two-phase, case-control and replicate designs | no | targeted regression checks only | no journey | no | R |
-| Collaborative TMLE | no | no independent coverage | selected cost tests | no | R |
+| Collaborative TMLE | no | no independent coverage | search warning correct, categorical width misdescribed | partial | EFA-047 |
 | Adaptive TMLE, trial augmentation | with stated caveats | single shifted control law, experimental | assessment overstates checks and S6 misstates its learner | no | EFA-008, EFA-015, EFA-018 |
 | Conditional and EP learners | with stated caveats | one arm-pair pilot | explicit pair needed | no | B2 |
 | Riesz estimation | no | arm count unavailable on checked call | guide conflicts with result | no | EFA-007 |
@@ -2154,6 +2155,29 @@ Library pin `e42b72ba6b8aea7dde178f4c02ab8eb85654a62e`. Both checks use the [rev
 
 ---
 
+### EFA-047: The C-TMLE cost guide counts the reference level as a search column
+
+- **Severity:** S3
+- **Confidence:** confirmed
+- **Lens:** scale
+- **Area:** DOCS
+- **Component:** Collaborative TMLE, estimating the greedy search size before a fit.
+- **Location:** [The search's cost](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/collaborative-tmle.md#the-searchs-cost), lines 110–115, says “a categorical covariate contributes one column per level”. In `src/cleverly/data/causal_data.py:3353–3359` the encoder uses `dropped, kept = levels[0], levels[1:]`. The selector takes `p = len(names)` from the encoded mechanism adjustment in `src/cleverly/estimators/ctmle.py:3514–3515`.
+
+**What is wrong.** Applying the stated counting rule to the archived 100-covariate example gives 365 columns and 1,669,875 planned greedy treatment fits. The actual planner uses 355 columns and 1,579,750. The guide's worked total agrees with the planner, but the explanation of how to count the columns does not.
+
+**Why it is wrong.** One level per categorical is the reference. For mechanism adjustment on all columns, add the numeric count to the sum of the numbers of retained indicators. The guide's own triangular count then gives the search cost. The empty set needs no treatment fit.
+
+**Reproduction.** [Run the seed-1 pair](external-follow-up-audit/briefs/R-search-warning.md) on the audit pin. Compare `all_levels_width` with `reference_dropped_width` in the [greedy record](external-follow-up-audit/runs/R-search-warning/greedy.jsonl). Read the counts before the first learner. The [ordered comparison](external-follow-up-audit/runs/R-search-warning/ordered.jsonl) changes only the strategy. Neither probe needs to finish the search.
+
+**Impact.** A reader predicting the cost of a combination of text and numeric columns can budget for substantially more work or expect the search warning below its actual threshold. With 46 two-level categorical inputs and the documented fold multiplier of 25, the written rule gives 92 × 93 × 25 / 2 = 106,950. Reference coding gives 46 × 47 × 25 / 2 = 27,025. These are arithmetic examples on opposite sides of the 100,000-fit warning threshold. Neither is a measured runtime.
+
+**Suggested fix.** State that each categorical input contributes its observed level count minus one and work the reduction through the 355-column example.
+
+**Related.** [X153-F2](library-audit-2026-12-06/findings/X153-F2.md) addressed advance cost disclosure. The remaining discrepancy concerns predicting the encoded width from the guide.
+
+---
+
 ### EFA-044: Rounding makes a dose support floor appear smaller than itself
 
 - **Severity:** S4
@@ -2252,7 +2276,7 @@ The [algorithm derivations](external-follow-up-audit/H-theory.md) give the dimen
 | Point TMLE / CV, means and ratios | read np, score n per arm and iteration plus learner fits | 0.493 / 0.200 (ordinary two-fold) | 300k × 100 and 100k × 300 L0 | 1401.5 MiB / 1.66 incremental, 1322.4 MiB / 1.57 incremental | plan matched in 6 L0 cells | EFA-006 for assess |
 | Missing outcomes / weighted / clustered | add response fits, weighted row sums and group reduction | — | 200k × 150 core fits | — | unjudged | EFA-003 |
 | Two-phase, case-control, replicate weights | design passes, multiply by number of full refits when requested | — | — | — | unjudged | — |
-| DR-TMLE, collaborative TMLE, adaptive trial augmentation | reduced regressions, candidate searches and validation folds multiply fitting | — | adaptive trial n=2,200 journey | — | unjudged | EFA-008 |
+| DR-TMLE, collaborative TMLE, adaptive trial augmentation | reduced regressions, candidate searches and validation folds multiply fitting | — | adaptive trial n=2,200 journey, C-TMLE preflight at 100k x 100 | — | C-TMLE guide overstates width | EFA-008, EFA-047 |
 | Conditional effects and EP | nuisance fits plus projection or targeting in basis width J, dense basis nJ | — | 2k × 20 journey | — | unjudged | — |
 | Direct Riesz dictionaries | tensor basis J^d entries per row if fully expanded | — | — | — | unjudged | EFA-007 |
 | Policies, shifts, stochastic and incremental interventions | score each policy over n, multiply by quadrature nodes or draws if integrated | — | n=1,250 shift journey | — | unjudged | — |
@@ -3024,7 +3048,7 @@ Run `python -B external-review/external-follow-up-audit/probes/R/variants.py` fo
 | X152-F2 | No, signed effects agree under 0/1 and 1/2 codes | No, weighted 1/2 and 10/11 levels | — |
 | X152-F4 | Related checks 19 passed, full replay unverified | No in tested in-sample and cross-fitted cases | — |
 | X153-F1 | [Pilot](external-follow-up-audit/R-scale-pilot-results.md) At 5k x 20 the path held 21 entries. Larger sizes open | Disabled eviction restored 211 with identical estimate and counts | — |
-| X153-F2 | [Pilot](external-follow-up-audit/R-scale-pilot-results.md) Ordered search reached its first learner. Greedy import failed in the first checkout | Separate paired comparison pending | — |
+| X153-F2 | [Seed-1 pair](external-follow-up-audit/R-search-results.md) Greedy warned before the first learner, 1,579,750 search fits | Ordered stayed below the threshold, 8,875 search fits. Guide miscounts levels | EFA-047 |
 | X153-F8 | [Pilot](external-follow-up-audit/R-scale-pilot-results.md) No targeted fit or submodel retained on the small path | Larger attribution open | — |
 | X154-F1 | [Pilot](external-follow-up-audit/R-scale-pilot-results.md) The 10k x 100 selection refused before a learner at 601.7 GiB predicted | Numeric coding cuts 127,082 bias columns to 10,898 | — |
 | X154-F2 | [Pilot](external-follow-up-audit/R-scale-pilot-results.md) 600 x 10 returned a finite experimental result after 75 of 75 calls | 1k x 20 still open | — |
