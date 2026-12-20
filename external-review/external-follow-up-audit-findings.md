@@ -7,7 +7,7 @@
 - Machine: Windows 11 build 26300, 10 cores / 16 logical processors, 31.7 GiB RAM. Python 3.13.18, NumPy 2.5.5, pandas 3.1.2, SciPy 1.18.1, scikit-learn 1.10.0, CatBoost 1.2.10, LightGBM 4.7.0, PyArrow 26.0.1, polars 2.2.0, matplotlib 3.11.2. Native BLAS, MKL and OpenMP threads set to 1.
 - Continuation: Debian 12 x86-64, eight vCPUs, 32 GiB, one thread per numerical library. See [independent replay](external-follow-up-audit/runs/wave-hospital.txt), [hospital environment](external-follow-up-audit/runs/B1-1/packages.txt) and [pages](external-follow-up-audit/runs/wave-pages.txt) for separate package versions.
 - Workstreams: A, B1–B6, C–G, H1, H2 and R. The coordinator and in-session reviewers used GCP workers for the continuation. See [coverage](#coverage) for departures from the original assignments.
-- Time spent: about 1.5 hours for the initial pass, then 17 hours 42 minutes through 09:49 Pacific on December 20. The coverage table records which checks are complete and where work remains.
+- Time spent: about 1.5 hours for the initial pass, then 18 hours 0 minutes through 10:07 Pacific on December 20. The coverage table records which checks are complete and where work remains.
 
 ## Summary
 
@@ -6619,14 +6619,14 @@ Run `python -B external-review/external-follow-up-audit/probes/R/variants.py` fo
 | X164-F1 | [Trim](external-follow-up-audit/R-long-bootstrap-results.md) 0.9 bypassed the shortcut. All 60 SDR draws and SEs matched over nine keys | 0.8 bypassed too. Dropping trim moved outputs. Default and Markov controls agreed | — |
 | X164-F3 | Bounded identities and 60 BCa draws matched within 1e−10 | Disabling step search matched too. Dropping bound moved points by .028. Retain 25 convergence warnings | — |
 | X164-F5 | [Old .01 diagnostic shortfall reproduced](external-follow-up-audit/R-long-X164-results.md) at 32k. All five-node results experimental. Auto improved never and contrast diagnostic coverage at 8k with higher RMSE. Plateau at 128k untested. | Numeric auto matched points and diagnostic SEs but issued more intervals as documented. | EFA-083 concerns learner wording only |
-| X164-F6 | Unrun | Unverified | — |
+| X164-F6 | [Panel](external-follow-up-audit/R-mid-panel-results.md) Repeated SDR cold 10k × 100 pilot only. | End-only completed. Original width and 1M extrapolation unresolved. | — |
 | X165-F1 | Gaussian reconstruction refused the missing level. Binary historical call pending. | Yes, recoded binary baseline | EFA-016 |
 | X165-F2 | 10 clusters, finite SEs and no band | Band at 40 with simultaneous requested, absent at 39 or disabled | — |
 | X165-F10 | All 200 original attempts refused. [Fresh conditional confirmation](external-follow-up-audit/R-long-X165-results.md) found two supported intervals below nominal coverage for the historical learner choice | Recoding bypasses the floor. No milder coverage alarm | EFA-016, EFA-048 |
-| X165-F11 | Related checks 12 passed, full replay unverified | Unverified | — |
+| X165-F11 | [Panel](external-follow-up-audit/R-mid-panel-results.md) 10k five-node structural and blip pilots. Private learned2 preview refused, no fit. | Three-node pilots except learned3 unrun. Original memory envelope open. | — |
 | X166-F1 | [Fixed replay](external-follow-up-audit/R-mid-fixed-results.md) No projection accumulation at five nodes. | Three nodes also used at most two live curve blocks. | — |
 | X166-F8 | [Fixed replay](external-follow-up-audit/R-mid-fixed-results.md) GLM prediction covered traced peak at 1.39×. | Logistic covered it at 1.43×. Archived warnings suppressed. | — |
-| X166-F9 | Related checks 1 passed, full replay unverified | Unverified | — |
+| X166-F9 | [Panel](external-follow-up-audit/R-mid-panel-results.md) No at 100k × 100 cold, five nodes. Peak 2.472 GB, no large pair in direct fields. | Three nodes also below eight design increments. Nested retention unverified. | — |
 | X167-F1 | Unrun | Unverified | — |
 | X168-F4 | One-step hazard flagged both separated arms | Ten folds retained detection. Unmodified control quiet | — |
 | X168-F5 | Unrun | Unverified | — |
