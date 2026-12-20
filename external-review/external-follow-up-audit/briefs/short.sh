@@ -123,6 +123,7 @@ case "$job" in
     evidence) source briefs/evidence.sh ;;
     support-*) source briefs/support.sh ;;
     historical-*) source briefs/historical.sh ;;
+    odds-*) source probes/R/odds.sh ;;
     recovered-*) source probes/R/recovered.sh ;;
     scale2-*) limit_s=$3; source briefs/H-ladder-2.sh ;;
     scale1)
