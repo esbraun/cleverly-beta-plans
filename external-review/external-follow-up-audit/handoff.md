@@ -211,6 +211,18 @@ Next X231, order 214. Check current plans main first.
   No prior production prefix. X165 started at 20:58 Pacific, two hours,
   rmain-x165-a, 204 chunks. [Reader](briefs/R-long-read165.md) cleared at 80cfd1184bf for a
   separate assignment only after all 204 chunks, transfer and shutdown checks.
+  X165 completed at 7ac06e1c508, 204 matched chunks, 18 packets verified, worker and disk removed.
+  [Initial readout](runs/R-long-x165/read165.jsonl) at ed043ba98f4, 51 records, both backups verified,
+  worker and disk removed. Sampler and mutation passed. Historical 200 all refused.
+  Tail has 3,998 supported returns. Two training-fold refusals at seeds 30700406
+  and 30701372 have all six identifying rows held out in fold four. Keep both and
+  independently review. The reader flagged these as unclassified. No final verdict.
+  **One reviewed 4R required** for tail only. Intercept at A1 3748 hits and
+  A1 modifier at A2 3743 hits versus cutoff 3747, both near, only latter signals.
+  No other primary triggers. Require independent review and one separate 16k
+  sample under the declaration. No pooling. Review against known limits.
+  X164 remains queued after review. [Readout](briefs/R-long-read164.md) cleared
+  at 9485887b67f only after all eight deposits. Check component controls independently.
   Inspect X164 q05-a throughput before its next range.
   Separate interpretation, confirmation and recovery review.
 - [X182 bounds](briefs/R-bounds-pilot.md) approved for the 30 excluded attempts only

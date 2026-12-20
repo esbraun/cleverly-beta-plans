@@ -3110,7 +3110,7 @@ Run `python -B external-review/external-follow-up-audit/probes/R/variants.py` fo
 | X164-F6 | Unrun | Unverified | — |
 | X165-F1 | No, A1 missing-level refusal | Yes, recoded binary baseline | EFA-016 |
 | X165-F2 | Related checks 2 passed, full replay unverified | Unverified | — |
-| X165-F10 | Three-row cell refused, coverage unrun | Yes, same cell accepted after shift | EFA-016 |
+| X165-F10 | All 200 historical samples refused. [Conditional check](external-follow-up-audit/runs/R-long-x165/read165.jsonl) requires independent confirmation for two targets | Yes, the three-row cell was accepted after a shift. The conditional coverage check is separate | EFA-016 |
 | X165-F11 | Related checks 12 passed, full replay unverified | Unverified | — |
 | X166-F1 | Unrun | Unverified | — |
 | X166-F8 | Related checks 1 passed, full replay unverified | Unverified | — |
