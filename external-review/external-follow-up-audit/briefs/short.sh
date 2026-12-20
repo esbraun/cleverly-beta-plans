@@ -17,7 +17,7 @@ git -C library remote add origin https://github.com/esbraun/cleverly-tmle.git
 git -C library config remote.origin.promisor true
 git -C library config remote.origin.partialclonefilter blob:none
 paths=(src)
-if [[ $job == dose-pilot ]]; then paths+=(tests/studies); fi
+if [[ $job == dose-pilot || $job == dose-smoke || $job == rmain-dose-* ]]; then paths+=(tests/studies); fi
 if [[ $job == verify-sampling ]]; then paths+=(tests/unit tests/studies); fi
 if [[ $job == pages ]]; then paths+=(docs tests/unit); fi
 if [[ $job == scope || $job == evidence || $job == support-* ]]; then
@@ -59,7 +59,7 @@ save_part() {
     echo "verified-upload $name"
 }
 envfile=runs/wave-$job.txt
-if [[ ( $job == evidence || $job == scale2-* ) && -n ${4:-} ]]; then
+if [[ ( $job == evidence || $job == scale2-* || $job == scale-post-* ) && -n ${4:-} ]]; then
     [[ $4 =~ ^[a-z0-9-]+$ ]] || exit 64
     envfile="runs/wave-$job-$4.txt"
 fi
@@ -124,6 +124,10 @@ one() {
 case "$job" in
     gn|gs) source briefs/G-group.sh ;;
     gsummary) source briefs/G-summary.sh ;;
+    rmain-dose-*) export R_DEST="$dest"; exec "$py" -B -u probes/R/dose_worker.py "$root" "$SECONDS" "$@" ;;
+    dose-smoke)
+        one dose-smoke runs/R-dose/smoke 150 probes/R/dose_smoke.py "$2"
+        test "$(cat runs/R-dose/smoke.status)" = 0 ;;
     rmain-*) source briefs/R-windows.sh ;;
     scope) source briefs/scope.sh ;;
     b2-pilot-*) source briefs/B2-supervisor.sh ;;
@@ -168,6 +172,7 @@ case "$job" in
     scale-summary)
         one h-release runs/H-ladder-2/release-early 120 probes/H1/axis_release.py
         test "$(cat runs/H-ladder-2/release-early.status)" = 0 ;;
+    scale-post-*) limit_s=$3; source briefs/H-post.sh ;;
     scale2-*) limit_s=$3; source briefs/H-ladder-2.sh ;;
     scale1)
         mkdir runs/review1
