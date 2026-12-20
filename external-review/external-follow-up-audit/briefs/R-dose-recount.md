@@ -41,7 +41,7 @@ shallow GCP checkout checks the object IDs at its own HEAD and records
 the deposit SHAs for provenance. The unfilled block fails closed.
 
 ~~~text
-seal a2 PENDING PENDING PENDING PENDING
+seal a2 6f582f1a4111165bd7aa24451e63376ded7e2ecc 8e97c888a011d4086f210171953d52a1d405fb5f 17e76b8ab392a1f42a7b93ce01a88eb2e4593399 fa2fd43e06d3e302a49e18e6854ec1cf167c4388
 seal a4 PENDING PENDING PENDING PENDING
 seal contrast PENDING PENDING PENDING PENDING
 ~~~
