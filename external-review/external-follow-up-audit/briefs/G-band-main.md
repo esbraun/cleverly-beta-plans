@@ -39,6 +39,15 @@ The [worker](../probes/G/band_worker.py) uses the [R supervisor](R_worker.py) fo
 
 ## Backup, verification and recovery
 
+**Fresh packets only at this release.** The [independent review](../reviews/G-band-main-review.md)
+holds all recovery. Before scheduling a missing index, independently check
+the committed recovery manifest against *every* restored producer's wave file
+and recorded approval. Require one approved producing revision per worker,
+including the original freeze among producers. Check pending files and
+conflicting transports outside the canonical glob as well. Save that
+verification before dispatch and leave the suite unchanged. The final
+readout's revision check happens too late to authorize a recovery.
+
 Each job writes `runs/wave-<job>.txt` and a fresh `runs/G-band-<phase>/<CELL>/<job>/` subtree. Preserve the exact paths. Under it, `main/<lowercase-cell>/<five-digit-index>.json.gz` is one atomic trial with warnings, timings, small vectors and digests. `logs/<job>/` contains fit and verify logs, stderr and statuses. Keep inflight snapshots separately as uploaded. Retain the progress log with resource measurements. The worker snapshots newly published trials and logs every 40 s and at each command end with the existing 28 s transfer guard. For each archive verify the saved SHA-256 against the downloaded bytes and check paths, unique member names and receipt limits before accepting. Save and push verified checkpoints and any partial evidence to the assigned branch after each packet. Check both statuses, stderr, final `finished` and successful end uploads. A zero exit alone does not establish statistical clearance.
 
 On interruption stop, preserve local and remote logs and staged files and inventory all receipts before cleanup. Never start a second copy of a live command. Reconcile duplicate transports byte-for-byte, retaining a single canonical copy of each trial and the separate receipt trail. Conflicting copies, unverified completion, orphaned pending files or missing terminal proof require coordinator review. No blind retry, replacement of failed attempts or change to the statistical design. A separately approved missing-only recovery needs a clean committed checkout containing the verified prior records under original paths, the unchanged suite, a fresh job tag and an unused prefix. Use the same range and targets, the recovery checkout as the second dispatcher argument, then explicitly supply the lock (`-` for primary) followed by the original fit freeze SHA as the final argument. The driver validates the existing nonempty proper subset before scheduling only missing indices and verifies the entire window afterward. No external restore transport. A fully deposited window without verification needs a separately reviewed verify-only repair. Do not refit it.
