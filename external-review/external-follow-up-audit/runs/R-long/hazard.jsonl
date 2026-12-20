@@ -1,0 +1,333 @@
+begin hazard aafd64606630fabbc2c7f0a25ada24eee5810dc2
+X168-F4 and X163-F4 expect both curves and point to warn. Compare t=1 shares to the opposite W1 fraction. Removing separation should silence that alarm.
+source p03_sep 646f8d6a61b7eadb8810569b7081f45439bdf54a ((1, 19),)
+iterated 0.09261514496930456 (0.06559907365505899, 0.11945525425247311) supported Row G14.continuous_time covers this configuration. The interval assumes learner fits that converge fast enough (the rate condition); check them with result.assess().
+   W: PositivityWarning Of the units still following a plan at a node, many have almost no chance of doing what the plan asks there: plan 'arm0' at t=1: 49.9% have an estimated probability of the plan's treatment below 0.0177; plan 'arm1' at t=1: 50.1% have an estimated pro
+                        Longitudinal estimate (LTMLE)
+==============================================================================
+Question:      change in the risk of    Rows:                            1,500
+               the event by time 4,     Time points:         4 (at 1, 2, 3, 4)
+               plan arm1 instead of     Out-of-fold predictions:            no
+               arm0                     Outcome model:       linear regression
+Outcome:       event by time            Treatment model:   logistic regression
+Treatment:     A, given at baseline     Censoring model:   logistic regression
+Adjusted for:  W1, W2                   Probability limits:          [0.01, 1]
+Censoring:     time>=1, time>=2,
+               time>=3, time>=4; each
+               plan keeps every unit
+               observed
+Method:        longitudinal targeted
+               maximum likelihood
+               (LTMLE)
+==============================================================================
+                                 estimate  std. error          95% CI  p-value
+------------------------------------------------------------------------------
+ate_regimen[arm1 vs arm0 @ t=4]     0.093       0.014  [0.066, 0.119]  <0.0001
+==============================================================================
+What each plan assigns and who followed it to the end
+plan       followed   max weight   effective size   assigns
+------------------------------------------------------------------------------
+arm1   372 of 1,500          1.4              371   1 from baseline, held
+arm0   447 of 1,500          1.3              447   0 from baseline, held
+==============================================================================
+Warnings:
+[1] During the fit cleverly warned: Of the units still following a plan at a
+    node, many have almost no chance of doing what the plan asks there: plan
+    'arm0' at t=1: 49.9% have an estimated probability of the plan's treatment
+    below 0.0177; plan 'arm1' at t=1: 50.1% have an estimated probability of
+    the plan's treatment below 0.0177. The data hold almost no followers like
+    them, so the estimate rests on the outcome model's extrapolation for them,
+    and its interval does not show that. Inspect
+    res.diagnostics.support().to_frame(), column share_at_risk_below_bound,
+    and consider a plan the data can support.
+Notes:
+[2] The interval of ate_regimen[arm1 vs arm0 @ t=4], a difference of two
+    proportions, is built from the two proportions' log-odds intervals, so it
+    need not be centred on the estimate. The p-value is the level at which the
+    interval would just reach the null value.
+regimen  horizon  time  n_followed  share_assigned_1  max_weight  effective_n  share_truncated  share_at_risk_below_bound       epsilon  converged
+   arm1        4     1         748               1.0    1.011929   748.000000              0.0                   0.501333  7.214192e-10       True
+   arm1        4     2         590               1.0    1.135163   589.678450              0.0                   0.000000  2.328019e-04       True
+   arm1        4     3         484               1.0    1.245966   483.758833              0.0                   0.000000 -3.002490e-06       True
+   arm1        4     4         372               1.0    1.414901   371.481212              0.0                   0.000000  2.090097e-04       True
+   arm0        4     1         752               0.0    1.012066   752.000000              0.0                   0.498667 -2.530545e-10       True
+   arm0        4     2         644               0.0    1.113115   643.746000              0.0                   0.000000 -1.689215e-04       True
+   arm0        4     3         535               0.0    1.183553   534.795730              0.0                   0.000000  1.634851e-04       True
+   arm0        4     4         447               0.0    1.266354   446.654472              0.0                   0.000000  3.310624e-04       True
+arm1, arm0 nonfollowers 0.5013333333333333 0.49866666666666665
+hazard 0.07932866471023642 (0.052336676236749216, 0.10617491772394391) experimental No registered study covers this configuration. Nearest row: G14.continuous_time (point-treatment-survival), differing on options (survival_model='hazard' and targeting='one_step').
+   W: PositivityWarning Of the units still following a plan at a node, many have almost no chance of doing what the plan asks there: plan 'arm0' at t=1: 49.9% have an estimated probability of the plan's treatment below 0.0177; plan 'arm1' at t=1: 50.1% have an estimated pro
+                        Longitudinal estimate (LTMLE)
+==============================================================================
+Question:      change in the risk of    Rows:                            1,500
+               the event by time 4,     Time points:         4 (at 1, 2, 3, 4)
+               plan arm1 instead of     Out-of-fold predictions:            no
+               arm0                     Outcome model:     logistic regression
+Outcome:       event by time                                         (hazards)
+Treatment:     A, given at baseline     Treatment model:   logistic regression
+Adjusted for:  W1, W2                   Censoring model:   logistic regression
+Censoring:     time>=1, time>=2,        Probability limits:          [0.01, 1]
+               time>=3, time>=4; each
+               plan keeps every unit
+               observed
+Method:        longitudinal targeted
+               maximum likelihood
+               (LTMLE)
+==============================================================================
+                   estimate  std. error          95% CI  p-value  support
+------------------------------------------------------------------------------
+ate_regimen[arm1      0.079       0.014  [0.052, 0.106]  <0.0001  experimental
+vs arm0 @ t=4]
+==============================================================================
+What each plan assigns and who followed it to the end
+plan       followed   max weight   effective size   assigns
+------------------------------------------------------------------------------
+arm1   372 of 1,500          1.4              371   1 from baseline, held
+arm0   447 of 1,500          1.3              447   0 from baseline, held
+==============================================================================
+Warnings:
+[1] During the fit cleverly warned: Of the units still following a plan at a
+    node, many have almost no chance of doing what the plan asks there: plan
+    'arm0' at t=1: 49.9% have an estimated probability of the plan's treatment
+    below 0.0177; plan 'arm1' at t=1: 50.1% have an estimated probability of
+    the plan's treatment below 0.0177. The data hold almost no followers like
+    them, so the estimate rests on the outcome model's extrapolation for them,
+    and its interval does not show that. Inspect
+    res.diagnostics.support().to_frame(), column share_at_risk_below_bound,
+    and consider a plan the data can support.
+Notes:
+[2] No validation study covers this kind of fit, so cleverly marks
+    ate_regimen[arm1 vs arm0 @ t=4] experimental. The numbers are computed as
+    for a validated fit; read the interval with more caution. The full summary
+    gives the reason.
+[3] The interval of ate_regimen[arm1 vs arm0 @ t=4], a difference of two
+    proportions, is built from the two proportions' log-odds intervals, so it
+    need not be centred on the estimate. The p-value is the level at which the
+    interval would just reach the null value.
+regimen  horizon  time  n_followed  share_assigned_1  max_weight  effective_n  share_truncated  share_at_risk_below_bound  epsilon  converged
+   arm1        4     1         748               1.0    1.011929   748.000000              0.0                   0.501333      NaN       True
+   arm1        4     2         590               1.0    1.135163   589.678450              0.0                   0.000000      NaN       True
+   arm1        4     3         484               1.0    1.245966   483.758833              0.0                   0.000000      NaN       True
+   arm1        4     4         372               1.0    1.414901   371.481212              0.0                   0.000000      NaN       True
+   arm0        4     1         752               0.0    1.012066   752.000000              0.0                   0.498667      NaN       True
+   arm0        4     2         644               0.0    1.113115   643.746000              0.0                   0.000000      NaN       True
+   arm0        4     3         535               0.0    1.183553   534.795730              0.0                   0.000000      NaN       True
+   arm0        4     4         447               0.0    1.266354   446.654472              0.0                   0.000000      NaN       True
+arm1, arm0 nonfollowers 0.5013333333333333 0.49866666666666665
+source p04_point_sep 91b7099432c5a45708b867105bf13e2c12600f2c all
+TMLEResult(ate=0.047, 95% CI [0.022, 0.072], n=1500, method=TMLE)
+W: PositivityWarning 100.0% of units have an estimated treatment probability outside the truncation bounds [0.01765, 0.9823] for at least one arm. Those units still contribute, but their contributions use bounded rather than fitted mechanism values and are sensitive to this regularization. Inspect res.diagnostics.suppor
+variant: cross-fit
+iterated 0.09258327328500604 (0.06550961653781873, 0.1194806830345839) experimental No registered study covers this configuration. Nearest row: G12 (canonical-ltmle-survival-crossfit), differing on treatment.
+   W: PositivityWarning Of the units still following a plan at a node, many have almost no chance of doing what the plan asks there: plan 'arm0' at t=1: 49.9% have an estimated probability of the plan's treatment below 0.0177; plan 'arm1' at t=1: 50.1% have an estimated pro
+                        Longitudinal estimate (LTMLE)
+==============================================================================
+Question:      change in the risk of    Rows:                            1,500
+               the event by time 4,     Time points:         4 (at 1, 2, 3, 4)
+               plan arm1 instead of     Out-of-fold predictions:      10 folds
+               arm0                     Outcome model:       linear regression
+Outcome:       event by time            Treatment model:   logistic regression
+Treatment:     A, given at baseline     Censoring model:   logistic regression
+Adjusted for:  W1, W2                   Probability limits:          [0.01, 1]
+Censoring:     time>=1, time>=2,
+               time>=3, time>=4; each
+               plan keeps every unit
+               observed
+Method:        longitudinal targeted
+               maximum likelihood
+               (LTMLE)
+==============================================================================
+                   estimate  std. error          95% CI  p-value  support
+------------------------------------------------------------------------------
+ate_regimen[arm1      0.093       0.014  [0.066, 0.119]  <0.0001  experimental
+vs arm0 @ t=4]
+==============================================================================
+What each plan assigns and who followed it to the end
+plan       followed   max weight   effective size   assigns
+------------------------------------------------------------------------------
+arm1   372 of 1,500          1.4              371   1 from baseline, held
+arm0   447 of 1,500          1.3              447   0 from baseline, held
+==============================================================================
+Warnings:
+[1] During the fit cleverly warned: Of the units still following a plan at a
+    node, many have almost no chance of doing what the plan asks there: plan
+    'arm0' at t=1: 49.9% have an estimated probability of the plan's treatment
+    below 0.0177; plan 'arm1' at t=1: 50.1% have an estimated probability of
+    the plan's treatment below 0.0177. The data hold almost no followers like
+    them, so the estimate rests on the outcome model's extrapolation for them,
+    and its interval does not show that. Inspect
+    res.diagnostics.support().to_frame(), column share_at_risk_below_bound,
+    and consider a plan the data can support.
+Notes:
+[2] No validation study covers this kind of fit, so cleverly marks
+    ate_regimen[arm1 vs arm0 @ t=4] experimental. The numbers are computed as
+    for a validated fit; read the interval with more caution. The full summary
+    gives the reason.
+[3] The interval of ate_regimen[arm1 vs arm0 @ t=4], a difference of two
+    proportions, is built from the two proportions' log-odds intervals, so it
+    need not be centred on the estimate. The p-value is the level at which the
+    interval would just reach the null value.
+regimen  horizon  time  n_followed  share_assigned_1  max_weight  effective_n  share_truncated  share_at_risk_below_bound  epsilon  converged
+   arm1        4     1         748               1.0    1.013409   747.999983              0.0                   0.501333 0.001504       True
+   arm1        4     2         590               1.0    1.153659   589.653392              0.0                   0.000000 0.001554       True
+   arm1        4     3         484               1.0    1.263096   483.740872              0.0                   0.000000 0.002141       True
+   arm1        4     4         372               1.0    1.435880   371.452665              0.0                   0.000000 0.003592       True
+   arm0        4     1         752               0.0    1.013357   751.999975              0.0                   0.498667 0.000534       True
+   arm0        4     2         644               0.0    1.126121   643.734688              0.0                   0.000000 0.001099       True
+   arm0        4     3         535               0.0    1.197696   534.781670              0.0                   0.000000 0.001628       True
+   arm0        4     4         447               0.0    1.286235   446.631425              0.0                   0.000000 0.004380       True
+arm1, arm0 nonfollowers 0.5013333333333333 0.49866666666666665
+hazard 0.08374286059463654 (0.0566578299532388, 0.11067087050890581) experimental No registered study covers this configuration. Nearest row: G32.survival (point-survival-curve-crossfit), differing on treatment.
+   W: PositivityWarning Of the units still following a plan at a node, many have almost no chance of doing what the plan asks there: plan 'arm0' at t=1: 49.9% have an estimated probability of the plan's treatment below 0.0177; plan 'arm1' at t=1: 50.1% have an estimated pro
+                        Longitudinal estimate (LTMLE)
+==============================================================================
+Question:      change in the risk of    Rows:                            1,500
+               the event by time 4,     Time points:         4 (at 1, 2, 3, 4)
+               plan arm1 instead of     Out-of-fold predictions:      10 folds
+               arm0                     Outcome model:     logistic regression
+Outcome:       event by time                                         (hazards)
+Treatment:     A, given at baseline     Treatment model:   logistic regression
+Adjusted for:  W1, W2                   Censoring model:   logistic regression
+Censoring:     time>=1, time>=2,        Probability limits:          [0.01, 1]
+               time>=3, time>=4; each
+               plan keeps every unit
+               observed
+Method:        longitudinal targeted
+               maximum likelihood
+               (LTMLE)
+==============================================================================
+                   estimate  std. error          95% CI  p-value  support
+------------------------------------------------------------------------------
+ate_regimen[arm1      0.084       0.014  [0.057, 0.111]  <0.0001  experimental
+vs arm0 @ t=4]
+==============================================================================
+What each plan assigns and who followed it to the end
+plan       followed   max weight   effective size   assigns
+------------------------------------------------------------------------------
+arm1   372 of 1,500          1.4              371   1 from baseline, held
+arm0   447 of 1,500          1.3              447   0 from baseline, held
+==============================================================================
+Warnings:
+[1] During the fit cleverly warned: Of the units still following a plan at a
+    node, many have almost no chance of doing what the plan asks there: plan
+    'arm0' at t=1: 49.9% have an estimated probability of the plan's treatment
+    below 0.0177; plan 'arm1' at t=1: 50.1% have an estimated probability of
+    the plan's treatment below 0.0177. The data hold almost no followers like
+    them, so the estimate rests on the outcome model's extrapolation for them,
+    and its interval does not show that. Inspect
+    res.diagnostics.support().to_frame(), column share_at_risk_below_bound,
+    and consider a plan the data can support.
+Notes:
+[2] No validation study covers this kind of fit, so cleverly marks
+    ate_regimen[arm1 vs arm0 @ t=4] experimental. The numbers are computed as
+    for a validated fit; read the interval with more caution. The full summary
+    gives the reason.
+[3] The interval of ate_regimen[arm1 vs arm0 @ t=4], a difference of two
+    proportions, is built from the two proportions' log-odds intervals, so it
+    need not be centred on the estimate. The p-value is the level at which the
+    interval would just reach the null value.
+regimen  horizon  time  n_followed  share_assigned_1  max_weight  effective_n  share_truncated  share_at_risk_below_bound  epsilon  converged
+   arm1        4     1         748               1.0    1.013409   747.999983              0.0                   0.501333      NaN       True
+   arm1        4     2         590               1.0    1.153659   589.653392              0.0                   0.000000      NaN       True
+   arm1        4     3         484               1.0    1.263096   483.740872              0.0                   0.000000      NaN       True
+   arm1        4     4         372               1.0    1.435880   371.452665              0.0                   0.000000      NaN       True
+   arm0        4     1         752               0.0    1.013357   751.999975              0.0                   0.498667      NaN       True
+   arm0        4     2         644               0.0    1.126121   643.734688              0.0                   0.000000      NaN       True
+   arm0        4     3         535               0.0    1.197696   534.781670              0.0                   0.000000      NaN       True
+   arm0        4     4         447               0.0    1.286235   446.631425              0.0                   0.000000      NaN       True
+arm1, arm0 nonfollowers 0.5013333333333333 0.49866666666666665
+control: original A
+iterated -0.13284928691786463 (-0.18578354762463267, -0.07869525089769228) supported Row G14.continuous_time covers this configuration. The interval assumes learner fits that converge fast enough (the rate condition); check them with result.assess().
+                        Longitudinal estimate (LTMLE)
+==============================================================================
+Question:      change in the risk of    Rows:                            1,500
+               the event by time 4,     Time points:         4 (at 1, 2, 3, 4)
+               plan arm1 instead of     Out-of-fold predictions:            no
+               arm0                     Outcome model:       linear regression
+Outcome:       event by time            Treatment model:   logistic regression
+Treatment:     A, given at baseline     Censoring model:   logistic regression
+Adjusted for:  W1, W2                   Probability limits:          [0.01, 1]
+Censoring:     time>=1, time>=2,
+               time>=3, time>=4; each
+               plan keeps every unit
+               observed
+Method:        longitudinal targeted
+               maximum likelihood
+               (LTMLE)
+==============================================================================
+                               estimate  std. error            95% CI  p-value
+------------------------------------------------------------------------------
+ate_regimen[arm1 vs arm0         -0.133       0.027  [-0.186, -0.079]  <0.0001
+@ t=4]
+==============================================================================
+What each plan assigns and who followed it to the end
+plan       followed   max weight   effective size   assigns
+------------------------------------------------------------------------------
+arm1   405 of 1,500          3.9              392   1 from baseline, held
+arm0   414 of 1,500          3.8              390   0 from baseline, held
+==============================================================================
+Notes:
+[1] The interval of ate_regimen[arm1 vs arm0 @ t=4], a difference of two
+    proportions, is built from the two proportions' log-odds intervals, so it
+    need not be centred on the estimate. The p-value is the level at which the
+    interval would just reach the null value.
+regimen  horizon  time  n_followed  share_assigned_1  max_weight  effective_n  share_truncated  share_at_risk_below_bound   epsilon  converged
+   arm1        4     1         728               1.0    3.202426   687.176254              0.0                        0.0  0.000571       True
+   arm1        4     2         608               1.0    3.366277   578.983795              0.0                        0.0  0.000814       True
+   arm1        4     3         503               1.0    3.640006   481.298321              0.0                        0.0  0.003002       True
+   arm1        4     4         405               1.0    3.891410   391.554014              0.0                        0.0  0.006252       True
+   arm0        4     1         772               0.0    2.975346   735.949438              0.0                        0.0  0.002301       True
+   arm0        4     2         626               0.0    3.279299   593.801903              0.0                        0.0  0.001238       True
+   arm0        4     3         516               0.0    3.526749   488.690459              0.0                        0.0 -0.001829       True
+   arm0        4     4         414               0.0    3.808696   389.730853              0.0                        0.0  0.000458       True
+arm1, arm0 nonfollowers 0.5013333333333333 0.49866666666666665
+hazard -0.13299682001587942 (-0.18590530252859186, -0.07886845082939857) experimental No registered study covers this configuration. Nearest row: G14.continuous_time (point-treatment-survival), differing on options (survival_model='hazard' and targeting='one_step').
+                        Longitudinal estimate (LTMLE)
+==============================================================================
+Question:      change in the risk of    Rows:                            1,500
+               the event by time 4,     Time points:         4 (at 1, 2, 3, 4)
+               plan arm1 instead of     Out-of-fold predictions:            no
+               arm0                     Outcome model:     logistic regression
+Outcome:       event by time                                         (hazards)
+Treatment:     A, given at baseline     Treatment model:   logistic regression
+Adjusted for:  W1, W2                   Censoring model:   logistic regression
+Censoring:     time>=1, time>=2,        Probability limits:          [0.01, 1]
+               time>=3, time>=4; each
+               plan keeps every unit
+               observed
+Method:        longitudinal targeted
+               maximum likelihood
+               (LTMLE)
+==============================================================================
+                 estimate  std. error            95% CI  p-value  support
+------------------------------------------------------------------------------
+ate_regimen[       -0.133       0.027  [-0.186, -0.079]  <0.0001  experimental
+arm1 vs arm0
+@ t=4]
+==============================================================================
+What each plan assigns and who followed it to the end
+plan       followed   max weight   effective size   assigns
+------------------------------------------------------------------------------
+arm1   405 of 1,500          3.9              392   1 from baseline, held
+arm0   414 of 1,500          3.8              390   0 from baseline, held
+==============================================================================
+Notes:
+[1] No validation study covers this kind of fit, so cleverly marks
+    ate_regimen[arm1 vs arm0 @ t=4] experimental. The numbers are computed as
+    for a validated fit; read the interval with more caution. The full summary
+    gives the reason.
+[2] The interval of ate_regimen[arm1 vs arm0 @ t=4], a difference of two
+    proportions, is built from the two proportions' log-odds intervals, so it
+    need not be centred on the estimate. The p-value is the level at which the
+    interval would just reach the null value.
+regimen  horizon  time  n_followed  share_assigned_1  max_weight  effective_n  share_truncated  share_at_risk_below_bound  epsilon  converged
+   arm1        4     1         728               1.0    3.202426   687.176254              0.0                        0.0      NaN       True
+   arm1        4     2         608               1.0    3.366277   578.983795              0.0                        0.0      NaN       True
+   arm1        4     3         503               1.0    3.640006   481.298321              0.0                        0.0      NaN       True
+   arm1        4     4         405               1.0    3.891410   391.554014              0.0                        0.0      NaN       True
+   arm0        4     1         772               0.0    2.975346   735.949438              0.0                        0.0      NaN       True
+   arm0        4     2         626               0.0    3.279299   593.801903              0.0                        0.0      NaN       True
+   arm0        4     3         516               0.0    3.526749   488.690459              0.0                        0.0      NaN       True
+   arm0        4     4         414               0.0    3.808696   389.730853              0.0                        0.0      NaN       True
+arm1, arm0 nonfollowers 0.5013333333333333 0.49866666666666665
+finished hazard
