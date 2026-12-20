@@ -101,6 +101,7 @@ one() {
 case "$job" in
     gn|gs) source briefs/G-group.sh ;;
     evidence) source briefs/evidence.sh ;;
+    scale2-*) limit_s=$3; source briefs/H-ladder-2.sh ;;
     scale1)
         mkdir runs/review1
         one screen runs/review1/screen 120 reviews/C/screen.py
