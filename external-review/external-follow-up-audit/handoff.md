@@ -1087,6 +1087,12 @@ Authorize only [synthetic H2 reader controls](briefs/H-post-final.md) at 3e821de
 
 Early search d1983428daa finished four cases with five verified packets, worker and disk gone. Rank next. H1 p-edge through tilt, default R1 numeric in progress. [H supplement](briefs/H-supplement-design.md) 1a under preparation, no release. The R1 timing tree must be fully restored before live reading or pricing the next subset. Current short.sh differs from the initial quote. Preserve and verify the approved digest against its original SHA and use a fresh reviewed price for any subsequent order.
 
+### 20 Dec, 05:44 Pacific · fixed replay clearance
+
+The [validity review](reviews/validity-close-0535.md) found no new sampling trigger. Hospital overlap and marketing deployment qualifications and study distinctions are in 491a4552c16. [Independent preflight](reviews/R-serious-preflight.md) approves the [three public witnesses](briefs/R-serious-witness.md). Authorize serious-witness once at 52d0a6942a98dc0c4026ae4349c29050788779e2 for one hour with fresh prefix and standard launch checks. No prior attempt. Require return to reviewer for independent interpretation. Neither this nor the earlier recount constitutes a fresh simulation.
+
+Rank finished at 55f2310f505 with two completed pilots and three receipts, VM and disk removed. Trial reserved. H2 R1 numeric first live packet at 189a7a11e75. Keep until terminal comparison. Synthetic H2 reader and grouped pilot have different gates. The grouped pilot remains unreleased.
+
 ## Outstanding
 
 [Coverage review through EFA-048](reviews/protocol-gaps.md) distinguishes
