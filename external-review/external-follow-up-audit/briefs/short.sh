@@ -159,8 +159,10 @@ case "$job" in
         test "$(cat runs/R-verify/repeat-band.status)" = 0 ;;
     worked-check)
         mkdir runs/G-worked
+        one f-variance runs/F-core/variance 60 probes/F/core_variance.py
         one dvds runs/G-worked/dvds 300 probes/G/worked.py dvds
         one pension runs/G-worked/pension 1200 probes/G/worked.py pension
+        test "$(cat runs/F-core/variance.status)" = 0
         test "$(cat runs/G-worked/dvds.status)" = 0
         test "$(cat runs/G-worked/pension.status)" = 0 ;;
     core-check)
