@@ -127,12 +127,29 @@ group peak. The pilot did not measure concurrent throughput.
   startup, validation and transfer. A 150 s command cap and one private
   worker hour allow setup and review.
 
-## Next review
+## Paired eligibility checks
 
-Keep the original gate failure and every original artifact. The proposed
-[paired eligibility controls](briefs/R-bounds-control.md) isolate leverage,
-truncation and actual clipping. They require their own independent review
-and release. A new prospective brief would be needed to proceed with a
-different eligibility design. The draft worker checks pilot completeness
-and provenance but does not enforce a positive supported count. Its smoke
-cannot authorize production or override this hold.
+All [twelve fixed checks](runs/R-bounds/control.jsonl) passed at c0f36a849f1.
+The [worker](runs/wave-bounds-control.txt) used the [reviewed design](briefs/R-bounds-control.md)
+at d3163b6e94e86328f1248fd1da1f72c420abcbd8. Both outcome learners gave the
+same pattern. Every fit issued an interval. Four low-count fits used
+`sparse_arm_plugin` and eight used `influence_curve`. All seven
+mutation checks separated in each case. Neither auto nor mild clipping
+moved any fitted propensity. Tight clipping changed 1,000 rows per fit.
+
+| Profile | Automatic bounds | Mild (.05, .95) | Tight (.30, .70) |
+| --- | --- | --- | --- |
+| k = 125 | Supported | Experimental, truncation | Experimental, truncation |
+| k = 40 | Experimental, arm floor | Experimental, truncation and arm floor | Experimental, truncation |
+
+Only the four tight fits emitted a positivity warning, each naming half
+of the sample. The sparse case crossed above the effective-count floor
+when tightly clipped. The remaining truncation reason still restricted
+its label. Even mild bounds that did not change any prediction had a
+truncation reason. A measurable support response to the floor therefore
+exists independently of binding clipping.
+
+These fixed inputs supply zero draws to the pilot. The original gate
+failed and production remains on hold. Any prospective refinement must
+preserve all historical observations, keep experimental and supported
+denominators separate and enforce release in the worker.
