@@ -136,6 +136,7 @@ one() {
 case "$job" in
     gn|gs) source briefs/G-group.sh ;;
     gsummary) source briefs/G-summary.sh ;;
+    rmain-f6-*) export R_DEST="$dest"; exec "$py" -B -u probes/R/f6_worker.py "$root" "$SECONDS" "$@" ;;
     rmain-dose-*) export R_DEST="$dest"; exec "$py" -B -u probes/R/dose_worker.py "$root" "$SECONDS" "$@" ;;
     bounds-control)
         one bounds-control runs/R-bounds/control 150 probes/R/bounds_control.py "$2"
