@@ -6,11 +6,11 @@
 - PyPI version checked: 0.2.11 in A. All other probes used the pinned 0.2.11 source.
 - Machine: Windows 11 build 26300, 10 cores / 16 logical processors, 31.7 GiB RAM. Python 3.13.18, NumPy 2.5.5, pandas 3.1.2, SciPy 1.18.1, scikit-learn 1.10.0, CatBoost 1.2.10, LightGBM 4.7.0, PyArrow 26.0.1, polars 2.2.0, matplotlib 3.11.2. Native BLAS, MKL and OpenMP threads set to 1.
 - Continuation: Debian 12 x86-64, eight vCPUs, 32 GiB, one thread per numerical library. See [independent replay](external-follow-up-audit/runs/wave-hospital.txt), [hospital environment](external-follow-up-audit/runs/B1-1/packages.txt) and [pages](external-follow-up-audit/runs/wave-pages.txt) for separate package versions.
-- Time spent: about 1.5 hours for the initial pass, then 14 hours 22 minutes through 06:29 Pacific on December 20. The coverage table records which checks are complete and where work remains.
+- Time spent: about 1.5 hours for the initial pass, then 14 hours 31 minutes through 06:38 Pacific on December 20. The coverage table records which checks are complete and where work remains.
 
 ## Summary
 
-**112 confirmed findings** include 26 critical, 6 major, 65 moderate and 15 minor issues.
+**114 confirmed findings** include 26 critical, 7 major, 66 moderate and 15 minor issues.
 
 I would not rely on a `supported` label alone for a high-stakes decision. In two randomized cost examples with a true increase of 0.25, nominal 95% intervals covered 64% and 74% of the time, with no inference warning on any miss. Coverage on a Gaussian comparison was 95.6%. Other randomized examples exposed undercoverage with many predictors (74.38%) and with treatment benefits concentrated in a few sites (90.04%). The high-dimensional fit warns about narrow intervals in print, but its exported table retains support without that warning. At a low dose, a supported pointwise interval covered 93.28% across 16,000 fresh samples. Warnings identified other points. A survival analysis reported 12% relapse where its own fitted risk was 8%, and an equivalent recoding could give a supported effect modifier to a subgroup with no treatment variation. Across several methods, support extends beyond measured targets or settings, including bootstrap intervals based on three usable refits. At 200 usable refits, individual risks also inherit the evidence for a difference. A simultaneous band retains support after its seven-target family expands to ten. The missing-outcome sensitivity tool reports a positive validation reading outside the tested shifts. Custom functions of two measured risks also inherited support for intervals the cited studies never evaluated. Both point and longitudinal placebo tests passed on a density method excluded by the cited calibration study. Two sensitivity explanations can make confounding look less plausible than the calculations justify. On the checked examples, the point influence curve, fold separation, selected sensitivity formulas and several explicit refusals behaved as expected. The remaining scale, historical and option checks limit conclusions about other configurations.
 
@@ -48,6 +48,7 @@ I would not rely on a `supported` label alone for a high-stakes decision. In two
 | EFA-006 | S2 | confirmed | scale | DIAG | The first default assessment takes longer than a lightweight point fit |
 | EFA-019 | S2 | confirmed | seam | LEARN | Treatment pipelines crash under screening or user nesting, even without sampling weights |
 | EFA-020 | S2 | confirmed | scale | SENS | Continuous-time confounding replay enumerates impossible ties across all causes |
+| EFA-113 | S2 | confirmed | scale | POINT | A declared direct Riesz basis keeps every fold's unused sorted history |
 | EFA-007 | S3 | confirmed | seam | DOCS | Capabilities promises support for a Riesz ATE that reports experimental |
 | EFA-008 | S3 | confirmed | seam | DIAG | The adaptive trial assessment calls a model inventory a passed check |
 | EFA-009 | S3 | confirmed | seam | SENS | A survival E-value prompt offers a risk difference as the only choice for two risks |
@@ -113,6 +114,7 @@ I would not rely on a `supported` label alone for a high-stakes decision. In two
 | EFA-109 | S3 | confirmed | scale | POINT | The adaptive trial plan counts a full grid for every final lasso path |
 | EFA-111 | S3 | confirmed | seam | POINT | The dose-response memory error suggests changes that cannot reduce the density cost |
 | EFA-112 | S3 | confirmed | scale | DOCS | The published longitudinal worker equation omits a fixed memory term |
+| EFA-114 | S3 | confirmed | scale | POINT | A direct Riesz plan calls the full penalty grid an exact solve count |
 | EFA-013 | S4 | confirmed | seam | DOCS | Two examples print an outdated upper confidence limit |
 | EFA-044 | S4 | confirmed | seam | SUPPORT | Rounding makes a dose support floor appear smaller than itself |
 | EFA-065 | S4 | confirmed | seam | DOCS | The introductory assessment omits a deferred learner check |
@@ -131,7 +133,7 @@ I would not rely on a `supported` label alone for a high-stakes decision. In two
 
 **Finding map**
 
-E-001 → EFA-001 · D-001 → EFA-002 · C-001 → EFA-003 · A-003 → EFA-004 · G-001 → EFA-005 · H2-001 → EFA-006 · A-001 → EFA-007 · B3-001 → EFA-008 · B5-001 → EFA-009 · B6-001 → EFA-010 · C-002 → EFA-011 · G-002 → EFA-012 · A-002 → EFA-013 · B5-201 → EFA-014 · B3-201 → EFA-015 · R-101 → EFA-016 · B2-101 → EFA-017 · B3-101 → EFA-018 · C-101 → EFA-019 · H2-101 → EFA-020 · B6-101 → EFA-021 · B6-102 → EFA-022 · B6-103 → EFA-023 · D-002 → EFA-024 · F-001 → EFA-025 · F-002 → EFA-026 · F-003 → EFA-027 · D-004 → EFA-028 · D-006 → EFA-029 · R-102 → EFA-030 · R-103 → EFA-031 · R-104 → EFA-032 · D-003 → EFA-033 · D-005 → EFA-034 · D-007 → EFA-035 · D-008 → EFA-036 · D-009 → EFA-037 · D-010 → EFA-038 · D-011 → EFA-039 · D-012 → EFA-040 · R-105 → EFA-041 · R-106 → EFA-042 · R-107 → EFA-043 · R-108 → EFA-044 · R-109 → EFA-045 · R-110 → EFA-046 · R-111 → EFA-047 · R-112 → EFA-048 · D-013 → EFA-049 · R-113 → EFA-050 · D-014 → EFA-051 · D-015 → EFA-052 · D-016 → EFA-053 · E-002 → EFA-054 · E-003 → EFA-055 · D-017 → EFA-056 · D-018 → EFA-057 · D-019 → EFA-058 · D-020 → EFA-059 · D-021 → EFA-060 · D-022 → EFA-061 · C-102 → EFA-062 · C-103 → EFA-063 · E-004 → EFA-064 · A-101 → EFA-065 · A-102 → EFA-066 · A-103 → EFA-067 · C-104 → EFA-068 · C-105 → EFA-069 · C-106 → EFA-070 · C-107 → EFA-071 · A-104 → EFA-072 · A-105 → EFA-073 · A-106 → EFA-074 · D-023 → EFA-075 · D-024 → EFA-076 · D-025 → EFA-077 · D-026 → EFA-078 · G-003 → EFA-079 · G-004 → EFA-080 · G-005 → EFA-081 · G-006 → EFA-082 · R-X164-01 → EFA-083 · C-108 → EFA-084 · C-109 → EFA-085 · C-110 → EFA-086 · C-111 → EFA-087 · C-112 → EFA-088 · C-113 → EFA-089 · D-027 → EFA-090 · D-028 → EFA-091 · D-029 → EFA-092 · D-030 → EFA-093 · D-031 → EFA-038 · A-108 → EFA-094 · A-109 → EFA-095 · A-110 → EFA-096 · A-111 → EFA-097 · C-114 → EFA-098 · C-115 → EFA-099 · C-116 → EFA-100 · D-032 → EFA-101 · D-033 → EFA-102 · G-007 → EFA-103 · D-034 → EFA-104 · D-035 → EFA-105 · R-114 → EFA-106 · R-115 → EFA-107 · R-116 → EFA-108 · R-117 → EFA-109 · R-118 → EFA-110 · R-119 → EFA-111 · R-122 → EFA-112
+E-001 → EFA-001 · D-001 → EFA-002 · C-001 → EFA-003 · A-003 → EFA-004 · G-001 → EFA-005 · H2-001 → EFA-006 · A-001 → EFA-007 · B3-001 → EFA-008 · B5-001 → EFA-009 · B6-001 → EFA-010 · C-002 → EFA-011 · G-002 → EFA-012 · A-002 → EFA-013 · B5-201 → EFA-014 · B3-201 → EFA-015 · R-101 → EFA-016 · B2-101 → EFA-017 · B3-101 → EFA-018 · C-101 → EFA-019 · H2-101 → EFA-020 · B6-101 → EFA-021 · B6-102 → EFA-022 · B6-103 → EFA-023 · D-002 → EFA-024 · F-001 → EFA-025 · F-002 → EFA-026 · F-003 → EFA-027 · D-004 → EFA-028 · D-006 → EFA-029 · R-102 → EFA-030 · R-103 → EFA-031 · R-104 → EFA-032 · D-003 → EFA-033 · D-005 → EFA-034 · D-007 → EFA-035 · D-008 → EFA-036 · D-009 → EFA-037 · D-010 → EFA-038 · D-011 → EFA-039 · D-012 → EFA-040 · R-105 → EFA-041 · R-106 → EFA-042 · R-107 → EFA-043 · R-108 → EFA-044 · R-109 → EFA-045 · R-110 → EFA-046 · R-111 → EFA-047 · R-112 → EFA-048 · D-013 → EFA-049 · R-113 → EFA-050 · D-014 → EFA-051 · D-015 → EFA-052 · D-016 → EFA-053 · E-002 → EFA-054 · E-003 → EFA-055 · D-017 → EFA-056 · D-018 → EFA-057 · D-019 → EFA-058 · D-020 → EFA-059 · D-021 → EFA-060 · D-022 → EFA-061 · C-102 → EFA-062 · C-103 → EFA-063 · E-004 → EFA-064 · A-101 → EFA-065 · A-102 → EFA-066 · A-103 → EFA-067 · C-104 → EFA-068 · C-105 → EFA-069 · C-106 → EFA-070 · C-107 → EFA-071 · A-104 → EFA-072 · A-105 → EFA-073 · A-106 → EFA-074 · D-023 → EFA-075 · D-024 → EFA-076 · D-025 → EFA-077 · D-026 → EFA-078 · G-003 → EFA-079 · G-004 → EFA-080 · G-005 → EFA-081 · G-006 → EFA-082 · R-X164-01 → EFA-083 · C-108 → EFA-084 · C-109 → EFA-085 · C-110 → EFA-086 · C-111 → EFA-087 · C-112 → EFA-088 · C-113 → EFA-089 · D-027 → EFA-090 · D-028 → EFA-091 · D-029 → EFA-092 · D-030 → EFA-093 · D-031 → EFA-038 · A-108 → EFA-094 · A-109 → EFA-095 · A-110 → EFA-096 · A-111 → EFA-097 · C-114 → EFA-098 · C-115 → EFA-099 · C-116 → EFA-100 · D-032 → EFA-101 · D-033 → EFA-102 · G-007 → EFA-103 · D-034 → EFA-104 · D-035 → EFA-105 · R-114 → EFA-106 · R-115 → EFA-107 · R-116 → EFA-108 · R-117 → EFA-109 · R-118 → EFA-110 · R-119 → EFA-111 · R-120 → EFA-113 · R-121 → EFA-114 · R-122 → EFA-112
 
 ## Confidence scorecard
 
@@ -149,7 +151,7 @@ A “no” with insufficient evidence means I would withhold clearance. A journe
 | Collaborative TMLE | no | no independent coverage | search warning correct, width misdescribed, stale limits | partial | EFA-047, EFA-076, EFA-077, EFA-090 |
 | Adaptive TMLE, trial augmentation | with stated caveats | single shifted control law, experimental | model inventory, S6 learner and transformed interval wording | 600 × 20 cold, path lengths overstated | EFA-008, EFA-015, EFA-018, EFA-086, EFA-109 |
 | Conditional and EP learners | with stated caveats | one arm pair, experimental | explicit pair needed | linear contrast 1M × 100 and 100k × 1,000 L0, EP 1M × 300 | B2 |
-| Riesz estimation | no | arm count unavailable on checked call | guide conflicts with result and planning call | no | EFA-007, EFA-072 |
+| Riesz estimation | no | arm count unavailable on checked call | guide conflicts with result and planning call | 10k × 100 cold, 8.91 designs retained on a separate 1k case | EFA-007, EFA-072, EFA-113, EFA-114 |
 | Stochastic, shift and incremental policies | no | shift pilot and fixed policy comparisons | support ignores shift size and density resolution on T21 | shift and incremental 1M × 100 and 100k × 1,000 L0 | EFA-033, EFA-035 |
 | Exposure ranking | with stated caveats | order and retention checks only | budget note lacks candidate scope | 3,000 × 100 cold, 2,000 fits | EFA-110 |
 | Learned rules, ranking and targeting curves | no | fold value and score checks, gain uncertainty invalid through 300k | candidate order changes adjusted p-values | 1M × 300 | EFA-017, B2 |
@@ -4986,6 +4988,136 @@ Holding the code coefficients fixed, the printed equation gives 2,323,792,707 by
 
 ---
 
+### EFA-113: A declared direct Riesz basis keeps every fold's unused sorted history
+
+- **Severity:** S2
+- **Confidence:** confirmed
+- **Lens:** scale
+- **Area:** POINT
+- **Component:** `DirectRiesz(dictionary=Linear(...))`, default theorem tuning
+- **Location:** [src/cleverly/riesz/dictionary.py:440–463](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/riesz/dictionary.py#L440-L463) builds `knots = tuple(np.sort(train[:, c]) for c in positions)` before checking for a declared dictionary. [direct.py:223–250](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/riesz/direct.py#L223-L250) collects every fold and [direct.py:633–641](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/riesz/direct.py#L633-L641) keeps the tuple in the representer.
+
+**What is wrong.** Every continuous history column is sorted and copied
+for every training fold, including columns unused by a narrow fixed basis.
+With ten folds this stores nine full continuous histories in sorted order.
+
+**Why it is wrong.** [Declared bases read raw values](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/riesz/dictionary.py#L350-L388).
+The other reader, the appendix start, is [disabled under theorem tuning](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/riesz/min_distance.py#L972-L988).
+Each sort produces an independent float64 array. With V validation folds
+partitioning n rows, each row appears in V−1 training sets. For c continuous
+history columns, one tuple of fold dictionaries therefore holds exactly
+8 × c × n × (V−1) payload bytes in knots. This count needs neither equal
+fold sizes nor an RSS inference. The [memory description](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/riesz-tmle.md#memory)
+describes a maximum across fold problems. The [direct phase](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/riesz/_memory.py#L178-L206)
+has no term for this sum. The solver can process one fold at a time while
+the dictionaries for all folds remain live.
+
+**Reproduction.** The light hook records categorical widths, not knots.
+Subtracting 20 from 100 history columns and 285 from 355 gives 80 and
+70 sorted columns. Thus the pilot dimensions imply 57,600,000 and
+50,400,000 bytes per ten-fold tuple. These are 7.13 and 1.77 encoded
+design equivalents. Do not sum repeated construction calls. Here is the all-continuous check, trimmed to the storage calculation.
+
+```python
+import numpy as np
+import pandas as pd
+from sklearn.linear_model import LogisticRegression
+from cleverly import ATE, CausalStudy, PointTreatment
+from cleverly.bases import Linear
+from cleverly.riesz import DirectRiesz
+
+rng = np.random.default_rng(19)
+w = tuple(f"W{i}" for i in range(100))
+frame = pd.DataFrame(rng.uniform(-1, 1, (1000, 100)), columns=w)
+frame["A"] = rng.binomial(1, .5, len(frame))
+frame["Y"] = rng.binomial(1, .5, len(frame))
+effect = CausalStudy(frame, design=PointTreatment(
+    outcome="Y", treatment="A", adjustment=w)).identify(ATE())
+fit = effect.estimate(method="riesz_tmle", n_folds=10, random_state=0,
+    outcome_learner=LogisticRegression(max_iter=1000),
+    representer=DirectRiesz(dictionary=Linear(list(w[:5]))))
+ds = fit.stacks[0][0].direct.dictionaries
+print(sum(a.nbytes for d in ds for a in d.knots), 8 * len(frame) * 101)
+```
+
+The derived payload is 7,200,000 bytes versus an 808,000-byte full
+outcome design, or 8.91 designs. An implementation that creates knots
+only when the estimator needs them would require zero here.
+
+The [independent witness](external-follow-up-audit/probes/R/riesz_witness.py) ran from the audit directory at plans `bd20360ce5e00dad75c29140c263f2c332c7629f` via `bash briefs/short.sh riesz-witness "$REV"`. [Record one](external-follow-up-audit/runs/R-riesz-witness/replay.jsonl#L1) matched all 7,200,000 bytes by address union. All 1,000 buffers were independently owned. No buffer shared the data or histories. The alias control counted overlapping slices once. The 95 unused columns alone cost 6,840,000 bytes, or 8.47 full outcome designs. Both arms share one tuple. This comparison counts it once.
+
+The fit made no empirical-CDF or appendix-start calls. Removing the sorted arrays from a copy preserved every declared column and replayed representer value. The arrays could be rebuilt exactly from the retained histories and row indices. Changing them did affect the appendix helper and the separate default-basis control. Preserve those uses. All 720 solves here converged. The [independent challenge](external-follow-up-audit/reviews/R-riesz-result.md) accounts for the warning on the other example and the resulting supervisor exit 1. Both records were complete.
+
+**Impact.** This retained storage alone exceeds the §7 threshold of about eight designs in the all-continuous example. It grows with the number of folds even when the user selects only five variables. The mixed pilots stay below that threshold on sorted columns alone. No out-of-memory event, unsafe admission or incorrect result was observed.
+
+**Suggested fix.** Build the sorted values only for the default transform
+or an appendix start that needs them, preserve any public access lazily
+and include unavoidable live storage in sizing.
+
+**Related.** [X155-F5](library-audit-2026-12-06/findings/X155-F5.md)
+removed joint categorical tuples. This concerns sorted continuous columns.
+
+---
+
+### EFA-114: A direct Riesz plan calls the full penalty grid an exact solve count
+
+- **Severity:** S3
+- **Confidence:** confirmed
+- **Lens:** scale
+- **Area:** POINT
+- **Component:** `planned_fits` for direct Riesz with cross-validated theorem penalties
+- **Location:** [src/cleverly/riesz/engine.py:598–608](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/riesz/engine.py#L598-L608) counts `members * folds.n_folds * (inner + searched)` as “minimum-distance Lasso solves” without an upper-bound flag.
+
+**What is wrong.** The [exact flag](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/_planned_fits.py#L448-L460)
+says these are the fits made. A successful estimate can omit solves
+at the small-penalty end of a singular problem.
+
+**Why it is wrong.** [The path](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/riesz/min_distance.py#L576-L599)
+breaks before coordinate descent on the first unbounded problem, skipping
+all smaller penalties. [Selection](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/riesz/min_distance.py#L1022-L1042)
+assigns missing inner fits infinite loss and can choose a finite alternative.
+A boundedness check is work, but it does not solve the Lasso.
+
+**Reproduction.** The [seeded unit fixture](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/tests/unit/test_riesz_direct.py#L1466-L1479)
+asserts an infinite grid loss alongside a finite selected loss and
+convergence. This trimmed check adds a counter to the same input. The plan predicts 2 × 2 × 6 × 6 = 144
+representer solves. Expect fewer than 144 calls if the fixture follows
+the documented early exit.
+
+```python
+from unittest.mock import patch
+from sklearn.linear_model import LogisticRegression
+from cleverly import ATE, CausalStudy, PointTreatment
+from cleverly.datasets import make_binary_outcome
+from cleverly.riesz import min_distance
+
+frame = make_binary_outcome(n=300, seed=1)[0]
+effect = CausalStudy(frame, design=PointTreatment(
+    outcome="Y", treatment="A", adjustment=("W1", "W2", "W3"))).identify(ATE())
+kw = dict(method="riesz_tmle", n_folds=2, random_state=0,
+          outcome_learner=LogisticRegression(max_iter=1000))
+plan = effect.planned_fits(**kw)
+with patch.object(min_distance, "coordinate_descent",
+                  wraps=min_distance.coordinate_descent) as solve:
+    result = effect.estimate(**kw)
+print(plan.exact, sum(r.fits for r in plan.rows if r.role == "representer"),
+      solve.call_count)
+```
+
+The [independent witness](external-follow-up-audit/probes/R/riesz_witness.py) ran from the audit directory at plans `bd20360ce5e00dad75c29140c263f2c332c7629f` via `bash briefs/short.sh riesz-witness "$REV"`. [Record two](external-follow-up-audit/runs/R-riesz-witness/replay.jsonl#L2) showed an exact plan of 144 representer solves plus two outcome fits. Only 142 penalties reached a boundedness check. Two were rejected and two further slots were skipped entirely. There were 140 optimizer calls, including one unfinished call, and two outcome fits. All four selected outer fits converged. The [warning](external-follow-up-audit/runs/R-riesz-witness/replay.stderr) identifies an unfinished inner solve. The child exited zero and the supervisor exited 1 on stderr. No retry.
+
+The fixed penalty and Linear CV controls ran all four and 144 planned solves respectively. Linear used a redundant constant. It controls for absence of skips, without establishing full rank. See the [independent challenge](external-follow-up-audit/reviews/R-riesz-result.md).
+
+**Impact.** Even treating a rejected check as an attempted fit leaves two unvisited penalties. Users cannot treat the exact row as a count of realized solves. This discrepancy falls below the twofold threshold. No effect on the estimate was established.
+
+**Suggested fix.** Label the solve count an upper bound where a grid
+can stop early, or report the exact count of nominal grid slots separately.
+
+**Related.** The question arose while reconciling X155-F5's learner log.
+Its retention defect is separate.
+
+---
+
 ## Scale-envelope table
 
 For eight numeric routes, the primary measurements below use the [dedicated Linux ladder](external-follow-up-audit/H-L0-results.md#direct-measurements). L0 fits on five selected columns after receiving the full input. Each row gives the warm overhead slopes across n at 100 columns and across p at 100k rows. All eight reached both axis endpoints. For three with an additional joint endpoint the table gives its peak. Elsewhere the two peaks follow the two sizes in order. Read each GB figure as sampled absolute fit RSS in decimal units and the accompanying multiple as the rise above that repeat’s baseline divided by design bytes. This ratio cannot establish how many arrays coexisted. Plan agreement refers to learner counts, with separate cold and warm times in the linked records. Scope is limited to the specified target, learner and visit counts.
@@ -5002,7 +5134,7 @@ The [algorithm derivations](external-follow-up-audit/H-theory.md) give the dimen
 | Exposure ranking | repeated point fits, retained outputs and joint adjustment | — | [3,000 × 100 cold](external-follow-up-audit/R-res-early-pilots.md) | process 358 / 409 MB discard / keep | 2,000 / 2,000 in each | EFA-110 |
 | Linear conditional contrast | nuisance fits plus projection in basis width J | 1.050 / 0.191 | 1M × 100 and 100k × 1,000 L0 | 2.43 GB, 1.642× and 2.32 GB, 1.500× | 6 planned and observed | — |
 | EP | nuisance fits plus targeting, dense basis nJ | — | 1M × 300 | 7.55 GiB tree peak | 8/8 EP fits | — |
-| Direct Riesz dictionaries | tensor basis J^d entries per row if fully expanded | — | — | — | unjudged | EFA-007 |
+| Direct Riesz dictionaries | tensor basis J^d entries per row if fully expanded, sorted fold histories for declared bases | — | [10k × 100 cold](external-follow-up-audit/R-res-early-light.md) | 8.91 designs in retained knots at 1k × 100 | 144 planned vs 140 optimizer calls on a separate 300-row case | EFA-007, EFA-113, EFA-114 |
 | Incremental intervention | n rows per factor plus fits | 1.028 / 0.175 | 1M × 100 and 100k × 1,000 L0 | 2.71 GB, 2.018× and 2.33 GB, 1.500× | 4 planned and observed | — |
 | Capped continuous shift | n rows per shift plus fits | 1.068 / 0.327 | 1M × 100 and 100k × 1,000 L0 | 3.18 GB, 2.512× and 2.78 GB, 2.109× | 8 planned and observed | — |
 | Other stochastic interventions and policies | n per policy, multiply by quadrature nodes or draws if integrated | — | — | — | unjudged | — |
@@ -5814,7 +5946,7 @@ Run `python -B external-review/external-follow-up-audit/probes/R/variants.py` fo
 | X155-F1 | [Pilot](external-follow-up-audit/R-scale-pilot-results.md) Plan and fit refused 1,073,741,825 columns | Contrast also refused. [Narrow mean and contrast](external-follow-up-audit/R-res-early-fixed-results.md) both planned and fitted | — |
 | X155-F2 | [Pilot](external-follow-up-audit/R-scale-pilot-results.md) Both refused the declared 5,764,802-column tensor | Same refusal within a sieve. [Two-factor controls](external-follow-up-audit/R-res-early-fixed-results.md) fitted both ways | — |
 | X155-F4 | Related checks 2 passed, full replay unverified | Unverified | — |
-| X155-F5 | [Light pilot](external-follow-up-audit/R-res-early-light.md) At 10k × 100 the declared Riesz bases retained no joint category tuples | Codes and categories both checked. Larger replay open | — |
+| X155-F5 | [Light pilot](external-follow-up-audit/R-res-early-light.md) At 10k × 100 the declared Riesz bases retained no joint category tuples | Codes and categories both checked. Larger replay open. Continuous storage differs from the historical issue | EFA-113, EFA-114 |
 | X156-F1 | Related checks 4 passed, full replay unverified | Unverified | — |
 | X156-F6 | Related checks 11 passed, full replay unverified | Unverified | — |
 | X156-F8 | Related checks 19 passed, full replay unverified | Unverified | — |
@@ -5933,7 +6065,7 @@ The [study comparison](external-follow-up-audit/D-residual-results.md) accounted
 
 ### Independent review
 
-Each critical and major finding received independent review. See [E](external-follow-up-audit/reviews/E/README.md), [D](external-follow-up-audit/reviews/D.md), [C](external-follow-up-audit/reviews/C/README.md), [A](external-follow-up-audit/reviews/A.md), [G](external-follow-up-audit/reviews/G.md), [B5](external-follow-up-audit/reviews/B5-adjacent/) [H2](external-follow-up-audit/reviews/H.md) [R](external-follow-up-audit/reviews/R/recoding.txt), [C pipelines](external-follow-up-audit/C-continuation.md) and [H2 ties](external-follow-up-audit/H2-continuation.md). See also the [independent dose band checks](external-follow-up-audit/B6-review.md). The E review reran the two alarm cells and the normal comparator. The submitted probe, settings and primary records remain alongside each report.
+Each critical and major finding received independent review. The [direct Riesz review](external-follow-up-audit/reviews/R-riesz-result.md) includes the public replay and its warning. See [E](external-follow-up-audit/reviews/E/README.md), [D](external-follow-up-audit/reviews/D.md), [C](external-follow-up-audit/reviews/C/README.md), [A](external-follow-up-audit/reviews/A.md), [G](external-follow-up-audit/reviews/G.md), [B5](external-follow-up-audit/reviews/B5-adjacent/) [H2](external-follow-up-audit/reviews/H.md) [R](external-follow-up-audit/reviews/R/recoding.txt), [C pipelines](external-follow-up-audit/C-continuation.md) and [H2 ties](external-follow-up-audit/H2-continuation.md). See also the [independent dose band checks](external-follow-up-audit/B6-review.md). The E review reran the two alarm cells and the normal comparator. The submitted probe, settings and primary records remain alongside each report.
 
 The continuation includes independent reproductions for [three usable refits, EFA-024](external-follow-up-audit/reviews/D-bootstrap.md), [policy, ratio and survival scope, EFA-033 through EFA-038](external-follow-up-audit/reviews/D2.md), and [mediation ratios, EFA-041](external-follow-up-audit/reviews/R-mediation.md). For EFA-048 a separate worker ran the declared fourfold confirmation. The [fresh reviewer](external-follow-up-audit/reviews/X165-refute.md) checked the model and sampling argument and wrote an independent [recount](external-follow-up-audit/reviews/X165-recount.py). It reproduced the counts and exact cutoffs on GCP using the saved attempts. The reviewer did not refit the 16,000 draws. The design stops at confirmation.
 
