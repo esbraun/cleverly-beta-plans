@@ -333,3 +333,26 @@ for n, mode in [(400, 'indep'), (400, 'pos'), (400, 'neg')]:
 # m2.py: the heavy-weight Monte Carlo (n = 40-120, log-sd of w 1-2, 20,000 noise draws per design),
 #        comparing Var(eps_hat)/E[HC0] with 1/(1 - 2A + B), 1 + 2A - B and 1 + B.
 ```
+
+## Remediation (plan rev 3)
+
+| finding | adopted or rejected | section changed | reason, where not adopted as written |
+| --- | --- | --- | --- |
+| N-1 (a) | adopted | 4.2, 4.3, 4.6 | c_S = (Σw²h²)²/Σw⁴h⁴ (cluster sums when clustered) is the count for the clustered term and for K1 |
+| N-1 (b) | adopted for weighted fits; gap stated for unweighted | 4.3, 5.2, 5.3, 10 | Weighted fits read t(min(df_ref, c_S − 1)). Unweighted fits keep t(min(F1 df, c_lab − 1)), which D5 and D-F18-2 validated. The same argument would cap them at vs(h) − 1; 5d reads that variant exactly on S′ and reports it, without selecting it. Heavy-weight cells `W_heavy` and `W_heavy_cl` added to W as eligibility readings |
+| N-1 (c) | adopted | 4.1, 4.3, 5.2 | m = (1 + (1 + b)·B)/(1 − 2A + B): exact unbiased level at b = −1. On the review's designs b = 0 gives 1.0587 / 1.0424 / 1.0139, within 0.0002 of E[HC3]/E[HC0] and 0.003 of the refit jackknife. At w ≡ 1 it is (c + 1 + b)/(c − 1), above today's form by (2 + b)/(c(c − 1)), which is exact from S's records. A, B and c_S are recorded per arm, and 5d reports the first-order error |
+| N-2 | adopted | 2 (I2), 5.3, 5.4, 5.8, 9 (O-1) | C-c lists its seven laws by kind (strata, share3, share/crd); its other kinds are read on C-a's and C-b's laws. J = 9 added and J = 39 dropped from C-a/C-b (no keys there; C-e covers the threshold). J = 5 and 7 are band forecasts, named in `select.json`. The cluster jackknife is **not** fitted: its 40 keys move to Regen, because no multiplier candidate selects it and it costs J refits a draw. Re-costed with replays at 0.025 s each: C about 56 (cap 65), step 5 about 107 (cap 125). The descoping order is declared, and saves about 22 |
+| N-3 | adopted as card O-5 | 4.1, 5.6 step 1, 6.4, 9 | Recommended: fix b at 0. Both b-margin options land on b = 0 on dev, and its narrowest shape is no clustered term (1.0104) |
+| S-new-1 | adopted | 5.6 step 1 (i) | Unit: reds I1, I3, I5, I6, I7, I9, counted once each |
+| S-new-2 | adopted | 5.2 | The trace-expectation witness on a moderate design, tolerance 0.005, plus a b = −1 exactness witness at heavy weights and the library's own refit |
+| S-new-3 | adopted | 5.6 step 1 (d), 7 | Eligibility caps the sized sparse-arm-support run at 28 core-hours, twice the declared |
+| S-new-4 | adopted | 5.5 | Block C reads the few-cluster rule's shown-coverage floor, and an SE/SD floor only where the reference is not a small-df t. The sparse-arm witness keeps the 0.92 coverage bar, with the reason. Its SE-ratio clause was dropped |
+| S-new-5 | adopted (label) | 2.1, 4.3, 5.2, 8 item 2 | Contrasts of regimes that share rows are labelled. Disjoint ones go through C3 |
+| S-new-6 | adopted | 5.7, 6.2, 6.4, 9 (O-4 note) | N_max is derived from cost (7 core-h a cell), and its setting with the held numbers in view is disclosed. 5.7 now reads "once more". The scale cells' filed forecasts read fresh pilots alone (5 × 1,200), which is costed |
+| S-new-7 | adopted as card O-6 | 2.1, 9 | Recommended: label below F. The table is written for that option |
+| S-new-8 | adopted | 4.1, 4.3 | "the unbiased level"; the weighted HC2 is named as a different quantity |
+| S-new-9 | adopted | 4.3, 5.2 | R_a excludes the Q-term and the P(A = 1) term; the ATT witness is on a weighted design |
+| m-new-1 | adopted | 4.2, 5.2, 10 | |
+| m-new-2 | adopted | 6.3 | |
+| m-new-3 | adopted | 5.4 | |
+| m-new-4 | adopted | 4.2, 5.8 | |

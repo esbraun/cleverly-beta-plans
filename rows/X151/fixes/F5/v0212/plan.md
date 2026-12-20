@@ -1,6 +1,6 @@
 # X151-F5 in 0.2.12: re-select the arm-leverage multiplier on the calibrated SE
 
-Rev 2, 2026-12-20
+Rev 3, 2026-12-20
 
 Plan only. No library code changes here, and no study draws beyond the cheap re-reads in `probes/`.
 
@@ -100,7 +100,7 @@ not claimed as "Selection".
 | # | item | evidence | mechanism | handled by |
 | --- | --- | --- | --- | --- |
 | I1 | Few-cluster over-width | `tests/canonical/few_cluster_floor_stacked/properties.csv`, `t_reference` positives: median SE ratio 1.34-1.52 (equal10) and 1.43-1.70 (unequal_informative) at J = 4-10; `stacked_d5_estimated` to 1.57-1.67 at J = 4-9; the `*_fixed_bounds` rows 1.80-2.48 (shown to 3.71 at J = 4; they hold no ledger key, but the regeneration moves them); 1.18-1.20 at J = 20; 1.09 at J = 39; shown coverage 0.96-0.99. Pre-F5 0.93-0.99 (progress 12-13 15:40Z). Property shards P0-P11: 1.21-1.42 at J ≤ 10 | κ = 2.42 was selected by D6 on ~100-cluster laws. At few clusters the reference already reads F1's t(K_eff − 2); κ/c_fac prices that small-count t term again. The refit of 25 draws a cell showed the multiplier is the whole jump (median ×1.70 at equal10 J = 8) | **Selection** (clustered shape and κ, block C) |
-| I2 | Few-cluster controls and floor routes | 313 + 85 + 46 + 16 property keys; `iid_t_control`, `deflated_control`, `cluster_jackknife` candidates fail because the positive they are read against is over-wide | follows from I1 | **Regen**, after I1 |
+| I2 | Few-cluster controls and floor routes | 313 + 85 + 46 + 16 property keys; `iid_t_control`, `deflated_control`, `cluster_jackknife` candidates fail because the positive they are read against is over-wide | follows from I1. The 40 floor-stacked candidate keys (20 `cluster_jackknife`, 16 `reference_for_cluster_jackknife`, 4 pooled) read the jackknife's coverage gain over the reference (`few_cluster_floor.candidate_rule`, S7); block C does not fit the jackknife (5.3) | **Regen**, after I1 |
 | I3 | Q3 package floors | `few_cluster_point_estimands/point-floors.csv` raises 62 keys (up to 30-40 clusters) on IID-control reds alone. Strict xfail `test_the_package_tables_are_the_floor_table` (`tests/unit/test_few_cluster_point_estimands_record.py:150`), pinned by `test_every_raise_over_the_package_tables_is_over_width` (:201) | follows from I1; positive SE ratio past the clause-2 ceiling 1.20 | **Regen**: re-derive the floor table; if no key is raised, remove the xfail and the pin; else re-declare the package floors |
 | I4 | F5-owned strict xfails: **10** on the branch | `test_few_cluster_floor_design.py:1377, 1768, 2376`; `test_few_cluster_floor_stacked_design.py:289`; `test_few_cluster_arm_means_design.py:684`; `test_fold_training_floor.py:62`; `test_few_cluster_fold_variance_design.py:744, 771`; `test_few_cluster_point_estimands_record.py:150` (I3); `test_rm19_one_sided_increment_diagnostic.py:1318` (reads the regenerated `tests/canonical/drtmle/replicates.parquet`). Pins: `test_few_cluster_floor_design.py:1837`, `test_few_cluster_point_estimands_record.py:201` | each reason names a value moved by F5's widening (boundary SE-ratio SD 0.18, routes, the 3.63-SD witness). The two witness xfails (`arm_means_design.py:684`, `floor_stacked_design.py:289`) **fit live**: `_se_over_sd()` reads under 3.0 today against the 3.63 their reasons cite | **5e** for the two live witnesses (they flip when the constants change, so 5e re-runs and re-declares them); **Regen** for the other eight (section 8 item 7) |
 | I5 | Clustered-unequal-cvtmle | `cluster_robust_fold_evaluated_cluster_covariate` SE ratio 1.05-1.11 and its IID control (progress 12-13 16:40Z) | κ at moderate cluster counts | **Selection** (block C reading on its own clause), or Route if F5's share is below its excess |
@@ -129,7 +129,7 @@ with the reason text widened to say the correction is not derived for this estim
 
 | composition | what the clever covariate reads | decision | witness |
 | --- | --- | --- | --- |
-| regimes (static and dynamic, deterministic) | 1{A = d(W)} / g(d(W) ∣ W): an arm indicator | **corrected**: c_fac and c_lab on the rows that follow the regime; contrasts by C3 | a static regime equal to arm 1 gives exactly the arm-mean factor and label; a dynamic regime on a sparse arm gives a factor that differs from both arms' |
+| regimes (static and dynamic, deterministic) | 1{A = d(W)} / g(d(W) ∣ W): an arm indicator | **corrected** for a regime mean (c_S and c_lab on the rows that follow the regime) and for a contrast of regimes that share no row on the fit (C3). **Labelled** for a contrast of regimes that share rows: C3 has no cross-term for covarying residual parts (4.3) | a static regime equal to arm 1 gives exactly the arm-mean factor and label; a dynamic regime on a sparse arm gives a factor that differs from both arms'; two static regimes give the ATE's factor; two dynamic regimes sharing most rows give a labelled contrast |
 | learned rule | the indicator of a rule learned across folds | **labelled** (count: rows that follow the rule in the evaluation folds) | a sparse-arm fit labelled; a balanced fit not |
 | policies (stochastic) | π(A ∣ W) / g(A ∣ W), not an indicator | **labelled** (count: arms with policy mass) | as above |
 | incremental | the odds-shift ratio over every arm | **labelled** (count: every arm) | as above |
@@ -138,9 +138,11 @@ with the reason text widened to say the correction is not derived for this estim
 | treatment_observation | arm weight divided by P(Δ_A = 1 ∣ W) | **labelled** (count: rows with A = a observed) | as above |
 | intermediate value (controlled direct effect at Z = z) | arm weight divided by P(Z = z ∣ A, W) | **labelled** (count: rows with A = a and Z = z) | as above |
 | non-discrete treatment | a density ratio; no arm, so no row count | **exempt**: the label's trigger and the factor's count are both arm row counts, which do not exist here. Documented as out of the correction's scope in `inference.md` | a docs test that the scope sentence names it |
-| longitudinal engines | sequential regressions; no `with_arm_leverage` call | **exempt** for 0.2.12: no arm-count derivation for a sequential fluctuation. Documented as above | as above |
+| longitudinal engines | sequential regressions over discrete treatments, with arm row counts at every time; no `with_arm_leverage` call | **labelled** (card O-6, recommended option): the count is the smallest number of rows that follow the arm or regime history through any time. The correction is not derived for a sequential fluctuation, which is the MSM situation | a sparse-history LTMLE fit labelled at the time its count falls under F; a balanced fit not; a mutation that skips the engine fails |
 
-The labels change verdicts only on sparse fits in the studies of these compositions. Step 7's
+The longitudinal row is card O-6's; the table is written for its recommended option, and under the
+other option the row reads "exempt, documented". The labels change verdicts only on sparse fits in
+the studies of these compositions, the longitudinal studies included. Step 7's
 regeneration reads them; none is selected here.
 
 ## 3. How R1s moves the multiplier's inputs
@@ -197,25 +199,31 @@ often a third of c_lab. Review 1's re-read (`k1share.py`, in the review) finds t
 
 ### 4.1 The allowance b, on the calibrated SE
 
-Theory (`../plan.md` 6b.2): the fluctuation's residuals are shrunk by their leverage, so the plug-in
-variance has relative bias −1/c. HC2 (factor 1 + 1/c, b = −1) removes that bias. HC3 (1 + 2/c,
-b = 0) is also the delete-one jackknife and covers the second-order term (the negative correlation
-of V̂ with |error| that D3 showed). b > 0 was an empirical allowance for learner shrinkage. R1s
-fixes the variance's level on every level set and, by Cauchy-Schwarz across level sets, is exact
-with one level set and conservative with more (F18 plan section 3). It does nothing about residual
+Theory (`../plan.md` 6b.2, made exact for weights in 4.3): the fluctuation's residuals are shrunk
+by their leverage, so the plug-in variance has relative bias −(2A − B), which is −1/c on an
+unweighted fit. The factor 1/(1 − 2A + B), c/(c − 1) unweighted, removes that bias exactly: this
+plan calls it **the unbiased level** (b = −1). The jackknife level (b = 0; HC3, 1 + 2/c to first
+order unweighted) adds about B, and covers the second-order term (the negative correlation of V̂
+with |error| that D3 showed). b > 0 was an empirical allowance for learner shrinkage. R1s fixes the
+variance's level on every level set and, by Cauchy-Schwarz across level sets, is exact with one
+level set and conservative with more (F18 plan section 3). It does nothing about residual
 shrinkage, so the leverage term is still needed. It does cover what b > 0 was for.
 
-Grid: b ∈ {−1, −0.5, 0, 1}. b = −1 is the HC2 level. It was short on D3 (hc2t, `../plan.md` 6b.2),
-but D3 had no level calibration. b = 1 is the margin above HC3.
+Grid: b ∈ {−1, −0.5, 0, 1}. b = −1 was short on D3 (hc2t, `../plan.md` 6b.2), but D3 had no level
+calibration. b = 1 is the margin above the jackknife. Whether b is selected from the grid or fixed
+at 0 is card O-5; this plan is written for its recommended option, b fixed at 0, with the other
+values read and reported.
 
 ### 4.2 The clustered term
 
-The cluster-summed variance has Satterthwaite df near c_fac (`../plan.md` 6b.3), so its t penalty
-over z is about κ/c_fac with κ = (z² + 1)/2. The shipped reference is t(df_ref) with df_ref =
-min(F1 df, c_lab − 1), and it already carries a penalty of about κ/(df_ref + 1). The t term the
+The cluster-summed variance has Satterthwaite df near its count (`../plan.md` 6b.3), so its t
+penalty over z is about κ/c with κ = (z² + 1)/2. In this section c_fac is that Satterthwaite count:
+today's c_fac (vs_cl) on an unweighted fit, and c_S of 4.3 on a weighted one (they agree at
+w ≡ 1). The shipped reference is t(df_ref) with df_ref = min(F1 df, c_lab − 1) (capped at c_S − 1
+on a weighted fit, 4.3), and it already carries a penalty of about κ/(df_ref + 1). The t term the
 reference does not carry is therefore κ(1/c_fac − 1/(df_ref + 1))₊. That is the only derived form.
-Its pieces are all on the record (c_fac, c_lab and the shipped df), so it is read exactly on block
-S, with no refit.
+Its pieces are all on the S records (c_fac, c_lab and the shipped df), so it is read exactly on
+block S, with no refit.
 
 | id | term added to 2 + b in the numerator over c_fac | status | where it differs |
 | --- | --- | --- | --- |
@@ -230,20 +238,20 @@ measured scale on it.
 **Continuity at 40 clusters.** F1 sets a reference only below `FEW_CLUSTER_THRESHOLD` = 40
 (`cluster.py:1603-1610`, `_inference_status.py:149`). Under K1 the reference and the variance
 term trade the same penalty: at J = 39 the reference is about t(37) and the term about
-κ(1/c_fac − 1/38); at J = 40 the reference is t(c_lab − 1) and the term κ(1/c_fac − 1/c_lab). The
-quantile falls by about κ·(1/38) in variance units and the term rises by about the same amount, so
-the half-width is continuous to first order: with q² ≈ z²(1 + κ/(df_ref + 1)), m·q² is about
-1 + (2 + b + κ)/c_fac whatever df_ref is. K0 and T do jump, with the reference: their width falls by
-about κ/(2·38), some 3%, between 39 and 40 clusters. Block C reports widths at J ∈ {36, 39, 40, 44}
-for every shape (5.3).
+κ(1/c_fac − 1/38); at J = 40 the reference is t(c_lab − 1) and the term κ(1/c_fac − 1/c_lab). With
+q² ≈ z²(1 + κ/(df_ref + 1)), m·q² is about 1 + (2 + b + κ)/c_fac whatever df_ref is, so the
+half-width is continuous to first order. That holds only where the K1 term is positive on both
+sides of 40 (df_ref + 1 > c_fac at J = 39). Where it is zero, the width carries κ/(df_ref + 1), not
+κ/c_fac, and does move with the reference. K0 and T jump with the reference: their width falls by
+about κ/(2·38), some 3%, between 39 and 40 clusters. Block C's widths at J ∈ {36, 39, 40, 44} decide
+it for every shape (5.3).
 
 **The F1-only form.** A term that subtracts only F1's t, κ(1/c_fac − 1/(F1 df + 1))₊, keeps K0 where
-F1 sets no reference. On S its verdicts are
-bracketed by K1 (its lower end) and by "K1 where F1 binds, K0 elsewhere" (its upper end). On the
-dev re-read the two ends give the same verdict on every bar at κ = 2.42 and every b; at κ = 1.21 they
-differ only at b = −1, where the lower end fails the contrast stratum (0.9499, 99% lower 0.934)
-(**exploratory**, `out/sel2_160.txt`, shapes `rt` and `k1hi`). It is not derived and is not a
-candidate.
+F1 sets no reference. On S its verdicts are bracketed by K1 (its lower end) and by "K1 where F1
+binds, K0 elsewhere" (its upper end). On the dev re-read the two ends give the same verdict on
+every bar at κ = 2.42 and every b; at κ = 1.21 they differ only at b = −1, where the lower end fails
+the contrast stratum (0.9499, 99% lower 0.934) (**exploratory**, `out/sel2_160.txt`, shapes `rt`
+and `k1hi`). It is not derived and is not a candidate.
 
 **K2 (the factor reads the row count where F1 sets a reference)** is not a candidate. It has no
 derivation (its premise, that F1's CV3-type V3 carries the cluster-level leverage, is read from
@@ -253,32 +261,61 @@ chosen b, only as an input to card O-2.
 
 **The sparse-arm few-cluster witness.** K1 removes most of κ exactly where clusters are few, so a
 sparse arm at few clusters is where K1 could under-cover. Block C adds a law with a sparse treated
-arm (c_lab near F, treatment varying within clusters) at J ∈ {6, 10, 20}. Its pass condition is
-the clause-1 reading of the few-cluster rule on the arm mean and the ATE (coverage 99% lower end
-≥ 0.92 and SE-ratio 99% lower end ≥ 0.92, n ≥ 200 supported fits). A candidate that fails it is
-not eligible (5.6).
+arm (c_lab near F, treatment varying within clusters) at J ∈ {6, 10, 20}. Its pass condition is the
+sparse-arm claim's coverage bar on shown fits: 99% Clopper-Pearson lower end ≥ 0.92 on the arm mean
+and on the ATE, each with n ≥ 200 supported fits. It reads coverage only: at a small-df t reference
+the few-cluster rule's own claim is coverage, and an SE ratio there reads the quantile as width
+(5.5). The law is chosen so that at least half its J = 6 fits are supported; if the smoke finds
+fewer, J = 6 runs 2,400 draws a block. A candidate that fails the witness is not eligible (5.6).
 
 ### 4.3 The factor counts: derived forms in place of two conservative bounds
 
 F5's plan (6b.7 item 3) chose two **conservative bounds** in place of derived counts. Both now show
 up as over-width reds (I6, I8, I9). Both are replaced by one derived factor.
 
-**Weighted fits (C2).** For an arm with clever covariate h and observation weights w, write
-S = Σwh², A = Σw³h⁴/(S·Σw²h²) and B = Σw²h⁴/S². From E[ê²] = σ²(1 − 2wh²/S + h²Σw²h²/S²), the
-plug-in (HC0) variance has relative bias −(2A − B). Dividing each residual by (1 − ℓᵢ)², with
-ℓᵢ = wᵢhᵢ²/S, multiplies HC0 by 1 + 2A to first order (the weighted delete-one jackknife). So:
+**Weighted fits (C2).** For an arm with clever covariate h and observation weights w, under a
+one-parameter fluctuation (ε̂ = Σwhe/Σwh²), write S = Σwh², T = Σw²h², A = Σw³h⁴/(S·T) and
+B = Σw²h⁴/S². Under homoskedastic residuals E[êᵢ²] = σ²(1 − 2wᵢhᵢ²/S + hᵢ²T/S²) exactly, so
+E[HC0] = σ²(T/S²)(1 − 2A + B), while Var(ε̂) = σ²T/S². Hence:
 
-- HC2, unbiased to first order: 1 + 2A − B;
-- HC3, the jackknife: 1 + 2A, which sits above the truth by B.
+- **the unbiased level** is 1/(1 − 2A + B), exact in expectation at any weights;
+- the jackknife level (HC3, and the delete-one refit jackknife) multiplies HC0 by 1 + 2A to first
+  order, about B above the unbiased level;
+- dividing ê² by 1 − ℓᵢ (ℓᵢ = wᵢhᵢ²/S), the weighted HC2, multiplies HC0 by about 1 + A. It is
+  unbiased only at w ≡ 1, so the plan does not use that name.
 
-The factor is therefore m = 1 + 2A + b·B: b = −1 is the unbiased level and b = 0 the jackknife, as
-in the unweighted case, and b counts margin in units of B, the first-order gap between them. At
-w ≡ 1, A = B = 1/vs and m = 1 + (2 + b)/vs, today's factor. The clustered term divides by
-c_B = 1/B, which equals c_fac at w ≡ 1; on a clustered fit A and B are computed over clusters from
-the cluster-summed terms, as vs_cl is today. The label count c_lab and the df are unchanged.
+The factor is
 
-Plugging the bias count c_w = 1/(2A − B) into 1 + (2 + b)/c_w instead gives 1 + 2(2A − B) at b = 0,
-which is not the jackknife; it coincides with the derivation only at w ≡ 1.
+m = (1 + (1 + b)·B) / (1 − 2A + B), plus the clustered term of 4.2.
+
+b = −1 is the unbiased level, exactly. b = 0 is (1 + B)/(1 − 2A + B). On review 2's three n = 400
+designs (`m2b.py`, exact trace expectations) that matches E[HC3]/E[HC0] within 0.0002 (1.0587,
+1.0424, 1.0139) and the refit jackknife within 0.003 (1.0560, 1.0398, 1.0115), while 1 + 2/vs on
+h (today's form with w ignored) and 1 + 2(2A − B) (the bias count in HC3 form) miss by 0.02-0.04. At
+heavy weights (A = 0.36-0.41, `m2.py`) a first-order form fails: 1 + 2A − B read 1.47-1.53 against
+a Monte Carlo truth of 1.91-2.15, while 1/(1 − 2A + B) matched it within 1-2%. b counts margin in
+units of B over the unbiased level.
+
+At w ≡ 1, A = B = 1/c and m = (c + 1 + b)/(c − 1). That exceeds today's 1 + (2 + b)/c by
+(2 + b)/(c(c − 1)): 0.005 at c = 20 and 0.1 at c = 5 (b = 0). Every candidate moves by that much.
+It is exact from S's records, because A = B = 1/c_fac on an unweighted fit, and the probe numbers in
+this plan still use today's first-order form.
+
+**The count for the t term and the df.** The weighted plug-in Σw²h²ê² has Satterthwaite df
+**c_S = (Σw²h²)²/Σw⁴h⁴**, the Kish count of w·h (cluster sums on a clustered fit). That is today's
+c_fac on a weighted fit (the bound vs on h = w/g), and it equals vs(h) at w ≡ 1. Neither 1/A nor 1/B
+is a df: on review 2's designs c_S is 4.7, 25.9 and 41.8 where 1/B is 57-132 (`m2c.py`). So:
+
+- the clustered term and K1 read c_S as their c_fac (4.2);
+- on a fit with observation weights the reference is t(min(df_ref, c_S − 1)). Today's factor
+  1 + 2/vs(w·h) (1.43 on review 2's first design, against C2's 1.059) covers that small df without
+  being designed to. C2 removes the excess, so the df must carry the penalty;
+- on an unweighted fit the reference stays t(min(F1 df, c_lab − 1)), which D5 and D-F18-2 validated.
+  The same Satterthwaite argument would cap it at vs(h) − 1. This plan does not close that gap.
+  5d reads the capped variant on S′ (exact from the records), reports it, and does not select it.
+
+Block W's heavy-weight cells (5.3), with c_S of 5-15 at c_lab in the hundreds, are where C2 and the
+df cap are tested on coverage.
 
 **Contrasts (C3).** A contrast's IC is a sum over the arms it reads, Σ_a γ_a·IC_a, with γ_a the
 delta-method gradient on the contrast's interval scale: ±1 for a difference; ±1/μ_a for a log
@@ -286,14 +323,21 @@ risk ratio; the log-odds gradient 1/(μ_a(1 − μ_a)) for an odds ratio; the gr
 in every arm mean they read; and only the two named arms for a multi-arm `ate[a vs b]`. Each arm's
 leverage acts on its own residual part. So the factor is
 
-m = 1 + Σ_a s_a·(2A_a + b·B_a + K_a), with s_a = γ_a²·R_a / Σ_a′ γ_a′²·R_a′,
+m = 1 + Σ_a s_a·(m_a − 1), with s_a = γ_a²·R_a / Σ_a′ γ_a′²·R_a′,
 
-where R_a = Σ_{i in a} w_i²h_i²ε̂_i² is arm a's residual (leverage-shrunk) part of the IC variance,
-computed in the library from h and the targeted residuals, and K_a the clustered term at arm a's
-counts. With one arm, s = 1 and m is the arm's factor. Each arm's count keeps the
-`LEVERAGE_FACTOR_COUNT_MIN` floor. The ATT's and ATC's pooled column is a contrast of the same form,
-with the control arm's weight g/(1 − g) in h. The label and the df still read the minimum c_lab over
-the arms.
+where m_a is arm a's factor above (its own A_a, B_a, c_S,a and clustered term), and R_a =
+Σ_{i in a} w_i²h_i²ε̂_i² is arm a's residual (leverage-shrunk) part of the IC variance, computed in
+the library from h and the targeted residuals. R_a reads only residual parts. The plug-in Q-term,
+and for the ATT and ATC the term from estimating P(A = 1), are not leverage-shrunk and are left out,
+as for the arm means. With one arm, s = 1 and m is the arm's factor. Each arm's count keeps the
+`LEVERAGE_FACTOR_COUNT_MIN` floor. The ATT's and ATC's pooled column is a contrast of this form, with
+the control arm's weight g/(1 − g) in h. The label and the df still read the minimum c_lab over the
+arms.
+
+The shares assume arms with disjoint rows, so that their residual parts do not covary. Arm contrasts
+and contrasts of static regimes satisfy that. Two dynamic regimes share every row where
+d₁(W) = d₂(W), and their parts covary through a cross-term the formula lacks. Such contrasts are
+labelled (2.1), not corrected.
 
 A share built from the arms' `se_ic` (se₁²/(se₁² + se₀²)) would include each arm's plug-in Q-term and
 drop Cov(IC₁, IC₀), so it estimates a different quantity. The records must carry s_a, which is why
@@ -321,12 +365,14 @@ EY1 fits have c_lab ≥ 40; none has c_lab ≥ 80) (**exploratory**, `out/sel2_4
 
 ### 4.6 The route
 
-1. Keep m = 1 + 2A + b·B + clustered term, contrasts by C3, and t(min(F1 df, c_lab − 1)).
-2. The derived counts C2 and C3 replace the two bounds. They are F5's own derivations, made exact
-   in 4.3; the bounds were stand-ins for them and are the cause of I6 and part of I8 and I9. They
-   are not a selection factor: theory fixes them.
+1. The factor is m = (1 + (1 + b)·B)/(1 − 2A + B) plus the clustered term at c_S, with contrasts by
+   C3. The reference is t(min(F1 df, c_lab − 1)), capped at c_S − 1 on a weighted fit.
+2. The derived forms C2 and C3 replace the two bounds. They are F5's own derivations, made exact in
+   4.3. The bounds were stand-ins for them and are the cause of I6 and of part of I8 and I9. They are
+   not a selection factor, because theory fixes them. Block W's heavy-weight cells test them before
+   anything ships.
 3. The clustered shape and κ are selected from {K0, T, K1} (4.2) by the rule of 5.6.
-4. b, then F, F_att and F_is are re-selected on the calibrated SE by the same rule.
+4. b follows card O-5. F, F_att and F_is are then re-selected on the calibrated SE by the same rule.
 5. k_min = 20 is re-read under the final constants on the same draws.
 
 ## 5. The selection study (D-F5-12)
@@ -339,8 +385,8 @@ and, for a MOVER difference, its arms' records. The D-F18-2 records hold all of 
 (`../../F18/d1/d1_select.py`, `_read`). `probes/parity.py` rebuilds every record's interval from
 them (section 1), and `probes/reread.py` re-reads all 22,200 dev draws at k20 with parity 2.8e-16.
 
-What the D-F18-2 records lack: each arm's A, B and residual part R_a (C2 and C3), and the row
-factor count of a clustered fit. K1 needs nothing new.
+What the D-F18-2 records lack: each arm's A, B, c_S and residual part R_a (C2 and C3), and the row
+factor count of a clustered fit. K1 needs nothing new on an unweighted fit, where c_S is c_fac.
 
 ### 5.2 Library work before any draw (step 5a)
 
@@ -348,54 +394,83 @@ On `claude/x151-f18-calibrated-g`, with today's defaults unchanged:
 
 - Module constants for the candidates: `CLUSTER_ARM_SHAPE` ("bracket", "transfer", "reference")
   replacing `CLUSTER_ARM_TRANSFER`. Remove `CLUSTER_ARM_TRANSFER` and `CLUSTER_ARM_LABEL` in 5e if
-  the selection drops them (no aliases). C2 and C3 replace the bounds outright behind one switch
-  that 5e deletes.
-- `LeverageCorrection` stores each arm's A, B, R_a and s_a, and the row factor count, so every
-  record carries them.
+  the selection drops them (no aliases). C2, the df cap and C3 replace the bounds outright, behind
+  one switch that 5e deletes.
+- `LeverageCorrection` stores each arm's A, B, c_S, R_a and s_a, and the row factor count, so every
+  record carries them, and 5d can report each fit's first-order error.
 - Unit tests with nonzero witnesses:
-  - **C2 against a numerical delete-one refit.** On a weighted law with a sparse arm and heavy
-    weights, refit the weighted fluctuation with each row deleted and form the weighted jackknife
-    variance. Its ratio to HC0 must equal 1 + 2A to the first-order tolerance, and the law is
-    chosen so that 1 + 2/vs (today) and 1 + 2(2A − B) (the bias count in the HC3 form) both fall outside it. The
-    same check on an ATT with a sparse control arm covers the pooled column.
-  - **C3.** One arm gives s = 1 and today's factor; unequal shares give a factor between the arms'
-    own; a mutation that swaps the arms' residual parts fails; a log-RR witness reads γ_a = 1/μ_a.
+  - **C2, exact expectations.** On a moderate-weight design (n = 400, A ≈ 0.02-0.03, A/B ≥ 1.4,
+    like review 2's first design: A 0.0282, B 0.0175), compute E[HC0], E[HC3], the delete-one refit
+    jackknife and Var(ε̂) by traces, as `m2b.py` does. The library's b = 0 factor must lie within
+    0.005 of both E[HC3]/E[HC0] and E[JK]/E[HC0]. On that design 1 + 2/vs(h) and 1 + 2(2A − B) miss
+    by at least 0.019, so a mutation to either fails. The b = −1 factor must equal
+    Var(ε̂)/E[HC0] to 1e-10 on that design and on a heavy one (A ≈ 0.36), where a first-order
+    1 + 2A − B misses by about 0.6.
+  - **C2, the library's own fluctuation.** The harness's weighted fluctuation, refitted with each
+    row deleted on the same moderate design, gives a jackknife within 0.005 of the b = 0 factor.
+  - **The df cap.** A weighted fit with c_S − 1 < c_lab − 1 reads t(c_S − 1); a mutation that reads
+    c_lab − 1 fails. An unweighted fit keeps t(c_lab − 1).
+  - **C3.** One arm gives s = 1 and the arm's factor; unequal shares give a factor between the arms'
+    own; a mutation that swaps the arms' residual parts fails; a log-RR witness reads γ_a = 1/μ_a; an
+    ATT on a weighted design with a sparse control arm leaves the P(A = 1) term out of R_a (a mutation
+    that includes it fails).
+  - **Regime contrasts.** Two static regimes give the ATE's factor; two dynamic regimes that share
+    most rows give a labelled contrast.
   - **K1.** Zero where df_ref ≤ c_fac − 1; equal to T where F1 sets no reference; a mutation that
     reads c_lab − 1 in place of F1's df fails on a fit where F1 binds.
-  - **Continuity.** The K1 half-width at 39 and 40 clusters on one law differs by less than the
-    tolerance the 4.2 expansion gives; K0's and T's are recorded.
+  - **Continuity.** On a law where the K1 term is positive on both sides of 40 clusters, the K1
+    half-width at 39 and 40 clusters differs by less than the tolerance the 4.2 expansion gives.
+    K0's and T's are recorded.
 - Join `tests/docs_map.py` and `tests/tiers.py` if a module is added.
 
 ### 5.3 Blocks, cells and draws
 
 Every block fits each draw once and replays the variants `raw`, `known` (closed-form laws), `k5`,
 `k10` and `k20`, as `d1_select.py` does. Every (b, shape, κ, floor) candidate is a post-processing
-of those records. Dev seeds select; held seeds forecast; the extended pilot (5.7) has its own
+of those records. Dev seeds select; held seeds forecast; the fresh pilots (5.7) have their own
 seeds.
 
 | block | cells | draws | new fits? |
 | --- | --- | --- | --- |
 | S | the 37 D-F18-2 cells (sparse-arm-support gated cells, the 5 scale cells, D7's witnesses) | 600 dev + 600 held each, on `[18, 5, ...]` / `[18, 6, ...]` | none: the committed records. Used for K1, T and K0 now (exploratory) and as the parity reference for S′ |
-| S′ | the same 37 cells and seeds, refitted with the extended records (A, B, R_a, s_a) | 600 dev + 600 held each | yes. Must reproduce S's psi and today's interval bit for bit (parity gate) before any reading |
-| W | the weighted and in-sample gaps: W, W0.03, W0.08, W0.16 (in sample, weighted), IS_L0.05_noid, C4 (weighted); and F18 step 7's new cells without dev data: `A3_ATT`, `ladder_n4000` | 600 dev + 600 held | yes |
-| C | the few-cluster families that carry ledger keys, enumerated below | 600 dev + 600 held per (law, J) | yes |
+| S′ | the same 37 cells and seeds, refitted with the extended records (A, B, c_S, R_a, s_a) | 600 dev + 600 held each | yes. Must reproduce S's psi and today's interval bit for bit (parity gate) before any reading |
+| W | the weighted and in-sample gaps: W, W0.03, W0.08, W0.16 (in sample, weighted), IS_L0.05_noid, C4 (weighted); F18 step 7's new cells without dev data: `A3_ATT`, `ladder_n4000`; and two **heavy-weight cells**: `W_heavy` (unclustered, observation weights log-normal with log-sd 1.5 and independent of h, so c_S is about 5-15 at c_lab in the hundreds) and `W_heavy_cl` (the same weights on a clustered law) | 600 dev + 600 held | yes |
+| C | the few-cluster laws and families below | 600 dev + 600 held per (law, J) | yes |
 | H | heavy weights and contrast reds: case-control design II j2 (ATE, EY1, RR); learner-assessment L1 ATE (reassignment law); stacked-mar `l3_ate_low`, `l3_rr_low` (learned nuisances); ctmle-oat `kappa_cubic` ATE | 600 dev + 600 held | yes |
 
+The heavy-weight cells read EY1 and the ATE with the 5.5 coverage and SE/SD bars. They are
+eligibility readings (5.6 (a)): if C2 with the df cap under-covers there, no candidate ships with
+it, and the plan returns to review with the reading.
+
 **Block C, by (study, law, J, family).** Each draw of a (law, J) fits every family listed for that
-law on the same data, as the property studies do.
+law on the same data, as the property studies do, and reports every estimand its keys name.
 
 | part | study and keys | laws | J | families |
 | --- | --- | --- | --- | --- |
-| C-a | few-cluster-floor-stacked (85), few-cluster-floor-tmle (46), few-cluster-arm-means on its unequal_informative and equal10 keys | equal10, unequal_informative | 4, 6, 8, 10, 15, 20, 30, 39 | `stacked_{estimated,known}`, `stacked_d5_{estimated,known}`, `stacked_d5_estimated_fixed_bounds`, `stacked_estimated_fixed_bounds`; and the nine arm families below |
-| C-b | few-cluster-arm-means (313) | equal10_arms, unequal_arms | 4, 6, 8, 10, 15, 20, 30, 39 | `tmle_in_sample_{estimated,known}`, `tmle_fold_evaluated_{estimated,known}`, `tmle_stacked_{estimated,known}`, `tmle_stacked_d5_{estimated,known}`, `drtmle_known` |
-| C-c | few-cluster-point-estimands (62) | its point-estimands law | 6, 10, 15, 20, 30, 39 | `tmle_stacked`, `tmle_in_sample`, `tmle_fold_evaluated`, `drtmle_known`; every estimand the keys name, the ratio and multi-arm ones read through C3 |
+| C-a | few-cluster-floor-stacked (45 of its 85 property keys, below), few-cluster-floor-tmle (46), few-cluster-arm-means on its equal10 and unequal_informative keys; the point-estimands kinds ate, att, atc, rr, or, paf, par on these two laws | equal10, unequal_informative | 4, 6, 8, 9, 10, 15, 20, 30 | `stacked_{estimated,known}`, `stacked_d5_{estimated,known}`, `stacked_d5_estimated_fixed_bounds`, `stacked_estimated_fixed_bounds`; and the nine arm families below |
+| C-b | few-cluster-arm-means (313); the point-estimands kind `arm_mean` | equal10_arms, unequal_arms | 4, 6, 8, 9, 10, 15, 20, 30 | `tmle_in_sample_{estimated,known}`, `tmle_fold_evaluated_{estimated,known}`, `tmle_stacked_{estimated,known}`, `tmle_stacked_d5_{estimated,known}`, `drtmle_known` |
+| C-c | few-cluster-point-estimands (62 floor keys: `stratum_*` 21, binary contrasts 17, `arms3_*` 14, att/atc 6, `arm_mean` 4) on the laws C-a and C-b do not fit | `equal10_strata`, `unequal_strata` (stratum kinds); `equal10_share3`, `unequal_share3` (arms3 kinds); `equal10_share`, `unequal_share`, `equal10_crd` (binary kinds) | 6, 8, 10, 15, 20, 30, 39 | `tmle_stacked`, `tmle_in_sample`, `tmle_fold_evaluated`, `drtmle_known` (the study's ladders start at 8 for the last two); the ratio and multi-arm estimands read through C3 |
 | C-d | few-cluster-fold-variance (16) | cluster_covariate; equal10 (v2, v5) | 4, 8, 10, 12, 20 | the fold-evaluated families its keys name |
 | C-e | witnesses (4.2) | the sparse-arm law (new) at J ∈ {6, 10, 20}; equal10 at J ∈ {36, 39, 40, 44} for the width at the threshold | as listed | the nine arm families; K2 read here too |
 | C-f | clustered-unequal-cvtmle (2) | its `cluster_robust` cell | its own | its own |
 
-Every family that carries a ledger key is fitted. Families not fitted: the LTMLE few-cluster
-families (`ltmle_in_sample` and the `*_ltmle` studies), because the longitudinal engines take no
-arm-leverage correction (2.1), so no candidate moves them.
+The point-estimands laws are from `tests/studies/few_cluster_point_estimands.py:84-105`. Its rule,
+dose and learned-rule laws carry none of the 62 keys and are not fitted.
+
+**J grid.** J = 39 carries no ledger key in C-a and C-b and is left to C-e's threshold widths; J = 9
+(52 arm-means keys, 14 floor-tmle, 6 floor-stacked) is fitted. J = 5 and 7 carry 57 arm-means keys
+and 12 floor-stacked keys and are not fitted: each is forecast from its J-band ({4-6} and {7-10}),
+and `select.json` names those keys as band forecasts.
+
+**Keys moved to Regen.** 40 floor-stacked keys (20 `cluster_jackknife`, 16
+`reference_for_cluster_jackknife`, 4 pooled) read the jackknife candidate's coverage gain over the
+reference (`few_cluster_floor.candidate_rule`, clause S7). No multiplier candidate selects the
+jackknife, and fitting it costs J refits a draw (0.7-0.9 s a family at J = 10, `pilot-timing.csv`),
+so block C does not fit it. Those keys are read in step 7's regeneration only (I2).
+
+Families not fitted: the LTMLE few-cluster families (`ltmle_in_sample` and the `*_ltmle` studies).
+No candidate's factor moves them; F moves their labels under card O-6, and the regeneration reads
+that.
 
 Block C runs under R1s too. With k_min counted in treated clusters, an arm with fewer than k_min
 treated clusters calibrates to one level set (F18 plan 4.1, merge rule 3): a global level rescale of
@@ -403,13 +478,27 @@ the variance weights that keeps ĝ's shape. That is a change on every few-cluste
 cannot reuse the committed few-cluster records, which store no counts
 (`few_cluster_floor_stacked/property-replicates.parquet` has `std_error` and `half_width` only).
 
+**Descoping order.** If the smoke projects block C over its cap, C shrinks by this order, without a
+new decision, until it fits. Each step's keys are then forecast from their J-band or law kind and
+named as such in `select.json`.
+
+1. C-c's `equal10_share`, `unequal_share` and `equal10_crd` (their kinds are also read on C-a's two
+   ATE laws): about 9.8 core-hours.
+2. The two `*_fixed_bounds` families (no ledger key): about 1.6.
+3. J = 30 in C-a and C-b (8 keys) and J = 39 in C-c: about 5.3.
+4. C-c's `equal10_share3` and `unequal_share3` (14 `arms3_*` keys): about 5.6.
+
+Steps 1-4 save about 22 core-hours. The strata laws, C-a and C-b at J ≤ 20, and C-d to C-f are
+never dropped.
+
 ### 5.4 Readings
 
 - **Gated readings**: every reading the registered sparse-arm-support run gates (its CALIBRATION and
   COVERAGE readings, the ATT pool, and F18 step 7's new cells: EY1 and the ATE on the five scale
-  cells), read on S′ and W.
+  cells), read on S′ and W. `A3_ATT` and `ladder_n4000` have no dev data before block W, so their
+  B-1 reading and their N are unread until 5d reads W's dev block.
 - **Bar readings** (as D-F18-2): the near-floor bands, the clustered stratum, the pooled coverage, the
-  unaffected-rise and control readings.
+  unaffected-rise and control readings, and block W's heavy-weight cells.
 - **Owned-clause readings**: for each red of section 2 that F5 can clear, its own study's clause on
   its own estimand, read on block H or C at the owning study's registered R.
 - **Block C readings**: per (part, family, law, J-band) with J-bands {4-6}, {7-10}, {11-20},
@@ -423,7 +512,7 @@ cannot reuse the committed few-cluster records, which store no counts
 
 ### 5.5 Bars
 
-Validity bars, read with their SE (Eric 2026-12-19 23:50Z):
+Validity bars on S′, W and H, read with their SE (Eric 2026-12-19 23:50Z):
 
 | bar | a reading fails only if |
 | --- | --- |
@@ -437,6 +526,20 @@ Validity bars, read with their SE (Eric 2026-12-19 23:50Z):
 | control share, rule 3' (a) | law-average share of control fits with c_lab ≥ floor < 0.99 |
 | control width, rule 3' (b) | `iid_equal100_noid` width multiplier median > 1.02 or 90th percentile > 1.06 |
 | width guard on S′ and W | point − 1.28·SE > 1.10. It reads the width the user receives. Under K0 at small c_fac it fails where the t term sits in the variance (c_fac = 10 reads √(1 + 4.42/10) = 1.20 on a perfect base SE): that width is real, so it counts |
+
+**Validity bars on block C** are the owning few-cluster rule's own, not the sparse-arm-support
+constructs above (bands, stratum, ATT pool and the 0.94 coverage bar do not read block C):
+
+| bar | a reading fails only if |
+| --- | --- |
+| shown coverage (the few-cluster rule's coverage floor) | the 99% Clopper-Pearson upper end of shown-fit coverage < 0.90, per band |
+| SE/SD floor | only where the reference is not a small-df t (C-e at J ∈ {40, 44}): point + 1.28·SE < 0.97 |
+| the 4.2 sparse-arm witness | as stated there (coverage lower end ≥ 0.92) |
+
+A stricter bar than the owner's would reject candidates for properties the few-cluster claim never
+makes. At J = 4 the committed positives read all-draw coverage 0.84-0.88 against shown coverage
+0.985-0.991, which is why the bar reads shown fits. The witness is the one exception. It is stricter
+because it tests the sparse-arm correction, whose claim is the 0.92 bar.
 
 Over-width on the owned reds is read on the clause that makes each one red, not on 1.10:
 
@@ -458,20 +561,33 @@ D-F18-2 measured the expected count of false failures over about 140 readings is
 
 Selection reads the dev block only.
 
-1. **Shape, κ and b.** Candidates: b ∈ {−1, −0.5, 0, 1} × {no term, K0 at 1.21 and 2.42, T at 2.42,
-   K1 at 1.21 and 2.42}, with C2 and C3 in place and the floors at today's values (F_is at 160 for
-   this step; scale_IS's readings join at step 2). A candidate is **eligible** when all of these
-   hold:
-   - (a) no validity bar of 5.5 fails on S′, W, C or H;
+1. **Shape, κ and b.** Candidates: {no term, K0 at 1.21 and 2.42, T at 2.42, K1 at 1.21 and 2.42},
+   at b = 0 (card O-5, recommended option; the other options are below). C2, the df cap and C3 are
+   in place, and the floors are at today's values (F_is at 160 for this step; scale_IS's readings
+   join at step 2). A candidate is **eligible** when all of these hold:
+   - (a) no validity bar of 5.5 fails on S′, W, C or H (each block on its own bars);
    - (b) **B-1:** every gated reading has a dev plug-in pass probability of at least 0.90 on the
-     registered reading at its registered N (6.2), with each cell's N sized by 6.2 and at most
-     N_max (6,000 draws for the n = 8,000 scale cells, 12,000 elsewhere);
-   - (c) the 4.2 sparse-arm witness passes.
+     registered reading at its registered N, with each cell's N sized by 6.2 and at most N_max
+     (6.2);
+   - (c) the 4.2 sparse-arm witness passes;
+   - (d) the sized sparse-arm-support part of the registered run costs at most 28 core-hours, twice
+     its declared 14.
 
-   Among eligible candidates, take the one that (i) clears the most owned clauses (forecast ≥ 0.90),
-   then (ii) has the smallest pooled mean SE/SD over the readings every candidate reads (the
-   narrowest valid interval), then (iii) has the smallest added registered draws. Remaining ties go
-   to K1, then T, then K0; then to the smaller b; then to the smaller κ.
+   Among eligible candidates, take the one that:
+   - (i) clears the most owned reds. The unit is a red of section 2 that F5 can reach (I1, I3, I5,
+     I6, I7, I9; I8 is routed), each counted once, so C-b's control keys do not outweigh an H red. A
+     red counts as cleared when every one of its owned-clause forecasts is at least 0.90.
+   - (ii) then has the smallest pooled mean SE/SD over the readings every candidate reads (the
+     narrowest valid interval);
+   - (iii) then has the fewest added registered draws.
+
+   Remaining ties go to K1, then T, then K0, then the smaller κ.
+
+   Under O-5's other options, step 1 changes only here. "Narrowest eligible": b joins the
+   candidates, b ∈ {−1, −0.5, 0, 1}, and ties after (iii) go to the smaller b. "Narrowest within
+   0.01": b joins the candidates; (ii) keeps every eligible candidate within 0.01 of the smallest
+   pooled mean SE/SD and takes the largest b among them, then (iii). Under the recommended option,
+   b ∈ {−1, −0.5, 1} are read at the chosen shape and reported in `select.json`.
 2. **F, then F_att, then F_is**, at the chosen (b, shape, κ): the smallest F, then the smallest
    F_att ≥ F, at which that value and every larger grid value pass the bars restricted to fits at
    or above it (D7's monotone rule). F_is: the smallest read rung r of {20, 40, 80, 160} at which
@@ -489,53 +605,70 @@ Selection reads the dev block only.
    selection stands and card O-2 decides what ships for those fits.
 
 Each step's output goes into `select.json` with the per-reading numbers, every unread reading with
-its n, the owned-clause forecasts, the over-width shares (fits whose SE exceeds the cell's SD by
-15%), and the quantiles of the largest calibrated weight over the auto ceiling.
+its n, every band-forecast key, the owned-clause forecasts, the over-width shares (fits whose SE
+exceeds the cell's SD by 15%), the quantiles of the largest calibrated weight over the auto
+ceiling, and the first-order error of C2 (|(1 + 2A − B)(1 − 2A + B) − 1| quantiles per cell).
 
-### 5.7 Held read and the extended pilot
+### 5.7 Held read and the fresh pilots
 
-After steps 1-4 the held block is read once at the final constants: every validity bar of 5.5, every
-owned clause, and every gated reading's plug-in at its sized N. Nothing reselects. The responses are
-declared now:
+After steps 1-4 the held block is read once more, at the final constants. It has already been read
+twice (6.4). The read covers every validity bar of 5.5, every owned clause, and every gated
+reading's plug-in at its sized N. Nothing reselects. The responses are declared now:
 
 - **A held failure of a dev-passed validity bar** returns the plan to review.
-- **A gated reading whose held plug-in is under 0.90** gets an extended pilot (`guide/studies.md`,
-  Sizing): 2,400 fresh draws on seeds `[18, 7, ...]`, never used to select. The forecast then reads
-  held and extended draws together.
-  - If that pooled plug-in reaches 0.90 at some N ≤ N_max, the cell registers at that N.
-  - If not, the departure is **confirmed** and is diagnosed before the declaration: the base SE
-    against known g, the factor's pieces, ψ's SD by seed range, and whether the dev-held gap exceeds
-    what the two blocks' bootstrap SDs allow. Card O-4 then applies.
+- **The scale cells' forecasts come from fresh draws alone.** Their held numbers were read under
+  three candidates while this plan was written, so each of the five scale cells gets a fresh pilot
+  of 1,200 draws on seeds `[18, 7, ...]`, never used to select. Its filed forecast reads that pilot
+  only.
+- **Any other gated reading whose held plug-in is under 0.90** gets a fresh pilot of 2,400 draws on
+  the same seed stream (`guide/studies.md`, Sizing). Its forecast reads held and fresh draws
+  together.
+- **A flagged scale reading** (fresh plug-in under 0.90) gets 1,200 more fresh draws.
+- If a flagged reading's plug-in reaches 0.90 at some N ≤ N_max, the cell registers at that N.
+- If not, the departure is **confirmed** and is diagnosed before the declaration: the base SE
+  against known g, the factor's pieces, ψ's SD by seed range, and whether the gap between blocks
+  exceeds what their bootstrap SDs allow. Card O-4 then applies.
 - **An owned clause whose held forecast is under 0.90** is listed in the declaration as a red step 7
   is not expected to clear, with its route.
 
-The family figure is filed from a simulation, not a product (6.3).
+The family figure is filed from a posterior-predictive simulation, reported beside the guide's
+standard (6.3).
 
 ### 5.8 Cost
 
-Measured costs from D-F18-2 (`../../F18/d1/runner-brief.md`): about 0.25 s a draw (clustered
-three-estimand cells), 2.3 s (cells with the ATT), 3.8-4.6 s (n = 8,000 scale cells), all variants;
-about 22 core-hours for both blocks of S. Few-cluster main fits (`pilot-timing.csv` of the
-few-cluster studies): 0.011 s (in sample), 0.017-0.027 s (fold-evaluated, stacked, stacked_d5,
-fixed_bounds), 0.74-0.87 s (`drtmle_known`); the cluster jackknife is not fitted here. With nine
-or fifteen families on one draw and the variant replays, about 1.5 s a (law, J) draw, timed first.
+Measured costs:
+
+- D-F18-2 (`../../F18/d1/runner-brief.md`), all variants: about 0.25 s a draw on clustered
+  three-estimand cells, 2.3 s on cells with the ATT, and 3.8-4.6 s on n = 8,000 scale cells. About
+  22 core-hours for both blocks of S.
+- Few-cluster main fits (`pilot-timing.csv` of the few-cluster studies): 0.011 s (in sample);
+  0.017-0.027 s (fold-evaluated, stacked, stacked_d5, fixed_bounds); 0.74-0.87 s (`drtmle_known`).
+
+Each block C draw also replays five variants per family. At about 0.025 s a replay, that adds
+about 1.9 s a draw on C-a's 15 families, 1.1 s on C-b's 9 and 0.5 s on C-c's 4. That gives about
+3.0 s, 2.1 s and 1.4 s a (law, J) draw. A `drtmle_known` replay is assumed to cost the same as a
+TMLE one. If it costs nearer its main fit, the smoke finds that and the descoping order (5.3)
+applies.
 
 | item | core-hours |
 | --- | --- |
 | S: re-read of the committed records | 0.2 |
 | S′: 37 cells × 1,200 draws, refitted with the extended records | about 22 (cap 26) |
-| W: 6 cells × 1,200 at about 2.3 s; `A3_ATT` 1,200 at about 6 s; `ladder_n4000` 1,200 at about 2 s | about 7.5 (cap 9) |
-| C-a, C-b: 4 laws × 8 J × 1,200 at about 1.6 s | about 17 |
-| C-c, C-d, C-e, C-f | about 3, 1, 3.5 and 0.2 |
-| C in all | about 25 (cap 32) |
+| W: 6 cells × 1,200 at about 2.3 s; `A3_ATT` 1,200 at about 6 s; `ladder_n4000` 1,200 at about 2 s; the two heavy-weight cells 1,200 each at about 2.3 s | about 9 (cap 11) |
+| C-a: 2 laws × 8 J × 1,200 at about 3.0 s | about 16 |
+| C-b: 2 laws × 8 J × 1,200 at about 2.1 s | about 11 |
+| C-c: 7 laws × 7 J × 1,200 at about 1.4 s | about 23 |
+| C-d, C-e (7 J at about 2.1 s, more if J = 6 needs 2,400), C-f | about 1, 5-6 and 0.2 |
+| C in all | about 56 (cap 65; the descoping order holds it) |
 | H: 5 readings × 1,200; learner-assessment and C-TMLE fits timed first | about 5 (cap 8) |
-| timing smoke (20 draws a cell, every block) | about 1 |
-| extended pilots: up to 4 cells × 2,400 (scale cells at 4.2 s, ATT cells at 2.3 s) | up to 10 |
-| **total** | **about 70, cap 86** |
+| timing smoke (20 draws a cell, every block; about 130 cells) | about 2 |
+| fresh pilots: 5 scale cells × 1,200 at 4.2 s; up to 3 flagged scale cells × 1,200 more; one ATT cell × 2,400 at 2.3 s | up to 13 |
+| **total** | **about 107, cap 125** |
 
-Two Sonnet runners with 4 cores each, about 8-10 hours of wall time, under a runner brief like
-`../../F18/d1/runner-brief.md`. The smoke precedes the run; a block whose smoke projects over its
-cap stops for a decision.
+Applying descoping steps 1-4 up front gives about 85 core-hours, cap about 100. Two Sonnet runners
+with 4 cores each need about 12-14 hours of wall time for 5c, under a runner brief like
+`../../F18/d1/runner-brief.md`. The smoke precedes the run. A block whose smoke projects over its
+cap descopes by 5.3's order (block C) or stops for a decision (any other block).
 
 ## 6. The registered reading and the forecasts
 
@@ -574,7 +707,12 @@ from normal ψ's: the relative bootstrap SD √n·sd(r)/r reads 0.66-0.82 on the
 3. **plug-in**: the smallest multiple of 400 at which each of the cell's readings has a dev plug-in
    pass probability of at least 0.90 (B-1).
 
-A cell whose N would pass N_max fails B-1 for that candidate. The plug-in probability is
+**N_max** is set from cost: a cell's sized registered draws may cost at most 7 core-hours, half the
+declared 14-core-hour registered run. That is 6,000 draws at 4.2 s on the n = 8,000 scale cells and
+12,000 at about 2 s elsewhere. It was set after the held scale_rigidQ readings had been seen (about
+5,600 draws needed at b = 0, 12,000 at b = −1), and so was O-4's threshold. Their derivation from
+cost is what is filed, but they were not chosen blind. A cell whose N would pass N_max fails B-1 for
+that candidate, and 5.6 (d) bounds the whole registered run. The plug-in probability is
 P(CP99 lower ≥ 0.92 | coverage) × Φ((r − 0.92)/(sd(r)·√(n/N)) − 2.576), with n the pilot's supported
 fits and N the registered supported fits (the share of supported fits carries over).
 
@@ -594,21 +732,23 @@ within their cells' declared R except the scale cell.
 
 ### 6.3 The family figure
 
-Step 6 files, per gated reading, the held plug-in at its N; the at-target family product; and the
-**family pass probability from a simulation**: for each cell, Bayesian-bootstrap weights over its held
-(and extended) draws, N draws from them, and the registered CP99 and ratio lower-end gates applied
+The standard is the guide's: each gated reading's plug-in at its N (at least 0.90) and the at-target
+family product (at least 0.95). Step 6 files both. It also reports a **posterior-predictive family
+figure**: for each cell, Bayesian-bootstrap weights over its held
+(and fresh) draws, N draws from them, and the registered CP99 and ratio lower-end gates applied
 to every estimand of the cell on the same draws. EY1 and the ATE of a cell are then correlated as in
 a real run; cells are independent. The simulation also carries the pilot's own uncertainty, which a
-plug-in product does not, so where readings sit near their threshold it can read lower than the
-product even though correlation raises it.
+plug-in product does not. At 600 pilot draws that uncertainty dominates, which is why it reads 0.251
+against a product of 0.612 in 6.4. It is reported, not a gate.
 
 ### 6.4 What the held block shows today (exploratory)
 
 The held block of D-F18-2 has been read twice: by `passprob.py` at today's constants, and by
-`joint2.py` for three candidates. Neither read chose a grid value,
-bar or rule; they showed that a held departure exists, which the guide's extended pilot already
-answers. For readings flagged in 5.7 the forecast that files step 6 reads the fresh extended pilot
-together with the held draws.
+`joint2.py` for three candidates. Neither read chose a grid value, bar or rule. N_max and O-4's
+threshold were set with those numbers in view (6.2). The reads showed that a held departure exists,
+which the guide's extended pilot answers. Because every scale cell's held numbers have been read,
+the scale cells' filed forecasts read fresh draws alone (5.7); other flagged readings read held and
+fresh draws together.
 
 At the at-target N of 6.2 (`out/joint2_target.txt`):
 
@@ -623,11 +763,14 @@ F_is 20 gives 0.001 / 0.025, and b = 0 K0 F_is 20 gives 0.018 / 0.067.
 
 - **scale_rigidQ is a departure on every candidate**: SE/SD 1.045 on dev and 0.960 on held at b = 0
   (0.947 on held at b = −1). The gap is about 1.8 SDs of the difference, so it may be noise. The
-  extended pilot decides. If it is confirmed at 0.960, the cell needs N ≈ 5,600 for 0.90; at 0.947,
+  fresh pilot decides. If it is confirmed at 0.960, the cell needs N ≈ 5,600 for 0.90; at 0.947,
   about 12,000, past N_max. That is card O-4.
-- **Narrower b lowers the registered forecast.** The rule's B-1 constraint is what stops the
-  narrowest candidate from being one the registered run cannot pass; on dev it binds only on
-  scale_IS, so the held read and the extended pilot do the rest.
+- **Narrower b lowers the registered forecast.** The rule's B-1 constraint binds on dev only on
+  scale_IS, so it does not stop the narrowest candidate from being one the registered run cannot
+  pass. That trade is card O-5. On dev at b = 0 the narrowest eligible shape is no clustered term
+  (mean SE/SD 1.0104), then K1 at 1.21 (1.0120) and at 2.42 (1.0135); b = −1 with K1 at 2.42 reads
+  1.0044 (**exploratory**, `out/sel2_160.txt`, first-order factor). "Narrowest within 0.01, larger
+  b" also lands on b = 0.
 - **scale_IS** reads only at F_is = 20, and its held readings there (SE/SD 0.946-0.952 at b = 0) are
   below its dev readings (0.97-0.98). That is card O-3.
 - **IS_S0.03_3 ATT** sits on its coverage clause (held coverage 0.930-0.931 at N = 8,800).
@@ -638,15 +781,15 @@ F_is 20 gives 0.001 / 0.025, and b = 0 K0 F_is 20 gives 0.018 / 0.067.
 | --- | --- | --- | --- |
 | 5a | library candidates, the derived counts and extended records (5.2), I11 and I12 with their witnesses, unit tests, `nox -s docs` | implementer, then Opus implementation review | 0 |
 | 5b | harness `d2_select.py` (extends `d1_select.py`: blocks S′, W, C, H; the rule of 5.6; the parity gate; the F5 share of each owned red), runner brief | planner, then Opus design review **before any new draw** | 0 |
-| 5c | timing smoke, then the run (card O-1) | 2 Sonnet runners | about 60 (cap 76) |
-| 5d | select (dev), k_min re-read, D7 re-read, held read, extended pilots | row thread, runners for the pilots | under 1, plus up to 10 |
-| 5e | constants with provenance comments on the F18 branch; the two live witness xfails re-run and re-declared (I4); the I10 labels (2.1); this plan's results file | implementer | 0 |
+| 5c | timing smoke, then the run (card O-1); block C descopes by 5.3's order if over cap | 2 Sonnet runners | about 94 (cap 112) |
+| 5d | select (dev), k_min re-read, D7 re-read, held read, fresh pilots | row thread, runners for the pilots | under 1, plus up to 13 |
+| 5e | constants with provenance comments on the F18 branch; the two live witness xfails re-run and re-declared (I4); the I10 labels (2.1), including the longitudinal ones under O-6; this plan's results file | implementer | 0 |
 | 6 | sparse-arm-support declaration, revision F18, carrying F5's replacement: new cells at their sized N, gates on the lower-end reading, the forecasts of 6.2-6.3, each confirmed departure's diagnosis | planner, then Opus design review | 0 |
-| 7 | one registered run (F18 step 7's cells and controls), at the sized N | runners | about 20-24 (14 before sizing), plus the SuperLearner row (about 83, `../plan.md` 6b.6) |
+| 7 | one registered run (F18 step 7's cells and controls), at the sized N | runners | about 20-24 (14 before sizing; at most 28 by 5.6 (d)), plus the SuperLearner row (about 83, `../plan.md` 6b.6) |
 | 7 | one library-wide regeneration for R1s and F5's replacement together (F18 D10) | runners | about 2,400 (F5 `probes/r51_regen.py`; F18 D2) |
 | 7 | re-read the regen outcomes of section 2 (I2-I4, I14, I15, I17); re-declare the strict xfails and package floors | row thread | 0 |
 
-Step 5 in all: about 70 core-hours, cap 86. The registered run grows by about 6-10 core-hours for the
+Step 5 in all: about 107 core-hours, cap 125 (about 85, cap about 100, if O-1 descopes). The registered run grows by about 6-10 core-hours for the
 scale cells' sizing (4,000-6,000 more draws at about 4.2 s), plus up to about 3 if O-4 gates
 scale_rigidQ at 6,000.
 
@@ -664,9 +807,11 @@ selected by the study; each one's studies move only through step 7's regeneratio
    identical draws must equal `simultaneous_bands` on one, on estimates whose per-draw records carry
    m ≈ 1.2 (critical 2.32 → 2.12, above the z floor) and m = 1.5 (where the z floor masks part of the
    loss), plus a `variance="switched"` member. The current body fails it.
-2. **I10, the compositions of 2.1.** Regimes take the correction through `with_arm_leverage` on the
-   regime's rows; every labelled composition takes the label below F with the widened reason; the
-   exempt ones are named in the docs. Witnesses as in 2.1; a mutation that returns the report
+2. **I10, the compositions of 2.1.** Regime means, and contrasts of regimes that share no row, take
+   the correction through `with_arm_leverage` on the regime's rows; every labelled composition
+   (contrasts of regimes that share rows, and the longitudinal engines under O-6, included) takes the
+   label below F with the widened reason; the exempt one (non-discrete treatment) is named in the
+   docs. Witnesses as in 2.1; a mutation that returns the report
    unchanged (today's `_leveraged` early return) fails each.
 3. **I12, `_plugin_variance`.** Divide the multiplier out, as the docstring says ("before any
    supplement"). Witness: `to_frame()["influence_curve_std_err"]` on a linearized replicate fit with
@@ -690,16 +835,16 @@ selected by the study; each one's studies move only through step 7's regeneratio
 
 ## 9. Decision cards for Eric
 
-**O-1. Approve step 5c's development run at about 70 core-hours?**
+**O-1. Approve step 5c's development run at about 107 core-hours?**
 
 | option | consequence |
 | --- | --- |
-| Go at full size, about 70 core-h | Every ledger family, the C3 refit and the extended pilots run; cap 86. |
-| Skip the S′ refit, about 49 core-h | Contrasts read C3 by emulation, a different quantity, checked only on a 50-draw subset. |
+| Go at full size, about 107 core-h | Every ledger law and family, the C3 refit and the fresh pilots run; cap 125. |
+| Go descoped, about 85 core-h | The 5.3 descoping order runs up front; arms3 keys and J = 30 are forecast from bands. |
 | Hold step 5c | F18 proceeds on today's F5 constants and the 540 F5 reds stay red. |
 
-Recommend **Go at full size, about 70 core-h**: block C and S′ are what make the selection read the
-families holding the red keys; a red regeneration costs 2,400 core-h.
+Recommend **Go at full size, about 107 core-h**: the dropped laws carry keys the floor table is
+derived on; 22 core-h is small against a red 2,400 core-h regeneration.
 
 **O-2. If no derived shape fixes few-cluster J ≤ 6 over-width, then what?**
 
@@ -734,21 +879,51 @@ it the reading is a selected minority that no N makes a fair test.
 Recommend **Gate at sized N up to 6,000**: the claim is a 0.92 lower end, and sizing to read it is
 the guide's rule; past 6,000 the shortfall is near the bar and reporting is honest.
 
+The 6,000 threshold was set with the held scale_rigidQ readings in view (6.2). Under O-5's
+recommended option the held level is 0.960, which needs about 5,600 draws.
+
+**O-5. Should the selection take the narrowest candidate, or keep margin in b?**
+
+| option | consequence |
+| --- | --- |
+| Narrowest eligible | On dev it picks b = −1; held scale_rigidQ (0.947) then needs about 12,000 draws, so O-4 likely reports it. |
+| Narrowest within 0.01, larger b | Takes the largest b within 0.01 of the narrowest mean SE/SD; on dev that is b = 0. |
+| Fix b at 0 (the jackknife level) | b stays at the jackknife level; shape and κ are selected; b = −1 is read and reported. |
+
+Recommend **Fix b at 0 (the jackknife level)**: b = 0 is the derived jackknife level that covers
+D3's second-order term; b = −1 buys under 1% of width with no margin, and its held forecast fails.
+
+**O-6. Should longitudinal sparse arms get the sparse-arm label in 0.2.12?**
+
+| option | consequence |
+| --- | --- |
+| Label below F in 0.2.12 | Sparse LTMLE histories are labelled; verdicts in the longitudinal studies move at step 7. |
+| Document as out of scope | Sparse-arm LTMLE intervals ship supported, uncorrected and unlabelled; only the docs say so. |
+
+Recommend **Label below F in 0.2.12**: CLAUDE.md asks that an unsupported composition be labelled or
+refused; a docs note alone ships an unflagged interval on a sparse arm.
+
 ## 10. What is not verified
 
 - **I7's weight.** Whether learner-assessment L1's heavy weight is a design weight or an extreme
   fitted 1/ĝ. Block H's timing smoke records it. If it is 1/ĝ, R1s already moves it.
-- **Block C's cost.** About 1.5 s a (law, J) draw is built from main-fit timings; the variant
-  replays are untimed on these laws. The smoke times it, and the cap stops it.
-- **The weighted factor's clustered form.** A and B over cluster sums reduce to vs_cl at w ≡ 1; no
-  witness yet covers a clustered weighted fit. The 5a delete-one witness is unclustered; a
-  delete-one-cluster version is added if a block H or W cell is clustered and weighted.
-- **K1's continuity at 40 clusters** is a first-order argument (4.2); the C-e widths measure it.
+- **Block C's cost.** The per-draw costs of 5.8 assume a `drtmle_known` variant replay costs about
+  0.025 s. The smoke times it, and the descoping order holds the cap.
+- **The weighted factor's clustered form.** A, B and c_S over cluster sums reduce to vs_cl at
+  w ≡ 1. `W_heavy_cl` tests the clustered weighted form on coverage only; no delete-one-cluster
+  witness exists in 5a.
+- **The df cap on unweighted fits.** The Satterthwaite argument for t(c_S − 1) applies to unweighted
+  fits too. They keep t(c_lab − 1) on D5's and D-F18-2's evidence; 5d reports the capped variant.
+- **Regime contrasts that share rows** have no cross-term derivation, so they are labelled.
+- **K1's continuity at 40 clusters** is a first-order argument, and it holds only where the K1 term
+  is positive on both sides (4.2). The C-e widths measure it.
 - **Whether the 2,400 core-hours include the few-cluster property reruns.** The 12-13 card
   estimated about 1,100 core-hours for P0-P11 and six clustered rows; F5's `r51_regen.py` list
   predates them.
-- **The I10 labels' reach.** How many registered cells of the regime, policy and MSM studies sit
-  below F is not counted; the regeneration reads it.
+- **The I10 and O-6 labels' reach.** How many registered cells of the regime, policy, MSM and
+  longitudinal studies sit below F is not counted; the regeneration reads it.
+- **Band-forecast keys.** The J = 5 and 7 keys, and any key a descoping step drops, are forecast
+  from their band, not read.
 - All dev numbers above are from draws that later select. They chose nothing here.
 
 ## Probes
