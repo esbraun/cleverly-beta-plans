@@ -1,0 +1,43 @@
+# X158-F6 · Independent attempt to refute the a4 direct alarms
+
+**Recommendation to the lead.** Retain both direct alarms. Carry **one candidate S1** under §§4, 6 and 9 for pointwise intervals on the direct fit. The analyst can see `supported` and a nominal 95% interval at dose 4 while the only active warning points to other, experimental rows. Even the direct fit's full summary weakens the overlap assumption. The new issue is how the remaining risk is communicated after the fix. The replay does **not** establish failure under the full technical assumptions, worsening relative to the documented tail results, or recurrence of the old targeting defect. Hold promotion for the independent record check below and the complete stage review.
+
+I read the [design](../briefs/R-dose-main.md), [addendum](../briefs/R-dose-worker.md), worker code, pinned sources, prior X158 evidence and [completed a4 deposit](../runs/R-dose-main/logs/rmain-dose-main-a/a4-summary.jsonl) before reading the [first review](X158-a4.md). I agree with its numerical decisions. I differ on the point-of-use exception in §4. This is a source and deposit review only. I ran no fits, made no new statistical calculations, and did not inspect unfinished cells or independently verify the compressed records.
+
+- Library `e42b72ba6b8aea7dde178f4c02ab8eb85654a62e`
+- Worker plans `9cd9868c5b4e270359dd25323c74a84317434d9c`
+- Main a4 summary `54ca423f0aefca93363db9aca5e767d9b9f72900`, lines 1–4, 13–16, 29–32 and 37
+
+## What the alarms establish
+
+The [A1 law](../../library-audit-2026-12-06/evidence/X158/studies/a1/law.py) and [fit](../probes/R/dose.py) use 4,000 iid observations each, binary outcome, five folds, default logistic fluctuation, Epanechnikov kernel, no weights or strata, oracle outcome model and true conditional bin hazards on sample edges. The reconstructed density is approximate. The target averages the conditional outcome over W and a local-linear kernel truncated at 4.5. Both windows cross that boundary. The independent quadrature gives .2638899622 and .2648645777. The [driver](../probes/R/dose_main.py) checks orders 80 and 160, alpha .05, issued interval access, oracle Q, re-targeting, node Kish and window counts. Some checks reuse library functions. These are 4,000 selected historical inputs, seeds 40000–43999, with no fit failures or holds. They measure regression on these draws. Selection and multiple testing are outside the per-pair uncertainty statements.
+
+The [readout](../probes/R/dose_stats.py) counts issued **supported** intervals only, with m ≥ 500. A direct alarm requires the two-sided exact 99% upper endpoint U < .948, and shortening both half-widths to 25% must cost ≥ .05 coverage with shortened U < .948 on the identical m.
+
+| Index, h at dose 4 | Hits / m | Coverage (MCSE) | Exact 99% interval | Shortened hits, U | Truth above / below interval |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 2, .8 | 3037 / 3266 | .929884 (.004468) | [.917582, .940911] | 1105, .360039 | 202 / 27 |
+| 6, 1.2 | 2212 / 2392 | .924749 (.005394) | [.909783, .937993] | 807, .362793 | 158 / 22 |
+
+Both controls work. Index 6 misses only the older 3,000-draw descriptive eligibility rule. Index 2 falls in that rule's [.92, .93) bin. At dose 3.5 index 1 has no alarm and only index 5 triggers the separate 4R confirmation. Neither direct result is subject to confirmation. No pooling or inference on a band follows.
+
+Median weighted density error .001251 (99% interval [.001192, .001308]) clears .10. The ×1.5 density mutation worked on every fit, lower rate limit .99868. This aggregate check cannot certify every tail prediction. Both bias screens remain quiet with working +2 SD controls. The residual mutations are an a2 gate. The uncapped one-step gains .00429 (.00203) and .00585 (.00244), far smaller than the [old gaps](../../library-audit-2026-12-06/evidence/X158/studies/a1/results/reading.txt#L70-L79) .120 and .132. Capping also differs, so the comparison cannot identify a mechanism.
+
+## Strongest objections
+
+1. **The precise overlap condition fails.** The [technical contract](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/dose-response.md#L87-L91) and `src/cleverly/study.py:6320–6322` state a common positive lower bound on the true conditional density. At dose 4 the normal density with mean 2.5 + .6 W1 − .5 W2 and unit SD is positive for every finite W. It approaches zero as W1 tends to minus infinity, with positive probability below any proposed bound. Lines 182–186 relax a condition on the *fitted* density in the expansion. They do not remove the stated true-density assumption. Oracle Q removes the product error in the displayed initial nuisance remainder. That alone cannot guarantee finite-sample normality.
+2. **The limitation is documented.** [Support](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/dose-response.md#L319-L345) describes roughly .925–.94 and asymmetric misses under heavy tails at node Kish 60–80. The [acceptance read](../../library-audit-2026-12-06/evidence/X158/fixes/F6/acceptance/results-reading.txt#L56-L69) found .934 (.0035) and .929 (.0043) on other seeds, with median node sizes 71 and 62 (lines 273–287). Its band criterion against .93 differs from nominal calibration. The replay's intervals overlap those values. The deposit does not identify the Kish distribution within supported draws. The [method limits](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/dose-response.md#L263-L268), X95(a) and `docs/examples/dose-response.ipynb:988–1013` also warn about undercoverage. The registered binary and tail grids use different pairs and sieve learners (`tests/studies/dose_response.py:13–43`).
+
+## Why the warning still misses this user
+
+The [guide](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/user-guide/policies.md#L332-L365) uses both dose-4 pairs, directs readers to the row intervals and low-support flags, and presents the direct route. It links to more detail. Its example data and learners differ. A reader with the full technical reference or study identification record can find the uniform condition. On the direct route, `src/cleverly/estimators/_dose_response_summary.py:49–58,109–132` uses `src/cleverly/_summary/vocabulary.py:5813–5819`. The full summary asks only for “some chance of every dose near each declared dose”. This law meets that wording.
+
+All 4,000 fits warned. The zero anomalies and `probes/R/dose_main.py:161–184` establish the warning template, where N counts below-floor pairs.
+
+> DataWarning: N pair(s) have a node Kish effective size, or a window row count, below 60; their intervals are labelled low_dose_support_plugin
+
+Both dose-4.25 pairs always qualify. When dose 4 clears both guards, its status is `influence_curve`, its `low_support` flag is false and its reason says “The registered dose-response study measures this configuration (scenario binary, tail).” The limits describe one law family, sieve learners and sample sizes. See `src/cleverly/estimators/dose_response.py:1274–1290,1327–1331,1786–1793,2011–2040`. The summary explains experimental rows and band separately (`src/cleverly/_summary/_estimates.py:402–443`). The frame includes Kish and limits (`src/cleverly/estimators/dose_response.py:691–706`, `src/cleverly/inference/influence.py:2718–2724`). None warns that a supported point's upper endpoint can fall short as frequently as observed. This matters when ruling out an unacceptable risk. The issue is distinct from stale below-floor wording, band attribution and the fixed kernel and floor bypasses. Align the direct assumptions with the study, and surface the heavy-tail caveat alongside supported pointwise intervals. No new cutoff follows from this replay.
+
+## Verification before promotion
+
+After confirmations, independently recount saved GCP records without fitting. Verify the 800 five-attempt main chunks against archived digests, provenance, indices, paired seeds and complete eight-pair ordering. Match recorded warning strings to counts of actual below-floor siblings. Check each supported-issued denominator against both guards, label, status and issuance. Recount hits, miss directions and shortened hits from the saved endpoints and frozen truths and reconcile the deposited decisions. Keep confirmation records separate and read only released targets. No new strata, tests, tuning or threshold changes. Escalate any mismatch before final classification.
