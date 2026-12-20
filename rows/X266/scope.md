@@ -9,6 +9,10 @@ The study page attributes the automatic bound results to default learners. Both 
 [Audited source](https://github.com/esbraun/cleverly-tmle/tree/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e) at `e42b72ba6b8aea7dde178f4c02ab8eb85654a62e`.
 
 - [`R-long-X164-results.md`](https://github.com/esbraun/cleverly-beta-plans/blob/e5ab983fe24cbe8260faab8e4717cef0f5a6d5ab/external-review/external-follow-up-audit/R-long-X164-results.md)
+- [X164-F5 historical finding](https://github.com/esbraun/cleverly-beta-plans/blob/e5ab983fe24cbe8260faab8e4717cef0f5a6d5ab/external-review/library-audit-2026-12-06/findings/X164-F5.md)
+- [Evidence page](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/cumulative-bound-rate.md#L21)
+- [Learner arguments](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/tests/studies/cumulative_bound_rate.py#L485-L506)
+- [Study manifest](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/tests/canonical/cumulative_bound_rate/manifest.json#L89)
 
 ## First step
 
