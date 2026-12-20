@@ -49,3 +49,65 @@ Both generic functions are exported by `src/cleverly/inference/results.py:79,86`
 `combine_support` at `inference/results.py:891,1654`. A supported mediation block has
 no row id, so `src/cleverly/_support.py:294–311` checks no row and returns the combined
 input support. This is a different path from the indexed result methods.
+
+## Disposition after the GCP checks
+
+**S1 confirmed, new scope gap related to X162-F1.** The user guide permits declaring a
+confounder “if there is one” and then requesting interventional risk ratios
+(`docs/user-guide/mediation.md:38–39,81–86`). This path reaches the indexed estimands and
+result class (`docs/api/object-index.rst:33,76–79`). The following figures come from
+[`medreview.jsonl`](../runs/R-policy/medreview.jsonl), seed 819. For every pair the
+estimate, standard error and both endpoints agreed exactly, and the largest absolute
+influence-curve difference was zero.
+
+| No-Z ratio | Natural label | Interventional label | Estimate | 95% interval |
+| --- | --- | --- | ---: | --- |
+| Direct | experimental | supported | 1.391422 | 1.232204–1.571214 |
+| Indirect | experimental | supported | 1.297155 | 1.224379–1.374256 |
+| Total | experimental | supported | 1.804890 | 1.611090–2.022002 |
+
+The interventional fit's `result.ratio()` also marked the indirect ratio supported.
+The [second check](../probes/R/mediation_scope.py) used the study's own S0 generator and
+truth learners at seed 440062 and n = 2,000. Its [output](../runs/R-policy/medscope.jsonl)
+shows the same label split, zero maximum gap across the three sets of reported numbers
+and a gap above 0.00001 after reversing the pairing. The total ratio was 1.679727
+(1.523033–1.852541), also supported via the interventional result method. The S control
+with Z retained support for all three calibrated ratios and marked the odds ratio
+experimental.
+
+The strongest objection is that interventional and natural effects require different
+causal assumptions. That matters for interpretation, but supplies no interval calibration
+for the no-Z computation. The study explicitly switches engines with Z, the implementation
+drops nuisance fits and an influence-curve term, and S0 measures no ratio. A user can
+receive the assurance “The registered mediation-static study measures this configuration”
+on an unmeasured branch. This establishes a label defect only. Coverage remains unknown.
+Condition both fit-time and post-fit ratio support on the presence of Z until a registered
+no-Z ratio calibration exists. Preserve the measured blocks and the causal interpretation.
+
+**Original indexed X162-F1 case fixed.** On the natural fit, `nie_rr`, `result.ratio()`
+and `result.contrast()` all read experimental. With Z, all six ordered pairs of distinct
+blocks reduce to the measured three ratios and their reciprocals. Mirrored endpoints
+multiplied to one to displayed precision and the log influence curves summed to zero.
+Two effects or one effect plus a block raised an explicit level-scale error. The odds ratio
+and mediated fraction read experimental. A block divided by itself gave the deterministic
+identity 1 with interval [1, 1]. These observations give no evidence of an arbitrary
+effect-pair bypass.
+
+**Related lower-level exposure confirmed.** Both generic helpers rebuilt the natural
+indirect ratio from the two supported blocks and returned supported with an explicit
+study claim. The numbers agreed with the native result within 1e-12 and the maximum
+absolute influence-curve difference was below 9e-16. The same smooth helper preserved
+experimental on an identity map of the native ratio. The S0 check reproduced the
+unearned label for the total ratio. This isolates the remaining X162-F1 mechanism.
+Require evidence for a new derived quantity when its input support has no row id, while
+preserving explicit licenses for the estimator's measured effects. Report this exposure
+alongside the indexed finding with its narrower scope. Neither helper belongs to the
+indexed API, so the direct calls alone do not demonstrate another serious defect on
+the documented mediation workflow.
+
+**Separate documentation discrepancy, S3 confirmed.** The [import check](../runs/R-policy/imports.jsonl)
+found both helpers callable in `cleverly.inference.results` and neither on
+`cleverly.inference`, where `docs/technical-reference/continuous-time-survival.md:354`
+places them. The parent exposed `make_estimate` and the fabricated control was absent
+in both modules. Point readers to the result methods or use the correct module and state
+the helpers' scope. This check concerns name resolution only.
