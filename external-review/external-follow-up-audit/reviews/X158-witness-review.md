@@ -1,0 +1,15 @@
+# X158-F6 fixed public replay preflight
+
+**Static design and implementation pass at plans `6369d2df3a12b98462050ccc27280d8a9536a3d6`.** Release depends on the final checkout and verified deposits. I inspected source and Git object identities only. I ran no fits, tests or recount and inspected no individual outcomes.
+
+The [brief](../briefs/R-dose-witness.md), [probe](../probes/R/dose_witness.py) and [dispatcher](../briefs/short.sh) have blobs `fc29f3b5c738b9cadc312452bb01803b32c7c859`, `0b3b4a1f7336c43dbd8205db28a4be0468518b08` and `7e547572e35b37a00e5d3ff8d23b736c305973c6` respectively. The sparse library checkout at `e42b72ba6b8aea7dde178f4c02ab8eb85654a62e` includes both `src` and `tests/studies`. The locked dev environment supplies the recorded dependencies including pyarrow. The plans checkout also needs the sibling [A1 law](../../library-audit-2026-12-06/evidence/X158/studies/a1/law.py) at blob `9471724237e5e48d7e1893014b8ebd7723ccfa11`. The probe checks that file and the resolved library and study imports, including the module the historical law imports after adding its legacy path.
+
+## What the replay can establish
+
+The stage starts, checkpoint widths, offsets, paired seeds and selected indices agree with the production assignments and confirmation decisions. Three positions per cell and stage give six curves each at 18, 8 and 8 pairs, hence 204 comparisons. No record is chosen by its observed interval. The public fit uses the original oracle learners, edges and covariates. Its default logistic fluctuation matches the explicit production option. It avoids the production nuisance capture and retargeting checks.
+
+The public estimate, pair record and frame expose the fields used. The reader handles omitted ordinary inference codes, checks the experimental reason and joined limits, and treats either guard strictly below 60 as low support. Both statuses issue intervals. The upper-limit, label and warning mutations exercise the same comparisons as the live checks. Acceptance also requires an unchanged baseline, so an existing disagreement cannot make a control sufficient for a pass.
+
+The producer stored distinct warning strings. The archive can establish text and the stated number of low pairs. Only the live warning and fit records can check repeated emissions. Inspect each retained summary and pair reason for the actual scope of any caution. A joint band label or a warning for low siblings cannot resolve a supported pair's status. Contrast has bounded treatment mean and positive fixed normal scale on a compact dose interval. The alarm laws allow arbitrarily remote conditional means. Keep those conditions separate in interpretation.
+
+Require the verified environment and output packets, status zero, empty stderr and all 19 records with a clean terminal count. Any missing record, unexpected warning, failed control or mismatch needs review. This fixed replay can corroborate public behavior on those inputs only. Coverage and decision arithmetic belong to the separate recount.

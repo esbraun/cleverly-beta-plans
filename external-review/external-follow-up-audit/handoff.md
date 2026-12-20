@@ -1059,6 +1059,14 @@ The [price review](reviews/H-post-price-a.md) and coordinator independently matc
 
 F6 main started, first checkpoint within 29 s including setup. Contrast confirmation and numeric H1 p-edge continue. Keep one separate fixed public reproduction of the X158 point-of-use observations apart from the independent full saved-record recount.
 
+### 20 Dec, 05:16 Pacific · all X158 inputs sealed
+
+Contrast confirmation at 8abd4da3dc8d2430fb8a6e3d6c31c4b7766b7274 completed all 16,000 attempts. All 179 packets, both sets of 1,600 hashes and terminal status verified. Peak 2,750,092 KiB, spool 40 MiB, VM and disk gone. Indices 7 and 12 covered 15,041 and 14,925 times respectively out of 16,000 supported intervals. Both crossed the original alarm rule. All fits warned. No pooling, re-testing or finding verdict until reconciliation.
+
+The [final seal](reviews/X158-seal-review.md) and [public API preflight](reviews/X158-witness-review.md) clear two distinct one-hour jobs at **9abc6a760f86144b096f6cb4e98fab2e972b76de**, [recount](briefs/R-dose-recount.md) then [witness](briefs/R-dose-witness.md). Neither prefix exists. Release both only under the usual live launcher checks. Do not start the second if the first fails validation. No further sampling.
+
+F6 comparison at 9171c680ad6c69c109aae89195a212c12d6c5ea7 completed. All 60 chunk hashes, 19 sources and nine packets verified. Peak 1,796,264 KiB, spool 1.7 MiB. VM and disk gone. R1 started, numeric gate matched the price and ingredients. The first L1 p-edge checkpoint is published.
+
 ## Outstanding
 
 [Coverage review through EFA-048](reviews/protocol-gaps.md) distinguishes
