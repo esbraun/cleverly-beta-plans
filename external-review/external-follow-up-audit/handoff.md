@@ -206,7 +206,11 @@ for EFA-051–053 at report ceecd663b0d. All 53 queued. Next X237, order 220. Ch
   Matched all 2,000 chunks against both logs and verified all 193 packets.
   All checksums and terminal records present, peak 3,761,344 KiB, 27 MiB
   spool, VM and disk removed. Milder no coverage trigger, index 6 below
-  minimum. Require independent final approval before 4R. Contrast
+  minimum. Independent final review accepted exactly a2 index 5, a4 index 5
+  and contrast indices 7 and 12 together for 4R. The coordinator releases
+  those three assignments only under the original REV, one 16,000-attempt
+  stage per cell. No prior confirmation prefix at release. No milder run,
+  rejudging direct alarms or pooling. Contrast
   13900 84 targets=7,12 at four hours with short VM prefix
   efa-rmain-dose-confirm-ctr-a. Keep main and 4R separate.
   [R-long](briefs/R-long.md) at 6463a64f87 needs two hours on its own worker.
@@ -301,8 +305,10 @@ for EFA-051–053 at report ceecd663b0d. All 53 queued. Next X237, order 220. Ch
   KiB, 664 and 659 s fit windows, 37 packets verified, worker removed.
   q05-c 400:600 completed at 1b1b4a7acf9 with 200 matched hashes, no flags,
   32 packets, peak 3,329,264 KiB and windows 573 and 553 s. VM and disk removed.
-  q05-d 600:800 started 22:37 Pacific at the same SHA. Hold all twin
-  ranges until the previous range verifies.
+  q05-d 600:800 finished at 0415144f393, 31 packets verified, no flags.
+  Both 100-frame windows matched, peak 3,281,288 KiB. Worker and disk removed.
+  No q05 performance reads. Twin-a 0:250 released at same SHA, two hours.
+  Hold each later range until the previous range verifies.
   Separate interpretation, confirmation and recovery review.
 - [X182 bounds](briefs/R-bounds-pilot.md) approved for the 30 excluded attempts only
   at 0390efa74a0c731b1832f2aefd92ae5638c79467.
@@ -377,7 +383,9 @@ studies before interpreting the tables. [C auxiliary checks](briefs/C-auxiliary.
 at fe5f6d034ebe9c42f833c966f98e786886b1ca2c approved. [Fixed D cases](briefs/D-new-targets.md)
 approved at 555cbe520fe414cb2f58984e2f290a987a2dcfa8. [Supplement](briefs/D-supplement.md)
 at 39606a3c9a08884ba6d21e1cd3111c0c03d4aa92 approved, 16 controls.
-Keep the [first recovery interpretation](D-scope-results.md) separate. [New E pilot](briefs/E-stress-plus-pilot.md)
+Keep the [first recovery interpretation](D-scope-results.md) separate.
+New targets delivered 33 records at 8947793246a. Two packets verified,
+worker and disk removed. D10, G31 and case-control scope require review. [New E pilot](briefs/E-stress-plus-pilot.md)
 released at fecf373d55ba5f71f7bef21ad6962b082fc4e462. Result a0c4be4215c,
 75 records, all 64 regular and seven boundary checks completed. Both packets
 verified, worker and disk removed. Independent review cleared the
