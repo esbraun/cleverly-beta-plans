@@ -1,0 +1,2 @@
+<worker>/work/library/src/cleverly/estimators/tmle.py:2653: PositivityWarning: 16.7% of units have an estimated treatment probability outside the truncation bounds [0.2325, 0.7675] for at least one arm. Those units still contribute, but their contributions use bounded rather than fitted mechanism values and are sensitive to this regularization. Inspect res.diagnostics.support() and res.diagnostics.truncation_curve() before trusting the estimate.
+  return TMLEResultSet({None: self._fit_single(prepared, intermediate_value=None)})
