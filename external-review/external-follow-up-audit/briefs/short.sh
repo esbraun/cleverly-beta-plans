@@ -93,6 +93,7 @@ one() {
     save_part "$part" "$prefix".{jsonl,status,stderr,time}
 }
 case "$job" in
+    gn|gs) source briefs/G-group.sh ;;
     scale1)
         mkdir runs/review1
         one screen runs/review1/screen 120 reviews/C/screen.py

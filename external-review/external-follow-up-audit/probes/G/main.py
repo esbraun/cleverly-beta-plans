@@ -402,6 +402,8 @@ def main():
         if index % args.shards != args.shard:
             continue
         for cell in cells:
+            if os.getenv("G_AUDIT_HOLD") and Path(os.environ["G_AUDIT_HOLD"]).exists():
+                raise Stop("sibling-shard-stopped")
             print(f"begin {cell} {index:03d}", flush=True)
             status = checkpoint(cell, index)
             print(f"{status} {cell} {index:03d}", flush=True)
