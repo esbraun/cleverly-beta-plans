@@ -17,10 +17,14 @@ ORDER = ("h1a-GL-raw-L0-1000-100", "h1a-GS-raw-L0-1000-100",
 PRICES = (90, 90, 120, 120, 450, 450)
 
 
-def manifest(keys):
+def manifest(keys, root):
     require(keys == ORDER and len(set(keys)) == 6, "manifest")
-    require(set(keys).isdisjoint(g.main.KEYS) and not any(
-        list(Path("runs").glob(f"H*/{key}.jsonl")) for key in keys), "collision")
+    historical = {g.main.LABEL(k) for k in g.main.KEYS.values()}
+    require(set(keys).isdisjoint(historical), "collision")
+    for path in root.rglob("*"):
+        name = path.name.split(".", 1)[0]
+        require(not any(name == k or name.endswith("-"+k) or name.startswith("inflight-"+k+"-")
+                        for k in keys), "collision")
 
 
 def proxy(key):
@@ -184,12 +188,25 @@ def check(key, rows, ref, decision):
                 supplied_units=[r["delta"]/(8*math.prod(r["largest"])) for r in fits])
 
 
-def rejected(fn, *args):
+def rejected(reason, fn, *args):
     try:
         fn(*args)
-    except ValueError:
+    except ValueError as error:
+        require(str(error) == reason, ("wrong rejection", reason, str(error)))
         return
-    raise RuntimeError("plant admitted")
+    raise RuntimeError(("plant admitted", reason))
+
+
+def receipt_match(saved, computed):
+    require(saved == computed, "receipt mismatch")
+
+
+def receipt_checks(saved, computed):
+    receipt_match(saved, computed)
+    if "warm" in saved:
+        changed = deepcopy(saved)
+        changed["warm"]["wall"] += 1
+        rejected("receipt mismatch", receipt_match, changed, computed)
 
 
 def verify(directory, key):
@@ -202,36 +219,60 @@ def verify(directory, key):
     rows = list(map(json.loads, data.splitlines()))
     decision = json.loads(prefix.with_suffix(".gate").read_bytes())
     ref = reference(key)
+    report = controls(key, rows, ref, decision)
+    return dict(report, sha256=sha(data), gate_sha256=sha(prefix.with_suffix(".gate").read_bytes()),
+                controls="passed")
+
+
+def controls(key, rows, ref, decision):
     report = check(key, rows, ref, decision)
-    def plant(index, **overrides):
+
+    def plant(reason, index, **overrides):
         changed = deepcopy(rows)
         changed[index].update(overrides)
-        rejected(check, key, changed, ref, decision)
-    rejected(check, key, rows[:-1], ref, decision)
-    plant(1, after={})
-    plant(1, labels="raw/grouped swap")
-    plant(2, calls=[[rows[2]["start"], rows[2]["end"], "G", "fit", h.n//2, 148,
-                     5 if h.level == "L0" else 148, None]])
-    if h.n == 1000:
-        plant(6, path="estimate")
-        plant(2, message="500")
+        rejected(reason, check, key, changed, ref, decision)
+        if h.n == 1000 and index in (2, 6):
+            seen = []
+
+            def fake(stage):
+                seen.append(stage)
+                j = 1 if stage == "plan" else 5
+                return changed[j+1]["status"], changed[j:j+3]
+
+            rejected("raw dispatch", g.dispatch, True, fake)
+            require(seen == (["plan"] if index == 2 else ["plan", "estimate"]), "dispatch order")
+
+    rejected("environment", check, key, rows[:-1], ref, decision)
+    plant("fixture", 1, after={})
+    plant("fixture", 1, labels="raw/grouped swap")
+    raw = h.n == 1000
+    n, q = h.n, rows[0]["encoded"]
+    preview = rows[2]
+    plant("raw" if raw else "preview", 2, learner=preview["wall"], overhead=0.,
+          largest=[n//2, q], calls=[[preview["start"], preview["end"], "G", "fit", n//2, q,
+                                    5 if h.level == "L0" else q, None]])
+    if raw:
+        plant("raw", 6, path="estimate")
+        plant("raw", 2, path="plan")
+        plant("raw", 2, error="MethodConfigurationError")
+        plant("raw", 2, message=preview["message"].replace("500 levels", "499 levels"))
+        plant("raw", 2, message="covariate 'x99' has 500 levels")
+        plant("raw", 2, message=preview["message"].replace("x99", "x98"))
     else:
         b = deepcopy(rows[3]["baseline"])
         b["dropped"] = "c001"
-        plant(3, baseline=b)
+        plant("encoding", 3, baseline=b)
         b = deepcopy(rows[7]["baseline"])
         import numpy as np
         codes = np.random.default_rng(441).permutation(np.arange(h.n) % 500)//10
         b["hashes"][99:] = [g.digest(np.roll(codes == j, 1)) for j in range(1, 50)]
-        plant(7, baseline=b)
+        plant("encoding", 7, baseline=b)
         calls = deepcopy(rows[6]["calls"])
         calls[0][6] += 1
-        plant(6, calls=calls)
-        plant(7, folds=[])
-        plant(7, params={next(iter(rows[7]["params"])): ["never vs always", None, 2]})
-    receipt = dict(report, sha256=sha(data), gate_sha256=sha(prefix.with_suffix(".gate").read_bytes()),
-                   controls="passed")
-    return receipt
+        plant("learner", 6, calls=calls)
+        plant("folds or method", 7, folds=[])
+        plant("contrast", 7, params={next(iter(rows[7]["params"])): ["never vs always", None, 2]})
+    return report
 
 
 def read(directory):
@@ -240,11 +281,7 @@ def read(directory):
         receipt = verify(directory, key)
         require(not (directory / (key+".verify.stderr")).read_bytes(), "reader stderr")
         saved = json.loads((directory / (key+".receipt")).read_bytes())
-        require(saved == receipt, "receipt mismatch")
-        if "warm" in saved:
-            changed = deepcopy(saved)
-            changed["warm"]["wall"] = -1
-            rejected(require, changed == receipt, "median plant")
+        receipt_checks(saved, receipt)
         reports.append(receipt)
     return reports
 
@@ -252,10 +289,12 @@ def read(directory):
 if __name__ == "__main__":
     mode, folder, *args = sys.argv[1:]
     directory = Path(folder)
-    manifest(g.KEYS)
     if mode == "prepare":
-        rejected(manifest, ORDER[:-1]+ORDER[:1])
-        print(dump(dict(order=ORDER, prices=PRICES, numeric=[proxy(k) for k in ORDER[2:]])))
+        # No current key files exist at prepare. Later modes read this attempt's files.
+        manifest(g.KEYS, Path("runs"))
+        from grouped_fixtures import preflight
+        print(dump(dict(order=ORDER, prices=PRICES, numeric=[proxy(k) for k in ORDER[2:]],
+                        synthetic=preflight(sys.modules[__name__]))))
     elif mode == "gate":
         print(dump(g.gate(args[0])))
     elif mode == "verify":

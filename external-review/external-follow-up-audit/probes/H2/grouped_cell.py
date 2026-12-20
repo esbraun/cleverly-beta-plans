@@ -137,8 +137,11 @@ def work(pipe, key, stage):
             start = clock()
             try:
                 study = cleverly.CausalStudy(frame, design=design)
-                row["path"] = stage
-                result = (study.planned_fits if stage == "plan" else study.estimate)(target, **opts)
+                if raw:
+                    row["status"] = "unexpected_admission"
+                else:
+                    row["path"] = stage
+                    result = (study.planned_fits if stage == "plan" else study.estimate)(target, **opts)
                 end = clock()
             except Exception as error:
                 end = clock()
@@ -157,7 +160,7 @@ def work(pipe, key, stage):
         sync(("audit", i))
         t = clock()
         evidence = dict(pools=[[v["internal_api"], v["num_threads"]] for v in threadpool_info()])
-        if study is not None:
+        if study is not None and not raw:
             evidence["baseline"] = baseline(study.data)
         if result is not None:
             if stage == "plan":
@@ -191,6 +194,22 @@ def emit(row):
     os.fsync(sys.stdout.fileno())
 
 
+def dispatch(raw, launch):
+    for stage in ("plan", "estimate"):
+        status, rows = launch(stage)
+        main.require(len(rows) == (3 if raw or stage == "plan" else 12), "partial")
+        if raw:
+            r = rows[1]
+            main.require(status == r["status"] == "refused" and r["stage"] == stage
+                         and r["path"] == "construction" and r["error"] == "DataError"
+                         and not r["calls"] and "covariate 'x99' has 500 levels; encode it yourself "
+                         "(target/frequency encoding)" in r["message"], "raw dispatch")
+        else:
+            main.require(status == "completed", status)
+        if stage == "plan":
+            main.require(not rows[-2]["calls"], "preview learner")
+
+
 def run(key):
     started = clock()
     decision = gate(key)
@@ -202,7 +221,9 @@ def run(key):
     emit(dict(env, gate=decision))
     h.rss, stats["threads"] = sample, 0
     peak = 0
-    for stage in ("plan", "estimate"):
+
+    def launch(stage):
+        nonlocal peak
         parent, child_end = Pipe()
         with parent, child_end:
             fd = child_end.fileno()
@@ -220,10 +241,9 @@ def run(key):
                     child.wait()
         emit(dict(stage="exit", during=stage, status=status, peak=peak,
                   active=active, returncode=child.returncode, threads=stats["threads"]))
-        main.require(status == ("refused" if raw else "completed"), status)
-        main.require(len(rows) == (3 if raw or stage == "plan" else 12), "partial")
-        if stage == "plan":
-            main.require(not rows[-2]["calls"], "preview learner")
+        return status, rows
+
+    dispatch(raw, launch)
     emit(dict(stage="summary", elapsed=clock()-started, peak=peak))
 
 
