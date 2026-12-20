@@ -179,6 +179,11 @@ case "$job" in
     rhc-diagnostic)
         one rhc-diagnostic runs/G-worked/rhc-diagnostic 420 probes/G/rhc_diagnostic.py
         test "$(cat runs/G-worked/rhc-diagnostic.status)" = 0 ;;
+    pension-fixed)
+        one pension-fixed runs/G-worked/pension-fixed 600 probes/G/pension_fixed.py tmle
+        one pension-npm runs/G-worked/pension-npm 1000 probes/G/pension_fixed.py npm
+        test "$(cat runs/G-worked/pension-fixed.status)" = 0
+        test "$(cat runs/G-worked/pension-npm.status)" = 0 ;;
     pension-reader)
         one pension-reader runs/G-worked/pension-reader 1200 probes/G/worked.py pension
         one rhc runs/G-worked/rhc 420 probes/G/rhc_worked.py
