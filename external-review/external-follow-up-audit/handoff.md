@@ -1,4 +1,4 @@
-# Audit handoff · 2026-12-19
+# Audit handoff Â· 2026-12-19
 
 ## Execution
 
@@ -27,17 +27,19 @@ contents, push each checkpoint through the coordinator and confirm cleanup after
 ## Checkpoints after resumption
 
 All work stays on [audit PR #1731](https://github.com/esbraun/cleverly-beta-plans/pull/1731).
-The original 15 findings have priority rows X184–X198 via plans PR #1734. The
+The original 15 findings have priority rows X184â€“X198 via plans PR #1734. The
 [report](../external-follow-up-audit-findings.md) at 9ca15ba0d0e adds EFA-016
 through 018. [PR #1736](https://github.com/esbraun/cleverly-beta-plans/pull/1736)
 merged X199 (S1 shifted blip), X200 (candidate order) and X201 (S6 combiner)
 and extended X193 for the same trial reporting cause. Keep all IDs stable.
 [PR #1737](https://github.com/esbraun/cleverly-beta-plans/pull/1737) merged
-X202–X206 at 8e673e74022 for EFA-019 through 023 in report 81ea74adeb7.
+X202â€“X206 at 8e673e74022 for EFA-019 through 023 in report 81ea74adeb7.
 [PR #1739](https://github.com/esbraun/cleverly-beta-plans/pull/1739) merged
 X207 for EFA-024. [PR #1740](https://github.com/esbraun/cleverly-beta-plans/pull/1740)
-merged X208–X210 for EFA-025 through 027 at report 6095ab54f62.
-Next X211, order 194. Check current plans main first.
+merged X208â€“X210 for EFA-025 through 027 at report 6095ab54f62.
+[PR #1741](https://github.com/esbraun/cleverly-beta-plans/pull/1741)
+merged X211 and X212 for EFA-028 and 029 at report aac4f3f6430.
+Next X213, order 196. Check current plans main first.
 
 - The interrupted work is preserved at 2ecef9f4e98. G.md supersedes G-startup.md.
   Keep Windows, [first Linux replay](runs/R-cloud/) and [independent witness](reviews/R/)
@@ -45,7 +47,7 @@ Next X211, order 194. Check current plans main first.
 - [Wave 1](briefs/wave.md), commit 452c5628e54. The hospital worker completed
   both [B1-1](runs/B1-1/) targets and was removed with its disk. A-1 finished
   at 396752ff9a78a29ccd0fa7986dff0f5ac9d06336, with 121 private packets
-  verified and pushed. Prefix 0–7 intact. The two installs agree for 67 pages,
+  verified and pushed. Prefix 0â€“7 intact. The two installs agree for 67 pages,
   619 blocks, including three missing torch imports on page 13 and one text
   difference on page 47. The remaining 22 cells are page 65, Twins. Both
   installs hit the 900-second cell timeout. Retain both results. Use this
@@ -60,14 +62,14 @@ Next X211, order 194. Check current plans main first.
   All 16 [timing cells](runs/H-ladder-pilot/) completed at 5d38c87bc62. The worker and disk were removed.
   Compare the learner and baseline before interpreting incremental RSS.
 - [G production release](briefs/G-release.md) at ed86922e4edc870d7fae8cd3433071b3adc75621.
-  The first eight non-survival cells at indices 0–6 are verified at e046f0c94cd.
+  The first eight non-survival cells at indices 0â€“6 are verified at e046f0c94cd.
   The initial survival request exceeded the regional family CPU quota. No worker or
   disk was created. The launcher charged its reservation. Keep concurrent workers
   to three unless quota changes. The replacement passed its seven-record gate
   at 2cdc88724ff. All 63 initial trials were independently reviewed. Both
   groups were released at 16:59 Pacific. All 3,600 GN records checked through
   96fac3c47ba. GN finished cleanly and the worker and disk were removed.
-  Survival indices 0–223 are complete. Group 224:280 is active as of 18:05.
+  Survival indices 0â€“223 are complete. Group 224:280 is active as of 18:05.
   Monitor the same GS worker until finished, lease expires at 19:54 Pacific.
   Compare every incremental private packet with runs/G-main per
   [the supervisor](briefs/G-group.sh). Check partials before any recovery.
@@ -80,12 +82,18 @@ Next X211, order 194. Check current plans main first.
   installs and expanded display matched page 47. Full hospital calls finished
   with 60 descriptive draws each, no failures. Interpret the [fixed R
   checks](runs/evidence/primary-data.jsonl) for X146, X147 and X149.
+- [D-3](briefs/D-3.md) is queued for one hour at
+  c6c9dff629c5c7a5a1b67cd413f7d788ad0c48e1 for the alias and support witnesses,
+  independent attempts and the incomplete fixed-input band witness. No repeats.
+  [B2 pilot](briefs/B2-wide.md) at cd9c60ae35 is under independent review,
+  unstarted. Hold main pending pilot and another release.
 - X151 [main release](briefs/R-main-a.md) after independent acceptance of
   [the 54-fit excluded pilot](runs/R-primary-sampling/pilot) and both synthetic
   checks. Use the same frozen SHA as the evidence wave for all 70,100 attempts,
   recovery and summaries. The rmain-a assignment is active on a single worker
   since 18:06 Pacific, expiring around 21:05. Check all snapshots and the
-  worker before any restart. No confirmation until triggers and separate release.
+  worker before any restart. Summaries through ct100, att6 in progress.
+  No confirmation until triggers and separate release.
   A [fixed historical batch](briefs/historical.md) for X151, X152 and X156
   at fc095021685 awaits a separate two-hour assignment. Retrieve archived
   originals via the parent of each row's closing commit before deciding
