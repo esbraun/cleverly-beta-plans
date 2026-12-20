@@ -1,4 +1,5 @@
 """One process, one fixed customer dataset, one stage. Invoked by wide.py only."""
+from collections import Counter
 from functools import wraps
 import gc
 import hashlib
@@ -93,8 +94,8 @@ def step(name, fn, *, refusal=None):
             return result
         finally:
             emit("end", name=name, seconds=monotonic()-start, fits=FITS-count,
-                 warning_count=len(ws), warnings=list(dict.fromkeys(
-                     w.category.__name__ + ": " + str(w.message)[:700] for w in ws))[:15])
+                 warning_count=len(ws), warnings=Counter(
+                     w.category.__name__ + ": " + str(w.message) for w in ws))
 
 
 def data():
@@ -205,9 +206,9 @@ def refute(r):
     count = FITS
     result = step("refute_sample_only", lambda: r.diagnostics.refute(**sample))
     emit("refutation", text=str(result.summary())[:6000], sample=str(result.sample),
-         warnings=[str(w)[:400] for w in result.refit_warnings[:8]],
+         warnings=Counter(str(w) for w in result.refit_warnings),
          tests=[dict(name=t.name, estimates=t.values, original=t.original, passed=t.passed,
-                     failures=[str(f)[:400] for f in t.failures]) for t in result.tests])
+                     failures=[str(f) for f in t.failures]) for t in result.tests])
     s = result.sample
     check("sampled_baseline", s is not None and s.applied and s.sampled_units == 2000 and
           s.rows == N and s.full_estimate == r[ARMS[1]].psi and
@@ -319,6 +320,10 @@ def rank(f):
                 lambda: cl.rank_exposures(f, **opts, keep_fits=False), 12)
     report(r)
     t = r.to_frame()
+    expected_set = ", ".join(COLS)
+    check("adjustment", len(t) == 4 and t.adjustment_set.eq(expected_set).all()
+          and not t.adjustment_set.eq(", ".join(COLS[:-1])).any(),
+          columns=len(COLS), matches=t.adjustment_set.eq(expected_set).tolist())
     names = list(zip(t.candidate, t.parameter))
     wanted = [("a", key) for key in ARMS] + [("email", "ate"), ("sms", "ate")]
     emit("rank", expected=list(zip(wanted, [.4, .8, 0., 0.])),

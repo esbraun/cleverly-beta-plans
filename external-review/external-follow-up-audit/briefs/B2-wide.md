@@ -80,7 +80,11 @@ these models only. This is a workflow check, with no repeated warm timing claim.
 | rank | Twelve fits. Use native a and two independent nulls email and sms, adjusting for the same 300 columns in each fit. Drop fitted objects. Expect four rows with effects .4, .8, 0 and 0 by name, experimental multiplicity support and finite adjusted probabilities. Reject a missing row. Compare native arm results by label against ate, irrespective of sorted output. |
 | refute | Recreate the same four-fit ATE and compare with ate. Preview full default cost on 2 vs 0, 60 refits or 240 learner calls. Run the default three tests only on the documented sample_limit=2000 route. Pilot uses three draws each. Main uses twenty each. Include the sampled baseline, for 10 or 61 refits and 40 or 244 learner calls. Compare each reference with this sampled fit. Inspect failures, warnings, draw counts, a missing-draw control and verdict scope. |
 
-Read all warnings, raw numbers, mismatches and diagnostics. These numerical population
+Read all warnings, raw numbers, mismatches and diagnostics. Retain the full
+distinct warning texts and counts. Compare every printed ranking adjustment
+set before truncation against all 300 names and a missing-column control.
+The reversed rule checks saved replay only. It cannot verify policy training or
+the original assignments. These numerical population
 references are descriptive. They are not tolerances for a noisy finite sample.
 The sampled tests have no power to clear the full-size pipeline. Neither a fixed
 preflight nor one draw licenses an empirical inference claim.
