@@ -1,0 +1,20 @@
+# H2 post-fit final reader control review
+
+**PASS for the synthetic controls. The R1 reader is eligible for separate coordinator release only after reconciliation.** This review does not release a job. I inspected the [brief](../briefs/H-post-final.md), [prior review](H-post-final-implementation.md), launch scripts and committed receipts. I ran no probes and did not inspect private storage or worker state.
+
+## Check deposit
+
+The [environment](../runs/wave-scale-routes-hfinal-check-a.txt) at `bf73b4b96b6` binds plans `3e821dec49d8913736470ceda6af5eb2136c94d4` to library `e42b72ba6b8aea7dde178f4c02ab8eb85654a62e`. At `8110108fbe1446593e0aeaa13294eba9e705b2c7` the [output](../runs/H-final/scale-routes-hfinal-check-a.jsonl) contains exactly two records. The first reports check mode, matching pin, Debian 12, Python 3.13.18, matplotlib 3.11.2, eight CPUs in affinity, 33,664,729,088 bytes total RAM, six native thread limits at one and unlimited CPU and memory ceilings in all three reported quota rows. The second reports passed controls and 544 keys. The [timer](../runs/H-final/scale-routes-hfinal-check-a.time) records the expected 600-second guard and check command, 1.89 seconds elapsed, 34,896 KiB maximum RSS and exit zero. The separate status is zero and stderr is empty. These figures describe only the check process.
+
+## What the pass establishes
+
+The launch [dispatcher](../briefs/short.sh) binds job and mode before the general routes case and sets hash seed zero. The [reader](../probes/H2/post_final.py) prints success only after both suites return and skips the live report in check mode. The key count comes from the plan. No live inventory or end-to-end table export was tested.
+
+- The [amended fixture](../probes/H2/post_final_checks.py#L60) uses real discovery and indexing. Two approvals succeed with the second attempt discoverable solely by its order. Removing its approval or its order separately, then testing an unapproved sheet alone and indexed decision alone, requires the specific reconciliation error before any call to the mocked job validator. This closes the earlier control gap. Separate prefix and quote mutations exercise changed budgets, numeric types, source maps, prerequisites, ordering and revisions with mock source and host inputs.
+- The inventory fixture accepts 34 measured and 238 pending per level, rejects a missing R1 measurement and refuses to finalize pending work. Stage and pairing mutations cover bad counts, warnings, clocks, ordering and an isolated ratio above one despite a warm median of one. Changed fit counts and missing points break comparable segments. The [inherited controls](../probes/H2/post_routes_checks.py) isolate the one-byte RAM boundary with a fixed forecast and exercise interrupted receipts, serial block counts, strict twofold boundaries, unresolved routes and slope withholding. They cannot verify actual process cleanup, host isolation or historical custody.
+
+## Conditions for R1
+
+Confirm dispatcher completion, both archive checksums and process, VM and disk cleanup separately. Once timings stop, reconcile every private prefix, revision, order, decision, marker, log, partial, exit, upload and absence against the immutable snapshot. An attempt absent from both sources escapes discovery. Verify the historical dispatcher and ten other source fingerprints against [price-a](H-post-price-a.md) at `c9d693b52d106cef13ec4559bf662cb91378f9aa`, quote 3. Preserve the H1 environment receipts. Check the actual release revision for relevant changes.
+
+Require five smoke pairs including the raw refusal, 66 pilot pairs and exactly the successful numeric and categorical L1 refutations in run-a with no extra orders or exceptions. Stop on any discrepancy. Expect 680 lines including the prelude, five smoke rows, 544 unique keys, 120 numeric axes, eight categorical rows and one partial footer. Verify 34 measured per level, 476 pending overall and no slopes. Review both A and B scenarios separately for each kind using its observed P and host. They convey no admission, timing, restart, successor, statistical or performance clearance. Partial and final modes remain held.

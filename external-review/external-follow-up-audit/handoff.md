@@ -1093,6 +1093,16 @@ The [validity review](reviews/validity-close-0535.md) found no new sampling trig
 
 Rank finished at 55f2310f505 with two completed pilots and three receipts, VM and disk removed. Trial reserved. H2 R1 numeric first live packet at 189a7a11e75. Keep until terminal comparison. Synthetic H2 reader and grouped pilot have different gates. The grouped pilot remains unreleased.
 
+### 20 Dec, 05:58 Pacific · X292 and X293 merged, R1 checkpoint
+
+Trial at cf773fcfd56 completed both cases, three verified packets, VM and disk gone. [Eight pilot readout](R-res-early-pilots.md) and [independent challenge](reviews/R-res-early-challenge.md) support S3 EFA-109 (misstated trial grid lengths) and S4 EFA-110 (ambiguity about per-candidate memory). [Report](../external-follow-up-audit-findings.md) at 5d344997e66. [Plans PR #1774](https://github.com/esbraun/cleverly-beta-plans/pull/1774) merged after remediation, re-review and successful plans-check at 593308777b7a8a928e4d038d3d602700cbe42c1e. All 110 have priority rows. Next EFA-111 / X294, order 277.
+
+[Three fixed witnesses](reviews/R-serious-result.md) at a9e12b32c42, exit 1. Two verified packets, no survivors, disk and VM removed. EFA-054 and 055 matched. EFA-048 reproduced the printed numbers but the comparator treated four archived keys as the entire seven-row export. Preserve the failed assertion and unperformed checks. No rerun. Independent study evidence and decisions unchanged.
+
+[H2 synthetic controls](reviews/H-post-final-controls.md) at 8110108fbe1 passed, 544 keys, both packets verified, disk and VM removed. R1 first cell and verified receipt at 3631c2b00f4, 2,436.736 seconds, four calls of 240 learner fits. Numeric and grouped gates match the review. Grouped default still active. L1 edge-p through shift. No live reader or further main work until R1 reconciliation. Early dose preflights in progress.
+
+[Grouped pilot 1a](briefs/H-grouped-1a.md) has [passed re-review](reviews/H-grouped-1a-preflight.md). Clear only scale-grouped-1a-a 6600 at 797fdd36643ec836e791cc39135fe9f7f470b32f, two hours with at least 6,720 seconds remaining at invocation. No earlier grouped or h1a prefix. Require fresh private, budget, fleet and guard checks. Prepare must pass and upload before the six keys in order. Hold on first discrepancy.
+
 ## Outstanding
 
 [Coverage review through EFA-048](reviews/protocol-gaps.md) distinguishes
