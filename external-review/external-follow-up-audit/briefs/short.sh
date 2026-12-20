@@ -93,6 +93,37 @@ one() {
     save_part "$part" "$prefix".{jsonl,status,stderr,time}
 }
 case "$job" in
+    scale1)
+        mkdir runs/review1
+        one screen runs/review1/screen 120 reviews/C/screen.py
+        one ties runs/review1/ties 180 reviews/H2-ties.py
+        one band runs/review1/band 180 reviews/B6-band.py
+        test -z "$(git -C "$root" status --porcelain)"
+        for level in L0 L1; do
+            for family in point cond tilt shift long surv med imed; do
+                if (( SECONDS > 7000 )); then exit 75; fi
+                file="runs/H-ladder-pilot/$family-$level-10000-100.jsonl"
+                test ! -e "$file"
+                test "$(git -C "$root" rev-parse HEAD)" = "$pin"
+                echo "starting $family $level"
+                rc=0
+                "$py" -B -u probes/H1/ladder.py "$family" "$level" 10000 100 || rc=$?
+                test -z "$(git -C "$root" status --porcelain)"
+                printf '%s\n' "$rc" > "$file.status"
+                save_part "$family-${level,,}" "$file" "$file.status"
+                if (( rc != 0 )); then exit "$rc"; fi
+                "$py" - "$file" <<'PY'
+import json, sys
+with open(sys.argv[1]) as f:
+    rows = list(map(json.loads, f))
+assert [r["stage"] for r in rows] == ["environment","plan"] + ["estimate"]*4 + ["summary"]
+assert rows[-1]["status"] == "completed" and rows[-1]["counts_match"]
+assert [r["i"] for r in rows[2:6]] == list(range(4))
+assert all(r["overhead"] >= 0 and r["learner"] >= 0 and r["peak"] >= r["base"] for r in rows[2:6])
+PY
+            done
+        done
+        ;;
     seams)
         mkdir runs/seams
         for j in 2 6 10 18 24; do
