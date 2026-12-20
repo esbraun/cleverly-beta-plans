@@ -75,7 +75,7 @@ X207 and order 190 were next. Check current plans main first.
   Keep monitoring the GS lease. Neither worker may run a second assignment.
 - F evidence review ongoing. [Fixed-record probe](probes/F/evidence_replay.py)
   and [eight laws](probes/F/evidence_laws.py) await the [evidence wave](briefs/evidence.md)
-  at c9e4e18698f8a5b8ea22f042772e8520028b8b6a. Use the next available slot.
+  at a00696dcaf84a0fbe8d57ef8a4ec494fb4b87d30. Use the next available slot.
   This includes the [D checks](briefs/D-2.md) and [independent bootstrap
   reproduction](reviews/D-bootstrap.md). Reconcile every table and warning.
   A three-refit support issue awaits the independent output. Keep the ideal
@@ -88,9 +88,11 @@ X207 and order 190 were next. Check current plans main first.
   approved only the pilot at c2a06779055, with all main runs held. Check raw
   label counts and withholds. The revised [main](briefs/R-primary-main.md)
   specifies 70,100 attempts and has conditional approval pending the pilot,
-  driver smoke and a separate operational hold. The wrapper review required
-  bounded transfer, interruption, restoration and failure checks. Do not launch
-  the old wrapper. No confirmation until triggers and separate release.
+  driver smoke and [wrapper verification](briefs/R-release.md). Review held the
+  first wrapper. Re-review at 85a3e31e48 approved pilot and fixtures after
+  isolating the deadline guard, now corrected at a00696dcaf. Require all seven
+  fixture PASS lines, five driver PASS records, accepted pilot and real backup
+  preflight. Reconfirm release and freeze plans SHA across all main assignments. No confirmation until triggers and separate release.
   A [fixed historical batch](briefs/historical.md) for X151, X152 and X156
   at fc095021685 awaits a separate two-hour assignment. Retrieve archived
   originals via the parent of each row's closing commit before deciding
