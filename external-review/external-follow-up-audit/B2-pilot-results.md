@@ -1,5 +1,12 @@
 # B2 · Wide pilot observations
 
+> **Correction after independent review.** Disregard the gain curve's
+> uncertainty estimates, tests and simultaneous bands from this run.
+> [Reusing the data seed](reviews/B2-gain-challenge.md) made the first
+> half-sample select the lowest scores. Point estimates and resource
+> measurements remain descriptive. Any earlier release advice below
+> is subject to the [prospective amendment](briefs/B2-streams.md).
+
 The [pilot](briefs/B2-wide.md) at `2fb314e5492c3bc909265f550d3012e6298f16b4` finished all six independent stages, with [environment](runs/wave-b2-pilot-a.txt) and all stage snapshots verified at `09fc953a790`. Each started at 10,000 rows and 300 adjustment columns. Each terminal record reports no failed checks, zero child exit and zero outer status. Pilot values describe capacity and wiring only. Each time includes cold process overhead. Peak is sampled process-tree RSS, including the runtime. It cannot identify a count of live matrix copies.
 
 | Stage | Learner fits | Seconds | Peak MiB |

@@ -66,7 +66,9 @@ diagnostics and guide issues since #1757. EFA-068–071 at 7db3afd380d
 have X251–254 via [PR #1759](https://github.com/esbraun/cleverly-beta-plans/pull/1759)
 at 75b437986e2. EFA-072–078 at 3d5a2fa0d6a have priority rows X255–X261
 via [PR #1760](https://github.com/esbraun/cleverly-beta-plans/pull/1760) at 0812b48b301.
-78 confirmed, including 17 S1 and six S2. Next X262, order 245. Check main first.
+EFA-079 and 080 at 3e9ee49be14 have X262 and X263 via
+[PR #1761](https://github.com/esbraun/cleverly-beta-plans/pull/1761) at b83dbe88d28.
+80 confirmed, including 17 S1 and six S2. Next X264, order 247. Check main first.
 
 - The interrupted work is preserved at 2ecef9f4e98. G.md supersedes G-startup.md.
   Keep Windows, [first Linux replay](runs/R-cloud/) and [independent witness](reviews/R/)
@@ -543,6 +545,28 @@ via [PR #1760](https://github.com/esbraun/cleverly-beta-plans/pull/1760) at 0812
   first 100 chunks verified. Dose a4 through 252 matched. Preserve all
   results before retirement. Use the first available slot for iQuit,
   then paired availability. Read X164 once all eight assignments are verified.
+
+## December 20 · 01:02 Pacific
+
+- [B2 300k](B2-wide-300k-results.md) verified at 75cf206e7cd, 17 packets,
+  all five stages complete. [Seed reuse](reviews/B2-gain-challenge.md)
+  invalidates gain uncertainty through this assignment. Keep every draw.
+  Do not use the 300k deposit as a launch pin. [Amendment](briefs/B2-streams.md)
+  at 06c28e4d6f25a563613bf54394dd81fdb3116998 awaits independent preflight
+  before b2-wide-c, four hours. Hold d for a separate decision.
+- iQuit e52c889d91c and [band controls](G-band-fixed-results.md)
+  f5bb8a3b955 each have two verified packets. G-005 requires independent
+  reproduction and severity review. [Calibration design](G-band-plan.md)
+  approved at b29a84d21a6, pilot still under construction.
+- Twin-d verified at 5e62803be7d, 42 packets, all 250 matched. All eight
+  assignments reconciled. [X164](briefs/R-long-read164.md) reader dd81304a376
+  two packets, all four bound checks pass, 45,600 experimental attempts,
+  no supported screen. Await interpretation. [Availability](briefs/A-availability.md)
+  at f8b0684f2dd stopped on the source runtime guard in WorkingBasis.fit.
+  Two verified packets, exit 75. Preserve the partial and skip completed
+  observations in any recovery. All finished workers above and disks removed.
+- Postfit started around 01:01. Dose a4 verified through 672 at 2ae2bb62db4.
+  H L1 n next on the launcher. Last budget preview 139 VM-hours left.
 
 ## Outstanding
 

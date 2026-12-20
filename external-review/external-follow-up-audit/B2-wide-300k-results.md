@@ -1,5 +1,12 @@
 # B2 wide marketing journey · 300,000 customers × 300 features
 
+> **Correction after independent review.** Disregard the gain curve's
+> uncertainty estimates, tests and simultaneous bands from this run.
+> [Reusing the data seed](reviews/B2-gain-challenge.md) made the first
+> half-sample select the lowest scores. Point estimates and resource
+> measurements remain descriptive. Any earlier release advice below
+> is subject to the [prospective amendment](briefs/B2-streams.md).
+
 **Advance all five primary stages to 1M × 300 under the existing capacity
 checks.** Keep the one sampled refutation separate until the 1M ATE record
 is available. The 300k reference already qualifies as a fallback. Two

@@ -114,10 +114,10 @@ A “no” with insufficient evidence means I would withhold clearance. A journe
 | Two-phase, case-control and replicate designs | no | targeted regression and fixed ratio checks | Design I OR support and two evidence-page defects | no | R, EFA-057, EFA-058, EFA-059 |
 | Collaborative TMLE | no | no independent coverage | search warning correct, width misdescribed, stale limits | partial | EFA-047, EFA-076, EFA-077 |
 | Adaptive TMLE, trial augmentation | with stated caveats | single shifted control law, experimental | assessment overstates checks and S6 misstates its learner | no | EFA-008, EFA-015, EFA-018 |
-| Conditional and EP learners | with stated caveats | one arm-pair pilot | explicit pair needed | no | B2 |
+| Conditional and EP learners | with stated caveats | one arm pair, experimental | explicit pair needed | 300k × 300 | B2 |
 | Riesz estimation | no | arm count unavailable on checked call | guide conflicts with result and planning call | no | EFA-007, EFA-072 |
 | Stochastic, shift and incremental policies | no | shift pilot and fixed policy comparisons | support ignores shift size and density resolution on T21 | no | EFA-033, EFA-035 |
-| Learned rules, ranking and targeting curves | no | fold value and score pilot only | candidate order changes adjusted p-values | no | EFA-017, B2 |
+| Learned rules, ranking and targeting curves | no | fold value and score checks, gain uncertainty invalid in probe | candidate order changes adjusted p-values | 300k × 300 | EFA-017, B2 |
 | Dose-response and continuous MSM | no | [a2 confirmation](external-follow-up-audit/reviews/X158-a2-challenge.md) .94226 at one supported pair under weak overlap, recount pending | band labels and stale coverage figures can mislead | no | EFA-021–023, EFA-031, EFA-032 |
 | Mediation | no | matched blocks and ratios under two registered laws | inconsistent ratio labels and invalid recovery advice | no | EFA-010, EFA-041, EFA-042 |
 | LTMLE, longitudinal contrasts and SDR | no | B4 intervals withheld after truncation | memory refusal worked | 50k × 6 visits, 10k × 100 timing | B4 |
@@ -3569,10 +3569,10 @@ The [algorithm derivations](external-follow-up-audit/H-theory.md) give the dimen
 | Missing outcomes / weighted / clustered | add response fits, weighted row sums and group reduction | — | 200k × 150 core fits | — | unjudged | EFA-003 |
 | Two-phase, case-control, replicate weights | design passes, multiply by number of full refits when requested | — | — | — | unjudged | — |
 | DR-TMLE, collaborative TMLE, adaptive trial augmentation | reduced regressions, candidate searches and validation folds multiply fitting | — | adaptive trial n=2,200 journey, C-TMLE preflight at 100k x 100 | — | C-TMLE guide overstates width | EFA-008, EFA-047 |
-| Conditional effects and EP | nuisance fits plus projection or targeting in basis width J, dense basis nJ | — | 2k × 20 journey | — | unjudged | — |
+| Conditional effects and EP | nuisance fits plus projection or targeting in basis width J, dense basis nJ | — | 300k × 300 | 2.86 GiB tree peak | 8/8 EP fits | — |
 | Direct Riesz dictionaries | tensor basis J^d entries per row if fully expanded | — | — | — | unjudged | EFA-007 |
 | Policies, shifts, stochastic and incremental interventions | score each policy over n, multiply by quadrature nodes or draws if integrated | — | n=1,250 shift journey | — | unjudged | — |
-| Learned rules, ranking and gain curves | train per split and candidate, evaluate n scores, sort n log n | — | 2k × 20 journey | — | unjudged | — |
+| Learned rules, ranking and gain curves | train per split and candidate, evaluate n scores, sort n log n | — | 300k × 300 | 3.71 / 2.86 / 2.86 GiB tree peaks | 4/4, 12/12, 4/4 fits | — |
 | Dose-response and point MSM | n per dose and bandwidth or integration point, projection in basis dimension | — | n=1,250 journey | — | unjudged | — |
 | Mediation | nuisance fits plus mediator summation, sampling or regression on observed mediators. Binary intermediate confounders can require both levels | — | design refusal only in B6 | — | unjudged | EFA-010 |
 | Auxiliary point IPW and outcome regression | nuisance fits plus n per arm | — | — | — | unjudged | — |
@@ -4287,6 +4287,10 @@ At 2,000 customers and 20 covariates, a t(3) disturbance prompted the documented
 
 At [100,000 customers and 300 features](external-follow-up-audit/B2-wide-results.md), all five stages finished using CatBoost with 500 iterations and depth six. The direct and native ranking estimates agreed at 0.40858 and 0.79906 against planted effects of 0.4 and 0.8. Both direct estimates were experimental. The assessment flagged four findings about the nuisance models. The saved summary lacks the detailed report needed to interpret them. The EP curve aligned to the requested arm pair and correctly refused an interval. All 32 planned learner fits ran. The 60 full-data and 61 sampled refits were previews only.
 
+At [300,000 × 300](external-follow-up-audit/B2-wide-300k-results.md), all 32 planned fits finished. Stage wall times ranged from 171 to 307 seconds and the largest sampled process-tree peak was 3.71 GiB. The arm estimates were 0.400053 and 0.795037. The experimental rule estimate was 0.979300. Four nuisance flags remain unresolved. These single samples do not measure coverage.
+
+**Disregard the gain curve uncertainty from the small walkthrough and the 10k, 100k and 300k runs.** The [audit reused a random seed](external-follow-up-audit/reviews/B2-gain-challenge.md), so the first half-sample selected the lowest scores. This compromises the reported curve tests, standard errors and bands. It does not establish a library defect. Keep point estimates and resource observations. [Separate random streams](external-follow-up-audit/briefs/B2-streams.md) apply only to unstarted stages.
+
 [Probe files](external-follow-up-audit/probes/B2/). [Observed output](external-follow-up-audit/runs/B2/).
 
 ### B3. Trial with external controls
@@ -4451,7 +4455,7 @@ Run `python -B external-review/external-follow-up-audit/probes/R/variants.py` fo
 | --- | --- | --- | --- |
 | [A](external-follow-up-audit/A.md) | README, installation, quickstart, assessment, conditional-effects, data-design, estimands, inference on both installations (55 blocks each), nine estimands via available_methods, five group signatures on checkout, static binding across 641 examples on both installations, [paired plans and narration](external-follow-up-audit/A-narration-results.md) | Prior audits screened for overlap | Twins timed out on both installs. 67 other pages reached the end with 619 blocks each including the three supplementary torch checks. |
 | [B1](external-follow-up-audit/B1.md) | Weighted MAR outcomes, cluster inference, overlap, balance, benchmark and plot | Default calls at 200k × 150 with all 120 refits | No power or calibration inference from one cohort. |
-| [B2](external-follow-up-audit/B2.md) | Unbounded refusal, bounded-law multi-arm CatBoost, EP, learned rule, score, ranking | Post-fit tools on the ATE | [100k × 300](external-follow-up-audit/B2-wide-results.md) finished, larger steps and sampled refutations pending. The input alone is 2.4 GB in float64 before copies and refits. |
+| [B2](external-follow-up-audit/B2.md) | Unbounded refusal, bounded-law multi-arm CatBoost, EP, learned rule, score, ranking | Post-fit tools on the ATE | [300k × 300](external-follow-up-audit/B2-wide-300k-results.md) finished with invalid gain uncertainty in the probe, 1M and sampled refutation pending. The input alone is 2.4 GB in float64 before copies and refits. |
 | [B3](external-follow-up-audit/B3.md) | Evidence tables, trial vs adaptive comparison, support, overlap, assessment, sensitivity and refutation refusals, save/load | — | No repeated-sampling check of model selection in this single journey. |
 | [B4](external-follow-up-audit/B4.md) | Static and dynamic contrasts, SDR, regimen MSM, memory refusal, serialization | Absorbing death panel and small draw budgets at 50k | Full refutation calibration at 50k. |
 | [B5](external-follow-up-audit/B5.md) | Adjacent target times, tied competing risks, RMST, risk ratio selection, placebo, diagnostic reports, plots and serialization | — | Many distinct event times. The full 100k analysis used four tied times. |
