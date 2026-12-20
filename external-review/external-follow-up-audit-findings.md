@@ -42,11 +42,12 @@ I would not use a `supported` label alone to authorize a high-stakes decision. I
 | EFA-027 | S3 | confirmed | validity | STUDY | The joint-coverage control can pass with zero gain from the band |
 | EFA-028 | S3 | confirmed | seam | SUPPORT | The unweighted survival label quotes the weighted calibration failure |
 | EFA-029 | S3 | confirmed | seam | SUPPORT | The binary cross-fitted survival row quotes the three-arm efficiency failure |
+| EFA-030 | S3 | confirmed | seam | DOCS | The inference reference says clustered ATT has never been measured with individual treatment |
 | EFA-013 | S4 | confirmed | seam | DOCS | Two examples print an outdated upper confidence limit |
 
 **Finding map**
 
-E-001 → EFA-001 · D-001 → EFA-002 · C-001 → EFA-003 · A-003 → EFA-004 · G-001 → EFA-005 · H2-001 → EFA-006 · A-001 → EFA-007 · B3-001 → EFA-008 · B5-001 → EFA-009 · B6-001 → EFA-010 · C-002 → EFA-011 · G-002 → EFA-012 · A-002 → EFA-013 · B5-201 → EFA-014 · B3-201 → EFA-015 · R-101 → EFA-016 · B2-101 → EFA-017 · B3-101 → EFA-018 · C-101 → EFA-019 · H2-101 → EFA-020 · B6-101 → EFA-021 · B6-102 → EFA-022 · B6-103 → EFA-023 · D-002 → EFA-024 · F-001 → EFA-025 · F-002 → EFA-026 · F-003 → EFA-027 · D-004 → EFA-028 · D-006 → EFA-029
+E-001 → EFA-001 · D-001 → EFA-002 · C-001 → EFA-003 · A-003 → EFA-004 · G-001 → EFA-005 · H2-001 → EFA-006 · A-001 → EFA-007 · B3-001 → EFA-008 · B5-001 → EFA-009 · B6-001 → EFA-010 · C-002 → EFA-011 · G-002 → EFA-012 · A-002 → EFA-013 · B5-201 → EFA-014 · B3-201 → EFA-015 · R-101 → EFA-016 · B2-101 → EFA-017 · B3-101 → EFA-018 · C-101 → EFA-019 · H2-101 → EFA-020 · B6-101 → EFA-021 · B6-102 → EFA-022 · B6-103 → EFA-023 · D-002 → EFA-024 · F-001 → EFA-025 · F-002 → EFA-026 · F-003 → EFA-027 · D-004 → EFA-028 · D-006 → EFA-029 · R-102 → EFA-030
 
 ## Confidence scorecard
 
@@ -58,7 +59,7 @@ A “no” with insufficient evidence means I would withhold clearance. A journe
 | Point TMLE, binary ATE | with stated caveats | .950 coverage on rare binary law, .706 on p/n=.5 with experimental warning | verify correction bound and percentile refit count | partial | EFA-002, EFA-024 |
 | Point CV-TMLE and DR-TMLE | no | identities and controls only | repeated projection targeted in R | no | F, R |
 | Risk and odds ratios, population summaries | with stated caveats | some truth identities checked | B1 experimental RR, name explicit contrast | no | F, B1 |
-| ATT, ATC and clustered point fits | no | numeric relabelling changes conditional intervals | text reference can crash | no | EFA-003 |
+| ATT, ATC and clustered point fits | no | supported ATT covered .92875 in a known steep-tail setting | text reference can crash, clustered ATT measurements omitted | no | EFA-003, EFA-030, X151-F16 |
 | Missing outcomes and sampling weights | with stated caveats | B1 experimental, X151 risk remains | benchmark scope explicit | 200k × 150 core fits | B1 |
 | Two-phase, case-control and replicate designs | no | targeted regression checks only | no journey | no | R |
 | Collaborative TMLE | no | no independent coverage | selected cost tests | no | R |
@@ -1369,6 +1370,47 @@ Expected the failed interval only on the three-arm row. The inventory at lines 2
 
 ---
 
+### EFA-030: The inference reference says clustered ATT has never been measured with individual treatment
+
+- **Severity:** S3
+- **Confidence:** confirmed
+- **Lens:** seam
+- **Area:** DOCS
+- **Component:** Clustered average treatment effect among the treated (ATT)
+- **Location:** [Arm leverage correction](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/inference.md#L341-L342), `docs/technical-reference/inference.md:341–342`, says “No registered study measures it where the treatment varies within clusters”.
+
+**What is wrong.** The library has measured that configuration. One primary comparison failed its standard-error criterion. Readers need the failure to understand why the interval remains experimental.
+
+**Why it is wrong.** [Few-cluster point estimands, The X151 regeneration and Accuracy against known truth](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/few-cluster-point-estimands.md#the-x151-regeneration) reports the updated study. `tests/studies/few_cluster_point_estimands.py:1406–1418` selects stacked TMLE with estimated propensity, ATT and ten clusters. The unequal-share law in `tests/studies/few_cluster_point_laws.py:198–199,323–345` draws an independent uniform per row for treatment. The shared cluster variable does not force common treatment.
+
+**Reproduction.** Run this deterministic evidence check from the pinned library root with Python. It reads committed records only.
+
+~~~python
+import csv, random
+from pathlib import Path
+random.seed(151)
+root = Path("tests/canonical")
+for file in ("summary.csv", "performance-tests.csv"):
+    with (root / "few_cluster_point_estimands" / file).open() as f:
+        row, = [r for r in csv.DictReader(f)
+                if r["scenario"] == "point_estimands_unequal_share_j10"
+                and r["implementation"] == "cleverly" and r["estimand"] == "att"]
+    print(row["replicates"], row["coverage"], row["se_ratio"], row.get("se_calibrated"))
+for line in (root / "sparse_arm_support/registered-report.txt").read_text().splitlines():
+    if "cell=iid_equal100 est=att errors=" in line:
+        print(line)
+~~~
+
+If the reference were accurate, there would be no matching measurement. Both CSVs at line 2 report 3,000 replicates, coverage .98067 (reported MCSE .00251) and SE ratio 1.77955 (99% interval [1.70959, 1.85041], allowed [.8, 1.2]). The calibration flag is false. A second study measured ATT under individual treatment with cluster IDs in `tests/studies/sparse_arm_support.py:376–390`. The registered report at line 111 gives .961 on 7,903 selected fits out of 8,000. Its eligibility mask differs from the public support label. This is descriptive evidence. The original study failed a mutation gate. The amended gate passed.
+
+**Impact.** An analyst could mistake a measured excess in reported uncertainty for a complete absence of data. Neither study warrants a general upgrade to supported. The [independent review](external-follow-up-audit/reviews/X151.md) distinguishes the study gates from the [additional audit comparisons](external-follow-up-audit/R-primary-results.md).
+
+**Suggested fix.** Keep the label experimental, state which designs were measured and where calibration failed, and distinguish that evidence from validation in the inference guide and F44.
+
+**Related.** X151-F4 concerns calibration with few reweighted controls. This finding concerns a separate statement about what the studies measured. X151-F5 and F15–F18 retain their existing owners.
+
+---
+
 ### EFA-013: Two examples print an outdated upper confidence limit
 
 - **Severity:** S4
@@ -2171,15 +2213,15 @@ Run `python -B external-review/external-follow-up-audit/probes/R/variants.py` fo
 | X147-F3 | Related checks 3 passed, full replay unverified | No in numeric NaN, nullable integer and polars null cases | — |
 | X149-F1 | Related checks 7 passed, full replay unverified | Unverified | — |
 | X150-F8 | Unrun | Unverified | — |
-| X151-F1 | Unrun | Unverified | — |
+| X151-F1 | 90% giant withheld SE and CI in 600/600 fits | 70% giant withheld all 600, equal groups issued all 1,000 as experimental | — |
 | X151-F2 | Related checks 2 passed, full replay unverified | No with BRR mismatch and variance-collapse mutation | — |
-| X151-F4 | Unrun | Unverified | — |
+| X151-F4 | Clustered pooled coverage .9525, no alarm | Without ID pooled .9036, alarm. Supported subset did not alarm | — |
 | X151-F5 | Known open per brief, no independent rerun | Unverified | — |
 | X151-F6 | Unrun | Unverified | — |
 | X151-F11 | Retention preserved estimate, finite SE and label | No for estimated sampling, in-sample case control or 16 PSUs | — |
 | X151-F12 | Related checks 2 passed, full replay unverified | Unverified | — |
-| X151-F15 | Related checks 1 passed, full replay unverified | Unverified | — |
-| X151-F16 | Unrun | Unverified | — |
+| X151-F15 | Supported count [24,32) covered 567/607, no alarm | All supported covered 650/697. No calibration clearance | — |
+| X151-F16 | Known limit, supported ATT 2229/2400, clear alarm | 3755/4000 at b=.015, confirmation required | — |
 | X151-F17 | Unrun | Unverified | — |
 | X151-F18 | Known open per brief, no independent rerun | Unverified | — |
 | X152-F1 | Related checks 24 passed, full replay unverified | Unverified | — |
@@ -2316,6 +2358,16 @@ The preregistrations are [E-1](external-follow-up-audit/briefs/E-1.md), [E-2](ex
 * All remaining cells keep their assigned draws without replacement. The C argument to scikit-learn produced a FutureWarning about deprecation. The JSON counts it separately from inference warnings.
 
 ### Monte Carlo results
+
+[The historical ATT checks](external-follow-up-audit/R-primary-results.md) use their own
+[preregistered exact 99% bounds](external-follow-up-audit/briefs/R-primary-main.md).
+In the steep-tail setting b=.01, coverage among supported intervals was .92875
+(MCSE .00525). Warnings appeared in 2,399 of 2,400 attempts. For b=.015 the
+observed .93875 (MCSE .00379) triggered the independent 4R rule. The low-overlap
+mixture alarm at .9036 (MCSE .00295) pools 9,303 experimental intervals with
+697 supported. No supported-only alarm occurred for that mixture. See the
+[independent review](external-follow-up-audit/reviews/X151.md). These results
+update existing X151 limitations.
 
 Each main cell uses 500 independent draws. Coverage h has MCSE sqrt(h(1−h)/m), with m the usable intervals, .00975 at nominal coverage and m=500. The one-sided exact lower-tail Binomial(m,.95) alarm is p<.001. A p in [.0001,.01] triggers one 2,000-draw repeat, with p<.001 required on that repeat. Bias is the mean estimate minus truth and has MCSE sample SD/sqrt(m), with an alarm above 3.5 MCSE absolute. Groups under 500 and lognormal bias are descriptive. No eligible test reached the near-line region. No bias alarm fired. All 5,000 fits returned intervals. Both controls triggered in every full cell. The width mutation halves both distances to the point estimate. The bias mutation shifts estimates by ten sample SD away from truth. See the [per-cell summaries](external-follow-up-audit/probes/E/) for exact probabilities, labels, warnings and control results.
 
