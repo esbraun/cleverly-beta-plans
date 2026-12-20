@@ -1,10 +1,12 @@
 # Independent review of point contrasts and band exports
 
-Library `e42b72ba6b8aea7dde178f4c02ab8eb85654a62e`. Fresh review from the audit brief, pinned source, documentation and previous audits. I did not read the C auditor's analysis. The coordinator owns GCP execution, retrieval and Git. The decisions below are conditional on the independent records specified in [the brief](../briefs/C-derived-review.md). There is no local or simulated coverage result here.
+Library `e42b72ba6b8aea7dde178f4c02ab8eb85654a62e`. The independent probe, release criteria and initial assessment preceded my reading of the C auditor's analysis. I reviewed the independent GCP packet first and then compared [the C report](../C-contrast-results.md). The [worker environment](../runs/wave-derived-review.txt) records plans commit `d39911d5f5c526d6ae8e4cd163270ec8a75b5501`. The coordinator deposited [16 records](../runs/C-derived-review/probe.jsonl) in `426fb078ef7`, status 0, empty stderr. One sample, no coverage study. [Frozen brief](../briefs/C-derived-review.md) and [probe](../probes/C/derived_review.py).
+
+**Release C-112 as S1 and C-113 as S3, both confirmed.** The gate for each finding passed. The auxiliary raw SE comparison failed and is reported below with the documented reason. The reproduction checks the same two failure mechanisms on T01.binary with different inputs and functions from the auditor's T02.binary examples.
 
 ## Point contrast
 
-**I could not refute the support-scope defect by inspection.** Recommend S1 under audit §§3.3 and 9 if the controls pass. The claim concerns evidence for the interval. No claim of numerical error, bias or undercoverage follows.
+**C-112 confirmed under audit §§3.3 and 9.** The claim concerns evidence for the interval. No claim of numerical error, bias or undercoverage follows.
 
 An analyst can use `CounterfactualMean()` to estimate two marginal event probabilities and ask how treatment changes the chance of at least one event in two independent draws from each intervention distribution. Write a for the treated risk and b for the untreated risk. The functional is
 
@@ -30,10 +32,42 @@ This uses no joint distribution of two potential outcomes in one person. Both de
 
 **Prior work.** X162-F1 addressed rowless mediation estimates, and its point of repair is visible at `src/cleverly/estimators/mediation.py:515–528`. Here the row is named and has the kind. X148-F8 and X149-F4 concern malformed callbacks. X182-F2 concerns stale citation names. CDR-008 concerns lost support on transformed repeated longitudinal contrasts. None supplies the present point check.
 
-**Release test.** Use [the independent probe](../probes/C/derived_review.py) and the brief's fixed numerical and evidence checks. Compare against actual CSV target definitions, including the PAF and ratio cells, and read all warnings. A refusal, experimental label, applicable warning or evidence licensing this target defeats the unqualified S1. Missing prerequisites are inconclusive. Limit the example to the observed route.
+### Independent point results
+
+[Records 1–5](../runs/C-derived-review/probe.jsonl#L1-L5) enumerate the committed cells and summary targets. They agree with the three rows above. The PAF uses the natural-course mean (`src/cleverly/targets/builtin.py:665–685`). None of the binary targets, property checks, longitudinal ratios, point bootstrap or joint band cells measures the pair contrast.
+
+[Records 6–12](../runs/C-derived-review/probe.jsonl#L6-L12) show arm means 0.5469406161 and 0.3905729936, both supported on T01.binary. Subtraction and native division matched exactly at 0.1563676225 and 1.4003544154. The distinct pair contrast 0.16613847079874425 agreed with the product expression within 1e−10. The two equal-difference witnesses gave 0.28 and 0.16 to rounding. The ordinary difference used MOVER, the ratio used log limits, and the pair used identity limits [0.103036110, 0.229240832]. The pair's support record was identical to the difference's, including the affirmative reason “Row T01.binary covers this configuration.” Only the ordinary learner-rate condition followed. The estimate dictionary said `supported`, with no experimental marker in the display and no warnings. This satisfies the support gate with simultaneous inference off.
+
+### Failed SE diagnostic and resolution
+
+**The raw check failed.** The gradient projection of the public covariance gave L = 0.032087624879563396, while the pair report gave 0.032093006883799034. The relative gap of about 1.68e−4 exceeds the frozen 1e−6 tolerance. This is an incorrect equality to expect from this diagnostic. The technical reference explicitly distinguishes the two calculations (`docs/technical-reference/inference.md:359–365`). The broad quadratic-form sentence in `src/cleverly/inference/results.py:811–816` needs that qualification.
+
+The public covariance scales each row and column by the square root of its own variance multiplier (`inference/results.py:666–691`). The contrast first projects the uncorrected curves, then uses the factor associated with the smaller arm count for the entire variance (`inference/results.py:846–860,895–898`, `inference/influence.py:3003–3034,3084–3092`). Here the treated count 380.541 is smaller than 424.908. The recorded pair multiplier equals the treated multiplier.
+
+The packet is sufficient to check this explanation without a new fit. Let s₁ and s₀ denote the public arm SEs, m₁ = 1.0052556704811908 and m₀ = 1.0047068975797118 their multipliers. Define
+
+```text
+A = [(2−2a)s₁]²       B = [(2−2b)s₀]²       t = √(m₁/m₀).
+```
+
+The signed cross term in L² is L²−A−B. Replacing the second arm's factor by the shared m₁ multiplies its variance term by t² and the cross term by t. Thus the predicted variance is
+
+```text
+A + t²B + t(L²−A−B) = L² + (t−1)(L²−A+t B).
+```
+
+Outward bounds from records 6, 7 and 11 give 0.0002730 < t−1 < 0.0002732, 0.0004330 < A < 0.0004333, 0.0006680 < B < 0.0006686 and 0.0010295 < L² < 0.0010298. The predicted increment and the observed squared-SE increment both lie between 3.45e−7 and 3.46e−7. Their difference is below 1e−9 in variance, hence below 4.9e−7 in relative SE after dividing by the sum of the SEs and the reported SE. This accounts for the discrepancy within the original tolerance. The failed raw comparison remains a failure. The calculation reconciles two documented outputs and supplies no calibration evidence.
 
 ## Exporting simultaneous bands
 
-**A separate presentation issue, S3 if reproduced.** The support decision for the band is distinct by design (`docs/user-guide/inference.md:265–271`, `src/cleverly/_support.py:4762–4814`). The short summary has its own experimental note (`src/cleverly/estimators/_point_summary.py:487–492`). The frame builds point rows using `estimate.to_dict()` and adds `simultaneous_lower` and `simultaneous_upper` alone (`src/cleverly/estimators/base.py:1516–1532`). The ordinary `support` column belongs to the parameter (`src/cleverly/inference/influence.py:2718–2724`). Bootstrap status, when present, has its own key at line 2789.
+**C-113 confirmed as a separate S3 presentation issue.** The support decision for the band is distinct by design (`docs/user-guide/inference.md:265–271`, `src/cleverly/_support.py:4762–4814`). The short summary has its own experimental note (`src/cleverly/estimators/_point_summary.py:487–492`). The frame builds point rows using `estimate.to_dict()` and adds `simultaneous_lower` and `simultaneous_upper` alone (`src/cleverly/estimators/base.py:1516–1532`). The ordinary `support` column belongs to the parameter (`src/cleverly/inference/influence.py:2718–2724`). Bootstrap status, when present, has its own key at line 2789.
 
-The guide locates band support on `result.simultaneous.support` and promises a row label on frames (`reading-output.md:273–282`). This refutes treating the frame as an explicit false supported label on the band. It leaves a seam under audit §5 if a recipient of the frame alone gets the endpoints and loses an experimental caveat that was present in the live result. Test without calling `contrast` at all, change only the multiplier, and require the two statuses and matching limits specified in the brief. If the exported data carries an unambiguous band status, drop this issue. Otherwise add a separate band support field and reason when limits are exported. X148-F2 concerned dose-response row support and X158-F4 concerned the dose-response short summary. Neither addressed point frame band metadata.
+[Records 13–16](../runs/C-derived-review/probe.jsonl#L13-L16) use separate fits without any contrast call. Changing only the multiplier, with logit scale and t reference held fixed, changed the live label from supported (Mammen) to experimental (Rademacher). The short summary explicitly marked the latter experimental. The point estimates and point intervals stayed identical and supported. Both frames had the same 15 columns, empty attributes, no captured warnings and exact agreement with the respective four stored endpoints by name. For example, the treated band's exported limits changed from [0.495124524, 0.597759078] to [0.494735294, 0.598133410]. Neither export carried the band status.
+
+The guide locates band support on `result.simultaneous.support` and promises a row label on frames (`reading-output.md:273–282`). This refutes treating the frame as an explicit false supported label on the band. A recipient of the frame alone gets the endpoints and loses the caveat, a seam under audit §5. Add a separate band support field and reason when limits are exported. X148-F2 concerned dose-response row support and X158-F4 concerned the dose-response short summary. Neither addressed point frame band metadata.
+
+## Comparison after independent adjudication
+
+The [auditor's T02.binary records](../runs/C/contrast-review.jsonl#L2-L10) support the same dispositions. The reciprocal of the measured risk-difference interval would extend above 10, while the reciprocal contrast ends at 8.810241. Mapping the RR upper limit 1.818520 through 1−1/RR gives less than 0.451, while the excess fraction ends at 0.458556. The identity intervals therefore cannot inherit coverage by simply mapping the measured confidence sets. The cited stacked and default-band studies give no matching interval for either. My pair example also rules out dependence solely on the difference or solely on RR. The auditor's cap control withdrew the positive label. Its contrast calls were outside the warning capture, so preserve that qualification. My in-sample fit captured the contrast calls. I did not rerun the exact T02 cell.
+
+For C-113, changing band scale in the original and multiplier in the independent run produced the same loss at the same point export code. Retain one finding for this root. EFA-022 has a separate dose exporter, C-111 loses longitudinal endpoints and EFA-046 concerns the underlying band classification. EFA-042 addresses lower-level mediation helpers. None duplicates these point findings. I found no basis to extend either disposition to all estimators, all backends or interval coverage.
