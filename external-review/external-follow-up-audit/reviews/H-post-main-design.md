@@ -24,3 +24,14 @@
 - Verify the new dispatcher independently. The [pilot shell](../briefs/H-post.sh) and [CLI](../probes/H2/post_cells.py) cover only the old groups. Require immutable launch decisions before cell start, clean pins, durable status and failure receipts, bounded uploads, foreground monitoring and reconciliation of uncertain starts. Keep final readout separate from timing assignments. A complete disposition ledger can still have unresolved evidence.
 
 Re-review the amendments, then require the independent smoke and pilot reconciliations, implementation controls, exact manifest, measured prices and coordinator release before any main dispatch.
+
+## Design re-review at d60df9fd374
+
+**GO for the design alone.** Both findings are resolved in the [amended brief](../briefs/H-post-main-design.md) at plans `d60df9fd3742f0da1ec6a7147d0b0c1343b65ade`. This supersedes the design hold above.
+
+- The route map separates observed, inferred and unresolved work, including nested calls. The reader withholds method slopes across unknown or changed regimes and requires three positive measurements in each comparable segment. Cap crossings and solver changes are explicit control cases. Conservative lease pricing leaves the admission gates intact.
+- The reader attributes only model fit sums to complete ordered refutation blocks. It keeps calls and recorded learner time at stage level, preserves prediction-only work and limits independent recalculation to stored fields. The revised count controls distinguish bounds from exact predictions.
+
+The split A1 pricing, separate R1 decisions, effective quota checks and durable launch records address the feasibility concerns. Some routes may still lack sufficient evidence for slopes. Report those gaps even if every key has a disposition.
+
+This review authorizes no dispatch. Smoke and pilot reconciliation, implementation and control review, exact manifests, commands, prices, and coordinator release remain independent gates. No code, tests or studies ran in this review.
