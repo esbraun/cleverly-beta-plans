@@ -40,14 +40,13 @@ X207 and order 190 were next. Check current plans main first.
   Keep Windows, [first Linux replay](runs/R-cloud/) and [independent witness](reviews/R/)
   separate. R-101 passed independent review at zero, three and 200 counterexamples.
 - [Wave 1](briefs/wave.md), commit 452c5628e54. The hospital worker completed
-  both [B1-1](runs/B1-1/) targets and was removed with its disk. A-1 pages are
-  still assigned to one Sol-supervised worker. Never start a duplicate. Original
-  prefix 0–7 stands. Both installs now have 8–64 and 66 verified and pushed.
-  Three optional PyTorch examples on page 13 per install lack that documented extra.
-  Source page 65 hit the cell timeout and wheel 65 is active. Page 67 remains.
-  Preserve original timeouts. [A-3](briefs/A-3.md) at ed3d31f9870 needs a later
-  checkout that contains both timeouts, if observed, for the unfinished notebook.
-  Reconcile original results with probes/A/reconcile.py --partial.
+  both [B1-1](runs/B1-1/) targets and was removed with its disk. A-1 finished
+  at 396752ff9a78a29ccd0fa7986dff0f5ac9d06336, with 121 private packets
+  verified and pushed. Prefix 0–7 intact. The two installs agree for 67 pages,
+  619 blocks, including three missing torch imports on page 13 and one text
+  difference on page 47. The remaining 22 cells are page 65, Twins. Both
+  installs hit the 900-second cell timeout. Retain both results. Use this
+  same plans SHA for the separate [A-3](briefs/A-3.md) supplement.
 - [Short checks](briefs/short.md), commit 3130715f5da. Both workers completed,
   all snapshots verified and pushed and workers and disks removed. See
   [ties, dose and routes](runs/seams/). G pilot v1 held on design review, v2
@@ -96,7 +95,8 @@ X207 and order 190 were next. Check current plans main first.
   A [fixed historical batch](briefs/historical.md) for X151, X152 and X156
   at fc095021685 awaits a separate two-hour assignment. Retrieve archived
   originals via the parent of each row's closing commit before deciding
-  whether reconstruction is necessary.
+  whether reconstruction is necessary. [Recovered witnesses](briefs/R-recovered.md)
+  at ec85e0d5ac0 supply 15 additional fixed-input checks, unstarted.
 - The [second timing ladder](briefs/H-ladder-2.md) cleared review for controls
   and early batch only at 200b0c4459. Use 788fe1b41a00a224c0bc7f066ae5b2f068dba4b2,
   which additionally checks environment equality, handles unique environment
