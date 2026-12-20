@@ -1,0 +1,18 @@
+(4, 7, 4) expect same as original 0
+observed [{'psi': 0.12120770235593475, 'ci_lower': 0.06369973150516266, 'ci_upper': 0.17786653071899877, 'support': 'supported'}]
+warnings []
+(4, 7, 7) expect same as original 1
+observed [{'psi': 0.05434798796417273, 'ci_lower': 0.00393080441224803, 'ci_upper': 0.10483242434961744, 'support': 'supported'}]
+warnings []
+(4, 7, 0) expect refused
+DataError the intermediate Z takes the values 4 and 7, and the requested level 0 is neither. Hold it at one of those two values
+warnings []
+('yes', 'no', 'yes') expect same as original 0
+observed [{'psi': 0.12117084901765673, 'ci_lower': 0.06367071676931296, 'ci_upper': 0.17782243383374358, 'support': 'supported'}]
+warnings []
+('yes', 'no', 'no') expect same as original 1
+observed [{'psi': 0.05435523585190172, 'ci_lower': 0.003931683340923538, 'ci_upper': 0.10484621676245645, 'support': 'supported'}]
+warnings []
+('yes', 'no', 0) expect refused
+DataError the intermediate Z takes the values 'no' and 'yes', and the requested level 0 is neither. Hold it at one of those two values
+warnings []
