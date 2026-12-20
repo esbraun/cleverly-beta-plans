@@ -110,7 +110,7 @@ one() {
         sleep 0.25
     done
     wait "$child" || { local code=$?; if [[ $rc == 0 ]]; then rc=$code; fi; }
-    if [[ $job == dose-pilot || $job == auxiliary || $job == dose-support-plan || $job == e-plus-pilot || $job == e-plus-read || $job == e-plus-display || $job == support-scope-fixed || $job == support-scope-supplement || $job == support-new-targets || $job == rmid-* || $job == res-early-* || $job == res-late-* || $job == scale-threads ]] && kill -0 -- "-$child" 2>/dev/null; then
+    if [[ $job == dose-pilot || $job == auxiliary || $job == dose-support-plan || $job == e-plus-pilot || $job == e-plus-read || $job == e-plus-display || $job == e-plus-recount || $job == support-scope-fixed || $job == support-scope-supplement || $job == support-new-targets || $job == rmid-* || $job == res-early-* || $job == res-late-* || $job == scale-threads ]] && kill -0 -- "-$child" 2>/dev/null; then
         # GNU timeout --foreground stops the parent only. This group is the isolated probe.
         kill -KILL -- "-$child" 2>/dev/null || true
         if [[ $rc == 0 ]]; then rc=78; fi
@@ -165,6 +165,12 @@ case "$job" in
     b2-wide-*) source briefs/B2-wide-release.sh ;;
     b2-pilot-*) source briefs/B2-supervisor.sh ;;
     evidence) source briefs/evidence.sh ;;
+    e-plus-recount)
+        test -s runs/E-plus-main/read.jsonl
+        one e-plus-recount runs/E-plus-main/recount 720 -I probes/E/plus_recount.py "$2"
+        test "$(cat runs/E-plus-main/recount.status)" = 0
+        test ! -s runs/E-plus-main/recount.stderr
+        test -z "$(git -C "$root" status --porcelain)" ;;
     e-plus-display)
         mkdir runs/E-plus-display
         one e-plus-display runs/E-plus-display/display 240 -I probes/E/plus_display.py "$2"
