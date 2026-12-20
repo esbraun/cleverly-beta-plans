@@ -151,6 +151,16 @@ with the reason text widened to say the correction is not derived for this estim
 | non-discrete treatment | a density ratio; no arm, so no row count | **exempt**: the label's trigger and the factor's count are both arm row counts, which do not exist here. Documented as out of the correction's scope in `inference.md` | a docs test that the scope sentence names it |
 | longitudinal engines | sequential regressions over discrete treatments, with arm row counts at every time; no `with_arm_leverage` call | **labelled** (card O-6, recommended option): the count is the smallest number of rows that follow the arm or regime history through any time. The correction is not derived for a sequential fluctuation, which is the MSM situation | a sparse-history LTMLE fit labelled at the time its count falls under F; a balanced fit not; a mutation that skips the engine fails |
 
+The longitudinal row covers `LTMLE`, SDR and the longitudinal `IPSI` (implementation review 1, M5):
+IPSI's count is the same Kish count of its final node's weighted clever covariate, the incremental
+weights times w over the cumulative censoring mechanism. `ContinuousLongitudinalTMLE` is **exempt,
+documented**: its clever covariate weights each unit at each grid time by 1/max(∏π · S_c(u−), δ),
+which moves with the censoring survival inside a node, so no single count of a regime's rows is
+defined. Its support rule already reads `experimental` where a regime has fewer than 49 followers
+at risk at the last target time (`LONGITUDINAL_FOLLOWERS`). Witnesses: IPSI labelled below the floor
+and not above it, and unlabelled when dropped from the engines; a test pins the continuous-time
+exemption's sentence and its follower floor.
+
 The longitudinal row is card O-6's; the table is written for its recommended option, and under the
 other option the row reads "exempt, documented". The labels change verdicts only on sparse fits in
 the studies of these compositions, the longitudinal studies included. Step 7's
@@ -242,7 +252,7 @@ block S, with no refit.
 | id | term added to 2 + b in the numerator over c_fac | status | where it differs |
 | --- | --- | --- | --- |
 | K0, bracket | κ, whatever the reference | today (D6's choice); empirical | prices the reference's t a second time wherever df_ref is small |
-| T, D6 transfer | κ(1 − c_fac/c_lab)₊ | D6 arm A1; takes the reference to be t(c_lab − 1) | ignores F1. **D6 rejected it** on the pre-R1s SE: A1's pooled contrast read 0.9414 and its arm mean 0.9401 (`../d6/result/result.md:12`); on ~100-cluster laws the needed term exceeded the t term. R1s has since raised the base SE, so it is re-read, not assumed |
+| T, D6 transfer | κ(1 − c_fac/c_lab)₊ | D6 arm A1, except that c_lab is the library's label count where D6 read `row_factor_count`; the two differ on the ATT and ATC, so there T is not D6's A1 (implementation review 1, m4); takes the reference to be t(c_lab − 1) | ignores F1. **D6 rejected it** on the pre-R1s SE: A1's pooled contrast read 0.9414 and its arm mean 0.9401 (`../d6/result/result.md:12`); on ~100-cluster laws the needed term exceeded the t term. R1s has since raised the base SE, so it is re-read, not assumed |
 | K1, reference-aware | κ(1 − c_fac/(df_ref + 1))₊ | **derived** | equals T where F1 sets no reference or does not bind; smaller where F1 binds |
 
 κ size: {0, 1.21, 2.42} for K0 (κ = 0 is "no term", common to every shape), {2.42} for T, and
@@ -550,7 +560,7 @@ select; held seeds forecast; the fresh pilots (5.7) have their own seeds.
 | block | cells | draws | new fits? |
 | --- | --- | --- | --- |
 | S | the 37 D-F18-2 cells (sparse-arm-support gated cells, the 5 scale cells, D7's witnesses) | 600 dev + 600 held each, on `[18, 5, ...]` / `[18, 6, ...]` | none: the committed records. Used for K1, T and K0 now (exploratory) and as the parity reference for S′ |
-| S′ | the same 37 cells and seeds, refitted with the extended records (A, B, c_S, R_a, s_a, the total) | 600 dev + 600 held each | yes. Must reproduce S's psi and today's interval bit for bit (parity gate) before any reading |
+| S′ | the same 37 cells and seeds, refitted with the extended records (A, B, c_S, R_a, s_a, the total) | 600 dev + 600 held each | yes. Must reproduce S's psi and today's interval bit for bit (parity gate) before any reading. Accepted tolerance (implementation review 1, m8): psi bit for bit; the interval, df and SE to 1e-12 absolute where a cell's Satterthwaite df sums over three or more arms (A3, A3_0.12), whose summation order the refactored count code changed (5.7e-13 measured) |
 | W | the weighted and in-sample gaps: W, W0.03, W0.08, W0.16 (in sample, weighted), IS_L0.05_noid, C4 (weighted); F18 step 7's new cells without dev data: `A3_ATT`, `ladder_n4000`; and two **heavy-weight cells**: `W_heavy` (unclustered, observation weights log-normal and independent of h, scaled so c_S is 8-15 at c_lab in the hundreds, above the library's df floor) and `W_heavy_cl` (the same weights on a clustered law) | 600 dev + 600 held | yes |
 | C | the few-cluster laws and families below | 600 dev + 600 held per (law, J), except as stated | yes |
 | H | heavy weights and contrast reds: case-control design II j2 (ATE, EY1, RR); learner-assessment L1 ATE (reassignment law); stacked-mar `l3_ate_low`, `l3_rr_low` (learned nuisances); ctmle-oat `kappa_cubic` ATE. Every record carries c_S | 600 dev + 600 held | yes |
@@ -758,7 +768,10 @@ Selection reads the dev block only.
    chosen F_is its readings are read or unread, and card O-3 says what follows.
 3. **k_min re-read** (F18 step 4): at the final constants, re-run D-F18-2's rule over k ∈ {1, 5, 10,
    20} on S′, W and C. If 20 still passes, keep it; else take the smallest k that passes, and repeat
-   steps 1-2 once at that k. A second change returns the plan to review.
+   steps 1-2 once at that k. A second change returns the plan to review. `d2_select.select` runs
+   the repeat in code (implementation review 1, m10): a k passes when none of D-F18-2's bars fails
+   (its per-reading coverage and SE/SD on its bar readings and on W, the pooled coverage and the
+   unaffected rise) and no block C shown-coverage band fails.
 4. **D7's witness rule** (F18 plan 4.2) at the final constants over both blocks.
 5. **No eligible candidate.** Take the fewest failures, then the narrowest, and return to review
    with the failures listed (as `d1_select.select`'s fallback). Nothing ships.

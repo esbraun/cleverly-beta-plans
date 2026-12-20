@@ -35,6 +35,7 @@ are found from this file's path)::
     PYTHONPATH=src:. python d2_select.py smoke <out_dir> <jobs> [<draws>]
     PYTHONPATH=src:. python d2_select.py run <block> <shard> <shards> <jobs> <out_dir> [--descope N]
     PYTHONPATH=src:. python d2_select.py select <out.json> <shard root> ...
+    PYTHONPATH=src:. python d2_select.py selftest
     PYTHONPATH=src:. python d2_select.py forecast <constants.json> <out.json> <shard root> ...
 
 ``run`` writes one JSON line per draw to ``<out_dir>/<dev|held>/<cell>.<a>-<b>.jsonl``, one file per
@@ -58,6 +59,7 @@ from collections.abc import Callable, Iterator
 from concurrent.futures import ProcessPoolExecutor
 from contextlib import contextmanager
 from dataclasses import dataclass, field, replace
+from functools import cache
 from pathlib import Path
 from typing import Any
 
@@ -91,7 +93,9 @@ SWEEP: tuple[Candidate, ...] = tuple((s, sc, b) for b in B_REPORTED for s in SHA
 #: Today's constants: the shipped record must equal the result's interval under them.
 SHIPPED: Candidate = ("K0_2.42", "weighted", 0.0)
 #: Ties after (iii): K1, then T, then K0, then the smaller kappa (plan 5.6).
-TIE_ORDER: tuple[str, ...] = ("K1_1.21", "K1_2.42", "T_2.42", "K0_1.21", "K0_2.42", "none")
+#: Plan 5.6's last tie-break: K1, then T, then K0, then the smaller kappa; "none" is the K0 form
+#: at kappa = 0, so it precedes K0 at 1.21 (review 1, m5).
+TIE_ORDER: tuple[str, ...] = ("K1_1.21", "K1_2.42", "T_2.42", "none", "K0_1.21", "K0_2.42")
 
 
 def ckey(c: Candidate) -> str:
@@ -109,7 +113,7 @@ K_CANDIDATES: tuple[int, ...] = d1.CANDIDATES
 
 #: Blocks: seeds as D-F18-2 (``[18, 5|6, root, rep]``), caps in core-hours (plan 5.3, 5.8).
 BLOCK_SEEDS: dict[str, int] = {"dev": 5, "held": 6}
-CAPS: dict[str, float] = {"S": 26.0, "W": 11.0, "C": 70.0, "H": 8.0}
+CAPS: dict[str, float] = {"S": 26.0, "W": 11.0, "C": 76.0, "H": 8.0}
 STEP_CAP: float = 130.0
 DRAWS: int = 600
 UNIT: int = 25
@@ -135,9 +139,11 @@ def constants(c: Candidate) -> Iterator[None]:
     """The library's candidate constants set to ``c``, and restored."""
     _, al = _modules()
     shape, kappa = SHAPES[c[0]]
-    names = ("CLUSTER_ARM_SHAPE", "CLUSTER_ARM_ALLOWANCE", "ARM_DF_CAP_SCOPE", "ARM_LEVERAGE_ALLOWANCE")
+    # Review 1, M6: the library ships the first-order factor until 5e; every candidate is the
+    # derived factor (C2, the count floor, C3, the df cap), so the switch is set, never assumed.
+    names = ("ARM_LEVERAGE_EXACT", "CLUSTER_ARM_SHAPE", "CLUSTER_ARM_ALLOWANCE", "ARM_DF_CAP_SCOPE", "ARM_LEVERAGE_ALLOWANCE")
     saved = {name: getattr(al, name) for name in names}
-    for name, value in zip(names, (shape, kappa, c[1], c[2]), strict=True):
+    for name, value in zip(names, (True, shape, kappa, c[1], c[2]), strict=True):
         setattr(al, name, value)
     try:
         yield
@@ -326,6 +332,8 @@ def read(
         }
         if full:
             rec.update(
+                # Whether C3's shares read every arm's residual part (review 1, m9).
+                sr=int(lev.shares_read) if lev is not None else None,
                 allowance=_r(float(lev.allowance)) if lev is not None else math.nan,
                 scales=float(lev.scales_variance) if lev is not None else math.nan,
                 shift=_r(float(cal.shift)) if cal is not None else math.nan,
@@ -340,6 +348,8 @@ def read(
                 conc=int(lev.concentrated),
                 cap=_r(lev.cap_count) if lev.cap_count is not None else None,
                 tv=_r(float(lev.total_variance), 8),
+                # The estimate's row count: s_R = sum gamma^2 R_a / (tv n^2) (plan 5.1; S6).
+                n=int(e.n),
                 rfc=_r(float(lev.row_factor_count)),
                 term=_r(float(lev.cluster_term)),
                 arms=[
@@ -398,6 +408,8 @@ def _sas_cells() -> list[HCell]:
 #: Block W's cells (plan 5.3): name -> (base study cell, law changes, cell changes, cost).
 #: The heavy-weight cells' log-normal sig (plan 5.3's lever), chosen from :data:`HEAVY_PROBE`.
 HEAVY_SIG: float = 0.9
+#: The clustered heavy cell's sig, on cluster-constant weights, from :data:`HEAVY_PROBE_CL`.
+HEAVY_SIG_CL: float = 0.4
 #: `d2_select.py heavy-probe 0.8,0.9,1.0,1.1 24` on 2026-12-20, library 1fb0aea158a, 4 workers:
 #: per cell and sig, 24 dev draws (reps 10,000-10,023); c_S is the arm's ``count`` on the k20 fit,
 #: ``ate_min_arm`` the smaller arm's (the ATE's) count.
@@ -429,6 +441,26 @@ W_heavy_cl  sig 1.1 ey1: draws 24 c_S median 17.3 q10-q90 6.4-24.3 | c_lab media
 mean seconds a draw 0.76 core-min 2.4
 """
 
+#: `d2_select.py heavy-probe <sigs> 24 4 W_heavy_cl` on 2026-12-20, library a1584786876 plus the
+#: ``wclust`` law option, J = 40 clusters of M = 100, k = 12. Earlier layouts, 12-16 draws:
+#: J = 100 of M = 20 read c_lab 9-28 at every sig (too few arm rows a cluster); J = 20 of M = 100
+#: read c_S 4.5-11 at sig 0.3 (20 clusters, half of them in the sparse arm's low share).
+HEAVY_PROBE_CL: str = """
+W_heavy_cl  sig 0.4 ate_min_arm: draws 24 c_S median 11.7 q10-q90 7.0-15.0 | c_lab median 123 | sparse-arm labelled share 0.00
+W_heavy_cl  sig 0.4 ey0: draws 24 c_S median 12.1 q10-q90 7.0-15.3 | c_lab median 123 | sparse-arm labelled share 0.00
+W_heavy_cl  sig 0.4 ey1: draws 24 c_S median 21.2 q10-q90 16.6-23.3 | c_lab median 418 | sparse-arm labelled share 0.00
+W_heavy_cl  sig 0.45 ate_min_arm: draws 24 c_S median 10.9 q10-q90 5.8-14.5 | c_lab median 115 | sparse-arm labelled share 0.00
+W_heavy_cl  sig 0.45 ey1: draws 24 c_S median 19.3 q10-q90 14.2-21.4 | c_lab median 381 | sparse-arm labelled share 0.00
+W_heavy_cl  sig 0.5 ate_min_arm: draws 24 c_S median 10.2 q10-q90 5.1-14.0 | c_lab median 108 | sparse-arm labelled share 0.00
+W_heavy_cl  sig 0.5 ey1: draws 24 c_S median 17.6 q10-q90 12.2-20.1 | c_lab median 346 | sparse-arm labelled share 0.00
+W_heavy_cl  sig 0.6 ate_min_arm: draws 24 c_S median 8.7 q10-q90 3.6-12.4 | c_lab median 92 | sparse-arm labelled share 0.00
+W_heavy_cl  sig 0.6 ey1: draws 24 c_S median 14.5 q10-q90 9.0-17.5 | c_lab median 285 | sparse-arm labelled share 0.00
+mean seconds a draw 0.49
+"""
+#: sig 0.4 is the largest probed sig whose smaller arm reads a median c_S in 8-15 with its 10th
+#: percentile above 6 (review 1, S9): c_S 11.7 (q10 7.0) at c_lab 123, and the treated arm c_S 21
+#: at c_lab 418. No fit is labelled, so the cell reads the corrected regime with c_lab >> c_S.
+
 
 W_CELLS: dict[str, tuple[str, dict[str, Any], dict[str, Any], float]] = {
     "W": ("W", {}, {}, 2.3),
@@ -450,16 +482,24 @@ W_CELLS: dict[str, tuple[str, dict[str, Any], dict[str, Any], float]] = {
     # c_S is 8-15 (plan 5.3). sig = 0.9 from `heavy-probe 0.8,0.9,1.0,1.1 24` (HEAVY_PROBE above):
     # the median c_S of the smaller arm (the ATE's count) is 12.4 unclustered and 11.7 clustered.
     # The plan's "at c_lab in the hundreds" cannot hold here: on row-level weights the library's
-    # label count vs(w/g) equals c_S, so 67-79% of the smaller arm's fits read sparse_arm_plugin.
+    # label count vs(w/g) equals c_S by construction, so 67-79% of the smaller arm's fits read
+    # sparse_arm_plugin. W_heavy therefore reads the labelled regime (review 1): its interval is
+    # the uncorrected one with the label, and it measures the label's coverage, not a multiplier.
     "W_heavy": (
         "C4",
         {"lo": 0.2, "sig": HEAVY_SIG, "fac": 1.0},
         {"estimands": ("ey0", "ey1", "ate")},
         2.3,
     ),
+    # Review 1, W_heavy: the clustered cell draws its weights once per cluster (the law's
+    # ``wclust``) on J = 40 clusters of M = 100 (n = 4,000; k = 12 high clusters, C4's 30%), so
+    # the fit's cluster count c_S reads the clusters' weights (~12 for the smaller arm) while the
+    # row count c_lab reads the arm's rows in them (~120; ~420 for the treated arm): the plan's
+    # "c_S 8-15 at c_lab in the hundreds". With J = 100 of M = 20 an arm has 4-18 rows a cluster
+    # and c_lab reads only 10-30. sig 0.4 from `heavy-probe` on this cell (HEAVY_PROBE_CL).
     "W_heavy_cl": (
         "C4",
-        {"lo": 0.2, "sig": HEAVY_SIG, "fac": 1.0},
+        {"lo": 0.2, "sig": HEAVY_SIG_CL, "fac": 1.0, "wclust": True, "J": 40, "M": 100, "k": 12},
         {"estimands": ("ey0", "ey1", "ate"), "clustered": True},
         2.3,
     ),
@@ -583,7 +623,7 @@ def _fv_cells() -> list[HCell]:
     for cell in fv.CELLS:
         if cell.law in ("cluster_covariate", "equal10") and cell.clusters in CD_J:
             out.append(
-                HCell(f"C:C-d:{cell.name}", "C", "C-d", "fv", {"cell": cell.name}, 0.15, validity=False)
+                HCell(f"C:C-d:{cell.name}", "C", "C-d", "fv", {"cell": cell.name, "J": cell.clusters}, 0.15, validity=False)
             )
     return out
 
@@ -735,7 +775,7 @@ ESTIMATED_VARIANTS: tuple[str, ...] = ("k20", "raw", "k1", "k5", "k10")
 
 def compact(recs: dict[str, dict[str, Any]], truth: dict[str, float]) -> dict[str, Any]:
     """A replay variant's records on block C, read against the truth at fit time: per estimate,
-    its label count ``c`` and, per candidate (``k``, an index string as ``i``), the distinct
+    its support flag ``sup``, its parity flag ``cp`` and, per candidate (``k``, an index string as ``i``), the distinct
     ``[half-width over the t quantile, covered, labelled]`` rows ``u``. The k re-read (plan 5.6
     step 3) reads only these; the interval itself is on the k20 record."""
     from scipy import stats
@@ -762,11 +802,14 @@ def compact(recs: dict[str, dict[str, Any]], truth: dict[str, float]) -> dict[st
             if item not in rows:
                 rows.append(item)
             index.append(_DIGITS[rows.index(item)])
-        out[name] = {"c": _r(rec["c_lab"], 7), "sup": rec["sup"], "cp": int(cand["cp"]), "i": "".join(index).rstrip("-"), "u": rows}
+        out[name] = {"sup": rec["sup"], "cp": int(cand["cp"]), "i": "".join(index).rstrip("-"), "u": rows}
         if not rec.get("full"):
             out[name]["psi"] = rec["psi"]  # the variant gap check reads it
         if "psi" in rec and rec.get("full"):
-            keep = ("psi", "lo", "hi", "df", "se_ic", "c_fac", "c_lab", "status", "lab", "ref_df", "label")
+            # Lossless slimming (review 1): lo, hi, label, ref_df and the per-variant ``c`` are read
+            # by nothing; ``select`` reads psi, sup, cp, i and u, the smoke's checks lab and sup,
+            # and the rest identify the fit.
+            keep = ("psi", "df", "se_ic", "c_fac", "c_lab", "status", "lab", "sr")
             out[name].update({k: rec[k] for k in keep if k in rec})
     return out
 
@@ -1032,9 +1075,14 @@ def multi_draw(cell: HCell, block: str, rep: int, descope: int = 0) -> dict[str,
 
 
 def one_draw(cell: HCell, block: str, rep: int, descope: int = 0) -> dict[str, Any]:
-    if cell.kind == "sas":
-        return sas_draw(cell, block, rep)
-    return multi_draw(cell, block, rep, descope)
+    """One draw, fitted at the shipped candidate's constants with the derived factor on
+    (``ARM_LEVERAGE_EXACT`` set explicitly, never the library default: review 1, M6), so the
+    reported interval is the shipped candidate's and ``cp`` reads that parity."""
+    install()
+    with constants(SHIPPED):
+        if cell.kind == "sas":
+            return sas_draw(cell, block, rep)
+        return multi_draw(cell, block, rep, descope)
 
 
 # ---------------------------------------------------------------------------------------------
@@ -1065,15 +1113,16 @@ def _existing(path: Path) -> list[dict[str, Any]]:
     return rows
 
 
-def _unit(task: tuple[str, str, int, int, str, int, float]) -> tuple[str, str, int, int, float, float]:
-    """One unit; returns its name, block, range, wall seconds and core-seconds spent."""
+def _unit(task: tuple[str, str, int, int, str, int, float]) -> tuple[str, str, int, int, float, float, bool]:
+    """One unit; returns its name, block, range, wall seconds, core-seconds spent and whether it
+    is complete (a unit that broke on its budget is not, and ``run`` lists it as cap-stopped)."""
     block, name, a, b, out_dir, descope, budget = task
     cell = by_name(name)
     path = unit_path(out_dir, block, name, a, b)
     path.parent.mkdir(parents=True, exist_ok=True)
     gz = path.with_suffix(path.suffix + ".gz")
     if gz.exists():
-        return name, block, a, b, 0.0, 0.0  # a checkpointed unit is complete
+        return name, block, a, b, 0.0, 0.0, True  # a checkpointed unit is complete
     kept = read_lines(path) if path.exists() else []
     if path.exists():
         path.write_text("".join(json.dumps(row) + "\n" for row in kept))
@@ -1091,7 +1140,8 @@ def _unit(task: tuple[str, str, int, int, str, int, float]) -> tuple[str, str, i
         with path.open("a") as fh:
             fh.write(json.dumps(row) + "\n")
     rows = read_lines(path) if path.exists() else []
-    if {row["rep"] for row in rows} >= set(range(a, b)):
+    complete = {row["rep"] for row in rows} >= set(range(a, b))
+    if complete:
         # A complete unit is checkpointed as gzip (the pushed form; about a sixth of the size),
         # written to a temporary name first so a kill never leaves a torn .gz that reads complete.
         tmp = gz.with_suffix(".tmp")
@@ -1099,7 +1149,7 @@ def _unit(task: tuple[str, str, int, int, str, int, float]) -> tuple[str, str, i
             fh.writelines(json.dumps(row) + "\n" for row in sorted(rows, key=lambda r: r["rep"]))
         tmp.replace(gz)
         path.unlink()
-    return name, block, a, b, time.time() - start, spent
+    return name, block, a, b, time.time() - start, spent, complete
 
 
 def draws_of(cell: HCell, sub: str) -> int:
@@ -1158,11 +1208,15 @@ def run(block: str, i: int, k: int, jobs: int, out_dir: str, descope: int = 0) -
         pending = list(tasks)
         while pending and used < cap:
             batch, pending = pending[: jobs * 2], pending[jobs * 2 :]
+            # Each unit's budget is the remaining cap over the batch, so a batch never spends more
+            # than what remains (review 1, m6).
             share = (cap - used) / max(len(batch), 1)
-            for name, sub, a, b, secs, cost in ex.map(_unit, [(*t, share * len(batch) / jobs) for t in batch]):
+            for name, sub, a, b, secs, cost, complete in ex.map(_unit, [(*t, share) for t in batch]):
                 used += cost
                 print(f"{block} {sub} {name} [{a},{b}) {secs:.0f}s; spent {used / 3600:.2f} core-h", flush=True)
-        stopped = [f"{t[0]}:{t[1]}[{t[2]},{t[3]})" for t in pending]
+                if not complete:
+                    stopped.append(f"{sub}:{name}[{a},{b}) partial")
+        stopped += [f"{t[0]}:{t[1]}[{t[2]},{t[3]})" for t in pending]
     if stopped:
         print(f"CAP STOP {block} shard {i}: {len(stopped)} units unread", flush=True)
         Path(out_dir, f"cap-stop-{block}-{i}.json").write_text(json.dumps(stopped, indent=1))
@@ -1195,7 +1249,8 @@ def parity_s(draws: int, roots: list[str]) -> dict[str, Any]:
                 mine = sas_draw(cell, "dev", rep, sweep=False)
             finally:
                 al.ARM_LEVERAGE_EXACT = saved
-            exact = sas_draw(cell, "dev", rep, sweep=False)
+            with constants(SHIPPED):
+                exact = sas_draw(cell, "dev", rep, sweep=False)
             for variant, recs in committed[rep]["variants"].items():
                 for est, rec in recs.items():
                     new = mine["variants"][variant][est]
@@ -1237,7 +1292,7 @@ def parity_known(draws: int, law: str = "equal10", j: int = 10) -> dict[str, Any
                 tm.PROPENSITY_CALIBRATION_MIN_TREATED = int(variant[1:]) if variant != "raw" else shipped_k
                 tm.TMLE._calibrates_variance = variant != "raw"
                 try:
-                    with warnings.catch_warnings():
+                    with warnings.catch_warnings(), constants(SHIPPED):
                         warnings.simplefilter("ignore")
                         readings[variant] = read(am.fit_estimates(fit, frame, j))
                 finally:
@@ -1276,9 +1331,9 @@ def _heavy_one(task: tuple[str, float, int]) -> tuple[str, float, list[tuple[str
     return name, sig, out, row["seconds"]
 
 
-def heavy_probe(sigs: list[float], draws: int, jobs: int = 4) -> str:
+def heavy_probe(sigs: list[float], draws: int, jobs: int = 4, names: tuple[str, ...] = ("W_heavy", "W_heavy_cl")) -> str:
     """The heavy-weight cells' c_S, c_lab and sparse-arm label share at each sig (plan 5.3)."""
-    tasks = [(n, s, r) for n in ("W_heavy", "W_heavy_cl") for s in sigs for r in range(10_000, 10_000 + draws)]
+    tasks = [(n, s, r) for n in names for s in sigs for r in range(10_000, 10_000 + draws)]
     res: dict[tuple[str, float, str], list[tuple[float, float, float]]] = {}
     secs = []
     with ProcessPoolExecutor(jobs) as ex:
@@ -1422,6 +1477,7 @@ def _checks(rows: dict[str, list[dict[str, Any]]]) -> dict[str, Any]:
     bad: list[str] = []
     cs: dict[str, list[float]] = {}
     witness = {"n": 0, "supported": 0}
+    shares = {"records": 0, "unread": 0}
     for name, rs in rows.items():
         for r in rs:
             if "psi_gap" in r:
@@ -1440,6 +1496,11 @@ def _checks(rows: dict[str, list[dict[str, Any]]]) -> dict[str, Any]:
                             cp_bad += 1
                             if len(bad) < 20:
                                 bad.append(f"{name}:{fam}:{v}:{est}")
+                    if rec.get("sr") is not None:
+                        # C3's shares fall back to the largest-factor arm when a residual part
+                        # is unread (review 1, m9).
+                        shares["records"] += 1
+                        shares["unread"] += int(not rec["sr"])
                     if name.startswith("W:W_heavy") and v == "k20" and rec.get("arms"):
                         cs.setdefault(name, []).append(min(a[2] for a in rec["arms"]))
                     if name == "C:C-e:witness:j6" and v == "k20" and est.startswith("ey1"):
@@ -1450,13 +1511,14 @@ def _checks(rows: dict[str, list[dict[str, Any]]]) -> dict[str, Any]:
         "max_psi_gap": float(max(gaps)) if gaps else None,
         "heavy_c_S": {k: [float(x) for x in np.quantile(v, [0.0, 0.5, 1.0])] for k, v in cs.items()},
         "witness_j6": witness,
+        "shares_read": shares,
     }
 
 
 # ---------------------------------------------------------------------------------------------
 # Reading the output. The rule (plan 5.6) is fixed here before any new draw is read.
 
-RULE_VERSION: str = "1 (plan rev 4.1 section 5.6; Eric 2026-12-20 O-1..O-6)"
+RULE_VERSION: str = "2 (plan rev 4.1 section 5.6; implementation review 1 B1, B2, M1-M3, S5-S8, m5-m10; Eric 2026-12-20 O-1..O-6)"
 Z99: float = 2.5758
 CELL_COVERAGE, POOLED_COVERAGE, RATIO_FLOOR = 0.940, 0.945, 0.97
 UNAFFECTED_GAP, UNAFFECTED_RISE, WIDTH_GUARD = 0.03, 0.03, 1.10
@@ -1465,14 +1527,78 @@ C_SHOWN_BAR, WITNESS_BAR = 0.90, 0.94
 OWNED_FORECAST, B1_PASS, MIN_READ = 0.90, 0.90, 200
 N_MAX_SCALE, N_MAX = 6_000, 12_000
 J_BANDS: tuple[tuple[int, int], ...] = ((4, 6), (7, 10), (11, 20), (21, 39))
-#: The owned reds F5 can reach (plan 2 and 5.6 (i)): block H cells and block C parts. I8 is
-#: routed and read but not counted; I1 counts once per J-band.
-OWNED_H: dict[str, tuple[str, ...]] = {
-    "I6": ("H:cc_design_ii_j2",),
-    "I7": ("H:la_L1_1000",),
-    "I9": ("H:oat_kappa_cubic",),
-}
-ROUTED_H: dict[str, tuple[str, ...]] = {"I8": ("H:mar_l3_low",)}
+#: 5.6 (d): the sized sparse-arm-support run (its core block, every cell but the SuperLearner
+#: block, plus F18 step 7's cells) may cost at most this many core-hours, twice its declared 14.
+SAS_RUN_CAP_H: float = 28.0
+#: 5.6's over-width share: fits whose SE exceeds the cell's SD by 15% (D-F18-2's ``OVER_WIDE``).
+OVER_WIDE: float = 1.15
+#: D7's witness gate (F18 plan 4.2; ``d1_select.GATE``).
+D7_GATE: float = 0.935
+#: Rule 3' (sparse_arm_support RULE3_*): the control share's law average and the control width.
+RULE3_SHARE, RULE3_MEDIAN, RULE3_P90 = 0.99, 1.02, 1.06
+RULE3_CELLS: tuple[str, ...] = ("iid_equal100", "iid_equal100_noid", "ct_equal100")
+Z975: float = 1.959963984540054
+
+
+@dataclass(frozen=True)
+class Clause:
+    """One clause of an owning verdict: ``statistic`` ("ratio" or "coverage") read against
+    ``bound`` from below (``side`` "lower": the clause's 99% lower end must reach it) or above
+    ("upper": its 99% upper end must stay under it). Plan 5.5 (review 1, B1)."""
+
+    statistic: str
+    side: str
+    bound: float
+
+
+#: The calibration verdict (``property_verdicts.apply_shared_verdicts`` and
+#: ``_clustered_positive_rule``): the SE ratio's 99% interval within ``calibration_se_ratio``
+#: (0.93, 1.07) and the coverage interval within ``calibration_coverage`` (0.92, 0.98).
+CALIBRATION_CLAUSES: tuple[Clause, ...] = (
+    Clause("ratio", "lower", 0.93),
+    Clause("ratio", "upper", 1.07),
+    Clause("coverage", "lower", 0.92),
+    Clause("coverage", "upper", 0.98),
+)
+#: The learner-assessment verdict (I7): the SE screen ``se_ratio_sanity`` (0.80, 1.20) at the
+#: 99% ends and the coverage floor ``Margins.coverage_floor`` (0.90) at the 99% lower end.
+SCREEN_CLAUSES: tuple[Clause, ...] = (
+    Clause("ratio", "lower", 0.80),
+    Clause("ratio", "upper", 1.20),
+    Clause("coverage", "lower", 0.90),
+)
+#: The few-cluster clause 2 (``few_cluster_floor.CLAUSE_TWO_CEILING``): the positive's shown-only
+#: SE ratio 99% upper end at most 1.20.
+CLAUSE_TWO: tuple[Clause, ...] = (Clause("ratio", "upper", 1.20),)
+
+
+def clause_forecast(clause: Clause, *, ratio: float, ratio_sd: float, n: int, covered: int, n_reg: float) -> float:
+    """Plan 5.5's plug-in pass probability of one clause at the owning study's registered draws.
+
+    ``n_reg`` is the registered R times the dev share of fits the clause reads. A ratio clause
+    is ``sparse_arm_support.p_ratio``'s formula (dev ratio ``ratio`` with bootstrap SD
+    ``ratio_sd`` at ``n``), mirrored for an upper clause:
+    ``Phi((bound - r - Z sf) / sqrt(sd^2 + sf^2))`` with ``sf = sd sqrt(n / n_reg)``. A coverage
+    clause is ``p_coverage`` (Jeffreys beta-binomial on the 99% Clopper-Pearson end); its upper
+    side reads the uncovered count against ``1 - bound``, the same end by symmetry.
+    """
+    from scipy.stats import norm
+
+    s = d1._study()
+    if n < 3 or n_reg < 1:
+        return math.nan
+    if clause.statistic == "ratio":
+        if not (np.isfinite(ratio) and np.isfinite(ratio_sd)):
+            return math.nan
+        sf = ratio_sd * math.sqrt(n / n_reg)
+        den = math.sqrt(ratio_sd**2 + sf**2)
+        gap = ratio - clause.bound if clause.side == "lower" else clause.bound - ratio
+        if den == 0:
+            return float(gap >= 0)
+        return float(norm.cdf((gap - s.Z_CONF * sf) / den))
+    if clause.side == "lower":
+        return float(s.p_coverage(covered, n, n_reg, bar=clause.bound))
+    return float(s.p_coverage(n - covered, n, n_reg, bar=1.0 - clause.bound))
 
 
 def load(dirs: list[str], subs: list[str]) -> dict[str, list[dict[str, Any]]]:
@@ -1489,11 +1615,22 @@ def load(dirs: list[str], subs: list[str]) -> dict[str, list[dict[str, Any]]]:
     return {name: [rows[k] for k in sorted(rows)] for name, rows in seen.items()}
 
 
-def candidate_record(rec: dict[str, Any], key: str) -> dict[str, Any]:
+def cap_stops(dirs: list[str]) -> list[str]:
+    """The units every ``cap-stop-*.json`` under the shard roots names (review 1, M2)."""
+    out: list[str] = []
+    for root_ in dirs:
+        for path in sorted(Path(root_).glob("cap-stop-*.json")):
+            out += [f"{path.name}: {u}" for u in json.loads(path.read_text())]
+    return out
+
+
+def candidate_record(rec: dict[str, Any], key: str) -> dict[str, Any] | None:
     """``rec`` read under candidate ``key``: its interval, df, multiplier and status there.
 
-    A record without candidate readings (not an arm estimate) or whose shipped call did not
-    reproduce its interval reads as shipped.
+    A record without candidate readings (not an arm estimate: its interval does not move) reads
+    as recorded. A record whose shipped call did not reproduce its interval (``cp`` false) reads
+    the shipped row; :func:`evaluate` lists those per candidate. A record with no reading under
+    ``key`` reads ``None``: unread, never the shipped row (review 1, S5).
     """
     cand = rec.get("cand")
     if not cand or not cand["cp"]:
@@ -1501,7 +1638,7 @@ def candidate_record(rec: dict[str, Any], key: str) -> dict[str, Any]:
     position = CANDIDATE_KEYS.index(key)
     char = cand["i"][position] if position < len(cand["i"]) else "-"
     if char == "-":
-        return rec
+        return None
     j = _DIGITS.index(char)
     row = cand["v"][j]
     lo, hi, df, mult, conc = row[:5]
@@ -1509,6 +1646,21 @@ def candidate_record(rec: dict[str, Any], key: str) -> dict[str, Any]:
     out = dict(rec)
     out.update(lo=lo, hi=hi, df=df, mult=mult, se=rec["se_ic"] * math.sqrt(mult), status=status, conc=conc)
     out["lab"] = float(status == "sparse_arm_plugin")
+    return out
+
+
+def _candidate_records(raw: list[dict[str, Any]], key: str, tally: dict[str, int]) -> list[dict[str, Any]]:
+    """:func:`candidate_record` over ``raw``, counting the unread and ``cp``-false records."""
+    out = []
+    for rec in raw:
+        cand = rec.get("cand")
+        if cand and not cand["cp"]:
+            tally["cp_false"] = tally.get("cp_false", 0) + 1
+        got = candidate_record(rec, key)
+        if got is None:
+            tally["absent"] = tally.get("absent", 0) + 1
+            continue
+        out.append(got)
     return out
 
 
@@ -1546,16 +1698,20 @@ class Reading:
     ratio_se: float
     ratio_ci99: tuple[float, float]
     width_ratio: float
+    width_se: float
     hw_over_sd: float
     supported_share: float
+    over_wide_share: float
     c_lab: np.ndarray
     covers: np.ndarray
     mask: np.ndarray
 
 
-def reading(z: dict[str, np.ndarray], seed: int) -> Reading:
+def reading(z: dict[str, np.ndarray], seed: int, mask: np.ndarray | None = None) -> Reading:
+    """A reading over the supported fits, or over ``mask`` (the owned clauses read every fit
+    with an interval, as their owning verdicts do: review 1, S7)."""
     s = d1._study()
-    mask = s.supported(z)
+    mask = s.supported(z) if mask is None else mask
     cov = s.covers(z)
     n, k = int(mask.sum()), int((mask & cov).sum())
     ratio = s.se_ratio(z, mask, seed) if n >= 3 else {"ratio": math.nan, "ratio_ci": (math.nan, math.nan)}
@@ -1563,18 +1719,23 @@ def reading(z: dict[str, np.ndarray], seed: int) -> Reading:
     hw = s.half_width(z)
     sd = float(np.std(z["psi"][mask], ddof=1)) if n > 2 else math.nan
     full = (z["hi"] - z["lo"]) / 2.0
-    width = float(np.mean(full[mask]) / (1.959964 * sd)) if n > 2 else math.nan
+    width = float(np.mean(full[mask]) / (Z975 * sd)) if n > 2 else math.nan
+    point = float(ratio["ratio"])
     return Reading(
         n=n,
         covered=k,
         coverage=k / n if n else math.nan,
         upper95=d1._upper(k, n) if n else math.nan,
-        ratio=float(ratio["ratio"]),
+        ratio=point,
         ratio_se=float(se),
         ratio_ci99=tuple(ratio["ratio_ci"]),
         width_ratio=width,
+        # The width ratio's SE: the SE ratio's, scaled by width/ratio (both share sd(psi);
+        # review 1, m7).
+        width_se=float(se * width / point) if n > 2 and point > 0 else math.nan,
         hw_over_sd=float(np.mean(hw[mask]) / sd) if n > 2 else math.nan,
         supported_share=n / len(mask) if len(mask) else math.nan,
+        over_wide_share=float(np.mean(hw[mask] > OVER_WIDE * sd)) if n > 2 else math.nan,
         c_lab=z["c_lab"],
         covers=cov,
         mask=mask,
@@ -1653,86 +1814,269 @@ def gated_readings() -> list[tuple[str, str, bool, int, int]]:
     return out
 
 
-def evaluate(data: dict[str, list[dict[str, Any]]], key: str, f: float, f_att: float, f_is: float, k: int = 20) -> dict[str, Any]:
-    """Every bar and preference reading of one candidate at one floor set and k (plan 5.5-5.6)."""
+def _stem(est: str) -> str:
+    return est.split("[")[0]
+
+
+def _bar_group(est: str) -> str | None:
+    """The near-floor band and stratum group of a bar reading (``probes/sel2.py``): ``arm`` for
+    an arm mean, ``con`` for the ATE; the ATT reads the ATT pool instead (review 1, M3)."""
+    stem = _stem(est)
+    if stem.startswith("ey"):
+        return "arm"
+    return "con" if stem == "ate" else None
+
+
+def _stratum_cell(name: str) -> bool:
+    """A clustered, non-control, cross-fitted D-F18-2 bar cell (the stratum's population)."""
+    cell = d1.pool()[name][0]
+    return bool(cell.clustered and cell.cross_fit and not name.startswith(("iid_", "ct_")))
+
+
+def sas_run_hours(sized: dict[str, int | None]) -> dict[str, Any]:
+    """5.6 (d): core-hours of the registered sparse-arm-support run at the sized N.
+
+    Each study cell but the SuperLearner block (``sl``, run on its own) at the larger of its
+    declared R and the sized N of its gated readings, times the study's ``COST`` per replicate;
+    F18 step 7's ``ladder_n4000`` at ``COST["scale"]`` (an n = 4,000 unclustered fit) and
+    ``A3_ATT`` at three times ``COST["cf"]`` (two ATT contrasts on a three-arm fit), each at its
+    sized N or 2,000. An unsized reading counts at its ``N_max``.
+    """
+    s = d1._study()
+    per_cell: dict[str, int] = {}
+    for cell, est, _gated, declared, n_max in gated_readings():
+        n = sized.get(f"{cell}:{est}")
+        per_cell[cell] = max(per_cell.get(cell, declared), n_max if n is None else n)
+    seconds = 0.0
+    declared_seconds = 0.0
+    for c in s.CELLS:
+        if c.kind == "sl":
+            continue
+        declared_seconds += c.R * s.COST[c.kind]
+        seconds += max(c.R, per_cell.get(f"S:{c.name}", c.R)) * s.COST[c.kind]
+    for name, cost in (("W:ladder_n4000", s.COST["scale"]), ("W:A3_ATT", 3 * s.COST["cf"])):
+        declared_seconds += 2000 * cost
+        seconds += per_cell.get(name, 2000) * cost
+    return {"core_h": seconds / 3600, "declared_core_h": declared_seconds / 3600, "pass": seconds / 3600 <= SAS_RUN_CAP_H}
+
+
+def evaluate(
+    data: dict[str, list[dict[str, Any]]],
+    key: str,
+    f: float,
+    f_att: float,
+    f_is: float,
+    k: int = 20,
+    blocks: tuple[str, ...] = ("S", "W", "C", "H"),
+    cache: dict[Any, Any] | None = None,
+) -> dict[str, Any]:
+    """Every bar and preference reading of one candidate at one floor set and k (plan 5.5-5.6).
+
+    ``fails`` are eligibility failures; ``unread`` lists readings under 200 supported fits on
+    S' and W (listed, never a pass); ``unread_validity`` lists block C validity bands and block
+    H readings under 200 (review 1, M2), which return the selection to review. ``cache`` holds
+    the block C and H readings by (key, k), which the floors do not move.
+    """
     s = d1._study()
     variant = f"k{k}"
-    res: dict[str, Any] = {"key": key, "F": f, "F_att": f_att, "F_is": f_is, "k": k, "fails": [], "unread": []}
+    res: dict[str, Any] = {
+        "key": key, "F": f, "F_att": f_att, "F_is": f_is, "k": k,
+        "fails": [], "unread": [], "unread_validity": [], "tally": {}, "readings": {},
+        # D-F18-2's own bars (the k_min rule, step 3; review 1, m10): per-reading coverage and
+        # SE/SD on its bar readings and on W, the pooled coverage, the unaffected rise, and on
+        # block C the shown-coverage bands.
+        "dff2_fails": [],
+    }
     ratios: list[float] = []
     pooled_n = pooled_k = 0
     band_groups: dict[str, list[int]] = {}
     stratum: dict[str, list[int]] = {}
     att_rows: list[tuple[str, int, int]] = []
     readings: dict[str, Reading] = {}
+    bars = d1.bar_readings()
+    unaffected: list[tuple[float, float]] = []
+    in_sample: dict[str, list[int]] = {}
+    tally = res["tally"]
     for name, rows in data.items():
-        cell = by_name(name) if not name.startswith("S:") else None
-        if not (name.startswith("S:") or name.startswith("W:")):
+        if not (name.startswith("S:") or name.startswith("W:")) or name[0] not in blocks:
             continue
         truth = _sas_truth(name)
         cf = _cross_fit(name)
         for est in sorted({e for r in rows for e in r["variants"].get(variant, {})}):
             if est not in truth:
                 continue
-            recs = [candidate_record(r, key) for r in _records_of(rows, variant, est)]
-            z = arrays(recs, float(truth[est]), floor_of(cf, est, f, f_att, f_is))
+            recs = _candidate_records(_records_of(rows, variant, est), key, tally)
+            fl = floor_of(cf, est, f, f_att, f_is)
+            z = arrays(recs, float(truth[est]), fl)
             rd = reading(z, s.boot_seed(name, est))
             readings[f"{name}:{est}"] = rd
+            res["readings"][f"{name}:{est}"] = {
+                "n": rd.n, "coverage": rd.coverage, "ratio": rd.ratio, "ratio_se": rd.ratio_se,
+                "width_ratio": rd.width_ratio, "over_wide_share": rd.over_wide_share,
+            }
             if rd.n < MIN_READ:
                 res["unread"].append(f"{name}:{est} n={rd.n}")
                 continue
+            bar = name.startswith("S:") and (name[2:], est) in bars
+            cell_fails = []
             if rd.upper95 < CELL_COVERAGE:
-                res["fails"].append(f"{name}:{est} coverage {rd.coverage:.3f} (upper {rd.upper95:.3f})")
+                cell_fails.append(f"{name}:{est} coverage {rd.coverage:.3f} (upper {rd.upper95:.3f})")
             if rd.ratio + 1.2816 * rd.ratio_se < RATIO_FLOOR:
-                res["fails"].append(f"{name}:{est} SE/SD {rd.ratio:.3f}")
-            if rd.width_ratio - 1.2816 * rd.ratio_se > WIDTH_GUARD:
+                cell_fails.append(f"{name}:{est} SE/SD {rd.ratio:.3f}")
+            res["fails"] += cell_fails
+            if bar or name.startswith("W:"):
+                res["dff2_fails"] += cell_fails
+            if rd.width_ratio - 1.2816 * rd.width_se > WIDTH_GUARD:
                 res["fails"].append(f"{name}:{est} width {rd.width_ratio:.3f}")
             ratios.append(rd.ratio)
             pooled_n += rd.n
             pooled_k += rd.covered
-            grp = s.group(est)
-            fl = floor_of(cf, est, f, f_att, f_is)
-            near = rd.mask & (rd.c_lab >= fl) & (rd.c_lab < 4 * fl / 3)
-            wide = rd.mask & (rd.c_lab >= fl) & (rd.c_lab < 2 * fl)
-            for tag, m in (("4/3", near), ("2", wide)):
-                g = band_groups.setdefault(f"{grp}:{tag}", [0, 0])
-                g[0] += int(m.sum())
-                g[1] += int((m & rd.covers).sum())
-            fac = np.array([float(r["c_fac"]) for r in recs])
-            strat = rd.mask & (np.nan_to_num(fac, nan=np.inf) < fl) & (rd.c_lab >= fl)
-            st = stratum.setdefault(grp, [0, 0])
-            st[0] += int(strat.sum())
-            st[1] += int((strat & rd.covers).sum())
-            if grp == "att":
+            if not cf:
+                g = in_sample.setdefault("is", [0, 0])
+                g[0] += rd.n
+                g[1] += rd.covered
+            if s.group(est) == "att":
                 att_rows.append((f"{name}:{est}", rd.n, rd.covered))
+            grp = _bar_group(est)
+            if bar and cf and grp is not None:
+                near = rd.mask & (rd.c_lab >= fl) & (rd.c_lab < 4 * fl / 3)
+                wide = rd.mask & (rd.c_lab >= fl) & (rd.c_lab < 2 * fl)
+                for tag, m in (("4/3", near), ("2", wide)):
+                    g = band_groups.setdefault(f"{grp}:{tag}", [0, 0])
+                    g[0] += int(m.sum())
+                    g[1] += int((m & rd.covers).sum())
+                if _stratum_cell(name[2:]):
+                    fac = np.array([float(r["c_fac"]) for r in recs])
+                    strat = rd.mask & (np.nan_to_num(fac, nan=np.inf) < fl) & (rd.c_lab >= fl)
+                    st = stratum.setdefault(grp, [0, 0])
+                    st[0] += int(strat.sum())
+                    st[1] += int((strat & rd.covers).sum())
+            if bar:
+                # The unaffected readings (D-F18-2): raw SE/SD within 0.03 of known g.
+                rr = _variant_ratio(rows, "raw", est, key, truth[est], fl, name)
+                kn = _variant_ratio(rows, "known", est, key, truth[est], fl, name)
+                if np.isfinite(rr) and np.isfinite(kn) and abs(rr - kn) <= UNAFFECTED_GAP:
+                    unaffected.append((rd.ratio, rr))
     for g, (n, kk) in band_groups.items():
-        if n and _cp99(kk, n)[0] < BAND_BAR:
+        if n < MIN_READ:
+            res["unread"].append(f"band {g} n={n}")
+        elif _cp99(kk, n)[0] < BAND_BAR:
             res["fails"].append(f"band {g}: {kk}/{n}")
     for g, (n, kk) in stratum.items():
-        if n and _cp99(kk, n)[0] < STRATUM_BAR:
+        if n < MIN_READ:
+            res["unread"].append(f"stratum {g} n={n}")
+        elif _cp99(kk, n)[0] < STRATUM_BAR:
             res["fails"].append(f"stratum {g}: {kk}/{n}")
-    res["att_pool"] = _att_pool(att_rows)
-    if not res["att_pool"]["pass"]:
-        res["fails"].append("ATT pool (rule 2')")
-    res["pooled_coverage"] = pooled_k / pooled_n if pooled_n else math.nan
-    if not res["pooled_coverage"] >= POOLED_COVERAGE:
-        res["fails"].append(f"pooled coverage {res['pooled_coverage']:.4f}")
+    res["in_sample"] = in_sample.get("is", [0, 0])
+    if "S" in blocks:
+        res["att_pool"] = _att_pool(att_rows)
+        if not res["att_pool"]["pass"]:
+            res["fails"].append("ATT pool (rule 2')")
+        res["pooled_coverage"] = pooled_k / pooled_n if pooled_n else math.nan
+        if not res["pooled_coverage"] >= POOLED_COVERAGE:
+            res["fails"].append(f"pooled coverage {res['pooled_coverage']:.4f}")
+            res["dff2_fails"].append(res["fails"][-1])
+        res["unaffected"] = len(unaffected)
+        rise = (
+            float(np.median([u[0] for u in unaffected]) - np.median([u[1] for u in unaffected]))
+            if unaffected
+            else math.nan
+        )
+        res["unaffected_rise"] = rise
+        if rise > UNAFFECTED_RISE:
+            res["fails"].append(f"unaffected rise {rise:.4f}")
+            res["dff2_fails"].append(res["fails"][-1])
+        res["rule3"] = _rule3(data, key, variant, f, f_att, f_is, tally)
+        res["fails"] += res["rule3"]["fails"]
     res["mean_ratio"] = float(np.mean(ratios)) if ratios else math.nan
-    res["block_c"] = _block_c(data, key, k)
-    res["fails"] += res["block_c"]["fails"]
-    res["owned"] = _owned(data, key, k)
-    res["fails"] += res["owned"]["validity_fails"]
-    b1 = []
-    for cell, est, gated, declared, n_max in gated_readings():
-        rd = readings.get(f"{cell}:{est}")
-        if rd is None or rd.n < MIN_READ:
-            b1.append({"reading": f"{cell}:{est}", "N": None, "unread": True})
-            continue
-        n_sized = _sized_n(rd, declared, gated, n_max)
-        b1.append({"reading": f"{cell}:{est}", "N": n_sized, "declared": declared})
-        if n_sized is None:
-            res["fails"].append(f"B-1 {cell}:{est} needs N > {n_max}")
-    res["b1"] = b1
+    if "C" in blocks:
+        ck = ("C", key, k)
+        if cache is None or ck not in cache:
+            value = _block_c(data, key, k)
+            if cache is not None:
+                cache[ck] = value
+        res["block_c"] = cache[ck] if cache is not None else value
+        res["fails"] += res["block_c"]["fails"]
+        res["dff2_fails"] += [x for x in res["block_c"]["fails"] if x.startswith("C shown coverage")]
+        res["unread_validity"] += res["block_c"]["unread"]
+    if "H" in blocks:
+        hk = ("H", key, k)
+        if cache is None or hk not in cache:
+            value = _owned(data, key, k)
+            if cache is not None:
+                cache[hk] = value
+        res["owned"] = cache[hk] if cache is not None else value
+        res["fails"] += res["owned"]["validity_fails"]
+        res["unread_validity"] += res["owned"]["unread"]
+    if "S" in blocks:
+        b1 = []
+        sized: dict[str, int | None] = {}
+        added = 0
+        for cell, est, gated, declared, n_max in gated_readings():
+            rd = readings.get(f"{cell}:{est}")
+            if rd is None or rd.n < MIN_READ:
+                b1.append({"reading": f"{cell}:{est}", "N": None, "unread": True})
+                continue
+            n_sized = _sized_n(rd, declared, gated, n_max)
+            sized[f"{cell}:{est}"] = n_sized
+            b1.append({"reading": f"{cell}:{est}", "N": n_sized, "declared": declared})
+            added += (n_max if n_sized is None else n_sized) - declared
+            if n_sized is None:
+                res["fails"].append(f"B-1 {cell}:{est} needs N > {n_max}")
+        res["b1"] = b1
+        # Preference (iii): the registered draws the sizing adds over the declared R.
+        res["added_draws"] = added
+        res["sas_run"] = sas_run_hours(sized)
+        if not res["sas_run"]["pass"]:
+            res["fails"].append(f"(d) sized sparse-arm-support run {res['sas_run']['core_h']:.1f} core-h > {SAS_RUN_CAP_H}")
     return res
+
+
+def _variant_ratio(rows: list[dict[str, Any]], variant: str, est: str, key: str, truth: float, floor: float, name: str) -> float:
+    """The supported SE/SD of ``variant``'s records under ``key`` (the raw and known readings of
+    the unaffected-rise bar)."""
+    recs = [r for r in (candidate_record(x, key) for x in _records_of(rows, variant, est)) if r is not None]
+    if len(recs) < 3:
+        return math.nan
+    z = arrays(recs, float(truth), floor)
+    mask = d1._study().supported(z)
+    if mask.sum() < 3:
+        return math.nan
+    return float(d1._study().se_ratio(z, mask, d1._study().boot_seed(name, est))["ratio"])
+
+
+def _rule3(
+    data: dict[str, list[dict[str, Any]]], key: str, variant: str, f: float, f_att: float, f_is: float, tally: dict[str, int]
+) -> dict[str, Any]:
+    """Rule 3' (plan 5.5; ``sparse_arm_support._rule3``): (a) the law average of the control
+    share with c_lab at the floor; (b) ``iid_equal100_noid``'s width multiplier, the candidate's
+    width over the uncorrected normal interval's (``psi +- z se_ic``)."""
+    s = d1._study()
+    out: dict[str, Any] = {"fails": [], "share": {}, "width": {}}
+    names = [f"S:{c}" for c in RULE3_CELLS]
+    if not all(n in data for n in names):
+        out["unread"] = [n for n in names if n not in data]
+        return out
+    for est in s.ATT4:
+        share = {}
+        for c in RULE3_CELLS:
+            recs = _candidate_records(_records_of(data[f"S:{c}"], variant, est), key, tally)
+            fl = floor_of(_cross_fit(f"S:{c}"), est, f, f_att, f_is)
+            c_lab = np.array([float(r["c_lab"]) for r in recs], dtype=float)
+            share[c] = float(np.mean(np.nan_to_num(c_lab, nan=np.inf) >= fl)) if len(c_lab) else math.nan
+        law = ((share["iid_equal100"] + share["iid_equal100_noid"]) / 2 + share["ct_equal100"]) / 2
+        out["share"][est] = law
+        if not law >= RULE3_SHARE:
+            out["fails"].append(f"rule 3'(a) {est} control share {law:.4f}")
+        recs = _candidate_records(_records_of(data["S:iid_equal100_noid"], variant, est), key, tally)
+        with np.errstate(invalid="ignore", divide="ignore"):
+            m = np.array([(float(r["hi"]) - float(r["lo"])) / (2 * Z975 * float(r["se_ic"])) for r in recs])
+        m = m[np.isfinite(m)]
+        med, p90 = (float(np.quantile(m, 0.5)), float(np.quantile(m, 0.9))) if m.size else (math.nan, math.nan)
+        out["width"][est] = {"median": med, "p90": p90}
+        if not (med <= RULE3_MEDIAN and p90 <= RULE3_P90):
+            out["fails"].append(f"rule 3'(b) {est} width median {med:.3f} p90 {p90:.3f}")
+    return out
 
 
 def _att_pool(rows: list[tuple[str, int, int]]) -> dict[str, Any]:
@@ -1753,22 +2097,24 @@ def _att_pool(rows: list[tuple[str, int, int]]) -> dict[str, Any]:
     return {"pass": not rejected, "rejected": rejected}
 
 
-def _band_of(j: int) -> str:
+def _band_of(j: int) -> str | None:
     for lo, hi in J_BANDS:
         if lo <= j <= hi:
             return f"{lo}-{hi}"
-    return "40+"
+    return None
 
 
-def c_reading(rows: list[dict[str, Any]], variant: str, est: str, fam: str, key: str) -> dict[str, np.ndarray]:
+def c_reading(rows: list[dict[str, Any]], variant: str, est: str, fam: str, key: str, tally: dict[str, int] | None = None) -> dict[str, np.ndarray]:
     """One (cell, family, estimand)'s block C arrays under candidate ``key`` from the compact
     records (:func:`compact`): ``psi`` (from the draw's k20 record; the replays' points equal it,
     the gap check says so), ``se`` (half-width over the t quantile, the reported SE the
     few-cluster clause 2 reads as ``std_error``), ``covered``, ``labelled`` and ``shown``.
 
     A record whose shipped call did not reproduce its interval (``cp`` 0) reads the shipped
-    candidate's row; the smoke's parity check counts those.
+    candidate's row and is counted in ``tally["cp_false"]``; a record with no row under ``key``
+    is unread and counted in ``tally["absent"]`` (review 1, S5).
     """
+    tally = {} if tally is None else tally
     position = CANDIDATE_KEYS.index(key)
     shipped = CANDIDATE_KEYS.index(ckey(SHIPPED))
     out: dict[str, list[float]] = {k: [] for k in ("psi", "se", "covered", "labelled", "shown", "conc")}
@@ -1779,11 +2125,12 @@ def c_reading(rows: list[dict[str, Any]], variant: str, est: str, fam: str, key:
         base = item.get("k20", {}).get(est)
         if rec is None or base is None or "u" not in rec:
             continue
+        if not rec.get("cp", 1):
+            tally["cp_false"] = tally.get("cp_false", 0) + 1
         at = position if rec.get("cp", 1) else shipped
         char = rec["i"][at] if at < len(rec["i"]) else "-"
         if char == "-":
-            char = rec["i"][shipped] if shipped < len(rec["i"]) else "-"
-        if char == "-":
+            tally["absent"] = tally.get("absent", 0) + 1
             continue
         hw, covered, labelled, conc = rec["u"][_DIGITS.index(char)]
         out["psi"].append(float(base["psi"]))
@@ -1811,23 +2158,129 @@ def c_ratio(psi: np.ndarray, se: np.ndarray, seed: int, resamples: int = 2000) -
     return {"ratio": ratio, "se": float(np.nanstd(boot, ddof=1)), "lo99": lo99, "hi99": hi99}
 
 
+@cache
+def ledger() -> dict[str, frozenset[tuple[Any, ...]]]:
+    """The F5 ledger's few-cluster keys (``red_cells.CLAIMS["X151-F5"]``) by owning study, as
+    the (family, estimand, law, J) tuples block C reads (review 1, M1).
+
+    ``am``: few-cluster-arm-means ``(family, estimand, law, J)``; ``fl``: few-cluster-floor-stacked
+    and -floor-tmle references ``(family, law, J)``; ``pe``: few-cluster-point-estimands
+    ``(family, estimand class)``; ``fv``: few-cluster-fold-variance ``(law, V, J)``; ``jackknife``:
+    the floor-stacked candidate keys, which block C does not fit (5.3), unpaired.
+    """
+    from tests.studies.evidence import red_cells as rc
+
+    out: dict[str, set[tuple[Any, ...]]] = {k: set() for k in ("am", "fl", "pe", "fv", "jackknife", "other")}
+    for item in rc.CLAIMS["X151-F5"]:
+        head, _, tail = item.key.partition("/")
+        if item.slug == "few-cluster-arm-means" and head == "few_cluster_reference":
+            fe, law, j, _cand = tail.split("__")
+            fam, est = fe.split("-", 1)
+            out["am"].add((fam, est, law, int(j[1:])))
+        elif item.slug in ("few-cluster-floor-stacked", "few-cluster-floor-tmle") and head == "few_cluster_reference":
+            fam, law, j, _cand = tail.split("__")
+            out["fl"].add((fam, law, int(j[1:])))
+        elif item.slug == "few-cluster-floor-stacked" and head.startswith("few_cluster_candidate"):
+            out["jackknife"].add((tail,))
+        elif item.slug == "few-cluster-point-estimands" and head == "key":
+            fam, est = tail.split("/")
+            out["pe"].add((fam, est))
+        elif item.slug == "few-cluster-fold-variance":
+            # ``law__vV_jJ__candidate`` (property) or ``law__vV_jJ/estimand`` (truth).
+            law, rest = tail.split("__", 1)
+            v, j = rest.split("__")[0].split("/")[0].split("_j")
+            out["fv"].add((law, int(v[1:]), int(j)))
+        elif item.slug.startswith("few-cluster"):
+            out["other"].add((item.slug, item.key))
+    return {k: frozenset(v) for k, v in out.items()}
+
+
+def _pe_class(est: str, option: str) -> str:
+    """The point-estimands ledger's estimand class of a block C estimate."""
+    stem = _stem(est)
+    if option == "three_arm":
+        return {"ey": "arms3_mean", "ate": "arms3_contrast", "or": "arms3_or", "rr": "arms3_rr"}.get(stem, stem)
+    base = "arm_mean" if stem in ("ey0", "ey1") else stem
+    return f"stratum_{base}" if "[S_" in est else base
+
+
+def _pe_family(fit: str) -> str:
+    """``tmle_stacked_estimated`` -> ``tmle_stacked``; ``drtmle_known`` stays."""
+    if fit == "drtmle_known":
+        return fit
+    for suffix in ("_estimated", "_known"):
+        if fit.endswith(suffix):
+            return fit[: -len(suffix)]
+    return fit
+
+
+def owning_keys(cell: HCell, fam: str, est: str) -> list[tuple[str, int]]:
+    """``(red, registered R)`` of each F5-owned few-cluster red this reading holds a key of:
+    I1 (arm-means, floor-stacked and floor-tmle references, fold variance) and I3 (point
+    estimands). Block C's other readings (C-e, C-f, unkeyed families such as ``*_fixed_bounds``,
+    known-g controls) hold none."""
+    from tests.studies import few_cluster_arm_means as am
+    from tests.studies import few_cluster_floor_stacked as fs
+    from tests.studies import few_cluster_floor_tmle as ft
+    from tests.studies import few_cluster_fold_variance as fvs
+    from tests.studies import few_cluster_point_estimands as pe
+
+    led = ledger()
+    out: list[tuple[str, int]] = []
+    if cell.part == "C-d":
+        c = fvs.CELL_BY_NAME[cell.spec["cell"]]
+        if fam == "t_reference" and (c.law, c.folds, c.clusters) in led["fv"]:
+            out.append(("I1", int(fvs.PROPERTY_REPLICATES[c.name])))
+        return out
+    if cell.part not in ("C-a", "C-b", "C-c"):
+        return out
+    fit, _, kind = fam.partition(":")
+    law, j = cell.spec["law"], int(cell.spec["J"])
+    if kind == "arm" and (fit, est, law, j) in led["am"]:
+        out.append(("I1", int(max(am.PROPERTY_REPLICATES.values()))))
+    if kind == "stacked" and (fit, law, j) in led["fl"]:
+        out.append(("I1", int(max(fs.PROPERTY_REPLICATES.values()))))
+    if kind not in ("arm", "stacked"):
+        if _stem(est) in ("ey0", "ey1", "ate") and (fit, law, j) in led["fl"]:
+            out.append(("I1", int(max(ft.PROPERTY_REPLICATES.values()))))
+        if (_pe_family(fit), _pe_class(est, kind)) in led["pe"]:
+            out.append(("I3", int(pe.PROPERTY_REPLICATES)))
+    return out
+
+
 def _block_c(data: dict[str, list[dict[str, Any]]], key: str, k: int) -> dict[str, Any]:
-    """Block C's bars (plan 5.5): shown coverage per (part, family, estimand, J-band), the SE/SD
-    floor at C-e J in {40, 44}, the sparse-arm witness; and the clause-2 readings (SE ratio's 99%
-    upper end against 1.20 per band, the over-width preference (i) of 5.6) read on the compact
-    records."""
+    """Block C (plan 5.5 and 5.6 (i)).
+
+    Validity bars on the validity cells (C-a, C-b, C-e): shown coverage per (part, family,
+    estimand, J-band), unread under 200 shown fits (review 1, M2); the SE/SD floor at C-e J in
+    {40, 44}; the sparse-arm witness. Owned clauses (review 1, M1): each reading that holds an
+    F5 ledger key gets clause 2's forecast at its owning study's registered R; I1 is cleared per
+    J-band when every keyed reading in the band forecasts at least 0.90, I3 when every
+    point-estimands keyed reading does, I5 when the fold-evaluated cluster-covariate fit (C-f)
+    forecasts every calibration clause at ``COVARIATE_REPLICATES``. The IID controls' clause 1
+    (the paired IID-to-cluster ratio) needs the IID SE, which block C does not fit: it is not
+    forecast, and step 7's regeneration reads it.
+    """
+    from tests.studies import clustered_unequal_cvtmle as cvs
+    from tests.studies import clustered_unequal_properties as cup
+
     variant = f"k{k}"
-    bands: dict[str, list[Any]] = {}
+    bands: dict[str, list[int]] = {}
     witness: dict[str, list[int]] = {}
     witness_j: dict[str, list[int]] = {}
     floors: dict[str, Any] = {}
     fails: list[str] = []
+    unread: list[str] = []
+    tally: dict[str, int] = {}
+    keyed: dict[str, list[dict[str, Any]]] = {}
+    read_keys: set[tuple[Any, ...]] = set()
+    i5: dict[str, Any] = {}
     for name, rows in data.items():
         if not name.startswith("C:"):
             continue
         cell = by_name(name)
         truth = c_truth(cell)
-        j = cell.spec.get("J") or 0
+        j = int(cell.spec.get("J") or 0)
         fams = {f for r in rows for f in r.get("families", {})}
         for fam in sorted(fams):
             ests = {
@@ -1841,132 +2294,338 @@ def _block_c(data: dict[str, list[dict[str, Any]]], key: str, k: int) -> dict[st
                 t = truth.get(est)
                 if t is None:
                     continue
-                z = c_reading(rows, variant, est, fam, key)
+                z = c_reading(rows, variant, est, fam, key, tally)
                 if not len(z["psi"]):
                     continue
                 shown = z["shown"] == 1
                 cov = z["covered"] == 1
-                band = f"{cell.part}|{fam.split(':')[0]}|{est}|{_band_of(j)}"
-                b = bands.setdefault(band, [0, 0, [], []])
-                b[0] += int(shown.sum())
-                b[1] += int((shown & cov).sum())
-                if shown.sum() > 2:
-                    # Per cell (one law, one J): the SE ratio is read within a cell and the band
-                    # keeps the worst cell's 99% upper end (clause 2 reads each key).
-                    rr = c_ratio(z["psi"][shown], z["se"][shown], zlib.crc32(f"{name}|{fam}|{est}|{key}".encode()))
-                    b[2].append(rr["ratio"])
-                    b[3].append(rr["hi99"])
-                    if cell.part == "C-e" and j in (40, 44):
-                        floors[f"{name}|{fam}|{est}"] = rr
-                        if rr["ratio"] + 1.2816 * rr["se"] < RATIO_FLOOR:
-                            fails.append(f"C-e SE/SD floor {name}:{fam}:{est} {rr['ratio']:.3f}")
+                n_shown, k_cov = int(shown.sum()), int((shown & cov).sum())
+                seed = zlib.crc32(f"{name}|{fam}|{est}|{key}".encode())
+                rr = c_ratio(z["psi"][shown], z["se"][shown], seed) if n_shown > 2 else None
+                if cell.validity and j <= 39:
+                    band = f"{cell.part}|{fam.split(':')[0]}|{est}|{_band_of(j)}"
+                    b = bands.setdefault(band, [0, 0])
+                    b[0] += n_shown
+                    b[1] += k_cov
+                if cell.part == "C-e" and j in (40, 44) and rr is not None:
+                    floors[f"{name}|{fam}|{est}"] = rr
+                    if rr["ratio"] + 1.2816 * rr["se"] < RATIO_FLOOR:
+                        fails.append(f"C-e SE/SD floor {name}:{fam}:{est} {rr['ratio']:.3f}")
                 if cell.part == "C-e" and cell.spec.get("law") == "witness" and (est.startswith("ey1") or est == "ate"):
                     w = witness.setdefault(est, [0, 0])
-                    w[0] += int(shown.sum())
-                    w[1] += int((shown & cov).sum())
+                    w[0] += n_shown
+                    w[1] += k_cov
                     wj = witness_j.setdefault(f"{est}|J{j}", [0, 0, 0])
-                    wj[0] += int(shown.sum())
-                    wj[1] += int((shown & cov).sum())
+                    wj[0] += n_shown
+                    wj[1] += k_cov
                     wj[2] += len(shown)
+                share = n_shown / len(shown) if len(shown) else 0.0
+                for red, R in owning_keys(cell, fam, est):
+                    p = (
+                        clause_forecast(CLAUSE_TWO[0], ratio=rr["ratio"], ratio_sd=rr["se"], n=n_shown, covered=k_cov, n_reg=R * share)
+                        if rr is not None
+                        else math.nan
+                    )
+                    band = _band_of(j) if red == "I1" else "all"
+                    keyed.setdefault(f"{red}|{band}", []).append(
+                        {"reading": f"{name}|{fam}|{est}", "R": R, "n": n_shown, "ratio": None if rr is None else rr["ratio"], "hi99": None if rr is None else rr["hi99"], "p": p}
+                    )
+                    read_keys.add((red, fam.split(":")[0], cell.spec.get("law"), j))
+                if cell.part == "C-f" and fam == "covariate_fold_evaluated" and est == cup.COVARIATE_TARGET:
+                    ps = {
+                        f"{c.statistic}_{c.side}_{c.bound}": (
+                            clause_forecast(c, ratio=rr["ratio"], ratio_sd=rr["se"], n=n_shown, covered=k_cov, n_reg=cvs.COVARIATE_REPLICATES * share)
+                            if rr is not None
+                            else math.nan
+                        )
+                        for c in CALIBRATION_CLAUSES
+                    }
+                    i5 = {"reading": f"{name}|{fam}|{est}", "n": n_shown, "coverage": k_cov / n_shown if n_shown else math.nan, "ratio": None if rr is None else rr["ratio"], "clauses": ps}
     out_bands = {}
-    for band, (n, kk, ratios, uppers) in bands.items():
+    for band, (n, kk) in bands.items():
         upper99 = _cp99(kk, n)[1] if n else math.nan
-        out_bands[band] = {
-            "n": n,
-            "coverage": kk / n if n else math.nan,
-            "upper99": upper99,
-            "width_ratio": float(np.nanmax(ratios)) if ratios else math.nan,
-            "width_upper99": float(np.nanmax(uppers)) if uppers else math.nan,
-        }
-        if n >= MIN_READ and upper99 < C_SHOWN_BAR:
+        out_bands[band] = {"n": n, "coverage": kk / n if n else math.nan, "upper99": upper99}
+        if n < MIN_READ:
+            unread.append(f"C validity band {band} n={n}")
+        elif upper99 < C_SHOWN_BAR:
             fails.append(f"C shown coverage {band}: {kk}/{n}")
     for est, (n, kk) in witness.items():
-        if n and d1._upper(kk, n) < WITNESS_BAR:
+        if n < MIN_READ:
+            unread.append(f"C witness {est} n={n}")
+        elif d1._upper(kk, n) < WITNESS_BAR:
             fails.append(f"witness {est}: {kk}/{n}")
-    return {"bands": out_bands, "witness": witness, "witness_by_j": witness_j, "se_sd_floor": floors, "fails": fails}
+    cleared: dict[str, bool] = {}
+    for lo, hi in J_BANDS:
+        items = keyed.get(f"I1|{lo}-{hi}", [])
+        cleared[f"I1|{lo}-{hi}"] = bool(items) and all(np.isfinite(x["p"]) and x["p"] >= OWNED_FORECAST for x in items)
+    items = keyed.get("I3|all", [])
+    cleared["I3"] = bool(items) and all(np.isfinite(x["p"]) and x["p"] >= OWNED_FORECAST for x in items)
+    cleared["I5"] = bool(i5) and all(np.isfinite(p) and p >= OWNED_FORECAST for p in i5["clauses"].values())
+    return {
+        "bands": out_bands,
+        "witness": witness,
+        "witness_by_j": witness_j,
+        "se_sd_floor": floors,
+        "fails": fails,
+        "unread": unread,
+        "tally": tally,
+        "keyed": keyed,
+        "i5": i5,
+        "cleared": cleared,
+        "unpaired_keys": _unpaired(read_keys),
+        # Step 6 (card O-2): the chosen candidate's clause-2 forecast at J <= 6.
+        "j_le_6_forecast_min": min((x["p"] for x in keyed.get("I1|4-6", []) if np.isfinite(x["p"])), default=math.nan),
+    }
+
+
+def _unpaired(read_keys: set[tuple[Any, ...]]) -> dict[str, Any]:
+    """The ledger's few-cluster keys block C holds no reading for (S6): the arm-means and floor
+    keys at a J block C does not run (5 and 7, among others), and the jackknife candidates."""
+    led = ledger()
+    read_i1 = {(fam, law, j) for red, fam, law, j in read_keys if red == "I1"}
+    am_unread = sorted(f"{f}-{e}__{law}__j{j}" for f, e, law, j in led["am"] if (f, law, j) not in read_i1)
+    fl_unread = sorted(f"{f}__{law}__j{j}" for f, law, j in led["fl"] if (f, law, j) not in read_i1)
+    return {
+        "arm_means": am_unread,
+        "floor": fl_unread,
+        "jackknife": len(led["jackknife"]),
+        "other": sorted(k for _s, k in led["other"]),
+    }
+
+
+def owned_table() -> dict[str, tuple[str, tuple[str, ...], int, tuple[Clause, ...]]]:
+    """Block H's reds (plan 2 and 5.5): ``red -> (cell, owned estimands, registered R, clauses)``.
+    Each red's clauses are its owning verdict's (review 1, B1 and S7)."""
+    from tests.studies import canonical_ctmle_oat_per_arm_parametric as oat
+    from tests.studies import canonical_mar_arm_indexed_cvtmle as mar
+    from tests.studies import case_control_known_prevalence_properties as ccp
+    from tests.studies import learner_assessment_reassignment_record as lar
+
+    return {
+        "I6": ("H:cc_design_ii_j2", ("ate", "ey1", "rr"), int(ccp.CALIBRATION_REPLICATES), CALIBRATION_CLAUSES),
+        "I7": ("H:la_L1_1000", ("ate",), int(lar.PRIMARY_REPLICATES), SCREEN_CLAUSES),
+        "I8": ("H:mar_l3_low", ("ate[low vs high]", "rr[low vs high]"), int(mar.PRIMARY_REPLICATES), CALIBRATION_CLAUSES),
+        "I9": ("H:oat_kappa_cubic", ("ate",), int(oat.PRIMARY_REPLICATES), CALIBRATION_CLAUSES),
+    }
+
+
+#: I8 is routed (plan 2): read and reported, never counted in preference (i).
+ROUTED: frozenset[str] = frozenset({"I8"})
 
 
 def _owned(data: dict[str, list[dict[str, Any]]], key: str, k: int) -> dict[str, Any]:
-    """Block H's owned reds: each clause's dev reading (SE ratio's 99% interval and coverage).
+    """Block H (plan 5.5): the validity bars on every reading, and each red's clauses.
 
-    A red counts as cleared when its forecasts pass: I6 ratio 99% interval in [0.93, 1.07] and
-    coverage in (0.92, 0.98); I8, I9 99% upper end <= 1.07 and coverage >= 0.92 lower end; I7 the
-    1.20 screen at the 99% end. The registered-R plug-in forecast of each clause reads the dev
-    ratio's bootstrap SD scaled to the study's R (plan 5.5).
+    **Validity** (review 1, B2): every (cell, family, estimand) reading's supported coverage
+    and SE/SD, with the S'/W bars (one-sided 95% upper end under 0.940; point + 1.28 SE under
+    0.97); under 200 supported fits a reading is unread, which returns the selection to review.
+
+    **Owned clauses** (review 1, B1 and S7): each red's owning-verdict clauses on its owned
+    estimands, read over every fit with an interval (the owning verdicts read every replicate,
+    not the sparse-arm supported subset), forecast at the owning study's registered R by
+    :func:`clause_forecast`. A red is cleared only when every clause of every owned estimand
+    forecasts at least 0.90. The SE ratio is mean(half-width over the t or normal quantile) over
+    sd(psi) with a 2,000-resample percentile bootstrap (``sparse_arm_support.se_ratio``); the
+    owning verdicts read the mean reported ``std_error`` over the empirical SD with their own
+    bootstrap, which is the same statistic, since the half-width over its quantile is the
+    reported SE; their bootstrap replicate counts differ, which moves only the SD the forecast
+    reads. A risk ratio is read on the interval's own scale, as ``sparse_arm_support`` reads it.
     """
-    from scipy.stats import norm
-
     variant = f"k{k}"
-    out: dict[str, Any] = {"reds": {}, "validity_fails": []}
-    upper = {"I6": 1.07, "I7": 1.20, "I8": 1.07, "I9": 1.07}
-    for red, names in {**OWNED_H, **ROUTED_H}.items():
-        cleared = True
-        detail = {}
-        for name in names:
-            rows = data.get(name, [])
-            if not rows:
+    out: dict[str, Any] = {"reds": {}, "validity_fails": [], "unread": [], "readings": {}, "tally": {}}
+    tally = out["tally"]
+    table = owned_table()
+    for name, rows in data.items():
+        if not name.startswith("H:"):
+            continue
+        cell = by_name(name)
+        truth = c_truth(cell)
+        for fam in sorted({f for r in rows for f in r.get("families", {})}):
+            for est in sorted(truth):
+                recs = _candidate_records(_records_of(rows, variant, est, fam), key, tally)
+                if not recs:
+                    continue
+                z = arrays(recs, float(truth[est]), None)
+                rd = reading(z, zlib.crc32(f"{name}|{fam}|{est}".encode()))
+                label = f"{name}:{fam}:{est}"
+                out["readings"][label] = {"n": rd.n, "coverage": rd.coverage, "ratio": rd.ratio, "ratio_se": rd.ratio_se}
+                if rd.n < MIN_READ:
+                    out["unread"].append(f"H {label} n={rd.n}")
+                    continue
+                if rd.upper95 < CELL_COVERAGE:
+                    out["validity_fails"].append(f"H {label} coverage {rd.coverage:.3f} (upper {rd.upper95:.3f})")
+                if rd.ratio + 1.2816 * rd.ratio_se < RATIO_FLOOR:
+                    out["validity_fails"].append(f"H {label} SE/SD {rd.ratio:.3f}")
+    for red, (name, ests, R, clauses) in table.items():
+        rows = data.get(name, [])
+        detail: dict[str, Any] = {}
+        cleared = bool(rows)
+        for est in ests:
+            truth = c_truth(by_name(name)).get(est)
+            fams = sorted({f for r in rows for f in r.get("families", {})})
+            got = False
+            for fam in fams:
+                recs = _candidate_records(_records_of(rows, variant, est, fam), key, tally)
+                if not recs or truth is None:
+                    continue
+                z = arrays(recs, float(truth), None)
+                every = np.isfinite(z["lo"]) & np.isfinite(z["hi"])
+                rd = reading(z, zlib.crc32(f"{name}|{est}|every".encode()), mask=every)
+                n_reg = R * rd.supported_share
+                ps = {
+                    f"{c.statistic}_{c.side}_{c.bound}": clause_forecast(c, ratio=rd.ratio, ratio_sd=rd.ratio_se, n=rd.n, covered=rd.covered, n_reg=n_reg)
+                    for c in clauses
+                }
+                detail[f"{fam}:{est}"] = {"n": rd.n, "R": R, "ratio": rd.ratio, "ratio_se": rd.ratio_se, "coverage": rd.coverage, "clauses": ps}
+                got = True
+                if not all(np.isfinite(p) and p >= OWNED_FORECAST for p in ps.values()):
+                    cleared = False
+            if not got:
+                detail[est] = "unread"
                 cleared = False
-                detail[name] = "unread"
-                continue
-            cell = by_name(name)
-            truth = c_truth(cell)
-            for fam in {f for r in rows for f in r.get("families", {})}:
-                for est in truth:
-                    recs = [candidate_record(r, key) for r in _records_of(rows, variant, est, fam)]
-                    if not recs:
-                        continue
-                    z = arrays(recs, float(truth[est]), None)
-                    rd = reading(z, zlib.crc32(f"{name}|{est}".encode()))
-                    if rd.n < 3:
-                        continue
-                    sb = rd.ratio_se
-                    p_up = float(norm.cdf((upper[red] - rd.ratio) / max(sb, 1e-9)))
-                    p_cov = 1.0 if rd.coverage >= 0.92 else 0.0
-                    detail[f"{name}:{fam}:{est}"] = {"ratio": rd.ratio, "ratio_se": sb, "coverage": rd.coverage, "p_upper": p_up}
-                    if min(p_up, p_cov) < OWNED_FORECAST:
-                        cleared = False
-        # A red no reading reached is not cleared.
-        read_any = any(isinstance(v, dict) for v in detail.values())
-        out["reds"][red] = {"cleared": cleared and read_any and red not in ROUTED_H, "detail": detail}
+        out["reds"][red] = {"cleared": cleared and red not in ROUTED, "routed": red in ROUTED, "detail": detail}
     return out
 
 
-def select(data: dict[str, list[dict[str, Any]]]) -> dict[str, Any]:
-    """Plan 5.6 on the dev block: shape/kappa at b = 0, then scope, floors, k re-read, D7."""
-    out: dict[str, Any] = {"rule_version": RULE_VERSION}
+def owned_cleared(r: dict[str, Any]) -> dict[str, bool]:
+    """Preference (i)'s units (plan 5.6): I3, I5, I6, I7, I9 once each, I1 once per J-band."""
+    out = {red: bool(v["cleared"]) for red, v in r["owned"]["reds"].items() if not v["routed"]}
+    out.update(r["block_c"]["cleared"])
+    return out
+
+
+def diagnostics(data: dict[str, list[dict[str, Any]]]) -> dict[str, Any]:
+    """5.6's per-cell outputs that no candidate moves, read on the k20 records (review 1, S6):
+    the quantiles (5, 50, 95, 100%) of the largest calibrated weight over the auto ceiling
+    (``max_w``), and from the C2 pieces, per arm, C2's first-order error
+    ``|(1 + 2A - B)(1 - 2A + B) - 1|``, the residual share ``s_R = sum gamma^2 R_a / (tv n^2)`` and
+    the derived df ``c_S / s_R^2`` (c_S the smallest over the arms). Block C's compact records
+    keep no pieces, so these read S', W and H; ``shares_read`` false records are counted (m9).
+    """
+    q = (0.05, 0.5, 0.95, 1.0)
+    out: dict[str, Any] = {}
+    for name, rows in data.items():
+        if name.startswith("C:"):
+            continue
+        per: dict[str, dict[str, list[float]]] = {}
+        for r in rows:
+            for fam, v, recs in _records(r):
+                if v != "k20":
+                    continue
+                for est, rec in recs.items():
+                    d = per.setdefault(f"{fam}:{est}" if fam else est, {"max_w": [], "c2_err": [], "s_R": [], "df": [], "sr_false": []})
+                    mw = rec.get("max_w")
+                    if mw is not None and np.isfinite(float(mw)):
+                        d["max_w"].append(float(mw))
+                    if rec.get("sr") is not None:
+                        d["sr_false"].append(float(not rec["sr"]))
+                    arms = rec.get("arms") or []
+                    if not arms:
+                        continue
+                    for a in arms:
+                        A, B = float(a[0]), float(a[1])
+                        d["c2_err"].append(abs((1 + 2 * A - B) * (1 - 2 * A + B) - 1))
+                    # R_a is the summed squared residual part (w h e)^2 and tv the variance of
+                    # the mean, so the share divides by tv n^2. Records written before ``n`` was
+                    # kept read nan.
+                    tv = float(rec.get("tv") or math.nan) * float(rec.get("n") or math.nan) ** 2
+                    resid = sum(float(a[4]) ** 2 * float(a[3]) for a in arms)
+                    s_r = resid / tv if np.isfinite(tv) and tv > 0 else math.nan
+                    d["s_R"].append(s_r)
+                    c_s = min(float(a[2]) for a in arms)
+                    d["df"].append(c_s / s_r**2 if np.isfinite(s_r) and s_r > 0 else math.nan)
+        cell: dict[str, Any] = {}
+        for est, d in per.items():
+            item: dict[str, Any] = {}
+            for field_, values in d.items():
+                v = np.array(values, dtype=float)
+                v = v[np.isfinite(v)]
+                if field_ == "sr_false":
+                    item["shares_unread"] = int(v.sum())
+                elif v.size:
+                    item[field_] = [float(x) for x in np.quantile(v, q)]
+            if item:
+                cell[est] = item
+        if cell:
+            out[name] = cell
+    return out
+
+
+def d7(data: dict[str, list[dict[str, Any]]], key: str, f: float, f_att: float, f_is: float, k: int) -> dict[str, Any]:
+    """Step 4: D7's witness rule (F18 plan 4.2; ``d1_select.d7``) at the final constants.
+
+    On each D-F18-2 witness cell, the k-variant's supported coverage under ``key`` against the
+    raw variant's, paired over the fits both support: it fires where coverage is under 0.935 and
+    raw covers more by over two paired SEs.
+    """
+    s = d1._study()
+    witnesses = d1.witnesses()
+    fired, table = [], {}
+    for name, rows in data.items():
+        if not name.startswith("S:") or name[2:] not in witnesses:
+            continue
+        truth = _sas_truth(name)
+        cf = _cross_fit(name)
+        for est in sorted({e for r in rows for e in r["variants"].get(f"k{k}", {})}):
+            if est not in truth:
+                continue
+            fl = floor_of(cf, est, f, f_att, f_is)
+            pairs = []
+            for r in rows:
+                a = r["variants"].get(f"k{k}", {}).get(est)
+                b = r["variants"].get("raw", {}).get(est)
+                if a is None or b is None:
+                    continue
+                a, b = candidate_record(a, key), candidate_record(b, key)
+                if a is None or b is None:
+                    continue
+                pairs.append((a, b))
+            if not pairs:
+                continue
+            za = arrays([p[0] for p in pairs], float(truth[est]), fl)
+            zb = arrays([p[1] for p in pairs], float(truth[est]), fl)
+            ma, mb = s.supported(za), s.supported(zb)
+            ca, cb = s.covers(za), s.covers(zb)
+            n, kk = int(ma.sum()), int((ma & ca).sum())
+            both = ma & mb
+            paired = d1._paired(ca[both], cb[both])
+            cov = kk / n if n else math.nan
+            table[f"{name}:{est}"] = {"coverage": cov, **paired}
+            if cov < D7_GATE and paired["gap"] > 2 * paired["se"]:
+                fired.append(f"{name}:{est}")
+    return {"k": k, "fired": fired, "witnesses": table}
+
+
+def _steps_1_2(data: dict[str, list[dict[str, Any]]], k: int, cache: dict[Any, Any]) -> dict[str, Any]:
+    """Plan 5.6 steps 1 and 2 at ``k``: shape and kappa at b = 0 with the scope after, then
+    F, F_att and F_is."""
+    out: dict[str, Any] = {}
     shapes = list(SHAPES)
     table: dict[str, Any] = {}
     for shape in shapes:
         for scope in SCOPES:
             key = ckey((shape, scope, B_SELECT))
-            table[key] = evaluate(data, key, F_SHIPPED, F_ATT_SHIPPED, F_IS_SHIPPED)
+            table[key] = evaluate(data, key, F_SHIPPED, F_ATT_SHIPPED, F_IS_SHIPPED, k, cache=cache)
     out["candidates"] = {
-        k: {kk: v for kk, v in r.items() if kk not in ("block_c",)} | {"block_c_fails": r["block_c"]["fails"], "block_c_bands": r["block_c"]["bands"]}
-        for k, r in table.items()
+        key: {kk: v for kk, v in r.items() if kk not in ("block_c", "owned", "readings")}
+        | {"cleared": owned_cleared(r), "block_c_bands": r["block_c"]["bands"], "owned": r["owned"]["reds"], "keyed": r["block_c"]["keyed"]}
+        for key, r in table.items()
     }
-    eligible_shapes = []
-    for shape in shapes:
-        w, e = table[ckey((shape, "weighted", B_SELECT))], table[ckey((shape, "every", B_SELECT))]
-        if not w["fails"] or not e["fails"]:
-            eligible_shapes.append(shape)
+    out["readings"] = {key: r["readings"] for key, r in table.items()}
 
     def cleared(r: dict[str, Any]) -> int:
-        reds = sum(int(v["cleared"]) for v in r["owned"]["reds"].values())
-        # I1 counts once per J-band: a band is cleared when every (part, family, estimand) in it
-        # reads clause 2's 99% upper end <= 1.20.
-        by_band: dict[str, bool] = {}
-        for b, v in r["block_c"]["bands"].items():
-            j_band = b.split("|")[-1]
-            by_band[j_band] = by_band.get(j_band, True) and bool(v["width_upper99"] <= 1.20)
-        return reds + sum(by_band.values())
+        return sum(owned_cleared(r).values())
+
+    def ok(r: dict[str, Any]) -> bool:
+        return not r["fails"]
+
+    eligible_shapes = [sh for sh in shapes if ok(table[ckey((sh, "weighted", B_SELECT))]) or ok(table[ckey((sh, "every", B_SELECT))])]
 
     def best_scope(shape: str) -> str:
         w, e = table[ckey((shape, "weighted", B_SELECT))], table[ckey((shape, "every", B_SELECT))]
-        if not w["fails"] and not (cleared(e) > cleared(w)):
+        if ok(w) and not (ok(e) and cleared(e) > cleared(w)):
             return "weighted"
-        if w["fails"] and not e["fails"]:
-            return "every"
-        return "every" if cleared(e) > cleared(w) and not e["fails"] else "weighted"
+        return "every" if ok(e) else "weighted"
 
     if eligible_shapes:
         ranked = sorted(
@@ -1974,40 +2633,154 @@ def select(data: dict[str, list[dict[str, Any]]]) -> dict[str, Any]:
             key=lambda sh: (
                 -cleared(table[ckey((sh, best_scope(sh), B_SELECT))]),
                 table[ckey((sh, best_scope(sh), B_SELECT))]["mean_ratio"],
-                0,
+                table[ckey((sh, best_scope(sh), B_SELECT))]["added_draws"],
                 TIE_ORDER.index(sh),
             ),
         )
         shape = ranked[0]
         scope = best_scope(shape)
         out["chosen_by"] = "rule"
+        out["ranking"] = [
+            {"shape": sh, "scope": best_scope(sh), "cleared": cleared(table[ckey((sh, best_scope(sh), B_SELECT))]),
+             "mean_ratio": table[ckey((sh, best_scope(sh), B_SELECT))]["mean_ratio"],
+             "added_draws": table[ckey((sh, best_scope(sh), B_SELECT))]["added_draws"]}
+            for sh in ranked
+        ]
     else:
-        ranked = sorted(
-            ((len(r["fails"]), r["mean_ratio"], key) for key, r in table.items()),
-        )
-        shape, scope, _ = ranked[0][2].split("|")
-        out["chosen_by"] = "fallback (no eligible candidate): return to review"
+        fallback = sorted((len(r["fails"]), r["mean_ratio"], key) for key, r in table.items())
+        shape, scope, _ = fallback[0][2].split("|")
+        out["chosen_by"] = "return to review: no eligible candidate (fewest failures, then the narrowest)"
     out["shape"], out["scope"], out["b"] = shape, scope, B_SELECT
-    # O-5's other levels, reported at the chosen shape and scope.
+    key = ckey((shape, scope, B_SELECT))
+    out["unread_validity"] = table[key]["unread_validity"]
+    # Step 2 reads S' and W only: the floors do not move block C or H.
+    sw = ("S", "W")
+    notes: list[str] = []
+
+    def passes(ff: float, fa: float, fi: float) -> bool:
+        return not evaluate(data, key, ff, fa, fi, k, blocks=sw, cache=cache)["fails"]
+
+    f = next((x for x in F_GRID if all(passes(y, F_ATT_SHIPPED, F_IS_SHIPPED) for y in F_GRID if y >= x)), None)
+    if f is None:
+        notes.append("F: no grid value passes")
+        f = F_SHIPPED
+    f_att = next((x for x in F_ATT_GRID if x >= f and all(passes(f, y, F_IS_SHIPPED) for y in F_ATT_GRID if y >= x)), None)
+    if f_att is None:
+        notes.append("F_att: no grid value passes")
+        f_att = F_ATT_SHIPPED
+    f_is = None
+    rungs = {}
+    for r in F_IS_RUNGS:
+        res = evaluate(data, key, f, f_att, r, k, blocks=sw, cache=cache)
+        n_is = res["in_sample"][0]
+        rungs[f"{r:g}"] = {"in_sample_n": n_is, "fails": len(res["fails"])}
+        if n_is < MIN_READ:
+            continue  # plan 4.4: a rung whose in-sample reading is under 200 supported fits is unread
+        if not res["fails"]:
+            f_is = r
+            break
+    out["f_is_rungs"] = rungs
+    if f_is is None:
+        notes.append("F_is: no read rung passes")
+        f_is = F_IS_SHIPPED
+    out.update(F=f, F_att=f_att, F_is=f_is)
+    out["floor_notes"] = notes
+    if notes:
+        out["chosen_by"] = f"return to review: {'; '.join(notes)} (review 1, S8)"
+    return out
+
+
+def select(data: dict[str, list[dict[str, Any]]], stops: list[str] | None = None) -> dict[str, Any]:
+    """Plan 5.6 on the dev block: steps 1-2, the k re-read (repeating 1-2 once if k moves), the
+    D7 witness rule, and the unread and cap-stop checks (review 1, M2)."""
+    cache: dict[Any, Any] = {}
+    out: dict[str, Any] = {"rule_version": RULE_VERSION, "cap_stops": stops or []}
+    first = _steps_1_2(data, 20, cache)
+    out["steps_1_2"] = {kk: v for kk, v in first.items() if kk != "readings"}
+    out["readings_k20"] = first["readings"]
+    key = ckey((first["shape"], first["scope"], first["b"]))
+    # Step 3: D-F18-2's rule over k at the final constants on S', W and C: a k passes when none
+    # of D-F18-2's bars fails (``dff2_fails``: its per-reading coverage and SE/SD, the pooled
+    # coverage, the unaffected rise; on C the shown-coverage bands). 20 is kept if it passes,
+    # else the smallest k that passes (review 1, m10).
+    k_reads = {
+        kk: evaluate(data, key, first["F"], first["F_att"], first["F_is"], kk, blocks=("S", "W", "C"), cache=cache)["dff2_fails"]
+        for kk in K_CANDIDATES
+    }
+    out["k_reread"] = {kk: len(v) for kk, v in k_reads.items()}
+    passing = [kk for kk in K_CANDIDATES if not k_reads[kk]]
+    k = 20 if 20 in passing else (min(passing) if passing else 20)
+    final = first
+    if k != 20:
+        again = _steps_1_2(data, k, cache)
+        out["steps_1_2_at_k"] = {kk: v for kk, v in again.items() if kk != "readings"}
+        key = ckey((again["shape"], again["scope"], again["b"]))
+        k_again = [kk for kk in K_CANDIDATES if not evaluate(data, key, again["F"], again["F_att"], again["F_is"], kk, blocks=("S", "W", "C"), cache=cache)["dff2_fails"]]
+        if k not in k_again:
+            out["k_note"] = "k moved twice: return to review (plan 5.6 step 3)"
+        final = again
+    out["k"] = k
+    for name in ("shape", "scope", "b", "F", "F_att", "F_is", "chosen_by"):
+        out[name] = final[name]
+    if "k_note" in out:
+        out["chosen_by"] = "return to review: " + out["k_note"]
+    if not passing:
+        out["chosen_by"] = "return to review: no k passes the k_min re-read"
+    # O-5's other levels of b at the chosen shape and scope, on S', W and H (block C records
+    # b = 0 only: review 1, S5).
     out["b_reported"] = {
         f"{b:+.1f}": {
-            kk: v for kk, v in evaluate(data, ckey((shape, scope, b)), F_SHIPPED, F_ATT_SHIPPED, F_IS_SHIPPED).items()
-            if kk in ("fails", "pooled_coverage", "mean_ratio")
+            kk: v
+            for kk, v in evaluate(data, ckey((out["shape"], out["scope"], b)), out["F"], out["F_att"], out["F_is"], k, blocks=("S", "W", "H"), cache=cache).items()
+            if kk in ("fails", "pooled_coverage", "mean_ratio", "unread")
         }
         for b in B_REPORTED
     }
-    key = ckey((shape, scope, B_SELECT))
-    f = next((x for x in F_GRID if all(not evaluate(data, key, y, F_ATT_SHIPPED, F_IS_SHIPPED)["fails"] for y in F_GRID if y >= x)), F_SHIPPED)
-    f_att = next((x for x in F_ATT_GRID if x >= f and all(not evaluate(data, key, f, y, F_IS_SHIPPED)["fails"] for y in F_ATT_GRID if y >= x)), F_ATT_SHIPPED)
-    f_is = next((r for r in F_IS_RUNGS if not evaluate(data, key, f, f_att, r)["fails"]), F_IS_SHIPPED)
-    out.update(F=f, F_att=f_att, F_is=f_is)
-    k_reads = {kk: len(evaluate(data, key, f, f_att, f_is, kk)["fails"]) for kk in K_CANDIDATES}
-    out["k_reread"] = k_reads
-    out["k"] = 20 if k_reads[20] == 0 else next((kk for kk in K_CANDIDATES if k_reads[kk] == 0), 20)
-    if out["k"] != 20:
-        out["k_note"] = "k moved: repeat steps 1-2 once at this k (plan 5.6 step 3)"
-    out["final"] = evaluate(data, key, f, f_att, f_is, out["k"])
-    out["final"].pop("block_c", None)
+    res = evaluate(data, key, out["F"], out["F_att"], out["F_is"], k, cache=cache)
+    out["final"] = {kk: v for kk, v in res.items() if kk not in ("block_c", "owned", "readings")}
+    out["final"]["cleared"] = owned_cleared(res)
+    out["final"]["owned"] = res["owned"]
+    out["final"]["block_c"] = {kk: v for kk, v in res["block_c"].items()}
+    # Step 6 (card O-2): the few-cluster clause 2 at J <= 6.
+    j6 = res["block_c"]["j_le_6_forecast_min"]
+    out["o2_trigger"] = {"j_le_6_forecast_min": j6, "fires": not (np.isfinite(j6) and j6 >= OWNED_FORECAST)}
+    out["d7"] = d7(data, key, out["F"], out["F_att"], out["F_is"], k)
+    if out["d7"]["fired"]:
+        out["chosen_by"] = f"return to review: D7 fired on {out['d7']['fired']}"
+    out["diagnostics"] = diagnostics(data)
+    unread = res["unread_validity"]
+    if unread or out["cap_stops"]:
+        # Review 1, M2: an unread validity cell or a cap stop makes every candidate ineligible on
+        # its band, so nothing is chosen by the rule.
+        out["chosen_by"] = f"return to review: {len(unread)} unread validity readings, {len(out['cap_stops'])} cap-stopped units"
+    out["unread_validity"] = unread
+    return out
+
+
+def selftest() -> dict[str, Any]:
+    """Synthetic witnesses of the clause forecasts (review 1, B1): a calibration ratio at 1.05
+    with bootstrap SD 0.01 is not cleared at I6's registered R; a coverage of 0.985 fails I6's
+    upper coverage side; a reading at ratio 1.00 and coverage 0.95 clears every I6 clause; and
+    the upper ratio clause is the lower one mirrored."""
+    R = owned_table()["I6"][2]
+    n = 600
+
+    def p(clause: Clause, ratio: float, covered: int) -> float:
+        return clause_forecast(clause, ratio=ratio, ratio_sd=0.01, n=n, covered=covered, n_reg=R)
+
+    lo, up = CALIBRATION_CLAUSES[0], CALIBRATION_CLAUSES[1]
+    cov_up = CALIBRATION_CLAUSES[3]
+    out = {
+        "ratio_1.05_upper": p(up, 1.05, 570),
+        "coverage_0.985_upper": p(cov_up, 1.00, round(0.985 * n)),
+        "clean_min": min(p(c, 1.00, 570) for c in CALIBRATION_CLAUSES),
+        "upper_at_1.03": p(up, 1.03, 570),
+    }
+    assert out["ratio_1.05_upper"] < OWNED_FORECAST, out
+    assert out["coverage_0.985_upper"] < OWNED_FORECAST, out
+    assert out["clean_min"] >= OWNED_FORECAST, out
+    # 1.03 sits 0.04 under the upper bound 1.07, as 0.97 sits 0.04 over the lower bound 0.93.
+    assert abs(p(lo, 0.97, 570) - out["upper_at_1.03"]) < 1e-12, out
     return out
 
 
@@ -2022,7 +2795,8 @@ def main(argv: list[str]) -> None:
     elif cmd == "parity-known":
         print(json.dumps(parity_known(int(argv[1])), indent=1))
     elif cmd == "heavy-probe":
-        print(heavy_probe([float(x) for x in argv[1].split(",")], int(argv[2]), int(argv[3]) if len(argv) > 3 else 4))
+        names = tuple(argv[4].split(",")) if len(argv) > 4 else ("W_heavy", "W_heavy_cl")
+        print(heavy_probe([float(x) for x in argv[1].split(",")], int(argv[2]), int(argv[3]) if len(argv) > 3 else 4, names))
     elif cmd == "smoke":
         out = smoke(argv[1], int(argv[2]), int(argv[3]) if len(argv) > 3 else 2)
         Path(argv[1], "smoke.json").write_text(json.dumps(out, indent=1, default=str))
@@ -2033,9 +2807,11 @@ def main(argv: list[str]) -> None:
             descope = int(argv[argv.index("--descope") + 1])
             argv = argv[: argv.index("--descope")]
         run(argv[1], int(argv[2]), int(argv[3]), int(argv[4]), argv[5], descope)
+    elif cmd == "selftest":
+        print(json.dumps(selftest(), indent=1))
     elif cmd == "select":
         data = load(argv[2:], ["dev"])
-        verdict = select(data)
+        verdict = select(data, cap_stops(argv[2:]))
         Path(argv[1]).write_text(json.dumps(verdict, indent=1, default=str))
         print(json.dumps({k: verdict[k] for k in ("shape", "scope", "b", "F", "F_att", "F_is", "k", "chosen_by")}, indent=1))
     elif cmd == "forecast":
