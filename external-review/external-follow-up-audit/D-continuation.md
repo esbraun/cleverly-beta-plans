@@ -1,6 +1,6 @@
 # D continuation · Support labels and measured cells
 
-Audit of e42b72ba6b8aea7dde178f4c02ab8eb85654a62e, 2026-12-19. The initial fit below is from the environment in D.md. D-2 is a separate read-only check on GCP. The proposed finding awaits independent review.
+Audit of e42b72ba6b8aea7dde178f4c02ab8eb85654a62e, 2026-12-19. The initial fit below is from the environment in D.md. D-2 is a separate read-only check on GCP. The independent review reproduced the label on the licensing law.
 
 ## Findings
 
@@ -42,6 +42,8 @@ for b in (3,20):
 
 Expected a diagnostic label, warning about insufficient refits or refusal. Observed `T01.binary` supported on the bootstrap itself for both counts, no scope warning. At B=3 it gave [0.108, 0.145] around an ATE estimate of 0.105 and at B=20 [0.065, 0.147]. The separate Wald interval stayed [0.044, 0.165]. See `runs/D/scope_variants.txt`. Exclusion of the point estimate alone is no test of validity.
 
+**Independent check.** [The reviewer’s probe](reviews/D-bootstrap.py) drew one fresh sample of 1,000 observations with seed 18633 and used the study's cell-mean learners with fit seed 18634. On this sample, three usable refits gave [0.269295, 0.336320] and 200 gave [0.260555, 0.374235]. Both results exported `bootstrap_support='supported'` and had no limits, failures or diagnostic flag. The summary's warning about reusing training rows was identical in both runs. It did not address refit counts. The analytical interval for the three-refit call was [0.251, 0.371]. An independent family control in [the fixed options probe](runs/evidence/options.jsonl) correctly labelled the three-refit risk ratio experimental. These are single-sample scope checks. The two intervals' different widths are not a coverage test.
+
 **Impact.** A user economizing on refits can cite the registered coverage for a confidence interval whose tails depend on just two extrema.
 
 **Suggested fix.** Check the usable count for each percentile interval against its measured setting and flag or withhold inadequate intervals without changing the Wald label.
@@ -50,7 +52,7 @@ Expected a diagnostic label, warning about insufficient refits or refusal. Obser
 
 ## Support-label scope table
 
-The D.md register gives all 459 row keys. `probes/D/resolve_cells.py` supplements that register with the row cases from `tests/studies/support_cases.py`, direct interval maps, and the actual declarations read through `tests/studies/evidence/registry.py`. No case builder or study runner executes. The command and output locations are in `briefs/D-2.md`. Results await the cloud run.
+The D.md register gives all 459 row keys. `probes/D/resolve_cells.py` supplements that register with the row cases from `tests/studies/support_cases.py`, direct interval maps, and the actual declarations read through `tests/studies/evidence/registry.py`. No case builder or study runner executes. The command and output locations are in `briefs/D-2.md`. [The cloud reconciliation](runs/evidence/resolve.jsonl) found 9,254 records for 157 studies and 459 row IDs. Of the rows, 295 have an exact positive candidate and 164 need further matching. There are 285 declaration exceptions, including extra control records. Neither count is a count of defects. See [the inventory](runs/D-2/cases.md) and [exceptions](runs/D-2/declaration_checks.jsonl).
 
 Read `cases.md` by row ID. `links.jsonl` preserves each case or map as [source, study, token, source hint, match type, all hits, candidates]. Each citation has a separate list of exact and boundary stem matches by study, including the names of controls and failures. `measurements.jsonl` maps folder/file and CSV line numbers to scenario/estimand or property/cell, role, n, replication count, coverage where present, individual and family pass columns where present, and study configuration fields. `declaration_checks.jsonl` lists mismatches.
 

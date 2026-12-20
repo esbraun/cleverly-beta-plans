@@ -10,7 +10,7 @@
 
 ## Summary
 
-I would not use a `supported` label alone to authorize a high-stakes decision. In two randomized cost examples with a true increase of 0.25, nominal 95% intervals covered only 64% and 74% of the time, with no inference warning on any miss, while the ordinary Gaussian comparison covered 95.6%. A survival result reported 12% relapse at a time when its own fitted risk was 8%, with a supported interval and no warning. A binary point estimate retained support after a substantial change to an untested targeting setting. A clustered analysis crashed on text treatment labels, and numeric relabelling changed some experimental intervals. Two pieces of sensitivity guidance can make confounding look less plausible than the calculations justify. The first default assessment took longer than a lightweight point fit in both the primary comparison and an independent repeat. In the checked examples the point influence curve, fold separation, selected sensitivity formulas and several explicit refusals behaved as expected. A second treatment that is deterministic in one subgroup can still yield a supported effect modifier if the analyst codes that subgroup as 1/2. The Windows and Linux checks leave gaps in example execution, prior-finding replays and large-data coverage.
+I would not use a `supported` label alone to authorize a high-stakes decision. In two randomized cost examples with a true increase of 0.25, nominal 95% intervals covered only 64% and 74% of the time, with no inference warning on any miss, while the ordinary Gaussian comparison covered 95.6%. A survival result reported 12% relapse at a time when its own fitted risk was 8%, with a supported interval and no warning. A binary point estimate retained support after a substantial change to an untested targeting setting. The percentile bootstrap can also label a 95% interval supported after three usable refits, where the cited study used 200. A clustered analysis crashed on text treatment labels, and numeric relabelling changed some experimental intervals. Two pieces of sensitivity guidance can make confounding look less plausible than the calculations justify. The first default assessment took longer than a lightweight point fit in both the primary comparison and an independent repeat. In the checked examples the point influence curve, fold separation, selected sensitivity formulas and several explicit refusals behaved as expected. A second treatment that is deterministic in one subgroup can still yield a supported effect modifier if the analyst codes that subgroup as 1/2. The Windows and Linux checks leave gaps in example execution, prior-finding replays and large-data coverage.
 
 | id | severity | confidence | lens | area | title |
 | --- | --- | --- | --- | --- | --- |
@@ -18,6 +18,7 @@ I would not use a `supported` label alone to authorize a high-stakes decision. I
 | EFA-002 | S1 | confirmed | validity | SUPPORT | The logistic correction can use a much tighter probability bound than the cited study |
 | EFA-014 | S1 | confirmed | validity | SURV | Two distinct event times can return the same supported risk and interval |
 | EFA-016 | S1 | confirmed | validity | LONG | Adding one to a binary blip feature bypasses the SNMM identification refusal |
+| EFA-024 | S1 | confirmed | validity | SUPPORT | Three refits suffice for a supported percentile 95% interval |
 | EFA-003 | S2 | confirmed | seam | POINT | Clustered point fits can crash or change intervals when arm labels change |
 | EFA-004 | S2 | confirmed | seam | DOCS | The quickstart rules out confounding that its own E-value plot allows |
 | EFA-005 | S2 | confirmed | seam | DOCS | The guide credits W1 with explaining 99.5% of residual variation when it explains about 50% |
@@ -40,7 +41,7 @@ I would not use a `supported` label alone to authorize a high-stakes decision. I
 
 **Finding map**
 
-E-001 → EFA-001 · D-001 → EFA-002 · C-001 → EFA-003 · A-003 → EFA-004 · G-001 → EFA-005 · H2-001 → EFA-006 · A-001 → EFA-007 · B3-001 → EFA-008 · B5-001 → EFA-009 · B6-001 → EFA-010 · C-002 → EFA-011 · G-002 → EFA-012 · A-002 → EFA-013 · B5-201 → EFA-014 · B3-201 → EFA-015 · R-101 → EFA-016 · B2-101 → EFA-017 · B3-101 → EFA-018 · C-101 → EFA-019 · H2-101 → EFA-020 · B6-101 → EFA-021 · B6-102 → EFA-022 · B6-103 → EFA-023
+E-001 → EFA-001 · D-001 → EFA-002 · C-001 → EFA-003 · A-003 → EFA-004 · G-001 → EFA-005 · H2-001 → EFA-006 · A-001 → EFA-007 · B3-001 → EFA-008 · B5-001 → EFA-009 · B6-001 → EFA-010 · C-002 → EFA-011 · G-002 → EFA-012 · A-002 → EFA-013 · B5-201 → EFA-014 · B3-201 → EFA-015 · R-101 → EFA-016 · B2-101 → EFA-017 · B3-101 → EFA-018 · C-101 → EFA-019 · H2-101 → EFA-020 · B6-101 → EFA-021 · B6-102 → EFA-022 · B6-103 → EFA-023 · D-002 → EFA-024
 
 ## Confidence scorecard
 
@@ -49,7 +50,7 @@ A “no” with insufficient evidence means I would withhold clearance. A journe
 | family or tool | high-stakes ready? (yes / with stated caveats / no) | validity | seams | scale envelope reached? | decisive findings |
 | --- | --- | --- | --- | --- | --- |
 | Point TMLE, continuous ATE | no | nominal .95 covered .640 and .740 on two skewed laws | both supported without an inference warning | partial, 300k × 100 and 100k × 300 L0 | EFA-001 |
-| Point TMLE, binary ATE | with stated caveats | .950 coverage on rare binary law, .706 on p/n=.5 with experimental warning | verify correction bound | partial | EFA-002 |
+| Point TMLE, binary ATE | with stated caveats | .950 coverage on rare binary law, .706 on p/n=.5 with experimental warning | verify correction bound and percentile refit count | partial | EFA-002, EFA-024 |
 | Point CV-TMLE and DR-TMLE | no | identities and controls only | repeated projection targeted in R | no | F, R |
 | Risk and odds ratios, population summaries | with stated caveats | some truth identities checked | B1 experimental RR, name explicit contrast | no | F, B1 |
 | ATT, ATC and clustered point fits | no | numeric relabelling changes conditional intervals | text reference can crash | no | EFA-003 |
@@ -70,7 +71,7 @@ A “no” with insufficient evidence means I would withhold clearance. A journe
 | Continuous survival, competing risks and RMST | no | two supported risks can collapse to the later one | duplicate time keys | 100k × 1, four event times | EFA-014 |
 | Auxiliary IPW, adaptive IPTW, g-computation, parametric g-formula | no | no independent clearance | partial inventory only | no | A |
 | Ingestion, learners and execution options | with stated caveats | checked changes of representation | label failures and nested pipeline crashes | no | EFA-003, EFA-011, EFA-019 |
-| Support and interval status | no | misses outcome tails and correction setting | see grid below | no | EFA-001, EFA-002 |
+| Support and interval status | no | misses outcome tails, correction setting and bootstrap count | see grid below | no | EFA-001, EFA-002, EFA-024 |
 | Diagnostics, validation and assessment | with stated caveats | no overall clearance from model inventory | first call can dominate | exceeded fit | EFA-008, EFA-006 |
 | Balance, positivity and influence | with stated caveats | descriptive in pilots | check effective sizes | no | B1 |
 | E-value | with stated caveats | worked examples agree | equal-strength claim misleading | cached reads only | EFA-004, EFA-009 |
@@ -291,6 +292,56 @@ Run `../efa-env/Scripts/python.exe -B external-review/external-follow-up-audit/p
 **Related.** X165-F1 and X165-F10, incomplete fixes. Prior X165-F1 used major severity. This variant receives S1 under section 9 of the follow-up because an unidentified coefficient reads supported without warning.
 
 **Independent review.** On Linux run `python -B reviews/R/recoding.py` in the audit directory. The [reviewer’s six cases](external-follow-up-audit/reviews/R/recoding.txt) found 1,947 rows in the affected group. With no untreated rows, adding h B (A2 − 1) changes zero observed outcomes for any h. The two node-2 ratios were 0.6350 and 0.2581, both above the 0.01 warning threshold. With three untreated rows the cell information is 3 × 1,944 / 1,947, below five. With 200, the slopes and SEs agree to 1e−14. The [earlier Linux replay](external-follow-up-audit/runs/R-cloud/results.txt) includes the historical modifier. The Windows results stand separately.
+
+---
+
+### EFA-024: Three refits suffice for a supported percentile 95% interval
+
+- **Severity:** S1
+- **Confidence:** confirmed for the label
+- **Lens:** validity
+- **Area:** SUPPORT
+- **Component:** Point TMLE, binary ATE, full-refit percentile bootstrap
+- **Location:** `src/cleverly/estimators/tmle.py:2260–2261` (`n_bootstrap must be 0 or at least 2`), `src/cleverly/inference/bootstrap.py:336–377` (`np.quantile(finite, [alpha / 2.0, 1.0 - alpha / 2.0])`), `src/cleverly/inference/results.py:1992–2037` (`support_for(classification, estimate.inference, estimate.reference_df, kind=kind)`), `src/cleverly/_support_rows.py:339–354` (`kind_families=(("bootstrap", frozenset({"P1"})),)`).
+
+**What is wrong.** Three usable refits can yield a percentile 95% CI that reads `supported` with empty limits. The summary prints the number used but gives no indication that the study used 200 or that three draws cannot resolve 2.5% tails. The ATE's own influence-curve interval is a separate result.
+
+**Why it is wrong.** The [technical reference](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/inference.md#L1397-L1405) says that a registered cell measured the percentile interval “for that configuration.” The [study's settings](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/full-refit-bootstrap-and-derived-contrasts.md#what-was-tested) and `tests/studies/canonical_full_refit_bootstrap.py:48–50,91` specify 200 refits per sample. The positive `boot_ate_point_tmle__correctly_specified` row at n=1,000 reports coverage 0.93775 across 4,000 samples using that choice (`tests/canonical/full_refit_bootstrap/properties.csv:6`). The [user guide](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/user-guide/inference.md#change-the-level-or-add-a-bootstrap) recommends a few hundred and says 20 keeps its example fast. That guidance does not reach this interval's status, printed notes or warnings. Failed refits do trigger a warning (`bootstrap.py:897–909`). All three succeeded here.
+
+The issue is visible in the arithmetic. For sorted draws a, b, c, the implemented linear quantiles are 0.95a + 0.05b and 0.05b + 0.95c, strictly inside the range when the draws are distinct. As a benchmark, take an ideal symmetric location experiment with independent identically distributed continuous errors E0 through EB. Observe an estimate θ + E0 and ideal refits θ + E0 + Ei for i = 1 through B. Covering θ requires −E0 to lie between the smallest and largest Ei. By symmetry and independence, all B + 1 positions of −E0 in the sorted list have the same probability. Only B − 1 are interior. Thus even using the full range gives at most 2/4 at B=3 and 19/21 at B=20. This is an elementary bound in that specified experiment. The fitted TMLE's finite-sample coverage is unknown from this probe. The label discrepancy alone meets §9.
+
+**Reproduction.** Run `python -B probes/D/scope_variants.py` from the audit directory in the pinned environment. Short form of the observed fit follows.
+
+~~~python
+import numpy as np, pandas as pd
+from sklearn.linear_model import LogisticRegression
+from cleverly import CausalStudy, PointTreatment, ATE
+rng = np.random.default_rng(712)
+x = rng.normal(size=(1000,2))
+a = rng.binomial(1,1/(1+np.exp(-.3*x[:,0])))
+y = rng.binomial(1,1/(1+np.exp(-.4*x[:,1]-.3*a)))
+d = pd.DataFrame(x,columns=["x0","x1"]).assign(A=a,Y=y)
+q = CausalStudy(d,design=PointTreatment(outcome="Y",treatment="A",
+    adjustment=("x0","x1"))).identify(ATE(reference=0))
+for b in (3,20):
+    r = q.estimate(outcome_learner=LogisticRegression(C=np.inf),
+        treatment_learner=LogisticRegression(C=np.inf),n_jobs=1,
+        g_bounds=(.01,.99),cross_fit=False,random_state=712,n_bootstrap=b)
+    e = r["ate"]
+    print(e.ci,e.bootstrap.ci,e.bootstrap.support,r.summary())
+~~~
+
+Expected a diagnostic label, warning about insufficient refits or refusal. Observed `T01.binary` supported on the bootstrap itself for both counts, no scope warning. At B=3 it gave [0.108, 0.145] around an ATE estimate of 0.105 and at B=20 [0.065, 0.147]. The separate Wald interval stayed [0.044, 0.165]. See `runs/D/scope_variants.txt`. Exclusion of the point estimate alone is no test of validity.
+
+**Independent check.** [The reviewer’s probe](external-follow-up-audit/reviews/D-bootstrap.py) drew one fresh sample of 1,000 observations with seed 18633 and used the study's cell-mean learners with fit seed 18634. On this sample, three usable refits gave [0.269295, 0.336320] and 200 gave [0.260555, 0.374235]. Both results exported `bootstrap_support='supported'` and had no limits, failures or diagnostic flag. The summary's warning about reusing training rows was identical in both runs. It did not address refit counts. The analytical interval for the three-refit call was [0.251, 0.371]. An independent family control in [the fixed options probe](external-follow-up-audit/runs/evidence/options.jsonl) correctly labelled the three-refit risk ratio experimental. These are single-sample scope checks. The two intervals' different widths are not a coverage test.
+
+**Impact.** A user economizing on refits can cite the registered coverage for a confidence interval whose tails depend on just two extrema.
+
+**Suggested fix.** Check the usable count for each percentile interval against its measured setting and flag or withhold inadequate intervals without changing the Wald label.
+
+See the [independent review](external-follow-up-audit/reviews/D-bootstrap.md) and [fixed reference comparison](external-follow-up-audit/runs/evidence/bootstrap-review.jsonl).
+
+**Related.** X164-F1 concerns how units are resampled. X164-F3 concerns BCa settings. X181-F3 concerns a different level argument. Here three successful ordinary refits use the default 95% level.
 
 ---
 
