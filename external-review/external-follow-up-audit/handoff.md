@@ -1067,6 +1067,12 @@ The [final seal](reviews/X158-seal-review.md) and [public API preflight](reviews
 
 F6 comparison at 9171c680ad6c69c109aae89195a212c12d6c5ea7 completed. All 60 chunk hashes, 19 sources and nine packets verified. Peak 1,796,264 KiB, spool 1.7 MiB. VM and disk gone. R1 started, numeric gate matched the price and ingredients. The first L1 p-edge checkpoint is published.
 
+### 20 Dec, 05:22 Pacific · X289 merged, dispatcher recovery
+
+[Report at 5c9ce2a4dc2](../external-follow-up-audit-findings.md) includes EFA-106 (S3) on the [clustered standard-error description](R-F6-results.md). Independent arithmetic reproduced the historical fixed ATT excess, all 12,000 experimental readings and both controls. Current public readings are descriptive only. [Plans PR #1771](https://github.com/esbraun/cleverly-beta-plans/pull/1771) merged X289 at ec7e0a4d0cb0d91dfa0071f188c07a03e3f1676c after review and green plans-check. Next free EFA-107 / X290.
+
+The initial warning worker exited 1 **after** the uncapped case had returned zero and its evidence was uploaded. The shell helper clobbered the caller’s output prefix. Status looked for uncapped.stderr.status. No capped files, command or packet, no survivors, clean library. Two receipts at a3957a6817c967443a6508fa85d7f11e1d3374f0 verified and the worker and disk removed. [Independent recovery review](reviews/R-warnings-recovery.md) clears only the [untouched capped case](briefs/R-swap-warning.md#recovery-for-the-unstarted-capped-control-only) with one hour at **7c80c675205b22181127bc3906c55bc72f07fcdb**, res-late-warnings-capped. The prefix is unused. Replace the pins for the as yet unstarted scale-buffer and scale-threads with this same SHA. Probes and declared inputs unchanged. Keep all other releases. One hour each, subject to the launcher and backup checks. The read-only X158 recount is now dispatched. Numeric R1 and L1 p-edge continue.
+
 ## Outstanding
 
 [Coverage review through EFA-048](reviews/protocol-gaps.md) distinguishes
