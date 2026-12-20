@@ -1,0 +1,10 @@
+source roles 8b1c4b0689abb9cf54583c1a2bf90366612942a1 5f1ebd0853b935fcacb56f456d64175825f897b8
+source _common 8b1c4b0689abb9cf54583c1a2bf90366612942a1 b34c66bba9cac0ddc15a3b226f7dcaa094ba3aae
+X147-F1 expect both mechanism sets to retain W1 and strata on S2 to work
+lines ((1, 10),)
+OK  treatment_adjustment names a duplicate that is dropped: (('W1', 'W2'), ('W1',))
+    warn: DataWarning: dropped 1 constant or duplicated covariate(s): ['K']
+OK  treatment_adjustment names the kept twin: (('W1', 'W2'), ('W1',))
+    warn: DataWarning: dropped 1 constant or duplicated covariate(s): ['K']
+OK  strata on a dropped duplicate: [['ate', 0.09203255665971033], ['ate[S2=0.0]', 0.08364218507190568], ['ate[S2=1.0]', 0.10118303159693282]]
+    warn: DataWarning: dropped 1 constant or duplicated covariate(s): ['S2']
