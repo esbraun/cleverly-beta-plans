@@ -682,6 +682,22 @@ priority rows. EFA-088 / X271 (order 254) next. No new statistical verdicts.
   certify the tables or clear any route. Separate any arm evidence from
   contrast evidence. No public examples or fresh replay decisions yet.
 
+## December 20 · 02:11 Pacific
+
+- B2 c final at 972fcfdba8eba6b91641bbf3cc652373b551bfdb. All 19
+  packets reconciled, no survivors, worker and disk gone. [Results](B2-wide-1M-results.md)
+  close all five primary runs. Authorize b2-wide-d on that deposit,
+  `13900 auto refute`, four-hour lease, launcher efa-dec19-b2-wide-d,
+  expected reference 300,000 and 2,000 sampled. Larger forecast exceeds
+  guard. Run only once. Check all 61 sampled refits and 248 learner calls.
+- contrast-review at 1e6cd0bba02 delivered 25 lines. Two receipts,
+  clean exit and stderr, VM and disk removed. Independent evidence still
+  pending. [Five additional journey checks](briefs/C-journey.md)
+  cleared at 3f869ddefe99bc5fa777f65eea611cda48cf7997 for journey-checks,
+  one hour on efa-dec19-journey-checks. Check all nested attempts.
+- Dose a4 through 1,848 verified, in progress. L1 million-row
+  longitudinal median 214.666 s at a1eb2594245. Survival started.
+
 ## Outstanding
 
 [Coverage review through EFA-048](reviews/protocol-gaps.md) distinguishes
