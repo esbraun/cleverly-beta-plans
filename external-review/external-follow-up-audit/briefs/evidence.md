@@ -44,7 +44,7 @@ This is a set of short deterministic checks. No statistical or timing study.
 On interruption reconcile both the private snapshots and every existing file.
 On a fresh assignment pass only unstarted part names as the third argument
 to short.sh, a single comma-separated list drawn from laws, verdicts,
-primary-data, optional-source, optional-wheel, hospital-ate and hospital-rr. Use an otherwise
+primary-data, rpilot, optional-source, optional-wheel, hospital-ate and hospital-rr. Use an otherwise
 clean checkout with the same probe versions. If the environment record already
 exists use the unique attempt tag as the fourth argument. Verify the new
 environment against the initial record. Preserve all earlier checkpoints.
@@ -58,3 +58,15 @@ for X146, X147 and X149 include changed columns, training labels and cluster
 assignments. These are fixed input checks. Inspect each expected and observed
 line, including any exceptions caught inside a section. An exit of zero alone
 does not establish a historical fix. Use the same preservation and stop rules.
+
+## X151 pilot only
+
+Independent review released the excluded smoke and timing pilot in
+[R-primary-sampling](R-primary-sampling.md) at c2a06779055. Run it after
+primary-data, before A-2, on clean output only. Seven single-threaded
+processes, 54 total attempted fits across 18 cells. Save all compressed
+pilot chunks and inspect every draw including ATT label counts and failed
+or withheld intervals. Summarize only after zero exit and 18 files.
+The pilot is ineligible for any sampling judgment. No main or confirmation
+run is authorized. Use the same snapshot and recovery rules. Preserve even
+failed outputs and do not restart a partially executed pilot.

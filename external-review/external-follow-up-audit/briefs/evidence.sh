@@ -2,7 +2,7 @@
 # Source from briefs/short.sh only after checking out the committed run SHA.
 set -euo pipefail
 mkdir -p runs/evidence
-assign=${3:-laws,verdicts,primary-data,optional-source,optional-wheel,hospital-ate,hospital-rr}
+assign=${3:-laws,verdicts,primary-data,rpilot,optional-source,optional-wheel,hospital-ate,hospital-rr}
 selected() { [[ ,$assign, == *",$1,"* ]]; }
 
 if selected laws; then one laws runs/evidence/laws 150 probes/F/evidence_laws.py "$root"; fi
@@ -10,6 +10,18 @@ if selected verdicts; then one verdicts runs/evidence/verdicts 480 probes/F/evid
 test -z "$(git -C "$root" status --porcelain)"
 if selected primary-data; then
     one primary-data runs/evidence/primary-data 600 probes/R/primary_data.py
+    test -z "$(git -C "$root" status --porcelain)"
+fi
+if selected rpilot; then
+    pilot=runs/R-primary-sampling
+    test ! -e "$pilot/pilot"
+    one rpilot runs/evidence/rpilot 600 probes/R/primary_sampling.py pilot "$pilot" --jobs 7
+    shopt -s nullglob
+    pilotfiles=("$pilot"/pilot/*)
+    if (( ${#pilotfiles[@]} )); then save_part rpilot-data "${pilotfiles[@]}"; fi
+    if [[ $(cat runs/evidence/rpilot.status) == 0 && ${#pilotfiles[@]} == 18 ]]; then
+        one rpilot-summary runs/evidence/rpilot-summary 120 probes/R/primary_sampling.py pilot "$pilot" --summary
+    fi
     test -z "$(git -C "$root" status --porcelain)"
 fi
 # Follow-up A-2 runs only after the read-only evidence probes and on distinct environments.
