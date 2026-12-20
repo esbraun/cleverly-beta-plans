@@ -1,10 +1,13 @@
 # R · Historical fixed inputs, worker A
 
-**Eight historical defects did not recur on the inputs examined.** One refusal
-gives a misleading explanation with a consequential next step (R-125 below).
-The two remaining A parts for X156-F8, map and shift, await review together
-with the B supplement. This is a reading of the receipts and pinned code.
-It provides no new coverage, timing comparison or study result.
+**All 12 historical A parts completed.** Eight historical defects did not
+recur on the inputs examined. For X156-F8 all three non-shift maps now lose
+support on the principal route. The learned-density row still labels −0.5
+and +3 supported beyond the registered shifts, with positivity warnings.
+The full comparison awaits the 18 B observations. One refusal gives a
+misleading explanation with a consequential next step (R-125 below).
+This reading of receipts and pinned code provides no new coverage, timing
+comparison or study result.
 
 The [brief](briefs/historical.md), [review](reviews/historical-remediation.md)
 and [worker record](runs/wave-historical-a.txt) specify plans
@@ -21,12 +24,13 @@ the historical requests. Run from the audit directory with the plans pin.
 bash briefs/short.sh historical-a 67c7414a7e3162917920186228e28b691654cf0f f2,f11,f12,p07,p07v,p09,p09v,p16,p16v,quick,map,shift
 ```
 
-Through deposit `36ec5a92aea` the first ten [records](runs/R-fixed/) have
+Through deposit `9032b671a9b` all 12 A [records](runs/R-fixed/) have
 zero status and GNU time exit and empty stderr. The .jsonl files contain
 plain text, including caught errors. The original X151 and X152 scripts
 suppress warnings. The additional X151 and X152 checks printed empty warning
-lists. The policy warnings are specified below. Worker verification and
-cleanup remain with the coordinator.
+lists. The policy warnings are specified below. The coordinator verified
+all 13 A deposits including the worker record and reported no surviving
+Python process.
 
 | Part | Wall seconds / cap | GNU max RSS KiB | Receipt |
 | --- | ---: | ---: | --- |
@@ -37,6 +41,8 @@ cleanup remain with the coordinator.
 | [p09](runs/R-fixed/p09.jsonl) / [p09v](runs/R-fixed/p09v.jsonl) | 5.73, 5.72 / 360 each | 303412, 302448 | Six requests each |
 | [p16](runs/R-fixed/p16.jsonl) / [p16v](runs/R-fixed/p16v.jsonl) | 5.26, 5.36 / 360 each | 267888, 268632 | Six requests each |
 | [quick](runs/R-fixed/quick.jsonl) | 5.76 / 420 | 270356 | Four contrasts and five classifier triplets |
+| [map](runs/R-fixed/map.jsonl) | 315.82 / 1800 | 401492 | Five principal calls and three +0.5 controls |
+| [shift](runs/R-fixed/shift.jsonl) | 152.35 / 1800 | 359264 | Two principal calls and three three-fold variants |
 
 ## Regression of earlier fixes
 
@@ -50,7 +56,7 @@ cleanup remain with the coordinator.
 | [X152-F4](../library-audit-2026-12-06/findings/X152-F4.md) | No. Six named refusals without the pre-fix patch. | No with an empty arm within a stratum or zero-weight respondents. | — |
 | [X156-F1](../library-audit-2026-12-06/findings/X156-F1.md) | No. Single shift with or without explicit reference refuses at construction. | No with a single scale policy. The comparison fits. | — |
 | [X156-F6](../library-audit-2026-12-06/findings/X156-F6.md) | No. The bounded outcome with a classifier refuses even with a constant ratio learner. | No with a pipeline. All five binary controls fit. | — |
-| [X156-F8](../library-audit-2026-12-06/findings/X156-F8.md) | Pending map and shift | Pending joint readout | — |
+| [X156-F8](../library-audit-2026-12-06/findings/X156-F8.md) | No for Scale, Piecewise or the declared doubling map. All three lose support for the map reason. | −0.5 and +3 keep support with positivity warnings. The row states its measured grid. B supplement pending. | Related to EFA-033 |
 
 ## X151 · Sampling and replicates
 
@@ -292,3 +298,88 @@ Multiplying the last three points by 0.4 gives 0.0190, 0.0176 and 0.0168
 at historical precision. The deliberately misspecified constant ratio
 produces very small reported SEs. Those controls test whether a binary
 outcome can still fit. They provide no evidence of interval calibration.
+
+## X156-F8 · Learned density and shift magnitude
+
+The [A reconstruction](probes/R/primary_policy.py) covers ten distinct
+[p08](../library-audit-2026-12-06/evidence/X182/X156-repros/p08_supported_labels.py)
+settings plus three extra three-fold calls. All ten p08 point estimates
+agree at [historical precision](../library-audit-2026-12-06/evidence/X182/X156-repros/out/p08.txt).
+The driver sets the booster seed to 4 explicitly. Each call estimates a
+single policy mean on 3,000 rows. The displayed counts of zero logistic
+fits concern the quick probe's counter, which neither the quadratic
+regression nor the histogram booster uses.
+
+In the table, S means supported on `T-point-shift-learned-density`.
+E with row means experimental with that row retained. E alone means
+experimental with no matching row. Unless specified, all calls record
+cross-fitting, 40 bins, learned density and the density ratio route.
+Warnings are PositivityWarning excerpts about assigned doses outside the
+observed range. The driver truncates each warning message to 80 characters.
+
+| Part and policy | Actual folds | Result | Mean / SE | Warning |
+| --- | ---: | --- | --- | --- |
+| map +0.5 | 10 | S | 0.28366331 / 0.03359667 | 0.1% above |
+| shift +0.5 capped at 1.5 | 10 | S | 0.22087368 / 0.03244234 | none |
+| shift +1 | 10 | S | 0.53823197 / 0.03463746 | 0.2% above |
+| map −0.5 | 10 | S | −0.11297400 / 0.03163985 | 0.4% below |
+| map Scale(1.2) | 10 | E with row | 0.10698394 / 0.03376350 | 0.5% below, 0.2% above |
+| map Piecewise | 10 | E with row | 0.17184893 / 0.03252940 | 0.1% uncapped |
+| map declared doubling | 10 | E with row | 0.33988413 / 0.03918976 | 6.4% below, 2.8% above |
+| map +0.5, 20 bins | 10 | E | 0.28366331 / 0.03359667 | 0.1% above |
+| map +0.5, in sample | 1 | E | 0.28366331 / 0.03359667 | 0.1% above |
+| map +0.5, classifier ratio | 10 | E | 0.28366331 / 0.03359667 | 0.1% above |
+| shift +0.5 | 3 | S | 0.28366331 / 0.03359667 | 0.1% above |
+| shift −0.5 | 3 | S | −0.11297400 / 0.03163985 | 0.4% below |
+| shift +3 | 3 | S | 1.92503578 / 0.03881543 | 13.5% above |
+
+**Original failure.** Each non-shift had been supported. Scale now names
+the unmeasured Jacobian, Piecewise the routing and Jacobian, and double
+the declared pieces, inverses and derivatives. The fit-wide downgrade
+matches `src/cleverly/_support_rows.py:3281–3308` and
+`docs/technical-reference/point-treatment-tmle.md:3062–3070`. The three
+positive policy types all retain support. The nearby sentence at
+`point-treatment-tmle.md:3210–3212` saying the row ignores policy kind is
+stale, as [D already noted](D-reconciliation.md#L53).
+
+**Settings controls.** The 20-bin key names the bin mismatch. The in-sample
+call recorded cross_fit=False and one fold. It was passed 40 bins, but
+the saved options show density and adaptive learner family without bin count.
+Its nearest row is T-point-mtp-tuning and the reason mentions the adaptive
+family and tuned cap. The classifier control records ratio=classifier with
+no density learner or bin option. Its reason names all three differences.
+All three controls lose the row as expected. The identical uncapped +0.5
+numbers do not establish equality of the estimators. Both the archived
+script and this reconstruction restart the seed-8 generator for the outcome
+noise. That draw is exactly W1, the first standard normal vector drawn
+by the frame generator. Thus Y = 0.4 A + 0.075 A² + 1.5 W1 is in the
+quadratic learner's span. The fixture can reveal label changes while giving
+little information about how the fitted ratio affects the numbers.
+
+**Evidence boundary.** The [registered grid](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/point-shift-learned-density.md#L19-L25)
+uses three folds, 40 bins, the law's bounds, +0.5 capped at **5**, +0.5
+uncapped and +1 uncapped, alongside the natural course. See
+`tests/studies/_point_shift_learned_density_law.py:68–88,112–114,159–174`
+and `tests/canonical/point_shift_learned_density/properties.csv:2–10`.
+The 19,600-draw calibration positives and their noise and shrunken-SE controls
+refer to those three contrasts. The principal p08 path has ten folds,
+a different law, bounds padded from the observed sample and cap **1.5**
+for its capped shift. It tests the selector, without recreating any study cell.
+
+**Close variant.** With the same three folds and uncapped map, −0.5 and +3
+both receive the same support reason as +0.5, including the rate condition.
+The warning for +3 explicitly flags extrapolation for 13.5% of the sample.
+Neither that warning nor the support reason describes the tested shift
+range. The row's own limits do state the positive settings and three folds
+(`_support_rows.py:719–747`). The selector groups the shifts together
+(`_support.py:4319–4320`). Keep this as related scope evidence for
+[EFA-033](../external-follow-up-audit-findings.md#efa-033-t21-presents-a-larger-capped-dose-shift-as-checked-by-the-smaller-shift-study).
+That finding concerns T21 with known density and no stated shift sizes.
+EFA-035 concerns bin resolution on T21. The learned-density row explicitly
+keys 40 bins. I recommend no additional finding for the learned-density
+cases. No coverage or wrong-number conclusion follows from these inputs.
+
+**Still open.** A accounts for 10 of the 28 p08 grid cells plus all three
+extra shifts. Completing the joint comparison requires the six other policies
+at each of 20 bins, in-sample density and classifier ratio from B. No B call
+is credited here.

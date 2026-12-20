@@ -6,11 +6,11 @@
 - PyPI version checked: 0.2.11 in A. All other probes used the pinned 0.2.11 source.
 - Machine: Windows 11 build 26300, 10 cores / 16 logical processors, 31.7 GiB RAM. Python 3.13.18, NumPy 2.5.5, pandas 3.1.2, SciPy 1.18.1, scikit-learn 1.10.0, CatBoost 1.2.10, LightGBM 4.7.0, PyArrow 26.0.1, polars 2.2.0, matplotlib 3.11.2. Native BLAS, MKL and OpenMP threads set to 1.
 - Continuation: Debian 12 x86-64, eight vCPUs, 32 GiB, one thread per numerical library. See [independent replay](external-follow-up-audit/runs/wave-hospital.txt), [hospital environment](external-follow-up-audit/runs/B1-1/packages.txt) and [pages](external-follow-up-audit/runs/wave-pages.txt) for separate package versions.
-- Time spent: about 1.5 hours for the initial pass, then 14 hours 31 minutes through 06:38 Pacific on December 20. The coverage table records which checks are complete and where work remains.
+- Time spent: about 1.5 hours for the initial pass, then 14 hours 48 minutes through 06:55 Pacific on December 20. The coverage table records which checks are complete and where work remains.
 
 ## Summary
 
-**114 confirmed findings** include 26 critical, 7 major, 66 moderate and 15 minor issues.
+**117 confirmed findings** include 26 critical, 8 major, 68 moderate and 15 minor issues.
 
 I would not rely on a `supported` label alone for a high-stakes decision. In two randomized cost examples with a true increase of 0.25, nominal 95% intervals covered 64% and 74% of the time, with no inference warning on any miss. Coverage on a Gaussian comparison was 95.6%. Other randomized examples exposed undercoverage with many predictors (74.38%) and with treatment benefits concentrated in a few sites (90.04%). The high-dimensional fit warns about narrow intervals in print, but its exported table retains support without that warning. At a low dose, a supported pointwise interval covered 93.28% across 16,000 fresh samples. Warnings identified other points. A survival analysis reported 12% relapse where its own fitted risk was 8%, and an equivalent recoding could give a supported effect modifier to a subgroup with no treatment variation. Across several methods, support extends beyond measured targets or settings, including bootstrap intervals based on three usable refits. At 200 usable refits, individual risks also inherit the evidence for a difference. A simultaneous band retains support after its seven-target family expands to ten. The missing-outcome sensitivity tool reports a positive validation reading outside the tested shifts. Custom functions of two measured risks also inherited support for intervals the cited studies never evaluated. Both point and longitudinal placebo tests passed on a density method excluded by the cited calibration study. Two sensitivity explanations can make confounding look less plausible than the calculations justify. On the checked examples, the point influence curve, fold separation, selected sensitivity formulas and several explicit refusals behaved as expected. The remaining scale, historical and option checks limit conclusions about other configurations.
 
@@ -49,6 +49,7 @@ I would not rely on a `supported` label alone for a high-stakes decision. In two
 | EFA-019 | S2 | confirmed | seam | LEARN | Treatment pipelines crash under screening or user nesting, even without sampling weights |
 | EFA-020 | S2 | confirmed | scale | SENS | Continuous-time confounding replay enumerates impossible ties across all causes |
 | EFA-113 | S2 | confirmed | scale | POINT | A declared direct Riesz basis keeps every fold's unused sorted history |
+| EFA-116 | S2 | confirmed | scale | COND | Repeated intercept scans make one heterogeneity test cost more than the fit |
 | EFA-007 | S3 | confirmed | seam | DOCS | Capabilities promises support for a Riesz ATE that reports experimental |
 | EFA-008 | S3 | confirmed | seam | DIAG | The adaptive trial assessment calls a model inventory a passed check |
 | EFA-009 | S3 | confirmed | seam | SENS | A survival E-value prompt offers a risk difference as the only choice for two risks |
@@ -115,6 +116,8 @@ I would not rely on a `supported` label alone for a high-stakes decision. In two
 | EFA-111 | S3 | confirmed | seam | POINT | The dose-response memory error suggests changes that cannot reduce the density cost |
 | EFA-112 | S3 | confirmed | scale | DOCS | The published longitudinal worker equation omits a fixed memory term |
 | EFA-114 | S3 | confirmed | scale | POINT | A direct Riesz plan calls the full penalty grid an exact solve count |
+| EFA-115 | S3 | confirmed | scale | COND | The point TMLE memory check omits conditional projection width |
+| EFA-117 | S3 | confirmed | seam | DATA | A Fay refusal tells users their unadjusted jackknife weights were adjusted |
 | EFA-013 | S4 | confirmed | seam | DOCS | Two examples print an outdated upper confidence limit |
 | EFA-044 | S4 | confirmed | seam | SUPPORT | Rounding makes a dose support floor appear smaller than itself |
 | EFA-065 | S4 | confirmed | seam | DOCS | The introductory assessment omits a deferred learner check |
@@ -133,7 +136,7 @@ I would not rely on a `supported` label alone for a high-stakes decision. In two
 
 **Finding map**
 
-E-001 → EFA-001 · D-001 → EFA-002 · C-001 → EFA-003 · A-003 → EFA-004 · G-001 → EFA-005 · H2-001 → EFA-006 · A-001 → EFA-007 · B3-001 → EFA-008 · B5-001 → EFA-009 · B6-001 → EFA-010 · C-002 → EFA-011 · G-002 → EFA-012 · A-002 → EFA-013 · B5-201 → EFA-014 · B3-201 → EFA-015 · R-101 → EFA-016 · B2-101 → EFA-017 · B3-101 → EFA-018 · C-101 → EFA-019 · H2-101 → EFA-020 · B6-101 → EFA-021 · B6-102 → EFA-022 · B6-103 → EFA-023 · D-002 → EFA-024 · F-001 → EFA-025 · F-002 → EFA-026 · F-003 → EFA-027 · D-004 → EFA-028 · D-006 → EFA-029 · R-102 → EFA-030 · R-103 → EFA-031 · R-104 → EFA-032 · D-003 → EFA-033 · D-005 → EFA-034 · D-007 → EFA-035 · D-008 → EFA-036 · D-009 → EFA-037 · D-010 → EFA-038 · D-011 → EFA-039 · D-012 → EFA-040 · R-105 → EFA-041 · R-106 → EFA-042 · R-107 → EFA-043 · R-108 → EFA-044 · R-109 → EFA-045 · R-110 → EFA-046 · R-111 → EFA-047 · R-112 → EFA-048 · D-013 → EFA-049 · R-113 → EFA-050 · D-014 → EFA-051 · D-015 → EFA-052 · D-016 → EFA-053 · E-002 → EFA-054 · E-003 → EFA-055 · D-017 → EFA-056 · D-018 → EFA-057 · D-019 → EFA-058 · D-020 → EFA-059 · D-021 → EFA-060 · D-022 → EFA-061 · C-102 → EFA-062 · C-103 → EFA-063 · E-004 → EFA-064 · A-101 → EFA-065 · A-102 → EFA-066 · A-103 → EFA-067 · C-104 → EFA-068 · C-105 → EFA-069 · C-106 → EFA-070 · C-107 → EFA-071 · A-104 → EFA-072 · A-105 → EFA-073 · A-106 → EFA-074 · D-023 → EFA-075 · D-024 → EFA-076 · D-025 → EFA-077 · D-026 → EFA-078 · G-003 → EFA-079 · G-004 → EFA-080 · G-005 → EFA-081 · G-006 → EFA-082 · R-X164-01 → EFA-083 · C-108 → EFA-084 · C-109 → EFA-085 · C-110 → EFA-086 · C-111 → EFA-087 · C-112 → EFA-088 · C-113 → EFA-089 · D-027 → EFA-090 · D-028 → EFA-091 · D-029 → EFA-092 · D-030 → EFA-093 · D-031 → EFA-038 · A-108 → EFA-094 · A-109 → EFA-095 · A-110 → EFA-096 · A-111 → EFA-097 · C-114 → EFA-098 · C-115 → EFA-099 · C-116 → EFA-100 · D-032 → EFA-101 · D-033 → EFA-102 · G-007 → EFA-103 · D-034 → EFA-104 · D-035 → EFA-105 · R-114 → EFA-106 · R-115 → EFA-107 · R-116 → EFA-108 · R-117 → EFA-109 · R-118 → EFA-110 · R-119 → EFA-111 · R-120 → EFA-113 · R-121 → EFA-114 · R-122 → EFA-112
+E-001 → EFA-001 · D-001 → EFA-002 · C-001 → EFA-003 · A-003 → EFA-004 · G-001 → EFA-005 · H2-001 → EFA-006 · A-001 → EFA-007 · B3-001 → EFA-008 · B5-001 → EFA-009 · B6-001 → EFA-010 · C-002 → EFA-011 · G-002 → EFA-012 · A-002 → EFA-013 · B5-201 → EFA-014 · B3-201 → EFA-015 · R-101 → EFA-016 · B2-101 → EFA-017 · B3-101 → EFA-018 · C-101 → EFA-019 · H2-101 → EFA-020 · B6-101 → EFA-021 · B6-102 → EFA-022 · B6-103 → EFA-023 · D-002 → EFA-024 · F-001 → EFA-025 · F-002 → EFA-026 · F-003 → EFA-027 · D-004 → EFA-028 · D-006 → EFA-029 · R-102 → EFA-030 · R-103 → EFA-031 · R-104 → EFA-032 · D-003 → EFA-033 · D-005 → EFA-034 · D-007 → EFA-035 · D-008 → EFA-036 · D-009 → EFA-037 · D-010 → EFA-038 · D-011 → EFA-039 · D-012 → EFA-040 · R-105 → EFA-041 · R-106 → EFA-042 · R-107 → EFA-043 · R-108 → EFA-044 · R-109 → EFA-045 · R-110 → EFA-046 · R-111 → EFA-047 · R-112 → EFA-048 · D-013 → EFA-049 · R-113 → EFA-050 · D-014 → EFA-051 · D-015 → EFA-052 · D-016 → EFA-053 · E-002 → EFA-054 · E-003 → EFA-055 · D-017 → EFA-056 · D-018 → EFA-057 · D-019 → EFA-058 · D-020 → EFA-059 · D-021 → EFA-060 · D-022 → EFA-061 · C-102 → EFA-062 · C-103 → EFA-063 · E-004 → EFA-064 · A-101 → EFA-065 · A-102 → EFA-066 · A-103 → EFA-067 · C-104 → EFA-068 · C-105 → EFA-069 · C-106 → EFA-070 · C-107 → EFA-071 · A-104 → EFA-072 · A-105 → EFA-073 · A-106 → EFA-074 · D-023 → EFA-075 · D-024 → EFA-076 · D-025 → EFA-077 · D-026 → EFA-078 · G-003 → EFA-079 · G-004 → EFA-080 · G-005 → EFA-081 · G-006 → EFA-082 · R-X164-01 → EFA-083 · C-108 → EFA-084 · C-109 → EFA-085 · C-110 → EFA-086 · C-111 → EFA-087 · C-112 → EFA-088 · C-113 → EFA-089 · D-027 → EFA-090 · D-028 → EFA-091 · D-029 → EFA-092 · D-030 → EFA-093 · D-031 → EFA-038 · A-108 → EFA-094 · A-109 → EFA-095 · A-110 → EFA-096 · A-111 → EFA-097 · C-114 → EFA-098 · C-115 → EFA-099 · C-116 → EFA-100 · D-032 → EFA-101 · D-033 → EFA-102 · G-007 → EFA-103 · D-034 → EFA-104 · D-035 → EFA-105 · R-114 → EFA-106 · R-115 → EFA-107 · R-116 → EFA-108 · R-117 → EFA-109 · R-118 → EFA-110 · R-119 → EFA-111 · R-120 → EFA-113 · R-121 → EFA-114 · R-122 → EFA-112 · R-123 → EFA-115 · R-124 → EFA-116 · R-125 → EFA-117
 
 ## Confidence scorecard
 
@@ -150,7 +153,7 @@ A “no” with insufficient evidence means I would withhold clearance. A journe
 | Two-phase, case-control and replicate designs | no | targeted regression and fixed ratio checks | Design I OR support and two evidence-page defects | no | R, EFA-057, EFA-058, EFA-059 |
 | Collaborative TMLE | no | no independent coverage | search warning correct, width misdescribed, stale limits | partial | EFA-047, EFA-076, EFA-077, EFA-090 |
 | Adaptive TMLE, trial augmentation | with stated caveats | single shifted control law, experimental | model inventory, S6 learner and transformed interval wording | 600 × 20 cold, path lengths overstated | EFA-008, EFA-015, EFA-018, EFA-086, EFA-109 |
-| Conditional and EP learners | with stated caveats | one arm pair, experimental | explicit pair needed | linear contrast 1M × 100 and 100k × 1,000 L0, EP 1M × 300 | B2 |
+| Conditional and EP learners | with stated caveats | one arm pair, experimental | explicit pair needed | linear contrast 1M × 100 and 100k × 1,000 L0, EP 1M × 300, interaction costs at 10k × 100 | B2, EFA-115, EFA-116 |
 | Riesz estimation | no | arm count unavailable on checked call | guide conflicts with result and planning call | 10k × 100 cold, 8.91 designs retained on a separate 1k case | EFA-007, EFA-072, EFA-113, EFA-114 |
 | Stochastic, shift and incremental policies | no | shift pilot and fixed policy comparisons | support ignores shift size and density resolution on T21 | shift and incremental 1M × 100 and 100k × 1,000 L0 | EFA-033, EFA-035 |
 | Exposure ranking | with stated caveats | order and retention checks only | budget note lacks candidate scope | 3,000 × 100 cold, 2,000 fits | EFA-110 |
@@ -5118,6 +5121,189 @@ Its retention defect is separate.
 
 ---
 
+### EFA-115: The point TMLE memory check omits conditional projection width
+
+- **Severity:** S3
+- **Confidence:** confirmed
+- **Lens:** scale
+- **Area:** COND
+- **Component:** ConditionalContrast, point TMLE planning and admission
+- **Location:** `src/cleverly/estimators/tmle.py:5513–5527,7173–7194` uses `len(estimands)` with `(spec.target,)`. `estimators/_memory.py:324–340` charges `3 * counts.estimates` vectors per draw.
+
+**What is wrong.** The prediction stays at 37,735,200 bytes above
+prepared data as the basis grows from 71 to 466 to 2,486 terms.
+The guard admitted the 466-term model at that budget. Two outputs
+alone simultaneously occupied 74,560,000 distinct bytes at fit return.
+
+**Why it is wrong.** The [point memory reference](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/point-treatment-tmle.md#L3546-L3578)
+specifies three vectors per reported estimate. One target yields 466
+estimates here. The forecast uses five prediction keys and one stem,
+giving 29 vectors and 1.35 × (8 × 9,000 × 356 + 8 × 10,000 × 29).
+After the check at `tmle.py:5677–5684`, the fit evaluates the
+projection (`tmle.py:7784–7801`) and constructs the influence output
+(`inference/influence.py:5287–5307`). Neither output belongs to
+the learner workspace or prepared input.
+
+**Reproduction.** From the audit directory at the reviewed plans revision
+run the [fixed replay](external-follow-up-audit/briefs/R-projection-warm.md).
+
+```bash
+bash briefs/short.sh res-early-projection-warm 71d5c32ac065eaac118c072fab11faecabf4c209 projectionwarm
+```
+
+The [driver](external-follow-up-audit/probes/R/res_early.py) uses seed 0,
+10,000 rows, 100 variables, ten folds, separate L0 logistic outcome
+learners by arm, and second-order interactions of 30 linear modifiers.
+Compare the note and these two calls with all other options fixed.
+
+```python
+for limit in (37_735_199, 37_735_200):
+    print(effect.planned_fits(**kw, max_memory_bytes=limit).notes)
+    try:
+        result = effect.estimate(**kw, max_memory_bytes=limit)
+    except Exception as exc:
+        print(type(exc).__name__)
+    else:
+        print(len(result.estimates), result.nuisance.effect_modification.design.nbytes)
+```
+
+[Observed](external-follow-up-audit/runs/R-res-early/inter30n10warm.jsonl)
+PointMemoryError before any learner at the lower budget, then 30 fits,
+466 unchanged estimates and 37,280,000 design bytes. The influence
+vectors add the same number of disjoint bytes before any report.
+The [independent review](external-follow-up-audit/reviews/R-projection-result.md)
+checked occupied spans against prepared covariates. Expect both budgets
+to refuse given even this lower bound.
+
+**Impact.** Retained estimator arrays alone require at least 1.976 times
+the forecast. The guard compared its prediction correctly. The fit
+completed with ample RAM. No hard RSS guarantee or crash is implied.
+
+**Suggested fix.** Use resolved term counts and the largest concurrent
+projection phase in both planning and admission. Include influence
+outputs, repeats and temporary arrays.
+
+**Related.** [X159-F5](library-audit-2026-12-06/findings/X159-F5.md)
+concerns actual copies. Its larger cell remains unverified.
+
+---
+
+### EFA-116: Repeated intercept scans make one heterogeneity test cost more than the fit
+
+- **Severity:** S2
+- **Confidence:** confirmed
+- **Lens:** scale
+- **Area:** COND
+- **Component:** `result.heterogeneity_test()` for a fitted conditional contrast
+- **Location:** `src/cleverly/estimators/base.py:1753–1766` evaluates `if j not in contrast.intercept_columns` for every term, then reads the property again. `src/cleverly/effect_modification.py:659–667` checks `np.allclose(column, 1.0)` across unnamed candidates on each read.
+
+**What is wrong.** The test scans the same basis 467 times with 466
+terms. Even the first 466 scans build a list used only in the
+multiple-draw branch. This post-fit check took 2.69 times the full fit
+without a learner call.
+
+**Why it is wrong.** The [guide](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/user-guide/conditional-effects.md#L110-L125)
+uses the joint test to check variation. I apply §7's no-refit comparison
+to this use even though the method belongs to inference. Identifying
+the constant columns takes order nK work with one scan and order nK²
+here. The covariance, rank and solve still entail order nK² + K³.
+The excess is avoidable even with those computations unchanged.
+
+**Reproduction.** Run the [seed-0 replay](external-follow-up-audit/briefs/R-projection-warm.md)
+with the same 10,000 × 100 inputs as EFA-115.
+
+```bash
+bash briefs/short.sh res-early-projection-warm 71d5c32ac065eaac118c072fab11faecabf4c209 projectionwarm
+```
+
+```python
+for i in range(4):
+    result = workload.fit()
+    test = result.heterogeneity_test()
+```
+
+The [driver](external-follow-up-audit/probes/R/res_early.py) times
+the test separately before reporting the curve and interval. Discard
+the first timing per case. The [interaction](external-follow-up-audit/runs/R-res-early/inter30n10warm.jsonl)
+warm median was 13.1018 s against 4.8669 s for fitting. All three
+comparisons reversed for [Linear](external-follow-up-audit/runs/R-res-early/linear70n10warm.jsonl),
+0.2574 versus 1.1271 s. Neither report called a learner.
+On the last interaction fit, forwarding all property reads took
+13.2432 s. Reusing the first exact tuple within that call took
+0.1244 s. The complete result including selected terms matched the
+native test in both controls, Wald 673.1451 on 465 df.
+
+**Impact.** A check after fitting can dominate elapsed time. Even
+adding build and plan to each fit leaves a ratio of 2.43 here.
+The [independent review](external-follow-up-audit/reviews/R-projection-result.md)
+separates the fixed-order mechanism check from the warm medians.
+A slower learner may reverse the ratio. The 70-modifier interaction
+[pilot](external-follow-up-audit/R-res-early-projection.md) is cold
+only. No statistical error or general speedup is inferred.
+
+**Suggested fix.** Capture the tuple once per test and defer the name
+list until needed. Preserve both single and multiple-draw covariance.
+
+**Related.** X159-F2 concerns bands and X159-F5 concerns fit memory.
+
+---
+
+### EFA-117: A Fay refusal tells users their unadjusted jackknife weights were adjusted
+
+- **Severity:** S3
+- **Confidence:** confirmed
+- **Lens:** seam
+- **Area:** DATA
+- **Component:** ReplicateDesign, Fay validation
+- **Location:** `src/cleverly/data/replicates.py:177–182,498–555,908–916`, `adjusted = bool(np.any(low == high))` and “were adjusted within the replicate”
+
+**What is wrong.** Unadjusted delete-one jackknife columns declared
+as Fay correctly stop. The error asserts an adjustment occurred
+and directs the user to supply PSU and agency degrees of freedom.
+It omits the basic check of the replicate type, columns and rho.
+
+**Why it is wrong.** With positive full weights, unadjusted Fay at
+rho 0.5 uses multipliers 0.5 and 1.5. The code detects ambiguous or
+incompatible factors. It cannot establish the history of a file.
+The [archived generator](../rows/X151/probes/p09_replicate_type_mismatch.py)
+deletes one PSU per replicate and scales the survivors by 32/31.
+No additional adjustment occurred.
+
+**Reproduction.** See the [historical A command and setup](external-follow-up-audit/R-historical-a-results.md)
+at plans `67c7414a7e3162917920186228e28b691654cf0f`. In its
+seed-4 frame with 1,600 rows and PSU supplied, run this comparison
+with the original in-sample ATE helper.
+
+```python
+psu = np.arange(1600) % 32
+f["psu"], f["st"] = psu, psu // 2
+jk1 = {f"j{g}": f["w"].to_numpy() * np.where(psu == g, 0., 32/31)
+       for g in range(32)}
+f = pd.concat([f, pd.DataFrame(jk1)], axis=1)
+print(fit(jk1, type="JK1"))
+print(fit(jk1, type="Fay", rho=0.5, strata="st"))
+```
+
+[Observed](external-follow-up-audit/runs/R-fixed/f2.jsonl) JK1 SE
+0.0578, then CapabilityError claiming Fay column j0 was adjusted.
+Expected a refusal naming the incompatible pattern and asking for
+design verification. The 16-PSU and cross-fitted checks agree.
+
+**Impact.** Supplying both metadata fields can leave the wrong type
+in place. At rho 0.5 with default scales and identical linearized
+replicates, the implied variance factor relative to JK1 is 4/31.
+That is [source arithmetic](external-follow-up-audit/reviews/R-fay-challenge.md).
+No such variance was returned in this replay. The [guide](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/user-guide/data-design.md#L650-L668)
+requires agency type and df. The evidence supports a diagnostic
+defect only.
+
+**Suggested fix.** State the observed mismatch. Ask for agency
+metadata only after confirming adjusted Fay and name any missing fields.
+
+**Related.** X151-F2's BRR and JK1 swaps now refuse correctly.
+
+---
+
 ## Scale-envelope table
 
 For eight numeric routes, the primary measurements below use the [dedicated Linux ladder](external-follow-up-audit/H-L0-results.md#direct-measurements). L0 fits on five selected columns after receiving the full input. Each row gives the warm overhead slopes across n at 100 columns and across p at 100k rows. All eight reached both axis endpoints. For three with an additional joint endpoint the table gives its peak. Elsewhere the two peaks follow the two sizes in order. Read each GB figure as sampled absolute fit RSS in decimal units and the accompanying multiple as the rise above that repeat’s baseline divided by design bytes. This ratio cannot establish how many arrays coexisted. Plan agreement refers to learner counts, with separate cold and warm times in the linked records. Scope is limited to the specified target, learner and visit counts.
@@ -5132,6 +5318,7 @@ The [algorithm derivations](external-follow-up-audit/H-theory.md) give the dimen
 | Two-phase, case-control, replicate weights | design passes, multiply by number of full refits when requested | — | — | — | unjudged | — |
 | DR-TMLE, collaborative TMLE, adaptive trial augmentation | reduced regressions, candidate searches and validation folds multiply fitting | — | adaptive trial n=2,200 journey, C-TMLE preflight at 100k x 100 | — | C-TMLE guide overstates width, trial 75/75 learner fits | EFA-008, EFA-047, EFA-109 |
 | Exposure ranking | repeated point fits, retained outputs and joint adjustment | — | [3,000 × 100 cold](external-follow-up-audit/R-res-early-pilots.md) | process 358 / 409 MB discard / keep | 2,000 / 2,000 in each | EFA-110 |
+| Interaction conditional contrast | basis storage nK, dense covariance and solve nK² + K³ | — | [10k × 100 L0](external-follow-up-audit/reviews/R-projection-result.md), 466 terms warm, 2,486 cold only | 642 MB sampled fit RSS at 466, 74.56 MB in two retained outputs | forecast 37.74 MB, 30/30 learner fits, test 2.69× fit | EFA-115, EFA-116 |
 | Linear conditional contrast | nuisance fits plus projection in basis width J | 1.050 / 0.191 | 1M × 100 and 100k × 1,000 L0 | 2.43 GB, 1.642× and 2.32 GB, 1.500× | 6 planned and observed | — |
 | EP | nuisance fits plus targeting, dense basis nJ | — | 1M × 300 | 7.55 GiB tree peak | 8/8 EP fits | — |
 | Direct Riesz dictionaries | tensor basis J^d entries per row if fully expanded, sorted fold histories for declared bases | — | [10k × 100 cold](external-follow-up-audit/R-res-early-light.md) | 8.91 designs in retained knots at 1k × 100 | 144 planned vs 140 optimizer calls on a separate 300-row case | EFA-007, EFA-113, EFA-114 |
@@ -5924,19 +6111,19 @@ Run `python -B external-review/external-follow-up-audit/probes/R/variants.py` fo
 | X149-F1 | [Reconstructed guards](external-follow-up-audit/runs/evidence/bands-only.jsonl) refused absent or mis-sized codes. Archive pending | Repeated helper differs with leverage. G44 t label differs from fitted result | EFA-045, EFA-046 |
 | X150-F8 | [Cold pilot](external-follow-up-audit/R-res-early-parallel.md) 10k × 100 CatBoost 1 vs 4 jobs, 20 fits each | Same estimate rows. Larger memory comparison and active thread ceiling open | — |
 | X151-F1 | 90% giant withheld SE and CI in 600/600 fits | 70% giant withheld all 600, equal groups issued all 1,000 as experimental | — |
-| X151-F2 | Related checks 2 passed, full replay unverified | Related checks only, with BRR mismatch and variance-collapse mutation | — |
+| X151-F2 | [Both swaps refuse](external-follow-up-audit/R-historical-a-results.md) | All 20 mismatches refused. Incorrect Fay explanation | EFA-117 |
 | X151-F4 | Clustered pooled coverage .9525, no alarm | Without ID pooled .9036, alarm. Supported subset did not alarm | — |
 | X151-F5 | Known open, 1435/1485 supported ATE, no alarm. One supported interval per arm, insufficient | Dropping IDs or increasing k to 30 gave no supported alarm | — |
 | X151-F6 | At 40 clusters EY0 covered 1767/1831, no alarm. [Fixed 20-of-40 ATT](external-follow-up-audit/R-F6-results.md) reproduced the historical SE excess | Conditional assignment checked separately. At 100 only 45 supported EY0 intervals, insufficient | EFA-106 (documentation) |
-| X151-F11 | Retention preserved estimate, finite SE and label | No for estimated sampling, in-sample case control or 16 PSUs | — |
-| X151-F12 | Related checks 2 passed, full replay unverified | Unverified | — |
+| X151-F11 | Kept and discarded psi and SE matched in all four designs | Second seed, estimated sampling, in-sample case control and 16 PSUs preserved results | — |
+| X151-F12 | User weights removed the two-phase row | Rescaling and both splitting choices distinguished variable weights from constant controls | — |
 | X151-F15 | Supported count [24,32) covered 567/607, no alarm | All supported 650/697. At k=15, 1235/1306. No calibration clearance | — |
 | X151-F16 | Known limit, supported ATT 2229/2400, clear alarm | 3755/4000 at b=.015 triggered 4R. Independent 14995/16000 confirmed | — |
 | X151-F17 | No alarm, supported ATE 610/635 and EY1 607/635 among 35,000 attempts | At .02, [mix30](external-follow-up-audit/R-primary-results.md#main-comparisons-beyond-att) ATE 1161/1230 and EY1 1155/1230, neither alarmed. Rare20 descriptive only | — |
 | X151-F18 | Known limit, supported ATE 1376/1498 and EY1 1368/1498, both alarmed | Without IDs 1384/1497 and 1382/1497, both alarmed. True propensity pooled 950 and 957 per 1000, no alarm | — |
-| X152-F1 | Related checks 24 passed, full replay unverified | Unverified | — |
-| X152-F2 | Complete-outcome recoding passed. Original p09 with missing outcomes pending | Weighted 1/2 and 10/11 coding agreed on the checked inputs | — |
-| X152-F4 | Related checks 19 passed, full replay unverified | No failure in related tested in-sample and cross-fitted cases | — |
+| X152-F1 | Zero planned and observed learner fits for the complete sample mean | Unequal weights, both splitting choices returned the direct weighted mean | — |
+| X152-F2 | Missing-outcome original matched the raw level on 1/2 | 4/7, reversed strings and earlier weighted cases preserved matching. Small numerical changes with reversed order | — |
+| X152-F4 | All six empty-arm requests refused | Zero-weight respondents and one empty stratum refused | — |
 | X153-F1 | [Cold pilots](external-follow-up-audit/R-res-early-pilots.md) Ordered and greedy paths at 5k × 20 held 21 entries each, with and without cross-fitting. Larger sizes open | [Disabling eviction](external-follow-up-audit/R-scale-pilot-results.md) restored 211 with identical estimate and counts | — |
 | X153-F2 | [Seed-1 pair](external-follow-up-audit/R-search-results.md) Greedy warned before the first learner, 1,579,750 search fits | Ordered stayed below the threshold, 8,875 search fits. Guide miscounts levels | EFA-047 |
 | X153-F8 | [Cold pilots](external-follow-up-audit/R-res-early-pilots.md) No targeted fit or submodel retained at 5k × 20 | Cache and path share backing arrays in all four. Larger attribution open | — |
@@ -5947,9 +6134,9 @@ Run `python -B external-review/external-follow-up-audit/probes/R/variants.py` fo
 | X155-F2 | [Pilot](external-follow-up-audit/R-scale-pilot-results.md) Both refused the declared 5,764,802-column tensor | Same refusal within a sieve. [Two-factor controls](external-follow-up-audit/R-res-early-fixed-results.md) fitted both ways | — |
 | X155-F4 | Related checks 2 passed, full replay unverified | Unverified | — |
 | X155-F5 | [Light pilot](external-follow-up-audit/R-res-early-light.md) At 10k × 100 the declared Riesz bases retained no joint category tuples | Codes and categories both checked. Larger replay open. Continuous storage differs from the historical issue | EFA-113, EFA-114 |
-| X156-F1 | Related checks 4 passed, full replay unverified | Unverified | — |
-| X156-F6 | Related checks 11 passed, full replay unverified | Unverified | — |
-| X156-F8 | Related checks 19 passed, full replay unverified | Unverified | — |
+| X156-F1 | Single shift refused with both references | Single scale policy refused. Two shifts fitted | — |
+| X156-F6 | Classifier refused bounded continuous outcome in all five cases | Pipeline refused too. Binary controls fitted | — |
+| X156-F8 | [Three non-shifts lost support](external-follow-up-audit/R-historical-a-results.md) | −0.5 and +3 shifts kept support with positivity warnings. B pending | EFA-033 (related) |
 | X157-F1 | Related checks 4 passed, full replay unverified | Unverified | — |
 | X157-F2 | Related checks 4 passed, full replay unverified | No failure in related checked string or boolean labels and missing-label refusal | — |
 | X157-F3 | Related checks 21 passed, full replay unverified | Unverified | — |
@@ -5965,7 +6152,7 @@ Run `python -B external-review/external-follow-up-audit/probes/R/variants.py` fo
 | X159-F1 | [p04_ep_labels](external-follow-up-audit/runs/R-policy/ep.jsonl) retained the first five measured settings. Nonnegative continuous log ratio read experimental. | Outcome and bounds divided by 16 still experimental. Binary log ratio supported. | — |
 | X159-F3 | [p13_schedule_label](external-follow-up-audit/runs/R-policy/schedule.jsonl) supported only the measured rule. Fixed and callable five gave matching predictions. Zero produced a flat 0.991. | Deviations at 1,500 alone or 2,000 alone were experimental even when the fit predictions were unchanged. | — |
 | X159-F4 | [p14_duplicate_terms](external-follow-up-audit/runs/R-policy/collision.jsonl) refused the duplicate `a:b`. | Binary Y also refused. Renaming the raw column retained seven terms, including `a.b` 0.781057 and `a:b` 0.031114. | — |
-| X159-F5 | Related checks 1 passed, full replay unverified | Unverified | — |
+| X159-F5 | [Cold pilots](external-follow-up-audit/R-res-early-projection.md) reached 10k × 100. Original 100k open | [Warm replay](external-follow-up-audit/reviews/R-projection-result.md) confirmed two separate issues | EFA-115, EFA-116 |
 | X159-F6 | [Harness point-bin-bin](external-follow-up-audit/runs/R-policy/withheld.jsonl) reported both coefficients via frame and summary, with an empty split-spread mapping on withheld repeats. | One and three splits and the separate x1 reconstruction reported. The TMLE control showed both spread entries. | — |
 | X160-F2 | [Cold pilots](external-follow-up-audit/R-res-early-pilots.md) 3k rows, 100 retained fits peaked at 409 MB vs 358 MB discarded. Larger repeat open | All ranking triples agree. No attribution to design copies | EFA-110 |
 | X161-F1 | [Light pilot](external-follow-up-audit/R-res-early-light.md) No excess of two designs over ATE at 10k × 100 | Plug-in made 200k extra prediction rows. Larger blocked path untested | — |
@@ -6047,7 +6234,7 @@ Run `python -B external-review/external-follow-up-audit/probes/R/variants.py` fo
 | [G](external-follow-up-audit/G.md) | Binary point ATE, benchmark, negative controls, E-value and [tilt example](external-follow-up-audit/briefs/G-iquit.md) | refutation guide and point calibration study | [4,100 trials](external-follow-up-audit/G-results.md) completed. Limited untied reassignment evidence. [Two band designs](external-follow-up-audit/G-band-fixed-results.md) and [independent reproduction](external-follow-up-audit/reviews/G-density-refute.md) test scope only. [Two additional null screens](external-follow-up-audit/G-band-main-results.md) completed 1,250 trials each. [401(k)](external-follow-up-audit/G-pension-results.md) and [catheterization](external-follow-up-audit/briefs/G-rhc-diagnostic.md) comparisons use distinct fits or archived predictions. |
 | [H1](external-follow-up-audit/H1.md) | Point timing and RSS, fit counts, repeated fit equality, [numeric L0 axes and joint point fit](external-follow-up-audit/H-L0-results.md) | CatBoost pilot, [complexity derivations](external-follow-up-audit/H-theory.md), journey families | L1 ladder, simultaneous mediation buffers, additional families and thread audit. |
 | [H2](external-follow-up-audit/H2.md) | Two-node LTMLE and survival [L0 axes and joint fits](external-follow-up-audit/H-L0-results.md), combined point assessment with call profile and independent timing, [66 post-fit pilots](external-follow-up-audit/H-post-pilot-results.md) at 10,000 rows | Post-fit cached operations and plotting | All 66 counts matched. The work may change on 40 routes. No pilot segment spans two sizes. Larger measurements, L1 panels, growing histories, joint post-fit costs and refit campaign. |
-| [R](external-follow-up-audit/R.md) | [116 earlier IDs](external-follow-up-audit/reviews/R-open-0406.md), including the promoted clustered comparison. Fixed reproductions, controls, resource and sampling checks | 686 targeted cases mapped to 85 of the original 115 IDs | See [policy cases](external-follow-up-audit/R-policy-results.md) and [sampling checks](external-follow-up-audit/R-primary-results.md). [Eight early pilots](external-follow-up-audit/R-res-early-pilots.md) include two [reviewed](external-follow-up-audit/reviews/R-res-early-challenge.md) preview issues. The [27 late cold checks](external-follow-up-audit/R-res-late-pilot-results.md) are pilots. The [cluster variance comparison](external-follow-up-audit/R-F6-results.md) excludes the pilot. The [dose recount](external-follow-up-audit/runs/R-dose/recount.jsonl#L28) reconciles 64,000 draws. Other replays remain in progress. Large memory cells and repeated-sampling laws would need separate execution and review. |
+| [R](external-follow-up-audit/R.md) | [116 earlier IDs](external-follow-up-audit/reviews/R-open-0406.md), including the promoted clustered comparison. [Historical A](external-follow-up-audit/R-historical-a-results.md), [warm projection controls](external-follow-up-audit/reviews/R-projection-result.md), fixed reproductions, resource and sampling checks | 686 targeted cases mapped to 85 of the original 115 IDs | See [policy cases](external-follow-up-audit/R-policy-results.md) and [sampling checks](external-follow-up-audit/R-primary-results.md). [Eight early pilots](external-follow-up-audit/R-res-early-pilots.md) include two [reviewed](external-follow-up-audit/reviews/R-res-early-challenge.md) preview issues. The [27 late cold checks](external-follow-up-audit/R-res-late-pilot-results.md) are pilots. The [cluster variance comparison](external-follow-up-audit/R-F6-results.md) excludes the pilot. The [dose recount](external-follow-up-audit/runs/R-dose/recount.jsonl#L28) reconciles 64,000 draws. Other replays remain in progress. Large memory cells and repeated-sampling laws would need separate execution and review. |
 
 [Calculation script](external-follow-up-audit/probes/H1/summarize.py) and [timing summaries](external-follow-up-audit/runs/H1/summary.txt) reproduce the elapsed-time and memory slopes.
 
