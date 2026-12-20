@@ -808,8 +808,8 @@ def compact(recs: dict[str, dict[str, Any]], truth: dict[str, float]) -> dict[st
         if "psi" in rec and rec.get("full"):
             # Lossless slimming (review 1): lo, hi, label, ref_df and the per-variant ``c`` are read
             # by nothing; ``select`` reads psi, sup, cp, i and u, the smoke's checks lab and sup,
-            # and the rest identify the fit.
-            keep = ("psi", "df", "se_ic", "c_fac", "c_lab", "status", "lab", "sr")
+            # and the rest identify the fit. max_w and shift are kept for 5.6's weight-ceiling quantiles (impl review 2, P1).
+            keep = ("psi", "df", "se_ic", "c_fac", "c_lab", "status", "lab", "sr", "max_w", "shift")
             out[name].update({k: rec[k] for k in keep if k in rec})
     return out
 
