@@ -171,6 +171,16 @@ def interrupted_ledger():
         selected = {LABEL(parent):parent,label:target}
         with (chdir(tmp), patch.object(reader,"KEYS",selected), patch.object(pilot,"SMOKE",[]),
               patch.dict(os.environ, MAIN_PRICE=m.fingerprint(sheet),MAIN_REV=revision)):
+            # Keep the forecast fixed so a changed RAM value is the only
+            # reason the second disposition can be rejected. No attempted cell.
+            forecast = dict(label=label,state="forecast_hold",reason="synthetic",
+                            review="control",total=31*GIB,projection={"test":True})
+            with patch.object(m, "gate", return_value=("hold", forecast["projection"])):
+                reader.EXTRA.write_text(m.dump(forecast)+"\n")
+                require(reader.ledger("partial")[target]["state"]=="forecast_hold", "valid manual hold")
+                reader.EXTRA.write_text(m.dump(dict(forecast,total=31*GIB-1))+"\n")
+                reject(reader.ledger,"partial")
+                reader.EXTRA.unlink()
             folder = m.ROOT/"interrupted"
             for directory in ("decisions","logs","inflight"):
                 (folder/directory).mkdir(parents=True)

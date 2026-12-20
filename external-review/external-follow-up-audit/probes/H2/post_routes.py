@@ -142,7 +142,7 @@ def ledger(mode):
                     require(any(states[d] not in {"measured","pending"} for d in dependencies(key)),
                             "blocked without cause")
                 elif note["state"]=="forecast_hold":
-                    require(30*plan.GIB <= note["total"] <= 33*plan.GIB, "forecast RAM")
+                    main.check_ram(plan.PRICE_RAM, note["total"])
                     flag, calc = main.gate(key,states,records,note["total"])
                     require(flag=="hold" and note["projection"]==calc, "forecast")
                 state = "hold" if note["state"]=="forecast_hold" else note["state"]
