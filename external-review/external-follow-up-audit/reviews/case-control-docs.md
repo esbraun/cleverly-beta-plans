@@ -78,4 +78,3 @@ Each pair prints J, control weight, control/case ratio and weighted case share, 
 ## Deduplication and follow-up
 
 These are two separate text defects. Group the 500-case and 2,000-case stale results under D-019. X151-F5 owns the recorded conservative intervals. X151-F12 covers user weighting, X172-F2 a placebo permutation, X182-F13/F14 clustered scope, and D-018 the Design I odds-ratio label. EFA-053 concerns another study's summary. I found no duplicate in the earlier deep review, scaling reports, X145–X183 findings or consolidated follow-up. The known-limit and refusal pages do not resolve either contradiction. No separate statistical run or S1/S2 runtime replay is needed for these two S3 documentation findings.
-
