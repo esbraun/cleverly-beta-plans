@@ -110,7 +110,7 @@ one() {
         sleep 0.25
     done
     wait "$child" || { local code=$?; if [[ $rc == 0 ]]; then rc=$code; fi; }
-    if [[ $job == dose-pilot || $job == auxiliary || $job == dose-support-plan || $job == e-plus-pilot || $job == e-plus-read || $job == e-plus-display || $job == e-plus-recount || $job == e-plus-confirm-read || $job == support-scope-fixed || $job == support-scope-supplement || $job == support-new-targets || $job == support-review-targets || $job == support-g10 || $job == dose-recount || $job == rmid-* || $job == res-early-* || $job == res-late-* || $job == scale-threads ]] && kill -0 -- "-$child" 2>/dev/null; then
+    if [[ $job == dose-pilot || $job == auxiliary || $job == dose-support-plan || $job == e-plus-pilot || $job == e-plus-read || $job == e-plus-display || $job == e-plus-recount || $job == e-plus-confirm-read || $job == support-scope-fixed || $job == support-scope-supplement || $job == support-scope-residual || $job == e-plus-confirm-recount || $job == e-plus-guide || $job == support-new-targets || $job == support-review-targets || $job == support-g10 || $job == dose-recount || $job == rmid-* || $job == res-early-* || $job == res-late-* || $job == scale-threads ]] && kill -0 -- "-$child" 2>/dev/null; then
         # GNU timeout --foreground stops the parent only. This group is the isolated probe.
         kill -KILL -- "-$child" 2>/dev/null || true
         if [[ $rc == 0 ]]; then rc=78; fi
@@ -180,6 +180,16 @@ case "$job" in
         test "$(cat runs/E-plus-main/recount.status)" = 0
         test ! -s runs/E-plus-main/recount.stderr
         test -z "$(git -C "$root" status --porcelain)" ;;
+    e-plus-guide)
+        mkdir runs/E-plus-guide
+        one e-plus-guide runs/E-plus-guide/guide 240 -I probes/E/plus_guide.py "$2"
+        test "$(cat runs/E-plus-guide/guide.status)" = 0
+        test ! -s runs/E-plus-guide/guide.stderr
+        test -z "$(git -C "$root" status --porcelain)" ;;
+    e-plus-confirm-recount)
+        one e-plus-confirm-recount runs/E-plus-confirm/recount 720 -I probes/E/plus_confirm_recount.py "$2"
+        test "$(cat runs/E-plus-confirm/recount.status)" = 0
+        test ! -s runs/E-plus-confirm/recount.stderr ;;
     e-plus-display)
         mkdir runs/E-plus-display
         one e-plus-display runs/E-plus-display/display 240 -I probes/E/plus_display.py "$2"
@@ -212,6 +222,20 @@ case "$job" in
         test -z "$(git -C "$root" status --porcelain)"
         test "$(cat runs/evidence/new-targets.status)" = 0
         test ! -s runs/evidence/new-targets.stderr ;;
+    support-scope-residual)
+        test ! -e runs/D-residual
+        test -f runs/D-scope/checks.json
+        one scope-residual runs/evidence/scope-residual 600 probes/D/scope_residual.py "$root"
+        shopt -s nullglob
+        tables=(runs/D-residual/*)
+        if (( ${#tables[@]} )); then save_part residual-tables "${tables[@]}"; fi
+        test -z "$(git -C "$root" status --porcelain)"
+        test "$(cat runs/evidence/scope-residual.status)" = 0
+        test ! -s runs/evidence/scope-residual.stderr
+        test "${#tables[@]}" = 4
+        for table in runs/D-residual/{records.jsonl,sources.jsonl,rows.md,checks.json}; do
+            test -s "$table" && test ! -L "$table" || exit 75
+        done ;;
     support-scope-supplement)
         test ! -e runs/D-supplement
         test -f runs/D-scope/checks.json
