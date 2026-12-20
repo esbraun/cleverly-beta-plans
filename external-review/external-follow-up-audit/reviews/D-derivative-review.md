@@ -1,16 +1,18 @@
 # Independent review of derivative collaborative TMLE support
 
-Library pin `e42b72ba6b8aea7dde178f4c02ab8eb85654a62e`. Static review before
-execution. Recheck script [derivative_review.py](../probes/D/derivative_review.py)
-and [execution and decision rules](../briefs/D-derivative-review.md). No other
-follow-up auditor's analysis or output was used.
+Library pin `e42b72ba6b8aea7dde178f4c02ab8eb85654a62e`.
+Recheck script [derivative_review.py](../probes/D/derivative_review.py)
+and [execution and decision rules](../briefs/D-derivative-review.md).
+The independent evidence review, design and worker adjudication preceded
+comparison with the auditor's packet.
 
-**Provisional verdict.** I could not refute the evidence gap. The strongest case
-is direct `RiskRatio(reference=0.0)` or `OddsRatio(reference=0.0)` on the three-arm
-law, arm 1 vs 0. This changes only the target relative to the measured contrast.
-A public supported interval citing `C10.multi_arm` there would warrant S1 under
-sections 3 and 9. No conclusion about actual coverage or bias follows.
-Independent public reproduction is pending.
+**Verdict.** S1 confirmed under sections 3 and 9 for direct three-arm
+`RiskRatio(reference=0.0)` and `OddsRatio(reference=0.0)` on arm **2 vs 0**.
+The prespecified arm 1 vs 0 control failed its support expectation. F44
+correctly marks that arm experimental, including both derived ratios.
+Individual level intervals also exceed the study's target list under the
+audit's estimand-specific rule. These are claims about the evidence behind
+labels. This check cannot estimate coverage or bias.
 
 ## What the study actually scored
 
@@ -95,8 +97,78 @@ target-specific evidence is required. Check the reported interval kind against
 the targets actually scored in every licensing cell. Preserve support for
 the measured ATEs.
 
-## Runtime disposition
+## Independent runtime adjudication
 
-Await the coordinator's worker record before accepting any individual public
-example. Read matched support rows, intervals, reasons, limits, warnings and
-both control outcomes against the brief.
+Plans input `17bcf91ce17d1663dcf62d0f80755703b774a18b`, results
+`09b80f3a40b`. The [worker](../runs/wave-derivative-review.txt) used Debian 12,
+8 CPUs, 31 GiB reported RAM, Python 3.13.18, cleverly 0.2.11 from source,
+NumPy 2.5.4, SciPy 1.18.1, pandas 3.1.1 and scikit-learn 1.9.1. Exit 0,
+empty stderr, 33.32 seconds. All 14 [requests](../runs/D-derivative-review/recheck.jsonl)
+returned estimates with intervals. No replacement draws or retries. Line numbers
+below refer to that JSONL.
+
+**Control inspection.** The measured 1 vs 0 ATE on seed 420613 failed its
+positive control on line 1. It returned a finite MOVER interval with
+`sparse_arm_plugin` and `experimental`. The mean on line 5 isolates arm 1
+as the one with about 65 effective rows, below 160, despite 640 observations.
+The floor applies to the minimum over the arms each estimate reads
+(`src/cleverly/_inference_status.py:222-229,1635-1653`,
+`docs/roadmap.md:2810-2817`). At the studied bounds, every tested estimate
+using arm 1 is experimental. Direct and derived 1 vs 0 results agree on RR
+1.232448 and OR 1.532187 and their intervals. Both derive from risks
+0.563220 and 0.456993. Exclude those examples from the finding. No derived
+2 vs 0 comparison was run. The supported 2 vs 0 ATE on line 1 is unscored
+and cannot replace the failed positive control or trigger the finding.
+
+The control failure is specific to the arm 1 branch. Both arms of **2 vs 0**
+carry ordinary influence-curve status individually and together. The brief
+independently specified both direct contrasts and a supported RR or OR as
+the trigger. Lines 2 and 3 satisfy it with no warnings or limits and only
+the generic learner-rate condition. Both name `C10.multi_arm` and cite
+`ctmle-derivative`. At the same seed and bounds (0.025, 0.975) the risks
+0.637263 and 0.456993 give the reported ratios to rounding.
+
+| Direct 2 vs 0 target | Estimate | Pointwise 95% interval | Expected | Observed |
+| --- | --- | --- | --- | --- |
+| RR | 1.394469 | 1.262673–1.540021 | experimental | supported |
+| OR | 2.087477 | 1.679215–2.595000 | experimental | supported |
+
+Both negative controls behaved as declared. Narrowing the bounds to (0.1, 0.9)
+on line 4 made both RRs experimental on truncation with a positivity warning.
+The binary RR on line 7 was experimental with no matching row. The measured
+ATE controls on lines 6, 9, 11 and 13 were supported with the expected C10
+rows, finite intervals and the correct study citation.
+
+**Levels.** Lines 5, 8, 10, 12 and 14 give ten supported means of eleven.
+The counterfactual risks in arms 0 and 2 on the three-arm draw and both
+risks for all four binary designs cite the ATE study. The intervals use
+`range_logit` except for clustered `identity`. The in-sample coverage note
+and equal-cluster limits say nothing about missing target-specific checks.
+Only the arm 1 level of the three-arm design carries F44. Keep these P1
+examples separate from the stronger P2 licensing error. Even accepting a
+family-level license for means and differences would leave the entire P2
+family unmeasured.
+
+## Comparison with the original packet
+
+After judging the independent output, I compared the first seven records of
+[arm-scope.jsonl](../runs/evidence/arm-scope.jsonl). The auditor used
+`CTMLE.fit` on seed 78021 with the study's law generator and requested
+ATE and levels together. Here the public study requests were separate and
+the laws were reconstructed. The original three-arm draw shows the reverse
+sparsity pattern. ATE, RR (1.388402) and OR (1.914866) for 1 vs 0 all read
+supported, as do the levels for arms 0 and 1. Arm 2 has about 89 effective
+rows and its level and 2 vs 0 contrasts read experimental under F44. The
+original warning concerns the unused treatment learner. The four binary
+designs again support both levels alongside their measured ATEs.
+
+The two packets independently demonstrate that eligible direct relative
+intervals can carry C10.multi_arm. The original packet also isolates the
+change in target on the exact arm pair the study scored. The independent
+packet does **not** reproduce that particular pair at its own seed.
+No additional run is needed to substantiate the direct P2 or level-label
+finding using the independent witness. If the published S1 reproduction
+retains the **original seed 78021, 1 vs 0** example, section 2.1 still calls
+for a separate reviewer replay of that exact fixed example before describing
+it as independently rerun. Retain both F44 dispositions. Do not substitute
+seeds or repeat any of the 14 completed calls.
