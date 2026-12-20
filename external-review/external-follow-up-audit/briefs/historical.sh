@@ -5,7 +5,7 @@ set -euo pipefail
 out=runs/R-fixed
 mkdir -p "$out"
 assign=$3
-[[ $assign =~ ^(f2|f11|f12|p(07|09|16)v?|quick|map|shift)(,(f2|f11|f12|p(07|09|16)v?|quick|map|shift))*$ ]] || exit 64
+[[ $assign =~ ^(f2|f11|f12|p(07|09|16)v?|quick|map|shift|bins20|insample|classifier)(,(f2|f11|f12|p(07|09|16)v?|quick|map|shift|bins20|insample|classifier))*$ ]] || exit 64
 declare -A blobs=([f2]=228b2817a3107834735cc4726b60dd3ba2211c8d [f11]=63246c59e4aa2315c2744d8ee7f75592ac2ba089 [f12]=e982d351921622d394796b008e92c7c5a71db6a0)
 declare -A orig=([f2]=probes/p09_replicate_type_mismatch.py [f11]=review-probes/keep.py [f12]=review-probes/tpw.py)
 old=e2b419737f913130ea5f384d7ad322b08d76e279
@@ -19,7 +19,7 @@ if [[ ,$assign, == *,p* ]]; then
         test "$(git hash-object --no-filters "$archive/$file.py")" = "$(git rev-parse "$old:rows/X152/probes/$file.py")"
     done
 fi
-for task in f2 f11 f12 p07 p07v p09 p09v p16 p16v quick map shift; do
+for task in f2 f11 f12 p07 p07v p09 p09v p16 p16v quick map shift bins20 insample classifier; do
     if [[ ,$assign, != *",$task,"* ]]; then continue; fi
     case "$task" in
         p*v)
