@@ -237,3 +237,13 @@ sentence holds under the rule as written.
   (law, option, J).
 - Witness power: `scipy.stats.beta.ppf(0.95, k + 1, n − k) < 0.94` solved for k, and `binom.cdf`.
 - Cost: `cost4.py`'s formulas re-evaluated by hand (section 2.1).
+
+## Remediation (rev 4.1, row thread)
+
+| finding | disposition | where |
+| --- | --- | --- |
+| M4-1 scope blind in (ii) | adopted: scope chosen after shape, κ, b; default "weighted fits only" unless it fails (a)-(d) where "every fit" passes, or loses on (i); ties to "weighted fits only" | 5.6 step 1 |
+| m4-1 cap stop leaves validity cell unread | adopted: validity cells run first per J-band; an unread one makes the band ineligible and returns to review | 5.6, after step 6 |
+| m4-2 fluctuation witness mutation sentence | adopted: names the mutations it catches (weighted fluctuation, A/B) | 5.2 |
+| m4-3 C-e top-up count | adopted: +3,600 over both blocks, C-e about 3.4 core-h (C about 62, cap 70 unchanged) | 5.8 |
+| m4-4 known-g parity breadth | adopted: all five variants, psi/SE/df/interval/label/floor reason | 5.2, 5b |

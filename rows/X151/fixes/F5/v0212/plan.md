@@ -1,6 +1,6 @@
 # X151-F5 in 0.2.12: re-select the arm-leverage multiplier on the calibrated SE
 
-Rev 4, 2026-12-20
+Rev 4.1, 2026-12-20
 
 Plan only. No library code changes here, and no study draws beyond the cheap re-reads in `probes/`.
 
@@ -493,8 +493,9 @@ On `claude/x151-f18-calibrated-g`, with today's defaults unchanged:
     weighted fluctuation with each row deleted on 2,000 noise draws. Compare the ratio of means,
     mean(JK)/mean(HC0), with E[JK]/E[HC0] = 1.0560. Review 3 measured a single-draw SD of 0.0089, so
     the Monte Carlo SE of the ratio of means is about 0.0002. The tolerance is 0.001 (5 SE), so a
-    correct implementation fails it with probability under 1e-6. A mutation to today's factor shifts
-    the target by 0.04 and fails.
+    correct implementation fails it with probability under 1e-6. It catches a mutation in the
+    library's weighted fluctuation or its leverage terms A and B (for example unweighted A, which
+    moves the ratio by more than 0.01); today's factor is not in this comparison.
   - **The count floor.** An unweighted fit with c = 2.5 takes the exact factor; one with c = 1.5 is
     labelled, with m = 3 + b and df = 1. A mutation that drops the floor gives m = 5 at c = 1.5 and
     fails.
@@ -523,7 +524,9 @@ On `claude/x151-f18-calibrated-g`, with today's defaults unchanged:
     `tmle_in_sample_known` and `tmle_stacked_known` give the same SE with the variance calibration on
     and off (ratio exactly 1; `probes/known_check.py`, `out/known_check.txt`), because a declared
     mechanism is not calibrated (`tmle.py:9602-9640`). 5b repeats the check on 20 draws a block C law
-    before the run.
+    before the run, over every variant (raw, k1, k5, k10, k20, toggling
+    `PROPENSITY_CALIBRATION_MIN_TREATED` as the harness does), and compares psi, SE, df, interval,
+    support label and floor reason, not only the SE (review 4, m4-4).
   - S′ against S (5.3).
 - Join `tests/docs_map.py` and `tests/tiers.py` if a module is added.
 
@@ -709,8 +712,8 @@ D-F18-2 measured the expected count of false failures over about 140 readings is
 
 Selection reads the dev block only.
 
-1. **Shape, κ, the df cap's scope and b.** Candidates: {no term, K0 at 1.21 and 2.42, T at 2.42, K1
-   at 1.21 and 2.42} × the df cap's scope {weighted fits only, every fit} (4.3), at b = 0 (card O-5,
+1. **Shape, κ and b.** Candidates: {no term, K0 at 1.21 and 2.42, T at 2.42, K1 at 1.21 and 2.42},
+   each read under both df cap scopes {weighted fits only, every fit} (4.3), at b = 0 (card O-5,
    recommended option; the other options are below). Inside the cap's scope the clustered term is
    K1 whatever the shape (4.3). C2, the count floor and C3 are in place, and the floors are at today's values (F_is at 160 for this step; scale_IS's readings
    join at step 2). A candidate is **eligible** when all of these hold:
@@ -732,7 +735,15 @@ Selection reads the dev block only.
      narrowest valid interval);
    - (iii) then has the fewest added registered draws.
 
-   Remaining ties go to K1, then T, then K0, then the smaller κ, then the "every fit" scope.
+   Remaining ties go to K1, then T, then K0, then the smaller κ.
+
+   **The df cap's scope (review 4, M4-1).** (ii) reads SE/SD with the t quantile divided out, so it
+   cannot see the cap, which acts on the quantile, and inside the cap's scope K1 is zero, so (ii)
+   would always favour "every fit". The scope is therefore chosen after shape, κ and b, as a
+   post-processing: a shape is eligible if it is eligible under either scope, and its scope is
+   "weighted fits only" unless that scope fails an eligibility condition (a)-(d) the "every fit"
+   scope passes, or loses on (i). Only then does "every fit" ship, as 4.3 says ("it can win only
+   where the uncapped form fails a bar"). Ties go to "weighted fits only".
 
    Under O-5's other options, step 1 changes only here. "Narrowest eligible": b joins the
    candidates, b ∈ {−1, −0.5, 0, 1}, and ties after (iii) go to the smaller b. "Narrowest within
@@ -759,6 +770,11 @@ Each step's output goes into `select.json` with the per-reading numbers, every u
 its n, every band-forecast key, the owned-clause forecasts, the over-width shares (fits whose SE
 exceeds the cell's SD by 15%), the quantiles of the largest calibrated weight over the auto
 ceiling, and the first-order error of C2 (|(1 + 2A − B)(1 − 2A + B) − 1| quantiles per cell).
+
+**Cap stops and unread validity cells (review 4, m4-1).** The runner brief orders block C so each
+J-band's validity cells (5.5) run before its ledger-only cells. If a cap stop still leaves a validity
+cell unread, no candidate is eligible on that band by default: the selection lists it and returns
+to review rather than treating the bar as passed.
 
 ### 5.7 Held read and the fresh pilots
 
@@ -827,7 +843,7 @@ family's figure.
 | C-c strata, `drtmle_known`: 2 laws × 4 J × 600 dev × 2 options × 3.56 s | about 9.5 |
 | C-c share3: 2 laws × 7 J × 1,200 at about 3.0 s | about 14.1 |
 | C-c share/crd: 3 laws × 7 J × 1,200 at about 1.8 s | about 12.6 |
-| C-d, C-e (7 J, with J = 6 at 2,400 draws a block), C-f | about 1, 3 and 0.2 |
+| C-d, C-e (7 J, with J = 6 at 2,400 draws a block, +3,600 over both blocks), C-f | about 1, 3.4 and 0.2 |
 | C in all | about 62 (cap 70; 5.3's descoping order and stop rule hold it) |
 | H: 5 readings × 1,200; learner-assessment and C-TMLE fits timed first | about 5 (cap 8) |
 | timing smoke (20 draws a cell, every block; about 140 cells) | about 2 |
