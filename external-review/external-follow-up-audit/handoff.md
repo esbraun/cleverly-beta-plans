@@ -1166,6 +1166,37 @@ dispatched at f2c30ed327c. Keep 42 hours for remaining assignments,
 three for readers and pricing and at most seven for additional H2 timing.
 No H2 repeats or combined run released yet.
 
+## 07:00 Pacific · EFA-115–117 and H2 timing release
+
+EFA-115 to EFA-117 (R-123 to R-125) at bc6193ff2b9. The [findings](../external-follow-up-audit-findings.md)
+now have 117 entries, 26 S1, eight S2, 68 S3, 15 S4. Independent
+roadmap review clarified that the Wald test has 465 df on 466 terms.
+X298–X300 merged in #1778 at d2ecb1fba216ef70b413abf0662e0a54252d4ea2.
+Historical A complete through 9032b671a9b, 13 packets verified, no
+surviving process, worker and disk removed. Historical B at 788145a6ace,
+four packets verified, zero exits. Reconcile the 18 B observations.
+Next [odds and recovered](briefs/) at 8b1c4b0689abb9cf54583c1a2bf90366612942a1.
+H1 edge-p retains the mediation inflight checkpoint from 82a0f18e0a7.
+
+[Partial route read](H-post-R1-results.md) completed, 680 lines
+at 489e3a86d8d. Two packets verified, no process, worker or disk left.
+Do not start either R1x path. Both parents exceed the time gate at
+both immediate sizes. Preserve the grouped warm-2 exceedance and both
+cold memory flags. No clearance for the 476 pending keys.
+Fresh price-b deposit 713b1ff4016, five verified packets, zero exit,
+worker and disk removed. All 73 inventory hashes checked. All 22
+sheets bind the original 71 smoke and pilot hashes, as specified.
+All 11 historical script hashes match. No H2 work since the price.
+
+**Release only [quote 17](reviews/H-post-price-b.md)** at the exact
+pricing revision 7d50aaff3f08dd920a815d9a277e32e42b4df405, seven
+hours on study-efa-hrun-b-s1-of-1, no prior prefix. Standard supervision,
+T=120, 30 ready and 26 conditional. Verify actual-host gates and
+conditional work. No restart of any started key. Preserve receipts
+and add the additional order approval after receipt. Keep the remaining
+40 VM-hours for the protected assignments plus two for final readers
+before the odds reservation. Use no further discretionary hours.
+
 ## Outstanding
 
 [Coverage review through EFA-048](reviews/protocol-gaps.md) distinguishes
