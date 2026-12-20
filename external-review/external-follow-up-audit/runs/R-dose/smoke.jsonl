@@ -1,0 +1,5 @@
+{"event":"provenance","stamp":{"arch":"x86_64","library":"e42b72ba6b8aea7dde178f4c02ab8eb85654a62e","packages":{"cleverly":"0.2.11","joblib":"1.6.0","numpy":"2.5.4","pandas":"3.1.1","pyarrow":"26.0.1","scikit-learn":"1.9.1","scipy":"1.18.1","threadpoolctl":"3.8.0"},"plans":"9cd9868c5b4e270359dd25323c74a84317434d9c","python":"3.13.18","schema":1,"threads":{"BLIS_NUM_THREADS":"1","MKL_NUM_THREADS":"1","NUMEXPR_NUM_THREADS":"1","OMP_NUM_THREADS":"1","OPENBLAS_NUM_THREADS":"1","POLARS_MAX_THREADS":"1"},"workers":7}}
+{"event":"passed","test":"critical hits, control and confirmation"}
+{"event":"passed","test":"issuance, synthetic floor and summary"}
+{"event":"passed","test":"disjoint stages, assignments, missing or corrupt checkpoints"}
+{"event":"end","fits":0}
