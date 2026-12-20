@@ -43,11 +43,13 @@ I would not use a `supported` label alone to authorize a high-stakes decision. I
 | EFA-028 | S3 | confirmed | seam | SUPPORT | The unweighted survival label quotes the weighted calibration failure |
 | EFA-029 | S3 | confirmed | seam | SUPPORT | The binary cross-fitted survival row quotes the three-arm efficiency failure |
 | EFA-030 | S3 | confirmed | seam | DOCS | The inference reference says clustered ATT has never been measured with individual treatment |
+| EFA-031 | S3 | confirmed | seam | DOCS | The dose-response reference quotes the previous estimator's registered coverage |
+| EFA-032 | S3 | confirmed | seam | SUPPORT | The dose interval’s support reason denies any measurement below the floor |
 | EFA-013 | S4 | confirmed | seam | DOCS | Two examples print an outdated upper confidence limit |
 
 **Finding map**
 
-E-001 → EFA-001 · D-001 → EFA-002 · C-001 → EFA-003 · A-003 → EFA-004 · G-001 → EFA-005 · H2-001 → EFA-006 · A-001 → EFA-007 · B3-001 → EFA-008 · B5-001 → EFA-009 · B6-001 → EFA-010 · C-002 → EFA-011 · G-002 → EFA-012 · A-002 → EFA-013 · B5-201 → EFA-014 · B3-201 → EFA-015 · R-101 → EFA-016 · B2-101 → EFA-017 · B3-101 → EFA-018 · C-101 → EFA-019 · H2-101 → EFA-020 · B6-101 → EFA-021 · B6-102 → EFA-022 · B6-103 → EFA-023 · D-002 → EFA-024 · F-001 → EFA-025 · F-002 → EFA-026 · F-003 → EFA-027 · D-004 → EFA-028 · D-006 → EFA-029 · R-102 → EFA-030
+E-001 → EFA-001 · D-001 → EFA-002 · C-001 → EFA-003 · A-003 → EFA-004 · G-001 → EFA-005 · H2-001 → EFA-006 · A-001 → EFA-007 · B3-001 → EFA-008 · B5-001 → EFA-009 · B6-001 → EFA-010 · C-002 → EFA-011 · G-002 → EFA-012 · A-002 → EFA-013 · B5-201 → EFA-014 · B3-201 → EFA-015 · R-101 → EFA-016 · B2-101 → EFA-017 · B3-101 → EFA-018 · C-101 → EFA-019 · H2-101 → EFA-020 · B6-101 → EFA-021 · B6-102 → EFA-022 · B6-103 → EFA-023 · D-002 → EFA-024 · F-001 → EFA-025 · F-002 → EFA-026 · F-003 → EFA-027 · D-004 → EFA-028 · D-006 → EFA-029 · R-102 → EFA-030 · R-103 → EFA-031 · R-104 → EFA-032
 
 ## Confidence scorecard
 
@@ -68,7 +70,7 @@ A “no” with insufficient evidence means I would withhold clearance. A journe
 | Riesz estimation | no | arm count unavailable on checked call | guide conflicts with result | no | EFA-007 |
 | Stochastic, shift and incremental policies | no | shift pilot only | known bounds mattered | no | B6 |
 | Learned rules, ranking and targeting curves | no | fold value and score pilot only | candidate order changes adjusted p-values | no | EFA-017, B2 |
-| Dose-response and continuous MSM | no | single dose pilot | band labels and evidence can mislead | no | EFA-021–023 |
+| Dose-response and continuous MSM | no | single dose pilot | band labels and stale coverage figures can mislead | no | EFA-021–023, EFA-031, EFA-032 |
 | Mediation | no | no supported-law journey | invalid recovery advice for continuous dose | no | EFA-010 |
 | LTMLE, longitudinal contrasts and SDR | no | B4 intervals withheld after truncation | memory refusal worked | 50k × 6 visits, 10k × 100 timing | B4 |
 | Longitudinal MSM, blip and structural methods | no | unidentified blip can read supported | recoding bypasses refusal | no | EFA-016, B4 |
@@ -1408,6 +1410,97 @@ If the reference were accurate, there would be no matching measurement. Both CSV
 **Suggested fix.** Keep the label experimental, state which designs were measured and where calibration failed, and distinguish that evidence from validation in the inference guide and F44.
 
 **Related.** X151-F4 concerns calibration with few reweighted controls. This finding concerns a separate statement about what the studies measured. X151-F5 and F15–F18 retain their existing owners.
+
+---
+
+### EFA-031: The dose-response reference quotes the previous estimator's registered coverage
+
+- **Severity:** S3
+- **Confidence:** confirmed
+- **Lens:** seam
+- **Area:** DOCS
+- **Component:** DoseResponseTMLE, support floor
+- **Location:** `docs/technical-reference/dose-response.md:336–345`, [Support](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/dose-response.md#L336-L345)
+
+**What is wrong.** The reference introduces a historical pilot and then
+says “The registered run repeats both readings.” Its registered numbers
+match the previous estimator and label exactly to the printed precision.
+The distinction between the pilot and registered run is explicit. The
+change of registered run is left implicit. A historical reading of the paragraph is possible, but the linked [method-evidence page](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/dose-response.md#L17-L24) dates the regenerated run to d04af48c.
+
+**Why it is wrong.** [The committed split by floor](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/tests/canonical/dose_response/pair-support.csv#L27-L34)
+has different denominators and coverage. The reference reports 3 of 4,000
+stratified fits below the floor. The current file has zero. The tail cell's
+ordering across the floor has also changed.
+
+**Reproduction.** At the pin, read the committed records without running
+the study. Include the second revision where its history is available.
+
+~~~bash
+for rev in e42b72ba6b8aea7dde178f4c02ab8eb85654a62e 192fddd68bc3192288f54f3862ec18a55142707a; do
+    git show "$rev":tests/canonical/dose_response/pair-support.csv |
+        grep -E '^tail,|^strata,.*0[.]25.*V=1'
+done
+~~~
+
+| Pair and group | Reference and 192fddd6, count and coverage | Pin, count and coverage |
+| --- | --- | --- |
+| (1,0.25), V=1, above floor | 3,997, 0.921 | 4,000, 0.927 |
+| (0.5,0.4), tail, above floor | 3,350, 0.922 | 2,354, 0.937 |
+| (0.5,0.4), tail, below floor | 650, 0.948 | 1,646, 0.933 |
+
+Counts in the historical column come from its CSV. The discrepancy is
+which records the text describes. The [current evidence page](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/dose-response.md#L77) independently prints .9273 for the stratified pair. No difference in underlying performance
+is inferred from the rounded figures.
+
+**Impact.** A reader checking the current label can attribute the previous
+floor's tail split to the new one and overstate how often fits qualify.
+
+**Suggested fix.** Date the previous run and link the current split, or
+replace the registered figures with the current CSV counts and rates.
+
+**Related.** X158-F6. This documentation issue is separate from the
+pending statistical regression check.
+
+---
+
+### EFA-032: The dose interval’s support reason denies any measurement below the floor
+
+- **Severity:** S3
+- **Confidence:** confirmed
+- **Lens:** seam
+- **Area:** SUPPORT
+- **Component:** DoseResponseTMLE, below-floor intervals
+- **Location:** `src/cleverly/_inference_status.py:1604–1633` says “where no registered study measures the interval”. The estimate receives this reason via `src/cleverly/estimators/dose_response.py:1327–1340,2011–2039`.
+
+**What is wrong.** The below-floor interval is shown, marked experimental and described as unmeasured. The registered study reports coverage separately for such intervals. Its subgroup results are descriptive.
+
+**Why it is wrong.** [Dose-response, Support](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/dose-response.md#L319-L333) explains the effective size and window tests and the completed acceptance study at 60. The status record’s longer reason still calls the floor provisional pending that study. The [registered split](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/tests/studies/dose_response.py#L517-L544) groups observations by their actual below-floor flags and evaluates interval hits. The designed tail scenario need not fall below the floor in expectation for those observations to exist.
+
+**Reproduction.** From the library root, this deterministic check reads the support constructor and recorded measurements. The matched above-floor call controls for unconditional labelling.
+
+~~~python
+import csv, random
+from cleverly._support import Support
+from cleverly.estimators.dose_response import _pair_support
+random.seed(158)
+base = Support("supported", "control", ("dose-response",))
+for low in (False, True):
+    value = _pair_support(base, low)
+    print(low, value.label, value.reason)
+with open("tests/canonical/dose_response/pair-support.csv") as f:
+    for row in csv.DictReader(f):
+        if row["scenario"] == "tail":
+            print(row["below_floor"], row["replicates"], row["coverage"])
+~~~
+
+The false branch returns the supplied control unchanged. The true branch attaches the quoted reason and experimental label. [Lines 33–34](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/tests/canonical/dose_response/pair-support.csv#L33-L34) show 2,354 above-floor fits and 1,646 below. Below-floor coverage was .93317 with a reported 99% interval [.91572, .94806]. The claim of no measurement would require zero recorded observations. This discrepancy follows directly from the code and artifacts. No fresh draws or calibration claim are involved.
+
+**Impact.** Users investigating a warning can miss an empirical reading of interval performance. The subgroup supplies no general guarantee and the experimental label remains appropriate.
+
+**Suggested fix.** Explain that the study reports some below-floor intervals descriptively and cannot establish reliable coverage there, and update the acceptance history in the same status record.
+
+**Related.** EFA-031 concerns a different statement in the reference. X158-F6 and X158-F7 concern estimator behavior and eligibility.
 
 ---
 
