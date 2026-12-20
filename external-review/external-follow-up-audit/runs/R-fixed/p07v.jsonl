@@ -1,0 +1,6 @@
+('weighted', True) expect zero fits and weighted mean
+observed (PlannedFits(fits=0, candidate fits=0, exact), 0, np.float64(0.5390274898000134), np.float64(0.5390274898000135), np.float64(1.1102230246251565e-16))
+warnings []
+('weighted', False) expect zero fits and weighted mean
+observed (PlannedFits(fits=0, candidate fits=0, exact), 0, np.float64(0.5390274898000134), np.float64(0.5390274898000135), np.float64(1.1102230246251565e-16))
+warnings []
