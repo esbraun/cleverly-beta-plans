@@ -1,0 +1,17 @@
+plans 0feb96db17612c3aeb6f8e451db7b075c64a2fa2 task assessment
+source X182-F18 329e7abb509eab140efed2aa690791d3780a0f0e
+ `score_assessment_support(scale="difference", outcome="binary",
+  known_mechanism=False, weighted=False, clusters=200, missing=False, arms=2,
+  cross_fitted=True)` returns `supported` with evidence `assess_clustered_4k`; the call takes no
+  size, so every clustered fit at 200 clusters reads the same, whatever its imbalance.
+
+X182-F18 expect count reason at 200 and 799, size reason for unequal, 800 equal supported. Omitting the unequal flag at 800 is a mutation control.
+200 {} [('experimental', None, (), 'Fewer clusters than the clustered score-assessment cell drew (800 clusters), which no study of the score assessment measures.'), ('experimental', None, (), 'Fewer clusters than the clustered score-assessment cell drew (800 clusters), which no study of the score assessment measures.')]
+200 {'unequal_clusters': True} [('experimental', None, (), 'Clusters more unequal in size than the clustered score-assessment cell drew (800 equal clusters of 5): the largest cluster is more than 1.00 times the mean cluster size, by rows or by weight. Fewer clusters than the clustered score-assessment cell drew (800 clusters), which no study of the score assessment measures.'), ('experimental', None, (), 'Clusters more unequal in size than the clustered score-assessment cell drew (800 equal clusters of 5): the largest cluster is more than 1.00 times the mean cluster size, by rows or by weight. Fewer clusters than the clustered score-assessment cell drew (800 clusters), which no study of the score assessment measures.')]
+799 {'unequal_clusters': False} [('experimental', None, (), 'Fewer clusters than the clustered score-assessment cell drew (800 clusters), which no study of the score assessment measures.'), ('experimental', None, (), 'Fewer clusters than the clustered score-assessment cell drew (800 clusters), which no study of the score assessment measures.')]
+800 {'unequal_clusters': False} [('supported', None, ('conditional-projection', 'score-assessment', 'score-assessment-compositions'), 'Validation studies measure this configuration: conditional-projection (assess_score_2k); score-assessment (paired_2k); score-assessment-compositions (assess_clustered_4k).'), ('supported', None, ('score-assessment', 'score-assessment-compositions'), 'Validation studies measure this configuration: score-assessment (paired_2k); score-assessment-compositions (assess_clustered_4k).')]
+800 {'unequal_clusters': True} [('experimental', None, (), 'Clusters more unequal in size than the clustered score-assessment cell drew (800 equal clusters of 5): the largest cluster is more than 1.00 times the mean cluster size, by rows or by weight.'), ('experimental', None, (), 'Clusters more unequal in size than the clustered score-assessment cell drew (800 equal clusters of 5): the largest cluster is more than 1.00 times the mean cluster size, by rows or by weight.')]
+source support_cases 8eae9d45a327bcac0edd0be0fd8007c04b22bdcf
+one row moved False expected supported observed supported 
+one row moved True expected experimental observed experimental clusters more unequal in size than the clustered score-assessment cell drew (800 equal clusters of 5): the largest cluster is more than 1.00 times the mean cluster size, by rows or by weight
+finished assessment
