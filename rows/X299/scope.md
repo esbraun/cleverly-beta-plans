@@ -4,7 +4,7 @@ Priority audit row · S2 · [EFA-116, confirmed](https://github.com/esbraun/clev
 
 ## Evidence
 
-A 466-term heterogeneity test after a 10k-row conditional fit took 13.1018 s against 4.8669 s warm medians with no learner calls. A separate same-fit control forwarded 467 scans or reused one. The entire Wald result matched at 13.2432 versus 0.1244 s. The Linear control stayed below fitting time.
+A 465-df heterogeneity test on a 466-term basis after a 10k-row conditional fit took 13.1018 s against 4.8669 s warm medians with no learner calls. A separate same-fit control forwarded 467 scans or reused one. The entire Wald result matched at 13.2432 versus 0.1244 s. The Linear control stayed below fitting time.
 
 [Audited source](https://github.com/esbraun/cleverly-tmle/tree/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e) at `e42b72ba6b8aea7dde178f4c02ab8eb85654a62e`.
 
