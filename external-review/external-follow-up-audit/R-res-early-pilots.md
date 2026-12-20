@@ -5,7 +5,8 @@ shared its propensity arrays with the cache, and keeping all 100 exposure
 fits preserved every reported ranking triple. Both trial encodings completed
 all 75 planned learner fits. The trial and ranking plans each need a
 qualification about what their cost notes describe. The original large
-comparisons remain open.
+comparisons remain open. Following [independent review](reviews/R-res-early-challenge.md),
+R-117 is S3 for the incorrect path description and R-118 is S4 for wording.
 
 ## Records and controls
 
@@ -190,7 +191,7 @@ now exists. The remaining wording defect can be checked without timing it.
 
 ### R-118: The exposure ranking plan leaves its per-candidate memory note unlabelled
 
-- **Severity:** S3
+- **Severity:** S4
 - **Confidence:** confirmed
 - **Lens:** scale
 - **Area:** COND

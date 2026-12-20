@@ -1,0 +1,19 @@
+# R-117 and R-118 independent challenge
+
+I reviewed the [pilot report](../R-res-early-pilots.md), [protocol](../../external-follow-up-audit.md) §§4, 7, 9–10, previous findings, deposited records and library source at [e42b72ba6b8a](https://github.com/esbraun/cleverly-tmle/tree/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e). No reruns. Neither case establishes a §7 fit-count or memory-guard failure. The larger historical comparisons remain open.
+
+## R-117 · Retain as new, S3 confirmed
+
+The strongest defense is that 100 describes the grid available for cross-validation. The [technical reference](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/adaptive-tmle.md) indeed describes selecting over that grid. But the [public note](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/estimators/atmle_result.py#L1087-L1095) says “solves 60 penalty paths of 100 penalties each” and expressly includes “all rows”. Only the dictionary widths get an “up to” qualification. This makes a specific false statement about work.
+
+In [codes](../runs/R-res-early/midcodes.jsonl) and [categories](../runs/R-res-early/midcat.jsonl), respectively, the ten final grids total 31 and 14 points. With 50 full inner grids, that gives 5,031 and 5,014 points supplied across 60 calls against the implied 6,000. The [hook](../probes/R/res_early.py#L381-L393) counts grid lengths. The [solver](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/estimators/atmle.py#L2029-L2046) passes only the prefix through the selected penalty on all rows. These counts cannot measure elapsed time or distinct optimizer iterations. The learner-fit count stands.
+
+[X154-F2](../../library-audit-2026-12-06/findings/X154-F2.md) already described the final prefix correctly. It challenged runtime and the absence of advance disclosure. The inaccurate numerical claim in the new disclosure is independently checkable and qualifies under §9 as an inaccurate description of the computational envelope. State maxima and explain the final prefix.
+
+## R-118 · Downgrade to new S4 confirmed wording issue
+
+The [discard](../runs/R-res-early/rank3keep0.jsonl) and [retain](../runs/R-res-early/rank3keep1.jsonl) plans each say “The fit is predicted to need about 13.0 MiB” once, give 2,000 exact fits and return a null peak. The [planner](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/exposure_ranking.py#L1885-L1915) builds one plan per exposure. [Absorption](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/_planned_fits.py#L1822-L1824) scopes rows and forwards notes verbatim. Identical sentences collapse at lines 1733–1742. Thus the isolated note genuinely omits the candidate qualifier.
+
+The [public contract](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/exposure_ranking.py#L1763-L1772) calls each candidate’s TMLE a fit, promises counts and expressly excludes keep_fits. The [Large runs guide](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/user-guide/rank-exposures.md#large-runs) explains both retention modes. The note itself warns that passing can still lead to exhaustion. There is no affirmative ranking-wide peak claim, inconsistent sibling value or demonstrated missing safety warning to support S3. The two arms use the same preview, so comparing RSS with the candidate figure cannot establish such an error. Count only the wording ambiguity. Prefix the note with “For each candidate’s TMLE fit” and exclude accumulated results and adjustment explicitly.
+
+[X160-F2](../../library-audit-2026-12-06/findings/X160-F2.md) concerns duplicated designs and memory exhaustion. The preview wording is independent of that mechanism.

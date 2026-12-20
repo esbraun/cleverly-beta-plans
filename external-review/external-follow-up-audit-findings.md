@@ -108,6 +108,7 @@ I would not rely on a `supported` label alone for a high-stakes decision. In two
 | EFA-102 | S3 | confirmed | seam | DOCS | Two generated clustered evidence descriptions call a longitudinal level a point-treatment ATE |
 | EFA-106 | S3 | confirmed | seam | DOCS | The clustered standard-error range omits which variance rule was measured |
 | EFA-108 | S3 | confirmed | seam | DIAG | Drift and swap checks repeat the same dose warning throughout a single call |
+| EFA-109 | S3 | confirmed | scale | POINT | The adaptive trial plan counts a full grid for every final lasso path |
 | EFA-013 | S4 | confirmed | seam | DOCS | Two examples print an outdated upper confidence limit |
 | EFA-044 | S4 | confirmed | seam | SUPPORT | Rounding makes a dose support floor appear smaller than itself |
 | EFA-065 | S4 | confirmed | seam | DOCS | The introductory assessment omits a deferred learner check |
@@ -122,10 +123,11 @@ I would not rely on a `supported` label alone for a high-stakes decision. In two
 | EFA-085 | S4 | confirmed | seam | DOCS | The technical reference omits the explicit null needed to match log-transform p-values |
 | EFA-097 | S4 | confirmed | seam | DOCS | The refusal reference sends readers to the wrong object |
 | EFA-100 | S4 | confirmed | seam | REFUTE | The longitudinal noise summary omits the added visit columns |
+| EFA-110 | S4 | confirmed | scale | COND | The exposure ranking plan leaves its per-candidate memory note unlabelled |
 
 **Finding map**
 
-E-001 → EFA-001 · D-001 → EFA-002 · C-001 → EFA-003 · A-003 → EFA-004 · G-001 → EFA-005 · H2-001 → EFA-006 · A-001 → EFA-007 · B3-001 → EFA-008 · B5-001 → EFA-009 · B6-001 → EFA-010 · C-002 → EFA-011 · G-002 → EFA-012 · A-002 → EFA-013 · B5-201 → EFA-014 · B3-201 → EFA-015 · R-101 → EFA-016 · B2-101 → EFA-017 · B3-101 → EFA-018 · C-101 → EFA-019 · H2-101 → EFA-020 · B6-101 → EFA-021 · B6-102 → EFA-022 · B6-103 → EFA-023 · D-002 → EFA-024 · F-001 → EFA-025 · F-002 → EFA-026 · F-003 → EFA-027 · D-004 → EFA-028 · D-006 → EFA-029 · R-102 → EFA-030 · R-103 → EFA-031 · R-104 → EFA-032 · D-003 → EFA-033 · D-005 → EFA-034 · D-007 → EFA-035 · D-008 → EFA-036 · D-009 → EFA-037 · D-010 → EFA-038 · D-011 → EFA-039 · D-012 → EFA-040 · R-105 → EFA-041 · R-106 → EFA-042 · R-107 → EFA-043 · R-108 → EFA-044 · R-109 → EFA-045 · R-110 → EFA-046 · R-111 → EFA-047 · R-112 → EFA-048 · D-013 → EFA-049 · R-113 → EFA-050 · D-014 → EFA-051 · D-015 → EFA-052 · D-016 → EFA-053 · E-002 → EFA-054 · E-003 → EFA-055 · D-017 → EFA-056 · D-018 → EFA-057 · D-019 → EFA-058 · D-020 → EFA-059 · D-021 → EFA-060 · D-022 → EFA-061 · C-102 → EFA-062 · C-103 → EFA-063 · E-004 → EFA-064 · A-101 → EFA-065 · A-102 → EFA-066 · A-103 → EFA-067 · C-104 → EFA-068 · C-105 → EFA-069 · C-106 → EFA-070 · C-107 → EFA-071 · A-104 → EFA-072 · A-105 → EFA-073 · A-106 → EFA-074 · D-023 → EFA-075 · D-024 → EFA-076 · D-025 → EFA-077 · D-026 → EFA-078 · G-003 → EFA-079 · G-004 → EFA-080 · G-005 → EFA-081 · G-006 → EFA-082 · R-X164-01 → EFA-083 · C-108 → EFA-084 · C-109 → EFA-085 · C-110 → EFA-086 · C-111 → EFA-087 · C-112 → EFA-088 · C-113 → EFA-089 · D-027 → EFA-090 · D-028 → EFA-091 · D-029 → EFA-092 · D-030 → EFA-093 · D-031 → EFA-038 · A-108 → EFA-094 · A-109 → EFA-095 · A-110 → EFA-096 · A-111 → EFA-097 · C-114 → EFA-098 · C-115 → EFA-099 · C-116 → EFA-100 · D-032 → EFA-101 · D-033 → EFA-102 · G-007 → EFA-103 · D-034 → EFA-104 · D-035 → EFA-105 · R-114 → EFA-106 · R-115 → EFA-107 · R-116 → EFA-108
+E-001 → EFA-001 · D-001 → EFA-002 · C-001 → EFA-003 · A-003 → EFA-004 · G-001 → EFA-005 · H2-001 → EFA-006 · A-001 → EFA-007 · B3-001 → EFA-008 · B5-001 → EFA-009 · B6-001 → EFA-010 · C-002 → EFA-011 · G-002 → EFA-012 · A-002 → EFA-013 · B5-201 → EFA-014 · B3-201 → EFA-015 · R-101 → EFA-016 · B2-101 → EFA-017 · B3-101 → EFA-018 · C-101 → EFA-019 · H2-101 → EFA-020 · B6-101 → EFA-021 · B6-102 → EFA-022 · B6-103 → EFA-023 · D-002 → EFA-024 · F-001 → EFA-025 · F-002 → EFA-026 · F-003 → EFA-027 · D-004 → EFA-028 · D-006 → EFA-029 · R-102 → EFA-030 · R-103 → EFA-031 · R-104 → EFA-032 · D-003 → EFA-033 · D-005 → EFA-034 · D-007 → EFA-035 · D-008 → EFA-036 · D-009 → EFA-037 · D-010 → EFA-038 · D-011 → EFA-039 · D-012 → EFA-040 · R-105 → EFA-041 · R-106 → EFA-042 · R-107 → EFA-043 · R-108 → EFA-044 · R-109 → EFA-045 · R-110 → EFA-046 · R-111 → EFA-047 · R-112 → EFA-048 · D-013 → EFA-049 · R-113 → EFA-050 · D-014 → EFA-051 · D-015 → EFA-052 · D-016 → EFA-053 · E-002 → EFA-054 · E-003 → EFA-055 · D-017 → EFA-056 · D-018 → EFA-057 · D-019 → EFA-058 · D-020 → EFA-059 · D-021 → EFA-060 · D-022 → EFA-061 · C-102 → EFA-062 · C-103 → EFA-063 · E-004 → EFA-064 · A-101 → EFA-065 · A-102 → EFA-066 · A-103 → EFA-067 · C-104 → EFA-068 · C-105 → EFA-069 · C-106 → EFA-070 · C-107 → EFA-071 · A-104 → EFA-072 · A-105 → EFA-073 · A-106 → EFA-074 · D-023 → EFA-075 · D-024 → EFA-076 · D-025 → EFA-077 · D-026 → EFA-078 · G-003 → EFA-079 · G-004 → EFA-080 · G-005 → EFA-081 · G-006 → EFA-082 · R-X164-01 → EFA-083 · C-108 → EFA-084 · C-109 → EFA-085 · C-110 → EFA-086 · C-111 → EFA-087 · C-112 → EFA-088 · C-113 → EFA-089 · D-027 → EFA-090 · D-028 → EFA-091 · D-029 → EFA-092 · D-030 → EFA-093 · D-031 → EFA-038 · A-108 → EFA-094 · A-109 → EFA-095 · A-110 → EFA-096 · A-111 → EFA-097 · C-114 → EFA-098 · C-115 → EFA-099 · C-116 → EFA-100 · D-032 → EFA-101 · D-033 → EFA-102 · G-007 → EFA-103 · D-034 → EFA-104 · D-035 → EFA-105 · R-114 → EFA-106 · R-115 → EFA-107 · R-116 → EFA-108 · R-117 → EFA-109 · R-118 → EFA-110
 
 ## Confidence scorecard
 
@@ -141,10 +143,11 @@ A “no” with insufficient evidence means I would withhold clearance. A journe
 | Missing outcomes and sampling weights | no | B1 experimental, X151 risk remains | ordinary composite support exceeds measured targets | 200k × 150 core fits | B1, EFA-056 |
 | Two-phase, case-control and replicate designs | no | targeted regression and fixed ratio checks | Design I OR support and two evidence-page defects | no | R, EFA-057, EFA-058, EFA-059 |
 | Collaborative TMLE | no | no independent coverage | search warning correct, width misdescribed, stale limits | partial | EFA-047, EFA-076, EFA-077, EFA-090 |
-| Adaptive TMLE, trial augmentation | with stated caveats | single shifted control law, experimental | model inventory, S6 learner and transformed interval wording | no | EFA-008, EFA-015, EFA-018, EFA-086 |
+| Adaptive TMLE, trial augmentation | with stated caveats | single shifted control law, experimental | model inventory, S6 learner and transformed interval wording | 600 × 20 cold, path lengths overstated | EFA-008, EFA-015, EFA-018, EFA-086, EFA-109 |
 | Conditional and EP learners | with stated caveats | one arm pair, experimental | explicit pair needed | linear contrast 1M × 100 and 100k × 1,000 L0, EP 1M × 300 | B2 |
 | Riesz estimation | no | arm count unavailable on checked call | guide conflicts with result and planning call | no | EFA-007, EFA-072 |
 | Stochastic, shift and incremental policies | no | shift pilot and fixed policy comparisons | support ignores shift size and density resolution on T21 | shift and incremental 1M × 100 and 100k × 1,000 L0 | EFA-033, EFA-035 |
+| Exposure ranking | with stated caveats | order and retention checks only | budget note lacks candidate scope | 3,000 × 100 cold, 2,000 fits | EFA-110 |
 | Learned rules, ranking and targeting curves | no | fold value and score checks, gain uncertainty invalid through 300k | candidate order changes adjusted p-values | 1M × 300 | EFA-017, B2 |
 | Dose-response and continuous MSM | no | [Fresh confirmation](external-follow-up-audit/R-dose-F6-results.md) 93.28% and 94.01% coverage of supported pointwise 95% intervals | warnings name other points, band labels and historical figures can mislead | no | EFA-021–023, EFA-031, EFA-032, EFA-107 |
 | Mediation | no | matched blocks and ratios under two registered laws | inconsistent ratio labels and invalid recovery advice | 1M × 100 and 100k × 1,000 L0 | EFA-010, EFA-041, EFA-042 |
@@ -436,6 +439,8 @@ bash briefs/short.sh long-sn-read "$DEPOSIT" "$REV"
 **Independent review.** The [refutation](external-follow-up-audit/reviews/X165-refute.md) checked targets, conditioning, refusals and the prior evidence. Its [independent recount](external-follow-up-audit/runs/R-long-confirm165/recount.jsonl) reproduced all four counts and both cutoffs from the saved attempts. The [first review](external-follow-up-audit/reviews/X165-first.md) explains the nuisance objection. For the second law, a [fresh reviewer](external-follow-up-audit/reviews/SN-glm-refute.md) verified the mean specifications and selection argument. The [independent GCP recount](external-follow-up-audit/runs/R-sn-main/recount.jsonl) matched both decisions on the saved sample. The two laws have separate declarations. No estimates or draws were pooled.
 
 **Related.** [X165-F10](library-audit-2026-12-06/findings/X165-F10.md), residual risk after the floor. EFA-016 covers a different coding that bypasses identification checks.
+
+The [fixed public replay](external-follow-up-audit/reviews/R-serious-result.md) returned seven rows, including the four archived estimates. All four estimates, SEs and intervals agree at six printed decimals. The comparator incorrectly required exactly four rows and exited 1. Full-precision checks and mutations for this draw did not run.
 
 ---
 
@@ -885,6 +890,8 @@ print(fit.summary(), fit.to_frame())
 
 **Separate confirmation at 25 covariates.** At the first stage, 4,704/5,000 covered (.9408, MCSE .00334). Its lower-tail probability .001970 met the [confirmation rule](external-follow-up-audit/briefs/E-plus-confirm.md). On the [independent sample](external-follow-up-audit/runs/E-plus-confirm/read.jsonl) 18,798/20,000 covered (.9399, MCSE .00168, exact 99% interval .93544–.94415). All 20,000 were supported and issued. No Python warning was recorded. The exact lower-tail probability under .95 was 1.0753 × 10⁻¹⁰, below .001. The RMS reported SE was .9593 times the empirical SD. The [review](external-follow-up-audit/reviews/E-plus-confirm-challenge.md) keeps this smaller shortfall separate from the four direct alarms. An [independent GCP recount](external-follow-up-audit/runs/E-plus-confirm/recount.jsonl) matched all 16 reader records and checked both sides of the 18,902-hit decision cutoff. The stages were kept separate and the bias decision was confined to stage one.
 
+The [fixed replay](external-follow-up-audit/reviews/R-serious-result.md) matched the archived first draw and confirmed the distinction between the printed warning and the export.
+
 ---
 
 ### EFA-055: Supported intervals cover 90.04% when treatment benefits are concentrated in a few sites
@@ -915,6 +922,8 @@ print(fit["ate"].support, fit["ate"].ci, fit.summary())
 **Impact and suggested fix.** Analysts may overstate precision for the effect across a population of sites. Qualify the support claim and validate the interval across distributions of site-level effect heterogeneity. Preserve the existing size caveats. These experiments identify no replacement numerical floor.
 
 **Review.** The [study report](external-follow-up-audit/E-stress-plus-main-results.md), [independent challenge](external-follow-up-audit/reviews/E-plus-challenge.md) and [recount](external-follow-up-audit/runs/E-plus-main/recount.jsonl) distinguish this failure from cluster-level treatment assignment and dominant-cluster defects. No additional site sample was triggered.
+
+The [fixed replay](external-follow-up-audit/reviews/R-serious-result.md) matched the first draw, including the few-cluster explanation. Its interval covers .06. The coverage decision uses the registered study.
 
 ---
 
@@ -4739,6 +4748,96 @@ Only the historical fixed-allocation ATT ratio was primary. Its 99% interval was
 
 ---
 
+### EFA-109: The adaptive trial plan counts a full grid for every final lasso path
+
+- **Severity:** S3
+- **Confidence:** confirmed
+- **Lens:** scale
+- **Area:** POINT
+- **Component:** `TrialATE`, `AdaptiveTMLEMethod`, `planned_fits().notes`
+- **Location:** [src/cleverly/estimators/atmle_result.py:1087–1095](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/estimators/atmle_result.py#L1087-L1095) says “penalty paths of 100 penalties each”.
+
+**What is wrong.** Both previews say the solver takes 60 paths of 100
+penalties each. Both ran 60 paths. Only the 50 inner-fold calls took 100
+grid points each. Every all-row path took between one and seven.
+
+**Why it is wrong.** The [serial solver](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/estimators/atmle.py#L2029-L2046)
+passes the grid to each inner fold and `grid[: index + 1]` to the
+all-row fit after selecting the penalty. Independently, a [zero maximum](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/estimators/atmle.py#L597-L604)
+gives a singleton grid and skips the serial inner loop. This second case
+is a source qualification only.
+
+**Reproduction.** The recorded [trial assignment](external-follow-up-audit/briefs/R-res-early.md)
+from the audit directory was `bash briefs/short.sh res-early-trial "$REV" trial` at plans pin
+`418d5715d59ff8f35f7aecdbc266e605ee5564fc`. Compare the plan with `resources.path_counts` in
+[midcodes](external-follow-up-audit/runs/R-res-early/midcodes.jsonl) and
+[midcat](external-follow-up-audit/runs/R-res-early/midcat.jsonl). In order, each group starts with
+five 100s. The sixth entries are `4,4,1,3,7,1,3,1,6,1` for codes and
+`3,1,1,1,1,2,1,1,1,2` for categories. Those give 5,031 and 5,014 points in total, against the implied 6,000. The [hook](external-follow-up-audit/probes/R/res_early.py#L381-L393)
+records the length of the grid passed to each call. The solver slice
+independently explains the short entries.
+
+**Impact.** A user estimating the work after cross-validation would budget
+for a full grid at every final fit. The records establish an inaccurate
+solver description. They show no discrepancy in planned learner counts,
+no factor-of-two error in total fit count and no effect on the estimate.
+
+**Suggested fix.** State the maximum numbers of paths and grid points,
+and say that each all-row path stops at its selected penalty.
+
+**Related.** [X154-F2](library-audit-2026-12-06/findings/X154-F2.md)
+concerned an expensive solver with no advance description. A description
+now exists. The remaining wording defect can be checked without timing it.
+
+---
+
+### EFA-110: The exposure ranking plan leaves its per-candidate memory note unlabelled
+
+- **Severity:** S4
+- **Confidence:** confirmed
+- **Lens:** scale
+- **Area:** COND
+- **Component:** `rank_exposures_plan(...).notes` with multiple candidates
+- **Location:** [src/cleverly/exposure_ranking.py:1885–1894](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/exposure_ranking.py#L1885-L1894) passes each candidate plan to `builder.absorb`. In [src/cleverly/_planned_fits.py:1822–1824](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/_planned_fits.py#L1822-L1824) the rows get a scope but the notes pass through as `self.note(text)`.
+
+**What is wrong.** The 100-candidate plan shows one memory note beginning
+“The fit is predicted to need about 13.0 MiB” and describes a check before
+the first learner. It never identifies this as one candidate's point fit.
+The aggregate plan gives `peak_bytes=None`.
+
+**Why it is wrong.** The [point-fit note](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/estimators/_memory.py#L740-L760)
+describes that fit's own allocations above prepared data. The ranking
+planner [omits the retention switch](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/exposure_ranking.py#L1763-L1772)
+because it does not change the fit count. The builder [collapses identical notes](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/_planned_fits.py#L1733-L1742).
+The remaining sentence has lost its scope. The [large-runs guide](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/user-guide/rank-exposures.md#large-runs)
+separately explains the storage that accumulates across candidates.
+
+**Reproduction.** The recorded [ranking assignment](external-follow-up-audit/briefs/R-res-early.md)
+from the audit directory was `bash briefs/short.sh res-early-rank "$REV" rank`
+at plans pin `418d5715d59ff8f35f7aecdbc266e605ee5564fc`. Read the `plan`
+and `rank` stages of [rank3keep0](external-follow-up-audit/runs/R-res-early/rank3keep0.jsonl) and
+[rank3keep1](external-follow-up-audit/runs/R-res-early/rank3keep1.jsonl). Both report 13,624,200
+bytes above prepared data for 435 columns and ten folds. The outputs keep
+zero versus 100 fits. To verify scope independently of RSS, trace
+`engine._planned_fits(candidate_data)` into `absorb` and compare the
+candidate-specific rows with the unqualified note. The two arms deliberately
+call the same planner. Identical notes alone would be expected.
+
+**Impact.** Readers can mistake a candidate's check for protection against
+the full ranking's peak, especially with default retention. This is an
+ambiguity in the public preview. The planner promises fit counts and
+reports them correctly. Its note excludes learner workspace, and the RSS
+figures do not establish a bad candidate prediction or failed guard.
+
+**Suggested fix.** Label the note as a per-candidate check and say that
+the ranking's retained results and joint adjustment require separate memory.
+
+**Related.** [X160-F2](library-audit-2026-12-06/findings/X160-F2.md)
+concerned retention of an entire design for every candidate. The present
+issue is the scope of the preview, independent of that implementation.
+
+---
+
 ## Scale-envelope table
 
 For eight numeric routes, the primary measurements below use the [dedicated Linux ladder](external-follow-up-audit/H-L0-results.md#direct-measurements). L0 fits on five selected columns after receiving the full input. Each row gives the warm overhead slopes across n at 100 columns and across p at 100k rows. All eight reached both axis endpoints. For three with an additional joint endpoint the table gives its peak. Elsewhere the two peaks follow the two sizes in order. Read each GB figure as sampled absolute fit RSS in decimal units and the accompanying multiple as the rise above that repeat’s baseline divided by design bytes. This ratio cannot establish how many arrays coexisted. Plan agreement refers to learner counts, with separate cold and warm times in the linked records. Scope is limited to the specified target, learner and visit counts.
@@ -4751,7 +4850,8 @@ The [algorithm derivations](external-follow-up-audit/H-theory.md) give the dimen
 | CV, other means and ratios | training and scoring by fold and arm | — | — | — | unjudged | — |
 | Missing outcomes / weighted / clustered | add response fits, weighted row sums and group reduction | — | 200k × 150 core fits | — | unjudged | EFA-003 |
 | Two-phase, case-control, replicate weights | design passes, multiply by number of full refits when requested | — | — | — | unjudged | — |
-| DR-TMLE, collaborative TMLE, adaptive trial augmentation | reduced regressions, candidate searches and validation folds multiply fitting | — | adaptive trial n=2,200 journey, C-TMLE preflight at 100k x 100 | — | C-TMLE guide overstates width | EFA-008, EFA-047 |
+| DR-TMLE, collaborative TMLE, adaptive trial augmentation | reduced regressions, candidate searches and validation folds multiply fitting | — | adaptive trial n=2,200 journey, C-TMLE preflight at 100k x 100 | — | C-TMLE guide overstates width, trial 75/75 learner fits | EFA-008, EFA-047, EFA-109 |
+| Exposure ranking | repeated point fits, retained outputs and joint adjustment | — | [3,000 × 100 cold](external-follow-up-audit/R-res-early-pilots.md) | process 358 / 409 MB discard / keep | 2,000 / 2,000 in each | EFA-110 |
 | Linear conditional contrast | nuisance fits plus projection in basis width J | 1.050 / 0.191 | 1M × 100 and 100k × 1,000 L0 | 2.43 GB, 1.642× and 2.32 GB, 1.500× | 6 planned and observed | — |
 | EP | nuisance fits plus targeting, dense basis nJ | — | 1M × 300 | 7.55 GiB tree peak | 8/8 EP fits | — |
 | Direct Riesz dictionaries | tensor basis J^d entries per row if fully expanded | — | — | — | unjudged | EFA-007 |
@@ -5557,11 +5657,11 @@ Run `python -B external-review/external-follow-up-audit/probes/R/variants.py` fo
 | X152-F1 | Related checks 24 passed, full replay unverified | Unverified | — |
 | X152-F2 | Complete-outcome recoding passed. Original p09 with missing outcomes pending | Weighted 1/2 and 10/11 coding agreed on the checked inputs | — |
 | X152-F4 | Related checks 19 passed, full replay unverified | No failure in related tested in-sample and cross-fitted cases | — |
-| X153-F1 | [Pilot](external-follow-up-audit/R-scale-pilot-results.md) At 5k x 20 the path held 21 entries. Larger sizes open | Disabled eviction restored 211 with identical estimate and counts | — |
+| X153-F1 | [Cold pilots](external-follow-up-audit/R-res-early-pilots.md) Ordered and greedy paths at 5k × 20 held 21 entries each, with and without cross-fitting. Larger sizes open | [Disabling eviction](external-follow-up-audit/R-scale-pilot-results.md) restored 211 with identical estimate and counts | — |
 | X153-F2 | [Seed-1 pair](external-follow-up-audit/R-search-results.md) Greedy warned before the first learner, 1,579,750 search fits | Ordered stayed below the threshold, 8,875 search fits. Guide miscounts levels | EFA-047 |
-| X153-F8 | [Pilot](external-follow-up-audit/R-scale-pilot-results.md) No targeted fit or submodel retained on the small path | Larger attribution open | — |
+| X153-F8 | [Cold pilots](external-follow-up-audit/R-res-early-pilots.md) No targeted fit or submodel retained at 5k × 20 | Cache and path share backing arrays in all four. Larger attribution open | — |
 | X154-F1 | [Pilot](external-follow-up-audit/R-scale-pilot-results.md) The 10k x 100 selection refused before a learner at 601.7 GiB predicted | [Integer codes](external-follow-up-audit/R-res-early-fixed-results.md) cut 127,082 bias columns to 10,898. First learner reached, then deliberate stop | — |
-| X154-F2 | [Pilot](external-follow-up-audit/R-scale-pilot-results.md) 600 x 10 returned a finite experimental result after 75 of 75 calls | 1k x 20 still open | — |
+| X154-F2 | [Cold pilots](external-follow-up-audit/R-res-early-pilots.md) 600 × 20 codes and categories completed 75/75 learner fits each | Solver used 50 full grids and ten short prefixes in each. 1k × 20 open | EFA-109 |
 | X154-F6 | Related checks 1 passed, full replay unverified | Unverified | — |
 | X155-F1 | [Pilot](external-follow-up-audit/R-scale-pilot-results.md) Plan and fit refused 1,073,741,825 columns | Contrast also refused. [Narrow mean and contrast](external-follow-up-audit/R-res-early-fixed-results.md) both planned and fitted | — |
 | X155-F2 | [Pilot](external-follow-up-audit/R-scale-pilot-results.md) Both refused the declared 5,764,802-column tensor | Same refusal within a sieve. [Two-factor controls](external-follow-up-audit/R-res-early-fixed-results.md) fitted both ways | — |
@@ -5587,7 +5687,7 @@ Run `python -B external-review/external-follow-up-audit/probes/R/variants.py` fo
 | X159-F4 | [p14_duplicate_terms](external-follow-up-audit/runs/R-policy/collision.jsonl) refused the duplicate `a:b`. | Binary Y also refused. Renaming the raw column retained seven terms, including `a.b` 0.781057 and `a:b` 0.031114. | — |
 | X159-F5 | Related checks 1 passed, full replay unverified | Unverified | — |
 | X159-F6 | [Harness point-bin-bin](external-follow-up-audit/runs/R-policy/withheld.jsonl) reported both coefficients via frame and summary, with an empty split-spread mapping on withheld repeats. | One and three splits and the separate x1 reconstruction reported. The TMLE control showed both spread entries. | — |
-| X160-F2 | [Pilot](external-follow-up-audit/R-scale-pilot-results.md) 25 and 50 retained fits peaked at 13.9 and 16.5 designs. 100 candidates open | Discarding fits gave identical results and peaks of 4.3 and 5.8 designs | — |
+| X160-F2 | [Cold pilots](external-follow-up-audit/R-res-early-pilots.md) 3k rows, 100 retained fits peaked at 409 MB vs 358 MB discarded. Larger repeat open | All ranking triples agree. No attribution to design copies | EFA-110 |
 | X161-F1 | Related checks 2 passed, full replay unverified | No failure in related two- and three-arm rule design checks | — |
 | X161-F5 | [p11_frozen](external-follow-up-audit/runs/R-policy/frozen.jsonl) reproduced 0.558215 exactly in order with either fold setting. All six reorders refused before any observed logistic fit. | One changed W1 value refused. Removing the binding on a copy allowed reversal, giving 0.453285 and ten observed fits, as many as the in-order control. | — |
 | X162-F1 | [p02_labels](external-follow-up-audit/runs/R-policy/derived.jsonl) gave matching experimental natural ratios 1.562028 (1.415403–1.723843). All other originally unmeasured result-method cases read experimental. | Yes, interventional ratios without Z and direct shared helpers. Reverse natural ratio experimental. Measured risk ratio with Z supported through both routes. | EFA-041, EFA-042 |
@@ -5667,7 +5767,7 @@ Run `python -B external-review/external-follow-up-audit/probes/R/variants.py` fo
 | [G](external-follow-up-audit/G.md) | Binary point ATE, benchmark, negative controls, E-value and [tilt example](external-follow-up-audit/briefs/G-iquit.md) | refutation guide and point calibration study | [4,100 trials](external-follow-up-audit/G-results.md) completed. Limited untied reassignment evidence. [Two band designs](external-follow-up-audit/G-band-fixed-results.md) and [independent reproduction](external-follow-up-audit/reviews/G-density-refute.md) test scope only. [Two additional null screens](external-follow-up-audit/G-band-main-results.md) completed 1,250 trials each. [401(k)](external-follow-up-audit/G-pension-results.md) and [catheterization](external-follow-up-audit/briefs/G-rhc-diagnostic.md) comparisons use distinct fits or archived predictions. |
 | [H1](external-follow-up-audit/H1.md) | Point timing and RSS, fit counts, repeated fit equality, [numeric L0 axes and joint point fit](external-follow-up-audit/H-L0-results.md) | CatBoost pilot, [complexity derivations](external-follow-up-audit/H-theory.md), journey families | L1 ladder, simultaneous mediation buffers, additional families and thread audit. |
 | [H2](external-follow-up-audit/H2.md) | Two-node LTMLE and survival [L0 axes and joint fits](external-follow-up-audit/H-L0-results.md), combined point assessment with call profile and independent timing, [66 post-fit pilots](external-follow-up-audit/H-post-pilot-results.md) at 10,000 rows | Post-fit cached operations and plotting | All 66 counts matched. The work may change on 40 routes. No pilot segment spans two sizes. Larger measurements, L1 panels, growing histories, joint post-fit costs and refit campaign. |
-| [R](external-follow-up-audit/R.md) | [116 earlier IDs](external-follow-up-audit/reviews/R-open-0406.md), including the promoted clustered comparison. Fixed reproductions, controls, resource and sampling checks | 686 targeted cases mapped to 85 of the original 115 IDs | See [policy cases](external-follow-up-audit/R-policy-results.md) and [sampling checks](external-follow-up-audit/R-primary-results.md). The [27 late cold checks](external-follow-up-audit/R-res-late-pilot-results.md) are pilots. The [cluster variance comparison](external-follow-up-audit/R-F6-results.md) excludes the pilot. The [dose recount](external-follow-up-audit/runs/R-dose/recount.jsonl#L28) reconciles 64,000 draws. Other replays remain in progress. Large memory cells and repeated-sampling laws would need separate execution and review. |
+| [R](external-follow-up-audit/R.md) | [116 earlier IDs](external-follow-up-audit/reviews/R-open-0406.md), including the promoted clustered comparison. Fixed reproductions, controls, resource and sampling checks | 686 targeted cases mapped to 85 of the original 115 IDs | See [policy cases](external-follow-up-audit/R-policy-results.md) and [sampling checks](external-follow-up-audit/R-primary-results.md). [Eight early pilots](external-follow-up-audit/R-res-early-pilots.md) include two [reviewed](external-follow-up-audit/reviews/R-res-early-challenge.md) preview issues. The [27 late cold checks](external-follow-up-audit/R-res-late-pilot-results.md) are pilots. The [cluster variance comparison](external-follow-up-audit/R-F6-results.md) excludes the pilot. The [dose recount](external-follow-up-audit/runs/R-dose/recount.jsonl#L28) reconciles 64,000 draws. Other replays remain in progress. Large memory cells and repeated-sampling laws would need separate execution and review. |
 
 [Calculation script](external-follow-up-audit/probes/H1/summarize.py) and [timing summaries](external-follow-up-audit/runs/H1/summary.txt) reproduce the elapsed-time and memory slopes.
 
