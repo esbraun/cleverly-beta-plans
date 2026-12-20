@@ -1,0 +1,26 @@
+{"case": "drift25", "stage": "start", "s": 0.0, "group": "fixed", "address_ceiling": 17179869184, "tree_ceiling": 21474836480}
+{"case": "drift25", "stage": "warnings", "s": 4.6977, "phase": "setup", "count": 0, "distinct": []}
+{"case": "drift25", "stage": "data", "s": 4.6978, "rss": 261459968, "available": 32697229312}
+{"case": "drift25", "stage": "expected", "s": 4.6979, "intervals": 25, "targets": "two arms by four fixed horizons", "memory": "check live carryover, phase peaks and total separately"}
+design n x 101 float64: 24.2 MB
+{"case": "drift25", "stage": "warnings", "s": 5.3709, "phase": "data", "count": 0, "distinct": []}
+{"case": "drift25", "stage": "fit", "s": 5.3712, "rss": 372170752, "available": 32592101376}
+
+SurvivalDRTMLE: 68 s, traced peak 337 MB (13.9 designs)
+  mechanism: live at start 27 MB, peak above start 39 MB, live at end 57 MB, peak before it 28 MB
+  fit_hazards: live at start 57 MB, peak above start 71 MB, live at end 69 MB, peak before it 57 MB
+    paper_view: live at start 117 MB, peak above start 112 MB, live at end 149 MB, peak before it 129 MB
+    target_drift: live at start 161 MB, peak above start 41 MB, live at end 178 MB, peak before it 168 MB
+    target_drift: live at start 161 MB, peak above start 67 MB, live at end 182 MB, peak before it 178 MB
+    target_drift: live at start 162 MB, peak above start 111 MB, live at end 186 MB, peak before it 182 MB
+    target_drift: live at start 162 MB, peak above start 168 MB, live at end 190 MB, peak before it 186 MB
+    paper_view: live at start 162 MB, peak above start 112 MB, live at end 194 MB, peak before it 190 MB
+    target_drift: live at start 168 MB, peak above start 41 MB, live at end 186 MB, peak before it 194 MB
+    target_drift: live at start 169 MB, peak above start 67 MB, live at end 190 MB, peak before it 186 MB
+    target_drift: live at start 169 MB, peak above start 111 MB, live at end 194 MB, peak before it 190 MB
+    target_drift: live at start 169 MB, peak above start 168 MB, live at end 198 MB, peak before it 194 MB
+  run_drift: live at start 69 MB, peak above start 129 MB, live at end 95 MB, peak before it 69 MB
+{"case": "drift25", "stage": "drift", "s": 73.5441, "phases": [["mechanism", 26.539084, 38.627903, 56.647378, 28.108508], ["fit_hazards", 56.647295, 71.185545, 68.707227, 56.647423], ["  paper_view", 117.158097, 111.704609, 149.140818, 129.161601], ["  target_drift", 161.179494, 40.62197, 178.440271, 167.939515], ["  target_drift", 161.398336, 67.01819, 182.324507, 178.441716], ["  target_drift", 161.683308, 111.471467, 186.257854, 182.32611], ["  target_drift", 162.016955, 167.941554, 190.254647, 186.259683], ["  paper_view", 162.413864, 111.703849, 194.395998, 190.256624], ["  target_drift", 168.414247, 40.732154, 185.709464, 194.396086], ["  target_drift", 168.668709, 67.017648, 189.594022, 185.711304], ["  target_drift", 168.953252, 111.471378, 193.526823, 189.595742], ["  target_drift", 169.286417, 167.939742, 197.522525, 193.528963], ["run_drift", 68.707892, 128.818213, 95.218229, 68.70898]], "traced": 337226159.0}
+{"case": "drift25", "stage": "warnings", "s": 73.5444, "phase": "fit", "count": 0, "distinct": []}
+{"case": "drift25", "stage": "resources", "s": 73.5446, "phases": {"setup": {"rss": 261459968, "pss": 258276352, "threads": 3, "children": 0, "count": 17}, "data": {"rss": 394952704, "pss": 392833024, "threads": 6, "children": 0, "count": 6}, "fit": {"rss": 708444160, "pss": 706467840, "threads": 6, "children": 0, "count": 1060}}, "counters": {}, "sampler_alive": true, "peak_self": 708444160}
+finished drift25
