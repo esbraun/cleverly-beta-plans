@@ -1,0 +1,19 @@
+begin bca aafd64606630fabbc2c7f0a25ada24eee5810dc2
+X164-F3 expect matching BCa intervals, bootstrap labels and gaps <=1e-10. Historical 'fast path' means ordinary dispatch, which may fall back.
+source q04_step_bound_bca 18ac9d52d4dde8171e44a18825313faf4f572121 ((1, 12), (14, 16), (20, 37))
+source discrete_law_longitudinal_horizon bfba69c5c9d46b4ad6049e87b0d41046ea2e6740 all
+source longitudinal_horizon_plans 1139df6ad90b5f7e8395de9777d7ef5dd4cea350 all
+fast path
+                   estimand       psi  bootstrap_std_err  bootstrap_ci_lower  bootstrap_ci_upper bootstrap_support bootstrap_interval  bootstrap_z0  bootstrap_acceleration
+0           ey_regimen[low]  0.591666           0.034834            0.520995            0.657422      experimental                bca     -0.083652               -0.002498
+1          ey_regimen[high]  0.704291           0.047122            0.612366            0.828719      experimental                bca      0.167894               -0.025576
+2  ate_regimen[high vs low]  0.112625           0.055606            0.001747            0.271280      experimental                bca      0.083652               -0.012211
+materialized refit
+                   estimand       psi  bootstrap_std_err  bootstrap_ci_lower  bootstrap_ci_upper bootstrap_support bootstrap_interval  bootstrap_z0  bootstrap_acceleration
+0           ey_regimen[low]  0.591666           0.034834            0.520995            0.657422      experimental                bca     -0.083652               -0.002498
+1          ey_regimen[high]  0.704291           0.047122            0.612366            0.828719      experimental                bca      0.167894               -0.025576
+2  ate_regimen[high vs low]  0.112625           0.055606            0.001747            0.271280      experimental                bca      0.083652               -0.012211
+n_failed 0 0
+draws max difference 5.551115123125783e-16 keys 3 lengths [60]
+std_errors max difference 2.7755575615628914e-17 keys 3 lengths [60]
+finished bca
