@@ -3847,7 +3847,7 @@ For “always”, `ci_lower` and `ci_upper` are 0.572349 and 0.706380. The exper
 
 ## Scale-envelope table
 
-The [algorithm derivations](external-follow-up-audit/H-theory.md) give the dimensions, paper sections and equations behind the estimator rows. These are grouped estimates of algorithmic work. For unmeasured methods the entries are planning dimensions only. A dash means unavailable. Journey sizes describe functional checks. Only the timed cells below have process-level measurements. Negative slopes for cached or short operations reflect noise and order effects. No hardware limit is inferred from them.
+The [algorithm derivations](external-follow-up-audit/H-theory.md) give the dimensions, paper sections and equations behind the estimator rows. The [post-fit derivations](external-follow-up-audit/H-post-theory.md) distinguish reading cached summaries, making fresh calculations, refitting and drawing figures. These are grouped estimates of algorithmic work. For unmeasured methods the entries are planning dimensions only. A dash means unavailable. Journey sizes describe functional checks. Only the timed cells below have process-level measurements. Negative slopes for cached or short operations reflect noise and order effects. No hardware limit is inferred from them.
 
 | method or tool | natural complexity (n, p, own dims) | measured overhead exponent n / p | largest completed cell (n x p, learner) | peak RSS and design copies there | documented envelope agrees? | finding |
 | --- | --- | --- | --- | --- | --- | --- |
