@@ -47,8 +47,9 @@ X216 through X221 for EFA-033 through EFA-038 at report 71154cb5136.
 [PR #1745](https://github.com/esbraun/cleverly-beta-plans/pull/1745) merged
 X222 through X227 for EFA-039 through EFA-044 at report 2b5193422aa.
 [PR #1746](https://github.com/esbraun/cleverly-beta-plans/pull/1746) merged
-X228 and X229 for EFA-045 and EFA-046 at report f566821c734. All 46 queued.
-Next X230, order 213. Check current plans main first.
+X228 and X229 for EFA-045 and EFA-046 at report f566821c734. [PR #1747](https://github.com/esbraun/cleverly-beta-plans/pull/1747)
+merged X230 for EFA-047 in report b17aff86b41. All 47 queued.
+Next X231, order 214. Check current plans main first.
 
 - The interrupted work is preserved at 2ecef9f4e98. G.md supersedes G-startup.md.
   Keep Windows, [first Linux replay](runs/R-cloud/) and [independent witness](reviews/R/)
@@ -145,6 +146,13 @@ Next X230, order 213. Check current plans main first.
   [Pilot results](R-scale-pilot-results.md) and 17 backups verified through 9d69820c602. Worker and disk removed.
   [Seed-1 warning pair](briefs/R-search-warning.md) released at
   0390efa74a0c731b1832f2aefd92ae5638c79467. No seed-0 repeats.
+  [Results](R-search-results.md) at ff5fea9072d. Three packets verified, worker
+  and disk removed. Warning present for greedy only. Guide discrepancy EFA-047.
+  [Early fixed](briefs/R-res-early.md) cleared 8 cases only at
+  418d5715d59ff8f35f7aecdbc266e605ee5564fc. All further pilots held.
+  [Mid assignments](briefs/R-res-mid.md) eight bounded groups approved after
+  guard and cutoff remediation at 251857bbd2d5599d0267abddac1e5afbc23a1aac.
+  [Late cases](briefs/R-res-late.md) need independent review before dispatch.
   Check stage records and stderr even on zero exit. The original rank
   instrumentation starts after planning. No planning peak conclusion.
   [X158 excluded dose pilot](briefs/R-dose-release.md) approved at
@@ -174,7 +182,10 @@ Next X230, order 213. Check current plans main first.
   at 0bc12a44e9e2fdcda41dd8d7fdd9bdd5878dbd74. Two verified backups. Worker and
   disk removed. Independent review released learn-mid (16 cells, started at
   19:22 Pacific) and light-wide (38 cells, 19:29 Pacific) from this commit on separate 3-hour
-  workers. See [scale decisions](H-ladder-results.md). No edge or joint release
+  workers. Light-wide exited zero, 39 backups, machine and disk removed.
+  [Light readout](briefs/H-axis-summary.md) ready at ab52b41473bfc07e443fcac20af31a74db772ece
+  with all 70 L0 statuses zero. Learn-mid 12 of 16 verified at 20:34 Pacific.
+  See [scale decisions](H-ladder-results.md). No edge or joint release
   without the [midpoint check](briefs/H-ladder-mid-review.md) and review.
 - [Longitudinal pilot](briefs/R-long-sampling-pilot.md) approved at
   9a2998a7e749f1e996e971a58821367f5ae463e3. Completed all 176 attempts, 178
@@ -188,7 +199,11 @@ Next X230, order 213. Check current plans main first.
 - [X182 bounds](briefs/R-bounds-pilot.md) approved for the 30 excluded attempts only
   at 0390efa74a0c731b1832f2aefd92ae5638c79467.
   Include the archived X182/probes in addition to the audit in the plans checkout.
-  Check all 33 events and read flags and issuance per auto cell. No smoke or production yet.
+  Pilot completed at 115fc9ba1ea, 33 records and two verified backups,
+  worker and disk removed. **Failed support gate** despite 30 issued intervals.
+  All auto and autoomit fits are experimental on effective arm size.
+  Preserve pilot. Supplemental positive-control design pending independent review.
+  No smoke or production release.
 - [Core diagnostics](F-core-results.md) ran once at
   2b1df93d1b2ecfddcb53a351298dcab71af63505 and finished at d9b5b7793b2.
   Two verified backups, worker and disk removed. Keep both variance misses
@@ -202,6 +217,8 @@ Next X230, order 213. Check current plans main first.
   [Pension converter](briefs/G-worked.md#conversion-recovery) needs pandas before
   any fit. Run only pension-reader for this example, same estimation environment.
   Share the lease with [the authors' RHC results check](briefs/G-rhc.md).
+  Assignment pension-reader approved for collection at 98628fc7eefa99b1514479157693c3ea917e0b21,
+  started at 20:34 Pacific. Review optimizer flags, grid, crossings and controls.
 - [Post-fit smoke](briefs/H-post-pilot.md) independently approved at
   2b1df93d1b2ecfddcb53a351298dcab71af63505, two hours. Only five cold
   cells. Review before the 66 pilot cells or heavy L1 refutations. The remaining fixed replays, notebook and

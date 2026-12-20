@@ -7,7 +7,7 @@ stage=$HOME/r-late
 mkdir -p "$out"
 mkdir "$stage" "$stage/harness"
 declare -A limits=(
-    [control]=45 [dr]=150 [drplus]=360
+    [control]=45 [dr]=150 [drminus]=120 [drplus]=360
     [pointplan]=120 [point]=240 [swapglm]=120 [swapentry]=120
     [lp100]=90 [lp355]=150 [gamma]=360 [tilt]=120 [complete]=90
     [redraw]=180 [arms]=180 [matched]=120
@@ -15,7 +15,7 @@ declare -A limits=(
     [reassign]=240 [codes]=240 [small]=240
     [five]=360 [three]=300 [trace]=240 [split]=210 [long]=240
 )
-order=(control dr drplus pointplan point swapglm swapentry lp100 lp355 gamma tilt complete
+order=(control dr drminus drplus pointplan point swapglm swapentry lp100 lp355 gamma tilt complete
        redraw arms matched separate benchmark anchor reassign codes small five three trace split long)
 selected=$3
 [[ $selected =~ ^[a-z0-9]+(,[a-z0-9]+)*$ ]] || exit 64
