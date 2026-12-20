@@ -1103,6 +1103,10 @@ Trial at cf773fcfd56 completed both cases, three verified packets, VM and disk g
 
 [Grouped pilot 1a](briefs/H-grouped-1a.md) has [passed re-review](reviews/H-grouped-1a-preflight.md). Clear only scale-grouped-1a-a 6600 at 797fdd36643ec836e791cc39135fe9f7f470b32f, two hours with at least 6,720 seconds remaining at invocation. No earlier grouped or h1a prefix. Require fresh private, budget, fleet and guard checks. Prepare must pass and upload before the six keys in order. Hold on first discrepancy.
 
+### 20 Dec, 06:01 Pacific · dose resource checks
+
+[Gate review](reviews/R-res-early-dosecheck.md) at e0b291b4e17. All 11 packets verified, no survivors, worker and disk deleted. Five 100k default refusals and five first-entry stops at 17 bins. No completion claim. Check the advice for the density term separately. Fresh prefix clear. Authorize only the six named 3k dose pilots of [the brief](briefs/R-res-early.md) at 418d5715d59ff8f35f7aecdbc266e605ee5564fc, one hour under the usual checks. No large, explicit study or warm extensions. [Final serious challenge](reviews/serious-final-challenge.md) retains all three S1 decisions and the failed SNMM comparator.
+
 ## Outstanding
 
 [Coverage review through EFA-048](reviews/protocol-gaps.md) distinguishes
