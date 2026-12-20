@@ -680,6 +680,15 @@ case "$job" in
         test ! -s runs/R-sn-main/recount.stderr ;;
     long-*) source probes/R/long.sh ;;
     policy-*) source probes/R/policy.sh ;;
+    res-late-warnings)
+        mkdir runs/R-swap-warning
+        for cell in uncapped capped; do
+            file="runs/R-swap-warning/$cell"
+            one "warn-$cell" "$file" 90 -I probes/R/swap_warnings.py "$cell"
+            test -z "$(git -C "$root" status --porcelain)"
+            test "$(cat "$file.status")" = 0
+            test "$(wc -l < "$file.jsonl")" = 6
+        done ;;
     res-late-*) source probes/R/res_late.sh ;;
     res-early-*) source probes/R/res_early.sh ;;
     rmid-*) source probes/R/res_mid.sh ;;
