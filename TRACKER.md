@@ -12,8 +12,8 @@ never change.
 
 ### External follow-up audit (priority, 2026-12-19)
 
-The [reviewed report](https://github.com/esbraun/cleverly-beta-plans/blob/b3aa1ab116fd62aebbbdff149ef343ff9557c993/external-review/external-follow-up-audit-findings.md)
-has 100 confirmed findings. Each has one [open row](#open-rows) with its original EFA ID, evidence,
+The [reviewed report](https://github.com/esbraun/cleverly-beta-plans/blob/1cf74d377ae03676b728c61bbbae41751b0ffdc0/external-review/external-follow-up-audit-findings.md)
+has 102 confirmed findings. Each has one [open row](#open-rows) with its original EFA ID, evidence,
 first step and acceptance criteria. Claim unowned rows in this order, ahead of feature work.
 Independent rows can proceed in parallel. Keep X151's existing assignment and study decisions.
 
@@ -23,7 +23,7 @@ All rows in this table are priority audit work. Each open row lists severity, fi
 | --- | --- |
 | S1 critical | X184–X186, X199, X207, X216–X221, X224, X231, X237–X240, X264, X271, X273–X274, X276 |
 | S2 major | X187–X190, X202–X203 |
-| S3 moderate | X191–X197, X200–X201, X204–X206, X208–X215, X222–X223, X225–X226, X228–X230, X232–X236, X241–X247, X251, X255, X258–X260, X262–X263, X265–X267, X269–X270, X272, X275, X277–X279, X281–X282 |
+| S3 moderate | X191–X197, X200–X201, X204–X206, X208–X215, X222–X223, X225–X226, X228–X230, X232–X236, X241–X247, X251, X255, X258–X260, X262–X263, X265–X267, X269–X270, X272, X275, X277–X279, X281–X282, X284–X285 |
 | S4 minor | X198, X227, X248–X250, X252–X254, X256–X257, X261, X268, X280, X283 |
 
 Confirm each finding against current main before changing anything. Follow the
@@ -250,6 +250,8 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 264 | X281 [Correct missingness tilt interval guidance](rows/X281/scope.md) | S3 EFA-098 docs queued | none | Compare the API text with the targeted path. |
 | 265 | X282 [Carry tilt interval status into exports](rows/X282/scope.md) | S3 EFA-099 fix queued | none | Trace the reading into each exported row. |
 | 266 | X283 [Describe noise added at each visit](rows/X283/scope.md) | S4 EFA-100 fix queued | none | Check both longitudinal noise settings. |
+| 267 | X284 [Explain clustered survival evidence and degrees of freedom](rows/X284/scope.md) | S3 EFA-101 fix queued | none | Compare the X54 reason with the measured arm. |
+| 268 | X285 [Correct the two clustered evidence captions](rows/X285/scope.md) | S3 EFA-102 docs queued | none | Trace the shared template. |
 
 ## Study queue
 
@@ -266,7 +268,7 @@ Items 82 and 83 are R comparator runs left by rows X2 and X5, which closed on Py
 
 ## IDs
 
-Next free: **X284**, **F44**, **Fix-22**, queue **84**, row order **267**. Take the next one and bump
+Next free: **X286**, **F44**, **Fix-22**, queue **84**, row order **269**. Take the next one and bump
 this line in the same plans PR.
 
 ## Log
@@ -278,3 +280,4 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-12-19: Added independently verified sparse SNMM evidence with correctly specified nuisance means to X231. No change in priority or row count.
 - 2026-12-20: Queued X248–X280 (231–263) for EFA-065–097. X221 now includes G32.
 - 2026-12-20: Queued X281–X283 (264–266) for EFA-098–100.
+- 2026-12-20: Queued X284–X285 (267–268) for EFA-101–102. Extended X221 to four survival rows.
