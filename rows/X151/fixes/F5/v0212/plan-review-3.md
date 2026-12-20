@@ -270,3 +270,27 @@ All are in the reviewer's scratchpad. They are short and listed here in outline.
   equal10 J = 10. `_targeted_draw` takes 1.196 of 1.456 s.
 - Ledger: `red_cells.CLAIMS["X151-F5"]` counted by study, kind and J. Timing:
   `tests/canonical/few_cluster_{floor_stacked,floor_tmle,point_estimands}/pilot-timing.csv`.
+
+## Remediation (plan rev 4)
+
+| finding | adopted or rejected | section changed | reason, where not adopted as written |
+| --- | --- | --- | --- |
+| M3-1 | adopted, redesigned | 5.2, 5.3, 5.8, 7, 9 (O-1), 10 | Measured (`probes/timing4.py`, about 2 core-minutes): a `drtmle_known` fit is 0.75 s plain and 3.56 s an option on a strata law, with targeting 84-95% of it. A strata draw with both options is 7.7 s before replays. Known-g families do not need a replay at all: R1s does not calibrate a declared mechanism, and their SE is identical with calibration on and off (`known_check.py`, ratio exactly 1). So `drtmle_known` costs one fit a draw. Strata `drtmle_known` runs dev-only at four J (saves 19). Re-costed from the measured times: C about 62 (cap 70), step 5 about 113 (cap 130), descoped about 79 (cap 92). Descoping now has four steps (about 33 saved). Past the last step C does not start and O-1 returns to Eric; during the run every block stops at its cap |
+| M3-2 | adopted | 4.2, 5.5 | Fail only if the one-sided 95% upper bound of shown coverage, pooled over J per estimand, is below 0.94; each J is reported. At pooled n of 1,200-1,800: P(fail) under 0.001 at a true 0.95, and 0.84-0.95 at 0.92 |
+| S3-1 | adopted | 4.3, 5.2 | Count floor at c = 2 (1 − 2A + B < 1/2): labelled, with m and df held at c = 2. The block C shift is quantified with `cshift.py`. At b = 0 the median SE rises 7.7-11.6% at J = 4, 3.7-5.3% at J = 6, and 2% or less at J ≥ 10. c < 2 occurs on 1-9% of J = 4 fits |
+| S3-2 (a) | adopted | 4.3, 5.2, 5.3 | The witness uses c_S ≈ 10; `W_heavy` is designed with c_S of 8-15 |
+| S3-2 (b) | adopted | 4.3 | The count floor holds the clustered df at 1 or more |
+| S3-2 (c) | adopted as a bound | 4.3, 5.2, 10 | The cap is called a conservative bound, like the factor, which also applies to the whole variance. 5d reports s_R and c_S/s_R². Switching to the derived df alone, while m stays a bound, would be inconsistent, and both together would narrow every interval with no evidence read yet |
+| S3-2 (d) | adopted | 4.3 | A contrast's df is capped at the minimum c_S over its arms (a bound); the Satterthwaite combination is reported |
+| S3-3 constant weights | adopted | 4.3, 5.2 | Weights that are all equal read as unweighted, with an invariance witness. The scope of the unweighted cap is now a **selection candidate** ("weighted fits" or "every fit"), as the coordinator asked, not a card |
+| S3-3 weighted clustered | adopted | 4.3, 5.2, 5.6 | Inside the cap's scope the clustered term is K1 whatever the shape, with a mutation witness |
+| S3-4 | adopted | 5.2 | 2,000 noise draws, ratio of means against E[JK]/E[HC0] = 1.0560 on a linear fluctuation. The tolerance is 0.001, about 5 Monte Carlo SEs, so a correct implementation passes with probability above 1 − 1e-6 |
+| S3-5 | adopted | 2, 5.3 | Cost corrected to 4-5 core-hours. The jackknife is still not fitted: no candidate selects it, and a free unpaired forecast is named. The disposition of any key still red after step 7 (re-declare or route by the S-6 rule) is declared in section 2 for every Regen key |
+| S3-6 | adopted | 5.3 | S′ and W replay six variants including k1. C and H replay raw, k1, k5 and k10 on estimated families, and none on known-g ones. The cost is counted |
+| S3-7 | adopted | 5.3, 5.4, 5.5, 5.6 | Every clause of each owning verdict is read, including I6's two-sided coverage (0.92, 0.98); c_S is recorded on block H; a red clears only if every clause forecasts at least 0.90 |
+| m3-1 | adopted in the body | 4.1 | "To first order" is stated in 4.1, which also says O-5's label means it so. The O-5 card text is unchanged, because it is out with Eric and this finding does not change its consequence |
+| m3-2 | adopted | 4.3 | ℓ, q, A, B and c_S written out, with cluster sums |
+| m3-3 | adopted | 5.2 | The data are held fixed and `FEW_CLUSTER_THRESHOLD` is toggled; tolerance 0.5%, while K0's jump of about 3% fails it |
+| m3-4 | adopted | 5.3 | C-b reports the binary kinds from its fits |
+| m3-5 | adopted | 5.6 | I1 counts once per J-band |
+| m3-6 | adopted | 5.3, 5.8 | The C-b ladders are used in the cost |
