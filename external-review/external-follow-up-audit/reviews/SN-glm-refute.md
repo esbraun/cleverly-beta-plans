@@ -33,9 +33,11 @@ manifest, no holds and a complete terminal record. The [environment](../runs/wav
 records Debian 12 x86_64, Python 3.13.18 and cleverly 0.2.11.
 
 I reviewed the committed readout and code without running any probes.
-The [independent recount](SN-glm-recount.py) is ready for the
-[coordinator's GCP verification](../briefs/R-sn-glm-recount.md).
-Require matching results before marking independent reproduction complete.
+The coordinator ran the [independent recount](SN-glm-recount.py) on
+[GCP](../briefs/R-sn-glm-recount.md) at 1f99fa71f55. All four
+[records](../runs/R-sn-main/recount.jsonl) at 92c024f95d8 agreed.
+Both hit counts, the five split refusals, h and b matched. The command
+finished with zero status, empty stderr and two verified packets.
 It authenticates the readout, ordered compressed ledger and both sets
 of chunk logs, verifies all IDs, counts, split refusals and issuance,
 then counts only the two full tail endpoints from public limits.

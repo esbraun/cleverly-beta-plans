@@ -270,7 +270,8 @@ All 50 queued. Next X234, order 217. Check current plans main first.
   removed. [Both direct alarms](R-sn-main-results.md) support EFA-048, no 4R.
   [Independent refutation](reviews/SN-glm-refute.md) agrees. Separate approved
   [recount](briefs/R-sn-glm-recount.md) at 1f99fa71f551c401708311d358c95d78aa92973f.
-  Check four records, then update EFA-048 and X231 with this stronger witness.
+  Recount at 92c024f95d8 agreed on all four records. Both packets verified.
+  EFA-048 updated. Add this stronger witness to X231.
   [Structural assessment](R-sn-assess-results.md) completed 8f0d2dcf49b,
   13 records, all controls pass, two packets verified and worker removed.
   X164 q05-a started at 21:22 Pacific after independent review. [Readout](briefs/R-long-read164.md) cleared
@@ -340,7 +341,9 @@ All 50 queued. Next X234, order 217. Check current plans main first.
 [Coverage review through EFA-048](reviews/protocol-gaps.md) distinguishes
 assigned work from outstanding checks. Review wording and known support
 table references refreshed after that pass. Additional scope reconciliation
-assigned, revised D review in progress. [New E pilot](briefs/E-stress-plus-pilot.md)
+assigned. Revised [D inventory](briefs/D-scope.md) approved and
+released as support-scope-next at 2bef0129a72411107793d8d12c3645bf6ee461e7.
+Require five tables plus logs and environment. Inspect join exceptions. [New E pilot](briefs/E-stress-plus-pilot.md)
 released at fecf373d55ba5f71f7bef21ad6962b082fc4e462. Result a0c4be4215c,
 75 records, all 64 regular and seven boundary checks completed. Both packets
 verified, worker and disk removed. No main release until reviewed worker and separate authorization.

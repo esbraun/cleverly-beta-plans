@@ -2,7 +2,7 @@
 
 **Extend [EFA-048](../external-follow-up-audit-findings.md#efa-048-two-supported-snmm-intervals-undercover-when-a-rare-cell-just-clears-the-information-floor), S1.** At n=2,000, the supported 95% pointwise intervals covered **14,922/15,995 (93.29%)** for the first blip and **14,908/15,995 (93.20%)** for the second blip's A1 modifier. Both signal directly under the [prospective rule](R-sn-correct.md). No further sample is triggered. Under this extreme law the estimated chance of getting an interval at all is **0.06823%**. Each issued estimate carried a learner-rate caveat. No fit emitted a Python warning.
 
-This is the stronger witness for the finding because all population nuisance means belong to the fitted GLM classes. The evidence concerns **finite-sample coverage among issued fits**. Its scope is one law, split procedure, sample size and coding. It leaves the asymptotic theory, the cause of the shortfall and performance at scale unresolved. Independent findings review is separate from the worker and reader checks below.
+This is the stronger witness for the finding because all population nuisance means belong to the fitted GLM classes. The evidence concerns **finite-sample coverage among issued fits**. Its scope is one law, split procedure, sample size and coding. It leaves the asymptotic theory, the cause of the shortfall and performance at scale unresolved. A [fresh review](reviews/SN-glm-refute.md) corroborated this interpretation. The [independent GCP recount](runs/R-sn-main/recount.jsonl) matched the full inventory and both primary decisions.
 
 ## Decision and observed precision
 
