@@ -48,8 +48,9 @@ X216 through X221 for EFA-033 through EFA-038 at report 71154cb5136.
 X222 through X227 for EFA-039 through EFA-044 at report 2b5193422aa.
 [PR #1746](https://github.com/esbraun/cleverly-beta-plans/pull/1746) merged
 X228 and X229 for EFA-045 and EFA-046 at report f566821c734. [PR #1747](https://github.com/esbraun/cleverly-beta-plans/pull/1747)
-merged X230 for EFA-047 in report b17aff86b41. All 47 queued.
-Next X231, order 214. Check current plans main first.
+merged X230 for EFA-047 in report b17aff86b41. [PR #1749](https://github.com/esbraun/cleverly-beta-plans/pull/1749)
+merged X231 for EFA-048 in report b578c944de6. All 48 queued.
+Next X232, order 215. Check current plans main first.
 
 - The interrupted work is preserved at 2ecef9f4e98. G.md supersedes G-startup.md.
   Keep Windows, [first Linux replay](runs/R-cloud/) and [independent witness](reviews/R/)
@@ -241,12 +242,23 @@ Next X231, order 214. Check current plans main first.
   The namespace contained only the first X165 assignment before this release.
   Completed all 320 chunks of 50, dual hashes and 18 packets verified.
   Reader assigned long-confirm-read165 at 6284121a22d22dea27841d4446852b2cfca3a3f6.
-  Inspect three refusal flags before interpretation. No further r04b study.
+  Fresh results at fd9fa9880b0. All five refusal flags across both looks
+  match training-fold refusals. [Independent review](reviews/X165-refute.md)
+  and [exact recount](runs/R-long-confirm165/recount.jsonl) at b87882b3357 confirm both alarms.
+  Both readouts verified and workers removed. See [EFA-048](R-long-X165-results.md). No further r04b study.
   Separate [correct-nuisance pilot](briefs/R-sn-pilot.md) approved at
   97078bd7fa8a7ff34dea9854fade22b388ddc5b1 for 64 excluded attempts only.
+  Cleared at ab4c9c808ae. Two packets verified, worker removed.
+  [Separate main](briefs/R-sn-main.md) and [interface check](briefs/R-sn-assess.md)
+  independently cleared at cfe7b784d25767c2b1d0fadeb103c307d7453608.
+  Dispatcher 0d433120d142aeff1ff13f2baa0c9f7337209f7a. First stage only.
+  Collect 360 chunks, then reconcile before readout. No previous GLM assignment.
   X164 q05-a started at 21:22 Pacific after independent review. [Readout](briefs/R-long-read164.md) cleared
   at 9485887b67f only after all eight deposits. Check component controls independently.
-  Inspect X164 q05-a throughput before its next range.
+  X164 q05-a complete at e135472af3d, 200 matched hashes, 2,400 returns,
+  no inspection flags. About 23 min overall, peak 3,393,216 KiB, 1.5 MiB
+  snapshot spool, 37 verified packets, worker and disk removed.
+  Released q05-b only, same SHA, 200:400, two hours, started 21:49 Pacific.
   Separate interpretation, confirmation and recovery review.
 - [X182 bounds](briefs/R-bounds-pilot.md) approved for the 30 excluded attempts only
   at 0390efa74a0c731b1832f2aefd92ae5638c79467.
@@ -258,7 +270,11 @@ Next X231, order 214. Check current plans main first.
   d3163b6e94e86328f1248fd1da1f72c420abcbd8. Expect 14 records, two supported auto
   returns, four warnings on tight only. [Observed exactly](R-bounds-pilot-results.md#paired-eligibility-checks)
   at c0f36a849f1. Two backups verified, worker and disk removed.
-  No smoke or production release.
+  [Revised excluded pilot](R-bounds-next-pilot-results.md) at
+  f6d0fe474f72f583ca272ad484a44ab2836e27de, 200 attempts at 646dddda0de,
+  two packets verified, worker and disk removed. Revised operational gate
+  passed, zero supported issues. Cleared for separate no-fit smoke only.
+  Check both similarly named files separately. No production release.
 - [Core diagnostics](F-core-results.md) ran once at
   2b1df93d1b2ecfddcb53a351298dcab71af63505 and finished at d9b5b7793b2.
   Two verified backups, worker and disk removed. Keep both variance misses
@@ -285,6 +301,7 @@ Next X231, order 214. Check current plans main first.
   A [distinct pension example](briefs/G-pension-fixed.md) cleared at
   382b3d0c7dc49e8041a4b9dd02f85e8fd19c887e. Keep in-sample TMLE arithmetic
   separate from the five-split reference and the retained refusal.
+  Released pension-fixed, one hour.
 - [Post-fit smoke](briefs/H-post-pilot.md) independently approved at
   2b1df93d1b2ecfddcb53a351298dcab71af63505, two hours. Only five cold
   cells. Review before the 66 pilot cells or heavy L1 refutations. The remaining fixed replays, notebook and
