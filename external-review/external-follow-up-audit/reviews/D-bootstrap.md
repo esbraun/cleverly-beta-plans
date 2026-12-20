@@ -1,6 +1,6 @@
 # Independent review of the T01.binary percentile bootstrap
 
-Pin `e42b72ba6b8aea7dde178f4c02ab8eb85654a62e`. Preliminary verdict **retain as a new S1 validity finding, likely pending independent GCP reproduction**. The defect is the scope of the bootstrap interval's own label. The audit explicitly includes this case in §§3, 6 and 9. No claim about measured undercoverage, the original estimate or the analytic interval follows from this check.
+Pin `e42b72ba6b8aea7dde178f4c02ab8eb85654a62e`. **D-002 / EFA-024 confirmed. Retain as a new S1 validity finding.** The independent GCP run reproduced an affirmative support label for a 95% percentile interval based on three usable refits. The audit explicitly includes unmeasured configurations in §§3, 6 and 9. This finding is limited to the bootstrap interval's own label. The probe does not measure undercoverage or establish any defect in the original estimate or analytic interval.
 
 ## Evidence and attempts to refute
 
@@ -18,6 +18,15 @@ From the pinned library root with the sibling plans checkout, run
 PYTHONPATH="$PWD" .venv/bin/python ../efa-plans/external-review/external-follow-up-audit/reviews/D-bootstrap.py
 ```
 
-One sample with seed 18633, fit seed 18634. This is a label check with a measured reference configuration, so no Monte Carlo error estimate applies. Expect B=200 to retain support and B=3 to be refused, marked experimental, or presented as a diagnostic. Check warnings, support limits, exported fields and displayed names for any contrary qualification. Independent GCP output pending.
+The [independent GCP output](../runs/evidence/bootstrap-review.jsonl) records one fresh sample with seed 18633 and fit seed 18634. This is a label check with a measured reference configuration, so no Monte Carlo error estimate applies.
+
+| Requested and usable refits | Expected | Exported bootstrap support | Percentile 95% CI |
+| --- | --- | --- | --- |
+| 3 | Refuse, mark experimental or present as diagnostic | supported | [0.269295, 0.336320] |
+| 200 | supported | supported | [0.260555, 0.374235] |
+
+Both calls returned `T01.binary`, empty limits, zero failures and `diagnostic=False`. The three-draw limits agree with direct interpolation to rounding. Both summaries report the count and warn about using the training rows for evaluation. Neither warns about insufficient draws. The estimate (0.313) and analytic interval ([0.251, 0.371]) agree across calls. Both lists of captured Python warnings were empty.
+
+The [separate options check](../runs/evidence/options.jsonl) found the same ATE bootstrap label at 3, 20 and 200 refits. Its three-refit risk-ratio control returned `experimental` for the bootstrap while preserving `supported` for the estimate. That control confirms the family restriction works and distinguishes the two labels. Earlier X164-F1 and X164-F3 concerned the longitudinal fast path ignoring `ratio_trim` and `step_bound`, respectively. Neither is needed for this result.
 
 **Remedy.** Condition bootstrap support on sufficiently many usable draws for the requested tails, with a documented evidence basis. At very low counts, withhold the interval or publish a diagnostic range with the reason. Leave the analytic interval unchanged.

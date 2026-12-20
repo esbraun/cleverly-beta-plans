@@ -48,7 +48,7 @@ Expected a diagnostic label, warning about insufficient refits or refusal. Obser
 
 **Suggested fix.** Check the usable count for each percentile interval against its measured setting and flag or withhold inadequate intervals without changing the Wald label.
 
-**Related.** X164-F1 concerns how units are resampled. X164-F3 concerns BCa settings. X181-F3 concerns a different level argument. Here three successful ordinary refits use the default 95% level.
+**Related.** X164-F1 and X164-F3 concern longitudinal bootstrap shortcuts that ignored `ratio_trim` and `step_bound`, respectively. X181-F3 concerns a different level argument. Here three successful ordinary refits use the default 95% level.
 
 ## Support-label scope table
 

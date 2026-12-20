@@ -341,7 +341,7 @@ Expected a diagnostic label, warning about insufficient refits or refusal. Obser
 
 See the [independent review](external-follow-up-audit/reviews/D-bootstrap.md) and [fixed reference comparison](external-follow-up-audit/runs/evidence/bootstrap-review.jsonl).
 
-**Related.** X164-F1 concerns how units are resampled. X164-F3 concerns BCa settings. X181-F3 concerns a different level argument. Here three successful ordinary refits use the default 95% level.
+**Related.** X164-F1 and X164-F3 concern longitudinal bootstrap shortcuts that ignored `ratio_trim` and `step_bound`, respectively. X181-F3 concerns a different level argument. Here three successful ordinary refits use the default 95% level.
 
 ---
 
