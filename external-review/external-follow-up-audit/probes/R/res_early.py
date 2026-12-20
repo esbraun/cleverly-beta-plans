@@ -98,6 +98,10 @@ groups["warm"] = {
     for name, (_, family, src, params) in groups["large"].items()
     if src not in {"greedy", "cache", "paths"}
 }
+groups["projectionwarm"] = {
+    name + "warm": (cap, *groups["projection"][name][1:])
+    for name, cap in (("inter30n10", 480), ("linear70n10", 240))
+}
 task, group, arg = sys.argv[1:]
 if task == "manifest":
     subset = list(groups[group]) if arg == "all" else arg.split(",")
@@ -418,6 +422,84 @@ def diagnostic_hooks():
         return ns["build"]
 
 
+def projection_payload(result, width, label):
+    model = result.nuisance.effect_modification
+    curves = [e.influence_curve for e in result.estimates.values()]
+    arrays = [model.design, *curves]
+    if (model.design.shape != (10000, width) or len(curves) != width
+            or any(a.shape != (10000,) for a in curves)
+            or any(a.dtype != np.float64 or not (a.flags.c_contiguous or a.flags.f_contiguous)
+                   for a in arrays)):
+        raise RuntimeError("unexpected projection storage")
+    spans = sorted((a.ctypes.data, a.ctypes.data + a.nbytes) for a in arrays)
+    disjoint = all(b <= c for (_, b), (c, _) in zip(spans, spans[1:]))
+    separate = not any(np.shares_memory(a, result.data.covariates) for a in arrays)
+    log("payload", label=label, terms=model.n_terms, estimates=len(curves),
+        basis=model.design.nbytes, influences=sum(a.nbytes for a in curves),
+        disjoint=disjoint, separate_from_covariates=separate)
+    if not disjoint or not separate:
+        raise RuntimeError("cannot add overlapping payloads")
+    return {name: e.psi for name, e in result.estimates.items()}
+
+
+def projection_scans(result, test):
+    # Separate mechanistic check, after all native timings. No changes to the fit.
+    model = result.nuisance.effect_modification
+    cls = type(model)
+    original = cls.intercept_columns
+    for reuse in (False, True):
+        reads = scans = 0
+        saved = None
+
+        def observed(self):
+            nonlocal reads, scans, saved
+            if self is not model:
+                return original.fget(self)
+            reads += 1
+            if not reuse or saved is None:
+                scans += 1
+                saved = original.fget(self)
+            return saved
+
+        try:
+            cls.intercept_columns = property(observed)
+            with stage("single_scan" if reuse else "count_scans"):
+                answer = result.heterogeneity_test()
+        finally:
+            cls.intercept_columns = original
+        log("scans", reuse=reuse, reads=reads, scans=scans, intercepts=saved,
+            named=model.terms.count("(intercept)"), identical=answer == test)
+
+
+def projection_budgets(ctx, width, expected):
+    # The archived route does not forward the memory budget. Change only these
+    # extra control calls, keeping the original warm workload entirely intact.
+    from cleverly.estimators import _memory
+    text = patch(read("projection.py"), "outcome_by_arm=True,",
+                 "outcome_by_arm=True, max_memory_bytes=budget,")
+    for budget in (37735199, 37735200):
+        ns = {"__name__": "budget_control", "budget": budget}
+        exec(compile(text, "archive/projection.py", "exec"), ns)
+        before = attempts
+        previous = len(learners.read_logs(str(logs)))
+        with stage(f"budget_build{budget}"):
+            workload = ns["build"](ctx)
+            plan = workload.plan()
+        log("budget_plan", budget=budget, fits=plan.total_fits, exact=plan.exact,
+            notes=plan.notes, attempts=attempts-before)
+        try:
+            with stage(f"budget_fit{budget}"):
+                result = workload.fit()
+        except _memory.PointMemoryError as exc:
+            log("budget_refusal", budget=exc.budget, predicted=exc.predicted, message=str(exc))
+        else:
+            actual = projection_payload(result, width, budget)
+            log("budget_return", budget=budget, identical=actual == expected)
+            del result
+        log("budget_calls", budget=budget, attempts=attempts-before,
+            **learners.summarize_calls(learners.read_logs(str(logs))[previous:]))
+
+
 def route():
     spec, builder = configure()
     config = spec["data"]
@@ -446,6 +528,11 @@ def route():
     if row == 159:
         k = opts_route["k"]
         width = 1 + k + (0 if opts["linear"] else k*(k-1)//2)
+    if group == "projectionwarm":
+        log("projection_expected", law=truth.law, terms=width, df=width-1,
+            fits_each=30, post_calls=0, test_slower_than_fit=not opts["linear"],
+            predicted=37735200, retained_bytes=16*width*len(frame),
+            intercept_scans=[width+1, 1], identical=True)
     log("denominator", historical=design, comparison=8 * width * len(frame))
     original = learners._InstrumentedBase._fit
     def first(self, *args, **kw):
@@ -468,7 +555,7 @@ def route():
             searches=plan.searches, peak_bytes=plan.peak_bytes)
     if learners.read_logs(str(logs)):
         raise RuntimeError("unexpected learner call before fit")
-    for index in range(4 if group == "warm" else 1):
+    for index in range(4 if group in ("warm", "projectionwarm") else 1):
         with stage(f"fit{index}"):
             start = time.time()
             result = workload.fit()
@@ -488,6 +575,14 @@ def route():
             report = workload.report(result)
         log("report", index=index, rows=len(report), text=str(report)[:3000],
             estimates=report.to_dict("records") if row in (150, 157) else None)
+        if group == "projectionwarm":
+            test = report[1]
+            log("wald", index=index, statistic=test.statistic, df=test.df, p_value=test.p_value,
+                post_calls=len(learners.read_logs(str(logs)))-len(calls), attempts=attempts)
+            if index == 3:
+                expected = projection_payload(result, width, "native")
+                projection_scans(result, test)
+                log("scans_end", calls=learners.summarize_calls(learners.read_logs(str(logs))))
         if row == 160:
             log("rank", count=len(result.kept_fits),
                 entries=[(r.candidate, r.estimate.psi, r.adjusted_pvalue) for r in result.entries])
@@ -498,6 +593,8 @@ def route():
         del result, report, calls, window
         learners.CALLS.clear()
         gc.collect()
+    if group == "projectionwarm" and not opts["linear"]:
+        projection_budgets(ctx, width, expected)
 
 
 if __name__ == "__main__":
