@@ -1147,6 +1147,25 @@ Independent [receipt review](reviews/H-post-R1-receipts.md) and [reader control 
 
 Authorize the [first read](briefs/H-post-final.md) on complete immutable snapshot f2c30ed327c0958cebc8db998ab8377a2c6362b8, job scale-routes-hfinal-r1-a, argument r1, launcher efa-hfinal-r1-a, one hour subject to fresh guards. Expect 680 lines. No additional post-fit timing before read and review. The independent warm projection experiment has been reserved separately and reduces the remaining additional H2 timing allowance to seven hours.
 
+## 06:50 Pacific · Riesz disposition and fixed replays
+
+R-120 and R-121 now EFA-113 (S2 unused fold storage) and EFA-114
+(S3 exact optimizer forecast) at f2c30ed327c. [Review](reviews/R-riesz-result.md)
+retains the unfinished call and warning. All final fits converged. #175
+returned its two rows with zero child exit and nonzero supervisor exit.
+Preserved and reconciled both, no retry. VM and disk removed. X296–X297
+merged via #1777 at d673a932b14d38c6b1ffb6eb3210664803dcd5d7.
+114 findings through that batch.
+
+Warm projection #183 completed at e1384b89617 with three verified packets,
+zero exits, VM and disk removed. [Independent review](reviews/R-projection-result.md)
+supports R-123 and R-124. [Historical A](R-historical-a-results.md)
+through quick supports R-125 for the error message alone. Map deposited,
+shift in progress on #32. #65 through survival. #178 R1 route read
+dispatched at f2c30ed327c. Keep 42 hours for remaining assignments,
+three for readers and pricing and at most seven for additional H2 timing.
+No H2 repeats or combined run released yet.
+
 ## Outstanding
 
 [Coverage review through EFA-048](reviews/protocol-gaps.md) distinguishes
