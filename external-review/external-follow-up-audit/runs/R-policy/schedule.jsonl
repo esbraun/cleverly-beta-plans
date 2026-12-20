@@ -1,0 +1,19 @@
+plans f55556a2965f1573cf894fb939a75c0ee28a5b03 task schedule
+source _law b06dba3372b5e6ee89f4b7aed75ad54d911dcb0b all
+X159-F3 expect only the ep-cate schedule supported. Integer and constant five should agree and zero should give a constant curve.
+source p13_schedule_label da1021c7e8ad5d8fceb19d7554a7289122220d8a ((1, 11), (13, 30))
+size=5                                     experimental  curve at -0.5, 0, 0.5: [0.614 1.092 1.262]
+lambda n: 5                                experimental  curve at -0.5, 0, 0.5: [0.614 1.092 1.262]
+lambda n: 0                                experimental  curve at -0.5, 0, 0.5: [0.991 0.991 0.991]
+lambda n: 3 (ep-cate value at 1,500 only)  experimental  curve at -0.5, 0, 0.5: [0.626 1.032 1.37 ]
+ep-cate schedule                           supported     curve at -0.5, 0, 0.5: [0.626 1.032 1.37 ]
+truth at -0.5, 0, 0.5: [0.75, 1.0, 1.25]
+expect experimental when wrong only at 1500
+source p13_schedule_label da1021c7e8ad5d8fceb19d7554a7289122220d8a ((25, 29),)
+schedule zeroed at 1500                    experimental  curve at -0.5, 0, 0.5: [0.991 0.991 0.991]
+The registered EP studies measure one schedule, 3 + floor(log2(n / 1000)) terms per component (3, 4 and 5 at 1,000, 2,000 and 4,000 rows), and this declared schedule gives other sizes.
+expect experimental when wrong only at 2000
+source p13_schedule_label da1021c7e8ad5d8fceb19d7554a7289122220d8a ((25, 29),)
+schedule zeroed at 2000                    experimental  curve at -0.5, 0, 0.5: [0.626 1.032 1.37 ]
+The registered EP studies measure one schedule, 3 + floor(log2(n / 1000)) terms per component (3, 4 and 5 at 1,000, 2,000 and 4,000 rows), and this declared schedule gives other sizes.
+finished schedule
