@@ -147,6 +147,7 @@ case "$job" in
         test "$(cat runs/R-dose/smoke.status)" = 0 ;;
     rmain-x164-*) export R_DEST="$dest"; exec "$py" -B -u probes/R/long_sampling_panel_worker.py "$root" "$SECONDS" "$@" ;;
     rmain-x165-confirm-a) export R_DEST="$dest"; exec "$py" -B -u probes/R/long_confirm165_worker.py "$root" "$SECONDS" "$@" ;;
+    rmain-x165-glm-a) export R_DEST="$dest"; exec "$py" -B -u probes/R/sn_main_worker.py "$root" "$SECONDS" "$@" ;;
     rmain-x165-*) export R_DEST="$dest"; exec "$py" -B -u probes/R/long_sampling_worker.py "$root" "$SECONDS" "$@" ;;
     rmain-*) source briefs/R-windows.sh ;;
     scope) source briefs/scope.sh ;;
@@ -251,6 +252,14 @@ case "$job" in
         one long-recount165 runs/R-long-confirm165/recount 180 -I reviews/X165-recount.py
         test "$(cat runs/R-long-confirm165/recount.status)" = 0
         test ! -s runs/R-long-confirm165/recount.stderr ;;
+    long-sn-assess)
+        mkdir runs/R-sn-assess
+        one long-sn-assess runs/R-sn-assess/assess 180 reviews/X165-assess.py
+        test "$(cat runs/R-sn-assess/assess.status)" = 0
+        test ! -s runs/R-sn-assess/assess.stderr ;;
+    long-sn-read)
+        one long-sn-read runs/R-sn-main/read 720 -I probes/R/sn_main_read.py "$2" "$3"
+        test "$(cat runs/R-sn-main/read.status)" = 0 ;;
     long-*) source probes/R/long.sh ;;
     policy-*) source probes/R/policy.sh ;;
     res-late-*) source probes/R/res_late.sh ;;
