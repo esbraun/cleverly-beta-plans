@@ -12,16 +12,16 @@ never change.
 
 ### External follow-up audit (priority, 2026-12-19)
 
-The [reviewed report](https://github.com/esbraun/cleverly-beta-plans/blob/a47660fd6e62b20189223073414177dce0fcf9cc/external-review/external-follow-up-audit-findings.md)
-has 55 confirmed findings. Each has one [open row](#open-rows) with its original EFA ID, evidence,
+The [reviewed report](https://github.com/esbraun/cleverly-beta-plans/blob/2b621e23df028c3d7227ffcf80efda099ff1534b/external-review/external-follow-up-audit-findings.md)
+has 59 confirmed findings. Each has one [open row](#open-rows) with its original EFA ID, evidence,
 first step and acceptance criteria. Claim unowned rows in this order, ahead of feature work.
 Independent rows can proceed in parallel. Keep X151's existing assignment and study decisions.
 
 | priority | rows in order | work |
 | --- | --- | --- |
-| S1 critical | X184–X186, X199, X207, X216–X221, X224, X231, X237–X238 | Wrong survival risks, rare-cost undercoverage, unsupported targeting setting, unidentified blip, bootstrap counts, policy settings, relative effects, survival targets, mediation ratios, sparse SNMM intervals, high-dimensional in-sample inference and rare site responses |
+| S1 critical | X184–X186, X199, X207, X216–X221, X224, X231, X237–X240 | Wrong survival risks, rare-cost undercoverage, unsupported targeting setting, unidentified blip, bootstrap counts, policy settings, relative effects, survival targets, mediation ratios, sparse SNMM intervals, high-dimensional in-sample inference, rare site responses, composite targets and case-control odds ratios |
 | S2 major | X187–X190, X202–X203 | Clustered inference, sensitivity guidance, assessment cost, pipeline routing and survival replay |
-| S3 moderate | X191–X197, X200–X201, X204–X206, X208–X215, X222–X223, X225–X226, X228–X230, X232–X236 | Refutation, trials, Riesz support, refusals, input validation, ranking, learner provenance, dose bands and floor, study evidence, survival limits, clustered ATT, row citations, contrast functions, repeated bands, C-TMLE search width, CV-TMLE citations, SNMM assessment guidance and DR-TMLE evidence reporting |
+| S3 moderate | X191–X197, X200–X201, X204–X206, X208–X215, X222–X223, X225–X226, X228–X230, X232–X236, X241–X242 | Refutation, trials, Riesz support, refusals, input validation, ranking, learner provenance, dose bands and floor, study evidence, survival limits, clustered ATT, row citations, contrast functions, repeated bands, C-TMLE search width, CV-TMLE citations, SNMM assessment guidance, DR-TMLE evidence reporting, case-control verdicts and weights |
 | S4 minor | X198, X227 | Example and dose threshold rounding |
 
 Confirm each finding against current main before changing anything. Follow the
@@ -203,6 +203,10 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 219 | X236 [Reconcile DR-TMLE result tables with the registered values](rows/X236/scope.md) | priority audit · S3 · EFA-053 · fix · queued | none | Make the overview and measured values agree on the same committed cells. |
 | 220 | X237 [Protect in-sample ATE inference with many covariates](rows/X237/scope.md) | priority audit · S1 · EFA-054 · fix · queued | none | Address supported coverage of 74.38% with 250 predictors at n=500 and preserve the warning on export. |
 | 221 | X238 [Protect population ATE inference when few sites respond](rows/X238/scope.md) | priority audit · S1 · EFA-055 · fix · queued | none | Check site response heterogeneity beyond the existing effective-count and imbalance rules. |
+| 222 | X239 [Limit composite TMLE support to measured targets](rows/X239/scope.md) | priority audit · S1 · EFA-056 · fix · queued | none | Separate ordinary and guarded fits for arm levels, ratios and the additional three-arm difference. |
+| 223 | X240 [Restrict case-control ratio support by reported target](rows/X240/scope.md) | priority audit · S1 · EFA-057 · fix · queued | none | Keep Design I risk-ratio evidence separate from the odds ratio. |
+| 224 | X241 [Update case-control results from current evidence](rows/X241/scope.md) | priority audit · S3 · EFA-058 · fix · queued | none | Correct stale pass counts, ranges and extrema for the large and small studies. |
+| 225 | X242 [State case and control weights on one scale](rows/X242/scope.md) | priority audit · S3 · EFA-059 · fix · queued | none | Correct the per-control convention and explain how normalization affects the displayed weights. |
 
 ## Study queue
 
@@ -219,7 +223,7 @@ Items 82 and 83 are R comparator runs left by rows X2 and X5, which closed on Py
 
 ## IDs
 
-Next free: **X239**, **F44**, **Fix-22**, queue **84**, row order **222**. Take the next one and bump
+Next free: **X243**, **F44**, **Fix-22**, queue **84**, row order **226**. Take the next one and bump
 this line in the same plans PR.
 
 ## Log
@@ -253,3 +257,4 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-12-19: Added independently verified sparse SNMM evidence with correctly specified nuisance means to X231. No change in priority or row count.
 - 2026-12-19: Queued X234–X236 (orders 217–219) for EFA-051–053, DR-TMLE citations, high-arm warning and evidence table.
 - 2026-12-19: Queued X237–X238 (orders 220–221) for EFA-054 and EFA-055, in-sample width and rare site responses.
+- 2026-12-19: Queued X239–X242 (orders 222–225) for EFA-056 through EFA-059 and extended X221 to both weighted hazard routes.
