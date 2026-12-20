@@ -42,7 +42,7 @@ X207 and order 190 were next. Check current plans main first.
 - [Wave 1](briefs/wave.md), commit 452c5628e54. The hospital worker completed
   both [B1-1](runs/B1-1/) targets and was removed with its disk. A-1 pages are
   still assigned to one Sol-supervised worker. Never start a duplicate. Original
-  prefix 0–7 stands. Both installs now have 8–59 and 66 verified and pushed.
+  prefix 0–7 stands. Both installs now have 8–64 and 66 verified and pushed.
   Three optional PyTorch examples on page 13 per install lack that documented extra.
   Check live progress and reconcile later snapshots against runs/A-1 before reassignment.
 - [Short checks](briefs/short.md), commit 3130715f5da. Both workers completed,
@@ -69,11 +69,23 @@ X207 and order 190 were next. Check current plans main first.
   Check the exact per-index files and remote partials before any restart.
 - F evidence review ongoing. [Fixed-record probe](probes/F/evidence_replay.py)
   and [eight laws](probes/F/evidence_laws.py) await the [evidence wave](briefs/evidence.md)
-  at b6b9632b58c7504a5d33051e68f5d73ad03457bb. Use the next available slot.
+  at 5fe04d39d8232952791bab409a688cc28a4d7f23. Use the next available slot.
   Also covers page 13 with the optional extra, page 47 display differences
   and [B1-2](briefs/B1-2.md). No registered study reruns.
-- The next timing ladder is in preparation. Review the complete declaration,
-  the schedule, controls and supervisor before any new size. No active scale assignment.
+  Reviewed fixed evidence and examples at d27ec779148. The same worker will run
+  the first [R batch](R-primary.md) for X146, X147 and X149 and the excluded
+  [X151 smoke pilot](briefs/R-primary-sampling.md). Independent design review
+  approved only the pilot at c2a06779055, with all main runs held. Check raw
+  label counts and withholds before any subsequent design review. X156
+  [policy cases](probes/R/primary_policy.py) remain unstarted.
+- The [second timing ladder](briefs/H-ladder-2.md) cleared review for controls
+  and early batch only at 200b0c4459. Use 788fe1b41a00a224c0bc7f066ae5b2f068dba4b2,
+  which additionally checks environment equality, handles unique environment
+  records on replacement and requires the coordinator gate on recovery. No active
+  scale assignment. Next free slot after evidence or non-survival calibration.
+- G summaries require all 4,100 verified records. Use the commands in G-main
+  through [G-summary.sh](briefs/G-summary.sh) from a full results checkout.
+  Check nominal survival comparisons separately from screening thresholds.
 
 ## Outstanding
 
