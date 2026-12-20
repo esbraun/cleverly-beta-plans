@@ -6,7 +6,7 @@
 - PyPI version checked: 0.2.11 in A. All other probes used the pinned 0.2.11 source.
 - Machine: Windows 11 build 26300, 10 cores / 16 logical processors, 31.7 GiB RAM. Python 3.13.18, NumPy 2.5.5, pandas 3.1.2, SciPy 1.18.1, scikit-learn 1.10.0, CatBoost 1.2.10, LightGBM 4.7.0, PyArrow 26.0.1, polars 2.2.0, matplotlib 3.11.2. Native BLAS, MKL and OpenMP threads set to 1.
 - Continuation: Debian 12 x86-64, eight vCPUs, 32 GiB, one thread per numerical library. See [independent replay](external-follow-up-audit/runs/wave-hospital.txt), [hospital environment](external-follow-up-audit/runs/B1-1/packages.txt) and [pages](external-follow-up-audit/runs/wave-pages.txt) for separate package versions.
-- Time spent: approximately 1.5 hours for the first pass and 8 hours 10 minutes of continuation through 00:16 Pacific on December 20. Workstreams in progress include A, B1–B6, C, D, E, F, G, H1, H2 and R, with partial scope as recorded below.
+- Time spent: approximately 1.5 hours for the first pass and 8 hours 20 minutes of continuation through 00:27 Pacific on December 20. Workstreams in progress include A, B1–B6, C, D, E, F, G, H1, H2 and R, with partial scope as recorded below.
 
 ## Summary
 
@@ -77,6 +77,10 @@ I would not rely on a `supported` label alone for a high-stakes decision. In two
 | EFA-063 | S3 | confirmed | seam | RESULT | The adaptive IPTW adjustment summary assigns the final propensity to the one-step estimate |
 | EFA-064 | S3 | confirmed | seam | RESULT | A post-fit message suggests cross-fitting without its outcome-bound prerequisite |
 | EFA-068 | S3 | confirmed | seam | DATA | The adjustment error suggests adding an indicator while the original gap remains invalid |
+| EFA-072 | S3 | confirmed | seam | DOCS | The documented targeting group causes an untyped Riesz planning error |
+| EFA-075 | S3 | confirmed | seam | SUPPORT | Pooled DR-TMLE limits quote superseded uncertainty measurements for cells that still fail |
+| EFA-076 | S3 | confirmed | seam | SUPPORT | Four support rows retain warnings for cells that now pass |
+| EFA-077 | S3 | confirmed | seam | DOCS | Five method pages give earlier readings as current results |
 | EFA-044 | S4 | confirmed | seam | SUPPORT | Rounding makes a dose support floor appear smaller than itself |
 | EFA-013 | S4 | confirmed | seam | DOCS | Two examples print an outdated upper confidence limit |
 | EFA-065 | S4 | confirmed | seam | DOCS | The introductory assessment omits a deferred learner check |
@@ -85,10 +89,13 @@ I would not rely on a `supported` label alone for a high-stakes decision. In two
 | EFA-069 | S4 | confirmed | seam | DATA | A missing mapped assignment probability loses its column name |
 | EFA-070 | S4 | confirmed | seam | DATA | The duplicate panel key refusal omits both input column names |
 | EFA-071 | S4 | confirmed | seam | LEARN | The bound-plan refusal says every label points to a different unit |
+| EFA-073 | S4 | confirmed | seam | RESULT | The identified-effect return annotation still omits the exact-time result |
+| EFA-074 | S4 | confirmed | seam | DOCS | The quickstart understates symmetric interval coverage by one saved case |
+| EFA-078 | S4 | confirmed | seam | DOCS | The foldwise DR-TMLE guide points to a retired pilot note on the pooled row |
 
 **Finding map**
 
-E-001 → EFA-001 · D-001 → EFA-002 · C-001 → EFA-003 · A-003 → EFA-004 · G-001 → EFA-005 · H2-001 → EFA-006 · A-001 → EFA-007 · B3-001 → EFA-008 · B5-001 → EFA-009 · B6-001 → EFA-010 · C-002 → EFA-011 · G-002 → EFA-012 · A-002 → EFA-013 · B5-201 → EFA-014 · B3-201 → EFA-015 · R-101 → EFA-016 · B2-101 → EFA-017 · B3-101 → EFA-018 · C-101 → EFA-019 · H2-101 → EFA-020 · B6-101 → EFA-021 · B6-102 → EFA-022 · B6-103 → EFA-023 · D-002 → EFA-024 · F-001 → EFA-025 · F-002 → EFA-026 · F-003 → EFA-027 · D-004 → EFA-028 · D-006 → EFA-029 · R-102 → EFA-030 · R-103 → EFA-031 · R-104 → EFA-032 · D-003 → EFA-033 · D-005 → EFA-034 · D-007 → EFA-035 · D-008 → EFA-036 · D-009 → EFA-037 · D-010 → EFA-038 · D-011 → EFA-039 · D-012 → EFA-040 · R-105 → EFA-041 · R-106 → EFA-042 · R-107 → EFA-043 · R-108 → EFA-044 · R-109 → EFA-045 · R-110 → EFA-046 · R-111 → EFA-047 · R-112 → EFA-048 · D-013 → EFA-049 · R-113 → EFA-050 · D-014 → EFA-051 · D-015 → EFA-052 · D-016 → EFA-053 · E-002 → EFA-054 · E-003 → EFA-055 · D-017 → EFA-056 · D-018 → EFA-057 · D-019 → EFA-058 · D-020 → EFA-059 · D-021 → EFA-060 · D-022 → EFA-061 · C-102 → EFA-062 · C-103 → EFA-063 · E-004 → EFA-064 · A-101 → EFA-065 · A-102 → EFA-066 · A-103 → EFA-067 · C-104 → EFA-068 · C-105 → EFA-069 · C-106 → EFA-070 · C-107 → EFA-071
+E-001 → EFA-001 · D-001 → EFA-002 · C-001 → EFA-003 · A-003 → EFA-004 · G-001 → EFA-005 · H2-001 → EFA-006 · A-001 → EFA-007 · B3-001 → EFA-008 · B5-001 → EFA-009 · B6-001 → EFA-010 · C-002 → EFA-011 · G-002 → EFA-012 · A-002 → EFA-013 · B5-201 → EFA-014 · B3-201 → EFA-015 · R-101 → EFA-016 · B2-101 → EFA-017 · B3-101 → EFA-018 · C-101 → EFA-019 · H2-101 → EFA-020 · B6-101 → EFA-021 · B6-102 → EFA-022 · B6-103 → EFA-023 · D-002 → EFA-024 · F-001 → EFA-025 · F-002 → EFA-026 · F-003 → EFA-027 · D-004 → EFA-028 · D-006 → EFA-029 · R-102 → EFA-030 · R-103 → EFA-031 · R-104 → EFA-032 · D-003 → EFA-033 · D-005 → EFA-034 · D-007 → EFA-035 · D-008 → EFA-036 · D-009 → EFA-037 · D-010 → EFA-038 · D-011 → EFA-039 · D-012 → EFA-040 · R-105 → EFA-041 · R-106 → EFA-042 · R-107 → EFA-043 · R-108 → EFA-044 · R-109 → EFA-045 · R-110 → EFA-046 · R-111 → EFA-047 · R-112 → EFA-048 · D-013 → EFA-049 · R-113 → EFA-050 · D-014 → EFA-051 · D-015 → EFA-052 · D-016 → EFA-053 · E-002 → EFA-054 · E-003 → EFA-055 · D-017 → EFA-056 · D-018 → EFA-057 · D-019 → EFA-058 · D-020 → EFA-059 · D-021 → EFA-060 · D-022 → EFA-061 · C-102 → EFA-062 · C-103 → EFA-063 · E-004 → EFA-064 · A-101 → EFA-065 · A-102 → EFA-066 · A-103 → EFA-067 · C-104 → EFA-068 · C-105 → EFA-069 · C-106 → EFA-070 · C-107 → EFA-071 · A-104 → EFA-072 · A-105 → EFA-073 · A-106 → EFA-074 · D-023 → EFA-075 · D-024 → EFA-076 · D-025 → EFA-077 · D-026 → EFA-078
 
 ## Confidence scorecard
 
@@ -98,15 +105,15 @@ A “no” with insufficient evidence means I would withhold clearance. A journe
 | --- | --- | --- | --- | --- | --- |
 | Point TMLE, continuous ATE | no | coverage .640 and .740 with skew, .7438 at p/n=.5 | printed guidance omits bound requirement, width warning absent from export | partial, 300k × 100 and 100k × 300 L0 | EFA-001, EFA-054, EFA-064 |
 | Point TMLE, binary ATE | with stated caveats | .950 coverage on rare binary law, .706 on p/n=.5 with experimental warning, [X182-F5](external-follow-up-audit/R-bounds-next-main-results.md) .83900–.96650 entirely experimental | verify correction bound and percentile refit count | partial | EFA-002, EFA-024 |
-| Point CV-TMLE and DR-TMLE | no | identities and controls only | T03.binary cites a fold-targeted study. D08 misstates the role of a study and D10 misplaces a failed result | no | F, R, EFA-049, EFA-051, EFA-052, EFA-053 |
+| Point CV-TMLE and DR-TMLE | no | identities and controls only | T03.binary cites a fold-targeted study. D08 misstates the role of a study and D10 misplaces a failed result | no | F, R, EFA-049, EFA-051, EFA-052, EFA-053, EFA-075–078 |
 | Risk and odds ratios, population summaries | no | option studies evaluated ATE | RR and OR can inherit ATE support | no | EFA-034, EFA-036 |
 | ATT, ATC and clustered point fits | no | ATT .92875 and .93719 in steep tails, ATE .9004 with 26 unequal sites | text reference can crash, clustered ATT measurements omitted | no | EFA-003, EFA-030, EFA-055, X151-F16 |
 | Missing outcomes and sampling weights | with stated caveats | B1 experimental, X151 risk remains | ordinary composite support exceeds measured targets | 200k × 150 core fits | B1, EFA-056 |
 | Two-phase, case-control and replicate designs | no | targeted regression and fixed ratio checks | Design I OR support and two evidence-page defects | no | R, EFA-057, EFA-058, EFA-059 |
-| Collaborative TMLE | no | no independent coverage | search warning correct, categorical width misdescribed | partial | EFA-047 |
+| Collaborative TMLE | no | no independent coverage | search warning correct, width misdescribed, stale limits | partial | EFA-047, EFA-076, EFA-077 |
 | Adaptive TMLE, trial augmentation | with stated caveats | single shifted control law, experimental | assessment overstates checks and S6 misstates its learner | no | EFA-008, EFA-015, EFA-018 |
 | Conditional and EP learners | with stated caveats | one arm-pair pilot | explicit pair needed | no | B2 |
-| Riesz estimation | no | arm count unavailable on checked call | guide conflicts with result | no | EFA-007 |
+| Riesz estimation | no | arm count unavailable on checked call | guide conflicts with result and planning call | no | EFA-007, EFA-072 |
 | Stochastic, shift and incremental policies | no | shift pilot and fixed policy comparisons | support ignores shift size and density resolution on T21 | no | EFA-033, EFA-035 |
 | Learned rules, ranking and targeting curves | no | fold value and score pilot only | candidate order changes adjusted p-values | no | EFA-017, B2 |
 | Dose-response and continuous MSM | no | single dose pilot | band labels and stale coverage figures can mislead | no | EFA-021–023, EFA-031, EFA-032 |
@@ -115,7 +122,7 @@ A “no” with insufficient evidence means I would withhold clearance. A journe
 | Longitudinal MSM, blip and structural methods | no | unidentified blip and conditional undercoverage | recoding bypasses refusal, sparse risk absent at fit | no | EFA-016, EFA-048, EFA-050, B4 |
 | Longitudinal policies, pooled and deep models | no | fixed policy contrasts and scope table | misplaced efficiency warning and contradictory learner description | no | D, EFA-060, EFA-061 |
 | Discrete survival and competing risks | no | horizon and weighted target checks | selection advice fails, evidence overextended | pilot 10k × 100 | EFA-009, EFA-037, EFA-038 |
-| Continuous survival, competing risks and RMST | no | two supported risks can collapse to the later one | duplicate time keys | 100k × 1, four event times | EFA-014 |
+| Continuous survival, competing risks and RMST | no | two supported risks can collapse to the later one | duplicate time keys | 100k × 1, four event times | EFA-014, EFA-073 |
 | Auxiliary IPW, adaptive IPTW, g-computation, parametric g-formula | no | fixed comparisons only | incorrect forest labels and one-step explanation | no | A, EFA-062, EFA-063 |
 | Ingestion, learners and execution options | with stated caveats | checked changes of representation | label failures, misleading refusals and nested pipeline crashes | no | EFA-003, EFA-011, EFA-019, EFA-068–071 |
 | Registered evidence, eight studies | with stated caveats | 92 primary values agree within numerical precision, 61 of 62 controls distinguish the matched positive | survival table omissions and stale threshold notes | outside this check | EFA-025, EFA-026, EFA-027 |
@@ -130,7 +137,7 @@ A “no” with insufficient evidence means I would withhold clearance. A journe
 | Plots and annotations | no | checked arm direction and selected status notes | reference methods labeled TMLE | forest timed | EFA-004, EFA-021, EFA-062, B1, B5 |
 | Summaries, tables and persistence | with stated caveats | selected numeric round trips | control wording, E-value, adaptive form and cross-fitting advice | no | EFA-012, EFA-004, EFA-063, EFA-064 |
 | Contrasts, covariance and bands | no | fixed repeated-band comparisons | direct helper disagrees with fitted route, B6 drops band status | no | EFA-021–023, EFA-045, EFA-046 |
-| Documentation and installed package | no | consequential interpretation errors | partial runtime parity | no | EFA-007, EFA-013, EFA-004, EFA-005, EFA-015, EFA-065–067 |
+| Documentation and installed package | no | consequential interpretation errors | partial runtime parity | no | EFA-007, EFA-013, EFA-004, EFA-005, EFA-015, EFA-065–067, EFA-074 |
 
 ## Findings
 
@@ -3197,6 +3204,295 @@ See the [fixed checks and controls](external-follow-up-audit/C-crossings-results
 
 ---
 
+### EFA-072: The documented targeting group causes an untyped Riesz planning error
+
+- **Severity:** S3
+- **Confidence:** confirmed
+- **Lens:** seam
+- **Area:** DOCS
+- **Component:** RieszTMLEMethod, Targeting and IdentifiedEffect.planned_fits
+- **Location:** [Settings reference, Method options](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/user-guide/settings.md#L166-L171), lines 7–24,107,168–171, `src/cleverly/methods.py:3958–3963,4083–4084,4119–4172`, `src/cleverly/study.py:8937,8978–8981`, `src/cleverly/riesz/adapters.py:474`.
+
+**What is wrong.** “Each method object takes the five groups above” includes Targeting. A reader moving max_iter from a keyword to that group gets a raw exception during cost planning.
+
+**Why it is wrong.** The Riesz method actually declares `targeting: RieszTargeting = RieszTargeting()`. Construction accepts the generic group. The configuration check then reads `method.targeting.submodel`, which that object lacks. The specialized type is visible in the API, so the issue is misleading general instructions and an unhandled configuration error on a plausible input.
+
+**Reproduction.** For this case and EFA-073, this is the common seeded input from [fresh()](external-follow-up-audit/probes/A/narration.py). Both examples use independent copies.
+
+```python
+import random
+import pandas as pd
+import cleverly as c
+
+seed = 72113031
+rng = random.Random(seed)
+rows = []
+for i in range(1040):
+    u, v = rng.randrange(-3, 4), rng.randrange(-2, 3)
+    a = int(rng.randrange(100) < 49 + 5*u - 4*v)
+    y = int(rng.randrange(100) < 37 + 12*a + 4*u + 3*v)
+    k = rng.randrange(10)
+    rows.append((u, v, a, y, i % 2, 3+k if k < 3 else 8,
+                 1 + int(rng.randrange(4) == 0) if k < 3 else 0))
+df = pd.DataFrame(rows, columns=["u","v","offer","response","trial","day","code"])
+```
+
+Use these three requests for the same binary ATE.
+
+```python
+e = c.CausalStudy(df.copy(), design=c.PointTreatment(
+    outcome="response", treatment="offer", adjustment=("u","v"))).identify(c.ATE(reference=0))
+for kw in (dict(method=c.RieszTMLEMethod(targeting=c.RieszTargeting(max_iter=23))),
+           dict(method="riesz_tmle", max_iter=23),
+           dict(method=c.RieszTMLEMethod(targeting=c.Targeting(max_iter=23)))):
+    print(e.planned_fits(random_state=seed, **kw))
+```
+
+The first two plans agreed on both installations. The third raised `AttributeError: 'Targeting' object has no attribute 'submodel'` outside CleverlyError. A grouped call should either work as advertised or refuse by name with the correct group.
+
+**Impact.** The user cannot obtain a budget through this configuration. Code handling library refusals misses the exception. No wrong estimate was returned.
+
+**Suggested fix.** Document RieszTargeting and representer in the settings guide and reject an incompatible group at construction with a named MethodConfigurationError.
+
+**Related.** X147-F7 concerns the alpha name. EFA-007 concerns the Riesz evidence label.
+
+See the [paired results](external-follow-up-audit/A-narration-results.md).
+
+---
+
+### EFA-073: The identified-effect return annotation still omits the exact-time result
+
+- **Severity:** S4
+- **Confidence:** confirmed
+- **Lens:** seam
+- **Area:** RESULT
+- **Component:** IdentifiedEffect.estimate
+- **Location:** `src/cleverly/study.py:7320–7338,7359–7365,8780–8799,8810–8815,8857–8860,9513–9524`, [API results](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/api/results-assessment.md#L53-L65).
+
+**What is wrong.** The identified-effect overload, implementation signature and Returns section omit the exact-time result that the method returns. The direct study route's signature includes the class.
+
+**Why it is wrong.** The method explicitly executes `return self._estimate_continuous(normalized)`. The API reference describes the distinct curve surface. The same Returns paragraph omits MediationResult, which is present in the implementation annotation and branch. The mediation observation is from source alone.
+
+**Reproduction.** Use the EFA-072 input with two event causes and two horizons.
+
+```python
+import inspect
+design = c.TimeToEvent(time="day", event="code", treatment="offer", baseline=("u","v"),
+                       grid="continuous", causes={1:"primary", 2:"other"})
+e = c.CausalStudy(df.copy(), design=design).identify(c.RegimeContrast(
+    {"active":1, "usual":0}, reference="usual", horizons=(3,5)))
+r = e.estimate(random_state=seed, cross_fit=False)
+print(type(r).__name__, len(r.curve()))
+print([type(r).__name__ in str(inspect.signature(f).return_annotation)
+       for f in (c.CausalStudy.estimate, c.IdentifiedEffect.estimate)])
+```
+
+Both installations gave `ContinuousSurvivalResult 12` and `[True, False]`, where both annotations should include it.
+
+**Impact.** Users relying on generated signatures or type checkers may miss the actual result's curve API. The fit and curve retrieval succeeded.
+
+**Suggested fix.** Align the identified-effect overload, annotation and Returns section with the result types already described in the API guide.
+
+**Related.** [X148-F1](library-audit-2026-12-06/findings/X148-F1.md), incomplete fix on the delegated entry point. The direct study annotation is corrected.
+
+See the [paired results](external-follow-up-audit/A-narration-results.md).
+
+---
+
+### EFA-074: The quickstart understates symmetric interval coverage by one saved case
+
+- **Severity:** S4
+- **Confidence:** confirmed
+- **Lens:** seam
+- **Area:** DOCS
+- **Component:** Quickstart, details on evidence for the printed interval
+- **Location:** [Quickstart, What each check shows](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/getting-started/quickstart.md#L262-L269), `tests/canonical/tmle3/performance-tests.csv:13`, `tests/studies/point_study_helpers.py:158–177`, `tests/studies/evidence/schema.py:75–76`.
+
+**What is wrong.** Line 268 says the symmetric normal interval covers the continuous ATE in 94.81% of 1,600 draws at n=1,000. That requires 1,517 hits. The symmetric normal interval computed from the cited estimates and standard errors covers 1,518 times, or 94.875%.
+
+**Why it is wrong.** The guide explicitly refers to the symmetric construction. The [linked evidence table](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/canonical-point-treatment-tmle.md#L56-L59) reports the stored endpoints instead. Those give a third count, 1,519 (94.9375%). The two calculations differ on exactly one row.
+
+**Reproduction.** The [source-only record](external-follow-up-audit/runs/A-narration/source.jsonl) at line 2 reads pinned Git blob `a7e8f77b46a72292704857a97d87b1f5984c2e6e`. With the library checkout as the pathlib.Path variable root, the probe used the following arithmetic.
+
+```python
+from statistics import NormalDist
+import pandas as pd
+d = pd.read_parquet(root / "tests/canonical/tmle3/replicates.parquet", filters=[
+    ("implementation","==","cleverly"), ("scenario","==","continuous"), ("estimand","==","ate")])
+assert d.replicate.nunique() == len(d) == 1600 and d.n.eq(1000).all()
+assert d.inference_scale.eq("identity").all()
+saved = (d.ci_lower <= d.truth) & (d.truth <= d.ci_upper)
+normal = (d.estimate-d.truth).abs() <= NormalDist().inv_cdf(.975)*d.std_error
+print(saved.sum(), d.covered.sum(), normal.sum(), saved.ne(normal).sum())
+```
+
+Observed `1519 1519 1518 1` with z=1.9599639845400536. All saved flags agreed individually. Inverting one flag created exactly one discrepancy. This is deterministic bookkeeping on a fixed record. No Monte Carlo alarm or comparison of interval performance follows.
+
+**Impact.** The advertised symmetric percentage cannot be recovered from the linked rows. The single-case discrepancy does not change the study verdict or validate the unbounded quickstart law.
+
+**Suggested fix.** Derive the symmetric count from the cited artifact or quote the stored count and explicitly describe its interval construction.
+
+**Related.** None. EFA-013 concerns the printed upper endpoint of the example fit.
+
+See the [paired results](external-follow-up-audit/A-narration-results.md).
+
+---
+
+### EFA-075: Pooled DR-TMLE limits quote superseded uncertainty measurements for cells that still fail
+
+- **Severity:** S3
+- **Confidence:** confirmed
+- **Lens:** seam
+- **Area:** SUPPORT
+- **Component:** DR-TMLE with pooled reduced regressions, D01, D02 and D03
+- **Location:** [`src/cleverly/_support_rows.py:2923–2947`](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/_support_rows.py#L2923-L2947), for example “coverage 0.8864 to 0.9385”. The same figures appear in `tests/studies/evidence/support_dispositions.py:271–319,432–499`.
+
+**What is wrong.** Eleven live property decisions use earlier readings. The decision to retain a limitation stands, but some numbers and even the reason for missing calibration have changed.
+
+**Why it is wrong.** [The register](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/_support_rows.py#L2889-L2892) calls these the measured numbers of red cells. [The output guide](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/user-guide/reading-output.md#L228-L240) directs users to the attached limits. [The decision test](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/tests/unit/test_support_dispositions.py#L420-L468) requires agreement of text with the row. The same obsolete value in both places satisfies that check.
+
+**Reproduction.** The [seven calls](external-follow-up-audit/probes/D/limits.py) and [full responses](external-follow-up-audit/runs/evidence/limits.jsonl) are preserved. The [shared reproduction](external-follow-up-audit/D-limits-results.md#shared-reproduction-and-all-seven-responses) sets the seed and declares the common data for EFA-075–078.
+
+~~~python
+inspect_fit("D01", dr)
+inspect_fit("D02", lambda: dr(3), arms=3)
+inspect_fit("D03", dr, strata=True)
+~~~
+
+Use records 1–3, in particular `inspect_fit("D01", dr)`. Compare the returned limits with the same subject cell before and after regeneration. In the pinned library checkout,
+
+~~~bash
+git show eaa39cf35a^:tests/canonical/drtmle/properties.csv | sed -n '11p;16,17p'
+git show HEAD:tests/canonical/drtmle/properties.csv | sed -n '11p;16,17p'
+~~~
+
+| Canonical property lines and regeneration | Observed attached values, also in regeneration parent | Expected current values |
+|---|---|---|
+| [D01 lines 11, 16, 17](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/tests/canonical/drtmle/properties.csv#L11-L17), `eaa39cf35a` | Treatment-correct rung coverage bounds 0.8864–0.9385. Outcome-only and treatment-only correct SE ratios 0.9888, 0.9671. | 0.8921–0.9428 and 0.9901, 0.9730. Rung coverage still misses the lower floor and both bias checks still fail. |
+| [D02 lines 17, 20, 22](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/tests/canonical/multi_arm_drtmle/properties.csv#L17-L22), `212cd1ea33` | Treatment-correct ratio 0.9998. Calibration coverage 0.9300–0.9597 and ratio 0.9258–1.0123. n=500 ratio 0.9888. | 1.0022, 0.9321–0.9614, 0.9281–1.0148 and 1.0021. The separate n=4,000 outcome-correct bounds 0.8988–0.9542 and bias 0.000900 still match line 6. |
+| [D03 lines 5, 9, 13, 17, 27](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/tests/canonical/drtmle_stratified/properties.csv#L5-L27), `150060010d` | Treatment-correct SE ratios for marginal and V=0, 1, 2 ATE are 0.9902, 0.9505, 0.9364, 1.0627. V=2 calibration coverage 0.9069–0.9380, ratio 0.9294–1.0112 and reported efficiency 1.0296–1.0653. | 0.9963, 0.9630, 0.9504, 1.0977. Calibration now gives 0.9372–0.9626, 0.9592–1.0438 and 1.0626–1.0999. Empirical efficiency still reaches 1.1237 above 1.10. The SE-ratio interval now clears 0.93. |
+
+D02's property target is medium vs high. D03's independent paired V=2 ATE warning remains current and underpowered. The D03 fit was experimental and retained the limits through [the matched experimental path](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/_support.py#L3495-L3511).
+
+**Impact.** Users get the wrong size of the misses and may diagnose a small-stratum SE-ratio failure that no longer occurs. This does not overturn those property verdicts.
+
+**Suggested fix.** Derive current figures from each versioned positive cell and verify the displayed values against it as well as checking agreement between strings.
+
+**Related.** [X151-F5](library-audit-2026-12-06/findings/X151-F5.md) addresses sparse-arm coverage. The newer readings followed the X151 F1+F5 regenerations. EFA-052 covers a different mapping to D10. EFA-076 below deals only with decisions removed entirely.
+
+See the [all returned limits](external-follow-up-audit/D-limits-results.md) and [independent source check](external-follow-up-audit/reviews/D-limits-challenge.md).
+
+---
+
+### EFA-076: Four support rows retain warnings for cells that now pass
+
+- **Severity:** S3
+- **Confidence:** confirmed
+- **Lens:** seam
+- **Area:** SUPPORT
+- **Component:** D03, D09, C02.greedy and C10.in_sample
+- **Location:** [`src/cleverly/_support_rows.py:2219`](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/_support_rows.py#L2219) says “The F4 calibration-draw cell is red.” See also lines 2123, 2919–2922, 2937 and 2949–2954.
+
+**What is wrong.** These rows still carry quantitative limits after the exact decisions that justified them were removed. Two also assert a failed result or failure count that no longer holds.
+
+**Why it is wrong.** Commit `fbfb6c158d` removed the four obsolete decisions from `tests/studies/evidence/support_dispositions.py`. The [row builder](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/_support_rows.py#L3457-L3464) still appends `*MEASURED_LIMITS.get(row.id, ())`. The [test](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/tests/unit/test_support_dispositions.py#L420-L468) checks all live decisions for missing text but has no reverse comparison of each red-cell note with a live decision. The [guide](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/user-guide/reading-output.md#L236-L240) tells users these limits describe the study.
+
+**Reproduction.** The [seven calls](external-follow-up-audit/probes/D/limits.py) and [full responses](external-follow-up-audit/runs/evidence/limits.jsonl) are preserved. Use records 3–6. The D09 excerpt returns the quoted red-cell message on both contrasts and all three means. At the pin inspect the decisions and the D09 change with
+
+~~~bash
+git show fbfb6c158d -- tests/studies/evidence/support_dispositions.py
+git show 46be711f33^:tests/canonical/drtmle_mar_multi_arm/properties.csv | sed -n '12p'
+git show HEAD:tests/canonical/drtmle_mar_multi_arm/properties.csv | sed -n '12p'
+~~~
+
+| Matched key and archived cell | Observed note | Expected interpretation |
+|---|---|---|
+| D03, [treated mean in V=2](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/tests/canonical/drtmle_stratified/summary.csv#L10-L19), `150060010d` | Two red truth cells, coverage 0.9000, SE ratio 0.9388 | Python passes at 0.9400 and 0.9692. R still fails at 0.8925 and 0.9205. Only one of 18 truth tests fails. The experimental fit reason concerns its own score equations. |
+| D09, [low vs high MAR calibration](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/tests/canonical/drtmle_mar_multi_arm/properties.csv#L12), `46be711f33` | Failure with coverage 0.9287–0.9537, ratio 0.9294–1.0000 and reported efficiency 0.9980–1.0008 | Pass at 0.9305–0.9552, 0.9334–1.0043 and 1.0023–1.0051. Empirical efficiency 0.9994–1.0751 is unchanged. The [selected contrast](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/tests/studies/multi_arm_mar_drtmle_properties.py#L95-L97) does not measure every returned target. |
+| C02.greedy, [n=500 rung](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/tests/canonical/multi_arm_ctmle_selector/properties.csv#L7), `87d158a13e` | Coverage bounds 0.8965–0.9627, plus the appropriate withholding notice | Pass at 0.9118–0.9720. This is the [five-fold discrete selector](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/tests/studies/multi_arm_ctmle_selector_properties.py#L93-L110). It should not be presented as a current measurement of the in-sample greedy fit. Preserve point-only status. |
+| C10.in_sample, [declared penalty pair](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/tests/canonical/ctmle_derivative/summary.csv#L3-L6), `d04a8f6ef9` | Coverage 0.9263 and ratio 0.9318, the earlier Python reading of 741/800 | Python passes at 743/800 and 0.9365. R covers 742/800 with ratio 0.9318. The [method page](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/ctmle-derivative.md#L65-L84) correctly dates the earlier result and says the support note prints the row's numbers. |
+
+**Impact.** These limits tell users of current fits that passing cases remain problematic. The evidence demonstrates propagation through `estimate.support.limits`. It does not warrant expanding the supported envelope, reinstating withheld intervals or overriding a score warning.
+
+**Suggested fix.** Remove retired numerical and qualitative claims together, preserve any explicitly dated history separately and require a current decision for each attached measured-failure entry.
+
+**Related.** EFA-028, EFA-029, EFA-052 and EFA-060 concern different row or target assignments. C02's stale figure and inappropriate selector association involve the same retired entry and are counted once here. The five still-failing D03 properties belong to EFA-075 alone.
+
+See the [all returned limits](external-follow-up-audit/D-limits-results.md) and [independent source check](external-follow-up-audit/reviews/D-limits-challenge.md).
+
+---
+
+### EFA-077: Five method pages give earlier readings as current results
+
+- **Severity:** S3
+- **Confidence:** confirmed
+- **Lens:** seam
+- **Area:** DOCS
+- **Component:** Method evidence for pooled, stratified and randomized DR-TMLE and selector C-TMLE
+- **Location:** `docs/technical-reference/method-evidence/`, pages and headings below. For example, [the randomized missing-outcome page](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/randomized-multi-arm-missing-outcome-dr-tmle.md#L98-L99) says “One positive cell is red.”
+
+**What is wrong.** The explanatory paragraphs disagree with the measured tables, sometimes reversing a pass. The passages describe the registered cells in the present tense. Historical comparisons are useful when they identify the earlier run.
+
+**Why it is wrong.** [The evidence writer](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/tests/studies/evidence/document.py#L1716-L1748) updates generated blocks and measured values. The contradictory text sits outside those blocks. The subject results below agree with the pinned canonical files. The old measurements are reproducible in the parent revisions listed in [the source review](external-follow-up-audit/D-residual-results.md#six-rows-retain-earlier-measurements).
+
+**Reproduction.** The [seven calls](external-follow-up-audit/probes/D/limits.py) and [full responses](external-follow-up-audit/runs/evidence/limits.jsonl) are preserved. From the library root at the pin, compare the named headings and the corresponding CSV lines. For example,
+
+~~~bash
+git show HEAD:docs/technical-reference/method-evidence/randomized-multi-arm-missing-outcome-dr-tmle.md | sed -n '78p;98,99p'
+git show HEAD:tests/canonical/drtmle_mar_multi_arm/properties.csv | sed -n '1p;12p'
+~~~
+
+| Page and heading | Observed narrative | Expected from the current table |
+|---|---|---|
+| [Canonical DR-TMLE, What a red double-robustness cell means here](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/canonical-dr-tmle.md#L341-L345) | 0.9150 coverage at n=1,500 and lower end 0.8864 | [Line 155](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/canonical-dr-tmle.md#L155) and `drtmle/properties.csv` line 11 give 0.9200 and 0.8921. The 800-draw verdict still fails. The later 6,000-draw diagnostic is separate. |
+| [Multi-arm DR-TMLE, Limitations](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/multi-arm-dr-tmle.md#L198-L203) | Calibration SE-ratio lower end 0.9258. Three misses described as smaller than the last printed digit. | [Lines 67, 81, 83](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/multi-arm-dr-tmle.md#L67-L83) give 0.9281 against 0.93 and coverage bounds 0.8988 and 0.8965 against 0.90. All three gaps exceed 0.0001. |
+| [Stratified DR-TMLE, Repeated-sampling properties](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/stratified-dr-tmle.md#L107-L134) | Seven reds including two treated-mean truth failures at V=2 and a V=2 ATE SE-ratio miss. | [Lines 50–51](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/stratified-dr-tmle.md#L50-L51) and [102](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/stratified-dr-tmle.md#L102) give one R truth failure, four robustness failures and one calibration failure on empirical efficiency. Python covers 0.9400. The separate paired ATE remains underpowered. |
+| [Randomized multi-arm missing-outcome DR-TMLE, Repeated-sampling properties](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/randomized-multi-arm-missing-outcome-dr-tmle.md#L98-L105) | Low vs high calibration fails at 0.9294. | [Line 78](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/randomized-multi-arm-missing-outcome-dr-tmle.md#L78) gives lower endpoint 0.9334 and a pass on 2,400 draws. |
+| [Selector-based multi-arm C-TMLE, Limitations](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/selector-based-multi-arm-c-tmle.md#L151-L163) | Both the n=500 rung and the null-size check are red. | [Lines 69 and 77](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/selector-based-multi-arm-c-tmle.md#L69-L77) give lower coverage bound 0.9118 and rejection rate 0.0575 respectively. Both pass on 400 draws each. Calibration and selector-necessity failures remain. |
+
+The [derivative page, Accuracy against known truth](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/ctmle-derivative.md#L65-L84) explicitly separates earlier MOVER performance from the later 743/800 result. Its history is correct. The problem there is the current limit returned by the package, covered separately. The RM18 fresh-draw diagnostics likewise answer their own declared questions. No new Monte Carlo estimates enter these comparisons.
+
+**Impact.** A reader using the interpretation to decide whether a check failed gets different answers depending on the section, including the wrong implementation or failing criterion.
+
+**Suggested fix.** Reference the keyed current verdict and measured values in each interpretation, label any earlier version explicitly and test the statements when regenerating the studies.
+
+**Related.** [EFA-053](#efa-053-the-dr-tmle-results-table-disagrees-with-the-measurements-it-cites) concerns the separate one-inconsistent-nuisance study. EFA-058 concerns case-control sampling. Correcting the attached support metadata would leave these paragraphs unchanged.
+
+See the [all returned limits](external-follow-up-audit/D-limits-results.md) and [independent source check](external-follow-up-audit/reviews/D-limits-challenge.md).
+
+---
+
+### EFA-078: The foldwise DR-TMLE guide points to a retired pilot note on the pooled row
+
+- **Severity:** S4
+- **Confidence:** confirmed
+- **Lens:** seam
+- **Area:** DOCS
+- **Component:** Stratified DR-TMLE, pooled and foldwise reduced regressions
+- **Location:** [`docs/technical-reference/method-evidence/dr-tmle-foldwise.md`, Limitations, line 267](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/dr-tmle-foldwise.md#L267) says “Support row `D03` states this limit”. [`tests/studies/drtmle_foldwise_properties.py:69–73`](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/tests/studies/drtmle_foldwise_properties.py#L69-L73) repeats the pointer.
+
+**What is wrong.** The reference promises to locate the 200-draw sizing pilot on D03. That row now cites the subsequent study. Neither current row prints the pilot.
+
+**Why it is wrong.** [The pilot constants](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/tests/studies/drtmle_foldwise_properties.py#L330-L339) give marginal and V=1 foldwise biases 0.2905 and 0.3035 SD at n=2,000. Commit `05417fd71d` explicitly replaced this D03 line with the registered study reading. [D03](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/_support_rows.py#L2114-L2129) covers pooled reduction and discusses the later default. [D13](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/_support_rows.py#L2299-L2324) covers the foldwise default with its own registered ladder.
+
+**Reproduction.** The [seven calls](external-follow-up-audit/probes/D/limits.py) and [full responses](external-follow-up-audit/runs/evidence/limits.jsonl) are preserved. Compare responses 3 and 7 in the saved records and inspect the change with
+
+~~~bash
+git show 05417fd71d -- src/cleverly/_support_rows.py
+~~~
+
+**Observed and expected.** Both notes discuss the later 0.40, 0.27 and 0.20 SD marginal readings. The expected destination for the pilot is `STRATIFIED_TC_PILOT`. For current evidence the [stratified foldwise page](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/stratified-dr-tmle-foldwise.md#L3-L13) identifies D13. Simply substituting D13 would still misidentify the pilot.
+
+**Impact.** Readers tracing the sizing decision can mistake the subsequent registered results for the earlier pilot or look under the wrong reduction.
+
+**Suggested fix.** Point directly to the pilot constants and identify D13 separately for the default's registered study.
+
+**Related.** The old pointer predates the X151 regeneration. The pilot and the present D03/D13 routing agree with their own sources.
+
+See the [all returned limits](external-follow-up-audit/D-limits-results.md) and [independent source check](external-follow-up-audit/reviews/D-limits-challenge.md).
+
+---
+
 ## Scale-envelope table
 
 The [algorithm derivations](external-follow-up-audit/H-theory.md) give the dimensions, paper sections and equations behind the estimator rows. These are grouped estimates of algorithmic work. For unmeasured methods the entries are planning dimensions only. A dash means unavailable. Journey sizes describe functional checks. Only the timed cells below have process-level measurements. Negative slopes for cached or short operations reflect noise and order effects. No hardware limit is inferred from them.
@@ -3420,9 +3716,9 @@ The six-column table below enumerates every expanded row at `src/cleverly/_suppo
 | T33.density | tmle · P7 · binomial · complete · vector · none · in_sample · iid · - · O10 · point/wald | vector-mtp (2000 · exact 2000) · point_vector_mixed, point_vector_density__correctly_specified | W L P N A I | key | — |
 | T33.classifier | tmle · P7 · binomial · complete · vector · none · in_sample · iid · - · O21 · point/wald | vector-mtp (2000 · exact 2000) · point_vector_classifier__correctly_specified | W L P N A I | key | — |
 | T34 | tmle · P7 · binomial · complete · arms4 · none · in_sample · iid · - · O22 · point/wald | vector-mtp (2000 · exact 2000) · point_vector_categorical | W L P N A I | key | — |
-| D01 | drtmle · P1 · binomial · complete · binary · none · stacked · iid · - · O23 · point/wald | canonical-drtmle (500/1500/3000/4500/6000 · exact 1500/3000) · both_correct, outcome_correct, treatment_correct | W L P N A F | key | — |
-| D02 | drtmle · P1/P2 · binomial · complete · arms3 · none · stacked · iid · - · O23 · derived/point/wald | canonical-multi-arm-drtmle (500/1000/2000/4000/8000 · exact 2000) · multi_arm_binary_drtmle | W L P N A F | key | — |
-| D03 | drtmle · P1 · binomial · complete · binary · none · stacked · iid · strata · O23 · point/wald | canonical-stratified-drtmle (2000 · exact 2000) · stratified_both_correct | W L P Z N A F | key | — |
+| D01 | drtmle · P1 · binomial · complete · binary · none · stacked · iid · - · O23 · point/wald | canonical-drtmle (500/1500/3000/4500/6000 · exact 1500/3000) · both_correct, outcome_correct, treatment_correct | W L P N A F | superseded measurements | EFA-075, EFA-077 |
+| D02 | drtmle · P1/P2 · binomial · complete · arms3 · none · stacked · iid · - · O23 · derived/point/wald | canonical-multi-arm-drtmle (500/1000/2000/4000/8000 · exact 2000) · multi_arm_binary_drtmle | W L P N A F | superseded measurements | EFA-075, EFA-077 |
+| D03 | drtmle · P1 · binomial · complete · binary · none · stacked · iid · strata · O23 · point/wald | canonical-stratified-drtmle (2000 · exact 2000) · stratified_both_correct | W L P Z N A F | old measurements and pilot citation | EFA-075–078 |
 | D04 | drtmle · P1 · binomial · complete · binary · none · stacked · clustered · - · O24 · point/wald | clustered-unequal-cvtmle (2000 · exact 2000) · unequal_informative | W L P N A F C | key | — |
 | D05 | drtmle · P1 · binomial · complete · binary · none · stacked · t · - · O25 · point/wald_t | clustered-few-cluster-tmle (100/200/300 · exact 100/200/300) · few_cluster_reference | W L P N A F C | key | — |
 | D06.none | drtmle · P1 · binomial · complete · binary · none · in_sample · iid · known_mechanism · O26 · point/wald | known-treatment-mechanism-drtmle (2000 · exact 2000) · guard_none | W L N A | key | — |
@@ -3432,7 +3728,7 @@ The six-column table below enumerates every expanded row at `src/cleverly/_suppo
 | D06.none_three_arm | drtmle · P1 · binomial · complete · arms3 · none · in_sample · iid · known_mechanism · O26 · point/wald | known-treatment-mechanism-drtmle (2000 · exact 2000) · three_arm_guard_none | W L N A | key | — |
 | D07.estimated_g | drtmle · P1 · binomial · complete · binary · none · in_sample · iid · - · O23 · point/wald | drtmle-one-wrong (1000/4000/16000) · q_wrong_g_glm | W L P N A | key | — |
 | D08 | drtmle · P1 · binomial · outcome · binary · none · in_sample · iid · known_mechanism · O29 · point/wald | mar-drtmle (500/2000/8000 · exact 2000), drtmle-one-wrong (1000/4000/16000) · binary_mar_randomized, mar_q_wrong_pi_slow | W L N A M | control and diagnostic listed with positive study | EFA-051 |
-| D09 | drtmle · P1/P2 · binomial · outcome · arms3 · none · in_sample · iid · known_mechanism · O29 · band/derived/point/wald band=mammen/logit/normal draws=1000 | multi-arm-mar-drtmle (500/2000/8000 · exact 2000) · three_arm_mar_randomized | W L N A M | key | — |
+| D09 | drtmle · P1/P2 · binomial · outcome · arms3 · none · in_sample · iid · known_mechanism · O29 · band/derived/point/wald band=mammen/logit/normal draws=1000 | multi-arm-mar-drtmle (500/2000/8000 · exact 2000) · three_arm_mar_randomized | W L N A M | retired calibration limit | EFA-076, EFA-077 |
 | D10.outcome | drtmle · P1/P2 · binomial · outcome · binary · none · in_sample · iid · - · O23 · derived/point/wald | composite-missing-drtmle (500/1000/2000/8000 · exact 2000) · binary_observational_mar | W L P N A M | three-arm figure on binary row | EFA-052 |
 | D10.outcome_treatment | drtmle · P1/P2 · binomial · outcome/treatment · binary · none · in_sample · iid · - · O23 · derived/point/wald | composite-missing-drtmle (500/1000/2000/8000 · exact 2000) · binary_mar_outcome_and_treatment | W L P N A M | key | — |
 | D10.three_arm | drtmle · P1/P2 · binomial · outcome/treatment · arms3 · none · in_sample · iid · - · O23 · derived/point/wald | composite-missing-drtmle (500/1000/2000/8000 · exact 2000) · three_arm_mar_outcome_and_treatment | W L P N A M | red high arm, numerical limit on binary row | EFA-052 |
@@ -3440,9 +3736,9 @@ The six-column table below enumerates every expanded row at `src/cleverly/_suppo
 | D10.tmle_three_arm | tmle · P1/P2 · binomial · outcome/treatment · arms3 · none · in_sample · iid · - · O1 · derived/point/wald | composite-missing-drtmle (500/1000/2000/8000 · exact 2000) · three_arm_mar_outcome_and_treatment | W L P N A M | ordinary and guarded fits | EFA-056 |
 | D11 | drtmle · P1 · binomial · complete · binary · none · stacked · iid · - · O30 · point/wald | drtmle-foldwise (1000/2000/3000 · exact 3000), drtmle-foldwise-n1500 (1500 · exact 1500), drtmle-one-wrong (1000/4000/16000) · both_correct, outcome_correct, treatment_correct, q_wrong_g_glm_cf | W L P N A F | key | — |
 | D12 | drtmle · P1/P2 · binomial · complete · arms3 · none · stacked · iid · - · O30 · derived/point/wald | multi-arm-drtmle-foldwise (1000/2000 · exact 1000/2000), drtmle-foldwise (1000/2000/3000 · exact 2000) · 3 cells starting multi_arm_binary_drtmle, double_robustness/outcome_correct, doubl… | W L P N A F | key | — |
-| D13 | drtmle · P1 · binomial · complete · binary · none · stacked · iid · strata · O30 · point/wald | stratified-drtmle-foldwise (2000/4000/8000 · exact 2000/4000/8000), drtmle-foldwise (1000/2000/3000 · exact 2000) · 6 cells starting stratified_both_correct, stratified_contraction, double_robustnes… | W L P Z N A F | key | — |
+| D13 | drtmle · P1 · binomial · complete · binary · none · stacked · iid · strata · O30 · point/wald | stratified-drtmle-foldwise (2000/4000/8000 · exact 2000/4000/8000), drtmle-foldwise (1000/2000/3000 · exact 2000) · 6 cells starting stratified_both_correct, stratified_contraction, double_robustnes… | W L P Z N A F | pilot citation on pooled row | EFA-078 |
 | C01.greedy | collaborative_tmle/greedy/None · P1 · binomial · complete · binary · none · in_sample · iid · - · O1 · point | canonical-ctmle-selector (500/700/1000/1500/2000/8000 · exact 2000) · binary_greedy | W L S N | key | — |
-| C02.greedy | collaborative_tmle/greedy/None · P1/P2 · binomial · complete · arms3 · none · in_sample · iid · - · O1 · point | canonical-multi-arm-ctmle-selector (500/1200/1500/2000/8000 · exact 1500) · multi_arm_selector_greedy | W L S N | key | — |
+| C02.greedy | collaborative_tmle/greedy/None · P1/P2 · binomial · complete · arms3 · none · in_sample · iid · - · O1 · point | canonical-multi-arm-ctmle-selector (500/1200/1500/2000/8000 · exact 1500) · multi_arm_selector_greedy | W L S N | retired size limit | EFA-076, EFA-077 |
 | C01.ordered | collaborative_tmle/ordered/None · P1 · binomial · complete · binary · none · in_sample · iid · - · O1 · point | canonical-ctmle-selector (500/700/1000/1500/2000/8000 · exact 2000) · binary_ordered | W L S N | key | — |
 | C02.ordered | collaborative_tmle/ordered/None · P1/P2 · binomial · complete · arms3 · none · in_sample · iid · - · O1 · point | canonical-multi-arm-ctmle-selector (500/1200/1500/2000/8000 · exact 1500) · multi_arm_selector_ordered | W L S N | key | — |
 | C01.discrete | collaborative_tmle/discrete/None · P1 · binomial · complete · binary · none · in_sample · iid · - · O1 · point | canonical-ctmle-selector (500/700/1000/1500/2000/8000 · exact 2000) · binary_discrete | W L S N | key | — |
@@ -3463,7 +3759,7 @@ The six-column table below enumerates every expanded row at `src/cleverly/_suppo
 | C06.weighted_strata_missing_stacked | collaborative_tmle/oat/per_arm · P1 · binomial · outcome · binary · fixed · stacked · iid · strata · O1 · point | ctmle-oat-per-arm-strata-missing (2000/2250/3000/4000/8000 · exact 3000) · robustness_contract/ate__weighted_strata_missing | W L S Z N F D M | key | — |
 | C06.three_arm_missing | collaborative_tmle/oat/per_arm · P1/P2 · binomial · outcome · arms3 · none · in_sample · iid · - · O1 · point | ctmle-oat-per-arm-strata-missing (2000/2250/3000/4000/8000 · exact 2250) · three_arm_missing | W L S N M | key | — |
 | C06.missing_treatment | collaborative_tmle/oat/per_arm · P1/P2 · binomial · outcome/treatment · binary · none · in_sample · iid · - · O1 · point | ctmle-oat-per-arm-strata-missing (2000/2250/3000/4000/8000 · exact 2250) · missing_treatment | W L S N M | key | — |
-| C10.in_sample | collaborative_tmle/derivative/None · P1 · binomial · complete · binary · none · in_sample · iid · - · O1 · point/wald | ctmle-derivative (500/2000/8000 · exact 2000) · in_sample, binary_declared_pair, binary_pipeline | W L S N A | key | — |
+| C10.in_sample | collaborative_tmle/derivative/None · P1 · binomial · complete · binary · none · in_sample · iid · - · O1 · point/wald | ctmle-derivative (500/2000/8000 · exact 2000) · in_sample, binary_declared_pair, binary_pipeline | W L S N A | retired Python limit | EFA-076 |
 | C10.stacked | collaborative_tmle/derivative/None · P1 · binomial · complete · binary · none · stacked · iid · - · O1 · point/wald | ctmle-derivative (500/2000/8000 · exact 2000) · cross_fitted | W L S N A F | key | — |
 | C10.multi_arm | collaborative_tmle/derivative/None · P1/P2 · binomial · complete · arms3 · none · in_sample · iid · - · O1 · derived/point/wald | ctmle-derivative (500/2000/8000 · exact 2000) · multi_arm | W L S N A | key | — |
 | C10.missing_outcome | collaborative_tmle/derivative/None · P1 · binomial · outcome · binary · none · in_sample · iid · - · O1 · point/wald | ctmle-derivative (500/2000/8000 · exact 2000) · missing_outcome | W L S N A M | key | — |
