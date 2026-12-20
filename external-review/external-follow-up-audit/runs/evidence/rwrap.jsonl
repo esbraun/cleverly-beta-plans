@@ -1,0 +1,7 @@
+PASS full preflight and reservation
+PASS worker verification summary watchdog and checksums
+PASS stalled transfer stops worker and preserves outstanding files
+PASS failed final transfer recovery exact range and restore rejection
+PASS failed verification and TERM INT HUP preservation
+PASS offline checksummed emergency spool
+PASS R wrapper smoke only
