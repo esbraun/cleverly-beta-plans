@@ -1,0 +1,14 @@
+begin strata 0.2.11
+['ate', 'ate[S=1]', 'ate[S=0]']
+bound on ate[S=1]: 1.3668389541477766
+ate expect benchmark for selected key
+ate observed {'estimand': 'ate', 'covariates': 'W1', 'cf_y': 0.9922715253162886, 'cf_d': 0.016284078550284298, 'gain_y': 0.9922715253162886, 'gain_d': 0.016284078550284242, 'rho': 0.9318582263337103, 'delta_psi': 0.236737095959916, 'psi_long': 1.461650282152785, 'psi_short': 1.698387378112701}
+ate[S=1] expect benchmark for selected key
+ate[S=1] observed {'estimand': 'ate[S=1]', 'covariates': 'W1', 'cf_y': 0.8994897832637302, 'cf_d': 0.037570395368034415, 'gain_y': 0.8994897832637296, 'gain_d': 0.037570395368034415, 'rho': 1.0, 'delta_psi': 0.3995337152031708, 'psi_long': 1.4296651737208572, 'psi_short': 1.829198888924028, 'features': 'stratum'}
+ate[S=0] expect benchmark for selected key
+ate[S=0] observed {'estimand': 'ate[S=0]', 'covariates': 'W1', 'cf_y': 1.0, 'cf_d': 0.0, 'gain_y': 1.0772896053533088, 'gain_d': -0.002155731373785663, 'rho': 1.0, 'delta_psi': 0.0952409689540974, 'psi_long': 1.4894504231263286, 'psi_short': 1.584691392080426, 'features': 'stratum'}
+capability row: AssessmentCapability(benchmark, available, refits the models)
+ate benchmark key ate expected [1.69838738 4.04875889 1.96546738] observed [1.69838738 4.04875889 1.96546738] match True psi gap if marginal substituted 0.0
+ate[S=1] benchmark key ate[S=1] expected [1.82919889 8.69152984 0.89605413] observed [1.82919889 8.69152984 0.89605413] match True psi gap if marginal substituted -0.13081151081132703
+ate[S=0] benchmark key ate[S=0] expected [1.58469139 7.57946669 1.06941325] observed [1.58469139 7.57946669 1.06941325] match True psi gap if marginal substituted 0.11369598603227504
+end strata
