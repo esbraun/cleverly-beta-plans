@@ -70,3 +70,49 @@ an acknowledged limitation in the [inference reference](https://github.com/esbra
 It adds no new cause. For tail15 the unrounded exact upper bound .948113426371765
 triggers [one independent confirmation](briefs/R-confirm.md). Keep the main result
 and its warnings visible alongside the confirmation.
+
+## Main comparisons beyond ATT
+
+The complete main has 70,100 attempts in 1,402 chunks over 18 cells.
+[Main logs](runs/R-primary-main/logs/rmain-a/) include issuance, status,
+warning reasons, unconditional yield, mean error and its MCSE, calibration
+and eligibility by label. The comparator here is nominal 95% coverage. Limits
+are exact 99% and alarms are per comparison under the [frozen rule](briefs/R-primary-main.md).
+Counts smaller than 500 cannot clear a comparison. All eligible contraction
+controls fired. No fit errors or invalid results entered these decisions.
+
+| Cell | Target | Group | Attempts | Hits / issued | Coverage (MCSE) | Exact 99% | Short hits | Warned | Decision |
+| --- | --- | --- | ---: | ---: | ---: | --- | ---: | ---: | --- |
+| [equal](runs/R-primary-main/logs/rmain-a/equal-summary.jsonl) | ate | supported | 1000 | 0/0 | undefined | undefined | 0 | 0 | insufficient |
+| [mix6](runs/R-primary-main/logs/rmain-a/mix6-summary.jsonl) | ate | supported | 1500 | 1435/1485 | 0.96633 (0.00468) | [0.95235, 0.97721] | 647 | 897 | no alarm |
+| [mix6](runs/R-primary-main/logs/rmain-a/mix6-summary.jsonl) | ey1 | supported | 1500 | 1/1 | 1.00000 (0.00000) | [0.00500, 1.00000] | 1 | 0 | insufficient |
+| [mix6](runs/R-primary-main/logs/rmain-a/mix6-summary.jsonl) | ey0 | supported | 1500 | 1/1 | 1.00000 (0.00000) | [0.00500, 1.00000] | 0 | 0 | insufficient |
+| [mix6no](runs/R-primary-main/logs/rmain-a/mix6no-summary.jsonl) | ate | supported | 1500 | 1407/1487 | 0.94620 (0.00585) | [0.92931, 0.96016] | 563 | 901 | no alarm |
+| [mix6no](runs/R-primary-main/logs/rmain-a/mix6no-summary.jsonl) | ey1 | supported | 1500 | 1405/1492 | 0.94169 (0.00607) | [0.92427, 0.95622] | 559 | 904 | no alarm |
+| [mix6no](runs/R-primary-main/logs/rmain-a/mix6no-summary.jsonl) | ey0 | supported | 1500 | 1406/1494 | 0.94110 (0.00609) | [0.92362, 0.95569] | 547 | 908 | no alarm |
+| [mix30](runs/R-primary-main/logs/rmain-a/mix30-summary.jsonl) | ate | supported | 1500 | 1161/1230 | 0.94390 (0.00656) | [0.92481, 0.95946] | 507 | 141 | no alarm |
+| [mix30](runs/R-primary-main/logs/rmain-a/mix30-summary.jsonl) | ey1 | supported | 1500 | 1155/1230 | 0.93902 (0.00682) | [0.91928, 0.95528] | 494 | 141 | no alarm |
+| [mix30](runs/R-primary-main/logs/rmain-a/mix30-summary.jsonl) | ey0 | supported | 1500 | 1445/1500 | 0.96333 (0.00485) | [0.94895, 0.97468] | 634 | 397 | no alarm |
+| [ct40](runs/R-primary-main/logs/rmain-a/ct40-summary.jsonl) | ey0 | supported | 2000 | 1767/1831 | 0.96505 (0.00429) | [0.95245, 0.97515] | 855 | 45 | no alarm |
+| [ct100](runs/R-primary-main/logs/rmain-a/ct100-summary.jsonl) | ey0 | supported | 1500 | 41/45 | 0.91111 (0.04242) | [0.74574, 0.98466] | 20 | 0 | insufficient |
+| [rare](runs/R-primary-main/logs/rmain-a/rare-summary.jsonl) | ate | supported | 35000 | 610/635 | 0.96063 (0.00772) | [0.93625, 0.97778] | 248 | 184 | no alarm |
+| [rare](runs/R-primary-main/logs/rmain-a/rare-summary.jsonl) | ey1 | supported | 35000 | 607/635 | 0.95591 (0.00815) | [0.93048, 0.97420] | 228 | 184 | no alarm |
+| [scale](runs/R-primary-main/logs/rmain-a/scale-summary.jsonl) | ate | supported | 1500 | 1376/1498 | 0.91856 (0.00707) | [0.89866, 0.93574] | 529 | 743 | clear alarm |
+| [scale](runs/R-primary-main/logs/rmain-a/scale-summary.jsonl) | ey1 | supported | 1500 | 1368/1498 | 0.91322 (0.00727) | [0.89281, 0.93095] | 515 | 743 | clear alarm |
+| [scaleno](runs/R-primary-main/logs/rmain-a/scaleno-summary.jsonl) | ate | supported | 1500 | 1384/1497 | 0.92452 (0.00683) | [0.90521, 0.94106] | 559 | 727 | clear alarm |
+| [scaleno](runs/R-primary-main/logs/rmain-a/scaleno-summary.jsonl) | ey1 | supported | 1500 | 1382/1497 | 0.92318 (0.00688) | [0.90373, 0.93987] | 567 | 727 | clear alarm |
+| [known](runs/R-primary-main/logs/rmain-a/known-summary.jsonl) | ate | pooled | 1000 | 950/1000 | 0.95000 (0.00689) | [0.92950, 0.96607] | 392 | 0 | no alarm |
+| [known](runs/R-primary-main/logs/rmain-a/known-summary.jsonl) | ey1 | pooled | 1000 | 957/1000 | 0.95700 (0.00641) | [0.93767, 0.97181] | 395 | 0 | no alarm |
+
+Only 635 of 35,000 attempts qualified for the two supported rare comparisons.
+Neither alarmed. The earlier X151-F17 reading came from 82 fits. Keep the two
+readings separate. The independent rare20 comparison is descriptive only.
+
+At n=8,000 the supported ATE and treated mean both alarmed with and without
+cluster IDs. Supplying the true propensities in the separate pooled comparison
+gave 950 and 957 hits per 1,000 attempts respectively. Its denominator differs
+from that of the supported comparisons. This is consistent with [the known
+X151-F18 limit](../library-audit-2026-12-06/findings/X151-F18.md), and cannot
+by itself isolate the cause or validate another method. No 4R trigger occurred
+outside tail15. The [independent check](reviews/X151-verify.md) will also
+read the saved observations after that confirmation.
