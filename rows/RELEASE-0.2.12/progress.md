@@ -2,8 +2,8 @@
 
 ## Current state
 
-- State: prepared, holding for the gate (plan section 1). Waiting on X151 (thread "Finish
-  sampling designs audit (X151)"). Eric chose 12-20 18:52Z: external audit rows don't hold it.
+- State: prepared, holding for the gate (plan section 1). Waiting on X151's last library PR (F5/F18; X151's
+  regeneration runs after the release, Eric 12-20 21:44Z). Eric chose 12-20 18:52Z: external audit rows don't hold it.
 - Branches: cleverly-tmle `claude/project-thread-skbxl2` (version 0.2.12, draft notes,
   releases.md); plans `claude/project-thread-skbxl2` (this row).
 - Open PRs: none. No release PR until the gate holds.
@@ -21,3 +21,4 @@
   `uv.lock` env; last-digit sensitivity moves in learner-choice (95% robustness limit 0.417 to
   0.416) and changed text in collaborative-tmle, interventions and discharge-to-readmission
   (read at the cut). TWINS not dry-run (network, about an hour; run at the cut).
+- 2026-12-20 21:50: G1 narrowed: wait for X151's last library PR, not close-row; its reruns ship pending.
