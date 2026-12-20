@@ -122,7 +122,7 @@ one() {
         sleep 0.25
     done
     wait "$child" || { local code=$?; if [[ $rc == 0 ]]; then rc=$code; fi; }
-    if [[ $job == dose-pilot || $job == auxiliary || $job == f-memory || $job == f-node || $job == a-narration || $job == a-availability || $job == a-availability-resume || $job == a-availability-supplement || $job == tilt-iquit || $job == fg-cross-check || $job == g-tilt-scope || $job == g-band-fixed || $job == g-density-review || $job == g-band-pilot || $job == g-band-read-* || $job == postfit || $job == postfit-panel || $job == journey-checks || $job == contrast-review || $job == derived-review || $job == r-cluster-fold || $job == rcomp-* || $job == crossings || $job == dose-support-plan || $job == e-plus-pilot || $job == e-plus-read || $job == e-plus-display || $job == e-plus-recount || $job == e-plus-confirm-read || $job == support-scope-fixed || $job == support-scope-supplement || $job == support-scope-residual || $job == e-plus-confirm-recount || $job == e-plus-guide || $job == support-new-targets || $job == support-review-targets || $job == support-g10 || $job == support-limits || $job == support-full || $job == support-band-targets || $job == support-boot-targets || $job == support-surv-review || $job == support-survival || $job == support-witness || $job == support-few-review || $job == support-guard-review || $job == support-ledger || $job == derivative-review || $job == dose-recount || $job == rmid-* || $job == res-early-* || $job == res-late-* || $job == scale-threads ]] && kill -0 -- "-$child" 2>/dev/null; then
+    if [[ $job == dose-pilot || $job == auxiliary || $job == f-memory || $job == f-node || $job == a-narration || $job == a-availability || $job == a-availability-resume || $job == a-availability-supplement || $job == tilt-iquit || $job == fg-cross-check || $job == g-tilt-scope || $job == g-band-fixed || $job == g-density-review || $job == g-band-pilot || $job == g-band-read-* || $job == postfit || $job == postfit-panel || $job == journey-checks || $job == contrast-review || $job == derived-review || $job == r-cluster-fold || $job == rcomp-* || $job == crossings || $job == dose-support-plan || $job == e-plus-pilot || $job == e-plus-read || $job == e-plus-display || $job == e-plus-recount || $job == e-plus-confirm-read || $job == support-scope-fixed || $job == support-scope-supplement || $job == support-scope-residual || $job == e-plus-confirm-recount || $job == e-plus-guide || $job == support-new-targets || $job == support-review-targets || $job == support-g10 || $job == support-limits || $job == support-full || $job == support-target-review || $job == support-band-targets || $job == support-boot-targets || $job == support-surv-review || $job == support-survival || $job == support-witness || $job == support-few-review || $job == support-guard-review || $job == support-ledger || $job == derivative-review || $job == dose-recount || $job == rmid-* || $job == res-early-* || $job == res-late-* || $job == scale-threads ]] && kill -0 -- "-$child" 2>/dev/null; then
         # GNU timeout --foreground stops the parent only. This group is the isolated probe.
         kill -KILL -- "-$child" 2>/dev/null || true
         if [[ $rc == 0 ]]; then rc=78; fi
@@ -427,6 +427,24 @@ case "$job" in
         one witness-contrast runs/review-witness/contrast 480 -I probes/C/contrast_witness.py
         test "$(cat runs/review-witness/contrast.status)" = 0
         test -z "$(git -C "$root" status --porcelain)" ;;
+    support-target-review)
+        export MPLBACKEND=Agg VECLIB_MAXIMUM_THREADS=1
+        mkdir runs/target-review
+        test "$(git hash-object probes/G/tilt_scope.py)" = 95e9b301d74eaacdef3f707ac1d8940a7b82026c
+        test "$(git hash-object probes/D/boot_targets.py)" = 05829d56675c6aeea2de1a0555b0054c5665d197
+        test "$(git hash-object probes/D/band_targets.py)" = be9e6154767b3cce8aaaa90b753cb0343ce01922
+        one review-tilt runs/target-review/tilt 360 -I probes/G/tilt_scope.py "$root"
+        test -z "$(git -C "$root" status --porcelain)"
+        test "$(cat runs/target-review/tilt.status)" = 0
+        test "$(wc -l < runs/target-review/tilt.jsonl)" -eq 89
+        one review-boot runs/target-review/boot 600 -I probes/D/boot_targets.py "$root"
+        test -z "$(git -C "$root" status --porcelain)"
+        test "$(cat runs/target-review/boot.status)" = 0
+        test "$(wc -l < runs/target-review/boot.jsonl)" -eq 6
+        one review-band runs/target-review/band 600 -I probes/D/band_targets.py "$root"
+        test -z "$(git -C "$root" status --porcelain)"
+        test "$(cat runs/target-review/band.status)" = 0
+        test "$(wc -l < runs/target-review/band.jsonl)" -eq 8 ;;
     support-band-targets)
         test -d runs/evidence
         one band-targets runs/evidence/band-targets 600 -I probes/D/band_targets.py "$root"
