@@ -23,3 +23,6 @@ and the selective study page. Keep the distinction between gated and reporting-o
   0.03557 for the cross-validated form. Retain the experimental qualification.
 - Reconcile Study A to 0.9325–0.9550 across all 16 gated scenarios. Verify both pages against the
   committed records without changing the verdict or regenerating the studies.
+- Trace Study A and S6 to the recorded rerun at `65a9ed7f`. Check the Study A README and K2, K3
+  and K5 summaries against the [control and provenance comparison](https://github.com/esbraun/cleverly-beta-plans/blob/9ca15ba0d0e0826ac69bd1fe54384a9a8423e772/external-review/external-follow-up-audit/B3-continuation.md).
+  Coordinate the separate S6 solver description with [X201](../X201/scope.md).
