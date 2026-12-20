@@ -645,6 +645,42 @@ Next X271, order 254. Check main first.
   and 11,589,824,512 bytes peak. EP started. A4 through 1,176 with both
   receipts at 76a61d05bd4. L1 n through tilt at d1efb9522ef. All active.
 
+## December 20 · 01:56 Pacific
+
+Current superseding release log. All 87 confirmed findings still have merged
+priority rows. EFA-088 / X271 (order 254) next. No new statistical verdicts.
+
+- Dose a4 at least 1,596 of 3,200 chunks through both receipts at f8d1342e54c,
+  continuing on rmain-dose-confirm-a4-a. Contrast follows a fully verified
+  completion. No interim assessment. Check all seals before releasing recount.
+- L1 million-row scale through [shift](runs/H-ladder-2/shift-L1-1000000-100.jsonl)
+  at b66768c3f4d. First four warm medians 90.46, 132.90, 155.37, 340.76 s,
+  plans matched. Longitudinal in progress. [Post-fit counts](H-post-theory.md)
+  distinguish the underlying work from ladder observations.
+- B2 million-row release c completed EP, rule and gain at 1dc07f0255a,
+  ca1853d98da and 19bf8a6af98. Ranking started. Hold refutation until
+  all receipts and the largest eligible size have been checked. Earlier
+  sampling warning and revised stream requirements still apply.
+- Next short GCP work includes contrast-review then derived-review
+  ([clearance](reviews/derived-cluster-preflight.md)), paired availability
+  recovery and postfit-panel. [G primary release](briefs/G-band-release.md)
+  at 0e92752d768 authorizes just the three original windows on fresh workers.
+  [Historical complements](reviews/R-complements-preflight.md) cleared at
+  d5632673c2085290beda8a86395aacc6a66c12ba. X148-F7 reconstruction at
+  cf92cb82320e713d6950d8f5bf884b74cd15d152 shares the derived-review clearance.
+- [D author](D-full.md) and independent [C10](reviews/D-derivative-review.md)
+  and [G51](reviews/D-guard-review.md) challenges await public evidence.
+  Three clearances authorize one fresh one-hour GCP worker for each job.
+  [support-full and derivative-review](reviews/D-full-preflight.md) at
+  17bcf91ce17d1663dcf62d0f80755703b774a18b,
+  [support-ledger](reviews/D-ledger-preflight.md) at
+  f2598d7724ccb8f143454834341f953c40c69966 and
+  [support-guard-review](reviews/D-guard-preflight.md) at
+  398b23ee08853b9ed2c6e1aa4555f5ffda0c542d.
+  Check all ledger controls manually. A successful process alone cannot
+  certify the tables or clear any route. Separate any arm evidence from
+  contrast evidence. No public examples or fresh replay decisions yet.
+
 ## Outstanding
 
 [Coverage review through EFA-048](reviews/protocol-gaps.md) distinguishes
