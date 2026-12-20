@@ -8,13 +8,13 @@ lower-tail cutoff. Every issued estimate carried the learner-rate caveat.
 No fit emitted a Python warning. Under this extreme law the estimated
 probability of issuing at all is only **0.0682%**.
 
-**Disposition.** The arithmetic signal is confirmed for the historical
-workflow. Keep severity open pending independent refutation. The outcome
-GLM misses the true conditional mean, and the published floor study uses
-a different success criterion. This evidence alone cannot establish a
-broken nominal guarantee under the documented nuisance assumptions,
-a specific variance-code defect or an S1 finding. The earlier
-[identification bypass](R-continuation.md) has a separate witness and
+**Disposition.** EFA-048, S1 for residual supported undercoverage in
+this historical workflow. The [independent refutation](reviews/X165-refute.md)
+and [integer recount](runs/R-long-confirm165/recount.jsonl) confirm both
+signals. The outcome GLM misses the true conditional mean, and the
+published floor study uses a different success criterion. Calibration
+under the documented nuisance conditions and the cause of the shortfall
+remain open. The earlier [identification bypass](R-continuation.md) has a separate witness and
 disposition.
 
 ## Evidence and population
@@ -317,9 +317,9 @@ for extrapolation to all supported keys, other learners, repeated splits,
 bands, the prevalence of this law in practice or a general point-estimate
 failure. The [audit standard](../external-follow-up-audit.md) treats
 unwarned supported undercoverage as critical and asks for learners that
-converge on the law. Given the explicit caveat, differing published
-criterion and demonstrated GLM limitation, reserve the severity decision
-for independent refutation. The [separate correctly specified GLM
+converge on the law. The decision concerns the missing point-of-use
+qualification in the historical regression. This example cannot satisfy
+the separate convergent-learner stress requirement. The [separate correctly specified GLM
 design](R-sn-correct.md) addresses that objection on another law.
 It supplies no additional look at r04b.
 
@@ -332,11 +332,11 @@ with correctly specified nuisances before changing a cutoff.
 
 | Earlier ID | Still reproduces? | Close variant fails? | EFA ID |
 | --- | --- | --- | --- |
-| X165-F10 | The exact 200 now refuse. Two supported conditional coverage signals remain on the original law with new draws. | c=4 had no primary signal. The shifted-feature refusal bypass is separate. | Pending independent review for coverage. R-101 for recoding only. |
+| X165-F10 | The exact 200 now refuse. Two supported conditional coverage signals remain on the original law with new draws. | c=4 had no primary signal. The shifted-feature refusal bypass is separate. | EFA-048 for coverage. EFA-016 for recoding. |
 
 | Family or tool | High-stakes ready? | Validity | Seams | Scale envelope reached? | Decisive evidence |
 | --- | --- | --- | --- | --- | --- |
-| StructuralNestedMean, five-fold r04b near the floor | No for relying on nominal precision here | Two supported coverage signals, nuisance conditions unresolved | Rate caveat present, no fit warning specific to weak identification | No, n=2,000 only | X165-F10 first and fresh readouts, attribution pending |
+| StructuralNestedMean, five-fold r04b near the floor | No for relying on nominal precision here | Two supported coverage signals, nuisance conditions unresolved | Rate caveat present, no fit warning specific to weak identification | No, n=2,000 only | EFA-048, mechanism unresolved |
 
 [pin]: https://github.com/esbraun/cleverly-tmle/tree/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e
 [main]: runs/R-long-x165/read165.jsonl

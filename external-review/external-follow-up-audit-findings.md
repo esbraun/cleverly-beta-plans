@@ -10,7 +10,7 @@
 
 ## Summary
 
-I would not use a `supported` label alone to authorize a high-stakes decision. In two randomized cost examples with a true increase of 0.25, nominal 95% intervals covered only 64% and 74% of the time, with no inference warning on any miss, while the ordinary Gaussian comparison covered 95.6%. A survival result reported 12% relapse at a time when its own fitted risk was 8%, with a supported interval and no warning. A binary point estimate retained support after a substantial change to an untested targeting setting. The percentile bootstrap can also label a 95% interval supported after three usable refits, where the cited study used 200. Other supported intervals extend beyond the measured dose shifts, grid resolutions, effect scales and survival targets. Those checks establish gaps in the evidence for the label. In a mediation design without an intermediate confounder, identical natural and interventional ratios got different labels. The study measured neither ratio in that design. The actual coverage of the unmeasured configurations remains unknown. A clustered analysis crashed on text treatment labels, and numeric relabelling changed some experimental intervals. Two pieces of sensitivity guidance can make confounding look less plausible than the calculations justify. The first default assessment took longer than a lightweight point fit in both the primary comparison and an independent repeat. In the checked examples the point influence curve, fold separation, selected sensitivity formulas and several explicit refusals behaved as expected. A second treatment that is deterministic in one subgroup can still yield a supported effect modifier if the analyst codes that subgroup as 1/2. The Windows and Linux checks leave gaps in example execution, prior-finding replays and large-data coverage.
+I would not use a `supported` label alone to authorize a high-stakes decision. In two randomized cost examples with a true increase of 0.25, nominal 95% intervals covered only 64% and 74% of the time, with no inference warning on any miss, while the ordinary Gaussian comparison covered 95.6%. A survival result reported 12% relapse at a time when its own fitted risk was 8%, with a supported interval and no warning. A binary point estimate retained support after a substantial change to an untested targeting setting. The percentile bootstrap can also label a 95% interval supported after three usable refits, where the cited study used 200. Other supported intervals extend beyond the measured dose shifts, grid resolutions, effect scales and survival targets. Those checks establish gaps in the evidence for the label. In a mediation design without an intermediate confounder, identical natural and interventional ratios got different labels. The study measured neither ratio in that design. The actual coverage of the unmeasured configurations remains unknown. A clustered analysis crashed on text treatment labels, and numeric relabelling changed some experimental intervals. Two pieces of sensitivity guidance can make confounding look less plausible than the calculations justify. The first default assessment took longer than a lightweight point fit in both the primary comparison and an independent repeat. In the checked examples the point influence curve, fold separation, selected sensitivity formulas and several explicit refusals behaved as expected. A second treatment that is deterministic in one subgroup can still yield a supported effect modifier if the analyst codes that subgroup as 1/2. In a different sparse two-decision example, nominal 95% intervals covered 93.58% and 93.75% among the rare fits that issued them. The outcome regression missed nonlinear terms. The Windows and Linux checks leave gaps in example execution, prior-finding replays and large-data coverage.
 
 | id | severity | confidence | lens | area | title |
 | --- | --- | --- | --- | --- | --- |
@@ -18,6 +18,7 @@ I would not use a `supported` label alone to authorize a high-stakes decision. I
 | EFA-002 | S1 | confirmed | validity | SUPPORT | The logistic correction can use a much tighter probability bound than the cited study |
 | EFA-014 | S1 | confirmed | validity | SURV | Two distinct event times can return the same supported risk and interval |
 | EFA-016 | S1 | confirmed | validity | LONG | Adding one to a binary blip feature bypasses the SNMM identification refusal |
+| EFA-048 | S1 | confirmed | validity | LONG | Two supported SNMM intervals undercover when a rare cell just clears the information floor |
 | EFA-024 | S1 | confirmed | validity | SUPPORT | Three refits suffice for a supported percentile 95% interval |
 | EFA-033 | S1 | confirmed | validity | SUPPORT | T21 presents a larger capped dose shift as checked by the smaller-shift study |
 | EFA-034 | S1 | confirmed | validity | SUPPORT | Per-arm outcome fits label unmeasured risk and odds ratio intervals supported |
@@ -64,7 +65,7 @@ I would not use a `supported` label alone to authorize a high-stakes decision. I
 
 **Finding map**
 
-E-001 → EFA-001 · D-001 → EFA-002 · C-001 → EFA-003 · A-003 → EFA-004 · G-001 → EFA-005 · H2-001 → EFA-006 · A-001 → EFA-007 · B3-001 → EFA-008 · B5-001 → EFA-009 · B6-001 → EFA-010 · C-002 → EFA-011 · G-002 → EFA-012 · A-002 → EFA-013 · B5-201 → EFA-014 · B3-201 → EFA-015 · R-101 → EFA-016 · B2-101 → EFA-017 · B3-101 → EFA-018 · C-101 → EFA-019 · H2-101 → EFA-020 · B6-101 → EFA-021 · B6-102 → EFA-022 · B6-103 → EFA-023 · D-002 → EFA-024 · F-001 → EFA-025 · F-002 → EFA-026 · F-003 → EFA-027 · D-004 → EFA-028 · D-006 → EFA-029 · R-102 → EFA-030 · R-103 → EFA-031 · R-104 → EFA-032 · D-003 → EFA-033 · D-005 → EFA-034 · D-007 → EFA-035 · D-008 → EFA-036 · D-009 → EFA-037 · D-010 → EFA-038 · D-011 → EFA-039 · D-012 → EFA-040 · R-105 → EFA-041 · R-106 → EFA-042 · R-107 → EFA-043 · R-108 → EFA-044 · R-109 → EFA-045 · R-110 → EFA-046 · R-111 → EFA-047
+E-001 → EFA-001 · D-001 → EFA-002 · C-001 → EFA-003 · A-003 → EFA-004 · G-001 → EFA-005 · H2-001 → EFA-006 · A-001 → EFA-007 · B3-001 → EFA-008 · B5-001 → EFA-009 · B6-001 → EFA-010 · C-002 → EFA-011 · G-002 → EFA-012 · A-002 → EFA-013 · B5-201 → EFA-014 · B3-201 → EFA-015 · R-101 → EFA-016 · B2-101 → EFA-017 · B3-101 → EFA-018 · C-101 → EFA-019 · H2-101 → EFA-020 · B6-101 → EFA-021 · B6-102 → EFA-022 · B6-103 → EFA-023 · D-002 → EFA-024 · F-001 → EFA-025 · F-002 → EFA-026 · F-003 → EFA-027 · D-004 → EFA-028 · D-006 → EFA-029 · R-102 → EFA-030 · R-103 → EFA-031 · R-104 → EFA-032 · D-003 → EFA-033 · D-005 → EFA-034 · D-007 → EFA-035 · D-008 → EFA-036 · D-009 → EFA-037 · D-010 → EFA-038 · D-011 → EFA-039 · D-012 → EFA-040 · R-105 → EFA-041 · R-106 → EFA-042 · R-107 → EFA-043 · R-108 → EFA-044 · R-109 → EFA-045 · R-110 → EFA-046 · R-111 → EFA-047 · R-112 → EFA-048
 
 ## Confidence scorecard
 
@@ -88,7 +89,7 @@ A “no” with insufficient evidence means I would withhold clearance. A journe
 | Dose-response and continuous MSM | no | single dose pilot | band labels and stale coverage figures can mislead | no | EFA-021–023, EFA-031, EFA-032 |
 | Mediation | no | matched blocks and ratios under two registered laws | inconsistent ratio labels and invalid recovery advice | no | EFA-010, EFA-041, EFA-042 |
 | LTMLE, longitudinal contrasts and SDR | no | B4 intervals withheld after truncation | memory refusal worked | 50k × 6 visits, 10k × 100 timing | B4 |
-| Longitudinal MSM, blip and structural methods | no | unidentified blip can read supported | recoding bypasses refusal | no | EFA-016, B4 |
+| Longitudinal MSM, blip and structural methods | no | unidentified blip and conditional undercoverage | recoding bypasses refusal, sparse risk absent at fit | no | EFA-016, EFA-048, B4 |
 | Longitudinal policies, pooled and deep models | no | scope table only for many routes | incomplete | no | D |
 | Discrete survival and competing risks | no | horizon and weighted target checks | selection advice fails, evidence overextended | pilot 10k × 100 | EFA-009, EFA-037, EFA-038 |
 | Continuous survival, competing risks and RMST | no | two supported risks can collapse to the later one | duplicate time keys | 100k × 1, four event times | EFA-014 |
@@ -316,6 +317,33 @@ Run `../efa-env/Scripts/python.exe -B external-review/external-follow-up-audit/p
 **Related.** X165-F1 and X165-F10, incomplete fixes. Prior X165-F1 used major severity. This variant receives S1 under section 9 of the follow-up because an unidentified coefficient reads supported without warning.
 
 **Independent review.** On Linux run `python -B reviews/R/recoding.py` in the audit directory. The [reviewer’s six cases](external-follow-up-audit/reviews/R/recoding.txt) found 1,947 rows in the affected group. With no untreated rows, adding h B (A2 − 1) changes zero observed outcomes for any h. The two node-2 ratios were 0.6350 and 0.2581, both above the 0.01 warning threshold. With three untreated rows the cell information is 3 × 1,944 / 1,947, below five. With 200, the slopes and SEs agree to 1e−14. The [earlier Linux replay](external-follow-up-audit/runs/R-cloud/results.txt) includes the historical modifier. The Windows results stand separately.
+
+---
+
+### EFA-048: Two supported SNMM intervals undercover when a rare cell just clears the information floor
+
+- **Severity:** S1
+- **Confidence:** confirmed for this workflow
+- **Lens:** validity
+- **Area:** LONG
+- **Component:** StructuralNestedMean, single five-fold split, G42.two_nodes
+- **Location:** `src/cleverly/longitudinal/structural.py:517–610,3075–3110,3363–3392,3444–3486`, `src/cleverly/_support.py:1552–1555`, `src/cleverly/_support_rows.py:6795–6816,6906–6914`. [Conditions on inference](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/structural-dynamic-effects.md#L221-L226).
+
+**What is wrong.** Under the historical X165-F10 law, the new floor refuses all 200 original samples. On fresh draws the fits that clear it can still issue overly precise intervals for both the first treatment effect and the second treatment's interaction with the first. Every issued interval read `supported` with a learner-rate caveat. No fit warned about the weak cell. Only about 7 in 10,000 ordinary samples from this extreme law would issue an interval.
+
+**Why it is wrong.** The fit checks a residual identification ratio for its warning. A rare cell can pass that check and barely clear the information minimum. The published [five-fold results](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/structural-dynamic-effects.md#L302-L325) already include coverage as low as .934. Their decision rule allowed a 99% interval inside [.92,.98]. The closest cases tested one second-node coefficient with the opposite rare level or a different stratum. This residual risk extends to the first blip and is missing beside the issued intervals.
+
+**Reproduction.** See the [law, seed ranges, derivation and exact commands](external-follow-up-audit/R-long-X165-results.md), [main brief](external-follow-up-audit/briefs/R-long-sampling-x165.md) and [confirmation brief](external-follow-up-audit/briefs/R-long-confirm165.md). From the audit directory at each brief's frozen worker revision the calls were `bash briefs/short.sh rmain-x165-a "$REV" 6600 80 weak tail milder dense` and `bash briefs/short.sh rmain-x165-confirm-a "$REV" 6600 80 tail`. For a read-only recount of those draws on the audit worker use `bash briefs/short.sh long-recount165 4cba4dfbb686f4c9b00c61e55fb493faa19764ed` at that plans revision. The n=2,000 law uses c=+6.4. The sampler conditions on at least six people with A1=1 and A2=0, necessary for issuance with this coding. Conditioning on issuance then gives the same coverage as among issued intervals in ordinary sampling.
+
+**Observed and expected.** The first counts were 3,748 and 3,743 of 3,998 against the exact lower cutoff 3,747. Both required a fresh fourfold confirmation. Among 15,997 supported intervals per target, nominal 95% coverage for truth 2 was 14,970/15,997 (.93580, MCSE .00194) and for truth .7 it was 14,997/15,997 (.93749, MCSE .00191). Both crossed the prespecified lower binomial cutoff of 15,097 at .0002. The other three fresh attempts lacked a treatment level in a training fold. All refusals remain in the inventory. Milder overlap produced no primary alarm.
+
+**Impact.** The first effect can look well informed on its own while depending on a sparse later decision. Section 6 makes supported undercoverage critical. The severity applies to the observed workflow and the absence of a specific warning. The blip model and own-treatment logits are correct. The main-effects Gaussian learner misses nonlinear outcome means. The result therefore leaves calibration under the stated nuisance conditions unresolved. It establishes neither a variance implementation error nor failure of the published tolerance test.
+
+**Suggested fix.** Make the limiting cell and the scope of calibration visible for both effects. Test support near the boundary in both directions with correctly specified nuisance models before selecting a new rule.
+
+**Independent review.** The [refutation](external-follow-up-audit/reviews/X165-refute.md) checked targets, conditioning, refusals and the prior evidence. Its [independent recount](external-follow-up-audit/runs/R-long-confirm165/recount.jsonl) reproduced all four counts and both cutoffs from the saved attempts. The [first review](external-follow-up-audit/reviews/X165-first.md) explains the nuisance objection. The separate [correctly specified design](external-follow-up-audit/R-sn-correct.md) changes the law and supplies no further look here.
+
+**Related.** [X165-F10](library-audit-2026-12-06/findings/X165-F10.md), residual risk after the floor. EFA-016 covers a different coding that bypasses identification checks.
 
 ---
 
@@ -2737,7 +2765,7 @@ The six-column table below enumerates every expanded row at `src/cleverly/_suppo
 | G29.g2_g5 | parametric_gformula · end_of_study/regimens/rule/static/stochastic/tilt · gaussian/unbounded · complete · 2/2/2 · none · in_sample · iid · - · O77 · point/wald score classes pinned | parametric-gformula (2000/4000/8000/32000 · exact 2000/4000/8000/32000) · 18 cells starting interval_calibration/nice_g2_contrast__correctly_specified, inter… | W N A Y H | key | — |
 | G29.g3 | parametric_gformula · competing/regimens/static · binomial · censoring · 2/2/2/2 · none · in_sample · iid · - · O62 · point/wald score classes pinned | parametric-gformula (2000/4000/8000/32000 · exact 2000/4000/8000) · 9 cells starting interval_calibration/nice_g3_contrast_h4__correctly_specified, in… | W N A M H | key | — |
 | G29.g4 | parametric_gformula · end_of_study/mtp/regimens/rule/static · gaussian/unbounded · complete · continuous/continuous/continuous · none · in_sample · iid · - · O62 · point/wald score classes pinned | parametric-gformula (2000/4000/8000/32000 · exact 2000/4000/8000) · 9 cells starting interval_calibration/nice_g4_contrast__correctly_specified, inter… | W N A Y H | key | — |
-| G42.two_nodes | snmm · blips/end_of_study/regimens/static · gaussian/unbounded · complete · 2/2 · none · cross_fitted · iid · - · O83 · point/wald | structural-nested-mean (500/1000/2000/4000/8000/16000 · exact 500/2000/8000), structural-nested-mean-repeated (500/2000/8000 · exact 500/2000/8000) · 60 cells starting interval_calibration/s2_ate_r11__correctly_specified, interval_ca… | W N A F Y H | shifted binary modifier | EFA-016 |
+| G42.two_nodes | snmm · blips/end_of_study/regimens/static · gaussian/unbounded · complete · 2/2 · none · cross_fitted · iid · - · O83 · point/wald | structural-nested-mean (500/1000/2000/4000/8000/16000 · exact 500/2000/8000), structural-nested-mean-repeated (500/2000/8000 · exact 500/2000/8000) · 60 cells starting interval_calibration/s2_ate_r11__correctly_specified, interval_ca… | W N A F Y H | shifted binary modifier and sparse second decision | EFA-016, EFA-048 |
 | G42.three_nodes | snmm · blips/end_of_study/regimens/static · gaussian/unbounded · complete · 2/2/2 · none · cross_fitted · iid · - · O83 · point/wald | structural-nested-mean (500/1000/2000/4000/8000/16000 · exact 2000) · 6 cells starting interval_calibration/s3_ate_r101__correctly_specified, interval_c… | W N A F Y H | key | — |
 | G42.categorical | snmm · blips/end_of_study/regimens/static · gaussian/unbounded · complete · 3/3 · none · cross_fitted · iid · - · O83 · point/wald | structural-nested-mean (500/1000/2000/4000/8000/16000 · exact 1000/2000/4000/16000) · 13 cells starting interval_calibration/k_ate_r12__correctly_specified, interval_cal… | W N A F Y H | key | — |
 | G42.dose | snmm · blips/end_of_study/regimens/static · gaussian/unbounded · complete · continuous/continuous · none · cross_fitted · iid · - · O83 · point/wald | structural-nested-mean (500/1000/2000/4000/8000/16000 · exact 500/2000/8000) · 11 cells starting interval_calibration/c_ate_dose_high__correctly_specified, interv… | W N A F Y H | key | — |
@@ -3110,7 +3138,7 @@ Run `python -B external-review/external-follow-up-audit/probes/R/variants.py` fo
 | X164-F6 | Unrun | Unverified | — |
 | X165-F1 | No, A1 missing-level refusal | Yes, recoded binary baseline | EFA-016 |
 | X165-F2 | Related checks 2 passed, full replay unverified | Unverified | — |
-| X165-F10 | All 200 historical samples refused. [Conditional check](external-follow-up-audit/runs/R-long-x165/read165.jsonl) requires independent confirmation for two targets | Yes, the three-row cell was accepted after a shift. The conditional coverage check is separate | EFA-016 |
+| X165-F10 | All 200 original attempts refused. [Fresh conditional confirmation](external-follow-up-audit/R-long-X165-results.md) found two supported intervals below nominal coverage for the historical learner choice | Recoding bypasses the floor. No milder coverage alarm | EFA-016, EFA-048 |
 | X165-F11 | Related checks 12 passed, full replay unverified | Unverified | — |
 | X166-F1 | Unrun | Unverified | — |
 | X166-F8 | Related checks 1 passed, full replay unverified | Unverified | — |
@@ -3192,6 +3220,12 @@ The preregistrations are [E-1](external-follow-up-audit/briefs/E-1.md), [E-2](ex
 * All remaining cells keep their assigned draws without replacement. The C argument to scikit-learn produced a FutureWarning about deprecation. The JSON counts it separately from inference warnings.
 
 ### Monte Carlo results
+
+[The X165-F10 regression](external-follow-up-audit/R-long-X165-results.md)
+confirmed conditional undercoverage for two blips on fresh draws (EFA-048).
+No pilot or first-look results were pooled. The historic GLM misses outcome
+means. The [separate stress design](external-follow-up-audit/R-sn-correct.md)
+uses another law with all nuisance means in class.
 
 [The historical ATT checks](external-follow-up-audit/R-primary-results.md) use their own
 [preregistered exact 99% bounds](external-follow-up-audit/briefs/R-primary-main.md).

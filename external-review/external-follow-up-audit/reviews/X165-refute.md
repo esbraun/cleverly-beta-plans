@@ -212,7 +212,9 @@ It counts only the two triggered endpoints and computes h with integer
 binomial weights on denominator 20^m. It also checks point and mutation
 summaries. It draws no random numbers and does not reproduce bootstrap
 limits, refit models or replay folds. The statistical values above
-come from the committed readouts. The coordinator runs
-`bash briefs/short.sh long-recount165 "$REV"` on GCP after dispatch is
-frozen and compares the four results to the table. Require a complete
-marker, empty stderr and zero status before marking that recount verified.
+come from the committed readouts. The coordinator verified the [GCP recount](../runs/R-long-confirm165/recount.jsonl)
+at commit `b87882b3357`. The command was
+`bash briefs/short.sh long-recount165 4cba4dfbb686f4c9b00c61e55fb493faa19764ed`.
+Both digests, all four supported counts, hits, shortened hits and cutoffs
+match. The seventh record marks completion without pooling. Status and
+exit were zero, stderr was empty, and both archived packets verified.
