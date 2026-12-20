@@ -1,0 +1,5 @@
+{"task": "lp355", "event": "start", "elapsed": 0.003207091000007267, "ceiling": 12884901888}
+{"task": "lp355", "event": "archive", "elapsed": 1.7691499759999942, "name": "lp", "args": ["2000x355"], "edits": []}
+rows=2000 p=355 wall=7.2s
+{"task": "lp355", "event": "metrics", "elapsed": 8.96195910099999, "rss": 567795712, "counts": {"primal_quantile": 1}, "seconds": {"primal_quantile": 7.181128949999987}, "learner_seconds_sum": 0, "learner_seconds_union": 0.0, "calls": 0, "fit_calls": 0, "fit_rows": 0, "fit_seconds": 0, "predict_calls": 0, "predict_rows": 0, "predict_seconds": 0, "predict_proba_calls": 0, "predict_proba_rows": 0, "predict_proba_seconds": 0}
+{"task": "lp355", "event": "end", "elapsed": 8.962003801000009}
