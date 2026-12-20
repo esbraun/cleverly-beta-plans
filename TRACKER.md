@@ -12,8 +12,8 @@ never change.
 
 ### External follow-up audit (priority, 2026-12-19)
 
-The [reviewed report](https://github.com/esbraun/cleverly-beta-plans/blob/cc021842e8fb8061ee0b12133942bae51a49f9fe/external-review/external-follow-up-audit-findings.md)
-has 93 confirmed findings. Each has one [open row](#open-rows) with its original EFA ID, evidence,
+The [reviewed report](https://github.com/esbraun/cleverly-beta-plans/blob/266c64519c860c6b2fe1a0be4ae4839e5bc7bd84/external-review/external-follow-up-audit-findings.md)
+has 97 confirmed findings. Each has one [open row](#open-rows) with its original EFA ID, evidence,
 first step and acceptance criteria. Claim unowned rows in this order, ahead of feature work.
 Independent rows can proceed in parallel. Keep X151's existing assignment and study decisions.
 
@@ -23,8 +23,8 @@ All rows in this table are priority audit work. Each open row lists severity, fi
 | --- | --- |
 | S1 critical | X184–X186, X199, X207, X216–X221, X224, X231, X237–X240, X264, X271, X273–X274, X276 |
 | S2 major | X187–X190, X202–X203 |
-| S3 moderate | X191–X197, X200–X201, X204–X206, X208–X215, X222–X223, X225–X226, X228–X230, X232–X236, X241–X247, X251, X255, X258–X260, X262–X263, X265–X267, X269–X270, X272, X275 |
-| S4 minor | X198, X227, X248–X250, X252–X254, X256–X257, X261, X268 |
+| S3 moderate | X191–X197, X200–X201, X204–X206, X208–X215, X222–X223, X225–X226, X228–X230, X232–X236, X241–X247, X251, X255, X258–X260, X262–X263, X265–X267, X269–X270, X272, X275, X277–X279 |
+| S4 minor | X198, X227, X248–X250, X252–X254, X256–X257, X261, X268, X280 |
 
 Confirm each finding against current main before changing anything. Follow the
 [row process](guide/process.md) and [study rules](guide/studies.md). Close each row with its
@@ -243,6 +243,10 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 257 | X274 [Check arm evidence for fold-targeted CV-TMLE](rows/X274/scope.md) | S1 EFA-091 fix queued | none | Compare T04 levels with the two-fold ATE check. |
 | 258 | X275 [Identify the arm-mean evidence for few clusters](rows/X275/scope.md) | S3 EFA-092 fix queued | none | Reconcile T11 citations with both floor studies. |
 | 259 | X276 [Match survival guard evidence to the fitted engine](rows/X276/scope.md) | S1 EFA-093 fix queued | none | Compare empty guard with native hazard LTMLE. |
+| 260 | X277 [Exclude incompatible designs in available_methods](rows/X277/scope.md) | S3 EFA-094 fix queued | none | Check fixed doses before listing methods. |
+| 261 | X278 [List required settings for feasible methods](rows/X278/scope.md) | S3 EFA-095 fix queued | none | Compare only with default plans. |
+| 262 | X279 [Qualify the clustered C-TMLE refusal](rows/X279/scope.md) | S3 EFA-096 fix queued | none | Trace the strategy guard. |
+| 263 | X280 [Use the identified effect in the refusal guide](rows/X280/scope.md) | S4 EFA-097 docs queued | none | Locate the public receiver. |
 
 ## Study queue
 
@@ -259,7 +263,7 @@ Items 82 and 83 are R comparator runs left by rows X2 and X5, which closed on Py
 
 ## IDs
 
-Next free: **X277**, **F44**, **Fix-22**, queue **84**, row order **260**. Take the next one and bump
+Next free: **X281**, **F44**, **Fix-22**, queue **84**, row order **264**. Take the next one and bump
 this line in the same plans PR.
 
 ## Log
@@ -298,3 +302,4 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-12-20: Queued X267–X270 (250–253) for EFA-084–087.
 - 2026-12-20: Queued X271–X272 (254–255) for EFA-088–089.
 - 2026-12-20: Queued X273–X276 (256–259) for EFA-090–093. X221 now includes G32.
+- 2026-12-20: Queued X277–X280 (260–263) for EFA-094–097.
