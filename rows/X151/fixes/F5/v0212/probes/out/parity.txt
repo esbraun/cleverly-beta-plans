@@ -1,0 +1,6 @@
+matched by (estimand, form): {('ey', 'logit'): 720, ('ate', 'mover'): 3360, ('ey1', 'logit'): 2880, ('ey0', 'logit'): 2880, ('att', 'sym'): 2640, ('ate', 'sym'): 1320, ('ey1', 'sym'): 1320, ('ey0', 'sym'): 1320}
+records: 16440 matched: 16440
+unmatched cells (max err): {}
+matched by (estimand, form): {('ey', 'logit'): 720, ('ate', 'mover'): 3360, ('ey1', 'logit'): 2880, ('ey0', 'logit'): 2880, ('att', 'sym'): 2640, ('ate', 'sym'): 1320, ('ey1', 'sym'): 1320, ('ey0', 'sym'): 1320}
+records: 16440 matched: 16440
+unmatched cells (max err): {}

@@ -1,0 +1,49 @@
+   parts scale_L0.0065_noid:ey1 reg cov 0.985 reg ratio 0.851 pt cov 0.993 pt ratio 0.975
+   parts scale_L0.0065_noid:ate reg cov 0.977 reg ratio 0.911 pt cov 0.987 pt ratio 0.988
+   parts scale_L0.0065_id:ey1 reg cov 1.000 reg ratio 0.999 pt cov 1.000 pt ratio 1.000
+   parts scale_L0.0065_id:ate reg cov 1.000 reg ratio 0.999 pt cov 1.000 pt ratio 1.000
+   parts scale_rigidQ:ey1 reg cov 0.909 reg ratio 0.466 pt cov 0.922 pt ratio 0.807
+   parts scale_rigidQ:ate reg cov 0.909 reg ratio 0.533 pt cov 0.922 pt ratio 0.851
+   parts scale_noise30:ey1 reg cov 1.000 reg ratio 1.000 pt cov 1.000 pt ratio 1.000
+   parts scale_noise30:ate reg cov 1.000 reg ratio 1.000 pt cov 1.000 pt ratio 1.000
+new         scale_L0.0065_noid     ey1              cov 0.958 ratio 0.993 n 600 N  2000  P(99% lower ends) 0.838  P(point >= 0.935 / 0.93) 0.968
+new         scale_L0.0065_noid     ate              cov 0.957 ratio 1.003 n 600 N  2000  P(99% lower ends) 0.890  P(point >= 0.935 / 0.93) 0.975
+new         scale_L0.0065_id       ey1              cov 0.975 ratio 1.076 n 600 N  2000  P(99% lower ends) 0.999  P(point >= 0.935 / 0.93) 1.000
+new         scale_L0.0065_id       ate              cov 0.970 ratio 1.073 n 600 N  2000  P(99% lower ends) 0.999  P(point >= 0.935 / 0.93) 1.000
+new         scale_IS:ey1 no supported held-out fits
+new         scale_IS:ate no supported held-out fits
+new         scale_rigidQ           ey1              cov 0.950 ratio 0.960 n 600 N  2000  P(99% lower ends) 0.423  P(point >= 0.935 / 0.93) 0.744
+new         scale_rigidQ           ate              cov 0.950 ratio 0.968 n 600 N  2000  P(99% lower ends) 0.484  P(point >= 0.935 / 0.93) 0.785
+new         scale_noise30          ey1              cov 0.973 ratio 1.080 n 598 N  1993  P(99% lower ends) 1.000  P(point >= 0.935 / 0.93) 1.000
+new         scale_noise30          ate              cov 0.978 ratio 1.079 n 598 N  1993  P(99% lower ends) 1.000  P(point >= 0.935 / 0.93) 1.000
+calibration L0.02_id               ate              cov 0.970 ratio 1.141 n 472 N  8181  P(99% lower ends) 1.000  P(point >= 0.935 / 0.93) 1.000
+calibration L0.02_id               ey1              cov 0.975 ratio 1.139 n 472 N  8181  P(99% lower ends) 1.000  P(point >= 0.935 / 0.93) 1.000
+calibration L0.02_id               ey0              cov 0.975 ratio 1.035 n 599 N 10383  P(99% lower ends) 1.000  P(point >= 0.935 / 0.93) 1.000
+calibration L0.04_id               ate              cov 0.952 ratio 1.041 n 600 N  4000  P(99% lower ends) 0.972  P(point >= 0.935 / 0.93) 0.955
+calibration L0.12_id               ate              cov 0.977 ratio 1.089 n 600 N  4000  P(99% lower ends) 1.000  P(point >= 0.935 / 0.93) 1.000
+calibration L0.12_id               ey0              cov 0.965 ratio 1.086 n 600 N  4000  P(99% lower ends) 1.000  P(point >= 0.935 / 0.93) 1.000
+calibration iid_equal100           ate              cov 0.956 ratio 1.046 n 596 N  7947  P(99% lower ends) 0.996  P(point >= 0.935 / 0.93) 0.991
+calibration iid_equal100           ey1              cov 0.952 ratio 1.031 n 598 N  7973  P(99% lower ends) 0.987  P(point >= 0.935 / 0.93) 0.958
+calibration iid_equal100           ey0              cov 0.952 ratio 1.027 n 598 N  7973  P(99% lower ends) 0.985  P(point >= 0.935 / 0.93) 0.957
+calibration SATT0.02_3             att              cov 0.958 ratio 1.074 n 578 N  8863  P(99% lower ends) 0.999  P(point >= 0.935 / 0.93) 0.996
+calibration ATT30_0.8_noid         att              cov 0.960 ratio 1.044 n 600 N  4000  P(99% lower ends) 0.995  P(point >= 0.935 / 0.93) 0.997
+calibration ATT30_0.6_noid         att              cov 0.947 ratio 0.998 n 600 N  4000  P(99% lower ends) 0.872  P(point >= 0.935 / 0.93) 0.855
+coverage    L0.02_noid             ate              cov 0.968 ratio 1.027 n 497 N  4970  P(99% lower ends) 1.000  P(point >= 0.935 / 0.93) 1.000
+coverage    L0.02_noid             ey1              cov 0.972 ratio 1.020 n 497 N  4970  P(99% lower ends) 1.000  P(point >= 0.935 / 0.93) 1.000
+coverage    ATT30_0.9_noid         att              cov 0.947 ratio 0.984 n 600 N  4000  P(99% lower ends) 0.929  P(point >= 0.935 / 0.93) 0.868
+coverage    A3                     ate[1.0 vs 0.0]  cov 0.945 ratio 0.963 n 600 N  8400  P(99% lower ends) 0.950  P(point >= 0.935 / 0.93) 0.832
+coverage    A3                     ey[0.0]          cov 0.950 ratio 0.999 n 600 N  8400  P(99% lower ends) 0.984  P(point >= 0.935 / 0.93) 0.939
+coverage    A3                     ey[1.0]          cov 0.952 ratio 0.997 n 600 N  8400  P(99% lower ends) 0.990  P(point >= 0.935 / 0.93) 0.960
+coverage    A3_0.12                ate[1.0 vs 0.0]  cov 0.960 ratio 1.036 n 600 N  9200  P(99% lower ends) 0.999  P(point >= 0.935 / 0.93) 0.998
+coverage    A3_0.12                ate[2.0 vs 0.0]  cov 0.947 ratio 0.955 n 561 N  8602  P(99% lower ends) 0.959  P(point >= 0.935 / 0.93) 0.863
+coverage    A3_0.12                ey[0.0]          cov 0.953 ratio 0.961 n 600 N  9200  P(99% lower ends) 0.994  P(point >= 0.935 / 0.93) 0.976
+coverage    A3_0.12                ey[1.0]          cov 0.962 ratio 1.014 n 600 N  9200  P(99% lower ends) 1.000  P(point >= 0.935 / 0.93) 0.999
+coverage    A3_0.12                ey[2.0]          cov 0.961 ratio 0.996 n 561 N  8602  P(99% lower ends) 0.999  P(point >= 0.935 / 0.93) 0.998
+coverage    IS_S0.03_3             att              cov 0.931 ratio 0.970 n 594 N  8712  P(99% lower ends) 0.621  P(point >= 0.935 / 0.93) 0.332
+coverage    IS_S0.03_3             ey0              cov 0.947 ratio 0.978 n 600 N  8800  P(99% lower ends) 0.966  P(point >= 0.935 / 0.93) 0.875
+coverage    IS_iid_equal100_noid   ate              cov 0.957 ratio 1.053 n 465 N  5890  P(99% lower ends) 0.992  P(point >= 0.935 / 0.93) 0.984
+coverage    IS_iid_equal100_noid   att              cov 0.974 ratio 1.067 n 419 N  5307  P(99% lower ends) 1.000  P(point >= 0.935 / 0.93) 1.000
+coverage    IS_iid_equal100_noid   ey0              cov 0.964 ratio 1.075 n 535 N  6777  P(99% lower ends) 1.000  P(point >= 0.935 / 0.93) 1.000
+coverage    IS_iid_equal100_noid   ey1              cov 0.953 ratio 1.005 n 514 N  6511  P(99% lower ends) 0.986  P(point >= 0.935 / 0.93) 0.964
+joint new cells: lower-end reading 0.152, point reading 0.552
+joint all listed: lower-end reading 0.060, point reading 0.061

@@ -1,0 +1,15 @@
+candidate b +0.0 br2.42 F_is 160
+sized R (declared -> sized), cells that move: {}
+held plug-in, lowest readings: [(0.0, 'scale_IS:ate unread'), (0.0, 'scale_IS:ey1 unread'), (0.735, 'scale_rigidQ:ey1 cov 0.950 r 0.960 R 3600'), (0.905, 'IS_S0.03_3:att cov 0.931 r 0.970 R 8800'), (0.92, 'scale_rigidQ:ate cov 0.950 r 0.968 R 3600'), (1.0, 'scale_L0.0065_noid:ey1 cov 0.958 r 0.993 R 3200'), (1.0, 'ATT30_0.6_noid:att cov 0.947 r 0.998 R 4000'), (1.0, 'ATT30_0.9_noid:att cov 0.947 r 0.984 R 4000')]
+held plug-in readings under 0.90: 3
+family pass probability: independent product 0.612; joint simulation (EY1/ATE correlated) 0.251
+candidate b -1.0 rt2.42 F_is 160
+sized R (declared -> sized), cells that move: {}
+held plug-in, lowest readings: [(0.0, 'scale_IS:ate unread'), (0.0, 'scale_IS:ey1 unread'), (0.348, 'scale_rigidQ:ey1 cov 0.948 r 0.947 R 3600'), (0.629, 'scale_rigidQ:ate cov 0.948 r 0.954 R 3600'), (0.905, 'IS_S0.03_3:att cov 0.931 r 0.967 R 8800'), (0.991, 'L0.04_id:ate cov 0.940 r 0.992 R 4000'), (0.995, 'scale_L0.0065_noid:ey1 cov 0.955 r 0.980 R 3200'), (1.0, 'scale_L0.0065_noid:ate cov 0.955 r 0.990 R 3200')]
+held plug-in readings under 0.90: 4
+family pass probability: independent product 0.195; joint simulation (EY1/ATE correlated) 0.125
+candidate b +0.0 br2.42 F_is 20
+sized R (declared -> sized), cells that move: {}
+held plug-in, lowest readings: [(0.404, 'scale_IS:ey1 cov 0.957 r 0.946 R 3600'), (0.564, 'scale_IS:ate cov 0.955 r 0.952 R 3600'), (0.697, 'scale_rigidQ:ey1 cov 0.950 r 0.960 R 3200'), (0.808, 'scale_rigidQ:ate cov 0.950 r 0.968 R 3200'), (0.827, 'IS_S0.03_3:att cov 0.930 r 0.966 R 8800'), (1.0, 'scale_L0.0065_noid:ey1 cov 0.958 r 0.993 R 3200'), (1.0, 'scale_L0.0065_noid:ate cov 0.957 r 1.003 R 3200'), (1.0, 'ATT30_0.6_noid:att cov 0.947 r 0.998 R 4000')]
+held plug-in readings under 0.90: 5
+family pass probability: independent product 0.106; joint simulation (EY1/ATE correlated) 0.120
