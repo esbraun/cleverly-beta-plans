@@ -1,0 +1,2 @@
+<worker>/work/library/src/cleverly/riesz/engine.py:357: ConvergenceWarning: the penalty search of the direct representer of member '1' at stage 0 (paper stage 1) reached 10,000 coordinate-descent sweeps on an inner fold of outer fold(s) [1], so a held-out loss of the search reads an unfinished solve. The chosen penalty's representer is solved on the whole fold, and the interval stands.
+  representer = fit_point(data, folds, strategy, history, dictionaries, seed=seed)
