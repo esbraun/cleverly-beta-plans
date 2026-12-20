@@ -1,5 +1,7 @@
 # G-007 independent challenge
 
+**S1 confirmed under audit §9.** The public tilt license extends beyond the registered signed γ range, including at a default endpoint. Retain the level mismatch as a second dimension of this finding. The literal replay reproduced every record.
+
 I read the [audit protocol](../../external-follow-up-audit.md), [deposited records](../runs/G/tilt-scope.jsonl) and library source at `e42b72ba6b8aea7dde178f4c02ab8eb85654a62e` before reading the [finding](../G-tilt-scope-results.md). The challenge concerns what a positive license certifies. The evidence here cannot estimate coverage.
 
 ## Can a fit-level reading explain the results?
@@ -27,3 +29,18 @@ The declared `arm_gamma` exclusion is explicit in `tests/studies/missingness_til
 ## Replay criteria
 
 Use the [unchanged fixed probe](../probes/G/tilt_scope.py) on a fresh worker. Inspect the raw records independently of the script's implementation predictions. A descriptive reading or explicit scope qualification on the extrapolated singleton would challenge the claim for that call. Check the 95% anchor, both signed extrapolations, mixed and default calls, the MAR parent row, explicit equal and treated-only factors, then the 80% contrast at γ = 1. Inspect both summary lengths, figure notes, interval endpoints and warnings. No local fitting or study run is required.
+
+## Literal replay and disposition
+
+I reviewed the coordinator's [worker environment](../runs/wave-support-target-review.txt) and [replay](../runs/target-review/tilt.jsonl) at plans checkpoint `511cc7d4a1f`. The worker reported the pinned library and plans revision `d3ad7db8981`. The probe matches the [reproduction brief](../briefs/DG-target-review.md) at Git blob `95e9b301d74eaacdef3f707ac1d8940a7b82026c`. The original and replay have the same Git blob `e3caebe468f6362fe1cd44bababc103fec3be803`, so all 89 JSONL records match byte for byte. The [run](../runs/target-review/tilt.time) finished in 8.39 seconds with status zero and empty stderr. All 19 attempts returned without Python warnings. The 50 checks matched the implementation predictions, including the excess licenses.
+
+| Public ATE request | Interval | Reading | Descriptive warning in short summary and figure notes |
+| --- | --- | --- | --- |
+| [95%, γ = 1](../runs/target-review/tilt.jsonl#L6-L8) | [0.122587, 0.184348] | L2 licensed | absent |
+| [95%, γ = 5](../runs/target-review/tilt.jsonl#L15-L17) | [0.030320, 0.094461] | L2 licensed | absent |
+| [95%, γ = −2](../runs/target-review/tilt.jsonl#L24-L26) | [0.131388, 0.179681] | L2 licensed | absent |
+| [95%, γ = 1, explicit equal factors](../runs/target-review/tilt.jsonl#L51-L53) | [0.122587, 0.184348] | L0 descriptive | present |
+| [95%, γ = 1, treated only](../runs/target-review/tilt.jsonl#L60-L62) | [0.163488, 0.221014] | L0 descriptive | present |
+| [80%, γ = 1](../runs/target-review/tilt.jsonl#L69-L71) | [0.133545, 0.173894] | L2 licensed | absent |
+
+The [mixed and default sweeps](../runs/target-review/tilt.jsonl#L33-L50) each returned a single positive reading and empty figure notes, with matching plotted limits for overlapping rows. Zero reproduced the experimental parent's point, SE and limits. The 80% call narrowed both limits while preserving the γ = 1 point and SE. Full detail correctly identifies the 95% calibration at −1, 1 and 2. Neither that disclosure nor the parent label tells a consumer of `licensed=True` that its only requested γ falls beyond the registered range. That affirmative evidence signal warrants S1 even if a future study finds good coverage. These two executions used the same fixed sample and provide no independent coverage observations.
