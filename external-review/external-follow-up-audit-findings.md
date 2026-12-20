@@ -6,7 +6,7 @@
 - PyPI version checked: 0.2.11 in A. All other probes used the pinned 0.2.11 source.
 - Machine: Windows 11 build 26300, 10 cores / 16 logical processors, 31.7 GiB RAM. Python 3.13.18, NumPy 2.5.5, pandas 3.1.2, SciPy 1.18.1, scikit-learn 1.10.0, CatBoost 1.2.10, LightGBM 4.7.0, PyArrow 26.0.1, polars 2.2.0, matplotlib 3.11.2. Native BLAS, MKL and OpenMP threads set to 1.
 - Continuation: Debian 12 x86-64, eight vCPUs, 32 GiB, one thread per numerical library. See [independent replay](external-follow-up-audit/runs/wave-hospital.txt), [hospital environment](external-follow-up-audit/runs/B1-1/packages.txt) and [pages](external-follow-up-audit/runs/wave-pages.txt) for separate package versions.
-- Time spent: approximately 1.5 hours for the first pass and 10 hours 39 minutes of continuation through 02:46 Pacific on December 20. Workstreams in progress include A, B1–B6, C, D, E, F, G, H1, H2 and R, with partial scope as recorded below.
+- Time spent: approximately 1.5 hours for the first pass and 10 hours 51 minutes of continuation through 02:58 Pacific on December 20. Workstreams in progress include A, B1–B6, C, D, E, F, G, H1, H2 and R, with partial scope as recorded below.
 
 ## Summary
 
@@ -95,6 +95,9 @@ I would not rely on a `supported` label alone for a high-stakes decision. In two
 | EFA-087 | S3 | confirmed | seam | LONG | The longitudinal table drops simultaneous limits that the point table exports |
 | EFA-089 | S3 | confirmed | seam | RESULT | The point table exports simultaneous limits without their separate support label |
 | EFA-092 | S3 | confirmed | seam | SUPPORT | T11 points arm-mean users to a study of the difference |
+| EFA-094 | S3 | confirmed | seam | LONG | The method list offers five incompatible estimators for a fixed continuous regimen |
+| EFA-095 | S3 | confirmed | seam | RESULT | The methods table omits settings needed to start a valid plan |
+| EFA-096 | S3 | confirmed | seam | POINT | A clustered C-TMLE refusal overlooks the derivative strategy |
 | EFA-013 | S4 | confirmed | seam | DOCS | Two examples print an outdated upper confidence limit |
 | EFA-044 | S4 | confirmed | seam | SUPPORT | Rounding makes a dose support floor appear smaller than itself |
 | EFA-065 | S4 | confirmed | seam | DOCS | The introductory assessment omits a deferred learner check |
@@ -107,10 +110,11 @@ I would not rely on a `supported` label alone for a high-stakes decision. In two
 | EFA-074 | S4 | confirmed | seam | DOCS | The quickstart understates symmetric interval coverage by one saved case |
 | EFA-078 | S4 | confirmed | seam | DOCS | The foldwise DR-TMLE guide points to a retired pilot note on the pooled row |
 | EFA-085 | S4 | confirmed | seam | DOCS | The technical reference omits the explicit null needed to match log-transform p-values |
+| EFA-097 | S4 | confirmed | seam | DOCS | The refusal reference sends readers to the wrong object |
 
 **Finding map**
 
-E-001 → EFA-001 · D-001 → EFA-002 · C-001 → EFA-003 · A-003 → EFA-004 · G-001 → EFA-005 · H2-001 → EFA-006 · A-001 → EFA-007 · B3-001 → EFA-008 · B5-001 → EFA-009 · B6-001 → EFA-010 · C-002 → EFA-011 · G-002 → EFA-012 · A-002 → EFA-013 · B5-201 → EFA-014 · B3-201 → EFA-015 · R-101 → EFA-016 · B2-101 → EFA-017 · B3-101 → EFA-018 · C-101 → EFA-019 · H2-101 → EFA-020 · B6-101 → EFA-021 · B6-102 → EFA-022 · B6-103 → EFA-023 · D-002 → EFA-024 · F-001 → EFA-025 · F-002 → EFA-026 · F-003 → EFA-027 · D-004 → EFA-028 · D-006 → EFA-029 · R-102 → EFA-030 · R-103 → EFA-031 · R-104 → EFA-032 · D-003 → EFA-033 · D-005 → EFA-034 · D-007 → EFA-035 · D-008 → EFA-036 · D-009 → EFA-037 · D-010 → EFA-038 · D-011 → EFA-039 · D-012 → EFA-040 · R-105 → EFA-041 · R-106 → EFA-042 · R-107 → EFA-043 · R-108 → EFA-044 · R-109 → EFA-045 · R-110 → EFA-046 · R-111 → EFA-047 · R-112 → EFA-048 · D-013 → EFA-049 · R-113 → EFA-050 · D-014 → EFA-051 · D-015 → EFA-052 · D-016 → EFA-053 · E-002 → EFA-054 · E-003 → EFA-055 · D-017 → EFA-056 · D-018 → EFA-057 · D-019 → EFA-058 · D-020 → EFA-059 · D-021 → EFA-060 · D-022 → EFA-061 · C-102 → EFA-062 · C-103 → EFA-063 · E-004 → EFA-064 · A-101 → EFA-065 · A-102 → EFA-066 · A-103 → EFA-067 · C-104 → EFA-068 · C-105 → EFA-069 · C-106 → EFA-070 · C-107 → EFA-071 · A-104 → EFA-072 · A-105 → EFA-073 · A-106 → EFA-074 · D-023 → EFA-075 · D-024 → EFA-076 · D-025 → EFA-077 · D-026 → EFA-078 · G-003 → EFA-079 · G-004 → EFA-080 · G-005 → EFA-081 · G-006 → EFA-082 · R-X164-01 → EFA-083 · C-108 → EFA-084 · C-109 → EFA-085 · C-110 → EFA-086 · C-111 → EFA-087 · C-112 → EFA-088 · C-113 → EFA-089 · D-027 → EFA-090 · D-028 → EFA-091 · D-029 → EFA-092 · D-030 → EFA-093 · D-031 → EFA-038
+E-001 → EFA-001 · D-001 → EFA-002 · C-001 → EFA-003 · A-003 → EFA-004 · G-001 → EFA-005 · H2-001 → EFA-006 · A-001 → EFA-007 · B3-001 → EFA-008 · B5-001 → EFA-009 · B6-001 → EFA-010 · C-002 → EFA-011 · G-002 → EFA-012 · A-002 → EFA-013 · B5-201 → EFA-014 · B3-201 → EFA-015 · R-101 → EFA-016 · B2-101 → EFA-017 · B3-101 → EFA-018 · C-101 → EFA-019 · H2-101 → EFA-020 · B6-101 → EFA-021 · B6-102 → EFA-022 · B6-103 → EFA-023 · D-002 → EFA-024 · F-001 → EFA-025 · F-002 → EFA-026 · F-003 → EFA-027 · D-004 → EFA-028 · D-006 → EFA-029 · R-102 → EFA-030 · R-103 → EFA-031 · R-104 → EFA-032 · D-003 → EFA-033 · D-005 → EFA-034 · D-007 → EFA-035 · D-008 → EFA-036 · D-009 → EFA-037 · D-010 → EFA-038 · D-011 → EFA-039 · D-012 → EFA-040 · R-105 → EFA-041 · R-106 → EFA-042 · R-107 → EFA-043 · R-108 → EFA-044 · R-109 → EFA-045 · R-110 → EFA-046 · R-111 → EFA-047 · R-112 → EFA-048 · D-013 → EFA-049 · R-113 → EFA-050 · D-014 → EFA-051 · D-015 → EFA-052 · D-016 → EFA-053 · E-002 → EFA-054 · E-003 → EFA-055 · D-017 → EFA-056 · D-018 → EFA-057 · D-019 → EFA-058 · D-020 → EFA-059 · D-021 → EFA-060 · D-022 → EFA-061 · C-102 → EFA-062 · C-103 → EFA-063 · E-004 → EFA-064 · A-101 → EFA-065 · A-102 → EFA-066 · A-103 → EFA-067 · C-104 → EFA-068 · C-105 → EFA-069 · C-106 → EFA-070 · C-107 → EFA-071 · A-104 → EFA-072 · A-105 → EFA-073 · A-106 → EFA-074 · D-023 → EFA-075 · D-024 → EFA-076 · D-025 → EFA-077 · D-026 → EFA-078 · G-003 → EFA-079 · G-004 → EFA-080 · G-005 → EFA-081 · G-006 → EFA-082 · R-X164-01 → EFA-083 · C-108 → EFA-084 · C-109 → EFA-085 · C-110 → EFA-086 · C-111 → EFA-087 · C-112 → EFA-088 · C-113 → EFA-089 · D-027 → EFA-090 · D-028 → EFA-091 · D-029 → EFA-092 · D-030 → EFA-093 · D-031 → EFA-038 · A-108 → EFA-094 · A-109 → EFA-095 · A-110 → EFA-096 · A-111 → EFA-097
 
 ## Confidence scorecard
 
@@ -4210,6 +4214,71 @@ The [independent comparison](external-follow-up-audit/reviews/D-guard-review.md)
 
 ---
 
+### EFA-094: The method list offers five incompatible estimators for a fixed continuous regimen
+
+- **Severity:** S3
+- **Confidence:** confirmed
+- **Lens:** seam
+- **Area:** LONG
+
+[Case details and command](external-follow-up-audit/briefs/A-availability-results.md#reconciliation). Line numbers below refer to the seed 72115197 [checkout](external-follow-up-audit/runs/A-availability-resume/map-source.jsonl) and [wheel](external-follow-up-audit/runs/A-availability-resume/map-wheel.jsonl) maps. Both installations agree on these examples. The four unrelated probe errors are excluded.
+
+- **Location** [Methods, learners, and cross-fitting](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/user-guide/methods-learners.md#L11-L13) promises a reason for each method that cannot fit. [Capabilities, Why a request can be refused](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/user-guide/capabilities.md#L193-L209) says the record is available before fitting. `src/cleverly/study.py:8529–8556,8562–8566,8581–8608` returns `True, None` for ordinary non-tilt regimens without checking the fixed continuous assignment. `longitudinal/regimen.py:1964–2007,2051–2063` later rejects it.
+- **Reproduction** Map 56. Use `LongitudinalTreatment(outcome="Y", treatment=("d","d2"), continuous_treatment=("d","d2"), baseline=("u","v"), time_varying=((),("L",)))` and `RegimeContrast({"low": (1.4,1.4), "high": (2.6,2.6)}, reference="low")`. TMLE, SDR, IPSI, g-computation and IPW each list true, no condition, no refusal. All five then raise `CapabilityError(different_estimand)` naming low and d. Parametric g-formula gives four fits as described at `longitudinal-estimators.md:473–477`. The binary fixed contrast at 51 is a positive control.
+- **Why and impact** The same declaration already rules these five routes out. Switching to a modified policy changes the question, as the error itself says. A reader choosing a method from the table can miss the usable fixed-dose option. The refusal is appropriate. No silent change or wrong fitted answer was observed.
+- **Other design gates** Lines 42–43 report all five ordinary arm methods on two-phase and case-control ATE. Only TMLE plans, 70 and 20 fits respectively, or 7 and 2 in sample. The other four raise `implementation_gap`, X7, at `estimators/two_phase.py:140–145` as documented in `scope-and-refusals.md:107`. [X147-F8](library-audit-2026-12-06/findings/X147-F8.md) already records six of these cases, across C-TMLE, DR and adaptive IPTW. Riesz extends the same problem to two more. Line 49 adds adaptive IPTW under BRR. `study.py:8485–8506` accepts the arm target and `inference/replicate.py:222` redirects to a TMLE. These are related availability failures. They have no connection to the X151 sparse-arm coverage problem.
+- **Suggested fix** Reuse the deterministic design and regimen gates in the catalog, retaining the method that accepts a fixed dose and exposing the other methods' existing records. Keep X147-F8's old sampling cases as residuals.
+
+---
+
+### EFA-095: The methods table omits settings needed to start a valid plan
+
+- **Severity:** S3
+- **Confidence:** confirmed
+- **Lens:** seam
+- **Area:** RESULT
+
+[Case details and command](external-follow-up-audit/briefs/A-availability-results.md#reconciliation). Line numbers below refer to the seed 72115197 [checkout](external-follow-up-audit/runs/A-availability-resume/map-source.jsonl) and [wheel](external-follow-up-audit/runs/A-availability-resume/map-wheel.jsonl) maps. Both installations agree on these examples. The four unrelated probe errors are excluded.
+
+- **Location** [MethodAvailability](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/methods.py#L340-L358) defines `only` as the needed setting and says “None when the default fits.” `study.py:7934–7939` allows a particular configuration to refuse. The gap here concerns the default and an already declared condition. `study.py:8043–8059,8073–8116` handles separable competitors and scale for three point engines, then constructs `MethodAvailability("tmle", tmle, tmle_reason, only=scale_needed if tmle else None)`. It omits the separable requirement.
+- **Reproduction** Line 66 uses `TimeToEvent(time="t", event="event", treatment="A", baseline=("u","v"), grid=(1,2,3,4), causes={1:"relapse",2:"death"})` and a contrast between never (0) and `cleverly.longitudinal.Separable(arms={"relapse":1,"death":0}, first="death")` at horizon 4. Only TMLE is listed available, with no setting. Its default redirects to hazard targeting. The same effect with `survival_model="hazard", targeting="one_step"` returns an exact 90-fit plan. [Separable effects](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/user-guide/survival-competing-events.md#L91-L96) and `longitudinal/separable.py:136–153` name this route.
+- **Second paired example** Line 45 on the frame with Y missing when D is zero, continuous d and `missingness="D"`, uses `ModifiedTreatmentPolicyEffect((Shift(0.,cap=None), Shift(.17,cap=2.7)))`. TMLE lists no condition and refuses under X53. `cross_fit=False` plans four fits. Both Riesz paths plan, 40 analytic and 730 direct. This confirms the actual X53 boundary in `capabilities.md:180–185` and `estimators/tmle.py:6022–6023`. The issue is the missing hint.
+- **Additional flags** Line 44 missing binary ATE defaults refuse for C-TMLE (X51) and DR (F21), without the per-arm OAT or in-sample guidance in the catalog. See `estimators/tmle.py:6141–6152` and `estimators/drtmle.py:1824`. Line 47 Riesz on a continuous outcome refuses for missing bounds but `riesz/adapters.py:445–447` returns `MethodAvailability("riesz_tmle", True, None)`. [X150-F7](library-audit-2026-12-06/findings/X150-F7.md) concerned the other three methods. Their bounds and no-split fixes now work. Do not transfer the no-split remedy to direct Riesz, which refuses it. The generic targeting issue is already EFA-072. These three specific remedies were not tested here.
+- **BRR qualification** Line 49 foldwise DR fails the leave-two-out check at `estimators/_strata.py:421–438`. The realized two folds are consistent with the BRR cap at `data-design.md:665–667`. Foldwise DR needs three (`estimators/drtmle.py:891–898`). More observations in the same two PSUs per stratum cannot restore a third fold. Verify the suggested pooled alternative before promising it. Retain this as a conditional case, without extrapolating ordinary random fold failures to a catalog defect.
+- **Impact and suggested fix** Analysts cannot tell which available path will actually start. Add the applicable method-specific restrictions to `only` and require each suggested configuration to preview on the same design. EFA-066 concerns the placement of an existing indicator, a separate problem.
+
+---
+
+### EFA-096: A clustered C-TMLE refusal overlooks the derivative strategy
+
+- **Severity:** S3
+- **Confidence:** confirmed
+- **Lens:** seam
+- **Area:** POINT
+
+[Case details and command](external-follow-up-audit/briefs/A-availability-results.md#reconciliation). Line numbers below refer to the seed 72115197 [checkout](external-follow-up-audit/runs/A-availability-resume/map-source.jsonl) and [wheel](external-follow-up-audit/runs/A-availability-resume/map-wheel.jsonl) maps. Both installations agree on these examples. The four unrelated probe errors are excluded.
+
+- **Location** [Cluster guard](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/estimators/ctmle.py#L4470-L4493) only fires for `self.strategy != "derivative"` but begins “C-TMLE has no clustered result.” It advises dropping the cluster or switching to ordinary TMLE. `study.py:8089–8096` and [Methods, two fold layers](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/user-guide/methods-learners.md#L1151-L1155) name the exception.
+- **Reproduction** Line 48. `PointTreatment(outcome="Y", treatment="A", adjustment=("u","v"), cluster="psu")`, ATE, `method="collaborative_tmle"`. The table correctly says derivative only. Default planning raises the quoted error, then describes selection. Passing `CollaborativeTMLEMethod(strategy="derivative", lambdas=(.027,.014))` keeps the cluster and plans ten fits. With BRR line 49 it plans two.
+- **Impact** The first sentence and suggested alternatives may lead users to discard their cluster structure or overlook the advertised derivative option. This is a misleading refusal. The selector itself should still refuse. No interval was tested.
+- **Suggested fix** Name the selected strategy and offer the derivative route where eligible. Retain the ordinary clustered TMLE alternative. Related to the cluster condition implemented in X147-F8's catalog family, independent of EFA-003.
+
+---
+
+### EFA-097: The refusal reference sends readers to the wrong object
+
+- **Severity:** S4
+- **Confidence:** confirmed
+- **Lens:** seam
+- **Area:** DOCS
+
+[Case details and command](external-follow-up-audit/briefs/A-availability-results.md#reconciliation).
+
+- **Location and reproduction** [How to read a refusal](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/scope-and-refusals.md#L35-L39) and `docs/roadmap.md:1397` name `CausalStudy.available_methods()`. At the pin, `git grep -n 'def available_methods' e42b72ba6b8aea7dde178f4c02ab8eb85654a62e -- src/cleverly/study.py` locates the sole definition at 7919 under `IdentifiedEffect` (7402), outside `CausalStudy` (7121). The 62 catalogs used that identified object. The wrong receiver was not executed.
+- **Impact and suggested fix** Readers looking up a refusal before identification have no such method on the study. Show `study.identify(target).available_methods()` and note that an error can prefix the method and target to the condition (`study.py:5531–5559`). Related to EFA-066 only by subject.
+
+---
+
 ## Scale-envelope table
 
 The [algorithm derivations](external-follow-up-audit/H-theory.md) give the dimensions, paper sections and equations behind the estimator rows. The [post-fit derivations](external-follow-up-audit/H-post-theory.md) distinguish reading cached summaries, making fresh calculations, refitting and drawing figures. These are grouped estimates of algorithmic work. For unmeasured methods the entries are planning dimensions only. A dash means unavailable. Journey sizes describe functional checks. Only the timed cells below have process-level measurements. Negative slopes for cached or short operations reflect noise and order effects. No hardware limit is inferred from them.
@@ -5111,7 +5180,7 @@ Run `python -B external-review/external-follow-up-audit/probes/R/variants.py` fo
 
 | workstream | covered in depth | skimmed | not covered (and why) |
 | --- | --- | --- | --- |
-| [A](external-follow-up-audit/A.md) | README, installation, quickstart, assessment, conditional-effects, data-design, estimands, inference on both installations (55 blocks each), nine estimands via available_methods, five group signatures on checkout, static binding across 641 examples on both installations, [paired plans and narration](external-follow-up-audit/A-narration-results.md) | Prior audits screened for overlap | Twins timed out on both installs. 67 other pages reached the end with 619 blocks each including the three supplementary torch checks. |
+| [A](external-follow-up-audit/A.md) | README, installation, quickstart, assessment, conditional-effects, data-design, estimands, inference on both installations (55 blocks each), nine initial estimands plus [62 paired methods tables](external-follow-up-audit/briefs/A-availability-results.md), five group signatures on checkout, static binding across 641 examples on both installations, [paired plans and narration](external-follow-up-audit/A-narration-results.md) | Release-specific guide checked for planning changes. The 27 paired runtime calls exclude one interrupted source case. | Four map setup errors and an early time request require separate inputs. Twins timed out on both installs. 67 other pages reached the end with 619 blocks each including the three supplementary torch checks. |
 | [B1](external-follow-up-audit/B1.md) | Weighted MAR outcomes, cluster inference, overlap, balance, benchmark and plot | Default calls at 200k × 150 with all 120 refits | No power or calibration inference from one cohort. |
 | [B2](external-follow-up-audit/B2.md) | Unbounded refusal, bounded-law multi-arm CatBoost, EP, learned rule, score, ranking | Post-fit tools on the ATE | Earlier gain uncertainty excluded through 300k. [1M × 300](external-follow-up-audit/B2-wide-1M-results.md) completed with separate streams. Sampled refutation pending from a 300k reference. |
 | [B3](external-follow-up-audit/B3.md) | Evidence tables, trial vs adaptive comparison, support, overlap, assessment, sensitivity and refutation refusals, save/load | — | No repeated-sampling check of model selection in this single journey. |
@@ -5284,6 +5353,8 @@ Two of 651 lower bounds and their limits differed by more than one basis point. 
 The [independent refutation study](external-follow-up-audit/G-results.md) tested 12 verdict endpoints. No prespecified screen triggered confirmation. Every planted control cleared the detection requirement, with at least 98 of 100 detections. The survival placebo and subset checks flagged 32 and 23 of 500 null samples, respectively. Their one-sided exact tails against 5% were .09445 and .68790. The survival screen used a separate, less stringent reference of .122. These results leave room for elevated false-alarm rates. Reassignment tied in 490 of 500 null samples. Zero failures among ten untied samples still allows a 99% upper limit of .4113. See the [complete rates and controls](external-follow-up-audit/G-results.md#false-alarms-on-the-12-l2-verdicts).
 
 ## Open questions
+
+The [A-107 comparison](external-follow-up-audit/briefs/A-availability-results.md) mixed the checkout guide with an earlier release. The 0.2.11 guide matches the wheel on trial parallelism and planning limits. Retired as version drift.
 
 Q1. Should the summary show the tested level when a user changes the confidence level? The 99.9% fit kept the supported label. `docs/user-guide/inference.md:28-29` expressly states that the label is unchanged and the studies checked 95%. This is a documented scope limit.
 
