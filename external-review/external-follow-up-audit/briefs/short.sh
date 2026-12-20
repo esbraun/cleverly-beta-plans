@@ -120,6 +120,7 @@ case "$job" in
     rmain-*) source briefs/R-windows.sh ;;
     scope) source briefs/scope.sh ;;
     evidence) source briefs/evidence.sh ;;
+    historical-*) source briefs/historical.sh ;;
     scale2-*) limit_s=$3; source briefs/H-ladder-2.sh ;;
     scale1)
         mkdir runs/review1
