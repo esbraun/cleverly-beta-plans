@@ -1,0 +1,90 @@
+BEGIN point
+CONTROL point untargeted score change 0.040985421463286674 expected > 1e-10 detected True
+arm 0 score / scale max error 2.351896455365932e-15 expected <= 1e-10 ok True
+CONTROL arm 0 missing weight on standardization change 0.006417894419301796 expected > 1e-10 detected True
+CONTROL arm 0 missing weight on residual change 0.7873611747878665 expected > 1e-10 detected True
+arm 1 score / scale max error 5.11590769747272e-16 expected <= 1e-10 ok True
+CONTROL arm 1 missing weight on standardization change 0.014333640058599568 expected > 1e-10 detected True
+CONTROL arm 1 missing weight on residual change 0.7416563512157394 expected > 1e-10 detected True
+ate experimental observed, expected 0.042857142857139985 0.042857142857139985
+ate point max error 0.0 expected <= 1e-10 ok True
+ate EIF max error 4.440892098500626e-16 expected <= 1e-10 ok True
+CONTROL ate reverse reference change 5.266188883703914 expected > 1e-10 detected True
+ate variance observed, expected 0.022280029476828694 0.017002689538107935
+ate CV3 max error 0.00527733993872076 expected <= 1e-10 ok False
+CONTROL ate equal shares change 0.00018938530330913847 expected > 1e-10 detected True
+rr experimental observed, expected 1.0967741935483801 1.0967741935483801
+rr point max error 0.0 expected <= 1e-10 ok True
+rr EIF max error 2.6645352591003757e-15 expected <= 1e-10 ok True
+CONTROL rr reverse reference change 11.891394253524906 expected > 1e-10 detected True
+rr variance observed, expected 0.106410795243899 0.08120589413568019
+rr CV3 max error 0.02520490110821881 expected <= 1e-10 ok False
+CONTROL rr equal shares change 0.0009115598262453145 expected > 1e-10 detected True
+BEGIN panel
+always experimental observed, expected 0.6202332111929835 0.6202332111929835
+always plug-in max error 0.0 expected <= 1e-10 ok True
+always EIF max error 1.7763568394002505e-15 expected <= 1e-10 ok True
+CONTROL always baseline term change 0.21908357975166476 expected > 1e-10 detected True
+CONTROL always omit retention denominator change 3.105471880598137 expected > 1e-10 detected True
+CONTROL always omit prior adherence change 5.7332877338458115 expected > 1e-10 detected True
+CONTROL always ignore last censoring change 8.39316724485983 expected > 1e-10 detected True
+always t=1 H max error 0.0 expected <= 1e-10 ok True
+always t=1 relative score max error 1.2453973224877697e-17 expected <= 1e-10 ok True
+CONTROL always t=1 reversed residual change 0.8143790100596642 expected > 1e-10 detected True
+CONTROL always t=1 initial score change 0.004488020820849283 expected > 1e-10 detected True
+always t=2 H max error 1.7763568394002505e-15 expected <= 1e-10 ok True
+always t=2 relative score max error 5.957905197409444e-17 expected <= 1e-10 ok True
+CONTROL always t=2 reversed residual change 16.78633448971966 expected > 1e-10 detected True
+CONTROL always t=2 initial score change 0.00472542382490891 expected > 1e-10 detected True
+never experimental observed, expected 0.3085406152546098 0.3085406152546098
+never plug-in max error 0.0 expected <= 1e-10 ok True
+never EIF max error 8.881784197001252e-16 expected <= 1e-10 ok True
+CONTROL never baseline term change 0.2359535569981807 expected > 1e-10 detected True
+CONTROL never omit retention denominator change 2.6586392985995895 expected > 1e-10 detected True
+CONTROL never omit prior adherence change 5.406390488335667 expected > 1e-10 detected True
+CONTROL never ignore last censoring change 8.180428611075657 expected > 1e-10 detected True
+never t=1 H max error 0.0 expected <= 1e-10 ok True
+never t=1 relative score max error 3.382343770367191e-18 expected <= 1e-10 ok True
+CONTROL never t=1 reversed residual change 1.5237088766257278 expected > 1e-10 detected True
+CONTROL never t=1 initial score change 0.008161873611029902 expected > 1e-10 detected True
+never t=2 H max error 8.881784197001252e-16 expected <= 1e-10 ok True
+never t=2 relative score max error 6.685486986581181e-18 expected <= 1e-10 ok True
+CONTROL never t=2 reversed residual change 16.360857222151317 expected > 1e-10 detected True
+CONTROL never t=2 initial score change 0.0071761118827563565 expected > 1e-10 detected True
+always held initial t=1 max error 0.0 expected <= 1e-10 ok True
+CONTROL always exposed initial t=1 change 0.38280169197508773 expected > 1e-10 detected True
+always held initial t=2 max error 0.0 expected <= 1e-10 ok True
+CONTROL always exposed initial t=2 change 0.5440954491393916 expected > 1e-10 detected True
+never held initial t=1 max error 0.0 expected <= 1e-10 ok True
+CONTROL never exposed initial t=1 change 0.818522749818934 expected > 1e-10 detected True
+never held initial t=2 max error 0.0 expected <= 1e-10 ok True
+CONTROL never exposed initial t=2 change 0.8825151603137457 expected > 1e-10 detected True
+always held initial t=1 max error 0.0 expected <= 1e-10 ok True
+CONTROL always exposed initial t=1 change 0.5439518811650379 expected > 1e-10 detected True
+always held initial t=2 max error 0.0 expected <= 1e-10 ok True
+CONTROL always exposed initial t=2 change 0.6326767388564516 expected > 1e-10 detected True
+never held initial t=1 max error 0.0 expected <= 1e-10 ok True
+CONTROL never exposed initial t=1 change 0.5533993152628334 expected > 1e-10 detected True
+never held initial t=2 max error 0.0 expected <= 1e-10 ok True
+CONTROL never exposed initial t=2 change 0.7081111058870359 expected > 1e-10 detected True
+BEGIN survival
+steps, replayed expected positive 5 20
+replay psi max error 0.0 expected <= 1e-10 ok True
+replay score max error 0.0 expected <= 1e-10 ok True
+replay influence max error 0.0 expected <= 1e-10 ok True
+CONTROL unchanged block change 0.768466897414374 expected > 1e-10 detected True
+initial incidence max error 9.992007221626409e-16 expected <= 1e-10 ok True
+initial EIF max error 1.7763568394002505e-15 expected <= 1e-10 ok True
+initial score max error 2.220446049250313e-16 expected <= 1e-10 ok True
+initial standardized score 0.3232526782570953 cutoff 0.011777773237691979 inside False
+CONTROL initial omit other cause change 1.1420427044571428 expected > 1e-10 detected True
+CONTROL initial use pre-jump survival in tail change 0.2549902291835646 expected > 1e-10 detected True
+CONTROL initial use next censor probability change 0.6672192196824653 expected > 1e-10 detected True
+final incidence max error 1.3322676295501878e-15 expected <= 1e-10 ok True
+final EIF max error 1.5543122344752192e-15 expected <= 1e-10 ok True
+final score max error 3.209238430557093e-17 expected <= 1e-10 ok True
+final standardized score 0.006830140280079149 cutoff 0.011777773237691979 inside True
+CONTROL final omit other cause change 0.7765238798095951 expected > 1e-10 detected True
+CONTROL final use pre-jump survival in tail change 0.11243177021178505 expected > 1e-10 detected True
+CONTROL final use next censor probability change 0.6805792608050093 expected > 1e-10 detected True
+both expected converged True True
