@@ -140,6 +140,7 @@ case "$job" in
         one dose-smoke runs/R-dose/smoke 150 probes/R/dose_smoke.py "$2"
         test "$(cat runs/R-dose/smoke.status)" = 0 ;;
     rmain-x164-*) export R_DEST="$dest"; exec "$py" -B -u probes/R/long_sampling_panel_worker.py "$root" "$SECONDS" "$@" ;;
+    rmain-x165-confirm-a) export R_DEST="$dest"; exec "$py" -B -u probes/R/long_confirm165_worker.py "$root" "$SECONDS" "$@" ;;
     rmain-x165-*) export R_DEST="$dest"; exec "$py" -B -u probes/R/long_sampling_worker.py "$root" "$SECONDS" "$@" ;;
     rmain-*) source briefs/R-windows.sh ;;
     scope) source briefs/scope.sh ;;
@@ -233,6 +234,9 @@ case "$job" in
     long-read164)
         one long-read164 runs/R-long-x164/read164 780 -I probes/R/long_sampling_read164.py
         test "$(cat runs/R-long-x164/read164.status)" = 0 ;;
+    long-confirm-read165)
+        one long-confirm-read165 runs/R-long-confirm165/read165 780 -I probes/R/long_confirm165_read.py "$3" "$4"
+        test "$(cat runs/R-long-confirm165/read165.status)" = 0 ;;
     long-*) source probes/R/long.sh ;;
     policy-*) source probes/R/policy.sh ;;
     res-late-*) source probes/R/res_late.sh ;;
