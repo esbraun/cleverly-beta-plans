@@ -1,0 +1,17 @@
+{
+  "protocol": "X182-F5-p13-prospective-v1",
+  "library": "e42b72ba6b8aea7dde178f4c02ab8eb85654a62e",
+  "pilot_plans": "f6d0fe474f72f583ca272ad484a44ab2836e27de",
+  "smoke_plans": "3f6a1982935a95c7089f04b625dfbce7946704ca",
+  "pilot_blob": "2eba51ec13bce0eceb9590f3e44330df0663b9d8",
+  "smoke_blob": "5ea12aafb1cc97a256bb9e6d4d9c457764a8c8f4",
+  "original_gate_passed": false,
+  "review_accepted": true,
+  "scope": "p13-issued-and-eligibility",
+  "minimum_issued": 500,
+  "stages": [
+    "history",
+    "main",
+    "triggered-confirm"
+  ]
+}
