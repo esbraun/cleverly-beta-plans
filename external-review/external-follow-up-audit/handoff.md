@@ -39,7 +39,9 @@ X207 for EFA-024. [PR #1740](https://github.com/esbraun/cleverly-beta-plans/pull
 merged X208–X210 for EFA-025 through 027 at report 6095ab54f62.
 [PR #1741](https://github.com/esbraun/cleverly-beta-plans/pull/1741)
 merged X211 and X212 for EFA-028 and 029 at report aac4f3f6430.
-Next X213, order 196. Check current plans main first.
+[PR #1742](https://github.com/esbraun/cleverly-beta-plans/pull/1742)
+merged X213 for EFA-030 at report 8f829393a2b. This brings the total to 30.
+Next X214, order 197. Check current plans main first.
 
 - The interrupted work is preserved at 2ecef9f4e98. G.md supersedes G-startup.md.
   Keep Windows, [first Linux replay](runs/R-cloud/) and [independent witness](reviews/R/)
@@ -69,7 +71,7 @@ Next X213, order 196. Check current plans main first.
   at 2cdc88724ff. All 63 initial trials were independently reviewed. Both
   groups were released at 16:59 Pacific. All 3,600 GN records checked through
   96fac3c47ba. GN finished cleanly and the worker and disk were removed.
-  Survival indices 0–279 are complete. Group 280:336 is active as of 18:22.
+  Survival indices 0–391 are complete. Group 392:448 is active as of 18:45.
   Monitor the same GS worker until finished, lease expires at 19:54 Pacific.
   Compare every incremental private packet with runs/G-main per
   [the supervisor](briefs/G-group.sh). Check partials before any recovery.
@@ -85,20 +87,32 @@ Next X213, order 196. Check current plans main first.
 - [D-3](briefs/D-3.md) is queued for one hour at
   c6c9dff629c5c7a5a1b67cd413f7d788ad0c48e1 for the alias and support witnesses,
   independent attempts and the incomplete fixed-input band witness. No repeats.
-  [B2 pilot](briefs/B2-wide.md) at cd9c60ae35 is under independent review,
+  [B2 pilot approved](briefs/B2-pilot-release.md) at 2fb314e5492c3bc909265f550d3012e6298f16b4,
   unstarted. Hold main pending pilot and another release.
 - X151 [main release](briefs/R-main-a.md) after independent acceptance of
   [the 54-fit excluded pilot](runs/R-primary-sampling/pilot) and both synthetic
   checks. Use the same frozen SHA as the evidence wave for all 70,100 attempts,
   recovery and summaries. The rmain-a assignment is active on a single worker
   since 18:06 Pacific, expiring around 21:05. Check all snapshots and the
-  worker before any restart. Summaries through ct100, att6 in progress.
-  No confirmation until triggers and separate release.
+  worker before any restart. Summaries through rare. Only tail15 has triggered
+  [4R confirmation](briefs/R-confirm-release.md) so far. Independently approved,
+  unstarted. Keep the original checkout with the separate verified confirmation
+  wrapper. Review [ATT results](R-primary-results.md) and [review](reviews/X151.md).
   A [fixed historical batch](briefs/historical.md) for X151, X152 and X156
   at fc095021685 awaits a separate two-hour assignment. Retrieve archived
   originals via the parent of each row's closing commit before deciding
   whether reconstruction is necessary. [Recovered witnesses](briefs/R-recovered.md)
-  at ec85e0d5ac0 supply 15 additional fixed-input checks, unstarted.
+  and [X157](briefs/R-odds.md) share a two-hour worker under odds-plus at
+  8b1c4b0689abb9cf54583c1a2bf90366612942a1, unstarted.
+  [X158 through X162](briefs/R-policy.md) at f55556a2965f1573cf894fb939a75c0ee28a5b03
+  includes the independent mediation, S0 and import checks before the archive
+  cases, two hours, unstarted. Prioritize the possible no-Z label discrepancy.
+  [Historical resource pilots](briefs/R-scale.md) cleared independent review at
+  cc075c982eafd9c40a3ba14da19d9d3093ab4b24. First 18 checks only, one hour,
+  unstarted. Check stage records and stderr even on zero exit. The original rank
+  instrumentation starts after planning. No planning peak conclusion.
+  The excluded X158 dose pilot is still in design. Include archived X158
+  probes and studies/a1 in the sparse plans checkout. No release yet.
 - The [second timing ladder](briefs/H-ladder-2.md) cleared review for controls
   and early batch only at 200b0c4459. Use 788fe1b41a00a224c0bc7f066ae5b2f068dba4b2,
   which additionally checks environment equality, handles unique environment
