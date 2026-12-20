@@ -5468,19 +5468,19 @@ Run `python -B external-review/external-follow-up-audit/probes/R/variants.py` fo
 | X149-F1 | [Reconstructed guards](external-follow-up-audit/runs/evidence/bands-only.jsonl) refused absent or mis-sized codes. Archive pending | Repeated helper differs with leverage. G44 t label differs from fitted result | EFA-045, EFA-046 |
 | X150-F8 | Unrun | Unverified | — |
 | X151-F1 | 90% giant withheld SE and CI in 600/600 fits | 70% giant withheld all 600, equal groups issued all 1,000 as experimental | — |
-| X151-F2 | Related checks 2 passed, full replay unverified | No with BRR mismatch and variance-collapse mutation | — |
+| X151-F2 | Related checks 2 passed, full replay unverified | Related checks only, with BRR mismatch and variance-collapse mutation | — |
 | X151-F4 | Clustered pooled coverage .9525, no alarm | Without ID pooled .9036, alarm. Supported subset did not alarm | — |
 | X151-F5 | Known open, 1435/1485 supported ATE, no alarm. One supported interval per arm, insufficient | Dropping IDs or increasing k to 30 gave no supported alarm | — |
-| X151-F6 | At 40 clusters EY0 covered 1767/1831, no alarm | At 100 only 45 supported EY0 intervals, insufficient | — |
+| X151-F6 | At 40 clusters EY0 covered 1767/1831, no alarm. Fixed 20-of-40 allocation remains open | At 100 only 45 supported EY0 intervals, insufficient | — |
 | X151-F11 | Retention preserved estimate, finite SE and label | No for estimated sampling, in-sample case control or 16 PSUs | — |
 | X151-F12 | Related checks 2 passed, full replay unverified | Unverified | — |
 | X151-F15 | Supported count [24,32) covered 567/607, no alarm | All supported 650/697. At k=15, 1235/1306. No calibration clearance | — |
 | X151-F16 | Known limit, supported ATT 2229/2400, clear alarm | 3755/4000 at b=.015 triggered 4R. Independent 14995/16000 confirmed | — |
-| X151-F17 | No alarm, supported ATE 610/635 and EY1 607/635 among 35000 attempts | Rare20 descriptive only. See [logs](external-follow-up-audit/runs/R-primary-main/logs/rmain-a/rare20-summary.jsonl) | — |
+| X151-F17 | No alarm, supported ATE 610/635 and EY1 607/635 among 35,000 attempts | At .02, [mix30](external-follow-up-audit/R-primary-results.md#main-comparisons-beyond-att) ATE 1161/1230 and EY1 1155/1230, neither alarmed. Rare20 descriptive only | — |
 | X151-F18 | Known limit, supported ATE 1376/1498 and EY1 1368/1498, both alarmed | Without IDs 1384/1497 and 1382/1497, both alarmed. True propensity pooled 950 and 957 per 1000, no alarm | — |
 | X152-F1 | Related checks 24 passed, full replay unverified | Unverified | — |
-| X152-F2 | No, signed effects agree under 0/1 and 1/2 codes | No, weighted 1/2 and 10/11 levels | — |
-| X152-F4 | Related checks 19 passed, full replay unverified | No in tested in-sample and cross-fitted cases | — |
+| X152-F2 | Complete-outcome recoding passed. Original p09 with missing outcomes pending | Weighted 1/2 and 10/11 coding agreed on the checked inputs | — |
+| X152-F4 | Related checks 19 passed, full replay unverified | No failure in related tested in-sample and cross-fitted cases | — |
 | X153-F1 | [Pilot](external-follow-up-audit/R-scale-pilot-results.md) At 5k x 20 the path held 21 entries. Larger sizes open | Disabled eviction restored 211 with identical estimate and counts | — |
 | X153-F2 | [Seed-1 pair](external-follow-up-audit/R-search-results.md) Greedy warned before the first learner, 1,579,750 search fits | Ordered stayed below the threshold, 8,875 search fits. Guide miscounts levels | EFA-047 |
 | X153-F8 | [Pilot](external-follow-up-audit/R-scale-pilot-results.md) No targeted fit or submodel retained on the small path | Larger attribution open | — |
@@ -5495,7 +5495,7 @@ Run `python -B external-review/external-follow-up-audit/probes/R/variants.py` fo
 | X156-F6 | Related checks 11 passed, full replay unverified | Unverified | — |
 | X156-F8 | Related checks 19 passed, full replay unverified | Unverified | — |
 | X157-F1 | Related checks 4 passed, full replay unverified | Unverified | — |
-| X157-F2 | Related checks 4 passed, full replay unverified | No in checked string or boolean labels and missing-label refusal | — |
+| X157-F2 | Related checks 4 passed, full replay unverified | No failure in related checked string or boolean labels and missing-label refusal | — |
 | X157-F3 | Related checks 21 passed, full replay unverified | Unverified | — |
 | X157-F6 | [Pilot](external-follow-up-audit/R-scale-pilot-results.md) Serial 10k x 100 completed 350 calls and two contrasts | Parallel peaks open | — |
 | X157-F7 | [Pilot](external-follow-up-audit/R-scale-pilot-results.md) The 15 GB case completed on the serial pilot | One byte refused at planning before a learner | — |
@@ -5512,7 +5512,7 @@ Run `python -B external-review/external-follow-up-audit/probes/R/variants.py` fo
 | X159-F5 | Related checks 1 passed, full replay unverified | Unverified | — |
 | X159-F6 | [Harness point-bin-bin](external-follow-up-audit/runs/R-policy/withheld.jsonl) reported both coefficients via frame and summary, with an empty split-spread mapping on withheld repeats. | One and three splits and the separate x1 reconstruction reported. The TMLE control showed both spread entries. | — |
 | X160-F2 | [Pilot](external-follow-up-audit/R-scale-pilot-results.md) 25 and 50 retained fits peaked at 13.9 and 16.5 designs. 100 candidates open | Discarding fits gave identical results and peaks of 4.3 and 5.8 designs | — |
-| X161-F1 | Related checks 2 passed, full replay unverified | No in two- and three-arm rule design checks | — |
+| X161-F1 | Related checks 2 passed, full replay unverified | No failure in related two- and three-arm rule design checks | — |
 | X161-F5 | [p11_frozen](external-follow-up-audit/runs/R-policy/frozen.jsonl) reproduced 0.558215 exactly in order with either fold setting. All six reorders refused before any observed logistic fit. | One changed W1 value refused. Removing the binding on a copy allowed reversal, giving 0.453285 and ten observed fits, as many as the in-order control. | — |
 | X162-F1 | [p02_labels](external-follow-up-audit/runs/R-policy/derived.jsonl) gave matching experimental natural ratios 1.562028 (1.415403–1.723843). All other originally unmeasured result-method cases read experimental. | Yes, interventional ratios without Z and direct shared helpers. Reverse natural ratio experimental. Measured risk ratio with Z supported through both routes. | EFA-041, EFA-042 |
 | X162-F2 | Related checks 12 passed, full replay unverified | Unverified | — |
@@ -5521,11 +5521,11 @@ Run `python -B external-review/external-follow-up-audit/probes/R/variants.py` fo
 | X163-F4 | Related checks 37 passed, full replay unverified | Unverified | — |
 | X163-F6 | Related checks 37 passed, full replay unverified | Unverified | — |
 | X163-F7 | Related checks 9 passed, full replay unverified | Unverified | — |
-| X163-F8 | Related checks 8 passed, full replay unverified | No in classifier refusal checks including g-formula | — |
+| X163-F8 | Related checks 8 passed, full replay unverified | No failure in related classifier refusal checks including g-formula | — |
 | X163-F9 | Related checks 26 passed, full replay unverified | Unverified | — |
 | X163-F10 | Unrun | Unverified | — |
 | X164-F1 | Related checks 6 passed, full replay unverified | Unverified | — |
-| X164-F3 | Related checks 6 passed, full replay unverified | No in binding step-bound refit check | — |
+| X164-F3 | Related checks 6 passed, full replay unverified | No failure in related binding step-bound refit check | — |
 | X164-F5 | [Old .01 diagnostic shortfall reproduced](external-follow-up-audit/R-long-X164-results.md) at 32k. All five-node results experimental. Auto improved never and contrast diagnostic coverage at 8k with higher RMSE. Plateau at 128k untested. | Numeric auto matched points and diagnostic SEs but issued more intervals as documented. | EFA-083 concerns learner wording only |
 | X164-F6 | Unrun | Unverified | — |
 | X165-F1 | Gaussian reconstruction refused the missing level. Binary historical call pending. | Yes, recoded binary baseline | EFA-016 |
@@ -5542,7 +5542,7 @@ Run `python -B external-review/external-follow-up-audit/probes/R/variants.py` fo
 | X168-F7 | Related checks 1 passed, full replay unverified | Unverified | — |
 | X169-F1 | Related checks 1 passed, full replay unverified | Unverified | — |
 | X169-F2 | Related checks 1 passed, full replay unverified | Unverified | — |
-| X170-F3 | Related checks 2 passed, full replay unverified | No in canonical and no-retention block checks | — |
+| X170-F3 | Related checks 2 passed, full replay unverified | No failure in related canonical and no-retention block checks | — |
 | X170-F4 | Unrun | Unverified | — |
 | X171-F5 | Unrun | Unverified | — |
 | X171-F6 | Related checks 1 passed, full replay unverified | Unverified | — |
@@ -5551,7 +5551,7 @@ Run `python -B external-review/external-follow-up-audit/probes/R/variants.py` fo
 | X172-F2 | Related checks 6 passed, full replay unverified | Unverified | — |
 | X172-F10 | Related W-only control refused. Both archived calls pending. | Yes, treatment alias produces a contradictory explanation | EFA-012 |
 | X172-F11 | Related checks 5 passed, full replay unverified | Unverified | — |
-| X173-F1 | Related checks 2 passed, full replay unverified | No in ten-draw and loose-band cases | — |
+| X173-F1 | Related checks 2 passed, full replay unverified | No failure in related ten-draw and loose-band cases | — |
 | X173-F5 | Related checks 4 passed, full replay unverified | Unverified | — |
 | X175-F1 | Reconstructed stratum benchmark matched an independent short fit. Original sample pending. | No for binary or weighted outcomes | — |
 | X175-F2 | Related checks 1 passed, full replay unverified | Unverified | — |
@@ -5567,11 +5567,11 @@ Run `python -B external-review/external-follow-up-audit/probes/R/variants.py` fo
 | X179-F4 | Unrun | Unverified | — |
 | X179-F7 | Unrun | Unverified | — |
 | X181-F4 | Related checks 101 passed, full replay unverified | Unverified | — |
-| X182-F5 | [Three historical p13 replays](external-follow-up-audit/R-bounds-next-history-results.md), all experimental. Both fixed-bound numerical summaries matched. Auto coverage changed from .920 to .960 on 200 draws. | Original support label absent. [New draws](external-follow-up-audit/R-bounds-next-main-results.md) gave 0/4,000 supported per setting, three all-experimental coverage alarms and no confirmation trigger. | — |
+| X182-F5 | [Three historical p13 replays](external-follow-up-audit/R-bounds-next-history-results.md), all experimental. Both fixed-bound numerical summaries matched. Auto coverage changed from .920 to .960 on 200 draws. | p12 label replay pending. Original p13 support label absent. [New draws](external-follow-up-audit/R-bounds-next-main-results.md) gave 0/4,000 supported per setting, three all-experimental coverage alarms and no confirmation trigger. | — |
 | X182-F7 | Related checks 5 passed, full replay unverified | Unverified | — |
 | X182-F10 | Related checks 1 passed, full replay unverified | Unverified | — |
 | X182-F13 | Related checks 32 passed, full replay unverified | Unverified | — |
-| X182-F18 | Related checks 2 passed, full replay unverified | No in unequal-cluster and weight-mass checks | — |
+| X182-F18 | Related checks 2 passed, full replay unverified | No failure in related unequal-cluster and weight-mass checks | — |
 
 ## Coverage
 

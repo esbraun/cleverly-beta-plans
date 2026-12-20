@@ -42,7 +42,7 @@ B and M are earlier severities. **Observed** names the evidence actually read, i
 | X151-F12 | B | Queued historical f12 two-phase weights | Duplication, rescaling and folds. Check licence separately |
 | X151-F15 | M | Observed att6 [24,32) no alarm | att15. ATT only, no ATC conclusion |
 | X151-F16 | M | Observed tail10 supported ATT alarm | tail15 confirmed on fresh 4R. Known limit |
-| X151-F17 | M | Observed rare 635 eligible, no alarm | rare20 descriptive only |
+| X151-F17 | M | Observed rare 635 eligible, no alarm | mix30 .02 ATE 1161/1230 and EY1 1155/1230, neither alarmed. rare20 descriptive only |
 | X151-F18 | M | Observed scale supported ATE and EY1 alarms | scaleno same, known propensity pooled. Known limit |
 | X152-F1 | M | Queued historical p07 learner counts | Unequal weights vs empirical mean |
 | X152-F2 | B | Observed variants signed CDE. Queued historical p09 | Weighted recoding observed. Non-unit and reversed strings queued |
