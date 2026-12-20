@@ -43,7 +43,7 @@ This is a set of short deterministic checks. No statistical or timing study.
 
 On interruption reconcile both the private snapshots and every existing file.
 On a fresh assignment pass only unstarted part names as the third argument
-to short.sh, a single comma-separated list drawn from laws, verdicts,
+to short.sh, a single comma-separated list drawn from laws, verdicts, resolve,
 primary-data, rpilot, rsmoke, optional-source, optional-wheel, hospital-ate and hospital-rr. Use an otherwise
 clean checkout with the same probe versions. If the environment record already
 exists use the unique attempt tag as the fourth argument. Verify the new
@@ -75,3 +75,12 @@ After the separate pilot, run the [synthetic implementation checks](../probes/R/
 on the [revised driver](R-primary-main.md) with the assignment SHA. No draws or fits.
 Require all five PASS records, including wrong-checkpoint rejection, appropriate
 coverage denominators and exact confirmation triggers. No main runs in this wave.
+
+## D support evidence reconciliation
+
+After F use [resolve_cells.py](../probes/D/resolve_cells.py) once on the pinned
+source tree and original support inventory. Read only study declarations,
+manifests and tables. Check all 459 row IDs against 157 study slugs and the
+individual case declarations. Keep all mismatches for investigation. A
+candidate match by name does not establish calibration. Preserve both the
+transcript and tables. No fitting or new sampling is permitted in this part.

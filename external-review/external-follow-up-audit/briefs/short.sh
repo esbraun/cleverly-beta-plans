@@ -18,18 +18,13 @@ git -C library config remote.origin.promisor true
 git -C library config remote.origin.partialclonefilter blob:none
 paths=(src)
 if [[ $job == pages ]]; then paths+=(docs tests/unit); fi
-if [[ $job == evidence ]]; then
-    paths+=(docs tests/unit tests/studies tests/canonical/point_survival)
-    for study in tmle3 tmle3_cvtmle ltmle ltmle_survival lmtp_ltmle_competing lmtp_clustered_tmle tmle_weighted; do
-        paths+=("tests/canonical/$study")
-    done
-fi
-if [[ $job == scope ]]; then
+if [[ $job == scope || $job == evidence ]]; then
     git -C library sparse-checkout set --no-cone '/*' '!/*/' '/src/' '/docs/' '/tests/' \
         '!/tests/canonical/**/*.parquet' '!/tests/canonical/**/*.gz' \
         '!/tests/canonical/**/*.log' '!/tests/canonical/**/*.jsonl' \
         '!/tests/canonical/**/settle.csv' '!/tests/canonical/**/*replicates*.csv' \
-        '!/tests/canonical/**/property-failures.csv' '!/tests/canonical/**/trials.csv'
+        '!/tests/canonical/**/property-failures.csv' '!/tests/canonical/**/trials.csv' \
+        '/tests/canonical/point_survival/replicates.parquet'
 else
     git -C library sparse-checkout set "${paths[@]}"
 fi
