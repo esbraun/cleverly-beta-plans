@@ -12,8 +12,8 @@ never change.
 
 ### External follow-up audit (priority, 2026-12-19)
 
-The [reviewed report](https://github.com/esbraun/cleverly-beta-plans/blob/266c64519c860c6b2fe1a0be4ae4839e5bc7bd84/external-review/external-follow-up-audit-findings.md)
-has 97 confirmed findings. Each has one [open row](#open-rows) with its original EFA ID, evidence,
+The [reviewed report](https://github.com/esbraun/cleverly-beta-plans/blob/b3aa1ab116fd62aebbbdff149ef343ff9557c993/external-review/external-follow-up-audit-findings.md)
+has 100 confirmed findings. Each has one [open row](#open-rows) with its original EFA ID, evidence,
 first step and acceptance criteria. Claim unowned rows in this order, ahead of feature work.
 Independent rows can proceed in parallel. Keep X151's existing assignment and study decisions.
 
@@ -23,8 +23,8 @@ All rows in this table are priority audit work. Each open row lists severity, fi
 | --- | --- |
 | S1 critical | X184–X186, X199, X207, X216–X221, X224, X231, X237–X240, X264, X271, X273–X274, X276 |
 | S2 major | X187–X190, X202–X203 |
-| S3 moderate | X191–X197, X200–X201, X204–X206, X208–X215, X222–X223, X225–X226, X228–X230, X232–X236, X241–X247, X251, X255, X258–X260, X262–X263, X265–X267, X269–X270, X272, X275, X277–X279 |
-| S4 minor | X198, X227, X248–X250, X252–X254, X256–X257, X261, X268, X280 |
+| S3 moderate | X191–X197, X200–X201, X204–X206, X208–X215, X222–X223, X225–X226, X228–X230, X232–X236, X241–X247, X251, X255, X258–X260, X262–X263, X265–X267, X269–X270, X272, X275, X277–X279, X281–X282 |
+| S4 minor | X198, X227, X248–X250, X252–X254, X256–X257, X261, X268, X280, X283 |
 
 Confirm each finding against current main before changing anything. Follow the
 [row process](guide/process.md) and [study rules](guide/studies.md). Close each row with its
@@ -247,6 +247,9 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 261 | X278 [List required settings for feasible methods](rows/X278/scope.md) | S3 EFA-095 fix queued | none | Compare only with default plans. |
 | 262 | X279 [Qualify the clustered C-TMLE refusal](rows/X279/scope.md) | S3 EFA-096 fix queued | none | Trace the strategy guard. |
 | 263 | X280 [Use the identified effect in the refusal guide](rows/X280/scope.md) | S4 EFA-097 docs queued | none | Locate the public receiver. |
+| 264 | X281 [Correct missingness tilt interval guidance](rows/X281/scope.md) | S3 EFA-098 docs queued | none | Compare the API text with the targeted path. |
+| 265 | X282 [Carry tilt interval status into exports](rows/X282/scope.md) | S3 EFA-099 fix queued | none | Trace the reading into each exported row. |
+| 266 | X283 [Describe noise added at each visit](rows/X283/scope.md) | S4 EFA-100 fix queued | none | Check both longitudinal noise settings. |
 
 ## Study queue
 
@@ -263,7 +266,7 @@ Items 82 and 83 are R comparator runs left by rows X2 and X5, which closed on Py
 
 ## IDs
 
-Next free: **X281**, **F44**, **Fix-22**, queue **84**, row order **264**. Take the next one and bump
+Next free: **X284**, **F44**, **Fix-22**, queue **84**, row order **267**. Take the next one and bump
 this line in the same plans PR.
 
 ## Log
@@ -271,35 +274,7 @@ this line in the same plans PR.
 Newest last. One dated line per event of an open row; lines of closed rows move to the archive, and open rows' lines older than five days move there when TRACKER nears its byte budget.
 
 
-- 2026-12-19: Queued X184–X198 (167–181) for EFA-001–015. X184 first. No study launched.
-- 2026-12-19: Queued X199–X201 (182–184) for EFA-016–018. X193 retained trial figures and attribution.
-- 2026-12-19: Queued X202–X206 (185–189) for EFA-019–023.
-- 2026-12-19: Queued X207 (190) for EFA-024.
-- 2026-12-19: Queued X208–X210 (191–193) for EFA-025–027.
-- 2026-12-19: Queued X211–X212 (194–195) for EFA-028–029.
-- 2026-12-19: Queued X213 (196) for EFA-030.
-- 2026-12-19: Queued X214–X215 (197–198) for EFA-031–032.
-- 2026-12-19: Queued X216–X221 (199–204) for EFA-033–038.
-- 2026-12-19: Queued X222–X227 (205–210) for EFA-039–044.
-- 2026-12-19: Queued X228–X229 (211–212) for EFA-045–046.
-- 2026-12-19: Queued X230 (213) for EFA-047.
-- 2026-12-19: Queued X231 (214) for EFA-048.
-- 2026-12-19: Queued X232 (215) for EFA-049.
-- 2026-12-19: Queued X233 (216) for EFA-050.
+- 2026-12-19: Queued X184–X247 (167–230) for EFA-001–064. X184 first. No study launched. X193 retained trial figures and attribution. X221 extended to both weighted hazard routes. X237 gained independently recounted 25-variable confirmation.
 - 2026-12-19: Added independently verified sparse SNMM evidence with correctly specified nuisance means to X231. No change in priority or row count.
-- 2026-12-19: Queued X234–X236 (217–219) for EFA-051–053.
-- 2026-12-19: Queued X237–X238 (220–221) for EFA-054–055.
-- 2026-12-19: Queued X239–X242 (222–225) for EFA-056–059. X221 extended to both weighted hazard routes.
-- 2026-12-19: Queued X243–X244 (226–227) for EFA-060–061.
-- 2026-12-19: Queued X245–X246 (228–229) for EFA-062–063.
-- 2026-12-19: Queued X247 (230) for EFA-064. X237 gained independently recounted 25-variable confirmation.
-- 2026-12-20: Queued X248–X250 (231–233) for EFA-065–067.
-- 2026-12-20: Queued X251–X254 (234–237) for EFA-068–071.
-- 2026-12-20: Queued X255–X261 (238–244) for EFA-072–078.
-- 2026-12-20: Queued X262–X263 (245–246) for EFA-079–080.
-- 2026-12-20: Queued X264–X265 (247–248) for EFA-081–082.
-- 2026-12-20: Queued X266 (249) for EFA-083.
-- 2026-12-20: Queued X267–X270 (250–253) for EFA-084–087.
-- 2026-12-20: Queued X271–X272 (254–255) for EFA-088–089.
-- 2026-12-20: Queued X273–X276 (256–259) for EFA-090–093. X221 now includes G32.
-- 2026-12-20: Queued X277–X280 (260–263) for EFA-094–097.
+- 2026-12-20: Queued X248–X280 (231–263) for EFA-065–097. X221 now includes G32.
+- 2026-12-20: Queued X281–X283 (264–266) for EFA-098–100.
