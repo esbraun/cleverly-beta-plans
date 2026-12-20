@@ -17,14 +17,14 @@ git -C library remote add origin https://github.com/esbraun/cleverly-tmle.git
 git -C library config remote.origin.promisor true
 git -C library config remote.origin.partialclonefilter blob:none
 paths=(src)
-if [[ $job == pages ]]; then paths+=(docs tests/unit); fi
+if [[ $job == pages || $job == twins ]]; then paths+=(docs tests/unit); fi
 git -C library sparse-checkout set "${paths[@]}"
 git -C library fetch -q --depth 1 --filter=blob:none origin "$pin"
 git -C library checkout -q --detach FETCH_HEAD
 test "$(git -C library rev-parse HEAD)" = "$pin"
 export UV_PROJECT_ENVIRONMENT=$PWD/env
 py=$PWD/env/bin/python
-if [[ $job == pages ]]; then
+if [[ $job == pages || $job == twins ]]; then
     uv venv --python 3.13 env
     uv pip install -p "$py" -e 'library[dev,docs]' catboost lightgbm pyarrow polars
     uv venv --python 3.13 wheel
@@ -82,6 +82,7 @@ case "$job" in
             test "$rc" -eq 0
         done
         ;;
+    twins) source briefs/A-3.sh ;;
     pages)
         start=$SECONDS
         for i in 8 66 {9..65} 67; do

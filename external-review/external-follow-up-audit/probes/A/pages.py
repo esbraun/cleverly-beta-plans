@@ -1,6 +1,7 @@
 """Run the reader-facing Python unchanged, one namespace per page, including refits.
 Usage: python -B pages.py /workspace/cleverly-tmle [part/total] [name ...]
 """
+import time
 import ast, contextlib, io, json, os, platform, random, re, runpy, sys, tempfile, threading
 from pathlib import Path
 from importlib import metadata
@@ -9,6 +10,7 @@ from unittest.mock import patch
 root = Path(sys.argv[1]).resolve()
 part, total = map(int, (sys.argv[2] if len(sys.argv)>2 else "0/1").split("/"))
 seed = 72113
+extended = sys.argv[2:] == ["65/68", "twins-causal-inference"]
 def record(**kw):
     print(json.dumps(kw), flush=True)
 
@@ -53,7 +55,10 @@ def run(page,cells,nb):
         read_csv = pd.read_csv
         for key, code, expected in ([("setup-prelude",setup,"")] if setup else []) + cells:
             out = io.StringIO()
-            guard = threading.Timer(900,timeout)
+            if extended:
+                started = time.monotonic()
+                record(begin=key)
+            guard = threading.Timer(5400 if extended else 900,timeout)
             guard.daemon = True
             guard.start()
             try:
@@ -71,6 +76,9 @@ def run(page,cells,nb):
                 errors.append([key,type(e).__name__,str(e)[:300]])
             finally:
                 guard.cancel()
+                if extended:
+                    record(end=key, elapsed=round(time.monotonic()-started, 2),
+                           errors=[e for e in errors if e[0]==key], move=moves.get(key))
         plt.close("all")
         np.set_printoptions(**saved)
         pd.read_csv = read_csv
@@ -89,5 +97,7 @@ for path in docs:
 record(total_pages=len(jobs),total_cells=sum(len(c) for _,c,_ in jobs))
 for page,cells,nb in jobs[part::total]:
     if len(sys.argv)>3 and Path(page).stem not in sys.argv[3:]: continue
+    if extended:
+        assert page == "docs/examples/twins-causal-inference.ipynb" and len(cells) == 22
     record(start=page)
     run(page,cells,nb)
