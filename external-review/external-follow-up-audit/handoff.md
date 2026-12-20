@@ -42,7 +42,7 @@ X207 and order 190 were next. Check current plans main first.
 - [Wave 1](briefs/wave.md), commit 452c5628e54. The hospital worker completed
   both [B1-1](runs/B1-1/) targets and was removed with its disk. A-1 pages are
   still assigned to one Sol-supervised worker. Never start a duplicate. Original
-  prefix 0–7 stands. Both installs now have 8–53 and 66 verified and pushed.
+  prefix 0–7 stands. Both installs now have 8–59 and 66 verified and pushed.
   Three optional PyTorch examples on page 13 per install lack that documented extra.
   Check live progress and reconcile later snapshots against runs/A-1 before reassignment.
 - [Short checks](briefs/short.md), commit 3130715f5da. Both workers completed,
@@ -52,17 +52,28 @@ X207 and order 190 were next. Check current plans main first.
   wiring and cost only. Main cleared independent design review, see below.
 - [Scale and independent checks](briefs/reviews-scale.md), d081a9d2850.
   Independent witnesses in [review1](runs/review1/) support the five findings.
-  All 16 [timing cells](runs/H-ladder-pilot/) completed on the scale worker.
+  All 16 [timing cells](runs/H-ladder-pilot/) completed at 5d38c87bc62. The worker and disk were removed.
   Compare the learner and baseline before interpreting incremental RSS.
 - [G production release](briefs/G-release.md) at ed86922e4edc870d7fae8cd3433071b3adc75621.
   The first eight non-survival cells at indices 0–6 are verified at e046f0c94cd.
   The initial survival request exceeded the regional family CPU quota. No worker or
   disk was created. The launcher charged its reservation. Keep concurrent workers
-  to three unless quota changes. Verify the replacement and both live assignments.
+  to three unless quota changes. The replacement passed its seven-record gate
+  at 2cdc88724ff. All 63 initial trials were independently reviewed. Both
+  groups were released at 16:59 Pacific. Non-survival and survival have
+  separate live workers expiring at 18:41 and 19:54 Pacific respectively.
+  Do not dispatch another copy. Compare each incremental live or final object
+  with the local files under runs/G-main. Ranges and group metadata are in
+  [the supervisor](briefs/G-group.sh). No confirmation authorized by this brief.
   Sol monitors, coordinator verifies and pushes incremental private snapshots.
   Check the exact per-index files and remote partials before any restart.
 - F evidence review ongoing. [Fixed-record probe](probes/F/evidence_replay.py)
-  committed at 6b5e97c51cc, still pending on GCP. No registered study reruns.
+  and [eight laws](probes/F/evidence_laws.py) await the [evidence wave](briefs/evidence.md)
+  at b6b9632b58c7504a5d33051e68f5d73ad03457bb. Use the next available slot.
+  Also covers page 13 with the optional extra, page 47 display differences
+  and [B1-2](briefs/B1-2.md). No registered study reruns.
+- The next timing ladder is in preparation. Review the complete declaration,
+  the schedule, controls and supervisor before any new size. No active scale assignment.
 
 ## Outstanding
 
