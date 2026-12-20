@@ -5,17 +5,19 @@
 - cleverly-tmle commit: e42b72ba6b8aea7dde178f4c02ab8eb85654a62e
 - PyPI version checked: 0.2.11 in A. All other probes used the pinned 0.2.11 source.
 - Machine: Windows 11 build 26300, 10 cores / 16 logical processors, 31.7 GiB RAM. Python 3.13.18, NumPy 2.5.5, pandas 3.1.2, SciPy 1.18.1, scikit-learn 1.10.0, CatBoost 1.2.10, LightGBM 4.7.0, PyArrow 26.0.1, polars 2.2.0, matplotlib 3.11.2. Native BLAS, MKL and OpenMP threads set to 1.
-- Time spent: approximately 1.5 hours of elapsed work across concurrent tasks; workstreams run: A, B1–B6, C, D, E, F, G, H1, H2 and R, with partial scope as recorded below.
+- Continuation: Debian 12 x86-64, eight vCPUs, 32 GiB, one thread per numerical library. See [independent replay](external-follow-up-audit/runs/wave-hospital.txt), [hospital environment](external-follow-up-audit/runs/B1-1/packages.txt) and [pages](external-follow-up-audit/runs/wave-pages.txt) for separate package versions.
+- Time spent: approximately 1.5 hours for the first pass plus ongoing continuation; workstreams run: A, B1–B6, C, D, E, F, G, H1, H2 and R, with partial scope as recorded below.
 
 ## Summary
 
-I would not use a `supported` label alone to authorize a high-stakes decision. In two randomized cost examples with a true increase of 0.25, nominal 95% intervals covered only 64% and 74% of the time, with no inference warning on any miss. The ordinary Gaussian comparison covered 95.6%. A survival result reported 12% relapse at a time when its own fitted risk was 8%, with a supported interval and no warning. A binary point estimate retained support after a substantial change to an untested targeting setting. A clustered analysis crashed on text treatment labels, and numeric relabelling changed some experimental intervals. Two pieces of sensitivity guidance can make confounding look less plausible than the calculations justify. The first default assessment took longer than a lightweight point fit in both the primary comparison and an independent repeat. In the checked examples the point influence curve, fold separation, selected sensitivity formulas and several explicit refusals behaved as expected. This is a partial audit on a local Windows host, with important gaps in example execution, prior-finding replays and large-data coverage.
+I would not use a `supported` label alone to authorize a high-stakes decision. In two randomized cost examples with a true increase of 0.25, nominal 95% intervals covered only 64% and 74% of the time, with no inference warning on any miss. The ordinary Gaussian comparison covered 95.6%. A survival result reported 12% relapse at a time when its own fitted risk was 8%, with a supported interval and no warning. A binary point estimate retained support after a substantial change to an untested targeting setting. A clustered analysis crashed on text treatment labels, and numeric relabelling changed some experimental intervals. Two pieces of sensitivity guidance can make confounding look less plausible than the calculations justify. The first default assessment took longer than a lightweight point fit in both the primary comparison and an independent repeat. In the checked examples the point influence curve, fold separation, selected sensitivity formulas and several explicit refusals behaved as expected. A second treatment that is deterministic in one subgroup can still yield a supported effect modifier if the analyst codes that subgroup as 1/2. The Windows and Linux checks leave gaps in example execution, prior-finding replays and large-data coverage.
 
 | id | severity | confidence | lens | area | title |
 | --- | --- | --- | --- | --- | --- |
 | EFA-001 | S1 | confirmed | validity | POINT | Supported point ATE intervals can reverse the sign of a rare-cost effect |
 | EFA-002 | S1 | confirmed | validity | SUPPORT | The logistic correction can use a much tighter probability bound than the cited study |
 | EFA-014 | S1 | confirmed | validity | SURV | Two distinct event times can return the same supported risk and interval |
+| EFA-016 | S1 | confirmed | validity | LONG | Adding one to a binary blip feature bypasses the SNMM identification refusal |
 | EFA-003 | S2 | confirmed | seam | POINT | Clustered point fits can crash or change intervals when arm labels change |
 | EFA-004 | S2 | confirmed | seam | DOCS | The quickstart rules out confounding that its own E-value plot allows |
 | EFA-005 | S2 | confirmed | seam | DOCS | The guide credits W1 with explaining 99.5% of residual variation when it explains about 50% |
@@ -27,11 +29,13 @@ I would not use a `supported` label alone to authorize a high-stakes decision. I
 | EFA-011 | S3 | confirmed | seam | DATA | An unused integer column bypasses the column-label refusal |
 | EFA-012 | S3 | confirmed | seam | REFUTE | A negative-control estimate of +3 is described as zero by construction |
 | EFA-015 | S3 | confirmed | seam | DOCS | The trial guide links to conflicting accounts of selective enrollment |
+| EFA-017 | S3 | confirmed | seam | COND | Candidate order still moves CatBoost estimates and adjusted p-values |
+| EFA-018 | S3 | confirmed | seam | STUDY | The selective-enrollment record names the wrong outcome weighting method |
 | EFA-013 | S4 | confirmed | seam | DOCS | Two examples print an outdated upper confidence limit |
 
 **Finding map**
 
-E-001 → EFA-001 · D-001 → EFA-002 · C-001 → EFA-003 · A-003 → EFA-004 · G-001 → EFA-005 · H2-001 → EFA-006 · A-001 → EFA-007 · B3-001 → EFA-008 · B5-001 → EFA-009 · B6-001 → EFA-010 · C-002 → EFA-011 · G-002 → EFA-012 · A-002 → EFA-013 · B5-201 → EFA-014 · B3-201 → EFA-015
+E-001 → EFA-001 · D-001 → EFA-002 · C-001 → EFA-003 · A-003 → EFA-004 · G-001 → EFA-005 · H2-001 → EFA-006 · A-001 → EFA-007 · B3-001 → EFA-008 · B5-001 → EFA-009 · B6-001 → EFA-010 · C-002 → EFA-011 · G-002 → EFA-012 · A-002 → EFA-013 · B5-201 → EFA-014 · B3-201 → EFA-015 · R-101 → EFA-016 · B2-101 → EFA-017 · B3-101 → EFA-018
 
 ## Confidence scorecard
 
@@ -47,15 +51,15 @@ A “no” with insufficient evidence means I would withhold clearance. A journe
 | Missing outcomes and sampling weights | with stated caveats | B1 experimental, X151 risk remains | benchmark scope explicit | 200k × 150 core fits | B1 |
 | Two-phase, case-control and replicate designs | no | targeted regression checks only | no journey | no | R |
 | Collaborative TMLE | no | no independent coverage | selected cost tests | no | R |
-| Adaptive TMLE, trial augmentation | with stated caveats | single shifted control law, experimental | inventory looks like clearance | no | EFA-008, EFA-015 |
+| Adaptive TMLE, trial augmentation | with stated caveats | single shifted control law, experimental | assessment overstates checks and S6 misstates its learner | no | EFA-008, EFA-015, EFA-018 |
 | Conditional and EP learners | with stated caveats | one arm-pair pilot | explicit pair needed | no | B2 |
 | Riesz estimation | no | arm count unavailable on checked call | guide conflicts with result | no | EFA-007 |
 | Stochastic, shift and incremental policies | no | shift pilot only | known bounds mattered | no | B6 |
-| Learned rules, ranking and targeting curves | no | fold value and score pilot only | one versus rest differs from arm contrast | no | B2 |
+| Learned rules, ranking and targeting curves | no | fold value and score pilot only | candidate order changes adjusted p-values | no | EFA-017, B2 |
 | Dose-response and continuous MSM | no | single dose pilot | pointwise and simultaneous columns distinct | no | B6 |
 | Mediation | no | no supported-law journey | invalid recovery advice for continuous dose | no | EFA-010 |
 | LTMLE, longitudinal contrasts and SDR | no | B4 intervals withheld after truncation | memory refusal worked | 50k × 6 visits, 10k × 100 timing | B4 |
-| Longitudinal MSM, blip and structural methods | no | B4 slope near target at 50k, other families insufficient | truncation flagged | no | B4 |
+| Longitudinal MSM, blip and structural methods | no | unidentified blip can read supported | recoding bypasses refusal | no | EFA-016, B4 |
 | Longitudinal policies, pooled and deep models | no | scope table only for many routes | incomplete | no | D |
 | Discrete survival and competing risks | with stated caveats | committed truth identities, single journey | selection advice fails | pilot 10k × 100 | EFA-009 |
 | Continuous survival, competing risks and RMST | no | two supported risks can collapse to the later one | duplicate time keys | 100k × 1, four event times | EFA-014 |
@@ -218,6 +222,70 @@ A fresh reviewer [captured each estimate as it was built](external-follow-up-aud
 **Suggested fix.** Use an exact time or a unique horizon index internally, check keys for uniqueness and round only for display.
 
 **Related.** CDR-004 was a similar identity problem in dose lookup. X157-F5 involved rounded incremental factors. X159-F4 concerned duplicate modifier names. This defect originates in survival key construction.
+
+---
+
+### EFA-016: Adding one to a binary blip feature bypasses the SNMM identification refusal
+
+- **Severity:** S1
+- **Confidence:** confirmed
+- **Lens:** validity
+- **Area:** LONG
+- **Component:** StructuralNestedMean, discrete treatment, numeric blip modifier
+- **Location:** `src/cleverly/longitudinal/structural.py:2844-2864,2868-2873,2902-2911,3076-3107,3444-3485`, `src/cleverly/_support_rows.py:6907-6914`. [Structural dynamic effects, Status and Refusals](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/structural-dynamic-effects.md#refusals), lines 221–226 and 497–500.
+
+**What is wrong.** The same data and linear blip model trigger an identification error for a 0/1 modifier and give a `supported` coefficient and SE with only a generic nuisance-rate caveat for a 1/2 modifier. The latter sends no warning. The `G42.two_nodes` reason says “Row G42.two_nodes covers this configuration.” The historical A1 indicator is now refused correctly.
+
+**Why it is wrong.** The docs do specify 0/1 cells, but say “the identification ratio's warning covers what the cells cannot see.” This is a two-valued feature. The per-feature check uses `_product(data, feature.factors) != 0.0`. With codes 1 and 2 both levels contribute, so the pooled rows show both treatments. The separate cell check drops the feature because `_is_discrete_factor` requires `(values == 0.0) | (values == 1.0)`. Finally, the warning checks the ratios for the individual columns, missing the unidentified direction Z − 1.
+
+Here is an exact counterexample. Let B indicate W > 0 and Z = 1 + B. A2 is always 1 when B = 1. The fitted blip has an intercept and slope on Z. Replacing the slope by slope + h, the intercept by intercept − h and the untreated outcome regression by itself − h B changes observed Y by h B (A2 − 1), exactly zero on every possible observed row. It changes the blip for B = 1 by h. Thus the slope is arbitrary, irrespective of the example's chosen value 0.7. This conclusion needs no simulation or assumption about coverage.
+
+**Reproduction.**
+
+```python
+import warnings, numpy as np, pandas as pd
+from cleverly.longitudinal import StructuralNestedMean
+from sklearn.ensemble import HistGradientBoostingClassifier as C, HistGradientBoostingRegressor as R
+rng = np.random.default_rng(0)
+n = 4000
+w = rng.normal(size=n)
+a = rng.binomial(1, 1/(1+np.exp(-w)))
+l = w+a+rng.normal(size=n)
+b = (w>0).astype(int)
+t = rng.binomial(1, 1/(1+np.exp(-.5*l)))
+t[b==1] = 1
+y = w+l+a+(.5+.7*b)*t+rng.normal(size=n)
+for offset in [0,1]:
+    df = pd.DataFrame(dict(W=w,A1=a,L2=l,A2=t,Y=y,Z=b+offset))
+    sn = StructuralNestedMean({"a":1,"n":0}, reference="n", blip_features={1:[],2:["Z"]},
+        outcome_learner=R(max_iter=100,random_state=0), treatment_learner=C(max_iter=100,random_state=0),
+        n_folds=5, random_state=0)
+    with warnings.catch_warnings(record=True) as seen:
+        warnings.simplefilter("always")
+        try:
+            fit = sn.fit(df,outcome="Y",treatment=["A1","A2"],baseline=["W","Z"],
+                         time_varying=[[],["L2"]],family="gaussian")
+            p = fit.estimates["blip[A2:1:Z]"]
+            print(offset,p.psi,p.std_error,p.support.label,len(seen))
+        except Exception as err:
+            print(offset,type(err).__name__,str(err)[:100])
+```
+
+Run `../efa-env/Scripts/python.exe -B external-review/external-follow-up-audit/probes/R/continuation_blip.py ../efa-src` from plans. [Full probe](external-follow-up-audit/probes/R/continuation_blip.py) and [output](external-follow-up-audit/runs/R/continuation_blip.txt). The controls set the first k observations in B = 1 to untreated before constructing Y. Each comparison changes only the offset.
+
+| untreated in B = 1 | expected both codings | Z = B | Z = 1 + B |
+| --- | --- | --- | --- |
+| 0 | refuse missing level | DataError | 53.17060, SE 89.42930, supported, no warning |
+| 3 | refuse below floor 5 | DataError, about 3.0 effective | 0.57002, SE 0.58434, supported, no warning |
+| 200 | fit and agree | 0.57293917, SE 0.08380508 | same within 2e-14 |
+
+**Impact.** An analyst using ordinary survey codes 1 and 2 can report an effect modification coefficient that the data cannot determine, even with the library's strongest support label. The issue is identification, independent of the visibly large SE in this example. The three-row case also bypasses the protection added for X165-F10. No coverage claim is made about that variant.
+
+**Suggested fix.** Include all two-valued factors in the cell rank and information checks, preserving the declared design span and coefficient meanings, and exercise shifted indicators in the full sample and training folds.
+
+**Related.** X165-F1 and X165-F10, incomplete fixes. Prior X165-F1 used major severity. This variant receives S1 under section 9 of the follow-up because an unidentified coefficient reads supported without warning.
+
+**Independent review.** On Linux run `python -B reviews/R/recoding.py` in the audit directory. The [reviewer’s six cases](external-follow-up-audit/reviews/R/recoding.txt) found 1,947 rows in the affected group. With no untreated rows, adding h B (A2 − 1) changes zero observed outcomes for any h. The two node-2 ratios were 0.6350 and 0.2581, both above the 0.01 warning threshold. With three untreated rows the cell information is 3 × 1,944 / 1,947, below five. With 200, the slopes and SEs agree to 1e−14. The [earlier Linux replay](external-follow-up-audit/runs/R-cloud/results.txt) includes the historical modifier. The Windows results stand separately.
 
 ---
 
@@ -676,7 +744,94 @@ print(s["replicates"], s["coverage"], s["passed"])
 
 **Suggested fix.** Link the limitations table to the selective-enrollment exception and use the same committed range throughout the technical page.
 
+**Additional evidence.** The [artifact comparison](external-follow-up-audit/B3-continuation.md) traces the completed run to `65a9ed7f`. The 16 gated Study A scenarios range from 0.9325 to 0.9550. The prose and K2, K3 and K5 control summaries retain earlier numbers. All 16 primary gates still pass. The S6 solver description is a separate problem (EFA-018).
+
 **Related.** X148-F11 prompted a study rerun. The discrepancy here is in the accompanying prose.
+
+---
+
+### EFA-017: Candidate order still moves CatBoost estimates and adjusted p-values
+
+- **Severity:** S3
+- **Confidence:** confirmed
+- **Lens:** seam
+- **Area:** COND
+- **Component:** `rank_exposures`, default mutual adjustment and max-T
+- **Location:** [src/cleverly/exposure_ranking.py:1373–1378](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/src/cleverly/exposure_ranking.py#L1373-L1378), `chosen.extend(name for name in candidate_names if name != candidate)`. See also lines 1521–1522 and 1672–1675.
+
+**What is wrong.** The list order sets the order of the adjustment columns handed to the learners. Reversing the same list changes the fitted effects, raw p-values and adjusted p-values before the analyst changes any statistical setting. The library sorts the labels when drawing multipliers, after the learner has seen columns in a different order.
+
+**Why it is wrong.** [Rank candidate exposures, The adjusted p-values](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/user-guide/rank-exposures.md#the-adjusted-p-values) promises “the same p-values, whatever order the candidates are listed in”. [Exposure ranking, lines 5819–5826](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/validation-methods.md#L5819-L5826) repeats the claim. A seeded learner can depend on column position. The outer function controls that position.
+
+**Reproduction.** From the plans root with the pinned environment, run `python -B external-review/external-follow-up-audit/probes/B2/native_uplift.py`. See the [script](external-follow-up-audit/probes/B2/native_uplift.py) and [observations](external-follow-up-audit/runs/B2/native_uplift.txt). Minimal comparison with the same thread limits:
+
+```python
+import numpy as np, pandas as pd
+from catboost import CatBoostRegressor, CatBoostClassifier
+from cleverly import rank_exposures
+from cleverly.estimators import TMLE
+g = np.random.default_rng(119)
+n = 600
+x, a = g.uniform(-1,1,n), g.integers(3,size=n)
+f = pd.DataFrame(dict(x=x, a=a, email=g.integers(2,size=n),
+    sms=g.integers(2,size=n), w=g.normal(size=n),
+    y=a*(.4+x)+np.clip(g.standard_t(3,n),-20,20)), index=100+g.permutation(n))
+k = dict(iterations=12, depth=4, thread_count=1, allow_writing_files=False,
+         verbose=False, random_seed=119)
+m = TMLE(outcome_learner=CatBoostRegressor(**k), treatment_learner=CatBoostClassifier(**k),
+         n_folds=3, q_bounds=(-22.,23.), random_state=119, n_jobs=1)
+names = ["a","email","sms"]
+for cols in (["x","w"], ["x","w",*names]):
+    for order in (names, names[::-1]):
+        t = rank_exposures(f, candidates=order, covariates=cols, outcome="y", estimator=m)
+        print(t.to_frame().sort_values(["candidate","parameter"]))
+```
+
+Expected the same adjusted p-values keyed by candidate and parameter. For a=1 vs 0, observed 0.0275 then 0.0353, effect 0.537413 then 0.510951. The maximum absolute raw p change was 0.002391. For a=2 vs 0 the effect moved from 0.879493 to 0.898289. Explicitly naming the same other candidates in a fixed covariate order makes both full tables identical after sorting, preserving the adjustment sets. Disabling mutual adjustment also restores equality but changes the models. This is a deterministic comparison of two calls on one frame, with the same default seed 0 and 10,000 adjustment draws. No error-rate claim.
+
+**Impact.** Analysts who reorder a campaign list cannot exactly reproduce the advertised numbers. No 5% decision changed here. The underlying estimates move too, so increasing the multiplier draw count cannot address the cause.
+
+**Suggested fix.** Append the other candidates in a canonical order before preparation and test the whole call with a seeded column-order-sensitive learner.
+
+**Related.** X160-F1, incomplete for this learner. That finding concerned the draw order with invariant raw p-values. Its draw fix is present.
+
+---
+
+### EFA-018: The selective-enrollment record names the wrong outcome weighting method
+
+- **Severity:** S3
+- **Confidence:** confirmed
+- **Lens:** seam
+- **Area:** STUDY
+- **Component:** Adaptive TMLE, S6 flexible outcome regression in both forms
+- **Location:** [What was tested](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/technical-reference/method-evidence/adaptive-tmle-selective.md#L26), “the outcome uses NNLS”. `tests/studies/adaptive_tmle_selective.py:101–106` and `tests/canonical/adaptive_tmle_selective/manifest.json:40` both say “NNLS for the outcome”. The constructor in `tests/studies/_atmle_laws.py:801–806` reads `SuperLearner(library("regression"), task="regression", random_state=seed)`.
+
+**What is wrong.** The estimator used the automatic regression setting. It selects constrained least squares (`cc_ls`), which enforces the sum of the weights during fitting. The advertised `nnls` fits nonnegative weights first and rescales them afterward. The library distinguishes them explicitly at `src/cleverly/learners/super_learner.py:22–36,289,604–620`.
+
+**Why it is wrong.** The [fixture replay note](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/tests/canonical/adaptive_tmle_selective/README.md#L30-L39) anticipates this objection and says the committed run predates the change in default. That explanation no longer fits the available artifacts. The [run log](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/tests/canonical/adaptive_tmle_selective/run.log#L1-L4) and manifest lines 9, 94–98 identify a clean rerun at `65a9ed7fe5c720d8af54b15e8d00fc79b4af69de`. The study modules there match the recorded hashes. Both cells use `learners="flexible"` (selective study lines 52–53, 130). The driver passes those learners through `tests/studies/adaptive_tmle_trial.py:261–263,283–297` and `tests/studies/_atmle_laws.py:121,364–387,801–806,906` for a Gaussian outcome. The [rerun’s own constructor](https://github.com/esbraun/cleverly-tmle/blob/65a9ed7fe5c720d8af54b15e8d00fc79b4af69de/tests/studies/_atmle_laws.py#L801-L806) omits the meta-learner option. The [rerun’s combiner](https://github.com/esbraun/cleverly-tmle/blob/65a9ed7fe5c720d8af54b15e8d00fc79b4af69de/src/cleverly/learners/super_learner.py#L595-L611) already selects `cc_ls` for regression with the line-289 default.
+
+**Reproduction.** From plans, run `python -B external-review/external-follow-up-audit/probes/B3/check_s6_weights_101.py ../efa-src` with the source repository history available. The short witness below runs from the pinned library root with the audit environment. It supplies a fixed prediction matrix to the actual study learner without fitting any study cell.
+
+```python
+import numpy as np
+from tests.studies import _atmle_laws as laws
+m = laws.flexible_learners(laws.selective_law(), seed=19)["outcome"]
+z, y = np.eye(3), np.array([.8, .5, .2])
+risk = np.mean((z - y[:, None])**2, axis=0)
+for method in (m.meta_learner, "cc_ls", "nnls"):
+    m.set_params(meta_learner=method)
+    print(method, m._combine(z, y, np.ones(3), risk, m.task))
+```
+
+Observed automatic and explicit `cc_ls` weights of (0.633333, 0.333333, 0.033333). Expected the documented `nnls` weights, which the deliberate switch produced as (0.533333, 0.333333, 0.133333). This distinguishes the named solvers even though both yield weights summing to one.
+
+**Impact.** An analyst following the [trial guide’s learner advice](https://github.com/esbraun/cleverly-tmle/blob/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e/docs/user-guide/trial-with-external-data.md#L94-L104) could assign S6's evidence to the wrong regression recipe. The result remains experimental. The check establishes a configuration mismatch only, with no claim of an erroneous numeric estimate or of any change in the bias exception.
+
+**Suggested fix.** Correct the published recipe and replay note, preserve the historical manifest with a linked correction and check future manifest descriptions against the resolved learner settings.
+
+**Related.** X148-F11 triggered the rerun for fold centering. Its finding concerned degrees of freedom. B3-201 concerns the study status and figures. Neither addresses the choice of outcome solver. X154-F2 and F3 concern the working-model lasso, a different optimization.
+
+**Independent review.** The original implementation at `c6f9e51c` used NNLS for automatic regression weights. The later one at `65a9ed7f` used constrained least squares. The statement in `tests/studies/evidence/red_cells.py:196–201` that the learner was unchanged needs qualification. The selective run log records reuse of the Python phase. The cache checks in `tests/canonical/regenerate.py:399–403,456–466,1165–1186` include the commit, so reuse alone does not establish that the earlier solver ran. For the identity matrix in this witness, projecting y onto the simplex subtracts 1/6 from every component. Rescaling y instead divides by 1.5.
 
 ---
 
@@ -1149,7 +1304,7 @@ The six-column table below enumerates every expanded row at `src/cleverly/_suppo
 | G29.g2_g5 | parametric_gformula · end_of_study/regimens/rule/static/stochastic/tilt · gaussian/unbounded · complete · 2/2/2 · none · in_sample · iid · - · O77 · point/wald score classes pinned | parametric-gformula (2000/4000/8000/32000 · exact 2000/4000/8000/32000) · 18 cells starting interval_calibration/nice_g2_contrast__correctly_specified, inter… | W N A Y H | key | — |
 | G29.g3 | parametric_gformula · competing/regimens/static · binomial · censoring · 2/2/2/2 · none · in_sample · iid · - · O62 · point/wald score classes pinned | parametric-gformula (2000/4000/8000/32000 · exact 2000/4000/8000) · 9 cells starting interval_calibration/nice_g3_contrast_h4__correctly_specified, in… | W N A M H | key | — |
 | G29.g4 | parametric_gformula · end_of_study/mtp/regimens/rule/static · gaussian/unbounded · complete · continuous/continuous/continuous · none · in_sample · iid · - · O62 · point/wald score classes pinned | parametric-gformula (2000/4000/8000/32000 · exact 2000/4000/8000) · 9 cells starting interval_calibration/nice_g4_contrast__correctly_specified, inter… | W N A Y H | key | — |
-| G42.two_nodes | snmm · blips/end_of_study/regimens/static · gaussian/unbounded · complete · 2/2 · none · cross_fitted · iid · - · O83 · point/wald | structural-nested-mean (500/1000/2000/4000/8000/16000 · exact 500/2000/8000), structural-nested-mean-repeated (500/2000/8000 · exact 500/2000/8000) · 60 cells starting interval_calibration/s2_ate_r11__correctly_specified, interval_ca… | W N A F Y H | key | — |
+| G42.two_nodes | snmm · blips/end_of_study/regimens/static · gaussian/unbounded · complete · 2/2 · none · cross_fitted · iid · - · O83 · point/wald | structural-nested-mean (500/1000/2000/4000/8000/16000 · exact 500/2000/8000), structural-nested-mean-repeated (500/2000/8000 · exact 500/2000/8000) · 60 cells starting interval_calibration/s2_ate_r11__correctly_specified, interval_ca… | W N A F Y H | shifted binary modifier | EFA-016 |
 | G42.three_nodes | snmm · blips/end_of_study/regimens/static · gaussian/unbounded · complete · 2/2/2 · none · cross_fitted · iid · - · O83 · point/wald | structural-nested-mean (500/1000/2000/4000/8000/16000 · exact 2000) · 6 cells starting interval_calibration/s3_ate_r101__correctly_specified, interval_c… | W N A F Y H | key | — |
 | G42.categorical | snmm · blips/end_of_study/regimens/static · gaussian/unbounded · complete · 3/3 · none · cross_fitted · iid · - · O83 · point/wald | structural-nested-mean (500/1000/2000/4000/8000/16000 · exact 1000/2000/4000/16000) · 13 cells starting interval_calibration/k_ate_r12__correctly_specified, interval_cal… | W N A F Y H | key | — |
 | G42.dose | snmm · blips/end_of_study/regimens/static · gaussian/unbounded · complete · continuous/continuous · none · cross_fitted · iid · - · O83 · point/wald | structural-nested-mean (500/1000/2000/4000/8000/16000 · exact 500/2000/8000) · 11 cells starting interval_calibration/c_ate_dose_high__correctly_specified, interv… | W N A F Y H | key | — |
@@ -1397,19 +1552,19 @@ The six-column table below enumerates every expanded row at `src/cleverly/_suppo
 
 ### B1. Hospital outcomes
 
-At the requested 200,000 patients and 150 covariates, including a 40-level code, the [two full-size weighted clustered fits](external-follow-up-audit/runs/B1/full.txt) gave ATE 0.01345 [0.0112, 0.0157] and risk ratio 1.630 [1.508, 1.761], against 0.012 and 1.545. Both read experimental, capped no observations and left the frame unchanged. The fuller downstream check used a separate smaller sample. At 5,000 patients, 120 unequal hospitals (22 effective), 12 adjustment variables including a 40-level code and sampling weights, 4,249 outcomes were observed. The ATE was 0.0123 [−0.0008, 0.0255] against 0.012. The risk ratio was 1.64 [1.00, 2.68] against 1.545. Both read experimental through the forest notes. Support reported no capping and balance ran. The z benchmark ran on the ATE and appropriately refused the ratio. Three draws exercised the default refutation set, with the ratio named explicitly after deferral. The table and summary round-tripped. A reader should keep both results qualified, especially given few effective hospitals. EFA-003 matters if labels are text.
+At the requested 200,000 patients and 150 covariates, including a 40-level code, the [two full-size weighted clustered fits](external-follow-up-audit/runs/B1/full.txt) gave ATE 0.01345 [0.0112, 0.0157] and risk ratio 1.630 [1.508, 1.761], against 0.012 and 1.545. Both read experimental, capped no observations and left the frame unchanged. The [wide replay](external-follow-up-audit/runs/B1-1/) reproduced both point estimates to six decimal places and both experimental labels. Balance used all 200,000 rows. The treated z mean matched the independent weighted calculation (0.00328423), differing from the unweighted (0.00337717) and observed-only (−0.04154145) controls. Forest notes carried the label, zero tilt recovered each estimate exactly, and both tables, summaries and mechanism lists survived reloading. The ATE benchmark ran and RR refused it by name. Each default plan forecast 60 refits and at most 180 learner fits. At 5,000 patients, 120 unequal hospitals (22 effective), 12 adjustment variables including a 40-level code and sampling weights, 4,249 outcomes were observed. The ATE was 0.0123 [−0.0008, 0.0255] against 0.012. The risk ratio was 1.64 [1.00, 2.68] against 1.545. Both read experimental through the forest notes. Support reported no capping and balance ran. The z benchmark ran on the ATE and appropriately refused the ratio. Three draws exercised the default refutation set, with the ratio named explicitly after deferral. The table and summary round-tripped. A reader should keep both results qualified, especially given few effective hospitals. EFA-003 matters if labels are text.
 
 [Probe files](external-follow-up-audit/probes/B1/). [Observed output](external-follow-up-audit/runs/B1/).
 
 ### B2. Marketing uplift
 
-At 2,000 customers and 20 covariates, a t(3) disturbance prompted the documented refusal without known bounds. For a second law with that disturbance capped symmetrically at 20, CatBoost (12 iterations, depth 4, one thread) gave 0.435 and 0.830 against 0.4 and 0.8. The forest plot marked the fit experimental. The EP learner and gain curve required an explicit arm pair, then ran for 2 versus 0. The fold-evaluated rule value was 0.864. The external score’s AUTOC was 0.973. The two exposure indicators ask one-vs-rest questions and ranking warned about overlap. The original estimate survived serialization. A reader should distinguish ranking from the original arm contrasts.
+At 2,000 customers and 20 covariates, a t(3) disturbance prompted the documented refusal without known bounds. For a second law with that disturbance capped symmetrically at 20, CatBoost (12 iterations, depth 4, one thread) gave 0.435 and 0.830 against 0.4 and 0.8. The forest plot marked the fit experimental. The EP learner and gain curve required an explicit arm pair, then ran for 2 versus 0. The fold-evaluated rule value was 0.864. The external score’s AUTOC was 0.973. The two exposure indicators ask one-vs-rest questions and ranking warned about overlap. The original estimate survived serialization. A reader should distinguish ranking from the original arm contrasts. The [native three-arm journey](external-follow-up-audit/B2-continuation.md) found a policy gain of 0.0732 [−0.1099, 0.2581] over always sending offer 2. It leaves that deployment decision unresolved. Reordering the candidate list changes both estimates and adjusted p-values (EFA-017).
 
 [Probe files](external-follow-up-audit/probes/B2/). [Observed output](external-follow-up-audit/runs/B2/).
 
 ### B3. Trial with external controls
 
-The synthetic trial had 200 randomized patients and 2,000 external controls with an additive half-unit outcome shift. The known effect was 0.75. The trial-only estimate rounded to 0.69 [0.40, 0.98], compared with 0.6485 [0.36, 0.94] after borrowing. Both were experimental. The support report counted the groups correctly and overlap notes distinguished initial and updated probabilities. Refutation and sensitivity named why a selected projection precludes the requested analyses. Summary and table survived serialization. A careful reader can hedge the effect correctly if they heed the projection caveat. EFA-008 undermines that caution. The selective-enrollment exception is easy to miss when following the trial evidence links (EFA-015).
+The synthetic trial had 200 randomized patients and 2,000 external controls with an additive half-unit outcome shift. The known effect was 0.75. The trial-only estimate rounded to 0.69 [0.40, 0.98], compared with 0.6485 [0.36, 0.94] after borrowing. Both were experimental. The support report counted the groups correctly and overlap notes distinguished initial and updated probabilities. Refutation and sensitivity named why a selected projection precludes the requested analyses. Summary and table survived serialization. A careful reader can hedge the effect correctly if they heed the projection caveat. EFA-008 undermines that caution. The selective-enrollment exception is easy to miss when following the trial evidence links (EFA-015). The S6 outcome learner description also conflicts with the rerun configuration (EFA-018).
 
 [Probe files](external-follow-up-audit/probes/B3/). [Observed output](external-follow-up-audit/runs/B3/).
 
@@ -1439,7 +1594,7 @@ R uses the original finding ID as the unit of accounting. [First batch](external
 
 From the plans root, use `python -B external-review/external-follow-up-audit/probes/R/replay.py ../efa-src`, then `--remaining` for the part after the continuous MSM file, and `python -B external-review/external-follow-up-audit/probes/R/focused.py ../efa-src` for the additional cases. The first batch stopped after the row-constant memory case in the continuous MSM tests. The continuation limits repeated parameter grids to two cases per test, the focused selection to one. The continuation stopped after the observed-law tests, with no result for the following g-formula cases. The command `python -B external-review/external-follow-up-audit/probes/R/tail.py ../efa-src` selects up to four distinct scenarios per later file plus reordering and narrow-bound witnesses. See the TSV records for exactly which cases completed. No registered study was rerun. In particular X151-F5/F18 have a different mechanism from EFA-001. The separate unused-column finding EFA-011 extends a prior **minor**, X147-F5, outside this table.
 
-Run `python -B external-review/external-follow-up-audit/probes/R/variants.py` for two independent coding checks. [The signed direct effects](external-follow-up-audit/runs/R/variants.txt) were 0.3982 and −0.4072, exactly invariant at offsets 0, 1 and 10. Weighting by a baseline covariate preserved that invariance at 0.3914 and −0.4109. Swapping the held level changes sign in every case. A modifier named for a pair or triple interaction was refused. Changing the separator to a period allowed the noncolliding case. Other variant entries use the cases named in the TSV files.
+Run `python -B external-review/external-follow-up-audit/probes/R/variants.py` for two independent coding checks. [The signed direct effects](external-follow-up-audit/runs/R/variants.txt) were 0.3982 and −0.4072, exactly invariant at offsets 0, 1 and 10. Weighting by a baseline covariate preserved that invariance at 0.3914 and −0.4109. Swapping the held level changes sign in every case. A modifier named for a pair or triple interaction was refused. Changing the separator to a period allowed the noncolliding case. The [R continuation](external-follow-up-audit/R-continuation.md) records additional single-sample checks separately from the TSV counts. The [B2 continuation](external-follow-up-audit/B2-continuation.md) extends X160-F1, a prior minor outside the regression denominator, with EFA-017.
 
 | earlier id | still reproduces? | close variant fails? | EFA id |
 | --- | --- | --- | --- |
@@ -1514,9 +1669,9 @@ Run `python -B external-review/external-follow-up-audit/probes/R/variants.py` fo
 | X164-F3 | Related checks 6 passed, full replay unverified | No in binding step-bound refit check | — |
 | X164-F5 | Unrun | Unverified | — |
 | X164-F6 | Unrun | Unverified | — |
-| X165-F1 | Unrun | Unverified | — |
+| X165-F1 | No, A1 missing-level refusal | Yes, recoded binary baseline | EFA-016 |
 | X165-F2 | Related checks 2 passed, full replay unverified | Unverified | — |
-| X165-F10 | Unrun | Unverified | — |
+| X165-F10 | Three-row cell refused, coverage unrun | Yes, same cell accepted after shift | EFA-016 |
 | X165-F11 | Related checks 12 passed, full replay unverified | Unverified | — |
 | X166-F1 | Unrun | Unverified | — |
 | X166-F8 | Related checks 1 passed, full replay unverified | Unverified | — |
@@ -1564,7 +1719,7 @@ Run `python -B external-review/external-follow-up-audit/probes/R/variants.py` fo
 | workstream | covered in depth | skimmed | not covered (and why) |
 | --- | --- | --- | --- |
 | [A](external-follow-up-audit/A.md) | README, installation, quickstart, assessment, conditional-effects, data-design, estimands, inference on both installations (55 blocks each), nine estimands via available_methods, five group signatures on checkout, static binding across 641 examples on both installations | Prior audits screened for overlap | 60 pages per install await A-1. No statistical study or scale run, both outside A |
-| [B1](external-follow-up-audit/B1.md) | Weighted MAR outcomes, cluster inference, overlap, balance, benchmark and plot | Three refutation draws per test | Full refutation budget, plots, balance and sensitivity at 200k × 150. These operations were piloted at 5k × 12 due to shared execution costs. |
+| [B1](external-follow-up-audit/B1.md) | Weighted MAR outcomes, cluster inference, overlap, balance, benchmark and plot | Three refutation draws per test | Full refutation budget at 200k × 150. Balance, forest notes, benchmark, tilt and round trip now checked at full size. |
 | [B2](external-follow-up-audit/B2.md) | Unbounded refusal, bounded-law multi-arm CatBoost, EP, learned rule, score, ranking | Post-fit tools on the ATE | 1M × 300, full CatBoost workload and full refutations. The input alone is 2.4 GB in float64 before copies and refits. |
 | [B3](external-follow-up-audit/B3.md) | Evidence tables, trial vs adaptive comparison, support, overlap, assessment, sensitivity and refutation refusals, save/load | — | No repeated-sampling check of model selection in this single journey. |
 | [B4](external-follow-up-audit/B4.md) | Static and dynamic contrasts, SDR, regimen MSM, memory refusal, serialization | Two-draw named placebo on pilot | Full-size longitudinal refutations and death as a separate absorbing state. The law encoded terminal death in the endpoint. |
@@ -1583,11 +1738,11 @@ Run `python -B external-review/external-follow-up-audit/probes/R/variants.py` fo
 
 The requested cloud environment could not be provisioned. The cloud client rejected the available base environment and the separate app tasks stopped at approval. Local work used the pinned source and a separate clean wheel. The workstream files record what was actually run. Local concurrency was limited. [Direct import and signature checks](external-follow-up-audit/reviews/signatures.md) spanned all 68 executable pages. Runtime checks covered 55 of 641 blocks per installation, leaving 586 blocks including every notebook without a runtime verdict. The B journeys were run by the lead in separate scripts. A run-only worker completed the next paired documentation checkpoint. Fresh reviewers had no author history. No source edits, registered study regeneration or full-suite runs were made.
 
-The six requested journeys were attempted. B1 reached full size for the two estimates, with post-fit work on a smaller sample. B2 used a reduced size. B4 ran the full 50k panel and used the smaller pilot for the named placebo. B5 ran at 100k with four tied event times. B4 scored death as terminal failure. No large joint CatBoost campaign or complete refutation calibration was possible on this host in the observed execution window. Absolute memory copy counts, exhaustive method-by-method complexity derivations from primary papers, and a full concurrency and RNG audit remain open. The 459-row table records evidence and candidate gaps. It cannot establish that every combination of options is reachable or enumerate every semantic mismatch. Unchecked entries give no assurance.
+The six requested journeys were attempted. B1 reached full size for both estimates and the downstream checks apart from refutation draws. B2 used a reduced size. B4 ran the full 50k panel and used the smaller pilot for the named placebo. B5 ran at 100k with four tied event times. B4 scored death as terminal failure. No large joint CatBoost campaign or complete refutation calibration was possible on this host in the observed execution window. Absolute memory copy counts, exhaustive method-by-method complexity derivations from primary papers, and a full concurrency and RNG audit remain open. The 459-row table records evidence and candidate gaps. It cannot establish that every combination of options is reachable or enumerate every semantic mismatch. Unchecked entries give no assurance.
 
 ### Independent review
 
-New reviewers reran each critical and major finding. See [E](external-follow-up-audit/reviews/E/README.md), [D](external-follow-up-audit/reviews/D.md), [C](external-follow-up-audit/reviews/C/README.md), [A](external-follow-up-audit/reviews/A.md), [G](external-follow-up-audit/reviews/G.md), [B5](external-follow-up-audit/reviews/B5-adjacent/) and [H2](external-follow-up-audit/reviews/H.md). The E review reran the two alarm cells and the normal comparator. The submitted probe, settings and primary records remain alongside each report.
+New reviewers reran each critical and major finding. See [E](external-follow-up-audit/reviews/E/README.md), [D](external-follow-up-audit/reviews/D.md), [C](external-follow-up-audit/reviews/C/README.md), [A](external-follow-up-audit/reviews/A.md), [G](external-follow-up-audit/reviews/G.md), [B5](external-follow-up-audit/reviews/B5-adjacent/) [H2](external-follow-up-audit/reviews/H.md) and [R](external-follow-up-audit/reviews/R/recoding.txt). The E review reran the two alarm cells and the normal comparator. The submitted probe, settings and primary records remain alongside each report.
 
 ### Design and pilot exclusions
 
