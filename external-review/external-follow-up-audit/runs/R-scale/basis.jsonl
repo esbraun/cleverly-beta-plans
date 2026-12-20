@@ -1,0 +1,16 @@
+{"case": "basis", "stage": "start", "address_limit": 8589934592}
+{"case": "basis", "stage": "expected", "observation": "encoded p=100 wider than codes, two rows transformed"}
+(basis: 'Any', covariates: 'FloatArray', treatment: 'FloatArray', source: 'FloatArray', bias_rows: 'IntArray', *, controls_only: 'bool', covariate_names: 'Sequence[str] | None' = None, random_state: 'int | None' = None, fitted: 'Any' = None) -> 'WorkingDictionary'
+categoricals as category
+  p=   5 encoded inputs=   10 phi cols=    80 psi cols=   162  one n=100k psi copy=   0.13 GB  psi Gram=   0.00 GB
+  p=  10 encoded inputs=   13 phi cols=   126 psi cols=   254  one n=100k psi copy=   0.20 GB  psi Gram=   0.00 GB
+  p=  20 encoded inputs=   71 phi cols=  2626 psi cols=  5254  one n=100k psi copy=   4.20 GB  psi Gram=   0.22 GB
+  p=  40 encoded inputs=  142 phi cols= 10293 psi cols= 20588  one n=100k psi copy=  16.47 GB  psi Gram=   3.39 GB
+  p= 100 encoded inputs=  355 phi cols= 63540 psi cols=127082  one n=100k psi copy= 101.67 GB  psi Gram= 129.20 GB
+categoricals as codes
+  p=   5 encoded inputs=    7 phi cols=    56 psi cols=   114  one n=100k psi copy=   0.09 GB  psi Gram=   0.00 GB
+  p=  10 encoded inputs=   10 phi cols=    93 psi cols=   188  one n=100k psi copy=   0.15 GB  psi Gram=   0.00 GB
+  p=  20 encoded inputs=   20 phi cols=   288 psi cols=   578  one n=100k psi copy=   0.46 GB  psi Gram=   0.00 GB
+  p=  40 encoded inputs=   40 phi cols=   978 psi cols=  1958  one n=100k psi copy=   1.57 GB  psi Gram=   0.03 GB
+  p= 100 encoded inputs=  100 phi cols=  5448 psi cols= 10898  one n=100k psi copy=   8.72 GB  psi Gram=   0.95 GB
+{"case": "basis", "stage": "resources", "sampled_tree_rss": 283951104, "max_children": 0, "peak_self_bytes": 295223296}
