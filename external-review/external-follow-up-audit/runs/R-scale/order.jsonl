@@ -1,0 +1,8 @@
+{"case": "order", "stage": "start", "address_limit": 8589934592}
+{"case": "order", "stage": "expected", "observation": "first L0 fit without search-count warning", "data": {"family": "point", "n": 100000, "p": 100, "outcome": "binary"}, "options": {"method": "ctmle", "strategy": "ordered"}, "n_jobs": 1, "budget": null}
+{"case": "order", "stage": "build", "design_bytes": null, "rss": 632225792}
+{"case": "order", "stage": "plan", "fits": 17775, "peak_bytes": null, "exact": true, "notes": ["The ordered C-TMLE search fits 355 covariate sets on each of its 6 branches, one per encoded mechanism column.", "Instrumented_classifier_1_0_sample_weight_None_None is counted as one candidate fit per fit; the fits it makes inside (a search grid, the members of an ensemble) are not counted."], "searches": [["C-TMLE candidate path positions", 2136, false, 8875]], "attempted": 0}
+{"case": "order", "stage": "first_learner", "phase": "fit"}
+{"case": "order", "stage": "intentional_stop", "phase": "fit", "attempts": 1}
+{"case": "order", "stage": "warnings", "phase": "fit", "messages": []}
+{"case": "order", "stage": "resources", "sampled_tree_rss": 1073250304, "max_children": 0, "peak_self_bytes": 1097580544}
