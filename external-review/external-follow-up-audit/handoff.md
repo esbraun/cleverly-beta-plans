@@ -647,6 +647,7 @@ Next X271, order 254. Check main first.
 
 ## December 20 · 01:56 Pacific
 
+See the [02:00 dispatch inventory](briefs/dispatch-0200.md) for all current previews and active jobs.
 Current superseding release log. All 87 confirmed findings still have merged
 priority rows. EFA-088 / X271 (order 254) next. No new statistical verdicts.
 
