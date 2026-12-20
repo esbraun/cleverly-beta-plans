@@ -1272,6 +1272,10 @@ Next free EFA-120, X303. Preserve every start, timeout and warning.
 
 Plans #1781 and #1782 merged through X305. The [threshold review](reviews/R-threshold-rendering.md) distinguishes correct decisions from display defects. EFA-120–122 indexed at b258b30e40d. Total 122, including 26 critical and eight major. #36 Twins both streams, #66 joint L1 and #135 refutation remain active. Preserve prefixes. #181 H2 final is released at 4be041379c16faae41df02788242d03fdb5db824 for first vacancy. #182 L1 summary still held for all 70. These reader assignments supersede provisional numbering in remaining-dispatch. Independent report and protocol checks underway.
 
+## 09:35 Pacific, December 20
+
+#135 at 097a23e2019 completed, 9 verified packets, all four prefixes matched, no Python or outstanding transfer. VM and disk removed. [B2 review](B2-wide-refute-results.md) reconciles 248 learner calls, descriptive only. #181 launched and dispatched at released 4be041379c16faae41df02788242d03fdb5db824, 23 VM-hours left after reservation. #66 four joint cells delivered, #36 paired checkpoints active. [Protocol](reviews/protocol-gap-review.md) and [integrity](reviews/report-integrity.md) reviews are snapshots. The report now includes 13 reproduction inserts, p13 correction, updated scorecard and [post-fit supplement](H-tool-readiness.md). Refresh scale and replay coverage after each remaining return.
+
 ## Outstanding
 
 [Coverage review through EFA-048](reviews/protocol-gaps.md) distinguishes
