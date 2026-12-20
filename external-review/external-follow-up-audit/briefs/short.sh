@@ -237,6 +237,10 @@ case "$job" in
     long-confirm-read165)
         one long-confirm-read165 runs/R-long-confirm165/read165 780 -I probes/R/long_confirm165_read.py "$3" "$4"
         test "$(cat runs/R-long-confirm165/read165.status)" = 0 ;;
+    long-sn-pilot)
+        mkdir runs/R-sn-pilot
+        one long-sn-pilot runs/R-sn-pilot/pilot 240 -I probes/R/sn_correct.py pilot "$2"
+        test "$(cat runs/R-sn-pilot/pilot.status)" = 0 ;;
     long-*) source probes/R/long.sh ;;
     policy-*) source probes/R/policy.sh ;;
     res-late-*) source probes/R/res_late.sh ;;
