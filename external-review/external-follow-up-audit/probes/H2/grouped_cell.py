@@ -77,14 +77,16 @@ def instrument(fn):
     @wraps(fn)
     def measured(self, x, *args, **kwargs):
         start = clock()
-        answer = fn(self, x, *args, **kwargs)
-        end = clock()
-        model = self.model
-        width = len(model.feature_names_) if h.level == "L1" else model.n_features_in_
-        weight = kwargs.get("sample_weight", args[1] if len(args) > 1 else None)
-        calls.append([start, end, type(self).__name__, fn.__name__, *map(int, x.shape),
-                      int(width), None if weight is None else len(weight)])
-        return answer
+        try:
+            return fn(self, x, *args, **kwargs)
+        finally:
+            end = clock()
+            model = getattr(self, "model", None)
+            width = 0 if model is None else (
+                len(model.feature_names_) if h.level == "L1" else model.n_features_in_)
+            weight = kwargs.get("sample_weight", args[1] if len(args) > 1 else None)
+            calls.append([start, end, type(self).__name__, fn.__name__, *map(int, x.shape),
+                          int(width), None if weight is None else len(weight)])
     return measured
 
 
@@ -131,6 +133,7 @@ def work(pipe, key, stage):
         with warnings.catch_warnings():
             warnings.showwarning = event
             sync((stage, i))
+            cpu = h.time.process_time()
             start = clock()
             try:
                 study = cleverly.CausalStudy(frame, design=design)
@@ -143,9 +146,10 @@ def work(pipe, key, stage):
                 if isinstance(error, cleverly.CleverlyError):
                     status = "guarded" if type(error).__name__.endswith("MemoryError") else "refused"
                 row.update(status=status, error=type(error).__name__, message=str(error))
+            cpu_s = h.time.process_time() - cpu
             sync("stop")
         learner = h.union_seconds((a, b) for a, b, *_ in calls)
-        row.update(start=start, end=end, wall=end-start, calls=calls, warnings=logs,
+        row.update(start=start, end=end, wall=end-start, cpu_s=cpu_s, calls=calls, warnings=logs,
                    learner=learner, overhead=end-start-learner,
                    largest=max((x[4:6] for x in calls), key=lambda x: x[0]*x[1], default=[0, 0]),
                    raw_bytes=8*h.n*h.p)
@@ -158,11 +162,11 @@ def work(pipe, key, stage):
         if result is not None:
             if stage == "plan":
                 evidence.update(min=int(result.min_fits), max=int(result.total_fits),
-                           exact=bool(result.exact), rendered=str(result))
+                                exact=bool(result.exact), rendered=str(result))
             else:
                 evidence.update(method=result.fitted_method, params=result.parameter_index,
-                           estimates={name: float(v.psi) for name, v in result.items()},
-                           folds=[[digest(train), digest(test)] for train, test in result.folds])
+                                estimates={name: float(v.psi) for name, v in result.items()},
+                                folds=[[digest(train), digest(test)] for train, test in result.folds])
         sync("stop")
         sync(dict(stage="audit", i=i, wall=clock()-t, status=row["status"], largest=[0, 0],
                   **evidence))
@@ -230,4 +234,9 @@ if __name__ == "__main__":
         with Connection(int(sys.argv[3])) as channel:
             work(channel, sys.argv[1], sys.argv[2])
     else:
-        run(sys.argv[1])
+        try:
+            run(sys.argv[1])
+        except ValueError as error:
+            if str(error) == "harness_guard":
+                emit(dict(stage="stop", status="harness_guard"))
+            raise

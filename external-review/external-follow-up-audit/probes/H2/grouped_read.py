@@ -30,6 +30,7 @@ def proxy(key):
     data = axis.path(*args).read_bytes()
     env, plan, *fits, end = map(json.loads, data.splitlines())
     require(old and not plan["calls"] and env["seed"] == 402 and env["n_folds"] == 2
+            and env["cat"] == (h.cat if h.level == "L1" else None)
             and env["n_jobs"] == 1 and end["repeats"] == 4 and end["cold"] == fits[0]["wall"]
             and all(h.agrees(plan, r["actual"]) and len(r["fits"]) == r["actual"]
                     and 0 < r["learner"] <= r["wall"] and 0 < r["base"] <= r["peak"]
@@ -76,7 +77,8 @@ def timing(r, n, q, level):
     require(r["design_bytes"] == unit and r["design_equiv"] == r["delta"]/unit, "design")
     if r["stage"] in ("frame", "audit"):
         return
-    require(r["end"]-r["start"] == r["wall"] > 0 and r["raw_bytes"] == 8*n*100, "wall")
+    require(r["end"]-r["start"] == r["wall"] > 0 and r["raw_bytes"] == 8*n*100
+            and 0 <= r["cpu_s"] <= 8*r["wall"] + .01, "wall or CPU")
     cursor, total = r["start"], 0.
     for a, b, k, method, m, width, used, weight in sorted(r["calls"]):
         require(r["start"] <= a < b <= r["end"] and k in ("G", "Q") and method in (
@@ -100,13 +102,12 @@ def refusal(r):
 def result(a, folds):
     require(a["method"] == "tmle" and a["folds"] == folds, "folds or method")
     params = a["params"]
-    require(len(params) == 3 and set(params) == set(a["estimates"]) and
+    # CausalStudy._estimate_longitudinal narrows the public report to the contrast.
+    require(len(params) == 1 and set(params) == set(a["estimates"]) and
             all(math.isfinite(v) for v in a["estimates"].values()), "parameters")
-    values = {x[0]: a["estimates"][k] for k, x in params.items()}
-    require(set(values) == {"always", "never", "always vs never"} and
-            (h.family == "long" or all(x[2] == 2 for x in params.values()))
-            and math.isclose(values["always"]-values["never"], values["always vs never"],
-                             abs_tol=1e-12), "contrast")
+    (alias, (label, _, horizon)), = params.items()
+    require(label == "always vs never" and alias.startswith("ate_regimen[always vs never")
+            and (h.family == "long" or horizon == 2), "contrast")
 
 
 def check(key, rows, ref, decision):
@@ -153,7 +154,11 @@ def check(key, rows, ref, decision):
                 continue
             result(audit, folds)
             actual = [[x[2], x[4], x[5]-48] for x in r["calls"] if x[3] == "fit"]
-            require(actual and len(actual) < len(r["calls"]) and h.agrees(plan, len(actual)), "counts")
+            require({x[0] for x in actual} == {"G", "Q"} and
+                    {x[3] for x in r["calls"]} == {"fit", "predict", "predict_proba"}
+                    and h.agrees(plan, len(actual)), "counts")
+            if r["cpu_s"] > (1 if h.level == "L0" else 8)*r["wall"]:
+                flags.append([i, "CPU exceeds intended concurrency"])
             if actual != numeric["fits"]:
                 flags.append([i, "numeric fit pattern differs"])
             if r["design_equiv"] > 8:
@@ -173,6 +178,7 @@ def check(key, rows, ref, decision):
         return dict(report, refusals=2)
     return dict(report, cold=fits[0]["wall"], actual=[sum(x[3] == "fit" for x in r["calls"])
                                                      for r in fits],
+                cpu_per_wall=[r["cpu_s"]/r["wall"] for r in fits],
                 warm={k: median(r[k] for r in fits[1:]) for k in ("wall", "learner", "overhead")},
                 raw_units=[r["delta"]/r["raw_bytes"] for r in fits],
                 supplied_units=[r["delta"]/(8*math.prod(r["largest"])) for r in fits])
@@ -188,6 +194,10 @@ def rejected(fn, *args):
 
 def verify(directory, key):
     prefix = directory / key
+    require(prefix.with_suffix(".status").read_bytes() == b"0\n"
+            and prefix.with_suffix(".started").read_text().split()[0] == key
+            and not prefix.with_suffix(".stderr").read_bytes()
+            and not prefix.with_suffix(".gate.stderr").read_bytes(), "custody")
     data = prefix.with_suffix(".jsonl").read_bytes()
     rows = list(map(json.loads, data.splitlines()))
     decision = json.loads(prefix.with_suffix(".gate").read_bytes())
@@ -218,6 +228,7 @@ def verify(directory, key):
         calls[0][6] += 1
         plant(6, calls=calls)
         plant(7, folds=[])
+        plant(7, params={next(iter(rows[7]["params"])): ["never vs always", None, 2]})
     receipt = dict(report, sha256=sha(data), gate_sha256=sha(prefix.with_suffix(".gate").read_bytes()),
                    controls="passed")
     return receipt
@@ -227,6 +238,7 @@ def read(directory):
     reports = []
     for key in ORDER:
         receipt = verify(directory, key)
+        require(not (directory / (key+".verify.stderr")).read_bytes(), "reader stderr")
         saved = json.loads((directory / (key+".receipt")).read_bytes())
         require(saved == receipt, "receipt mismatch")
         if "warm" in saved:
