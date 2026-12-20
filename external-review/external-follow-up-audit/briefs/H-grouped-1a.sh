@@ -55,7 +55,7 @@ finish() {
 }
 trap finish EXIT
 trap 'exit 143' TERM INT
-timeout -k 3 90 "$py" -B "$reader" prepare "$worker" > "$worker/prepare" 2> "$worker/prepare.stderr"
+timeout -k 3 150 "$py" -B "$reader" prepare "$worker" > "$worker/prepare" 2> "$worker/prepare.stderr"
 test ! -s "$worker/prepare.stderr"
 pack prepare "$worker/prepare" "$worker/prepare.stderr"
 order=$("$py" -B -c 'import json,sys; print(" ".join(json.load(open(sys.argv[1]))["order"]))' "$worker/prepare")
