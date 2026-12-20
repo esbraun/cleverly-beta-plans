@@ -1,17 +1,22 @@
 # X231 Qualify SNMM intervals near the information floor
 
-Priority audit row · S1 · [EFA-048, confirmed](https://github.com/esbraun/cleverly-beta-plans/blob/b578c944de663590b3aa0c4e39979758e35871bf/external-review/external-follow-up-audit-findings.md#L323) · fix
+Priority audit row · S1 · [EFA-048, confirmed](https://github.com/esbraun/cleverly-beta-plans/blob/0e707371c473ebdd1a242780863a9cb5077ec8be/external-review/external-follow-up-audit-findings.md#L325) · fix
 
 ## Evidence
 
-On the original X165-F10 law the new floor refuses all 200 historical samples. Fresh conditional sampling shows about seven issues per ten thousand ordinary attempts. Among 15,997 supported returns, nominal 95% intervals covered 93.58% and 93.75% with no fit warning specific to sparse information. The generic rate condition matters. This outcome learner misses nonlinear means. The published floor study allowed a wider tolerance. The remaining risk concerns the issued intervals in this workflow. The cause remains unresolved.
+A separate five-fold experiment at n=2,000 put all nuisance means in the fitted GLM classes. Among 15,995 supported intervals per target the first treatment effect had 14,922 hits (93.29%, MCSE 0.20 percentage points) and the second treatment interaction had 14,908 (93.20%, MCSE 0.20 points). Both fell below the direct alarm boundary. Five attempts refused on training folds. No fit warned. Population issuance was about 0.0682%. A fresh review and independent recount verified both decisions. The dense comparison gave 94.7% and 95.1% on 2,000 draws. This establishes a finite-sample limitation and leaves the cause open.
+
+On the original X165-F10 law the new floor refuses all 200 historical samples. Fresh conditional sampling shows that about seven of ten thousand ordinary attempts would issue intervals. Among 15,997 supported returns, nominal 95% intervals covered 93.58% and 93.75% with no fit warning specific to sparse information. The generic rate condition matters. This outcome learner misses nonlinear means. The published floor study allowed a wider tolerance. The remaining risk concerns the issued intervals in this workflow.
 
 [Audited source](https://github.com/esbraun/cleverly-tmle/tree/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e) at `e42b72ba6b8aea7dde178f4c02ab8eb85654a62e`.
 
-- [`R-long-X165-results.md`](https://github.com/esbraun/cleverly-beta-plans/blob/b578c944de663590b3aa0c4e39979758e35871bf/external-review/external-follow-up-audit/R-long-X165-results.md)
-- [`reviews/X165-refute.md`](https://github.com/esbraun/cleverly-beta-plans/blob/b578c944de663590b3aa0c4e39979758e35871bf/external-review/external-follow-up-audit/reviews/X165-refute.md)
-- [`runs/R-long-confirm165/recount.jsonl`](https://github.com/esbraun/cleverly-beta-plans/blob/b578c944de663590b3aa0c4e39979758e35871bf/external-review/external-follow-up-audit/runs/R-long-confirm165/recount.jsonl)
-- [`R-sn-correct.md`](https://github.com/esbraun/cleverly-beta-plans/blob/b578c944de663590b3aa0c4e39979758e35871bf/external-review/external-follow-up-audit/R-sn-correct.md)
+- [`R-long-X165-results.md`](https://github.com/esbraun/cleverly-beta-plans/blob/0e707371c473ebdd1a242780863a9cb5077ec8be/external-review/external-follow-up-audit/R-long-X165-results.md)
+- [`reviews/X165-refute.md`](https://github.com/esbraun/cleverly-beta-plans/blob/0e707371c473ebdd1a242780863a9cb5077ec8be/external-review/external-follow-up-audit/reviews/X165-refute.md)
+- [`runs/R-long-confirm165/recount.jsonl`](https://github.com/esbraun/cleverly-beta-plans/blob/0e707371c473ebdd1a242780863a9cb5077ec8be/external-review/external-follow-up-audit/runs/R-long-confirm165/recount.jsonl)
+- [`R-sn-correct.md`](https://github.com/esbraun/cleverly-beta-plans/blob/0e707371c473ebdd1a242780863a9cb5077ec8be/external-review/external-follow-up-audit/R-sn-correct.md)
+- [`R-sn-main-results.md`](https://github.com/esbraun/cleverly-beta-plans/blob/0e707371c473ebdd1a242780863a9cb5077ec8be/external-review/external-follow-up-audit/R-sn-main-results.md)
+- [`reviews/SN-glm-refute.md`](https://github.com/esbraun/cleverly-beta-plans/blob/0e707371c473ebdd1a242780863a9cb5077ec8be/external-review/external-follow-up-audit/reviews/SN-glm-refute.md)
+- [`runs/R-sn-main/recount.jsonl`](https://github.com/esbraun/cleverly-beta-plans/blob/0e707371c473ebdd1a242780863a9cb5077ec8be/external-review/external-follow-up-audit/runs/R-sn-main/recount.jsonl)
 
 ## First step
 

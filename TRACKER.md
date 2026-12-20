@@ -12,7 +12,7 @@ never change.
 
 ### External follow-up audit (priority, 2026-12-19)
 
-The [reviewed report](https://github.com/esbraun/cleverly-beta-plans/blob/1f99fa71f551c401708311d358c95d78aa92973f/external-review/external-follow-up-audit-findings.md)
+The [reviewed report](https://github.com/esbraun/cleverly-beta-plans/blob/0e707371c473ebdd1a242780863a9cb5077ec8be/external-review/external-follow-up-audit-findings.md)
 has 50 confirmed findings. Each has one [open row](#open-rows) with its original EFA ID, evidence,
 first step and acceptance criteria. Claim unowned rows in this order, ahead of feature work.
 Independent rows can proceed in parallel. Keep X151's existing assignment and study decisions.
@@ -245,3 +245,4 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-12-19: Queued X231 (order 214) for EFA-048, supported SNMM intervals near the information floor.
 - 2026-12-19: Queued X232 (order 215) for EFA-049, pooled CV-TMLE evidence.
 - 2026-12-19: Queued X233 (order 216) for EFA-050, SNMM assessment guidance.
+- 2026-12-19: Added independently verified sparse SNMM evidence with correctly specified nuisance means to X231. No change in priority or row count.
