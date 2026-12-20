@@ -24,7 +24,15 @@ if [[ $job == evidence ]]; then
         paths+=("tests/canonical/$study")
     done
 fi
-git -C library sparse-checkout set "${paths[@]}"
+if [[ $job == scope ]]; then
+    git -C library sparse-checkout set --no-cone '/*' '!/*/' '/src/' '/docs/' '/tests/' \
+        '!/tests/canonical/**/*.parquet' '!/tests/canonical/**/*.gz' \
+        '!/tests/canonical/**/*.log' '!/tests/canonical/**/*.jsonl' \
+        '!/tests/canonical/**/settle.csv' '!/tests/canonical/**/*replicates*.csv' \
+        '!/tests/canonical/**/property-failures.csv' '!/tests/canonical/**/trials.csv'
+else
+    git -C library sparse-checkout set "${paths[@]}"
+fi
 git -C library fetch -q --depth 1 --filter=blob:none origin "$pin"
 git -C library checkout -q --detach FETCH_HEAD
 test "$(git -C library rev-parse HEAD)" = "$pin"
@@ -107,6 +115,7 @@ case "$job" in
     gn|gs) source briefs/G-group.sh ;;
     gsummary) source briefs/G-summary.sh ;;
     rmain-*) source briefs/R-windows.sh ;;
+    scope) source briefs/scope.sh ;;
     evidence) source briefs/evidence.sh ;;
     scale2-*) limit_s=$3; source briefs/H-ladder-2.sh ;;
     scale1)
