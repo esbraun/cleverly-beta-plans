@@ -1,0 +1,19 @@
+source trial 880616fc8e7a652db32836902ae1c9bfd5c7a03b be9b25666762deeda6fed31fd47c6991cdd91ef6
+lines ((1, 10), (13, 18))
+X154-F6 integer outcome {-2: 8, -1: 24, 0: 66, 1: 95, 2: 97, 3: 53, 4: 32, 5: 25}
+integer classifier planned_fits | expected CapabilityError before any observed LR fit | observed CapabilityError: outcome_learner=LogisticRegression is a classifier, but the outcome family is 'gaussian', so its regression needs a conditional mean. A classifier's predict() returns a class label, one per distinct outcome value. Pass a regressor as outcome_learner=, such as LinearRegression() or CatBoostRegressor(). For a 0/1 outcome declared gaussian, declare its family as 'binomial' instead. | warnings []
+observed sklearn logistic/linear fit calls 0
+integer classifier estimate | expected CapabilityError before any observed LR fit | observed CapabilityError: outcome_learner=LogisticRegression is a classifier, but the outcome family is 'gaussian', so its regression needs a conditional mean. A classifier's predict() returns a class label, one per distinct outcome value. Pass a regressor as outcome_learner=, such as LinearRegression() or CatBoostRegressor(). For a 0/1 outcome declared gaussian, declare its family as 'binomial' instead. | warnings []
+observed sklearn logistic/linear fit calls 0
+integer pipeline planned_fits | expected CapabilityError before any observed LR fit | observed CapabilityError: outcome_learner=Pipeline is a classifier, but the outcome family is 'gaussian', so its regression needs a conditional mean. A classifier's predict() returns a class label, one per distinct outcome value. Pass a regressor as outcome_learner=, such as LinearRegression() or CatBoostRegressor(). For a 0/1 outcome declared gaussian, declare its family as 'binomial' instead. | warnings []
+observed sklearn logistic/linear fit calls 0
+integer pipeline estimate | expected CapabilityError before any observed LR fit | observed CapabilityError: outcome_learner=Pipeline is a classifier, but the outcome family is 'gaussian', so its regression needs a conditional mean. A classifier's predict() returns a class label, one per distinct outcome value. Pass a regressor as outcome_learner=, such as LinearRegression() or CatBoostRegressor(). For a 0/1 outcome declared gaussian, declare its family as 'binomial' instead. | warnings []
+observed sklearn logistic/linear fit calls 0
+integer regressor planned_fits | expected plan, zero fits | observed PlannedFits(fits=30, candidate fits=30, exact) | warnings []
+observed sklearn logistic/linear fit calls 0
+integer regressor estimate | expected finite psi/SE, fits > 0 | observed (1.408368932926618, 0.1131500704579685) | warnings []
+observed sklearn logistic/linear fit calls 30
+continuous classifier planned_fits | expected CapabilityError before any observed LR fit | observed CapabilityError: outcome_learner=LogisticRegression is a classifier, but the outcome family is 'gaussian', so its regression needs a conditional mean. A classifier's predict() returns a class label, one per distinct outcome value. Pass a regressor as outcome_learner=, such as LinearRegression() or CatBoostRegressor(). For a 0/1 outcome declared gaussian, declare its family as 'binomial' instead. | warnings []
+observed sklearn logistic/linear fit calls 0
+continuous classifier estimate | expected CapabilityError before any observed LR fit | observed CapabilityError: outcome_learner=LogisticRegression is a classifier, but the outcome family is 'gaussian', so its regression needs a conditional mean. A classifier's predict() returns a class label, one per distinct outcome value. Pass a regressor as outcome_learner=, such as LinearRegression() or CatBoostRegressor(). For a 0/1 outcome declared gaussian, declare its family as 'binomial' instead. | warnings []
+observed sklearn logistic/linear fit calls 0
