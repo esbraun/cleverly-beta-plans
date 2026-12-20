@@ -25,6 +25,9 @@ from cleverly.interventions.learned import realized_arms
 
 N, STAGE, SCRATCH = int(sys.argv[1]), sys.argv[2], Path(sys.argv[3])
 SEED = 119
+GAIN_SEED = 917311
+MULTIPLIER_SEED = 917312
+REFUTE_SEED = 917313
 COLS = ["x", *(f"x{i}" for i in range(299))]
 ARMS = ("ate[1.0 vs 0.0]", "ate[2.0 vs 0.0]")
 BOUNDS = (-22., 23.)
@@ -69,6 +72,25 @@ def metered(fit):
 def models():
     return dict(outcome_learner=CatBoostRegressor(**CAT),
                 treatment_learner=CatBoostClassifier(**CAT))
+
+
+def forward(name, fn, *args, **kwargs):
+    """Record stream and fold settings at the public call boundary."""
+    if "estimator" in kwargs:
+        estimator = kwargs["estimator"]
+        settings = dict(n_folds=estimator.n_folds, n_jobs=estimator.n_jobs,
+                        random_state=estimator.random_state, multiplier_seed=kwargs["multiplier_seed"])
+    elif name in ("rule_plan", "rule"):
+        method = kwargs["method"]
+        settings = dict(n_folds=method.cross_fitting.n_folds, n_jobs=method.runtime.n_jobs,
+                        random_state=method.runtime.random_state,
+                        fold_evaluation=method.cross_fitting.fold_evaluation)
+    elif name.startswith("refut") or name.startswith("refits_"):
+        settings = kwargs.copy()
+    else:
+        settings = {key: kwargs[key] for key in OPTS}
+    emit("forward", name=name, options=settings)
+    return fn(*args, **kwargs)
 
 
 def step(name, fn, *, refusal=None):
@@ -192,20 +214,29 @@ def sensitivity(r, target):
               (b.lower == center == b.upper if strength == 0. else b.lower < center < b.upper))
 
 
-def refute(r):
-    base = dict(estimand=ARMS[1], random_state=SEED)
+def refit_plans(r):
+    base = dict(estimand=ARMS[1], random_state=REFUTE_SEED)
     draws = 3 if N == 10_000 else 20
     sample = dict(**base, sample_limit=2_000, n_replicates=draws)
     for label, args, expected in (("full", base, 60), ("sample", sample, 3*draws+1)):
         count = FITS
-        plan = step("refits_"+label, lambda: r.diagnostics.planned_refits(**args))
+        name = "refits_"+label
+        plan = step(name, lambda: forward(name, r.diagnostics.planned_refits, **args))
         emit("refit_plan", scope=label, refits=plan.total_refits, learners=plan.total_learner_fits,
              table=plan.to_frame().to_string(index=False))
         check(label+"_refits", count == FITS and plan.total_refits == expected
               and plan.total_learner_fits == expected*4, expected=expected)
+    return sample, plan
+
+
+def refute(r):
+    sample, plan = refit_plans(r)
+    draws = sample["n_replicates"]
     count = FITS
-    result = step("refute_sample_only", lambda: r.diagnostics.refute(**sample))
+    result = step("refute_sample_only", lambda: forward(
+        "refute_sample_only", r.diagnostics.refute, **sample))
     emit("refutation", text=str(result.summary())[:6000], sample=str(result.sample),
+         random_state=result.random_state, sample_seed=result.sample.seed if result.sample is not None else None,
          warnings=Counter(str(w) for w in result.refit_warnings),
          tests=[dict(name=t.name, estimates=t.values, original=t.original, passed=t.passed,
                      failures=[str(f) for f in t.failures]) for t in result.tests])
@@ -223,7 +254,8 @@ def refute(r):
 def point(s):
     q = s.identify(cl.ATE(reference=0))
     opts = dict(**models(), **OPTS, q_bounds=BOUNDS)
-    r = planned("ate", lambda: q.planned_fits(**opts), lambda: q.estimate(**opts), 4)
+    r = planned("ate", lambda: forward("ate_plan", q.planned_fits, **opts),
+                lambda: forward("ate", q.estimate, **opts), 4)
     report(r)
     table = r.to_frame()
     check("arm_rows", r.n == N and tuple(table.estimand) == ARMS
@@ -245,7 +277,8 @@ def ep(s, f):
     q = effect(s)
     opts = dict(method="ep", sieve=Sieve(Cosine(["x"], 12), size=measured_schedule),
                 outcome_by_arm=True, q_bounds=BOUNDS, **models(), **OPTS)
-    r = planned("ep", lambda: q.planned_fits(**opts), lambda: q.estimate(**opts), 8)
+    r = planned("ep", lambda: forward("ep_plan", q.planned_fits, **opts),
+                lambda: forward("ep", q.estimate, **opts), 8)
     report(r)
     grid = np.array([-.9, -.4, 0., .5, .9])
     pred = r.predict({"x": grid})
@@ -267,8 +300,8 @@ def rule(s, f):
     method = cl.TMLEMethod(models=cl.ModelSpec(**models()), targeting=cl.Targeting(q_bounds=BOUNDS),
         cross_fitting=cl.CrossFitting(n_folds=2, fold_evaluation=True),
         runtime=cl.Runtime(n_jobs=1, random_state=SEED))
-    r = planned("rule", lambda: q.planned_fits(method=method),
-                lambda: q.estimate(method=method), 4)
+    r = planned("rule", lambda: forward("rule_plan", q.planned_fits, method=method),
+                lambda: forward("rule", q.estimate, method=method), 4)
     report(r)
     codes = realized_arms(r.nuisance.regimes)
     margin = .4+f.x.to_numpy()
@@ -290,10 +323,12 @@ def rule(s, f):
 def gain(s):
     q = effect(s)
     opts = dict(q_bounds=BOUNDS, **models(), **OPTS)
+    # This API uses one seed for both the embedded fit and the half-samples.
+    opts["random_state"] = GAIN_SEED
     # Public preview of the underlying arm fit only. The curve has its own draw guard.
     fit = s.identify(cl.ATE(reference=0))
-    r = planned("gain", lambda: fit.planned_fits(**opts),
-                lambda: q.targeting_curve("score", computed_from=["x"], score_kind="external",
+    r = planned("gain", lambda: forward("gain_plan", fit.planned_fits, **opts),
+                lambda: forward("gain", q.targeting_curve, "score", computed_from=["x"], score_kind="external",
                     grid=GRID, n_half_samples=2000, max_memory_bytes=2**30, **opts), 4)
     report(r)
     toc = np.array([row["estimate"] for row in r.rows("toc")])
@@ -315,9 +350,9 @@ def gain(s):
 def rank(f):
     opts = dict(outcome="y", candidates=["a", "email", "sms"], covariates=COLS,
                 estimator=TMLE(q_bounds=BOUNDS, **models(), **OPTS),
-                adjust_for_other_candidates=False, multiplier_seed=SEED)
-    r = planned("rank", lambda: cl.rank_exposures_plan(f, **opts),
-                lambda: cl.rank_exposures(f, **opts, keep_fits=False), 12)
+                adjust_for_other_candidates=False, multiplier_seed=MULTIPLIER_SEED)
+    r = planned("rank", lambda: forward("rank_plan", cl.rank_exposures_plan, f, **opts),
+                lambda: forward("rank", cl.rank_exposures, f, **opts, keep_fits=False), 12)
     report(r)
     t = r.to_frame()
     expected_set = ", ".join(COLS)
@@ -327,6 +362,7 @@ def rank(f):
     names = list(zip(t.candidate, t.parameter))
     wanted = [("a", key) for key in ARMS] + [("email", "ate"), ("sms", "ate")]
     emit("rank", expected=list(zip(wanted, [.4, .8, 0., 0.])),
+         multiplier_seed=r.multiplier_seed, multiplier_draws=r.multiplier_draws,
          observed=list(zip(names, t.psi)), adjustment=str(r.adjustment_support))
     check("ranking", sorted(names) == sorted(wanted) and sorted(names[:-1]) != sorted(wanted)
           and r.adjustment_support.label == "experimental" and np.isfinite(t.psi).all()
@@ -334,6 +370,8 @@ def rank(f):
 
 
 def main():
+    if N != 1_000_000 and not (STAGE == "refute" and N in (30_000, 100_000, 300_000)):
+        raise ValueError("stream amendment only for 1M and the single main refutation")
     for cls in (CatBoostRegressor, CatBoostClassifier):
         cls.fit = metered(cls.fit)
     f, raw = step("ingest", data)
@@ -342,9 +380,11 @@ def main():
         original["y"] = raw
         raw_digest = digest(original)
         unbounded = study(original).identify(cl.ATE(reference=0))
-        step("unbounded_plan", lambda: unbounded.planned_fits(**models(), **OPTS),
+        step("unbounded_plan", lambda: forward("unbounded_plan", unbounded.planned_fits,
+                                               **models(), **OPTS),
              refusal="q_bounds")
-        step("unbounded", lambda: unbounded.estimate(**models(), **OPTS), refusal="q_bounds")
+        step("unbounded", lambda: forward("unbounded", unbounded.estimate, **models(), **OPTS),
+             refusal="q_bounds")
         check("unbounded_unchanged", raw_digest == digest(original))
         del unbounded, original
     del raw

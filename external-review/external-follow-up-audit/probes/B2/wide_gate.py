@@ -1,4 +1,5 @@
 """Read-only validation, capacity estimates and decisions for the wide B2 probes."""
+import ast
 from copy import deepcopy
 import hashlib
 from importlib.metadata import version
@@ -8,6 +9,8 @@ from pathlib import Path
 import platform
 from statistics import mean
 import sys
+
+import numpy as np
 
 
 ROOT = Path("runs/B2-wide")
@@ -20,8 +23,11 @@ ARMS = ["ate[1.0 vs 0.0]", "ate[2.0 vs 0.0]"]
 TESTS = ("placebo", "random_common_cause", "subset")
 FILES = {
     "wide.py": "7370fd97eee0228916a5619b9cb35a038906c9aff4ec5bbbc822d6a8bd7441aa",
-    "wide_cell.py": "540947ec8410500495d61b6a471cdf033fd7e41a42e5b386fe2938e7305f3166",
+    "wide_cell.py": "1cf48835cd881069e3faab37c3493344cedd2a6f36cad2b144c49b3f521b96b1",
+    "wide_preview.py": "8562db77c1bed4bf98b4e6b239b2e92e24488d145f3c88ac0ab7921dfbe604e4",
 }
+PRIMARY = dict(n_folds=2, n_jobs=1, random_state=119)
+STREAMS = dict(SEED=119, GAIN_SEED=917311, MULTIPLIER_SEED=917312, REFUTE_SEED=917313)
 
 
 def require(ok, why):
@@ -48,6 +54,39 @@ def same_arms(x, y):
         for a, b in zip(x, y))
 
 
+def expected_calls(stage):
+    fit = "ate" if stage == "refute" else stage
+    opts = dict(PRIMARY)
+    if stage == "gain":
+        opts.update(random_state=917311)
+    elif stage == "rank":
+        opts.update(multiplier_seed=917312)
+    elif stage == "rule":
+        opts.update(fold_evaluation=True)
+    calls = []
+    if stage == "ate":
+        calls.extend([("unbounded_plan", PRIMARY), ("unbounded", PRIMARY)])
+    calls.extend([(fit+"_plan", opts), (fit, opts)])
+    if stage in ("ate", "refute"):
+        full = dict(estimand=ARMS[1], random_state=917313)
+        sample = dict(full, sample_limit=2000, n_replicates=20)
+        calls.extend([("refits_full", full), ("refits_sample", sample)])
+        if stage == "refute":
+            calls.append(("refute_sample_only", sample))
+    return calls
+
+
+def validate_options(rows, n, stage):
+    amended = n == 1_000_000 or (stage == "refute" and n != P)
+    actual = []
+    for i, row in enumerate(rows):
+        if row["event"] == "forward":
+            require(i > 0 and rows[i-1]["event"] == "start"
+                    and rows[i-1]["name"] == row["name"], "misplaced call")
+            actual.append((row["name"], row["options"]))
+    require(actual == (expected_calls(stage) if amended else []), "forwarded settings drift")
+
+
 def validate(rows, n, stage, pilot):
     env, end = rows[0], rows[-1]
     for key in ("pin", "python", "versions", "threads", "cpus", "total",
@@ -65,6 +104,9 @@ def validate(rows, n, stage, pilot):
     law = one(rows, "law")
     for key in ("seed", "cat", "options", "p", "population_ate", "oracle"):
         require(law[key] == one(pilot, "law")[key], "law drift: "+key)
+    require(law["seed"] == law["cat"]["random_seed"] == 119 and law["options"] == PRIMARY,
+            "data, CatBoost or base options changed")
+    validate_options(rows, n, stage)
     require(law["n"] == sum(law["arms"]) == n and len(law["arms"]) == 3, "row count")
     fits = COUNTS[stage]
     draws = 3 if n == P else 20
@@ -103,6 +145,13 @@ def validate(rows, n, stage, pilot):
                  if r["event"] == "refit_plan"] ==
                 [("full", 60, 240), ("sample", 3*draws+1, 4*(3*draws+1))], "preview")
     if stage == "refute":
+        if n != P:
+            # The pinned library uses child tag 5 for sampling.
+            child = np.random.SeedSequence([917313, 5]).spawn(1)[0]
+            result = one(rows, "refutation")
+            require(result["random_state"] == 917313
+                    and result["sample_seed"] == int(child.generate_state(1)[0]),
+                    "returned refutation and sample streams")
         tests = one(rows, "refutation")["tests"]
         require({t["name"]: len(t["estimates"]) for t in tests} == dict.fromkeys(TESTS, draws)
                 and len(tests) == 3 and not any(t["failures"] for t in tests), "sample counts")
@@ -110,6 +159,10 @@ def validate(rows, n, stage, pilot):
     if stage in ("ate", "refute"):
         arm = checks["arm_rows"]["observed"]
     if stage == "rank":
+        if n == 1_000_000:
+            result = one(rows, "rank")
+            require((result["multiplier_seed"], result["multiplier_draws"]) == (917312, 10000),
+                    "returned ranking stream")
         effects = {name: value for (candidate, name), value in one(rows, "rank")["observed"]
                    if candidate == "a"}
         arm = [effects[key] for key in ARMS]
@@ -204,15 +257,66 @@ def sampled_plan():
 
 
 
+def stream_control():
+    # Read the actual literals without importing the worker or calling a fit.
+    tree = ast.parse(Path("probes/B2/wide_cell.py").read_text())
+    roots = {target.id: ast.literal_eval(stmt.value) for stmt in tree.body
+             if isinstance(stmt, ast.Assign) for target in stmt.targets
+             if isinstance(target, ast.Name) and target.id in STREAMS}
+    require(roots == STREAMS and len(set(roots.values())) == 4, "stream declaration")
+    size = 32
+    x = np.random.default_rng(roots["SEED"]).uniform(-1, 1, size)
+    bottom = set(sorted(range(size), key=x.__getitem__)[:size//2])
+    out = dict(roots=roots, n=size, full_mean=float(x.mean()),
+               bottom_mean=float(x[sorted(bottom)].mean()))
+    for label, seed in (("legacy", roots["SEED"]), ("amended", roots["GAIN_SEED"])):
+        keys = np.random.default_rng(seed).random((1, size))[0]
+        chosen = set(np.argsort(keys)[:size//2].tolist())
+        identity = bool(np.array_equal(x, 2*keys-1))
+        require(identity == (label == "legacy") and (chosen == bottom) == (label == "legacy"),
+                "first positional mask: "+label)
+        out[label] = dict(affine=identity, bottom_overlap=len(chosen & bottom),
+                          first_mask_mean=float(x[sorted(chosen)].mean()))
+    return out
+
+
+def option_controls():
+    rejected = 0
+    for stage in COUNTS:
+        n = 300000 if stage == "refute" else 1000000
+        rows = []
+        for name, options in expected_calls(stage):
+            rows.append(dict(event="start", name=name))
+            rows.append(dict(event="forward", name=name, options=options.copy()))
+        validate_options(rows, n, stage)
+        for i in range(1, len(rows), 2):
+            for key in ("random_state", "multiplier_seed"):
+                if key not in rows[i]["options"]:
+                    continue
+                bad = deepcopy(rows)
+                opts = bad[i]["options"]
+                opts[key] = 119 if opts[key] != 119 else 917311
+                try:
+                    validate_options(bad, n, stage)
+                except ValueError:
+                    rejected += 1
+                    continue
+                raise RuntimeError("seed mutation survived: "+stage+" "+bad[i]["name"])
+    return rejected
+
+
 def controls():
     for file, expected in FILES.items():
         data = (Path("probes/B2") / file).read_text().encode()
-        require(hashlib.sha256(data).hexdigest() == expected, "pilot change: "+file)
+        require(hashlib.sha256(data).hexdigest() == expected, "driver change: "+file)
     env = records(P, "ate")[0]
     require(platform.python_version() == env["python"] and
             all(version(k) == v for k, v in env["versions"].items()), "package drift")
     for stage in COUNTS:
         cross(read(P, stage))
+        if stage != "refute":
+            for n in (100000, 300000):
+                cross(read(n, stage))
     for field in ("n", "count", "exit", "draw", "launch"):
         rows = records(P, "refute")
         bad = deepcopy(rows)
@@ -234,7 +338,8 @@ def controls():
     require(not same_arms([.4, .8], [.8, .4]) and allowed(3000, 20*GIB)
             and not allowed(3200, 20*GIB) and not allowed(3000, 23*GIB),
             "arm or budget controls")
-    return dict(controls="passed", pilot=P, pin=PIN, versions=env["versions"])
+    return dict(controls="passed", pilot=P, pin=PIN, versions=env["versions"],
+                drivers=FILES, stream_control=stream_control(), rejected_seeds=option_controls())
 
 
 def main():
@@ -248,6 +353,7 @@ def main():
             require(not any(path(k, "refute", ext).exists() for k in (*NORMAL, 30000)
                             for ext in ("status", "time", "jsonl", "stderr")), "already attempted")
             return sampled_plan()
+        require(int(raw) == 1_000_000, "earlier primary rungs closed")
         return plan(int(raw), stage)
     require(cmd == "post", "unknown action")
     r = read(int(raw), stage)
