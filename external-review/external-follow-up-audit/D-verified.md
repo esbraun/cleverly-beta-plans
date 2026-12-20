@@ -235,7 +235,7 @@ Expected the stated-limit disposition for the measured contrast and experimental
 ### D-011: Both learned third-arm point rows cite only a deliberately wrong probability control
 
 - **Severity:** S3
-- **Confidence:** confirmed for the evidence link and classifier only
+- **Confidence:** confirmed
 - **Lens:** seam
 - **Area:** SUPPORT
 - **Component:** Five-visit, three-arm longitudinal TMLE and SDR, known censoring
@@ -243,7 +243,7 @@ Expected the stated-limit disposition for the measured contrast and experimental
 
 **What is wrong.** The rows for learned treatment and known censoring cite only the deliberately misspecified binary-complement control. The note limits the claim to a bias check and explicitly excludes intervals. It does not say that the cited check succeeds by detecting bias in the wrong estimator.
 
-**Why it is wrong.** At lines 2–3 of both `tests/canonical/long_horizon_categorical_ltmle/properties.csv` and `tests/canonical/long_horizon_sdr/properties.csv`, the assigned-probability positive and the binary-complement control have distinct roles. The control uses a purpose-built treatment learner to return the wrong probabilities at all visits. The positive supplies both mechanisms (`tests/long_horizon_design.py:822–829,1128–1155,1243–1257`, `tests/studies/long_horizon_common.py:475–503`). The learned-mechanism diagnostic instead learns both treatment and censoring (`tests/studies/long_horizon_properties.py:404–411,576–594`). Neither supplies the missing positive for an ordinary treatment learner and known censoring.
+**Why it is wrong.** At lines 2–3 of both `tests/canonical/long_horizon_categorical_ltmle/properties.csv` and `tests/canonical/long_horizon_sdr/properties.csv`, the assigned-probability positive and the binary-complement control have distinct roles. The control uses a known oracle behind a learner interface. Its fit stores class labels. The mutation replaces the middle arm probability with one minus the top arm probability at the designated nodes (`tests/studies/long_horizon_common.py:356–411`). The control passes by detecting bias, with intervals of -0.00520 to -0.00501 for LTMLE and -0.01413 to -0.01358 for SDR. The positive supplies both mechanisms (`tests/long_horizon_design.py:822–829,1128–1155,1243–1257`, `tests/studies/long_horizon_common.py:475–503`). The learned-mechanism diagnostic instead learns both treatment and censoring (`tests/studies/long_horizon_properties.py:404–411,576–594`). The support-loss diagnostics use a known oracle through the learner interface (lines 586–600). The support contract requires licensing cells (`_support_rows.py:3–6` and `_support.py:2965–2969`). See the [two control links](runs/D-3/cases.md#L566-L567). None of these supplies the missing positive for an ordinary treatment learner and known censoring.
 
 **Reproduction.** `python -B probes/D/point_scope.py "$LIB"`, last two classifier cases. The second status is supplied manually.
 
@@ -296,7 +296,7 @@ Expected each study to identify a matching case. Observed the first study resolv
 
 **Suggested fix.** Drop the secondary citation and its stale case or link a matching unweighted per-horizon measurement. Check targeting when resolving stems.
 
-**Related.** X182-F2 concerned unresolved names. A valid stem alone now passes that check even though the targeting method differs.
+**Related.** The [original X182-F2](../library-audit-2026-12-06/findings/X182-F2.md) explicitly identified this citation. Its fix is incomplete. A stem matching any listed study passes `tests/unit/test_support_row_citations.py:41–61` even when the targeting method differs in the other study. The primary iterative hazard calibration and band both passed at n=2,000 over 9,600 draws (`tests/canonical/point_survival_hazard/properties.csv:7,17`). See the [matched and unmatched sources](runs/D-3/cases.md#L385-L387).
 
 ## Sweep reconciliation
 
