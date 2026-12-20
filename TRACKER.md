@@ -12,7 +12,7 @@ never change.
 
 ### External follow-up audit (priority, 2026-12-19)
 
-The [reviewed report](https://github.com/esbraun/cleverly-beta-plans/blob/aeef909095f3805b3f4591fc5c96892139a2ec62/external-review/external-follow-up-audit-findings.md)
+The [reviewed report](https://github.com/esbraun/cleverly-beta-plans/blob/a8d025648adba0c72ea8892f2dcd99a6e4dff08e/external-review/external-follow-up-audit-findings.md)
 has 24 confirmed findings. Each has one [open row](#open-rows) with its original EFA ID, evidence,
 first step and acceptance criteria. Claim unowned rows in this order, ahead of feature work.
 Independent rows can proceed in parallel. Keep X151's existing assignment and study decisions.

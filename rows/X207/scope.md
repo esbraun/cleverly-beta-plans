@@ -1,6 +1,6 @@
 # X207 Condition percentile bootstrap support on usable refits
 
-Priority audit row · S1 · [EFA-024, confirmed](https://github.com/esbraun/cleverly-beta-plans/blob/aeef909095f3805b3f4591fc5c96892139a2ec62/external-review/external-follow-up-audit-findings.md#L298) · fix
+Priority audit row · S1 · [EFA-024, confirmed](https://github.com/esbraun/cleverly-beta-plans/blob/a8d025648adba0c72ea8892f2dcd99a6e4dff08e/external-review/external-follow-up-audit-findings.md#L298) · fix
 
 ## Evidence
 
@@ -8,11 +8,11 @@ The default 95% percentile limits inherit an affirmative T01.binary label with j
 
 [Audited source](https://github.com/esbraun/cleverly-tmle/tree/e42b72ba6b8aea7dde178f4c02ab8eb85654a62e) at `e42b72ba6b8aea7dde178f4c02ab8eb85654a62e`.
 
-- [`probes/D/scope_variants.py`](https://github.com/esbraun/cleverly-beta-plans/blob/aeef909095f3805b3f4591fc5c96892139a2ec62/external-review/external-follow-up-audit/probes/D/scope_variants.py)
-- [`runs/D/scope_variants.txt`](https://github.com/esbraun/cleverly-beta-plans/blob/aeef909095f3805b3f4591fc5c96892139a2ec62/external-review/external-follow-up-audit/runs/D/scope_variants.txt)
-- [`reviews/D-bootstrap.py`](https://github.com/esbraun/cleverly-beta-plans/blob/aeef909095f3805b3f4591fc5c96892139a2ec62/external-review/external-follow-up-audit/reviews/D-bootstrap.py)
-- [`reviews/D-bootstrap.md`](https://github.com/esbraun/cleverly-beta-plans/blob/aeef909095f3805b3f4591fc5c96892139a2ec62/external-review/external-follow-up-audit/reviews/D-bootstrap.md)
-- [`runs/evidence/bootstrap-review.jsonl`](https://github.com/esbraun/cleverly-beta-plans/blob/aeef909095f3805b3f4591fc5c96892139a2ec62/external-review/external-follow-up-audit/runs/evidence/bootstrap-review.jsonl)
+- [`probes/D/scope_variants.py`](https://github.com/esbraun/cleverly-beta-plans/blob/a8d025648adba0c72ea8892f2dcd99a6e4dff08e/external-review/external-follow-up-audit/probes/D/scope_variants.py)
+- [`runs/D/scope_variants.txt`](https://github.com/esbraun/cleverly-beta-plans/blob/a8d025648adba0c72ea8892f2dcd99a6e4dff08e/external-review/external-follow-up-audit/runs/D/scope_variants.txt)
+- [`reviews/D-bootstrap.py`](https://github.com/esbraun/cleverly-beta-plans/blob/a8d025648adba0c72ea8892f2dcd99a6e4dff08e/external-review/external-follow-up-audit/reviews/D-bootstrap.py)
+- [`reviews/D-bootstrap.md`](https://github.com/esbraun/cleverly-beta-plans/blob/a8d025648adba0c72ea8892f2dcd99a6e4dff08e/external-review/external-follow-up-audit/reviews/D-bootstrap.md)
+- [`runs/evidence/bootstrap-review.jsonl`](https://github.com/esbraun/cleverly-beta-plans/blob/a8d025648adba0c72ea8892f2dcd99a6e4dff08e/external-review/external-follow-up-audit/runs/evidence/bootstrap-review.jsonl)
 
 ## First step
 
